@@ -226,7 +226,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
-        "AustrianLawLean/Gruppen/Embleme.lean"
+        "AustrianLawLean/Gruppen/Embleme.lean",
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
       ],
       "notiz": "Markenschutzgesetz 1970; Übergangsrecht zur Novelle BGBl. I Nr. 91/2018 (Abs 1 Satz 1 und Abs 2 zitiert): Löschungsanträge vor dem 14. 1. 2019 nach der alten Fassung, nach diesem Tag gegen vorher registrierte Marken nach der neuen Fassung; von der Gruppe embleme zitiert (Übergang bei § 4 Abs 1 Z 1 lit c)"
     },
@@ -240,7 +241,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
-        "AustrianLawLean/Gruppen/Embleme.lean"
+        "AustrianLawLean/Gruppen/Embleme.lean",
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
       ],
       "notiz": "Markenschutzgesetz 1970; Inkrafttreten (Abs 1: § 4 Abs 1 Z 1 lit c in der Fassung BGBl. I Nr. 91/2018 mit 14. Jänner 2019) von der Gruppe embleme zitiert; Fassung ab 20. 5. 2023"
     },
@@ -1036,6 +1038,526 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/MarkSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40194832",
+      "hash": "sha256:a411f68b1d418df7430e37bf13fb3d2e62e6941caac25e5308407850ab9ad408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40194833",
+      "hash": "sha256:c269725c6b17c5ca4689269cdaf2fa8cf333f0081a7b04c411b683c68773dd7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "NOR40194838",
+      "hash": "sha256:82b536c9151192bb1ddb75eafd299298e6b83a4981d1b24bcd77cd9eb0e5bf3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40209588",
+      "hash": "sha256:4d6e5420a5e66608a173cabae93939c03c52866f9cdbdb9d7726679b83950652",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40194835",
+      "hash": "sha256:fc291251a1ae1c82c12b3d00f9f99a307651793fc26209d6dc73ddfa88ef46a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40194836",
+      "hash": "sha256:20908613c0d1fe2d3b7038dd2457b6ae99c9fd47ee538bef14c27a1bd14f709b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "66a",
+      "dokumentnummer": "NOR40194839",
+      "hash": "sha256:b5aac5d4314a8c277fea20eff550ed40a901741f6c70f487e68339469cd926d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40194837",
+      "hash": "sha256:d5d4d270d2cc6d93569c0fad0170f8551a609c0134fbc5e5b8690b5efd257541",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Kollektivmarken.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40152734",
+      "hash": "sha256:f6bd0a0a22119e1109cdd8194f8eaca6ff3c60d76a72a18986b9f555cb1efe02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68a",
+      "dokumentnummer": "NOR40252862",
+      "hash": "sha256:f71610e9e372ea754d855301cc9ea47483d5da09503803cfed74e909a2dde70b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68b",
+      "dokumentnummer": "NOR40252863",
+      "hash": "sha256:3f9ecc150f0f9908e1e8c11c0ae095b1dee6a4584b0a65e790b7c5631a4adb96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68c",
+      "dokumentnummer": "NOR40252864",
+      "hash": "sha256:808e7f4fbd685f166e82a0a025e1112e18c91fef7a4db71713f474738ddde525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68d",
+      "dokumentnummer": "NOR40175751",
+      "hash": "sha256:44ea4512740ee1aaba409984c5d8daeac9c43cf6454a12bec0e32ff592477745",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68e",
+      "dokumentnummer": "NOR40203787",
+      "hash": "sha256:c054a33bad00c248dc14690aacf1ecee48bc500a5c509bedda425594b058d24a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68f",
+      "dokumentnummer": "NOR40152738",
+      "hash": "sha256:d8135f6b81f3490d399e13286c93ef0d21319f8bb9f28be3210869fcfdb484a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68g",
+      "dokumentnummer": "NOR40078579",
+      "hash": "sha256:0067310b3561c8c33cec87787ae51ef557e7a13e7364152114efb4ee0145656a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68h",
+      "dokumentnummer": "NOR40252865",
+      "hash": "sha256:95a013b28282404c22b42740c5a365843447ec58d4195f162c8f1f9398418a84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68i",
+      "dokumentnummer": "NOR40152739",
+      "hash": "sha256:16f2550edb65b372f2602866c4ddad7c2695790f06aa66b3453a1efb42bb2cd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "68j",
+      "dokumentnummer": "NOR40152740",
+      "hash": "sha256:a007eaccb381c8b2f8b545cca61822c9105666849ad8e0aeab9b0f354921c758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "NOR40209589",
+      "hash": "sha256:820980e99d9e34faa1ff3539d0bcae7cebe1a7600d7331334a7d23d31817b05a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "69b",
+      "dokumentnummer": "NOR40209590",
+      "hash": "sha256:745d0430b7ace5d5d4c85412ceb3662f426cbb3a42a0c89600e1f3b7753a6256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "69c",
+      "dokumentnummer": "NOR40208705",
+      "hash": "sha256:5356b0f907c3f3f612f7bdeb5f842cdab0470db1df1677cc20b09f0479b55de8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "69d",
+      "dokumentnummer": "NOR40209591",
+      "hash": "sha256:cd39adefb6dcc0b47a28135ae9d51d4967271bb86ddd9bd2b08853dd04e40a43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "69e",
+      "dokumentnummer": "NOR40209600",
+      "hash": "sha256:b9658366b4a644df00b5d08c3730d7aa9a734dc52cd0c1d6cef86308fec9a9e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40194840",
+      "hash": "sha256:ebc2309fcd6cd82eeefcc8c0860e107a00f9dc571d335ebf8a8224477a78cdd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "70a",
+      "dokumentnummer": "NOR40194841",
+      "hash": "sha256:fe626ae9fa50ec3595abbece0a5b1003eef0afb12ead2d78f8306469ccd6b6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12041125",
+      "hash": "sha256:435a8b828b72c106eb082eb75878ed9b601d059f1f31d7089d9417d9a99ebad8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12041126",
+      "hash": "sha256:5b8cedb72ed23ca78207a9d8560a43b054182e368df7d7c285f855e8b7230055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12041127",
+      "hash": "sha256:e2b06f69d55deb5c241fca735f049a08630bdb366808246b1488080f885b18a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR12041128",
+      "hash": "sha256:d20b8736bb961064109593cba8fa401359867a8d5980e3ad0779d1578b67c584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12041129",
+      "hash": "sha256:9da92b2dcc44ba12a4f9c720d6e6e2a520cc2f2ae0d2bcc080fed64ad7036141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "NOR40059573",
+      "hash": "sha256:591ccb6c7add7792fe31fbee3145c62e2e3d78033d18d6c3602a274f43c1a350",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "77b",
+      "dokumentnummer": "NOR40113530",
+      "hash": "sha256:fbfc7b23fdc28cc95890a54780cea88ffe9c8cba40e69cc5124b12ae7c4d2396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "77c",
+      "dokumentnummer": "NOR40208707",
+      "hash": "sha256:0b3fca0ab986091d3cbc8d0e2e9ca1dff4b06837f4f226ecbec689848674609a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "77e",
+      "dokumentnummer": "NOR40194876",
+      "hash": "sha256:9a49542277575e9de66901ece114bd8b95d84ddcf77bcb58cb3f31472b332893",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "77g",
+      "dokumentnummer": "NOR40252867",
+      "hash": "sha256:716e63984f84a53b539570432f367817babfb88b59532f21c9278a22db97bb16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40071372",
+      "hash": "sha256:6d63ede80777668e0f6726f7ac1c55974fd153c4f959b2b99abe1ea1e4df32ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "81a",
+      "dokumentnummer": "NOR40175752",
+      "hash": "sha256:4dad76d7f9906e838a9370f46cef10dec0bc341dcc8aa0526a3400ff9787d00c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "81b",
+      "dokumentnummer": "NOR40203788",
+      "hash": "sha256:b3da1c69b6884c697016d0e4576425852f5ca80af3b34e3f0888d92a89ab52ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40024995",
+      "hash": "sha256:9e9f690cb4808ccde997db140ac9504b9ff1cd5fcf1ec7537b184a6771ce28ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Vertreter.lean"
       ]
     }
   ]

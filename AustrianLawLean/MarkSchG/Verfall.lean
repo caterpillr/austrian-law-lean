@@ -99,7 +99,8 @@ inductive Widerspruchsstand where
     rechtskräftigen Entscheidung oder Beendigung. Solange das Verfahren läuft, haben die fünf Jahre nicht begonnen (`none`). Bei vor dem
     1. Juli 2010 veröffentlichten Marken Veröffentlichung plus drei Monate (§ 77f Abs 3). Für international registrierte Marken (Abs 1b)
     geben Sie den dort genannten Tag selbst als `erledigt` an.
-    @key 10002180/p33a/abs1a -/
+    @key 10002180/p33a/abs1a 
+    @key 10002180/p77f/abs3 -/
 def schonfristBeginn (veroeffentlicht : Datum) (stand : Widerspruchsstand) : Option Datum :=
   match stand with
   | .anhaengig => none

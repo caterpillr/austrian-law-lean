@@ -2051,6 +2051,7 @@ FRAGEN_GRUPPE = {
     "Marke": 5,  # AustrianLawLean/Fragen/Marke.lean (Markenschutz)
     "MarkeVerletzung": 5,  # AustrianLawLean/Fragen/MarkeVerletzung.lean (Markenverletzung, Strafe)
     "MarkeVerletzungPraxis": 5,  # AustrianLawLean/Fragen/MarkeVerletzungPraxis.lean (Privatverkauf, Zoll, Vertreter, Gericht)
+    "MarkeVerbandUndHerkunft": 5,  # AustrianLawLean/Fragen/MarkeVerbandUndHerkunft.lean (Vereinsmarke, Herkunft)
     "Notifikation": 7,  # AustrianLawLean/Fragen/Notifikation.lean (Stillhaltefristen Burgenland, Steiermark)
     "VergabeNachpruefung": 5,  # AustrianLawLean/Fragen/VergabeNachpruefung.lean (NÖ Fristen, Gebühren)
     "FoerderungKaernten": 5,  # AustrianLawLean/Fragen/FoerderungKaernten.lean (K-WFG, K-LWG)
