@@ -69,7 +69,10 @@ ohne andere Versicherung. Gegenlesart: Er gilt für jeden, der nach Z 4 pflichtv
 **Wortlaut:** Nach § 270 Abs 1 Satz 2 sind für Ansprüche auf Grund solcher Geburten § 116a Abs 5 Z 1 und Abs 6 „weiterhin in
 der am 30. Juni 1997 geltenden Fassung anzuwenden“.
 **Rechtsprechung:** Keine gelesen.
-**Modell:** `erziehungsVermutung` rechnet die geltende Fassung; die frühere ist nicht gelesen.
+**Modell:** `erziehungsVermutung` rechnet für § 270 Abs 1 Satz 2 die geltende Fassung; die frühere ist nicht gelesen. Nach § 364
+gilt die Fassung des § 116a Abs 6 mit ‚beide Elternteile Kinderbetreuungsgeld‘ erst für Geburten nach dem 28. Februar 2017; davor
+(Fassung `NOR40151032`) nennt der Satz nur das Karenzgeld beider Eltern. Waren beide nur mit Kinderbetreuungsgeld und nicht
+pensionsversichert, ordnet er nichts an.
 
 ## Befunde
 
@@ -470,8 +473,13 @@ def monate116a (mehrling : Bool) (dauer : Nat) (naechstes : Option (Nat × Optio
     @key p116a/abs5/z1
     @key p116a/abs5/z2
     @key p116a/abs5/s1
+    Bei Geburten vor dem 1. März 2017 (§ 364) erfasst Abs 6 den Fall nicht, dass beide Eltern Kinderbetreuungsgeld (`nurKbg`,
+    nicht Karenzgeld) bezogen und keiner pensionsversichert war; dann ist nichts vermutet.
     @key p116a/abs6 -/
-def erziehungsVermutung (mutter vater : ASVG.Ersatzzeiten227.Elterndaten) : Option Vermutung := vermutung mutter vater
+def erziehungsVermutung (geburt : Datum) (nurKbg : Bool) (mutter vater : ASVG.Ersatzzeiten227.Elterndaten) : Option Vermutung :=
+  if geburt.lt ⟨2017, 3, 1⟩ && nurKbg && mutter.bezogGeld && vater.bezogGeld && !mutter.pflichtversichert &&
+      !vater.pflichtversichert then none
+  else vermutung mutter vater
 
 /-- § 116b Abs 1: Erziehungszeit vor 1956. Wohnsitz im Inland bei der Geburt, nur eigene Kinder (die Verweisung nennt
 § 116a Abs 2 Z 1 bis 3, Z 2 und 3 sind aufgehoben), tatsächlich und überwiegend erzogen.
@@ -757,8 +765,8 @@ theorem kindererziehung_vor_1956 :
     kindererziehungVor1956 ⟨1950, 1, 1⟩ true true ja nein = offen ∧ kindererziehungVor1956 ⟨1950, 1, 1⟩ true true nein ja = nein ∧
     monate116b 70 none = some 48 ∧ monate116b 70 (some (12, none)) = some 12 ∧
     angerechnetVor1956 true nein = ja ∧ angerechnetVor1956 true ja = nein ∧ angerechnetVor1956 false nein = nein ∧
-    erziehungsVermutung ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
-    erziehungsVermutung ⟨false, false⟩ ⟨false, false⟩ = some ⟨.mutter, true⟩ := by decide
+    erziehungsVermutung ⟨2003, 1, 1⟩ false ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
+    erziehungsVermutung ⟨2003, 1, 1⟩ false ⟨false, false⟩ ⟨false, false⟩ = some ⟨.mutter, true⟩ := by decide
 
 theorem gsvg_anhaltung_beispiele :
     anhaltungszeit true false false true true = .ersatzzeit ∧ anhaltungszeit false true false true false = .beitragszeitPflicht ∧
@@ -795,5 +803,16 @@ theorem stichtag_ausnahmen :
     beitragUnwirksam ⟨2027, 4, 15⟩ ⟨2027, 4, 1⟩ ⟨2026, 12, 15⟩ (some (.vorherEingeleitet true)) = nein ∧
     beitragUnwirksam ⟨2027, 4, 15⟩ ⟨2027, 4, 1⟩ ⟨2026, 12, 15⟩ (some (.vorherEingeleitet false)) = ja := by
   decide +kernel
+
+/-- § 364: Ohne Kinderbetreuungsgeld-Klausel in der alten Fassung ist bei Geburten vor März 2017 nichts vermutet. -/
+theorem vermutung_364 :
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨true, false⟩ = none ∧
+    erziehungsVermutung ⟨2017, 2, 28⟩ true ⟨true, false⟩ ⟨true, false⟩ = none ∧
+    erziehungsVermutung ⟨2017, 3, 1⟩ true ⟨true, false⟩ ⟨true, false⟩ = some ⟨.mutter, true⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ false ⟨true, false⟩ ⟨true, false⟩ = some ⟨.mutter, true⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨false, false⟩ = some ⟨.mutter, false⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨true, true⟩ = some ⟨.mutter, true⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, true⟩ ⟨true, false⟩ = none := by decide +kernel
 
 end AustrianLawLean.GSVG.PvZeiten
