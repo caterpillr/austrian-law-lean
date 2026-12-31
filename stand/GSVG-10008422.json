@@ -6571,12 +6571,10 @@
       "art": "§",
       "nummer": "102c",
       "dokumentnummer": "NOR40283220",
-      "hash": "sha256:4f34ba8894c837518db8991a23f26a3143d92b7735909c1428a750087fbce255",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
-      ]
+      ],
+      "gilt_ab": "2027-01-01"
     }
   ],
   "judikatur": [
