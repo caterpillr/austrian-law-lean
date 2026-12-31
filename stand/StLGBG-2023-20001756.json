@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001756",
+  "indizes": [
+    "2060 Gleichbehandlung"
+  ],
   "normen": [
     {
       "kurz": "StLGBG 2023",
@@ -84,7 +87,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/StmkLGlBG/Fristen.lean"
+        "AustrianLawLean/StmkLGlBG/Berichte.lean",
+        "AustrianLawLean/StmkLGlBG/Fristen.lean",
+        "AustrianLawLean/StmkLGlBG/Organe.lean"
       ]
     },
     {
@@ -99,6 +104,188 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/StmkLGlBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40036339",
+      "hash": "sha256:59928e3ecae665e3dec56730460651a355338504239b9a2617d19ff0b31fd3e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40036342",
+      "hash": "sha256:7aabfa5964062bc2df80332c2d13281e319335a41ba72a620f327b1566c783a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40030727",
+      "hash": "sha256:0593cacbf8d1f0a9e1dbfbcbf875cae3e7fc1dbd01c006a0f6434c9daf431994",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40036343",
+      "hash": "sha256:5a0463fd68da705e7e5d7cc4dcf51a67a92a151406e5bbe998fe770af05f8d46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40030750",
+      "hash": "sha256:7963ae3bb00f1d76ec1a13b554f83025aa3c5e3194e1d33a1828d98bd32738cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40036350",
+      "hash": "sha256:db7d3beb9049a9500893c30662afad06d22221aaad7dbb524822ea1dcdbec874",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40036353",
+      "hash": "sha256:ca0356960ef537fdcc694e8cd3e1665c2b47b7375c1d936ec4aa493fe59d0d8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LST40036354",
+      "hash": "sha256:c9315ec8d48df229d1a266148b6025e6cde545e71fa2be43ad0f22d42b18c15e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Berichte.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LST40030760",
+      "hash": "sha256:99f4f16dca5421ed73717d7f274d6976723c46ac3658e7920ec31c450e735345",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LST40036355",
+      "hash": "sha256:258295efcd954e0c3825e6feb792d524bc59ac1ec006b5368012151b7cf7f980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40036356",
+      "hash": "sha256:e6ebd9ba41db22e31a87a735eadf04836a00c23c460b7aa15f788f7dfb306db4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Berichte.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51a",
+      "dokumentnummer": "LST40036360",
+      "hash": "sha256:6f6cce82076ec13d832a0a464cb8db9e23ff19ec280dbf36a4a7c3308cd38ca0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Berichte.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "57b",
+      "dokumentnummer": "LST40036361",
+      "hash": "sha256:289b4d483af10513351e9742d62907f2fa902e60f874cd43ff421627fac4aca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Berichte.lean"
       ]
     }
   ]

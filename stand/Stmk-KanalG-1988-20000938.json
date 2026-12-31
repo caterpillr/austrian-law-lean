@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000938",
+  "indizes": [
+    "8230 Kanalisation"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk KanalG 1988",
+      "gesetzesnummer": "20000938",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LST40014040",
+      "hash": "sha256:261901de41f52beab9448e7b29cbb55f7b52fcc535e74385210205bee087bb0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkKanalG/Anschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk KanalG 1988",
+      "gesetzesnummer": "20000938",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40014043",
+      "hash": "sha256:7a938a51b087748ecc8852b20ec7b480401ccfc8f81c69e8e06418062dda639b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkKanalG/Anschluss.lean"
+      ]
+    }
+  ]
+}
