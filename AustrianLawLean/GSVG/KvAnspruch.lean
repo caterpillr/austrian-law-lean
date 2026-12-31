@@ -1,4 +1,5 @@
 import AustrianLawLean.ASVG.Angehoerige123
+import AustrianLawLean.ASVG.Fortwirkend617
 import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
@@ -6,6 +7,8 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008422`. GSVG § 82 (`NOR40178460`),
 § 83 (`NOR40275046`), § 84 (`NOR12113567`), § 85 (`NOR40242791`), § 85a (`NOR40146864`), § 86 (`NOR40210900`).
+Ergänzend gelesen: die Übergangsregeln § 314 Abs 3 und 4 (`NOR40080818`) und § 327 Abs 4 (`NOR40110441`); sie stehen im Modul
+`GSVG.UebergangSpaet` und `GSVG.UebergangBeitrag` unter ‚Fassung‘.
 BGBl. I Nr. 147/2026 ändert *§ 82 Abs 7* (in Kraft 1. Jänner 2027, anwendbar auf Versicherungsfälle der Mutterschaft ab
 1. August 2027, § 430 GSVG), die übrigen Paragraphen nicht.
 
@@ -52,6 +55,13 @@ Anspruchsberechtigung ist die Antwort `.ja`, darüber bis 13 Wochen nach Eintrit
 
 **Lesart zu § 82 Abs 5:** „durch 13 Wochen“ zählt ab dem Ende der Versicherung; der letzte Tag ist der 91. Tag danach.
 
+## Rechtsprechung zu § 327 Abs 4
+
+VwGH **Ra 2020/08/0178** (`ECLI:AT:VWGH:2021:RA2020080178.L01`, Rechtssatz, abgefragt am 31. Dezember 2026; entschieden zum
+B-KUVG, der VwGH nennt § 327 Abs 4 GSVG als Parallele): Die Ausnahme für Angehörige vom 31. Juli 2009 gilt nur, solange sich der
+maßgebliche Sachverhalt nicht ändert; sie endet, soweit später eine Erwerbstätigkeit im Ausland aufgenommen oder aufgrund einer
+solchen eine Pension bezogen wird. Für das GSVG eine **Analogie**.
+
 **Unionsrecht:** Ob die VO (EG) 883/2004 den Vorbehalt des gewöhnlichen Aufenthalts im Inland (§ 83 Abs 1 Z 1) für
 Angehörige in einem anderen Mitgliedstaat überlagert, ist nicht geprüft; die Verordnung wurde nicht gelesen.
 
@@ -60,6 +70,9 @@ Angehörige in einem anderen Mitgliedstaat überlagert, ist nicht geprüft; die 
 * **Selbstbehalt 20 Prozent, bei Kindern keiner (`kostenanteil_beispiele`).**
 * **Nach dem Ende der Versicherung höchstens 13 Wochen weiter geschützt (`nachversicherung_grenzen`).**
 * **Kinder bis 18, in Ausbildung bis 27 mitversichert (`angehoerige_kinder`).**
+
+**Mutationsprüfung:** In `auslandsausschluss` sind zwei Änderungen am zweiten Aufruf (ohne Bestandsschutz) gleichwertig, weil
+das Argument zum Bestand dort nichts bewirkt und die allgemeine Regel die beiden Organisationsmerkmale gleich behandelt.
 
 **Annahmen:** (1) Die Angehörigeneigenschaft nach § 83 Abs 4 Z 2 (erwerbsunfähig oder erwerbslos) rechnet ab der Vollendung des
 18. Lebensjahres oder dem Ende der Ausbildung (`zeitpunkt`). (2) Geldbeträge in Cent, Bruchteile werden abgerundet.
@@ -351,23 +364,39 @@ def ausgeschlossenNachAbs6 (art : Person) (gruende : Ausschlussgrund → Wertung
   else .nein
 
 /-- § 83 Abs 7: Wer im Ausland eine Erwerbstätigkeit ausübt, die im Inland versicherungspflichtig wäre, oder daraus eine
-    Pension bezieht (ebenso bei einer internationalen Organisation), gilt nicht als Angehörige.
-    @key p83/abs7 -/
-def auslandsausschluss (erwerbAusland pensionAusland internationaleOrganisation : Wertung) : Wertung :=
-  ASVG.Angehoerige123.auslandsausschluss erwerbAusland pensionAusland internationaleOrganisation
+    Pension bezieht (ebenso bei einer internationalen Organisation), gilt nicht als Angehörige. § 327 Abs 4: Wer am 31. Juli
+    2009 Angehörige war (`bestand2009`), ist wegen eines Pensionsbezugs nicht ausgeschlossen, solange sich der maßgebliche
+    Sachverhalt nicht ändert (`unveraendert`); Erwerbstätigkeit im Ausland schließt weiterhin aus (VwGH Ra 2020/08/0178).
+    Ist die Änderung offen und entscheidet sie, ist das Ergebnis offen.
+    @key p83/abs7, p327/abs4 -/
+def auslandsausschluss (bestand2009 : Bool) (unveraendert erwerbAusland pensionAusland organisationBeschaeftigung
+    organisationPension : Wertung) : Wertung :=
+  let ja_ := ASVG.Fortwirkend617.auslandsausschluss645 bestand2009 true erwerbAusland pensionAusland organisationBeschaeftigung
+    organisationPension
+  let nein_ := ASVG.Fortwirkend617.auslandsausschluss645 bestand2009 false erwerbAusland pensionAusland organisationBeschaeftigung
+    organisationPension
+  match unveraendert with
+  | .ja => ja_
+  | .nein => nein_
+  | .offen => if ja_ = nein_ then ja_ else .offen
 
 /-- § 83 Abs 8: Nicht verwandte Person, seit mindestens zehn Monaten im Haushalt, die ein Kind erzieht oder unentgeltlich den
     Haushalt führt, wenn kein arbeitsfähiger Ehegatte oder Partner dort lebt; höchstens eine Person, die Eigenschaft bleibt,
-    auch wenn sie es nicht mehr kann.
+    auch wenn sie es nicht mehr kann. § 314 Abs 3 und 4: Wer am 31. Juli 2006 nach Abs 8 Angehörige war, bleibt es, solange
+    sich der maßgebliche Sachverhalt nicht ändert (unter 27 längstens bis Ende 2009); `bestand2006` ist das Ergebnis von
+    `ASVG.Fortwirkend617.bleibtAngehoerig` (`none`: keine alte Berechtigung oder geänderter Sachverhalt).
+    @key p314/abs3, p314/abs4
     @key p83/abs8/satz1
     @key p83/abs8/lita
     @key p83/abs8/litb
     @key p83/abs8/s1/satz1
     @key p83/abs8/s1/satz2
     @key p83/abs8/s1/satz3 -/
-def haushaltsangehoerig (monate : Nat) (nichtVerwandt erziehtKindOderFuehrtHaushalt arbeitsfaehigerPartnerImHaushalt
-    andereSchonAngehoerig warAngehoerigJetztVerhindert : Wertung) : Wertung :=
-  alle [oder warAngehoerigJetztVerhindert (alle [nichtVerwandt, ofBool (decide (10 ≤ monate)), erziehtKindOderFuehrtHaushalt]),
+def haushaltsangehoerig (bestand2006 : Option Bool) (monate : Nat)
+    (nichtVerwandt erziehtKindOderFuehrtHaushalt arbeitsfaehigerPartnerImHaushalt andereSchonAngehoerig
+    warAngehoerigJetztVerhindert : Wertung) : Wertung :=
+  if bestand2006 = some true then .ja
+  else alle [oder warAngehoerigJetztVerhindert (alle [nichtVerwandt, ofBool (decide (10 ≤ monate)), erziehtKindOderFuehrtHaushalt]),
     nicht arbeitsfaehigerPartnerImHaushalt, nicht andereSchonAngehoerig]
 
 /-- § 83 Abs 8a: Wer eine versicherte Person mit Pflegegeld mindestens Stufe 3 ganz überwiegend, nicht erwerbsmäßig, häuslich
@@ -417,8 +446,8 @@ theorem angehoerige_kreis_und_ausschluss :
     ausgeschlossenNachAbs6 .kindOderWahlkind (fun _ => ja) = nein ∧
     ausgeschlossenNachAbs6 .pflegend (fun g => ofBool (g == .versorgungsleistungKammer)) = ja ∧
     ausgeschlossenNachAbs6 .haushaltsfuehrend (fun _ => nein) = nein ∧
-    haushaltsangehoerig 10 ja ja nein nein nein = ja ∧ haushaltsangehoerig 9 ja ja nein nein nein = nein ∧
-    haushaltsangehoerig 10 ja ja ja nein nein = nein ∧ haushaltsangehoerig 0 nein nein nein nein ja = ja ∧
+    haushaltsangehoerig none 10 ja ja nein nein nein = ja ∧ haushaltsangehoerig none 9 ja ja nein nein nein = nein ∧
+    haushaltsangehoerig none 10 ja ja ja nein nein = nein ∧ haushaltsangehoerig none 0 nein nein nein nein ja = ja ∧
     pflegendeAngehoerige ja 3 ja ja ja = ja ∧ pflegendeAngehoerige ja 2 ja ja ja = nein := by decide
 
 /-! ## § 84: Sonderregel für Pensionisten -/
@@ -655,14 +684,24 @@ theorem gsvg_grenzfaelle :
     nachRuhendmeldung .mutterschaft ja ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ = ja ∧
     hausgemeinschaft nein nein ja = ja ∧ hausgemeinschaft nein ja nein = ja ∧ hausgemeinschaft nein nein nein = nein ∧
     stiefkind true false = true ∧ stiefkind false false = false ∧ stiefkind true true = false ∧
-    auslandsausschluss nein nein ja = ja ∧ auslandsausschluss nein ja nein = ja ∧ auslandsausschluss ja nein nein = ja ∧
-    auslandsausschluss nein nein nein = nein ∧
+    auslandsausschluss false ja nein nein ja nein = ja ∧ auslandsausschluss false ja nein ja nein nein = ja ∧
+    auslandsausschluss false ja ja nein nein nein = ja ∧ auslandsausschluss false ja nein nein nein ja = ja ∧
+    auslandsausschluss false ja nein nein nein nein = nein ∧
+    auslandsausschluss true ja nein ja nein nein = nein ∧ auslandsausschluss true ja nein nein nein ja = nein ∧
+    auslandsausschluss true ja ja nein nein nein = ja ∧ auslandsausschluss true ja nein nein ja nein = ja ∧
+    auslandsausschluss true nein nein ja nein nein = ja ∧ auslandsausschluss true offen nein ja nein nein = offen ∧
+    auslandsausschluss true offen ja nein nein nein = ja ∧
+    auslandsausschluss true nein nein ja nein nein = ja ∧ auslandsausschluss true nein nein nein ja nein = ja ∧
+    auslandsausschluss true nein nein nein nein ja = ja ∧ auslandsausschluss true nein ja nein nein nein = ja ∧
+    auslandsausschluss true nein nein nein nein nein = nein ∧
+    haushaltsangehoerig (some true) 0 nein nein ja ja nein = ja ∧
+    haushaltsangehoerig (some false) 0 nein nein ja ja nein = nein ∧
     ([Ausschlussgrund.berufsgruppeNach5Abs1, .personNach4Abs2Z2, .freiberufler, .pensionNachFsvg1978, .notarversorgung,
       .versorgungsleistungKammer].all fun g =>
         ausgeschlossenNachAbs6 .haushaltsfuehrend (fun x => ofBool (x == g)) == ja) = true ∧
     ausgeschlossenNachAbs6 .ehegatteOderPartner (fun _ => ja) = ja ∧ ausgeschlossenNachAbs6 .pflegend (fun _ => ja) = ja ∧
-    haushaltsangehoerig 10 ja ja nein nein nein = ja ∧ haushaltsangehoerig 10 nein ja nein nein nein = nein ∧
-    haushaltsangehoerig 10 ja nein nein nein nein = nein ∧ haushaltsangehoerig 9 ja ja nein nein nein = nein ∧
+    haushaltsangehoerig none 10 ja ja nein nein nein = ja ∧ haushaltsangehoerig none 10 nein ja nein nein nein = nein ∧
+    haushaltsangehoerig none 10 ja nein nein nein nein = nein ∧ haushaltsangehoerig none 9 ja ja nein nein nein = nein ∧
     pflegendeAngehoerige nein 3 ja ja ja = nein ∧ pflegendeAngehoerige ja 2 ja ja ja = nein ∧
     pflegendeAngehoerige ja 3 nein ja ja = nein ∧ pflegendeAngehoerige ja 3 ja nein ja = nein ∧
     pflegendeAngehoerige ja 3 ja ja nein = nein ∧ pflegendeAngehoerige ja 3 ja ja ja = ja ∧

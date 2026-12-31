@@ -460,6 +460,7 @@ import AustrianLawLean.Alltagsfristen.BgldRPGPlanung
 import AustrianLawLean.Alltagsfristen.BgldWEG
 import AustrianLawLean.Alltagsfristen.BStatG
 import AustrianLawLean.Alltagsfristen.BStFG
+import AustrianLawLean.Alltagsfristen.BSVG1
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -609,6 +610,7 @@ import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
+import AustrianLawLean.Altersgrenzen.BSVG1
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.GSVG1
 import AustrianLawLean.Altersgrenzen.GSVG3
@@ -1335,6 +1337,7 @@ import AustrianLawLean.Betraege.BeschG
 import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.BgldKAG
 import AustrianLawLean.Betraege.BgldLBetrG
+import AustrianLawLean.Betraege.BSVG1
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1665,8 +1668,13 @@ import AustrianLawLean.BStMG.Mautprellerei
 import AustrianLawLean.BStMG.Mautschuldner
 import AustrianLawLean.BStMG.Vignette
 import AustrianLawLean.BStMG.VignetteAuslegung
+import AustrianLawLean.BSVG.Ausnahmen
+import AustrianLawLean.BSVG.BeginnEnde
 import AustrianLawLean.BSVG.Beitrag
 import AustrianLawLean.BSVG.Beitragsgrundlage
+import AustrianLawLean.BSVG.Freiwillig
+import AustrianLawLean.BSVG.Meldung
+import AustrianLawLean.BSVG.Pflicht
 import AustrianLawLean.BTVG.Gesetzeskopf
 import AustrianLawLean.BTVG.Haftung
 import AustrianLawLean.BTVG.Ratenplan
@@ -2678,6 +2686,7 @@ import AustrianLawLean.Fragen.Bauen
 import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
+import AustrianLawLean.Fragen.Bauernversicherung
 import AustrianLawLean.Fragen.Baulaerm
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.Fragen.Bauprodukte
@@ -2937,6 +2946,7 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichAltfaelle
 import AustrianLawLean.Fragen.GewerblichAusgleichszulageReha
 import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
@@ -4317,9 +4327,11 @@ import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GSVG.Sozialhilfeersatz
 import AustrianLawLean.GSVG.TraegerBeziehungen
 import AustrianLawLean.GSVG.UebergangAlter
+import AustrianLawLean.GSVG.UebergangBeitrag
 import AustrianLawLean.GSVG.UebergangLeistung
 import AustrianLawLean.GSVG.UebergangPension
 import AustrianLawLean.GSVG.UebergangPflicht
+import AustrianLawLean.GSVG.UebergangSpaet
 import AustrianLawLean.GSVG.UebergangVersicherung
 import AustrianLawLean.GSVG.Verfahren
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
@@ -5287,6 +5299,7 @@ import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.BgldKJHEV
 import AustrianLawLean.Meldepflichten.BgldLBetrG
+import AustrianLawLean.Meldepflichten.BSVG1
 import AustrianLawLean.Meldepflichten.DevG
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
