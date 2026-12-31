@@ -211,7 +211,10 @@ def ausgenommen (ende : Datum) : Ende → Bool
 @key 10001585/p29/abs1/s1
 @key 10001585/p29/abs1/z1
 @key 10001585/p29/abs1/z2
-@nicht-modelliert 10001585/p29/abs3: Die Hereinbringung richtet sich nach § 55 HGG 2001, das nicht modelliert ist. -/
+@nicht-modelliert 10001585/p29/abs3: Die Hereinbringung richtet sich nach § 55 HGG 2001, das nicht modelliert ist.
+@nicht-modelliert 10001585/p34/abs1: Übergangsrecht für vor dem 1. Jänner 2012 Entsandte; die früheren Fassungen rechnet diese Funktion nicht nach
+dem Tag der Entsendung.
+@nicht-modelliert 10001585/p34/abs2: Wirkt nur auf die Anwendbarkeit des Abs 1 bei verlängerten Entsendungen. -/
 def rueckerstattung (v : Verlauf) : Rueckerstattung :=
   if Datum.lt v.ende giltAb25 then .nichtModelliert
   else if (!v.einsatzGeleistet && decide (0 < v.einsatzMonate)) || decide (v.seitBeginn < v.seitLetztemEinsatz) then .unmoeglich
