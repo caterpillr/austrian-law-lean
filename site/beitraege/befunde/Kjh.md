@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Kärnten: Fristen für Fachkräfte ohne Erfahrung.** Wer ohne Erfahrung in der Kinder- und Jugendhilfe arbeitet, hat drei Jahre ab Aufnahme für 100 Einheiten; am Jahrestag selbst ist das Ende offen, weil die Verordnung Wochenenden und Feiertage nicht regelt. **Salzburg: Plätze und Fläche.** Eine Wohngemeinschaft braucht acht Betreuungsplätze; weniger nur in ländlichen Gebieten mit Bedarf, und über 30 m² je Bewohnerin oder Bewohner entscheidet der Wohnungsaufwand nach § 13, der nicht gerechnet ist.

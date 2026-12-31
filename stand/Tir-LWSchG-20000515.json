@@ -1,0 +1,37 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000515",
+  "indizes": [
+    "5025 Land- und forstw. Schule"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40053034",
+      "hash": "sha256:939f527494e1b52d29f8a4040c620e428a5864416faa7229947a24c18337e495",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40043190",
+      "hash": "sha256:7070e29ce98b195c3ce10306c397debbc71245da26042788fbdebc3b7d00aef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    }
+  ]
+}
