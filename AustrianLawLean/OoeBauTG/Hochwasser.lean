@@ -63,6 +63,10 @@ Entscheidung ist im Modell verwertet.
   jedes `mangel` gilt vorbehaltlich eines solchen Bescheids.
 * Abs 3 Satz 2 und 3 (Auflagen, Bedingungen, Bebauungsplan); Abs 4 Z 1 bis 3 (Abdichtung, Schutzeinrichtungen, Baustoffe) und Abs 5
   Z 2 (wasserbeständige Baustoffe) als Prüfung; ob eine Lage im Abflussbereich oder in der Gefahrenzone liegt (Eingabe).
+
+## Stellen ohne Modell
+
+@nicht-modelliert 20000726/p47/abs3: Begriff „ausreichender Hochwasserschutz“ und Sicherstellung durch Auflagen oder Bebauungsplan; die Maße stehen in Abs 4 und 5
 -/
 
 -- Modultabelle: Oö. BauTG § 47 (Hochwasserschutz bei Neu-, Zu- und Umbau, Ausnahmen, 50 cm Fußbodenhöhe, Schutzdämme) | `nebengebaeude_grenze`, `schutzdamm_grenze`, `wohnraum_genau`

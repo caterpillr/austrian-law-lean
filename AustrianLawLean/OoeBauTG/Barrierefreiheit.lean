@@ -54,6 +54,11 @@ Oberösterreich) ergaben nichts zur Barrierefreiheit. Keine Entscheidung ist im 
 * Abs 2 letzter Halbsatz (Aufzug nach § 25 Abs 3, Modul `Aufzug`); Abs 5 (die vier Anforderungen, keine Zahlen: Mindestbreiten
   und Zahl der Sanitärräume stehen in Verordnungen) und Abs 6 (Bauten für Menschen mit Behinderungen: Art der Beeinträchtigung).
 * Bauerleichterungen nach § 53 Abs 1 Z 6 und Abs 3 (Ausnahmen der Baubehörde im Einzelfall): jede Pflicht gilt vorbehaltlich eines solchen Bescheids.
+
+## Stellen ohne Modell
+
+@nicht-modelliert 20000726/p31/abs5: Ausführungsanforderungen (Eingang, Verbindungswege, Breiten, Sanitärräume) mit technischen Maßen außerhalb des Gesetzes, noch nicht modelliert
+@nicht-modelliert 20000726/p31/abs6: Anforderung an Anlagen für Menschen mit Beeinträchtigungen, richtet sich nach der Art der Beeinträchtigung, noch nicht modelliert
 -/
 
 -- Modultabelle: Oö. BauTG § 31 (barrierefreie Bauwerke mit Schwellen, anpassbarer Wohnbau, anpassbare Arbeitsstätte, Geltung beim Umbau) | `schwellen_genau`, `anpassbar_ab_vier`, `umbau_nur_betroffene_teile`
