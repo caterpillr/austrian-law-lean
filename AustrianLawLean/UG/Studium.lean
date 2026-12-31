@@ -85,17 +85,32 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 
 ## Nicht modelliert
 
-* § 51 (Begriffe), § 54 Abs 1, 4 ff (Studienarten, Gruppen), § 63 und § 64 (Zulassung, allgemeine
-  und besondere Universitätsreife, Sprachkenntnisse), § 61 Abs 2 bis 4 (Ausnahmefristen, Gruppen).
-* Die Studienverpflichtung nach § 59b (Vereinbarung über die Studienleistung), die Beurlaubung selbst
-  (§ 67) und die Wirkung der Beurlaubung auf die StEOP.
-* § 68 Abs 1 Z 3 und Z 7 mit den Wiederholungen: siehe `UG/Pruefungen.lean`. Befristete Zulassung,
-  Satzungsregeln der Künstleruniversitäten (§ 68 Abs 2), Ausschluss nach Z 8 (Bescheid).
+* @nicht-modelliert 20002128/p54/abs1: Einrichtungsberechtigung der Universitäten und Zuordnung zu den Studiengruppen.
+* @nicht-modelliert 20002128/p54/abs2/satz1: Vorgabe für neu einzurichtende Studien.
+* @nicht-modelliert 20002128/p54/abs2/satz2: Angabe des Umfangs in ECTS, Formvorschrift für Curricula.
+* @nicht-modelliert 20002128/p54/abs3/satz3: Gutachten zur Beschäftigungsfähigkeit; die Ausnahme ist als Eingabe gerechnet.
+* @nicht-modelliert 20002128/p54/abs3/satz4: Sonderrahmen für Human- und Zahnmedizin, hier nicht gerechnet.
+* @nicht-modelliert 20002128/p54/abs3/satz5: Verweis auf das Berufsrecht.
+* @nicht-modelliert 20002128/p54/abs3/satz6: Niedrigere Untergrenze für den Master nach einem Bachelor mit 240 ECTS, hier nicht gerechnet.
+* @nicht-modelliert 20002128/p54/abs3/satz7: Sonderregel für das Bachelorstudium Lehramt, hier nicht gerechnet.
+* @nicht-modelliert 20002128/p54/abs3/satz8: Untergrenze für den Master Lehramt, hier nicht gerechnet.
+* @nicht-modelliert 20002128/p54/abs3/satz9: Berücksichtigung der Schulaufgaben, ohne Kriterium.
+* @nicht-modelliert 20002128/p54/abs4: Mindestdauer der Doktoratsstudien, Vorgabe für die Curricula.
+* @nicht-modelliert 20002128/p54/abs4a: Dauer und Zwischenabschluss der kombinierten Studien, Vorgabe für die Curricula.
+* @nicht-modelliert 20002128/p54/abs5: Aufbau der Lehramtsstudien, Vorgabe für die Curricula.
+* @nicht-modelliert 20002128/p54/abs7: Zulässigkeit gemeinsamer Studien ohne Rechtsfolge für Studierende.
+* @nicht-modelliert 20002128/p54/abs8: Organisationsvorgabe für Lehramtsangebote.
+
+* Was hier fehlt, steht in eigenen Modulen: §§ 51 bis 53 und 59 in `UG/Studierende.lean`, §§ 60 bis 62 in
+  `UG/Zulassung.lean`, §§ 63 und 63a in `UG/Zulassungsvoraussetzungen.lean`, §§ 64 bis 65b in
+  `UG/Universitaetsreife.lean`, §§ 59a, 59b, 66, 67 und 68 (Beurlaubung, Mitteilung, Satzung der
+  Kunstuniversitäten) in `UG/Beurlaubung.lean`, § 68 Abs 1 Z 3 und Z 7 in `UG/Pruefungen.lean`.
+* Befristete Zulassung und Ausschluss nach § 68 Abs 1 Z 8 (Bescheid) sind hier nur als Gründe gezählt.
 * Doktoratsstudien (keine ECTS-Angabe nach § 54 Abs 2, keine Mindeststudienleistung).
 * Übergangsrecht: Nach § 143 Abs 78 UG sind § 59a, § 59b und § 68 Abs 1 Z 2a nur auf Studierende
   anzuwenden, die ab dem Wintersemester 2022/23 zu einem Bachelor- oder Diplomstudium zugelassen wurden.
-  Wer früher zugelassen wurde, unterliegt der Mindeststudienleistung nicht; das Modell setzt eine
-  Zulassung ab dem Wintersemester 2022/23 voraus (der Fall 2.2 spielt 2025/27).
+  Die Funktionen dieses Moduls setzen eine solche Zulassung voraus; `UG.Beurlaubung.mindestleistungGilt`
+  prüft das Studienjahr.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -123,7 +138,8 @@ inductive Semesterart where
   deriving DecidableEq, Repr
 
 /-- § 61 Abs 1 Satz 4: Ende der allgemeinen Zulassungsfrist für Bachelor- und Diplomstudien
-    (5. September bzw. 5. Februar). -/
+    (5. September bzw. 5. Februar).
+    * @key 20002128/p61/abs1/satz4 -/
 def zulassungsfristEnde : Semesterart → Tag
   | .winter => ⟨9, 5⟩
   | .sommer => ⟨2, 5⟩
@@ -134,13 +150,15 @@ def nachfristEnde : Semesterart → Tag
   | .winter => ⟨10, 31⟩
   | .sommer => ⟨3, 31⟩
 
-/-- § 59a Abs 4: Tag, mit dem die Zulassung erlischt (1. November bzw. 1. April). -/
+/-- § 59a Abs 4: Tag, mit dem die Zulassung erlischt (1. November bzw. 1. April).
+    * @key 20002128/p59a/abs4 -/
 def erloeschenAm : Semesterart → Tag
   | .winter => ⟨11, 1⟩
   | .sommer => ⟨4, 1⟩
 
 /-- § 59a Abs 2 Satz 1: Eine Leistung ist rechtzeitig, wenn sie spätestens am letzten Tag der
-    Nachfrist erbracht wurde (Annahme: das Datum liegt nach dem Ende des vierten Semesters). -/
+    Nachfrist erbracht wurde (Annahme: das Datum liegt nach dem Ende des vierten Semesters).
+    * @key 20002128/p59a/abs2/satz1 -/
 def rechtzeitig (s : Semesterart) (t : Tag) : Bool := t.le (nachfristEnde s)
 
 /-! ## ECTS (§ 54 Abs 2 und 3) -/
@@ -148,7 +166,8 @@ def rechtzeitig (s : Semesterart) (t : Tag) : Bool := t.le (nachfristEnde s)
 /-- § 54 Abs 2: Echtstunden je ECTS-Punkt (1 500 Stunden für 60 Punkte). -/
 def echtstundenProEcts : Nat := 1500 / 60
 
-/-- Arbeitspensum in Echtstunden für `ects` Anrechnungspunkte (§ 54 Abs 2). -/
+/-- Arbeitspensum in Echtstunden für `ects` Anrechnungspunkte (§ 54 Abs 2).
+    * @key 20002128/p54/abs2/satz3 -/
 def echtstunden (ects : Nat) : Nat := ects * echtstundenProEcts
 
 /-- Studienart, soweit § 54 Abs 3 einen Umfang vorschreibt. -/
@@ -159,7 +178,10 @@ inductive Studienart where
 
 /-- § 54 Abs 3: Zulässiger Umfang. Bachelor 180, in Ausnahmefällen (Beschäftigungsfähigkeit,
     Gutachten) bis 240; Master mindestens 120. `ausnahme` ist ein Parameter (Gutachten, internationale
-    Vergleichbarkeit). Humanmedizin und andere Sonderfälle sind nicht modelliert. -/
+    Vergleichbarkeit). Gerechnet ist nur der Regelfall der Sätze 1 und 2; `false` heißt nicht, dass ein Umfang
+    verboten ist: Humanmedizin, Lehramt und Master nach einem Bachelor mit 240 ECTS haben eigene Regeln.
+    * @key 20002128/p54/abs3/satz1
+    * @key 20002128/p54/abs3/satz2 -/
 def umfangZulaessig (art : Studienart) (ects : Nat) (ausnahme : Bool) : Bool :=
   match art with
   | .bachelor => decide (ects = 180) || (ausnahme && decide (180 < ects ∧ ects ≤ 240))
@@ -178,7 +200,8 @@ structure Semester where
   deriving DecidableEq, Repr
 
 /-- § 59a Abs 1 und 3: Zahl der Semester, die in die ersten vier einzurechnen sind (nicht
-    beurlaubt). -/
+    beurlaubt).
+    * @key 20002128/p59a/abs3 -/
 def zaehlendeSemester (l : List Semester) : Nat :=
   (l.filter fun s => !s.beurlaubt).length
 
@@ -195,7 +218,9 @@ structure Leistung where
   deriving DecidableEq, Repr
 
 /-- § 59a Abs 1 und 2: Die Leistung zählt, wenn sie rechtzeitig erbracht wurde und, bei einer
-    Anerkennung, in den Semestern erbracht wurde. -/
+    Anerkennung, in den Semestern erbracht wurde.
+    * @key 20002128/p59a/abs1/satz2
+    * @key 20002128/p59a/abs2/satz2 -/
 def Leistung.zaehlt (l : Leistung) : Bool :=
   l.rechtzeitig && (!l.anerkannt || l.waehrendDerSemester)
 
@@ -220,7 +245,8 @@ inductive MindestStatus where
   deriving DecidableEq, Repr
 
 /-- Erlischt die Zulassung nach § 59a Abs 4? Vier zählende Semester sind vorbei und weniger als
-    16 ECTS erbracht, keine Behinderung nach Abs 5. -/
+    16 ECTS erbracht, keine Behinderung nach Abs 5.
+    * @key 20002128/p59a/abs5 -/
 def erlischt (semester ects : Nat) (behinderung : Bool) : Bool :=
   !behinderung && decide (4 ≤ semester) && decide (ects < mindestEcts)
 
@@ -304,7 +330,8 @@ example :
 
 /-! ## Studieneingangs- und Orientierungsphase (§ 66) -/
 
-/-- § 66 Abs 1 Satz 2: Die StEOP umfasst mindestens 8 und höchstens 20 ECTS. -/
+/-- § 66 Abs 1 Satz 2: Die StEOP umfasst mindestens 8 und höchstens 20 ECTS.
+    * @key 20002128/p66/abs1/satz2 -/
 def steopUmfangZulaessig (ects : Nat) : Bool := decide (8 ≤ ects ∧ ects ≤ 20)
 
 /-- § 66 Abs 3: Weiterführende Lehrveranstaltungen bis 22 ECTS dürfen vor der vollständigen
@@ -364,7 +391,15 @@ structure Lage where
 
 /-- § 68 Abs 1: Erster zutreffender Erlöschensgrund in der Reihenfolge des Gesetzes; `none`, wenn
     keiner der modellierten Gründe vorliegt (das heißt nicht, dass die Zulassung sicher besteht:
-    die nicht modellierten Gründe bleiben offen). -/
+    die nicht modellierten Gründe bleiben offen).
+    * @key 20002128/p68/abs1/satz1
+    * @key 20002128/p68/abs1/z1
+    * @key 20002128/p68/abs1/z2
+    * @key 20002128/p68/abs1/z2a
+    * @key 20002128/p68/abs1/z5
+    * @key 20002128/p68/abs1/z6
+    * @key 20002128/p68/abs1/z7
+    * @key 20002128/p68/abs1/z8 -/
 def erloeschensgrund (l : Lage) : Option Grund :=
   if l.abgemeldet then some .abmeldung
   else if l.meldungUnterlassen then some .meldungUnterlassen

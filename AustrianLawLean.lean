@@ -565,6 +565,7 @@ import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
+import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
@@ -3615,6 +3616,8 @@ import AustrianLawLean.Fragen.ZiviltechnikerAusuebung
 import AustrianLawLean.Fragen.ZulagenBund
 import AustrianLawLean.Fragen.ZulagenBundRest
 import AustrianLawLean.Fragen.Zulassung
+import AustrianLawLean.Fragen.ZulassungUndBeurlaubung
+import AustrianLawLean.Fragen.ZulassungVoraussetzungen
 import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
 import AustrianLawLean.FreiwG.Fahrtkosten
@@ -7385,10 +7388,15 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UeberbrG.Anspruch
 import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
+import AustrianLawLean.UG.Beurlaubung
 import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
+import AustrianLawLean.UG.Studierende
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UG.Universitaetsreife
+import AustrianLawLean.UG.Zulassung
+import AustrianLawLean.UG.Zulassungsvoraussetzungen
 import AustrianLawLean.UGB.Ablieferungshindernisse
 import AustrianLawLean.UGB.AbnahmeStueckgueterHaftungVerfrachter
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
