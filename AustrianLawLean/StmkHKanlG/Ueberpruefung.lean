@@ -79,7 +79,6 @@ nicht verglichen.
 @nicht-modelliert 20001304/p24/abs4: Antrag auf Ausnahme und vorzulegende Nachweise; Verfahrenspflicht.
 @nicht-modelliert 20001304/p24/abs5: Bescheid und Erfassung in der Datenbank; nur die Bescheid-Eingabe ist modelliert.
 
-@nicht-modelliert 20001304/p24a: Inspektion von Klimaanlagen und ihre Ausnahme; nicht modelliert.
 
 ## Rechtsprechung
 

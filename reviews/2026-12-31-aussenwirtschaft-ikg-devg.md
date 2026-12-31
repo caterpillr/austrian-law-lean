@@ -98,7 +98,7 @@ jetzt `InvKG/Genehmigungspflicht.lean`, `DevG/Inlaender.lean` und `Fragen/Aussen
 | 3, 4 | Antworten auf den Beispielfall und die Monatslesart beschränkt. |
 | 5 | Satz auf `genehmigungspflicht` umgestellt. |
 | 6 | Auf das tatsächlich Gesuchte eingeschränkt. |
-| 7 | Sätze `ausschluesse`, `entgegenstehen`, `unmoegliche_uebertragung_offen`, `unternehmen_ohne_zusatzbedingung`. |
+| 7 | Sätze `invkg_ausschluesse`, `entgegenstehen`, `unmoegliche_uebertragung_offen`, `unternehmen_ohne_zusatzbedingung`. |
 | 8, 10 | Wortlaut berichtigt. |
 | 9 | Gegenlesart bei `artWert`, Unterschied im Satz. |
 | 11 | Allgemeiner Satz mit Beispiel; Beispiel ergänzt. |

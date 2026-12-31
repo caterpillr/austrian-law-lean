@@ -465,7 +465,7 @@ theorem unternehmen_ohne_zusatzbedingung :
 
 /-- Feststehende Ausschlüsse: keine Tätigkeit in der Anlage und keine ausländische Person ergeben `nein`; Teil 1 ohne
 Tätigkeit in der Anlage widerspricht sich (`offen`). -/
-theorem ausschluesse :
+theorem invkg_ausschluesse :
     genehmigungspflicht { beispielDreissig with anlageTaetig := false } = .nein ∧
     genehmigungspflicht { beispielDreissig with auslaendisch := false } = .nein ∧
     genehmigungspflicht { beispielDreissig with anlageTaetig := false, teil1 := true } = .offen := by
