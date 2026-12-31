@@ -2567,6 +2567,7 @@ import AustrianLawLean.Fragen.CampingplatzBgld
 import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
+import AustrianLawLean.Fragen.ChancengleichheitKaernten
 import AustrianLawLean.Fragen.ChancengleichheitLaender
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
@@ -4590,7 +4591,11 @@ import AustrianLawLean.KtnBStG.Strafen
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnBuG.Betrieb
+import AustrianLawLean.KtnChancG.Einkommen
+import AustrianLawLean.KtnChancG.Ersatz
+import AustrianLawLean.KtnChancG.Kuerzung
 import AustrianLawLean.KtnChancG.Leistungen
+import AustrianLawLean.KtnChancG.Pflichten
 import AustrianLawLean.KtnChancG.Verlegung
 import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung

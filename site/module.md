@@ -3559,7 +3559,11 @@
 | [`KtnBStG/Totenbeschau.lean`](AustrianLawLean/KtnBStG/Totenbeschau.lean) | §§ 2, 3, 6, 8, 10, 14 Abs 6, 15, 16, 23a K-BStG (Kärnten) | `litD_in_litB`, `ein_nein_genuegt` |
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
 | [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
+| [`KtnChancG/Einkommen.lean`](AustrianLawLean/KtnChancG/Einkommen.lean) | § 6 Abs 4 lit f, g, Abs 4a, 8, 8a K-ChG: Freibeträge für Einkommen und Vermögen | `ersparnisse_unter_freibetrag`, `stationaer_vermoegen_frei` |
+| [`KtnChancG/Ersatz.lean`](AustrianLawLean/KtnChancG/Ersatz.lean) | §§ 19, 19a, 20 K-ChG: Kostenersatz, Erben, Geschenknehmer, Fristen | `erben_hoechstens_nachlass`, `litd_keine_frist` |
+| [`KtnChancG/Kuerzung.lean`](AustrianLawLean/KtnChancG/Kuerzung.lean) | § 6a K-ChG: Kürzung der Hilfe zum Lebensunterhalt | `ohne_ermahnung_keine_kuerzung`, `schenkung_hoechstens_ein_viertel` |
 | [`KtnChancG/Leistungen.lean`](AustrianLawLean/KtnChancG/Leistungen.lean) | §§ 5, 7 Abs 9, 8 Abs 2 K-ChG: Personen, Mindestbetrag, Prozentsätze | `mindestbetrag_unter_fuenf_euro`, `anteil_exakt` |
+| [`KtnChancG/Pflichten.lean`](AustrianLawLean/KtnChancG/Pflichten.lean) | §§ 25, 26, 27, 29, 29a, 50 K-ChG: Anzeige, Einstellung, Rückerstattung, Strafen | `gerichtlich_strafbar_keine_uebertretung`, `ohne_verletzung_keine_rueckerstattung` |
 | [`KtnChancG/Verlegung.lean`](AustrianLawLean/KtnChancG/Verlegung.lean) | § 5 Abs 8, 9, 11, 13 K-ChG: Leistung nach Verlegung aus Kärnten | `wegzug_ohne_gegenseitigkeit` |
 | [`KtnCPG/Betrieb.lean`](AustrianLawLean/KtnCPG/Betrieb.lean) | §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_ktncpg`, `platzordnung_mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr` |
 | [`KtnCPG/Bewilligung.lean`](AustrianLawLean/KtnCPG/Bewilligung.lean) | §§ 1 Abs 1, 10, 14 Abs 1, 15 Abs 1 K-CPG, VwGH 2011/06/0159 | `bewilligung_grenze`, `bewilligung_monoton`, `dauer_grenzen`, `dauer_hoechstens_sechs`, `strafe_grenze` |
