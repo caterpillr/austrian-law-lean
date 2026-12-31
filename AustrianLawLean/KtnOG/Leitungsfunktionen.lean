@@ -14,6 +14,7 @@ Dokumentnummern: § 6 `LKT40018542` (1. 1. 2024), § 12 `LKT40011316` (22. 3. 20
 @nicht-modelliert 10000149/p14/abs3: entfallen.
 @nicht-modelliert 10000149/p14/abs4: Inhalt der Ausschreibung.
 @nicht-modelliert 10000149/p14/abs7: Inhalt des Anforderungsprofils.
+@nicht-modelliert 10000149/p14/abs6: Ausschluss vom Verfahren; steht in `KtnOG.Objektivierung.einbeziehung`.
 @nicht-modelliert 10000149/p15/abs3: Maßstab der Gutachter (Anforderungsprofil).
 @nicht-modelliert 10000149/p15/abs4: Gestaltung der schriftlichen Arbeit.
 @nicht-modelliert 10000149/p15/abs6: Reihung und Begründung; die Reihung an erster Stelle geht in `empfehlungLeitung` ein.
@@ -23,6 +24,12 @@ Dokumentnummern: § 6 `LKT40018542` (1. 1. 2024), § 12 `LKT40011316` (22. 3. 20
 @nicht-modelliert 10000149/p17/abs1: entfallen.
 @nicht-modelliert 10000149/p17/abs3: Leistungsfeststellung und Abberufung nach dem Dienstrecht bleiben unberührt.
 @nicht-modelliert 10000149/p18/abs3: Weisungsfreiheit und Abberufung der Gutachter.
+@nicht-modelliert 10000149/p16/abs3/satz1-3: kein Rechtsanspruch auf Betrauung und keine Parteistellung.
+@nicht-modelliert 10000149/p16/abs4/satz3: Dauer des neuen Dienstverhältnisses wie die Betrauung.
+@nicht-modelliert 10000149/p21/abs1: Geltung für die KABEG und Zuständigkeit ihres Vorstands.
+@nicht-modelliert 10000149/p23/abs1: § 22 gilt für Gesundheitsberufe nicht.
+@nicht-modelliert 10000149/p23/abs2: Bedacht auf das Verfahren und Auswahl der bestgeeigneten Person, eine Wertung ohne Zahl oder Frist.
+@nicht-modelliert 10000149/p23/abs7: Berichtspflicht an Landesregierung, Aufsichtsrat und Landtag ohne Frist.
 
 Keine Rechtsauskunft. Siehe README.
 
