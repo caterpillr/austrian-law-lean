@@ -25,3 +25,8 @@ GSVG §§ 2 bis 14h, 18 und 20 bis 23; § 1 der Verordnung BGBl. II Nr. 471/2005
 Die im Paketbericht genannten Lesarten (Toleranz bei der Umsatzgrenze, frühere Jahre ab 57, Fristende an freien Tagen).
 
 Keine Rechtsauskunft.
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `949cd4fa6`: alle Spalten 0 (17 von 17). Im ersten Lauf war ein Suchbegriff in
+`NOeLWO/Ermittlung.lean` als Zitat ausgezeichnet; das ist behoben und hat mit dem GSVG nichts zu tun.
