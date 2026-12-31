@@ -1,3 +1,3 @@
-## Behörde und Steuer
+### Wahlen, Zivildienst, Gewerbe und Weiteres
 | Kärnten, Gemeindejagd: als Grundeigentümer Einwendungen gegen die freihändige Verpachtung erheben (beim Gemeindeamt) | 2 Wochen | Kundmachung beim Gemeindeamt | nicht sicher, früher handeln | Ohne rechtzeitige Einwendungen keine Beschwerde gegen die Genehmigung | [§ 33 Abs 5 K-JG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020191/LKT40020191.html) · [Modell](AustrianLawLean/KtnJG/Verwertung.lean) |
 | Kärnten, Gemeindejagd: Beschwerde gegen die Abrechnung der Pachterträge | 2 Wochen | Kundmachung beim Gemeindeamt | nicht sicher, früher handeln | Spätere Beschwerden sind verfristet | [§ 35 Abs 3 K-JG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020192/LKT40020192.html) · [Modell](AustrianLawLean/KtnJG/Verwertung.lean) |

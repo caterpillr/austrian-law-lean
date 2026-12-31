@@ -7,6 +7,11 @@ import AustrianLawLean.KtnJG.Verwertung
 Zwei Zeilen der Fristen-Seite: Einwendungen gegen die freihändige Verpachtung und Beschwerde gegen die Abrechnung, je zwei Wochen.
 Fällt das Ende auf einen freien Tag, führt die Seite die Verschiebung als nicht sicher.
 
+## Geltungsbeginn
+
+§§ 33 und 35 K-JG in der Fassung seit 18. März 2025 (§ 33 `LKT40020191`, § 35 `LKT40020192`). Die Zeile nennt die Dauer dieser Fassung;
+den Tag prüfen die Funktionen in `KtnJG.Verwertung`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Kärnten, Gemeindejagd (§§ 33, 35 K-JG) | `ktnjg_fristen_zwei_wochen`

@@ -6,6 +6,10 @@ import AustrianLawLean.StmkHKanlG.Ueberpruefung
 
 Die Zeile der Fristen-Seite nennt die Obergrenze der Frist, die im Prüfprotokoll gesetzt wird. Ihr Ende wird nicht gerechnet.
 
+## Geltungsbeginn
+
+§ 23 StHKanlG 2021 (`LST40023406`) seit 8. Oktober 2021. Für frühere Tage sagt die Zeile nichts.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Steiermark, Mängelfrist bei Heizungen (§ 23 StHKanlG) | `stmk_maengelfrist_acht_wochen`
