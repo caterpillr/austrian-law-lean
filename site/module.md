@@ -3497,6 +3497,8 @@
 | [`KrntTBWG/Terminals.lean`](AustrianLawLean/KrntTBWG/Terminals.lean) | §§ 9a Abs 5, 12g K-TBWG (Genehmigungsfiktion, Verjährung) | `fiktion_nur_vollstaendig` |
 | [`KrntTBWG/Voraussetzungen.lean`](AustrianLawLean/KrntTBWG/Voraussetzungen.lean) | §§ 1, 4, 5, 6 K-TBWG (Zuverlässigkeit, Befähigung, Erlöschen, Anzeige) | `drei_frische_strafen`, `befaehigung_studium` |
 | [`KrntTBWG/Wettschutz.lean`](AustrianLawLean/KrntTBWG/Wettschutz.lean) | §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung` |
+| [`KrntVStR/Gemeinderat.lean`](AustrianLawLean/KrntVStR/Gemeinderat.lean) | §§ 19 Abs 1, 20 Abs 2, 21 Abs 1, 23 Abs 1, 25 Abs 1 und 8 K-VStR | `aufloesung_ja_mehr_als_halbe`, `stadtsenat_acht_ohne_anspruch` |
+| [`KrntVStR/Sitzung.lean`](AustrianLawLean/KrntVStR/Sitzung.lean) | §§ 36 Abs 1 und 2, 38, 39 K-VStR | `zweite_schon_bei_23`, `beschlussfaehigErsteW_mono` |
 | [`KrntWegfreiheitG/Wegfreiheit.lean`](AustrianLawLean/KrntWegfreiheitG/Wegfreiheit.lean) | § 2 Gesetz über die Wegfreiheit im Berglande (Kärnten) | `zu_lange_treibjagd_nein`, `sommer_zweite_sperre_nein`, `sperre_nach_der_jagd_nein` |
 | [`KryptowaehrungsVO/Anschaffungskosten.lean`](AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean) | §§ 1 bis 7 KryptowährungsVO, § 27a Abs 4 Z 3a EStG | `verkauf_erhaelt_kosten`, `verkauf_alles_verbraucht_alles`, `beispiel_durchschnitt` |
 | [`KSchG/Angeld.lean`](AustrianLawLean/KSchG/Angeld.lean) | § 7 KSchG, §§ 908, 909, 1336 ABGB, OGH RS0118732, RS0120185, RS0125848, RS0127531 | `erwiesen_nie_ueber_vereinbart`, `ganz_erlassen_moeglich`, `massstab_reugeld_werkvertrag`, `reurecht_unternehmer_keine_analogie` |
@@ -6420,6 +6422,7 @@
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
 | [`VlbgPKSG/Entschaedigung.lean`](AustrianLawLean/VlbgPKSG/Entschaedigung.lean) | § 5a und § 13 Abs 2 Vorarlberger Patienten- und Klientenschutzgesetz (Entschädigung, Grenzen 5 000 und 45 000 Euro, Sperre, Rückzahlung) | `beispiel_vlbg_hoechstgrenze`, `beispiel_vlbg_schaden_vor_2001` |
 | [`VlbgSAG/Ablosung.lean`](AustrianLawLean/VlbgSAG/Ablosung.lean) | §§ 2, 5, 8 Abs 3, 6 und 7, 14, 15 Abs 1 und 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Genehmigung, Fristen und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste` |
+| [`VlbgSportbeirat/Statut.lean`](AustrianLawLean/VlbgSportbeirat/Statut.lean) | §§ 4 Abs 2, 5, 7 des Sportbeirat-Statuts Vorarlberg | `sitze_grenzen`, `sitze_monoton` |
 | [`VlbgTZG/Besamung.lean`](AustrianLawLean/VlbgTZG/Besamung.lean) | §§ 12, 13, 27 Tierzuchtgesetz (Vorarlberg) (Besamende Personen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung, vorübergehende Tätigkeit) | `eigenbestand_fremd` |
 | [`VlbgTZG/Strafen.lean`](AustrianLawLean/VlbgTZG/Strafen.lean) | § 26 Vlbg. TZG (Strafrahmen, Bezirkshauptmannschaft, Versuch) | `strafparagraph` |
 | [`VlbgTZG/Zucht.lean`](AustrianLawLean/VlbgTZG/Zucht.lean) | §§ 3, 7, 10 Tierzuchtgesetz (Vorarlberg) (Anerkennung, Zustimmung durch Schweigen, Umlage, Belegschein) | `umlageCent_le` |

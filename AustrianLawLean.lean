@@ -3199,6 +3199,7 @@ import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
+import AustrianLawLean.Fragen.Stadtrechte
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.StatistikGeodaten1
@@ -4534,6 +4535,8 @@ import AustrianLawLean.KrntTBWG.Strafen
 import AustrianLawLean.KrntTBWG.Terminals
 import AustrianLawLean.KrntTBWG.Voraussetzungen
 import AustrianLawLean.KrntTBWG.Wettschutz
+import AustrianLawLean.KrntVStR.Gemeinderat
+import AustrianLawLean.KrntVStR.Sitzung
 import AustrianLawLean.KrntWegfreiheitG.Wegfreiheit
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
@@ -7491,6 +7494,7 @@ import AustrianLawLean.VlbgPflSchG.Bewilligung
 import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
 import AustrianLawLean.VlbgSAG.Ablosung
+import AustrianLawLean.VlbgSportbeirat.Statut
 import AustrianLawLean.VlbgTZG.Besamung
 import AustrianLawLean.VlbgTZG.Strafen
 import AustrianLawLean.VlbgTZG.Zucht
