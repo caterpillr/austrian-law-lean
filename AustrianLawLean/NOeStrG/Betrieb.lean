@@ -48,8 +48,9 @@ durchsucht. Die Befunde stützen sich auf den Wortlaut.
 
 * @nicht-modelliert 20000791/p8/abs1: Begriffsbestimmung der Wintersperre.
 * @nicht-modelliert 20000791/p8a/abs2: Zweckbindung der Daten.
-* @nicht-modelliert 20000791/p8a/abs7: Sicherung gegen Zugriff; nur die Protokollpflicht ist gerechnet (`protokollPflicht`).
-* @nicht-modelliert 20000791/p8a/abs8: Die Überwachung ist erkennbar zu machen.
+* @nicht-modelliert 20000791/p8a/abs7: Sicherung gegen Zugriff und Inhalt des Protokolls; nur die Protokollpflicht ist gerechnet
+  (`protokollPflicht`). Im RIS-Text steht Abs 8 (die Überwachung ist erkennbar zu machen) im selben Absatz; auch er ist nicht
+  gerechnet.
 * @nicht-modelliert 20000791/p8a/abs9: Übertragung an Dritte.
 * Datenschutzrecht außerhalb dieses Gesetzes (DSGVO, DSG).
 -/

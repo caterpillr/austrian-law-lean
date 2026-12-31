@@ -53,6 +53,9 @@ nicht durchsucht. Die Befunde stützen sich auf den Wortlaut.
 
 * @nicht-modelliert 20000791/p10/abs3: Kosten gehören nicht zur Straßenbaulast und stehen gesondert im Voranschlag (Haushaltsrecht).
 * @nicht-modelliert 20000791/p10/abs4: Verordnungsermächtigung.
+* @nicht-modelliert 20000791/p13a/abs2/satz2: Sinngemäße Anwendung des § 11 Abs 3 bis 6 (Bescheid der Landesregierung,
+  Entschädigung, Gericht binnen drei Monaten, Grundbuch) auf die Einlösung. Die Fristen dieser Absätze sind für die Enteignung in
+  `NOeStrG.Enteignung` gerechnet; die Übertragung auf die Einlösung ist hier nicht verknüpft.
 * Die sinngemäße Anwendung des § 11 Abs 3 bis 6 auf die Einlösung (Verfahren, Entschädigung, Gericht); siehe `NOeStrG.Enteignung`.
 * Die Ausnahmebewilligung der Behörde selbst (§ 6 Abs 4 Satz 3) und die Beseitigung (§ 6 Abs 5, § 13a nennt sie nicht).
 * § 26 Abs 4 und 5 (als bewilligt geltende Vorhaben aus dem UVP-Übergangsrecht).
