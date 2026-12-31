@@ -58,6 +58,11 @@ gerechnet.
   Fassung von 2002 (`LOO40002683`) war Z 2 der Fall, dass die Mutter keinen Anspruch auf Karenz hat. Das Modell rechnet Z 2 nach dem
   Wortlaut des § 9 (Mutter nicht Arbeitnehmerin).
 
+## Zweiter Weg für Beamtinnen und Beamte des Landes
+
+Neben diesem Gesetz gibt § 67 Oö. LBG 1993 eine Teilzeit zur Betreuung eines Kindes mit eigener Altersgrenze und eigenen
+Voraussetzungen (Modul `OoeBeamteG.Teilzeit`). Die Ergebnisse hier gelten nur für den Weg nach dem Oö. Väter-Karenzgesetz.
+
 ## Nicht modelliert
 
 * § 9 Abs 4 ist über die Monate unter und über einem Jahr Karenz gerechnet (`anspruchBisMonat`); welche Zeiten als Karenz zählen, ist

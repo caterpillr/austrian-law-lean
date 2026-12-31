@@ -500,9 +500,10 @@
 | [`Alltagsfristen/NOeSportG.lean`](AustrianLawLean/Alltagsfristen/NOeSportG.lean) | Übersichtsseite Fristen: Niederösterreich, Fortbetrieb einer Schischule (§§ 18 und 20 NÖ Sportgesetz) | `noe_sport_fortbetrieb_zwei_monate`, `noe_sport_betrieb_zwei_wochen`, `noe_sport_geschaeftsfuehrer_ein_monat` |
 | [`Alltagsfristen/NOeWVTriesting.lean`](AustrianLawLean/Alltagsfristen/NOeWVTriesting.lean) | Übersichtsseite Fristen: Veränderungsanzeige an den Triestingtal-Wasserverband (§ 29) | `triestingtal_zwei_wochen` |
 | [`Alltagsfristen/OoeAbgG.lean`](AustrianLawLean/Alltagsfristen/OoeAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Oberösterreich (§ 12 Oö. AbgG) | `ooeabgg_fuenf_tage` |
+| [`Alltagsfristen/OoeBeamteG.lean`](AustrianLawLean/Alltagsfristen/OoeBeamteG.lean) | Übersichtsseite Fristen: Karenz statt nicht voll bewilligter Teilzeit binnen einer Woche (§ 67 Abs 6 Oö. LBG) | `oolbg_karenz_statt_woche` |
 | [`Alltagsfristen/OoeHSchG.lean`](AustrianLawLean/Alltagsfristen/OoeHSchG.lean) | Übersichtsseite Fristen: Oberösterreich, Meldestelle und Vergeltung nach einem Hinweis (§§ 6, 19 Oö. HSchG) | `ooe_fristen_uebersicht` |
 | [`Alltagsfristen/OoeLuftEG.lean`](AustrianLawLean/Alltagsfristen/OoeLuftEG.lean) | Übersichtsseite Fristen: Überprüfung einer Heizung vor der Inbetriebnahme (§ 22 Oö. LuftEG 2002) | `ooelufteg_vor_inbetriebnahme` |
-| [`Alltagsfristen/OoeVaeKG.lean`](AustrianLawLean/Alltagsfristen/OoeVaeKG.lean) | Übersichtsseite Fristen: Karenzmeldungen oberösterreichischer Väter, acht Wochen nach der Geburt und drei Monate vor Ende der Karenz der Mutter (§ 2 Abs 5, § 3 Abs 3 Oö. VKG) | `ooe_vater_karenz_meldungen` |
+| [`Alltagsfristen/OoeVaeKG.lean`](AustrianLawLean/Alltagsfristen/OoeVaeKG.lean) | Übersichtsseite Fristen: Karenzmeldungen oberösterreichischer Väter, acht Wochen nach der Geburt und drei Monate vor Ende der Karenz der Mutter, Teilzeitmeldungen und Erklärung nach Ablehnung (§ 2 Abs 5, § 3 Abs 3, § 9 Abs 6, § 10 Abs 3 Oö. VKG) | `ooe_vater_karenz_meldungen`, `ooe_beamter_teilzeit_meldungen` |
 | [`Alltagsfristen/OoeVergRSG.lean`](AustrianLawLean/Alltagsfristen/OoeVergRSG.lean) | Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Oberösterreich | `ooe_vergabe_frist_anfechtung` |
 | [`Alltagsfristen/RPflG.lean`](AustrianLawLean/Alltagsfristen/RPflG.lean) | Übersichtsseite Fristen: Vorstellung an den Richter binnen vierzehn Tagen (§ 12 RPflG) | `rpflg_vorstellungsfrist` |
 | [`Alltagsfristen/SaatG.lean`](AustrianLawLean/Alltagsfristen/SaatG.lean) | Übersichtsseite Fristen: Verlängerung der Sortenzulassung spätestens zwei Jahre vor dem Ablauf (§ 60 Abs 3 SaatG) | `saatg_verlaengerung_zwei_jahre` |
@@ -555,6 +556,8 @@
 | [`Altersgrenzen/EStG.lean`](AustrianLawLean/Altersgrenzen/EStG.lean) | Übersichtsseite Altersgrenzen: Einkommensteuer (§ 37 Abs 5 Z 3, § 105a) | `estg_betriebsaufgabe_alter_zeile`, `estg_aktivitaetsfreibetrag_alter_zeile` |
 | [`Altersgrenzen/KrntSpAG.lean`](AustrianLawLean/Altersgrenzen/KrntSpAG.lean) | Übersichtsseite Altersgrenzen: Automatensalon in Kärnten ab 18 (§ 14 K-SGAG) | `krnt_automatensalon_ab_18` |
 | [`Altersgrenzen/NOeSportG.lean`](AustrianLawLean/Altersgrenzen/NOeSportG.lean) | Übersichtsseite Altersgrenzen: NÖ Sportgesetz (§§ 15, 26, 26b, 26c) | `noe_sport_helm_alter`, `noe_sport_schilehrer_alter`, `noe_sport_schischule_alter`, `noe_sport_radhelm_alter` |
+| [`Altersgrenzen/OoeBeamteG.lean`](AustrianLawLean/Altersgrenzen/OoeBeamteG.lean) | Übersichtsseite Altersgrenzen: Teilzeit fürs Kind bis zum 8. Geburtstag (§ 67 Abs 2 Oö. LBG) | `oolbg_teilzeit_bis_8` |
+| [`Altersgrenzen/OoeVaeKG.lean`](AustrianLawLean/Altersgrenzen/OoeVaeKG.lean) | Übersichtsseite Altersgrenzen: Karenz bei Annahme oder unentgeltlicher Pflege bis zum 7. Geburtstag (§ 5 Abs 5 Oö. VKG) | `ooevkg_adoptivkarenz_bis_7` |
 | [`Altersgrenzen/SanG.lean`](AustrianLawLean/Altersgrenzen/SanG.lean) | Übersichtsseite Altersgrenzen: Sanitäter (§ 27 Abs 1 Z 1) | `sang_ausbildung_alter_zeile` |
 | [`Altersgrenzen/SbgPSMG.lean`](AustrianLawLean/Altersgrenzen/SbgPSMG.lean) | Übersichtsseite Altersgrenzen: Salzburger Pflanzenschutzmittelgesetz (§ 6 Abs 1) | `sbg_pflanzenschutz_alter_zeile` |
 | [`Altersgrenzen/SlbgWettUG.lean`](AustrianLawLean/Altersgrenzen/SlbgWettUG.lean) | Übersichtsseite Altersgrenzen: Wettkundenkarte in Salzburg und Wetten ab 18 (§§ 15 Z 12, 20 Abs 4 S.WuG) | `slbg_wettkundenkarte_ab`, `slbg_wette_ab_18` |
@@ -3848,6 +3851,7 @@
 | [`Meldepflichten/SOHAG.lean`](AustrianLawLean/Meldepflichten/SOHAG.lean) | Übersichtsseite Meldepflichten: Änderungen bei der Sozialhilfe in Oberösterreich (§ 28 Abs 1 Oö. SOHAG) | `sohag_meldung_aenderung` |
 | [`Meldepflichten/StHebAG.lean`](AustrianLawLean/Meldepflichten/StHebAG.lean) | Übersichtsseite Meldepflichten: Inspektionsstelle für einen Aufzug anzeigen (§ 8 Abs 2 StHebAG) | `stmk_inspektionsstelle_sechs_monate` |
 | [`Meldepflichten/TirBSFG.lean`](AustrianLawLean/Meldepflichten/TirBSFG.lean) | Übersichtsseite Meldepflichten: Tirol, Berg- und Schiführeranwärter melden ihre Tätigkeit (§ 14 Abs 2 TBSFG) | `tirbsfg_anwaerter_melden` |
+| [`Meldepflichten/TirKKMG.lean`](AustrianLawLean/Meldepflichten/TirKKMG.lean) | Übersichtsseite Meldepflichten: Katastrophe oder Gefahr unverzüglich melden (§ 24 Abs 1, § 28 Abs 1 lit m Tir. KKMG 2025) | `tir_katastrophe_melden` |
 | [`Meldepflichten/TirTZG.lean`](AustrianLawLean/Meldepflichten/TirTZG.lean) | Übersichtsseite Meldepflichten: Besamung in Tirol (Tir. TZG 2019) | `tirtzg_anzeige_zeile`, `tirtzg_erbfehler_zeile` |
 | [`Meldepflichten/Uebersicht.lean`](AustrianLawLean/Meldepflichten/Uebersicht.lean) | Meldepflichten quer über Gesetze (Übersichtsseite) | `umzug_anmelden`, `kind_anzeige`, `umzug_ummelden`, `tod_miete` |
 | [`Meldepflichten/VbgSFG.lean`](AustrianLawLean/Meldepflichten/VbgSFG.lean) | Übersichtsseite Meldepflichten: Stiftungen in Vorarlberg (§§ 9, 11) | `vbg_stiftung_organwechsel`, `vbg_stiftung_unterlagen` |
@@ -4243,6 +4247,7 @@
 | [`OoeAWG/Tatbestaende.lean`](AustrianLawLean/OoeAWG/Tatbestaende.lean) | § 25 Abs 1 bis 3a Oö AWG 2009 (Tatbestände) | `absatz`, `strafrahmen`, `abbruchTat`, `konzeptTat` |
 | [`OoeAWG/Veranstaltung.lean`](AustrianLawLean/OoeAWG/Veranstaltung.lean) | § 4a Oö AWG 2009 (Veranstaltungen) | `mehrwegPflicht`, `konzeptPflicht`, `speiseGeschirrZulaessig`, `konzeptInhalt` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
+| [`OoeBeamteG/Teilzeit.lean`](AustrianLawLean/OoeBeamteG/Teilzeit.lean) | §§ 67 bis 70 Oö. LBG (Teilzeit fürs Kind), VwGH Ra 2014/12/0017 | `oolbg_anspruch_beispiele`, `karenzStatt_grenzen` |
 | [`OoeBQAG/Fristen.lean`](AustrianLawLean/OoeBQAG/Fristen.lean) | §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`, `zulaessigNachFristablauf` |
 | [`OoeBZG/Bienenstand.lean`](AustrianLawLean/OoeBZG/Bienenstand.lean) | §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung` |
 | [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
@@ -5717,7 +5722,7 @@
 | [`TirKAG/Gebuehren.lean`](AustrianLawLean/TirKAG/Gebuehren.lean) | §§ 30, 40a, 41, 43 und 44 Tir KAG (Sonderklasse, Begleitgebühr, Honorare, Einbringung) | `pool_bei_mindestanteil`, `verzugszinsen_grenze_tir` |
 | [`TirKAG/Kostenbeitrag.lean`](AustrianLawLean/TirKAG/Kostenbeitrag.lean) | § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026` |
 | [`TirKAG/Patient.lean`](AustrianLawLean/TirKAG/Patient.lean) | §§ 15, 33 bis 38 und 59 Tir KAG (Aufbewahrung, Aufnahme, Entlassung, Obduktion, Ambulanz) | `entlassung_faelle_tir`, `aufnahme_faelle_tir` |
-| [`TirKKMG/Kraefte.lean`](AustrianLawLean/TirKKMG/Kraefte.lean) | §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_nicht_einsatzleitung` |
+| [`TirKKMG/Kraefte.lean`](AustrianLawLean/TirKKMG/Kraefte.lean) | §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_einsatzleitung_nie_sicher` |
 | [`TirKKMG/Lagebild.lean`](AustrianLawLean/TirKKMG/Lagebild.lean) | §§ 25 und 30 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `lagebild_dauer_grenze`, `meldepflicht_vor_august` |
 | [`TirKKMG/Notfallplaene.lean`](AustrianLawLean/TirKKMG/Notfallplaene.lean) | §§ 12 bis 14 und 20 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `notfallplan_vorlauf_grenzen`, `verordnung_endet` |
 | [`TirKKMG/Strafen.lean`](AustrianLawLean/TirKKMG/Strafen.lean) | § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent`, `haushalt_vorrat_ohne_strafe` |

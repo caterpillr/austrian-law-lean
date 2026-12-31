@@ -37,7 +37,7 @@ Ob eine Empfehlung inhaltlich genügt („möglichst rasch … zu entsprechen“
 
 ## Rechtsprechung
 
-Suche nach dem Titel „Gesetz über den Landesvolksanwalt“ im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz. Keine Auslegung aus der
+Suche nach dem Titel ‚Gesetz über den Landesvolksanwalt‘ im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz. Keine Auslegung aus der
 Rechtsprechung ist eingeflossen; die Zählweise und die Verschiebung sind Lesarten.
 
 ## Geltungsbeginn

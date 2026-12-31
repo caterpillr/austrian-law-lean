@@ -498,6 +498,7 @@ import AustrianLawLean.Alltagsfristen.NOePPAG
 import AustrianLawLean.Alltagsfristen.NOeSportG
 import AustrianLawLean.Alltagsfristen.NOeWVTriesting
 import AustrianLawLean.Alltagsfristen.OoeAbgG
+import AustrianLawLean.Alltagsfristen.OoeBeamteG
 import AustrianLawLean.Alltagsfristen.OoeHSchG
 import AustrianLawLean.Alltagsfristen.OoeLuftEG
 import AustrianLawLean.Alltagsfristen.OoeVaeKG
@@ -558,6 +559,8 @@ import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.NOeSportG
+import AustrianLawLean.Altersgrenzen.OoeBeamteG
+import AustrianLawLean.Altersgrenzen.OoeVaeKG
 import AustrianLawLean.Altersgrenzen.SanG
 import AustrianLawLean.Altersgrenzen.SbgPSMG
 import AustrianLawLean.Altersgrenzen.SlbgWettUG
@@ -4898,6 +4901,7 @@ import AustrianLawLean.Meldepflichten.SlbgWettUG
 import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.TirBSFG
+import AustrianLawLean.Meldepflichten.TirKKMG
 import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.Meldepflichten.VbgSFG
@@ -5301,6 +5305,7 @@ import AustrianLawLean.OoeAWG.Veranstaltung
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeBauTG.Abstaende
 import AustrianLawLean.OoeBauTG.Aufzug
+import AustrianLawLean.OoeBeamteG.Teilzeit
 import AustrianLawLean.OoeBQAG.Fristen
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen

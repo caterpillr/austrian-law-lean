@@ -1,5 +1,4 @@
 import AustrianLawLean.KrntSpAG.Salon
-import AustrianLawLean.KrntSpAG.Ausspielbewilligung
 import AustrianLawLean.KrntSpAG.Massnahmen
 import AustrianLawLean.KrntSpAG.Strafen
 
@@ -33,7 +32,9 @@ theorem uniform_nach_dienst :
 
 /-- **Frage:** Sie haben in einem Kärntner Automatensalon am 5. Mai 2025 Geld verloren, weil der Betreiber seine
     Spielerschutzpflichten verletzt hat. Können Sie den Verlust am 5. Mai 2028 noch gerichtlich geltend machen?
-    **Antwort:** Ja, die Frist von drei Jahren läuft ab jedem Verlust, und der 5. Mai 2028 ist ein Freitag (§ 14 Abs 14 K-SGAG). -/
+    **Antwort:** Ja, die Frist von drei Jahren läuft ab jedem Verlust, und der 5. Mai 2028 ist ein Freitag (§ 14 Abs 14 K-SGAG). Ersatz
+    gibt es aber nur, wenn Sie wegen der Pflichtverletzung unverändert weitergespielt und dadurch Ihr Existenzminimum beeinträchtigt
+    haben (§ 14 Abs 13). -/
 theorem verlust_noch_rechtzeitig :
     Salon.klageRechtzeitig (argKalender .offen) ⟨2025, 5, 5⟩ ⟨2028, 5, 5⟩ = some .ja := by
   decide +kernel
@@ -43,19 +44,6 @@ theorem verlust_noch_rechtzeitig :
     **Antwort:** Das ist offen. Der Gesetzeswortlaut zu falschen Angaben lässt sich in zwei Richtungen lesen (§ 14 Abs 14 K-SGAG). -/
 theorem falsche_angaben_offen :
     (Salon.Verlust.mk ⟨2025, 5, 5⟩ .ja .ja .offensichtlichUnrichtig).haftet = some .offen := by
-  decide +kernel
-
-/-- **Frage:** Ihre Gesellschaft will in Kärnten zehn Glücksspielautomaten betreiben. Genügt ein eingezahltes Kapital von 80 000 Euro
-    mit einer Sicherstellung von 16 000 Euro?
-    **Antwort:** Ja, was Kapital und Sicherstellung betrifft: verlangt sind mindestens 8 000 Euro Kapital je Automat und 20 Prozent
-    davon als Sicherstellung. Die übrigen Voraussetzungen müssen zusätzlich erfüllt sein (§ 9 Abs 2 K-SGAG). -/
-theorem zehn_automaten_kapital :
-    (Ausspielbewilligung.Bewerber.mk .ja .ja 8000000 1600000 10 .ja).nichtEntgegen ⟨2026, 3, 1⟩ = some .ja := by
-  decide +kernel
-
-/-- **Frage:** Darf die Kärntner Landesregierung eine Ausspielbewilligung für Glücksspielautomaten auf fünfzehn Jahre erteilen?
-    **Antwort:** Nein, die Dauer darf zehn Jahre nicht übersteigen (§ 9 Abs 5 K-SGAG). -/
-theorem fuenfzehn_jahre_nein : Ausspielbewilligung.dauerZulaessig ⟨2026, 3, 1⟩ 180 = some false := by
   decide +kernel
 
 /-- **Frage:** Ein Spielautomat von Ihnen wurde in Kärnten beschlagnahmt, und Sie wurden vor drei Jahren deswegen bestraft. Bekommen

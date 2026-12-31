@@ -31,9 +31,9 @@ theorem frage_stmk_land_person : befragungLandZulaessig .vollziehung true .ja .j
 
 /-- **Frage:** Die Landeswahlbehörde hat in der Steiermark das Ergebnis einer Volksbefragung verlautbart. Können 150 Wahlberechtigte
     gemeinsam Einspruch erheben?
-    **Antwort:** Nein. Von den Wahlberechtigten müssen mindestens 200 den Einspruch tragen; allein darf das nur, wer als Zustellungsbevollmächtigte oder
-    Zustellungsbevollmächtigter einer Befragung auf Antrag von Landesbürgern benannt ist
-    (§ 107 Abs 2 Steiermärkisches Volksrechtegesetz). -/
+    **Antwort:** Nein. Wahlberechtigte brauchen mindestens 200. Ohne diese Zahl können nur bestimmte Antragsteller Einspruch erheben,
+    etwa die oder der Zustellungsbevollmächtigte bei einer Befragung auf Antrag von Landesbürgern (§ 107 Abs 2 Steiermärkisches
+    Volksrechtegesetz). -/
 theorem frage_stmk_land_einspruch :
     einspruchBefragung (.stimmberechtigte 150) .landtag ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ = .nein := by decide +kernel
 
@@ -59,10 +59,10 @@ theorem frage_stmk_land_mitteilung :
     eingangsmitteilungLand false .ja true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     eingangsmitteilungLand false .ja true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Sie bringen in der Steiermark eine Beschwerde mündlich bei einer Stelle des Landes vor, die dafür nicht zuständig ist.
-    Muss diese Stelle die Beschwerde weiterleiten?
-    **Antwort:** Nein. Sie verweist Sie an die zuständige Stelle; schriftliche Beschwerden leitet sie dagegen weiter
-    (§ 115 Abs 1 Steiermärkisches Volksrechtegesetz). -/
+/-- **Frage:** Sie bringen in der Steiermark eine Beschwerde über eine Angelegenheit, für die das Land selbst zuständig ist, mit Name und
+    Adresse mündlich bei einer Stelle vor, die dafür nicht zuständig ist. Muss diese Stelle die Beschwerde weiterleiten?
+    **Antwort:** Nein. Sie verweist Sie an die zuständige Stelle; schriftliche Beschwerden leitet sie dagegen weiter. Ohne Name und
+    Adresse wird die Beschwerde nicht behandelt (§ 114 und § 115 Abs 1 Steiermärkisches Volksrechtegesetz). -/
 theorem frage_stmk_land_muendlich : beschwerdeWeiterleitung false true = .verweisen := by decide
 
 end AustrianLawLean.Fragen.VolksrechteSteiermarkLand

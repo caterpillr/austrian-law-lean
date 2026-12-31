@@ -43,7 +43,7 @@ die Übermittlung an den Bürgermeister, Lesart). Ist die Antragslage offen, ant
 
 ## Rechtsprechung
 
-Suche nach dem Titel „Gesetz über den Landes-Rechnungshof“ im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz. Die Zählweise und die
+Suche nach dem Titel ‚Gesetz über den Landes-Rechnungshof‘ im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz. Die Zählweise und die
 Verschiebung sind Lesarten, keine Auslegung aus der Rechtsprechung.
 
 ## Geltungsbeginn

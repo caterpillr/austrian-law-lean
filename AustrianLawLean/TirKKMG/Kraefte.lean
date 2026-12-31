@@ -50,6 +50,10 @@ Tirol, deren angeführte Normen andere Gesetze sind; eine (LVwG-2024/35/1422-6) 
   (Abs 2 lit a). Das Modell entfällt die Pflicht nur bei Übertragung zur Gänze mit Genehmigung und lässt Teilübertragung offen.
 * **Haushalte haben Vorräte zu halten, aber es folgt keine Strafe (`haushalt_vorrat_ohne_strafe`, siehe `TirKKMG.Strafen`)**.
 
+* **§ 4 Abs 4 hat zwei Lesarten** (`polizei_einsatzleitung_nie_sicher`): Das Verbot gilt Angehörigen der Bundespolizei „oder“ Personen
+  mit einer Einsatzleitung und spricht von einer „weiteren“ Einsatzleitung. Ob es die erste Bestellung von Polizistinnen und Polizisten
+  erfasst, bleibt offen.
+
 ## Geltungsbeginn
 
 Alle Bestimmungen gelten seit 1. Mai 2025 (§ 33 Abs 1). Bestellungen aus der Zeit davor (§ 30 Abs 1: Mitglieder der Lawinenkommissionen
@@ -64,7 +68,7 @@ bleiben bis zum Ablauf ihrer Funktionsdauer im Amt) beurteilt das Modell nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_nicht_einsatzleitung`
+-- Modultabelle: §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_einsatzleitung_nie_sicher`
 
 namespace AustrianLawLean.TirKKMG.Kraefte
 
@@ -138,34 +142,32 @@ structure Person where
   /-- Gehört bereits einer anderen behördlichen Einsatzleitung an (§ 4 Abs 4: keine Bestellung zu einer weiteren). -/
   andereEinsatzleitung : Bool
 
-/-- §§ 4 Abs 3 und 4, 5 Abs 5 und 6: Darf die Person bestellt werden? Die Ausschlüsse der Tatsachen gehen den Wertungen vor. -/
+/-- §§ 4 Abs 3 und 4, 5 Abs 5 und 6: Darf die Person bestellt werden? Die Ausschlüsse der Tatsachen gehen den Wertungen vor. § 4 Abs 4
+    lässt zwei Lesarten zu: Das Verbot der Bestellung „zu Mitgliedern einer weiteren behördlichen Einsatzleitung“ kann für die
+    Bundespolizei schon die erste Bestellung erfassen oder, wie für die anderen Genannten, erst eine weitere. Deshalb ist die erste
+    Bestellung einer Person der Bundespolizei `offen` (außer es fehlt ohnehin eine Voraussetzung); wer schon einer anderen
+    Einsatzleitung angehört, ist ausgeschlossen. -/
 def bestellbar (g : Gremium) (p : Person) : Wertung :=
   match g with
   | .einsatzleitung =>
-    if p.bundespolizei || p.andereEinsatzleitung then .nein else p.geeignet.und p.zumutbar
+    if p.andereEinsatzleitung then .nein
+    else if p.bundespolizei then (p.geeignet.und p.zumutbar).und .offen
+    else p.geeignet.und p.zumutbar
   | .lawinenkommission =>
     if p.bundespolizei && !p.zustimmungDienstbehoerde then .nein else p.geeignet.und p.zumutbar
 
-/-- § 4 Abs 4: Angehörige der Bundespolizei sind nie in eine Einsatzleitung zu bestellen, auch wenn sie geeignet sind und die Dienstbehörde
-    zustimmt. -/
-theorem polizei_nicht_einsatzleitung (e z : Wertung) (d s : Bool) :
-    bestellbar .einsatzleitung ⟨e, z, true, d, s⟩ = .nein := by
+/-- § 4 Abs 4: Wer der Bundespolizei angehört, ist nach dem Wortlaut nie sicher in eine Einsatzleitung bestellbar; die Zustimmung der
+    Dienstbehörde ändert daran nichts. -/
+theorem polizei_einsatzleitung_nie_sicher (e z : Wertung) (d s : Bool) :
+    bestellbar .einsatzleitung ⟨e, z, true, d, s⟩ ≠ .ja := by
   cases e <;> cases z <;> cases d <;> cases s <;> decide
 
-/-- Gegenlesart zu § 4 Abs 4: ‚weiteren‘ gilt auch für die Bundespolizei; dann wäre eine erste Bestellung in eine Einsatzleitung nicht
-    ausgeschlossen. Das Modell folgt ihr nicht, weil der Satz die Bundespolizei als eigene Gruppe nennt (Lesart). -/
-def bestellbarGegenlesart (p : Person) : Wertung :=
-  if p.andereEinsatzleitung then .nein else p.geeignet.und p.zumutbar
-
-/-- § 4 Abs 4: Die beiden Lesarten gehen bei der Bundespolizei ohne andere Einsatzleitung auseinander. -/
-example : bestellbar .einsatzleitung ⟨.ja, .ja, true, true, false⟩ = .nein ∧ bestellbarGegenlesart ⟨.ja, .ja, true, true, false⟩ = .ja := by
-  decide
-
-/-- § 4 Abs 4 und § 5 Abs 6: Die Dienstbehörde kann die Lawinenkommission öffnen, die Einsatzleitung nicht. -/
+/-- § 4 Abs 4 und § 5 Abs 6: Die Dienstbehörde kann die Lawinenkommission öffnen; bei der ersten Bestellung in eine Einsatzleitung
+    bleibt es offen, eine weitere ist ausgeschlossen. -/
 example : bestellbar .lawinenkommission ⟨.ja, .ja, true, true, false⟩ = .ja ∧ bestellbar .lawinenkommission ⟨.ja, .ja, true, false, false⟩ = .nein ∧
+    bestellbar .einsatzleitung ⟨.ja, .ja, true, true, false⟩ = .offen ∧ bestellbar .einsatzleitung ⟨.nein, .ja, true, true, false⟩ = .nein ∧
+    bestellbar .einsatzleitung ⟨.ja, .nein, true, true, false⟩ = .nein ∧ bestellbar .einsatzleitung ⟨.ja, .ja, true, true, true⟩ = .nein ∧
     bestellbar .einsatzleitung ⟨.ja, .ja, false, false, false⟩ = .ja ∧ bestellbar .einsatzleitung ⟨.ja, .ja, false, false, true⟩ = .nein := by decide
-
-example : bestellbar .einsatzleitung ⟨.ja, .ja, true, true, false⟩ = .nein := polizei_nicht_einsatzleitung .ja .ja true false
 
 /-- § 6 Abs 2: Ein Mitglied ist im Amt, solange nicht neu bestellt wurde, auch nach Ablauf der Funktionsdauer. -/
 def imAmt (neubestellt : Bool) (widerrufen : Bool) : Bool := !neubestellt && !widerrufen
@@ -175,12 +177,12 @@ example : imAmt false false = true ∧ imAmt true false = false ∧ imAmt false 
 
 /-- § 6 Abs 3: Die Bestellung ist zu widerrufen, wenn eine Voraussetzung nachträglich weggefallen ist. Gehört ein Mitglied der
     Einsatzleitung auch einer anderen an, sagt der Text nicht, welche Bestellung zu widerrufen ist (§ 4 Abs 4 verbietet nur die
-    weitere): dann `offen`, außer eine andere Voraussetzung fehlt. -/
+    weitere); tritt ein Mitglied in die Bundespolizei ein, ist wegen der zwei Lesarten des § 4 Abs 4 offen, ob eine Voraussetzung
+    weggefallen ist: in beiden Fällen `offen`, außer eine andere Voraussetzung fehlt. -/
 def widerrufPflicht (g : Gremium) (p : Person) : Wertung :=
   match g with
   | .einsatzleitung =>
-    if p.bundespolizei then .ja
-    else if p.andereEinsatzleitung then (p.geeignet.und p.zumutbar).nicht.oder .offen
+    if p.bundespolizei || p.andereEinsatzleitung then (p.geeignet.und p.zumutbar).nicht.oder .offen
     else (p.geeignet.und p.zumutbar).nicht
   | .lawinenkommission => (bestellbar g p).nicht
 
@@ -188,9 +190,17 @@ def widerrufPflicht (g : Gremium) (p : Person) : Wertung :=
 example : widerrufPflicht .einsatzleitung ⟨.ja, .ja, false, false, true⟩ = .offen ∧
     widerrufPflicht .einsatzleitung ⟨.nein, .ja, false, false, true⟩ = .ja := by decide
 
-/-- § 6 Abs 3: Wer in die Bundespolizei eintritt, dessen Bestellung zur Einsatzleitung ist zu widerrufen. -/
-example : widerrufPflicht .einsatzleitung ⟨.ja, .ja, true, false, false⟩ = .ja ∧ widerrufPflicht .einsatzleitung ⟨.ja, .ja, false, false, false⟩ = .nein := by
+/-- § 6 Abs 3: Tritt ein Mitglied in die Bundespolizei ein, bleibt der Widerruf bei der Einsatzleitung offen; ohne diesen Eintritt ist
+    nichts zu widerrufen, und bei fehlender Eignung jedenfalls. -/
+example : widerrufPflicht .einsatzleitung ⟨.ja, .ja, true, false, false⟩ = .offen ∧
+    widerrufPflicht .einsatzleitung ⟨.nein, .ja, true, false, false⟩ = .ja ∧
+    widerrufPflicht .einsatzleitung ⟨.ja, .ja, false, false, false⟩ = .nein := by
   decide
+
+/-- § 4 Abs 3 und § 5 Abs 5: Eignung und Zumutbarkeit müssen beide vorliegen; fehlt eine nachträglich, ist zu widerrufen. -/
+example : bestellbar .einsatzleitung ⟨.ja, .nein, false, false, false⟩ = .nein ∧ bestellbar .einsatzleitung ⟨.nein, .ja, false, false, false⟩ = .nein ∧
+    bestellbar .lawinenkommission ⟨.ja, .nein, false, false, false⟩ = .nein ∧ bestellbar .lawinenkommission ⟨.nein, .ja, false, false, false⟩ = .nein ∧
+    widerrufPflicht .einsatzleitung ⟨.ja, .nein, false, false, false⟩ = .ja := by decide
 
 /-! ## § 17 Abs 3: Verpflichtung zur unentgeltlichen Hilfeleistung -/
 
