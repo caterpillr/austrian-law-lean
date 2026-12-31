@@ -32,7 +32,7 @@ theorem frage_tirol_sozial_zweiter_versuch :
   decide
 
 open AustrianLawLean.TirBQAnpV in
-/-- **Frage:** Ich habe die Eignungsprüfung für den Sozialbetreuungsberuf in Tirol zweimal wiederholt und bin wieder nicht
+/-- **Frage:** Ich habe die Eignungsprüfung für den Sozialbetreuungsberuf in Tirol zweimal wiederholt und wieder nicht
     bestanden. Darf ich sie noch einmal wiederholen?
     **Antwort:** Nein. Nach § 9 Abs 5 darf die Eignungsprüfung höchstens zweimal wiederholt werden. -/
 theorem frage_tirol_eignung_dritte_wiederholung :

@@ -13,8 +13,8 @@ open AustrianLawLean.KtnOG.Leitungsfunktionen
 
 /-- **Frage:** Sie leiten in Kärnten befristet eine Abteilung der Landesregierung und hören nichts über Ihre Zukunft. Bleiben Sie nach
 Ablauf der fünf Jahre im Amt?
-**Antwort:** Nein, in Kärnten endet Ihre Leitung dann mit dem Ablauf, wenn es Ihre erste oder zweite Bestellung war. Das Land muss Ihnen
-spätestens drei Monate vorher nachweislich schriftlich mitteilen, dass es Sie weiter bestellen will (§ 16 Abs 2c K-OG). -/
+**Antwort:** Nein, in Kärnten endet Ihre Leitung dann mit dem Ablauf, wenn es Ihre erste oder zweite Bestellung war. Weiter
+geht es nur, wenn Ihnen das Land spätestens drei Monate vorher nachweislich schriftlich mitteilt, dass es Sie weiter bestellen will (§ 16 Abs 2c K-OG). -/
 theorem frage_ktn_keine_mitteilung :
     betrauungNachAblauf 1 ⟨2027, 6, 14⟩ none true = some .endet ∧
     betrauungNachAblauf 2 ⟨2027, 6, 14⟩ none true = some .endet := by decide +kernel

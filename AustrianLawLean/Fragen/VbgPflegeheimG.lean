@@ -20,19 +20,19 @@ theorem frage_bau_vor_ablauf :
     baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 4, 1⟩ : Datum).toTag = .nein := by
   decide +kernel
 
-/-- **Frage:** Sie haben in Vorarlberg dieselbe Anzeige eingereicht, aber die Landesregierung erklärt Ihnen am 20. März 2027 schriftlich, dass keine Untersagungsgründe
-    bestehen. Dürfen Sie am 20. März beginnen?
-    **Antwort:** Ja, ab dem Tag der Erklärung (§ 15 Abs 3). Am 19. März wäre es noch nicht erlaubt. Die Baubewilligung und die Pläne
+/-- **Frage:** Sie haben in Vorarlberg am 31. März 2027 die vollständige Anzeige für ein Pflegeheim eingereicht, und die Landesregierung erklärt Ihnen am 20. April 2027 schriftlich, dass keine Untersagungsgründe
+    bestehen. Dürfen Sie am 20. April mit dem Bau beginnen?
+    **Antwort:** Ja, ab dem Tag der Erklärung (§ 15 Abs 3). Am 19. April wäre es noch nicht erlaubt. Die Baubewilligung und die Pläne
     werden davon nicht berührt; sie sind nach dem Baugesetz zu prüfen. -/
 theorem frage_bau_mit_erklaerung :
-    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 20⟩ : Datum).toTag = .ja ∧
-      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 19⟩ : Datum).toTag = .nein := by
+    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 4, 20⟩ : Datum).toTag) false (⟨2027, 4, 20⟩ : Datum).toTag = .ja ∧
+      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 4, 20⟩ : Datum).toTag) false (⟨2027, 4, 19⟩ : Datum).toTag = .nein := by
   decide +kernel
 
 /-- **Frage:** Sie verpachten Ihr Pflegeheim in Vorarlberg an einen anderen Träger. Müssen Sie das anzeigen?
     **Antwort:** Ja, die Verpachtung ist anzuzeigen, als Anzeige der Betriebsaufnahme und nicht der Errichtung. Wer die Anzeige
     einbringt, ist nicht ausdrücklich gesagt; sinngemäß ist es, wer das Heim betreiben will. Auch wer verpachtet, muss auf das
-    Verfahren achten, denn ohne es zu verpachten ist strafbar (§ 16 Abs 4, § 18 Abs 1 lit b). -/
+    Verfahren achten, denn ohne das erforderliche Verfahren zu verpachten ist strafbar (§ 16 Abs 4, § 18 Abs 1 lit b). -/
 theorem frage_verpachtung :
     pflichtZu15 .verpachtung = .nein ∧ pflichtZu16 .verpachtung = .ja := by
   decide

@@ -201,7 +201,8 @@ def inspektionsabstand (anderesFestgelegt : Wertung) (k : Klasse) (letzte naechs
 @key p7/abs1/satz1 -/
 def ueberpruefungAlleFuenfJahre (letzte naechste : Datum) : Wertung := hoechstabstand 60 letzte naechste
 
-/-- § 8 Abs 1: der interne Notfallplan ist spätestens alle drei Jahre zu überprüfen, erforderlichenfalls zu erproben und zu aktualisieren. Gilt nur für Betriebe der oberen Klasse
+/-- § 8 Abs 1: der interne Notfallplan ist spätestens alle drei Jahre zu überprüfen, zu erproben und erforderlichenfalls zu
+aktualisieren. Gilt nur für Betriebe der oberen Klasse
 (Annahme, nicht geprüft).
 
 @key p8/abs1 -/

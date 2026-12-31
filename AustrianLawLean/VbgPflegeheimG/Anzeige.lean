@@ -172,10 +172,10 @@ def baubeginn (e : Ende) (erklaertAm : Option Nat) (untersagt : Bool) (tag : Nat
   else if tag ≤ e.frueh then .nein
   else .offen
 
-/-- **Erklärung ab ihrem Tag:** Die schriftliche Erklärung vom 20. März 2027 erlaubt den Beginn am 20. März, nicht am 19. März. -/
+/-- **Erklärung ab ihrem Tag:** Die schriftliche Erklärung vom 20. April 2027 (Anzeige am 31. März) erlaubt den Beginn am 20. April, nicht am 19. April. -/
 theorem baubeginn_erklaerung_ab_tag :
-    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 20⟩ : Datum).toTag = .ja ∧
-      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 19⟩ : Datum).toTag = .nein := by
+    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 4, 20⟩ : Datum).toTag) false (⟨2027, 4, 20⟩ : Datum).toTag = .ja ∧
+      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 4, 20⟩ : Datum).toTag) false (⟨2027, 4, 19⟩ : Datum).toTag = .nein := by
   decide +kernel
 
 /-- **Vor Ablauf ohne Erklärung:** Am 1. April 2027 darf ohne Erklärung nicht begonnen werden. -/
@@ -191,10 +191,10 @@ theorem baubeginn_nach_ablauf_offen :
   decide +kernel
 
 /-- **Untersagung ohne Erklärung:** Ist die Anzeige untersagt, ist der Beginn am 1. April 2027 ausgeschlossen (`nein`); mit einer
-    Erklärung zugleich ist es offen (Annahme 5). -/
+    Erklärung (20. April) zugleich ist es am 3. Mai 2027 offen (Annahme 5). -/
 theorem baubeginn_untersagt :
     baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none true (⟨2027, 4, 1⟩ : Datum).toTag = .nein ∧
-      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) true (⟨2027, 4, 1⟩ : Datum).toTag = .offen := by
+      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 4, 20⟩ : Datum).toTag) true (⟨2027, 5, 3⟩ : Datum).toTag = .offen := by
   decide +kernel
 
 /-! ## Anzeigepflicht nach Anlass (§ 15 Abs 1 und 4, § 16 Abs 1 und 4) -/
@@ -260,8 +260,8 @@ theorem richtlinien_wesentlich_offen :
     eine Verschiebung auf den nächsten Werktag ist nicht gerechnet. -/
 def uebergangsfristEnde (inkraft : Datum) : Datum := inkraft.plusMonate 6
 
-/-- **Übergang 2002** (ausgewiesen, reine Rechnung): Nimmt man das Inkrafttreten am 17. April 2002 an (Geltungsdatum des § 0 im RIS,
-    § 0 des Gesetzes im RIS; Kundmachung nicht gelesen), ist das rechnerische Ende der 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
+/-- **Übergang 2002** (ausgewiesen, reine Rechnung): Nimmt man das Inkrafttreten am 17. April 2002 an (Geltungsdatum des § 0 im RIS;
+    Kundmachung nicht gelesen), ist das rechnerische Ende der 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
 theorem uebergang_2002 :
     uebergangsfristEnde ⟨2002, 4, 17⟩ = ⟨2002, 10, 17⟩ ∧ uebergangsfristEnde ⟨2002, 8, 31⟩ = ⟨2003, 2, 28⟩ := by
   decide

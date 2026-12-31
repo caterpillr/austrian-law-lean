@@ -51,6 +51,8 @@ Vorfassung nicht gelesen ist.
 
 ## Nicht modelliert
 
+* Pflegegebühren und andere Entgelte neben dem Behandlungsbeitrag (Wr. KAG, nicht gelesen): Das Ergebnis ist nur der Behandlungsbeitrag, nicht
+  der ganze Preis eines Pflegetages. Wer ihn schuldet, sagt diese Verordnung nicht.
 * § 5: Zahlungsaufforderung und ihre Neuausfertigung.
 * § 6 Abs 1: Inkrafttreten am 1. Jänner 1992 (vor dem Stichtag 2002 ohnehin `offen`).
 -/

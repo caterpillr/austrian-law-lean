@@ -19,8 +19,9 @@ open AustrianLawLean.OoPatBestellung.Verfahren
 open AustrianLawLean.OoPatEntschaedigung.Entschaedigung
 
 /-- **Frage:** Ich wohne in Niederösterreich, bin nicht sozialversichert und liege in der allgemeinen Gebührenklasse im Allgemeinen Krankenhaus in Wien.
-Wie viel zahle ich pro Pflegetag?
-**Antwort:** Ja, die Verordnung gilt für Sie: 43,60 Euro pro Pflegetag plus 10 % Umsatzsteuer, also 47,96 Euro (§ 2 Z 2, § 3). -/
+Wie hoch ist der Behandlungsbeitrag pro Pflegetag?
+**Antwort:** 43,60 Euro plus 10 % Umsatzsteuer, also 47,96 Euro (§ 2 Z 2, § 3 der Verordnung). Das ist nur der
+Behandlungsbeitrag; ob daneben Pflegegebühren oder andere Entgelte zu zahlen sind, sagt diese Verordnung nicht. -/
 theorem frage_wien_nicht_sozialversichert :
     beitragProTag ⟨2027, 1, 1⟩ true false false .g2 false none none = .betrag 47960 := by decide
 
@@ -30,16 +31,16 @@ theorem frage_wien_wohnsitz_nein :
     beitragProTag ⟨2027, 1, 1⟩ true true true .g1 false (some 10000) (some 0) = .nichtGeregelt := by decide
 
 /-- **Frage:** Ich wohne nicht in Wien, bin sozialversichert und liege in der allgemeinen Gebührenklasse im Wiener Wilhelminenspital.
-Der Pflegegebührenersatz beträgt genau 87,35 Euro pro Tag. Wird mir nach § 4 etwas abgezogen?
+Der Pflegegebührenersatz beträgt genau 87,35 Euro pro Tag. Wird der Behandlungsbeitrag nach § 4 gekürzt?
 **Antwort:** Nein. Abgezogen wird nur, was über 87,35 Euro liegt (im Psychiatrischen Krankenhaus Baumgartner Höhe und in Ybbs schon
-über 45,20 Euro). Ohne Kostenbeitrag nach § 46a Wr. KAG zahlen Sie 231,10 Euro, mit Umsatzsteuer 254,21 Euro pro Tag. -/
+über 45,20 Euro). Ohne Kostenbeitrag nach § 46a Wr. KAG beträgt der Behandlungsbeitrag 231,10 Euro, mit Umsatzsteuer 254,21 Euro pro Tag. -/
 theorem frage_wien_schwelle_nein :
     beitragProTag ⟨2027, 1, 1⟩ true false true .g1 false (some 8735) (some 0) = .betrag 254210 := by decide
 
 /-- **Frage:** Ich bin Mitglied der Patientenvertretung in Oberösterreich und habe an einer Sitzung stimmberechtigt teilgenommen.
 Bekomme ich eine Sitzungsentschädigung?
-**Antwort:** Ja, 4 % des Bezugs einer Landesbeamtin oder eines Landesbeamten der Gehaltsstufe 2 der Dienstklasse V für jede Sitzung
-(§ 1 Z 1 der Verordnung). Bei einem Bezug von 3 000 Euro sind das 120 Euro. -/
+**Antwort:** Ja, 4 % des Gehalts einer Landesbeamtin oder eines Landesbeamten der Gehaltsstufe 2 der Dienstklasse V für jede Sitzung
+(§ 1 Z 1 der Verordnung). Bei einem Gehalt von 3 000 Euro sind das 120 Euro. -/
 theorem frage_ooe_sitzungsentschaedigung_ja :
     entschaedigung ⟨2027, 1, 1⟩ .sitzung true (some 300000) = .betrag 1200000 := by decide
 
@@ -56,10 +57,13 @@ theorem frage_ooe_ausschreibung_vier_wochen :
     ausschreibungNachEnthebung ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 20⟩ = .ja := by decide
 
 /-- **Frage:** Wie lange muss die Bewerbungsfrist für die Patientenvertretung in Oberösterreich mindestens laufen?
-**Antwort:** Mindestens drei Wochen ab der Verlautbarung in der Amtlichen Linzer Zeitung (§ 1 Abs 3). Ein Ende nach genau 21 Tagen
-ist zulässig, ein Ende nach 20 Tagen nicht. -/
+**Antwort:** Mindestens drei Wochen ab der Verlautbarung in der Amtlichen Linzer Zeitung (§ 1 Abs 3). Ein Ende am 21. Tag
+erreicht diese Mindestdauer, ein Ende am Freitag davor nicht; endet die Frist an einem freien Tag kurz davor, ist es offen. Die Frist
+muss außerdem angemessen sein. -/
 theorem frage_ooe_bewerbungsfrist_drei_wochen :
-    bewerbungsfristMindestens ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ = .ja := by decide
+    bewerbungsfristMindestens ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ = .ja ∧
+    bewerbungsfristMindestens ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 19⟩ = .nein ∧
+    bewerbungsfristMindestens ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 21⟩ = .offen := by decide +kernel
 
 /-- **Frage:** Die Bewerbungsfrist für die Patientenvertretung in Oberösterreich endet an einem Sonntag. Ist meine Bewerbung am
 Montag danach noch rechtzeitig?

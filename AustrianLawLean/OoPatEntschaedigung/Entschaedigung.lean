@@ -18,8 +18,8 @@ nach § 18 Oö. Krankenanstaltengesetz 1997 (4 vH).
 Prozentrechnung exakt ganzzahlig bleibt. Der Text ordnet keine Rundung an.
 
 **Lesarten.**
-* Welcher Bezug gemeint ist (Monatsbezug, Sonderzahlungen, Gesamtbezug), sagt der Text nicht. Das Modell übernimmt die Eingabe als
-  den Bezug, den die Verordnung meint (Lesart; die Gehaltstabelle der Landesbediensteten ist nicht Teil dieses Textes und wird nicht
+* Der Text sagt nur „Gehaltes“; ob Zulagen oder Sonderzahlungen dazugehören, sagt er nicht. Das Modell übernimmt die Eingabe als
+  das Gehalt, das die Verordnung meint (Lesart; die Gehaltstabelle der Landesbediensteten ist nicht Teil dieses Textes und wird nicht
   nachgeschlagen).
 * „Mitgliedern und Ersatzmitgliedern“ gelten gleich. Das Modell unterscheidet sie nicht.
 
