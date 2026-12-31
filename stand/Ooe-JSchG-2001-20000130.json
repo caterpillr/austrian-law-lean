@@ -18,6 +18,7 @@
       "befristet": "2028-12-31",
       "notiz": "Das gesamte Oö. JSchG 2001 ist nach § 15 Abs 4 bis 31. Dezember 2028 befristet (zuletzt verlängert durch LGBl.Nr. 102/2023).",
       "dateien": [
+        "AustrianLawLean/OoeJSchG/Gefaehrdung.lean",
         "AustrianLawLean/OoeJSchG/Querschnitt.lean"
       ]
     },
@@ -53,6 +54,55 @@
       "dateien": [
         "AustrianLawLean/OoeJSchG/Querschnitt.lean",
         "AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40013925",
+      "hash": "sha256:3785ce0b6223e257814c1c87115ac42eabd871959323af474d6e1877fd3d2739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Gefaehrdung.lean",
+        "AustrianLawLean/OoeSpielV/Aggression.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean",
+        "AustrianLawLean/Altersgrenzen/OoeJSchG.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40024479",
+      "hash": "sha256:39a53d310911aec9d6f195931d5d408c2c12f999811aff2f76a264ce4001db0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Gefaehrdung.lean",
+        "AustrianLawLean/OoeSpielV/Aggression.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40024480",
+      "hash": "sha256:671a935d563475b531695eee1094193fdb0a7a7a6a484eb9e80fc9f95e8f78a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Gefaehrdung.lean",
+        "AustrianLawLean/OoeSpielV/Aggression.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
       ]
     }
   ],

@@ -2520,6 +2520,9 @@ FRAGEN_GRUPPE = {
     "WettenSalzburgKunden": 6,  # AustrianLawLean/Fragen/WettenSalzburgKunden.lean
     "WettenLaender": 6,  # AustrianLawLean/Fragen/WettenLaender.lean
     "WettenVoraussetzungen": 6,  # AustrianLawLean/Fragen/WettenVoraussetzungen.lean
+    "BergsportTirolAusbildung": 2,  # AustrianLawLean/Fragen/BergsportTirolAusbildung.lean
+    "VolksabstimmungVorarlbergStimmrecht": 7,  # AustrianLawLean/Fragen/VolksabstimmungVorarlbergStimmrecht.lean
+    "Spielapparate": 6,  # AustrianLawLean/Fragen/Spielapparate.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungSalzburgRest": 1,  # AustrianLawLean/Fragen/BestattungSalzburgRest.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
