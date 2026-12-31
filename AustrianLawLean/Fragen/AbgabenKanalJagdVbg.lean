@@ -17,13 +17,13 @@ open AustrianLawLean.StmkKanalG
 open AustrianLawLean.VbgAbgG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Ich habe in Salzburg eine Eigenjagd mit 50 Hektar. Zahle ich mehr als 162 Euro Jagdrechtsabgabe?
-    **Antwort:** Nein. Die Abgabe beträgt 0,64 Euro je Hektar, das sind 32 Euro. Sie zahlen den Mindestbetrag von 162 Euro (§ 2 Abs 2 Sbg. Jagdrechtsabgabegesetz). Das gilt nach dem Gesetzestext; eine Verordnung nach § 2 Abs 2 Satz 2 ist nicht geprüft. -/
+/-- **Frage:** Ich habe in Salzburg eine Eigenjagd mit 120 Hektar. Zahle ich mehr als 162 Euro Jagdrechtsabgabe?
+    **Antwort:** Nein. Die Abgabe beträgt 0,64 Euro je Hektar, das wären 76,80 Euro. Sie zahlen den Mindestbetrag von 162 Euro (§ 2 Abs 2 Sbg. Jagdrechtsabgabegesetz). Das gilt nach dem Gesetzestext; eine Verordnung nach § 2 Abs 2 Satz 2 wurde im RIS nicht gefunden. -/
 theorem frage_sbg_jagd_mindestbetrag :
-    abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false false 500000 = some 16200 := by decide
+    abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false false 1200000 = some 16200 := by decide
 
 /-- **Frage:** Ich pachte in der Stadt Salzburg ein Gemeinschaftsjagdgebiet mit 1 000 Hektar. Was zahle ich pro Jahr?
-    **Antwort:** Sie zahlen 320 Euro: 0,32 Euro je Hektar (§ 2 Abs 2 Sbg. Jagdrechtsabgabegesetz). Das gilt nach dem Gesetzestext; eine Verordnung nach § 2 Abs 2 Satz 2 ist nicht geprüft. -/
+    **Antwort:** Sie zahlen 320 Euro: 0,32 Euro je Hektar (§ 2 Abs 2 Sbg. Jagdrechtsabgabegesetz). Das gilt nach dem Gesetzestext; eine Verordnung nach § 2 Abs 2 Satz 2 wurde im RIS nicht gefunden. -/
 theorem frage_sbg_jagd_stadt_gemeinschaft :
     abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ true true 10000000 = some 32000 := by decide
 
@@ -45,7 +45,7 @@ theorem frage_stmk_kanal_80_meter :
         kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := false, bestandteilKanal := true } .nein .nein = some .ja := by decide
 
 /-- **Frage:** Mein Haus in der Steiermark liegt 300 Meter vom Kanalstrang außerhalb des Baulands. Die Gemeinde zahlt den Mehraufwand nicht. Muss ich anschließen?
-    **Antwort:** Das ist offen. Außerhalb von 100 Metern besteht die Pflicht nur, wenn die Gemeinde den Mehraufwand trägt (§ 4 Abs 3). Ob das Gesetz sonst eine Pflicht kennt, ist im Modell nicht entschieden. -/
+    **Antwort:** Das ist offen. Außerhalb von 100 Metern besteht eine Pflicht jedenfalls dann, wenn die Gemeinde den Mehraufwand trägt und die Leitung Teil der öffentlichen Kanalanlage wird (§ 4 Abs 3). Dass es sonst keine gibt, sagt das Gesetz nicht ausdrücklich. -/
 theorem frage_stmk_kanal_300_meter :
     anschlussPflicht ⟨2026, 12, 31⟩
       { bebaut := true, abstandCm := 30000, bauland := false, baulandErschlossen := false,

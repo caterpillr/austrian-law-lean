@@ -35,7 +35,7 @@ Die Fälligkeit (§ 4) gilt nach dem Index seit 1. Jänner 2005; davor `none`.
 * **Der Satz für eine Eigenjagd in der Stadt Salzburg ist nicht entschieden.** § 2 Abs 2 nennt „für Gemeinschaftsjagdgebiete im
   Allgemeinen 0,48 € und in der Stadt Salzburg 0,32 €“. Ob der Satz 0,32 € nur Gemeinschaftsjagdgebiete in der Stadt betrifft oder
   alle Jagdgebiete dort, sagt der Wortlaut nicht. Das Modell gibt dafür `none` (`satzCent`, `eigenjagd_stadt_offen`) und rechnet
-  nicht mit einer Lesart; nur wenn beide Lesarten denselben Betrag ergeben (etwa 50 Hektar, Mindestbetrag), gibt es ihn aus (`abgabeCent`).
+  nicht mit einer Lesart; nur wenn beide Lesarten denselben Betrag ergeben (etwa 120 Hektar, Mindestbetrag), gibt es ihn aus (`abgabeCent`).
 * **Der Mindestbetrag gilt je Jagdgebiet.** „jedenfalls aber 162 €“ ist als Untergrenze der Abgabe gelesen, die ein Jagdgebiet
   mindestens zahlt (Lesart; `abgabe_mindest` beweist nur, dass ein Ergebnis nie darunter liegt).
 * **Ganze Cent.** Das Gesetz ordnet keine Rundung des Betrags nach Fläche an (nur für die Beträge einer Verordnung nach § 2 Abs 2
@@ -138,11 +138,11 @@ def abgabeFuerJahr (s : Saetze) (stichtag : Datum) (gemeinschaft inStadt : Bool)
 /-- Beispiel: Eine Eigenjagd von einem Hektar zahlt 162 € (64 Cent wären zu wenig). -/
 example : abgabeFuerJahr gesetzText ⟨2024, 1, 1⟩ false false 10000 = some 16200 := by decide
 
-/-- Beispiel: 1 000 Hektar Eigenjagd: 64 € je Hektar, also 64 000 Cent (über dem Mindestbetrag; 100 Hektar kämen auf 64 €, also auf den Mindestbetrag). -/
+/-- Beispiel: 1 000 Hektar Eigenjagd: 0,64 € je Hektar, also 640 € (64 000 Cent, über dem Mindestbetrag; 100 Hektar kämen auf 64 €, also auf den Mindestbetrag). -/
 example : abgabeFuerJahr gesetzText ⟨2024, 1, 1⟩ false false 10000000 = some 64000 := by decide
 
-/-- Grenze: Eigenjagd von 50 Hektar in der Stadt Salzburg: beide Lesarten ergeben 162 €, also steht der Betrag fest. -/
-example : abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false true 500000 = some 16200 := by decide
+/-- Grenze: Eigenjagd von 120 Hektar in der Stadt Salzburg: beide Lesarten ergeben 162 €, also steht der Betrag fest. -/
+example : abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false true 1200000 = some 16200 := by decide
 
 /-- Grenze unten: 2 531 249 m² (253,1249 ha) liegen unter dem Mindestbetrag, es gilt er. -/
 example : abgabeFuerJahr gesetzText ⟨2024, 1, 1⟩ false false 2531249 = some 16200 := by decide
