@@ -3081,6 +3081,7 @@ import AustrianLawLean.Fragen.LandesverwaltungsrichterRuhestand
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtag
 import AustrianLawLean.Fragen.Landtagswahl
+import AustrianLawLean.Fragen.LandtagswahlSalzburg
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 import AustrianLawLean.Fragen.Langzeitpension
@@ -5994,7 +5995,11 @@ import AustrianLawLean.SbgLEG.Strafen
 import AustrianLawLean.SbgLehrerPVWO.Wahl
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
+import AustrianLawLean.SbgLTWO.Stimmzettel
+import AustrianLawLean.SbgLTWO.Waehlerverzeichnis
+import AustrianLawLean.SbgLTWO.Wahlkarte
 import AustrianLawLean.SbgLTWO.Wahlrecht
+import AustrianLawLean.SbgLTWO.Wahlvorschlag
 import AustrianLawLean.SbgLVBG.Abfertigung
 import AustrianLawLean.SbgLVBG.Auszeiten
 import AustrianLawLean.SbgLVBG.Beendigung

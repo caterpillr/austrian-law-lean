@@ -2417,6 +2417,7 @@ FRAGEN_GRUPPE = {
     "BUAGUeberbrueckung": 2,  # AustrianLawLean/Fragen/BUAGUeberbrueckung.lean
     "WienFischereirecht": 4,  # AustrianLawLean/Fragen/WienFischereirecht.lean
     "LandtagswahlVerfahren": 7,  # AustrianLawLean/Fragen/LandtagswahlVerfahren.lean
+    "LandtagswahlSalzburg": 7,  # AustrianLawLean/Fragen/LandtagswahlSalzburg.lean (Salzburger LTWO: Verzeichnis, Wahlkarte, Stimmzettel)
     "WohnbaufoerderungSteiermark": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungSteiermark.lean
     "WohnbauAusnahmen": 3,  # AustrianLawLean/Fragen/WohnbauAusnahmen.lean
     "VereinsbetriebUndSteuervertretung": 5,  # AustrianLawLean/Fragen/VereinsbetriebUndSteuervertretung.lean
