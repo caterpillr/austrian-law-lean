@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Auslandseinsatzbereitschaft: Prämien zurück, und zwar ohne Verjährung.** Wer einen Einsatz ablehnt und noch in keinem war, zahlt alle Bereitstellungsprämien seit Beginn des Verpflichtungszeitraumes zurück; bei Dienstunfall oder Schwangerschaft nicht. Für diese Rückzahlung gilt nach der Rechtsprechung keine Verjährung, für zu Unrecht gezahlte Beträge schon nach drei Jahren.

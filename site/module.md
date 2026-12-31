@@ -1189,6 +1189,8 @@
 | [`AZG/Zeitguthaben19e.lean`](AustrianLawLean/AZG/Zeitguthaben19e.lean) | §§ 19e, 19f AZG, OGH RS0119870, RS0119871, RS0121637 | `azg_austritt_grundbetrag_bleibt`, `azg_wahlrecht_nach_frist`, `azg_abbau_durchrechnung`, `azg_abbau_freier_tag` |
 | [`AZG/Zugpersonal18f.lean`](AustrianLawLean/AZG/Zugpersonal18f.lean) | §§ 18f, 18g, 18h, 18i, 18j, 18k AZG | `azg_grenzueberschreitend`, `azg_ruhefolge`, `azg_bahn_pausen`, `azg_fahrzeit` |
 | [`AZHG/Auslandszulage.lean`](AustrianLawLean/AZHG/Auslandszulage.lean) | §§ 1 bis 13, 27 und 28 AZHG, VwGH Ra 2015/12/0007 | `ersteinsatz_volle_hoehe`, `auslandszulage_geltungsbeginn_grenze` |
+| [`AZHG/Bereitschaft.lean`](AustrianLawLean/AZHG/Bereitschaft.lean) | §§ 25, 29, 31a AZHG, VwGH Ro 2020/12/0003, Ra 2017/12/0030, Ra 2017/12/0020 | `kurzer_einsatz_weniger`, `sechs_monate_nichts`, `ohne_bedarf_oder_zeitablauf_nichts` |
+| [`AZHG/Funktionserhoehung.lean`](AustrianLawLean/AZHG/Funktionserhoehung.lean) | §§ 9 Abs 2 bis 7, 14, 15 Abs 3, 4 und 7 Z 2 AZHG | `stellvertretung_z1bis3_zwei_weniger`, `kontingent_grossverband_hoechster`, `vorschuss_hoechstens_zwei_drittel` |
 | [`BaeckAG/Arbeitszeit.lean`](AustrianLawLean/BaeckAG/Arbeitszeit.lean) | §§ 2, 3, 5, 7, 8a, 8b, 9 BäckAG | `nachtNach8a`, `nachtNach8b`, `wochenendruheEingehalten`, `wochenende_frueh_nach_sonntag` |
 | [`BaeckAG/Verwaltung.lean`](AustrianLawLean/BaeckAG/Verwaltung.lean) | §§ 4, 6, 8, 8a, 8c, 10 bis 17, 20, 22b BäckAG | `ersatzruheMin`, `urlaubstagAngekuendigt`, `strafeP20`, `zusatzruhe_eq` |
 | [`BAG/Aufloesung.lean`](AustrianLawLean/BAG/Aufloesung.lean) | §§ 15, 15a BAG | `ohne_schriftform_nie_wirksam`, `minderjaehriger_braucht_zustimmung`, `termin15a_nur_12_und_24`, `lehrberechtigter_ohne_mediation` |
