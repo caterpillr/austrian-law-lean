@@ -12,15 +12,16 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.StatistikRegisterBund
 
 -- Frage: Auf Ihrem Grundstück in Österreich wurde am 15. März 2025 ein Vermessungszeichen auf Dauer errichtet. Sie verlangen am
--- 15. März 2026 Ersatz für den Schaden. Ist das noch rechtzeitig? Antwort: Ja. Dafür haben Sie ein Jahr Zeit (§ 5 Abs 1 VermG).
+-- 15. März 2026 Ersatz für den Schaden. Ist das noch rechtzeitig? Antwort: Ja, wenn das Jahr ab der
+-- Errichtung läuft (so rechnet das Modell; das Gesetz nennt den Beginn nicht, § 5 Abs 1 VermG).
 open AustrianLawLean.VermG.Fristen in
 open AustrianLawLean.Grundlagen.Fristende in
 theorem frage_schadloshaltung_ein_jahr :
     fallfristRechtzeitig Regel.keine ⟨2025, 3, 15⟩ ⟨2026, 3, 15⟩ = .ja := by decide
 
 -- Frage: Ein Vermessungszeichen wurde am 15. März 2025 auf Ihrem Grundstück in Österreich errichtet. Sie übergeben Ihre Forderung auf
--- Schadenersatz erst am 17. März 2026. Ist das noch rechtzeitig? Antwort: Nein. Die Jahresfrist ist abgelaufen, auch wenn man den
--- Sonntag 15. März auf den Montag verschiebt (§ 5 Abs 1 VermG).
+-- Schadenersatz erst am 17. März 2026. Ist das noch rechtzeitig? Antwort: Nein, wenn das Jahr ab der Errichtung läuft (so rechnet
+-- das Modell; das Gesetz nennt den Beginn nicht). Das gilt auch, wenn man den Sonntag 15. März auf den Montag verschiebt (§ 5 Abs 1 VermG).
 open AustrianLawLean.VermG.Fristen in
 open AustrianLawLean.Grundlagen.Fristende in
 theorem frage_schadloshaltung_zu_spaet :

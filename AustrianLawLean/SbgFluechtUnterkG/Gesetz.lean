@@ -41,6 +41,7 @@ erste Tag ohne Geltung.
 Das Gesetz gilt seit 1. März 2022; § 4 in der geltenden Fassung seit 9. Februar 2024 (Befristung auf sieben Jahre).
 Für Daten bis zum 28. Februar 2022 gibt `gilt` `nein`. Vorfassung: Die Befristung der Vorfassung (zwei Jahre) ist aus dem RIS-Text der Vorfassung gelesen (LSB40025855).
 -/
+-- Modultabelle: §§ 2 bis 4 Salzburger Flüchtlingsunterkünftegesetz 2022 (Raumordnung, Container, Befristung) | `gilt`, `raumordnungZulaessig`, `containerBefreit`
 
 namespace AustrianLawLean.SbgFluechtUnterkG.Gesetz
 

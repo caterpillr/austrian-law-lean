@@ -73,7 +73,7 @@ Studienende vor diesem Tag rechnet das Modul keine Frist (`none`; `loeschungUebe
 
 Abgerufen am 31. Dezember 2026 im RIS (Suchworte ‚Bildungsdokumentationsgesetz‘ und ‚Bildungsdokumentationsgesetz Löschung‘ bei Datenschutzbehörde, Bundesverwaltungsgericht, VwGH und OGH):
 
-* Keine Entscheidung zitiert § 4 Abs 7, § 4 Abs 8 oder § 10 Abs 11. Die Fristen dieses Moduls sind nicht ausgelegt.
+* In den durchgesehenen Treffern keine Entscheidung zu § 4 Abs 7, § 4 Abs 8 oder § 10 Abs 11 gefunden. Die Fristen dieses Moduls sind nicht ausgelegt.
 * DSB 2025-0.710.441 (5. 11. 2025): Die Pflicht zur Verarbeitung nach dem BilDokG 2020 (§ 4 Abs 1 Z 3 mit § 5 Abs 3 und 4) nimmt die Daten
   nach Art 17 Abs 3 lit b DSGVO von der Löschung aus. Die Löschfristen des § 4 Abs 7 nennt die Entscheidung nicht; ob das auch für sie
   gilt, ist offen. Das Modul rechnet die Fristen des § 4 Abs 7 und 8 als

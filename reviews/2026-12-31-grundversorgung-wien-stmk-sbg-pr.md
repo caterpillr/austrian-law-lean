@@ -63,3 +63,11 @@ Klemmregel stimmen. Als „keine Wirkung“ geführt und nachgelesen: Wien § 4 
 | 8 | `befugt` hat den Parameter `weggewiesen`; Geltung bei anderem Zweck als Lesart genannt. |
 | 9 | 1. März 2029 ist `nein` (Außerkrafttretensdatum des RIS, im Modulkopf). |
 | 10 | Doc zum Betreten, „lit ca“, `altesEnde` und der wirkungslose Zweig entfernt, Frage umbenannt. |
+
+## Nachtrag: letzte Durchsicht vor dem PR
+
+- **Klasse 2**, `Gruppe.asylwerber`, `Gruppe.negativAbgeschlossen` (Wien): Der Kommentar sagte, § 1 Abs 3 Z 1 nenne kein bestimmtes
+  Asylgesetz. Der Text nennt in Z 1 und Z 2 das Asylgesetz 1997, wie in Z 5. Beide Gruppen haben jetzt die Wertung
+  `antragNachAsylG1997`; ungeklärt ist das Ergebnis `offen`. Fund 4 oben ist insoweit überholt.
+- **Klasse 3**, `frage_sbg_container_zwei_jahre`: Bewiesen war nur ein Tag, die Antwort sagt „bis dahin“. Jetzt erster und letzter Tag.
+- Modultabellen-Zeilen der drei Module und Einordnung der Fragenseite ergänzt.

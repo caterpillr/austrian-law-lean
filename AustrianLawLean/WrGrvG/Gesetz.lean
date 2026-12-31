@@ -46,8 +46,10 @@ nach einer Verurteilung; eine Befugnis mit Verweis auf § 13 AsylG 1997), § 3 A
 Katalog), § 3 Abs 2 und Abs 4 (Teilleistungen und Notversorgung, Verwaltungsvollzug), § 4 (Datenverarbeitung und Auskunftsrechte,
 kein Rechenvorgang), § 5 (Sprachregel). Zu § 6: die Verweise auf Bundesgesetze (AsylG 1997, FrG 1997) sind in der Fassung vom
 1. Mai 2004 anzuwenden. Das Modell übernimmt die Gruppen daher nur in dem Sinn, den der Wortlaut hat; eine spätere Änderung
-dieser Bundesgesetze ist nicht erfasst.
+dieser Bundesgesetze ist nicht erfasst. Z 1, 2, 3 und 5 nennen ausdrücklich das Asylgesetz 1997; ob ein Antrag oder eine Gewährung
+nach dem AsylG 2005 gleichsteht, sagt der Wortlaut nicht. Das ist bei diesen Gruppen eine Eingabe (Wertung).
 -/
+-- Modultabelle: §§ 1 bis 3 Wiener Grundversorgungsgesetz (Schutzbedürftige, Ortsbezug, Ruhen, Einschränkung) | `aufenthalt_hilft_nur_ohne_hauptwohnsitz`, `ruhen_nur_bei_anhaltung`
 
 namespace AustrianLawLean.WrGrvG.Gesetz
 
@@ -57,13 +59,16 @@ open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 /-- Die Gruppen des § 1 Abs 3 Z 1 bis 5. Jede Angabe ist eine Tatsache des Falls (Pflichtfeld) oder eine Wertung; es gibt keine
     stille Voreinstellung. -/
 inductive Gruppe where
-  /-- Z 1: Asylwerber bis zum rechtskräftigen Abschluss des Verfahrens (Tatsache: `rechtskraeftigAbgeschlossen`). Anders als
-      Z 5 nennt Z 1 kein bestimmtes Asylgesetz; deshalb steht hier keine Wertung dazu. -/
-  | asylwerber (rechtskraeftigAbgeschlossen : Bool)
+  /-- Z 1: Asylwerber bis zum rechtskräftigen Abschluss des Verfahrens (Tatsache: `rechtskraeftigAbgeschlossen`). Z 1 nennt
+      einen Asylantrag nach dem Asylgesetz 1997. `antragNachAsylG1997` ist die Wertung, ob der Antrag darunter fällt oder dem
+      gleichsteht (bei einem Antrag nach dem AsylG 2005 eine Auslegungsfrage, siehe Kopf; `offen`, wenn unklar). -/
+  | asylwerber (antragNachAsylG1997 : Wertung) (rechtskraeftigAbgeschlossen : Bool)
   /-- Z 2: Fremde ohne Aufenthaltsrecht nach dem rechtskräftigen negativen Abschluss, wenn sie nicht abschiebbar sind.
       `ohneAufenthaltsrecht` und `abgeschlossen` sind Tatsachen, `nichtAbschiebbar` die Wertung „aus rechtlichen oder
-      tatsächlichen Gründen nicht abschiebbar“. -/
-  | negativAbgeschlossen (ohneAufenthaltsrecht abgeschlossen : Bool) (nichtAbschiebbar : Wertung)
+      tatsächlichen Gründen nicht abschiebbar“. Auch Z 2 nennt einen Asylantrag nach dem Asylgesetz 1997
+      (`antragNachAsylG1997` wie bei Z 1); ohne einen solchen Antrag kann Z 4 zutreffen. -/
+  | negativAbgeschlossen (antragNachAsylG1997 : Wertung) (ohneAufenthaltsrecht abgeschlossen : Bool)
+      (nichtAbschiebbar : Wertung)
   /-- Z 3: Aufenthaltsrecht nach § 8 in Verbindung mit § 15 AsylG 1997, § 10 Abs 4 FrG 1997 oder einer Verordnung nach § 29 FrG 1997
       (`vorliegend`).
       Ob ein Status nach späterem Asylrecht dem entspricht, ist eine Wertung: Das VwG Wien (25. 3. 2025, VGW-101/092/3061/2025,
@@ -101,8 +106,8 @@ def geltungsbeginn : Datum := ⟨2010, 10, 23⟩
 /-- Die Gruppen nach dem Beginn des Gesetzes (23. Oktober 2010, siehe Kopf). Die Gruppen sind alternativ (`oder`); für die
     Wirkung zählt, dass eine Gruppe ‚ja‘ ergibt. -/
 def schutzbeduerftigNachGeltung : Gruppe → Datum → Wertung
-  | .asylwerber abgeschlossen, _ => if abgeschlossen then nein else ja
-  | .negativAbgeschlossen ohne abgeschlossen nab, _ => if ohne && abgeschlossen then nab else nein
+  | .asylwerber nach abgeschlossen, _ => if abgeschlossen then nein else nach
+  | .negativAbgeschlossen nach ohne abgeschlossen nab, _ => if ohne && abgeschlossen then und nach nab else nein
   | .aufenthaltsrecht vorliegend, _ => vorliegend
   | .ohneAufenthalt nab, _ => nab
   | .asylberechtigt gewaehrt nach, t => asylSchutzZ5 gewaehrt t nach
@@ -179,9 +184,19 @@ example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ ja = nein := by decid
 /-- Beispiel: Gewährung vor dem 1. Mai 2004 fällt nicht unter Z 5 (Untergrenze im Text). -/
 example : asylSchutzZ5 ⟨2004, 4, 30⟩ ⟨2004, 5, 1⟩ ja = nein := by decide
 
-/-- Beispiel: die Asylwerber-Gruppe endet mit dem rechtskräftigen Abschluss, der Tag danach ist sie nicht mehr. -/
-example : schutzbeduerftig (.asylwerber false) ⟨2026, 12, 31⟩ = ja ∧
-    schutzbeduerftig (.asylwerber true) ⟨2026, 12, 31⟩ = nein := ⟨by decide, by decide⟩
+/-- Beispiel: Die Asylwerber-Gruppe endet mit dem rechtskräftigen Abschluss (Annahme: Antrag nach dem AsylG 1997). -/
+example : schutzbeduerftig (.asylwerber ja false) ⟨2026, 12, 31⟩ = ja ∧
+    schutzbeduerftig (.asylwerber ja true) ⟨2026, 12, 31⟩ = nein := ⟨by decide, by decide⟩
+
+/-- Beispiel: Ist ungeklärt, ob ein Antrag nach späterem Asylrecht unter Z 1 fällt, bleibt das Ergebnis offen. Nach dem
+    rechtskräftigen Abschluss ist die Antwort trotzdem `nein`. -/
+example : schutzbeduerftig (.asylwerber offen false) ⟨2026, 12, 31⟩ = offen ∧
+    schutzbeduerftig (.asylwerber offen true) ⟨2026, 12, 31⟩ = nein := ⟨by decide, by decide⟩
+
+/-- Beispiel (Z 2): negativ abgeschlossen, ohne Aufenthaltsrecht, nicht abschiebbar; mit Aufenthaltsrecht greift Z 2 nicht. -/
+example : schutzbeduerftig (.negativAbgeschlossen ja true true ja) ⟨2026, 12, 31⟩ = ja ∧
+    schutzbeduerftig (.negativAbgeschlossen offen true true ja) ⟨2026, 12, 31⟩ = offen ∧
+    schutzbeduerftig (.negativAbgeschlossen ja false true ja) ⟨2026, 12, 31⟩ = nein := ⟨by decide, by decide, by decide⟩
 
 /-- Beispiel: Die Einschränkung ohne Bescheid gibt keinen Befund, auch wenn der Grund feststeht (Analogie). -/
 example : einschraenkungWirksam false ja = offen ∧ einschraenkungWirksam true ja = ja := ⟨rfl, rfl⟩

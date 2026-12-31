@@ -4743,6 +4743,7 @@
 | [`SbgFischG/Pacht.lean`](AustrianLawLean/SbgFischG/Pacht.lean) | Slbg FischereiG 2002 §§ 4, 5, 8 (Verpachtung, Auflösung, Bewirtschafter) | `dauerGenuegt`, `aufloesungMoeglich` |
 | [`SbgFischG/Verbote.lean`](AustrianLawLean/SbgFischG/Verbote.lean) | Slbg FischereiG 2002 §§ 23, 24 (verbotene Fangarten, Elektrobefischung) | `koeder_decapoden`, `elektroBewilligung` |
 | [`SbgFLG/Agrargemeinschaft.lean`](AustrianLawLean/SbgFLG/Agrargemeinschaft.lean) | §§ 37 bis 40 SFLG 1973 (Agrargemeinschaften: Anerkennung, Absonderung, Teilung, Veräußerung, Beschwerde) | `sbg_teilung_grenze`, `beschwerde_zwei_wochen` |
+| [`SbgFluechtUnterkG/Gesetz.lean`](AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean) | §§ 2 bis 4 Salzburger Flüchtlingsunterkünftegesetz 2022 (Raumordnung, Container, Befristung) | `gilt`, `raumordnungZulaessig`, `containerBefreit` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
 | [`SbgGO/Aufsicht.lean`](AustrianLawLean/SbgGO/Aufsicht.lean) | §§ 22, 67, 68, 69, 70 und 72 Sbg. GdO 2019 (Salzburg) | `kassenkredit_bis_fuenf_prozent`, `ohne_genehmigung_keine_wirkung` |
@@ -5338,6 +5339,7 @@
 | [`StmkGO/Vorstand.lean`](AustrianLawLean/StmkGO/Vorstand.lean) | §§ 17 Abs 2 und 3, 18, 36 StmkGO | `stmk_misstrauen_offen_beispiel`, `stmk_aufloesung_streng`, `stmk_vorstand_grenzen` |
 | [`StmkGPVG/Wahl.lean`](AustrianLawLean/StmkGPVG/Wahl.lean) | §§ 9 Abs 1, 23, 26, 28, 31 Gemeinde-Personalvertretungsgesetz 1994, Steiermark (Personalvertreter, Wahlrecht, Wahltermine, Wahlzahl) | `stmkgpvg_anzahl_grenzen`, `ausschreibung_sonntag`, `wahlzahl_beispiel` |
 | [`StmkGrvG/Gesetz.lean`](AustrianLawLean/StmkGrvG/Gesetz.lean) | § 2 Z 2 und Z 4, § 3 Abs 1 und 2, § 7 Abs 1 bis 3, § 8, § 11 Abs 2, § 14 Abs 1, § 15 StGVG | `ausschluss_geht_vor`, `abwesenheit_24_stunden`, `zweimal_einstellung`, `verjaehrung_fuenf_jahre`, `anzeige_drei_werktage` |
+| [`StmkGrvGDVO/Verordnung.lean`](AustrianLawLean/StmkGrvGDVO/Verordnung.lean) | §§ 1, 1a, 3 Stmk. StGVG-DVO (Höchstsätze, Unterbringung Minderjähriger, Betreten von Unterkünften) | `organe_niemals_unbefugt` |
 | [`StmkGVBG/Aufloesung.lean`](AustrianLawLean/StmkGVBG/Aufloesung.lean) | §§ 8 Abs 4, 30, 33, 35 Abs 2, 36 Abs 3, 37 GVBG (Steiermark) | `stmk_entlassung_dreistufig`, `stmk_staatsbuergerschaft` |
 | [`StmkGVBG/Aufnahme.lean`](AustrianLawLean/StmkGVBG/Aufnahme.lean) | §§ 2 bis 4a, 7, 9b, 15 GVBG (Steiermark) | `minderjaehrige_nur_mit_nachsicht`, `verurteilung_verbrechen_schliesst_aus`, `keine_dritte_wiederholung` |
 | [`StmkGVBG/Befreiung.lean`](AustrianLawLean/StmkGVBG/Befreiung.lean) | §§ 25, 34 GVBG (Steiermark) | `ohne_kostentraeger_nein` |
@@ -7001,6 +7003,7 @@
 | [`WrGarG/Parkeinrichtungen.lean`](AustrianLawLean/WrGarG/Parkeinrichtungen.lean) | §§ 9, 11 bis 16, 18 bis 20, 23, 24 Wiener Garagengesetz 2008 | `beanspruchung_zehn_prozent`, `vorpruefung_nur_aufzugspruefer`, `ueberpruefung_grenze` |
 | [`WrGarG/Stellplatzverpflichtung.lean`](AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean) | §§ 50, 50a, 50b Wiener Garagengesetz 2008 | `spanne_exakt_gdw`, `kompensation_hoechstens_zehn_prozent`, `bedarf_monoton` |
 | [`WrGarG/Tankstellen.lean`](AustrianLawLean/WrGarG/Tankstellen.lean) | §§ 26, 40 bis 47 Wiener Garagengesetz 2008 | `erste_oberirdisch_zwoelf`, `korrosion_haelfte`, `betrieb_nur_nach_behebung` |
+| [`WrGrvG/Gesetz.lean`](AustrianLawLean/WrGrvG/Gesetz.lean) | §§ 1 bis 3 Wiener Grundversorgungsgesetz (Schutzbedürftige, Ortsbezug, Ruhen, Einschränkung) | `aufenthalt_hilft_nur_ohne_hauptwohnsitz`, `ruhen_nur_bei_anhaltung` |
 | [`WrGWO/Wahlrecht.lean`](AustrianLawLean/WrGWO/Wahlrecht.lean) | §§ 16, 42 GWO 1996, §§ 13, 31 WStV (Wahlrecht Wien) | `eu_nur_bezirk`, `buergermeister_vom_gemeinderat` |
 | [`WrIPPC/Strafen.lean`](AustrianLawLean/WrIPPC/Strafen.lean) | § 17 Wiener IPPC-Anlagengesetz 2013 (Strafrahmen 21 000, 35 000, 7 000 und 10 000 Euro, Gerichtsvorbehalt, Geltung ab 19. Mai 2022) | `WrIPPC.Strafen.wr_geldstrafe_nur_wenn` |
 | [`WrJagdG/Abschuss.lean`](AustrianLawLean/WrJagdG/Abschuss.lean) | §§ 69, 71, 72, 74 bis 77, 79, 129 und 130 Wiener Jagdgesetz: Schonzeit, Verkaufsverbot, Abschussplan bis 31. März, Zwangsabschuss, Abschussliste, Strafrahmen, Verfall | `abweichung_mit_begruendung`, `verkauf_grenze` |

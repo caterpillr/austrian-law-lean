@@ -86,7 +86,8 @@ theorem frage_stmk_weggewiesener_angehoeriger :
 auf und bauen ihn am 15. März 2028 wieder ab. Sind Sie bis dahin von der Baubewilligung befreit? **Antwort:** Ja. Die Befreiung
 gilt für eine Aufstellung von höchstens zwei Jahren (Salzburger Flüchtlingsunterkünftegesetz 2022, § 3 Abs 2). -/
 theorem frage_sbg_container_zwei_jahre :
-    AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2027, 1, 1⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja := by
+    AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja ∧
+    AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2028, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja := by
   decide
 
 /-- **Frage:** Sie stellen in Salzburg am 15. März 2026 im Bauland einen Wohncontainer für eine Flüchtlingsunterkunft des Landes

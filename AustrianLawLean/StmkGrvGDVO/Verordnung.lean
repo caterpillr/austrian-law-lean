@@ -42,6 +42,7 @@ Betrag pro Person und Tag (Lesart);
 § 2 (Eignung nach StGVG § 9 Abs 3 und Anlage 1, Feststellung durch die Behörde); § 4 (Hausordnung, Anlage 2, eine Pflicht zur
 Meldung von Verstößen); § 1a Abs 2 Satz 2 wird nur als Wertung ‚besondere Bedürfnisse‘ geführt, nicht nach Diagnosen.
 -/
+-- Modultabelle: §§ 1, 1a, 3 Stmk. StGVG-DVO (Höchstsätze, Unterbringung Minderjähriger, Betreten von Unterkünften) | `organe_niemals_unbefugt`
 
 namespace AustrianLawLean.StmkGrvGDVO.Verordnung
 
