@@ -174,3 +174,14 @@ Person 4 in Kärnten ist richtig: § 8 Abs 2 lit f nennt Schwiegerkinder nur, we
 * Keine Rechtsprechung, keine Verordnungen (Vorbehaltsgemeinden, Freigebiete, Gleichstellung), keine Materialien.
 * Die erfundenen Personen folgen den Fragen der Bilder; die Antworten sind meine Einordnung.
 * Nicht gelaufen: Gate, voller Lean-Bau, npm-Bau, Browser-Ansicht.
+
+## Prüfungen
+
+* Geänderte Module und alle, die geänderte Modelle importieren: `--wfail` gebaut.
+* Mutation: `VGVG.erklaerungspflicht6a` 18 gültige Mutanten, alle erkannt; `SbgGVG.selbsterklaerung` 3 von 4 erkannt,
+  der vierte vertauscht die Argumente von „und“/„oder“ und ist gleichwertig.
+* 69 Textprüfungen; zwei nicht sauber, beide wie auf `main`: `hinweise` (sechs alte Zeilen in `CORRECTIONS.md`),
+  `streng` für die Grundverkehrsgesetze. `stellen`: 0 Fehler, 217 Warnungen.
+* `vorpruefung.py`: ein Hinweis zu `SbgGVG.anzeigepflicht14` ohne Übersichtsseite. Die Anzeigefrist steht auf der
+  Salzburg-Seite dieses Baums; eine Fristenübersicht für Grunderwerb gibt es nicht.
+* Schnappschüsse stimmen; die DOT-Dateien stimmen mit Lean überein; alle Bilder sind schmäler als 800 pt.
