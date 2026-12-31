@@ -57,7 +57,8 @@ Die Überleitung setzt mit dem 1. Juli 2016 ein (§ 46 Abs 1). Bestehende Anspr�
 Zu den §§ 11 bis 43a HEG wurde kein Rechtssatz gefunden, der eine der modellierten Regeln entscheidet.
 Suche am 31. Dezember 2026: RIS Justiz nach Norm ‚HEG §1‘ und ‚HEG‘ ohne Treffer; Volltext ‚Heeresentschädigungsgesetz‘ (Justiz) vier
 Entscheidungen, keine zu diesen Regeln (etwa OLG Linz 12 Rs 78/25i: Wiedereinsetzung gegen eine Klagsfrist); Titelsuche bei VwGH,
-LVwG und VfGH am 29. Dezember 2026 ohne Rechtssatz.
+LVwG und VfGH am 29. Dezember 2026 ohne Rechtssatz. Volltext bei VwGH (9 Entscheidungen) und BVwG (87, davon die zehn neuesten
+durchsucht) am 31. Dezember 2026: keine legt eine hier modellierte Regel aus.
 
 ## Spannungen
 

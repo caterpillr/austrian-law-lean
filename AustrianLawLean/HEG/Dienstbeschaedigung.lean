@@ -44,7 +44,8 @@ siehe `AustrianLawLean.HEG.Ueberleitung`): die Funktionen mit Stichtag liefern d
 Zu §§ 1 und 2 HEG wurde kein Rechtssatz gefunden, der eine der modellierten Regeln entscheidet.
 Suche am 31. Dezember 2026: RIS Justiz nach Norm ‚HEG §1‘ und ‚HEG‘ ohne Treffer; Volltext ‚Heeresentschädigungsgesetz‘ (Justiz) vier
 Entscheidungen, keine zu diesen Regeln (etwa OLG Linz 12 Rs 78/25i: Wiedereinsetzung gegen eine Klagsfrist); Titelsuche bei VwGH,
-LVwG und VfGH am 29. Dezember 2026 ohne Rechtssatz.
+LVwG und VfGH am 29. Dezember 2026 ohne Rechtssatz. Volltext bei VwGH (9 Entscheidungen) und BVwG (87, davon die zehn neuesten
+durchsucht) am 31. Dezember 2026: keine legt eine hier modellierte Regel aus.
 
 ## Spannungen
 
