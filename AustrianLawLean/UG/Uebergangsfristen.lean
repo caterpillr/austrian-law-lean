@@ -118,7 +118,7 @@ Zitate:
   * § 143 Abs 67: „Der an der Universität für Weiterbildung Krems mit Ablauf des 31. Dezembers 2021 geltende Entwicklungsplan, der Organisationsplan sowie die an der Universität für Weiterbildung Krems mit Ablauf des 31. Dezembers 2021 geltende Satzung und die Leistungsvereinbarung bleiben weiterhin in Geltung.“
   * § 143 Abs 68 Satz 1: „Die an der Universität für Weiterbildung Krems mit Ablauf des 31. Dezember 2021 eingerichteten Universitätslehrgänge und PhD-Studien bleiben weiterhin eingerichtet.“
   * § 143 Abs 68 Satz 2: „Auf diese Studien sind die jeweiligen Curricula in der am 31. Dezember 2021 geltenden Fassung weiterhin anzuwenden.“
-  * § 143 Abs 69: „Acht Jahre nach Einrichtung eines … PhD … -Studiums hat eine Evaluierung hinsichtlich § 40c Abs. 2 Z 6 stattzufinden.“
+  * § 143 Abs 69 (acht Jahre nach Einrichtung eines PhD-Studiums): „hat eine Evaluierung hinsichtlich § 40c Abs. 2 Z 6 stattzufinden.“
   * § 143 Abs 70 Satz 1: „Der Betriebsrat für das wissenschaftliche und künstlerische Universitätspersonal sowie der Betriebsrat für das allgemeine Universitätspersonal der Universität für Weiterbildung Krems sind nach den Bestimmungen der §§ 50 ff ArbVG bis längstens 31. Dezember 2022 zu wählen.“
   * § 143 Abs 70 Satz 2: „Die Funktionsperiode des zum Zeitpunkt des Inkrafttretens der Änderung dieses Bundesgesetzes BGBl. I Nr. 93/2021 gewählten Betriebsrats endet mit der Konstituierung der neugewählten Betriebsräte.“
   * § 143 Abs 71: „§ 108 Abs. 2 und 3 ist für die Universität für Weiterbildung Krems insofern ab dem 1. Jänner 2022 anzuwenden, als die Universität für Weiterbildung Krems ab dem 1. Jänner 2022 dem Dachverband der Universitäten angehört.“

@@ -47,7 +47,7 @@ theorem frage_alte_dozentur_lehren :
     lehrrecht .anAndererUniversitaet true true false true = .offen := by decide
 
 open UG.Personalueberleitung in
-/-- **Frage:** Ich war 2003 beim Bund, bin an die Universität übergeleitet worden und wohne weiter in meiner Dienstwohnung. Habe ich dadurch einen Mietvertrag?
+/-- **Frage:** Ich war 2003 in Österreich beim Bund, bin an die Universität übergeleitet worden und wohne weiter in meiner Dienstwohnung. Habe ich dadurch einen Mietvertrag?
     **Antwort:** Nein. Durch die Weiternutzung entsteht kein Bestandverhältnis. Für die Wohnung gelten die Regeln für Dienstwohnungen des Bundes sinngemäß. -/
 theorem frage_dienstwohnung_mietvertrag :
     bestandverhaeltnisAnDienstwohnung true true = .nein := by decide
