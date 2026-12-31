@@ -6,7 +6,7 @@ import AustrianLawLean.SbgLTWO.Wahlkarte
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht am 31. Dezember 2026 (Gesetzesnummer `10001107`), CC BY 4.0, und die ab 1. Jänner 2027 geltende
-Fassung nach LGBl. Nr. 142/2026. Dokumentnummern: § 38 `LSB40026606`, § 41 `LSB40026607`, § 42 `LSB40026608`, § 43
+Fassung nach LGBl. Nr. 142/2026. Dokumentnummern: § 38 `LSB40026606`, § 40 `LSB40006900`, § 41 `LSB40026607`, § 42 `LSB40026608`, § 43
 `LSB40026609`, § 44 `LSB40026610`, § 45 `LSB40026611`, § 45a `LSB40026626`.
 
 Zitate (wörtlich, Fassung bis 2026):
