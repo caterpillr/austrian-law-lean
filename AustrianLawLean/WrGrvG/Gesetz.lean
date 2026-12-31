@@ -1,0 +1,174 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Wiener Grundversorgungsgesetz: Schutzbedürftige, Ortsbezug, Ruhen bei Anhaltung
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Gesetzesnummer 20000258, geltende Fassung am 31. Dezember 2026 (Textstand des RIS vom 30. Dezember 2026).
+Dokumentnummern in Kraft am 31. Dezember 2026: § 0 LWI40004842, § 1 LWI40004836, § 2 LWI40004837, § 3 LWI40004838,
+§ 4 LWI40012870 (seit 29. September 2018; davor LWI40004839 vom 23. Oktober 2010 bis 28. September 2018), § 5 LWI40004840,
+§ 6 LWI40004841. Die übrigen Bestimmungen gelten seit 23. Oktober 2010.
+
+Zitate (wörtlich, Auszüge; RIS-Text in `.ris-cache`):
+* **§ 1 Abs 3 Z 5 (LWI40004836):** „Fremde, denen ab 1. Mai 2004 nach den Bestimmungen des Asylgesetzes 1997 Asyl in Österreich
+  gewährt wird (Asylberechtigte), während der ersten vier Monate nach Asylgewährung.“
+* **§ 1 Abs 4 (LWI40004836):** „Die Unterstützung für einen Fremden, der angehalten wird, ruht für die Dauer der Anhaltung.“
+* **§ 2 Abs 1 (LWI40004837):** „Leistungen der Grundversorgung nach diesem Gesetz können einem hilfs- und schutzbedürftigen
+  Fremden gewährt werden, der seinen Hauptwohnsitz oder mangels eines solchen seinen Aufenthalt in Wien hat.“
+* **§ 3 Abs 4 (LWI40004838), Auszug:** „Durch die Einschränkung oder Einstellung der Leistungen darf die medizinische
+  Notversorgung des Fremden nicht gefährdet werden.“
+* **§ 6 (LWI40004841), Auszug:** „Soweit in diesem Gesetz auf Bundesgesetze verwiesen wird, sind diese in der am 1. Mai 2004
+  geltenden Fassung anzuwenden.“
+
+Rechtsprechung (Rechtssätze, über den Wortlaut hinaus):
+* **VwGH Ra 2024/17/0141, 20. 2. 2025, ECLI:AT:VWGH:2025:RA2024170141.L01:** »Im Falle der Einschränkung bzw. Entziehung von
+  Leistungen, die von der Aufnahme-RL garantiert werden, hat eine bescheidmäßige Erledigung zu erfolgen.« Der Rechtssatz betrifft
+  Leistungen nach der Aufnahme-RL; dass er für jede Einschränkung nach § 3 Abs 3 gilt, ist eine Analogie (siehe `einschraenkungWirksam`).
+
+Gliederung der Bestimmungen: § 1 Abs 1 bis 5 (Gegenstand, Hilfsbedürftigkeit, Schutzbedürftigkeit, Ruhen, Einschränkung),
+§ 2 (Zuständigkeit und Mitarbeit Dritter), § 3 (Umfang, Einschränkung), § 4 (Datenverarbeitung), § 5 (Geschlechtsneutrale
+Bezeichnungen), § 6 (Verweise). Modelliert sind die Gruppen des § 1 Abs 3 Z 1 bis 5, der Ortsbezug des § 2 Abs 1, das
+Ruhen des § 1 Abs 4 und die Einschränkung des § 3 Abs 3 mit der Bescheidsfrage.
+
+## Geltungsbeginn
+
+Die Bestimmungen gelten seit 23. Oktober 2010 (§ 4 seit 29. September 2018). Für Tage davor gibt `schutzbeduerftig` `offen`:
+die frühere Fassung ist nicht gelesen. Das Modell fragt nach dem Tag, an dem der Fall gilt, und liefert dafür das Ergebnis der
+Fassung von heute.
+
+Nicht modelliert: § 1 Abs 2 (Hilfsbedürftigkeit; eine Wertung, die als Eingabe bleibt), § 1 Abs 5 (Einschränkung oder Ablehnung
+nach einer Verurteilung; eine Befugnis mit Verweis auf § 13 AsylG 1997), § 3 Abs 1 (Umfang der Leistungen, 14 Punkte, ein
+Katalog), § 3 Abs 2 und Abs 4 (Teilleistungen und Notversorgung, Verwaltungsvollzug), § 4 (Datenverarbeitung und Auskunftsrechte,
+kein Rechenvorgang), § 5 (Sprachregel). Zu § 6: die Verweise auf Bundesgesetze (AsylG 1997, FrG 1997) sind in der Fassung vom
+1. Mai 2004 anzuwenden. Das Modell übernimmt die Gruppen daher nur in dem Sinn, den der Wortlaut hat; eine spätere Änderung
+dieser Bundesgesetze ist nicht erfasst.
+-/
+
+namespace AustrianLawLean.WrGrvG.Gesetz
+
+open Grundlagen
+open Grundlagen.Wertung Grundlagen.Wertung.Wertung
+
+/-- Die Gruppen des § 1 Abs 3 Z 1 bis 5. Jede Angabe ist eine Tatsache des Falls (Pflichtfeld) oder eine Wertung; es gibt keine
+    stille Voreinstellung. -/
+inductive Gruppe where
+  /-- Z 1: Asylwerber bis zum rechtskräftigen Abschluss des Verfahrens (Tatsache: `rechtskraeftigAbgeschlossen`). -/
+  | asylwerber (rechtskraeftigAbgeschlossen : Bool)
+  /-- Z 2: nach dem rechtskräftigen negativen Abschluss, wenn sie nicht abschiebbar sind. `negativAbgeschlossen` ist die
+      Tatsache des Abschlusses, `nichtAbschiebbar` die Wertung „aus rechtlichen oder tatsächlichen Gründen nicht abschiebbar“. -/
+  | negativAbgeschlossen (negativAbgeschlossen : Bool) (nichtAbschiebbar : Wertung)
+  /-- Z 3: Aufenthaltsrecht nach § 8 in Verbindung mit § 15 AsylG 1997, § 10 Abs 4 FrG 1997 oder einer Verordnung nach § 29 FrG 1997
+      (Tatsache: `vorliegend`). -/
+  | aufenthaltsrecht (vorliegend : Bool)
+  /-- Z 4: Fremde ohne Aufenthaltsrecht, die nicht abschiebbar sind (Wertung). -/
+  | ohneAufenthalt (nichtAbschiebbar : Wertung)
+  /-- Z 5: Asylberechtigte; `gewaehrt` ist der Tag der Asylgewährung. -/
+  | asylberechtigt (gewaehrt : Datum)
+
+/-- Das Ende der ersten vier Monate nach der Asylgewährung (§ 1 Abs 3 Z 5). Die Monatsrechnung folgt `Datum.plusMonate`:
+    fehlt der Tag im Zielmonat, gilt dessen letzter Tag (Klemmregel). -/
+def viermonatsEnde (gewaehrt : Datum) : Datum := Datum.plusMonate gewaehrt 4
+
+/-- Die Asylgewährung nach dem AsylG 1997 gilt erst ab dem 1. Mai 2004 (§ 1 Abs 3 Z 5). -/
+def asylrechtBeginn : Datum := ⟨2004, 5, 1⟩
+
+/-- § 1 Abs 3 Z 5 am Tag `t`. Lesart: Der Tag der Gewährung zählt mit; der Tag `viermonatsEnde` gehört nicht mehr dazu,
+    doch der Wortlaut lässt offen, ob er noch zu den „ersten vier Monaten“ zählt. Dieser eine Tag ist deshalb `offen`.
+    Gewährungen vor dem 1. Mai 2004 sind nicht nach dem AsylG 1997 gewährt; ob sie unter Z 5 fallen, sagt der Text nicht: `offen`.
+    Vor der Gewährung gilt diese Gruppe nicht (`nein`, nur für Z 5). -/
+def asylSchutzZ5 (gewaehrt t : Datum) : Wertung :=
+  if Datum.lt t gewaehrt then nein
+  else if Datum.lt gewaehrt asylrechtBeginn then offen
+  else if Datum.lt t (viermonatsEnde gewaehrt) then ja
+  else if t = viermonatsEnde gewaehrt then offen
+  else nein
+
+/-- Geltungsbeginn der Fassung des RIS (§ 1 bis § 3 und § 5 bis § 6 seit 23. Oktober 2010). -/
+def geltungsbeginn : Datum := ⟨2010, 10, 23⟩
+
+/-- Die Gruppen nach dem Beginn des Gesetzes (23. Oktober 2010, siehe Kopf). Die Gruppen sind alternativ (`oder`); für die
+    Wirkung zählt, dass eine Gruppe ‚ja‘ ergibt. -/
+def schutzbeduerftigNachGeltung : Gruppe → Datum → Wertung
+  | .asylwerber abgeschlossen, _ => if abgeschlossen then nein else ja
+  | .negativAbgeschlossen abgeschlossen nab, _ => if abgeschlossen then nab else nein
+  | .aufenthaltsrecht vorliegend, _ => ofBool vorliegend
+  | .ohneAufenthalt nab, _ => nab
+  | .asylberechtigt gewaehrt, t => asylSchutzZ5 gewaehrt t
+
+/-- Schutzbedürftig nach § 1 Abs 3 am Tag `t`, je Gruppe; vor dem Geltungsbeginn `offen`. -/
+def schutzbeduerftig (g : Gruppe) (t : Datum) : Wertung :=
+  if Datum.lt t geltungsbeginn then offen else schutzbeduerftigNachGeltung g t
+
+
+/-- Der Ortsbezug des § 2 Abs 1: Hauptwohnsitz, mangels eines solchen der Aufenthalt. -/
+inductive Wohnsitz where
+  /-- Hauptwohnsitz in Wien. -/
+  | hauptwohnsitzWien
+  /-- Hauptwohnsitz außerhalb von Wien (dann zählt der Aufenthalt in Wien nicht). -/
+  | hauptwohnsitzAnderswo
+  /-- Kein Hauptwohnsitz; `aufenthaltWien` ist die Tatsache des Aufenthalts in Wien. -/
+  | keinHauptwohnsitz (aufenthaltWien : Bool)
+
+/-- § 2 Abs 1: `ja` heißt nur, dass der Ortsbezug erfüllt ist (‚können gewährt werden‘ ist eine Befugnis, keine Pflicht). -/
+def ortsbezug : Wohnsitz → Wertung
+  | .hauptwohnsitzWien => ja
+  | .hauptwohnsitzAnderswo => nein
+  | .keinHauptwohnsitz aufenthalt => ofBool aufenthalt
+
+/-- § 1 Abs 4: Die Unterstützung ruht für die Dauer der Anhaltung. `ja` heißt: sie ruht. -/
+def ruhtWegAnhaltung (angehalten : Bool) : Wertung := ofBool angehalten
+
+/-- § 3 Abs 3 und § 3 Abs 4 (Einschränkung): Die Einschränkung ist nur wirksam, wenn sie bescheidmäßig ergeht. Die Bescheidsfrage
+    ist im Gesetz nicht ausdrücklich geregelt; der Rechtssatz Ra 2024/17/0141 betrifft Leistungen nach der Aufnahme-RL. Ohne
+    Bescheid gibt das Modell daher keinen Befund (`offen`), mit Bescheid die Wertung des Grundes. Das ist eine Analogie. -/
+def einschraenkungWirksam (bescheidErgangen : Bool) (grund : Wertung) : Wertung :=
+  if bescheidErgangen then grund else offen
+
+/-! Beispiele und Sätze -/
+
+/-- Der Hauptwohnsitz außerhalb Wiens geht dem Aufenthalt in Wien vor (§ 2 Abs 1 zweiter Halbsatz). Ein Aufenthalt in Wien
+    hilft nur, wenn es keinen Hauptwohnsitz gibt. -/
+theorem aufenthalt_hilft_nur_ohne_hauptwohnsitz (b : Bool) :
+    ortsbezug .hauptwohnsitzAnderswo = nein ∧ ortsbezug (.keinHauptwohnsitz b) = ofBool b :=
+  ⟨rfl, rfl⟩
+
+/-- Beispiel: Ein Hauptwohnsitz in Niederösterreich schließt Wien aus, auch bei Aufenthalt in Wien. -/
+example : ortsbezug .hauptwohnsitzAnderswo = nein := rfl
+
+/-- Beispiel: Ohne Hauptwohnsitz genügt der Aufenthalt in Wien. -/
+example : ortsbezug (.keinHauptwohnsitz true) = ja := rfl
+
+/-- Die Ruhens-Regel gilt nur bei Anhaltung: ein Ruhen ohne Anhaltung gibt es nicht. -/
+theorem ruhen_nur_bei_anhaltung (a : Bool) (h : ruhtWegAnhaltung a = ja) : a = true := by
+  cases a
+  · exact absurd h (by decide)
+  · rfl
+
+/-- Beispiel: Während der Anhaltung ruht die Unterstützung, danach nicht mehr. -/
+example : ruhtWegAnhaltung true = ja ∧ ruhtWegAnhaltung false = nein := ⟨rfl, rfl⟩
+
+/-- Asylberechtigte: Die vier Monate beginnen mit der Gewährung. Der Monat wird nach der Klemmregel gezählt. -/
+example : viermonatsEnde ⟨2026, 10, 31⟩ = ⟨2027, 2, 28⟩ := by decide
+
+/-- Beispiel (Klemmregel): Gewährung am 31. Oktober 2026, der letzte sichere Tag ist der 27. Februar 2027. -/
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 27⟩ = ja := by decide
+
+/-- Beispiel (Grenzfall): am 28. Februar 2027 ist der Wortlaut nicht eindeutig. -/
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = offen := by decide
+
+/-- Beispiel: am 1. März 2027 sind die vier Monate vorbei. -/
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = nein := by decide
+
+/-- Beispiel: Gewährung vor dem 1. Mai 2004 ist nach diesem Text nicht geregelt. -/
+example : asylSchutzZ5 ⟨2004, 4, 30⟩ ⟨2004, 5, 1⟩ = offen := by decide
+
+/-- Beispiel: die Asylwerber-Gruppe endet mit dem rechtskräftigen Abschluss, der Tag danach ist sie nicht mehr. -/
+example : schutzbeduerftig (.asylwerber false) ⟨2026, 12, 31⟩ = ja ∧
+    schutzbeduerftig (.asylwerber true) ⟨2026, 12, 31⟩ = nein := ⟨rfl, rfl⟩
+
+/-- Beispiel: Die Einschränkung ohne Bescheid gibt keinen Befund, auch wenn der Grund feststeht (Analogie). -/
+example : einschraenkungWirksam false ja = offen ∧ einschraenkungWirksam true ja = ja := ⟨rfl, rfl⟩
+
+end AustrianLawLean.WrGrvG.Gesetz
