@@ -83,7 +83,7 @@ theorem frage_zulassung_erloschen :
   decide +kernel
 
 open UG.Beurlaubung in
-/-- **Frage:** Ihre Zulassung ist erloschen, weil Sie auch beim letzten Antritt durchgefallen sind. Können Sie darüber
+/-- **Frage:** Ihre Zulassung an einer öffentlichen Universität in Österreich ist erloschen, weil Sie auch beim letzten Antritt durchgefallen sind. Können Sie darüber
     einen Bescheid verlangen?
     **Antwort:** Ja, das Rektorat hat auf Antrag einen Feststellungsbescheid zu erlassen (§ 68 Abs 3 UG). Dasselbe gilt
     beim negativen Praktikum im Lehramt und an Kunstuniversitäten bei einer Satzungsregel. Für die anderen Gründe lässt
