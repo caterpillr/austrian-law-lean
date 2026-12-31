@@ -33,9 +33,12 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Geltung:** § 70 Abs 1 Z 1 bis 4 gilt seit 1. Juli 2024 (§ 143 Abs 95 UG), § 56 in der heutigen Fassung seit
-1. Oktober 2021 (Abs 86), § 71 seit 1. Oktober 2017; frühere Tage beantwortet das Modell offen. Für Lehrgänge,
-die nach dem Recht davor eingerichtet oder begonnen wurden (§ 143 Abs 87 bis 89 und 96), gelten die alten
-Regeln; diese Fälle sind nicht modelliert.
+1. Oktober 2021 (Abs 86), § 71 seit 1. Oktober 2017. Die Funktionen mit Tag antworten für frühere Tage offen; die
+übrigen beschreiben die Fassung vom 31. Dezember 2026. Nach § 143 Abs 96 UG ist die Zulassung zu einem
+Universitätslehrgang gemäß § 70 Abs 1 Z 3 letzter Satz in der Fassung 2021 „bis längstens 30. September 2024
+zulässig“; `masterLehrgangZulassung` antwortet deshalb bis 30. September 2024 offen. Für Lehrgänge, die nach
+dem Recht davor eingerichtet oder begonnen wurden (§ 143 Abs 87 bis 89 und 96), gelten die alten Regeln; diese
+Fälle sind nicht modelliert.
 
 ## Rechtsprechung
 
@@ -66,6 +69,9 @@ Aufzählung.
 ## Annahmen
 
 1. „Mehrjährig“, „einschlägig“, „fachlich in Frage kommend“ und die Vergleichbarkeit sind Wertungen.
+4. § 56 Abs 2 Satz 4 („kann in Ausnahmefällen weniger … betragen, wenn dieses … vergleichbar ist“) lässt zwei
+   Lesarten: Die Vergleichbarkeit macht den Ausnahmefall aus, oder ein Ausnahmefall kommt dazu. Das Modell bejaht
+   nur, wenn beides vorliegt, verneint nur ohne Vergleichbarkeit und antwortet sonst offen.
 2. Der Tag bei Lehrgängen ist der Tag der Zulassung; „bis zur Vollendung“ des Lebensjahres meint: am 20.
    Geburtstag ist es vollendet.
 3. § 71 Abs 2 Satz 2 („auf Antrag einen Feststellungsbescheid“) wird nur für die Fälle mit Mitteilungspflicht
@@ -104,6 +110,9 @@ def fassung56 : Datum := ⟨2021, 10, 1⟩
 /-- Seit wann § 70 Abs 1 Z 1 bis 4 gilt. -/
 def fassung70 : Datum := ⟨2024, 7, 1⟩
 
+/-- Ab diesem Tag gibt es keine Zulassung mehr nach § 70 Abs 1 Z 3 letzter Satz alt (§ 143 Abs 96). -/
+def endeAltfassung70 : Datum := ⟨2024, 10, 1⟩
+
 /-- Seit wann § 71 in der heutigen Fassung gilt. -/
 def fassung71 : Datum := ⟨2017, 10, 1⟩
 
@@ -130,15 +139,16 @@ def gleichwertigMitOrdentlichem (tag : Datum) : Lehrgangsart → Wertung
 def bachelorEctsPassen (ects : Nat) : Bool := decide (ects = 180)
 
 /-- § 56 Abs 2 Sätze 3 und 4: Passen die ECTS-Punkte eines außerordentlichen Masterstudiums? 120; weniger nur
-    im Ausnahmefall bei Vergleichbarkeit mit mehreren ausländischen Masterstudien. Bei MBA-Lehrgängen, die nach
+    im Ausnahmefall (`ausnahmefall`, siehe Annahme 4) bei Vergleichbarkeit mit mehreren ausländischen Masterstudien. Bei MBA-Lehrgängen, die nach
     § 70 Abs 1 Z 4 allein die Berufserfahrung verlangen, entfällt diese Ausnahme (Z 4 Satz 3).
     * @key 20002128/p56/abs2/satz4
     * @key 20002128/p70/abs1/z4/satz3 -/
-def masterEctsPassen (ects : Nat) (zugangNachZ4 : Bool) (vergleichbar : Wertung) : Wertung :=
+def masterEctsPassen (ects : Nat) (zugangNachZ4 : Bool) (ausnahmefall vergleichbar : Wertung) : Wertung :=
   if ects = 120 then .ja
   else if 120 < ects then .nein
-  else if zugangNachZ4 then .nein
-  else vergleichbar
+  else if zugangNachZ4 || vergleichbar = .nein then .nein
+  else if ausnahmefall = .ja && vergleichbar = .ja then .ja
+  else .offen
 
 /-- Der akademische Grad, um den es geht. -/
 inductive Professional where
@@ -189,21 +199,23 @@ def vorbereitungslehrgangEinrichtbar (kunstuniversitaet kuenstlerischBachelorOde
 def lehrgangZulassung (curriculumErfuellt : Wertung) : Wertung :=
   if curriculumErfuellt = .nein then .nein else .offen
 
-/-- § 70 Abs 1 Satz 2 und Z 1: Außerordentliches Bachelorstudium: Curriculum und mehrjährige einschlägige
-    Berufserfahrung.
+/-- § 70 Abs 1 Satz 2, Z 1 und Z 2: Außerordentliches Bachelorstudium. Ohne „Bachelor Professional“ braucht es die
+    Voraussetzungen des Curriculums und mehrjährige einschlägige Berufserfahrung (Z 1). Mit „Bachelor Professional“
+    genügt eine einschlägige berufliche Qualifikation oder die Berufserfahrung, dazu weitere Voraussetzungen, wenn
+    das Curriculum sie verlangt (Z 2); `curriculumErfuellt` meint dort diese weiteren Voraussetzungen. Zu
+    „Master Professional“ (kein Bachelorstudium) ist das Ergebnis offen.
     * @key 20002128/p70/abs1/satz2
-    * @key 20002128/p70/abs1/z1 -/
-def bachelorLehrgangZulassung (tag : Datum) (curriculumErfuellt berufserfahrung : Wertung) : Wertung :=
-  if Datum.lt tag fassung70 then .offen
-  else if Wertung.und curriculumErfuellt berufserfahrung = .nein then .nein else .offen
-
-/-- § 70 Abs 1 Z 2: Außerordentliches Bachelorstudium mit „Bachelor Professional“: berufliche Qualifikation
-    oder mehrjährige einschlägige Berufserfahrung, und weitere Voraussetzungen, wenn das Curriculum sie verlangt.
+    * @key 20002128/p70/abs1/z1
     * @key 20002128/p70/abs1/z2/satz1
     * @key 20002128/p70/abs1/z2/satz2 -/
-def professionalZulassung (tag : Datum) (qualifikation berufserfahrung weitereErfuellt : Wertung) : Wertung :=
+def bachelorLehrgangZulassung (tag : Datum) (grad : Professional) (curriculumErfuellt qualifikation
+    berufserfahrung : Wertung) : Wertung :=
   if Datum.lt tag fassung70 then .offen
-  else if Wertung.und (Wertung.oder qualifikation berufserfahrung) weitereErfuellt = .nein then .nein else .offen
+  else match grad with
+    | .anderer => if Wertung.und curriculumErfuellt berufserfahrung = .nein then .nein else .offen
+    | .bachelorProfessional =>
+      if Wertung.und (Wertung.oder qualifikation berufserfahrung) curriculumErfuellt = .nein then .nein else .offen
+    | .masterProfessional => .offen
 
 /-- Was die Bewerberin oder der Bewerber für ein außerordentliches Masterstudium mitbringt. -/
 structure Vorbildung where
@@ -224,19 +236,25 @@ structure Vorbildung where
     * @key 20002128/p70/abs1/z4/satz2 -/
 def masterLehrgangZulassung (tag : Datum) (mbaNurErfahrung : Bool) (vergleichbar : Wertung) (v : Vorbildung) :
     Wertung :=
-  if Datum.lt tag fassung70 then .offen
+  if Datum.lt tag endeAltfassung70 then .offen
   else if Wertung.und v.berufserfahrung v.weitereErfuellt = .nein then .nein
   else if mbaNurErfahrung && vergleichbar != .nein then .offen
   else if v.ects < 180 then .nein
   else if v.fachlichInFrage = .nein && !v.imCurriculumDefiniert then .nein
   else .offen
 
-/-- § 70 Abs 2: Ist jemand in diesem Alter zum Vorbereitungslehrgang zulassbar? Bis zur Vollendung des
-    20. Lebensjahres, mit Curriculumsregel des Kunstuniversitäts-Lehrgangs bis 25. Überschritten: nein.
+/-- § 70 Abs 2: Ist jemand in diesem Alter zum Vorbereitungslehrgang zulassbar? Längstens bis zur Vollendung des
+    20. Lebensjahres. Die Universitäten gemäß § 6 Abs 1 Z 16 bis 21 (Kunstuniversitäten) dürfen im Curriculum ein
+    Alter bis 25 vorsehen, „wenn dies auf Grund der Studieninhalte erforderlich ist“ (`erforderlich`). Überschritten:
+    nein; sonst sagt das Alter allein kein Ja.
     * @key 20002128/p70/abs2/satz1
     * @key 20002128/p70/abs2/satz2 -/
-def vorbereitungslehrgangAlter (geboren tag : Datum) (curriculumBis25 : Bool) : Wertung :=
-  if vollendetAmAnfang geboren tag (if curriculumBis25 then 25 else 20) then .nein else .offen
+def vorbereitungslehrgangAlter (geboren tag : Datum) (kunstuniversitaet curriculumBis25 : Bool)
+    (erforderlich : Wertung) : Wertung :=
+  if vollendetAmAnfang geboren tag 25 then .nein
+  else if vollendetAmAnfang geboren tag 20 && !(kunstuniversitaet && curriculumBis25 && erforderlich != .nein) then
+    .nein
+  else .offen
 
 /-- § 70 Abs 3: Neuerliche Zulassung zu demselben Universitätslehrgang nach dem Erlöschen wegen der letzten
     negativen Wiederholung: ausgeschlossen.
@@ -273,17 +291,18 @@ def erlischt (tag : Datum) (gemeinsamNachHg : Bool) (g : Grund) : Wertung :=
     | .verlustOrdentlichesStudiumHg => if gemeinsamNachHg then .ja else .offen
     | _ => .ja
 
-/-- § 71 Abs 2 Satz 1: Muss das Erlöschen schriftlich mitgeteilt werden? Bei Z 3, 4 und 6; für die anderen
-    nennt diese Stelle keine Pflicht.
+/-- § 71 Abs 2 Satz 1: Muss das Erlöschen schriftlich mitgeteilt werden? Bei Z 3, 4 und 6 (Z 4 nur bei gemeinsam
+    eingerichteten Lehrgängen); für die anderen nennt diese Stelle keine Pflicht.
     * @key 20002128/p71/abs2/satz1 -/
-def mitteilungPflicht : Grund → Wertung
-  | .letzteWiederholungNegativ | .verlustOrdentlichesStudiumHg | .hoechststudiendauer => .ja
+def mitteilungPflicht (tag : Datum) (gemeinsamNachHg : Bool) : Grund → Wertung
+  | .letzteWiederholungNegativ | .hoechststudiendauer => if Datum.lt tag fassung71 then .offen else .ja
+  | .verlustOrdentlichesStudiumHg => if Datum.lt tag fassung71 || !gemeinsamNachHg then .offen else .ja
   | _ => .offen
 
 /-- § 71 Abs 2 Satz 2: Feststellungsbescheid auf Antrag.
     * @key 20002128/p71/abs2/satz2 -/
-def feststellungsbescheidAufAntrag (antrag : Bool) (g : Grund) : Wertung :=
-  if antrag then mitteilungPflicht g else .offen
+def feststellungsbescheidAufAntrag (tag : Datum) (antrag gemeinsamNachHg : Bool) (g : Grund) : Wertung :=
+  if antrag then mitteilungPflicht tag gemeinsamNachHg g else .offen
 
 /-! ## Sätze und Beispiele -/
 
@@ -300,10 +319,13 @@ theorem vorbereitung_ohne_beitrag :
 
 /-- Schriftlich mitgeteilt wird nur in drei Fällen. -/
 theorem mitteilung_nur_drei_faelle :
-    mitteilungPflicht .letzteWiederholungNegativ = .ja ∧ mitteilungPflicht .verlustOrdentlichesStudiumHg = .ja ∧
-      mitteilungPflicht .hoechststudiendauer = .ja ∧ mitteilungPflicht .abmeldung = .offen ∧
-      mitteilungPflicht .keineFortsetzungsmeldung = .offen ∧ mitteilungPflicht .abgeschlossen = .offen ∧
-      mitteilungPflicht .ausschlussGefaehrdung = .offen := by decide
+    mitteilungPflicht ⟨2027, 3, 1⟩ true .letzteWiederholungNegativ = .ja ∧
+      mitteilungPflicht ⟨2027, 3, 1⟩ true .verlustOrdentlichesStudiumHg = .ja ∧
+      mitteilungPflicht ⟨2027, 3, 1⟩ true .hoechststudiendauer = .ja ∧
+      mitteilungPflicht ⟨2027, 3, 1⟩ true .abmeldung = .offen ∧
+      mitteilungPflicht ⟨2027, 3, 1⟩ true .keineFortsetzungsmeldung = .offen ∧
+      mitteilungPflicht ⟨2027, 3, 1⟩ true .abgeschlossen = .offen ∧
+      mitteilungPflicht ⟨2027, 3, 1⟩ true .ausschlussGefaehrdung = .offen := by decide
 
 example : gleichwertigMitOrdentlichem ⟨2027, 3, 1⟩ .aoBachelor = .ja ∧
     gleichwertigMitOrdentlichem ⟨2027, 3, 1⟩ .aoMaster = .ja ∧
@@ -314,9 +336,10 @@ example : gleichwertigMitOrdentlichem ⟨2027, 3, 1⟩ .aoBachelor = .ja ∧
 example : bachelorEctsPassen 180 = true ∧ bachelorEctsPassen 179 = false ∧ bachelorEctsPassen 181 = false := by
   decide
 
-example : masterEctsPassen 120 true .nein = .ja ∧ masterEctsPassen 121 false .ja = .nein ∧
-    masterEctsPassen 119 false .ja = .ja ∧ masterEctsPassen 119 false .nein = .nein ∧
-    masterEctsPassen 119 false .offen = .offen ∧ masterEctsPassen 119 true .ja = .nein := by decide
+example : masterEctsPassen 120 true .nein .nein = .ja ∧ masterEctsPassen 121 false .ja .ja = .nein ∧
+    masterEctsPassen 119 false .ja .ja = .ja ∧ masterEctsPassen 119 false .ja .nein = .nein ∧
+    masterEctsPassen 119 false .nein .ja = .offen ∧ masterEctsPassen 119 false .offen .ja = .offen ∧
+    masterEctsPassen 119 false .ja .offen = .offen ∧ masterEctsPassen 119 true .ja .ja = .nein := by decide
 
 example : kooperationNoetig .bachelorProfessional = true ∧ kooperationNoetig .masterProfessional = true ∧
     kooperationNoetig .anderer = false := by decide
@@ -333,18 +356,18 @@ example : vorbereitungslehrgangEinrichtbar true true = .ja ∧ vorbereitungslehr
 example : lehrgangZulassung .nein = .nein ∧ lehrgangZulassung .ja = .offen ∧ lehrgangZulassung .offen = .offen := by
   decide
 
-example : bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .nein .ja = .nein ∧
-    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .ja .nein = .nein ∧
-    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .ja .ja = .offen ∧
-    bachelorLehrgangZulassung ⟨2024, 7, 1⟩ .nein .ja = .nein ∧
-    bachelorLehrgangZulassung ⟨2024, 6, 30⟩ .nein .ja = .offen := by decide
+example : bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .anderer .nein .ja .ja = .nein ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .anderer .ja .ja .nein = .nein ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .anderer .ja .nein .ja = .offen ∧
+    bachelorLehrgangZulassung ⟨2024, 7, 1⟩ .anderer .nein .ja .ja = .nein ∧
+    bachelorLehrgangZulassung ⟨2024, 6, 30⟩ .anderer .nein .ja .ja = .offen := by decide
 
-example : professionalZulassung ⟨2027, 3, 1⟩ .nein .nein .ja = .nein ∧
-    professionalZulassung ⟨2027, 3, 1⟩ .ja .nein .ja = .offen ∧
-    professionalZulassung ⟨2027, 3, 1⟩ .nein .ja .ja = .offen ∧
-    professionalZulassung ⟨2027, 3, 1⟩ .ja .ja .nein = .nein ∧
-    professionalZulassung ⟨2024, 7, 1⟩ .nein .nein .ja = .nein ∧
-    professionalZulassung ⟨2024, 6, 30⟩ .nein .nein .ja = .offen := by decide
+example : bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .bachelorProfessional .ja .nein .nein = .nein ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .bachelorProfessional .ja .ja .nein = .offen ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .bachelorProfessional .ja .nein .ja = .offen ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .bachelorProfessional .nein .ja .ja = .nein ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .masterProfessional .nein .nein .nein = .offen ∧
+    bachelorLehrgangZulassung ⟨2024, 6, 30⟩ .bachelorProfessional .nein .nein .nein = .offen := by decide
 
 example : masterLehrgangZulassung ⟨2027, 3, 1⟩ false .offen ⟨180, .ja, false, .ja, .ja⟩ = .offen ∧
     masterLehrgangZulassung ⟨2027, 3, 1⟩ false .offen ⟨179, .ja, false, .ja, .ja⟩ = .nein ∧
@@ -353,14 +376,18 @@ example : masterLehrgangZulassung ⟨2027, 3, 1⟩ false .offen ⟨180, .ja, fal
     masterLehrgangZulassung ⟨2027, 3, 1⟩ false .offen ⟨180, .ja, false, .nein, .ja⟩ = .nein ∧
     masterLehrgangZulassung ⟨2027, 3, 1⟩ true .offen ⟨0, .nein, false, .ja, .nein⟩ = .nein ∧
     masterLehrgangZulassung ⟨2027, 3, 1⟩ true .offen ⟨0, .nein, false, .ja, .ja⟩ = .offen ∧
-    masterLehrgangZulassung ⟨2024, 7, 1⟩ false .offen ⟨0, .ja, true, .ja, .ja⟩ = .nein ∧
-    masterLehrgangZulassung ⟨2024, 6, 30⟩ false .offen ⟨0, .ja, true, .ja, .ja⟩ = .offen := by decide
+    masterLehrgangZulassung ⟨2024, 10, 1⟩ false .offen ⟨0, .ja, true, .ja, .ja⟩ = .nein ∧
+    masterLehrgangZulassung ⟨2024, 9, 30⟩ false .offen ⟨0, .ja, true, .ja, .ja⟩ = .offen := by decide
 
-example : vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ false = .nein ∧
-    vorbereitungslehrgangAlter ⟨2007, 3, 2⟩ ⟨2027, 3, 1⟩ false = .offen ∧
-    vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ true = .offen ∧
-    vorbereitungslehrgangAlter ⟨2002, 3, 1⟩ ⟨2027, 3, 1⟩ true = .nein ∧
-    vorbereitungslehrgangAlter ⟨2002, 3, 2⟩ ⟨2027, 3, 1⟩ true = .offen := by decide
+example : vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ false false .nein = .nein ∧
+    vorbereitungslehrgangAlter ⟨2007, 3, 2⟩ ⟨2027, 3, 1⟩ false false .nein = .offen ∧
+    vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ true true .ja = .offen ∧
+    vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ true true .offen = .offen ∧
+    vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ true true .nein = .nein ∧
+    vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ false true .ja = .nein ∧
+    vorbereitungslehrgangAlter ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ true false .ja = .nein ∧
+    vorbereitungslehrgangAlter ⟨2002, 3, 1⟩ ⟨2027, 3, 1⟩ true true .ja = .nein ∧
+    vorbereitungslehrgangAlter ⟨2002, 3, 2⟩ ⟨2027, 3, 1⟩ true true .ja = .offen := by decide
 
 example : neuerlicheLehrgangsZulassung true = .nein ∧ neuerlicheLehrgangsZulassung false = .offen := by decide
 
@@ -369,8 +396,19 @@ example : erlischt ⟨2027, 3, 1⟩ false .abmeldung = .ja ∧ erlischt ⟨2027,
     erlischt ⟨2027, 3, 1⟩ true .verlustOrdentlichesStudiumHg = .ja ∧
     erlischt ⟨2017, 10, 1⟩ false .abmeldung = .ja ∧ erlischt ⟨2017, 9, 30⟩ false .abmeldung = .offen := by decide
 
-example : feststellungsbescheidAufAntrag true .hoechststudiendauer = .ja ∧
-    feststellungsbescheidAufAntrag false .hoechststudiendauer = .offen ∧
-    feststellungsbescheidAufAntrag true .abmeldung = .offen := by decide
+example : feststellungsbescheidAufAntrag ⟨2027, 3, 1⟩ true false .hoechststudiendauer = .ja ∧
+    feststellungsbescheidAufAntrag ⟨2027, 3, 1⟩ false false .hoechststudiendauer = .offen ∧
+    feststellungsbescheidAufAntrag ⟨2027, 3, 1⟩ true false .abmeldung = .offen ∧
+    feststellungsbescheidAufAntrag ⟨2017, 10, 1⟩ true false .hoechststudiendauer = .ja ∧
+    feststellungsbescheidAufAntrag ⟨2017, 9, 30⟩ true false .hoechststudiendauer = .offen := by decide
+
+example : mitteilungPflicht ⟨2027, 3, 1⟩ false .verlustOrdentlichesStudiumHg = .offen ∧
+    mitteilungPflicht ⟨2027, 3, 1⟩ false .letzteWiederholungNegativ = .ja ∧
+    mitteilungPflicht ⟨2017, 9, 30⟩ true .letzteWiederholungNegativ = .offen ∧
+    mitteilungPflicht ⟨2017, 9, 30⟩ true .verlustOrdentlichesStudiumHg = .offen := by decide
+
+example : mitteilungPflicht ⟨2017, 10, 1⟩ true .verlustOrdentlichesStudiumHg = .ja ∧
+    feststellungsbescheidAufAntrag ⟨2027, 3, 1⟩ true true .verlustOrdentlichesStudiumHg = .ja ∧
+    feststellungsbescheidAufAntrag ⟨2027, 3, 1⟩ true false .verlustOrdentlichesStudiumHg = .offen := by decide
 
 end AustrianLawLean.UG.Ausserordentliche

@@ -36,20 +36,34 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Geltung:** Nach § 143 Abs 42 UG treten die §§ 71a bis 71d mit Ablauf des 31. Dezember 2027 außer Kraft. Die
-heutige Fassung gilt für § 71b seit 1. Oktober 2021, für § 71d seit 1. Mai 2018, für § 71e seit 1. Mai 2024
-(ohne Ablaufdatum). Außerhalb dieser Zeiträume antwortet das Modell offen; eine Verlängerung nach dem 31.
-Dezember 2027 kann durch Novelle kommen. Der Tag ist der Tag des Verfahrens, der Festlegung oder der
-Entscheidung. § 143 Abs 92 UG enthält bis Ende 2027 weitere Ermächtigungen für einzelne Studienfelder an
+heutige Fassung gilt für § 71b seit 1. Oktober 2021, für § 71e seit 1. Mai 2024 (ohne Ablaufdatum). Für
+§ 71d gilt nach § 143 Abs 50 UG: Die Fassung 2018 trat zwar am 1. Mai 2018 in Kraft, ist aber erstmals für
+Zulassungen zum Wintersemester 2019/20 anzuwenden; für das Wintersemester 2018/19 und das Sommersemester 2019
+gilt die alte Fassung. Damit kein Tag, der noch zu einer Zulassung für 2018/19 gehören kann, eine Antwort
+bekommt, rechnet das Modell § 71d erst ab 1. Oktober 2019. Außerhalb dieser Zeiträume antworten die Funktionen
+mit Tag offen (auch die Frage, ob eine Festlegung ab einem Studienjahr wirkt, das erst nach dem Außerkrafttreten
+beginnt); eine Verlängerung nach dem 31. Dezember 2027 kann durch Novelle kommen. Der Tag ist der Tag des
+Verfahrens, der Festlegung oder der Entscheidung; bei den Kennzahlen des § 71d Abs 3 der Tag, für den die
+Nachfrage beurteilt wird. Das Studienjahr 2027/28 reicht über Ende 2027 hinaus: eine Festlegung bis 30. April
+2027 wirkt ab 1. Oktober 2027, die Ermächtigung endet aber am 31. Dezember 2027. § 143 Abs 92 UG enthält bis Ende 2027 weitere Ermächtigungen für einzelne Studienfelder an
 einzelnen Universitäten (nicht modelliert).
 
 ## Rechtsprechung
 
-* Beim Bundesverwaltungsgericht nennt die Suche »§ 71b« und »Aufnahmeverfahren« 12 Treffer, »§ 71c« und
-  »Aufnahmeverfahren« 13 Treffer (Stand 31. Dezember 2026); gesichtet, nicht tragend für die hier gerechneten
-  Regeln.
-* Beim VfGH nennt die Volltextsuche »§ 71b« und Universitätsgesetz 0 Treffer.
+* VfGH 27. 9. 2014, ECLI:AT:VFGH:2014:V5.2014 (Vorgängerrecht, § 124b UG), zur Auswertung des Medizintests
+  getrennt nach Geschlecht für das Studienjahr 2012/13: nicht verfassungswidrig, als von vornherein begrenzte
+  Übergangsregelung. Das berührt § 71b Abs 7 Z 2 (keine Diskriminierung nach Geschlecht). Über eine dauerhafte
+  Auswertung nach Geschlecht sagt die Entscheidung nichts.
+* BVwG 1. 8. 2024, ECLI:AT:BVWG:2024:W203.2292434.1.00, zum Bescheid nach § 71b Abs 9 (Beschwerde abgewiesen):
+  Die Bewertung des Aufnahmetests unterliege nur einer »bloßen Exzesskontrolle, im Sinne des § 79 Abs. 1 UG«,
+  anfechtbar bei einem schweren Mangel. Das betrifft den Prüfungsumfang, nicht den Anspruch auf den Bescheid.
+* Gesichtet (Stand 31. Dezember 2026): 12 Treffer des BVwG zu »§ 71b« und »Aufnahmeverfahren«, 13 zu »§ 71c«,
+  11 des VwGH zu »Aufnahmeverfahren« und Universitätsgesetz; im Wortlaut ausgewertet nur die hier und in
+  `UG/Numerusclausus.lean` genannten, die anderen BVwG-Treffer nur nach Spruch und Auszügen, die übrigen
+  VwGH-Treffer nur nach Normen. VfGH-Volltextsuche »§ 71b« und Universitätsgesetz: 0 Treffer (die Entscheidung
+  V5/2014 betrifft § 124b).
 
-## Spannungen
+## Spannungen## Spannungen
 
 **Reine Wortlautfragen:**
 
@@ -130,7 +144,7 @@ def gilt (r : Regelung) (tag : Datum) : Bool :=
   match r with
   | .stark71b => Datum.le ⟨2021, 10, 1⟩ tag && Datum.le tag ⟨2027, 12, 31⟩
   | .numerusclausus71c | .sonstige71c6 => Datum.le ⟨2025, 11, 1⟩ tag && Datum.le tag ⟨2027, 12, 31⟩
-  | .universitaet71d => Datum.le ⟨2018, 5, 1⟩ tag && Datum.le tag ⟨2027, 12, 31⟩
+  | .universitaet71d => Datum.le ⟨2019, 10, 1⟩ tag && Datum.le tag ⟨2027, 12, 31⟩
   | .master71e => Datum.le ⟨2024, 5, 1⟩ tag
 
 /-- § 71b Abs 6: Gilt er für diese Regelung? Für §§ 71b, 71d (Abs 7) und 71e (Abs 3); § 71c verweist nicht
@@ -181,8 +195,7 @@ def studienplaetze (tag : Datum) (ausgenommen : Bool) (f : Studienfeld) : Option
 
 /-- § 71b Abs 3 Satz 2: Liegt die österreichweit verteilte Zahl innerhalb der Abweichung von 20 Prozent von der
     Mindestzahl?
-    * @key 20002128/p71b/abs3/satz2
-    * @key 20002128/p71d/abs7 -/
+    * @key 20002128/p71b/abs3/satz2 -/
 def abweichungInnerhalbZwanzigProzent (mindestzahl verteilt : Nat) : Bool :=
   decide (4 * mindestzahl ≤ 5 * verteilt ∧ 5 * verteilt ≤ 6 * mindestzahl)
 
@@ -210,21 +223,25 @@ def auswahlZeitpunkt (r : Regelung) (tag : Datum) (semesterNachZulassung : Nat) 
     * @key 20002128/p71b/abs5/satz2
     * @key 20002128/p71d/abs1/satz2
     * @key 20002128/p71d/abs2/satz2
-    * @key 20002128/p71e/abs1/satz3 -/
-def senatGelegenheit (zugeleitet festgelegt : Datum) (stellungnahmeEingegangen : Bool) : Wertung :=
-  if Datum.lt festgelegt zugeleitet then .offen
+    * @key 20002128/p71e/abs1/satz3
+    * @key 20002128/p71c/abs1/satz2 -/
+def senatGelegenheit (r : Regelung) (zugeleitet festgelegt : Datum) (stellungnahmeEingegangen : Bool) : Wertung :=
+  if !gilt r festgelegt || Datum.lt festgelegt zugeleitet then .offen
   else if stellungnahmeEingegangen then .ja
   else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (zugeleitet.plusTage 42) festgelegt)
 
 /-- § 71b Abs 4 Satz 3 und die Parallelstellen: Wirkt eine Festlegung schon ab dem Studienjahr, das im Herbst
-    `jahr` beginnt? Sie muss bis 30. April `jahr` erfolgt sein.
+    `jahr` beginnt? Sie muss bis 30. April `jahr` erfolgt sein. Gilt die Ermächtigung am Tag der Festlegung oder am
+    1. Oktober `jahr` nicht, ist das Ergebnis offen. Ob die Festlegung über das Außerkrafttreten hinaus gilt, sagt
+    diese Funktion nicht.
     * @key 20002128/p71b/abs4/satz3
     * @key 20002128/p71b/abs5/satz3
     * @key 20002128/p71d/abs1/satz3
     * @key 20002128/p71d/abs2/satz3
     * @key 20002128/p71e/abs1/satz4 -/
-def wirksamAbStudienjahr (festgelegt : Datum) (jahr : Nat) : Wertung :=
-  if festgelegt.jahr < jahr then .ja
+def wirksamAbStudienjahr (r : Regelung) (festgelegt : Datum) (jahr : Nat) : Wertung :=
+  if !gilt r festgelegt || !gilt r ⟨jahr, 10, 1⟩ then .offen
+  else if festgelegt.jahr < jahr then .ja
   else if jahr < festgelegt.jahr then .nein
   else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ festgelegt
 
@@ -233,6 +250,7 @@ def wirksamAbStudienjahr (festgelegt : Datum) (jahr : Nat) : Wertung :=
 /-- § 71b Abs 6 Satz 2: Darf das Verfahren durchgeführt werden? Nur bei mehr registrierten Bewerbungen als
     Plätzen; dass es durchgeführt werden darf, folgt aus dieser Voraussetzung allein nicht.
     * @key 20002128/p71b/abs6/satz2
+    * @key 20002128/p71d/abs7
     * @key 20002128/p71e/abs3 -/
 def verfahrenDurchfuehrbar (r : Regelung) (tag : Datum) (registrierte plaetze : Nat) : Wertung :=
   if gilt r tag && abs6Gilt r && decide (registrierte ≤ plaetze) then .nein else .offen
@@ -244,12 +262,15 @@ def jedenfallsZuzulassen (r : Regelung) (tag : Datum) (registriert : Bool) (regi
     (voraussetzungen63 : Wertung) : Wertung :=
   if gilt r tag && abs6Gilt r && registriert && decide (registrierte < plaetze) && voraussetzungen63 == .ja then .ja else .offen
 
-/-- § 71b Abs 6 Satz 4: Bis zur Platzzahl sind auch die zuzulassen, die schon an einer anderen Universität für ein
-    entsprechendes Studium registriert sind.
+/-- § 71b Abs 6 Satz 4: Bleiben die Registrierungen unter der Zahl der Plätze (Satz 3), sind „darüber hinaus“ bis
+    zu dieser Zahl auch die zuzulassen, die schon an einer anderen Universität für ein entsprechendes Studium
+    registriert sind. `registrierte` ist die Zahl der an dieser Universität Registrierten, `belegtePlaetze` die
+    Zahl der bereits vergebenen Plätze.
     * @key 20002128/p71b/abs6/satz4 -/
 def anderswoRegistrierteZuzulassen (r : Regelung) (tag : Datum) (andereRegistriert : Bool)
-    (belegtePlaetze plaetze : Nat) (voraussetzungen63 : Wertung) : Wertung :=
-  if gilt r tag && abs6Gilt r && andereRegistriert && decide (belegtePlaetze < plaetze) && voraussetzungen63 == .ja then .ja
+    (registrierte belegtePlaetze plaetze : Nat) (voraussetzungen63 : Wertung) : Wertung :=
+  if gilt r tag && abs6Gilt r && andereRegistriert && decide (registrierte < plaetze) &&
+      decide (belegtePlaetze < plaetze) && voraussetzungen63 == .ja then .ja
   else .offen
 
 /-- Aufnahmeverfahren vor oder Auswahlverfahren nach der Zulassung. -/
@@ -259,7 +280,8 @@ inductive Verfahren where
   deriving DecidableEq, Repr
 
 /-- § 71b Abs 7 Z 3: Wurde der Prüfungsstoff rechtzeitig und kostenlos bereitgestellt? `bezugstag` ist der
-    Prüfungstermin (Aufnahmeverfahren) oder der Semesterbeginn (Auswahlverfahren).
+    Prüfungstermin (Aufnahmeverfahren) oder der Semesterbeginn (Auswahlverfahren); `veroeffentlicht` ist der Tag,
+    an dem der Prüfungsstoff auf der Homepage der Universität steht.
     * @key 20002128/p71b/abs7/z3
     * @key 20002128/p71c/abs4/satz1
     * @key 20002128/p71c/abs6/satz2 -/
@@ -275,9 +297,10 @@ def pruefungsstoffRechtzeitig (r : Regelung) (tag : Datum) (verfahren : Verfahre
       if vor && zurueck then .ja else if !vor && !zurueck then .nein else .offen
 
 /-- § 71b Abs 7 Z 2: Führt das Verfahren zu keiner Diskriminierung nach Geschlecht oder sozialer Herkunft?
+    Andere Merkmale prüft diese Ziffer nicht.
     * @key 20002128/p71b/abs7/z2 -/
-def keineVerboteneDiskriminierung (geschlecht sozialeHerkunft : Wertung) : Wertung :=
-  Wertung.und (Wertung.nicht geschlecht) (Wertung.nicht sozialeHerkunft)
+def keineVerboteneDiskriminierung (r : Regelung) (tag : Datum) (geschlecht sozialeHerkunft : Wertung) : Wertung :=
+  if !gilt r tag then .offen else Wertung.und (Wertung.nicht geschlecht) (Wertung.nicht sozialeHerkunft)
 
 /-- § 71b Abs 7 Z 4: Verstößt die Stufung gegen die Vorgaben? Bei §§ 71b, 71d, 71e muss das Verfahren mehrstufig
     sein, Mündliches darf nicht am Anfang stehen und nicht allein entscheiden. Für § 71c gilt Z 4 nicht.
@@ -299,7 +322,8 @@ def abweichendeMethodeImVerfahren (r : Regelung) (tag : Datum) (behinderung : Bo
   if gilt r tag then anspruchAbweichendeMethode behinderung unmoeglich zielErreichbar else .offen
 
 /-- § 71b Abs 9 Sätze 1 und 2: Wer nach einem Aufnahmeverfahren nicht zugelassen wird, erhält auf Verlangen einen
-    Bescheid, gegen den die Beschwerde an das Bundesverwaltungsgericht möglich ist.
+    Bescheid, gegen den die Beschwerde an das Bundesverwaltungsgericht möglich ist. Gemeint ist das
+    Aufnahmeverfahren nach §§ 71b bis 71e, nicht eine Eignungsprüfung (künstlerisch, sportlich, Lehramt).
     * @key 20002128/p71b/abs9/satz1
     * @key 20002128/p71b/abs9/satz2 -/
 def bescheidAufVerlangen (r : Regelung) (tag : Datum) (verfahrenDurchgefuehrt zugelassen verlangt : Bool) :
@@ -311,21 +335,23 @@ def bescheidAufVerlangen (r : Regelung) (tag : Datum) (verfahrenDurchgefuehrt zu
 /-- § 71d Abs 3 Z 1: Betreuungsrelation (Fünfjahresschnitt, in Hundertsteln) über dem 1,75-Fachen des Richtwerts
     und österreichweit mehr als 500 prüfungsaktive Studien im Schnitt.
     * @key 20002128/p71d/abs3/z1 -/
-def nachfrageZ1 (relationHundertstel richtwertHundertstel pruefungsaktive : Nat) : Bool :=
-  decide (175 * richtwertHundertstel < 100 * relationHundertstel ∧ 500 < pruefungsaktive)
+def nachfrageZ1 (tag : Datum) (relationHundertstel richtwertHundertstel pruefungsaktive : Nat) : Wertung :=
+  if !gilt .universitaet71d tag then .offen
+  else .ofBool (decide (175 * richtwertHundertstel < 100 * relationHundertstel ∧ 500 < pruefungsaktive))
 
 /-- § 71d Abs 3 Z 2: Anfängerinnen und Anfänger in zwei Studienjahren um mehr als 50 Prozent und auf mehr als 200,
     prüfungsaktive Studien um mehr als 25 Prozent und auf mehr als 500 gestiegen. Aus Null gibt es keinen
     Prozentsatz.
     * @key 20002128/p71d/abs3/z2 -/
-def nachfrageZ2 (anfaengerAlt anfaengerNeu aktiveAlt aktiveNeu : Nat) : Wertung :=
-  if anfaengerAlt = 0 || aktiveAlt = 0 then .offen
+def nachfrageZ2 (tag : Datum) (anfaengerAlt anfaengerNeu aktiveAlt aktiveNeu : Nat) : Wertung :=
+  if !gilt .universitaet71d tag || anfaengerAlt = 0 || aktiveAlt = 0 then .offen
   else .ofBool (decide (3 * anfaengerAlt < 2 * anfaengerNeu ∧ 200 < anfaengerNeu ∧
     5 * aktiveAlt < 4 * aktiveNeu ∧ 500 < aktiveNeu))
 
-/-- § 71d Abs 3: Ist das Studium besonders stark nachgefragt? Eine der beiden Ziffern genügt.
+/-- § 71d Abs 3: Ist das Studium besonders stark nachgefragt? Eine der beiden Ziffern genügt; ihre Tage setzen die
+    Geltung schon voraus.
     * @key 20002128/p71d/abs3/satz1 -/
-def besondersStarkNachgefragt (z1 : Bool) (z2 : Wertung) : Wertung := Wertung.oder (.ofBool z1) z2
+def besondersStarkNachgefragt (z1 z2 : Wertung) : Wertung := Wertung.oder z1 z2
 
 /-- § 71e Abs 1 Satz 2 und Abs 4: Greift die Ermächtigung, ein Masterstudium zu beschränken? Nicht bei
     Studien, die Voraussetzung für einen reglementierten Beruf sind; sonst, wenn die Leistungsvereinbarung die
@@ -359,8 +385,9 @@ theorem stoff_vier_monate :
 
 /-- Bis 30. April festgelegt wirkt es im selben Herbst, danach nicht (30. April 2027 ist ein Freitag). -/
 theorem festlegung_bis_april :
-    wirksamAbStudienjahr ⟨2027, 4, 30⟩ 2027 = .ja ∧ wirksamAbStudienjahr ⟨2027, 5, 1⟩ 2027 = .nein ∧
-      wirksamAbStudienjahr ⟨2027, 5, 1⟩ 2028 = .ja ∧ wirksamAbStudienjahr ⟨2028, 1, 5⟩ 2027 = .nein := by
+    wirksamAbStudienjahr .stark71b ⟨2027, 4, 30⟩ 2027 = .ja ∧ wirksamAbStudienjahr .stark71b ⟨2027, 5, 1⟩ 2027 = .nein ∧
+      wirksamAbStudienjahr .stark71b ⟨2026, 5, 1⟩ 2027 = .ja ∧ wirksamAbStudienjahr .stark71b ⟨2027, 1, 5⟩ 2026 = .nein ∧
+      wirksamAbStudienjahr .stark71b ⟨2027, 5, 1⟩ 2028 = .offen := by
   decide +kernel
 
 /-- 2028 gibt das Modell zu § 71b keine Zahl mehr. -/
@@ -368,14 +395,16 @@ theorem ausser_kraft_offen :
     studienplaetze ⟨2027, 12, 31⟩ false .recht = some (.mindestens 4300) ∧
       studienplaetze ⟨2028, 1, 1⟩ false .recht = none := by decide +kernel
 
-example : wirksamAbStudienjahr ⟨2022, 4, 30⟩ 2022 = .ja ∧ wirksamAbStudienjahr ⟨2022, 5, 1⟩ 2022 = .offen ∧
-    wirksamAbStudienjahr ⟨2022, 5, 3⟩ 2022 = .nein := by decide +kernel
+example : wirksamAbStudienjahr .stark71b ⟨2022, 4, 30⟩ 2022 = .ja ∧
+    wirksamAbStudienjahr .stark71b ⟨2022, 5, 1⟩ 2022 = .offen ∧ wirksamAbStudienjahr .stark71b ⟨2022, 5, 3⟩ 2022 = .nein ∧
+    wirksamAbStudienjahr .stark71b ⟨2021, 9, 30⟩ 2022 = .offen ∧ wirksamAbStudienjahr .master71e ⟨2027, 5, 1⟩ 2028 = .ja := by
+  decide +kernel
 
 example : gilt .stark71b ⟨2021, 10, 1⟩ = true ∧ gilt .stark71b ⟨2021, 9, 30⟩ = false ∧
     gilt .stark71b ⟨2027, 12, 31⟩ = true ∧ gilt .stark71b ⟨2028, 1, 1⟩ = false ∧
     gilt .numerusclausus71c ⟨2025, 11, 1⟩ = true ∧ gilt .numerusclausus71c ⟨2025, 10, 31⟩ = false ∧
     gilt .numerusclausus71c ⟨2028, 1, 1⟩ = false ∧ gilt .sonstige71c6 ⟨2027, 12, 31⟩ = true ∧
-    gilt .universitaet71d ⟨2018, 5, 1⟩ = true ∧ gilt .universitaet71d ⟨2018, 4, 30⟩ = false ∧
+    gilt .universitaet71d ⟨2019, 10, 1⟩ = true ∧ gilt .universitaet71d ⟨2019, 9, 30⟩ = false ∧
     gilt .universitaet71d ⟨2028, 1, 1⟩ = false ∧ gilt .master71e ⟨2024, 5, 1⟩ = true ∧
     gilt .master71e ⟨2024, 4, 30⟩ = false ∧ gilt .master71e ⟨2030, 1, 1⟩ = true := by decide +kernel
 
@@ -400,18 +429,20 @@ example : auswahlZeitpunkt .stark71b ⟨2027, 3, 1⟩ 1 = .offen ∧ auswahlZeit
     auswahlZeitpunkt .sonstige71c6 ⟨2027, 3, 1⟩ 2 = .nein ∧ auswahlZeitpunkt .stark71b ⟨2028, 3, 1⟩ 2 = .offen := by
   decide +kernel
 
-example : senatGelegenheit ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = .nein ∧
-    senatGelegenheit ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false = .ja ∧
-    senatGelegenheit ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ true = .ja ∧
-    senatGelegenheit ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ true = .offen ∧
-    senatGelegenheit ⟨2027, 1, 2⟩ ⟨2027, 2, 15⟩ false = .offen := by decide +kernel
+example : senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = .nein ∧
+    senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false = .ja ∧
+    senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ true = .ja ∧
+    senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ true = .offen ∧
+    senatGelegenheit .stark71b ⟨2027, 1, 2⟩ ⟨2027, 2, 15⟩ false = .offen ∧
+    senatGelegenheit .stark71b ⟨2028, 1, 4⟩ ⟨2028, 1, 11⟩ true = .offen ∧
+    senatGelegenheit .numerusclausus71c ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ true = .ja := by decide +kernel
 
 example : abs6Gilt .stark71b = true ∧ abs6Gilt .universitaet71d = true ∧ abs6Gilt .master71e = true ∧
     abs6Gilt .numerusclausus71c = false ∧ abs6Gilt .sonstige71c6 = false := by decide
 
 example : verfahrenDurchfuehrbar .numerusclausus71c ⟨2027, 3, 1⟩ 5 5 = .offen ∧
     jedenfallsZuzulassen .numerusclausus71c ⟨2027, 3, 1⟩ true 299 300 .ja = .offen ∧
-    anderswoRegistrierteZuzulassen .sonstige71c6 ⟨2027, 3, 1⟩ true 299 300 .ja = .offen := by decide +kernel
+    anderswoRegistrierteZuzulassen .sonstige71c6 ⟨2027, 3, 1⟩ true 1 1 300 .ja = .offen := by decide +kernel
 
 example : verfahrenDurchfuehrbar .master71e ⟨2027, 3, 1⟩ 5 5 = .nein ∧
     verfahrenDurchfuehrbar .stark71b ⟨2028, 3, 1⟩ 5 5 = .offen := by decide +kernel
@@ -422,11 +453,12 @@ example : jedenfallsZuzulassen .stark71b ⟨2027, 3, 1⟩ true 299 300 .ja = .ja
     jedenfallsZuzulassen .stark71b ⟨2027, 3, 1⟩ true 299 300 .offen = .offen ∧
     jedenfallsZuzulassen .stark71b ⟨2028, 3, 1⟩ true 299 300 .ja = .offen := by decide +kernel
 
-example : anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 299 300 .ja = .ja ∧
-    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 300 300 .ja = .offen ∧
-    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ false 299 300 .ja = .offen ∧
-    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 299 300 .nein = .offen ∧
-    anderswoRegistrierteZuzulassen .stark71b ⟨2028, 3, 1⟩ true 299 300 .ja = .offen := by decide +kernel
+example : anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 299 299 300 .ja = .ja ∧
+    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 300 299 300 .ja = .offen ∧
+    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 299 300 300 .ja = .offen ∧
+    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ false 200 200 300 .ja = .offen ∧
+    anderswoRegistrierteZuzulassen .stark71b ⟨2027, 3, 1⟩ true 200 200 300 .nein = .offen ∧
+    anderswoRegistrierteZuzulassen .stark71b ⟨2028, 3, 1⟩ true 200 200 300 .ja = .offen := by decide +kernel
 
 example : pruefungsstoffRechtzeitig .stark71b ⟨2027, 10, 1⟩ .auswahlNachZulassung ⟨2027, 10, 1⟩ ⟨2027, 10, 1⟩ true = .ja ∧
     pruefungsstoffRechtzeitig .stark71b ⟨2027, 10, 1⟩ .auswahlNachZulassung ⟨2027, 10, 2⟩ ⟨2027, 10, 1⟩ true = .nein ∧
@@ -434,9 +466,11 @@ example : pruefungsstoffRechtzeitig .stark71b ⟨2027, 10, 1⟩ .auswahlNachZula
     pruefungsstoffRechtzeitig .stark71b ⟨2028, 3, 1⟩ .aufnahmeVorZulassung ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ false = .offen := by
   decide +kernel
 
-example : keineVerboteneDiskriminierung .nein .nein = .ja ∧ keineVerboteneDiskriminierung .ja .nein = .nein ∧
-    keineVerboteneDiskriminierung .nein .ja = .nein ∧ keineVerboteneDiskriminierung .nein .offen = .offen := by
-  decide
+example : keineVerboteneDiskriminierung .stark71b ⟨2027, 3, 1⟩ .nein .nein = .ja ∧
+    keineVerboteneDiskriminierung .stark71b ⟨2027, 3, 1⟩ .ja .nein = .nein ∧
+    keineVerboteneDiskriminierung .stark71b ⟨2027, 3, 1⟩ .nein .ja = .nein ∧
+    keineVerboteneDiskriminierung .stark71b ⟨2027, 3, 1⟩ .nein .offen = .offen ∧
+    keineVerboteneDiskriminierung .stark71b ⟨2028, 3, 1⟩ .nein .nein = .offen := by decide +kernel
 
 example : stufungZulaessig .stark71b ⟨2027, 3, 1⟩ true false false = .offen ∧
     stufungZulaessig .stark71b ⟨2027, 3, 1⟩ false false false = .nein ∧
@@ -457,16 +491,18 @@ example : bescheidAufVerlangen .numerusclausus71c ⟨2027, 9, 1⟩ true false tr
     bescheidAufVerlangen .numerusclausus71c ⟨2027, 9, 1⟩ false false true = .offen ∧
     bescheidAufVerlangen .numerusclausus71c ⟨2028, 9, 1⟩ true false true = .offen := by decide +kernel
 
-example : nachfrageZ1 3501 2000 501 = true ∧ nachfrageZ1 3500 2000 501 = false ∧ nachfrageZ1 3501 2000 500 = false := by
-  decide
+example : nachfrageZ1 ⟨2027, 3, 1⟩ 3501 2000 501 = .ja ∧ nachfrageZ1 ⟨2027, 3, 1⟩ 3500 2000 501 = .nein ∧
+    nachfrageZ1 ⟨2027, 3, 1⟩ 3501 2000 500 = .nein ∧ nachfrageZ1 ⟨2028, 3, 1⟩ 3501 2000 501 = .offen := by
+  decide +kernel
 
-example : nachfrageZ2 100 201 400 501 = .ja ∧ nachfrageZ2 150 225 400 501 = .nein ∧
-    nachfrageZ2 100 200 400 501 = .nein ∧ nachfrageZ2 100 201 400 500 = .nein ∧
-    nachfrageZ2 100 201 401 501 = .nein ∧ nachfrageZ2 0 201 400 501 = .offen ∧
-    nachfrageZ2 100 201 0 501 = .offen := by decide
+example : nachfrageZ2 ⟨2027, 3, 1⟩ 100 201 400 501 = .ja ∧ nachfrageZ2 ⟨2027, 3, 1⟩ 150 225 400 501 = .nein ∧
+    nachfrageZ2 ⟨2027, 3, 1⟩ 100 200 400 501 = .nein ∧ nachfrageZ2 ⟨2027, 3, 1⟩ 100 201 400 500 = .nein ∧
+    nachfrageZ2 ⟨2027, 3, 1⟩ 100 201 401 501 = .nein ∧ nachfrageZ2 ⟨2027, 3, 1⟩ 0 201 400 501 = .offen ∧
+    nachfrageZ2 ⟨2027, 3, 1⟩ 100 201 0 501 = .offen ∧ nachfrageZ2 ⟨2028, 3, 1⟩ 100 201 400 501 = .offen := by
+  decide +kernel
 
-example : besondersStarkNachgefragt true .nein = .ja ∧ besondersStarkNachgefragt false .ja = .ja ∧
-    besondersStarkNachgefragt false .nein = .nein ∧ besondersStarkNachgefragt false .offen = .offen := by decide
+example : besondersStarkNachgefragt .ja .nein = .ja ∧ besondersStarkNachgefragt .nein .ja = .ja ∧
+    besondersStarkNachgefragt .nein .nein = .nein ∧ besondersStarkNachgefragt .nein .offen = .offen := by decide
 
 example : masterBeschraenkbar ⟨2027, 3, 1⟩ false true = .ja ∧ masterBeschraenkbar ⟨2027, 3, 1⟩ true true = .nein ∧
     masterBeschraenkbar ⟨2027, 3, 1⟩ false false = .offen ∧ masterBeschraenkbar ⟨2024, 5, 1⟩ false true = .ja ∧
@@ -479,10 +515,12 @@ example : einMasterSichergestellt ⟨2027, 3, 1⟩ true true = .ja ∧
 
 example : gilt .universitaet71d ⟨2027, 12, 31⟩ = true ∧
     studienplaetze ⟨2022, 3, 1⟩ false .recht = some (.mindestens 4300) ∧
-    senatGelegenheit ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ false = .nein ∧
-    senatGelegenheit ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ true = .ja := by decide +kernel
+    senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ false = .nein ∧
+    senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ true = .ja := by decide +kernel
 
-example : nachfrageZ2 200 310 400 501 = .ja ∧ nachfrageZ2 100 201 300 500 = .nein ∧
-    nachfrageZ2 100 201 480 600 = .nein := by decide
+example : nachfrageZ2 ⟨2027, 3, 1⟩ 200 310 400 501 = .ja ∧ nachfrageZ2 ⟨2027, 3, 1⟩ 100 201 300 500 = .nein ∧
+    nachfrageZ2 ⟨2027, 3, 1⟩ 100 201 480 600 = .nein := by decide +kernel
+
+example : wirksamAbStudienjahr .stark71b ⟨2021, 10, 1⟩ 2021 = .nein := by decide +kernel
 
 end AustrianLawLean.UG.Aufnahmeverfahren

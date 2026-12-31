@@ -31,8 +31,17 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Geltung:** Die Fassungen der §§ 54a und 54b gelten nach § 143 Abs 94 und 95 UG seit 1. Mai bzw. 1. Oktober
-2024; für frühere Tage antwortet das Modell zum Erweiterungsstudium offen. Wer vor dem Studienjahr 2024/25 ein
-Erweiterungsstudium nach § 54c begonnen hat, fällt unter § 143 Abs 101 (nicht modelliert).
+2024; für frühere Tage antworten die Funktionen zum Erweiterungsstudium offen. Nach § 143 Abs 94 Z 3 UG können
+auf Lehramtsstudien der Sekundarstufe (Allgemeinbildung) § 54b Abs 2 und § 54c in der Fassung vor BGBl. I
+Nr. 50/2024 „bis spätestens 30. September 2026 weiterhin angewendet werden“.
+
+**Auslaufen nach der Novelle 2024:** Studierende eines Bachelor- oder Masterstudiums für das Lehramt
+Sekundarstufe (Allgemeinbildung), die vor BGBl. I Nr. 50/2024 begonnen haben (§ 143 Abs 97), und Studierende
+eines vor dem Studienjahr 2024/25 begonnenen Erweiterungsstudiums nach § 54c (Abs 101) dürfen in einer
+angemessenen Frist fertig studieren. Diese Frist hat jedenfalls die vorgesehene Studiendauer zuzüglich zweier
+Semester, für Studierende, die die Studiendauer schon erreicht haben, jedenfalls zwei weitere Semester zu
+umfassen (Abs 99 und 101). Wer im Lehramt nicht rechtzeitig fertig wird, studiert nach neuem Recht weiter
+(Abs 99 letzter Satz, Abs 97 Z 2); der Wechsel steht auch vorher offen.
 
 ## Rechtsprechung
 
@@ -41,6 +50,16 @@ Keine eigene. Zu §§ 54a bis 54f nennt die Abfrage »UG §54a« (ebenso §§ 54
 (13 Treffer) wurde nur nach Fundstellen gesichtet.
 
 ## Spannungen
+
+### § 54a Abs 1 Satz 2 verweist auf § 68 Abs 1 Z 4 und Abs 2a, die es nicht gibt
+**Art:** Verweis
+
+**Wortlaut:** „aufgrund des § 68 Abs. 1 Z 1, 2, 3, 4, 5, 7 oder 8, Abs. 2 oder 2a“. § 68 Abs 1 Z 4 ist durch
+BGBl. I Nr. 93/2021 aufgehoben; einen Abs 2a hat § 68 in der geltenden Fassung nicht.
+
+**Rechtsprechung:** keine gefunden.
+
+**Modell:** Beide Verweise bleiben außer Betracht (`Hauptgrund` kennt sie nicht).
 
 ### § 54a Abs 1 Satz 2 lässt § 68 Abs 1 Z 2a aus
 **Art:** Ergänzung
@@ -71,7 +90,6 @@ dessen Abschluss.
 * @nicht-modelliert 20002128/p54a/abs2/satz2: Ausstellen eines Zeugnisses, ohne Tatbestand.
 * @nicht-modelliert 20002128/p54b/abs1/satz1: Zweckbestimmung ohne Rechtsfolge.
 * @nicht-modelliert 20002128/p54b/abs1/satz2: Orientierung des Arbeitsaufwands an einem Unterrichtsfach, ohne feste Zahl.
-* @nicht-modelliert 20002128/p54b/abs3/satz2: „Keine Masterarbeit“ ist eine feststehende Aussage ohne Tatbestandsmerkmal.
 * @nicht-modelliert 20002128/p54b/abs4: Keine eigenen Curricula, wenn im Curriculum des Unterrichtsfachs gekennzeichnet: Organisationsregel ohne Rechtsfolge für Studierende.
 * @nicht-modelliert 20002128/p54d/abs1/satz1: Vereinbarungspflicht der Einrichtungen, ohne Rechtsfolge für Studierende.
 * @nicht-modelliert 20002128/p54d/abs2: Pflicht des Senats, ein Curriculum zu erlassen.
@@ -101,27 +119,31 @@ def fassung54a : Datum := ⟨2024, 5, 1⟩
 /-- Seit wann § 54b in der heutigen Fassung gilt (§ 143 Abs 94). -/
 def fassung54b : Datum := ⟨2024, 10, 1⟩
 
-/-- Die Gründe, aus denen die Zulassung zum Hauptstudium erlöschen kann (§ 68 Abs 1 Z 1 bis 8, Abs 2 und 2a). -/
+/-- Die Gründe, aus denen die Zulassung zum Hauptstudium erlöschen kann (§ 68 Abs 1 und 2). § 68 Abs 1 Z 4 ist
+    aufgehoben, einen Abs 2a hat § 68 nicht. -/
 inductive Hauptgrund where
   | abmeldung
   | keineFortsetzung
   | mindestleistung
   | letzteWiederholung
-  | z4
   | befristet
   | abschluss
   | praktikum
   | ausschluss
   | abs2
-  | abs2a
   deriving DecidableEq, Repr
 
-/-- § 54a Abs 1 Satz 2: Erlischt mit dem Hauptstudium auch das Erweiterungsstudium? `nein` wird nie behauptet:
-    Der Abschluss (§ 68 Abs 1 Z 6) steht nicht in der Liste, die Mindeststudienleistung (Z 2a) auch nicht.
+/-- § 54a Abs 1 Satz 2: Erlischt mit dem Hauptstudium auch das Erweiterungsstudium? Der Abschluss (§ 68 Abs 1
+    Z 6) steht nicht in der Liste, und Satz 1 lässt den Abschluss des Hauptstudiums genügen: nein. Die
+    Mindeststudienleistung (Z 2a) fehlt ebenfalls, dort ist es offen. Gefragt ist nur das Erlöschen wegen des
+    Hauptstudiums, nicht eigene Gründe des Erweiterungsstudiums.
     * @key 20002128/p54a/abs1/satz2 -/
-def erweiterungErlischt (tag : Datum) : Hauptgrund → Wertung
-  | .mindestleistung | .abschluss => .offen
-  | _ => if Datum.le fassung54a tag then .ja else .offen
+def erweiterungErlischt (tag : Datum) (g : Hauptgrund) : Wertung :=
+  if Datum.lt tag fassung54a then .offen
+  else match g with
+    | .mindestleistung => .offen
+    | .abschluss => .nein
+    | _ => .ja
 
 /-- § 54a Abs 1 Satz 1: Zulassung zum oder Fortsetzung des Erweiterungsstudiums. Fehlen Zulassung und
     Abschluss des Hauptstudiums, ist sie ausgeschlossen; sonst sagt dieser Satz nicht, dass sie gelingt.
@@ -167,6 +189,24 @@ def lehramtErweiterungMaster (tag : Datum) (erweiterungBachelorAbsolviert master
   if Datum.le fassung54b tag &&
       !(erweiterungBachelorAbsolviert && (masterZugelassenOderAbgeschlossen || diplomAbgeschlossenUniversitaet))
   then .nein else .offen
+
+/-- § 54b Abs 3 Satz 2: Ist im Erweiterungsstudium zum Lehramts-Master eine Masterarbeit zu verfassen? Nein; zu
+    anderen Studien sagt der Satz nichts.
+    * @key 20002128/p54b/abs3/satz2 -/
+def masterarbeitZuVerfassen (tag : Datum) (lehramtErweiterungZumMaster : Bool) : Wertung :=
+  if Datum.le fassung54b tag && lehramtErweiterungZumMaster then .nein else .offen
+
+/-- § 143 Abs 99 und 101: Reicht die Frist, die nach der Novelle 2024 zum Fertigstudieren gewährt wird?
+    `erfasst`: Lehramtsstudium Sekundarstufe (Allgemeinbildung) nach der alten Rechtslage (Abs 97) oder vor dem
+    Studienjahr 2024/25 begonnenes Erweiterungsstudium nach § 54c (Abs 101). Zu kurz ist weniger als
+    Studiendauer plus zwei Semester; wer die Studiendauer schon erreicht hat, braucht jedenfalls zwei weitere
+    Semester. Dass eine längere Frist angemessen ist, folgt daraus nicht. (Übergangsrecht des § 143, der nicht
+    Teil dieses Pakets ist; daher ohne Stellenschlüssel.) -/
+def auslauffristUebergang (erfasst studiendauerErreicht : Bool) (gewaehrteSemester studiendauerSemester : Nat) :
+    Wertung :=
+  if !erfasst then .offen
+  else if studiendauerErreicht then (if gewaehrteSemester < 2 then .nein else .offen)
+  else if gewaehrteSemester < studiendauerSemester + 2 then .nein else .offen
 
 /-! ## Gemeinsame Studien (§§ 54d, 54e) -/
 
@@ -236,10 +276,18 @@ theorem erweiterung_z2a_offen :
       erweiterungErlischt ⟨2027, 3, 1⟩ .letzteWiederholung = .ja ∧
       erweiterungErlischt ⟨2027, 3, 1⟩ .abmeldung = .ja ∧
       erweiterungErlischt ⟨2027, 3, 1⟩ .ausschluss = .ja ∧
-      erweiterungErlischt ⟨2027, 3, 1⟩ .abschluss = .offen := by decide
+      erweiterungErlischt ⟨2027, 3, 1⟩ .abschluss = .nein := by decide
 
-example : erweiterungErlischt ⟨2024, 5, 1⟩ .abs2 = .ja ∧ erweiterungErlischt ⟨2024, 4, 30⟩ .abs2 = .offen := by
+example : erweiterungErlischt ⟨2024, 5, 1⟩ .abs2 = .ja ∧ erweiterungErlischt ⟨2024, 4, 30⟩ .abs2 = .offen ∧
+    erweiterungErlischt ⟨2024, 4, 30⟩ .abschluss = .offen := by decide
+
+example : masterarbeitZuVerfassen ⟨2027, 3, 1⟩ true = .nein ∧ masterarbeitZuVerfassen ⟨2027, 3, 1⟩ false = .offen ∧
+    masterarbeitZuVerfassen ⟨2024, 10, 1⟩ true = .nein ∧ masterarbeitZuVerfassen ⟨2024, 9, 30⟩ true = .offen := by
   decide
+
+example : auslauffristUebergang true false 7 6 = .nein ∧ auslauffristUebergang true false 8 6 = .offen ∧
+    auslauffristUebergang true true 1 6 = .nein ∧ auslauffristUebergang true true 2 6 = .offen ∧
+    auslauffristUebergang false false 1 6 = .offen ∧ auslauffristUebergang false true 1 6 = .offen := by decide
 
 /-- Eine Auslauffrist ist erst ab Studiendauer plus zwei Semestern nicht zu kurz. -/
 theorem auslauffrist_grenze :

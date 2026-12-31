@@ -34,13 +34,17 @@ theorem frage_aufnahmetest_medizin_psychologie :
 
 open UG.Numerusclausus in
 /-- **Frage:** Zählt meine deutsche Matura beim Medizinstudium in Österreich wie eine österreichische?
-    **Antwort:** Nein, außer Sie gehören zu einer Personengruppe der Verordnung, etwa mit fünf Jahren Hauptwohnsitz in
-    Österreich. 75 Prozent der Plätze stehen österreichischen Reifezeugnissen und diesen Gruppen zur Verfügung. Als
-    EU-Bürgerin oder EU-Bürger ohne diese Zugehörigkeit zählen Sie zu den 95 Prozent, die der EU vorbehalten sind,
-    aber nicht zu den 75. Das gilt für Humanmedizin und nach heutigem Stand bis Ende 2027. -/
+    **Antwort:** Nein, außer Sie gehören zu einer Personengruppe der Verordnung, etwa weil Sie oder ein
+    Unterhaltspflichtiger fünf Jahre unmittelbar vor Ihrem ersten Zulassungsantrag den Hauptwohnsitz in Österreich
+    hatten. Ohne diese Zugehörigkeit konkurrieren Sie als EU-Bürgerin oder EU-Bürger um die übrigen reservierten
+    Plätze, nicht um die 75 Prozent; den Test müssen Sie trotzdem bestehen, wenn die Universität einen verlangt.
+    Eine einschlägige Studienberechtigungsprüfung mit fünf Jahren Hauptwohnsitz zählt ebenfalls zu den 75 Prozent.
+    Das gilt für Humanmedizin und nach heutigem Stand bis Ende 2027. -/
 theorem frage_deutsche_matura_medizin :
     gruppe ⟨2027, 7, 1⟩ ⟨true, false, false, false, false⟩ = .euOhne ∧
     gruppe ⟨2027, 7, 1⟩ ⟨true, false, true, false, false⟩ = .oesterreichKontingent ∧
+    gruppe ⟨2027, 7, 1⟩ ⟨true, false, false, true, true⟩ = .oesterreichKontingent ∧
+    testVorZulassung ⟨2027, 3, 1⟩ .humanmedizin .aufnahmeVorZulassung = .ja ∧
     kontingente ⟨2027, 7, 1⟩ .humanmedizin false 100 = some ⟨75, 75, 95, 95⟩ ∧
     kontingente ⟨2027, 7, 1⟩ .zahnmedizin false 100 = none ∧
     gruppe ⟨2028, 7, 1⟩ ⟨true, false, false, false, false⟩ = .offen := by
@@ -48,36 +52,46 @@ theorem frage_deutsche_matura_medizin :
 
 open UG.Aufnahmeverfahren in
 /-- **Frage:** Muss der Prüfungsstoff für den Aufnahmetest an einer österreichischen Universität schon Monate vorher online stehen?
-    **Antwort:** Ja, bei einem Aufnahmeverfahren vor der Zulassung spätestens vier Monate vor dem Prüfungstermin,
-    kostenlos auf der Homepage. Wird erst nach der Zulassung ausgewählt, genügt der Beginn des Semesters. -/
+    **Antwort:** Ja, bei Aufnahmeverfahren für zugangsbeschränkte Studien wie Medizin spätestens vier Monate vor dem
+    Prüfungstermin, kostenlos auf der Homepage. Wird erst nach der Zulassung ausgewählt, genügt der Beginn des
+    Semesters. Für Eignungsprüfungen (Kunst, Sport, Lehramt) gilt das nicht. Die meisten dieser Regeln laufen mit
+    Ende 2027 aus. -/
 theorem frage_pruefungsstoff :
     pruefungsstoffRechtzeitig .numerusclausus71c ⟨2027, 3, 1⟩ .aufnahmeVorZulassung ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ true = .ja ∧
     pruefungsstoffRechtzeitig .numerusclausus71c ⟨2027, 3, 1⟩ .aufnahmeVorZulassung ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ true = .nein ∧
     pruefungsstoffRechtzeitig .numerusclausus71c ⟨2027, 3, 1⟩ .aufnahmeVorZulassung ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ false = .nein ∧
-    pruefungsstoffRechtzeitig .numerusclausus71c ⟨2027, 10, 1⟩ .auswahlNachZulassung ⟨2027, 10, 1⟩ ⟨2027, 10, 1⟩ true = .ja := by
+    pruefungsstoffRechtzeitig .numerusclausus71c ⟨2027, 10, 1⟩ .auswahlNachZulassung ⟨2027, 10, 1⟩ ⟨2027, 10, 1⟩ true = .ja ∧
+    pruefungsstoffRechtzeitig .numerusclausus71c ⟨2028, 3, 1⟩ .aufnahmeVorZulassung ⟨2028, 3, 1⟩ ⟨2028, 7, 1⟩ true = .offen := by
   decide +kernel
 
 open UG.Aufnahmeverfahren in
 /-- **Frage:** Ich habe den Aufnahmetest an einer österreichischen Universität nicht geschafft. Bekomme ich darüber
     einen Bescheid?
-    **Antwort:** Ja, wenn Sie ihn verlangen. Gegen den Bescheid können Sie Beschwerde beim Bundesverwaltungsgericht
-    führen. Verlangen Sie ihn also ausdrücklich und achten Sie auf die Frist in seiner Rechtsmittelbelehrung. -/
+    **Antwort:** Ja, wenn Sie ihn verlangen und es um ein Aufnahmeverfahren für ein zugangsbeschränktes Studium
+    geht, nicht um eine Eignungsprüfung (Kunst, Sport, Lehramt). Gegen den Bescheid können Sie Beschwerde beim
+    Bundesverwaltungsgericht führen. Verlangen Sie ihn ausdrücklich und achten Sie auf die Frist in seiner
+    Rechtsmittelbelehrung. Für die meisten dieser Studien gilt das nach heutigem Stand bis Ende 2027. -/
 theorem frage_bescheid_nach_test :
     bescheidAufVerlangen .numerusclausus71c ⟨2027, 9, 1⟩ true false true = .ja ∧
     bescheidAufVerlangen .stark71b ⟨2027, 9, 1⟩ true false true = .ja ∧
-    bescheidAufVerlangen .numerusclausus71c ⟨2027, 9, 1⟩ true false false = .offen := by
+    bescheidAufVerlangen .numerusclausus71c ⟨2027, 9, 1⟩ true false false = .offen ∧
+    bescheidAufVerlangen .numerusclausus71c ⟨2028, 9, 1⟩ true false true = .offen := by
   decide +kernel
 
 /-! ## Lehrgänge und eigene Studien -/
 
 open UG.Ausserordentliche in
 /-- **Frage:** Kann ich ohne Matura an einer österreichischen Universität einen Universitätslehrgang besuchen?
-    **Antwort:** Das ist offen, denn entscheidend sind die Voraussetzungen im Curriculum des Lehrgangs. Fehlt eine
-    davon, werden Sie nicht zugelassen. Für ein außerordentliches Masterstudium brauchen Sie dagegen ein Studium mit
-    mindestens 180 ECTS-Punkten und mehrjährige Berufserfahrung, außer bei manchen MBA-Lehrgängen. Einen
-    Lehrgangsbeitrag müssen Sie in der Regel zahlen. -/
+    **Antwort:** Das ist offen, denn entscheidend sind die Voraussetzungen im Curriculum des Lehrgangs. Für ein
+    außerordentliches Bachelorstudium brauchen Sie zusätzlich mehrjährige einschlägige Berufserfahrung; beim
+    „Bachelor Professional“ genügt auch eine einschlägige berufliche Qualifikation. Für ein außerordentliches
+    Masterstudium brauchen Sie ein Studium mit mindestens 180 ECTS-Punkten und Berufserfahrung, außer bei manchen
+    MBA-Lehrgängen. Einen Lehrgangsbeitrag müssen Sie in der Regel zahlen. -/
 theorem frage_lehrgang_ohne_matura :
     lehrgangZulassung .offen = .offen ∧ lehrgangZulassung .ja = .offen ∧ lehrgangZulassung .nein = .nein ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .anderer .ja .ja .nein = .nein ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .bachelorProfessional .ja .ja .nein = .offen ∧
+    bachelorLehrgangZulassung ⟨2027, 3, 1⟩ .bachelorProfessional .ja .nein .nein = .nein ∧
     masterLehrgangZulassung ⟨2027, 3, 1⟩ false .offen ⟨0, .ja, true, .ja, .ja⟩ = .nein ∧
     masterLehrgangZulassung ⟨2027, 3, 1⟩ false .offen ⟨180, .ja, false, .nein, .ja⟩ = .nein ∧
     masterLehrgangZulassung ⟨2027, 3, 1⟩ true .ja ⟨0, .ja, true, .ja, .ja⟩ = .offen ∧
@@ -115,12 +129,15 @@ theorem frage_erweiterungsstudium :
 open UG.Curricula UG.Studienformen in
 /-- **Frage:** Was passiert mit meinem Studium an einer österreichischen Universität, wenn das Curriculum ausläuft?
     **Antwort:** Das ist offen. Das Gesetz sagt, wann ein Curriculum bei aufgelassenen Studien außer Kraft tritt, nicht
-    aber, wie lange Sie noch weiterstudieren dürfen; Übergangsregeln stehen im Curriculum. Bei gemeinsamen
-    Studienprogrammen und gemeinsam eingerichteten Studien ist eine Frist unter der Studiendauer plus zwei Semestern zu
-    kurz. -/
+    aber allgemein, wie lange Sie noch weiterstudieren dürfen; Übergangsregeln können im Curriculum stehen.
+    Begonnenes Lehramt Sekundarstufe (Allgemeinbildung) alter Art und Erweiterungsstudien von vor 2024/25 haben
+    jedenfalls die Studiendauer plus zwei Semester Zeit, nach Erreichen der Studiendauer noch zwei Semester. Bei
+    gemeinsamen Studien ist weniger als Studiendauer plus zwei Semester zu kurz. -/
 theorem frage_curriculum_auslaufen :
     curriculumLetzterTag ⟨2027, 6, 30⟩ = some ⟨2027, 9, 30⟩ ∧
     curriculumLetzterTag ⟨2027, 7, 1⟩ = some ⟨2028, 9, 30⟩ ∧
+    auslauffristUebergang true false 7 6 = .nein ∧ auslauffristUebergang true true 1 6 = .nein ∧
+    auslauffristUebergang true true 2 6 = .offen ∧
     auslauffristAusreichend 7 6 = .nein ∧ auslauffristAusreichend 8 6 = .offen := by
   decide +kernel
 

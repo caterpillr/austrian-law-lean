@@ -29,7 +29,10 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Geltung:** § 55 und § 69 in der heutigen Fassung seit 1. Oktober 2017, § 58 seit 1. Mai 2024 (nach § 143
-Abs 94 UG änderte die Novelle 2024 Abs 1); für frühere Tage antwortet das Modell offen.
+Abs 94 UG änderte die Novelle 2024 Abs 1). Die Funktionen mit Tag antworten für frühere Tage offen; die übrigen
+(`antragUnvollstaendig`, `individuellerGrad`, `stellungnahmeVon`, `vorkenntnisseVerlangbar`, `platzregelFehlt`,
+`anforderungenModifizieren`, `angabeInBescheinigung` und andere ohne Tag) beschreiben die Fassung vom
+31. Dezember 2026.
 
 ## Rechtsprechung
 

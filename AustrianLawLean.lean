@@ -3269,6 +3269,7 @@ import AustrianLawLean.Fragen.PflichtschulenLaender
 import AustrianLawLean.Fragen.Pflichtversicherung
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PickerlUndAusland
+import AustrianLawLean.Fragen.PlaetzeUndBescheinigungen
 import AustrianLawLean.Fragen.PolizeiAufgaben
 import AustrianLawLean.Fragen.PolizeiBefugnisse
 import AustrianLawLean.Fragen.PolizeiDaten
