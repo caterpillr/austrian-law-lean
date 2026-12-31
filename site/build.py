@@ -2054,6 +2054,7 @@ FRAGEN_GRUPPE = {
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
     "ZulassungUndBeurlaubung": 2,  # AustrianLawLean/Fragen/ZulassungUndBeurlaubung.lean (§§ 51–68 UG)
     "GrundsteuerBefreiung": 7,  # AustrianLawLean/Fragen/GrundsteuerBefreiung.lean (Grundsteuerbefreiung Bgld, Sbg, Vlbg)
+    "SchilehrerSport": 7,  # AustrianLawLean/Fragen/SchilehrerSport.lean (K-SSchV, Wiener Unterweisung, Stmk Landessportgesetz)
     "BautechnikOoe": 2,  # AustrianLawLean/Fragen/BautechnikOoe.lean (Landesrecht: Oö. Bautechnikgesetz)
     "LandtagswahlSalzburg": 7,  # AustrianLawLean/Fragen/LandtagswahlSalzburg.lean
     "KatastrophenhilfeKrntSbgStmk": 5,  # AustrianLawLean/Fragen/KatastrophenhilfeKrntSbgStmk.lean

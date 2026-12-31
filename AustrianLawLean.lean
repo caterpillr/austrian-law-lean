@@ -3383,6 +3383,7 @@ import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.SchifffahrtAnlagen
+import AustrianLawLean.Fragen.SchilehrerSport
 import AustrianLawLean.Fragen.SchischuleAusbildung
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBegleiter
@@ -5084,6 +5085,8 @@ import AustrianLawLean.KtnSSchG.Erloeschen
 import AustrianLawLean.KtnSSchG.Gesellschaft
 import AustrianLawLean.KtnSSchG.Schischulbewilligung
 import AustrianLawLean.KtnSSchG.Strafen
+import AustrianLawLean.KtnSSchV.Ausbildung
+import AustrianLawLean.KtnSSchV.Befugnis
 import AustrianLawLean.KtnStrG.Anrainer
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnStrG.Benuetzung
@@ -6830,6 +6833,8 @@ import AustrianLawLean.StmkLGlBG.Foerderung
 import AustrianLawLean.StmkLGlBG.Fristen
 import AustrianLawLean.StmkLGlBG.Organe
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
+import AustrianLawLean.StmkLSportG.Foerderung
+import AustrianLawLean.StmkLSportG.Helmpflicht
 import AustrianLawLean.StmkLSRG.Landessanitaetsrat
 import AustrianLawLean.StmkLTGO.Anfragen
 import AustrianLawLean.StmkLTGO.Beschluss
@@ -8566,6 +8571,8 @@ import AustrianLawLean.WrTHG.Strafen
 import AustrianLawLean.WrTZG.Besamung
 import AustrianLawLean.WrTZG.Strafen
 import AustrianLawLean.WrTZG.Verfahren
+import AustrianLawLean.WrUnterweisung.Helmpflicht
+import AustrianLawLean.WrUnterweisung.Lehrberechtigung
 import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung
