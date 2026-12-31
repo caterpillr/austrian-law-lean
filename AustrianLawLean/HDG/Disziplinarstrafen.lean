@@ -9,13 +9,20 @@ Bund, Gesetzesnummer 20008766. Ergänzt `HDG.Strafrahmen` (§§ 47 und 48) um di
 Kostenbeitrag, die Ersatzgeldstrafe und die Disziplinarhaft und den Disziplinararrest im Einsatz.
 
 Fassung: RIS, Bundesrecht, Heeresdisziplinargesetz 2014, Gesetzesnummer `20008766`: § 6 (`NOR40160829`), § 38 (`NOR40262469`),
-§ 49 (`NOR40160872`), § 50 (`NOR40218504`), § 51 (`NOR40160874`), § 52 (`NOR40235231`), § 58 (`NOR40160881`), § 77
+§ 49 (`NOR40160872`), § 54 (`NOR40160877`), § 57 (`NOR40160880`), § 50 (`NOR40218504`), § 51 (`NOR40160874`), § 52 (`NOR40235231`), § 58 (`NOR40160881`), § 77
 (`NOR40235232`), § 80 (`NOR40160903`). Abgerufen am 31. Dezember 2026.
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag der Entscheidung (`stichtag`) und antworten vor dem 22. Jänner 2014 (`geltungsbeginn`) mit
-`none` oder `offen`: Die Rechtslage nach dem HDG 2002 ist nicht gelesen.
+Die Funktionen, die den Tag der Entscheidung (`stichtag`) nehmen, antworten vor dem 22. Jänner 2014 (`geltungsbeginn`) mit
+`none` oder `offen`: Die Rechtslage nach dem HDG 2002 ist nicht gelesen. Die übrigen setzen das HDG 2014 voraus.
+
+* **Wehrdienstreformgesetz (BGBl. I Nr. 127/2026), ab 1. Jänner 2027:** § 46 (`NOR40282401`) und § 51 (`NOR40282402`) zählen
+  die Zeitsoldaten zur ersten Gruppe (keine Geldstrafe), § 54 Abs 3 (`NOR40282403`) nennt statt der Zeitsoldaten den
+  Ausbildungsdienst ab dem zehnten Monat, § 80 Abs 2 Z 2 lit c (`NOR40282406`) und § 83 Abs 3 entfallen, § 83 Abs 1
+  (`NOR40282407`) verlängert die erste Zeit des Ausbildungsdienstes von sechs auf neun Monate. Nach § 90 Abs 4 (`NOR40282409`)
+  gilt für Pflichtverletzungen vor dem 1. Jänner 2027 die alte Fassung; die betroffenen Funktionen nehmen daher den Tag der
+  Pflichtverletzung (`tatAm`).
 
 * § 38 Abs 1: höchstens 360 Euro (`NOR40160861`, `NOR40215973`, bis 31. August 2024), höchstens 500 Euro seit 1. September
   2024 (§ 89 Abs 8). Eine Übergangsregel für Pflichtverletzungen vor diesem Tag enthält § 89 nicht. Liegt die Tat davor und die
@@ -23,6 +30,9 @@ Die Funktionen nehmen den Tag der Entscheidung (`stichtag`) und antworten vor de
 * § 50: Abs 4 lautet in der Fassung bis 30. November 2019 (`NOR40160873`) gleich; geändert hat sich die Zuständigkeit in Abs 1.
 * § 52 Abs 1 lautet in den Fassungen bis 31. Juli 2021 (`NOR40215980`) gleich; geändert hat sich Abs 4 (welche Einsatzbezüge zur
   Bemessungsgrundlage zählen), der nicht gerechnet wird.
+* § 52 Abs 3 wurde mit 9. Juli 2019 geändert (§ 89 Abs 3). Die frühere Fassung
+  (`NOR40160875`, seit 2014) hat denselben Abs 1 und in Abs 3 statt des Senatsverfahrens das Kommissionsverfahren; für dieses
+  gilt `senatsverfahren = true` entsprechend.
 * § 58 Abs 4 und § 80 Abs 8 stehen im RIS seit 2014 ohne spätere Fassung.
 
 ## Zitate
@@ -62,11 +72,12 @@ dem BDG mit Blick auf das HDG), `HDG 2014 §50`, `§52`, `§49`, `§58`, `§80` 
 ## Befunde
 
 * **Die Ersatzgeldstrafe übersteigt schnell den Höchstsatz der Geldbuße.** Für den vollen Entzug an zwei oder mehr Tagen ist sie höher
-  als die höchste Geldbuße außerhalb eines Einsatzes (15 vH), die sie nach § 47 Abs 1 nicht überschreiten dürfte
-  (`ersatz_voll_ueber_geldbusse`). Ein Tag Arrest ergibt 45 vH, mehr als das Doppelte der höchsten Geldbuße im Einsatz (20 vH).
-* **Ersatzgeldstrafe für teilweisen Entzug über mehrere Tage:** Der Wortlaut zählt je Stunde eines teilweisen Entzuges; ob die
-  Stunden mehrerer Tage zusammenzuzählen sind (ein Satz von 10 vH) oder je Tag neu 10 vH anfallen, ist nicht entschieden. Das Modell
-  rechnet nur einen Tag und antwortet bei mehreren Tagen `none`.
+  als der Höchstsatz der Geldbuße außerhalb eines Einsatzes (15 vH; `ersatz_voll_ueber_geldbusse`). Die Grundlagen sind nicht
+  gleich: Für die Ersatzgeldstrafe nennt § 50 Abs 4 nur § 47 Abs 2 und 3, nicht die Erhöhung nach Abs 3a. Ein Tag Arrest ergibt 45 vH, mehr als das Doppelte der höchsten Geldbuße im Einsatz (20 vH).
+* **Teilweiser Entzug über mehrere Tage:** Die Stunden aller Tage werden zusammengezählt, die 10 vH fallen einmal an (gleich
+  gebaut wie Z 2 für den vollen Entzug). Das ist eine Lesart.
+* **Haft und Arrest nach dem Einsatz:** Ist eine im Einsatz verhängte Haft bis zu dessen Ende nicht vollstreckt, tritt nach § 82
+  Abs 4 die Ersatzgeldstrafe an ihre Stelle. `lage = .einsatz` meint hier: die Strafe wurde im Einsatz verhängt.
 * **Teilweise nicht vollstreckt:** Dass die Sätze auf die nicht vollstreckbaren Tage angewandt werden (§ 50 Abs 2, „an Stelle der
   voraussichtlich nicht vollstreckbaren Teile“), ist eine Lesart; `tage` ist die Zahl dieser Tage.
 * Der Kostenbeitrag wird nach § 77 Abs 3 auf ganze Cent kaufmännisch gerundet.
@@ -86,9 +97,14 @@ dem BDG mit Blick auf das HDG), `HDG 2014 §50`, `§52`, `§49`, `§58`, `§80` 
 * @nicht-modelliert 20008766/p80/abs3/satz1: Art der Anhaltung im Haftraum
 * @nicht-modelliert 20008766/p80/abs4/satz1: Art der Anhaltung im Arrestraum
 * @nicht-modelliert 20008766/p80/abs6: ärztliche Prüfung der Hafttauglichkeit und Bewegung im Freien
+* @nicht-modelliert 20008766/p83/abs1: Zuordnung des Ausbildungsdienstes zu den Gruppen (Sache des Aufrufers)
+* @nicht-modelliert 20008766/p83/abs2: Miliztätigkeit von Frauen
+* @nicht-modelliert 20008766/p83/abs4: bereits eingeleitete Verfahren im Ausbildungsdienst
 * **§ 6 Abs 1:** Die Strafbemessung im Einzelfall.
 * **§ 52 Abs 3 Satz 3 und 4:** Rückgriff auf frühere Monate und fiktive Bezüge.
-* **§§ 53 bis 57:** nur § 53 Z 3 (Beförderungssperre nach Entlassung) über `befoerderungGesperrt`.
+* @nicht-modelliert 20008766/p54/abs2-3: Auflösung des Dienstverhältnisses und vorzeitige Entlassung mit Rechtskraft (im Einsatz:
+  `zusatzfolge`)
+* **§§ 53, 55, 56:** nur § 53 Z 3 (Beförderungssperre nach Entlassung) über `befoerderungGesperrt`.
 -/
 
 -- Modultabelle: §§ 6 Abs 3, 38 Abs 1, 49, 50, 51, 52 Abs 1 und 3, 58, 80 HDG 2014 (Strafen, Kostenbeitrag, Ersatzgeldstrafe, Haft) | `ersatz_voll_ueber_geldbusse`, `kostenbeitrag_hoechstens`, `geldstrafe52_ja_gdw`
@@ -119,11 +135,15 @@ def zahlDerStrafen (gemeinsamErkannt : Bool) (pflichtverletzungen : Nat) : Optio
 
 /-! ## Arten der Strafen (§§ 51, 80 Abs 5) -/
 
-/-- Darf die Entlassung verhängt werden? Nur bei Soldaten auf Grund eines öffentlich-rechtlichen Dienstverhältnisses (§ 51 Z 4
+/-- Ab diesem Tag begangene Pflichtverletzungen fallen unter das Wehrdienstreformgesetz (§ 90 Abs 4). -/
+def wdrgAb : Datum := ⟨2027, 1, 1⟩
+
+/-- Darf die Entlassung verhängt werden? Im Einsatz nicht (§ 80 Abs 1 nennt sie nicht). Sonst nur bei Soldaten auf Grund eines öffentlich-rechtlichen Dienstverhältnisses (§ 51 Z 4
     lit a) und nach VwGH Ra 2024/09/0033 nur, wenn die Höchstgeldstrafe nicht ausreicht.
     @key 20008766/p51 -/
-def entlassungZulaessig (oeffentlichRechtlich : Bool) (hoechsteGeldstrafeReichtNicht : Wertung) : Wertung :=
-  if oeffentlichRechtlich then hoechsteGeldstrafeReichtNicht else .nein
+def entlassungZulaessig (einsatz oeffentlichRechtlich : Bool) (hoechsteGeldstrafeReichtNicht : Wertung) : Wertung :=
+  if einsatz then .nein
+  else if oeffentlichRechtlich then hoechsteGeldstrafeReichtNicht else .nein
 
 /-- Dürfen Disziplinarhaft oder Disziplinararrest verhängt werden? Nur im Einsatz (§ 80) und nur bei besonderer Schwere oder
     besonders erschwerenden Umständen; das sind notwendige Bedingungen (‚nur‘), mehr sagt der Text nicht.
@@ -133,12 +153,14 @@ def haftNichtAusgeschlossen (lage : Lage) (besondereSchwere erschwerendeUmstaend
   | .einsatz => besondereSchwere.oder erschwerendeUmstaende
   | _ => .nein
 
-/-- Die Strafe, die über eine Haft- oder Arrestdauer verhängt wird, liegt im Rahmen von 1 bis 14 Tagen.
+/-- Liegt die Dauer von Haft oder Arrest im Rahmen von 1 bis 14 Tagen (je 24 Stunden)? Ob innerhalb des Rahmens auch Bruchteile
+    eines Tages verhängt werden dürfen, sagt der Text nicht (`offen`).
     @key 20008766/p80/abs3/satz2
     @key 20008766/p80/abs3/satz3
     @key 20008766/p80/abs4/satz2
     @key 20008766/p80/abs4/satz3 -/
-def haftDauerImRahmen (stunden : Nat) : Bool := decide (24 ≤ stunden ∧ stunden ≤ 14 * 24 ∧ stunden % 24 = 0)
+def haftDauerImRahmen (stunden : Nat) : Wertung :=
+  if 24 ≤ stunden ∧ stunden ≤ 14 * 24 then (if stunden % 24 = 0 then .ja else .offen) else .nein
 
 /-- Muss die Vollstreckung von Haft oder Arrest aufgeschoben oder unterbrochen werden?
     @key 20008766/p80/abs7 -/
@@ -156,10 +178,12 @@ inductive Dienstgrad where
 /-- Unfähigkeit zur Beförderung kann nur über Rekruten verhängt werden. @key 20008766/p49/abs1/satz1 -/
 def unfaehigkeitVerhaengbar (d : Dienstgrad) : Bool := d == .rekrut
 
-/-- Ist am Tag `tag` die Beförderung noch gesperrt (drei Jahre ab `beginn`)? Den Beginn nennt das Gesetz nicht; er ist eine
+/-- Ist am Tag `tag` die Beförderung noch gesperrt (drei Jahre ab `beginn`; so auch nach §§ 53 Z 3, 54 Abs 1, 57 Abs 2)? Den Beginn nennt das Gesetz nicht; er ist eine
     Eingabe. Der Jahrestag zählt noch zur Sperre (Lesart).
     @key 20008766/p49/abs1/satz2
-    @key 20008766/p49/abs2 -/
+    @key 20008766/p49/abs2
+    @key 20008766/p54/abs1
+    @key 20008766/p57/abs2 -/
 def befoerderungGesperrt (beginn tag : Datum) : Bool :=
   Datum.le beginn tag && Datum.le tag (Datum.plusJahre beginn 3)
 
@@ -175,25 +199,59 @@ inductive Ruhestandsfolge where
 def ruhestandsfolge (nochWehrpflichtig : Bool) : Ruhestandsfolge :=
   if nochWehrpflichtig then .rekrutMitSperre else .dienstgradErlischt
 
+/-- Degradierung eines Wehrpflichtigen des Miliz- oder Reservestandes (seine einzige Disziplinarstrafe, § 57 Abs 1): nur auf
+    einen früher geführten Dienstgrad, bis zum Rekruten. Dienstgrade als Stufen, Rekrut = 0.
+    @key 20008766/p57/abs1 -/
+def degradierungMilizZulaessig (jetzt ziel : Nat) (frueherGefuehrt : Bool) : Bool :=
+  decide (ziel < jetzt) && (frueherGefuehrt || ziel == 0)
+
 /-! ## Geldbuße und Geldstrafe außerhalb des Grundwehrdienstes (§§ 52, 58) -/
+
+/-! `geldbusse52` und `geldstrafe52` gelten für die Soldaten des § 51, also nicht für den Grundwehrdienst (§ 46), nicht für
+Wehrpflichtige des Miliz- und Reservestandes (§ 57) und nicht für Berufssoldaten des Ruhestandes (§ 58). Im Ausbildungsdienst gelten in den ersten sechs Monaten die Regeln des
+Grundwehrdienstes (also nicht diese; für Pflichtverletzungen ab 2027 die ersten neun Monate), danach die für die Soldaten des
+§ 51 (vor 2027: die für Zeitsoldaten), wobei in die Bemessungsgrundlage auch die Ausbildungsprämie
+einzurechnen ist (§ 83 Abs 1); die Zuordnung ist Sache des Aufrufers. -/
 
 /-- § 52 Abs 3 Satz 2: Gebühren die Bezüge im maßgebenden Monat nicht für den vollen Monat, ist die Bemessungsgrundlage das
     Dreißigfache der für den maßgebenden Tag gebührenden Bezüge. Beträge in Cent. @key 20008766/p52/abs3/satz2 -/
 def bemessungsgrundlage52 (vollerMonat : Bool) (monatsbezug tagesbezug : Nat) : Nat :=
   if vollerMonat then monatsbezug else 30 * tagesbezug
 
+/-- § 52 Abs 3 Satz 1: der Tag, dessen Bezüge maßgebend sind: im Senatsverfahren die Beschlussfassung, im Kommandantenverfahren
+    die Verkündung, bei schriftlicher Entscheidung die Unterfertigung.
+    @key 20008766/p52/abs3/satz1 -/
+def massgebenderTag (senatsverfahren schriftlich : Bool) (beschlussfassung verkuendung unterfertigung : Datum) : Datum :=
+  if senatsverfahren then beschlussfassung else if schriftlich then unterfertigung else verkuendung
+
+/-- § 52 Abs 3 Satz 3 und 4: die Bezüge, aus denen die Bemessungsgrundlage gebildet wird: die des maßgebenden Monats oder Tages,
+    sonst die letzten früheren derselben Wehrdienstleistung, sonst fiktive Bezüge des maßgebenden, sonst des letzten früheren
+    ermittelbaren Monats oder Tages. `none`: nicht ermittelbar; das regelt der Text nicht.
+    @key 20008766/p52/abs3/satz3
+    @key 20008766/p52/abs3/satz4
+    @key 20008766/p52/abs3/z1
+    @key 20008766/p52/abs3/z2 -/
+def bezuegeFuerBemessung (massgebend frueher fiktivMassgebend fiktivFrueher : Option Nat) : Option Nat :=
+  massgebend.or (frueher.or (fiktivMassgebend.or fiktivFrueher))
+
 /-- Die Geldbuße eines Soldaten außerhalb des Grundwehrdienstes und außerhalb eines Einsatzes (höchstens 15 vH). Ein Betrag, der
-    nur die kaufmännisch gerundete Grenze einhält, ist `offen`. @key 20008766/p52/abs1 -/
-def geldbusse52 (stichtag : Datum) (bemessung betrag : Nat) : Wertung :=
-  if Datum.le geltungsbeginn stichtag then
+    nur die kaufmännisch gerundete Grenze einhält, ist `offen`. Zeitsoldaten fallen mit Pflichtverletzungen ab 2027 unter §§ 46
+    und 47 mit anderer Grundlage (`offen`). @key 20008766/p52/abs1 -/
+def geldbusse52 (stichtag tatAm : Datum) (zeitsoldat : Bool) (bemessung betrag : Nat) : Wertung :=
+  if zeitsoldat && Datum.le wdrgAb tatAm then .offen
+  else if Datum.le geltungsbeginn stichtag then
     if 100 * betrag ≤ 15 * bemessung then .ja
     else if 100 * betrag ≤ 15 * bemessung + 50 then .offen
     else .nein
   else .offen
 
-/-- Die Geldstrafe: mehr als 15 vH, höchstens 350 vH. Zwischen exakter und gerundeter Grenze `offen`. @key 20008766/p52/abs1 -/
-def geldstrafe52 (stichtag : Datum) (bemessung betrag : Nat) : Wertung :=
-  if Datum.le geltungsbeginn stichtag then
+/-- Die Geldstrafe: mehr als 15 vH, höchstens 350 vH. Zwischen exakter und gerundeter Grenze `offen`. Für
+    Zeitsoldaten gibt es sie bei Pflichtverletzungen ab 2027 nicht (§ 46).
+    @key 20008766/p52/abs1
+    @key 20008766/p46 -/
+def geldstrafe52 (stichtag tatAm : Datum) (zeitsoldat : Bool) (bemessung betrag : Nat) : Wertung :=
+  if zeitsoldat && Datum.le wdrgAb tatAm then .nein
+  else if Datum.le geltungsbeginn stichtag then
     if 100 * betrag ≤ 15 * bemessung then .nein
     else if 100 * betrag ≤ 15 * bemessung + 50 then .offen
     else if 100 * betrag ≤ 350 * bemessung then .ja
@@ -250,7 +308,9 @@ inductive Kostentraeger where
   deriving DecidableEq, Repr
 
 /-- Die Kosten: Der Bund trägt die Verfahrenskosten, der Beschuldigte seinen Verteidiger und seine Vertrauensperson, außer bei
-    bestelltem Verteidiger. @key 20008766/p38/abs1/satz1
+    bestelltem Verteidiger. Abs 3 spricht vom Verteidiger, den die Disziplinarbehörde bestellt; dass auch der im Senatsverfahren
+    nach § 71 Z 1 vom Bundesminister bestellte den Beschuldigten nichts kostet, ist eine Lesart (`vonBehoerdeBestellt = true`).
+    @key 20008766/p38/abs1/satz1
     @key 20008766/p38/abs3 -/
 def verteidigerkosten (vonBehoerdeBestellt : Bool) : Kostentraeger :=
   if vonBehoerdeBestellt then .bund else .beschuldigter
@@ -267,7 +327,7 @@ inductive Freiheitsstrafe where
   deriving DecidableEq, Repr
 
 /-- Der Hundertsatz der Ersatzgeldstrafe in Zehntel vH (10 vH = 100). `none`: außerhalb des Höchstmaßes (§§ 48, 80), für die
-    Lage nicht vorgesehen (Haft und Arrest nur im Einsatz) oder die Zählung ist offen (teilweiser Entzug an mehreren Tagen).
+    Lage nicht vorgesehen (Haft und Arrest nur, wenn sie im Einsatz verhängt wurden; § 82 Abs 4).
     @key 20008766/p50/abs4
     @key 20008766/p80/abs8 -/
 def ersatzSatz (lage : Lage) : Freiheitsstrafe → Option Nat
@@ -277,12 +337,13 @@ def ersatzSatz (lage : Lage) : Freiheitsstrafe → Option Nat
     | none => none
   | .ausgangTeil tage stunden =>
     match Strafrahmen.ausgangsHoechstTage lage with
-    | some _ => if tage = 1 ∧ 1 ≤ stunden ∧ stunden ≤ 6 then some (100 + 7 * stunden) else none
+    | some h => if 1 ≤ tage ∧ tage ≤ h ∧ 1 ≤ stunden ∧ stunden ≤ 6 then some (100 + 7 * (tage * stunden)) else none
     | none => none
   | .haft tage => if lage = .einsatz ∧ 1 ≤ tage ∧ tage ≤ 14 then some (300 + 100 * tage) else none
   | .arrest tage => if lage = .einsatz ∧ 1 ≤ tage ∧ tage ≤ 14 then some (300 + 150 * tage) else none
 
-/-- Die Ersatzgeldstrafe in Cent, kaufmännisch gerundet (§ 77 Abs 3). `grundlage` ist die Bemessungsgrundlage für die Geldbuße.
+/-- Die Ersatzgeldstrafe in Cent, kaufmännisch gerundet (§ 77 Abs 3). `grundlage` ist die Bemessungsgrundlage für die Geldbuße
+    nach § 47 Abs 2 und 3, ohne die Erhöhung nach Abs 3a.
     @key 20008766/p50/abs4
     @key 20008766/p80/abs8 -/
 def ersatzgeldstrafe (stichtag : Datum) (lage : Lage) (s : Freiheitsstrafe) (grundlage : Nat) : Option Nat :=
@@ -317,6 +378,8 @@ inductive Dienstart where
   | beamter
   | vertragsbediensteter
   | zeitsoldat
+  /-- Ausbildungsdienst ab dem zehnten Monat. (Vor 2027 gelten ab dem siebenten Monat die Regeln für Zeitsoldaten.) -/
+  | ausbildungsdienstAbZehntemMonat
   | sonstige
   deriving DecidableEq, Repr
 
@@ -325,14 +388,29 @@ inductive Zusatzfolge where
   | aufloesungUndErloeschenDerAnsprueche
   | vorzeitigeEntlassung
   | keine
+  | offen
   deriving DecidableEq, Repr
 
-/-- @key 20008766/p80/abs2/z2 -/
-def zusatzfolge : Dienstart → Zusatzfolge
-  | .beamter => .entlassungUndKeineAbfertigung
+/-- Außerhalb eines Einsatzes (§ 54 Abs 2 und 3) wird bei einem Dienstverhältnis dieses aufgelöst; im Einsatz gilt § 80 Abs 2 Z 2.
+    Zeitsoldaten und Ausbildungsdienst richten sich nach dem Tag der Pflichtverletzung (§ 90 Abs 4). Für den Ausbildungsdienst
+    im Einsatz bei Pflichtverletzungen ab 2027 nennt § 80 keine Folge, und ob § 54 Abs 3 daneben gilt, ist `offen`.
+    @key 20008766/p54/abs2
+    @key 20008766/p54/abs3
+    @key 20008766/p80/abs2/z2
+    @key 20008766/p83/abs3 -/
+def zusatzfolge (einsatz : Bool) (tatAm : Datum) : Dienstart → Zusatzfolge
+  | .beamter => if einsatz then .entlassungUndKeineAbfertigung else .aufloesungUndErloeschenDerAnsprueche
   | .vertragsbediensteter => .aufloesungUndErloeschenDerAnsprueche
-  | .zeitsoldat => .vorzeitigeEntlassung
+  | .zeitsoldat => if Datum.lt tatAm wdrgAb then .vorzeitigeEntlassung else .keine
+  | .ausbildungsdienstAbZehntemMonat =>
+    if Datum.lt tatAm wdrgAb then (if einsatz then .keine else .vorzeitigeEntlassung)
+    else (if einsatz then .offen else .vorzeitigeEntlassung)
   | .sonstige => .keine
+
+/-- Im Einsatz beginnt für noch wehrpflichtige Beamte und Vertragsbedienstete mit dem Ende des Dienstverhältnisses der
+    Einsatzpräsenzdienst (§ 80 Abs 2 Z 2 lit d). @key 20008766/p80/abs2/z2 -/
+def einsatzpraesenzdienstBeginnt (einsatz nochWehrpflichtig : Bool) (d : Dienstart) : Bool :=
+  einsatz && nochWehrpflichtig && (d == .beamter || d == .vertragsbediensteter)
 
 /-! ## Sätze -/
 
@@ -353,10 +431,12 @@ theorem kostenbeitrag_hoechstens (t e : Datum) (v : Verfahren) (a : Geldart) (s 
   · injection h with h; subst h; exact ⟨Nat.min_le_right _ _, fun h' => absurd h' hn⟩
 
 /-- Die Geldstrafe ist genau dann zulässig, wenn sie über 15 vH (auch gerundet) und höchstens 350 vH liegt. -/
-theorem geldstrafe52_ja_gdw (st : Datum) (bg b : Nat) :
-    geldstrafe52 st bg b = .ja ↔
+theorem geldstrafe52_ja_gdw (st tat : Datum) (z : Bool) (bg b : Nat)
+    (hz : (z && Datum.le wdrgAb tat) = false) :
+    geldstrafe52 st tat z bg b = .ja ↔
       Datum.le geltungsbeginn st = true ∧ 15 * bg + 50 < 100 * b ∧ 100 * b ≤ 350 * bg := by
   unfold geldstrafe52
+  simp only [hz, Bool.false_eq_true, ite_false]
   repeat' split
   all_goals simp_all
   all_goals omega
@@ -370,7 +450,15 @@ theorem ersatz_voll_ueber_geldbusse (tage s : Nat) (h2 : 2 ≤ tage) (h : ersatz
   · injection h with h; omega
   · cases h
 
-/-- Haft und Arrest gibt es als Ersatzstrafe nur im Einsatz. -/
+/-- Änderung durch das Wehrdienstreformgesetz: Für dieselbe Entscheidung entscheidet der Tag der Pflichtverletzung, ob ein
+    Zeitsoldat eine Geldstrafe bekommen kann und ob ihn die Degradierung aus dem Wehrdienst entlässt. -/
+theorem aenderung_wdrg_zeitsoldat :
+    geldstrafe52 ⟨2027, 2, 1⟩ ⟨2026, 12, 31⟩ true 100000 20000 = .ja ∧
+    geldstrafe52 ⟨2027, 2, 1⟩ ⟨2027, 1, 1⟩ true 100000 20000 = .nein ∧
+    zusatzfolge true ⟨2026, 12, 31⟩ .zeitsoldat = .vorzeitigeEntlassung ∧
+    zusatzfolge true ⟨2027, 1, 1⟩ .zeitsoldat = .keine := by decide
+
+/-- Haft und Arrest gibt es als Ersatzstrafe nur, wenn sie im Einsatz verhängt wurden. -/
 theorem haft_nur_einsatz (lage : Lage) (tage : Nat) (h : lage ≠ .einsatz) :
     ersatzSatz lage (.haft tage) = none ∧ ersatzSatz lage (.arrest tage) = none := by
   simp [ersatzSatz, h]
@@ -392,7 +480,8 @@ theorem hdg_beispiel_ersatz :
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .einsatz (.ausgangVoll 21) 100000 = some 115000 ∧
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangTeil 1 6) 100000 = some 14200 ∧
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangTeil 1 7) 100000 = none ∧
-    ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangTeil 2 3) 100000 = none ∧
+    ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangTeil 2 3) 100000 = some 14200 ∧
+    ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangTeil 15 1) 100000 = none ∧
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .einsatz (.haft 1) 100000 = some 40000 ∧
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .einsatz (.arrest 14) 100000 = some 240000 ∧
     ersatzgeldstrafe ⟨2014, 1, 21⟩ .grundwehr (.ausgangVoll 1) 100000 = none := by decide
@@ -409,22 +498,25 @@ theorem beispiel_kostenbeitrag :
     kostenbeitrag ⟨2013, 1, 1⟩ ⟨2014, 1, 21⟩ .senat .geldstrafe 20000 = none := by decide
 
 theorem beispiel_geld52 :
-    geldbusse52 ⟨2027, 1, 5⟩ 100000 15000 = .ja ∧ geldbusse52 ⟨2027, 1, 5⟩ 100000 15001 = .nein ∧
-    geldbusse52 ⟨2027, 1, 5⟩ 10005 1501 = .offen ∧ geldbusse52 ⟨2013, 1, 5⟩ 100000 1 = .offen ∧
-    geldstrafe52 ⟨2027, 1, 5⟩ 100000 15000 = .nein ∧ geldstrafe52 ⟨2027, 1, 5⟩ 100000 15001 = .ja ∧
-    geldstrafe52 ⟨2027, 1, 5⟩ 100000 350000 = .ja ∧ geldstrafe52 ⟨2027, 1, 5⟩ 100000 350001 = .nein ∧
-    geldstrafe52 ⟨2027, 1, 5⟩ 10005 1501 = .offen ∧ geldstrafe52 ⟨2027, 1, 5⟩ 10001 35004 = .offen ∧
+    geldbusse52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 100000 15000 = .ja ∧ geldbusse52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 100000 15001 = .nein ∧
+    geldbusse52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 10005 1501 = .offen ∧ geldbusse52 ⟨2013, 1, 5⟩ ⟨2013, 1, 5⟩ false 100000 1 = .offen ∧
+    geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 100000 15000 = .nein ∧ geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 100000 15001 = .ja ∧
+    geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 100000 350000 = .ja ∧ geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 100000 350001 = .nein ∧
+    geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 10005 1501 = .offen ∧ geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ false 10001 35004 = .offen ∧
     geldstrafe58 ⟨2027, 1, 5⟩ 100000 1 = .ja ∧ geldstrafe58 ⟨2027, 1, 5⟩ 100000 350000 = .ja ∧
     geldstrafe58 ⟨2027, 1, 5⟩ 100000 350001 = .nein ∧ geldstrafe58 ⟨2027, 1, 5⟩ 10001 35004 = .offen ∧
     geldstrafe58 ⟨2013, 1, 5⟩ 100000 1 = .offen ∧
-    bemessungsgrundlage52 true 300000 12000 = 300000 ∧ bemessungsgrundlage52 false 300000 12000 = 360000 := by decide
+    bemessungsgrundlage52 true 300000 12000 = 300000 ∧ bemessungsgrundlage52 false 300000 12000 = 360000 ∧
+    geldbusse52 ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ true 100000 1 = .offen ∧ geldbusse52 ⟨2027, 1, 5⟩ ⟨2026, 1, 4⟩ true 100000 1 = .ja := by decide
 
 theorem beispiel_sonstiges :
     schuldspruchOhneStrafeMoeglich .ja .ja = .ja ∧ schuldspruchOhneStrafeMoeglich .ja .nein = .nein ∧
     zahlDerStrafen true 3 = some 1 ∧ zahlDerStrafen false 3 = none ∧
-    entlassungZulaessig true .ja = .ja ∧ entlassungZulaessig true .nein = .nein ∧ entlassungZulaessig false .ja = .nein ∧
+    entlassungZulaessig false true .ja = .ja ∧ entlassungZulaessig false true .nein = .nein ∧
+    entlassungZulaessig false false .ja = .nein ∧ entlassungZulaessig true true .ja = .nein ∧
     haftNichtAusgeschlossen .einsatz .nein .ja = .ja ∧ haftNichtAusgeschlossen .grundwehr .ja .ja = .nein ∧
-    haftDauerImRahmen 24 = true ∧ haftDauerImRahmen 336 = true ∧ haftDauerImRahmen 360 = false ∧ haftDauerImRahmen 30 = false ∧
+    haftDauerImRahmen 24 = .ja ∧ haftDauerImRahmen 336 = .ja ∧ haftDauerImRahmen 360 = .nein ∧ haftDauerImRahmen 30 = .offen ∧
+    haftDauerImRahmen 23 = .nein ∧
     haftAufzuschieben .nein .nein .nein = .nein ∧ haftAufzuschieben .nein .ja .nein = .ja ∧
     unfaehigkeitVerhaengbar .rekrut = true ∧ unfaehigkeitVerhaengbar .hoeher = false ∧
     befoerderungGesperrt ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ = true ∧ befoerderungGesperrt ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ = false ∧
@@ -433,8 +525,25 @@ theorem beispiel_sonstiges :
     verteidigerkosten true = .bund ∧ verteidigerkosten false = .beschuldigter ∧
     ersatzfall true false false = .ganzInDerEntscheidung ∧ ersatzfall false true false = .teilweiseInDerEntscheidung ∧
     ersatzfall false false true = .ausgangsverbot ∧ ersatzfall false false false = .nachtraeglich ∧
-    zusatzfolge .beamter = .entlassungUndKeineAbfertigung ∧ zusatzfolge .vertragsbediensteter = .aufloesungUndErloeschenDerAnsprueche ∧
-    zusatzfolge .zeitsoldat = .vorzeitigeEntlassung ∧ zusatzfolge .sonstige = .keine := by decide
+    zusatzfolge true ⟨2027, 1, 4⟩ .beamter = .entlassungUndKeineAbfertigung ∧
+    zusatzfolge false ⟨2027, 1, 4⟩ .beamter = .aufloesungUndErloeschenDerAnsprueche ∧
+    zusatzfolge true ⟨2027, 1, 4⟩ .vertragsbediensteter = .aufloesungUndErloeschenDerAnsprueche ∧
+    zusatzfolge false ⟨2027, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .vorzeitigeEntlassung ∧
+    zusatzfolge true ⟨2027, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .offen ∧
+    zusatzfolge true ⟨2026, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .keine ∧
+    zusatzfolge false ⟨2027, 1, 4⟩ .sonstige = .keine ∧
+    einsatzpraesenzdienstBeginnt true true .beamter = true ∧ einsatzpraesenzdienstBeginnt false true .beamter = false ∧
+    einsatzpraesenzdienstBeginnt true false .vertragsbediensteter = false ∧ einsatzpraesenzdienstBeginnt true true .zeitsoldat = false ∧
+    degradierungMilizZulaessig 3 1 true = true ∧ degradierungMilizZulaessig 3 0 false = true ∧
+    degradierungMilizZulaessig 3 1 false = false ∧ degradierungMilizZulaessig 3 3 true = false ∧
+    massgebenderTag true true ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ ⟨2027, 1, 8⟩ = ⟨2027, 1, 4⟩ ∧
+    massgebenderTag false false ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ ⟨2027, 1, 8⟩ = ⟨2027, 1, 5⟩ ∧
+    massgebenderTag false true ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ ⟨2027, 1, 8⟩ = ⟨2027, 1, 8⟩ ∧
+    bezuegeFuerBemessung (some 4) (some 3) (some 2) (some 1) = some 4 ∧
+    bezuegeFuerBemessung none (some 3) (some 2) (some 1) = some 3 ∧
+    bezuegeFuerBemessung none none (some 2) (some 1) = some 2 ∧
+    bezuegeFuerBemessung none none none (some 1) = some 1 ∧
+    bezuegeFuerBemessung none none none none = none := by decide
 
 example : (150 : Nat) < 200 :=
   ersatz_voll_ueber_geldbusse 2 200 (by decide) (by decide)
@@ -442,7 +551,7 @@ example : (400 : Nat) < 450 := arrest_ueber_haft 1 400 450 (by decide) (by decid
 example : ersatzSatz .grundwehr (.haft 3) = none := (haft_nur_einsatz .grundwehr 3 (by decide)).1
 example : (36000 : Nat) ≤ 50000 :=
   (kostenbeitrag_hoechstens ⟨2024, 1, 1⟩ ⟨2024, 8, 31⟩ .senat .geldstrafe 500000 36000 (by decide)).1
-example : geldstrafe52 ⟨2027, 1, 5⟩ 100000 20000 = .ja :=
-  (geldstrafe52_ja_gdw _ _ _).2 ⟨by decide, by decide, by decide⟩
+example : geldstrafe52 ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ false 100000 20000 = .ja :=
+  (geldstrafe52_ja_gdw _ _ _ _ _ (by decide)).2 ⟨by decide, by decide, by decide⟩
 
 end AustrianLawLean.HDG.Disziplinarstrafen

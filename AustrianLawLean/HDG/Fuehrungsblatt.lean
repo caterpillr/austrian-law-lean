@@ -14,9 +14,9 @@ Abgerufen am 31. Dezember 2026.
 ## Geltungsbeginn
 
 § 8 steht seit dem 22. Jänner 2014 (`geltungsbeginn`) im RIS ohne spätere Fassung. § 5 Abs 3 ist in der Fassung seit dem
-9. Juli 2019 modelliert (§ 89 Abs 3, `fassung2019`; die Vorfassung `NOR40160828` ist nicht gelesen). Die Funktionen zu Abs 1 und 5
-nehmen den Tag der Entscheidung; die Funktionen zu Abs 3 und 4 den Tag, an dem das Disziplinarverfahren geführt wird. Vor dem
-Geltungsbeginn antworten sie mit `offen`.
+9. Juli 2019 modelliert (§ 89 Abs 3, `fassung2019`; die Vorfassung `NOR40160828` ist nicht gelesen). Die Funktionen zu Abs 1 und 5,
+die einen Tag nehmen (`leichteOffizialtat` nimmt keinen), meinen den Tag der Entscheidung; die zu Abs 3 und 4 den Tag, an dem
+das Disziplinarverfahren geführt wird. Vor dem Geltungsbeginn antworten sie mit `offen`.
 
 ## Zitate
 
@@ -97,7 +97,10 @@ def unterbrechung (tag : Datum) (kenntnis : Bool) (t : Straftat) (abgesehen : We
     match abgesehen with
     | .nein => .nein
     | _ => .offen
-  else .ja
+  else
+    match abgesehen with
+    | .nein => .ja
+    | _ => .offen
 
 /-- Endet die Unterbrechung? Mit Einlangen der Mitteilung der Staatsanwaltschaft oder mit rechtskräftigem Abschluss des
     Strafverfahrens. @key 20008766/p5/abs3/z1
@@ -131,12 +134,11 @@ inductive Eintrag where
   | entlassung
   deriving DecidableEq, Repr
 
-/-- Ist eine strengere Strafe als eine Geldbuße festgehalten? Für Ausgangsverbot und Haft offen (Lesart: die Reihung der §§ 46
-    und 80 entscheidet es nicht ausdrücklich). -/
+/-- Ist eine strengere Strafe als eine Geldbuße festgehalten? Lesart: Es gilt die Reihenfolge, in der §§ 46, 51, 58 und 80 Abs 1
+    die Strafen aufzählen. -/
 def strengerAlsGeldbusse : Eintrag → Wertung
   | .schuldspruchOhneStrafe | .verweis | .geldbusse => .nein
-  | .ausgangsverbot | .haftOderArrest => .offen
-  | .geldstrafe | .befoerderungssperreOderDegradierung | .verlustAllerRechte | .entlassung => .ja
+  | .ausgangsverbot | .haftOderArrest | .geldstrafe | .befoerderungssperreOderDegradierung | .verlustAllerRechte | .entlassung => .ja
 
 /-- Ist das Führungsblatt am Tag `tag` zu vernichten? Nur nach der Vollstreckung und nach Ablauf von einem bzw. drei Jahren ab
     Rechtskraft (also frühestens am Tag nach dem Jahrestag); bei Entlassung nie. Bei einem Schuldspruch ohne Strafe gibt es nichts
@@ -178,9 +180,9 @@ theorem beispiel_fuehrungsblatt :
     zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .geldbusse false = .nein ∧
     zuVernichten ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ .geldstrafe true = .nein ∧
     zuVernichten ⟨2026, 3, 2⟩ ⟨2029, 3, 3⟩ .geldstrafe true = .ja ∧
-    zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .ausgangsverbot true = .offen ∧
+    zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .ausgangsverbot true = .nein ∧
     zuVernichten ⟨2026, 3, 2⟩ ⟨2029, 3, 3⟩ .ausgangsverbot true = .ja ∧
-    zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .haftOderArrest true = .offen ∧
+    zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .haftOderArrest true = .nein ∧
     zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .befoerderungssperreOderDegradierung true = .nein ∧
     zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .verlustAllerRechte true = .nein ∧
     zuVernichten ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .verweis true = .ja ∧
