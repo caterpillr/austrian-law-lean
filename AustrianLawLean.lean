@@ -477,6 +477,7 @@ import AustrianLawLean.Alltagsfristen.GlBGLaender2
 import AustrianLawLean.Alltagsfristen.GrundkaufLaender
 import AustrianLawLean.Alltagsfristen.GSVG1
 import AustrianLawLean.Alltagsfristen.GSVG2
+import AustrianLawLean.Alltagsfristen.GSVG3
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -594,6 +595,7 @@ import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.GSVG1
+import AustrianLawLean.Altersgrenzen.GSVG3
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.KtnJG
 import AustrianLawLean.Altersgrenzen.NOeSportG
@@ -1317,6 +1319,7 @@ import AustrianLawLean.Betraege.Fleischuntersuchung
 import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.GSVG1
 import AustrianLawLean.Betraege.GSVG2
+import AustrianLawLean.Betraege.GSVG3
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2877,6 +2880,7 @@ import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.Fragen.GewerblichBeitraege
+import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -4197,8 +4201,12 @@ import AustrianLawLean.GSVG.Beitragsgrundlage
 import AustrianLawLean.GSVG.Eintreibung
 import AustrianLawLean.GSVG.Faelligkeit
 import AustrianLawLean.GSVG.Freiwillig
+import AustrianLawLean.GSVG.KvAnspruch
+import AustrianLawLean.GSVG.KvGeld
+import AustrianLawLean.GSVG.Leistungsrecht
 import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
+import AustrianLawLean.GSVG.Nachentrichtung
 import AustrianLawLean.GSVG.Pflicht
 import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
