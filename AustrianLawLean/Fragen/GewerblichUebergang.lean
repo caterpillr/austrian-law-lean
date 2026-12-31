@@ -10,6 +10,7 @@ Siehe README.
 namespace AustrianLawLean.Fragen.GewerblichUebergang
 
 open AustrianLawLean.GSVG.UebergangPflicht
+open AustrianLawLean.GSVG.Pflicht (kommanditistAlt)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -33,7 +34,7 @@ theorem frage_tierarzt_pension :
     fortbestandAsvg273 .tierarzt true true true .andere = nein := by decide
 
 /-- **Frage:** Sie machen sich 2027 in Österreich selbständig und haben eine private Krankenversicherung. Können Sie diese wegen der neuen Pflichtversicherung nach dem GSVG kündigen?
-    **Antwort:** Das ist offen. Das GSVG nennt eine Kündigung innerhalb von sechs Monaten ab Beginn der Pflichtversicherung zum Ablauf des folgenden Kalendermonats (§ 273 Abs 13), steht aber im Übergangsrecht von 1997. Ob das auch heute gilt, sagt der Text nicht. Kündigen Sie vorsorglich innerhalb der sechs Monate und fragen Sie Ihre Versicherung oder eine Beratungsstelle. -/
+    **Antwort:** Das ist offen. Das GSVG nennt eine Kündigung innerhalb von sechs Monaten ab Beginn der Pflichtversicherung zum Ablauf des folgenden Kalendermonats (§ 273 Abs 13). Diese Regel steht aber im Übergangsrecht von 1997. Ob das auch heute gilt, sagt der Text nicht. Kündigen Sie vorsorglich innerhalb der sechs Monate und fragen Sie Ihre Versicherung oder eine Beratungsstelle. -/
 theorem frage_private_krankenversicherung :
     kvVertragKuendbar .spaeter true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = offen ∧
     kvVertragKuendbar .uebergang true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = ja := by decide +kernel

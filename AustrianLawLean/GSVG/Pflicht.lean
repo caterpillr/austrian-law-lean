@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 # GSVG: wer pflichtversichert ist (§§ 1a, 2, 3)
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008422`. GSVG § 1 (`NOR12113533`), § 1a
-(`NOR40060125`), § 1b (`NOR40060126`), § 1c (`NOR40229975`), § 2 (`NOR40264392`), § 3 (`NOR40210874`). BGBl. I Nr. 147/2026
+(`NOR40060125`), § 1b (`NOR40060126`), § 1c (`NOR40229975`), § 2 (`NOR40264392`), § 3 (`NOR40210874`), § 276 (`NOR40027146`, nur Abs 4). BGBl. I Nr. 147/2026
 (kundgemacht am 29. Dezember 2026) ändert diese Paragraphen nicht.
 
 Zitate:
@@ -143,11 +143,21 @@ structure Neu where
   /-- Auf Grund dieser Tätigkeit ist in dem Versicherungszweig schon eine Pflichtversicherung (GSVG oder anderes
       Bundesgesetz) eingetreten. -/
   schonVersichert : Bool
+  /-- Beruht die Tätigkeit auf der Stellung als Kommanditist: Tag, an dem das Gesellschaftsverhältnis begründet wurde; sonst
+      `none` (§ 276 Abs 4). -/
+  kommanditistBegruendet : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 1 Z 4 Satz 1: Tatbestand der Neuen Selbständigen (ohne Versicherungsgrenze, die § 4 Abs 1 Z 5 bringt).
+/-- § 276 Abs 4: Kommanditist, dessen Gesellschaftsverhältnis nicht nach dem 30. Juni 1998 begründet wurde: § 2 Abs 1 Z 4
+    erfasst ihn nicht.
+    @key p276/abs4 -/
+def kommanditistAlt (begruendet : Datum) : Bool := begruendet.le ⟨1998, 6, 30⟩
+
+/-- § 2 Abs 1 Z 4 Satz 1: Tatbestand der Neuen Selbständigen (ohne Versicherungsgrenze, die § 4 Abs 1 Z 5 bringt). Kommanditisten
+    mit altem Gesellschaftsverhältnis sind nicht erfasst (`kommanditistAlt`, § 276 Abs 4).
     @key p2/abs1/z4/satz1 -/
-def z4 (n : Neu) : Bool := n.betrieblich && n.einkunftsartNachEstg && !n.schonVersichert
+def z4 (n : Neu) : Bool :=
+  n.betrieblich && n.einkunftsartNachEstg && !n.schonVersichert && !n.kommanditistBegruendet.any kommanditistAlt
 
 /-- Wird die Pflichtversicherung nach Z 4 sofort oder erst im Nachhinein festgestellt? -/
 inductive Feststellung where
@@ -291,7 +301,11 @@ theorem z3_subsidiaer (s : Gewerblich) (h : s.asvgAlsGeschaeftsfuehrer = true �
   rcases h with h | h <;> simp [h]
 
 /-- Befund: Ist schon eine Pflichtversicherung auf Grund derselben Tätigkeit eingetreten, greift Z 4 nicht. -/
-theorem z4_subsidiaer (b e : Bool) : z4 ⟨b, e, true⟩ = false := by simp [z4]
+theorem z4_subsidiaer (b e : Bool) (k : Option Datum) : z4 ⟨b, e, true, k⟩ = false := by simp [z4]
+
+/-- § 276 Abs 4 beidseitig des 30. Juni 1998. -/
+theorem z4_kommanditist :
+    z4 ⟨true, true, false, some ⟨1998, 6, 30⟩⟩ = false ∧ z4 ⟨true, true, false, some ⟨1998, 7, 1⟩⟩ = true := by decide
 
 /-- Befund: Pensionsversicherung ab 15, nicht mit 14 Jahren. -/
 theorem pensionsversicherung_erst_ab_15 :
@@ -312,8 +326,8 @@ theorem apg_stichtage :
     apgVorbehalt ⟨2000, 1, 1⟩ ⟨1955, 1, 1⟩ 0 = false := by decide
 
 example : z1 ⟨true, .keine, false, false, false⟩ = true ∧ z3 ⟨false, .gfGesellschafter, true, false, false⟩ = true ∧
-    z3 ⟨false, .gfGesellschafter, false, false, false⟩ = false ∧ z4 ⟨true, true, false⟩ = true ∧
-    z4 ⟨false, true, false⟩ = false ∧ z4 ⟨true, false, false⟩ = false := by decide
+    z3 ⟨false, .gfGesellschafter, false, false, false⟩ = false ∧ z4 ⟨true, true, false, none⟩ = true ∧
+    z4 ⟨false, true, false, none⟩ = false ∧ z4 ⟨true, false, false, none⟩ = false := by decide
 
 example : feststellung false false = .imNachhinein ∧ feststellung true false = .festzustellen ∧
     feststellung false true = .festzustellen := by decide

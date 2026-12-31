@@ -76,7 +76,6 @@ die Entscheidungen nicht.
 @nicht-modelliert p273/abs1-2: Inkrafttreten und Außerkrafttreten der 22. Novelle
 @nicht-modelliert p273/abs3a/satz2: aufgehoben
 @nicht-modelliert p273/abs7/satz2: Befreiung wirkt rückwirkend ab 1. Jänner 1998; Zeitraum der Folge, kein eigener Tatbestand
-@nicht-modelliert p273/abs9: Ersatzzeiten der neuen Selbständigen: nur § 116 Abs 1 Z 2 bis 6, Abs 2 und 7, mit betrieblicher Tätigkeit statt selbständiger Erwerbstätigkeit; wirkt auf die Anwendung des § 116, die `GSVG.PvZeiten` rechnet, ohne diesen Personenkreis zu kennen
 @nicht-modelliert p273/abs11: Meldung binnen einem Monat und vorläufige Grundlage für Tätigkeiten am 1. Jänner 1998, abgelaufen
 @nicht-modelliert p273/abs12: vorläufige Grundlage 1998 bis 2000
 @nicht-modelliert p273/abs13/satz3: auf Verlangen ist dem Versicherer die Pflichtversicherung nachzuweisen; eine Nachweispflicht ohne weitere Voraussetzung oder Folge
@@ -123,6 +122,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (argKalender Regel)
+open AustrianLawLean.GSVG.Pflicht (kommanditistAlt)
 
 /-- Die Gruppen des § 2 Abs 1 Z 4 nach ihrem Beginn. -/
 inductive Gruppe where
@@ -141,11 +141,6 @@ def z4Ab : Gruppe → Datum
   | .freiberufler => ⟨2000, 1, 1⟩
   | .kunstschaffende => ⟨2001, 1, 1⟩
   | .uebrige => ⟨1998, 1, 1⟩
-
-/-- § 276 Abs 4: Kommanditist, dessen Gesellschaftsverhältnis nicht nach dem 30. Juni 1998 begründet wurde: § 2 Abs 1 Z 4
-    erfasst ihn nicht.
-    @key p276/abs4 -/
-def kommanditistAlt (begruendet : Datum) : Bool := begruendet.le ⟨1998, 6, 30⟩
 
 /-- § 276 Abs 3: Weiter nach dem GSVG versichert? Nur Gesellschafter-Geschäftsführer, die am 31. Dezember 1998 nach § 2
     Abs 1 Z 3 (bei Wirtschaftstreuhänder-Gesellschaften am 31. Dezember 1999 nach § 3 Abs 3) versichert waren und wegen der 55.
@@ -195,7 +190,8 @@ def fortbestandAsvg273 (beruf : Beruf) (asvgEnde1999 waereGsvg taetigkeitWeiter 
   else nein
 
 /-- § 273 Abs 5: Bleibt die Pensionsversicherung nach dem GSVG trotz der Ausnahme des § 4 Abs 1 Z 5 ab 2000? Nur auf Antrag
-    bis 31. Dezember 2003; `false` heißt: Abs 5 hält nicht (ohne Ausnahme besteht die Versicherung ohnehin).
+    bis 31. Dezember 2003. Personenkreis: Wirtschaftstreuhänder, Dentisten, Tierärzte, freiberufliche Journalisten und
+    bildende Künstler, die nach § 3 Abs 3 versichert waren (`versichertEnde1999`); `false` heißt: Abs 5 hält nicht (ohne Ausnahme besteht die Versicherung ohnehin).
     @key p273/abs5/satz1
     @key p273/abs5/satz2 -/
 def bleibtPv273 (versichertEnde1999 ausgenommenAb2000 : Bool) (antrag : Option Datum) : Bool :=
@@ -210,7 +206,8 @@ def bisMonate180 (kuenstlerEnde2000 ausgenommenNach5 ziviltechnikerBefugnis : Bo
     decide (beitragsmonate < 180)
 
 /-- § 291 Abs 4: andere am 31. Dezember 2000 nach § 281 Abs 4a oder § 581 Abs 1a ASVG Versicherte, ab 2001 nach § 4 Abs 1
-    Z 5 oder 6 ausgenommen, bleiben auf Antrag bis Ende 2003 versichert.
+    Z 5 oder 6 ausgenommen, bleiben auf Antrag bis Ende 2003 versichert. Nicht für die in § 291 Abs 3 Genannten
+    (`bisMonate180`).
     @key p291/abs4/satz1
     @key p291/abs4/satz2 -/
 def bleibtPv291 (versichertEnde2000 ausgenommenAb2001 : Bool) (antrag : Option Datum) : Bool :=
@@ -249,7 +246,9 @@ def befreit273 (b : Bezug) (neuNachZ4 : Bool) (geburt : Datum) (beitragsmonate :
 def widerrufMoeglich (am : Datum) (ausgewirkt : Bool) : Bool := am.le ⟨2002, 12, 31⟩ && !ausgewirkt
 
 /-- § 273 Abs 8: ausgenommen, wer am 1. Jänner 1998 das Anfallsalter für die vorzeitige Alterspension wegen Erwerbsunfähigkeit
-    erreicht hatte, außer er war am 31. Dezember 1997 nach § 3 Abs 3 oder § 4 Abs 3 ASVG versichert.
+    erreicht hatte, außer er war am 31. Dezember 1997 nach § 3 Abs 3 oder § 4 Abs 3 ASVG versichert. Für die durch die
+    Änderung des § 2 Abs 1 Z 4 Einbezogenen tritt nach § 276 Abs 5 der 1. Jänner 2000 an die Stelle des 1. Jänner 1998; der
+    31. Dezember 1997 im Satz 2 bleibt nach dem Wortlaut.
     @key p273/abs8/satz1
     @key p273/abs8/satz2 -/
 def ausgenommen273Abs8 (anfallsalterErreicht versichertEnde1997 : Bool) : Bool :=
@@ -284,8 +283,8 @@ def kvVertragKuendbar (e : Einbeziehung) (privatVersichert : Bool) (eintritt kue
     @key p273/abs13/satz2 -/
 def praemienErstattung (nachErloeschen : Bool) : Wertung := if nachErloeschen then nein else offen
 
-/-- § 274 Abs 3: Die Ausnahme von der Krankenversicherung aus 1999 bleibt, solange der damals
-    maßgebliche Sachverhalt unverändert ist.
+/-- § 274 Abs 3: Die Ausnahme von der Krankenversicherung nach § 4 Abs 2 Z 1 oder 3 bis 5 aus 1999 bleibt, solange der
+    damals maßgebliche Sachverhalt unverändert ist.
     @key p274/abs3/satz1 -/
 def kvAusnahmeBleibt274 (pensionEnde1999 ausgenommenEnde1999 : Bool) (sachverhaltGeaendert : Wertung) : Wertung :=
   if pensionEnde1999 && ausgenommenEnde1999 then nicht sachverhaltGeaendert else nein

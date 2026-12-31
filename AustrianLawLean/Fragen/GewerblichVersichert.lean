@@ -62,9 +62,11 @@ open GSVG.Pflicht in
     pflichtversichert?
     **Antwort:** Das ist offen: Als Gesellschafterin allein nicht, denn das Gesetz nennt nur die OG-Gesellschafter und die
     unbeschränkt haftenden Gesellschafter. Arbeiten Sie selbst betrieblich mit, kann eine Versicherung als Neue
-    Selbständige in Frage kommen (§ 2 Abs 1 Z 2 und 4 GSVG). -/
+    Selbständige in Frage kommen, aber nur, wenn Ihr Gesellschaftsverhältnis nach dem 30. Juni 1998 begründet wurde
+    (§ 2 Abs 1 Z 2 und 4, § 276 Abs 4 GSVG). -/
 theorem frage_gsvg_kommanditist :
-    z2 ⟨false, .kommanditist, true, false, false⟩ = false ∧ z2 ⟨false, .komplementaer, true, false, false⟩ = true := by
+    z2 ⟨false, .kommanditist, true, false, false⟩ = false ∧ z2 ⟨false, .komplementaer, true, false, false⟩ = true ∧
+    z4 ⟨true, true, false, some ⟨1998, 6, 30⟩⟩ = false ∧ z4 ⟨true, true, false, some ⟨1998, 7, 1⟩⟩ = true := by
   decide
 
 open GSVG.Ausnahmen in
