@@ -1408,7 +1408,11 @@ import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGtVG.Vorsorge
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
+import AustrianLawLean.BgldHKG.Laerm
 import AustrianLawLean.BgldHKG.Maengel
+import AustrianLawLean.BgldHKG.Pruefbedingungen
+import AustrianLawLean.BgldHKG.Pruefberechtigte
+import AustrianLawLean.BgldHKG.Registrierung
 import AustrianLawLean.BgldHKG.Strafen
 import AustrianLawLean.BgldHKG.Ueberpruefung
 import AustrianLawLean.BgldHKV.Ueberpruefung
@@ -2919,6 +2923,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.HeizungBurgenland
+import AustrianLawLean.Fragen.HeizungRegisterLaerm
 import AustrianLawLean.Fragen.HeizungSalzburg
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
@@ -5680,9 +5685,12 @@ import AustrianLawLean.OoeLSG.Landessymbole
 import AustrianLawLean.OoeLTWO.Wahlrecht
 import AustrianLawLean.OoeLuftEG.Abnahme
 import AustrianLawLean.OoeLuftEG.Bewilligung
+import AustrianLawLean.OoeLuftEG.Datenbank
+import AustrianLawLean.OoeLuftEG.Gasanlagen
 import AustrianLawLean.OoeLuftEG.Inspektion
 import AustrianLawLean.OoeLuftEG.Kehrpflicht
 import AustrianLawLean.OoeLuftEG.Maengel
+import AustrianLawLean.OoeLuftEG.Register
 import AustrianLawLean.OoeLuftEG.Strafen
 import AustrianLawLean.OoeLuftEG.Ueberpruefung
 import AustrianLawLean.OoeLuftEG.Verfahren

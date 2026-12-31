@@ -1397,7 +1397,11 @@
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
+| [`BgldHKG/Laerm.lean`](AustrianLawLean/BgldHKG/Laerm.lean) | § 35a Bgld. Heizungs- und Klimaanlagengesetz (Lärm von Wärmepumpe und Klimaanlage) | `sanierungsfrist_warmwasser`, `ohne_nachweis_keine_toleranz`, `laerm_zehn_prozent_grenze` |
 | [`BgldHKG/Maengel.lean`](AustrianLawLean/BgldHKG/Maengel.lean) | § 32 Bgld. HKG | `ab_100kw_keine_frist`, `nachfrist_verkuerzt`, `kein_verbot_in_der_heizsaison` |
+| [`BgldHKG/Pruefbedingungen.lean`](AustrianLawLean/BgldHKG/Pruefbedingungen.lean) | § 8 Bgld. Heizungs- und Klimaanlagengesetz (Prüfbedingungen: Teillast, Stickstoffzuschlag, Prüfgas) | `handbeschickt_klein_nur_nennlast`, `puffer_wortwechsel`, `nox_lesarten` |
+| [`BgldHKG/Pruefberechtigte.lean`](AustrianLawLean/BgldHKG/Pruefberechtigte.lean) | §§ 37, 42 Bgld. Heizungs- und Klimaanlagengesetz (Prüfberechtigte: Nummer, Kalibrierung, Anerkennung) | `ohne_pruefnummer`, `kalibrierung_grenzen`, `ausgleich_entfaellt` |
+| [`BgldHKG/Registrierung.lean`](AustrianLawLean/BgldHKG/Registrierung.lean) | §§ 44, 45 Bgld. Heizungs- und Klimaanlagengesetz (Registrierung mittelgroßer Feuerungsanlagen) | `neue_fristwechsel`, `zwei_kleine_bleiben_klein`, `aenderung_neue_anlage_nicht_geregelt` |
 | [`BgldHKG/Strafen.lean`](AustrianLawLean/BgldHKG/Strafen.lean) | § 51 Abs 1 Z 19, 20, 27, 30, Abs 2 Bgld. HKG | `zwoelf_kw_ohne_strafe`, `melden_grenze` |
 | [`BgldHKG/Ueberpruefung.lean`](AustrianLawLean/BgldHKG/Ueberpruefung.lean) | §§ 25, 27, 28, 30 Bgld. HKG | `einfach_vier_jahre_grenze`, `umfassend_grenzen`, `fenster_umfassend` |
 | [`BgldHKV/Ueberpruefung.lean`](AustrianLawLean/BgldHKV/Ueberpruefung.lean) | §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `verordnung_gegen_gesetz` |
@@ -4526,9 +4530,12 @@
 | [`OoeLTWO/Wahlrecht.lean`](AustrianLawLean/OoeLTWO/Wahlrecht.lean) | §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts` |
 | [`OoeLuftEG/Abnahme.lean`](AustrianLawLean/OoeLuftEG/Abnahme.lean) | § 22 Oö. LuftEG 2002 (Abnahme) | `ooelufteg_stillstand_grenze`, `vorlaeufig_seit_2026` |
 | [`OoeLuftEG/Bewilligung.lean`](AustrianLawLean/OoeLuftEG/Bewilligung.lean) | §§ 19 Abs 1 und 2, 21 Abs 1, 42 Abs 1 bis 3 Oö. LuftEG 2002 (Bewilligung, Anzeige) | `bewilligung38_verdraengt`, `gas_anzeige_ab_1MW`, `lager_grenzen` |
+| [`OoeLuftEG/Datenbank.lean`](AustrianLawLean/OoeLuftEG/Datenbank.lean) | §§ 49a, 35 Abs 6 Oö. LuftEG 2002 (Anlagendatenbank, Fristen, Aufbewahrung) | `waermepumpe_neu_erfasst`, `datenbank_siebzig_kw_grenze`, `vier_wochen_grenze` |
+| [`OoeLuftEG/Gasanlagen.lean`](AustrianLawLean/OoeLuftEG/Gasanlagen.lean) | § 38 Abs 2, 2a und 3 Oö. LuftEG 2002 (sonstige Gasanlagen: Bewilligung, Anzeige, Überprüfung) | `gasschwellen_grenzen`, `gasanlage_abstand_grenzen`, `anzeige_nur_als_rest` |
 | [`OoeLuftEG/Inspektion.lean`](AustrianLawLean/OoeLuftEG/Inspektion.lean) | § 29a Oö. LuftEG 2002 (Inspektion, Intervalle) | `genau_100kW`, `ueberdimensioniert_grenze` |
 | [`OoeLuftEG/Kehrpflicht.lean`](AustrianLawLean/OoeLuftEG/Kehrpflicht.lean) | §§ 32 Abs 3, 36 Abs 1 Oö. LuftEG 2002 (Dichtheit, Anzeige) | — |
 | [`OoeLuftEG/Maengel.lean`](AustrianLawLean/OoeLuftEG/Maengel.lean) | § 28 Oö. LuftEG 2002 (Mängelbehebung, Kontrolle, Anzeige) | `ooelufteg_frist_grenzen`, `ueber_hundert` |
+| [`OoeLuftEG/Register.lean`](AustrianLawLean/OoeLuftEG/Register.lean) | §§ 18a, 52 Abs 12, 47 Oö. LuftEG 2002 (Anlagenregister ab 1 MW, Altanlagen) | `altanlage_ohne_anzeige`, `kombination_kleine_anlagen`, `registrierung_grenze` |
 | [`OoeLuftEG/Strafen.lean`](AustrianLawLean/OoeLuftEG/Strafen.lean) | § 47 Abs 2 bis 4 Oö. LuftEG 2002 (Strafrahmen, Verfall) | `ab_1MW_hoeher`, `inspektion_nicht_veranlasst_offen` |
 | [`OoeLuftEG/Ueberpruefung.lean`](AustrianLawLean/OoeLuftEG/Ueberpruefung.lean) | §§ 25 Abs 1, 31a Abs 1 Oö. LuftEG 2002 | `lit_b_jaehrlich`, `ww_grenze`, `grenze_15kw`, `klima_grenze` |
 | [`OoeLuftEG/Verfahren.lean`](AustrianLawLean/OoeLuftEG/Verfahren.lean) | §§ 20, 21 Abs 3 bis 5, 24, 29 Oö. LuftEG 2002 (Erlöschen, Untersagungsfrist, Auflassung) | `ueberschneidung_beide`, `beginn_unvollstaendig` |
