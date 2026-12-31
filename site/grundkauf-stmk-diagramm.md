@@ -38,6 +38,7 @@ In der Steiermark braucht Land- und Forstgrund eine Genehmigung. Bauland braucht
 
 * **Frist.** Antrag oder Erklärung binnen einem Monat ab Vertrag, nach einer Erbschaft ab Zustellung der Einantwortung (§§ 7, 17, 27).
 * **Frist vorbei?** Holen Sie es sofort nach. Zu spät ist strafbar, bis 35.000 Euro (§ 54). Ohne Genehmigung oder Erklärung wird nicht eingetragen; wird zwei Jahre nichts nachgeholt, wird das Geschäft unwirksam (§ 29).
+* **Bloßes Wohn- oder Gebrauchsrecht an Feld und Wald.** § 5 Abs 1 nennt es nicht. Genehmigungspflichtig ist aber jede sonstige Überlassung, die die Land- oder Forstwirtschaft beeinträchtigt (Z 5). Das Bild lässt es offen.
 * **Ausgenommene Katastralgemeinden** nach § 3, darunter alle von Graz: Der Teil für Land- und Forstgrund gilt dort nicht. Für Baugrund in einer Beschränkungszone gilt das nicht.
 * **Keine Erklärung hier heißt nicht frei nutzbar.** Ein Zweitwohnsitz kann nach der Raumordnung verboten sein.
 * **Beschränkungszonen** gibt es nur in den Vorbehaltsgemeinden des § 14.

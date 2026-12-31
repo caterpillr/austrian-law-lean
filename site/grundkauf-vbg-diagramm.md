@@ -54,6 +54,7 @@ In Vorarlberg braucht Land- und Forstgrund eine Genehmigung, unbebautes Bauland 
 * **Grundbuch.** Meist braucht es eine Genehmigung, eine bestätigte Erklärung oder eine Bestätigung, dass nichts nötig ist (§ 28). Beim bebauten Baugrundstück genügen oft Nachweise der Gemeinde.
 * **Zu spät** kann bis 35.000 Euro kosten. Ohne Genehmigung nicht durchführen (§ 27); wird eine Nachfrist versäumt, ist das Geschäft unwirksam.
 * **Frist vorbei?** Holen Sie Antrag oder Erklärung sofort nach.
+* **Bloßes Wohnrecht an Feld und Wald.** § 4 Abs 1 lit c nennt Gebrauchs- und Fruchtnießungsrecht, das Wohnungsrecht führt nur § 7 für Ausländer eigens an. Das Bild lässt es offen.
 * **Keine Pflicht hier heißt nicht frei nutzbar.** Raumplanung und Baurecht gelten trotzdem, auch für Ferienwohnungen (§ 6 Abs 3).
 * **Erbschaft außerhalb der nächsten Angehörigen** kann genehmigungspflichtig sein. Dann wird genehmigt, außer es wird umgangen (§ 9 Abs 2). Bei unbebautem Bauland über 800 m² braucht es auch die Bebauungserklärung (§ 15a Abs 1).
 

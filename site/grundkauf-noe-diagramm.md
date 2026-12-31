@@ -44,6 +44,7 @@ In Niederösterreich braucht Land- und Forstgrund eine Genehmigung. Ausländer b
 
 * **Frist.** Antrag binnen drei Monaten ab Vertrag (§ 10), für Ausländer bei der Landesregierung (§ 22). Zu spät ist eine Verwaltungsübertretung, bis 21.800 Euro (§ 38).
 * **Frist vorbei?** Holen Sie den Antrag sofort nach. Fordert die Behörde Sie auf und Sie tun vier Wochen nichts, wird das Geschäft unwirksam (§ 25).
+* **Bloßes Wohn- oder Gebrauchsrecht an Feld und Wald.** § 4 Abs 1 nennt Eigentum und Überlassung zur Nutzung. Ob ein solches Recht am Hof darunter fällt, sagt das Gesetz nicht; das Bild lässt es offen.
 * **Ausländische Firmen, Vereine und Stiftungen** zählen mit, etwa wenn die Firma überwiegend in ausländischem Besitz ist (§ 3 Z 6).
 * **Ohne Genehmigung** darf der Vertrag nicht durchgeführt werden, Sie bleiben gebunden (§ 25). Wird sie versagt, ist er unwirksam; ebenso, wenn Sie nach Aufforderung der Behörde vier Wochen nichts tun.
 * **Vorzeitig nutzen** ist verboten und kann ein Nutzungsverbot bringen.

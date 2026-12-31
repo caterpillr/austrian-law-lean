@@ -53,6 +53,7 @@ inductive Blatt where
   | auslAnderes
   | lfFrei
   | lfGenehmigung
+  | wohnrecht
   | ohne
   | bauFrei
   | erklaerung
@@ -101,7 +102,9 @@ def lfBaum : Baum Lage Blatt :=
         (frageAusnahme "lfklein" "Höchstens 3000 m², samt angrenzenden\nZukäufen der letzten 7 Jahre?" Lage.lfKlein "LST40031122" (lg `freistellung)
           (.blatt .lfFrei)
           (frageAusnahme "lfsonst" "Für öffentliche Verwaltung oder Verkehr,\nBodenreform vor der Agrarbezirksbehörde\noder Trennstück nach Teilungsgesetz?" Lage.lfSonst "LST40031122" (lg `freistellung)
-            (.blatt .lfFrei) (.blatt .lfGenehmigung))))
+            (.blatt .lfFrei)
+            (frageAusnahme "nurwohnen" "Bekommen Sie nur ein Wohn- oder\nGebrauchsrecht (ohne Fruchtgenuss und\nohne Eigentum)?" Lage.lfAnteil "LST40031121" (lg `genehmigungspflicht)
+              (.blatt .wohnrecht) (.blatt .lfGenehmigung)))))
       (.blatt .offen))
     (.blatt .bauweiter) (.blatt .offen)
 
@@ -137,7 +140,7 @@ def gesamt (l : Lage) : Blatt :=
 
 def Blatt.folge : Blatt → Folge
   | .person | .erbfall | .bauweiter => .offen
-  | .weiter | .erbenPruefen | .offen => .offen
+  | .weiter | .erbenPruefen | .wohnrecht | .offen => .offen
   | .erbenFrei | .mieteFrei | .auslFrei | .auslKg | .auslAnderes | .lfFrei | .ohne | .bauFrei => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
   | .erklaerung => .erklaerung
@@ -156,6 +159,7 @@ def Blatt.kasten : Blatt → Kasten
   | .auslAnderes => ⟨"ausl-anderes", "Kein Feld und kein Bauland: nach diesem\nGesetz keine Genehmigung.", .ende, "LST40031136", lb `auslaenderAbschnitt⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Eine Bestätigung\ndazu beantragen Sie binnen einem\nMonat ab Vertrag.", .ende, "LST40031122", lg `genehmigungspflicht⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen einem\nMonat ab Vertrag bei der Grundverkehrs-\nbehörde. Vorher nicht durchführen.", .ende, "LST40031123", lg `genehmigungspflicht⟩
+  | .wohnrecht => ⟨"wohnrecht", "Offen: § 5 nennt dieses Recht nicht.\nEs zählt, wenn es die Land- oder Forst-\nwirtschaft beeinträchtigt. Behörde fragen\noder binnen einem Monat beantragen.", .ende, "LST40031121", lg `genehmigungspflicht⟩
   | .ohne => ⟨"ohne", "Keine Erklärung nach diesem Gesetz. Ein\nZweitwohnsitz kann trotzdem nach der\nRaumordnung verboten sein.", .ende, "LST40031130", lb `erklaerungspflicht16⟩
   | .bauFrei => ⟨"bau-frei", "Keine Erklärung. Eine Bestätigung dazu\nbeantragen Sie binnen einem Monat ab\nVertrag.", .ende, "LST40031134", lb `erklaerungspflicht16⟩
   | .erklaerung => ⟨"erklaerung", "Erklärung nötig (kein Zweitwohnsitz),\nbinnen einem Monat ab Vertrag an die\nGrundverkehrsbehörde. Ohne sie kein\nGrundbuch.", .ende, "LST40031132", lb `erklaerungspflicht16⟩
@@ -207,9 +211,9 @@ theorem stmk_ausl_wie_modell (fam kg grund : Bool) :
 theorem stmk_jedes_blatt :
     [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben, bau := .ja, freizeit := .ja }, { leer with was := .miete },
       { leer with ausl := .ja, lf := .ja }, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja, sonst := .ja }, { leer with ausl := .ja },
-      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, freizeit := .ja, bauFam := .ja },
+      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, { leer with lf := .ja, lfAnteil := .ja }, leer, { leer with bau := .ja, freizeit := .ja, bauFam := .ja },
       { leer with bau := .ja, freizeit := .ja }, { leer with was := .unklar }].map gesamt =
-    [.erbenFrei, .erbenPruefen, .mieteFrei, .auslGenehmigung, .auslFrei, .auslKg, .auslAnderes, .lfFrei, .lfGenehmigung, .ohne, .bauFrei,
+    [.erbenFrei, .erbenPruefen, .mieteFrei, .auslGenehmigung, .auslFrei, .auslKg, .auslAnderes, .lfFrei, .lfGenehmigung, .wohnrecht, .ohne, .bauFrei,
       .erklaerung, .offen] := by
   decide +kernel
 

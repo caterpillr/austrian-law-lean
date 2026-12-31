@@ -32,6 +32,7 @@ In Kärnten braucht Land- und Forstgrund eine Genehmigung. Ausländer brauchen s
 * **Frist.** Antrag binnen vier Wochen ab Vertrag (§§ 9, 14). Braucht es zuerst eine Teilungs- oder Forstbewilligung oder die Ausländergenehmigung, beginnt die Frist mit deren Rechtskraft. Zu spät bis 3630 Euro (§ 34).
 * **Frist vorbei?** Holen Sie den Antrag sofort nach. Nach zwei Jahren ab Fristende ohne Antrag wird das Geschäft unwirksam (§ 19).
 * **Wohnrecht an Feld und Wald.** § 8 Abs 1 nennt es für Österreicher nicht, § 13 Abs 1 lit b für Ausländer schon. Das Bild lässt es offen.
+* **Gebrauchsrecht.** Auch dieses nennt § 8 Abs 1 nicht (§ 13 Abs 1 lit b schon). Das Bild lässt es offen.
 * **Keine Pflicht hier heißt nicht frei nutzbar.** Widmung, Forstrecht und Baurecht gelten trotzdem.
 * **Ausländer** sind in der Familie großzügiger behandelt als Österreicher beim Feld: Ehegatten, Partner, gerade Linie, Geschwister, Wahlkinder (§ 13 Abs 2).
 * **Ausländer und Miete:** erst ab mehr als drei Jahren.

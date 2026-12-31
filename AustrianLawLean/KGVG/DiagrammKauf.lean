@@ -90,7 +90,7 @@ def lfBaum : Baum Lage Blatt :=
               (.blatt .lfFrei)
               (frageAusnahme "lfsonst" "Agrarverfahren, Teilung (§§ 13, 15), öffent-\nlicher Zweck, Enteignung, Ausgedinge\n(nur Nutzung), oder nur Wege-, Leitungs-\nund Weiderechte?" Lage.lfSonst "LKT40015102" (lg `ausnahmeFestgestellt)
                 (.blatt .lfFrei)
-                (frageAusnahme "nurwohnen" "Bekommen Sie nur ein Wohnrecht\n(ohne Fruchtgenuss und ohne Eigentum)?" Lage.lfAnteil "LKT40015102" (lg `Art)
+                (frageAusnahme "nurwohnen" "Bekommen Sie nur ein Wohn- oder\nGebrauchsrecht (ohne Fruchtgenuss und\nohne Eigentum)?" Lage.lfAnteil "LKT40015102" (lg `Art)
                   (.blatt .wohnrecht) (.blatt .lfGenehmigung))))))))
     (.blatt .ohne) (.blatt .offen)
 
@@ -121,7 +121,7 @@ def Blatt.kasten : Blatt → Kasten
   | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig (Bezirksverwaltungs-\nbehörde). Antrag binnen 4 Wochen ab\nVertrag. Bei Land- und Forstgrund\nzusätzlich das zweite Bild.", .ende, "LKT40007467", la `genehmigungNoetig⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Auf Antrag bestätigt\ndas die Bezirksverwaltungsbehörde\n(Negativbestätigung).", .ende, "LKT40015102", ln `genehmigungsfrei⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig (Grundverkehrs-\nkommission). Antrag binnen 4 Wochen ab\nVertrag bei der Bezirksverwaltungs-\nbehörde. Vorher nicht durchführen.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
-  | .wohnrecht => ⟨"wohnrecht", "Offen: Das Wohnrecht nennt § 8 nicht.\nFragen Sie die Behörde oder stellen Sie\nden Antrag binnen 4 Wochen ab Vertrag.", .ende, "LKT40015102", lg `Art⟩
+  | .wohnrecht => ⟨"wohnrecht", "Offen: Dieses Recht nennt § 8 nicht.\nFragen Sie die Behörde oder stellen Sie\nden Antrag binnen 4 Wochen ab Vertrag.", .ende, "LKT40015102", lg `Art⟩
   | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
   | .offen => ⟨"offen", "Offen: Antrag binnen 4 Wochen ab Vertrag\nbei der Bezirksverwaltungsbehörde.\nFrist vorbei? Sofort nachholen: Strafe\nmöglich, nach 2 Jahren unwirksam.", .ende, "LKT40016620", lv `antragRechtzeitig⟩
 

@@ -47,6 +47,7 @@ inductive Blatt where
   | auslGenehmigung
   | lfFrei
   | lfGenehmigung
+  | wohnrecht
   | ohne
   | offen
   deriving DecidableEq, Repr
@@ -86,7 +87,9 @@ def lfBaum : Baum Lage Blatt :=
             (frageAusnahme "lfpacht" "Nur Nutzung (z. B. Pacht), höchstens\n2 ha Land- und Forstfläche?" Lage.lfPacht "LNO40041029" (lg `ausnahmeFestgestellt)
               (.blatt .lfFrei)
               (frageAusnahme "lfsonst" "Nur Weg- oder Leitungsrechte, Trennstück,\nAgrarbehörde, oder öffentlicher Zweck mit\nBestätigung?" Lage.lfSonst "LNO40041029" (lg `ausnahmeFestgestellt)
-                (.blatt .lfFrei) (.blatt .lfGenehmigung)))))))
+                (.blatt .lfFrei)
+                (frageAusnahme "nurwohnen" "Bekommen Sie nur ein Wohn- oder\nGebrauchsrecht (ohne Fruchtgenuss und\nohne Eigentum)?" Lage.beruf "LNO40041028" (lg `Art)
+                  (.blatt .wohnrecht) (.blatt .lfGenehmigung))))))))
     (.blatt .ohne) (.blatt .offen)
 
 /-- Das Bild zum Grund. -/
@@ -106,7 +109,7 @@ def Blatt.folge : Blatt → Folge
   | .weiter => .offen
   | .erben | .mieteFrei | .lfFrei | .ohne => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
-  | .offen => .offen
+  | .wohnrecht | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
   | .person => ⟨"person", "Weiter mit dem Bild\n‚Wer sind Sie?‘", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
@@ -116,6 +119,7 @@ def Blatt.kasten : Blatt → Kasten
   | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen 3\nMonaten ab Vertrag bei der Landes-\nregierung. Bei Land- und Forstgrund\nbraucht es zusätzlich die Grundver-\nkehrsbehörde (zweites Bild).", .ende, "LNO40012347", la `genehmigungNoetig⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung nach § 4.\nFürs Grundbuch die Ausnahme\nnachweisen, etwa durch Urkunde.", .ende, "LNO40041029", lg `ausnahmeFestgestellt⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht durchgeführt werden.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
+  | .wohnrecht => ⟨"wohnrecht", "Offen: Ob das eine Überlassung zur\nNutzung nach § 4 ist, sagt das Gesetz\nnicht. Fragen Sie die Behörde oder\nsuchen Sie binnen 3 Monaten an.", .ende, "LNO40041028", lg `Art⟩
   | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nGenehmigung nach dem Teil für Feld und\nWald.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .offen => ⟨"offen", "Offen: Antrag binnen 3 Monaten ab\nVertrag, für Feld bei der Grundverkehrs-\nbehörde, als Ausländer bei der Landes-\nregierung. Frist vorbei? Sofort nachholen.", .ende, "LNO40088270", lv `antragRechtzeitig⟩
 
@@ -178,8 +182,8 @@ theorem noe_frist :
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem noe_jedes_blatt :
-    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with was := .unklar }].map gesamt =
-    [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .offen] := by
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, { leer with lf := .ja, beruf := .ja }, leer, { leer with was := .unklar }].map gesamt =
+    [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .wohnrecht, .ohne, .offen] := by
   decide +kernel
 
 theorem noe_bilder :

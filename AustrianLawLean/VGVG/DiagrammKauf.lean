@@ -51,6 +51,7 @@ inductive Blatt where
   | auslGenehmigung
   | lfFrei
   | lfGenehmigung
+  | wohnrecht
   | ohne
   | baulandFrei
   | erklaerung
@@ -90,7 +91,9 @@ def lfBaum : Baum Lage Blatt :=
         (frageAusnahme "lfzweck" "Energie, Entsorgung, Straße, Bahn, Hoch-\nwasserschutz, Bodenreform, Bergbau oder\nLiegenschaftsteilung (§§ 13, 15)?" Lage.lfSonst "LVB40037552" (lg `ausnahme9)
           (.blatt .lfFrei)
           (frageAusnahme "lfklein" "Eigentum an unbebautem Feld oder Wald bis\n300 m², Teilung bewilligt?" Lage.lfKlein "LVB40037552" (lg `ausnahme9)
-            (.blatt .lfFrei) (.blatt .lfGenehmigung)))))
+            (.blatt .lfFrei)
+              (frageAusnahme "nurwohnen" "Bekommen Sie nur ein Wohnrecht\n(ohne Fruchtgenuss und ohne Eigentum)?" Lage.lfAnteil "LVB40037547" (lg `Recht4)
+                (.blatt .wohnrecht) (.blatt .lfGenehmigung))))))
     (.blatt .bauweiter) (.blatt .offen)
 
 def bauBaum : Baum Lage Blatt :=
@@ -131,7 +134,7 @@ def gesamt (l : Lage) : Blatt :=
 
 def Blatt.folge : Blatt → Folge
   | .person | .erbfall | .bauweiter => .offen
-  | .weiter | .erbenFremd | .offen => .offen
+  | .weiter | .erbenFremd | .wohnrecht | .offen => .offen
   | .erbenFrei | .mieteFrei | .auslFrei | .lfFrei | .ohne | .baulandFrei => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
   | .erklaerung => .erklaerung
@@ -148,6 +151,7 @@ def Blatt.kasten : Blatt → Kasten
   | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Unbebautes Bauland: die\nBebauungserklärung beilegen.", .ende, "LVB40037550", lg `auslaenderPflicht⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Fürs Grundbuch\nbraucht es meist eine Bestätigung,\ndass keine nötig ist.", .ende, "LVB40037552", lg `ausnahme9⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Vorher kein Grundbuch.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
+  | .wohnrecht => ⟨"wohnrecht", "Offen: § 4 nennt Gebrauch und Frucht-\ngenuss, das Wohnungsrecht nur § 7\neigens. Behörde fragen oder binnen\n3 Monaten beantragen.", .ende, "LVB40037547", lg `Recht4⟩
   | .ohne => ⟨"ohne", "Keine Genehmigung und keine Erklärung\nnach diesem Gesetz. Fürs Grundbuch\nbei Bauland den Nachweis „bebaut“.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
   | .baulandFrei => ⟨"bauland-frei", "Keine Erklärung nötig. Fürs Grundbuch\neine Bestätigung der Behörde, dass\nkeine nötig ist.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
   | .erklaerung => ⟨"erklaerung", "Erklärung binnen 3 Monaten an die Grund-\nverkehrs-Landeskommission: Bebauung in\n10 Jahren. Mit mehr als 5 ha unbebautem\nBauland wird sie nicht bestätigt.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
@@ -207,8 +211,8 @@ theorem vbg_erben_fremd (l : Lage) (h : l.was = .erben) (n : l.nahe = .nein) : g
 
 theorem vbg_jedes_blatt :
     [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben }, { leer with was := .miete }, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja },
-      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, bauFam := .ja }, { leer with bau := .ja }, { leer with was := .unklar }].map gesamt =
-    [.erbenFrei, .erbenFremd, .mieteFrei, .auslFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .baulandFrei, .erklaerung, .offen] := by
+      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, { leer with lf := .ja, lfAnteil := .ja }, leer, { leer with bau := .ja, bauFam := .ja }, { leer with bau := .ja }, { leer with was := .unklar }].map gesamt =
+    [.erbenFrei, .erbenFremd, .mieteFrei, .auslFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .wohnrecht, .ohne, .baulandFrei, .erklaerung, .offen] := by
   decide +kernel
 
 theorem vbg_bilder :
