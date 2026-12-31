@@ -12,11 +12,13 @@
       "art": "§",
       "nummer": "45",
       "dokumentnummer": "LOO40025958",
+      "notiz": "Ab 1. 1. 2027 geändert durch LGBl. Nr. 121/2026; im RIS am 31. 12. 2026 noch nicht konsolidiert.",
       "hash": "sha256:09ef98d5791149ed746a6d97c6455e4e934173a61f6071f205d07859646dd3f6",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/OoeGO/Gemeinderat.lean",
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean",
         "AustrianLawLean/OoeGO/Sitzung.lean"
       ],
       "historisch": [
@@ -48,7 +50,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/OoeGO/Gemeinderat.lean"
+        "AustrianLawLean/OoeGO/Gemeinderat.lean",
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
       ]
     },
     {
@@ -94,6 +97,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean",
         "AustrianLawLean/OoeGO/Sitzung.lean"
       ],
       "historisch": [
@@ -142,7 +146,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/OoeGO/Haushalt.lean"
+        "AustrianLawLean/OoeGO/Haushalt.lean",
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
       ]
     },
     {
@@ -202,7 +207,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/OoeGO/Haushalt.lean"
+        "AustrianLawLean/OoeGO/Haushalt.lean",
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
       ]
     },
     {
@@ -324,7 +330,8 @@
       "hash_stand": "2026-12-27",
       "land": "Oberösterreich",
       "dateien": [
-        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean"
+        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean",
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
       ]
     },
     {
@@ -523,7 +530,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/OoeGO/Name.lean"
+        "AustrianLawLean/OoeGO/Name.lean",
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
       ]
     },
     {
@@ -683,7 +691,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/OoeGO/Mandat.lean"
+        "AustrianLawLean/OoeGO/Mandat.lean",
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
       ],
       "historisch": [
         "LOO40019325"
@@ -804,7 +813,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/OoeGO/Bezuege.lean"
+        "AustrianLawLean/OoeGO/Bezuege.lean",
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
       ],
       "historisch": [
         "LOO40019371"
@@ -862,12 +872,14 @@
       "art": "§",
       "nummer": "56",
       "dokumentnummer": "LOO40027107",
+      "notiz": "Ab 1. 1. 2027 geändert durch LGBl. Nr. 121/2026; im RIS am 31. 12. 2026 noch nicht konsolidiert.",
       "hash": "sha256:b52bc8c13c0fcf08070177d0a9fe5ded98ba4e35b5712239cc9cfe0870a8a683",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/OoeGO/Zustaendigkeit.lean",
-        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean",
+        "AustrianLawLean/OoeGO/Novelle2027.lean",
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
       ],
       "historisch": [
         "LOO40019983"
@@ -884,7 +896,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean",
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
       ],
       "historisch": [
         "LOO40019342"
@@ -901,6 +914,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027.lean",
         "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
       ]
     },
@@ -929,7 +943,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean",
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
       ],
       "historisch": [
         "LOO40008246"
@@ -951,6 +966,77 @@
       "historisch": [
         "LOO40019349"
       ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LOO40001931",
+      "hash": "sha256:687c80f534d69accb8249bd26ae034ce128567ed3054351c01e69d17da9a9a81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO12003742",
+      "hash": "sha256:7107652175cae332b1b35f4195f5b204f923c383b14df0cfe1ad8c496764e949",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40002359",
+      "hash": "sha256:9e98944f2c3a862bbd22c3839bedcaab41d31b3dfc7eaa637212a8a540225a35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LOO40026262",
+      "hash": "sha256:25ae270245eee2f2f6b0f0a755cdfc23bece779dde2f04f90a3bfce26d884109",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LOO40025959",
+      "hash": "sha256:b28bc1e8ce33877d884240f47297d8f8648ae0caf05bc685c440b5397b88cc98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
+      ],
+      "notiz": "Ab 1. 1. 2027 geändert durch LGBl. Nr. 121/2026; im RIS am 31. 12. 2026 noch nicht konsolidiert."
     }
   ],
   "judikatur": [
