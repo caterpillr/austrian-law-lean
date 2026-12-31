@@ -1560,6 +1560,32 @@
       "dateien": [
         "AustrianLawLean/MarkSchG/Vertreter.lean"
       ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160217",
+      "hash": "sha256:fa5e3158c878b00f6e4d5429a76e71e01a65ccf77a32afbe11ce87d8eaf19251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160218",
+      "hash": "sha256:39df6fd8abf25bdd4fff98c9fba5ad5d60353e7599c87255ff55453927a8acff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Uebergang.lean"
+      ]
     }
   ]
 }

@@ -7,7 +7,7 @@ import AustrianLawLean.MarkSchG.Verfall
 /-!
 # Marke: Übergangs- und Schlussbestimmungen (§§ 73 bis 83 MSchG 1970)
 
-Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 73 (`NOR12041125`), § 74 (`NOR12041126`), § 75 (`NOR12041127`), § 76 (`NOR12041128`), § 77 (`NOR12041129`), § 77a (`NOR40059573`), § 77b (`NOR40113530`), § 77c (`NOR40208707`), § 77e (`NOR40194876`), § 77f (`NOR40209601`), § 77g (`NOR40252867`), § 81 (`NOR40071372`), § 81a (`NOR40175752`), § 81b (`NOR40203788`), § 81c (`NOR40252866`).
+Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 73 (`NOR12041125`), § 74 (`NOR12041126`), § 75 (`NOR12041127`), § 76 (`NOR12041128`), § 77 (`NOR12041129`), § 77a (`NOR40059573`), § 77b (`NOR40113530`), § 77c (`NOR40208707`), § 77e (`NOR40194876`), § 77f (`NOR40209601`), § 77g (`NOR40252867`), § 81 (`NOR40071372`), § 81a (`NOR40175752`), § 81b (`NOR40203788`), § 81c (`NOR40252866`), Art. 3 (`NOR12160217`), Art. 3 (`NOR12160218`).
 
 Zitate:
 * **§ 73 MSchG:** „Auf vor dem 1. Jänner 1996 gutgläubig angemeldete Marken ist die Bestimmung des § 4 Abs. 1 Z 9 weder in der Gesetzmäßigkeitsprüfung (§ 20) noch im Löschungsverfahren gemäß § 33 anzuwenden.“

@@ -5,7 +5,7 @@ import AustrianLawLean.MarkSchG.Widerspruch
 
 Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 68 (`NOR40152734`), § 68a (`NOR40252862`), § 68b (`NOR40252863`), § 68c (`NOR40252864`), § 68d (`NOR40175751`), § 68e (`NOR40203787`).
 
-Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): EU-Qualitätsregelungen-Durchführungsgesetz, BGBl. I Nr. 130/2015: § 15 (`NOR40175769`). EU (CELLAR, gelesen am 31. Dezember 2026): Verordnung (EU) 2024/1143 Art 9, 10, 17, 24, 25, 90, 91, 94, 95, 97 und Anhang IV.
+Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): EU-Qualitätsregelungen-Durchführungsgesetz, BGBl. I Nr. 130/2015: § 15. EU (CELLAR, gelesen am 31. Dezember 2026): Verordnung (EU) 2024/1143 Art 9, 10, 17, 24, 25, 90, 91, 94, 95, 97 und Anhang IV.
 
 Zitate:
 * **§ 68a Abs 1 Satz 2 MSchG:** „Innerhalb von drei Monaten ab dem Tag der elektronischen Veröffentlichung kann gegen diesen Antrag beim Patentamt schriftlich Einspruch erhoben werden.“

@@ -5,7 +5,7 @@ import AustrianLawLean.MarkSchG.Ansprueche
 
 Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 62 (`NOR40194832`), § 63 (`NOR40194833`), § 63a (`NOR40194838`), § 64 (`NOR40209588`), § 65 (`NOR40194835`), § 66 (`NOR40194836`), § 66a (`NOR40194839`), § 67 (`NOR40194837`).
 
-Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): Patentgesetz 1970 (Gesetzesnummer `10002181`): § 117 (`NOR12028771`). MSchG §§ 30 (`NOR40209574`) und 33 (`NOR40209578`).
+Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): Patentgesetz 1970 (Gesetzesnummer `10002181`): § 117. MSchG §§ 30 (`NOR40209574`) und 33 (`NOR40209578`).
 
 Zitate:
 * **§ 62 Abs 1 MSchG:** „Verbände mit Rechtspersönlichkeit können Marken anmelden, die zur Kennzeichnung der Waren oder Dienstleistungen ihrer Mitglieder dienen sollen und zur Unterscheidung dieser Waren oder Dienstleistungen von denen anderer Unternehmen geeignet sind (Verbandsmarken).“
