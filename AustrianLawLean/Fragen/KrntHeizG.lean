@@ -31,7 +31,8 @@ theorem frage_zwei_kessel :
 /-- **Frage:** In Kärnten hat Ihr Heizkessel 5 MW Brennstoffwärmeleistung. Wie oft muss er überprüft werden?
     **Antwort:** Umfassend alle drei Jahre, in den anderen Jahren jährlich einfach (§ 21 K-HeizG, §§ 15 und 16 K-HeizVO).
     Das gilt nicht, wenn er Betriebsvorschriften des Bundes unterliegt, etwa als Teil einer gewerblichen Anlage. Ausgenommen sind
-    auch Anlagen ohne Anschluss an das öffentliche Stromnetz und bestehende Anlagen, bei denen eine Messöffnung nur mit
+    auch Anlagen in Objekten ohne öffentlichen Stromanschluss, wenn er nur mit unverhältnismäßig hohem Aufwand herzustellen
+    wäre, und bestehende Anlagen, bei denen eine Messöffnung nur mit
     unverhältnismäßigem Aufwand möglich wäre (§ 14 Abs 1 K-HeizVO). -/
 theorem frage_fuenf_mw :
     wiederkehrend ⟨2027, 3, 1⟩ false 5000 = some .alleDreiJahre ∧
@@ -43,7 +44,8 @@ theorem frage_fuenf_mw :
 /-- **Frage:** In Kärnten hat Ihr Holzkessel 300 kW. Muss er überprüft werden?
     **Antwort:** Ja: eine Abgasmessung innerhalb von vier Wochen nach der Inbetriebnahme und danach jedes Jahr (§§ 14 und 15
     K-HeizVO). Mit nicht standardisierten biogenen Brennstoffen ist die erste Prüfung eine umfassende. Ausgenommen sind Kaminöfen
-    und andere Einzelraumheizgeräte, isolierte Lagen ohne Stromanschluss und bestehende Anlagen, bei denen eine Messöffnung nur mit
+    und andere Einzelraumheizgeräte, Lagen, in denen ein öffentlicher Stromanschluss fehlt und nur
+    mit unverhältnismäßig hohem Aufwand möglich wäre, und bestehende Anlagen, bei denen eine Messöffnung nur mit
     unverhältnismäßigem Aufwand möglich wäre. Unterliegt der Kessel Betriebsvorschriften des Bundes, gilt das Landesrecht hier
     nicht. -/
 theorem frage_300_kw :

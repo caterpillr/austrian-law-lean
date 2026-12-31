@@ -104,7 +104,8 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 1 Z 1 bis 5: Ausnahmen. `ausfallreserve`: nur Ausfallreserve mit höchstens 250 Betriebsstunden im Jahr (Z 1,
-unter 1 MW, flüssig oder gasförmig). `isoliert`: ohne öffentliche Stromversorgung (Z 2). `messoeffnungZuAufwendig`: bestehende
+unter 1 MW, flüssig oder gasförmig). `isoliert`: ohne öffentliche Stromversorgung und nur mit
+unverhältnismäßig hohem Aufwand anschließbar (Z 2). `messoeffnungZuAufwendig`: bestehende
 Anlage, Messöffnung nur mit unverhältnismäßigem Aufwand (Z 4).
 @key 20000402/p14/abs1 -/
 def ausgenommen (g : Geraet) (nennwaerme brennstoffwaerme : Nat) (b : Brennstoff)
