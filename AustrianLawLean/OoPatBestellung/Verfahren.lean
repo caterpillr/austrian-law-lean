@@ -37,8 +37,8 @@ rechnerischen Ende `offen` und antwortet erst danach mit `nein`. Eine Kette frei
 * Die Bewerbung ist „fristgerecht“, wenn sie bis zum Ende der Bewerbungsfrist eingelangt ist (§ 4 Abs 1 Satz 1 knüpft an das Wort an).
 
 **Voraussetzungen des § 2 (Schlussteil).** Staatsbürgerschaft, Wahlrecht zum Oö. Landtag und das abgeschlossene Studium der
-Rechtswissenschaften sind Tatsachen (Pflichtfelder). Fehlt eine von ihnen, ist die Antwort `nein`. Der Schlussteil nach Z 2 („abgeschlossenes
-Studium … und Nachweis einer ausreichenden Berufserfahrung“) trägt die Markierung „zu allen Punkten davor“; ob er auch die persönlichen
+Rechtswissenschaften sind Tatsachen (Pflichtfelder). Fehlt eine von ihnen, ist die Antwort `nein`. Der Schlussteil nach Z 2 (‚abgeschlossenes
+Studium … und Nachweis einer ausreichenden Berufserfahrung‘) trägt die Markierung „zu allen Punkten davor“; ob er auch die persönlichen
 Voraussetzungen der Z 1 erfasst, ist eine Lesart. Das Ergebnis hängt davon nicht ab, denn das Studium ist in beiden Lesarten nötig. Die
 persönliche Eignung, die Vertrauenswürdigkeit, die Kommunikations- und Konfliktfähigkeit und die ausreichende Berufserfahrung sind Wertungen
 (`offen`, wenn nicht entschieden).
