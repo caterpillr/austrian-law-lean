@@ -7,24 +7,24 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Keine Rechtsauskunft. Siehe README.
 
-Bund, Gesetzesnummer 20001749 (SperrG 2002). Modelliert ist der Wortlaut in Kraft seit 1. Jänner 2027 (Abruf 2026-12-31; Gesamttext im
+Bund, Gesetzesnummer 20001749 (SperrG 2002). Modelliert ist der am 1. Jänner 2027 geltende Wortlaut (Abruf 2026-12-31; Gesamttext im
 Thema `heer-2`). Die Fassungsstichtage (`stichtagPar…`) sind die Tage, ab denen der Wortlaut der aktuellen Dokumentnummer gilt. Davor antwortet
 jede Funktion mit `offen`, weil die früheren Fassungen nicht gelesen sind (`Fassungsstichtag.seit`).
 
 Dokumentnummern der aktuellen Fassungen: § 1 `NOR40218222` (seit 2019-12-01), § 2 `NOR40218223` (seit 2019-12-01), § 3 `NOR40155553`
 (seit 2014-01-01), § 4 `NOR40155554` (seit 2014-01-01), § 5 `NOR40155555` (seit 2014-01-01), § 6a `NOR40218224` (seit 2019-12-01), § 7 `NOR40218225`
-(seit 2019-10-26), § 6 `NOR40027949`, § 8 `NOR40027951`, § 9 `NOR40218226` (seit 2019-12-01).
+(seit 2019-10-26).
 
 ## Modelliert
 
-* § 1 Abs 1 Z 1 lit a bis c und Z 2, Schlussteil (Erklärung „nach Maßgabe militärischer Erfordernisse“): `erklaerungZulaessig`.
+* § 1 Abs 1 Z 1 lit a bis c und Z 2, Schlussteil (Erklärung „nach Maßgabe militärischer Erfordernisse“, Gebiet „zur Verfügung“): `erklaerungZulaessig`.
 * § 1 Abs 2 (der Zeitraum einer Z-2-Erklärung darf nicht über die Verfügbarkeit des Gebiets hinausgehen): `zeitraumZulaessig`.
 * § 2 Abs 2 (Z 2: gilt als kundgemacht mit Ablauf des Tages des Anschlags): `z2WirksamAb`, `z2GiltAm`.
 * § 2 Abs 1 (Z 1: sechs Monate Anschlag): `anschlagLaeuft`. Der Text knüpft an den Anschlag keine Rechtsfolge; er ist eine Ordnungsvorschrift
   und kein Ausschlussgrund für die Verordnung.
 * § 3 Abs 1, 2 und 4 (Betreten und Befahren; Ausnahmen; Gestattung): `betretenErgebnis`.
 * § 4 Abs 1 bis 3 (Fotografieren, Filmen, zeichnerische Darstellung): `fotografierenErgebnis`.
-* § 5 Abs 1 bis 3 (Verwaltungsübertretung, Strafrahmen, Versuch, Verfall): `uebertretung`, `strafart`, `gegenstandVerfaellt`,
+* § 5 Abs 1 bis 3 (Verwaltungsübertretung, Strafrahmen, Versuch, Verfall): `uebertretung`, `strafart`, `versuchStrafbar`, `gegenstandVerfaellt`,
   `geraetVerfaellt`.
 * § 6a Abs 1 (Zuständigkeit des Militärkommandos): `bescheidZustaendig`.
 * § 7 Abs 1 (Vollziehungsmaßnahmen vor dem Inkrafttreten, außenwirksame Maßnahmen erst mit dem Inkrafttreten): `vollziehungDarf`,
@@ -33,14 +33,14 @@ Dokumentnummern der aktuellen Fassungen: § 1 `NOR40218222` (seit 2019-12-01), �
 ## Nicht modelliert
 
 * § 1 Abs 1 Satz 1 und § 1 Abs 3 (Erklärung durch den Bundesminister): Organisation, keine eigene Frist oder Zahl.
-* § 1 Abs 4 und § 5a (Datenverarbeitung): eine Befugnis der Behörden, ohne Rechtsfolge für die Betroffenen im Text.
-* § 1 Abs 5, § 3 Abs 5 und § 4 Abs 4 (Feststellung der Gestattung mit Bescheid): Verfahrensrecht; die Gestattung gilt nach dem Modell
-  schon vor einem Bescheid, wenn die Zustimmung erteilt ist (Lesart).
-* § 2 Abs 1 Z 1 und § 2 Abs 2 Z 1 bis 2, § 2 Abs 3 und 4 (Anschlagstellen, Planunterlagen, Kennzeichnung): Ordnungsvorschriften.
+* § 1 Abs 4 (Datenverarbeitung) und § 1 Abs 5 (Geschlechter der Ausdrücke): eine Befugnis der Behörden bzw. eine Sprachregel, ohne Rechtsfolge.
+* § 3 Abs 5 und § 4 Abs 4 (Feststellung der Gestattung mit Bescheid): Verfahrensrecht; die Gestattung gilt nach dem Modell
+  schon ab der Zustimmung (Lesart), auch vor einem Bescheid.
+* § 2 Abs 3 und 4 (Anschlagstellen, Planunterlagen, Kennzeichnung): Ordnungsvorschriften.
 * § 3 Abs 3 (Verständigung der militärischen Dienststelle durch Organe): eine Pflicht ohne Rechtsfolge für das Betreten.
 * § 3 Abs 6 und § 6a Abs 2 und 3 (zuständige militärische Dienststelle, Eintritt des Ministers, Revisionsrecht): Zuständigkeit und
   Verfahren; nur § 6a Abs 1 hat ein Ergebnis, das hier gerechnet wird.
-* § 5 Abs 1 Satz 1 Schlussteil (Zuständigkeit der Bezirksverwaltungsbehörde oder der Landespolizeidirektion): Zuständigkeit ohne Ergebnis
+* § 5 Abs 1 Satz 1, Schlussteil (Zuständigkeit der Bezirksverwaltungsbehörde oder der Landespolizeidirektion): Zuständigkeit ohne Ergebnis
   für die Strafbarkeit; Verfolgungsverjährung und das allgemeine Verwaltungsstrafrecht (VStG) gelten daneben und sind nicht gerechnet.
 * § 6 (Verweisungen auf die jeweils geltende Fassung) und § 9 (Vollziehung): keine eigene Rechtsfolge.
 * § 7 Abs 2 bis 8 (Inkrafttreten einzelner Fassungen): nur als Stichtage oben, nicht als eigene Funktionen.
@@ -49,7 +49,7 @@ Dokumentnummern der aktuellen Fassungen: § 1 `NOR40218222` (seit 2019-12-01), �
 
 ## Geltungsbeginn
 
-Jede Funktion mit einem Datum gibt `offen` vor dem Stichtag ihrer Vorschrift. Die Vorfassungen (2002, 2009, 2012, 2014, 2019) sind nicht gelesen,
+Die Funktionen mit einem Datum geben `offen` vor dem Stichtag ihrer Vorschrift; die Bool-Funktionen ohne Datum (`anschlagLaeuft`, `vollziehungDarf`, `aussenwirkungDarf`) rechnen nur den Wortlaut, ohne Fassungsfrage. Die Vorfassungen (2002, 2009, 2012, 2014, 2019) sind nicht gelesen,
 außer dass die Stichtage der Übergangsbestimmungen (§ 7 Abs 2 bis 8) angegeben sind.
 
 ## Rechtsprechung
@@ -63,13 +63,16 @@ Suche im RIS am 2027-01-01 (Rechtssätze): „Sperrgebiet“ ohne Treffer (Justi
 * Die Ausnahme des § 3 Abs 2 Z 2 (Rechnungshof, Arbeitsinspektion, Land- und Forstwirtschaftsinspektion) gilt für das Betreten, nicht für das
   Fotografieren: § 4 Abs 2 Z 2 nennt diese Stellen nicht. Die Liste ist als abschließend gelesen (Lesart, siehe unten).
 * Eine Gestattung zum Fotografieren, die befristet ist, endet am letzten Tag der Befristung. Die Verletzung der Befristung ist nach § 5 Abs 1
-  Z 3 eine Verwaltungsübertretung.
+  Z 3 eine Verwaltungsübertretung (`uebertretung` mit `auflageVerletzt`).
 
 ## Lesarten
 
-* Die Listen der Ausnahmen in § 3 Abs 2 und § 4 Abs 2 sind abschließend, weil sie vom Verbot „gilt nicht für“ ausgenommen sind.
+* Die Listen der Ausnahmen in § 3 Abs 2 und § 4 Abs 2 sind abschließend, weil sie als Ausnahmen vom Verbot formuliert sind (Abs 2: „Das Verbot nach Abs. 1 gilt nicht“).
+* Die Gestattung gilt ab dem Tag der Zustimmung (ohne Beginnangabe im Text); ob sie vor der Befristung schon Wirkung hat, ist die Lesart.
+* Die Erklärung nach § 1 Abs 1 setzt voraus, dass das Gebiet dem Bundesheer zur Verfügung steht (Tatsache, Eingabe `verfuegbar`).
+* Das Truppenstatut der Partnerschaft für den Frieden (BGBl. III Nr. 136/1998) gilt nach § 4 des Truppenaufenthaltsgesetzes unberührt; das SperrG kennt keinen Vorbehalt dafür. Die Eingaben dieses Moduls sind davon unabhängig.
 * „Bis“ bei der Befristung und beim Zeitraum des § 1 Abs 2 zählt den letzten Tag mit.
-* § 2 Abs 2: die Verordnung gilt als kundgemacht am Tag des Anschlags; sie wirkt ab dem folgenden Tag.
+* § 2 Abs 2: die Verordnung gilt als kundgemacht mit Ablauf des Tages des Anschlags; sie wirkt ab dem folgenden Tag.
 * § 2 Abs 1 (sechs Monate): der Anschlag läuft bis vor dem gleichen Tag des sechsten Monats danach; für den Monatsschluss gilt die Klemmregel
   von `Datum.plusMonate` (31. August wird 29. Februar), die der Text nicht ausdrücklich nennt.
 * § 5 Abs 1: „oder“ zwischen Geld- und Freiheitsstrafe heißt, dass eine von beiden verhängt wird; nur bei überwiegenden erschwerenden Umständen
@@ -117,9 +120,6 @@ def stichtagPar5 : Datum := ⟨2014, 1, 1⟩
 /-- § 6a (`NOR40218224`), seit 1. Dezember 2019. -/
 def stichtagPar6a : Datum := ⟨2019, 12, 1⟩
 
-/-- § 7 Abs 1 (`NOR40218225`), seit 26. Oktober 2019. -/
-def stichtagPar7 : Datum := ⟨2019, 10, 26⟩
-
 /-! ## § 1: Sperrgebiet und Erklärung -/
 
 /-- Die Gebietsarten des § 1 Abs 1: Z 1 (ständig) mit lit a bis c, Z 2 (vorübergehend, scharfer Schuss). -/
@@ -142,10 +142,11 @@ def erfasstFeststehend (art : Gebietsart) (gefahr : Bool) : Bool :=
   | _ => true
 
 /-- § 1 Abs 1 (Schlussteil): ein erfasstes Gebiet „kann nach Maßgabe militärischer Erfordernisse durch Verordnung zum Sperrgebiet erklärt
-    werden“. Ist die Gebietsart nicht erfasst, ist die Erklärung `nein`, auch wenn das Erfordernis offen ist (feststehend schlägt offen).
+    werden“. Gebiet, das dem Bundesheer nicht zur Verfügung steht (`verfuegbar`, Tatsache, § 1 Abs 1 Satz 1), ist `nein`. Ist die Gebietsart
+    nicht erfasst, ist die Erklärung ebenfalls `nein`, auch wenn das Erfordernis offen ist (feststehend schlägt offen).
     Sonst hängt die Antwort am Erfordernis (Wertung ohne Voreinstellung). Ab dem Stichtag der Fassung, davor `offen`. -/
-def erklaerungZulaessig (art : Gebietsart) (gefahr : Bool) (erfordernis : Wertung) (tag : Datum) : Wertung :=
-  seit stichtagPar1 tag (if erfasstFeststehend art gefahr then erfordernis else .nein)
+def erklaerungZulaessig (art : Gebietsart) (gefahr verfuegbar : Bool) (erfordernis : Wertung) (tag : Datum) : Wertung :=
+  seit stichtagPar1 tag (if !verfuegbar then .nein else if erfasstFeststehend art gefahr then erfordernis else .nein)
 
 /-- § 1 Abs 2: der Zeitraum einer Erklärung nach Z 2 darf nicht über den Zeitraum hinausgehen, für den das Gebiet dem Bundesheer zur Verfügung
     steht. Lesart: Beginn und Ende beider Zeiträume zählen mit (der letzte Tag darf noch im Zeitraum liegen). -/
@@ -158,9 +159,9 @@ def zeitraumZulaessig (verfuegbarVon verfuegbarBis erklaertVon erklaertBis tag :
     Bundesministeriums für Landesverteidigung angeschlagen wird. Lesart: Sie wirkt ab dem folgenden Tag (der Text sagt nur „kundgemacht“). -/
 def z2WirksamAb (anschlag : Datum) : Datum := anschlag.folgetag
 
-/-- § 2 Abs 2 (Z 2): die Verordnung gilt am Tag, wenn sie schon wirkt und der Tag nicht nach dem Ende der Erklärung liegt (`bis`, eingeschlossen). -/
-def z2GiltAm (anschlag bis tag : Datum) : Wertung :=
-  seit stichtagPar2 tag (ofBool ((z2WirksamAb anschlag).le tag && tag.le bis))
+/-- § 2 Abs 2 (Z 2): die Verordnung gilt am Tag, wenn sie schon wirkt, der Tag im Zeitraum der Erklärung liegt (`von` bis `bis`, eingeschlossen; Lesart). -/
+def z2GiltAm (anschlag von bis tag : Datum) : Wertung :=
+  seit stichtagPar2 tag (ofBool ((z2WirksamAb anschlag).le tag && von.le tag && tag.le bis))
 
 /-- § 2 Abs 1 (Z 1): die Verordnung ist „für die Dauer von sechs Monaten anzuschlagen“. Lesart: der Anschlag läuft vom Tag des Anschlags an bis vor
     dem gleichen Tag des sechsten Monats danach; `plusMonate` klemmt den Monatstag (aus 31. August wird 29. Februar). Der Text knüpft an den Anschlag
@@ -207,7 +208,8 @@ structure Gestattung where
   /-- Letzter Tag der Befristung (eingeschlossen, Lesart); `none` heißt: nicht befristet. -/
   befristetBis : Option Datum
 
-/-- Die Gestattung gilt am Tag: Zustimmung da, nicht widerrufen, und der Tag liegt nicht nach der Befristung. -/
+/-- Die Gestattung gilt am Tag: Zustimmung da, nicht widerrufen, und der Tag liegt nicht nach der Befristung. Lesart: der Text nennt keinen
+    Beginn der Befristung, daher gilt die Gestattung ab der Zustimmung, und eine Befristung nach einem Beginn ist nicht modelliert. -/
 def Gestattung.giltAm (g : Gestattung) (tag : Datum) : Bool :=
   g.zustimmung && !g.widerrufen && (match g.befristetBis with
     | none => true
@@ -267,15 +269,20 @@ def strafart (erschwerend : Wertung) (tag : Datum) : Strafart :=
     | .nein => .eineVonBeiden
     | .offen => .offen
 
-/-- § 5 Abs 1 (Z 1 bis 3): eine Verwaltungsübertretung liegt vor, wenn ein Verbot gilt (unbefugtes Betreten oder Fotografieren) oder wenn eine
-    Befristung oder Verhaltensaufforderung nach § 3 Abs 4 bzw. § 4 Abs 3 verletzt ist (`auflageVerletzt`, Tatsache). Ist keines der beiden
-    Verbote entschieden, `offen`; steht keines fest, `nein`. -/
-def uebertretung (betreten fotografieren : Verbot) (auflageVerletzt : Bool) (tag : Datum) : Wertung :=
+/-- § 5 Abs 1 (Z 1 bis 3): eine Verwaltungsübertretung liegt vor, wenn jemand ein Sperrgebiet unbefugt betreten oder befahren hat
+    (`betretenGetan`, Tatsache, und das Verbot gilt) oder unbefugt fotografiert, gefilmt oder gezeichnet hat (`fotoGetan`, Tatsache, und das
+    Verbot gilt), oder wenn eine Befristung oder Verhaltensaufforderung nach § 3 Abs 4 bzw. § 4 Abs 3 verletzt ist (`auflageVerletzt`,
+    Tatsache). Ein Verbot, das gilt, ohne dass die Handlung stattfand, begründet keine Übertretung. Ist die Handlung getan und das Verbot offen,
+    `offen`; sonst `nein`. -/
+def uebertretung (betretenGetan fotoGetan : Bool) (betreten fotografieren : Verbot) (auflageVerletzt : Bool) (tag : Datum) : Wertung :=
   if tag.lt stichtagPar5 then .offen
   else if auflageVerletzt then .ja
-  else if betreten = .verboten ∨ fotografieren = .verboten then .ja
-  else if betreten = .offen ∨ fotografieren = .offen then .offen
+  else if (betretenGetan = true ∧ betreten = .verboten) ∨ (fotoGetan = true ∧ fotografieren = .verboten) then .ja
+  else if (betretenGetan = true ∧ betreten = .offen) ∨ (fotoGetan = true ∧ fotografieren = .offen) then .offen
   else .nein
+
+/-- § 5 Abs 2: „Der Versuch ist strafbar.“ Lesart: der Versuch steht neben der vollendeten Tat, beide sind strafbar. -/
+def versuchStrafbar (versucht vollendet : Bool) : Bool := versucht || vollendet
 
 /-- § 5 Abs 3 Satz 1: unbefugt hergestellte Fotografien, Filme und zeichnerische Darstellungen „sind für verfallen zu erklären“. Die Tatsache der
     unbefugten Herstellung ist eine Eingabe. -/
@@ -284,13 +291,13 @@ def gegenstandVerfaellt (unbefugtHergestellt : Bool) (tag : Datum) : Wertung :=
 
 /-- § 5 Abs 3 Satz 2: bei erschwerenden Umständen auch die Geräte, mit denen die Gegenstände unbefugt hergestellt worden sind oder werden sollten.
     Ohne diesen Zweck gibt es keinen Verfall der Geräte (`nein`); sonst entscheidet die Wertung über die erschwerenden Umstände. -/
-def geraetVerfaellt (zurUnbefugtenHerstellung : Bool) (erschwerend : Wertung) (tag : Datum) : Wertung :=
-  seit stichtagPar5 tag (if zurUnbefugtenHerstellung then erschwerend else .nein)
+def geraetVerfaellt (zurUnbefugtenHerstellung : Bool) (erschwerendGeraet : Wertung) (tag : Datum) : Wertung :=
+  seit stichtagPar5 tag (if zurUnbefugtenHerstellung then erschwerendGeraet else .nein)
 
 /-! ## § 6a und § 7: Zuständigkeit, Vollziehung -/
 
-/-- § 6a Abs 1: Bescheide erlässt das Militärkommando, in dessen Gebiet das Sperrgebiet zur Gänze oder überwiegend liegt. Liegt es nicht so, schweigt
-    der Text: `offen`, nie `nein`. -/
+/-- § 6a Abs 1: Bescheide erlässt das Militärkommando, in dessen Gebiet das Sperrgebiet zur Gänze oder überwiegend liegt. `false` heißt: nicht
+    dieses Kommando. Wer dann zuständig ist, sagt der Text nicht (anderes Kommando bei geteiltem Gebiet): `offen`, nie `nein`. -/
 def bescheidZustaendig (zurGaenzeOderUeberwiegend : Bool) (tag : Datum) : Wertung :=
   seit stichtagPar6a tag (if zurGaenzeOderUeberwiegend then .ja else .offen)
 
@@ -305,24 +312,32 @@ def aussenwirkungDarf (inKraft tag : Datum) : Bool := inKraft.le tag
 
 /-- Ein Gebiet nach lit c ohne die Gefahr für Leben oder Gesundheit ist nicht erklärbar, auch wenn das militärische Erfordernis bejaht ist. -/
 theorem sperrg_lit_c_ohne_gefahr (e : Wertung) :
-    erklaerungZulaessig .gefahrenBereich false e ⟨2027, 1, 1⟩ = .nein := by
+    erklaerungZulaessig .gefahrenBereich false true e ⟨2027, 1, 1⟩ = .nein := by
+  cases e <;> decide
+
+/-- Ein Gebiet, das dem Bundesheer nicht zur Verfügung steht, ist nie erklärbar, auch bei Z 2 und bejahtem Erfordernis. -/
+theorem sperrg_nicht_verfuegbar_nie_erklaerbar (e : Wertung) :
+    erklaerungZulaessig .scharferSchuss false false e ⟨2027, 1, 1⟩ = .nein := by
   cases e <;> decide
 
 /-- Vor dem Stichtag der Fassung ist keine Erklärung ausgewiesen; die Antwort ist `offen`, nicht `nein`. -/
-theorem sperrg_erklaerung_vor_fassung_offen (art : Gebietsart) (gefahr : Bool) (e : Wertung) :
-    erklaerungZulaessig art gefahr e ⟨2019, 11, 30⟩ = .offen := by
-  cases art <;> cases gefahr <;> cases e <;> decide
+theorem sperrg_erklaerung_vor_fassung_offen (art : Gebietsart) (gefahr verf : Bool) (e : Wertung) :
+    erklaerungZulaessig art gefahr verf e ⟨2019, 11, 30⟩ = .offen := by
+  cases art <;> cases gefahr <;> cases verf <;> cases e <;> decide
 
 example : zeitraumZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 1⟩ = .ja := by decide
 
 example : zeitraumZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 5⟩ ⟨2027, 4, 1⟩ ⟨2027, 2, 1⟩ = .nein := by decide
 
 -- Eine Verordnung nach Z 2 ist am Anschlagstag noch nicht wirksam, am folgenden Tag schon.
-example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 10⟩ = .nein := by decide
+example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 10⟩ = .nein := by decide
 
-example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 11⟩ = .ja := by decide
+-- Vor dem Beginn des Zeitraums nicht, auch wenn die Verordnung schon wirkt.
+example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 12⟩ = .nein := by decide
 
-example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = .nein := by decide
+example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 11⟩ = .ja := by decide
+
+example : z2GiltAm ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = .nein := by decide
 
 /-- Die Klemmregel: sechs Monate nach dem 31. August 2027 ist der 29. Februar 2028 (Schaltjahr). -/
 theorem sperrg_anschlag_klemmt_31_august : (⟨2027, 8, 31⟩ : Datum).plusMonate 6 = ⟨2028, 2, 29⟩ := by decide
@@ -331,18 +346,22 @@ example : anschlagLaeuft ⟨2027, 8, 31⟩ ⟨2028, 2, 28⟩ = true := by decide
 
 example : anschlagLaeuft ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = false := by decide
 
-/-- Ohne Sperrgebiet gibt es kein Verbot: das Betreten ist dort nie verboten, unabhängig von der Person. -/
+/-- Am 1. Jänner 2027 gilt: ohne Sperrgebiet ist das Betreten nie verboten, unabhängig von der Person. -/
 theorem sperrg_betreten_ohne_sperrgebiet (p : Person) (g : Option Gestattung) :
     betretenErgebnis false p g ⟨2027, 1, 1⟩ = .nichtSperrgebiet := by
   rfl
 
-/-- Ein Staatsbürger in militärischer Angelegenheit ist ausgenommen, eine Person ohne Staatsbürgerschaft und ohne Amtshandlung nicht, auch wenn
-    die militärische Angelegenheit bejaht ist: beide Bedingungen des § 3 Abs 2 Z 1 gelten zugleich. -/
+/-- Ohne österreichische Staatsbürgerschaft ist niemand nach § 3 Abs 2 Z 1 ausgenommen, auch wenn die militärische Angelegenheit bejaht ist. -/
 theorem sperrg_ausnahme_braucht_staatsbuergerschaft (m : Wertung) :
     betretenErgebnis true ⟨false, m, false, false⟩ none ⟨2027, 1, 1⟩ ≠ .ausgenommen := by
   cases m <;> decide
 
-/-- Ein Organ des Rechnungshofes darf nach § 3 Abs 2 Z 2 das Sperrgebiet betreten, nach § 4 Abs 2 Z 2 aber nicht fotografieren. -/
+-- Die positive Seite: ein Staatsbürger in militärischer Angelegenheit ist ausgenommen; offen bleibt offen.
+example : betretenErgebnis true ⟨true, .ja, false, false⟩ none ⟨2027, 1, 1⟩ = .ausgenommen := by decide
+
+example : betretenErgebnis true ⟨true, .offen, false, false⟩ none ⟨2027, 1, 1⟩ = .offen := by decide
+
+-- Ein Organ des Rechnungshofes darf nach § 3 Abs 2 Z 2 das Sperrgebiet betreten, nach § 4 Abs 2 Z 2 aber nicht fotografieren. -/
 theorem sperrg_rechnungshof_betreten_ja_fotografieren_nein :
     betretenErgebnis true ⟨false, .nein, true, false⟩ none ⟨2027, 1, 1⟩ = .ausgenommen ∧
       fotografierenErgebnis true ⟨false, .nein, true, false⟩ none ⟨2027, 1, 1⟩ = .verboten := by
@@ -356,16 +375,29 @@ example : fotografierenErgebnis true ⟨false, .nein, false, false⟩ (some ⟨t
   decide
 
 -- Unbefugtes Betreten ist eine Verwaltungsübertretung; ein Gebiet ohne Sperrgebiet verletzt nichts.
-example : uebertretung .verboten .nichtSperrgebiet false ⟨2027, 1, 1⟩ = .ja := by decide
+example : uebertretung true false .verboten .nichtSperrgebiet false ⟨2027, 1, 1⟩ = .ja := by decide
 
-example : uebertretung .nichtSperrgebiet .nichtSperrgebiet false ⟨2027, 1, 1⟩ = .nein := by decide
+-- Ein Rechnungshof-Organ betritt befugt und fotografiert nicht: keine Übertretung, auch wenn das Fotografieren verboten ist.
+example : uebertretung true false .ausgenommen .verboten false ⟨2027, 1, 1⟩ = .nein := by decide
 
-/-- Nur bei überwiegenden erschwerenden Umständen werden Geld- und Freiheitsstrafe nebeneinander verhängt. -/
+example : uebertretung false false .verboten .verboten false ⟨2027, 1, 1⟩ = .nein := by decide
+
+example : uebertretung false false .nichtSperrgebiet .nichtSperrgebiet true ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : versuchStrafbar true false = true := by decide
+
+example : gegenstandVerfaellt true ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : geraetVerfaellt false .ja ⟨2027, 1, 1⟩ = .nein := by decide
+
+-- Nur bei überwiegenden erschwerenden Umständen werden Geld- und Freiheitsstrafe nebeneinander verhängt. -/
 theorem sperrg_strafart_nebeneinander_nur_erschwerend :
     strafart .nein ⟨2027, 1, 1⟩ ≠ .beideNebeneinander ∧ strafart .ja ⟨2027, 1, 1⟩ = .beideNebeneinander := by
   decide
 
 example : bescheidZustaendig false ⟨2027, 1, 1⟩ = .offen := by decide
+
+example : bescheidZustaendig true ⟨2027, 1, 1⟩ = .ja := by decide
 
 example : vollziehungDarf ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = false := by decide
 
