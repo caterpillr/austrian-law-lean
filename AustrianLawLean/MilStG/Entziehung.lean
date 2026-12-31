@@ -134,5 +134,6 @@ theorem taeuschung_nur_aufschub (tat : Datum) (h : Datum.lt tat geltungsbeginn19
   taeuschung_bis_acht_tage tat h v e false w 5 (by omega)
 
 example : taeuschungRahmen ⟨2026, 3, 1⟩ false false true false .ja 5 = .keinTatbestand := by decide
+example : taeuschungRahmen ⟨2026, 3, 1⟩ false false true false .ja 90 = .bisZu 12 := by decide
 
 end AustrianLawLean.MilStG.Entziehung

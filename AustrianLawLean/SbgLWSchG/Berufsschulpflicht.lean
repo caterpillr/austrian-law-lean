@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Salzburg, Salzburger Landwirtschaftliches Schulgesetz 2018, Gesetzesnummer `20001169`, abgerufen
 am 30. Dezember 2026, Stand 31. Dezember 2026. § 22 (`LSB40021145`), § 23 (`LSB40021146`), § 25 (`LSB40021148`) stehen seit
 1. Juni 2018 unverändert im Text. Vor dem 1. Juni 2018 gibt das Modell kein Ergebnis (`none`); der Stichtag ist aus § 134 Abs 1
-(Monatserster nach der Kundmachung) abgeleitet und nicht im Bundesgesetzblatt nachgelesen.
+(Monatserster nach der Kundmachung) abgeleitet und nicht im Landesgesetzblatt nachgelesen.
 
 Zitate:
 * **§ 22 Abs 1**: „sind während der Dauer des Lehrverhältnisses zum Besuch der Berufsschule verpflichtet.“
@@ -50,6 +50,10 @@ und Landesverwaltungsgerichten, nur Rechtssätze): kein Rechtssatz gefunden. Das
 * **Ein Ergebnis `offen` kommt nur aus einer offenen Zumutbarkeit** (`offen_nur_bei_offener_zumutbarkeit`).
 
 ## Lesarten
+
+* `besteht` setzt voraus, dass die Berufsschule nicht schon mit der letzten Schulstufe abgeschlossen ist (§ 61 Abs 1 lit a) und
+  nicht durch eine Fachschule ersetzt wurde (§ 29 Abs 4 lit a; § 23 Abs 2 spricht nur vom ‚betreffenden Schuljahr‘). Bei
+  integrativer Berufsausbildung gilt die Pflicht nur nach den Festlegungen nach § 12d LFBAO 1991 (§ 22 Abs 3).
 
 * `besteht` gilt nur, soweit keine Befreiung wegen besonderer Härte nach § 25 Abs 1 Satz 2 in Betracht kommt. Diese Härtebefreiung
   ist nicht modelliert; das Modell sagt daher nur, dass die Pflicht ohne sie besteht.

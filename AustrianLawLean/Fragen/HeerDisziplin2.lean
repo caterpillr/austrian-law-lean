@@ -5,7 +5,7 @@ import AustrianLawLean.HDG.Fuehrungsblatt
 /-!
 # Fragen: Bundesheer, Disziplinarstrafen und Rechtsmittel
 
-Beispielfragen an die Module `HDG.Disziplinarstrafen`, `HDG.Rechtsmittel` und `HDG.Fuehrungsblatt` (Fassung am 31. Dezember 2026).
+Beispielfragen an die Module `HDG.Disziplinarstrafen`, `HDG.Rechtsmittel` und `HDG.Fuehrungsblatt` (Fassung am 31. Dezember 2026, bei Taten und Fristen ab 2027 mit dem Wehrdienstreformgesetz).
 Die Fassungsgrenzen stehen in den Köpfen der Module. Keine Rechtsauskunft. Siehe README.
 -/
 

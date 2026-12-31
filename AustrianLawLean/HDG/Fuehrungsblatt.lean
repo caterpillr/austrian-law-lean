@@ -40,9 +40,8 @@ Abgefragt am 31. Dezember 2026 (Vwgh, Rechtssätze): `HDG 2014 §5` und `HDG 201
 ## Befunde
 
 * **Die strengere Strafe ist nicht ausdrücklich geordnet.** Welche Strafen strenger als eine Geldbuße sind, sagt § 8 Abs 2 nicht.
-  Für die Geldstrafe folgt es aus § 52 Abs 1 (mehr als 15 vH), für Entlassung, Beförderungssperre, Degradierung und den Verlust
-  aller Rechte aus der Reihung der §§ 46, 51 und 58 (Lesart). Ausgangsverbot, Disziplinarhaft und Arrest sind `offen`; für sie
-  steht deshalb nach einem Jahr und vor drei Jahren nicht fest, ob das Blatt zu vernichten ist.
+  Lesart: die Reihenfolge, in der §§ 46, 51, 58 und 80 Abs 1 die Strafen aufzählen; danach sind alle dort nach der Geldbuße
+  genannten Strafen strenger.
 * Die Jahre laufen ab der Rechtskraft, die Vernichtung setzt außerdem die Vollstreckung voraus. Ohne Vollstreckung gibt es keine
   Vernichtung, auch nach Jahren (`ohne_vollstreckung_keine_vernichtung`).
 

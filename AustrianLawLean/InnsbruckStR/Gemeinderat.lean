@@ -44,22 +44,21 @@ Keine.
 ## Befunde
 
 * Der Gemeinderat ist beschlussfähig, wenn mehr als die Hälfte der 40 Mitglieder anwesend ist, also ab 21 Anwesenden (`beschlussfaehigW`).
-* Eine Selbstauflösung auf der Tagesordnung braucht mindestens 27 Anwesende und zwei Drittel aller Anwesenden als Zustimmung
-  (`selbstaufloesungW`). Mit 26 Anwesenden ist sie ausgeschlossen, auch wenn alle zustimmen; ein Zustimmender von 40 Anwesenden genügt nicht.
+* Eine Selbstauflösung auf der Tagesordnung braucht mindestens 27 Anwesende und zwei Drittel der Anwesenden als Zustimmung
+  (`selbstaufloesungW`). Mit 26 Anwesenden ist sie ausgeschlossen. Kommt es darauf an, ob angezeigte Enthaltungen mitzählen: offen.
 * Ist die Beschlussfähigkeit nicht gegeben, wird der Punkt bei der ersten Behandlung vertagt; bei der zweiten Behandlung gilt er als
   erledigt (`beschlussW`, `vertagt_ohne_quorum`, `erledigt_ohne_quorum_zweite`).
-* Gleichstand ist Ablehnung. Enthaltende zählen nicht als anwesend und damit weder für noch gegen den Antrag (`beschlussW`).
+* Gleichstand ist Ablehnung. Angezeigte Enthaltungen zählen bei der Abstimmung nicht als anwesend (`beschlussW`).
 * Der Stadtsenat hat 7 bis 9 Mitglieder, wenn kein Anspruch auf die fünfte oder sechste weitere Stelle besteht (`stadtsenat_bereich`).
   Mit Anspruch auf die fünfte Stelle sind es 8 oder 9, mit Anspruch auf die sechste genau 9.
 
 ## Annahmen
 
 * Der Bürgermeister gehört zu den 40 Mitgliedern des Gemeinderates. Die Zahl der Anwesenden (`anwesend`) zählt ihn mit.
-* Einfache Mehrheit (§ 22 Abs 2): Die Stimmenden sind die Ja- und Nein-Stimmen. Enthaltende zählen nach dem letzten Satz des Absatzes als
-  nicht anwesend. Anwesende, die weder zustimmen noch ablehnen, werden hier als Enthaltende gelesen (Lesart; der Text sagt es nicht
-  ausdrücklich). Angenommen ist ein Antrag mit mehr Ja- als Nein-Stimmen.
-* Zwei-Drittel-Mehrheiten (§ 10 Abs 2 lit a und § 20a Abs 5 im Schwestermodul) rechnen mit allen Anwesenden als Nenner, nicht mit den
-  Stimmenden (Lesart; der Text nennt die „anwesenden Mitglieder“ ohne ausdrückliche Ausnahme).
+* Anwesende, die weder stimmen noch eine Enthaltung angezeigt haben: Ob die Mehrheit der abgegebenen Stimmen genügt oder die
+  Mehrheit der Anwesenden nötig ist, bleibt `offen`.
+* Zwei-Drittel-Mehrheiten (§ 10 Abs 2 lit a und § 20a Abs 5 im Schwestermodul): Ob angezeigte Enthaltungen aus dem Nenner fallen,
+  wird nicht entschieden; verschiedene Ergebnisse sind `offen`.
 * Der Anspruch nach § 11 (Stellen nach den §§ 77 bis 81 der Innsbrucker Wahlordnung 2011) ist eine Tatsache aus der Wahl und wird als
   Eingabe übergeben. Das Modell rechnet die Wahl selbst nicht nach.
 * Ob es die zweite Behandlung desselben Punktes ist (§ 22 Abs 1 Satz 2 und 3), ist eine Tatsache und wird als Eingabe übergeben.
@@ -74,6 +73,7 @@ Keine.
 * @nicht-modelliert 20000196/p22/abs1: Vertagen auf die nächste Sitzung und Behandlung dort: als Ausgang `vertagt` erfasst; was danach
   geschieht, ist nicht gerechnet.
 * @nicht-modelliert 20000196/p22/abs3: Art der Abstimmung (mündlich, namentlich, Stimmzettel, elektronisch) und Wahlen mit Stimmzetteln.
+* Volksbefragung (§ 43 Abs 2) und andere abweichende Erfordernisse („soweit gesetzlich nichts anderes bestimmt ist“).
 * Befangenheit (§ 23) und die Frage, ob Befangene zur Beschlussfähigkeit zählen: nicht gelesen, nicht gerechnet.
 * Zwei-Drittel-Erfordernisse anderer Vorschriften des Stadtrechts (etwa §§ 17 Abs 2, 27 Abs 2, 35a Abs 4, 89): nicht gelesen, nicht gerechnet.
 -/
@@ -130,11 +130,19 @@ def beschlussfaehigW (anwesend : Nat) : Wertung :=
 def beschlussfaehig (stichtag : Datum) (anwesend : Nat) : Option Wertung :=
   seit beginnNeu stichtag (beschlussfaehigW anwesend)
 
-/-- Ausgang der einfachen Mehrheit nach § 22 Abs 2: `ja` und `nein` sind die Stimmenden, weil Enthaltende als nicht anwesend
-zählen (letzter Satz des Absatzes). Mehr Ja- als Nein-Stimmen nehmen den Antrag an, Gleichstand lehnt ab.
+/-- Zwei Lesarten: Stimmen sie überein, gilt das Ergebnis, sonst `offen`. -/
+def beide (x y : Wertung) : Wertung := if x = y then x else .offen
+
+/-- Ausgang der einfachen Mehrheit nach § 22 Abs 2. `enthalten` sind die vor der Abstimmung angezeigten Enthaltungen; sie zählen
+als nicht anwesend. Stimmt die Mehrheit der übrigen Anwesenden zu, ist der Antrag angenommen; sind es nicht mehr Ja- als
+Nein-Stimmen, ist er abgelehnt. Mehr Ja als Nein, aber nicht die Mehrheit der übrigen Anwesenden (Anwesende ohne Stimme und ohne
+Anzeige): `offen`, weil „Mehrheit der Stimmen der anwesenden Mitglieder“ beide Lesarten zulässt. Unmögliche Eingaben: `offen`.
     @key p22/abs2 -/
-def abstimmungW (ja nein : Nat) : Ergebnis :=
-  einfacheMehrheit ja (ja + nein)
+def abstimmungW (anwesend enthalten ja nein : Nat) : Ergebnis :=
+  if anwesend < enthalten + ja + nein then .offen
+  else if ja ≤ nein then .abgelehnt
+  else if anwesend - enthalten < 2 * ja then .angenommen
+  else .offen
 
 /-- Ausgang eines Tagesordnungspunktes: angenommen, abgelehnt, vertagt (erste Behandlung ohne Beschlussfähigkeit, § 22 Abs 1 Satz 2),
 erledigt (zweite Behandlung ohne Beschlussfähigkeit, § 22 Abs 1 Satz 3) oder offen. -/
@@ -146,38 +154,43 @@ inductive Ausgang where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ausgang eines Beschlusses. `zweite` sagt, ob es die zweite Behandlung desselben Punktes ist. Ohne Beschlussfähigkeit wird vertagt
-oder, bei der zweiten Behandlung, erledigt, auch wenn alle Stimmenden zustimmen. Mehr Stimmen als Anwesende sind eine unmögliche
-Eingabe: `offen`.
+/-- Ausgang eines Beschlusses im Regelfall des § 22. `zweite` sagt, ob es die zweite Behandlung desselben Punktes ist. Ohne
+Beschlussfähigkeit wird vertagt oder, bei der zweiten Behandlung, erledigt. Sind erst ohne die Enthaltenden zu wenige anwesend,
+`offen` (der Text sagt nicht, ob sie auch für die Beschlussfähigkeit wegfallen). Unmögliche Eingaben: `offen`.
     @key p22/abs1 @key p22/abs2 -/
-def beschlussW (zweite : Bool) (anwesend ja nein : Nat) : Ausgang :=
-  if anwesend < ja + nein then .offen
+def beschlussW (zweite : Bool) (anwesend enthalten ja nein : Nat) : Ausgang :=
+  if anwesend < enthalten + ja + nein then .offen
   else match beschlussfaehigW anwesend with
     | .nein => if zweite then .erledigt else .vertagt
     | .offen => .offen
-    | .ja => match abstimmungW ja nein with
-      | .angenommen => .angenommen
-      | .abgelehnt => .abgelehnt
-      | .offen => .offen
+    | .ja =>
+      if beschlussfaehigW (anwesend - enthalten) ≠ .ja then .offen
+      else match abstimmungW anwesend enthalten ja nein with
+        | .angenommen => .angenommen
+        | .abgelehnt => .abgelehnt
+        | .offen => .offen
 
 /-- Selbstauflösung nach § 10 Abs 2 lit a, nur wenn sie auf der Tagesordnung steht (§ 20a Abs 5 Satz 2): mindestens zwei Drittel der
-Mitglieder sind anwesend, und zwei Drittel aller Anwesenden stimmen zu (Lesart, siehe Dateikopf). Die Auflösung ist nur ein Auslöser für
-eine Wahl; die Folgen regelt § 10 Abs 2 nicht hier.
+Mitglieder sind anwesend, und zwei Drittel der anwesenden Mitglieder stimmen zu. Ob angezeigte Enthaltungen (§ 22 Abs 2) dabei
+mitzählen, ist offen: Gehen beide Rechnungen verschieden aus, `offen`.
     @key p10/abs2/lita -/
-def selbstaufloesungW (aufTagesordnung : Bool) (anwesend ja nein : Nat) : Wertung :=
+def selbstaufloesungW (aufTagesordnung : Bool) (anwesend enthalten ja nein : Nat) : Wertung :=
   if !aufTagesordnung then .nein
-  else if anwesend < ja + nein then .offen
-  else Wertung.und (pruefeZahl anwesend mitglieder (mindestensZweiDrittel anwesend mitglieder))
-    (pruefeZahl ja anwesend (mindestensZweiDrittel ja anwesend))
+  else if anwesend < enthalten + ja + nein then .offen
+  else Wertung.und
+    (beide (pruefeZahl anwesend mitglieder (mindestensZweiDrittel anwesend mitglieder))
+      (pruefeZahl (anwesend - enthalten) mitglieder (mindestensZweiDrittel (anwesend - enthalten) mitglieder)))
+    (beide (pruefeZahl ja anwesend (mindestensZweiDrittel ja anwesend))
+      (pruefeZahl ja (anwesend - enthalten) (mindestensZweiDrittel ja (anwesend - enthalten))))
 
 /-- Ohne Beschlussfähigkeit wird der Punkt bei der ersten Behandlung vertagt. -/
-theorem vertagt_ohne_quorum (a j n : Nat) (hm : j + n ≤ a) (h : beschlussfaehigW a = .nein) :
-    beschlussW false a j n = .vertagt := by
+theorem vertagt_ohne_quorum (a e j n : Nat) (hm : e + j + n ≤ a) (h : beschlussfaehigW a = .nein) :
+    beschlussW false a e j n = .vertagt := by
   simp [beschlussW, Nat.not_lt.mpr hm, h]
 
 /-- Ohne Beschlussfähigkeit wird der Punkt bei der zweiten Behandlung erledigt. -/
-theorem erledigt_ohne_quorum_zweite (a j n : Nat) (hm : j + n ≤ a) (h : beschlussfaehigW a = .nein) :
-    beschlussW true a j n = .erledigt := by
+theorem erledigt_ohne_quorum_zweite (a e j n : Nat) (hm : e + j + n ≤ a) (h : beschlussfaehigW a = .nein) :
+    beschlussW true a e j n = .erledigt := by
   simp [beschlussW, Nat.not_lt.mpr hm, h]
 
 /-- **Satz:** Ist der Stadtsenat ohne Anspruch auf eine der beiden zusätzlichen Stellen zulässig (vier bis sechs weitere Mitglieder),
@@ -191,19 +204,22 @@ theorem stadtsenat_bereich (n : Nat) (h : weitereStadtraeteW .keiner n = .ja) :
 example : beschlussfaehigW 21 = .ja ∧ beschlussfaehigW 20 = .nein ∧ beschlussfaehigW 41 = .offen := by
   decide +kernel
 
-/-- Beispiel: Enthaltende zählen nicht als anwesend. Bei 30 Anwesenden stimmen 10 zu, 9 dagegen und 11 enthalten sich: angenommen.
-Mit 10 zu 10 (10 Enthaltungen) ist es ein Gleichstand und abgelehnt. -/
-example : beschlussW false 30 10 9 = .angenommen ∧ beschlussW false 30 10 10 = .abgelehnt := by
+/-- Beispiel: Angezeigte Enthaltungen zählen nicht als anwesend. Bei 30 Anwesenden mit 5 Enthaltungen sind 13 gegen 12 eine
+Annahme; 12 gegen 12 mit 6 Enthaltungen ist abgelehnt. 10 gegen 9 bei 11 Schweigenden ist offen, ebenso, wenn ohne die 11
+Enthaltenden nur 19 anwesend sind. -/
+example : beschlussW false 30 5 13 12 = .angenommen ∧ beschlussW false 30 6 12 12 = .abgelehnt ∧
+    beschlussW false 30 0 10 9 = .offen ∧ beschlussW false 30 11 10 9 = .offen := by
   decide +kernel
 
-/-- Beispiel: Ohne Beschlussfähigkeit (20 Anwesende) wird vertagt, bei der zweiten Behandlung erledigt, auch wenn alle stimmen. -/
-example : beschlussW false 20 10 0 = .vertagt ∧ beschlussW true 20 10 0 = .erledigt := by
+/-- Beispiel: Ohne Beschlussfähigkeit (20 Anwesende) wird vertagt, bei der zweiten Behandlung erledigt. -/
+example : beschlussW false 20 0 10 0 = .vertagt ∧ beschlussW true 20 0 10 0 = .erledigt := by
   decide +kernel
 
-/-- Beispiel: Die Selbstauflösung auf der Tagesordnung braucht 27 Anwesende und zwei Drittel aller Anwesenden; 26 genügen nicht, und
-ein Zustimmender von 40 Anwesenden reicht nicht. Ohne Tagesordnungsstand ist sie unzulässig. -/
-example : selbstaufloesungW true 27 18 9 = .ja ∧ selbstaufloesungW true 26 17 9 = .nein ∧
-    selbstaufloesungW true 40 1 0 = .nein ∧ selbstaufloesungW false 27 18 9 = .nein := by
+/-- Beispiel: Die Selbstauflösung auf der Tagesordnung braucht 27 Anwesende und zwei Drittel der Anwesenden. Bei 40 Anwesenden mit
+6 Enthaltungen sind 24 Ja nur ohne die Enthaltenden zwei Drittel: offen. -/
+example : selbstaufloesungW true 27 0 18 9 = .ja ∧ selbstaufloesungW true 26 0 17 9 = .nein ∧
+    selbstaufloesungW true 40 0 1 0 = .nein ∧ selbstaufloesungW false 27 0 18 9 = .nein ∧
+    selbstaufloesungW true 40 6 24 10 = .offen := by
   decide +kernel
 
 /-- Beispiel: Beim Anspruch auf die fünfte Stelle sind vier weitere Mitglieder unzulässig, fünf und sechs zulässig; beim Anspruch auf die

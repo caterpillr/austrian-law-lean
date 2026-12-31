@@ -105,6 +105,19 @@ def tatsaechlich (lage : Lage) (d : Delikt) : Delikt :=
     | d => d
   else d
 
+/-- Taten, zu deren Tatbestand die Gefahr des § 38 Abs 1 Z 1 schon gehört (§§ 13, 24 Abs 2, 25, 27 zweiter Fall, 29, 32): Ist die
+    Bestimmung erfüllt, liegt die Folge vor. -/
+def gefahrImTatbestand : Delikt → Bool
+  | .p13 | .p24a2f1 | .p24a2f2 | .p25 | .p27f2 | .p29f1 | .p29f2 | .p32 => true
+  | _ => false
+
+/-- Taten, die nur ein Soldat durch Verletzung einer Dienstpflicht begehen kann. Bei den übrigen (vor allem §§ 7 bis 11, die
+    auch vor Dienstantritt begangen werden können, §§ 26, 27 und 37) bleibt die Verletzung eine Eingabe. -/
+def pflichtImTatbestand : Delikt → Bool
+  | .p12 | .p13 | .p14 | .p16 | .p19 | .p21 | .p22 | .p23 | .p24a1 | .p24a2f1 | .p24a2f2 | .p25 | .p29f1 | .p29f2 | .p30
+  | .p31 | .p32 | .p33 | .p34 | .p35 | .p36 => true
+  | _ => false
+
 /-- § 38 Abs 6: Dem verwerflichen Beweggrund steht Furcht vor persönlicher Gefahr gleich, wenn die soldatischen Pflichten verlangen,
     sich ihr auszusetzen.
 
@@ -146,7 +159,8 @@ def einsatzRahmen (tat : Datum) (lage : Lage) (delikt : Delikt) (beweggrund folg
     (strengerAnderswo : Wertung) (unter21 : Bool) : Rahmen :=
   if Datum.lt tat geltungsbeginn1998 then .offen
   else
-    let r := ueber beweggrund (fun v => ueber folge (fun f => rahmenEntschieden lage (tatsaechlich lage delikt) v f pflichtverletzt))
+    let r := ueber beweggrund (fun v => ueber (oder (ofBool (gefahrImTatbestand delikt)) folge) (fun f =>
+      rahmenEntschieden lage (tatsaechlich lage delikt) v f (pflichtImTatbestand delikt || pflichtverletzt)))
     if r = .keinTatbestand then .keinTatbestand
     else if r = .offen then .offen
     else entscheide false .ja strengerAnderswo unter21 r
@@ -154,14 +168,20 @@ def einsatzRahmen (tat : Datum) (lage : Lage) (delikt : Delikt) (beweggrund folg
 /-- Ohne Einsatz greift § 38 nie. -/
 theorem ohne_einsatz (tat : Datum) (h : Datum.lt tat geltungsbeginn1998 = false) (d : Delikt) (v f s : Wertung) (p u : Bool) :
     einsatzRahmen tat .keinEinsatz d v f p s u = .keinTatbestand := by
-  have hr : ∀ a b, rahmenEntschieden .keinEinsatz (tatsaechlich .keinEinsatz d) a b p = .keinTatbestand := by
-    intro a b; simp [rahmenEntschieden]
-  cases v <;> cases f <;> simp [einsatzRahmen, ueber, hr, h]
+  have hr : ∀ a b c, rahmenEntschieden .keinEinsatz (tatsaechlich .keinEinsatz d) a b c = .keinTatbestand := by
+    intro a b c; simp [rahmenEntschieden]
+  have hu : ∀ w a, ueber w (fun f => rahmenEntschieden .keinEinsatz (tatsaechlich .keinEinsatz d) a f (pflichtImTatbestand d || p)) = .keinTatbestand := by
+    intro w a; cases w <;> simp [ueber, hr]
+  cases v <;> simp only [einsatzRahmen, ueber.eq_1, ueber.eq_2, ueber.eq_3, hu] <;> simp [h]
 
 /-- Abs 2 Z 2 gilt in jedem Einsatz, auch für eine Tat, die § 38 nicht aufzählt. -/
 theorem abs2z2_jeder_einsatz :
     einsatzRahmen ⟨2026, 3, 1⟩ .andererEinsatz .sonstige .ja .ja true .nein false = .vonBis 12 60 ∧
-      einsatzRahmen ⟨2026, 3, 1⟩ .andererEinsatz .p14 .ja .ja false .nein false = .keinTatbestand := by decide
+      einsatzRahmen ⟨2026, 3, 1⟩ .andererEinsatz .sonstige .ja .ja false .nein false = .keinTatbestand := by decide
+
+/-- Gehören Gefahr und Pflichtverletzung zum Tatbestand, kommt es auf die Eingaben dazu nicht an. -/
+example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p24a2f2 .nein .nein false .nein false = .vonBis 12 120 ∧
+    einsatzRahmen ⟨2026, 3, 1⟩ .andererEinsatz .p14 .ja .ja false .nein false = .vonBis 12 60 := by decide
 
 /-- Abs 2 Z 2 braucht den Beweggrund **und** eine Folge. -/
 theorem abs2z2_braucht_beides :

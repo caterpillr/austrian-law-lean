@@ -105,9 +105,11 @@ zwei Wochen, zusammen (`und`). Ein Sitzungstag im August oder September ist nur 
 das Modell gibt dafür `offen`. Ein Sitzungstag vor der Einberufung ist unmöglich: `offen`.
     @key p20/abs1/satz2 -/
 def verlangteEinberufungW (verlangende : Nat) (einlangen einberufung sitzungstag : Datum) : Wertung :=
-  if sitzungstag.monat = 8 ∨ sitzungstag.monat = 9 ∨ Datum.lt sitzungstag einberufung then .offen
+  if Datum.lt sitzungstag einberufung then .offen
   else Wertung.und (verlangenW verlangende)
-    (Wertung.und (einberufungFristW einlangen einberufung) (sitzungstagFristW einlangen sitzungstag))
+    (Wertung.und (einberufungFristW einlangen einberufung)
+      (Wertung.und (sitzungstagFristW einlangen sitzungstag)
+        (if sitzungstag.monat = 8 ∨ sitzungstag.monat = 9 then .offen else .ja)))
 
 /-- Verlangte Einberufung mit Geltungsbeginn der Fassung; davor `none`. -/
 def verlangteEinberufung (stichtag : Datum) (verlangende : Nat) (einlangen einberufung sitzungstag : Datum) : Option Wertung :=
@@ -119,13 +121,16 @@ dem Sitzungstermin. Die Rückwärtsfrist ist eine Lesart, siehe Dateikopf.
 def tagesordnungAntragW (sitzungstag antrag : Datum) (antragsteller : Nat) : Wertung :=
   Wertung.und (verlangenW antragsteller) (vorDemTagRueckwaerts sitzungstag antrag 14)
 
-/-- Abstimmung über einen Gegenstand (§ 20a Abs 5 Satz 1). Steht er auf der Tagesordnung, ist nur der übliche Beschluss nötig (`ja`).
-Sonst braucht es Beschlussfähigkeit und die Zustimmung von zwei Dritteln der anwesenden Mitglieder; Nenner ist die Zahl der Anwesenden
-(Lesart, siehe Dateikopf).
+/-- Abstimmung über einen Gegenstand (§ 20a Abs 5 Satz 1). Steht er auf der Tagesordnung, ist nur der übliche Beschluss nötig (`ja`
+heißt: diese Vorschrift steht nicht entgegen). Sonst braucht es Beschlussfähigkeit und die Zustimmung von zwei Dritteln der anwesenden
+Mitglieder. Ob angezeigte Enthaltungen (§ 22 Abs 2) mitzählen, bleibt offen: Gehen beide Rechnungen verschieden aus, `offen`.
     @key p20a/abs5/satz1 -/
-def zusatzZurAbstimmungW (aufTagesordnung : Bool) (anwesend ja : Nat) : Wertung :=
+def zusatzZurAbstimmungW (aufTagesordnung : Bool) (anwesend enthalten ja : Nat) : Wertung :=
   if aufTagesordnung then .ja
-  else Wertung.und (beschlussfaehigW anwesend) (pruefeZahl ja anwesend (mindestensZweiDrittel ja anwesend))
+  else if anwesend < enthalten + ja then .offen
+  else Wertung.und (Gemeinderat.beide (beschlussfaehigW anwesend) (beschlussfaehigW (anwesend - enthalten)))
+    (Gemeinderat.beide (pruefeZahl ja anwesend (mindestensZweiDrittel ja anwesend))
+      (pruefeZahl ja (anwesend - enthalten) (mindestensZweiDrittel ja (anwesend - enthalten))))
 
 /-- Abstimmung über die Auflösung des Gemeinderates (§ 20a Abs 5 Satz 2): nur, wenn sie auf der Tagesordnung steht. Ohne
 Tagesordnungsstand ist sie unzulässig, auch mit jeder Mehrheit; die Stimmen spielen dafür keine Rolle.
@@ -136,7 +141,7 @@ def aufloesungZurAbstimmungW (aufTagesordnung : Bool) : Wertung :=
 /-- **Satz:** Die Auflösung ohne Tagesordnungsstand ist unzulässig, auch wenn alle 30 Anwesenden zustimmen. Ein anderer Gegenstand ohne
 Tagesordnungsstand braucht dagegen nur die Zustimmung von zwei Dritteln der Anwesenden. -/
 theorem aufloesung_ohne_tagesordnung_trotz_einstimmig :
-    zusatzZurAbstimmungW false 30 30 = .ja ∧ aufloesungZurAbstimmungW false = .nein := by
+    zusatzZurAbstimmungW false 30 0 30 = .ja ∧ aufloesungZurAbstimmungW false = .nein := by
   decide +kernel
 
 /-- Beispiel: Ein Verlangen von 14 Mitgliedern, eingelangt am Freitag, dem 8. Jänner 2027, wird am 15. Jänner 2027 eingeberufen
@@ -147,7 +152,8 @@ example : verlangteEinberufung ⟨2027, 1, 8⟩ 14 ⟨2027, 1, 8⟩ ⟨2027, 1, 
 /-- Beispiel: Bei 13 Verlangenden fehlt die Schwelle, auch wenn die Fristen stimmen. Ein Sitzungstag im August ist offen, und vor dem
 Geltungsbeginn ist die Antwort `none`. -/
 example : (verlangteEinberufung ⟨2027, 1, 8⟩ 13 ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 22⟩) = some .nein ∧
-    verlangteEinberufung ⟨2027, 1, 8⟩ 14 ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ ⟨2027, 8, 10⟩ = some .offen ∧
+    verlangteEinberufung ⟨2027, 7, 30⟩ 14 ⟨2027, 7, 30⟩ ⟨2027, 8, 2⟩ ⟨2027, 8, 10⟩ = some .offen ∧
+    verlangteEinberufung ⟨2027, 1, 8⟩ 14 ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ ⟨2027, 8, 10⟩ = some .nein ∧
     verlangteEinberufung ⟨2024, 5, 3⟩ 14 ⟨2024, 5, 3⟩ ⟨2024, 5, 4⟩ ⟨2024, 5, 10⟩ = none := by
   decide +kernel
 

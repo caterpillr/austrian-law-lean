@@ -23,10 +23,11 @@ nur für einen Teil der Fachkräfte (§ 8 Abs 2). -/
 theorem frage_elementarpaedagogik_kaernten :
     allgemeineAusbildung .hochschule .elementarHort false none .offen = .nein := by decide
 
-/-- **Frage:** Ich arbeite in Kärnten seit August 2025 in einer Einrichtung der Kinder- und Jugendhilfe, ohne Ausbildung und
-ohne Erfahrung in diesem Bereich. Muss ich einen Einführungslehrgang besuchen?
-**Antwort:** Ja. Sie haben drei Jahre ab Aufnahme der Tätigkeit Zeit für 100 Einheiten zu je 50 Minuten (§ 4 Abs 1). Die Frist
-läuft noch. Wer vor dem 1. Juli 2025 angefangen hat, fällt unter die Übergangsregeln des § 17, das ist offen. -/
+/-- **Frage:** Ich arbeite in Kärnten seit August 2025 als Fachkraft mit abgeschlossener Ausbildung in einer Einrichtung der Kinder-
+und Jugendhilfe, habe in diesem Bereich aber noch keine Erfahrung. Muss ich einen Einführungslehrgang besuchen?
+**Antwort:** Ja. Sie haben drei Jahre ab Aufnahme der Tätigkeit Zeit für 100 Einheiten zu je 50 Minuten; als sonstige Kraft wären es
+16 Einheiten in zwei Jahren. Wer schon vor dem 1. Juli 2025 dort eingesetzt war, fällt unter Übergangsregeln mit Ausnahmen und
+eigenen Fristen (§§ 4 Abs 1, 16 Abs 6 und 17 Abs 6 und 7 K-KJHKV). -/
 theorem frage_einfuehrung_kaernten :
     einfuehrungslehrgang true false ⟨2025, 8, 1⟩ ⟨2026, 1, 31⟩ 0 = .fristLaeuft := by decide
 

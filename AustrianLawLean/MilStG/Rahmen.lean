@@ -34,6 +34,7 @@ sie ist nicht gelesen. Die Übergangsbestimmungen (Art. 3 Abs 2, Art. 12) sind n
 
 ## Nicht modelliert
 
+* **Versuch und Beteiligung** (§§ 12, 15 StGB): nicht gerechnet.
 * **Art. VI** (sinngemäße Geltung für Teilnehmer an Inspektionen und Instruktionen nach dem Wehrgesetz 1955): nicht gerechnet.
 * @nicht-modelliert 10005361/p2/t1: Einleitungssatz der Begriffsbestimmungen
 * @nicht-modelliert 10005361/p2/z1: Soldat (Angehöriger des Präsenzstandes). Alle Funktionen setzen voraus, dass der Täter Soldat ist (§ 1); nur `preisgabe`, `preisgabeFahrlaessig` (§ 28) fragen danach, und die §§ 10 Abs 3, 11 Abs 3 erfassen Taten davor

@@ -378,7 +378,9 @@ inductive Dienstart where
   | beamter
   | vertragsbediensteter
   | zeitsoldat
-  /-- Ausbildungsdienst ab dem zehnten Monat. (Vor 2027 gelten ab dem siebenten Monat die Regeln für Zeitsoldaten.) -/
+  /-- Ausbildungsdienst ab dem zehnten Monat. Vor 2027 reichte die erste Zeit nur sechs Monate (§ 83 Abs 1 alt); ob ein
+      Ausbildungsdienst im siebenten bis neunten Monat bei den Folgen des § 80 wie ein Zeitsoldat zählt, ist hier nicht
+      gerechnet (§ 83 Abs 3 alt). -/
   | ausbildungsdienstAbZehntemMonat
   | sonstige
   deriving DecidableEq, Repr
@@ -408,9 +410,11 @@ def zusatzfolge (einsatz : Bool) (tatAm : Datum) : Dienstart → Zusatzfolge
   | .sonstige => .keine
 
 /-- Im Einsatz beginnt für noch wehrpflichtige Beamte und Vertragsbedienstete mit dem Ende des Dienstverhältnisses der
-    Einsatzpräsenzdienst (§ 80 Abs 2 Z 2 lit d). @key 20008766/p80/abs2/z2 -/
-def einsatzpraesenzdienstBeginnt (einsatz nochWehrpflichtig : Bool) (d : Dienstart) : Bool :=
-  einsatz && nochWehrpflichtig && (d == .beamter || d == .vertragsbediensteter)
+    Einsatzpräsenzdienst (§ 80 Abs 2 Z 2 lit d); bei Pflichtverletzungen vor 2027 (§ 90 Abs 4) auch für Zeitsoldaten mit dem
+    Ende dieses Wehrdienstes (lit c und d alt). @key 20008766/p80/abs2/z2 -/
+def einsatzpraesenzdienstBeginnt (einsatz nochWehrpflichtig : Bool) (tatAm : Datum) (d : Dienstart) : Bool :=
+  einsatz && nochWehrpflichtig &&
+    (d == .beamter || d == .vertragsbediensteter || (d == .zeitsoldat && Datum.lt tatAm wdrgAb))
 
 /-! ## Sätze -/
 
@@ -532,8 +536,11 @@ theorem beispiel_sonstiges :
     zusatzfolge true ⟨2027, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .offen ∧
     zusatzfolge true ⟨2026, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .keine ∧
     zusatzfolge false ⟨2027, 1, 4⟩ .sonstige = .keine ∧
-    einsatzpraesenzdienstBeginnt true true .beamter = true ∧ einsatzpraesenzdienstBeginnt false true .beamter = false ∧
-    einsatzpraesenzdienstBeginnt true false .vertragsbediensteter = false ∧ einsatzpraesenzdienstBeginnt true true .zeitsoldat = false ∧
+    einsatzpraesenzdienstBeginnt true true ⟨2027, 1, 4⟩ .beamter = true ∧
+    einsatzpraesenzdienstBeginnt false true ⟨2027, 1, 4⟩ .beamter = false ∧
+    einsatzpraesenzdienstBeginnt true false ⟨2027, 1, 4⟩ .vertragsbediensteter = false ∧
+    einsatzpraesenzdienstBeginnt true true ⟨2027, 1, 4⟩ .zeitsoldat = false ∧
+    einsatzpraesenzdienstBeginnt true true ⟨2026, 12, 31⟩ .zeitsoldat = true ∧
     degradierungMilizZulaessig 3 1 true = true ∧ degradierungMilizZulaessig 3 0 false = true ∧
     degradierungMilizZulaessig 3 1 false = false ∧ degradierungMilizZulaessig 3 3 true = false ∧
     massgebenderTag true true ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ ⟨2027, 1, 8⟩ = ⟨2027, 1, 4⟩ ∧

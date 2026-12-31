@@ -26,17 +26,17 @@ open AustrianLawLean.TirLWSchG.Berufsschulpflicht
 theorem frage_sbg_lehrling_ohne_ausnahme :
     ergebnis ⟨true, false, false, false, false, .nein⟩ = .besteht := rfl
 
-/-- **Frage:** Ich habe in Salzburg eine Fachschule der gleichen Fachrichtung besucht, die nach dem Gesetz die Berufsschulpflicht
-    erfüllt (§ 30 Abs 4 lit. a). Bin ich für das laufende Schuljahr noch schulpflichtig?
+/-- **Frage:** Ich besuche in Salzburg in diesem Schuljahr mit Erfolg eine Fachschule der gleichen Fachrichtung im Sinn des § 30
+    Abs 4 lit. a. Muss ich für dieses Schuljahr auch noch in die Berufsschule?
     **Antwort:** Nein, für das laufende Schuljahr ist die Pflicht durch die Fachschule erfüllt (§ 23 Abs 2 Salzburger
     Landwirtschaftliches Schulgesetz 2018). Für andere Schuljahre gilt die Antwort nicht. -/
 theorem frage_sbg_fachschule :
     ergebnis ⟨true, true, false, false, false, .offen⟩ = .erfuelltDurchFachschule := rfl
 
 /-- **Frage:** Ich bin Lehrling, habe einen dem Berufsschul-Lehrplan entsprechenden oder mindestens gleichwertigen Unterricht mit
-    Erfolg besucht und ein Ansuchen bei der Schulbehörde gestellt. Bin ich befreit?
-    **Antwort:** Ja, insoweit ist die Befreiung geboten, und die Schulbehörde hat sie zu erteilen (§ 25 Abs 3 Salzburger
-    Landwirtschaftliches Schulgesetz 2018). -/
+    Erfolg besucht und ein Ansuchen bei der Schulbehörde gestellt. Muss mich die Schulbehörde befreien?
+    **Antwort:** Ja, insoweit, als der Unterricht gleichwertig ist. Bis zur Befreiung besteht die Pflicht weiter (§ 25 Abs 3
+    Salzburger Landwirtschaftliches Schulgesetz 2018). -/
 theorem frage_sbg_gleichwertig :
     ergebnis ⟨true, false, true, true, false, .nein⟩ = .befreiungGeboten := rfl
 
@@ -55,9 +55,9 @@ theorem frage_sbg_ohne_ansuchen :
 theorem frage_tir_vorher_besucht :
     ergebnis ⟨true, true, false, .offen⟩ = .vorherBesucht := rfl
 
-/-- **Frage:** Ich habe in Tirol bereits eine gleichwertige schulische Ausbildung absolviert. Muss ich die Berufsschule trotzdem besuchen?
-    **Antwort:** Das ist offen, bis die Schulbehörde befreit. Nach § 16 Abs 1 lit a des Tiroler Landwirtschaftlichen Schulgesetzes 2012
-    ist sie zur Befreiung verpflichtet, ganz oder teilweise; bis dahin besteht die Pflicht. -/
+/-- **Frage:** Ich habe in Tirol bereits eine gleichwertige schulische Ausbildung absolviert. Muss mich die Schulbehörde befreien?
+    **Antwort:** Ja, ganz oder teilweise. Bis zur Befreiung besteht die Pflicht weiter (§ 16 Abs 1 lit a Tiroler Landwirtschaftliches
+    Schulgesetz 2012). -/
 theorem frage_tir_gleichwertig :
     ergebnis ⟨true, false, true, .offen⟩ = .befreiungGeboten := rfl
 

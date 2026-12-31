@@ -22,7 +22,7 @@ Wortlaut (Auszug): § 4 Abs 3 lit a „acht Betreuungsplätze zu bewilligen“; 
 ## Geltungsbeginn
 
 Die Funktionen rechnen für den Stichtag, nur für Fassungen, die das Modell kennt. Davor antworten sie `none` oder `offen`:
-§ 4 Abs 3 (seit 1. August 2020, § 22 Abs 5), § 6 Abs 2 (seit 1. Jänner 2018), § 7 Abs 2 (seit 26. November 2015),
+§ 4 Abs 3 (seit 1. August 2020, § 22 Abs 5), § 6 Abs 2 (seit 1. Jänner 2018), § 7 Abs 2 (Fassung seit 26. November 2015; die frühere ist nicht gelesen),
 § 10 Abs 2 (seit 1. April 2023, § 22 Abs 6, für Abgeltungen ab dem Kalenderjahr 2023), § 17 Abs 2 und § 20 Abs 2
 (vor dem 1. August 2020 `none`, weil die früheren Fassungen nicht gelesen sind). § 21 Abs 1 gilt von dem Monat an, der auf die Kundmachung folgt (Eingabe).
 
@@ -51,6 +51,8 @@ Beidienst, Nachtstunden), § 17 Abs 2 (Abgabe bis 30. Juni), § 20 Abs 2 (Evalui
 
 ## Nicht modelliert
 
+* § 1 Abs 2: Kinderdörfer, Sonderwohnformen für minderjährige Fremde, Mutter-Kind- und Säuglingseinrichtungen und weitere sind
+  ausgenommen; die Funktionen setzen eine erfasste Einrichtung voraus.
 * § 2 (Bewilligungserfordernis, wesentliche Änderungen) und § 3 (Planung der Landesregierung, Bedarf): Verfahren und Wertung.
 * § 4 Abs 2 (Gestaltung, Durchschnittsstandard), Abs 4 (zusätzliche Betreuungsstunden in Krisen- und Intensiv-Einrichtungen),
   Abs 5 (minderjähriger Elternteil mit Kind zählt als eineinhalb Minderjährige; eine Zählregel ohne Rechnung), Abs 6 (eine Wohneinrichtung je Gebäude): Wertung oder Zahl ohne Berechnung.

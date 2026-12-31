@@ -23,10 +23,10 @@ theorem frage_innsbruck_beschlussfaehig_20 :
     Gemeinderat.beschlussfaehigW 20 = .nein ∧ Gemeinderat.beschlussfaehigW 21 = .ja := by
   decide +kernel
 
-/-- **Frage:** Wird in Innsbruck (Tirol) ein Antrag angenommen, wenn bei 30 Anwesenden 10 dafür, 9 dagegen stimmen und 11 sich enthalten?
-    **Antwort:** Ja. Enthaltende zählen bei der Abstimmung nicht als anwesend, also stehen 10 Ja gegen 9 Nein (§ 22 Abs 2). Bei 10 zu 10 ist es ein Gleichstand und abgelehnt. Das Modell rechnet hier, dass Anwesende ohne Stimme als Enthaltende gelten (Lesart). -/
+/-- **Frage:** Wird in Innsbruck (Tirol) ein Antrag angenommen, wenn von 30 Anwesenden 5 vorher ihre Enthaltung angezeigt haben, 13 dafür und 12 dagegen stimmen?
+    **Antwort:** Ja. Wer seine Enthaltung angezeigt hat, zählt bei der Abstimmung nicht als anwesend, also genügen 13 von 25 (§ 22 Abs 2 Innsbrucker Stadtrecht 1975). -/
 theorem frage_innsbruck_enthaltung_angenommen :
-    Gemeinderat.beschlussW false 30 10 9 = .angenommen ∧ Gemeinderat.beschlussW false 30 10 10 = .abgelehnt := by
+    Gemeinderat.beschlussW false 30 5 13 12 = .angenommen ∧ Gemeinderat.beschlussW false 30 6 12 12 = .abgelehnt := by
   decide +kernel
 
 /-- **Frage:** Ist die Einberufung in Innsbruck (Tirol) rechtzeitig, wenn 14 Mitglieder am Freitag, dem 8. Jänner 2027, schriftlich das Verlangen einer Sitzung stellen, der Bürgermeister am 15. Jänner 2027 einberuft und die Sitzung am 22. Jänner 2027 stattfindet?
@@ -35,10 +35,10 @@ theorem frage_innsbruck_verlangen_einberufung :
     Sitzung.verlangteEinberufung ⟨2027, 1, 8⟩ 14 ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 22⟩ = some .ja := by
   decide +kernel
 
-/-- **Frage:** Kann der Gemeinderat in Innsbruck (Tirol) die Auflösung beschließen, wenn sie nicht auf der Tagesordnung steht, aber alle Stimmenden zustimmen?
+/-- **Frage:** Kann der Gemeinderat in Innsbruck (Tirol) die Auflösung beschließen, wenn sie nicht auf der Tagesordnung steht, aber alle 30 anwesenden Mitglieder zustimmen?
     **Antwort:** Nein. Die Auflösung ist nur zulässig, wenn sie auf der in der Einladung bekanntgegebenen Tagesordnung steht (§ 20a Abs 5 Satz 2). Ein anderer Gegenstand ohne Tagesordnung braucht dagegen nur die Zustimmung von zwei Dritteln der anwesenden Mitglieder (§ 20a Abs 5 Satz 1). -/
 theorem frage_innsbruck_aufloesung_tagesordnung :
-    Sitzung.aufloesungZurAbstimmungW false = .nein ∧ Sitzung.zusatzZurAbstimmungW false 30 30 = .ja := by
+    Sitzung.aufloesungZurAbstimmungW false = .nein ∧ Sitzung.zusatzZurAbstimmungW false 30 0 30 = .ja := by
   decide +kernel
 
 /-- **Frage:** Kann in Innsbruck (Tirol) der Stadtsenat nach dem Anspruch der Wählergruppe auf die fünfte weitere Stelle nur vier weitere Mitglieder haben?

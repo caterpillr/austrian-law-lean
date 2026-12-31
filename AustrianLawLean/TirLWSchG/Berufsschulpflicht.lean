@@ -53,6 +53,9 @@ Landesverwaltungsgerichten, nur Rechtssätze): kein Rechtssatz gefunden. Das Mod
 
 ## Lesarten
 
+* `besteht` setzt voraus, dass die Berufsschule nicht schon mit der letzten Schulstufe abgeschlossen ist (§ 91 Abs 1 lit a) und
+  berücksichtigt keine nach § 13 Abs 2 und 3 angerechneten Zeiten.
+
 * ‚Gründe, die gesundheitlich, wirtschaftlich, sozial oder sonst in der Person liegen‘ sind eine Wertung der Zumutbarkeit; das Modell übernimmt
   sie als Eingabe und entscheidet sie nicht.
 * Die Befreiung „ganz oder teilweise“ wird hier als eine Stufe behandelt (`befreiungGeboten`); welche Teile befreit sind, ist nicht
@@ -81,7 +84,8 @@ open AustrianLawLean.Grundlagen.Wertung
 structure Lage where
   /-- § 12: Lehrling oder integrativ Auszubildender während der Lehrzeit bzw. des Ausbildungsvertrags. -/
   lehrling : Bool
-  /-- § 12 lit a: vor Beginn der Lehrzeit die Berufsschule des Lehrberufs oder eine einschlägige Fachschule besucht. -/
+  /-- § 12 lit a: vor Beginn der Lehrzeit die Berufsschule des Lehrberufs oder eine einschlägige Fachschule besucht, durch deren Besuch
+      die Berufsschulpflicht erfüllt wird. -/
   vorherBesucht : Bool
   /-- § 16 Abs 1 lit a: bereits eine gleichwertige schulische Ausbildung absolviert. -/
   gleichwertigeAusbildung : Bool

@@ -18,7 +18,8 @@ Die Funktionen, die den Tag der angefochtenen oder aufzuhebenden Entscheidung bz
 Geltungsbeginn mit `offen`. §§ 65 und 67 stehen im Abschnitt über das Kommandantenverfahren; für Erkenntnisse eines Senats
 der Bundesdisziplinarbehörde (`senat`) antworten `beschwerdeRechtzeitig` und die Aufhebungsfristen nach § 67 Abs 2 und 3 mit
 `offen` (Beschwerdefrist nach dem VwGVG, hier nicht nachgebaut). §§ 65 Abs 1 und 90 sind durch das Wehrdienstreformgesetz (BGBl.
-I Nr. 127/2026) in diesen Punkten nicht geändert.
+I Nr. 127/2026) in diesen Punkten nicht geändert. Ab 1. Jänner 2027 tragen die §§ 65 und 72 neue Dokumentnummern (`NOR40282404`,
+`NOR40282405`); die hier gerechneten Fristen lauten gleich.
 
 * § 65 steht im RIS seit dem 22. Jänner 2014 (`geltungsbeginn`) ohne frühere Fassung. § 67 (`NOR40160890` bis 30. November
   2019) nennt dieselben Fristen und Gründe; geändert hat sich die Bezeichnung des Ministers.
@@ -175,7 +176,8 @@ def einspruchRechtzeitig (verfuegung beginn eingebracht : Datum) (milizOderReser
     match verzichtetAm with
     | none => frist
     | some v =>
-      if Datum.lt v verfuegung || Datum.lt eingebracht v then frist
+      if frist = .nein then .nein
+      else if Datum.lt v verfuegung || Datum.lt eingebracht v then frist
       else if Datum.lt v eingebracht then (if Datum.lt v verzichtAb then .offen else .nein)
       else .offen
 
@@ -270,7 +272,7 @@ def aufhebungVerfuegungFristgerecht (erlassung : Datum) (rechtskraft : Option Da
   else
     match rechtskraft with
     | none => .ja
-    | some r => hoechstfrist r (Datum.plusJahre r 3) tag
+    | some r => if Datum.lt tag r then .ja else hoechstfrist r (Datum.plusJahre r 3) tag
 
 /-- Abs 2: drei Jahre ab Erlassung des Disziplinarerkenntnisses. @key 20008766/p67/abs2/s1 -/
 def aufhebungErkenntnisFristgerecht (senat : Bool) (erlassung tag : Datum) : Wertung :=
@@ -391,6 +393,7 @@ theorem beispiel_aufhebung :
     aufhebungWirksam true .ja .ja = .ja ∧ aufhebungWirksam false .ja .ja = .nein ∧ aufhebungWirksam true .nein .ja = .nein ∧
     grundVerfuegung .nein .ja = .ja ∧ grundErkenntnis .nein .nein = .nein ∧
     aufhebungVerfuegungFristgerecht ⟨2024, 2, 1⟩ none ⟨2029, 1, 1⟩ = .ja ∧
+    aufhebungVerfuegungFristgerecht ⟨2024, 2, 1⟩ (some ⟨2024, 2, 29⟩) ⟨2024, 2, 5⟩ = .ja ∧
     aufhebungErkenntnisFristgerecht true ⟨2024, 6, 3⟩ ⟨2027, 6, 3⟩ = .offen ∧
     aufhebungStrafbemessungFristgerecht true ⟨2027, 1, 11⟩ false none none ⟨2029, 1, 1⟩ = .offen := by decide +kernel
 

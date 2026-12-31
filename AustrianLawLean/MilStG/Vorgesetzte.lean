@@ -6,7 +6,7 @@ import AustrianLawLean.MilStG.Rahmen
 Keine Rechtsauskunft. Siehe README.
 
 Bund, Gesetzesnummer 10005361. Alle fünf Bestimmungen treten hinter strengere Strafdrohungen anderer Bestimmungen zurück
-(`strengerAnderswo`). Vorsatz ist nötig (§ 7 Abs 1 StGB): Bei §§ 34, 35 und 37 müssen die Eingaben die vorsätzliche Handlung
+(`strengerAnderswo`). Wo das Gesetz keine Fahrlässigkeit genügen lässt (anders als § 33), ist Vorsatz nötig (§ 7 Abs 1 StGB): Bei §§ 34, 35 und 37 müssen die Eingaben die vorsätzliche Handlung
 meinen; § 36 fragt ihn eigens ab.
 
 Fassung: RIS, Bundesrecht, Militärstrafgesetz, Gesetzesnummer `10005361`: § 33 (`NOR12059547`), § 34 (`NOR12059548`), § 35

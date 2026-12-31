@@ -7,13 +7,13 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesamtfassung in Kraft am 31. Dezember 2026 (Gesetzesnummer 20000589, Quelle: Rechtsinformationssystem
-des Bundes, CC BY 4.0). Dokumentnummern der geprüften Fassung: Fassung: § 2 (`LKT40017807`), § 3 (`LKT40017808`),
+des Bundes, CC BY 4.0). Dokumentnummern der geprüften Fassung: § 2 (`LKT40017807`), § 3 (`LKT40017808`),
 § 4 (`LKT40017809`), § 5 (`LKT40017810`), § 6 (`LKT40017811`), § 7 (`LKT40017812`), § 8 (`LKT40017813`),
 § 12 (`LKT40017817`), § 13 (`LKT40017818`), § 14 (`LKT40017819`), § 16 (`LKT40017821`), § 18 (`LKT40017823`).
 
 Ergänzend gelesen (nicht modelliert, nur für die Übergangsfrage): § 17 in der Fassung seit 20. August 2024.
-Frühjahr 2020: die Fristen dieser Verordnung sind Pflichten (Einheiten, Lehrgänge) und keine Fristen vor Behörden oder
-Gerichten; sie beginnen frühestens am 1. Juli 2023 (§ 18 Abs 1), die Hemmungen von 2020 können sie nicht berühren.
+Die Fristenregeln vom Frühjahr 2020 gelten nicht: Die Fristen dieser Verordnung betreffen Einheiten und Lehrgänge, keine
+Verfahren vor Behörden oder Gerichten, und beginnen frühestens am 1. Juli 2023 (§ 18 Abs 1), die Hemmungen von 2020 können sie nicht berühren.
 
 Rechtsprechung: die Titelsuche im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz. Eine Abfrage je Paragraph ist nicht
 erfolgt; das ist offen.
@@ -56,7 +56,8 @@ Ausbildung), § 16 Abs 6 und 7 (sonstige Kräfte: Einführung und jährlicher Na
 * § 3 Abs 2 Z 1 bis 3 und Abs 4 Liste der Richtungen (als Eingabe `Richtung` gegeben); § 15 (Berufsqualifikationen nach K-BQAG).
 * § 4 Abs 2 (Inhalte des Einführungslehrgangs, Aufzählung, Katalog).
 * § 6 Abs 2 und 3, § 7 Abs 1, § 8 Abs 1, § 9 (Einrichtungen der ambulant-mobilen Betreuung: zwei Jahre Erfahrung, Reflexion), § 10 (Kinderschutzzentren), § 11 (Schulsozialarbeit), § 12 Abs 1, 2 und 4 (Psychotherapie-Frist: drei und zehn Jahre, Ausnahmen aus wichtigen Gründen), § 13 Abs 1 (vier Jahre für Fachkräfte mit besonderen Kenntnissen).
-* § 14 Abs 2 bis 3 (Psychotherapie in Ausbildung).
+* § 14 Abs 2 (Psychotherapie in Ausbildung unter Supervision) und Abs 3 (Abs 1 gilt nicht für Fachkräfte nach § 5, § 6 Abs 2,
+  § 7 Abs 1, § 8 Abs 1 und in Einrichtungen nach § 9 Abs 1, §§ 11 und 12).
 * § 16 Abs 2 (Tätigkeiten ohne Fachausbildung, Aufzählung mit „insbesondere“: Katalog, Beispiele), Abs 4 und 5.
 * § 17 (Übergangsbestimmungen, ergänzend gelesen): Abs 1 bis 3 (Personen, die bei Inkrafttreten als Fachkraft, fachliche Leitung oder Stellvertretung eingesetzt waren, bleiben es; Ausnahme von § 10 Abs 1 Satz 2, § 11 Satz 2, § 12 Abs 4) werden nicht gerechnet: die Eingaben `istFachkraft` und `stellvertretung` müssen sie schon enthalten. Abs 4 und 5 (Nachweise, ärztliches Zeugnis) nicht gerechnet. Abs 6 nimmt Personen aus § 4, § 5 Abs 3 und § 16 Abs 6 aus; die Funktionen nehmen das als Eingabe `uebergang` auf und, für Beginn vor dem 1. Juli 2025, als `offen` (`uebergangsfall`). Abs 7 (Fristen 1. Juli 2027 und 2028) ist nicht gerechnet.
 * § 5 Abs 1 (fachliche Leitung: fünf Jahre Erfahrung „zu berücksichtigen“, Voraussetzungen nach § 15 Abs 2 K-KJHG).
@@ -250,7 +251,8 @@ def drittelEingehalten (gruppe gesamt : Nat) : Bool := 3 * gruppe ≤ gesamt
 def zweiDrittelErfuellt (erfahren gesamt : Nat) : Bool := 2 * gesamt ≤ 3 * erfahren
 
 /-- § 14 Abs 1: „bereits zwei Drittel der erforderlichen Ausbildung abgeschlossen“. Die Einheit (Monate oder ECTS)
-    wählt die Eingabe; beide Zahlen in derselben Einheit. -/
+    wählt die Eingabe; beide Zahlen in derselben Einheit. Das ist nur die erste Bedingung: Abs 1 verlangt außerdem die
+    engmaschige Anleitung und den Nachweis des Reflexionsgesprächs, und nach Abs 3 gilt er für einige Fachkräfte nicht. -/
 def zweiDrittelAusbildung (abgeschlossen erforderlich : Nat) : Bool := 2 * erforderlich ≤ 3 * abgeschlossen
 
 /-- § 16 Abs 7: bei regelmäßigem Kontakt mit Minderjährigen vier Einheiten im Jahr; das ist notwendig (sonst `false`).

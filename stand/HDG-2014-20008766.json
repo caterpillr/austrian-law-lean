@@ -310,6 +310,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "bekannt": [
+        "NOR40282404"
       ]
     },
     {
@@ -355,6 +358,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "bekannt": [
+        "NOR40282405"
       ]
     },
     {

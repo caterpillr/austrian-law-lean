@@ -50,7 +50,7 @@ Abfragen (31. 12. 2026, nur Rechtssätze, „MilStG § n“, Justiz): § 24: 4; 
 
 * Nach § 24 (ohne die Qualifikationen des § 38, `MilStG.Einsatz`) ist die vorsätzliche Wachverfehlung ohne Gefahr mit bis zu einem Jahr bedroht; im Einsatz steigt der Rahmen erst, wenn **zusätzlich** eine
   Gefahr herbeigeführt ist (`wache_einsatz_ohne_gefahr`). Die fahrlässige Wachverfehlung ist nur mit Gefahr strafbar
-  (`wache_fahrlaessig_ohne_gefahr`).
+  (`wache_fahrlaessig_ohne_gefahr`). Im Einsatz zur militärischen Landesverteidigung geht der höhere Rahmen des § 38 Abs 1 vor.
 * Die Subsidiaritätsklausel steht in § 26 Abs 3 für die Abs 1 und 2 desselben Paragraphen; § 27 (fahrlässige Preisgabe) nennt keine.
 * Die Gefahr ist bei § 29 nach dem Satzbau (Schlussteil zu allen drei Ziffern) für jede der drei Handlungen verlangt. § 30 nennt nur ‚die im
   § 29 angeführte Tat‘; dass die Gefahr dazugehört, ist eine Lesart, ohne Gefahr antwortet `meldungFahrlaessig` `offen`.
