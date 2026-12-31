@@ -117,7 +117,7 @@ def darfVorschussVorschreiben (stichtag : Datum) (betrieb64 : Bool) (verdacht : 
   else if 2 ≤ offeneVorschreibungen then .ja
   else verdacht
 
-/-- Ohne Betrieb nach § 64 Abs 4 LMSVG gibt es seit 2014 keinen Vorschuss, auch bei Verdacht und Verzug. -/
+/-- Am 1. Jänner 2026: ohne Betrieb nach § 64 Abs 4 LMSVG kein Vorschuss, auch bei Verdacht und Verzug. -/
 theorem vorschuss_nur_grossbetrieb (v : Wertung) (n : Nat) :
     darfVorschussVorschreiben ⟨2026, 1, 1⟩ false v n = .nein := by
   simp [darfVorschussVorschreiben, Datum.lt]

@@ -17,21 +17,21 @@ namespace AustrianLawLean.Fragen.Fleischuntersuchung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Sie führen in der Steiermark einen Schlachtbetrieb und lassen 2026 in einem Schlachtvorgang sieben Einheiten untersuchen. Zahlen Sie noch die Pauschale?
+/-- **Frage:** Sie führen in der Steiermark einen Schlachtbetrieb und lassen 2026 in einem Schlachtvorgang sieben Einheiten schlachten und das Fleisch untersuchen. Zahlen Sie noch die Pauschale?
     **Antwort:** Nein. Die Pauschale gibt es nur bis sechs Einheiten, darüber wird nach Zeit abgerechnet; setzt der Bund die Gebühr Ihres Betriebs fest, gilt ohnehin seine Verordnung (§ 3 Abs 1 Z 1 StFlUGV 2024, § 2 Abs 1 Stmk. Fleischuntersuchungsgebührengesetz). -/
 theorem frage_fleisch_stmk_sieben_einheiten :
     StmkFleischUGV.Gebuehren.pauschaleErgebnis ⟨2026, 3, 3⟩ ⟨7, false, false, false⟩ = .zeitgebuehr ∧
     StmkFleischUGV.Gebuehren.pauschaleErgebnis ⟨2026, 3, 3⟩ ⟨7, false, false, true⟩ = .bundesverordnung := by
   decide
 
-/-- **Frage:** In der Steiermark wird 2026 bei Ihnen höchstens die Hälfte der Tiere der ersten Einheit untersucht. Zahlen Sie für diese Einheit weniger?
+/-- **Frage:** In der Steiermark wird 2026 bei Ihnen höchstens die Hälfte der Tiere der ersten Einheit untersucht, vor und nach der Schlachtung. Zahlen Sie für diese Einheit weniger?
     **Antwort:** Ja. Sie zahlen für die erste Einheit 18,80 statt 37,60 Euro, solange nicht der Bund die Gebühr Ihres Betriebs festsetzt (§ 2 Abs 4 StFlUGV 2024). -/
 theorem frage_fleisch_stmk_halbe_erste :
     StmkFleischUGV.Gebuehren.pauschaleErgebnis ⟨2026, 3, 3⟩ ⟨1, true, false, false⟩ = .betrag 1880 := by
   decide
 
-/-- **Frage:** In der Steiermark verlangen Sie 2026 eine Untersuchung am Samstag um 10 Uhr. Kostet die Pauschale mehr?
-    **Antwort:** Ja, um 50 Prozent: aus 37,60 Euro werden 56,40 Euro. Nachts an Werktagen sowie an Sonn- und Feiertagen sind es 100 Prozent (§ 2 Abs 7 StFlUGV 2024). -/
+/-- **Frage:** In der Steiermark verlangen Sie 2026 eine Untersuchung an einem Samstag, der kein Feiertag ist, um 10 Uhr. Kostet die Pauschale mehr?
+    **Antwort:** Ja, um 50 Prozent: aus 37,60 Euro werden 56,40 Euro. Nachts an Werktagen sowie an Sonn- und Feiertagen sind es 100 Prozent; setzt der Bund die Gebühr Ihres Betriebs fest, gilt seine Verordnung (§ 2 Abs 7 StFlUGV 2024). -/
 theorem frage_fleisch_stmk_samstag :
     StmkFleischUGV.Gebuehren.mitZuschlag (StmkFleischUGV.Gebuehren.zuschlagAufVerlangen true .samstagTag) 3760 = 5640 ∧
     StmkFleischUGV.Gebuehren.mitZuschlag (StmkFleischUGV.Gebuehren.zuschlagAufVerlangen true .werktagNacht) 3760 = 7520 ∧
@@ -60,7 +60,7 @@ theorem frage_fleisch_ktn_aufzeichnungen :
   decide +kernel
 
 /-- **Frage:** Ihr Kärntner Betrieb nach § 64 Abs 4 LMSVG schuldet Fleischuntersuchungsgebühren, die am 5. Jänner 2026 fällig waren, und hat sie am 6. Mai noch nicht bezahlt. Gibt es die nächste Untersuchung nur gegen Vorschuss?
-    **Antwort:** Ja, weil der Rückstand länger als drei Monate dauert. Haben Sie inzwischen bezahlt, braucht es keinen Vorschuss (§ 11 Abs 1 Kärntner Fleischuntersuchungsgebührengesetz). -/
+    **Antwort:** Ja, weil der Rückstand länger als drei Monate dauert. Haben Sie inzwischen bezahlt oder wurde Ihnen die Zahlung gestundet, braucht es keinen Vorschuss (§ 11 Abs 1 Kärntner Fleischuntersuchungsgebührengesetz). -/
 theorem frage_fleisch_ktn_vorschuss :
     KrntFleischUG.Gesetz.vorschussVerlangt true true ⟨2026, 1, 5⟩ ⟨2026, 5, 6⟩ = .ja ∧
     KrntFleischUG.Gesetz.vorschussVerlangt true false ⟨2026, 1, 5⟩ ⟨2026, 5, 6⟩ = .nein := by
@@ -72,10 +72,10 @@ theorem frage_fleisch_ktn_bescheid :
     KrntFleischUG.Gesetz.istErklaerung ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ (some ⟨2026, 4, 1⟩) = .ja := by
   decide +kernel
 
-/-- **Frage:** Kann in Kärnten das Hinterziehen von Fleischuntersuchungsgebühren mit Ersatzfreiheitsstrafe enden?
+/-- **Frage:** Droht Ihnen in Kärnten nach dem Fleischuntersuchungsgebührengesetz eine Ersatzfreiheitsstrafe, wenn Sie die Geldstrafe für hinterzogene Gebühren nicht zahlen können?
     **Antwort:** Nein. Nach diesem Gesetz droht eine Geldstrafe bis zu 2.500 Euro, sofern die Tat nicht anderswo strenger bestraft wird, und keine Ersatzfreiheitsstrafe (§ 14 Abs 1 und 3 Kärntner Fleischuntersuchungsgebührengesetz). -/
 theorem frage_fleisch_ktn_strafe :
-    KrntFleischUG.Gesetz.strafrahmen ⟨2026, 1, 1⟩ = .hoechstens 250000 := by
+    KrntFleischUG.Gesetz.strafrahmen ⟨2026, 1, 1⟩ = .hoechstens 250000 false := by
   decide
 
 /-- **Frage:** In Kärnten dauert 2026 die Kontrolle in Ihrem Betrieb an einem Tag zwei Stunden. Zahlen Sie dafür mehr als 150,78 Euro?

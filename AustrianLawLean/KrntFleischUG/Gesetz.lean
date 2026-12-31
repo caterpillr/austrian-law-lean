@@ -52,7 +52,8 @@ weil die frühere Fassung fehlt.
 **Annahmen (Lesarten):** (1) Die Abgabenbehörde ist die Landesregierung (§ 10). (2) Auf die Fristen des § 12 ist die BAO anzuwenden
 (Landesabgabe), auch § 108 Abs 3 und 4 BAO; der Tag des Antrags ist der Tag, der danach zählt (Aufgabe zur Post oder Einlangen).
 (3) Der Tag der Zahlung ist der Tag, an dem sie nach § 211 BAO als entrichtet gilt. (4) Fristen, die in die Zeit vom 16. März bis
-30. April 2020 reichen, sind wegen der Sonderregeln dieser Zeit `offen`, soweit die normale Frist nicht eingehalten ist.
+30. April 2020 reichen, sind wegen der Sonderregeln dieser Zeit `offen`, soweit die normale Frist nicht eingehalten ist; ein
+verlängertes Ende ist nicht gerechnet.
 
 ## Nicht modelliert
 
@@ -95,7 +96,7 @@ def uebermittlungRechtzeitig (untersuchung uebermittelt : Datum) : Wertung :=
   if fassung8Gilt untersuchung = false || Datum.lt uebermittelt untersuchung then .offen
   else if Datum.le uebermittelt (uebermittlungsTag untersuchung) then .ja
   else if Datum.le uebermittelt (fristendeBao108 (uebermittlungsTag untersuchung)) then .offen
-  else if imFruehjahr2020 untersuchung (uebermittlungsTag untersuchung) then .offen
+  else if imFruehjahr2020 untersuchung (fristendeBao108 (uebermittlungsTag untersuchung)) then .offen
   else .nein
 
 /-- Stand eines Antrags auf Verlängerung der Übermittlungsfrist (§ 8 Abs 3 Satz 2). -/
@@ -126,8 +127,8 @@ def abrechnungAusKasse (untersuchung uebermittelt : Datum) (v : Verlaengerung) :
         else if Datum.le uebermittelt (hoechstensBis untersuchung) then .ja
         else .offen
 
-/-- Vorschuss nach § 11 Abs 1: nur bei Betrieben nach § 64 Abs 4 LMSVG, deren Gebühren noch offen sind, mehr als drei Monate seit
-der Fälligkeit. -/
+/-- Vorschuss nach § 11 Abs 1: nur bei Betrieben nach § 64 Abs 4 LMSVG, deren Gebühren noch offen sind (`nochOffen`: nicht bezahlt
+und nicht gestundet, § 212 BAO), mehr als drei Monate seit der Fälligkeit. -/
 def vorschussVerlangt (betrieb64 nochOffen : Bool) (faellig heute : Datum) : Wertung :=
   if betrieb64 = false || nochOffen = false then .nein
   else if gesetzGilt heute = false then .offen
@@ -170,14 +171,14 @@ def zahlungRechtzeitig (zustellung zahlung : Datum) : Wertung :=
 mit strengerer Strafe bedroht ist (Subsidiarität, Text des Absatzes; nicht geprüft). -/
 inductive Strafe where
   /-- Geldstrafe bis zu diesem Betrag in Cent. -/
-  | hoechstens (cent : Nat)
+  | hoechstens (cent : Nat) (ersatzfreiheitsstrafe : Bool)
   /-- Das Gesetz ist auf die Tat nicht anwendbar (§ 16 Abs 3). -/
   | nichtDiesesGesetz
   deriving DecidableEq, Repr
 
 /-- Der Strafrahmen für Hinterziehung oder Verkürzung der Gebühren. Es gibt keine Ersatzfreiheitsstrafe (§ 14 Abs 3). -/
 def strafrahmen (tat : Datum) : Strafe :=
-  if gesetzGilt tat then .hoechstens 250000 else .nichtDiesesGesetz
+  if gesetzGilt tat then .hoechstens 250000 false else .nichtDiesesGesetz
 
 /-! ### Beispiele und Sätze -/
 
@@ -264,6 +265,6 @@ example : zahlungRechtzeitig ⟨2025, 12, 10⟩ ⟨2026, 1, 12⟩ = .ja
 example : strafrahmen ⟨2015, 10, 31⟩ = .nichtDiesesGesetz := by decide
 
 /-- Ab dem Inkrafttreten: bis zu 2.500 Euro. -/
-example : strafrahmen ⟨2015, 11, 1⟩ = .hoechstens 250000 ∧ strafrahmen ⟨2026, 1, 1⟩ = .hoechstens 250000 := by decide
+example : strafrahmen ⟨2015, 11, 1⟩ = .hoechstens 250000 false ∧ strafrahmen ⟨2026, 1, 1⟩ = .hoechstens 250000 false := by decide
 
 end AustrianLawLean.KrntFleischUG.Gesetz
