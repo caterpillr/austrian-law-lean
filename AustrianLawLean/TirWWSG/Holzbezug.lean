@@ -48,7 +48,7 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 * „nur insoweit“ nennt eine Obergrenze: Das Modell gibt an, für wie viele Jahre der Vorausbezug dem Besitznachfolger **höchstens**
   entgegengehalten werden kann, nicht, dass er es wird. Ist er im Grundbuch ersichtlich, begrenzt § 33 Abs 1 nicht.
 * § 35 Abs 1 nennt keine Verschiebung eines Endes am Wochenende. Das Ergebnis folgt der Verschiebung für materiellrechtliche
-  Fristen (`Grundlagen.Fristende.endeAvgOderArt5`; wo § 33 AVG und Art 5 EuFrÜb verschieden ausgehen, eine Spanne).
+  Fristen (§ 903 Satz 3 ABGB und Art 5 EuFrÜb, `Grundlagen.Fristende.endeAvgOderArt5`; wo § 33 AVG und Art 5 EuFrÜb verschieden ausgehen, eine Spanne).
   Lesart: Die Meldung an den Verpflichteten ist eine Erklärung innerhalb einer gesetzlichen Frist.
 * Eine verspätete Meldung nimmt den Anspruch nicht; sie verschiebt die Beweislast und erlaubt im Zweifel einen Abzug.
 
@@ -113,7 +113,8 @@ Berechtigungsurkunde“. @key p33/abs2 -/
 def nachOderVorausbezug (stichtag : Datum) (zweckmaessig vorrat : Wertung) (jahre : Nat) : Option Wertung :=
   if Datum.lt stichtag fassungBeginn then none else some (if 20 < jahre then .nein else und zweckmaessig vorrat)
 
-/-- § 33 Abs 2: Mehr als 20 Jahre gibt es nie, auch bei Zweckmäßigkeit und ausreichendem Vorrat. @key p33/abs2 -/
+/-- § 33 Abs 2 gibt keinen Anspruch über 20 Jahre hinaus, auch bei Zweckmäßigkeit und ausreichendem Vorrat (ein nach § 33 Abs 1
+ersichtlich gemachter längerer Vorausbezug ist davon nicht berührt). @key p33/abs2 -/
 theorem mehr_als_20_nie (t : Datum) (z v : Wertung) (jahre : Nat) (h : 20 < jahre) (ht : Datum.lt t fassungBeginn = false) :
     nachOderVorausbezug t z v jahre = some .nein := by
   simp [nachOderVorausbezug, h, ht]
@@ -128,8 +129,10 @@ dem 1. Jänner 2000. @key p35/abs1 -/
 def meldeEnde (kenntnis : Datum) : Option Fristende.Ende :=
   if Datum.lt kenntnis ⟨2000, 1, 1⟩ then none else some (Fristende.endeAvgOderArt5 (kenntnis.plusTage 28))
 
-/-- § 35 Abs 1: Ist die Meldung an den Verpflichteten am `meldung` rechtzeitig? `offen` zwischen den beiden möglichen Enden. -/
+/-- § 35 Abs 1: Ist die Meldung an den Verpflichteten am `meldung` rechtzeitig? `offen` zwischen den beiden möglichen Enden; `none` für
+eine Meldung vor der Kenntnis. -/
 def meldungRechtzeitig (kenntnis meldung : Datum) : Option Wertung :=
+  if Datum.lt meldung kenntnis then none else
   (meldeEnde kenntnis).map fun e => e.rechtzeitig meldung.toTag
 
 /-- Folge der Meldung nach § 35 Abs 1. -/
@@ -159,11 +162,11 @@ theorem tir_meldefrist :
 
 /-- § 35 Abs 5 Satz 1: Menge an Dachholz (in Festmeter-Tausendsteln), die nach feuersicherer Ausführung der Bedachung im Voraus
 bezogen werden kann: die entsprechende jährliche Menge auf 20 Jahre. `feuersicher`: die Bedachung wird ganz oder teilweise
-feuersicher ausgeführt. @key p35/abs5/satz1 -/
+feuersicher ausgeführt. `none` ohne feuersichere Ausführung: dazu sagt der Satz nichts. @key p35/abs5/satz1 -/
 def dachholzVoraus (stichtag : Datum) (feuersicher : Bool) (jahresMenge : Nat) : Option Nat :=
-  if Datum.lt stichtag fassungBeginn then none else some (if feuersicher then 20 * jahresMenge else 0)
+  if Datum.lt stichtag fassungBeginn then none else if feuersicher then some (20 * jahresMenge) else none
 
-example : dachholzVoraus ⟨2026, 6, 1⟩ true 1500 = some 30000 ∧ dachholzVoraus ⟨2026, 6, 1⟩ false 1500 = some 0 ∧
+example : dachholzVoraus ⟨2026, 6, 1⟩ true 1500 = some 30000 ∧ dachholzVoraus ⟨2026, 6, 1⟩ false 1500 = none ∧
     dachholzVoraus ⟨1952, 6, 30⟩ true 1500 = none := by decide
 
 /-- § 36: Nachforderung des verbauten oder ersparten Holzes, wenn ohne Inanspruchnahme des Servitutsrechts wiederhergestellt wurde.

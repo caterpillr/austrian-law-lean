@@ -81,6 +81,8 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 
 ## Nicht modelliert
 
+* Die Beschwerde der Parteien selbst (Eigentümer und Nutzungsberechtigte, § 43b Abs 3 und § 43d Abs 3) nach dem allgemeinen
+  Verfahrensrecht; § 43g regelt nur die Beschwerderechte der dort Genannten.
 * § 46 Abs 2 (Reichsforstgesetz), die Verjährung nach § 31 VStG und die Strafe für Taten vor dem 16. Juli 2025.
 * § 43 Abs 1 Satz 1 und Abs 2 bis 7 (Erhebungen, Hauptverhandlung, Übereinkommen, Haupturkunde).
 * § 26 Abs 2 und 3 (außerordentliche Bezüge), § 43a Abs 1 und 3, § 43b Abs 1 und 5, § 43c Abs 1 und 2, § 43d Abs 3, 4, 7 und 8,
@@ -123,6 +125,15 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 @nicht-modelliert p43c/abs3/satz1: Übermittlung an Naturschutzanwalt und Gemeinde.
 @nicht-modelliert p43d/abs1: Übermittlung an die Gemeinde.
 @nicht-modelliert p43d/abs2/satz2-3: Stellungnahmen und Inhalt der Veröffentlichung.
+@nicht-modelliert p43d/abs2/lita: Inhalt des Hinweises.
+@nicht-modelliert p43d/abs2/litb: Inhalt des Hinweises.
+@nicht-modelliert p43d/abs2/litc: Inhalt des Hinweises.
+@nicht-modelliert p43d/abs2/litd: Inhalt des Hinweises.
+@nicht-modelliert p43d/abs2/lite: Inhalt des Hinweises.
+@nicht-modelliert p43d/abs2/litf: Inhalt des Hinweises.
+@nicht-modelliert p43d/abs2/litg: Inhalt des Hinweises.
+@nicht-modelliert p43f/abs4/satz3: Akteneinsicht.
+@nicht-modelliert p43/abs1/satz1: Erhebungen und Planentwurf; Verfahrenshandlungen.
 @nicht-modelliert p43d/abs3: Parteistellung.
 @nicht-modelliert p43d/abs4: Rechte des Naturschutzanwalts.
 @nicht-modelliert p43d/abs7: Rechte der Organisationen.
@@ -227,16 +238,6 @@ example : alsZugestellt ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 3, 16
     alsZugestellt ⟨2026, 3, 7⟩ = some (.offen (Datum.toTag ⟨2026, 3, 21⟩) (Datum.toTag ⟨2026, 3, 23⟩)) ∧
     alsZugestellt ⟨2025, 7, 15⟩ = none := by decide +kernel
 
-/-- § 43d Abs 5: Kann sich eine Umweltorganisation noch beteiligen? Sie muss in der Veröffentlichungsfrist schriftlich Stellung genommen
-(`stellungnahme`) oder die Verfahrensbeteiligung verlangt (`verlangt`) haben; sonst verwirkt sie das Recht. @key p43d/abs5 -/
-def beteiligungsrecht (stichtag : Datum) (stellungnahme verlangt : Wertung) : Option Wertung :=
-  if Datum.lt stichtag fassungBeginn then none else some (oder stellungnahme verlangt)
-
-/-- § 43d Abs 5: Eines der beiden genügt; ohne beide ist das Recht verwirkt. @key p43d/abs5 -/
-theorem vlbg_verwirkt : beteiligungsrecht ⟨2026, 6, 1⟩ .nein .nein = some .nein ∧
-    beteiligungsrecht ⟨2026, 6, 1⟩ .ja .nein = some .ja ∧ beteiligungsrecht ⟨2026, 6, 1⟩ .nein .ja = some .ja := by
-  decide
-
 /-- Die Voraussetzungen des § 43d Abs 6 lit a bis d. -/
 structure Auslandsvoraussetzungen where
   /-- lit a: Benachrichtigung des ausländischen Staates nach § 43e. -/
@@ -253,6 +254,23 @@ def bisC (v : Auslandsvoraussetzungen) : Wertung := und v.benachrichtigt (und v.
 
 /-- § 43d Abs 6: Beteiligung der ausländischen Organisation: lit a bis d. @key p43d/abs6 -/
 def auslandBeteiligung (v : Auslandsvoraussetzungen) : Wertung := und (bisC v) v.einwendungen
+
+/-- § 43d Abs 5: Kann sich eine Umweltorganisation noch beteiligen? Sie muss in der Veröffentlichungsfrist schriftlich Stellung genommen
+(`stellungnahme`) oder die Verfahrensbeteiligung verlangt (`verlangt`) haben; sonst verwirkt sie das Recht. `ausland` ist `none` für eine
+anerkannte Organisation (§ 43d Abs 8), sonst die Voraussetzungen des § 43d Abs 6, die eine ausländische zusätzlich braucht.
+@key p43d/abs5 -/
+def beteiligungsrecht (stichtag : Datum) (stellungnahme verlangt : Wertung) (ausland : Option Auslandsvoraussetzungen) : Option Wertung :=
+  if Datum.lt stichtag fassungBeginn then none else
+  some <| match ausland with
+    | none => oder stellungnahme verlangt
+    | some v => und (oder stellungnahme verlangt) (auslandBeteiligung v)
+
+/-- § 43d Abs 5: Für die anerkannte Organisation genügt eines der beiden; die ausländische braucht auch die lit a bis d. @key p43d/abs5 -/
+theorem vlbg_verwirkt : beteiligungsrecht ⟨2026, 6, 1⟩ .nein .nein none = some .nein ∧
+    beteiligungsrecht ⟨2026, 6, 1⟩ .ja .nein none = some .ja ∧ beteiligungsrecht ⟨2026, 6, 1⟩ .nein .ja none = some .ja ∧
+    beteiligungsrecht ⟨2026, 6, 1⟩ .nein .ja (some ⟨.ja, .ja, .ja, .nein⟩) = some .nein ∧
+    beteiligungsrecht ⟨2026, 6, 1⟩ .ja .nein (some ⟨.ja, .ja, .ja, .ja⟩) = some .ja := by
+  decide
 
 /-- Die Entscheidungen, gegen die § 43g Abs 1 eine Beschwerde kennt. -/
 inductive Entscheidung where
@@ -298,14 +316,16 @@ theorem vlbg_auslaendisch_ohne_einwendung :
 
 /-- § 43g Abs 1 Satz 3: Revision an den Verwaltungsgerichtshof gegen das Erkenntnis über einen Bescheid nach § 43f Abs 1 steht nach
 diesem Satz dem Naturschutzanwalt und der Standortgemeinde zu; für andere sagt er nichts (`none`). @key p43g/abs1/satz3 -/
-def revision (wer : Beschwerdefuehrer) : Option Wertung :=
+def revision (stichtag : Datum) (wer : Beschwerdefuehrer) : Option Wertung :=
+  if Datum.lt stichtag fassungBeginn then none else
   match wer with
   | .naturschutzanwalt => some .ja
   | .standortgemeinde => some .ja
   | _ => none
 
-example : revision .naturschutzanwalt = some .ja ∧ revision .standortgemeinde = some .ja ∧
-    revision .anerkannteOrganisation = none ∧ revision .auslaendischeOrganisation = none := by decide
+example : revision ⟨2026, 6, 1⟩ .naturschutzanwalt = some .ja ∧ revision ⟨2026, 6, 1⟩ .standortgemeinde = some .ja ∧
+    revision ⟨2026, 6, 1⟩ .anerkannteOrganisation = none ∧ revision ⟨2026, 6, 1⟩ .auslaendischeOrganisation = none ∧
+    revision ⟨2025, 7, 15⟩ .naturschutzanwalt = none := by decide
 
 /-- § 43f Abs 1 Satz 1: Darf der Bescheid zur Trennung erlassen werden? Nicht vor Abschluss der Umweltverträglichkeitsprüfung,
 wenn eine durchzuführen ist; sonst sperrt diese Vorschrift nicht (sie gibt keine Zulässigkeit, `offen`). @key p43f/abs1/satz1 -/
