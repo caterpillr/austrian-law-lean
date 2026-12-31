@@ -70,7 +70,7 @@ Einsatzlage erfüllt; der verhältnismäßige Teil je Bestandteil (§ 13 Z 2: ei
 das Ende der Anlaufphase am 10.; das Modell hat einen Anteil für Sockelbetrag und alle Zuschläge zusammen); Entsendungen vor dem
 1. Jänner 2012, die noch laufen (§ 34); § 8 Abs 2 (Dauer der Anlaufphase: Eingabe, ob der Einsatz in der Anlaufphase liegt); § 9 Abs 2 bis 7
 (weitere Funktionen und Erhöhungen) sowie § 14 (Vorschuss) und § 15 (Vertragsbedienstete) stehen in `AZHG.Funktionserhoehung`; § 11
-(Unterkunfts- und Verpflegszuschlag, Festsetzung durch Verordnung); § 15a (Dienstverhältnis aus Anlass der Entsendung); § 25, § 29 und
+(Unterkunfts- und Verpflegszuschlag, Festsetzung durch Verordnung); § 15a (Zuständigkeit); § 25, § 29 und
 § 31a stehen in `AZHG.Bereitschaft`; § 26 (Pflichten in der Auslandseinsatzbereitschaft); § 32 bis § 35 (Inkrafttreten, Außerkrafttreten, Vollziehung). Die Fassungen vor dem 1. Juli 2018 rechnet das Modell nicht.
 
 ## Rechtsprechung

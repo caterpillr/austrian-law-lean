@@ -28,7 +28,7 @@ theorem frage_dienstunfall :
 
 /-- **Frage:** In Österreich will der Bund nach vielen Jahren Bereitstellungsprämien aus der Auslandseinsatzbereitschaft zurückhaben. Ist diese
     Forderung nach drei Jahren verjährt?
-    **Antwort:** Nein. Für die Rückzahlung dieser Prämien gibt es keine Verjährung (§ 29 Abs 1 und § 31a Abs 2 AZHG). -/
+    **Antwort:** Nein. Nach der Rechtsprechung des Verwaltungsgerichtshofs gibt es für die Rückzahlung dieser Prämien keine Verjährung (§ 29 Abs 1 und § 31a Abs 2 AZHG). -/
 theorem frage_praemien_verjaehrung (entrichtet geltend : AustrianLawLean.Grundlagen.Datum) :
     rueckforderungVerjaehrt .praemien entrichtet geltend .nein = some .nein := praemien_verjaehren_nicht _ _ _
 
