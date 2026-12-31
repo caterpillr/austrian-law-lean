@@ -175,7 +175,8 @@ UEBERSICHT_GRUPPEN = [
     ("Zusammenleben", [
         ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
         ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
-        ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Rasenmähen, Lärm am Abend, um Geld bitten: die neun Länder nebeneinander."),
+        ("site/laerm.md", "laerm.html", "Lärm", "Rasenmähen, Musik, Lärm am Abend: die neun Länder nebeneinander."),
+        ("site/betteln.md", "betteln.html", "Betteln", "Auf der Straße um Geld bitten: was in den neun Ländern erlaubt und verboten ist."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
         ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen darf, Wahlkarte, Fristen, ungültige Stimmen und Vorzugsstimmen."),
         ("site/mandatsrechner.md", "mandatsrechner.html", "Mandatsrechner", "Stimmen schieben und sehen, wie die 183 Sitze im Nationalrat verteilt werden."),
@@ -184,7 +185,8 @@ UEBERSICHT_GRUPPEN = [
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [
-        ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
+        ("site/zelten.md", "zelten.html", "Zelten und Wohnmobil", "Zelten, im Wohnmobil oder im Auto schlafen: die neun Länder nebeneinander."),
+        ("site/baeume-faellen.md", "baeume-faellen.html", "Bäume fällen", "Darf der Baum im Garten weg? Baumschutz: die neun Länder nebeneinander."),
         ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
         ("site/fischen.md", "fischen.html", "Fischen", "Karte, Alter, Behinderung, fremde Grundstücke und Strafen: die Länder nebeneinander."),
         ("site/jagen.md", "jagen.html", "Jagen", "Jagdkarte, Jagd auf eigenem Grund, Wildschaden: die neun Länder nebeneinander."),

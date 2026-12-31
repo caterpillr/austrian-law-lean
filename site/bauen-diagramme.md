@@ -32,6 +32,6 @@ Baubewilligung für Gartenhaus, Pool oder Zaun, Nachbars Äste, Lärm und Rauch,
   <a class="entry-card" href="diagramme/nachbar-baum.html"><b>Wem gehört der Baum?</b><span>Grenzbaum: nicht allein fällen.</span></a>
   <a class="entry-card" href="diagramme/bauen-am-wasser.html"><b>Bauen am Wasser</b><span>Brauche ich eine wasserrechtliche Bewilligung?</span></a>
   <a class="entry-card" href="diagramme/umbau.html"><b>Umbauen als Mieter oder im Wohnungseigentum</b><span>Brauche ich die Zustimmung?</span></a>
-  <a class="entry-card" href="zelten-baeume.html"><b>Zelten und Bäume fällen</b><span>Baumschutz in den neun Ländern.</span></a>
-  <a class="entry-card" href="laerm-betteln.html"><b>Lärm und Betteln</b><span>Rasenmähen und Nachtruhe nach Ländern.</span></a>
+  <a class="entry-card" href="baeume-faellen.html"><b>Bäume fällen</b><span>Baumschutz in den neun Ländern.</span></a>
+  <a class="entry-card" href="laerm.html"><b>Lärm</b><span>Rasenmähen und Nachtruhe nach Ländern.</span></a>
 </div>
