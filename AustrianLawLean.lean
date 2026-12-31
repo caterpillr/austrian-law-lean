@@ -1340,6 +1340,7 @@ import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldKHG.Entschaedigung
 import AustrianLawLean.BgldKHG.Strafen
 import AustrianLawLean.BgldLBetrG.Gesetz
+import AustrianLawLean.BgldLBetrG.Grundversorgung2027
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
@@ -1365,6 +1366,7 @@ import AustrianLawLean.BgldRDG.Kosten
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.BgldRDG.Strafen
 import AustrianLawLean.BgldRDG.Vertraege
+import AustrianLawLean.BgldRPG.Rechenzentren
 import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
@@ -2748,6 +2750,7 @@ import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrAusnahmen
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
+import AustrianLawLean.Fragen.GrundversorgungBgld2027
 import AustrianLawLean.Fragen.GrundversorgungLand
 import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaftungBesondereGesetze
@@ -3075,6 +3078,7 @@ import AustrianLawLean.Fragen.PsychotherapieAusbildung
 import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
+import AustrianLawLean.Fragen.RechenzentrenBgld
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltspruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif

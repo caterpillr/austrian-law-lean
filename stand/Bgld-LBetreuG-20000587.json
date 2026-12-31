@@ -30,7 +30,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/BgldLBetrG/Gesetz.lean"
+        "AustrianLawLean/BgldLBetrG/Gesetz.lean",
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "bekannt": [
+        "LBG40029968"
       ]
     },
     {
@@ -44,7 +48,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/BgldLBetrG/Gesetz.lean"
+        "AustrianLawLean/BgldLBetrG/Gesetz.lean",
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "bekannt": [
+        "LBG40029969"
       ]
     },
     {
@@ -58,7 +66,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/BgldLBetrG/Gesetz.lean"
+        "AustrianLawLean/BgldLBetrG/Gesetz.lean",
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "bekannt": [
+        "LBG40029970"
       ]
     },
     {
@@ -114,6 +126,162 @@
       "nummer": "0",
       "dokumentnummer": "LBG30000616",
       "ohne_normtext": "2026-12-29"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40029972",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40029973",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40029974",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "LBG40029982",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40029980",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40029983",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40029984",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40029985",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40029986",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40029987",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40029991",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40029992",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
     }
   ],
   "judikatur": [
