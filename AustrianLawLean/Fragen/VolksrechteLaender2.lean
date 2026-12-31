@@ -24,14 +24,14 @@ theorem frage_bgld_volksbegehren_antrag :
 
 /-- **Frage:** Die Eintragungsfrist für ein burgenländisches Volksbegehren soll am 1. März 2027 beginnen. Darf die Verordnung am 4. Jänner 2027 kundgemacht werden?
     **Antwort:** Ja. Die Frist darf frühestens acht Wochen nach der Kundmachung beginnen (§ 7 Abs 1 Bgld. Volksbegehrensgesetz); der
-    1. März 2027 ist genau acht Wochen nach dem 4. Jänner 2027. Einen Tag früher wäre es nicht zulässig. -/
+    1. März 2027 ist genau acht Wochen nach dem 4. Jänner 2027. Beginnt die Frist schon am 28. Februar 2027, wäre das nicht zulässig. -/
 theorem frage_bgld_volksbegehren_eintragungsfrist :
     AustrianLawLean.BgldVolksbegehrensG.eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = true ∧
     AustrianLawLean.BgldVolksbegehrensG.eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = false := by
   decide
 
 /-- **Frage:** In Burgenland haben zehn Gemeinden einstimmig beschlossen, ein Volksbegehren über Gemeinderatsbeschlüsse zu stellen. Reicht das?
-    **Antwort:** Ja. Zehn einstimmig gefasste und übereinstimmende Gemeinderatsbeschlüsse genügen (§ 1 Abs 3 Z 1 Bgld. Volksbegehrensgesetz). -/
+    **Antwort:** Als Zugang genügen zehn einstimmig gefasste und übereinstimmende Gemeinderatsbeschlüsse (§ 1 Abs 3 Z 1 Bgld. Volksbegehrensgesetz). Ob das Volksbegehren zulässig ist, hängt zusätzlich daran, dass der Vorschlag keine negativen finanziellen Auswirkungen hat (§ 1 Abs 4): das ist nicht geprüft. -/
 theorem frage_bgld_volksbegehren_gemeinden :
     AustrianLawLean.BgldVolksbegehrensG.gemeindeWegErfuellt 10 10 = true := by
   decide
@@ -44,7 +44,7 @@ theorem frage_bgld_volksbegehren_gemeinden :
 theorem frage_bgld_volksbefragung_sechzehn :
     AustrianLawLean.BgldVolksbefragungsG.stimmberechtigt
       (AustrianLawLean.BgldVolksbefragungsG.alterAmAbstimmungstag ⟨2011, 4, 25⟩ ⟨2027, 4, 25⟩) true = true ∧
-    AustrianLawLean.BgldVolksbefragungsG.abstimmungstagZulaessig ⟨2027, 4, 25⟩ false = true := by
+    AustrianLawLean.BgldVolksbefragungsG.abstimmungstagZulaessig ⟨2027, 4, 25⟩ false false = true := by
   decide
 
 /-- **Frage:** Ich habe bei einer burgenländischen Volksbefragung bei einer Frage „ja“ und „nein“ angekreuzt. Wie wird meine Stimme gezählt?
@@ -56,8 +56,7 @@ theorem frage_bgld_volksbefragung_ja_nein :
 /-! ## Salzburg: Volksbefragung -/
 
 /-- **Frage:** Reichen in Salzburg 10 000 Antragsberechtigte für einen Antrag auf Volksbefragung?
-    **Antwort:** Ja. Der Antrag ist schon mit diesem Quorum zulässig (§ 3 Abs 1 Z 2 lit b Salzburger Volksbefragungsgesetz); die anderen
-    beiden Wege sind Alternativen. -/
+    **Antwort:** Ja, als Antragsweg genügt dieses Quorum (§ 3 Abs 1 Z 2 lit b Salzburger Volksbefragungsgesetz); die anderen Wege sind Alternativen. Die Zulässigkeit stellt die Landeswahlbehörde mit Bescheid fest (§ 8 Abs 2). -/
 theorem frage_slbg_volksbefragung_antrag :
     AustrianLawLean.SlbgVolksbefragungsG.antragsWegErfuellt 36 0 10000 0 0 = true := by
   decide
@@ -66,8 +65,8 @@ theorem frage_slbg_volksbefragung_antrag :
     **Antwort:** Ja. Die Bestätigung darf höchstens sechs Monate vor der Einbringung liegen (§ 7 Abs 2 lit b Salzburger Volksbefragungsgesetz);
     am 3. Juli 2027 zählt sie nicht mehr. -/
 theorem frage_slbg_volksbefragung_unterstuetzung :
-    AustrianLawLean.SlbgVolksbefragungsG.unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 2⟩ = true ∧
-    AustrianLawLean.SlbgVolksbefragungsG.unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 3⟩ = false := by
+    AustrianLawLean.SlbgVolksbefragungsG.unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 2⟩ = some true ∧
+    AustrianLawLean.SlbgVolksbefragungsG.unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 3⟩ = some false := by
   decide
 
 /-- **Frage:** Darf eine Volksbefragung in Salzburg sechs Fragen enthalten?

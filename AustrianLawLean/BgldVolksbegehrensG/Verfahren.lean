@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Volksbegehrensgesetz (LGBl. Nr. 44/1981 ff., Gesetzesnummer 10000147), Gesamtfassung in Kraft am
-31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`). Fassung:
-§ 1 (`LBG40016847`) (ab 9. Juli 2015), § 3 (`LBG40005576`), § 4 (`LBG40026857`) (ab 3. September 2024), § 5 (`LBG40005578`),
+31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
+Fassung: RIS, Gesetzesnummer 10000147, § 1 (`LBG40016847`) (ab 9. Juli 2015), § 3 (`LBG40005576`), § 4 (`LBG40026857`) (ab 3. September 2024), § 5 (`LBG40005578`),
 § 6 (`LBG40005579`), § 7 (`LBG40005580`), § 9 (`LBG40005581`), § 10 (`LBG40024249`), § 11 (`LBG12002548`), § 14 (`LBG40005584`),
 § 15 (`LBG40005585`), § 19 (`LBG12002556`), § 21 (`LBG40005589`).
 
@@ -45,11 +45,11 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 * ‚Innerhalb einer Woche vom Tag der Verlautbarung an‘ (§ 21): Lesart, der Tag der Verlautbarung zählt nicht mit (wie
   § 32 Abs 2 AVG); der letzte Tag ist der siebte Tag danach (`anfechtungRechtzeitig`).
 * ‚Acht Wochen‘, ‚sechs Wochen‘, ‚sechs Monate‘: Wochen als 7-Tage-Schritte, Monate nach `Datum.plusMonate` (am Monatsende
-  mit der Klemmregel dieses Bausteins). Monatsende-Fälle hängen an dieser Zählweise und sind im Modell nicht beurteilt.
-* Die Frist „innerhalb von sechs Monaten“ in § 1 Abs 4 nennt keinen Anfang. Lesart: sie läuft ab dem frühesten
-  Gemeinderatsbeschluss der Kette (`gemeindeBeschluesseRechtzeitig`).
+  mit der Klemmregel dieses Bausteins). Monatsende-Fälle hängen an dieser Zählweise und sind nicht eigens geprüft.
+* Die Frist ‚innerhalb von sechs Monaten‘ in § 1 Abs 4 nennt keinen Anfang. Der Anfang ist eine Eingabe der Funktion
+  `gemeindeBeschluesseRechtzeitig`; das Modell legt ihn nicht fest.
 
-* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. Fällt ein solches Ende auf einen Sonn- oder Feiertag, beurteilt das Modell diesen Fall nicht.
+* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. 
 
 ## Rechtsprechung
 
@@ -71,8 +71,12 @@ Rechtssatz, den dieses Modul auslegt. Alle Lesarten oben sind Lesarten des Model
 
 * § 1 Abs 2 (Verfahren nach diesem Gesetz) und § 2, § 2a, § 8, § 12, § 16, § 20, § 22, § 24, § 24a, § 24b: Verweise,
   Wahlbehörden und Verfahrensregeln ohne eigene Frist oder Zahl.
-* § 3 Abs 1, 3, 5, § 4 Abs 1, 3 (Bevollmächtigung, Stellvertretung), § 5 Abs 1 (Entscheidungsfrist von vier Wochen; ihr Beginn steht
-  nicht im Gesetz): Verfahrensschritte ohne Rechtsfolge, die diese Funktionen messen.
+* § 3 und § 4 Abs 1, 3 (Antrag, Unterzeichner, Bevollmächtigung, Begründung): Voraussetzungen des Stattgebens nach § 5 Abs 2. Sie sind hier nicht
+  als Eingaben modelliert, nur die Zahl der Unterzeichner (§ 3 Abs 2). § 5 Abs 1 (Entscheidungsfrist von vier Wochen; ihr Beginn steht
+  nicht im Gesetz) ist nicht gerechnet.
+* § 9 Abs 1 (Stimmberechtigung am letzten Tag der Eintragungsfrist, nicht am Tag der Befragung): nicht als Funktion modelliert; die
+  Eintragungsberechtigung ist eine Eingabe. § 10 Abs 2 (mindestens zwei Stunden Eintragungszeit an Samstagen, Sonn- und Feiertagen).
+* § 16 und § 24 (Fristen und Verfahren nach §§ 45 bis 54 LTWO 1995 und §§ 88 bis 91 LTWO 1995): nicht gelesen; die Fristen hier sind Lesarten.
 * § 6 (Verordnung), § 9 Abs 2 (Stimmlisten), § 13 (Eintragung in der Gemeinde, Stimmkarte nach LTWO): Verfahren, die Stimmkarten
   und Wählerevidenz voraussetzen.
 * § 12 (Text des Volksbegehrens in den Eintragungsräumen), § 18 Abs 1 und 2 (Prüfung der Bezirkswahlbehörde): keine Zahl und keine Frist.
@@ -99,12 +103,12 @@ def bestaetigungGueltig (erteilt antrag : Grundlagen.Datum) : Bool :=
   Grundlagen.Datum.le ⟨antrag.jahr - 1, 1, 1⟩ erteilt
 
 /-- § 1 Abs 3: zehn Gemeinden mit einstimmigen (Z 1) oder 18 Gemeinden mit übereinstimmenden Beschlüssen (Z 2).
-    Lesart: Die Einstimmigkeit verlangt nur Z 1. -/
+    Lesart: Die Einstimmigkeit verlangt nur Z 1; `uebereinstimmend` zählt die einstimmigen Beschlüsse mit. -/
 def gemeindeWegErfuellt (einstimmig uebereinstimmend : Nat) : Bool :=
   decide (10 ≤ einstimmig) || decide (18 ≤ uebereinstimmend)
 
-/-- § 1 Abs 4 Satz 1: Die Beschlüsse müssen innerhalb von sechs Monaten beim Präsidenten des Landtages einlangen.
-    Lesart: Die Frist läuft ab dem frühesten Beschluss. -/
+/-- § 1 Abs 4 Satz 1: Die Beschlüsse müssen innerhalb von sechs Monaten beim Präsidenten des Landtages einlangen. Der Text nennt
+    keinen Anfang der Frist; er ist deshalb eine Eingabe (`fruehesterBeschluss`), nicht eine Festlegung des Modells. -/
 def gemeindeBeschluesseRechtzeitig (fruehesterBeschluss einlangen : Grundlagen.Datum) : Bool :=
   Grundlagen.Datum.le einlangen (fruehesterBeschluss.plusMonate 6)
 
@@ -133,15 +137,16 @@ def eintragungsorteRechtzeitig (kundmachung beginn : Grundlagen.Datum) : Bool :=
 def listenRechtzeitig (bereitstellung beginn : Grundlagen.Datum) : Bool :=
   Grundlagen.Datum.le (bereitstellung.plusTage 7) beginn
 
-/-- § 15 Z 1 bis 3 und § 14 Abs 4: Eine Eintragung ist gültig, wenn sie von einer stimmberechtigten Person stammt, die Pflichtangaben
-    und die Unterschrift enthält und die Person noch nicht eingetragen ist. Alle drei Eingaben sind Tatsachen. -/
-def eintragungGueltig (stimmberechtigt vollstaendig schonEingetragen : Bool) : Bool :=
-  stimmberechtigt && vollstaendig && !schonEingetragen
+/-- § 15 Z 1 bis 3, § 14 Abs 4 und § 13 Abs 3: Eine Eintragung ist gültig, wenn sie von einer stimmberechtigten Person stammt, die
+    Pflichtangaben und die Unterschrift enthält, die Person noch nicht eingetragen ist und die Eintragung auf einer vorschriftsmäßigen
+    Eintragungsliste (§ 11) steht. Alle Eingaben sind Tatsachen. -/
+def eintragungGueltig (stimmberechtigt vollstaendig schonEingetragen vorschriftsmaessigeListe : Bool) : Bool :=
+  stimmberechtigt && vollstaendig && !schonEingetragen && vorschriftsmaessigeListe
 
 /-- § 21: Die Anfechtung muss innerhalb einer Woche vom Tag der Verlautbarung nach § 19 Abs 2 an eingehen. Lesart: der
     Verlautbarungstag zählt nicht mit, der letzte Tag ist der siebte danach. -/
 def anfechtungRechtzeitig (verlautbarung eingang : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
+  Grundlagen.Datum.le verlautbarung eingang && Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
 
 /-! ## Sätze und Beispiele -/
 
@@ -186,8 +191,9 @@ theorem beispiel_finanz_offen :
 
 /-- Eintragung: Eine zweite Eintragung derselben Person ist ungültig, auch wenn alle Angaben stimmen. -/
 theorem beispiel_eintragung_doppelt :
-    eintragungGueltig true true false = true ∧
-    eintragungGueltig true true true = false := by
+    eintragungGueltig true true false true = true ∧
+    eintragungGueltig true true false false = false ∧
+    eintragungGueltig true true true true = false := by
   decide
 
 /-- Der Eintragungsbeginn, der in acht Wochen liegt, verlangt eine Listenbereitstellung spätestens eine Woche vorher. -/

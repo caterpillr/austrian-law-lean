@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Volksbefragungsgesetz (LGBl. Nr. 1/1985 ff., Gesetzesnummer 10000486), Gesamtfassung in Kraft am
-31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`). Fassung:
-§ 1 (`LSB40009720`) (ab 1. September 2008), § 3 (`LSB12005735`), § 4 (`LSB40028194`) (ab 1. Juli 2024), § 7 (`LSB40028195`) (ab 1. Juli 2024),
+31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
+Fassung: RIS, Gesetzesnummer 10000486, § 1 (`LSB40009720`) (ab 1. September 2008), § 3 (`LSB12005735`), § 4 (`LSB40028194`) (ab 1. Juli 2024), § 7 (`LSB40028195`) (ab 1. Juli 2024),
 § 8 (`LSB40028196`), § 9 (`LSB40028197`), § 10 (`LSB40028198`), § 12 (`LSB40028200`), § 13 (`LSB40028201`), § 14 (`LSB40028202`),
 § 15 (`LSB40028203`), § 17 (`LSB40028204`), § 19 (`LSB12005751`), § 22 (`LSB40012614`) (ab 1. Juni 2011), § 23 (`LSB40028205`).
 
@@ -39,10 +39,12 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 
 ## Zählweise (Annahmen)
 
-* Sechs Monate (§ 7 Abs 2 lit b): Rückrechnung nach `Datum.plusMonate` mit der Klemmregel dieses Bausteins. Die Zählweise am
-  Monatsende ist nicht festgelegt; das Modell beurteilt dort nicht.
+* Sechs Monate (§ 7 Abs 2 lit b): Vorwärtsrechnung mit `Datum.plusMonate`. Liegt ein Tag nach dem 28., gibt die Funktion `none`, weil die
+  Zählweise am Monatsende nicht im Gesetz steht.
 * Zwölf Tage (§ 9 Abs 4) und einundzwanzig Tage (§ 10 Abs 3) sind feste Abstände von dem genannten Tag.
 * Eine Woche (§ 17 Abs 2): Lesart, der Verlautbarungstag zählt nicht mit, der letzte Tag ist der siebte danach.
+* Fristen nach den §§ 88 bis 91 LTWO 1995 (§ 22 Bgld., § 24 Bgld.) und Verweise der Salzburger LTWO 1998 sind nicht gelesen; die Fristen hier
+  sind Lesarten des Modells.
 * Einwohnerzahl: das Ergebnis der letzten Volkszählung vor der Antragstellung (§ 3 Abs 2) ist eine Eingabe.
 
 * Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. Fällt ein solches Ende auf einen Sonn- oder Feiertag, beurteilt das Modell diesen Fall nicht.
@@ -53,7 +55,7 @@ Suche im RIS nach dem Titel „Salzburger Volksbefragungsgesetz“ (VwGH, LVwG, 
 
 ## Befunde
 
-* Für eine Volksbefragung auf Antrag genügt eines von drei Quoren: ein Drittel der Landtagsmitglieder, 10 000 Antragsberechtigte
+* Für den Antrag auf Volksbefragung genügt eines von drei Quoren (die Zulässigkeit stellt die Landeswahlbehörde nach § 8 Abs 2 mit Bescheid fest, nicht modelliert): ein Drittel der Landtagsmitglieder, 10 000 Antragsberechtigte
   oder 10 v. H. der Einwohner der betroffenen Gemeinde(n) (§ 3 Abs 1 Z 2). Zu den Mitgliederzahlen des Landtages steht im Gesetz
   nichts; sie ist eine Eingabe.
 * Unterstützungserklärungen zählen nur, wenn sie in den letzten sechs Monaten vor der Einbringung bestätigt wurden (§ 7 Abs 2 lit b).
@@ -61,8 +63,8 @@ Suche im RIS nach dem Titel „Salzburger Volksbefragungsgesetz“ (VwGH, LVwG, 
 * Mehr als fünf Fragen sind nicht zulässig (§ 7 Abs 5). Ist bei einer Mehrfachfrage mehr als eine Möglichkeit gekennzeichnet, ist die
   Frage unbeantwortet (§ 13 Abs 4). Für eine Ja-Nein-Frage, bei der beide Kreise gekennzeichnet sind, nennt der Text diese Regel nicht;
   das Modell modelliert sie nicht und lässt sie offen.
-* Ein Abstimmungstag, der auf das Ende einer Frist fällt, wird nicht verschoben: § 19 Abs 1 Satz 2 verlangt nur Vorsorge der
-  Behörden, dass sie auch an Sonn- und Ruhetagen Handlungen entgegennehmen können.
+* Fällt das Ende einer Frist auf einen Sonn- oder Ruhetag, verlangt § 19 Abs 1 Satz 2 nur, dass die Behörden dann Handlungen entgegennehmen
+  können. Eine Verschiebung des Fristendes steht nicht im Gesetz; das Modell verschiebt nicht.
 
 ## Nicht modelliert
 
@@ -74,11 +76,10 @@ Suche im RIS nach dem Titel „Salzburger Volksbefragungsgesetz“ (VwGH, LVwG, 
 * § 11 (Stimmkarte), § 12 (Abstimmung nach LTWO 1998, Abstimmungszeugen bis zum 10. Tag, Kostenersatz 1,15 Euro): Verfahren
   und Betrag ohne Entscheidungswirkung.
 * § 13 Abs 1 bis 3, 5 bis 8 und § 14, § 15 (Stimmzählung): nicht modelliert; § 13 Abs 8 und § 13 Abs 7 (Strafen) sind Verwaltungsrecht.
-* § 18 (Wirkungen: Sperre der Landesregierung bei Gefahr im Verzug): Eine Wertung über „wesentliche Entscheidungen“ ist nicht in
-  dieses Modul gehoben.
+* § 18 (Wirkungen): Die Landesregierung darf zwischen Zulässigkeitsbescheid und Gesamtergebnis nur bei Gefahr im Verzug Beschlüsse fassen,
+  die die Maßnahme unmöglich machen. Die Gefahr ist eine Wertung und ist nicht modelliert.
+* § 7 Abs 2 lit b zweiter Halbsatz: jeder Antragsteller darf nur eine Unterstützungserklärung abgeben; § 10 Abs 4 (nur Eingetragene nehmen teil).
 * § 22 und § 23 (Inkrafttreten einzelner Fassungen): nur die Fassung vom 31. Dezember 2026 ist modelliert.
-
-## Modell
 
 -/
 
@@ -88,15 +89,16 @@ open AustrianLawLean.Grundlagen
 
 /-- § 3 Abs 1 Z 2 lit a: wenigstens ein Drittel der Mitglieder des Landtages. Die Zahl der Mitglieder ist eine Eingabe. -/
 def drittelDerLandtagsmitglieder (mitglieder unterschrieben : Nat) : Bool :=
-  decide (mitglieder ≤ 3 * unterschrieben)
+  decide (0 < unterschrieben) && decide (mitglieder ≤ 3 * unterschrieben)
 
 /-- § 3 Abs 1 Z 2 lit b: wenigstens 10 000 Antragsberechtigte. -/
 def antragsberechtigteMindestzahl : Nat := 10000
 
 /-- § 3 Abs 1 Z 2 lit c: wenigstens 10 v. H. der Einwohner der Gemeinde, gezählt nach der letzten Volkszählung (§ 3 Abs 2). Die
-    Rechnung „10 · Unterstützer ≥ Einwohner“ ist die genaue Form von „mindestens 10 v. H.“ ohne Rundung. -/
+    Rechnung ‚10 mal Unterstützer ≥ Einwohner‘ ist die genaue Form von ‚mindestens 10 v. H.‘ ohne Rundung; ohne Unterstützer gilt
+    das Quorum nicht. -/
 def zehnProzentDerEinwohner (einwohner unterstuetzer : Nat) : Bool :=
-  decide (einwohner ≤ 10 * unterstuetzer)
+  decide (0 < unterstuetzer) && decide (einwohner ≤ 10 * unterstuetzer)
 
 /-- § 3 Abs 1 Z 2: Der Antrag genügt, wenn eines der drei Quoren erreicht ist. Die drei Quoren sind Alternativen. Der Beschluss der
     Landesregierung (Z 1) ist ein eigener Weg und hier nicht gemessen. -/
@@ -105,11 +107,14 @@ def antragsWegErfuellt (mitglieder unterschriftenLandtag antragsberechtigte einw
     decide (antragsberechtigteMindestzahl ≤ antragsberechtigte) ||
     zehnProzentDerEinwohner einwohner unterstuetzerGemeinde
 
-/-- § 7 Abs 2 lit b: Eine Unterstützung zählt, wenn sie höchstens sechs Monate vor der Einbringung bestätigt wurde. Die Richtung
-    ist: Bestätigung nicht nach der Einbringung und Einbringung nicht nach sechs Monaten ab der Bestätigung. -/
-def unterstuetzungZaehlt (bestaetigt einbringung : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le bestaetigt einbringung &&
-    Grundlagen.Datum.le einbringung (bestaetigt.plusMonate 6)
+/-- § 7 Abs 2 lit b: Eine Unterstützung zählt, wenn sie „vor dem Tag der Einbringung“ bestätigt wurde und die Einbringung höchstens
+    sechs Monate nach der Bestätigung liegt (Lesart: strikt vor dem Tag). Bei Tagen nach dem 28. ist die Monatsrechnung nicht eindeutig
+    (Monatsende); dann gibt die Funktion `none`. -/
+def unterstuetzungZaehlt (bestaetigt einbringung : Grundlagen.Datum) : Option Bool :=
+  if bestaetigt.tag ≤ 28 && einbringung.tag ≤ 28 then
+    some (Grundlagen.Datum.lt bestaetigt einbringung &&
+      Grundlagen.Datum.le einbringung (bestaetigt.plusMonate 6))
+  else none
 
 /-- § 7 Abs 4 und 5: Eine Volksbefragung hat höchstens fünf Fragen beziehungsweise höchstens fünf Entscheidungsmöglichkeiten. -/
 def hoechstensFuenf (anzahl : Nat) : Bool := decide (anzahl ≤ 5)
@@ -133,7 +138,7 @@ def mehrfachfrageBeantwortet (gekennzeichnet : Nat) : Bool := decide (gekennzeic
 /-- § 17 Abs 2: Der Einspruch ist innerhalb einer Woche nach der Verlautbarung zu erheben. Lesart: der Verlautbarungstag zählt nicht
     mit, der letzte Tag ist der siebte danach. -/
 def einspruchRechtzeitig (verlautbarung eingang : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
+  Grundlagen.Datum.le verlautbarung eingang && Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
 
 /-! ## Sätze und Beispiele -/
 
@@ -152,6 +157,7 @@ theorem beispiel_zehn_prozent_genau :
 /-- Die Antragsquoren sind Alternativen: Erfüllt eines, genügt der Antrag; keines, nicht. Bei 36 Mitgliedern genügen zwölf
     Unterschriften allein; mit elf Unterschriften und 9 999 Antragsberechtigten reicht es nicht, mit 10 000 schon. -/
 theorem beispiel_antragsweg_alternativen :
+    antragsWegErfuellt 36 0 0 0 0 = false ∧
     antragsWegErfuellt 36 12 0 2000 0 = true ∧
     antragsWegErfuellt 36 11 9999 2000 199 = false ∧
     antragsWegErfuellt 36 11 10000 2000 199 = true := by
@@ -159,13 +165,15 @@ theorem beispiel_antragsweg_alternativen :
 
 /-- Unterstützungen: Eine am 2. Jänner 2027 bestätigte Erklärung zählt für einen Antrag bis zum 2. Juli 2027, nicht mehr am 3. Juli. -/
 theorem beispiel_unterstuetzung_sechs_monate :
-    unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 2⟩ = true ∧
-    unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 3⟩ = false := by
+    unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 2⟩ = some true ∧
+    unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 3⟩ = some false ∧
+    unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ = some false ∧
+    unterstuetzungZaehlt ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ = none := by
   decide
 
-/-- Eine Bestätigung nach der Einbringung zählt nicht. -/
+/-- Eine Bestätigung nach der Einbringung oder am selben Tag zählt nicht. -/
 theorem beispiel_unterstuetzung_nach_einbringung :
-    unterstuetzungZaehlt ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = false := by
+    unterstuetzungZaehlt ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some false := by
   decide
 
 /-- Fünf Fragen sind zulässig, sechs nicht. -/
