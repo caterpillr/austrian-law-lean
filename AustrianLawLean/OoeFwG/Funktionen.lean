@@ -18,6 +18,8 @@ Dokumente: § 20 `LOO40015809`, § 23 `LOO40025506`, § 25 `LOO40015814`, § 30 
 §§ 20, 25 und 47 seit 1. Jänner 2015, §§ 23 und 30 in der modellierten Fassung seit 1. Dezember 2024 (LGBl.
 Nr. 95/2024), § 44 seit 1. Juli 2026 (LGBl. Nr. 44/2026). Die Funktionen mit Stichtag geben für frühere Tage `none`; die
 früheren Fassungen sind nicht gelesen.
+LGBl. Nr. 122/2026 (Art III, in Kraft mit 1. Jänner 2027) ändert vom Oö. FWG 2015 nur § 36 Abs 4: Das dort genannte Organ und
+seine Stellvertretung erhalten Bezüge nach dem Oö. Landes-Bezügegesetz 1998; die hier modellierten Bestimmungen bleiben gleich.
 
 **§ 20 Abs 1 Oö. FWG 2015 (Auszug):** „… es sei denn, 1. die Befolgung eines solchen Befehls würde gegen
 strafrechtliche Vorschriften verstoßen oder 2. der Befehl bezieht sich auf das Abstimmungsverhalten …“
