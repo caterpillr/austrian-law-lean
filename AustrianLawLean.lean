@@ -2973,6 +2973,7 @@ import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtag
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
+import AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 import AustrianLawLean.Fragen.Langzeitpension
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
@@ -5759,6 +5760,7 @@ import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.SbgLVBG.Kuendigung
 import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
+import AustrianLawLean.SbgLWSchG.Berufsschulpflicht
 import AustrianLawLean.SbgNSchG.Baeume
 import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
@@ -6844,6 +6846,7 @@ import AustrianLawLean.TirLPG.Draussen
 import AustrianLawLean.TirLPG.Hundehaltung
 import AustrianLawLean.TirLTWO.Wahlrecht
 import AustrianLawLean.TirLVwG.Ruhestand
+import AustrianLawLean.TirLWSchG.Berufsschulpflicht
 import AustrianLawLean.TirMSchG.Foerderung
 import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirNSchG.Baeume
