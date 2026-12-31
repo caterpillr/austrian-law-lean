@@ -62,9 +62,10 @@ theorem frage_oo_verspaetet :
 
 /-- **Frage (Tirol):** Ein Tiroler Auftraggeber hat im Unterschwellenbereich einen Auftrag direkt an ein Unternehmen vergeben, ohne
 andere zu beteiligen, obwohl er ausschreiben hätte müssen. Bleibt dieser Vertrag gültig?
-    **Antwort:** Ja, für nichtig erklärt wird er nicht, aber es ist eine Geldbuße zu verhängen. Ist ein Teil der Leistung schon
-    nicht mehr rückgabefähig, ist der noch offene Teil aufzuheben; auf Antrag des Auftraggebers kann der Vertrag außerdem für die
-    Zukunft aufgehoben werden (§ 21 Abs 3 bis 5 und 9 Tiroler Vergabenachprüfungsgesetz 2018). -/
+    **Antwort:** Ja, für nichtig erklärt wird er nicht. Stellt das Landesverwaltungsgericht den Verstoß auf Antrag fest, ist aber
+    eine Geldbuße zu verhängen. Ist ein Teil der Leistung schon nicht mehr rückgabefähig, ist der noch offene Teil aufzuheben; auf
+    Antrag des Auftraggebers kann der Vertrag außerdem für die Zukunft aufgehoben werden (§ 21 Abs 3 bis 5 und 9 Tiroler
+    Vergabenachprüfungsgesetz 2018). -/
 theorem frage_ti_direkt :
     TirVergabenachpruefung.Rechtsfolgen.vertragsfolge ⟨2026, 1, 5⟩
       { musterfall with oberschwelle := false, offenkundig := .ja, direktOhneAndere := true } = some .direktErteilt ∧
