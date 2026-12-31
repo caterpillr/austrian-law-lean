@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Vorarlberg, Gesamte Rechtsvorschrift für Pflegeheimgesetz, Gesetzesnummer `20000409`, Fassung ab
 1. Jänner 2027 (Abruf 31. Dezember 2026). Dokumentnummern dieser Fassung: § 15 `LVB40033035` (seit 1. Jänner 2018),
 § 16 `LVB40033036` (seit 1. Jänner 2018), § 19 `LVB40043840` (seit 17. Jänner 2024). Die Fassung der §§ 15 und 16 seit dem
-1. Jänner 2018 (LGBl. Nr. 78/2017) ist gelesen; ältere Fassungen (`LVB40005799`, `LVB40005800`) sind nicht gelesen.
+1. Jänner 2018 (LGBl. Nr. 78/2017) ist gelesen; Fassungen vor dem 1. Jänner 2018 sind nicht gelesen.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 15 Abs 3 Satz 1:** „… binnen zwei Monaten nach Vorlage der vollständigen Anzeige zu untersagen, wenn das Finanzierungskonzept
@@ -39,7 +39,7 @@ Annahmen (Lesarten):
     Errichtung oder den Betrieb ausdrücklich erlaubt, sagt der Text nicht; das Modell gibt dafür `offen` aus, nie `ja`.
 (4) Eine Erklärung nach Satz 2 ist die einzige Form, in der der Beginn vor Fristablauf erlaubt ist. Ohne sie und vor Ablauf
     gibt `baubeginn` `nein`, weil der Text den vorzeitigen Beginn nur mit der Erklärung erlaubt (notwendige Bedingung).
-(5) Eine Untersagung, die vor dem Prüftag ergangen ist, ist eine Tatsache (`untersagt : Bool`, Pflichtangabe, keine Voreinstellung).
+(5) Eine Untersagung, die vor dem Prüftag ergangen ist, ist eine Tatsache (`untersagt : Bool`, Pflichtangabe, keine Voreinstellung; eine Untersagung nach Fristablauf ist nicht vorgesehen und wird als `nein` gelesen, Annahme 3).
     Ob eine Erklärung und eine Untersagung zusammen wirken, sagt der Text nicht; dann ist das Ergebnis `offen`.
 (6) `wesentlich` in § 16 Abs 4 (Änderung der Betriebsrichtlinien) ist eine Wertung, Voreinstellung nur `offen`.
 
@@ -47,8 +47,8 @@ Annahmen (Lesarten):
 
 COVID-19: Eine Frist, die zwischen dem 22. März und dem 30. April 2020 läuft, kann nach den COVID-19-Vorschriften gehemmt oder verlängert sein. Das Modul rechnet die Hemmung nicht; die Funktionen gelten für Anzeigen nach 2020 und sagen für frühere Zeiten nichts (offen).
 
-Die Funktionen rechnen für Anzeigen nach dem 1. Jänner 2018 (Fassung LGBl. Nr. 78/2017 in Kraft ab 1. Jänner 2018, § 20 Abs 1).
-Für frühere Anzeigen ist der Text der Vorfassungen nicht gelesen; das Modell sagt dafür nichts. Die Übergangsbestimmung des § 19 Abs 2
+Die Funktionen sind für Anzeigen nach dem 1. Jänner 2018 (Fassung LGBl. Nr. 78/2017 in Kraft ab 1. Jänner 2018, § 20 Abs 1).
+Für Anzeigen vor dem 1. Jänner 2018 ist der Text der Vorfassungen nicht gelesen; die Funktionen rechnen dort nach der heutigen Fassung und ihre Ergebnisse gelten für jene Fälle nicht. Die Übergangsbestimmung des § 19 Abs 2
 ist mit der Frist seit dem Inkrafttreten des Gesetzes gerechnet; das Inkrafttreten (§ 21 nicht im RIS-Text) ist als Eingabe
 übernommen (`uebergangsfristEnde`).
 
@@ -68,12 +68,12 @@ Rechtsprechung zu § 15, § 16 und § 19 Vlbg. PHG nicht abgefragt.
 * **Verpachtung löst nur die Anzeige nach § 16 aus, nicht nach § 15 (`verpachtung_nur_betrieb`).** § 15 Abs 4 nennt Zu- und Umbauten,
   § 16 Abs 4 zusätzlich Verpachtung und Übertragung; ein Verpachten ist keine Errichtung.
 * **Zu- und Umbauten lösen beide Anzeigen aus, aber nur, wenn sie nicht bloß geringfügig sind (`zubau_geringfuegig`).** Das ist
-  eine Tatfrage; `geringfuegig` ist eine Pflichteingabe.
+  eine Tatfrage; `nichtGeringfuegig` ist eine Pflichteingabe (kein unbestimmter Rechtsbegriff im Modell; die Auslegung von „bloß geringfügig“ ist offen).
 * **Die Änderung der Betriebsrichtlinien ist bei einem bestehenden Heim nur anzeigepflichtig, wenn sie wesentlich ist
   (`richtlinien_wesentlich_offen`).** Solange die Wesentlichkeit offen ist, ist die Pflicht offen.
-* **Die Fristen des § 19 Abs 2 (sechs Monate ab Inkrafttreten) sind verstrichen, wenn das Inkrafttreten im Jahr 2002 lag
-  (`uebergang_2002`); das Modell rechnet mit dem frühesten RIS-Datum (17. April 2002), die Kundmachung ist nicht gelesen.**
-  § 19 Abs 3 (Weiterbetrieb im nachgewiesenen Umfang) gilt davon unabhängig und ist nicht modelliert.
+* **Die Frist des § 19 Abs 2 (sechs Monate ab Inkrafttreten) rechnet das Modell ab dem frühesten RIS-Datum (17. April 2002, Ende 17. Oktober 2002)
+  (`uebergang_2002`); die Kundmachung ist nicht gelesen, das Inkrafttreten bleibt Eingabe.**
+  § 19 Abs 3 (Weiterbetrieb im Umfang, der nach Abs 2 nachgewiesen wurde) hängt an dieser Nachweispflicht und ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -85,7 +85,7 @@ Rechtsprechung zu § 15, § 16 und § 19 Vlbg. PHG nicht abgefragt.
   § 18 (Strafen, Geldstrafen bis 10 000 und 2 000 Euro): nicht Gegenstand dieses Moduls.
 * § 19 Abs 1 (Außerkrafttreten spitalsrechtlicher Bewilligungen), Abs 3 (Weiterbetrieb im nachgewiesenen Umfang), Abs 4 (Anzeige der
   erweiterten Nutzung, sechs Monate ab der Novelle LGBl. Nr. 26/2012), Abs 5 (Pflegeleitung), Abs 6 (§ 14 nicht für Bestände):
-  Abs 4 und 2 sind mit Datum nicht gerechnet, sondern nur die Frist des Abs 2 als Eingabe.
+  Abs 4 und 2 werden nicht gerechnet; nur die Frist des Abs 2 ist modelliert.
 * Die Fristen nach § 20 und § 22 (Inkrafttretensbestimmungen zu den Novellen 2017 und 2020) und § 21 (im RIS nicht in Kraft).
 * Rechtsprechung: nicht abgefragt.
 
@@ -103,6 +103,7 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 
 /-- Das Ende der Zweimonatsfrist ab der vollständigen Anzeige (Annahme 1), mit der Regel `r` für freie Tage (Annahme 2). Für Daten ab 2000 (`toTag` zählt ab 2000). -/
 def untersagungsEnde (r : Regel) (vollstaendig : Datum) : Ende :=
+  -- Daten ab 2000 (`toTag` zählt ab 2000)
   r.ende (argKalender .offen) (vollstaendig.plusMonate 2).toTag
 
 /-- Ohne Verschiebung und nach § 33 Abs 2 AVG; wo beide auseinandergehen, ist das Ende offen (Annahme 2). -/
@@ -116,8 +117,8 @@ def untersagungsEndeOffen (vollstaendig : Datum) : Ende :=
 def untersagungNoch (e : Ende) (tag : Nat) : Wertung :=
   if tag ≤ e.frueh then .ja else if e.spaet < tag then .nein else .offen
 
-/-- **Innerhalb der Frist:** Am 15. Juni 2027, bei vollständiger Anzeige am 31. März 2027 (Frist bis 31. Mai 2027), ist eine
-    Untersagung noch möglich (ohne Verschiebung und nach § 33 Abs 2 AVG). -/
+/-- **Innerhalb der Frist:** Bei vollständiger Anzeige am 31. März 2027 (Frist bis 31. Mai 2027) ist eine Untersagung am 1. Mai 2027
+    und am 31. Mai 2027 noch möglich (ohne Verschiebung und nach § 33 Abs 2 AVG). -/
 theorem untersagung_innerhalb_ja :
     untersagungNoch (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 5, 31⟩ : Datum).toTag = .ja ∧
       untersagungNoch (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 5, 1⟩ : Datum).toTag = .ja := by
@@ -232,8 +233,8 @@ theorem richtlinien_wesentlich_offen :
     Verschiebung; Annahme 2 gilt hier nicht gesondert, weil die Frist nur als verstrichen oder nicht verstrichen gelesen wird). -/
 def uebergangsfristEnde (inkraft : Datum) : Datum := inkraft.plusMonate 6
 
-/-- **Übergang 2002:** Liegt das Inkrafttreten am 17. April 2002 (frühestes RIS-Datum, Kundmachung nicht gelesen), endete die Frist
-    am 17. Oktober 2002. Für jede spätere Anzeige ist sie verstrichen. -/
+/-- **Übergang 2002 (Rechnung):** Liegt das Inkrafttreten am 17. April 2002 (frühestes RIS-Datum, Kundmachung nicht gelesen), endete die
+    Frist am 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
 theorem uebergang_2002 :
     uebergangsfristEnde ⟨2002, 4, 17⟩ = ⟨2002, 10, 17⟩ ∧ uebergangsfristEnde ⟨2002, 8, 31⟩ = ⟨2003, 2, 28⟩ := by
   decide

@@ -22,7 +22,8 @@ theorem frage_bau_vor_ablauf :
 
 /-- **Frage:** Sie haben in Vorarlberg dieselbe Anzeige eingereicht, aber die Landesregierung erklärt Ihnen am 20. März 2027 schriftlich, dass keine Untersagungsgründe
     bestehen. Dürfen Sie am 20. März beginnen?
-    **Antwort:** Ja, ab dem Tag der Erklärung (§ 15 Abs 3). Am 19. März wäre es noch nicht erlaubt. -/
+    **Antwort:** Ja, ab dem Tag der Erklärung (§ 15 Abs 3). Am 19. März wäre es noch nicht erlaubt. Die Baubewilligung und die Pläne
+    werden davon nicht berührt; sie sind nach dem Baugesetz zu prüfen. -/
 theorem frage_bau_mit_erklaerung :
     baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 20⟩ : Datum).toTag = .ja ∧
       baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 19⟩ : Datum).toTag = .nein := by
@@ -44,8 +45,7 @@ theorem frage_zubau :
 
 /-- **Frage:** In Vorarlberg hat die Behörde auf Ihre vollständige Anzeige vom 31. März 2027 nicht innerhalb von zwei Monaten reagiert. Dürfen Sie
     dann ab dem 1. Juni 2027 beginnen?
-    **Antwort:** Das ist offen. Nach dem Wortlaut kann die Behörde nach Ablauf der zwei Monate nicht mehr untersagen (§ 15 Abs 3; das ist
-    eine Lesart der Frist). Ausdrücklich erlaubt der Text den Beginn danach aber nicht. -/
+    **Antwort:** Das ist offen. Die Behörde kann nach Ablauf der zwei Monate nach der Lesart der Frist nicht mehr untersagen (§ 15 Abs 3). Ausdrücklich erlaubt der Text den Beginn danach aber nicht. -/
 theorem frage_schweigen_offen :
     untersagungNoch (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 6, 1⟩ : Datum).toTag = .nein ∧
       baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 6, 1⟩ : Datum).toTag = .offen := by
