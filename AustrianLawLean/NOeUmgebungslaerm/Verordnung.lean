@@ -80,6 +80,7 @@ Suche nach `Umgebungslärmschutzverordnung` ergab 0 Treffer (Vwgh, Lvwg, Vfgh). 
 @nicht-modelliert p8/abs1: Schwellenwertlinien als Teil der Lärmkarte: Darstellung.
 @nicht-modelliert p8/abs3: Konfliktzonenpläne und ihre Farbskala: Darstellung.
 -/
+-- Modultabelle: NÖ Umgebungslärmschutzverordnung: Pegelklassen, Schwellenwert, ruhige Fassade, Tageszeiten (§§ 2, 3, 6, 8) | `lden_lueckenlos`, `nacht_am_rand`
 
 namespace AustrianLawLean.NOeUmgebungslaerm.Verordnung
 

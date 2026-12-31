@@ -96,6 +96,7 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 @key p8/abs2
 @key p17
 -/
+-- Modultabelle: Kärntner Seveso-Betriebegesetz 2015: Fristen, Höchstabstände, Strafe (§§ 4 bis 8, 10, 12, 16, 17) | `inspektion_programm_offen`, `sicherheitsbericht_bestehend_fest`
 
 namespace AustrianLawLean.KrntSeveso.Pflichten
 

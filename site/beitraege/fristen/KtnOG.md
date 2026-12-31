@@ -1,2 +1,2 @@
 ## Arbeit
-| Kärnten, Bewerbung im Landesdienst: nicht in Betracht gekommen und Auskunft über die eigene Beurteilung verlangen | 3 Tage | Erhalt der Mitteilung | nicht sicher, früher handeln | Kein Anspruch auf die Auskunft mehr | [§ 10 Abs 1 K-OG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012581/LKT40012581.html) · [Modell](AustrianLawLean/KtnOG/Objektivierung.lean) |
+| Kärnten: als befristeter Leiter beim Land erfahren, ob man weiter bestellt werden soll (Mitteilung des Landes) | 3 Monate | Ablauf der Befristung | nicht sicher, früher handeln | Ohne nachweisliche schriftliche Mitteilung endet die Leitung | [§ 16 K-OG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015959/LKT40015959.html) · [Modell](AustrianLawLean/KtnOG/Leitungsfunktionen.lean) |

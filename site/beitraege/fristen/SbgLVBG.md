@@ -1,0 +1,3 @@
+## Arbeit
+| Land Salzburg, Vertragsbedienstete: die Dienstgebererklärung zur Leistung beim Landesverwaltungsgericht überprüfen lassen | 4 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Keine Überprüfung mehr | [§ 21e L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020221/LSB40020221.html) · [Modell](AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean) |
+| Land Salzburg, vor 2016 aufgenommene Vertragsbedienstete: die mitgeteilte Summe der Nebengebührenwerte schriftlich bestreiten | 3 Jahre | Bekanntgabe | nächster Werktag, der 24.12. zählt | Die Summe gilt als anerkannt | [§ 56 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024177/LSB40024177.html) · [Modell](AustrianLawLean/SbgLVBG/Zulagen.lean) |

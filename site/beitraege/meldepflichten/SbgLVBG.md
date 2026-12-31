@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind als Vertragsbedienstete des Landes Salzburg krank und mehr als drei Arbeitstage weg. | Dienstgeber | Pflicht: bei mehr als drei Arbeitstagen Abwesenheit eine ärztliche Bescheinigung vorlegen (auch früher, wenn sie verlangt wird). | Vertragsbedienstete | [§ 21 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40027116/LSB40027116.html) · [Modell](AustrianLawLean/SbgLVBG/Dienstpflichten.lean) |

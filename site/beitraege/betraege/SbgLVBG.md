@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Land Salzburg, vor 2016 aufgenommene Vertragsbedienstete ohne Wechsel ins neue Besoldungsrecht, Schema I (ohne Erzieher) und II: Verwaltungsdienstzulage (ab 1. Juli) | 295,20 € je Monat | noch nicht kundgemacht | [§ 56 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024177/LSB40024177.html), [§ 3 Bezügeverordnung](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030636/LSB40030636.html) · [Modell](AustrianLawLean/SbgLVBG/Zulagen.lean) |
