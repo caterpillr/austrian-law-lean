@@ -34,8 +34,9 @@ sie ist nicht gelesen. Die Übergangsbestimmungen (Art. 3 Abs 2, Art. 12) sind n
 
 ## Nicht modelliert
 
+* **Art. VI** (sinngemäße Geltung für Teilnehmer an Inspektionen und Instruktionen nach dem Wehrgesetz 1955): nicht gerechnet.
 * @nicht-modelliert 10005361/p2/t1: Einleitungssatz der Begriffsbestimmungen
-* @nicht-modelliert 10005361/p2/z1: Soldat (Angehöriger des Präsenzstandes; Eingabe der Funktionen)
+* @nicht-modelliert 10005361/p2/z1: Soldat (Angehöriger des Präsenzstandes). Alle Funktionen setzen voraus, dass der Täter Soldat ist (§ 1); nur `preisgabe`, `preisgabeFahrlaessig` (§ 28) fragen danach, und die §§ 10 Abs 3, 11 Abs 3 erfassen Taten davor
 * @nicht-modelliert 10005361/p2/z2: Einsatz samt Bereitstellung und Anmarsch (Eingabe)
 * @nicht-modelliert 10005361/p2/z3: Wache (Posten, Streife, Bedeckung, Wachbereitschaft; Eingabe `istWache` in `MilStG.Dienstpflichten`)
 * @nicht-modelliert 10005361/p2/z5: Befehl (Eingabe; die Gründe des § 17 führt `MilStG.Strafrahmen.BefehlMangel`)
@@ -68,7 +69,7 @@ inductive Rahmen where
   | vonBis (von bis : Nat)
   /-- Die Bestimmung erfasst die Tat nicht, weil eine Tatsache fehlt. Andere Bestimmungen bleiben offen. -/
   | keinTatbestand
-  /-- Die Tat ist nach anderen Bestimmungen mit strengerer Strafe bedroht; die Bestimmung tritt zurück. -/
+  /-- Die Bestimmung tritt hinter eine andere zurück (strengere Strafdrohung; bei § 23 die Strafdrohung des § 10). -/
   | verdraengt
   /-- Straflos nach tätiger Reue oder nach § 17. -/
   | straflos

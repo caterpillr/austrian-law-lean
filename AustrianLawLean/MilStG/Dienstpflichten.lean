@@ -41,13 +41,14 @@ Fassung: RIS, Bundesrecht, Militärstrafgesetz, Gesetzesnummer `10005361`: § 24
 * OGH RS0087271 (9Os22/81, 10. 3. 1981), ECLI:AT:OGH0002:1981:RS0087271: »"Kameradschaftsdiebstahl" gemäß § 31 Abs 2 MilStG kann nur an
   Sachen im Eigentum anderer Soldaten, nicht aber an Ausrüstungsgegenständen begangen werden, die ein Soldat bloß innehat und die auch
   nicht im Eigentum eines dritten Soldaten stehen.«
-* OGH RS0087356 (11Os140/72): § 26 ist gegenüber strengeren Verratsbestimmungen subsidiär (vgl § 26 Abs 3).
+* OGH RS0087356 (11Os140/72, 15. 12. 1972), zu früherem Recht (§ 67 StG, Staatsschutzgesetz): § 26 ist wegen seiner Subsidiarität nicht
+  anzuwenden, wenn die strengere Verratsbestimmung greift (heute § 26 Abs 3).
 
-Abfragen (31. 12. 2026, nur Rechtssätze, „MilStG § n“, Justiz): § 24: 4; § 25: 1; § 26: 1; § 31: 1; §§ 27, 29, 32: 0.
+Abfragen (31. 12. 2026, nur Rechtssätze, „MilStG § n“, Justiz): § 24: 4; § 25: 1; § 26: 1; § 31: 1; §§ 27, 28, 29, 30, 32: 0.
 
 ## Befunde
 
-* Die vorsätzliche Wachverfehlung ist ohne Gefahr mit bis zu einem Jahr bedroht; im Einsatz steigt der Rahmen erst, wenn **zusätzlich** eine
+* Nach § 24 (ohne die Qualifikationen des § 38, `MilStG.Einsatz`) ist die vorsätzliche Wachverfehlung ohne Gefahr mit bis zu einem Jahr bedroht; im Einsatz steigt der Rahmen erst, wenn **zusätzlich** eine
   Gefahr herbeigeführt ist (`wache_einsatz_ohne_gefahr`). Die fahrlässige Wachverfehlung ist nur mit Gefahr strafbar
   (`wache_fahrlaessig_ohne_gefahr`).
 * Die Subsidiaritätsklausel steht in § 26 Abs 3 für die Abs 1 und 2 desselben Paragraphen; § 27 (fahrlässige Preisgabe) nennt keine.
@@ -100,7 +101,7 @@ def wachverfehlung (tat : Datum) (art : Wachverfehlung) (istWache vorsaetzlich :
     (stufe gefahr (if imEinsatz then .vonBis 6 60 else .bisZu 24) (.bisZu 12))
 
 /-- **Rechtsprechungssatz** (OGH RS0087257, ECLI:AT:OGH0002:1974:RS0087257): Ohne konkrete Gefahr bleibt es auch im Einsatz beim
-    Grundrahmen von bis zu einem Jahr. -/
+    Grundrahmen des § 24 von bis zu einem Jahr (§ 38 Abs 2 und 3 bleiben unberührt). -/
 theorem wache_einsatz_ohne_gefahr (tat : Datum) (h : Datum.lt tat geltungsbeginn1975 = false) (art : Wachverfehlung) (w : Bool)
     (hw : taugt art w = true) : wachverfehlung tat art w true .nein true false = .bisZu 12 := by
   simp [wachverfehlung, entscheide, ofBool, stufe, h, hw]
@@ -193,20 +194,22 @@ inductive Meldefehler where
   deriving DecidableEq, Repr
 
 /-- § 29. `wichtig`: die Meldung oder der Befehl ist wichtig (§ 2 Z 7 oder 8, Wertung); `vorsaetzlich`; `gefahr`; mit `imEinsatz` sechs
-    Monate bis zu fünf Jahren, sonst bis zu zwei Jahren. Die Ziffer ändert den Rahmen nicht.
+    Monate bis zu fünf Jahren, sonst bis zu zwei Jahren. Die Ziffer ändert den Rahmen nicht; Z 3 verlangt, dass dem
+    Täter die Unrichtigkeit bekannt ist (`kenntUnrichtigkeit`).
 
 @key 10005361/p29/t1
 @key 10005361/p29/z1
 @key 10005361/p29/z2
 @key 10005361/p29/z3 -/
-def meldung (tat : Datum) (_art : Meldefehler) (wichtig : Wertung) (vorsaetzlich : Bool) (gefahr : Wertung) (imEinsatz unter21 : Bool) :
+def meldung (tat : Datum) (art : Meldefehler) (wichtig : Wertung) (vorsaetzlich kenntUnrichtigkeit : Bool) (gefahr : Wertung) (imEinsatz unter21 : Bool) :
     Rahmen :=
-  entscheide (Datum.lt tat geltungsbeginn1975) (und (und wichtig (ofBool vorsaetzlich)) gefahr) .nein unter21
+  entscheide (Datum.lt tat geltungsbeginn1975) (und (und wichtig (ofBool (vorsaetzlich && (decide (art ≠ .ohneHinweisAufUnrichtigkeit) || kenntUnrichtigkeit)))) gefahr) .nein unter21
     (if imEinsatz then .vonBis 6 60 else .bisZu 24)
 
-/-- Die drei Handlungen des § 29 führen zum selben Rahmen. -/
-theorem meldung_ziffer_gleich (tat : Datum) (a b : Meldefehler) (w g : Wertung) (v e u : Bool) :
-    meldung tat a w v g e u = meldung tat b w v g e u := rfl
+/-- Ohne Kenntnis der Unrichtigkeit ist die Weitergabe nach Z 3 nicht strafbar. -/
+theorem meldung_z3_ohne_kenntnis (tat : Datum) (h : Datum.lt tat geltungsbeginn1975 = false) (w g : Wertung) (v e u : Bool) :
+    meldung tat .ohneHinweisAufUnrichtigkeit w v false g e u = .keinTatbestand := by
+  cases w <;> cases g <;> cases v <;> simp [meldung, entscheide, und, ofBool, h]
 
 /-- § 30, fahrlässig begangen: bis zu einem Jahr. Ob die Gefahr des § 29 auch hier verlangt ist, ist eine Lesart; ohne Gefahr `offen`.
 
@@ -214,10 +217,11 @@ theorem meldung_ziffer_gleich (tat : Datum) (a b : Meldefehler) (w g : Wertung) 
 def meldungFahrlaessig (tat : Datum) (wichtig : Wertung) (fahrlaessig : Bool) (gefahr : Wertung) (unter21 : Bool) : Rahmen :=
   entscheide (Datum.lt tat geltungsbeginn1975) (und (und wichtig (ofBool fahrlaessig)) (oder gefahr .offen)) .nein unter21 (.bisZu 12)
 
-example : meldung ⟨2026, 3, 1⟩ .nichtOderSpaet .ja true .ja false false = .bisZu 24 := by decide
-example : meldung ⟨2026, 3, 1⟩ .nichtOderSpaet .ja true .ja true false = .vonBis 6 60 := by decide
-example : meldung ⟨2026, 3, 1⟩ .unrichtigErstattet .ja true .nein false false = .keinTatbestand := by decide
-example : meldung ⟨2026, 3, 1⟩ .unrichtigErstattet .nein true .ja false false = .keinTatbestand := by decide
+example : meldung ⟨2026, 3, 1⟩ .nichtOderSpaet .ja true false .ja false false = .bisZu 24 := by decide
+example : meldung ⟨2026, 3, 1⟩ .nichtOderSpaet .ja true false .ja true false = .vonBis 6 60 := by decide
+example : meldung ⟨2026, 3, 1⟩ .unrichtigErstattet .ja true false .nein false false = .keinTatbestand := by decide
+example : meldung ⟨2026, 3, 1⟩ .unrichtigErstattet .nein true false .ja false false = .keinTatbestand := by decide
+example : meldung ⟨2026, 3, 1⟩ .ohneHinweisAufUnrichtigkeit .ja true true .ja false false = .bisZu 24 := by decide
 example : meldungFahrlaessig ⟨2026, 3, 1⟩ .ja true .ja false = .bisZu 12 := by decide
 example : meldungFahrlaessig ⟨2026, 3, 1⟩ .ja true .nein false = .offen := by decide
 example : meldungFahrlaessig ⟨2026, 3, 1⟩ .nein true .ja false = .keinTatbestand := by decide
@@ -235,7 +239,7 @@ def militaerischerDiebstahl (tat : Datum) (diebstahl einsatzLage bewachungssache
     .nein unter21
     (stufe (oder (ofBool (einsatzLage || bewachungssache)) gefahr) (.bisZu 36) (.bisZu 12))
 
-/-- **Rechtsprechungssatz** (OGH RS0087271, ECLI:AT:OGH0002:1981:RS0087271): Ausrüstung, die ein anderer Soldat nur innehat und die
+/-- **Anwendung** von OGH RS0087271 (das Eigentum ist Eingabe, ECLI:AT:OGH0002:1981:RS0087271): Ausrüstung, die ein anderer Soldat nur innehat und die
     keinem Soldaten gehört, begründet keinen Kameradschaftsdiebstahl; ohne Abs 1 erfasst § 31 die Tat nicht. -/
 theorem kameradschaft_ausruestung (tat : Datum) (h : Datum.lt tat geltungsbeginn1975 = false) (u : Bool) :
     militaerischerDiebstahl tat true false false false .nein u = .keinTatbestand := by

@@ -6,7 +6,8 @@ import AustrianLawLean.MilStG.Rahmen
 Keine Rechtsauskunft. Siehe README.
 
 Bund, Gesetzesnummer 10005361. Alle fünf Bestimmungen treten hinter strengere Strafdrohungen anderer Bestimmungen zurück
-(`strengerAnderswo`).
+(`strengerAnderswo`). Vorsatz ist nötig (§ 7 Abs 1 StGB): Bei §§ 34, 35 und 37 müssen die Eingaben die vorsätzliche Handlung
+meinen; § 36 fragt ihn eigens ab.
 
 Fassung: RIS, Bundesrecht, Militärstrafgesetz, Gesetzesnummer `10005361`: § 33 (`NOR12059547`), § 34 (`NOR12059548`), § 35
 (`NOR12059549`), § 36 (`NOR12059550`), § 37 (`NOR12059551`). Abgerufen am 29. Dezember 2026.
@@ -140,7 +141,7 @@ example : entwuerdigung ⟨2026, 3, 1⟩ .rangniederer .ja .nein .nein false = .
 example : entwuerdigung ⟨2026, 3, 1⟩ .angehoeriger .ja .ja .nein false = .keinTatbestand := by decide
 example : entwuerdigung ⟨2026, 3, 1⟩ .untergebener .offen .nein .nein false = .offen := by decide
 
-/-- § 36. `dienstbezug`: im Dienst oder mit Beziehung auf den Dienst. Handlungen wie bei § 22, gegen Untergebene oder Rangniederere.
+/-- § 36. `vorsaetzlich` (§ 1 MilStG, § 7 Abs 1 StGB); `dienstbezug`: im Dienst oder mit Beziehung auf den Dienst. Handlungen wie bei § 22, gegen Untergebene oder Rangniederere.
     Bis zu einem Jahr, subsidiär.
 
 @key 10005361/p36/t1
@@ -148,16 +149,18 @@ example : entwuerdigung ⟨2026, 3, 1⟩ .untergebener .offen .nein .nein false 
 @key 10005361/p36/z2
 @key 10005361/p36/z3
 @key 10005361/p36/s1 -/
-def angriffUntergebener (tat : Datum) (wem : Betroffen) (dienstbezug verletzt misshandeltUndVerletzt taetlich : Bool)
+def angriffUntergebener (tat : Datum) (wem : Betroffen) (vorsaetzlich dienstbezug verletzt misshandeltUndVerletzt taetlich : Bool)
     (strengerAnderswo : Wertung) (unter21 : Bool) : Rahmen :=
   entscheide (Datum.lt tat geltungsbeginn1975)
-    (ofBool (decide (wem = .untergebener ∨ wem = .rangniederer) && dienstbezug && (verletzt || misshandeltUndVerletzt || taetlich)))
+    (ofBool (decide (wem = .untergebener ∨ wem = .rangniederer) && vorsaetzlich && dienstbezug && (verletzt || misshandeltUndVerletzt || taetlich)))
     strengerAnderswo unter21 (.bisZu 12)
 
-example : angriffUntergebener ⟨2026, 3, 1⟩ .untergebener true false false true .nein false = .bisZu 12 := by decide
-example : angriffUntergebener ⟨2026, 3, 1⟩ .untergebener false true false false .nein false = .keinTatbestand := by decide
-example : angriffUntergebener ⟨2026, 3, 1⟩ .anderer true true false false .nein false = .keinTatbestand := by decide
-example : angriffUntergebener ⟨2026, 3, 1⟩ .rangniederer true true false false .ja false = .verdraengt := by decide
+example : angriffUntergebener ⟨2026, 3, 1⟩ .untergebener true true false false true .nein false = .bisZu 12 := by decide
+example : angriffUntergebener ⟨2026, 3, 1⟩ .untergebener true false true false false .nein false = .keinTatbestand := by decide
+example : angriffUntergebener ⟨2026, 3, 1⟩ .anderer true true true false false .nein false = .keinTatbestand := by decide
+example : angriffUntergebener ⟨2026, 3, 1⟩ .rangniederer true true true false false .ja false = .verdraengt := by decide
+/-- Eine bloß fahrlässige Verletzung ist nicht § 36. -/
+example : angriffUntergebener ⟨2026, 3, 1⟩ .untergebener false true true false false .nein false = .keinTatbestand := by decide
 
 /-- § 37 Abs 1: durch Befehle, Zuwendung oder Versprechen von Vorteilen oder Drohungen eine Eingabe (Anzeige, Meldung, Beschwerde) zu
     unterlassen oder zurückzuziehen zu bewegen suchen; Abs 2: eine Eingabe, die er weiterzuleiten oder selbst zu erledigen hätte,

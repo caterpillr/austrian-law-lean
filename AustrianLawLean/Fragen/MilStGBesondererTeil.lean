@@ -36,22 +36,25 @@ theorem frage_untauglich_30_stunden :
 theorem frage_taeuschung_fuenf_tage :
     taeuschungRahmen ⟨2026, 3, 1⟩ false false true false .ja 5 = .keinTatbestand := by decide
 
-/-- **Frage:** Sie sind Soldat in Österreich, befolgen einen Befehl, beleidigen dabei aber Ihren Vorgesetzten tätlich. Kann das
+/-- **Frage:** Sie sind Soldat in Österreich, befolgen einen Befehl, greifen dabei aber Ihren Vorgesetzten absichtlich tätlich an, um ihn zu beleidigen. Kann das
     strafbar sein?
     **Antwort:** Ja. Ein tätlicher Angriff auf einen Vorgesetzten im Dienst wird mit bis zu einem Jahr bestraft, wenn keine strengere
     Bestimmung greift; wegen Ungehorsams werden Sie dagegen nicht bestraft (§ 22 MilStG). -/
 theorem frage_taetlich_befolgt :
-    angriffVorgesetzter ⟨2026, 3, 1⟩ true true false false true .nein false = .bisZu 12 := by decide
+    angriffVorgesetzter ⟨2026, 3, 1⟩ true true true false false true .nein false = .bisZu 12 ∧
+      AustrianLawLean.MilStG.Strafrahmen.ungehorsamRahmen ⟨2026, 3, 1⟩ false false false beispielBefehlOhneMangel = .keinTatbestand := by
+  decide
 
-/-- **Frage:** Sie stehen als Wache im Einsatz und verlassen absichtlich Ihren Posten, ohne dass dadurch eine Gefahr entsteht. Droht
+/-- **Frage:** Sie stehen als Wache im Einsatz und verlassen absichtlich Ihren Posten, ohne verwerflichen Beweggrund und ohne dass dadurch eine Gefahr entsteht oder die Truppe
+    erheblich beeinträchtigt wird. Droht
     Ihnen in Österreich der strenge Rahmen von bis zu fünf Jahren?
     **Antwort:** Nein. Ohne konkrete Gefahr bleibt es bei bis zu einem Jahr; der strenge Rahmen verlangt Gefahr und Einsatz
-    (§ 24 MilStG). -/
+    (§§ 24 und 38 MilStG). -/
 theorem frage_wache_einsatz :
     wachverfehlung ⟨2026, 3, 1⟩ .verlassen true true .nein true false = .bisZu 12 ∧
       wachverfehlung ⟨2026, 3, 1⟩ .verlassen true true .ja true false = .vonBis 6 60 := by decide
 
-/-- **Frage:** Sie nehmen in einer österreichischen Kaserne einem anderen Soldaten eine Sache weg, die ihm gehört. Gilt für Sie ein
+/-- **Frage:** Sie sind Soldat und nehmen in einer österreichischen Kaserne einem anderen Soldaten eine Sache weg, die ihm gehört. Gilt für Sie ein
     eigener Strafrahmen beim Bundesheer?
     **Antwort:** Ja. Wer einen anderen Soldaten bestiehlt, dem drohen bis zu ein Jahr; hat er die Sache bewachen müssen, bis zu drei
     Jahre (§ 31 MilStG). -/
@@ -82,10 +85,10 @@ theorem frage_eingabe :
 
 /-- **Frage:** Sie handeln im Einsatz zur militärischen Landesverteidigung aus Angst vor Gefahr und befolgen einen Befehl nicht, obwohl
     Sie sich der Gefahr aussetzen müssten. Wird das in Österreich strenger bestraft?
-    **Antwort:** Ja. Die Furcht steht dann einem verwerflichen Beweggrund gleich, und der Rahmen reicht bis zu drei Jahren
-    (§ 38 Abs 3 und 6 MilStG). -/
+    **Antwort:** Ja. Die Furcht steht dann einem verwerflichen Beweggrund gleich. Im Einsatz ist der Ungehorsam schwerer Ungehorsam,
+    und der Rahmen ist ein bis fünf Jahre statt sechs Monate bis fünf Jahre (§§ 14 und 38 Abs 2 und 6 MilStG). -/
 theorem frage_einsatz_furcht :
-    einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 (verwerflich .nein true .ja) .nein false .nein false = .bisZu 36 := by decide
+    einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 (verwerflich .nein true .ja) .nein false .nein false = .vonBis 12 60 := by decide
 
 /-- **Frage:** Sie verabreden sich in Österreich mit einem einzigen Kameraden zum gemeinsamen Ungehorsam. Ist diese Verabredung schon
     strafbar?
