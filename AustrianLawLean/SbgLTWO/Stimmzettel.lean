@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht am 31. Dezember 2026 (Gesetzesnummer `10001107`), CC BY 4.0, und die ab 1. Jänner 2027 geltende
 Fassung nach LGBl. Nr. 142/2026. Dokumentnummern: § 58 `LSB40026622`, § 71 `LSB40026633`, § 72 `LSB40026634`, § 73
-`LSB40026636`, § 74 `LSB40026637`, § 96 `LSB40026659`, § 98 `LSB40026660`, § 100 `LSB40026661`.
+`LSB40026636`, § 74 `LSB40026637`, § 95 `LSB40026658`, § 96 `LSB40026659`, § 98 `LSB40026660`, § 100 `LSB40026661`.
 
 Zitate (wörtlich, Fassung bis 2026):
 * **§ 71 Satz 1:** „Der amtliche Stimmzettel ist gültig ausgefüllt, wenn aus ihm eindeutig zu erkennen ist, welche Partei der Wähler wählen wollte.“

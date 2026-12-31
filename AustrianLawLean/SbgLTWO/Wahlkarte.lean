@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht am 31. Dezember 2026 (Gesetzesnummer `10001107`), CC BY 4.0, und die ab 1. Jänner 2027 geltende
 Fassung nach LGBl. Nr. 142/2026. Dokumentnummern: § 33 `LSB40026600`, § 34 `LSB40026601`, § 35 `LSB40026602`, § 36
-`LSB40026603`, § 54a `LSB40026618`, § 55 `LSB40026619`, § 60 `LSB40026623`, § 64 `LSB40026627`.
+`LSB40026603`, § 54 `LSB40026617`, § 54a `LSB40026618`, § 55 `LSB40026619`, § 60 `LSB40026623`, § 64 `LSB40026627`.
 
 Zitate (wörtlich):
 * **§ 34 Abs 1:** „Wahlberechtigte, die voraussichtlich am Wahltag verhindert sein werden, ihre Stimme vor der zuständigen Wahlbehörde abzugeben, etwa wegen Ortsabwesenheit, aus gesundheitlichen Gründen oder wegen Aufenthalts im Ausland, haben Anspruch auf Ausstellung einer Wahlkarte.“
