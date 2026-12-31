@@ -8,7 +8,8 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Wien, Wiener Pflanzenschutzmittelgesetz (Gesetzesnummer `20000418`), § 5 in der Fassung `LWI40018439`
-(LGBl. Nr. 44/2026, seit 10. November 2026).
+(LGBl. Nr. 44/2026, seit 10. November 2026); davor `LWI40017157` (14. Dezember 2024 bis 9. November 2026, Inhalt und
+drei Jahre im selben Wortlaut, ohne die Sätze zur Umwandlung).
 
 Zitate (wörtlich):
 * **§ 5 Abs 2:** „Wer Pflanzenschutzmittel, die für die berufliche Verwenderin und den beruflichen Verwender zugelassen sind (§ 3
@@ -24,8 +25,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Beantwortet werden Anwendungen ab dem 10. November 2026 (Beginn der geltenden Fassung); für frühere geben die Fristfunktionen
-`offen`.
+Die Aufbewahrung wird für Anwendungen ab dem 14. Dezember 2024 beantwortet, davor `offen`. Die Sätze zur Umwandlung gelten seit
+dem 10. November 2026: Was vor dem 1. Jänner 2027 eingetragen wurde, ist nach ihnen nicht umzuwandeln; für eine Anwendung vor dem
+10. November 2026, die erst 2027 oder später eingetragen wird, ist die Frist `offen`.
 
 ## Rechtsprechung
 
@@ -68,6 +70,9 @@ open AustrianLawLean.Grundlagen (Datum)
 /-- Beginn der geltenden Fassung des § 5 (10. November 2026). -/
 def geltungsbeginn : Datum := ⟨2026, 11, 10⟩
 
+/-- Beginn der Fassung davor, mit denselben Sätzen zu Inhalt und Aufbewahrung (14. Dezember 2024). -/
+def fruehereFassungAb : Datum := ⟨2024, 12, 14⟩
+
 /-- **Wer Aufzeichnungen führen muss** (§ 5 Abs 2): wer ein für berufliche Verwender zugelassenes Mittel anwendet oder anwenden
     lässt.
 
@@ -103,16 +108,16 @@ def Eintrag.vollstaendig (e : Eintrag) : Bool :=
 
 /-- **Muss am Tag `t` noch aufbewahrt werden?** Zumindest drei Jahre; `eingetragen` ist der Tag der Eintragung. -/
 def aufzubewahren (anwendung eingetragen t : Datum) : Wertung :=
-  if Datum.lt anwendung geltungsbeginn then .offen
+  if Datum.lt anwendung fruehereFassungAb then .offen
   else if Datum.le t (anwendung.plusJahre 3) then .ja
   else if Datum.le t (eingetragen.plusJahre 3) then .offen
   else .nein
 
 /-- **Ist die Pflicht zur Umwandlung in das elektronische Format am Tag `t` noch nicht verletzt?** -/
 def umgewandeltRechtzeitig (direktElektronisch : Bool) (anwendung eingetragen t : Datum) : Wertung :=
-  if Datum.lt anwendung geltungsbeginn then .offen
-  else if Datum.lt eingetragen ⟨2027, 1, 1⟩ then .ja
+  if Datum.lt eingetragen ⟨2027, 1, 1⟩ then .ja
   else if direktElektronisch then .ja
+  else if Datum.lt anwendung geltungsbeginn then .offen
   else if anwendung.jahr < 2027 then .offen
   else if 2030 ≤ anwendung.jahr then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨anwendung.jahr + 1, 1, 31⟩ t
@@ -143,7 +148,8 @@ example : aufzeichnungspflichtig true false true = true ∧ aufzeichnungspflicht
 example : aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 1⟩ = .ja ∧
     aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 3⟩ = .offen ∧
     aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 4⟩ = .nein ∧
-    aufzubewahren ⟨2026, 11, 9⟩ ⟨2026, 11, 9⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
+    aufzubewahren ⟨2024, 12, 13⟩ ⟨2024, 12, 13⟩ ⟨2027, 1, 1⟩ = .offen ∧
+    aufzubewahren ⟨2024, 12, 14⟩ ⟨2024, 12, 14⟩ ⟨2027, 12, 14⟩ = .ja := by decide +kernel
 
 /-- Anwendung 2028, auf Papier: der 31. Jänner 2029 (Mittwoch) zählt noch. -/
 example : umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 31⟩ = .ja ∧
@@ -152,6 +158,7 @@ example : umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029
     umgewandeltRechtzeitig false ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ ⟨2030, 1, 1⟩ = .ja ∧
     umgewandeltRechtzeitig false ⟨2026, 12, 31⟩ ⟨2027, 1, 2⟩ ⟨2030, 1, 1⟩ = .offen ∧
     umgewandeltRechtzeitig false ⟨2030, 5, 2⟩ ⟨2030, 5, 2⟩ ⟨2030, 5, 3⟩ = .offen ∧
-    umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 10⟩ = .offen := by decide +kernel
+    umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 10⟩ = .ja ∧
+    umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2027, 1, 2⟩ ⟨2028, 2, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.WrPSMG.Aufzeichnungen
