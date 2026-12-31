@@ -31,7 +31,7 @@ def thema : Zeile → Thema
   | .vorbereitungslehrgang => .schuleAusbildung
 
 /-- § 70 Abs 2: am 20. Geburtstag ist das Lebensjahr vollendet, am Tag davor nicht. Sieht eine Kunstuniversität
-    wegen der Studieninhalte ein höheres Alter vor, ist es der 25. Geburtstag; ohne diese Erfordernis bleibt es bei
+    wegen der Studieninhalte ein höheres Alter vor, ist es der 25. Geburtstag; ohne dieses Erfordernis bleibt es bei
     20. -/
 theorem ug_vorbereitungslehrgang_alter_zeile :
     alter .vorbereitungslehrgang = 20 ∧
