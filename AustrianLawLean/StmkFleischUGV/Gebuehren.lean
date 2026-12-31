@@ -10,6 +10,11 @@ Verordnung in der Fassung der Verordnung LGBl. Nr. 120/2025, die § 2 Abs 2, § 
 in Kraft setzt (§ 6a Abs 3). Die Verordnung
 gilt ab 1. Jänner 2024 (§ 6); die Beträge der Jahre 2024 und 2025 sind hier nicht modelliert (sie geben `nichtImModell`).
 
+**Nur 2026, nur Landestarif.** Nach § 2 Abs 3 des Steiermärkischen Fleischuntersuchungsgebührengesetzes 2007 ändern sich die Beträge mit
+Beginn eines Kalenderjahres nach dem Verbraucherpreisindex (`StmkFleischUGG.Gesetz.angepasst`). Für 2027 ist nichts geprüft: ab dem
+1. Jänner 2027 geben die Funktionen `nichtImModell`. Setzt die Bundesministerin oder der Bundesminister die Gebühr eines Betriebs nach
+§ 64 Abs 4 LMSVG fest, gilt diese Verordnung dafür nicht (§ 2 Abs 1 des Gesetzes): Ergebnis `bundesverordnung`.
+
 Keine Rechtsauskunft. Siehe README.
 
 ## Zitate (wörtlich aus dem RIS)
@@ -27,8 +32,9 @@ Keine Entscheidung zu dieser Verordnung gefunden: Titelabfrage im RIS-Index vom 
 
 ## Geltungsbeginn
 
-Beträge und Zeitregeln gelten in der Fassung seit dem 1. Jänner 2026 (`betragsFassungGilt`). Für davor geben die Funktionen mit Stichtag `nichtImModell`:
-die Beträge der Fassungen LGBl. Nr. 150/2024 und 73/2025 sind nicht gesichtet.
+Die Beträge und Zeitregeln dieser Fassung gelten seit dem 1. Jänner 2026 und sind hier für das Jahr 2026 gerechnet (`betragsFassungGilt`).
+Für davor und danach geben die Funktionen `nichtImModell`: 2025 galten andere Beträge (36,40 Euro erste Einheit, `LST40033521`), für 2027
+steht die Valorisierung aus. § 2 Abs 1 Z 10 und Abs 8 sowie § 4 Abs 4 gelten seit dem 18. September 2025 (§ 6a Abs 2).
 
 ## Befunde
 
@@ -38,48 +44,55 @@ die Beträge der Fassungen LGBl. Nr. 150/2024 und 73/2025 sind nicht gesichtet.
   nicht geregelt (`offen`).
 * **Die Viertelstunden decken die Zeit bis auf höchstens fünf Minuten und überschreiten sie um höchstens neun (`viertelstunden_deckt`,
   `viertelstunden_ueberschuss`).** Eine angefangene Viertelstunde zählt nur mit mehr als fünf Minuten Rest.
-* **Die Rüstzeit von zehn Minuten geht vor der Rundung in die Zeit ein (`zeitgebuehr`).**
+* **Die Rüstzeit von zehn Minuten geht vor der Rundung in die Zeit ein (`zeitgebuehr`), aber nur bei § 3 Abs 1 Z 1 bis 3.** Bei
+  Probenahmen, Wartezeiten und der mobilen Schlachtung (Z 4 bis 6) zählt sie nicht (`zeitgebuehrOhneRuestzeit`).
+* **Mehr als sechs Einheiten nur mit Schlachttieruntersuchung sind `offen`:** § 3 Abs 1 Z 1 nennt die Schlachttier- und
+  Fleischuntersuchung.
 
 **Annahmen (Lesarten):** (1) Die Eingabe `einheiten` zählt die Einheiten nach § 2 Abs 1; ihre Zusammensetzung aus Tierarten
 prüft das Modell nicht. (2) Die Viertelstunden-Regel (Abs 2 Satz 2) liest sich so, dass ein Rest von höchstens fünf Minuten keine
-Gebühr auslöst und ein längerer Rest die ganze Viertelstunde zählt. (3) Ein Samstag, der zugleich Feiertag ist, zählt als Sonn-
+Gebühr auslöst und ein längerer Rest die ganze Viertelstunde zählt. Die Untersuchungszeit wird je Vorgang gerundet. (3) Ein Samstag, der zugleich Feiertag ist, zählt als Sonn-
 und Feiertag (100 %), nicht als Samstag (50 %). (4) Der Samstag nach 19:30 Uhr zählt als Werktag-Nacht (100 %), weil § 3 Abs 5
 Z 1 nur den Samstag bis 19:30 Uhr nennt. (5) Die Zuschläge der Pauschale (§ 2 Abs 7) und der Zeitgebühr (§ 3 Abs 5) gelten nur,
 wenn die Untersuchung auf Verlangen erfolgt (`aufVerlangen`).
 
 ## Nicht modelliert
 
-§ 2 Abs 1 (die Zusammensetzung der Einheiten aus Tierarten), § 2 Abs 3 (was die Pauschale abgilt), § 2 Abs 6 (Pauschale bei
-vergeblichem Erscheinen, nur als Fall des Aufwandersatzes modelliert), § 2 Abs 8 (gemeinsame Untersuchung nach mobiler Schlachtung),
-§ 3 Abs 1 Z 2 bis 6 (andere Tierarten, Hygienekontrollen, Probenahmen, Wartezeiten des Betriebes, mobile Schlachtung), § 3 Abs 3
-(Dokumentationszeit der Hygienekontrollen), § 4 Abs 1 Z 3 bis 5 (Schafe, Ziegen, Farm- und Klauenwild je Tier; Geflügel und Kaninchen je 1000 bzw. 100
-Stück, bei angefangenen Mengen nicht geregelt), § 4 Abs 2 (Probenahme-Zuschlag mit Versandkosten) und § 4 Abs 4 (Endbeurteilung).
-§ 5 (Aufzeichnungen) ist keine Gebührenregel.
+§ 2 Abs 1 (die Zusammensetzung der Einheiten aus Tierarten), § 2 Abs 3 (was die Pauschale abgilt), § 3 Abs 3 Satz 3 (tatsächlicher
+Zeitaufwand bei Verstößen) und die Versand- und Untersuchungskosten nach § 4 Abs 2. § 5 (Aufzeichnungen) ist keine Gebührenregel.
 
 -/
 
--- Modultabelle: §§ 2 bis 4 Steiermärkische Fleischuntersuchungsgebühren-Verordnung 2024 | `pauschaleErgebnis`, `zeitgebuehr`, `aufwandersatz`, `rueckstandRind`
+-- Modultabelle: §§ 2 bis 4 Steiermärkische Fleischuntersuchungsgebühren-Verordnung 2024 | `pauschale_bundestarif`, `viertelstunden_deckt`, `halbeErste_spart_erste`
 
 namespace AustrianLawLean.StmkFleischUGV.Gebuehren
 
 open AustrianLawLean.Grundlagen (Datum)
 
-/-- Die Beträge gelten ab dem 1. Jänner 2026 (LGBl. Nr. 120/2025, § 6a Abs 3). -/
+/-- Die Beträge dieser Fassung sind für das Jahr 2026 gerechnet (§ 6a Abs 3; § 2 Abs 3 des Gesetzes für die Zeit danach). -/
 def betragsFassungGilt (stichtag : Datum) : Bool :=
-  Datum.le ⟨2026, 1, 1⟩ stichtag
+  Datum.le ⟨2026, 1, 1⟩ stichtag && Datum.lt stichtag ⟨2027, 1, 1⟩
 
-/-- Ergebnis einer Gebührenberechnung. `zeitgebuehr` ist keine Pauschale, sondern § 3 Abs 1 Z 1.
-`nichtImModell` heißt: Beträge dieser Fassung sind nicht im Modell. `offen`: Kombination nicht geregelt. -/
+/-- Ergebnis einer Gebührenberechnung. -/
 inductive Ergebnis where
   /-- Betrag in Cent. -/
   | betrag (cent : Nat)
-  /-- Mehr als sechs Einheiten in einem Schlachtvorgang (§ 3 Abs 1 Z 1). -/
+  /-- Mehr als sechs Einheiten in einem Schlachtvorgang (§ 3 Abs 1 Z 1): keine Pauschale. -/
   | zeitgebuehr
-  /-- Kombination aus § 2 Abs 4 und Abs 5 ist nicht geregelt. -/
+  /-- Vom Text nicht geregelte Kombination oder Menge. -/
   | offen
-  /-- Das Datum liegt vor 1. Jänner 2026: die Beträge sind nicht im Modell. -/
+  /-- Die Bundesministerin oder der Bundesminister setzt die Gebühr fest (§ 64 Abs 4 LMSVG). -/
+  | bundesverordnung
+  /-- Das Datum liegt nicht im Jahr 2026: die Beträge sind nicht im Modell. -/
   | nichtImModell
   deriving DecidableEq, Repr
+
+/-- Ein Betrag dieser Verordnung nur, wenn sie zeitlich und sachlich gilt. `bundesTarif`: die Gebühr des Betriebs ist nach § 64 Abs 4
+LMSVG vom Bund festgesetzt (§ 2 Abs 1 des Gesetzes). -/
+def nachVerordnung (stichtag : Datum) (bundesTarif : Bool) (e : Ergebnis) : Ergebnis :=
+  if bundesTarif then .bundesverordnung
+  else if betragsFassungGilt stichtag then e
+  else .nichtImModell
 
 /-- Die Tatsachen einer Pauschalberechnung. -/
 structure Pruefung where
@@ -89,6 +102,8 @@ structure Pruefung where
   hoechstensHaelfte : Bool
   /-- § 2 Abs 5: nur die Schlachttieruntersuchung, nicht die Fleischuntersuchung. -/
   nurSchlachttier : Bool
+  /-- Die Gebühr des Betriebs ist nach § 64 Abs 4 LMSVG vom Bund festgesetzt. -/
+  bundesTarif : Bool
 
 /-- Pauschale ohne Halbierung: § 2 Abs 2, 37,60 Euro für die erste Einheit, 14,20 Euro für jede Folgeeinheit bis zur sechsten. -/
 def grundbetrag (n : Nat) : Nat :=
@@ -98,25 +113,36 @@ def grundbetrag (n : Nat) : Nat :=
 def halbeErste (n : Nat) : Nat :=
   if n = 0 then 0 else 1880 + 1420 * (n - 1)
 
-/-- Die Pauschalgebühr nach §§ 2 und 3 Abs 1 Z 1. Die Beträge stehen in §§ 2 Abs 2, 2 Abs 4 und 2 Abs 5. -/
+/-- Die Pauschalgebühr nach § 2 Abs 2, 4 und 5; ab der siebten Einheit die Zeitgebühr (§ 3 Abs 1 Z 1). -/
 def pauschaleErgebnis (stichtag : Datum) (p : Pruefung) : Ergebnis :=
-  if betragsFassungGilt stichtag = false then .nichtImModell
-  else if 6 < p.einheiten then .zeitgebuehr
-  else if p.hoechstensHaelfte && p.nurSchlachttier then .offen
-  else if p.nurSchlachttier then .betrag (grundbetrag p.einheiten / 2)
-  else if p.hoechstensHaelfte then .betrag (halbeErste p.einheiten)
-  else .betrag (grundbetrag p.einheiten)
+  nachVerordnung stichtag p.bundesTarif <|
+    if 6 < p.einheiten then (if p.nurSchlachttier then .offen else .zeitgebuehr)
+    else if p.hoechstensHaelfte && p.nurSchlachttier then .offen
+    else if p.nurSchlachttier then .betrag (grundbetrag p.einheiten / 2)
+    else if p.hoechstensHaelfte then .betrag (halbeErste p.einheiten)
+    else .betrag (grundbetrag p.einheiten)
+
+/-- Pauschale bei vergeblichem Erscheinen des Aufsichtsorgans (§ 2 Abs 6): die für die erste Einheit. -/
+def vergeblichesErscheinen (stichtag : Datum) (bundesTarif : Bool) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif (.betrag 3760)
+
+/-- Gemeinsame Untersuchung nach mobiler Schlachtung (§ 2 Abs 8): die Hälfte der Folgepauschale. -/
+def mobileGemeinsam (stichtag : Datum) (bundesTarif : Bool) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif (.betrag (1420 / 2))
 
 /-- Anzahl der Viertelstunden nach § 3 Abs 2: eine angefangene Viertelstunde zählt nur, wenn ihr Rest über fünf Minuten liegt.
 Lesart, siehe Befunde. -/
 def viertelstunden (minuten : Nat) : Nat :=
   minuten / 15 + (if 5 < minuten % 15 then 1 else 0)
 
-/-- Zeitgebühr je Untersuchungsorgan nach § 3 Abs 1 Z 1 bis 3, Abs 2 (24,80 Euro je angefangene Viertelstunde)
-mit der Rüstzeit von zehn Minuten (§ 3 Abs 4). -/
-def zeitgebuehr (stichtag : Datum) (organe untersuchungMinuten : Nat) : Ergebnis :=
-  if betragsFassungGilt stichtag = false then .nichtImModell
-  else .betrag (organe * (2480 * viertelstunden (untersuchungMinuten + 10)))
+/-- Zeitgebühr nach § 3 Abs 1 Z 1 bis 3, je Organ 24,80 Euro je angefangene Viertelstunde, mit der Rüstzeit von zehn Minuten
+(§ 3 Abs 4). -/
+def zeitgebuehr (stichtag : Datum) (bundesTarif : Bool) (organe untersuchungMinuten : Nat) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif (.betrag (organe * (2480 * viertelstunden (untersuchungMinuten + 10))))
+
+/-- Zeitgebühr nach § 3 Abs 1 Z 4 bis 6 (Probenahmen, Wartezeiten des Betriebes, mobile Schlachtung): ohne Rüstzeit. -/
+def zeitgebuehrOhneRuestzeit (stichtag : Datum) (bundesTarif : Bool) (organe minuten : Nat) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif (.betrag (organe * (2480 * viertelstunden minuten)))
 
 /-- Zuschlag auf Verlangen in Prozent (§ 2 Abs 7 und § 3 Abs 5) nach dem Zeitfenster der Untersuchung. -/
 inductive Zeitfenster where
@@ -142,37 +168,100 @@ def zuschlagAufVerlangen (aufVerlangen : Bool) (fenster : Zeitfenster) : Nat :=
 def mitZuschlag (prozent cent : Nat) : Nat := cent * (100 + prozent) / 100
 
 /-- Aufwandersatz nach § 4 Abs 3: 15,20 Euro je Untersuchungsorgan und Schlacht- oder Kontrollvorgang, bei § 2 Abs 5 die Hälfte. -/
-def aufwandersatz (organe : Nat) (nurSchlachttier : Bool) : Nat :=
-  if nurSchlachttier then organe * 760 else organe * 1520
+def aufwandersatz (stichtag : Datum) (bundesTarif : Bool) (organe : Nat) (nurSchlachttier : Bool) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif (.betrag (organe * if nurSchlachttier then 760 else 1520))
 
-/-- Zuschlag für Rückstandskontrollen bei Rindern und Einhufern, § 4 Abs 1 Z 1: 1,00 Euro je Tier. -/
-def rueckstandRind (tiere : Nat) : Nat := 100 * tiere
+/-- Tierarten des Zuschlags für Rückstandskontrollen (§ 4 Abs 1). -/
+inductive Tier where
+  /-- Rinder und Einhufer (Z 1). -/
+  | rindOderEinhufer
+  /-- Schweine (Z 2). -/
+  | schwein
+  /-- Schafe, Ziegen, Farm- und Klauenwild aus freier Wildbahn (Z 3). -/
+  | schafZiegeWild
+  /-- Hühner und Wildgeflügel (Z 4 lit a). -/
+  | huhn
+  /-- Puten (Z 4 lit b). -/
+  | pute
+  /-- Kaninchen und Hasenartige (Z 5). -/
+  | kaninchen
 
-/-- Zuschlag für Rückstandskontrollen bei Schweinen, § 4 Abs 1 Z 2: 0,30 Euro je Tier. -/
-def rueckstandSchwein (tiere : Nat) : Nat := 30 * tiere
+/-- Satz in Cent je Mengeneinheit und die Größe der Mengeneinheit (§ 4 Abs 1). -/
+def rueckstandSatz : Tier → Nat × Nat
+  | .rindOderEinhufer => (100, 1)
+  | .schwein => (30, 1)
+  | .schafZiegeWild => (40, 1)
+  | .huhn => (210, 1000)
+  | .pute => (210, 100)
+  | .kaninchen => (110, 100)
+
+/-- Zuschlag für Rückstandskontrollen (§ 4 Abs 1). Ergibt sich kein ganzer Centbetrag (angefangene 100 oder 1000 Stück), regelt der
+Text weder Anteil noch Rundung: `offen`. -/
+def rueckstandZuschlag (stichtag : Datum) (bundesTarif : Bool) (art : Tier) (stueck : Nat) : Ergebnis :=
+  let (cent, je) := rueckstandSatz art
+  nachVerordnung stichtag bundesTarif <|
+    if (cent * stueck) % je = 0 then .betrag (cent * stueck / je) else .offen
+
+/-- Fälle, in denen der Probenahme-Zuschlag zu tragen ist (§ 4 Abs 2 Z 1 bis 3). -/
+structure Probe where
+  /-- Z 1: Verdacht bestätigt und Schlachtkörper genussuntauglich. -/
+  bestaetigtUndUntauglich : Bool
+  /-- Z 2: weiterführende Untersuchung zur Abklärung von Rückständen (§ 11 Abs 2 FlUVO). -/
+  abklaerung : Bool
+  /-- Z 3: mikrobiologische Fleischuntersuchung außerhalb des Schlachthofes (§ 10 Abs 1 Z 1 FlUVO). -/
+  mikrobiologischAusserhalb : Bool
+
+/-- Zuschlag für Probenahmen (§ 4 Abs 2): 7,60 Euro je beprobtem Tier, ohne Versand- und Untersuchungskosten. -/
+def probenZuschlag (stichtag : Datum) (bundesTarif : Bool) (p : Probe) (tiere : Nat) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif <|
+    .betrag (if p.bestaetigtUndUntauglich || p.abklaerung || p.mikrobiologischAusserhalb then 760 * tiere else 0)
+
+/-- Endbeurteilung nach einer Untersuchung gemäß § 55 Abs 1 Z 2 LMSVG (§ 4 Abs 4): zusätzlich die Gebühr gemäß § 2 Abs 2 (Lesart:
+die der ersten Einheit) und die Hälfte des Aufwandersatzes. -/
+def endbeurteilung (stichtag : Datum) (bundesTarif : Bool) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif (.betrag (3760 + 1520 / 2))
 
 /-! ### Beispiele und Sätze -/
 
 /-- Eine Einheit: die volle Grundgebühr von 37,60 Euro. -/
-example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨1, false, false⟩ = .betrag 3760 := by decide
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨1, false, false, false⟩ = .betrag 3760 := by decide
 
 /-- Sechs Einheiten: 37,60 plus fünfmal 14,20 Euro, also 108,60 Euro. -/
-example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨6, false, false⟩ = .betrag 10860 := by decide
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨6, false, false, false⟩ = .betrag 10860 := by decide
 
-/-- Sieben Einheiten sind keine Pauschale mehr (§ 3 Abs 1 Z 1). -/
-example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨7, false, false⟩ = .zeitgebuehr := by decide
+/-- Sieben Einheiten sind keine Pauschale mehr; nur mit Schlachttieruntersuchung ist es `offen`. -/
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨7, false, false, false⟩ = .zeitgebuehr
+    ∧ pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨7, false, true, false⟩ = .offen := by decide
 
-/-- Vor 1. Jänner 2026 gibt die Funktion keinen Betrag aus. -/
-example : pauschaleErgebnis ⟨2025, 12, 31⟩ ⟨1, false, false⟩ = .nichtImModell := by decide
+/-- Gerechnet ist vom 1. Jänner bis 31. Dezember 2026. -/
+example : pauschaleErgebnis ⟨2025, 12, 31⟩ ⟨1, false, false, false⟩ = .nichtImModell
+    ∧ pauschaleErgebnis ⟨2026, 1, 1⟩ ⟨1, false, false, false⟩ = .betrag 3760
+    ∧ pauschaleErgebnis ⟨2026, 12, 31⟩ ⟨1, false, false, false⟩ = .betrag 3760
+    ∧ pauschaleErgebnis ⟨2027, 1, 1⟩ ⟨1, false, false, false⟩ = .nichtImModell := by decide
+
+/-- Beim Bundestarif liefert keine Pauschale einen Landesbetrag, für jeden Tag und jede Eingabe. -/
+theorem pauschale_bundestarif (d : Datum) (n : Nat) (a b : Bool) :
+    pauschaleErgebnis d ⟨n, a, b, true⟩ = .bundesverordnung := by
+  rfl
+
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨1, false, false, true⟩ = .bundesverordnung :=
+  pauschale_bundestarif _ _ _ _
 
 /-- Beide Halbierungen zusammen sind nicht geregelt. -/
-example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨2, true, true⟩ = .offen := by decide
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨2, true, true, false⟩ = .offen := by decide
 
 /-- Nur die Schlachttieruntersuchung: die Hälfte der ganzen Pauschale. -/
-example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨2, false, true⟩ = .betrag 2590 := by decide
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨2, false, true, false⟩ = .betrag 2590 := by decide
 
-/-- Eine Pauschale von 40 Minuten Untersuchung mit Rüstzeit (50 Minuten) ergibt drei Viertelstunden zu 24,80 Euro. -/
-example : zeitgebuehr ⟨2026, 3, 1⟩ 1 40 = .betrag 7440 := by decide
+/-- Vergebliches Erscheinen 37,60 Euro; gemeinsame Untersuchung nach mobiler Schlachtung 7,10 Euro. -/
+example : vergeblichesErscheinen ⟨2026, 3, 1⟩ false = .betrag 3760 ∧ mobileGemeinsam ⟨2026, 3, 1⟩ false = .betrag 710 := by
+  decide
+
+/-- 40 Minuten: mit Rüstzeit drei Viertelstunden (74,40 Euro), ohne Rüstzeit ebenfalls drei (Rest zehn Minuten); bei 35 Minuten
+mit Rüstzeit drei, ohne zwei. -/
+example : zeitgebuehr ⟨2026, 3, 1⟩ false 1 40 = .betrag 7440 ∧ zeitgebuehrOhneRuestzeit ⟨2026, 3, 1⟩ false 1 40 = .betrag 7440
+    ∧ zeitgebuehr ⟨2026, 3, 1⟩ false 1 35 = .betrag 7440 ∧ zeitgebuehrOhneRuestzeit ⟨2026, 3, 1⟩ false 1 35 = .betrag 4960 := by
+  decide
 
 /-- Die Pauschale mit einem Samstagszuschlag von 50 Prozent: 37,60 Euro werden 56,40 Euro. -/
 example : mitZuschlag (zuschlagAufVerlangen true .samstagTag) 3760 = 5640 := by decide
@@ -182,6 +271,8 @@ theorem grundbetrag_monoton (n : Nat) : grundbetrag n ≤ grundbetrag (n + 1) :=
   unfold grundbetrag
   split <;> split <;> omega
 
+example : grundbetrag 5 ≤ grundbetrag 6 := grundbetrag_monoton 5
+
 /-- Die Halbierung nur der ersten Einheit spart genau 18,80 Euro, unabhängig von der Zahl der Einheiten. -/
 theorem halbeErste_spart_erste (n : Nat) (h : 1 ≤ n) : grundbetrag n - halbeErste n = 1880 := by
   unfold grundbetrag halbeErste
@@ -189,15 +280,21 @@ theorem halbeErste_spart_erste (n : Nat) (h : 1 ≤ n) : grundbetrag n - halbeEr
   simp [h0]
   omega
 
-/-- Die Viertelstunden decken die Zeit bis auf höchstens fünf Minuten, bevor sie gezählt werden. -/
+example : grundbetrag 3 - halbeErste 3 = 1880 := halbeErste_spart_erste 3 (by decide)
+
+/-- Die Viertelstunden decken die Zeit bis auf höchstens fünf Minuten. -/
 theorem viertelstunden_deckt (m : Nat) : m ≤ 15 * viertelstunden m + 5 := by
   unfold viertelstunden
   split <;> omega
+
+example : 20 ≤ 15 * viertelstunden 20 + 5 := viertelstunden_deckt 20
 
 /-- Die gezählte Zeit überschreitet die Untersuchungszeit um höchstens neun Minuten. -/
 theorem viertelstunden_ueberschuss (m : Nat) : 15 * viertelstunden m ≤ m + 9 := by
   unfold viertelstunden
   split <;> omega
+
+example : 15 * viertelstunden 6 = 6 + 9 := by decide
 
 /-- Längere Untersuchungen kosten nie weniger Viertelstunden. -/
 theorem viertelstunden_monoton (m : Nat) :
@@ -205,13 +302,30 @@ theorem viertelstunden_monoton (m : Nat) :
   unfold viertelstunden
   split <;> split <;> omega
 
-/-- Der Aufwandersatz bei § 2 Abs 5 ist die Hälfte des vollen. -/
-theorem aufwandersatz_halb (organe : Nat) : aufwandersatz organe true * 2 = aufwandersatz organe false := by
-  unfold aufwandersatz
-  simp
-  omega
+example : viertelstunden 5 = 0 ∧ viertelstunden 6 = 1 ∧ viertelstunden 20 = 1 ∧ viertelstunden 21 = 2 := by decide
 
-/-- Ein Rind kostet 1,00 Euro Rückstandszuschlag, zehn Rinder 10,00 Euro. -/
-example : rueckstandRind 10 = 1000 := by decide
+/-- Aufwandersatz für zwei Organe 30,40 Euro, nur mit Schlachttieruntersuchung 15,20 Euro. -/
+example : aufwandersatz ⟨2026, 3, 1⟩ false 2 false = .betrag 3040 ∧ aufwandersatz ⟨2026, 3, 1⟩ false 2 true = .betrag 1520 := by
+  decide
+
+/-- Zehn Rinder 10,00 Euro, 1000 Hühner 2,10 Euro, 100 Puten 2,10 Euro, 100 Kaninchen 1,10 Euro, ein Schaf 0,40 Euro, ein Schwein
+0,30 Euro; 150 Kaninchen 1,65 Euro, ein einzelnes Huhn ist `offen`. -/
+example : rueckstandZuschlag ⟨2026, 3, 1⟩ false .rindOderEinhufer 10 = .betrag 1000
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .huhn 1000 = .betrag 210
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .pute 100 = .betrag 210
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .kaninchen 100 = .betrag 110
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .schafZiegeWild 1 = .betrag 40
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .schwein 1 = .betrag 30
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .kaninchen 150 = .betrag 165
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .huhn 1 = .offen := by decide
+
+/-- Der Probenahme-Zuschlag fällt nur in einem der drei Fälle an. -/
+example : probenZuschlag ⟨2026, 3, 1⟩ false ⟨false, false, false⟩ 2 = .betrag 0
+    ∧ probenZuschlag ⟨2026, 3, 1⟩ false ⟨true, false, false⟩ 2 = .betrag 1520
+    ∧ probenZuschlag ⟨2026, 3, 1⟩ false ⟨false, true, false⟩ 1 = .betrag 760
+    ∧ probenZuschlag ⟨2026, 3, 1⟩ false ⟨false, false, true⟩ 1 = .betrag 760 := by decide
+
+/-- Endbeurteilung: 37,60 und 7,60 Euro. -/
+example : endbeurteilung ⟨2026, 3, 1⟩ false = .betrag 4520 := by decide
 
 end AustrianLawLean.StmkFleischUGV.Gebuehren
