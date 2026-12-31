@@ -737,6 +737,7 @@ import AustrianLawLean.ARGV.HandelUndErzeugung
 import AustrianLawLean.ARGV.Industrie
 import AustrianLawLean.ARGV.VerkehrUndDienste
 import AustrianLawLean.ARGV.Zeitfenster
+import AustrianLawLean.ArzneibuchG.Pflichten
 import AustrianLawLean.ASchG.Arbeitgeberpflichten
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Arbeitsraeume
@@ -1081,6 +1082,9 @@ import AustrianLawLean.AVRAG.Kuendigungsschutz15
 import AustrianLawLean.AVRAG.Pflegekarenz14c
 import AustrianLawLean.AVRAG.Sterbebegleitung15a
 import AustrianLawLean.AVRAG.Weiterbildung
+import AustrianLawLean.AWEG.Einfuhr
+import AustrianLawLean.AWEG.Meldung
+import AustrianLawLean.AWEG.Strafen
 import AustrianLawLean.AWG.Abfallbegriff
 import AustrianLawLean.AWG.Ausstufung
 import AustrianLawLean.AWG.Betrieb
@@ -2496,6 +2500,7 @@ import AustrianLawLean.Fragen.ArbeitsprozessGeld
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
 import AustrianLawLean.Fragen.ArbeitszeitImAlltag
 import AustrianLawLean.Fragen.Arzneimittel
+import AustrianLawLean.Fragen.Arzneiwaren
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.AStGStellen
 import AustrianLawLean.Fragen.AsvgAltfaelle
