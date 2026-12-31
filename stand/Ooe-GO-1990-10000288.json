@@ -792,6 +792,191 @@
       "historisch": [
         "LOO40002354"
       ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LOO40019372",
+      "hash": "sha256:e9f649cbb493351a07ae338d27270e8ee8ecac36e644d98b6f14cb5ca2468a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Bezuege.lean"
+      ],
+      "historisch": [
+        "LOO40019371"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40019332",
+      "hash": "sha256:225ceb123bf3185a02b00e1962603200da539494b22b1dd07889338d08ede593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO40027106",
+      "hash": "sha256:00b90d9f3e2c07bbb9437d1cdad80d1c29c53fd9e688843781a9b49c68c8c8da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LOO40026264",
+      "hash": "sha256:9c013b11d6cd397d4279514e89ee308e42e68f3544176fc2ea53619eed875ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+      ],
+      "historisch": [
+        "LOO40008242"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LOO40027107",
+      "hash": "sha256:b52bc8c13c0fcf08070177d0a9fe5ded98ba4e35b5712239cc9cfe0870a8a683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean",
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+      ],
+      "historisch": [
+        "LOO40019983"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LOO40026265",
+      "hash": "sha256:6fea249f48a40c925d6e3f4ec6c265e2e33bf61e8e2ac5cdd3d2eef55a22db28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+      ],
+      "historisch": [
+        "LOO40019342"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LOO40019984",
+      "hash": "sha256:1dabc01883430be6c986d8d93a50ce2cdf1c96b8631d37dafd294c87d60878cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LOO12003770",
+      "hash": "sha256:46ef811f1a8f8a4291658b3b31973973d7ea846045d66e746b9209df95e20354",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "LOO40026266",
+      "hash": "sha256:19927ec71332ee3bb082623f9635730d60d9b87511f4b3c1145267c28b533803",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+      ],
+      "historisch": [
+        "LOO40008246"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "LOO40020000",
+      "hash": "sha256:201bbcf959eade142dfbd310e3ca79836ca3f2fa123838dcb6c188c005449e54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Geschaeftsgang.lean"
+      ],
+      "historisch": [
+        "LOO40019349"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. GO 1990 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. GO 1990 §56",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. GO 1990 §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Zustaendigkeit.lean"
+      ]
     }
   ]
 }

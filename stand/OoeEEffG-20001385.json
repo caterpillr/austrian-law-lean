@@ -1,0 +1,79 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001385",
+  "indizes": [
+    "80 Elektrizität"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeEEffG",
+      "gesetzesnummer": "20001385",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40026762",
+      "hash": "sha256:e50495e90135cb3cb13224030b0da984577d8ffdf5c3d3ce00835f516d706173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "OoeEEffG",
+      "gesetzesnummer": "20001385",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40026763",
+      "hash": "sha256:acae0406ccbcdbb48c6367974a61a2813f9edd612f055f14cdaec50e01901a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "OoeEEffG",
+      "gesetzesnummer": "20001385",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40026774",
+      "hash": "sha256:7ff191a2d117bbfda7fb4ebca1179f266f31cc1eb686ccd0c2000a31a5f4dad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "OoeEEffG",
+      "gesetzesnummer": "20001385",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40026776",
+      "hash": "sha256:4d98f42cbfe879e01c40ae322b245094f4ba653435880a7df2231b9fce243b01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "OoeEEffG",
+      "gesetzesnummer": "20001385",
+      "land": "Oberösterreich",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "LOO40026777",
+      "hash": "sha256:f3dde1aa43fdba77fbd070f1e6e4208b49e8a5e461a5dddd199670d08ced5894",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
+      ]
+    }
+  ]
+}

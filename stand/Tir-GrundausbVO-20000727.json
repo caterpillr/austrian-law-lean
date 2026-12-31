@@ -1,0 +1,51 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000727",
+  "indizes": [
+    "2400 Gemeindebedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir-Gemeinde-GrundausbVO",
+      "land": "Tirol",
+      "gesetzesnummer": "20000727",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40041025",
+      "hash": "sha256:508fba01918a4f113ad8395293d7f5264320fa10c7d3875fadd7c8a6b3b3126a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Wartefrist.lean"
+      ]
+    },
+    {
+      "kurz": "Tir-Gemeinde-GrundausbVO",
+      "land": "Tirol",
+      "gesetzesnummer": "20000727",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40041034",
+      "hash": "sha256:508fba01918a4f113ad8395293d7f5264320fa10c7d3875fadd7c8a6b3b3126a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Wartefrist.lean"
+      ]
+    },
+    {
+      "kurz": "Tir-Gemeinde-GrundausbVO",
+      "land": "Tirol",
+      "gesetzesnummer": "20000727",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40041043",
+      "hash": "sha256:508fba01918a4f113ad8395293d7f5264320fa10c7d3875fadd7c8a6b3b3126a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Wartefrist.lean"
+      ]
+    }
+  ]
+}

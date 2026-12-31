@@ -16,9 +16,9 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000190): �
 * **§ 41a Abs 2 lit c:** „die besonders sozial schutzbedürftig sind; als solche gelten Patienten, die von der
   Rezeptgebühr nach den sozialversicherungsrechtlichen Vorschriften befreit sind“
 
-**Betrag:** 7,82 Euro ist der Ausgangsbetrag; § 41a Abs 6 passt jährlich durch Verordnung an. Für 2026 gilt die
-Verordnung LGBl. Nr. 92/2025 (§ 1: ‚13,42 Euro pro Pflegetag‘). Sie nennt kein Ablaufdatum; eine Verordnung
-für 2027 wurde am 23. Dezember 2026 im RIS nicht gefunden, das Modell nennt für 2027 keinen Betrag.
+**Betrag:** 7,82 Euro ist der Ausgangsbetrag; § 41a Abs 6 passt jährlich durch Verordnung an. Kundgemacht:
+LGBl. Nr. 92/2025 (§ 1: ‚13,42 Euro pro Pflegetag‘, 2026) und LGBl. Nr. 111/2026 (KA-Gebühren- und Kostenbeitragsverordnung 2027,
+§ 6: ‚13,90 Euro pro Pflegetag‘, ab 1. Jänner 2027).
 
 **Offene Lesart (lit c):** ‚als solche gelten‘ kann die Gruppe abschließend bestimmen oder nur eine Vermutung
 neben anderen Fällen aufstellen. Wer von der Rezeptgebühr befreit ist, ist jedenfalls ausgenommen; ob sonst
@@ -34,7 +34,7 @@ dort `nein` ein).
 
 ## Geltungsbeginn
 
-Erfasst sind nur Pflegetage des Jahres 2026 (LGBl. Nr. 92/2025, in Kraft seit 1. Jänner 2026).
+Erfasst sind nur Pflegetage der Jahre 2026 (LGBl. Nr. 92/2025) und 2027 (LGBl. Nr. 111/2026).
 
 **Voraussetzung (ausgewiesene Annahme):** Die Krankenanstalt ist öffentlich oder eine gemeinnützige private. § 41a steht im
 Abschnitt über öffentliche Anstalten. Für private sagt § 59 lit h (`LTI40043632`): „Auf gemeinnützige private Krankenanstalten sind
@@ -85,6 +85,7 @@ open AustrianLawLean.Krankenanstalten.Kostenbeitrag
 /-- Der kundgemachte Betrag je Pflegetag in Cent nach Jahr. @key 20000190/p41a/abs6 -/
 def satzCent : Nat → Option Nat
   | 2026 => some 1342
+  | 2027 => some 1390
   | _ => none
 
 /-- § 41a Abs 1: höchstens 28 Tage je Kalenderjahr. -/
@@ -160,7 +161,9 @@ example : (37576 : Nat) ≤ 37576 :=
   tirol_hoechstens_2026 musterPflicht musterAusnahmen false 40 0 37576 (by decide)
 example : betrag 2026 musterPflicht musterAusnahmen false 1 27 = .cent 1342 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 28 = .cent 0 := by decide
-example : betrag 2027 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
+/-- 2027: 13,90 Euro je Tag, höchstens 28 Tage; für 2028 ist kein Betrag erfasst. -/
+example : betrag 2027 musterPflicht musterAusnahmen false 40 0 = .cent 38920 ∧
+    betrag 2028 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : betrag 2025 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : betrag 2026 musterPflicht musterAusnahmen true 3 0 = .cent 0 := by decide
 /-- Für nicht erfasste Jahre sagt das Modell auch bei Minderjährigen nichts. -/

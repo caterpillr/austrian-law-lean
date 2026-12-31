@@ -49,6 +49,8 @@ Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Krnt 2000 §57“: 
 
 ## Nicht modelliert
 
+* Die Schonzeiten der Durchführungsverordnung (§ 6). Ihre Änderung durch LGBl. Nr. 73/2026 (kundgemacht am 19. November
+  2026: Saatgans, Nilgans, Rackelhuhn, Damwild, Muffelwild) berührt daher keine Funktion dieser Datei.
 * § 52 außer der Anzeige nach Abs 4 (Ausnahmen), § 55a und § 56 (wildökologischer Raumplan, Abschussrichtlinien), § 57b, § 72.
 * Die übrigen Stellen der gelesenen Paragraphen sind unten mit Grund genannt.
 

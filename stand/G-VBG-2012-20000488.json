@@ -930,7 +930,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/TirGVBG/Ueberstundenpauschale.lean",
         "AustrianLawLean/TirGVBG/Vorrueckung.lean"
+      ],
+      "historisch": [
+        "LTI40045385"
       ]
     },
     {
@@ -1489,6 +1493,124 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/TirGVBG/Erfahrungsanstieg.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "92a",
+      "dokumentnummer": "LTI40038525",
+      "hash": "sha256:cebf28eb58e8426ff01460b6063527c32f358d5c79c19b40b3f1c3647a916374",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Sabbatical.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "LTI40045392",
+      "hash": "sha256:7685bcca8a78f80d90e911a1e729360b9832baf83bc3cc6301c52096fc8d6213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Ueberstundenpauschale.lean"
+      ],
+      "historisch": [
+        "LTI40041637"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40047855",
+      "hash": "sha256:f6b3a45a8390dd1a909ac454526cf9bdf1c219dafc5d40a1ba1e717a2b454aad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Grundausbildung.lean"
+      ],
+      "historisch": [
+        "LTI40043223"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LTI40049687",
+      "hash": "sha256:018c4a674a4e3bc24fe7d0be8395c742a714b7bbcae3b284e7482b2403311493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Wohnungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40049688",
+      "hash": "sha256:37558e1737eaf6cf1f842d26ccf9f3065b7cf89fa37b50aa0ecce22ce1d4fd74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Wohnungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LTI40052240",
+      "hash": "sha256:b00a54acc38bb65c3030d8845abb664ec5cbe3261b5bd53d7fb08f7c98984c5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Wohnungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LTI40049413",
+      "hash": "sha256:a7c36ba9989442f23bc431f6509f0d46b4f2386b26df4e059cf40d2ad407e5c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Paedagogik.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "LTI40051664",
+      "hash": "sha256:e2f4a4015d583386c3d28ee8c8fdb90530bee9bd946f7ffa35ac6f6fbbdb2536",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Paedagogik.lean"
       ]
     }
   ],
