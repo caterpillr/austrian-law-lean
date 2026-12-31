@@ -26,6 +26,9 @@ Lesarten:
   Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist offen, ob § 33 Abs 2 AVG die Entscheidungsfrist der
   Behörde verschiebt; das Modell rechnet beide Enden (`Grundlagen.GrundverkehrFrist.endeMitOderOhne`) und gibt
   dazwischen ‚offen‘.
+* **Gefahr im Verzug und spätere Untersagung:** § 7a Abs 5 und § 10 Abs 4 Satz 1 erlauben die Vornahme ab Einlangen; wie sich das
+  zu einer Untersagung oder einem eingeleiteten Genehmigungsverfahren verhält, sagt der Satz nicht. Ab dem Tag der Reaktion ist
+  die Antwort `offen`.
 * **Verstreichen:** Am letzten Tag der acht Wochen ist die Frist noch nicht verstrichen; erst am Tag darauf.
 * **Nichtuntersagung:** Ist sie früher eingelangt, darf ab dem Tag des Einlangens gehandelt werden.
 * **Frühjahr 2020:** Berührt die Frist den Zeitraum 22. März bis 30. April 2020, ist nach dem rechnerischen Ende offen
@@ -59,8 +62,9 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 * `verstreichen_tag_56`: Am 56. Tag nach dem Einlangen darf die angezeigte Änderung noch nicht vorgenommen werden, am
   57. Tag schon (`verstrichen_tag_57`), wenn das 56-Tage-Ende auf einen Werktag fällt.
 * `untersagt_rechtzeitig_nie`: Eine innerhalb der acht Wochen untersagte Änderung darf nicht vorgenommen werden, außer
-  bei Gefahr im Verzug; eine verspätete Untersagung macht das frühere Handeln nicht unzulässig (`untersagt_verspaetet`).
-* `gefahr_im_verzug_sofort`: Bei Gefahr im Verzug darf schon ab dem Einlangen gehandelt werden.
+  bei Gefahr im Verzug (dann ab dem Tag der Untersagung offen); eine verspätete Untersagung macht das frühere Handeln nicht unzulässig (`untersagt_verspaetet`).
+* `gefahr_im_verzug_sofort`: Bei Gefahr im Verzug darf schon ab dem Einlangen gehandelt werden, solange nicht untersagt oder ein
+  Verfahren eingeleitet ist (`gefahr_und_untersagt_offen`).
 
 ## Nicht modelliert
 
@@ -68,12 +72,13 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 * § 7a Abs 6 und § 10 Abs 5: die Bestätigung eines Ziviltechnikers auf Verlangen der Behörde.
 * § 7a Abs 8 (Kosten, wie § 7 Abs 5).
 * § 10 Abs 2 Z 1 und 2 (Dokumentation an den Sicherheitsbeauftragten vorab und seine Stellungnahme).
-* § 8 Abs 1 verweist für die Wiedereröffnung auf „§ 10 Abs. 2“, obwohl die Verfahren nach §§ 7 und 8 heute in § 10 Abs 1
-  stehen; dieser Verweis wird nicht ausgewertet.
+* § 8 Abs 1 verweist für die Wiedereröffnung auf „§ 10 Abs. 2“, obwohl die Verfahren nach §§ 7 und 8 seit BGBl. I Nr. 111/2010
+  in § 10 Abs 1 stehen (mutmaßlicher Verweisfehler, siehe die Fehlerseite); dieser Verweis wird nicht ausgewertet.
 * Abweichungen von Nebenbestimmungen im Betrieb (§ 10 Abs 1): Ob auch sie wesentlich sein müssen, sagt der Satzbau nicht; für
   den gemischten Fall antwortet das Modell `offen`.
 * Die Frage, ob eine Änderung wesentlich ist (Wertung), die Kriterien dafür.
 
+@nicht-modelliert 20004722/p7a/abs6/satz2: Bestätigung auf Verlangen der Behörde, ohne Frist und Betrag
 @nicht-modelliert 20004722/p10/abs3: Untersagung binnen acht Wochen: die Frist wirkt über die Vornahme (Abs 4), die Mitteilung und Kopie an die Einsatzdienste hat keine eigene Rechtsfolge
 @nicht-modelliert 20004722/p7a/abs2: Genehmigungsmaßstab (Anforderungen und Stand der Technik) und Ermittlungsverfahren
 @nicht-modelliert 20004722/p7a/abs4: Beilagen zum Antrag und zur Anzeige
@@ -208,13 +213,26 @@ def reaktion (eingelangt : Datum) (u : Option Datum) (tag : Datum) : Wertung :=
     | .ja => .nein
     | _ => if Datum.lt tag u then .ja else .offen
 
+/-- Ist bis zum Tag `tag` eine Reaktion der Behörde (Untersagung oder Verfahrenseinleitung) am Tag `u` erfolgt? -/
+def reagiert (u : Option Datum) (tag : Datum) : Bool :=
+  match u with
+  | none => false
+  | some u => Datum.le u tag
+
+/-- Ein Tag vor dem Einlangen der Anzeige (Untersagung, Verfahren, Nichtuntersagung) ist unmöglich. -/
+def vorEingang (a : Anzeige) (u : Option Datum) : Bool :=
+  match u with
+  | none => false
+  | some u => Datum.lt u a.eingelangt
+
 /-- § 7a Abs 5 und § 10 Abs 4: Darf die angezeigte Änderung am Tag `tag` vorgenommen werden? Bei Gefahr im Verzug ab dem
-Einlangen; sonst nur ohne rechtzeitige Untersagung und ohne rechtzeitig eingeleitetes Genehmigungsverfahren, nach
+Einlangen, nach einer Untersagung oder Einleitung offen; sonst nur ohne rechtzeitige Untersagung und ohne rechtzeitig eingeleitetes Genehmigungsverfahren, nach
 Verstreichen der acht Wochen oder früher nach Einlangen der Nichtuntersagung.
 @key 20004722/p7a/abs5
 @key 20004722/p10/abs4 -/
 def vornahmeErlaubt (a : Anzeige) (tag : Datum) : Option Wertung :=
-  if fassungModelliert tag && fassungModelliert a.eingelangt then
+  if fassungModelliert tag && fassungModelliert a.eingelangt &&
+      !(vorEingang a a.untersagt || vorEingang a a.verfahrenEingeleitet || vorEingang a a.nichtuntersagung) then
     some (
       if Datum.lt tag a.eingelangt then .nein
       else
@@ -224,7 +242,10 @@ def vornahmeErlaubt (a : Anzeige) (tag : Datum) : Option Wertung :=
         let ohneGefahr : Wertung :=
           (reaktion a.eingelangt a.untersagt tag).und
             ((reaktion a.eingelangt a.verfahrenEingeleitet tag).und abgewartet)
-        a.gefahrImVerzug.oder ohneGefahr)
+        let gefahr : Wertung :=
+          if reagiert a.untersagt tag || reagiert a.verfahrenEingeleitet tag then a.gefahrImVerzug.und .offen
+          else a.gefahrImVerzug
+        gefahr.oder ohneGefahr)
   else
     none
 
@@ -313,10 +334,22 @@ theorem instandhaltung_erheblich_genehmigung :
 theorem betrieb_gemischt_offen :
     weg t .inBetrieb (v .ja .nein .ja .ja) = .offen ∧ weg t .inBetrieb (v .nein .ja .ja .ja) = .offen := by decide
 
-/-- Bei Gefahr im Verzug darf ab dem Einlangen gehandelt werden, auch bei Untersagung (Wortlaut Abs 5 Satz 1). -/
+/-- Bei Gefahr im Verzug darf ab dem Einlangen gehandelt werden (Wortlaut Abs 5 Satz 1). -/
 theorem gefahr_im_verzug_sofort :
     vornahmeErlaubt { a with gefahrImVerzug := .ja } ⟨2026, 3, 4⟩ = some .ja ∧
     vornahmeErlaubt { a with gefahrImVerzug := .ja } ⟨2026, 3, 3⟩ = some .nein := by decide
+
+/-- Untersagt die Behörde am 20. März 2026, ist es trotz Gefahr im Verzug ab diesem Tag offen, davor noch erlaubt; ebenso nach
+    einem eingeleiteten Genehmigungsverfahren; eine Untersagung vor dem Einlangen ist unmöglich. -/
+theorem gefahr_und_untersagt_offen :
+    vornahmeErlaubt { a with gefahrImVerzug := .ja, untersagt := some ⟨2026, 3, 20⟩ } ⟨2026, 3, 19⟩ = some .ja ∧
+    vornahmeErlaubt { a with gefahrImVerzug := .ja, untersagt := some ⟨2026, 3, 20⟩ } ⟨2026, 3, 20⟩ = some .offen ∧
+    vornahmeErlaubt { a with gefahrImVerzug := .ja, verfahrenEingeleitet := some ⟨2026, 3, 20⟩ } ⟨2026, 4, 1⟩ = some .offen ∧
+    vornahmeErlaubt { a with gefahrImVerzug := .offen, untersagt := some ⟨2026, 3, 20⟩ } ⟨2026, 4, 1⟩ = some .offen ∧
+    vornahmeErlaubt { a with untersagt := some ⟨2026, 3, 3⟩ } ⟨2026, 4, 30⟩ = none ∧
+    vornahmeErlaubt { a with verfahrenEingeleitet := some ⟨2026, 3, 3⟩ } ⟨2026, 4, 30⟩ = none ∧
+    vornahmeErlaubt { a with nichtuntersagung := some ⟨2026, 3, 3⟩ } ⟨2026, 4, 30⟩ = none ∧
+    vornahmeErlaubt { a with nichtuntersagung := some ⟨2026, 3, 4⟩ } ⟨2026, 3, 4⟩ = some .ja := by decide
 
 /-- Frühjahr 2020: Nach dem rechnerischen Ende bleibt es offen. -/
 theorem fruehjahr_2020 :

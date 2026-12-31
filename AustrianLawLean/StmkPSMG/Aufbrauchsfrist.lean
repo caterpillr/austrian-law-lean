@@ -30,7 +30,7 @@ rechnet trotzdem erst ab der genannten Grenze. Ältere Fassungen sind nicht gele
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Titel „Steiermärkisches Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung
+Abgefragt im RIS (Titel ‚Steiermärkisches Pflanzenschutzmittelgesetz‘ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung
 mit diesem Gesetz als Fundstelle.
 
 ## Lesarten
@@ -116,10 +116,16 @@ def Mittel.imAufbrauch (m : Mittel) (t : Datum) : Wertung :=
     | .unbekannt => .offen
   | some e => oder (if m.registriert then .offen else .nein) (innerhalb e m.abweichung t)
 
-/-- § 3 Abs 3: eingetragen, oder nicht (mehr) eingetragen und noch in der Aufbrauchsfrist. -/
+/-- § 3 Abs 3: eingetragen, oder nicht (mehr) eingetragen und noch in der Aufbrauchsfrist. Ohne Abverkaufsfrist läuft eine
+    Aufbrauchsfrist nur, wenn das PSMG 2011 einen letzten Tag vorsieht; ist das unbekannt, ist es für ein nicht eingetragenes
+    Mittel offen. -/
 def Mittel.registerErfuellt (m : Mittel) (t : Datum) : Wertung :=
   match m.abverkaufsEnde with
-  | none => ofBool m.registriert
+  | none =>
+    match m.abweichung with
+    | .keine => ofBool m.registriert
+    | .bis d => oder (ofBool m.registriert) (innerhalb d (.bis d) t)
+    | .unbekannt => if m.registriert then .ja else .offen
   | some e => oder (if m.registriert then .offen else .nein) (innerhalb e m.abweichung t)
 
 /-- **Ob § 3 Abs 3 bis 5 der Verwendung nicht entgegensteht.** `ja` heißt nur: diese Absätze hindern nicht (Abs 1, 2 und 7 sind
@@ -203,6 +209,14 @@ example : ({ musterMittel with abverkaufsEnde := none } : Mittel).keinHindernis 
     ({ musterMittel with abweichung := .bis ⟨2026, 6, 30⟩ } : Mittel).keinHindernis ⟨2026, 12, 30⟩ = .nein := by
   decide +kernel
 
+/-- Nicht mehr eingetragen, keine Abverkaufsfrist, aber ein nach dem PSMG 2011 vorgesehener letzter Tag (30. 6. 2027): bis dahin
+    hindern Abs 3 bis 5 die Verwendung nicht, danach schon. Ist unbekannt, ob es einen gibt, ist es offen. -/
+example : ({ musterMittel with abverkaufsEnde := none, abweichung := .bis ⟨2027, 6, 30⟩ } : Mittel).keinHindernis ⟨2027, 6, 30⟩ = .ja ∧
+    ({ musterMittel with abverkaufsEnde := none, abweichung := .bis ⟨2027, 6, 30⟩ } : Mittel).keinHindernis ⟨2027, 7, 1⟩ = .nein ∧
+    ({ musterMittel with abverkaufsEnde := none, abweichung := .unbekannt } : Mittel).keinHindernis ⟨2026, 12, 30⟩ = .offen ∧
+    ({ musterMittel with abverkaufsEnde := none, abweichung := .unbekannt, registriert := true } : Mittel).registerErfuellt ⟨2026, 12, 30⟩ = .ja := by
+  decide +kernel
+
 /-- Eingetragen und Abverkaufsfrist abgelaufen: offen. Ohne Abverkaufsfrist, aber mit einem nach dem PSMG 2011 vorgesehenen und
     verstrichenen letzten Tag: nicht mehr lagern. -/
 example : ({ musterMittel with registriert := true } : Mittel).keinHindernis ⟨2027, 2, 2⟩ = .offen ∧
@@ -217,5 +231,14 @@ example : musterMittel.registerErfuellt ⟨2026, 12, 30⟩ = .ja :=
 
 example : musterMittel.lagern true ⟨2027, 2, 2⟩ = .unzulaessig :=
   lagern_nach_ablauf_unzulaessig musterMittel ⟨2027, 2, 2⟩ (by decide +kernel)
+
+/-- Grenztag 26. 11. 2015 und die einzelnen Fälle der Aufbrauchsfrist. -/
+example : innerhalb ⟨2015, 1, 1⟩ .keine ⟨2015, 11, 25⟩ = .offen ∧ innerhalb ⟨2015, 1, 1⟩ .keine ⟨2015, 11, 26⟩ = .ja ∧
+    (⟨false, none, .keine, true, .ja⟩ : Mittel).imAufbrauch ⟨2020, 1, 1⟩ = .ja ∧
+    (⟨false, none, .unbekannt, true, .ja⟩ : Mittel).imAufbrauch ⟨2020, 1, 1⟩ = .offen ∧
+    (⟨true, some ⟨2016, 1, 1⟩, .keine, true, .ja⟩ : Mittel).imAufbrauch ⟨2020, 1, 1⟩ = .offen ∧
+    (⟨false, none, .unbekannt, true, .ja⟩ : Mittel).registerErfuellt ⟨2020, 1, 1⟩ = .offen ∧
+    (⟨true, none, .keine, true, .ja⟩ : Mittel).keinHindernis ⟨2015, 11, 25⟩ = .offen ∧
+    (⟨true, none, .keine, true, .ja⟩ : Mittel).keinHindernis ⟨2015, 11, 26⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.StmkPSMG.Aufbrauchsfrist

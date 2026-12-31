@@ -27,8 +27,8 @@ Lesarten:
   Gemeinde. Ein Anspruch folgt daraus nicht („nach Maßgabe der budgetären Möglichkeiten“).
 * **Mindestbetrag (Satz 2):** Ob auch die „jedenfalls“ verfügbaren 5 813 826 Euro nur gegen Eigenmittel fließen, ist
   offen; das Modell verbindet Satz 2 mit keiner Bedingung und verteilt ihn nicht.
-* **Rundung:** Ergibt die Hälfte oder das Zehntel keinen ganzen Cent, sagt das Modell nichts (`none`), da keine Rundung
-  angeordnet ist.
+* **Ungerade Cent:** „maximal“ ist eine Obergrenze: der höchste Centbetrag, der die Hälfte bzw. das Zehntel nicht übersteigt,
+  ist die abgerundete Hälfte bzw. das abgerundete Zehntel.
 * **Bericht:** Der Wortlaut des Abs 1 („spätestens ab dem Jahr 2016“) lässt offen, ob der erste Bericht 2016 erstattet
   wird (über 2015) oder das Jahr 2016 behandelt. Für die Jahre 2016 und später gilt die Frist des Abs 2; für 2015 ist sie
   offen.
@@ -94,8 +94,7 @@ def bundesbeitragHoechstensCent (stichtag : Datum) (zuweisungen1999Cent eigenmit
     else match zweckentsprechend with
     | .nein => some 0
     | .offen => none
-    | .ja =>
-      if zuweisungen1999Cent % 2 = 0 then some (min (zuweisungen1999Cent / 2) eigenmittelCent) else none
+    | .ja => some (min (zuweisungen1999Cent / 2) eigenmittelCent)
   else
     none
 
@@ -103,7 +102,7 @@ def bundesbeitragHoechstensCent (stichtag : Datum) (zuweisungen1999Cent eigenmit
 Personennahverkehre betreiben.
 @key 20000097/p26/abs4 -/
 def nahverkehrHoechstensCent (stichtag : Datum) (mittelAbs3Cent : Nat) : Option Nat :=
-  if fassungModelliert stichtag && mittelAbs3Cent % 10 == 0 then some (mittelAbs3Cent / 10) else none
+  if fassungModelliert stichtag then some (mittelAbs3Cent / 10) else none
 
 /-- § 30b Abs 2: letzter Tag der Übermittlung des Berichts über ein Jahr: der 30. Juni des Folgejahres. `none` für Jahre
 vor 2016.
@@ -140,19 +139,20 @@ theorem bundesbeitrag_hoechstens_haelfte (s : Datum) (z e x : Nat) (w : Wertung)
       | nein => simp at h; omega
       | offen => simp at h
       | ja =>
-        by_cases hz : z % 2 = 0
-        · simp [hz] at h
-          have h1 := Nat.min_le_left (z / 2) e
-          have h2 := Nat.min_le_right (z / 2) e
-          omega
-        · simp [hz] at h
+        simp at h
+        have h1 := Nat.min_le_left (z / 2) e
+        have h2 := Nat.min_le_right (z / 2) e
+        omega
   · simp at h
 
 example : 2 * 500000 ≤ 1000000 ∧ 500000 ≤ 800000 :=
   bundesbeitrag_hoechstens_haelfte t 1000000 800000 500000 .ja beispiel_haelfte
 
-/-- Ungerader Centbetrag: keine Rundung angeordnet. -/
-theorem keine_rundung : bundesbeitragHoechstensCent t 1001 1001 .ja = none := by decide
+/-- Ungerader Centbetrag: die Obergrenze wird abgerundet (500,50 Cent gibt es nicht); Eigenmittel unter der Hälfte entscheiden
+allein. -/
+theorem obergrenze_abgerundet :
+    bundesbeitragHoechstensCent t 1001 1001 .ja = some 500 ∧ bundesbeitragHoechstensCent t 1001 300 .ja = some 300 ∧
+    nahverkehrHoechstensCent t 1009 = some 100 := by decide
 
 /-- Sind die Zuweisungen nicht zweckentsprechend verwendet, gibt es nichts. -/
 theorem nicht_zweckentsprechend : bundesbeitragHoechstensCent t 1000000 800000 .nein = some 0 := by decide
@@ -179,5 +179,10 @@ theorem bericht_2026 : berichtstermin 2026 = some ⟨2027, 6, 30⟩ ∧ berichts
 
 /-- Der Mindestbetrag sind 5 813 826 Euro. -/
 theorem mindestbetrag_euro : mindestbetragBundCent = 5813826 * 100 := by decide
+
+/-- Grenztag der Fassung und erstes Berichtsjahr. -/
+example : bundesbeitragHoechstensCent ⟨2015, 5, 28⟩ 1000000 300000 .ja = some 300000 ∧
+    bundesbeitragHoechstensCent ⟨2015, 5, 27⟩ 1000000 300000 .ja = none ∧
+    berichtstermin 2016 = some ⟨2017, 6, 30⟩ ∧ berichtstermin 2015 = none := by decide +kernel
 
 end AustrianLawLean.OePNRV.Bundesmittel

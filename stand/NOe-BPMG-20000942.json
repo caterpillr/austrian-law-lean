@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000942",
+  "indizes": [
+    "82 Baurecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ BPMG",

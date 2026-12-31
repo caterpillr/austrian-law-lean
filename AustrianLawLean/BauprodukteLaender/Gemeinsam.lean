@@ -21,7 +21,7 @@ Gerichtliche Subsidiarität gilt in allen drei Ländern: NÖ ordnet sie im Einga
 bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit
 der Gerichte fallenden strafbaren Handlung bildet.“ Ob das der Fall ist, ist eine Wertung der Eingabe (`gerichtlich`).
 
-Wortlaut der Ersatzfreiheitsstrafe: Bgld § 26 Abs 3 „im Fall der Uneinbringlichkeit der Geldstrafe mit einer
+Wortlaut der Ersatzfreiheitsstrafe (Bgld `LBG40026951`, NÖ `LNO40068028`, Stmk `LST40031078`): Bgld § 26 Abs 3 „im Fall der Uneinbringlichkeit der Geldstrafe mit einer
 Ersatzfreiheitsstrafe bis zu sechs Wochen, zu bestrafen“; NÖ § 24 Abs 3 „zugleich für den Fall der Uneinbringlichkeit
 mit einer Ersatzfreiheitsstrafe bis zu 6 Wochen, zu bestrafen“; Stmk § 23 Abs 3 „im Fall der Uneinbringlichkeit mit
 Ersatzfreiheitsstrafe bis zu sechs Wochen, zu ahnden“.
@@ -76,7 +76,8 @@ inductive Ergebnis where
   /-- Die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung (NÖ § 24 Abs 1 Eingang, sonst § 22 Abs 1 VStG):
       keine Verwaltungsübertretung. -/
   | gerichtlichStrafbar
-  /-- Offen, ob die Tat gerichtlich strafbar ist: kein Strafrahmen und kein Freispruch. -/
+  /-- Offen, ob die Tat gerichtlich strafbar ist (im Burgenland auch: der Verweis der Ziffer 15 geht ins Leere): kein
+      Strafrahmen und kein Freispruch. -/
   | offen
   /-- Das Modell sagt nichts: die Ziffer ist kein Tatbestand des Abs 1, oder die Tat liegt vor dem Geltungsbeginn. -/
   | nichtGeregelt

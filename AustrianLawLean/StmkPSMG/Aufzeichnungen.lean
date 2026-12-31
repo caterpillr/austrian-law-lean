@@ -24,29 +24,35 @@ Zitate (wörtlich):
   nicht direkt im vorgeschriebenen elektronischen Format nach § 8 erstellt werden, sind spätestens bis zum 30. Jänner des auf das Jahr
   der Verwendung des Pflanzenschutzmittels folgenden Jahres in ein solches Format umzuwandeln.“
 
+* **§ 3 Abs 8 in den früheren Fassungen** (`LST40018064` und `LST40018063`, seit 31. Dezember 2014, gleich lautend): „Diese
+  Aufzeichnungen sind innerhalb von zwei Tagen nach Anwendung des Pflanzenschutzmittels durchzuführen und mindestens drei Jahre
+  aufzubewahren.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die geltende Fassung des § 3 Abs 8 ist am 10. Juni 2026 in Kraft getreten (§ 23a Abs 5). Zwei Tage und drei Jahre werden für
-Verwendungen ab diesem Tag gerechnet, davor `offen` (andere Fassung). Die früheren Fassungen ab 31. Dezember 2014
-nannten schon zwei Tage und drei Jahre; sie werden trotzdem nicht gerechnet. § 22b Abs 1 befreit ausdrücklich das ganze Jahr 2026 von der
-Umwandlung; für Verwendungen vor 2026 ist auch die Umwandlung `offen`.
+Die geltende Fassung des § 3 Abs 8 ist am 10. Juni 2026 in Kraft getreten (§ 23a Abs 5). Zwei Tage und drei Jahre galten schon in
+den früheren Fassungen ab dem 31. Dezember 2014 und werden ab diesem Tag gerechnet, davor `offen`. § 22b Abs 1 befreit
+ausdrücklich das ganze Jahr 2026 von der Umwandlung; für Verwendungen vor 2026 ist die Umwandlung `offen`.
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Titel „Steiermärkisches Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung
+Abgefragt im RIS (Titel ‚Steiermärkisches Pflanzenschutzmittelgesetz‘ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung
 mit diesem Gesetz als Fundstelle.
 
 ## Lesarten
 
-* **„nach § 8“ in § 22b:** Das vorgeschriebene elektronische Format nennt § 3 Abs 8, nicht § 8. Gelesen wird § 22b als Übergang zur
-  Umwandlungspflicht des § 3 Abs 8.
+* **„nach § 8“ in § 22b (mutmaßlicher Verweisfehler):** Das vorgeschriebene elektronische Format nennt § 3 Abs 8, nicht § 8
+  („Sensibilisierung und Informationspflicht“). Auch das Landesgesetzblatt (LGBl. Nr. 48/2026) sagt „§ 8“. Gelesen wird § 22b als
+  Übergang zur Umwandlungspflicht des § 3 Abs 8. Siehe die Fehlerseite.
 * **„Dies gilt auch für Verfügungsberechtigte“:** gelesen für den ganzen Abs 8, nicht nur für den Satz davor.
 * **Nach drei Jahren:** Das `nein` gilt nur für § 3 Abs 8; andere Aufbewahrungspflichten (etwa § 15 Abs 3) bleiben.
 * **Zwei und 30 Tage:** Ende am zweiten bzw. 30. Tag nach dem Tag der Verwendung. Fällt es auf einen freien Tag, ist der nächste
   Werktag `offen`; ebenso beim 30. Jänner.
-* **Aufbewahrung:** „mindestens für drei Jahre ab dem Datum der Verwendung“: bis einschließlich des dritten Jahrestags.
+* **Aufbewahrung:** „mindestens für drei Jahre ab dem Datum der Verwendung“: bis einschließlich des dritten Jahrestags. Die
+  früheren Fassungen nennen keinen Beginn der drei Jahre: bis zum dritten Jahrestag der Verwendung ist sicher aufzubewahren, bis
+  zum dritten Jahrestag des letzten rechtzeitigen Eintrags (zwei Tage später) `offen`, danach nicht.
 
 ## Befunde
 
@@ -72,6 +78,9 @@ open AustrianLawLean.Grundlagen (Datum)
 /-- Ab diesem Tag gilt die geltende Fassung des § 3 Abs 8 (§ 23a Abs 5). -/
 def geltungsbeginn : Datum := ⟨2026, 6, 10⟩
 
+/-- Ab diesem Tag galten zwei Tage und drei Jahre schon in den früheren Fassungen. -/
+def fruehereFassungAb : Datum := ⟨2014, 12, 31⟩
+
 /-- **Wer Aufzeichnungen führen muss** (§ 3 Abs 8 Satz 1 und Satz 5): berufliche Verwender und Verfügungsberechtigte, die von
     beruflichen Verwendern anwenden lassen. Als beruflich gilt nach § 2 Z 16 auch jede Person, die über eine
     Ausbildungsbescheinigung nach § 6 verfügt.
@@ -84,7 +93,7 @@ def pflichtig (beruflicherVerwender laesstAnwenden : Bool) : Bool := beruflicher
 
 @key p3@LST40036114/abs8/satz2 -/
 def aufgezeichnetRechtzeitig (verwendung eintrag : Datum) : Wertung :=
-  if Datum.lt verwendung geltungsbeginn then .offen
+  if Datum.lt verwendung fruehereFassungAb then .offen
   else if Datum.lt eintrag verwendung then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (verwendung.plusTage 2) eintrag
 
@@ -114,8 +123,10 @@ def umgewandeltRechtzeitig (direktElektronisch : Bool) (verwendung t : Datum) : 
 
 @key p3@LST40036114/abs8/satz4 -/
 def aufzubewahren (verwendung t : Datum) : Wertung :=
-  if Datum.lt verwendung geltungsbeginn then .offen
-  else ofBool (Datum.le t (verwendung.plusJahre 3))
+  if Datum.lt verwendung fruehereFassungAb then .offen
+  else if Datum.le t (verwendung.plusJahre 3) then .ja
+  else if Datum.lt verwendung geltungsbeginn && Datum.le t ((verwendung.plusTage 2).plusJahre 3) then .offen
+  else .nein
 
 /-- Für Verwendungen im Jahr 2026 ist keine Umwandlung nötig, auch nicht bei Papieraufzeichnungen. -/
 theorem keine_umwandlung_2026 (v t : Datum) (h : v.jahr = 2026) : umgewandeltRechtzeitig false v t = .ja := by
@@ -140,9 +151,16 @@ example : aufgezeichnetRechtzeitig ⟨2026, 6, 16⟩ ⟨2026, 6, 18⟩ = .ja ∧
 example : aufgezeichnetRechtzeitig ⟨2026, 9, 17⟩ ⟨2026, 9, 21⟩ = .offen ∧
     aufgezeichnetRechtzeitig ⟨2026, 9, 17⟩ ⟨2026, 9, 22⟩ = .nein := by decide +kernel
 
-/-- Vor dem 10. Juni 2026 keine Antwort. -/
-example : aufgezeichnetRechtzeitig ⟨2026, 6, 9⟩ ⟨2026, 6, 9⟩ = .offen ∧
-    aufzubewahren ⟨2026, 6, 9⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
+/-- Frühere Fassungen ab dem 31. Dezember 2014: Verwendung am Dienstag, 9. Juni 2026, bis Donnerstag, 11. Juni, aufzeichnen;
+    vor dem 31. Dezember 2014 keine Antwort. -/
+example : aufgezeichnetRechtzeitig ⟨2026, 6, 9⟩ ⟨2026, 6, 11⟩ = .ja ∧ aufgezeichnetRechtzeitig ⟨2026, 6, 9⟩ ⟨2026, 6, 12⟩ = .nein ∧
+    aufgezeichnetRechtzeitig ⟨2014, 12, 30⟩ ⟨2014, 12, 30⟩ = .offen ∧
+    aufgezeichnetRechtzeitig ⟨2014, 12, 31⟩ ⟨2014, 12, 31⟩ = .ja ∧
+    aufzubewahren ⟨2014, 12, 30⟩ ⟨2015, 1, 1⟩ = .offen := by decide +kernel
+
+/-- Verwendung am 1. Juli 2024 (frühere Fassung): bis 1. Juli 2027 aufbewahren, bis 3. Juli offen, danach nicht. -/
+example : aufzubewahren ⟨2024, 7, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧ aufzubewahren ⟨2024, 7, 1⟩ ⟨2027, 7, 3⟩ = .offen ∧
+    aufzubewahren ⟨2024, 7, 1⟩ ⟨2027, 7, 4⟩ = .nein := by decide +kernel
 
 /-- Verwendung 2027: Der 30. Jänner 2028 ist ein Sonntag. -/
 example : umgewandeltRechtzeitig false ⟨2027, 5, 1⟩ ⟨2028, 1, 30⟩ = .ja ∧
@@ -158,7 +176,7 @@ example : umwandlungsfrist ⟨2030, 3, 1⟩ = some ⟨2030, 3, 31⟩ ∧
     umgewandeltRechtzeitig false ⟨2030, 3, 1⟩ ⟨2030, 4, 2⟩ = .nein ∧
     umgewandeltRechtzeitig true ⟨2030, 3, 1⟩ ⟨2030, 4, 2⟩ = .ja := by decide +kernel
 
-/-- Aufbewahrung bis zum dritten Jahrestag. -/
+/-- Aufbewahrung bis zum dritten Jahrestag (geltende Fassung). -/
 example : aufzubewahren ⟨2026, 7, 1⟩ ⟨2029, 7, 1⟩ = .ja ∧ aufzubewahren ⟨2026, 7, 1⟩ ⟨2029, 7, 2⟩ = .nein := by decide +kernel
 
 /-- Die allgemeinen Sätze an Daten: Verwendung am 1. 7. 2026 und am 1. 5. 2028. -/
@@ -167,5 +185,11 @@ example : umgewandeltRechtzeitig false ⟨2026, 7, 1⟩ ⟨2029, 1, 1⟩ = .ja :
 
 example : umwandlungsfrist ⟨2028, 5, 1⟩ = some ⟨2029, 1, 30⟩ :=
   umwandlung_2027_bis_2029 ⟨2028, 5, 1⟩ (by decide) (by decide)
+
+/-- Grenztage der Fassungen: 31. 12. 2014, 10. 6. 2026; Verwendung 2025 kennt keine Umwandlung (`offen`). -/
+example : aufzubewahren ⟨2014, 12, 31⟩ ⟨2014, 12, 31⟩ = .ja ∧
+    aufzubewahren ⟨2026, 6, 9⟩ ⟨2029, 6, 10⟩ = .offen ∧
+    aufzubewahren ⟨2026, 6, 10⟩ ⟨2029, 6, 11⟩ = .nein ∧
+    umgewandeltRechtzeitig false ⟨2025, 5, 1⟩ ⟨2025, 5, 2⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.StmkPSMG.Aufzeichnungen

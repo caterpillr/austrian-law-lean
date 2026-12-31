@@ -37,6 +37,8 @@ Lesarten:
 * **Höchstabstände** (vier, fünf, sechs Jahre): bis zum Jahrestag eingehalten. Liegt der Jahrestag auf einem freien
   Tag, ist bis zum nächsten Werktag offen. Beim Abstand von fünf Jahren nach § 4 Abs 10 ist außerdem offen, ob der
   Abstand in Kalenderjahren zählt.
+* **Widersprüchliche Angaben:** Liegt die Zuleitung vor dem Ereignis, die Weiterleitung vor dem Erhalt oder der nächste Termin vor
+  dem letzten, gibt das Modell `none` aus.
 * **Jährlich** (§ 6 Abs 1 Z 2): Spätestens zwölf Monate nach der letzten Übung ist sicher eingehalten; später, aber noch
   im folgenden Kalenderjahr, offen (Kalenderjahr oder zwölf Monate); danach nicht.
 * **Bis 2029** (§ 9 Abs 5): Bis Ende 2028 eingehalten; während 2029 offen (Jahresbeginn oder Jahresende); ab 2030
@@ -77,6 +79,9 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 @nicht-modelliert 20004722/p3/abs2: Zuständigkeit zum Genehmigungsverfahren nach § 7
 @nicht-modelliert 20004722/p3/abs3: Zuständigkeit zum Genehmigungsverfahren nach § 8
 @nicht-modelliert 20004722/p3/abs4: Zuständigkeit zur Erstbewertung nach § 9
+@nicht-modelliert 20004722/p3/abs5/satz1: Auftrag zu wiederkehrenden Inspektionen; messbar ist nur der Höchstabstand in Satz 2
+@nicht-modelliert 20004722/p3/abs5/satz3: Bericht über das Ergebnis, ohne Frist und Inhalt
+@nicht-modelliert 20004722/p3/abs5/satz4: Mitwirkung der Behörde an Überprüfungen nach dem Bundesstraßengesetz, ohne Frist
 @nicht-modelliert 20004722/p3/abs5a: nichtamtliche Sachverständige
 @nicht-modelliert 20004722/p3/abs6: Mitteilung der nötigen Maßnahmen, keine Frist und kein Betrag
 @nicht-modelliert 20004722/p3/abs7: Ermessen der Behörde zur Aussetzung des Betriebs
@@ -85,6 +90,8 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 @nicht-modelliert 20004722/p4/abs3: Sicherheitsdokumentation und Kopien, keine Frist
 @nicht-modelliert 20004722/p4/abs4: Vorlage der Unterlagen
 @nicht-modelliert 20004722/p4/abs6: Festlegung der Vorgangsweise bei Sperren
+@nicht-modelliert 20004722/p4/abs10/satz1: Information an „geeigneten Stellen“ und im Internet, ohne Frist und Maßstab
+@nicht-modelliert 20004722/p4/abs10/satz3: Grundlage und Beteiligte der Kampagnen, ohne messbaren Inhalt
 @nicht-modelliert 20004722/p4/abs9: Ermöglichung der Übungen; die Abstände stehen bei § 6
 @nicht-modelliert 20004722/p6/abs2: Inhalt der schriftlichen Vereinbarung über die Übungen
 @nicht-modelliert 20004722/p6/abs3: Beurteilung der Übungen, keine Frist
@@ -123,7 +130,8 @@ ist die Wertung, ob es eine erhebliche Störung oder ein Unfall ist; das Ergebni
 rechtzeitig ist. `none` bei einem anderen Ereignis (keine Pflicht) oder vor der Fassung.
 @key 20004722/p4/abs7 -/
 def meldeberichtRechtzeitig (ereignis : Wertung) (tagEreignis tag : Datum) : Option Wertung :=
-  if fassungModelliert tagEreignis && ereignis != .nein then
+  if Datum.lt tag tagEreignis then none
+  else if fassungModelliert tagEreignis && ereignis != .nein then
     some (match ereignis with
       | .ja => binnenEinemMonat tagEreignis tag
       | _ => if binnenEinemMonat tagEreignis tag == .ja then .ja else .offen)
@@ -143,7 +151,8 @@ def untersuchungsberichtNoetig (stichtag : Datum) (brandOderGefaehrdenderUnfall 
 /-- § 4 Abs 8 letzter Satz: Weiterleitung spätestens einen Monat nach Erhalt durch den Tunnel-Manager.
 @key 20004722/p4/abs8 -/
 def weiterleitungRechtzeitig (erhalten tag : Datum) : Option Wertung :=
-  if fassungModelliert erhalten then some (binnenEinemMonat erhalten tag) else none
+  if Datum.lt tag erhalten then none
+  else if fassungModelliert erhalten then some (binnenEinemMonat erhalten tag) else none
 
 /-- Höchstabstand in Jahren zwischen zwei Terminen: bis zum Jahrestag `ja`, danach `nein`; liegt der Jahrestag auf einem
 freien Tag, ist bis zum nächsten Werktag `offen`. -/
@@ -154,18 +163,18 @@ def hoechstabstand (jahre : Nat) (letzter tag : Datum) : Wertung :=
 /-- § 3 Abs 5 Satz 2: höchstens sechs Jahre zwischen zwei Inspektionen (seit 9. Mai 2006 gleich lautend).
 @key 20004722/p3/abs5/satz2 -/
 def inspektionsabstand (letzte naechste : Datum) : Option Wertung :=
-  if Datum.le ⟨2006, 5, 9⟩ naechste then some (hoechstabstand 6 letzte naechste) else none
+  if Datum.le ⟨2006, 5, 9⟩ naechste && Datum.le letzte naechste then some (hoechstabstand 6 letzte naechste) else none
 
 /-- § 6 Abs 1 Z 1: Großübungen mindestens alle vier Jahre.
 @key 20004722/p6/abs1/z1 -/
 def grossuebungsabstand (letzte naechste : Datum) : Option Wertung :=
-  if Datum.le ⟨2006, 5, 9⟩ naechste then some (hoechstabstand 4 letzte naechste) else none
+  if Datum.le ⟨2006, 5, 9⟩ naechste && Datum.le letzte naechste then some (hoechstabstand 4 letzte naechste) else none
 
 /-- § 6 Abs 1 Z 2: jährliche Teil- oder Simulationsübungen im Zeitraum dazwischen. Bis zwölf Monate nach der letzten
 Übung `ja`; später, noch im folgenden Kalenderjahr, `offen`; danach `nein`.
 @key 20004722/p6/abs1/z2 -/
 def jaehrlicheUebung (letzte tag : Datum) : Option Wertung :=
-  if Datum.le ⟨2006, 5, 9⟩ tag then
+  if Datum.le ⟨2006, 5, 9⟩ tag && Datum.le letzte tag then
     some (if Datum.le tag (letzte.plusJahre 1) then .ja
       else if tag.jahr ≤ letzte.jahr + 1 then .offen
       else .nein)
@@ -186,7 +195,7 @@ def grossuebungImGebiet (vergleichbarUndNahe : Wertung) (hatUebung : List Bool) 
 Kampagne nach dem fünften Jahrestag, aber noch im fünften Kalenderjahr, ist es offen.
 @key 20004722/p4/abs10/satz2 -/
 def kampagnenabstand (letzte naechste : Datum) : Option Wertung :=
-  if fassungModelliert naechste then
+  if fassungModelliert naechste && Datum.le letzte naechste then
     some (match hoechstabstand 5 letzte naechste with
       | .nein => if naechste.jahr ≤ letzte.jahr + 5 then .offen else .nein
       | w => w)
@@ -312,6 +321,21 @@ example : (2010, 2011).2 = (2010, 2011).1 + 1 ∧ (2010, 2011).1 % 2 = 0 ∧ (20
 theorem abgabe_2026 :
     berichtsabgabe true 2026 = some ⟨2028, 9, 30⟩ ∧ berichtsabgabe false 2026 = none := by decide
 
+/-- Termin vor dem Ausgangstag: keine Antwort; am selben Tag eine. -/
+theorem unmoegliche_reihenfolge :
+    meldeberichtRechtzeitig .ja ⟨2026, 4, 10⟩ ⟨2026, 4, 9⟩ = none ∧
+    meldeberichtRechtzeitig .ja ⟨2026, 4, 10⟩ ⟨2026, 4, 10⟩ = some .ja ∧
+    weiterleitungRechtzeitig ⟨2026, 4, 15⟩ ⟨2026, 4, 14⟩ = none ∧
+    weiterleitungRechtzeitig ⟨2026, 4, 15⟩ ⟨2026, 4, 15⟩ = some .ja ∧
+    inspektionsabstand ⟨2026, 4, 15⟩ ⟨2026, 4, 14⟩ = none ∧
+    inspektionsabstand ⟨2026, 4, 15⟩ ⟨2026, 4, 15⟩ = some .ja ∧
+    grossuebungsabstand ⟨2026, 4, 15⟩ ⟨2026, 4, 14⟩ = none ∧
+    grossuebungsabstand ⟨2026, 4, 15⟩ ⟨2026, 4, 15⟩ = some .ja ∧
+    jaehrlicheUebung ⟨2026, 4, 15⟩ ⟨2026, 4, 14⟩ = none ∧
+    jaehrlicheUebung ⟨2026, 4, 15⟩ ⟨2026, 4, 15⟩ = some .ja ∧
+    kampagnenabstand ⟨2026, 4, 15⟩ ⟨2026, 4, 14⟩ = none ∧
+    kampagnenabstand ⟨2026, 4, 15⟩ ⟨2026, 4, 15⟩ = some .ja := by decide
+
 /-- Netztunnel: 30. April 2019 war der letzte Tag. -/
 theorem konformitaet_netz :
     konformitaetRechtzeitig true ⟨2019, 4, 30⟩ = some .ja ∧
@@ -323,5 +347,17 @@ theorem konformitaet_andere :
     konformitaetRechtzeitig false ⟨2029, 1, 1⟩ = some .offen ∧
     konformitaetRechtzeitig false ⟨2029, 12, 31⟩ = some .offen ∧
     konformitaetRechtzeitig false ⟨2030, 1, 1⟩ = some .nein := by decide
+
+/-- Grenztag 9. Mai 2006 und weit zurückliegende Termine. -/
+example : inspektionsabstand ⟨2006, 5, 9⟩ ⟨2006, 5, 9⟩ = some .ja ∧
+    grossuebungsabstand ⟨2006, 5, 9⟩ ⟨2006, 5, 9⟩ = some .ja ∧ grossuebungsabstand ⟨2006, 5, 8⟩ ⟨2006, 5, 8⟩ = none ∧
+    jaehrlicheUebung ⟨2006, 5, 9⟩ ⟨2006, 5, 9⟩ = some .ja ∧ jaehrlicheUebung ⟨2006, 5, 8⟩ ⟨2006, 5, 8⟩ = none ∧
+    hoechstabstand 4 ⟨1995, 1, 3⟩ ⟨2006, 6, 1⟩ = .nein := by decide +kernel
+
+/-- Eine Monatsfrist, die vor dem Frühjahr 2020 endet, bleibt davon unberührt. -/
+example : binnenEinemMonat ⟨2020, 1, 25⟩ ⟨2020, 3, 10⟩ = .nein := by decide +kernel
+
+/-- Ereignis am 10. März 2020: am 23. Juni ist auch mit der Verlängerung nicht mehr rechtzeitig. -/
+example : binnenEinemMonat ⟨2020, 3, 10⟩ ⟨2020, 6, 23⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.StrassentunnelSG.Manager

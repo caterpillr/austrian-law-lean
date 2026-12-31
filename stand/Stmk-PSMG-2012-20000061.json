@@ -36,7 +36,8 @@
         "AustrianLawLean/StmkPSMG/Ausbildung.lean"
       ],
       "historisch": [
-        "LST40018063"
+        "LST40018063",
+        "LST40018064"
       ],
       "notiz": "Abs 1 und 2 zitiert; Abs 8 geändert 10. 6. 2026, nicht zitiert"
     },
@@ -158,6 +159,20 @@
       "dateien": [
         "AustrianLawLean/StmkPSMG/Aufzeichnungen.lean"
       ]
+    },
+    {
+      "kurz": "Stmk. PSMG 2012",
+      "gesetzesnummer": "20000061",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40000815",
+      "hash": "sha256:10ca176122cbdfb31e6ba7d0a95eaec2c705baec08d90156456b64cfcc92797a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Aufzeichnungen.lean"
+      ],
+      "land": "Steiermark"
     }
   ]
 }

@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000036",
+  "indizes": [
+    "8205 Baustoffe, Bauprodukte"
+  ],
   "normen": [
     {
       "kurz": "Stmk. BPMG",

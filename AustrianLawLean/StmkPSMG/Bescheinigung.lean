@@ -91,6 +91,7 @@ Zuordnung der Stellen:
 * @nicht-modelliert p6@LST40018060/abs12: Zuständigkeit und Aufsicht über Kurse, keine Rechtsfolge für die antragstellende Person.
 * @nicht-modelliert p6@LST40018060/abs1/satz1: Antrag erstmals ab 1. März 2013, liegt vor dem Geltungsbeginn.
 * @nicht-modelliert p6@LST40018060/abs13/satz2: Pflicht zur Rückstellung; die Strafe steht in `StmkPSMG.Strafen`.
+* @nicht-modelliert p6@LST40018060/abs13/satz3: RIS-Anmerkung zur Fassung, kein Normtext
 * @nicht-modelliert p6@LST40018060/abs3: außer Kraft seit 31. Dezember 2014 (§ 23a Abs 2).
 * @nicht-modelliert p6@LST40018060/abs4: außer Kraft seit 31. Dezember 2014 (§ 23a Abs 2).
 * @nicht-modelliert p6@LST40018060/abs5: außer Kraft seit 31. Dezember 2014 (§ 23a Abs 2).

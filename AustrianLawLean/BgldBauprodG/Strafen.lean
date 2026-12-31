@@ -7,7 +7,8 @@ import AustrianLawLean.BauprodukteLaender.Gemeinsam
 Keine Rechtsauskunft. Siehe README.
 
 Gesetzesnummer `20001084` (RIS, Landesrecht Burgenland). Modelliert ist § 26 in der Fassung `LBG40026951`, in Kraft seit
-26. 9. 2024 (Kopf des RIS-Dokuments). Frühere Fassungen (8. 11. 2016 bis 25. 9. 2024, drei ältere Fassungen) sind nicht gelesen und nicht modelliert:
+26. 9. 2024 (Kopf des RIS-Dokuments). Dazu § 20 VStG (Gesetzesnummer `10005770`, `NOR12063103`); ergänzend gelesen: §§ 16
+und 16d des Gesetzes (`LBG40018279`, `LBG40026958`). Frühere Fassungen (8. 11. 2016 bis 25. 9. 2024, drei ältere Fassungen) sind nicht gelesen und nicht modelliert:
 `ergebnis` gibt für Taten vor dem 26. 9. 2024 `nichtGeregelt` aus.
 
 Wortlaut (§ 26, Fassung `LBG40026951`):
@@ -21,6 +22,19 @@ Wortlaut (§ 26, Fassung `LBG40026951`):
 * Abs 6: „Bauprodukte, auf die sich eine Verwaltungsübertretung nach Abs. 1 Z 1, 3 bis 14, 18, 19 und 21 bezieht, können
   für verfallen erklärt werden, wenn die Wirtschaftsakteurin oder der Wirtschaftsakteur nicht sicherstellt, dass diese
   Bauprodukte nicht auf dem Markt bereitgestellt werden.“
+
+* § 26 Abs 1 Z 15: „die Unterlagen zur Konformitätsbewertung und die Konformitätserklärung entgegen den Bestimmungen des § 16
+  Abs. 5 nicht zur Einsicht bereithält oder nach Aufforderung vorlegt oder die Unterlagen zur Konformitätsbewertung und die
+  Konformitätserklärung entgegen dem § 16d Abs. 6 nicht in deutscher Sprache abfasst“.
+* § 20 VStG: „Überwiegen die Milderungsgründe die Erschwerungsgründe beträchtlich oder ist der Beschuldigte ein Jugendlicher, so
+  kann die Mindeststrafe bis zur Hälfte unterschritten werden.“
+
+## Lesarten
+
+* **Z 15 nennt „§ 16 Abs. 5“ (mutmaßlicher Verweisfehler, offen):** § 16 hat nur zwei Absätze; die Pflicht zum Bereithalten und
+  Vorlegen steht in § 16d Abs 5. Auch das Landesgesetzblatt (LGBl. Nr. 59/2024, mit dem § 26 neu gefasst wurde) sagt „§ 16
+  Abs. 5“. Ob die Strafe trotzdem darauf gestützt werden kann, ist offen (`verweisTrifft15`, `ergebnisZ15`); der zweite Teil (deutsche
+  Sprache, § 16d Abs 6) ist davon nicht berührt. Siehe die Fehlerseite.
 
 Annahmen: Der maßgebliche Tag (`tatzeit`) ist beim Dauerdelikt (Abs 4) der letzte Tag der Tat (VwGH 96/05/0107, Wortlaut im
 Gemeinsamen Modul). Eine Tat, die vor dem 26. 9. 2024 beginnt und danach noch andauert, fällt daher unter die modellierte
@@ -89,8 +103,40 @@ def ergebnis (tatzeit : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlag
     | none => .nichtGeregelt
     | some r => match gerichtlich with
       | .ja => .gerichtlichStrafbar
-      | .nein => .rahmen r
+      | .nein => if z = 15 then .offen else .rahmen r
       | .offen => .offen
+
+/-- Die zwei Teile der Z 15. -/
+inductive Teil15 where
+  /-- Unterlagen nicht bereithalten oder vorlegen (Verweis auf „§ 16 Abs. 5“, den es nicht gibt). -/
+  | einsicht
+  /-- Unterlagen nicht in deutscher Sprache abfassen (§ 16d Abs 6). -/
+  | sprache
+  deriving DecidableEq, Repr
+
+/-- Ob der Verweis des Teils trifft: beim Bereithalten offen. -/
+def verweisTrifft15 : Teil15 → AustrianLawLean.Grundlagen.Wertung.Wertung
+  | .einsicht => .offen
+  | .sprache => .ja
+
+/-- Ergebnis für einen Teil der Z 15: beim Bereithalten `offen`, weil der Verweis ins Leere geht. -/
+def ergebnisZ15 (tatzeit : Datum) (teil : Teil15) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
+  if Datum.lt tatzeit inkraft then .nichtGeregelt
+  else match gerichtlich with
+    | .ja => .gerichtlichStrafbar
+    | .offen => .offen
+    | .nein => match verweisTrifft15 teil with
+      | .ja => .rahmen ⟨some 2500, 50000⟩
+      | _ => .offen
+
+/-- Die niedrigste Strafe, auf die die Behörde herabgehen kann (§ 20 VStG): die Hälfte des Mindestbetrags bei beträchtlich
+    überwiegenden Milderungsgründen oder bei Jugendlichen; `none`, solange offen ist, ob die Milderungsgründe überwiegen. -/
+def untergrenze (milderungUeberwiegt : AustrianLawLean.Grundlagen.Wertung.Wertung) (jugendlich : Bool) : Option Nat :=
+  if jugendlich then some 1250
+  else match milderungUeberwiegt with
+    | .ja => some 1250
+    | .nein => some 2500
+    | .offen => none
 
 /-- Ziffern außerhalb der Liste: `nein` (keine Befugnis). Verfall nach Abs 6 als Wertung; `sichergestellt` ist die Eingabe, ob die Wirtschaftsakteurin oder der Wirtschaftsakteur
     sicherstellt, dass die Bauprodukte nicht auf den Markt kommen. -/
@@ -137,6 +183,23 @@ theorem bgld_beispiel_z5_2026 :
     ergebnis ⟨2026, 3, 1⟩ 5 .nein = .rahmen ⟨some 2500, 50000⟩ := by
   decide
 
+/-- Z 15: Beim Bereithalten der Unterlagen ist das Ergebnis offen, bei der deutschen Sprache gilt der Rahmen; gerichtliche
+    Strafbarkeit geht vor; vor dem Geltungsbeginn nichts. -/
+theorem bgld_z15_verweis :
+    ergebnis ⟨2026, 3, 1⟩ 15 .nein = .offen ∧ ergebnis ⟨2026, 3, 1⟩ 15 .ja = .gerichtlichStrafbar ∧
+    ergebnisZ15 ⟨2026, 3, 1⟩ .einsicht .nein = .offen ∧ ergebnisZ15 ⟨2026, 3, 1⟩ .sprache .nein = .rahmen ⟨some 2500, 50000⟩ ∧
+    ergebnisZ15 ⟨2026, 3, 1⟩ .sprache .ja = .gerichtlichStrafbar ∧ ergebnisZ15 ⟨2026, 3, 1⟩ .sprache .offen = .offen ∧
+    ergebnisZ15 ⟨2024, 9, 25⟩ .sprache .nein = .nichtGeregelt ∧
+    ergebnisZ15 ⟨2024, 9, 26⟩ .sprache .nein = .rahmen ⟨some 2500, 50000⟩ ∧
+    verweisTrifft15 .einsicht = .offen ∧ verweisTrifft15 .sprache = .ja := by
+  decide
+
+/-- § 20 VStG: 1 250 Euro bei Milderung oder Jugendlichen, sonst 2 500, offen ohne Wertung. -/
+theorem bgld_untergrenze_milderung :
+    untergrenze .ja false = some 1250 ∧ untergrenze .nein true = some 1250 ∧ untergrenze .offen true = some 1250 ∧
+    untergrenze .nein false = some 2500 ∧ untergrenze .offen false = none := by
+  decide
+
 /-- Grenze zum Geltungsbeginn: am 25. 9. 2024 nichts Geregeltes, am 26. 9. 2024 der Rahmen der Ziffer 4. -/
 theorem bgldbauprodg_grenze_geltungsbeginn :
     ergebnis ⟨2024, 9, 25⟩ 4 .nein = .nichtGeregelt ∧
@@ -158,5 +221,9 @@ theorem bgld_dauerdelikt_zustand :
 theorem bgld_gerichtlich_vorrang :
     ergebnis ⟨2026, 3, 1⟩ 6 .ja = .gerichtlichStrafbar ∧ ergebnis ⟨2026, 3, 1⟩ 6 .offen = .offen := by
   decide
+
+/-- Die Grenzen der Ziffern (1 bis 23); Dauerdelikt auch bei einer Ziffer ohne Verfall. -/
+example : zifferGueltig 0 = false ∧ zifferGueltig 1 = true ∧ zifferGueltig 23 = true ∧ zifferGueltig 24 = false ∧
+    dauerdelikt 2 .ja = .ja := by decide
 
 end AustrianLawLean.BgldBauprodG.Strafen

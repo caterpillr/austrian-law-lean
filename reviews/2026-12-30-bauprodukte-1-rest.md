@@ -49,7 +49,7 @@ Grenzfälle: (1) Bgld 25. 9. 2024 alte Fassung, Modell ✓; (2) Bgld 26. 9. 2024
 
 | Fund | Was geschah |
 | --- | --- |
-| 1 | NÖ `verfallFaehig .z26a = true` als benannte Lesart (wie Abs 5); Befund, Kopf und `noebauprodg_verfall_nur_faehige` (26a: `ja` → `nein`, `nein` → `ja`) angepasst. |
+| 1 | NÖ `verfallFaehig .z26a = true` als benannte Lesart (wie Abs 5); Befund, Kopf und `noebauprodg_verfall_nur_faehige` angepasst. Nachtrag: `verfall` antwortet für 26a `offen`, wenn nicht gesichert ist, und `nein`, wenn gesichert ist. |
 | 2 | NÖ `ergebnis`: Geltungsbeginn und Ziffer zuerst, dann Subsidiarität; Satz `noe_gerichtlich_nach_pruefung`. |
 | 3 | `dauerdelikt` als Funktion: Bgld mit Eingabe `zustandHaeltAn` (nur Ziffern 1 bis 23, Satz `bgld_dauerdelikt_zustand`); Stmk ohne Bedingung für 1 bis 31 (`stmk_dauerdelikt_alle`); NÖ ohne Funktion (keine Regel). Prüfblatt Tabelle 4 ergänzt. |
 | 4 | Verweis auf nicht existierende Funktion in NÖ-Befunden gestrichen. |
