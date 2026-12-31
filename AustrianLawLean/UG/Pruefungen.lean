@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.UG.Studium
 
@@ -77,9 +78,6 @@ Parameter der Lage (`aufgehoben`).
 * @nicht-modelliert 20002128/p76/abs4/satz2: Abmeldung ohne Anrechnung: der Aufrufer übergibt eine solche Abmeldung nicht als Antritt.
 * @nicht-modelliert 20002128/p76/abs5: Aufbau der pädagogisch-praktischen Studien.
 * @nicht-modelliert 20002128/p77/abs1/satz2: Nichtigkeit der Prüfung mit dem Antritt zur Wiederholung; ohne Bedingung.
-* @nicht-modelliert 20002128/p77/abs1/satz3: Entsprechende Geltung für Praktika im Lehramt, hier nicht gerechnet.
-* @nicht-modelliert 20002128/p77/abs1/satz4: Sonderregel der Kunstuniversitäten.
-* @nicht-modelliert 20002128/p77/abs4: Wiederholung von Praktika mit Antrag, hier nicht gerechnet.
 * @nicht-modelliert 20002128/p77/abs5: Unzulässigkeit von Fristen und Prüfungsvoraussetzungen, Vorgabe für die Satzung.
 
 * Gemeinsam eingerichtete Studien (Antritte an allen beteiligten Einrichtungen), § 79 (Aufhebung
@@ -94,7 +92,7 @@ namespace AustrianLawLean.UG.Pruefungen
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 
 /-! ## Zulässige Antritte -/
@@ -187,6 +185,59 @@ def nachNegativ (s : Satzung) (letztePruefung einzigerVorgang aufgehoben : Bool)
     * @key 20002128/p77/abs1/satz1 -/
 def positiveWiederholbar (k : Fristkalender) (ablegung antritt : Datum) (abgeschlossen schonWiederholt : Bool) : Wertung :=
   Wertung.und (inFristVerschiebungOffen k (ablegung.plusMonate 12) antritt) (Wertung.ofBool (!abgeschlossen && !schonWiederholt))
+
+/-! ## Praktika im Lehramt und zentrales künstlerisches Fach (§ 77 Abs 1 und 4) -/
+
+/-- § 77 Abs 4 Satz 1: Wie oft ein im Curriculum gekennzeichnetes Praktikum der pädagogisch-praktischen Studien bei
+    negativer Beurteilung zu wiederholen ist: einmal; ein weiteres Mal (Satz 2), wenn die negative Beurteilung der
+    Wiederholung auf unverschuldetes Versäumen des Praktikums oder von Teilen zurückzuführen ist und der Antrag samt
+    Nachweisen gestellt ist. `antrag` und `entschuldigt` betreffen die zweite Wiederholung.
+    * @key 20002128/p77/abs4/satz1
+    * @key 20002128/p77/abs4/satz2 -/
+def praktikumWiederholungen (entschuldigt antrag : Wertung) : Wertung × Nat :=
+  match Wertung.und entschuldigt antrag with
+  | .ja => (.ja, 2)
+  | .nein => (.ja, 1)
+  | .offen => (.offen, 1)
+
+/-- § 77 Abs 4 Satz 3: Antrag samt Nachweisen binnen zwei Wochen ab der Beurteilung. Bis zum 14. Tag `ja`, an einem
+    freien Ende danach `offen`, dann `nein`.
+    * @key 20002128/p77/abs4/satz3 -/
+def praktikumAntragFrist (beurteilung antrag : Datum) : Wertung :=
+  if Datum.lt antrag beurteilung then .offen
+  else rechtzeitigMitOderOhneVerschiebung (beurteilung.plusTage 14) antrag
+
+/-- § 77 Abs 1 Satz 3: Für Praktika im Lehramt gilt das Recht auf Wiederholung positiver Leistungen (Satz 1)
+    entsprechend. Satz 4: An den Kunstuniversitäten (§ 6 Abs 1 Z 16 bis 21) dürfen zwei positiv beurteilte
+    Lehrveranstaltungsprüfungen aus dem zentralen künstlerischen Fach während der gesamten Studiendauer je einmal
+    wiederholt werden. `bisherWiederholtePruefungen` zählt die schon wiederholten anderen Prüfungen.
+    * @key 20002128/p77/abs1/satz3
+    * @key 20002128/p77/abs1/satz4 -/
+def kuenstlerischWiederholbar (kunstuniversitaet zentralesFach diesePruefungSchonWiederholt : Bool)
+    (bisherWiederholtePruefungen : Nat) : Wertung :=
+  if !kunstuniversitaet || !zentralesFach then .offen
+  else Wertung.ofBool (!diesePruefungSchonWiederholt && decide (bisherWiederholtePruefungen < 2))
+
+/-- Befund: Die zweite Wiederholung eines Praktikums gibt es nur, wenn das Versäumnis entschuldigt und der Antrag
+    gestellt ist. -/
+theorem praktikum_zweite_wiederholung_gdw (e a : Wertung) :
+    (praktikumWiederholungen e a).2 = 2 ↔ e = .ja ∧ a = .ja := by
+  cases e <;> cases a <;> decide
+
+/-- Beispiele zu Praktika und zentralem künstlerischem Fach. -/
+example :
+    praktikumWiederholungen .ja .ja = (.ja, 2) ∧ praktikumWiederholungen .nein .ja = (.ja, 1) ∧
+    praktikumWiederholungen .offen .ja = (.offen, 1) ∧ kuenstlerischWiederholbar true true false 1 = .ja ∧
+    kuenstlerischWiederholbar true true false 2 = .nein ∧ kuenstlerischWiederholbar true true true 0 = .nein ∧
+    kuenstlerischWiederholbar false true false 0 = .offen ∧ kuenstlerischWiederholbar true false false 0 = .offen := by
+  decide
+
+/-- Beispiele zur Frist für den Antrag: Beurteilung am Montag, 1. März 2027. -/
+example :
+    praktikumAntragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ praktikumAntragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧
+    praktikumAntragFrist ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧ praktikumAntragFrist ⟨2027, 3, 6⟩ ⟨2027, 3, 20⟩ = .ja ∧
+    praktikumAntragFrist ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ = .offen ∧ praktikumAntragFrist ⟨2027, 3, 6⟩ ⟨2027, 3, 23⟩ = .nein := by
+  decide +kernel
 
 /-- Prüfungstermine nach § 76 Abs 3: mindestens drei je Semester bei einzigem
     Prüfungsvorgang.

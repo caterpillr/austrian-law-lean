@@ -108,9 +108,8 @@ ist.
 ## Nicht modelliert
 
 * Die Zählung der Semester (§ 3 Studienbeitragsverordnung: je Studium, ein Wechsel der Universität zählt
-  nicht mit), die Personengruppenverordnung, Erweiterungsstudien (§ 91 Abs 1 Z 3 und 4), die Aufteilung bei
-  mehreren Universitäten (§ 91 Abs 5), die Befreiung durch Verordnung (§ 92 Abs 6), nachträgliche
-  Entrichtung nach § 92 Abs 3, Rückerstattung nach § 92 Abs 5 und 5a, die Liste der Staaten nach Z 3a.
+  nicht mit), die Personengruppenverordnung, die Liste der Staaten nach Z 3a. Erweiterungsstudien, Nachzahlung,
+  Rückerstattung und Befreiung rechnet `AustrianLawLean.UG.StudienbeitragVerfahren`.
 * Die Frist der Universität für die Zahlung (§ 61 Abs 1, § 62 Abs 1); spätester Tag der Meldung siehe
   `UG/Studium.lean`. Sommersemester 2027 für Studierende mit ukrainischer Staatsangehörigkeit ist noch
   nicht geregelt.
@@ -119,22 +118,9 @@ ist.
 * @nicht-modelliert 20002128/p62/abs3: Wirkungsdauer der Meldung.
 * @nicht-modelliert 20002128/p62/abs4: Studienbestätigungen.
 * @nicht-modelliert 20002128/p62/abs5: Vermerk im Studierendenausweis.
-* @nicht-modelliert 20002128/p91/abs4: Einmalige Zahlung bei mehreren Studien.
-* @nicht-modelliert 20002128/p91/abs5: Zahlung im Voraus und Aufteilung zwischen den Einrichtungen.
-* @nicht-modelliert 20002128/p91/abs6: Ermächtigung zur Verordnung.
-* @nicht-modelliert 20002128/p92/abs2: Zuständigkeit des Rektorats.
-* @nicht-modelliert 20002128/p92/abs3: Nachzahlung ohne Auslandsaufenthalt.
-* @nicht-modelliert 20002128/p92/abs4: Doppelte Zahlung bei falschen Angaben.
-* @nicht-modelliert 20002128/p92/abs5a: Rückerstattung bei Studienleistungsvereinbarung.
-* @nicht-modelliert 20002128/p92/abs6: Befreiung durch Verordnung ohne Rechtsanspruch.
-* @nicht-modelliert 20010724/p4/abs1: Antragstellung je Einrichtung und Erlass von Amts wegen.
-* @nicht-modelliert 20010724/p4/abs2: Art der Nachweise.
-* @nicht-modelliert 20010724/p4/abs3: Nachweis je Semester.
-* @nicht-modelliert 20010724/p4/abs4: Dauer des gewährten Erlasses.
 * @nicht-modelliert 20010724/p4/abs5/satz2: Folge der versäumten Frist (Zahlung), im Baum als Text.
 * @nicht-modelliert 20010724/p4/abs7/satz2: Rückerstattung nur bei der Einrichtung der Zahlung, im Baum als Text.
 * @nicht-modelliert 20010724/p4/abs6: Aufbewahrung der Nachweise.
-* @nicht-modelliert 20010724/p4/abs8: Rückerstattung bei Beurlaubung während des Semesters, in § 92 Abs 5 UG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
