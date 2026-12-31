@@ -1,0 +1,157 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Wiener Pflanzenschutzmittelgesetz: Aufzeichnungen über die Anwendung (§ 5 Abs 2)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Wien, Wiener Pflanzenschutzmittelgesetz (Gesetzesnummer `20000418`), § 5 in der Fassung `LWI40018439`
+(LGBl. Nr. 44/2026, seit 10. November 2026).
+
+Zitate (wörtlich):
+* **§ 5 Abs 2:** „Wer Pflanzenschutzmittel, die für die berufliche Verwenderin und den beruflichen Verwender zugelassen sind (§ 3
+  Abs. 1), anwendet oder anwenden lässt, hat Aufzeichnungen zu führen“
+* **§ 5 Abs 2 lit b:** „Ist eine flächenbezogene Aufwandmenge nicht vorgesehen, ist die verwendete Konzentration anzugeben. Eine
+  Angabe zur Größe der behandelten Fläche ist in diesem Fall nicht erforderlich“
+* **§ 5 Abs 2, Schluss:** „Diese Aufzeichnungen sind chronologisch zu führen und über zumindest drei Jahre lang aufzubewahren.“
+  „müssen Aufzeichnungen, die vor dem 1. Jänner 2027 geführt wurden, nicht in das vorgeschriebene elektronische Format umgewandelt
+  werden.“ „so sind sie spätestens bis zum 31. Jänner des auf das Jahr der Verwendung des Pflanzenschutzmittels folgenden Jahres in
+  ein solches Format umzuwandeln.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Beantwortet werden Anwendungen ab dem 10. November 2026 (Beginn der geltenden Fassung); für frühere geben die Fristfunktionen
+`offen`.
+
+## Rechtsprechung
+
+Abgefragt im RIS (Titel „Wiener Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung mit diesem
+Gesetz als Fundstelle.
+
+## Lesarten
+
+* **Drei Jahre:** Das Gesetz nennt keinen Beginn. Bis zum dritten Jahrestag der Anwendung ist sicher aufzubewahren, bis zum dritten
+  Jahrestag der Eintragung `offen`, danach nicht.
+* **„spätestens bis zum 31. Jänner“:** Der 31. Jänner zählt noch. Fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
+  Die Steiermark und Salzburg lassen nur bis zum 30. Jänner Zeit.
+* **Ab 2030:** Für nicht direkt elektronisch erstellte Aufzeichnungen nennt § 5 Abs 2 keine Frist; `offen`. Die Anforderungen der
+  Durchführungsverordnung (EU) 2023/564 selbst sind nicht modelliert.
+* **„geführt wurden“:** von der Umwandlung frei ist, was vor dem 1. Jänner 2027 eingetragen wurde.
+
+## Befunde
+
+* **Ohne flächenbezogene Aufwandmenge keine Flächengröße (`wien_konzentration_ohne_flaechengroesse`).**
+
+## Nicht modelliert
+
+* **§ 5 Abs 1 und 3:** zugelassene Mittel und Indikationen, Verbot von Rauchen, Essen und Trinken, Schutzausrüstung.
+* **Durchführungsverordnung (EU) 2023/564:** weitere Angaben und Format.
+
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p5/abs1: Zugelassene Mittel und Indikationen (Zulassung nach Unionsrecht).
+* @nicht-modelliert p5/abs3: Verhalten bei der Anwendung.
+-/
+
+-- Modultabelle: § 5 Abs 2 Wr. PSMG (Aufzeichnungen: Inhalt, drei Jahre, elektronisches Format) | `wien_konzentration_ohne_flaechengroesse`
+
+namespace AustrianLawLean.WrPSMG.Aufzeichnungen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- Beginn der geltenden Fassung des § 5 (10. November 2026). -/
+def geltungsbeginn : Datum := ⟨2026, 11, 10⟩
+
+/-- **Wer Aufzeichnungen führen muss** (§ 5 Abs 2): wer ein für berufliche Verwender zugelassenes Mittel anwendet oder anwenden
+    lässt.
+
+@key p5/abs2/satz1 -/
+def aufzeichnungspflichtig (fuerBeruflicheZugelassen wendetAn laesstAnwenden : Bool) : Bool :=
+  fuerBeruflicheZugelassen && (wendetAn || laesstAnwenden)
+
+/-- Die Angaben einer Aufzeichnung; alle Felder sagen, ob die Angabe dasteht. -/
+structure Eintrag where
+  /-- lit a: Handelsname, Pflanzenschutz-Registernummer und Schadfaktor. -/
+  handelsname : Bool
+  registernummer : Bool
+  schadfaktor : Bool
+  /-- lit b. -/
+  flaechenbezeichnung : Bool
+  flaechengroesse : Bool
+  kulturpflanze : Bool
+  /-- Tatsache: Sieht die Zulassung eine Aufwandmenge je Fläche vor? -/
+  flaechenbezogeneMengeVorgesehen : Bool
+  aufwandmenge : Bool
+  konzentration : Bool
+  /-- lit c. -/
+  datum : Bool
+  /-- lit d: vollständiger Name der beruflichen Verwenderin bzw. des beruflichen Verwenders. -/
+  verwendername : Bool
+
+/-- **Ist die Aufzeichnung vollständig?** (§ 5 Abs 2 lit a bis d)
+
+@key p5/abs2 -/
+def Eintrag.vollstaendig (e : Eintrag) : Bool :=
+  e.handelsname && e.registernummer && e.schadfaktor && e.flaechenbezeichnung && e.kulturpflanze && e.datum && e.verwendername &&
+    (if e.flaechenbezogeneMengeVorgesehen then e.aufwandmenge && e.flaechengroesse else e.konzentration)
+
+/-- **Muss am Tag `t` noch aufbewahrt werden?** Zumindest drei Jahre; `eingetragen` ist der Tag der Eintragung. -/
+def aufzubewahren (anwendung eingetragen t : Datum) : Wertung :=
+  if Datum.lt anwendung geltungsbeginn then .offen
+  else if Datum.le t (anwendung.plusJahre 3) then .ja
+  else if Datum.le t (eingetragen.plusJahre 3) then .offen
+  else .nein
+
+/-- **Ist die Pflicht zur Umwandlung in das elektronische Format am Tag `t` noch nicht verletzt?** -/
+def umgewandeltRechtzeitig (direktElektronisch : Bool) (anwendung eingetragen t : Datum) : Wertung :=
+  if Datum.lt anwendung geltungsbeginn then .offen
+  else if Datum.lt eingetragen ⟨2027, 1, 1⟩ then .ja
+  else if direktElektronisch then .ja
+  else if anwendung.jahr < 2027 then .offen
+  else if 2030 ≤ anwendung.jahr then .offen
+  else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨anwendung.jahr + 1, 1, 31⟩ t
+
+/-- Sieht die Zulassung keine Menge je Fläche vor, ändert die Angabe der Flächengröße nichts. -/
+theorem wien_konzentration_ohne_flaechengroesse (e : Eintrag) (h : e.flaechenbezogeneMengeVorgesehen = false) (g : Bool) :
+    ({ e with flaechengroesse := g } : Eintrag).vollstaendig = e.vollstaendig := by
+  simp [Eintrag.vollstaendig, h]
+
+/-- Muster: Eintrag mit Aufwandmenge je Fläche, alle Angaben vorhanden. -/
+def musterEintrag : Eintrag := ⟨true, true, true, true, true, true, true, true, false, true, true⟩
+
+/-- Muster ohne flächenbezogene Aufwandmenge: Konzentration statt Menge, ohne Flächengröße. -/
+def musterKonzentration : Eintrag := ⟨true, true, true, true, false, true, false, false, true, true, true⟩
+
+example : musterEintrag.vollstaendig = true ∧ ({ musterEintrag with flaechengroesse := false } : Eintrag).vollstaendig = false ∧
+    ({ musterEintrag with registernummer := false } : Eintrag).vollstaendig = false ∧ musterKonzentration.vollstaendig = true ∧
+    ({ musterKonzentration with konzentration := false } : Eintrag).vollstaendig = false ∧
+    ({ musterEintrag with flaechenbezogeneMengeVorgesehen := false } : Eintrag).vollstaendig = false := by decide
+
+example : ({ musterKonzentration with flaechengroesse := true } : Eintrag).vollstaendig = musterKonzentration.vollstaendig :=
+  wien_konzentration_ohne_flaechengroesse musterKonzentration rfl true
+
+example : aufzeichnungspflichtig true false true = true ∧ aufzeichnungspflichtig true true false = true ∧
+    aufzeichnungspflichtig false true true = false ∧ aufzeichnungspflichtig true false false = false := by decide
+
+/-- Anwendung am 1. Dezember 2026, Eintrag am 3. Dezember: drei Jahre. -/
+example : aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 1⟩ = .ja ∧
+    aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 3⟩ = .offen ∧
+    aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 4⟩ = .nein ∧
+    aufzubewahren ⟨2026, 11, 9⟩ ⟨2026, 11, 9⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
+
+/-- Anwendung 2028, auf Papier: der 31. Jänner 2029 (Mittwoch) zählt noch. -/
+example : umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 31⟩ = .ja ∧
+    umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 2, 1⟩ = .nein ∧
+    umgewandeltRechtzeitig true ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 2, 1⟩ = .ja ∧
+    umgewandeltRechtzeitig false ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ ⟨2030, 1, 1⟩ = .ja ∧
+    umgewandeltRechtzeitig false ⟨2026, 12, 31⟩ ⟨2027, 1, 2⟩ ⟨2030, 1, 1⟩ = .offen ∧
+    umgewandeltRechtzeitig false ⟨2030, 5, 2⟩ ⟨2030, 5, 2⟩ ⟨2030, 5, 3⟩ = .offen ∧
+    umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 10⟩ = .offen := by decide +kernel
+
+end AustrianLawLean.WrPSMG.Aufzeichnungen
