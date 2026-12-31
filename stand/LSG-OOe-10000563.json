@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000563",
+  "indizes": [
+    "01 Landessymbole, Landesehrenzeichen"
+  ],
+  "normen": [
+    {
+      "kurz": "LSG OÖ",
+      "gesetzesnummer": "10000563",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40014554",
+      "hash": "sha256:6e9ef472266bad05b9f8bbe5472315f9169a111739593cab934e6e4c9c63e68a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "LSG OÖ",
+      "gesetzesnummer": "10000563",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO12008238",
+      "hash": "sha256:1013da61d23cc4e584262796685529bd1b10ec934286a77bf6c41bf7cecb4382",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "LSG OÖ",
+      "gesetzesnummer": "10000563",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO12008239",
+      "hash": "sha256:5d65b97fedba23645ae06c1d311d9f1270fd40bbe4f66abac8fe501e022c46bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "LSG OÖ",
+      "gesetzesnummer": "10000563",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40014556",
+      "hash": "sha256:05606fbe895c95dc79fac6e79df3a669c60d0d20944e24603ac505649397752b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLSG/Landessymbole.lean"
+      ]
+    }
+  ]
+}
