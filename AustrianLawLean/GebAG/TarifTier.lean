@@ -19,6 +19,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+`stichtag` ist in diesem Modul der Tag, an dem die Tätigkeit begonnen wurde.
+
 Gelesen: §§ 69 und 69a GebAG, § 2 der Verordnung BGBl. II Nr. 430/2023. Die Funktionen liefern nur Beträge für Tätigkeiten ab dem 1. 1. 2024
 (`none` davor). Frühjahr 2020: Keine Funktion rechnet eine Frist.
 
@@ -97,11 +99,11 @@ def kleinCent : Klasse → Option Nat
 
 @key 10002337/p46/abs1/z1/satz1
 @key 10002337/p46/abs2/satz1 -/
-def koerperlich (beginn : Tag) (k : Klasse) (b : Begruendung) (tiere : Nat) : Option Nat :=
+def koerperlich (stichtag : Tag) (k : Klasse) (b : Begruendung) (tiere : Nat) : Option Nat :=
   let einzel := match kleinCent k with
     | none => grosstierCent b
     | some g => g * faktorHalbe b / 2
-  ab2024 beginn (tiere * einzel)
+  ab2024 stichtag (tiere * einzel)
 
 example : koerperlich (tagNr 2026 3 1) .gross .besonders 1 = some 8570 ∧ koerperlich (tagNr 2026 3 1) .mittel .eingehend 1 = some 3480 ∧
     koerperlich (tagNr 2026 3 1) .klein .besonders 3 = some 12420 ∧ koerperlich (tagNr 2023 12 31) .klein .einfach 1 = none := by decide
@@ -112,7 +114,7 @@ example : koerperlich (tagNr 2026 3 1) .gross .besonders 1 = some 8570 ∧ koerp
 
 @key 10002337/p46/abs1/z2/satz1
 @key 10002337/p46/abs1/z3 -/
-def massenJeTier (beginn : Tag) (b : Begruendung) (tiere : Nat) : Option Nat := ab2024 beginn (tiere * (2200 * faktorHalbe b / 2))
+def massenJeTier (stichtag : Tag) (b : Begruendung) (tiere : Nat) : Option Nat := ab2024 stichtag (tiere * (2200 * faktorHalbe b / 2))
 
 /-- **§ 46 Abs 1 Z 2 lit b:** Schweine, Schafe, Ziegen in einfachen Fällen: Pauschale nach dem Bestand (50 bis 100, 101 bis 250, 251 bis 1 000),
 darüber für jedes weitere angefangene Tausend 135,60 Euro mehr. Unter 50 Stück `none`. -/
@@ -134,10 +136,10 @@ def gefluegelPauschale (stueck : Nat) : Option Nat :=
   else some (18980 + 9 * 6790 + (stueck - 9001) / 1000 * 4900)
 
 /-- **§ 46 Abs 1 Z 2 lit b und c mit Z 3:** Die Pauschale mit dem Faktor der Begründung. -/
-def massentier (beginn : Tag) (gefluegel : Bool) (b : Begruendung) (stueck : Nat) : Option Nat :=
+def massentier (stichtag : Tag) (gefluegel : Bool) (b : Begruendung) (stueck : Nat) : Option Nat :=
   match (if gefluegel then gefluegelPauschale stueck else schweinePauschale stueck) with
   | none => none
-  | some g => ab2024 beginn (g * faktorHalbe b / 2)
+  | some g => ab2024 stichtag (g * faktorHalbe b / 2)
 
 example : schweinePauschale 49 = none ∧ schweinePauschale 50 = some 40660 ∧ schweinePauschale 100 = some 40660 ∧ schweinePauschale 101 = some 70470 ∧
     schweinePauschale 250 = some 70470 ∧ schweinePauschale 251 = some 119250 ∧ schweinePauschale 1000 = some 119250 ∧
@@ -190,10 +192,10 @@ def oeffnungCent : Kadaver → Begruendung → Nat
 /-- **Z 4 mit lit dd:** Bei erschwerenden äußeren Umständen das Eineinhalbfache; offen: `none`.
 
 @key 10002337/p46/abs1/z4 -/
-def leichenoeffnung (beginn : Tag) (k : Kadaver) (b : Begruendung) (erschwerend : Wertung) : Option Nat :=
+def leichenoeffnung (stichtag : Tag) (k : Kadaver) (b : Begruendung) (erschwerend : Wertung) : Option Nat :=
   match erschwerend with
-  | .ja => ab2024 beginn (oeffnungCent k b * 3 / 2)
-  | .nein => ab2024 beginn (oeffnungCent k b)
+  | .ja => ab2024 stichtag (oeffnungCent k b * 3 / 2)
+  | .nein => ab2024 stichtag (oeffnungCent k b)
   | .offen => none
 
 /-- Eine eingehendere Begründung bringt nie weniger. -/
@@ -237,7 +239,7 @@ def cent : Posten → Nat
   | lebensmittelKeimgruppe => 2070 | lebensmittelEiweiss => 2070 | lebensmittelSerologie => 2070 | lebensmittelBiochemisch => 2070
   | lebensmittelHemmstoffe => 1390 | lebensmittelHormone => 6790
 
-theorem cent_eq (p : Posten) : p.cent = mitZuschlag p.grund := by cases p <;> decide
+theorem gebag_tariftier_cent_eq (p : Posten) : p.cent = mitZuschlag p.grund := by cases p <;> decide
 
 end Posten
 
@@ -248,16 +250,16 @@ end Posten
 @key 10002337/p46/abs1/z10
 @key 10002337/p46/abs1/z13
 @key 10002337/p46/abs2/satz1 -/
-def posten (beginn : Tag) (p : Posten) (anzahl : Nat) : Option Nat := ab2024 beginn (anzahl * p.cent)
+def posten (stichtag : Tag) (p : Posten) (anzahl : Nat) : Option Nat := ab2024 stichtag (anzahl * p.cent)
 
 /-! ## Z 12: Röntgen -/
 
 /-- **§ 46 Abs 1 Z 12:** je Aufnahme (Großtier 73,50, sonst 43,90), Durchleuchtung 27,60, mit Kontrastmittel das Eineinhalbfache.
 
 @key 10002337/p46/abs1/z12 -/
-def roentgen (beginn : Tag) (grosstier : Bool) (aufnahmen durchleuchtungen : Nat) (kontrastmittel : Bool) : Option Nat :=
+def roentgen (stichtag : Tag) (grosstier : Bool) (aufnahmen durchleuchtungen : Nat) (kontrastmittel : Bool) : Option Nat :=
   let basis := aufnahmen * (if grosstier then 7350 else 4390) + durchleuchtungen * 2760
-  ab2024 beginn (if kontrastmittel then basis * 3 / 2 else basis)
+  ab2024 stichtag (if kontrastmittel then basis * 3 / 2 else basis)
 
 example : posten (tagNr 2026 3 1) .blutentnahme 3 = some 6300 ∧ posten (tagNr 2023 12 31) .harn 1 = none ∧
     roentgen (tagNr 2026 3 1) true 2 0 false = some 14700 ∧ roentgen (tagNr 2026 3 1) false 1 1 true = some 10725 := by decide

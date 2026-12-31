@@ -19,6 +19,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+`stichtag` ist in diesem Modul der Tag, an dem die Tätigkeit begonnen wurde.
+
 Gelesen: §§ 69 und 69a GebAG, § 2 der Verordnung BGBl. II Nr. 430/2023. Beträge nur für Tätigkeiten ab dem 1. 1. 2024 (`none` davor). Die
 Wertstufen (36 340 Euro usw.) sind nicht Gegenstand des Zuschlags: Die Anmerkungen des RIS nennen nur die Gebührenbeträge (**Lesart**).
 
@@ -118,8 +120,8 @@ def tabelle : Art → Nat → Nat
 /-- **§ 51 Abs 1:** Ganze Liegenschaft. `nurSchaetzung`: Nur dann gilt der Tarif (RS0059203); sonst `none`.
 
 @key 10002337/p51/abs1/satz1 -/
-def ganz (beginn : Tag) (art : Art) (nurSchaetzung : Bool) (wert : Nat) : Option Nat :=
-  if !nurSchaetzung then none else ab2024 beginn (tabelle art wert)
+def ganz (stichtag : Tag) (art : Art) (nurSchaetzung : Bool) (wert : Nat) : Option Nat :=
+  if !nurSchaetzung then none else ab2024 stichtag (tabelle art wert)
 
 /-- Zuschlag von 50 vH auf die Gebühr nach dem Anteilswert. -/
 def anteilCent (art : Art) (wert : Nat) : Nat := tabelle art wert * 3 / 2
@@ -129,12 +131,12 @@ Gebühr nach dessen Wert und 50 vH; bei mehreren nie mehr als die Gebühr für d
 
 @key 10002337/p51/abs2
 @key 10002337/p51/abs3 -/
-def anteile (beginn : Tag) (art : Art) (nurSchaetzung : Bool) (werte : List Nat) (ganzerWert : Nat) : Option Nat :=
+def anteile (stichtag : Tag) (art : Art) (nurSchaetzung : Bool) (werte : List Nat) (ganzerWert : Nat) : Option Nat :=
   if !nurSchaetzung then none
   else match werte with
     | [] => none
-    | [w] => ab2024 beginn (anteilCent art w)
-    | w :: x :: r => ab2024 beginn (min (((w :: x :: r).map (anteilCent art)).sum) (tabelle art ganzerWert))
+    | [w] => ab2024 stichtag (anteilCent art w)
+    | w :: x :: r => ab2024 stichtag (min (((w :: x :: r).map (anteilCent art)).sum) (tabelle art ganzerWert))
 
 /-- **Mehrere Anteile** kosten nie mehr als die ganze Liegenschaft. -/
 theorem mehrere_anteile_gedeckelt (t : Tag) (art : Art) (w x : Nat) (r : List Nat) (v g : Nat)

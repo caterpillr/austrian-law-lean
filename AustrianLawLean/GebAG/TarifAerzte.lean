@@ -27,6 +27,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+`stichtag` ist in diesem Modul der Tag, an dem die Tätigkeit begonnen wurde.
+
 Gelesen: §§ 69 und 69a GebAG (Abs 3: § 43 Abs 1 Z 1 lit d und e und Abs 1a für Tätigkeiten ab dem 1. 1. 2021), § 2 der Verordnung BGBl. II
 Nr. 430/2023. Die Funktionen liefern nur Beträge für Tätigkeiten ab dem 1. 1. 2024 (`none` davor). Frühjahr 2020: Keine Funktion rechnet eine
 Frist.
@@ -109,7 +111,7 @@ end Arzt
 
 @key 10002337/p43/abs1
 @key 10002337/p43/abs2/satz1 -/
-def aerztlich (beginn : Tag) (p : Arzt) (personen : Nat) : Option Nat := ab2024 beginn (personen * p.cent)
+def aerztlich (stichtag : Tag) (p : Arzt) (personen : Nat) : Option Nat := ab2024 stichtag (personen * p.cent)
 
 /-- Zwei Untersuchungen lit b. -/
 example : aerztlich (tagNr 2026 3 1) .koerperB 2 = some 11520 ∧ aerztlich (tagNr 2023 12 31) .koerperB 2 = none ∧
@@ -132,18 +134,18 @@ oder die Umstände offen sind.
 
 @key 10002337/p43/abs1/z2/satz1
 @key 10002337/p43/abs1/z2/litd -/
-def leichenoeffnung (beginn : Tag) (p : Arzt) (erschwerend : Wertung) : Option Nat :=
+def leichenoeffnung (stichtag : Tag) (p : Arzt) (erschwerend : Wertung) : Option Nat :=
   if !istOeffnung p then none
   else match erschwerend with
-    | .ja => ab2024 beginn (p.cent * 3 / 2)
-    | .nein => ab2024 beginn p.cent
+    | .ja => ab2024 stichtag (p.cent * 3 / 2)
+    | .nein => ab2024 stichtag p.cent
     | .offen => none
 
 /-- **§ 43 Abs 1 Z 2 lit e:** Nutzung externer Untersuchungsräume: 188,50 Euro, bei Veränderung der Leiche 261 Euro. Der vom Bund
 finanzierten Universität steht nach RL0000221 nichts zu. -/
-def untersuchungsraum (beginn : Tag) (leicheVeraendert vomBundFinanzierteUniversitaet : Bool) : Option Nat :=
-  if vomBundFinanzierteUniversitaet then ab2024 beginn 0
-  else ab2024 beginn (if leicheVeraendert then 26100 else 18850)
+def untersuchungsraum (stichtag : Tag) (leicheVeraendert vomBundFinanzierteUniversitaet : Bool) : Option Nat :=
+  if vomBundFinanzierteUniversitaet then ab2024 stichtag 0
+  else ab2024 stichtag (if leicheVeraendert then 26100 else 18850)
 
 example : leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .nein = some 13560 ∧ leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .ja = some 20340 ∧
     leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .offen = none ∧ leichenoeffnung (tagNr 2026 3 1) .koerperB .nein = none ∧
@@ -156,16 +158,16 @@ example : leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .nein = some 13560 �
 Entnahme ist.
 
 @key 10002337/p43/abs1/z7 -/
-def blutentnahme (beginn : Tag) (p : Arzt) (nachts : Bool) : Option Nat :=
+def blutentnahme (stichtag : Tag) (p : Arzt) (nachts : Bool) : Option Nat :=
   match p with
-  | .entnahmeVene | .entnahmeKindUnterDrei | .entnahmeLeicheGrosseVene => ab2024 beginn (if nachts then 2 * p.cent else p.cent)
-  | .entnahmeZellen => ab2024 beginn p.cent
+  | .entnahmeVene | .entnahmeKindUnterDrei | .entnahmeLeicheGrosseVene => ab2024 stichtag (if nachts then 2 * p.cent else p.cent)
+  | .entnahmeZellen => ab2024 stichtag p.cent
   | _ => none
 
 /-- **§ 43 Abs 1 Z 12:** Röntgenaufnahmen (je Aufnahme) und Durchleuchtung, mit Kontrastmittel das Eineinhalbfache. -/
-def roentgen (beginn : Tag) (aufnahmen : Nat) (durchleuchtungen : Nat) (kontrastmittel : Bool) : Option Nat :=
+def roentgen (stichtag : Tag) (aufnahmen : Nat) (durchleuchtungen : Nat) (kontrastmittel : Bool) : Option Nat :=
   let basis := aufnahmen * Arzt.roentgenAufnahme.cent + durchleuchtungen * Arzt.durchleuchtung.cent
-  ab2024 beginn (if kontrastmittel then basis * 3 / 2 else basis)
+  ab2024 stichtag (if kontrastmittel then basis * 3 / 2 else basis)
 
 example : blutentnahme (tagNr 2026 3 1) .entnahmeVene false = some 1220 ∧ blutentnahme (tagNr 2026 3 1) .entnahmeVene true = some 2440 ∧
     blutentnahme (tagNr 2026 3 1) .entnahmeZellen true = some 3630 ∧ blutentnahme (tagNr 2026 3 1) .virologie true = none ∧
@@ -176,8 +178,8 @@ example : blutentnahme (tagNr 2026 3 1) .entnahmeVene false = some 1220 ∧ blut
 /-- **§ 43 Abs 1 Z 5 lit e:** 54,20 Euro bis zu drei Bruchstücken, für jedes weitere 5,80 Euro. `none` ohne Bruchstück.
 
 @key 10002337/p43/abs1/z5/lite -/
-def skelettteil (beginn : Tag) (bruchstuecke : Nat) : Option Nat :=
-  if bruchstuecke = 0 then none else ab2024 beginn (5420 + (bruchstuecke - 3) * 580)
+def skelettteil (stichtag : Tag) (bruchstuecke : Nat) : Option Nat :=
+  if bruchstuecke = 0 then none else ab2024 stichtag (5420 + (bruchstuecke - 3) * 580)
 
 example : skelettteil (tagNr 2026 3 1) 3 = some 5420 ∧ skelettteil (tagNr 2026 3 1) 4 = some 6000 ∧ skelettteil (tagNr 2026 3 1) 0 = none := by
   decide
@@ -189,10 +191,10 @@ psychiatrische Untersuchung (`besondersZeitaufwaendig`) oder eine Unterbringungs
 `none`: nicht wählbar oder offen.
 
 @key 10002337/p43/abs1a -/
-def nachZeit (beginn : Tag) (v : Verfahrensart) (besondersZeitaufwaendig : Wertung) (unterbringungsBeurteilung : Bool) (minuten : Nat) :
+def nachZeit (stichtag : Tag) (v : Verfahrensart) (besondersZeitaufwaendig : Wertung) (unterbringungsBeurteilung : Bool) (minuten : Nat) :
     Option Nat :=
   if v.arbeitsrechtssacheNach50Abs2 || v.sozialrechtssache then none
-  else if unterbringungsBeurteilung || besondersZeitaufwaendig == .ja then ab2024 beginn ((minuten + 59) / 60 * 12100)
+  else if unterbringungsBeurteilung || besondersZeitaufwaendig == .ja then ab2024 stichtag ((minuten + 59) / 60 * 12100)
   else none
 
 /-- **Ab welcher Dauer die Zeit mehr bringt:** Bis 120 Minuten liegt sie unter lit e, ab 121 Minuten darüber; gegenüber lit d ist sie schon ab
@@ -227,14 +229,14 @@ def cent : Anthropologie → Nat
   | morphologie => 12770 | haar => 2760 | geschmack => 2470 | gaumenfalten => 5420 | wirbelsaeule => 12510 | nebenhoehlen => 12510
   | daktyloskopie => 2200 | biostatistik => 6790
 
-theorem cent_eq (p : Anthropologie) : p.cent = mitZuschlag p.grund := by cases p <;> decide
+theorem gebag_cent_eq (p : Anthropologie) : p.cent = mitZuschlag p.grund := by cases p <;> decide
 
 end Anthropologie
 
 /-- **§ 44:** Für jede untersuchte Person; bei Z 7 (Abdrücke) ist `anzahl` die Zahl der Abdrücke.
 
 @key 10002337/p44 -/
-def anthropologie (beginn : Tag) (p : Anthropologie) (anzahl : Nat) : Option Nat := ab2024 beginn (anzahl * p.cent)
+def anthropologie (stichtag : Tag) (p : Anthropologie) (anzahl : Nat) : Option Nat := ab2024 stichtag (anzahl * p.cent)
 
 example : anthropologie (tagNr 2026 3 1) .morphologie 2 = some 25540 ∧ anthropologie (tagNr 2026 3 1) .daktyloskopie 10 = some 22000 := by decide
 
@@ -257,14 +259,14 @@ def cent : Dentist → Nat
   | mundEinfach => 2200 | mundBegruendet => 4390 | mundNachAbnahme => 7400 | technikEinfach => 1680 | technikBegruendet => 5760
   | material => 7610
 
-theorem cent_eq (p : Dentist) : p.cent = mitZuschlag p.grund := by cases p <;> decide
+theorem gebag_cent_eq (p : Dentist) : p.cent = mitZuschlag p.grund := by cases p <;> decide
 
 end Dentist
 
 /-- **§ 45:** Gebühr für Befund und Gutachten.
 
 @key 10002337/p45 -/
-def dentist (beginn : Tag) (p : Dentist) : Option Nat := ab2024 beginn p.cent
+def dentist (stichtag : Tag) (p : Dentist) : Option Nat := ab2024 stichtag p.cent
 
 example : dentist (tagNr 2026 3 1) .mundEinfach = some 2200 ∧ dentist (tagNr 2026 3 1) .material = some 7610 ∧
     dentist (tagNr 2023 12 31) .material = none := by decide
