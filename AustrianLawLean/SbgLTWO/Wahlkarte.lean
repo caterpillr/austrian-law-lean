@@ -30,6 +30,8 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
+Dokumentnummern dazu: § 113 `LSB40027532`.
+
 Modelliert ist die ab 1. Dezember 2022 geltende Fassung (LGBl. Nr. 98/2022, § 113 Abs 5: „treten mit dem auf die Kundmachung
 dieses Gesetzes folgenden Monatsersten in Kraft“) und die ab 1. Jänner 2027 geltende (§ 113 Abs 7, LGBl. Nr. 142/2026, ohne
 Übergangsbestimmung). Die Entscheidungen über Anspruch, Antrag, Duplikat und Briefwahl liefern für frühere Tage keine Antwort (`abGeltungsbeginn`); Fristtage und Beträge sind nur für diesen Zeitraum gerechnet. Fristen aus dem Frühjahr 2020 liegen vor diesem Zeitraum.
@@ -128,37 +130,46 @@ structure Kartenantrag where
   amtsstunden : Bool
   /-- Von einem Vertreter (etwa Erwachsenenvertreter) für die wahlberechtigte Person. -/
   durchVertreter : Bool
+  /-- § 11 Abs 6: Die Landeswahlbehörde hat eine Überschreitung des Termins für zulässig erklärt (Verkehrsstörung oder sonst
+  unabweisliche Gründe). -/
+  ueberschreitungZugelassen : Bool
 
 /-- § 35 Abs 1: letzter Tag für den Antrag. -/
 def antragBis (wahltag : Datum) : Datum := tageVor wahltag 3
 
 /-- § 35 Abs 1: Ist der Antrag zulässig und rechtzeitig? Die Vertretungsregel steht erst in der Fassung 2027; davor ist sie
-`offen`. Ein Antrag am letzten Tag außerhalb der Amtsstunden ist verspätet. -/
+`offen`. Ein Antrag am letzten Tag außerhalb der Amtsstunden ist verspätet. Hat die Landeswahlbehörde eine Überschreitung für
+zulässig erklärt (§ 11 Abs 6), ist ein verspäteter Antrag `offen`: Wie weit die Erklärung reicht, ist nicht modelliert. -/
 def antragZulaessig (wahltag : Datum) (a : Kartenantrag) : Wertung :=
   if !abGeltungsbeginn wahltag then .offen
   else if a.form = .telefonisch then .nein
-  else if Datum.lt (antragBis wahltag) a.eingelangt then .nein
-  else if a.eingelangt = antragBis wahltag ∧ a.amtsstunden = false then .nein
+  else if Datum.lt (antragBis wahltag) a.eingelangt ∨ (a.eingelangt = antragBis wahltag ∧ a.amtsstunden = false) then
+    (if a.ueberschreitungZugelassen then .offen else .nein)
   else if a.durchVertreter then (if neu a.eingelangt then .nein else .offen)
   else .ja
 
 /-- Nach dem dritten Tag vor dem Wahltag ist kein Antrag mehr zulässig, gleich in welcher Form. -/
 theorem antrag_zu_spaet_nie (wahltag : Datum) (a : Kartenantrag)
-    (h : Datum.lt (antragBis wahltag) a.eingelangt = true) : antragZulaessig wahltag a ≠ .ja := by
+    (h : Datum.lt (antragBis wahltag) a.eingelangt = true) (hz : a.ueberschreitungZugelassen = false) :
+    antragZulaessig wahltag a ≠ .ja := by
   unfold antragZulaessig
-  rw [ite_eq_left h]
+  rw [ite_eq_left (Or.inl h), hz]
   repeat' split
-  all_goals decide
+  all_goals first | decide | contradiction
 
 /-- Muster: Wahltag Sonntag, 11. April 2027; schriftlich am Donnerstag, 8. April, in den Amtsstunden. -/
 def musterKartenantrag : Kartenantrag :=
-  { form := .schriftlich, eingelangt := ⟨2027, 4, 8⟩, amtsstunden := true, durchVertreter := false }
+  { form := .schriftlich, eingelangt := ⟨2027, 4, 8⟩, amtsstunden := true, durchVertreter := false, ueberschreitungZugelassen := false }
 
 example : antragBis ⟨2027, 4, 11⟩ = ⟨2027, 4, 8⟩ := by decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ musterKartenantrag = .ja := by decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with eingelangt := ⟨2027, 4, 9⟩ } = .nein := by
   decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with amtsstunden := false } = .nein := by decide +kernel
+/-- Mit der Erklärung nach § 11 Abs 6 steht ein verspäteter Antrag nicht fest als unzulässig. -/
+example : antragZulaessig ⟨2027, 4, 11⟩
+    { musterKartenantrag with eingelangt := ⟨2027, 4, 9⟩, ueberschreitungZugelassen := true } = .offen := by
+  decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with form := .telefonisch } = .nein := by decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with durchVertreter := true } = .nein := by
   decide +kernel
@@ -311,7 +322,7 @@ theorem loser_stimmzettel_nur_bis_2026 :
 /-- § 55 Abs 1: Zahl der Wahlzeugen je Partei und Wahllokal. -/
 def wahlzeugenJeParteiUndLokal : Nat := 2
 
-/-- § 55 Abs 1: letzter Tag der Namhaftmachung der Wahlzeugen. -/
+/-- § 55 Abs 1: letzter Tag der Namhaftmachung der Wahlzeugen. Überschreitung nach § 11 Abs 6 möglich (nicht berücksichtigt). -/
 def wahlzeugenBis (stichtag : Datum) : Datum := tageNach stichtag 42
 
 /-- § 55 Abs 4: Höchststrafe in Cent für das Weiterleiten von Ergebnissen vor Schließen des letzten Wahllokals. -/

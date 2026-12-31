@@ -26,6 +26,8 @@ Zitate (wörtlich, Fassung bis 2026):
 
 ## Geltungsbeginn
 
+Dokumentnummern dazu: § 113 `LSB40027532`.
+
 Modelliert ist die ab 1. Dezember 2022 geltende Fassung (LGBl. Nr. 98/2022, § 113 Abs 5: „treten mit dem auf die Kundmachung
 dieses Gesetzes folgenden Monatsersten in Kraft“) und die ab 1. Jänner 2027 geltende (§ 113 Abs 7, LGBl. Nr. 142/2026, ohne
 Übergangsbestimmung). Die Entscheidungen über Unterschriften, Einbringung und Zurückziehen liefern für frühere Wahltage keine Antwort (`abGeltungsbeginn`); die kleinen Hilfsregeln ohne Datum gelten nur für diesen Zeitraum. Fristen aus dem Frühjahr 2020 liegen vor diesem Zeitraum.
@@ -246,7 +248,8 @@ def vertreter (genannt : Option Nat) (liste : List Nat) : Option Nat := genannt.
 
 example : vertreter none [4, 2] = some 4 ∧ vertreter (some 9) [4, 2] = some 9 ∧ vertreter none [] = none := by decide
 
-/-- § 42: Ergänzungsvorschläge bis zum 44. Tag vor dem Wahltag. -/
+/-- § 42: Ergänzungsvorschläge bis zum 44. Tag vor dem Wahltag. Die Landeswahlbehörde kann eine Überschreitung für zulässig
+erklären (§ 11 Abs 6); das ist hier nicht berücksichtigt. -/
 def ergaenzungBis (wahltag : Datum) : Datum := tageVor wahltag 44
 
 /-- § 42 Satz 3: Die neu genannte Person erhält den Rang der ersetzten. -/

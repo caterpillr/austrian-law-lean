@@ -34,6 +34,8 @@ Tag der jeweiligen Handlung.
 
 ## Geltungsbeginn
 
+Dokumentnummern dazu: § 113 `LSB40027532`.
+
 Modelliert ist die ab 1. Dezember 2022 geltende Fassung (LGBl. Nr. 98/2022, § 113 Abs 5: „treten mit dem auf die Kundmachung
 dieses Gesetzes folgenden Monatsersten in Kraft“) und die ab 1. Jänner 2027 geltende (§ 113 Abs 7, LGBl. Nr. 142/2026, ohne
 Übergangsbestimmung). Die Entscheidungen über eine Person oder einen Antrag liefern für frühere Tage keine Antwort (`abGeltungsbeginn`); die reinen Fristtage sind nur für diesen Zeitraum gerechnet. Fristen aus dem Frühjahr 2020 liegen vor diesem Zeitraum.
