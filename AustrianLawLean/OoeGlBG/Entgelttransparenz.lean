@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Oö. Gleichbehandlungsgesetz 2021: Entgelttransparenz (§ 8c): Auskunft, Berichtspflicht, Entgeltgefälle und Korrekturpflicht
+# Oö. Gleichbehandlungsgesetz 2021: Entgelttransparenz (§ 8c): Auskunft, Berichtspflicht, Entgeltgefälle, Abhilfe und gemeinsame Entgeltbewertung
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -30,11 +30,17 @@ Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001159). Quellen (RIS, 
 * **Die Berichtspflicht hängt an der Zahl der Bediensteten, nicht an der Größe der Dienststelle.** Bei 250 und mehr Bediensteten
   jährlich, bei 150 bis 249 alle drei Jahre, jeweils ab dem 7. 6. 2027; bei 100 bis 149 erst ab dem 7. 6. 2031 und dann alle drei Jahre.
   Unter 100 Bediensteten entsteht keine Pflicht nach Abs 4 (`berichtFuer`).
-* **Die Korrekturpflicht entsteht erst mit dem Ergebnis aus dem Bericht und ist mit einer Schwelle von 5 Prozent verbunden.** Abs 5
-  verlangt ein Gefälle ab 5 Prozent, das nicht gerechtfertigt ist und in sechs Monaten nicht korrigiert wird (`korrekturPflicht`).
-  Bei 4,99 Prozent entsteht keine Pflicht; bei 5,00 Prozent entsteht sie, wenn die beiden anderen Bedingungen erfüllt sind.
+* **Abhilfe ist bei jedem ungerechtfertigten Unterschied geschuldet, die gemeinsame Entgeltbewertung erst ab 5 Prozent.** Nach dem
+  letzten Satz des § 8c Abs 4 ist bei nicht gerechtfertigten Unterschieden innerhalb angemessener Frist Abhilfe zu schaffen, ohne
+  Schwelle (`abhilfePflicht`). Die gemeinsame Entgeltbewertung nach Abs 5 verlangt zusätzlich mindestens 5 Prozent in einer Gruppe
+  und dass nicht binnen sechs Monaten korrigiert wird (`bewertungPflicht`).
 * **Die Auskunft ist für Bedienstete binnen zwei Monaten zu erteilen.** Das ist die Höchstfrist des Abs 2, nicht eine Ausschlussfrist
   für die Bedienstete (`auskunftFrist`).
+
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
 
 ## Nicht modelliert
 
@@ -46,7 +52,7 @@ Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001159). Quellen (RIS, 
 
 -/
 
--- Modultabelle: § 8c Abs 2, 4 bis 5 Oö. Gleichbehandlungsgesetz 2021 | `berichtFuer`, `korrekturPflicht`, `auskunftFrist`, `korrekturFrist`
+-- Modultabelle: § 8c Abs 2, 4 bis 5 Oö. Gleichbehandlungsgesetz 2021 | `berichtFuer`, `bewertungPflicht`, `auskunftFrist`, `korrekturFrist`
 
 namespace AustrianLawLean.OoeGlBG.Entgelttransparenz
 
@@ -85,10 +91,14 @@ def auskunftFrist (antrag : Datum) : Datum := antrag.plusMonate 2
 /-- Die Schwelle von 5 Prozent in Hundertstel-Prozent: ab 500 erfüllt das Gefälle die Voraussetzung des § 8c Abs 5. -/
 def schwelleHundertstel : Nat := 500
 
-/-- Die Korrekturpflicht nach § 8c Abs 5: ein Gefälle ab 5 Prozent (`gefaelle` in Hundertstel-Prozent), das nicht durch objektive,
+/-- Die Abhilfepflicht nach § 8c Abs 4 letzter Satz: bei jedem Unterschied, der nicht durch objektive, geschlechtsneutrale Kriterien
+gerechtfertigt ist, ohne Schwelle. -/
+def abhilfePflicht (gerechtfertigt : Wertung) : Wertung := Wertung.nicht gerechtfertigt
+
+/-- Die Pflicht zur gemeinsamen Entgeltbewertung nach § 8c Abs 5: ein Gefälle ab 5 Prozent (`gefaelle` in Hundertstel-Prozent), das nicht durch objektive,
 geschlechtsneutrale Kriterien gerechtfertigt ist (`gerechtfertigt`), und das nicht innerhalb von sechs Monaten ab der
 Berichterstattung korrigiert wird (`korrigiert`). Liegt das Gefälle unter der Schwelle, ist die Pflicht sicher nicht gegeben (`nein`). -/
-def korrekturPflicht (gefaelle : Nat) (gerechtfertigt korrigiert : Wertung) : Wertung :=
+def bewertungPflicht (gefaelle : Nat) (gerechtfertigt korrigiert : Wertung) : Wertung :=
   if gefaelle < schwelleHundertstel then .nein
   else Wertung.und (Wertung.nicht gerechtfertigt) (Wertung.nicht korrigiert)
 
@@ -105,15 +115,16 @@ example : berichtFuer 149 = some (⟨2031, 6, 7⟩, .alleDreiJahre) := by decide
 example : berichtFuer 99 = none := by decide +kernel
 
 /-- Die Schwelle: 4,99 Prozent sind unter der Schwelle (`nein`), 5,00 Prozent ohne Rechtfertigung und ohne Korrektur (`ja`). -/
-example : korrekturPflicht 499 .nein .nein = .nein := rfl
-example : korrekturPflicht 500 .nein .nein = .ja := rfl
+example : bewertungPflicht 499 .nein .nein = .nein := rfl
+example : abhilfePflicht .nein = .ja := rfl
+example : bewertungPflicht 500 .nein .nein = .ja := rfl
 
-/-- Eine Rechtfertigung oder eine Korrektur innerhalb der Frist nimmt die Pflicht weg, auch bei 5 Prozent. -/
-example : korrekturPflicht 500 .ja .nein = .nein := rfl
-example : korrekturPflicht 500 .nein .ja = .nein := rfl
+/-- Eine Rechtfertigung oder eine Korrektur innerhalb der Frist nimmt die Pflicht zur gemeinsamen Bewertung weg, auch bei 5 Prozent. -/
+example : bewertungPflicht 500 .ja .nein = .nein := rfl
+example : bewertungPflicht 500 .nein .ja = .nein := rfl
 
 /-- Offene Rechtfertigung: ohne Korrektur bleibt es `offen`, nicht `ja`. -/
-example : korrekturPflicht 500 .offen .nein = .offen := rfl
+example : bewertungPflicht 500 .offen .nein = .offen := rfl
 
 /-- Auskunft am 31. 1. 2027: die Höchstfrist endet am 31. 3. 2027 (zwei Monate, Tag 31 bleibt erhalten). -/
 example : auskunftFrist ⟨2027, 1, 31⟩ = ⟨2027, 3, 31⟩ := by decide +kernel

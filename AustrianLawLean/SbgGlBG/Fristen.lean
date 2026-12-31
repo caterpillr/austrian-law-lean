@@ -34,6 +34,11 @@ für frühere Ereignisse dieses Zeitraums (Lesart: die Rückwirkung folgt aus de
   Abs 1 bis 3. Der Text nennt kein Ende der Hemmung: Ist die Hemmung eingetreten, ist eine Handlung nach dem rechnerischen Ende
   `offen` (`rechtzeitigMitHemmung`), nicht `nein`.
 
+* **Unterlassen und COVID-19 (Lesart).** Bei einem Unterlassen beginnt die Frist erst sechs Monate nach der Einbringung. Das Modell
+  behandelt diesen Beginn als das fristauslösende Ereignis des § 55 Abs 1 (`endeUnterlassenCovid`), nicht den Tag der Einbringung.
+* **Freie Tage und § 55.** Die Sonderregel wird auf das rechnerische Ende angewandt. Eine Frist, die am Sonntag, dem 15. 3. 2020,
+  geendet und nach § 33 Abs 2 AVG bis 16. 3. gereicht hätte, behandelt das Modell nicht als gehemmt.
+
 ## Befunde
 
 * **Die COVID-19-Sonderregel setzt den Lauf einer Frist neu an, wenn sie am 16. 3. 2020 noch lief.** Ein Ereignis vom 16. 3. bis
@@ -47,10 +52,15 @@ für frühere Ereignisse dieses Zeitraums (Lesart: die Rückwirkung folgt aus de
   (Z 1 lit a). Der Antrag auf Ersteinschätzung ist nur zulässig, solange die Bestellungs- oder Anstellungsentscheidung noch nicht
   getroffen ist (§ 36 Abs 4 Schlusssatz).
 
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
+
 ## Nicht modelliert
 
-* Die Fristen der §§ 13 bis 15 und des § 19 gegen den Dienstgeber sind in Abs 1 Z 5 (drei Jahre, § 1486 ABGB) gerechnet, die Fristen
-  der Beamtinnen und Beamten nach § 19 (drei Jahre) ebenfalls; die Fristen der §§ 4 bis 8 gegen die Kommission folgen § 36 Abs 4 Z 1 lit a.
+* Der Antrag der provisorischen Beamtin oder des provisorischen Beamten nach § 20 Abs 3 (14 Tage ohne genannten Beginn; neun Monate
+  für den Ersatz ab Kenntnis) ist nicht eigens gerechnet.
 * Die Fristen des § 36 Abs 4, 7 und 8 (Kommission) mit der Sonderregel des § 55 Abs 1: ohne die Sonderregel gerechnet (`gutachtenAntragFrist`,
   `gutachtenFrist`), ein Ereignis zwischen 16. 3. und 30. 4. 2020 ist hier nicht verschoben.
 * Die Verordnungsermächtigung der Landesregierung in § 55 Abs 2 (abweichende Regelung je nach Ausbreitung): ihr Inhalt ist nicht im Modell.
@@ -97,6 +107,9 @@ def fristEndeCovid (ereignis : Datum) (ende : Datum → Datum) : Datum :=
   if Datum.le covidBeginn ereignis && Datum.le ereignis covidEnde then ende covidEnde
   else if Datum.lt ereignis covidBeginn && Datum.le covidBeginn (ende ereignis) then (ende ereignis).plusTage hemmungstage
   else ende ereignis
+
+/-- Das Ende bei Unterlassen mit § 55 Abs 1: die Sonderregel setzt am Beginn der Frist an (sechs Monate nach der Einbringung). Lesart. -/
+def endeUnterlassenCovid (einbringung : Datum) : Datum := fristEndeCovid (einbringung.plusMonate 6) neunMonate
 
 /-- Das Ende nach § 55 für einen Vorgang am Tag `stichtag`; vor der Fassung des § 20 vom 1. 2. 2018 nicht gerechnet (`none`). -/
 def fristEndeCovidAb (stichtag ereignis : Datum) (ende : Datum → Datum) : Option Datum :=
@@ -149,6 +162,12 @@ example : fristEndeCovid ⟨2020, 5, 1⟩ neunMonate = ⟨2021, 2, 1⟩ := by de
 /-- Nach dem Zeitraum gilt die gewöhnliche Rechnung: Ereignis 1. 6. 2020 führt zum 1. 3. 2021. -/
 example : fristEndeCovid ⟨2020, 6, 1⟩ neunMonate = ⟨2021, 3, 1⟩ := by decide +kernel
 
+/-- Unterlassen: Einbringung 1. 1. 2020, Beginn 1. 7. 2020 (nach dem Zeitraum): Ende 1. 4. 2021, ohne Verlängerung. -/
+example : endeUnterlassenCovid ⟨2020, 1, 1⟩ = ⟨2021, 4, 1⟩ := by decide +kernel
+
+/-- Unterlassen: Einbringung 20. 3. 2020, Beginn 20. 9. 2020: Ende 20. 6. 2021. -/
+example : endeUnterlassenCovid ⟨2020, 3, 20⟩ = ⟨2021, 6, 20⟩ := by decide +kernel
+
 /-- Hemmung: am Donnerstag 28. 1. 2021 endet die Frist; am Freitag 29. 1. ist die Handlung ohne Hemmung `nein`, mit eingetretener
 Hemmung `offen`; am 27. 1. ist sie `ja`. -/
 example : rechtzeitigMitHemmung ⟨2021, 1, 28⟩ ⟨2021, 1, 29⟩ .nein = .nein := by decide +kernel
@@ -158,11 +177,11 @@ example : rechtzeitigMitHemmung ⟨2021, 1, 28⟩ ⟨2021, 1, 27⟩ .ja = .ja :=
 /-- Die Hemmung kann nur an einer Frist etwas ändern, die ohne sie nicht mehr läuft: ist die Handlung rechtzeitig, ist die Hemmung unwirksam. -/
 example : rechtzeitigMitHemmung ⟨2021, 1, 28⟩ ⟨2021, 1, 27⟩ .offen = .ja := by decide +kernel
 
-/-- Antrag an die Kommission: Diskriminierung sechs Monate, Belästigung drei Jahre ab Kenntnis (1. 2. 2021: 1. 8. 2021 bzw. 1. 2. 2024). -/
-example : gutachtenAntragFrist .diskriminierung ⟨2021, 2, 1⟩ = ⟨2021, 8, 1⟩ := by decide
-example : gutachtenAntragFrist .belaestigung ⟨2021, 2, 1⟩ = ⟨2024, 2, 1⟩ := by decide
+/-- Antrag an die Kommission: Diskriminierung sechs Monate, Belästigung drei Jahre ab Kenntnis (1. 2. 2027: 1. 8. 2027, ein Sonntag, bzw. 1. 2. 2030). -/
+example : gutachtenAntragFrist .diskriminierung ⟨2027, 2, 1⟩ = ⟨2027, 8, 1⟩ := by decide
+example : gutachtenAntragFrist .belaestigung ⟨2027, 2, 1⟩ = ⟨2030, 2, 1⟩ := by decide
 
-/-- Ersteinschätzung: drei Wochen ab Kenntnis (1. 2. 2021 + 21 Tage = 22. 2. 2021). -/
-example : ersteinschaetzungAntragFrist ⟨2021, 2, 1⟩ = ⟨2021, 2, 22⟩ := by decide +kernel
+/-- Ersteinschätzung: drei Wochen ab Kenntnis (1. 2. 2027 + 21 Tage = 22. 2. 2027). -/
+example : ersteinschaetzungAntragFrist ⟨2027, 2, 1⟩ = ⟨2027, 2, 22⟩ := by decide +kernel
 
 end AustrianLawLean.SbgGlBG.Fristen

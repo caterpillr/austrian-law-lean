@@ -22,7 +22,8 @@ lautet, ist nicht geprüft; die Funktion `entgeltEntschaedigung` ist daher ohne 
 * **Ergebnistyp `Ersatz`.** Ein Mindestbetrag („mindestens drei Monatsbezüge“) und eine Obergrenze („bis zu drei Monatsbezüge“)
   bleiben getrennt. Eine Obergrenze ist keine Festsetzung auf den Höchstbetrag.
 * **Schadenersatz und Entschädigung.** Der Ersatzanspruch nach § 12 Abs 1 Satz 2 umfasst den Vermögensschaden und die
-  Entschädigung. Die Rechnung hier betrifft nur die Monatsbeträge; der Vermögensschaden ist nicht gerechnet.
+  Entschädigung; die Monatsbezüge des Satzes 3 sind die Grenzen dieses ganzen Ersatzanspruchs, nicht ein Betrag neben dem Vermögensschaden
+  (Lesart nach dem Wortlaut „Der Ersatzanspruch beträgt“). Wie er sich auf Schaden und Entschädigung verteilt, ist nicht gerechnet.
 
 ## Befunde
 
@@ -34,8 +35,14 @@ lautet, ist nicht geprüft; die Funktion `entgeltEntschaedigung` ist daher ohne 
 * **Die Entgeltentschädigung des § 13 ist mindestens das Dreifache der Differenz.** Das ist eine Untergrenze für die
   Entschädigung neben der Nachzahlung der Differenz.
 
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
+
 ## Nicht modelliert
 
+* Der Schadenersatz außerhalb des Dienstrechts nach § 29 (Entschädigung mindestens 400 Euro, Abs 1).
 * Die Diskriminierungsverbote und Rechtfertigungsgründe (§§ 4 bis 8), die Mehrfachdiskriminierung (§ 19a) und das Benachteiligungsverbot (§ 9a).
 * Die Entschädigung für die persönliche Beeinträchtigung nach § 12 Abs 1, § 16, § 17 und § 19 Abs 1 über den Mindestbetrag hinaus: der Text nennt keine Zahl; Bemessung nach dem Gewicht der Beeinträchtigung ist eine Wertung.
 * Die Gewährung der Sozialleistungen, der Aus- und Weiterbildung und der gleichen Arbeitsbedingungen (§§ 14, 15, 17): keine Zahl.
@@ -110,15 +117,5 @@ example : aufstiegErsatz .besserEignungAnderer 100000 = .hoechstens 300000 := rf
 /-- Grenzfall: am 31. 1. 2018 gilt kein Mindestbetrag, am 1. 2. 2018 ja. -/
 example : belaestigungMindestAb ⟨2018, 1, 31⟩ = none := by decide
 example : belaestigungMindestAb ⟨2018, 2, 1⟩ = some 100000 := by decide
-
-/-- Ausgewiesen: Die Entgeltentschädigung ist nach oben nicht begrenzt; das folgt aus der Definition. -/
-theorem entgelt_nach_oben_offen (d : Nat) : ∃ e, entgeltEntschaedigung d = .mindestens e :=
-  ⟨3 * d, rfl⟩
-
-/-- Ausgewiesen: Die Obergrenze des § 12 Abs 1 Z 2 ist nie eine Untergrenze. -/
-theorem bewerbung_z2_keine_untergrenze (m : Nat) :
-    bewerbungsersatz .besserEignungAnderer m ≠ .mindestens (3 * m) := by
-  intro h
-  cases h
 
 end AustrianLawLean.SbgGlBG.Entschaedigung

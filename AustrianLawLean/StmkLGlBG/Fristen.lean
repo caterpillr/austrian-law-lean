@@ -40,17 +40,24 @@ Die Funktion `endeNachHemmung` rechnet die Hemmung mit der Fassung von 2026 (Abs
   Datum, das die Dienstgeberin oder der Dienstgeber bestimmt; vor der Mitteilung ist die Frist offen (`endeNachHemmung`).
 * **Die Frist für den Antrag an die Gleichbehandlungskommission ist sechs Monate bei Diskriminierung, drei Jahre bei Belästigung.** § 40
   Abs 6 unterscheidet, § 27 Abs 6 setzt für Belästigung eine Dreijahresfrist für die Klage. Die Antragsfrist und die Klagefrist sind verschieden.
-* **Die Ausschreibung ist nach § 24 Abs 1 binnen 14 Kalendertagen ab Kundmachung zu verlangen.** Hier zählen die Kalendertage ausdrücklich;
-  die Verschiebung an freien Tagen fällt weg.
+* **Die Ausschreibung ist nach § 24 Abs 1 binnen 14 Kalendertagen ab Kundmachung zu verlangen.** Gerechnet ist der 14. Kalendertag;
+  ob sich das Ende an einem freien Tag verschiebt, sagt das Wort „Kalendertage“ allein nicht und bleibt offen.
+
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
 
 ## Nicht modelliert
 
 * Die Beweislastumkehr des § 27 Abs 7 und die Bindung an das Gutachten (Abs 8): keine Fristen.
-* Die Benachrichtigung über die Erstellung des Gutachtens nach § 40 Abs 7 (zwei Wochen): gerechnet, aber nicht als Hemmungsende genutzt.
+* Die Benachrichtigung über die Erstellung des Gutachtens nach § 40 Abs 7 (zwei Wochen): nicht gerechnet.
+* Die Verjährung von drei Jahren für Ansprüche wegen Diskriminierung außerhalb des Dienstrechts (§ 32 Abs 3), die Auskunft der oder des
+  Gleichbehandlungsbeauftragten binnen zwei Monaten (§ 44 Abs 1 Z 15) und die Einkommensberichte der Gemeinden bis zum 7. Juni
+  (§ 51a, erstmalig nach § 57b Abs 2).
 * Die Pflicht zur Umsetzung nach § 40 Abs 9 und die Berichtspflicht nach § 40 Abs 11 (Bericht nach § 51): nicht gerechnet.
 * Die Frist des § 45 Abs 1 (zwei Wochen, Schlichtung bei Informationsrechten nach der Richtlinie 2019/1152) ist gerechnet (`schlichtungFrist`);
-  die Hemmung nach § 45 Abs 4 für die Fristen des § 27 Abs 3 (sechs Monate für §§ 19, 20, 22 und Beamtinnen und Beamte nach § 21) und die
-  Frist des § 27 Abs 5 Satz 2 (sechs Monate, provisorische Beamte) sind nicht als Funktion gerechnet.
+  die Hemmung nach § 45 Abs 4 ist nicht gerechnet.
 * Ohne Mitteilung nach § 40 Abs 10 (etwa bei einem abgelehnten Gutachten nach § 40 Abs 7) gibt es kein Hemmungsende: `endeNachHemmung`
   ist dann nicht anzuwenden, und die Frist bleibt offen.
 -/
@@ -69,9 +76,17 @@ ist der Tag der Zustellung; er entscheidet über die Fassung. Vor der Fassung vo
 def bewerberFrist (stichtag : Datum) : Option Datum :=
   if Datum.le fassungAb27 stichtag then some (stichtag.plusMonate 6) else none
 
-/-- Drei Jahre nach dem Auslöser (§ 27 Abs 2 mit § 1486 ABGB, für Vertragsbedienstete nach § 18; § 27 Abs 6 für Belästigung). Der Beginn
-der Verjährung steht nicht im Gesetz; der Auslöser ist eine Eingabe. -/
+/-- Drei Jahre nach dem Auslöser (§ 27 Abs 2 mit § 1486 ABGB, für Vertragsbedienstete nach § 18; § 27 Abs 6 für Belästigung). Bei
+Belästigung beginnt die Frist mit deren Beendigung (§ 27 Abs 6); für § 18 nennt § 27 Abs 2 keinen Beginn, der Auslöser ist eine Eingabe. -/
 def dreiJahre (ausloeser : Datum) : Datum := ausloeser.plusJahre 3
+
+/-- Sechs Monate nach § 27 Abs 3 (Fassung seit 22. 7. 2026): Ansprüche nach §§ 19, 20 und 22 (Vertragsbedienstete bei Gericht, Beamtinnen und
+Beamte mit Antrag) und der Beamtinnen und Beamten nach § 21, ab Zustellung der Ablehnung. Zustellungen vor dem 22. 7. 2026: `none`. -/
+def leistungFrist (zustellung : Datum) : Option Datum :=
+  if Datum.le fassungAb27 zustellung then some (zustellung.plusMonate 6) else none
+
+/-- Sechs Monate für den Ersatzantrag provisorischer Beamtinnen und Beamter ab Kenntnis der Kündigung (§ 27 Abs 5 Satz 2 und 3). -/
+def provisorischErsatz6Monate (kenntnis : Datum) : Datum := kenntnis.plusMonate 6
 
 /-- Vierzehn Tage ab Zugang der Kündigung für die gerichtliche Anfechtung und die Feststellungsklage (§ 27 Abs 4 Satz 1). Gilt seit 1. 6. 2023. -/
 def anfechtung14Tage (zugang : Datum) : Datum := zugang.plusTage 14
@@ -86,11 +101,13 @@ def provisorischAntrag14Tage (zustellung : Datum) : Datum := zustellung.plusTage
 nach § 40 Abs 10 (`mitteilung`, die Dienstgeberin teilt die Umsetzung des Gutachtens mit). Liegt der Antrag vor dem Beginn, ist die Wirkung
 nicht geregelt (`none`). Liegt er am oder vor dem rechnerischen Ende, läuft der Rest der Frist (`rechnerisch - antrag` Tage) ab der
 Mitteilung weiter (Lesart: übliche Wirkung einer Hemmung). Nach dem Ende bleibt das rechnerische Ende. Ohne Mitteilung ist das Ende offen,
-deshalb gibt es hier keinen Wert. -/
+deshalb gibt es hier keinen Wert. Liegt der Antrag nach dem rechnerischen Ende, aber so, dass eine Verschiebung an freien Tagen die
+Frist noch offen halten kann, gibt es ebenfalls keinen Wert (`none`). -/
 def endeNachHemmung (beginn antrag mitteilung rechnerisch : Datum) : Option Datum :=
   if Datum.lt antrag beginn then none
   else if Datum.le antrag rechnerisch then some (mitteilung.plusTage (rechnerisch.toTag - antrag.toTag))
-  else some rechnerisch
+  else if rechtzeitigAvgOderArt5 rechnerisch antrag = .nein then some rechnerisch
+  else none
 
 /-- Rechtzeitigkeit einer Handlung am Tag `handlung` nach § 27 Abs 9, wenn die Hemmung eingetreten ist (`hemmung ja`): erst mit der
 Mitteilung steht das Ende fest. Ohne Hemmung entscheidet das rechnerische Ende, nach der offenen Regel des Verfahrens (`offen`
@@ -104,7 +121,7 @@ def rechtzeitigMitHemmung (rechnerisch handlung : Datum) (hemmung : Wertung) : W
 
 /-- Antrag auf das Gutachten nach § 40 Abs 6: sechs Monate ab Kenntnis bei Diskriminierung, drei Jahre ab Ende der Belästigung. -/
 inductive Antragsart where
-  /-- Diskriminierung nach § 5 bis § 8: sechs Monate. -/
+  /-- Verletzung des Gleichbehandlungs- oder Gleichstellungsgebots (§ 40 Abs 6 Satz 1): sechs Monate. -/
   | diskriminierung
   /-- Belästigung nach § 10: drei Jahre. -/
   | belaestigung
@@ -144,6 +161,14 @@ example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 8, 1⟩ ⟨2027, 9, 1⟩ �
 
 /-- Der Antrag am letzten Tag hemmt mit dem Rest 0: das Ende ist die Mitteilung selbst (kein Sprung gegenüber dem Tag davor). -/
 example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 7, 15⟩ ⟨2027, 8, 1⟩ ⟨2027, 7, 15⟩ = some ⟨2027, 8, 1⟩ := by decide +kernel
+
+/-- Das rechnerische Ende Samstag 17. 7. 2027, Antrag am Montag 19. 7.: eine Verschiebung kann die Frist offen gehalten haben, also kein Wert. -/
+example : endeNachHemmung ⟨2027, 1, 18⟩ ⟨2027, 7, 19⟩ ⟨2027, 9, 1⟩ ⟨2027, 7, 17⟩ = none := by decide +kernel
+
+/-- § 27 Abs 3 und Abs 5 Satz 2: sechs Monate. -/
+example : leistungFrist ⟨2027, 1, 15⟩ = some ⟨2027, 7, 15⟩ := by decide +kernel
+example : leistungFrist ⟨2026, 7, 21⟩ = none := by decide +kernel
+example : provisorischErsatz6Monate ⟨2027, 1, 15⟩ = ⟨2027, 7, 15⟩ := by decide +kernel
 
 /-- Der Antrag vor dem Beginn der Frist: die Wirkung ist nicht geregelt. -/
 example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 7, 15⟩ = none := by decide +kernel

@@ -43,6 +43,11 @@ und 5 verweist auf das ABGB (drei Jahre), ohne den Beginn zu nennen.
 * **Die Kommission hat für das Gutachten sechs Monate, die Benachrichtigung nach Abs 5 zwei Wochen.** Die Höchstfrist ist keine
   Ausschlussfrist für den Antrag: Der Antrag an die Kommission ist nur binnen drei Monaten ab Kenntnis zulässig (§ 24 Abs 4).
 
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
+
 ## Nicht modelliert
 
 * Die Hemmung der Verjährung bei Urlaub und Arbeitsfreistellung (§ 8a Abs 8) ist als eigene Funktion nur mit dem Ende des Urlaubs gerechnet, nicht
@@ -68,6 +73,8 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 inductive Frist where
   /-- § 19 Abs 1 Satz 1: drei Monate beim Dienstgeber, ab Kenntnis der Ablehnung oder der Beendigung (schriftlich). -/
   | dienstgeberDreiMonate
+  /-- § 19 Abs 2: Ansprüche nach §§ 11 bis 13 und 16, dreijährige Verjährung (Beginn als Eingabe). -/
+  | diskriminierungDreiJahre
   /-- § 19 Abs 1 Satz 3: Anfechtung einer Kündigung oder Auflösung eines Probedienstverhältnisses, 14 Tage ab Zugang, bei Gericht. -/
   | anfechtung14Tage
   /-- § 19 Abs 3: Anspruch nach § 15 (Beamtinnen und Beamte, berufliche Aufstieg), drei Monate, Antrag bei der Dienstbehörde. -/
@@ -85,6 +92,7 @@ inductive Frist where
 /-- Das rechnerische Ende einer Frist, wenn der Beginn der Tag `d` ist (Kenntnis, Zugang, Entstehung). Die Dauer steht in § 19 und § 24. -/
 def endeVon : Frist → Datum → Datum
   | .dienstgeberDreiMonate, d => d.plusMonate 3
+  | .diskriminierungDreiJahre, d => d.plusJahre 3
   | .anfechtung14Tage, d => d.plusTage 14
   | .beamtenDreiMonate, d => d.plusMonate 3
   | .provisorischAntrag14Tage, d => d.plusTage 14
@@ -97,6 +105,7 @@ Anträge bei Verwaltungsbehörden und der Kommission nach der offenen Regel des 
 def rechtzeitigOhneHemmung (f : Frist) (rechnerisch handlung : Datum) : Wertung :=
   match f with
   | .dienstgeberDreiMonate => rechtzeitigAvgOderArt5 rechnerisch handlung
+  | .diskriminierungDreiJahre => rechtzeitigAvgOderArt5 rechnerisch handlung
   | .anfechtung14Tage => rechtzeitigAvgOderArt5 rechnerisch handlung
   | .beamtenDreiMonate => rechtzeitigMitOderOhneVerschiebung rechnerisch handlung
   | .provisorischAntrag14Tage => rechtzeitigMitOderOhneVerschiebung rechnerisch handlung
@@ -115,7 +124,8 @@ def rechtzeitigMitHemmung (f : Frist) (beginn handlung : Datum) (hemmung : Wertu
   | _, _, .nein => b
   | _, _, _ => .offen
 
-/-- Beginn der Fassung des § 19 (LOO40027081, 19. 6. 2026). Vor diesem Tag gibt `endeAb` kein Ende an (`none`). -/
+/-- Beginn der Fassung des § 19 (LOO40027081, 19. 6. 2026). Vor diesem Tag gibt `endeAb` kein Ende an (`none`), vorsichtshalber auch für die
+Frist des § 24. -/
 def fassungAb19 : Datum := ⟨2026, 6, 19⟩
 
 /-- Das rechnerische Ende einer Frist, wenn der Vorgang am Tag `stichtag` liegt; vor der Fassung vom 19. 6. 2026 nicht gerechnet (`none`). -/
@@ -135,6 +145,9 @@ def gutachtenFrist (einlangen : Datum) : Datum := einlangen.plusMonate 6
 def nachkommenFrist (vorschlag : Datum) : Datum := vorschlag.plusMonate 2
 
 /-! ## Beispiele und Grenzfälle -/
+
+/-- § 19 Abs 2: drei Jahre ab dem 1. 2. 2027. -/
+example : endeVon .diskriminierungDreiJahre ⟨2027, 2, 1⟩ = ⟨2030, 2, 1⟩ := by decide +kernel
 
 /-- Die Hemmung des § 19 Abs 7 gilt nicht für die Kommissionsfrist des § 24 Abs 4: am 16. 4. 2027 ist der Antrag nach dem 15. 4.
 trotz `ja` bei der Hemmung `nein`. -/

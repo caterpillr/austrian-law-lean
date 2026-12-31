@@ -31,6 +31,11 @@ modelliert.
 * **Der Mindestbetrag ist keine Obergrenze und keine Pauschale.** Abs 4 verlangt, die Höhe nach Dauer, Erheblichkeit und Mehrfachdiskriminierung
   zu bemessen.
 
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
+
 ## Nicht modelliert
 
 * Die Bemessung nach § 18 Abs 4 (Dauer, Erheblichkeit, Mehrfachdiskriminierung): Wertungen, nicht im Modell.

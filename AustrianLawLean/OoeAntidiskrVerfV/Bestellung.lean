@@ -29,9 +29,11 @@ ihr Text ohne Zeitangabe ist; § 2 enthält nur Voraussetzungen, die hier nicht 
 * **Bewerbungsfrist (§ 1 Abs 3).** ‚mindestens drei Wochen ab dem Tag der Verlautbarung‘: ob der Tag der Verlautbarung mitzählt,
   sagt der Wortlaut nicht. Zählt er mit, ist das Ende am 20. Tag nach der Verlautbarung genug; zählt er nicht, erst am 21. Tag.
   Dazwischen liegt eine offene Lesart (`bewerbungsfristWertung`).
-* **Stellungnahme (§ 4 Abs 1 Satz 2).** Die Frist ‚angemessen, die acht Wochen nicht überschreiten darf‘ ist eine Höchstgrenze;
-  ihr Ende hängt an der Frage, ob ein freier Tag sie verschiebt. Diese Frage ist offen und wird wie in den übrigen Modulen
-  mit `rechtzeitigMitOderOhneVerschiebung` gerechnet (§ 33 Abs 2 AVG, nicht als Gesetz gesetzt).
+* **Stellungnahme (§ 4 Abs 1 Satz 2).** Geschuldet ist eine angemessene Frist, die acht Wochen nicht überschreiten darf. Was angemessen
+  ist, ist eine Eingabe (Voreinstellung offen); nach acht Wochen ist die Antwort `nein`. Ob ein freier Tag das Ende verschiebt, ist
+  offen (`rechtzeitigMitOderOhneVerschiebung`).
+* **Funktionsende.** `funktionsende` ist der Jahrestag des Beginns sechs Jahre später; ob der letzte Amtstag der Tag davor ist, sagt der
+  Text nicht.
 
 ## Befunde
 
@@ -40,6 +42,10 @@ ihr Text ohne Zeitangabe ist; § 2 enthält nur Voraussetzungen, die hier nicht 
   Ablauf liegt außerhalb des Fensters (`regulaerImFenster`, Grenzfall im Beispiel).
 * **Die Bewerbungsfrist kann bei der gesetzlichen Mindestfrist ein Tag knapp sein.** Die Verlautbarung in der Amtlichen Linzer Zeitung
   ist der maßgebliche Tag (§ 1 Abs 2 und 3); das Modell kennt nur den Tag der Verlautbarung, nicht den Tag des Erscheinens.
+
+## Rechtsprechung
+
+Keine Rechtsprechung zu dieser Verordnung abgefragt.
 
 ## Nicht modelliert
 
@@ -85,10 +91,10 @@ def bewerbungsfristWertung (verlautbarung ende : Datum) : Wertung :=
   else if Datum.le (verlautbarung.plusTage 20) ende then .offen
   else .nein
 
-/-- Die Stellungnahme nach § 4 Abs 1 Satz 2 ist rechtzeitig, wenn der Tag `tag` innerhalb von acht Wochen nach der Übermittlung
-`uebermittlung` liegt (Höchstgrenze 56 Tage). Ob ein freier Tag die Frist verschiebt, ist offen (`rechtzeitigMitOderOhneVerschiebung`). -/
-def stellungnahmeRechtzeitig (uebermittlung tag : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (uebermittlung.plusTage 56) tag
+/-- Die Stellungnahme nach § 4 Abs 1 Satz 2: rechtzeitig, wenn der Tag `tag` in der angemessenen Frist liegt (`angemessen`) und die acht
+Wochen (56 Tage) ab `uebermittlung` nicht überschritten sind. -/
+def stellungnahmeRechtzeitig (uebermittlung tag : Datum) (angemessen : Wertung := .offen) : Wertung :=
+  Wertung.und angemessen (rechtzeitigMitOderOhneVerschiebung (uebermittlung.plusTage 56) tag)
 
 /-! ## Beispiele und Grenzfälle -/
 
@@ -113,8 +119,10 @@ example : bewerbungsfristWertung ⟨2030, 5, 10⟩ ⟨2030, 5, 29⟩ = .nein := 
 example : gilt ⟨2008, 11, 28⟩ = true := by decide
 example : gilt ⟨2008, 11, 27⟩ = false := by decide
 
-/-- Übermittlung am 1. 3. 2030: die Höchstgrenze von 56 Tagen liegt am 26. 4. 2030. Am 20. 4. 2030 ist die Stellungnahme ‚ja‘ rechtzeitig,
-weil das Ende nicht vor dem 26. 4. liegt. -/
-example : stellungnahmeRechtzeitig ⟨2030, 3, 1⟩ ⟨2030, 4, 20⟩ = .ja := by decide +kernel
+/-- Übermittlung am 1. 3. 2030: acht Wochen enden am 26. 4. 2030. Am 20. 4. ist offen, ob die Frist noch angemessen ist; am 1. 6. ist sie
+jedenfalls überschritten. -/
+example : stellungnahmeRechtzeitig ⟨2030, 3, 1⟩ ⟨2030, 4, 20⟩ = .offen := by decide +kernel
+example : stellungnahmeRechtzeitig ⟨2030, 3, 1⟩ ⟨2030, 4, 20⟩ .ja = .ja := by decide +kernel
+example : stellungnahmeRechtzeitig ⟨2030, 3, 1⟩ ⟨2030, 6, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.OoeAntidiskrVerfV

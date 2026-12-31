@@ -22,17 +22,23 @@ Die Beträge gelten seit dem 1. 6. 2023 (`geltungsbeginn`). Nur `belaestigungMin
 * **Ergebnistyp `Ersatz`.** Ein Mindestbetrag (`mindestens`) und eine Obergrenze (`hoechstens`) bleiben getrennt.
 * **Der Bezugsbetrag der Z 2 ist ein anderer.** § 17 Abs 2 Z 2 nimmt den Betrag der Gehaltsklasse 9, Gehaltsstufe 3, nicht den
   Monatsbezug der Stelle; das Modell nimmt ihn als eigene Eingabe (`ersatzBessereEignung`).
-* **Schadenersatz.** Die Ansprüche umfassen Vermögensschaden und Entschädigung; hier gerechnet sind nur die Monatsbeträge.
+* **Schadenersatz.** Der Ersatzanspruch umfasst Vermögensschaden und Entschädigung (§ 17 Abs 1); die Monatsbezüge des Abs 2 sind die
+  Grenzen dieses ganzen Anspruchs, nicht ein Betrag neben dem Vermögensschaden (Lesart nach „Der Ersatzanspruch beträgt“).
 
 ## Befunde
 
 * **Die Bewerberin mit der besseren Eignung einer anderen Person hat nur eine Obergrenze, keine Untergrenze.** § 17 Abs 2 Z 2 nennt
   „bis zu drei Monatsbezügen“; die Untergrenze von sechs Monatsbezügen gilt nur, wenn die Stelle ohne Diskriminierung erhalten worden
   wäre (Z 1, `ersatzHaetteStelle`).
-* **Beim beruflichen Aufstieg sind die Monate verschieden.** § 21 Abs 2 Z 1: mindestens sechs Monate Gehaltsdifferenz; Z 2: bis zu drei
-  Monate. Bei der Bewerbung (§ 17) sind es sechs bzw. drei Monatsbezüge: die Zahlen sind nicht gleich.
+* **Beim beruflichen Aufstieg zählt die Gehaltsdifferenz, nicht der Monatsbezug.** § 21 Abs 2 Z 1: mindestens sechs Monate
+  Gehaltsdifferenz; Z 2: bis zu drei Monate. Die Zahlen sechs und drei sind dieselben wie bei der Bewerbung (§ 17), die Bezugsgröße nicht.
 * **Der Mindestbetrag bei Belästigung ist eine Schadenersatzsumme von 1 500 Euro.** § 25 Abs 3 nennt „mindestens jedoch“ diesen Betrag,
   ‚soweit der Nachteil nicht in einer Vermögenseinbuße besteht‘ (`belaestigungMindestCent`).
+
+## Rechtsprechung
+
+Abgefragt am 31. 12. 2026 im RIS: Justiz und Landesverwaltungsgerichte mit dem Titel des Gesetzes als Wortfolge, keine Treffer. Andere Schreibweisen und Abkürzungen,
+Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den Lesarten dieses Moduls steht daher keine Entscheidung dafür oder dagegen.
 
 ## Nicht modelliert
 
