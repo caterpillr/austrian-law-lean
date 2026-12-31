@@ -7,6 +7,10 @@ import AustrianLawLean.SbgMBG.Urlaub
 Die Zeile der Fristen-Seite zum Verfall des Erholungsurlaubs der Bediensteten der Stadt Salzburg. Die Rechnung kommt aus
 `SbgMBG.Urlaub`; dort stehen Hemmung, Mindesturlaub und das Unionsrecht.
 
+## Geltungsbeginn
+
+§ 79 Abs 1 MBG in der Fassung seit 1. September 2012 (`SbgMBG.Urlaub`, Kopf). Die Zeile gilt für Urlaubsjahre ab dann.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Verfall des Urlaubs bei der Stadt Salzburg (§ 79 MBG) | `sbg_mbg_urlaub_ein_jahr`

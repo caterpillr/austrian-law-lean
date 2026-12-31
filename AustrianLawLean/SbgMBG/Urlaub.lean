@@ -105,6 +105,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 `jahr ≥ 2026`, Fassung 2016 bis 2025 sonst; `none` vor 2016, nicht gelesen).
 Der 43. Geburtstag ist `Datum.geburtstag geb 43` (Grundlage `Lebensalter`); Jahr und Monat dieses Tages zählen. Vor dem 1. Juli (Monat ≤ 6): 240 ab diesem Jahr. Nach
 dem 30. Juni: 200 im Geburtstagsjahr (Fassung 2016 bis 2025) bzw. 220 (ab 2026), 240 ab dem Folgejahr.
+@nicht-modelliert 20000806/p74/abs1: Anspruch in jedem Kalenderjahr ohne Zahl; die Rechtsfolge steckt in Abs 2.
+@nicht-modelliert 20000806/p74/abs4: Kürzung bei Karenzurlaub, Karenz, Außerdienststellung und unentschuldigter Abwesenheit; eigener Baustein.
+@nicht-modelliert 20000806/p74/abs6: Anpassung an einen verlängerten Dienstplan; nicht gerechnet.
+@nicht-modelliert 20000806/p74/abs7: Verbrauch tage- oder halbtageweise; keine Rechenregel.
 @key 20000806/p74/abs2 -/
 def stundenNeu (geb : Datum) (jahr : Nat) : Option Nat :=
   if jahr < 2016 then none
