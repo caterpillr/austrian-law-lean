@@ -17,6 +17,7 @@ GSVG §§ 40a, 41, 42, 55 bis 65, 66 bis 73, 75 bis 81, 82 bis 86, 102 bis 107 (
 * Stichtage des BGBl. I Nr. 147/2026: 1. Mai 2027 (monatliche Auszahlung, Betriebszuschuss 550 €) und 1. August 2027
   (Vorversicherung seit der 40. Woche).
 * § 41 Abs 1 und § 82 Abs 6: beide Lesarten bleiben mit `offen` im Modell.
+* Werte 2027 aus BGBl. II Nr. 386/2026: Wochengeld 74,63 €, Unterstützungsleistung 41,40 €.
 
 ## Geändert
 
@@ -30,8 +31,7 @@ GSVG §§ 40a, 41, 42, 55 bis 65, 66 bis 73, 75 bis 81, 82 bis 86, 102 bis 107 (
 
 ## Nicht nachgelesen
 
-§ 104 GSVG, die Satzung der SVS, BGBl. II Nr. 386/2026 (Werte dieses Pakets), die Entscheidungen des VwGH, die importierten Regeln des ASVG, die VO (EG)
-883/2004.
+§ 104 GSVG, die Satzung der SVS, die Entscheidungen des VwGH, die importierten Regeln des ASVG, die VO (EG) 883/2004.
 
 ## Offen
 

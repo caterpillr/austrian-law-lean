@@ -1,0 +1,70 @@
+{
+  "gesetzesnummer": "20011552",
+  "indizes": [
+    "25/04 Sonstiges Strafprozess, Strafvollzug"
+  ],
+  "normen": [
+    {
+      "kurz": "EStA-DG",
+      "gesetzesnummer": "20011552",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40234510",
+      "hash": "sha256:ed06363f15aebca4f29a3527aca16c94e36ba41a7d909b078149d1b42fff9a3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EStADG/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EStA-DG",
+      "gesetzesnummer": "20011552",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40270734",
+      "hash": "sha256:4838e183113159351b774abdd91a58501d0db6702c42b48c144a868f3e6bf7b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EStADG/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EStA-DG",
+      "gesetzesnummer": "20011552",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234520",
+      "hash": "sha256:73eb3390ce8108027a28cb7455fec3d9ff936eb0887421e2f901ca8c76e37277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EStADG/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EStA-DG",
+      "gesetzesnummer": "20011552",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40270742",
+      "hash": "sha256:b9660cfa541dc4cadfd60cc4157adf64d02fab2e061cd802108b135fc45079bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EStADG/Durchfuehrung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EStA-DG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EStADG/Durchfuehrung.lean"
+      ]
+    }
+  ]
+}
