@@ -72,7 +72,7 @@ theorem frage_frauenanteil :
 
 open UG.Forschung in
 /-- **Frage:** Darf das Rektorat einer öffentlichen Universität in Österreich mein Drittmittelprojekt ohne besonderen Grund verbieten?
-    **Antwort:** Nein. Untersagen darf es nur, wenn das Vorhaben Arbeitspflichten, Aufgaben Ihrer Organisationseinheit oder Rechte anderer beeinträchtigt oder wenn bei Auftragsforschung keine Vereinbarung über den vollen Kostenersatz vorliegt. Bei Forschungsförderung verlangt das Gesetz keinen Kostenersatz. Ob es bei einem solchen Grund auch untersagen muss, rechnet das Modell nicht. Melden müssen Sie das Vorhaben dem Rektorat vor der Übernahme. -/
+    **Antwort:** Nein. Untersagen darf es nur, wenn das Vorhaben Arbeitspflichten, Aufgaben Ihrer Organisationseinheit oder Rechte anderer beeinträchtigt oder wenn bei Auftragsforschung keine Vereinbarung über den vollen Kostenersatz vorliegt. Bei Forschungsförderung verlangt das Gesetz keinen Kostenersatz. Ob es bei einem solchen Grund untersagen muss, ist nicht sicher. Melden müssen Sie das Vorhaben dem Rektorat vor der Übernahme. -/
 theorem frage_drittmittel_verbieten :
     untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) true true = .nein ∧
     untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) false false = .nein ∧
