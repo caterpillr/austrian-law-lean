@@ -5,7 +5,7 @@ import AustrianLawLean.TrAufG.Aufenthalt
 # Fragen: Bundesheer, Sperrgebiet und Aufenthalt ausländischer Truppen
 
 Beispielfragen an die Module `SperrG/Sperrgebiet.lean` (Sperrgebietsgesetz 2002) und `TrAufG/Aufenthalt.lean` (Truppenaufenthaltsgesetz).
-Die Antworten gelten im Modell und nur für die Fassung in Kraft seit 1. Jänner 2027; die Annahmen stehen im Kopf der Module.
+Die Antworten gelten im Modell und nur für den am 1. Jänner 2027 geltenden Wortlaut; die Annahmen stehen im Kopf der Module.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -23,7 +23,7 @@ theorem frage_sperrg_tourist_betreten :
     betretenErgebnis true ⟨false, .nein, false, false⟩ none ⟨2027, 7, 1⟩ = .verboten := by
   decide
 
-/-- **Frage:** Sie sind Organ des Rechnungshofes und haben in Österreich in einem Sperrgebiet eine Prüfung vorzunehmen. Dürfen Sie dort auch fotografieren?
+/-- **Frage:** Sie sind kein österreichischer Staatsbürger, Organ des Rechnungshofes und haben in Österreich in einem Sperrgebiet eine Prüfung vorzunehmen. Dürfen Sie dort auch fotografieren?
     **Antwort:** Nach dem Wortlaut nein. Der Rechnungshof steht in § 3 Abs 2 Z 2 für das Betreten, in § 4 Abs 2 Z 2 für das Fotografieren aber
     nicht. Dafür braucht es eine Gestattung nach § 4 Abs 3 Sperrgebietsgesetz 2002. -/
 theorem frage_sperrg_rechnungshof_fotografieren :
@@ -34,14 +34,15 @@ theorem frage_sperrg_rechnungshof_fotografieren :
     **Antwort:** Nein. Die Gestattung gilt nur bis zu der Befristung; eine Verletzung der Befristung ist eine Verwaltungsübertretung
     (§ 4 Abs 3 und § 5 Abs 1 Z 3 Sperrgebietsgesetz 2002). -/
 theorem frage_sperrg_befristung_foto :
-    fotografierenErgebnis true ⟨false, .nein, false, false⟩ (some ⟨true, false, some ⟨2027, 3, 31⟩⟩) ⟨2027, 4, 1⟩ = .verboten := by
+    fotografierenErgebnis true ⟨false, .nein, false, false⟩ (some ⟨true, false, some ⟨2027, 3, 31⟩⟩) ⟨2027, 4, 1⟩ = .verboten ∧
+      uebertretung false false .verboten .verboten true ⟨2027, 4, 1⟩ = .ja := by
   decide
 
 /-- **Frage:** Darf der Bundesminister für Landesverteidigung den Aufenthalt einer ausländischen Truppe gestatten, die Kriegsmaterial mit sich führt,
     dessen Herstellung nach österreichischem Recht unzulässig ist?
     **Antwort:** Nein. In diesem Fall ist der Aufenthalt nicht zu gestatten (§ 2 Abs 2 Truppenaufenthaltsgesetz). -/
 theorem frage_trauf_kriegsmaterial :
-    gestattenErgebnis .nein .ja ⟨2027, 7, 1⟩ = .nein := by
+    gestattenErgebnis .nein .ja .ja ⟨2027, 7, 1⟩ = .nein := by
   decide
 
 /-- **Frage:** Gilt das Waffengesetz für die Waffen einer ausländischen Truppe, die in Österreich übt?
