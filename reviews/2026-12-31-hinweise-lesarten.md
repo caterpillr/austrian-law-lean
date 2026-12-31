@@ -115,3 +115,7 @@ samt `kernlogik.py`, alle Übersichtstests, `hinweise.py` 0 Fehler, `zitate_gate
 - **Geändert:** nichts.
 - **Nicht nachgelesen:** Materialien, ELDA-Beschreibung, Leitfaden, Merkblätter, Richtlinien und Entscheidungen (nur von der
   Bearbeitung abgerufen); § 132 Abs 37 KFG nur aus der früheren Prüfung.
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `657c6631c`: alle Spalten 0 (Negativkontrollen nicht nötig, Prüfcode unverändert).
