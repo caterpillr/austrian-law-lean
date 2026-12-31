@@ -68,6 +68,62 @@
       "dateien": [
         "AustrianLawLean/MarkSchG/UebertragungLizenz.lean"
       ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40152634",
+      "hash": "sha256:45336d28ee7c3545cac69d1920c7ccf65679e15156458aa6a870448a3d095dc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40152635",
+      "hash": "sha256:382ef0f3b699ef75636d036640136226d105520c38c84b4e84a7e0dbae2de499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40152636",
+      "hash": "sha256:8ae24d03f9c6a6530079e65a6c152af9f06fcf40454bf2903145d6002ef019fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40152638",
+      "hash": "sha256:227cf06463645d9e7c1b1530f3b5429698f8cee78aa6862e4074afccf9a906b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
     }
   ]
 }
