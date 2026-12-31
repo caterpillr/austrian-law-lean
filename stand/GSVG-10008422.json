@@ -2424,6 +2424,334 @@
       "dateien": [
         "AustrianLawLean/GSVG/PvBemessung.lean"
       ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40270622",
+      "hash": "sha256:670fc83569204e14433b7058d75d5f206ca41be4109a50d37d9fa171990499d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40270623",
+      "hash": "sha256:5a4e54fb8e4f4302d82e9d8d1ed04841d314bb255a77d4e62ede2cc81af26828",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40270624",
+      "hash": "sha256:550deb386cdd8390763c03f6f65c321d05099672f0bf0e30c5d73055bd645d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR12098649",
+      "hash": "sha256:8ecf433b410b9a3b387696e95b86dac2c060b38ef2426c72fe72041d91f2d0e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40270625",
+      "hash": "sha256:977222a9b0abab03804d0a7de866864f6e72a009f59c5d679713cb51a3218b44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR12098651",
+      "hash": "sha256:3ff8008d3b33972d0394c6096749cae407abc1b0a825e445c25924b66b9df250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40114581",
+      "hash": "sha256:a5e3d1aa5d955d3d8a044f6dad4e60e090ddd92bea4bf3db3bdeeac5eccacdcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR12098653",
+      "hash": "sha256:bfa558303815f04adc53210fef6518117971d3c95ec4f9a33b5b7753275cdb10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "156a",
+      "dokumentnummer": "NOR40270626",
+      "hash": "sha256:ff3789b318c2464fe738fd913ee578b2f483c7b096367d4ae28f14d72dd465fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40280103",
+      "hash": "sha256:12ac1badf9db643c9bc088d6ec6a172460f0ac1d4b1fbea174d044de0c1e66b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ],
+      "historisch": [
+        "NOR40125219"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40125220",
+      "hash": "sha256:70466e107d551604c045f96bf72c6fda121183df94b88b12f68500e5580b2ae9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40114557",
+      "hash": "sha256:51b33c8d820b869429e182479b44d66e0930d30f1729e888657c96ce989d611d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40211378",
+      "hash": "sha256:c0ad5a19038d4b806266c878ca3de04018b87a30d136bd4e75b31322c7753878",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR12098658",
+      "hash": "sha256:c3df985cb17759e2f3dac6ebde38f1637f76302784609295a9da22d5ba54e546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40080815",
+      "hash": "sha256:1038ae588461751d7d7287ed1e3c7537c0f03ebb59e3c1dc6d5d93160cef7ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40125222",
+      "hash": "sha256:69642c0d0d6bf218b614e1fc2eafe146dbd467323753b60768f0922c69032a19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40229976",
+      "hash": "sha256:fa12cd8d10e321d8bf2aa6ea4f2b054e492fc3a866a41868c4de7c8012b65027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "164a",
+      "dokumentnummer": "NOR40229977",
+      "hash": "sha256:2b26e47d55681008e3a003e9a1d5b8965f1f410ec6b02ff100246234aca29785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR12098662",
+      "hash": "sha256:266fe83fcdeb755786bfd3a21150b193e2f746b2d71b7b978ffe05e47370cb7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40210908",
+      "hash": "sha256:c34d23330a52adfff5da7e79e03b21ba622f4d811a33267de6689a57a91dba65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR12098664",
+      "hash": "sha256:613195f0b5b5d456cdd455b9574aa767ddee541cf61b974a5da24995165b9112",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR12098665",
+      "hash": "sha256:d53ef8908f87c7bedb14bd00290802dc1909f4b40557476910f1502e58abbf33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40264405",
+      "hash": "sha256:c7d3e7e8650b8e25b55425d8cf24aae000366f931f137bbfab5046731c6d11a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvGesundheitsvorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40022030",
+      "hash": "sha256:7a684b47979976b7c68cc7c50ede35123eae45d5a83bde83bb12858ea82101d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvGesundheitsvorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR12098668",
+      "hash": "sha256:b41d656ffd73abb7eef4eb948510e978d02af6f4908e0ded48961db5c67ebdb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvGesundheitsvorsorge.lean"
+      ]
     }
   ],
   "judikatur": [
