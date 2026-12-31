@@ -160,6 +160,20 @@
         "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LSB40023203",
+      "hash": "sha256:22be99fe48c8709c4c289bf36c69e41502976889db3fb72b3f8274f2527024d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgBergNaturwachtV/Bestellung.lean"
+      ],
+      "land": "Salzburg"
     }
   ]
 }

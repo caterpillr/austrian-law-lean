@@ -1,0 +1,54 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000319",
+  "indizes": [
+    "8 Natur- und Tierschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "SbgBNWV",
+      "gesetzesnummer": "10000319",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40007999",
+      "hash": "sha256:548cc4a8ddf4566276683e9974e997561c63111b112c800bfb832c99b3825be7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgBergNaturwachtV/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "SbgBNWV",
+      "gesetzesnummer": "10000319",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB12004233",
+      "hash": "sha256:6cb4830b70bd928c958d779d7524d1225cd72e02ec209c063d342a3ed180c045",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgBergNaturwachtV/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "SbgBNWV",
+      "gesetzesnummer": "10000319",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40019898",
+      "hash": "sha256:49769f820164e7d2d683731dd4a5b33ae64e30a8f828fcc4f4b5ea1469d6e046",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "LSB12004234"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgBergNaturwachtV/Bestellung.lean"
+      ]
+    }
+  ]
+}

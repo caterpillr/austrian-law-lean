@@ -43,7 +43,9 @@ open Grundlagen.Bauen in
     8 kW parallel auf mein Hausdach setzen. Muss ich sie der Baubehörde melden?
     **Antwort:** Nein, bis einschließlich 15 kW Engpassleistung ist eine Photovoltaikanlage in Wien
     weder bewilligungs- noch anzeigepflichtig (§ 62a Abs 1 Z 24a und § 60 Abs 1 lit j BO für Wien).
-    Pflichten nach dem Elektrizitätsrecht, etwa gegenüber dem Netzbetreiber, bleiben davon unberührt. -/
+    Pflichten nach dem Elektrizitätsrecht, etwa gegenüber dem Netzbetreiber, bleiben davon unberührt.
+    Ab 1. Jänner 2027 kommt es bei Anlagen auf Gebäuden auf die Leistung meist nicht mehr an: Sie sind nach Bundesrecht in der
+    Regel ohne Genehmigung und Anzeige frei (§ 13 Abs 4 und Anhang 1 Z 7 lit c EABG; Ausnahme etwa Denkmalschutz). -/
 theorem pv_wien_8kw :
     Bauordnung.verfahren .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten
       = some .frei := by

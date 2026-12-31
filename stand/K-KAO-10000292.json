@@ -1,0 +1,28 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000292",
+  "indizes": [
+    "41 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KAO",
+      "gesetzesnummer": "10000292",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40012198",
+      "hash": "sha256:b0b71c3cfd76128ad9e4359e0e72405f48a3914063810a91c8deb7a24285c79d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "LKT40010321"
+      ],
+      "notiz": "Abs 1, 2, 4, 5 und 7 modelliert; Abs 3 und 6 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/KKAO/Aufenthaltskostenbeitrag.lean",
+        "AustrianLawLean/Fragen/Krankenanstaltengesetze.lean"
+      ]
+    }
+  ]
+}

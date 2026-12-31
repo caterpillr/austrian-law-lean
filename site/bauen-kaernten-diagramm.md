@@ -16,6 +16,8 @@ Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist fr
 
 ## Solaranlage (Photovoltaik)
 
+Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 die Kärntner Bauordnung, ab 1. Jänner 2027 das Bundesrecht ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz, EABG). Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG).
+
 <!-- SVG:bau-ktn-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Kärnten -->
 
 ## Carport

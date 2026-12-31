@@ -43,7 +43,7 @@ theorem gentechnik_anzeige_drei_monate :
     anzeigeRechtzeitig ⟨2025, 1, 1⟩ ⟨2027, 3, 3⟩ ⟨2027, 6, 2⟩ = .nein := by
   decide +kernel
 
-/-- Kenntnis am 10. Jänner 2027: am 10. März rechtzeitig, am 11. März zu spät. -/
+/-- Kenntnis am 11. Jänner 2027: am 11. März rechtzeitig, am 12. März zu spät. -/
 theorem gentechnik_entschaedigung_zwei_monate :
     dauer .entschaedigung = .monate 2 ∧
     entschaedigungRechtzeitig ⟨2018, 1, 1⟩ Regel.zivilrecht ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ .nein = .ja ∧

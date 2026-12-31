@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001761",
+  "indizes": [
+    "5060 Kinderbetreuung, Hort"
+  ],
   "normen": [
     {
       "kurz": "StKBFG-Durchführungsverordnung 2023",
