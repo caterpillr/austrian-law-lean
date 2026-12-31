@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.TirBSFG.Befugnis
 
 /-!
 # Tiroler Bergsportführergesetz: Kontrolle der Ausübung und Aufsichtsorgane des Verbands (§§ 25k bis 25n)
@@ -49,7 +50,8 @@ Abfragen `judikatur "BergsportführerG Tir 1998"` und `"BergsportführerG Tir"` 
 
 * **§ 25k Abs 1 Satz 2 bis 5, Abs 2, 4 bis 6**: Prüfmaßstab, Bestellung mit Bescheid und Zustimmung, Ausweispflichten,
   Verhältnismäßigkeit, Anzeige.
-* **§ 25l Abs 2 bis 4**: Verweis auf § 4 Abs 2 und 3 (Verlässlichkeit und Eignung sind hier Wertungen), Befangenheit, Aufsicht.
+* **§ 25l Abs 2 bis 4**: Vom Verweis auf § 4 Abs 2 sind die Verurteilungen gerechnet (`Befugnis.unverlaesslich`); der Rest der
+  Verlässlichkeit und § 4 Abs 3 (Eignung) sind Wertungen. Befangenheit und Aufsicht fehlen.
 * **§ 25m**: Angelobung, Dienstausweis und Dienstabzeichen (Verordnung nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -61,7 +63,6 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert 10000261/p25k@LTI40046101/abs4/satz1-3: Ausweis- und Auskunftspflichten der Kontrollierten
 @nicht-modelliert 10000261/p25k@LTI40046101/abs5/satz1-2: Schonung und Dienstausweis
 @nicht-modelliert 10000261/p25k@LTI40046101/abs6: Anzeigepflicht
-@nicht-modelliert 10000261/p25l@LTI40049898/abs2: sinngemäß § 4 Abs 2 und 3, hier Wertungen
 @nicht-modelliert 10000261/p25l@LTI40049898/abs3: Befangenheit nach § 7 AVG
 @nicht-modelliert 10000261/p25l@LTI40049898/abs4: Aufsicht der Landesregierung
 @nicht-modelliert 10000261/p25m@LTI40046103/abs1/satz1-2: Angelobung und Ausfolgung
@@ -145,19 +146,25 @@ structure Bewerber where
   verlaesslichUndGeeignet : Wertung
   /-- Aufrechte Vertretung nach § 1034 ABGB. -/
   vertretung : Bool
+  /-- § 25l Abs 2 mit § 4 Abs 2: Verurteilungen. -/
+  verurteilungen : List Befugnis.Verurteilung
   /-- § 25l Abs 1 lit c: Berg- und Schiführer- oder Schluchtenführerprüfung oder vergleichbare, ersetzende oder gleichwertig anerkannte. -/
   pruefung : Bool
 
 /-- § 25l Abs 1: Darf die Person bestellt werden? `nein` = eine Voraussetzung fehlt feststehend; `ja` = nach Abs 1 kann
 bestellt werden (kein Anspruch).
 
+Eine Verurteilung, die nach § 4 Abs 2 unverlässlich macht, schließt aus (§ 25l Abs 2).
+
+@key 10000261/p25l@LTI40049898/abs2
 @key 10000261/p25l@LTI40049898/abs1/lita
 @key 10000261/p25l@LTI40049898/abs1/litb
 @key 10000261/p25l@LTI40049898/abs1/litc -/
 def bestellbar (b : Bewerber) : Option Wertung :=
   if b.stichtag.lt ab25l then none
   else some <|
-    if !b.oesterreichischeStaatsbuergerschaft || Datum.lebensalter b.geburtstag b.stichtag < 18 || b.vertretung || !b.pruefung then .nein
+    if !b.oesterreichischeStaatsbuergerschaft || Datum.lebensalter b.geburtstag b.stichtag < 18 || b.vertretung || !b.pruefung ||
+        b.verurteilungen.any Befugnis.unverlaesslich then .nein
     else b.entscheidungsfaehig.und b.verlaesslichUndGeeignet
 
 /-! ## Erlöschen (§ 25n) -/
@@ -231,7 +238,8 @@ def verzichtWirksam (einlangen : Datum) (spaeter : Option Datum) : Datum :=
 /-- Muster: österreichische Person, 30 Jahre, alles erfüllt (Muster, nicht Voreinstellung). -/
 def musterBewerber : Bewerber :=
   { geburtstag := ⟨1996, 1, 1⟩, stichtag := ⟨2026, 6, 1⟩, oesterreichischeStaatsbuergerschaft := true,
-    entscheidungsfaehig := .ja, verlaesslichUndGeeignet := .ja, vertretung := false, pruefung := true }
+    entscheidungsfaehig := .ja, verlaesslichUndGeeignet := .ja, vertretung := false, pruefung := true,
+    verurteilungen := [] }
 
 theorem tirbsfg_bestellbar_beispiele :
     bestellbar musterBewerber = some .ja ∧
@@ -243,6 +251,15 @@ theorem tirbsfg_bestellbar_beispiele :
     bestellbar { musterBewerber with verlaesslichUndGeeignet := .offen } = some .offen ∧
     bestellbar { musterBewerber with stichtag := ⟨2023, 12, 31⟩ } = none := by
   decide +kernel
+
+/-- § 25l Abs 2 mit § 4 Abs 2: Eine Verurteilung der genannten Art schließt aus, auch wenn die Verlässlichkeit sonst bejaht
+wird; getilgt, auskunftsbeschränkt oder anderer Art tut sie das nicht. -/
+theorem tirbsfg_bestellbar_verurteilung (k : Befugnis.Kategorie) (h : k ≠ .andere) :
+    bestellbar { musterBewerber with verurteilungen := [⟨k, false, false⟩] } = some .nein ∧
+    bestellbar { musterBewerber with verurteilungen := [⟨k, true, false⟩] } = some .ja ∧
+    bestellbar { musterBewerber with verurteilungen := [⟨k, false, true⟩] } = some .ja ∧
+    bestellbar { musterBewerber with verurteilungen := [⟨.andere, false, false⟩] } = some .ja := by
+  cases k <;> first | exact absurd rfl h | decide +kernel
 
 /-- Muster: nichts liegt vor. -/
 def musterLage : Widerrufslage :=
@@ -288,6 +305,13 @@ theorem erloschen_gruende :
     erloschen false false true = true ∧
     verzichtWirksam ⟨2026, 3, 1⟩ none = ⟨2026, 3, 1⟩ ∧ verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 4, 1⟩) = ⟨2026, 4, 1⟩ ∧
     verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 2, 1⟩) = ⟨2026, 3, 1⟩ := by
+  decide +kernel
+
+/-- Die ersten Tage der gelesenen Fassungen rechnen schon; das Organ ist in den Fällen lit a bis c Partei. -/
+theorem tirbsfg_randtage :
+    bestellbar { musterBewerber with stichtag := ⟨2024, 1, 1⟩ } = some .ja ∧
+    widerrufGeboten { musterLage with stichtag := ⟨2021, 7, 3⟩ } = some .nein ∧
+    (parteien .litA).organ = .ja ∧ (parteien .litC).organ = .ja := by
   decide +kernel
 
 end AustrianLawLean.TirBSFG.Aufsichtsorgane

@@ -43,8 +43,10 @@ Abgefragt am 31. Dezember 2026.
 * VwGH 2011/02/0127 (19. Juli 2011): Wird das Spielergebnis zentralseitig auf einem ausgelagerten Server herbeigeführt, liegt kein
   Glücksspielapparat oder -automat nach dem Glücksspielgesetz vor und wegen § 1 Abs 5 auch kein Spielapparat oder Geldspielapparat
   nach dem Vorarlberger Gesetz; eine Bestrafung war unzulässig.
-* Beide Entscheidungen ergingen zum Glücksspielgesetz vor der Novelle BGBl. I Nr. 73/2010. Ob sie auf das heutige Bundesrecht
-  übertragbar sind, ist hier nicht geprüft. Das Modell liest keinen Standort der Entscheidung; die Abgrenzung zum Bundesrecht ist
+* Beide Entscheidungen ergingen zum Glücksspielgesetz vor der Novelle BGBl. I Nr. 73/2010. VwGH 2011/02/0224 (27. April 2012,
+  ECLI:AT:VWGH:2012:2011020224.X00, zum Kärntner Veranstaltungsgesetz, **Analogie** für Vorarlberg) führt dieselbe Linie unter
+  § 2 Abs 3 GSpG in der Fassung dieser Novelle fort: Entscheidend bleibt, ob die Entscheidung im Gerät selbst oder zentralseitig
+  fällt. Das Modell liest keinen Standort der Entscheidung; die Abgrenzung zum Bundesrecht ist
   über die Eingaben `bundesVorbehalt` und `bundesrechtSchliesstAus` zu erfassen.
 
 ## Befunde
@@ -58,7 +60,7 @@ Abgefragt am 31. Dezember 2026.
 * § 2 (Bewilligung): eigenes Modul `VbgSpielG/Bewilligung.lean`.
 * Vorfassungen vor dem 7. Mai 1986 (Stammfassung 1981 und ihre Änderungen bis 1986): nicht geprüft; `verbotenAm` sagt dort `offen`.
 * § 1 Abs 6 (Bodensee): Geltung über Hoheitsrechte auf dem See, keine Rechtsfolge am Gerät.
-* Die Verordnungen nach § 1 Abs 4 selbst sind nicht im Modul; der Stand ist eine Eingabe.
+* Die Verordnungen nach § 1 Abs 4 selbst sind nicht im Modul; der Stand ist eine Eingabe (zur Suche siehe `VbgSpielG/Ausnahmen.lean`).
 -/
 -- Modultabelle: § 1 Abs 2 bis 5, § 3 und § 4 Vlbg SpielapparateG | `geld_verboten`, `kein_spielapparat_kein_geld`, `verbotenAm_vor_1986`
 

@@ -68,7 +68,9 @@ Zitate (wörtlich):
 
 Die Tiroler Bergsportführerverordnung (Gesetzesnummer 10000275) regelt Näheres, unter anderem welche Ausbildungen und
 Prüfungen andere ersetzen (§§ 25, 26) und die Aufsicht im Praktikum (§ 4 Abs 3). Sie ist nicht modelliert; eine Ersetzung ist
-Eingabe. Die Novelle LGBl. Nr. 102/2026 dieser Verordnung (21. Dezember 2026) ist nicht gelesen.
+Eingabe. Die Novelle LGBl. Nr. 102/2026 dieser Verordnung (kundgemacht 21. Dezember 2026, in Kraft mit dem Ablauf dieses Tages) ist gelesen:
+*Sie ändert § 12 Abs 1 (Bergwanderführer-Lehrgang 14 bis 18 statt 12 bis 16 Tage), § 30 Abs 2 und § 30b Abs 2 (Abzeichen) und
+ersetzt die Anlagen; die hier gerechneten Funktionen ändert sie nicht.*
 
 ## Befunde
 

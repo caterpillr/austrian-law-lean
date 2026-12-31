@@ -40,8 +40,8 @@ gilt seit 1. Jänner 2002; bis 2013 hatte § 9 Abs 2 den Vorbehalt ‚sofern kei
 Abgefragt am 31. Dezember 2026.
 * VwGH 2005/05/0376 (16. Mai 2006), Rechtssatz (Zusammenfassung): Beim Ausspruch des Verfalls nach § 9 Abs 3 ist der Behörde Ermessen
   eingeräumt, das im Sinn des Gesetzes zu üben ist. Das bestätigt, dass Verfall kein Ergebnis dieses Moduls ist.
-* VwGH 2009/02/0337 und 2009/02/0350 (24. Februar 2012): Parteistellung des Beschuldigten bei der Beschlagnahme von Geräten; nicht
-  gerechnet (Verfahrensrecht).
+* VwGH 2009/02/0337 und 2009/02/0350 (beide Entscheidungstexte, 24. Februar 2012; letztere ECLI:AT:VWGH:2012:2009020350.X00):
+  Parteistellung des Beschuldigten bei der Beschlagnahme von Geräten; nicht gerechnet (Verfahrensrecht).
 
 ## Befunde
 
@@ -57,7 +57,7 @@ Abgefragt am 31. Dezember 2026.
 * VStG (Bundesgesetz über Verwaltungsübertretungen): Strafbemessung (§ 19), Ersatzfreiheitsstrafe, Verjährung (§ 31) und Verfolgung (§ 22)
   gelten für Landesverwaltungsstrafen mit; sie sind hier nicht gerechnet. Das ist eine offene Frage für das VStG-Modul.
 * Verfall (Abs 3): Ermessen, keine Rechtsfolge am Ergebnis.
-* § 7 Abs 2 (Entfernung und Übergang des Eigentums): eigene Frist, nicht in diesem Paket.
+* § 7 (Entfernung und Übergang des Eigentums) und die Pflichten nach §§ 5 und 6: `VbgSpielG/Betrieb.lean`.
 -/
 -- Modultabelle: § 9 Abs 1 bis 4 Vlbg SpielapparateG | `ueberlassung_uebertretung`, `strafe_obergrenze`, `vbg_straf_versuch_strafbar`
 

@@ -85,8 +85,8 @@ vor diesem Tag begonnen wurden, nach altem Recht zu beenden; `veroeffentlichungR
 * **Stimmkarte (§ 49 Abs 3):** Schriftlich bis zum Mittwoch (ganzer Tag gilt, Lesart). Ist eine persönliche Übergabe an eine bevollmächtigte Person
   möglich (Eingabe `uebergabeMoeglich`), ist der schriftliche Antrag bis Freitag 12.00 Uhr zulässig: Der Donnerstag gilt dann ganz, der Freitag
   selbst ist `offen`, weil die Uhrzeit nicht modelliert ist. Mündlich bis Freitag 12.00 Uhr: der Freitag selbst ist ebenfalls `offen`.
-* **Stimmberechtigung (§ 2 Abs 1):** Vollendung des 16. Lebensjahres am Tag, der den Abschluss bestimmt (`vollendetBisAblauf`), und die
-  Auslandsfrist von zehn Jahren ab Verlegung des Hauptwohnsitzes.
+* **Stimmberechtigung (§ 2 Abs 1):** Hier nur die Auslandsfrist von zehn Jahren ab Verlegung des Hauptwohnsitzes. Das Alter rechnet
+  `VbgVolksabstG.Stimmrecht.sechzehnAm` (am Vortag des 16. Geburtstags `offen`).
 
 ## Rechtsprechung
 
@@ -251,10 +251,6 @@ def stimmkarteMuendlich (abstimmung antrag : AustrianLawLean.Grundlagen.Datum) :
   else if decide (AustrianLawLean.Grundlagen.Datum.plusTage antrag 2 = abstimmung) then .offen
   else .nein
 
-/-- § 2 Abs 1: Vollendung des 16. Lebensjahres am letzten Tag der Frist (`vollendetBisAblauf`, Lesart: der Tag des Abschlusses bestimmt). -/
-def sechzehnJahreAm (geburt tag : AustrianLawLean.Grundlagen.Datum) : Bool :=
-  AustrianLawLean.Grundlagen.Datum.vollendetBisAblauf geburt tag 16
-
 /-- § 2 Abs 1 Satz 2 (Auslandsfrist ehemaliger Landesbürger): Landesbürger vor der Verlegung des Hauptwohnsitzes ins Ausland, der Hauptwohnsitz liegt
     noch dort und die Verlegung liegt nicht mehr als zehn Jahre zurück. Ein `ja` heißt nur, dass diese Teilbedingungen erfüllt sind; Staatsbürgerschaft
     und Wahlausschluss sind nicht geprüft. -/
@@ -400,12 +396,6 @@ theorem kundmachung_eindeutig : kundmachungVbg 100 60 10 = .ja := by decide
 
 /-- § 57 Abs 2 (Wortlautfrage): 10 Stimmberechtigte, 3 „ja“, 2 „nein“: die Mehrheit der gültigen Stimmen ist erreicht, die der Stimmberechtigten nicht. -/
 theorem kundmachung_spannung : kundmachungVbg 10 3 2 = .offen := by decide
-
-/-- § 2 Abs 1: Vollendung des 16. Lebensjahres bis zum Tag der Frist. Die Bibliotheksregel `vollendetBisAblauf` (VwGH 95/08/0240) setzt die
-    Vollendung mit dem Ablauf des Tages vor dem Geburtstag an: Geboren am 10. Februar 2011 gilt am 9. Februar 2027 als vollendet, am 8. Februar nicht. -/
-theorem vbg_sechzehn_grenze :
-    sechzehnJahreAm ⟨2011, 2, 10⟩ ⟨2027, 2, 8⟩ = false ∧ sechzehnJahreAm ⟨2011, 2, 10⟩ ⟨2027, 2, 9⟩ = true := by
-  decide +kernel
 
 /-- § 2 Abs 1 Satz 2: Verlegung am 1. März 2016, Stichtag 1. März 2026 (zehn Jahre) zulässig, 2. März 2026 nicht mehr. -/
 theorem auslandsfrist_grenze :

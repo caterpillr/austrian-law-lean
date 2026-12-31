@@ -1,3 +1,4 @@
+import AustrianLawLean.OoeJSchG.Gefaehrdung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
@@ -26,8 +27,17 @@ frühere Fassung gibt es im RIS nicht. `gegenstandAm` sagt für Stichtage vor de
 * **„Erfolg etwa in Form von Punkten“**: die Form des Spielerfolgs ist nur ein Beispiel. Das Modell verlangt keine Form (kein Feld).
 * **Schlussteil „zu allen Punkten davor“**: Der Spielerfolg wird durch Z 1 oder durch Z 2 erzielt; Z 1 und Z 2 sind alternativ.
 * **Verherrlichung** (‚kriminelle Handlungen von menschenverachtender Brutalität oder Gewaltdarstellungen‘ werden verherrlicht) ist eine Wertung und wird nicht vom Modell entschieden.
-* **„gelten jedenfalls als“**: Die Verordnung ordnet die Eigenschaft als Gegenstand an, die Rechtsfolge außerhalb der Verordnung ist
-  nicht modelliert (siehe unten).
+* **„gelten jedenfalls als“**: Die Verordnung ordnet die Eigenschaft als Gegenstand an, der Jugendliche gefährden kann. Die Folge steht
+  im Oö. Jugendschutzgesetz 2001 (`OoeJSchG/Gefaehrdung.lean`): Unter 18 darf man solche Sachen weder erwerben, besitzen noch
+  benutzen (§ 9 Abs 3a), und niemand darf sie Jugendlichen anbieten oder zugänglich machen (§ 9 Abs 1); Anbieter müssen Jugendliche
+  ausschließen (§ 9 Abs 3). Erwachsene: Geldstrafe bis 7.000 Euro (§ 12 Abs 1); Jugendliche: Verwaltungsübertretung (§ 13 Abs 1 Z 8).
+
+## Das verwiesene Gesetz
+
+§ 1 verweist auf § 2 Abs 1 Oö. Spielapparategesetz 1999, LGBl. Nr. 53. Dieses Gesetz ist mit 1. Jänner 2008 außer Kraft getreten
+(§ 17 Abs 1 Oö. Spielapparate- und Wettgesetz, LGBl. Nr. 106/2007, `LOO40008121`); jenes Gesetz wiederum mit dem Inkrafttreten des
+Oö. Wettgesetzes (§ 16 Abs 1, `LOO40016726`). Die Verordnung selbst steht im geltenden Recht. Welche Geräte „im Sinn des § 2 Abs 1“
+gemeint sind, ergibt sich nur aus der aufgehobenen Fassung; das Modell nimmt die Eigenschaft als Tatsache (Feld `gegenstand`).
 
 ## Rechtsprechung
 
@@ -44,11 +54,10 @@ Oberösterreich wurden nicht alle Treffer zum Suchwort ‚Spielapparate‘ gesic
 
 ## Nicht modelliert
 
-* Welche Folge die Eigenschaft „Gegenstände, die Jugendliche in ihrer Entwicklung gefährden können“ hat, ergibt sich aus anderen Vorschriften (etwa dem Oö. Spielapparategesetz 1999, nicht Teil der Familie); das ist hier nicht gerechnet.
 * Die Spielapparate-Bewilligung der Oberösterreicher und ihre Pflichten (nicht in dieser Verordnung).
 * Ob die Verordnung zu Recht auf § 9 Abs 2 des Oö. Jugendschutzgesetzes 2001 gestützt ist: nicht geprüft.
 -/
--- Modultabelle: § 1 Oö Verordnung 20000194 | `ohne_eingriff_nein`, `nicht_erfasst_offen`, `gegenstandAm_vor_2002`
+-- Modultabelle: § 1 Oö Verordnung 20000194 | `ohne_eingriff_nein`, `nicht_erfasst_offen`, `gegenstandAm_vor_2002`, `erfasst_unter_achtzehn_verboten`
 
 namespace AustrianLawLean.OoeSpielV.Aggression
 
@@ -84,6 +93,11 @@ def fassungAb2002 : Datum := ⟨2002, 8, 31⟩
 /-- Gegenstand am Stichtag: vor dem 31. August 2002 ist es `offen` (die Verordnung war nicht in Kraft). -/
 def gegenstandAm (stichtag : Datum) (p : Programm) : Wertung :=
   if Datum.le fassungAb2002 stichtag then (if aggressionsfoerdernd p = ja then ja else offen) else offen
+
+/-- Folge für Personen unter 18 (§ 9 Abs 3a Oö. JSchG 2001): Erwerb, Besitz und Gebrauch sind verboten, wenn die Verordnung das
+Programm erfasst. Ein nicht erfasstes Programm ist `offen`, nicht „erlaubt“. -/
+def jugendlichVerboten (tag : Datum) (p : Programm) (alter : Nat) : Wertung :=
+  AustrianLawLean.OoeJSchG.Gefaehrdung.erwerbBesitzGebrauchVerboten tag (gegenstandAm tag p) alter
 
 /-! ## Beispiele -/
 
@@ -122,6 +136,12 @@ theorem nicht_erfasst_offen : gegenstandAm ⟨2026, 12, 31⟩ { beispielKampf wi
 
 /-- Was weder Spielprogramm noch Gerät nach § 1 ist, erfasst § 1 nicht. Beispiel. -/
 example : aggressionsfoerdernd { beispielKampf with gegenstand := false } = nein := by decide
+
+/-- Ein erfasstes Spiel dürfen Personen unter 18 weder erwerben noch besitzen oder benutzen, ab 18 ist dieses Verbot nicht
+anwendbar; ein nicht erfasstes Spiel ist offen. -/
+theorem erfasst_unter_achtzehn_verboten :
+    jugendlichVerboten ⟨2026, 12, 31⟩ beispielKampf 17 = ja ∧ jugendlichVerboten ⟨2026, 12, 31⟩ beispielKampf 18 = nein ∧
+      jugendlichVerboten ⟨2026, 12, 31⟩ { beispielKampf with aktiverEingriff := false } 17 = offen := by decide
 
 /-- Eine offene Verherrlichung lässt das Ergebnis offen, es wird nicht zu „nicht gefährdend“. -/
 theorem verherrlichung_offen : aggressionsfoerdernd { beispielKampf with verherrlichung := offen } = offen := by

@@ -43,7 +43,7 @@ früheren Fassungen sind nicht modelliert.
   (`auslandsfristLandesbuerger`).
 * **Vollendung des 16. Lebensjahres (Abs 1 bis 4).** Ab dem 16. Geburtstag `ja`, am Tag davor `offen`, früher `nein` (`sechzehnAm`): Nach VwGH
   95/08/0240 ist das Lebensjahr mit Ablauf dieses Vortags vollendet, nach VwGH 84/03/0354 erst am Geburtstag (siehe die Spannung in
-  `Grundlagen.Lebensalter`). Die ältere Funktion `sechzehnJahreAm` folgt nur 95/08/0240 und wird hier nicht verwendet.
+  `Grundlagen.Lebensalter`). Das ist die einzige Altersregel zu § 2 in diesem Gesetz.
 * **Tag beim Antrag (Abs 2 und 4).** Der Text nennt keinen Tag für das Alter. Das Modell nimmt den Tag der Antragstellung.
 * **Wählerkartei bei ehemaligen Landesbürgern (Abs 2 Satz 2).** Ob das Erfordernis der Aufnahme in die Wählerkartei auch für sie gilt, sagt der
   Satz nicht ausdrücklich: ohne Eintrag `offen`.

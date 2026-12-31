@@ -50,28 +50,18 @@ theorem frage_bergwander_aeltere_pruefung :
     bergwanderfuehrer musterAltePruefung ⟨false, false⟩ = .ja := by decide +kernel
 
 open AustrianLawLean.TirBSFG.Verband in
-/-- **Frage:** Im Umlaufbeschluss des Landesausschusses des Tiroler Bergsportführerverbands antworten Sie nicht. Zählt Ihr Schweigen als Nein?
-    **Antwort:** Ja. Wer im Umlaufweg nicht fristgerecht stimmt, gilt als ablehnend (§ 30 Abs 6 Tiroler Bergsportführergesetz). -/
-theorem frage_umlauf_schweigen : umlaufAngenommen ⟨2026, 6, 1⟩ .ja 16 8 7 0 = some .nein := by decide +kernel
-
-open AustrianLawLean.TirBSFG.Verband in
 /-- **Frage:** Sie sind freiwilliges Mitglied des Tiroler Bergsportführerverbands. Dürfen Sie in der Landesversammlung abstimmen?
     **Antwort:** Nein. Freiwillige Mitglieder und Ehrenmitglieder haben kein Stimmrecht und sind nicht wählbar (§ 26 Abs 7 Tiroler
     Bergsportführergesetz). -/
 theorem frage_freiwillig_stimmrecht : stimmberechtigt .freiwillig = false := by decide
 
-open AustrianLawLean.TirBSFG.Aufsicht in
-/-- **Frage:** Die Wahl im Tiroler Bergsportführerverband war am 1. Juni 2026 und Sie bringen Ihren Antrag auf Aufhebung am 16. Juni ein.
-    Ist das rechtzeitig?
-    **Antwort:** Nein. Der Antrag muss binnen zwei Wochen nach der Wahl bei der Landesregierung eingebracht werden (§ 36 Abs 7 Tiroler
-    Bergsportführergesetz). -/
-theorem frage_wahlanfechtung_zu_spaet : antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .nein := by decide +kernel
-
-open AustrianLawLean.TirBSFG.Aufsicht in
-/-- **Frage:** Die Landesregierung Tirols hat einen Beschluss über die Mitgliedsbeiträge des Bergsportführerverbands nicht innerhalb von
-    sechs Wochen aufgehoben. Ist er wirksam?
-    **Antwort:** Ja. Ohne Aufhebung wird er mit dem Ablauf der sechs Wochen wirksam (§ 36 Abs 5 Tiroler Bergsportführergesetz). -/
-theorem frage_beschluss_wirksam : beschlussWirksam ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ none = .ja := by decide +kernel
+open AustrianLawLean.TirBSFG.Verband in
+/-- **Frage:** Sie sind Mitglied des Tiroler Bergsportführerverbands und haben Ihren Beitrag nicht bezahlt. Kann das Ihre Befugnis
+    als Bergwanderführer kosten?
+    **Antwort:** Das ist offen, aber möglich: Werden Sie deshalb aus der Gruppenversicherung des Verbands genommen, fehlt die Haftpflicht,
+    die für die Befugnis nötig ist (§§ 9 Abs 2, 16 Abs 1 Tiroler Bergsportführergesetz). Ob Sie versichert sind, hängt am
+    Versicherungsvertrag. Zahlen Sie den offenen Beitrag und lassen Sie sich den Schutz bestätigen. -/
+theorem frage_offener_beitrag : versicherungsschutz false .ja = .offen ∧ versicherungsschutz true .ja = .ja := by decide
 
 open AustrianLawLean.TirBSFG.Aufsichtsorgane in
 /-- **Frage:** Kann in Tirol ein Aufsichtsorgan des Bergsportführerverbands bestellt werden, das nicht österreichischer Staatsbürger ist?

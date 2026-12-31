@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Vorarlberg: Ihren entfernten Spielapparat bei der Bezirkshauptmannschaft melden und Ihr Eigentum nachweisen (es gilt die veröffentlichte Frist, mindestens ein Monat) | 1 Monat | Veröffentlichung der Entfernung im Internet | nicht sicher, früher handeln | Apparat und enthaltenes Geld gehören dem Land | [§ 7 Spielapparategesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40042243/LVB40042243.html) · [Modell](AustrianLawLean/VbgSpielG/Betrieb.lean) |

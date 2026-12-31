@@ -580,6 +580,7 @@ import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
+import AustrianLawLean.Alltagsfristen.VbgSpielG
 import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
 import AustrianLawLean.Alltagsfristen.VermG
 import AustrianLawLean.Alltagsfristen.VfGG
@@ -611,6 +612,7 @@ import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.KtnJG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
+import AustrianLawLean.Altersgrenzen.OoeJSchG
 import AustrianLawLean.Altersgrenzen.OoeLVBG
 import AustrianLawLean.Altersgrenzen.OoeLWKWO
 import AustrianLawLean.Altersgrenzen.OoeVaeKG
@@ -626,6 +628,7 @@ import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.Altersgrenzen.UG
+import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
@@ -5767,6 +5770,7 @@ import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Verbote
 import AustrianLawLean.OoeJagdG.Wild
+import AustrianLawLean.OoeJSchG.Gefaehrdung
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
 import AustrianLawLean.OoeKAG.Aufsicht
@@ -7922,6 +7926,8 @@ import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgSKZG.Zuschuss
 import AustrianLawLean.VbgSpekVG.Gesetz
+import AustrianLawLean.VbgSpielG.Ausnahmen
+import AustrianLawLean.VbgSpielG.Betrieb
 import AustrianLawLean.VbgSpielG.Bewilligung
 import AustrianLawLean.VbgSpielG.Geldspielapparat
 import AustrianLawLean.VbgSpielG.Strafen

@@ -35,8 +35,8 @@ theorem frage_ausland_zehn_jahre :
       stimmrechtLand musterAusland ⟨2027, 6, 15⟩ ⟨2027, 8, 1⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Sie werden am 7. März 2027 sechzehn. Eine Volksabstimmung in Vorarlberg findet am 6. März 2027 statt. Dürfen Sie mitstimmen?
-**Antwort:** Das ist offen. Nach einer Entscheidung des Verwaltungsgerichtshofs (95/08/0240) ist das Lebensjahr schon mit Ablauf des Tages vor dem
-Geburtstag vollendet, nach einer älteren (84/03/0354) erst am Geburtstag. Ab dem 7. März 2027 wäre es ein Ja, am 5. März 2027 ein Nein, jeweils wenn
+**Antwort:** Das ist offen. Der Verwaltungsgerichtshof hat einmal so entschieden, dass ein Lebensjahr schon mit Ablauf des Tages vor dem
+Geburtstag vollendet ist, und einmal, erst am Geburtstag. Ab dem 7. März 2027 wäre es ein Ja, am 5. März 2027 ein Nein, jeweils wenn
 Sie auch die übrigen Voraussetzungen erfüllen (§ 2 Abs 1 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_volksabstimmungvorarlbergstimmrecht_alter :
     stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 6⟩ = some .offen ∧
@@ -58,14 +58,6 @@ Stimme trotzdem gezählt?
 abgegeben wurde (§ 54 Abs 1a des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_stimmkarte_ohne_erklaerung :
     stimmkarteEinbezogen ⟨2027, 2, 7⟩ .ja { musterStimmkarte with erklaerungAbgegeben := .nein } = some .nein := by decide
-
-/-- **Frage:** Neun Vorarlberger Gemeinden haben ein Volksbegehren mit demselben Inhalt beantragt, und allen wurde stattgegeben. Liegt damit ein
-Volksbegehren vor?
-**Antwort:** Nein, es muss den Anträgen von mindestens zehn Gemeinden innerhalb von sechs Monaten stattgegeben werden (§ 21 Abs 1 des
-Landes-Volksabstimmungsgesetzes). -/
-theorem frage_zehn_gemeinden :
-    zehnAntraegeBegehren 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
-      zehnAntraegeBegehren 10 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Sie haben sich in Vorarlberg 2027 absichtlich zweimal für dasselbe Volksbegehren eingetragen, und die Tat ist kein Delikt, für das die
 Gerichte zuständig sind. Ist das strafbar?

@@ -1,8 +1,9 @@
+import AustrianLawLean.VbgSpielG.Geldspielapparat
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Vorarlberg: Bewilligung von Spielapparaten (§ 2 Abs 2 bis 5 Spielapparategesetz)
+# Vorarlberg: Bewilligung von Spielapparaten (§ 2 Abs 2 bis 5 und § 4 Spielapparategesetz)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -29,6 +30,9 @@ Tages vor dem Geburtstag, nach VwGH 84/03/0354 am Geburtstag. Ergeben beide dass
 
 ## Lesarten
 
+* **„darf nur erteilt werden, wenn“** (Abs 2 und 3) nennt notwendige Bedingungen. Dass sie erfüllt sind, ergibt noch keinen
+  Anspruch: `erteilbar` sagt nie `ja`, sondern `nein` (ein Hindernis steht fest) oder `offen` (nach den Eingaben steht keines
+  fest; die Behörde entscheidet). Die Obergrenzen des Abs 5 und das Verbot des § 4 sind ebenfalls Hindernisse.
 * **„Staatsbürger“ in Abs 3** umfasst die Gleichgestellten (EU, Staatsvertrag). Die Gastgewerbe-Berechtigung nach Abs 2 Z 1 zählt
   für Abs 3 nicht als Staatsbürgerschaft; es gilt dann die Gastgewerbe-Betriebsstätte.
 * **Zählung in Abs 5 Satz 2**: Die Betriebsstätten zählen über alle Bewilligungen derselben Person, auch in verschiedenen Gemeinden.
@@ -36,8 +40,8 @@ Tages vor dem Geburtstag, nach VwGH 84/03/0354 am Geburtstag. Ergeben beide dass
 * **Befristung**: drei Jahre ab dem Beginn, fünf Jahre bei Verlängerung für denselben Apparat; `Datum.plusJahre` zählt die Jahre.
   Ob der Beginntag mitzählt, sagt der Text nicht: Ein Ende genau drei (fünf) Jahre nach dem Beginn ist deshalb `offen`, ein früheres
   zulässig, ein späteres nicht. Ein Ende vor dem Beginn ist keine sinnvolle Eingabe (`offen`). Eine Bewilligung darf kürzer sein (Abs 4 „längstens“).
-* **§ 3**: Musikautomaten und die dort genannten Sport- und Kindergeräte brauchen keine Bewilligung nach § 2. `erteilbar`, die
-  Befristung und die Obergrenzen gelten nur für Apparate, die unter § 2 fallen; das ist vorausgesetzt und wird nicht geprüft.
+* **§ 3**: Welche Apparate keine Bewilligung brauchen, rechnet `VbgSpielG/Ausnahmen.lean`. `erteilbar`, die Befristung und die
+  Obergrenzen gelten nur für Apparate, die unter § 2 fallen; das ist vorausgesetzt.
 * **Geschäftsführer** (Abs 12): Bei juristischen Personen ist die Person nach Abs 2 der Geschäftsführer; das Modell nimmt die Eingaben
   so, wie sie für diese Person gelten.
 
@@ -53,6 +57,8 @@ Abgefragt am 31. Dezember 2026.
 ## Befunde
 
 * Ein feststehender Mangel ist „nein“, auch wenn eine Wertung offen ist, zum Beispiel ohne Hauptwohnsitz (`vbg_bew_feststehend_schlaegt_offen`).
+* Auch ohne jedes festgestellte Hindernis folgt aus dem Gesetz kein Anspruch auf die Bewilligung (`erteilbar_nie_ja`). Ein Geldspielapparat
+  oder ein vierter Apparat am selben Standort ist ausgeschlossen (`vbg_bew_hindernis_abs5_und_verbot`).
 * Wer weder österreichischer Staatsbürger noch gleichgestellt ist, bekommt die Bewilligung nur für die Gastgewerbe-Betriebsstätte
   (`nur_gastgewerbe_betriebsstaette`).
 * Die Höchstdauer ist drei Jahre, bei neuerlicher Bewilligung für denselben Apparat fünf; ein Ende genau am Jahrestag
@@ -65,20 +71,33 @@ Abgefragt am 31. Dezember 2026.
 * § 2 Abs 6 bis 7 (Gutachten, Unterlagen, Stellungnahme der Standortgemeinde): Verfahren, keine Voraussetzung in den Eingaben.
 * § 2 Abs 6a (elektronische Register): Nachweisform.
 * § 2 Abs 8 (Plakette): Pflicht der Behörde; Aussehen und Beschaffenheit der Plakette regelt eine eigene Verordnung (nicht gerechnet).
-* § 3 (Ausnahmen von § 2): nicht geprüft, siehe Lesarten.
+* § 3 (Ausnahmen von § 2): eigenes Modul `VbgSpielG/Ausnahmen.lean`.
 * § 2 Abs 9 bis 11 (Widerruf, Zurücklegung, Ruhen): Wertungen über wiederholte Missachtung, nicht als Ergebnis gerechnet.
 * § 2 Abs 12 (Genehmigung des Geschäftsführers und Verbot der Verpachtung) und Abs 13 (Wohnsitz bekannt): Pflichten, keine Bewilligungsvoraussetzung.
-* § 5 Abs 1 (Stellvertreter): der Stellvertreter muss die Voraussetzungen des § 2 Abs 2 erfüllen; das Modell prüft die Person des Antrags, nicht den Stellvertreter. Sinngemäß gilt nur § 2 Abs 6a.
+* § 5 Abs 1 (Stellvertreter): siehe `VbgSpielG/Betrieb.lean`.
 * Bedingungen und Auflagen nach Abs 4 Satz 2: Ermessen der Behörde.
-* § 4 (Geldspielapparate sind verboten, auch wenn sie bewilligt wären): nicht Teil von `erteilbar`; siehe `VbgSpielG/Geldspielapparat.lean`.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 20000256/p2@LVB40042241/abs4/satz2: Bedingungen und Auflagen im Bescheid
+@nicht-modelliert 20000256/p2@LVB40042241/abs6/satz1-2: Unterlagen und Gutachten im Verfahren
+@nicht-modelliert 20000256/p2@LVB40042241/abs6a: Nachweise aus Registern
+@nicht-modelliert 20000256/p2@LVB40042241/abs7/satz1-2: Stellungnahme der Standortgemeinde
+@nicht-modelliert 20000256/p2@LVB40042241/abs8/satz1-2: Plakette
+@nicht-modelliert 20000256/p2@LVB40042241/abs9: Widerruf der Bewilligung
+@nicht-modelliert 20000256/p2@LVB40042241/abs10: Zurücklegen der Bewilligung
+@nicht-modelliert 20000256/p2@LVB40042241/abs11/satz1-2: Ruhen der Bewilligung
+@nicht-modelliert 20000256/p2@LVB40042241/abs12/satz1-5: Geschäftsführer
+@nicht-modelliert 20000256/p2@LVB40042241/abs13/satz1-2: Bekanntgabe des Hauptwohnsitzes, Änderungsvermerk
 -/
--- Modultabelle: § 2 Abs 2 bis 5 Vlbg SpielapparateG | `vbg_bew_feststehend_schlaegt_offen`, `vbg_bew_befristung_drei_jahre`, `drei_je_betriebsstaette`
+-- Modultabelle: § 2 Abs 2 bis 5 Vlbg SpielapparateG | `vbg_bew_feststehend_schlaegt_offen`, `erteilbar_nie_ja`, `vbg_bew_befristung_drei_jahre`, `drei_je_betriebsstaette`
 
 namespace AustrianLawLean.VbgSpielG.Bewilligung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.VbgSpielG.Geldspielapparat (Geraet Wirkung verbotenAm beispielGeraet)
 
 /-- Die Person nach § 2 Abs 2 (der Bewilligungswerber, bei juristischen Personen der Geschäftsführer). -/
 structure Person where
@@ -107,6 +126,14 @@ structure Antrag where
   gastgewerbeBetriebsstaette : Bool
   /-- Keine Verletzung öffentlicher Interessen ist zu befürchten (§ 2 Abs 3 Satz 3). Wertung. -/
   oeffentlicheInteressen : Wertung
+  /-- Am Standort schon bewilligte Spielapparate, ohne den beantragten (§ 2 Abs 5 Satz 1). Tatsache. -/
+  bereitsAmStandort : Nat
+  /-- Andere Betriebsstätten derselben Person mit bewilligten Spielapparaten (§ 2 Abs 5 Satz 2). Tatsache. -/
+  andereStandorte : Nat
+  /-- Das Gerät, für das die Bewilligung beantragt wird (§ 4). -/
+  geraet : Geraet
+  /-- Die Wirkung des Spiels auf den Spieler (§ 4). -/
+  wirkung : Wirkung
 
 /-- § 2 Abs 2 Z 2: das 18. Lebensjahr ist vollendet. Beide Lesarten (Ablauf des Vortags, Geburtstag) müssen übereinstimmen,
 sonst ist es `offen` (siehe Dateikopf). -/
@@ -119,7 +146,9 @@ def persoenlich (a : Antrag) : Wertung :=
     (und (achtzehnVollendet a.person.geburt a.stichtag)
       (und (ofBool a.person.hauptwohnsitz) (und a.person.verhalten a.person.glaubhaft)))
 
-/-- Die Betriebsstätte nach § 2 Abs 3: fest; wer weder Staatsbürger noch gleichgestellt ist, nur die Gastgewerbe-Betriebsstätte. -/
+/-- Die Betriebsstätte nach § 2 Abs 3: fest; wer weder Staatsbürger noch gleichgestellt ist, nur die Gastgewerbe-Betriebsstätte.
+
+    @key 20000256/p2/abs3/satz1-2 -/
 def betriebsstaette (a : Antrag) : Wertung :=
   und (ofBool a.festeBetriebsstaette)
     (if a.person.staatsbuerger then ja else ofBool a.gastgewerbeBetriebsstaette)
@@ -128,29 +157,46 @@ def betriebsstaette (a : Antrag) : Wertung :=
 und je Person in ihrer jetzigen Form (Vergleich mit der Cache-Fassung 2007 und der Fassung 2026 an den Schlüsselstellen). -/
 def fassungAb2007 : Datum := ⟨2007, 4, 4⟩
 
-/-- Bewilligungsfähig nach § 2 Abs 2 und 3, ohne Befristung und Obergrenzen. Für einen Stichtag vor dem 4. April 2007 ist es
-`offen`: dort gilt die Vorfassung (Alter 21, andere Obergrenze), die nicht gerechnet ist. -/
-def erteilbar (a : Antrag) : Wertung :=
-  if Datum.le fassungAb2007 a.stichtag then und (persoenlich a) (und (betriebsstaette a) a.oeffentlicheInteressen)
-  else offen
-
 /-- Die Bewilligung endet spätestens drei Jahre nach ihrem Beginn, bei neuerlicher Bewilligung für denselben Apparat fünf
 Jahre (§ 2 Abs 4, „längstens“). Die Jahre zählt `Datum.plusJahre`; genau am Jahrestag des Beginns ist das Ende `offen` (der Text
 sagt nicht, ob der Beginntag mitzählt). `offen` auch vor dem 4. April 2007 (Vorfassung ohne Verlängerungsregel) und für ein Ende
-vor dem Beginn. -/
+vor dem Beginn.
+
+    @key 20000256/p2/abs4/satz1 -/
 def befristungZulaessig (neuerlich : Bool) (beginn ende : Datum) : Wertung :=
   let grenze := Datum.plusJahre beginn (if neuerlich then 5 else 3)
   if Datum.le fassungAb2007 beginn && Datum.le beginn ende then
     if Datum.lt ende grenze then ja else if Datum.le ende grenze then offen else nein
   else offen
 
-/-- Je Betriebsstätte nicht mehr als drei bewilligte Spielapparate (§ 2 Abs 5 Satz 1). Vor dem 4. April 2007 `offen`. -/
+/-- Je Betriebsstätte nicht mehr als drei bewilligte Spielapparate (§ 2 Abs 5 Satz 1). Vor dem 4. April 2007 `offen`.
+
+    @key 20000256/p2/abs5/satz1 -/
 def hoechstensDreiJeBetriebsstaette (stichtag : Datum) (anzahl : Nat) : Wertung :=
   if Datum.le fassungAb2007 stichtag then ofBool (decide (anzahl ≤ 3)) else offen
 
-/-- Nicht mehr als zwei Betriebsstätten mit bewilligten Spielapparaten je Person (§ 2 Abs 5 Satz 2, Lesart der Zählung). -/
+/-- Nicht mehr als zwei Betriebsstätten mit bewilligten Spielapparaten je Person (§ 2 Abs 5 Satz 2, Lesart der Zählung).
+
+    @key 20000256/p2/abs5/satz2 -/
 def hoechstensZweiBetriebsstaetten (stichtag : Datum) (anzahl : Nat) : Wertung :=
   if Datum.le fassungAb2007 stichtag then ofBool (decide (anzahl ≤ 2)) else offen
+
+/-- Die Hindernisse einer Bewilligung nach § 2 Abs 2, 3 und 5 und § 4: Person, Betriebsstätte, öffentliche Interessen,
+Obergrenzen (mit dem beantragten Apparat gezählt) und das Verbot des § 4. Ergebnis `nein`, sobald ein Hindernis feststeht,
+sonst `offen`, nie `ja`: die Bedingungen sind nur notwendig („darf nur erteilt werden, wenn“). Vor dem 4. April 2007 `offen`
+(Vorfassung mit Alter 21 und anderer Obergrenze nicht gerechnet).
+    @key 20000256/p2/abs1
+    @key 20000256/p2/abs2
+    @key 20000256/p2/abs3/satz3 -/
+def erteilbar (a : Antrag) : Wertung :=
+  if Datum.le fassungAb2007 a.stichtag then
+    match und (persoenlich a) (und (betriebsstaette a) (und a.oeffentlicheInteressen
+      (und (hoechstensDreiJeBetriebsstaette a.stichtag (a.bereitsAmStandort + 1))
+        (und (hoechstensZweiBetriebsstaetten a.stichtag (a.andereStandorte + 1))
+          (nicht (verbotenAm a.stichtag a.geraet a.wirkung)))))) with
+    | nein => nein
+    | _ => offen
+  else offen
 
 /-! ## Beispielperson
 
@@ -165,7 +211,8 @@ def beispielPerson : Person :=
 /-- Beispiel: ein Antrag für eine feste Betriebsstätte, öffentliche Interessen gewahrt. -/
 def beispielAntrag : Antrag :=
   { person := beispielPerson, stichtag := ⟨2026, 12, 31⟩, festeBetriebsstaette := true,
-    gastgewerbeBetriebsstaette := false, oeffentlicheInteressen := ja }
+    gastgewerbeBetriebsstaette := false, oeffentlicheInteressen := ja, bereitsAmStandort := 0, andereStandorte := 0,
+    geraet := beispielGeraet, wirkung := ⟨nein, nein⟩ }
 
 /-! ## Sätze -/
 
@@ -215,12 +262,28 @@ theorem vbg_bew_befristung_erneut_fuenf_jahre :
 example : befristungZulaessig false ⟨2007, 4, 4⟩ ⟨2008, 1, 1⟩ = ja ∧ befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2020, 1, 1⟩ = offen ∧
     hoechstensDreiJeBetriebsstaette ⟨2007, 4, 3⟩ 1 = offen ∧ hoechstensZweiBetriebsstaetten ⟨2007, 4, 3⟩ 1 = offen := by decide
 
-/-- Offene Wertung bleibt offen; feststehende Mängel sind „nein“. Beispiel. -/
+/-- Aus den notwendigen Bedingungen folgt nie ein `ja` (§ 2 Abs 2 und 3, „darf nur erteilt werden, wenn“). -/
+theorem erteilbar_nie_ja (a : Antrag) : erteilbar a ≠ ja := by
+  unfold erteilbar
+  split
+  · split <;> simp
+  · simp
+
+/-- Ein vierter Apparat am Standort, eine dritte Betriebsstätte und ein Geldspielapparat sind Hindernisse (§ 2 Abs 5, § 4);
+der dritte Apparat und die zweite Betriebsstätte sind es nicht. -/
+theorem vbg_bew_hindernis_abs5_und_verbot :
+    erteilbar { beispielAntrag with bereitsAmStandort := 3 } = nein ∧ erteilbar { beispielAntrag with bereitsAmStandort := 2 } = offen ∧
+      erteilbar { beispielAntrag with andereStandorte := 2 } = nein ∧ erteilbar { beispielAntrag with andereStandorte := 1 } = offen ∧
+      erteilbar { beispielAntrag with geraet := { beispielGeraet with vermoegenswert := true } } = nein ∧
+      erteilbar { beispielAntrag with wirkung := ⟨ja, nein⟩ } = nein ∧ erteilbar { beispielAntrag with wirkung := ⟨nein, ja⟩ } = nein := by
+  decide
+
+/-- Ein feststehender Mangel ist „nein“, eine offene Wertung bleibt „offen“. Beispiel. -/
 example : erteilbar { beispielAntrag with person := { beispielPerson with verhalten := offen } } = offen ∧
     erteilbar { beispielAntrag with oeffentlicheInteressen := nein } = nein ∧
     erteilbar { beispielAntrag with festeBetriebsstaette := false } = nein ∧
     persoenlich { beispielAntrag with person := { beispielPerson with staatsbuerger := false } } = nein ∧
-    erteilbar antragGastgewerbe = ja := by decide
+    erteilbar antragGastgewerbe = offen ∧ erteilbar beispielAntrag = offen := by decide
 
 /-- Vor dem 4. April 2007 ist die Befristung am Beginn `offen`: die Vorfassung ist nicht gerechnet. -/
 theorem vbg_bew_befristung_vor_2007 : befristungZulaessig false ⟨2007, 4, 3⟩ ⟨2010, 4, 3⟩ = offen := by decide
@@ -242,8 +305,18 @@ example : hoechstensDreiJeBetriebsstaette ⟨2026, 1, 1⟩ 3 = ja ∧ hoechstens
 /-- Vor dem 4. April 2007 gilt die Vorfassung: die Bewilligung ist `offen` (Alter 21, Obergrenze je Person). -/
 example : erteilbar { beispielAntrag with stichtag := ⟨2007, 4, 3⟩ } = offen := by decide
 
-/-- Eine Bewilligung für die Person des Beispiels und den Antrag des Beispiels ist erteilbar. Beispiel. -/
-example : erteilbar beispielAntrag = ja := by
-  decide
+/-- Jeder persönliche Mangel allein schließt aus, auch ohne die übrigen; die Fassung zählt ab dem 4. April 2007 selbst, und ein
+Ende am Tag des Beginns ist zulässig. -/
+theorem vbg_bew_randfaelle :
+    persoenlich { beispielAntrag with person := { beispielPerson with verhalten := nein } } = nein ∧
+      persoenlich { beispielAntrag with person := { beispielPerson with glaubhaft := nein } } = nein ∧
+      erteilbar { beispielAntrag with person := { beispielPerson with verhalten := nein } } = nein ∧
+      befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = ja ∧
+      hoechstensDreiJeBetriebsstaette ⟨2007, 4, 4⟩ 1 = ja ∧ hoechstensZweiBetriebsstaetten ⟨2007, 4, 4⟩ 1 = ja ∧
+      erteilbar { beispielAntrag with stichtag := ⟨2007, 4, 4⟩, bereitsAmStandort := 3 } = nein := by
+  decide +kernel
+
+/-- Die Person des Gastgewerbe-Antrags ist kein Staatsbürger. Beispiel. -/
+example : antragGastgewerbe.person.staatsbuerger = false := by decide
 
 end AustrianLawLean.VbgSpielG.Bewilligung

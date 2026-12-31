@@ -56,6 +56,8 @@ Zitate (wörtlich):
 
 * Im Umlaufweg zählt Schweigen als Ablehnung, in der Sitzung zählt eine Enthaltung nicht: Derselbe Antrag kann verschieden
   ausgehen (`umlauf_schweigen_lehnt_ab`).
+* Ob ein offener Mitgliedsbeitrag den Versicherungsschutz und damit die Befugnis kostet, hängt am Versicherungsvertrag: Einmal blieb
+  er bestehen (LVwG-2023/29/0988-7), einmal nicht, bis nachgezahlt war (LVwG-2025/41/0722-2).
 * § 33 Abs 2 nennt die Enthebung für Rechnungsprüfer nicht; ob sie dennoch möglich ist, bleibt offen (`enthebung_rechnungspruefer_offen`).
 
 ## Geltungsbeginn
@@ -71,6 +73,11 @@ LVwG Tirol 10. 5. 2023, LVwG-2023/29/0988-7, ECLI:AT:LVWGTI:2023:LVwG.2023.29.09
 damaligen Versicherungsvertrag den Versicherungsschutz nicht entfallen ließ, solange das Mitglied dem Versicherer namentlich
 genannt war. Das hängt am Versicherungsvertrag. Modelliert in `versicherungsschutz`: sicher ist nur, was das Gericht
 entschieden hat (genannt: versichert); sonst `offen`.
+
+LVwG Tirol 28. 4. 2025, LVwG-2025/41/0722-2, ECLI:AT:LVWGTI:2025:LVwG.2025.41.0722.2: Eine Bergwanderführerin zahlte den
+Beitrag nicht und wurde aus der Gruppenversicherung des Verbands genommen (der Versicherer teilte das Erlöschen des Schutzes mit);
+die Befugnis wurde deshalb entzogen. Nach Nachzahlung war der Schutz wieder aufrecht, und das Gericht hob die Entziehung auf, weil
+es auf den Stand im Entscheidungszeitpunkt ankommt. Ein offener Beitrag kann also den Schutz und damit die Befugnis kosten.
 
 ## Nicht modelliert
 

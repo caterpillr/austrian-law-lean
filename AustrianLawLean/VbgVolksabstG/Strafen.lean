@@ -41,7 +41,7 @@ nicht modelliert).
 
 ## Befunde
 
-* **Versuch:** Anders als sonst im Verwaltungsstrafrecht ist der Versuch ausdrücklich strafbar (§ 95 Abs 4).
+* **Versuch:** Der Versuch ist strafbar (§ 95 Abs 4).
 
 ## Nicht modelliert
 
