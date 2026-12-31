@@ -196,6 +196,36 @@
         "AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean"
       ],
       "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbegehrensG",
+      "gesetzesnummer": "10000147",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40024250",
+      "hash": "sha256:d023aebf05d413a4b219f7fce0c74a43317ea27ea7432b91a0fcd00158ad2cb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbegehrensG",
+      "gesetzesnummer": "10000147",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40024252",
+      "hash": "sha256:c470e02e5295bab7d5b073ddcd6909e8a130a4e91cf62a77757acbc22b2913e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
     }
   ]
 }

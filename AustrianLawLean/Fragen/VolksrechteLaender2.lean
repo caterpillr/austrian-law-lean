@@ -26,12 +26,14 @@ theorem frage_bgld_volksbegehren_antrag :
     **Antwort:** Ja. Die Frist darf frühestens acht Wochen nach der Kundmachung beginnen (§ 7 Abs 1 Bgld. Volksbegehrensgesetz); der
     1. März 2027 ist genau acht Wochen nach dem 4. Jänner 2027. Beginnt die Frist schon am 28. Februar 2027, wäre das nicht zulässig. -/
 theorem frage_bgld_volksbegehren_eintragungsfrist :
-    AustrianLawLean.BgldVolksbegehrensG.eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = true ∧
-    AustrianLawLean.BgldVolksbegehrensG.eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = false := by
-  decide
+    AustrianLawLean.BgldVolksbegehrensG.eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    AustrianLawLean.BgldVolksbegehrensG.eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = .nein := by
+  decide +kernel
 
-/-- **Frage:** In Burgenland haben zehn Gemeinden einstimmig beschlossen, ein Volksbegehren über Gemeinderatsbeschlüsse zu stellen. Reicht das?
-    **Antwort:** Als Zugang genügen zehn einstimmig gefasste und übereinstimmende Gemeinderatsbeschlüsse (§ 1 Abs 3 Z 1 Bgld. Volksbegehrensgesetz). Ob das Volksbegehren zulässig ist, hängt zusätzlich daran, dass der Vorschlag keine negativen finanziellen Auswirkungen hat (§ 1 Abs 4): das ist nicht geprüft. -/
+/-- **Frage:** In Burgenland haben zehn Gemeinden einstimmig gleichlautende Gemeinderatsbeschlüsse für ein Volksbegehren gefasst. Reicht diese Zahl?
+    **Antwort:** Ja, die Zahl genügt. Die Beschlüsse müssen außerdem einen Gesetzesentwurf enthalten und innerhalb von sechs Monaten beim
+    Präsidenten des Landtages einlangen, und der Vorschlag darf keine negativen finanziellen Auswirkungen auf das Land haben (§ 1 Abs 3 und 4
+    Bgld. Volksbegehrensgesetz). -/
 theorem frage_bgld_volksbegehren_gemeinden :
     AustrianLawLean.BgldVolksbegehrensG.gemeindeWegErfuellt 10 10 = true := by
   decide
@@ -43,9 +45,9 @@ theorem frage_bgld_volksbegehren_gemeinden :
     25. April 2027 ist ein Sonntag, also ein zulässiger Abstimmungstag (§ 8 Abs 1 und § 7 Abs 2 lit a Bgld. Volksbefragungsgesetz). -/
 theorem frage_bgld_volksbefragung_sechzehn :
     AustrianLawLean.BgldVolksbefragungsG.stimmberechtigt
-      (AustrianLawLean.BgldVolksbefragungsG.alterAmAbstimmungstag ⟨2011, 4, 25⟩ ⟨2027, 4, 25⟩) true = true ∧
+      (AustrianLawLean.BgldVolksbefragungsG.alterAmAbstimmungstag ⟨2011, 4, 25⟩ ⟨2027, 4, 25⟩) true = .ja ∧
     AustrianLawLean.BgldVolksbefragungsG.abstimmungstagZulaessig ⟨2027, 4, 25⟩ false false = true := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Ich habe bei einer burgenländischen Volksbefragung bei einer Frage „ja“ und „nein“ angekreuzt. Wie wird meine Stimme gezählt?
     **Antwort:** Die Frage ist ungültig beantwortet und zählt für keine der beiden Antworten (§ 14 Abs 1 Z 4 Bgld. Volksbefragungsgesetz). -/

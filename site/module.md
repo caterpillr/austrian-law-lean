@@ -1471,8 +1471,8 @@
 | [`BgldVergRSG/Gebuehren.lean`](AustrianLawLean/BgldVergRSG/Gebuehren.lean) | §§ 21 bis 23 Bgld. VergRSG: Gebühr, Rückerstattung der Hälfte, Ersatz, Mutwillensstrafe | `bgld_rueckzug_nach_klaglosstellung` |
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
 | [`BgldVolksabstG/Abstimmung.lean`](AustrianLawLean/BgldVolksabstG/Abstimmung.lean) | §§ 1, 4, 6, 7 Abs 1 bis 3, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze_bgld_abst` |
-| [`BgldVolksbefragungsG/Verfahren.lean`](AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean) | §§ 1, 4, 6 bis 10, 12 bis 14, 19, 21, 22 Burgenländisches Volksbefragungsgesetz | `beispiel_abstimmungstag_wahltag`, `beispiel_stimmberechtigt_zwei_zeitpunkte` |
-| [`BgldVolksbegehrensG/Verfahren.lean`](AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean) | §§ 1, 3 bis 7, 9 bis 11, 14, 15, 19, 21 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel` |
+| [`BgldVolksbefragungsG/Verfahren.lean`](AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean) | §§ 1, 4, 7 bis 10, 14, 19, 22 Burgenländisches Volksbefragungsgesetz | `beispiel_abstimmungstag_wahltag`, `beispiel_einspruch_eine_woche_bgld_vbef` |
+| [`BgldVolksbegehrensG/Verfahren.lean`](AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean) | §§ 1, 3, 4, 7, 10, 11, 13 bis 15, 21, 24 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel` |
 | [`BgldWettGebG/Gebuehren.lean`](AustrianLawLean/BgldWettGebG/Gebuehren.lean) | §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt` |
 | [`BgldWettGebG/Sorgfalt.lean`](AustrianLawLean/BgldWettGebG/Sorgfalt.lean) | §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt` |
 | [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw` |
@@ -4444,7 +4444,7 @@
 | [`OoeFwG/Mitglieder.lean`](AustrianLawLean/OoeFwG/Mitglieder.lean) | §§ 23, 24, 26, 27 Oö. FWG 2015 (Aufnahme, Austritt, Ausschluss, Suspendierung, Kommandantenwahl, Enthebung) | `amt_frueher_als_mitgliedschaft`, `kommandant_grenzen_ooe`, `wahljahr_grenzen` |
 | [`OoeFwG/Pflichten.lean`](AustrianLawLean/OoeFwG/Pflichten.lean) | §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist` |
 | [`OoeGemVerbG/Organe.lean`](AustrianLawLean/OoeGemVerbG/Organe.lean) | §§ 5a, 7, 8, 10 Oö. Gemeindeverbändegesetz: Wahl- und Sitzungsfristen, Vorstandsgröße, Vertretung, Einwohnerstichtag | `nachwahlRechtzeitig`, `vorstandGroesseZulaessig`, `einwohnerStichtag` |
-| [`OoeGlBG/Entgelttransparenz.lean`](AustrianLawLean/OoeGlBG/Entgelttransparenz.lean) | § 8c Abs 2, 4 bis 5 Oö. Gleichbehandlungsgesetz 2021 | `berichtFuer`, `korrekturPflicht`, `auskunftFrist`, `korrekturFrist` |
+| [`OoeGlBG/Entgelttransparenz.lean`](AustrianLawLean/OoeGlBG/Entgelttransparenz.lean) | § 8c Abs 2, 4 bis 5 Oö. Gleichbehandlungsgesetz 2021 | `berichtFuer`, `bewertungPflicht`, `auskunftFrist`, `korrekturFrist` |
 | [`OoeGlBG/Entschaedigung.lean`](AustrianLawLean/OoeGlBG/Entschaedigung.lean) | § 18 Abs 3 und 4 Oö. Gleichbehandlungsgesetz 2021 | `mindestBelaestigungAb`, `mindestDiskriminierungAb` |
 | [`OoeGlBG/Fristen.lean`](AustrianLawLean/OoeGlBG/Fristen.lean) | § 19 Abs 1 bis 5 und 7, § 8a Abs 8, § 24 Abs 4 bis 6 und 8 Oö. Gleichbehandlungsgesetz 2021 | `endeVon`, `rechtzeitigMitHemmung`, `hemmungUrlaubEnde`, `gutachtenFrist` |
 | [`OoeGO/Aufsicht.lean`](AustrianLawLean/OoeGO/Aufsicht.lean) | §§ 98, 101 bis 108 Oö. GemO (Oberösterreich, Aufsicht) | `anonym_nie_ooe`, `rechtswidrigkeit_bleibt`, `ein_aufloesungsgrund_genuegt_ooe` |
@@ -5059,7 +5059,7 @@
 | [`SlbgTZG/Besamung.lean`](AustrianLawLean/SlbgTZG/Besamung.lean) | §§ 10 bis 15 Sbg. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `embryo_nur_tierarzt` |
 | [`SlbgTZG/Strafen.lean`](AustrianLawLean/SlbgTZG/Strafen.lean) | § 25 Sbg. TZG 2021 (Strafrahmen, Ersatzfreiheitsstrafe, Versuch) | `strafparagraph` |
 | [`SlbgTZG/Verfahren.lean`](AustrianLawLean/SlbgTZG/Verfahren.lean) | §§ 2, 3, 5, 6, 24 Sbg. TZG 2021 (Erlöschen und Entzug der Anerkennung, Überprüfung, Genehmigung durch Schweigen) | `antrag_haelt_die_anerkennung` |
-| [`SlbgVolksbefragungsG/Verfahren.lean`](AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean) | §§ 1, 3, 4, 7 bis 10, 12 bis 15, 17, 19, 22, 23 Salzburger Volksbefragungsgesetz | `beispiel_zehn_prozent_genau`, `beispiel_unterstuetzung_sechs_monate` |
+| [`SlbgVolksbefragungsG/Verfahren.lean`](AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean) | §§ 3, 7, 9, 10, 13, 17 Salzburger Volksbefragungsgesetz | `beispiel_zehn_prozent_genau`, `beispiel_unterstuetzung_sechs_monate` |
 | [`SlbgWettUG/Bewilligung.lean`](AustrianLawLean/SlbgWettUG/Bewilligung.lean) | §§ 10 bis 14, 32b S.WuG | `slbg_betriebsleiter_sechs_monate`, `slbg_verzicht_genuegt` |
 | [`SlbgWettUG/Strafen.lean`](AustrianLawLean/SlbgWettUG/Strafen.lean) | § 34 Abs 2 S.WuG | `slbg_strafe_b_nur_fuer_liste`, `slbg_strafe_z3_lit_b_widerspruch` |
 | [`SlbgWettUG/Wettkunden.lean`](AustrianLawLean/SlbgWettUG/Wettkunden.lean) | §§ 15, 16 Abs 4, 18 Abs 1, 20 Abs 4, 21, 24c, 24l, 40 Abs 2 S.WuG | `slbg_einsatz_grenze`, `slbg_zustimmung_fiktion` |

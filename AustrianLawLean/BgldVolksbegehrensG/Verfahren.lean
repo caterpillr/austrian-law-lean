@@ -1,16 +1,17 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.BgldVolksabstG.Abstimmung
 
 /-!
 # Burgenländisches Volksbegehrensgesetz: Antrag, Gemeindeweg, Eintragung, Stichtag und Anfechtung
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Burgenländisches Volksbegehrensgesetz (LGBl. Nr. 44/1981 ff., Gesetzesnummer 10000147), Gesamtfassung in Kraft am
+Quelle: RIS, Burgenländisches Volksbegehrensgesetz (LGBl. Nr. 43/1981 ff., Gesetzesnummer 10000147), Gesamtfassung in Kraft am
 31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
 Fassung: RIS, Gesetzesnummer 10000147, § 1 (`LBG40016847`) (ab 9. Juli 2015), § 3 (`LBG40005576`), § 4 (`LBG40026857`) (ab 3. September 2024), § 5 (`LBG40005578`),
-§ 6 (`LBG40005579`), § 7 (`LBG40005580`), § 9 (`LBG40005581`), § 10 (`LBG40024249`), § 11 (`LBG12002548`), § 14 (`LBG40005584`),
-§ 15 (`LBG40005585`), § 19 (`LBG12002556`), § 21 (`LBG40005589`).
+§ 6 (`LBG40005579`), § 7 (`LBG40005580`), § 9 (`LBG40005581`), § 10 (`LBG40024249`), § 11 (`LBG12002548`), § 13 (`LBG40024250`), § 14 (`LBG40005584`),
+§ 15 (`LBG40005585`), § 19 (`LBG12002556`), § 21 (`LBG40005589`), § 24 (`LBG40024252`). Dazu § 88 Landtagswahlordnung 1995 (`LBG40024405`, über § 24).
 
 Wortlaut (Auszug, geprüft gegen den Gesetzestext der Gesamtfassung):
 * § 1 Abs 1: „Mindestens 6 000 zum Landtag wahlberechtigte Bürgerinnen und Bürger haben das Recht, ein Verlangen auf Erlassung,
@@ -42,6 +43,9 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 
 * ‚Eine Woche‘ als Eintragungsfrist (§ 7 Abs 1): Lesart, der Beginntag zählt mit, das Ende liegt sechs Tage später
   (`eintragungsEnde`).
+* **Fristende an freien Tagen (§ 24 mit § 88 Abs 1 LTWO 1995):** Bei § 1 Abs 4 und § 21 ist dann der nächste Werktag der letzte Tag
+  (Baustein `BgldVolksabstG.fristende`). Bei der Höchstgrenze ‚spätestens sechs Monate‘ (§ 7 Abs 1) sagt der Text nicht, ob das Ende der
+  Eintragungsfrist mitwandern darf: zwischen dem rechnerischen und dem verschobenen Tag ist das Ergebnis `offen`.
 * ‚Innerhalb einer Woche vom Tag der Verlautbarung an‘ (§ 21): Lesart, der Tag der Verlautbarung zählt nicht mit (wie
   § 32 Abs 2 AVG); der letzte Tag ist der siebte Tag danach (`anfechtungRechtzeitig`).
 * ‚Acht Wochen‘, ‚sechs Wochen‘, ‚sechs Monate‘: Wochen als 7-Tage-Schritte, Monate nach `Datum.plusMonate` (am Monatsende
@@ -49,7 +53,7 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 * Die Frist ‚innerhalb von sechs Monaten‘ in § 1 Abs 4 nennt keinen Anfang. Der Anfang ist eine Eingabe der Funktion
   `gemeindeBeschluesseRechtzeitig`; das Modell legt ihn nicht fest.
 
-* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. 
+* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): das Modell verschiebt ihren Tag nicht auf einen Werktag (Lesart).
 
 ## Rechtsprechung
 
@@ -74,10 +78,10 @@ Rechtssatz, den dieses Modul auslegt. Alle Lesarten oben sind Lesarten des Model
 * § 3 und § 4 Abs 1, 3 (Antrag, Unterzeichner, Bevollmächtigung, Begründung): Voraussetzungen des Stattgebens nach § 5 Abs 2. Sie sind hier nicht
   als Eingaben modelliert, nur die Zahl der Unterzeichner (§ 3 Abs 2). § 5 Abs 1 (Entscheidungsfrist von vier Wochen; ihr Beginn steht
   nicht im Gesetz) ist nicht gerechnet.
-* § 9 Abs 1 (Stimmberechtigung am letzten Tag der Eintragungsfrist, nicht am Tag der Befragung): nicht als Funktion modelliert; die
+* § 9 Abs 1 (Stimmberechtigung am letzten Tag der Eintragungsfrist, und nicht an einem früheren Tag): nicht als Funktion modelliert; die
   Eintragungsberechtigung ist eine Eingabe. § 10 Abs 2 (mindestens zwei Stunden Eintragungszeit an Samstagen, Sonn- und Feiertagen).
-* § 16 und § 24 (Fristen und Verfahren nach §§ 45 bis 54 LTWO 1995 und §§ 88 bis 91 LTWO 1995): nicht gelesen; die Fristen hier sind Lesarten.
-* § 6 (Verordnung), § 9 Abs 2 (Stimmlisten), § 13 (Eintragung in der Gemeinde, Stimmkarte nach LTWO): Verfahren, die Stimmkarten
+* § 16 (Eintragungsverfahren nach §§ 45, 48, 50, 54 LTWO 1995) und die §§ 89 bis 91 LTWO 1995 (über § 24).
+* § 6 (Verordnung), § 9 Abs 2 (Stimmlisten), § 13 außer der Eintragungsliste in Abs 3 (Stimmkarte nach LTWO): Verfahren, die Stimmkarten
   und Wählerevidenz voraussetzen.
 * § 12 (Text des Volksbegehrens in den Eintragungsräumen), § 18 Abs 1 und 2 (Prüfung der Bezirkswahlbehörde): keine Zahl und keine Frist.
 * § 19 Abs 1 und 2 (Gesamtzahl der gültigen Eintragungen; Feststellung nach Art 30 Abs 1 L-VG): das Quorum ist im Modul
@@ -87,7 +91,7 @@ Rechtssatz, den dieses Modul auslegt. Alle Lesarten oben sind Lesarten des Model
 
 -/
 
--- Modultabelle: §§ 1, 3 bis 7, 9 bis 11, 14, 15, 19, 21 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel`
+-- Modultabelle: §§ 1, 3, 4, 7, 10, 11, 13 bis 15, 21, 24 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel`
 
 namespace AustrianLawLean.BgldVolksbegehrensG
 
@@ -110,9 +114,9 @@ def gemeindeWegErfuellt (einstimmig uebereinstimmend : Nat) : Bool :=
   decide (10 ≤ einstimmig) || decide (18 ≤ uebereinstimmend)
 
 /-- § 1 Abs 4 Satz 1: Die Beschlüsse müssen innerhalb von sechs Monaten beim Präsidenten des Landtages einlangen. Der Text nennt
-    keinen Anfang der Frist; er ist deshalb eine Eingabe (`fruehesterBeschluss`), nicht eine Festlegung des Modells. -/
-def gemeindeBeschluesseRechtzeitig (fruehesterBeschluss einlangen : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le einlangen (fruehesterBeschluss.plusMonate 6)
+    keinen Anfang der Frist; er ist deshalb eine Eingabe (`fristbeginn`). Ein freier letzter Tag verschiebt das Ende (§ 24). -/
+def gemeindeBeschluesseRechtzeitig (fristbeginn einlangen : Grundlagen.Datum) : Bool :=
+  Grundlagen.Datum.le einlangen (AustrianLawLean.BgldVolksabstG.fristende (fristbeginn.plusMonate 6))
 
 /-- § 1 Abs 4 Satz 2: Ein Gemeindevolksbegehren ist unzulässig, wenn der Gesetzesvorschlag negative finanzielle Auswirkungen hat.
     Die Wertung wird verneint, nicht als „nein“ gelesen: ist sie offen, bleibt die Zulässigkeit offen. -/
@@ -122,10 +126,12 @@ def finanzZulaessig (negativ : Wertung.Wertung) : Wertung.Wertung := Wertung.Wer
 def eintragungsEnde (beginn : Grundlagen.Datum) : Grundlagen.Datum := beginn.plusTage 6
 
 /-- § 7 Abs 1: Die Eintragungsfrist beginnt frühestens acht Wochen nach der Kundmachung und endet spätestens sechs Monate
-    nach ihr. -/
-def eintragungsfristZulaessig (kundmachung beginn : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le (kundmachung.plusTage 56) beginn &&
-    Grundlagen.Datum.le (eintragungsEnde beginn) (kundmachung.plusMonate 6)
+    nach ihr. Liegt das Ende zwischen dem rechnerischen und dem auf den Werktag verschobenen Tag, ist es `offen`. -/
+def eintragungsfristZulaessig (kundmachung beginn : Grundlagen.Datum) : Wertung.Wertung :=
+  if !(Grundlagen.Datum.le (kundmachung.plusTage 56) beginn) then .nein
+  else if Grundlagen.Datum.le (eintragungsEnde beginn) (kundmachung.plusMonate 6) then .ja
+  else if Grundlagen.Datum.le (eintragungsEnde beginn) (AustrianLawLean.BgldVolksabstG.fristende (kundmachung.plusMonate 6)) then .offen
+  else .nein
 
 /-- § 7 Abs 2: Der Stichtag liegt nicht vor der Kundmachung und mindestens sechs Wochen vor dem Beginn der Eintragungsfrist. -/
 def stichtagZulaessig (kundmachung stichtag beginn : Grundlagen.Datum) : Bool :=
@@ -146,17 +152,20 @@ def eintragungGueltig (stimmberechtigt vollstaendig schonEingetragen vorschrifts
   stimmberechtigt && vollstaendig && !schonEingetragen && vorschriftsmaessigeListe
 
 /-- § 21: Die Anfechtung muss innerhalb einer Woche vom Tag der Verlautbarung nach § 19 Abs 2 an eingehen. Lesart: der
-    Verlautbarungstag zählt nicht mit, der letzte Tag ist der siebte danach. -/
+    Verlautbarungstag zählt nicht mit, der letzte Tag ist der siebte danach, ein freier Tag verschiebt ihn (§ 24). -/
 def anfechtungRechtzeitig (verlautbarung eingang : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le verlautbarung eingang && Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
+  Grundlagen.Datum.le verlautbarung eingang && Grundlagen.Datum.le eingang (AustrianLawLean.BgldVolksabstG.fristende (verlautbarung.plusTage 7))
 
 /-! ## Sätze und Beispiele -/
 
 /-- Ausgewiesen: Die Acht-Wochen-Grenze liegt genau am 1. März 2027 (4. Jänner plus 56 Tage); einen Tag früher ist sie verfehlt. -/
 theorem beispiel_acht_wochen_grenze :
-    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = true ∧
-    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = false := by
-  decide
+    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = .nein ∧
+    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 6, 28⟩ = .ja ∧
+    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 6, 29⟩ = .offen ∧
+    eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 6, 30⟩ = .nein := by
+  decide +kernel
 
 /-- Der Stichtag muss sechs Wochen vor dem Beginn liegen; am Tag der Kundmachung selbst ist er zulässig, sechs Wochen minus einen Tag nicht. -/
 theorem beispiel_stichtag_sechs_wochen :
@@ -165,11 +174,15 @@ theorem beispiel_stichtag_sechs_wochen :
     stichtagZulaessig ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ ⟨2027, 2, 15⟩ = false := by
   decide
 
-/-- Ausgewiesen: Die Anfechtung endet genau sieben Tage nach der Verlautbarung. -/
+/-- Die Anfechtung endet sieben Tage nach der Verlautbarung, an einem Samstag erst am Montag. -/
 theorem beispiel_anfechtung_eine_woche :
     anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = true ∧
-    anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = false := by
-  decide
+    anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = false ∧
+    anfechtungRechtzeitig ⟨2027, 2, 27⟩ ⟨2027, 3, 8⟩ = true ∧
+    anfechtungRechtzeitig ⟨2027, 2, 27⟩ ⟨2027, 3, 9⟩ = false ∧
+    gemeindeBeschluesseRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ = true ∧
+    gemeindeBeschluesseRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ = false := by
+  decide +kernel
 
 /-- Gemeindeweg: zehn einstimmige oder 18 übereinstimmende Gemeinden genügen; neun einstimmige mit 17 übereinstimmenden nicht. -/
 theorem beispiel_gemeindeweg :
@@ -191,7 +204,7 @@ theorem beispiel_finanz_offen :
     finanzZulaessig .nein = .ja := by
   decide
 
-/-- Eintragung: Eine zweite Eintragung derselben Person ist ungültig, auch wenn alle Angaben stimmen. -/
+/-- Ausgewiesen: Eintragung: Eine zweite Eintragung derselben Person ist ungültig, auch wenn alle Angaben stimmen. -/
 theorem beispiel_eintragung_doppelt :
     eintragungGueltig true true false true = true ∧
     eintragungGueltig true true false false = false ∧
@@ -201,7 +214,10 @@ theorem beispiel_eintragung_doppelt :
 /-- Der Eintragungsbeginn, der in acht Wochen liegt, verlangt eine Listenbereitstellung spätestens eine Woche vorher. -/
 theorem beispiel_listen_eine_woche :
     listenRechtzeitig ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ = true ∧
-    listenRechtzeitig ⟨2027, 2, 23⟩ ⟨2027, 3, 1⟩ = false := by
+    listenRechtzeitig ⟨2027, 2, 23⟩ ⟨2027, 3, 1⟩ = false ∧
+    eintragungsorteRechtzeitig ⟨2027, 1, 18⟩ ⟨2027, 3, 1⟩ = true ∧
+    eintragungsorteRechtzeitig ⟨2027, 1, 19⟩ ⟨2027, 3, 1⟩ = false ∧
+    antragZahlReicht 2000 = true ∧ antragZahlReicht 1999 = false := by
   decide
 
 end AustrianLawLean.BgldVolksbegehrensG

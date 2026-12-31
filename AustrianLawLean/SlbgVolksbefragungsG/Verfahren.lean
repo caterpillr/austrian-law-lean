@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Salzburger Volksbefragungsgesetz (LGBl. Nr. 1/1985 ff., Gesetzesnummer 10000486), Gesamtfassung in Kraft am
+Quelle: RIS, Salzburger Volksbefragungsgesetz (LGBl. Nr. 62/1985 ff., Gesetzesnummer 10000486), Gesamtfassung in Kraft am
 31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
 Fassung: RIS, Gesetzesnummer 10000486, § 1 (`LSB40009720`) (ab 1. September 2008), § 3 (`LSB12005735`), § 4 (`LSB40028194`) (ab 1. Juli 2024), § 7 (`LSB40028195`) (ab 1. Juli 2024),
 § 8 (`LSB40028196`), § 9 (`LSB40028197`), § 10 (`LSB40028198`), § 12 (`LSB40028200`), § 13 (`LSB40028201`), § 14 (`LSB40028202`),
@@ -43,11 +43,10 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
   Zählweise am Monatsende nicht im Gesetz steht.
 * Zwölf Tage (§ 9 Abs 4) und einundzwanzig Tage (§ 10 Abs 3) sind feste Abstände von dem genannten Tag.
 * Eine Woche (§ 17 Abs 2): Lesart, der Verlautbarungstag zählt nicht mit, der letzte Tag ist der siebte danach.
-* Fristen nach den §§ 88 bis 91 LTWO 1995 (§ 22 Bgld., § 24 Bgld.) und Verweise der Salzburger LTWO 1998 sind nicht gelesen; die Fristen hier
-  sind Lesarten des Modells.
+* Die Verweise auf die Salzburger Landtagswahlordnung 1998 sind nicht gelesen; die Fristen hier sind Lesarten des Modells.
 * Einwohnerzahl: das Ergebnis der letzten Volkszählung vor der Antragstellung (§ 3 Abs 2) ist eine Eingabe.
 
-* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. Fällt ein solches Ende auf einen Sonn- oder Feiertag, beurteilt das Modell diesen Fall nicht.
+* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht.
 
 ## Rechtsprechung
 
@@ -83,7 +82,7 @@ Suche im RIS nach dem Titel „Salzburger Volksbefragungsgesetz“ (VwGH, LVwG, 
 
 -/
 
--- Modultabelle: §§ 1, 3, 4, 7 bis 10, 12 bis 15, 17, 19, 22, 23 Salzburger Volksbefragungsgesetz | `beispiel_zehn_prozent_genau`, `beispiel_unterstuetzung_sechs_monate`
+-- Modultabelle: §§ 3, 7, 9, 10, 13, 17 Salzburger Volksbefragungsgesetz | `beispiel_zehn_prozent_genau`, `beispiel_unterstuetzung_sechs_monate`
 
 namespace AustrianLawLean.SlbgVolksbefragungsG
 
@@ -102,7 +101,8 @@ def antragsberechtigteMindestzahl : Nat := 10000
 def zehnProzentDerEinwohner (einwohner unterstuetzer : Nat) : Bool :=
   decide (0 < unterstuetzer) && decide (einwohner ≤ 10 * unterstuetzer)
 
-/-- § 3 Abs 1 Z 2: Der Antrag genügt, wenn eines der drei Quoren erreicht ist. Die drei Quoren sind Alternativen. Der Beschluss der
+/-- § 3 Abs 1 Z 2: Ein Quorum ist erreicht, wenn eine der drei Zahlen erreicht ist. Die drei Quoren sind Alternativen. Die Unterstützer
+    müssen Antragsberechtigte sein (§ 7 Abs 2 lit b); die Zulässigkeit stellt erst die Landeswahlbehörde fest (§ 8 Abs 2, nicht modelliert). Der Beschluss der
     Landesregierung (Z 1) ist ein eigener Weg und hier nicht gemessen. -/
 def antragsWegErfuellt (mitglieder unterschriftenLandtag antragsberechtigte einwohner unterstuetzerGemeinde : Nat) : Bool :=
   drittelDerLandtagsmitglieder mitglieder unterschriftenLandtag ||
@@ -111,11 +111,12 @@ def antragsWegErfuellt (mitglieder unterschriftenLandtag antragsberechtigte einw
 
 /-- § 7 Abs 2 lit b: Eine Unterstützung zählt, wenn sie „vor dem Tag der Einbringung“ bestätigt wurde und die Einbringung höchstens
     sechs Monate nach der Bestätigung liegt (Lesart: strikt vor dem Tag). Bei Tagen nach dem 28. ist die Monatsrechnung nicht eindeutig
-    (Monatsende); dann gibt die Funktion `none`. -/
+    (Monatsende); dann gibt die Funktion `none`, außer die Einbringung liegt schon innerhalb von fünf Monaten. -/
 def unterstuetzungZaehlt (bestaetigt einbringung : Grundlagen.Datum) : Option Bool :=
   if bestaetigt.tag ≤ 28 && einbringung.tag ≤ 28 then
     some (Grundlagen.Datum.lt bestaetigt einbringung &&
       Grundlagen.Datum.le einbringung (bestaetigt.plusMonate 6))
+  else if Grundlagen.Datum.lt bestaetigt einbringung && Grundlagen.Datum.le einbringung (bestaetigt.plusMonate 5) then some true
   else none
 
 /-- § 7 Abs 4 und 5: Eine Volksbefragung hat höchstens fünf Fragen beziehungsweise höchstens fünf Entscheidungsmöglichkeiten. -/
@@ -170,7 +171,8 @@ theorem beispiel_unterstuetzung_sechs_monate :
     unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 2⟩ = some true ∧
     unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 7, 3⟩ = some false ∧
     unterstuetzungZaehlt ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ = some false ∧
-    unterstuetzungZaehlt ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ = none := by
+    unterstuetzungZaehlt ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ = some true ∧
+    unterstuetzungZaehlt ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = none := by
   decide
 
 /-- Eine Bestätigung nach der Einbringung oder am selben Tag zählt nicht. -/
@@ -190,7 +192,8 @@ theorem beispiel_ausschreibung_sonntag :
     abstimmungstagZulaessig ⟨2027, 2, 15⟩ false = false ∧
     abstimmungstagZulaessig ⟨2027, 2, 15⟩ true = true ∧
     verlautbarungZwoelfTage ⟨2027, 2, 2⟩ ⟨2027, 2, 14⟩ = true ∧
-    verlautbarungZwoelfTage ⟨2027, 2, 1⟩ ⟨2027, 2, 14⟩ = false := by
+    verlautbarungZwoelfTage ⟨2027, 2, 1⟩ ⟨2027, 2, 14⟩ = false ∧
+    verlautbarungZwoelfTage ⟨2027, 2, 3⟩ ⟨2027, 2, 14⟩ = false := by
   decide
 
 /-- Stimmverzeichnis: fertig am 21. Tag nach dem Stichtag, nicht am 22. -/
@@ -199,7 +202,7 @@ theorem beispiel_stimmverzeichnis_einundzwanzig :
     stimmverzeichnisRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 23⟩ = false := by
   decide
 
-/-- Eine Mehrfachfrage, bei der zwei Möglichkeiten gekennzeichnet sind, ist unbeantwortet. -/
+/-- Ausgewiesen: Eine Mehrfachfrage, bei der zwei Möglichkeiten gekennzeichnet sind, ist unbeantwortet. -/
 theorem beispiel_mehrfachfrage :
     mehrfachfrageBeantwortet 1 = true ∧
     mehrfachfrageBeantwortet 2 = false ∧
