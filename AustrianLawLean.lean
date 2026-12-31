@@ -3102,6 +3102,7 @@ import AustrianLawLean.Fragen.Luftreinhaltung
 import AustrianLawLean.Fragen.MagistratsBedienstete
 import AustrianLawLean.Fragen.Marke
 import AustrianLawLean.Fragen.MarkeStreit
+import AustrianLawLean.Fragen.MarkeVerbandUndHerkunft
 import AustrianLawLean.Fragen.MarkeVerletzung
 import AustrianLawLean.Fragen.MarkeVerletzungPraxis
 import AustrianLawLean.Fragen.Maut
@@ -5077,12 +5078,17 @@ import AustrianLawLean.MarkSchG.Anmeldung
 import AustrianLawLean.MarkSchG.Ansprueche
 import AustrianLawLean.MarkSchG.Durchsetzung
 import AustrianLawLean.MarkSchG.Eintragung
+import AustrianLawLean.MarkSchG.Herkunftsschutz
+import AustrianLawLean.MarkSchG.Herkunftsverfahren
+import AustrianLawLean.MarkSchG.Kollektivmarken
 import AustrianLawLean.MarkSchG.Loeschung
 import AustrianLawLean.MarkSchG.Schranken
 import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Schutzdauer
 import AustrianLawLean.MarkSchG.Strafen
+import AustrianLawLean.MarkSchG.Uebergang
 import AustrianLawLean.MarkSchG.UebertragungLizenz
+import AustrianLawLean.MarkSchG.Umwandlung
 import AustrianLawLean.MarkSchG.Verfahren
 import AustrianLawLean.MarkSchG.Verfall
 import AustrianLawLean.MarkSchG.Verletzung
