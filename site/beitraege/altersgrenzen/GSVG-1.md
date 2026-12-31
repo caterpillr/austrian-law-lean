@@ -1,0 +1,2 @@
+## Ab 30 Jahren
+| 57 | Geld und Pension | Als Kleinunternehmerin oder Kleinunternehmer können Sie sich auf Antrag aus der Kranken- und Pensionsversicherung der Selbständigen nehmen lassen, auch wenn Sie länger versichert waren; Umsatz und Gewinn müssen unter den Grenzen liegen und Sie müssen diese in den fünf Jahren davor eingehalten haben (ob in jedem Jahr, ist offen). | am Geburtstag | [§ 4 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40210875/NOR40210875.html) · [Modell](AustrianLawLean/GSVG/Ausnahmen.lean) |

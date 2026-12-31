@@ -142,15 +142,14 @@ vorläufige Beitragsgrundlage wird einmal kaufmännisch auf Cent gerundet („Di
 runden“, die Art der Rundung steht nicht im Text, Annahme); gerechnet wird mit dem exakten Quotienten aus
 Summe und Monaten. (4) Die Höchstbeitragsgrundlage 2027 ist 35mal der gemäß § 108 Abs 3 ASVG ab 1. Jänner 2027
 errechneten täglichen (`ASVG.Beitragsgrundlage.hbg2027Euro`), mit Parameter Aufwertungszahl. (5) Ob
-Pflichtversicherung nach § 2 Abs 1 Z 1 bis 3 besteht, ist Eingabe (Kammermitgliedschaft); die Ausnahmen des § 4
-außer Z 5 sind nicht modelliert; die Neuzugangsgrundlage (§ 25a Abs 4) gilt nur für Z 1 bis 3, `neuzugang` nimmt
+Pflichtversicherung nach § 2 Abs 1 Z 1 bis 3 besteht, ist Eingabe (Kammermitgliedschaft); die übrigen Ausnahmen der §§ 4 und 5
+stehen in `GSVG.Ausnahmen`, hier rechnet nur Z 5; die Neuzugangsgrundlage (§ 25a Abs 4) gilt nur für Z 1 bis 3, `neuzugang` nimmt
 die Gruppe nicht entgegen.
 
 ## Nicht modelliert
 
-* Die Ausnahmen von der Pflichtversicherung außer § 4 Abs 1 Z 5 (Ruhen, Pächter, Antragsausnahme Z 7 mit
-  Umsatzgrenze, Pensionisten, Z 8 bis 11), die Pflichtversicherung nach § 2 Abs 3 und der Eintritt der
-  Pflichtversicherung durch nachträgliche Feststellung.
+* Die Ausnahmen der §§ 4 und 5 außer § 4 Abs 1 Z 5 stehen in `GSVG.Ausnahmen`, die Tatbestände der §§ 2 und 3 in
+  `GSVG.Pflicht`; hier rechnet nur die Versicherungsgrenze.
 * § 25 Abs 2 Z 3 Voraussetzungen (Zuführung zum Sachanlagevermögen, Antragsfrist), Abs 6a Aufwertung der
   Beiträge nach § 108c ASVG und Antragsfrist, Abs 7 (nicht nachbemessene vorläufige Grundlagen am Stichtag),
   Abs 9 (Grundlage der nach § 3 Abs 2 und 5 Pflichtversicherten), Mindestbeitragsgrundlage bei Pflichtversicherung
@@ -272,8 +271,8 @@ inductive Gruppe where
     Mindestbeitragsgrundlage. -/
 def jahresgrenze (mind : Nat) : Nat := 12 * mind
 
-/-- Pflichtversicherung in der Krankenversicherung nach § 2 Abs 1 und § 4 Abs 1 Z 5 GSVG (Ausnahmen sonst nicht
-    modelliert): Kammermitglieder immer; Neue Selbständige, wenn die Jahreseinkünfte (Cent) die
+/-- Pflichtversicherung in der Krankenversicherung nach § 2 Abs 1 und § 4 Abs 1 Z 5 GSVG (die übrigen Ausnahmen:
+    `GSVG.Ausnahmen`): Kammermitglieder immer; Neue Selbständige, wenn die Jahreseinkünfte (Cent) die
     Versicherungsgrenze übersteigen oder sie erklärt haben, dass sie sie übersteigen werden. -/
 def pflichtversichert (g : Gruppe) (mind : Nat) (einkuenfteJahr : Int) (erklaert : Bool) : Bool :=
   match g with
