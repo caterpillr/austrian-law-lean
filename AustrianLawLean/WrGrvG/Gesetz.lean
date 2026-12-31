@@ -56,16 +56,18 @@ open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 inductive Gruppe where
   /-- Z 1: Asylwerber bis zum rechtskräftigen Abschluss des Verfahrens (Tatsache: `rechtskraeftigAbgeschlossen`). -/
   | asylwerber (rechtskraeftigAbgeschlossen : Bool)
-  /-- Z 2: nach dem rechtskräftigen negativen Abschluss, wenn sie nicht abschiebbar sind. `negativAbgeschlossen` ist die
-      Tatsache des Abschlusses, `nichtAbschiebbar` die Wertung „aus rechtlichen oder tatsächlichen Gründen nicht abschiebbar“. -/
-  | negativAbgeschlossen (negativAbgeschlossen : Bool) (nichtAbschiebbar : Wertung)
+  /-- Z 2: Fremde ohne Aufenthaltsrecht nach dem rechtskräftigen negativen Abschluss, wenn sie nicht abschiebbar sind.
+      `ohneAufenthaltsrecht` und `abgeschlossen` sind Tatsachen, `nichtAbschiebbar` die Wertung „aus rechtlichen oder
+      tatsächlichen Gründen nicht abschiebbar“. -/
+  | negativAbgeschlossen (ohneAufenthaltsrecht abgeschlossen : Bool) (nichtAbschiebbar : Wertung)
   /-- Z 3: Aufenthaltsrecht nach § 8 in Verbindung mit § 15 AsylG 1997, § 10 Abs 4 FrG 1997 oder einer Verordnung nach § 29 FrG 1997
       (Tatsache: `vorliegend`). -/
   | aufenthaltsrecht (vorliegend : Bool)
   /-- Z 4: Fremde ohne Aufenthaltsrecht, die nicht abschiebbar sind (Wertung). -/
   | ohneAufenthalt (nichtAbschiebbar : Wertung)
-  /-- Z 5: Asylberechtigte; `gewaehrt` ist der Tag der Asylgewährung. -/
-  | asylberechtigt (gewaehrt : Datum)
+  /-- Z 5: Asylberechtigte; `gewaehrt` ist der Tag der Asylgewährung. `nachAsylG1997` ist die Wertung, ob die Gewährung
+      nach den Bestimmungen des Asylgesetzes 1997 erfolgte (Frage der Fassung, siehe Kopf; `offen`, wenn unklar). -/
+  | asylberechtigt (gewaehrt : Datum) (nachAsylG1997 : Wertung)
 
 /-- Das Ende der ersten vier Monate nach der Asylgewährung (§ 1 Abs 3 Z 5). Die Monatsrechnung folgt `Datum.plusMonate`:
     fehlt der Tag im Zielmonat, gilt dessen letzter Tag (Klemmregel). -/
@@ -74,15 +76,16 @@ def viermonatsEnde (gewaehrt : Datum) : Datum := Datum.plusMonate gewaehrt 4
 /-- Die Asylgewährung nach dem AsylG 1997 gilt erst ab dem 1. Mai 2004 (§ 1 Abs 3 Z 5). -/
 def asylrechtBeginn : Datum := ⟨2004, 5, 1⟩
 
-/-- § 1 Abs 3 Z 5 am Tag `t`. Lesart: Der Tag der Gewährung zählt mit; der Tag `viermonatsEnde` gehört nicht mehr dazu,
-    doch der Wortlaut lässt offen, ob er noch zu den „ersten vier Monaten“ zählt. Dieser eine Tag ist deshalb `offen`.
-    Gewährungen vor dem 1. Mai 2004 sind nicht nach dem AsylG 1997 gewährt; ob sie unter Z 5 fallen, sagt der Text nicht: `offen`.
-    Vor der Gewährung gilt diese Gruppe nicht (`nein`, nur für Z 5). -/
-def asylSchutzZ5 (gewaehrt t : Datum) : Wertung :=
+/-- § 1 Abs 3 Z 5 am Tag `t`, nur für diese Gruppe. Der Tag der Gewährung zählt mit. Der Tag `viermonatsEnde` ist die
+    Lesart-Grenze: der Wortlaut „während der ersten vier Monate“ lässt offen, ob er noch dazugehört (`offen`). Nach diesem
+    Tag ist die Gruppe nicht mehr erfüllt (`nein`), auch bei einer Gewährung vor dem 1. Mai 2004: der Text setzt diesen Tag
+    als Untergrenze, und die vier Monate sind dann ohnehin vorbei. Vor der Gewährung `nein`. Innerhalb der vier Monate
+    entscheidet `nachAsylG1997`, sonst Konjunktion mit `und`. -/
+def asylSchutzZ5 (gewaehrt t : Datum) (nachAsylG1997 : Wertung) : Wertung :=
   if Datum.lt t gewaehrt then nein
-  else if Datum.lt gewaehrt asylrechtBeginn then offen
-  else if Datum.lt t (viermonatsEnde gewaehrt) then ja
-  else if t = viermonatsEnde gewaehrt then offen
+  else if Datum.lt gewaehrt asylrechtBeginn then nein
+  else if Datum.lt t (viermonatsEnde gewaehrt) then nachAsylG1997
+  else if t = viermonatsEnde gewaehrt then und nachAsylG1997 offen
   else nein
 
 /-- Geltungsbeginn der Fassung des RIS (§ 1 bis § 3 und § 5 bis § 6 seit 23. Oktober 2010). -/
@@ -92,10 +95,10 @@ def geltungsbeginn : Datum := ⟨2010, 10, 23⟩
     Wirkung zählt, dass eine Gruppe ‚ja‘ ergibt. -/
 def schutzbeduerftigNachGeltung : Gruppe → Datum → Wertung
   | .asylwerber abgeschlossen, _ => if abgeschlossen then nein else ja
-  | .negativAbgeschlossen abgeschlossen nab, _ => if abgeschlossen then nab else nein
+  | .negativAbgeschlossen ohne abgeschlossen nab, _ => if ohne && abgeschlossen then nab else nein
   | .aufenthaltsrecht vorliegend, _ => ofBool vorliegend
   | .ohneAufenthalt nab, _ => nab
-  | .asylberechtigt gewaehrt, t => asylSchutzZ5 gewaehrt t
+  | .asylberechtigt gewaehrt nach, t => asylSchutzZ5 gewaehrt t nach
 
 /-- Schutzbedürftig nach § 1 Abs 3 am Tag `t`, je Gruppe; vor dem Geltungsbeginn `offen`. -/
 def schutzbeduerftig (g : Gruppe) (t : Datum) : Wertung :=
@@ -120,9 +123,10 @@ def ortsbezug : Wohnsitz → Wertung
 /-- § 1 Abs 4: Die Unterstützung ruht für die Dauer der Anhaltung. `ja` heißt: sie ruht. -/
 def ruhtWegAnhaltung (angehalten : Bool) : Wertung := ofBool angehalten
 
-/-- § 3 Abs 3 und § 3 Abs 4 (Einschränkung): Die Einschränkung ist nur wirksam, wenn sie bescheidmäßig ergeht. Die Bescheidsfrage
-    ist im Gesetz nicht ausdrücklich geregelt; der Rechtssatz Ra 2024/17/0141 betrifft Leistungen nach der Aufnahme-RL. Ohne
-    Bescheid gibt das Modell daher keinen Befund (`offen`), mit Bescheid die Wertung des Grundes. Das ist eine Analogie. -/
+/-- § 3 Abs 3 (Einschränkung oder Einstellung): `grund` ist die Wertung der fortgesetzten und nachhaltigen Gefährdung der
+    Ordnung (oder des Falls nach § 38a SPG, nicht gelesen). Der Rechtssatz Ra 2024/17/0141 verlangt einen Bescheid für Leistungen
+    nach der Aufnahme-RL. Ob das für jede Einschränkung nach Abs 3 gilt, sagt der Wortlaut nicht: Die Übertragung ist eine
+    Analogie. Ohne Bescheid gibt das Modell daher `offen`, mit Bescheid die Wertung des Grundes. -/
 def einschraenkungWirksam (bescheidErgangen : Bool) (grund : Wertung) : Wertung :=
   if bescheidErgangen then grund else offen
 
@@ -152,21 +156,25 @@ example : ruhtWegAnhaltung true = ja ∧ ruhtWegAnhaltung false = nein := ⟨rfl
 /-- Asylberechtigte: Die vier Monate beginnen mit der Gewährung. Der Monat wird nach der Klemmregel gezählt. -/
 example : viermonatsEnde ⟨2026, 10, 31⟩ = ⟨2027, 2, 28⟩ := by decide
 
-/-- Beispiel (Klemmregel): Gewährung am 31. Oktober 2026, der letzte sichere Tag ist der 27. Februar 2027. -/
-example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 27⟩ = ja := by decide
+/-- Beispiel (Klemmregel): Gewährung am 31. Oktober 2026, der letzte sichere Tag ist der 27. Februar 2027 (Annahme: nach dem
+    AsylG 1997 gewährt). -/
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 27⟩ ja = ja := by decide
+
+/-- Beispiel: ohne die Annahme bleibt der Tag offen. -/
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 27⟩ offen = offen := by decide
 
 /-- Beispiel (Grenzfall): am 28. Februar 2027 ist der Wortlaut nicht eindeutig. -/
-example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = offen := by decide
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ ja = offen := by decide
 
 /-- Beispiel: am 1. März 2027 sind die vier Monate vorbei. -/
-example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = nein := by decide
+example : asylSchutzZ5 ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ ja = nein := by decide
 
-/-- Beispiel: Gewährung vor dem 1. Mai 2004 ist nach diesem Text nicht geregelt. -/
-example : asylSchutzZ5 ⟨2004, 4, 30⟩ ⟨2004, 5, 1⟩ = offen := by decide
+/-- Beispiel: Gewährung vor dem 1. Mai 2004 fällt nicht unter Z 5 (Untergrenze im Text). -/
+example : asylSchutzZ5 ⟨2004, 4, 30⟩ ⟨2004, 5, 1⟩ ja = nein := by decide
 
 /-- Beispiel: die Asylwerber-Gruppe endet mit dem rechtskräftigen Abschluss, der Tag danach ist sie nicht mehr. -/
 example : schutzbeduerftig (.asylwerber false) ⟨2026, 12, 31⟩ = ja ∧
-    schutzbeduerftig (.asylwerber true) ⟨2026, 12, 31⟩ = nein := ⟨rfl, rfl⟩
+    schutzbeduerftig (.asylwerber true) ⟨2026, 12, 31⟩ = nein := ⟨by decide, by decide⟩
 
 /-- Beispiel: Die Einschränkung ohne Bescheid gibt keinen Befund, auch wenn der Grund feststeht (Analogie). -/
 example : einschraenkungWirksam false ja = offen ∧ einschraenkungWirksam true ja = ja := ⟨rfl, rfl⟩
