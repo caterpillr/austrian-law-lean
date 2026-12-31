@@ -3318,6 +3318,7 @@ import AustrianLawLean.Fragen.ParteienMeldung
 import AustrianLawLean.Fragen.ParteienSpendenGrenzen
 import AustrianLawLean.Fragen.PatientenEntschaedigungAnwaltschaften
 import AustrianLawLean.Fragen.PatientenEntschaedigungLaender
+import AustrianLawLean.Fragen.PatientenLaender
 import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.PensionImHeimUndRegress
 import AustrianLawLean.Fragen.Pensionskasse
@@ -5966,6 +5967,8 @@ import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.OoGemUnfallVO.Abfindung
 import AustrianLawLean.OoGemUnfallVO.Voraussetzungen
 import AustrianLawLean.OoGFG2013.Beschlussfassung
+import AustrianLawLean.OoPatBestellung.Verfahren
+import AustrianLawLean.OoPatEntschaedigung.Entschaedigung
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
@@ -8494,6 +8497,7 @@ import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
 import AustrianLawLean.WrBaumSchG.Verfahren
 import AustrianLawLean.WrBauprodG.Strafen
+import AustrianLawLean.WrBehandlungsbeitrag.Beitrag
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
