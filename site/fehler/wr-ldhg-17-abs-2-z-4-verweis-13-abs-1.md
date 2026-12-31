@@ -3,6 +3,7 @@ titel: Wiener LDHG § 17 Abs 2 Z 4 verweist auf Ziffern in § 13 Abs 1, der Absa
 bestimmung: § 17 Abs 2 Z 4 und § 13 Wiener Landeslehrer und Landeslehrerinnen-Diensthoheitsgesetz 1978
 art: Verweis auf das falsche Ziel
 modul: AustrianLawLean/WrLDHG/Kommissionen.lean
+issue: keines
 kurz: Die Regel zur Verhinderung verweist auf Ziffern in § 13 Abs 1; dieser Absatz hat keine. Gemeint ist vermutlich Abs 2.
 ---
 
