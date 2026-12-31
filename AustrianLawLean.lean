@@ -3217,6 +3217,7 @@ import AustrianLawLean.Fragen.Lehrplaene
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.Leistungsbezug
 import AustrianLawLean.Fragen.LeistungshoeheAllaussagen
+import AustrianLawLean.Fragen.LeitungsfunktionenKaernten
 import AustrianLawLean.Fragen.Lenkberechtigung
 import AustrianLawLean.Fragen.LohndumpingHinweise
 import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
@@ -5083,6 +5084,7 @@ import AustrianLawLean.KtnNSG.Draussen
 import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.KtnOBG.Strafen
 import AustrianLawLean.KtnOBG.Verfahren
+import AustrianLawLean.KtnOG.Leitungsfunktionen
 import AustrianLawLean.KtnOG.Objektivierung
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnPFG.Raten
