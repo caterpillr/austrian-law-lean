@@ -34,6 +34,7 @@ Zitate:
 Jede Funktion nimmt einen Stichtag und gibt vor dem Beginn der gelesenen Fassung `none`. § 3 hat für die Zeit ab 2019 zwei
 Fassungen: Bis 31. August 2026 (`LOO40019316`) verlangte er einen „begründeten“ Antrag und nannte keine Mehrheit von zwei
 Dritteln; ab 1. September 2026 verlangt er die Mehrheit und keine Begründung (`erhebung`). Ältere Fassungen sind nicht gelesen.
+`ehrungsbeschluss` endet mit dem 31. Dezember 2026 (§ 16 in der Fassung LGBl. Nr. 121/2026 steht in `OoeGO.Novelle2027`).
 
 ## Lesarten
 
@@ -186,9 +187,10 @@ def siegelstrafe (stichtag : Datum) (unbefugtGefuehrt : Bool) : Option (Option N
 /-! ## § 16: Ehrungen -/
 
 /-- § 16 Abs 1 und 4: Beschluss über Ehrung oder Aberkennung mit Drei-Viertel-Mehrheit. Nicht für die Ehrungen nach § 16
-Abs 6, bei denen keine Drei-Viertel-Mehrheit genannt ist. -/
+Abs 6, bei denen keine Drei-Viertel-Mehrheit genannt ist. Gilt nur bis 31. Dezember 2026: Ab 1. Jänner 2027 (LGBl.
+Nr. 121/2026) genügen für die Verleihung zwei Drittel (`OoeGO.Novelle2027.ehrungsbeschluss`), daher hier `none`. -/
 def ehrungsbeschluss (stichtag : Datum) (ja anwesend : Nat) : Option Wertung :=
-  seit beginn16 stichtag (dreiViertel ja anwesend)
+  if Datum.le ⟨2027, 1, 1⟩ stichtag then none else seit beginn16 stichtag (dreiViertel ja anwesend)
 
 /-- § 16 Abs 5: Höchststrafe in Euro für unbefugtes Tragen, unbefugte Bezeichnung oder Überlassen an Unbefugte. -/
 def ehrenzeichenstrafe (stichtag : Datum) (unbefugt : Bool) : Option (Option Nat) :=
@@ -253,7 +255,8 @@ example : wappenstrafe ⟨2026, 12, 1⟩ true = some (some 1000) ∧ wappenstraf
     ehrenzeichenstrafe ⟨2026, 12, 1⟩ true = some (some 220) ∧ ehrenzeichenstrafe ⟨2018, 12, 31⟩ true = none := by decide +kernel
 
 /-- § 16: 24 von 32 Stimmen tragen die Ehrung, 23 nicht. -/
-example : ehrungsbeschluss ⟨2026, 12, 1⟩ 24 32 = some .ja ∧ ehrungsbeschluss ⟨2026, 12, 1⟩ 23 32 = some .nein := by
+example : ehrungsbeschluss ⟨2026, 12, 1⟩ 24 32 = some .ja ∧ ehrungsbeschluss ⟨2026, 12, 1⟩ 23 32 = some .nein ∧
+    ehrungsbeschluss ⟨2027, 1, 1⟩ 24 32 = none := by
   decide +kernel
 
 end AustrianLawLean.OoeGO.Name
