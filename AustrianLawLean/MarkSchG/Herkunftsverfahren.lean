@@ -1,11 +1,12 @@
 import AustrianLawLean.MarkSchG.Widerspruch
+import AustrianLawLean.MarkSchG.Verfahren
 
 /-!
 # Geografische Angaben und Ursprungsbezeichnungen: Verfahren vor dem Patentamt (§§ 68 bis 68e MSchG 1970)
 
 Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 68 (`NOR40152734`), § 68a (`NOR40252862`), § 68b (`NOR40252863`), § 68c (`NOR40252864`), § 68d (`NOR40175751`), § 68e (`NOR40203787`).
 
-Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): EU-Qualitätsregelungen-Durchführungsgesetz, BGBl. I Nr. 130/2015: § 15. EU (CELLAR, gelesen am 31. Dezember 2026): Verordnung (EU) 2024/1143 Art 9, 10, 17, 24, 25, 90, 91, 94, 95, 97 und Anhang IV.
+Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): EU-Qualitätsregelungen-Durchführungsgesetz, BGBl. I Nr. 130/2015: § 15. EU (CELLAR, gelesen am 31. Dezember 2026): Verordnung (EU) 2024/1143 Art 9, 10, 17, 24, 25, 90, 91, 94, 95, 97 und Anhang IV. Patentamtsgebührengesetz (Gesetzesnummer `20003819`) § 26 (`NOR40092104`) mit den valorisierten Beträgen (Patentamt, ‚PAG mit valorisierten Beträgen‘, gelesen am 31. Dezember 2026). Patentamtsverordnung 2019 (PAV, PBl. 2018, Nr. 12, Fassung PBl. 2026, Nr. 3) §§ 34a, 34b und Kundmachung der Präsidentin über die Dateiformate §§ 8a, 8b (patentamt.at, gelesen am 31. Dezember 2026).
 
 Zitate:
 * **§ 68a Abs 1 Satz 2 MSchG:** „Innerhalb von drei Monaten ab dem Tag der elektronischen Veröffentlichung kann gegen diesen Antrag beim Patentamt schriftlich Einspruch erhoben werden.“
@@ -19,11 +20,15 @@ Quelle aller Zitate: RIS, CC BY 4.0.
 
 ## Geltung
 
-§§ 68a, 68b und 68c gelten in dieser Fassung seit dem 20. Mai 2023 (§ 81c Abs 2, BGBl. I Nr. 51/2023); Veröffentlichungen davor: offen. Die Verordnung (EU) Nr. 1151/2012, auf die der Text verweist, ist aufgehoben (Art 94 der Verordnung (EU) 2024/1143, seit 13. Mai 2024); Verweise auf sie gelten als Verweise auf die neue Verordnung (Art 95, Anhang IV: Art 51 auf Art 17, Art 53 auf Art 24, Art 54 auf Art 25, Art 15 Abs 4 auf Art 20, Art 49 auf Art 9 bis 16). Vor dem 13. Mai 2024 bei der Kommission eingegangene Anträge: die alten Vorschriften (Art 90 Abs 1).
+§§ 68a, 68b und 68c gelten in dieser Fassung seit dem 20. Mai 2023 (§ 81c Abs 2, BGBl. I Nr. 51/2023); Veröffentlichungen davor: offen. Die Verordnung (EU) Nr. 1151/2012, auf die der Text verweist, ist aufgehoben (Art 94 der Verordnung (EU) 2024/1143, seit 13. Mai 2024); Verweise auf sie gelten als Verweise auf die neue Verordnung (Art 95, Anhang IV: Art 51 auf Art 17, Art 53 auf Art 24, Art 54 auf Art 25, Art 15 Abs 4 auf Art 20, Art 49 auf Art 9 bis 16). Vor dem 13. Mai 2024 bei der Kommission eingegangene Anträge: die alten Vorschriften (Art 90 Abs 1); wird die Veröffentlichung für den Einspruch erst nach dem 13. Mai 2024 im Amtsblatt veröffentlicht, gelten dennoch Art 17, 19, 20 Abs 1 bis 5 und 21 (Art 90 Abs 2). Art 10 Abs 4 und 5 gelten erst seit dem 1. Jänner 2025 (Art 97); bis 31. Dezember 2024 galt Art 49 Abs 3 Unterabsatz 1 der Verordnung 1151/2012 weiter (Art 91 lit c).
 
-## Verordnungen
+## Verordnungen und Einreichung
 
-§ 68 Abs 2 erlaubt eine Verordnung des Präsidenten des Patentamts zu Form und Veröffentlichung der Anträge. Sie wurde nicht gelesen und nicht gesucht; die Module rechnen keinen Inhalt daraus.
+§§ 34a und 34b PAV regeln Anträge nach dem VII. Abschnitt: Anträge samt Beilagen sind auf Papier **und** zusätzlich elektronisch (Datenträger, USB-Stick nach §§ 8a, 8b der Kundmachung, oder Allgemeines Online-Formular) einzureichen (§ 34a Abs 1). Einsprüche gegen die Eintragung einer **ausländischen** Bezeichnung brauchen eine Zusammenfassung von höchstens fünf Seiten und ein Verzeichnis aller Beilagen (§ 34a Abs 2). Die elektronischen Veröffentlichungen erfolgen auf der Website des Patentamts und zeigen ihr Datum, wenn sie eine Frist auslösen (§ 34b). Die Promulgationsklausel der PAV nennt § 68 Abs 2 MSchG nicht. Die Module rechnen keinen dieser Inhalte; welche Folge ein Verstoß hat, sagt die PAV an diesen Stellen nicht.
+
+## Gebühren
+
+§ 26 PAG: Antrag 605 Euro, weiterer zusammengehöriger Antrag 208, Rückerstattung der Hälfte des ersten bei Zurückweisung oder Rückziehung vor der Weiterleitung, Einspruch 156. Was bei Nichtzahlung folgt, sagt § 26 nicht. Die Umschreibung einer Verbandsmarke (355 Euro) und die mündliche Verhandlung (219) stehen in `MarkSchG.Schutzdauer` und `MarkSchG.Widerspruch`.
 
 ## Rechtsprechung
 
@@ -39,11 +44,15 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz` (31. Dezember 202
 
 ### Einspruchsberechtigte
 
-**Art:** Unionsrecht. **Wortlaut:** § 68a Abs 1 Satz 2 nennt keine Berechtigten. **Rechtsprechung:** keine gefunden. **Modell:** Art 10 Abs 4 der Verordnung (EU) 2024/1143 gewährt den Einspruch jedenfalls Personen mit berechtigtem Interesse, die im Mitgliedstaat niedergelassen oder ansässig sind; ob der österreichische Text weiter geht, ist nicht gerechnet. Die Funktion prüft nur Frist und Form.
+**Art:** Unionsrecht. **Wortlaut:** § 68a Abs 1 Satz 2 nennt keine Berechtigten. **Rechtsprechung:** keine gefunden. **Modell:** Art 10 Abs 4 der Verordnung (EU) 2024/1143 (seit 1. Jänner 2025) gewährt den Einspruch jedenfalls Personen mit berechtigtem Interesse, die im Mitgliedstaat niedergelassen oder ansässig sind; ob der österreichische Text weiter geht, ist nicht gerechnet. Die Funktion prüft nur Frist und Form.
 
 ### Antragsrecht bei anerkannter Vereinigung
 
-**Art:** Unionsrecht. **Wortlaut:** § 68c Abs 2 lässt andere Vereinigungen zu. **Rechtsprechung:** RS0132772 zur Verordnung (EU) Nr. 1151/2012. **Modell:** Art 24 Abs 1 der Verordnung (EU) 2024/1143 behält den Antrag auf Änderung, wenn eine anerkannte Erzeugervereinigung besteht, dieser vor; für Anträge ab dem 13. Mai 2024 bleibt eine andere Vereinigung dann offen.
+**Art:** Unionsrecht. **Wortlaut:** § 68c Abs 2 lässt andere Vereinigungen zu. **Rechtsprechung:** RS0132772 zur Verordnung (EU) Nr. 1151/2012. **Modell:** Art 24 Abs 1 der Verordnung (EU) 2024/1143: Besteht eine anerkannte Erzeugervereinigung, ist „nur diese“ berechtigt; eine andere darf ab dem 13. Mai 2024 nicht. Für frühere Anträge ist offen, wann sie bei der Kommission eingingen (Art 90 Abs 1).
+
+### Gebührengesetz verweist auf die Verordnung von 2006
+
+**Art:** Unionsrecht. **Wortlaut:** § 2 Z 11 PAG meint mit geografischen Angaben die der Verordnung (EG) Nr. 510/2006. **Rechtsprechung:** keine gefunden. **Modell:** § 26 PAG wird auf das geltende Verfahren angewendet (Lesart).
 
 ## Annahmen
 
@@ -76,7 +85,7 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz` (31. Dezember 202
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 68 bis 68e MSchG 1970, VO (EU) 2024/1143 Art 17, 24, 94, 95, OGH RS0132772 | `marke_herkunft_einspruchsfrist_beispiele`, `marke_herkunft_antragsrecht_beispiele`
+-- Modultabelle: §§ 68 bis 68e MSchG 1970, § 26 PAG, VO (EU) 2024/1143 Art 17, 24, 94, 95, OGH RS0132772 | `marke_herkunft_einspruchsfrist_beispiele`, `marke_herkunft_antragsrecht_beispiele`, `marke_herkunft_gebuehren_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Herkunftsverfahren
 
@@ -109,7 +118,8 @@ def antragZurueckgewiesen (entsprichtAnforderungen fristgerechtBehoben : Wertung
 
 /-- § 68a Abs 1 und 7 mit § 68a Abs 1 Satz 3: Ist der Einspruch gegen den nationalen Antrag erhoben? Drei Monate ab der
     elektronischen Veröffentlichung, begründet, mit allen Beilagen im Patentamt eingelangt (`eingelangt` ist der Tag des vollständigen
-    Einlangens). Keine Wiedereinsetzung (Satz 4). Die Berechtigung zum Einspruch ist nicht geprüft (Kopf).
+    Einlangens). Keine Wiedereinsetzung (Satz 4). Nicht gerechnet: die Berechtigung zum Einspruch (Kopf), die Gebühr von 156 Euro
+    (`einspruchsgebuehrCent`) und bei einer ausländischen Bezeichnung die Zusammenfassung samt Beilagenverzeichnis (§ 34a Abs 2 PAV).
     @key 10002180/p68a/abs1/satz2
     @key 10002180/p68a/abs1/satz3
     @key 10002180/p68a/abs1/satz4 -/
@@ -154,17 +164,24 @@ def entscheidung (entsprichtAnforderungen aenderungNoetig : Wertung) : Entscheid
   | .nein, .nein => .abweisen
   | .nein, .offen => .offen
 
-/-- § 68a Abs 7: Steht der Rekurs gegen die Entscheidung offen? Person mit berechtigtem Interesse und Sitz oder Niederlassung im
-    Inland, binnen zwei Monaten ab der elektronischen Veröffentlichung; keine Wiedereinsetzung (Abs 1 Satz 4).
+/-- § 68a Abs 7: Steht der Rekurs gegen die Entscheidung nach Abs 5 offen? Person mit berechtigtem Interesse und Sitz oder Niederlassung
+    im Inland, binnen zwei Monaten ab der elektronischen Veröffentlichung (nicht ab Zustellung); keine Wiedereinsetzung (Abs 1 Satz 4).
+    Die Rechtzeitigkeit rechnet wie beim Rekurs gegen Beschlüsse der Rechtsabteilung (§ 37 MSchG, § 139 PatG,
+    `MarkSchG.Verfahren.rechtsmittelRechtzeitig`): auf das **Einbringen** (der Postlauf zählt nicht; § 68a Abs 1 Satz 3 verlangt das
+    Einlangen nur für den Einspruch), Ende am freien Tag auf den nächsten Werktag, Samstag, Sonntag, Feiertag und Karfreitag. Vor der
+    Veröffentlichung und bei einer Abweisung des Antrags (Abs 5 Satz 2), die nicht elektronisch veröffentlicht wird: der
+    Fristbeginn ist offen. Entscheidungen vor dem 20. Mai 2023: offen.
     @key 10002180/p68a/abs7 -/
-def rekurs (berechtigtesInteresse sitzImInland : Wertung) (veroeffentlicht eingelangt : Datum) : Wertung :=
-  match fristAbVeroeffentlichung 2 veroeffentlicht eingelangt with
-  | .fristgerecht => und berechtigtesInteresse sitzImInland
-  | .verspaetet | .zuFrueh => .nein
+def rekurs (berechtigtesInteresse sitzImInland : Wertung) (veroeffentlicht eingebracht : Datum) : Wertung :=
+  if Datum.lt veroeffentlicht fassung2023 then .offen
+  else match Verfahren.rechtsmittelRechtzeitig .beschlussRechtsabteilung veroeffentlicht eingebracht with
+  | .ja => und berechtigtesInteresse sitzImInland
+  | .nein => .nein
   | .offen => .offen
 
 /-- § 68b Abs 1 und 2: Ist der Einspruch nach Art 17 der Verordnung (EU) 2024/1143 (früher Art 51 der Verordnung 1151/2012) beim
-    Patentamt fristgerecht und in der Form erhoben? Zwei Monate ab der Veröffentlichung im Amtsblatt der Europäischen Union, begründet,
+    Patentamt fristgerecht und in der Form erhoben? Nur gegen Anträge aus **anderen** Mitgliedstaaten als dem, in dem die Person
+    niedergelassen ist (Art 17 Abs 2). Zwei Monate ab der Veröffentlichung im Amtsblatt der Europäischen Union, begründet,
     nach dem Muster des Formblatts. Verspätet oder nicht nach dem Muster: gilt als nicht erhoben; keine Wiedereinsetzung. Ob die Person
     einspruchsberechtigt ist, regelt Art 17 und ist nicht gerechnet.
     @key 10002180/p68b/abs1/satz1
@@ -175,6 +192,38 @@ def unionsEinspruch (veroeffentlichtImAmtsblatt eingelangt : Datum) (begruendet 
   | .fristgerecht => und begruendet nachFormblatt
   | .verspaetet | .zuFrueh => .nein
   | .offen => .offen
+
+/-! ## Gebühren (§ 26 PAG mit den 2014 valorisierten Beträgen) -/
+
+/-- § 26 Abs 1 und 2 PAG: Antragsgebühren in Cent. Werden gleichzeitig mehrere getrennte Anträge zu einem Grunderzeugnis und daraus
+    hergestellten Verarbeitungsprodukten eingereicht (`zusammengehoerig`), kostet der erste 605 Euro, jeder weitere 208; sonst jeder
+    605 Euro. Erhöhte Beträge (im RIS stehen 580 und 200 Euro; Lesart wie in `MarkSchG.Schutzdauer`, „Erhöhte Beträge“).
+    @key 20003819/p26/abs1
+    @key 20003819/p26/abs2 -/
+def antragsgebuehrCent (antraege : Nat) (zusammengehoerig : Bool) : Nat :=
+  if antraege = 0 then 0 else if zusammengehoerig then 60500 + (antraege - 1) * 20800 else antraege * 60500
+
+/-- § 26 Abs 3 PAG: Die Hälfte der Gebühr des Abs 1 ist zurückzuerstatten, wenn der Antrag zurückgewiesen oder vor der Weiterleitung
+    an die Europäische Kommission zurückgezogen wird. Betrag je Antrag nach Abs 1 in Cent. Zu den 208 Euro des Abs 2 sagt der Text nichts.
+    `none`: offen.
+    @key 20003819/p26/abs3 -/
+def antragsgebuehrErstattungCent (zurueckgewiesenOderVorWeiterleitungZurueckgezogen : Wertung) : Option Nat :=
+  match zurueckgewiesenOderVorWeiterleitungZurueckgezogen with
+  | .ja => some 30250
+  | .nein => some 0
+  | .offen => none
+
+/-- § 26 Abs 4 PAG: Gebühr für den Einspruch gegen den nationalen Antrag (§ 68a) in Cent. Was bei Nichtzahlung folgt, sagt § 26 nicht.
+    @key 20003819/p26/abs4 -/
+def einspruchsgebuehrCent : Nat := 15600
+
+/-- § 28 Abs 1 Z 1 und Z 5 PAG: mündliche Verhandlung vor der Rechtsabteilung (219 Euro) und Umschreibung einer Verbands- oder
+    Gewährleistungsmarke (355 Euro) in Cent, an die vorhandenen Beträge gebunden. -/
+theorem marke_herkunft_gebuehren_beispiele :
+    antragsgebuehrCent 1 false = 60500 ∧ antragsgebuehrCent 3 true = 102100 ∧ antragsgebuehrCent 3 false = 181500 ∧
+    antragsgebuehrCent 0 true = 0 ∧ antragsgebuehrErstattungCent .ja = some 30250 ∧ antragsgebuehrErstattungCent .nein = some 0 ∧
+    antragsgebuehrErstattungCent .offen = none ∧ einspruchsgebuehrCent = 15600 ∧ Widerspruch.muendlicheVerhandlungCent = 21900 ∧
+    Schutzdauer.registerGebuehrCent .verbandsInhaberwechsel 1 = 35500 := by decide
 
 /-- EU-QuaDG § 15: Erfüllt die Trägervereinigung die drei Anforderungen? Mitgliedschaft allen Erzeugern und Verarbeitern offen, diese
     haben zusammen mindestens die Hälfte der Stimmen, Mehrheitsprinzip mit Mitwirkung aller. -/
@@ -195,8 +244,9 @@ structure Antragstellerin where
 
 /-- § 68c Abs 2: Kann diese Antragstellerin die Änderung der Produktspezifikation beantragen? Erfüllt die genannte Vereinigung (oder
     ihre Rechtsnachfolgerin) die Anforderungen des § 15 EU-QuaDG (`genannteErfuellt15`), nur sie; sonst auch andere Vereinigungen.
-    Ab dem 13. Mai 2024 behält Art 24 Abs 1 der Verordnung (EU) 2024/1143 den Antrag einer anerkannten Erzeugervereinigung vor, wenn
-    eine besteht: eine andere Stelle ist dann offen.
+    Ab dem 13. Mai 2024 ist nach Art 24 Abs 1 der Verordnung (EU) 2024/1143 „nur“ die anerkannte Erzeugervereinigung berechtigt, wenn
+    eine besteht (`andereAnerkannte`: eine andere als die Antragstellerin): die Antragstellerin dann nicht. Früher gestellte Anträge:
+    offen.
     @key 10002180/p68c/abs2/satz1
     @key 10002180/p68c/abs2/satz2 -/
 def aenderungsantragMoeglich (antrag : Datum) (a : Antragstellerin) (genannteErfuellt15 : Wertung) (andereAnerkannte : Bool) :
@@ -204,7 +254,7 @@ def aenderungsantragMoeglich (antrag : Datum) (a : Antragstellerin) (genannteErf
   let national : Wertung :=
     und a.vereinigung (und a.berechtigtesInteresse (oder (ofBool a.genannt) (nicht genannteErfuellt15)))
   if Datum.lt antrag fassung2023 then .offen
-  else if andereAnerkannte && Datum.le neueVerordnungAb antrag && national != .nein then .offen
+  else if andereAnerkannte && national != .nein then (if Datum.le neueVerordnungAb antrag then .nein else .offen)
   else national
 
 /-- § 68e Satz 1: Muss das Patentamt Akteneinsicht und Abschriften gewähren? Bei glaubhaft gemachtem berechtigtem Interesse; sonst
@@ -227,7 +277,8 @@ theorem marke_herkunft_einspruchsfrist_beispiele :
     unionsEinspruch ⟨2023, 5, 19⟩ ⟨2023, 6, 1⟩ .ja .ja = .offen ∧ unionsEinspruch ⟨2023, 5, 20⟩ ⟨2023, 6, 1⟩ .ja .ja = .ja ∧
     nationalerEinspruch ⟨2023, 5, 19⟩ ⟨2023, 6, 1⟩ .ja = .offen ∧
     rekurs .ja .ja ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .ja ∧ rekurs .ja .ja ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein ∧
-    nationalerEinspruch ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ .ja = .ja ∧ rekurs .ja .ja ⟨2023, 5, 19⟩ ⟨2023, 6, 1⟩ = .offen ∧
+    rekurs .ja .ja ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧ rekurs .nein .ja ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    nationalerEinspruch ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ .ja = .ja ∧ rekurs .ja .ja ⟨2023, 5, 19⟩ ⟨2023, 6, 1⟩ = .offen ∧ rekurs .ja .ja ⟨2023, 5, 20⟩ ⟨2023, 6, 1⟩ = .ja ∧
     rekurs .nein .ja ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .nein ∧ rekurs .ja .nein ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .nein := by decide +kernel
 
 theorem marke_herkunft_verfahren_beispiele :
@@ -248,8 +299,9 @@ theorem marke_herkunft_antragsrecht_beispiele :
     traegervereinigung .ja 8 10 .nein = .nein ∧ traegervereinigung .ja 11 10 .ja = .offen ∧ traegervereinigung .ja 0 0 .ja = .offen ∧
     traegervereinigung .ja 10 10 .ja = .ja ∧
     aenderungsantragMoeglich ⟨2026, 2, 2⟩ genannte .ja false = .ja ∧ aenderungsantragMoeglich ⟨2026, 2, 2⟩ andere .ja false = .nein ∧
-    aenderungsantragMoeglich ⟨2026, 2, 2⟩ andere .nein false = .ja ∧ aenderungsantragMoeglich ⟨2026, 2, 2⟩ andere .nein true = .offen ∧
-    aenderungsantragMoeglich ⟨2024, 5, 12⟩ andere .nein true = .ja ∧ aenderungsantragMoeglich ⟨2024, 5, 13⟩ andere .nein true = .offen ∧
+    aenderungsantragMoeglich ⟨2026, 2, 2⟩ andere .nein false = .ja ∧ aenderungsantragMoeglich ⟨2026, 2, 2⟩ andere .nein true = .nein ∧
+    aenderungsantragMoeglich ⟨2024, 5, 12⟩ andere .ja true = .nein ∧ aenderungsantragMoeglich ⟨2026, 2, 2⟩ andere .offen true = .nein ∧
+    aenderungsantragMoeglich ⟨2024, 5, 12⟩ andere .nein true = .offen ∧ aenderungsantragMoeglich ⟨2024, 5, 13⟩ andere .nein true = .nein ∧
     aenderungsantragMoeglich ⟨2026, 2, 2⟩ { genannte with berechtigtesInteresse := .nein } .ja false = .nein ∧
     aenderungsantragMoeglich ⟨2026, 2, 2⟩ { genannte with vereinigung := .nein } .ja true = .nein ∧
     aenderungsantragMoeglich ⟨2023, 5, 19⟩ genannte .ja false = .offen ∧

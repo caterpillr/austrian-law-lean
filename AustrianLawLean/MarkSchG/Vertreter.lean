@@ -216,8 +216,10 @@ def Taetigkeit.genannt : Taetigkeit → Bool
   | _ => true
 
 /-- § 71 Abs 1 und 2: Ist der Tatbestand der Winkelschreiberei erfüllt? Ohne Befugnis im Inland, gewerbsmäßig, eine der Tätigkeiten,
-    und nicht die Vertretung einer juristischen Person (oder eines anderen Rechtsträgers außer einer natürlichen Person) durch
-    Angestellte einer wirtschaftlich verbundenen. Das Verschulden (§ 5 VStG) ist nicht gerechnet.
+    Die Vertretung einer juristischen Person durch Angestellte einer anderen, wirtschaftlich verbundenen juristischen Person gilt nicht
+    als Winkelschreiberei (Abs 2): Die Ausnahme nennt nur die **Vertretung**. Bei `vertretenImInland` schließt sie den Tatbestand aus;
+    bei Schriftstücken, Auskünften und Anbieten ist das Ergebnis dann offen (der Text nimmt sie nicht aus, wer vertreten darf, muss
+    aber auch Schriftsätze verfassen). Das Verschulden (§ 5 VStG) ist nicht gerechnet.
     @key 10002180/p71/abs1/satz1
     @key 10002180/p71/abs1/z1
     @key 10002180/p71/abs1/z2
@@ -226,7 +228,10 @@ def Taetigkeit.genannt : Taetigkeit → Bool
     @key 10002180/p71/abs2/satz1
     @key 10002180/p71/abs2/satz2 -/
 def winkelschreiberei (befugt gewerbsmaessig : Wertung) (t : Taetigkeit) (verbundenerAngestellter : Wertung) : Wertung :=
-  und (nicht befugt) (und gewerbsmaessig (und (ofBool t.genannt) (nicht verbundenerAngestellter)))
+  let ausnahme : Wertung := match t with
+    | .vertretenImInland => verbundenerAngestellter
+    | _ => if verbundenerAngestellter = .nein then .nein else .offen
+  und (nicht befugt) (und gewerbsmaessig (und (ofBool t.genannt) (nicht ausnahme)))
 
 /-- § 71 Abs 1 Schlussteil: Höchste Geldstrafe in Cent (4 360 €), Bezirksverwaltungsbehörde. `none`, wenn der Tatbestand nicht erfüllt
     ist; bei offenem Tatbestand keine Zahl.
@@ -242,7 +247,9 @@ theorem marke_winkelschreiberei_beispiele :
     winkelschreiberei .nein .ja .schriftstueckVerfassen .nein = .ja ∧ winkelschreiberei .nein .ja .auskuenfte .nein = .ja ∧
     winkelschreiberei .nein .ja .vertretenImInland .nein = .ja ∧ winkelschreiberei .nein .ja .anbieten .nein = .ja ∧
     winkelschreiberei .nein .ja .andere .nein = .nein ∧ winkelschreiberei .ja .ja .anbieten .nein = .nein ∧
-    winkelschreiberei .nein .nein .anbieten .nein = .nein ∧ winkelschreiberei .nein .ja .anbieten .ja = .nein ∧
+    winkelschreiberei .nein .nein .anbieten .nein = .nein ∧ winkelschreiberei .nein .ja .vertretenImInland .ja = .nein ∧
+    winkelschreiberei .nein .ja .anbieten .ja = .offen ∧ winkelschreiberei .nein .ja .schriftstueckVerfassen .ja = .offen ∧
+    winkelschreiberei .nein .ja .auskuenfte .offen = .offen ∧ winkelschreiberei .nein .ja .vertretenImInland .offen = .offen ∧
     winkelschreiberei .offen .ja .anbieten .nein = .offen ∧
     winkelschreibereiHoechstStrafeCent .ja = some 436000 ∧ winkelschreibereiHoechstStrafeCent .nein = none ∧
     winkelschreibereiHoechstStrafeCent .offen = none := by decide

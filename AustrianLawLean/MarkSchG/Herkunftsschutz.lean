@@ -32,7 +32,7 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz` (31. Dezember 202
 
 ### Strafrechtlicher Schutz und die neue Verordnung
 
-**Art:** Unionsrecht. **Wortlaut:** Die Abschnittsüberschrift nennt die aufgehobene Verordnung (EU) Nr. 1151/2012; diese erfasste Agrarerzeugnisse und Lebensmittel, die neue Verordnung (EU) 2024/1143 auch Wein und Spirituosen. **Rechtsprechung:** keine gefunden. **Modell:** Für Agrarerzeugnisse und Lebensmittel gerechnet (die eingetragenen Namen sind nach Art 93 übernommen); für Wein, Spirituosen und andere Erzeugnisse antwortet `herkunftStrafbar` offen.
+**Art:** Unionsrecht. **Wortlaut:** Die Abschnittsüberschrift nennt die aufgehobene Verordnung (EU) Nr. 1151/2012; diese erfasste Agrarerzeugnisse und Lebensmittel, die neue Verordnung (EU) 2024/1143 auch Wein und Spirituosen. **Rechtsprechung:** keine gefunden. **Modell:** Für Agrarerzeugnisse und Lebensmittel gerechnet (die eingetragenen Namen sind nach Art 93 übernommen); für Wein, Spirituosen und andere Erzeugnisse antworten `herkunftStrafbar` und die Ansprüche nach § 68f (`handlungNachAbs1`) offen.
 
 ### Privatgeschäft eines Bediensteten
 
@@ -55,7 +55,7 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz` (31. Dezember 202
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 68f, 68g, 68h, 68i, 68j MSchG 1970 | `marke_herkunft_ansprueche_beispiele`, `marke_herkunft_strafbarkeit_beispiele`, `marke_herkunft_geld_nur_mit_verschulden`
+-- Modultabelle: §§ 68f, 68g, 68h, 68i, 68j MSchG 1970 | `marke_herkunft_ansprueche_beispiele`, `marke_herkunft_strafbarkeit_beispiele`, `marke_herkunft_geld_nur_mit_verschulden`, `marke_herkunft_nur_im_geschaeftlichen_verkehr`
 
 namespace AustrianLawLean.MarkSchG.Herkunftsschutz
 
@@ -64,6 +64,23 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn)
 open AustrianLawLean.MarkSchG.Verletzung (Verschulden schuldhaft)
+
+/-- Das Erzeugnis, für das die Angabe geschützt ist. -/
+inductive Erzeugnisart where
+  /-- Agrarerzeugnisse und Lebensmittel, der Bereich der früheren Verordnung 1151/2012. -/
+  | agrarOderLebensmittel
+  /-- Wein, Spirituosen oder anderes. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Eine der im § 68f Abs 1 genannten Handlungen: im geschäftlichen Verkehr und gegen Art 26 oder Art 36 der Verordnung (EU)
+    2024/1143 (früher Art 13 oder Art 12 Abs 1 der Verordnung 1151/2012). Für Wein, Spirituosen und anderes offen, weil die alte
+    Verordnung, auf die der Text verweist, sie nicht erfasste (Kopf, Spannungen). -/
+def handlungNachAbs1 (imGeschaeftlichenVerkehr verstoss : Wertung) (erzeugnis : Erzeugnisart) : Wertung :=
+  match und imGeschaeftlichenVerkehr verstoss, erzeugnis with
+  | .nein, _ => .nein
+  | w, .agrarOderLebensmittel => w
+  | _, .anderes => .offen
 
 /-! ## Zivilrecht (§ 68f) -/
 
@@ -84,16 +101,16 @@ def Klaeger.befugt : Klaeger → Wertung
   | .foerderverein w => w
   | .anderer => .nein
 
-/-- § 68f Abs 1 Satz 1: Unterlassung bei einem Verstoß im geschäftlichen Verkehr (`verstoss`: gegen Art 26 oder Art 36 der Verordnung
-    (EU) 2024/1143, früher Art 13 oder Art 12 Abs 1 der Verordnung 1151/2012).
+/-- § 68f Abs 1 Satz 1: Unterlassung bei einer Handlung nach Abs 1 (`handlungNachAbs1`). Ob ein Verstoß vorliegt, ist Eingabe.
     @key 10002180/p68f/abs1/satz1 -/
-def herkunftUnterlassung (k : Klaeger) (imGeschaeftlichenVerkehr verstoss : Wertung) : Anspruchsfolge :=
-  folgtWenn (und k.befugt (und imGeschaeftlichenVerkehr verstoss))
+def herkunftUnterlassung (k : Klaeger) (imGeschaeftlichenVerkehr verstoss : Wertung) (erzeugnis : Erzeugnisart) : Anspruchsfolge :=
+  folgtWenn (und k.befugt (handlungNachAbs1 imGeschaeftlichenVerkehr verstoss erzeugnis))
 
 /-- § 68f Abs 1 Satz 1: Beseitigung zusätzlich nur, soweit dem Beklagten die Verfügung über den Zustand zusteht.
     @key 10002180/p68f/abs1/satz1 -/
-def herkunftBeseitigung (k : Klaeger) (imGeschaeftlichenVerkehr verstoss beklagterKannVerfuegen : Wertung) : Anspruchsfolge :=
-  folgtWenn (und beklagterKannVerfuegen (und k.befugt (und imGeschaeftlichenVerkehr verstoss)))
+def herkunftBeseitigung (k : Klaeger) (imGeschaeftlichenVerkehr verstoss beklagterKannVerfuegen : Wertung) (erzeugnis : Erzeugnisart) :
+    Anspruchsfolge :=
+  folgtWenn (und beklagterKannVerfuegen (und k.befugt (handlungNachAbs1 imGeschaeftlichenVerkehr verstoss erzeugnis)))
 
 /-- Die Geldansprüche nach § 68f Abs 2. Ein angemessenes oder doppeltes Entgelt (§ 53 Abs 1 und 3) gibt es hier nicht: § 68f verweist nur
     auf § 53 Abs 2, 4 und 5. -/
@@ -102,37 +119,40 @@ structure Geldansprueche where
   immaterielleEntschaedigung : Anspruchsfolge
   deriving DecidableEq, Repr
 
-/-- § 68f Abs 2: Nur der zur Verwendung Berechtigte, nur bei schuldhaftem Verstoß. Die immaterielle Entschädigung (§ 53 Abs 4) verlangt
-    zusätzlich Nachteile ohne Vermögensschaden und besondere Umstände. § 53 Abs 5 (mehrere Schuldner):
-    `MarkSchG.Ansprueche.vonEinemVerlangbar`.
+/-- § 68f Abs 2: Nur der zur Verwendung Berechtigte, nur bei schuldhafter Handlung nach Abs 1 (also im geschäftlichen Verkehr). Die
+    immaterielle Entschädigung (§ 53 Abs 4) verlangt zusätzlich Nachteile ohne Vermögensschaden und besondere Umstände. § 53 Abs 5
+    (mehrere Schuldner): `MarkSchG.Ansprueche.vonEinemVerlangbar`. Die übrigen Voraussetzungen des § 53 Abs 2 (Höhe, Gewinn) sind
+    nicht gerechnet.
     @key 10002180/p68f/abs2 -/
-def herkunftGeld (klaegerBerechtigt verstoss : Wertung) (v : Verschulden) (nachteilOhneVermoegensschaden besondereUmstaende : Wertung) :
-    Geldansprueche :=
-  let grund := und klaegerBerechtigt (und verstoss (ofBool (schuldhaft v)))
+def herkunftGeld (klaegerBerechtigt imGeschaeftlichenVerkehr verstoss : Wertung) (erzeugnis : Erzeugnisart) (v : Verschulden)
+    (nachteilOhneVermoegensschaden besondereUmstaende : Wertung) : Geldansprueche :=
+  let grund := und klaegerBerechtigt (und (handlungNachAbs1 imGeschaeftlichenVerkehr verstoss erzeugnis) (ofBool (schuldhaft v)))
   ⟨folgtWenn grund, folgtWenn (und grund (und nachteilOhneVermoegensschaden besondereUmstaende))⟩
 
-/-- § 68f Abs 3 Satz 1: Unterlassung gegen den Inhaber für Handlungen Bediensteter oder Beauftragter im Betrieb, auch wenn sie nur
-    drohen. Bei einem Privatgeschäft ohne Billigung offen (Kopf).
+/-- § 68f Abs 3 Satz 1: Unterlassung gegen den Inhaber für eine Handlung nach Abs 1 (`handlung`, siehe `handlungNachAbs1`), die ein
+    Bediensteter oder Beauftragter im Betrieb begeht oder die droht. Bei einem Privatgeschäft ohne Billigung offen (Kopf).
     @key 10002180/p68f/abs3/satz1 -/
-def herkunftInhaberUnterlassung (imBetrieb hilfsperson privatgeschaeft begangenOderDroht : Wertung) : Anspruchsfolge :=
-  match und imBetrieb (und hilfsperson begangenOderDroht) with
+def herkunftInhaberUnterlassung (imBetrieb hilfsperson privatgeschaeft begangenOderDroht handlung : Wertung) : Anspruchsfolge :=
+  match und imBetrieb (und hilfsperson (und begangenOderDroht handlung)) with
   | .ja => if privatgeschaeft = .nein then .besteht else .offen
   | .nein => .nichtAusDieser
   | .offen => .offen
 
 /-- § 68f Abs 3 Satz 2: Beseitigung durch den Inhaber, wenn er Eigentümer der Gegenstände oder Mittel ist.
     @key 10002180/p68f/abs3/satz2 -/
-def herkunftInhaberBeseitigung (imBetrieb hilfsperson privatgeschaeft begangenOderDroht eigentuemer : Wertung) : Anspruchsfolge :=
+def herkunftInhaberBeseitigung (imBetrieb hilfsperson privatgeschaeft begangenOderDroht handlung eigentuemer : Wertung) :
+    Anspruchsfolge :=
   match eigentuemer with
-  | .ja => herkunftInhaberUnterlassung imBetrieb hilfsperson privatgeschaeft begangenOderDroht
+  | .ja => herkunftInhaberUnterlassung imBetrieb hilfsperson privatgeschaeft begangenOderDroht handlung
   | .nein => .nichtAusDieser
   | .offen => .offen
 
-/-- § 68f Abs 4: Schadenersatz (§ 53 Abs 2 und 4) und Rechnungslegung gegen den Inhaber für eine Handlung im Betrieb, wenn ihm die
-    Verletzung bekannt war oder bekannt sein musste. Die Haftung der handelnden Person bleibt. Die übrigen Voraussetzungen kommen dazu.
+/-- § 68f Abs 4: Schadenersatz (§ 53 Abs 2 und 4) und Rechnungslegung gegen den Inhaber für eine im Betrieb vorgenommene Handlung nach
+    Abs 1, wenn ihm die Verletzung bekannt war oder bekannt sein musste. Die Haftung der handelnden Person bleibt. Die übrigen
+    Voraussetzungen des § 53 (Verschulden des Handelnden, Höhe) kommen dazu.
     @key 10002180/p68f/abs4 -/
-def herkunftInhaberHaftet (imBetrieb hilfsperson bekannt mussteBekanntSein : Wertung) : Anspruchsfolge :=
-  Ansprueche.inhaberHaftetNach53 (und imBetrieb hilfsperson) bekannt mussteBekanntSein
+def herkunftInhaberHaftet (imBetrieb hilfsperson handlung bekannt mussteBekanntSein : Wertung) : Anspruchsfolge :=
+  Ansprueche.inhaberHaftetNach53 (und handlung (und imBetrieb hilfsperson)) bekannt mussteBekanntSein
 
 /-! ## Einstweilige Verfügung (§ 68g) -/
 
@@ -145,14 +165,6 @@ def herkunftGefahrenvoraussetzung (a : Durchsetzung.Gesichert) (gewerbsmaessig g
   if a = .entgelt then .nichtAusDieser else Durchsetzung.gefahrenvoraussetzungNach56 a gewerbsmaessig gefaehrdungWahrscheinlich
 
 /-! ## Strafen (§§ 68h, 68i) -/
-
-/-- Das Erzeugnis, für das die Angabe geschützt ist. -/
-inductive Erzeugnisart where
-  /-- Agrarerzeugnisse und Lebensmittel, der Bereich der früheren Verordnung 1151/2012. -/
-  | agrarOderLebensmittel
-  /-- Wein, Spirituosen oder anderes. -/
-  | anderes
-  deriving DecidableEq, Repr
 
 /-- Die Handlung. -/
 inductive Handlung where
@@ -266,30 +278,47 @@ def herkunftGericht (s : Sache) (eingebracht : Datum) : Gericht :=
 /-! ## Sätze -/
 
 /-- Ohne Verschulden gibt es kein Geld, bei der Marke dagegen schon das angemessene Entgelt: der Unterschied zu § 53 Abs 1. -/
-theorem marke_herkunft_geld_nur_mit_verschulden (b w n u : Wertung) :
-    (herkunftGeld b w .keines n u).schadenersatzOderGewinn ≠ .besteht ∧
-    (herkunftGeld b w .keines n u).immaterielleEntschaedigung ≠ .besteht ∧
+theorem marke_herkunft_geld_nur_mit_verschulden (b g w n u : Wertung) (e : Erzeugnisart) :
+    (herkunftGeld b g w e .keines n u).schadenersatzOderGewinn ≠ .besteht ∧
+    (herkunftGeld b g w e .keines n u).immaterielleEntschaedigung ≠ .besteht ∧
     (Verletzung.ansprueche true .keines).angemessenesEntgelt = true := by
-  cases b <;> cases w <;> cases n <;> cases u <;> decide
+  cases b <;> cases g <;> cases w <;> cases e <;> cases n <;> cases u <;> decide
+
+/-- Ohne geschäftlichen Verkehr weder Unterlassung noch Geld, gleich was sonst gilt. -/
+theorem marke_herkunft_nur_im_geschaeftlichen_verkehr (k : Klaeger) (b w n u : Wertung) (e : Erzeugnisart) (v : Verschulden) :
+    herkunftUnterlassung k .nein w e ≠ .besteht ∧ (herkunftGeld b .nein w e v n u).schadenersatzOderGewinn ≠ .besteht := by
+  constructor
+  · simp [herkunftUnterlassung, handlungNachAbs1, und, folgtWenn]
+    cases k.befugt <;> decide
+  · cases b <;> cases w <;> cases e <;> cases v <;> cases n <;> cases u <;> decide
 
 theorem marke_herkunft_ansprueche_beispiele :
-    herkunftUnterlassung .berechtigt .ja .ja = .besteht ∧ herkunftUnterlassung .kammerOderGewerkschaftsbund .ja .ja = .besteht ∧
-    herkunftUnterlassung (.foerderverein .ja) .ja .ja = .besteht ∧ herkunftUnterlassung (.foerderverein .nein) .ja .ja = .nichtAusDieser ∧
-    herkunftUnterlassung .anderer .ja .ja = .nichtAusDieser ∧ herkunftUnterlassung .berechtigt .nein .ja = .nichtAusDieser ∧
-    herkunftUnterlassung .berechtigt .ja .offen = .offen ∧
-    herkunftBeseitigung .berechtigt .ja .ja .ja = .besteht ∧ herkunftBeseitigung .anderer .ja .ja .ja = .nichtAusDieser ∧
-    herkunftBeseitigung .berechtigt .nein .ja .ja = .nichtAusDieser ∧ herkunftBeseitigung .berechtigt .ja .ja .nein = .nichtAusDieser ∧
-    (herkunftGeld .ja .ja .leicht .nein .nein).schadenersatzOderGewinn = .besteht ∧
-    (herkunftGeld .ja .ja .leicht .ja .ja).immaterielleEntschaedigung = .besteht ∧
-    (herkunftGeld .ja .ja .leicht .nein .ja).immaterielleEntschaedigung = .nichtAusDieser ∧
-    (herkunftGeld .nein .ja .vorsatz .ja .ja).schadenersatzOderGewinn = .nichtAusDieser ∧
-    (herkunftGeld .ja .nein .vorsatz .ja .ja).schadenersatzOderGewinn = .nichtAusDieser ∧
-    herkunftInhaberUnterlassung .ja .ja .nein .ja = .besteht ∧ herkunftInhaberUnterlassung .ja .ja .ja .ja = .offen ∧
-    herkunftInhaberUnterlassung .ja .nein .nein .ja = .nichtAusDieser ∧ herkunftInhaberUnterlassung .ja .ja .nein .offen = .offen ∧
-    herkunftInhaberBeseitigung .ja .ja .nein .ja .ja = .besteht ∧ herkunftInhaberBeseitigung .ja .ja .nein .ja .nein = .nichtAusDieser ∧
-    herkunftInhaberBeseitigung .ja .ja .nein .ja .offen = .offen ∧
-    herkunftInhaberHaftet .ja .ja .nein .ja = .besteht ∧ herkunftInhaberHaftet .ja .ja .nein .nein = .nichtAusDieser ∧
-    herkunftInhaberHaftet .nein .ja .ja .ja = .nichtAusDieser := by decide
+    herkunftUnterlassung .berechtigt .ja .ja .agrarOderLebensmittel = .besteht ∧
+    herkunftUnterlassung .kammerOderGewerkschaftsbund .ja .ja .agrarOderLebensmittel = .besteht ∧
+    herkunftUnterlassung (.foerderverein .ja) .ja .ja .agrarOderLebensmittel = .besteht ∧
+    herkunftUnterlassung (.foerderverein .nein) .ja .ja .agrarOderLebensmittel = .nichtAusDieser ∧
+    herkunftUnterlassung .anderer .ja .ja .agrarOderLebensmittel = .nichtAusDieser ∧
+    herkunftUnterlassung .berechtigt .nein .ja .agrarOderLebensmittel = .nichtAusDieser ∧
+    herkunftUnterlassung .berechtigt .ja .offen .agrarOderLebensmittel = .offen ∧
+    herkunftUnterlassung .berechtigt .ja .ja .anderes = .offen ∧ herkunftUnterlassung .berechtigt .nein .ja .anderes = .nichtAusDieser ∧
+    herkunftBeseitigung .berechtigt .ja .ja .ja .agrarOderLebensmittel = .besteht ∧
+    herkunftBeseitigung .anderer .ja .ja .ja .agrarOderLebensmittel = .nichtAusDieser ∧
+    herkunftBeseitigung .berechtigt .nein .ja .ja .agrarOderLebensmittel = .nichtAusDieser ∧
+    herkunftBeseitigung .berechtigt .ja .ja .nein .agrarOderLebensmittel = .nichtAusDieser ∧
+    (herkunftGeld .ja .ja .ja .agrarOderLebensmittel .leicht .nein .nein).schadenersatzOderGewinn = .besteht ∧
+    (herkunftGeld .ja .nein .ja .agrarOderLebensmittel .leicht .nein .nein).schadenersatzOderGewinn = .nichtAusDieser ∧
+    (herkunftGeld .ja .ja .ja .anderes .leicht .nein .nein).schadenersatzOderGewinn = .offen ∧
+    (herkunftGeld .ja .ja .ja .agrarOderLebensmittel .leicht .ja .ja).immaterielleEntschaedigung = .besteht ∧
+    (herkunftGeld .ja .ja .ja .agrarOderLebensmittel .leicht .nein .ja).immaterielleEntschaedigung = .nichtAusDieser ∧
+    (herkunftGeld .nein .ja .ja .agrarOderLebensmittel .vorsatz .ja .ja).schadenersatzOderGewinn = .nichtAusDieser ∧
+    (herkunftGeld .ja .ja .nein .agrarOderLebensmittel .vorsatz .ja .ja).schadenersatzOderGewinn = .nichtAusDieser ∧
+    herkunftInhaberUnterlassung .ja .ja .nein .ja .ja = .besteht ∧ herkunftInhaberUnterlassung .ja .ja .ja .ja .ja = .offen ∧
+    herkunftInhaberUnterlassung .ja .nein .nein .ja .ja = .nichtAusDieser ∧ herkunftInhaberUnterlassung .ja .ja .nein .offen .ja = .offen ∧
+    herkunftInhaberUnterlassung .ja .ja .nein .ja .nein = .nichtAusDieser ∧
+    herkunftInhaberBeseitigung .ja .ja .nein .ja .ja .ja = .besteht ∧ herkunftInhaberBeseitigung .ja .ja .nein .ja .ja .nein = .nichtAusDieser ∧
+    herkunftInhaberBeseitigung .ja .ja .nein .ja .ja .offen = .offen ∧
+    herkunftInhaberHaftet .ja .ja .ja .nein .ja = .besteht ∧ herkunftInhaberHaftet .ja .ja .ja .nein .nein = .nichtAusDieser ∧
+    herkunftInhaberHaftet .nein .ja .ja .ja .ja = .nichtAusDieser ∧ herkunftInhaberHaftet .ja .ja .nein .ja .ja = .nichtAusDieser := by decide
 
 theorem marke_herkunft_verfuegung_beispiele :
     herkunftGefahrenvoraussetzung .unterlassung .nein .nein = .besteht ∧

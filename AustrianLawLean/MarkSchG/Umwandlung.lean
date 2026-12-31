@@ -29,13 +29,17 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz` (31. Dezember 202
 
 **Einstweilige Verfügung bei anhängiger Klage.** § 69d Abs 1 Satz 2 nennt die ausschließliche Zuständigkeit ohne Ausnahme; RS0122945 macht eine wegen § 387 Abs 1 EO. Das Modell antwortet dort offen.
 
+## Unionsrecht
+
+Art 139 der Verordnung (EU) 2017/1001 bestimmt, wann eine Unionsmarke oder -anmeldung umgewandelt werden kann (drei Monate, Ausschlüsse in Abs 2), Art 141 Abs 2 und 3 verbietet zusätzliche Formerfordernisse und lässt für Gebühr, Übersetzung und Anschrift eine Frist von mindestens zwei Monaten zu: § 69b entspricht dem. Art 39 und 40 regeln den Zeitrang, auf den § 69a aufbaut. Gelesen am 31. Dezember 2026; keine Funktion rechnet diese Artikel selbst.
+
 ## Nicht modelliert
 
 * @nicht-modelliert 10002180/p69/t1: aufgehoben (BGBl. I Nr. 124/2017)
 * @nicht-modelliert 10002180/p69a/abs2: Antragsgegner ist der eingetragene Unionsmarkeninhaber, ohne Voraussetzung
 * @nicht-modelliert 10002180/p69e/t1: Zuständigkeit des Patentamts für die Vollstreckungsklausel nach Art 110 der Verordnung (EU) 2017/1001
 * @nicht-modelliert 10002180/p70a/abs1/satz2: sinngemäße Anwendung von § 23a (Teilung), siehe `MarkSchG.Anmeldung`
-* Die Verordnung (EU) 2017/1001 (Umwandlung nach Art 139, Zeitrang nach Art 39 und 40) selbst und das Madrider Protokoll.
+* Die Verordnung (EU) 2017/1001 selbst (siehe Unionsrecht) und das Madrider Protokoll.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,7 +114,9 @@ def UnionsPflichten.alle (p : UnionsPflichten) : Wertung :=
 
 /-- § 69b: Ist die Anmeldung aus dem Umwandlungsantrag zurückzuweisen? Alle Handlungen müssen innerhalb von zwei Monaten ab der
     Aufforderung geschehen (`erledigt`: Tag, an dem die letzte erfolgt ist); eine auf Antrag verlängerte Frist gilt (`verlaengertBis`).
-    Fällt das Ende auf einen freien Tag, gilt der nächste Werktag.
+    `aufforderung` ist der Tag der Zustellung (Lesart: der Text sagt „nach Aufforderung“). Fällt das Ende, auch das einer vom Amt
+    verlängerten Frist, auf einen freien Tag, gilt der nächste Werktag (Art 5 EuFrÜb gilt nach Art 1 Abs 1 lit a auch für Fristen, die
+    eine Verwaltungsbehörde festsetzt); beim Karfreitag offen.
     @key 10002180/p69b/t1/satz1
     @key 10002180/p69b/z1
     @key 10002180/p69b/z2
@@ -121,7 +127,7 @@ def umwandlungUnionsmarke (aufforderung erledigt : Datum) (verlaengertBis : Opti
   if Datum.lt aufforderung fassung2019 then .offen
   else
     let rechtzeitig : Wertung := match verlaengertBis with
-      | some ende => ofBool (Datum.le erledigt ende)
+      | some ende => (Widerspruch.monatsfristEnde ende).rechtzeitig erledigt.toTag
       | none => (Widerspruch.monatsfristEnde (aufforderung.plusMonate 2)).rechtzeitig erledigt.toTag
     nicht (und p.alle rechtzeitig)
 
@@ -171,18 +177,19 @@ def umwandlungZurueckzuweisen (a : Umwandlungsantrag) : Wertung :=
   nicht (und a.alsSolcherBezeichnet (und a.nummerEnthalten (und a.bescheinigungDesInternationalenBueros
     (und a.deutschOderUebersetzt a.fristgerecht))))
 
-/-- § 70a Abs 1 Satz 1 und Abs 2: Ist der Antrag auf Weiterleitung eines Teilungsgesuchs zurückzuweisen? Er muss als solcher bezeichnet
-    sein, die Nummer und die nach Klassen geordnete Liste enthalten und darf nicht vor Ablauf der Widerspruchsfrist gestellt werden.
+/-- § 70a Abs 1 und 2: Ist der Antrag auf Weiterleitung eines Teilungsgesuchs zurückzuweisen? Fehlt die Bezeichnung als solcher, die
+    Nummer oder die nach Klassen geordnete Liste oder ist er vor Ablauf der Widerspruchsfrist gestellt, so ist er zurückzuweisen. Sind
+    diese erfüllt, kommt es noch auf § 23a an (Abs 1 Satz 2, `paragraf23aErfuellt`, hier nicht gerechnet).
     Anträge vor dem 1. Februar 2019: offen.
     @key 10002180/p70a/abs1/satz1
     @key 10002180/p70a/abs2/satz1
     @key 10002180/p70a/abs2/satz2
     @key 10002180/p81b/abs6/satz1
     @key 10002180/p81b/abs6/satz2 -/
-def teilungsgesuchZurueckzuweisen (antrag : Datum) (alsSolcherBezeichnet nummerUndListe widerspruchsfristAbgelaufen : Wertung) :
-    Wertung :=
+def teilungsgesuchZurueckzuweisen (antrag : Datum) (alsSolcherBezeichnet nummerUndListe widerspruchsfristAbgelaufen
+    paragraf23aErfuellt : Wertung) : Wertung :=
   if Datum.lt antrag fassungMadrid2019 then .offen
-  else nicht (und alsSolcherBezeichnet (und nummerUndListe widerspruchsfristAbgelaufen))
+  else nicht (und alsSolcherBezeichnet (und nummerUndListe (und widerspruchsfristAbgelaufen paragraf23aErfuellt)))
 
 /-! ## Sätze -/
 
@@ -209,6 +216,8 @@ theorem marke_umwandlung_frist_beispiele :
     umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ none allesErfuellt = .ja ∧
     umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ (some ⟨2026, 6, 2⟩) allesErfuellt = .nein ∧
     umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 6, 2⟩) allesErfuellt = .ja ∧
+    umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 6, 8⟩ (some ⟨2026, 6, 6⟩) allesErfuellt = .nein ∧
+    umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 6, 9⟩ (some ⟨2026, 6, 6⟩) allesErfuellt = .ja ∧
     umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ none { allesErfuellt with gebuehrenGezahlt := .nein } = .ja ∧
     umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ none { allesErfuellt with darstellungenVorgelegt := .nein } = .ja ∧
     umwandlungUnionsmarke ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ none { allesErfuellt with deutschOderUebersetzt := .nein } = .ja ∧
@@ -227,9 +236,10 @@ theorem marke_umwandlung_international_beispiele :
     umwandlungZurueckzuweisen { vollAntrag with bescheinigungDesInternationalenBueros := .nein } = .ja ∧
     umwandlungZurueckzuweisen { vollAntrag with deutschOderUebersetzt := .nein } = .ja ∧
     umwandlungZurueckzuweisen { vollAntrag with fristgerecht := .nein } = .ja ∧
-    teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .ja .ja = .nein ∧ teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .ja .nein = .ja ∧
-    teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .nein .ja .ja = .ja ∧ teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .nein .ja = .ja ∧
-    teilungsgesuchZurueckzuweisen ⟨2019, 1, 31⟩ .ja .ja .ja = .offen ∧
-    teilungsgesuchZurueckzuweisen ⟨2019, 2, 1⟩ .ja .ja .ja = .nein := by decide
+    teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .ja .ja .ja = .nein ∧ teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .ja .nein .ja = .ja ∧
+    teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .nein .ja .ja .ja = .ja ∧ teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .nein .ja .ja = .ja ∧
+    teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .ja .ja .nein = .ja ∧ teilungsgesuchZurueckzuweisen ⟨2026, 1, 2⟩ .ja .ja .ja .offen = .offen ∧
+    teilungsgesuchZurueckzuweisen ⟨2019, 1, 31⟩ .ja .ja .ja .ja = .offen ∧
+    teilungsgesuchZurueckzuweisen ⟨2019, 2, 1⟩ .ja .ja .ja .ja = .nein := by decide
 
 end AustrianLawLean.MarkSchG.Umwandlung

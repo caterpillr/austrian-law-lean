@@ -30,14 +30,23 @@ theorem frage_vereinsmarke_anmelden :
     verbandsanmeldungMoeglich { verein with fuerMitglieder := .nein } = .nein ∧
     verbandsanmeldungMoeglich { verein with unterscheidungsgeeignet := .nein } = .nein := by decide
 
-/-- **Frage:** Reicht in Österreich für die Verbandsmarke eine Satzung mit Name, Sitz, Zweck und dem Kreis der Mitglieder, die die Marke benutzen dürfen?
-    **Antwort:** Nein, es fehlen die Bedingungen der Benutzung samt Sanktionen und die Rechte und Pflichten bei einer Verletzung. Besteht die
-    Marke nur aus einer Angabe zur geografischen Herkunft, muss außerdem jeder aus dem Gebiet, der die Bedingungen erfüllt, Mitglied werden
-    können. -/
+/-- **Frage:** Reicht in Österreich für die Verbandsmarke eine Satzung mit Name, Sitz, Zweck und dem Kreis der zur Benutzung Berechtigten?
+    **Antwort:** Nein. Es fehlen die Vertretung des Verbands, die Bedingungen der Benutzung samt Sanktionen und die Rechte und Pflichten bei
+    einer Verletzung. Besteht die Marke nur aus einer Angabe zur geografischen Herkunft, muss außerdem jeder aus dem Gebiet, der die
+    Bedingungen erfüllt, Mitglied werden können. -/
 theorem frage_vereinsmarke_satzung :
+    ({ satzung with zweckUndVertretung := .nein } : Verbandssatzung).vollstaendig = .nein ∧
     ({ satzung with bedingungenMitSanktionen := .nein } : Verbandssatzung).vollstaendig = .nein ∧
     ({ satzung with rechteUndPflichtenBeiVerletzung := .nein } : Verbandssatzung).vollstaendig = .nein ∧
     ({ satzung with herkunftsmarke := true } : Verbandssatzung).vollstaendig = .nein ∧ satzung.vollstaendig = .ja := by decide
+
+/-- **Frage:** Darf ich in Österreich ein Gütezeichen als Gewährleistungsmarke anmelden, wenn ich selbst solche Waren liefere?
+    **Antwort:** Nein. Eine Gewährleistungsmarke kann nur anmelden, wer selbst keine gewerbliche Tätigkeit ausübt, die die Lieferung der
+    gewährleisteten Waren oder Dienstleistungen umfasst. Ein Hersteller kann stattdessen an eine Verbandsmarke oder eine eigene Marke
+    denken; ob diese eingetragen wird, prüft das Patentamt. -/
+theorem frage_guetezeichen_selbst_liefern :
+    gewaehrleistungAnmeldungMoeglich { guetezeichen with anmelderLiefertSelbst := .ja } = .nein ∧
+    gewaehrleistungAnmeldungMoeglich guetezeichen = .ja := by decide
 
 /-- **Frage:** Darf in Österreich ein Mitglied, das die Verbandsmarke benutzen darf, selbst wegen ihrer Verletzung klagen? **Antwort:** Nein, nicht ohne
     Zustimmung des Verbands, außer die Satzung der Marke bestimmt etwas anderes. Den Schaden der Mitglieder kann auch der Verband in deren
@@ -58,27 +67,54 @@ theorem frage_vereinsmarke_gebuehr :
 
 /-- **Frage:** Darf ich meinen Käse in Österreich „nach Art von“ eines geschützten Herkunftsnamens nennen und verkaufen? **Antwort:** Nein, wenn
     das auf die geschützte Bezeichnung anspielt und keine Ausnahme des Unionsrechts greift, auch wenn Sie den wahren Ursprung angeben.
-    Geschieht das vorsätzlich im geschäftlichen Verkehr, ist es bei Agrarerzeugnissen und Lebensmitteln strafbar. Berechtigte können auch
-    Unterlassung verlangen. -/
+    Berechtigte, Fördervereine, Kammern und der Gewerkschaftsbund können Unterlassung verlangen; Berechtigte bekommen bei Verschulden
+    Schadenersatz oder Ihren Gewinn. Eine Strafe gibt es nur bei Vorsatz und nur auf Verlangen eines Berechtigten: bis 360 Tagessätze,
+    gewerbsmäßig bis zwei Jahre Freiheitsstrafe. Für Wein und Spirituosen ist das offen. Wer die Spezifikation erfüllt, darf den Namen
+    führen (Ausnahme des Unionsrechts). -/
 theorem frage_nach_art_von :
+    herkunftUnterlassung .berechtigt .ja .ja .agrarOderLebensmittel = .besteht ∧
+    herkunftUnterlassung .kammerOderGewerkschaftsbund .ja .ja .agrarOderLebensmittel = .besteht ∧
+    herkunftUnterlassung (.foerderverein .ja) .ja .ja .agrarOderLebensmittel = .besteht ∧
+    (herkunftGeld .ja .ja .ja .agrarOderLebensmittel .leicht .nein .nein).schadenersatzOderGewinn = .besteht ∧
+    (herkunftGeld .ja .ja .ja .agrarOderLebensmittel .keines .nein .nein).schadenersatzOderGewinn = .nichtAusDieser ∧
     herkunftStrafbar kaese = .ja ∧ herkunftStrafbar { kaese with ausnahme := .ja } = .nein ∧
-    herkunftStrafbar { kaese with vorsaetzlich := .nein } = .nein ∧ herkunftUnterlassung .berechtigt .ja .ja = .besteht := by decide
+    herkunftStrafbar { kaese with vorsaetzlich := .nein } = .nein ∧
+    herkunftHoechststrafe kaese = .geldstrafe 360 ∧ herkunftHoechststrafe { kaese with gewerbsmaessig := .ja } = .freiheitsstrafe 24 ∧
+    herkunftVerfolgungAusgeschlossen false true false false = .ausgeschlossen ∧
+    herkunftStrafbar { kaese with erzeugnis := .anderes } = .offen ∧
+    herkunftUnterlassung .berechtigt .ja .ja .anderes = .offen := by decide
 
 /-- **Frage:** Kann ich gegen den neuen Antrag, einen Namen aus meiner Gegend in Österreich schützen zu lassen, noch nach zwei Monaten Einspruch
-    erheben? **Antwort:** Ja, beim Patentamt drei Monate lang ab der elektronischen Veröffentlichung des Antrags. Der begründete Einspruch mit
-    allen Beilagen muss bis zum letzten Tag dort eingelangt sein; eine Wiedereinsetzung gibt es nicht. -/
+    erheben? **Antwort:** Ja, wenn Sie ein berechtigtes Interesse haben und in Österreich niedergelassen oder ansässig sind: drei Monate
+    lang ab der elektronischen Veröffentlichung des Antrags beim Patentamt. Der begründete Einspruch mit allen Beilagen muss bis zum
+    letzten Tag dort eingelangt sein; eine Wiedereinsetzung gibt es nicht. Die Gebühr beträgt 156 Euro. Er ist auf Papier und zusätzlich
+    elektronisch einzureichen; bei einer ausländischen Bezeichnung mit Zusammenfassung und Beilagenverzeichnis. -/
 theorem frage_herkunft_einspruch :
     nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ .ja = .ja ∧ nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 4, 12⟩ .ja = .ja ∧
-    nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ .ja = .nein := by decide +kernel
+    nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ .ja = .nein ∧ einspruchsgebuehrCent = 15600 := by decide +kernel
+
+/-- **Frage:** Kann ich in Österreich gegen die Entscheidung des Patentamts über einen Herkunftsnamen Rekurs erheben, etwa als Betrieb
+    nebenan? **Antwort:** Ja, mit berechtigtem Interesse und Sitz oder Niederlassung in Österreich, binnen zwei Monaten ab der
+    elektronischen Veröffentlichung der Entscheidung. Es genügt, den Rekurs rechtzeitig einzubringen; eine Wiedereinsetzung gibt es
+    nicht. Eine Abweisung des Antrags wird nicht elektronisch veröffentlicht; dafür ist der Fristbeginn offen. -/
+theorem frage_herkunft_rekurs :
+    rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .ja ∧ rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ = .nein ∧
+    rekurs .nein .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .nein ∧ rekurs .ja .nein ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .nein ∧
+    rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ = .offen := by decide +kernel
 
 /-! ## Vertretung vor dem Patentamt -/
 
 /-- **Frage:** Darf ich in Österreich ohne Berufsbefugnis gegen Geld Markenanmeldungen für andere beim Patentamt verfassen? **Antwort:** Nein,
-    wenn Sie das gewerbsmäßig tun: Das ist Winkelschreiberei und kostet bis zu 4 360 Euro Verwaltungsstrafe. Dasselbe gilt für Auskünfte,
-    Vertretung im Inland und das Anbieten dieser Leistungen. -/
+    wenn Sie das gewerbsmäßig tun: Das ist Winkelschreiberei und kostet bis zu 4 360 Euro Verwaltungsstrafe. Gewerbsmäßig heißt
+    selbständig, regelmäßig und mit der Absicht, etwas zu verdienen (so der VwGH zur Winkelschreiberei nach dem EGVG, 31. Mai 2012,
+    2010/06/0207). Wer einmal ohne Entgelt hilft, tut das nicht. Ebenso verboten sind Auskünfte, Vertretung im Inland und das Anbieten
+    dieser Leistungen. Angestellte eines wirtschaftlich verbundenen Unternehmens dürfen dieses vertreten; ob sie für es auch Schriftstücke
+    verfassen, Auskünfte geben oder das anbieten dürfen, ist offen. -/
 theorem frage_marken_fuer_andere :
     winkelschreiberei .nein .ja .schriftstueckVerfassen .nein = .ja ∧ winkelschreiberei .nein .ja .auskuenfte .nein = .ja ∧
     winkelschreiberei .nein .ja .vertretenImInland .nein = .ja ∧ winkelschreiberei .nein .ja .anbieten .nein = .ja ∧
-    winkelschreiberei .nein .nein .schriftstueckVerfassen .nein = .nein ∧ winkelschreibereiHoechstStrafeCent .ja = some 436000 := by decide
+    winkelschreiberei .nein .nein .schriftstueckVerfassen .nein = .nein ∧
+    winkelschreiberei .nein .ja .vertretenImInland .ja = .nein ∧ winkelschreiberei .nein .ja .schriftstueckVerfassen .ja = .offen ∧
+    winkelschreibereiHoechstStrafeCent .ja = some 436000 := by decide
 
 end AustrianLawLean.Fragen.MarkeVerbandUndHerkunft

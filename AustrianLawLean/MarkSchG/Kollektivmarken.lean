@@ -5,7 +5,7 @@ import AustrianLawLean.MarkSchG.Ansprueche
 
 Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 62 (`NOR40194832`), § 63 (`NOR40194833`), § 63a (`NOR40194838`), § 64 (`NOR40209588`), § 65 (`NOR40194835`), § 66 (`NOR40194836`), § 66a (`NOR40194839`), § 67 (`NOR40194837`).
 
-Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): Patentgesetz 1970 (Gesetzesnummer `10002181`): § 117. MSchG §§ 30 (`NOR40209574`) und 33 (`NOR40209578`).
+Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): Patentgesetz 1970 (Gesetzesnummer `10002181`): § 117. MSchG §§ 30 (`NOR40209574`) und 33 (`NOR40209578`). EU (CELLAR, gelesen am 31. Dezember 2026): Richtlinie (EU) 2015/2436 Art 25 bis 36.
 
 Zitate:
 * **§ 62 Abs 1 MSchG:** „Verbände mit Rechtspersönlichkeit können Marken anmelden, die zur Kennzeichnung der Waren oder Dienstleistungen ihrer Mitglieder dienen sollen und zur Unterscheidung dieser Waren oder Dienstleistungen von denen anderer Unternehmen geeignet sind (Verbandsmarken).“
@@ -18,7 +18,7 @@ Quelle aller Zitate: RIS, CC BY 4.0.
 
 ## Geltung
 
-§§ 63 bis 67 gelten in dieser Fassung seit 1. September 2017 (§ 81b Abs 3). Gewährleistungsmarken gibt es seit dieser Novelle. Auf Löschungsanträge nach § 66, die vorher eingereicht wurden, ist die alte Fassung anzuwenden (§ 77e Abs 2): `kollektivLoeschung` antwortet dort offen. Die übrigen Funktionen haben keinen Tag und rechnen die heutige Fassung.
+§§ 63, 63a und 65 bis 67 gelten in dieser Fassung seit 1. September 2017 (§ 81b Abs 3), § 64 seit 14. Jänner 2019 (§ 81c Abs 1). Gewährleistungsmarken gibt es seit dieser Novelle. Auf Löschungsanträge nach § 66, die vorher eingereicht wurden, ist die alte Fassung anzuwenden (§ 77e Abs 2): `kollektivLoeschung` antwortet dort offen. Welche Fassung für Anträge nach §§ 30 bis 34, 34a, 39 und 66 gilt, rechnet `MarkSchG.Uebergang.loeschungsFassung`. Die übrigen Funktionen haben keinen Tag und rechnen die heutige Fassung.
 
 ## Gebühren
 
@@ -30,11 +30,22 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz`, je 31. Dezember 
 
 * RS0035067 (OGH 4 Ob 321/77, 1977): »Das Recht des Inhabers einer Markenlizenz, Markeneingriffe zu verfolgen ist jedenfalls dann zu bejahen, wenn der Inhaber der Linzenz vom Verband, dem das Recht an der Verbrandsmarke zusteht (§§ 62 ff MSchG 1970), ausdrücklich oder doch schlüssig zur Verfolgung des Markeneingriffes und der sich daraus ergebenden Ansprüche ermächtigt wurde.« Schreibfehler im Original. Der Lizenznehmer ist nicht das Mitglied nach § 67 und hier nicht gerechnet.
 * RS0067047 (OGH 4 Ob 321/77, 1977): »Der dem Mitglied entstandene Schaden ist (auch) als Schaden des Verbandes zu behandeln, den er selbst geltend machen kann, dessen Verfolgung er aber auch einem anderen, insbesondere dem betroffenen Mitglied, überlassen kann.« Passt zu § 67 Abs 2.
-* RS0066534 (OGH 4 Ob 326/75, 1975) zur Markeninhaberschaft außer bei Verbandsmarken, ältere Fassung, nicht angewendet.
-* OGH 4 Ob 237/17g (2018) spricht an, dass eine Umschreibung einer Verbandsmarke mit geografischer Herkunft (§ 62 Abs 4) nicht ohne Weiteres in Betracht kommt (ältere Fassung, Literaturhinweis PBl 1980, 30); nur in den Fundstellen zur Verbandsmarke gelesen, § 65 rechnet den Text.
+* OGH 4 Ob 237/17g (2018), Punkt 3.4: Eine als Individualmarke registrierte Marke, die nur die Einhaltung einer Produktspezifikation
+  kontrolliert, erfüllt allenfalls die Voraussetzungen einer Verbandsmarke (§ 62 Abs 4), eine Umschreibung komme allerdings nicht in Betracht: Die Individualmarke kann nicht in eine Verbandsmarke umgeschrieben werden. Ältere Fassung. § 65 regelt die
+  Übertragung einer Verbandsmarke, nicht diese Umwandlung.
+* OGH 4 Ob 181/17x und 4 Ob 42/06i (im Volltext gelesen) sowie 4 Ob 168/20i (in Teilen) betreffen Verbands- oder Gütemarken, aber keine
+  Frage der §§ 62 bis 67; nicht verwendet.
 * OGH 4 Ob 119/01f (2001): auf Verbandsmarken sind die Vorschriften des MSchG entsprechend anzuwenden (§ 62 Abs 3); nur in dieser Fundstelle gelesen.
 
 ## Spannungen
+
+### Heilung bei den Gründen des § 66 Abs 1
+
+**Art:** Unionsrecht. **Wortlaut:** § 66 Abs 2 Satz 2 („Jedoch“) schließt an den Antrag auf die Satzung an (Satz 1); § 66a gleich. **Rechtsprechung:** keine gefunden. **Modell:** Art 35 lit c und Art 36 der Richtlinie (EU) 2015/2436 erlauben die Heilung bei der unzulässigen Satzungsänderung und beim satzungswidrig eingetragenen Zeichen, Art 35 lit a und b (keine Maßnahmen, Irreführung) nicht. Die Heilung steht in `satzungsLoeschungNach33`; bei Z 1 heilt nichts, bei Z 2 und 3 ist eine behobene, auf die Satzung gestützte Lage offen.
+
+### Klagebeitritt des Berechtigten
+
+**Art:** Unionsrecht. **Wortlaut:** § 67 sagt nichts dazu. **Rechtsprechung:** keine gefunden. **Modell:** Art 34 Abs 1 mit Art 25 Abs 4 der Richtlinie (EU) 2015/2436 lässt jeden zur Benutzung Berechtigten einer Klage des Verbands beitreten, um eigenen Schaden zu ersetzen zu verlangen; nicht gerechnet.
 
 ### § 66 ohne „über Antrag“
 
@@ -62,7 +73,7 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz`, je 31. Dezember 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 62 bis 67 MSchG 1970, § 117 PatG, OGH RS0067047 | `marke_verband_anmeldung_beispiele`, `marke_kollektiv_loeschung_beispiele`, `marke_kollektiv_klage_beispiele`
+-- Modultabelle: §§ 62 bis 67 MSchG 1970, § 117 PatG, RL (EU) 2015/2436 Art 34 bis 36, OGH RS0067047 | `marke_verband_anmeldung_beispiele`, `marke_kollektiv_loeschung_beispiele`, `marke_kollektiv_klage_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Kollektivmarken
 
@@ -217,7 +228,8 @@ def benutzungDurchBerechtigte (nachSatzungBerechtigt ernsthaft : Wertung) : Ansp
   folgtWenn (und nachSatzungBerechtigt ernsthaft)
 
 /-- § 65: Steht der Umschreibung etwas entgegen? Verbandsmarken gehen nur an Verbände im Sinn des § 62 Abs 1 oder 2,
-    Gewährleistungsmarken nur an Rechtsträger nach § 63a Abs 2 (`erwerberTauglich`); die Satzung muss beiliegen; bei der
+    Gewährleistungsmarken nur an Rechtsträger nach § 63a Abs 2 (`erwerberTauglich`); die Satzung muss beiliegen (`satzungBeigefuegt`: eine
+    Satzung gemäß § 63 bzw. § 63a, eine unvollständige genügt nicht); bei der
     Gewährleistungsmarke darf kein Abweisungsgrund nach § 63a Abs 7 bestehen. `nichtAusDieser`: § 65 steht nicht entgegen, die
     allgemeinen Voraussetzungen (§§ 11, 28) sind nicht geprüft.
     @key 10002180/p65/abs1/satz1
@@ -250,41 +262,55 @@ def Grund.wertung : Grund → Wertung
   | .inhaberUngeeignet w | .keineMassnahmen w | .irrefuehrendeBenutzung w => w
   | .keiner => .nein
 
-/-- §§ 66, 66a: Ist die Marke zu löschen? Die Gründe der §§ 66, 66a; die sonstigen Löschungsgründe (§§ 30 bis 34) bleiben daneben.
-    Kein Löschen, wenn der Antrag auf die Satzung gestützt ist und diese so geändert wird, dass der Grund wegfällt (Abs 2 Satz 2).
-    Ohne Antrag: bei der Gewährleistungsmarke ausgeschlossen („über Antrag“), bei der Verbandsmarke offen (Kopf). Anträge vor dem
-    1. September 2017: offen.
+/-- §§ 66, 66a Abs 1: Ist die Marke wegen eines der drei Gründe zu löschen? Die sonstigen Löschungsgründe (§§ 30 bis 34) bleiben
+    daneben. Heilung (Abs 2 Satz 2 „Jedoch“) schließt an den Antrag auf die Satzung an (Abs 2 Satz 1, `satzungsLoeschungNach33`); bei
+    den Gründen des Abs 1: Z 1 (Inhaber besteht nicht mehr oder erfüllt § 63a Abs 2 nicht) heilt eine Satzungsänderung nie; bei Z 2
+    (keine Maßnahmen) und Z 3 (irreführende Benutzung) ist es offen, wenn der Antrag auf die Satzung gestützt und der Grund durch die
+    Änderung behoben ist (Art 35 lit a und b Richtlinie (EU) 2015/2436 kennen keine Heilung, der Wortlaut des § 66 Abs 2 schließt sie
+    nicht ausdrücklich aus). Ohne Antrag: bei der Gewährleistungsmarke ausgeschlossen („über Antrag“), bei der Verbandsmarke offen
+    (Kopf). Anträge vor dem 1. September 2017: offen (§ 77e Abs 2). Das Erlöschen während des Verfahrens rechnet `verfahrenEinstellen`.
     @key 10002180/p66/abs1/satz1
     @key 10002180/p66/abs1/z1
     @key 10002180/p66/abs1/z2
     @key 10002180/p66/abs1/z3
-    @key 10002180/p66/abs2/satz2
     @key 10002180/p66a/abs1/satz1
     @key 10002180/p66a/abs1/z1
     @key 10002180/p66a/abs1/z2
     @key 10002180/p66a/abs1/z3
-    @key 10002180/p66a/abs2/satz2
-    @key 10002180/p77e/abs2
-    @key 10002180/p77e/abs3 -/
+    @key 10002180/p77e/abs2 -/
 def kollektivLoeschung (art : Art) (antrag : Option Datum) (g : Grund) (aufSatzungGestuetzt : Bool) (durchAenderungBehoben : Wertung) :
     Anspruchsfolge :=
-  let geheilt := und (ofBool aufSatzungGestuetzt) durchAenderungBehoben
-  let ergebnis : Anspruchsfolge := match und g.wertung (nicht geheilt) with
-    | .ja => .besteht
+  let heilbar : Bool := match g with
+    | .keineMassnahmen _ | .irrefuehrendeBenutzung _ => aufSatzungGestuetzt && durchAenderungBehoben != .nein
+    | _ => false
+  let ergebnis : Anspruchsfolge := match g.wertung with
+    | .ja => if heilbar then .offen else .besteht
     | .offen => .offen
-    | .nein => if g.wertung = .nein then .nichtAusDieser else .ausgeschlossen
+    | .nein => .nichtAusDieser
   match antrag with
   | some t => if Datum.lt t fassung2017 then .offen else ergebnis
   | none => match art with
     | .gewaehrleistung => .ausgeschlossen
     | .verband => .offen
 
-/-- § 66 Abs 2 Satz 1 und § 66a Abs 2 Satz 1: § 33 (Antrag von jedermann aus einem von Amts wegen wahrzunehmenden Grund) gilt auch für
-    die Satzung.
+/-- Seit diesem Tag sind Anträge auf Grund der Novelle 2018 nur auf §§ 1 oder 4 in Verbindung mit § 33 zu stützen, soweit die Marke
+    vorher registriert war (§ 77f Abs 2). -/
+def fassung2019 : Datum := ⟨2019, 1, 14⟩
+
+/-- § 66 Abs 2 Satz 1 und 2 und § 66a Abs 2 Satz 1 und 2: Löschung wegen eines Amtsgrundes in der Satzung nach § 33 (Antrag von
+    jedermann). Ändert der Inhaber die Satzung so, dass der Grund nicht mehr besteht, wird nicht gelöscht. Anträge vor dem
+    1. September 2017: offen. Ab dem 14. Jänner 2019 gegen eine früher registrierte Marke: offen, weil § 77f Abs 2 Anträge nach § 33
+    gegen solche Marken auf §§ 1 oder 4 beschränkt und das Verhältnis zur Satzung nicht geklärt ist.
     @key 10002180/p66/abs2/satz1
-    @key 10002180/p66a/abs2/satz1 -/
-def satzungsLoeschungNach33 (amtsgrundInDerSatzung : Wertung) : Anspruchsfolge :=
-  folgtWenn amtsgrundInDerSatzung
+    @key 10002180/p66/abs2/satz2
+    @key 10002180/p66a/abs2/satz1
+    @key 10002180/p66a/abs2/satz2 -/
+def satzungsLoeschungNach33 (antrag registriert : Datum) (amtsgrundInDerSatzung durchAenderungBehoben : Wertung) : Anspruchsfolge :=
+  if Datum.lt antrag fassung2017 then .offen
+  else match und amtsgrundInDerSatzung (nicht durchAenderungBehoben) with
+    | .nein => if amtsgrundInDerSatzung = .nein then .nichtAusDieser else .ausgeschlossen
+    | w => if Datum.le fassung2019 antrag && Datum.lt registriert fassung2019 then .offen
+      else if w = .ja then .besteht else .offen
 
 /-- § 66 Abs 2 Satz 3 und § 66a Abs 2 Satz 3 mit § 117 PatG: Ist das Verfahren mit Beschluss einzustellen, weil die Marke während des
     Verfahrens erloschen ist? Nicht, wenn der Antragsteller ein rechtliches Interesse glaubhaft macht und auf der Durchführung beharrt.
@@ -303,7 +329,7 @@ def mitgliedsKlageSperre (zustimmung satzungErlaubt : Wertung) : Anspruchsfolge 
   ausgeschlossenWenn (und (nicht zustimmung) (nicht satzungErlaubt))
 
 /-- § 67 Abs 2: Kann der Verband im Namen der berechtigten Mitglieder Entschädigung verlangen? Für einen den Mitgliedern entstandenen
-    Schaden aus unbefugter Benutzung. Die Höhe folgt aus §§ 53, die hier nicht gerechnet sind.
+    Schaden aus unbefugter Benutzung. Die Höhe richtet sich nach § 53, der hier nicht gerechnet ist.
     @key 10002180/p67/abs2 -/
 def verbandVerlangtEntschaedigung (unbefugteBenutzung schadenDerMitglieder : Wertung) : Anspruchsfolge :=
   folgtWenn (und unbefugteBenutzung schadenDerMitglieder)
@@ -368,14 +394,23 @@ theorem marke_kollektiv_loeschung_beispiele :
     kollektivLoeschung .gewaehrleistung (some ⟨2026, 3, 2⟩) (.keineMassnahmen .ja) false .nein = .besteht ∧
     kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.irrefuehrendeBenutzung .offen) false .nein = .offen ∧
     kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) .keiner false .nein = .nichtAusDieser ∧
-    kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.keineMassnahmen .ja) true .ja = .ausgeschlossen ∧
+    kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.keineMassnahmen .ja) true .ja = .offen ∧
     kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.keineMassnahmen .ja) false .ja = .besteht ∧
     kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.keineMassnahmen .ja) true .nein = .besteht ∧
     kollektivLoeschung .verband none (.inhaberUngeeignet .ja) false .nein = .offen ∧
     kollektivLoeschung .gewaehrleistung none (.inhaberUngeeignet .ja) false .nein = .ausgeschlossen ∧
     kollektivLoeschung .verband (some ⟨2017, 8, 31⟩) (.inhaberUngeeignet .ja) false .nein = .offen ∧
     kollektivLoeschung .verband (some ⟨2017, 9, 1⟩) (.inhaberUngeeignet .ja) false .nein = .besteht ∧
-    satzungsLoeschungNach33 .ja = .besteht ∧ satzungsLoeschungNach33 .nein = .nichtAusDieser ∧
+    kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.inhaberUngeeignet .ja) true .ja = .besteht ∧
+    kollektivLoeschung .gewaehrleistung (some ⟨2026, 3, 2⟩) (.irrefuehrendeBenutzung .ja) true .ja = .offen ∧
+    kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.keineMassnahmen .ja) true .offen = .offen ∧
+    kollektivLoeschung .verband (some ⟨2026, 3, 2⟩) (.irrefuehrendeBenutzung .ja) false .ja = .besteht ∧
+    satzungsLoeschungNach33 ⟨2018, 3, 2⟩ ⟨2018, 1, 2⟩ .ja .nein = .besteht ∧ satzungsLoeschungNach33 ⟨2018, 3, 2⟩ ⟨2018, 1, 2⟩ .ja .ja = .ausgeschlossen ∧
+    satzungsLoeschungNach33 ⟨2018, 3, 2⟩ ⟨2018, 1, 2⟩ .ja .offen = .offen ∧ satzungsLoeschungNach33 ⟨2018, 3, 2⟩ ⟨2018, 1, 2⟩ .nein .nein = .nichtAusDieser ∧
+    satzungsLoeschungNach33 ⟨2018, 3, 2⟩ ⟨2018, 1, 2⟩ .offen .nein = .offen ∧ satzungsLoeschungNach33 ⟨2017, 8, 31⟩ ⟨2010, 1, 2⟩ .ja .nein = .offen ∧
+    satzungsLoeschungNach33 ⟨2017, 9, 1⟩ ⟨2010, 1, 2⟩ .ja .nein = .besteht ∧ satzungsLoeschungNach33 ⟨2019, 1, 13⟩ ⟨2018, 1, 2⟩ .ja .nein = .besteht ∧
+    satzungsLoeschungNach33 ⟨2019, 1, 14⟩ ⟨2019, 1, 13⟩ .ja .nein = .offen ∧ satzungsLoeschungNach33 ⟨2019, 1, 14⟩ ⟨2019, 1, 14⟩ .ja .nein = .besteht ∧
+    satzungsLoeschungNach33 ⟨2026, 3, 2⟩ ⟨2018, 1, 2⟩ .ja .ja = .ausgeschlossen ∧
     verfahrenEinstellen true .ja true = .nein ∧ verfahrenEinstellen true .ja false = .ja ∧ verfahrenEinstellen true .nein true = .ja ∧
     verfahrenEinstellen false .nein false = .nein := by decide
 

@@ -16,7 +16,7 @@ das Patentamt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Nachfrist von sechs Monaten zur Markenerneuerung (§ 24 PAG), drei Monate für den Widerspruch (§ 29a MSchG), zwei Monate für Rekurs und Berufung (§§ 139, 141 PatG), drei Jahre für Geld aus Markenverletzung (§ 154 PatG), drei und zwei Monate für den Einspruch gegen Anträge zu Herkunftsangaben (§§ 68a, 68b MSchG) | `markschg_nachfrist_sechs_monate`, `markschg_widerspruch_drei_monate`, `markschg_rekurs_und_berufung_zwei_monate`, `markschg_geld_drei_jahre`, `markschg_einspruch_herkunftsantrag`
+-- Modultabelle: Übersichtsseite Fristen: Nachfrist von sechs Monaten zur Markenerneuerung (§ 24 PAG), drei Monate für den Widerspruch (§ 29a MSchG), zwei Monate für Rekurs und Berufung (§§ 139, 141 PatG), drei Jahre für Geld aus Markenverletzung (§ 154 PatG), drei und zwei Monate für den Einspruch gegen Anträge zu Herkunftsangaben (§§ 68a, 68b MSchG), zwei Monate für den Rekurs gegen die Entscheidung (§ 68a Abs 7) | `markschg_nachfrist_sechs_monate`, `markschg_widerspruch_drei_monate`, `markschg_rekurs_und_berufung_zwei_monate`, `markschg_geld_drei_jahre`, `markschg_einspruch_herkunftsantrag`, `markschg_rekurs_herkunftsantrag`
 
 namespace AustrianLawLean.Alltagsfristen.MarkSchG
 
@@ -36,6 +36,8 @@ inductive Zeile where
   | herkunftEinspruch
   /-- Einspruch beim Patentamt gegen einen im Amtsblatt der EU veröffentlichten Antrag (§ 68b Abs 1 MSchG). -/
   | herkunftUnionsEinspruch
+  /-- Rekurs gegen die Entscheidung des Patentamts über den Herkunftsantrag (§ 68a Abs 7 MSchG). -/
+  | herkunftRekurs
   /-- Entgelt, Schadenersatz, Gewinn oder Rechnungslegung wegen Markenverletzung (§ 55 MSchG, § 154 PatG). -/
   | markeGeld
   deriving DecidableEq, Repr
@@ -47,13 +49,14 @@ def dauer : Zeile → Dauer
   | .markeGeld => .jahre 3
   | .herkunftEinspruch => .monate 3
   | .herkunftUnionsEinspruch => .monate 2
+  | .herkunftRekurs => .monate 2
 
 def beginn : Zeile → Beginn
   | .markeNachfrist => .eintrittEreignis
   | .markeWiderspruch => .bekanntgabe
   | .markeRekurs | .markeBerufung => .zustellung
   | .markeGeld => .kenntnisSchaden
-  | .herkunftEinspruch => .anschlag
+  | .herkunftEinspruch | .herkunftRekurs => .anschlag
   | .herkunftUnionsEinspruch => .bekanntwerden
 
 def frei : Zeile → Frei
@@ -62,6 +65,7 @@ def frei : Zeile → Frei
   | .markeRekurs => .ohneHeiligabend
   | .markeBerufung => .ruht
   | .markeGeld => .ohneHeiligabend
+  | .herkunftRekurs => .ohneHeiligabend
   | .herkunftEinspruch | .herkunftUnionsEinspruch => .offen
 
 /-- Sechs Monate nach dem Ende der Schutzdauer: am letzten Tag mit Zuschlag, am Tag danach zu spät. Zwei Fälle: eine vor September 2018
@@ -108,5 +112,11 @@ theorem markschg_einspruch_herkunftsantrag :
     AustrianLawLean.MarkSchG.Herkunftsverfahren.nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ .ja = .nein ∧
     AustrianLawLean.MarkSchG.Herkunftsverfahren.unionsEinspruch ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ .ja .ja = .ja ∧
     AustrianLawLean.MarkSchG.Herkunftsverfahren.unionsEinspruch ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ .ja .ja = .nein := by decide +kernel
+
+/-- Zwei Monate ab der elektronischen Veröffentlichung der Entscheidung, gerechnet auf das Einbringen. -/
+theorem markschg_rekurs_herkunftsantrag :
+    dauer .herkunftRekurs = .monate 2 ∧
+    AustrianLawLean.MarkSchG.Herkunftsverfahren.rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .ja ∧
+    AustrianLawLean.MarkSchG.Herkunftsverfahren.rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.MarkSchG
