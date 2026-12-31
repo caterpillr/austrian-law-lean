@@ -64,7 +64,7 @@ Keine.
 ## Befunde
 
 * Fehlt eine Voraussetzung des § 2 Abs 1 feststehend, ist die Zulassung `nichtZugelassen`, auch wenn Wertungen offen sind (`zulassungW` mit `und`).
-* Die Forstzeit wird nur bis zwölf Monate angerechnet: Die Ausbildungszeit endet bei 24 Monaten Forstzeit 24 Monate nach Beginn,
+* Die Forstzeit wird nur bis zwölf Monate angerechnet: Ohne Kurs endet die Ausbildungszeit bei 24 Monaten Forstzeit 24 Monate nach Beginn (mit drei Monaten Kurs 21 Monate),
   nicht früher (Beispiel `ausbildungsEnde`, Satz `anrechnung_forst_hoechstens_zwoelf`).
 * Die Ablehnung der Zulassung ist nicht zulässig, wenn alle Voraussetzungen erfüllt sind (`ablehnung_alles_erfuellt`).
 * Nach einer Wiederholung ist keine weitere nach § 6 Abs 6 zulässig (`wiederholung_nur_einmal`).
@@ -80,11 +80,12 @@ nach § 7 Abs 3 und 3a wird für Bescheide ab 1. September 2017 angewandt (Lesar
 
 ## Nicht modelliert
 
-* § 1 (hauptberufliche Tätigkeit, Berufsbezeichnung): Begriffsbestimmung, keine Rechtsfolge, die hier gerechnet wird.
+* § 1 Abs 1: Bestellung als Jagdschutzorgan nur nach vollständig absolvierter Verwendung. Das Modell prüft die Zulassung, nicht die Bestellung; der frühere Antritt ist deshalb keine Bestellung. § 1 Abs 2 und 3 (hauptberufliche Tätigkeit, Berufsbezeichnung): nicht gerechnet.
 * § 2 Abs 2 bis 4 (Anerkennung des Jagdbetriebs, Widerruf, Betriebe außerhalb des Landes): Verwaltungsentscheidung der Jägerschaft; § 2 Abs 4 entfallen.
 * § 3 Abs 1, Abs 3 (Unterlagen als solche, Form des Ansuchens): Beilagen ohne eigene Rechtsfolge außer der Frist nach Abs 2.
 * § 4 (Prüfungsgegenstände) und § 5 (Prüfungskommission): Stoff und Besetzung.
 * § 6 Abs 1 bis 5, 7 und 8 (Rücktritt, Ablegung, Ergebnis, Niederschrift, Entschädigung): Prüfungsablauf; das Prüfungsergebnis ist Sache der Kommission.
+* § 7 Abs 3 Satz 3 (Erstreckung um ein Jahr): ob sie erfolgt ist, ist keine Eingabe; `erstreckbar` heißt nur, dass sie möglich ist (Ermessen). Der Stand nach dem Ablauf ohne Erstreckung ist nicht geregelt.
 * § 7 Abs 1, 2, 4 (Gleichwertigkeit anderer Bundesländer, Anerkennung im Ausland nach dem BQ-AnerG): Verweis auf ein eigenes Gesetz, nur die Befristung nach Abs 3 ist modelliert.
 * § 8 (Umsetzungshinweis Unionsrecht) und § 9 Abs 1 bis 8, 12, 13 (Inkrafttreten, Übergang, frühere Fassungen): nur soweit für Stichtage genannt.
 * Die Ausbildungsordnung der Salzburger Jägerschaft (§ 2 Abs 1 lit f, § 9 Abs 2): nicht im Gesetz; die Dauer des Kurses ist Eingabe.
@@ -141,7 +142,7 @@ structure Bewerber where
   tagebuch : Bool
   /-- Berufsjägerausbildung nach der Ausbildungsordnung abgeschlossen (§ 2 Abs 1 lit f). -/
   ausbildungAbgeschlossen : Bool
-  /-- Verwendung in einem von der Salzburger Jägerschaft anerkannten Jagdbetrieb (§ 2 Abs 1 lit h). -/
+  /-- Verwendung in einem von der Salzburger Jägerschaft anerkannten Jagdbetrieb (§ 2 Abs 1 lit h), oder in einem außerhalb Salzburgs gelegenen, der Anerkennung entsprechenden Betrieb (§ 2 Abs 3). -/
   jagdbetriebAnerkannt : Bool
   /-- Österreichische Staatsbürgerschaft (§ 2 Abs 1 lit b). -/
   staatsbuergerschaft : Bool
@@ -152,7 +153,7 @@ structure Bewerber where
   /-- Schießprüfung für Lang- und Faustfeuerwaffen (§ 2 Abs 1 lit j). -/
   schiesspruefung : Bool
 
-/-- Wertungen, die das Gesetz dem Landesbediensteten überlässt. Jedes Feld ist Pflicht, ohne Voreinstellung. -/
+/-- Wertungen, die das Gesetz nicht selbst entscheidet (Prüfungsvorsitz, Kommission). Jedes Feld ist Pflicht, ohne Voreinstellung. -/
 structure Wertungen where
   /-- Körperliche und geistige Eignung zum Jagdschutzdienst (§ 2 Abs 1 lit c). -/
   eignung : Wertung.Wertung
@@ -164,8 +165,9 @@ structure Wertungen where
 /-- Stichtag der Ausbildungen nach dem neuen Recht (§ 9 Abs 11). -/
 def ausbildungStichtag : Datum := ⟨2017, 9, 1⟩
 
-/-- Die Ausbildung beginnt nach dem Stichtag des neuen Rechts. -/
-def neuesRecht (b : Bewerber) : Bool := Datum.le ausbildungStichtag b.ausbildungsbeginn
+/-- Neues Recht: Ausbildung ab 1. September 2017, oder Zulassung ab 1. September 2022 (§ 9 Abs 11 Satz 3). -/
+def neuesRecht (b : Bewerber) : Bool :=
+  Datum.le ausbildungStichtag b.ausbildungsbeginn || Datum.le ⟨2022, 9, 1⟩ b.zulassungstag
 
 /-- § 2 Abs 1 lit a: achtzehn Jahre am Zulassungstag. -/
 def alterErfuellt (b : Bewerber) : Bool :=
@@ -210,14 +212,15 @@ def zulassung (b : Bewerber) (w : Wertungen) : Ergebnis :=
 def ablehnungZulaessig (b : Bewerber) (w : Wertungen) : Wertung.Wertung :=
   Wertung.Wertung.nicht (zulassungW b w)
 
-/-- § 3 Abs 2: der Einreichungstermin liegt mindestens drei Wochen (21 Tage) vor dem Prüfungstermin. -/
+/-- § 3 Abs 2: die Terminsetzung lässt den Einreichungstermin mindestens drei Wochen (21 Tage) vor dem Prüfungstermin liegen (Vorsitz; die Einreichung des Bewerbers selbst ist nicht geregelt). -/
 def einreichungRechtzeitig (tageVorPruefung : Nat) : Bool := 21 ≤ tageVorPruefung
 
-/-- § 6 Abs 6: nach einer nicht bestandenen Prüfung ist die Wiederholung einmal frühestens nach einem Monat zulässig.
+/-- § 6 Abs 6: nach einer nicht bestandenen Prüfung ist die Wiederholung einmal frühestens nach einem Monat zulässig. Der Tag genau einen Monat danach ist `offen` (Lesart von „nach einem Monat“).
 Vor dem 1. Juni 2014 `offen` (§ 9 Abs 10). -/
 def wiederholungFruehestens (bereitsWiederholt : Nat) (pruefung tag : Datum) : Wertung.Wertung :=
   if Datum.le ⟨2014, 6, 1⟩ tag = false then .offen
   else if 1 ≤ bereitsWiederholt then .nein
+    else if tag = Datum.plusMonate pruefung 1 then .offen
   else if Datum.le (Datum.plusMonate pruefung 1) tag then .ja
   else .nein
 
@@ -254,7 +257,8 @@ example : ausbildungsEnde { beispielBewerber with verwendungsbeginn := ⟨2020, 
 example : zulassung beispielBewerber ⟨.ja, .ja, .ja⟩ = .zugelassen := by decide
 example : zulassung beispielBewerber ⟨.ja, .nein, .offen⟩ = .nichtZugelassen := by decide
 example : zulassung beispielBewerber ⟨.ja, .offen, .ja⟩ = .offen := by decide
-example : zulassung { beispielBewerber with ausbildungsbeginn := ⟨2017, 8, 31⟩ } ⟨.ja, .ja, .ja⟩ = .offen := by decide
+example : zulassung { beispielBewerber with ausbildungsbeginn := ⟨2017, 8, 31⟩, verwendungsbeginn := ⟨2017, 9, 1⟩, geburt := ⟨1980, 1, 1⟩, zulassungstag := ⟨2022, 8, 31⟩ } ⟨.ja, .ja, .ja⟩ = .offen := by decide
+example : zulassung { beispielBewerber with ausbildungsbeginn := ⟨2017, 8, 31⟩, verwendungsbeginn := ⟨2017, 9, 1⟩, geburt := ⟨1980, 1, 1⟩, zulassungstag := ⟨2022, 9, 1⟩ } ⟨.ja, .ja, .ja⟩ = .zugelassen := by decide
 
 example : ablehnungZulaessig beispielBewerber ⟨.ja, .ja, .ja⟩ = .nein := by decide
 example : ablehnungZulaessig { beispielBewerber with jagdpruefung := false } ⟨.ja, .ja, .ja⟩ = .ja := by decide
@@ -262,7 +266,8 @@ example : ablehnungZulaessig { beispielBewerber with jagdpruefung := false } ⟨
 example : einreichungRechtzeitig 21 = true ∧ einreichungRechtzeitig 20 = false := by decide
 
 example : wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein := by decide
-example : wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja := by decide
+example : wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen := by decide
+example : wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .ja := by decide
 example : wiederholungFruehestens 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein := by decide
 
 example : anerkennung true ⟨2027, 1, 10⟩ ⟨2029, 1, 10⟩ false = .befristet := by decide

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Kärntner Berufsjäger- und Jagdaufseherprüfungsgesetz, K-BJPG: Zulassung zur Berufsjägerprüfung, Termin, Fachkurse, Wiederholung
@@ -40,7 +41,7 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   Landesjägermeister anerkannt hat (Eingabe).
 * **Nachsicht (§ 7 Abs 3):** Sie greift nur in den genannten Fällen (zehn Jahre und Befähigung). In den übrigen Fällen bleiben lit e
   und f Voraussetzungen (Lesart: die Nachsicht ist eine Ausnahme und keine allgemeine Befreiung).
-* **Termin (§ 4 Abs 2):** „mindestens drei Monate vorher“ wird mit `Datum.plusMonate` gerechnet (Monatsende wird geklemmt, wie dort
+* **Termin (§ 4 Abs 2):** „mindestens drei Monate vorher“ wird vom Prüfungstag aus mit `DatumZurueck.monateZurueck` gerechnet (Monatsende wird geklemmt, wie dort
   festgelegt). Ein Fristende auf Samstag, Sonntag oder Feiertag ist hier nicht berührt, weil das Gesetz dafür keine Regel nennt.
 * **Stichtag der Fassung:** § 7 gilt in dieser Fassung seit 1. März 2009 (`Dokumentnummer` `LKT40005335`, Angabe im RIS). Für
   Zulassungen vor diesem Tag ist das Ergebnis `offen`: die frühere Fassung ist hier nicht geprüft.
@@ -55,8 +56,8 @@ Keine.
 
 ## Befunde
 
-* Ist eine Voraussetzung des § 7 Abs 1 feststehend nicht erfüllt und greift die Nachsicht nicht, lautet das Ergebnis `nichtZugelassen`,
-  auch wenn eine Wertung offen ist (`zulassung_feststehend_schlaegt_offen`).
+* Fehlt die Schulpflicht (§ 7 Abs 1 lit h), lautet das Ergebnis `nichtZugelassen`, auch wenn Wertungen offen sind
+  (`zulassung_feststehend_schlaegt_offen`; ein Fall, kein allgemeiner Satz über alle Voraussetzungen).
 * Die Nachsicht des § 7 Abs 3 ist nur bei mindestens zehn Jahren Jagdschutzdienst zu prüfen; darunter bleibt die Praxiszeit
   Voraussetzung, auch bei offener Befähigung (`praxis_unter_zehn_jahren_nein`).
 * Die Wiederholung ist nach § 11 Abs 4 höchstens dreimal möglich: nach dem dritten Wiederholungsversuch gibt es keine weitere
@@ -82,7 +83,10 @@ der geltenden Fassung des § 7 im RIS). Für frühere Zulassungen ist das Ergebn
 * § 9 Abs 2, Abs 5 (Lehrpläne durch Verordnung, Kostentragung): Verordnung und Organisation.
 * § 10 und § 11 Abs 1 bis 3 (Abhaltung, Notenstufen, Zeugnis, Berufsbezeichnung): Prüfungsablauf; § 10 Abs 4 (fünf Themen, zweieinhalb
   Stunden) ist nicht gerechnet.
-* § 12, § 14 (Jagdaufseherprüfung): gleiche Regeln, die hier nur für die Berufsjägerprüfung gelten.
+* § 12, § 13, § 14 (Jagdaufseherprüfung): nur für Jagdaufseher. § 14 Abs 2 weicht dort ab (Jagddienst statt Praxisbetrieb, Jagdkarten
+  ohne Unterbrechung, keine Tagebuch- und Fachkurspflicht, österreichische Staatsbürgerschaft).
+* § 1 Abs 3 und 4 (Forstwirte, Förster, Forstassistenten und Forstadjunkten, gleichgestellt unter Bedingungen): nicht modelliert; das Modell kennt nur Berufsjäger und Jagdaufseher nach Prüfung.
+* § 4 Abs 2 Satz 1 wirkt über die Kundmachung (Kärntner Landeszeitung, Mitteilungsblatt): die Kundmachung wird nicht geprüft.
 * § 14a bis § 16 und Anlage 1 (Übergangsbestimmungen, Umsetzung von Unionsrecht, Beträge in Schilling und Euro): nicht Gegenstand dieses Moduls.
 
 Keine Rechtsauskunft. Siehe README.
@@ -111,7 +115,7 @@ structure Bewerber where
   praxisMonate : Nat
   /-- Anrechenbare Zeiten in Monaten: Kurs und Forst-Fachschule (§ 7 Abs 1 lit e, Anrechnung zur Praxiszeit). -/
   anrechnungMonate : Nat
-  /-- Ganze Monate im Besitz von Jagdkarten während der Verwendung (§ 7 Abs 1 lit e, zwei volle Jahre). -/
+  /-- Ganze Monate im Besitz von Jagdkarten während der Verwendung (§ 7 Abs 1 lit e, zwei volle Jahre); höchstens so viele wie die Verwendung. -/
   jagdkartenMonate : Nat
   /-- Tagebuch über die jagdliche Verwendung geführt (§ 7 Abs 1 lit e). -/
   tagebuch : Bool
@@ -146,7 +150,7 @@ def alterErfuellt (b : Bewerber) : Bool :=
 /-- § 7 Abs 1 lit e: drei Jahre Praxiszeit mit den anrechenbaren Zeiten, zwei volle Jahre Jagdkarten und das Tagebuch.
 Lesart: die Anrechnung zählt nur zur dreijährigen Praxiszeit. -/
 def praxisErfuellt (b : Bewerber) : Bool :=
-  36 ≤ b.praxisMonate + b.anrechnungMonate && 24 ≤ b.jagdkartenMonate && b.tagebuch
+  36 ≤ b.praxisMonate + b.anrechnungMonate && 24 ≤ b.jagdkartenMonate && b.jagdkartenMonate ≤ b.praxisMonate && b.tagebuch
 
 /-- § 7 Abs 1 lit f und § 9 Abs 1: zwei Fachkurse. -/
 def fachkurseErfuellt (b : Bewerber) : Bool := 2 ≤ b.fachkurse
@@ -184,7 +188,7 @@ def zulassung (b : Bewerber) (w : Wertungen) : Ergebnis :=
 /-- § 4 Abs 2: der Termin ist mindestens drei Monate vorher festgelegt, und im Kalenderjahr gibt es nur einen Termin.
 `termineImJahr` zählt diesen Termin mit. -/
 def terminZulaessig (festgelegt pruefung : Datum) (termineImJahr : Nat) : Bool :=
-  Datum.le (Datum.plusMonate festgelegt 3) pruefung && termineImJahr ≤ 1
+  Datum.le festgelegt (DatumZurueck.monateZurueck pruefung 3) && termineImJahr ≤ 1
 
 /-- § 9 Abs 3: die Fachkurse dauern zusammen höchstens zwölf Wochen. -/
 def fachkursDauerZulaessig (wochen : Nat) : Bool := wochen ≤ 12
@@ -226,6 +230,7 @@ example : zulassung { beispielBewerber with geburt := ⟨1980, 1, 1⟩, zulassun
 
 example : terminZulaessig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 1 = true := by decide
 example : terminZulaessig ⟨2026, 6, 1⟩ ⟨2026, 8, 31⟩ 1 = false := by decide
+example : terminZulaessig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ 1 = false := by decide
 example : terminZulaessig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 2 = false := by decide
 
 example : fachkursDauerZulaessig 12 = true ∧ fachkursDauerZulaessig 13 = false := by decide
@@ -248,8 +253,10 @@ theorem praxis_unter_zehn_jahren_nein (b : Bewerber) (w : Wertungen) (hj : b.jag
   unfold praxisW nachsichtGilt
   simp [hn, hp, Wertung.Wertung.oder, Wertung.Wertung.ofBool]
 
-/-- Nach dem dritten Wiederholungsversuch ist keine weitere Wiederholung zulässig. -/
-theorem wiederholung_nach_drei_nein (b : Bool) : wiederholungZulaessig b 3 = false := by
-  cases b <;> decide
+/-- Ab dem dritten Wiederholungsversuch (drei Wiederholungen bereits gemacht) ist keine weitere zulässig. -/
+theorem wiederholung_nach_drei_nein (b : Bool) (n : Nat) (hn : 3 ≤ n) : wiederholungZulaessig b n = false := by
+  unfold wiederholungZulaessig
+  have : ¬ n < 3 := by omega
+  cases b <;> simp [this]
 
 end AustrianLawLean.KrntBJPG.Zulassung
