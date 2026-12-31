@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20008506",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "EG-K 2013",
+      "gesetzesnummer": "20008506",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40258013",
+      "hash": "sha256:efed10f405ecb1631dab885b0c2969ae65b79946988ae4846b09728c5980ce3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlG/Ueberpruefung.lean"
+      ]
+    }
+  ]
+}
