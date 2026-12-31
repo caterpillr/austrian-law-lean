@@ -3233,6 +3233,7 @@ import AustrianLawLean.Fragen.SozialhilfeNiederoesterreichVerfahren
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.SozialhilfeOoe
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
+import AustrianLawLean.Fragen.Sozialunterstuetzung2Rest
 import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.SozialversicherungSchein
@@ -5287,6 +5288,8 @@ import AustrianLawLean.NoeVergNG.Fristen
 import AustrianLawLean.NoeVergNG.Gebuehren
 import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.NOeVKG.Teilzeit
+import AustrianLawLean.NOeWBV1990.Tabelle
+import AustrianLawLean.NOeWBV1990.Wohnbeihilfe
 import AustrianLawLean.NOeWettG.Strafen
 import AustrianLawLean.NOeWettG.Wettschutz
 import AustrianLawLean.NOeWettG.Wettterminalabgabe
@@ -5854,6 +5857,7 @@ import AustrianLawLean.SbgStrG.Benuetzung
 import AustrianLawLean.SbgStrG.Einmuendungen
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgStrG.Genossenschaft
+import AustrianLawLean.SbgSUVSB.Sonderbedarfe
 import AustrianLawLean.SbgUIG.Umweltinformation
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung

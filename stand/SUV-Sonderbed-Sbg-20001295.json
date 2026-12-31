@@ -1,0 +1,113 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001295",
+  "normen": [
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40029271",
+      "hash": "sha256:e57528eca452d169a338135f19e7288f2e291837a9755b7ab575b36a08cb0f97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ],
+      "historisch": [
+        "LSB40024581"
+      ],
+      "notiz": "Abs 2 zitiert (Ersparnisregel); Abs 1, 3, 4 nur im Befund"
+    },
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40024583",
+      "hash": "sha256:f0ba4a6b9ad827ce1828f270b0ce55a13ec6d5f85ccdb029fe123d424637ce8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40024584",
+      "hash": "sha256:b3f79f5ffd2503defe20f168695de78fb319498cdaea0dee27ff8f6d04359e1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40026982",
+      "hash": "sha256:9a6cbcc7ee0e0c2dd5b8c94692a6be0cbd376a5cf78979fb49dbb4aa21067af0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ],
+      "historisch": [
+        "LSB40024585"
+      ],
+      "notiz": "Abs 2 bis 5 zitiert; Fassung ab 19.1.2023 (§ 9 Abs 1)"
+    },
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40024586",
+      "hash": "sha256:07e2ad723f07966a0f7725ff1abb3f432d56ace0a5ba3ce15615622aca636707",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40024587",
+      "hash": "sha256:8fcfce1eccb39fcb9b83c52e49116475845707780e9734444fc16d16f2948f8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Sonderbed. Sbg",
+      "gesetzesnummer": "20001295",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40029272",
+      "hash": "sha256:3744e990115afb257a752a166e6c6bff1ed7f9ce9ff0c920c10bc78525172986",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    }
+  ]
+}
