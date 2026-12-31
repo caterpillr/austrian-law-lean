@@ -17,8 +17,8 @@ Zwischenspeicher des Projekts). § 3 `LTI40041247` (seit 1. 9. 2018), § 5 `LTI4
   Schulcluster fehlen dort: Sie gelten seit 1. September 2018. Vor dem 1. Jänner 2015 (Inkrafttreten des Gesetzes, § 37) ist nichts abgeglichen.
 * **§ 5:** Die Fassung bis 31. 12. 2018 (`LTI40041248`) nennt statt der Bildungsdirektion den Schulaufsichtsdienst beim Amt des
   Landesschulrates; die Funktion gibt davor `nichtGeregelt` aus.
-* **§ 6 Abs 3, § 10 Abs 3:** Die Vorschlagsfristen (acht und vier Wochen) sind nur in der geltenden Fassung gelesen; die Fristfunktionen
-  darunter nehmen keinen Tag des Gesetzes an, sondern rechnen allein die Fristen.
+* **§ 6 Abs 3, § 10 Abs 3:** Der Satz über die Vorschlagsfristen (acht und vier Wochen) steht schon in den Fassungen von 2015
+  (`LTI40036431`, `LTI40036435`, gelesen).
 
 ## Zitate
 

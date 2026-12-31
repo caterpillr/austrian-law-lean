@@ -16,7 +16,8 @@ Zwischenspeicher des Projekts). § 29 `LTI40036454` (seit 1. 1. 2015), § 30 `LT
 * **§ 29:** seit 1. Jänner 2015 ohne spätere Fassung im RIS.
 * **§ 30:** Die Fassung 2015 bis 2018 (`LTI40036455`, gelesen) nennt als bestellende Stelle die Landesregierung statt der Bildungsdirektion;
   sonst ist der Wortlaut gleich. `bestellendeStelle` unterscheidet das.
-* **§§ 31, 32:** Die Fassungen 2015 bis 2018 sind nicht gelesen; `bestellendeStelle` gilt für § 30.
+* **§§ 31, 32:** Die Fassungen 2015 bis 2018 (`LTI40036456`, `LTI40036457`, gelesen) nennen ebenso die Landesregierung; sonst sind sie gleich.
+  `bestellendeStelle` gilt deshalb auch für §§ 31 und 32.
 
 ## Zitate
 
