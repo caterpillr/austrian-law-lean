@@ -54,6 +54,10 @@ davon beim LVwG 50 abgerufen). Nicht alle Rechtssätze sind einzeln ausgewertet.
 * **LVwG Niederösterreich 24. 1. 2025, LVwG-AV-2/001-2025** (ECLI:AT:LVWGNI:2025:LVwG.AV.2.001.2025): Die bloße Berufung auf das
   Eigentum ist keine taugliche Einwendung nach § 42 Abs 1 AVG (zum AVG; für die Einwendungen nach § 12 Abs 3 nur Analogie).
   `einwendung` in `parteistellungErloschen` meint eine taugliche Einwendung.
+* **VwGH 22. 12. 2023, Ra 2023/06/0216** (ECLI:AT:VWGH:2023:RA2023060216.L01): »Eigentümer als Parteien im Sinn des § 13 Abs. 1 Z 2
+  NÖ LStG 1999 können auch die Notwendigkeit der Errichtung der Straße und die gewählte Variante in Frage stellen.« Das öffentliche
+  Interesse nach § 12a gibt ihnen kein subjektiv-öffentliches Recht. Das Modell rechnet nur, wer Partei ist, nicht, was die Partei
+  einwenden kann.
 * **VwGH 30. 1. 2007, 2005/05/0311**: »Ein Verwaltungsverfahren ist anhängig, wenn es noch nicht rechtskräftig abgeschlossen ist«
   (zum Übergang beim Inkrafttreten des Gesetzes 1999). Für § 27 Abs 3 Analogie; `rechtslage` stellt auf den Antragstag ab, weil ein
   früher gestellter Antrag entweder am 1. 1. 2026 anhängig oder schon abgeschlossen war.
@@ -84,7 +88,8 @@ davon beim LVwG 50 abgerufen). Nicht alle Rechtssätze sind einzeln ausgewertet.
 * @nicht-modelliert 20000791/p12a/abs4: Abwägung der Interessen, Wertung der Behörde.
 * § 9 (Grundsätze des Straßenbaus): Widerspruch dazu ist Eingabe `widerspruch`.
 * Kein Fall der früheren Fassung zum Sachverständigenbeweis (§ 12 Abs 4 alt) und kein Verfahren nach dem UVP-Gesetz.
-* Nach welchem Recht Bescheide aus der Zeit vor diesem Gesetz behandelt werden (§ 26 Abs 1).
+* Nach welchem Recht Bescheide aus der Zeit vor diesem Gesetz behandelt werden (§ 26 Abs 1), und die Vorhaben nach dem
+  UVP-Übergangsrecht (§ 26 Abs 4: gelten als bewilligt; Abs 5: brauchen eine Bewilligung, auch ohne berührte Rechte).
 -/
 
 -- Modultabelle: §§ 12, 12a, 13 NÖ StraßenG 1999 (Bewilligung, Ausnahme ohne Rechtsberührung, Einwendungsfrist, Verhandlung, Bescheid, Parteien) | `noe_neubau_ohne_bewilligung_erst_seit_2026`, `noe_einwendungen_zwei_wochen`, `noe_nachbar_ohne_recht_nicht_partei`
@@ -187,10 +192,11 @@ def unterlagenVollstaendig (u : Unterlagen) : Wertung :=
 def anschlagZulaessig (wohnungen : Nat) : Bool :=
   decide (4 < wohnungen)
 
-/-- § 12 Abs 3: Der Anschlag wirkt wie die persönliche Verständigung, wenn er zulässig ist und die Verständigung gleichzeitig an der
-    Amtstafel oder auf der Homepage kundgemacht wird. Lesart: Ohne die gleichzeitige Kundmachung wirkt er nicht. -/
-def anschlagWirkt (wohnungen : Nat) (gleichzeitigKundgemacht : Bool) : Bool :=
-  anschlagZulaessig wohnungen && gleichzeitigKundgemacht
+/-- § 12 Abs 3: Der Anschlag wirkt wie die persönliche Verständigung, wenn er zulässig ist, mit dem Datum des Anbringens versehen ist,
+    an einer den Hausbewohnern zugänglichen Stelle hängt und die Verständigung gleichzeitig an der Amtstafel oder auf der Homepage
+    kundgemacht wird. Lesart: Fehlt eines davon, wirkt er nicht. -/
+def anschlagWirkt (wohnungen : Nat) (mitDatum zugaenglicheStelle gleichzeitigKundgemacht : Bool) : Bool :=
+  anschlagZulaessig wohnungen && mitDatum && zugaenglicheStelle && gleichzeitigKundgemacht
 
 /-- Die zwei Wochen in Tagen. -/
 def einwendungsTage : Nat := 14
@@ -200,19 +206,22 @@ def einwendungsEnde (r : Regel) (k : Fristkalender) (zustellung : Datum) : Ende 
   r.ende k (zustellung.toTag + einwendungsTage)
 
 /-- § 12 Abs 3: Ist die Parteistellung am Stichtag erloschen, weil Einwendungen fehlen? `ja`, `nein` oder `offen`. `einwendung` ist
-    der Tag, an dem die Einwendungen eingebracht wurden (schriftlich), `verhandlung`: es wird mündlich verhandelt. `none`: Verhandlung,
+    der Tag, an dem die Einwendungen eingebracht wurden (schriftlich), `verhandlung`: es wird mündlich verhandelt, `hinweisAufVerlust`:
+    die Aufforderung enthielt den ausdrücklichen Hinweis auf den Verlust der Parteistellung. Ohne diesen Hinweis sagt der Text die Folge
+    nicht (`offen`, Lesart); rechtzeitige Einwendungen erhalten die Parteistellung in jedem Fall. `none`: Verhandlung,
     Antrag nicht nach der Fassung seit 2026, oder Stichtag vor der Zustellung.
 
     @key 20000791/p12/abs3
     @key 20000791/p12/abs4 -/
 def parteistellungErloschen (r : Regel) (k : Fristkalender) (antrag zustellung stichtag : Datum) (einwendung : Option Datum)
-    (verhandlung : Bool) : Option Wertung :=
+    (verhandlung hinweisAufVerlust : Bool) : Option Wertung :=
   if verhandlung || rechtslage antrag != .seit2026 || Datum.lt stichtag zustellung then none
   else
     let e := einwendungsEnde r k zustellung
-    match einwendung.filter (fun d => d.toTag ≤ stichtag.toTag) with
-    | some d => some (nicht (e.rechtzeitig d.toTag))
-    | none => some (if stichtag.toTag ≤ e.frueh then nein else if e.spaet < stichtag.toTag then ja else Wertung.offen)
+    let verlust : Wertung := match einwendung.filter (fun d => d.toTag ≤ stichtag.toTag) with
+      | some d => nicht (e.rechtzeitig d.toTag)
+      | none => if stichtag.toTag ≤ e.frueh then nein else if e.spaet < stichtag.toTag then ja else Wertung.offen
+    some (if hinweisAufVerlust || verlust == nein then verlust else Wertung.offen)
 
 /-! ## Die Verhandlung (§ 12 Abs 3 alt, Abs 4 und 5) -/
 
@@ -316,13 +325,13 @@ structure Rechte where
   zugangBeruehrt : Wertung
   /-- Besteht eine zumutbare andere Zugangs- oder Zufahrtsmöglichkeit, die der bisherigen annähernd entspricht (VwGH
       Ra 2016/06/0055)? -/
-  zumutbarerAndererZugang : Bool
+  zumutbarerAndererZugang : Wertung
 
 /-- § 13 Abs 2: Ist eines der Rechte berührt? Der Zugang zählt nur, wenn es keinen anderen zumutbaren gibt (VwGH Ra 2016/06/0055).
 
     @key 20000791/p13/abs2 -/
 def rechtBeruehrt (r : Rechte) : Wertung :=
-  oder r.standsicherheitTrockenheit (oder r.belichtung (und r.zugangBeruehrt (ofBool (!r.zumutbarerAndererZugang))))
+  oder r.standsicherheitTrockenheit (oder r.belichtung (und r.zugangBeruehrt (nicht r.zumutbarerAndererZugang)))
 
 /-- Die Lage eines Nachbargrundstücks (§ 13 Abs 1 Z 3). -/
 structure Nachbar where
@@ -399,9 +408,10 @@ example : unterlagenVollstaendig ⟨true, true, true, false, false, true⟩ = We
 example : unterlagenVollstaendig ⟨true, true, true, true, false, true⟩ = nein := by decide
 example : unterlagenVollstaendig ⟨false, true, true, false, false, true⟩ = nein := by decide
 
-/-- Der Anschlag ersetzt die Verständigung ab fünf Wohnungen und nur mit der Kundmachung. -/
+/-- Der Anschlag ersetzt die Verständigung ab fünf Wohnungen und nur mit Datum, zugänglicher Stelle und Kundmachung. -/
 theorem noe_anschlag_ab_fuenf_wohnungen :
-    anschlagZulaessig 4 = false ∧ anschlagZulaessig 5 = true ∧ anschlagWirkt 5 true = true ∧ anschlagWirkt 5 false = false := by
+    anschlagZulaessig 4 = false ∧ anschlagZulaessig 5 = true ∧ anschlagWirkt 5 true true true = true ∧ anschlagWirkt 5 false true true = false
+      ∧ anschlagWirkt 5 true false true = false ∧ anschlagWirkt 5 true true false = false := by
   decide
 
 /-- Kalender ohne Feiertage für die Beispiele. -/
@@ -410,21 +420,27 @@ def beispielKalender : Fristkalender := {}
 /-- **Zwei Wochen für Einwendungen.** Zustellung am Montag, 1. 6. 2026: Am 15. 6. 2026 ist die Parteistellung noch nicht erloschen,
     am 16. 6. 2026 schon. -/
 theorem noe_einwendungen_zwei_wochen :
-    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none false = some nein ∧
-      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false = some ja := by
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none false true = some nein ∧
+      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
   decide
 
 -- Rechtzeitige Einwendungen erhalten die Parteistellung, verspätete nicht.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) false = some nein := by
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) false true = some nein := by
   decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 16⟩) false = some ja := by
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 16⟩) false true = some ja := by
   decide
 -- Zustellung am Samstag, 6. 6. 2026: Das Ende (20. 6., Samstag) rückt auf Montag, 22. 6.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ none false = some nein := by decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ none false = some ja := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ none false true = some nein := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ none false true = some ja := by decide
+-- Ohne den Hinweis auf den Verlust ist der Verlust offen; rechtzeitige Einwendungen erhalten die Parteistellung trotzdem.
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none false false = some Wertung.offen := by
+  decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) false false =
+    some nein := by
+  decide
 -- Mit Verhandlung und nach alter Fassung sagt das Modell nichts.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none true = none := by decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none false = none := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none true true = none := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none false true = none := by decide
 
 /-- Bis 2025 war die Verhandlung Pflicht, seit 2026 nicht mehr. -/
 theorem noe_verhandlung_seit_2026_frei :
@@ -470,13 +486,13 @@ theorem noe_nachbar_ohne_recht_nicht_partei (n : Nachbar) (h : rechtBeruehrt n.r
 /-- **Rechtsprechungssatz** (VwGH Ra 2016/06/0055, ECLI:AT:VWGH:2018:RA2016060055.L01): Die Zufahrt zählt nur, wenn keine zumutbare,
     der bisherigen annähernd entsprechende andere besteht; eine bequemere schuldet das Gesetz nicht. -/
 theorem noe_zumutbare_zufahrt_reicht (b : Wertung) :
-    rechtBeruehrt ⟨nein, nein, b, true⟩ = nein ∧ rechtBeruehrt ⟨nein, nein, ja, false⟩ = ja := by
+    rechtBeruehrt ⟨nein, nein, b, ja⟩ = nein ∧ rechtBeruehrt ⟨nein, nein, ja, nein⟩ = ja := by
   cases b <;> decide
 
-example : parteistellung (.nachbar ⟨true, true, false, ⟨ja, nein, nein, true⟩⟩) = ja := by decide
-example : parteistellung (.nachbar ⟨true, false, true, ⟨nein, ja, nein, true⟩⟩) = ja := by decide
-example : parteistellung (.nachbar ⟨true, false, false, ⟨ja, ja, ja, false⟩⟩) = nein := by decide
-example : parteistellung (.nachbar ⟨false, true, false, ⟨ja, ja, ja, false⟩⟩) = nein := by decide
+example : parteistellung (.nachbar ⟨true, true, false, ⟨ja, nein, nein, ja⟩⟩) = ja := by decide
+example : parteistellung (.nachbar ⟨true, false, true, ⟨nein, ja, nein, ja⟩⟩) = ja := by decide
+example : parteistellung (.nachbar ⟨true, false, false, ⟨ja, ja, ja, nein⟩⟩) = nein := by decide
+example : parteistellung (.nachbar ⟨false, true, false, ⟨ja, ja, ja, nein⟩⟩) = nein := by decide
 example : parteistellung .sonstige = nein ∧ parteistellung .dinglichBerechtigtAmBaugrund = ja := by decide
 
 end AustrianLawLean.NOeStrG.Bewilligung
