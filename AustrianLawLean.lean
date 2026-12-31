@@ -2609,6 +2609,7 @@ import AustrianLawLean.Fragen.BauprodukteLaender
 import AustrianLawLean.Fragen.Baurecht
 import AustrianLawLean.Fragen.Bausparen
 import AustrianLawLean.Fragen.BausparkassenAufsicht
+import AustrianLawLean.Fragen.BautechnikOoe
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
@@ -5545,6 +5546,12 @@ import AustrianLawLean.OoeAWG.Veranstaltung
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeBauTG.Abstaende
 import AustrianLawLean.OoeBauTG.Aufzug
+import AustrianLawLean.OoeBauTG.Barrierefreiheit
+import AustrianLawLean.OoeBauTG.Begriffe
+import AustrianLawLean.OoeBauTG.Einfriedung
+import AustrianLawLean.OoeBauTG.Hochwasser
+import AustrianLawLean.OoeBauTG.Stellplaetze
+import AustrianLawLean.OoeBauTG.Strafen
 import AustrianLawLean.OoeBeamteG.Teilzeit
 import AustrianLawLean.OoeBQAG.Fristen
 import AustrianLawLean.OoeBZG.Bienenstand
