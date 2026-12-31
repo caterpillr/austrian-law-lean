@@ -1,0 +1,60 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000076",
+  "normen": [
+    {
+      "kurz": "KtnKHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000076",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LKT40010299",
+      "hash": "sha256:2e2ef5e920cdc07223fbf1eeef4cf8ba6196b7a5fc249ead89a9b17e8f7eb39b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnKHG/Notfallplaene.lean"
+      ]
+    },
+    {
+      "kurz": "KtnKHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000076",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT12000682",
+      "hash": "sha256:7db7134013f93a5d06724b43165a0664c871d642e750032f730ecdbbc536ffc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "KtnKHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000076",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40009376",
+      "hash": "sha256:9134bca76e1684e25c45e4e815ed4669cd483d86ef57d7d5d2209ec5dc9e746c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnKHG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnKHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000076",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40001994",
+      "dateien": [
+        "AustrianLawLean/KtnKHG/Notfallplaene.lean",
+        "AustrianLawLean/KtnKHG/Strafen.lean"
+      ]
+    }
+  ]
+}

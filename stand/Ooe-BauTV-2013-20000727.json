@@ -1,0 +1,66 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000727",
+  "indizes": [
+    "93 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. BauTV 2013",
+      "gesetzesnummer": "20000727",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40021336",
+      "hash": "sha256:e277b5c1921684b054e6eac43674a85e4178107b9db461f6917ee9acf5bbade3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplatzzahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTV 2013",
+      "gesetzesnummer": "20000727",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40026411",
+      "hash": "sha256:3e6478e5688a2a6d8c20d6303594061a60af33b06851bd6d76f60a6adff94712",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplatzzahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTV 2013",
+      "gesetzesnummer": "20000727",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40026412",
+      "hash": "sha256:d5d89aa8df65d4ee1702f518a8ff533d4ab0c432aff4312c1012a1896fc448de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplatzzahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTV 2013",
+      "gesetzesnummer": "20000727",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40026404",
+      "hash": "sha256:df69f355a6e2336fdb3fc52e59671ba4d9f25d6448696c5831e67d718fccd8de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplaetze.lean"
+      ],
+      "notiz": "Abs 3 (Abstellraum), nur zitiert"
+    }
+  ]
+}
