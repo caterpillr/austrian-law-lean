@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| In Ihrer Kinder- und Jugendhilfeeinrichtung im Burgenland wechselt Personal oder ein betreutes Kind, eine Gruppe schließt, oder es gibt einen besonderen Vorfall. | Landesregierung, schriftlich; bei grenzüberschreitendem Verhalten auch die fallführende Bezirksverwaltungsbehörde | Pflicht: unverzüglich, spätestens binnen drei Tagen ab Kenntnis. | die Einrichtung | [§ 18 Bgld. KJHEV](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40021373/LBG40021373.html) · [Modell](AustrianLawLean/BgldKJHEV/Einrichtungen.lean) |

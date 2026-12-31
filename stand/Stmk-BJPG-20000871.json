@@ -1,0 +1,79 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000871",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. BJPG",
+      "gesetzesnummer": "20000871",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40012462",
+      "hash": "sha256:19f4bf54de04708d035757a338a2f521e00abed92889f81458e13b4e01cf231b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BJPG",
+      "gesetzesnummer": "20000871",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40012463",
+      "hash": "sha256:a61cb3ba77d6d12acb6c5742bd690eb4adadaccda68ddd59e45b126a72af163e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BJPG",
+      "gesetzesnummer": "20000871",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40012464",
+      "hash": "sha256:5c8d729b30b05a5ad8967b592b3189c47cad2ad4519e952264ffa3bd62a0c0a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BJPG",
+      "gesetzesnummer": "20000871",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40012466",
+      "hash": "sha256:527b4a610275693123d33e4ae23c35ab7b6c99c06bf5df7e7d34257d53740099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BJPG",
+      "gesetzesnummer": "20000871",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40012468",
+      "hash": "sha256:6cf60e3c9589706d5574cfb2a7301df281bfae56e48867ef9ffa1c081ff06a1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Zulassung.lean"
+      ]
+    }
+  ]
+}

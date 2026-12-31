@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000637",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg. BJ-PGebV",
+      "gesetzesnummer": "10000637",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40003083",
+      "hash": "sha256:0b9ae8126cda9ff9a53c988fb1636611ca479c2ce000de80eca740151dc563dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBJG/Zulassung.lean"
+      ]
+    }
+  ]
+}
