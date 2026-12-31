@@ -6,7 +6,7 @@ import AustrianLawLean.MRG.DiagrammKuendigung
 # Entscheidungsbäume ‚Brauche ich in Kärnten eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `KBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
-Stand 30. Dezember 2026. Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40020954`), § 31; § 20 K-BO 1996 (`LKT40015783`); Fassungen wie in den beiden Modulen.
+Stand 30. Dezember 2026. Das Bild Photovoltaik berücksichtigt seit 31. Dezember 2026 LGBl. Nr. 96/2026 (ab 2027 offen, `KBO.verfahrenAm`). Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40020954`), § 31; § 20 K-BO 1996 (`LKT40015783`); Fassungen wie in den beiden Modulen.
 
 ## Aufbau der Bilder
 
@@ -83,8 +83,10 @@ def pv_mit : Kasten := ⟨"pv-mit", "Zuerst schriftlich der\nBaubehörde mitteil
 def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LKT40020954", linkKBO⟩
 /-- Solaranlage (Photovoltaik) in Kärnten. -/
 def pvBaum : Baum Antworten Kasten :=
-  (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBO
-    (.blatt pv_mit)
+  (nurJa "pv1" "Mitteilung und Bau\nnoch bis 31. Dezember\n2026?" (fun a => a 1) "LKT40020954" linkKBO
+    (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBO
+      (.blatt pv_mit)
+      (.blatt pv_offen))
     (.blatt pv_offen))
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Kärnten" id pvBaum
 
@@ -178,17 +180,24 @@ theorem ktn_pool_weg4 (a : Antworten) (h0 : a 0 = false) :
     auswerten a poolBaum = pool_offen2 := by
   simp [poolBaum, nurJa, auswerten, h0]
 
-theorem ktn_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (H0 : l.schutzzone = false) :
+theorem ktn_pv_weg1 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h1 : a 1 = true) (h0 : a 0 = true) (H0 : l.schutzzone = false)
+    (Ha : d.lt KBO.fassung2026 = false) (Hb : d.lt KBO.fassung2027 = true) :
     auswerten a pvBaum = pv_mit ∧
-      verfahren .kaernten (.photovoltaik p) l = some .mitteilung ∧ start .kaernten .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_, by decide⟩
-  modell [H0]
+      KBO.verfahrenAm d (.photovoltaik p) l = some .mitteilung ∧ start .kaernten .mitteilung = some .nachMitteilung := by
+  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  simp [KBO.verfahrenAm, Ha, Hb, KBO.verfahren, H0]
 
-theorem ktn_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (H0 : l.schutzzone = true) :
+theorem ktn_pv_weg2 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h1 : a 1 = true) (h0 : a 0 = false) (H0 : l.schutzzone = true)
+    (Ha : d.lt KBO.fassung2026 = false) (Hb : d.lt KBO.fassung2027 = true) :
     auswerten a pvBaum = pv_offen ∧
-      verfahren .kaernten (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_⟩
-  modell [H0]
+      KBO.verfahrenAm d (.photovoltaik p) l = none := by
+  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_⟩
+  simp [KBO.verfahrenAm, Ha, Hb, KBO.verfahren, H0]
+
+theorem ktn_pv_weg3 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h1 : a 1 = false) (Hb : d.lt KBO.fassung2027 = false) :
+    auswerten a pvBaum = pv_offen ∧
+      KBO.verfahrenAm d (.photovoltaik p) l = none := by
+  exact ⟨by simp [pvBaum, nurJa, auswerten, h1], KBO.pv_ab_2027 d Hb p l⟩
 
 theorem ktn_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H1 : f ≤ qm 40) (H2 : h ≤ 350) (H3 : l.erleichterungSchonGenutzt = false) :
     auswerten a cpBaum = cp_mit ∧
