@@ -63,7 +63,7 @@ angesehen.
 | spaet24 | Monat vorbei und nicht eingelangt; Vorbehalt Nichtigkeit | § 24 Abs 6, RS0118450 |
 | andereWege | kein Fehler nach § 24 Abs 6 („unklar“ führt nicht hierher) | §§ 24 Abs 6, 30 |
 | ordentlich | keine Veränderung über die Erhaltung hinaus | § 29 Abs 1 |
-| kein29 | keine Beeinträchtigung und Rücklage reicht mit absehbaren Arbeiten | § 29 Abs 2 bis 4 |
+| kein29 | keine Belastung und Rücklage reicht, auch mit absehbaren Arbeiten | § 29 Abs 2 bis 4 |
 | jaStimme | dafür gestimmt | § 29 Abs 1 |
 | frei3 | Wohnung oder Fahrzeug, höchstens drei Tage | § 2 Abs 2 Z 1, § 1 Abs 4 |
 | freiAmt | angehalten, Staatsgast, Ausweis nach dem Amtssitzgesetz (nur Wohnung, Bild 3 nur von dort) | § 2 Abs 2 Z 2 bis 4 |
@@ -104,7 +104,6 @@ angesehen.
 
 * Vollbau, npm-Bau, Gate, Ansicht der Seiten im Browser.
 * Materialien zu § 29 Abs 4 WEG; NAG; die Entscheidungen zu RS0109262 und RS0121904 nur im Rechtssatz.
-* `origin/main` ist seit der Übergabe weitergelaufen (PR #1599) und hier nicht eingemischt.
 
 ## Prüfungen
 
@@ -115,3 +114,14 @@ angesehen.
 * Bildvergleich mit Lean, Schnappschuss Umlaufbeschluss, Fristen-, Beitrags- und Jagdprüfung: in Ordnung.
 * `vorpruefung --gegen origin/main`: Hinweise auf gleiche Satznamen in anderen Modulen und einer zum Fristenunterbrechungsgesetz
   2020 bei `StmkGVG.Genehmigung.antragsfrist` (dort nur der Modulkopf geändert).
+
+## Kontrolle durch den Koordinator
+
+Alle 14 Bilder und beide Seiten neben den §§ 13, 17, 24, 29, 30, 52 WEG und §§ 1 bis 5, 7 MeldeG gelesen. `origin/main` mit PR #1599
+ist eingemischt. Geändert:
+
+* **Bild 4 (WEG):** Die Frage „Reicht die Rücklage nicht?“ war doppelt verneint. Wer mit „Nein, sie reicht nicht“ antwortet, las „weder
+  Aufhebung noch Geld“. Jetzt „Reicht die Rücklage für die Kosten?“ mit vertauschten Wegen; der Satz heißt
+  `kein29_nur_ohne_belastung_mit_ruecklage`.
+* **Seite Meldepflicht:** Satz „Länger als geplant“ sprachlich berichtigt.
+* **PLAN.md:** Zahl der Bilder (fünf und neun).

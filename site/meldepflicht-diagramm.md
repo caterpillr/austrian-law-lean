@@ -47,7 +47,7 @@ Umzug, Auszug oder längerer Aufenthalt: Die Bilder folgen §§ 1 bis 5, 7 und 1
 * **Hauptwohnsitz:** Mittelpunkt ist eine Unterkunft, die Sie dazu machen wollen. Aufgezählt sind im Gesetz etwa Aufenthaltsdauer, Arbeits- oder Ausbildungsort, Weg dorthin, Wohnort der Familie, besonders der minderjährigen Kinder, und Ämter in Vereinen oder Körperschaften. Die Aufzählung ist nicht vollständig.
 * **Die Gemeinde kann nachfragen:** Bürgermeisterinnen und Bürgermeister können ein Verfahren beantragen, in dem über den Hauptwohnsitz entschieden wird (§ 17).
 * **Im Hotel:** Auch dort sind ausländische Staatsgäste mit Begleitung und Menschen, die von Gericht oder Behörde angehalten werden, nicht zu melden (§ 2 Abs 2). Bild 2 fragt danach nicht.
-* **Länger als geplant:** Bleiben Sie in der Wohnung länger als drei Tage oder zwei Monate, als geplant, nennt das Gesetz nicht, ab wann dann die Frist läuft. Melden Sie sich sofort an, sobald es klar ist.
+* **Länger als geplant:** Bleiben Sie in der Wohnung doch länger als drei Tage oder zwei Monate, nennt das Gesetz nicht, ab wann dann die Frist läuft. Melden Sie sich sofort an, sobald es klar ist.
 * **Fristende am Wochenende:** Ob die drei Tage an einem Samstag, Sonntag oder Feiertag länger laufen, ist nicht sicher. Handeln Sie früher.
 * **Ohne Unterkunft:** Obdachlos ist, wer nirgends Unterkunft genommen hat. Für Menschen ohne Unterkunft gibt es eine eigene Bestätigung des Hauptwohnsitzes (§ 19a); sie ist nicht im Baum.
 * **Schutzadresse:** Wer wegen Gefahr in der Wohnung einer Betreuungseinrichtung wohnt, die mit einer Gebietskörperschaft eine Kooperationsvereinbarung hat, kann unter der Adresse der Einrichtung gemeldet werden, wenn diese die Vereinbarung glaubhaft macht und die Unterkunft bestätigt (§ 2 Abs 4).

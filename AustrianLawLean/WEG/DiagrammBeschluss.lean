@@ -128,14 +128,14 @@ def bild4 : Baum Lage Blatt :=
   .fragen3 "aend" "Geht es um eine Änderung an\nallgemeinen Teilen, die über\ndas Erhalten hinausgeht (etwa\nUmbau oder Verbesserung)?" Lage.aenderung n29 (linkM `aufhebungsantragRechtzeitig)
     (.fragen3 "bel" "Belastet Sie die Änderung?" Lage.belastet n29 (linkM `entscheidung)
       (.blatt .weiter5)
-      (.fragen3 "ruek" "Reicht die Rücklage nicht,\nauch wenn man die bald\nnötigen Erhaltungsarbeiten\nmitrechnet?" Lage.ruecklage n29 (linkM `entscheidung)
-        (.blatt .weiter5) (.blatt .kein29) (.blatt .weiter5))
+      (.fragen3 "ruek" "Reicht die Rücklage für die\nKosten, auch wenn man die\nbald nötigen Erhaltungs-\narbeiten mitrechnet?" Lage.ruecklage n29 (linkM `entscheidung)
+        (.blatt .kein29) (.blatt .weiter5) (.blatt .weiter5))
       (.blatt .weiter5))
     (.blatt .ordentlich)
     (.fragen3 "bel" "Belastet Sie die Änderung?" Lage.belastet n29 (linkM `entscheidung)
       (.blatt .weiter5)
-      (.fragen3 "ruek" "Reicht die Rücklage nicht,\nauch wenn man die bald\nnötigen Erhaltungsarbeiten\nmitrechnet?" Lage.ruecklage n29 (linkM `entscheidung)
-        (.blatt .weiter5) (.blatt .kein29) (.blatt .weiter5))
+      (.fragen3 "ruek" "Reicht die Rücklage für die\nKosten, auch wenn man die\nbald nötigen Erhaltungs-\narbeiten mitrechnet?" Lage.ruecklage n29 (linkM `entscheidung)
+        (.blatt .kein29) (.blatt .weiter5) (.blatt .weiter5))
       (.blatt .weiter5))
 
 def bild5 : Baum Lage Blatt :=
@@ -223,10 +223,10 @@ theorem stimme_wie_modell (s : Stimme) :
 /-- **Satz:** Die Fristzahlen in den Kästen sind die des Modells. -/
 theorem fristzahlen : einText = "1" ∧ dreiText = "3" ∧ sechsText = "6" := by decide
 
-/-- **Satz:** Bild 4 führt bei einer Änderung am Haus genau dann zu ‚weder Aufhebung noch Geld‘, wenn Belastung und fehlende
-    Rücklage beide verneint sind. -/
-theorem kein29_genau_wenn_beides_verneint (b r : Wertung) :
-    auswerten { aenderung := .ja, belastet := b, ruecklage := r } bild4 = .kein29 ↔ b = .nein ∧ r = .nein := by
+/-- **Satz:** Bild 4 führt bei einer Änderung am Haus genau dann zu ‚weder Aufhebung noch Geld‘, wenn die Belastung
+    verneint und die Rücklage als ausreichend bejaht ist. -/
+theorem kein29_nur_ohne_belastung_mit_ruecklage (b r : Wertung) :
+    auswerten { aenderung := .ja, belastet := b, ruecklage := r } bild4 = .kein29 ↔ b = .nein ∧ r = .ja := by
   cases b <;> cases r <;> decide
 
 /-- **Satz:** Wo der Baum so abweist, gibt auch das Modell weder Aufhebung noch Entschädigung. -/

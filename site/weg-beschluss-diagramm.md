@@ -48,4 +48,4 @@ Wer Wohnungseigentum hat, kann einen Beschluss der Eigentümergemeinschaft beim 
 
 ## Was bewiesen ist
 
-Die [Bäume](AustrianLawLean/WEG/DiagrammBeschluss.lean) stimmen in den Fristen mit dem [Modell](AustrianLawLean/WEG/Minderheit.lean) überein. Ist unklar, ob der Monat vorbei ist oder der Antrag ankam, sagt Bild 3 nicht „zu spät“. Wer für die Änderung gestimmt hat, bekommt im Baum keine Aufhebung. Bild 4 sagt „weder Aufhebung noch Geld“ nur, wenn Belastung und fehlende Rücklage beide verneint sind.
+Die [Bäume](AustrianLawLean/WEG/DiagrammBeschluss.lean) stimmen in den Fristen mit dem [Modell](AustrianLawLean/WEG/Minderheit.lean) überein. Ist unklar, ob der Monat vorbei ist oder der Antrag ankam, sagt Bild 3 nicht „zu spät“. Wer für die Änderung gestimmt hat, bekommt im Baum keine Aufhebung. Bild 4 sagt „weder Aufhebung noch Geld“ nur, wenn die Änderung nicht belastet und die Rücklage reicht.
