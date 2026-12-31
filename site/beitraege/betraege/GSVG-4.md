@@ -1,0 +1,3 @@
+## Arbeit und Versicherung
+| Selbständige (GSVG): Selbstbehalt mindestens bei Heilbehelfen, dann Brillen (ohne Befreiung; bei Kindern unter 15 entfällt er, Höchstbetrag und Gleitsicht bleiben) | 46,20 € und 138,60 € | 49,40 € und 148,20 € | [§ 93 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40061370/NOR40061370.html) · [Modell](AustrianLawLean/GSVG/KvBehelfe.lean) |
+| Selbständige (GSVG): Pflegekostenzuschuss je Tag in einer Anstalt ohne Vertrag und ohne Fonds, höchstens die tatsächlichen Kosten (Betrag nach § 12 der SVS-Satzung, 2027: AVSV Nr. 83/2026) | 435,81 € je Tag | 458,73 € je Tag | [§ 98a GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40015883/NOR40015883.html) · [Modell](AustrianLawLean/GSVG/KvAnstalt.lean) |
