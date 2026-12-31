@@ -1355,6 +1355,7 @@ import AustrianLawLean.Betraege.TirLWSchG
 import AustrianLawLean.Betraege.TirolRGV
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
+import AustrianLawLean.Betraege.UG
 import AustrianLawLean.Betraege.UGB
 import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.VlbgSpitalG
@@ -3269,6 +3270,7 @@ import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionBetrieb
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
+import AustrianLawLean.Fragen.PruefungenUndStudienabschluss
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
 import AustrianLawLean.Fragen.PsychologenAnerkennung
 import AustrianLawLean.Fragen.Psychologenberuf
@@ -7420,10 +7422,17 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UeberbrG.Anspruch
 import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
+import AustrianLawLean.UG.Anerkennung
+import AustrianLawLean.UG.Arbeiten
 import AustrianLawLean.UG.Beurlaubung
+import AustrianLawLean.UG.Beurteilung
 import AustrianLawLean.UG.DiagrammStudienbeitrag
+import AustrianLawLean.UG.Grade
+import AustrianLawLean.UG.Nostrifizierung
 import AustrianLawLean.UG.Pruefungen
+import AustrianLawLean.UG.Pruefungsverfahren
 import AustrianLawLean.UG.Studienbeitrag
+import AustrianLawLean.UG.StudienbeitragVerfahren
 import AustrianLawLean.UG.Studierende
 import AustrianLawLean.UG.Studium
 import AustrianLawLean.UG.Universitaetsreife

@@ -3,18 +3,23 @@ import AustrianLawLean.UG.Zulassung
 import AustrianLawLean.UG.Universitaetsreife
 import AustrianLawLean.UG.Beurlaubung
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UG.Pruefungsverfahren
+import AustrianLawLean.UG.Studienbeitrag
+import AustrianLawLean.UG.StudienbeitragVerfahren
+import AustrianLawLean.UG.Pruefungen
 
 /-!
-# Fristen aus dem Universitätsgesetz 2002 für die Übersicht (§§ 61, 62, 65b UG)
+# Fristen aus dem Universitätsgesetz 2002 für die Übersicht (§§ 61, 62, 65b, 77, 79, 84, 92 UG)
 
-Die Zeile der Fristen-Seite zur Einsicht in Aufnahmeverfahren und der Hinweis zu den festen Stichtagen der
+Die Zeilen der Fristen-Seite zur Einsicht in Aufnahmeverfahren, zur Aufhebung einer Prüfung und zur Einsicht in
+Beurteilungsunterlagen, die Stichtage zum Studienbeitrag und der Hinweis zu den festen Stichtagen der
 Zulassung, Fortsetzung, Mindeststudienleistung und Beurlaubung. Gerechnet wird in `UG.Universitaetsreife.einsichtRechtzeitig` und in `UG.Zulassung`; die
 Zulassungsfrist gilt im Modell ab dem Studienjahr 2025/26, die Mindeststudienleistung für Zulassungen ab dem
 Wintersemester 2022/23.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Einsicht in Aufnahmeverfahren, Zulassung und Meldung an der Universität | `ug_einsicht_drei_monate`, `ug_universitaet_stichtage`
+-- Modultabelle: Übersichtsseite Fristen: Einsicht in Aufnahmeverfahren, Prüfungen, Zulassung, Meldung und Studienbeitrag an der Universität | `ug_einsicht_drei_monate`, `ug_universitaet_stichtage`, `ug_pruefung_vier_wochen`, `ug_studienbeitrag_stichtage`, `ug_praktikum_zwei_wochen`
 
 namespace AustrianLawLean.Alltagsfristen.UG
 
@@ -25,22 +30,63 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender)
 inductive Zeile where
   /-- Einsicht in die Unterlagen eines Aufnahme- oder Eignungsverfahrens (§ 65b Abs 1). -/
   | einsichtAufnahmeverfahren
+  /-- Aufhebung einer Prüfung wegen schweren Mangels (§ 79 Abs 1). -/
+  | pruefungAufhebung
+  /-- Einsicht in Beurteilungsunterlagen (§ 79 Abs 5, § 84 Abs 2). -/
+  | einsichtBeurteilung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .einsichtAufnahmeverfahren => .monate 3
+  | .pruefungAufhebung => .wochen 4
+  | .einsichtBeurteilung => .monate 6
 
 def beginn : Zeile → Beginn
   | .einsichtAufnahmeverfahren => .bekanntgabe
+  | .pruefungAufhebung => .bekanntgabe
+  | .einsichtBeurteilung => .bekanntgabe
 
 def frei : Zeile → Frei
   | .einsichtAufnahmeverfahren => .offen
+  | .pruefungAufhebung => .offen
+  | .einsichtBeurteilung => .offen
 
 /-- Bekanntgabe am 1. März 2028: am 1. Juni rechtzeitig, am 2. Juni nicht. -/
 theorem ug_einsicht_drei_monate :
     dauer .einsichtAufnahmeverfahren = .monate 3 ∧
     AustrianLawLean.UG.Universitaetsreife.einsichtRechtzeitig argKalender ⟨2028, 3, 1⟩ ⟨2028, 6, 1⟩ = .ja ∧
     AustrianLawLean.UG.Universitaetsreife.einsichtRechtzeitig argKalender ⟨2028, 3, 1⟩ ⟨2028, 6, 2⟩ = .nein := by
+  decide +kernel
+
+/-- Prüfung: Bekanntgabe am 11. Jänner 2027, Antrag am 8. Februar rechtzeitig, am 9. nicht; Einsicht: Bekanntgabe am 12. Jänner
+    2027, am 12. Juli rechtzeitig, am 13. nicht. -/
+theorem ug_pruefung_vier_wochen :
+    dauer .pruefungAufhebung = .wochen 4 ∧ dauer .einsichtBeurteilung = .monate 6 ∧
+    AustrianLawLean.UG.Pruefungsverfahren.antragFrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = .ja ∧
+    AustrianLawLean.UG.Pruefungsverfahren.antragFrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = .nein ∧
+    AustrianLawLean.UG.Pruefungsverfahren.einsicht ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = .ja ∧
+    AustrianLawLean.UG.Pruefungsverfahren.einsicht ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = .nein := by
+  decide +kernel
+
+/-- Studienbeitrag: letzte Tage für Erlass und Rückerstattung. -/
+theorem ug_studienbeitrag_stichtage :
+    AustrianLawLean.UG.Studienbeitrag.erlassAntragBis .winter = ⟨9, 30⟩ ∧
+    AustrianLawLean.UG.Studienbeitrag.erlassAntragBis .sommer = ⟨2, 28⟩ ∧
+    AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis .winter = ⟨2, 28⟩ ∧
+    AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis .sommer = ⟨9, 30⟩ ∧
+    AustrianLawLean.UG.StudienbeitragVerfahren.antragsEndeBeurlaubung .winter 2027 = ⟨2028, 2, 29⟩ ∧
+    AustrianLawLean.UG.StudienbeitragVerfahren.antragsEndeBeurlaubung .sommer 2028 = ⟨2028, 9, 30⟩ ∧
+    (⟨2027, (AustrianLawLean.UG.Studienbeitrag.erlassAntragBis .winter).monat,
+      (AustrianLawLean.UG.Studienbeitrag.erlassAntragBis .winter).tag⟩ : AustrianLawLean.Grundlagen.Datum) = ⟨2027, 9, 30⟩ := by
+  decide
+
+/-- Praktikum im Lehramt: Beurteilung am 1. März 2027, Antrag am 15. März rechtzeitig, am 16. nicht; die zweite
+    Wiederholung gibt es nur bei unverschuldetem Versäumen. -/
+theorem ug_praktikum_zwei_wochen :
+    AustrianLawLean.UG.Pruefungen.praktikumAntragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    AustrianLawLean.UG.Pruefungen.praktikumAntragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧
+    AustrianLawLean.UG.Pruefungen.praktikumWiederholungen true true .ja ⟨2027, 3, 1⟩ (some ⟨2027, 3, 15⟩) true = .zweimal ∧
+    AustrianLawLean.UG.Pruefungen.praktikumWiederholungen true true .nein ⟨2027, 3, 1⟩ (some ⟨2027, 3, 15⟩) true = .einmal := by
   decide +kernel
 
 open AustrianLawLean.UG.Zulassung in
