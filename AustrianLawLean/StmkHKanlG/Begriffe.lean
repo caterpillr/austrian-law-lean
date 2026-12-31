@@ -70,7 +70,7 @@ def istMittelgross (bwlKW : Nat) : Bool := decide (1000 ≤ bwlKW ∧ bwlKW < 50
 theorem klein_grenze : istKleinfeuerung 400 = true ∧ istKleinfeuerung 401 = false := by decide
 
 /-- **Satz:** Mittelgroß beginnt bei 1 MW (eingeschlossen) und endet vor 50 MW. -/
-theorem mittelgross_grenzen :
+theorem stmk_mittelgross_grenzen :
     istMittelgross 999 = false ∧ istMittelgross 1000 = true ∧ istMittelgross 49999 = true ∧ istMittelgross 50000 = false := by
   decide
 
