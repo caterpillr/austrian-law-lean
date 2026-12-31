@@ -1,0 +1,39 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000047",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg BautenbegünstigungsG 1953",
+      "gesetzesnummer": "10000047",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12000566",
+      "hash": "sha256:0ff19e7c5b83ee835d62cb10afe98f18dd96e36c634dc418fee7e43d56081688",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "1998-01-01",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ],
+      "ausser_kraft": "1998-06-30"
+    },
+    {
+      "kurz": "Sbg BautenbegünstigungsG 1953",
+      "gesetzesnummer": "10000047",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12000569",
+      "hash": "sha256:da408164570f383d31c443220a2cc01a93f26fbff17dd01449b138c80f936a96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "1998-01-01",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ],
+      "ausser_kraft": "1998-06-30"
+    }
+  ]
+}

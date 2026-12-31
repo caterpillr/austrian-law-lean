@@ -1,0 +1,119 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001073",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LSB11001105",
+      "ohne_normtext": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12013014",
+      "hash": "sha256:6897d99ef84803c4e34a63c94fd27ee7b6fc61483250486f9fdf246c4810d3ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12013015",
+      "hash": "sha256:e5d741396e953e8371ca8cefa83f048c2d2359a92c73000cbbd20b302f273720",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12013016",
+      "hash": "sha256:d9a486d44cd2db565eeed64f9635cb0d0da9c94593b87019db6644f8bb09dc1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12013017",
+      "hash": "sha256:40fd54fb9ce0ddd287d1f4525269e11bcc33ebe748309164e8cf1a1a11d10529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12013018",
+      "hash": "sha256:b0ca9165d013743a12a8913d338c2a58d14d9d56d527319d3a5637d0e683fc3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12013019",
+      "hash": "sha256:7db89417b15205866019d904dbfafd53224508361fb841aada7108f5dd44d819",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg BauGrStBefG 1998",
+      "gesetzesnummer": "10001073",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB12013020",
+      "hash": "sha256:4fe7c9357b3a0f2767eebd46bb012da443ae7955f952ae94d51096dd3fbecd8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ]
+    }
+  ]
+}

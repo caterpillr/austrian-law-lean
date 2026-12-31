@@ -1,13 +1,14 @@
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.BgldHKG.Ueberpruefung
 import AustrianLawLean.BgldHKG.Maengel
+import AustrianLawLean.BgldHKG.Registrierung
 
 /-!
 # Heizungsüberprüfung im Burgenland für die Übersicht (§§ 25, 27, 32 Bgld. HKG)
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Burgenland, erste und wiederkehrende Überprüfung der Heizung und Mangelbehebung (§§ 25, 27, 32 Bgld. HKG) | `bgld_heizung_fristen`, `bgld_heizung_mangel`
+-- Modultabelle: Übersichtsseite Fristen: Burgenland, erste und wiederkehrende Überprüfung der Heizung und Mangelbehebung (§§ 25, 27, 32 Bgld. HKG) | `bgld_heizung_fristen`, `bgld_heizung_mangel`, `bgld_altanlage_registrierung`
 
 namespace AustrianLawLean.Alltagsfristen.BgldHKG
 
@@ -53,5 +54,13 @@ theorem bgld_heizung_mangel :
     dauer .mangel = .wochen 8 ∧
     AustrianLawLean.BgldHKG.Maengel.sanierungsfrist .emissionen 20000 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ := by
   decide +kernel
+
+/-- § 45 Abs 4: bestehende Anlagen bis 5 MW bis 31. Dezember 2028, über 5 MW bis 31. Dezember 2023. -/
+theorem bgld_altanlage_registrierung :
+    AustrianLawLean.BgldHKG.Registrierung.bestehendeRechtzeitig false 2000 ⟨2028, 12, 31⟩ = some .ja ∧
+    AustrianLawLean.BgldHKG.Registrierung.bestehendeRechtzeitig false 5000 ⟨2028, 12, 31⟩ = some .ja ∧
+    AustrianLawLean.BgldHKG.Registrierung.bestehendeRechtzeitig false 5001 ⟨2023, 12, 31⟩ = some .ja ∧
+    AustrianLawLean.BgldHKG.Registrierung.bestehend ⟨2018, 12, 19⟩ = true ∧
+    AustrianLawLean.BgldHKG.Registrierung.bestehend ⟨2018, 12, 20⟩ = false := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.BgldHKG
