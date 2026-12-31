@@ -1,9 +1,9 @@
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
-# Oö. Luftreinhalte- und Energietechnikgesetz 2002: Register für Anlagen ab 1 MW (§§ 18a, 52 Abs 11 und 12)
+# Oö. Luftreinhalte- und Energietechnikgesetz 2002: Register für Anlagen ab 1 MW (§§ 18a, 52 Abs 12)
 
-§ 18a Abs 1, 2, 3, 5 und 6, § 52 Abs 11 und 12, § 47 Abs 2 Z 5 und Abs 3 Z 1. Fassung: RIS, Gesamtfassung am
+§ 18a Abs 1, 2, 3, 5 und 6, § 52 Abs 12, § 47 Abs 2 Z 5 und Abs 3 Z 1 und 4. Fassung: RIS, Gesamtfassung am
 29. Dezember 2026 (Gesetzesnummer 20000208): § 18a `LOO40026793` (seit 1. Mai 2026), § 52 `LOO40019069` (seit
 1. September 2018), § 47 `LOO40026803` (seit 1. Mai 2026).
 
@@ -23,12 +23,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 (1. September 2018 bis 30. April 2026); die Funktionen zur Registrierungspflicht rechnen ab 1. September 2018. Die
 Strafrahmen des § 47 werden für Taten ab dem 29. Mai 2024 genannt (Fassung `LOO40024990` bis 30. April 2026 mit
 denselben Beträgen für diese beiden Ziffern), davor `none`. § 18a Abs 1 bis 3 und 5 lautet in der früheren Fassung gleich. Die Frist des
-§ 52 Abs 11 (bis 20. Dezember 2018) ist abgelaufen.
+§ 52 Abs 11 (bis 20. Dezember 2018) ist abgelaufen. `vorInbetriebnahme`, `einstellungRechtzeitig`, `aufzubewahren`,
+`kombinationLeistung` und `altanlageWeiterbetrieb` prüfen keinen Stichtag.
 
 ## Rechtsprechung
 
 Am 28. Dezember 2026 nach dem Titel des Gesetzes abgefragt (Verwaltungsgerichtshof, Verfassungsgerichtshof,
 Landesverwaltungsgerichte): kein Rechtssatz unter diesem Gesetz. Dieses Modul trifft keine Rechtsprechungsaussage.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 47 Abs 3 Z 4 hebt jede Übertretung nach Abs 2, die mit einer Anlage ab 1 MW zusammenhängt, auf 10.000 Euro. Die
+  Pflicht zur Eintragung trifft nur solche Anlagen; dann bliebe für die 3.000 Euro des Abs 2 Z 5 und für das Merkmal
+  ‚im Wiederholungsfall‘ in Abs 3 Z 1 kein Raum (`hoechststrafeCent` gibt beim ersten Mal `none`).
 
 ## Befunde
 
@@ -44,6 +53,7 @@ Landesverwaltungsgerichte): kein Rechtssatz unter diesem Gesetz. Dieses Modul tr
 
 * Vorausgesetzt ist, dass die Anlage nicht der Richtlinie 2010/75/EU über Industrieemissionen unterliegt; für solche
   Anlagen gilt das Landesgesetz nicht (§ 2 Abs 5).
+* § 52 Abs 11 (Registrierung schon bewilligter Anlagen bis 20. Dezember 2018, abgelaufen).
 * § 18a Abs 1 Z 1 bis 6 (Inhalt der Eintragung), Abs 4 (Öffentlichkeit).
 * Ob Änderungen unverzüglich gemeldet wurden (Wertung), ob die Abgase über einen gemeinsamen Fang abgeleitet werden
   können (Eingabe), ob eine Pflicht nach dem Landesgesetz LGBl. Nr. 65/2018 neu eingeführt wurde (Eingabe).
@@ -51,7 +61,7 @@ Landesverwaltungsgerichte): kein Rechtssatz unter diesem Gesetz. Dieses Modul tr
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 18a, 52 Abs 11 und 12, 47 Oö. LuftEG 2002 (Anlagenregister ab 1 MW, Altanlagen) | `altanlage_ohne_anzeige`, `kombination_kleine_anlagen`, `registrierung_grenze`
+-- Modultabelle: §§ 18a, 52 Abs 12, 47 Oö. LuftEG 2002 (Anlagenregister ab 1 MW, Altanlagen) | `altanlage_ohne_anzeige`, `kombination_kleine_anlagen`, `registrierung_grenze`
 
 namespace AustrianLawLean.OoeLuftEG.Register
 
@@ -81,12 +91,14 @@ def einstellungRechtzeitig (einstellung meldung : Datum) : Wertung :=
   if Datum.lt meldung einstellung then .offen
   else (endeMitOderOhne (Datum.plusMonate einstellung 1)).rechtzeitig meldung.toTag
 
-/-- § 18a Abs 5: Die Kombination gilt als eine Anlage, wenn zwei oder mehrere Anlagen mit je mindestens 1 MW die Abgase über einen gemeinsamen Fang ableiten (`gemeinsamerFang`) oder ableiten können (`koennen`). Ergebnis: die zusammengerechnete Leistung in kW, sonst `none`.
+/-- § 18a Abs 5: Gilt die Kombination als eine Anlage? Ja bei zwei oder mehreren Anlagen mit je mindestens 1 MW, deren
+Abgase über einen gemeinsamen Fang abgeleitet werden (`gemeinsamerFang`) oder abgeleitet werden können (`koennen`,
+Wertung). Bei `ja` steht daneben die zusammengerechnete Leistung in kW.
 @key 20000208/p18a@LOO40026793/abs5 -/
-def kombinationLeistung (leistungenKW : List Nat) (gemeinsamerFang koennen : Bool) : Option Nat :=
-  if 2 ≤ leistungenKW.length && leistungenKW.all (fun l => decide (1000 ≤ l)) && (gemeinsamerFang || koennen) then
-    some leistungenKW.sum
-  else none
+def kombinationLeistung (leistungenKW : List Nat) (gemeinsamerFang : Bool) (koennen : Wertung) : Wertung × Option Nat :=
+  let gilt := Wertung.und (Wertung.ofBool (decide (2 ≤ leistungenKW.length) && leistungenKW.all (fun l => decide (1000 ≤ l))))
+    (Wertung.oder (Wertung.ofBool gemeinsamerFang) koennen)
+  (gilt, if gilt = .ja then some leistungenKW.sum else none)
 
 /-- § 18a Abs 6: Daten sind „mindestens sechs Jahre lang“ aufzubewahren; wann die sechs Jahre beginnen, sagt das Gesetz nicht. Lesart: ab dem Entstehen der Unterlage. Bis zum sechsten Jahrestag besteht die Pflicht jedenfalls, danach ist das Ergebnis `offen` (kein sicheres Nein). -/
 def aufzubewahren (entstanden heute : Datum) : Wertung :=
@@ -107,7 +119,20 @@ def altanlageWeiterbetrieb (leistungKW : Nat) (anzeige : Option Datum) (tag : Da
       | none => (endeMitOderOhne s).rechtzeitig tag.toTag |> fun r => if r = .nein then .nein else .offen
       | some a => (endeMitOderOhne s).rechtzeitig a.toTag
 
-/-- Strafrahmen des § 47 in Cent: nicht rechtzeitige Eintragung (Abs 2 Z 5) bis 3.000 Euro, im Wiederholungsfall (Abs 3 Z 1) bis 10.000 Euro. `none` für Taten vor dem 29. Mai 2024.
+/-- § 52 Abs 12 Schlusssatz: Die Altanlage ist bis zu denselben Tagen in das Register nach § 18a Abs 1 einzutragen (nicht
+erst „vor der erstmaligen Inbetriebnahme“). `none` unter 1 MW.
+@key 20000208/p52@LOO40019069/abs12 -/
+def altanlageRegistrierungRechtzeitig (leistungKW : Nat) (eingetragen : Datum) : Option Wertung :=
+  (altanlageStichtag leistungKW).map fun s => (endeMitOderOhne s).rechtzeitig eingetragen.toTag
+
+example : altanlageRegistrierungRechtzeitig 2000 ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
+example : altanlageRegistrierungRechtzeitig 6000 ⟨2027, 1, 4⟩ = some .nein := by decide +kernel
+
+/-- Strafrahmen des § 47 in Cent für eine nicht rechtzeitige Eintragung. Abs 3 Z 1 nennt im Wiederholungsfall bis
+10.000 Euro. Beim ersten Mal nennt Abs 2 Z 5 bis 3.000 Euro, Abs 3 Z 4 aber bis 10.000 Euro für jede Übertretung nach
+Abs 2, die mit einer Anlage ab 1 MW zusammenhängt, und nur solche Anlagen sind zu registrieren: dann `none` (offen).
+`none` auch für Taten vor dem 29. Mai 2024.
+@key 20000208/p47@LOO40026803/abs3/z4
 @key 20000208/p47@LOO40026803/abs2/z5
 @nicht-modelliert 20000208/p47@LOO40026803/abs1: Entfallen.
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/satz1: Einleitungssatz mit dem Strafrahmen, bei den abgebildeten Ziffern berücksichtigt.
@@ -144,7 +169,6 @@ def altanlageWeiterbetrieb (leistungKW : Nat) (anzeige : Option Datum) (tag : Da
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/z26: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/z26a: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/z27: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
-@nicht-modelliert 20000208/p47@LOO40026803/abs2/z28: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/z29: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/z30: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
 @nicht-modelliert 20000208/p47@LOO40026803/abs2/z31: Tatbestand knüpft an Pflichten anderer Bestimmungen an, die diese Module nicht abbilden.
@@ -155,13 +179,12 @@ def altanlageWeiterbetrieb (leistungKW : Nat) (anzeige : Option Datum) (tag : Da
 @nicht-modelliert 20000208/p47@LOO40026803/abs3/satz1: Einleitungssatz mit dem Wiederholungsstrafrahmen, bei Z 1 berücksichtigt.
 @nicht-modelliert 20000208/p47@LOO40026803/abs3/z2: Verletzung der Aufbewahrungspflicht im Wiederholungsstrafrahmen; diese Module bilden nur die Eintragung ab.
 @nicht-modelliert 20000208/p47@LOO40026803/abs3/z3: Kontinuierliche Überwachung (§ 25a) ist nicht abgebildet.
-@nicht-modelliert 20000208/p47@LOO40026803/abs3/z4: Erschwerte Fälle anderer Übertretungen hängen an einer Gefährdung, die nicht abgebildet ist.
 @nicht-modelliert 20000208/p47@LOO40026803/abs3/s1: Fundstellenvermerk, keine Regelung.
 @nicht-modelliert 20000208/p47@LOO40026803/abs4: Verfall steht im Ermessen der Behörde und ist nicht abgebildet.
 @key 20000208/p47@LOO40026803/abs3/z1 -/
 def hoechststrafeCent (tattag : Datum) (wiederholungsfall : Bool) : Option Nat :=
-  if Datum.lt tattag ⟨2024, 5, 29⟩ then none
-  else some (if wiederholungsfall then 1000000 else 300000)
+  if Datum.lt tattag ⟨2024, 5, 29⟩ || !wiederholungsfall then none
+  else some 1000000
 
 /-- § 18a Abs 1: Genau 1 MW ist registrierungspflichtig, 999 kW nicht. -/
 theorem registrierung_grenze :
@@ -169,7 +192,7 @@ theorem registrierung_grenze :
     registrierungspflichtig ⟨2027, 1, 4⟩ 999 false = some false := by decide
 
 /-- § 18a Abs 5: Zwei Anlagen mit je 600 kW werden auch an einem gemeinsamen Fang nicht zu einer Anlage, weil jede mindestens 1 MW haben muss. -/
-theorem kombination_kleine_anlagen : kombinationLeistung [600, 600] true true = none := by decide
+theorem kombination_kleine_anlagen : kombinationLeistung [600, 600] true .ja = (.nein, none) := by decide
 
 /-- § 52 Abs 12: Ohne Anzeige endet der Weiterbetrieb bei einer Anlage mit 2 MW nach Ende 2028: am 31. Dezember 2028 noch erlaubt, am 1. Jänner 2029 `offen` (Sonntag, der nächste Werktag ist der 2. Jänner), ab dem 3. Jänner 2029 nicht mehr. -/
 theorem altanlage_ohne_anzeige :
@@ -187,13 +210,14 @@ example : vorInbetriebnahme ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ = .offen := by dec
 example : vorInbetriebnahme ⟨2027, 1, 6⟩ ⟨2027, 1, 5⟩ = .nein := by decide
 example : einstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ = .ja := by decide +kernel
 example : einstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ = .nein := by decide +kernel
-example : kombinationLeistung [1000, 2000] false true = some 3000 := by decide
-example : kombinationLeistung [1000, 2000] false false = none := by decide
+example : kombinationLeistung [1000, 2000] false .ja = (.ja, some 3000) := by decide
+example : kombinationLeistung [1000, 2000] false .nein = (.nein, none) := by decide
+example : kombinationLeistung [1000, 2000] false .offen = (.offen, none) := by decide
 example : aufzubewahren ⟨2027, 1, 4⟩ ⟨2033, 1, 4⟩ = .ja := by decide
 example : aufzubewahren ⟨2027, 1, 4⟩ ⟨2033, 1, 5⟩ = .offen := by decide
-example : hoechststrafeCent ⟨2027, 1, 4⟩ false = some 300000 := by decide
+example : hoechststrafeCent ⟨2027, 1, 4⟩ false = none := by decide
 example : hoechststrafeCent ⟨2027, 1, 4⟩ true = some 1000000 := by decide
-example : hoechststrafeCent ⟨2024, 5, 29⟩ false = some 300000 := by decide
+example : hoechststrafeCent ⟨2024, 5, 29⟩ true = some 1000000 := by decide
 example : hoechststrafeCent ⟨2024, 5, 28⟩ true = none := by decide
 
 end AustrianLawLean.OoeLuftEG.Register
