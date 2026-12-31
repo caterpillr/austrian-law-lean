@@ -32,6 +32,20 @@
       "dateien": [
         "AustrianLawLean/StmkGewaesserAufsichtG/Bestellung.lean"
       ]
+    },
+    {
+      "kurz": "StmkGewAufsG",
+      "gesetzesnummer": "20000991",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40014606",
+      "hash": "sha256:bb233c04cef3f25fe39909faddce8ebc0734b46218d6cfdf94b2de05cf7eb465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGewaesserAufsichtG/Bestellung.lean"
+      ]
     }
   ]
 }

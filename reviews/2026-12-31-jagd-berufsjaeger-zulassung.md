@@ -1,6 +1,6 @@
 # Review: Berufsjägerprüfung (K-BJPG Kärnten, Berufsjägergesetz Salzburg)
 
-Geprüft gegen die Texte in `state/topics/jagd-besondere-1/` (Krnt-10000049, Slbg-10000774). Die erwarteten Ergebnisse wurden vor dem Lesen der Funktionsrümpfe aus dem Text bestimmt. Nichts wurde mit Lean ausgeführt; die Werte sind von Hand nachgerechnet.
+Geprüft gegen die Texte in den RIS-Texten (Krnt-10000049, Slbg-10000774). Die erwarteten Ergebnisse wurden vor dem Lesen der Funktionsrümpfe aus dem Text bestimmt. Nichts wurde mit Lean ausgeführt; die Werte sind von Hand nachgerechnet.
 `K` = `AustrianLawLean/KrntBJPG/Zulassung.lean`, `S` = `AustrianLawLean/SlbgBJG/Zulassung.lean`, `F` = `AustrianLawLean/Fragen/Berufsjaeger.lean`.
 
 ## Klasse 1: falsches Ergebnis für eine Person
@@ -79,7 +79,7 @@ Keine Eingabe, ob erstreckt wurde. Mit und ohne Bescheid über die Erstreckung h
 
 ## Klasse 4: Stil (nicht in der Zählung)
 
-* `PRUEFBLATT.md`, Abschnitt 4, Zeile `anerkennung`: Für den 11. 1. 2030 steht einmal `erstreckbar`; das Modell und das Beispiel geben `nichtMehrErstreckbar`. Ein Beispiel für den letzten Tag (10. 1. 2030) fehlt.
+* `Prüfblatt`, Abschnitt 4, Zeile `anerkennung`: Für den 11. 1. 2030 steht einmal `erstreckbar`; das Modell und das Beispiel geben `nichtMehrErstreckbar`. Ein Beispiel für den letzten Tag (10. 1. 2030) fehlt.
 * K `wiederholung_nach_drei_nein` beweist nur den Wert 3, nicht jeden Wert ab 3.
 * F `frage_salzburg_wiederholung`: Die Antwort auf „Wann … und wie oft?“ beginnt mit „Nein“.
 
@@ -91,7 +91,7 @@ Zusammenfassung: 17 Befunde (Klasse 1: 6, Klasse 2: 6, Klasse 3: 5)
 |---|---|
 | 1 `AustrianLawLean/SlbgBJG/Zulassung.lean` `neuesRecht`: § 9 Abs 11 Satz 3 | Behoben: neues Recht ab Ausbildungsbeginn 1. 9. 2017 oder Zulassung ab 1. 9. 2022; Beispiele 31. 8. 2022 (offen) und 1. 9. 2022 (zugelassen). |
 | 2 `AustrianLawLean/Fragen/Berufsjaeger.lean` Salzburg-Antritt | Behoben: Antwort nennt die Annahme ohne Kurs- und Forstzeit. |
-| 3 `zeitErfuellt`: Zulassungstag statt Prüfungstag | Nicht behoben, offen (siehe PR.md). Im Kopf und im Prüfblatt als Annahme genannt. |
+| 3 `zeitErfuellt`: Zulassungstag statt Prüfungstag | Nicht behoben, offen (siehe PR-Text). Im Kopf und im Prüfblatt als Annahme genannt. |
 | 4 `jagdbetriebAnerkannt`, § 2 Abs 3 | Docstring korrigiert (außerhalb Salzburgs gleichzuhalten); Entscheidung über die Gleichwertigkeit bleibt Eingabe. |
 | 5 `wiederholungFruehestens`: Tag nach einem Monat | Behoben: der Tag genau einen Monat danach ist `offen`; Beispiel angepasst. |
 | 6 `AustrianLawLean/KrntBJPG/Zulassung.lean` `terminZulaessig`: Klemmung | Behoben: Rückrechnung mit `DatumZurueck.monateZurueck` vom Prüfungstag; Beispiel 30. 11. 2026 / 28. 2. 2027 hinzugefügt. |
@@ -108,4 +108,4 @@ Zusammenfassung: 17 Befunde (Klasse 1: 6, Klasse 2: 6, Klasse 3: 5)
 | 17 Salzburg `wiederholungFruehestens`: „nicht bestanden“ | Nur im Docstring; als Eingabe nicht eingebaut (offen). |
 | Klasse 4: Prüfblatt Grenztage; `wiederholung_nach_drei_nein` | Prüfblatt korrigiert; Satz gilt jetzt für alle n ≥ 3. |
 
-Die COVID-Hemmung 2020 (COVID-19-VwBG) ist in beiden Modulen nicht eingebaut; der Review hat das nicht bemängelt, bleibt aber offen (siehe PRUEFBLATT.md).
+Die COVID-Hemmung 2020 (COVID-19-VwBG) ist in beiden Modulen nicht eingebaut; der Review hat das nicht bemängelt, bleibt aber offen (siehe Prüfblatt).

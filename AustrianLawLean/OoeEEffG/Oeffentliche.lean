@@ -34,7 +34,7 @@ Zitate (Wortlaut der Gesamtfassung):
 * **§ 19 Abs 1 Z 3:** „ab dem 1. Jänner 2030 auch für alle anderen oö. Gemeinden und deren sonstige öffentliche Einrichtungen.“
 * **§ 19 Abs 2:** „Für den Zeitraum vom 11. Oktober 2025 bis zum 31. Dezember 2025 beträgt die Renovierungsquote nach § 6 Abs. 5
   und 7 anteilsmäßig 0,7 %.“
-* **Art. IV** (Inkrafttreten, nicht über die Gesetzesnummer abrufbar, hier umschrieben): ‚Inkrafttreten mit dem auf die Kundmachung im Landesgesetzblatt folgenden Monatsersten‘.
+* **Art. IV** (`LOO40026777`): „Dieses Landesgesetz tritt mit dem seiner Kundmachung im Landesgesetzblatt für Oberösterreich folgenden Monatsersten in Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -44,14 +44,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `quoteErfuellt` prüft nur die Jahresquote gegen diese Fläche; Übertrag des Überschusses, Abs 6, der alternative Ansatz nach Abs 7
   und der anteilige Satz 2025 (§ 19 Abs 2) sind nicht geprüft. Ob ein Überschuss in m² genau zu zählen ist, sagt der Text nicht.
 * § 19 Abs 1 Z 1 gilt ab dem 11. Oktober 2025, also vor dem Inkrafttreten (Monatserster nach der Kundmachung). Der Text ordnet
-  die rückwirkende Geltung an. Nach dem Grundsatz, dass ein Verhalten vor einer Kundmachung nur gilt, wenn die alte Rechtslage es schon
-  verbot (§ 1 Abs 1 VStG), ist die Geltung für Tage vor dem Inkrafttreten `offen` (`sparpflichtGilt`). Das ist eine Lesart; der
-  Wortlaut allein würde `ja` sagen.
+  die rückwirkende Geltung an. Die alte Rechtslage kannte diese Pflicht nicht, alte und neue Fassung antworten für die Tage vor
+  der Kundmachung also verschieden; das Modell gibt dort `offen` (`sparpflichtGilt`). Das ist eine Lesart; der Wortlaut allein
+  würde `ja` sagen.
 * Die Anteile 0,42 % (§ 19 Abs 1 Z 1) und 0,7 % (§ 19 Abs 2) sind Festwerte des Textes. Ihr Rechengang ist nicht angegeben:
   1,9 % · 82/365 ergibt 0,4268 % (0,42 % nur bei Abrundung), 3 % · 82/365 ergibt 0,674 % (0,7 % nur bei Rundung auf eine Stelle).
   Keine einheitliche Rundungsregel passt zu beiden Werten. Das Modell rechnet nicht nach und übernimmt die Festwerte
-  (`einsparsatzAnteilig`, `renovierungsanteilAnteilig`, ohne Rechnung).
-* § 17 Abs 1: Die Strafbarkeit gilt für die Tatbestände der Z 1 bis 10 (Rechenzentren, Fernwärme, Fernkälte, Bewilligungen des § 12) (Rechenzentrum, Fernwärme, Fernkälte). Die Pflichten
+  nicht in eine Rechnung.
+* § 17 Abs 1: Die Strafbarkeit gilt für die Tatbestände der Z 1 bis 10 (Rechenzentren, Fernwärme, Fernkälte, Bewilligungen des § 12, darunter Stromerzeugungs-, Industrie- und Versorgungsanlagen). Die Pflichten
   der §§ 5 und 6 sind dort nicht genannt; ob eine andere Norm eine Strafe vorsieht, steht nicht im Text (siehe Befunde).
 
 ## Geltungsbeginn
@@ -77,6 +77,10 @@ Gelesen: § 19 (Übergangsbestimmungen) vollständig; Art. IV.
 
 ## Annahmen
 
+* „Öffentliche Einrichtung“ (§ 2 Abs 1 Z 40) ist Vorbedingung: neben Land und Gemeinden nur juristische Personen, die zu mehr
+  als der Hälfte von ihnen finanziert und verwaltet werden und nicht gewerblicher oder kommerzieller Art sind. Das Modell prüft
+  das nicht.
+* Gesamtnutzfläche zählt nur konditionierte Flächen (§ 2 Abs 1 Z 26).
 * Die Einwohnerzahl ist die der letzten Volkszählung (§ 19 Abs 1 Schlussteil); sie ist Eingabe, kein fester Wert.
 * Das Kundmachungsdatum liegt im März 2026 (Monatserster 1. April 2026); es ist nicht geprüft.
 * Gebäude sind Eingaben: Nutzfläche in m² und Niedrigstenergie-Status am 1. Jänner 2024 (Pflichtfelder, keine Vorgabe).
@@ -90,7 +94,7 @@ Jede Bestimmung, die nicht gerechnet wird, steht hier mit Grund.
 § 5 Abs 1 „in Summe“: ob jede Einrichtung für sich oder alle zusammen; das Modell rechnet keine Summe.
 § 19 Abs 1 Schlussteil: Zuordnung einer Einrichtung, die mehreren Gemeinden zugehört (durchschnittliche Einwohnerzahl); Eingabe fehlt.
 § 1: Ziele und Zuständigkeit (Abs 1 bis 4), keine Rechnung; Auslegung nach Unionsrecht offen.
-§ 2: Begriffsbestimmungen, nur als Begriff in den gerechneten Stellen.
+§ 2: Begriffsbestimmungen; Z 26 und Z 40 sind Vorbedingungen (Annahmen), die übrigen nur Begriffe.
 § 3: Planung und Politik, keine Rechtsfolge für Einzelne.
 § 4: Gebäudeerwerb und -nutzung, keine Rechnung.
 @nicht-modelliert 20001385/p5/abs2: öffentlicher Verkehr und Anrechnung; Mengen und Zuordnung sind Tatsachen, die dieses Modul nicht erhält.
@@ -123,8 +127,8 @@ Jede Bestimmung, die nicht gerechnet wird, steht hier mit Grund.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 (RIS, Judikatur): „Oö. Energieeffizienzgesetz“ über alle Gerichte: 0 Treffer in den Rechtssätzen
-der Justiz; „EEffG“ beim LVwG: 5 Treffer, alle zum Bundes-EEffG 2014 (§§ 9, 31), nicht zu diesem Landesgesetz. Kein Rechtssatz eingetragen.
+Abgefragt am 31. Dezember 2026 (RIS, Judikatur): „Oö. Energieeffizienzgesetz“ in den Rechtssätzen der Justiz 0 Treffer;
+„EEffG“ beim LVwG: 5 Treffer, alle zum Bundes-EEffG 2014 (§§ 9, 31), nicht zu diesem Landesgesetz. Kein Rechtssatz eingetragen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -165,27 +169,16 @@ def inkrafttreten : Datum := ⟨2026, 4, 1⟩
 
 /-- Gilt die Einsparpflicht des § 5 Abs 1 für den Verpflichteten am Tag `d`? Vor dem Beginn nach § 19 Abs 1 `nein`;
 zwischen Beginn und Inkrafttreten (rückwirkende Pflicht, Kundmachung im März 2026) `offen`; danach `ja`.
-@key 20001385/p5/abs1 @key 20001385/p19/abs1 -/
+@key 20001385/p5/abs1 @key 20001385/p19/abs1/z1 @key 20001385/p19/abs1/z2 @key 20001385/p19/abs1/z3 -/
 def sparpflichtGilt (v : Verpflichteter) (d : Datum) : Wertung.Wertung :=
   if Datum.lt d (beginn v) then .nein
   else if Datum.lt d inkrafttreten then .offen
   else .ja
 
-/-- Einsparsatz nach § 5 Abs 1 in Hundertstelprozent (1,9 % = 190). Festwert, in keiner Rechnung verwendet; die Pflicht selbst
-ist über `sparpflichtGilt` (§ 19) gerechnet. -/
-def einsparsatzHundertstel : Nat := 190
-
-/-- Anteiliger Einsparsatz 11. Oktober bis 31. Dezember 2025 nach § 19 Abs 1 Z 1, in Hundertstelprozent (0,42 % = 42),
-übernommen als Festwert des Textes (siehe Lesarten im Kopf); in keiner Rechnung verwendet. -/
-def einsparsatzAnteilig : Nat := 42
-
-/-- Anteilige Renovierungsquote nach § 19 Abs 2, in Hundertstelprozent (0,7 % = 70), übernommen als Festwert; in keiner
-Rechnung verwendet. -/
-def renovierungsanteilAnteilig : Nat := 70
-
 /-- Gebäude für die Renovierungsquote. Die Tatsachen sind Pflichtfelder ohne Vorgabe. -/
 structure Gebaeude where
-  /-- Gesamtnutzfläche in Quadratmetern, Stand 1. Jänner 2024 (§ 6 Abs 5 Satz 1). -/
+  /-- Gesamtnutzfläche in Quadratmetern (nur konditionierte Flächen, § 2 Abs 1 Z 26), Stand 1. Jänner 2024 (§ 6 Abs 5 Satz 1).
+  Vorbedingung: beheiztes oder gekühltes Gebäude im Eigentum der Einrichtung (§ 6 Abs 1). -/
   nutzflaecheM2 : Nat
   /-- War das Gebäude am 1. Jänner 2024 bereits Niedrigstenergiegebäude (§ 6 Abs 2 Z 1 zweiter Halbsatz)? -/
   niedrigstenergieAm2024 : Bool
@@ -196,14 +189,16 @@ structure Gebaeude where
 def ausgenommenZ1 (g : Gebaeude) : Bool :=
   decide (g.nutzflaecheM2 ≤ 250) || g.niedrigstenergieAm2024
 
-/-- Pflichtfläche: Summe der nicht nach § 6 Abs 2 Z 1 ausgenommenen Gebäude. Abs 2 Z 2 (Wohnbauförderung) muss der Aufrufer
-abziehen; Abs 3 und 4 nicht, denn der Wortlaut bezieht die Quote auf „die Abs. 1 und 2“. @key 20001385/p6/abs5 -/
+/-- Vorbedingung: Die Liste enthält nur beheizte oder gekühlte Gebäude im Eigentum der Einrichtung (§ 6 Abs 1).
+Pflichtfläche: Summe der nicht nach § 6 Abs 2 Z 1 ausgenommenen Gebäude. Abs 2 Z 2 (Wohnbauförderung) muss der Aufrufer
+abziehen; Abs 3 und 4 nicht, denn der Wortlaut bezieht die Quote auf die Fläche „nach den Abs. 1 und 2“. @key 20001385/p6/abs5 -/
 def pflichtflaecheZ1 (gebaeude : List Gebaeude) : Nat :=
   (gebaeude.filter (fun g => !ausgenommenZ1 g)).foldl (fun s g => s + g.nutzflaecheM2) 0
 
 /-- Jahresquote nach § 6 Abs 5 Satz 1 gegen die Pflichtfläche: mindestens 3 % renoviert, als Kreuzmultiplikation
 `3 · Pflicht ≤ 100 · renoviert`. Nicht geprüft: Übertrag des Überschusses (Abs 5 Satz 2 und 3), Abs 6, alternativer Ansatz (Abs 7),
-Satz 2025 (§ 19 Abs 2). Die Funktion sagt deshalb nicht, dass eine Pflicht erfüllt ist, nur dass die Jahresquote hält. @key 20001385/p6/abs5 -/
+Satz 2025 (§ 19 Abs 2). Die Funktion sagt deshalb nicht, dass eine Pflicht erfüllt ist, nur dass die Jahresquote hält; `false` heißt auch nicht, dass
+sie verletzt ist (Übertrag, Abs 6, Abs 7, 2025 nur 0,7 %). @key 20001385/p6/abs5 -/
 def quoteErfuellt (pflicht renoviert : Nat) : Bool :=
   decide (3 * pflicht ≤ 100 * renoviert)
 
@@ -219,7 +214,9 @@ def strafobergrenzeCent (vorteilCent : Option Nat) : Nat :=
   | none => 1000000
   | some v => max 1000000 (2 * v)
 
-/-- § 17 Abs 1 Z 1 bis 10 betreffen Rechenzentren, Fernwärme, Fernkälte und Bewilligungen des § 12, nicht die Pflichten der §§ 5 und 6.
+-- § 17 Abs 1 Z 1 bis 10 betreffen Rechenzentren, Fernwärme, Fernkälte und Bewilligungen des § 12, nicht die Pflichten der §§ 5 und 6.
+
+/-- Die Obergrenze erreicht mindestens das Zweifache des beziffert gezogenen Vorteils.
 @nicht-modelliert 20001385/p17/abs1/z1-10: nur Strafrahmen modelliert; die Tatbestände betreffen andere Betreiber. -/
 theorem strafeObergrenze_ab_zweifach_vorteil (v : Nat) : 2 * v ≤ strafobergrenzeCent (some v) := by
   unfold strafobergrenzeCent
@@ -249,6 +246,8 @@ example : sparpflichtGilt .land ⟨2026, 4, 1⟩ = .ja := by decide
 example : sparpflichtGilt .gemeindeMittel ⟨2026, 12, 31⟩ = .nein := by decide
 example : sparpflichtGilt .gemeindeMittel ⟨2027, 1, 1⟩ = .ja := by decide
 example : sparpflichtGilt .gemeindeUebrige ⟨2029, 12, 31⟩ = .nein := by decide
+example : sparpflichtGilt .gemeindeUebrige ⟨2030, 1, 1⟩ = .ja := by decide
+example : sparpflichtGilt .gemeindeGross ⟨2025, 10, 10⟩ = .nein ∧ sparpflichtGilt .gemeindeGross ⟨2025, 10, 11⟩ = .offen := by decide
 
 example : pflichtflaecheZ1 [⟨250, false⟩, ⟨251, false⟩] = 251 := by decide
 example : pflichtflaecheZ1 [⟨1000, true⟩, ⟨300, false⟩] = 300 := by decide

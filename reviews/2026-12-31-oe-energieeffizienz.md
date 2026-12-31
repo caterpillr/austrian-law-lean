@@ -47,6 +47,6 @@ Der Hauptagent hat die Funde gegen Gesetzestext und Code geprüft, bevor er sie 
 | 11 | Behoben: Fragen nennen Oberösterreich. |
 | 12 | Behoben: Befund „Obergrenze der Strafe“. |
 | 13 | Behoben: Kundmachung nicht mehr als Tatsache im Docstring. |
-| 14 | Offen: Begründungen der Tags für § 5 Abs 3, 5 und § 6 Abs 7, 8 werden in PR.md als schwach geführt. |
+| 14 | Offen: Begründungen der Tags für § 5 Abs 3, 5 und § 6 Abs 7, 8 werden in PR-Text als schwach geführt. |
 | 15 | Offen: zusätzliche Beispiele (Gruppe übrige ab 2030, Gruppe groß am 11.10.2025; Teilquadratmeter) nicht ergänzt. |
 | 16 | Behoben: Rundungsregel im Befund als „keine einheitliche Regel“. |

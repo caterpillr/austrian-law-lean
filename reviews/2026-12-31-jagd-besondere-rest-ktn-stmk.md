@@ -1,5 +1,5 @@
 # Review: K-WSFG, Disziplinarordnung der Steirischen Landesjägerschaft, Stmk. Berufsjägerprüfungsgesetz, Fragen
-Methode: drei Schritte (blind, Modell, Prüfblatt); gelesen: die drei Normtexte, die Rechtssatzdatei, INDEX.md, die Module, das Prüfblatt. Kein Lean-, RIS- oder Webaufruf. § 33 Abs 2 AVG aus allgemeiner Kenntnis (nicht in den Quellen). Module: `KrntWSFG/Fonds.lean` (W), `StmkLJDisziplinar/Disziplin.lean` (D), `StmkBJPG/Zulassung.lean` (B), `Fragen/BerufsjaegerWildschaden.lean` (F).
+Methode: drei Schritte (blind, Modell, Prüfblatt); gelesen: die drei Normtexte, die Rechtssatzdatei, dem Index, die Module, das Prüfblatt. Kein Lean-, RIS- oder Webaufruf. § 33 Abs 2 AVG aus allgemeiner Kenntnis (nicht in den Quellen). Module: `KrntWSFG/Fonds.lean` (W), `StmkLJDisziplinar/Disziplin.lean` (D), `StmkBJPG/Zulassung.lean` (B), `Fragen/BerufsjaegerWildschaden.lean` (F).
 
 ## Funde
 | Nr | Datei, Deklaration | Kl. | Stelle | Modell | Gesetz |
@@ -70,9 +70,9 @@ Das Paket wurde nach dem Review verkleinert: die Disziplinarordnung der Landesj�
 | 15 | 29. Februar als Lesart im Dateikopf markiert |
 | 16 | Befund zur Richtlinienfrist umformuliert (das Gesetz macht die Frist selbst zur Voraussetzung) |
 | 17 | Lesart für `schadensTag` im Dateikopf und im Feld |
-| 18 | Frage nennt die schriftliche Meldung; die Ablehnung wegen fehlendem Rechtsanspruch steht im Befund (teilweise erledigt, siehe PR.md) |
+| 18 | Frage nennt die schriftliche Meldung; die Ablehnung wegen fehlendem Rechtsanspruch steht im Befund (teilweise erledigt, siehe PR-Text) |
 | 21 | § 5a Abs 2 und 3 unter „Nicht modelliert“ mit Wirkung auf Z 4 |
-| 22 | Umlaufbeschluss (§ 8 Abs 6) unter „Nicht modelliert“ und in der Beschreibung von `beschluss`; die Stimmenzahl über den Anwesenden ist offen (PR.md) |
+| 22 | Umlaufbeschluss (§ 8 Abs 6) unter „Nicht modelliert“ und in der Beschreibung von `beschluss`; die Stimmenzahl über den Anwesenden ist offen (PR-Text) |
 | 23 | Titel ohne „Berufsbezeichnung“ |
 | 26 | Satz zur Ausbildung ohne Irreführung („nein“ ist möglich) |
 

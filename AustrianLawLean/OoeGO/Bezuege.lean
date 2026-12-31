@@ -35,7 +35,7 @@ Die heutigen Sätze gelten seit 1. Oktober 2021 und nur für Mandatarinnen und M
 Wahl 2021 angelobt wurden (LGBl. Nr. 92/2018, Art III Abs 3; LGBl. Nr. 16/2019, Art II Abs 2; davor `LOO40019371` mit anderen
 Sätzen, etwa 13 % und 9 % in Gemeinden bis 1 000 Einwohner und höchstens 50 % nach Abs 3). Die Funktionen nehmen den Stichtag
 (Abs 5, 6 und 8) bzw. dazu die Tatsache `angelobtAb2021` (Abs 2 bis 4) und antworten sonst mit `none`. `vizeProzent`,
-`auszahlung` und die Monatsersten sind reine Rechenschritte ohne Stichtag; die Alt-Regel für Abs 5, 6 und 8 ist nicht anders, weil
+`auszahlung`, die Monatsersten, `verzicht` und `verzichtOhneWiderruf` sind reine Rechenschritte ohne Stichtag; die Alt-Regel für Abs 5, 6 und 8 ist nicht anders, weil
 Art III Abs 3 nur Abs 2, 3, 4 und 6a alt weitergelten lässt.
 
 ## Rechtsprechung

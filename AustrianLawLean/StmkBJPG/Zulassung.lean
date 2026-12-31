@@ -21,8 +21,7 @@ Zitate (wörtlich, gekürzt):
 * **§ 2 Z 3:** „Zuverlässigkeit und“
 * **§ 2 Z 4:** „ordnungsgemäßer Abschluss der Berufsjägerausbildung entsprechend der von der Steirischen Landesjägerschaft erlassenen
   Berufsjäger Ausbildungsordnung.“
-* **§ 2 Schlussteil:** Die Aufzählung „folgende Voraussetzungen erfüllen:“ verlangt alle vier Punkte zugleich. Die Markierung im
-  RIS-Text (Schlussteil) ist kein Gesetzesinhalt und wird nicht zitiert.
+* **§ 2 (Aufzählung):** „folgende Voraussetzungen erfüllen:“ verlangt alle vier Punkte zugleich.
 * **§ 3 Abs 1:** „Die Prüfung findet mindestens einmal jährlich vor der von der Landesregierung bestellten Prüfungskommission statt.“
 * **§ 5 Abs 2:** „Die Landesregierung wird ermächtigt, die Prüfungsgebühr bis zu einem Betrage von EUR 15,– festzusetzen.“
 
@@ -35,7 +34,7 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   der Landesjägerschaft ist nicht im RIS, deshalb kann Z 4 nur `offen` oder durch eine Auskunft `ja` sein.
 * **Ja heißt nur: keine Voraussetzung fehlt.** Die Zulassung selbst ist eine Entscheidung; der Wortlaut sagt nicht, dass jede
   erfüllte Voraussetzung zur Zulassung zwingt. Das Ergebnis `ja` ist deshalb keine Zusage.
-* **Gebühr (§ 5 Abs 2):** Die Obergrenze in Cent (1 500). Der festgesetzte Betrag steht in einer Verordnung, die hier nicht gelesen ist.
+* **Gebühr (§ 5 Abs 2):** Die Obergrenze in Cent (1 500). Die Berufsjägerprüfungs-Verordnung (20000927, § 6 Abs 1) setzt die Prüfungstaxe auf 15 Euro fest; sie ist nicht modelliert.
 
 ## Geltungsbeginn
 
@@ -53,7 +52,7 @@ Keine.
 
 ## Befunde
 
-* Die Voraussetzungen des § 2 gelten alle zugleich (Schlussteil). Fehlt eine fest, ist die Zulassung ausgeschlossen, auch wenn andere
+* Die Voraussetzungen des § 2 gelten alle zugleich. Fehlt eine fest, ist die Zulassung ausgeschlossen, auch wenn andere
   Wertungen offen sind (`voraussetzungen`: feststehend schlägt offen).
 * Vor dem 25. Juli 2008 gilt eine frühere Fassung des § 2, die hier nicht gelesen ist. Für Zulassungen vor diesem Tag ist das Ergebnis
   deshalb `offen`, auch wenn die Eingaben eindeutig sind.
@@ -62,6 +61,10 @@ Keine.
 
 ## Nicht modelliert
 
+* Berufsjägerprüfungs-Verordnung (20000927): Gesuch um Zulassung bis 1. Juni des Prüfungsjahres mit Beilagen (§ 1 Abs 1), Entscheidung
+  des Vorsitzenden und Berufung binnen zwei Wochen (§ 1 Abs 2), Wiederholung nur einmal und frühestens nach einem Jahr (§ 4 Abs 2),
+  Prüfungstaxe 15 Euro (§ 6 Abs 1).
+* § 3 Abs 1 (mindestens ein Prüfungstermin jährlich).
 * § 1 Abs 2 (Bestätigung und Beeidigung als Jagdschutzorgan nach § 34 Steiermärkisches Jagdgesetz 1986): Verweis, nicht gelesen.
 * § 2 Z 4 (Berufsjäger-Ausbildungsordnung): nicht im RIS. Der Abschluss der Ausbildung ist eine Eingabe; `nein` ist möglich und im Beispiel benutzt.
 * § 3 Abs 2 (Zusammensetzung der Prüfungskommission) und § 4 (Prüfungsstoff): Organisation beziehungsweise Stoffliste ohne Rechtsfolge
@@ -74,6 +77,8 @@ Keine.
   eigenes Gesetz, nicht gelesen. Die Anerkennung auch von Ausbildungen aus anderen Bundesländern kann Z 4 berühren; das Modell nimmt Z 4 als Eingabe.
 * § 6a (Personenbezogene Bezeichnungen) und § 7 (Inkrafttreten der Novellen): ohne eigene Rechtsfolge.
 -/
+
+-- Modultabelle: §§ 2, 5 Steiermärkisches Berufsjägerprüfungsgesetz (Voraussetzungen, Gebührengrenze) | `bjpg_zu_jung_nein`
 
 namespace AustrianLawLean.StmkBJPG
 

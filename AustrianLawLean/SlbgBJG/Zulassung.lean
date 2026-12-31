@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 31. Dezember 2026 (Text im Zwischenspeicher, Abruf über `ris_gate.py`).
+Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 31. Dezember 2026.
 Fassung: § 2 (`LSB40019345`), § 3 (`LSB40019346`), § 6 (`LSB40016124`), § 7 (`LSB40019476`), § 9 (`LSB40023009`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
@@ -34,14 +34,17 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 
 Annahmen (Lesarten, im Modell ausdrücklich):
 * **Stichtag der Ausbildung:** Nach § 9 Abs 11 gelten die Bestimmungen der Fassung seit 1. September 2017 für Ausbildungen, die ab
-  diesem Tag begonnen werden. Für früher begonnene Ausbildungen gibt das Modell `offen` aus (die alte Fassung ist hier nicht
-  geprüft).
+  diesem Tag begonnen werden. Für früher begonnene Ausbildungen gibt das Modell bei einer Zulassung bis 31. August 2022 `offen` aus
+  (die alte Fassung ist hier nicht geprüft); ab 1. September 2022 wendet es die neuen Bestimmungen an (§ 9 Abs 11).
 * **Anrechnung (Schlussteil zu § 2 Abs 1):** Kurszeit wird voll angerechnet, Forstzeit höchstens zwölf Monate. Die Anrechnung zählt
   nur zur dreijährigen Ausbildungszeit (Lesart).
 * **Ende der Ausbildungszeit:** Beginn der Verwendung plus 36 Monate, verkürzt um die Anrechnung (`ausbildungsEnde`, `Datum.plusMonate`).
   Das Ende ist ein Tag der Ausbildung und kein Fristende; eine Verschiebung auf einen Werktag wird nicht angewandt.
 * **Früherer Antritt (lit h, Satz 2):** „frühestens sechs Monate vor dem Ende“ ist `DatumZurueck.monateZurueck ende 6`; mit Zustimmung
-  oder Ende des Dienstverhältnisses ist der Antritt ab diesem Tag zulässig. Der Zulassungstag ist zugleich der Prüfungstag (Annahme).
+  oder Ende des Dienstverhältnisses ist der Antritt ab diesem Tag zulässig. Maßgeblich ist der Prüfungstag (`pruefungstag`, „abgelegt
+  werden“), nicht der Tag der Zulassungsentscheidung, die vorher ergeht (§ 3 Abs 4).
+* **Dauer der Verwendung (lit h):** Neben dem Kalender verlangt das Modell die tatsächlich absolvierten Monate (`verwendungsMonate`):
+  36 abzüglich der Anrechnung, beim früheren Antritt sechs weniger (Lesart).
 * **Ablehnung (§ 3 Abs 4):** Die Ablehnung ist nur zulässig, wenn eine Voraussetzung fehlt. Ist keine Voraussetzung feststehend
   fehlend, aber eine Wertung offen, bleibt die Ablehnung `offen`.
 * **Wiederholung (§ 6 Abs 6):** Der Monat wird ab dem Prüfungstag gerechnet (`Datum.plusMonate`). Die Wiederholung ist nur einmal
@@ -63,9 +66,11 @@ Keine.
 
 ## Befunde
 
-* Fehlt eine Voraussetzung des § 2 Abs 1 feststehend, ist die Zulassung `nichtZugelassen`, auch wenn Wertungen offen sind (`zulassungW` mit `und`).
+* Im neuen Recht ist die Zulassung `nichtZugelassen`, wenn eine Voraussetzung des § 2 Abs 1 feststehend fehlt, auch wenn Wertungen offen sind (`zulassungW` mit `und`).
 * Die Forstzeit wird nur bis zwölf Monate angerechnet: Ohne Kurs endet die Ausbildungszeit bei 24 Monaten Forstzeit 24 Monate nach Beginn (mit drei Monaten Kurs 21 Monate),
-  nicht früher (Beispiel `ausbildungsEnde`, Satz `anrechnung_forst_hoechstens_zwoelf`).
+  nicht früher (Beispiel zu `ausbildungsEnde`).
+* Kalenderzeit allein genügt nicht: Wer auch mit dem früheren Antritt zu wenige Monate Verwendung hat, ist nicht zuzulassen
+  (`verwendung_zu_kurz_nein`).
 * Die Ablehnung der Zulassung ist nicht zulässig, wenn alle Voraussetzungen erfüllt sind (`ablehnung_alles_erfuellt`).
 * Nach einer Wiederholung ist keine weitere nach § 6 Abs 6 zulässig (`wiederholung_nur_einmal`).
 
@@ -75,13 +80,13 @@ Gelesen: § 9 Abs 1 bis 13 mit den Inkraftsetzungen: 1. Jänner 1994 (Abs 1); 1.
 § 3 Abs 2, § 4 Abs 1, § 5 Abs 2, § 6 Abs 6 und § 8 (Abs 10); 1. September 2017 für § 2 Abs 1, § 3 Abs 3 und 4 sowie § 7 Abs 2 und 3
 (Abs 11), mit dem Übergang: „die Bestimmungen finden, soweit nicht Abweichendes geregelt ist, auf jene Ausbildungen Anwendung, die ab dem
 1. September 2017 begonnen werden“. Die Regeln dieses Moduls gelten für Ausbildungen, die ab 1. September 2017 begonnen werden
-(`neuesRecht`); für frühere Ausbildungen ist das Ergebnis `offen`. Die Wiederholung nach § 6 Abs 6 gilt seit 1. Juni 2014; die Befristung
+und außerdem für Zulassungen ab 1. September 2022 (`neuesRecht`); sonst ist das Ergebnis `offen`. Die Wiederholung nach § 6 Abs 6 gilt seit 1. Juni 2014; die Befristung
 nach § 7 Abs 3 und 3a wird für Bescheide ab 1. September 2017 angewandt (Lesart); davor `offen`.
 
 ## Nicht modelliert
 
 * § 1 Abs 1: Bestellung als Jagdschutzorgan nur nach vollständig absolvierter Verwendung. Das Modell prüft die Zulassung, nicht die Bestellung; der frühere Antritt ist deshalb keine Bestellung. § 1 Abs 2 und 3 (hauptberufliche Tätigkeit, Berufsbezeichnung): nicht gerechnet.
-* § 2 Abs 2 bis 4 (Anerkennung des Jagdbetriebs, Widerruf, Betriebe außerhalb des Landes): Verwaltungsentscheidung der Jägerschaft; § 2 Abs 4 entfallen.
+* § 2 Abs 2 (Anerkennung des Jagdbetriebs und Widerruf): Verwaltungsentscheidung der Jägerschaft; § 2 Abs 3 (Betriebe außerhalb des Landes) geht in die Eingabe `jagdbetriebAnerkannt` ein; § 2 Abs 4 ist entfallen.
 * § 3 Abs 1, Abs 3 (Unterlagen als solche, Form des Ansuchens): Beilagen ohne eigene Rechtsfolge außer der Frist nach Abs 2.
 * § 4 (Prüfungsgegenstände) und § 5 (Prüfungskommission): Stoff und Besetzung.
 * § 6 Abs 1 bis 5, 7 und 8 (Rücktritt, Ablegung, Ergebnis, Niederschrift, Entschädigung): Prüfungsablauf; das Prüfungsergebnis ist Sache der Kommission.
@@ -93,7 +98,7 @@ nach § 7 Abs 3 und 3a wird für Bescheide ab 1. September 2017 angewandt (Lesar
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 6 Abs 6, 7 Abs 3 und 3a Salzburger Berufsjägergesetz: Zulassung und Ausbildungszeit, Anrechnung, Ablehnung, Wiederholung, Befristung der Anerkennung | `ablehnung_alles_erfuellt`, `wiederholung_nur_einmal`
+-- Modultabelle: §§ 2, 3, 6 Abs 6, 7 Abs 3 und 3a Salzburger Berufsjägergesetz: Zulassung und Ausbildungszeit, Anrechnung, Ablehnung, Wiederholung, Befristung der Anerkennung | `verwendung_zu_kurz_nein`
 
 namespace AustrianLawLean.SlbgBJG.Zulassung
 
@@ -128,6 +133,10 @@ structure Bewerber where
   geburt : Datum
   /-- Tag der Entscheidung über die Zulassung (Lesart). -/
   zulassungstag : Datum
+  /-- Tag der Prüfung (§ 2 Abs 1 lit h: „abgelegt werden“). -/
+  pruefungstag : Datum
+  /-- Bis zum Prüfungstag tatsächlich absolvierte Monate der Verwendung (§ 2 Abs 1 lit h). -/
+  verwendungsMonate : Nat
   /-- Beginn der Ausbildung (§ 9 Abs 11). -/
   ausbildungsbeginn : Datum
   /-- Beginn der dreijährigen Verwendung im anerkannten Jagdbetrieb (§ 2 Abs 1 lit h). -/
@@ -165,7 +174,7 @@ structure Wertungen where
 /-- Stichtag der Ausbildungen nach dem neuen Recht (§ 9 Abs 11). -/
 def ausbildungStichtag : Datum := ⟨2017, 9, 1⟩
 
-/-- Neues Recht: Ausbildung ab 1. September 2017, oder Zulassung ab 1. September 2022 (§ 9 Abs 11 Satz 3). -/
+/-- Neues Recht: Ausbildung ab 1. September 2017, oder Zulassung ab 1. September 2022 (§ 9 Abs 11 Satz 4). -/
 def neuesRecht (b : Bewerber) : Bool :=
   Datum.le ausbildungStichtag b.ausbildungsbeginn || Datum.le ⟨2022, 9, 1⟩ b.zulassungstag
 
@@ -180,11 +189,12 @@ def anrechnung (b : Bewerber) : Nat := b.kursMonate + min b.forstMonate 12
 def ausbildungsEnde (b : Bewerber) : Datum :=
   Datum.plusMonate b.verwendungsbeginn (36 - anrechnung b)
 
-/-- § 2 Abs 1 lit h: die Ausbildungszeit ist am Zulassungstag abgelaufen, oder bei vorzeitigem Ende (Zustimmung des
-Dienstgebers oder Ende des Dienstverhältnisses) höchstens sechs Monate davor (siehe Kopf). -/
+/-- § 2 Abs 1 lit h: die Verwendung dauert drei Jahre abzüglich der Anrechnung, und die Ausbildungszeit ist am Prüfungstag
+abgelaufen; bei Zustimmung des Dienstgebers oder Ende des Dienstverhältnisses darf die Prüfung bis zu sechs Monate davor liegen. -/
 def zeitErfuellt (b : Bewerber) : Bool :=
-  Datum.le (ausbildungsEnde b) b.zulassungstag
-    || (b.vorzeitig && Datum.le (DatumZurueck.monateZurueck (ausbildungsEnde b) 6) b.zulassungstag)
+  (Datum.le (ausbildungsEnde b) b.pruefungstag && decide (36 - anrechnung b ≤ b.verwendungsMonate))
+    || (b.vorzeitig && Datum.le (DatumZurueck.monateZurueck (ausbildungsEnde b) 6) b.pruefungstag
+      && decide (36 - anrechnung b - 6 ≤ b.verwendungsMonate))
 
 /-- Alle Tatsachen des § 2 Abs 1 (lit a bis j, ohne lit c, d, g). -/
 def tatsachenErfuellt (b : Bewerber) : Bool :=
@@ -237,7 +247,8 @@ def anerkennung (befristungAnwendbar : Bool) (rechtskraft tag : Datum) (nachweis
 
 /-- Ein Bewerber, der alle Tatsachen erfüllt (Ausbildungsbeginn 2018, Verwendung ab 1. Dezember 2023, Kurs drei Monate). -/
 def beispielBewerber : Bewerber :=
-  { geburt := ⟨2008, 12, 31⟩, zulassungstag := ⟨2026, 12, 31⟩, ausbildungsbeginn := ⟨2018, 9, 1⟩,
+  { geburt := ⟨2008, 12, 31⟩, zulassungstag := ⟨2026, 12, 31⟩, pruefungstag := ⟨2027, 1, 31⟩,
+    verwendungsMonate := 36, ausbildungsbeginn := ⟨2018, 9, 1⟩,
     verwendungsbeginn := ⟨2023, 12, 1⟩, kursMonate := 3, forstMonate := 0, vorzeitig := false, tagebuch := true,
     ausbildungAbgeschlossen := true, jagdbetriebAnerkannt := true, staatsbuergerschaft := true,
     schulpflicht := true, jagdpruefung := true, schiesspruefung := true }
@@ -245,10 +256,12 @@ def beispielBewerber : Bewerber :=
 example : alterErfuellt beispielBewerber = true := by decide
 example : alterErfuellt { beispielBewerber with zulassungstag := ⟨2026, 12, 30⟩ } = false := by decide
 
-/-- Verwendung ab 1. Juni 2024, ohne Anrechnung: das Ende ist der 1. Juni 2027, sechs Monate davor der 1. Dezember 2026. -/
-example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := false } = false := by decide
-example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := true } = true := by decide
-example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := true, zulassungstag := ⟨2026, 11, 30⟩ } = false := by decide
+/-- Verwendung ab 1. Juni 2024, drei Monate Kurs: die Ausbildungszeit endet am 1. März 2027, sechs Monate davor am 1. September 2026. -/
+example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := true, pruefungstag := ⟨2026, 9, 1⟩ } = true := by decide
+example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := true, pruefungstag := ⟨2026, 8, 31⟩ } = false := by decide
+example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := false, pruefungstag := ⟨2026, 9, 1⟩ } = false := by decide
+/-- Abgebrochene Verwendung: ein Monat genügt auch beim früheren Antritt nicht. -/
+example : zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 1, vorzeitig := true } = false := by decide
 
 /-- Die Forstzeit wird nur bis zwölf Monate angerechnet: ab 1. Januar 2020 endet die Ausbildungszeit am 1. Januar 2022 (24 Monate Forst
 ergeben 12 angerechnete Monate, nicht 24). -/
@@ -276,6 +289,19 @@ example : anerkennung true ⟨2027, 1, 10⟩ ⟨2030, 1, 11⟩ false = .nichtMeh
 example : anerkennung true ⟨2027, 1, 10⟩ ⟨2030, 1, 11⟩ true = .unbefristet := by decide
 example : anerkennung false ⟨2027, 1, 10⟩ ⟨2030, 1, 11⟩ false = .keineBefristung := by decide
 example : anerkennung true ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ false = .offen := by decide
+
+/-- § 2 Abs 1 lit h: Fehlen auch mit dem früheren Antritt Monate der Verwendung, ist im neuen Recht nicht zuzulassen, was immer
+die Wertungen sagen. -/
+theorem verwendung_zu_kurz_nein (b : Bewerber) (w : Wertungen) (hn : neuesRecht b = true)
+    (h : b.verwendungsMonate < 36 - anrechnung b - 6) : zulassung b w = .nichtZugelassen := by
+  have h1 : ¬ 36 - anrechnung b ≤ b.verwendungsMonate := by omega
+  have h2 : ¬ 36 - anrechnung b - 6 ≤ b.verwendungsMonate := by omega
+  have hz : zeitErfuellt b = false := by simp [zeitErfuellt, h1, h2]
+  have ht : tatsachenErfuellt b = false := by simp [tatsachenErfuellt, hz]
+  unfold zulassung zulassungW voraussetzungen
+  rw [ht, ite_eq_left hn]
+  rcases w with ⟨e, v, f⟩
+  cases e <;> cases v <;> cases f <;> rfl
 
 /-- § 3 Abs 4: ist alles erfüllt, darf die Zulassung nicht verweigert werden. -/
 theorem ablehnung_alles_erfuellt (b : Bewerber) (w : Wertungen) (hf : tatsachenErfuellt b = true)

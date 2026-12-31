@@ -39,8 +39,8 @@ theorem frage_vize :
 theorem frage_sitzungsgeld :
     Bezuege.sitzungsgeldHoeheZulaessig 300000 12000 ⟨2027, 1, 1⟩ = some false := by decide
 
-/-- **Frage:** Sie wollen in Oberösterreich auf Ihr Sitzungsgeld verzichten und haben die Erklärung am 10. März 2027 im Gemeindeamt
-abgegeben. Die Landesregierung hat sie am 15. März bekommen und nichts entschieden. Wirkt der Verzicht schon im April?
+/-- **Frage:** Sie wollen in Oberösterreich auf Ihr Sitzungsgeld verzichten und haben die schriftliche, begründete Erklärung samt Unterlagen am
+10. März 2027 im Gemeindeamt abgegeben. Die Landesregierung hat sie am 15. März bekommen und nichts entschieden. Wirkt der Verzicht schon im April?
 **Antwort:** Ja, er wirkt ab 1. April, ist aber bis zum Ablauf der vier Wochen der Landesregierung noch schwebend (§ 34 Oö.
 Gemeindeordnung). -/
 theorem frage_gemeindeorganeoberoesterreich_verzicht :
@@ -55,7 +55,7 @@ theorem frage_gemeindeorganeoberoesterreich_beschlussfaehig :
     Geschaeftsgang.ausschussBeschlussfaehig true 4 8 ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Sie sind Gemeinderat in Oberösterreich und haben dem Bürgermeister am 4. Jänner 2027 eine schriftliche Anfrage
-gestellt. Bis 4. März findet keine Gemeinderatssitzung statt. Muss er schriftlich antworten?
+in einer Angelegenheit des eigenen Wirkungsbereichs gestellt. Bis 4. März findet keine Gemeinderatssitzung statt. Muss er schriftlich antworten?
 **Antwort:** Ja, bis zum Ablauf der zwei Monate muss er schriftlich antworten oder die Nichtbeantwortung schriftlich begründen
 (§ 63a Oö. Gemeindeordnung). -/
 theorem frage_anfrage :

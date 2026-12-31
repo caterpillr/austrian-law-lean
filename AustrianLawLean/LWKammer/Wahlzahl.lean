@@ -2,7 +2,7 @@
 # Wahlzahl und Mandatsverteilung in den Wahlordnungen der Landarbeiter- und Landwirtschaftskammern (gemeinsamer Baustein)
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 31. Dezember 2026, CC BY 4.0. Die Methode steht in zwei Wahlordnungen
-gleichlautend, so dass sie hier einmal gebaut ist:
+inhaltsgleich, so dass sie hier einmal gebaut ist:
 * NÖ Landarbeiterkammer-Wahlordnung (Gesetzesnummer `20001043`): § 60 Abs 1 bis 3 (`LNO40011830`) mit 40 Mandaten nach § 59;
 * Oö. Landwirtschaftskammerwahlordnung 1973 (Gesetzesnummer `10000102`): § 39 Abs 2 bis 5 (`LOO12001241`) mit 35 Mandaten nach § 39 Abs 3.
 
@@ -18,8 +18,8 @@ Zitate (wörtlich aus dem RIS):
 ## Geltungsbeginn
 
 Die Methode hat keinen eigenen Geltungsbeginn: die Wahlordnungen rufen sie mit ihrer Fassung auf (NÖ § 60 seit 1. Jänner 2015
-unverändert, Oö § 39 seit 1973 unverändert). Die Aufrufer geben die Tage und die Fassung an (`NOeLAKWO.Wahl.mandateAm`,
-`OoeLWKWO.Wahl.mandateAm`).
+unverändert, Oö § 39 seit 1973 unverändert). `NOeLAKWO.Wahl.mandateAm` nimmt den Wahltag entgegen, `OoeLWKWO.Wahl.mandateAm`
+keinen (§ 39 seit 1973 unverändert).
 
 Die Methode ist die Lesart der Wortfolge, die das Modell rechnet: Die Wahlzahl ist die `n`-größte Zahl unter allen Summen und
 Teilzahlen `s / k` mit `k ≤ n`. Dass `k ≤ n` genügt, folgt daraus, dass die Teilzahlen `s / 1, …, s / (k − 1)` einer Partei alle größer

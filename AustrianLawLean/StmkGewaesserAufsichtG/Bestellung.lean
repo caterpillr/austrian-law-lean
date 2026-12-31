@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: Gewässeraufsichtsorgane (Steiermark), Gesetzesnummer `20000991`, RIS, geltende Fassung am 31. Dezember 2026:
-§ 2 (`LST40014605`), § 3 (ohne Stand-Eintrag, seit 27. Mai 1987), § 7 (`LST40014610`), jeweils seit dem 27. Mai 1987; das RIS führt für diese
+§ 2 (`LST40014605`), § 3 (`LST40014606`, seit 27. Mai 1987), § 7 (`LST40014610`), jeweils seit dem 27. Mai 1987; das RIS führt für diese
 Bestimmungen keine frühere Fassung auf.
 
 Wortlaut (Auszug, Fassung vom 31. Dezember 2026):
@@ -36,7 +36,7 @@ Die Bestimmungen §§ 2, 3 und 7 gelten in der gelesenen Fassung seit dem 27. Ma
 ## Nicht modelliert
 
 * § 1: Bestellung nur auf Antrag einer der genannten Körperschaften und Unternehmen; die Eingabe `antragsberechtigt` nimmt den Antrag als Tatsache. Die Bestellung selbst ist Verfahren der Landesregierung.
-* § 2 Abs 1: (lit c) körperliche und geistige Eignung (§ 3 Abs. 1)“ als Wertung `eignung`; das Modell prüft die Eignung nicht.
+* § 2 Abs 1 lit c: die körperliche und geistige Eignung (§ 3 Abs 1) ist die Wertung `eignung`; das Modell prüft sie nicht.
 * § 3 Abs 1: Kenntnisnachweis nach den vier Punkten lit a bis d; die Wertung `kenntnisse` ist Eingabe.
 * § 4: Angelobung nach Anlage A (Verfahren).
 * § 5: Dienstausweis nach Anlage 1 (Ausstattung, keine Rechtsfolge im Modell).
@@ -44,7 +44,8 @@ Die Bestimmungen §§ 2, 3 und 7 gelten in der gelesenen Fassung seit dem 27. Ma
 * @nicht-modelliert 20000991/p7/abs2: Einziehung von Ausweis und Abzeichen nach dem Verlust.
 * § 8: Kartei der Organe (Verwaltung).
 * § 9 Abs 1: Verordnung des Bundesministeriums für Land- und Forstwirtschaft (organisationsrechtlich, Außerkrafttreten).
-* § 9 Abs 2: Bundesbestellte Organe verloren ihre Funktion mit 30. März 1987; die Wiederbestellung ohne Kenntnisnachweis steht im Gesetz. Der Stichtag liegt vor dem Geltungsbeginn; kein Rechenschritt im Modell.
+* § 9 Abs 2: Bundesbestellte Organe verloren ihre Funktion mit 30. März 1987; bei ihrer Wiederbestellung kann vom Nachweis der
+  Kenntnisse abgesehen werden (Ermessen, ohne Frist). Für sie ist `kenntnisse` höchstens mit `.offen`, nicht mit `.nein` einzugeben.
 * Anlage 1: Muster des Dienstausweises (Vordruck).
 * Anlage 2: Muster des Dienstabzeichens (Vordruck).
 
@@ -121,7 +122,8 @@ structure Bewerber where
 def ausgeschlossen (b : Bewerber) : Bool :=
   b.verurteilungen.any verurteilungAusschluss || uebertretungAusschluss b.uebertretungen
 
-/-- § 3 Abs 1 und 2: Der Kenntnisnachweis. Entfällt er wegen einer Prüfung im Wasserbau (`ja`), sonst die Wertung der Kenntnisse. -/
+/-- § 3 Abs 1 und 2: Der Kenntnisnachweis. Entfällt er wegen einer Prüfung im Wasserbau (`ja`), sonst die Wertung der Kenntnisse. 
+    @key 20000991/p3/abs2 -/
 def kenntnisNachweis (b : Bewerber) : Wertung :=
   if b.baudienstPruefung then ja
   else b.kenntnisse

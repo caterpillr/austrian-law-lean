@@ -11,7 +11,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Vorfassung (`L
 ist nicht gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2017 `keinBetragErfasst` aus; die Beträge sind Eingaben.
 
 * **§ 57 Abs 1:** Von sozialversicherten Patienten der allgemeinen Gebührenklasse, deren Anstaltspflege „zur Gänze (ohne
-  Selbstbehalt)“ durch Gebührenersätze getragen wird, ist „ein Aufenthaltskostenbeitrag in der Höhe von 3,63 Euro pro
+  Selbstbehalt)“ durch Gebührenersätze oder durch Entgelte einer Körperschaft öffentlichen Rechts mit Krankenfürsorge für
+  ihre Bediensteten getragen wird, ist „ein Aufenthaltskostenbeitrag in der Höhe von 3,63 Euro pro
   Verpflegstag einzuheben“. Die Höchstdauer ist „höchstens 28 Kalendertage in jedem Kalenderjahr“; der Aufnahme- und der
   Entlassungstag zählen mit.
 * **§ 57 Abs 2:** Ausgenommen sind Personen, für die schon ein Kostenbeitrag nach anderen bundesgesetzlichen Regelungen
@@ -19,16 +20,16 @@ ist nicht gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2017 `keinBet
   Niederkunft), Personen, die nachweislich von der Rezeptgebühr befreit sind, und Organspende. Die Fälle sind hier eine
   einzige Tatsache (`ausgenommen`); der Aufrufer prüft, welcher zutrifft.
 * **§ 57 Abs 4:** Zusätzlich ist „für jeden Verpflegstag, für den ein Aufenthaltskostenbeitrag eingehoben wird“ ein Beitrag
-  von 1,45 Euro einzuheben. Er zählt dieselben Tage wie Abs 1 (ohne eigene Höchstdauer, die Abs 1 begrenzt).
+  von 1,45 Euro einzuheben. Er zählt dieselben Tage wie Abs 1 (die Höchstdauer des Abs 1 begrenzt ihn mit).
 * **§ 57 Abs 5:** Von sozialversicherten Patienten der allgemeinen Gebührenklasse und von Patienten der Sonderklasse ist
   zusätzlich ein Beitrag von 0,73 Euro je Verpflegstag einzuheben, höchstens 28 Kalendertage je Kalenderjahr mit eigener
-  Zählung. Im Text steht vor dem Betrag eine Ziffer, die wahrscheinlich ein beschädigtes Zeichen oder ein Fußnotenzeichen
-  der Textfassung ist; gerechnet wird mit 0,73 Euro, die Kundmachung ist zu prüfen. Wer nach Abs 2 ausgenommen ist, zahlt auch
+  Zählung. Im RIS-Text steht vor dem Betrag eine einzelne Ziffer 2, vermutlich ein beschädigtes Eurozeichen; gerechnet wird mit
+  0,73 Euro. Wer nach Abs 2 ausgenommen ist, zahlt auch
   diesen Beitrag nicht.
 * **§ 57 Abs 7:** Die Beiträge nach Abs 1, 4 und 5 sind für Personen, die das 18. Lebensjahr noch nicht vollendet haben,
   nicht einzuheben.
 
-Die Beträge sind Eingaben je Jahr: Der Betrag des Abs 1 wird nach Abs 3 jährlich angepasst und kundgemacht; die Textfassung
+Eingabe je Jahr ist nur der Betrag des Abs 1: Er wird nach Abs 3 jährlich angepasst und kundgemacht; die Textfassung
 nennt nur den Ausgangsbetrag (`satzGesetz`). Die Beträge der Abs 4 und 5 sind in der Textfassung fest und werden nicht
 angepasst.
 
@@ -55,8 +56,8 @@ Keine Entscheidung legt eine Lesart des § 57 fest; das Modell folgt dem Wortlau
 * **Ohne Deckung zur Gänze zahlt ein sozialversicherter Patient der allgemeinen Klasse nur den Beitrag des Abs 5
   (`kaernten_selbstbehalt_nur_fuenf`).** Bei drei Tagen sind das 2,19 Euro; der Aufenthaltskostenbeitrag und der Beitrag des
   Abs 4 fallen nicht an. Das folgt aus der Lesart oben.
-* **Die Höchstdauer gilt je Beitrag mit getrennter Zählung: `vorher` für Abs 1 und Abs 4, `vorher5` für Abs 5
-  (`kaernten_hoechstdauer`).**
+* **Zwei getrennte Zähler: `vorher` für Abs 1 und Abs 4, `vorher5` für Abs 5 (`kaernten_hoechstdauer` und das Beispiel
+  dazu).**
 
 ## Nicht modelliert
 
@@ -66,7 +67,8 @@ Keine Entscheidung legt eine Lesart des § 57 fest; das Modell folgt dem Wortlau
 * Überstellung (Abs 1 satz 4, Abs 5 satz 4): Der Tag der Überstellung gehört der übernehmenden Anstalt; der Aufrufer gibt die
   Tage dieser Anstalt ein.
 * Die Gebührenarten der §§ 56, 58 und 62 bis 65 (LKF-Gebühren, Pflegegebühren, Sondergebühren, Tragung, Vorschreibung mit zwei
-  Wochen Zahlungsfrist nach § 63 Abs 1, Rückstandsausweis nach § 64, Gebühren für ausländische Staatsangehörige nach § 65).
+  Wochen Zahlungsfrist nach § 63 Abs 1, Rückstandsausweis nach § 64, Gebühren für ausländische Staatsangehörige nach § 65; nach § 65 Abs 2 treten durch Verordnung bei bestimmten fremden
+  Staatsangehörigen die tatsächlichen Behandlungskosten an die Stelle der Aufenthaltskostenbeiträge).
 * Die Vorfassung 1. August 2015 bis 31. Dezember 2016.
 -/
 
@@ -110,7 +112,7 @@ structure Tatsachen where
   sozialversichert : Bool
   /-- Der Patient liegt in der allgemeinen Gebührenklasse (sonst in der Sonderklasse). -/
   allgemeineKlasse : Bool
-  /-- Die Anstaltspflege wird als Sachleistung zur Gänze (ohne Selbstbehalt) durch Gebührenersätze getragen (Abs 1). -/
+  /-- Die Anstaltspflege wird als Sachleistung zur Gänze (ohne Selbstbehalt) durch Gebührenersätze getragen, auch durch Entgelte einer Körperschaft öffentlichen Rechts mit Krankenfürsorge (Abs 1). -/
   zurGaenzeGetragen : Bool
   /-- Ein Ausnahmetatbestand nach Abs 2 liegt vor. -/
   ausgenommen : Bool
@@ -245,5 +247,9 @@ example : aufenthaltskostenbeitrag (some satzGesetz) { musterSvAllgemein 5 0 wit
 
 /-- Minderjährige (Abs 7): kein Beitrag, auch in der Sonderklasse. -/
 example : beitragAbs5 { musterSvAllgemein 5 0 with minderjaehrig := true, allgemeineKlasse := false } = .cent 0 := by decide
+
+/-- Getrennte Zähler: nach 28 Tagen für Abs 1 zählt Abs 5 mit `vorher5 = 0` weiter (5 × 0,73 Euro). -/
+example : aufenthaltskostenbeitrag (some 363) (musterSvAllgemein 5 28) = .cent 0 ∧
+    beitragAbs5 (musterSvAllgemein 5 28) = .cent 365 := by decide
 
 end AustrianLawLean.KKAO.Aufenthaltskostenbeitrag

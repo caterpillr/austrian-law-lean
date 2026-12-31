@@ -13,7 +13,7 @@ in Kraft seit 19. Juli 2024): § 2 `LBG40026769`, § 11 `LBG40026772`, § 12 `LB
 § 20 `LBG40026779`, § 21 `LBG40026780`, § 22 `LBG40026781`. Unverändert seit 1. Oktober 2019: § 10 Abs 3 und 6
 (in § 10 `LBG40026771`), § 14 Abs 6, § 18 `LBG40021373`. Die Fassung 2019 ist nicht geprüft. Gesetzesnummer 20001232. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Rechtsprechung: die Titelsuche im RIS (Vwgh, Lvwg, Vfgh) ergab nach dem Nachtabruf vom 30. Dezember 2026 keinen Rechtssatz.
+Rechtsprechung: die Titelsuche im RIS (Vwgh, Lvwg, Vfgh) ergab in der Abfrage vom 30. Dezember 2026 keinen Rechtssatz.
 Nach §§, Kurztiteln und dem früheren Gesetz (Bgld. KJHG) ist nicht gesucht; das ist offen.
 
 Wortlaut (Auszug, gekürzt): § 13 Abs 2 „Die Mindestzahl an Betreuungspersonen darf 5,5 VZÄ nicht unterschreiten.“
@@ -23,7 +23,7 @@ Landesregierung überschritten werden.“
 ## Geltungsbeginn
 
 Die Fassung LGBl. Nr. 47/2024 gilt seit 19. Juli 2024 (§ 21 Abs 2: Inkrafttreten mit dem Tag nach der Kundmachung).
-Die Funktionen zu §§ 11, 12, 13, 14 Abs 4 und 7, 15, 19, 20 Abs 7 und 22 rechnen nur für Stichtage ab diesem Tag; davor
+Die Funktionen zu §§ 11, 12, 13, 15, 19 und 22 rechnen nur für Stichtage ab diesem Tag; davor
 antworten sie `none` oder `offen`, weil die Fassung 2019 hier nicht ausgewertet ist. Die Fristen der §§ 10 Abs 3 und 6 und
 § 14 Abs 6 gelten seit 1. Oktober 2019 (`fassung2019Ab`), § 18 ebenso. § 20 Abs 2 ist seit 2019 unverändert.
 
@@ -39,24 +39,28 @@ Die Funktionen der Fristen geben dann `none` (`fruehjahr2020Beruehrt`); das Mode
   zusammengezogen, daher vor einer Auswertung im Landesgesetzblatt nachsehen.
 * **Rundung:** Der Text sagt nichts über Rundung. Die Mindest-VZÄ werden exakt als Bruch gerechnet, nicht aufgerundet.
 * **Zusatz-VZÄ (§ 13 Abs 6 und 7):** „zusätzlich“ steht nur in Abs 6; die halbe Stelle für Biografie- und Elternarbeit
-  (Abs 7) wird als zusätzlich zu Abs 1 gelesen. Das ist eine Lesart.
+  (Abs 7) wird als zusätzlich zu Abs 1 gelesen. Das ist eine Lesart. Ebenso ist es eine Lesart, dass im Krisenzentrum
+  Leitung und Biografiearbeit zu den neun und dem einen VZÄ des Abs 4 hinzukommen (`krisenMindestVZAE`).
+* **Eltern-Kind-Einrichtungen (§ 2):** Sie sind ‚Einrichtungen im Sinne der Z 4‘. Ob deshalb die Fachkräftequote und die
+  Doppelbesetzung der sozialpädagogischen Form für sie gelten, ist offen; `fachkraftQuote` und `intensivBesetzungMindest`
+  geben für sie `none`.
 * **Bestandsfrist (§ 22):** „spätestens ein Jahr nach Inkrafttreten“ wird als Jahrestag gelesen: am 19. Juli 2025 ist die
-  Frist noch offen, ab dem 20. Juli 2025 nicht mehr. Die Funktionen `gruppe` und `gesamtVZAEStationaer` gelten für
-  Einrichtungen, die nach dem 19. Juli 2024 bewilligt sind oder deren Bestandsfrist noch läuft; für eine bestehende
-  Einrichtung innerhalb dieser Frist sagt das Modell über den Stichtag hinaus nichts. Eine Eingabe „Bestand“ fehlt.
+  Frist noch offen, ab dem 20. Juli 2025 nicht mehr. `gruppe` und `gesamtVZAEStationaer` wenden die neuen §§ 13 und 15 an,
+  ohne die Übergangsfrist zu prüfen. Für Einrichtungen, die § 22 erfasst (bewilligt schon bei Inkrafttreten des Bgld. KJHG
+  in der Fassung LGBl. Nr. 4/2019), gelten ihre Ergebnisse erst ab dem 20. Juli 2025 (`bestandMussErfuellen`).
 * **Fristen in Monaten (§§ 10, 11, 12, 14, 18):** „innerhalb eines Monats“ usw. rechnet `Datum.plusMonate` bzw. `plusTage`
   (Klemmregel: 31. Jänner + 1 Monat = 28. Februar). Das Ergebnis ist der Kalendertag. Ob er auf Samstag, Sonntag oder
-  Feiertag rückt, regelt die Verordnung nicht; das Modell verschiebt nicht und zeigt das nicht an (offen, siehe PR.md).
+  Feiertag rückt, regelt die Verordnung nicht; das Modell verschiebt nicht und zeigt das nicht an (offen).
 * **Einschulung (§ 14 Abs 6):** Der Monat ist mit `plusMonate` vollendet; hauptverantwortlich ist man ab diesem Tag (Lesart).
+  Gegenlesart: Der Monat endet erst mit Ablauf dieses Tages, hauptverantwortlich wäre man erst am Tag danach.
   Nicht gerechnet: Personen nach § 11 Abs 5 Z 2 dürfen nie hauptverantwortlich arbeiten (Eingabe fehlt).
 * **Leitungsausbildung (§ 11 Abs 4):** „innerhalb weiterer zwei Jahre“ wird als zwei Jahre nach dem ersten Jahr gelesen,
   also 36 Monate ab Aufnahme (Lesart); beginnt die Frist erst mit dem tatsächlichen Beginn, verschiebt sich das Ende.
 * **Lebensalter am Geburtstag (§ 20 Abs 2):** „bis zum vollendeten vierten Lebensjahr“ ist am Geburtstag selbst offen,
-  weil die Rechtsprechung zum Vollendungszeitpunkt uneinheitlich ist (`altersgrenzePflicht`). Ob das Gegenlesart ist,
-  steht offen.
+  weil die Rechtsprechung zum Vollendungszeitpunkt uneinheitlich ist (`altersgrenzePflicht`).
 * **Vollzeitäquivalent (§ 2 Z 12 und 13):** Die zweite Z 12 nennt 38 Stunden, Z 13 verweist auf den SWÖ-KV. Das sind
   zwei Definitionen; das Modell rechnet mit keiner von beiden als Zahl, sondern mit dem Stellenanteil der Eingabe.
-  Als Spannung zu führen.
+  Das ist eine Frage des Wortlauts.
 
 ## Inhalt
 
@@ -68,18 +72,22 @@ Kinder), § 22 (Bestandsfrist).
 
 ## Nicht modelliert
 
-* § 3, § 4 bis § 6, § 7 (Konzept, Evaluierung nach drei Jahren), § 8 (Gesundheitsversorgung: jährliche Untersuchungen,
-  Untersuchung bei Aufnahme, weibliche Jugendliche ab dem 14. Lebensjahr), § 9, § 10 Abs 1, 2, 4 (Strafregister und
-  Gesundheitsnachweis alle zwei Jahre), 5, § 11 Abs 1, 2 (Gleichwertigkeit: fünf Jahre Berufserfahrung, 80 Einheiten), 5 Z 2
-  (zwei Drittel des Lehrplans, zwei Jahre), 6 Z 2 und 3 (höchstens ein VZÄ), § 14 Abs 1 bis 5, 7 und 8, § 16, § 17, § 19
-  Abs 1 bis 4, 6, 8 bis 10, § 20 Abs 1 und 3 bis 7: Konzept, Gesundheit, Aufsicht, Dokumentation, Ausstattung und Sicherheit,
-  deren Pflicht keine Frist und keine Zahl ist, die das Modell rechnet.
+* § 3, § 4 bis § 6, § 7 (Konzept, Evaluierung nach drei Jahren), § 8 (Gesundheitsversorgung: jährliche Untersuchungen nach Abs 3,
+  Untersuchung bei Aufnahme, weibliche Jugendliche ab dem 14. Lebensjahr), § 9 (auch Abs 3: Psychopharmaka nur durch Fachärztinnen
+  und Fachärzte für Kinder- und Jugendpsychiatrie), § 10 Abs 1, 2, 4 (Strafregisterbescheinigungen binnen eines Monats und
+  danach alle zwei Jahre; die Monatsfrist rechnet sich wie in `nachweisFristEnde`, die Wiederholung nicht), 5, § 11 Abs 1, 2 (Gleichwertigkeit: fünf Jahre Berufserfahrung, 80 Einheiten), 4 erster Satz (fünf Jahre Berufserfahrung der
+  Leitung), 5 Z 2
+  (zwei Drittel des Lehrplans, zwei Jahre), 6 Z 1 zweiter Satz (drei Jahre), 6 Z 2 und 3 (höchstens ein VZÄ), 7, 8 und 10, § 14 Abs 1 bis 5, 7 und 8, § 16, § 17, § 19
+  Abs 1 bis 4, den Schlussteil des Abs 5 (Einfachbelegung ab zwölf Jahren), 6, 8 bis 10, § 20 Abs 1 und 3 bis 7: Konzept,
+  Gesundheit, Aufsicht, Dokumentation, Ausstattung und Sicherheit. Nicht alles davon ist ohne Zahl (etwa die jährlichen
+  Pflichten in § 8 Abs 3 und § 17 Abs 5 und 6); es ist hier nicht modelliert.
 * Zahlen der Aus- und Fortbildung und der Supervision, Summen über einen Zeitraum: § 11 Abs 3 (vier Einheiten je Thema),
   § 11 Abs 4 (150 Unterrichtseinheiten), § 12 Abs 1 (acht Stunden Erste Hilfe), § 12 Abs 2 (acht Stunden alle vier Jahre,
   16 Stunden jährlich), § 14 Abs 3 und 4 (drei Einheiten Teamsupervision monatlich, 45 Einheiten Einzelsupervision jährlich).
 * § 11
   Abs 6 Z 2 verweist auf „Abs. 3“ (gemeint wohl Abs 4): Fehlerverdacht, nicht entschieden.
-* § 13 Abs 3, 5 und 10 sowie § 15 Abs 3: Festlegung durch Bescheid der Landesregierung.
+* § 13 Abs 5, § 11 Abs 10 und § 15 Abs 3: Festlegung durch Bescheid der Landesregierung; § 13 Abs 3: Abstimmung mit der
+  Bezirksverwaltungsbehörde; § 13 Abs 9 bis 11: Dienstplan, Übergabe, Rufbereitschaft.
 * § 11 Abs 1 Z 1 lit d und Abs 1 letzter Satz: Gleichwertigkeit von Ausbildungen nach fachlicher Prüfung (Wertung).
 * Die Frist des § 22 aus der früheren Fassung (1. Oktober 2023 für § 11 der Verordnung LGBl. Nr. 65/2019) ist abgelaufen.
 
@@ -210,7 +218,8 @@ def familienGruppe (stichtag : Datum) (familien : Nat) : Gruppenergebnis :=
   else if familien ≤ 5 then .zulaessig else .unzulaessig
 
 /-- § 11 Abs 5 Z 1 (50 %), Abs 6 Z 1 und Abs 9 (75 %): Anteil der Fachkräfte mit einer Ausbildung der
-    Ausbildungsgruppe 1 (§ 11 Abs 1 Z 1). `none` für die übrigen Wohnformen (kein fester Anteil im Text). -/
+    Ausbildungsgruppe 1 (§ 11 Abs 1 Z 1). Abs 9 bezieht die 75 % im Krisenzentrum auf das Betreuungspersonal.
+    `none` für die übrigen Wohnformen (kein fester Anteil im Text). -/
 def fachkraftQuote : Wohnform → Option Rat
   | .sozialpaedagogisch => some (1 / 2)
   | .sozialtherapeutisch => some (3 / 4)
@@ -229,7 +238,8 @@ def fachkraftQuoteErfuellt (stichtag : Datum) (w : Wohnform) (gesamt ausbildung1
     §§ 13 und 15 entsprechen. Inkrafttreten: 19. Juli 2024 (RIS). Lesart: der Jahrestag ist noch Frist. -/
 def bestandsfristEnde : Datum := ⟨2025, 7, 19⟩
 
-/-- Müssen bestehende Einrichtungen am Prüftag die §§ 13 und 15 schon erfüllen (§ 22, Lesart: nach dem Jahrestag)? -/
+/-- Müssen Einrichtungen, die § 22 erfasst (bewilligt schon bei Inkrafttreten des Bgld. KJHG in der Fassung LGBl. Nr. 4/2019),
+    am Prüftag die §§ 13 und 15 schon erfüllen (Lesart: nach dem Jahrestag)? -/
 def bestandMussErfuellen (pruefTag : Datum) : Bool :=
   decide (Datum.lt bestandsfristEnde pruefTag = true)
 
@@ -354,10 +364,11 @@ example : gruppe ⟨2024, 7, 18⟩ .sozialpaedagogisch .stationaer 13 .nein = .o
 example : familienGruppe ⟨2026, 1, 1⟩ 5 = .zulaessig := by decide
 example : familienGruppe ⟨2026, 1, 1⟩ 6 = .unzulaessig := by decide
 
-/-- Allgemeiner Satz (§ 15 Abs 4): Liegt die Gruppe über der Höchstzahl, ist sie ohne Zustimmung nie zulässig. -/
+/-- Allgemeiner Satz (§ 15 Abs 4): Über der Höchstzahl ist die Gruppe nie ohne Weiteres zulässig, und ohne Zustimmung
+    auch nicht mit Zustimmung. -/
 theorem gruppe_ueber_hoechst_nicht_zulaessig (s : Datum) (w : Wohnform) (b : Betriebsform) (n h : Nat) (z : Wertung)
     (hs : fassung2024Ab s = true) (hh : hoechstGruppe w b = some h) (hn : h < n) :
-    gruppe s w b n z ≠ .zulaessig := by
+    gruppe s w b n z ≠ .zulaessig ∧ (z = .nein → gruppe s w b n z ≠ .mitZustimmung) := by
   unfold gruppe
   rw [hs, hh]
   have hnle : ¬ n ≤ h := Nat.not_le.mpr hn
@@ -406,6 +417,17 @@ example : hauptverantwortlichAb ⟨2027, 3, 1⟩ = some ⟨2027, 4, 1⟩ := by d
 /-- Vor dem 19. Juli 2024 keine Frist aus dieser Fassung, aber die Frist des § 10 gilt seit 2019. -/
 example : ersteHilfeFristEnde ⟨2024, 7, 18⟩ = none := by decide
 example : nachweisFristEnde ⟨2024, 7, 18⟩ = some ⟨2024, 8, 18⟩ := by decide +kernel
+
+/-- § 19 Abs 5 und 7, § 13 Abs 8: die Grenzen von beiden Seiten. -/
+example : schlafzimmerGroesseErfuellt ⟨2026, 1, 1⟩ 1 (999 / 100) = some false := by decide +kernel
+example : aussenwohnenFlaecheErfuellt ⟨2026, 1, 1⟩ 2 40 = some true := by decide +kernel
+example : aussenwohnenFlaecheErfuellt ⟨2026, 1, 1⟩ 2 (399 / 10) = some false := by decide +kernel
+example : intensivBesetzungErfuellt ⟨2026, 1, 1⟩ .sozialtherapeutisch 3 = some true := by decide +kernel
+
+/-- § 11 Abs 3 und 4: ein Jahr, ein Jahr und 36 Monate ab 15. März 2027. -/
+example : fortbildungFristEnde ⟨2027, 3, 15⟩ = some ⟨2028, 3, 15⟩ := by decide +kernel
+example : leitungsausbildungBeginnFrist ⟨2027, 3, 15⟩ = some ⟨2028, 3, 15⟩ := by decide +kernel
+example : leitungsausbildungAbschlussFrist ⟨2027, 3, 15⟩ = some ⟨2030, 3, 15⟩ := by decide +kernel
 
 /-- Frühjahr 2020: eine Frist, die in den Zeitraum fällt, wird nicht gerechnet (`none`). -/
 example : meldefristEnde ⟨2020, 4, 1⟩ = none := by decide +kernel

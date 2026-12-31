@@ -80,6 +80,8 @@ eine Entscheidung zur Oö. GemO wurde nicht gesucht. Beispiel `rechtsgeschaeft_o
 
 ## Lesarten
 
+* Die Stellvertretung der Amtsleitung: § 37 Abs 1 gibt dem Gemeinderat die Bestellung, die Aufnahme fällt nach § 56 Abs 2 Z 5 an den
+  Vorstand, dessen Ausnahmen die Stellvertretung nicht nennen; wer bei länger als drei Monaten aufnimmt, ist offen (`none`).
 * „für nicht länger als drei Monate“: Ein befristetes Dienstverhältnis, das vor dem Tag endet, der drei Monate nach dem Beginn liegt,
   ist nicht länger als drei Monate. Endet es an diesem Tag, ist die Zählweise offen (`none`).
 * Die Leitung eines Gemeinde-Alten- und Pflegeheims (§ 56 Abs 2 Z 5 lit c) ist weder dem Vorstand noch dem Bürgermeister
@@ -175,6 +177,7 @@ def aufnahme (stelle : Stelle) (anfang : Datum) (ende : Option Datum) : Option O
     | some true, .sonstige => some .buergermeister
     | some true, _ => none
     | some false, .sonstige => some .vorstand
+    | some false, .stellvertretung => none
     | some false, _ => some .gemeinderat
 
 /-- § 56 Abs 2 Z 11 in der Lesart des VwGH (Ra 2018/16/0169): Ist die Gemeinde selbst Rechtsmittelwerberin, erhebt der Vorstand
@@ -280,7 +283,7 @@ example : aufnahme .sonstige ⟨2027, 3, 1⟩ (some ⟨2027, 5, 31⟩) = some .b
     aufnahme .sonstige ⟨2027, 3, 1⟩ none = some .vorstand ∧
     aufnahme .amtsleitung ⟨2027, 3, 1⟩ none = some .gemeinderat ∧
     aufnahme .heimleitung ⟨2027, 3, 1⟩ none = some .gemeinderat ∧
-    aufnahme .stellvertretung ⟨2027, 3, 1⟩ none = some .gemeinderat ∧
+    aufnahme .stellvertretung ⟨2027, 3, 1⟩ none = none ∧
     aufnahme .sonstige ⟨2027, 3, 1⟩ (some ⟨2027, 2, 1⟩) = none ∧
     aufnahme .amtsleitung ⟨2027, 3, 1⟩ (some ⟨2027, 4, 1⟩) = none := by decide
 

@@ -43,7 +43,7 @@ theorem frage_bgld_eltern_kind_familien :
     familienGruppe ⟨2026, 1, 1⟩ 6 = .unzulaessig ∧ familienGruppe ⟨2026, 1, 1⟩ 5 = .zulaessig := by
   decide
 
-/-- **Frage:** Eine bestehende Einrichtung in Burgenland muss am 20. Juli 2025 die Betreuungsschlüssel des § 13 und die
+/-- **Frage:** Eine von § 22 erfasste bestehende Einrichtung in Burgenland muss am 20. Juli 2025 die Betreuungsschlüssel des § 13 und die
     Gruppengrößen des § 15 schon einhalten?
     **Antwort:** Ja. Nach § 22 der Verordnung müssen bestehende Einrichtungen spätestens ein Jahr nach Inkrafttreten
     der Fassung LGBl. Nr. 47/2024 entsprechen; das Modell rechnet den 19. Juli 2025 noch als Frist (Lesart des
@@ -61,16 +61,18 @@ theorem frage_bgld_einschulung :
     Datum.lt ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = true := by
   decide +kernel
 
-/-- **Frage:** Darf in Tirol eine private Einrichtung mit stationärem Angebot 15 Betreuungsplätze bewilligt bekommen?
+/-- **Frage:** Darf in Tirol ein privater sozialer Dienst mit stationärem Angebot 15 Betreuungsplätze je Einrichtung bewilligt
+    bekommen?
     **Antwort:** Nein. Je Einrichtung sind höchstens 14 Betreuungsplätze zu bewilligen (§ 4 Abs 4 der Tiroler
-    Verordnung). Mit 14 Plätzen ist das stationäre Angebot zulässig. -/
+    Verordnung). An 14 Plätzen scheitert die Bewilligung nicht. -/
 theorem frage_tir_platzzahl :
-    platzzahlZulaessig true ⟨2026, 1, 1⟩ 15 = some false ∧ platzzahlZulaessig true ⟨2026, 1, 1⟩ 14 = some true := by
+    platzzahlZulaessig true true ⟨2026, 1, 1⟩ 15 = some false ∧ platzzahlZulaessig true true ⟨2026, 1, 1⟩ 14 = some true := by
   decide
 
 /-- **Frage:** Muss in Tirol eine Einrichtung für ein Kind, das am 1. Juni 2026 seinen 14. Geburtstag feiert, am selben
     Tag noch eine Grünfläche oder einen Spielplatz in der Nähe haben?
-    **Antwort:** Das ist offen. Am 31. Mai 2026 galt die Pflicht nach § 3 Abs 3; ab dem 2. Juni 2026 nicht mehr. Am
+    **Antwort:** Das ist offen. Am 31. Mai 2026 galt die Pflicht nach § 3 Abs 3; ab dem 2. Juni 2026 löst dieses Kind sie nicht mehr aus (für ein
+    Angebot mit jüngeren Kindern bleibt sie). Am
     Geburtstag selbst hängt die Antwort an der Lesart, wann das 14. Lebensjahr vollendet ist (siehe Kopf). -/
 theorem frage_tir_gruenflaeche :
     gruenflaecheNoetig true ⟨2012, 6, 1⟩ ⟨2026, 5, 31⟩ = .ja ∧
@@ -86,7 +88,8 @@ theorem frage_tir_gruenflaeche :
 theorem frage_tir_ausbildung_nacht :
     ausbildungsEinsatz ⟨2026, 1, 1⟩ 4 (1 / 5) .nachtdienst true true false .ja = .nein ∧
     ausbildungsEinsatz ⟨2026, 1, 1⟩ 4 (1 / 5) .nachtdienst true true true .ja = .ja ∧
-    ausbildungsEinsatz ⟨2026, 1, 1⟩ 4 (1 / 5) .nachtdienst false true true .ja = .nein := by
+    ausbildungsEinsatz ⟨2026, 1, 1⟩ 4 (1 / 5) .nachtdienst false true true .ja = .nein ∧
+    ausbildungsEinsatz ⟨2026, 1, 1⟩ 1 (1 / 5) .bezugsbetreuung true true true .ja = .nein := by
   decide +kernel
 
 /-- **Frage:** Eine Tiroler Einrichtung zeigt am 31. Jänner 2026 an, dass sie am 30. Juli 2026 schließen will. Muss sie bis

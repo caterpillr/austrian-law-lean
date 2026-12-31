@@ -41,20 +41,20 @@ end Kaernten
 section Salzburg
 open AustrianLawLean.SlbgBJG.Zulassung
 
-/-- **Frage:** Sie arbeiten in Salzburg seit 1. Juni 2024 im anerkannten Jagdbetrieb, und Ihr Dienstgeber stimmt einem früheren Antritt zu.
-    Dürfen Sie am 1. Dezember 2026 zur Berufsjägerprüfung antreten?
-    **Antwort:** Ja, wenn die übrigen Voraussetzungen erfüllt sind. Der frühere Antritt ist frühestens sechs Monate vor dem Ende der
-    dreijährigen Verwendung zulässig (§ 2 Abs 1 lit h Satz 2 Berufsjägergesetz Salzburg). Am 30. November 2026 wäre es noch nicht zulässig. Die Rechnung kommt ohne Kurs- und Forstzeit aus; angerechnete Zeiten verkürzen die Frist.
-    Ohne Zustimmung und ohne Ende des Dienstverhältnisses gilt die volle Dreijahresfrist. -/
+/-- **Frage:** Sie arbeiten in Salzburg seit 1. Juni 2024 im anerkannten Jagdbetrieb, haben den dreimonatigen Berufsjägerkurs besucht, und
+    Ihr Dienstgeber stimmt einem früheren Antritt zu. Dürfen Sie die Berufsjägerprüfung am 1. September 2026 ablegen?
+    **Antwort:** Ja, wenn die übrigen Voraussetzungen erfüllt sind. Mit drei Monaten Kurs endet die Ausbildungszeit am 1. März 2027, und
+    der frühere Antritt ist ab sechs Monaten davor zulässig (§ 2 Abs 1 lit h Berufsjägergesetz Salzburg). Am 31. August 2026 oder ohne
+    Zustimmung und ohne Ende des Dienstverhältnisses geht es noch nicht. -/
 theorem frage_salzburg_frueher_antritt :
-    zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := true, zulassungstag := ⟨2026, 12, 1⟩ } = true ∧
-    zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := true, zulassungstag := ⟨2026, 11, 30⟩ } = false ∧
-    zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := false, zulassungstag := ⟨2026, 12, 1⟩ } = false := by
+    zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := true, pruefungstag := ⟨2026, 9, 1⟩ } = true ∧
+    zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := true, pruefungstag := ⟨2026, 8, 31⟩ } = false ∧
+    zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := false, pruefungstag := ⟨2026, 9, 1⟩ } = false := by
   decide
 
 /-- **Frage:** Sie haben in Salzburg die Berufsjägerprüfung nicht bestanden. Wann dürfen Sie wiederholen, und wie oft?
-    **Antwort:** Nein, frühestens einen Monat nach dem Prüfungstag, und nur einmal (§ 6 Abs 6 Berufsjägergesetz Salzburg). Vor Ablauf
-    des Monats oder bei einer zweiten Wiederholung gibt es nach dem Wortlaut keine Wiederholung. -/
+    **Antwort:** Ja, Sie dürfen wiederholen, aber nur einmal und frühestens nach einem Monat (§ 6 Abs 6 Berufsjägergesetz Salzburg).
+    Ob schon der Tag genau einen Monat nach der Prüfung zählt, ist offen. -/
 theorem frage_salzburg_wiederholung :
     wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
     wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .ja ∧

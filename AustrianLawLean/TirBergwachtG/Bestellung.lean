@@ -17,7 +17,10 @@ Wortlaut (Auszug, Fassung vom 31. Dezember 2026):
 * § 2 Abs 6: „Für die Tätigkeit als Anwärter kann die Bezirksverwaltungsbehörde Personen, die das 16. Lebensjahr vollendet haben“
 * § 2 Abs 7: „Die Dienstprüfung ist spätestens zwei Jahre nach der Bestellung zum Anwärter vor der Bezirksverwaltungsbehörde abzulegen.“
 * § 8 Abs 2 lit d: „der Bergwächter oder der Anwärter seiner Verpflichtung zur Aus- und Fortbildung nicht nachgekommen ist“
-* § 8 Abs 4: „Als Verzicht gilt, wenn der Anwärter die Dienstprüfung nach § 2 Abs. 7 auch beim dritten Antreten nicht besteht“ (Satz 1, ohne Nachfrist). Die Nachfrist des dritten Satzes betrifft nur Personen, die nicht fristgerecht angetreten sind; „Nach fruchtlosem Ablauf dieser Nachfrist ist der Verzicht wirksam.“
+* § 8 Abs 4: „Als Verzicht gilt, wenn der Anwärter die Dienstprüfung nach § 2 Abs. 7 auch beim dritten Antreten nicht besteht“
+  (Satz 1, ohne Nachfrist). Wer nicht innerhalb der Frist angetreten ist oder das Schulungsprogramm nach § 30 Abs 1 nicht
+  innerhalb der Frist absolviert hat, ist nach Satz 3 mit einer Nachfrist von einem Jahr aufzufordern; „Nach fruchtlosem Ablauf
+  dieser Nachfrist ist der Verzicht wirksam.“ Das Modell liest Satz 2 (Schulungsprogramm) zusammen mit Satz 3 (Lesart).
 
 ## Rechtsprechung
 
@@ -48,10 +51,11 @@ Die Fristen rechnen über `Grundlagen/Fristende`: § 2 Abs 7 und § 8 Abs 4 mit 
 * @nicht-modelliert 20000267/p2/abs3: Gutachten des Amtsarztes; sein Ergebnis ist die Wertung `geeignet` (Eingabe), das Verfahren nicht.
 * @nicht-modelliert 20000267/p2/abs8: Verständigung der Landesregierung und der Tiroler Bergwacht.
 * @nicht-modelliert 20000267/p8@LTI40009545/abs1: Erlöschen durch Tod, Widerruf und Verzicht als Tatsache; der Verzicht nach Abs 4 ist modelliert.
-* @nicht-modelliert 20000267/p8@LTI40009545/abs2: der Widerruf selbst; nur lit d (Fortbildung) wird als Grund geprüft. lit a ist die Frage von `bergwaechterVoraussetzungen`; lit b, c und e sind Wertungen über das Verhalten.
+* @nicht-modelliert 20000267/p8@LTI40009545/abs2: der Widerruf selbst; nur lit d (Fortbildung) wird als Grund geprüft. lit a (Wegfall von § 2 Abs 2 lit a bis d) ist nicht modelliert; lit b, c und e sind Wertungen über das Verhalten.
 * @nicht-modelliert 20000267/p8@LTI40009545/abs3: Wirksamkeit des freiwilligen Verzichts mit dem Einlangen der schriftlichen Erklärung oder einem späteren Termin; die Verzichtslage nach Abs 4 ist eine andere.
 * @nicht-modelliert 20000267/p8@LTI40009545/abs5: Streichung aus dem Verzeichnis und Verständigungen.
-* Die Aufforderung mit Nachfrist (§ 8 Abs 4 dritter Satz) ist eine Pflicht der Behörde; das Modell nimmt sie an, wenn `aufgefordertAm` gesetzt ist. Der Schulungsfall des Bergwächters nach § 30 Abs 1 ist ein sofortiger Verzicht, seine Frist (zwei Jahre ab 1. Jänner 2003) ist nicht gerechnet.
+* Die Aufforderung mit Nachfrist (§ 8 Abs 4 dritter Satz) ist eine Pflicht der Behörde; das Modell nimmt sie an, wenn `aufgefordertAm` gesetzt ist. Die Fristen nach § 2 Abs 7 und § 30 Abs 1 selbst geben die Eingabe
+  `fristVersaeumt`; die Frist nach § 30 Abs 1 ist nicht gerechnet.
 * Die Dienstvorschrift (§ 6), der Kostenersatz (§ 7), die Organe, Wahlen und Amtsdauer (§§ 9 bis 22), die Gebarung (§ 23), die Aufsicht (§§ 25 bis 27), der Datenschutz (§ 29), die Übergangsbestimmungen (§ 30) und das Inkrafttreten (§ 31) liegen außerhalb dieser Datei.
 
 Keine Rechtsauskunft. Siehe README.
@@ -183,8 +187,6 @@ structure Verzichtslage where
   /-- § 8 Abs 4 erster Satz: die Dienstprüfung auch beim dritten Antreten nicht bestanden, oder der Anwärter weigert sich überhaupt,
   zur Dienstprüfung anzutreten. Gilt sofort als Verzicht. -/
   dritterFehlversuchOderWeigerung : Bool
-  /-- § 8 Abs 4 zweiter Satz: das Schulungsprogramm nach § 30 Abs 1 nicht absolviert (Bergwächter). Gilt sofort als Verzicht. -/
-  schulungNichtAbsolviert : Bool
   /-- § 8 Abs 4 dritter Satz: die Frist nach § 2 Abs 7 oder § 30 Abs 1 zum Antreten bzw. Absolvieren ist versäumt. -/
   fristVersaeumt : Bool
   /-- § 8 Abs 4 dritter Satz: Tag der Aufforderung mit einer Nachfrist von einem Jahr; `none`, wenn keine Aufforderung ergangen ist. -/
@@ -194,20 +196,20 @@ structure Verzichtslage where
   /-- Innerhalb der Nachfrist bestanden oder absolviert (Lesart: dann kein Verzicht). -/
   nachfristErfuellt : Bool
 
-/-- § 8 Abs 4: Ist der Verzicht heute wirksam? Der dritte Fehlversuch, die Weigerung und das nicht absolvierte Schulungsprogramm gelten
-sofort als Verzicht (`ja`). Bei versäumter Frist wirkt der Verzicht erst nach der Nachfrist: `offen`, solange keine Aufforderung ergangen
-ist; `nein`, wenn die Nachfrist erfüllt wurde; `offen`, wenn der Anwärter innerhalb der Nachfrist erschienen ist; `nein`, solange die
+/-- § 8 Abs 4: Ist der Verzicht heute wirksam? Der dritte Fehlversuch und die Weigerung gelten sofort als Verzicht (`ja`). Bei
+versäumter Frist (Antreten zur Dienstprüfung oder Schulungsprogramm) wirkt der Verzicht erst nach der Nachfrist: `offen`, solange keine Aufforderung ergangen
+ist; `nein`, wenn die Nachfrist erfüllt wurde oder der Anwärter innerhalb der Nachfrist angetreten ist; `nein`, solange die
 Nachfrist läuft, und `ja` nach dem fruchtlosen Ablauf. Ohne Tatbestand `nein`.
     * @key 20000267/p8@LTI40009545/abs4 -/
 def verzichtWirksam (r : Regel) (heute : Datum) (l : Verzichtslage) : Wertung :=
-  if l.dritterFehlversuchOderWeigerung || l.schulungNichtAbsolviert then .ja
+  if l.dritterFehlversuchOderWeigerung then .ja
   else if !l.fristVersaeumt then .nein
   else match l.aufgefordertAm with
     | none => .offen
     | some a =>
       if !zaehlbar a then .offen
       else if l.nachfristErfuellt then .nein
-      else if l.nachfristAngetreten then .offen
+      else if l.nachfristAngetreten then .nein
       else Wertung.nicht ((monatsEnde r a 12).rechtzeitig heute.toTag)
 
 /-- § 8 Abs 2 lit d: Widerrufsgrund Fortbildung, wenn die Pflicht versäumt und die Person nicht befreit ist. Die Befreiung steht in der
@@ -232,11 +234,11 @@ theorem ohne_erste_hilfe_nein (stichtag : Datum) (b : Bewerber) (hs : Datum.le g
     (hb : ersteHilfeFestgestellt b = false) : bergwaechterVoraussetzungen stichtag b = .nein := by
   simp [bergwaechterVoraussetzungen, hs, hb]
 
-/-- Kein Tatbestand des § 8 Abs 4 (weder Fehlversuch noch Weigerung noch Schulung noch versäumte Frist): kein Verzicht. -/
+/-- Kein Tatbestand des § 8 Abs 4 (weder Fehlversuch noch Weigerung noch versäumte Frist): kein Verzicht. -/
 theorem ohne_tatbestand_kein_verzicht (r : Regel) (heute : Datum) (l : Verzichtslage)
-    (h1 : l.dritterFehlversuchOderWeigerung = false) (h2 : l.schulungNichtAbsolviert = false)
+    (h1 : l.dritterFehlversuchOderWeigerung = false)
     (h3 : l.fristVersaeumt = false) : verzichtWirksam r heute l = .nein := by
-  simp [verzichtWirksam, h1, h2, h3]
+  simp [verzichtWirksam, h1, h3]
 
 /-- Keine Verurteilung. -/
 def keineVorstrafe : Verurteilung := ⟨false, false, false, false, false⟩
@@ -268,15 +270,16 @@ theorem dienstpruefung_schaltjahr : dienstpruefungRechtzeitig Regel.avg33 ⟨202
 /-- Beispiele für den Verzicht. Der dritte Fehlversuch ist sofort wirksam. Bei versäumter Frist und Aufforderung am 2. März 2026 (Nachfrist
 bis 2. März 2027, ein Dienstag) ist der Verzicht am 1. Juni 2026 noch nicht wirksam und am 1. April 2027 wirksam. -/
 theorem tirbg_verzicht_beispiele :
-    verzichtWirksam Regel.avg33 ⟨2026, 6, 1⟩ ⟨true, false, false, none, false, false⟩ = .ja ∧
-    verzichtWirksam Regel.avg33 ⟨2026, 6, 1⟩ ⟨false, false, true, some ⟨2026, 3, 2⟩, false, false⟩ = .nein ∧
-    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, false, true, some ⟨2026, 3, 2⟩, false, false⟩ = .ja ∧
-    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, false, true, some ⟨2026, 3, 2⟩, true, false⟩ = .offen ∧
-    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, false, true, some ⟨2026, 3, 2⟩, false, true⟩ = .nein ∧
-    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, false, true, none, false, false⟩ = .offen := by
+    verzichtWirksam Regel.avg33 ⟨2026, 6, 1⟩ ⟨true, false, none, false, false⟩ = .ja ∧
+    verzichtWirksam Regel.avg33 ⟨2026, 6, 1⟩ ⟨false, true, some ⟨2026, 3, 2⟩, false, false⟩ = .nein ∧
+    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, true, some ⟨2026, 3, 2⟩, false, false⟩ = .ja ∧
+    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, true, some ⟨2026, 3, 2⟩, true, false⟩ = .nein ∧
+    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, true, some ⟨2026, 3, 2⟩, false, true⟩ = .nein ∧
+    verzichtWirksam Regel.avg33 ⟨2027, 4, 1⟩ ⟨false, true, none, false, false⟩ = .offen := by
   decide +kernel
 
-/-- Beispiel für den Widerruf wegen Fortbildung (Entscheidung LVwG Tirol 25. April 2025): versäumt, aber befreit, also kein Grund. -/
+/-- Beispiel für den Widerruf wegen Fortbildung (Entscheidung LVwG Tirol 25. April 2025,
+ECLI:AT:LVWGTI:2025:LVwG.2025.18.0515.5): versäumt, aber befreit, also kein Grund. -/
 theorem widerruf_befreit : fortbildungWiderrufsgrundFestgestellt true true = false ∧
     fortbildungWiderrufsgrundFestgestellt true false = true := by
   decide

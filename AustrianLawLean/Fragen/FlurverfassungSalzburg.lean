@@ -15,12 +15,14 @@ open AustrianLawLean.SbgFLG.Agrargemeinschaft in
 /-- **Frage:** Ich habe in Salzburg seit dem 15. Jänner 2006 einen Anteil an einer Agrargemeinschaft genutzt, ohne dass
     jemand widersprochen hat, gutgläubig, und der Anteil steht im Grundbuch. Bekomme ich ihn am 15. Jänner 2027 anerkannt?
     **Antwort:** Ja, wenn keine Verfügung den Anteil konkret bezeichnet und kein Grund nach § 38 Abs 5 lit b oder c
-    vorliegt (etwa keine Absicht, den Anteil aus anderen Gründen zu erwerben). Liegt einer dieser Gründe vor, wird er nicht
-    anerkannt, sondern abgesondert. Die Prüfung setzt die Voraussetzungen als gegeben voraus (Eingaben im Modell). -/
+    vorliegt: dass der Erwerb nicht aus wirtschaftlichen, sondern aus anderen Gründen angestrebt wird, oder dass er keinem
+    land- oder forstwirtschaftlichen Betrieb nützt oder dem Zweck der Gemeinschaft widerspricht. Liegt einer dieser Gründe vor,
+    wird der Anteil nicht anerkannt; das Gesetz sieht dann die Absonderung zu einem angemessenen Preis vor. Die Prüfung setzt die Voraussetzungen als gegeben voraus (Eingaben im Modell). -/
 theorem frage_anerkennung_ja : anerkennung ⟨2006, 1, 15⟩ ⟨2027, 1, 15⟩ .ja .ja .ja .nein true = .ja := by decide
 
 open AustrianLawLean.SbgFLG.Agrargemeinschaft in
-/-- **Frage:** Ich möchte in Salzburg von meinem Grundstück 10 000 m² abtrennen. Auf der abgetrennten Fläche liegt kein
+/-- **Frage:** Ich möchte in Salzburg von meiner Liegenschaft, mit der eine Mitgliedschaft an einer Agrargemeinschaft verbunden ist,
+    10 000 m² abtrennen. Auf der abgetrennten Fläche liegt kein
     Anteilsrecht an der Agrargemeinschaft, und dort steht kein Haus, das für die Mitgliedschaft wichtig ist. Brauche ich
     eine Genehmigung der Agrarbehörde?
     **Antwort:** Nein, eine Genehmigung ist dann nicht nötig (§ 38 Abs 8 dritter Satz). Bei 10 001 m² ist sie nötig. -/
@@ -35,11 +37,13 @@ theorem frage_veraeusserung_ja :
     veraeusserung ⟨2027, 3, 1⟩ 10001 .nein .nein = .genehmigungNoetig .ja := by decide
 
 open AustrianLawLean.SbgFLG.Agrargemeinschaft in
-/-- **Frage:** In Salzburg wurde am 5. Jänner 2027 ein Beschluss der Agrargemeinschaft außerhalb der Vollversammlung bekannt,
-    gegen den ich mich wehren will. Kann ich am 19. Jänner 2027 noch Beschwerde erheben?
+/-- **Frage:** In Salzburg wurde mir am 5. Jänner 2027 ein Beschluss des Ausschusses (nicht der Vollversammlung) meiner
+    Agrargemeinschaft bekannt, gegen den ich mich wehren will. Kann ich am 19. Jänner 2027 noch Beschwerde erheben?
     **Antwort:** Ja, zwei Wochen nach dem Bekanntwerden endet die Frist am 19. Jänner 2027 (§ 40 Abs 6). Am 20. Jänner ist es zu
-    spät. Ein Beschluss der Vollversammlung hat eine andere Frist und setzt voraus, dass Sie anwesend oder vertreten waren
-    und dagegen gestimmt haben. -/
+    spät; bei Postaufgabe zählt der Tag der Aufgabe. Das gilt, wenn die Verwaltungssatzungen nicht zuerst die Anrufung der
+    Vollversammlung vorsehen. Bei einem Beschluss der Vollversammlung gilt: Wer ordnungsgemäß geladen war, hat zwei Wochen ab
+    Beschlussfassung und darf nur Beschwerde erheben, wenn er anwesend oder vertreten war und dagegen gestimmt hat. Sonst beträgt
+    die Frist drei Monate. -/
 theorem frage_beschwerde_zwei_wochen :
     beschwerdeRechtzeitig .sonst ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ = .ja ∧
     beschwerdeRechtzeitig .sonst ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = .nein := by decide

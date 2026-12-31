@@ -66,6 +66,8 @@ Kollegialbescheides), keiner zu Abs 2.
 ## Nicht modelliert
 
 * § 55 Abs 1, 3 und 6, § 57 Abs 1a, 1b und 3 (Vertretung, Teilnahme, Verhandlungsschrift), § 59 Abs 1 (Genehmigungen).
+* § 55 Abs 2 letzter Satz mit § 45 Abs 2: das Verlangen ist schriftlich unter Angabe des Verhandlungsgegenstandes zu stellen, die
+  Sitzung binnen eines Monats abzuhalten (Ausschüsse, über § 91 Abs 5 auch der Prüfungsausschuss).
 * § 63a Abs 2 und 4 (Form und Zeitpunkt in der Sitzung), die Ablehnung wegen Geheimhaltung (§ 62a).
 * § 91 Abs 1, 2 und 6 (Aufgaben, Geschäftsordnung), Abs 4 Satz 1 bis 2 (Äußerung des Bürgermeisters, Unterschriften).
 -/
@@ -91,7 +93,8 @@ inductive Gremium where
   | vorstand | ausschuss | pruefungsausschuss
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 1, § 55 Abs 2, § 91 Abs 5: Reicht das Verlangen von `verlangende` der `mitglieder` Mitglieder? -/
+/-- § 57 Abs 1, § 55 Abs 2, § 91 Abs 5: Reicht die Zahl der Verlangenden (`verlangende` von `mitglieder` Mitgliedern)? Form und Frist
+des Verlangens sind nicht geprüft. -/
 def verlangenReicht (g : Gremium) (verlangende mitglieder : Nat) (stichtag : Datum) : Option Wertung :=
   match g with
   | .pruefungsausschuss =>

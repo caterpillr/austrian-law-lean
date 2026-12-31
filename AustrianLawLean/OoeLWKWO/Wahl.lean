@@ -13,8 +13,8 @@ Fassung: RIS, Landesrecht in der geltenden Fassung am 31. Dezember 2026, CC BY 4
 ## Geltungsbeginn
 
 Das Modell gilt für Wahlen, deren Tage ab dem 1. September 2025 liegen (`fassungBeginn`): an diesem Tag trat die
-geltende Fassung von § 18 in Kraft. Die Funktion zur Berichtigung antwortet davor mit `none`; die übrigen Regeln (§§ 2, 3, 13, 15,
-17, 39, 43) gelten seit 1973 bzw. 2014 unverändert, die früheren Fassungen der § 2 und § 13 bis 17 sind nicht gelesen.
+geltende Fassung von § 18 in Kraft. Die Fristfunktionen (Wahlvorschlag, Abschluss, Berichtigung, § 40) antworten davor mit `none`; die übrigen Regeln (§§ 2, 3, 39)
+nehmen keinen solchen Schnitt vor; sie und § 43 gelten seit 1973 bzw. 2014 unverändert, die früheren Fassungen der § 2 und § 13 bis 17 sind nicht gelesen.
 
 Zitate:
 * **§ 2 Abs 2 lit a** (`LOO40015378`): „… dass sie spätestens am Tag der Wahl das 16. Lebensjahr vollenden;“
@@ -33,9 +33,9 @@ Zitate:
 **Zählweise (Annahmen).** Die Verordnung enthält für Fristen keine Verschiebung nach Werktagen: § 43 Abs 2 setzt das Ende
 auf einen Sonn- oder Feiertag fest und verschiebt es nicht. Bei Fristen ab einem Ereignis (Kundmachung, Zustellung) zählt dessen Tag nicht mit (Lesart, wie § 32 Abs 1 AVG); die
 Auflagefrist des § 17 ist dagegen die Zeit der Auflage selbst, ihr erster Tag zählt mit. Die „zehn Wochen“ des § 3 Abs 3 rechnet das
-Modell als 70 Tage (Lesart: volle Tage zwischen Stichtag und Wahltag). Das Lebensalter „am Tag der Wahl
+Modell als 70 volle Tage zwischen Stichtag und Wahltag (Abstand ab 71 Tagen `ja`); ein Abstand von genau 70 Tagen ist `offen`. Das Lebensalter „am Tag der Wahl
 vollendet“ rechnet das Modell als Geburtstag bis zum Wahltag (`Datum.vollendetAmAnfang`, Beginn des Geburtstags nach § 903 Satz 1 ABGB):
-ein Geburtstag am Tag nach der Wahl genügt nicht. Postlaufzeiten (§ 43 Abs 3) und der Einlangenstempel liegen nicht im Modell:
+bei einem Geburtstag am Tag nach der Wahl ist das Ergebnis `offen`, ab zwei Tagen danach `nein`. Postlaufzeiten (§ 43 Abs 3) und der Einlangenstempel liegen nicht im Modell:
 Das Modell prüft das Datum des Einlangens, das der Aufrufer eingibt.
 
 **Nicht modelliert:** Ausschluss und Verurteilungsfolgen (§ 2 Abs 2 lit a, Abs 5 Satz 1 zum Landtagswahlrecht: Eingabe), Mitgliedschaft
@@ -44,11 +44,15 @@ Wählerverzeichnis und Zuständigkeit der Gemeinden (§§ 16, 17 Abs 2 bis 4, 18
 (§ 13 Abs 4), Wahlwerbung und Anordnung der Liste (§§ 14, 15 Abs 2 bis 5), Wahlkarte und Briefwahl (§§ 22, 28a, 30), Stimmabgabe
 und Ungültigkeit (§§ 21 bis 37), Wahlergebnis und Kundmachung in den Fristen des § 38 (außer § 40), Wiederholungswahl (§ 42).
 
+## Rechtsprechung
+
+Zu den hier gerechneten Fristen und zur Mandatsverteilung führt das RIS keine Rechtssätze (Abfragen am 31. Dezember 2026).
+
 ## Frühjahr 2020
 
 Die Hemmung und Verlängerung von Fristen durch COVID-19-VwBG (§§ 1, 2, 6) und 1. COVID-19-JuBG (§§ 1, 2) für den Zeitraum vom
-22. März bis 30. April 2020 betrifft nur Fristen, die in diesem Zeitraum enden oder laufen. Das Modell rechnet nur Tage ab dem Beginn
-der Fassung (2025) und gibt davor `none` aus; die Hemmung ist daher für die gerechneten Fälle ausgeschlossen.
+22. März bis 30. April 2020 betrifft nur Fristen, die in diesem Zeitraum enden oder laufen. Die Fristfunktionen rechnen nur Tage ab
+dem Beginn der Fassung (2025) und geben davor `none` aus; die Hemmung ist daher für die gerechneten Fristen ausgeschlossen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,7 +74,7 @@ def inFassung (t : Datum) : Bool := decide (2000 ≤ t.jahr) && Datum.le fassung
 def mitglieder : Nat := 35
 
 /-- Das `n`-te Lebensjahr ist am Wahltag vollendet: `ja`, wenn der Geburtstag bis zum Wahltag liegt (Beginn des Geburtstags);
-`offen`, wenn der Geburtstag auf den Tag nach der Wahl fällt (die Lesart „vollendet mit Ablauf des Vortags des Geburtstags“,
+`offen`, wenn der Geburtstag auf den Tag nach der Wahl fällt (die Lesart ‚vollendet mit Ablauf des Vortags des Geburtstags‘,
 VwGH 95/08/0240, ergäbe am Wahltag „vollendet“); sonst `nein`. -/
 def alterErreicht (geburt wahltag : Datum) (n : Nat) : Wertung :=
   if Datum.vollendetAmAnfang geburt wahltag n then .ja
@@ -89,8 +93,12 @@ def waehlbar (geburt wahltag : Datum) (mitgliedAmAusschreibung staatsbuergerOder
   if !mitgliedAmAusschreibung || !staatsbuergerOderEu || ausgeschlossen then .nein
   else alterErreicht geburt wahltag 18
 
-/-- § 3 Abs 3 Satz 2: zwischen Stichtag und Wahltag liegen mindestens zehn Wochen (70 Tage). -/
-def stichtagZulaessig (stichtag wahltag : Datum) : Bool := Datum.le (Datum.plusTage stichtag 70) wahltag
+/-- § 3 Abs 3 Satz 2: zwischen Stichtag und Wahltag liegen mindestens zehn Wochen. Ab 71 Tagen Abstand (70 volle Tage dazwischen) `ja`,
+bei genau 70 Tagen `offen` (Zählweise nicht geregelt), darunter `nein`. -/
+def stichtagZulaessig (stichtag wahltag : Datum) : Wertung :=
+  if decide (stichtag.toTag + 71 ≤ wahltag.toTag) then .ja
+  else if decide (stichtag.toTag + 70 = wahltag.toTag) then .offen
+  else .nein
 
 /-- § 3 Abs 3 Satz 1: der Wahltag ist ein Sonntag oder gesetzlicher Feiertag (`feiertag`, Tatsache: Pflichtfeld, keine Voreinstellung). -/
 def wahltagZulaessig (wahltag : Datum) (feiertag : Bool) : Bool := decide (Datum.wochentag wahltag = 6) || feiertag
@@ -116,12 +124,14 @@ def berichtigungRechtzeitig (stichtag eingang : Datum) : Option Bool :=
   else some (Datum.le eingang (Datum.plusTage stichtag 41))
 
 /-- § 40 Abs 2 (Einspruch der Zustellungsbevollmächtigten gegen die ziffernmäßige Ermittlung): innerhalb von drei Tagen nach der Kundmachung
-(Lesart: der Tag der Kundmachung zählt nicht mit). -/
-def anfechtungDreiTage (kundmachung eingang : Datum) : Bool := Datum.le eingang (Datum.plusTage kundmachung 3)
+(Lesart: der Tag der Kundmachung zählt nicht mit). `none` vor `fassungBeginn`. -/
+def anfechtungDreiTage (kundmachung eingang : Datum) : Option Bool :=
+  if !inFassung kundmachung then none else some (Datum.le eingang (Datum.plusTage kundmachung 3))
 
 /-- § 40 Abs 1: die Gültigkeit der Wahl in einzelnen Sprengeln ist innerhalb von zwei Wochen nach der Kundmachung anzufechten
-(Lesart wie oben: Kundmachungstag nicht mitgerechnet). -/
-def gueltigkeitZweiWochen (kundmachung eingang : Datum) : Bool := Datum.le eingang (Datum.plusTage kundmachung 14)
+(Lesart wie oben: Kundmachungstag nicht mitgerechnet). `none` vor `fassungBeginn`. -/
+def gueltigkeitZweiWochen (kundmachung eingang : Datum) : Option Bool :=
+  if !inFassung kundmachung then none else some (Datum.le eingang (Datum.plusTage kundmachung 14))
 
 /-- § 39 Abs 2 bis 5: Mandate je Wählergruppe bei 35 Mandaten (`LWKammer.Wahlzahl.mandate`); `none` bei einem Gleichstand (das Los der
 jüngsten Mitglieder der Hauptwahlbehörde, § 39 Abs 5). -/
@@ -129,29 +139,30 @@ def mandateAm (summen : List Nat) : Option (List Nat) := LWKammer.Wahlzahl.manda
 
 /-! ## Beispiele und Grenzfälle -/
 
-/-- Grenze des Wahlalters (§ 2 Abs 2 lit a): Geburt am 15. Juni 2010. Am Wahltag 15. Juni 2026 ist das 16. Lebensjahr vollendet
-(Beginn des Geburtstags): `ja`. Am 13. Juni ist es nicht vollendet: `nein`. Am 14. Juni (Tag vor dem Geburtstag) ist es `offen`. -/
+/-- Grenze des Wahlalters (§ 2 Abs 2 lit a), Wahltag Sonntag 14. Juni 2026: Wer an diesem Tag 16 wird, ist wahlberechtigt (`ja`); wer
+am Tag danach Geburtstag hat, `offen` (Vollendung mit Ablauf des Vortags); zwei Tage danach `nein`. -/
 theorem wahlberechtigt_grenze :
-    wahlberechtigt ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false = .ja ∧
+    wahlberechtigt ⟨2010, 6, 14⟩ ⟨2026, 6, 14⟩ true false = .ja ∧
     wahlberechtigt ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false = .offen ∧
-    wahlberechtigt ⟨2010, 6, 15⟩ ⟨2026, 6, 13⟩ true false = .nein := by decide
+    wahlberechtigt ⟨2010, 6, 16⟩ ⟨2026, 6, 14⟩ true false = .nein := by decide
 
 /-- Ausschluss und Nichtmitgliedschaft am Tag der Ausschreibung ergeben ‚nein‘, auch mit richtigem Alter. -/
 theorem wahlberechtigt_ausgeschlossen :
     wahlberechtigt ⟨2000, 1, 1⟩ ⟨2026, 6, 15⟩ false false = .nein ∧
     wahlberechtigt ⟨2000, 1, 1⟩ ⟨2026, 6, 15⟩ true true = .nein := by decide
 
-/-- Wählbarkeit mit 18 (§ 2 Abs 5 Satz 1): Geburt am 15. Juni 2008, Wahltag 15. Juni 2026 ist `ja`; am 14. Juni `offen`, am 13. Juni `nein`. -/
+/-- Wählbarkeit mit 18 (§ 2 Abs 5 Satz 1), Wahltag 14. Juni 2026: Geburtstag am Wahltag `ja`, am Tag danach `offen`, zwei Tage danach
+`nein`. -/
 theorem waehlbar_grenze :
-    waehlbar ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true true false = .ja ∧
+    waehlbar ⟨2008, 6, 14⟩ ⟨2026, 6, 14⟩ true true false = .ja ∧
     waehlbar ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true true false = .offen ∧
-    waehlbar ⟨2008, 6, 15⟩ ⟨2026, 6, 13⟩ true true false = .nein := by decide
+    waehlbar ⟨2008, 6, 16⟩ ⟨2026, 6, 14⟩ true true false = .nein := by decide
 
-/-- Grenze Stichtag (§ 3 Abs 3): zehn Wochen sind 70 Tage. Wahltag 21. März 2027 (Sonntag): der Stichtag 10. Jänner 2027 ist zulässig,
-der 11. Jänner nicht. -/
+/-- Grenze Stichtag (§ 3 Abs 3), Wahltag 21. März 2027: 9. Jänner (71 Tage Abstand) `ja`, 10. Jänner (70 Tage) `offen`, 11. Jänner `nein`. -/
 theorem stichtag_grenze_ooe_lwk :
-    stichtagZulaessig ⟨2027, 1, 10⟩ ⟨2027, 3, 21⟩ = true ∧
-    stichtagZulaessig ⟨2027, 1, 11⟩ ⟨2027, 3, 21⟩ = false := by decide
+    stichtagZulaessig ⟨2027, 1, 9⟩ ⟨2027, 3, 21⟩ = .ja ∧
+    stichtagZulaessig ⟨2027, 1, 10⟩ ⟨2027, 3, 21⟩ = .offen ∧
+    stichtagZulaessig ⟨2027, 1, 11⟩ ⟨2027, 3, 21⟩ = .nein := by decide +kernel
 
 /-- Wahltag (§ 3 Abs 3 Satz 1): der 21. März 2027 ist ein Sonntag; der 20. März 2027 nicht. Ein Feiertag ist eine Eingabe. -/
 theorem wahltag_beispiel :
@@ -184,8 +195,9 @@ theorem berichtigung_vor_fassung : berichtigungRechtzeitig ⟨2025, 8, 31⟩ ⟨
 /-- Anfechtung (§ 40 Abs 2, Lesart: Kundmachung nicht mitgerechnet): Kundmachung am 15. März 2027 ergibt den 18. März 2027 als letzten Tag
 der Drei-Tage-Frist. Am 18. März ist der Einspruch rechtzeitig, am 19. März nicht. -/
 theorem anfechtung_frist_grenze :
-    anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = true ∧
-    anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ = false := by decide
+    anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = some true ∧
+    anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ = some false ∧
+    anfechtungDreiTage ⟨2020, 3, 20⟩ ⟨2020, 4, 1⟩ = none := by decide
 
 /-- Mandate (§ 39 Abs 2 bis 5): 35 Mandate bei zwei Gruppen mit 35 und 35 Stimmen ist ein Gleichstand an der Wahlzahl: das Modell gibt `none`. -/
 theorem mandate_gleichstand : mandateAm [35, 35] = none := by decide

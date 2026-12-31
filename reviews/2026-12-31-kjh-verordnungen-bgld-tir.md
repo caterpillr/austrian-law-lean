@@ -40,7 +40,7 @@ Klasse 4
 
 ## Geprüft ohne Befund
 
-Schlüssel 1,75/1,25/0,75 samt Lesart und Untergrenze 5,5; Gruppengrößen Abs 1 und Abs 4; Quoten 50/75 %; Fristdauern §§ 10, 11 Abs 3, 12 Abs 1, 18; § 19 Abs 5, 7; Doppel-/Dreifachbesetzung; Tirol 14, 18 Monate, 100 Stunden, höchstens drei und 20 %, 31. 3./30. 9.; Fassungsdaten stimmen mit INDEX.md.
+Schlüssel 1,75/1,25/0,75 samt Lesart und Untergrenze 5,5; Gruppengrößen Abs 1 und Abs 4; Quoten 50/75 %; Fristdauern §§ 10, 11 Abs 3, 12 Abs 1, 18; § 19 Abs 5, 7; Doppel-/Dreifachbesetzung; Tirol 14, 18 Monate, 100 Stunden, höchstens drei und 20 %, 31. 3./30. 9.; Fassungsdaten stimmen mit dem Index.
 
 ## Offen
 
@@ -65,7 +65,7 @@ Alte Fassungen (§§ 10, 14 Bgld; § 6 Tirol) und Rechtsprechung nicht nachgeles
 | 13 Lebensalter am Geburtstag | `altersgrenzePflicht` (Bgld) und Tirol § 3 Abs 3: `offen` am Geburtstag. |
 | 14 Platzzahl stationär | `platzzahlZulaessig` mit Angebotsart; Grünfläche mit Angebotsart. |
 | 15 Ordnungsgemäße Besorgung | in `absatz2` als Eingabe ausgewiesen. |
-| 16 Rückwärtsfrist | Lesart im Kopf; Monatsende offen (PR.md). |
+| 16 Rückwärtsfrist | Lesart im Kopf; Monatsende offen (PR-Text). |
 | 17 Nicht modelliert (Bgld) | Liste neu gefasst, Zahlen genannt. |
 | 18 Nicht modelliert (Tirol) | § 6 Abs 2 und § 10 Abs 2 lit g genannt. |
 | 19 Frage Zusatzqualifikation | Antwort: Ja, sonst keine fachliche Qualifikation. |

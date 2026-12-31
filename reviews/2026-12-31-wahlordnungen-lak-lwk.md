@@ -8,13 +8,13 @@ Geprüft: `AustrianLawLean/LWKammer/Wahlzahl.lean`, `AustrianLawLean/NOeLAKWO/Wa
 |---|---|---|---|
 | 1 | 1 | Oö: Wahlalter am Tag nach dem Geburtstag hart `nein` | erledigt: `alterErreicht` gibt `offen` für den Tag nach dem Geburtstag; `wahlberechtigt`, `waehlbar` geben `Wertung`; Fragen und Sätze angepasst |
 | 2 | 1 | Oö: Mehr als 93 Wahlwerber machen den Vorschlag ungültig | erledigt: `wahlvorschlagFormal` prüft nur die 100 Unterschriften; die Streichung nach § 14 Abs 6 steht als nicht modelliert |
-| 3 | 1 | NÖ: Postlauf nach § 33 Abs 3 AVG nicht eingerechnet | offen (PR.md): das Modell prüft das Einlangen; Frist per Post ist nicht geregelt |
-| 4 | 1 | NÖ: Ausnahme des § 8 Abs 4 (Landeswahlleiter lässt Überschreitung zu) fehlt | offen (PR.md): nicht modelliert; Verstöße ergeben `nein` nur, wo keine Ausnahme bekannt ist |
+| 3 | 1 | NÖ: Postlauf nach § 33 Abs 3 AVG nicht eingerechnet | offen (PR-Text): das Modell prüft das Einlangen; Frist per Post ist nicht geregelt |
+| 4 | 1 | NÖ: Ausnahme des § 8 Abs 4 (Landeswahlleiter lässt Überschreitung zu) fehlt | offen (PR-Text): nicht modelliert; Verstöße ergeben `nein` nur, wo keine Ausnahme bekannt ist |
 | 5 | 1 | Oö: „Anfechtung“ in drei Tagen ist der Einspruch nach § 40 Abs 2 | erledigt: Docstring und Frage nennen den Einspruch der Zustellungsbevollmächtigten; Name `anfechtungDreiTage` bleibt |
-| 6 | 1 | NÖ: Rückwärtsfristen mit § 903 ABGB statt AVG | offen (PR.md): Lesart, im Dateikopf gekennzeichnet; Abweichung nur bei Feiertagen rund um Fristenden |
-| 7 | 1 | NÖ: Fristende auf Feiertag bei § 28 mit 13-Uhr-Regel | offen (PR.md): Feiertagskalender der Bibliothek; keine Änderung |
+| 6 | 1 | NÖ: Rückwärtsfristen mit § 903 ABGB statt AVG | offen (PR-Text): Lesart, im Dateikopf gekennzeichnet; Abweichung nur bei Feiertagen rund um Fristenden |
+| 7 | 1 | NÖ: Fristende auf Feiertag bei § 28 mit 13-Uhr-Regel | offen (PR-Text): Feiertagskalender der Bibliothek; keine Änderung |
 | 8 | 2 | Oö: Kopf und Code widersprechen sich beim Auflagebeginn | erledigt: Zählweise im Kopf nennt die Auflagefrist als Ausnahme (erster Tag zählt mit), Code unverändert |
-| 9 | 2 | NÖ: Beginn der Einsichtsfrist fest Stichtag + 28 | erledigt als Lesart: § 18 Abs 1 und § 19 Abs 1 nennen den 28. Tag; Abweichung bei Werktagen offen (PR.md) |
+| 9 | 2 | NÖ: Beginn der Einsichtsfrist fest Stichtag + 28 | erledigt als Lesart: § 18 Abs 1 und § 19 Abs 1 nennen den 28. Tag; Abweichung bei Werktagen offen (PR-Text) |
 | 10 | 2 | Oö: zehn Wochen = 70 Tage nicht als Lesart gekennzeichnet | erledigt: Kopf nennt die Lesart |
 | 11 | 3 | Kopf: „unverändert“ und „none vor …“ widersprüchlich | erledigt: Geltungsbeginn je Modul als eigener Abschnitt; die übrigen Funktionen rechnen ohne Schranke, im Kopf genannt |
 | 12 | 3 | Modultabelle nennt alte Satznamen | erledigt: Köpfe und Modultabellen tragen die Namen `…_noe_lak`, `…_ooe_lwk` |

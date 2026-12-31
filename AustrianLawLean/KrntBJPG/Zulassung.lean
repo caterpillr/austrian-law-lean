@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 31. Dezember 2026 (Text im Zwischenspeicher, Abruf über `ris_gate.py`).
+Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 31. Dezember 2026.
 Fassung: § 4 (`LKT12000338`), § 7 (`LKT40005335`), § 9 (`LKT12000343`), § 11 (`LKT12000345`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
@@ -57,7 +57,7 @@ Keine.
 ## Befunde
 
 * Fehlt die Schulpflicht (§ 7 Abs 1 lit h), lautet das Ergebnis `nichtZugelassen`, auch wenn Wertungen offen sind
-  (`zulassung_feststehend_schlaegt_offen`; ein Fall, kein allgemeiner Satz über alle Voraussetzungen).
+  (`zulassung_feststehend_schlaegt_offen`; bewiesen für die Schulpflicht, nicht für jede Voraussetzung).
 * Die Nachsicht des § 7 Abs 3 ist nur bei mindestens zehn Jahren Jagdschutzdienst zu prüfen; darunter bleibt die Praxiszeit
   Voraussetzung, auch bei offener Befähigung (`praxis_unter_zehn_jahren_nein`).
 * Die Wiederholung ist nach § 11 Abs 4 höchstens dreimal möglich: nach dem dritten Wiederholungsversuch gibt es keine weitere
@@ -76,7 +76,9 @@ der geltenden Fassung des § 7 im RIS). Für frühere Zulassungen ist das Ergebn
   Verweis auf ein anderes Landesgesetz.
 * § 3, § 3a, § 3b, § 3c (Kosten, Beleihung der Kärntner Jägerschaft, Oberbehörde, Verfahrensrecht): Organisation.
 * § 5 und § 13 (Prüfungskommission, Ausschließungsgründe nach Abs 6, Entschädigung nach Abs 5): Besetzung und Verordnung.
-* § 6 (Gebühr nach Verordnung des Landesvorstandes, Zulassungsbescheid): Gebühr ist Verordnung, nicht Gesetz.
+* § 6 (Gebühr und Zulassungsbescheid): die Höhe setzt eine Verordnung fest; die Nachsicht der Gebühr bei ungünstigen
+  wirtschaftlichen Verhältnissen und der Ausschluss der Rückerstattung bei Rücktritt während der Prüfung oder Nichtbestehen (Abs 2,
+  Entscheidung nach Abs 3) sind nicht modelliert.
 * § 7 Abs 1 lit b (entfallen), lit c (Jagdkarte, § 37 K-JG) und lit g (Forstschutzorgan, K-LWFG): nur als Wertung eingegeben.
 * § 7 Abs 2 (Beilagen): Aufzählung von Unterlagen ohne Rechtsfolge außer der Strafregisterbescheinigung (höchstens drei Monate alt).
 * § 8 (Praxisbetrieb): Anerkennung und Widerruf eines Betriebs, Verwaltungsentscheidung.
@@ -92,7 +94,7 @@ der geltenden Fassung des § 7 im RIS). Für frühere Zulassungen ist das Ergebn
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 7, 9 und 11 K-BJPG (Kärnten): Termin, Zulassung und Nachsicht, Fachkurse, Wiederholung | `zulassung_feststehend_schlaegt_offen`, `wiederholung_nach_drei_nein`
+-- Modultabelle: §§ 4, 7, 9 und 11 K-BJPG (Kärnten): Termin, Zulassung und Nachsicht, Fachkurse, Wiederholung | `zulassung_feststehend_schlaegt_offen`, `praxis_unter_zehn_jahren_nein`
 
 namespace AustrianLawLean.KrntBJPG.Zulassung
 
@@ -206,7 +208,7 @@ def beispielBewerber : Bewerber :=
 
 /-- Ein Bewerber mit zwölf Jahren Jagdschutzdienst, aber zu wenig Praxiszeit (Nachsicht). -/
 def beispielNachsicht : Bewerber :=
-  { beispielBewerber with praxisMonate := 20, jagdschutzJahre := 12 }
+  { beispielBewerber with praxisMonate := 20, jagdkartenMonate := 20, jagdschutzJahre := 12 }
 
 example : alterErfuellt beispielBewerber = true := by decide
 example : alterErfuellt { beispielBewerber with zulassungstag := ⟨2026, 12, 30⟩ } = false := by decide
@@ -237,14 +239,19 @@ example : fachkursDauerZulaessig 12 = true ∧ fachkursDauerZulaessig 13 = false
 example : wiederholungZulaessig true 2 = true ∧ wiederholungZulaessig true 3 = false := by decide
 example : wiederholungZulaessig false 0 = false := by decide
 
-/-- Feststehend schlägt offen: fehlt die Schulpflicht, ist das Ergebnis `nichtZugelassen`, welche Wertungen auch offen sind. -/
-theorem zulassung_feststehend_schlaegt_offen (w : Wertungen) :
-    zulassung { beispielBewerber with schulpflicht := false } w = .nichtZugelassen := by
-  have hf : fassungGilt beispielBewerber.zulassungstag = true := by decide
-  unfold zulassung
-  simp only [hf, ite_true]
-  rcases w with ⟨e, j, f, b⟩
-  cases e <;> cases j <;> cases f <;> cases b <;> decide
+/-- Feststehend schlägt offen: fehlt die Schulpflicht, ist in der geltenden Fassung nicht zuzulassen, welche Wertungen auch offen sind. -/
+theorem zulassung_feststehend_schlaegt_offen (b : Bewerber) (w : Wertungen) (hf : fassungGilt b.zulassungstag = true)
+    (hs : b.schulpflicht = false) : zulassung b w = .nichtZugelassen := by
+  have h : voraussetzungen b w = Wertung.Wertung.nein := by
+    unfold voraussetzungen
+    rw [hs]
+    generalize praxisW b w = p
+    generalize fachW b w = q
+    generalize Wertung.Wertung.ofBool (alterErfuellt b) = a
+    generalize Wertung.Wertung.und (Wertung.Wertung.und w.eignung w.jagdkarte) w.forstschutz = r
+    cases a <;> cases p <;> cases q <;> cases r <;> rfl
+  unfold zulassung zulassungInFassung
+  rw [ite_eq_left hf, h]
 
 /-- Ohne Nachsicht (unter zehn Jahren) bleibt die Praxiszeit Voraussetzung: fehlt sie, ist das Ergebnis `nein`, nie `offen`. -/
 theorem praxis_unter_zehn_jahren_nein (b : Bewerber) (w : Wertungen) (hj : b.jagdschutzJahre < 10)

@@ -36,12 +36,12 @@ Die Fassung von § 2 und § 8 gilt seit dem 1. Jänner 2002. Für Stichtage davo
 
 ## Nicht modelliert
 
-* § 2 Abs 1: die vier Voraussetzungen Z 2 bis Z 4 (Kenntnisse, Rechte und Pflichten, sonstige Vorschriften) sind als Wertungen Eingaben. Das Modell prüft die Befragung nach Abs 3 nicht.
+* § 2 Abs 1: die drei Voraussetzungen Z 2 bis Z 4 (Kenntnisse, Rechte und Pflichten, sonstige Vorschriften) sind als Wertungen Eingaben. Das Modell prüft die Befragung nach Abs 3 nicht.
 * @nicht-modelliert 10000277/p2/abs3: Befragung, Verzicht auf die Befragung bei gleichem Verwaltungszweig und die Gleichbehandlung im Verfahren (Verfahren, kein Rechenschritt).
 * @nicht-modelliert 10000277/p2/abs4: die Ausnahme für die Salinenkonvention und den Jagdrevier Falleck, nach der auch Nicht-Staatsbürger bestellt werden können. Die Ausnahme geht als Eingabe `ausnahmeAbs4` ein; ob die übrigen Voraussetzungen des Abs 4 erfüllt sind, prüft das Modell nicht.
 * @nicht-modelliert 10000277/p8/abs1: Verzicht und Enthebung im freien Ermessen (keine Frist, kein Wirksamkeitszeitpunkt im Text).
 * § 8 Abs 3: die Untersagung selbst prüft `untersagungMoeglich` nur als Befugnis: ohne Verfahren nach § 2 Abs 2 ist sie `nein`, sonst die Wertung der Notwendigkeit.
-* § 10: Verwaltungsübertretungen mit Geldstrafe bis 2.200 Euro (Abs 1) und bis 220 Euro (Abs 3) sind hier nicht als Funktion modelliert; die Beträge stehen im Gesetz und sind in der Fassung seit 2002 unverändert (§ 13 Abs 1).
+* § 10: Verwaltungsübertretungen mit Geldstrafe bis 2.200 Euro (Abs 1) und bis 220 Euro (Abs 3) sind noch nicht als Funktion modelliert; die Beträge stehen im Gesetz und sind in der Fassung seit 2002 unverändert (§ 13 Abs 1).
 * § 11: Inkrafttreten für Forst-, Jagd-, Fischerei- und Tierschutzorgane erst mit dem Gesetz, das deren Stellung neu regelt (Abs 2 und 3). Das Modell nimmt diese Organe nicht auf.
 * § 12: Übergangsbestimmungen für bisher bestätigte Organe; durch Zeitablauf erledigt.
 * § 4: Dienstausweis und Dienstabzeichen (Verfahren, Ausstellung).
@@ -97,8 +97,8 @@ structure Bewerber where
   verurteilungen : List Verurteilung
   /-- § 2 Abs 1 Z 1 ohne die Vertrauenswürdigkeit: geistige, charakterliche und körperliche Eignung. -/
   eignung : Wertung := offen
-  /-- § 2 Abs 2 zweiter Satz: Gesamtwürdigung der sonstigen Verurteilungen und Bestrafungen. -/
-  weitereBestrafungen : Wertung := offen
+  /-- `ja`: im Übrigen vertrauenswürdig, auch nach Würdigung der sonstigen Verurteilungen und Bestrafungen (§ 2 Abs 2 zweiter Satz). -/
+  vertrauenswuerdigImUebrigen : Wertung := offen
   /-- § 2 Abs 1 Z 2: die für die Tätigkeit notwendigen Kenntnisse (Befragung nach Abs 3). -/
   kenntnisse : Wertung := offen
   /-- § 2 Abs 1 Z 3: die Rechte und Pflichten des öffentlichen Amtes. -/
@@ -117,7 +117,7 @@ def voraussetzungen (stichtag : Datum) (b : Bewerber) : Wertung :=
   if !inFassung stichtag then offen
   else if !b.eigenberechtigt || (!b.staatsbuerger && !b.ausnahmeAbs4) || ausgeschlossen b then nein
   else AustrianLawLean.Grundlagen.Wertung.Wertung.und b.eignung
-    (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.weitereBestrafungen
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.vertrauenswuerdigImUebrigen
       (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.kenntnisse (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.rechteUndPflichten b.sonstige)))
 
 /-- § 8 Abs 2: Ist ein Wacheorgan seines Amtes zu entheben? Ist eine Voraussetzung weggefallen, muss es (`ja`); sonst entscheidet
@@ -148,7 +148,7 @@ def musterBewerber : Bewerber :=
 
 /-- Muster: alle Wertungen `ja`, ohne Verurteilung. -/
 def musterBewerberJa : Bewerber :=
-  { musterBewerber with eignung := ja, weitereBestrafungen := ja, kenntnisse := ja, rechteUndPflichten := ja, sonstige := ja }
+  { musterBewerber with eignung := ja, vertrauenswuerdigImUebrigen := ja, kenntnisse := ja, rechteUndPflichten := ja, sonstige := ja }
 
 /-- **Beispiel (Grenze sechs Monate):** Eine Tat mit fünf Monaten Höchststrafe schließt nicht aus. -/
 theorem wach_fuenf_monate_kein_ausschluss :

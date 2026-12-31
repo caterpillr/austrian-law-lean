@@ -28,18 +28,21 @@ gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2020 `keinBetragErfasst
   Modell liest „Von der Beitragspflicht ausgenommen“ als Ausnahme von allen drei Beiträgen (Abs 1 bis 3), Lesart.
 * **§ 85 Abs 6:** Die Beiträge dürfen pro Patient für höchstens 28 Kalendertage je Kalenderjahr eingehoben werden; für den Tag
   einer Überstellung nur von der übernehmenden Anstalt.
-* **§ 85 Abs 7:** Die Beträge verändern sich zum 1. Jänner nach dem Verbraucherpreisindex und werden durch Verordnung festgesetzt.
+* **§ 85 Abs 7:** „Der Kostenbeitrag gemäß Abs. 1 vermindert oder erhöht sich zum 1. Jänner eines jeden Jahres“ nach dem
+  Verbraucherpreisindex; die Landesregierung setzt ihn durch Verordnung fest.
 
-Die Beträge sind Eingaben je Jahr; die Textfassung nennt nur die Ausgangsbeträge (`satzVoll`, `satzVerringert`, `satzAbs2`,
-`satzAbs3`).
+Die Funktionen nehmen die Beträge als Eingaben. Angepasst wird nach Abs 7 nur der Kostenbeitrag nach Abs 1 (`satzVoll` und
+`satzVerringert` sind die Ausgangsbeträge); die Beiträge nach Abs 2 und 3 (`satzAbs2`, `satzAbs3`) stehen fest im Text.
 
 ## Lesarten
 
 * **Ausnahme für alle drei Beiträge (Lesart):** Abs 5 spricht von der „Beitragspflicht“ allgemein. Gegenlesart: die Ausnahme
   gälte nur für den Kostenbeitrag des Abs 1. Das Modell folgt der ersten Lesart.
-* **Höchstdauer je Beitrag (Lesart):** Abs 6 nennt „der Kostenbeitrag und die anderen Beiträge“ mit einer Höchstdauer, ohne zu
-  sagen, ob sie gemeinsam oder je Beitrag gilt. Das Modell zählt je Beitrag mit denselben Tagen (`vorher`); Abs 1 bis 3
-  fallen für Abs-4-Patienten an denselben Tagen an, daher trifft die Frage nur Sonderklasse-Patienten mit Ausnahme-Tagen.
+* **Höchstdauer gemeinsam gezählt (Lesart):** Abs 6 nennt „Der Kostenbeitrag und die anderen Beiträge“ mit einer Höchstdauer,
+  ohne zu sagen, ob sie gemeinsam oder je Beitrag gilt. Das Modell führt einen Zähler (`vorher`) für alle drei Beiträge.
+  Gegenlesart: Zählung je Beitrag. Ein Unterschied entsteht beim Wechsel der Klasse im selben Jahr: Nach 28 Tagen in der
+  Sonderklasse (nur Abs 3) fällt nach dem Modell in der allgemeinen Klasse kein Kostenbeitrag mehr an, bei Zählung je Beitrag
+  schon.
 
 ## Geltungsbeginn
 
@@ -54,15 +57,15 @@ das Modell folgt dem Wortlaut.
 
 ## Befunde
 
-* **Offene Härte ergibt nur dann einen Betrag, wenn beide Sätze denselben Betrag geben oder der volle Satz null ergibt
-  (`vlbg_haerte_offen_gleicher_betrag`, `vlbg_haerte_offen_null`).** Bei 7,82 und 5,42 Euro bleibt das Ergebnis offen.
+* **Offene Härte: Geben voller und verringerter Satz verschiedene Beträge, bleibt der Kostenbeitrag offen
+  (`vlbg_haerte_offen_verschieden`); ohne Pflicht bleibt er null (`vlbg_haerte_offen_null`).**
 * **Die Sonderklasse zahlt nur den Beitrag nach Abs 3 (`vlbg_sonderklasse_nur_drei`).** Kostenbeitrag und Finanzierungsbeitrag
   gelten nach dem Wortlaut nur für die Patienten nach Abs 4.
 * **Die Ausnahme nach Abs 5 erfasst alle drei Beiträge (`vlbg_ausgenommen_ohne_beitrag`), Lesart oben.**
 
 ## Nicht modelliert
 
-* § 85 Abs 7 (Anpassung zum 1. Jänner und Verordnungen) und die Höhe der Verordnung nach Abs 1: nur als Eingabe je Jahr.
+* § 85 Abs 7 (Anpassung des Kostenbeitrags zum 1. Jänner) und die Verordnung nach Abs 1 satz 2: nur als Eingabe.
 * § 85 Abs 1 satz 3, Abs 2 satz 2, Abs 3 satz 2 (Einhebung für Fondskrankenanstalten, Überweisung an die Patientenanwaltschaft).
 * § 85 Abs 4 zur Deckung: Das Modell fragt nur, ob ein Ersatz im Sinne von lit a oder lit b vorliegt.
 * § 85 Abs 6 satz 2 (Überstellung): der Aufrufer gibt die Tage der übernehmenden Anstalt ein.
@@ -71,11 +74,14 @@ das Modell folgt dem Wortlaut.
   Teilzahlung) und § 90 (Zahlungsaufforderung nach vier Wochen Rückstand, Einwendungen binnen zwei Wochen nach Zustellung,
   Bescheid der Bezirkshauptmannschaft, Vollstreckung): Die Zweiwochenfrist folgt dem Verfahrensrahmen des Landes, den das
   Modell nicht gelesen hat; daher kein Fristende.
-* § 82 (Begleitpersonen) und § 87 (ausländische Staatsangehörige): eigene Vorschriften.
+* § 82 (Begleitpersonen) und § 87 (ausländische Staatsangehörige): eigene Vorschriften. Nach § 87 Abs 2 können durch Verordnung
+  bei bestimmten fremden Staatsangehörigen die tatsächlichen Behandlungskosten an die Stelle der Kostenbeiträge treten.
+* Art. II des Gesetzes: eine bedingte spätere Fassung (ab Kundmachung des Außerkrafttretens der Vereinbarung nach Art. 15a
+  B-VG), die auch § 85 ändert.
 * Die Vorfassungen vor 1. Jänner 2020 und die Übergangsbestimmung des § 108 Abs 1 (Bewilligungen bleiben bestehen).
 -/
 
--- Modultabelle: § 85 Spitalgesetz Vorarlberg (Kostenbeitrag 7,82 Euro je Pflegetag, Finanzierungsbeitrag 1,45 Euro, Beitrag 0,73 Euro, Härte) | `vlbg_haerte_offen_gleicher_betrag`, `vlbg_sonderklasse_nur_drei`
+-- Modultabelle: § 85 Spitalgesetz Vorarlberg (Kostenbeitrag 7,82 Euro je Pflegetag, Finanzierungsbeitrag 1,45 Euro, Beitrag 0,73 Euro, Härte) | `vlbg_haerte_offen_verschieden`, `vlbg_haerte_offen_null`
 
 namespace AustrianLawLean.VlbgSpitalG.Kostenbeitrag
 
@@ -142,7 +148,8 @@ def jahresteil (t : Tatsachen) (pflicht : Bool) : Jahresteil :=
 
 /-- § 85 Abs 1: der Kostenbeitrag. Ist die soziale Härte `ja`, gilt der verringerte Satz; ist sie `nein`, der volle Satz; ist
 sie `offen`, gibt es einen Betrag nur, wenn beide Sätze denselben Betrag ergeben oder der volle Satz null ergibt, sonst `offen`.
-`none` bedeutet: der Satz ist für das Jahr nicht erfasst. -/
+`none` bedeutet: der Satz ist für das Jahr nicht erfasst. `haerte` meint die soziale Härte nach der Verordnung: Gibt es keine
+Verordnung nach Abs 1 satz 2, ist `.nein` einzugeben, denn dann gilt der volle Betrag. -/
 def kostenbeitrag (voll verringert : Option Nat) (haerte : Wertung) (t : Tatsachen) : Beitrag :=
   match haerte with
   | .ja => betrag verringert 28 (jahresteil t (pflichtAbs4 t))
@@ -205,7 +212,7 @@ theorem vlbg_sonderklasse_nur_drei (v w : Nat) (haerte : Wertung) (t : Tatsachen
     rw [this]
     simp [jahresteil, zaehltage, satzAbs3, hv]
 
-/-- Offene Härte gibt nur dann denselben Betrag wie `nein`, wenn beide Sätze gleich sind (ausgewiesen: Folge der Definition). -/
+/-- Sind beide Sätze gleich, gibt offene Härte dasselbe Ergebnis wie `nein` (ausgewiesen: Folge der Definition). -/
 theorem vlbg_haerte_offen_gleicher_betrag (v : Nat) (t : Tatsachen) :
     kostenbeitrag (some v) (some v) .offen t = kostenbeitrag (some v) (some v) .nein t := by
   unfold kostenbeitrag
@@ -219,6 +226,18 @@ theorem vlbg_haerte_offen_gleicher_betrag (v : Nat) (t : Tatsachen) :
 theorem vlbg_haerte_offen_null (v w : Nat) (t : Tatsachen) (h : betrag (some v) 28 (jahresteil t (pflichtAbs4 t)) = .cent 0) :
     kostenbeitrag (some v) (some w) .offen t = .cent 0 := by
   simp [kostenbeitrag, h]
+
+/-- Geben beide Sätze verschiedene Beträge und der volle Satz nicht null, bleibt der Kostenbeitrag bei offener Härte offen. -/
+theorem vlbg_haerte_offen_verschieden (v w : Nat) (t : Tatsachen)
+    (h0 : betrag (some v) 28 (jahresteil t (pflichtAbs4 t)) ≠ .cent 0)
+    (h : betrag (some v) 28 (jahresteil t (pflichtAbs4 t)) ≠ betrag (some w) 28 (jahresteil t (pflichtAbs4 t))) :
+    kostenbeitrag (some v) (some w) .offen t = .offen := by
+  unfold kostenbeitrag
+  dsimp only
+  split
+  · rename_i hx
+    exact absurd hx h0
+  · exact ite_eq_right h
 
 /-! Anwendungen mit den Zahlen des Textes. -/
 
@@ -248,6 +267,9 @@ example : finanzierungsbeitrag (some satzAbs2) (musterSv 10 0) = .cent 1450 := b
 example : beitragAbs3 (some satzAbs3) (musterSv 10 0) = .cent 730 := by decide
 
 /-- Nach 28 Tagen im Kalenderjahr zahlt man nichts mehr. -/
+example : kostenbeitrag (some satzVoll) (some satzVerringert) .nein (musterSv 5 28) = .cent 0 := by decide
+
+/-- Gemeinsame Zählung (Lesart): nach 28 Tagen Sonderklasse fällt kein Kostenbeitrag mehr an. -/
 example : kostenbeitrag (some satzVoll) (some satzVerringert) .nein (musterSv 5 28) = .cent 0 := by decide
 
 /-- Sonderklasse: keine Abs 1 und Abs 2, aber 73 Cent je Tag. -/

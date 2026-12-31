@@ -44,21 +44,22 @@ theorem frage_noe_lak_berichtigung_15_maerz :
 
 /-- **Frage:** Sie wohnen in Oberösterreich, sind Mitglied der Landwirtschaftskammer und am Tag der Wahlausschreibung Kammermitglied. Sie
 wurden am 15. Juni 2010 geboren. Sind Sie am Wahltag 14. Juni 2026 wahlberechtigt?
-    **Antwort:** Das ist offen. Der Geburtstag fällt auf den 15. Juni; ob das 16. Lebensjahr am Vortag schon vollendet ist, hängt davon
-ab, ob man die Vollendung mit Beginn oder mit Ablauf des Vortags rechnet (§ 2 Abs 2 lit a Oö Landwirtschaftskammerwahlordnung 1973). -/
+    **Antwort:** Das ist offen. Der Geburtstag fällt auf den 15. Juni; ob das 16. Lebensjahr erst mit dem Geburtstag
+erreicht ist oder schon mit Ablauf des Vortags als an diesem Tag vollendet gilt, ist nicht geklärt (§ 2 Abs 2 lit a Oö Landwirtschaftskammerwahlordnung 1973). -/
 theorem frage_ooe_lwk_wahlalter_vor_geburtstag :
     OoeLWKWO.Wahl.wahlberechtigt ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false = .offen := by decide
 
-/-- **Frage:** Dieselbe Person in Oberösterreich, Geburtstag am 15. Juni 2010, Wahltag 15. Juni 2026: Ist sie wahlberechtigt?
+/-- **Frage:** Sie wurden am 14. Juni 2010 geboren, Wahltag in Oberösterreich ist Sonntag, der 14. Juni 2026: Sind Sie zur
+Landwirtschaftskammer wahlberechtigt?
     **Antwort:** Ja, wenn sie am Tag der Wahlausschreibung Kammermitglied war und keinen Ausschließungsgrund hat. Am Wahltag hat sie das
 16. Lebensjahr vollendet (§ 2 Abs 2 lit a und Abs 4 Oö Landwirtschaftskammerwahlordnung 1973). -/
 theorem frage_ooe_lwk_wahlalter_am_geburtstag :
-    OoeLWKWO.Wahl.wahlberechtigt ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false = .ja := by decide
+    OoeLWKWO.Wahl.wahlberechtigt ⟨2010, 6, 14⟩ ⟨2026, 6, 14⟩ true false = .ja := by decide
 
 /-- **Frage:** Ihr Antrag auf Berichtigung des Wählerverzeichnisses in Oberösterreich geht am 15. März 2027 ein, der Stichtag war der
 1. Februar 2027. Ist er noch rechtzeitig?
     **Antwort:** Nein. Die Auflagefrist von 14 Tagen beginnt am 28. Tag nach dem Stichtag und endet am 14. März 2027; am 15. März
-ist sie vorbei (§ 17 Abs 1 und § 18 Abs 1 Oö Landwirtschaftskammerwahlordnung 1973). -/
+ist sie vorbei; dabei zählt der erste Tag der Auflage mit (§ 17 Abs 1 und § 18 Abs 1 Oö Landwirtschaftskammerwahlordnung 1973). -/
 theorem frage_ooe_lwk_berichtigung_15_maerz :
     OoeLWKWO.Wahl.berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 15⟩ = some false := by decide
 
@@ -66,6 +67,6 @@ theorem frage_ooe_lwk_berichtigung_15_maerz :
     **Antwort:** Ja. Die Frist beträgt drei Tage nach der Kundmachung (§ 40 Abs 2 Oö Landwirtschaftskammerwahlordnung 1973); ob der Tag
 der Kundmachung mitzählt, sagt die Verordnung nicht. Das Modell zählt ihn nicht mit; das ist eine Lesart. -/
 theorem frage_ooe_lwk_anfechtung_18_maerz :
-    OoeLWKWO.Wahl.anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = true := by decide
+    OoeLWKWO.Wahl.anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = some true := by decide
 
 end AustrianLawLean.Fragen.WahlkammernRest

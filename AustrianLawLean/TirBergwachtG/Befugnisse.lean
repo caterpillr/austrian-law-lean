@@ -100,7 +100,8 @@ def betragZulaessig (cent : Nat) : Wertung :=
 /-- § 5 Abs 5: wird die vorläufige Sicherheit frei? `straferkenntnisAm`: Tag eines Straferkenntnisses oder einer Strafverfügung (`none`, wenn
 keines ergangen ist; ein Tag nach dem heutigen Tag ist unmöglich und ergibt `offen`). Ergeht es innerhalb der drei Monate, bleibt sie gebunden
 (`nein`); ergeht es später oder gar nicht, wird sie frei, sobald die drei Monate um sind (`ja`); zwischen dem gerechneten und dem verschobenen
-Ende `offen`. Eine Einstellung gibt sie jederzeit frei.
+Ende `offen`. Eine Einstellung gibt sie jederzeit frei. Alles gilt nur, soweit die Sicherheit nicht nach § 5 Abs 4 verfallen ist; den Verfall
+prüft die Funktion nicht.
     * @key 20000267/p5/abs5 -/
 def sicherheitFrei (r : Regel) (erlag heute : Datum) (straferkenntnisAm : Option Datum) (eingestellt : Bool) : Wertung :=
   let ende := monatsEnde r erlag 3
@@ -127,14 +128,15 @@ def amtsAufhebungMoeglich (r : Regel) (mitteilung heute : Datum) : Wertung :=
   else (monatsEnde r mitteilung 2).rechtzeitig heute.toTag
 
 /-- § 28 Abs 1, dritter Satz: der Antrag auf Ungültigerklärung muss binnen einer Woche nach der Wahl eingebracht werden. Das Ende ist der
-siebte Tag nach dem Wahltag, verschoben nach der Regel `r`; `ja`: rechtzeitig, `nein`: verspätet, `offen` zwischen gerechnetem und
+siebte Tag nach dem Wahltag, verschoben nach der Regel `r`; `tag` ist der Tag, an dem der Antrag einlangt oder, wenn der Postlauf nicht zählt, aufgegeben wird
+(Annahme). `ja`: rechtzeitig, `nein`: verspätet, `offen` zwischen gerechnetem und
 verschobenem Ende.
     * @key 20000267/p28/abs1/satz3 -/
 def wahlAntragRechtzeitig (r : Regel) (wahl tag : Datum) : Wertung :=
   if !zaehlbar wahl || !Datum.le seit2014 wahl then .offen
   else (fristMitCovid wahl (fristEnde r (wahl.plusTage 7).toTag)).rechtzeitig tag.toTag
 
-/-- Der Lesart nach ist die Sicherheit `nein`, wenn lit a und lit b beide fehlen: keine Verknüpfung kann daraus `ja` machen. -/
+/-- Ist die Person bekannt (lit a fehlt) und der Verdacht sicher nicht begründet, gibt es keine Ermächtigung. -/
 theorem keine_lit_nein (p : Betretene) (h1 : p.unbekannt = false) (h2 : p.fluchtVerdacht = .nein) :
     vorlaeufigeSicherheitErmaechtigung p = .nein := by
   simp [vorlaeufigeSicherheitErmaechtigung, h1, h2, und, oder, ofBool]
@@ -178,5 +180,9 @@ theorem wahl_antrag_woche :
     wahlAntragRechtzeitig Regel.avg33 ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ = .offen ∧
     wahlAntragRechtzeitig Regel.avg33 ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ = .nein := by
   decide +kernel
+
+/-- Beispiel für § 28 Abs 1 vierter Satz: Mitteilung am 10. März 2026, die zwei Monate enden am 10. Mai 2026 (ein Sonntag). -/
+example : amtsAufhebungMoeglich Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 5, 8⟩ = .ja ∧
+    amtsAufhebungMoeglich Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 5, 12⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.TirBergwachtG.Befugnisse

@@ -34,9 +34,9 @@ Zitate:
 
 Zählweise (Annahme, Lesart): Fristen in Tagen zählen nach § 66 sinngemäß nach AVG § 32 Abs 1: der Tag, an dem der Anlass
 fällt (Wahltag, Stichtag, Verlautbarung, Zustellung, Beginn der Einsichtsfrist), wird nicht mitgerechnet. Die Frist vor dem
-Wahltag ist ein Rückwärtsfrist: Die Verschiebung eines Fristendes auf einen Werktag nach § 33 Abs 2 AVG ist für sie eine Lesart;
-das Modell nimmt dafür das Muster von `Fristende.Regel.zivilrecht` (§ 903 Satz 3 ABGB) und gibt `offen` zwischen dem letzten
-Werktag und dem verschobenen Ende. Vorwärts gerechnete Fristen verschiebt das Modell nach `Fristende.fristendeAvg33`
+Wahltag ist eine Rückwärtsfrist gegenüber einer Behörde (`Fristende.Fristfunktion.rueckwaertsBehoerde`): Ob sie auf einem freien
+Tag endet oder auf den vorangehenden Tag vorrückt (§ 33 Abs 2 AVG spiegelbildlich), ist eine Lesart; dazwischen ist das Ergebnis `offen`.
+Nach dem rechnerischen Tag ist sie versäumt. Vorwärts gerechnete Fristen verschiebt das Modell nach `Fristende.fristendeAvg33`
 (§ 33 Abs 2 AVG, sinngemäß nach § 66).
 
 **Nicht modelliert** (Wortlaut in der Liste der Paragraphen): Wählerverzeichnis und Abschriften (§§ 17, 18 Abs 2 bis 5, 22, 23 Abs 2 bis 3),
@@ -45,6 +45,10 @@ Wahlverfahrens, Ersatzregel), Ergänzungsvorschläge außer der Frist des § 31 
 Niederschriften und Feststellung des Wahlergebnisses (§§ 56 bis 58, 62, 63 Abs 1 und 2, Abs 4 Aufhebung), Wahlschein (§ 65),
 Notmaßnahmen (§ 67), Gebührenfreiheit (§ 68), Strafen außer den Höchstbeträgen (§ 69 Abs 1, 3, 4). Eine **Sperrklausel**
 gibt es in dieser Wahlordnung nicht; das Modell rechnet keine.
+
+## Rechtsprechung
+
+Zu den hier gerechneten Fristen und zur Mandatsverteilung führt das RIS keine Rechtssätze (Abfragen am 31. Dezember 2026).
 
 ## Frühjahr 2020
 
@@ -74,34 +78,37 @@ def mitglieder : Nat := 40
 /-- Kostenbeitrag je Wahlvorschlag in Cent (§ 28 Abs 3 Satz 1: „€ 400,–“). Im Text steht keine Anpassungsregel; das Modell rechnet den Betrag fest. -/
 def kostenbeitragCent : Nat := 40000
 
-/-- Rückwärtsfrist: Ist die Handlung am Tag `tag` spätestens `tage` Tage vor dem Wahltag geschehen? Der letzte Werktag
-(`vorangehenderWerktag`, Muster § 903 Satz 3 ABGB) ist ‚ja‘; ein Tag danach bis zum verschobenen Ende ist `offen`; danach ‚nein‘. -/
+/-- Rückwärtsfrist: Ist die Handlung am Tag `tag` spätestens `tage` Tage vor dem Wahltag geschehen? Bis zum vorangehenden Tag, der nach
+§ 33 Abs 2 AVG nicht frei ist, ‚ja‘; von da bis zum rechnerischen Tag `offen`; nach dem rechnerischen Tag ‚nein‘. -/
 def rueckwaertsFrist (wahltag : Datum) (tage : Nat) (tag : Datum) : Wertung :=
   let k := Fristende.argKalender .offen
   let g := wahltag.toTag - tage
   if !inFassung wahltag then .offen
-  else if tag.toTag ≤ Fristende.vorangehenderWerktag k g then .ja
-  else if tag.toTag ≤ (Fristende.Regel.zivilrecht.ende k g).spaet then .offen
-  else .nein
+  else (Fristende.Fristfunktion.rueckwaertsBehoerde.ende k g).rechtzeitig tag.toTag
 
 /-- § 28 Abs 1 Satz 1 NÖ LAK-WO: Der Wahlvorschlag ist spätestens 60 Tage vor dem Wahltag bis 13 Uhr vorzulegen. Mit `bisDreizehnUhr`
-meldet der Aufrufer die Uhrzeit des Einlangens am letzten Tag (Pflichtfeld, keine Voreinstellung). Am letzten Tag nach 13 Uhr ist
-es ‚nein‘, wenn dieser Tag ein Werktag ist, sonst ‚offen‘. -/
+meldet der Aufrufer, ob die Handlung bis 13 Uhr geschah (Pflichtfeld, keine Voreinstellung). Am rechnerischen Tag nach 13 Uhr ist
+es ‚nein‘; ist dieser Tag frei, ist auch ein Einlangen bis 13 Uhr ‚offen‘. -/
 def wahlvorschlagRechtzeitig (wahltag eingang : Datum) (bisDreizehnUhr : Bool) : Option Wertung :=
   let g := wahltag.toTag - 60
   if !inFassung wahltag then none
-  else if eingang.toTag < g then some .ja
-  else if eingang.toTag = g then
-    some (if bisDreizehnUhr then .ja else if Fristende.vorangehenderWerktag (Fristende.argKalender .offen) g = g then .nein else .offen)
-  else some (rueckwaertsFrist wahltag 60 eingang)
+  else
+    let vor := Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) g
+    if eingang.toTag = g && !bisDreizehnUhr then some .nein
+    else if eingang.toTag = vor && vor < g && !bisDreizehnUhr then some .offen
+    else some (rueckwaertsFrist wahltag 60 eingang)
 
 /-- § 33 Abs 1 NÖ LAK-WO: Die Zurückziehung des Wahlvorschlags muss spätestens am 37. Tag vor dem Wahltag einlangen. -/
 def zurueckziehungRechtzeitig (wahltag eingang : Datum) : Option Wertung :=
   if !inFassung wahltag then none else some (rueckwaertsFrist wahltag 37 eingang)
 
-/-- § 31 NÖ LAK-WO: Ergänzungsvorschläge und fehlende Erklärungen müssen spätestens am 40. Tag vor dem Wahltag einlangen. -/
-def ergaenzungRechtzeitig (wahltag eingang : Datum) : Option Wertung :=
-  if !inFassung wahltag then none else some (rueckwaertsFrist wahltag 40 eingang)
+/-- § 31 NÖ LAK-WO: Ergänzungsvorschläge und fehlende Erklärungen müssen spätestens am 40. Tag vor dem Wahltag einlangen. Der
+Landeswahlleiter kann nach § 8 Abs 4 eine Überschreitung dieses Termins bei Verkehrsstörungen oder sonstigen unabweislichen Gründen
+für zulässig erklären (`ueberschreitungZugelassen`, Tatsache). -/
+def ergaenzungRechtzeitig (wahltag eingang : Datum) (ueberschreitungZugelassen : Bool) : Option Wertung :=
+  if !inFassung wahltag then none
+  else if ueberschreitungZugelassen then some .ja
+  else some (rueckwaertsFrist wahltag 40 eingang)
 
 /-- § 32 Abs 1 NÖ LAK-WO: Die Landeswahlbehörde schließt die Wahlvorschläge frühestens am 36. und spätestens am 32. Tag vor dem Wahltag ab.
 Die Grenzen zählen mit (Abstand `d` in Tagen, `32 ≤ d ≤ 36`). -/
@@ -115,21 +122,26 @@ def auflageBeginn (stichtag : Datum) : Datum := Datum.plusTage stichtag 28
 
 /-- § 19 Abs 1 und 2 NÖ LAK-WO: Der Berichtigungsantrag muss innerhalb von 14 Tagen ab Beginn der Einsichtsfrist einlangen. Der Beginn
 (der 28. Tag nach dem Stichtag) zählt nicht mit (§ 66 iVm § 32 Abs 1 AVG), das Ende ist der 42. Tag nach dem Stichtag; fällt es auf einen
-Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG, sinngemäß nach § 66). -/
+Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG, sinngemäß nach § 66). Ist der 28. Tag selbst
+kein Werktag, kann die Einsichtsfrist (§ 18 Abs 1: fünf Werktage) später beginnen; ein Antrag nach dem gerechneten Ende ist dann `offen`. -/
 def berichtigungRechtzeitig (stichtag eingang : Datum) : Option Wertung :=
   if !inFassung stichtag then none
   else
     let rechnerisch := Datum.plusTage (auflageBeginn stichtag) 14
-    some (if Datum.le eingang (Fristende.fristendeAvg33 rechnerisch) then .ja else .nein)
+    some (if Datum.le eingang (Fristende.fristendeAvg33 rechnerisch) then .ja
+      else if Fristende.fristendeAvg33 (auflageBeginn stichtag) != auflageBeginn stichtag then .offen
+      else .nein)
 
 /-- § 23 Abs 1 NÖ LAK-WO: Die Beschwerde an das Landesverwaltungsgericht ist binnen drei Tagen nach Zustellung der Entscheidung einzubringen
-(Zustellungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). -/
+(Zustellungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). `eingang` ist der Tag der Postaufgabe, weil der Postlauf nicht
+eingerechnet wird (§ 33 Abs 3 AVG, sinngemäß nach § 66), bei anderer Einbringung der Tag des Einlangens. -/
 def beschwerdeRechtzeitig (zustellung eingang : Datum) : Option Wertung :=
   if !inFassung zustellung then none
   else some (if Datum.le eingang (Fristende.fristendeAvg33 (Datum.plusTage zustellung 3)) then .ja else .nein)
 
 /-- § 63 Abs 3 NÖ LAK-WO: Die Anfechtung des verlautbarten Wahlergebnisses ist innerhalb von 14 Tagen nach der Verlautbarung einzubringen
-(Verlautbarungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). -/
+(Verlautbarungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). `eingang` ist der Tag der Postaufgabe (§ 33 Abs 3 AVG,
+sinngemäß nach § 66), bei anderer Einbringung der Tag des Einlangens. -/
 def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
   if !inFassung verlautbarung then none
   else some (if Datum.le eingang (Fristende.fristendeAvg33 (Datum.plusTage verlautbarung 14)) then .ja else .nein)
@@ -161,6 +173,18 @@ theorem wahlvorschlag_nach_dreizehn_nein : wahlvorschlagRechtzeitig ⟨2027, 3, 
 theorem wahlvorschlag_tag_davor_und_danach :
     wahlvorschlagRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 1, 19⟩ false = some .ja ∧
     wahlvorschlagRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 1, 21⟩ true = some .nein := by decide
+
+/-- Grenzfall Rückwärtsfrist (Wahltag 7. März 2027): der 60. Tag davor ist der 6. Jänner 2027, ein Feiertag. Am 5. Jänner ist der
+Wahlvorschlag rechtzeitig, am 6. Jänner offen, am 7. Jänner verspätet. -/
+theorem wahlvorschlag_feiertag_rueckwaerts :
+    wahlvorschlagRechtzeitig ⟨2027, 3, 7⟩ ⟨2027, 1, 5⟩ true = some .ja ∧
+    wahlvorschlagRechtzeitig ⟨2027, 3, 7⟩ ⟨2027, 1, 6⟩ true = some .offen ∧
+    wahlvorschlagRechtzeitig ⟨2027, 3, 7⟩ ⟨2027, 1, 7⟩ true = some .nein := by decide +kernel
+
+/-- § 31 mit § 8 Abs 4: nach dem 40. Tag verspätet, außer der Landeswahlleiter hat die Überschreitung zugelassen. -/
+theorem ergaenzung_ueberschreitung :
+    ergaenzungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 10⟩ false = some .nein ∧
+    ergaenzungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 10⟩ true = some .ja := by decide +kernel
 
 /-- Grenzfall § 19 Abs 1 (Stichtag 1. Februar 2027, Beginn der Einsichtsfrist 1. März 2027): das Ende ist der 15. März 2027 (Montag).
 Am 15. März ist der Berichtigungsantrag rechtzeitig, am 16. März nicht. -/

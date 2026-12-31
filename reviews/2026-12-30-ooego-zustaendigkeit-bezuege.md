@@ -1,7 +1,7 @@
 # Review: Oö. GemO 1990, Zuständigkeit, Entschädigungen, Geschäftsgang (§§ 34, 43, 55 bis 59, 63a, 91)
 
 Unabhängige Durchsicht. Keine Rechtsauskunft. Erst Wortlaut und Fragen blind beantwortet, dann Modell und Prüfskill gelesen.
-Nachgeprüft: VwGH-Rechtssätze zu §§ 56, 58, 63a (§ 63a: keine), OGH zu § 867 ABGB, §§ 64 und 65 im RIS (über `ris_gate.py`), Randfälle mit
+Nachgeprüft: VwGH-Rechtssätze zu §§ 56, 58, 63a (§ 63a: keine), OGH zu § 867 ABGB, §§ 64 und 65 im RIS (Abruf im RIS), Randfälle mit
 einer Prüfdatei außerhalb des Repos gegen die vorhandenen Build-Dateien. Nicht getan: Build, Gate, `tools/zitate.py`, Vorfassungen.
 
 ## Funde (Klasse 1 falsches Ergebnis, 2 irreführend, 3 fehlende Eingabe oder Lücke, 4 Prosa)
