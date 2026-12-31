@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/SbgPSMG/Bescheinigung.lean",
         "AustrianLawLean/SbgPSMG/Verwendung.lean"
       ],
       "notiz": "Abs 1 bis 3 zitiert; Abs 1 seit 1. 1. 2014, Abs 2 und 3 seit 26. 11. 2015 (§ 29 Abs 1)",
@@ -56,6 +57,24 @@
         "AustrianLawLean/SbgPSMG/Verwendung.lean"
       ],
       "notiz": "Abs 1, 3, 13 und 14 zitiert (Inkrafttreten)"
+    },
+    {
+      "kurz": "Slbg. PSMG 2014",
+      "gesetzesnummer": "20000878",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LSB40030718",
+      "hash": "sha256:a54c2f2a3ee2d06174d0f9be623195ae0a1ae615cebc0e66a253ea575e2e1736",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgPSMG/Aufzeichnungen.lean"
+      ],
+      "historisch": [
+        "LSB40030303"
+      ],
+      "notiz": "Abs 1 bis 4; Fassung seit 1. 7. 2026"
     }
   ]
 }
