@@ -69,10 +69,6 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Stellen
 
-@nicht-modelliert 20000057/p3/z1: Begriffsbestimmung.
-
-## Stellen
-
 @nicht-modelliert 20000057/p3/t1: Einleitungssatz der Begriffsbestimmungen.
 @nicht-modelliert 20000057/p3/z1: Begriffsbestimmung ohne Zahl; die Einordnung ist Eingabe.
 @nicht-modelliert 20000057/p3/z2: Begriffsbestimmung ohne Zahl; die Einordnung ist Eingabe.
