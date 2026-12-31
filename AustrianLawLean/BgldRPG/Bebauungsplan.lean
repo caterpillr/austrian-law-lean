@@ -5,7 +5,7 @@ import AustrianLawLean.BgldRPG.Widmungsverfahren
 
 Fassung: § 48 (`LBG40029838`, seit 22. Dezember 2026; davor `LBG40029746` seit 29. Oktober 2026 und `LBG40027586` seit 7. Jänner
 2025), § 48a (`LBG40027596`, seit 7. Jänner 2025), § 49 (`LBG40027587`, seit 7. Jänner 2025). Gesetzesnummer 20001224,
-abgefragt am 31. Dezember 2026. CC BY 4.0. Vor dem 29. Oktober 2026 gab es keine Frist für Sachverständige (Abs 2a) und keine
+abgefragt am 31. Dezember 2026. CC BY 4.0. Die §§ 45 und 51 sind nach dem Gesamttext desselben Tages zitiert (§ 45 `LBG40029744`, § 51 `LBG40021160`). Vor dem 29. Oktober 2026 gab es keine Frist für Sachverständige (Abs 2a) und keine
 neue Auflage nach Änderungen (Abs 5 erlaubte Änderungen auf Grund von Stellungnahmen ohne wesentliche Beeinträchtigungen).
 
 Zitate (wörtlich, Auszüge):
@@ -24,7 +24,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung eines Höchstgerichts zu diesen Bestimmungen in der Suche beim VwGH (31. Dezember 2026).
+Zu § 45 nennt die Norm-Suche beim LVwG Burgenland vier Entscheidungen (E 029/15/2025.017/005 vom 20. Jänner 2026,
+E 029/15/2026.001/002 und E 010/15/2026.001/002 vom 14. Jänner 2026, B06/10/2023.001/002 vom 12. April 2023). Sie geben § 45
+Abs 6 im Gesetzeswortlaut wieder, entscheiden aber nichts zur Frist. VwGH und VfGH ohne Treffer. Zu §§ 48 bis 49 und 51 wurde
+keine Norm-Suche gemacht.
 
 ## Geltungsbeginn
 
@@ -36,7 +39,8 @@ Abs 15); § 47 ist nicht modelliert.
 
 * **Ein Bebauungsplan kann nicht einfach aufgehoben werden:** Ohne Ersatz (Richtlinien oder neuer Plan) ist die Aufhebung
   unzulässig (`ersatzlos_nie`).
-* **Zwei Jahre zum Anfechten eines Baubescheids:** Nur innerhalb dieser Frist ist die Nichtigerklärung möglich.
+* **Zwei Jahre für die Nichtigerklärung:** Eine plan-widrige Baubewilligung kann nur innerhalb dieser Frist für nichtig erklärt werden;
+  ein Antragsrecht ist damit nicht gesagt.
 
 **Annahmen:** Die Monatsfrist des Abs 1 läuft ab dem Tag der Kundmachung (Lesart). Enden Fristen an einem freien Tag, ist der
 nächste Werktag offen.
@@ -66,6 +70,9 @@ def ab2026 : Datum := ⟨2026, 10, 29⟩
 /-- Vorgeschriebene Auflage in Wochen (§ 48 Abs 2). -/
 def auflageWochen : Nat := 4
 
+example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 3, 29⟩ = some true
+    ∧ auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 3, 28⟩ = some false := by decide +kernel
+
 /-- § 48 Abs 2a: Frist der Sachverständigen in Wochen; vor dem 29. Oktober 2026 sagt das Gesetz nichts. -/
 def gutachtenFrist (tag : Datum) : Option GutachtenFrist :=
   if Datum.lt tag ab2025 then none
@@ -73,8 +80,8 @@ def gutachtenFrist (tag : Datum) : Option GutachtenFrist :=
 
 example : gutachtenFrist ⟨2026, 10, 29⟩ = some (.wochen 4) ∧ gutachtenFrist ⟨2026, 10, 28⟩ = none := by decide +kernel
 
-/-- § 48 Abs 1: Sind geplante Grundteilungen und Bauvorhaben am `tag` rechtzeitig bekannt gegeben? Danach ist es keine
-    Säumnis mit Rechtsfolge, sie sind nur ‚nach Möglichkeit‘ zu berücksichtigen. -/
+/-- § 48 Abs 1: Sind geplante Grundteilungen und Bauvorhaben am `tag` innerhalb der Monatsfrist bekannt gegeben? Eine Rechtsfolge
+    für spätere Meldungen nennt das Gesetz nicht. -/
 def meldungRechtzeitig (kundmachung tag : Datum) : Option Wertung :=
   if zaehlbarAb ab2025 kundmachung then some ((endeMitOderOhne (kundmachung.plusMonate 1)).rechtzeitig tag.toTag) else none
 
@@ -82,22 +89,30 @@ example : meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja
     ∧ meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein
     ∧ meldungRechtzeitig ⟨2024, 3, 2⟩ ⟨2024, 4, 2⟩ = none := by decide +kernel
 
-/-- § 48 Abs 5 (Fassung seit 29. Oktober 2026): neuerliche Auflage. Vor diesem Tag kennt § 48 keine neue Auflage. -/
-def neueAuflage (tag : Datum) (geaendert aufGrundEingaben geringfuegig : Bool) (wesentlich : Wertung) : Option NeueAuflage :=
+/-- § 48 Abs 5 (Fassung seit 29. Oktober 2026): neuerliche Auflage; bei Tippfehlern und geringfügigen Änderungen (`geringfuegig`)
+    kann nur die Auflage nach Satz 1 entfallen. Vor diesem Tag kennt § 48 keine neue Auflage. -/
+def neueAuflage (tag : Datum) (geaendert aufGrundEingaben : Bool) (geringfuegig wesentlich : Wertung) : Option NeueAuflage :=
   if Datum.lt tag ab2025 then none
   else if Datum.lt tag ab2026 then some (if geaendert then .nichtGeregelt else .keine)
   else some <|
     if geaendert = false then .keine
-    else if geringfuegig then .kannEntfallen
     else match Entwicklungskonzept.neueAuflage tag geaendert aufGrundEingaben wesentlich with
+    | some .zweiWochen =>
+      (match geringfuegig with
+       | .ja => .kannEntfallen
+       | .nein => .zweiWochen
+       | .offen => .offen)
     | some n => n
     | none => .nichtGeregelt
 
-example : neueAuflage ⟨2026, 11, 2⟩ true true false .nein = some .zweiWochen
-    ∧ neueAuflage ⟨2026, 11, 2⟩ true true true .nein = some .kannEntfallen
-    ∧ neueAuflage ⟨2026, 10, 28⟩ true true false .nein = some .nichtGeregelt
-    ∧ neueAuflage ⟨2026, 11, 2⟩ false true false .nein = some .keine
-    ∧ neueAuflage ⟨2025, 1, 6⟩ true true false .nein = none := by decide +kernel
+example : neueAuflage ⟨2026, 11, 2⟩ true true .nein .nein = some .zweiWochen
+    ∧ neueAuflage ⟨2026, 11, 2⟩ true true .ja .nein = some .kannEntfallen
+    ∧ neueAuflage ⟨2026, 11, 2⟩ true true .offen .nein = some .offen
+    ∧ neueAuflage ⟨2026, 11, 2⟩ true true .ja .ja = some .nichtGeregelt
+    ∧ neueAuflage ⟨2026, 11, 2⟩ true false .ja .nein = some .nichtGeregelt
+    ∧ neueAuflage ⟨2026, 10, 28⟩ true true .nein .nein = some .nichtGeregelt
+    ∧ neueAuflage ⟨2026, 11, 2⟩ false true .nein .nein = some .keine
+    ∧ neueAuflage ⟨2025, 1, 6⟩ true true .nein .nein = none := by decide +kernel
 
 /-- § 48a Abs 3: die drei Versagungsgründe. Anders als beim Flächenwidmungsplan gibt es keinen Haushaltsgrund. -/
 structure Gruende where
@@ -119,10 +134,11 @@ def aenderung (tag : Datum) (folgtAusWidmung wesentlichNeu : Wertung) : Option A
   seit2025 tag <|
   match folgtAusWidmung with
   | .ja => .muss
-  | n =>
+  | .offen => .offen
+  | .nein =>
     match wesentlichNeu with
     | .ja => .darf
-    | .nein => if n = .nein then .darfNicht else .offen
+    | .nein => .darfNicht
     | .offen => .offen
 
 /-- Ohne Anlass aus der Widmung und ohne wesentlich neue Grundlagen darf nicht geändert werden. -/

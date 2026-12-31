@@ -52,8 +52,9 @@ theorem bebauungsplan_ersatzlos (b : Wertung) :
 /-- Sie möchten im Burgenland Grünland rasch als Bauland widmen lassen, die Fläche ist 2 000 Quadratmeter groß. Ist das
     vereinfachte Verfahren wegen der Grenze von 1 500 Quadratmetern sicher ausgeschlossen?
 
-    Das ist offen. Die 1 500 Quadratmeter gelten für den im Gesetz genannten Fall des dringenden Wohn- oder Baubedarfs; die Fälle
-    sind nur Beispiele (§ 44 Abs 2 Bgld. RPG 2019). -/
+    Nein, sicher ausgeschlossen ist es nicht: Die Grenze gilt für den genannten Fall des dringenden Wohn- oder Baubedarfs, und die
+    Fälle sind nur Beispiele; ob ein anderer Fall vorliegt, ist offen. Diese Regel gilt nur bis Ende 2027, und mit einem
+    rechtskräftigen Entwicklungskonzept gibt es daneben ein Verfahren ohne Flächengrenze (§§ 44 Abs 2, 44a Bgld. RPG 2019). -/
 theorem grosse_flaeche_offen :
     VereinfachtesVerfahren.beruecksichtigungswuerdig (.bauland 1 2000 .ja .ja) = .offen := by decide
 

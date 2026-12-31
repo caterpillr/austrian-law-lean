@@ -28,8 +28,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Die Suche beim VwGH mit ‚RPG Bgld 2019 § 42a‘ (31. Dezember 2026) ergab keine Entscheidung zur Genehmigungsfiktion. Das beim
-VfGH anhängige Massenverfahren E 3647/2026 betrifft nur §§ 24a und 24b (Kundmachung LGBl. Nr. 86/2026).
+Norm-Suche beim VwGH, VfGH und LVwG zu § 42a und VwGH-Wortsuche ‚Genehmigungsfiktion Flächenwidmungsplan Burgenland‘ ohne Treffer
+(31. Dezember 2026); Entscheidungen zum Gesetz von 1969 wurden dabei nicht zur Fiktion gefunden. Das beim VfGH anhängige
+Massenverfahren E 3647/2026 betrifft nur §§ 24a und 24b (Kundmachung LGBl. Nr. 86/2026).
 
 ## Geltungsbeginn
 
@@ -41,12 +42,14 @@ die Fristen an diesem Tag (§ 56 Abs 16). Für einen früheren Betrachtungstag l
 * **Zwölf Wochen Schweigen genehmigen den Flächenwidmungsplan** (`fiktion_nach_zwoelf_wochen_beispiel`), beim Entwicklungskonzept
   nie (`oek_nie_durch_fristablauf`).
 * **Für alte Vorlagen zählt der 7. Jänner 2025:** Die zwölf Wochen beginnen frühestens an diesem Tag (`altfall_beginnt_2025`).
-* **Ein Artenschutz-Ausschluss:** Der Versagungsgrund der Z 2 entfällt nach dem Wortlaut gerade dort, wo der Erhalt der
-  betroffenen Arten ohnehin nicht gewährleistet ist (`z2_entfaellt_ohne_schutz`).
+* **Ein Artenschutz-Ausschluss:** Ist Z 2 nur auf den Artenschutz gestützt, entfällt der Grund nach dem Wortlaut gerade dort, wo
+  der Erhalt der betroffenen Arten ohnehin nicht gewährleistet ist (`z2_entfaellt_ohne_schutz`).
 
 **Annahmen:** ‚Versagt‘ ist der Tag, an dem der Bescheid die Gemeinde erreicht (Lesart). Endet die Frist an einem Samstag,
 Sonntag oder Feiertag, ist auch der nächste Werktag offen. Ein Bescheid nach Fristablauf ändert die Fiktion nicht sicher (offen).
-‚Vollständig‘ ist der Tag, an dem die ausreichenden Unterlagen vorliegen (Eingabe).
+‚Vollständig‘ ist der Tag, an dem die ausreichenden Unterlagen vorliegen (Eingabe). Ein Verfahren mit früher vollständiger
+Vorlage war am 7. Jänner 2025 noch anhängig, und es ist kein Genehmigungsbescheid ergangen: Ein erteilter Bescheid ist keine
+Eingabe.
 
 ## Nicht modelliert
 
@@ -71,6 +74,9 @@ def auflageWochen : Nat := 6
 
 /-- Grundfrist der Sachverständigen in Wochen (§ 42 Abs 3). -/
 def gutachtenWochen : Nat := 6
+
+example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 12⟩ = some true
+    ∧ gutachtenFrist gutachtenWochen ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ .ja = some (.wochen 6) := by decide +kernel
 
 /-- § 42a Abs 1: Meldung fehlender Unterlagen binnen zwei Wochen nach der Vorlage (ebenso § 48a Abs 1). -/
 def maengelmeldungRechtzeitig (vorlage tag : Datum) : Option Wertung :=
@@ -133,7 +139,7 @@ inductive Stand where
 def genehmigung (art : Planart) (vollstaendig versagtAm : Option Datum) (heute : Datum) : Option Stand :=
   if !zaehlbarAb ab2025 heute || versagtAm.any (Datum.lt heute) then none else
   some <| match vollstaendig with
-  | none => .fristNichtBegonnen
+  | none => if versagtAm.isSome then .versagt else .fristNichtBegonnen
   | some v =>
     if Datum.lt heute v then .fristNichtBegonnen else
     match fiktionsWochen art with
@@ -158,7 +164,7 @@ theorem oek_nie_durch_fristablauf (v a : Option Datum) (heute : Datum) :
   split
   · simp
   · cases v with
-    | none => simp
+    | none => cases a <;> simp
     | some v =>
       cases h : Datum.lt heute v <;> cases a <;> simp [fiktionsWochen, h]
 
@@ -197,6 +203,8 @@ structure Gruende where
   ueberoertlich : Wertung := .offen
   /-- Schlussteil: Der Erhalt der betroffenen Arten oder Lebensräume ist schon bisher nicht gewährleistet. -/
   erhaltNichtGewaehrleistet : Wertung := .offen
+  /-- Stützt sich Z 2 nur auf den Schutz von Arten und Lebensräumen (nicht etwa auf das Landschaftsbild)? -/
+  nurArtenschutz : Wertung := .offen
   /-- Z 3. -/
   entwicklung : Wertung := .offen
   /-- Z 4: Haushalt oder Aufgaben der Gemeinde gefährdet. -/
@@ -204,22 +212,26 @@ structure Gruende where
   /-- Z 5: ausschließlich zur nachträglichen Grundlage für nicht konsensgemäß Errichtetes. -/
   nurNachtraeglich : Wertung := .offen
 
-/-- Z 2 mit dem Schlussteil. -/
-def z2 (g : Gruende) : Wertung := g.ueberoertlich.und g.erhaltNichtGewaehrleistet.nicht
+/-- Z 2 mit dem Schlussteil. Dem Wortlaut nach entfällt die ganze Z 2; ob das auch gilt, wenn sie auf anderes als den
+    Artenschutz gestützt ist (Landschaftsbild), ist offen (Lesart). -/
+def z2 (g : Gruende) : Wertung :=
+  g.ueberoertlich.und (g.erhaltNichtGewaehrleistet.und (match g.nurArtenschutz with | .ja => .ja | _ => .offen)).nicht
 
 /-- § 42a Abs 3: Ist die Genehmigung zu versagen? -/
 def versagen (tag : Datum) (g : Gruende) : Option Wertung :=
   seit2025 tag <| g.rechtswidrig.oder ((z2 g).oder (g.entwicklung.oder (g.finanzen.oder g.nurNachtraeglich)))
 
 /-- Ist der Schutz schon bisher nicht gewährleistet, trägt Z 2 nie. -/
-theorem z2_entfaellt_ohne_schutz (g : Gruende) (h : g.erhaltNichtGewaehrleistet = .ja) : z2 g = .nein := by
-  unfold z2; rw [h]; cases g.ueberoertlich <;> rfl
+theorem z2_entfaellt_ohne_schutz (g : Gruende) (h : g.erhaltNichtGewaehrleistet = .ja) (ha : g.nurArtenschutz = .ja) :
+    z2 g = .nein := by
+  unfold z2; rw [h, ha]; cases g.ueberoertlich <;> rfl
 
-example : versagen ab2025 ⟨.nein, .ja, .ja, .nein, .nein, .nein⟩ = some .nein
-    ∧ versagen ab2025 ⟨.nein, .ja, .nein, .nein, .nein, .nein⟩ = some .ja
-    ∧ versagen ab2025 ⟨.nein, .nein, .nein, .nein, .nein, .ja⟩ = some .ja
-    ∧ versagen ab2025 ⟨.nein, .ja, .offen, .nein, .nein, .nein⟩ = some .offen
-    ∧ versagen ⟨2025, 1, 6⟩ ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ = none := by decide +kernel
+example : versagen ab2025 ⟨.nein, .ja, .ja, .ja, .nein, .nein, .nein⟩ = some .nein
+    ∧ versagen ab2025 ⟨.nein, .ja, .ja, .nein, .nein, .nein, .nein⟩ = some .offen
+    ∧ versagen ab2025 ⟨.nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = some .ja
+    ∧ versagen ab2025 ⟨.nein, .nein, .nein, .nein, .nein, .nein, .ja⟩ = some .ja
+    ∧ versagen ab2025 ⟨.nein, .ja, .offen, .ja, .nein, .nein, .nein⟩ = some .offen
+    ∧ versagen ⟨2025, 1, 6⟩ ⟨.ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ = none := by decide +kernel
 
 /-- § 42a Abs 4 und 5 (ebenso § 48a Abs 4 und 5): Ist eine Stellungnahme bei der Versagung zu berücksichtigen? Entweder ist sie
     fristgerecht eingelangt oder ihr ist eine Gefährdung von Leib, Leben und Gesundheit zu entnehmen. -/
@@ -242,26 +254,39 @@ inductive Aenderung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 1 und 2. `notwendig` sind die Anlässe des Abs 1 (Entwicklungsprogramm, andere Gesetze, Entwicklungskonzept),
-    `oekUmsetzung` setzt ein rechtskräftiges Konzept voraus. -/
-def aenderung (tag : Datum) (notwendig wesentlichNeu oekRechtskraeftig oekUmsetzung : Wertung) : Option Aenderung :=
-  seit2025 tag <|
+/-- § 43 Abs 1 und 2 ohne die Sperre. Ist offen, ob ein Anlass des Abs 1 besteht, bleibt das Ergebnis offen. -/
+def aenderungNach43 (notwendig wesentlichNeu oekRechtskraeftig oekUmsetzung : Wertung) : Aenderung :=
   match notwendig with
   | .ja => .muss
-  | n =>
+  | .offen => .offen
+  | .nein =>
     match wesentlichNeu.oder (oekRechtskraeftig.und oekUmsetzung) with
     | .ja => .darf
-    | .nein => if n = .nein then .darfNicht else .offen
+    | .nein => .darfNicht
     | .offen => .offen
 
-/-- Steht kein Anlass fest, aber weder eine wesentliche Änderung noch die Umsetzung eines Konzepts, ist die Änderung verboten. -/
-theorem widmungsaenderung_ohne_grund_verboten (tag : Datum) (o u : Wertung) (ht : Datum.lt tag ab2025 = false) (h : o.und u = .nein) :
-    aenderung tag .nein .nein o u = some .darfNicht := by
-  unfold aenderung seit2025; rw [h, ht]; rfl
+/-- § 43 Abs 1 und 2 samt der Sperre des § 30 Abs 7 (`gesperrt`, siehe `Entwicklungskonzept.fwpGesperrt`). Treffen Pflicht zur
+    Änderung und Sperre zusammen, ist das Ergebnis offen. -/
+def aenderung (tag : Datum) (gesperrt notwendig wesentlichNeu oekRechtskraeftig oekUmsetzung : Wertung) : Option Aenderung :=
+  seit2025 tag <|
+  let a := aenderungNach43 notwendig wesentlichNeu oekRechtskraeftig oekUmsetzung
+  match gesperrt, a with
+  | .nein, a => a
+  | _, .darfNicht => .darfNicht
+  | .ja, .darf => .darfNicht
+  | _, _ => .offen
 
-example : aenderung ab2025 .nein .nein .nein .ja = some .darfNicht ∧ aenderung ab2025 .nein .nein .ja .ja = some .darf
-    ∧ aenderung ab2025 .nein .ja .nein .nein = some .darf ∧ aenderung ab2025 .ja .nein .nein .nein = some .muss
-    ∧ aenderung ab2025 .offen .nein .nein .nein = some .offen ∧ aenderung ab2025 .nein .offen .nein .nein = some .offen
-    ∧ aenderung ⟨2025, 1, 6⟩ .ja .nein .nein .nein = none := by decide +kernel
+/-- Ohne Anlass des Abs 1, ohne wesentliche neue Grundlagen und ohne Umsetzung eines Konzepts ist die Änderung verboten. -/
+theorem widmungsaenderung_ohne_grund_verboten (o u : Wertung) (h : o.und u = .nein) :
+    aenderungNach43 .nein .nein o u = .darfNicht := by
+  simp only [aenderungNach43, h]; rfl
+
+/-- Bei feststehender Sperre wird aus einem bloßen Dürfen ein Verbot. -/
+example : aenderung ab2025 .ja .nein .ja .nein .nein = some .darfNicht ∧ aenderung ab2025 .nein .nein .ja .nein .nein = some .darf
+    ∧ aenderung ab2025 .ja .ja .nein .nein .nein = some .offen ∧ aenderung ab2025 .offen .nein .ja .nein .nein = some .offen
+    ∧ aenderung ab2025 .nein .nein .nein .nein .ja = some .darfNicht ∧ aenderung ab2025 .nein .nein .nein .ja .ja = some .darf
+    ∧ aenderung ab2025 .nein .ja .nein .nein .nein = some .muss ∧ aenderung ab2025 .nein .offen .ja .nein .nein = some .offen
+    ∧ aenderung ab2025 .nein .nein .offen .nein .nein = some .offen
+    ∧ aenderung ⟨2025, 1, 6⟩ .nein .ja .nein .nein .nein = none := by decide +kernel
 
 end AustrianLawLean.BgldRPG.Widmungsverfahren
