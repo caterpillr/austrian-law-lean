@@ -17,16 +17,18 @@ Wortlaut (RIS, Landesrecht):
 * § 2: „Als Stichtag für die Feststellung des Alters des Versehrten und der seit dem Unfall verflossenen Zeit gilt
   der Tag der Zustimmung des Versehrten gemäß § 29 Abs. 1 … beziehungsweise der Tag der Antragstellung gemäß § 29 Abs. 2 …“
 
-Der Text-Export des RIS hat die Tabelle ohne Zeilen- und Spaltentrennung; das HTML zeigt die Spalten. Die Spalten (verflossene Zeit „bis zwei Jahre“,
-„mehr als 2 bis 4“, … „mehr als 10 Jahre“) und die Zuordnung der Zahlen zu den Zeilen sind eine **Lesart** aus dem
-Zeilenbild des RIS (Spaltenkopf ‚bis zwei | 2 4 6 8 10 Jahre‘); die Zeile „unter 25 Jahren“ nennt nur vier Zahlen.
-Vor einer Veröffentlichung ist die Tabelle am Landesgesetzblatt für Oberösterreich zu prüfen (siehe Befunde).
+Die Tabelle ist aus dem HTML des RIS übernommen; Zeilen und Spalten sind dort eindeutig. Die Zeile „unter 25
+Jahren“ endet nach der Spalte „mehr als 6 Jahre“. Das Landesgesetzblatt Nr. 3/1972 selbst ist nicht gelesen.
 
 ## Geltungsbeginn
 
 § 3: Die Verordnung tritt mit dem Ablauf des Tages ihrer Kundmachung im Landesgesetzblatt für Oberösterreich in
-Kraft. Das Kundmachungsdatum steht nicht im Wortlaut; die Berechnung gilt für die Fassung vom 31. Dezember 2026
-und setzt keinen früheren Stichtag voraus (keine frühere Fassung im RIS).
+Kraft; das RIS führt sie ab 3. Februar 1972. Angewendet wurde sie als Verordnung zu § 29 des Gemeinde-
+Unfallfürsorgegesetzes (Gesetzesnummer 10000089). Seit 1. Oktober 2009 (LGBl. Nr. 68/2009) verweist § 29 Abs 3
+(`LOO40009783`) nicht mehr auf eine Verordnung der Landesregierung, sondern auf BGBl. II Nr. 245/1999, und die
+Absätze 1 und 2, die die Verordnung nennt, regeln heute die Neufestsetzung. Die Funktionen dieses Moduls rechnen
+daher nur für Stichtage vom 3. Februar 1972 bis 30. September 2009. Die Verordnung steht im RIS weiter als geltend;
+das Übergangsrecht der Novelle ist nicht gelesen (Näheres in `OoGemUnfallVO.Voraussetzungen`).
 
 ## Modell
 
@@ -34,8 +36,8 @@ und setzt keinen früheren Stichtag voraus (keine frühere Fassung im RIS).
   Geburtstags nach § 903 ABGB, siehe `Grundlagen/Lebensalter.lean`).
 * Verflossene Zeit: Kalenderjahre seit dem Unfall (`Datum.plusJahre`; ist der Tag im Zieljahr nicht vorhanden,
   endet das Jahr am letzten Tag des Monats). Grenzen „mehr als 2 Jahre“ usw. sind Lesart.
-* Stichtag ist Eingabe: der Tag der Zustimmung (§ 29 Abs 1) oder der Antragstellung (§ 29 Abs 2). Welcher Fall
-  vorliegt, entscheidet § 29 des Gemeinde-Unfallfürsorgegesetzes, der nicht modelliert ist.
+* Stichtag ist Eingabe: der Tag der Zustimmung (§ 29 Abs 1) oder der Antragstellung (§ 29 Abs 2), jeweils in der
+  Fassung bis 30. September 2009. Die Voraussetzungen prüft `OoGemUnfallVO.abfindbar`.
 * Jahresausmaß: 14 × Monatsbetrag ohne Zuschüsse und Wohnungsbeihilfe (§ 1 Z 2); der Monatsbetrag ist Eingabe
   in Cent.
 * Rundung: Der Text sieht keine Rundung vor. Ergibt sich kein ganzer Cent, ist das Ergebnis `none` (nicht gerundet).
@@ -53,17 +55,17 @@ Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz 
 
 * Die Abfindung ist nur für die Tabellenzahlen gerechnet, die der RIS-Text nennt. Die Zeile „unter 25 Jahren“ nennt
   nur vier Zahlen; für 8 bis 10 Jahre und für mehr als 10 Jahre seit dem Unfall gibt das Modell `none`. Ob die
-  Verordnung dort keine Zahl vorsieht oder ob im RIS-Text etwas verloren gegangen ist, ist ohne das Landesgesetzblatt
+  Verordnung dort keine Zahl vorsieht oder ob die Kundmachung anders lautet, ist ohne das Landesgesetzblatt
   nicht zu entscheiden (offen).
-* Die Spaltenköpfe sind im RIS-Text zusammengezogen (‚bis zwei | 2 4 6 8 10 Jahre‘). Gelesen wird: sechs Spalten,
-  von ‚bis zwei Jahre‘ bis ‚mehr als 10 Jahre‘; das passt zu den sechs Zahlen je Zeile.
-* Die Faktoren nehmen mit dem Alter nicht zu und mit der Zeit nicht ab. Der Satz über die Spalten prüft das für alle Zahlen,
-  die der Text nennt.
+* Die Verordnung ist seit 1. Oktober 2009 nicht mehr der Maßstab des Gesetzes, obwohl das RIS sie weiter als geltend
+  führt (`abfindungCent_seit_2009`).
+* Die Faktoren nehmen mit dem Alter nicht zu (`spalte_alter_nicht_steigend`) und mit der Zeit nicht ab
+  (`zeile_zeit_nicht_fallend`), für alle Zahlen, die der Text nennt.
 
 ## Nicht modelliert
 
-* § 29 des O.ö. Gemeinde-Unfallfürsorgegesetzes (Zustimmung oder Antrag, Voraussetzungen der Abfindung und die
-  Frage, ob die Rente abgefunden werden darf): nicht im Paket; hier ist der Stichtag Eingabe.
+* Der Stichtag ist Eingabe (§ 2). Voraussetzungen und Wirkung der Abfindung stehen in
+  `OoGemUnfallVO.Voraussetzungen`; BGBl. II Nr. 245/1999, der Maßstab seit 1. Oktober 2009, ist nicht gelesen.
 * Zuschüsse und Wohnungsbeihilfe sowie die Zusatzrente für Schwerversehrte: nur als Teil des Monatsbetrags
   (Eingabe), nicht selbst berechnet.
 * Die Berechnung der Versehrtenrente selbst (Gemeinde-Unfallfürsorgegesetz, nicht in diesem Paket).
@@ -72,6 +74,8 @@ Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz 
 @nicht-modelliert 10000096/p2: Stichtag ist Eingabe; die Regel selbst (Tag der Zustimmung oder Antragstellung) wird
   als Anwendungsregel genannt und im Modell als Parameter `stichtag` geführt.
 -/
+
+-- Modultabelle: §§ 1 bis 3 der Oö. Verordnung über die Abfindung von Versehrtenrenten (Gemeinden): Tabelle, Jahresausmaß, Stichtag | `zeile_zeit_nicht_fallend`, `spalte_alter_nicht_steigend`, `abfindungCent_seit_2009`
 
 namespace AustrianLawLean.OoGemUnfallVO
 
@@ -82,7 +86,7 @@ inductive Altersklasse where
   | unter25 | v25 | v30 | v35 | v40 | v45 | v50 | v55 | v60 | v65
   deriving DecidableEq, Repr
 
-/-- Spalten der Tabelle in § 1 Z 1: seit dem Unfall verflossene Zeit (Lesart der Spaltenköpfe). -/
+/-- Spalten der Tabelle in § 1 Z 1: seit dem Unfall verflossene Zeit. -/
 inductive Zeitklasse where
   | bis2 | bis4 | bis6 | bis8 | bis10 | mehr10
   deriving DecidableEq, Repr
@@ -116,7 +120,7 @@ def zeile : Altersklasse → List (Option Nat)
 
 /-- Zeitklasse seit dem Unfall am Stichtag (§ 2). Vor dem Unfall: `none`. Grenzen: „bis zwei Jahre“ ist
     `stichtag ≤ unfall + 2 Jahre`, „mehr als 2 bis 4“ ist `unfall + 2 Jahre < stichtag ≤ unfall + 4 Jahre` usw.
-    (Lesart der Spaltenköpfe, siehe Kopf). -/
+    (Die Zählung der Jahre ist Lesart, siehe Kopf.) -/
 def zeitklasse (unfall stichtag : Datum) : Option Zeitklasse :=
   if Datum.lt stichtag unfall then none
   else if Datum.le stichtag (unfall.plusJahre 2) then some .bis2
@@ -140,13 +144,22 @@ def faktorZehntel (geb unfall stichtag : Datum) : Option Nat :=
   | none => none
   | some z => (zeile (altersklasse (Datum.lebensalter geb stichtag))).getD z.idx none
 
+/-- Erster Tag, an dem das RIS die Verordnung führt. -/
+def verordnungBeginn : Datum := ⟨1972, 2, 3⟩
+
+/-- War die Verordnung am Stichtag der Maßstab des Gesetzes? Vom 3. Februar 1972 bis 30. September 2009. -/
+def tabelleIstMassstab (stichtag : Datum) : Bool :=
+  Datum.le verordnungBeginn stichtag && Datum.lt stichtag ⟨2009, 10, 1⟩
+
 /-- Abfindungskapital in Cent für das Jahresausmaß 1 (§ 1 Z 1 und Z 2): `14 × Monatsbetrag × Faktor / 10`.
     Nur ganze Cent; ergibt sich ein Bruchteil, ist das Ergebnis `none`, weil der Text keine Rundung vorsieht.
+    `none` auch für Stichtage vor dem 3. Februar 1972 und ab dem 1. Oktober 2009 (siehe Kopf).
     Der Monatsbetrag ist ohne Zuschüsse und ohne Wohnungsbeihilfe anzugeben (§ 1 Z 2). Den Grundsatz des § 1 (Eingangssatz) trägt diese Funktion.
 
     @key 10000096/p1/z2
     @key 10000096/p1/t1 -/
 def abfindungCent (monatsbetragCent : Nat) (geb unfall stichtag : Datum) : Option Nat :=
+  if !tabelleIstMassstab stichtag then none else
   match faktorZehntel geb unfall stichtag with
   | none => none
   | some f =>
@@ -158,19 +171,25 @@ def spalte (j : Nat) : List (Option Nat) :=
 
 /-! ## Beispiele
 
-Geburt 1. 1. 1990, Unfall 1. 1. 2020, Stichtag 1. 6. 2023: 33 Jahre, mehr als 2 bis 4 Jahre seit dem Unfall → Zeile 30 bis 35, Spalte 2 bis 4 → 8,5 × 14 × 100 000 Cent / 10 = 11 900 000 Cent (119 000 Euro bei 1 000 Euro Monatsbetrag). -/
+Geburt 1. 1. 1975, Unfall 1. 1. 2005, Stichtag 1. 6. 2008: 33 Jahre, mehr als 2 bis 4 Jahre seit dem Unfall → Zeile 30 bis 35, Spalte 2 bis 4 → 8,5 × 14 × 100 000 Cent / 10 = 11 900 000 Cent (119 000 Euro bei 1 000 Euro Monatsbetrag). -/
 
-example : abfindungCent 100000 ⟨1990, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2023, 6, 1⟩ = some 11900000 := by decide
+example : abfindungCent 100000 ⟨1975, 1, 1⟩ ⟨2005, 1, 1⟩ ⟨2008, 6, 1⟩ = some 11900000 := by decide
 
 /- Beispiel: 65 Jahre und mehr, mehr als zehn Jahre seit dem Unfall → Faktor 6,0 → 14 × 1 000 Euro × 6,0 = 84 000 Euro (8 400 000 Cent). -/
-example : abfindungCent 100000 ⟨1950, 1, 1⟩ ⟨2000, 1, 1⟩ ⟨2026, 12, 31⟩ = some 8400000 := by decide
+example : abfindungCent 100000 ⟨1930, 1, 1⟩ ⟨1980, 1, 1⟩ ⟨2008, 12, 31⟩ = some 8400000 := by decide
+
+/- Die Grenzen: letzter Tag des Maßstabs und erster Tag danach, erster Tag laut RIS und der Tag davor. -/
+example : abfindungCent 100000 ⟨1975, 1, 1⟩ ⟨2005, 1, 1⟩ ⟨2009, 9, 30⟩ ≠ none := by decide
+example : abfindungCent 100000 ⟨1975, 1, 1⟩ ⟨2005, 1, 1⟩ ⟨2009, 10, 1⟩ = none := by decide
+example : abfindungCent 100000 ⟨1940, 1, 1⟩ ⟨1970, 1, 1⟩ ⟨1972, 2, 3⟩ ≠ none := by decide
+example : abfindungCent 100000 ⟨1940, 1, 1⟩ ⟨1970, 1, 1⟩ ⟨1972, 2, 2⟩ = none := by decide
 
 /- Beispiel für eine Zelle ohne Zahl: 23 Jahre alt, mehr als zehn Jahre seit dem Unfall; die Zeile
     „unter 25 Jahren“ nennt dafür keine Zahl → `none`, nicht null. -/
 example : faktorZehntel ⟨2000, 1, 1⟩ ⟨2013, 1, 1⟩ ⟨2023, 6, 1⟩ = none := by decide
 
 /- Beispiel für Rundung: 1 Cent Monatsbetrag, Faktor 6,8 → 14 × 68 / 10 = 95,2 Cent, also `none`. -/
-example : abfindungCent 1 ⟨1990, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2021, 6, 1⟩ = none := by decide
+example : abfindungCent 1 ⟨1975, 1, 1⟩ ⟨2008, 1, 1⟩ ⟨2009, 6, 1⟩ = none := by decide
 
 /-! ## Sätze
 
@@ -190,5 +209,14 @@ theorem spalte_alter_nicht_steigend :
 theorem faktor_vor_unfall (geb unfall stichtag : Datum) (h : Datum.lt stichtag unfall = true) :
     faktorZehntel geb unfall stichtag = none := by
   simp [faktorZehntel, zeitklasse, h]
+
+/-- Ab dem 1. Oktober 2009 rechnet das Modell für keinen Menschen, keinen Unfall und keinen Betrag nach der
+    Tabelle. -/
+theorem abfindungCent_seit_2009 (betrag : Nat) (geb unfall stichtag : Datum)
+    (h : Datum.lt stichtag ⟨2009, 10, 1⟩ = false) : abfindungCent betrag geb unfall stichtag = none := by
+  simp [abfindungCent, tabelleIstMassstab, h]
+
+example : abfindungCent 100000 ⟨1990, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2023, 6, 1⟩ = none :=
+  abfindungCent_seit_2009 _ _ _ _ (by decide)
 
 end AustrianLawLean.OoGemUnfallVO
