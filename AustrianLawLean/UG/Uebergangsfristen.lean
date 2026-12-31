@@ -213,6 +213,16 @@ Zu Abs 97 bis 99 die Erläuterungen zur Regierungsvorlage 2504 BlgNR 27. GP (Nov
 
 ## Spannungen
 
+### Alter Lehramtsbachelor beendet, Master schon nach altem Recht begonnen
+
+**Art:** Wortlaut
+
+**Wortlaut:** § 143 Abs 97 berechtigt alle, die „ein Bachelor- oder Masterstudium“ für das Lehramt nach der alten Rechtslage „begonnen haben“, es innerhalb der Frist nach altem Recht fortzusetzen. Nach Abs 98 ist, wenn das Bachelorstudium schon beendet wurde, „das Masterstudium ab der Änderung bzw. Neuerlassung des Curriculums“ nach neuem Recht zu betreiben.
+
+**Rechtsprechung:** Keine gefunden. Auch die Erläuterungen zur Regierungsvorlage (2504 BlgNR 27. GP) sagen dazu nichts.
+
+**Modell:** `lehramtRechtslage` antwortet innerhalb der Frist offen, nach Ablauf der Frist mit dem neuen Recht (Abs 99 Satz 2).
+
 ## Befunde
 
 **Annahmen:** Die Auswahl der Studierenden nach der Zulassung ‚bis längstens ein Semester nach der Zulassung‘ (Abs 92 Satz 1) ist nicht gerechnet, weil das Gesetz Beginn und Ende eines Semesters hier nicht datiert. ‚Binnen‘ Zeiträumen ab einem 1. Oktober: Der letzte sichere Tag ist der Vortag des gleichzahligen Tages, der gleichzahlige Tag selbst bleibt offen (§ 902 ABGB zählt den Ereignistag nicht mit, ‚ab dem‘ lässt beides lesen). Studienzeiten in Monaten.

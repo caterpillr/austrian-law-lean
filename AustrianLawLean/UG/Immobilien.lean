@@ -51,7 +51,7 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 117, 118 und 118a
 
 ### Bundesmittel oder Gesamtkosten
 
-**Art:** Verordnung enger als Gesetzeswortlaut
+**Art:** Einschränkung
 
 **Wortlaut:** § 118a Abs 5 spricht von „vom Bund teilweise oder zur Gänze zu finanzierende Immobilienprojekte, deren Einmalkosten die Betragsgrenze … übersteigen“. § 3 Abs 3 der Universitäten-Immobilienverordnung verlangt, dass das Projekt die Grenze „durch Mittelverwendungen des Bundes“ überschreitet. Zudem rechnet § 3 Abs 1 Z 2 die Einmal- und die Mietkosten zusammen, wo § 118a Abs 5 zwei Grenzen nennt.
 

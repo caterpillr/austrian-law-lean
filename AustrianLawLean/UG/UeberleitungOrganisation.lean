@@ -334,15 +334,15 @@ def leitungBetraubar (dozentNachAbs3 einheitMitForschungOderLehre : Bool) (vorsc
 /-- § 123a Satz 1 mit § 29 Abs 9 Satz 7: Sind die Bediensteten des Trägers der Krankenanstalt in den ersten drei Jahren ab der
     Einrichtung der Fakultät den Universitätsangehörigen nach § 94 Abs 2 Z 2 gleichgestellt? Wer von der Rektorin oder dem
     Rektor konkret mit wissenschaftlichen Aufgaben betraut ist (§ 29 Abs 9 Satz 7) und in einem Durchrechnungszeitraum von 26
-    Wochen mindestens 30 vH der Normalarbeitszeit mit Lehre und Forschung betraut ist, ja. Unter 30 vH nein; das Rektorat kann
-    die Eigenschaft ausnahmsweise zuerkennen (Satz 2, `angehoerigkeitZuerkennbar`). Ohne diese Betrauung und außerhalb der drei
-    Jahre `offen`.
+    Wochen mindestens 30 vH der Normalarbeitszeit, bezogen auf die jeweilige Organisationseinheit, mit Lehre und Forschung
+    betraut ist, ja. Unter 30 vH nein; das Rektorat kann die Eigenschaft ausnahmsweise zuerkennen (Satz 2,
+    `angehoerigkeitZuerkennbar`). Der Satz spricht nur von Betrauten: ohne Betrauung und außerhalb der drei Jahre `offen`.
     * @key 20002128/p123a/t1/satz1 -/
 def gleichstellungSpitalsbedienstete (einrichtung tag : Datum) (mitWissenschaftlichenAufgabenBetraut : Bool)
     (anteilZehntelProzent : Nat) : Wertung :=
   if tag.lt einrichtung || rechtzeitigMitOderOhneVerschiebung (einrichtung.plusJahre 3).vortag tag != .ja then .offen
-  else if anteilZehntelProzent < 300 then .nein
-  else if mitWissenschaftlichenAufgabenBetraut then .ja else .offen
+  else if !mitWissenschaftlichenAufgabenBetraut then .offen
+  else if anteilZehntelProzent < 300 then .nein else .ja
 
 /-- § 123a Satz 2: Kann das Rektorat die Angehörigeneigenschaft zuerkennen? Ja (Befugnis), in den ersten drei Jahren auf
     Antrag eines betrauten Bediensteten, in einem Ausnahmefall und wenn es im universitären Interesse liegt. Ohne Antrag
@@ -414,7 +414,8 @@ theorem uni_uebergang_fakultaet :
     gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true 300 = .ja ∧
     gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false 300 = .offen ∧
     gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ true 100 = .offen ∧
-    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 2, 28⟩ false 100 = .nein ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 2, 28⟩ true 100 = .nein ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false 100 = .offen ∧
     gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ true 100 = .offen ∧
     angehoerigkeitZuerkennbar true true true .ja .ja = .ja ∧ angehoerigkeitZuerkennbar false true true .ja .ja = .offen ∧
     angehoerigkeitZuerkennbar true false true .ja .ja = .offen ∧ angehoerigkeitZuerkennbar true true false .ja .ja = .offen ∧
