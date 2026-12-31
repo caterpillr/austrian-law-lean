@@ -33,10 +33,13 @@ ist der Tag des Antrags.
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 auf der Website des RIS mit dem Gesetzesnamen als Suchwort (VwGH, OGH, LVwG, VfGH, BVwG):
-ein Treffer des LVwG Tirol, nach der Kurzbeschreibung zu Schi- und Bergführern in anderen Ländern und nicht gelesen;
-sonst nichts. Nach einzelnen Paragraphen und Begriffen der hier gerechneten Regeln ist nicht gesucht. Deshalb steht hier kein
-Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechung.
+Abgefragt am 29. und 31. Dezember 2026 auf der Website des RIS (Gesetzesname und Abkürzung; VwGH, VfGH, OGH, LVwG): keine
+Entscheidung, die eine der hier gerechneten Regeln auslegt. Kein Treffer nennt das Gesetz. Nach einzelnen Paragraphen ist nur teilweise gesucht. Deshalb steht
+hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechung.
+
+Nicht zu diesem Gesetz: VwGH 17. 11. 2026, Ra 2023/04/0021 (Gleichhaltung nach § 373d GewO 1994) verlangt, im Einzelfall zu prüfen,
+ob österreichische Rechtsvorschriften zu den Fächern gehören, die sich wesentlich unterscheiden. Hier ist das die Eingabe
+`wesentlich`.
 
 ## Befunde
 
