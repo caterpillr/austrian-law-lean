@@ -1,0 +1,33 @@
+import AustrianLawLean.OoeEEffG.Oeffentliche
+
+/-!
+# Fragen: Oö. Energieeffizienzgesetz für öffentliche Einrichtungen
+
+Beispielfragen an das Modul `OoeEEffG.Oeffentliche` (Fassung vom 31. Dezember 2026, Inkrafttreten nach RIS am 1. April 2026).
+Die Antworten gelten im Modell; was im Modell offen ist, bleibt offen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.OoeEnergieeffizienz
+
+open AustrianLawLean.Grundlagen AustrianLawLean.OoeEEffG
+
+/-- Muss das Land Oberösterreich ab dem 1. April 2026 seinen Energieverbrauch senken?
+Ja: Das Land muss seinen gesamten Endenergieverbrauch gegenüber 2021 um mindestens 1,9 % pro Kalenderjahr senken
+(§ 5 Abs 1, § 19 Abs 1 Z 1). Für die Zeit vom 11. Oktober 2025 bis 31. März 2026 ist es offen. -/
+theorem frage_land_ab_april_2026 : sparpflichtGilt .land ⟨2026, 4, 1⟩ = .ja := by decide
+
+/-- Muss eine Gemeinde mit 8 000 Einwohnern schon 2026 Energie sparen?
+Nein: Gemeinden mit mehr als 5 000 bis 50 000 Einwohnern erst ab dem 1. Januar 2027 (§ 19 Abs 1 Z 2). -/
+theorem frage_gemeinde_8000_2026 : sparpflichtGilt (gemeindeGruppe 8000) ⟨2026, 12, 31⟩ = .nein := by decide
+
+/-- Muss eine Gemeinde mit 8 000 Einwohnern ab dem 1. Januar 2027 Energie sparen?
+Ja (§ 19 Abs 1 Z 2). -/
+theorem frage_gemeinde_8000_2027 : sparpflichtGilt (gemeindeGruppe 8000) ⟨2027, 1, 1⟩ = .ja := by decide
+
+/-- Muss eine Gemeinde ein öffentliches Gebäude mit 240 m² Gesamtnutzfläche zu einem Niedrigstenergiegebäude umbauen?
+Nein: Gebäude mit höchstens 250 m² sind von der Renovierungspflicht ausgenommen (§ 6 Abs 2 Z 1). -/
+theorem frage_gebaeude_240 : ausgenommenZ1 ⟨240, false⟩ = true := by decide
+
+end AustrianLawLean.Fragen.OoeEnergieeffizienz
