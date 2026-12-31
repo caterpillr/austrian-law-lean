@@ -18,7 +18,7 @@ Zitate (wörtlich):
 ## Geltungsbeginn
 
 § 59 Abs 14: § 52 Abs 3 in der Fassung LGBl. Nr. 108/2024 gilt seit 7. Jänner 2025; die Bausperre wird nur für Sperren berechnet, die
-ab diesem Tag erlassen wurden (davor `nichtGeregelt`; die früheren Fassungen von § 52 sind nicht modelliert). § 53 gilt seit 1. August
+ab diesem Tag erlassen wurden (davor `none`; die früheren Fassungen von § 52 sind nicht modelliert). § 53 gilt seit 1. August
 2019 (§ 59 Abs 1), davor `offen`.
 
 ## Rechtsprechung
@@ -41,8 +41,8 @@ Frist vor einer Verwaltungsbehörde behandelt (Verschiebung am Wochenende, Früh
 ## Nicht modelliert
 
 Die Voraussetzungen und das Verfahren der Bausperre (§ 52 Abs 1), die Bausperre zur Hochwasserfreiheit (§ 33 Abs 6, bis fünf Jahre),
-der Ausschluss der Entschädigung bei Aufhebung befristeter Ausweisungen (§ 40 Abs 4), die Ausnahmen nach Feststellung des Gemeinderats (Abs 3
-Satz 2), das vorzeitige Außerkraftsetzen (Abs 2 Satz 3), die Bemessung der Entschädigung (Abs 3, 4; EisbEG).
+der Ausschluss der Entschädigung bei Aufhebung befristeter Ausweisungen (§ 40 Abs 4), die Voraussetzungen der Ausnahmen nach Abs 3
+Satz 2 (Eingabe `ausnahme`), das vorzeitige Außerkraftsetzen (Abs 2 Satz 3), die Bemessung der Entschädigung (Abs 3, 4; EisbEG).
 -/
 
 -- Modultabelle: Bausperre und Entschädigung (§§ 52, 53 Bgld. RPG 2019): zwei Jahre, ein Jahr Verlängerung, Antrag binnen einem Jahr | `bausperre_hoechstens_drei_jahre`
@@ -77,7 +77,7 @@ def wirksam (s : Sperre) (tag : Datum) : Option Bool :=
   else some (Datum.lt s.kundgemacht tag && Datum.le tag (spaetestesEnde s)
     && (match s.planInKraft with | some p => Datum.lt tag p | none => true))
 
-/-- § 52 Abs 3: Baubewilligung im Sperrgebiet. `nein`, solange die Sperre wirkt und keine Ausnahme festgestellt ist; `offen`, wenn die
+/-- § 52 Abs 3: Baubewilligung im Sperrgebiet. `ja` heißt nur, dass § 52 nicht entgegensteht. `nein`, solange die Sperre wirkt und keine Ausnahme festgestellt ist; `offen`, wenn die
     Ausnahme (Gemeinderat nach Sachverständigenanhörung) nicht entschieden ist; `none` vor dem 7. Jänner 2025.
     @key 20001224/p52/abs3/satz1 -/
 def bewilligungMoeglich (s : Sperre) (tag : Datum) (ausnahme : Wertung) : Option Wertung :=
@@ -90,13 +90,14 @@ def antragRechtzeitig (kundmachung antrag : Datum) : Wertung :=
   if Datum.lt kundmachung ⟨2019, 8, 1⟩ then .offen
   else GrundverkehrFrist.antragsfrist kundmachung (kundmachung.plusJahre 1) antrag
 
-/-- § 53 Abs 2: unbillige Härte, wenn nachweisbar Kosten für die Baureifmachung vor dem Kundmachungs- oder Meldungstag im Vertrauen auf
-    die Rechtslage aufgewendet wurden; sonst sagt der Satz nichts (`offen`).
+/-- § 53 Abs 2: unbillige Härte, wenn nachweisbar Kosten für die Baureifmachung im Vertrauen auf die Rechtslage aufgewendet wurden,
+    bevor die beabsichtigte Aufstellung des Planes kundgemacht oder die beabsichtigte Änderung gemeldet wurde (`absichtBekanntAm`,
+    nicht die Kundmachung des Planes selbst); sonst sagt der Satz nichts (`offen`).
     @key 20001224/p53/abs2
     @nicht-modelliert 20001224/p53/abs3: Bemessung und Rechtsweg der Entschädigung.
     @nicht-modelliert 20001224/p53/abs4: Verfahren vor dem Landesverwaltungsgericht. -/
-def unbilligeHaerte (kostenNachweisbarImVertrauen : Bool) (aufgewendetAm kundgemachtAm : Datum) : Wertung :=
-  if kostenNachweisbarImVertrauen && Datum.lt aufgewendetAm kundgemachtAm then .ja else .offen
+def unbilligeHaerte (kostenNachweisbarImVertrauen : Bool) (aufgewendetAm absichtBekanntAm : Datum) : Wertung :=
+  if kostenNachweisbarImVertrauen && Datum.lt aufgewendetAm absichtBekanntAm then .ja else .offen
 
 /-! ## Befunde und Beispiele -/
 

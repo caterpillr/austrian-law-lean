@@ -75,6 +75,9 @@ structure Erfahrung where
   selbstaendig : Taetigkeit
   unselbstaendig : Taetigkeit
   ausbildung : Wertung
+  /-- Sind die drei Jahre abhängiger Beschäftigung ununterbrochen? Nur der Weg ohne selbständige Zeit verlangt das
+      („ununterbrochene dreijährige Tätigkeit“); neben zwei Jahren selbständig nicht. -/
+  dreiJahreUnunterbrochen : Wertung
 
 /-- Die Zehn-Jahre-Grenze, gemessen an der Beendigung: Liegt das Ende der Tätigkeit nicht mehr als zehn Jahre vor dem Antrag?
     `ende = none` heißt: die Tätigkeit dauert an. -/
@@ -101,7 +104,7 @@ def berufserfahrungGenuegt (e : Erfahrung) : Wertung :=
   let zweiAusbildung := (Wertung.ofBool (decide (24 ≤ e.selbstaendig.monate))).und e.ausbildung
   let zweiUndDrei := (Wertung.ofBool (decide (24 ≤ e.selbstaendig.monate))).und
     ((Wertung.ofBool (decide (36 ≤ e.unselbstaendig.monate))).und e.unselbstaendig.zehnJahre)
-  let abhaengig := (Wertung.ofBool (decide (36 ≤ e.unselbstaendig.monate))).und e.ausbildung
+  let abhaengig := (Wertung.ofBool (decide (36 ≤ e.unselbstaendig.monate))).und (e.dreiJahreUnunterbrochen.und e.ausbildung)
   drei.oder (zweiAusbildung.oder (zweiUndDrei.oder abhaengig))
 
 /-- Anerkennung für eine Tätigkeit, die im Herkunftsstaat keinen Nachweis verlangt: ein Nachweis, der auf den Beruf vorbereitet,
@@ -134,7 +137,7 @@ theorem drei_jahre_genuegen (e : Erfahrung) (h : 36 ≤ e.selbstaendig.monate) (
   simp only [hz, decide_eq_true h]
   generalize (Wertung.ofBool (decide (24 ≤ e.selbstaendig.monate))) = a
   generalize (Wertung.ofBool (decide (36 ≤ e.unselbstaendig.monate))) = b
-  cases e.ausbildung <;> cases e.unselbstaendig.zehnJahre <;> cases a <;> cases b <;> rfl
+  cases e.ausbildung <;> cases e.dreiJahreUnunterbrochen <;> cases e.unselbstaendig.zehnJahre <;> cases a <;> cases b <;> rfl
 
 /-- Unter zwei Jahren selbständig und unter drei Jahren abhängig genügt nichts, auch mit Ausbildung. -/
 theorem zu_kurz_nie (e : Erfahrung) (hs : e.selbstaendig.monate < 24) (hu : e.unselbstaendig.monate < 36) :
@@ -144,25 +147,27 @@ theorem zu_kurz_nie (e : Erfahrung) (hs : e.selbstaendig.monate < 24) (hu : e.un
   have h3 : decide (36 ≤ e.unselbstaendig.monate) = false := decide_eq_false (by omega)
   unfold berufserfahrungGenuegt
   simp only [h1, h2, h3]
-  cases e.ausbildung <;> cases e.selbstaendig.zehnJahre <;> cases e.unselbstaendig.zehnJahre <;> rfl
+  cases e.ausbildung <;> cases e.dreiJahreUnunterbrochen <;> cases e.selbstaendig.zehnJahre <;> cases e.unselbstaendig.zehnJahre <;> rfl
 
 /-- Die Zehn-Jahre-Grenze trifft den Weg über zwei Jahre mit Ausbildung nicht: Auch eine alte Tätigkeit genügt dort. -/
-theorem zehnJahreBeginnUnschaedlich (u : Taetigkeit) (m : Nat) (z : Wertung) (h : 24 ≤ m) :
-    berufserfahrungGenuegt ⟨⟨m, z⟩, u, .ja⟩ = .ja := by
+theorem zehnJahreBeginnUnschaedlich (u : Taetigkeit) (m : Nat) (z d : Wertung) (h : 24 ≤ m) :
+    berufserfahrungGenuegt ⟨⟨m, z⟩, u, .ja, d⟩ = .ja := by
   unfold berufserfahrungGenuegt
   simp only [decide_eq_true h]
   generalize (Wertung.ofBool (decide (36 ≤ m))) = a
   generalize (Wertung.ofBool (decide (36 ≤ u.monate))) = b
-  cases z <;> cases u.zehnJahre <;> cases a <;> cases b <;> rfl
+  cases z <;> cases d <;> cases u.zehnJahre <;> cases a <;> cases b <;> rfl
 
 /-- Beispiel zu `drei_jahre_genuegen`, `zu_kurz_nie` und `zehnJahreBeginnUnschaedlich`: 36 Monate, 23 Monate neben 35 Monaten,
     24 Monate mit Ausbildung trotz verletzter Grenze. -/
-example : berufserfahrungGenuegt ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = .ja ∧
-    berufserfahrungGenuegt ⟨⟨23, .ja⟩, ⟨35, .ja⟩, .ja⟩ = .nein ∧
-    berufserfahrungGenuegt ⟨⟨24, .nein⟩, ⟨0, .nein⟩, .ja⟩ = .ja ∧
-    berufserfahrungGenuegt ⟨⟨36, .nein⟩, ⟨0, .nein⟩, .nein⟩ = .nein ∧
-    berufserfahrungGenuegt ⟨⟨24, .nein⟩, ⟨36, .ja⟩, .nein⟩ = .ja ∧
-    berufserfahrungGenuegt ⟨⟨0, .nein⟩, ⟨36, .nein⟩, .ja⟩ = .ja := by decide
+example : berufserfahrungGenuegt ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein, .ja⟩ = .ja ∧
+    berufserfahrungGenuegt ⟨⟨23, .ja⟩, ⟨35, .ja⟩, .ja, .ja⟩ = .nein ∧
+    berufserfahrungGenuegt ⟨⟨24, .nein⟩, ⟨0, .nein⟩, .ja, .ja⟩ = .ja ∧
+    berufserfahrungGenuegt ⟨⟨36, .nein⟩, ⟨0, .nein⟩, .nein, .ja⟩ = .nein ∧
+    berufserfahrungGenuegt ⟨⟨24, .nein⟩, ⟨36, .ja⟩, .nein, .ja⟩ = .ja ∧
+    berufserfahrungGenuegt ⟨⟨0, .nein⟩, ⟨36, .nein⟩, .ja, .ja⟩ = .ja ∧
+    berufserfahrungGenuegt ⟨⟨0, .nein⟩, ⟨36, .ja⟩, .ja, .nein⟩ = .nein ∧
+    berufserfahrungGenuegt ⟨⟨24, .nein⟩, ⟨36, .ja⟩, .nein, .nein⟩ = .ja := by decide
 
 /-- Zehn Jahre, beide Seiten: Ende am 1. März 2016 und Antrag am 1. März 2026 wahrt die Grenze, ein Tag später nicht. -/
 theorem berufsanerkennung_zehn_jahre_grenze : beendigungInnerhalb ⟨2026, 3, 1⟩ (some ⟨2016, 3, 1⟩) = .ja ∧

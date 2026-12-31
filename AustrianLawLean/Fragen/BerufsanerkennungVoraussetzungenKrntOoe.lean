@@ -39,7 +39,7 @@ theorem frage_krnt_lit_c :
     (§ 10 Abs 1 lit a und Abs 3 des Kärntner Berufsqualifikationen-Anerkennungsgesetzes). Vorausgesetzt ist, dass Ihr Beruf zu den
     Tätigkeiten gehört, für die das Gesetz diese Anerkennung vorsieht (Anhang IV Verzeichnis III der EU-Richtlinie). -/
 theorem frage_krnt_erfahrung :
-    KBQAG.erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = some .ja := by
+    KBQAG.erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein, .ja⟩ = some .ja := by
   decide +kernel
 
 /-- **Frage:** Ich habe in Kärnten meine Dienstleistung angezeigt und alle Unterlagen am 1. März 2026 vorgelegt. Die Behörde

@@ -488,7 +488,6 @@
 | [`Alltagsfristen/IngG.lean`](AustrianLawLean/Alltagsfristen/IngG.lean) | Übersichtsseite Fristen: Fachgespräch mindestens eine Woche vorher absagen (§ 9 Abs 2 IngG 2017) | `ing_absage_eine_woche` |
 | [`Alltagsfristen/IO.lean`](AustrianLawLean/Alltagsfristen/IO.lean) | Übersichtsseite Fristen: Antrag beim Tilgungsplan (§ 201 Abs 2 IO) | `io_tilgung_dreissig_tage` |
 | [`Alltagsfristen/KBGG.lean`](AustrianLawLean/Alltagsfristen/KBGG.lean) | Übersichtsseite Fristen: Antrag auf Kinderbetreuungsgeld und Partnerschaftsbonus (§§ 4, 5b KBGG) | `kbgg_fristen_uebersicht` |
-| [`Alltagsfristen/KBQAG.lean`](AustrianLawLean/Alltagsfristen/KBQAG.lean) | Übersichtsseite Fristen: Kärnten, Monatsfrist der Überprüfung vor einer Dienstleistung (§ 17 K-BQAG) | `kbqag_frist_der_ueberpruefung` |
 | [`Alltagsfristen/KHVG.lean`](AustrianLawLean/Alltagsfristen/KHVG.lean) | Übersichtsseite Fristen: Unfall der gegnerischen Versicherung binnen vier Wochen schriftlich melden (§ 29 KHVG) | `khvg_meldung_vier_wochen` |
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
 | [`Alltagsfristen/KrntFleischUG.lean`](AustrianLawLean/Alltagsfristen/KrntFleischUG.lean) | Übersichtsseite Fristen: Bescheidantrag nach § 12 Abs 1 K-FlUGG | `krnt_fleisch_bescheid_frist` |
@@ -517,7 +516,6 @@
 | [`Alltagsfristen/NOeWVTriesting.lean`](AustrianLawLean/Alltagsfristen/NOeWVTriesting.lean) | Übersichtsseite Fristen: Veränderungsanzeige an den Triestingtal-Wasserverband (§ 29) | `triestingtal_zwei_wochen` |
 | [`Alltagsfristen/OoeAbgG.lean`](AustrianLawLean/Alltagsfristen/OoeAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Oberösterreich (§ 12 Oö. AbgG) | `ooeabgg_fuenf_tage` |
 | [`Alltagsfristen/OoeBeamteG.lean`](AustrianLawLean/Alltagsfristen/OoeBeamteG.lean) | Übersichtsseite Fristen: Karenz statt nicht voll bewilligter Teilzeit binnen einer Woche (§ 67 Abs 6 Oö. LBG) | `oolbg_karenz_statt_woche` |
-| [`Alltagsfristen/OoeBQAG.lean`](AustrianLawLean/Alltagsfristen/OoeBQAG.lean) | Übersichtsseite Fristen: Oberösterreich, Monatsfrist der Überprüfung vor einer Dienstleistung (§ 15 Oö. BQAG) | `ooebqag_frist_der_ueberpruefung` |
 | [`Alltagsfristen/OoeHSchG.lean`](AustrianLawLean/Alltagsfristen/OoeHSchG.lean) | Übersichtsseite Fristen: Oberösterreich, Meldestelle und Vergeltung nach einem Hinweis (§§ 6, 19 Oö. HSchG) | `ooe_fristen_uebersicht` |
 | [`Alltagsfristen/OoeLuftEG.lean`](AustrianLawLean/Alltagsfristen/OoeLuftEG.lean) | Übersichtsseite Fristen: Überprüfung einer Heizung vor der Inbetriebnahme (§ 22 Oö. LuftEG 2002) | `ooelufteg_vor_inbetriebnahme` |
 | [`Alltagsfristen/OoeLVBG.lean`](AustrianLawLean/Alltagsfristen/OoeLVBG.lean) | Übersichtsseite Fristen: Karenz statt Teilzeit binnen einer Woche (§ 25a Abs 7 Oö. LVBG) | `oolvbg_karenz_statt_woche` |

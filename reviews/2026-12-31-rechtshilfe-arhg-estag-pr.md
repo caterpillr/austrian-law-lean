@@ -64,3 +64,18 @@ Fund 3 (Kopftext, hier 2), 9 (hier 4 und 5) und 13 (hier 3 und 6) sind nicht vol
 | 12 | eigene Wörter in einfachen Anführungszeichen |
 | 13 | Dokumentnummern ergänzt |
 | 14 | Frage neu formuliert |
+
+## Nachtrag: Rechtsprechung zu §§ 12 und 14 bis 22 ARHG
+
+Nach den oben genannten Funden wurden die gespeicherten Ergebnisse der Abfragen beim VfGH, VwGH, BVwG und (zu § 12) bei den
+ordentlichen Gerichten gelesen. Beim VfGH war nur die Suche auf Ebene des Gesetzes brauchbar (13 Entscheidungen, 10 im Volltext
+gelesen, die drei ältesten nicht).
+
+| Befund | Was geschah |
+| --- | --- |
+| Gegenüber Mitgliedstaaten der Europäischen Union gilt für die Auslieferung das Recht des Europäischen Haftbefehls (vgl. VfGH 15.6.2016, G 25/2016); das Modell beantwortete solche Ersuchen nach dem ARHG | Eingabe `ersuchenEUMitgliedstaat`: dann `nichtGeregelt`, Satz `beispiel_eu_haftbefehl`, Kopf ergänzt |
+| §§ 2 und 3 binden den Bundesminister für Justiz und sind nicht Teil der Prüfung | im Kopf vermerkt |
+| RS0118200, RS0087109 und RS0111531 | am gespeicherten Text bestätigt |
+| RS0087092 | nur der gekürzte Leitsatz gespeichert, nicht weiter geprüft |
+| Sonstiger Widerspruch zwischen Modell und gelesener Rechtsprechung | keiner gefunden |
+

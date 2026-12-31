@@ -34,8 +34,8 @@ theorem frage_wrlaog_vorschlag_frist :
     vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .ja ∧ vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein := by
   decide
 
-/-- **Frage:** In der Wiener Obereinigungskommission für die Land- und Forstwirtschaft haben alle gestimmt, auch zuletzt der Vorsitz, und es steht
-nach Enthaltungen drei zu drei. Ist Ihr Antrag angenommen?
+/-- **Frage:** In der Wiener Obereinigungskommission für die Land- und Forstwirtschaft haben sich einige enthalten;
+von den abgegebenen Stimmen, auch der zuletzt abgegebenen des Vorsitzes, sind drei dafür und drei dagegen. Ist Ihr Antrag angenommen?
     **Antwort:** Nein, ohne einfache Mehrheit kommt kein Beschluss zustande (§ 4 Abs 2 Wr. LAOG). -/
 theorem frage_wrlaog_gleichstand :
     mehrheitObereinigung ⟨2026, 12, 31⟩ 3 3 = .nein ∧ mehrheitObereinigung ⟨2026, 12, 31⟩ 4 3 = .ja := by

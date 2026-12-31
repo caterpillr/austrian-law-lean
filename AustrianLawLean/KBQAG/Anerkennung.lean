@@ -242,9 +242,9 @@ theorem pruefungstermin_grenze :
 
 /-- Berufserfahrung: drei Jahre selbständig genügen; die Verzeichnisse I und II beantwortet das Modell nicht. -/
 theorem kbqag_erfahrung_beispiele :
-    erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = some .ja ∧
-    erfahrungAnerkannt ⟨2026, 3, 1⟩ false ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = none ∧
-    erfahrungAnerkannt ⟨2009, 2, 28⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = none := by decide +kernel
+    erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein, .ja⟩ = some .ja ∧
+    erfahrungAnerkannt ⟨2026, 3, 1⟩ false ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein, .ja⟩ = none ∧
+    erfahrungAnerkannt ⟨2009, 2, 28⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein, .ja⟩ = none := by decide +kernel
 
 /-- Bescheinigung: drei Monate genau sind noch in Ordnung. -/
 theorem kbqag_bescheinigung_beispiel :

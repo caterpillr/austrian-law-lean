@@ -35,7 +35,7 @@ Im RIS (nächtliche Sammlung, 31. Dezember 2026) nur Rechtssätze zum Gesetz von
 * **Genau 500 m² sind beides (`genau500_beides`):** Ein Supermarkt reicht „bis zu 500 m²“, ein Einkaufszentrum für Waren des
   täglichen Bedarfs beginnt „ab 500 m²“. Bei genau 500 m² (und überörtlicher Bestimmung) treffen beide Begriffe zu; das Modell
   nennt beide.
-* **Fristende am Samstag (`baubeginn_wochenende`):** Ob sich die Fristen des Abs 14 vom Samstag auf den nächsten Werktag
+* **Fristende am Wochenende (`baubeginn_wochenende`):** Ob sich die Fristen des Abs 14 von einem freien Tag auf den nächsten Werktag
   verschieben, sagt der Text nicht (Lesart § 903 Satz 3 ABGB gegen keine Verschiebung); dazwischen antwortet das Modell `offen`.
 
 ## Annahmen (Lesarten)
@@ -132,12 +132,12 @@ def ortskernlage (s : Standort) : Wertung :=
 /-- Abs 9: Für Supermärkte mit 80 bis 300 m² kann in berücksichtigungswürdigen Einzelfällen von Entfernung und drei Einrichtungen
     (Abs 5 Z 3) abgesehen werden. `ausnahme` ist die Ermessensentscheidung.
     @key 20001224/p22b/abs9 -/
-def ortskernlageKlein (s : Standort) (flaecheDm2 : Nat) (ausnahme : Wertung) : Wertung :=
+def ortskernlageKlein (s : Standort) (supermarkt : Bool) (flaecheDm2 : Nat) (ausnahme : Wertung) : Wertung :=
   if s.ortskernAbgegrenzt then ortskernlage s
   else
     let ohneZ3 : Wertung := Wertung.und (if decide (s.seitenUmgeben = 4) && decide (3 ≤ s.seitenMitHauptgebaeude) then .ja else .nein)
       s.charakteristischesZentrum
-    let kleinerMarkt : Wertung := if decide (8000 ≤ flaecheDm2) && decide (flaecheDm2 ≤ 30000) then .ja else .nein
+    let kleinerMarkt : Wertung := if supermarkt && decide (8000 ≤ flaecheDm2) && decide (flaecheDm2 ≤ 30000) then .ja else .nein
     Wertung.oder (ortskernlage s) (Wertung.und kleinerMarkt (Wertung.und ausnahme ohneZ3))
 
 /-- Abs 6: höchste Erweiterung eines bestehenden Supermarkts außerhalb der Ortskernlage, wenn zugleich ein neuer in
@@ -296,9 +296,10 @@ theorem abgegrenzter_ortskern :
 
 /-- Die Ausnahme des Abs 9 gilt bis 300 m²: nur dort hilft sie, wenn die Einrichtungen fehlen. -/
 theorem kleiner_markt_ausnahme :
-    ortskernlageKlein { musterStandort with einrichtungen := [] } 30000 .ja = .ja
-      ∧ ortskernlageKlein { musterStandort with einrichtungen := [] } 30001 .ja = .nein
-      ∧ ortskernlageKlein { musterStandort with einrichtungen := [] } 30000 .offen = .offen := by decide +kernel
+    ortskernlageKlein { musterStandort with einrichtungen := [] } true 30000 .ja = .ja
+      ∧ ortskernlageKlein { musterStandort with einrichtungen := [] } false 30000 .ja = .nein
+      ∧ ortskernlageKlein { musterStandort with einrichtungen := [] } true 30001 .ja = .nein
+      ∧ ortskernlageKlein { musterStandort with einrichtungen := [] } true 30000 .offen = .offen := by decide +kernel
 
 /-- Die Erweiterung folgt der Fläche des neuen Marktes und endet bei 300 m². -/
 theorem erweiterung_deckel :

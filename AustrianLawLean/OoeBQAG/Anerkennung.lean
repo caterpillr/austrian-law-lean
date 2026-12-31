@@ -193,9 +193,9 @@ theorem lehrgang_und_pruefung_grenze :
 
 /-- Berufserfahrung nach § 9 ab dem 30. Oktober 2020. -/
 theorem ooebqag_erfahrung_beispiele :
-    erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨24, .nein⟩, ⟨0, .nein⟩, .ja⟩ = some .ja ∧
-    erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨24, .ja⟩, ⟨36, .nein⟩, .nein⟩ = some .nein ∧
-    erfahrungAnerkannt ⟨2020, 10, 29⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = none ∧
+    erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨24, .nein⟩, ⟨0, .nein⟩, .ja, .ja⟩ = some .ja ∧
+    erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨24, .ja⟩, ⟨36, .nein⟩, .nein, .ja⟩ = some .nein ∧
+    erfahrungAnerkannt ⟨2020, 10, 29⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein, .ja⟩ = none ∧
     bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧
     bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by decide +kernel
 

@@ -234,7 +234,8 @@ theorem modulflaeche_grenze :
       ∧ pruefe { musterHausgarten with widmung := .betriebsgebiet, gebaeudeWidmung := .betriebsgebiet, modulflaecheDm2 := 20001 } = .unzulaessig := by
   decide +kernel
 
-/-- Ohne Eignungszone ist eine Anlage über der Flächengrenze unzulässig, für jede Fläche über der Grenze (Allsatz). -/
+/-- Ohne Eignungszone ist eine Anlage über der Flächengrenze unzulässig, für jede Fläche über der Grenze (Allsatz), wenn § 56
+    Abs 12 nicht greift (`altwidmung = .nein`). -/
 theorem ueber_grenze_nur_in_zone (v : Vorhaben) (h : modulflaecheMaxDm2 v.widmung < v.modulflaecheDm2)
     (hz : v.inEignungszone = false) (ha : v.altwidmung = .nein) (hs : Datum.lt v.stichtag geltungsbeginn = false) : pruefe v = .unzulaessig := by
   have h1 : ohneZone v = .und v.dachNichtMoeglich (.und v.vorrangigEigenbedarf .nein) := by

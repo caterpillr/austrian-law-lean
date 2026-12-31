@@ -11,7 +11,7 @@ Fassung: RIS, Wiener Landarbeitsrecht-Organisationsgesetz – Wr. LAOG (Gesetzes
 (Gesamttext im Zwischenspeicher des Projekts, Abruf 30. Dezember 2026, 21:27). Dokumentnummern der modellierten Paragraphen in der Gesetzesnummer
 20000667 (alle seit 11. 11. 2022 in Kraft, außer § 7, dessen Fassung seit 1. 9. 2025 gilt; siehe unten): § 3 (`LWI40015645`), § 4 (`LWI40015646`),
 § 7 (`LWI40017654`), § 9 (`LWI40015651`), § 11 (`LWI40015653`), § 16 (`LWI40015658`), § 19 (`LWI40015661`). Die Vorfassung von § 7 vom 11. 11. 2022
-bis 31. 8. 2025 (`LWI40015649`) hat in Abs 2 und 3 denselben Wortlaut; sie unterscheidet sich nur in Abs 7 („Geheimhaltung“).
+bis 31. 8. 2025 (`LWI40015649`) hat in Abs 2 und 3 denselben Wortlaut; sie unterscheidet sich nur in Abs 5 und 7 („Geheimhaltung“ statt „Verschwiegenheit“).
 
 ## Geltungsbeginn
 
@@ -79,8 +79,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Die Suche im RIS nach der Norm ‚Wr. LAOG‘ (Vwgh, Vfgh, Lvwg, Justiz) und nach Stichworten zur Wiener Landarbeitsordnung 1990 (Vwgh, Lvwg)
-am 31. Dezember 2026 ergab keine Treffer. Die Lesarten sind deshalb ohne Rechtsprechung getroffen.
+Die Suche im RIS am 31. Dezember 2026 nach der Norm ‚Wr. LAOG‘ (Vwgh, Vfgh, Lvwg, Justiz) und nach Wortkombinationen zur Wiener
+Landarbeitsordnung 1990 ergab keine Treffer: Vwgh mit Obereinigungskommission und mit Schlichtungsstelle, Lvwg mit
+Obereinigungskommission, mit ‚Schlichtungsstelle Vorsitzende Einigung zwei Wochen‘ und mit Gleichbehandlungskommission und
+‚Stimmengleichheit‘. Die 84 Treffer zu ‚Landarbeitsordnung‘ allein (Vwgh) wurden nicht auf Wien durchgesehen. Die Lesarten sind deshalb
+ohne Rechtsprechung getroffen.
 
 ## Nicht modelliert
 

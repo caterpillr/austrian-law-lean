@@ -21,7 +21,7 @@ Zitate (wörtlich):
 § 59 Abs 18 (LGBl. Nr. 72/2026) ordnet für §§ 22h, 22i den der Kundmachung folgenden Tag an; laut RIS ab 29. Oktober 2026. Davor
 antwortet jede Prüfung `nichtGeregelt` bzw. `none`. Übergangsbestimmungen für bestehende Anlagen nennt § 56 dafür nicht; ob §
 22i bestehende Speicher oder Stillstandszeiten vor diesem Tag trifft, entscheidet das Modell nicht (`offen`). § 56 Abs 12 (bereits
-gewidmete Flächen) macht ein `unzulaessig` höchstens `offen`.
+gewidmete Flächen) macht ein `unzulaessig` außerhalb der Speicherzone höchstens `offen`; die 0,5 % und die Widmung mit Zusatz bleiben.
 
 ## Rechtsprechung
 
@@ -86,6 +86,9 @@ structure Anlage where
   inPvZone : Bool
   /-- In einer Batterie-Energiespeicher-Eignungszone (Abs 7). -/
   inSpeicherZone : Bool
+  /-- Abs 3 Satz 2: innerhalb einer Windkraft-Eignungszone (§ 22f) oder auf einer Grünfläche mit Sonderwidmung für
+      Windkraftanlagen. -/
+  aufWindflaeche : Bool
   /-- Grünfläche mit Sonderwidmung für Photovoltaik oder Erneuerbare Energie (§ 40 Abs 2). -/
   gruenPvOderErneuerbar : Bool
   /-- Grünfläche-Sonderwidmung für Erneuerbare Energie mit Zusatz Batterie-Energiespeicheranlagen (Abs 4 Satz 2). -/
@@ -131,7 +134,8 @@ def mitBetrieb (a : Anlage) : Ergebnis :=
   else if a.inPvZone && a.art == .standAlone && nachArt a == .unzulaessig then .offen
   else nachArt a
 
-/-- § 22h Abs 1 bis 5 (ohne den Inhalt der Eignungszonen-Verordnung), mit § 56 Abs 12.
+/-- § 22h Abs 1 bis 5 (ohne den Inhalt der Eignungszonen-Verordnung), mit § 56 Abs 12. `keinHindernis` heißt nur, dass
+    § 22h nicht entgegensteht.
     @key 20001224/p22h/abs1
     @key 20001224/p22h/abs2
     @key 20001224/p22h/abs3
@@ -145,12 +149,20 @@ def mitBetrieb (a : Anlage) : Ergebnis :=
 def zulaessig (a : Anlage) : Ergebnis :=
   if Datum.lt a.stichtag beginnSpeicher then .nichtGeregelt
   else if a.imGebaeude then .nichtErfasst
-  else if mitBetrieb a = .unzulaessig ∧ a.altwidmung ≠ .nein then .offen
-  else mitBetrieb a
+  else
+    -- Abs 3 Satz 2: auf Windkraftflächen brauchen alle Speicher die Speicherzone. Dient der Speicher zugleich einem Betrieb
+    -- in der Photovoltaik-Zone, kollidiert das mit Abs 5 (`offen`).
+    let e : Ergebnis :=
+      if a.aufWindflaeche && !a.inSpeicherZone then (if a.dientBetrieb && a.inPvZone then .offen else .unzulaessig)
+      else mitBetrieb a
+    -- § 56 Abs 12 hebt nur das Erfordernis der Zone auf, nicht die 0,5 % oder die Widmung mit Zusatz.
+    if e = .unzulaessig ∧ a.altwidmung ≠ .nein ∧ !a.inSpeicherZone
+        ∧ (a.art ≠ .hybridPhotovoltaik ∨ versiegelungZulaessig a = true) then .offen
+    else e
 
 /-! ## § 22i: Rückbau und Sicherheitsleistung -/
 
-/-- § 22i Abs 2: dauernde Einstellung nach mehr als zwei Jahren Stillstand ohne glaubhafte Wiederaufnahme. `ja`, wenn beide
+/-- Für Anlagen, die nach § 22i Abs 1 zurückzubauen sind (auf Freiflächen; das setzt die Funktion voraus). § 22i Abs 2: dauernde Einstellung nach mehr als zwei Jahren Stillstand ohne glaubhafte Wiederaufnahme. `ja`, wenn beide
     Voraussetzungen vorliegen, sonst `offen` (nur ein Jedenfalls-Fall). `offen` auch für Anlagen, die vor dem 29. Oktober 2026 errichtet
     wurden, und für Stillstand, der vorher begann.
     @key 20001224/p22i/abs2/satz1 -/
@@ -174,8 +186,9 @@ def speicherEingestellt (stichtag errichtungsbeginn letzterBetrieb : Datum) (wie
     @nicht-modelliert 20001224/p22i/abs9: Rechtsnachfolge. -/
 def sicherheitNoetig (stichtag errichtungsbeginn : Datum) (aufFreiflaeche : Bool) (andereDecktGanzenZweck : Wertung) : Option Wertung :=
   if Datum.lt stichtag beginnSpeicher then none
+  else if !aufFreiflaeche then some .nein
   else if Datum.lt errichtungsbeginn beginnSpeicher then some .offen
-  else some (Wertung.und (if aufFreiflaeche then .ja else .nein) andereDecktGanzenZweck.nicht)
+  else some andereDecktGanzenZweck.nicht
 
 /-! ## Befunde und Beispiele -/
 
@@ -187,6 +200,7 @@ def musterSpeicher : Anlage :=
     imGebaeude := false
     inPvZone := true
     inSpeicherZone := false
+    aufWindflaeche := false
     gruenPvOderErneuerbar := false
     gruenMitZusatzSpeicher := false
     bezugsflaecheM2 := 100000
@@ -236,6 +250,16 @@ theorem genau_zwei_jahre :
       ∧ speicherEingestellt ⟨2029, 3, 2⟩ ⟨2024, 1, 1⟩ ⟨2027, 3, 1⟩ .nein = some .offen
       ∧ speicherEingestellt ⟨2027, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ .nein = some .offen
       ∧ speicherEingestellt ⟨2026, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ .nein = none := by decide +kernel
+
+/-- § 22h Abs 3 Satz 2: Auch ein Photovoltaik-Hybrid auf einer Windkraftfläche braucht die Speicherzone. -/
+theorem windflaeche_braucht_speicherzone :
+    zulaessig { musterSpeicher with aufWindflaeche := true } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with aufWindflaeche := true, inSpeicherZone := true } = .keinHindernis := by decide +kernel
+
+/-- § 56 Abs 12 heilt weder zu viel versiegelte Fläche in der Zone noch die fehlende Widmung mit Zusatz in der Speicherzone. -/
+example : zulaessig { musterSpeicher with versiegeltNeuM2 := 50000, altwidmung := .ja } = .unzulaessig
+    ∧ zulaessig { musterSpeicher with art := .standAlone, inSpeicherZone := true, altwidmung := .ja } = .unzulaessig := by
+  decide +kernel
 
 /-- Eine schon gewidmete Fläche macht das Verbot außerhalb der Zone offen (§ 56 Abs 12). -/
 theorem altwidmung_macht_offen :

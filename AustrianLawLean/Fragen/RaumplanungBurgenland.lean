@@ -27,7 +27,8 @@ theorem solar_im_garten :
 open BgldRPG.Solaranlagen in
 /-- **Frage:** Ihr Betrieb im Burgenland will eine Photovoltaikanlage in einer Eignungszone errichten, die Strom direkt an die Werkshalle
     liefert, die auf Betriebsgebiet liegt. Genügt es, wenn 70 Prozent der Erzeugung für den Betrieb vorgesehen sind?
-    **Antwort:** Ja, was diesen Anteil betrifft. Die Anlage muss außerdem per Direktleitung angeschlossen sein und in räumlichem und
+    **Antwort:** Ja, was diesen Anteil betrifft. Die Fläche der Anlage selbst muss außerdem als Betriebs-
+    oder Industriegebiet in der Zone liegen, sie muss per Direktleitung angeschlossen sein und in räumlichem und
     funktionellem Zusammenhang mit dem Betrieb stehen; ob das hier der Fall ist, ist eine Wertung (§ 22d Abs 5 Bgld. RPG 2019). -/
 theorem eigenversorgung_siebzig :
     eigenversorgung ⟨2027, 1, 1⟩ .betriebsstaette true .betriebsgebiet true 70 100 .ja = some .ja
@@ -49,8 +50,8 @@ theorem baubeginn :
       ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ (some ⟨2029, 6, 1⟩) false = .ja := by decide +kernel
 
 open BgldRPG.Speicher in
-/-- **Frage:** Sie wollen im Burgenland einen Batteriespeicher mit 20 MWh für sich allein auf der grünen Wiese aufstellen. Genügt eine
-    Speicher-Eignungszone?
+/-- **Frage:** Sie wollen im Burgenland einen Batteriespeicher mit 20 MWh für sich allein auf der grünen Wiese aufstellen, die nicht schon
+    entsprechend gewidmet war. Genügt eine Speicher-Eignungszone?
     **Antwort:** Nein. Bis einschließlich 25 MWh braucht es zusätzlich die Grünflächen-Sonderwidmung mit dem Zusatz Batteriespeicher
     (§ 22h Abs 4 Bgld. RPG 2019). -/
 theorem kleiner_speicher_braucht_widmung :

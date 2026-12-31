@@ -19,7 +19,7 @@ Zitate:
 ## Geltungsbeginn
 
 § 14 und § 15 gelten in dieser Fassung seit 31. Oktober 2020, § 17 und § 19b seit 1. Dezember 2018, § 16 und § 20 seit
-18. Jänner 2016. Vor dem jeweiligen Tag gibt jede Funktion `none`; frühere Fassungen sind nicht verglichen.
+18. Jänner 2016. Vor dem jeweiligen Tag gibt jede Funktion mit Datum `none` (`vorwarnpflichtig` hat keines); frühere Fassungen sind nicht verglichen.
 
 ## Lesarten
 
@@ -28,6 +28,9 @@ Zitate:
   Fristablauf ist die Antwort für die übrigen Berufe deshalb `offen`.
 * **Anzeige.** Ohne Anzeige oder deren Ersatz (§ 15 Abs 3, 4) und vor ihr antwortet `dienstleistungNachAnzeige` mit `nein`.
 * **Europäischer Berufsausweis.** Am Tag mit derselben Zahl im achtzehnten Folgemonat ist `offen`, ob er noch gilt.
+* **Information am Tag des Beginns.** `information` wertet sie als rechtzeitig („spätestens mit Beginn“); die Frist des § 16
+  Abs 3 läuft dann erst ab diesem Tag, und `dienstleistungNachAnzeige` antwortet bei Berufen mit Gesundheits- oder
+  Sicherheitsbezug bis dahin mit `nein`.
 * **Frist ohne Entscheidung.** Ob die Frist des § 16 Abs 3 abgelaufen ist, kommt aus `KBQAG.pruefungEntschieden`.
 * **Vorübergehend und gelegentlich; jährliche Erneuerung.** Das Modell setzt voraus, dass die Tätigkeit nur vorübergehend und
   gelegentlich ausgeübt wird und dass `anzeige` die für diesen Zeitraum gültige Anzeige ist (die erste oder ihre Erneuerung). Ob
@@ -51,12 +54,15 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 20 lit e nennt „§ 13 Abs. 3“, § 13 hat aber nur zwei
-Absätze; § 16 Abs 5 (Frist nach der Eignungsprüfung) verweist auf „§ 3 Abs. 1 Z 2 lit. a“, eine Stelle, die § 3 nicht hat.
+Absätze; § 16 Abs 5 (Frist nach der Eignungsprüfung) verweist auf „§ 3 Abs. 1 Z 2 lit. a“, eine Stelle, die § 3 nicht hat. Auch § 16 Abs 4 verweist auf „Abs. 3 Z 1 lit. a“; Z 1 des Abs 3 hat keine Buchstaben, gemeint ist offenbar
+Z 2 lit a.
 
 ## Nicht modelliert
 
 * § 15 Abs 1 lit a bis f (vorzulegende Unterlagen), Abs 2 (jährliche Erneuerung), § 16 Abs 2 (Anhörung), Abs 5 (Frist nach der
   Eignungsprüfung), § 17 Abs 3 und 4 (Inhalt der Informationen), § 19b Abs 3 und 4 (unverzüglich; Rechtsschutz).
+* § 15 Abs 4: Verlängerung und Erweiterung des Europäischen Berufsausweises und Ausweise, die für die Dauer ihrer Gültigkeit
+  gelten (andere Bundesländer).
 * § 20: Verjährung nach § 31 VStG, Strafbemessung, Versuch.
 * § 4d (Teilqualifikation) nur als Eingabe bei der Berufsbezeichnung.
 
@@ -120,6 +126,11 @@ def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigtOderE
   if ¬ Datum.le inkraftDienstleistung tag then none
   else if ¬ angezeigtOderErsetzt ∨ Datum.lt tag anzeige then some .nein
   else
+    -- Ein Bescheid, der erst nach dem Tag `tag` zugestellt wird, zählt an diesem Tag noch nicht.
+    let stand : Stand :=
+      match stand with
+      | .eignungspruefung zugestellt b => if Datum.lt tag zugestellt then .keineEntscheidung else .eignungspruefung zugestellt b
+      | s => s
     let geprueft : Option Wertung :=
       match stand with
       | .keineEntscheidung =>
@@ -217,7 +228,7 @@ where inkraftBedingungenStrafe : Datum := ⟨2016, 1, 18⟩
 
     @key 20000212/p2 -/
 def schweizerArbeitstageGewahrt (stichtag : Datum) (arbeitstageImKalenderjahr : Nat) : Option Bool :=
-  if Datum.le inkraftDienstleistung stichtag then some (decide (arbeitstageImKalenderjahr ≤ 90)) else none
+  if Datum.le ⟨2020, 10, 29⟩ stichtag then some (decide (arbeitstageImKalenderjahr ≤ 90)) else none
 
 /-! ## Sätze -/
 
@@ -234,7 +245,11 @@ theorem kbqag_schweigen_erlaubt (anzeige vollstaendig tag : Datum) (schw : Wertu
     dienstleistungNachAnzeige anzeige vollstaendig tag true .ja schw .keineEntscheidung = some .ja := by
   simp [dienstleistungNachAnzeige, ha, h, hf, Wertung.nicht]
 
-/-- Ohne Anzeige darf nie erbracht werden. -/
+/-- Die Art der Übertretung (lit a bis e) ändert den Strafrahmen nicht. -/
+theorem strafrahmen_unabhaengig_von_tat (tattag : Datum) (t u : Tat) (s : Wertung) :
+    strafrahmen tattag t s = strafrahmen tattag u s := rfl
+
+/-- Ohne Anzeige und ohne ihren Ersatz (§ 15 Abs 3, 4) darf nie erbracht werden. -/
 theorem ohne_anzeige_nie (anzeige vollstaendig tag : Datum) (b s : Wertung) (st : Stand)
     (h : Datum.le inkraftDienstleistung tag) :
     dienstleistungNachAnzeige anzeige vollstaendig tag false b s st = some .nein := by

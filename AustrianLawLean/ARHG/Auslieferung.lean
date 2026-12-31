@@ -65,7 +65,10 @@ frühere Fassung bis 31. 10. 2025, für § 22 die frühere bis 28. 2. 1997; § 1
 `NOR40166663` seit 1. 1. 2015. Ältere Fassungen sind nicht modelliert. Die Funktion `zulaessigkeit` bezieht das Ergebnis auf einen
 Stichtag (Feld `stichtag` des Falls; Lesart: der Tag, auf den die Auslieferung zu beurteilen ist). Liegt er vor dem 1. 11. 2025, dem
 Inkrafttreten der Fassung von § 17, gibt sie `nichtGeregelt` aus, statt die heutige Regel auf einen früheren Fall anzuwenden.
-Geht für den Fall ein zwischenstaatlicher Vertrag vor (§ 1; Feld `vorrangVertrag`), gibt sie ebenfalls `nichtGeregelt` aus.
+Geht für den Fall ein zwischenstaatlicher Vertrag vor (§ 1; Feld `vorrangVertrag`), gibt sie ebenfalls `nichtGeregelt` aus, ebenso
+für das Ersuchen eines Mitgliedstaats der Europäischen Union (Feld `ersuchenEUMitgliedstaat`): Dort gilt der Europäische Haftbefehl
+nach dem EU-JZG, das nicht modelliert ist (dazu VfGH 15. 6. 2016, G 25/2016, ECLI:AT:VFGH:2016:G25.2016: ‚ein System der Übergabe
+auf Grund eines Europäischen Haftbefehls‘ hat die Regeln des Europäischen Auslieferungsübereinkommens ersetzt).
 
 ## Modell
 
@@ -75,6 +78,9 @@ Geht für den Fall ein zwischenstaatlicher Vertrag vor (§ 1; Feld `vorrangVertr
   geraten. Ein Ergebnis ist `offen`, solange eine Wertung offen ist und keine andere feststehend ein Hindernis ergibt.
 * **Feststehend schlägt offen:** Liegt ein Hindernis mit Sicherheit vor (`ja`), ist das Ergebnis `unzulaessig`, auch wenn
   andere Wertungen offen sind (`zulaessigkeit`).
+
+§§ 2 und 3 Abs 1 prüft nach §§ 30 und 34 der Bundesminister für Justiz; das Modell führt sie als Hindernisse, weil einem
+solchen Ersuchen nicht entsprochen werden darf.
 
 Lesarten:
 * **Monate.** ‚Mehr als einjährig‘ heißt mehr als 12 volle Monate; ‚mindestens vier Monate‘ heißt mindestens 4 volle Monate. Die
@@ -117,8 +123,8 @@ Eingaben.
 
 * Beträgt das Höchstmaß in einer der beiden Rechtsordnungen 12 Monate oder weniger, ist der Grundfall des § 11 Abs 1 nicht erfüllt
   (`verfolgung_leichte_strafe_nein`, `verfolgung_leichte_strafe_ersuchend_nein`); offen bleibt nur die Zusatzauslieferung nach Abs 3.
-* Ein österreichischer Staatsbürger wird nach § 12 Abs 1 nicht ausgeliefert; das Hindernis steht fest, sofern kein Vertrag vorgeht und der
-  Stichtag nach dem 31. 10. 2025 liegt (dann gibt `zulaessigkeit` `unzulaessig`).
+* Ein österreichischer Staatsbürger wird nach § 12 Abs 1 nicht ausgeliefert; das Hindernis steht fest, sofern kein Vertrag vorgeht, der
+  Stichtag nach dem 31. 10. 2025 liegt und das Ersuchen nicht aus einem EU-Mitgliedstaat kommt (dann gibt `zulaessigkeit` `unzulaessig`).
 * Beim Abwesenheitsurteil zur Vollstreckung steht das Hindernis genau dann fest, wenn alle drei Alternativen des § 19a Abs 1 und
   die Zusicherung nach Abs 2 verneint sind (`abwesenheit_hindernis_nur_ohne_alternative`).
 * Ein Ergebnis `keinHindernisHier` heißt nur: keines der hier modellierten Hindernisse liegt vor. Es ist keine Zulässigkeit nach dem
@@ -198,6 +204,8 @@ structure Fall where
   /-- § 1: ein zwischenstaatlicher Vertrag bestimmt etwas anderes (Tatsache). Auch zu bejahen, wenn der Vertrag die Hindernisse
       abschließend regelt und zu einem Hindernis dieses Gesetzes schweigt (RS0111531 zu § 22). -/
   vorrangVertrag : Bool
+  /-- Das Ersuchen kommt aus einem Mitgliedstaat der Europäischen Union (Europäischer Haftbefehl nach dem EU-JZG, Tatsache). -/
+  ersuchenEUMitgliedstaat : Bool
   /-- § 2: die öffentliche Ordnung oder andere wesentliche Interessen Österreichs werden verletzt. -/
   oeffentlicheOrdnungVerletzt : Wertung
   /-- § 3 Abs 1: Gegenseitigkeit ist nicht gewährleistet (ja heißt: Hindernis). -/
@@ -241,7 +249,7 @@ structure Fall where
   sanktionErledigt : Wertung
   /-- § 18: Verfolgung oder Vollstreckung ist nach dem Recht des ersuchenden Staates oder nach österreichischem Recht verjährt. -/
   verjaehrt : Wertung
-  /-- § 19 Z 1: das Strafverfahren im ersuchenden Staat entspricht Art. 3 und 6 EMRK nicht (oder nicht). -/
+  /-- § 19 Z 1: das Strafverfahren im ersuchenden Staat entspricht Art. 3 und 6 EMRK nicht. -/
   verletzungArt3Art6 : Wertung
   /-- § 19 Z 2: die Strafe würde nicht Art. 3 EMRK entsprechend vollstreckt. -/
   vollstreckungArt3 : Wertung
@@ -338,7 +346,8 @@ inductive Zulaessigkeit where
   | offen
   /-- Keines der modellierten Hindernisse liegt vor (nicht: die Auslieferung ist insgesamt zulässig). -/
   | keinHindernisHier
-  /-- Der Stichtag liegt vor dem Inkrafttreten der Fassung von § 17 (1. 11. 2025), oder ein zwischenstaatlicher Vertrag geht vor (§ 1);
+  /-- Der Stichtag liegt vor dem Inkrafttreten der Fassung von § 17 (1. 11. 2025), oder ein zwischenstaatlicher Vertrag geht vor (§ 1),
+      oder das Ersuchen kommt aus einem EU-Mitgliedstaat (EU-JZG);
       das Modell sagt dazu nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -349,7 +358,7 @@ def inkrafttreten17 : Datum := ⟨2025, 11, 1⟩
 /-- Feststehend schlägt offen: ein `ja` unter den Hindernissen entscheidet ‚unzulässig‘, auch wenn andere Wertungen offen sind.
     Vor dem Stichtag, den die Fassung nicht abdeckt, gibt es keine Auskunft (`nichtGeregelt`). -/
 def zulaessigkeit (f : Fall) : Zulaessigkeit :=
-  if Datum.lt f.stichtag inkrafttreten17 || f.vorrangVertrag then .nichtGeregelt
+  if Datum.lt f.stichtag inkrafttreten17 || f.vorrangVertrag || f.ersuchenEUMitgliedstaat then .nichtGeregelt
   else if (hindernisse f).contains ja then .unzulaessig
   else if (hindernisse f).contains offen then .offen
   else .keinHindernisHier
@@ -363,6 +372,7 @@ keine Vollstreckung, kein Hindernis. -/
 def musterFall : Fall :=
   { stichtag := ⟨2026, 12, 31⟩,
     vorrangVertrag := false,
+    ersuchenEUMitgliedstaat := false,
     oeffentlicheOrdnungVerletzt := nein,
     gegenseitigkeitNichtGewaehrleistet := nein,
     inlaendischeGerichtsbarkeit := nein, inlaendischStellvertretend := nein, inlaendischVorzugErsuchend := nein,
@@ -397,6 +407,11 @@ theorem beispiel_vor_fassung17 : zulaessigkeit { musterFall with stichtag := ⟨
 theorem beispiel_vollstreckung_ein_monat :
     zulaessigkeit { musterFall with zurVerfolgung := false, vollstreckung := { wegenVerfolgbarerHandlung := true, restSummeVolleMonate := 1 } } = .unzulaessig := by
   decide
+
+/-- **Beispiel (EU-Mitgliedstaat):** Für das Ersuchen eines Mitgliedstaats sagt das Modell auch bei einem österreichischen
+    Staatsbürger nichts. -/
+theorem beispiel_eu_haftbefehl :
+    zulaessigkeit { musterFall with oesterreicher := true, ersuchenEUMitgliedstaat := true } = .nichtGeregelt := by decide
 
 /-- **Beispiel (§ 16 Abs 1):** eine Tat unter der österreichischen Gerichtsbarkeit ist ein Hindernis; mit einer Ausnahme nach Abs 2 nicht. -/
 theorem beispiel_gerichtsbarkeit :

@@ -1,2 +1,0 @@
-## Arbeit
-| Kärnten: Sie sind in einem anderen EU-Staat niedergelassen und zeigen an, dass Sie hier vorübergehend in einem Beruf arbeiten, der Gesundheit oder Sicherheit berührt: so lange hat die Behörde für die Überprüfung Ihrer Qualifikation, wenn sie keine besonderen Schwierigkeiten mitteilt | 1 Monat | vollständige Anzeige | nächster Werktag, auch nach dem 24.12. | Entscheidet die Behörde nicht, dürfen Sie danach beginnen | [§ 17 K-BQAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012575/LKT40012575.html) · [Modell](AustrianLawLean/KBQAG/Dienstleistung.lean) |

@@ -30,6 +30,8 @@ Tag gibt jede Funktion `none`; die Fassung des § 14 von 2017 ist nicht verglich
 * **Eignungsprüfung.** Nach § 15 Abs 4 entscheidet die Behörde auf Grund der Ergebnisse: Es zählt der positive Bescheid, nicht schon
   die bestandene Prüfung.
 * **„vor der Ausübung“ (§ 14 Abs 3).** Am selben Tag ist die Reihenfolge nicht bestimmbar: `offen`.
+* **Nur Information über die Meldung anderswo (§ 14 Abs 3).** § 15 Abs 2 nennt für die Frist nur die Anzeige nach § 14 Abs 1;
+  ob sie auch hier läuft, ist `offen`.
 * **Frist ohne Bescheid.** Ob die Frist des § 15 Abs 2 abgelaufen ist, kommt aus `OoeBQAG.pruefungEntschieden`.
 * **Vorübergehend und gelegentlich; jährliche Erneuerung.** Das Modell setzt voraus, dass die Tätigkeit nur vorübergehend und
   gelegentlich ausgeübt wird und dass `anzeige` die für diesen Zeitraum gültige Anzeige ist (die erste oder ihre Erneuerung). Ob
@@ -52,7 +54,7 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 
 ## Nicht modelliert
 
-* § 14 Abs 1 (vorzulegende Unterlagen), Abs 2 (jährliche Erneuerung), § 15 Abs 4 letzter Satz (Monatsfrist des Bescheids nach der
+* § 14 Abs 4: Verlängerung und Erweiterung des Europäischen Berufsausweises, Ausweise anderer Bundesländer; § 14 Abs 1 (vorzulegende Unterlagen), Abs 2 (jährliche Erneuerung), § 15 Abs 4 letzter Satz (Monatsfrist des Bescheids nach der
   Prüfung), § 16 Abs 2 (Informationen), § 23 (Berufspraktika), § 26 Abs 4 und 5 (unverzüglich, Rechtsschutz).
 
 Stellen ohne Modell:
@@ -107,20 +109,27 @@ inductive Stand where
 /-- § 14 Abs 1 und § 15: darf die Dienstleistung am Tag `tag` erbracht werden? `angezeigtOderErsetzt`: schriftliche Anzeige erfolgt oder ersetzt (§ 14 Abs 3
     Information über die Meldung in einem anderen Bundesland, Abs 4 Europäischer Berufsausweis). Eine Eignungsprüfung, die erst nach
     Fristablauf aufgetragen wurde, hindert nicht mehr.
-    `anzeige`, `vollstaendig` (Tag der vollständigen Vorlage), `schwierigkeiten` bestimmen die Frist des § 15 Abs 2.
+    `nurMeldungAnderswo`: die Anzeige ist nur durch die Information nach § 14 Abs 3 ersetzt; § 15 Abs 2 knüpft die Frist an die
+    Anzeige nach § 14 Abs 1, vor einem Bescheid ist dann `offen`. `anzeige`, `vollstaendig` (Tag der vollständigen Vorlage), `schwierigkeiten` bestimmen die Frist des § 15 Abs 2.
     Vorausgesetzt ist die Berechtigung nach § 13 Abs 2 (`dienstleistungsberechtigt`): `ja` heißt, dass nach diesem Verfahren nichts
     entgegensteht.
 
     @key 20000917/p14@LOO40021596/abs1, 20000917/p15@LOO40017919/abs1, 20000917/p15@LOO40017919/abs2, 20000917/p15@LOO40017919/abs4, 20000917/p15@LOO40017919/abs5 -/
-def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigtOderErsetzt : Bool)
+def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigtOderErsetzt nurMeldungAnderswo : Bool)
     (beruehrtGesundheitOderSicherheit schwierigkeiten : Wertung) (stand : Stand) : Option Wertung :=
   if ¬ Datum.le inkraftMeldung tag then none
   else if ¬ angezeigtOderErsetzt ∨ Datum.lt tag anzeige then some .nein
   else
+    -- Ein Bescheid, der erst nach dem Tag `tag` zugestellt wird, zählt an diesem Tag noch nicht.
+    let stand : Stand :=
+      match stand with
+      | .eignungspruefung zugestellt p => if Datum.lt tag zugestellt then .keinBescheid else .eignungspruefung zugestellt p
+      | s => s
     let geprueft : Option Wertung :=
       match stand with
       | .keinBescheid =>
-        zulaessigNachFristablauf anzeige vollstaendig tag schwierigkeiten none
+        if nurMeldungAnderswo then some .offen
+        else zulaessigNachFristablauf anzeige vollstaendig tag schwierigkeiten none
       | .ohneUeberpruefung | .ohneEignungspruefung => some .ja
       | .eignungspruefung zugestellt p =>
         (pruefungEntschieden anzeige vollstaendig zugestellt schwierigkeiten).map fun rechtzeitig =>
@@ -184,18 +193,18 @@ def dreiTageOffen (ereignis tag : Datum) : Option Wertung :=
 theorem ooebqag_schweigen_erlaubt (anzeige vollstaendig tag : Datum) (schw : Wertung) (h : Datum.le inkraftMeldung tag)
     (ha : Datum.lt tag anzeige = false)
     (hf : pruefungEntschieden anzeige vollstaendig tag schw = some .nein) :
-    dienstleistungNachAnzeige anzeige vollstaendig tag true .ja schw .keinBescheid = some .ja := by
+    dienstleistungNachAnzeige anzeige vollstaendig tag true false .ja schw .keinBescheid = some .ja := by
   simp [dienstleistungNachAnzeige, ha, zulaessigNachFristablauf, h, hf, Wertung.nicht]
 
 /-- Anzeige und Unterlagen am 1. März 2026. -/
 theorem ooebqag_schweigen_grenze :
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true .ja .nein .keinBescheid = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keinBescheid = some .ja ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ false .ja .nein .keinBescheid = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .ja .nein (.eignungspruefung ⟨2026, 3, 2⟩ .nein) = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .nein .nein .keinBescheid = some .offen ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ true .ja .nein (.eignungspruefung ⟨2026, 6, 1⟩ .nein) = some .ja ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ true .nein .nein .keinBescheid = some .nein := by
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true false .ja .nein .keinBescheid = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ false false .ja .nein .keinBescheid = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .ja .nein (.eignungspruefung ⟨2026, 3, 2⟩ .nein) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .nein .nein .keinBescheid = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ true false .ja .nein (.eignungspruefung ⟨2026, 6, 1⟩ .nein) = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ true false .nein .nein .keinBescheid = some .nein := by
   decide +kernel
 
 /-- Berechtigung: ohne Berechtigung im Niederlassungsstaat nie; bei nicht reglementiertem Beruf zusätzlich ein Jahr. -/
@@ -216,8 +225,12 @@ theorem bezeichnung_und_meldung :
     dreiTageOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ = some .ja ∧ dreiTageOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 6⟩ = some .nein ∧
     ausweisGiltAlsAnzeige ⟨2026, 1, 15⟩ ⟨2027, 7, 16⟩ = some .nein := by decide +kernel
 
+/-- Nur die Information über die Meldung in einem anderen Bundesland: vor einem Bescheid offen. -/
+example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true true .ja .nein .keinBescheid = some .offen := by
+  decide +kernel
+
 /-- Beispiel zu `ooebqag_schweigen_erlaubt`. -/
-example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keinBescheid = some .ja :=
+example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = some .ja :=
   ooebqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end AustrianLawLean.OoeBQAG
