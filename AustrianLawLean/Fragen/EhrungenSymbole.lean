@@ -48,8 +48,8 @@ theorem frage_ooe_verein_ehrenzeichen :
 
 /-- **Frage:** Ein Verein in Oberösterreich ist untergegangen, das heißt, seine Rechtspersönlichkeit ist beendet. Erlischt damit das
     Recht, das Landeswappen zu führen?
-    **Antwort:** Ja. Mit dem Untergang einer juristischen Person erlischt das Recht ohne weiteres (§ 9 Abs 1 lit b Z 1 LSG OÖ). Eine bloße
-    Auflösung mit Abwicklung ist davon nicht gedeckt. -/
+    **Antwort:** Ja. Mit dem Untergang einer juristischen Person erlischt das Recht ohne weiteres (§ 9 Abs 1 lit b Z 1 LSG OÖ). Ob eine bloße
+    Auflösung mit Abwicklung genügt, sagt der Text nicht. -/
 theorem frage_ooe_aufloesung :
     OoeLSG.Landessymbole.erlischt ⟨false, true, false, false, nein, false⟩ = ja := by decide
 
@@ -69,9 +69,10 @@ theorem frage_vlbg_verleihung_kann :
 
 /-- **Frage:** Ein Gewerbebetrieb in Vorarlberg verwendet das Landeswappen auf seinem Geschäftsschild, als wäre er staatlich beauftragt.
     Ist das erlaubt?
-    **Antwort:** Das ist offen. Ohne Verleihung ist die Führung verboten, wenn sie den Eindruck einer staatlichen Berechtigung erweckt
-    (§ 4 Abs 1 und § 2 Abs 1 LS-G); ob das Schild diesen Eindruck erweckt, ist eine Frage des Einzelfalls. -/
+    **Antwort:** Nein. Erweckt das Schild den Eindruck einer staatlichen Berechtigung, ist das ohne Verleihung eine verbotene Führung.
+    Auch sonst ist eine Verwendung unzulässig, die geeignet ist, eine solche Berechtigung vorzutäuschen (§§ 2, 4 und 9 LS-G). -/
 theorem frage_vlbg_geschaeftsschild :
-    VlbgLSG.Landessymbole.fuehrungVerboten offen .keine = offen := by decide
+    VlbgLSG.Landessymbole.fuehrungVerboten ja .keine = ja ∧
+    VlbgLSG.Landessymbole.verwendungUnzulaessig false ja offen = ja := by decide
 
 end AustrianLawLean.Fragen.EhrungenSymbole

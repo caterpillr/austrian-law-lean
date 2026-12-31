@@ -100,7 +100,7 @@ theorem frage_tirol_familie :
 
 open TourismusAbg.Tourismusbeitrag in
 /-- **Frage:** Sie führen in Oberösterreich ein kleines Unternehmen der Beitragsgruppe 1 in einer Gemeinde der Ortsklasse A und
-haben nur 1.000 Euro beitragspflichtigen Umsatz. Ihr Betrieb besteht das ganze Jahr 2027 (kein Anfangs- oder Beendigungsjahr). Wie hoch ist Ihr Tourismusbeitrag für 2027: noch 69 Euro?
+haben nur 1.000 Euro beitragspflichtigen Umsatz. Ihr Betrieb besteht das ganze Jahr 2027 (kein Anfangs- oder Beendigungsjahr), und in Ihrem Tourismusverband gilt kein Anhebungsbeschluss nach § 43 Abs. 5. Wie hoch ist Ihr Tourismusbeitrag für 2027: noch 69 Euro?
     **Antwort:** Nein, der Mindestbeitrag ist für 2027 auf 75,50 Euro gestiegen (§ 43 Oö. Tourismusgesetz 2018). -/
 theorem frage_ooe_mindestbeitrag_2027 : ooeBeitragJahr 2027 .a [(1, 100000)] = some 7550 := by decide
 

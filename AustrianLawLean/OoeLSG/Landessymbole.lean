@@ -26,17 +26,19 @@ Ansehens“, eine Wertung ohne Rechenregel), § 7 Abs 3 zweiter Satz (Begriff de
 Form der Darstellung: Bescheidinhalt und Beschreibung), § 10 (würdige Verwendung), § 11 (Untersagung der unbefugten Führung:
 Wertung des Ansehens), § 12 Abs 1 und 2 (Zuständigkeit für Siegel und Rundsiegel); § 12 Abs 3 (unzulässige sonstige Rundsiegel) ist
 nicht gerechnet, obwohl § 13 Abs 1 Z 5 jede Zuwiderhandlung gegen § 12 bestraft; § 13 Abs 1 Z 1 bis 6 als Tatbestände
-(Wertungen wie „herabsetzend“), § 13 Abs 2 (Verfall), §§ 3 bis 5 (Wappen, Siegel, Hymne: Beschreibung), § 14 (Außerkrafttreten).
+(Wertungen wie „herabsetzend“), § 13 Abs 2 (Verfall), §§ 3 bis 5 (Wappen, Siegel, Hymne: Beschreibung), § 14 (Außerkrafttreten; Abs 2 lässt alte Berechtigungen weitergelten, sie zählen als `verliehen`). Die Strafbestimmung
+gilt nur, soweit es sich nicht um Bundessachen handelt; das ist nicht gerechnet.
 Die Wertung „anzunehmen ist, daß sie das Landeswappen als Ehrenzeichen führt“ (§ 8 Abs 1) ist als eigene Eingabe `prognose` gefasst.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
-* **Grundlagen für die Führung.** § 7 Abs 1 nennt Organe und Körperschaften des Landes, § 7 Abs 2 erster Fall andere Landesgesetze,
+* **Grundlagen für die Führung.** § 7 Abs 1 nennt Organe und Einrichtungen des Landes, die Personalvertretung
+  seiner Bediensteten und die durch Landesgesetz eingerichteten Körperschaften öffentlichen Rechts, § 7 Abs 2 erster Fall andere Landesgesetze,
   § 8 die Verleihung. Die Funktion `fuehrungVerboten` behandelt jede als Grundlage, die das Verbot aufhebt.
 * **Verleihung als Ermessen.** „Kann … erteilt werden“ gibt keine Pflicht: Ist die Voraussetzung ausgeschlossen, ist die Antwort
   `nein`; sonst `offen`, nie `ja`.
 * **Prognose als Voraussetzung beider Alternativen.** Die Lesart verknüpft die Prognose `prognose` mit „und“ an die Alternative
-  „Leistungen oder Verdienste“. Der Wortlaut ordnet das nicht ausdrücklich zu; das ist eine Lesart.
+  ‚Leistungen oder Verdienste‘. Der Wortlaut ordnet das nicht ausdrücklich zu; das ist eine Lesart.
 * **Erlöschen mit Tatsachen.** Das Erlöschen nach § 9 Abs 1 tritt ohne Bescheid ein. Die Tatsachen (Tod, Wahlrechtsausschluss,
   Konkurs- oder Ausgleichsverfahren, Untergang, Sitzverlegung ins Ausland, Zweckänderung) sind Eingaben, je nach Personenart.
 
@@ -98,8 +100,9 @@ def inFassung (stichtag : Datum) : Bool := Datum.le fassungBeginn stichtag
     @key p7/abs1
     @key p7/abs2 -/
 inductive Befugnis where
-  /-- Landtag, Landesregierung, Landesverwaltungsgericht, Behörden, Ämter, Anstalten und Betriebe des Landes und die
-      Körperschaften des Landes (§ 7 Abs 1). -/
+  /-- Landtag, Landesregierung, Landesverwaltungsgericht, Verwaltungsbehörden, Ämter, Institute, Anstalten und Betriebe
+      des Landes, die durch Landesgesetz eingerichtete Personalvertretung der Bediensteten des Landes und die durch
+      Landesgesetz eingerichteten Körperschaften öffentlichen Rechts (§ 7 Abs 1). -/
   | organ
   /-- Berechtigung auf Grund eines anderen Landesgesetzes (§ 7 Abs 2 erster Fall). -/
   | anderesLandesgesetz

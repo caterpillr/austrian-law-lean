@@ -484,7 +484,7 @@ theorem stmk_pflegefreistellung_grund :
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .begleitungBehindert, alter := 30 } = some .ja := by
   decide +kernel
 
-/-- Beide Seiten (§ 30b Abs 2 und Abs 1 Z 3): Ein 17-jähriges Kind trägt die Betreuung stets, ein 18-jähriges nur bis
+/-- Beide Seiten (§ 30b Abs 2 und Abs 1 Z 3): Ein 17-jähriges Kind trägt die Betreuung am 1. Jänner 2027, ein 18-jähriges nur bis
 30. Dezember 2026. -/
 theorem stmk_betreuung_alter_grenze :
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .betreuungsausfall, alter := 17 } = some .ja ∧

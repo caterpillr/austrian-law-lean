@@ -98,7 +98,7 @@ Geldbeträge in Cent, der 20-Prozent-Anteil wird auf ganze Cent abgerundet (Lesa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5 Abs 1 Z 2, 7 Abs 4 und 5, 8 Abs 1 und 7, 10b Abs 3, 13 Abs 7, 14 Abs 6 und 7, 15 Abs 4, 16 Abs 3 und 4, 17, 18, 22 Bgld. GvG ab 2027 | `nur_drittstaat`, `bgldlbetrg_wohnsitz_und_aufenthalt`, `mitteilung_band`, `einbehalt_nie_ueber_schuld`
+-- Modultabelle: §§ 3, 4, 5 Abs 1 Z 2, 7 Abs 4 und 5, 8 Abs 1 und 7, 10b Abs 3, 13 Abs 7, 14 Abs 6 und 7, 15 Abs 4, 16 Abs 3 und 4, 17, 18, 22 Bgld. GvG ab 2027 | `nur_drittstaat`, `bgldlbetrg_wohnsitz_und_aufenthalt`, `mitteilung_band`, `lit_e_offen`
 
 namespace AustrianLawLean.BgldLBetrG.Grundversorgung2027
 
@@ -383,6 +383,7 @@ def grundLiegtVor (tag : Datum) (g : Grund) : Wertung :=
     medizinischen Notversorgung und eines angemessenen Lebensstandards. Sind alle Voraussetzungen erfüllt, steht die Befugnis im
     Ermessen. -/
 def kuerzungZulaessig (tag : Datum) (g : Grund) (parteiengehoer : Bool) (verhaeltnismaessig mindestversorgung : Wertung) : Wertung :=
+  if vorher tag then offen else
   und (grundLiegtVor tag g) (und (ofBool parteiengehoer) (und verhaeltnismaessig mindestversorgung))
 
 example : grundLiegtVor ⟨2027, 1, 1⟩ (.abwesenheit 3 nein) = nein ∧ grundLiegtVor ⟨2027, 1, 1⟩ (.abwesenheit 4 nein) = ja ∧
@@ -421,7 +422,7 @@ example : rueckerstattungPflicht nein nein nein = nein ∧ rueckerstattungPflich
 def einbehaltHoechstens (taschengeldAnspruch : Bool) (schuld taschengeld bekleidungsgeld laufend : Nat) : Nat :=
   min schuld (if taschengeldAnspruch then taschengeld + bekleidungsgeld else laufend * 20 / 100 + bekleidungsgeld)
 
-/-- **Satz (nie über die Schuld):** Der Einbehalt übersteigt nie die zu Unrecht empfangene Leistung. -/
+/-- **Satz (nie über die Schuld, ausgewiesen):** Folgt unmittelbar aus dem `min` der Definition. -/
 theorem einbehalt_nie_ueber_schuld (a : Bool) (s t b l : Nat) : einbehaltHoechstens a s t b l ≤ s :=
   Nat.min_le_left _ _
 

@@ -24,7 +24,7 @@ und Stufen; die Verleihung liegt bei der Landesregierung, Wertungen wie „beson
 ## Lesarten (nicht im Wortlaut entschieden)
 
 * **Ein Ausloeser reicht, der Schlussteil gilt für alle vier.** Der Gesetzestext nennt die Punkte 1 bis 4 mit „oder“ und setzt
-  „[Schlussteil zu allen Punkten davor]“ dahinter: „rechtskräftig verurteilt“ gilt für jeden Punkt. Die Funktion `ausloeser`
+  einen gemeinsamen Schlussteil dahinter: die Verurteilung und ihre Rechtsfolge gelten für jeden Punkt. Die Funktion `ausloeser`
   verlangt also einen Punkt, nicht alle.
 * **Freiheitsstrafe: „nicht bedingt nachgesehen“ gilt nur für die sechs Monate.** Die Ein-Jahres-Grenze nennt keine Bedingung.
   Die Funktion `z1Erfuellt` nimmt deshalb eine über ein Jahr hinausgehende Strafe auch dann, wenn sie bedingt nachgesehen wurde.
@@ -43,6 +43,8 @@ und Stufen; die Verleihung liegt bei der Landesregierung, Wertungen wie „beson
 
 * Alle Angaben zur Verurteilung (inländisch, rechtskräftig, Delikte, Strafe) sind Pflichtfelder. Eine Vorgabe gibt es nicht.
 * Die Strafdauer kommt aus dem Urteil, nicht aus einer späteren Herabsetzung oder Tilgung.
+* Die verurteilte Person ist nach diesem Landesgesetz ausgezeichnet, und die Verurteilung liegt nach der Verleihung.
+* Nicht gerechnet: die Tatbestände des § 4d (Tragen, Nichtzurückstellen, Herstellen) und seine Subsidiarität.
 
 ## Geltungsbeginn
 
@@ -168,7 +170,8 @@ def widerrufAusFreiheit (v : Verurteilung) : Wertung :=
   | none => .nein
   | some f =>
     let qualifiziert := fun (d : Delikt) => d.vorsatz && d.vonAmtsWegen
-    if v.delikte.any qualifiziert && !v.delikte.all qualifiziert then .offen
+    if !((f.vollzug != .bedingt && laengerAls f.monate f.tage 6) || laengerAls f.monate f.tage 12) then .nein
+    else if v.delikte.any qualifiziert && !v.delikte.all qualifiziert then .offen
     else if f.vollzug == .teilbedingt && laengerAls f.monate f.tage 6 && !laengerAls f.monate f.tage 12 then .offen
     else if z1Erfuellt v then .ja else .nein
 
@@ -197,11 +200,12 @@ def widerruf (v : Verurteilung) : Wertung :=
 /-- § 4b Abs 1 Z 1: Aberkennung nach einem ausländischen oder internationalen Urteil, das „die Grundsätze der Europäischen
     Menschenrechtskonvention oder vergleichbare Grundsätze beachtet“ (Wertung `emrkGericht`), wegen Handlungen, die „auch in
     Österreich gerichtlich strafbar wären“ (Wertung `inOesterreichStrafbar`) und im Sinne des § 4a Abs 1 sind. Die Verknüpfung ist
-    „und“. Ohne ausländisches Urteil oder ohne Ausloeser `nein`. Vor der Fassung von 2024 `offen`. @key p4b/abs1 -/
+    „und“. Ohne ausländisches Urteil oder ohne Ausloeser `nein`;
+    wo Z 1 offen ist, bleibt es offen. Vor der Fassung von 2024 `offen`. @key p4b/abs1 -/
 def aberkennungAuslaendisch (v : Verurteilung) (emrkGericht inOesterreichStrafbar : Wertung) : Wertung :=
   if !inFassung v.rechtskraftAm then .offen
-  else if v.inlaendisch || !v.rechtskraeftig || !ausloeser v then .nein
-  else Wertung.und emrkGericht inOesterreichStrafbar
+  else if v.inlaendisch || !v.rechtskraeftig then .nein
+  else Wertung.und (if z234Erfuellt v then .ja else widerrufAusFreiheit v) (Wertung.und emrkGericht inOesterreichStrafbar)
 
 /-- § 4b Abs 1 Z 2: führende Rolle in der NSDAP oder einer anderen Organisation und aktive Beteiligung an nationalsozialistischen
     Verbrechen gegen die Menschlichkeit. Beide Merkmale müssen zutreffen: die Verknüpfung ist „und“. @key p4b/abs1 -/

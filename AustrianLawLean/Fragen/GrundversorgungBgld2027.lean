@@ -14,7 +14,7 @@ open Grundlagen.Wertung.Wertung
 /-- **Frage:** Ich habe einen Antrag auf internationalen Schutz gestellt, der noch läuft. Bekomme ich im Burgenland ab 2027 Grundversorgung?
     **Antwort:** Ja, wenn Sie hilfsbedürftig sind, hier Ihren Hauptwohnsitz und tatsächlichen Aufenthalt haben, an Ihrer Adresse erreichbar
     sind, keine andere Stelle für Sie aufkommen muss, Sie nicht vom Bund oder einem anderen Land betreut oder einem anderen Land zugewiesen
-    sind und die Zuweisung an das Burgenland abgewartet haben (§§ 3 und 4 Bgld. GvG). -/
+    sind, die Zuweisung an das Burgenland abgewartet haben und weder angehalten werden noch ausgereist sind (§§ 3 und 4 Bgld. GvG). -/
 theorem frage_asylwerber_2027 : anspruch ⟨2027, 1, 1⟩ beispielFall = ja := by decide
 
 /-- **Frage:** Ich bin Staatsbürger von Norwegen und lebe im Burgenland. Bekomme ich ab 2027 Grundversorgung?

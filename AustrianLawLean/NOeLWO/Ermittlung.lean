@@ -40,8 +40,8 @@ und sind hier nicht modelliert. Die Modelle dieser Datei sind der Gesetzeswortla
 * **Die Sperrklausel ist exakt (`noe_sperrklausel_iff`):** Eine Partei mit genau 4 % der gültigen Stimmen erreicht sie, eine mit
   einer Stimme weniger nicht (`noe_sperrklausel_grenze`). Im Land wirkt sie vor der Wahlzahl (§ 74 Abs 4: nur die Parteien nach
   Abs 3 Z 5 zählen): eine Partei darunter erhält kein Mandat (`landesMandate`; mit Datum: `landesMandateAm`).
-* **Gleichstand ergibt kein Ergebnis (`noe_beispiel_gleichstand`):** Bei zwei Sitzen und den Summen 60, 30, 30 haben zwei Parteien
-  denselben Anspruch auf den zweiten Sitz. Das Modell gibt `none` zurück: das Ergebnis ist offen, bis das Los entschieden hat.
+* **Gleichstand ergibt kein Ergebnis (`noe_beispiel_gleichstand`):** Bei drei Sitzen und den Summen 70, 30, 30 haben die beiden
+  Parteien mit 30 denselben Anspruch auf den dritten Sitz. Das Modell gibt `none` zurück: das Ergebnis ist offen, bis das Los entschieden hat.
 
 ## Annahmen (Lesarten)
 
@@ -62,7 +62,7 @@ Reihenfolge des Wahlvorschlags, Ersatzmitglieder: Reihenfolge nach § 68 Abs 2),
 vorläufige Ermittlung, Mitteilungen, Ausweisung nach Bezirken), § 74 Abs 2 und 3 (Feststellungen der Landeswahlbehörde als
 Liste), § 75 bis § 79 (Zuweisung der Mandate an die Bewerber, Einspruch in drei Tagen nach der Verlautbarung nach § 77,
 Ersatzmitglieder, Ergänzungsvorschlag in 14 Tagen nach § 79 mit Stichtag 1. Jänner des Jahres der Zustellung nach § 79 Abs 3);
-das Los selbst (das Ergebnis des Losentscheids ist eine Eingabe, nicht berechnet); die Wahlvorschläge (§§ 28 bis 36), die
+das Los selbst (bei Gleichstand gibt es kein Ergebnis, auch keine Eingabe dafür); die Wahlvorschläge (§§ 28 bis 36), die
 Wählerverzeichnisse und die Wahlkarte (§§ 16 bis 27, 43 bis 44), die Stimmabgabe (§§ 37 bis 60), die Ungültigkeit einzelner
 Stimmzettel (§ 60, Eingabe der Stimmenzahl). § 84: die Fristen dieses Gesetzes werden von Sonn- und Ruhetagen nicht gehemmt; das
 Abs 1 sagt, dass Beginn und Lauf durch Sonn- und Ruhetage nicht behindert werden und dass die Behörden für einen Fristablauf an
@@ -137,9 +137,9 @@ theorem noe_sperrklausel_grenze : sperrklausel 100 4 = true ∧ sperrklausel 100
 theorem noe_beispiel_bezirk : mandate 3 [100, 60, 30] = some [2, 1, 0] := by
   decide
 
-/-- Gleichstand (§ 67 Abs 4 Satz 2): zwei Sitze, Summen 60, 30, 30. Zwei Parteien haben den gleichen Anspruch auf den
-    zweiten Sitz; das Modell gibt kein Ergebnis, bis das Los entschieden hat. -/
-theorem noe_beispiel_gleichstand : mandate 2 [60, 30, 30] = none := by
+/-- Gleichstand (§ 67 Abs 4 Satz 2): drei Sitze, Summen 70, 30, 30. Zwei Parteien haben den gleichen Anspruch auf den
+    dritten Sitz; das Modell gibt kein Ergebnis, bis das Los entschieden hat. -/
+theorem noe_beispiel_gleichstand : mandate 3 [70, 30, 30] = none := by
   decide
 
 /-- Beispiel Land (§ 74): drei Sitze, gültige Stimmen 100, Parteisummen 70, 25, 4 und 1. Die Partei mit einer Stimme liegt

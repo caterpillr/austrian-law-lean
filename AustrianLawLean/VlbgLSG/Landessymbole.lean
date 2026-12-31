@@ -16,7 +16,7 @@ Modelliert:
 * § 5 Abs 1: die Verleihung „kann … verliehen werden, wenn“, mit den Voraussetzungen (`verleihungMoeglich`).
 * § 5 Abs 4: das Erlöschen mit dem Tod oder mit dem Ende der juristischen Person (`erlischt`).
 * § 5 Abs 5: der Widerruf, der zu erfolgen hat (`widerrufPflicht`).
-* § 9 Abs 1: die Unzulässigkeit der Verwendung, wenn sie geeignet ist, eine staatliche Berechtigung vorzutäuschen oder das Ansehen zu
+* § 9 Abs 1 und 2 (Siegel): die Unzulässigkeit der Verwendung, wenn sie geeignet ist, eine staatliche Berechtigung vorzutäuschen oder das Ansehen zu
   beeinträchtigen (`verwendungUnzulaessig`).
 * § 11 Abs 1: Geldstrafe bis zu 2.000 Euro (`geldstrafeZulaessig`, in Cent).
 
@@ -26,7 +26,8 @@ festlegen „kann“), § 5 Abs 3 (Unübertragbarkeit, ein Verbot ohne Rechenreg
 des Prägestocks; die Befugnis des § 6 Abs 4 ist eine Liste von Organen ohne Rechenregel), § 7 (Landeshymne), § 8 (Landesfarben und
 Dienstflagge), § 10 (Untersagung: folgt aus einem Verstoß, eine Identität), § 11 Abs 2 und 3 (Versuch, Verfall), § 12 (Behörde:
 Landesregierung, soweit nichts anderes bestimmt), § 13 (Übergangsbestimmungen: Bewilligungen nach dem Wappengesetz von 1936 gelten als
-Rechte nach § 5).
+Rechte nach § 5). Die Strafe nach § 11 Abs 1 gilt nur, soweit die Tat nicht nach anderen Verwaltungsvorschriften zu ahnden
+ist; das ist nicht gerechnet.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
@@ -131,8 +132,7 @@ def erlischt (stichtag : Datum) (eingetreten : Bool) : Wertung :=
 structure Widerrufslage where
   /-- lit a: die Voraussetzungen der Verleihung sind weggefallen (Wertung). -/
   voraussetzungWeggefallen : Wertung
-  /-- lit b: es steht fest oder ist zu erwarten, dass die Voraussetzungen nie gegeben waren (Wertung; die Tatsache des Bekanntwerdens
-      allein genügt nicht). -/
+  /-- lit b: „nachträglich bekannt wird, dass die Voraussetzungen für die Verleihung nicht gegeben waren“ (als Wertung geführt). -/
   voraussetzungenNieGegeben : Wertung
   /-- lit c: offenkundig ist ein missbräuchlicher Gebrauch zu befürchten (Wertung). -/
   missbrauchOffenkundig : Wertung

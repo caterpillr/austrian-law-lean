@@ -265,7 +265,7 @@ inductive EndeAbs9 where
 def neufassungAbs9 : Datum := ⟨2026, 12, 31⟩
 
 /-- § 24 Abs 9 GVBG in der bis 30. Dezember 2026 geltenden Fassung. `gekuendigt`: die Gemeinde hat zum Ablauf der Frist gekündigt
-(„kann … gekündigt werden“; ohne Kündigung kein Ende bei rechtzeitiger Verständigung). -/
+(„kann … gekündigt werden“; ohne Kündigung kein Ende bei rechtzeitiger Verständigung). Die Übergangsfälle sind nur für Unfall und Krankheit gerechnet. -/
 def endeAbs9Alt (beginn verstaendigung : Datum) (vereinbart wiederAngetreten gekuendigt : Bool) : EndeAbs9 :=
   if vereinbart = true then .keines
   else match verstaendigungRechtzeitig beginn verstaendigung with

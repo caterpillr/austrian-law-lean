@@ -38,8 +38,8 @@ dem 1. März 2018. Die Übergangsfristen der §§ 16 und 17 (30. Juni 2018, 31. 
 * **§ 5 (Derivate):** Ein Derivat steht entgegen, wenn es nicht im Rahmen einer Fremdfinanzierung abgeschlossen ist, nicht mit dem Grundgeschäft verbunden ist, zu einem Zeitpunkt den Nominalbetrag übersteigt oder länger läuft als das Grundgeschäft (`derivatSteht`).
 * **§ 6 (Veranlagungen):** Eine Form der Liste ist nur auf Euro zulässig; eine weitere Form braucht eine Verordnung und muss ebenfalls auf Euro lauten (`veranlagungSteht`).
 * **§ 7 (Fremdwährung):** Fremdwährungsgeschäfte sind ausgeschlossen (`fremdwaehrungSteht`).
-* **§ 9 mit der Verordnung 2021 (Vier-Augen):** Zwei Prüfer reichen nicht: Mindestens einer muss ausschließlich dem Front Office oder Back Office zugeordnet sein und es darf keinen Weisungszusammenhang geben. Gemeinden unter 5 000 Einwohnern und, bei wenigen einfachen Geschäften, andere Rechtsträger außer dem Land sind ausgenommen (`dvAusnahme`, `vierAugenSteht`).
-* **§ 12 (Bericht):** Land und Rechtsträger nach § 1 Abs 1 Z 3 berichten bis 31. Mai des Folgejahres; Gemeinden weisen die Angaben als Beilage zum Rechnungsabschluss aus (`berichtRechtzeitig`).
+* **§ 9 mit der Verordnung 2021 (Vier-Augen):** Zwei Prüfer reichen nicht: Mindestens einer muss ausschließlich dem Front Office oder Back Office zugeordnet sein und es darf keinen Weisungszusammenhang geben. Ausgenommen sind, wenn sie ausschließlich die in § 3 Abs 1 der Verordnung genannten einfachen Geschäfte betreiben, Gemeinden unter 5 000 Einwohnern (Z 1) sowie Gemeinden, Gemeindeverbände und andere Rechtsträger außer dem Land (Z 2: Kapitalmarktdarlehen und Leasing höchstens drei im Jahr, genehmigt und berichtet) (`dvAusnahme`, `vierAugenSteht`).
+* **§ 12 (Bericht):** Land, Rechtsträger nach § 1 Abs 1 Z 3 und sichergestellte Rechtsträger berichten bis 31. Mai des Folgejahres; Gemeinden weisen die Angaben als Beilage zum Rechnungsabschluss aus (`berichtRechtzeitig`).
 * **§§ 16 und 17 (Übergang):** Nach dem 31. Dezember 2019 hängt eine Rollierung an einem späteren Endtermin mit Anhörung, eine nicht entsprechende Veranlagung an der Genehmigung; der Bestandsschutz gilt nur für Gemeinden und Rechtsträger nach § 1 Abs 1 Z 3 (`uebergangRollierung`, `fortsetzungVeranlagungSteht`).
 
 ## Annahmen
@@ -66,7 +66,7 @@ dem 1. März 2018. Die Übergangsfristen der §§ 16 und 17 (30. Juni 2018, 31. 
 * § 5 Abs 4 (Anzeige an die Landesregierung): Pflicht ohne Frist und Folge.
 * § 8 (Qualifikation) und § 2 der Verordnung (Zuverlässigkeit): Wertungen; in `zweiQualifiziertUnabhaengig` enthalten.
 * § 9 Abs 2 (Gemeindeverband darf Bedienstete der Gemeinden betrauen): Befugnis.
-* § 10 Abs 2 (Verordnung über Dritte), § 11 (strategische Jahresplanung), § 13 (Verordnungsermächtigung), § 14 (eigener Wirkungsbereich).
+* § 10 Abs 1 (Heranziehung Dritter nur bei Gewähr: eine Wertung ohne Rechenregel), § 10 Abs 2 (Verordnung über Dritte), § 11 (strategische Jahresplanung), § 13 (Verordnungsermächtigung), § 14 (eigener Wirkungsbereich).
 * § 12 Abs 2 bis 6 im Übrigen (Veröffentlichung, Übermittlung an Landtag und Rechnungshof): Pflichten ohne eigene Fristen.
 * §§ 4 bis 10 der Verordnung (Risikoarten, Liquiditätsplanung, Vertragsmuster): Sorgfaltsmaßstäbe ohne Rechenregel.
 
@@ -457,12 +457,6 @@ theorem ktnspvg_vier_augen_front_office :
     vierAugenSteht ⟨false, false, false, false⟩ beispielGemeinde ⟨2026, 1, 1⟩ = ja ∧
     vierAugenSteht ⟨true, true, true, true⟩ beispielGemeinde ⟨2020, 1, 1⟩ = offen := by decide
 
-/-! ## § 10: Heranziehung Dritter -/
-
-/-- § 10 Abs 1 K-SpvG: Die Heranziehung eines Dritten für die Finanzgebarung ist nur zulässig, wenn Gewähr besteht, dass die Vorschriften eingehalten werden
-(Wertung). Die Vorschrift steht nicht entgegen, wenn die Gewähr besteht (`ja`); sonst steht sie entgegen (`nein`). -/
-def drittenSteht (gewaehr : Wertung) : Wertung := gewaehr
-
 /-! ## § 12: Berichtspflicht -/
 
 /-- § 12 Abs 1 K-SpvG: „bis zum 31. Mai des Folgejahres“. -/
@@ -528,7 +522,8 @@ mit Zusammenhang und rechtzeitig mitgeteilter Strategie (`strategie`; ob eine am
 Text offen, dann Eingabe `offen`). Bis 31. Dezember 2019 genügt das mit der Anpassung, danach nur ein späterer Endtermin
 (Abs 2). Vor Inkrafttreten `offen`.
 `anschlussZuAltgeschaeft`: Es ist eine Anschlussfinanzierung oder risikoreduzierende Absicherung im direkten Zusammenhang mit einem vor
-Inkrafttreten abgeschlossenen Geschäft. `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
+Inkrafttreten abgeschlossenen Geschäft. Die Anhörung (`spaeter`) wird für jeden Träger verlangt; wo § 16 Abs 2 keine vorsieht
+(sichergestellte Rechtsträger), ist `angehoert := true` einzugeben (Lesart). `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
 @key 20000315/p16/abs1
 @key 20000315/p16/abs2 -/
 def uebergangRollierung (anschlussZuAltgeschaeft strategie anpassung : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) :

@@ -25,7 +25,7 @@ verstrichen. Die Fassung unterscheidet sich seit 2014 nicht; ein Stichtag ist de
 ## Befunde
 
 * **§ 4 Abs 1 und 3 (Fremdfinanzierung in Euro):** Ein Darlehen, ein Kredit, eine Anleihe oder ein Leasinggeschäft, das nicht auf Euro lautet, steht entgegen (`waehrungSteht`).
-* **§ 4 Abs 2 zweiter Satz (kein Veranlagungszweck):** Eine Aufnahme zum Zweck der Veranlagung steht entgegen, ohne Ausnahme für Zwischenveranlagungen (`darlehenZweckSteht`). Anders als in Kärnten gibt es hier keine Zwischenveranlagung.
+* **§ 4 Abs 2 zweiter Satz (kein Veranlagungszweck):** Eine Aufnahme zum Zweck der Veranlagung steht entgegen, ohne Ausnahme für Zwischenveranlagungen (`darlehenZweckSteht`). Anders als in Kärnten gibt es hier keine Ausnahme für eine Zwischenveranlagung.
 * **§ 5 (Derivate):** Wie in Kärnten ohne Anzeigepflicht: Absicherung, Verbundenheit, Nominale je Zeitpunkt und Laufzeitende (`derivatSteht`).
 * **§ 6 Abs 1 (Veranlagungen):** Euro bei allen Formen; gemischter Euro-Fonds nur mit mindestens 70 % Anleihen, die selbst lit b erfüllen, und dem Rest in Aktien (`veranlagungSteht`).
 * **§ 8 Abs 1 und 2 (Vier-Augen):** Das Land ist nie ausgenommen; andere Rechtsträger nur, wenn sie zu wenig Personen haben, die Anstellung unverhältnismäßig wäre und alle ihre Geschäfte in lit a oder b fallen oder durch Gutachten gedeckt sind (`vierAugenAusnahme`, `vierAugenSteht`).

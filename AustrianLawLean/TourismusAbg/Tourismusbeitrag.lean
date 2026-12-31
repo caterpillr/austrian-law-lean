@@ -365,7 +365,8 @@ def ooeMindest2027 (ok : OoeOrtsklasse) (g : Nat) : Nat :=
 def ooeHoechstbemessung2027 : Nat := 468000000
 
 /-- § 43 Abs 4: der Beitrag für das Beitragsjahr `jahr`. 2026 die Grundbeträge des Gesetzes, 2027 die der Kundmachung
-LGBl. Nr. 100/2026; sonst `none`. -/
+LGBl. Nr. 100/2026; sonst `none`. Annahme: Im Tourismusverband läuft kein Beschluss nach § 43 Abs 5; sonst wird eine spätere
+Anhebung erst mit dem Ende seiner Laufzeit wirksam (§ 43 Abs 4 letzter Satz, nicht modelliert). -/
 def ooeBeitragJahr (jahr : Nat) (ok : OoeOrtsklasse) (teile : List (Nat × Nat)) : Option Nat :=
   if jahr = 2026 then some (ooeBeitrag ok teile)
   else if jahr = 2027 then some (ooeBeitragMit ooeHoechstbemessung2027 ooeMindest2027 ok teile)

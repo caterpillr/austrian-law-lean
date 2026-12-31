@@ -38,7 +38,8 @@ Seit 22. Dezember 2026. Vor diesem Tag kennt das Gesetz keine eigene Regel für 
 * **Auch kleine Rechenzentren brauchen einen Standort (`klein_braucht_standort`):** Die Pflicht zur Standortverordnung gilt unabhängig
   von der Leistung; unter 10 MW entfällt sie nur, wenn die Anlage mit einem Betrieb anderen Hauptzwecks zusammenhängt und überwiegend
   ihm dient (Abs 2).
-* **Teilen hilft nicht (`teile_zaehlen_zusammen`):** Die Leistungen zusammenhängender Anlagen werden addiert.
+* **Teilen hilft nicht (`teile_zaehlen_zusammen`):** Die Leistungen zusammenhängender Anlagen werden addiert. Der Zusammenhang ist Voraussetzung der
+  Eingabeliste; der Satz zeigt nur die Addition.
 * **Ab 10 MW geht die Verordnung dem Flächenwidmungsplan vor (`widerspruch_hindert_nur_klein`).**
 
 **Annahmen:** Leistungen in Kilowatt (10 MW = 10 000 kW). Ob Anlagen „räumlich und funktionell zusammenhängen“, ob ein Zusammenhang
@@ -107,7 +108,7 @@ example : standortErforderlich ⟨2026, 12, 22⟩ ja 1 nein nein = ja ∧ stando
 def widmungHindertNicht (tag : Datum) (kw : Nat) (festgelegt : Bool) (erforderlich planErlaubt : Wertung) : Wertung :=
   if vorher tag then offen else
   oder (und (ofBool festgelegt) (if gross kw then ja else planErlaubt))
-    (und (nicht erforderlich) (if gross kw then nein else planErlaubt))
+    (und (nicht erforderlich) planErlaubt)
 
 /-- **Satz (Vorrang erst ab 10 MW):** Widerspricht der Plan, hindert er die Nutzung auf einem festgelegten Standort nur unter 10 MW. -/
 theorem widerspruch_hindert_nur_klein (tag : Datum) (ht : vorher tag = false) (kw : Nat) :
@@ -116,7 +117,8 @@ theorem widerspruch_hindert_nur_klein (tag : Datum) (ht : vorher tag = false) (k
   cases gross kw <;> rfl
 
 example : widmungHindertNicht ⟨2027, 1, 1⟩ 10000 true ja nein = ja ∧ widmungHindertNicht ⟨2027, 1, 1⟩ 9999 true ja nein = nein ∧
-    widmungHindertNicht ⟨2027, 1, 1⟩ 9999 false ja ja = nein ∧ widmungHindertNicht ⟨2027, 1, 1⟩ 200 false nein ja = ja := by decide
+    widmungHindertNicht ⟨2027, 1, 1⟩ 9999 false ja ja = nein ∧ widmungHindertNicht ⟨2027, 1, 1⟩ 200 false nein ja = ja ∧
+    widmungHindertNicht ⟨2027, 1, 1⟩ 20000 false nein ja = ja := by decide
 
 /-- § 22j Abs 4 Z 1 bis 8: Voraussetzungen der Standortfestlegung; Z 6 (unterbrechungsfreie Stromversorgung ohne Verbrennungsaggregate) nur
     ab 10 MW. Die Landesregierung „kann“ dann festlegen: sind alle erfüllt, bleibt es `offen`. -/
@@ -130,7 +132,7 @@ example : standortFestlegbar ⟨2027, 1, 1⟩ 9999 ja ja ja ja ja nein ja ja = o
     standortFestlegbar ⟨2027, 1, 1⟩ 10000 ja ja ja ja ja nein ja ja = nein ∧
     standortFestlegbar ⟨2027, 1, 1⟩ 9999 ja ja nein ja ja ja ja ja = nein := by decide
 
-/-- § 22j Abs 11 Satz 1: Darf eine landesrechtliche Bewilligung erteilt werden? Ist eine Standortverordnung erforderlich, nur wenn die
+/-- § 22j Abs 11 Satz 1: Ist die landesrechtliche Bewilligung gesperrt? Ist eine Standortverordnung erforderlich, darf sie nur erteilt werden, wenn die
     Übereinstimmung mit ihr und den Umsetzungskriterien nachgewiesen ist; das ist notwendig, nicht hinreichend. -/
 def bewilligungGesperrt (tag : Datum) (erforderlich nachgewiesen : Wertung) : Wertung :=
   if vorher tag then offen else und erforderlich (nicht nachgewiesen)

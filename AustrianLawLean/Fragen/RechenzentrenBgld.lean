@@ -19,8 +19,8 @@ theorem frage_standort : standortErforderlich ⟨2027, 1, 1⟩ ja 2000 nein nein
 
 /-- **Frage:** Unser Betrieb im Burgenland will 2027 einen eigenen kleinen Serverraum für die eigenen Aufgaben errichten. Brauchen wir dafür einen
     festgelegten Rechenzentrumsstandort?
-    **Antwort:** Nein, wenn die Anlage unter 10 Megawatt hat, unmittelbar beim Betrieb steht, dessen Hauptzweck nicht Rechenleistung ist,
-    und überwiegend ihm dient (§ 22j Abs. 2 Bgld. RPG 2019). -/
+    **Antwort:** Nein, wenn die Anlage unter 10 Megawatt hat, unmittelbar beim Betrieb steht, dessen Hauptzweck nicht darin liegt, Rechenzentrumsleistungen
+    oder vergleichbare IT-Dienstleistungen anzubieten, und überwiegend ihm dient (§ 22j Abs. 2 Bgld. RPG 2019). -/
 theorem frage_serverraum : standortErforderlich ⟨2027, 1, 1⟩ ja 200 ja ja = nein := by decide
 
 /-- **Frage:** Kann ich im Burgenland ein großes Rechenzentrum auf zwei kleinere Anlagen aufteilen, um unter 10 Megawatt zu bleiben?

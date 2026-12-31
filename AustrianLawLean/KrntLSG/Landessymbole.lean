@@ -26,7 +26,8 @@ mit Registern; der Umfang ist eine Angabe im Bescheid), § 8 Abs 1 (Unübertragb
 mit Bescheid bei unbefugter Führung; sie folgt der Bedingung des § 5 Abs 2), § 10 (Verwendung auf Gegenständen, keine Bewilligung),
 §§ 11 bis 13 (Landessiegel, Landeshymne: Beschreibung und Zuständigkeit ohne Rechenregel), § 14 Abs 1 und 3 (Tatbestand der Übertretung,
 Versuch: Rechtsfolge ohne Zahl), § 15 (Verfall), § 15a (keine landesgesetzlichen Verwaltungsabgaben in diesen Angelegenheiten),
-§ 15c (Verweisungen auf USPG und StRG 1968). Verfolgungsverjährung nach VStG ist nicht gerechnet.
+§ 15c (Verweisungen auf USPG und StRG 1968). Verfolgungsverjährung nach VStG ist nicht gerechnet. Die Strafe gilt nur, sofern die Tat nicht gerichtlich strafbar ist;
+das ist nicht gerechnet. Alte Bewilligungen (§ 16 Abs 3) zählen als `verliehen`.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 

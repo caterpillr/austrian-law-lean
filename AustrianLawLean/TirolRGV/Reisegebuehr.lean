@@ -69,7 +69,7 @@ wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
 * **Die Obergrenze des Nächtigungsersatzes ist die dreifache Nächtigungsgebühr; die Ermessensgrenze ist nicht der Anspruch
   (`naechtigungsErsatzGrenze`):** Nach § 8 Abs 5 Satz 1 „können“ die Kosten bis zur Obergrenze ersetzt werden, die Befugnis
   ist Ermessen. Mit dienstlichem Auftrag zu einer bestimmten Unterkunft gibt es keine Obergrenze.
-* **Nach dem 45. Tag der Verhinderung gibt die Pauschale keine Auskunft (`pauschaleDreissigstel`):** Die Kürzung trifft
+* **Werden in einem Monat mehr als 30 Tage gekürzt, gibt die Pauschale keine Auskunft (`pauschaleDreissigstel`):** Die Kürzung trifft
   die Pauschale des Monats; ein Monat mit 31 gekürzten Tagen ergibt mehr als 30 Dreißigstel, dann sagt der Text nichts.
   Das Modell sagt `none`.
 * **Eine Zuteilung ab dem 31. Tag hat die Hälfte (`zuteilungsProzent`); die Trennungsgebühr hängt zusätzlich an den

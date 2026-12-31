@@ -16,8 +16,8 @@ höchsten Platz), die Zeitgrenzen der Verdienstauszeichnungen (§ 4 Abs 1 bis 3)
 (§ 4 Abs 5), der Kreis für Sportleistungsmedaillen (§ 5 Abs 2), die einmalige Verleihung je Verdienststufe (§ 5 Abs 3) und die
 Frist der Einladung zu Vorschlägen (§ 7 Abs 2).
 
-Nicht modelliert: § 4 Abs 4 (Ehrengabe: Art und Wert hängen vom Ermessen ab), § 5 Abs 1 (Ausnahme ohne Kriterium im Text; sie ist nicht gerechnet), § 7 Abs 1 und 3 (jährlicher Termin, Maßstab der Leistungen seit dem letzten Termin), § 8 (Sportlerin, Trainer
-und Mannschaft des Jahres: eine Kategorie, keine Frist), § 6 (Aussehen: Beschreibung der Dekorationen, Katalog), § 9 (Trophäe).
+Nicht modelliert: § 4 Abs 4 (Ehrengabe: Art und Wert hängen vom Ermessen ab), § 5 Abs 1 (Ausnahme ohne Kriterium im Text; sie ist nicht gerechnet), § 7 Abs 1 und 3 (jährlicher Termin, Vorschlag des Landessportrates als Voraussetzung, beim Ehrenring einstimmig; Maßstab der Leistungen seit dem letzten Termin), § 10 (früher verliehene gleichrangige Auszeichnungen zählen, bei § 4 Abs 3 Z 3 und § 5 Abs 3), § 8 (Sportlerin, Trainer
+und Mannschaft des Jahres: eine Kategorie; die Einladungsfrist des Abs 4 und die Höchstzahl des Abs 6 sind nicht gerechnet), § 6 (Aussehen: Beschreibung der Dekorationen, Katalog), § 9 (Trophäe).
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
@@ -43,7 +43,7 @@ und Mannschaft des Jahres: eine Kategorie, keine Frist), § 6 (Aussehen: Beschre
 
 ## Geltungsbeginn
 
-Fassung ab 5. Mai 2016 (§ 11). `inFassung` und die `…Am`-Funktionen geben vor diesem Tag `none`.
+Fassung ab 5. Mai 2016 (§ 11). Die `…Am`-Funktionen geben vor diesem Tag `none`; die übrigen Funktionen haben keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -53,7 +53,7 @@ Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Verordnung über
 ## Befunde
 
 * Die Leistungstabellen sind vollständig in Stufen gegliedert: Ein Platz führt zu höchstens einer Stufe, und zwar der des Bewerbs.
-* Kein Bewerb verlangt einen Platz unter 1: `stmkSportVO_leistung_platz_null_reicht_nicht` gilt für alle Bewerbe.
+* Platz 0 erfüllt keinen Bewerb: `stmkSportVO_leistung_platz_null_reicht_nicht` gilt für alle Bewerbe.
 * Die Einladungsfrist von acht Wochen ist eine Mindestfrist: Eine Einladung 55 Tage vor dem Termin ist nicht rechtzeitig; die
   Folge (Ausschluss oder Nachfrist) nennt die Verordnung nicht.
 * Die Frist wird vom Termin rückwärts gezählt. Die Verordnung sagt nicht, ob der Tag, der 56 Tage vor dem Termin liegt, auf einen
@@ -186,10 +186,10 @@ def verdienstBronze (f : Funktionszeit) : Wertung :=
 
 /-- § 4 Abs 2: Sportverdienstzeichen in Silber, eine der drei Zeiten: 15 Jahre im Verein (180 Monate) oder je 10 Jahre
     (120 Monate) auf Verbands- oder Landesebene oder auf Bundes- oder internationaler Ebene. Reicht keine davon allein, aber
-    die Summe, ist die Antwort `offen` (Zusammenzählen nicht im Wortlaut). @key p4/abs2 -/
+    die Summe und gibt es neben der Vereinszeit Verbands- oder Bundeszeit, ist die Antwort `offen` (Zusammenzählen nicht im Wortlaut). @key p4/abs2 -/
 def verdienstSilber (f : Funktionszeit) : Wertung :=
   if decide (180 ≤ f.verein) || decide (120 ≤ f.verbandLand) || decide (120 ≤ f.bundIntl) then .ja
-  else if decide (120 ≤ f.verein + f.verbandLand + f.bundIntl) then .offen
+  else if decide (0 < f.verbandLand + f.bundIntl) && decide (120 ≤ f.verein + f.verbandLand + f.bundIntl) then .offen
   else .nein
 
 /-- § 4 Abs 3: Sportverdienstzeichen in Gold. Nach dem Wortlaut sind die Gründe Alternativen: Z 1 (dem Landessportrat oder
@@ -208,7 +208,7 @@ def ringVoraussetzung (mitglied : Bool) (perioden : Nat) (wirkung : Wertung) : W
   if mitglied then (if decide (2 ≤ perioden) then wirkung else .nein) else wirkung
 
 /-- § 5 Abs 3: Eine Verdienstauszeichnung derselben Stufe kann an eine Person nur einmal verliehen werden. Für die Ehrengabe
-    gilt das nicht (§ 5 Abs 3 Satz 2). Die Liste nennt die Stufen, die die Person schon hat. @key p5/abs3 -/
+    gilt das nicht (§ 5 Abs 3). Die Liste nennt die Stufen, die die Person schon hat. @key p5/abs3 -/
 def neuVerleihungZulaessig (bisher : List Stufe) (stufe : Stufe) : Bool :=
   !bisher.contains stufe
 
@@ -240,7 +240,7 @@ example : leistungsStufe? .youthOlympicGames 6 = some .silber := by decide
 
 /-- Zwölf Jahre Funktionärin im Verein: Bronze ja; Silber offen, denn 15 Jahre im Verein fehlen, und die Summe reicht nur,
     wenn Zeiten zusammengezählt werden dürfen (§ 4 Abs 2). -/
-example : verdienstBronze ⟨144, 0, 0⟩ = .ja ∧ verdienstSilber ⟨144, 0, 0⟩ = .offen := ⟨rfl, rfl⟩
+example : verdienstBronze ⟨144, 0, 0⟩ = .ja ∧ verdienstSilber ⟨144, 0, 0⟩ = .nein := ⟨rfl, rfl⟩
 
 /-- Genau 120 Monate im Verein reichen für Bronze; 119 allein sind nein. -/
 example : verdienstBronze ⟨120, 0, 0⟩ = .ja ∧ verdienstBronze ⟨119, 0, 0⟩ = .nein := ⟨rfl, rfl⟩

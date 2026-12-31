@@ -31,7 +31,7 @@ theorem frage_tirol_zehn_stunden_eine_minute :
 /-- **Frage:** Ihr Reiseort in Tirol liegt von Ihrem Wohnort aus 90 Minuten mit dem öffentlichen Verkehr entfernt, und die
 Unterkunft wird Ihnen nicht kostenlos gestellt. Bekommen Sie eine Nächtigungsgebühr? **Antwort:** Nein. Nach § 8 Abs 3 entfällt
 sie, wenn der Reiseort von Dienstort oder Wohnort aus in höchstens eineinhalb Stunden mit einem Massenbeförderungsmittel
-erreichbar ist. Bei 91 Minuten gibt es sie (sofern keine Schlafstelle im Massenbeförderungsmittel ersetzt wird). -/
+erreichbar ist. Sind es 91 Minuten sowohl vom Wohnort als auch vom Dienstort aus, gibt es sie (sofern keine Schlafstelle im Massenbeförderungsmittel ersetzt wird). -/
 theorem frage_tirol_nachtigung_90_minuten :
     nachtigungsgebuehrEntfaellt false false 90 = true ∧ nachtigungsgebuehrEntfaellt false false 91 = false := by
   decide
