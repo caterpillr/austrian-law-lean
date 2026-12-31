@@ -65,7 +65,7 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
 * @nicht-modelliert 20005868/p12/abs2/z2/lita: gesundheitliche (somatische und psychische) Eignung nur als Eingabe, keine Prüfung.
 * @nicht-modelliert 20005868/p12/abs3/z2/litb: die Fälle der nostrifizierten Studienabschlüsse und der Gleichwertigkeit einer
   postsekundären Ausbildung (nur als Eingabe gleichgehalten).
-* @nicht-modelliert 20005868/p14: EWR-Anerkennung, Anpassungslehrgang und Eignungsprüfung (Verfahren, nicht Voraussetzung im Modell).
+* **§ 14 (EWR-Anerkennung, mit §§ 14a bis 14e):** siehe `MusThG.Anerkennung`; hier ist sie nur als Ausbildungsnachweis Eingabe.
 * @nicht-modelliert 20005868/p13: die mitverantwortliche Berufsausübung (eigene Voraussetzungen, eigener Abschnitt).
 * @nicht-modelliert 20005868/p16a/abs2: Verzicht und sein Wirksamwerden mit Eintreffen der Meldung: ob die Berechtigung am
   Stichtag ruht, ist die Eingabe `ruht`.

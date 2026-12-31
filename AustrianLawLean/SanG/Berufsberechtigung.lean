@@ -79,7 +79,8 @@ Wortlaut gebildet.
   Personen nicht.
 * **§ 16 (Voraussetzungen: Handlungsfähigkeit, Eignung, Sprache, Vertrauenswürdigkeit):** nicht hier, siehe `SanG.Ruhen`.
 * **§ 54 Abs 1 (Sanitätsgehilfen mit Defibrillationsberechtigung):** nicht modelliert; nur der Stichtag des Absatzes 2 ist hier.
-* **§§ 17 bis 21 (Qualifikationsnachweis, EWR, Nostrifikation):** nicht modelliert.
+* **§ 17 (Qualifikationsnachweis, Inland):** nicht modelliert. §§ 18 und 18a siehe `SanG.Anerkennung`, §§ 19 bis 21 siehe
+  `SanG.Nostrifikation`.
 * **§ 25 und § 26 (Entziehung, Ruhen, Erlöschen):** nicht hier, siehe `SanG.Ruhen`. Ruhen nach § 26 Abs 1 Z 1 und 2 (Fortbildung oder
   Rezertifizierung nicht rechtzeitig) hängt an derselben Frist, wie die Toleranzfrist; die Module verbinden beides nicht.
 
