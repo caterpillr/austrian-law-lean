@@ -24,7 +24,7 @@ theorem frage_tabelle_heute :
   decide
 
 /-- **Frage:** Sie waren 33 Jahre alt, Ihr Dienstunfall bei einer Gemeinde in Oberösterreich lag drei Jahre zurück,
-    Ihre Versehrtenrente betrug 1.000 Euro im Monat, und Sie haben der Abfindung im Juni 2008 zugestimmt. Betrug das
+    Ihre Versehrtenrente betrug ohne Zuschüsse und Wohnungsbeihilfe 1.000 Euro im Monat, und Sie haben der Abfindung im Juni 2008 zugestimmt. Betrug das
     Abfindungskapital 119.000 Euro?
     **Antwort:** Ja. Das sind 14 Monatsrenten mal 8,5 nach der damals maßgebenden Tabelle (§ 1 der Oö.
     Abfindungsverordnung). -/

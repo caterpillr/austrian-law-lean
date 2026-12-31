@@ -34,25 +34,30 @@ Wortlaut der geltenden Fassung:
 ## Geltungsbeginn
 
 Die frühesten Fassungen im RIS gelten ab 1. Juli 1969 (für Beamte wirkt das Gesetz nach § 50 Abs 1 schon ab 1. Juli
-1967; davor gibt das Modell `none`). Die Fassung mit Abs 3 bis 6 gilt ab 1. Oktober 2009 (LGBl. Nr. 68/2009). Ein
+1967; das Modell gibt vor dem 1. Juli 1969 auch für Beamte `none`). Die Fassung mit Abs 3 bis 6 gilt ab 1. Oktober 2009 (LGBl. Nr. 68/2009). Ein
 Übergangsrecht dieser Novelle steht in der Gesamtfassung nicht; das Landesgesetzblatt selbst ist nicht gelesen.
 
 ## Modell
 
 * Voraussetzungen der Abfindung: Zustimmung bei höchstens 25 % der Vollrente, sonst Antrag und eine Wertung, ob die
   wirtschaftliche Sicherung gewährleistet erscheint. Sie lauten in allen drei Fassungen gleich. „können“ gibt eine
-  Befugnis: Das Ergebnis heißt `voraussetzungenErfuellt`, nicht „steht zu“.
+  Befugnis: Das Ergebnis heißt `voraussetzungenErfuellt`, nicht ‚steht zu‘.
 * Der Anteil an der Vollrente ist in Hundertstelprozent angegeben (2500 sind 25 %).
 * Maßstab der Berechnung: bis 30. September 2009 die Verordnung der Landesregierung (Modul
-  `OoGemUnfallVO.Abfindung`), seither bis 25 % sinngemäß BGBl. II Nr. 245/1999, über 25 % nennt Abs 4 keinen.
+  `OoGemUnfallVO.Abfindung`), seither bis 25 % sinngemäß BGBl. II Nr. 245/1999. Über 25 % nennt Abs 4 selbst keinen
+  (**Lesart**: Abs 3 Satz 2 und 3 stehen im Absatz über Renten bis 25 %; nach der Gegenlesart meint „Das
+  Abfindungskapital“ auch das nach Abs 4). Das Modell gibt dort `nichtBestimmt`.
+* § 27 Abs 1 verlangt für den Anspruch eine Minderung von mindestens 20 %; kleinere Anteile werden angenommen,
+  wie sie eingegeben werden (Altfälle und § 28 sind nicht geprüft).
 * Wesentliche Verschlimmerung: Zuwachs der Minderung der Erwerbsfähigkeit in Hundertstelprozentpunkten
-  (**Lesart**: Prozentpunkte, nicht Prozent der bisherigen Minderung). Liegen Abfindung und Verschlimmerung auf
+  (**Lesart**: Prozentpunkte, nicht Prozent der bisherigen Minderung; die Dauer von drei Monaten gilt nur für die
+  10 %, nicht für das Entstehen der Schwerversehrtheit). Liegen Abfindung und Verschlimmerung auf
   verschiedenen Seiten des 1. Oktober 2009 und gehen die Fassungen auseinander, ist das Ergebnis `offen`.
 * Welche Ansprüche unberührt bleiben, richtet sich nach dem Tag der Abfindung (**Lesart**).
 
 ## Rechtsprechung
 
-Keine. Abfrage der Rechtssätze des VwGH zur Norm „Oö. Gemeinde-Unfallfürsorgegesetz § 29“: kein Treffer; die für
+Keine. Abfrage der Rechtssätze des VwGH zur Norm ‚Oö. Gemeinde-Unfallfürsorgegesetz § 29‘: kein Treffer; die für
 § 27 gefundenen Rechtssätze betreffen die Abfindung nicht (Stand 31. Dezember 2026).
 
 ## Befunde
@@ -70,6 +75,7 @@ Keine. Abfrage der Rechtssätze des VwGH zur Norm „Oö. Gemeinde-Unfallfürsor
 * Kürzung der neu zu bemessenden Rente (Abs 5 Satz 2) und die Berücksichtigung abgefundener Renten bei einem neuen
   Dienstunfall (§ 28 Abs 1).
 * Verfahren (§ 49), Verweisfassungen (§ 49a).
+* Auszahlung einmaliger Geldleistungen binnen vier Wochen nach der Feststellung (§ 14 Abs 2).
 
 @nicht-modelliert 10000089/p29/abs1: Neufestsetzung von Renten; nur Satz 2 ist als Maßstab der Verschlimmerung nach
   Abs 5 modelliert.
@@ -119,11 +125,12 @@ def abfindbar (stichtag : Datum) (anteilBp : Nat) (zustimmung antrag : Bool) (si
 
 /-- Wonach das Abfindungskapital zu berechnen ist. -/
 inductive Massstab where
-  /-- Verordnung der Landesregierung (Tabelle, Modul `OoGemUnfallVO.Abfindung`). -/
+  /-- Verordnung der Landesregierung (Tabelle, Modul `OoGemUnfallVO.Abfindung`; vor dem 3. Februar 1972 rechnet das
+      Modul nichts). -/
   | landesverordnung
   /-- Sinngemäß die Verordnung BGBl. II Nr. 245/1999. -/
   | bgbl245aus1999
-  /-- Das Gesetz nennt nur das „dem Wert … entsprechende Kapital“. -/
+  /-- Abs 4 nennt nur das „dem Wert der Rente oder des Rententeils entsprechenden Kapital“ (**Lesart**, siehe Kopf). -/
   | nichtBestimmt
   deriving DecidableEq, Repr
 
@@ -149,7 +156,7 @@ def wesentlichAb2009 (zuwachsBp : Nat) (laengerAlsDreiMonate schwerOderAnspruchE
 
 /-- Besteht der Rentenanspruch trotz der Abfindung wieder, weil sich die Folgen nachträglich wesentlich
     verschlimmern? `ja`: ja, solange die Verschlimmerung besteht. `none`: Daten vor dem 1. Juli 1969 oder eine
-    Verschlimmerung vor der Abfindung.
+    Verschlimmerung vor der Abfindung, oder Schwerversehrtheit ohne jeden Zuwachs.
 
     @key 10000089/p29/abs5/satz1
     @nicht-modelliert 10000089/p29/abs5/satz2: Kürzung der neu bemessenen Rente; keine Berechnung der Rente im Modell. -/
@@ -158,7 +165,8 @@ def renteTrotzAbfindung (abfindungstag stichtag : Datum) (zuwachsBp : Nat)
   let alt := wesentlichBis2009 zuwachsBp laengerAlsDreiMonate
   let neu := wesentlichAb2009 zuwachsBp laengerAlsDreiMonate schwerOderAnspruchEntsteht
   let w : Bool → Wertung := fun b => if b then .ja else .nein
-  if Datum.lt abfindungstag gufgBeginn || Datum.lt stichtag abfindungstag then none
+  if Datum.lt abfindungstag gufgBeginn || Datum.lt stichtag abfindungstag ||
+      (zuwachsBp == 0 && schwerOderAnspruchEntsteht) then none
   else if Datum.lt stichtag novelle2009 then some (w alt)
   else if !Datum.lt abfindungstag novelle2009 then some (w neu)
   else if alt == neu then some (w neu)
@@ -216,6 +224,9 @@ example : renteTrotzAbfindung ⟨2005, 1, 1⟩ ⟨2026, 1, 1⟩ 500 true false =
 example : renteTrotzAbfindung ⟨2009, 10, 1⟩ ⟨2026, 1, 1⟩ 1000 true false = some .ja := by decide
 example : renteTrotzAbfindung ⟨2020, 1, 1⟩ ⟨2019, 12, 31⟩ 2000 true false = none := by decide
 example : renteTrotzAbfindung ⟨1969, 6, 30⟩ ⟨2019, 1, 1⟩ 2000 true false = none := by decide
+example : renteTrotzAbfindung ⟨2015, 1, 1⟩ ⟨2026, 1, 1⟩ 0 true true = none := by decide
+/- Lesart „Tag der Abfindung“: eine Abfindung von 2008 führt auch heute noch die alte Liste (Gegenlesart: die Liste
+    am Tag des Anspruchs). -/
 example : unberuehrt ⟨2009, 9, 30⟩ .hilflosenzuschuss = some true := by decide
 example : unberuehrt ⟨2009, 10, 1⟩ .hilflosenzuschuss = none := by decide
 example : unberuehrt ⟨2009, 9, 30⟩ .hilfsmittel = none := by decide
@@ -225,7 +236,7 @@ example : unberuehrt ⟨2026, 1, 1⟩ .hinterbliebene = some true := by decide
 
 /-! ## Sätze -/
 
-/-- Am 1. Oktober 2009 wechselt für jede Rente bis 25 % der Vollrente der Maßstab: davor die Verordnung der
+/-- Ausgewiesen (entfaltet die Definition): Am 1. Oktober 2009 wechselt für jede Rente bis 25 % der Vollrente der Maßstab: davor die Verordnung der
     Landesregierung, seither BGBl. II Nr. 245/1999. -/
 theorem massstab_wechsel (anteilBp : Nat) (h0 : 0 < anteilBp) (h : anteilBp ≤ 2500) :
     massstab ⟨2009, 9, 30⟩ anteilBp = some .landesverordnung ∧
