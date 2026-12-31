@@ -1530,6 +1530,7 @@ import AustrianLawLean.BSpG.Konzession
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Strafe
 import AustrianLawLean.BSpG.Zinsen
+import AustrianLawLean.BStatG.Klassifikation
 import AustrianLawLean.BStFG.Schwellen
 import AustrianLawLean.BStMG.Mautprellerei
 import AustrianLawLean.BStMG.Mautschuldner
@@ -3241,6 +3242,7 @@ import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.StatistikGeodaten1
+import AustrianLawLean.Fragen.StatistikRegister
 import AustrianLawLean.Fragen.StBSpGDVO
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
@@ -5673,6 +5675,7 @@ import AustrianLawLean.RPG.Ausbildungsbeitrag
 import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
+import AustrianLawLean.RZG.Stichtag
 import AustrianLawLean.SaatG.Inverkehrbringen
 import AustrianLawLean.SaatG.Sortenzulassung
 import AustrianLawLean.SaatG.Strafen
