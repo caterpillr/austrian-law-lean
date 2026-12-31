@@ -25,11 +25,13 @@ Suche im RIS nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh; Abfrage des Lesers
 * Die Verordnung verweist für die Staatsbürgerschaft auf § 2 Abs 4 des Landes-Wacheorganegesetzes. Das Modell übernimmt diese Ausnahme als Eingabe `staatsbuergerOderAusnahme` und prüft sie nicht selbst. Die Vertrauenswürdigkeit des Landes-Wacheorganegesetzes (§ 2 Abs 2) übernimmt die Verordnung nicht ausdrücklich: § 3 Abs 1 lit c nennt nur die Vertrauenswürdigkeit als Eignungsmerkmal. Das Modell nimmt sie deshalb als Wertung `eignung` auf. Ob die Verordnung über § 5 Abs 3 (sonstiges öffentliches Landeswacheorgan) die Regel des Landes-Wacheorganegesetzes einbezieht, sagt der Text nicht; das bleibt offen.
 * „Wiederholt“ in § 23 Abs 2 zweiter Satz heißt zweimal oder öfter. Der Text legt die Zahl nicht fest.
 * Die Ausfälle zählt das Modell als Eingabe, und der Satz „jedenfalls dann“ macht sie zu einem hinreichenden Grund für den schweren oder wiederholten Verstoß.
+* Die ordnungsgemäße Einberufung nach § 22 Abs 1 ist eine Tatsache-Eingabe, die vor der Beschlussfähigkeit steht. Der Lesart nach gilt die halbe Stunde nur für ordnungsgemäß einberufene Organe.
+* Ob ein Naturschutzwacheorgan zugleich sonstiges öffentliches Landeswacheorgan nach dem Landes-Wacheorganegesetz ist (§ 5 Abs 3), und ob dann dessen § 2 Abs 2 gilt, bleibt offen und ist nicht geprüft.
 * Die Hälfte in § 22 Abs 1 ist „mindestens der Hälfte“ der stimmberechtigten Mitglieder (`2 · anwesend ≥ stimmberechtigt`), ungerade Zahlen aufgerundet nach dem Wortlaut.
 
 ## Geltungsbeginn
 
-§ 3 gilt seit dem 16. September 2006, § 23 Abs 2 seit dem 1. September 2017. Vor diesen Tagen liefern die Funktionen `offen`, weil die Vorfassungen nicht gelesen sind. Ein Verzicht und eine Enthebung vor dem 1. September 2017 sind damit nicht geprüft.
+§ 3 gilt seit dem 16. September 2006, § 23 Abs 2 seit dem 1. September 2017. Vor diesen Tagen liefern `voraussetzungen` und `enthebungPflicht` `offen`, weil die Vorfassungen nicht gelesen sind. `untersagungMoeglich` und `beschlussfaehig` prüfen keinen Stichtag; für § 22 und § 23 Abs 3 ist im RIS-Index keine Änderung gelistet, gelesen wurden die Vorfassungen nicht.
 
 ## Nicht modelliert
 
@@ -103,11 +105,12 @@ def voraussetzungen (stichtag : Datum) (b : Bewerber) : Wertung :=
   else AustrianLawLean.Grundlagen.Wertung.Wertung.und b.eignung
     (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.kenntnisse b.rechteUndPflichten)
 
-/-- § 22 Abs 1: Ist ein Organ beschlussfähig? Nach Ablauf einer halben Stunde ist es „jedenfalls“ beschlussfähig, sonst müssen
-    mindestens die Hälfte der stimmberechtigten Mitglieder anwesend sein (`2 · anwesend ≥ stimmberechtigt`).
+/-- § 22 Abs 1: Ist ein Organ beschlussfähig? Notwendig ist die ordnungsgemäße Einberufung (`einberufen`, Eingabe). Dann ist es
+    nach Ablauf einer halben Stunde „jedenfalls“ beschlussfähig, sonst müssen mindestens die Hälfte der stimmberechtigten
+    Mitglieder anwesend sein (`2 · anwesend ≥ stimmberechtigt`).
     @key 10000319/p22/abs1 -/
-def beschlussfaehig (stimmberechtigt anwesend : Nat) (halbeStundeVorbei : Bool) : Bool :=
-  halbeStundeVorbei || decide (stimmberechtigt ≤ 2 * anwesend)
+def beschlussfaehig (einberufen : Bool) (stimmberechtigt anwesend : Nat) (halbeStundeVorbei : Bool) : Bool :=
+  einberufen && (halbeStundeVorbei || decide (stimmberechtigt ≤ 2 * anwesend))
 
 /-- § 23 Abs 2 zweiter Satz: Schulungen „wiederholt unentschuldigt“ nicht wahrgenommen. Lesart: wiederholt heißt zweimal oder öfter. -/
 def schulungsVerstoss (unentschuldigteAusfaelle : Nat) : Bool := decide (2 ≤ unentschuldigteAusfaelle)
@@ -150,15 +153,18 @@ theorem bnw_beispiel_ja :
 theorem bnw_beispiel_offen :
     voraussetzungen ⟨2026, 12, 31⟩ musterBewerber = offen := by decide
 
+/-- **Beispiel (Einberufung):** Ohne ordnungsgemäße Einberufung ist das Organ auch nach einer halben Stunde nicht beschlussfähig. -/
+theorem bnw_nicht_einberufen : beschlussfaehig false 4 4 true = false := by decide
+
 /-- **Beispiel (Grenze der Hälfte):** Von vier stimmberechtigten Mitgliedern sind zwei anwesend, das genügt (Gleichheit). -/
-theorem bnw_halb_genuegt : beschlussfaehig 4 2 false = true := by decide
+theorem bnw_halb_genuegt : beschlussfaehig true 4 2 false = true := by decide
 
 /-- **Beispiel (Grenze der Hälfte):** Von vier stimmberechtigten Mitgliedern ist eines anwesend, das genügt nicht. -/
-theorem bnw_eins_von_vier_nicht : beschlussfaehig 4 1 false = false := by decide
+theorem bnw_eins_von_vier_nicht : beschlussfaehig true 4 1 false = false := by decide
 
 /-- **Beispiel (halbe Stunde):** Nach Ablauf der halben Stunde ist das Organ auch ohne Anwesende beschlussfähig. Der Wortlaut sagt das
     ausdrücklich; ob das gewollt ist, sagt er nicht (Befund, kein Rechtssatz). -/
-theorem bnw_halbe_stunde_ohne_anwesende : beschlussfaehig 4 0 true = true := by decide
+theorem bnw_halbe_stunde_ohne_anwesende : beschlussfaehig true 4 0 true = true := by decide
 
 /-- **Satz (zwei Ausfälle genügen):** Sind zwei Schulungen unentschuldigt nicht wahrgenommen, liegt nach dem Wortlaut „jedenfalls“ ein
     solcher Verstoß vor; dann ist die Enthebung zu verfügen, sobald vor dem 1. September 2017 nicht gerechnet wird. -/
