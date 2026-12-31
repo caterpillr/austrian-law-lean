@@ -1,0 +1,2 @@
+## Änderungen bei Leistungen
+| Sie bekommen in Kärnten eine Leistung der Chancengleichheit und etwas ändert sich (Einkommen, Vermögen, Wohnen, Personenstand, Spital oder Kur, Abwesenheit über zwei Wochen). | Behörde oder Träger | Pflicht: binnen vier Wochen ab Kenntnis. Wer das versäumt, riskiert Strafe und Rückzahlung. | Bezieher oder gesetzliche Vertretung | [§ 29 K-ChG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019865/LKT40019865.html) · [Modell](AustrianLawLean/KtnChancG/Pflichten.lean) |

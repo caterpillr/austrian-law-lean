@@ -1,0 +1,93 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000275",
+  "indizes": [
+    "75 Veterinärrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnFUVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000275",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020837",
+      "hash": "sha256:b6b138092a19d28fee7f0a779a120c75d7b5ba0e7f7ea2a44d598d2dba59131c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000275",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40010444",
+      "hash": "sha256:e698b8bcb2fc21d553373ad7e4d18b7abe68f79167e998c57a7db91e4c0dce1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000275",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40020838",
+      "hash": "sha256:0ee71b1e9f3aeedd0856e52ce3488ab6f3be709928f07201d4e952028ade7aa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000275",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40020839",
+      "hash": "sha256:b3ad31819b4e826d6a33eccd6f09944fc9797165690fdb4bac894f4684dc0f28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000275",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40020840",
+      "hash": "sha256:c24cea4af1c3d574a1d935c0499e4e6cc25775904ce4d9021fcb0989d88b350c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000275",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020841",
+      "hash": "sha256:9a2241363994c534979ed143647906499cf963dfaa14fa6bd48f82173f620893",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Tarif.lean"
+      ]
+    }
+  ]
+}

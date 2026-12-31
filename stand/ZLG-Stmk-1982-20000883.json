@@ -1,0 +1,65 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000883",
+  "indizes": [
+    "6650 Flurverfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "ZLG Stmk 1982",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000883",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40015378",
+      "hash": "sha256:a29d581ca2ead39b2c25fd0666c88a1aa5ddd9ddaca72654b94c4f9556ae93aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkZLG/Zusammenlegung.lean"
+      ]
+    },
+    {
+      "kurz": "ZLG Stmk 1982",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000883",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40012698",
+      "hash": "sha256:5bbb87067eacb9c7f4eeda9caaac43185ab1c524064fbb4fe864fbe81d317e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkZLG/Zusammenlegung.lean"
+      ]
+    },
+    {
+      "kurz": "ZLG Stmk 1982",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000883",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40015382",
+      "hash": "sha256:e3d7de9b87cfc9aea211201bc185ec7a15cee4f49f14d2ff71c581c9e65f876c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkZLG/Zusammenlegung.lean"
+      ]
+    },
+    {
+      "kurz": "ZLG Stmk 1982",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000883",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40012717",
+      "hash": "sha256:8a9b1e14f2f5449ab688faa270a0030d1affc633bdad5351dff79ce7dde82f12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkZLG/Zusammenlegung.lean"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,32 @@
       "dateien": [
         "AustrianLawLean/UWG/HaftungUndFristen.lean"
       ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40194879",
+      "hash": "sha256:37a34d02226de5aac9cc77206c7154d1febd83b12d9a5e57ae5b72192f7e87ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/UebertragungLizenz.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40059397",
+      "hash": "sha256:f5c40e3e8899cfe6f79d6b76b3bc9d0ac3447dde53152d644da16f9064aab06a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/UebertragungLizenz.lean"
+      ]
     }
   ]
 }

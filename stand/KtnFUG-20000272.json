@@ -1,0 +1,79 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000272",
+  "indizes": [
+    "75 Veterinärrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnFUG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000272",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40012626",
+      "hash": "sha256:e5e5da4d3371b22db7f421e45ade0d8241f3ef13898bc83eee8bf0fdd3a47ce8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000272",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40010363",
+      "hash": "sha256:5e40c321584c41a1a63d01a592b19a31039a5e8f5653798d8af4620798f61985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000272",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40010364",
+      "hash": "sha256:21d43f22dfcd94730d9db56c69b888997d6fa6fb795244de73519e8620e3c5fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000272",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40010366",
+      "hash": "sha256:082adc2cad94520befb30d4335e937f93fdc1089ef4f44b38e7b6acea634beec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFUG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000272",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40010368",
+      "hash": "sha256:8481330a18463bd1da7ac7073687d738cbc0186a311638c38e998aa8b183efe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntFleischUG/Gesetz.lean"
+      ]
+    }
+  ]
+}
