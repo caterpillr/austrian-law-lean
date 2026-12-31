@@ -97,8 +97,8 @@ def inspektorPeriodeAblauf (beginn : Datum) : Datum := Datum.plusMonate beginn 6
 example : inspektorPeriodeAblauf ⟨2026, 7, 1⟩ = ⟨2031, 7, 1⟩ := by decide
 
 /-- § 29 Abs 6 Satz 1 und 2: Endet die Funktion des Landesarbeitsinspektors? § 28 Abs 2 lit a bis d sinngemäß und zusätzlich das Ausscheiden
-    aus dem Dienststand des Amtes der Landesregierung; lit e (Kontaktpersonen) gilt nicht.
-    @key 20000562/p29@LTI40036454/abs6 -/
+    aus dem Dienststand des Amtes der Landesregierung; lit e (Kontaktpersonen) gilt nicht. Das Ruhen (§ 28 Abs 1 sinngemäß) rechnet `ruhtGbk`.
+    @key 20000562/p29@LTI40036454/abs6/satz1-2 -/
 def endetInspektor (t : EndeGbk) (ausDemDienststandDesAmtes : Bool) : Bool :=
   endetGbk .stellvertretung t || ausDemDienststandDesAmtes
 
@@ -209,6 +209,7 @@ example : endetSvp ⟨false, false, false, false, false, false, 56⟩ = false �
 @nicht-modelliert 20000562/p29@LTI40036454/abs1-2: Einrichtung, Aufgaben nach Bundesdienstrecht und Leitung des Landesarbeitsinspektorats.
 @nicht-modelliert 20000562/p29@LTI40036454/abs4: Stellvertreter in gleicher Weise; die Eignung steht in `inspektorBestellbar`.
 @nicht-modelliert 20000562/p29@LTI40036454/abs5: Verbleib im Amt und Wiederbestellung.
+@nicht-modelliert 20000562/p29@LTI40036454/abs6/satz3: Pflicht zur Neubestellung nach Abs 3 oder 4.
 @nicht-modelliert 20000562/p29@LTI40036454/abs7: Kanzleigeschäfte.
 @nicht-modelliert 20000562/p30@LTI40041352/abs4/satz1: Pflicht zur Nachbestellung in den Fällen des Abs 3.
 -/
