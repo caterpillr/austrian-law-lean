@@ -45,7 +45,7 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur "Heizungsanlagen-Verordnung" -
 * Der Anwendungsbereich (§ 1 Abs 2: nur Anlagen zur Raumheizung oder Warmwasserbereitung) wird vorausgesetzt.
 * § 12 Abs 5 (Einzelraumheizgeräte werden nicht in der Datenbank erfasst; die Meldepflicht bleibt).
 * § 12 Abs 1 (Verweis auf Bau- und Gassicherheitsrecht), Abs 2 Z 1 bis 5 und Abs 2a Z 1 bis 4 (Inhalt der Meldung).
-* § 13 (Anforderungen beim Errichten: Pufferspeicher, Dimensionierung, Brennwerttechnik), § 14 Abs 2 und 3 (Förderdruck, Betriebsbereitschaftsverluste), § 16 (Betrieb); die Grenzwerte der §§ 18 bis 20a stehen in `SbgHeizV.Grenzwerte`, § 22 (Lagerung).
+* § 13 (Anforderungen beim Errichten: Pufferspeicher, Dimensionierung, Brennwerttechnik), § 14 Abs 2 und 3 (Förderdruck, Betriebsbereitschaftsverluste), § 16 (Betrieb), § 22 (Lagerung); die Grenzwerte der §§ 18 bis 20a stehen in `SbgHeizV.Grenzwerte`.
 * § 15 Abs 3 bis 5 und die Abweichungen wegen unverhältnismäßig großen Aufwands.
 * § 21 Abs 1: Die Herkunftsbeschreibungen von Flüssiggas, Biogas und Kohle werden nicht geprüft; die Art ist Eingabe.
 * § 23 Abs 1 (Sammelpflicht), Abs 6 (An- und Abfahrzeiten), das Zugänglichmachen der Unterlagen für die Prüforgane.

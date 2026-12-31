@@ -27,29 +27,33 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Funktionen mit einem Tag (`feuerungsGrenze`, `bhkwRegel`) antworten vor dem 1. Juni 2020 mit `offen` (erst seit dann gelten alle hier genannten Paragraphen in der
-modellierten Fassung). Die Fassung 2015 des 4. Abschnitts (`tabelle20Alt`) gilt nur dort, wo § 39 Abs 4 auf sie verweist: Die konsolidierte Gesamtfassung zum
+Die Funktionen mit einem Tag (`feuerungsGrenze`, `bhkwRegel`) antworten vor dem 1. Juni 2020 mit `offen` (seit dann gelten die §§ 17 bis 20a in der modellierten
+Fassung; § 39 ist zuletzt 2022 neu gefasst, sein Abs 4 wird aus `SbgHeizV.Errichtung` übernommen). Die Fassung 2015 des 4. Abschnitts (`tabelle20Alt`) gilt nur dort, wo § 39 Abs 4 auf sie verweist: Die konsolidierte Gesamtfassung zum
 15. Juli 2015 (Stand nach LGBl Nr 60/2015) gibt § 20 in demselben Wortlaut wie `LSB40011525`; das Landesgesetzblatt 60/2015 selbst ist nicht gelesen (im RIS
 nicht vorhanden).
 
 ## Rechtsprechung
 
-Am 31. Dezember 2026 auf der Website des RIS gesucht: VwGH mit „Heizungsanlagen-Verordnung Emissionsgrenzwerte“, „Blockheizkraftwerk Emissionsgrenzwerte“ und
-„Heizungsanlagen-Verordnung“ (je 0 Treffer); LVwG mit „Heizungsanlagen-Verordnung“ (1 Treffer: LVwG Salzburg 27. 9. 2014, LVwG-3/34/9-2014, zu Abgasmessungen
-als Bescheidauflage, nicht zu den Grenzwerten) und „Blockheizkraftwerk Emissionsgrenzwerte“ (2 Treffer zu Tiroler Recht). Dieses Modul trifft keine
+Am 31. Dezember 2026 auf der Website des RIS gesucht: VwGH mit ‚Heizungsanlagen-Verordnung Emissionsgrenzwerte‘, ‚Blockheizkraftwerk Emissionsgrenzwerte‘ und
+‚Heizungsanlagen-Verordnung‘ (je 0 Treffer); LVwG mit ‚Heizungsanlagen-Verordnung‘ (1 Treffer: LVwG Salzburg 27. 9. 2014, LVwG-3/34/9-2014, zu Abgasmessungen
+als Bescheidauflage, nicht zu den Grenzwerten) und ‚Blockheizkraftwerk Emissionsgrenzwerte‘ (2 Treffer zu Tiroler Recht). Dieses Modul trifft keine
 Rechtsprechungsaussage.
 
 ## Befunde
 
 * **Ab 100 kW nennt die Verordnung für Feuerungsanlagen nur mehr den Abgasverlust selbst.** Die Emissionsgrenzwerte stehen dann in der Anlage 2 der Feuerungsanlagen-Verordnung 2019 (`ab_100kw_verweis`).
-* **Ein vor dem 1. Juli 2010 errichtetes Blockheizkraftwerk unter 1 MW hat keine Emissionsgrenzwerte** (§ 38 Abs 4, `alt_bhkw_klein_frei`).
+* **Ein vor dem 1. Juli 2010 errichtetes Blockheizkraftwerk unter 1 MW hat keine Emissionsgrenzwerte des 4. Abschnitts** (§ 38 Abs 4, `alt_bhkw_klein_frei`).
 * **Für jüngere Werke gelten noch alte Zahlen auf anderer Bezugsbasis.** Nach § 39 Abs 4 gilt für Werke, die nach dem 1. Juli 2010 errichtet und vor dem
   20. Dezember 2018 in Betrieb genommen wurden, die Fassung 2015: Werte bei 5 % statt 15 % Sauerstoff, dazu die Befreiung der Ausfallreserve. Die Zahlen beider
-  Fassungen lassen sich daher nicht unmittelbar vergleichen (`tabelle20Alt_werte`, `sbgheizv_befreiungen`).
+  Fassungen lassen sich daher nicht unmittelbar vergleichen (`tabelle20Alt_werte`, `sbgheizv_befreiungen`). Unter 1 MW gilt das ohne Ende, von 1 bis unter
+  5 MW bis 31. Dezember 2029, ab 5 MW endete es am 31. Dezember 2024 (`regel_grenzen`).
+* **Ältere große Werke haben keine Übergangsfrist.** Ein vor dem 1. Juli 2010 errichtetes Blockheizkraftwerk ab 1 MW fällt nach dem Wortlaut sofort unter § 20a, ein jüngeres bis
+  5 MW erst ab 2030 (`regel_grenzen`).
 * **Bei Öl und Gas gehen die beiden Lesarten der 20 % Abgasverlust des § 29 zwischen 12,1 % und 30 % auseinander** (`abgas_oel_gas`).
 
 ## Nicht modelliert
 
+* Der Anwendungsbereich (§ 1 Abs 2) wird vorausgesetzt. § 20a Abs 1 Satz 2 (§ 19 Abs 3 und 4 sinngemäß) betrifft nur die Werte der Anlage 2.
 * Die Werte der Anlage 2 der Feuerungsanlagen-Verordnung 2019 (Bund) und deren § 8 Abs 2 (Mischbrennstoffe); § 19 Abs 2 und 3.
 * Ob ein Messwert ein Mittelwert nach § 17 ist, das Messverfahren und der Beurteilungswert.
 * §§ 20b, 38 und 39 stehen in `SbgHeizV.Errichtung`.
@@ -74,17 +78,22 @@ inductive Grenze where
   | hoechstens (n : Nat)
   /-- Die Verordnung verweist auf die Anlage 2 der Feuerungsanlagen-Verordnung 2019. -/
   | anlage2
+  /-- § 20a Abs 2: höchstens dieser Wert, und zusätzlich die Anlage 2 der Feuerungsanlagen-Verordnung 2019. -/
+  | hoechstensUndAnlage2 (n : Nat)
   /-- Die Verordnung nennt für diesen Parameter keinen Wert. -/
   | keinWert
   | offen
   deriving DecidableEq, Repr
 
-/-- Überschreitet der Messwert die Grenze nicht? `ja` heißt: nach den Zahlen dieser Verordnung nicht. -/
+/-- Überschreitet der Messwert die Grenze nicht? `ja` heißt: nach den Zahlen dieser Verordnung nicht. Der Messwert ist das Ergebnis
+nach §§ 25 Abs 3 und 26 Abs 3: beim Abgasverlust das gerundete Messergebnis (auf welche Stelle, sagt die Verordnung nicht), sonst der Beurteilungswert
+bzw. der Halbstundenmittelwert nach Berücksichtigung der Messunsicherheit. -/
 def eingehalten (g : Grenze) (messwert : Nat) : Wertung :=
   match g with
   | .hoechstens n => .ofBool (decide (messwert ≤ n))
   | .keinWert => .ja
   | .anlage2 => .offen
+  | .hoechstensUndAnlage2 n => if messwert ≤ n then .offen else .nein
   | .offen => .offen
 
 /-- Genau der Grenzwert ist noch eingehalten, eine Einheit darüber nicht. -/
@@ -96,6 +105,7 @@ theorem eingehalten_scharf (n : Nat) :
 example : eingehalten (.hoechstens 100) 100 = .ja ∧ eingehalten (.hoechstens 100) 101 = .nein := eingehalten_scharf 100
 example : eingehalten .keinWert 5000 = .ja := by decide
 example : eingehalten .anlage2 5 = .offen := by decide
+example : eingehalten (.hoechstensUndAnlage2 100) 100 = .offen ∧ eingehalten (.hoechstensUndAnlage2 100) 101 = .nein := by decide
 example : eingehalten .offen 5 = .offen := by decide
 
 /-! ## Feuerungsanlagen (§§ 18, 19) -/
@@ -197,7 +207,8 @@ inductive BhkwRegel where
 
 /-- Welche Grenzwerte gelten: §§ 38 Abs 4 und 39 Abs 4 (`Errichtung.nichtVonAltausnahmeErfasst`, `Errichtung.bhkwGrenzwerte`) vor den §§ 20 und 20a. `bwlW` in Watt.
 Eine Inbetriebnahme vor der Errichtung ist unmöglich und ergibt `offen`; ebenso der 1. Juli 2010 als Errichtungstag, wenn das Werk vor dem 20. Dezember 2018
-in Betrieb ging (§ 38 Abs 4 nennt „vor“, § 39 Abs 4 „nach“ diesem Tag), außer § 38 Abs 4 scheidet ohnehin aus. -/
+in Betrieb ging (§ 38 Abs 4 nennt „vor“, § 39 Abs 4 „nach“ diesem Tag), Die Gegenlesart, die den Tag keiner Übergangsregel zuordnet, käme zu den heutigen Werten der §§ 20 und 20a.
+Ab 1 MW greift § 38 Abs 4 nicht. -/
 def bhkwRegel (stichtag errichtet inBetrieb : Datum) (bwlW : Nat) : BhkwRegel :=
   if Datum.lt stichtag abJetzt || Datum.lt inBetrieb errichtet then .offen
   else
@@ -316,11 +327,11 @@ def bhkwGrenze (regel : BhkwRegel) (bwlW : Nat) (b : Befreiung) (k : Kraftstoff)
   | .p20a =>
     if bwlW < 1000000 then .offen else
     match k, s with
-    | .fluessig, .co => .hoechstens 100
-    | .erdgasFluessiggas, .co => .hoechstens 120
-    | .biogas, .co | .holzgas, .co => .hoechstens 250
-    | .erdgasFluessiggas, .nmhc => .hoechstens 20
-    | .biogas, .nmhc | .holzgas, .nmhc => .hoechstens 20
+    | .fluessig, .co => .hoechstensUndAnlage2 100
+    | .erdgasFluessiggas, .co => .hoechstensUndAnlage2 120
+    | .biogas, .co | .holzgas, .co => .hoechstensUndAnlage2 250
+    | .erdgasFluessiggas, .nmhc => .hoechstensUndAnlage2 20
+    | .biogas, .nmhc | .holzgas, .nmhc => .hoechstensUndAnlage2 20
     | _, _ => .anlage2
   | .fassung2015 => if b.reserve then .keinWert else mitInsel b (tabelle20Alt bwlW k s)
   | .offen => .offen
@@ -364,13 +375,13 @@ theorem sbgheizv_befreiungen :
     bhkwGrenze .fassung2015 100000 musterOhneBefreiung .erdgasFluessiggas .co = .hoechstens 200 := by
   decide
 
-/-- § 20a Abs 2: die eigenen Werte ab 1 MW; alles andere verweist auf die Feuerungsanlagen-Verordnung. -/
+/-- § 20a Abs 2: die eigenen Werte ab 1 MW gelten zusätzlich zur Anlage 2 der Feuerungsanlagen-Verordnung; alles andere regelt nur diese. -/
 theorem p20a_werte :
-    bhkwGrenze .p20a 1000000 musterOhneBefreiung .fluessig .co = .hoechstens 100 ∧
-    bhkwGrenze .p20a 1000000 musterOhneBefreiung .erdgasFluessiggas .co = .hoechstens 120 ∧
-    bhkwGrenze .p20a 1000000 musterOhneBefreiung .holzgas .co = .hoechstens 250 ∧
-    bhkwGrenze .p20a 1000000 musterOhneBefreiung .erdgasFluessiggas .nmhc = .hoechstens 20 ∧
-    bhkwGrenze .p20a 1000000 musterOhneBefreiung .biogas .nmhc = .hoechstens 20 ∧
+    bhkwGrenze .p20a 1000000 musterOhneBefreiung .fluessig .co = .hoechstensUndAnlage2 100 ∧
+    bhkwGrenze .p20a 1000000 musterOhneBefreiung .erdgasFluessiggas .co = .hoechstensUndAnlage2 120 ∧
+    bhkwGrenze .p20a 1000000 musterOhneBefreiung .holzgas .co = .hoechstensUndAnlage2 250 ∧
+    bhkwGrenze .p20a 1000000 musterOhneBefreiung .erdgasFluessiggas .nmhc = .hoechstensUndAnlage2 20 ∧
+    bhkwGrenze .p20a 1000000 musterOhneBefreiung .biogas .nmhc = .hoechstensUndAnlage2 20 ∧
     bhkwGrenze .p20a 1000000 musterOhneBefreiung .fluessig .nmhc = .anlage2 ∧
     bhkwGrenze .p20a 1000000 musterOhneBefreiung .erdgasFluessiggas .nox = .anlage2 ∧
     bhkwGrenze .p20a 999999 musterOhneBefreiung .fluessig .co = .offen ∧
@@ -401,7 +412,7 @@ example : ¬ ueberschreitungPromille 100 201 ≤ 1000 := fun h => by
 example : ueberschreitungPromille 100 100 = 0 ∧ ueberschreitungPromille 100 101 = 10 ∧ ueberschreitungPromille 3 4 = 334 := by decide
 
 /-- Trägt einen gemessenen Abgasverlust in einen Mangel ein. `grenzeProzent` ist der Wert aus § 18, `messwertZehntel` der gemessene Abgasverlust in Zehntel
-Prozent (125 sind 12,5 %). Beide Lesarten der 20 % werden gefüllt: anteilig und in Prozentpunkten. -/
+Prozent (125 sind 12,5 %); es ist das gerundete Messergebnis nach §§ 25 Abs 3 und 26 Abs 3 (die Rundungsstelle nennt die Verordnung nicht). Beide Lesarten der 20 % werden gefüllt: anteilig und in Prozentpunkten. -/
 def mitAbgasverlust (m : Ueberpruefungen.Mangel) (grenzeProzent messwertZehntel : Nat) : Ueberpruefungen.Mangel :=
   { m with abgasPromille := ueberschreitungPromille (10 * grenzeProzent) messwertZehntel,
            abgasPunkte := 10 * (messwertZehntel - 10 * grenzeProzent) }
