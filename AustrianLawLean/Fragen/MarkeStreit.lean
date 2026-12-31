@@ -56,7 +56,7 @@ theorem frage_loeschung_wegen_nichtbenutzung :
     verfallWegenNichtbenutzung beginn ⟨2027, 1, 11⟩ .nein (.rechtfertigung .ja) = .nein ∧
     verfallWegenNichtbenutzung beginn ⟨2024, 6, 19⟩ .nein (.rechtfertigung .nein) = .nein := by decide
 
-/-- **Frage:** Ich dulde seit Jahren die ähnliche Marke eines anderen. Kann ich sie noch löschen lassen? **Antwort:** Nein,
+/-- **Frage:** Ich dulde seit Jahren die ähnliche österreichische Marke eines anderen. Kann ich sie noch löschen lassen? **Antwort:** Nein,
     nicht aus Ihrer älteren Marke, wenn Sie die Benutzung fünf Jahre in Kenntnis hingenommen haben und der Inhaber das
     rechtzeitig einwendet (§ 30 Abs 3 MSchG). Das gilt nur für die benutzten Waren und nicht, wenn die jüngere Marke
     bösgläubig angemeldet wurde. -/
@@ -77,7 +77,7 @@ theorem frage_nach_fuenf_jahren_duldung :
         nurAnmeldung := false }
       = .abweisen := by decide
 
-/-- **Frage:** Kann ich die Widerspruchsfrist nachholen, wenn ich sie versäumt habe? **Antwort:** Nein, eine Wiedereinsetzung
+/-- **Frage:** Kann ich in Österreich die Widerspruchsfrist nachholen, wenn ich sie versäumt habe? **Antwort:** Nein, eine Wiedereinsetzung
     in die Widerspruchsfrist gibt es nicht (§ 29a Abs 5 MSchG). Ein Löschungsantrag an die Nichtigkeitsabteilung bleibt
     möglich (§ 29a Abs 6). -/
 theorem frage_widerspruchsfrist_versaeumt :
