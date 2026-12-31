@@ -18,8 +18,8 @@ Zitate (wörtlich, Fassung bis 2026):
 
 ## Befunde
 
-* **Beschriftetes Wahlkuvert** (`kuvert`): Bis 2026 ordnet § 74 Abs 2 nur für leere Kuverts die Ungültigkeit an; das
-  Beschriftungsverbot des § 58 Abs 2 ist strafbewehrt, sagt aber nichts zur Zählung. Ab 2027 zählt auch ein abgesehen vom
+* **Beschriftetes Wahlkuvert** (`kuvert`): Bei der Briefwahl ist die Stimmabgabe schon bis 2026 nichtig (§ 54a Abs 4). Im
+  Wahllokal ordnet § 74 Abs 2 bis 2026 nur für leere Kuverts die Ungültigkeit an; erst ab 2027 zählt auch ein abgesehen vom
   Aufdruck beschriftetes Kuvert als ungültiger Stimmzettel (`beschriftet_ab_2027`).
 * **Vorzugsstimme für eine fremde Partei** (`vorzug_nie_fremd`): Sie zählt nicht, der Stimmzettel bleibt für die gewählte
   Partei gültig.
@@ -42,6 +42,12 @@ verschiedene bezeichnete Personen; ein Zettel ohne Eintragung widerspricht nicht
 „beschriftete Wahlkuverts“ zählen ungültig, auch wenn ein gültiger Stimmzettel darin liegt. (5) Ein Aufdruck nach § 58 Abs 1
 (Fassung 2027) ist keine Beschriftung.
 
+## Mutmaßlicher Verweisfehler ab 2027
+
+§ 98 Abs 2 verweist für die Reihenfolge der Ersatzgewählten auf „§ 88 Abs. 5“. LGBl. Nr. 142/2026 ändert in § 98 Abs 2
+nur Bezeichnungen; § 88 hat ab 2027 keine Absätze mehr, die Reihung steht in § 91b Abs 4. Das Modell (`ersatz`) nimmt für
+beide Fassungen die Reihenfolge der Liste.
+
 ## Rechtsprechung
 
 Eine Suche im RIS nach dem Titel des Gesetzes (VwGH, Landesverwaltungsgerichte, VfGH; 31. 12. 2026) fand keinen Rechtssatz zu
@@ -50,7 +56,8 @@ diesen Bestimmungen.
 ## Nicht modelliert
 
 Äußere Gestaltung des Stimmzettels (§ 68), Strafen nach § 70, Ermittlung der Stimmen durch die Wahlbehörden (§§ 76 bis 84),
-das zweite Ermittlungsverfahren (§ 93), Ergänzung erschöpfter Vorschläge im Einzelnen (§ 99).
+das zweite Ermittlungsverfahren (§ 93), Ergänzung erschöpfter Vorschläge im Einzelnen (§ 99), mehrere auf einem Zettel
+ohne Parteizeichen bezeichnete Personen (`Bewerberzeichen` kennt nur eine).
 -/
 
 -- Modultabelle: §§ 71 bis 74, 88, 95, 96, 100 Salzburger Landtagswahlordnung 1998 (gültige Stimme, Vorzugsstimmen, Einspruch, Mandatsverlust) | `vorzug_nie_fremd`, `beschriftet_ab_2027`, `ohne_vorzugsstimmen_listenreihenfolge`
@@ -174,24 +181,30 @@ structure Bezeichnung where
   partei : Nat
   deriving DecidableEq, Repr
 
-/-- § 72 Abs 5: Welche Vorzugsstimme zählt je Liste (Landes- oder Bezirksparteiliste)? Nur, wenn genau eine Person
-bezeichnet ist und sie zur gewählten Partei gehört. -/
-def vorzug (gewaehlt : Nat) : List Bezeichnung → Option Nat
+/-- § 72 Abs 5: Welche Vorzugsstimme zählt je Liste (Landes- oder Bezirksparteiliste)? Bezeichnungen aus Listen anderer
+Parteien gelten als nicht beigesetzt; von den übrigen zählt nur, wenn genau eine Person bezeichnet ist. Angewandt auf die
+Eintragungen aller Stimmzettel eines Kuverts zugleich, ist das auch § 73 Abs 3 (verschiedene Eintragungen gelten als nicht
+beigesetzt). -/
+def vorzug (gewaehlt : Nat) (l : List Bezeichnung) : Option Nat :=
+  match l.filter (fun c => c.partei == gewaehlt) with
   | [] => none
-  | b :: rest =>
-    if rest.all (fun c => c.person == b.person) && b.partei == gewaehlt then some b.person else none
+  | b :: rest => if rest.all (fun c => c.person == b.person) then some b.person else none
 
 /-- Eine Vorzugsstimme zählt nie für eine Person einer anderen Partei als der gewählten. -/
 theorem vorzug_nie_fremd (gewaehlt : Nat) (l : List Bezeichnung) (h : ∀ b ∈ l, b.partei ≠ gewaehlt) :
     vorzug gewaehlt l = none := by
-  cases l with
-  | nil => rfl
-  | cons b rest =>
-    have := h b (by simp)
-    simp [vorzug, this]
+  have hf : l.filter (fun c => c.partei == gewaehlt) = [] := by
+    rw [List.filter_eq_nil_iff]
+    intro b hb
+    simpa using h b hb
+  simp [vorzug, hf]
 
 example : vorzug 2 [⟨7, 2⟩] = some 7 ∧ vorzug 2 [⟨7, 2⟩, ⟨7, 2⟩] = some 7 ∧ vorzug 2 [⟨7, 2⟩, ⟨8, 2⟩] = none ∧
     vorzug 2 [⟨7, 3⟩] = none ∧ vorzug 2 [] = none := by decide +kernel
+/-- Die fremde Bezeichnung entfällt, die eigene bleibt. -/
+example : vorzug 2 [⟨8, 3⟩, ⟨7, 2⟩] = some 7 := by decide +kernel
+/-- § 73 Abs 3: zwei Stimmzettel mit verschiedenen Personen derselben Liste. -/
+example : vorzug 2 ([⟨7, 2⟩] ++ [⟨8, 2⟩]) = none ∧ vorzug 2 ([⟨7, 2⟩] ++ []) = some 7 := by decide +kernel
 
 /-! ## Mehrere Stimmzettel und das Kuvert -/
 
@@ -223,22 +236,32 @@ inductive Kuvertfolge where
   | ungueltigeStimme
   /-- Nach den Stimmzetteln darin (§§ 73 und 74). -/
   | nachStimmzetteln
+  /-- § 54a Abs 4: Die Briefwahlstimme ist nichtig und wird nicht einbezogen. -/
+  | briefwahlNichtig
   /-- Vor der modellierten Fassung. -/
   | nichtErfasst
   deriving DecidableEq, Repr
 
-/-- § 74 Abs 2 Satz 1: leer (bis 2026), leer oder beschriftet (ab 2027). `beschriftet` meint abgesehen vom Aufdruck nach
-§ 58 Abs 1. -/
-def kuvert (tag : Datum) (leer beschriftet : Bool) : Kuvertfolge :=
+/-- Wie ein Wahlkuvert zählt. Bei der Briefwahl (`briefwahl`) macht die Beschriftung die Stimmabgabe in beiden Fassungen
+nichtig (§ 54a Abs 4). Sonst gilt § 74 Abs 2 Satz 1: leer (bis 2026), leer oder beschriftet (ab 2027). `beschriftet` meint
+abgesehen vom Aufdruck nach § 58 Abs 1. -/
+def kuvert (tag : Datum) (briefwahl leer beschriftet : Bool) : Kuvertfolge :=
   if !abGeltungsbeginn tag then .nichtErfasst
+  else if briefwahl && beschriftet then .briefwahlNichtig
   else if leer || (neu tag && beschriftet) then .ungueltigeStimme else .nachStimmzetteln
 
-/-- Ein beschriftetes, nicht leeres Kuvert zählt ab 2027 als ungültig, davor nach seinem Inhalt. -/
+/-- Im Wahllokal zählt ein beschriftetes, nicht leeres Kuvert ab 2027 als ungültig, davor nennt § 74 Abs 2 es nicht. -/
 theorem beschriftet_ab_2027 :
-    kuvert ⟨2027, 3, 1⟩ false true = .ungueltigeStimme ∧ kuvert ⟨2026, 12, 31⟩ false true = .nachStimmzetteln := by
+    kuvert ⟨2027, 3, 1⟩ false false true = .ungueltigeStimme ∧
+    kuvert ⟨2026, 12, 31⟩ false false true = .nachStimmzetteln := by
   decide +kernel
 
-example : kuvert ⟨2026, 1, 1⟩ true false = .ungueltigeStimme ∧ kuvert ⟨2027, 1, 1⟩ false false = .nachStimmzetteln := by
+/-- Bei der Briefwahl ist das beschriftete Kuvert auch vor 2027 nichtig. -/
+example : kuvert ⟨2026, 3, 1⟩ true false true = .briefwahlNichtig ∧
+    kuvert ⟨2027, 3, 1⟩ true false true = .briefwahlNichtig := by decide +kernel
+
+example : kuvert ⟨2026, 1, 1⟩ false true false = .ungueltigeStimme ∧
+    kuvert ⟨2027, 1, 1⟩ false false false = .nachStimmzetteln := by
   decide +kernel
 
 /-! ## Zuweisung der Mandate nach Vorzugsstimmen (§ 88, ab 2027 § 91b) -/

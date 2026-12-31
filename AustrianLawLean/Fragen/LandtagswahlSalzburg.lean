@@ -17,10 +17,10 @@ open AustrianLawLean.SbgLTWO.Stimmzettel
 
 /-! ## Wählerverzeichnis -/
 
-/-- **Frage:** Für eine Salzburger Landtagswahl ist der 1. März 2027 Stichtag. Kann jemand am 7. April 2027 noch verlangen,
-ins Wählerverzeichnis aufgenommen zu werden?
+/-- **Frage:** Für eine Salzburger Landtagswahl ist der 1. März 2027 Stichtag. Kann jemand am 7. April 2027 noch mit einem
+Berichtigungsantrag verlangen, ins Wählerverzeichnis aufgenommen zu werden?
     **Antwort:** Nein. Die Einsicht endet am 36. Tag nach dem Stichtag, hier am 6. April; danach ist der Antrag unzulässig
-(§§ 25 und 28 LTWO 1998). -/
+(§§ 25 und 28 LTWO 1998). Für Auslandswahlberechtigte gibt es daneben eigene Wege (§§ 22a Abs 6 und 30 Abs 4). -/
 theorem frage_sbg_verzeichnis_nach_einsicht :
     antragsfolge ⟨2027, 3, 1⟩ { musterBerichtigung with eingelangt := ⟨2027, 4, 7⟩ } = .unzulaessig := by
   decide +kernel
@@ -72,7 +72,7 @@ theorem frage_sbg_unterstuetzer_pongau :
 Beitrag von 100 Euro nicht. Gilt er als eingebracht?
     **Antwort:** Nein (§ 38 Abs 7 LTWO 1998). -/
 theorem frage_sbg_ohne_beitrag :
-    eingebracht ⟨2027, 4, 11⟩ { musterVorschlag with beitragNachgewiesen := false } = some false := by decide +kernel
+    eingebracht ⟨2027, 4, 11⟩ { musterVorschlag with beitragErlegt := false } = some false := by decide +kernel
 
 /-! ## Stimmzettel -/
 
@@ -91,11 +91,13 @@ vergeben. Zählt die Vorzugsstimme?
     **Antwort:** Nein; sie gilt als nicht beigesetzt, die Stimme für Partei 2 bleibt (§ 72 Abs 5 LTWO 1998). -/
 theorem frage_sbg_vorzug_fremde_partei : vorzug 2 [⟨7, 3⟩] = none := by decide +kernel
 
-/-- **Frage:** Jemand schreibt 2027 in Salzburg etwas auf das Wahlkuvert. Zählt die Stimme darin noch?
+/-- **Frage:** Jemand wählt 2027 in Salzburg im Wahllokal und schreibt etwas auf das Wahlkuvert. Zählt die Stimme darin noch?
     **Antwort:** Nein, ein beschriftetes Kuvert zählt als ungültiger Stimmzettel (§ 74 Abs 2 LTWO 1998 in der ab 2027
-geltenden Fassung; der vorgedruckte Aufdruck zählt nicht). Nach dem Wortlaut bis 2026 war nur das leere Kuvert ungültig. -/
+geltenden Fassung; der vorgedruckte Aufdruck zählt nicht). Bis 2026 nannte diese Bestimmung nur das leere Kuvert; bei der
+Briefwahl war das beschriftete Kuvert auch damals schon nichtig (§ 54a Abs 4). -/
 theorem frage_sbg_kuvert_beschriftet :
-    kuvert ⟨2027, 3, 1⟩ false true = .ungueltigeStimme ∧ kuvert ⟨2026, 3, 1⟩ false true = .nachStimmzetteln := by
+    kuvert ⟨2027, 3, 1⟩ false false true = .ungueltigeStimme ∧ kuvert ⟨2026, 3, 1⟩ false false true = .nachStimmzetteln ∧
+    kuvert ⟨2026, 3, 1⟩ true false true = .briefwahlNichtig := by
   decide +kernel
 
 /-! ## Nach der Wahl -/

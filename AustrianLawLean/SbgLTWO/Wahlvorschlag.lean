@@ -22,7 +22,8 @@ Zitate (wörtlich, Fassung bis 2026):
   Unterstützungen nötig (`lungau_pongau_2027`).
 * **Zwei Folgen für Mängel** (`pruefung`): Ein fehlender Beitrag oder zu wenige Unterschriften kippen den ganzen Vorschlag;
   eine nicht wählbare Person oder eine fehlende Zustimmungserklärung führt nur zur Streichung dieser Person.
-* **Überzählige Bewerber** werden gestrichen; der Vorschlag bleibt eingebracht (§ 44 Abs 1).
+* **Überzählige Bewerber** werden gestrichen (§ 44 Abs 1, `gestrichenWegenUeberzahl`); die Überzahl gehört nicht zu den
+  `maengel`.
 
 ## Geltungsbeginn
 
@@ -46,11 +47,11 @@ diesen Bestimmungen.
 
 ## Nicht modelliert
 
-Parteibezeichnungen bei Verwechslungsgefahr (§ 39), Reihung und Veröffentlichung (§ 44 Abs 2 bis 6), Zurückziehen einzelner
-Unterstützungserklärungen nach dem Muster der Anlage 5, Inhalt der Parteiliste (§ 38 Abs 4 Z 3 und 4).
+Parteibezeichnungen bei Verwechslungsgefahr (§ 39), Reihung und Veröffentlichung (§ 44 Abs 2 bis 6), die Form der Zurückziehung einer
+Unterstützungserklärung nach Anlage 5, Inhalt der Parteiliste (§ 38 Abs 4 Z 3 und 4).
 -/
 
--- Modultabelle: §§ 38, 40 bis 43, 45, 45a Salzburger Landtagswahlordnung 1998 (Wahlvorschläge, bis 2026 und ab 2027) | `ohne_beitrag_nie_eingebracht`, `lungau_pongau_2027`, `frist_vor_ende`
+-- Modultabelle: §§ 38, 40 bis 45, 45a Salzburger Landtagswahlordnung 1998 (Wahlvorschläge, bis 2026 und ab 2027) | `ohne_beitrag_nie_eingebracht`, `lungau_pongau_2027`, `frist_vor_ende`
 
 namespace AustrianLawLean.SbgLTWO.Vorschlag
 
@@ -165,12 +166,14 @@ def einbringungBis (wahltag : Datum) : Datum := tageVor wahltag 53
 def rechtzeitig (wahltag tag : Datum) (minute : Nat) : Bool :=
   Datum.lt tag (einbringungBis wahltag) || (decide (tag = einbringungBis wahltag) && decide (minute ≤ 13 * 60))
 
-/-- Am letzten Tag nach 13:00 Uhr und an jedem späteren Tag ist es zu spät. -/
-theorem frist_vor_ende (wahltag tag : Datum) (minute : Nat) (hm : 13 * 60 < minute)
-    (h : Datum.lt tag (einbringungBis wahltag) = false) : rechtzeitig wahltag tag minute = false := by
+/-- Am letzten Tag nach 13:00 Uhr und an jedem späteren Tag (gleich zu welcher Uhrzeit) ist es zu spät. -/
+theorem frist_vor_ende (wahltag tag : Datum) (minute : Nat) (h : Datum.lt tag (einbringungBis wahltag) = false)
+    (hm : tag = einbringungBis wahltag → 13 * 60 < minute) : rechtzeitig wahltag tag minute = false := by
   unfold rechtzeitig
   rw [h]
   simp
+  intro he
+  have := hm he
   omega
 
 /-- Die Tatsachen zu einem Bezirkswahlvorschlag. -/
@@ -187,8 +190,9 @@ structure Vorschlag where
   landtagsmitglieder : Nat
   /-- Gültige Unterstützungserklärungen samt Daten. -/
   unterstuetzer : Nat
-  /-- Beitrag bei Übermittlung nachgewiesen. -/
-  beitragNachgewiesen : Bool
+  /-- Beitrag erlegt. Der Nachweis ist mit der Übermittlung zu führen (§ 38 Abs 7 Satz 2); eine Folge allein für den
+  fehlenden Nachweis nennt das Gesetz nicht. -/
+  beitragErlegt : Bool
 
 /-- Warum ein Vorschlag nicht als eingebracht gilt. -/
 inductive Mangel where
@@ -203,27 +207,27 @@ def maengel (wahltag : Datum) (v : Vorschlag) : List Mangel :=
   (if rechtzeitig wahltag v.tag v.minute then [] else [.verspaetet]) ++
   (if v.bezirkBezeichnet then [] else [.ohneBezirk]) ++
   (if genuegendUnterschriften v.tag v.bezirk v.landtagsmitglieder v.unterstuetzer = some false then [.zuWenigUnterschriften] else []) ++
-  (if v.beitragNachgewiesen then [] else [.ohneBeitrag])
+  (if v.beitragErlegt then [] else [.ohneBeitrag])
 
 /-- Eingebracht ist der Vorschlag, wenn keiner dieser Mängel besteht. -/
 def eingebracht (wahltag : Datum) (v : Vorschlag) : Option Bool :=
   if abGeltungsbeginn wahltag && abGeltungsbeginn v.tag then some (maengel wahltag v).isEmpty else none
 
 /-- Ohne Beitrag ist kein Vorschlag eingebracht, wie viele Unterschriften er auch hat. -/
-theorem ohne_beitrag_nie_eingebracht (wahltag : Datum) (v : Vorschlag) (h : v.beitragNachgewiesen = false) :
+theorem ohne_beitrag_nie_eingebracht (wahltag : Datum) (v : Vorschlag) (h : v.beitragErlegt = false) :
     eingebracht wahltag v ≠ some true := by
   simp [eingebracht, maengel, h]
 
 /-- Muster: Wahltag 11. April 2027, Einbringung am 17. Februar um 12:00 Uhr mit 120 Unterstützern. -/
 def musterVorschlag : Vorschlag :=
   { tag := ⟨2027, 2, 17⟩, minute := 720, bezirk := .salzburgStadt, bezirkBezeichnet := true, landtagsmitglieder := 0,
-    unterstuetzer := 120, beitragNachgewiesen := true }
+    unterstuetzer := 120, beitragErlegt := true }
 
 example : einbringungBis ⟨2027, 4, 11⟩ = ⟨2027, 2, 17⟩ := by decide +kernel
 example : eingebracht ⟨2027, 4, 11⟩ musterVorschlag = some true := by decide +kernel
 example : rechtzeitig ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 780 = true ∧ rechtzeitig ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 781 = false ∧
     rechtzeitig ⟨2027, 4, 11⟩ ⟨2027, 2, 16⟩ 1439 = true := by decide +kernel
-example : maengel ⟨2027, 4, 11⟩ { musterVorschlag with unterstuetzer := 119, beitragNachgewiesen := false } =
+example : maengel ⟨2027, 4, 11⟩ { musterVorschlag with unterstuetzer := 119, beitragErlegt := false } =
     [.zuWenigUnterschriften, .ohneBeitrag] := by decide +kernel
 example : maengel ⟨2027, 4, 11⟩ { musterVorschlag with tag := ⟨2027, 2, 18⟩, bezirkBezeichnet := false } =
     [.verspaetet, .ohneBezirk] := by decide +kernel
@@ -282,7 +286,7 @@ def unterstuetzungZurueck (irrtumListDrohung : Bool) (wahltag tag : Datum) : Opt
 Mitgliedern des Landtages, die ihn unterschrieben haben, oder von der Hälfte der Unterstützenden. -/
 def zurueckziehen (wahltag tag : Datum) (dreiMitglieder : Bool) (gefertigt unterschrieben : Nat) : Option Bool :=
   if !abGeltungsbeginn wahltag then none
-  else some (Datum.le tag (tageVor wahltag 44) && (dreiMitglieder || decide (unterschrieben ≤ 2 * gefertigt)))
+  else some (Datum.le tag (tageVor wahltag 44) && (dreiMitglieder || (decide (0 < gefertigt) && decide (unterschrieben ≤ 2 * gefertigt))))
 
 /-- § 45 Abs 2: Verzichten alle Bewerber bis zum 48. Tag vor dem Wahltag, gilt der Vorschlag als zurückgezogen. -/
 def verzichtAllerWirkt (wahltag tag : Datum) (verzichtet bewerber : Nat) : Option Bool :=
@@ -293,20 +297,22 @@ example : unterstuetzungZurueck true ⟨2027, 4, 11⟩ ⟨2027, 2, 22⟩ = some 
     unterstuetzungZurueck false ⟨2027, 4, 11⟩ ⟨2027, 2, 1⟩ = some false := by decide +kernel
 example : zurueckziehen ⟨2027, 4, 11⟩ ⟨2027, 2, 26⟩ false 60 120 = some true ∧
     zurueckziehen ⟨2027, 4, 11⟩ ⟨2027, 2, 26⟩ false 59 120 = some false ∧
-    zurueckziehen ⟨2027, 4, 11⟩ ⟨2027, 2, 27⟩ true 0 120 = some false := by decide +kernel
+    zurueckziehen ⟨2027, 4, 11⟩ ⟨2027, 2, 27⟩ true 0 120 = some false ∧
+    zurueckziehen ⟨2027, 4, 11⟩ ⟨2027, 2, 26⟩ false 0 0 = some false := by decide +kernel
 example : verzichtAllerWirkt ⟨2027, 4, 11⟩ ⟨2027, 2, 22⟩ 10 10 = some true ∧
     verzichtAllerWirkt ⟨2027, 4, 11⟩ ⟨2027, 2, 22⟩ 9 10 = some false := by decide +kernel
 
 /-- § 45a Abs 1 und 3: Der Landeswahlvorschlag gilt nur, wenn er rechtzeitig eingebracht ist, ein zustellungsbevollmächtigter
-Vertreter eines Bezirksvorschlags mit derselben Parteibezeichnung unterschrieben hat und nur Personen aus eingebrachten
-Bezirksvorschlägen enthält. -/
-def landesvorschlag (wahltag tag : Datum) (minute : Nat) (vertreterUnterschrieb : Bool) (liste inBezirken : List Nat) :
+Vertreter eines Bezirksvorschlags mit derselben Parteibezeichnung unterschrieben hat, die Angaben des Abs 2 enthält
+(`angabenVollstaendig`) und nur Personen aus eingebrachten Bezirksvorschlägen nennt. -/
+def landesvorschlag (wahltag tag : Datum) (minute : Nat) (vertreterUnterschrieb angabenVollstaendig : Bool) (liste inBezirken : List Nat) :
     Option Bool :=
   if !abGeltungsbeginn wahltag then none
-  else some (rechtzeitig wahltag tag minute && vertreterUnterschrieb && liste.all (fun p => inBezirken.contains p))
+  else some (rechtzeitig wahltag tag minute && vertreterUnterschrieb && angabenVollstaendig && liste.all (fun p => inBezirken.contains p))
 
-example : landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 true [1, 2] [2, 1, 3] = some true ∧
-    landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 true [1, 4] [2, 1, 3] = some false ∧
-    landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 false [1] [1] = some false := by decide +kernel
+example : landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 true true [1, 2] [2, 1, 3] = some true ∧
+    landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 true true [1, 4] [2, 1, 3] = some false ∧
+    landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 false true [1] [1] = some false ∧
+    landesvorschlag ⟨2027, 4, 11⟩ ⟨2027, 2, 17⟩ 700 true false [1] [1] = some false := by decide +kernel
 
 end AustrianLawLean.SbgLTWO.Vorschlag
