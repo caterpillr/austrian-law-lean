@@ -1,0 +1,7 @@
+## Arbeitslos, Studium, Kind und Pflege
+| Universität: Einsicht in die Beurteilungsunterlagen eines Aufnahme- oder Eignungsverfahrens verlangen | 3 Monate | Bekanntgabe des Ergebnisses | nicht sicher, früher handeln | Nach den drei Monaten besteht darauf kein Anspruch mehr | [§ 65b UG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232356/NOR40232356.html) · [Modell](AustrianLawLean/UG/Universitaetsreife.lean) |
+
+### Gut zu wissen
+* **Universität:** Für ein Bachelor- oder Diplomstudium ohne eigenes Aufnahmeverfahren endet die allgemeine Zulassungsfrist in der Regel am 5. September (Wintersemester) und am 5. Februar (Sommersemester); Antrag und Zahlung müssen
+  beide bis dahin da sein. Für Personen aus Drittstaaten ohne Gleichstellung gilt eine eigene Frist. Wer schon zugelassen ist und weiterstudiert, meldet die Fortsetzung bis 31. Oktober (Winter) und bis 31. März (Sommer). Fällt ein Stichtag
+  auf ein Wochenende, handeln Sie früher. Eine Beurlaubung beantragen Sie vor Semesterbeginn, während des Semesters geht das nur in besonderen Fällen ([§ 61](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232349/NOR40232349.html), [§ 62 UG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269710/NOR40269710.html), [§ 67 UG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232360/NOR40232360.html), [Modell](AustrianLawLean/UG/Zulassung.lean), [Modell Beurlaubung](AustrianLawLean/UG/Beurlaubung.lean)).
