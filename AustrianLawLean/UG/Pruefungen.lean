@@ -70,9 +70,18 @@ Parameter der Lage (`aufgehoben`).
 
 ## Nicht modelliert
 
-* § 76 Abs 1, 2 und 5 (Verzeichnisse, Informationspflichten, pädagogisch-praktische Studien).
-* § 77 Abs 4 (Praktika, ein Wiederholungsversuch, Antrag binnen zwei Wochen), § 77 Abs 1 Satz 4
-  (Künstleruniversitäten).
+* @nicht-modelliert 20002128/p76/abs1: Lehrveranstaltungsverzeichnis, Pflicht der Universität.
+* @nicht-modelliert 20002128/p76/abs2: Ankündigungen vor Semesterbeginn, Pflicht der Lehrveranstaltungsleitung.
+* @nicht-modelliert 20002128/p76/abs3/satz2: Bedachtnahme bei der Terminplanung, ohne Kriterium.
+* @nicht-modelliert 20002128/p76/abs4/satz1: Bekanntgabe geänderter Rahmenbedingungen, Informationspflicht.
+* @nicht-modelliert 20002128/p76/abs4/satz2: Abmeldung ohne Anrechnung: der Aufrufer übergibt eine solche Abmeldung nicht als Antritt.
+* @nicht-modelliert 20002128/p76/abs5: Aufbau der pädagogisch-praktischen Studien.
+* @nicht-modelliert 20002128/p77/abs1/satz2: Nichtigkeit der Prüfung mit dem Antritt zur Wiederholung; ohne Bedingung.
+* @nicht-modelliert 20002128/p77/abs1/satz3: Entsprechende Geltung für Praktika im Lehramt, hier nicht gerechnet.
+* @nicht-modelliert 20002128/p77/abs1/satz4: Sonderregel der Kunstuniversitäten.
+* @nicht-modelliert 20002128/p77/abs4: Wiederholung von Praktika mit Antrag, hier nicht gerechnet.
+* @nicht-modelliert 20002128/p77/abs5: Unzulässigkeit von Fristen und Prüfungsvoraussetzungen, Vorgabe für die Satzung.
+
 * Gemeinsam eingerichtete Studien (Antritte an allen beteiligten Einrichtungen), § 79 (Aufhebung
   von Prüfungen wegen schwerer Mängel oder Täuschung), § 78 (Anerkennung).
 
@@ -97,7 +106,10 @@ structure Satzung where
   deriving DecidableEq, Repr
 
 /-- § 77 Abs 2 Satz 1, 3 und 4: Zulässige Wiederholungen einer negativ beurteilten Prüfung: drei,
-    plus weitere nach der Satzung, plus eine für die letzte Prüfung des Studiums. -/
+    plus weitere nach der Satzung, plus eine für die letzte Prüfung des Studiums.
+    * @key 20002128/p77/abs2/satz1
+    * @key 20002128/p77/abs2/satz3
+    * @key 20002128/p77/abs2/satz4 -/
 def zulaessigeWiederholungen (s : Satzung) (letztePruefung : Bool) : Nat :=
   3 + s.weitere + (if letztePruefung then 1 else 0)
 
@@ -115,7 +127,8 @@ structure Antritt where
   deriving DecidableEq, Repr
 
 /-- § 77 Abs 2 Satz 2: Zahl der negativen Antritte für dieselbe Prüfung an derselben Universität.
-    Abmeldungen nach § 76 Abs 4 werden vom Aufrufer nicht als Antritt übergeben. -/
+    Abmeldungen nach § 76 Abs 4 werden vom Aufrufer nicht als Antritt übergeben.
+    * @key 20002128/p77/abs2/satz2 -/
 def negativeAntritte (uni : Nat) (l : List Antritt) : Nat :=
   (l.filter fun a => a.negativ && decide (a.universitaet = uni)).length
 
@@ -134,7 +147,9 @@ inductive Kommission where
 
 /-- § 77 Abs 3: Kommission für die nächste Wiederholung, wenn bisher `n` negative Antritte
     vorliegen (die nächste Wiederholung ist die `n`-te). `einzigerVorgang`: die Prüfung wird in einem
-    einzigen Prüfungsvorgang durchgeführt. -/
+    einzigen Prüfungsvorgang durchgeführt.
+    * @key 20002128/p77/abs3/satz1
+    * @key 20002128/p77/abs3/satz2 -/
 def kommission (einzigerVorgang : Bool) (n : Nat) : Kommission :=
   if !einzigerVorgang then .nichtVorgeschrieben
   else if 3 ≤ n then .zwingend
@@ -157,7 +172,9 @@ inductive Lage where
   deriving DecidableEq, Repr
 
 /-- § 77 Abs 2 mit § 68 Abs 1 Z 3 und § 66 Abs 4: Lage, wenn `n` negative Antritte vorliegen
-    (der letzte ist die aktuelle negative Beurteilung). -/
+    (der letzte ist die aktuelle negative Beurteilung).
+    * @key 20002128/p66/abs4
+    * @key 20002128/p68/abs1/z3 -/
 def nachNegativ (s : Satzung) (letztePruefung einzigerVorgang aufgehoben : Bool) (n : Nat) : Lage :=
   if aufgehoben then .aufgehoben
   else if n < zulaessigeAntritte s letztePruefung then
@@ -166,12 +183,14 @@ def nachNegativ (s : Satzung) (letztePruefung einzigerVorgang aufgehoben : Bool)
 
 /-- Positiv beurteilte Prüfung: Wiederholung nach § 77 Abs 1 „bis zwölf Monate nach der Ablegung“, längstens bis zum Abschluss des Studienabschnittes oder
     des Studiums, einmal. `ablegung` ist der Tag der Prüfung, `antritt` der Tag des Wiederholungsantritts. Bis zum Tag, der der Ablegung zwölf Monate
-    später entspricht, `ja`; ob ein Ende an einem freien Tag rückt, sagt das UG nicht (`offen` bis zum spätesten Ende der Verschiebung). -/
+    später entspricht, `ja`; ob ein Ende an einem freien Tag rückt, sagt das UG nicht (`offen` bis zum spätesten Ende der Verschiebung).
+    * @key 20002128/p77/abs1/satz1 -/
 def positiveWiederholbar (k : Fristkalender) (ablegung antritt : Datum) (abgeschlossen schonWiederholt : Bool) : Wertung :=
   Wertung.und (inFristVerschiebungOffen k (ablegung.plusMonate 12) antritt) (Wertung.ofBool (!abgeschlossen && !schonWiederholt))
 
 /-- Prüfungstermine nach § 76 Abs 3: mindestens drei je Semester bei einzigem
-    Prüfungsvorgang. -/
+    Prüfungsvorgang.
+    * @key 20002128/p76/abs3/satz1 -/
 def termineAusreichend (n : Nat) : Bool := decide (3 ≤ n)
 
 /-- Beispiele: Ohne Satzungsregel hat man vier Antritte; nach dem dritten negativen Antritt ist die

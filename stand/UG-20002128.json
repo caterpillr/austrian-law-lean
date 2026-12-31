@@ -29,6 +29,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Beurlaubung.lean",
         "AustrianLawLean/UG/Studium.lean"
       ]
     },
@@ -44,7 +45,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
         "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
-        "AustrianLawLean/UG/Studium.lean"
+        "AustrianLawLean/UG/Studium.lean",
+        "AustrianLawLean/UG/Zulassung.lean"
       ]
     },
     {
@@ -59,7 +61,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
         "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
-        "AustrianLawLean/UG/Studienbeitrag.lean"
+        "AustrianLawLean/UG/Studienbeitrag.lean",
+        "AustrianLawLean/UG/Zulassung.lean"
       ]
     },
     {
@@ -73,6 +76,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Beurlaubung.lean",
         "AustrianLawLean/UG/Pruefungen.lean",
         "AustrianLawLean/UG/Studium.lean"
       ]
@@ -88,6 +92,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Beurlaubung.lean",
         "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
         "AustrianLawLean/UG/Pruefungen.lean",
         "AustrianLawLean/UG/Studium.lean"
@@ -175,7 +180,177 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/UG/Beurlaubung.lean",
         "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40282510",
+      "hash": "sha256:e48172b791b76f43316e3db95db6f7be1a69e9f06b67bfa4f1900bbd347fd984",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Studierende.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40232337",
+      "hash": "sha256:2c2e602a2f15535da7a0194b156a2939de141e43b89063ea299db7d0336d0fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Studierende.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40232338",
+      "hash": "sha256:68ae7fee949eb1e48b9fef40d50e7dc5be22bf1d375f2b72251b95d88af7eb95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Studierende.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40282511",
+      "hash": "sha256:a44ddcf705b1804dbeb80e494c3f469bce4ba1454f31ae4c604a3315739cecdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Studierende.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40269921",
+      "hash": "sha256:5d65299e798f16d271f501806f806036b002cf80b606182545b0a1bba51ee149",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40261563",
+      "hash": "sha256:6cd742a50f31c7b539582907756a07e216be4922298961770005e4b81153898a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Zulassungsvoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "NOR40261564",
+      "hash": "sha256:88d8319c194979f676d7d46b00bd8e25b3da6a2943952a7a40d6755cb523cb79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Zulassungsvoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40261565",
+      "hash": "sha256:11b21be568085ec7570b41d7c5dc16e42d84518ff3ea6ddf933da951244e3e8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "NOR40196461",
+      "hash": "sha256:d93e71fae6ec5cc6f8b5599de7b0386f5032a56c448aed56361a3e6d68d91edc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40261566",
+      "hash": "sha256:c5ff96a5c7719b1e281d1093a7d087af1be3604a3e1178f44c3fa0895a6162d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "65a",
+      "dokumentnummer": "NOR40261567",
+      "hash": "sha256:a18778c08040fc16f4811eecbdef5a9e70a64bc79880ea20b35f00bfc16ae49d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "65b",
+      "dokumentnummer": "NOR40232356",
+      "hash": "sha256:ae1dbb2d53437398ddbfb408ab30281542f6a1fbe17ba38b941934322502f2c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "59b",
+      "dokumentnummer": "NOR40232359",
+      "hash": "sha256:9079d7d337d0e4f294b74eb1ad94c076319c5c6f54d7449b182533dbe74e7ead",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Beurlaubung.lean"
       ]
     }
   ]

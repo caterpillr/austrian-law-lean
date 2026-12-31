@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Selbständige in Österreich: Nachzahlungen kommen in vier Raten, nicht auf einmal.** Solange die Versicherung läuft, ist die Differenz zwischen vorläufigen und endgültigen Beiträgen im Jahr nach der Feststellung in vier Quartalsraten fällig; in den ersten drei Jahren der ersten Versicherung sind auf Antrag bis 31. März zwölf Raten über drei Jahre möglich, soweit die wirtschaftlichen Verhältnisse das rechtfertigen (§ 35 Abs 3 GSVG).
+- **Eine Meldung binnen acht Wochen erspart Selbständigen den Zuschlag.** Zeigt erst der Steuerbescheid die Pflichtversicherung, kommen sonst 9,3 % auf die nachträglich vorgeschriebenen Beiträge, außer ein Antrag nach § 3 Abs 1 Z 2 GSVG war gestellt (§ 35 Abs 6 GSVG).
+- **Wie lange die Sozialversicherung der Selbständigen Beiträge nachfordern kann, hängt von den Angaben ab.** Die Feststellung verjährt in drei Jahren, bei schuldhaft unterlassener Meldung oder erkennbar unrichtigen Angaben in fünf; eine Maßnahme zur Feststellung unterbricht die Frist, sobald man davon erfährt (§ 40 Abs 1 GSVG).

@@ -1,4 +1,6 @@
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UG.Beurlaubung
+import AustrianLawLean.UG.Zulassungsvoraussetzungen
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.StudFG.Beihilfe
@@ -28,17 +30,20 @@ theorem frage_pruefung_wiederholen :
     nachNegativ {} false true false 4 = .zulassungErloschen := by
   decide
 
-open UG.Studium in
+open UG.Studium UG.Beurlaubung UG.Zulassungsvoraussetzungen in
 /-- **Frage:** Wird meine Zulassung gelöscht, wenn ich in den ersten zwei Jahren keine 16 ECTS schaffe?
-    **Antwort:** Ja. Nach § 59a UG müssen Studierende in Bachelor- und Diplomstudien in den ersten vier
-    Semestern mindestens 16 ECTS erbringen, sonst erlischt die Zulassung mit dem 1. November bzw.
-    1. April (§ 68 Abs 1 Z 2a UG). Beurlaubte Semester zählen nicht mit, und Studierende mit einer
-    Behinderung sind ausgenommen. Mit 15 ECTS nach vier Semestern ist die Zulassung weg, mit 16 nicht. -/
+    **Antwort:** Ja, wenn Sie ab dem Wintersemester 2022/23 zu einem Bachelor- oder Diplomstudium zugelassen wurden
+    (§ 143 Abs 78 UG); dann erlischt sie mit dem 1. November bzw. 1. April (§§ 59a, 68 Abs 1 Z 2a UG). Beurlaubte
+    Semester zählen nicht mit, und Studierende mit einer Behinderung sind ausgenommen. Mit 15 ECTS nach vier Semestern
+    ist die Zulassung weg, mit 16 nicht. Danach ist dasselbe Studium an derselben Universität zwei Studienjahre lang
+    gesperrt (§ 63 Abs 7 UG). -/
 theorem frage_mindeststudienleistung :
-    mindestStatus 4 15 false = .zulassungErloschen ∧
-    mindestStatus 4 16 false = .erfuellt ∧
-    mindestStatus 4 15 true = .ausgenommen := by
-  decide
+    mindeststand true 2022 4 15 false = .zulassungErloschen ∧
+    mindeststand true 2021 4 15 false = .ausgenommen ∧
+    mindeststand true 2022 4 16 false = .erfuellt ∧
+    mindestStatus 4 15 true = .ausgenommen ∧
+    keinHindernisAbs7 .mindestleistung ⟨true, true, false, false, .offen⟩ ⟨2026, 11, 1⟩ ⟨2028, 9, 30⟩ = .nein := by
+  decide +kernel
 
 open UG.Studium in
 /-- **Frage:** Zählt eine anerkannte Prüfung aus einem früheren Studium für die 16 ECTS?

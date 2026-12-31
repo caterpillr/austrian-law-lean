@@ -477,6 +477,8 @@ import AustrianLawLean.Alltagsfristen.GlBGLaender
 import AustrianLawLean.Alltagsfristen.GlBGLaender2
 import AustrianLawLean.Alltagsfristen.GrundkaufLaender
 import AustrianLawLean.Alltagsfristen.GSVG1
+import AustrianLawLean.Alltagsfristen.GSVG2
+import AustrianLawLean.Alltagsfristen.GSVG3
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -565,6 +567,7 @@ import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
+import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
@@ -593,6 +596,7 @@ import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.GSVG1
+import AustrianLawLean.Altersgrenzen.GSVG3
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.KtnJG
 import AustrianLawLean.Altersgrenzen.NOeSportG
@@ -1317,6 +1321,8 @@ import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.Fleischuntersuchung
 import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.GSVG1
+import AustrianLawLean.Betraege.GSVG2
+import AustrianLawLean.Betraege.GSVG3
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2882,6 +2888,8 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichBeitraege
+import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -3624,6 +3632,8 @@ import AustrianLawLean.Fragen.ZiviltechnikerAusuebung
 import AustrianLawLean.Fragen.ZulagenBund
 import AustrianLawLean.Fragen.ZulagenBundRest
 import AustrianLawLean.Fragen.Zulassung
+import AustrianLawLean.Fragen.ZulassungUndBeurlaubung
+import AustrianLawLean.Fragen.ZulassungVoraussetzungen
 import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
 import AustrianLawLean.FreiwG.Fahrtkosten
@@ -4196,10 +4206,19 @@ import AustrianLawLean.GSpG.Spielbankabgabe
 import AustrianLawLean.GSpG.Strafen
 import AustrianLawLean.GSVG.Ausnahmen
 import AustrianLawLean.GSVG.BeginnEnde
+import AustrianLawLean.GSVG.BeitraegeBesondere
+import AustrianLawLean.GSVG.BeitraegeWeitere
 import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
+import AustrianLawLean.GSVG.Eintreibung
+import AustrianLawLean.GSVG.Faelligkeit
 import AustrianLawLean.GSVG.Freiwillig
+import AustrianLawLean.GSVG.KvAnspruch
+import AustrianLawLean.GSVG.KvGeld
+import AustrianLawLean.GSVG.Leistungsrecht
+import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
+import AustrianLawLean.GSVG.Nachentrichtung
 import AustrianLawLean.GSVG.Pflicht
 import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
@@ -7395,10 +7414,15 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UeberbrG.Anspruch
 import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
+import AustrianLawLean.UG.Beurlaubung
 import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
+import AustrianLawLean.UG.Studierende
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UG.Universitaetsreife
+import AustrianLawLean.UG.Zulassung
+import AustrianLawLean.UG.Zulassungsvoraussetzungen
 import AustrianLawLean.UGB.Ablieferungshindernisse
 import AustrianLawLean.UGB.AbnahmeStueckgueterHaftungVerfrachter
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung

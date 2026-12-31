@@ -1,0 +1,9 @@
+{"modul": "AustrianLawLean/Alltagsfristen/GSVG3.lean",
+ "ab_wann": {"eintrittEreignis": "Feststellung der Arbeitsunfähigkeit",
+             "geburtstermin": "rückwärts vom errechneten Geburtstermin",
+             "voraussetzungErfuellt": "Entstehen des Anspruchs",
+             "leistungOderAufwand": "Inanspruchnahme der Leistung",
+             "faelligkeit": "Fälligkeit der Rate"},
+ "zeilen": [{"summe": "9235d4ecc1", "id": "gsvgUnterstuetzungMelden"}, {"summe": "ea2fbce7e7", "id": "gsvgKrankengeldMelden"},
+            {"summe": "e16d2f84bf", "id": "gsvgSchwangerschaftMelden"}, {"summe": "a372adff46", "id": "gsvgKvLeistung"},
+            {"summe": "b6888549a5", "id": "gsvgKostenersatz"}, {"summe": "05822b6457", "id": "gsvgPensionsrate"}, {"summe": "a05d262b27", "id": "gsvgBeitraegeZurueck"}]}

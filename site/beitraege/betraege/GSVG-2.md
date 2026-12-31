@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Selbständige (GSVG): Pensions- und Krankenversicherungsbeiträge höchstens von diesem Monatsbetrag | 8 085 € je Monat | 8 645 € je Monat | [§ 48 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12098523/NOR12098523.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/GSVG/Beitragsgrundlage.lean) |
