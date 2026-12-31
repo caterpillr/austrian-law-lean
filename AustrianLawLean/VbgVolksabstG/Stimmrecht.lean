@@ -31,7 +31,7 @@ Wortlaut:
 
 ## Geltungsbeginn
 
-§ 2 gilt in dieser Fassung seit 1. Jänner 2019 (§ 96 Abs 2). Alle Funktionen geben für einen Stichtag (bei Anträgen: Antragstag) davor `none`; die
+§ 2 gilt in dieser Fassung seit 1. Jänner 2019 (§ 96 Abs 2). Die Funktionen zum Stimm- und Antragsrecht geben für einen Stichtag (bei Anträgen: Antragstag) davor `none`; die
 früheren Fassungen sind nicht modelliert.
 
 ## Lesarten (nicht im Wortlaut entschieden)
@@ -41,10 +41,10 @@ früheren Fassungen sind nicht modelliert.
   stimmberechtigt machen.
 * **Zehn Jahre.** Die Verlegung liegt am Jahrestag zehn Jahre danach noch „nicht mehr als zehn Jahre“ zurück, am Tag darauf schon
   (`auslandsfristLandesbuerger`).
-* **Alter beim Stimmrecht (Abs 1 und 3).** ‚Spätestens am … Tag … vollendet‘: Das Lebensjahr ist mit Ablauf des Vortags des Geburtstags vollendet
-  (VwGH 95/08/0240). Genügt also der Geburtstag am Tag nach dem Abstimmungstag (`sechzehnJahreAm`).
-* **Alter beim Antrag (Abs 2 und 4).** Der Text nennt keinen Tag. Das Modell nimmt den Tag der Antragstellung: ab dem 16. Geburtstag `ja`, am Vortag
-  `offen`, früher `nein`.
+* **Vollendung des 16. Lebensjahres (Abs 1 bis 4).** Ab dem 16. Geburtstag `ja`, am Tag davor `offen`, früher `nein` (`sechzehnAm`): Nach VwGH
+  95/08/0240 ist das Lebensjahr mit Ablauf dieses Vortags vollendet, nach VwGH 84/03/0354 erst am Geburtstag (siehe die Spannung in
+  `Grundlagen.Lebensalter`). Die ältere Funktion `sechzehnJahreAm` folgt nur 95/08/0240 und wird hier nicht verwendet.
+* **Tag beim Antrag (Abs 2 und 4).** Der Text nennt keinen Tag für das Alter. Das Modell nimmt den Tag der Antragstellung.
 * **Wählerkartei bei ehemaligen Landesbürgern (Abs 2 Satz 2).** Ob das Erfordernis der Aufnahme in die Wählerkartei auch für sie gilt, sagt der
   Satz nicht ausdrücklich: ohne Eintrag `offen`.
 * **Wahlausschluss beim Antrag.** Abs 2 und 4 nennen ihn nicht; das Modell prüft ihn dort nicht.
@@ -94,17 +94,24 @@ structure Stimmperson where
 /-- Fassungsdatum des § 2 (LGBl. Nr. 34/2018). -/
 def fassungStimmrecht : Datum := ⟨2019, 1, 1⟩
 
+/-- § 2 Abs 1 bis 4: Vollendung des 16. Lebensjahres bis `tag`. Ab dem 16. Geburtstag `ja`, am Vortag `offen` (VwGH 95/08/0240 gegen 84/03/0354),
+    früher `nein`. -/
+def sechzehnAm (geburt tag : Datum) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.vollendetAmAnfang geburt tag 16 then .ja
+  else if AustrianLawLean.Grundlagen.Datum.vollendetBisAblauf geburt tag 16 then .offen
+  else .nein
+
 /-- § 2 Abs 1 Satz 2: ehemalige Landesbürger (Staatsbürgerschaft, lit a und b; Alter und Ausschluss nach Satz 1 als Lesart).
     @key 20000076/p2/abs1 -/
 def ehemaligeStimmberechtigt (p : Stimmperson) (stichtag letzterTag : Datum) : Wertung :=
   Wertung.und (Wertung.und p.staatsbuerger
       (auslandsfristLandesbuerger p.vorVerlegungLandesbuerger p.hauptwohnsitzAusland p.verlegung stichtag))
-    (Wertung.und (Wertung.ofBool (sechzehnJahreAm p.geburt letzterTag)) p.ausgeschlossen.nicht)
+    (Wertung.und (sechzehnAm p.geburt letzterTag) p.ausgeschlossen.nicht)
 
 /-- § 2 Abs 1 Satz 1: Landesbürger mit Hauptwohnsitz im Abstimmungsgebiet. -/
 def landesbuergerStimmberechtigt (p : Stimmperson) (letzterTag : Datum) : Wertung :=
   Wertung.und (Wertung.und p.landesbuerger p.hauptwohnsitzImGebiet)
-    (Wertung.und (Wertung.ofBool (sechzehnJahreAm p.geburt letzterTag)) p.ausgeschlossen.nicht)
+    (Wertung.und (sechzehnAm p.geburt letzterTag) p.ausgeschlossen.nicht)
 
 /-- § 2 Abs 1: Stimmrecht bei Verfahren nach der Landesverfassung. `letzterTag` ist der letzte Tag der Eintragungsfrist, der Tag der
     Volksabstimmung oder der Abstimmungstag der Volksbefragung.
@@ -118,26 +125,20 @@ def stimmrechtLand (p : Stimmperson) (stichtag letzterTag : Datum) : Option Wert
 def stimmrechtGemeinde (p : Stimmperson) (stichtag letzterTag : Datum) : Option Wertung :=
   mitFassung fassungStimmrecht stichtag
     (Wertung.und (Wertung.und (Wertung.oder p.landesbuerger p.unionsbuerger) p.hauptwohnsitzImGebiet)
-      (Wertung.und (Wertung.ofBool (sechzehnJahreAm p.geburt letzterTag)) p.ausgeschlossen.nicht))
-
-/-- Alter beim Antrag (Lesart, Abs 2 und 4): ab dem 16. Geburtstag `ja`, am Vortag `offen`, früher `nein`. -/
-def alterBeimAntrag (geburt antrag : Datum) : Wertung :=
-  if AustrianLawLean.Grundlagen.Datum.vollendetAmAnfang geburt antrag 16 then .ja
-  else if AustrianLawLean.Grundlagen.Datum.vollendetBisAblauf geburt antrag 16 then .offen
-  else .nein
+      (Wertung.und (sechzehnAm p.geburt letzterTag) p.ausgeschlossen.nicht))
 
 /-- § 2 Abs 2 Satz 2: ehemalige Landesbürger als Antragsberechtigte; lit a und b bezogen auf den Antragstag, Wählerkartei offen. -/
 def ehemaligeAntragsberechtigt (p : Stimmperson) (antrag : Datum) : Wertung :=
   Wertung.und (Wertung.und p.staatsbuerger
       (auslandsfristLandesbuerger p.vorVerlegungLandesbuerger p.hauptwohnsitzAusland p.verlegung antrag))
-    (Wertung.und (alterBeimAntrag p.geburt antrag) (Wertung.oder p.inWaehlerkartei .offen))
+    (Wertung.und (sechzehnAm p.geburt antrag) (Wertung.oder p.inWaehlerkartei .offen))
 
 /-- § 2 Abs 2: Antragsrecht für Verfahren nach der Landesverfassung. Bei Anträgen aus einer Gemeinde nennt Satz 1 ‚die Bürger der Gemeinde‘, die hier
     nicht gesondert geprüft werden.
     @key 20000076/p2/abs2 -/
 def antragsrechtLand (p : Stimmperson) (antrag : Datum) : Option Wertung :=
   mitFassung fassungStimmrecht antrag
-    (Wertung.oder (Wertung.und (Wertung.und p.landesbuerger p.inWaehlerkartei) (alterBeimAntrag p.geburt antrag))
+    (Wertung.oder (Wertung.und (Wertung.und p.landesbuerger p.inWaehlerkartei) (sechzehnAm p.geburt antrag))
       (ehemaligeAntragsberechtigt p antrag))
 
 /-- § 2 Abs 4: Antragsrecht für Verfahren nach dem Gemeindegesetz.
@@ -145,7 +146,7 @@ def antragsrechtLand (p : Stimmperson) (antrag : Datum) : Option Wertung :=
 def antragsrechtGemeinde (p : Stimmperson) (antrag : Datum) : Option Wertung :=
   mitFassung fassungStimmrecht antrag
     (Wertung.und (Wertung.und (Wertung.oder p.landesbuerger p.unionsbuerger) p.hauptwohnsitzImGebiet)
-      (Wertung.und p.inWaehlerkartei (alterBeimAntrag p.geburt antrag)))
+      (Wertung.und p.inWaehlerkartei (sechzehnAm p.geburt antrag)))
 
 /-- Landesbürgerin mit Hauptwohnsitz im Gebiet, in der Wählerkartei, nicht ausgeschlossen, geboren am 7. März 2011. -/
 def musterLandesbuerger : Stimmperson :=
@@ -167,7 +168,7 @@ theorem unionsbuerger_nicht_land (p : Stimmperson) (s t : Datum) (hs : AustrianL
   generalize auslandsfristLandesbuerger p.vorVerlegungLandesbuerger p.hauptwohnsitzAusland p.verlegung s = a
   generalize p.hauptwohnsitzImGebiet = h
   generalize p.ausgeschlossen = x
-  generalize sechzehnJahreAm p.geburt t = y
+  generalize sechzehnAm p.geburt t = y
   cases a <;> cases h <;> cases x <;> cases y <;> rfl
 
 /-- Beispiel: Unionsbürgerin, Stichtag 1. März 2027: Gemeinde `ja`, Land `nein`. -/
@@ -181,7 +182,7 @@ theorem ausland_nicht_gemeinde (p : Stimmperson) (s t : Datum) (hs : AustrianLaw
   rw [hs, h]
   generalize Wertung.oder p.landesbuerger p.unionsbuerger = a
   generalize p.ausgeschlossen = x
-  generalize sechzehnJahreAm p.geburt t = y
+  generalize sechzehnAm p.geburt t = y
   cases a <;> cases x <;> cases y <;> rfl
 
 /-- Beispiel: Ehemaliger Landesbürger: Land `ja`, Gemeinde `nein`. -/
@@ -193,9 +194,10 @@ theorem stimmrecht_zehn_jahre :
     stimmrechtLand musterAusland ⟨2027, 6, 15⟩ ⟨2027, 8, 1⟩ = some .ja ∧
       stimmrechtLand musterAusland ⟨2027, 6, 16⟩ ⟨2027, 8, 1⟩ = some .nein := by decide +kernel
 
-/-- Altersgrenze: geboren am 7. März 2011: Abstimmung am 6. März 2027 `ja` (mit Ablauf des Tages vollendet), am 5. März `nein`. -/
+/-- Altersgrenze: geboren am 7. März 2011: Abstimmung am 7. März 2027 `ja`, am 6. März `offen` (Vortag des Geburtstags), am 5. März `nein`. -/
 theorem stimmrecht_alter_grenze :
-    stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 6⟩ = some .ja ∧
+    stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 7⟩ = some .ja ∧
+      stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 6⟩ = some .offen ∧
       stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 5⟩ = some .nein := by decide +kernel
 
 /-- Antragsalter: ab dem 16. Geburtstag `ja`, am Vortag `offen`, zwei Tage davor `nein`; ehemalige Landesbürger ohne Wählerkartei sind `offen`. -/
