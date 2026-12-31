@@ -7,10 +7,10 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Volksbefragungsgesetz (LGBl. Nr. 44/1981 ff., Gesetzesnummer 10000146), Gesamtfassung in Kraft am
-31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`). Fassung:
-§ 1 (`LBG40005555`), § 4 (`LBG40005557`), § 6 (`LBG40005559`), § 7 (`LBG40024233`), § 8 (`LBG40024234`), § 9 (`LBG40015816`) (ab 1. Jänner 2014),
+31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
+Fassung: RIS, Gesetzesnummer 10000146, § 1 (`LBG40005555`), § 4 (`LBG40005557`), § 6 (`LBG40005559`), § 7 (`LBG40024233`), § 8 (`LBG40024234`), § 9 (`LBG40015816`) (ab 1. Jänner 2014),
 § 10 (`LBG40005563`), § 12 (`LBG40005565`), § 13 (`LBG40024236`), § 14 (`LBG40024237`), § 19 (`LBG40018509`) (ab 1. Jänner 2017),
-§ 21 (`LBG40024239`), § 22 (`LBG40024240`). Dazu Art 30 Abs 1 und Art 33 des Bgld. L-VG (Verweis, nicht hier modelliert).
+§ 21 (`LBG40024239`), § 22 (`LBG40024240`). Dazu Art 67 des Bgld. L-VG für die Volksbefragung (Verweis, nicht hier modelliert).
 
 Wortlaut (Auszug, geprüft gegen den Gesetzestext der Gesamtfassung):
 * § 1 Abs 2: „Eine Volksbefragung ist anzuordnen, wenn dies mindestens 6 000 zum Landtag wahlberechtigte Bürgerinnen und Bürger verlangen.“
@@ -44,10 +44,10 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 * ‚Innerhalb von zwei Wochen ab Rechtskraft‘ (§ 7 Abs 1) und ‚innerhalb einer Woche vom Tag der Verlautbarung an‘ (§ 19): Lesart,
   der Ausgangstag zählt nicht mit, der letzte Tag liegt 14 beziehungsweise 7 Tage danach (wie § 32 Abs 2 AVG).
 * „Am vierzehnten Tag vor dem Tag der Volksbefragung“ (§ 10): der Abstimmungstag ist genau 14 Tage nach der Kundmachung.
-* Alter „das 16. Lebensjahr vollendet“: vollendet ist es am Tag des 16. Geburtstags. Fällt er auf den 29. Februar, rechnet das Modell
+* Alter ‚das 16. Lebensjahr vollendet‘: vollendet ist es am Tag des 16. Geburtstags; ob ein Geburtstag, der auf den Tag der Abstimmung fällt, schon zählt, ist hier gezählt (Lesart). Fällt er auf den 29. Februar, rechnet das Modell
   mit der Klemmregel des Datumsbausteins (28. Februar). Das ist eine Lesart.
 
-* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. Fällt ein solches Ende auf einen Sonn- oder Feiertag, beurteilt das Modell diesen Fall nicht.
+* Rückwärts gerechnete Fristen (ein Tag oder eine Anzahl Wochen vor einem Ereignis): der Text verschiebt ihr Ende nicht auf einen Werktag, und das Modell verschiebt nicht. 
 
 ## Rechtsprechung
 
@@ -59,7 +59,7 @@ Rechtssatz, den dieses Modul auslegt.
 * Eine Volksbefragung auf Antrag braucht 6 000 wahlberechtigte Antragsteller (§ 4 Abs 1). Die Anordnung muss binnen zwei Wochen
   nach Rechtskraft der Entscheidung erfolgen (§ 7 Abs 1).
 * Der Abstimmungstag ist ein Sonntag oder ein anderer öffentlicher Ruhetag und fällt nie auf einen Wahltag (§ 7 Abs 2 lit a,
-  Abs 3). Ob ein Tag ein öffentlicher Ruhetag ist, ist eine Eingabe; das Modell rechnet nur den Sonntag selbst.
+  Abs 3). Ob ein Tag ein öffentlicher Ruhetag ist und ob eine Wahl stattfindet, sind Eingaben.
 * Stimmberechtigt ist, wer am Abstimmungstag 16 ist und am Stichtag das Landtagswahlrecht hat (§ 8 Abs 1). Zwei verschiedene Zeitpunkte
   sind also zu prüfen, nicht einer.
 * Eine Frage mit ja und nein gleichzeitig gekennzeichnet ist ungültig (§ 14 Abs 1 Z 4); eine Frage ohne Kennzeichnung ebenfalls (Z 3).
@@ -68,6 +68,7 @@ Rechtssatz, den dieses Modul auslegt.
 
 * § 1 Abs 1, 3, 4, § 2, § 2a, § 3, § 5, § 11, § 12, § 12a, § 15 bis § 18, § 20, § 22a, § 22b: Verfahren, Wahlbehörden, Kuverts,
   Stimmkarten und Stimmenzählung nach LTWO 1995 ohne eigene Frist oder Zahl, die dieses Modul rechnet.
+* § 1 Abs 3 Z 2 (Ausschluss von Gemeindeangelegenheiten), § 6 Abs 2 und 3 (Abweisung, Verbesserung), § 14 Abs 1 Z 1, 2 und 5 (nichtamtlicher, beschädigter oder nicht eindeutiger Stimmzettel): nicht modelliert; die Gültigkeit einer Ja-Nein-Frage gibt nur Z 3 und Z 4 wieder.
 * § 6 Abs 1 (Entscheidungsfrist von vier Wochen): ihr Beginn steht nicht im Gesetz; eine Rechnung wäre eine Erfindung.
 * § 9 Abs 1, 2 und § 9 Abs 3 Auflagezeitraum von zehn Tagen: nur der Frist-Anfang ist modelliert.
 * § 13 Abs 3 und 5, § 14 Abs 2 und 3 (mehrere Stimmzettel im Kuvert, leere Kuverts): nicht modelliert.
@@ -88,12 +89,12 @@ def antragZahlReicht (antragsteller : Nat) : Bool := decide (antragsMindestzahl 
 /-- § 7 Abs 1: Die Anordnung ist innerhalb von zwei Wochen ab Rechtskraft der Entscheidung zu erlassen. Lesart: der Tag der
     Rechtskraft zählt nicht mit. -/
 def anordnungRechtzeitig (rechtskraft anordnung : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le anordnung (rechtskraft.plusTage 14)
+  Grundlagen.Datum.le rechtskraft anordnung && Grundlagen.Datum.le anordnung (rechtskraft.plusTage 14)
 
-/-- § 7 Abs 2 lit a und Abs 3: Der Abstimmungstag ist ein Sonntag oder ein öffentlicher Ruhetag. Die Eingabe `feiertag`
-    erfasst die Ruhetage außer dem Sonntag. -/
-def abstimmungstagZulaessig (abstimmung : Grundlagen.Datum) (feiertag : Bool) : Bool :=
-  decide (abstimmung.wochentag = 6) || feiertag
+/-- § 7 Abs 2 lit a und Abs 3: Der Abstimmungstag ist ein Sonntag oder ein öffentlicher Ruhetag und kein Tag, an dem eine Wahl in einen
+    allgemeinen Vertretungskörper stattfindet. Die Eingabe `feiertag` erfasst die Ruhetage außer dem Sonntag, `wahltag` den Wahltag. -/
+def abstimmungstagZulaessig (abstimmung : Grundlagen.Datum) (feiertag wahltag : Bool) : Bool :=
+  (decide (abstimmung.wochentag = 6) || feiertag) && !wahltag
 
 /-- § 7 Abs 2 lit e: Der Stichtag liegt nicht vor der Anordnung. -/
 def stichtagNachAnordnung (anordnung stichtag : Grundlagen.Datum) : Bool :=
@@ -101,7 +102,7 @@ def stichtagNachAnordnung (anordnung stichtag : Grundlagen.Datum) : Bool :=
 
 /-- § 9 Abs 3: Die Stimmliste liegt spätestens am 21. Tag nach der Kundmachung der Anordnung auf. -/
 def stimmlisteRechtzeitig (kundmachung auflage : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le auflage (kundmachung.plusTage 21)
+  Grundlagen.Datum.le kundmachung auflage && Grundlagen.Datum.le auflage (kundmachung.plusTage 21)
 
 /-- § 10: Die Kundmachung erfolgt genau am vierzehnten Tag vor dem Tag der Volksbefragung. -/
 def kundmachungVierzehnTage (kundmachung abstimmung : Grundlagen.Datum) : Bool :=
@@ -127,7 +128,7 @@ def ergebnisEinerFrage (ja nein : Bool) : Option Bool :=
 /-- § 19: Der Einspruch ist innerhalb einer Woche vom Tag der Verlautbarung an einzubringen. Lesart: der Verlautbarungstag zählt
     nicht mit, der letzte Tag ist der siebte danach. -/
 def einspruchRechtzeitig (verlautbarung eingang : Grundlagen.Datum) : Bool :=
-  Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
+  Grundlagen.Datum.le verlautbarung eingang && Grundlagen.Datum.le eingang (verlautbarung.plusTage 7)
 
 /-! ## Sätze und Beispiele -/
 
@@ -138,10 +139,15 @@ theorem beispiel_anordnung_zwei_wochen :
   decide
 
 /-- Der 14. Februar 2027 ist ein Sonntag, der 15. ein Montag. Ein Montag ist ohne Ruhetag kein zulässiger Abstimmungstag. -/
+theorem beispiel_abstimmungstag_wahltag :
+    abstimmungstagZulaessig ⟨2027, 2, 14⟩ false true = false ∧
+    abstimmungstagZulaessig ⟨2027, 2, 14⟩ false false = true := by
+  decide
+
 theorem beispiel_abstimmungstag_sonntag :
-    abstimmungstagZulaessig ⟨2027, 2, 14⟩ false = true ∧
-    abstimmungstagZulaessig ⟨2027, 2, 15⟩ false = false ∧
-    abstimmungstagZulaessig ⟨2027, 2, 15⟩ true = true := by
+    abstimmungstagZulaessig ⟨2027, 2, 14⟩ false false = true ∧
+    abstimmungstagZulaessig ⟨2027, 2, 15⟩ false false = false ∧
+    abstimmungstagZulaessig ⟨2027, 2, 15⟩ true false = true := by
   decide
 
 /-- Der Stichtag am Tag der Anordnung ist zulässig; einer vor der Anordnung nicht. -/
