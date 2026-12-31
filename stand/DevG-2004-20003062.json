@@ -1,0 +1,18 @@
+{
+  "gesetzesnummer": "20003062",
+  "normen": [
+    {
+      "kurz": "DevG 2004",
+      "gesetzesnummer": "20003062",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40118632",
+      "hash": "sha256:9127b693657e73d9fa5bdc9341104e68c96769a3b40733b9c380495c865390e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Inlaender.lean"
+      ]
+    }
+  ]
+}

@@ -37,7 +37,7 @@ Zitat (Wortlaut, RIS):
 ## Geltungsbeginn
 
 Die geltende Fassung des § 1 gilt seit 1. Juli 2010 (RIS: `NOR40118632`); die Fassung von 2004 bis 30. Juni 2010
-(`NOR40047011`) ist nicht gelesen. `inlaenderW` gibt für einen Stichtag davor `offen` aus.
+ist nicht gelesen. `inlaenderW` gibt für einen Stichtag davor `offen` aus.
 
 Ausgewiesen (Definitionen): `inlaender_wohnsitz`.
 -/
