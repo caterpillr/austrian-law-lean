@@ -113,7 +113,10 @@ def Pruefer.fachunternehmen : Pruefer → Bool
 Sachverständige ohne Prüfnummer, Fachunternehmen nur mit ihr. Bis 5. Juni 2017 durften auch früher bestellte Organe weiter
 tätig sein (§ 27 Abs 5 und 6, `altBestellungTraegt`); ein „nein“ ist in dieser Zeit `offen`.
 @key 20000505/p27/abs1
-@key 20000505/p28/abs1/satz1 -/
+@key 20000505/p28/abs1/satz1
+@nicht-modelliert 20000505/p28/abs1/satz2: Aufbau der Prüfnummer (Länderzuordnung und fortlaufende Nummer)
+@nicht-modelliert 20000505/p28/abs1/satz3: Erlaubnis des Magistrats, Kontaktdaten zu verwenden und als Verzeichnis zu veröffentlichen, ohne
+Pflicht und Frist -/
 def einfachePruefung (stichtag : Datum) (w : Pruefer) (pruefnummer : Bool) : Wertung :=
   if Datum.lt stichtag beginnGesetz then .offen
   else match w with
@@ -152,6 +155,8 @@ inductive Befaehigung where
 @key 20000505/p31/abs1
 @key 20000505/p31/abs2
 @key 20000505/p31/abs3/satz1
+@nicht-modelliert 20000505/p31/abs3/satz2: Gleichstellung von Ausbildungsnachweisen aus Mitgliedstaaten der Europäischen Union; ob ihre
+Voraussetzungen (Ausbildung in der EU, Anerkennung, dieselben Rechte) vorliegen, ist eine Anerkennungsfrage
 @nicht-modelliert 20000505/p31/abs4: fehlende Gleichwertigkeit bei Ziviltechnik-Qualifikationen
 @nicht-modelliert 20000505/p31/abs5: Verfahren nach dem Ziviltechnikergesetz -/
 def fachkundig (stichtag : Datum) (b : Befaehigung) (kenntnisseAbs2 : Wertung) : Wertung :=
@@ -238,7 +243,10 @@ def herstellerSchulungSteht (nurHerstellerSchulung ausProduktbereich : Bool) : B
 
 /-- § 28 Abs 7: Ein Messgerät darf am `tag` eingesetzt werden, wenn es vor dem ersten Einsatz geprüft wurde und die letzte Prüfung
 höchstens zwölf Monate zurückliegt. `letztePruefung` = Tag der letzten Prüfung, `none` = noch nie geprüft.
-@key 20000505/p28/abs7/satz1 -/
+@key 20000505/p28/abs7/satz1
+@nicht-modelliert 20000505/p28/abs7/satz2: Prüfung nach dem Stand der Technik, ein unbestimmter Maßstab
+@nicht-modelliert 20000505/p28/abs7/satz3: Anbringen der Messgerätenummer und des nächsten Prüfdatums am Gerät, ohne Frist und ohne eigene
+Rechtsfolge -/
 def messgeraetPruefstand (letztePruefung : Option Datum) (tag : Datum) : Bool :=
   match letztePruefung with
   | none => false
@@ -284,6 +292,7 @@ structure Entzugslage where
 
 /-- § 28 Abs 10 (ausgewiesen: die Sätze darunter werten die Definition an Beispielen aus): Muss die Behörde die Prüfnummer auf Dauer entziehen? Z 3 nur, wenn der Entzug nicht unverhältnismäßig ist, Z 4
 außerdem erst nach der Frist.
+@nicht-modelliert 20000505/p28/abs10/satz1: Einleitung der Entziehungsgründe (Z 1 bis 4)
 @key 20000505/p28/abs10/z1
 @key 20000505/p28/abs10/z2
 @key 20000505/p28/abs10/z3

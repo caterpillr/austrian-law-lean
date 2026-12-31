@@ -410,11 +410,16 @@ example : zusaetzlichZuUeberpruefen .nein .nein .ja .nein = .ja ∧ zusaetzlichZ
 @nicht-modelliert 20000403/p10/abs5: Antrag oder Anzeige in der von der Behörde gesetzten Frist.
 @nicht-modelliert 20000403/p10/abs6: Informationen auf Verlangen.
 @nicht-modelliert 20000403/p12/abs1: Zutritts-, Einsichts- und Auskunftspflichten.
-@nicht-modelliert 20000403/p10/abs7: Schließung mangels Anpassung und ihre Aufhebung; Befugnis der Behörde, nicht Teil dieses Pakets.
-@nicht-modelliert 20000403/p12/abs4: Aufforderung und Anordnung bei konsenswidrigem Betrieb; nicht Teil dieses Pakets.
-@nicht-modelliert 20000403/p12/abs5: Schließung bei offenkundig fehlender Genehmigung; nicht Teil dieses Pakets.
-@nicht-modelliert 20000403/p12/abs6: Maßnahmen bei Gefährdung; nicht Teil dieses Pakets.
-@nicht-modelliert 20000403/p12/abs7: aufschiebende Wirkung dieser Bescheide und Aufhebung der Maßnahmen; nicht Teil dieses Pakets.
+@nicht-modelliert 20000403/p10/abs7: Befugnis und Pflicht der Behörde zur Schließung; ob die Anpassung nach Ablauf der Fristen fehlt und von
+welchen Anlagenteilen eine Verschmutzung ausgeht, ist Feststellung im Einzelfall, die Partei hat keine Frist und keinen Betrag.
+@nicht-modelliert 20000403/p12/abs4: Aufforderung zur Herstellung des rechtmäßigen Zustands und Anordnung von Maßnahmen; Verdacht,
+angemessene Frist und erforderliche Maßnahmen bestimmt die Behörde.
+@nicht-modelliert 20000403/p12/abs5: Schließungspflicht der Behörde bei offenkundig fehlender Genehmigung; die Offenkundigkeit ist eine
+Feststellung, eine Frist oder Zahl enthält der Absatz nicht.
+@nicht-modelliert 20000403/p12/abs6: Maßnahmenpflicht der Behörde bei Gefährdung; die Gefährdung ist eine Wertung, eine Frist oder Zahl
+enthält der Absatz nicht.
+@nicht-modelliert 20000403/p12/abs7: keine aufschiebende Wirkung der Beschwerde gegen diese Bescheide und Aufhebung der Maßnahmen
+„ehestmöglich“, keine rechenbare Frist.
 @nicht-modelliert 20000403/p12/abs8: nachträgliche Vorschreibung von Maßnahmen.
 @nicht-modelliert 20000403/p12/abs9: unverzügliche Meldung und Maßnahmen bei Vorfällen; „unverzüglich“ ist keine rechenbare Frist.
 @nicht-modelliert 20000403/p12/abs9a: Anordnungen der Behörde bei Vorfällen und Verstößen.

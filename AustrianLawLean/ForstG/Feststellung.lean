@@ -19,7 +19,8 @@ Sechsmonatsfrist des § 115 ist eine Pflicht des Waldeigentümers, keine Frist i
 Verlängerung (**Lesart**).
 
 Zitate:
-* **§ 5 Abs 1 ForstG:** „so hat die Behörde von Amts wegen oder auf Antrag eines gemäß § 19 Abs. 1 Berechtigten ein
+* **§ 5 Abs 1 ForstG:** „Bestehen Zweifel, ob“ „eine Grundfläche Wald ist oder“ „ein bestimmter Bewuchs in der Kampfzone des Waldes
+  oder als Windschutzanlage den Bestimmungen dieses Bundesgesetzes unterliegt,“ „so hat die Behörde von Amts wegen oder auf Antrag eines gemäß § 19 Abs. 1 Berechtigten ein
   Feststellungsverfahren durchzuführen.“
 * **§ 5 Abs 2 ForstG:** „Stellt die Behörde fest, dass die Grundfläche zum Zeitpunkt der Antragstellung oder innerhalb der
   vorangegangenen zehn Jahre Wald im Sinne dieses Bundesgesetzes war, so hat sie mit Bescheid auszusprechen, dass es sich bei dieser
@@ -75,7 +76,7 @@ zu § 64 2 Treffer (beide gelesen), zu § 115 keine Treffer beim VwGH und beim O
 
 ## Nicht modelliert
 
-Der Kreis der Antragsberechtigten (§ 19 Abs 1), die Anhörung der Agrarbehörde (§ 5 Abs 3), die Grundsätze der §§ 60 und 61 als Gründe der
+Wer im Einzelnen nach § 19 Abs 1 antragsberechtigt ist (Eingabe in `antragFuehrtZuVerfahren`), die Parteistellung nach § 19 Abs 4, die Anhörung der Agrarbehörde (§ 5 Abs 3), die Grundsätze der §§ 60 und 61 als Gründe der
 Untersagung (Eingabe), die Bewilligungspflicht nach § 62 (Eingabe), Inhalt der Meldung im Einzelnen (Eingabe), wer ein Pflichtbetrieb ist
 (§§ 113, 114).
 
@@ -99,7 +100,20 @@ def inKraftOrgane : Datum := ⟨2002, 6, 1⟩
 /-- § 64 in der geltenden Fassung: erster Tag. -/
 def inKraftStrasse : Datum := ⟨2002, 6, 1⟩
 
-/-! @nicht-modelliert 10010371/p5/abs1: Anlass und Antragsberechtigte des Verfahrens. -/
+/-! ## Anlass und Antrag (§ 5 Abs 1) -/
+
+/-- § 5 Abs 1: Muss die Behörde auf den Antrag hin ein Feststellungsverfahren durchführen? Es braucht Zweifel, ob die Fläche Wald ist
+    (lit a) oder ob ein Bewuchs in der Kampfzone oder als Windschutzanlage unter das Gesetz fällt (lit b), und einen Antragsteller, der
+    nach § 19 Abs 1 berechtigt ist (Waldeigentümer, dinglich oder obligatorisch Berechtigte mit dessen Zustimmung und die weiteren dort
+    Genannten; die Berechtigung ist Eingabe). Ein `nein` sagt nur, dass kein Antrag das Verfahren verlangt: Von Amts wegen kann die
+    Behörde bei Zweifeln dennoch verpflichtet sein.
+    @key 10010371/p5/abs1/satz1
+    @key 10010371/p5/abs1/lita
+    @key 10010371/p5/abs1/litb
+    @key 10010371/p5/abs1/s1/satz1
+    @nicht-modelliert 10010371/p5/abs1/s1/satz2: Parteistellung im Verfahren sinngemäß nach § 19 Abs 4, keine Frist und kein Betrag -/
+def antragFuehrtZuVerfahren (zweifelWald zweifelBewuchs berechtigt : Wertung) : Wertung :=
+  Wertung.und (Wertung.oder zweifelWald zweifelBewuchs) berechtigt
 
 /-! @nicht-modelliert 10010371/p5/abs3: Anhörung der Agrarbehörde. -/
 
@@ -132,7 +146,10 @@ structure Flaeche where
     Wiederbewaldungsauflage hindert das „nicht Wald“ wegen Zeitablaufs (VwGH Ra 2023/10/0438). `antrag` ist der maßgebende Tag
     (Antragstellung, amtswegig die Einleitung, VwGH Ra 2024/10/0119; läuft ein Verfahren zu einem forstpolizeilichen Auftrag, dessen Einleitung,
     VwGH Ro 2014/10/0047, siehe `ForstG.Wald`). `none` vor dem 21. Juni 2013.
-    @key 10010371/p5/abs2/satz2 -/
+    @key 10010371/p5/abs2/satz2
+    @key 10010371/p5/abs2/z1
+    @key 10010371/p5/abs2/z2
+    @key 10010371/p5/abs2/s1 -/
 def feststellung (antrag : Datum) (f : Flaeche) : Option Bescheid :=
   if Datum.lt antrag inKraft then none
   else some (
@@ -176,9 +193,19 @@ structure Anmeldung where
   /-- Ende einer Verlängerung nach § 91 Abs 2 wegen der Witterung, sonst `none`. -/
   verlaengertBis : Option Datum
 
+/-! @nicht-modelliert 10010371/p64/abs1/satz2: Inhalt der Meldung (Fachkräfte, technische Angaben, Baubeginn, Dauer); ob er vorliegt, ist
+    die Eingabe `vollstaendig`. -/
+
+/-! @nicht-modelliert 10010371/p64/abs1/satz3: Lageskizze als Beilage; ob sie vorliegt, ist Teil der Eingabe `vollstaendig`. -/
+
+/-! @nicht-modelliert 10010371/p64/abs2/satz3: § 91 Abs 2 erlaubt, die Frist wegen der Witterung zu verlängern; das Ende der Verlängerung ist
+    die Eingabe `verlaengertBis`. -/
+
 /-- § 64 Abs 2: Stand der Straße am Tag `heute`. Ergeht innerhalb der Frist (sechs Wochen, verlängert nach § 91 Abs 2) keine
     Untersagung, gilt die Errichtung als genehmigt.
-    @key 10010371/p64/abs2/satz2 -/
+    @key 10010371/p64/abs2/satz2
+    @nicht-modelliert 10010371/p64/abs2/satz1: Untersagungsgründe nach den Grundsätzen der §§ 60 und 61 sind Wertungen; ein ergangener
+    Bescheid ist die Eingabe `untersagung` -/
 def stand (a : Anmeldung) (heute : Datum) : Option Strasse :=
   if Datum.lt a.meldung inKraftStrasse then none
   else some (
@@ -229,6 +256,9 @@ def bestellungRechtzeitig (entstehen bestellung : Datum) (antrag : Option Datum)
       | .ja => if lang = .ja then .ja else if langOder = .nein then .nein else .offen
       | .offen => if kurz = .ja then .ja else if langOder = .nein then .nein else .offen)
 
+/-! @nicht-modelliert 10010371/p115/abs1/satz2: Inhalt der Meldung (Dienstbereich, Ausmaß, weitere Bestellungen), ohne Frist und ohne eigene
+    Rechtsfolge. -/
+
 /-- § 115 Abs 1 Satz 1: Ist die Meldung am Tag `meldung` rechtzeitig? Innerhalb eines Monats nach der Bestellung und spätestens drei Tage
     nach Dienstantritt. -/
 def forstorganMeldung (bestellung dienstantritt meldung : Datum) : Option Wertung :=
@@ -242,6 +272,13 @@ def forstorganMeldung (bestellung dienstantritt meldung : Datum) : Option Wertun
       | _, _ => .offen)
 
 /-! ## Sätze -/
+
+/-- Ohne Zweifel und ohne Berechtigung führt ein Antrag nicht zu einem Verfahren; mit beiden schon. -/
+theorem antrag_braucht_zweifel_und_berechtigung :
+    antragFuehrtZuVerfahren .nein .nein .ja = .nein ∧ antragFuehrtZuVerfahren .ja .nein .nein = .nein ∧
+      antragFuehrtZuVerfahren .ja .nein .ja = .ja ∧ antragFuehrtZuVerfahren .nein .ja .ja = .ja ∧
+      antragFuehrtZuVerfahren .offen .nein .ja = .offen := by decide
+
 
 /-- Eine dauernde Rodung ohne Neubewaldung führt zu „nicht Wald“, auch wenn die Fläche im Zeitraum Wald war. -/
 theorem rodung_geht_vor (a : Datum) (w : Wertung) (h : Datum.lt a inKraft = false) :

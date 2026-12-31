@@ -1331,6 +1331,7 @@ import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.Fleischuntersuchung
+import AustrianLawLean.Betraege.ForstG
 import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.GSVG1
 import AustrianLawLean.Betraege.GSVG2

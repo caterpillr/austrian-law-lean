@@ -73,6 +73,35 @@ def inKraft : Datum := ⟨2013, 6, 21⟩
 
 /-! @nicht-modelliert 10010371/p70/abs4: Genehmigung der Satzung; die Genehmigung ist Eingabe. -/
 
+/-! @nicht-modelliert 10010371/p70a/abs1/satz1: Aufzählung der Mindestorgane ohne eigene Rechtsfolge. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs2/satz2: Überschrift der Aufgabenliste („Ihr obliegt insbesondere“). -/
+
+/-! @nicht-modelliert 10010371/p70a/abs2/z1: Aufgabe der Mitgliederversammlung (Satzung und Satzungsänderung); das Zustandekommen rechnet
+    `satzungsaenderung`. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs2/z2: Aufgabe der Mitgliederversammlung (Maßstab und Schlüssel der Kosten), eine nicht abschließende
+    Zuständigkeitsregel ohne gerechnete Folge. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs2/z3: Aufgabe der Mitgliederversammlung (Wahl des Obmanns und weiterer Mitglieder), eine
+    Zuständigkeitsregel; die Mehrheit rechnet `versammlungsbeschluss`. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs2/z4: Aufgabe der Mitgliederversammlung (Gebarungsprüfung und Entlastung), eine Zuständigkeitsregel
+    ohne Zahl und Frist. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs4/satz2: Verweis, dass § 70 Abs 1 und 5 unberührt bleiben; § 70 Abs 5 rechnet `satzungsaenderung`. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs6/satz1: Einleitung der Aufgabenliste des Obmanns. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs6/z1: Vorsitzführung als Zuständigkeit des Obmanns ohne gerechnete Folge. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs6/z2: Vertretung nach außen als Zuständigkeit ohne gerechnete Folge. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs6/s1: Vertretung durch den Stellvertreter bei Verhinderung; die Verhinderung ist eine Tatsache,
+    Rechte und Pflichten gehen über. -/
+
+/-! @nicht-modelliert 10010371/p70a/abs7/satz5: Zulässigkeit von Umlaufbeschlüssen, ohne Voraussetzungen und ohne gerechnete Folge. -/
+
 /-! @nicht-modelliert 10010371/p70a/abs3: Stimmenverhältnis nach dem Kostenschlüssel. -/
 
 /-! @nicht-modelliert 10010371/p70a/abs5: Zulässigkeit von Umlaufbeschlüssen. -/
@@ -110,6 +139,7 @@ def versammlungsbeschluss (tag : Datum) (ja gesamt : Nat) (satzungAbweichend : W
 
 /-- § 70a Abs 7 Satz 3 und 4: Vorstandsbeschluss nach Köpfen. `gesamt`: alle Vorstandsmitglieder; `obmannJa`: Der Obmann stimmt mit Ja.
     `none`: mehr Stimmen als Mitglieder oder Beschluss vor dem 21. Juni 2013.
+    @key 10010371/p70a/abs7/satz2
     @key 10010371/p70a/abs7/satz3
     @key 10010371/p70a/abs7/satz4 -/
 def vorstandsbeschluss (tag : Datum) (ja nein gesamt : Nat) (obmannJa : Bool) : Option Wertung :=

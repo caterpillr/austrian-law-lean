@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 # Forstgesetz 1975: Bannwaldentschädigung, Anzeige und Verjährung bei Luftverunreinigungen (§§ 31, 53 Abs 5, 55)
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer `10010371`:
-§ 31 (`NOR40152122`), seit 21. Juni 2013 (davor `NOR40029322`, seit 1. Juni 2002, mit denselben Abs 1 bis 6, 8 und 11), § 53 (`NOR12132183`), seit 1. Jänner 1988, § 55 (`NOR12132185`), seit 1. Jänner 1976.
+§ 31 (`NOR40152122`), seit 21. Juni 2013 (davor `NOR40029322`, seit 1. Juni 2002, mit denselben Abs 1 bis 6, 8 und 11), § 53 (`NOR12132183`), seit 1. Jänner 1988, § 55 (`NOR12132185`), § 57 (`NOR12132187`), seit 1. Jänner 1976.
 
 ## Geltungsbeginn
 
@@ -62,7 +62,6 @@ keiner zu den Fristen), OGH 0; zu § 55 weder beim VwGH noch beim OGH ein Treffe
 Die Höhe der Entschädigung (§ 31 Abs 4 Satz 1, §§ 4 bis 9 EisbEG), Abs 5, 7, 7a, 9 bis 11; die Haftungsvoraussetzungen des § 53 Abs 1 bis
 4, die Verursachungsvermutung (§ 54), das Verhältnis zum ABGB (§ 56) und die Zuständigkeit (§ 57). Für Bergbauanlagen gelten die §§ 53
 bis 56 nicht (§ 57 Abs 3); das Modell verlangt dafür die Eingabe `bergbauanlage`.
-§ 57 ist in der Gesamtfassung gelesen, seine Dokumentnummer fehlt hier; der Abgleich mit dem RIS meldet eine Änderung des § 57 daher nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,6 +110,9 @@ def inKraft : Datum := ⟨2002, 6, 1⟩
 /-! @nicht-modelliert 10010371/p57/abs1: Ordentlicher Rechtsweg. -/
 
 /-! @nicht-modelliert 10010371/p57/abs2: Gerichtsstand. -/
+
+/-! @nicht-modelliert 10010371/p31/abs4/satz1: Die Höhe der Entschädigung richtet sich nach den §§ 4 bis 9 Abs 1 des
+    Eisenbahnteignungsgesetzes 1954 dem Sinne nach; das ist eine Bewertung im Einzelfall. -/
 
 /-! ## Die Entschädigung für die Bannlegung (§ 31) -/
 

@@ -8,13 +8,18 @@ import AustrianLawLean.Grundlagen.FristendeWerktag
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer `10010371`:
 § 41a (`NOR40256571`), seit 1. Juli 2024.
 
+Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Waldbrand-Pauschaltarifverordnung, BGBl. II Nr. 401/2023,
+Gesetzesnummer `20012458`: § 1 (`NOR40258236`), § 2 (`NOR40258237`), seit 1. Juli 2024.
+
 ## Geltungsbeginn
 
 Die Fristenunterbrechung im Frühjahr 2020 berührt § 41a nicht: er gilt erst seit 2024.
 
-§ 41a ist mit 1. Juli 2024 in Kraft getreten (§ 179 Abs 11 Z 2). Eine Übergangsbestimmung für frühere Brände enthält der Text nicht; die
-Funktionen geben für ein Waldbrandereignis vor diesem Tag `none` (**Lesart**: die neue Kostentragung des Bundes gilt für Brände ab
-Inkrafttreten; was für frühere Brände gilt, ist nicht modelliert).
+§ 41a ist mit 1. Juli 2024 in Kraft getreten (§ 179 Abs 11 Z 2), die Verordnung mit den Pauschaltarifen am selben Tag (§ 2). Eine
+Übergangsbestimmung für frühere Brände enthält der Text nicht; `abgeltung`, `pauschaltarif` und `antragRechtzeitig` nehmen den Brandtag
+als Eingabe und geben für ein Waldbrandereignis vor diesem Tag `none` (**Lesart**: die neue Kostentragung des Bundes gilt für Brände ab
+Inkrafttreten; was für frühere Brände gilt, ist nicht modelliert). `lhAntragRechtzeitig` und `anrufungMoeglich` haben keinen Brandtag
+als Eingabe und prüfen nur den Tag der Mitteilung oder Vorlage.
 
 Zitate:
 * **§ 41a Abs 1 ForstG:** „Der Bund trägt die durch Waldbrandbekämpfungen entstandenen Kosten nach Maßgabe der Bestimmungen der folgenden
@@ -38,6 +43,10 @@ Zitate:
 * **§ 41a Abs 11 ForstG:** „Der Antrag an den Landeshauptmann ist binnen eines Jahres ab der Mitteilung, dass keine gütliche Einigung
   erzielt wurde, zu stellen.“
 
+* **§ 1 Waldbrand-Pauschaltarifverordnung:** „Die Pauschaltarife für die Waldbrandbekämpfungskosten betreffend Kleinbrände,
+  Mittelbrände und Großbrände werden wie folgt festgelegt:“ Die Tabelle steht in `tarifCent`.
+* **§ 2 Waldbrand-Pauschaltarifverordnung:** „Diese Verordnung tritt mit 1. Juli 2024 in Kraft.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -55,28 +64,36 @@ Abgefragt am 31. Dezember 2026 auf der RIS-Webseite nach der Norm „ForstG 1975
 
 ## Nicht modelliert
 
-Die Höhe der Pauschaltarife (Verordnung nach Abs 4), die Höhe der Entschädigung nach Abs 5 und 6, die Angaben und Beilagen nach Abs 10,
+Die Höhe der Entschädigung nach Abs 5 und 6, die Angaben und Beilagen nach Abs 10,
 die gemeinsame Antragstellung mehrerer Rechtsträger (Abs 9 letzter Satz), die Bescheidzuständigkeit nach Abs 11 außer der Jahresfrist und
 die zivilrechtlichen Ansprüche des Bundes (Abs 12).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 41a ForstG (Größe und Art des Waldbrandes, Pauschaltarif oder Kostenabgeltung, Antragsfrist) | `klasse_zwischen_30_ha`, `antrag_nach_frist_nein`
+-- Modultabelle: § 41a ForstG und Waldbrand-Pauschaltarifverordnung (Größe und Art des Waldbrandes, Pauschaltarif in Euro, Kostenabgeltung, Antragsfrist) | `klasse_zwischen_30_ha`, `pauschaltarif_dauer_grenzen`, `antrag_nach_frist_nein`
 
 namespace AustrianLawLean.ForstG.Waldbrandkosten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 41a in der Fassung BGBl. I Nr. 144/2023: erster Tag (§ 179 Abs 11 Z 2). -/
+/-- § 41a in der Fassung BGBl. I Nr. 144/2023 und die Waldbrand-Pauschaltarifverordnung: erster Tag (§ 179 Abs 11 Z 2 ForstG, § 2 der
+    Verordnung).
+    @key 20012458/p2/t1 -/
 def inKraft : Datum := ⟨2024, 7, 1⟩
+
+/-! @nicht-modelliert 10010371/p41a/abs3/s1: Schlussworte „zu unterscheiden ist“ ohne eigenen Inhalt; die drei Unterscheidungen rechnen
+    `klasse`, `art` und `dauer`. -/
 
 /-! @nicht-modelliert 10010371/p41a/abs1: Kostentragung des Bundes als solche und Begriff des Waldbrandes; die Funktionen setzen ein solches Ereignis voraus. -/
 
 /-! @nicht-modelliert 10010371/p41a/abs6: Umfang der Entschädigung für Dienst- und Sachleistungen: Höhe aus Nachweisen. -/
 
 /-! @nicht-modelliert 10010371/p41a/abs10: Angaben und Beilagen des Antrags. -/
+
+/-! @nicht-modelliert 10010371/p41a/abs11/satz3: Die Antragstellung an den Landeshauptmann folgt Abs 9 sinngemäß (wer ihn stellt); eine
+    eigene Rechtsfolge über `antragsteller` hinaus setzt der Satz nicht. -/
 
 /-! @nicht-modelliert 10010371/p41a/abs12: Zivilrechtliche Ansprüche des Bundes. -/
 
@@ -143,13 +160,65 @@ inductive Abgeltung where
   deriving DecidableEq, Repr
 
 /-- § 41a Abs 2, 4 und 5: Pauschaltarif unter 30 Hektar, Kostenersatz nach Abs 5 ab 30 Hektar. `none` für Brände vor dem 1. Juli 2024.
-    @key 10010371/p41a/abs2
-    @key 10010371/p41a/abs4 -/
+    @key 10010371/p41a/abs2 -/
 def abgeltung (brand : Datum) (flaecheM2 : Nat) : Option Abgeltung :=
   if Datum.lt brand inKraft then none
   else some (match klasse flaecheM2 with
     | .extrem => .entschaedigungAbs5
     | k => .pauschaltarif k)
+
+/-! ## Die Höhe des Pauschaltarifs (Abs 3 und 4, Verordnung BGBl. II Nr. 401/2023) -/
+
+/-- § 1 Waldbrand-Pauschaltarifverordnung: die Tabelle in Cent je Waldbrandereignis. `erschwert`: erschwerte Brandbekämpfung (§ 41a
+    Abs 3 Z 2). Für den Extrembrand (`.extrem`) legt die Verordnung keinen Tarif fest (`none`, § 41a Abs 5).
+    @key 20012458/p1/t1 -/
+def tarifCent : Klasse → Dauer → Bool → Option Nat
+  | .klein, _, false => some 120000
+  | .klein, _, true => some 240000
+  | .mittel, .bisEinTag, false => some 500000
+  | .mittel, .ueberEinTag, false => some 2400000
+  | .mittel, .ueberZweiTage, false => some 3600000
+  | .mittel, .bisEinTag, true => some 900000
+  | .mittel, .ueberEinTag, true => some 4800000
+  | .mittel, .ueberZweiTage, true => some 7200000
+  | .gross, .bisEinTag, false => some 2400000
+  | .gross, .ueberEinTag, false => some 2400000
+  | .gross, .ueberZweiTage, false => some 3600000
+  | .gross, .bisEinTag, true => some 4800000
+  | .gross, .ueberEinTag, true => some 4800000
+  | .gross, .ueberZweiTage, true => some 7200000
+  | .extrem, _, _ => none
+
+/-- Was der Kostenträger für ein Waldbrandereignis bekommt. -/
+inductive Tarifbetrag where
+  /-- Pauschaltarif in Cent. -/
+  | betrag (cent : Nat)
+  /-- Ab 30 Hektar: Kosten nach § 41a Abs 5, keine Pauschale. -/
+  | entschaedigungAbs5
+  /-- Die Art des Geländes ist nicht festgestellt. -/
+  | artOffen
+  /-- Das Gelände ist weder als normal noch als erschwert beschrieben (§ 41a Abs 3 Z 2). -/
+  | artNichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 41a Abs 3 und 4 mit § 1 der Verordnung: der Pauschaltarif für ein Waldbrandereignis nach Brandfläche (Quadratmeter), Dauer der
+    Bekämpfung (Minuten) und Art. `none` für Brände vor dem 1. Juli 2024.
+    @key 10010371/p41a/abs3/satz1
+    @key 10010371/p41a/abs4 -/
+def pauschaltarif (brand : Datum) (flaecheM2 minuten : Nat) (a : Art) : Option Tarifbetrag :=
+  if Datum.lt brand inKraft then none
+  else some (
+    let k := klasse flaecheM2
+    let t (erschwert : Bool) : Tarifbetrag :=
+      match tarifCent k (dauer minuten) erschwert with
+      | some c => .betrag c
+      | none => .entschaedigungAbs5
+    match k, a with
+    | .extrem, _ => .entschaedigungAbs5
+    | _, .normal => t false
+    | _, .erschwert => t true
+    | _, .offen => .artOffen
+    | _, .nichtGeregelt => .artNichtGeregelt)
 
 /-! ## Entschädigung bei Eigentumseingriffen (Abs 7) -/
 
@@ -212,9 +281,15 @@ inductive Antragsteller where
   deriving DecidableEq, Repr
 
 /-- § 41a Abs 9 Z 1 bis 3.
+    @key 10010371/p41a/abs9/satz2
     @key 10010371/p41a/abs9/z1
     @key 10010371/p41a/abs9/z2
-    @key 10010371/p41a/abs9/z3 -/
+    @key 10010371/p41a/abs9/z3
+    @key 10010371/p41a/abs9/s1/satz1
+    @nicht-modelliert 10010371/p41a/abs9/s1/satz2: gemeinsamer Antrag mehrerer Kostenträger mit einem Zustellungsbevollmächtigten, der den
+    Tarif nach der Beteiligung aufteilt; die Aufteilung hängt an der Beteiligung im Einzelfall und ist eine Verfahrenspflicht ohne
+    gerechnete Folge
+    @nicht-modelliert 10010371/p41a/abs9/s1/satz3: Antragsberechtigt für die Entschädigung nach Abs 6 und 7 ist der Verpflichtete -/
 def antragsteller : Feuerwehr → Antragsteller
   | .freiwillige => .feuerwehrOderGemeinde
   | .beruf => .gemeinde
@@ -236,6 +311,37 @@ theorem klasse_extrem_gdw (a : Nat) : klasse a = .extrem ↔ 300000 ≤ a := by
 theorem klasse_zwischen_30_ha :
     klasse 2999 = .klein ∧ klasse 3000 = .mittel ∧ klasse 30000 = .mittel ∧ klasse 30001 = .gross ∧
       klasse 299999 = .gross ∧ klasse 300000 = .extrem := by decide
+
+/-- Die Tarifstufen an den Grenzen von 24 und 48 Stunden, für einen Mittelbrand in flachem Gelände: 1440 Minuten gehören zur ersten,
+    1441 zur zweiten, 2880 zur zweiten und 2881 zur dritten Stufe. -/
+theorem pauschaltarif_dauer_grenzen :
+    pauschaltarif ⟨2026, 7, 1⟩ 10000 1440 .normal = some (.betrag 500000) ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 10000 1441 .normal = some (.betrag 2400000) ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 10000 2880 .normal = some (.betrag 2400000) ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 10000 2881 .normal = some (.betrag 3600000) := by decide +kernel
+
+/-- Der Tarif ändert sich nie mit der Dauer beim Kleinbrand. -/
+theorem kleinbrand_tarif_ohne_dauer (a b : Dauer) (e : Bool) : tarifCent .klein a e = tarifCent .klein b e := by
+  cases e <;> rfl
+
+/-- Jede Stelle der Tabelle. -/
+theorem pauschaltarif_tabelle :
+    [Klasse.klein, .mittel, .gross, .extrem].map (fun k =>
+      [Dauer.bisEinTag, .ueberEinTag, .ueberZweiTage].map (fun d => [tarifCent k d false, tarifCent k d true])) =
+    [ [[some 120000, some 240000], [some 120000, some 240000], [some 120000, some 240000]],
+      [[some 500000, some 900000], [some 2400000, some 4800000], [some 3600000, some 7200000]],
+      [[some 2400000, some 4800000], [some 2400000, some 4800000], [some 3600000, some 7200000]],
+      [[none, none], [none, none], [none, none]] ] := by decide
+
+/-- Ab 30 Hektar, vor dem 1. Juli 2024, bei offener und bei nicht geregelter Art. -/
+theorem pauschaltarif_sonderfaelle :
+    pauschaltarif ⟨2026, 7, 1⟩ 300000 100 .normal = some .entschaedigungAbs5 ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 299999 100 .erschwert = some (.betrag 4800000) ∧
+      pauschaltarif ⟨2024, 6, 30⟩ 10000 100 .normal = none ∧
+      pauschaltarif ⟨2024, 7, 1⟩ 10000 100 .normal = some (.betrag 500000) ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 10000 100 .offen = some .artOffen ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 10000 100 .nichtGeregelt = some .artNichtGeregelt ∧
+      pauschaltarif ⟨2026, 7, 1⟩ 2999 100 .erschwert = some (.betrag 240000) := by decide +kernel
 
 /-- Die Dauerstufen an den Grenzen von 24 und 48 Stunden. -/
 theorem waldbrand_dauer_grenzen :

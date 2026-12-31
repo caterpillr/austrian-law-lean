@@ -445,6 +445,19 @@
       "dateien": [
         "AustrianLawLean/ForstG/Genossenschaft.lean"
       ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12132187",
+      "hash": "sha256:77bd6485399367db75b2b7a6e254569de4d6c1c9f402c6c8cff6fd98bb55ab23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Fristen.lean"
+      ]
     }
   ],
   "judikatur": [

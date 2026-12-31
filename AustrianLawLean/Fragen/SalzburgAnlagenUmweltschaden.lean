@@ -16,38 +16,38 @@ namespace AustrianLawLean.Fragen.SalzburgAnlagenUmweltschaden
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SbgUIG
 
-/-- **Frage:** Sie planen in Salzburg einen Stall mit genau 40 000 Plätzen für Geflügel. Gelten für ihn die Regeln für große
-Industrieanlagen?
+/-- **Frage:** Sie planen in Salzburg einen Stall mit genau 40 000 Plätzen für Geflügel. Gelten für ihn die Salzburger Regeln für große
+Anlagen (IPPC-Anlagen)?
     **Antwort:** Das ist offen. § 1 Abs 1 lit b verlangt mehr als 40 000 Plätze; lit f verweist aber auch auf die EU-Verordnung über das
-Schadstofffreisetzungsregister, die 40 000 Plätze nennt. Soweit Bundesrecht gilt, ist der Abschnitt nicht anzuwenden (§ 1 Salzburger
+Schadstofffreisetzungsregister, die 40 000 Plätze nennt. Die Salzburger Regeln gelten nur, soweit das Land zuständig ist und nicht der Bund (§ 1 Salzburger
 UUIG). -/
 theorem frage_gefluegel : Anlagen.erfasstNachAbs1 (.gefluegel 40000) = .offen := by decide
 
-/-- **Frage:** Sie erweitern in Salzburg eine große Feuerungsanlage um einen Teil, der für sich allein 50 Megawatt leistet. Brauchen Sie
-eine Genehmigung?
+/-- **Frage:** Sie erweitern in Salzburg eine große Feuerungsanlage, für die das Land zuständig ist (keine gewerbliche Betriebsanlage),
+um einen Teil, der für sich allein 50 Megawatt leistet. Brauchen Sie eine Genehmigung?
     **Antwort:** Ja. Eine Erweiterung, die für sich die Schwelle erreicht, ist immer wesentlich und braucht eine Genehmigung
-(§§ 2 Z 2 und 3 Abs 1 Salzburger UUIG). Das gilt nicht, soweit die Anlage unter Bundesrecht fällt (§ 1 Abs 2). -/
+(§§ 2 Z 2 und 3 Abs 1 Salzburger UUIG). Gewerbliche Betriebsanlagen regelt der Bund, dafür gilt das nicht (§ 1 Abs 2). -/
 theorem frage_erweiterung :
     Anlagen.aenderung (Anlagen.aenderungErreicht (.feuerung 50000)) .offen .offen = .genehmigung := by decide
 
-/-- **Frage:** Sie ändern in Salzburg an einer großen Anlage etwas, das die Umwelt berühren kann, aber keine wesentliche Änderung ist. Müssen
+/-- **Frage:** Sie ändern in Salzburg an einer großen Geflügel- oder Schweinehaltung (oder einer anderen IPPC-Anlage, für die das Land zuständig ist) etwas, das die Umwelt berühren kann, aber keine wesentliche Änderung ist. Müssen
 Sie das melden?
     **Antwort:** Ja. Sie müssen die Änderung spätestens vier Wochen vorher bei der Bezirksverwaltungsbehörde anzeigen (§ 3 Abs 2
-Salzburger UUIG). Das gilt nicht, soweit die Anlage unter Bundesrecht fällt (§ 1 Abs 2). -/
+Salzburger UUIG). Gewerbliche Betriebsanlagen regelt der Bund, dafür gilt das nicht (§ 1 Abs 2). -/
 theorem frage_sbg_aenderungsanzeige : Anlagen.aenderung .nein .nein .ja = .anzeige := by decide
 
-/-- **Frage:** Die Behörde legt in Salzburg den Antrag für eine große Anlage ab 2. März 2026 sechs Wochen auf. Sie geben Ihre Stellungnahme erst am
+/-- **Frage:** Die Behörde legt in Salzburg den Antrag für eine große Schweinehaltung (oder eine andere IPPC-Anlage, für die das Land zuständig ist) ab 2. März 2026 sechs Wochen auf. Sie geben Ihre Stellungnahme erst am
 14. April 2026 persönlich bei der Behörde ab. Ist das noch rechtzeitig?
-    **Antwort:** Nein. Die sechs Wochen endeten am 13. April 2026 (§ 4 Abs 4 und 7 Salzburger UUIG). -/
+    **Antwort:** Nein. Die sechs Wochen endeten am 13. April 2026 (§ 4 Abs 4 und 7 Salzburger UUIG). Bei Betriebsanlagen, die der Bund regelt, gelten diese Fristen nicht (§ 1 Abs 2). -/
 theorem frage_stellungnahme : Anlagen.stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Sie betreiben in Salzburg eine große Anlage und schicken den Jahresbericht für 2025 am 15. Mai 2026. Ist das rechtzeitig?
-    **Antwort:** Nein. Der Bericht muss seit 2021 bis 30. April des Folgejahres vorliegen (§ 12 Abs 2 Salzburger UUIG). Das gilt nicht, soweit die Anlage unter Bundesrecht fällt (§ 1 Abs 2). -/
+/-- **Frage:** Sie betreiben in Salzburg eine große Geflügel- oder Schweinehaltung (oder eine andere IPPC-Anlage, für die das Land zuständig ist) und schicken den Jahresbericht für 2025 am 15. Mai 2026. Ist das rechtzeitig?
+    **Antwort:** Nein. Der Bericht muss seit 2021 bis 30. April des Folgejahres vorliegen (§ 12 Abs 2 Salzburger UUIG). Gewerbliche Betriebsanlagen regelt der Bund, dafür gilt das nicht (§ 1 Abs 2). -/
 theorem frage_bericht : Anlagen.berichtRechtzeitig 2025 ⟨2026, 5, 15⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Sie betreiben in Salzburg eine große Anlage ohne die nötige Genehmigung. Kann die Strafe beim ersten Mal 30 000 Euro betragen?
+/-- **Frage:** Sie betreiben in Salzburg eine große Geflügel- oder Schweinehaltung (oder eine andere IPPC-Anlage, für die das Land zuständig ist) ohne die nötige Genehmigung. Kann die Strafe beim ersten Mal 30 000 Euro betragen?
     **Antwort:** Nein. Beim ersten Mal sind es höchstens 20 000 Euro, im Wiederholungsfall höchstens 35 000 Euro; ist die Tat gerichtlich
-strafbar, gibt es keine Verwaltungsstrafe (§ 15 Abs 1 und 2 Salzburger UUIG). Das gilt nicht, soweit die Anlage unter Bundesrecht fällt (§ 1 Abs 2). -/
+strafbar, gibt es keine Verwaltungsstrafe (§ 15 Abs 1 und 2 Salzburger UUIG). Gewerbliche Betriebsanlagen regelt der Bund, dafür gilt das nicht (§ 1 Abs 2). -/
 theorem frage_strafe_anlage :
     Strafen.strafe15 ⟨2026, 1, 1⟩ .ohneGenehmigung .nein .nein = .rahmen 20000 6 ∧
       Strafen.strafe15 ⟨2026, 1, 1⟩ .ohneGenehmigung .nein .ja = .rahmen 35000 6 := by decide +kernel

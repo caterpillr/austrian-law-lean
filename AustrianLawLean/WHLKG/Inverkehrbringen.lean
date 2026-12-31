@@ -33,6 +33,22 @@ Zitate (wörtlich, gekürzt mit […]):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Unionsrecht (Ökodesign)
+
+Für viele der Geräte, für die die §§ 4 und 5 Werte nennen, gibt es Durchführungsmaßnahmen zur Richtlinie 2009/125/EG, die nach § 11b
+ergänzende Rechtsvorschriften zum Gesetz sind (am Text der EU-Fassung in CELLAR gelesen, 31. Dezember 2026):
+
+* Verordnung (EU) 2015/1185: Festbrennstoff-Einzelraumheizgeräte bis 50 kW (nicht für nicht-holzartige Biomasse); Anforderungen ab
+  1. Jänner 2022 (Art 1 und 3).
+* Verordnung (EU) 2015/1189: Festbrennstoffkessel bis 500 kW; Anforderungen ab 1. Jänner 2020 (Art 1 und 3).
+* Verordnung (EU) Nr. 813/2013: Raum- und Kombiheizgeräte bis 400 kW, ohne Festbrennstoffe; Zeitplan ab 26. September 2015 (Art 1
+  und 3).
+* Verordnung (EU) Nr. 814/2013: Warmwasserbereiter und Warmwasserspeicher; Zeitplan ab 26. September 2015 (Art 1 und 3).
+
+Art 6 der Richtlinie 2009/125/EG: Die Mitgliedstaaten dürfen das Inverkehrbringen eines Produkts, das der Durchführungsmaßnahme
+entspricht und die CE-Kennzeichnung trägt, nicht unter Berufung auf Ökodesign-Anforderungen zu Parametern behindern, die die Maßnahme
+erfasst. Ob die Werte der §§ 4 und 5 für solche Geräte daneben gelten, prüft das Modell nicht.
+
 ## Geltungsbeginn
 
 §§ 4 bis 6 und 10 gelten in der modellierten Fassung seit dem 5. Juni 2016, §§ 7, 11, 11d und 11f seit dem 19. Dezember 2017. Die
@@ -401,6 +417,7 @@ oder 30 % (automatisch) der Nennwärmeleistung, bei Holzpellets unter 8 kW bei 2
 `herstellerangabe`, für Gas und handbeschickte Geräte unter 8 kW `nichtNachzuweisen`.
 @key 20000505/p6/abs2
 @key 20000505/p6/abs3/z1
+@nicht-modelliert 20000505/p6/abs3/satz1: Einleitung der Aufzählung für feste Brennstoffe
 @nicht-modelliert 20000505/p6/abs1: Prüfverfahren nach den Regeln der Technik
 @nicht-modelliert 20000505/p6/abs3/z2: Ablauf der Abbrandperioden und Messzeiten (nur der Teillastnachweis in `nachzuweisen`)
 @nicht-modelliert 20000505/p6/abs3/z3: Messzeiten und Staubmittel bei automatischer Beschickung; die Pufferspeicherausnahme für die Emissionen und der Teillastnachweis stehen in `nachzuweisen`; die Ausnahme für die Wirkungsgrade und die Angabe auf Typenschild und Dokumentation (letzter Satz) fehlen
@@ -657,9 +674,25 @@ structure Puffer where
 Die Schranke „unter 50 kW“ liest das Modell nur auf automatisch beschickte Geräte.
 @key 20000505/p10/abs1/z6
 @key 20000505/p11/abs1/z10
+@nicht-modelliert 20000505/p11/abs1/satz1: Anbringung des Typenschilds; welche Angaben neben dem Pufferhinweis darauf stehen, ist eine Liste
+ohne Zahl und Frist
+@nicht-modelliert 20000505/p11/abs1/z1: Angabe auf dem Typenschild (Name und Firmensitz)
+@nicht-modelliert 20000505/p11/abs1/z2: Angabe auf dem Typenschild (Type und Handelsbezeichnung)
+@nicht-modelliert 20000505/p11/abs1/z3: Angabe auf dem Typenschild (Herstellnummer und Baujahr)
+@nicht-modelliert 20000505/p11/abs1/z4: Angabe auf dem Typenschild (Nennwärmeleistung und Wärmeleistungsbereich)
+@nicht-modelliert 20000505/p11/abs1/z5: Angabe auf dem Typenschild (Brennstoffwärmeleistung bei Nennlast)
+@nicht-modelliert 20000505/p11/abs1/z6: Angabe auf dem Typenschild (zulässige Brennstoffe)
+@nicht-modelliert 20000505/p11/abs1/z7: Angabe auf dem Typenschild (Betriebsdruck)
+@nicht-modelliert 20000505/p11/abs1/z8: Angabe auf dem Typenschild (Betriebstemperatur)
+@nicht-modelliert 20000505/p11/abs1/z9: Angabe auf dem Typenschild (Elektroanschluss und Leistungsaufnahme)
 @key 20000505/p11/abs2
+@nicht-modelliert 20000505/p10/abs1/satz1: Pflicht, eine deutschsprachige technische Dokumentation beizufügen; Inhalt nach Z 1 bis 6
+@nicht-modelliert 20000505/p10/abs1/z1: Inhalt der Dokumentation (Betriebs- und Wartungsanleitung), eine Vorgabe ohne Zahl und Frist
+@nicht-modelliert 20000505/p10/abs1/z2: Inhalt der Dokumentation (Prüfstelle und Prüfbericht oder Bestätigung nach § 7 Abs 3 oder 4)
+@nicht-modelliert 20000505/p10/abs1/z3: Inhalt der Dokumentation (benannte Stelle und Konformitätsnachweis nach § 7 Abs 2)
+@nicht-modelliert 20000505/p10/abs1/z4: Inhalt der Dokumentation (Emissionswerte laut Prüfbericht); die Werte selbst rechnet `emission`
+@nicht-modelliert 20000505/p10/abs1/z5: Inhalt der Dokumentation (Wirkungsgrade); die Anforderungen selbst rechnet `wirkungsgrad`
 @nicht-modelliert 20000505/p10/abs2: Inhalt der Angaben bei wesentlichen Bauteilen
-@nicht-modelliert 20000505/p10/abs3: Aufbewahrung für die Dauer des Betriebs, ohne Zahl
 @nicht-modelliert 20000505/p11/abs3: entfallen
 @nicht-modelliert 20000505/p11/abs4: entfallen
 @nicht-modelliert 20000505/p11/abs5: entfallen -/
@@ -758,7 +791,8 @@ modelliert.
 @nicht-modelliert 20000505/p11f/abs3: Pflichten zur Energiekennzeichnung nach Unionsrecht
 @nicht-modelliert 20000505/p11f/abs4: Pflichten zur Energiekennzeichnung nach Unionsrecht
 @nicht-modelliert 20000505/p11f/abs5: Pflichten zur Energiekennzeichnung nach Unionsrecht
-@nicht-modelliert 20000505/p11f/abs6: Aufbewahrung und Vorlage des Datenblatts durch die Betreiberin oder den Betreiber, ohne Dauer und Frist
+@nicht-modelliert 20000505/p11f/abs6: Aufbewahrung und Vorlage des Datenblatts durch die Betreiberin oder den Betreiber, ohne Dauer und Frist;
+die Pflicht steht in der Zeile der Seite Aufbewahrung
 @nicht-modelliert 20000505/p11f/abs7: Pflichten zur Energiekennzeichnung nach Unionsrecht
 @nicht-modelliert 20000505/p11f/abs8: Pflichten zur Energiekennzeichnung nach Unionsrecht
 @nicht-modelliert 20000505/p11f/abs9: Pflichten zur Energiekennzeichnung nach Unionsrecht -/
@@ -774,5 +808,23 @@ theorem etikett_kuerzer :
     bereithaltenEtikett ⟨2020, 5, 10⟩ ⟨2025, 5, 11⟩ = .endetNachDiesemAbsatz ∧
     bereithalten ⟨2020, 5, 10⟩ ⟨2025, 5, 11⟩ = .besteht := by
   decide
+
+/-! ## Aufbewahrung der technischen Dokumentation (§ 10 Abs 3) -/
+
+/-- § 10 Abs 3: Die technische Dokumentation ist für die Dauer des Betriebs der Heizungsanlage aufzubewahren. `besteht`, solange
+die Anlage am Tag `tag` betrieben wird (`betrieb`); eine Jahreszahl nennt das Gesetz nicht. Wen die Pflicht trifft, sagt der
+Absatz nicht; dass es die Betreiberin oder der Betreiber ist, ist eine Lesart. Nach dem Ende des Betriebs sagt die Bestimmung
+nichts mehr (`endetNachDiesemAbsatz`).
+@key 20000505/p10/abs3 -/
+def dokumentationAufbewahren (betrieb : Wertung) : Haltepflicht :=
+  match betrieb with
+  | .ja => .besteht
+  | .nein => .endetNachDiesemAbsatz
+  | .offen => .offen
+
+/-- Im Betrieb besteht die Pflicht, danach nicht mehr aus dieser Bestimmung. -/
+theorem dokumentation_dauer_des_betriebs :
+    dokumentationAufbewahren .ja = .besteht ∧ dokumentationAufbewahren .nein = .endetNachDiesemAbsatz ∧
+      dokumentationAufbewahren .offen = .offen := by decide
 
 end AustrianLawLean.WHLKG.Inverkehrbringen

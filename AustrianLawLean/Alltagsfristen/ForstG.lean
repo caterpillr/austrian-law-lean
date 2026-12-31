@@ -6,17 +6,17 @@ import AustrianLawLean.ForstG.Rodungsanmeldung
 import AustrianLawLean.ForstG.Waldbrandkosten
 
 /-!
-# Fristen im Forstrecht (§§ 17a, 31, 41a, 53, 64, 92 ForstG)
+# Fristen im Forstrecht (§§ 17a, 31, 41a, 53, 55, 64, 92 ForstG)
 
 Die Zeilen dieses Gesetzes auf der Seite Fristen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Fristen im Forstrecht (§§ 17a, 31, 41a, 53, 64, 92 ForstG) | `forstg_uebersichtsfristen`, `forstg_uebersichtsfristen_verfahren`
+-- Modultabelle: Übersichtsseite Fristen: Fristen im Forstrecht (§§ 17a, 31, 41a, 53, 55, 64, 92 ForstG) | `forstg_uebersichtsfristen`, `forstg_uebersichtsfristen_verfahren`
 
 namespace AustrianLawLean.Alltagsfristen.ForstG
 
-open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
+open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei Zusatz)
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
@@ -32,6 +32,8 @@ inductive Zeile where
   | bannwaldGericht
   /-- § 53 Abs 5. -/
   | waldschadenAnzeige
+  /-- § 55 Abs 1. -/
+  | waldschadenVerjaehrung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
@@ -41,6 +43,11 @@ def dauer : Zeile → Dauer
   | .forststrasseMeldung => .wochen 6
   | .bannwaldGericht => .jahre 1
   | .waldschadenAnzeige => .monate 3
+  | .waldschadenVerjaehrung => .jahre 3
+
+def zusatz : Zeile → Zusatz
+  | .waldschadenVerjaehrung => .hoechstens (.jahre 30)
+  | _ => .keiner
 
 def beginn : Zeile → Beginn
   | .faellungsbewilligung => .rechtskraft
@@ -49,6 +56,7 @@ def beginn : Zeile → Beginn
   | .forststrasseMeldung => .rueckwaertsGewollterBeginn
   | .bannwaldGericht => .rechtskraft
   | .waldschadenAnzeige => .kenntnisSchaden
+  | .waldschadenVerjaehrung => .kenntnisSchaden
 
 def frei : Zeile → Frei
   | .faellungsbewilligung => .keine
@@ -57,6 +65,7 @@ def frei : Zeile → Frei
   | .forststrasseMeldung => .offen
   | .bannwaldGericht => .ohneHeiligabend
   | .waldschadenAnzeige => .ohneHeiligabend
+  | .waldschadenVerjaehrung => .ohneHeiligabend
 
 /-- Letzter Tag gültig, Tag danach nicht mehr. -/
 theorem forstg_uebersichtsfristen :
@@ -68,8 +77,11 @@ theorem forstg_uebersichtsfristen :
     AustrianLawLean.ForstG.Rodungsanmeldung.anmeldung AustrianLawLean.ForstG.Rodungsanmeldung.beispiel ⟨2027, 3, 3⟩ =
       some .erloschen := by decide +kernel
 
-/-- Fristen der §§ 31, 41a, 53 und 64: letzter Tag rechtzeitig, der Tag danach nicht. -/
+/-- Fristen der §§ 31, 41a, 53, 55 und 64: letzter Tag rechtzeitig, der Tag danach nicht. -/
 theorem forstg_uebersichtsfristen_verfahren :
+    dauer .waldbrandAntrag = .monate 6 ∧ dauer .forststrasseMeldung = .wochen 6 ∧ dauer .bannwaldGericht = .jahre 1 ∧
+    dauer .waldschadenAnzeige = .monate 3 ∧ dauer .waldschadenVerjaehrung = .jahre 3 ∧
+    zusatz .waldschadenVerjaehrung = .hoechstens (.jahre 30) ∧
     AustrianLawLean.ForstG.Waldbrandkosten.antragRechtzeitig ⟨2026, 7, 10⟩ ⟨2026, 7, 12⟩ ⟨2027, 1, 12⟩ = some .ja ∧
     AustrianLawLean.ForstG.Waldbrandkosten.antragRechtzeitig ⟨2026, 7, 10⟩ ⟨2026, 7, 12⟩ ⟨2027, 1, 13⟩ = some .nein ∧
     AustrianLawLean.ForstG.Feststellung.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja ∧
@@ -79,6 +91,10 @@ theorem forstg_uebersichtsfristen_verfahren :
     AustrianLawLean.ForstG.Fristen.nichtVerlorenUndUnverjaehrt false AustrianLawLean.ForstG.Fristen.beispielSpaet none
       ⟨2027, 1, 4⟩ .nein = some .nein ∧
     AustrianLawLean.ForstG.Fristen.nichtVerlorenUndUnverjaehrt false AustrianLawLean.ForstG.Fristen.beispielRechtzeitig none
-      ⟨2027, 1, 4⟩ .nein = some .ja := by decide +kernel
+      ⟨2027, 1, 4⟩ .nein = some .ja ∧
+    AustrianLawLean.ForstG.Fristen.unverjaehrt (some ⟨2026, 3, 10⟩) none ⟨2029, 3, 12⟩ .nein = .ja ∧
+    AustrianLawLean.ForstG.Fristen.unverjaehrt (some ⟨2026, 3, 10⟩) none ⟨2029, 3, 13⟩ .nein = .nein ∧
+    AustrianLawLean.ForstG.Fristen.unverjaehrt none (some ⟨2021, 3, 9⟩) ⟨2051, 3, 9⟩ .nein = .ja ∧
+    AustrianLawLean.ForstG.Fristen.unverjaehrt none (some ⟨2021, 3, 9⟩) ⟨2051, 3, 10⟩ .nein = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.ForstG
