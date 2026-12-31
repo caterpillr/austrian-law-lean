@@ -1,0 +1,66 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000302",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. LSRG",
+      "gesetzesnummer": "20000302",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005486",
+      "hash": "sha256:5ab6a299b3a96701cca6add4903e044e57772381f5582b07b120bb939ac92f76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLSRG/Landessanitaetsrat.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LSRG",
+      "gesetzesnummer": "20000302",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40005489",
+      "hash": "sha256:21487c9080389b15a2e1079488c51da1e08881da374e0bfd6ac82a3168383436",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLSRG/Landessanitaetsrat.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LSRG",
+      "gesetzesnummer": "20000302",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40005490",
+      "hash": "sha256:0fd0c9348668c8b0d26d0ddcbf36b37bbb7f54d25a3811ab6e2cb28178709b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLSRG/Landessanitaetsrat.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LSRG",
+      "gesetzesnummer": "20000302",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40005493",
+      "hash": "sha256:1114deb38389dc5009d1894b93a98700e26fc0ed00cf38d2b468f90dcc397645",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLSRG/Landessanitaetsrat.lean"
+      ]
+    }
+  ]
+}
