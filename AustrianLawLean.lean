@@ -461,6 +461,7 @@ import AustrianLawLean.Alltagsfristen.BgldWEG
 import AustrianLawLean.Alltagsfristen.BStatG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.BSVG1
+import AustrianLawLean.Alltagsfristen.BSVG2
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -611,6 +612,7 @@ import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.BSVG1
+import AustrianLawLean.Altersgrenzen.BSVG2
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.GSVG1
 import AustrianLawLean.Altersgrenzen.GSVG3
@@ -1338,6 +1340,7 @@ import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.BgldKAG
 import AustrianLawLean.Betraege.BgldLBetrG
 import AustrianLawLean.Betraege.BSVG1
+import AustrianLawLean.Betraege.BSVG2
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1670,9 +1673,14 @@ import AustrianLawLean.BStMG.Vignette
 import AustrianLawLean.BStMG.VignetteAuslegung
 import AustrianLawLean.BSVG.Ausnahmen
 import AustrianLawLean.BSVG.BeginnEnde
+import AustrianLawLean.BSVG.BeitraegeWeitere
 import AustrianLawLean.BSVG.Beitrag
 import AustrianLawLean.BSVG.Beitragsgrundlage
+import AustrianLawLean.BSVG.Einheitswert
+import AustrianLawLean.BSVG.Eintreibung
+import AustrianLawLean.BSVG.Faelligkeit
 import AustrianLawLean.BSVG.Freiwillig
+import AustrianLawLean.BSVG.Grundlage
 import AustrianLawLean.BSVG.Meldung
 import AustrianLawLean.BSVG.Pflicht
 import AustrianLawLean.BTVG.Gesetzeskopf
@@ -2686,6 +2694,7 @@ import AustrianLawLean.Fragen.Bauen
 import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
+import AustrianLawLean.Fragen.Bauernrueckstaende
 import AustrianLawLean.Fragen.Bauernversicherung
 import AustrianLawLean.Fragen.Baulaerm
 import AustrianLawLean.Fragen.Baumschutz

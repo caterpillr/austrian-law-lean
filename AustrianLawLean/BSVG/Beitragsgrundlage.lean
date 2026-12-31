@@ -3,7 +3,7 @@ import AustrianLawLean.GSVG.Beitragsgrundlage
 /-!
 # Pflichtversicherung und Beitragsgrundlage der Bäuerinnen und Bauern (§§ 2, 23 BSVG)
 
-Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. BSVG § 2 (`NOR40264412`), § 23 (`NOR40225019`);
+Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008431`. BSVG § 2 (`NOR40264412`), § 23 (`NOR40225019`);
 Verordnung BGBl. II Nr. 263/2025, Art. 1 § 5 (`NOR40272992`) und § 6 (`NOR40272993`). Die Fassungen von § 2 und
 § 23 ab 1. Jänner 2027 lauten im RIS gleich (Abfrage mit Stichtag 1. Jänner 2027); die Beitragssätze ab 2027 stehen in
 `BSVG.Beitrag`. Die Höchstbeitragsgrundlage kommt aus dem GSVG (`GSVG.Beitragsgrundlage`).
@@ -172,6 +172,45 @@ bei Option ist in `BSVG.Beitrag` modelliert.
   Flächenmeldung), Abs 5 (Wirksamkeit von Änderungen des Einheitswertes), Abs 4a Z 1 (Fälle ohne Versicherungswert).
 * Die Fristen der Option (30. April) und der Widerruf; die Wirkung des Einheitswertes der Hauptfeststellung.
 
+Vieles davon steht in `BSVG.Einheitswert`, `BSVG.Grundlage` und `BSVG.BeitraegeWeitere`.
+
+@nicht-modelliert 20013024/art1p6/t1/satz1: Einleitung der festen Beträge 2026
+@nicht-modelliert 20013024/art1p6/z4: Betrag 2026 zu § 23 Abs. 10a, rechnet `BSVG.Grundlage.mindest10a`
+@nicht-modelliert 20013024/art1p6/z5: Betrag 2026 zu § 23a, rechnet `BSVG.Grundlage.teilGrundlageMal100`
+@nicht-modelliert 20013024/art1p6/z6: Betrag 2026 zu § 30 Abs. 7, rechnet `BSVG.BeitraegeWeitere.beitragsgrundlageTag`
+@nicht-modelliert 20013024/art1p6/z7: Betrag 2026 zu § 80 Abs. 2, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z8: Betrag 2026 zu § 96a Abs. 7 Z 1, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z9: Betrag 2026 zu § 96a Abs. 7 Z 2, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z10: Betrag 2026 zu § 96a Abs. 7 Z 3, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z11: Betrag 2026 zu § 98 Abs. 5, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z12: Betrag 2026 zu § 123 Abs. 6 Z 2 und 3 lit. a, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z13: Betrag 2026 zu § 123 Abs. 6 Z 3 lit. a und b, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z14: Betrag 2026 zu § 123 Abs. 6 Z 3 lit. b und c, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z15: Betrag 2026 zu § 135a Abs. 1, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z16: Betrag 2026 zu § 136 Abs. 6, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z17: Betrag 2026 zu § 140 Abs. 3, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z18: Betrag 2026 zu § 140 Abs. 4 lit. h, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z19: Betrag 2026 zu § 140 Abs. 4 lit. p, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z20: Betrag 2026 zu § 141 Abs. 1 lit. a) aa), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z21: Betrag 2026 zu § 141 Abs. 1 lit. a) bb), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z22: Betrag 2026 zu § 141 Abs. 1 lit. b), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z23: Betrag 2026 zu § 141 Abs. 1 lit. c) aa), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z24: Betrag 2026 zu § 141 Abs. 1 lit. c) aa), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z25: Betrag 2026 zu § 141 Abs. 1 lit. c) bb), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z26: Betrag 2026 zu § 141 Abs. 1 lit. c) bb), nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z27: Betrag 2026 zu § 141 Abs. 1 zweiter Satz, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z28: Betrag 2026 zu § 147a Abs. 1 Z 2 und Abs. 2, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z29: Betrag 2026 zu § 147a Abs. 2, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z30: Betrag 2026 zu § 147a Abs. 3 Z 2 und Abs. 4, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z31: Betrag 2026 zu § 147a Abs. 4, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z32: Betrag 2026 zu § 147a Abs. 5 Z 2 und Abs. 6, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z33: Betrag 2026 zu § 147a Abs. 6, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z34: Betrag 2026 zu § 148f Abs. 1, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z35: Betrag 2026 zu § 148f Abs. 3, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z36: Betrag 2026 zu § 148f Abs. 3, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z37: Betrag 2026 zu § 149g Abs. 2, nicht Gegenstand dieses Moduls
+@nicht-modelliert 20013024/art1p6/z38: Betrag 2026 zu § 162 Abs. 5, nicht Gegenstand dieses Moduls
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -205,12 +244,16 @@ structure Hundertsaetze where
   deriving DecidableEq, Repr
 
 /-- Die Hundertsätze 2026 (Art. 1 § 5 der Verordnung BGBl. II Nr. 263/2025): 26,63301 und 29,59227, 24,04369,
-    16,64569, 13,50148, 9,98743, 7,39809, 5,54858, 4,25390. -/
+    16,64569, 13,50148, 9,98743, 7,39809, 5,54858, 4,25390.
+    @key 20013024/art1p5/t1/satz1
+    @key 20013024/art1p5/z1
+    @key 20013024/art1p5/z2 -/
 def hundertsaetze2026 : Hundertsaetze :=
   ⟨2663301, 2959227, 2404369, 1664569, 1350148, 998743, 739809, 554858, 425390⟩
 
 /-- Ein Hundertsatz, mit der Aufwertungszahl (`az`, Tausendstel) vervielfacht und auf fünf Dezimalstellen
-    gerundet (§ 23 Abs 2 letzter Satz; kaufmännisch, Annahme). -/
+    gerundet (§ 23 Abs 2 letzter Satz; kaufmännisch, Annahme).
+    @key p23/abs2/s1/satz2 -/
 def aufwerten (h az : Nat) : Nat := (h * az + 500) / 1000
 
 /-- Die Hundertsätze 2027: die von 2026, vervielfacht mit der Aufwertungszahl 2027 (Parameter `az`; seit
@@ -239,7 +282,9 @@ def vwRoh (hs : Hundertsaetze) (e : Nat) : Nat :=
 
 /-- Der Versicherungswert (§ 23 Abs 2 BSVG) in Cent aus dem Einheitswert `ew` in Euro: Satz 1 für die ersten
     5 000 Euro, danach je Stufe der Satz ihres Bereiches (Lesart, siehe Annahme 2); einmal kaufmännisch auf Cent
-    gerundet. -/
+    gerundet.
+    @key p23/abs2/satz1
+    @key p23/abs2/satz3 -/
 def versicherungswert (hs : Hundertsaetze) (ew : Nat) : Nat := vwRoh hs (abrunden100 ew)
 
 /-- Die Mindestbeitragsgrundlage in der Kranken- und Pensionsversicherung (§ 23 Abs 10 lit a sublit aa) 2026: der
@@ -250,15 +295,18 @@ def mindestKvPv2026 : Nat := GSVG.Beitragsgrundlage.mindest2026
 def mindestKvPv2027 : Nat := GSVG.Beitragsgrundlage.mindest2027
 
 /-- Die Mindestbeitragsgrundlage in der Unfallversicherung 2026 (Abs 10 lit a sublit ab, Art. 1 § 6 Z 1 der
-    Verordnung): 1 091,21 Euro in Cent. -/
+    Verordnung): 1 091,21 Euro in Cent.
+    @key 20013024/art1p6/z1 -/
 def mindestUv2026 : Nat := 109121
 
 /-- Die Mindestbeitragsgrundlage in der Pensionsversicherung bei Option 2026 (Abs 10 lit a sublit ba, Art. 1 § 6
-    Z 2): 1 091,21 Euro in Cent. -/
+    Z 2): 1 091,21 Euro in Cent.
+    @key 20013024/art1p6/z2 -/
 def mindestOptionPv2026 : Nat := 109121
 
 /-- Die Mindestbeitragsgrundlage in der Unfallversicherung bei Option 2026 (Abs 10 lit a sublit bb, Art. 1 § 6
-    Z 3): 2 050,52 Euro in Cent. -/
+    Z 3): 2 050,52 Euro in Cent.
+    @key 20013024/art1p6/z3 -/
 def mindestOptionUv2026 : Nat := 205052
 
 /-- Ein fester Betrag in Cent, mit der Aufwertungszahl (`az`, Tausendstel) vervielfacht (§ 23 Abs 10 lit a letzter
