@@ -10,8 +10,8 @@ Dokument `LNO40007483`, Stand 31. Dezember 2026. Aus dem RIS-Text erzeugt (Erzeu
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 1. Jänner 1990 (§ 6). Das RIS weist die Anlage 1 erst ab 1. Jänner 2015 in dieser Fassung aus (Beträge in Euro); für Stichtage davor gibt `tabelleAm` `none`. Die Funktionen in
-`AustrianLawLean.NOeWBV1990.Wohnbeihilfe` geben für einen Stichtag vor diesem Tag `none`.
+Die Verordnung gilt seit 1. Jänner 1990 (§ 6). Das RIS weist die Anlage 1 erst ab 1. Jänner 2015 in dieser Fassung aus (Beträge in Euro); für Stichtage davor gibt `tabelleAm` `none`. Von den Funktionen in
+`AustrianLawLean.NOeWBV1990.Wohnbeihilfe` hat nur `bewilligtAm` einen Stichtag.
 
 Jeder Block: Einkommensspannen in Cent (von, bis) und 11 Zeilen (1 bis 11 Personen). Die Zellen: ein Betrag in Cent,
 „-“ (kein Aufwand zum Wohnen zumutbar) oder „*“ (gesamter Aufwand zum Wohnen zumutbar). Die Fußnote „o)“ (weitere Person)

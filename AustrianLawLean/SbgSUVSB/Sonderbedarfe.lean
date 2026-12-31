@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Salzburg, Sozialunterstützungsverordnung-Sonderbedarfe (Gesetzesnummer `20001295`), Stand 31. Dezember 2026.
 Dokumentnummern je Paragraph: § 1 `LSB40029271` (seit 9. Mai 2025), § 3 `LSB40024583`, § 4 `LSB40024584`,
 § 5 `LSB40026982` (seit 19. Jänner 2023), § 6 `LSB40024586`, § 7 `LSB40024587`, § 9 `LSB40029272` (seit 9. Mai 2025).
-Frühere Fassungen (RIS, gelesen): § 1 (`LSB40024581`, bis 8. Mai 2025) unterscheidet sich nur im Verweis (§ 7 Abs 1 Z 4 SUG); § 5 (`LSB40024585`, bis 18. Jänner 2023) unterscheidet sich nur in der Spalte Tamsweg der Anmietungsobergrenzen. Für Anträge vor Jänner 2023 gibt die Haftungsfunktion `none`, auch für die übrigen Gemeinden.
+Frühere Fassungen (RIS, gelesen): § 1 (`LSB40024581`, bis 8. Mai 2025) unterscheidet sich nur im Verweis (§ 7 Abs 1 Z 4 SUG); § 5 (`LSB40024585`, bis 18. Jänner 2023) unterscheidet sich nur in der Spalte Tamsweg der Anmietungsobergrenzen. Für Anträge von 2021 und 2022 rechnet `haftungUebernehmbar` mit der früheren Spalte, für frühere Anträge gibt sie `none`.
 
 Zitate (wörtlich in „…“, aus der Fassung oben):
 * **§ 1 Abs 2:** „Eine Leistungsgewährung kommt nicht in Betracht, soweit der Sonderbedarf durch die Hilfen für den Lebensunterhalt
@@ -35,15 +35,20 @@ Rechtsprechung: keine Entscheidung zu dieser Verordnung gefunden (Suche nach dem
 Annahmen:
 * Beträge in Cent (`Nat`). Der Richtsatz nach § 10 SUG steht nicht in dieser Verordnung und ist Eingabe.
 * Das Vermögen nach § 1 Abs 2 ist eine Tatsache der Eingabe. Die Regel gilt in der Fassung ab 9. Mai 2025 und in der früheren gleich.
-* Die Wertungen der Voraussetzungen nach § 5 Abs 4 Z 1 (angemessene Kaution) und Z 3 (positive Prognose) sind Eingaben mit der
-  Voreinstellung `offen`; das Modell rechnet nur Z 2.
+* Die Voraussetzungen nach § 5 Abs 4 Z 1 (angemessene Kaution) und Z 3 (positive Prognose) sind Wertungen der Eingabe; das Modell
+  rechnet nur Z 2.
 * Sind Ersparnisse nicht über dem Dreifachen, gilt nach § 1 Abs 2 Z 1 keine Heranziehung. Darüber gilt die allgemeine Regel des
   SUG (§ 7 Abs 1 Z 6), die nicht in dieser Verordnung steht: das Ergebnis ist `offen`.
 * Leistungen sind Ermessen („können gewährt werden“); das Modell gibt deshalb nur Ausschlüsse und Höchstbeträge, nie einen Anspruch.
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 1. Jänner 2021 (§ 8). Vor diesem Tag galt die Mindestsicherungsverordnung-Sonderbedarfe (LGBl Nr 29/2011, § 8, nicht gelesen); für Daten davor sagt das Modell nichts. Die Ersparnisregel des § 1 Abs 2 gilt in der Fassung ab 9. Mai 2025 (§ 9 Abs 2); die frühere Fassung (LSB40024581) unterscheidet sich nur im Verweis auf § 7 Abs 1 Z 4 statt Z 6 SUG, der Regelgehalt ist gleich (Lesung des RIS-Textes). Die Haftung nach § 5 Abs 4 gibt `haftungUebernehmbar` nur für Anträge ab Jänner 2023 (§ 9 Abs 1).
+Die Verordnung gilt seit 1. Jänner 2021 (§ 8). Vor diesem Tag galt die Mindestsicherungsverordnung-Sonderbedarfe (LGBl Nr 29/2011,
+nicht gelesen). Ein Datum prüfen nur `haftungUebernehmbar` (vor 2021 `none`), `geburtAntragFrist` (Geburt vor 2021 `none`) und
+`schulmittelAntragszeit` (Antrag vor 2021 `offen`); die übrigen Funktionen haben keinen Stichtag und gelten für die Zeit ab 2021.
+Die Ersparnisregel des § 1 Abs 2 unterscheidet sich vor dem 9. Mai 2025 (§ 9 Abs 2, `LSB40024581`) nur im Verweis auf § 7 Abs 1 Z 4
+statt Z 6 SUG. Für § 5 Abs 4 gilt die geänderte Fassung für Anträge ab Jänner 2023 (§ 9 Abs 1); für 2021 und 2022 rechnet das Modell
+mit der früheren Spalte Tamsweg (`LSB40024585`).
 
 ## Spannungen
 
@@ -53,8 +58,8 @@ Keine.
 
 * Ab zwölf Personen bleibt die Anmietungsobergrenze gleich (Satz `ueber_zwoelf_gleich`). Bei zwei Personen liegt sie in jeder
   Gemeinde über der bei einer Person (Satz `zwei_ueber_eins`).
-* Die Geburtsleistung von 62,5 % ist exakt nur bei einem durch 8 teilbaren Vielfachen des Richtsatzes (`geburtHoechstbetragJeKind`);
-  der Text rundet nicht, also ist der Rest `none`.
+* Die Geburtsleistung von 62,5 % ergibt nur dann volle Cent, wenn der Richtsatz in Cent durch 8 teilbar ist
+  (`geburtHoechstbetragJeKind`); der Text rundet nicht, sonst `none`.
 * Die Haftungsübernahme nach § 5 Abs 4 schließt die Obergrenze als feststehenden Ausschluss ein: Eine Miete über der Grenze
   ergibt `nein`, auch wenn Kaution und Prognose offen sind (`miete_ueber_grenze_nein`). Anmietung, Bezug der Hilfen und Zusage sind
   eigene Eingaben derselben Funktion.
@@ -63,6 +68,9 @@ Keine.
 
 * § 1 Abs 1 (Leistung als Träger von Privatrechten, kein Rechtsanspruch): Befund, kein Rechenwert.
 * § 1 Abs 3 (pfandrechtliche Sicherstellung im Grundbuch) und § 1 Abs 4 (nur auf Ansuchen): Voraussetzungen ohne Rechenwert.
+* § 1 Abs 2 Satz 1 (keine Leistung, soweit der Sonderbedarf durch Hilfen, Einkommen, Vermögen oder Dritte gedeckt werden kann): weder Eingabe noch gerechnet.
+* § 3 und § 4 Abs 2: antragsberechtigt sind nur obsorgeberechtigte Personen; keine Eingabe.
+* § 6 Abs 1 (auch Möbel und unbedingt erforderliche Reparaturen) und § 6 Abs 4 (Leben nicht Hilfe suchende Personen im Haushalt, nur anteilig; die Anteilsrechnung regelt der Text nicht).
 * § 2 (nur Sachleistungen, einmalig oder wiederkehrend): Form, kein Betrag.
 * § 4 Abs 3 (Kinderbetreuung bis zur tatsächlichen Höhe der Kosten, Tagesbetreuung oder Tageseltern): Ermessen.
 * § 5 Abs 4 Schlussteil (Abhängigmachung von der Schadloshaltung) und Abs 1 bis 3 als Ermessensleistung ohne Betrag außer dem
@@ -75,7 +83,8 @@ Keine.
 * § 1 Abs 1 (Hilfen für den Lebensunterhalt und Wohnbedarf nach dem SUG als Voraussetzung) gilt nur als Eingabe der Haftung.
 * § 6 Abs 2 (Reparaturen, Wartungen und Überprüfungen von Heizungsanlagen): nicht modelliert. § 6 Abs 1 Satz 2 (andere Geräte in besonders berücksichtigungswürdigen Fällen): `offen`.
 * § 7 Satz 1 als Ganzes: die Bedingung ist durchgereicht, die Gefährdung selbst ist eine Wertung der Eingabe.
-* § 9 Abs 2 Fassung von § 1 Abs 2 vor dem 9. Mai 2025: nicht gelesen. Verschiebung des Fristendes: `schulmittelAntragszeit` und `geburtAntragFrist` nehmen die Regel des § 33 Abs 2 AVG oder keine Verschiebung (Lesart) und geben dazwischen `offen`; § 903 ABGB ist nicht erwogen.
+* Verschiebung des Fristendes: `schulmittelAntragszeit` und `geburtAntragFrist` nehmen die Regel des § 33 Abs 2 AVG oder keine Verschiebung (Lesart) und geben dazwischen `offen`. Weil der Träger privatrechtlich handelt (§ 1 Abs 1), kommt auch § 903 ABGB in Betracht; der Text
+  entscheidet nicht, welche Regel gilt.
 
 -/
 
@@ -126,7 +135,11 @@ def zeilen : List (List Nat) :=
     [121500, 118800, 116100, 112050, 112050, 108000],
     [126000, 123200, 120400, 116200, 116200, 112000] ]
 
-/-- Anmietungsobergrenze inklusive Betriebskosten in Cent (§ 5 Abs 4 Z 2). `none` bei null Personen. -/
+/-- Spalte Tamsweg der früheren Fassung (`LSB40024585`, Anträge 2021 und 2022), Zeilen 1 bis 11 und „ab 12“, in Cent. -/
+def tamswegFrueher : List Nat :=
+  [40700, 48100, 59200, 66600, 74000, 81400, 85100, 88800, 92500, 96200, 99900, 103600]
+
+/-- Anmietungsobergrenze inklusive Betriebskosten in Cent (§ 5 Abs 4 Z 2, geltende Fassung). `none` bei null Personen. -/
 def anmietungsobergrenze (g : Gemeinde) (personen : Nat) : Option Nat :=
   if personen = 0 then none else
     ((zeilen.getD (min personen 12 - 1) []).drop g.spalte).head?
@@ -151,37 +164,40 @@ example : anmietungsobergrenze .hallein 0 = none := by decide
 def mieteImRahmen (g : Gemeinde) (personen miete : Nat) : Option Bool :=
   (anmietungsobergrenze g personen).map (fun o => decide (miete ≤ o))
 
-/-- Die Fassung des § 5 Abs 4 gilt für Anträge ab dem Monat Jänner 2023 (§ 9 Abs 1). -/
-def fassung2023 (antrag : Datum) : Bool := Datum.le ⟨2023, 1, 1⟩ antrag
+/-- Die für den Antragstag maßgebliche Obergrenze: ab Jänner 2023 die geltende Tabelle, 2021 und 2022 in Tamsweg die frühere Spalte
+    (die übrigen Spalten sind gleich), davor `none`. -/
+def obergrenzeAm (antrag : Datum) (g : Gemeinde) (personen : Nat) : Option Nat :=
+  if Datum.lt antrag ⟨2021, 1, 1⟩ then none
+  else if Datum.lt antrag ⟨2023, 1, 1⟩ && g == .tamsweg then
+    (anmietungsobergrenze g personen).bind (fun _ => tamswegFrueher[min personen 12 - 1]?)
+  else anmietungsobergrenze g personen
 
 /-- Haftungsübernahme für die Kaution nach § 5 Abs 4. Voraussetzungen des Textes: Z 1 angemessene Kaution und Z 3 positive Prognose
-    (Wertungen), Z 2 Miete im Rahmen (gerechnet), dazu die Anmietung als notwendig (§ 5 Abs 4 Eingang), der Bezug von Hilfen nach dem SUG
-    (§ 1 Abs 1) und die Zusage (§ 5 Abs 2: ein Rechtsgeschäft vor der Zusage schließt aus). `nein`, sobald Z 2 oder die Zusage es ausschließt;
-    sonst `und` aller Wertungen. `none`: Antrag vor Jänner 2023 (frühere Fassung nicht gelesen) oder keine Person im Haushalt. -/
+    (Wertungen), Z 2 Miete im Rahmen der für den Antragstag maßgeblichen Tabelle (`obergrenzeAm`), dazu die Anmietung als notwendig
+    (§ 5 Abs 4 Eingang), der Bezug von Hilfen nach dem SUG (§ 1 Abs 1) und die Zusage (§ 5 Abs 2: ein Rechtsgeschäft vor der Zusage
+    schließt aus). `nein`, sobald Z 2 oder die Zusage es ausschließt; sonst `und` aller Wertungen. `none`: Antrag vor 2021 oder keine
+    Person im Haushalt. -/
 def haftungUebernehmbar (antrag : Datum) (g : Gemeinde) (personen miete : Nat) (vorZusage : Bool)
     (anmietungNotwendig hilfenBezug kautionAngemessen prognose : Wertung) : Option Wertung :=
-  if fassung2023 antrag then
-    match mieteImRahmen g personen miete with
-    | none => none
-    | some false => some nein
-    | some true =>
-      if vorZusage then some nein
-      else some (und (und anmietungNotwendig hilfenBezug) (und kautionAngemessen prognose))
-  else none
+  match obergrenzeAm antrag g personen with
+  | none => none
+  | some o =>
+    if o < miete || vorZusage then some nein
+    else some (und (und anmietungNotwendig hilfenBezug) (und kautionAngemessen prognose))
 
-/-- **Satz (Obergrenze schließt aus):** Ist die Miete über der Grenze und gilt die Fassung, ist die Haftung `nein`, egal wie
-    Kaution und Prognose stehen. -/
-theorem miete_ueber_grenze_nein (antrag : Datum) (g : Gemeinde) (p miete : Nat) (vz : Bool) (n b k pr : Wertung)
-    (hf : fassung2023 antrag = true) (hm : mieteImRahmen g p miete = some false) :
+/-- **Satz (Obergrenze schließt aus):** Ist die Miete über der maßgeblichen Grenze, ist die Haftung `nein`, egal wie Kaution und
+    Prognose stehen. -/
+theorem miete_ueber_grenze_nein (antrag : Datum) (g : Gemeinde) (p miete o : Nat) (vz : Bool) (n b k pr : Wertung)
+    (ho : obergrenzeAm antrag g p = some o) (hm : o < miete) :
     haftungUebernehmbar antrag g p miete vz n b k pr = some nein := by
   unfold haftungUebernehmbar
-  simp [hf, hm]
+  simp [ho, hm]
 
-/-- Fassung vor Jänner 2023: keine Aussage (`none`), auch wenn die Miete im Rahmen liegt. -/
-theorem haftung_vor_2023_none (antrag : Datum) (g : Gemeinde) (p miete : Nat) (vz : Bool) (n b k pr : Wertung)
-    (hf : fassung2023 antrag = false) :
+/-- Vor dem 1. Jänner 2021 gibt das Modell keine Antwort (§ 8). -/
+theorem haftung_vor_2021_none (antrag : Datum) (g : Gemeinde) (p miete : Nat) (vz : Bool) (n b k pr : Wertung)
+    (hf : Datum.lt antrag ⟨2021, 1, 1⟩ = true) :
     haftungUebernehmbar antrag g p miete vz n b k pr = none := by
-  unfold haftungUebernehmbar
+  unfold haftungUebernehmbar obergrenzeAm
   simp [hf]
 
 example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja ja ja = some ja := by decide
@@ -189,7 +205,9 @@ example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58501 false ja j
 example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 true ja ja ja ja = some nein := by decide
 example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja nein ja ja = some nein := by decide
 example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja ja offen = some offen := by decide
-example : haftungUebernehmbar ⟨2022, 12, 31⟩ .stadtSalzburg 2 58500 false ja ja ja ja = none := by decide
+example : haftungUebernehmbar ⟨2020, 12, 31⟩ .stadtSalzburg 2 58500 false ja ja ja ja = none := by decide
+example : haftungUebernehmbar ⟨2022, 12, 31⟩ .tamsweg 1 40700 false ja ja ja ja = some ja := by decide
+example : haftungUebernehmbar ⟨2022, 12, 31⟩ .tamsweg 1 40701 false ja ja ja ja = some nein := by decide
 example : haftungUebernehmbar ⟨2023, 1, 1⟩ .tamsweg 1 44000 false ja ja ja offen = some offen := by decide
 
 /-- Vermittlungsprovision und Genossenschaftsanteile (§ 5 Abs 5): nur wenn die Anmietung notwendig ist und Abs 4 erfüllt ist. -/
@@ -221,7 +239,7 @@ def heranziehungUnterbleibt (art : Sonderbedarf) (vermoegen richtsatz personen :
   | .sonstige => offen
 
 /-- **Satz (Dreifaches des Richtsatzes):** Bei der Geburt ist die Heranziehung bis zum Dreifachen des Richtsatzes je Person ausgeschlossen
-    (`ja`); darüber gilt die allgemeine SUG-Regel (`offen`). Die Grenze selbst gehört noch zur Ausnahme. -/
+    (`ja`); darüber gilt die allgemeine SUG-Regel (`offen`). Die Grenze selbst gehört noch zur Ausnahme. (Ausgewiesen: entfaltet nur die Definition.) -/
 theorem geburt_schwelle (v r n : Nat) :
     heranziehungUnterbleibt .geburt v r n = (if v ≤ 3 * r * n then ja else offen) := by
   unfold heranziehungUnterbleibt
@@ -244,7 +262,7 @@ def letzterTag (j m : Nat) : Datum := ⟨j, m, Datum.tageImMonat j m⟩
 /-- Ansuchen für die Geburtsleistung nur im Entbindungsmonat und im folgenden Monat (§ 3 Satz 2). Vor dem Entbindungsmonat `nein`; für
     Geburten vor 1. Jänner 2021 (Fassung ab diesem Tag, § 8) `none`.
     Danach gilt das Ende des Folgemonats, und zwar wie in `AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`: fällt es auf einen Samstag, Sonntag oder
-    Feiertag, ist ein Antrag am nächsten Werktag `offen` (ob § 33 Abs 2 AVG gilt, sagt der Text nicht). Der Kalender reicht für 2026 bis 2027. -/
+    Feiertag, ist ein Antrag am nächsten Werktag `offen` (ob § 33 Abs 2 AVG gilt, sagt der Text nicht). -/
 def geburtAntragFrist (geburt antrag : Datum) : Option Wertung :=
   if Datum.lt geburt ⟨2021, 1, 1⟩ = true then none
   else if antrag.jahr * 12 + antrag.monat < geburt.jahr * 12 + geburt.monat then some nein
@@ -254,11 +272,17 @@ def geburtAntragFrist (geburt antrag : Datum) : Option Wertung :=
 
 /-- Ansuchen für Schulmittel nur vom 1. Juli bis 31. Oktober des Kalenderjahres (§ 4 Abs 2 Satz 2). Vor dem 1. Juli `nein`. Danach
     gilt dasselbe wie bei der Geburt: fällt der 31. Oktober auf einen freien Tag, ist der Antrag bis zum nächsten Werktag `offen`,
-    danach `nein`. Der Kalender reicht für 2026 bis 2027. -/
+    danach `nein`. Anträge vor 2021 (§ 8): `offen`. -/
 def schulmittelAntragszeit (antrag : Datum) : Wertung :=
-  if Datum.le antrag ⟨antrag.jahr, 6, 30⟩ then nein
+  if Datum.lt antrag ⟨2021, 1, 1⟩ then offen
+  else if Datum.le antrag ⟨antrag.jahr, 6, 30⟩ then nein
   else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨antrag.jahr, 10, 31⟩ antrag
 
+example : geburtAntragFrist ⟨2026, 3, 15⟩ ⟨2026, 4, 30⟩ = some ja := by decide
+example : geburtAntragFrist ⟨2026, 4, 15⟩ ⟨2026, 5, 31⟩ = some ja := by decide
+example : geburtAntragFrist ⟨2026, 4, 15⟩ ⟨2026, 6, 1⟩ = some offen := by decide
+example : geburtAntragFrist ⟨2026, 4, 15⟩ ⟨2026, 6, 2⟩ = some nein := by decide
+example : schulmittelAntragszeit ⟨2020, 8, 1⟩ = offen := by decide
 example : schulmittelAntragszeit ⟨2026, 6, 30⟩ = nein := by decide
 example : schulmittelAntragszeit ⟨2026, 7, 1⟩ = ja := by decide
 example : schulmittelAntragszeit ⟨2026, 10, 30⟩ = ja := by decide
@@ -274,7 +298,7 @@ def wohnraumLeistung (rechtsgeschaeftVorZusage : Bool) : Wertung :=
 /-- Übersiedlungskosten höchstens bis zum Richtsatz (§ 5 Abs 3). -/
 def uebersiedlungBetrag (kosten richtsatz : Nat) : Nat := min kosten richtsatz
 
-/-- **Satz (Deckel):** Die Übersiedlungsleistung überschreitet den Richtsatz nie. -/
+/-- **Satz (Deckel):** Die Übersiedlungsleistung überschreitet den Richtsatz nie. (Ausgewiesen: entfaltet nur die Definition.) -/
 theorem uebersiedlung_hoechstens_richtsatz (k r : Nat) : uebersiedlungBetrag k r ≤ r := by
   unfold uebersiedlungBetrag
   omega
@@ -309,7 +333,7 @@ def geraetUnerlaesslich (g : Geraet) (waschgelegenheitZumutbar : Bool) : Wertung
   | .kleingeraet => nein
   | .anderes => offen
 
-/-- **Satz (Waschmaschine):** Die Waschmaschine ist genau dann unerlässlich, wenn keine zumutbare Waschgelegenheit da ist. -/
+/-- **Satz (Waschmaschine):** Die Waschmaschine ist genau dann unerlässlich, wenn keine zumutbare Waschgelegenheit da ist. (Ausgewiesen: entfaltet nur die Definition.) -/
 theorem waschmaschine_gdw (z : Bool) : geraetUnerlaesslich .waschmaschine z = ja ↔ z = false := by
   cases z <;> decide
 
@@ -323,16 +347,14 @@ example : hausratLeistung .waschmaschine ja false false = ja := by decide
 example : hausratLeistung .waschmaschine ja true false = nein := by decide
 example : hausratLeistung .herd ja false true = nein := by decide
 
-/-- Leistungen für Hausrat nur anteilig, wenn nicht hilfesuchende Personen im gemeinsamen Haushalt leben (§ 6 Abs 4). Die Anteilsrechnung ist nicht
-    gerechnet (Rundung nicht geregelt). -/
-def nurAnteilig (mitNichtHilfesuchenden : Bool) : Bool := mitNichtHilfesuchenden
+/-- Beibehaltung von Wohnraum (§ 7): die abwendbare Gefährdung ist eine notwendige Bedingung („nur dann“). Fehlt sie, `nein`;
+    liegt sie vor, sagt der Text nicht, dass geleistet wird, also `offen`. -/
+def beibehaltung (gefaehrdungAbwendbar : Wertung) : Wertung :=
+  match gefaehrdungAbwendbar with
+  | .nein => nein
+  | _ => offen
 
-example : nurAnteilig true = true := by decide
-
-/-- Beibehaltung von Wohnraum (§ 7): die Gefährdung ist eine notwendige Bedingung ("nur dann"); das Modell gibt die Wertung der Eingabe unverändert
-    weiter und sagt nicht, dass sie hinreichend ist. -/
-def beibehaltung (gefaehrdungAbwendbar : Wertung) : Wertung := gefaehrdungAbwendbar
-
-example : beibehaltung offen = offen := by decide
+example : beibehaltung nein = nein := by decide
+example : beibehaltung ja = offen := by decide
 
 end AustrianLawLean.SbgSUVSB

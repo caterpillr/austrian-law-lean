@@ -29,8 +29,14 @@ Zitate (wörtlich in „…“, aus der Fassung oben):
 * **§ 5:** „nur dann, wenn das Ausmaß der Änderung mehr als € 20,– beträgt“.
 * **§ 6:** „tritt am 1. Jänner 1990 in Kraft“.
 
-Rechtsprechung: keine Entscheidung zu dieser Verordnung gefunden (Suche nach dem Titel bei Vwgh, Lvwg und Vfgh ohne Treffer).
-Die Rechtsprechung zu den einzelnen Paragraphen ist nicht abgefragt.
+## Rechtsprechung
+
+* VwGH 27. 2. 1996, 93/05/0231 (ECLI:AT:VWGH:1996:1993050231.X00): gibt § 2 Abs 4 (LGBl 8304/2-0) wieder; der Bescheid wurde wegen
+  Verletzung von Verfahrensvorschriften aufgehoben, ausgelegt wird Abs 4 nicht.
+* VwGH 27. 2. 1996, 93/05/0230 (ECLI:AT:VWGH:1996:1993050230.X00): nennt die in § 4 geregelte Höchstbewilligungsdauer von einem Jahr
+  und hält es deshalb für sachgerecht, einen einmaligen Bezug auf die Periode aufzuteilen.
+* VwGH 27. 4. 1999, 99/05/0062 (ECLI:AT:VWGH:1999:1999050062.X00): führt als Norm § 5 Abs 2 der Verordnung an, den die geltende
+  Fassung nicht hat.
 
 Annahmen:
 * Beträge in Cent (`Nat`), Einkommen als monatliches Haushaltseinkommen im Sinn des § 3 Z 4 NÖ WFG (Eingabe, nicht gerechnet).
@@ -68,7 +74,7 @@ Keine.
   nicht gerechnet.
 * § 1 Abs 2 Satz 2 (Mehrfamilienhaus, Gruppenwohnbau) und § 2 Abs 2 (Obergrenzen nach der NÖ Wohnungsförderungsverordnung 1990): nicht im Text
   dieser Verordnung.
-* § 2 Abs 4 bis 6 (Laufzeit, Verzinsung, zwei Wohnungen im Eigenheim): Berechnung des anrechenbaren Aufwands nach dem NÖ WFG.
+* § 2 Abs 4 (Höchstverzinsung; die Mindestlaufzeit steht in `tilgungsdauerJahre`), Abs 5 und 6 (zwei Wohnungen im Eigenheim): Berechnung des anrechenbaren Aufwands nach dem NÖ WFG.
 * § 2 Abs 7: Anteil der tatsächlich geleisteten Zahlung. Der Text sagt die Verhältnismäßigkeit, nicht die Rundung.
 * Anlage 1, Fußnote „o)“ (bei jeder weiteren Person ab 12 Personen, Erhöhung um je 1 %): nicht ausgewiesen; mehr als elf Personen gibt `none`.
 * § 4 (Bewilligungsdauer): nur als Obergrenze `bewilligungsdauerZulaessig`; die Dauer der Bewilligung selbst ist Ermessen der Behörde.
@@ -172,9 +178,10 @@ example : umgelegt 50001 50 100 = none := by decide
 
 /-- Beihilfe in Cent nach § 1 Abs 4: umgelegter Aufwand minus zumutbarer Aufwand. Der Wert kann negativ sein, wenn der Aufwand unter dem zumutbaren liegt;
     das Modell kappt nicht (die Bewilligung verlangt mehr als 7 Euro, siehe `bewilligt`). Bei „*“ (gesamter Aufwand zumutbar) 0, bei „-“
-    der ganze umgelegte Aufwand (Lesart). `none`, wenn eine Rechnung nicht ohne Rest geht oder das Einkommen nicht in der Tabelle steht. -/
+    der ganze umgelegte Aufwand (Lesart). `none`, wenn eine Rechnung nicht ohne Rest geht, das Einkommen nicht in der Tabelle steht oder mehr nahestehende Personen angegeben
+    sind, als neben der antragstellenden Person im Haushalt leben können (unmögliche Eingabe). -/
 def beihilfe (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung) : Option Int :=
-  if personen = 0 then none else
+  if personen ≤ nahestehend then none else
     match umgelegt aufwand (hoechstflaeche nahestehend) tatsaechlich, zumutbar einkommen personen minderung with
     | some u, some (.betrag z) => some ((u : Int) - z)
     | some _, some .gesamt => some 0
@@ -190,7 +197,9 @@ theorem beihilfe_hoechstens_aufwand (aufwand einkommen personen nahestehend tats
   rw [hu] at hb
   by_cases hp : personen = 0
   · simp [hp] at hb
-  · simp only [hp, ite_false] at hb
+  · by_cases hn : personen ≤ nahestehend
+    · simp [hn] at hb
+    simp only [hn, ite_false] at hb
     cases hz : zumutbar einkommen personen minderung with
     | none => simp [hz] at hb
     | some z =>
@@ -203,6 +212,7 @@ theorem beihilfe_hoechstens_aufwand (aufwand einkommen personen nahestehend tats
 def bewilligt (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung) : Option Bool :=
   (beihilfe aufwand einkommen personen nahestehend tatsaechlich minderung).map (fun b => decide (700 < b))
 
+example : beihilfe 50000 43974 1 5 40 .keine = none := by decide
 example : bewilligt 50000 43974 1 0 40 .keine = some true := by decide
 example : bewilligt 50000 43974 1 0 40 .um30 = some true := by decide
 example : bewilligt 1140 43974 1 0 40 .keine = some false := by decide
@@ -222,10 +232,17 @@ example : bewilligtAm ⟨2014, 12, 31⟩ 50000 43974 1 0 40 .keine = none := by 
 example : bewilligtAm ⟨2015, 1, 1⟩ 50000 43974 1 0 40 .keine = some true := by decide
 
 /-- Die Bewilligung gilt höchstens ein Jahr (§ 4). Lesart: die Zeit endet vor dem Jahrestag des Beginns. -/
-def bewilligungsdauerZulaessig (von bis : Datum) : Bool := Datum.lt bis (Datum.plusJahre von 1)
+def bewilligungsdauerZulaessig (von bis : Datum) : Bool := Datum.le von bis && Datum.lt bis (Datum.plusJahre von 1)
 
 example : bewilligungsdauerZulaessig ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ = true := by decide
 example : bewilligungsdauerZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = false := by decide
+example : bewilligungsdauerZulaessig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = false := by decide
+
+/-- Laufzeit, mit der die Rückzahlung berechnet wird (§ 2 Abs 4): die tatsächliche, mindestens jedoch 20 Jahre. -/
+def tilgungsdauerJahre (tatsaechlich : Nat) : Nat := max tatsaechlich 20
+
+example : tilgungsdauerJahre 15 = 20 := by decide
+example : tilgungsdauerJahre 25 = 25 := by decide
 
 /-- Anrechenbares Darlehen für ein Eigenheim in Cent (§ 2 Abs 3): höchstens 440 Euro je m² angemessener Nutzfläche. Der Text lässt nur
     Darlehen zu, die bis zur Benützungsbewilligung aufgenommen wurden; ein späteres wird der Berechnung nicht zugrunde gelegt, also `0`. -/
