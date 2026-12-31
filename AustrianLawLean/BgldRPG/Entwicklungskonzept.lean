@@ -48,6 +48,9 @@ offen (§ 33 Abs 2 AVG ist für die Gemeinderatsverordnung nicht angeordnet; das
 **Lesarten:** Die ‚Kundmachungsfrist‘ des Abs 5 ist eine Eingabe (ihr letzter Tag); die zwei Wochen sind die vierzehn Tage danach,
 beschlossen werden darf ab dem fünfzehnten. Eine längere Auflage als vorgeschrieben schadet nicht.
 
+**Frühjahr 2020:** Die Zehnjahresfrist des § 30 Abs 2 ist eine materielle Frist des Gemeinderats, keine Frist eines anhängigen
+Verfahrens; eine Hemmung durch die COVID-19-Gesetze rechnet das Modell nicht.
+
 ## Nicht modelliert
 
 * § 29 Abs 1 (Beschluss und Kundmachung der Absicht für mindestens einen Monat), Abs 4 (wer berechtigt ist: Gemeindebewohner,
