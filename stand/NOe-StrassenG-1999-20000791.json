@@ -62,7 +62,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/NOeStrG/Anrainer.lean"
+        "AustrianLawLean/NOeStrG/Anrainer.lean",
+        "AustrianLawLean/NOeStrG/Umgebung.lean"
       ],
       "land": "Niederösterreich"
     },
@@ -185,6 +186,205 @@
       ],
       "historisch": [
         "LNO40007530"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40082840",
+      "hash": "sha256:a775dac54bcd350b5807fff695b6079c921ece2bc55d187cad4d28c9977c07d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Laerm.lean",
+        "AustrianLawLean/NOeStrG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LNO40007529",
+        "LNO40014563"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40014567",
+      "hash": "sha256:64c4673c7d7c47cdb875c1d2d1a3555d4b9ee08c4c71f73541496252fe4faf8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LNO40007533"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LNO40033056",
+      "hash": "sha256:f538f911e2433ce60634788a1a5896aef51142f1dd1c14b56020c13b45d6ff8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LNO40007534"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40014570",
+      "hash": "sha256:a507fb1d65995769856ae1e387f19542f88a878189672ee74ee68ded843a4b89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Umgebung.lean"
+      ],
+      "historisch": [
+        "LNO40007536"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40082850",
+      "hash": "sha256:93bb65fc30b155b83710ab7336010ee2cc4c7b105e941a5b73bf8e74363f281a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LNO40007539"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LNO40007540",
+      "hash": "sha256:dd3cf11a5d991c5114b4676fa9aada26bc69ff29b496746a4235a192328855a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40007541",
+      "hash": "sha256:e199ca9bc8f11e656e2864a21ceb999577fc741763d46cae55fa465572afc794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "LNO40007542",
+      "hash": "sha256:558409103c47302c5fba1b289d7d2d859c93b37d4429a929d95c2f90216f53dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Umgebung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40007549",
+      "hash": "sha256:ca1c78d46aef25589476e4ee5174906665bcf9d3b3b2eeca33ca22737f0242af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40007550",
+      "hash": "sha256:e3121f4d0325a2e799d61a1a512e231ed30487f01eb92ea9b382115fb291ff4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40007551",
+      "hash": "sha256:ae4dff61c08937c93d9c2af49f225dc4d2bc60c032036d9933924e2259f77a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40007552",
+      "hash": "sha256:05f2c523b887ecc7517225569a66c6d91d8fcb57738dd0919fb3da7556b63f14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40082868",
+      "hash": "sha256:65c29ec8b4177085f320f8d636314c7957ca5250295230572b68180998617f94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
       ]
     }
   ]

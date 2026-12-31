@@ -21,6 +21,132 @@
       "dateien": [
         "AustrianLawLean/WrBauprodG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017462",
+      "hash": "sha256:fc73a211e9eb3c12614cd6769dc9b1a00803eb1719cbf2f54f63b1b846cb8ea7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "LWI40009972",
+      "hash": "sha256:97675ef61fac1fa0f835559232538cc62a4f68508b7ea584a0675d2bfd1d5993",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "16",
+      "dokumentnummer": "LWI40015469",
+      "hash": "sha256:80c4c674a348e0914fb483e369f08d170c2328cb7de2950abeb1bf5a2a50ed06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "11",
+      "dokumentnummer": "LWI40015468",
+      "hash": "sha256:c4e8aaf4903da1ea4406ffea54fc03bce1c9c00924be3b76770feee0de2efeff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "13",
+      "dokumentnummer": "LWI40009980",
+      "hash": "sha256:23e3806eaa7f0ed318a95892eadf03f18de1f5a67714d56205d7d3eff7092067",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "7",
+      "dokumentnummer": "LWI40009974",
+      "hash": "sha256:43de10e6a4c19cca4d51e3e098715b7509bad94743a587e44cc534332b3e594d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "LWI40009975",
+      "hash": "sha256:b3e64c97e281332531875d73a1b93105307176378cc6e1a0d95f7aeddde800d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "10",
+      "dokumentnummer": "LWI40009977",
+      "hash": "sha256:879593f872f6d7a68ecad00a8bb76119ea849e07febd1ec31f1cb16c64a85025",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "14",
+      "dokumentnummer": "LWI40009981",
+      "hash": "sha256:0b322eada153e2143e949a3221ca3e22d22c974b81ec550d79d7ea6bfae4b63e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Zulassung.lean"
+      ]
     }
   ]
 }

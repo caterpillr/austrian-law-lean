@@ -38,6 +38,8 @@ import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.BStMG.Vignette
 import AustrianLawLean.StPO.BeitragKostenAngeklagter
 import AustrianLawLean.StGB.Hehlerei
+import AustrianLawLean.OoeGO.Novelle2027
+import AustrianLawLean.OoeGO.Novelle2027Verfahren
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.GrEStG.Tarif
 import AustrianLawLean.UGB.Rechnungslegung
@@ -1167,6 +1169,22 @@ theorem test_eabg_photovoltaik_laender_2027 :
 theorem test_eabg_tirol_solarfiktion_2027 :
     TirOBG.Verfahren.solarfiktion ⟨⟨2026, 12, 31⟩, false, none, none⟩ 12000 12000 12000 false none ⟨2027, 6, 1⟩ ≠
     TirOBG.Verfahren.solarfiktion ⟨⟨2027, 1, 1⟩, false, none, none⟩ 12000 12000 12000 false none ⟨2027, 6, 1⟩ := by
+  decide +kernel
+
+/-- Oö. LGBl. Nr. 121/2026: Mahnklage über 5 000 Euro, 2026 beim Gemeindevorstand, 2027 beim Bürgermeister. -/
+theorem test_ooe_gemo_mahnklage_2027 :
+    OoeGO.Novelle2027.mahnklage 500000 ⟨2026, 12, 31⟩ = some .vorstand ∧
+    OoeGO.Novelle2027.mahnklage 500000 ⟨2027, 1, 1⟩ = some .buergermeister := by decide +kernel
+
+/-- Oö. LGBl. Nr. 121/2026: 16 von 24 Stimmen genügen erst 2027 zur Verleihung einer Ehrung. -/
+theorem test_ooe_gemo_ehrung_2027 :
+    OoeGO.Novelle2027.ehrungsbeschluss .verleihung ⟨2026, 12, 31⟩ 16 24 = some .nein ∧
+    OoeGO.Novelle2027.ehrungsbeschluss .verleihung ⟨2027, 1, 1⟩ 16 24 = some .ja := by decide +kernel
+
+/-- Oö. LGBl. Nr. 121/2026: Die elektronische Abstimmung im Gemeinderat ist erst seit 2027 zulässig. -/
+theorem test_ooe_gemo_abstimmung_2027 :
+    OoeGO.Novelle2027Verfahren.abstimmungsartZulaessig .technischeVorrichtung .ja .ja .ja .ja ⟨2026, 12, 31⟩ = some .nein ∧
+    OoeGO.Novelle2027Verfahren.abstimmungsartZulaessig .technischeVorrichtung .ja .ja .ja .ja ⟨2027, 1, 1⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Aenderungen

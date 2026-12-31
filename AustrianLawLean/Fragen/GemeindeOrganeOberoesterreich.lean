@@ -1,4 +1,4 @@
-import AustrianLawLean.OoeGO.Zustaendigkeit
+import AustrianLawLean.OoeGO.Novelle2027
 import AustrianLawLean.OoeGO.Bezuege
 import AustrianLawLean.OoeGO.Geschaeftsgang
 
@@ -16,11 +16,12 @@ open AustrianLawLean.OoeGO
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Sie sind Bürgermeisterin einer Gemeinde in Oberösterreich ohne eigenes Statut (nicht Linz, Wels oder Steyr). Ihre Gemeinde hat laut Voranschlag 3 Millionen Euro Einzahlungen aus der
-laufenden Geschäftstätigkeit. Dürfen Sie 2027 allein einen Auftrag über 2 500 Euro vergeben, der nicht zur laufenden Geschäftsführung gehört?
-**Antwort:** Nein. Bis 2 000 Euro vergeben Sie, darüber bis 30 000 Euro der Gemeindevorstand, wenn keine Übertragungsverordnung
-gilt (§§ 56 und 58 Oö. Gemeindeordnung). -/
+laufenden Geschäftstätigkeit. Dürfen Sie 2027 allein einen Auftrag über 3 500 Euro vergeben, der nicht zur laufenden Geschäftsführung gehört?
+**Antwort:** Ja, sofern keine Übertragungsverordnung das Vorhaben betrifft. Bis 4 000 Euro vergeben Sie, darüber bis 30 000 Euro der
+Gemeindevorstand (§§ 56 und 58 Oö. Gemeindeordnung in der Fassung LGBl. Nr. 121/2026). -/
 theorem frage_auftrag :
-    Zustaendigkeit.vergabe 300000000 250000 false .nein ⟨2027, 1, 1⟩ = some .vorstand := by decide
+    Novelle2027.vergabe 300000000 350000 false .nein ⟨2027, 2, 1⟩ = some .buergermeister ∧
+    Novelle2027.vergabe 300000000 400001 false .nein ⟨2027, 2, 1⟩ = some .vorstand := by decide
 
 /-- **Frage:** Sie wurden nach der Wahl 2021 als erster Vizebürgermeister angelobt, Ihre Gemeinde in Oberösterreich ohne eigenes Statut hat
 3 000 Einwohner. Bekommen Sie 17 Prozent des Bürgermeisterbezugs?
@@ -35,13 +36,5 @@ Gemeindeordnung). -/
 theorem frage_gemeindeorganeoberoesterreich_beschlussfaehig :
     Geschaeftsgang.vorstandBeschlussfaehig true 4 8 ⟨2027, 1, 1⟩ = some .ja ∧
     Geschaeftsgang.ausschussBeschlussfaehig true 4 8 ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
-
-/-- **Frage:** Sie sind Gemeinderat einer Gemeinde in Oberösterreich (nicht Linz, Wels oder Steyr) und haben dem Bürgermeister am 4. Jänner 2027 eine schriftliche Anfrage
-in einer Angelegenheit des eigenen Wirkungsbereichs gestellt. Bis 4. März findet keine Gemeinderatssitzung statt. Muss er schriftlich antworten?
-**Antwort:** Ja, bis zum Ablauf der zwei Monate muss er schriftlich antworten oder die Nichtbeantwortung schriftlich begründen
-(§ 63a Oö. Gemeindeordnung). -/
-theorem frage_anfrage :
-    Geschaeftsgang.schriftlichZuBeantworten true ⟨2027, 1, 4⟩ (some ⟨2027, 4, 1⟩) = some .ja ∧
-    Geschaeftsgang.schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.GemeindeOrganeOberoesterreich

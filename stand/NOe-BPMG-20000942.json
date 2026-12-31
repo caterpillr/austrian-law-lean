@@ -6,7 +6,7 @@
   ],
   "normen": [
     {
-      "kurz": "NÖ BPMG",
+      "kurz": "NOe-BPMG",
       "gesetzesnummer": "20000942",
       "land": "Niederösterreich",
       "art": "§",
@@ -17,6 +17,132 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NOeBauprodG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40009392",
+      "hash": "sha256:f1d650404e30fc76577b86c6445dc45d15f51cda5bc19f0b0f296165e146f2d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40009393",
+      "hash": "sha256:632153efeca04c7003e6b5f010e35126be8c1bcbe73e5652721981f181f5b105",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40055892",
+      "hash": "sha256:8ae1cfd6cd5a3b8c10f72f972e83e3215a52ce0dabe7c6dc1826339a2deff151",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40055898",
+      "hash": "sha256:034f6cca3df0ef6c68a92a10ca5c992463fd2a02e54bb1b2bddc413813efd00c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40055901",
+      "hash": "sha256:7006f5be6bfb920bda17d6e0d191d4200b2c0d27e045f50d3f19b7ce35436ecc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40009395",
+      "hash": "sha256:fb347d709712339383c7d8cb5214c2be102db8e3bbd9405034767f2dabac76fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40055897",
+      "hash": "sha256:f1730174182055210c491d6e89a5e7d0b07f4fd702e111a3718eb152203bc189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40009399",
+      "hash": "sha256:5fc427f07779c2bcb5cc5727d7eba2648800eb6ad325bc9141f9d2ab7836a0a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40055914",
+      "hash": "sha256:cf22b9bf9236e04753704ac637d1927ab57100c868b4a3037093f28c5425892d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Zulassung.lean"
       ]
     }
   ]
