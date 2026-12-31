@@ -75,6 +75,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-!
 @nicht-modelliert 10002703/p24/abs3: Methoden der Personalauswahl, keine Rechtsfolge.
+@nicht-modelliert 10002703/p46/abs1: Gleichhaltung alter Prüfungen mit der Gerichtskanzlei- und Fachdienstprüfung, die § 23 seit 2023 nicht mehr verlangt.
+@nicht-modelliert 10002703/p46/abs3: Gleichhaltung alter Bestellungen für Pflegschaftssachen.
+@nicht-modelliert 10002703/p46/abs4: Übergang zu §§ 16, 17, 19 und 22 (Novelle 2016), Stichtage vor dem hier modellierten § 17.
+@nicht-modelliert 10002703/p46/abs5: Übergang zu § 19 Abs 2 Z 5.
 @nicht-modelliert 10002703/p27/abs1: Zuweisung an Gerichte durch die Präsidentin oder den Präsidenten des Oberlandesgerichtes; keine Frist oder Zahl.
 -/
 
@@ -173,6 +177,7 @@ inductive Ausbildungsart where
 /-- Die Ausbildungsdauer in Monaten (§ 25 Abs 2, § 26 Satz 2, § 46 Abs 2 Z 2).
 
 @key 10002703/p25/abs2/satz1
+@key 10002703/p46/abs2
 @key 10002703/p26/t1/satz2 -/
 def dauerMonate : Ausbildungsart → Nat
   | .erstausbildung => 36
@@ -205,7 +210,8 @@ freien Tag, sagt der Text nichts zur Verschiebung: beide Enden werden gerechnet,
 
 @key 10002703/p25/abs2/satz2 -/
 def nachfristGewahrt (ende tag : Datum) : Wertung :=
-  Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre ende 1) tag
+  if decide (ende.jahr < 2000) then .offen
+  else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre ende 1) tag
 
 /-- Der Jahrestag ist der letzte Tag; am Tag danach ist die Frist versäumt. Ein Jahrestag am Wochenende (13. März 2027, Samstag) ist offen. -/
 theorem beispiel_nachfrist :

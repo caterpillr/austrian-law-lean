@@ -128,12 +128,12 @@ theorem beispiel_versaeumnis :
 
 /-- Liegt der Prüfungstag höchstens einen Monat nach dem Lehrgangsende (§ 34 Abs 1)? **Lesarten:** Der Zeitraum liegt „zwischen“ Ende und
 Prüfung; ob der Tag nach dem Monatstag noch passt, ist `offen`. Ein Tag vor oder am Lehrgangsende ist keine mögliche
-Eingabe (`none`, **Lesart**: zwischen Ende und Prüfung liegt ein Zeitraum). Fällt der Monatstag auf einen freien Tag, sagt der Text nichts
+Eingabe (`none`, **Lesart**: zwischen Ende und Prüfung liegt ein Zeitraum); ebenso ein Lehrgangsende vor 2000 (dafür rechnet der Kalender nicht). Fällt der Monatstag auf einen freien Tag, sagt der Text nichts
 zur Verschiebung: dazwischen `offen`. Die Frist bindet die Ministerin oder den Minister.
 
 @key 10002703/p34/abs1 -/
 def terminImMonat (lehrgangsende pruefungstag : Datum) : Option Wertung :=
-  if Datum.le pruefungstag lehrgangsende then none
+  if Datum.le pruefungstag lehrgangsende || decide (lehrgangsende.jahr < 2000) then none
   else
     let e := Datum.plusMonate lehrgangsende 1
     some ((Grundlagen.Fristende.Ende.aus e.toTag
