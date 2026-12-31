@@ -3327,6 +3327,7 @@ import AustrianLawLean.Fragen.StiftungenOoeVbg
 import AustrianLawLean.Fragen.StiftungUmwelthaftung
 import AustrianLawLean.Fragen.StmkBedienstetenschutz
 import AustrianLawLean.Fragen.StmkGemVerbOG
+import AustrianLawLean.Fragen.StmkHKanl
 import AustrianLawLean.Fragen.StmkStrassenOeffentlich
 import AustrianLawLean.Fragen.StmkZusammenlegung
 import AustrianLawLean.Fragen.Strafprozess
@@ -6473,6 +6474,9 @@ import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkHebAG.Pruefintervalle
 import AustrianLawLean.StmkHeilpaed.Organisation
+import AustrianLawLean.StmkHKanlG.Begriffe
+import AustrianLawLean.StmkHKanlG.Ueberpruefung
+import AustrianLawLean.StmkHKanlVO.Ueberpruefung
 import AustrianLawLean.StmkHSchG.Hinweisgeber
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Grund

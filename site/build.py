@@ -2564,6 +2564,7 @@ FRAGEN_GRUPPE = {
     "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "LandesRechnungshoefe": 7,  # AustrianLawLean/Fragen/LandesRechnungshoefe.lean (Kärnten und Oberösterreich: Amtszeit, Stellungnahmen, Berichtsfristen)
     "ChemieGefahrgut": 2,  # AustrianLawLean/Fragen/ChemieGefahrgut.lean (Sprengmittelgesetz 2010, F-Gase-Gesetz 2009: Schein, Strafen, Verkaufsverbot)
+    "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
 }
 
 
