@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Tarife der Sachverständigen: gemeinsame Regeln und chemische Untersuchungen (§§ 47, 49 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer 10002337), geltende Fassung am 31. Dezember 2026. § 47 (`NOR40021686`), § 49
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026. § 47 (`NOR40021686`), § 49
 (`NOR12037758`), § 66 (`NOR12030152`). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (§ 1 `NOR40259332`, § 2 `NOR40259333`); ihre Werte stehen als
 Anmerkungen des RIS beim Gesetzestext.
 
@@ -181,7 +181,7 @@ theorem tarif_nur_ohne_wissenschaft (t : Tag) (v : Verfahrensart) (b : Bool) (w 
       · cases h
       · cases w <;> simp at h ⊢
 
-theorem bemessung_monoton (t : Tag) (v : Verfahrensart) (b s : Bool) : Monoton (fun w : Wertung => bemessung t v b s w) := by
+theorem gebag_bemessung_monoton (t : Tag) (v : Verfahrensart) (b s : Bool) : Monoton (fun w : Wertung => bemessung t v b s w) := by
   apply flach_monoton
   unfold bemessung
   split
