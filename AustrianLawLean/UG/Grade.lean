@@ -67,6 +67,10 @@ Das Modell übernimmt diese Schwelle nicht als Regel: Ob ein Grad durch ein Plag
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20007384/p2a/abs1: Umschreibung der Integrität, keine Rechtsfolge für einen Fall.
+* @nicht-modelliert 20007384/p2a/abs2: Gute wissenschaftliche Praxis; § 89 verweist nur auf Abs 3 Z 2 bis 5.
+* @nicht-modelliert 20007384/p2a/abs3/z1: Behinderung anderer, von § 89 Abs 1 nicht erfasst.
+* @nicht-modelliert 20007384/p2a/abs4: Regelungsauftrag an die Satzung und eigener Bescheid.
 * @nicht-modelliert 20002128/p87/abs1a/satz2: Vorgabe für das Curriculum.
 * @nicht-modelliert 20002128/p87/abs1a/satz3: Ermächtigung für das Curriculum.
 * @nicht-modelliert 20002128/p87/abs1a/satz4: Ermächtigung für das Curriculum.
@@ -278,7 +282,12 @@ def innerhalbZehnJahren (beurteilung aufhebung : Datum) : Wertung :=
     * @key 20002128/p89/abs1/litb
     * @key 20002128/p89/abs1/litc
     * @key 20002128/p89/abs1/s1/satz1
-    * @key 20002128/p89/abs1/s1/satz2 -/
+    * @key 20002128/p89/abs1/s1/satz2
+    * @key 20007384/p2a/abs3/satz1
+    * @key 20007384/p2a/abs3/z2
+    * @key 20007384/p2a/abs3/z3
+    * @key 20007384/p2a/abs3/z4
+    * @key 20007384/p2a/abs3/z5 -/
 def widerruf (e : Erschleichung) (ort : Plagiatsort) (erweiterung : Bool) (beurteilung tag : Datum) : Widerruf :=
   if Datum.lt tag fassung89 then .offen
   else if Wertung.oder (Wertung.oder e.zeugnisseGefaelscht e.urkundenGefaelscht) e.anderesFehlverhalten = .ja then
