@@ -2946,6 +2946,7 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichAltfaelle
 import AustrianLawLean.Fragen.GewerblichAusgleichszulageReha
 import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
@@ -4325,9 +4326,11 @@ import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GSVG.Sozialhilfeersatz
 import AustrianLawLean.GSVG.TraegerBeziehungen
 import AustrianLawLean.GSVG.UebergangAlter
+import AustrianLawLean.GSVG.UebergangBeitrag
 import AustrianLawLean.GSVG.UebergangLeistung
 import AustrianLawLean.GSVG.UebergangPension
 import AustrianLawLean.GSVG.UebergangPflicht
+import AustrianLawLean.GSVG.UebergangSpaet
 import AustrianLawLean.GSVG.UebergangVersicherung
 import AustrianLawLean.GSVG.Verfahren
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer

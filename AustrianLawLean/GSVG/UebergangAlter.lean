@@ -12,7 +12,10 @@ Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `
 § 281 (`NOR40034704`), § 286 (`NOR40043362`), § 298 (`NOR40196050`), § 306 (`NOR40251090`). BGBl. I Nr. 147/2026 ändert
 diese Paragraphen nicht.
 
-Ergänzend gelesen: GSVG § 131 in der Fassung vom 31. Dezember 2003 (historisch).
+Ergänzend gelesen: GSVG § 131 in der Fassung vom 31. Dezember 2003 (historisch), § 298 in der Fassung vom 31. Dezember 2010
+(`NOR40125251`, historisch, für `langzeit298` nach § 339 Abs 7: ‚ist die zitierte Bestimmung in der am 31. Dezember 2010
+geltenden Fassung weiterhin anzuwenden‘; sie nennt „bis zu 30 Ersatzmonate für Zeiten eines Präsenz- oder Zivildienstes“ und die
+Ersatzmonate nach § 116 Abs 1 Z 1 ohne Beitrag).
 
 Gerechnet ist, was für heute lebende Versicherte noch einen Unterschied macht: das steigende Anfallsalter der Frauen der
 Jahrgänge 1964 bis Mitte 1968, die vorzeitige Alterspension bei langer Versicherungsdauer (‚Hacklerregelung‘) mit dem
@@ -109,7 +112,7 @@ abgefragt, Entscheidungstexte nicht durchsucht.
 @nicht-modelliert p298/abs4: Zahl der Gesamtbeitragsgrundlagen, gerechnet in `GSVG.PvBemessung`
 @nicht-modelliert p298/abs6: Kinderzuschlag, gerechnet in `GSVG.PvBemessung`
 @nicht-modelliert p298/abs3: Beitragserstattung nach § 33a, gerechnet in `GSVG.UebergangLeistung`
-@nicht-modelliert p298/abs7/satz2: erstreckt das Wahlrecht auf Personen, die statt der vorzeitigen die Alterspension nehmen; in `altesRecht298` als erfüllte Voraussetzung
+@nicht-modelliert p298/abs7/satz2: erstreckt das Wahlrecht auf Personen, die statt der vorzeitigen die Alterspension nehmen; in `altesRecht298` als erfüllte Voraussetzung; für Stichtage 2004 bis Juni 2007 rechnet ihn `GSVG.UebergangSpaet.wahlrecht318`
 @nicht-modelliert p298/abs8: Weitergeltung der Rechtslage 2003 für Stichtage vor 2004
 @nicht-modelliert p298/abs8a: Weitergeltung für vorzeitige Alterspensionen mit Stichtag bis Anfang Juni 2004
 @nicht-modelliert p298/abs9/satz2: § 286 Abs 5 nur mit den Beitragsmonaten bis Ende 2003
@@ -169,6 +172,9 @@ def regelalterFrau306 (geburt : Datum) : Option Nat :=
 /-- § 298 Abs 13a mit Abs 12 und § 306 Abs 10: die vorzeitige Alterspension bei langer Versicherungsdauer. Die Voraussetzungen
     rechnet `ASVG.Langzeitversicherte617.anspruch`; die Monate der Schwerarbeit zählen nur, wenn die persönliche Arbeitsleistung
     zur Aufrechterhaltung des Betriebes notwendig war. Ist das offen und macht es einen Unterschied, ist das Ergebnis offen.
+    `bis2010` (§ 339 Abs 7): `some n`, wenn die Voraussetzungen schon bis Ende 2010 erfüllt waren; dann gilt Abs 12 in der
+    Fassung vom 31. Dezember 2010: höchstens 30 Ersatzmonate für Präsenz- oder Zivildienst, und `n` Ersatzmonate nach § 116 Abs 1
+    Z 1 (auch BSVG), für die kein Beitrag gezahlt wurde, zählen mit.
     @key p298/abs12/satz1
     @key p298/abs12/z1
     @key p298/abs12/z2
@@ -188,7 +194,12 @@ def regelalterFrau306 (geburt : Datum) : Option Nat :=
     @key p306/abs10/strich1
     @key p306/abs10/strich2
     @key p306/abs10/strich3 -/
-def langzeit298 (g : Geschlecht) (b : Geburt) (l : Langzeitversicherte617.Lage) (betriebNotwendig : Wertung) : Wertung :=
+def langzeit298 (g : Geschlecht) (b : Geburt) (l₀ : Langzeitversicherte617.Lage) (betriebNotwendig : Wertung)
+    (bis2010 : Option Nat) : Wertung :=
+  let l := match bis2010 with
+    | none => l₀
+    | some n => { l₀ with monate := { l₀.monate with
+        dienstErsatz := min 30 l₀.monate.dienstErsatz, nachgekauft := l₀.monate.nachgekauft + n } }
   let mit := Langzeitversicherte617.anspruch g b l
   let ohne := Langzeitversicherte617.anspruch g b { l with schwerarbeitsMonate := 0 }
   match betriebNotwendig with
@@ -297,14 +308,14 @@ def musterSchwer : Langzeitversicherte617.Lage :=
 /-- Ein 1956 geborener Schwerarbeiter mit 540 Beitragsmonaten: mit Betriebsnotwendigkeit `ja`, ohne sie `nein`, offen bleibt
     offen. -/
 theorem schwerarbeit_braucht_betrieb :
-    langzeit298 .maennlich ⟨1956, 3⟩ musterSchwer ja = ja ∧
-    langzeit298 .maennlich ⟨1956, 3⟩ musterSchwer nein = nein ∧
-    langzeit298 .maennlich ⟨1956, 3⟩ musterSchwer offen = offen := by decide
+    langzeit298 .maennlich ⟨1956, 3⟩ musterSchwer ja none = ja ∧
+    langzeit298 .maennlich ⟨1956, 3⟩ musterSchwer nein none = nein ∧
+    langzeit298 .maennlich ⟨1956, 3⟩ musterSchwer offen none = offen := by decide
 
 /-- Ohne Schwerarbeit macht die offene Betriebsnotwendigkeit keinen Unterschied; März 1965 geborener Mann ab April 2027. -/
 theorem langzeit_ohne_schwerarbeit :
-    langzeit298 .maennlich ⟨1965, 3⟩ { Langzeitversicherte617.musterLage with stichtag := datum 2027 4 } offen = ja ∧
-    langzeit298 .maennlich ⟨1965, 3⟩ { Langzeitversicherte617.musterLage with stichtag := datum 2027 2 } offen = nein := by
+    langzeit298 .maennlich ⟨1965, 3⟩ { Langzeitversicherte617.musterLage with stichtag := datum 2027 4 } offen none = ja ∧
+    langzeit298 .maennlich ⟨1965, 3⟩ { Langzeitversicherte617.musterLage with stichtag := datum 2027 2 } offen none = nein := by
   decide
 
 theorem altes_recht_298 :
@@ -341,5 +352,16 @@ theorem steigerung_281_beispiele :
     steigerung281 true 4000 440 400 90000 100000 = some (4000 * 440 * 100000) ∧
     steigerung281 true 8000 440 400 100000 0 = some (8000 * 400 * 100000) ∧
     steigerung281 false 4000 440 400 100000 90000 = none ∧ steigerung281 true 4000 440 0 100000 90000 = none := by decide
+
+def muster2010 : Langzeitversicherte617.Lage :=
+  { musterSchwer with
+    schwerarbeitsMonate := 0
+    stichtag := datum 2014 4
+    monate := ⟨500, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0⟩ }
+
+/-- § 339 Abs 7: Für die bis Ende 2010 Berechtigten zählen die unbezahlten Ersatzmonate mit, Dienstzeiten aber höchstens 30. -/
+theorem langzeit298_fassung2010 :
+    langzeit298 .maennlich ⟨1953, 3⟩ muster2010 ja none = nein ∧ langzeit298 .maennlich ⟨1953, 3⟩ muster2010 ja (some 9) = nein ∧
+    langzeit298 .maennlich ⟨1953, 3⟩ muster2010 ja (some 10) = ja := by decide +kernel
 
 end AustrianLawLean.GSVG.UebergangAlter

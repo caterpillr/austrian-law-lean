@@ -11,6 +11,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 227 (`NOR40124981`), § 227a
 (`NOR40264353`), § 228 (`NOR40066986`), § 228a (`NOR40049409`), § 229 (`NOR12093728`), § 229a (`NOR12093729`), § 229b
 (`NOR12115894`).
+Ergänzend gelesen: § 227a in der Fassung vom 1. Dezember 2016 (`NOR40192729`, historisch, zu Abs 6) und § 698 Abs 1 (`NOR40182331`).
 
 Zitate:
 * **§ 227 Abs 1 Z 1 ASVG:** „und zwar jedes volle Schuljahr, angefangen von demjenigen, das im Kalenderjahr der Vollendung des
@@ -361,6 +362,14 @@ def vermutung (mutter vater : Elterndaten) : Option Vermutung :=
   | none, some b => if mutter.bezogGeld && vater.bezogGeld && b == .vater then none else some ⟨b, true⟩
   | none, none => some ⟨.mutter, true⟩
 
+/-- § 227a Abs 6 nach dem Geburtstag des Kindes: Dass auch bei beiderseitigem Kinderbetreuungsgeld die Mutter vermutet wird, gilt nach
+    § 698 Abs 1 erst für Geburten nach dem 28. Februar 2017. Davor nennt Abs 6 nur das Karenzgeld beider Eltern; bezogen beide
+    nur Kinderbetreuungsgeld (`nurKbg`) und war keiner pensionsversichert, ist nichts vermutet. -/
+def vermutungNachGeburt (geburt : Datum) (nurKbg : Bool) (mutter vater : Elterndaten) : Option Vermutung :=
+  if geburt.lt ⟨2017, 3, 1⟩ && nurKbg && mutter.bezogGeld && vater.bezogGeld && !mutter.pflichtversichert &&
+      !vater.pflichtversichert then none
+  else vermutung mutter vater
+
 /-- § 227a Abs 4 und 6: Wird dieser Elternteil für dieses Kind angerechnet? `widerlegt` sagt, ob die Vermutung widerlegt ist.
 
     @key p227a/abs4/satz1
@@ -510,5 +519,17 @@ theorem asvg_vermutung_mutter :
     vermutung ⟨true, false⟩ ⟨false, true⟩ = some ⟨.mutter, false⟩ ∧
     vermutung ⟨true, true⟩ ⟨true, false⟩ = none ∧
     vermutung ⟨true, false⟩ ⟨true, true⟩ = some ⟨.mutter, true⟩ := by decide
+
+/-- Bezogen beide nur Kinderbetreuungsgeld, ist bei Geburten vor März 2017 nichts vermutet; war ein Elternteil
+    pensionsversichert oder bezogen beide Karenzgeld, bleibt es bei der Regel. -/
+theorem asvg_vermutung_geburt_2017 :
+    vermutungNachGeburt ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨true, false⟩ = none ∧
+    vermutungNachGeburt ⟨2017, 2, 28⟩ true ⟨true, false⟩ ⟨true, false⟩ = none ∧
+    vermutungNachGeburt ⟨2017, 3, 1⟩ true ⟨true, false⟩ ⟨true, false⟩ = some ⟨.mutter, true⟩ ∧
+    vermutungNachGeburt ⟨2004, 5, 1⟩ false ⟨true, false⟩ ⟨true, false⟩ = some ⟨.mutter, true⟩ ∧
+    vermutungNachGeburt ⟨2004, 5, 1⟩ true ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
+    vermutungNachGeburt ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨false, false⟩ = some ⟨.mutter, false⟩ ∧
+    vermutungNachGeburt ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨true, true⟩ = some ⟨.mutter, true⟩ ∧
+    vermutungNachGeburt ⟨2004, 5, 1⟩ true ⟨true, true⟩ ⟨true, false⟩ = none := by decide +kernel
 
 end AustrianLawLean.ASVG.Ersatzzeiten227
