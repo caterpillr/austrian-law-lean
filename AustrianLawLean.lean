@@ -3326,6 +3326,7 @@ import AustrianLawLean.Fragen.Rechtsanwaltspruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Rechtshilfe
+import AustrianLawLean.Fragen.RechtspflegerAusbildung
 import AustrianLawLean.Fragen.Rechtspraktikanten
 import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.RehabilitationUnfall
@@ -6047,9 +6048,12 @@ import AustrianLawLean.Raumordnung.Zulaessigkeit
 import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.RHPG.Haftung
 import AustrianLawLean.RichtWG.Richtwert
+import AustrianLawLean.RPflG.Exekution
+import AustrianLawLean.RPflG.Pruefung
 import AustrianLawLean.RPflG.Verlassenschaft
 import AustrianLawLean.RPflG.Vorstellung
 import AustrianLawLean.RPflG.Wirkungskreis
+import AustrianLawLean.RPflG.Zulassung
 import AustrianLawLean.RPG.Ausbildungsbeitrag
 import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.RUG.Religionsunterricht
