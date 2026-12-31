@@ -131,13 +131,8 @@ Verfeinerung (`verbot_bestimmt_bleibt`, `hatVerbotsrecht_mono`, `hatVerbotsrecht
 * § 10 Abs 2a bis 6 (Transit, Kennzeichnungsmittel, Schranken wie Namensgebrauch, beschreibende
   Angaben, Hinweis auf Ersatzteile, Abs 3), § 10 Abs 2 Satz 2 (Zeitpunkt der Bekanntheit; im Modell
   Teil der Wertung `bekannt`), § 12 (Name, Firma), der Bezug zu UWG § 9 (siehe `UWG.Ansprueche`).
-* Die Höhe des angemessenen Entgelts (Parameter in Cent), § 53 Abs 4 und 5 (Entschädigung, Haftung zur
-  ungeteilten Hand), die Ansprüche nach §§ 54 ff, einstweilige Verfügung (§ 56), Verjährung, der
-  Anspruch auf Unterlassung im Einzelnen (§ 51 Abs 2: Anspruchsberechtigte nach § 30a).
-
-* @nicht-modelliert 10002180/p51/abs2: Ansprüche eines Berechtigten nach § 30a; dieses Paket rechnet § 30a nicht
-* @nicht-modelliert 10002180/p53/abs4: Entschädigung für immaterielle Nachteile, Ermessen nach den Umständen des Falles
-* @nicht-modelliert 10002180/p53/abs5: Solidarhaftung mehrerer Verpflichteter, keine Anspruchsvoraussetzung
+* Die Höhe des angemessenen Entgelts (Parameter in Cent).
+* §§ 51 Abs 2, 52, 53 Abs 4 und 5, 54, 55a: `MarkSchG.Ansprueche`; Verjährung und einstweilige Verfügung: `MarkSchG.Durchsetzung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
