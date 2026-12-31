@@ -30,7 +30,7 @@ theorem frage_vereinsmarke_anmelden :
     verbandsanmeldungMoeglich { verein with fuerMitglieder := .nein } = .nein ∧
     verbandsanmeldungMoeglich { verein with unterscheidungsgeeignet := .nein } = .nein := by decide
 
-/-- **Frage:** Reicht für die Verbandsmarke eine Satzung mit Name, Sitz, Zweck und dem Kreis der Mitglieder, die die Marke benutzen dürfen?
+/-- **Frage:** Reicht in Österreich für die Verbandsmarke eine Satzung mit Name, Sitz, Zweck und dem Kreis der Mitglieder, die die Marke benutzen dürfen?
     **Antwort:** Nein, es fehlen die Bedingungen der Benutzung samt Sanktionen und die Rechte und Pflichten bei einer Verletzung. Besteht die
     Marke nur aus einer Angabe zur geografischen Herkunft, muss außerdem jeder aus dem Gebiet, der die Bedingungen erfüllt, Mitglied werden
     können. -/
@@ -39,14 +39,14 @@ theorem frage_vereinsmarke_satzung :
     ({ satzung with rechteUndPflichtenBeiVerletzung := .nein } : Verbandssatzung).vollstaendig = .nein ∧
     ({ satzung with herkunftsmarke := true } : Verbandssatzung).vollstaendig = .nein ∧ satzung.vollstaendig = .ja := by decide
 
-/-- **Frage:** Darf ein Mitglied, das die Verbandsmarke benutzen darf, selbst wegen ihrer Verletzung klagen? **Antwort:** Nein, nicht ohne
+/-- **Frage:** Darf in Österreich ein Mitglied, das die Verbandsmarke benutzen darf, selbst wegen ihrer Verletzung klagen? **Antwort:** Nein, nicht ohne
     Zustimmung des Verbands, außer die Satzung der Marke bestimmt etwas anderes. Den Schaden der Mitglieder kann auch der Verband in deren
     Namen verlangen. -/
 theorem frage_vereinsmarke_klage :
     mitgliedsKlageSperre .nein .nein = .ausgeschlossen ∧ mitgliedsKlageSperre .nein .ja = .nichtAusDieser ∧
     mitgliedsKlageSperre .ja .nein = .nichtAusDieser ∧ verbandVerlangtEntschaedigung .ja .ja = .besteht := by decide
 
-/-- **Frage:** Was kostet die Anmeldung einer Verbandsmarke beim Patentamt? **Antwort:** 450 Euro bis drei Klassen, elektronisch 430 Euro, ab der
+/-- **Frage:** Was kostet die Anmeldung einer Verbandsmarke beim österreichischen Patentamt? **Antwort:** 450 Euro bis drei Klassen, elektronisch 430 Euro, ab der
     vierten Klasse je 75 Euro mehr. Schriftengebühren kommen dazu. Die Erneuerung kostet 1 300 Euro. -/
 theorem frage_vereinsmarke_gebuehr :
     anmeldegebuehrCent .verbandsOderGewaehrleistungsmarke false 3 = 45000 ∧

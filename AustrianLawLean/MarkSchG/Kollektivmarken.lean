@@ -12,7 +12,7 @@ Zitate:
 * **§ 63a Abs 2 MSchG:** „Eine Gewährleistungsmarke kann nur anmelden, wer keine gewerbliche Tätigkeit ausübt, die die Lieferung von Waren oder Dienstleistungen, für die eine Gewährleistung besteht, umfasst.“
 * **§ 66 Abs 2 Satz 2 MSchG:** „Jedoch wird die Verbandsmarke nicht gelöscht, wenn der Löschungsantrag auf die Satzung gestützt ist und der Verband die Satzung so ändert, dass der Löschungsgrund nicht mehr besteht.“
 * **§ 67 Abs 1 MSchG:** „Soweit in der Satzung nach § 63 nichts anderes bestimmt ist, kann ein zur Benutzung der Verbandsmarke berechtigtes Mitglied Klage wegen Verletzung der Verbandsmarke nur mit Zustimmung des Verbandes erheben.“
-* **§ 117 PatG (sinngemäß):** „Erlischt das Patent während des Verfahrens vor der Nichtigkeitsabteilung, so ist das Verfahren mit Beschluß einzustellen, sofern der Antragsteller nicht unter Glaubhaftmachung eines rechtlichen Interesses auf der Durchführung beharrt.“
+* **§ 117 PatG (sinngemäß, Inhalt):** Erlischt das Patent während des Verfahrens vor der Nichtigkeitsabteilung, ist das Verfahren mit Beschluss einzustellen, außer der Antragsteller beharrt unter Glaubhaftmachung eines rechtlichen Interesses auf der Durchführung.
 
 Quelle aller Zitate: RIS, CC BY 4.0.
 

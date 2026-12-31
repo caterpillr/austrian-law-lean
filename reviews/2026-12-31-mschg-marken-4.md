@@ -60,4 +60,9 @@ Die Gebühren für Verbands- und Gewährleistungsmarken (450 Euro Anmeldung bis 
 
 ## Prüfungen
 
-PRUEFUNGEN
+Kein voller Bau, kein Gate, kein npm-Bau.
+
+* Gebaut mit `--wfail`: die fünf neuen Module, `Vertreter`, `Verfall`, `Fragen/MarkeVerbandUndHerkunft`, `Alltagsfristen/MarkSchG` und ihre Importe.
+* Mutation: 401 gültige Mutanten, 395 getötet, 6 überlebt, alle gleichwertig: vertauschte Argumente eines „und“ (`herkunftLeiterStrafbar` zweimal, `herkunftGefahrenvoraussetzung`), zwei Änderungen am Beispielfall `kaese` ohne Wirkung auf das Ergebnis, und `pruefungUnionsmarke` statt der gemeinsamen Regel (dieselbe Funktion) in `pruefungInternational`.
+* `tools/stellen.py --streng`: 0 offene Stellen beim MSchG. Prüfungen ohne Lean (`check_sources --ohne-tests`, Selbsttests, Zitate, Stand, Übersichtsseiten, Seitenprüfung): 0 Fehler.
+* `tools/vorpruefung.py --gegen origin/main`: zwei Hinweise `uebersicht`, bewusst ohne Eintrag: `fuenfjahresfristBeginnAlt` ist eine Übergangsregel für Marken vor 2010, keine Frist zum Handeln; `schonfristBeginn` gab es schon, hier kam nur ein Schlüssel dazu.
