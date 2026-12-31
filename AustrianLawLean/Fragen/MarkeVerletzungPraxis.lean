@@ -39,7 +39,7 @@ theorem frage_zoll_schweigen :
 
 /-- **Frage:** Brauche ich für eine Markenanmeldung beim Österreichischen Patentamt einen Vertreter, wenn ich in Österreich wohne? **Antwort:**
     Nein, § 61 Abs 4 MSchG verlangt einen Vertreter nur von Personen, die im Europäischen Wirtschaftsraum und in der Schweiz weder Wohnsitz noch
-    Niederlassung haben. Ohne Wohnsitz dort brauchen Sie einen, vor der Nichtigkeitsabteilung einen Rechtsanwalt, Patentanwalt oder Notar. -/
+    Niederlassung haben. Haben Sie dort keines von beiden, brauchen Sie einen, vor der Nichtigkeitsabteilung einen Rechtsanwalt, Patentanwalt oder Notar. -/
 theorem frage_anmeldung_vertreter :
     vertreterNoetig true .patentamt = .keiner ∧ vertreterNoetig false .patentamt = .vertreter ∧
     vertreterNoetig false .nichtigkeitsabteilung = .freierBeruf := by decide

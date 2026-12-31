@@ -63,16 +63,19 @@ theorem frage_haftung_fuer_mitarbeiter :
     inhaberHaftetNach53 .ja .nein .ja = .besteht ∧ inhaberHaftetNach53 .ja .nein .nein = .nichtAusDieser := by decide
 
 /-- **Frage:** Wie lange kann der Inhaber einer Marke in Österreich Geld von mir verlangen? **Antwort:** Drei Jahre ab dem Zeitpunkt, zu dem er Schaden und
-    Verletzer kennt, gerechnet bis zum nächsten Werktag; eine rechtzeitige Klage auf Rechnungslegung hält die Frist offen, solange ihr
+    Verletzer kennt; fällt das Ende auf ein Wochenende oder einen Feiertag, bis zum nächsten Werktag. Eine rechtzeitige Klage auf Rechnungslegung hält die Frist offen, solange ihr
     Verfahren läuft. Vergleichsgespräche oder ein Anerkenntnis können die Frist hemmen oder unterbrechen, dann ist ein späteres Ergebnis offen.
-    Gegen den Täter selbst einer gewerbsmäßigen (vorsätzlichen) Markenverletzung sind es für Schadenersatz bis zu 30 Jahre; für Entgelt und
-    Gewinn ist das offen, und gegen Dritte gilt die lange Frist nicht. -/
+    Bei einer gewerbsmäßigen (vorsätzlichen) Markenverletzung sind es für Schadenersatz bis zu 30 Jahre, und zwar gegen den Täter selbst und
+    gegen eine Gesellschaft wie die GmbH, wenn ihr Organ (etwa der Geschäftsführer) die Tat begangen hat; gegen andere gilt die lange Frist
+    nicht. Ob sie auch für Entgelt und Gewinn gilt, ist offen. -/
 theorem frage_wie_lange_geld :
     geldklageRechtzeitig markenfall .entgelt .dritter none false false ⟨2029, 3, 5⟩ = .ja ∧
     geldklageRechtzeitig markenfall .entgelt .dritter none false false ⟨2029, 3, 6⟩ = .nein ∧
     geldklageRechtzeitig markenfall .entgelt .dritter none false true ⟨2029, 3, 6⟩ = .offen ∧
     geldklageRechtzeitig markenfall .entgelt .dritter (some ⟨⟨2029, 3, 5⟩, .ja, none⟩) false false ⟨2030, 1, 8⟩ = .ja ∧
     geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .schadenersatz .selbst none false false ⟨2040, 3, 6⟩ = .ja ∧
+    geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .schadenersatz .juristischePersonOrganTat none false false ⟨2040, 3, 6⟩ =
+      .ja ∧
     geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .gewinn .selbst none false false ⟨2040, 3, 6⟩ = .offen ∧
     geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .schadenersatz .dritter none false false ⟨2040, 3, 6⟩ = .nein := by
   decide +kernel
@@ -91,7 +94,7 @@ theorem frage_ist_markenverletzung_strafbar :
 /-- **Frage:** Ich habe jahrelang zugesehen, wie jemand in Österreich eine ähnliche eingetragene Marke benutzt. Kann ich ihn noch klagen? **Antwort:**
     Offen, das hängt davon ab. Haben Sie die Benutzung fünf aufeinanderfolgende Jahre nach der Eintragung seiner Marke in Kenntnis geduldet,
     können Sie ihr für die benutzten Waren nicht mehr widersprechen, außer er hat die Marke bösgläubig angemeldet. Vor Ablauf der fünf Jahre
-    hindert die Duldung Ihre Klage nicht. -/
+    sperrt diese Regel Ihre Klage nicht (§ 58 Abs 1 MSchG). -/
 theorem frage_geduldet_noch_klagen :
     verwirkung .registriert (some ⟨2021, 1, 4⟩) ⟨2020, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja = .ausgeschlossen ∧
     verwirkung .registriert (some ⟨2021, 1, 4⟩) ⟨2020, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .ja = .nichtAusDieser ∧

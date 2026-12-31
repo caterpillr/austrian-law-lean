@@ -76,3 +76,7 @@ VbVG, VO 1182/71, Art 17 bis 22 und 24 VO 608/2013, 6 Ob 92/21d und 6 Ob 239/20w
 * `alle.sh MSchG`: 69 Prüfungen, eine nicht 0: `zitate` meldet `TirGVBG/Wartefrist.lean` (liegt am Zwischenspeicher des Checkouts, nicht angefasst).
 * `tools/stellen.py --streng` (MarkSchG, ProdPiratG2020): 0 Fehler. `tools/hinweise.py --nur-fehler`: 0 Fehler.
 * `tools/vorpruefung.py --gegen origin/main`: 5 Hinweise. `uebersicht`: `inhaltsantragRechtzeitig` (Frist im laufenden Prozess), `Tat.verjaehrung` (keine Frist zum Handeln), `widerspruchsfristArbeitstage` (Arbeitstage nicht gerechnet, siehe K3-2). `durchreichen`: zwei alte Stellen in `Schutz.lean`.
+
+## Schlusskontrolle des Koordinators
+
+Änderungen am Normtext gelesen, ohne Widerspruch. Drei Antworten genauer gefasst: die 30 Jahre treffen auch eine Gesellschaft, deren Organ die Tat begangen hat (RS0133754, jetzt im Satz gebunden); Vertreter ist nur nötig, wenn weder Wohnsitz noch Niederlassung im EWR oder in der Schweiz besteht; bei der Duldung nennt die Antwort die Regel, auf die sie sich beschränkt.
