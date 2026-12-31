@@ -17,7 +17,7 @@ import AustrianLawLean.Grundlagen.Wertung
 @nicht-modelliert p26/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Wahl unter Maßnahmen
 @nicht-modelliert p26/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Verlängerung der Wahlperiode
 @nicht-modelliert p28/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Prüfung innerhalb von drei Tagen
-@nicht-modelliert p28/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Kundmachung am siebenten Arbeitstag
+@nicht-modelliert p28/abs3: hier nicht; die Kundmachungsfrist steht in `StmkGPVG.Wahlverfahren`
 @nicht-modelliert p28/abs4: Mängel nach der Kundmachung: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
 @nicht-modelliert p31/abs3: Kundmachung der Mandate
 @nicht-modelliert p31/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Öffnen der Wahlkuverts durch Wahlkommissionen
@@ -95,10 +95,10 @@ Lesarten sind Lesarten des Textes.
 
 * § 1 Abs 2 und 3 (wer Bediensteter im Sinne des Gesetzes ist, Ausnahmen wie Dienstverhältnisse auf weniger als drei Monate): Eingabe
   `erfasst` in `aktivesWahlrecht`, nicht geprüft.
-* § 9 Abs 2 (Stichtag der Bediensteten zählt; Eingabe), § 9 Abs 3; § 10 (Mitwirkung, Einspruchsfristen zwei Wochen); § 8 (Einberufung drei Wochen);
-  § 22 (fünf Jahre Funktionsperiode); § 24 (Wahlausschüsse, Zusammensetzung nach dem Stärkeverhältnis); § 25 (Ruhen der Mitgliedschaft).
-* § 27 (Wählerlisten: sechs Wochen, sieben Arbeitstage Auflage, drei Arbeitstage Entscheidung, zwei Arbeitstage Beschwerde);
-  § 28 Abs 2 und 3 (drei Tage Prüfung, siebter Arbeitstag vor dem Wahltag); § 29 (siebter Arbeitstag); § 32 bis § 36 (Zentralausschuss, Anfechtung).
+* § 9 Abs 2 (Stichtag der Bediensteten zählt; Eingabe), § 9 Abs 3.
+* § 24 (Wahlausschüsse, Zusammensetzung nach dem Stärkeverhältnis), § 25 (Ruhen der Mitgliedschaft zu einem Wahlausschuss).
+* § 28 Abs 2 (drei Tage Prüfung). Wählerlisten, Kundmachungen, Annahme und Anfechtung (§§ 27 bis 29, 34, 36) stehen in
+  `StmkGPVG.Wahlverfahren`, die Wahlperiode (§ 22) in `StmkGPVG.Ausschuss`.
 * § 23 Abs 2 Z 2 und Abs 4 (Disziplinarstrafen, Dienstenthebung, Wählbarkeitsausschluss nach § 40 Abs 4) sind Eingaben (`ausgeschlossen`), nicht
   geprüft. § 23 Abs 4 Z 1 (leitende Bedienstete mit Einfluss) ist ebenfalls Eingabe.
 * § 26 Abs 3 (Wahlen unter Maßnahmen nach dem Epidemiegesetz 1950 oder den COVID-19-Gesetzen): nicht modelliert, siehe Geltungsbeginn.
