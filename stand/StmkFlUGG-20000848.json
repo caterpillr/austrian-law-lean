@@ -1,0 +1,102 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000848",
+  "indizes": [
+    "6405 Fleischuntersuchung"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40029835",
+      "hash": "sha256:4cb798917c609ce682cb34bc10888a36ed79ddcb2e1c4ed8997760bc31730d15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40029836",
+      "hash": "sha256:a04ef06467ab9db32df15273e82038c93263213ef0d1bb7eaa70d33c7fb33c83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LST40013441"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40029837",
+      "hash": "sha256:4681ed81d6b4304597f17e83a596abd060572081ef3013328f6765357ab612d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LST40013442"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LST40013443",
+      "hash": "sha256:3ddc63f351e2d6724e73bcbc4847fa16e538469faa56e90950bf22d2aa555418",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LST40012054"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40012059",
+      "hash": "sha256:643b5350c4e5aa7483e6424c9c68bb547410cfed28d62f22effa13607aed8d85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40012061",
+      "hash": "sha256:ba09472c3706b39a840fc31bebc1b12bcf2e5b017480e562c20b7ca838ed61f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ]
+    }
+  ]
+}
