@@ -168,7 +168,10 @@ def grenzeLitB (personen : Nat) (miet : Bool) : Option Nat :=
     Wohnungen, die nicht ständig dem ganzjährigen Wohnungsbedarf dienen, sind ausgenommen (Abs 4). Ist die Haushaltsgröße
     unmöglich (`none`), bleibt die Lage `offen`.
     @key p1/abs1
-    @key p1/abs3 -/
+    @key p1/abs3
+    @key p1/abs4
+    @nicht-modelliert 20000349/p1/abs2: Miteigentumsanteile an Wohnungseigentumsliegenschaften; nur als Tatsache, nicht gerechnet.
+    -/
 def gegenstand (f : Fall) : Wertung :=
   if f.beruehrt && f.ganzjaehrig && f.baulich then
     match grenzeLitB f.personen f.miet with
@@ -179,7 +182,8 @@ def gegenstand (f : Fall) : Wertung :=
   else .nein
 
 /-- § 4 Abs 3: Das Bauvorhaben gilt mit dem früheren Beginn der Benützung oder Vermietung als vollendet, sonst mit dem Eingang
-    der Meldung. -/
+    der Meldung.
+    @key p4/abs3 -/
 def vollendetAm (f : Fall) : Datum :=
   match f.benutzungFrueher with
   | none => f.meldung
@@ -220,7 +224,11 @@ def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
 def rundeEW (ew : Nat) : Nat := ew / 100 * 100
 
 /-- § 8 Abs 3: Die Rundung nach § 5 Abs 3 gilt erst für Stichtage ab dem 1. Jänner 2002 (`none` für ältere Stichtage: die Rechtslage
-    dort ist nicht modelliert). -/
+    dort ist nicht modelliert).
+    @nicht-modelliert 20000349/p5/abs1: Hundertsatz der Kürzung; der Wortlaut ergibt ein Verhältnis über 100 Prozent, siehe Befunde.
+    @nicht-modelliert 20000349/p5/abs2: Verhältnis für den Hundertsatz, siehe Befunde.
+    @nicht-modelliert 20000349/p5/abs4: Neufestsetzung bei Änderung der Grundlagen; kein Ereignis in der Eingabe.
+    -/
 def ewRundung (stichtagJahr ew : Nat) : Option Nat :=
   if stichtagJahr < 2002 then none else some (rundeEW ew)
 

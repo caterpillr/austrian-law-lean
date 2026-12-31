@@ -140,7 +140,8 @@ structure Fall where
 /-- Die Lage eines Eingangs zu einer Frist. `von` ist der Beginn der Frist, `rechnerisch` ihr Ende ohne Verschiebung, `eingebracht`
     der Eingang. Liegt der Eingang nach dem rechnerischen Ende, aber bis zum Ende nach § 108 Abs 3 BAO (nächster Werktag), ist
     die Lage `offen` (Lesart). Läuft die Frist durch das Frühjahr 2020 (COVID-19-Hemmung, vereinfacht: 22. März bis 30. April 2020),
-    kann sich das Ende verlängert haben: ein `nein` wird dann `offen`. Ein `ja` bleibt `ja`. -/
+    kann sich das Ende verlängert haben: ein `nein` wird dann `offen`. Ein `ja` bleibt `ja`.     @key p3/abs4
+    -/
 def rechtzeitigBis (von rechnerisch eingebracht : Datum) : Wertung :=
   let r : Wertung := if Datum.le eingebracht rechnerisch then .ja
     else if Datum.le eingebracht (fristendeBao108 rechnerisch) then .offen
@@ -172,6 +173,9 @@ def geltungsbeginn : Datum := ⟨2024, 12, 19⟩
 def letztesJahr (beginn : Nat) : Nat := beginn + 14
 
 /-- § 7 Abs 1: Der Bescheid wurde vor dem 1. Jänner 1996 wirksam.
+    @nicht-modelliert 10000392/p7/abs2: anhängige Verfahren vor dem Inkrafttreten 1996; kein Fall der Eingabe.
+    @nicht-modelliert 10000392/p7/abs3: Altbefreiungen nach altem Recht, nicht Gegenstand des Modells.
+    @nicht-modelliert 10000392/p7/abs4: Wegfall der Wohnnutzung bei Bauten nach dem Gesetz 1952; die Eingabe kennt diesen Umstand nicht.
     @key p7/abs1 -/
 def altbescheid (f : Fall) : Bool := decide (f.bescheidWirksamJahr < 1996)
 
@@ -195,6 +199,9 @@ def wirksamImJahr (f : Fall) (j : Nat) : Wertung :=
 /-- § 1, § 2, § 3 Abs 2 und § 5: Die Befreiung gilt im Jahr `j`: Gegenstand, Wirkung nach Antragslage und kein Entzug
     (das Jahr des Entzugs zählt noch als befreit, Lesart).
     @key p5/abs1
+    @nicht-modelliert 10000392/p3/abs1: Form des schriftlichen Antrags, ohne Rechtsfolge im Modell.
+    @nicht-modelliert 10000392/p3/abs3: Unterlagen, die dem Antrag anzuschließen sind; die Eingabe unterstellt sie.
+    @key p5/abs1
     @key p5/abs2 -/
 def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
   let entzogen : Bool := match f.entzug with
@@ -208,6 +215,8 @@ def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
 /-- § 4 Abs 2: Der Hundertsatz der Kürzung des Jahresbetrags ist der Anteil der begünstigten Bauführung am gesamten
     Steuergegenstand, aufgerundet auf eine ganze Zahl (Lesart, siehe Befunde). Beträge in ganzen Cent. Unmögliche Eingaben
     (kein Gesamtwert, begünstigter Teil größer als das Ganze) ergeben `none`.
+    @nicht-modelliert 10000392/p4/abs3: Neufestsetzung nach Änderung der Berechnungsgrundlage braucht einen Ereignisgrund, den die Eingabe nicht liefert.
+    @nicht-modelliert 10000392/p4/abs1: die Festsetzung des Ausmaßes im Bescheid; gerechnet wird nur der Hundertsatz (Abs 2).
     @key p4/abs2 -/
 def hundertsatz (gesamt begunstigt : Nat) : Option Nat :=
   if 0 < gesamt ∧ begunstigt ≤ gesamt then some ((100 * begunstigt + gesamt - 1) / gesamt) else none
@@ -283,7 +292,7 @@ theorem altbescheid_spaet : wirksamImJahr beispielAlt 1996 = .nein ∧ wirksamIm
 def beispielAlt2010 : Fall :=
   { beispielAntrag with bescheidAusgestellt := ⟨2010, 3, 15⟩, bescheidWirksamJahr := 2010, antragEingebracht := ⟨2010, 9, 15⟩ }
 
-theorem vor_geltungsbeginn_offen : befreitImJahr beispielAlt2010 2010 = .offen := by
+theorem bgld_vor_geltungsbeginn_offen : befreitImJahr beispielAlt2010 2010 = .offen := by
   decide +kernel
 
 /-! ## Weg nach § 1 Abs 2 -/
