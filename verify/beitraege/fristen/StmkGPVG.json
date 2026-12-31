@@ -1,1 +1,17 @@
-{"modul": "AustrianLawLean/Alltagsfristen/StmkGPVG.lean", "ab_wann": {"rueckwaertsWahltag": "rückwärts vom Wahltag"}, "zeilen": [{"summe": "caa39ee8dd", "id": "wahlvorschlag"}]}
+{
+ "modul": "AustrianLawLean/Alltagsfristen/StmkGPVG.lean",
+ "ab_wann": {
+  "kundmachungGemeindeamt": "Kundmachung des Wahlergebnisses",
+  "zustellungMitteilung": "Mitteilung an den Ausschuss"
+ },
+ "zeilen": [
+  {
+   "summe": "7d54e68aee",
+   "id": "gpvgWahlanfechtung"
+  },
+  {
+   "summe": "d3203f81be",
+   "id": "gpvgEinspruch"
+  }
+ ]
+}

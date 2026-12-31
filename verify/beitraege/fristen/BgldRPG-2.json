@@ -1,0 +1,12 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/BgldRPGPlanung.lean",
+ "ab_wann": {
+  "kundmachungGemeindeamt": "Beginn der Auflage"
+ },
+ "zeilen": [
+  {
+   "summe": "4919379df4",
+   "id": "rpgErinnerung"
+  }
+ ]
+}

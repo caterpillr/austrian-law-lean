@@ -1,0 +1,2 @@
+## Wohnen
+| Burgenland: Grundsteuerbefreiung für einen geförderten oder förderbaren Neubau oder Aufbau bei der Gemeinde beantragen | 6 Monate | Ausstellung des Einheitswert- und Grundsteuermessbescheids | nicht sicher, früher handeln | Die Befreiung beginnt erst später | [§ 3 GStBefG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027470/LBG40027470.html) · [Modell](AustrianLawLean/BgldGrStBG/Befreiung.lean) |
