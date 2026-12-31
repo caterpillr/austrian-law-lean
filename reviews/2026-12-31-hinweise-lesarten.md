@@ -106,3 +106,12 @@ samt `kernlogik.py`, alle Übersichtstests, `hinweise.py` 0 Fehler, `zitate_gate
 - Ob die Unfallversicherung bei der ELDA-Meldung als eigene Position gerundet wird.
 - Die übrigen Rechenbeispiele der Hinweise, soweit oben nicht genannt.
 - OGH 3 Ob 45/25a (#997) nicht erneut gelesen.
+
+## Endkontrolle durch den Maintainer
+
+- **Gelesen:** der ganze Diff.
+- **Am Normtext verglichen:** § 13 Abs 5 und 6, § 14 Abs 3 GSchG; § 2 Z 8 und 9, § 7 Abs 1, § 8 Abs 2 StVAG.
+- **Bestätigt:** Der Text trägt die ausgewiesenen Lesarten; das Ergebnis ist nur dort `offen`, wo sie auseinandergehen.
+- **Geändert:** nichts.
+- **Nicht nachgelesen:** Materialien, ELDA-Beschreibung, Leitfaden, Merkblätter, Richtlinien und Entscheidungen (nur von der
+  Bearbeitung abgerufen); § 132 Abs 37 KFG nur aus der früheren Prüfung.
