@@ -42,7 +42,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Die studienrechtlichen Bestimmungen in der Fassung BGBl. I Nr. 93/2021 gelten ab dem Studienjahr 2022/23 (§ 143 Abs 76);
 § 72 Abs 4 in der heutigen Fassung trat am 1. Oktober 2024 in Kraft (§ 143 Abs 94 Z 2). § 73 Abs 1 Z 2 nennt seit der
 Fassung BGBl. I Nr. 50/2024 das schwerwiegende Fehlverhalten im Sinne des HS-QSG, davor Plagiat und Vortäuschen von
-Leistungen; der Tatbestand „die Beurteilung erschlichen“ steht in beiden Fassungen.
+Leistungen; der Tatbestand ‚die Beurteilung erschlichen‘ steht in beiden Fassungen.
 
 ## Befunde
 

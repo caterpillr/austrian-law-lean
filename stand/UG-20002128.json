@@ -171,7 +171,10 @@
         "AustrianLawLean/FHG/Anerkennung.lean",
         "AustrianLawLean/UG/Anerkennung.lean"
       ],
-      "notiz": "Abs 1 Z 2 zitiert (Verweis aus § 12 Abs 3 FHG)"
+      "notiz": "Abs 1 Z 2 zitiert (Verweis aus § 12 Abs 3 FHG)",
+      "historisch": [
+        "NOR40232369"
+      ]
     },
     {
       "kurz": "UG",
@@ -394,6 +397,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Pruefungsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40232370"
       ]
     },
     {
@@ -589,6 +595,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Grade.lean"
+      ],
+      "historisch": [
+        "NOR40232377"
       ]
     },
     {
