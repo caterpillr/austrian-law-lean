@@ -14,10 +14,9 @@ Zitate:
   jedoch spätestens einen Monat nach der Erfüllung aller Voraussetzungen von Amts wegen zu verleihen.“
 * **§ 88 Abs 2 UG:** „„Mag.“, „Dr.“ und „Dipl.-Ing.“ („DI“) sind im Falle der Führung dem Namen voranzustellen, die
   übrigen akademischen Grade sind dem Namen nachzustellen.“
-* **§ 89 Abs 1 UG (Auszug):** „Der Verleihungsbescheid ist […] aufzuheben und einzuziehen, wenn sich nachträglich
-  ergibt, dass der akademische Grad oder die akademische Bezeichnung insbesondere a) durch gefälschte Zeugnisse, b)
-  durch gefälschte Urkunden oder c) durch schwerwiegendes wissenschaftliches oder künstlerisches Fehlverhalten im Sinne
-  des § 2a Abs. 3 Z 2 bis 5 HS-QSG erschlichen worden ist.“
+* **§ 89 Abs 1 UG (Auszug):** „[…] aufzuheben und einzuziehen, wenn sich nachträglich ergibt, dass der akademische
+  Grad oder die akademische Bezeichnung insbesondere“ (lit a, b) „durch schwerwiegendes wissenschaftliches oder
+  künstlerisches Fehlverhalten im Sinne des § 2a Abs. 3 Z 2 bis 5 HS-QSG“ (lit c) „erschlichen worden ist.“
 * **§ 89 Abs 2 UG:** „Die Aufhebung und Einziehung des Verleihungsbescheides aufgrund eines Plagiats in einer
   Bachelor-, Diplom- oder Masterarbeit ist nur im Zeitraum von zehn Jahren ab dem Zeitpunkt der Beurteilung der
   Bachelor-, Diplom- oder Masterarbeit zulässig.“

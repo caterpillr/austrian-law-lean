@@ -134,7 +134,7 @@ def antragFrist (bekanntgabe antrag : Datum) : Wertung :=
   else rechtzeitigMitOderOhneVerschiebung (bekanntgabe.plusTage 28) antrag
 
 /-- § 79 Abs 1 Satz 1 und 2: Aufhebung einer Prüfung. `pruefung`: es geht um eine Prüfung, nicht um eine
-    wissenschaftliche oder künstlerische Arbeit (VwGH Ro 2014/10/0061: „stellt seinem Wortlaut nach auf Prüfungen“).
+    wissenschaftliche oder künstlerische Arbeit (VwGH Ro 2014/10/0061: ‚stellt seinem Wortlaut nach auf Prüfungen‘).
     `antragsberechtigt`: Studierende oder Studierender, oder die Zulassung ist nach § 68 Abs 1 Z 3 erloschen.
     * @key 20002128/p79/abs1/satz1
     * @key 20002128/p79/abs1/satz2 -/
