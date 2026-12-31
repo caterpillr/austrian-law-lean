@@ -1385,6 +1385,7 @@ import AustrianLawLean.BgldUHG.Anwendung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldVolksabstG.Abstimmung
+import AustrianLawLean.BgldWEG.Eintragung
 import AustrianLawLean.BgldWettGebG.Gebuehren
 import AustrianLawLean.BgldWettGebG.Sorgfalt
 import AustrianLawLean.BgldWettGebG.Strafen
@@ -3331,6 +3332,7 @@ import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.Vorsorgekasse
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
+import AustrianLawLean.Fragen.WaehlerevidenzLaender
 import AustrianLawLean.Fragen.WaehlerevidenzVerlegung
 import AustrianLawLean.Fragen.WaermeKaelteleitung
 import AustrianLawLean.Fragen.Waffen
@@ -5384,6 +5386,7 @@ import AustrianLawLean.OoeTourismusG.Campieren
 import AustrianLawLean.OoeTZG.Besamung
 import AustrianLawLean.OoeTZG.Strafen
 import AustrianLawLean.OoeTZG.Zucht
+import AustrianLawLean.OoeUWEVKV.Bauschbetrag
 import AustrianLawLean.OoeVaeKG.Karenz
 import AustrianLawLean.OoeVergaberechtsschutz.Fristen
 import AustrianLawLean.OoeWBFG.Beihilfe
@@ -7443,6 +7446,7 @@ import AustrianLawLean.VlbgSAG.Ablosung
 import AustrianLawLean.VlbgTZG.Besamung
 import AustrianLawLean.VlbgTZG.Strafen
 import AustrianLawLean.VlbgTZG.Zucht
+import AustrianLawLean.VlbgWKG.Eintragung
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
 import AustrianLawLean.VOEG.Anspruch
