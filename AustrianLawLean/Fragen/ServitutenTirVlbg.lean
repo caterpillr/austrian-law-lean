@@ -24,7 +24,7 @@ theorem frage_tir_spaete_meldung :
 steht davon nichts. Kann man Ihnen alle 30 Jahre entgegenhalten?
     **Antwort:** Nein, ohne Eintrag im Grundbuch höchstens 20 Jahre (§ 33 Abs 1 Wald- und Weideservitutengesetz). -/
 theorem frage_tir_vorausbezug :
-    AustrianLawLean.TirWWSG.Holzbezug.entgegenhaltbarJahre true false 30 = some 20 := by
+    AustrianLawLean.TirWWSG.Holzbezug.entgegenhaltbarJahre ⟨2026, 6, 1⟩ true false 30 = some 20 := by
   decide
 
 /-- **Frage:** Ein Verfahren wurde in Tirol im Juni 2026 eingeleitet. Geplant ist eine Rodung von genau 20 Hektar zusammenhängendem Wald, um reine Weide zu schaffen. Braucht die
@@ -46,7 +46,7 @@ nötig ist. Kann die Gemeinde dagegen nach diesem Gesetz Beschwerde erheben?
     **Antwort:** Nein, das Beschwerderecht dagegen haben nur der Naturschutzanwalt und anerkannte Umweltorganisationen (§ 43g Abs 1
 Servituten-Ablösungsgesetz). -/
 theorem frage_vlbg_gemeinde :
-    AustrianLawLean.VlbgSAG.Verfahren.beschwerde .uvpFeststellung .standortgemeinde ⟨.ja, .ja, .ja, .ja⟩ = .nein := by
+    AustrianLawLean.VlbgSAG.Verfahren.beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde ⟨.ja, .ja, .ja, .ja⟩ = some .nein := by
   decide
 
 /-- **Frage:** Ein Verfahren zur Ablösung eines Weiderechts in Vorarlberg wurde am 1. September 2025 eingeleitet. Kann sich die Behörde
