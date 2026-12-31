@@ -52,10 +52,17 @@ als Eingabe verwendbar); § 39 Abs 5 (Mehrkosten des Zentrums für Inklusiv- und
 * **Fälligkeit ohne Antrag.** Die Beiträge werden ‚nach Ablauf von sechs Wochen‘ fällig: der Tag nach dem rechnerischen Ende. Ob auch
   diese Fälligkeit an einem freien Tag rückt, sagt der Text nicht; das Modell lässt die Tage bis zum nächsten Werktag `offen`.
 
+## Geltungsbereich (Annahmen)
+
+Die Schule ist eine Salzburger Pflichtschule im Sinn des § 1 (keine Praxisschule, Abs 1a). Es besteht keine abweichende Vereinbarung der Gemeinden nach § 43. Für Beiträge Salzburger Gemeinden zu Schulen
+außerhalb des Landes gilt das Gesetz nicht (§ 44 Abs 2); Gemeinden anderer Länder sind nach § 44 Abs 1 einbezogen.
+
 ## Geltungsbeginn
 
-Jede Funktion mit Stichtag gibt vor dem Beginn der jeweiligen Fassung `none`. § 37 vor 2019 (`LSB12010121`) und § 42 vor 2014
-(`LSB12010126`) sind nicht gelesen.
+Jede Funktion mit Stichtag gibt vor dem Beginn der jeweiligen Fassung `none`. Die unmittelbaren Vorfassungen sind gelesen, aber
+nicht modelliert: § 37 (1995 bis 2018, `LSB12010121`) hat dieselbe Aufteilung 40 und 60 und denselben Schlüssel, § 38 (`LSB40020906`,
+mit Hauptschule), § 39 (`LSB40017563`) und § 41 (`LSB40020907`) dieselben Regeln, § 42 (1995 bis 2013, `LSB12010126`) dieselben sechs
+Wochen. § 1 bis August 2024 (`LSB40027877`) hat denselben Abs 9, aber in Abs 11 noch keine Z 3.
 
 ## Befunde
 
@@ -202,7 +209,8 @@ def antragRechtzeitig (zustellung tag : Datum) : Option Wertung :=
   else some (GrundverkehrFrist.antragsfrist zustellung (Datum.plusTage zustellung 42) tag)
 
 /-- § 42 Abs 3: sind die Beiträge am `tag` fällig? Ohne Antrag nach Ablauf von sechs Wochen, mit Antrag erst mit der Rechtskraft des
-Bescheides. `antrag`: ein rechtzeitiger Antrag nach Abs 2; ein verspäteter ändert die Fälligkeit nicht (`rechtskraft`: Tag der Rechtskraft, `none` solange nicht rechtskräftig). `none` des Ergebnisses: Zustellung vor der
+Bescheides. `antrag`: ein rechtzeitiger Antrag nach Abs 2; ein verspäteter ändert die Fälligkeit nicht. `rechtskraft` ist im Sinn des § 54 Abs 2 zu
+verstehen (seit 2014: kein beim Verwaltungsgericht mehr anfechtbarer Bescheid oder dessen Erkenntnis in der Sache) (`rechtskraft`: Tag der Rechtskraft, `none` solange nicht rechtskräftig). `none` des Ergebnisses: Zustellung vor der
 Fassung.
     @key p42/abs3 -/
 def faellig (zustellung : Datum) (antrag : Bool) (rechtskraft : Option Datum) (tag : Datum) : Option Wertung :=

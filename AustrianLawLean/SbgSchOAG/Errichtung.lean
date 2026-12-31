@@ -50,10 +50,14 @@ Hinterlegung).
 § 21 Abs 4 Z 2 nennt als Gericht für das Begehren das Landesgericht, der letzte Satz aber spricht von einer ‚durch das Bezirksgericht
 beantragt[en]‘ Bestimmung der Höhe. Der Satz über die Hinterlegung ist deshalb nicht modelliert.
 
+Schulcluster mit Bundesschulen (§ 28e) richten sich nach dem Schulorganisationsgesetz und sind nicht erfasst.
+
 ## Geltungsbeginn
 
 Jede Funktion mit Stichtag gibt vor dem Beginn der jeweiligen Fassung `none`. Vorfassungen: § 46 (2019) nennt statt der Mittelschule
-noch Hauptschule und Neue Mittelschule mit denselben Zahlen (`LSB40021420`, gelesen); § 21 vor 2019 ist nicht gelesen.
+noch Hauptschule und Neue Mittelschule mit denselben Zahlen (`LSB40021420`, gelesen; ebenso die Fassung 2012 bis 2018,
+`LSB40014925`). § 21 in der Fassung 2006 bis 2018 (`LSB40007967`, gelesen) hat dieselbe Jahresfrist und dieselben drei Jahre,
+auch das Nebeneinander von Landesgericht und Bezirksgericht.
 
 ## Befunde
 
