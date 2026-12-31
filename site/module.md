@@ -4976,6 +4976,7 @@
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
 | [`SbgHebV/Pruefintervalle.lean`](AustrianLawLean/SbgHebV/Pruefintervalle.lean) | §§ 5, 8, 10, 17 Salzburger Hebeanlagenverordnung (Prüfintervalle, Erstprüfung, Abhilfefristen) | `dreimonatsfrist_nie_nein`, `sbg_hubtisch_nur_gueter_offen`, `abhilfe_planung_sechs_monate` |
 | [`SbgHeizV/Errichtung.lean`](AustrianLawLean/SbgHeizV/Errichtung.lean) | §§ 12, 14, 15, 20b, 21, 23, 38, 39 Salzburger HeizV 2010 | `bhkw_wechsel_grenzen`, `heizoel_leicht_grenze`, `sbgheizv_meldefrist` |
+| [`SbgHeizV/Grenzwerte.lean`](AustrianLawLean/SbgHeizV/Grenzwerte.lean) | §§ 17 bis 20a Salzburger HeizV 2010 | `ab_100kw_verweis`, `tabelle20Alt_werte`, `abgas_oel_gas` |
 | [`SbgHeizV/Inspektion.lean`](AustrianLawLean/SbgHeizV/Inspektion.lean) | § 28 Abs 1 und 3 Salzburger HeizV 2010 | `grenze_70kw`, `entfall_nichtwohn`, `entfall_wohn`, `wohn_ohne_monitoring` |
 | [`SbgHeizV/Ueberpruefungen.lean`](AustrianLawLean/SbgHeizV/Ueberpruefungen.lean) | §§ 24 bis 27, 29, 30 Salzburger HeizV 2010 | `ab_100kw_keine_hoechstfrist`, `imZeitraum_fenster`, `umfassend_ab_1mw` |
 | [`SbgHKG/Heilvorkommen.lean`](AustrianLawLean/SbgHKG/Heilvorkommen.lean) | §§ 6, 9, 10, 12, 13, 16, 26, 31, 35 Sbg. HKG | `fiktion_2020`, `nutzung_anerkennung_notwendig` |

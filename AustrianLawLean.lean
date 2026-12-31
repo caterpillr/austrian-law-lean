@@ -2997,6 +2997,7 @@ import AustrianLawLean.Fragen.HeizungBurgenland
 import AustrianLawLean.Fragen.HeizungPruefungWien
 import AustrianLawLean.Fragen.HeizungRegisterLaerm
 import AustrianLawLean.Fragen.HeizungSalzburg
+import AustrianLawLean.Fragen.HeizungSalzburgGrenzwerte
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
 import AustrianLawLean.Fragen.HoefeErbe
@@ -6180,6 +6181,7 @@ import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgHebV.Pruefintervalle
 import AustrianLawLean.SbgHeizV.Errichtung
+import AustrianLawLean.SbgHeizV.Grenzwerte
 import AustrianLawLean.SbgHeizV.Inspektion
 import AustrianLawLean.SbgHeizV.Ueberpruefungen
 import AustrianLawLean.SbgHKG.Heilvorkommen
