@@ -331,13 +331,12 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 - **Folgepaket Salzburger Einforstungsrechtegesetz 2027 (30. 12. 2026):** LGBl Nr 144/2026 (S.ERG 2027) ersetzt ab 1. 1. 2027 das
   bisherige Salzburger Einforstungsrechtegesetz (§ 66 Abs 1), auch für noch nicht abgeschlossene Verfahren (§ 66 Abs 2); Gegenleistung
   16 Cent je Kreuzer (§ 13, Steiermark: 2 Cent). Noch nicht formalisiert; die Steiermark-Module nennen es nur.
-- **TODO: Seite „Lehrpläne“ unter „Alltag“ (Haralds Idee, 30. 12. 2026):** Eine Tabelle aller geltenden Lehrpläne: Schulart, Vorschrift
-  mit Link ins RIS, Bund oder Land, Zahl der Anlagen, was davon nachgebaut ist (Rahmen, Stundentafel) und was nur erfasst wird (Lehrstoff).
-  Das RIS führt am 30. 12. 2026 unter „Lehrplan“ im Titel 69 Vorschriften (55 Bund, 14 Länder); 31 stehen in `site/katalog.json`. Schritte:
-  die übrigen 38 (vor allem Religionsunterricht und land- und forstwirtschaftliche Schulen der Länder) nach der Regel in AGENTS.md
-  Abschnitt 1 einstufen, dabei Lehrpläne ohne das Wort im Titel suchen; dann die Tabelle aus `site/katalog.json` und dem Umfang
-  erzeugen, nicht von Hand führen; die Paragrafen am Anfang (Geltung, Schulautonomie, Übergang) als kleine Gruppe formalisieren.
-  Beispiel: Lehrgang für Inklusive Elementarpädagogik (Gesetzesnummer 20000090).
+- **Seite „Lehrpläne“ (31. 12. 2026, erledigt; Bericht `reviews/2026-12-31-lehrplaene-seite.md`):** `site/lehrplaene.md` unter „Alltag“, Tabelle
+  aus `site/lehrplaene.json` erzeugt (`tools/lehrplaene_seite.py`, Test `verify/test_lehrplaene.py`); 37 weitere Vorschriften eingestuft;
+  die Anfangsbestimmungen von sechs großen Lehrplan-Verordnungen und § 6 Abs 1b und 3 SchOG nachgebaut (`Lehrplaene/`).
+- **TODO: Stundentafeln der Lehrpläne** (und damit „rahmen_offen“ im Katalog): nicht nachgebaut. Ebenso offen: die Staffeln der AHS-Sonderformen
+  (Art. 3 § 2), die Änderungen einzelner Berufsschul-Anlagen (§ 6 Abs 3 bis 8), die Verordnungsermächtigungen der Landwirtschaftsschulgesetze
+  (nicht einzeln gelesen) und die Geltungsfragen im Bericht (alte Fachschulen, evangelischer und orthodoxer Religionsunterricht).
 - **TODO, zurückgestellt: Begriffs-Index (Haralds Idee, 28. 12. 2026):** Eine Seite „Begriffe von A bis Z“ unter „Alltag“ für seltene,
   sprechende Fachwörter, die über mehrere kleine Gesetze verstreut sind (Beispiel: Dampfkessel), je Wort mit Links zu den Gesetzen.
   Kandidaten automatisch finden: Wörter, die insgesamt selten sind, aber in etwa zwei bis sechs Gesetzen vorkommen. Danach von Hand

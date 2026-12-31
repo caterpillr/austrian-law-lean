@@ -3084,6 +3084,7 @@ import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.LehrerDiensthoheit
 import AustrianLawLean.Fragen.LehrerDiensthoheitRest
 import AustrianLawLean.Fragen.Lehrerdienstrecht
+import AustrianLawLean.Fragen.Lehrplaene
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.Leistungsbezug
 import AustrianLawLean.Fragen.LeistungshoeheAllaussagen
@@ -5010,6 +5011,13 @@ import AustrianLawLean.LDG.Lehrverpflichtung
 import AustrianLawLean.LDG.Mehrdienst
 import AustrianLawLean.LDG.Ruhestand
 import AustrianLawLean.LehrerDiensthoheit.Sperren
+import AustrianLawLean.Lehrplaene.AHS
+import AustrianLawLean.Lehrplaene.Berufsschule
+import AustrianLawLean.Lehrplaene.Mittelschule
+import AustrianLawLean.Lehrplaene.PolytechnischeSchule
+import AustrianLawLean.Lehrplaene.Schema
+import AustrianLawLean.Lehrplaene.Sonderschule
+import AustrianLawLean.Lehrplaene.Volksschule
 import AustrianLawLean.LFAbgabe.Betriebe
 import AustrianLawLean.LFG.Betrieb
 import AustrianLawLean.LFG.Gebiete
@@ -6090,6 +6098,7 @@ import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
 import AustrianLawLean.SchOG.Festlegung
 import AustrianLawLean.SchOG.Grundsatz
+import AustrianLawLean.SchOG.Lehrplanautonomie
 import AustrianLawLean.SchOG.Mindestzahlen
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.SchOG.Schulgeld

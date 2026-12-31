@@ -1,0 +1,49 @@
+{
+  "gesetzesnummer": "20007850",
+  "indizes": [
+    "70/02 Schulorganisation",
+    "70/06 Schulunterricht",
+    "70/09 Minderheiten-Schulrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LP-MS",
+      "gesetzesnummer": "20007850",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263953",
+      "hash": "sha256:dfe223ac7ae586b23cd5b1e6aef095a2d7ea99396cffe6f0c9ded47735a3cf03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Mittelschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-MS",
+      "gesetzesnummer": "20007850",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40271470",
+      "hash": "sha256:35ee4b87a6784bbf6d3d4b5122820d415462df46643419d96350774ae2db92bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Mittelschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-MS",
+      "gesetzesnummer": "20007850",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40140153",
+      "hash": "sha256:1e13376c6a9662de54cf7642bd2c2fd98c782a58a71ea51953a9b9b6fa09b249",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Mittelschule.lean"
+      ]
+    }
+  ]
+}
