@@ -1,3 +1,4 @@
+import AustrianLawLean.EABG.Verfahren
 import AustrianLawLean.WRG.Verunreinigung31
 import AustrianLawLean.WRG.Lageranlagen31a
 import AustrianLawLean.WRG.Erdwaerme31c
@@ -37,11 +38,13 @@ theorem frage_eigentuemer_zahlt :
 /-! ## Wärmepumpe -/
 
 open AustrianLawLean.WRG.Erdwaerme31c in
-/-- **Frage:** Sie wollen eine Erdwärme-Tiefsonde mit 150 Metern für Ihr Haus bohren lassen. Braucht es dafür nach dem Wasserrecht eine Anzeige? **Antwort:** Nicht unbedingt. Ja, wenn das Grundstück wasserrechtlich besonders geschützt ist (Schutz- oder Schongebiet), in einer geschlossenen Siedlung ohne zentrale Trinkwasserversorgung liegt, die Sonde tiefer als 300 Meter ist oder dort gespanntes Grundwasser festgestellt ist. Sonst nicht, andere Bewilligungen sind aber möglich. -/
+/-- **Frage:** Sie wollen eine Erdwärme-Tiefsonde mit 150 Metern für Ihr Haus bohren lassen. Braucht es dafür nach dem Wasserrecht eine Anzeige? **Antwort:** Nicht unbedingt. Ja, wenn das Grundstück wasserrechtlich besonders geschützt ist (Schutz- oder Schongebiet), in einer geschlossenen Siedlung ohne zentrale Trinkwasserversorgung liegt, die Sonde tiefer als 300 Meter ist oder dort gespanntes Grundwasser festgestellt ist; ab 2027 läuft diese Anzeige nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz. Sonst nicht, andere Bewilligungen sind aber möglich. Frei nach dem neuen Gesetz ist sie ab 2027 nur außerhalb dieser Gebiete und der Naturschutzgebiete der Kategorien A bis C, wenn sie sicher ist, dem Stand der Technik entspricht, ein Gewerbebetrieb sie errichtet und keine erheblichen Folgen zu erwarten sind. -/
 theorem frage_tiefsonde :
     waermeanlage stand (.erdwaerme true 150) .nein .nein .nein .nein = some .nichtVon31cErfasst ∧ waermeanlage stand (.erdwaerme true 301) .nein .nein .nein .nein = some .anzeigeverfahren ∧
     waermeanlage stand (.erdwaerme true 150) .nein .nein .ja .nein = some .anzeigeverfahren ∧ waermeanlage stand (.erdwaerme true 150) .ja .nein .nein .nein = some .anzeigeverfahren ∧
-    waermeanlage stand (.erdwaerme true 150) .nein .ja .nein .nein = some .anzeigeverfahren := by decide
+    waermeanlage stand (.erdwaerme true 150) .nein .ja .nein .nein = some .anzeigeverfahren ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with art := .erdsonde, sondenTiefeM := 150, sonstiges := .ungeklaert } = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with art := .erdsonde, sondenTiefeM := 301, sonstiges := .anzeigeverfahren } = .anzeige := by decide +kernel
 
 open AustrianLawLean.WRG.Erdwaerme31c in
 /-- **Frage:** Ihre Grundwasser-Wärmepumpe wurde am 4. Mai 2015 angezeigt. Gilt die so erlangte Bewilligung am 3. Mai 2040 noch? **Antwort:** Nicht unbedingt. Die Befristung von 25 Jahren ab Ihrer Anzeige läuft dann noch, die Bewilligung kann aber vorher erloschen sein. Ab dem 5. Mai 2040 ist die Frist jedenfalls abgelaufen, für den 4. Mai 2040 ist das offen. -/

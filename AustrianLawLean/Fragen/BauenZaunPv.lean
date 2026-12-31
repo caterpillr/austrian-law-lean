@@ -26,12 +26,16 @@ theorem zaun_ooe_mauer :
     lit j Z 3 sublit bb BO für Wien): Brauche ich eine Baubewilligung, wenn 15 kW noch frei wären?
     **Antwort:** Bis 31. Dezember 2026 ja: 15 kW sind baurechtlich frei, 16 kW brauchen eine Baubewilligung (§ 60 Abs 1 lit j
     BO für Wien). Ab 1. Jänner 2027 in der Regel nein: Anlagen auf Gebäuden sind dann nach Bundesrecht ohne Genehmigung und
-    Anzeige frei, auch wenn das Landesrecht eine verlangt (§ 13 Abs 4 und Anhang 1 Z 7 lit c EABG). Ausnahmen gelten etwa
-    bei Denkmalschutz oder wenn vor 2027 schon ein nötiges Genehmigungsverfahren eingeleitet wurde. -/
+    Anzeige frei, auch wenn das Landesrecht eine verlangt (§ 13 Abs 4 und Anhang 1 Z 7 lit c EABG), außer bei Denkmalschutz,
+    mehr als 100 m² in einer Flugplatz-Sicherheitszone, einem Gebäude vor allem zur Stromerzeugung, erheblichen Folgen für
+    Mensch und Umwelt oder einem vor 2027 eingeleiteten Genehmigungsverfahren. Die Anlage muss sicher sein, dem Stand der
+    Technik entsprechen und, wo nötig, vom Fachbetrieb kommen, sonst ist sie anzuzeigen. -/
 theorem pv_wien_16kw :
     WrBO.verfahren (.photovoltaik ⟨kilowatt 15, true, 100, true⟩) Lage.hausgarten = some .frei ∧
-    WrBO.verfahren (.photovoltaik ⟨kilowatt 16, true, 100, true⟩) Lage.hausgarten = some .bewilligung := by
-  decide
+    WrBO.verfahren (.photovoltaik ⟨kilowatt 16, true, 100, true⟩) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahrenAm ⟨2027, 1, 1⟩ .wien (.photovoltaik ⟨kilowatt 16, true, 100, true⟩) Lage.hausgarten = none ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei := by
+  decide +kernel
 
 /-- **Frage:** In der Steiermark sind meine Abstandsflächen nicht eingehalten. Sagt das Modell, dass mein 1,50 m hoher
     Zaun (Sockel 30 cm, Leichtbauweise) dann milder behandelt wird als ein 1,51 m hoher?

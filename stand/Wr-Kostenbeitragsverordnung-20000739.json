@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean",
+        "AustrianLawLean/WrKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Beträge 13,41 und 9,90 Euro (LGBl. Nr. 71/2025)",
       "land": "Wien"
@@ -31,7 +32,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean",
+        "AustrianLawLean/WrKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Beträge: Fassung ab 1. Jänner 2026",
       "land": "Wien"

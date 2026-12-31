@@ -2049,6 +2049,11 @@ FRAGEN_GRUPPE = {
     "Auslieferung": 6,  # AustrianLawLean/Fragen/Auslieferung.lean (INVÜG)
     "Arzneiwaren": 1,  # AustrianLawLean/Fragen/Arzneiwaren.lean (Arzneiwareneinfuhr, Arzneibuch)
     "GemeindebedienstetenBgld": 2,  # AustrianLawLean/Fragen/GemeindebedienstetenBgld.lean
+    "KjhVerordnungenRest": 1,  # AustrianLawLean/Fragen/KjhVerordnungenRest.lean (Kinder- und Jugendhilfe, Kärnten und Salzburg)
+    "LandwirtschaftsschulenSbgTir": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenSbgTir.lean (Berufsschulpflicht)
+    "MilStGBesondererTeil": 2,  # AustrianLawLean/Fragen/MilStGBesondererTeil.lean (MilStG 1970 §§ 10 bis 38)
+    "HeerDisziplin2": 2,  # AustrianLawLean/Fragen/HeerDisziplin2.lean (HDG 2014 §§ 5 bis 8, 38, 50 bis 52, 65, 66)
+    "StadtrechteRest": 7,  # AustrianLawLean/Fragen/StadtrechteRest.lean (Innsbruck, Steiermark Heilpädagogik)
     "Marke": 5,  # AustrianLawLean/Fragen/Marke.lean (Markenschutz)
     "Notifikation": 7,  # AustrianLawLean/Fragen/Notifikation.lean (Stillhaltefristen Burgenland, Steiermark)
     "VergabeNachpruefung": 5,  # AustrianLawLean/Fragen/VergabeNachpruefung.lean (NÖ Fristen, Gebühren)
@@ -2075,6 +2080,7 @@ FRAGEN_GRUPPE = {
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "Aufsichtsorgane": 3,  # AustrianLawLean/Fragen/Aufsichtsorgane.lean (Tiroler Bergwacht)
     "Krankenanstaltengesetze": 2,  # AustrianLawLean/Fragen/Krankenanstaltengesetze.lean (K-KAO § 57, Spitalgesetz Vlbg § 85)
+    "SpitalBeitragOst": 1,  # Kostenbeitrag im Spital: Burgenland, Niederösterreich, Wien
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
     "OoeEnergieeffizienz": 5,  # AustrianLawLean/Fragen/OoeEnergieeffizienz.lean (Oö. EEffG: öffentliche Einrichtungen)

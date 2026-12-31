@@ -1,16 +1,17 @@
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.MarkSchG.Schutzdauer
+import AustrianLawLean.MarkSchG.Widerspruch
 
 /-!
-# Übersicht „Beträge“: Gebühren für Marken (§§ 22, 24 Patentamtsgebührengesetz)
+# Übersicht „Beträge“: Gebühren für Marken (§§ 22 bis 24, 28 Patentamtsgebührengesetz)
 
 Zeilen der Seite `site/beitraege/betraege/MarkSchG.md`, Stand 31. Dezember 2026. Anmelde- und Erneuerungsgebühren nach §§ 22, 24 PAG;
 die Registergebühr nach § 28 PAG mit dem durch die Valorisierungsverordnung 2014 erhöhten Betrag; Schriftengebühren nach § 14 TP 10
-Gebührengesetz 1957.
+Gebührengesetz 1957. Widerspruch (§ 23 PAG) und Antrag an die Nichtigkeitsabteilung (§ 28 Abs 1 Z 1 PAG) aus `MarkSchG.Widerspruch`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Beträge: Markengebühren nach §§ 22, 24, 28 PAG | `zeileAnmeldung`, `zeileErneuerung`, `zeileUmschreibung`
+-- Modultabelle: Übersichtsseite Beträge: Markengebühren nach §§ 22 bis 24, 28 PAG | `zeileAnmeldung`, `zeileErneuerung`, `zeileUmschreibung`, `zeileWiderspruch`, `zeileNichtigkeitsantrag`
 
 set_option autoImplicit false
 
@@ -32,6 +33,18 @@ def umschreibung : Jahr → List Nat
 def erneuerung : Jahr → List Nat
   | _ => [erneuerungsgebuehrCent .einzelmarke, erneuerungsgebuehrCent .verbandsOderGewaehrleistungsmarke,
       (faelligerBetragCent .einzelmarke 0 .mitZuschlag).getD 0]
+
+/-- Widerspruch (samt Schriftengebühr) und Zusatz für die mündliche Verhandlung, in Cent. -/
+def widerspruch : Jahr → List Nat
+  | _ => [AustrianLawLean.MarkSchG.Widerspruch.widerspruchsgebuehrCent, AustrianLawLean.MarkSchG.Widerspruch.muendlicheVerhandlungCent]
+
+/-- Löschungsantrag an die Nichtigkeitsabteilung gegen eine Marke, samt Schriftengebühr, in Cent. -/
+def nichtigkeitsantrag : Jahr → List Nat
+  | _ => [AustrianLawLean.MarkSchG.Widerspruch.nichtigkeitsantragCent 1]
+
+theorem zeileWiderspruch : widerspruch .j2026 = [23000, 21900] ∧ widerspruch .j2027 = [23000, 21900] := by decide
+
+theorem zeileNichtigkeitsantrag : nichtigkeitsantrag .j2026 = [66100] ∧ nichtigkeitsantrag .j2027 = [66100] := by decide
 
 theorem zeileAnmeldung : anmeldung .j2026 = [25000, 27000, 7500] ∧ anmeldung .j2027 = [25000, 27000, 7500] := by decide
 

@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 14: LNO40085452, § 15: LNO40085453,
 § 17: LNO40085455. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 14 NÖ BO: „Soweit diese nicht unter § 15 fallen, bedürfen nachstehende Vorhaben einer
 Baubewilligung : 1. Neu- und Zubauten von Gebäuden; 2. die Errichtung von baulichen Anlagen; […]“
 

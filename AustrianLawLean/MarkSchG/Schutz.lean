@@ -146,15 +146,11 @@ und `hatVerbotsrecht` (Verletzung) ist Issue #601 vollständig erledigt. Regel d
 * Die weiteren Ausschlussgründe des § 4 Abs 1 (Z 1 Hoheitszeichen, Z 6 Formmarken, Z 9 bis 12
   Ursprungsbezeichnungen, Weine, Spezialitäten, Sortenbezeichnungen) außer als Sammelwertung
   `sonstigerAusschluss`, § 4 Abs 3, § 5, § 6.
-* Das Registrierungsverfahren (§§ 16 ff, Widerspruch §§ 29a bis 29c), die Benutzungsschonfrist nach § 33a
-  Abs 1a und 1b, Abs 2 (gesetzliche Beschränkungen des Verkehrs), Abs 4 (abweichende Benutzungsformen,
-  Export), § 58 Abs 2 und 3, die Unionsmarke und internationale Registrierungen (§ 2 Abs 2 und 3).
-* Die Löschung wegen Verfalls aus anderen Gründen, Nichtigkeit, Umschreibung (§ 11), Lizenzen (§ 14).
+* Das Registrierungsverfahren (§§ 16 ff; Widerspruch siehe `MarkSchG.Widerspruch`), die Benutzungsschonfrist, die
+  Verkehrsbeschränkungen und die Benutzungsformen des § 33a (gerechnet in `MarkSchG.Verfall`), § 58 Abs 2 und 3, die
+  Unionsmarke und internationale Registrierungen (§ 2 Abs 2 und 3).
+* Umschreibung (§ 11) und Lizenzen (§ 14) stehen in `UebertragungLizenz`; die übrigen Löschungsgründe in `Verfall` und `Loeschung`.
 
-* @nicht-modelliert 10002180/p33a/abs1a: Beginn der Fünfjahresfrist nach Widerspruchsfrist oder -verfahren; die Funktion nimmt den Antragszeitpunkt und die Benutzungen als Eingabe
-* @nicht-modelliert 10002180/p33a/abs1b: dieselbe Frage für Marken nach § 2 Abs 2; der Fristbeginn ist hier nicht gerechnet
-* @nicht-modelliert 10002180/p33a/abs2: Rechtfertigung wegen gesetzlicher Verkehrsbeschränkungen geht als Eingabe `gerechtfertigt` ein
-* @nicht-modelliert 10002180/p33a/abs4: Was als Benutzung gilt (abweichende Form, Export), ist Tatfrage; die Benutzung geht als Eingabe ein
 * @nicht-modelliert 10002180/p58/abs1/satz2: angemeldete oder notorisch bekannte Marke als ältere Marke; die Funktion fragt nur Duldung und Bösgläubigkeit
 * @nicht-modelliert 10002180/p58/abs2: Umkehrrecht des Inhabers der jüngeren Marke, hier nicht gerechnet
 * @nicht-modelliert 10002180/p58/abs3: Verwirkung gegenüber einer jüngeren Unionsmarke nach Unionsrecht, hier nicht gerechnet
@@ -943,7 +939,8 @@ def zaehlt (antrag : Nat) (alle : List Benutzung) (b : Benutzung) : Bool :=
 /-- § 33a Abs 1: Die Marke kann gelöscht werden, soweit sie innerhalb der letzten fünf Jahre vor dem
     Antrag nicht ernsthaft benutzt wurde, es sei denn, der Markeninhaber kann die Nichtbenutzung
     rechtfertigen (Parameter `gerechtfertigt`). Bei `nachKenntnisVorbereitet = false` (Voreinstellung)
-    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3).
+    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3). **Setzt voraus, dass die Schonfrist vorbei ist:** Die fünf
+    Jahre beginnen erst nach der Widerspruchsfrist oder dem Widerspruchsverfahren (§ 33a Abs 1a und 1b, gerechnet in `MarkSchG.Verfall`).
     @key 10002180/p33a/abs1 -/
 def loeschbarWegenNichtbenutzung (antrag : Nat) (benutzungen : List Benutzung)
     (gerechtfertigt : Bool) : Bool :=

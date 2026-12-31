@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 28: LTI40055071. (Querschnitt: die übrigen
 Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 28 Abs 1 TBO 2022: „Einer Baubewilligung bedürfen, soweit sich aus den Abs. 2 und 3 nichts anderes
 ergibt: a) der Neu-, Zu- und Umbau von Gebäuden; […]“
 

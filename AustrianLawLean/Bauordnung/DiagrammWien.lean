@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Wien eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `WrBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: §§ 60, 62, 62a BO für Wien (`LWI40016441`, `LWI40018195`, `LWI40018196`), § 72 BO; Wiener Elektrizitätswirtschaftsgesetz 2005 §§ 5, 6, 6a (`LWI40018281`, `LWI40017149`, `LWI40017150`); § 70a BO (`LWI40016447`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -42,6 +44,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -94,7 +97,7 @@ def pv_frei3 : Kasten := ⟨"pv-frei3", "Keine Baubewilligung.\nAber zuerst die\
 def pv_frei4 : Kasten := ⟨"pv-frei4", "Keine Baubewilligung.\nErst die Genehmigung\nnach diesem\nAnlagenrecht.", .ende, "LWI40017149", linkWrBO⟩
 def pv_bew : Kasten := ⟨"pv-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", .ende, "LWI40016441", linkWrBO⟩
 /-- Solaranlage (Photovoltaik) in Wien. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Sicher kein Grünland-\nSchutzgebiet und keine\nBausperre?" (fun a => a 0) "LWI40018196" linkWrBO
     (nurJa "pv1" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 1) "LWI40018196" linkWrBO
       (nurJa "pv2" "Höchstens 15 kW Leistung?" (fun a => a 2) "LWI40018196" linkWrBO
@@ -112,6 +115,8 @@ def pvBaum : Baum Antworten Kasten :=
           (.blatt pv_frei3))
         (.blatt pv_bew)))
     (.blatt pv_bew))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Wien" id pvBaum
 
 def cp_frei : Kasten := ⟨"cp-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", .ende, "LWI40018196", linkWrBO⟩
@@ -232,57 +237,57 @@ theorem wien_pool_weg7 (a : Antworten) (h0 : a 0 = false) :
   simp [poolBaum, nurJa, auswerten, h0]
 
 theorem wien_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = false) (H2 : p.leistung ≤ kilowatt 15) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .wien (.photovoltaik p) l = some .frei ∧ start .wien .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem wien_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) (h4 : a 4 = true) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = false) (H2 : kilowatt 15 < p.leistung) (H3 : l.elektrizitaetsrecht = true) (_H4 : p.leistung ≤ kilowatt 50) :
-    auswerten a pvBaum = pv_frei2 ∧
+    auswerten a pvAlt = pv_frei2 ∧
       verfahren .wien (.photovoltaik p) l = some .frei ∧ start .wien .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem wien_pv_weg3 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) (h4 : a 4 = false) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = false) (H2 : kilowatt 15 < p.leistung) (H3 : l.elektrizitaetsrecht = true) (_H4 : kilowatt 50 < p.leistung) :
-    auswerten a pvBaum = pv_frei3 ∧
+    auswerten a pvAlt = pv_frei3 ∧
       verfahren .wien (.photovoltaik p) l = some .frei ∧ start .wien .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem wien_pv_weg4 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = false) (h4 : a 5 = true) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = false) (H2 : kilowatt 15 < p.leistung) (H3 : l.elektrizitaetsrecht = false) (H4 : l.sonstigesFachrecht = true) :
-    auswerten a pvBaum = pv_frei4 ∧
+    auswerten a pvAlt = pv_frei4 ∧
       verfahren .wien (.photovoltaik p) l = some .frei ∧ start .wien .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem wien_pv_weg5 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = false) (h4 : a 5 = false) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = false) (H2 : kilowatt 15 < p.leistung) (H3 : l.elektrizitaetsrecht = false) (H4 : l.sonstigesFachrecht = false) :
-    auswerten a pvBaum = pv_bew ∧
+    auswerten a pvAlt = pv_bew ∧
       verfahren .wien (.photovoltaik p) l = some .bewilligung ∧ start .wien .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem wien_pv_weg6 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 6 = true) (h3 : a 7 = true) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = true) (H2 : l.elektrizitaetsrecht = true) (_H3 : p.leistung ≤ kilowatt 50) :
-    auswerten a pvBaum = pv_frei2 ∧
+    auswerten a pvAlt = pv_frei2 ∧
       verfahren .wien (.photovoltaik p) l = some .frei ∧ start .wien .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem wien_pv_weg7 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 6 = true) (h3 : a 7 = false) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = true) (H2 : l.elektrizitaetsrecht = true) (_H3 : kilowatt 50 < p.leistung) :
-    auswerten a pvBaum = pv_frei3 ∧
+    auswerten a pvAlt = pv_frei3 ∧
       verfahren .wien (.photovoltaik p) l = some .frei ∧ start .wien .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem wien_pv_weg8 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 6 = false) (H0 : l.gruenlandSchutzgebiet = false ∧ l.bausperre = false) (H1 : l.schutzzone = true) (H2 : l.elektrizitaetsrecht = false) :
-    auswerten a pvBaum = pv_bew ∧
+    auswerten a pvAlt = pv_bew ∧
       verfahren .wien (.photovoltaik p) l = some .bewilligung ∧ start .wien .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem wien_pv_weg9 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (H0 : (l.gruenlandSchutzgebiet || l.bausperre) = true) :
-    auswerten a pvBaum = pv_bew ∧
+    auswerten a pvAlt = pv_bew ∧
       verfahren .wien (.photovoltaik p) l = some .bewilligung ∧ start .wien .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0], ?_, by decide⟩
   modell [H0]
 
 theorem wien_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (H1 : f ≤ qm 25) (H2 : h ≤ 250) (H3 : l.unmittelbarBebaubar = true) (H4 : l.schutzzone = false) (H5 : l.bausperre = false) :
