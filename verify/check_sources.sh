@@ -288,6 +288,7 @@ selbsttest test_gruppen_formal.py
 selbsttest test_umfang_karte.py
 # Kataloge und Vordrucke (site/katalog.json) und die beiden Anteile (tools/katalog.py).
 selbsttest test_katalog.py
+selbsttest test_lehrplaene.py
 if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
   # Exit 2: dem Zwischenspeicher fehlen Texte der Gruppen (lokal oft unvollständig) – dann wie ohne Zwischenspeicher übersprungen
   rc=0; python3 tools/gruppen_formal.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
