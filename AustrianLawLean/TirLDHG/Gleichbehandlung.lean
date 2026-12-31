@@ -57,7 +57,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Wer die Gleichbehandlungsbeauftragte nur berät, zählt nicht mit.** Beratung ist weder für das Quorum noch für die Mehrheit erheblich.
+* **Die Gleichbehandlungsbeauftragte zählt nicht mit.** Sie hat nur beratende Stimme und ist weder für das Quorum noch für die Mehrheit erheblich.
 * **Enthaltung wirkt wie ein Nein** (`enthaltung_wie_nein`).
 * **Die Beteiligung bei der Personalauswahl hat sich 2026 zweimal geändert** (`auswahlrecht`): zuerst Anhörung, seit 12. November 2026
   Vorschlagsrecht.
@@ -145,14 +145,20 @@ example : beschlussGleichbehandlung ⟨2026, 1, 1⟩ 3 1 0 true = beschlussGleic
 /-- § 20 Abs 6 Satz 1: Tritt die Kommission rechtzeitig zur ersten Sitzung zusammen? Binnen vier Wochen nach der Bestellung aller Mitglieder
     (`bestellt`: Tag der letzten Bestellung). Ob ein Ende an einem freien Tag verschoben wird, sagt das Gesetz nicht; gerechnet wird mit
     § 33 Abs 2 AVG und Art 5 EuFrÜb, dazwischen `offen`. Die Regel steht seit 2015 gleichlautend (früher Abs 6 der Fassung
-    `LTI40036445`); vor dem 1. Jänner 2015 `offen`.
+    `LTI40036445`); vor dem 1. Jänner 2015 `offen`, ebenso für eine Sitzung vor der Bestellung. Berührt die Frist die Zeit vom 22. März bis
+    30. April 2020, ist statt `nein` nur `offen` (COVID-19-Gesetze nicht geprüft).
     @key 20000562/p20@LTI40049889/abs6/satz1 -/
 def ersteSitzungRechtzeitig (bestellt sitzung : Datum) : Wertung :=
-  if Datum.lt bestellt geltungsbeginnGesetz || Datum.lt sitzung geltungsbeginnGesetz then .offen
-  else (Fristende.endeAvgOderArt5 (Datum.plusTage bestellt 28)).rechtzeitig sitzung.toTag
+  if Datum.lt bestellt geltungsbeginnGesetz || Datum.lt sitzung bestellt then .offen
+  else
+    match (Fristende.endeAvgOderArt5 (Datum.plusTage bestellt 28)).rechtzeitig sitzung.toTag with
+    | .nein =>
+      if Datum.le bestellt ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage bestellt 28) then .offen else .nein
+    | w => w
 
 /-- Ausgewiesen: Alle bestellt am 1. Juni 2026: am Montag, 29. Juni, rechtzeitig, am 30. Juni nicht mehr. -/
-example : ersteSitzungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = .ja ∧ ersteSitzungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = .nein := by
+example : ersteSitzungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = .ja ∧ ersteSitzungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = .nein ∧
+    ersteSitzungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ = .offen ∧ ersteSitzungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 30⟩ = .offen := by
   decide +kernel
 
 /-- § 20 Abs 11 Satz 2: Muss die oder der Vorsitzende Sachverständige beiziehen? Bei begründetem Verlangen von mindestens zwei
@@ -259,11 +265,11 @@ def strafSperreGleichbehandlung (strafe am : Datum) : Wertung :=
 example : strafSperreGleichbehandlung ⟨2024, 5, 15⟩ ⟨2027, 5, 14⟩ = .nein ∧ strafSperreGleichbehandlung ⟨2024, 5, 15⟩ ⟨2027, 5, 15⟩ = .offen := by
   decide
 
-/-- § 22 Abs 2 Satz 1 und 2: Beginnt das Schlichtungsverfahren? Nur mit einem schriftlich eingebrachten Anbringen; ein anderes Anbringen
-    beginnt es nicht.
+/-- § 22 Abs 2 Satz 1 und 2: Beginnt das Schlichtungsverfahren? Nur mit einem schriftlich eingebrachten Anbringen der Lehrperson (Bewerberin,
+    Bewerber), die eine Diskriminierung behauptet (`vonBetroffener`).
     @key 20000562/p22@LTI40054387/abs2 -/
-def schlichtungBeginnt (angebracht schriftlich : Bool) : Bool :=
-  angebracht && schriftlich
+def schlichtungBeginnt (angebracht schriftlich vonBetroffener : Bool) : Bool :=
+  angebracht && schriftlich && vonBetroffener
 
 /-- § 22 Abs 4 Satz 1: Das Verfahren endet mit der Einigung oder mit der Zustellung der Bestätigung, dass keine gütliche Einigung erzielt
     werden konnte.
@@ -272,8 +278,8 @@ def schlichtungBeendet (einigung bestaetigungZugestellt : Bool) : Bool :=
   einigung || bestaetigungZugestellt
 
 /-- Ausgewiesen: Ein mündliches Anbringen beginnt kein Verfahren; die Ausstellung der Bestätigung ohne Zustellung beendet es nicht. -/
-example : schlichtungBeginnt true false = false ∧ schlichtungBeginnt true true = true ∧ schlichtungBeendet false false = false ∧
-    schlichtungBeendet false true = true := ⟨rfl, rfl, rfl, rfl⟩
+example : schlichtungBeginnt true false true = false ∧ schlichtungBeginnt true true true = true ∧ schlichtungBeginnt true true false = false ∧
+    schlichtungBeendet false false = false ∧ schlichtungBeendet false true = true := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- § 27 Abs 1 Satz 1: Funktionsdauer fünf Jahre (60 Monate) ab `beginn`; der erste Tag danach. Die Person bleibt bis zur Neubestellung im Amt
     (Satz 2), das rechnet die Funktion nicht.
@@ -301,7 +307,8 @@ def mehrAlsDreiMonate (von_ bis_ : Datum) : Wertung :=
   else if Datum.lt bis_ (Datum.plusMonate von_ 3) then .nein
   else .offen
 
-/-- § 28 Abs 1: Ruht die Funktion (als Mitglied, Beauftragte, Stellvertretung oder Kontaktperson)? Ein Grund genügt.
+/-- § 28 Abs 1: Ruht die Funktion (als Mitglied, Beauftragte, Stellvertretung oder Kontaktperson; sinngemäß auch als
+    Landesarbeitsinspektor oder dessen Stellvertreter, § 29 Abs 6 Satz 1)? Ein Grund genügt.
     @key 20000562/p28@LTI40054393/abs1 -/
 def ruhtGbk (f : RuhenGbk) : Wertung :=
   if f.disziplinarverfahrenOffen || f.suspendiertOderAusser || f.praesenzAusbildungOderZivil then .ja

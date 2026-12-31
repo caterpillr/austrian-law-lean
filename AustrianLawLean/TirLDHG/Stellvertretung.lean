@@ -3,20 +3,21 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Tiroler Lehrer-Diensthoheitsgesetz 2014: Stellvertreter des Schulleiters, Vorschlagsfristen, Berichte über Leiter
+# Tiroler Lehrer-Diensthoheitsgesetz 2014: Sonderurlaub durch den Schulleiter, Stellvertreter des Schulleiters, Vorschlagsfristen, Berichte über Leiter
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Lehrer-Diensthoheitsgesetz 2014, Tiroler (Gesetzesnummer 20000562), geltende Fassung am 30. Dezember 2026 (Text aus dem
-Zwischenspeicher des Projekts). § 3 `LTI40041247` (seit 1. 9. 2018), § 5 `LTI40041344` (seit 1. 1. 2019), § 6 `LTI40046681` (seit
+Zwischenspeicher des Projekts). § 2 `LTI40041343` (seit 1. 1. 2019), § 3 `LTI40041247` (seit 1. 9. 2018), § 5 `LTI40041344` (seit 1. 1. 2019), § 6 `LTI40046681` (seit
 1. 1. 2022), § 10 `LTI40046680` (seit 23. 11. 2021).
 
 ## Geltungsbeginn
 
+* **§ 2 Abs 2 lit b:** wortgleich seit 1. Jänner 2015 (`LTI40036427`, gelesen).
 * **§ 3:** Die Abs 1 bis 5 sind in der Fassung 1. 1. 2015 bis 31. 8. 2018 (`LTI40036428`, gelesen) wortgleich. Die Abs 6 und 7 über
   Schulcluster fehlen dort: Sie gelten seit 1. September 2018. Vor dem 1. Jänner 2015 (Inkrafttreten des Gesetzes, § 37) ist nichts abgeglichen.
 * **§ 5:** Die Fassung bis 31. 12. 2018 (`LTI40041248`) nennt statt der Bildungsdirektion den Schulaufsichtsdienst beim Amt des
-  Landesschulrates; die Funktion gibt davor `nichtGeregelt` aus.
+  Landesschulrates; die Funktion gibt davor `nichtModelliert` aus.
 * **§ 6 Abs 3, § 10 Abs 3:** Der Satz über die Vorschlagsfristen (acht und vier Wochen) steht schon in den Fassungen von 2015
   (`LTI40036431`, `LTI40036435`, gelesen).
 
@@ -40,6 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Lesart Fristende:** Ob ein Fristende am Wochenende oder Feiertag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb verschoben wird, sagt das Gesetz für
   diese Fristen nicht. Gerechnet wird mit beiden Regeln (`Grundlagen.Fristende.endeAvgOderArt5`), dazwischen `offen`.
+* **Lesart Einlangen:** Gerechnet wird mit dem Tag des Einlangens; ob die Tage der Postaufgabe genügen (§ 33 Abs 3 AVG), ist nicht geprüft.
 * **Lesart Beginn:** Die vier Wochen laufen ab dem Tag des Ersuchens, der letzte Tag ist der 28. Tag danach.
 * **Lesart Vorfrist (acht Wochen):** Die Frist läuft rückwärts vom Ablauf der Funktionsdauer und rückt nie auf den nächsten Werktag: bis zum
   vorangehenden Werktag `ja`, nach dem 56. Tag davor `nein`, dazwischen `offen`.
@@ -50,7 +52,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Die Bestellung ohne Vorschlag beginnt erst nach dem spätesten Ende der Frist.** Wann am Wochenende Schluss ist, bleibt offen; danach ist
+* **Nach dem spätesten Ende der Frist ist ohne Vorschlag zu bestellen.** Wann am Wochenende Schluss ist, bleibt offen; danach ist
   ein fehlender Vorschlag sicher verspätet (`ohneVorschlag_nach_ende`).
 * **Cluster mit Bundesschulen beendet die Stellvertretung, der Pflichtschul-Cluster ersetzt sie.** In beiden Fällen endet die Funktion der
   Stellvertreter an den verbundenen Schulen; nur im Pflichtschul-Cluster ist ein Stellvertreter der Cluster-Leitung zu bestellen (Abs 6 und 7).
@@ -66,10 +68,10 @@ Rechtssätze zu dessen §§ 2 und 10. Unter diesen Suchen keine Rechtsprechung z
 
 * **§ 3 Abs 5:** Die Vertretung im Verhinderungsfall richtet sich nach ‚den allgemeinen dienstrechtlichen Vorschriften‘.
 * **§ 3 Abs 6 letzter Satz:** Wer den Stellvertreter des Clusterleiters vertritt.
-* **§ 1, § 2 (Begriffe, Dienstbehörden), § 4:** Zuständigkeiten ohne eigene Rechnung.
+* **§ 1, § 2 Abs 1, Abs 2 lit a und c, Abs 3, § 4:** Zuständigkeiten ohne eigene Zahl.
 -/
 
--- Modultabelle: § 3, § 5, § 6 Abs 3, § 10 Abs 3 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Stellvertretung des Schulleiters, Vorschlagsfristen | `ohneVorschlag_nach_ende`, `cluster_endet`
+-- Modultabelle: § 2 Abs 2 lit b, § 3, § 5, § 6 Abs 3, § 10 Abs 3 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Stellvertretung des Schulleiters, Vorschlagsfristen | `ohneVorschlag_nach_ende`, `cluster_endet`
 
 namespace AustrianLawLean.TirLDHG
 
@@ -104,11 +106,22 @@ inductive Bestellpflicht where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
+/-- Art des Schulclusters, mit dem die verbundene Schule geführt wird. -/
+inductive Cluster where
+  /-- Pflichtschul-Cluster (Abs 6). -/
+  | pflichtschul
+  /-- Cluster mit Pflichtschulen und Bundesschulen (Abs 7). -/
+  | mitBundesschulen
+  deriving DecidableEq, Repr
+
 /-- § 3 Abs 1: Ist ein Lehrer als Stellvertreter des Schulleiters zu bestellen? `stammschulLehrer` ist die Zahl der Lehrer, für die die Schule
-    Stammschule ist (nur für Volksschulen erheblich).
+    Stammschule ist (nur für Volksschulen erheblich), `cluster` der Schulcluster, mit dem die Schule verbunden geführt wird. In einem
+    Cluster endet die Funktion der Stellvertreter an den verbundenen Schulen (Abs 6 Satz 2, Abs 7); Lesart: dort ist für die einzelne Schule
+    keiner zu bestellen (seit 1. September 2018).
     @key 20000562/p3@LTI40041247/abs1 -/
-def stellvertreterPflicht (am : Datum) (art : Schulart) (stammschulLehrer : Nat) (staendigerStellvertreterBestellt : Bool) : Bestellpflicht :=
+def stellvertreterPflicht (am : Datum) (art : Schulart) (cluster : Option Cluster) (stammschulLehrer : Nat) (staendigerStellvertreterBestellt : Bool) : Bestellpflicht :=
   if Datum.lt am geltungsbeginnGesetz then .nichtGeregelt
+  else if art != .landwirtschaftlich && cluster.isSome && !Datum.lt am geltungsbeginnCluster then .nichtAngeordnet
   else
     match art with
     | .landwirtschaftlich => .nichtGeregelt
@@ -118,13 +131,27 @@ def stellvertreterPflicht (am : Datum) (art : Schulart) (stammschulLehrer : Nat)
     | .sonstigePflichtschule | .berufsschule => if staendigerStellvertreterBestellt then .nichtAngeordnet else .angeordnet
 
 /-- Ausgewiesen: Die Grenze bei Volksschulen liegt bei drei Lehrern. -/
-example : stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule 3 false = .angeordnet ∧
-    stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule 2 false = .nichtAngeordnet := by decide
+example : stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule none 3 false = .angeordnet ∧
+    stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule none 2 false = .nichtAngeordnet := by decide
 
 /-- Ausgewiesen: Eine Mittelschule mit ständigem Stellvertreter braucht keinen weiteren; eine landwirtschaftliche Schule ist nicht erfasst. -/
-example : stellvertreterPflicht ⟨2026, 9, 1⟩ .sonstigePflichtschule 1 true = .nichtAngeordnet ∧
-    stellvertreterPflicht ⟨2026, 9, 1⟩ .landwirtschaftlich 20 false = .nichtGeregelt ∧
-    stellvertreterPflicht ⟨2014, 9, 1⟩ .berufsschule 5 false = .nichtGeregelt := by decide
+example : stellvertreterPflicht ⟨2026, 9, 1⟩ .sonstigePflichtschule none 1 true = .nichtAngeordnet ∧
+    stellvertreterPflicht ⟨2026, 9, 1⟩ .landwirtschaftlich none 20 false = .nichtGeregelt ∧
+    stellvertreterPflicht ⟨2014, 9, 1⟩ .berufsschule none 5 false = .nichtGeregelt := by decide
+
+/-- Ausgewiesen: Im Cluster wird für die einzelne Volksschule kein Stellvertreter bestellt. -/
+example : stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule (some .pflichtschul) 3 false = .nichtAngeordnet ∧
+    stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule (some .mitBundesschulen) 3 false = .nichtAngeordnet := by decide
+
+/-- § 2 Abs 2 lit b: Darf der Schulleiter (im Schulcluster der Leiter des Clusters, § 2 Abs 3) einen Sonderurlaub von `schultage` Schultagen
+    gewähren? Über drei Schultage `nein`; bis drei `offen`, weil die übrigen Voraussetzungen im Dienstrecht stehen. Vor dem 1. Jänner 2015
+    `offen`.
+    @key 20000562/p2@LTI40041343/abs2/litb -/
+def sonderurlaubSchulleiter (am : Datum) (schultage : Nat) : Wertung :=
+  if Datum.lt am geltungsbeginnGesetz then .offen else if 3 < schultage then .nein else .offen
+
+/-- Ausgewiesen: Vier Schultage kann der Schulleiter nicht gewähren. -/
+example : sonderurlaubSchulleiter ⟨2026, 9, 1⟩ 4 = .nein ∧ sonderurlaubSchulleiter ⟨2026, 9, 1⟩ 3 = .offen := by decide
 
 /-- § 3 Abs 2: Eignung als notwendige Bedingung. Fehlt die persönliche oder die fachliche Eignung, darf nicht bestellt werden (`nein`); sind
     beide festgestellt, bleibt es `offen`, weil Vorschlag und Zuständigkeit (Abs 3) noch dazukommen.
@@ -144,9 +171,11 @@ example : stellvertreterEignung .ja .ja = .offen := rfl
 def vierWochenRechnerisch (ersuchen : Datum) : Datum := Datum.plusTage ersuchen 28
 
 /-- Ob die Bestellung ohne Vorschlag vorzunehmen ist (§ 3 Abs 3 Satz 4; gleich gebaut in § 6 Abs 3, § 10 Abs 3, § 20 Abs 4 und § 21
-    Abs 3). `eingang` ist der Tag, an dem der Vorschlag eingelangt ist, sonst `none`. Ist er rechtzeitig da, `nein`; ist er verspätet da oder fehlt er nach
+    Abs 3). `eingang` ist der Tag, an dem der Vorschlag eingelangt ist, sonst `none`; ein Eingang
+    nach dem Tag `am` zählt an diesem Tag noch nicht. Ist er rechtzeitig da, `nein`; ist er verspätet da oder fehlt er nach
     dem spätesten Ende, `ja`; solange die Frist sicher läuft, `nein`; dazwischen `offen`. Die Funktion prüft nicht, ob ein Vorschlag vor dem
-    Ersuchen liegt.
+    Ersuchen liegt. Für die Nachbestellung nach vorzeitigem Ende gilt sie nicht: Dort sind die Vorschläge ‚unverzüglich‘ zu erstatten
+    (§ 15 Abs 4, § 28 Abs 3), ohne Zahl.
     @key 20000562/p3@LTI40041247/abs3 @key 20000562/p6@LTI40046681/abs3/satz3 @key 20000562/p10@LTI40046680/abs3/satz3
     @key 20000562/p20@LTI40049889/abs4/satz3 @key 20000562/p21@LTI40056164/abs3/satz3 -/
 def ohneVorschlag (ersuchen am : Datum) (eingang : Option Datum) : Wertung :=
@@ -154,8 +183,9 @@ def ohneVorschlag (ersuchen am : Datum) (eingang : Option Datum) : Wertung :=
   else
     let rechnerisch := vierWochenRechnerisch ersuchen
     let ende := Fristende.endeAvgOderArt5 rechnerisch
+    -- Ein Eingang nach dem Beurteilungstag ist an ihm noch nicht bekannt.
     let roh : Wertung :=
-      match eingang with
+      match eingang.filter (fun e => Datum.le e am) with
       | some e =>
         if Datum.lt e geltungsbeginnGesetz then .offen
         else
@@ -179,6 +209,9 @@ example : ohneVorschlag ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ none = .nein ∧ ohne
     diesem Tag ist noch nicht ohne Vorschlag zu bestellen, am 4. August schon. Ein Vorschlag vom 4. August ist verspätet. -/
 example : ohneVorschlag ⟨2026, 7, 4⟩ ⟨2026, 8, 3⟩ none = .nein ∧ ohneVorschlag ⟨2026, 7, 4⟩ ⟨2026, 8, 4⟩ none = .ja ∧
     ohneVorschlag ⟨2026, 7, 4⟩ ⟨2026, 8, 10⟩ (some ⟨2026, 8, 4⟩) = .ja := by decide +kernel
+
+/-- Ausgewiesen: Am 15. Juni ist ein erst am 30. Juni einlangender Vorschlag noch nicht bekannt, die Frist läuft. -/
+example : ohneVorschlag ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ (some ⟨2026, 6, 30⟩) = .nein := by decide +kernel
 
 /-- Nach dem spätesten Ende der Frist ist ein fehlender Vorschlag sicher verspätet, für Ersuchen ab dem 1. Mai 2020: Jeder Tag danach gibt `ja`. -/
 theorem ohneVorschlag_nach_ende (ersuchen am : Datum) (h1 : Datum.lt ersuchen geltungsbeginnGesetz = false)
@@ -223,6 +256,8 @@ inductive Berichtsstelle where
   | schulaufsicht
   /-- Nicht von § 5 (Fassung seit 2019) erfasst. -/
   | nichtGeregelt
+  /-- Vor dem 1. Jänner 2019 regelte § 5 die Stelle anders; diese Fassung ist nicht nachgebildet. -/
+  | nichtModelliert
   deriving DecidableEq, Repr
 
 /-- Wer Leiter ist. -/
@@ -238,7 +273,7 @@ inductive Leitung where
 /-- § 5: Wer erstattet den Bericht über die dienstlichen Leistungen des Leiters?
     @key 20000562/p5@LTI40041344/t1 @key 20000562/p5@LTI40041344/lita @key 20000562/p5@LTI40041344/litb -/
 def berichtsstelle (am : Datum) (leitung : Leitung) : Berichtsstelle :=
-  if Datum.lt am ⟨2019, 1, 1⟩ then .nichtGeregelt
+  if Datum.lt am ⟨2019, 1, 1⟩ then .nichtModelliert
   else
     match leitung with
     | .pflichtOderBerufsschule => .paedagogischerDienst
@@ -248,7 +283,7 @@ def berichtsstelle (am : Datum) (leitung : Leitung) : Berichtsstelle :=
 
 /-- Ausgewiesen: Ein Clusterleiter im Bundesdienst ist nicht erfasst. -/
 example : berichtsstelle ⟨2026, 1, 1⟩ (.cluster false) = .nichtGeregelt ∧ berichtsstelle ⟨2026, 1, 1⟩ (.cluster true) = .paedagogischerDienst ∧
-    berichtsstelle ⟨2026, 1, 1⟩ .landwirtschaftlich = .schulaufsicht ∧ berichtsstelle ⟨2018, 12, 31⟩ .pflichtOderBerufsschule = .nichtGeregelt := by
+    berichtsstelle ⟨2026, 1, 1⟩ .landwirtschaftlich = .schulaufsicht ∧ berichtsstelle ⟨2018, 12, 31⟩ .pflichtOderBerufsschule = .nichtModelliert := by
   decide
 
 /-- § 3 Abs 4: Ist der Stellvertreter seiner Funktion zu entheben? Die drei Gründe (lit a bis c) stehen nebeneinander (‚oder‘).
@@ -261,14 +296,6 @@ example : enthebungPflicht .offen .ja .offen = .ja := rfl
 
 /-- Ausgewiesen: Nur wenn alle drei Gründe ausscheiden, ist nicht zu entheben. -/
 example : enthebungPflicht .nein .nein .nein = .nein ∧ enthebungPflicht .nein .offen .nein = .offen := ⟨rfl, rfl⟩
-
-/-- Art des Schulclusters, mit dem die verbundene Schule geführt wird. -/
-inductive Cluster where
-  /-- Pflichtschul-Cluster (Abs 6). -/
-  | pflichtschul
-  /-- Cluster mit Pflichtschulen und Bundesschulen (Abs 7). -/
-  | mitBundesschulen
-  deriving DecidableEq, Repr
 
 /-- § 3 Abs 6 Satz 2 und Abs 7: Endet mit der Errichtung des Schulclusters (am `errichtet`) die Funktion des Stellvertreters an einer im Abs 1
     genannten verbundenen Schule (außer im Pflichtschul-Cluster die neue Clusterstellvertretung selbst)? Beide Cluster-Arten sagen dasselbe,
@@ -309,6 +336,11 @@ example : clusterStellvertreterZulaessig .pflichtschul ⟨2024, 9, 1⟩ false = 
 
 /-! Stellen ohne eigenes Modell:
 
+@nicht-modelliert 20000562/p2@LTI40041343/abs1: Zuständigkeit der Bildungsdirektion, soweit nichts anderes bestimmt ist.
+@nicht-modelliert 20000562/p2@LTI40041343/abs2/satz1: Einleitung der Aufzählung; lit b steht in `sonderurlaubSchulleiter`.
+@nicht-modelliert 20000562/p2@LTI40041343/abs2/lita: Entgegennahme von Mitteilungen und Eingaben.
+@nicht-modelliert 20000562/p2@LTI40041343/abs2/litc: Urlaubseinteilung an land- und forstwirtschaftlichen Schulen.
+@nicht-modelliert 20000562/p2@LTI40041343/abs3: Der Clusterleiter tritt an die Stelle des Schulleiters; im Docstring von `sonderurlaubSchulleiter` genannt.
 @nicht-modelliert 20000562/p3@LTI40041247/abs5: Die Vertretung im Verhinderungsfall folgt ‚den allgemeinen dienstrechtlichen Vorschriften‘.
 @nicht-modelliert 20000562/p3@LTI40041247/abs6/satz3-4: Verweis auf Abs 1 bis 4 und, für die Verhinderung, auf Abs 5.
 @nicht-modelliert 20000562/p6@LTI40046681/abs1-2: Einrichtung und Zusammensetzung der Leistungsfeststellungskommission.

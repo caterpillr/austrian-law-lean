@@ -20,11 +20,11 @@ open AustrianLawLean.TirLDHG
 
 /-! ## Stellvertretung der Schulleitung -/
 
-/-- **Frage:** Ich leite eine Volksschule in Tirol, für die drei Lehrer Stammschule sind, und es gibt keinen ständigen Stellvertreter. Muss für
+/-- **Frage:** Ich leite eine Volksschule in Tirol, für die drei Lehrer Stammschule sind, die nicht in einem Schulcluster geführt wird, und es gibt keinen ständigen Stellvertreter. Muss für
     mich ein Stellvertreter bestellt werden? **Antwort:** Ja. Ab drei Lehrern, für die die Volksschule Stammschule ist, ist ein Lehrer als
     Stellvertreter zu bestellen (§ 3 Abs 1 Tiroler LDHG 2014). -/
 theorem frage_tir_stellvertreter_volksschule :
-    stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule 3 false = .angeordnet := by decide
+    stellvertreterPflicht ⟨2026, 9, 1⟩ .volksschule none 3 false = .angeordnet := by decide
 
 /-- **Frage:** Ich leite eine Tiroler Schule und wurde am 1. Juni 2026 um einen Vorschlag für meinen Stellvertreter ersucht. Bis 29. Juni habe ich
     nichts geschickt. Wird ab dem 30. Juni ohne meinen Vorschlag bestellt? **Antwort:** Ja. Sie haben vier Wochen; wird der Vorschlag nicht
@@ -63,7 +63,7 @@ theorem frage_tir_svp_gemischt :
 /-! ## Naturalwohnung -/
 
 /-- **Frage:** Mir wurde in Tirol die Dienstwohnung als Landeslehrer entzogen, mit Wirkung vom 1. Juni 2026. Muss ich bis 1. September 2026
-    ausgezogen sein? **Antwort:** Ja, wenn die Frist weder verkürzt noch verlängert wurde: Es sind drei Monate (§ 33 Abs 6 Tiroler LDHG 2014). -/
+    ausgezogen sein? **Antwort:** Ja, wenn die Frist weder verkürzt noch verlängert wurde und keine Benützungsbewilligung nach § 33 Abs 8 erteilt ist: Es sind drei Monate (§ 33 Abs 6 Tiroler LDHG 2014). -/
 theorem frage_tir_wohnung_raeumen :
     raeumungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 3 = some .ja ∧ raeumungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ 3 = some .nein := by
   decide +kernel
@@ -80,12 +80,12 @@ theorem frage_tir_wohnung_verlaengern :
     Erst-Helferin vorgesehen bin? **Antwort:** Das ist offen. § 36 Abs 5 erlaubt dafür nur die Identifikationsdaten, wie Name und Geburtsdatum;
     ob eine andere Rechtsgrundlage die Adresse erlaubt, sagt er nicht (§ 36 Abs 5 Tiroler LDHG 2014). -/
 theorem frage_tir_daten_adresse :
-    darfUebermitteln ⟨2026, 3, 1⟩ (.ausbildungseinrichtung true) .erreichbarkeit .ja = .nichtGeregelt := by decide
+    darfUebermitteln ⟨2026, 3, 1⟩ (.ausbildungseinrichtung true true true) .erreichbarkeit .ja = .nichtGeregelt := by decide
 
 /-- **Frage:** Wie lange bewahrt das Land Tirol Daten aus einem Verfahren der Hoheitsverwaltung zu einer Lehrperson auf, die am 15. März 2026
     zuletzt inhaltlich bearbeitet wurden und nicht mehr gebraucht werden? **Antwort:** Bis 15. März 2036, also zehn Jahre, wenn kein anderes
     Gesetz etwas anderes bestimmt (§ 36 Abs 4 Tiroler LDHG 2014). -/
 theorem frage_tir_daten_dauer :
-    aufbewahrenBis .hoheit ⟨2026, 3, 15⟩ false false = some ⟨2036, 3, 15⟩ := by decide
+    aufbewahrenBis ⟨2026, 12, 31⟩ .hoheit ⟨2026, 3, 15⟩ false false = some ⟨2036, 3, 15⟩ := by decide
 
 end AustrianLawLean.Fragen.TirLehrerDienst
