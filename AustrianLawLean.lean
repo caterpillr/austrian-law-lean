@@ -474,6 +474,7 @@ import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
 import AustrianLawLean.Alltagsfristen.GrundkaufLaender
+import AustrianLawLean.Alltagsfristen.GSVG1
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -586,6 +587,7 @@ import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
+import AustrianLawLean.Altersgrenzen.GSVG1
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
@@ -1306,6 +1308,7 @@ import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.Fleischuntersuchung
 import AustrianLawLean.Betraege.GebAG
+import AustrianLawLean.Betraege.GSVG1
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2859,6 +2862,7 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
@@ -4160,9 +4164,14 @@ import AustrianLawLean.GSpG.OnlineSpielerschutz
 import AustrianLawLean.GSpG.Spielbank
 import AustrianLawLean.GSpG.Spielbankabgabe
 import AustrianLawLean.GSpG.Strafen
+import AustrianLawLean.GSVG.Ausnahmen
+import AustrianLawLean.GSVG.BeginnEnde
 import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
+import AustrianLawLean.GSVG.Freiwillig
 import AustrianLawLean.GSVG.Meldung
+import AustrianLawLean.GSVG.Pflicht
+import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
@@ -5116,6 +5125,7 @@ import AustrianLawLean.Meldepflichten.BgldLBetrG
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GewO
+import AustrianLawLean.Meldepflichten.GSVG1
 import AustrianLawLean.Meldepflichten.HeizVSbg
 import AustrianLawLean.Meldepflichten.IPPC
 import AustrianLawLean.Meldepflichten.KHVG

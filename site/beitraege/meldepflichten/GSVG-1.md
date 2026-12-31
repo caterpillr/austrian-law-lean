@@ -1,0 +1,2 @@
+## Änderungen bei Leistungen
+| Sie bekommen eine Pension aus der Selbständigenversicherung (GSVG), ausgenommen Waisenpension, und fangen zu arbeiten an oder Ihr Erwerbseinkommen ändert sich. | Versicherungsträger | Pflicht: binnen sieben Tagen, soweit es für Anspruch oder Höhe der Pension zählt. | wer die Pension bekommt | [§ 20 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233129/NOR40233129.html) · [Modell](AustrianLawLean/GSVG/Meldung.lean) |

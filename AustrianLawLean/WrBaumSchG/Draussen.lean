@@ -3,7 +3,7 @@ import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 
 /-!
-# Wiener Baumschutzgesetz: die Übersicht ‚Zelten und Bäume‘
+# Wiener Baumschutzgesetz: die Übersicht ‚Bäume fällen‘
 
 Fassung: RIS, Landesrecht Wien, Gesetzesnummer `20000294`, Stand 26. Dezember 2026: § 1 (`LWI40016878`), § 6 (`LWI40016881`),
 § 7 (`LWI40016882`). CC BY 4.0.
