@@ -6,9 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Burgenländisches Wählerevidenz-Gesetz: Eintragung (§§ 2, 3) und Berichtigung (§§ 6, 7)
 
 Fassung: RIS, Gesamtfassung in Kraft am 31. Dezember 2026 (Gesetzesnummer 10000426). Dokumentnummern: § 2 (`LBG40021395`),
-§ 3 (`LBG40021396`), § 6 (`LBG40028403`, in Kraft seit 1. September 2025), § 7 (`LBG40016009`, seit 1. Jänner 2014). Der Wortlaut ist
-im Repository nicht gegen frühere Fassungen verglichen (die Fassung von § 6 bis 31. August 2025 ist nicht gelesen). Die Modelle gelten
-deshalb nur für die Fassung am 31. Dezember 2026; ein Stichtag fehlt.
+§ 3 (`LBG40021396`), § 6 (`LBG40028403`, Fassung seit 1. September 2025; geändert nur Abs 3), § 7 (`LBG40016009`, seit 1. Jänner 2014). Der Wortlaut ist
+nicht vollständig gegen frühere Fassungen verglichen; die Funktionen antworten vor dem Geltungsbeginn der modellierten Regel `offen`.
 
 Eintragung in die Landes-Wählerevidenz (§ 2 Abs 1) und die Gemeinde-Wählerevidenz (§ 3 Abs 1) als Ja-Nein-Antwort auf
 die Voraussetzungen des jeweiligen Absatzes. Unionsbürger: § 3 Abs 1 zweiter Satz, mit der Lesart, dass die Altersregel
@@ -22,8 +21,8 @@ verschobenen Tag `offen`. Die Zählweise der Monatsfrist ist eine Annahme: gezä
 ## Geltungsbeginn
 
 Das Gesetz trat am 1. Jänner 1996 in Kraft (§ 15 Abs 1). Die RIS-Liste führt die modellierten Bestimmungen in der Fassung seit:
-§ 2 und § 3 Abs 1 seit 23. Oktober 2019 (LGBl. Nr. 68/2019, § 15 Abs 5), § 7 seit 1. Jänner 2014 (§ 15 Abs 2), § 6 seit 1. September 2025
-(§ 15 Abs 6 nennt dafür § 6 Abs 3; welche Änderung Abs 4 und 5 betraf, ist nicht gelesen). Gelesen sind einzelne frühere Fassungen (§ 2 von 2005 mit 18 Jahren; § 7 von 2013 mit Berufung; § 6 von 2020 teilweise). Die Funktionen
+§ 2 und § 3 Abs 1 seit 23. Oktober 2019 (LGBl. Nr. 68/2019, § 15 Abs 5), § 6 Abs 5 und § 7 Abs 1 seit 1. Jänner 2014 (§ 15 Abs 3,
+LGBl. Nr. 1/2014; die Novelle LGBl. Nr. 58/2025 betraf nur § 6 Abs 3). Gelesen sind einzelne frühere Fassungen (§ 2 von 2005 mit 18 Jahren; § 7 von 2013 mit Berufung; § 6 von 2020 teilweise). Die Funktionen
 prüfen den Stichtag (`inFassung`): vor dem Tag, an dem die modellierte Fassung gilt, antworten sie `offen`. Übergangsrecht (§ 16: Übernahme der lokalen Evidenzen in das
 Zentrale Wählerregister bis 1. März 2020) betrifft nur Altbestände und ist nicht modelliert.
 
@@ -86,14 +85,16 @@ def inFassung (gilt stichtag : Datum) (w : Grundlagen.Wertung.Wertung) : Grundla
 
 /-- § 2 Abs 1: Die Voraussetzungen für die Landes-Wählerevidenz einer Gemeinde (vier Voraussetzungen, alle nötig).
     Abs 4 (nur eine Landes-Wählerevidenz, Vorrang des Hauptwohnsitzes im Burgenland) ist nicht modelliert; `ja` bedeutet
-    also nur ‚die Voraussetzungen des Abs 1 sind erfüllt‘. Jahr: das Jahr der Eintragung. -/
+    also nur ‚die Voraussetzungen des Abs 1 oder 2 sind erfüllt‘. Wer in der Bundes-Wählerevidenz steht (Abs 2, nur Österreicher), ist
+    ‚jedenfalls‘ einzutragen: Lesart, dass es dann auf Z 2 bis 4 nicht ankommt, auch nicht auf den Wahlrechtsausschluss.
+    Jahr: das Jahr der Eintragung. -/
 def landesVoraussetzungen (p : Person) (eintragung : Datum) : Grundlagen.Wertung.Wertung :=
   inFassung ⟨2019, 10, 23⟩ eintragung
     (Grundlagen.Wertung.Wertung.oder
       (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool p.oesterreich)
         (Grundlagen.Wertung.Wertung.und (vierzehnVorJahr p.geburt eintragung.jahr)
           (Grundlagen.Wertung.Wertung.und p.landtagswahlrecht p.wohnsitzLandtag)))
-      p.inBundesWaehlerevidenz)
+      (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool p.oesterreich) p.inBundesWaehlerevidenz))
 
 /-- § 3 Abs 1 erster Satz: Die Voraussetzungen für die Gemeinde-Wählerevidenz eines österreichischen Staatsbürgers
     (vier Voraussetzungen, alle nötig). Jahr: das Jahr der Eintragung. -/
@@ -130,7 +131,7 @@ def fruehjahr2020Offen (beginn ende : Datum) (w : Grundlagen.Wertung.Wertung) : 
     Monat wird ab dem Einlangen gezählt (Annahme: Monatsende, wo der Monat kürzer ist). Ob ein freier Tag das Ende verschiebt,
     regelt das Gesetz nicht; `rechtzeitig` antwortet deshalb `offen` zwischen dem rechnerischen und dem verschobenen Tag. -/
 def entscheidungRechtzeitig (einlangen tag : Datum) : Grundlagen.Wertung.Wertung :=
-  inFassung ⟨2025, 9, 1⟩ einlangen
+  inFassung ⟨2014, 1, 1⟩ einlangen
     (fruehjahr2020Offen einlangen (Fristende.fristendeAvg33 (Datum.plusMonate einlangen 3))
       (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) tag))
 
@@ -212,8 +213,19 @@ theorem union_unter_vierzehn_nein :
     gemeindeVoraussetzungenUnion { musterUnionsbuerger with geburt := ⟨2015, 6, 1⟩ } ⟨2026, 3, 1⟩ .abs1 = .nein := by
   decide +kernel
 
-/-- Vor dem 1. September 2025 ist die Fassung von § 6 nicht vollständig gelesen (§ 15 Abs 6 nennt nur Abs 3): für ein Einlangen davor `offen`. -/
-theorem entscheidung_vor_2025_offen : entscheidungRechtzeitig ⟨2025, 6, 1⟩ ⟨2025, 9, 1⟩ = .offen := by decide +kernel
+/-- Vor dem 1. Jänner 2014 ist die Fassung von § 6 Abs 5 nicht gelesen: für ein Einlangen davor `offen`. -/
+theorem entscheidung_vor_2014_offen : entscheidungRechtzeitig ⟨2013, 6, 1⟩ ⟨2013, 8, 1⟩ = .offen := by decide +kernel
+
+/-- Freier Tag am Ende: Zustellung am 12. September 2026, zwei Wochen enden am Samstag, 26. September. Am Montag, 28. September,
+    ist offen, ob die Beschwerde noch rechtzeitig ist; am 29. September ist sie verspätet. -/
+theorem beschwerde_samstag_offen :
+    beschwerdeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 28⟩ = .offen ∧ beschwerdeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 29⟩ = .nein := by
+  decide +kernel
+
+/-- Der Wahlrechtsausschluss hindert die Eintragung nach Abs 2 nicht (Lesart, ‚jedenfalls‘). -/
+theorem landes_bundes_trotz_ausschluss :
+    landesVoraussetzungen { musterOesterreicherin with landtagswahlrecht := .nein, inBundesWaehlerevidenz := .ja } ⟨2026, 3, 1⟩ = .ja := by
+  decide +kernel
 
 /-- Beschwerde: zwei Wochen nach der Zustellung am 1. September 2026 (Dienstag) endet die Frist am 15. September 2026. -/
 theorem beschwerde_ende_ja : beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = .ja := by decide +kernel

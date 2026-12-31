@@ -10,9 +10,10 @@ Fassung: RIS, Gesamtfassung in Kraft am 31. Dezember 2026 (Gesetzesnummer 200000
 Fassungen verglichen (die RIS-Liste nennt sie, ihr Text ist nicht gelesen); die Modelle gelten nur für die Fassung am 31. Dezember 2026,
 ein Stichtag für frühere Fassungen fehlt.
 
-Aufnahme: Die Voraussetzungen von § 3 Abs 1 (Alter: Vollendung des 14. Lebensjahres vor dem 1. Jänner des laufenden Jahres; nicht vom
-Wahlrecht ausgeschlossen) gelten nach dem Einleitungssatz auch für die ehemaligen Landesbürger des § 3 Abs 2. Das ist eine Lesart:
-der Einleitungssatz spricht nur von den „nachstehenden Personen“. Das Jahr ist das des Stichtags.
+Aufnahme: § 3 Abs 1 verlangt im Einleitungssatz die Vollendung des 14. Lebensjahres vor dem 1. Jänner des laufenden Jahres (er spricht
+von ‚nachstehenden Personen‘), in lit a und b, dass die Person nicht vom Wahlrecht ausgeschlossen ist. § 3 Abs 2 (ehemalige
+Landesbürger) wiederholt beides nicht. Ob es auch dort gilt, ist offen: Sind Alter und Wahlrecht erfüllt, spielt das keine Rolle;
+sonst antwortet `ehemaligeAufnahme` `offen`. Das Jahr ist das des Stichtags.
 Die Begriffe „Landesbürger“ und „Hauptwohnsitz“ kommen im Gesetz vor, werden aber hier nicht bestimmt: Sie sind Eingaben.
 Unter „Landesbürger“ verstehen wir österreichische Staatsbürger mit Hauptwohnsitz im Land (Lesart).
 
@@ -34,7 +35,8 @@ im Gegensatz zu § 7 des Burgenländischen Gesetzes (`BgldWEG/Eintragung.lean`) 
 Nicht modelliert: § 1 (Zweck), § 2 (Form der Wählerkartei), § 3 Abs 3 bis 5 (Festnahme: der letzte Hauptwohnsitz gilt als Hauptwohnsitz, als Eingabe
 einzusetzen; Melderegister-Abgleich), § 4 Abs 1 bis 4
 (Antragsform, Verständigung, Pflicht zur Mitteilung, amtswegige Wahlkarte), § 5 (Änderungen nur auf Antrag oder Berichtigung),
-§ 6 (Wohnsitzverlegung innerhalb des Landes; Streichung durch den Zentralen Wählerregister), § 7 (Erfassung durch Verordnung: Anordnung
+§ 6 (Wohnsitzverlegung innerhalb des Landes; Streichung durch den Zentralen Wählerregister; Abs 2: die Eintragung bleibt bei
+Festnahme, im Feld `hauptwohnsitz` einzusetzen), § 7 (Erfassung durch Verordnung: Anordnung
 und Häufigkeit), § 8 (Einsicht, Datenweitergabe an Parteien), § 9 (Berichtigungsantrag: Form, Begründung), § 10 Abs 1 und § 11 Abs 2
 (Verständigungen in zwei Wochen: Ordnungsvorschriften ohne Rechtsfolge), § 11 Abs 1 (amtswegige Änderungen), § 12 (Behörden),
 § 14 (Abgabenfreiheit), § 15 (Strafrahmen 700 Euro), § 16 (Übergang: Wahlrechtsausschluss am 1. Oktober 2011, Prüfung anhand des
@@ -92,16 +94,16 @@ def hoechstensZehnJahre (verlegung stichtag : Datum) : Bool :=
 
 /-- § 3 Abs 2 und § 4 Abs 1: Aufnahme eines ehemaligen Landesbürgers auf Antrag. Voraussetzungen: Staatsbürger, unmittelbar vor der
     Verlegung Landesbürger (`warLandesbuerger`), Hauptwohnsitz im Ausland nach wie vor (`auslandHauptwohnsitz`), Verlegung nicht
-    länger als zehn Jahre her (§ 3 Abs 2 lit b), das Alter nach § 3 Abs 1 Einleitung und der Antrag. -/
+    länger als zehn Jahre her (§ 3 Abs 2 lit b) und der Antrag. Alter und Wahlrecht nennt nur § 3 Abs 1: Sind beide erfüllt, stört
+    das nicht; sonst ist die Antwort `offen`, nicht `nein`. -/
 def ehemaligeAufnahme (p : Person) (warLandesbuerger auslandHauptwohnsitz antrag : Bool) (verlegung stichtag : Datum) :
     Grundlagen.Wertung.Wertung :=
+  let abs1 := Grundlagen.Wertung.Wertung.und p.wahlrecht (vierzehnVorJahr p.geburt stichtag.jahr)
   inFassung ⟨2019, 4, 3⟩ stichtag
-    (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool p.oesterreich)
-      (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool warLandesbuerger)
-        (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool auslandHauptwohnsitz)
-          (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool antrag)
-            (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool (hoechstensZehnJahre verlegung stichtag))
-              (Grundlagen.Wertung.Wertung.und p.wahlrecht (vierzehnVorJahr p.geburt stichtag.jahr)))))))
+    (Grundlagen.Wertung.Wertung.und
+      (Grundlagen.Wertung.Wertung.ofBool
+        (p.oesterreich && warLandesbuerger && auslandHauptwohnsitz && antrag && hoechstensZehnJahre verlegung stichtag))
+      (if abs1 = .ja then .ja else .offen))
 
 /-- § 4 Abs 5: Streichung eines ehemaligen Landesbürgers aus der Wählerkartei. Die drei Fälle (lit a Antrag, lit b Hauptwohnsitz
     in Österreich, lit c mehr als zehn Jahre seit der Verlegung) sind Fälle des Wortes „wenn“. Liegt keiner vor, sagt das Gesetz nichts
@@ -165,6 +167,11 @@ theorem ehemalige_zehnter_jahrestag_ja :
 /-- Am 2. März 2026, einen Tag nach dem zehnten Jahrestag: `nein`. -/
 theorem ehemalige_nach_zehn_jahren_nein :
     ehemaligeAufnahme musterLandesbuerger true true true ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .nein := by decide +kernel
+
+/-- Offene Lesart: Eine ehemalige Landesbürgerin, die vom Wahlrecht ausgeschlossen ist, bekommt weder `ja` noch `nein`. -/
+theorem ehemalige_ausgeschlossen_offen :
+    ehemaligeAufnahme { musterLandesbuerger with wahlrecht := .nein } true true true ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen := by
+  decide +kernel
 
 /-- Streichung nach § 4 Abs 5 lit c erst einen Tag nach dem zehnten Jahrestag (`ja`); am Jahrestag selbst ohne weiteren Grund `offen`. -/
 theorem ehemalige_streichung_grenze :

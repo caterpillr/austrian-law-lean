@@ -59,7 +59,7 @@ theorem bauschbetrag_schritt (n : Nat) : bauschbetragCent (n + 1) = bauschbetrag
   unfold bauschbetragCent betragJePersonCent
   rw [Nat.mul_succ]
 
-/-- Der Bauschbetrag wächst nicht mit weniger Personen (für beliebige Zahlen). -/
+/-- Mehr erfasste Personen ergeben nie einen kleineren Bauschbetrag. -/
 theorem bauschbetrag_monoton (a b : Nat) (h : a ≤ b) : bauschbetragCent a ≤ bauschbetragCent b := by
   unfold bauschbetragCent
   exact Nat.mul_le_mul_left betragJePersonCent h

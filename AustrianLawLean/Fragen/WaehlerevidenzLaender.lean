@@ -24,17 +24,17 @@ theorem frage_bgld_union_ohne_antrag :
     BgldWEG.gemeindeVoraussetzungenUnion BgldWEG.musterUnionsbuerger ⟨2026, 3, 1⟩ (.abs2 false) = Wertung.Wertung.nein := by
   decide +kernel
 
-/-- **Frage:** Sie sind am 1. Jänner 2010 im Burgenland geboren. Werden Sie 2024 in die Landes-Wählerevidenz aufgenommen?
-    **Antwort:** Das ist offen. Nach § 2 Abs 1 Z 2 des Burgenländischen Wählerevidenz-Gesetzes muss das 14. Lebensjahr vor dem 1. Jänner
-    des Jahres der Eintragung vollendet sein. Die Vollendung an einem 1. Jänner ist unterschiedlich zu rechnen: Mit Ablauf des Vortags
-    wäre sie vor dem 1. Jänner 2024, am Geburtstag selbst nicht. -/
+/-- **Frage:** Sie sind am 1. Jänner 2010 geboren. Erfüllen Sie 2024 im Burgenland die Altersvoraussetzung für die Landes-Wählerevidenz?
+    **Antwort:** Das ist offen. Das 14. Lebensjahr muss vor dem 1. Jänner 2024 vollendet sein, und bei einem Geburtstag am 1. Jänner
+    hängt das von der Zählweise ab. Stehen Sie in der Bundes-Wählerevidenz der Gemeinde, werden Sie jedenfalls eingetragen
+    (§ 2 Abs 1 Z 2 und Abs 2 Bgld. Wählerevidenz-Gesetz). -/
 theorem frage_bgld_neujahr_offen :
     BgldWEG.vierzehnVorJahr ⟨2010, 1, 1⟩ 2024 = Wertung.Wertung.offen := by
   decide +kernel
 
-/-- **Frage:** Sie sind am 2. Jänner 2010 im Burgenland geboren. Werden Sie 2024 in die Landes-Wählerevidenz aufgenommen?
-    **Antwort:** Nein. Das 14. Lebensjahr ist erst am 2. Jänner 2024 vollendet, also nach dem 1. Jänner 2024, und nach beiden
-    Rechnungsweisen fehlt die Voraussetzung des § 2 Abs 1 Z 2. -/
+/-- **Frage:** Sie sind am 2. Jänner 2010 geboren. Erfüllen Sie 2024 im Burgenland die Altersvoraussetzung für die Landes-Wählerevidenz?
+    **Antwort:** Nein. Sie vollenden das 14. Lebensjahr nicht vor dem 1. Jänner 2024. Nur wenn Sie in der Bundes-Wählerevidenz der
+    Gemeinde stehen, werden Sie trotzdem eingetragen (§ 2 Abs 1 Z 2 und Abs 2 Bgld. Wählerevidenz-Gesetz). -/
 theorem frage_bgld_zweiter_jaenner_nein :
     BgldWEG.vierzehnVorJahr ⟨2010, 1, 2⟩ 2024 = Wertung.Wertung.nein := by
   decide +kernel
