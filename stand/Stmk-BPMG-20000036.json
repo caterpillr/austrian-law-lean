@@ -6,7 +6,7 @@
   ],
   "normen": [
     {
-      "kurz": "Stmk. BPMG",
+      "kurz": "Stmk-BPMG",
       "gesetzesnummer": "20000036",
       "land": "Steiermark",
       "art": "§",
@@ -17,6 +17,146 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/StmkBauprodG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40031075",
+      "hash": "sha256:cd271d67ca741644a7f1b056e39d38a4bb4172e0dc324ab1c510a80053523c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40000378",
+      "hash": "sha256:ddb146805857f949e1a951ab97743c100ce9ffbd02f1cae3ce19910d9fe983e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40000376",
+      "hash": "sha256:b7f61e4652db7c801844b80338e9036dc360b997d4771f2525e2a748db61a4c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40000383",
+      "hash": "sha256:54dacfd23288311cf263150001850cd7fec084c4dec10076932b000cffd12734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40024867",
+      "hash": "sha256:6dccf39233b8f6c56e25b70675dad35476e43102674edf4226dabcfcc1d12db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40031076",
+      "hash": "sha256:13772c196297b4614541f134d4af1d3be1639a24e80b5fb7bbdf5c6e053d1d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40000381",
+      "hash": "sha256:9689dda6b18c01928465256ef03d510239d21ddb9df6ec28b3c050d9957aeecd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40000382",
+      "hash": "sha256:d73a893353538ad9df8eb7e5066202409a7fd9840b2be72604b83b8a0ad0228a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40000385",
+      "hash": "sha256:e6751ed6c562b9ea1bdd742382feb1ad0cd11299d0f46acfe33f5d3670d46a6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40000403",
+      "hash": "sha256:64c7de145666c5737951cf286221d51ec2738ebd1878c67b966c4f98f6da6913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Zulassung.lean"
       ]
     }
   ]
