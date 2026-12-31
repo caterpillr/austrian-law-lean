@@ -28,7 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Funktionen mit einem Tag (`feuerungsGrenze`, `bhkwRegel`) antworten vor dem 1. Juni 2020 mit `offen` (seit dann gelten die §§ 17 bis 20a in der modellierten
-Fassung; § 39 ist zuletzt 2022 neu gefasst, sein Abs 4 wird aus `SbgHeizV.Errichtung` übernommen). Die Fassung 2015 des 4. Abschnitts (`tabelle20Alt`) gilt nur dort, wo § 39 Abs 4 auf sie verweist: Die konsolidierte Gesamtfassung zum
+Fassung; § 39 ist zuletzt 2022 neu gefasst, sein Abs 4 wird aus `SbgHeizV.Errichtung` übernommen; er lautet
+in den Fassungen zum 1. Jänner 2021 und zum 24. März 2022 gleich wie heute). Die Fassung 2015 des 4. Abschnitts (`tabelle20Alt`) gilt nur dort, wo § 39 Abs 4 auf sie verweist: Die konsolidierte Gesamtfassung zum
 15. Juli 2015 (Stand nach LGBl Nr 60/2015) gibt § 20 in demselben Wortlaut wie `LSB40011525`; das Landesgesetzblatt 60/2015 selbst ist nicht gelesen (im RIS
 nicht vorhanden).
 
@@ -47,14 +48,15 @@ Rechtsprechungsaussage.
   20. Dezember 2018 in Betrieb genommen wurden, die Fassung 2015: Werte bei 5 % statt 15 % Sauerstoff, dazu die Befreiung der Ausfallreserve. Die Zahlen beider
   Fassungen lassen sich daher nicht unmittelbar vergleichen (`tabelle20Alt_werte`, `sbgheizv_befreiungen`). Unter 1 MW gilt das ohne Ende, von 1 bis unter
   5 MW bis 31. Dezember 2029, ab 5 MW endete es am 31. Dezember 2024 (`regel_grenzen`).
-* **Ältere große Werke haben keine Übergangsfrist.** Ein vor dem 1. Juli 2010 errichtetes Blockheizkraftwerk ab 1 MW fällt nach dem Wortlaut sofort unter § 20a, ein jüngeres bis
-  5 MW erst ab 2030 (`regel_grenzen`).
+* **Ältere große Werke haben keine Übergangsfrist.** Ein vor dem 1. Juli 2010 errichtetes Blockheizkraftwerk ab 1 MW fällt nach dem Wortlaut sofort unter § 20a, ein nach dem 1. Juli 2010
+  errichtetes und vor dem 20. Dezember 2018 in Betrieb genommenes von 1 bis unter 5 MW erst ab 2030 (`regel_grenzen`).
 * **Bei Öl und Gas gehen die beiden Lesarten der 20 % Abgasverlust des § 29 zwischen 12,1 % und 30 % auseinander** (`abgas_oel_gas`).
 
 ## Nicht modelliert
 
 * Der Anwendungsbereich (§ 1 Abs 2) wird vorausgesetzt. § 20a Abs 1 Satz 2 (§ 19 Abs 3 und 4 sinngemäß) betrifft nur die Werte der Anlage 2.
 * Die Werte der Anlage 2 der Feuerungsanlagen-Verordnung 2019 (Bund) und deren § 8 Abs 2 (Mischbrennstoffe); § 19 Abs 2 und 3.
+* § 26a Abs 3 (kontinuierliche Überwachung ab 10 MW) wird bei `eingehalten` nicht berücksichtigt.
 * Ob ein Messwert ein Mittelwert nach § 17 ist, das Messverfahren und der Beurteilungswert.
 * §§ 20b, 38 und 39 stehen in `SbgHeizV.Errichtung`.
 * @nicht-modelliert 20000675/p19/abs2: Brennstoffwechsel: die Werte je Brennstoff stehen in der Feuerungsanlagen-Verordnung
@@ -207,7 +209,8 @@ inductive BhkwRegel where
 
 /-- Welche Grenzwerte gelten: §§ 38 Abs 4 und 39 Abs 4 (`Errichtung.nichtVonAltausnahmeErfasst`, `Errichtung.bhkwGrenzwerte`) vor den §§ 20 und 20a. `bwlW` in Watt.
 Eine Inbetriebnahme vor der Errichtung ist unmöglich und ergibt `offen`; ebenso der 1. Juli 2010 als Errichtungstag, wenn das Werk vor dem 20. Dezember 2018
-in Betrieb ging (§ 38 Abs 4 nennt „vor“, § 39 Abs 4 „nach“ diesem Tag), Die Gegenlesart, die den Tag keiner Übergangsregel zuordnet, käme zu den heutigen Werten der §§ 20 und 20a.
+in Betrieb ging (§ 38 Abs 4 nennt „vor“, § 39 Abs 4 „nach“ diesem Tag). Die Gegenlesart, die den Tag keiner Übergangsregel zuordnet, käme zu den
+heutigen Werten der §§ 20 und 20a. Führen beide Lesarten zu § 20a, ist das die Antwort.
 Ab 1 MW greift § 38 Abs 4 nicht. -/
 def bhkwRegel (stichtag errichtet inBetrieb : Datum) (bwlW : Nat) : BhkwRegel :=
   if Datum.lt stichtag abJetzt || Datum.lt inBetrieb errichtet then .offen
@@ -218,7 +221,9 @@ def bhkwRegel (stichtag errichtet inBetrieb : Datum) (bwlW : Nat) : BhkwRegel :=
     else match Errichtung.bhkwGrenzwerte bwlW errichtet inBetrieb stichtag with
       | .fassung2015 => .fassung2015
       | .p20a2020 => .p20a
-      | .offen => .offen
+      -- Am 1. Juli 2010 errichtet: offen nur, wenn die beiden Lesarten verschieden ausgehen.
+      | .offen =>
+        if heute = .p20a && Errichtung.bhkwGrenzwerte bwlW ⟨2010, 7, 2⟩ inBetrieb stichtag = .p20a2020 then .p20a else .offen
 
 /-- Unter 1 MW vor dem 1. Juli 2010 errichtet: keine Grenzwerte, gleich wann ab dem 1. Juni 2020 geprüft wird. -/
 theorem alt_bhkw_klein_frei (tag e i : Datum) (w : Nat) (ht : Datum.lt tag abJetzt = false) (hi : Datum.lt i e = false)
@@ -236,6 +241,9 @@ theorem regel_grenzen :
     bhkwRegel ⟨2024, 12, 31⟩ ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ 5000000 = .fassung2015 ∧
     bhkwRegel ⟨2025, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ 5000000 = .p20a ∧
     bhkwRegel ⟨2027, 1, 1⟩ ⟨2010, 7, 1⟩ ⟨2010, 9, 1⟩ 500000 = .offen ∧
+    bhkwRegel ⟨2027, 1, 1⟩ ⟨2010, 7, 1⟩ ⟨2010, 9, 1⟩ 6000000 = .p20a ∧
+    bhkwRegel ⟨2027, 1, 1⟩ ⟨2010, 7, 1⟩ ⟨2010, 9, 1⟩ 3000000 = .offen ∧
+    bhkwRegel ⟨2025, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ 4999999 = .fassung2015 ∧
     bhkwRegel ⟨2027, 1, 1⟩ ⟨2010, 7, 2⟩ ⟨2010, 9, 1⟩ 500000 = .fassung2015 ∧
     bhkwRegel ⟨2027, 1, 1⟩ ⟨2018, 1, 1⟩ ⟨2018, 12, 20⟩ 500000 = .p20 ∧
     bhkwRegel ⟨2027, 1, 1⟩ ⟨2018, 1, 1⟩ ⟨2018, 12, 19⟩ 500000 = .fassung2015 ∧
@@ -310,7 +318,7 @@ def mitInsel (b : Befreiung) (g : Grenze) : Grenze :=
     match b.anschlussUnverhaeltnismaessig with
     | .ja => .keinWert
     | .nein => g
-    | .offen => .offen
+    | .offen => if g = .keinWert then g else .offen
   else g
 
 /-- §§ 20 und 20a: Grenze eines Blockheizkraftwerks nach der Regel aus `bhkwRegel`. Die Befreiung des § 20 Abs 2 gilt in der heutigen Fassung nur unter

@@ -22,13 +22,13 @@ theorem frage_gas_abgasverlust :
   decide
 
 /-- **Frage:** Ihr automatisch beschickter Pelletskessel in Salzburg (30 kW) hat 2027 als Mittelwert 1700 mg/m³ Kohlenmonoxid. Ist das erlaubt?
-    **Antwort:** Ja, beim Kohlenmonoxid. Für automatisch beschickte Kessel mit Holz gilt höchstens 1800 mg/m³; der Abgasverlust darf außerdem 19 % nicht übersteigen (§ 18 Z 1 Salzburger Heizungsanlagen-Verordnung 2010). -/
+    **Antwort:** Ja, beim Kohlenmonoxid. Für automatisch beschickte Kessel mit Holz gilt höchstens 1800 mg/m³, bezogen auf 6 % Sauerstoff; der Abgasverlust darf außerdem 19 % nicht übersteigen (§ 18 Z 1 Salzburger Heizungsanlagen-Verordnung 2010). -/
 theorem frage_pellets_co :
     eingehalten (feuerungsGrenze ⟨2027, 2, 1⟩ 30000 (.fest true true) .co) 1700 = .ja ∧
     eingehalten (feuerungsGrenze ⟨2027, 2, 1⟩ 30000 (.fest true true) .co) 1801 = .nein := by
   decide
 
-/-- **Frage:** Gilt für Ihr Öl-Brennwertgerät in Salzburg eine Höchstgrenze für die Rußzahl?
+/-- **Frage:** Gilt für Ihr Öl-Brennwertgerät (20 kW) in Salzburg eine Höchstgrenze für die Rußzahl?
     **Antwort:** Nein, bei Ölbrennwertgeräten gilt sie nicht. Bei anderen Ölheizungen unter 100 kW ist die Rußzahl höchstens 1 (§ 18 Z 2 Salzburger Heizungsanlagen-Verordnung 2010). -/
 theorem frage_russzahl_brennwert :
     feuerungsGrenze ⟨2027, 2, 1⟩ 20000 (.fluessig true) .russzahl = .keinWert ∧
@@ -41,7 +41,7 @@ theorem frage_altes_bhkw :
     bhkwRegel ⟨2027, 2, 1⟩ ⟨2010, 2, 1⟩ ⟨2010, 3, 1⟩ 200000 = .keineGrenzwerte := by
   decide
 
-/-- **Frage:** Ihr Gaskessel in Salzburg (40 kW) hat gerundet 13 % Abgasverlust und muss zur Sanierung erneuert werden; er belästigt niemanden unzumutbar. Haben Sie dafür drei Jahre Zeit?
+/-- **Frage:** Ihr Gaskessel in Salzburg (40 kW) hat gerundet 13 % Abgasverlust und muss zur Sanierung erneuert werden; die anderen Abgaswerte sind eingehalten und er belästigt niemanden unzumutbar. Haben Sie dafür drei Jahre Zeit?
     **Antwort:** Das ist offen. Drei Jahre gibt es nur, wenn der Abgasverlust um höchstens 20 % zu hoch ist. 13 statt 10 sind 30 % mehr, aber nur 3 Prozentpunkte, und die Verordnung sagt nicht, wie zu rechnen ist (§ 29 Abs 3 Z 2 Salzburger Heizungsanlagen-Verordnung 2010). -/
 theorem frage_heizungsalzburggrenzwerte_drei_jahre :
     abgasInnerhalb (mitAbgasverlust musterMangel 10 130) = .offen ∧
