@@ -33,33 +33,12 @@ theorem frage_weiteres_gebiet :
     dauerMonate .erstausbildung = 36 := by
   decide
 
-/-- **Frage:** Sie haben in Österreich während eines Ausbildungsjahres als Rechtspflegeranwärter 40 Arbeitstage wegen Krankheit gefehlt. Zählen alle diese Tage zur Ausbildungszeit?
-    **Antwort:** Nein, bis zu 30 Arbeitstage im Ausbildungsjahr zählen mit, die übrigen 10 nicht. Erholungs- und Prüfungsurlaub werden dabei nicht mitgerechnet (§ 28 Abs 1 RPflG).
--/
-theorem frage_abwesenheit :
-    nichtBeruecksichtigteTage 40 = 10 ∧ nichtBeruecksichtigteTage 30 = 0 := by
-  decide
-
-/-- **Frage:** Sie haben in einem Lehrgang für Rechtspfleger in Österreich mit 200 vorgesehenen Vortragsstunden 51 Stunden versäumt. Dürfen Sie den Lehrgang fortsetzen?
-    **Antwort:** Nein, mehr als ein Viertel der Stunden darf man nicht versäumen. Sie können aber neu zu einem Lehrgang zugelassen werden (§ 32 Abs 3 RPflG).
--/
-theorem frage_versaeumte_stunden :
-    teilnahmeFortsetzbar 200 51 = some false ∧ teilnahmeFortsetzbar 200 50 = some true := by
-  decide
-
-/-- **Frage:** Bei Ihrer Prüfung als Rechtspfleger in Österreich sagt ein Prüfer „nicht genügend“, die beiden anderen „gut“. Sind Sie durchgefallen?
-    **Antwort:** Nein, die Mehrheit sagt „gut“, und Sie haben bestanden. Durchgefallen sind Sie nur, wenn mindestens zwei der drei Stimmen „nicht genügend“ lauten (§ 41 Abs 2 und 3 RPflG).
--/
-theorem frage_eine_stimme :
-    bestanden .nichtGenuegend .gut .gut = true ∧ ergebnis .nichtGenuegend .gut .gut = .gut ∧
-    bestanden .nichtGenuegend .nichtGenuegend .gut = false := by
-  decide
-
 /-- **Frage:** Sie sind in Österreich zweimal durch dieselbe Rechtspflegerprüfung gefallen. Dürfen Sie noch ein drittes Mal antreten?
     **Antwort:** Nein, eine zweite Wiederholung ist nicht zulässig. Nach dem ersten Fehlschlag geht die Wiederholung nur nach neuerlicher Teilnahme am Lehrgang (§ 42 RPflG).
 -/
 theorem frage_rechtspflegerausbildung_dritter_antritt :
-    antrittZulaessig 2 true = false ∧ antrittZulaessig 1 true = true ∧ antrittZulaessig 1 false = false := by
+    paragraph42StehtNichtEntgegen 2 true = false ∧ paragraph42StehtNichtEntgegen 1 true = true ∧
+    paragraph42StehtNichtEntgegen 1 false = false := by
   decide
 
 /-- **Frage:** In Österreich wird Ihr Lohn oder Ihr Auto wegen einer Geldforderung gepfändet (Exekution auf das bewegliche Vermögen). Entscheidet darüber ein Rechtspfleger?

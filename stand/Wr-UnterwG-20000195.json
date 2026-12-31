@@ -202,6 +202,20 @@
         "AustrianLawLean/WrUnterweisung/Helmpflicht.lean",
         "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
       ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40003708",
+      "hash": "sha256:ac5c4a91f1d168deba509d11641488bbf0c430bc28f290f18364b6cdb9b71921",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
     }
   ]
 }

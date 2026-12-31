@@ -41,7 +41,9 @@ ist unzulässig, wenn gegen sie binnen Jahresfrist keine Verfolgungshandlung vor
   Die Strafbestimmung wurde nicht angepasst. Ob eine frühe Abgabe noch „entgegen § 11 Abs. 3“ geschieht, ist offen:
   Das Modell antwortet vor dem genannten Tag `offen`, ab ihm `nein`. Gegenlesart zum `nein`: Die Ziffer verweist
   weiter auf die frühere Regel (nur in Flaschen abgefüllter Wein; Spätlese ab 1. Jänner, sonstige Prädikatsweine samt
-  Auslese erst ab 1. Mai); dann wäre etwa eine Auslese im Februar noch zu früh abgegeben.
+  Auslese erst ab 1. Mai); dann wäre etwa eine Auslese im Februar noch zu früh abgegeben. Die Erläuterungen
+  zur Novelle BGBl. I Nr. 47/2016 (1061 BlgNR XXV. GP, Zu Z 29) begründen die Umstellung auf die Einreichung, zu § 61 Abs 3
+  sagen sie nichts; § 61 Abs 3 ist unverändert. Als Fehler verzeichnet: `site/fehler/weing-61-abs-3-z-2-verweis-11-abs-3.md`.
 * **§ 61 Abs 2 Z 7** nennt „§ 11 Abs. 1 oder 2 Z 1, 2 oder 3“, nicht § 11 Abs 2 Z 4 (keine Anreicherung), und
   § 61 Abs 2 Z 1 nimmt den Zuckerzusatz zu Prädikatswein aus. Das ist keine Lücke: Durch Anreicherung behandelte
   Prädikatsweine sind nach § 16 Abs 2 verfälschte Erzeugnisse, die nach § 18 Abs 1 Z 3 nicht in Verkehr dürfen; das ist
@@ -82,6 +84,7 @@ Zur Bestandsmeldung (§ 61 Abs 1 Z 4) siehe `WeinG.Meldungen`. Die OGH-Rechtssä
   § 57 Abs 1 Sätze 2 und 3 (zusätzliche Geldstrafe, Abschöpfen des Nutzens).
 
 @nicht-modelliert 20006524/p57/abs2: Geldstrafe neben strengerer Bestimmung; nur Ausgang `strengereBestimmung`
+@nicht-modelliert 20006524/p57/abs4/satz3: Die Entscheidung über die Urteilsveröffentlichung ist Teil des Strafausspruches und mit ihm anfechtbar; keine Rechenfolge
 @nicht-modelliert 20006524/p57/abs5: Entzug der Gewerbeberechtigung durch die Gewerbebehörde („kann“) und Mitteilungspflicht der Gerichte
 
 Keine Rechtsauskunft. Siehe README.

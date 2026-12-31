@@ -55,7 +55,7 @@ theorem frage_sechste_untersuchung :
     Reicht das?
     **Antwort:** Nein. Die Absichtsmeldung ist am Lesetag bis 9 Uhr abzugeben (§ 12 Abs 3 Weingesetz 2009). -/
 theorem frage_absicht_zu_spaet :
-    Lese.absichtsmeldung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ 570 none = .nichtFristgerecht := by decide +kernel
+    Lese.absichtsmeldung true ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ 570 none = .nichtFristgerecht := by decide +kernel
 
 /-- **Frage:** Sie haben in Österreich eine Verwaltungsübertretung nach dem Weingesetz am 2. März 2026 beendet, und bis
     30. März 2027 ist nichts gegen Sie geschehen. Kann man Sie noch verfolgen?

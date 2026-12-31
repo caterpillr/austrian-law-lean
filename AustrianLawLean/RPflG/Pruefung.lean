@@ -109,19 +109,20 @@ gesetzliche Unzulässigkeit; `nachRichtzahl` sagt nur, ob die Zahl eingehalten i
 @key 10002703/p31/abs3 -/
 def nachRichtzahl (zugelassene : Nat) : Bool := decide (zugelassene ≤ 20)
 
-/-- Kann die Teilnahme fortgesetzt werden (§ 32 Abs 3)? Mehr als ein Viertel der vorgesehenen Vortragsstunden versäumt: nein.
+/-- Hindern die Fehlstunden die Fortsetzung (§ 32 Abs 3)? Mehr als ein Viertel der vorgesehenen Vortragsstunden versäumt: ja
+(`true`); `false` heißt nur, dass dieser Grund nicht entgegensteht.
 Versäumte Stunden über den vorgesehenen sind keine mögliche Eingabe (`none`), ebenso ein Lehrgang ohne Stunden.
 
 @key 10002703/p32/abs3 -/
-def teilnahmeFortsetzbar (vorgeseheneStunden versaeumteStunden : Nat) : Option Bool :=
+def versaeumnisHindert (vorgeseheneStunden versaeumteStunden : Nat) : Option Bool :=
   if vorgeseheneStunden = 0 || decide (vorgeseheneStunden < versaeumteStunden) then none
-  else some (decide (4 * versaeumteStunden ≤ vorgeseheneStunden))
+  else some (decide (vorgeseheneStunden < 4 * versaeumteStunden))
 
 /-- Die Viertelgrenze: genau ein Viertel schadet nicht, eine Stunde mehr schon. -/
 theorem beispiel_versaeumnis :
-    teilnahmeFortsetzbar 200 50 = some true ∧ teilnahmeFortsetzbar 200 51 = some false ∧
-    teilnahmeFortsetzbar 201 50 = some true ∧ teilnahmeFortsetzbar 201 51 = some false ∧
-    teilnahmeFortsetzbar 10 11 = none := by
+    versaeumnisHindert 200 50 = some false ∧ versaeumnisHindert 200 51 = some true ∧
+    versaeumnisHindert 201 50 = some false ∧ versaeumnisHindert 201 51 = some true ∧
+    versaeumnisHindert 10 11 = none := by
   decide
 
 /-! ## §§ 34 bis 37, 40: Termine, Urlaub, Senat -/
@@ -249,7 +250,10 @@ def pruefungsform : Lehrgang → Form
 festzusetzende Dauer).
 
 @key 10002703/p39/abs1/satz1
-@key 10002703/p46/abs2/z4 -/
+@key 10002703/p46/abs2/z4
+@nicht-modelliert 10002703/p39/abs1/satz2: wer die Arbeiten bestimmt; Zuständigkeit ohne Folge für die Note.
+@nicht-modelliert 10002703/p39/abs1/satz3: Gegenstand der Arbeiten (Aufgaben aus dem Wirkungsbereich); eine Vorgabe an den Vorsitzenden ohne Rechtsfolge für den Antritt.
+@nicht-modelliert 10002703/p39/abs1/satz4: Vermerk der Uhrzeiten auf der Arbeit; Beweis, ob die Höchstdauer eingehalten wurde, kein eigener Ausschlussgrund. -/
 def schriftlichHoechstStunden : Ausbildungsart → Nat
   | .mahnsachenAltbestellung => 4
   | _ => 9
@@ -309,7 +313,8 @@ def zuzaehlen : Nat → Nat → Nat → Nat → Nat → Note
 /-- Das Prüfungsergebnis bei drei Stimmen (§ 41 Abs 2): absolute Mehrheit, sonst Zuzählung.
 
 @key 10002703/p41/abs2/satz2
-@key 10002703/p41/abs2/satz3 -/
+@key 10002703/p41/abs2/satz3
+@nicht-modelliert 10002703/p41/abs2/satz1: Reihenfolge der Abstimmung; das Ergebnis hängt davon nicht ab (`reihenfolge_unerheblich`). -/
 def ergebnis (x y z : Note) : Note :=
   let st := [x, y, z]
   zuzaehlen 4 (stimmenFuer st .ausgezeichnet) (stimmenFuer st .sehrGut) (stimmenFuer st .gut)
@@ -364,28 +369,28 @@ theorem beispiel_abstimmung :
 
 /-! ## § 42: Wiederholung -/
 
-/-- Darf die Prüfung (nochmals) abgelegt werden (§ 42)? `nichtBestanden` zählt die bisher nicht bestandenen Antritte dieser Prüfung;
+/-- Steht § 42 einem (neuerlichen) Antritt nicht entgegen? Weitere Voraussetzungen des Antritts prüft die Funktion nicht. `nichtBestanden` zählt die bisher nicht bestandenen Antritte dieser Prüfung;
 `teilnahmeWiederholt` sagt, ob seit dem letzten Fehlschlag neuerlich am Lehrgang teilgenommen wurde. **Lesart:** Gezählt wird je Prüfung (Grundlehrgang und
 Arbeitsgebiet getrennt).
 
 @key 10002703/p42 -/
-def antrittZulaessig (nichtBestanden : Nat) (teilnahmeWiederholt : Bool) : Bool :=
+def paragraph42StehtNichtEntgegen (nichtBestanden : Nat) (teilnahmeWiederholt : Bool) : Bool :=
   match nichtBestanden with
   | 0 => true
   | 1 => teilnahmeWiederholt
   | _ => false
 
 /-- Nach zwei nicht bestandenen Antritten ist Schluss, ohne neuerlichen Lehrgang schon nach einem. -/
-theorem hoechstens_zwei_antritte (n : Nat) (t : Bool) (h : 2 ≤ n) : antrittZulaessig n t = false := by
+theorem hoechstens_zwei_antritte (n : Nat) (t : Bool) (h : 2 ≤ n) : paragraph42StehtNichtEntgegen n t = false := by
   match n, h with
   | n + 2, _ => rfl
 
-example : antrittZulaessig 2 true = false := hoechstens_zwei_antritte 2 true (by decide)
+example : paragraph42StehtNichtEntgegen 2 true = false := hoechstens_zwei_antritte 2 true (by decide)
 
 /-- Beispiele zu § 42 und § 34 Abs 3. -/
 theorem beispiel_wiederholung :
-    antrittZulaessig 0 false = true ∧ antrittZulaessig 1 true = true ∧ antrittZulaessig 1 false = false ∧
-    antrittZulaessig 2 true = false ∧ nichtantritt .nein = .giltAlsNichtBestanden ∧ nichtantritt .ja = .neuerTermin ∧
+    paragraph42StehtNichtEntgegen 0 false = true ∧ paragraph42StehtNichtEntgegen 1 true = true ∧ paragraph42StehtNichtEntgegen 1 false = false ∧
+    paragraph42StehtNichtEntgegen 2 true = false ∧ nichtantritt .nein = .giltAlsNichtBestanden ∧ nichtantritt .ja = .neuerTermin ∧
     nichtantritt .offen = .offen ∧ bestellungsdauerJahre = 5 := by
   decide
 
@@ -404,5 +409,8 @@ theorem rpflg_beispiel_uebertragung :
     uebertragungMoeglich true .nein = .ja ∧ uebertragungMoeglich false .nein = .nein ∧
     uebertragungMoeglich false .offen = .offen := by
   decide
+
+/-- Auch bei nur einer vorgesehenen Stunde wird gerechnet; alle Stunden versäumt ist mehr als ein Viertel. -/
+example : versaeumnisHindert 1 0 = some false ∧ versaeumnisHindert 1 1 = some true ∧ versaeumnisHindert 0 0 = none := by decide
 
 end AustrianLawLean.RPflG.Pruefung

@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Wien, Unterweisung in Wintersportarten, Gesetzesnummer 20000195, Gesamtfassung am 31. Dezember 2026.
 Fassung: § 1 (`LWI40003694`), § 2 (`LWI40003695`), § 10 (`LWI40003697`), § 11 (`LWI40003698`), § 12 (`LWI40003699`),
 § 13 (`LWI40003700`), § 14 (`LWI40003701`), § 15 (`LWI40003702`), § 16 (`LWI40003703`), § 17 (`LWI40003704`),
-§ 18 (`LWI40003705`), § 20 (`LWI40003707`), § 24 (`LWI40003711`), Gesetzesnummer 20000195.
+§ 18 (`LWI40003705`), § 20 (`LWI40003707`), § 21 (`LWI40003708`), § 24 (`LWI40003711`), Gesetzesnummer 20000195.
 
 ## Geltungsbeginn
 
@@ -28,6 +28,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
   fällt unter die Ausnahme des § 2 Z 5, wenn zum nicht auf Gewinn gerichteten Vereinszweck die körperliche Ertüchtigung
   der Mitglieder gehört und sich die Tätigkeit ausschließlich auf den Mitgliederkreis beschränkt.
 * Die Schiführerausbildung allein berechtigt nur zur alpinen Tourenführung, nicht zur Unterweisung (§ 10 Abs 2 Z 3 und 4).
+* Der Text sagt für alle Ausbildungen „dürfen nur Personen zugelassen werden, die …“. Fehlt etwas, ist die Zulassung
+  ausgeschlossen; sind alle Voraussetzungen erfüllt, folgt daraus noch keine Zusage (`zulassung_nie_ja`).
 * Das Mindestalter ist 20 Jahre für die Diplomausbildungen (§ 11 Abs 1 Z 2, § 12 Abs 1 Z 2), 16 Jahre für die Landes-,
   Langlauf- und Alternativausbildung (§ 15 bis § 18 Z 2). Die Prüfung der Landes-, Langlauf- und Alternativlehrer darf erst nach
   dem 18. Geburtstag abgelegt werden (Schlussteil dieser Paragraphen). Für Schiführer und Snowboardführer nennt der Text kein Alter.
@@ -188,24 +190,42 @@ structure Antrag where
   /-- § 13 Z 4 und § 14 Z 4: ausreichende Alpinpraxis mit bestätigten Tourenberichten. -/
   alpinpraxis : Wertung
 
-/-- Zulassung zur Diplomschilehrer- oder Diplomsnowboardlehrer-Ausbildung (§ 11 Abs 1 und 2, § 12 Abs 1 und 2): 20 Jahre
-    (Mindestalter ab Beginn des Geburtstags), Staatsbürgerschaft, Verlässlichkeit, Zeugnis nicht älter als 3 Monate,
-    gesundheitliche Eignung, Vorausbildung und die Zulassungsprüfung nach § 19 Abs 7. -/
-def zulassungDiplom (a : Antrag) : Wertung :=
+/-- §§ 11 bis 18: „dürfen nur Personen zugelassen werden“. Fehlt eine Voraussetzung, ist die Zulassung ausgeschlossen
+    (`nein`); sind alle erfüllt, folgt daraus kein Anspruch (`offen`), ebenso bei ungeklärten Voraussetzungen. -/
+def nurNotwendig (v : Wertung) : Wertung := if v = nein then nein else offen
+
+/-- Die Voraussetzungen der Diplomschilehrer- oder Diplomsnowboardlehrer-Ausbildung (§ 11 Abs 1 und 2, § 12 Abs 1 und 2): 20
+    Jahre (Mindestalter ab Beginn des Geburtstags), Staatsbürgerschaft, Verlässlichkeit, Zeugnis nicht älter als 3 Monate,
+    gesundheitliche Eignung, Vorausbildung und die Zulassungsprüfung nach § 19 Abs 7. `ja` heißt: alle erfüllt. -/
+def voraussetzungenDiplom (a : Antrag) : Wertung :=
   und (und (und (und (und (und a.staatsbuergerschaft a.verlaesslich)
     (lebensjahrErreicht a.geburt a.antrag 20))
     (und a.zeugnisVorhanden (zeugnisJung a.zeugnisAusgestellt a.antrag)))
     a.gesundheit) a.vorausbildung) a.zulassungsPruefung
 
-/-- Zulassung zur Landesschilehrer-, Landessnowboard-, Langlauf- oder Alternativausbildung (§ 15 bis § 18): Staatsbürgerschaft,
-    Verlässlichkeit, 16 Jahre und die Zulassungsprüfung nach § 19 Abs 7. Die Vorausbildung nennt der Text dort nicht. -/
-def zulassungLandes (a : Antrag) : Wertung :=
+/-- Zulassung zur Diplomausbildung: nie `ja` (§ 11 Abs 1, § 12 Abs 1: „nur“). -/
+def zulassungDiplom (a : Antrag) : Wertung := nurNotwendig (voraussetzungenDiplom a)
+
+/-- Die Voraussetzungen der Landesschilehrer-, Landessnowboard-, Langlauf- oder Alternativausbildung (§ 15 bis § 18):
+    Staatsbürgerschaft, Verlässlichkeit, 16 Jahre und die Zulassungsprüfung nach § 19 Abs 7. -/
+def voraussetzungenLandes (a : Antrag) : Wertung :=
   und (und (und a.staatsbuergerschaft a.verlaesslich) (lebensjahrErreicht a.geburt a.antrag 16)) a.zulassungsPruefung
 
-/-- Zulassung zur Schiführerausbildung (§ 13): Staatsbürgerschaft, Verlässlichkeit, Diplom, Alpinistik, Alpinpraxis, Zulassungsprüfung.
-    Kein Alter. -/
-def zulassungFuehrer (a : Antrag) : Wertung :=
+/-- Zulassung zur Landes-, Langlauf- oder Alternativausbildung: nie `ja`. -/
+def zulassungLandes (a : Antrag) : Wertung := nurNotwendig (voraussetzungenLandes a)
+
+/-- Die Voraussetzungen der Schiführerausbildung (§ 13): Staatsbürgerschaft, Verlässlichkeit, Diplom, Alpinistik,
+    Alpinpraxis, Zulassungsprüfung. Kein Alter. -/
+def voraussetzungenFuehrer (a : Antrag) : Wertung :=
   und (und (und (und (und a.staatsbuergerschaft a.verlaesslich) a.vorausbildung) a.alpinistik) a.alpinpraxis) a.zulassungsPruefung
+
+/-- Zulassung zur Schiführerausbildung: nie `ja`. -/
+def zulassungFuehrer (a : Antrag) : Wertung := nurNotwendig (voraussetzungenFuehrer a)
+
+/-- Aus den bloß notwendigen Voraussetzungen folgt nie ein Anspruch. -/
+theorem zulassung_nie_ja (a : Antrag) : zulassungDiplom a ≠ ja ∧ zulassungLandes a ≠ ja ∧ zulassungFuehrer a ≠ ja := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [zulassungDiplom, zulassungLandes, zulassungFuehrer, nurNotwendig] <;> split <;> simp
 
 /-- Beispiel (Ja): ein Antrag am Tag nach dem 20. Geburtstag, Zeugnis einen Monat alt, alle Eingaben festgestellt. -/
 def musterAntrag : Antrag :=
@@ -214,13 +234,25 @@ def musterAntrag : Antrag :=
     zeugnisAusgestellt := ⟨2020, 2, 10⟩, gesundheit := ja, vorausbildung := ja,
     alpinistik := ja, alpinpraxis := ja, zulassungsPruefung := ja }
 
-example : zulassungDiplom musterAntrag = ja := by decide
+example : voraussetzungenDiplom musterAntrag = ja ∧ zulassungDiplom musterAntrag = offen := by decide
 
 /-- Beispiel (Nein): ein Zeugnis, das am Antragstag vier Monate alt ist, gilt nicht mehr (`nein`), auch wenn alles andere offen ist. -/
 example : zeugnisJung ⟨2020, 2, 10⟩ ⟨2020, 6, 11⟩ = nein := by decide
 
 /-- Beispiel (Ja am Geburtstag): das Mindestalter „vollendet haben“ gilt ab Beginn des Geburtstags (Zivilrecht). -/
-example : zulassungDiplom { musterAntrag with antrag := ⟨2020, 3, 10⟩ } = ja := by decide
+example : voraussetzungenDiplom { musterAntrag with antrag := ⟨2020, 3, 10⟩ } = ja := by decide
+
+/-- Vor dem 20. Geburtstag ist die Zulassung ausgeschlossen. -/
+example : zulassungDiplom { musterAntrag with antrag := ⟨2020, 3, 9⟩ } = nein := by decide
+
+/-- 16 Jahre: am Geburtstag erfüllt, davor ausgeschlossen (§ 15 bis § 18 Z 2). -/
+example : voraussetzungenLandes { musterAntrag with geburt := ⟨2004, 3, 11⟩, antrag := ⟨2020, 3, 11⟩ } = ja ∧
+    zulassungLandes { musterAntrag with geburt := ⟨2004, 3, 12⟩, antrag := ⟨2020, 3, 11⟩ } = nein ∧
+    zulassungLandes musterAntrag = offen := by decide
+
+/-- Schiführer: ohne Alpinpraxis ausgeschlossen, mit allen Nachweisen nicht zugesprochen. -/
+example : zulassungFuehrer { musterAntrag with alpinpraxis := nein } = nein ∧ voraussetzungenFuehrer musterAntrag = ja ∧
+    zulassungFuehrer musterAntrag = offen := by decide
 
 /-- Beispiel (Offen): ohne Zulassungsprüfung bleibt die Zulassung offen, auch am Tag nach dem Geburtstag. -/
 example : zulassungDiplom { musterAntrag with zulassungsPruefung := offen } = offen := by decide

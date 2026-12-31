@@ -24,6 +24,22 @@ Hinterlegung).
 @nicht-modelliert p21/abs1: Gegenstand und Voraussetzungen der Enteignung, nicht Teil des Pakets
 @nicht-modelliert p21/abs2: Verfahren der Enteignung, nicht Teil des Pakets
 @nicht-modelliert p21/abs3: Entschädigung samt Naturalentschädigung, nicht Teil des Pakets
+@nicht-modelliert p21/abs4/satz1: Verweis auf das Eisenbahn-Enteignungsentschädigungsgesetz mit Abweichungen; Verfahren und Höhe vor Gericht richten sich danach, das hier nicht modelliert ist
+@nicht-modelliert p21/abs4/z1/satz1: Inhalt des Enteignungsbescheides; `gerichtlicheFestsetzung` setzt die Bestimmung der Höhe voraus
+@nicht-modelliert p21/abs4/z1/satz2: Schätzung durch zwei beeidete Sachverständige; die Höhe der Entschädigung ist Eingabe
+@nicht-modelliert p21/abs4/z2/satz2: Mit der Anrufung des Gerichtes tritt der Bescheid hinsichtlich der Höhe außer Kraft; gerechnet wird nur die Rechtzeitigkeit
+@nicht-modelliert p21/abs4/z2/satz3: Zurückziehung nur mit Zustimmung der Gegenpartei; der Antrag lässt sich nicht einseitig zurücknehmen
+@nicht-modelliert p21/abs4/z2/satz4: Hinterlegung bei Gericht als Voraussetzung der Vollstreckung vor Rechtskraft; wegen des Widerspruchs Bezirks- und Landesgericht nicht gerechnet
+@nicht-modelliert p21/abs4/z3/satz2: gebundene Stattgabe; wer nach Satz 1 berechtigt beantragt, hat Anspruch auf Aufhebung, `aufhebungsberechtigt` gibt nur die Antragsberechtigung aus
+@nicht-modelliert p28c/abs1/satz2: Sollvorschrift über die Mischung der Schularten; kein Ausschlussgrund
+@nicht-modelliert p28c/abs1/satz3: Sollvorschrift über die Einbeziehung von Sonderschulen; kein Ausschlussgrund
+@nicht-modelliert p28c/abs5/satz1: Der Cluster entsteht erst durch Verordnung der Bildungsdirektion nach Anhörung der Schulerhalter; erfüllte Voraussetzungen allein bilden keinen Cluster
+@nicht-modelliert p28c/abs5/satz2: Einleitung zum Inhalt der Verordnung
+@nicht-modelliert p28c/abs5/z1: Inhalt der Verordnung (Bezeichnung); keine Voraussetzung der Bildung
+@nicht-modelliert p28c/abs5/z2: Inhalt der Verordnung (Schulen); keine Voraussetzung der Bildung
+@nicht-modelliert p28c/abs5/z3: Inhalt der Verordnung (Wirksamkeit); der Wirkungszeitpunkt steht in der Verordnung, nicht im Gesetz
+@nicht-modelliert p28c/abs5/z4: Inhalt der Verordnung (Sitz der Clusterleitung)
+@nicht-modelliert p46/abs2/satz1: Auflassung ist ein ‚kann‘ und setzt den Wegfall der Bestandsvoraussetzungen der §§ 4, 7, 10, 13 voraus, die nicht modelliert sind
 @nicht-modelliert p28c/abs6: Befugnis (‚können‘) zu Verbund oder Campus, ohne eigene Zahl oder Frist
 @nicht-modelliert p46/abs3: Bewilligung der Bildungsdirektion, Antrag und Anhörung: Verfahren, nicht Teil des Pakets
 @nicht-modelliert p46/abs4: Kosten: sinngemäße Geltung der §§ 36 bis 44, nicht Teil des Pakets
@@ -166,11 +182,11 @@ def klassenGrenze : Schulart → Nat
   | .mittelschule => 16
   | _ => 12
 
-/-- § 46 Abs 1: der Schulerhalter kann teilen, wenn die Klassenzahl durch drei Jahre ununterbrochen über der Grenze liegt (die
-Liste gibt die Klassenzahlen je Jahr, das jüngste zuletzt). `false` heißt: die Voraussetzung ist nicht gegeben (die Bewilligung nach
-Abs 3 bleibt zusätzlich nötig). `none`: weniger als drei Jahre bekannt oder Stichtag vor der Fassung.
+/-- § 46 Abs 1: liegt die Klassenzahl durch drei Jahre ununterbrochen über der Grenze (die Liste gibt die Klassenzahlen je
+Jahr, das jüngste zuletzt)? `true` heißt nur, dass die Voraussetzung des ‚kann‘ erfüllt ist: Die Bewilligung nach Abs 3 bleibt
+nötig. `none`: weniger als drei Jahre bekannt oder Stichtag vor der Fassung.
     @key p46/abs1 -/
-def teilungMoeglich (stichtag : Datum) (art : Schulart) (klassenJeJahr : List Nat) : Option Bool :=
+def teilungSchwelle (stichtag : Datum) (art : Schulart) (klassenJeJahr : List Nat) : Option Bool :=
   if !Datum.le fassung46 stichtag then none
   else if klassenJeJahr.length < 3 then none
   else some ((klassenJeJahr.drop (klassenJeJahr.length - 3)).all (fun n => decide (klassenGrenze art < n)))
@@ -277,13 +293,13 @@ theorem zentralausschuss_grenzen :
 
 /-- § 46 Abs 1: drei Jahre mit 13 Klassen an der Volksschule genügen, 16 an der Mittelschule nicht, zwei Jahre reichen nicht. -/
 theorem sbgschoag_teilung_grenzen :
-    teilungMoeglich ⟨2026, 9, 1⟩ .volksschule [13, 13, 13] = some true
-      ∧ teilungMoeglich ⟨2026, 9, 1⟩ .volksschule [13, 12, 13] = some false
-      ∧ teilungMoeglich ⟨2026, 9, 1⟩ .mittelschule [16, 16, 16] = some false
-      ∧ teilungMoeglich ⟨2026, 9, 1⟩ .mittelschule [17, 17, 17] = some true
-      ∧ teilungMoeglich ⟨2026, 9, 1⟩ .volksschule [13, 13] = none
-      ∧ teilungMoeglich ⟨2026, 9, 1⟩ .volksschule [8, 13, 13, 13] = some true
-      ∧ teilungMoeglich ⟨2019, 8, 31⟩ .volksschule [13, 13, 13] = none := by decide +kernel
+    teilungSchwelle ⟨2026, 9, 1⟩ .volksschule [13, 13, 13] = some true
+      ∧ teilungSchwelle ⟨2026, 9, 1⟩ .volksschule [13, 12, 13] = some false
+      ∧ teilungSchwelle ⟨2026, 9, 1⟩ .mittelschule [16, 16, 16] = some false
+      ∧ teilungSchwelle ⟨2026, 9, 1⟩ .mittelschule [17, 17, 17] = some true
+      ∧ teilungSchwelle ⟨2026, 9, 1⟩ .volksschule [13, 13] = none
+      ∧ teilungSchwelle ⟨2026, 9, 1⟩ .volksschule [8, 13, 13, 13] = some true
+      ∧ teilungSchwelle ⟨2019, 8, 31⟩ .volksschule [13, 13, 13] = none := by decide +kernel
 
 /-- § 46 Abs 2: längstens 36 Monate und längstens weitere 36; sonst nein. -/
 theorem sbgschoag_stilllegung_grenzen :
@@ -313,5 +329,10 @@ theorem aufhebung_grenzen :
       ∧ aufhebungsberechtigt ⟨2027, 2, 1⟩ ⟨2030, 2, 2⟩ true = some .niemand
       ∧ aufhebungsberechtigt ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ false = none
       ∧ aufhebungsberechtigt ⟨2018, 12, 31⟩ ⟨2020, 2, 1⟩ false = none := by decide +kernel
+
+/-- § 46: drei Jahre zählen, nicht zwei; die Fassung beginnt am 1. September 2019. -/
+example : teilungSchwelle ⟨2019, 9, 1⟩ .volksschule [13, 13, 13] = some true ∧
+    teilungSchwelle ⟨2019, 9, 1⟩ .volksschule [12, 13, 13] = some false ∧
+    teilungSchwelle ⟨2019, 8, 31⟩ .volksschule [13, 13, 13] = none := by decide +kernel
 
 end AustrianLawLean.SbgSchOAG.Errichtung

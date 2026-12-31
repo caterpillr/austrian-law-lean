@@ -22,8 +22,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 
 ## Befunde
 
-* Auf Sportförderung besteht nach § 3 Abs 1 kein Rechtsanspruch. Das Modell liefert deshalb nur die Antwort „zulässig oder nicht“
-  und nie einen Anspruch.
+* Auf Sportförderung besteht nach § 3 Abs 1 kein Rechtsanspruch. Die Ergebnisse sind deshalb nur „ausgeschlossen“ oder `offen`,
+  nie „zulässig“ und nie ein Anspruch.
 * Ein Verstoß gegen das Anti-Doping-Bundesgesetz 2007 schließt die Förderung aus (§ 3 Abs 5).
 * Mittel dürfen nicht in eine Anlage fließen, die primär dem Tourismus dient, selbst wenn dort Sport möglich ist (§ 3 Abs 2).
 
@@ -81,8 +81,9 @@ def ausschluss (v : Vorhaben) : Wertung :=
   oder (oder v.tourismusAnlage (erwerbAusschluss v.erwerbsmaessig))
     (oder (und v.veranstaltung (und (nicht v.inSteiermark) (nicht v.landesinteresse))) v.antiDoping)
 
-/-- Die Förderung ist zulässig, wenn kein Ausschlussgrund greift. Das ist kein Anspruch (§ 3 Abs 1). -/
-def zulaessig (v : Vorhaben) : Wertung := nicht (ausschluss v)
+/-- § 3 verbietet (Abs 2 bis 5); es gibt keinen Anspruch (Abs 1). Greift ein Verbot, ist die Förderung unzulässig (`nein`);
+    greift keines, ist damit noch nicht entschieden, ob sie gewährt werden darf oder wird (`offen`). -/
+def zulaessig (v : Vorhaben) : Wertung := if ausschluss v = ja then nein else offen
 
 /-- Die modellierte Fassung gilt am Stichtag (seit 9. Juli 2015, § 14). -/
 def fassungGiltAm (stichtag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
@@ -105,7 +106,7 @@ theorem antidoping_schliesst_aus (t e v s l : Wertung) :
   cases t <;> cases e <;> cases v <;> cases s <;> cases l <;> rfl
 
 /-- Beispiel (Ja): eine Veranstaltung in der Steiermark, nicht touristisch, nicht erwerbsmäßig, kein Verstoß. -/
-example : zulaessig ⟨nein, nein, ja, ja, nein, nein⟩ = ja := by decide
+example : ausschluss ⟨nein, nein, ja, ja, nein, nein⟩ = nein ∧ zulaessig ⟨nein, nein, ja, ja, nein, nein⟩ = offen := by decide
 
 /-- Beispiel (Offen): erwerbsmäßiger Sport bei einer Veranstaltung in der Steiermark ist nach der Lesart nur offen. -/
 example : zulaessig ⟨nein, ja, ja, ja, nein, nein⟩ = offen := by decide
@@ -114,12 +115,12 @@ example : zulaessig ⟨nein, ja, ja, ja, nein, nein⟩ = offen := by decide
 example : zulaessig ⟨nein, nein, ja, nein, nein, nein⟩ = nein := by decide
 
 /-- Beispiel: Ohne Veranstaltung greift der Ausschluss des Absatzes 4 nicht, auch wenn Ort und Interesse fehlen. -/
-example : zulaessig ⟨nein, nein, nein, nein, nein, nein⟩ = ja := by decide
+example : ausschluss ⟨nein, nein, nein, nein, nein, nein⟩ = nein := by decide
 
 /-- Grenztag Inkrafttreten: am 9. Juli 2015 gilt die Fassung, die Frage ist dann nach dem Modell entschieden. -/
-example : zulaessigAm ⟨2015, 7, 9⟩ ⟨nein, nein, ja, ja, nein, nein⟩ = ja := by decide
+example : zulaessigAm ⟨2015, 7, 9⟩ ⟨ja, nein, ja, ja, nein, nein⟩ = nein := by decide
 
-/-- Vor dem Inkrafttreten (9. Juli 2015) bleibt die Frage `offen`, auch wenn das Modell `ja` ergäbe. -/
-example : zulaessigAm ⟨2015, 7, 8⟩ ⟨nein, nein, ja, ja, nein, nein⟩ = offen := by decide
+/-- Vor dem Inkrafttreten (9. Juli 2015) bleibt die Frage `offen`, auch wenn ein Ausschluss feststünde. -/
+example : zulaessigAm ⟨2015, 7, 8⟩ ⟨ja, nein, ja, ja, nein, nein⟩ = offen := by decide
 
 end AustrianLawLean.StmkLSportG.Foerderung

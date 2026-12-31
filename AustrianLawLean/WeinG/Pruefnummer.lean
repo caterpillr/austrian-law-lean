@@ -81,6 +81,8 @@ ergingen zu den Weingesetzen 1985 und 1999 oder zu anderen Fragen; nicht alle Tr
 @nicht-modelliert 20006524/p25/abs6: Veränderungsverbot (Entziehungsgrund in Abs 9 Z 2)
 @nicht-modelliert 20006524/p25/abs8: Nachweispflicht und Übergang des Verwendungsrechts
 @nicht-modelliert 20006524/p25/abs11: Entfernen angebrachter Nummern nach Entziehung
+@nicht-modelliert 20006524/p25/abs12/satz1: Entgeltpflicht des Antragstellers nach dem Tarif; die Höhe steht in der Tarifverordnung
+@nicht-modelliert 20006524/p25/abs12/satz2: Verordnungsermächtigung zum Tarif
 @nicht-modelliert 20006524/p25/abs13: Befreiung von Bundesverwaltungsabgaben
 @nicht-modelliert 20006524/p25/abs14: Versiegelung der Zusatzprobe
 @nicht-modelliert 20006524/p25/abs15: Ermächtigung eines Bundesamts

@@ -16,7 +16,7 @@ Abs 7 Satz 2 (Meldung der Anmeldungen), § 24 Abs 2 und 3 (Deutschförderklassen
 (Bewilligung der ganztägigen Schulform).
 
 Nicht modelliert: § 14 Abs 2 Satz 3 (ganztägige Schulform ‚unter Bedachtnahme auf andere regionale Betreuungsangebote‘); § 27 Abs 1, Abs 2 Satz 1 und 2, Abs 7 Satz 1 (Information der Erziehungsberechtigten ‚vor Ende der Anmeldemöglichkeit‘,
-ohne eigene Rechtsfolge); § 27 Abs 4 Satz 5 bis 7 zur Ausnahme mit Genehmigung der Ausnahme (nur als Ausgang `ausnahmeMoeglich`, die Stundenzahl des
+ohne eigene Rechtsfolge); § 27 Abs 4 Satz 5 und 6 zur Ausnahme mit Genehmigung der Ausnahme (nur als Ausgang `ausnahmeMoeglich`, die Stundenzahl des
 Bundes ist nicht geprüft); § 24 Abs 1; § 14 Abs 1, Abs 2 Satz 1, 2 und 4, Abs 3 Satz 1, Abs 4 und 5; § 25 Satz 1 (Zustimmung von
 Bildungsdirektion und Schulerhalter).
 
@@ -26,6 +26,15 @@ Bildungsdirektion und Schulerhalter).
 @nicht-modelliert p14/abs2: Voraussetzungen der Festlegung samt anderen regionalen Betreuungsangeboten (Satz 3): Abwägung mit Verweisen, nicht Teil des Pakets
 @nicht-modelliert p14/abs4: Verfahren der Festlegung, nicht Teil des Pakets
 @nicht-modelliert p14/abs5: nicht Teil des Pakets
+@nicht-modelliert p14/abs3/satz1: gebundene Bewilligung zur Errichtung; die Errichtungsvoraussetzungen (§§ 4, 7, 10, 13) sind nicht modelliert, ob die Bewilligung zu erteilen ist, beantwortet das Modell daher nicht
+@nicht-modelliert p24/abs2/satz3: integrativer Unterricht bei ‚zu geringer‘ Schülerzahl; der Text nennt die Zahl nicht, deshalb bleibt unter acht `offen`
+@nicht-modelliert p24/abs3/satz3: sechs Wochenstunden parallel in Deutschförderkursen; ein fester Unterrichtsumfang ohne Eingabe, der für jeden Kurs gilt
+@nicht-modelliert p24/abs3/satz4: integrativer Unterricht bei ‚zu geringer‘ Schülerzahl im Kurs; wie bei Abs 2 ohne Zahl
+@nicht-modelliert p27/abs2/satz1: Befugnis (‚können‘), Gruppen über Klassen, Stufen, Schulen und Schularten zu bilden; keine Pflicht, keine Gruppengröße
+@nicht-modelliert p27/abs2/satz2: Erlaubnis, die Tagesbetreuung bei getrennter Abfolge auch an Nachmittagen zu nutzen; sie verbietet andere Zeiten nicht
+@nicht-modelliert p27/abs4/satz5: Beispiel zur Ausnahme des Satz 4 (sonderpädagogischer Förderbedarf); kein eigener Tatbestand
+@nicht-modelliert p27/abs4/satz6: Genehmigung der Bildungsdirektion für die Ausnahme; `ausnahmeMoeglich` ist keine Bewilligung, sie scheitert, wenn die Lehrerstunden des Bundes überschritten würden
+@nicht-modelliert p27/abs7/satz1: Informationspflicht vor Ende der Anmeldemöglichkeit ohne eigene Rechtsfolge; die Mindestzahl hängt davon nicht ab
 @nicht-modelliert p24/abs1: Aufgabe der Förderung mit Verweisen auf das Schulunterrichtsgesetz; die Testergebnisse sind Eingaben anderer Behörden
 @nicht-modelliert p25/t1/satz1: Zustimmungserfordernis; die Zustimmungen sind Akte der Bildungsdirektion und des Schulerhalters
 @nicht-modelliert p27/abs1: nicht Teil des Pakets
@@ -43,8 +52,9 @@ Bildungsdirektion und Schulerhalter).
 * **Zustimmung je Kind.** § 27 Abs 3 nennt ‚die Erziehungsberechtigten von mindestens zwei Drittel der betroffenen Schüler‘. Gezählt
   werden deshalb die Schüler, deren Erziehungsberechtigte zustimmen, nicht die Personen.
 * **‚Betroffene Lehrer‘** sind nicht definiert; ihre Zahl ist eine Eingabe.
-* **Deutschförderung unter acht Schülern.** ‚jedenfalls ab‘ acht heißt, dass ab acht einzurichten ist; darunter besteht diese Pflicht
-  nicht, und der Text ordnet den Unterricht integrativ an (‚Bei einer zu geringen Schülerzahl‘).
+* **Deutschförderung unter acht Schülern.** ‚jedenfalls ab‘ acht ist hinreichend, nicht notwendig. ‚Bei einer zu geringen
+  Schülerzahl‘ ordnet integrativen Unterricht an, nennt aber keine Zahl. Unter acht ist deshalb `offen`, ob eine Klasse bzw.
+  ein Kurs zu führen ist oder integrativ unterrichtet wird; fest steht nur, dass die Pflicht aus der Achterregel nicht besteht.
 * **30. April (§ 27 Abs 7 Satz 2).** Ist der 30. April ein Samstag, Sonntag oder Feiertag, sind die Tage bis zum nächsten Werktag `offen`
   (der Text sagt nichts über eine Verschiebung). Ebenso der 10. Mai (Abs 2 Satz 4).
 * **Sommerschule und die Schulstufe.** ‚bis einschließlich der 8. Schulstufe höchstens 15‘: darüber nennt der Text keine Höchstzahl.
@@ -221,24 +231,23 @@ def standortBestimmt (jahr : Nat) (tag : Datum) : Option Wertung :=
 inductive Foerderung where
   /-- Klasse (Abs 2) bzw. Kurs (Abs 3) ist einzurichten. -/
   | einzurichten
-  /-- Zu geringe Schülerzahl: integrativer Unterricht, bei Klassen mit sechs Wochenstunden parallel. -/
-  | integrativ
+  /-- Keine Pflicht aus der Achterregel; ob die Schülerzahl ‚zu gering‘ ist, sagt der Text nicht. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 2 Satz 1 und Abs 3 Satz 1: ab acht Schülern, auch klassen-, schulstufen- oder schulartübergreifend. Darunter als Lesart
-`integrativ` (‚Bei einer zu geringen Schülerzahl‘): ‚jedenfalls ab‘ acht verbietet eine kleinere Klasse nicht ausdrücklich; wer das so liest,
-kann aus `integrativ` nicht auf ein Verbot schließen.
+/-- § 24 Abs 2 Satz 1 und Abs 3 Satz 1: ab acht Schülern ist einzurichten, auch klassen-, schulstufen- oder schulartübergreifend.
+    Darunter `offen` (siehe Lesarten im Kopf).
     @key p24/abs2/satz1 @key p24/abs3/satz1 -/
 def foerderung (stichtag : Datum) (schueler : Nat) : Option Foerderung :=
   if !Datum.le fassung24 stichtag then none
-  else some (if 8 ≤ schueler then .einzurichten else .integrativ)
+  else some (if 8 ≤ schueler then .einzurichten else .offen)
 
 /-- § 24 Abs 2 Satz 2: eine Deutschförderklasse dauert ein Semester und ist höchstens vier Mal zu besuchen. `bisher` zählt die
 bereits besuchten Semester; `false` heißt: kein weiterer Besuch. `true` sagt nur, dass die Höchstzahl nicht erreicht
 ist: Die Klasse endet schon früher, sobald die Testergebnisse Kurs oder Regelunterricht erlauben (nicht gerechnet).
 `none`: Stichtag vor der Fassung.
     @key p24/abs2/satz2 -/
-def weiteresKlassenSemester (stichtag : Datum) (bisher : Nat) : Option Bool :=
+def hoechstzahlSemesterNichtErreicht (stichtag : Datum) (bisher : Nat) : Option Bool :=
   if !Datum.le fassung24 stichtag then none else some (decide (bisher < 4))
 
 /-- § 24 Abs 3 Satz 2: ein Deutschförderkurs dauert ein oder höchstens zwei Unterrichtsjahre (zwei bis vier Semester); nach Erreichen der
@@ -259,7 +268,7 @@ def sommerschuleZustimmung (stichtag : Datum) (angemeldet : Nat) : Option Wertun
 
 /-- § 25 Satz 3: Größe einer Gruppe oder eines Kurses: mindestens sechs, bis einschließlich der 8. Schulstufe höchstens 15.
     @key p25/t1/satz3 -/
-def sommerGruppeZulaessig (stichtag : Datum) (schueler schulstufe : Nat) : Option Bool :=
+def sommerGruppenGroesse (stichtag : Datum) (schueler schulstufe : Nat) : Option Bool :=
   if !Datum.le fassung25 stichtag then none
   else some (decide (6 ≤ schueler) && (decide (8 < schulstufe) || decide (schueler ≤ 15)))
 
@@ -376,13 +385,13 @@ theorem sbgschoag_standort_grenzen :
       ∧ standortBestimmt 2026 ⟨2026, 5, 12⟩ = some .nein ∧ standortBestimmt 2018 ⟨2018, 5, 9⟩ = none := by
   decide +kernel
 
-/-- § 24: acht Schüler verlangen eine Klasse oder einen Kurs, sieben nicht. -/
+/-- § 24: acht Schüler verlangen eine Klasse oder einen Kurs, bei sieben bleibt es offen. -/
 theorem sbgschoag_foerderung_grenze :
-    foerderung ⟨2026, 9, 1⟩ 8 = some .einzurichten ∧ foerderung ⟨2026, 9, 1⟩ 7 = some .integrativ
+    foerderung ⟨2026, 9, 1⟩ 8 = some .einzurichten ∧ foerderung ⟨2026, 9, 1⟩ 7 = some .offen
       ∧ foerderung ⟨2018, 8, 31⟩ 8 = none ∧ foerderung ⟨2018, 9, 1⟩ 8 = some .einzurichten := by decide +kernel
 
-example : weiteresKlassenSemester ⟨2026, 9, 1⟩ 3 = some true ∧ weiteresKlassenSemester ⟨2026, 9, 1⟩ 4 = some false
-    ∧ weiteresKlassenSemester ⟨2018, 8, 31⟩ 3 = none := by decide +kernel
+example : hoechstzahlSemesterNichtErreicht ⟨2026, 9, 1⟩ 3 = some true ∧ hoechstzahlSemesterNichtErreicht ⟨2026, 9, 1⟩ 4 = some false
+    ∧ hoechstzahlSemesterNichtErreicht ⟨2018, 8, 31⟩ 3 = none := by decide +kernel
 example : kursDauerZulaessig ⟨2026, 9, 1⟩ 2 false = some true ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 4 false = some true
     ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 5 true = some false ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 1 false = some false
     ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 1 true = some true ∧ kursDauerZulaessig ⟨2018, 8, 31⟩ 2 false = none := by
@@ -395,8 +404,12 @@ theorem sommerschule_grenze :
 
 /-- § 25 Satz 3: bis zur 8. Schulstufe höchstens 15, darüber nennt der Text keine Höchstzahl. -/
 theorem sommergruppe_grenzen :
-    sommerGruppeZulaessig ⟨2026, 7, 1⟩ 15 8 = some true ∧ sommerGruppeZulaessig ⟨2026, 7, 1⟩ 16 8 = some false
-      ∧ sommerGruppeZulaessig ⟨2026, 7, 1⟩ 16 9 = some true ∧ sommerGruppeZulaessig ⟨2026, 7, 1⟩ 5 4 = some false
-      ∧ sommerGruppeZulaessig ⟨2026, 7, 1⟩ 6 4 = some true := by decide +kernel
+    sommerGruppenGroesse ⟨2026, 7, 1⟩ 15 8 = some true ∧ sommerGruppenGroesse ⟨2026, 7, 1⟩ 16 8 = some false
+      ∧ sommerGruppenGroesse ⟨2026, 7, 1⟩ 16 9 = some true ∧ sommerGruppenGroesse ⟨2026, 7, 1⟩ 5 4 = some false
+      ∧ sommerGruppenGroesse ⟨2026, 7, 1⟩ 6 4 = some true := by decide +kernel
+
+/-- Beginn der Fassungen von §§ 24 und 25. -/
+example : hoechstzahlSemesterNichtErreicht ⟨2018, 9, 1⟩ 0 = some true ∧ hoechstzahlSemesterNichtErreicht ⟨2018, 8, 31⟩ 0 = none ∧
+    sommerGruppenGroesse ⟨2021, 9, 13⟩ 10 4 = some true ∧ sommerGruppenGroesse ⟨2021, 9, 12⟩ 10 4 = none := by decide +kernel
 
 end AustrianLawLean.SbgSchOAG.Ganztag

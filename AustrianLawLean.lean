@@ -1039,6 +1039,7 @@ import AustrianLawLean.Aufbewahrung.KTZG
 import AustrianLawLean.Aufbewahrung.MMHmG
 import AustrianLawLean.Aufbewahrung.MusThG
 import AustrianLawLean.Aufbewahrung.OoeLuftEG
+import AustrianLawLean.Aufbewahrung.SbgPSMG
 import AustrianLawLean.Aufbewahrung.SlbgTZG
 import AustrianLawLean.Aufbewahrung.StHSchG
 import AustrianLawLean.Aufbewahrung.StKBFG
@@ -1046,6 +1047,7 @@ import AustrianLawLean.Aufbewahrung.StmkPSMG
 import AustrianLawLean.Aufbewahrung.TirTZG
 import AustrianLawLean.Aufbewahrung.Uebersicht
 import AustrianLawLean.Aufbewahrung.WHLKG
+import AustrianLawLean.Aufbewahrung.WrPSMG
 import AustrianLawLean.Aufbewahrung.WrTZG
 import AustrianLawLean.AUG.Verfahren
 import AustrianLawLean.AuslBG.Punkte

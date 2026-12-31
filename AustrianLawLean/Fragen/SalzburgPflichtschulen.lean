@@ -3,9 +3,9 @@ import AustrianLawLean.SbgSchOAG.Errichtung
 import AustrianLawLean.SbgSchOAG.Sachaufwand
 
 /-!
-# Fragen: Salzburger Pflichtschulen (ganztägige Schule, Deutschförderung, Sommerschule, Schulcluster, Gemeinden)
+# Fragen: Salzburger Pflichtschulen (ganztägige Schule, Deutschförderung, Sommerschule, Gemeinden)
 
-Beispielfragen an die Module zum Salzburger Schulorganisations-Ausführungsgesetz 1995 (§§ 21, 24, 25, 27, 28c, 37, 42, 46). Zu den
+Beispielfragen an die Module zum Salzburger Schulorganisations-Ausführungsgesetz 1995 (§§ 21, 24, 25, 27, 37, 42). Zu den
 Annahmen siehe die Dateiköpfe der Module. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -22,9 +22,9 @@ theorem frage_salzburg_tagesbetreuung_drei_tage :
     Ganztag.tagesbetreuung ⟨2027, 9, 1⟩ false false false [15, 15, 15, 8, 8] false = some .einzurichten := by
   decide +kernel
 
-/-- **Frage (Salzburg):** An Ihrer Volksschule sind nur 12 Kinder für die Nachmittagsbetreuung angemeldet, und ohne sie gäbe es keine
+/-- **Frage (Salzburg):** An Ihrer Volksschule sind an allen fünf Tagen nur 12 Kinder für die Nachmittagsbetreuung angemeldet, und ohne sie gäbe es keine
 schulische Betreuung. Reicht das, wenn die Gruppe über Schularten hinweg geführt wird?
-    **Antwort:** Ja. Dann genügen 12 angemeldete Kinder (§ 27 Abs 4 Salzburger Schulorganisations-Ausführungsgesetz 1995). -/
+    **Antwort:** Ja. Dann genügen 12 angemeldete Kinder an mindestens drei Tagen einer Woche (§ 27 Abs 4 Salzburger Schulorganisations-Ausführungsgesetz 1995). -/
 theorem frage_salzburg_zwoelf_kinder :
     Ganztag.tagesbetreuung ⟨2027, 9, 1⟩ false true true [12, 12, 12, 12, 12] false = some .einzurichten := by
   decide +kernel
@@ -39,32 +39,18 @@ theorem frage_salzburg_verschraenkt :
   decide +kernel
 
 /-- **Frage (Salzburg):** An der Schule Ihres Kindes brauchen acht Kinder eine Deutschförderklasse. Muss sie eingerichtet werden?
-    **Antwort:** Ja. Ab acht Kindern ist sie einzurichten, auch klassen-, schulstufen- oder schulartübergreifend; bei weniger wird im Regelfall
-    integrativ unterrichtet (§ 24 Abs 2 Salzburger Schulorganisations-Ausführungsgesetz 1995). -/
+    **Antwort:** Ja. Ab acht Kindern ist sie einzurichten, auch klassen-, schulstufen- oder schulartübergreifend. Bei weniger Kindern ist offen,
+    ob es eine eigene Klasse gibt: Bei zu geringer Zahl werden die Kinder integrativ im Unterricht gefördert, ab welcher Zahl das gilt, sagt das
+    Gesetz nicht (§ 24 Abs 2 Salzburger Schulorganisations-Ausführungsgesetz 1995). -/
 theorem frage_salzburg_deutschfoerderung :
-    Ganztag.foerderung ⟨2027, 9, 1⟩ 8 = some .einzurichten ∧ Ganztag.foerderung ⟨2027, 9, 1⟩ 7 = some .integrativ := by
+    Ganztag.foerderung ⟨2027, 9, 1⟩ 8 = some .einzurichten ∧ Ganztag.foerderung ⟨2027, 9, 1⟩ 7 = some .offen := by
   decide +kernel
 
 /-- **Frage (Salzburg):** Darf eine Gruppe in der Sommerschule einer 4. Klasse 16 Kinder umfassen?
     **Antwort:** Nein. Bis zur 8. Schulstufe sind höchstens 15 Kinder je Gruppe erlaubt, mindestens sechs (§ 25 Salzburger
     Schulorganisations-Ausführungsgesetz 1995). -/
 theorem frage_salzburg_sommergruppe :
-    Ganztag.sommerGruppeZulaessig ⟨2027, 7, 12⟩ 16 4 = some false := by
-  decide +kernel
-
-/-- **Frage (Salzburg):** Drei Pflichtschulen mit zusammen 190 Schülern sollen zu einem Schulcluster werden. Braucht es dafür die
-Zustimmung der Zentralausschüsse der Lehrer?
-    **Antwort:** Ja. Unter 200 Schülern, über 1.300 Schülern oder bei mehr als drei Schulen ist ihre Zustimmung nötig; außerdem ist die
-    Mindestzahl von 200 nur ausnahmsweise unterschreitbar (§ 28c Abs 2 und 5 Salzburger Schulorganisations-Ausführungsgesetz 1995). -/
-theorem frage_salzburg_cluster_zustimmung :
-    Errichtung.zentralausschussNoetig ⟨2027, 9, 1⟩ (Errichtung.musterCluster 190) = some true := by
-  decide +kernel
-
-/-- **Frage (Salzburg):** Ihre Volksschule hat seit zwei Jahren 13 Klassen. Kann die Gemeinde sie schon teilen?
-    **Antwort:** Nein. Die Zahl der Klassen muss drei Jahre ununterbrochen über zwölf liegen, und die Bildungsdirektion muss zustimmen
-    (§ 46 Abs 1 und 3 Salzburger Schulorganisations-Ausführungsgesetz 1995). -/
-theorem frage_salzburg_teilung :
-    Errichtung.teilungMoeglich ⟨2027, 9, 1⟩ .volksschule [12, 13, 13] = some false := by
+    Ganztag.sommerGruppenGroesse ⟨2027, 7, 12⟩ 16 4 = some false := by
   decide +kernel
 
 /-- **Frage (Salzburg):** Ihr Grundstück wurde für einen Schulbau gegen eine Entschädigung in Geld enteignet, der Bescheid wurde Ihnen am 3. Mai 2027 zugestellt. Können

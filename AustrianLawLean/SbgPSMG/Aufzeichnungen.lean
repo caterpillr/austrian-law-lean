@@ -41,17 +41,17 @@ diesem Gesetz als Fundstelle.
 
 ## Befunde
 
-* **2026 keine Pflicht zur Umwandlung (`sbg_2026_keine_umwandlung`).**
+* **2026 keine Pflicht zur Umwandlung (`sbg_2026_umwandlung_gilt_als_erfuellt`).**
 
 ## Nicht modelliert
 
 * **§ 3a Abs 4 Satz 1:** wann eine Aufzeichnung „unverzüglich“ erfolgt ist; das Gesetz nennt keine Zahl von Tagen.
-* **Art 67 der Verordnung (EG) Nr 1107/2009 und Durchführungsverordnung (EU) 2023/564:** Inhalt, Format, Aufbewahrungsdauer. § 3a
-  selbst nennt keine Aufbewahrungsdauer.
+* **Art 67 der Verordnung (EG) Nr 1107/2009 und Durchführungsverordnung (EU) 2023/564:** Inhalt und Format. Aus Art 67 Abs 1
+  ist nur die Dauer von mindestens drei Jahren übernommen (`sbgAufzubewahren`); § 3a selbst nennt keine Aufbewahrungsdauer.
 * **§ 29 Abs 7:** Spritztagebücher nach dem Gesetz von 1991 (vier Jahre; abgelaufen).
 -/
 
--- Modultabelle: § 3a Sbg. PflSchMG 2014 (Spritztagebuch: wer, elektronisches Format, Fristen) | `sbg_2026_keine_umwandlung`
+-- Modultabelle: § 3a Sbg. PflSchMG 2014 (Spritztagebuch: wer, elektronisches Format, Fristen) | `sbg_2026_umwandlung_gilt_als_erfuellt`
 
 namespace AustrianLawLean.SbgPSMG.Aufzeichnungen
 
@@ -83,8 +83,16 @@ def sbgUmgewandeltRechtzeitig (direktElektronisch : Bool) (verwendung t : Datum)
     | none => .ja
     | some frist => Fristende.rechtzeitigMitOderOhneVerschiebung frist t
 
+/-- **Muss am Tag `t` noch aufbewahrt werden?** § 3a Abs 1 verlangt die Aufzeichnungen gemäß Art 67 Abs 1 der Verordnung
+(EG) Nr 1107/2009; danach führen berufliche Verwender sie „über mindestens drei Jahre“. Gerechnet ab der Verwendung bis zum
+dritten Jahrestag. `nein` heißt: nach dieser Regel nicht mehr. Für Verwendungen vor dem Geltungsbeginn `offen`. -/
+def sbgAufzubewahren (verwendung t : Datum) : Wertung :=
+  if Datum.lt verwendung geltungsbeginn then .offen
+  else if Datum.le t (verwendung.plusJahre 3) then .ja
+  else .nein
+
 /-- Für Verwendungen im Jahr 2026 ist nichts umzuwandeln. -/
-theorem sbg_2026_keine_umwandlung (v t : Datum) (h : v.jahr = 2026) (hb : Datum.lt v geltungsbeginn = false) :
+theorem sbg_2026_umwandlung_gilt_als_erfuellt (v t : Datum) (h : v.jahr = 2026) (hb : Datum.lt v geltungsbeginn = false) :
     sbgUmgewandeltRechtzeitig false v t = .ja := by
   unfold sbgUmgewandeltRechtzeitig
   simp [hb, h]
@@ -92,7 +100,7 @@ theorem sbg_2026_keine_umwandlung (v t : Datum) (h : v.jahr = 2026) (hb : Datum.
 example : sbgPflichtig false false = false ∧ sbgPflichtig true false = true ∧ sbgPflichtig false true = true := by decide
 
 example : sbgUmgewandeltRechtzeitig false ⟨2026, 9, 1⟩ ⟨2028, 1, 1⟩ = .ja :=
-  sbg_2026_keine_umwandlung _ _ rfl (by decide)
+  sbg_2026_umwandlung_gilt_als_erfuellt _ _ rfl (by decide)
 
 /-- Verwendung 2027: 30. Jänner 2028 ist ein Sonntag, Montag, der 31., `offen`, danach `nein`. -/
 example : sbgUmgewandeltRechtzeitig false ⟨2027, 5, 1⟩ ⟨2028, 1, 30⟩ = .ja ∧
@@ -106,5 +114,9 @@ example : sbgUmgewandeltRechtzeitig false ⟨2030, 3, 1⟩ ⟨2030, 3, 29⟩ = .
 
 example : sbgUmgewandeltRechtzeitig false ⟨2025, 12, 31⟩ ⟨2026, 1, 1⟩ = .offen ∧
     sbgUmgewandeltRechtzeitig false ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = .ja := by decide +kernel
+
+/-- Aufbewahrung: bis zum dritten Jahrestag der Verwendung `ja`, danach `nein`; vor dem Geltungsbeginn `offen`. -/
+example : sbgAufzubewahren ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = .ja ∧ sbgAufzubewahren ⟨2026, 1, 1⟩ ⟨2029, 1, 2⟩ = .nein ∧
+    sbgAufzubewahren ⟨2026, 7, 1⟩ ⟨2028, 7, 2⟩ = .ja ∧ sbgAufzubewahren ⟨2025, 12, 31⟩ ⟨2026, 1, 2⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgPSMG.Aufzeichnungen

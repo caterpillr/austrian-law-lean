@@ -76,6 +76,13 @@ Zuordnung der übrigen Stellen:
 
 * @nicht-modelliert p5/abs1: Zugelassene Mittel und Indikationen (Zulassung nach Unionsrecht).
 * @nicht-modelliert p5/abs3: Verhalten bei der Anwendung.
+* @nicht-modelliert p10b/abs1/satz1: Pflicht, den Aufsichtsorganen auf Aufforderung mitzuwirken.
+* @nicht-modelliert p10b/abs1/z1: Auskunftspflicht.
+* @nicht-modelliert p10b/abs1/z2: Zutritt und unentgeltliche Proben.
+* @nicht-modelliert p10b/abs1/z3: Unterlagen zur Einsicht vorlegen und Abschriften liefern; gerechnet ist nur ihre Aufbewahrung nach Abs 3.
+* @nicht-modelliert p10b/abs1/z4: Hilfeleistung und ortskundige Personen.
+* @nicht-modelliert p10b/abs2: Pflichten auch bei Abwesenheit erfüllbar halten und Anordnungen umgehend folgen.
+* @nicht-modelliert p10b/abs4: Selbst die Aufsichtsorgane und Betroffene verständigen, wenn Mittel nicht entsprechen oder Maßnahmen nach § 10c nötig sind.
 -/
 
 -- Modultabelle: § 5 Abs 2 Wr. PSMG (Aufzeichnungen: Inhalt, drei Jahre, elektronisches Format) | `wien_konzentration_ohne_flaechengroesse`
@@ -134,6 +141,13 @@ def aufzubewahren (anwendung eingetragen t : Datum) : Wertung :=
   else if Datum.le t (eingetragen.plusJahre 7) then .offen
   else .nein
 
+/-- **Muss eine Unterlage nach § 10b Abs 1 Z 3 am Tag `t` noch aufbewahrt werden?** Sieben Jahre (§ 10b Abs 3). Den Beginn
+nennt das Gesetz nicht; bis zum siebenten Jahrestag des Entstehens sicher `ja`, danach `offen`.
+
+@key 20000418/p10b/abs3 -/
+def unterlageAufzubewahren (entstanden t : Datum) : Wertung :=
+  if Datum.le t (entstanden.plusJahre 7) then .ja else .offen
+
 /-- **Ist die Pflicht zur Umwandlung in das elektronische Format am Tag `t` noch nicht verletzt?** -/
 def umgewandeltRechtzeitig (direktElektronisch : Bool) (anwendung eingetragen t : Datum) : Wertung :=
   if Datum.lt eingetragen anwendung then .offen
@@ -191,5 +205,9 @@ example : umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029
 /-- Ab 2030 zählen 30 Tage: Anwendung am Freitag, 1. März 2030. -/
 example : umgewandeltRechtzeitig false ⟨2030, 3, 1⟩ ⟨2030, 3, 1⟩ ⟨2030, 3, 29⟩ = .ja ∧
     umgewandeltRechtzeitig false ⟨2030, 3, 1⟩ ⟨2030, 3, 1⟩ ⟨2030, 4, 2⟩ = .nein := by decide +kernel
+
+/-- Unterlagen: bis zum siebenten Jahrestag sicher `ja`, danach `offen`. -/
+example : unterlageAufzubewahren ⟨2026, 7, 1⟩ ⟨2033, 7, 1⟩ = .ja ∧ unterlageAufzubewahren ⟨2026, 7, 1⟩ ⟨2033, 7, 2⟩ = .offen ∧
+    unterlageAufzubewahren ⟨2026, 7, 1⟩ ⟨2032, 7, 2⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.WrPSMG.Aufzeichnungen

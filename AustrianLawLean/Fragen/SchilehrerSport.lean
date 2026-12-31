@@ -21,17 +21,17 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie möchten in Kärnten die Ausbildung zum Schilehrer-Anwärter beginnen. Sie werden am 1. Juni 2025 15 Jahre alt und melden sich am 2. Juni 2025 an; die übrigen Voraussetzungen sind erfüllt. Ist das möglich?
-    **Antwort:** Ja. Das Mindestalter von 15 Jahren ist mit dem Geburtstag erreicht (§ 1 Abs 3 lit a der Kärntner Schischulenverordnung). Die übrigen Voraussetzungen des § 1 Abs 3 müssen ebenfalls vorliegen. -/
+    **Antwort:** Ja, wenn alles zusammenkommt: 15 Jahre (mit dem Geburtstag erreicht), EU- oder EWR-Staatsbürgerschaft, Deutschkenntnisse, Schikönnen und körperliche Eignung, bezahlte Kursgebühr und Verlässlichkeit (§ 9 Kärntner Schischulgesetz, § 1 Abs 3 Kärntner Schischulenverordnung). Zur Abschlussprüfung dürfen Sie erst ab dem 16. Geburtstag. -/
 theorem frage_kaernten_anwaerter_ja :
     AustrianLawLean.KtnSSchV.Ausbildung.zulassungAnwaerter
       AustrianLawLean.KtnSSchV.Ausbildung.musterBewerber = ja := by
   decide
 
 /-- **Frage:** In Kärnten haben Sie die Anwärterprüfung bestanden, aber erst fünf Tage als Lehrkraft an einer Schischule gearbeitet. Dürfen Sie gleich den Kurs für den Landesschilehrer erster Teil beginnen?
-    **Antwort:** Nein. Dafür braucht es mindestens zwei Wochen Tätigkeit als Lehrkraft an einer Schischule (§ 10 Abs 1 der Kärntner Schischulenverordnung). -/
+    **Antwort:** Das ist offen, wenn Sie mindestens 15 sind, EU-Bürger oder gleichgestellt sind und Ihr Können einen Abschluss erwarten lässt. Die Verordnung verlangt zwei Wochen Tätigkeit als Lehrkraft an einer Schischule (§ 10 Abs 1 Kärntner Schischulenverordnung). Das Gesetz sagt dagegen, dass Sie zuzulassen sind (§ 9 Abs 2 Kärntner Schischulgesetz). Stellen Sie den Antrag, und verlangen Sie bei einer Ablehnung eine Begründung. -/
 theorem frage_kaernten_ls1_zu_kurz :
     AustrianLawLean.KtnSSchV.Ausbildung.zulassungLS1
-      { AustrianLawLean.KtnSSchV.Ausbildung.musterBewerber with taetigkeitTage := 5 } = nein := by
+      { AustrianLawLean.KtnSSchV.Ausbildung.musterBewerber with taetigkeitTage := 5 } = offen := by
   decide
 
 /-- **Frage:** Dürfen Sie in Kärnten als Schilehrer-Anwärter Schiunterricht im freien Schiraum geben?

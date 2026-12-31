@@ -88,6 +88,8 @@ Rechtssätze zum Weingesetz 1961 und 1985 werden nicht auf die heutige Fassung �
 
 ## Nicht modelliert
 
+* DAC-Verordnungen mit eigenen Einreichterminen, teils später als § 11 Abs 3 (etwa Thermenregion 1. März bzw. 1. Juli,
+  Eisenberg 1. Juni), und die Weinbezeichnungsverordnung (etwa Rotwein mit „Reserve“ erst ab 1. November).
 * § 9 Abs 2 bis 6 (Begriff, Herkunftsregionen, Schriftgröße, Kontrolle, Verordnungen), § 10 Abs 2 bis 4 und 6 bis 10
   (Begriff, Prüfnummer siehe `WeinG.Pruefnummer`, Verordnungen, DAC, kleinere Einheiten, Behörden).
 * § 8 (Wein ohne geschützte Angabe): nicht modelliert.
@@ -345,7 +347,8 @@ def fruehesteEinreichung (s : Stufe) (erntejahr : Nat) : Datum :=
   | .spaetlese | .auslese => ⟨erntejahr + 1, 1, 1⟩
   | _ => ⟨erntejahr + 1, 4, 1⟩
 
-/-- § 11 Abs 3: Darf am Tag `tag` eingereicht werden? Vor dem 14. Juni 2016 `none`. -/
+/-- § 11 Abs 3: Steht diese Bestimmung einer Einreichung am Tag `tag` nicht entgegen? `true` sagt nur das: Eine
+    DAC-Verordnung kann für ihren Wein einen späteren Tag bestimmen. Vor dem 14. Juni 2016 `none`. -/
 def einreichbar (s : Stufe) (erntejahr : Nat) (tag : Datum) : Option Bool :=
   if Datum.lt tag fassungBeginn then none
   else some (Datum.le (fruehesteEinreichung s erntejahr) tag)

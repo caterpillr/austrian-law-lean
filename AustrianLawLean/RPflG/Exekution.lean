@@ -126,6 +126,7 @@ inductive Geschaeft where
 
 /-- Umfasst der Wirkungskreis des Rechtspflegers das Geschäft (§ 17 Abs 2)?
 
+@key 10002703/p17/abs2/satz1
 @key 10002703/p17/abs2/z1
 @key 10002703/p17/abs2/z2
 @key 10002703/p17/abs2/z3
@@ -171,8 +172,18 @@ Mahnverfahren, sobald eine Tagsatzung anzuordnen ist).
 def zustaendigZivilprozess (stichtag : Tag) (gemeinsam : Option GemeinsamesGeschaeft) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
   if stichtag < beginnFassung then .fassungNichtModelliert
   else match gemeinsam with
+    | some (.mahnverfahren t) => Verlassenschaft.zustaendigGemeinsam stichtag (.mahnverfahren t) v
     | some g => if g.erfasst then Verlassenschaft.zustaendigGemeinsam stichtag g v else .richter
     | none => .richter
+
+/-- Ein von § 16 Abs 1 genanntes Geschäft macht der Rechtspfleger, ein dort außerhalb der Bedingung genanntes der Richter. -/
+example : zustaendigZivilprozess (tagNr 2026 6 1) (some .ordnungsstrafe) musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigZivilprozess (tagNr 2026 6 1) (some (.rechtshilfe false)) musterOhneVorbehalt = .richter := by decide
+
+/-- Beide Funktionen antworten beim Mahnverfahren gleich. -/
+theorem mahnverfahren_gleich (t : Tag) (ht : beginnFassung ≤ t) (b : Bool) (v : AllgemeineVorbehalte) :
+    zustaendigZivilprozess t (some (.mahnverfahren b)) v = Verlassenschaft.zustaendigGemeinsam t (.mahnverfahren b) v := by
+  simp [zustaendigZivilprozess, Nat.not_lt.mpr ht]
 
 /-- Ein ausländischer Titel vor Rechtskraft der Vollstreckbarerklärung geht an den Richter, gleich welches Geschäft. -/
 theorem auslandstitel_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaeft) (v : AllgemeineVorbehalte) :

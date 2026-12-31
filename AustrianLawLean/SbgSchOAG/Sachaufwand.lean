@@ -31,6 +31,16 @@ als Eingabe verwendbar); § 39 Abs 5 (Mehrkosten des Zentrums für Inklusiv- und
 @nicht-modelliert p1/abs6: nicht Teil des Pakets
 @nicht-modelliert p1/abs7: nicht Teil des Pakets
 @nicht-modelliert p1/abs8: nicht Teil des Pakets
+@nicht-modelliert p1/abs9/satz1: Das Land stellt die Schulärztinnen und Schulärzte bei; keine Zahl, kein Betrag der Gemeinde
+@nicht-modelliert p1/abs9/satz3: Ermittlung und schriftliche Bekanntgabe der Beiträge durch das Land; ohne Frist, die Beitragspflicht steht in Satz 2
+@nicht-modelliert p1/abs9/satz4: Im Streitfall entscheidet die Landesregierung mit Bescheid; Zuständigkeit ohne Frist
+@nicht-modelliert p1/abs9/satz7: Die Schularztbeiträge sind Erhaltungsaufwand (Abs 3 lit b sublit bb) und werden nach § 37 Abs 2 Z 2 mitaufgeteilt; der Betrag ist Eingabe von `laufendBeitrag`
+@nicht-modelliert p1/abs11/satz1: befristete Übernahme von Lizenzkosten durch das Land in den Schuljahren 2021/22 bis 2023/24; seit 2024/25 tragen die Schulerhalter die Kosten (Z 3)
+@nicht-modelliert p1/abs11/z1: 50 % der Lizenzkosten für Schulen mit Digitalisierungskonzept, nur 2021/22 bis 2023/24; ausgelaufen
+@nicht-modelliert p1/abs11/z2: 50 % der Lizenzkosten für Schulen mit früheren Lizenzen, nur 2021/22 bis 2023/24; ausgelaufen
+@nicht-modelliert p37/abs2/satz1: Einleitung der Aufzählung; die Aufteilung steht in Z 1 und 2
+@nicht-modelliert p37/abs2/z1/satz1: Einleitung zu lit a und b; die Aufteilung 40 zu 60 rechnet `errichtungZaehler`
+@nicht-modelliert p37/abs2/s1: Schlussworte der Aufzählung ohne eigene Regel
 @nicht-modelliert p1/abs10: nicht Teil des Pakets
 @nicht-modelliert p37/abs1: Kreis der beitragspflichtigen Gemeinden: die Gemeinden des Sprengels, als Eingabe vorausgesetzt
 @nicht-modelliert p37/abs3: neu zu errichtende Schule: Schülerzahlen im Zeitpunkt der Bewilligung; der Schlüssel ist als Eingabe verwendbar
@@ -206,6 +216,7 @@ def softwareAnteil (beginnJahr kosten eigene insgesamt : Nat) : Option Nat :=
 
 /-- § 42 Abs 2: ist der Antrag an die Aufsichtsbehörde am `tag` rechtzeitig? Sechs Wochen ab Zustellung der schriftlichen
 Bekanntgabe. `tag` ist der Tag, an dem der Antrag gestellt ist (Postlauf nicht modelliert). `none`: Zustellung vor der Fassung.
+    @key p1/abs9/satz5
     @key p42/abs2 -/
 def antragRechtzeitig (zustellung tag : Datum) : Option Wertung :=
   if !Datum.le fassung42 zustellung then none

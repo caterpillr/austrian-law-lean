@@ -66,7 +66,7 @@ Keine bekannt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 23 bis 28, 46 Abs 2 RPflG (Zulassung zur Rechtspflegerausbildung, Ausbildungsdauer, Verwendung bei Gericht, Dienstabwesenheit) | `zulassung_gdw`, `rpflg_ein_grund_genuegt`, `beispiel_freibetrag_je_jahr`, `beispiel_fortsetzbar`
+-- Modultabelle: §§ 23 bis 28, 46 Abs 2 RPflG (Zulassung zur Rechtspflegerausbildung, Ausbildungsdauer, Verwendung bei Gericht, Dienstabwesenheit) | `zulassung_gdw`, `rpflg_ein_grund_genuegt`, `beispiel_freibetrag_je_jahr`, `beispiel_abwesenheit_hindert`
 
 namespace AustrianLawLean.RPflG.Zulassung
 
@@ -231,7 +231,8 @@ theorem beispiel_nachfrist :
 /-- § 25 Abs 1 Z 1: Verwendung bei zumindest zwei Gerichten. `anzahlGerichte` sind die Gerichte mit Vorbereitung von Erledigungen auf dem
 Arbeitsgebiet. Für Ausbildungen vor dem 1. Jänner 2009: `none`.
 
-@key 10002703/p25/abs1/z1 -/
+@key 10002703/p25/abs1/z1
+@nicht-modelliert 10002703/p25/abs1/satz1: Einleitung der Aufzählung; was die Ausbildung umfasst, folgt aus Z 1 bis 3. -/
 def genugGerichte (beginn : Datum) (anzahlGerichte : Nat) : Option Bool :=
   if Datum.lt beginn beginn2009 then none else some (decide (2 ≤ anzahlGerichte))
 
@@ -327,18 +328,20 @@ theorem beispiel_freibetrag_je_jahr :
     nichtBeruecksichtigteTage 30 = 0 ∧ nichtBeruecksichtigteTage 31 = 1 := by
   decide
 
-/-- Kann die Ausbildung fortgesetzt werden (§ 28 Abs 1 Satz 2)? `nichtBeruecksichtigtMonate` ist die nicht zu berücksichtigende Zeit in
+/-- Hindert die Dienstabwesenheit die Fortsetzung der Ausbildung (§ 28 Abs 1 Satz 2)? `false` heißt nur, dass dieser Grund nicht
+entgegensteht. `nichtBeruecksichtigtMonate` ist die nicht zu berücksichtigende Zeit in
 Monaten (zweieinhalb Jahre sind 30 Monate). Der Text rechnet in Arbeitstagen und nennt die Grenze in Jahren; die Umrechnung ist Eingabe.
 
-@key 10002703/p28/abs1/satz2 -/
-def fortsetzbar (beginn : Datum) (nichtBeruecksichtigtMonate : Nat) (arbeitsgebietspruefungBestanden : Bool) : Option Bool :=
+@key 10002703/p28/abs1/satz2
+@nicht-modelliert 10002703/p28/abs1/satz3: Ein Abbruch steht einer neuerlichen Zulassung nicht entgegen; deshalb fragt `antragsausgang` nicht nach ihm. -/
+def abwesenheitHindert (beginn : Datum) (nichtBeruecksichtigtMonate : Nat) (arbeitsgebietspruefungBestanden : Bool) : Option Bool :=
   if Datum.lt beginn beginn2009 then none
-  else some (decide (nichtBeruecksichtigtMonate < 30) || arbeitsgebietspruefungBestanden)
+  else some (decide (30 ≤ nichtBeruecksichtigtMonate) && !arbeitsgebietspruefungBestanden)
 
-/-- Grenze: bei 30 Monaten endet die Ausbildung, außer die Arbeitsgebietsprüfung ist bestanden. -/
-theorem beispiel_fortsetzbar :
-    fortsetzbar ⟨2027, 1, 4⟩ 29 false = some true ∧ fortsetzbar ⟨2027, 1, 4⟩ 30 false = some false ∧
-    fortsetzbar ⟨2027, 1, 4⟩ 30 true = some true ∧ fortsetzbar ⟨2008, 6, 1⟩ 30 false = none := by
+/-- Grenze: ab 30 Monaten hindert die Abwesenheit, außer die Arbeitsgebietsprüfung ist bestanden. -/
+theorem beispiel_abwesenheit_hindert :
+    abwesenheitHindert ⟨2027, 1, 4⟩ 29 false = some false ∧ abwesenheitHindert ⟨2027, 1, 4⟩ 30 false = some true ∧
+    abwesenheitHindert ⟨2027, 1, 4⟩ 30 true = some false ∧ abwesenheitHindert ⟨2008, 6, 1⟩ 30 false = none := by
   decide
 
 /-- Die Zeit einer herabgesetzten Wochendienstzeit oder Teilzeit zählt bei der Ausbildungsdauer und den Stationen nur anteilig (§ 28 Abs 2).
@@ -353,6 +356,10 @@ def anrechenbareMonate (beginn : Datum) (kalendermonate anteil : Nat) : Option R
 theorem beispiel_teilzeit :
     anrechenbareMonate ⟨2027, 1, 4⟩ 6 50 = some 3 ∧ anrechenbareMonate ⟨2027, 1, 4⟩ 3 100 = some 3 ∧
     anrechenbareMonate ⟨2027, 1, 4⟩ 3 101 = none := by
+  decide +kernel
+
+/-- § 28: gerechnet ab dem Ausbildungsbeginn 1. Jänner 2009. -/
+example : abwesenheitHindert ⟨2009, 1, 1⟩ 30 false = some true ∧ abwesenheitHindert ⟨2008, 12, 31⟩ 30 false = none := by
   decide +kernel
 
 end AustrianLawLean.RPflG.Zulassung

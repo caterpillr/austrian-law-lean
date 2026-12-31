@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KtnSSchG.Ausbildung
 
 /-!
 # Kärntner Schischulenverordnung (K-SSchV): Ausbildung, Dauer, Zulassung und Prüfung (§§ 1, 3, 5, 7b, 9, 10, 14, 16b, 16c, 17, 19, 20)
@@ -13,8 +14,42 @@ Fassung: § 1 (`LKT40018466`), § 3 (`LKT40018469`), § 5 (`LKT40018471`), § 7b
 § 10 (`LKT40018480`), § 14 (`LKT40018484`), § 16b (`LKT40018488`), § 16c (`LKT40018489`), § 17 (`LKT40018491`),
 § 19 (`LKT40018493`), § 20 (`LKT40018494`), § 24 (`LKT40018498`), Gesetzesnummer 20000696.
 
+Dazu für die Spannung das Gesetz: § 9 (`LKT40016794`), Gesetzesnummer 10000216.
+
 Die Verordnung ergeht nach § 9 des Kärntner Schischulgesetzes (K-SSchG, eigenes Modul `KtnSSchG/`). Die Lehrgänge
 führt der Interessenverband (Kärntner Schischulverband), § 1 Abs 1.
+
+## Spannungen
+
+### Gesetz „sind zuzulassen“, Verordnung „nur“
+
+**Art:** Einschränkung.
+
+**Wortlaut:** § 9 Abs 2 K-SSchG: „Zu einem Ausbildungslehrgang nach Abs. 1 sind Personen zuzulassen, die das 15. Lebensjahr
+vollendet haben, die Staatsbürgerschaft eines Mitgliedstaates der Europäischen Union besitzen und jene Fertigkeiten im
+Schilauf haben, die einen erfolgreichen Abschluß der in Aussicht genommenen Ausbildung erwarten lassen.“ § 1 Abs 3 K-SSchV:
+„Zu einem Ausbildungslehrgang nach Abs. 1 sind nur Personen zuzulassen, die:“, dann folgen zusätzlich Deutschkenntnisse,
+körperliche Eignung, Kursgebühr, Verlässlichkeit, der Vorlehrgang (lit b) und in §§ 10 und 16c die Tätigkeit an einer
+Schischule. Abs 1 des § 9 nennt die Lehrgänge zum Schilehrer-Anwärter, zum Landesschilehrer und zu weiteren Sparten; das
+„sind zuzulassen“ gilt also für alle vier Lehrgänge (Anwärter, Landesschilehrer erster Teil, Landesschilehrer, Snowboard).
+§ 9 Abs 1 Satz 2 ermächtigt die Landesregierung nur zu Vorschriften über Lehrstoff, Ausbildungsdauer und Abschlussprüfung.
+
+**Rechtsprechung:** keine gefunden (Abfrage wie unten).
+
+**Modell:** Wo Gesetz und Verordnung verschieden antworten, ist die Antwort `offen` (`kombiniert`). Ob die Verordnung
+Bedingungen hinzufügen darf, entscheidet das Modell nicht.
+
+### Europäische Union oder Europäischer Wirtschaftsraum
+
+**Art:** Einschränkung.
+
+**Wortlaut:** Das Gesetz stellt auf die Staatsbürgerschaft eines Mitgliedstaates der EU ab, die Verordnung (§ 1 Abs 3 lit c)
+auf einen Vertragsstaat des Abkommens über den Europäischen Wirtschaftsraum. § 1a Abs 1 K-SSchG stellt Personen mit
+Niederlassungs- oder Dienstleistungsfreiheit aus Staatsverträgen und Unionsrecht den EU-Bürgern gleich; damit sind EWR-Bürger
+auch nach dem Gesetz erfasst. Wer nach § 1a gleichgestellt ist, aber nicht aus einem EWR-Staat kommt, ist nach dem Gesetz
+zuzulassen, nach der Verordnung nicht.
+
+**Modell:** Für diesen Fall `offen`.
 
 ## Geltungsbeginn
 
@@ -28,9 +63,11 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 
 ## Befunde
 
-* Die Zulassung zu einem Lehrgang ist an Voraussetzungen gebunden, die der Text an derselben Stelle nennt (§ 1 Abs 3 lit a bis g).
-  Fehlt eine davon, ist die Zulassung ausgeschlossen. Ein Alter nennt der Text nur für den Schilehrer-Anwärter (15 Jahre), nicht für
-  den Snowboardlehrer-Anwärter.
+* Das Gesetz verlangt für jeden Lehrgang 15 Jahre, EU-Staatsbürgerschaft (samt Gleichgestellten) und ausreichende Fertigkeiten im
+  Schilauf; dann ist zuzulassen (§ 9 Abs 2 K-SSchG). Die Verordnung verlangt zusätzlich Weiteres („nur“). Sicher zuzulassen ist,
+  wer beides erfüllt; sicher nicht, wer beides verfehlt; sonst ist die Antwort offen. Ein Alter nennt die Verordnung nur für den
+  Schilehrer-Anwärter (15 Jahre), das Gesetz für alle Lehrgänge.
+* Die Abschlussprüfung darf erst ab 16 abgelegt werden (§ 9 Abs 3 K-SSchG, `KtnSSchG.Ausbildung.zulassungAbschlusspruefung`).
 * Das Mindestalter „vollendet haben“ gilt nach dem Modell ab Beginn des Geburtstags (Zivilrecht, § 903 ABGB, Regel des
   Grundlagenmoduls). Die VwGH-Lesart (84/03/0354: erst mit Ablauf des Tages) betrifft dort Strafmündigkeit und Rechtsverlust und
   wird hier nicht übernommen (Annahme unten).
@@ -53,6 +90,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 ## Nicht modelliert
 
 * § 1 Abs 1 bis 2 (Interessenverband, Bundessportakademie): Zuständigkeit, kein Rechtsfolgeelement für den Einzelnen.
+* Snowboardlehrer-Anwärter: § 1 Abs 3 lit b verlangt den davorliegenden Lehrgang, den es am Beginn der Kette (§ 3 Abs 2) nicht
+  gibt; die Zulassung dazu rechnet das Modell nicht, obwohl § 9 Abs 2 K-SSchG sie ab 15 vorsieht.
 * § 2 (Pflichten der Teilnehmer, Ausschluss vom Lehrgang nach Abs 2 lit a bis e): Ausschlussgründe sind Wertungen des
   Ausbildungsleiters; nicht gerechnet.
 * Die Zulassung zur Prüfung nur nach dem erfolgreichen Lehrgang (§ 7 Abs 1, § 7d Abs 1, § 12 Abs 1, § 15 Abs 1, § 16 Abs 1,
@@ -71,12 +110,13 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 5, 9, 10, 19, 20 K-SSchV | `zulassungAnwaerter`, `zulassungLS1`, `zulassungLS2`, `gesamtbeurteilung`, `wiederholungOhneLehrgang`
+-- Modultabelle: §§ 1, 3, 5, 9, 10, 19, 20 K-SSchV mit § 9 Abs 2 K-SSchG | `zulassungAnwaerter`, `zulassungLS1`, `zulassungLS2`, `gesamtbeurteilung`, `wiederholungOhneLehrgang`
 
 namespace AustrianLawLean.KtnSSchV.Ausbildung
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.KtnSSchG.Ausbildung (zulassungLehrgang)
 
 /-- Die Lehrgänge der Schilauf- und Snowboard-Ausbildung (§ 3 Abs 1 und 2). Die Alpinausbildung gilt für beide Sparten als
     eine Stufe (§ 13 Abs 1); sie steht hier einmal. -/
@@ -122,12 +162,16 @@ structure Bewerber where
   geburt : AustrianLawLean.Grundlagen.Datum
   /-- Tag, an dem die Zulassung zu beurteilen ist. -/
   stichtag : AustrianLawLean.Grundlagen.Datum
+  /-- § 9 Abs 2 K-SSchG: EU-Staatsbürgerschaft oder nach § 1a Abs 1 gleichgestellt (dazu zählen EWR-Bürger). -/
+  euOderGleichgestellt : Bool
   /-- § 1 Abs 3 lit c: Staatsbürgerschaft eines EWR-Vertragsstaates. -/
   ewrStaatsbuerger : Wertung
   /-- § 1 Abs 3 lit d: Kenntnisse der deutschen Sprache für den theoretischen Unterricht. -/
   deutschKenntnisse : Wertung
-  /-- § 1 Abs 3 lit e: Fertigkeiten im Schilauf bzw. Snowboarden und körperliche Eignung. -/
+  /-- § 1 Abs 3 lit e und § 9 Abs 2 K-SSchG: Fertigkeiten im Schilauf bzw. Snowboarden, die den Abschluss erwarten lassen. -/
   koennen : Wertung
+  /-- § 1 Abs 3 lit e: körperliche Eignung (das Gesetz nennt sie nicht). -/
+  eignung : Wertung
   /-- § 1 Abs 3 lit f: Kursgebühr entrichtet. -/
   gebuehrBezahlt : Wertung
   /-- § 1 Abs 3 lit g: Verlässlichkeit nachgewiesen. -/
@@ -149,29 +193,57 @@ structure Bewerber where
 
 /-- § 1 Abs 3 lit c bis g: die allgemeinen Voraussetzungen jedes Lehrgangs. Ein `nein` in einer Voraussetzung entscheidet. -/
 def allgemein (b : Bewerber) : Wertung :=
-  und (und (und (und b.ewrStaatsbuerger b.deutschKenntnisse) b.koennen) b.gebuehrBezahlt) b.verlaesslich
+  und (und (und (und (und b.ewrStaatsbuerger b.deutschKenntnisse) b.koennen) b.eignung) b.gebuehrBezahlt) b.verlaesslich
 
 /-- § 10 Abs 1 und 2: mindestens zwei Wochen. Ab 14 Tagen `ja`; bis 9 Tage `nein`; dazwischen `offen`, weil die Zählweise
     nicht festgelegt ist (Annahme, siehe Kopf). -/
 def taetigkeitZweiWochen (b : Bewerber) : Wertung :=
   if 14 ≤ b.taetigkeitTage then ja else if b.taetigkeitTage ≤ 9 then nein else offen
 
-/-- Zulassung zum Schilehrer-Anwärter-Lehrgang: § 1 Abs 3 lit a bis g, Alter 15 Jahre als Wertung. -/
-def zulassungAnwaerter (b : Bewerber) : Wertung :=
+/-- § 9 Abs 2 K-SSchG: die Antwort des Gesetzes allein („sind zuzulassen“); vor dem 9. 8. 2022 nicht gerechnet (`offen`). -/
+def gesetz (b : Bewerber) : Wertung :=
+  (zulassungLehrgang b.geburt b.stichtag b.euOderGleichgestellt b.koennen).getD offen
+
+/-- Gesetz und Verordnung zusammen: Antworten beide gleich, gilt die Antwort, sonst `offen` (Spannung, siehe Kopf). -/
+def kombiniert (g v : Wertung) : Wertung := if g = v then g else offen
+
+/-- Die Voraussetzungen der Verordnung für den Schilehrer-Anwärter (§ 1 Abs 3 lit a, c bis g). `ja` heißt erfüllt. -/
+def voraussetzungenAnwaerter (b : Bewerber) : Wertung :=
   und (lebensjahrErreicht b.geburt b.stichtag 15) (allgemein b)
 
-/-- Zulassung zum Landesschilehrer erster Teil: Anwärterprüfung, zwei Wochen Tätigkeit, § 1 Abs 3. -/
-def zulassungLS1 (b : Bewerber) : Wertung :=
+/-- Zulassung zum Schilehrer-Anwärter-Lehrgang: § 9 Abs 2 K-SSchG mit § 1 Abs 3 K-SSchV. -/
+def zulassungAnwaerter (b : Bewerber) : Wertung := kombiniert (gesetz b) (voraussetzungenAnwaerter b)
+
+/-- Die Voraussetzungen der Verordnung für den Landesschilehrer erster Teil (§ 10 Abs 1 mit § 1 Abs 3). -/
+def voraussetzungenLS1 (b : Bewerber) : Wertung :=
   und (und b.anwaerterPruefung (taetigkeitZweiWochen b)) (allgemein b)
 
-/-- Zulassung zum Landesschilehrer: erster Teil, zwei Wochen Tätigkeit, Geländefahren, § 1 Abs 3. -/
-def zulassungLS2 (b : Bewerber) : Wertung :=
+/-- Zulassung zum Landesschilehrer erster Teil: § 9 Abs 2 K-SSchG mit §§ 1 Abs 3, 10 Abs 1 K-SSchV. -/
+def zulassungLS1 (b : Bewerber) : Wertung := kombiniert (gesetz b) (voraussetzungenLS1 b)
+
+/-- Die Voraussetzungen der Verordnung für den Landesschilehrer (§ 10 Abs 2 mit § 1 Abs 3). -/
+def voraussetzungenLS2 (b : Bewerber) : Wertung :=
   und (und (und b.ls1Pruefung (taetigkeitZweiWochen b)) b.gelaendefahren) (allgemein b)
 
-/-- Zulassung zum Landessnowboardlehrer: § 16c Abs 1 mit Snowboardlehrer-Anwärter-Prüfung, Tätigkeit und Alpinkurs. -/
-def zulassungLandessnowboard (b : Bewerber) : Wertung :=
+/-- Zulassung zum Landesschilehrer: § 9 Abs 2 K-SSchG mit §§ 1 Abs 3, 10 Abs 2 K-SSchV. -/
+def zulassungLS2 (b : Bewerber) : Wertung := kombiniert (gesetz b) (voraussetzungenLS2 b)
+
+/-- Die Voraussetzungen der Verordnung für den Landessnowboardlehrer (§ 16c Abs 1 mit § 1 Abs 3 lit b). -/
+def voraussetzungenLandessnowboard (b : Bewerber) : Wertung :=
   und (und (und b.snowboardAnwaerterPruefung (taetigkeitZweiWochen b)) b.alpinkurs)
     (und (if b.alpinPruefung = ja then ja else offen) (allgemein b))
+
+/-- Zulassung zum Landessnowboardlehrer: § 9 Abs 2 K-SSchG mit §§ 1 Abs 3, 16c K-SSchV. -/
+def zulassungLandessnowboard (b : Bewerber) : Wertung := kombiniert (gesetz b) (voraussetzungenLandessnowboard b)
+
+/-- Erfüllt jemand beides, ist zuzulassen; widersprechen sich Gesetz und Verordnung, bleibt es offen. -/
+theorem kombiniert_gleich (a : Wertung) : kombiniert a a = a := by
+  simp [kombiniert]
+
+/-- Gesetz `ja`, Verordnung `nein` (oder umgekehrt): offen. -/
+theorem kombiniert_widerspruch :
+    kombiniert ja nein = offen ∧ kombiniert nein ja = offen ∧ kombiniert ja offen = offen ∧ kombiniert offen nein = offen := by
+  decide
 
 /-- Ergebnis der Gesamtbeurteilung (§ 19 Abs 2 und 3). -/
 inductive Erfolg where
@@ -238,27 +310,49 @@ example : wiederholungOhneLehrgang 0 4 = nein := by decide
 /-- § 17 Abs 3: Beim praktischen Teil müssen immer mindestens drei Prüfer anwesend sein. Tatsache, daher `Bool`. -/
 def praktischBesetzt (anwesend : Nat) : Bool := decide (3 ≤ anwesend)
 
-/-- Bei einer Tätigkeit von höchstens 9 Kalendertagen ist die Zulassung zum Landesschilehrer erster Teil `nein`, auch wenn alle anderen Eingaben offen sind
-    (feststehend schlägt offen). -/
+/-- Bei einer Tätigkeit von höchstens 9 Kalendertagen sind die Voraussetzungen der Verordnung für den Landesschilehrer erster
+    Teil `nein`, auch wenn alle anderen Eingaben offen sind; die Zulassung ist dann nicht sicher (`offen` oder `nein`). -/
 theorem taetigkeit_zu_kurz_nein (b : Bewerber) (h : b.taetigkeitTage ≤ 9) :
-    zulassungLS1 b = nein := by
+    voraussetzungenLS1 b = nein ∧ zulassungLS1 b ≠ ja := by
   have h14 : ¬ (14 ≤ b.taetigkeitTage) := by omega
   have hn : taetigkeitZweiWochen b = nein := by
     simp [taetigkeitZweiWochen, h14, h]
-  unfold zulassungLS1
-  rw [hn]
-  cases b.anwaerterPruefung <;> cases allgemein b <;> rfl
+  have hv : voraussetzungenLS1 b = nein := by
+    unfold voraussetzungenLS1
+    rw [hn]
+    cases b.anwaerterPruefung <;> cases allgemein b <;> rfl
+  refine ⟨hv, ?_⟩
+  unfold zulassungLS1 kombiniert
+  rw [hv]
+  cases gesetz b <;> simp
 
 /-- Muster: ein Bewerber, bei dem alle Voraussetzungen feststehen (Geburt vor dem Stichtag, zwei Wochen Tätigkeit). -/
 def musterBewerber : Bewerber :=
   { geburt := ⟨2010, 6, 1⟩, stichtag := ⟨2025, 6, 2⟩,
-    ewrStaatsbuerger := ja, deutschKenntnisse := ja, koennen := ja, gebuehrBezahlt := ja, verlaesslich := ja,
+    euOderGleichgestellt := true, ewrStaatsbuerger := ja, deutschKenntnisse := ja, koennen := ja, eignung := ja, gebuehrBezahlt := ja, verlaesslich := ja,
     taetigkeitTage := 14, anwaerterPruefung := ja, ls1Pruefung := ja, gelaendefahren := ja,
     snowboardAnwaerterPruefung := ja, alpinkurs := ja, alpinPruefung := ja }
+
+/-- Jede Voraussetzung der Verordnung wirkt: fehlt eine, ist sie verfehlt und das Ergebnis höchstens `offen`, weil das Gesetz
+allein `ja` sagt. -/
+example : gesetz { musterBewerber with stichtag := ⟨2022, 8, 8⟩ } = offen ∧
+    voraussetzungenLS1 { musterBewerber with verlaesslich := nein } = nein ∧
+    voraussetzungenLS2 { musterBewerber with verlaesslich := nein } = nein ∧
+    voraussetzungenLS2 { musterBewerber with ls1Pruefung := nein } = nein ∧
+    voraussetzungenLS2 { musterBewerber with taetigkeitTage := 5 } = nein ∧
+    zulassungLS2 { musterBewerber with ls1Pruefung := nein } = offen ∧
+    zulassungLS2 { musterBewerber with verlaesslich := nein } = offen ∧
+    zulassungLandessnowboard { musterBewerber with verlaesslich := nein } = offen ∧
+    zulassungLS2 musterBewerber = ja ∧
+    voraussetzungenLandessnowboard { musterBewerber with verlaesslich := nein } = nein ∧
+    voraussetzungenLandessnowboard { musterBewerber with taetigkeitTage := 5 } = nein ∧
+    zulassungLandessnowboard { musterBewerber with snowboardAnwaerterPruefung := nein } = offen := by decide
 
 /-- Ohne Abschlussprüfung der Alpinausbildung ist die Zulassung zum Landessnowboardlehrer offen (§ 1 Abs 3 lit b). -/
 example : zulassungLandessnowboard { musterBewerber with alpinPruefung := offen } = offen := by decide
 example : zulassungLandessnowboard musterBewerber = ja := by decide
+
+example : zulassungLandessnowboard { musterBewerber with stichtag := ⟨2025, 6, 2⟩ } = ja := by decide
 
 /-- Beispiel (Ja): Der Muster-Bewerber ist 15 Jahre alt, am Tag nach dem Geburtstag. -/
 example : zulassungAnwaerter musterBewerber = ja := by decide
@@ -269,11 +363,35 @@ example : zulassungAnwaerter { musterBewerber with stichtag := ⟨2025, 6, 1⟩ 
 /-- Beispiel (Offen): 12 Tage im Dienst, Zählweise nicht festgelegt. -/
 example : zulassungLS1 { musterBewerber with taetigkeitTage := 12 } = offen := by decide
 
+/-- Gesetz und Verordnung widersprechen sich: ohne Kursgebühr oder als gleichgestellte Person ohne EWR-Staat offen. -/
+example : zulassungAnwaerter { musterBewerber with gebuehrBezahlt := nein } = offen ∧
+    zulassungAnwaerter { musterBewerber with ewrStaatsbuerger := nein } = offen ∧
+    zulassungAnwaerter { musterBewerber with eignung := nein } = offen ∧
+    zulassungAnwaerter { musterBewerber with deutschKenntnisse := nein } = offen ∧
+    zulassungAnwaerter { musterBewerber with verlaesslich := nein } = offen := by decide
+
+/-- Beide verneinen: weder EU noch EWR, oder die Fertigkeiten fehlen. -/
+example : zulassungAnwaerter { musterBewerber with euOderGleichgestellt := false, ewrStaatsbuerger := nein } = nein ∧
+    zulassungAnwaerter { musterBewerber with koennen := nein } = nein ∧
+    zulassungLS2 { musterBewerber with koennen := nein } = nein ∧
+    zulassungLS2 { musterBewerber with gelaendefahren := nein } = offen ∧
+    zulassungLS2 musterBewerber = ja ∧
+    zulassungLandessnowboard { musterBewerber with alpinkurs := nein } = offen ∧
+    zulassungLandessnowboard { musterBewerber with snowboardAnwaerterPruefung := nein } = offen := by decide
+
+/-- Vor dem 9. 8. 2022 rechnet das Gesetz nicht: offen, außer die Verordnung verneint (dann ebenfalls offen). -/
+example : zulassungAnwaerter { musterBewerber with stichtag := ⟨2022, 8, 8⟩ } = offen := by decide
+
 /-- Beispiel (Nein): vor dem Geburtstag ist das Mindestalter nicht erreicht. -/
 example : zulassungAnwaerter { musterBewerber with stichtag := ⟨2025, 5, 31⟩ } = nein := by decide
 
 /-- Grenztag (Schwelle 14 Tage, § 10 Abs 1): mit 14 Tagen im Dienst und allen anderen Voraussetzungen ist die Zulassung `ja`. -/
 example : zulassungLS1 { musterBewerber with taetigkeitTage := 14 } = ja := by decide
+
+/-- Die Tätigkeit zu kurz oder die Anwärterprüfung nicht bestanden: die Verordnung sagt `nein`, das Gesetz `ja`: offen. -/
+example : voraussetzungenLS1 { musterBewerber with taetigkeitTage := 5 } = nein ∧
+    zulassungLS1 { musterBewerber with taetigkeitTage := 5 } = offen ∧
+    zulassungLS1 { musterBewerber with anwaerterPruefung := nein } = offen := by decide
 
 /-- Beispiel: ist die Anwärterprüfung offen, bleibt die Zulassung zum Landesschilehrer erster Teil `offen`. -/
 example : zulassungLS1 { musterBewerber with anwaerterPruefung := offen } = offen := by decide
