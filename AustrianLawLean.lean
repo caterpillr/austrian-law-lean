@@ -486,6 +486,7 @@ import AustrianLawLean.Alltagsfristen.IGL2027
 import AustrianLawLean.Alltagsfristen.IngG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KBGG
+import AustrianLawLean.Alltagsfristen.KBQAG
 import AustrianLawLean.Alltagsfristen.KHVG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntFleischUG
@@ -514,6 +515,7 @@ import AustrianLawLean.Alltagsfristen.NoeVergNG
 import AustrianLawLean.Alltagsfristen.NOeWVTriesting
 import AustrianLawLean.Alltagsfristen.OoeAbgG
 import AustrianLawLean.Alltagsfristen.OoeBeamteG
+import AustrianLawLean.Alltagsfristen.OoeBQAG
 import AustrianLawLean.Alltagsfristen.OoeHSchG
 import AustrianLawLean.Alltagsfristen.OoeLuftEG
 import AustrianLawLean.Alltagsfristen.OoeLVBG
@@ -767,6 +769,7 @@ import AustrianLawLean.ARGV.HandelUndErzeugung
 import AustrianLawLean.ARGV.Industrie
 import AustrianLawLean.ARGV.VerkehrUndDienste
 import AustrianLawLean.ARGV.Zeitfenster
+import AustrianLawLean.ARHG.Auslieferung
 import AustrianLawLean.ArzneibuchG.Pflichten
 import AustrianLawLean.ASchG.Arbeitgeberpflichten
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
@@ -1286,6 +1289,7 @@ import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
+import AustrianLawLean.Berufsanerkennung.Anerkennung
 import AustrianLawLean.Berufsanerkennung.Fristen
 import AustrianLawLean.Berufsanerkennung.Voraussetzungen
 import AustrianLawLean.BeschG.Beschussgesetz
@@ -1468,7 +1472,11 @@ import AustrianLawLean.BgldRDG.Kosten
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.BgldRDG.Strafen
 import AustrianLawLean.BgldRDG.Vertraege
+import AustrianLawLean.BgldRPG.Bausperre
+import AustrianLawLean.BgldRPG.Einkaufszentren
 import AustrianLawLean.BgldRPG.Rechenzentren
+import AustrianLawLean.BgldRPG.Solaranlagen
+import AustrianLawLean.BgldRPG.Speicher
 import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
@@ -2001,6 +2009,7 @@ import AustrianLawLean.ErdgasAbgG.AbgabeAllaussagen
 import AustrianLawLean.ESAEG.Anlegerentschaedigung
 import AustrianLawLean.ESAEG.Deckung
 import AustrianLawLean.ESAEG.Erstattung
+import AustrianLawLean.EStADG.Durchfuehrung
 import AustrianLawLean.EStG.AbfuhrHaftung
 import AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 import AustrianLawLean.EStG.Absetzbetraege
@@ -2634,6 +2643,7 @@ import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
 import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungen
+import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungenKrntOoe
 import AustrianLawLean.Fragen.Berufsjaeger
 import AustrianLawLean.Fragen.BerufsjaegerWildschaden
 import AustrianLawLean.Fragen.Berufspruefungen
@@ -3243,11 +3253,13 @@ import AustrianLawLean.Fragen.PsychotherapieAusbildung
 import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
+import AustrianLawLean.Fragen.RaumplanungBurgenland
 import AustrianLawLean.Fragen.RechenzentrenBgld
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltspruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
+import AustrianLawLean.Fragen.Rechtshilfe
 import AustrianLawLean.Fragen.Rechtspraktikanten
 import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.RehabilitationUnfall
@@ -3579,6 +3591,7 @@ import AustrianLawLean.Fragen.WohnPflegeheimeWien
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
+import AustrianLawLean.Fragen.WrLandarbeitsOrganisation
 import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.WWFSGSanierung
 import AustrianLawLean.Fragen.Zahlungsdienste
@@ -4538,6 +4551,8 @@ import AustrianLawLean.KBGG.Verstaendigung
 import AustrianLawLean.KBGG.WahlLeistungsart
 import AustrianLawLean.KBGG.ZustaendigkeitVerfahren
 import AustrianLawLean.KBO.Querschnitt
+import AustrianLawLean.KBQAG.Anerkennung
+import AustrianLawLean.KBQAG.Dienstleistung
 import AustrianLawLean.KBQAG.Fristen
 import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
@@ -5568,6 +5583,8 @@ import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeBauTG.Abstaende
 import AustrianLawLean.OoeBauTG.Aufzug
 import AustrianLawLean.OoeBeamteG.Teilzeit
+import AustrianLawLean.OoeBQAG.Anerkennung
+import AustrianLawLean.OoeBQAG.Dienstleistung
 import AustrianLawLean.OoeBQAG.Fristen
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
@@ -8250,6 +8267,7 @@ import AustrianLawLean.WrKGG.Raeume
 import AustrianLawLean.WrKGG.Verordnung
 import AustrianLawLean.WrKHG.Entschaedigung
 import AustrianLawLean.WrKHG.Strafen
+import AustrianLawLean.WrLAOG.Geschaeftsfuehrung
 import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau

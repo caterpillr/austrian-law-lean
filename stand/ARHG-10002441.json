@@ -1,0 +1,223 @@
+{
+  "gesetzesnummer": "10002441",
+  "normen": [
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12031545",
+      "hash": "sha256:583c303a68cbd12d4e81ea095d905eb1d45f18d167a703dfb8831404b9d51a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12031546",
+      "hash": "sha256:147ca8941147b6f1c65404a789528f80d8dc3e45692f144428389b8bdd18d6d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12031547",
+      "hash": "sha256:bc35dade50d58f32adf4172ba7c7b757243d910ac1c0c460e32516c75c063822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12039065",
+      "hash": "sha256:b5893be94d2cf78c27600880ec9ac3449727571b2cd1257d183fe0d00e86c1c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12031556",
+      "hash": "sha256:0935485a56fada7efd2014919d05818c8f8492f553f2dc51ec2680456f4c8b89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12031558",
+      "hash": "sha256:044f95893ad00e416385050fa7f038b2390eea827634b22fc0e25a21272d629d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12031559",
+      "hash": "sha256:43cc312751b5fed6da42cc94108ed96eed086aa3693127fbfb1211d411f44ecc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12031560",
+      "hash": "sha256:b219e9fba68b1fda93749cbaf618f21adc8d02d22f77ea21b48b1861550a6186",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40270725",
+      "hash": "sha256:66a55eebf4576258c78cb4dec6b22cda62400583f958873a8948bc78dc055e45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40270729",
+      "hash": "sha256:0cccacc3f25eb46087ad2103c92690e1801d7e7f498a05f5e57d22ca07848999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12031562",
+      "hash": "sha256:1119d31c044e0780c516288301d08592057e04b5c16ac706a48e8712aac96539",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12031563",
+      "hash": "sha256:863d51d7452c415dd66539ee29b3d09d173cafcb5ab786e1c79f7199c810909b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40166663",
+      "hash": "sha256:d69bb283be6cb2285269609d609764e4dda214b69761a6c88de49279e139d4c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12031564",
+      "hash": "sha256:524138cb9ab4f14646c27a224d22ea3c22ee71b9cafc4ba7a37a1ab743a18ab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12031565",
+      "hash": "sha256:73c17a6205c917aa45e9c88bee7e552bb6d032912914550cc294fe0f647c7c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "ARHG",
+      "gesetzesnummer": "10002441",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12039066",
+      "hash": "sha256:d7ed4612f1a886e6c7fe1ee14914e9a99a256dff9789615b7e2e717d4f53978b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ARHG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    }
+  ]
+}
