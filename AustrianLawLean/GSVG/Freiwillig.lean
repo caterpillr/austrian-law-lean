@@ -46,6 +46,8 @@ Zweifelsbereich offen.
 
 (1) „Vollendung des 60. Lebensjahres“: Das Alter ist die Zahl der vollendeten Lebensjahre; bis 59 Jahre möglich, ab 60 nicht.
 (2) Die Satzungsermächtigungen (§§ 10, 11a) werden nur mit der Eingabe gerechnet, ob die Satzung die Versicherung vorsieht.
+(3) 60 Versicherungsmonate (§ 12 Abs 5) ersetzen die Vorversicherung nach § 12 Abs 1 lit b (Lesart): Abs 5 sagt nur „jederzeit“,
+Abs 8 nennt die 60 Monate aber „Vorversicherungszeit gemäß Abs. 5“.
 
 ## Mutationstest
 

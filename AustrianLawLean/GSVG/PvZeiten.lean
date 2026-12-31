@@ -7,7 +7,7 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008422`. GSVG § 114 (`NOR12098596`),
 § 115 (`NOR40178468`), § 116 (`NOR40125183`), § 116a (`NOR40228036`), § 116b (`NOR40050009`), § 116c (`NOR12116040`),
-§ 117 (`NOR40071090`), § 117a (`NOR40196048`), § 117b (`NOR40080774`), § 118 (`NOR40071092`). BGBl. I Nr. 147/2026
+§ 117 (`NOR40071090`), § 117a (`NOR40196048`), § 117b (`NOR40080774`), § 118 (`NOR40071092`), § 270 (`NOR12116090`, nur Abs 1), § 273 (`NOR40122589`, nur Abs 9). BGBl. I Nr. 147/2026
 ändert diese Paragraphen nicht.
 
 Zitate:
@@ -54,6 +54,25 @@ Behinderung kennen erst die Z 4 und 5.
 **Rechtsprechung:** Keine gelesen.
 **Modell:** `ersatzzeit116` zählt Dienstzeiten ohne diese Grenze (Lesart: der Satz gehört zu den Behinderungsfällen der Z 4).
 Ist die Behinderung weggefallen, zählt die Zeit nicht; besteht sie nach dem 1. April 1959 noch, ist das Ergebnis `.offen`.
+
+### § 273 Abs 9 sagt nichts für Personen mit beiden Versicherungsgründen
+**Art:** Lücke
+**Wortlaut:** Die Beschränkung gilt „Für die gemäß § 2 Abs. 1 Z 4 Pflichtversicherten“. Wer früher als Gewerbetreibende
+versichert war und jetzt neue Selbständige ist, fällt unter diese Worte und hat doch Zeiten, für die § 116 allein nichts
+ausschließt.
+**Rechtsprechung:** Keine gelesen.
+**Modell:** `ersatzzeit116` gibt für die Z 1, 7 und 8 bei `z4UndAnderer` `.offen`. Lesart: Abs 9 gilt für neue Selbständige
+ohne andere Versicherung. Gegenlesart: Er gilt für jeden, der nach Z 4 pflichtversichert ist, dann wäre es `nein`.
+
+### Für Geburten vor dem 1. Juli 1997 gelten Teile des § 116a in alter Fassung
+**Art:** Übergang
+**Wortlaut:** Nach § 270 Abs 1 Satz 2 sind für Ansprüche auf Grund solcher Geburten § 116a Abs 5 Z 1 und Abs 6 „weiterhin in
+der am 30. Juni 1997 geltenden Fassung anzuwenden“.
+**Rechtsprechung:** Keine gelesen.
+**Modell:** `erziehungsVermutung` rechnet für § 270 Abs 1 Satz 2 die geltende Fassung; die frühere ist nicht gelesen. Nach § 364
+gilt die Fassung des § 116a Abs 6 mit ‚beide Elternteile Kinderbetreuungsgeld‘ erst für Geburten nach dem 28. Februar 2017; davor
+(Fassung `NOR40151032`) nennt der Satz nur das Karenzgeld beider Eltern. Waren beide nur mit Kinderbetreuungsgeld und nicht
+pensionsversichert, ordnet er nichts an.
 
 ## Befunde
 
@@ -276,16 +295,51 @@ private def istZ2 : Art116 → Bool
   | .wehrOderArbeitsdienst _ _ => true
   | _ => false
 
+/-- § 273 Abs 9: Auf welchem Grund ist die Person pflichtversichert? Danach richtet sich, welche Zeiten des § 116 gelten. -/
+inductive Grund116 where
+  /-- Nie nach § 2 Abs 1 Z 4 pflichtversichert (etwa Gewerbetreibende). -/
+  | nichtZ4
+  /-- Nur nach § 2 Abs 1 Z 4 pflichtversichert (neue Selbständige). -/
+  | nurZ4
+  /-- Beides, gleichzeitig oder nacheinander (etwa früher Gewerbeschein, jetzt neue Selbständige). -/
+  | z4UndAnderer
+  /-- Selbständig erwerbstätig und in § 3 Abs 3 in der Fassung BGBl. I Nr. 64/1997 genannt: Wirtschaftstreuhänder (samt
+  persönlich haftenden Gesellschaftern und Fortbetrieben), Dentisten, hauptberufliche freiberufliche Journalisten und
+  bildende Künstler, freiberufliche Tierärzte. -/
+  | genanntAbs3
+  deriving DecidableEq
+
+/-- § 273 Abs 9: Die Z 1, 7 und 8 des § 116 Abs 1 sind für nur nach Z 4 Pflichtversicherte keine Ersatzzeiten. -/
+private def nichtInAbs9 : Art116 → Bool
+  | .selbstaendig _ _ _ _ _ _ => true
+  | .ausbildungKriegsbeschaedigt => true
+  | .anstaltOpferfuersorge _ _ _ => true
+  | _ => false
+
+private def beschraenkt273 (g : Grund116) (nichtGenannt : Bool) (w : Wertung) : Wertung :=
+  if !nichtGenannt then w
+  else match g with
+    | .nurZ4 => nein
+    | .z4UndAnderer => und offen w
+    | .nichtZ4 => w
+    | .genanntAbs3 => w
+
 /-- § 116 Abs 1 Einleitung, Abs 3, Abs 4 und 5: Zählt die Zeit als Ersatzzeit? `zeit`: ein Tag der Zeit vor 2005;
 `beitragszeitSchon`: sie ist schon Beitragszeit; `anderswoGewirkt`: schon in einer anderen Pensionsversicherung berücksichtigt;
 `ganzerMonat`: die Voraussetzung bestand den ganzen Kalendermonat; `davor`, `danach`: eine Beitrags- oder Ersatzzeit nach dem
-GSVG geht voran oder folgt nach (nur für die Z 2 nötig).
+GSVG geht voran oder folgt nach (nur für die Z 2 nötig). `grund`: § 273 Abs 9. Nach ihm gelten für nur nach Z 4
+Pflichtversicherte bloß die Z 2 bis 6 (samt Abs 2) und die Zeiten des Abs 7; die Z 1, 7 und 8 geben `nein`, bei beiden Gründen
+ist es `.offen`. Bei der Anwendung tritt an die Stelle der selbständigen Erwerbstätigkeit nach Z 1 die betriebliche
+Erwerbstätigkeit nach § 22 Z 1 bis 3 oder § 23 Z 1 oder 2 EStG 1988 (von Bedeutung bei Z 4 und 5 und Abs 4; die Z 2 selbst
+nennt keine Erwerbstätigkeit). Die Bedingungen der Abs 3 bis 5 gelten weiter.
+    @key p273/abs9
     @key p116/abs1/satz1
     @key p116/abs3
     @key p116/abs5/satz1
     @key p116/abs5/satz2 -/
-def ersatzzeit116 (zeit : Datum) (art : Art116) (beitragszeitSchon anderswoGewirkt ganzerMonat davor danach : Bool) :
-    Wertung :=
+def ersatzzeit116 (grund : Grund116) (zeit : Datum) (art : Art116)
+    (beitragszeitSchon anderswoGewirkt ganzerMonat davor danach : Bool) : Wertung :=
+  beschraenkt273 grund (nichtInAbs9 art) <|
   if !(zeit.lt ⟨2005, 1, 1⟩) || beitragszeitSchon || anderswoGewirkt || !ganzerMonat then nein
   else if istZ2 art then z2Angeschlossen davor danach (artErfuellt zeit art)
   else artErfuellt zeit art
@@ -303,15 +357,18 @@ inductive Abs6 where
 
 /-- § 116 Abs 6: Werden Zeiten gleichartiger Tätigkeit im früheren Gebiet der Monarchie den Zeiten der Z 1 gleichgestellt?
 Notwendig ist der Wohnsitz in Österreich am Stichtag und eine der vier Gruppen. „unvorgreiflich künftiger zwischenstaatlicher
-Regelung“: ob eine Regelung vorgeht, ist Eingabe.
+Regelung“: ob eine Regelung vorgeht, ist Eingabe. `grund`: Die gleichgestellten Zeiten sind solche der Z 1, die nach § 273 Abs 9 für nur
+nach Z 4 Pflichtversicherte nicht gelten.
     @key p116/abs6/satz1
     @key p116/abs6/lita
     @key p116/abs6/litb
     @key p116/abs6/litc
     @key p116/abs6/litd -/
-def altoesterreichGleichgestellt (wohnsitzAmStichtag : Bool) (gruppe : Option Abs6) (zwischenstaatlichAnders : Bool) : Wertung :=
+def altoesterreichGleichgestellt (grund : Grund116) (wohnsitzAmStichtag : Bool) (gruppe : Option Abs6)
+    (zwischenstaatlichAnders : Bool) : Wertung :=
   if zwischenstaatlichAnders then offen
-  else if !wohnsitzAmStichtag then nein
+  else beschraenkt273 grund true <|
+  if !wohnsitzAmStichtag then nein
   else match gruppe with
     | none => nein
     | some (.aufenthalt1953 b) => ofBool b
@@ -331,7 +388,9 @@ def schulzeitMonate (geburtsjahr beginnjahr : Nat) (b : Bildung) (einheiten : Na
   if !anderswoGewirkt && schuljahrZaehlt beginnjahr geburtsjahr && decide (beginnjahr < 2005) then ausbildungsMonate b einheiten else 0
 
 /-- § 116 Abs 8: Sind Schul- und Studienzeiten wirksam? Ohne Beitragsentrichtung nur für die Anspruchsvoraussetzungen beim Tod.
-Das GSVG kennt, anders als § 227 Abs 5 ASVG, keine Ausnahme für den besonderen Pensionsbeitrag.
+Das GSVG kennt, anders als § 227 Abs 5 ASVG, keine Ausnahme für den besonderen Pensionsbeitrag. Nicht eingerechnet ist
+§ 266 Abs 7: Bei Männern bis zum Jahrgang 1941 und Frauen bis 1946 bleiben die Zeiten ganz oder teilweise ohne Beitrag
+anspruchswirksam (`GSVG.UebergangLeistung.sechstel266`); für sie gilt ein `false` für den Anspruch hier nicht.
     @key p116/abs8/satz1
     @key p116/abs8/z1
     @key p116/abs8/z2
@@ -414,8 +473,11 @@ def monate116a (mehrling : Bool) (dauer : Nat) (naechstes : Option (Nat × Optio
     @key p116a/abs5/z1
     @key p116a/abs5/z2
     @key p116a/abs5/s1
+    Bei Geburten vor dem 1. März 2017 (§ 364) erfasst Abs 6 den Fall nicht, dass beide Eltern Kinderbetreuungsgeld (`nurKbg`,
+    nicht Karenzgeld) bezogen und keiner pensionsversichert war; dann ist nichts vermutet.
     @key p116a/abs6 -/
-def erziehungsVermutung (mutter vater : ASVG.Ersatzzeiten227.Elterndaten) : Option Vermutung := vermutung mutter vater
+def erziehungsVermutung (geburt : Datum) (nurKbg : Bool) (mutter vater : ASVG.Ersatzzeiten227.Elterndaten) : Option Vermutung :=
+  ASVG.Ersatzzeiten227.vermutungNachGeburt geburt nurKbg mutter vater
 
 /-- § 116b Abs 1: Erziehungszeit vor 1956. Wohnsitz im Inland bei der Geburt, nur eigene Kinder (die Verweisung nennt
 § 116a Abs 2 Z 1 bis 3, Z 2 und 3 sind aufgehoben), tatsächlich und überwiegend erzogen.
@@ -613,33 +675,50 @@ theorem ersatzzeit_arten :
     kriegsgefangenschaft false false true = true ∧ kriegsgefangenschaft false false false = false := by decide
 
 theorem ersatzzeit_ausschluesse :
-    ersatzzeit116 ⟨2004, 12, 31⟩ .praesenzOderZivildienst false false true false false = ja ∧
-    ersatzzeit116 ⟨2005, 1, 1⟩ .praesenzOderZivildienst false false true false false = nein ∧
-    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst true false true false false = nein ∧
-    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false true true false false = nein ∧
-    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false false false false false = nein ∧
-    ersatzzeit116 ⟨1944, 1, 1⟩ (.kriegsdienst true false) false false true false false = nein ∧
-    ersatzzeit116 ⟨1944, 1, 1⟩ (.kriegsdienst true false) false false true false true = ja ∧
-    ersatzzeit116 ⟨1946, 1, 1⟩ (.anstaltNachKrieg true false ja 70) false false true false false = nein ∧
-    ersatzzeit116 ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst true false) false false true false false = nein ∧
-    ersatzzeit116 ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst true false) false false true true false = ja ∧
-    ersatzzeit116 ⟨1957, 1, 1⟩ (.selbstaendig true true ja ja false false) false false true false false = ja ∧
-    ersatzzeit116 ⟨1959, 1, 1⟩ (.selbstaendig true true ja ja true false) false false true true true = nein ∧
-    ersatzzeit116 ⟨1959, 1, 1⟩ (.selbstaendig true true ja ja true true) false false true false false = ja ∧
-    ersatzzeit116 ⟨1957, 1, 1⟩ (.selbstaendig false true ja ja false false) false false true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨2004, 12, 31⟩ .praesenzOderZivildienst false false true false false = ja ∧
+    ersatzzeit116 .nichtZ4 ⟨2005, 1, 1⟩ .praesenzOderZivildienst false false true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1990, 1, 1⟩ .praesenzOderZivildienst true false true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false true true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false false false false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1944, 1, 1⟩ (.kriegsdienst true false) false false true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1944, 1, 1⟩ (.kriegsdienst true false) false false true false true = ja ∧
+    ersatzzeit116 .nichtZ4 ⟨1946, 1, 1⟩ (.anstaltNachKrieg true false ja 70) false false true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst true false) false false true false false = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst true false) false false true true false = ja ∧
+    ersatzzeit116 .nichtZ4 ⟨1957, 1, 1⟩ (.selbstaendig true true ja ja false false) false false true false false = ja ∧
+    ersatzzeit116 .nichtZ4 ⟨1959, 1, 1⟩ (.selbstaendig true true ja ja true false) false false true true true = nein ∧
+    ersatzzeit116 .nichtZ4 ⟨1959, 1, 1⟩ (.selbstaendig true true ja ja true true) false false true false false = ja ∧
+    ersatzzeit116 .nichtZ4 ⟨1957, 1, 1⟩ (.selbstaendig false true ja ja false false) false false true false false = nein ∧
     z1Gesperrt true false = true ∧ z1Gesperrt true true = false ∧ z1Gesperrt false false = false ∧
     z2Angeschlossen true false ja = ja ∧ z2Angeschlossen false true ja = ja ∧ z2Angeschlossen false false ja = nein := by
   decide
 
+/-- § 273 Abs 9 je Grund: Z 1, 7 und 8 fallen weg, die übrigen Zeiten bleiben. -/
+theorem ersatzzeit_neue_selbstaendige :
+    ersatzzeit116 .nurZ4 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false false true false false = ja ∧
+    ersatzzeit116 .nurZ4 ⟨1990, 1, 1⟩ .uebergangsgeld false false true false false = ja ∧
+    ersatzzeit116 .nurZ4 ⟨1990, 1, 1⟩ (.selbstaendig true true ja ja false false) false false true false false = nein ∧
+    ersatzzeit116 .nurZ4 ⟨1972, 1, 1⟩ .ausbildungKriegsbeschaedigt false false true false false = nein ∧
+    ersatzzeit116 .nurZ4 ⟨1946, 1, 1⟩ (.anstaltOpferfuersorge ja ja 70) false false true false false = nein ∧
+    ersatzzeit116 .z4UndAnderer ⟨1990, 1, 1⟩ (.selbstaendig true true ja ja false false) false false true false false = offen ∧
+    ersatzzeit116 .z4UndAnderer ⟨1972, 1, 1⟩ .ausbildungKriegsbeschaedigt false false true false false = offen ∧
+    ersatzzeit116 .z4UndAnderer ⟨1946, 1, 1⟩ (.anstaltOpferfuersorge ja ja 70) false false true false false = offen ∧
+    ersatzzeit116 .z4UndAnderer ⟨1946, 1, 1⟩ (.anstaltOpferfuersorge ja ja 69) false false true false false = nein ∧
+    ersatzzeit116 .z4UndAnderer ⟨1990, 1, 1⟩ .praesenzOderZivildienst false false true false false = ja ∧
+    ersatzzeit116 .genanntAbs3 ⟨1990, 1, 1⟩ (.selbstaendig true true ja ja false false) false false true false false = ja ∧
+    altoesterreichGleichgestellt .nurZ4 true (some .entlassenNach1953) false = nein ∧
+    altoesterreichGleichgestellt .z4UndAnderer true (some .entlassenNach1953) false = offen ∧
+    altoesterreichGleichgestellt .genanntAbs3 true (some .entlassenNach1953) false = ja := by decide
+
 theorem altoesterreich_beispiele :
-    altoesterreichGleichgestellt true (some (.aufenthalt1953 true)) false = ja ∧
-    altoesterreichGleichgestellt true (some (.aufenthalt1953 false)) false = nein ∧
-    altoesterreichGleichgestellt true (some .volksdeutscheOhneVerschulden) false = ja ∧
-    altoesterreichGleichgestellt true (some .oesterreicherOhneVerschulden) false = ja ∧
-    altoesterreichGleichgestellt true (some .entlassenNach1953) false = ja ∧
-    altoesterreichGleichgestellt true none false = nein ∧
-    altoesterreichGleichgestellt false (some .entlassenNach1953) false = nein ∧
-    altoesterreichGleichgestellt true (some .entlassenNach1953) true = offen := by decide
+    altoesterreichGleichgestellt .nichtZ4 true (some (.aufenthalt1953 true)) false = ja ∧
+    altoesterreichGleichgestellt .nichtZ4 true (some (.aufenthalt1953 false)) false = nein ∧
+    altoesterreichGleichgestellt .nichtZ4 true (some .volksdeutscheOhneVerschulden) false = ja ∧
+    altoesterreichGleichgestellt .nichtZ4 true (some .oesterreicherOhneVerschulden) false = ja ∧
+    altoesterreichGleichgestellt .nichtZ4 true (some .entlassenNach1953) false = ja ∧
+    altoesterreichGleichgestellt .nichtZ4 true none false = nein ∧
+    altoesterreichGleichgestellt .nichtZ4 false (some .entlassenNach1953) false = nein ∧
+    altoesterreichGleichgestellt .nichtZ4 true (some .entlassenNach1953) true = offen := by decide
 
 theorem schulzeit_beispiele :
     schulzeitMonate 1980 1995 .hoehereSchuleOderAkademie 3 false = 36 ∧ schulzeitMonate 1980 1995 .hoehereSchuleOderAkademie 3 true = 0 ∧
@@ -684,8 +763,8 @@ theorem kindererziehung_vor_1956 :
     kindererziehungVor1956 ⟨1950, 1, 1⟩ true true ja nein = offen ∧ kindererziehungVor1956 ⟨1950, 1, 1⟩ true true nein ja = nein ∧
     monate116b 70 none = some 48 ∧ monate116b 70 (some (12, none)) = some 12 ∧
     angerechnetVor1956 true nein = ja ∧ angerechnetVor1956 true ja = nein ∧ angerechnetVor1956 false nein = nein ∧
-    erziehungsVermutung ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
-    erziehungsVermutung ⟨false, false⟩ ⟨false, false⟩ = some ⟨.mutter, true⟩ := by decide
+    erziehungsVermutung ⟨2003, 1, 1⟩ false ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
+    erziehungsVermutung ⟨2003, 1, 1⟩ false ⟨false, false⟩ ⟨false, false⟩ = some ⟨.mutter, true⟩ := by decide
 
 theorem gsvg_anhaltung_beispiele :
     anhaltungszeit true false false true true = .ersatzzeit ∧ anhaltungszeit false true false true false = .beitragszeitPflicht ∧
@@ -722,5 +801,16 @@ theorem stichtag_ausnahmen :
     beitragUnwirksam ⟨2027, 4, 15⟩ ⟨2027, 4, 1⟩ ⟨2026, 12, 15⟩ (some (.vorherEingeleitet true)) = nein ∧
     beitragUnwirksam ⟨2027, 4, 15⟩ ⟨2027, 4, 1⟩ ⟨2026, 12, 15⟩ (some (.vorherEingeleitet false)) = ja := by
   decide +kernel
+
+/-- § 364: Ohne Kinderbetreuungsgeld-Klausel in der alten Fassung ist bei Geburten vor März 2017 nichts vermutet. -/
+theorem vermutung_364 :
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨true, false⟩ = none ∧
+    erziehungsVermutung ⟨2017, 2, 28⟩ true ⟨true, false⟩ ⟨true, false⟩ = none ∧
+    erziehungsVermutung ⟨2017, 3, 1⟩ true ⟨true, false⟩ ⟨true, false⟩ = some ⟨.mutter, true⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ false ⟨true, false⟩ ⟨true, false⟩ = some ⟨.mutter, true⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨false, false⟩ ⟨true, false⟩ = some ⟨.vater, false⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨false, false⟩ = some ⟨.mutter, false⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, false⟩ ⟨true, true⟩ = some ⟨.mutter, true⟩ ∧
+    erziehungsVermutung ⟨2004, 5, 1⟩ true ⟨true, true⟩ ⟨true, false⟩ = none := by decide +kernel
 
 end AustrianLawLean.GSVG.PvZeiten
