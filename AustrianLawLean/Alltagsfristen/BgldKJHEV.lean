@@ -6,7 +6,7 @@ import AustrianLawLean.BgldKJHEV.Einrichtungen
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Burgenland, Strafregister- und Gesundheitsnachweis binnen eines Monats (§ 10 Abs 3 und 6 Bgld. KJHEV) | `bgld_kjh_nachweis_ein_monat`
+-- Modultabelle: Übersichtsseite Fristen: Burgenland, Strafregister- und Gesundheitsnachweis binnen eines Monats (§ 10 Abs 3 Z 3, Abs 4 und 6 Bgld. KJHEV) | `bgld_kjh_nachweis_ein_monat`
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ open AustrianLawLean.Grundlagen
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
-  /-- Strafregister- und Gesundheitsnachweis (§ 10 Abs 3 und 6). -/
+  /-- Strafregister- und Gesundheitsnachweis (§ 10 Abs 3 Z 3, Abs 4 und 6). -/
   | nachweis
   deriving DecidableEq, Repr
 
@@ -30,9 +30,10 @@ def beginn : Zeile → Beginn
 def frei : Zeile → Frei
   | .nachweis => .nichtErfasst
 
-/-- Arbeitsbeginn 15. März 2027: Der Monat endet rechnerisch am 15. April 2027. -/
+/-- Arbeitsbeginn 15. März 2027: Der Monat endet rechnerisch am 15. April 2027; die Bescheinigung ist zwei Jahre nach der Vorlage neu fällig. -/
 theorem bgld_kjh_nachweis_ein_monat :
     dauer .nachweis = .monate 1 ∧
-    AustrianLawLean.BgldKJHEV.nachweisFristEnde ⟨2027, 3, 15⟩ = some ⟨2027, 4, 15⟩ := by decide +kernel
+    AustrianLawLean.BgldKJHEV.nachweisFristEnde ⟨2027, 3, 15⟩ = some ⟨2027, 4, 15⟩ ∧
+    AustrianLawLean.BgldKJHEV.strafregisterNaechsteBis ⟨2027, 4, 1⟩ = some ⟨2029, 4, 1⟩ := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.BgldKJHEV

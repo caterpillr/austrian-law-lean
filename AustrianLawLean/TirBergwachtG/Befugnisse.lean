@@ -41,7 +41,10 @@ Alle Fristen rechnen über `Grundlagen/Fristende` mit der Regel `r`. Die Verschi
 * @nicht-modelliert 20000267/p5/abs2: Festnahme und Vorführung (Verhaltensregel; die Voraussetzungen sind nicht als Rechnung gebaut).
 * @nicht-modelliert 20000267/p5/abs3: Übergabe an die Behörde und Schonung der festgenommenen Person.
 * @nicht-modelliert 20000267/p5/abs6: Heranziehen der vorläufigen Sicherheit zur Deckung der Geldstrafe.
-* Beschlagnahme verwertbarer Sachen, Verfall und Urkunde; die Ermächtigung durch die Behörde, die Festsetzung im Einzelfall und die Betretung auf frischer Tat sind ebenfalls nicht modelliert und liegen vor der Eingabe.
+* Beschlagnahme verwertbarer Sachen, Verfall und Urkunde; die Festsetzung im Einzelfall und die Schulung als Voraussetzung der
+  Ermächtigung sind nicht modelliert. Die Bergwachtgesetz-Durchführungsverordnung (LGBl. Nr. 26/2003, Gesetzesnummer 20000277)
+  verlangt in § 4 für diese Ermächtigung eine besondere Schulung samt Test; teilnehmen darf, wer die
+  Dienstprüfung höchstens fünf Jahre zuvor bestanden hat (sonst eine neue Prüfung) und mindestens ein Jahr Bergwächter war. Ermächtigung, bestimmter Fall und frische Tat sind Eingaben.
 * @nicht-modelliert 20000267/p24/abs1: Anspruch auf Barauslagen dem Grunde nach (Einsätze, Aus- und Fortbildung); nur die Frist des Abs 2 ist gerechnet.
 * @nicht-modelliert 20000267/p24/abs2/satz2: Subsidiarität des Anspruchs gegenüber anderen Vorschriften.
 * @nicht-modelliert 20000267/p24/abs3: Entscheidung über Ansprüche mit Bescheid.
@@ -69,8 +72,14 @@ def seit2003 : Datum := ⟨2003, 1, 1⟩
 /-- Das Datum, ab dem die Fassung von § 24 und § 28 gilt. -/
 def seit2014 : Datum := ⟨2014, 1, 1⟩
 
-/-- Die Lage einer betretenen Person nach § 5 Abs 4. Die ersten drei Felder sind Tatsachen (lit a); der Verdacht ist eine Wertung (lit b). -/
+/-- Die Lage einer betretenen Person nach § 5 Abs 4. Alle Felder außer dem Verdacht (Wertung, lit b) sind Tatsachen. -/
 structure Betretene where
+  /-- § 5 Abs 4 Satz 1: die Bezirksverwaltungsbehörde hat diesen Bergwächter ermächtigt (besonders geschulte Bergwächter). -/
+  ermaechtigt : Bool
+  /-- § 5 Abs 4 Satz 1: die Verwaltungsübertretung gehört zu den von der Behörde bestimmten Fällen. -/
+  fallBestimmt : Bool
+  /-- § 5 Abs 4 Satz 1: die Person wird auf frischer Tat betreten. -/
+  frischeTat : Bool
   /-- § 5 Abs 4 lit a: der Betretene ist dem Bergwächter unbekannt. -/
   unbekannt : Bool
   /-- § 5 Abs 4 lit a: er weist sich nicht aus. -/
@@ -80,14 +89,16 @@ structure Betretene where
   /-- § 5 Abs 4 lit b: begründeter Verdacht, dass er sich der Strafverfolgung entziehen werde. -/
   fluchtVerdacht : Wertung := .offen
 
-/-- § 5 Abs 4: lassen die Voraussetzungen lit a und lit b die vorläufige Sicherheit zu? Der Text verknüpft die beiden nicht. Das Ergebnis
-ist `ja` oder `nein`, wenn kumulative und alternative Lesart übereinstimmen, sonst `offen` (Lesart, siehe Kopf).
+/-- § 5 Abs 4: darf der Bergwächter eine vorläufige Sicherheit festsetzen und einheben? Ohne Ermächtigung, bestimmten Fall oder
+Betretung auf frischer Tat ist es `nein`. Sonst entscheiden lit a und lit b, die der Text nicht verknüpft: `ja` oder `nein`, wenn
+kumulative und alternative Lesart übereinstimmen, sonst `offen` (Lesart, siehe Kopf).
     * @key 20000267/p5/abs4 -/
 def vorlaeufigeSicherheitErmaechtigung (p : Betretene) : Wertung :=
   let a := ofBool (p.unbekannt && p.weistSichNichtAus && p.identitaetNichtSofortFeststellbar)
   let kumulativ := und a p.fluchtVerdacht
   let alternativ := oder a p.fluchtVerdacht
-  if kumulativ = alternativ then kumulativ else .offen
+  if !(p.ermaechtigt && p.fallBestimmt && p.frischeTat) then .nein
+  else if kumulativ = alternativ then kumulativ else .offen
 
 /-- § 5 Abs 4 erster Satz: „bis zum Betrag von 180,– Euro“, in Cent. -/
 def hoechstbetragCent : Nat := 18000
@@ -116,7 +127,7 @@ Tag `tag` der Geltendmachung: `ja`, wenn rechtzeitig; `nein`, wenn verloren; `of
 oder vor 1. Jänner 2014 (ungeprüfte Fassung). Der Adressat (Einsatzstellen- oder Bezirksleiter) und die Schriftform werden nicht geprüft.
     * @key 20000267/p24/abs2/satz1 -/
 def barauslagenGeltendmachen (r : Regel) (entstanden tag : Datum) : Wertung :=
-  if !zaehlbar entstanden || !Datum.le seit2014 entstanden then .offen
+  if !zaehlbar entstanden || !Datum.le seit2014 entstanden || Datum.lt tag entstanden then .offen
   else (monatsEnde r entstanden 2).rechtzeitig tag.toTag
 
 /-- § 28 Abs 1, vierter Satz: eine Aufhebung der Wahl von Amts wegen ist nach zwei Monaten nach der Mitteilung des Ergebnisses an die
@@ -124,7 +135,7 @@ Landesregierung nicht mehr zulässig. `ja`: die Frist läuft noch, die Aufhebung
 Voraussetzungen vorliegen, ist nicht geprüft); `nein`: die Frist ist vorbei; `offen` zwischen gerechnetem und verschobenem Ende.
     * @key 20000267/p28/abs1/satz4 -/
 def amtsAufhebungMoeglich (r : Regel) (mitteilung heute : Datum) : Wertung :=
-  if !zaehlbar mitteilung || !Datum.le seit2014 mitteilung then .offen
+  if !zaehlbar mitteilung || !Datum.le seit2014 mitteilung || Datum.lt heute mitteilung then .offen
   else (monatsEnde r mitteilung 2).rechtzeitig heute.toTag
 
 /-- § 28 Abs 1, dritter Satz: der Antrag auf Ungültigerklärung muss binnen einer Woche nach der Wahl eingebracht werden. Das Ende ist der
@@ -133,18 +144,38 @@ siebte Tag nach dem Wahltag, verschoben nach der Regel `r`; `tag` ist der Tag, a
 verschobenem Ende.
     * @key 20000267/p28/abs1/satz3 -/
 def wahlAntragRechtzeitig (r : Regel) (wahl tag : Datum) : Wertung :=
-  if !zaehlbar wahl || !Datum.le seit2014 wahl then .offen
+  if !zaehlbar wahl || !Datum.le seit2014 wahl || Datum.lt tag wahl then .offen
   else (fristMitCovid wahl (fristEnde r (wahl.plusTage 7).toTag)).rechtzeitig tag.toTag
+
+/-- Vor dem auslösenden Tag gibt es keine Fristantwort. -/
+theorem tirbg_vor_fristbeginn_offen :
+    barauslagenGeltendmachen Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = .offen ∧
+    barauslagenGeltendmachen Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = .ja ∧
+    amtsAufhebungMoeglich Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = .offen ∧
+    amtsAufhebungMoeglich Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = .ja ∧
+    wahlAntragRechtzeitig Regel.avg33 ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen ∧
+    wahlAntragRechtzeitig Regel.avg33 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja := by
+  decide +kernel
 
 /-- Ist die Person bekannt (lit a fehlt) und der Verdacht sicher nicht begründet, gibt es keine Ermächtigung. -/
 theorem keine_lit_nein (p : Betretene) (h1 : p.unbekannt = false) (h2 : p.fluchtVerdacht = .nein) :
     vorlaeufigeSicherheitErmaechtigung p = .nein := by
   simp [vorlaeufigeSicherheitErmaechtigung, h1, h2, und, oder, ofBool]
 
+/-- Fehlt die Ermächtigung, der bestimmte Fall oder die frische Tat, gibt es keine vorläufige Sicherheit; mit allen dreien und
+lit a und b gibt es sie. -/
+theorem tirbg_drei_voraussetzungen :
+    vorlaeufigeSicherheitErmaechtigung ⟨true, true, true, true, true, true, .ja⟩ = .ja ∧
+    vorlaeufigeSicherheitErmaechtigung ⟨false, true, true, true, true, true, .ja⟩ = .nein ∧
+    vorlaeufigeSicherheitErmaechtigung ⟨true, false, true, true, true, true, .ja⟩ = .nein ∧
+    vorlaeufigeSicherheitErmaechtigung ⟨true, true, false, true, true, true, .ja⟩ = .nein ∧
+    vorlaeufigeSicherheitErmaechtigung ⟨true, true, true, true, true, true, .offen⟩ = .offen := by decide
+
 /-- Wenn lit a fehlt, aber der Verdacht sicher besteht, weichen die beiden Lesarten ab: Das Ergebnis ist `offen`. -/
-theorem tirbg_lesarten_weichen_ab (p : Betretene) (h1 : p.unbekannt = false) :
+theorem tirbg_lesarten_weichen_ab (p : Betretene) (h1 : p.unbekannt = false) (he : p.ermaechtigt = true)
+    (hf : p.fallBestimmt = true) (ht : p.frischeTat = true) :
     vorlaeufigeSicherheitErmaechtigung { p with fluchtVerdacht := .ja } = .offen := by
-  simp [vorlaeufigeSicherheitErmaechtigung, h1, und, oder, ofBool]
+  simp [vorlaeufigeSicherheitErmaechtigung, h1, he, hf, ht, und, oder, ofBool]
 
 /-- Die Obergrenze von 180 Euro ist genau: 180 Euro ist zulässig, ein Cent mehr nicht. -/
 theorem tirbg_betrag_grenze : betragZulaessig 18000 = .ja ∧ betragZulaessig 18001 = .nein := by
@@ -184,5 +215,15 @@ theorem wahl_antrag_woche :
 /-- Beispiel für § 28 Abs 1 vierter Satz: Mitteilung am 10. März 2026, die zwei Monate enden am 10. Mai 2026 (ein Sonntag). -/
 example : amtsAufhebungMoeglich Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 5, 8⟩ = .ja ∧
     amtsAufhebungMoeglich Regel.avg33 ⟨2026, 3, 10⟩ ⟨2026, 5, 12⟩ = .nein := by decide +kernel
+
+/-- Die Fassung seit 2014 und die Woche für den Wahlantrag (Wahl am Mittwoch, 4. März 2026). -/
+theorem tirbg_grenzen_2014_und_woche :
+    barauslagenGeltendmachen Regel.avg33 ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = .offen ∧
+    barauslagenGeltendmachen Regel.avg33 ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = .ja ∧
+    amtsAufhebungMoeglich Regel.avg33 ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = .offen ∧
+    amtsAufhebungMoeglich Regel.avg33 ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = .ja ∧
+    wahlAntragRechtzeitig Regel.avg33 ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = .offen ∧
+    wahlAntragRechtzeitig Regel.avg33 ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = .ja ∧
+    wahlAntragRechtzeitig Regel.avg33 ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.TirBergwachtG.Befugnisse

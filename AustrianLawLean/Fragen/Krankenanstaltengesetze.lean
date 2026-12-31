@@ -6,8 +6,8 @@ import AustrianLawLean.VlbgSpitalG.Kostenbeitrag
 
 Fragen von Patientinnen und Patienten in Kärnten und Vorarlberg zu den täglichen Beiträgen bei einem Spitalsaufenthalt. Die
 Antworten gelten im Modell; Einzelheiten und Vorbehalte stehen in `KKAO/Aufenthaltskostenbeitrag.lean` (K-KAO § 57) und
-`VlbgSpitalG/Kostenbeitrag.lean` (Spitalgesetz Vorarlberg § 85). Die Beträge der Textfassung sind Ausgangsbeträge; die
-jährlich angepassten Beträge stehen in den Kundmachungen und sind nicht im Modell.
+`VlbgSpitalG/Kostenbeitrag.lean` (Spitalgesetz Vorarlberg § 85). Die Beträge 2027 stehen in den Kundmachungen
+*LGBl. Nr. 92/2026* (Kärnten) und *LGBl. Nr. 65/2026* (Vorarlberg).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -15,15 +15,16 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.Krankenanstaltengesetze
 
 open AustrianLawLean.KKAO.Aufenthaltskostenbeitrag in
-/-- **Frage:** Muss ich in Kärnten für meinen Spitalaufenthalt einen täglichen Beitrag zahlen, wenn ich sozialversichert bin, in
-der allgemeinen Gebührenklasse liege und die Kasse die Behandlung zur Gänze bezahlt? **Antwort:** Ja, außer Sie sind unter 18
-Jahre alt oder fallen unter eine Ausnahme nach § 57 Abs 2 (Mutterschaft, Organspende, Rezeptgebührbefreiung, schon geleisteter Kostenbeitrag nach anderem Bundesrecht). Dann zahlen Sie
-höchstens an 28 Kalendertagen im Jahr den Aufenthaltskostenbeitrag, dazu 1,45 Euro und 0,73 Euro je Tag. Im Beispiel mit
-5 Tagen sind es beim Ausgangsbetrag 18,15 Euro für den Aufenthaltskostenbeitrag und 7,25 Euro für den Beitrag von 1,45 Euro
-(K-KAO § 57 Abs 1, 4, 5 und 7). -/
+/-- **Frage:** Was zahle ich in Kärnten 2027 je Spitalstag, wenn ich sozialversichert bin, in der allgemeinen Gebührenklasse
+liege und die Kasse die Behandlung zur Gänze bezahlt? **Antwort:** 11,50 Euro Aufenthaltskostenbeitrag, dazu 1,45 und
+0,73 Euro, höchstens an 28 Kalendertagen im Jahr (5 Tage: 68,40 Euro). Nichts zahlen Sie unter 18 Jahren, bei Spitalspflege
+wegen Mutterschaft oder Niederkunft, bei Organspende, mit Befreiung von der Rezeptgebühr oder wenn schon nach anderem
+Bundesrecht ein Kostenbeitrag geleistet wird. Aufnahme- und Entlassungstag zählen mit. -/
 theorem frage_kaernten_tagesbeitrag :
-    aufenthaltskostenbeitrag (some satzGesetz) (musterSvAllgemein 5 0) = .cent 1815 ∧
-      beitragAbs4 (musterSvAllgemein 5 0) = .cent 725 := by decide
+    aufenthaltskostenbeitragKundgemacht { jahr := 2027, monat := 1, tag := 15 } (musterSvAllgemein 5 0) = .cent 5750 ∧
+      beitragAbs4 (musterSvAllgemein 5 0) = .cent 725 ∧ beitragAbs5 (musterSvAllgemein 5 0) = .cent 365 ∧
+      aufenthaltskostenbeitragKundgemacht { jahr := 2027, monat := 1, tag := 15 } (musterSvAllgemein 40 0) =
+        .cent (1150 * 28) := by decide
 
 open AustrianLawLean.KKAO.Aufenthaltskostenbeitrag in
 /-- **Frage:** Muss ich in Kärnten Beiträge für meinen Spitalaufenthalt zahlen, wenn ich wegen einer Mutterschaft oder der Geburt
@@ -35,17 +36,20 @@ theorem frage_kaernten_geburt_frei :
       beitragAbs5 { musterSvAllgemein 5 0 with ausgenommen := true } = .cent 0 := by decide
 
 open AustrianLawLean.VlbgSpitalG.Kostenbeitrag in
-/-- **Frage:** Muss ich in Vorarlberg für meinen Spitalaufenthalt einen Kostenbeitrag zahlen, wenn ich sozialversichert bin, in
-der allgemeinen Pflegeklasse liege und die Kasse oder der Landesgesundheitsfonds die Behandlung bezahlt? **Antwort:** Ja, außer
-Sie sind unter 18 Jahre alt oder fallen unter eine Ausnahme nach § 85 Abs 5. Dann zahlen Sie je Pflegetag 7,82 Euro, dazu
-1,45 Euro und 0,73 Euro, höchstens an 28 Kalendertagen im Jahr. Die 7,82 Euro sind der Ausgangsbetrag, der sich zum 1. Jänner
-mit dem Preisindex ändert; ob
-eine soziale Härte vorliegt und der niedrigere Betrag gilt, bestimmt eine Verordnung, die hier nicht geprüft ist; insoweit
-bleibt die Antwort offen (Spitalgesetz § 85 Abs 1, 2, 3, 5, 6 und 7). Im Beispiel mit 5 Tagen sind es ohne soziale Härte
-39,10 Euro für den Kostenbeitrag und 7,25 Euro für den Finanzierungsbeitrag. -/
+/-- **Frage:** Was zahle ich in Vorarlberg 2027 je Spitalstag, wenn ich sozialversichert bin, in der allgemeinen Klasse liege
+und die Kasse oder der Landesgesundheitsfonds die Behandlung bezahlt? **Antwort:** 13,83 Euro Kostenbeitrag, dazu 1,45 und
+0,73 Euro, höchstens an 28 Kalendertagen im Jahr (5 Tage: 80,05 Euro). Nichts zahlen Sie unter 18 Jahren, bei Spitalspflege
+wegen Mutterschaft oder Niederkunft, bei Organspende, mit Befreiung von der Rezeptgebühr, bei schon geleistetem Kostenbeitrag
+nach § 447f ASVG oder wenn das Spital Sie aus organisatorischen Gründen vor dem geplanten Eingriff entlässt. Liegt das
+monatliche Nettoeinkommen Ihres Haushalts unter dem 1,5-fachen Richtsatz (§ 293 ASVG), können Sie 9,58 statt 13,83 Euro
+beantragen; ob Sie das bekommen, entscheidet die Stelle. -/
 theorem frage_vorarlberg_kostenbeitrag :
-    kostenbeitrag (some satzVoll) (some satzVerringert) .nein (musterSv 5 0) = .cent 3910 ∧
-      finanzierungsbeitrag (some satzAbs2) (musterSv 5 0) = .cent 725 := by decide
+    kostenbeitragVerordnet { jahr := 2027, monat := 1, tag := 15 } .nein (musterSv 5 0) = .cent 6915 ∧
+      finanzierungsbeitrag (some satzAbs2) (musterSv 5 0) = .cent 725 ∧ beitragAbs3 (some satzAbs3) (musterSv 5 0) = .cent 365 ∧
+      kostenbeitragVerordnet { jahr := 2027, monat := 1, tag := 15 } (haerteVerordnung true (some true) none) (musterSv 5 0) =
+        .offen ∧
+      kostenbeitragVerordnet { jahr := 2027, monat := 1, tag := 15 } (haerteVerordnung true (some true) (some true))
+        (musterSv 5 0) = .cent 4790 := by decide
 
 open AustrianLawLean.VlbgSpitalG.Kostenbeitrag in
 /-- **Frage:** Zahle ich in Vorarlberg als Sonderklassepatient denselben Betrag wie in der allgemeinen Klasse? **Antwort:** Nein.

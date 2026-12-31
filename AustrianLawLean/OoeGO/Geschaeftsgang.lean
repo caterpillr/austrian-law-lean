@@ -7,6 +7,8 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Oö. Gemeindeordnung 1990, Gesetzesnummer 10000288, Fassung vom 31. Dezember 2026, CC BY 4.0.
+Die Gemeindeordnung gilt nicht für die Städte mit eigenem Statut (Linz, Wels, Steyr): für sie gelten die Stadtstatute.
+
 Fassung: § 55 (`LOO40026264`), § 56 (`LOO40027107`, Abs 3), § 57 (`LOO40026265`), § 59 (`LOO12003770`), § 63a (`LOO40026266`),
 § 91 (`LOO40020000`).
 

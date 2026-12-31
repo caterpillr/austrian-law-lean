@@ -43,7 +43,7 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   und f Voraussetzungen (Lesart: die Nachsicht ist eine Ausnahme und keine allgemeine Befreiung).
 * **Termin (§ 4 Abs 2):** „mindestens drei Monate vorher“ wird vom Prüfungstag aus mit `DatumZurueck.monateZurueck` gerechnet (Monatsende wird geklemmt, wie dort
   festgelegt). Ein Fristende auf Samstag, Sonntag oder Feiertag ist hier nicht berührt, weil das Gesetz dafür keine Regel nennt.
-* **Stichtag der Fassung:** § 7 gilt in dieser Fassung seit 1. März 2009 (`Dokumentnummer` `LKT40005335`, Angabe im RIS). Für
+* **Stichtag der Fassung:** § 7 gilt in dieser Fassung seit 1. März 2009 (Dokumentnummer `LKT40005335`, Angabe im RIS). Für
   Zulassungen vor diesem Tag ist das Ergebnis `offen`: die frühere Fassung ist hier nicht geprüft.
 
 ## Rechtsprechung

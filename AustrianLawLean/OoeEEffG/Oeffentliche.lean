@@ -92,7 +92,7 @@ Jede Bestimmung, die nicht gerechnet wird, steht hier mit Grund.
 § 0 (Langtitel, ohne Normtext im RIS): ohne Rechtsfolge.
 § 6 Abs 1 (nicht geprüft): beheizte oder gekühlte Gebäude im Eigentum der öffentlichen Einrichtung; Eingabe fehlt.
 § 5 Abs 1 „in Summe“: ob jede Einrichtung für sich oder alle zusammen; das Modell rechnet keine Summe.
-§ 19 Abs 1 Schlussteil: Zuordnung einer Einrichtung, die mehreren Gemeinden zugehört (durchschnittliche Einwohnerzahl); Eingabe fehlt.
+@nicht-modelliert 20001385/p19/abs1/s1/satz3: Herkunft der Einwohnerzahl (Volkszählung nach dem Registerzählungsgesetz); die Zahl ist Eingabe.
 § 1: Ziele und Zuständigkeit (Abs 1 bis 4), keine Rechnung; Auslegung nach Unionsrecht offen.
 § 2: Begriffsbestimmungen; Z 26 und Z 40 sind Vorbedingungen (Annahmen), die übrigen nur Begriffe.
 § 3: Planung und Politik, keine Rechtsfolge für Einzelne.
@@ -127,7 +127,7 @@ Jede Bestimmung, die nicht gerechnet wird, steht hier mit Grund.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 (RIS, Judikatur): „Oö. Energieeffizienzgesetz“ in den Rechtssätzen der Justiz 0 Treffer;
+Abgefragt am 31. Dezember 2026 (RIS, Judikatur): ‚Oö. Energieeffizienzgesetz‘ in den Rechtssätzen der Justiz 0 Treffer;
 „EEffG“ beim LVwG: 5 Treffer, alle zum Bundes-EEffG 2014 (§§ 9, 31), nicht zu diesem Landesgesetz. Kein Rechtssatz eingetragen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -156,6 +156,15 @@ def gemeindeGruppe (einwohner : Nat) : Verpflichteter :=
   else if 5000 < einwohner then .gemeindeMittel
   else .gemeindeUebrige
 
+/-- Zuordnung einer öffentlichen Einrichtung, die mehreren Gemeinden zuzurechnen ist: nach der durchschnittlichen Einwohnerzahl
+dieser Gemeinden (§ 19 Abs 1 Schlussteil). `none` bei leerer Liste. Der Durchschnitt wird ohne Rundung verglichen.
+@key 20001385/p19/abs1/s1/satz1 @key 20001385/p19/abs1/s1/satz2 -/
+def gemeindeGruppeMehrere (einwohner : List Nat) : Option Verpflichteter :=
+  let summe := einwohner.foldl (· + ·) 0
+  let n := einwohner.length
+  if n = 0 then none
+  else some (if 50000 * n < summe then .gemeindeGross else if 5000 * n < summe then .gemeindeMittel else .gemeindeUebrige)
+
 /-- Beginn der Pflicht nach § 19 Abs 1: Land und Großgemeinden ab 11. Oktober 2025 (Z 1), mittlere Gemeinden ab
 1. Jänner 2027 (Z 2), übrige ab 1. Jänner 2030 (Z 3). -/
 def beginn : Verpflichteter → Datum
@@ -169,7 +178,7 @@ def inkrafttreten : Datum := ⟨2026, 4, 1⟩
 
 /-- Gilt die Einsparpflicht des § 5 Abs 1 für den Verpflichteten am Tag `d`? Vor dem Beginn nach § 19 Abs 1 `nein`;
 zwischen Beginn und Inkrafttreten (rückwirkende Pflicht, Kundmachung im März 2026) `offen`; danach `ja`.
-@key 20001385/p5/abs1 @key 20001385/p19/abs1/z1 @key 20001385/p19/abs1/z2 @key 20001385/p19/abs1/z3 -/
+@key 20001385/p5/abs1 @key 20001385/p19/abs1/satz1 @key 20001385/p19/abs1/z1 @key 20001385/p19/abs1/z2 @key 20001385/p19/abs1/z3 -/
 def sparpflichtGilt (v : Verpflichteter) (d : Datum) : Wertung.Wertung :=
   if Datum.lt d (beginn v) then .nein
   else if Datum.lt d inkrafttreten then .offen
@@ -185,7 +194,7 @@ structure Gebaeude where
   deriving Repr
 
 /-- Ausnahme nach § 6 Abs 2 Z 1: Gesamtnutzfläche 250 m² oder weniger, oder schon am 1. Jänner 2024 Niedrigstenergiegebäude.
-@key 20001385/p6/abs2/z1 -/
+@key 20001385/p6/abs2/satz1 @key 20001385/p6/abs2/z1 -/
 def ausgenommenZ1 (g : Gebaeude) : Bool :=
   decide (g.nutzflaecheM2 ≤ 250) || g.niedrigstenergieAm2024
 
@@ -260,6 +269,13 @@ example : anrechnungsjahre 2026 = 3 ∧ anrechnungsjahre 2027 = 2 := by decide
 example : strafobergrenzeCent none = 1000000 := by decide
 example : strafobergrenzeCent (some 400000) = 1000000 := by decide
 example : strafobergrenzeCent (some 600000) = 1200000 := by decide
+
+/-- Zwei Gemeinden mit zusammen genau 100 000 Einwohnern liegen im Durchschnitt bei 50 000 (nicht „mehr als“), mit einem
+Einwohner mehr darüber; der Grenzfall 5 000 ebenso; ohne Gemeinde gibt es keine Zuordnung. -/
+theorem mehrere_gemeinden_durchschnitt :
+    gemeindeGruppeMehrere [60000, 40000] = some .gemeindeMittel ∧ gemeindeGruppeMehrere [60000, 40001] = some .gemeindeGross ∧
+      gemeindeGruppeMehrere [6000, 4000] = some .gemeindeUebrige ∧ gemeindeGruppeMehrere [6000, 4001] = some .gemeindeMittel ∧
+      gemeindeGruppeMehrere [] = none := by decide
 
 end AustrianLawLean.OoeEEffG
 

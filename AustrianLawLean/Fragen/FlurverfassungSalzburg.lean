@@ -39,13 +39,14 @@ theorem frage_veraeusserung_ja :
 open AustrianLawLean.SbgFLG.Agrargemeinschaft in
 /-- **Frage:** In Salzburg wurde mir am 5. Jänner 2027 ein Beschluss des Ausschusses (nicht der Vollversammlung) meiner
     Agrargemeinschaft bekannt, gegen den ich mich wehren will. Kann ich am 19. Jänner 2027 noch Beschwerde erheben?
-    **Antwort:** Ja, zwei Wochen nach dem Bekanntwerden endet die Frist am 19. Jänner 2027 (§ 40 Abs 6). Am 20. Jänner ist es zu
-    spät; bei Postaufgabe zählt der Tag der Aufgabe. Das gilt, wenn die Verwaltungssatzungen nicht zuerst die Anrufung der
-    Vollversammlung vorsehen. Bei einem Beschluss der Vollversammlung gilt: Wer ordnungsgemäß geladen war, hat zwei Wochen ab
-    Beschlussfassung und darf nur Beschwerde erheben, wenn er anwesend oder vertreten war und dagegen gestimmt hat. Sonst beträgt
-    die Frist drei Monate. -/
+    **Antwort:** Ja. Bringen Sie die Beschwerde schriftlich und mit Begründung bis 19. Jänner 2027 bei der Agrarbehörde ein, bei
+    Postaufgabe zählt der Tag der Aufgabe (§ 40 Abs 6); sehen die Verwaltungssatzungen zuerst die Vollversammlung vor, rufen Sie
+    diese an. Lehnt die Behörde die weitere Behandlung ab, verlangen Sie binnen zwei Wochen ab der Mitteilung schriftlich einen
+    Bescheid. Gegen Beschlüsse der Vollversammlung gilt: Waren Sie ordnungsgemäß geladen, haben Sie zwei Wochen ab Beschlussfassung
+    und dürfen nur Beschwerde erheben, wenn Sie oder Ihr Vertreter dagegen gestimmt haben, sonst drei Monate. -/
 theorem frage_beschwerde_zwei_wochen :
     beschwerdeRechtzeitig .sonst ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ = .ja ∧
-    beschwerdeRechtzeitig .sonst ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = .nein := by decide
+    beschwerdeRechtzeitig .sonst ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = .nein ∧
+    bescheidBegehrenRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ true = .ja := by decide
 
 end AustrianLawLean.Fragen.FlurverfassungSalzburg

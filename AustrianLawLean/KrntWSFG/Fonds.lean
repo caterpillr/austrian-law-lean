@@ -74,13 +74,30 @@ Frühjahr 2020: Die Antragsfrist (§ 4 Abs 2 Z 2) ist eine Eingabe nach den Rich
 COVID-19-Gesetz für Fristen vor Behörden (2020-03-22 bis 2020-04-30) ist nicht eingebaut; für Schäden aus dieser Zeit liefert `unterstuetzung`
 ohnehin `offen` (vor dem Stichtag 2025).
 
+## Richtlinien des Fonds (5. Änderung, genehmigt am 1. März 2026)
+
+Gelesen am 31. Dezember 2026 auf der Seite des Landes Kärnten (Abteilung 10, ‚Fonds‘); nicht im RIS. Auszüge aus Punkt III:
+
+* **4.1 (4):** ‚Der Geschädigte hat einen durch Bär, Wolf und Luchs verursachten Schadensfall unverzüglich, nach Kenntnis des
+  Schadensfalles, den Rissbegutachtern zu melden.‘ Fischotter an Teichen und Biber: ‚unverzüglich […], längstens jedoch binnen 14
+  Tagen‘ an die Geschäftsstelle. Biber im Wald: ‚innerhalb einer Frist von 6 Monaten nach Kenntnis des Schadens‘. Fischotter an
+  Fließgewässern: ‚einmal jährlich‘.
+* **4.2.1 b:** Der Online-Antrag ist bei Bär, Wolf und Luchs ohne Verzug nach der Rissbegutachtung einzubringen.
+* **4.2.2 b** (steht unter Fischotter und Biber): Bei verschuldet verspäteter Meldung oder fehlender Mitwirkung keine Leistung;
+  in Härtefällen kann der Fonds sie trotzdem gewähren.
+* **6 (1):** höchstens 7.500 Euro je Antragsteller und Schadensfall sowie je Jahr.
+
+Modelliert ist davon nur die Meldefrist (`meldungRechtzeitig`); Härtefälle, Antragstellung nach der Begutachtung, Höchstbetrag,
+Anteilskürzung und Schadensminderungspflichten sind nicht gerechnet.
+
 ## Rechtsprechung
 
 Keine Entscheidung zu diesem Gesetz im Rechtsinformationssystem gefunden (Suche nach dem Titel in Vwgh, Lvwg, Vfgh und Justiz; ohne Treffer).
 
 ## Spannungen
 
-Keine.
+Punkt III.11 der Richtlinien erlaubt in besonders berücksichtigungswürdigen Fällen Leistungen auch für sonstige Wildschäden.
+§ 4 Abs 3 des Gesetzes erlaubt das nur für „andere ganzjährig geschonte Wildarten“. Das Modell folgt dem Gesetz.
 
 ## Befunde
 
@@ -176,7 +193,41 @@ def fassungStichtag : Datum := ⟨2025, 3, 18⟩
 def fristgerecht (kenntnis eingang : Datum) (richtlinienTage : Option Nat) : Wertung.Wertung :=
   match richtlinienTage with
   | none => .offen
-  | some n => Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusTage n) eingang
+  | some n =>
+    if Datum.lt eingang kenntnis then .offen
+    else Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusTage n) eingang
+
+/-- Die Gruppen der Meldefrist nach Punkt III.4.1 (4) der Richtlinien. -/
+inductive Meldeart where
+  | baerWolfLuchs
+  | fischotterTeichOderBiber
+  | biberImWald
+  | fischotterFliessgewaesser
+  deriving DecidableEq, Repr
+
+/-- Meldefrist der Richtlinien (Punkt III.4.1 (4)). `unverzueglich`: ohne unnötigen Aufschub gemeldet (Wertung). Ein Eingang vor
+    der Kenntnis und die jährliche Meldung bei Fließgewässern (kein Stichtag genannt) sind `offen`. Fristende wie bei
+    `fristgerecht`. Härtefälle (Punkt III.4.2.2 b) sind nicht berücksichtigt. -/
+def meldungRechtzeitig (art : Meldeart) (kenntnis eingang : Datum) (unverzueglich : Wertung.Wertung) : Wertung.Wertung :=
+  if Datum.lt eingang kenntnis then .offen
+  else match art with
+    | .baerWolfLuchs => unverzueglich
+    | .fischotterTeichOderBiber => Wertung.Wertung.und unverzueglich (fristgerecht kenntnis eingang (some 14))
+    | .biberImWald => Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusMonate 6) eingang
+    | .fischotterFliessgewaesser => .offen
+
+/-- Teiche und Biber: mehr als 14 Tage sind auch bei sonst unverzüglichem Handeln zu spät; im Wald gelten sechs Monate. -/
+theorem wsfg_meldefristen :
+    meldungRechtzeitig .fischotterTeichOderBiber ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ .ja = .ja ∧
+    meldungRechtzeitig .fischotterTeichOderBiber ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ .ja = .nein ∧
+    meldungRechtzeitig .fischotterTeichOderBiber ⟨2026, 6, 1⟩ ⟨2026, 6, 10⟩ .nein = .nein ∧
+    meldungRechtzeitig .biberImWald ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .nein = .ja ∧
+    meldungRechtzeitig .biberImWald ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ .ja = .nein ∧
+    meldungRechtzeitig .baerWolfLuchs ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ .offen = .offen ∧
+    meldungRechtzeitig .baerWolfLuchs ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ .ja = .offen ∧
+    meldungRechtzeitig .baerWolfLuchs ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ .ja = .ja ∧
+    meldungRechtzeitig .fischotterFliessgewaesser ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ .ja = .offen := by
+  decide +kernel
 
 /-- Unterstützung nach § 1, § 3, § 4 Abs 1 bis 4. Reihenfolge: zuerst der Stichtag der Fassung, dann die Ursache (§ 4 Abs 3 weicht
     von Abs 1 und 2 ab: andere geschonte Arten `offen`), dann die Ausschlüsse, die aus den Tatsachen feststehen, dann die offenen
@@ -237,6 +288,8 @@ example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ (some 7) = .ja := by de
 example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ (some 7) = .nein := by decide +kernel
 example : fristgerecht ⟨2026, 5, 30⟩ ⟨2026, 6, 8⟩ (some 7) = .offen := by decide +kernel
 example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ none = .offen := by decide +kernel
+example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ (some 7) = .offen ∧ fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ (some 7) = .ja := by
+  decide +kernel
 
 /-- Sitzung des Kuratoriums auf Verlangen: längstens drei Wochen (21 Tage) nach dem Einlangen des Verlangens (§ 8 Abs 1). -/
 def sitzungSpaetestens (einlangen : Datum) : Datum := einlangen.plusTage 21

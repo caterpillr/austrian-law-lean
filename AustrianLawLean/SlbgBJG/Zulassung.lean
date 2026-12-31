@@ -9,6 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 31. Dezember 2026.
 Fassung: § 2 (`LSB40019345`), § 3 (`LSB40019346`), § 6 (`LSB40016124`), § 7 (`LSB40019476`), § 9 (`LSB40023009`).
+Fassung: Verordnung Berufsjäger - Prüfungsgebühr, Gesetzesnummer 10000637 (LGBl. Nr. 38/1990 in der Fassung LGBl. Nr. 111/2001): § 1 (`LSB40003083`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 2 Abs 1 lit f:** „eine abgeschlossene Berufsjägerausbildung nach der von der Salzburger Jägerschaft erlassenen
@@ -56,13 +57,18 @@ Annahmen (Lesarten, im Modell ausdrücklich):
 * **Zählweise der Zweijahresfrist:** Das Ende ist der Jahrestag des Beginns (letzter Tag der Frist). Ein Fristende auf einen Samstag,
   Sonntag oder Feiertag wird hier nicht verschoben; der Wortlaut nennt dafür keine Regel, und die Verschiebung ist nicht festgelegt.
 
+Zur Prüfungsgebühr:
+* **§ 3 Abs 5:** „Die Höhe der Prüfungsgebühr ist von der Salzburger Jägerschaft durch Verordnung festzulegen; sie darf die Höhe des mit der Prüfung verbundenen Aufwandes nicht überschreiten. Die Prüfungsgebühr muss bis zum Beginn der Prüfung entrichtet sein.“
+* **§ 1 der Verordnung:** „Die Prüfungsgebühr für die Berufsjägerprüfung (§§ 2 ff des Berufsjägergesetzes, LGBl. Nr. 29/1964) beträgt 25,44 €.“
+
 ## Rechtsprechung
 
 Keine Entscheidung zu diesem Gesetz im Rechtsinformationssystem gefunden (Suche nach dem Titel in Vwgh, Lvwg, Vfgh; ohne Treffer).
 
 ## Spannungen
 
-Keine.
+### Prüfungsgebühr: Verordnung zum alten Gesetz neben § 3 Abs 5
+**Art:** Novelle. **Wortlaut:** Die Verordnung im RIS nennt „§§ 2 ff des Berufsjägergesetzes, LGBl. Nr. 29/1964“; dieses Gesetz ist seit 1994 außer Kraft (§ 9 Abs 1), und § 3 Abs 5 gibt die Festsetzung der Salzburger Jägerschaft. **Rechtsprechung:** keine gefunden. **Modell:** Ob die 25,44 € noch gelten, ist offen; eine Verordnung der Jägerschaft ist nicht im RIS gefunden. Der geschuldete Betrag ist deshalb Eingabe (`gebuehrEntrichtet`).
 
 ## Befunde
 
@@ -225,6 +231,18 @@ def ablehnungZulaessig (b : Bewerber) (w : Wertungen) : Wertung.Wertung :=
 /-- § 3 Abs 2: die Terminsetzung lässt den Einreichungstermin mindestens drei Wochen (21 Tage) vor dem Prüfungstermin liegen (Vorsitz; die Einreichung des Bewerbers selbst ist nicht geregelt). -/
 def einreichungRechtzeitig (tageVorPruefung : Nat) : Bool := 21 ≤ tageVorPruefung
 
+/-- Betrag der im RIS geführten Verordnung zum Berufsjägergesetz von 1964 in Cent (25,44 €); ob er noch gilt, ist offen (Spannung
+im Dateikopf). -/
+def pruefungsgebuehrAltCent : Nat := 2544
+
+/-- § 3 Abs 5: die Gebühr muss bis zum Beginn der Prüfung entrichtet sein. `festgesetzt`: der von der Salzburger Jägerschaft
+verordnete Betrag in Cent (`none`: nicht bekannt, dann `offen`). -/
+def gebuehrEntrichtet (festgesetzt : Option Nat) (gezahlt : Nat) (vorBeginn : Bool) : Wertung.Wertung :=
+  if !vorBeginn then .nein
+  else match festgesetzt with
+    | none => .offen
+    | some f => Wertung.Wertung.ofBool (decide (f ≤ gezahlt))
+
 /-- § 6 Abs 6: nach einer nicht bestandenen Prüfung ist die Wiederholung einmal frühestens nach einem Monat zulässig. Der Tag genau einen Monat danach ist `offen` (Lesart von „nach einem Monat“).
 Vor dem 1. Juni 2014 `offen` (§ 9 Abs 10). -/
 def wiederholungFruehestens (bereitsWiederholt : Nat) (pruefung tag : Datum) : Wertung.Wertung :=
@@ -321,5 +339,10 @@ theorem anrechnung_forst_hoechstens_zwoelf (b : Bewerber) : anrechnung b ≤ b.k
   unfold anrechnung
   have := Nat.min_le_right b.forstMonate 12
   omega
+
+/-- § 3 Abs 5: nach Prüfungsbeginn nie rechtzeitig; ohne bekannten Betrag offen; sonst zählt der Betrag der Jägerschaft. -/
+theorem gebuehr_entrichtet_grenze :
+    gebuehrEntrichtet (some pruefungsgebuehrAltCent) 2544 true = .ja ∧ gebuehrEntrichtet (some pruefungsgebuehrAltCent) 2543 true = .nein ∧
+      gebuehrEntrichtet (some 2544) 2544 false = .nein ∧ gebuehrEntrichtet none 2544 true = .offen := by decide
 
 end AustrianLawLean.SlbgBJG.Zulassung

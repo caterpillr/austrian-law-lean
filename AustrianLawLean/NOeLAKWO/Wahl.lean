@@ -27,6 +27,7 @@ Zitate:
 * **§ 19 Abs 1** (`LNO40081767`): „Innerhalb von 14 Tagen ab Beginn der Einsichtsfrist kann jeder Kammerzugehörige … einen Berichtigungsantrag einbringen …“
 * **§ 19 Abs 2** (`LNO40081767`): „Die Berichtigungsanträge müssen … noch vor Ablauf der Frist gemäß Abs. 1 einlangen; andernfalls finden sie keine Berücksichtigung.“
 * **§ 23 Abs 1** (`LNO40043502`): „Gegen die Entscheidung gemäß § 21 Abs. 1 können … binnen drei Tagen nach Zustellung der Entscheidung schriftlich Beschwerde an das Landesverwaltungsgericht erheben.“
+* **§ 23 Abs 3** (`LNO40043502`): „Die Bestimmungen der §§ 19 Abs. 2 und 3, 21 Abs. 2 und 22 finden sinngemäß Anwendung.“
 * **§ 63 Abs 3** (`LNO40011833`): „Die Beschwerden sind innerhalb von vierzehn Tagen nach der Verlautbarung des Wahlergebnisses … einzubringen …“
 * **§ 64 Abs 3 Satz 1** (`LNO40011834`): „Für die Beurteilung der Wählbarkeit ist der 1. Jänner des Jahres, in dem die schriftliche Aufforderung gemäß Abs. 1 zugestellt wurde, der Stichtag …“
 * **§ 66** (`LNO40043547`): „Für die Berechnung und den Lauf der in diesem Gesetz vorgesehenen Fristen gelten die Bestimmungen des AVG … sinngemäß.“
@@ -123,28 +124,35 @@ def auflageBeginn (stichtag : Datum) : Datum := Datum.plusTage stichtag 28
 /-- § 19 Abs 1 und 2 NÖ LAK-WO: Der Berichtigungsantrag muss innerhalb von 14 Tagen ab Beginn der Einsichtsfrist einlangen. Der Beginn
 (der 28. Tag nach dem Stichtag) zählt nicht mit (§ 66 iVm § 32 Abs 1 AVG), das Ende ist der 42. Tag nach dem Stichtag; fällt es auf einen
 Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG, sinngemäß nach § 66). Ist der 28. Tag selbst
-kein Werktag, kann die Einsichtsfrist (§ 18 Abs 1: fünf Werktage) später beginnen; ein Antrag nach dem gerechneten Ende ist dann `offen`. -/
+kein Werktag, kann die Einsichtsfrist (§ 18 Abs 1: fünf Werktage) später beginnen; ein Antrag nach dem gerechneten Ende ist dann `offen`.
+`eingang` ist der Tag des Einlangens (§ 19 Abs 2: „einlangen“; der Postlauf zählt mit). Ein Einlangen vor dem 28. Tag nach dem Stichtag
+liegt vor dem Beginn der Einsichtsfrist und ist `offen`. -/
 def berichtigungRechtzeitig (stichtag eingang : Datum) : Option Wertung :=
   if !inFassung stichtag then none
   else
     let rechnerisch := Datum.plusTage (auflageBeginn stichtag) 14
-    some (if Datum.le eingang (Fristende.fristendeAvg33 rechnerisch) then .ja
+    some (if !Datum.le (auflageBeginn stichtag) eingang then .offen
+      else if Datum.le eingang (Fristende.fristendeAvg33 rechnerisch) then .ja
       else if Fristende.fristendeAvg33 (auflageBeginn stichtag) != auflageBeginn stichtag then .offen
       else .nein)
 
 /-- § 23 Abs 1 NÖ LAK-WO: Die Beschwerde an das Landesverwaltungsgericht ist binnen drei Tagen nach Zustellung der Entscheidung einzubringen
-(Zustellungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). `eingang` ist der Tag der Postaufgabe, weil der Postlauf nicht
-eingerechnet wird (§ 33 Abs 3 AVG, sinngemäß nach § 66), bei anderer Einbringung der Tag des Einlangens. -/
+(Zustellungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). `eingang` ist der Tag des Einlangens: § 23 Abs 3 erklärt
+§ 19 Abs 2 sinngemäß für anwendbar („noch vor Ablauf der Frist … einlangen“), die Postaufgabe genügt also nicht. Vor der Zustellung
+ist `offen`. -/
 def beschwerdeRechtzeitig (zustellung eingang : Datum) : Option Wertung :=
   if !inFassung zustellung then none
-  else some (if Datum.le eingang (Fristende.fristendeAvg33 (Datum.plusTage zustellung 3)) then .ja else .nein)
+  else some (if !Datum.le zustellung eingang then .offen
+    else if Datum.le eingang (Fristende.fristendeAvg33 (Datum.plusTage zustellung 3)) then .ja else .nein)
 
 /-- § 63 Abs 3 NÖ LAK-WO: Die Anfechtung des verlautbarten Wahlergebnisses ist innerhalb von 14 Tagen nach der Verlautbarung einzubringen
 (Verlautbarungstag nicht mitgerechnet, Verschiebung nach § 33 Abs 2 AVG). `eingang` ist der Tag der Postaufgabe (§ 33 Abs 3 AVG,
-sinngemäß nach § 66), bei anderer Einbringung der Tag des Einlangens. -/
+sinngemäß nach § 66), bei anderer Einbringung der Tag des Einlangens (§ 63 Abs 3 verlangt „einzubringen“ und verweist nicht auf § 19
+Abs 2). Vor der Verlautbarung ist `offen`. -/
 def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
   if !inFassung verlautbarung then none
-  else some (if Datum.le eingang (Fristende.fristendeAvg33 (Datum.plusTage verlautbarung 14)) then .ja else .nein)
+  else some (if !Datum.le verlautbarung eingang then .offen
+    else if Datum.le eingang (Fristende.fristendeAvg33 (Datum.plusTage verlautbarung 14)) then .ja else .nein)
 
 /-- § 64 Abs 3 Satz 1 NÖ LAK-WO: Stichtag für die Wählbarkeit der Ergänzungsmitglieder ist der 1. Jänner des Jahres der Zustellung der Aufforderung. -/
 def ergaenzungStichtag (zustellung : Datum) : Datum := ⟨zustellung.jahr, 1, 1⟩
@@ -198,6 +206,19 @@ theorem anfechtung_ostermontag :
     anfechtungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 30⟩ = some .ja ∧
     anfechtungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 31⟩ = some .nein := by decide
 
+/-- § 23 (Zustellung am Montag, 15. März 2027): das Ende ist der 18. März; ein Einlangen am 19. März ist verspätet, ein Einlangen
+vor der Zustellung offen. -/
+theorem beschwerde_grenze_noe_lak :
+    beschwerdeRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = some .offen ∧ beschwerdeRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = some .ja ∧ beschwerdeRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ = some .nein := by
+  decide
+
+/-- Vor dem Beginn der Einsichtsfrist (1. März 2027) oder vor der Verlautbarung ist das Ergebnis offen, am ersten Tag rechtzeitig. -/
+theorem vor_fristbeginn_offen_noe_lak :
+    berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 28⟩ = some .offen ∧ berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    anfechtungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = some .offen ∧ anfechtungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = some .ja := by
+  decide
+
 /-- § 64 Abs 3: der Stichtag der Wählbarkeit ist der 1. Jänner des Zustellungsjahres (Zustellung am 3. Mai 2027: 1. Jänner 2027). -/
 theorem ergaenzung_stichtag_beispiel : ergaenzungStichtag ⟨2027, 5, 3⟩ = ⟨2027, 1, 1⟩ := by decide
 
@@ -214,5 +235,16 @@ theorem mandate_vor_fassung_noe_lak : mandateAm ⟨2025, 11, 10⟩ [100, 60, 30]
 /-- Strafhöchstbeträge (§ 69 Abs 2): 220 Euro und eine Woche Ersatzfreiheitsstrafe im Schwere-Fall, sonst 75 Euro und zwei Tage. -/
 theorem strafhoechstbetrag_beispiel :
     strafhoechstbetrag true = (22000, 7) ∧ strafhoechstbetrag false = (7500, 2) := by decide
+
+/-- Die 14 Tage beim Berichtigungsantrag und bei der Anfechtung; beginnt die Einsichtsfrist an einem freien Tag, ist ein
+Antrag nach dem gerechneten Ende offen. -/
+theorem fristen_vierzehn_tage_noe_lak :
+    berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
+    berichtigungRechtzeitig ⟨2027, 2, 6⟩ ⟨2027, 3, 23⟩ = some .offen ∧
+    anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
+    berichtigungRechtzeitig ⟨2027, 2, 3⟩ ⟨2027, 3, 17⟩ = some .ja ∧
+    anfechtungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.NOeLAKWO.Wahl

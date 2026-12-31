@@ -38,13 +38,16 @@ theorem frage_vorstrafe_vermoegen :
     bergwaechterVoraussetzungen ⟨2026, 6, 1⟩ { musterBewerber with vorstrafen := [⟨true, false, false, true, false⟩] } = .nein := by
   decide +kernel
 
-/-- **Frage:** Ein Bergwächter in Tirol betritt jemanden auf frischer Tat, den er nicht kennt, der sich nicht ausweist und dessen Identität nicht sofort
-feststellbar ist. Darf der Bergwächter als vorläufige Sicherheit 200 Euro einheben, wenn ein begründeter Verdacht besteht, dass sich die Person der Strafverfolgung entziehen wird?
-    **Antwort:** Nein, 200 Euro sind mehr als die 180 Euro, die § 5 Abs 4 zulässt. Bis 180 Euro ist die Sicherheit bei Betretung auf frischer Tat in den von der Behörde bestimmten Fällen zulässig, wenn die drei
-    Umstände des lit a und der Verdacht des lit b vorliegen; die Ermächtigung muss die Bezirksverwaltungsbehörde erteilt haben. -/
+/-- **Frage:** Ein Bergwächter in Tirol ertappt Sie bei einer Übertretung; er kennt Sie nicht, Sie weisen sich nicht aus, Ihre
+Identität ist nicht sofort feststellbar, und er fürchtet begründet, dass Sie sich der Strafe entziehen. Darf er 200 Euro als
+Sicherheit verlangen?
+    **Antwort:** Nein. Höchstens 180 Euro, und nur, wenn die Bezirksverwaltungsbehörde ihn dazu ermächtigt hat und es einer der
+von ihr bestimmten Fälle ist. Zahlen Sie nicht, darf er Ihre Sachen beschlagnahmen; verlangen Sie die Urkunde und die
+Bescheinigung. -/
 theorem frage_sicherheit_200 :
     betragZulaessig 20000 = .nein ∧ betragZulaessig 18000 = .ja ∧
-    vorlaeufigeSicherheitErmaechtigung ⟨true, true, true, .ja⟩ = .ja := by
+    vorlaeufigeSicherheitErmaechtigung ⟨true, true, true, true, true, true, .ja⟩ = .ja ∧
+    vorlaeufigeSicherheitErmaechtigung ⟨false, true, true, true, true, true, .ja⟩ = .nein := by
   decide +kernel
 
 /-- **Frage:** Ich bin Anwärter in Tirol und habe die Dienstprüfung dreimal nicht bestanden. Erlischt damit meine Bestellung als Anwärter?

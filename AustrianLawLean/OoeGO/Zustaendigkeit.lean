@@ -7,6 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Oö. Gemeindeordnung 1990, Gesetzesnummer 10000288, Fassung vom 31. Dezember 2026, CC BY 4.0.
+Die Gemeindeordnung gilt nicht für die Städte mit eigenem Statut (Linz, Wels, Steyr): für sie gelten die Stadtstatute.
+
 Fassung: § 56 (`LOO40027107`), § 58 (`LOO40019984`), § 43 (`LOO40027106`, Abs 1: Auffangzuständigkeit), § 37 (`LOO40019332`, Abs 1: Bestellung der Amtsleitung).
 
 Zitate (wörtlich, Auszüge):

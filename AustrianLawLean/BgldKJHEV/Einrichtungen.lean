@@ -74,10 +74,9 @@ Kinder), § 22 (Bestandsfrist).
 
 * § 3, § 4 bis § 6, § 7 (Konzept, Evaluierung nach drei Jahren), § 8 (Gesundheitsversorgung: jährliche Untersuchungen nach Abs 3,
   Untersuchung bei Aufnahme, weibliche Jugendliche ab dem 14. Lebensjahr), § 9 (auch Abs 3: Psychopharmaka nur durch Fachärztinnen
-  und Fachärzte für Kinder- und Jugendpsychiatrie), § 10 Abs 1, 2, 4 (Strafregisterbescheinigungen binnen eines Monats und
-  danach alle zwei Jahre; die Monatsfrist rechnet sich wie in `nachweisFristEnde`, die Wiederholung nicht), 5, § 11 Abs 1, 2 (Gleichwertigkeit: fünf Jahre Berufserfahrung, 80 Einheiten), 4 erster Satz (fünf Jahre Berufserfahrung der
+  und Fachärzte für Kinder- und Jugendpsychiatrie), § 10 Abs 1, 2, 5, § 11 Abs 1, 2 (Gleichwertigkeit: fünf Jahre Berufserfahrung, 80 Einheiten), 4 erster Satz (fünf Jahre Berufserfahrung der
   Leitung), 5 Z 2
-  (zwei Drittel des Lehrplans, zwei Jahre), 6 Z 1 zweiter Satz (drei Jahre), 6 Z 2 und 3 (höchstens ein VZÄ), 7, 8 und 10, § 14 Abs 1 bis 5, 7 und 8, § 16, § 17, § 19
+  Satz 1 und 2 (zwei Drittel des Lehrplans; kein hauptverantwortlicher Dienst), 6 Z 1 zweiter Satz (drei Jahre), 6 Z 2 und 3 (höchstens ein VZÄ), 7, 8 und 10, § 14 Abs 1 bis 5, 7 und 8, § 16, § 17, § 19
   Abs 1 bis 4, den Schlussteil des Abs 5 (Einfachbelegung ab zwölf Jahren), 6, 8 bis 10, § 20 Abs 1 und 3 bis 7: Konzept,
   Gesundheit, Aufsicht, Dokumentation, Ausstattung und Sicherheit. Nicht alles davon ist ohne Zahl (etwa die jährlichen
   Pflichten in § 8 Abs 3 und § 17 Abs 5 und 6); es ist hier nicht modelliert.
@@ -298,6 +297,20 @@ def nachweisFristEnde (beginn : Datum) : Option Datum :=
   let e := Datum.plusMonate beginn 1
   if fassung2019Ab beginn = false || fruehjahr2020Beruehrt beginn e then none else some e
 
+/-- § 10 Abs 4: die Strafregisterbescheinigungen sind innerhalb eines Monats ab Beginn des Arbeitsverhältnisses vorzulegen. `none`
+vor dem 19. Juli 2024 (Fassung LGBl. Nr. 47/2024). -/
+def strafregisterErstvorlageBis (beginn : Datum) : Option Datum :=
+  if fassung2024Ab beginn = false then none else some (Datum.plusMonate beginn 1)
+
+/-- § 10 Abs 4: „sowie alle zwei Jahre aktualisiert“. Lesart: spätestens zwei Jahre nach der letzten Vorlage. -/
+def strafregisterNaechsteBis (letzteVorlage : Datum) : Option Datum :=
+  if fassung2024Ab letzteVorlage = false then none else some (Datum.plusJahre letzteVorlage 2)
+
+/-- § 11 Abs 5 Z 2 Satz 3: wer berufsbegleitend ausbildet, weist den Abschluss spätestens zwei Jahre nach Beginn des
+Arbeitsverhältnisses nach. `none` vor dem 19. Juli 2024. -/
+def abschlussNachweisBis (beginn : Datum) : Option Datum :=
+  if fassung2024Ab beginn = false then none else some (Datum.plusJahre beginn 2)
+
 /-- § 14 Abs 6: neue Fachkräfte dürfen erst nach einer einmonatigen Einschulungszeit hauptverantwortlich Dienst
     versehen. Lesart: hauptverantwortlich ab dem Tag, an dem der Monat vollendet ist. `none` wie oben. -/
 def hauptverantwortlichAb (dienstbeginn : Datum) : Option Datum :=
@@ -428,6 +441,13 @@ example : intensivBesetzungErfuellt ⟨2026, 1, 1⟩ .sozialtherapeutisch 3 = so
 example : fortbildungFristEnde ⟨2027, 3, 15⟩ = some ⟨2028, 3, 15⟩ := by decide +kernel
 example : leitungsausbildungBeginnFrist ⟨2027, 3, 15⟩ = some ⟨2028, 3, 15⟩ := by decide +kernel
 example : leitungsausbildungAbschlussFrist ⟨2027, 3, 15⟩ = some ⟨2030, 3, 15⟩ := by decide +kernel
+
+/-- § 10 Abs 4 und § 11 Abs 5 Z 2: ein Monat, dann je zwei Jahre; vor dem 19. Juli 2024 keine Antwort. -/
+theorem kjhev_bgld_nachweise_alle_zwei_jahre :
+    strafregisterErstvorlageBis ⟨2027, 3, 15⟩ = some ⟨2027, 4, 15⟩ ∧ strafregisterErstvorlageBis ⟨2024, 7, 18⟩ = none ∧
+    strafregisterNaechsteBis ⟨2027, 4, 1⟩ = some ⟨2029, 4, 1⟩ ∧ strafregisterNaechsteBis ⟨2024, 7, 18⟩ = none ∧
+    abschlussNachweisBis ⟨2027, 3, 15⟩ = some ⟨2029, 3, 15⟩ ∧ abschlussNachweisBis ⟨2024, 7, 19⟩ = some ⟨2026, 7, 19⟩ ∧
+    abschlussNachweisBis ⟨2024, 7, 18⟩ = none := by decide +kernel
 
 /-- Frühjahr 2020: eine Frist, die in den Zeitraum fällt, wird nicht gerechnet (`none`). -/
 example : meldefristEnde ⟨2020, 4, 1⟩ = none := by decide +kernel

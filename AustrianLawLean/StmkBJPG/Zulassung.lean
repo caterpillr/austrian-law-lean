@@ -34,7 +34,7 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   der Landesjägerschaft ist nicht im RIS, deshalb kann Z 4 nur `offen` oder durch eine Auskunft `ja` sein.
 * **Ja heißt nur: keine Voraussetzung fehlt.** Die Zulassung selbst ist eine Entscheidung; der Wortlaut sagt nicht, dass jede
   erfüllte Voraussetzung zur Zulassung zwingt. Das Ergebnis `ja` ist deshalb keine Zusage.
-* **Gebühr (§ 5 Abs 2):** Die Obergrenze in Cent (1 500). Die Berufsjägerprüfungs-Verordnung (20000927, § 6 Abs 1) setzt die Prüfungstaxe auf 15 Euro fest; sie ist nicht modelliert.
+* **Gebühr (§ 5 Abs 2):** Die Obergrenze in Cent (1 500). Die Berufsjägerprüfungs-Verordnung (20000927, § 6 Abs 1) setzt die Prüfungstaxe auf 15 Euro fest (`StmkBJPG.Verordnung`).
 
 ## Geltungsbeginn
 
@@ -61,9 +61,7 @@ Keine.
 
 ## Nicht modelliert
 
-* Berufsjägerprüfungs-Verordnung (20000927): Gesuch um Zulassung bis 1. Juni des Prüfungsjahres mit Beilagen (§ 1 Abs 1), Entscheidung
-  des Vorsitzenden und Berufung binnen zwei Wochen (§ 1 Abs 2), Wiederholung nur einmal und frühestens nach einem Jahr (§ 4 Abs 2),
-  Prüfungstaxe 15 Euro (§ 6 Abs 1).
+* Die Berufsjägerprüfungs-Verordnung (20000927) ist in `StmkBJPG.Verordnung` gerechnet.
 * § 3 Abs 1 (mindestens ein Prüfungstermin jährlich).
 * § 1 Abs 2 (Bestätigung und Beeidigung als Jagdschutzorgan nach § 34 Steiermärkisches Jagdgesetz 1986): Verweis, nicht gelesen.
 * § 2 Z 4 (Berufsjäger-Ausbildungsordnung): nicht im RIS. Der Abschluss der Ausbildung ist eine Eingabe; `nein` ist möglich und im Beispiel benutzt.

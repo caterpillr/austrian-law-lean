@@ -11,10 +11,19 @@ Fassung LGBl. Nr. 7/2011, 10/2018, 24/2020). Quelle: Rechtsinformationssystem de
 Fassungen (`LVB40033289`, 1. Jänner 2017 bis 31. Dezember 2019; `LVB40005230`, 23. Februar 2011 bis 31. Dezember 2016) sind nicht
 gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2020 `keinBetragErfasst` aus.
 
+Verordnete Jahresbeträge (RIS, CC BY 4.0, ohne konsolidierten Text): *LKF-Gebühren-, Pflege- und Sondergebührenverordnung
+2026, LGBl. Nr. 95/2025* (die Änderung *LGBl. Nr. 19/2026* lässt § 9 unberührt) und *für 2027, LGBl. Nr. 65/2026*, jeweils § 9:
+„Der von Patientinnen und Patienten der allgemeinen Pflegeklasse zu entrichtende Kostenbeitrag“ wird mit 13,40 Euro (2026)
+bzw. 13,83 Euro (2027) festgesetzt. Von Patientinnen und Patienten der allgemeinen Gebührenklasse, „bei welchen das
+durchschnittliche monatliche Nettoeinkommen der im gemeinsamen Haushalt lebenden Personen unter dem 1,5-fachen des
+Richtsatzes gemäß § 293 ASVG liegt, kann auf Antrag ein verringerter Kostenbeitrag entrichtet werden“: 9,28 Euro (2026) bzw.
+9,58 Euro (2027). „Als Pflegetag gilt jeder Tag eines stationären Aufenthaltes in einer Krankenanstalt. Ein Pflegetag dauert
+von 0:00 bis 24:00 Uhr“ (§ 10). Für andere Jahre ist kein Betrag erfasst (`none`).
+
 * **§ 85 Abs 1:** Der Rechtsträger hat von den Patienten gemäß Abs 4 „einen Kostenbeitrag in der Höhe von 7,82 Euro für jeden
   Pflegetag“ einzuheben. Die Landesregierung kann mit Verordnung bestimmen, dass Personen, für die dieser Betrag eine
   soziale Härte ist, „nur einen verringerten Kostenbeitrag in der Höhe von 5,42 Euro je Pflegetag“ leisten müssen. Die
-  Verordnung nennt der Text nicht und ist nicht gelesen: Der Aufrufer gibt den verringerten Betrag nur ein, wenn sie gilt.
+  Jahresverordnung legt den verringerten Betrag fest (siehe oben); ob er gewährt wird, ist Ermessen (`haerteVerordnung`).
 * **§ 85 Abs 2:** Dazu kommt „einen Finanzierungsbeitrag in der Höhe von 1,45 Euro für jeden Pflegetag“ von denselben Patienten.
 * **§ 85 Abs 3:** Von Patienten gemäß Abs 4 und von Patienten der Sonderklasse ist „einen Beitrag von 73 Cent für jeden Pflegetag“
   einzuheben; er wird halbjährlich an die Patientenanwaltschaft überwiesen.
@@ -65,7 +74,7 @@ das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
-* § 85 Abs 7 (Anpassung des Kostenbeitrags zum 1. Jänner) und die Verordnung nach Abs 1 satz 2: nur als Eingabe.
+* § 85 Abs 7 (Berechnung der Anpassung zum 1. Jänner): Die Beträge kommen aus den Verordnungen und werden nicht nachgerechnet.
 * § 85 Abs 1 satz 3, Abs 2 satz 2, Abs 3 satz 2 (Einhebung für Fondskrankenanstalten, Überweisung an die Patientenanwaltschaft).
 * § 85 Abs 4 zur Deckung: Das Modell fragt nur, ob ein Ersatz im Sinne von lit a oder lit b vorliegt.
 * § 85 Abs 6 satz 2 (Überstellung): der Aufrufer gibt die Tage der übernehmenden Anstalt ein.
@@ -81,7 +90,7 @@ das Modell folgt dem Wortlaut.
 * Die Vorfassungen vor 1. Jänner 2020 und die Übergangsbestimmung des § 108 Abs 1 (Bewilligungen bleiben bestehen).
 -/
 
--- Modultabelle: § 85 Spitalgesetz Vorarlberg (Kostenbeitrag 7,82 Euro je Pflegetag, Finanzierungsbeitrag 1,45 Euro, Beitrag 0,73 Euro, Härte) | `vlbg_haerte_offen_verschieden`, `vlbg_haerte_offen_null`
+-- Modultabelle: § 85 Spitalgesetz Vorarlberg (Kostenbeitrag je Pflegetag: 13,40 Euro 2026, 13,83 Euro 2027, Finanzierungsbeitrag 1,45 Euro, Beitrag 0,73 Euro, Härte) | `vlbg_haerte_offen_verschieden`, `vlbg_haerte_offen_null`
 
 namespace AustrianLawLean.VlbgSpitalG.Kostenbeitrag
 
@@ -168,6 +177,27 @@ def finanzierungsbeitrag (satz : Option Nat) (t : Tatsachen) : Beitrag :=
 /-- § 85 Abs 3: der Beitrag von 73 Cent, auch für Sonderklasse-Patienten. -/
 def beitragAbs3 (satz : Option Nat) (t : Tatsachen) : Beitrag :=
   betrag satz 28 (jahresteil t (pflichtAbs3 t))
+
+/-- Der verordnete Kostenbeitrag je Pflegetag in Cent nach Kalenderjahr (§ 9 Abs 1 der Jahresverordnungen *LGBl. Nr. 95/2025*
+und *LGBl. Nr. 65/2026*). `none`: das Jahr ist nicht erfasst. -/
+def satzVollVerordnet (jahr : Nat) : Option Nat :=
+  if jahr = 2026 then some 1340 else if jahr = 2027 then some 1383 else none
+
+/-- Der verordnete verringerte Kostenbeitrag je Pflegetag in Cent (§ 9 Abs 2 derselben Verordnungen). -/
+def satzVerringertVerordnet (jahr : Nat) : Option Nat :=
+  if jahr = 2026 then some 928 else if jahr = 2027 then some 958 else none
+
+/-- § 9 Abs 2 der Jahresverordnung: der verringerte Beitrag kommt nur auf Antrag und bei einem monatlichen Haushaltsnettoeinkommen
+unter dem 1,5-fachen Richtsatz in Betracht, und er „kann“ gewährt werden. `bewilligt`: die Entscheidung, `none` solange keine da
+ist. `einkommenUnterGrenze`: `none`, wenn unbekannt. -/
+def haerteVerordnung (antrag : Bool) (einkommenUnterGrenze bewilligt : Option Bool) : Wertung :=
+  if !antrag || einkommenUnterGrenze == some false || bewilligt == some false then .nein
+  else if einkommenUnterGrenze == some true && bewilligt == some true then .ja
+  else .offen
+
+/-- § 85 Abs 1 mit den verordneten Beträgen des Jahres des Pflegetags. -/
+def kostenbeitragVerordnet (stichtag : AustrianLawLean.Grundlagen.Datum) (haerte : Wertung) (t : Tatsachen) : Beitrag :=
+  kostenbeitrag (satzVollVerordnet stichtag.jahr) (satzVerringertVerordnet stichtag.jahr) haerte t
 
 /-- Die Fassung gilt seit 1. Jänner 2020; für einen Stichtag davor sagt das Modell nichts (`keinBetragErfasst`). -/
 def inFassung (stichtag : AustrianLawLean.Grundlagen.Datum) : Bool := 2020 ≤ stichtag.jahr
@@ -277,5 +307,30 @@ example : beitragAbs3 (some satzAbs3) { musterSv 4 0 with allgemeineKlasse := fa
 
 /-- Ohne einen Satz für das Jahr (`none`) entsteht kein Betrag. -/
 example : kostenbeitrag none none .nein (musterSv 10 0) = .keinBetragErfasst := by decide
+
+/-- Verordnete Beträge: 2026 13,40 und 9,28 Euro, 2027 13,83 und 9,58 Euro; 2025 und 2028 ist nichts erfasst. -/
+theorem vlbg_jahresbetraege :
+    satzVollVerordnet 2025 = none ∧ satzVollVerordnet 2026 = some 1340 ∧ satzVollVerordnet 2027 = some 1383 ∧
+      satzVollVerordnet 2028 = none ∧ satzVerringertVerordnet 2025 = none ∧ satzVerringertVerordnet 2026 = some 928 ∧
+      satzVerringertVerordnet 2027 = some 958 ∧ satzVerringertVerordnet 2028 = none := by decide
+
+/-- Der verringerte Beitrag hängt am Antrag, am Einkommen und an der Entscheidung (§ 9 Abs 2: „kann“). -/
+theorem vlbg_haerte_verordnung :
+    haerteVerordnung false (some true) (some true) = .nein ∧ haerteVerordnung true (some false) (some true) = .nein ∧
+      haerteVerordnung true (some true) (some false) = .nein ∧ haerteVerordnung true (some true) (some true) = .ja ∧
+      haerteVerordnung true (some true) none = .offen ∧ haerteVerordnung true none (some true) = .offen ∧
+      haerteVerordnung true none none = .offen ∧ haerteVerordnung true none (some false) = .nein := by decide
+
+/-- 2027: fünf Tage kosten 69,15 Euro, verringert 47,90 Euro; 2026 sind es 67 Euro. -/
+theorem vlbg_fuenf_tage_2027 :
+    kostenbeitragVerordnet { jahr := 2027, monat := 1, tag := 1 } .nein (musterSv 5 0) = .cent 6915 ∧
+      kostenbeitragVerordnet { jahr := 2027, monat := 1, tag := 1 } .ja (musterSv 5 0) = .cent 4790 ∧
+      kostenbeitragVerordnet { jahr := 2026, monat := 12, tag := 31 } .nein (musterSv 5 0) = .cent 6700 ∧
+      kostenbeitragVerordnet { jahr := 2028, monat := 1, tag := 1 } .nein (musterSv 5 0) = .keinBetragErfasst := by decide
+
+/-- Höchstens 28 Tage je Kalenderjahr, auch beim verringerten Beitrag und beim Finanzierungsbeitrag. -/
+theorem vlbg_hoechstens_28_tage :
+    kostenbeitrag (some 1383) (some 958) .ja (musterSv 30 0) = .cent (958 * 28) ∧
+    finanzierungsbeitrag (some satzAbs2) (musterSv 30 0) = .cent (145 * 28) := by decide
 
 end AustrianLawLean.VlbgSpitalG.Kostenbeitrag

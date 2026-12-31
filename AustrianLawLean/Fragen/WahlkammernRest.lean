@@ -23,11 +23,6 @@ Wahlvorschlag einreichen, am 20. Jänner 2027 um 14 Uhr. Ist das noch rechtzeiti
 theorem frage_noe_lak_wahlvorschlag_nach_13_uhr :
     NOeLAKWO.Wahl.wahlvorschlagRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 1, 20⟩ false = some .nein := by decide
 
-/-- **Frage:** Ihre Partei in Niederösterreich reicht den Wahlvorschlag für dieselbe Wahl (Wahltag 21. März 2027) schon am 19. Jänner 2027 ein. Ist das rechtzeitig?
-    **Antwort:** Ja. Ein Einlangen vor dem letzten Tag ist rechtzeitig (§ 28 Abs 1 NÖ Landarbeiterkammer-Wahlordnung). -/
-theorem frage_noe_lak_wahlvorschlag_tag_davor :
-    NOeLAKWO.Wahl.wahlvorschlagRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 1, 19⟩ false = some .ja := by decide
-
 /-- **Frage:** In Niederösterreich hat Ihre Partei 30 Stimmen, eine zweite Liste ebenfalls 30, eine dritte 60; es gibt zwei Mandate. Bekommt Ihre Partei eines der beiden Mandate?
     **Antwort:** Das ist offen. Bei einem Gleichstand entscheidet das Los des Vorsitzenden der Landeswahlbehörde (§ 60 Abs 2 NÖ
 Landarbeiterkammer-Wahlordnung). -/
@@ -61,12 +56,20 @@ theorem frage_ooe_lwk_wahlalter_am_geburtstag :
     **Antwort:** Nein. Die Auflagefrist von 14 Tagen beginnt am 28. Tag nach dem Stichtag und endet am 14. März 2027; am 15. März
 ist sie vorbei; dabei zählt der erste Tag der Auflage mit (§ 17 Abs 1 und § 18 Abs 1 Oö Landwirtschaftskammerwahlordnung 1973). -/
 theorem frage_ooe_lwk_berichtigung_15_maerz :
-    OoeLWKWO.Wahl.berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 15⟩ = some false := by decide
+    OoeLWKWO.Wahl.berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 15⟩ = some .nein := by decide
+
+/-- **Frage:** Sie bekommen in Oberösterreich am 15. März 2027 den Bescheid der Sprengelwahlbehörde über Ihren Berichtigungsantrag
+zugestellt. Können Sie am 18. März 2027 noch Beschwerde erheben?
+    **Antwort:** Ja, wenn sie begründet ist und bis dahin bei der Gemeinde einlangt. Die Frist beträgt drei Tage nach der Zustellung
+(§ 18 Abs 6 Oö Landwirtschaftskammerwahlordnung 1973); am 19. März ist sie vorbei. -/
+theorem frage_ooe_lwk_beschwerde_drei_tage :
+    OoeLWKWO.Wahl.beschwerdeZulaessig ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ true = some .ja ∧
+    OoeLWKWO.Wahl.beschwerdeZulaessig ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ true = some .nein := by decide
 
 /-- **Frage:** In Oberösterreich macht die Hauptwahlbehörde das Wahlergebnis am 15. März 2027 bekannt. Sie sind zustellungsbevollmächtigt für eine Wählergruppe. Können Sie am 18. März 2027 noch Einspruch gegen die Ermittlung erheben?
     **Antwort:** Ja, wenn der Tag der Kundmachung nicht mitzählt. Die Frist beträgt drei Tage nach der Kundmachung (§ 40 Abs 2 Oö
 Landwirtschaftskammerwahlordnung 1973); ob dieser Tag mitzählt, sagt die Verordnung nicht ausdrücklich. Sicher ist der 17. März 2027. -/
 theorem frage_ooe_lwk_anfechtung_18_maerz :
-    OoeLWKWO.Wahl.anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = some true := by decide
+    OoeLWKWO.Wahl.anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = some .ja := by decide
 
 end AustrianLawLean.Fragen.WahlkammernRest

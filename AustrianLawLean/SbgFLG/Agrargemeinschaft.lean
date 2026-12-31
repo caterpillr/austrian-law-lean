@@ -93,8 +93,7 @@ nicht gerechnet (nur die Begriffe, die § 37 verwendet). Verfahren vor der Agrar
 * § 38 Abs 1 und 1a (Feststellung im Verfahren): nur die Frist der Mitteilung und die Unterbrechung sind gerechnet.
 * § 38 Abs 6 letzter Satz (Bindung an eine Stammsitzliegenschaft nach der Veräußerung), Abs 7 (Parteien) und Abs 8 vierter bis
   letzter Satz (Übertragung von Anteilsrechten auf die Trennfläche, sinngemäße Anwendung der Abs 4 und 5, Parteien).
-* § 40 Abs 6 ab dem fünften Satz (Aufhebung oder Ablehnung, Parteistellung), darunter die zwei Wochen ab Mitteilung der
-  Ablehnung für das Begehren auf Entscheidung mit Bescheid.
+* § 40 Abs 6 Satz 5, 6 und 8 (Aufhebung oder Ablehnung, Parteistellung).
 * § 124 Abs 7 (Übergang zum Gesetz LGBl Nr 93/2026).
 * § 38 Abs 2 (Eintragung im Grundbuch) und Abs 9 (Angebot an die Agrargemeinschaft): die Frist von acht Wochen nach den
   zwei Wochen ist nicht gerechnet, weil unklar ist, ab wann sie läuft.
@@ -141,9 +140,9 @@ def beschwerdebefugt (art : Beschwerdeart) (anwesendOderVertreten dagegen : Bool
   | _ => true
 
 /-- Ob eine Handlung am Tag `tag` innerhalb der Frist liegt, die am Tag `beginn` mit dem Ende `rechnerisch` beginnt:
-`ja` bis zum nach § 33 Abs 2 AVG verschobenen Ende, danach `nein`. Vor dem 1. November 2026 `offen`. -/
+`ja` bis zum nach § 33 Abs 2 AVG verschobenen Ende, danach `nein`. Vor `beginn` und vor dem 1. November 2026 `offen`. -/
 def fristRechtzeitig (beginn tag : Datum) (rechnerisch : Datum → Datum) : Wertung :=
-  if zaehlbar beginn && zaehlbar tag then
+  if zaehlbar beginn && zaehlbar tag && Datum.le beginn tag then
     inFassung beginn <|
       Wertung.ofBool (decide (tag.toTag ≤ (fristendeAvg33 (rechnerisch beginn)).toTag))
   else .offen
@@ -245,6 +244,11 @@ def veraeusserung (stichtag : Datum) (flaecheM2 : Nat) (betriebGefaehrdet landes
 versagen. `ja` heißt bewilligt, wenn kein Versagungsgrund vorliegt (Lesart). -/
 def walzendBewilligt (stichtag : Datum) (versagungErgebnis : Wertung) : Wertung :=
   inFassung stichtag (Wertung.nicht versagungErgebnis)
+
+/-- § 40 Abs 6 Satz 7: Nach der schriftlichen Ablehnung der weiteren Behandlung wird nur dann mit Bescheid entschieden, wenn der
+Beschwerdeführer das binnen zwei Wochen ab Mitteilung der Ablehnung schriftlich begehrt. `schriftlich`: die Form; ohne sie `nein`. -/
+def bescheidBegehrenRechtzeitig (mitteilung tag : Datum) (schriftlich : Bool) : Wertung :=
+  if !schriftlich then .nein else fristRechtzeitig mitteilung tag (fun b => b.plusTage 14)
 
 /-- Mitteilung nach § 38 Abs 1a im Verfahren von Amts wegen: vier Wochen nach der Verständigung (§§ 32, 33 AVG). -/
 def mitteilungRechtzeitig (verstaendigung tag : Datum) : Wertung :=
@@ -361,5 +365,11 @@ theorem unterbrechung_beispiel : unterbrechungEnde ⟨2027, 2, 1⟩ = some (Ende
 /-- Mitteilung binnen vier Wochen nach der Verständigung am 1. Februar 2027: der 1. März ist der letzte Tag. -/
 theorem sbg_mitteilung_beispiel :
     mitteilungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ mitteilungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide
+
+/-- § 40 Abs 6 Satz 7: Mitteilung am 5. Jänner 2027, letzter Tag 19. Jänner; ohne Schrift nie, vor der Mitteilung offen. -/
+theorem sbg_bescheid_begehren :
+    bescheidBegehrenRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ true = .ja ∧ bescheidBegehrenRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ true = .nein ∧
+      bescheidBegehrenRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ true = .offen ∧ bescheidBegehrenRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ true = .ja ∧
+      bescheidBegehrenRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ false = .nein := by decide
 
 end AustrianLawLean.SbgFLG.Agrargemeinschaft

@@ -63,6 +63,14 @@ theorem frage_salzburg_wiederholung :
     wiederholungFruehestens 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by
   decide
 
+/-- **Frage:** Was kostet die Berufsjägerprüfung in Salzburg, und wann ist zu zahlen?
+    **Antwort:** Zahlen müssen Sie bis zum Beginn der Prüfung. Wie viel, legt heute die Salzburger Jägerschaft fest (§ 3 Abs 5
+Berufsjägergesetz Salzburg); fragen Sie dort nach. Im Rechtsinformationssystem steht noch eine Verordnung zum alten Gesetz von
+1964 mit 25,44 Euro; ob sie noch gilt, ist offen. -/
+theorem frage_salzburg_gebuehr :
+    gebuehrEntrichtet none 2544 true = .offen ∧ gebuehrEntrichtet (some pruefungsgebuehrAltCent) 2544 false = .nein := by
+  decide
+
 end Salzburg
 
 end AustrianLawLean.Fragen.Berufsjaeger

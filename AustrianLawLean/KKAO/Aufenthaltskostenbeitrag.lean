@@ -8,7 +8,13 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026 (Gesetzesnummer 10000292): § 57 (`LKT40012198`, seit 1. Jänner 2017).
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Vorfassung (`LKT40010321`, 1. August 2015 bis 31. Dezember 2016)
-ist nicht gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2017 `keinBetragErfasst` aus; die Beträge sind Eingaben.
+ist nicht gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2017 `keinBetragErfasst` aus; die Beträge sind Eingaben, für 2026 und 2027
+liefert `satzKundgemacht` den kundgemachten Betrag.
+
+Kundgemachte Jahresbeträge des Abs 1 (§ 57 Abs 3, RIS, CC BY 4.0, ohne konsolidierten Text):
+*LGBl. Nr. 96/2025*: „beträgt ab 1. Jänner 2026 € 11,10 pro Verpflegstag“; *LGBl. Nr. 92/2026*: „beträgt ab 1. Jänner 2027
+€ 11,50 pro Verpflegstag“. Für andere Jahre gibt `satzKundgemacht` `none` aus: Die Kundmachungen davor sind nicht gelesen, für
+2028 ist noch nichts kundgemacht. Die 1,45 und 0,73 Euro der Abs 4 und 5 ändert Abs 3 nicht: Er erfasst nur Abs 1.
 
 * **§ 57 Abs 1:** Von sozialversicherten Patienten der allgemeinen Gebührenklasse, deren Anstaltspflege „zur Gänze (ohne
   Selbstbehalt)“ durch Gebührenersätze oder durch Entgelte einer Körperschaft öffentlichen Rechts mit Krankenfürsorge für
@@ -29,8 +35,8 @@ ist nicht gelesen. Die Funktionen mit Stichtag (`…Am`) geben vor 2017 `keinBet
 * **§ 57 Abs 7:** Die Beiträge nach Abs 1, 4 und 5 sind für Personen, die das 18. Lebensjahr noch nicht vollendet haben,
   nicht einzuheben.
 
-Eingabe je Jahr ist nur der Betrag des Abs 1: Er wird nach Abs 3 jährlich angepasst und kundgemacht; die Textfassung
-nennt nur den Ausgangsbetrag (`satzGesetz`). Die Beträge der Abs 4 und 5 sind in der Textfassung fest und werden nicht
+Eingabe je Jahr ist nur der Betrag des Abs 1: Er wird nach Abs 3 jährlich angepasst und kundgemacht (`satzKundgemacht` für 2026
+und 2027); die Textfassung nennt nur den Ausgangsbetrag (`satzGesetz`). Die Beträge der Abs 4 und 5 sind in der Textfassung fest und werden nicht
 angepasst.
 
 ## Geltungsbeginn
@@ -61,7 +67,8 @@ Keine Entscheidung legt eine Lesart des § 57 fest; das Modell folgt dem Wortlau
 
 ## Nicht modelliert
 
-* § 57 Abs 3 (Anpassung nach dem Verbraucherpreisindex, Kundmachung im Landesgesetzblatt): nur als Eingabe je Jahr.
+* § 57 Abs 3 (Berechnung der Anpassung nach dem Verbraucherpreisindex): Die Beträge kommen aus den Kundmachungen und werden
+  nicht nachgerechnet.
 * § 57 Abs 4 zweiter Satz (Einhebung für den Kärntner Gesundheitsfonds) und Abs 6 (Abführung nach §§ 14 und 15 K-GFG): Verwaltung,
   die Summe für den Patienten bleibt gleich.
 * Überstellung (Abs 1 satz 4, Abs 5 satz 4): Der Tag der Überstellung gehört der übernehmenden Anstalt; der Aufrufer gibt die
@@ -72,7 +79,7 @@ Keine Entscheidung legt eine Lesart des § 57 fest; das Modell folgt dem Wortlau
 * Die Vorfassung 1. August 2015 bis 31. Dezember 2016.
 -/
 
--- Modultabelle: § 57 K-KAO (Aufenthaltskostenbeitrag 3,63 Euro je Verpflegstag, 1,45 und 0,73 Euro daneben) | `kaernten_ausgenommen_ohne_beitrag`, `kaernten_selbstbehalt_nur_fuenf`
+-- Modultabelle: § 57 K-KAO (Aufenthaltskostenbeitrag je Verpflegstag: 11,10 Euro 2026, 11,50 Euro 2027, 1,45 und 0,73 Euro daneben) | `kaernten_ausgenommen_ohne_beitrag`, `kaernten_selbstbehalt_nur_fuenf`
 
 namespace AustrianLawLean.KKAO.Aufenthaltskostenbeitrag
 
@@ -82,6 +89,11 @@ open AustrianLawLean.Krankenanstalten.Kostenbeitrag
 /-- Der Ausgangsbetrag des Abs 1 in Cent je Verpflegstag, wie ihn die Textfassung nennt (3,63 Euro). Kein Jahresbetrag:
 der Aufrufer gibt den kundgemachten Betrag je Jahr als `satz` ein. @key 10000292/p57/abs1/satz1 -/
 def satzGesetz : Nat := 363
+
+/-- Der nach § 57 Abs 3 kundgemachte Betrag des Abs 1 in Cent je Verpflegstag nach dem Kalenderjahr (*LGBl. Nr. 96/2025*
+und *LGBl. Nr. 92/2026*). `none`: das Jahr ist nicht erfasst. -/
+def satzKundgemacht (jahr : Nat) : Option Nat :=
+  if jahr = 2026 then some 1110 else if jahr = 2027 then some 1150 else none
 
 /-- § 57 Abs 4: 1,45 Euro je Verpflegstag, für den der Aufenthaltskostenbeitrag eingehoben wird (in der Textfassung fest).
 @key 10000292/p57/abs4/satz1 -/
@@ -156,6 +168,10 @@ def inFassung (stichtag : AustrianLawLean.Grundlagen.Datum) : Bool := 2017 ≤ s
 /-- § 57 Abs 1 an einem Stichtag (Verpflegstag). -/
 def aufenthaltskostenbeitragAm (stichtag : AustrianLawLean.Grundlagen.Datum) (satz : Option Nat) (t : Tatsachen) : Beitrag :=
   if inFassung stichtag then aufenthaltskostenbeitrag satz t else .keinBetragErfasst
+
+/-- § 57 Abs 1 mit dem kundgemachten Betrag des Jahres des Verpflegstags. -/
+def aufenthaltskostenbeitragKundgemacht (stichtag : AustrianLawLean.Grundlagen.Datum) (t : Tatsachen) : Beitrag :=
+  aufenthaltskostenbeitrag (satzKundgemacht stichtag.jahr) t
 
 /-- § 57 Abs 4 an einem Stichtag (Verpflegstag). -/
 def beitragAbs4Am (stichtag : AustrianLawLean.Grundlagen.Datum) (t : Tatsachen) : Beitrag :=
@@ -251,5 +267,31 @@ example : beitragAbs5 { musterSvAllgemein 5 0 with minderjaehrig := true, allgem
 /-- Getrennte Zähler: nach 28 Tagen für Abs 1 zählt Abs 5 mit `vorher5 = 0` weiter (5 × 0,73 Euro). -/
 example : aufenthaltskostenbeitrag (some 363) (musterSvAllgemein 5 28) = .cent 0 ∧
     beitragAbs5 (musterSvAllgemein 5 28) = .cent 365 := by decide
+
+/-- Kundgemachte Beträge: 2026 11,10 Euro, 2027 11,50 Euro je Verpflegstag; 2025 und 2028 ist nichts erfasst. -/
+theorem kaernten_jahresbetraege :
+    satzKundgemacht 2025 = none ∧ satzKundgemacht 2026 = some 1110 ∧ satzKundgemacht 2027 = some 1150 ∧
+      satzKundgemacht 2028 = none := by decide
+
+/-- 2027: fünf Tage kosten 57,50 Euro, dazu 7,25 und 3,65 Euro (zusammen 68,40 Euro). -/
+theorem kaernten_fuenf_tage_2027 :
+    aufenthaltskostenbeitragKundgemacht { jahr := 2027, monat := 1, tag := 1 } (musterSvAllgemein 5 0) = .cent 5750 ∧
+      beitragAbs4 (musterSvAllgemein 5 0) = .cent 725 ∧ beitragAbs5 (musterSvAllgemein 5 0) = .cent 365 := by decide
+
+/-- Der letzte Tag 2026 rechnet mit 11,10 Euro; 2028 gibt es keinen Betrag. -/
+example : aufenthaltskostenbeitragKundgemacht { jahr := 2026, monat := 12, tag := 31 } (musterSvAllgemein 5 0) = .cent 5550 ∧
+    aufenthaltskostenbeitragKundgemacht { jahr := 2028, monat := 1, tag := 1 } (musterSvAllgemein 5 0) = .keinBetragErfasst := by
+  decide
+
+/-- Grenzen der Zählung und der Pflicht: 28 Tage für den Beitrag nach Abs 4; Abs 5 erfasst in der allgemeinen Klasse nur
+Sozialversicherte, in der Sonderklasse alle; Abs 4 und Abs 5 rechnen an ihrem Stichtag verschieden. -/
+theorem kaernten_grenzen_abs4_abs5 :
+    beitragAbs4 (musterSvAllgemein 30 0) = .cent (145 * 28) ∧
+    beitragAbs5 { musterSvAllgemein 3 0 with sozialversichert := false } = .cent 0 ∧
+    beitragAbs5 { musterSvAllgemein 3 0 with sozialversichert := false, allgemeineKlasse := false } = .cent 219 ∧
+    beitragAbs4Am ⟨2027, 1, 1⟩ (musterSvAllgemein 3 0) = .cent 435 ∧
+    beitragAbs5Am ⟨2027, 1, 1⟩ (musterSvAllgemein 3 0) = .cent 219 ∧
+    beitragAbs4Am ⟨2016, 12, 31⟩ (musterSvAllgemein 3 0) = .keinBetragErfasst ∧
+    beitragAbs5Am ⟨2016, 12, 31⟩ (musterSvAllgemein 3 0) = .keinBetragErfasst := by decide
 
 end AustrianLawLean.KKAO.Aufenthaltskostenbeitrag
