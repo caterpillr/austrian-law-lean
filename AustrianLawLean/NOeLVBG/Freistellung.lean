@@ -33,13 +33,17 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §50‘ (Justiz und Vwgh): keine 
 * Abs 7 kürzt die Dienstbezüge nur, soweit dem Mandatar ein Bezug nach den Bezügegesetzen gebührt; ob er gebührt, ist eine Eingabe. Die Ansprüche nach § 36
   Abs 2 bis 13 und nach dem VIII. und IX. Teil der DPL 1972 sind von der Kürzung ausgenommen: Sie stehen als eigene Eingabe (`ausgenommen`).
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): Abs 7 nennt für National- und Bundesrat das „Bezügegesetz, BGBl.Nr. 273/1972“, für Landtage
+das NÖ Bezügegesetz „oder einer entsprechenden landesgesetzlichen Vorschrift“. Ob heutige Bezüge (etwa nach dem Bundesbezügegesetz) darunter fallen, entscheidet
+das Modell nicht: `mandatsbezug` ist eine Wertung.
+
 ## Nicht modelliert
 
 * § 50 Abs 6 (Entscheidung der Landesregierung ohne Einvernehmen, Anhörung der Präsidenten), Abs 8 Sätze 1 und 3 (die Höhe des Ruhebezuges ist Eingabe, die
   Sonderzahlungen sind nicht gerechnet), Abs 9 und 10.
 -/
 
--- Modultabelle: § 50 NÖ LVBG (Freistellung für Ämter und Mandate, gekürzte Bezüge) | `amt_immer_freigestellt`, `freigestellt_nie_ueber_dem_gekuerzten_bezug`
+-- Modultabelle: § 50 NÖ LVBG (Freistellung für Ämter und Mandate, gekürzte Bezüge) | `amt_immer_freigestellt`, `freigestellt_nie_ueber_dem_ruhebezug`
 
 namespace AustrianLawLean.NOeLVBG.Freistellung
 
@@ -145,33 +149,51 @@ theorem weiterbeschaeftigung_beispiele :
     weiterbeschaeftigung .andererLandtag .nein keinHindernis .nein = .nichtNachAbs4 := by decide
 
 /-- Die gekürzten Dienstbezüge (in Hundertstel Cent) nach Abs 7: `bezug` sind die kürzbaren Dienstbezüge in Cent, `ausgenommen` die Ansprüche nach § 36
-Abs 2 bis 13 und dem VIII. und IX. Teil der DPL 1972. `mandatsbezug`: Gebührt für den Zeitraum ein Bezug nach dem Bezügegesetz (oder dem NÖ Bezügegesetz)? -/
-def bezuege (l : Lage) (landesregelung : Wertung) (mandatsbezug : Bool) (bezug ausgenommen : Nat) (stichtag : Datum) : Option Nat :=
-  if Datum.lt stichtag beginn = true then none
-  else match abs4Anwendbar l landesregelung with
-    | .ja => some (bezug * (if mandatsbezug then 75 else 100) + ausgenommen * 100)
-    | .nein => some (bezug * 100 + ausgenommen * 100)
-    | .offen => if mandatsbezug then none else some (bezug * 100 + ausgenommen * 100)
+Abs 2 bis 13 und dem VIII. und IX. Teil der DPL 1972. `mandatsbezug`: Gebührt für den Zeitraum ein Bezug im Sinne des Abs 7 (Bezügegesetz, NÖ Bezügegesetz oder
+eine entsprechende landesgesetzliche Vorschrift)? `none` für die Funktionen des Abs 2: Wer freigestellt ist, zu dessen Bezug sagt § 50 nichts. -/
+def bezuege (l : Lage) (landesregelung mandatsbezug : Wertung) (bezug ausgenommen : Nat) (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag beginn = true ∨ l = .amt then none
+  else match abs4Anwendbar l landesregelung, mandatsbezug with
+    | .ja, .ja => some (bezug * 75 + ausgenommen * 100)
+    | .ja, .nein => some (bezug * 100 + ausgenommen * 100)
+    | .nein, _ => some (bezug * 100 + ausgenommen * 100)
+    | .offen, .nein => some (bezug * 100 + ausgenommen * 100)
+    | _, _ => none
 
 /-- 4 000 € Dienstbezug und 200 € ausgenommene Ansprüche: als Abgeordneter mit Mandatsbezug 3 200 €, als Gemeinderat 4 200 €. -/
 theorem bezuege_beispiele :
-    bezuege .nationalratOderBundesrat .offen true 400000 20000 ⟨2027, 1, 1⟩ = some 32000000 ∧
-    bezuege .gemeindemandat .offen true 400000 20000 ⟨2027, 1, 1⟩ = some 42000000 ∧
-    bezuege .andererLandtag .offen true 400000 20000 ⟨2027, 1, 1⟩ = none ∧
-    bezuege .landtagNoe .offen true 400000 20000 ⟨2014, 12, 31⟩ = none := by decide
+    bezuege .nationalratOderBundesrat .offen .ja 400000 20000 ⟨2027, 1, 1⟩ = some 32000000 ∧
+    bezuege .gemeindemandat .offen .ja 400000 20000 ⟨2027, 1, 1⟩ = some 42000000 ∧
+    bezuege .andererLandtag .offen .ja 400000 20000 ⟨2027, 1, 1⟩ = none ∧
+    bezuege .nationalratOderBundesrat .offen .offen 400000 20000 ⟨2027, 1, 1⟩ = none ∧
+    bezuege .amt .offen .nein 400000 20000 ⟨2027, 1, 1⟩ = none ∧
+    bezuege .landtagNoe .offen .ja 400000 20000 ⟨2014, 12, 31⟩ = none := by decide
 
 /-- § 50 Abs 8: Monatsbezug (in Hundertstel Cent) des vom Dienst freigestellten Mandatars: der Ruhebezug, höchstens der nach Abs 7 gekürzte Dienstbezug.
-`ruhebezug` und `dienstbezug` in Cent. -/
-def freigestelltBezug (ruhebezug dienstbezug : Nat) : Nat := min (ruhebezug * 100) (dienstbezug * 75)
+`ruhebezug`, `dienstbezug` (der kürzbare Teil) und `ausgenommen` (von der Kürzung ausgenommene Ansprüche) in Cent. `mandatsbezug` wie bei `bezuege`: Davon hängt
+ab, was „gemäß Abs. 7 zukäme“. `none`: offen und erheblich. -/
+def freigestelltBezug (ruhebezug dienstbezug ausgenommen : Nat) (mandatsbezug : Wertung) : Option Nat :=
+  let deckelGekuerzt := dienstbezug * 75 + ausgenommen * 100
+  let deckelVoll := dienstbezug * 100 + ausgenommen * 100
+  match mandatsbezug with
+  | .ja => some (min (ruhebezug * 100) deckelGekuerzt)
+  | .nein => some (min (ruhebezug * 100) deckelVoll)
+  | .offen => if ruhebezug * 100 ≤ deckelGekuerzt then some (ruhebezug * 100) else none
 
-/-- Der Bezug des Freigestellten übersteigt nie drei Viertel des Dienstbezugs und nie den Ruhebezug. -/
-theorem freigestellt_nie_ueber_dem_gekuerzten_bezug (r d : Nat) : freigestelltBezug r d ≤ d * 75 ∧ freigestelltBezug r d ≤ r * 100 := by
-  unfold freigestelltBezug; omega
+/-- Der Bezug des Freigestellten übersteigt nie den Ruhebezug. -/
+theorem freigestellt_nie_ueber_dem_ruhebezug (r d a x : Nat) (w : Wertung) (h : freigestelltBezug r d a w = some x) : x ≤ r * 100 := by
+  cases w <;> simp [freigestelltBezug] at h
+  · omega
+  · omega
+  · omega
 
-example : freigestelltBezug 500000 400000 ≤ 400000 * 75 := (freigestellt_nie_ueber_dem_gekuerzten_bezug 500000 400000).1
+example : (20000000 : Nat) ≤ 200000 * 100 := freigestellt_nie_ueber_dem_ruhebezug 200000 400000 0 20000000 .ja (by decide)
 
-/-- Ruhebezug 2 000 € bleibt, Ruhebezug 3 500 € wird bei 4 000 € Dienstbezug auf 3 000 € gekürzt. -/
+/-- Ruhebezug 2 000 € bleibt; Ruhebezug 3 500 € wird bei 4 000 € Dienstbezug und gebührendem Mandatsbezug auf 3 000 € gekürzt, mit 200 € ausgenommenen Ansprüchen
+auf 3 200 €. -/
 theorem freigestellt_beispiele :
-    freigestelltBezug 200000 400000 = 20000000 ∧ freigestelltBezug 350000 400000 = 30000000 := by decide
+    freigestelltBezug 200000 400000 0 .ja = some 20000000 ∧ freigestelltBezug 350000 400000 0 .ja = some 30000000 ∧
+    freigestelltBezug 350000 400000 20000 .ja = some 32000000 ∧ freigestelltBezug 350000 400000 0 .nein = some 35000000 ∧
+    freigestelltBezug 350000 400000 0 .offen = none := by decide
 
 end AustrianLawLean.NOeLVBG.Freistellung

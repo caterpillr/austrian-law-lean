@@ -44,12 +44,14 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §5‘ und ‚NÖ LVBG §69‘ (J
 
 ## Nicht modelliert
 
+* § 5 betrifft nur das Entlohnungsschema I; ein Sondervertrag (§ 3) kann abweichen.
+
 * § 5 Abs 1 (Dienstzweigeordnung der DPL 1972, Zuordnung der Entlohnungsgruppen zu den Verwendungsgruppen), Abs 5 und 7.
 * § 69 Abs 1, 3 (sinngemäß geltende Bestimmungen des VBG 1948), Abs 6 (Lehrverpflichtung), Abs 2 Schlussteil (§ 49 Abs 2 mit der Lehrverpflichtung; § 7
   Abs 3 mit den Ergänzungen des § 38 VBG 1948).
 -/
 
--- Modultabelle: §§ 5, 69 NÖ LVBG (Frist für die Dienstprüfung, Kürzung, Sonderbestimmungen für Vertragslehrer) | `lehrer_ohne_urlaubsrecht`, `schema_zwei_ohne_hoeherversicherung`
+-- Modultabelle: §§ 5, 69 NÖ LVBG (Frist für die Dienstprüfung, Kürzung, Sonderbestimmungen für Vertragslehrer) | `lehrer_ohne_paragraph44`, `schema_zwei_ohne_hoeherversicherung`
 
 namespace AustrianLawLean.NOeLVBG.Sondergruppen
 
@@ -62,19 +64,16 @@ def beginn5 : Datum := ⟨2015, 1, 1⟩
 /-! ## § 5: Frist für die Dienstprüfung und Kürzung -/
 
 /-- § 5 Abs 2 und 4: Ist die im Vertrag eingeräumte Frist zur Ablegung der Prüfung (bis `fristende`) lang genug? `abs4` heißt: Dienstzweig 18, 19, 29 oder 54
-ohne die vorgeschriebene Staatsprüfung oder Ausbildung (mindestens zwei Jahre), sonst gilt Abs 2 (mindestens 18 Monate). -/
-def pruefungsfristReicht (abs4 : Bool) (dienstantritt fristende : Datum) : Option Bool :=
-  if Datum.lt dienstantritt beginn5 = true then none
-  else some (Datum.le (Datum.plusMonate dienstantritt (if abs4 then 24 else 18)) fristende)
+ohne die vorgeschriebene Staatsprüfung oder Ausbildung (mindestens zwei Jahre), sonst gilt Abs 2 (mindestens 18 Monate). `fristbeginn`: Abs 2 zählt ab Dienstantritt; Abs 4 nennt keinen Beginn, ihn gibt der Aufrufer an. -/
+def pruefungsfristReicht (abs4 : Bool) (fristbeginn fristende : Datum) : Option Bool :=
+  if Datum.lt fristbeginn beginn5 = true then none
+  else some (Datum.le (Datum.plusMonate fristbeginn (if abs4 then 24 else 18)) fristende)
 
-/-- Dienstantritt 1. März 2027: Die 18 Monate reichen bis 1. September 2028, ein Tag weniger genügt nicht; nach Abs 4 erst bis 1. März 2029. -/
+/-- Dienstantritt 1. März 2027: Die 18 Monate reichen bis 1. September 2028, ein Tag weniger genügt nicht; nach Abs 4 mit Fristbeginn an diesem Tag erst bis 1. März 2029. -/
 theorem pruefungsfrist_grenzen :
     pruefungsfristReicht false ⟨2027, 3, 1⟩ ⟨2028, 9, 1⟩ = some true ∧ pruefungsfristReicht false ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ = some false ∧
     pruefungsfristReicht true ⟨2027, 3, 1⟩ ⟨2029, 2, 28⟩ = some false ∧ pruefungsfristReicht true ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ = some true ∧
     pruefungsfristReicht false ⟨2014, 12, 31⟩ ⟨2030, 1, 1⟩ = none := by decide
-
-/-- Die Dienstzweige, für die Abs 3 die Aufnahme ohne die vorgeschriebenen Bedingungen erlaubt. -/
-def zweigeAbs3 : List Nat := [4, 10, 12, 17, 25, 43, 60]
 
 /-- § 5 Abs 3 und 6: Gilt die Einschränkung (Entlohnungsgruppe e bzw. Kürzung um einen Vorrückungsbetrag) am `stichtag` noch? `erfuellt` ist der Tag, an dem die
 Bedingungen erfüllt wurden, `none`: noch nicht. Ergebnis `none`: der Tag ist gerade der Monatserste, an dem sie erfüllt wurden, oder der Stichtag liegt vor der gelesenen Fassung. -/
@@ -93,7 +92,19 @@ theorem einschraenkung_grenzen :
     einschraenkungGilt (some ⟨2027, 3, 1⟩) ⟨2027, 3, 15⟩ = none ∧ einschraenkungGilt (some ⟨2027, 12, 2⟩) ⟨2028, 1, 1⟩ = some false ∧
     einschraenkungGilt none ⟨2027, 4, 1⟩ = some true ∧ einschraenkungGilt none ⟨2014, 12, 31⟩ = none ∧ einschraenkungGilt (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ = some false := by decide
 
-/-- § 5 Abs 6: Monatsentgelt (in Cent) des Erziehers, der nur die Reifeprüfung nachweist: um `vorrueckung` gekürzt, solange die Einschränkung gilt. -/
+/-- Die Dienstzweige, für die Abs 3 die Aufnahme ohne die vorgeschriebenen Bedingungen erlaubt. -/
+def zweigeAbs3 : List Nat := [4, 10, 12, 17, 25, 43, 60]
+
+/-- § 5 Abs 3: Ist die Person des Dienstzweigs `dienstzweig` noch in Entlohnungsgruppe e einzureihen? `none` für andere Dienstzweige (Abs 3 sagt zu ihnen
+nichts). -/
+def gruppeE (dienstzweig : Nat) (erfuellt : Option Datum) (stichtag : Datum) : Option Bool :=
+  if dienstzweig ∈ zweigeAbs3 then einschraenkungGilt erfuellt stichtag else none
+
+theorem gruppeE_beispiele :
+    gruppeE 4 none ⟨2027, 4, 1⟩ = some true ∧ gruppeE 5 none ⟨2027, 4, 1⟩ = none ∧
+    gruppeE 60 (some ⟨2027, 3, 17⟩) ⟨2027, 4, 1⟩ = some false := by decide
+
+/-- § 5 Abs 6 (Dienstzweig 46): Monatsentgelt (in Cent) des Erziehers, der nur die Reifeprüfung nachweist: um `vorrueckung` gekürzt, solange die Einschränkung gilt. -/
 def entgeltDz46 (entgelt vorrueckung : Nat) (erfuellt : Option Datum) (stichtag : Datum) : Option Nat :=
   (einschraenkungGilt erfuellt stichtag).map (fun g => if g then entgelt - vorrueckung else entgelt)
 
@@ -138,12 +149,13 @@ def giltFuerVertragslehrer (b : Bestimmung) (s : Schema) (dienstbeginn stichtag 
   if Datum.lt dienstbeginn ⟨2003, 1, 1⟩ = true ∨ Datum.lt stichtag ⟨2015, 1, 1⟩ = true then none
   else some (!ausgenommenAbs2 b && !(decide (s = .zweiL) && ausgenommenAbs5 b))
 
-/-- Die Urlaubsbestimmungen gelten für Vertragslehrer keines Schemas (für Dienstverhältnisse ab 2003). -/
-theorem lehrer_ohne_urlaubsrecht (s : Schema) (d t : Datum) (h : Datum.lt d ⟨2003, 1, 1⟩ = false) (ht : Datum.lt t ⟨2015, 1, 1⟩ = false) :
+/-- § 44 (Ausmaß des Erholungsurlaubes) gilt für Vertragslehrer keines Schemas (Dienstverhältnisse ab 2003); für sie gilt nach § 69 Abs 3 sinngemäß § 47 VBG
+1948. -/
+theorem lehrer_ohne_paragraph44 (s : Schema) (d t : Datum) (h : Datum.lt d ⟨2003, 1, 1⟩ = false) (ht : Datum.lt t ⟨2015, 1, 1⟩ = false) :
     giltFuerVertragslehrer .p44 s d t = some false := by
   simp [giltFuerVertragslehrer, h, ht, ausgenommenAbs2]
 
-example : giltFuerVertragslehrer .p44 .einsL ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some false := lehrer_ohne_urlaubsrecht _ _ _ (by decide) (by decide)
+example : giltFuerVertragslehrer .p44 .einsL ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some false := lehrer_ohne_paragraph44 _ _ _ (by decide) (by decide)
 
 /-- Die Höherversicherung und die Kündigungsfristen des § 62 fehlen nur im Schema II L. -/
 theorem schema_zwei_ohne_hoeherversicherung :
