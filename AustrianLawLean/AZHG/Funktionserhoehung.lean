@@ -27,11 +27,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 9 rechnet das Modul wie `AZHG.Auslandszulage` erst ab 1. Juli 2018 (davor `none`). § 14 gilt in dieser Fassung seit 1. April 2001,
 § 15 seit 29. Januar 2020; davor `none`.
 
+## Rechtsprechung
+
+VwGH-Rechtssätze, Stand der Abfrage 31. Dezember 2026.
+
+* VwGH 4. 9. 2012, 2012/12/0024 (ECLI:AT:VWGH:2012:2012120024.X03 und .X04): Die Liste des § 9 Abs 1 (damalige Fassungen) ist abschließend; eine
+  Erweiterung um andere Verwendungen durch Analogie kommt nicht in Betracht. Zu §§ 14 und 15 ist nichts verwendet.
+
 ## Befunde
 
-* **Die Stellvertretung zählt bei Verbands- und Kompaniekommando zwei Werteinheiten weniger** (`stellvertretung_nur_genannte`); für die
+* **Die Stellvertretung zählt bei Verbands- und Kompaniekommando zwei Werteinheiten weniger** (`stellvertretung_z1bis3_zwei_weniger`); für die
   Stellvertretung der übrigen Funktionen des Abs 1 regelt der Text nichts.
-* **Ein Vorgesetzter eines Kontingents allein** hat einen höheren Zuschlag als jede Funktion nach Abs 1 (`kontingent_grossverband_hoechster`).
+* **Ein Vorgesetzter allein eines Kontingents ab der Stärke eines großen Verbandes** hat einen höheren Zuschlag als jede Funktion nach Abs 1
+  (`kontingent_grossverband_hoechster`).
 
 ## Spannungen
 
@@ -51,7 +59,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9 Abs 2 bis 7, 14, 15 Abs 3, 4 und 7 Z 2 AZHG | `stellvertretung_nur_genannte`, `kontingent_grossverband_hoechster`, `vorschuss_hoechstens_zwei_drittel`
+-- Modultabelle: §§ 9 Abs 2 bis 7, 14, 15 Abs 3, 4 und 7 Z 2 AZHG | `stellvertretung_z1bis3_zwei_weniger`, `kontingent_grossverband_hoechster`, `vorschuss_hoechstens_zwei_drittel`
 
 namespace AustrianLawLean.AZHG.Funktionserhoehung
 
@@ -122,7 +130,7 @@ anderen Funktionen regelt der Text nichts; `werteinheitenRoh` antwortet dann `no
 def abs1WE (f : Funktion) (stellvertretung : Bool) : Nat :=
   if stellvertretung && abs1Z1bis3 f then funktionWE f - 2 else funktionWE f
 
-/-- Eingabe: die ausgeübten Funktionen. -/
+/-- Eingabe: die ausgeübten Funktionen. Vorausgesetzt ist jeweils eine dauernde Tätigkeit (§ 9 Abs 1 bis 3); nur solche sind einzutragen. -/
 structure Taetigkeit where
   /-- Funktionen nach Abs 1 mit der Angabe, ob sie nur vertretungsweise ausgeübt werden. -/
   abs1 : List (Funktion × Bool)
@@ -144,7 +152,7 @@ structure Spanne where
 
 /-- § 9 Abs 2 bis 7 in ganzen Werteinheiten (ohne die Halbierung des Abs 8). `none`: Der Text regelt die Verbindung nicht (Beobachtertätigkeit
 neben anderen Funktionen, gar keine Funktion, oder die
-Stellvertretung einer Funktion, die Abs 7 nicht nennt). Ein Kontingent neben Funktionen nach Abs 1 oder 3 zählt nicht: Abs 6 gilt nur für
+Stellvertretung einer Funktion, die Abs 7 nicht nennt, auch neben einer höheren Funktion, also vorsichtig). Ein Kontingent neben Funktionen nach Abs 1 oder 3 zählt nicht: Abs 6 gilt nur für
 den, der „ausschließlich“ diese Tätigkeit wahrnimmt.
 @key 10001585/p9/abs2
 @key 10001585/p9/abs4 -/
@@ -153,9 +161,10 @@ def werteinheitenRoh (t : Taetigkeit) : Option Spanne :=
   if t.abs1.any (fun p => p.2 && !abs1Z1bis3 p.1) then none
   else match werte, t.beobachter, t.kontingent with
   | [], some (sektor, stv), none =>
-    let w := beobachterWE sektor
-    let w := if stv && sektor then w - 2 else w
-    some ⟨w, w⟩
+    if stv && !sektor then none
+    else
+      let w := beobachterWE sektor - (if stv then 2 else 0)
+      some ⟨w, w⟩
   | [], none, some (k, stv) =>
     let w := kontingentWE k - (if stv then 2 else 0)
     some ⟨w, w⟩
@@ -169,12 +178,13 @@ def werteinheitenRoh (t : Taetigkeit) : Option Spanne :=
     else some ⟨hoechste, hoechste⟩
   | _ :: _, _, _ => none
 
-/-- § 9 Abs 8 auf die Spanne: bei Z 3 und 4 halb. Vor dem 1. Juli 2018: `none`.
+/-- § 9 Abs 8 auf die Spanne: bei Z 3 und 4 halb; bei der inländischen Vorbereitung (§ 2 Abs 2 Z 2) gibt es keine Zuschläge. Vor dem 1. Juli 2018: `none`.
 @key 10001585/p9/abs8 -/
 def funktionszuschlag (stichtag : Datum) (a : Anspruchsart) (t : Taetigkeit) : Option (Rat × Rat) :=
   if Datum.lt stichtag ⟨2018, 7, 1⟩ then none
   else (werteinheitenRoh t).map fun s =>
     match a with
+    | .inlandsVorbereitung => (0, 0)
     | .sonstigeVorbereitung => ((s.unten : Rat) / 2, (s.oben : Rat) / 2)
     | .uebung => ((s.unten : Rat) / 2, (s.oben : Rat) / 2)
     | _ => ((s.unten : Rat), (s.oben : Rat))
@@ -293,12 +303,11 @@ def militaerEinstufung (stichtag : Datum) (g : Dienstgrad) : Option (Verwendungs
 
 /-! ## Sätze -/
 
-/-- Die Stellvertretung mindert nur bei den Funktionen der Z 1 bis 3, und dort um genau zwei Werteinheiten. -/
-theorem stellvertretung_nur_genannte (f : Funktion) :
-    abs1WE f true + (if abs1Z1bis3 f then 2 else 0) = abs1WE f false := by
-  cases f <;> decide
+/-- Bei den Funktionen der Z 1 bis 3 mindert die Stellvertretung um genau zwei Werteinheiten. -/
+theorem stellvertretung_z1bis3_zwei_weniger (f : Funktion) (h : abs1Z1bis3 f = true) : abs1WE f true + 2 = abs1WE f false := by
+  cases f <;> first | rfl | simp [abs1Z1bis3] at h
 
-/-- Kein Vorgesetzter einer Funktion nach Abs 1 erreicht allein den Zuschlag des Kommandos über ein Kontingent in Verbandsstärke. -/
+/-- Keine Funktion nach Abs 1 erreicht den Zuschlag für ein Kontingent ab der Stärke eines großen Verbandes. -/
 theorem kontingent_grossverband_hoechster (f : Funktion) (s : Bool) : abs1WE f s < kontingentWE .grossVerband := by
   cases f <;> cases s <;> decide
 
@@ -337,7 +346,7 @@ example : werteinheitenRoh { musterTaetigkeit with abs1 := [(.zug, false), (.gru
   decide
 example : werteinheitenRoh { musterTaetigkeit with beobachter := some (true, false) } = some ⟨4, 4⟩ ∧
     werteinheitenRoh { musterTaetigkeit with beobachter := some (true, true) } = some ⟨2, 2⟩ ∧
-    werteinheitenRoh { musterTaetigkeit with beobachter := some (false, true) } = some ⟨2, 2⟩ ∧
+    werteinheitenRoh { musterTaetigkeit with beobachter := some (false, true) } = none ∧
     werteinheitenRoh { musterTaetigkeit with kontingent := some (.kompanie, true) } = some ⟨6, 6⟩ ∧
     werteinheitenRoh { musterTaetigkeit with abs3 := [.fachoffizierin], beobachter := some (false, false) } = none ∧
     werteinheitenRoh { musterTaetigkeit with beobachter := some (false, false), kontingent := some (.zug, false) } = none := by decide
@@ -345,6 +354,8 @@ example : funktionszuschlag ⟨2024, 1, 1⟩ .einsatz { musterTaetigkeit with ab
     funktionszuschlag ⟨2024, 1, 1⟩ .uebung { musterTaetigkeit with abs1 := [(.kompanie, false)] } = some (3, 3) ∧
     funktionszuschlag ⟨2024, 1, 1⟩ .sonstigeVorbereitung { musterTaetigkeit with abs1 := [(.halbzug, false)] } = some (3 / 2, 3 / 2) ∧
     funktionszuschlag ⟨2018, 6, 30⟩ .einsatz { musterTaetigkeit with abs1 := [(.zug, false)] } = none := by decide +kernel
+example : funktionszuschlag ⟨2024, 1, 1⟩ .inlandsVorbereitung { musterTaetigkeit with abs1 := [(.kompanie, false)] } = some (0, 0) := by
+  decide +kernel
 example : vorschuss ⟨2024, 1, 1⟩ 300000 200000 true .ja .nein = some .ja ∧
     vorschuss ⟨2024, 1, 1⟩ 300000 200001 true .ja .ja = some .nein ∧
     vorschuss ⟨2024, 1, 1⟩ 300000 100 false .ja .ja = some .nein ∧
@@ -362,8 +373,7 @@ example : militaerEinstufung ⟨2024, 1, 1⟩ .rekrutBisZugsfuehrer = some (.mZC
     militaerEinstufung ⟨2024, 1, 1⟩ .leutnantBisHauptmann = some (.mBO2, 8) ∧
     militaerEinstufung ⟨2024, 1, 1⟩ .majorBisGeneral = some (.mBO1, 8) ∧
     militaerEinstufung ⟨2020, 1, 28⟩ .majorBisGeneral = none := by decide +kernel
-example : abs1WE .grossVerband true + (if abs1Z1bis3 .grossVerband then 2 else 0) = abs1WE .grossVerband false :=
-  stellvertretung_nur_genannte _
+example : abs1WE .grossVerband true + 2 = abs1WE .grossVerband false := stellvertretung_z1bis3_zwei_weniger _ rfl
 example : abs1WE .grossVerband false < kontingentWE .grossVerband := kontingent_grossverband_hoechster _ _
 example : 3 * 200000 ≤ 2 * 300000 :=
   vorschuss_hoechstens_zwei_drittel ⟨2024, 1, 1⟩ 300000 200000 true .ja .nein (by decide +kernel)

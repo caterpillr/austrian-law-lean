@@ -51,13 +51,20 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
   Psyche fehlen; ob Mobbing die Ursache war, ist im Verfahren nach § 25 Abs 5 für sich genommen ohne Bedeutung.
   Ob die Eignung fehlt, ist im Modell die Eingabe `ungeeignetFestgestellt`.
 * VwGH 9. 9. 2016, 2013/12/0171 (ECLI:AT:VWGH:2016:2013120171.X02): Zu Recht empfangene Bereitstellungsprämien sind keine Übergenüsse.
+* VwGH 15. 7. 2011, 2008/11/0181 (ECLI:AT:VWGH:2011:2008110181.X01 bis .X03): Wer die Freiwilligkeit zur Entsendung nicht mehr aufrecht hält, etwa
+  durch Kündigung, ist ungeeignet nach § 25 Abs 4 Z 2; die Beweggründe sind unerheblich. Das gehört in die Eingabe `ungeeignetFestgestellt`.
+* VwGH 16. 9. 2013, 2013/12/0072 (ECLI:AT:VWGH:2013:2013120072.X02 und .X08): Die Rückerstattung nach § 29 Abs 1 Z 1 verlangt kein Verschulden.
+* VwGH 18. 9. 2012, 2010/11/0019 (ECLI:AT:VWGH:2012:2010110019.X01): Es zählen nur Einsätze während der jeweiligen Auslandseinsatzbereitschaft
+  (Eingaben `einsatzGeleistet`, `einsatzMonate`).
+* VwGH 23. 5. 2012, 2008/11/0040 (ECLI:AT:VWGH:2012:2008110040.X02): Auslandsübungen sind kein Auslandseinsatz im Sinn des § 29 Abs 1 Z 2; sie
+  zählen bei `einsatzGeleistet` und `einsatzMonate` nicht.
 
 ## Befunde
 
 * **Ohne Einsatz zahlt man ab Beginn zurück, mit einem kurzen Einsatz nur ab dessen Ende** (`kurzer_einsatz_weniger`).
 * **Ab sechs Monaten Einsatz insgesamt entfällt die Rückerstattung** (`sechs_monate_nichts`), ebenso wenn der militärische Bedarf wegfällt oder
-  der Zeitraum abläuft (`ohne_ablehnung_nichts`).
-* **Die Rückerstattung der Prämien verjährt nicht** (VwGH; `praemien_verjaehren_nicht`), die eines Übergenusses nach drei Jahren.
+  der Zeitraum abläuft (`ohne_bedarf_oder_zeitablauf_nichts`).
+* **Die Rückerstattung der Prämien verjährt nicht** (VwGH Ro 2020/12/0003), die eines Übergenusses nach drei Jahren.
 
 ## Spannungen
 
@@ -69,6 +76,9 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
 
 ## Nicht modelliert
 
+* § 25 Abs 1 im Übrigen: Wer sich melden kann (Soldaten in Einheiten nach § 101a GehG), die freiwillige schriftliche Meldung und die
+  Teilnahme an Einsätzen von mindestens sechs Monaten.
+* § 34 Abs 1: Für vor dem 1. Jänner 2012 Entsandte gilt bis zum Ende ihrer Entsendung das bisherige Recht (berührt § 29 Abs 5).
 * § 25 Abs 2 Satz 3 (Eignung und Bedarf bei der Annahme) und Abs 5 (Bescheid über das Ende).
 * § 26 (Pflichten) und § 29 Abs 3 (Hereinbringung nach § 55 HGG 2001).
 * Die Fassungen vor dem 1. Dezember 2003 und die Zeit vor § 31a (`nichtModelliert` bzw. `none`).
@@ -77,7 +87,7 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 29, 31a AZHG, VwGH Ro 2020/12/0003, Ra 2017/12/0030, Ra 2017/12/0020 | `kurzer_einsatz_weniger`, `praemien_verjaehren_nicht`, `ohne_ablehnung_nichts`
+-- Modultabelle: §§ 25, 29, 31a AZHG, VwGH Ro 2020/12/0003, Ra 2017/12/0030, Ra 2017/12/0020 | `kurzer_einsatz_weniger`, `sechs_monate_nichts`, `ohne_bedarf_oder_zeitablauf_nichts`
 
 namespace AustrianLawLean.AZHG.Bereitschaft
 
@@ -94,7 +104,7 @@ def beruehrtFruehjahr2020 (von bis : Datum) : Bool :=
 
 /-! ## § 25: Zeitraum und Weiterverpflichtung -/
 
-/-- § 25 Abs 1 und 3: Jahre der Bereitschaft nach den Verlängerungen (je ein oder mehrere ganze Jahre). `none`: eine Verlängerung um 0 Jahre
+/-- § 25 Abs 1 und 3: Jahre der Bereitschaft (nur die Dauer; Personenkreis, Meldung und die sechs Monate sind nicht Teil der Funktion) nach den Verlängerungen (je ein oder mehrere ganze Jahre). `none`: eine Verlängerung um 0 Jahre
 ist keine.
 @key 10001585/p25/abs1
 @key 10001585/p25/abs3/satz1 -/
@@ -111,7 +121,7 @@ def erstmeldungWirksam (bedingung angenommen : Bool) : Bool :=
 
 /-- § 25 Abs 3: Gilt die schriftliche Meldung der Weiterverpflichtung als angenommen? Die erste Antwort ist die Ablehnung (Tag der Ablehnung,
 sonst `none`), `heute` der Tag der Beurteilung. `none` des Ergebnisses: vor dem 1. Dezember 2003. Offen: die Frist läuft noch, das Ende fällt
-auf einen freien Tag oder die Frist berührt das Frühjahr 2020. § 25 Abs 2 gilt mit: eine Meldung unter Bedingungen wird nicht angenommen.
+auf einen freien Tag oder die Frist berührt das Frühjahr 2020 und die Antwort hängt an einer Verlängerung um bis zu 40 Tage. § 25 Abs 2 gilt mit: eine Meldung unter Bedingungen wird nicht angenommen.
 @key 10001585/p25/abs3/satz2 -/
 def weiterverpflichtungAngenommen (meldung : Datum) (bedingung : Bool) (ablehnung : Option Datum) (heute : Datum) : Option Wertung :=
   if Datum.lt meldung giltAb25 then none
@@ -122,11 +132,12 @@ def weiterverpflichtungAngenommen (meldung : Datum) (bedingung : Bool) (ablehnun
       | some a =>
         match rechtzeitigMitOderOhneVerschiebung ende a with
         | .ja => .nein
-        | .nein => if beruehrtFruehjahr2020 meldung ende then .offen else .ja
+        | .nein => if beruehrtFruehjahr2020 meldung ende && rechtzeitigMitOderOhneVerschiebung (ende.plusTage 40) a != .nein then .offen else .ja
         | .offen => .offen
       | none =>
         if rechtzeitigMitOderOhneVerschiebung ende heute == .nein then
-          (if beruehrtFruehjahr2020 meldung ende then .offen else .ja)
+          (if beruehrtFruehjahr2020 meldung ende && rechtzeitigMitOderOhneVerschiebung (ende.plusTage 40) heute != .nein then .offen
+           else .ja)
         else .offen)
 
 /-! ## § 25 Abs 4 bis 6: vorzeitiges Ende -/
@@ -147,19 +158,18 @@ inductive Ende where
   | zeitablauf
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 4: vorzeitiges Ende. `none`: Keiner der drei Gründe liegt vor. Reihenfolge ohne Vorrang: Ablehnung vor Eignung vor Bedarf
-(Lesart für das Zusammentreffen).
+/-- § 25 Abs 4: die verwirklichten Gründe für ein vorzeitiges Ende, in der Reihenfolge des Gesetzes; eine leere Liste: keiner. Bei mehr als
+einem Grund entscheidet, welcher zuerst eintrat (die Bereitschaft ist dann schon beendet). Das rechnet die Funktion nicht: Den ersten Grund
+trägt man als `Verlauf.grund` ein.
 @key 10001585/p25/abs4/satz1
 @key 10001585/p25/abs4/z1
 @key 10001585/p25/abs4/z2
 @key 10001585/p25/abs4/z3
 @nicht-modelliert 10001585/p25/abs5: Die Feststellung des Endes mit Bescheid ist eine Verfahrensform; das Ende selbst ist Ergebnis bzw.
 Eingabe. -/
-def vorzeitigesEnde (abgelehnt ungeeignetFestgestellt dienstunfall schwangerschaft keinBedarf : Bool) : Option Ende :=
-  if abgelehnt then some .ablehnung
-  else if ungeeignetFestgestellt then some (.ungeeignet dienstunfall schwangerschaft)
-  else if keinBedarf then some .keinBedarf
-  else none
+def endigungsgruende (abgelehnt ungeeignetFestgestellt dienstunfall schwangerschaft keinBedarf : Bool) : List Ende :=
+  (if abgelehnt then [.ablehnung] else []) ++ (if ungeeignetFestgestellt then [.ungeeignet dienstunfall schwangerschaft] else []) ++
+    (if keinBedarf then [.keinBedarf] else [])
 
 /-! ## § 29: Rückerstattung der Bereitstellungsprämien -/
 
@@ -168,9 +178,9 @@ structure Verlauf where
   /-- Tag, an dem die Bereitschaft endet. -/
   ende : Datum
   grund : Ende
-  /-- Wurde während der Bereitschaft überhaupt ein Auslandseinsatz geleistet? -/
+  /-- Wurde während der jeweiligen Bereitschaft überhaupt ein Auslandseinsatz geleistet (keine Auslandsübung)? -/
   einsatzGeleistet : Bool
-  /-- Vollendete Monate aller Auslandseinsätze während der Bereitschaft zusammen. -/
+  /-- Vollendete Monate aller Auslandseinsätze während der jeweiligen Bereitschaft zusammen (ohne Übungen). -/
   einsatzMonate : Nat
   /-- Seit Beginn des jeweiligen Verpflichtungszeitraumes bezogene Prämien in Cent. -/
   seitBeginn : Nat
@@ -239,6 +249,13 @@ def innerhalbDreiJahren (von tag : Datum) : Wertung :=
       (if rechtzeitigMitOderOhneVerschiebung (ende.plusTage 40) tag == .nein then w else .offen)
     else w
 
+/-- § 31a Abs 4: Nach dem rechnerischen Fristende steht die Verjährung nur fest, wenn weder gehemmt noch unterbrochen wurde. Wie lange eine
+Hemmung oder Unterbrechung hinausschiebt, rechnet das Modell nicht; dann ist offen. `w`: rechtzeitig (`ja` kommt hier nicht an). -/
+def nachFristende (w hemmungOderUnterbrechung : Wertung) : Wertung :=
+  match hemmungOderUnterbrechung with
+  | .nein => w.nicht
+  | _ => .offen
+
 /-- § 31a Abs 1 und 4: Ist der Anspruch auf eine Leistung verjährt? Entstanden vor dem 30. Juni 2015: `none`. Eine Hemmung oder Unterbrechung
 nach bürgerlichem Recht (Abs 4) ist eine Wertung; ein Antrag im Verwaltungsverfahren steht der Klage gleich und zählt als Geltendmachung.
 @key 10001585/p31a/abs1
@@ -247,7 +264,7 @@ def anspruchVerjaehrt (entstanden geltend : Datum) (hemmungOderUnterbrechung : W
   if Datum.lt entstanden giltAb31a then none
   else some (match innerhalbDreiJahren entstanden geltend with
     | .ja => .nein
-    | w => w.nicht.und hemmungOderUnterbrechung.nicht)
+    | w => nachFristende w hemmungOderUnterbrechung)
 
 /-- Was zurückgefordert wird. -/
 inductive Forderung where
@@ -266,7 +283,7 @@ def rueckforderungVerjaehrt (f : Forderung) (entrichtet geltend : Datum) (hemmun
     if Datum.lt entrichtet giltAb31a then none
     else some (match innerhalbDreiJahren entrichtet geltend with
       | .ja => .nein
-      | w => w.nicht.und hemmungOderUnterbrechung.nicht)
+      | w => nachFristende w hemmungOderUnterbrechung)
 
 /-- § 31a Abs 3: Was trotz Verjährung geleistet wurde, kann nicht zurückgefordert werden. Steht die Verjährung nicht fest, gibt diese
 Bestimmung keine Antwort.
@@ -298,14 +315,14 @@ theorem sechs_monate_nichts (v : Verlauf) (h : 6 ≤ v.einsatzMonate) (he : v.ei
   all_goals first | omega | simp_all
 
 /-- Fällt der Bedarf weg oder läuft der Zeitraum ab, ist nach Abs 1 nie ein Betrag zurückzuzahlen. -/
-theorem ohne_ablehnung_nichts (v : Verlauf) (h : v.grund = .keinBedarf ∨ v.grund = .zeitablauf) :
+theorem ohne_bedarf_oder_zeitablauf_nichts (v : Verlauf) (h : v.grund = .keinBedarf ∨ v.grund = .zeitablauf) :
     ∀ c, rueckerstattung v ≠ .betrag c := by
   intro c
   unfold rueckerstattung
   rcases h with h | h <;> repeat' split
   all_goals simp_all
 
-/-- Die Prämienrückforderung verjährt an keinem Tag. -/
+/-- Die Prämienrückforderung verjährt an keinem Tag (entfaltet nur die Festlegung in `rueckforderungVerjaehrt`; Grund ist VwGH Ro 2020/12/0003). -/
 theorem praemien_verjaehren_nicht (entrichtet geltend : Datum) (w : Wertung) :
     rueckforderungVerjaehrt .praemien entrichtet geltend w = some .nein := rfl
 
@@ -328,12 +345,14 @@ example : weiterverpflichtungAngenommen ⟨2024, 2, 5⟩ false (some ⟨2024, 3,
 -- Ende am Sonntag, 3. März 2024: am Montag, 4. März, ist offen.
 example : weiterverpflichtungAngenommen ⟨2024, 2, 4⟩ false (some ⟨2024, 3, 4⟩) ⟨2024, 4, 1⟩ = some .offen := by decide +kernel
 example : weiterverpflichtungAngenommen ⟨2003, 11, 30⟩ false none ⟨2004, 4, 1⟩ = none ∧
-    weiterverpflichtungAngenommen ⟨2020, 3, 2⟩ false none ⟨2020, 6, 1⟩ = some .offen := by decide +kernel
+    weiterverpflichtungAngenommen ⟨2020, 3, 2⟩ false none ⟨2020, 4, 15⟩ = some .offen ∧
+    weiterverpflichtungAngenommen ⟨2020, 3, 2⟩ false none ⟨2020, 6, 1⟩ = some .ja := by decide +kernel
 example : keinMilitaerischerBedarf false false = false ∧ keinMilitaerischerBedarf true false = true ∧
     keinMilitaerischerBedarf false true = true := by decide
-example : vorzeitigesEnde false false false false false = none ∧ vorzeitigesEnde true true true false true = some .ablehnung ∧
-    vorzeitigesEnde false true true false false = some (.ungeeignet true false) ∧
-    vorzeitigesEnde false false false false true = some .keinBedarf := by decide
+example : endigungsgruende false false false false false = [] ∧
+    endigungsgruende true true true false true = [.ablehnung, .ungeeignet true false, .keinBedarf] ∧
+    endigungsgruende false true true false false = [.ungeeignet true false] ∧
+    endigungsgruende false false false false true = [.keinBedarf] := by decide
 example : rueckerstattung musterVerlauf = .betrag 600000 := by decide +kernel
 example : rueckerstattung { musterVerlauf with einsatzGeleistet := true, einsatzMonate := 5, seitLetztemEinsatz := 100000 } = .betrag 100000 ∧
     rueckerstattung { musterVerlauf with einsatzGeleistet := true, einsatzMonate := 6, seitLetztemEinsatz := 100000 } = .nichts ∧
@@ -353,7 +372,7 @@ example : uebergenussZuErsetzen 500 .ja = some 0 ∧ uebergenussZuErsetzen 500 .
 example : anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ .nein = some .nein ∧
     anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ .nein = some .ja ∧
     anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ .offen = some .offen ∧
-    anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ .ja = some .nein ∧
+    anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ .ja = some .offen ∧
     anspruchVerjaehrt ⟨2015, 6, 29⟩ ⟨2026, 3, 3⟩ .nein = none := by decide +kernel
 -- Frühjahr 2020: Ende am 1. April 2020, am Tag danach offen, nach Ablauf der Verlängerung verjährt.
 example : anspruchVerjaehrt ⟨2017, 4, 1⟩ ⟨2020, 4, 2⟩ .nein = some .offen ∧
@@ -368,7 +387,7 @@ example : ∃ a b, rueckerstattung { musterVerlauf with einsatzGeleistet := fals
 example : ∀ c, rueckerstattung { musterVerlauf with einsatzGeleistet := true, einsatzMonate := 6 } ≠ .betrag c :=
   sechs_monate_nichts _ (by decide) rfl
 example : ∀ c, rueckerstattung { musterVerlauf with grund := .zeitablauf } ≠ .betrag c :=
-  ohne_ablehnung_nichts _ (Or.inr rfl)
+  ohne_bedarf_oder_zeitablauf_nichts _ (Or.inr rfl)
 example : rueckforderungVerjaehrt .praemien ⟨2016, 1, 4⟩ ⟨2026, 1, 4⟩ .offen = some .nein :=
   praemien_verjaehren_nicht _ _ _
 
