@@ -60,7 +60,7 @@ def anlageA : Anlaufen := fun s => if s ≤ 4 then some (2022 + max s 1) else no
 
 /-- Die Änderungen der Anlage A (Titel, § 4 Abs 1 und 4, Sechster und Neunter Teil) laufen je Stufenpaar 1/5, 2/6, 3/7, 4/8 und dann 9
     (§ 5 Abs 32 Z 1); gleichzeitig treten dabei die alten Sonderschullehrpläne (Anlagen C1 bis C5) außer Kraft. Von den Stufen 1 bis 9.
-    @key 10009275/art1p5/abs32 -/
+    @key 10009275/art1p5/abs32/z1 -/
 def teile6und9 : Anlaufen := fun s =>
   if 1 ≤ s ∧ s ≤ 8 then some (2025 + (s - 1) % 4) else if s = 9 then some 2029 else none
 
@@ -84,10 +84,12 @@ def stundenSchwerhoerig (stufe : Nat) : Option Nat :=
 def heilstaettenStundenZulaessig (bestimmt lehrplan : Nat) : Bool := bestimmt ≤ lehrplan
 
 /-- § 3 Abs 8 und 9: Sprachheilkurse und Kurse zur Überprüfung des sonderpädagogischen Förderbedarfs: zwei Wochenstunden je Kurs; der
-    zweite Kurs dauert höchstens drei Monate. `monate` ist seine Dauer.
+    zweite Kurs endet spätestens mit der Entscheidung über die Sonderschulaufnahme und dauert höchstens drei Monate. `monate` ist
+    seine Dauer, `bisEntscheidung` die Zeit vom Antrag bis zur Entscheidung in Monaten.
     @key 10009275/art1p3/abs8
     @key 10009275/art1p3/abs9 -/
-def foerderbedarfKursZulaessig (stunden monate : Nat) : Bool := stunden == 2 && monate ≤ 3
+def foerderbedarfKursZulaessig (stunden monate bisEntscheidung : Nat) : Bool :=
+  stunden == 2 && decide (monate ≤ 3) && decide (monate ≤ bisEntscheidung)
 
 /-- § 3 Abs 1 und 5: Welcher Sonderschullehrplan der Anlagen C1 bis C5 galt; für sehgestörte Kinder der Lehrplan der Volksschule, der
     Mittelschule oder einer Sonderschule anderer Art.
@@ -108,7 +110,8 @@ def anlageC : Sonderschulart → Option Nat
   | _ => none
 
 /-- § 4 Abs 1 lit f: Bei geringer Schülerzahl und begleitenden Maßnahmen kann die Gesamtwochenstundenzahl um höchstens zwei Stunden
-    verringert werden; ob die Zahl „gering“ ist und die Qualität gesichert, ist eine Eingabe. Nach § 4 Abs 1 erlässt die
+    verringert werden, aber nur im schulautonomen Rahmen der Stundentafel (hier nicht geprüft); ob die Zahl „gering“ ist und die
+    Qualität gesichert, ist eine Eingabe. Nach § 4 Abs 1 erlässt die
     Bildungsdirektion zusätzliche Lehrplanbestimmungen (lit a bis f).
     @key 10009275/art1p4/abs1 -/
 def stundenKuerzungZulaessig (klasseKleinUndBegleitet : Bool) (stunden : Nat) : Bool :=
@@ -136,6 +139,8 @@ def zustaendig (vorschulStunden praxisVs : Bool) : Zustaendig :=
     @nicht-modelliert 10009275/art1p5/abs1-27, 10009275/art1p5/abs29-31, 10009275/art1p5/abs33: Inkrafttretens- und Außerkrafttretensdaten
     früherer Novellen und einzelner Teile der Anlagen (Lehrstoff); für das laufende Anlaufen zählen Abs 28 und 32 (oben).
     @nicht-modelliert 10009275/art1p5/abs28/satz1: Einleitungssatz des Absatzes.
+    @nicht-modelliert 10009275/art1p5/abs32/satz1: Einleitungssatz des Absatzes.
+    @nicht-modelliert 10009275/art1p5/abs32/z2: Anlage C6 (Berufsvorbereitungsjahr), außer Kraft mit Ablauf des 31. August 2025.
     @nicht-modelliert 10009275/art1p5/abs28/z2: Anlage A Erster Teil Z 4 für die 5. und höheren Stufen der Volksschul-Oberstufe. -/
 theorem volksschule_2026_alle : ∀ s < 5, fassung anlageA s 2026 = .neu := by decide
 
@@ -160,7 +165,8 @@ theorem sonderstunden_grenzen :
     stundenKoerperbehindert 8 = some 2 ∧ stundenKoerperbehindert 9 = none ∧ stundenSchwerhoerig 0 = some 2 ∧
     stundenSchwerhoerig 4 = some 3 ∧ stundenSchwerhoerig 5 = some 2 ∧ stundenSchwerhoerig 9 = none ∧ stundenSprachgestoert = 2 ∧
     heilstaettenStundenZulaessig 20 20 = true ∧ heilstaettenStundenZulaessig 21 20 = false ∧
-    foerderbedarfKursZulaessig 2 3 = true ∧ foerderbedarfKursZulaessig 2 4 = false ∧ foerderbedarfKursZulaessig 3 1 = false ∧
+    foerderbedarfKursZulaessig 2 3 3 = true ∧ foerderbedarfKursZulaessig 2 4 5 = false ∧ foerderbedarfKursZulaessig 3 1 5 = false ∧
+    foerderbedarfKursZulaessig 2 2 1 = false ∧
     stundenKuerzungZulaessig true 2 = true ∧ stundenKuerzungZulaessig true 3 = false ∧ stundenKuerzungZulaessig false 1 = false ∧
     burgenlandSpracheZulaessig 3 = true ∧ burgenlandSpracheZulaessig 4 = false := by decide
 

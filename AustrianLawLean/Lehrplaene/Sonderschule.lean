@@ -63,7 +63,7 @@ def anlage : Art → Nat
   | .sondererziehung => 6 | .motorik => 7
 
 /-- § 1 Abs 2: Die Anlagen 4 bis 7 sind Zusätze zu einem anderen Lehrplan (Volksschule, Mittelschule, AHS-Unterstufe, Förderschwerpunkt
-    Lernen, Polytechnische Schule, Berufsvorbereitungsjahr).
+    Lernen, einjährige Fachschule für wirtschaftliche Berufe, Polytechnische Schule, Berufsvorbereitungsjahr).
     @key 20012709/p1/abs2 -/
 def istZusatz (a : Art) : Bool := 4 ≤ anlage a
 
@@ -75,12 +75,13 @@ def sprachstundenJeStufe : Nat := 2
     @key 20012709/p1/abs4 -/
 def heilstaettenStundenZulaessig (bestimmt lehrplan : Nat) : Bool := bestimmt ≤ lehrplan
 
-/-- § 1 Abs 5 und 6: Sprachheilkurse und Kurse zur Überprüfung des Förderbedarfs: zwei Wochenstunden je Kurs; der zweite höchstens drei
-    Monate.
+/-- § 1 Abs 5 und 6: Sprachheilkurse und Kurse zur Überprüfung des Förderbedarfs: zwei Wochenstunden je Kurs; der zweite endet
+    spätestens mit der Entscheidung über die Sonderschulaufnahme und dauert höchstens drei Monate. `bisEntscheidung`: Zeit vom Antrag
+    bis zur Entscheidung in Monaten (zählt nur beim zweiten Kurs).
     @key 20012709/p1/abs5
     @key 20012709/p1/abs6 -/
-def kursZulaessig (stunden monate : Nat) (ueberpruefungskurs : Bool) : Bool :=
-  stunden == 2 && (!ueberpruefungskurs || decide (monate ≤ 3))
+def kursZulaessig (stunden monate bisEntscheidung : Nat) (ueberpruefungskurs : Bool) : Bool :=
+  stunden == 2 && (!ueberpruefungskurs || (decide (monate ≤ 3) && decide (monate ≤ bisEntscheidung)))
 
 /-- § 2 Abs 2: Burgenland: Kroatisch, Ungarisch, Romanes als unverbindliche Übung mit bis zu drei Wochenstunden.
     @key 20012709/p2/abs2 -/
@@ -109,7 +110,8 @@ example : fassung neueLehrplaene 0 2030 = .nichtErfasst := by decide
 /-- Stunden und Zusätze an den Grenzen. -/
 theorem zusatzstunden :
     sprachstundenJeStufe = 2 ∧ heilstaettenStundenZulaessig 25 25 = true ∧ heilstaettenStundenZulaessig 26 25 = false ∧
-    kursZulaessig 2 3 true = true ∧ kursZulaessig 2 4 true = false ∧ kursZulaessig 2 9 false = true ∧ kursZulaessig 3 1 false = false ∧
+    kursZulaessig 2 3 3 true = true ∧ kursZulaessig 2 4 5 true = false ∧ kursZulaessig 2 2 1 true = false ∧
+    kursZulaessig 2 9 0 false = true ∧ kursZulaessig 3 1 5 false = false ∧
     burgenlandSpracheZulaessig 3 = true ∧ burgenlandSpracheZulaessig 4 = false ∧ zustaendig true = .schulforum ∧ zustaendig false = .bildungsdirektion := by decide
 
 /-- Die sieben Anlagen; 4 bis 7 sind Zusätze. -/

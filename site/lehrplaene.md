@@ -2,8 +2,8 @@
 
 Ein Lehrplan legt fest, was eine Schule unterrichtet: Bildungsziele, Lehrstoff und die Stundentafel, also wie viele Stunden jedes Fach hat
 (§ 6 Abs 2 SchOG). Für die meisten Schulen erlässt ihn die Bildungsministerin oder der Bildungsminister durch Verordnung (§ 6 Abs 1
-SchOG). Die land- und forstwirtschaftlichen Berufs- und Fachschulen regeln die Länder selbst, und den Religionsunterricht die Kirchen und
-Religionsgesellschaften.
+SchOG). Die land- und forstwirtschaftlichen Berufs- und Fachschulen regeln die Länder selbst. Den Lehrstoff des
+Religionsunterrichts bestimmen die Kirchen und Religionsgesellschaften, die Wochenstunden der Staat (§ 2 Abs 2 Religionsunterrichtsgesetz).
 
 Eine Schule darf im Rahmen der Schulautonomie abweichen, aber nur so weit, wie die Lehrplanverordnung es erlaubt (§ 6 Abs 1b SchOG). Das
 beschließt das Schulforum oder der Schulgemeinschaftsausschuss (§ 6 Abs 3 SchOG). Mehr dazu in den

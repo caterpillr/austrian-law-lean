@@ -18,8 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Lehrplaene
 open AustrianLawLean.SchOG
 
-/-- **Frage:** Ihr Kind geht in Österreich im Schuljahr 2026/27 in die 4. Klasse Volksschule. Gilt für sie oder ihn schon der neue Lehrplan?
-    **Antwort:** Ja. Die 2023 erlassene Anlage A des Volksschul-Lehrplans läuft in der 4. Schulstufe seit 1. September 2026 (Art 1 § 5 Abs 28 Z 1). Im Schuljahr davor galt für diese Stufe noch die bisherige Fassung. Einzelne spätere Änderungen an Teilen des Lehrplans laufen in eigenen Stufen an. -/
+/-- **Frage:** Ihr Kind geht in Österreich im Schuljahr 2026/27 in die 4. Klasse Volksschule. Gilt dort schon der neue Lehrplan?
+    **Antwort:** Ja. Der neue Volksschul-Lehrplan von 2023 gilt in der 4. Klasse seit 1. September 2026 (Art 1 § 5 Abs 28 Z 1 der Lehrplanverordnung). Im Schuljahr davor galt für diese Klasse noch der alte. Einzelne spätere Änderungen haben eigene Termine. -/
 theorem frage_volksschule_vierte_klasse :
     fassung Volksschule.anlageA 4 2026 = .neu ∧ fassung Volksschule.anlageA 4 2025 = .bisher := by
   decide
@@ -37,8 +37,8 @@ theorem frage_ahs_sechste_klasse :
     fassung AHS.anlageA2027 6 2027 = .bisher ∧ fassung AHS.anlageA2027 6 2028 = .neu ∧ fassung AHS.anlageA2027 5 2027 = .neu := by
   decide
 
-/-- **Frage:** Darf eine Schule in Österreich eigene Stundentafeln machen?
-    **Antwort:** Ja, aber nur im Rahmen, den die Lehrplanverordnung vorgibt (§ 6 Abs 1b SchOG). Beschließen müssen es Schulforum oder Schulgemeinschaftsausschuss. Braucht die Regelung mehr Personal oder Ausstattung, muss die Schulbehörde sie genehmigen. Sie hat sie aufzuheben, wenn sie den Rahmen verlässt oder Interessen der Schüler und Eltern, die über die Schule hinausgehen, zu wenig beachtet. -/
+/-- **Frage:** Darf eine Schule in Österreich die Stundentafel selbst ändern?
+    **Antwort:** Ja, aber nur im Rahmen, den die Lehrplanverordnung vorgibt (§ 6 Abs 1b SchOG). Beschließen muss sie das Schulforum oder der Schulgemeinschaftsausschuss (§ 6 Abs 3 SchOG). Braucht die Änderung mehr Personal oder Ausstattung, muss die Schulbehörde sie genehmigen. Sie hat sie aufzuheben, wenn sie den Rahmen verlässt oder Interessen der Schüler und Eltern, die über die Schule hinausgehen, zu wenig beachtet. -/
 theorem frage_eigene_stundentafel :
     Lehrplanautonomie.beurteile ja ja false false = .zulaessig ∧ Lehrplanautonomie.beurteile ja ja true false = .brauchtGenehmigung ∧
     Lehrplanautonomie.beurteile nein ja false false = .aufzuheben ∧ Lehrplanautonomie.gremium false = .schulforum ∧

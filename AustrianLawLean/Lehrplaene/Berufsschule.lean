@@ -55,7 +55,8 @@ open AustrianLawLean.Lehrplaene
     @key 20009625/p2 -/
 def festlegungImRahmen (untergrenze obergrenze stunden : Nat) : Bool := untergrenze ≤ stunden && stunden ≤ obergrenze
 
-/-- § 3 Abs 1a: Die Bildungsdirektion darf das Mindeststundenausmaß je Schulstufe unterschreiten, aber nicht unter 280 Stunden.
+/-- § 3 Abs 1a: Die Bildungsdirektion darf das Mindeststundenausmaß je Schulstufe unterschreiten, wenn das aus organisatorischen oder
+    pädagogischen Gründen erforderlich ist (hier nicht geprüft), aber nie unter 280 Stunden.
     @key 20009625/p3/abs1a -/
 def mindeststundenEingehalten (stunden : Nat) : Bool := 280 ≤ stunden
 
@@ -68,9 +69,11 @@ def praxisAnteilZulaessig (praxis gesamtOhneReligion : Nat) : Bool := 3 * praxis
     @key 20009625/p3/abs9 -/
 def freigegenstandZulaessig (stunden : Nat) : Bool := stunden ≤ 120
 
-/-- § 3 Abs 6: Höchstens drei Pflichtgegenstände mit Leistungsgruppen; für ein erweitertes Bildungsangebot 40 Stunden.
+/-- § 3 Abs 6: Höchstens drei Pflichtgegenstände mit Leistungsgruppen; wird ein erweitertes
+    Bildungsangebot geführt, dann mit 40 Stunden (`none`: nur vertieftes Angebot).
     @key 20009625/p3/abs6 -/
-def leistungsgruppenZulaessig (gegenstaende erweitertStunden : Nat) : Bool := gegenstaende ≤ 3 && erweitertStunden == 40
+def leistungsgruppenZulaessig (gegenstaende : Nat) (erweitertStunden : Option Nat) : Bool :=
+  gegenstaende ≤ 3 && (erweitertStunden == none || erweitertStunden == some 40)
 
 /-- Verlängerte Lehre oder Teilqualifikation (§ 8b BAG): welcher Lehrplan? -/
 inductive Anwendung where
@@ -120,7 +123,8 @@ theorem verschiebung :
 theorem berufsschule_stunden_grenzen :
     mindeststundenEingehalten 280 = true ∧ mindeststundenEingehalten 279 = false ∧ praxisAnteilZulaessig 100 300 = true ∧
     praxisAnteilZulaessig 101 300 = false ∧ freigegenstandZulaessig 120 = true ∧ freigegenstandZulaessig 121 = false ∧
-    leistungsgruppenZulaessig 3 40 = true ∧ leistungsgruppenZulaessig 4 40 = false ∧ leistungsgruppenZulaessig 1 39 = false ∧
+    leistungsgruppenZulaessig 3 (some 40) = true ∧ leistungsgruppenZulaessig 4 (some 40) = false ∧
+    leistungsgruppenZulaessig 1 (some 39) = false ∧ leistungsgruppenZulaessig 3 none = true ∧ leistungsgruppenZulaessig 4 none = false ∧
     lehrplanBei8b false = .ganzerLehrplan ∧ lehrplanBei8b true = .teile ∧ festlegungImRahmen 40 80 40 = true ∧ festlegungImRahmen 40 80 80 = true ∧
     festlegungImRahmen 40 80 39 = false ∧ festlegungImRahmen 40 80 81 = false ∧ bdVerordnungZulaessig 5 6 9 9 = true ∧ bdVerordnungZulaessig 5 5 9 9 = false ∧
     bdVerordnungZulaessig 5 6 8 9 = false := by decide

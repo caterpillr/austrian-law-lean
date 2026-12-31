@@ -73,7 +73,7 @@ def anlageA2023 : Anlaufen := fun k =>
   if 1 ≤ k ∧ k ≤ 4 then some (2022 + k) else if 5 ≤ k ∧ k ≤ 8 then some 2023 else none
 
 /-- Anlage A in der Fassung BGBl. II Nr. 323/2026: 1. bis 5. Klasse ab 2027, 6. ab 2028, dann aufsteigend.
-    @key 10008568/art3p2/abs33 -/
+    @key 10008568/art3p2/abs33/z1 -/
 def anlageA2027 : Anlaufen := fun k =>
   if 1 ≤ k ∧ k ≤ 5 then some 2027 else if 6 ≤ k ∧ k ≤ 8 then some (2022 + k) else none
 
@@ -114,6 +114,9 @@ def neueBezeichnung : String → String
     @nicht-modelliert 10008568/art3p2/abs30/satz1: Einleitungssatz des Absatzes.
     @nicht-modelliert 10008568/art3p2/abs30/z1: Anlagen B, B/m1, B/sp und C (Oberstufenformen); nur die allgemeine Anlage A ist nachgebaut.
     @nicht-modelliert 10008568/art3p2/abs30/z3: Die Zeilen der Stundentafeln zum Pflichtgegenstand Ethik (Stundentafel).
+    @nicht-modelliert 10008568/art3p2/abs33/satz1: Einleitungssatz des Absatzes.
+    @nicht-modelliert 10008568/art3p2/abs33/z2-5: eigene Termine der Anlagen A/m2, A/sp, B, B/m1, B/m2, B/sp; die Anlage C tritt mit
+    Ablauf des 31. August 2027 außer Kraft.
     @nicht-modelliert 10008568/art3p3: Staffel der Anlage A/sp aus 1993 (erledigt).
     @nicht-modelliert 10008568/art4: Bekanntmachung der Religionslehrpläne; keine eigene Regel. -/
 theorem ahs_2026_alle :
