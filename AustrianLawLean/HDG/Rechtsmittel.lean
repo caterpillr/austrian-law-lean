@@ -74,6 +74,10 @@ Abgefragt am 31. Dezember 2026 (Vwgh, Rechtssätze): `HDG 2014 §36`, `§65`, `�
 * @nicht-modelliert 20008766/p67/abs4: Aufhebung einer Einstellung (eigene Frist von drei Monaten)
 * @nicht-modelliert 20008766/p72/abs1: Zuweisung an den Senat und Erhebungen
 * @nicht-modelliert 20008766/p72/abs2: Einleitungsbeschluss oder Einstellung; Beschwerdeentscheidung binnen sechs Wochen
+* @nicht-modelliert 20008766/p67/abs2/satz1: wer aufhebt und an wen zurückverwiesen wird (Gründe in `grundErkenntnis`)
+* @nicht-modelliert 20008766/p72/abs3/satz1: der Umlaufweg selbst (‚kann‘; Voraussetzungen in `umlaufbeschluss`)
+* @nicht-modelliert 20008766/p72/abs3/satz3-4: Form der Zustimmung und Aktenvermerk
+* @nicht-modelliert 20008766/p72/abs5/satz2-5: Entscheidung über Beweisanträge, Ort und Zeit, Ladungen
 * @nicht-modelliert 20008766/p72/abs4: Mitteilung der Senatszusammensetzung
 * @nicht-modelliert 20008766/p72/abs6: Rechtsfolgen der Dienstenthebung
 * **Beginn der Rechtsmittelfristen:** ob Zustellung oder mündliche Verkündung die Frist auslöst, richtet sich nach dem AVG und dem
@@ -222,7 +226,9 @@ def aufhebungErkenntnisFristgerecht (erlassung tag : Datum) : Wertung :=
   if Datum.lt erlassung geltungsbeginn then .offen
   else hoechstfrist erlassung (Datum.plusJahre erlassung 3) tag
 
-/-- Liegt ein Grund zur Aufhebung einer Disziplinarverfügung nach Abs 1 vor? @key 20008766/p67/abs1/satz1 -/
+/-- Liegt ein Grund zur Aufhebung einer Disziplinarverfügung nach Abs 1 vor? @key 20008766/p67/abs1/satz1
+    @key 20008766/p67/abs1/z1
+    @key 20008766/p67/abs1/z2 -/
 def grundVerfuegung (voraussetzungenFehlten strengereStrafe : Wertung) : Wertung :=
   voraussetzungenFehlten.oder strengereStrafe
 
@@ -259,8 +265,9 @@ def aufhebungWirksam (schriftlich : Bool) (grund fristgerecht : Wertung) : Wertu
 def ladungsfristGewahrt (zugestellt verhandlung : Datum) : Wertung :=
   if Datum.lt zugestellt senatsbeginn then .offen
   else
-    let abstand : Int := (Datum.toTag verhandlung : Int) - (Datum.toTag zugestellt : Int)
-    if 15 ≤ abstand then .ja else if abstand = 14 then .offen else .nein
+    if Datum.le (Datum.plusTage zugestellt 15) verhandlung then .ja
+    else if verhandlung = Datum.plusTage zugestellt 14 then .offen
+    else .nein
 
 /-- Umlaufbeschluss: begründeter Antrag des Vorsitzenden und Zustimmung aller anderen Mitglieder. `none` bei mehr Zustimmungen
     als anderen Mitgliedern oder ohne andere Mitglieder. @key 20008766/p72/abs3/satz2 -/
@@ -268,10 +275,9 @@ def umlaufbeschluss (begruendeterAntrag : Bool) (zustimmungen andereMitglieder :
   if andereMitglieder = 0 ∨ andereMitglieder < zustimmungen then none
   else some (begruendeterAntrag && decide (zustimmungen = andereMitglieder))
 
-/-- Ab der Erlassung des Einleitungsbeschlusses können die Parteien Beweisanträge stellen; gegen die Entscheidung darüber gibt es
-    keine abgesonderte Beschwerde. @key 20008766/p72/abs5/satz1
-    @key 20008766/p72/abs5/satz3 -/
-def beweisantragMoeglich (einleitungsbeschlussErlassen : Bool) : Bool := einleitungsbeschlussErlassen
+/-- Ab der Erlassung des Einleitungsbeschlusses können die Parteien Beweisanträge für die mündliche Verhandlung stellen.
+    Ein früherer Antrag ist kein solcher Beweisantrag. @key 20008766/p72/abs5/satz1 -/
+def beweisantragAbErlassung (erlassung antrag : Datum) : Bool := Datum.le erlassung antrag
 
 /-! ## Sätze -/
 
@@ -287,12 +293,12 @@ theorem beschwerde_miliz_laenger (m : Bool) :
   cases m <;> decide
 
 /-- Am vierzehnten Tag nach der Zustellung der Ladung ist offen, ob die Frist gewahrt ist. -/
-theorem ladung_vierzehn_offen (z v : Datum) (hs : Datum.lt z senatsbeginn = false) (h : Datum.toTag v = Datum.toTag z + 14) :
-    ladungsfristGewahrt z v = .offen := by
-  have h' : (Datum.toTag v : Int) - (Datum.toTag z : Int) = 14 := by omega
-  simp [ladungsfristGewahrt, hs, h']
+theorem ladung_vierzehn_offen (z v : Datum) (hs : Datum.lt z senatsbeginn = false) (h : v = Datum.plusTage z 14)
+    (h15 : Datum.le (Datum.plusTage z 15) v = false) : ladungsfristGewahrt z v = .offen := by
+  subst h
+  simp [ladungsfristGewahrt, hs, h15]
 
-theorem beispiel_beschwerde :
+theorem hdg_beispiel_beschwerde :
     beschwerdeRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ ⟨2027, 3, 25⟩ false = .ja ∧
     beschwerdeRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ ⟨2027, 3, 26⟩ false = .nein ∧
     beschwerdeRechtzeitig ⟨2027, 3, 12⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ false = .ja ∧
@@ -334,9 +340,9 @@ theorem beispiel_ladung_umlauf :
     ladungsfristGewahrt ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = .ja ∧ ladungsfristGewahrt ⟨2020, 9, 30⟩ ⟨2020, 11, 1⟩ = .offen ∧
     umlaufbeschluss true 2 2 = some true ∧ umlaufbeschluss true 1 2 = some false ∧ umlaufbeschluss false 2 2 = some false ∧
     umlaufbeschluss true 3 2 = none ∧ umlaufbeschluss true 0 0 = none ∧
-    beweisantragMoeglich true = true ∧ beweisantragMoeglich false = false := by decide +kernel
+    beweisantragAbErlassung ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = true ∧ beweisantragAbErlassung ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ = false := by decide +kernel
 
-theorem beispiel_wiederaufnahme :
+theorem hdg_beispiel_wiederaufnahme :
     strengereStrafeZulaessig .nachEinspruch = .ja ∧ strengereStrafeZulaessig .wiedereinsetzung = .nein ∧
     strengereStrafeZulaessig .wiederaufnahmeAufAntragDesBeschuldigten = .nein ∧
     strengereStrafeZulaessig .wiederaufnahmeZumNachteil = .offen ∧
@@ -352,6 +358,6 @@ example : einspruchRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 5�
   einspruch_nach_verzicht_nein _ _ _ _ (by decide) (by decide)
 example : einspruchTage true < beschwerdeTage true := (beschwerde_miliz_laenger true).2.2
 example : ladungsfristGewahrt ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = .offen :=
-  ladung_vierzehn_offen _ _ (by decide) (by decide +kernel)
+  ladung_vierzehn_offen _ _ (by decide) (by decide +kernel) (by decide +kernel)
 
 end AustrianLawLean.HDG.Rechtsmittel

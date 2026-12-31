@@ -59,7 +59,7 @@ theorem frage_kosten_senat :
     Geldstrafe für die Pflichtverletzung ausreichen würde?
     **Antwort:** Nein. Die Entlassung kommt nur in Betracht, wenn auch die höchste Geldstrafe nicht ausreicht (§§ 6 und 51 HDG 2014,
     VwGH Ra 2024/09/0033). -/
-theorem frage_entlassung : entlassungZulaessig true .nein = .nein := by decide
+theorem frage_heerdisziplin2_entlassung : entlassungZulaessig true .nein = .nein := by decide
 
 /-- **Frage:** Bleibt eine Geldbuße beim Bundesheer in Österreich, rechtskräftig seit 2. März 2026 und bezahlt, für immer in Ihrem
     Führungsblatt?
