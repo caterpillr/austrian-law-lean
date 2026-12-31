@@ -35,10 +35,10 @@ theorem frage_aufnahmetest_medizin_psychologie :
 open UG.Numerusclausus in
 /-- **Frage:** Zählt meine deutsche Matura beim Medizinstudium in Österreich wie eine österreichische?
     **Antwort:** Nein, außer Sie gehören zu einer Personengruppe der Verordnung, etwa weil Sie oder ein
-    Unterhaltspflichtiger fünf Jahre unmittelbar vor Ihrem ersten Zulassungsantrag den Hauptwohnsitz in Österreich
-    hatten. Ohne diese Zugehörigkeit konkurrieren Sie als EU-Bürgerin oder EU-Bürger um die übrigen reservierten
+    Unterhaltspflichtiger fünf zusammenhängende Jahre unmittelbar vor Ihrem ersten Zulassungsantrag den
+    Hauptwohnsitz in Österreich hatten. Ohne diese Zugehörigkeit konkurrieren Sie als EU-Bürgerin oder EU-Bürger um die übrigen reservierten
     Plätze, nicht um die 75 Prozent; den Test müssen Sie trotzdem bestehen, wenn die Universität einen verlangt.
-    Eine einschlägige Studienberechtigungsprüfung mit fünf Jahren Hauptwohnsitz zählt ebenfalls zu den 75 Prozent.
+    Eine einschlägige Studienberechtigungsprüfung mit fünf Jahren Hauptwohnsitz davor zählt ebenfalls zu den 75 Prozent.
     Das gilt für Humanmedizin und nach heutigem Stand bis Ende 2027. -/
 theorem frage_deutsche_matura_medizin :
     gruppe ⟨2027, 7, 1⟩ ⟨true, false, false, false, false⟩ = .euOhne ∧

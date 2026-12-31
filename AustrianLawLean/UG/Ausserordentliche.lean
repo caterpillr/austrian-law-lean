@@ -69,13 +69,13 @@ Aufzählung.
 ## Annahmen
 
 1. „Mehrjährig“, „einschlägig“, „fachlich in Frage kommend“ und die Vergleichbarkeit sind Wertungen.
-4. § 56 Abs 2 Satz 4 („kann in Ausnahmefällen weniger … betragen, wenn dieses … vergleichbar ist“) lässt zwei
-   Lesarten: Die Vergleichbarkeit macht den Ausnahmefall aus, oder ein Ausnahmefall kommt dazu. Das Modell bejaht
-   nur, wenn beides vorliegt, verneint nur ohne Vergleichbarkeit und antwortet sonst offen.
 2. Der Tag bei Lehrgängen ist der Tag der Zulassung; „bis zur Vollendung“ des Lebensjahres meint: am 20.
    Geburtstag ist es vollendet.
 3. § 71 Abs 2 Satz 2 („auf Antrag einen Feststellungsbescheid“) wird nur für die Fälle mit Mitteilungspflicht
    bejaht; für die anderen ist es offen.
+4. § 56 Abs 2 Satz 4 („kann in Ausnahmefällen weniger … betragen, wenn dieses … vergleichbar ist“) lässt zwei
+   Lesarten: Die Vergleichbarkeit macht den Ausnahmefall aus, oder ein Ausnahmefall kommt dazu. Das Modell bejaht
+   nur, wenn beides vorliegt, verneint nur ohne Vergleichbarkeit und antwortet sonst offen.
 
 ## Nicht modelliert
 

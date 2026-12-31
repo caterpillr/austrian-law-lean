@@ -63,7 +63,7 @@ einzelnen Universitäten (nicht modelliert).
   VwGH-Treffer nur nach Normen. VfGH-Volltextsuche »§ 71b« und Universitätsgesetz: 0 Treffer (die Entscheidung
   V5/2014 betrifft § 124b).
 
-## Spannungen## Spannungen
+## Spannungen
 
 **Reine Wortlautfragen:**
 

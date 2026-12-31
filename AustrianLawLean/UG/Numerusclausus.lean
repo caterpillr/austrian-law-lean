@@ -58,14 +58,14 @@ Universitätsrat ist der Tag der Vorlage maßgebend.
   Gericht stellt nach Würdigung aller von den zuständigen Stellen angeführten relevanten Gesichtspunkte fest, dass
   diese Regelung im Hinblick auf das Ziel des Schutzes der öffentlichen Gesundheit gerechtfertigt ist‘.
 * VwGH 8. 11. 2021, ECLI:AT:VWGH:2021:RA2021100071.L00, und VwGH 4. 8. 2025,
-  ECLI:AT:VWGH:2025:RA2025100041.L00 (beide: Revision zurückgewiesen): Nach dem Erlöschen der Zulassung durch
+  ECLI:AT:VWGH:2025:RA2025100041.L00 (beide zur selben Person, beide Male Revision zurückgewiesen): Nach dem Erlöschen der Zulassung durch
   Ausschluss (§ 68 Abs 1 Z 8) verlangt die neuerliche Zulassung zur Humanmedizin alle Zulassungsvoraussetzungen,
   auch den Aufnahmetest nach § 71c. Der Wegfall der Gefährdung (§ 63 Abs 7) genügt nicht; die Zulassung lebt nicht
   wieder auf.
 * Gesichtet (Stand 31. Dezember 2026): 13 Treffer des BVwG zu »§ 71c« und »Aufnahmeverfahren«, nur nach Spruch und
   Auszügen. Die Materialien zu § 71c Abs 5 sind nicht ausgewertet.
 
-## Spannungen## Spannungen
+## Spannungen
 
 ### Die österreichische Quote und das Unionsrecht
 **Art:** Unionsrecht

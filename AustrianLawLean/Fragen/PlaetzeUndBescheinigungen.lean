@@ -80,7 +80,7 @@ open UG.Numerusclausus in
     zurück?
     **Antwort:** Nein, verlangt die Verordnung der Universität einen Test vor der Zulassung, brauchen Sie ihn auch
     für die neue Zulassung. Die alte Zulassung lebt nicht wieder auf. Das hat der Verwaltungsgerichtshof 2021 und
-    2025 so gesehen, jeweils ohne die Revision anzunehmen. Melden Sie sich rechtzeitig zum Test an. -/
+    2025 im Fall derselben Person so gesehen und ihre Revisionen zurückgewiesen. Melden Sie sich rechtzeitig zum Test an. -/
 theorem frage_neuerlich_nach_ausschluss :
     neuerlicheZulassungOhneAufnahmetest ⟨2027, 3, 1⟩ .humanmedizin true .aufnahmeVorZulassung false = .nein ∧
     neuerlicheZulassungOhneAufnahmetest ⟨2027, 3, 1⟩ .humanmedizin true .auswahlNachZulassung false = .offen := by
