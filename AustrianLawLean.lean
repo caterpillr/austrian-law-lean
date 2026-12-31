@@ -3634,6 +3634,7 @@ import AustrianLawLean.Fragen.WasserWald
 import AustrianLawLean.Fragen.Wegzug
 import AustrianLawLean.Fragen.Wehrpflicht
 import AustrianLawLean.Fragen.Wein
+import AustrianLawLean.Fragen.WeinStufen
 import AustrianLawLean.Fragen.Weiterbildung
 import AustrianLawLean.Fragen.WeiterverwendungSteiermark
 import AustrianLawLean.Fragen.Wertpapiere
@@ -8255,7 +8256,11 @@ import AustrianLawLean.WEG.Verwaltung
 import AustrianLawLean.WEG.VorlaeufigesWohnungseigentum
 import AustrianLawLean.WEG.Vorzugspfandrecht
 import AustrianLawLean.WeinG.Hoechstmenge
+import AustrianLawLean.WeinG.Lese
 import AustrianLawLean.WeinG.Meldungen
+import AustrianLawLean.WeinG.Pruefnummer
+import AustrianLawLean.WeinG.Qualitaetsstufen
+import AustrianLawLean.WeinG.Strafen
 import AustrianLawLean.WerbeAbgG.Abgabe
 import AustrianLawLean.WettbG.Anmeldegebuehr
 import AustrianLawLean.WettbG.Ermittlung
