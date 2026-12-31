@@ -33,7 +33,7 @@ gibt vor dem 20. 8. 2016 kein Ergebnis (`none`); die übrigen Funktionen haben k
 ## Nicht modelliert
 
 * § 2 und § 4 lit a: Anerkennung unter der Bedingung einer Ergänzungsprüfung (Schilehrer, Berg- und Schiführer), ohne Wahl.
-* § 4 lit b und § 7: Anpassungslehrgang oder Ergänzungs- bzw. Eignungsprüfung „nach Wahl des Antragstellers“; die Wahl ist
+* § 4 lit b und § 7: Anpassungslehrgang oder Ergänzungs- bzw. Eignungsprüfung nach Wahl des Antragstellers; die Wahl ist
   eine Entscheidung des Antragstellers.
 * § 3 und § 5 (Inhalt und Durchführung der Ergänzungsprüfung; Verweis auf das Tiroler Schischulgesetz 1995 und das Tiroler
   Bergsportführergesetz): Prüfungsrecht des jeweiligen Gesetzes, nicht dieser Verordnung.
