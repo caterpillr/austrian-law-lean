@@ -49,3 +49,24 @@ Ohne Befund: `kleinstunternehmen` (Grenzen, `<`, „oder“ inklusiv), Schwellen
 | 3 · Lit-Bezeichnungen | `lit a` bis `c` der Ziffer 3 = § 1 Z 3 lit b bis d, korrigiert im Kopf, in den Lesarten und in den Fragen. |
 | 4 · Testlücken | Sätze `kleinst_grenze` (Bilanzsumme allein), `beherrschend_allein`, `zurechnung_vereinbarung`, `zwei_arten_eine_reicht`. |
 | 4 · Commit ohne `stand/`, Importliste | im Integrationscommit nachgeholt (`stand/IKG-20011250.json`, `stand/DevG-2004-20003062.json`, `AustrianLawLean.lean`). |
+
+## Zweite Runde (31. 12. 2026)
+
+Eine weitere Prüfung fand, dass der schon gehaltene Anteil nicht zählte, die Stufen 25 und 50 Prozent wirkungslos waren und
+1 Ob 87/26i verkehrt wiedergegeben war. Nach der Umarbeitung folgte eine neue unabhängige Gegenprüfung. Die Module heißen
+jetzt `InvKG/Genehmigungspflicht.lean`, `DevG/Inlaender.lean` und `Fragen/Aussenwirtschaft.lean`.
+
+### Erledigung
+
+| Fund | Erledigt durch |
+| --- | --- |
+| Vorbestand zählt nicht; Stufen 25 und 50 wirkungslos (Klasse 1) | Feld `vorbestand`, Vergleich davor und danach in `ueberschreitet` |
+| 1 Ob 87/26i verkehrt wiedergegeben; Frage zu getrennten Verträgen (Klasse 1 und 2) | Rechtsprechung neu gefasst, `frueher_vertrag_bleibt_frei`; Fragen neu |
+| Mittelbarer Erwerb ergab `nein`; Übertragung innerhalb der Gruppe doppelt gezählt (Klasse 1) | Felder `neu` und `uebertraegt`, Sätze `mittelbarer_erwerb`, `konzerninterne_uebertragung` |
+| § 5 Abs 3: sicheres `nein` (Klasse 2) | Eingabe `vereinbarungNeuOderBeendet`, Ergebnis dann `offen` |
+| Fragen machen Wohnsitz statt Staatsangehörigkeit zum Merkmal (Klasse 2) | Fragen nennen die Staatsangehörigkeit |
+| DevG: Prognose hart verneint; Geltung erst ab 2010 | `laengerErwartet` mit Ausgang `offen`; ab 1. Jänner 2004 |
+| Widersprüchliche Eingaben mit sicherer Antwort (Klasse 3) | `offen` (Teil 1 ohne Anlage; Aufenthaltsbeginn nach dem Stichtag) |
+| Wiedergabe des OGH zum späteren Vertrag (Klasse 4) | als Annahme des Berufungsgerichts bezeichnet |
+| Abschnitte `## Rechtsprechung` (DevG) und `## Befunde` fehlen; Abkürzung InvKG; eine Wertung für zwei Merkmale | ergänzt, umbenannt, in zwei Wertungen geteilt |
+| Lit a fest im Code (Klasse 3) | Lesart mit Gegenlesart im Dateikopf; bleibt so |

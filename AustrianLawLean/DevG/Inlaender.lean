@@ -35,6 +35,16 @@ Zitat (Wortlaut, RIS):
   eigens definiert; es ist die Verneinung von Inländer.
 * Wohnsitz (Begriff des § 1 Abs 1 Z 11, Eingabe als Tatsache) wird nicht geprüft.
 
+## Rechtsprechung
+
+Zu § 1 Abs 1 Z 11 des Gesetzes von 2004 ist keine Entscheidung bekannt. Suche (31. 12. 2026) nach ‚Devisengesetz‘ beim
+VwGH (8 Treffer, bis 1992) und bei der Justiz (95 Treffer, bis 2010; die neueste gelesen, sie betrifft eine andere
+Bestimmung). Die übrigen Treffer sind nicht gelesen.
+
+## Befunde
+
+* Vor Ablauf von drei Monaten sagt das Gesetz nicht, ob die geplante Dauer schon zählt (`inlaender_drei_monate_grenze`).
+
 ## Geltungsbeginn
 
 § 1 gilt mit diesem Wortlaut der Z 11 seit 1. Jänner 2004 (BGBl. I Nr. 123/2003; die Fassung ab 1. Juli 2010 ist `NOR40118632`). Für
@@ -62,7 +72,7 @@ def inlaender (wohnsitzInland : Bool) (aufenthaltBeginn : Option Datum) (laenger
   else match aufenthaltBeginn with
     | none => .nein
     | some b =>
-      if Datum.lt stichtag b then .nein
+      if Datum.lt stichtag b then .offen
       else if Datum.lt (Datum.plusMonate b 3) stichtag then .ja
       else match laengerErwartet with
         | .nein => .nein
@@ -90,10 +100,10 @@ theorem inlaender_drei_monate_grenze :
 /-- Steht fest, dass der Aufenthalt nicht länger als drei Monate dauern wird, ist die Antwort nach beiden Lesarten nein. -/
 theorem kurzer_aufenthalt_nein : inlaender false (some ⟨2027, 1, 11⟩) .nein ⟨2027, 2, 1⟩ = .nein := by decide
 
-/-- Vor Beginn des Aufenthalts und ohne Aufenthalt: nein. -/
+/-- Ohne Wohnsitz und ohne Aufenthalt: nein. Ein Aufenthaltsbeginn nach dem Stichtag widerspricht der Eingabe (offen). -/
 theorem ohne_aufenthalt_nein :
-    inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 1, 10⟩ = .nein ∧
-    inlaender false none .ja ⟨2027, 1, 10⟩ = .nein := by
+    inlaender false none .ja ⟨2027, 1, 10⟩ = .nein ∧
+    inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 1, 10⟩ = .offen := by
   decide
 
 /-- Monatsende: Aufenthalt ab 31. Jänner 2027, der dritte Monat endet rechnerisch am 30. April 2027. -/
