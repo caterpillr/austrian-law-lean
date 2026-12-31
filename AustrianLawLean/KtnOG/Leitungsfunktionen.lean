@@ -28,12 +28,13 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Jede Funktion rechnet erst ab dem Tag der gelesenen Fassung und antwortet davor mit `none` („nicht modelliert“):
-§ 6 Abs 1a bis 1c ab 1. 1. 2022 (vorher standen diese Absätze nicht im Gesetz), §§ 13, 17, 18 und 20 ab dem Datum ihrer
-Fassung, §§ 14 ab 1. 1. 2024 (vorher war die Funktion des Landesamtsdirektors in der Wiener Zeitung auszuschreiben), § 15
-ab 1. 1. 2026 (vorher ohne psychologischen Persönlichkeitstest und ohne die Liste der Schritte), § 16 ab 1. 1. 2022 (vorher
-öffentlich-rechtliches Dienstverhältnis für die Funktionen nach § 13 Abs 1 lit a und b), § 21 Abs 2 ab 1. 7. 2025, § 23 ab
-1. 1. 2026 (vorher ‚medizinisch-technische Dienste‘ als Mangelberuf).
+Funktionen mit einem Datum rechnen erst ab der gelesenen Fassung und antworten davor mit `none` („nicht modelliert“): § 6 Abs 1a
+und 1b ab 1. 1. 2022, §§ 13, 17, 18 und 20 ab dem Datum ihrer Fassung, § 14 ab 1. 1. 2024 (vorher war die Funktion des
+Landesamtsdirektors in der Wiener Zeitung auszuschreiben), § 15 Abs 1a ab 1. 1. 2026 (vorher ohne psychologischen
+Persönlichkeitstest), § 16 ab 1. 1. 2022 (vorher öffentlich-rechtliches Dienstverhältnis für die Funktionen nach § 13 Abs 1 lit a und
+b), § 21 Abs 2 ab 1. 7. 2025, § 23 ab 1. 1. 2026 (vorher ‚medizinisch-technische Dienste‘ als Mangelberuf). § 6 Abs 1c (Hemmung)
+steht erst seit 1. 1. 2024 im Gesetz. Funktionen ohne Datum (Organlisten, Befristungsdauer, Zahl der Gutachter, Berichtspflicht) geben
+die geltende Fassung wieder.
 
 Übergang (§ 39): Verfahren nach dem 3. Abschnitt, die am 1. 1. 2026 anhängig waren, laufen nach altem Recht weiter (Artikel VIII
 LGBl Nr 65/2025). Für die KABEG gilt die Novelle LGBl Nr 26/2025 nicht, wenn am 1. 7. 2025 schon ausgeschrieben war.
@@ -64,38 +65,41 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Suche im RIS am 31. 12. 2026 mit `Krnt ObjektivierungsG` und Paragraph (Vwgh, Vfgh): § 6, § 17, § 18, § 20 und § 23 je 0 Treffer;
-§ 14 drei, § 15 und § 16 mehrere Rechtssätze, alle zur Fassung vor 2018. Verwendet:
+§ 14 drei, § 15 und § 16 mehrere Rechtssätze. Der Verfassungsgerichtshof wies 2020 einen Antrag zu den §§ 15 und 16 ab
+(G 3/2020, zur Fassung LGBl Nr 50/2019; siehe `KtnOG.Objektivierung`). Verwendet:
 
-* VwGH 13. 11. 2009, AW 2009/12/0013 (ECLI:AT:VWGH:2009:AW2009120013.A02), zur Überprüfung einer Betrauung: »eine
+* VwGH 13. 11. 2009, AW 2009/12/0013 (ECLI:AT:VWGH:2009:AW2009120013.A02), Beschluss über die aufschiebende Wirkung: »eine
   zwischenzeitige Ausübung der Funktion und ein damit allenfalls einhergehender Erfahrungsgewinn auch im Rahmen eines allenfalls
   fortzusetzenden Verfahrens bei der nach § 16 Krnt ObjektivierungsG 1992 vorgegebenen Ermessensübung und Überprüfung dieses
   Ermessens außer Betracht zu bleiben hat«.
+* VwGH 2. 7. 2009, 2009/12/0083 (ECLI:AT:VWGH:2009:2009120083.X05): »Da in dem von den Gutachtern zu beurteilenden Hearing den
+  Bewerbern gemäß § 15 Abs. 5 zweiter Satz Krnt ObjektivierungsG 1992 dieselben Fragen zu stellen sind« (stützt
+  `hearingChancengleichheit`).
 
 ## Befunde
 
 * **Landeshauptmann beim Abteilungsleiter (`lh_nur_stellungnahme`):** Bei Abteilungsleitungen ist der Landeshauptmann vor der
   Weiterbestellung zur Stellungnahme berufen (§ 16 Abs 2b lit b), steht aber nicht unter denen, die eine Überprüfung anregen
-  dürfen (§ 17 Abs 2 lit b). Bei den anderen Funktionen der lit a und c steht er in beiden Listen.
+  dürfen (§ 17 Abs 2 lit b), es sei denn, die Abteilung gehört zu seinem Referat (dann ist er das zuständige Regierungsmitglied). Bei den anderen Funktionen der lit a und c steht er in beiden Listen.
 * **Mitteilung allein bestellt nicht (`mitteilung_allein_genuegt_nicht`):** Teilt die Landesregierung rechtzeitig die Absicht mit,
   ist eine Weiterbestellung möglich, aber sie braucht zusätzlich die schriftliche Zustimmung des Inhabers (§ 16 Abs 3).
   Ohne rechtzeitige Mitteilung endet die Betrauung mit Ablauf der Befristung.
 * **Frist rückwärts (`mitteilungsfristGewahrt`):** „spätestens drei Monate vor Ablauf“ und „spätestens sechs Monate vor Ablauf“.
-  Gerechnet wird: Mitteilung am Tag `tag` ist rechtzeitig, wenn `tag` plus die Monate nicht nach dem letzten Tag der Befristung liegt.
-  Endet die Befristung am Monatsletzten und ist der Tag der Mitteilung im Monat später als dieser Tag, oder liegt der Tag auf einem
-  freien Tag, nach dem kein Werktag mehr rechtzeitig wäre, ist das Ergebnis `offen`. Landesfeiertage fehlen.
+  Rechnerisch ist der letzte Tag der entsprechend viele Monate vor dem letzten Tag der Befristung. Ob er von einem freien Tag auf den
+  Werktag davor rückt, sagt der Text nicht: dazwischen `offen`, ebenso am Monatsende. Landesfeiertage fehlen.
 * **Sechs Monate für die Stellungnahme (`stellungnahmeGelegenheitRechtzeitig`):** Der Wortlaut nennt keine Folge, wenn die
   Gelegenheit zu spät gegeben wird. `nein` heißt nur „nicht rechtzeitig“, nicht „unwirksam“.
 * **Ausschreibung (`ausschreibungLeitungRechtzeitig`):** Sicher ist nur die äußerste Grenze „jedenfalls … zwei Monate nach
   Freiwerden“. Die sechs Monate davor sind nur „möglichst“ und werden nicht als Frist gerechnet.
-* **Siebenjährige Verwendung (`wechselOhneVerfahren`):** Der Tag vor dem siebten Jahrestag ist `offen` (die Zählung des letzten
-  Tages sagt das Gesetz nicht). Unterbrechungen der Verwendung sind nicht gerechnet: `beginn` ist der Beginn der
-  ununterbrochenen Verwendung.
+* **Siebenjährige Verwendung (`wechselOhneVerfahren`):** Der Tag vor dem siebten Jahrestag ist `offen`. Ob die sieben Jahre
+  ununterbrochen sein müssen, sagt der Text nicht: Gibt es frühere Zeiten vor `beginn`, ist ein noch nicht erreichter Jahrestag
+  `offen`.
 * **Hemmung bei Lehre und Ausbildung:** Die Tage des Präsenz-, Ausbildungs- oder Zivildienstes verschieben das Ende der Frist um
   ebenso viele Kalendertage; das ist die übliche Lesart der Hemmung. Der Dienst muss in den Lauf der Frist fallen, sonst zählt er nicht; das prüft
   die Funktion nicht.
 * **Verwendungserfahrung aus der Betrauung (`erfahrungBeruecksichtigbar`):** Der Rechtssatz schließt nur Erfahrung aus der
-  zwischenzeitigen Ausübung der Funktion aus. Für jede andere Erfahrung sagt er nichts (`offen`). Er ergeht zu § 16 in der Fassung
-  vor 2009, seine Übertragung auf die heutige Fassung ist eine Analogie.
+  zwischenzeitigen Ausübung der Funktion aus. Für jede andere Erfahrung sagt er nichts (`offen`). Er ergeht zu einer früheren
+  Fassung des § 16, seine Übertragung auf die heutige Fassung ist eine Analogie.
 * **Gutachter beim Landesamtsdirektor:** § 18 Abs 2 verlangt ihn als Gutachter nur bei lit b bis f.
 * **Gesundheitsberufe (`mangelberufOhneVerfahren`):** § 23 Abs 4 ordnet bei Mangelberufen an, vom Verfahren abzusehen
   („hat … abzusehen“); § 23 Abs 5 gibt nur eine Befugnis.
@@ -129,29 +133,35 @@ def siebenJahre (beginn tag : Datum) : Wertung :=
 /-- § 6 Abs 1a: Braucht die Person beim Wechsel kein Objektivierungsverfahren? `aufnahme` ist die Ausnahme des § 4 Abs 6, unter der sie
     aufgenommen wurde; `zielAusgenommen`: die neue Planstelle ist selbst nach § 4 Abs 6 von der Ausschreibung ausgenommen (dann
     regelt Abs 1a nichts, `offen`); `pruefung`: Dienstprüfung, Basisausbildung oder gleichwertige Prüfung bestanden; `erfolgreich`:
-    die Verwendung war erfolgreich. Ohne lit b oder c, ohne Prüfung oder vor sieben Jahren greift die Befreiung nicht (`nein`).
+    die Verwendung war erfolgreich; `fruehereZeiten`: es gibt vor `beginn` weitere, durch eine Unterbrechung getrennte Zeiten im
+    Landesdienst. Ohne lit b oder c, ohne Prüfung oder vor sieben Jahren greift die Befreiung nicht (`nein`; mit früheren Zeiten
+    `offen`). `offen` bei ausgenommener Zielstelle heißt nur, dass Abs 1a das nicht regelt: Ein Verfahren braucht es nach § 6 Abs 1
+    ohnehin nur, wenn ausgeschrieben wird.
     @key 10000149/p6/abs1a -/
-def wechselOhneVerfahren (aufnahme : Ausnahme6) (zielAusgenommen pruefung : Bool) (erfolgreich : Wertung) (beginn tag : Datum) :
-    Option Wertung :=
+def wechselOhneVerfahren (aufnahme : Ausnahme6) (zielAusgenommen pruefung : Bool) (erfolgreich : Wertung) (beginn tag : Datum)
+    (fruehereZeiten : Bool) : Option Wertung :=
   if !inFassung tag then none
   else if zielAusgenommen then some offen
-  else some (und (ofBool ((aufnahme == .sekretariat || aufnahme == .klubs) && pruefung)) (und erfolgreich (siebenJahre beginn tag)))
+  else some (und (ofBool ((aufnahme == .sekretariat || aufnahme == .klubs) && pruefung)) (und erfolgreich
+    (if fruehereZeiten && siebenJahre beginn tag != ja then offen else siebenJahre beginn tag)))
 
 /-- Nach einer Aufnahme als Ferialpraktikant gibt es die Befreiung nie. -/
 theorem wechsel_nur_sekretariat_und_klubs (a : Ausnahme6) (h : (a == .sekretariat || a == .klubs) = false) (p : Bool) (e : Wertung)
-    (b t : Datum) (ht : inFassung t = true) : wechselOhneVerfahren a false p e b t = some nein := by
+    (b t : Datum) (ht : inFassung t = true) (f : Bool) : wechselOhneVerfahren a false p e b t f = some nein := by
   simp [wechselOhneVerfahren, ht, h, ofBool, und]
 
-example : wechselOhneVerfahren .klubs false true .ja ⟨2020, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
-    wechselOhneVerfahren .sekretariat false true .ja ⟨2020, 3, 1⟩ ⟨2027, 2, 28⟩ = some .offen ∧
-    wechselOhneVerfahren .sekretariat false true .ja ⟨2020, 3, 1⟩ ⟨2027, 2, 27⟩ = some .nein ∧
-    wechselOhneVerfahren .klubs false false .ja ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
-    wechselOhneVerfahren .klubs true true .ja ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
-    wechselOhneVerfahren .klubs false true .offen ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
-    wechselOhneVerfahren .klubs false true .ja ⟨2015, 3, 1⟩ ⟨2021, 12, 31⟩ = none := by decide +kernel
+example : wechselOhneVerfahren .klubs false true .ja ⟨2020, 3, 1⟩ ⟨2027, 3, 1⟩ false = some .ja ∧
+    wechselOhneVerfahren .sekretariat false true .ja ⟨2020, 3, 1⟩ ⟨2027, 2, 28⟩ false = some .offen ∧
+    wechselOhneVerfahren .sekretariat false true .ja ⟨2020, 3, 1⟩ ⟨2027, 2, 27⟩ false = some .nein ∧
+    wechselOhneVerfahren .klubs false false .ja ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ false = some .nein ∧
+    wechselOhneVerfahren .klubs true true .ja ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ false = some .offen ∧
+    wechselOhneVerfahren .klubs false true .offen ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ false = some .offen ∧
+    wechselOhneVerfahren .klubs false true .ja ⟨2015, 3, 1⟩ ⟨2021, 12, 31⟩ false = none := by decide +kernel
+example : wechselOhneVerfahren .klubs false true .ja ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ true = some .offen ∧
+    wechselOhneVerfahren .klubs false true .ja ⟨2020, 3, 1⟩ ⟨2027, 3, 1⟩ true = some .ja := by decide +kernel
 
-example : wechselOhneVerfahren .ferialpraktikant false true .ja ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ = some .nein :=
-  wechsel_nur_sekretariat_und_klubs _ (by decide) _ _ _ _ (by decide)
+example : wechselOhneVerfahren .ferialpraktikant false true .ja ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ false = some .nein :=
+  wechsel_nur_sekretariat_und_klubs _ (by decide) _ _ _ _ (by decide) _
 
 /-! ## § 6 Abs 1b und 1c, § 21 Abs 2: Bewerbung nach Lehre oder Ausbildung -/
 
@@ -159,28 +169,41 @@ example : wechselOhneVerfahren .ferialpraktikant false true .ja ⟨2015, 3, 1⟩
 def fristEndeMitHemmung (ende : Datum) (monate gehemmt : Nat) : Datum := Datum.plusTage (Datum.plusMonate ende monate) gehemmt
 
 /-- § 6 Abs 1b und 1c: Bewirbt sich ein ehemaliger Lehrling ohne Objektivierungsverfahren? `lehreUeberVerfahren`: Aufnahme in das
-    Lehrverhältnis durch ein Verfahren; `abschluss`: Lehrabschlussprüfung bestanden; `ende`: letzter Tag der Weiterverwendungszeit;
-    `dienst`: Tage des Präsenz-, Ausbildungs- oder Zivildienstes im Lauf der Frist. Bewerbungen während der Weiterverwendungszeit
-    (bis `ende`) zählen. `zielAusgenommen`: die Planstelle ist selbst nach § 4 Abs 6 ausgenommen (`offen`).
+    Lehrverhältnis durch ein Verfahren; `abschluss`: Lehrabschlussprüfung bestanden; `beginn` und `ende`: erster und letzter Tag der
+    Weiterverwendungszeit; `dienst`: Tage des Präsenz-, Ausbildungs- oder Zivildienstes im Lauf der Frist. Vor `beginn` ist die
+    Bewerbung weder „während“ noch „binnen sechs Monaten nach Ablauf“ (`nein`). `zielAusgenommen`: die Planstelle ist selbst nach § 4
+    Abs 6 ausgenommen (`offen`). Die Hemmung (Abs 1c) steht erst seit 1. 1. 2024 im Gesetz: Endete die Weiterverwendungszeit vorher,
+    ist eine Verlängerung nur `offen`, wenn die ungehemmte Frist noch nach dem 31. 12. 2023 lief, sonst gibt es keine.
     @key 10000149/p6/abs1b
     @key 10000149/p6/abs1c -/
-def lehrlingOhneVerfahren (lehreUeberVerfahren abschluss zielAusgenommen : Bool) (ende bewerbung : Datum) (dienst : Nat) :
+def lehrlingOhneVerfahren (lehreUeberVerfahren abschluss zielAusgenommen : Bool) (beginn ende bewerbung : Datum) (dienst : Nat) :
     Option Wertung :=
   if !inFassung bewerbung then none
   else if zielAusgenommen then some offen
-  else if !(lehreUeberVerfahren && abschluss) then some nein
+  else if !(lehreUeberVerfahren && abschluss) || Datum.lt bewerbung beginn then some nein
   else if Datum.le bewerbung ende then some ja
-  else some (Fristende.rechtzeitigMitOderOhneVerschiebung (fristEndeMitHemmung ende 6 dienst) bewerbung)
+  else
+    let ungehemmt := Fristende.rechtzeitigMitOderOhneVerschiebung (fristEndeMitHemmung ende 6 0) bewerbung
+    let gehemmt := Fristende.rechtzeitigMitOderOhneVerschiebung (fristEndeMitHemmung ende 6 dienst) bewerbung
+    if Datum.lt ende ⟨2024, 1, 1⟩ then
+      if ungehemmt = gehemmt then some ungehemmt
+      else if Datum.lt bewerbung ⟨2024, 1, 1⟩ || Datum.lt (fristEndeMitHemmung ende 6 0) ⟨2024, 1, 1⟩ then some ungehemmt
+      else some offen
+    else some gehemmt
 
 /- Weiterverwendung bis Dienstag, 31. 8. 2027; sechs Monate enden am Dienstag, 29. 2. 2028. -/
-example : lehrlingOhneVerfahren true true false ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ 0 = some .ja ∧
-    lehrlingOhneVerfahren true true false ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ 0 = some .nein ∧
-    lehrlingOhneVerfahren true true false ⟨2027, 8, 31⟩ ⟨2027, 8, 1⟩ 0 = some .ja ∧
-    lehrlingOhneVerfahren true false false ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ 0 = some .nein ∧
-    lehrlingOhneVerfahren false true false ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ 0 = some .nein := by decide +kernel
+example : lehrlingOhneVerfahren true true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ 0 = some .ja ∧
+    lehrlingOhneVerfahren true true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ 0 = some .nein ∧
+    lehrlingOhneVerfahren true true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2027, 8, 1⟩ 0 = some .ja ∧
+    lehrlingOhneVerfahren true false false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ 0 = some .nein ∧
+    lehrlingOhneVerfahren false true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2027, 9, 1⟩ 0 = some .nein := by decide +kernel
 /- Sechs Monate Zivildienst (184 Tage) verschieben das Ende auf den 31. 8. 2028. -/
-example : lehrlingOhneVerfahren true true false ⟨2027, 8, 31⟩ ⟨2028, 8, 31⟩ 184 = some .ja ∧
-    lehrlingOhneVerfahren true true false ⟨2027, 8, 31⟩ ⟨2028, 9, 1⟩ 184 = some .nein := by decide +kernel
+example : lehrlingOhneVerfahren true true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2028, 8, 31⟩ 184 = some .ja ∧
+    lehrlingOhneVerfahren true true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2028, 9, 1⟩ 184 = some .nein := by decide +kernel
+/- Vor Beginn der Weiterverwendungszeit: nein. Altfälle: 2022 gab es keine Hemmung. -/
+example : lehrlingOhneVerfahren true true false ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2027, 2, 28⟩ 0 = some .nein ∧
+    lehrlingOhneVerfahren true true false ⟨2022, 3, 1⟩ ⟨2022, 8, 31⟩ ⟨2023, 4, 3⟩ 90 = some .nein ∧
+    lehrlingOhneVerfahren true true false ⟨2023, 3, 1⟩ ⟨2023, 8, 31⟩ ⟨2024, 4, 2⟩ 90 = some .offen := by decide +kernel
 
 /-- § 21 Abs 2: Bewirbt sich eine Absolventin oder ein Absolvent bei der KABEG ohne Verfahren? Ein Jahr ab `abschluss`, gehemmt wie in
     Abs 1c. `aufgenommenUeberVerfahren`, `erfolgreich`: wie im Satz. `ausschreibung`: Tag der Ausschreibung; vor dem 1. 7. 2025 gilt
@@ -242,27 +265,30 @@ inductive Ort where
   | evi
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 1 Satz 1 und Abs 2: die Orte, an denen jedenfalls auszuschreiben ist. `none` vor dem 1. 1. 2024.
+/-- § 14 Abs 1 Satz 1 und Abs 2: die Orte, an denen jedenfalls auszuschreiben ist; bei der Weiterbestellung nach § 16 Abs 2a ist nicht
+    auszuschreiben (leere Liste). `none` vor dem 1. 1. 2024.
     @key 10000149/p14/abs1/satz1
     @key 10000149/p14/abs2 -/
-def ausschreibungsorte (f : Funktion) (stichtag : Datum) : Option (List Ort) :=
+def ausschreibungsorte (f : Funktion) (weiterbestellung : Bool) (stichtag : Datum) : Option (List Ort) :=
   if Datum.lt stichtag ⟨2024, 1, 1⟩ then none
+  else if weiterbestellung then some []
   else some (if f = .landesamtsdirektor then [.kaerntnerLandeszeitung, .evi] else [.kaerntnerLandeszeitung])
 
-/-- § 14 Abs 2: Um die Funktion des Landesamtsdirektors können sich nur rechtskundige Personen bewerben (`nein` sonst); für die
-    anderen Funktionen sagt Abs 2 nichts (`offen`).
+/-- § 14 Abs 2: Um die Funktion des Landesamtsdirektors können sich nur rechtskundige Personen bewerben. Rechtskunde ist notwendig, nicht
+    hinreichend: ohne sie `nein`, sonst `offen`; für die anderen Funktionen sagt Abs 2 nichts (`offen`).
     @key 10000149/p14/abs2 -/
 def bewerbungNurRechtskundig (f : Funktion) (rechtskundig : Bool) : Wertung :=
-  if f = .landesamtsdirektor then ofBool rechtskundig else offen
+  if f = .landesamtsdirektor && !rechtskundig then nein else offen
 
-example : ausschreibungsorte .landesamtsdirektor ⟨2027, 1, 1⟩ = some [.kaerntnerLandeszeitung, .evi] ∧
-    ausschreibungsorte .abteilungsleiter ⟨2027, 1, 1⟩ = some [.kaerntnerLandeszeitung] ∧
-    ausschreibungsorte .abteilungsleiter ⟨2023, 12, 31⟩ = none ∧
-    bewerbungNurRechtskundig .landesamtsdirektor false = .nein ∧ bewerbungNurRechtskundig .landesamtsdirektor true = .ja ∧
+example : ausschreibungsorte .landesamtsdirektor false ⟨2027, 1, 1⟩ = some [.kaerntnerLandeszeitung, .evi] ∧
+    ausschreibungsorte .abteilungsleiter false ⟨2027, 1, 1⟩ = some [.kaerntnerLandeszeitung] ∧
+    ausschreibungsorte .abteilungsleiter false ⟨2023, 12, 31⟩ = none ∧
+    bewerbungNurRechtskundig .landesamtsdirektor false = .nein ∧ bewerbungNurRechtskundig .landesamtsdirektor true = .offen ∧
     bewerbungNurRechtskundig .bezirkshauptmann false = .offen := by decide
+example : ausschreibungsorte .abteilungsleiter true ⟨2027, 1, 1⟩ = some [] := by decide
 
-/-- § 14 Abs 1 Satz 2: Ist die Ausschreibung am `tag` noch in der äußersten Frist „jedenfalls aber zwei Monate nach Freiwerden“? Ein
-    Ende am freien Tag ist `offen`. `none` vor dem 1. 1. 2024.
+/-- § 14 Abs 1 Satz 2: Ist die Ausschreibung am `tag` noch in der äußersten Frist „jedenfalls aber zwei Monate nach Freiwerden“? Nur für Fälle, in
+    denen auszuschreiben ist (nicht bei der Weiterbestellung). Ein Ende am freien Tag ist `offen`. `none` vor dem 1. 1. 2024.
     @key 10000149/p14/abs1/satz2 -/
 def ausschreibungLeitungRechtzeitig (freiwerden tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2024, 1, 1⟩ then none
@@ -387,7 +413,7 @@ def mitteilungsfristGewahrt (monate : Nat) (ablauf tag : Datum) : Wertung :=
     if Datum.lt spaetestens tag then
       if ablauf.tag = Datum.tageImMonat ablauf.jahr ablauf.monat && tag.jahr = spaetestens.jahr && tag.monat = spaetestens.monat
       then offen else nein
-    else if Datum.le tag (Datum.ofTag (Fristende.vorangehenderWerktag (Fristende.argKalender .offen) spaetestens.toTag)) then ja
+    else if Datum.le tag (Datum.ofTag (Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) spaetestens.toTag)) then ja
     else offen
 
 /-- § 16 Abs 2b Satz 1: Gelegenheit zur Stellungnahme spätestens sechs Monate vor Ablauf. `nein` heißt nur „zu spät“, nicht
@@ -473,7 +499,7 @@ inductive NachAblauf where
   deriving DecidableEq, Repr
 
 /-- § 16 Abs 2c und Abs 3 Satz 4: Was geschieht am Ende der `n`-ten (befristeten) Betrauung? `mitteilung`: Tag der schriftlichen Mitteilung
-    der Absicht (`none`: keine); `zustimmung`: schriftliche Zustimmung des Inhabers liegt vor. `none`: vor dem 1. 1. 2022 oder
+    der Absicht (`none`: keine; eine nicht nachweisliche zählt als keine); `zustimmung`: schriftliche Zustimmung des Inhabers liegt vor. `none`: vor dem 1. 1. 2022 oder
     unbefristet. Die Mitteilung allein bestellt nicht.
     @key 10000149/p16/abs2c
     @key 10000149/p16/abs3/satz4 -/
@@ -520,7 +546,8 @@ example : mitteilungsfristGewahrt 3 ⟨2027, 3, 13⟩ ⟨2026, 12, 13⟩ = .offe
 
 /-- § 16 Abs 4: Wird bei der Betrauung ein Dienstverhältnis begründet? Besteht schon eines, nicht; sonst ein privatrechtliches,
     befristet für die Dauer der Betrauung. `none` vor dem 1. 1. 2022 (vorher bei lit a und b öffentlich-rechtlich).
-    @key 10000149/p16/abs4 -/
+    @key 10000149/p16/abs4/satz1
+    @nicht-modelliert 10000149/p16/abs4/satz2: der 2. Abschnitt gilt für dieses Dienstverhältnis nicht. -/
 def neuesDienstverhaeltnis (besteht : Bool) (betrauung : Datum) : Option Bool :=
   if Datum.lt betrauung ⟨2022, 1, 1⟩ then none else some (!besteht)
 
@@ -535,18 +562,21 @@ example : neuesDienstverhaeltnis false ⟨2027, 1, 1⟩ = some true ∧ neuesDie
 def ueberpruefungZulaessig (gruende : Wertung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨2018, 12, 1⟩ then none else some gruende
 
-/-- § 17 Abs 2 Satz 2: Darf das Organ eine Überprüfung anregen? Nur ein Organ aus der Liste, und mit denselben Gründen. Eine Anregung
-    verpflichtet die Landesregierung nicht.
+/-- § 17 Abs 2 Satz 2: Darf das Organ eine Überprüfung anregen? Nur ein Organ aus der Liste, und mit denselben Gründen.
+    `lhReferent`: die Abteilung gehört nach der Referatseinteilung zum Referat des Landeshauptmannes (dann ist er bei lit b das
+    zuständige Regierungsmitglied). Eine Anregung verpflichtet die Landesregierung nicht.
     @key 10000149/p17/abs2/satz2 -/
-def anregungZulaessig (f : Funktion) (o : Organ) (gruende : Wertung) (stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag ⟨2018, 12, 1⟩ then none else some (und (ofBool (decide (o ∈ anregungsOrgane f))) gruende)
+def anregungZulaessig (f : Funktion) (o : Organ) (lhReferent : Bool) (gruende : Wertung) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag ⟨2018, 12, 1⟩ then none
+  else some (und (ofBool (decide (o ∈ anregungsOrgane f) || (f == .abteilungsleiter && o == .landeshauptmann && lhReferent))) gruende)
 
 example : ueberpruefungZulaessig .ja ⟨2027, 1, 1⟩ = some .ja ∧ ueberpruefungZulaessig .nein ⟨2027, 1, 1⟩ = some .nein ∧
     ueberpruefungZulaessig .ja ⟨2018, 11, 30⟩ = none ∧
-    anregungZulaessig .abteilungsleiter .landeshauptmann .ja ⟨2027, 1, 1⟩ = some .nein ∧
-    anregungZulaessig .abteilungsleiter .landesamtsdirektor .ja ⟨2027, 1, 1⟩ = some .ja ∧
-    anregungZulaessig .abteilungsleiter .landesamtsdirektor .nein ⟨2027, 1, 1⟩ = some .nein ∧
-    anregungZulaessig .abteilungsleiter .landesamtsdirektor .ja ⟨2018, 11, 30⟩ = none := by decide
+    anregungZulaessig .abteilungsleiter .landeshauptmann false .ja ⟨2027, 1, 1⟩ = some .nein ∧
+    anregungZulaessig .abteilungsleiter .landesamtsdirektor false .ja ⟨2027, 1, 1⟩ = some .ja ∧
+    anregungZulaessig .abteilungsleiter .landesamtsdirektor false .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    anregungZulaessig .abteilungsleiter .landesamtsdirektor false .ja ⟨2018, 11, 30⟩ = none := by decide
+example : anregungZulaessig .abteilungsleiter .landeshauptmann true .ja ⟨2027, 1, 1⟩ = some .ja := by decide
 
 /-- § 18 Abs 1, 2 und 4: Ist die Gutachterbestellung der Überprüfung nach den Mindestzahlen richtig? Mindestens zwei Gutachter; bei lit b
     bis f ist der Landesamtsdirektor (oder sein Stellvertreter) Gutachter. Die Bestellung eines Gutachters aus einem Personalberatungsbüro
@@ -626,14 +656,15 @@ def mangelberufOhneVerfahren (beruf : Bool) (bedarf : Wertung) (stichtag : Datum
 
 /-- § 23 Abs 5: Darf von der Ausschreibung einer Ausbildungsstelle zum Facharzt abgesehen werden? `ausbildung`: Basisausbildung oder
     Allgemeinmedizin in einer KABEG-Anstalt; `eignung`: ergibt sich aus den Nachweisen; `landesbediensteter`; `dienstende`: letzter Tag
-    des früheren Dienstverhältnisses zum Land, für Personen, die nicht Landesbedienstete sind. `none` vor dem 1. 1. 2026.
+    des früheren Dienstverhältnisses zum Land, für Personen, die nicht Landesbedienstete sind (ohne früheres Dienstverhältnis
+    `offen`: der Satz sagt dazu nichts). `none` vor dem 1. 1. 2026.
     @key 10000149/p23/abs5 -/
 def facharztStelleOhneAusschreibung (ausbildung : Bool) (eignung : Wertung) (landesbediensteter : Bool) (dienstende : Option Datum)
     (tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2026, 1, 1⟩ then none
   else
     let abstand : Wertung := if landesbediensteter then ja else match dienstende with
-      | none => nein
+      | none => offen
       | some e => if Datum.le tag (Datum.plusJahre e 2) then ja else nein
     some (und (ofBool ausbildung) (und eignung abstand))
 
@@ -646,7 +677,7 @@ example : mangelberufOhneVerfahren true .ja ⟨2027, 1, 1⟩ = some .ja ∧ mang
     mangelberufOhneVerfahren true .offen ⟨2027, 1, 1⟩ = some .offen ∧ mangelberufOhneVerfahren true .ja ⟨2025, 12, 31⟩ = none := by decide
 example : facharztStelleOhneAusschreibung true .ja false (some ⟨2025, 3, 1⟩) ⟨2027, 3, 1⟩ = some .ja ∧
     facharztStelleOhneAusschreibung true .ja false (some ⟨2025, 3, 1⟩) ⟨2027, 3, 2⟩ = some .nein ∧
-    facharztStelleOhneAusschreibung true .ja false none ⟨2027, 3, 2⟩ = some .nein ∧
+    facharztStelleOhneAusschreibung true .ja false none ⟨2027, 3, 2⟩ = some .offen ∧
     facharztStelleOhneAusschreibung true .ja true none ⟨2027, 3, 2⟩ = some .ja ∧
     facharztStelleOhneAusschreibung false .ja true none ⟨2027, 3, 2⟩ = some .nein ∧
     facharztStelleOhneAusschreibung true .offen true none ⟨2027, 3, 2⟩ = some .offen ∧
