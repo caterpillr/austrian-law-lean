@@ -85,14 +85,14 @@ Zitate:
   wird oder 2. das Einkommen ganz oder teilweise aus Einkünften im Sinne des § 2 Abs. 3 Z 1 bis 3
   bestanden hat und der Gewinn auf Grund eines Betriebsvermögensvergleiches zu ermitteln war oder
   ermittelt worden ist oder 3. das Einkommen, in dem keine lohnsteuerpflichtigen Einkünfte enthalten
-  sind, mehr als 13 539 Euro (Anm. 1) betragen hat; liegen die Voraussetzungen des § 41 Abs. 1 Z 1, 2, 4,
+  sind, mehr als 13 846 Euro betragen hat; liegen die Voraussetzungen des § 41 Abs. 1 Z 1, 2, 4,
   5, 9 oder 12 vor, so besteht Erklärungspflicht dann, wenn das zu veranlagende Einkommen mehr als
-  14 769 Euro (Anm. 2) betragen hat, oder 4. Einkünfte aus Kapitalvermögen im Sinne des § 27a Abs. 1 oder
+  15 104 Euro betragen hat, oder 4. Einkünfte aus Kapitalvermögen im Sinne des § 27a Abs. 1 oder
   entsprechende betriebliche Einkünfte vorliegen, die keinem Kapitalertragsteuerabzug unterliegen, es
   sei denn, eine Regelbesteuerung gemäß § 27a Abs. 5 ergäbe keine Steuerpflicht, oder 5. Einkünfte aus
   privaten Grundstücksveräußerungen im Sinne des § 30 erzielt werden, für die keine
   Immobilienertragsteuer gemäß § 30c Abs. 2 entrichtet wurde, oder wenn keine Abgeltung gemäß § 30b
-  Abs. 2 gegeben ist.“ Anmerkungen: für 2027 13 846 Euro und 15 104 Euro.
+  Abs. 2 gegeben ist.“ Die Vorfassung bis 31. Dezember 2026 nennt 13 539 und 14 769 Euro.
 * **§ 42 Abs 1 Schlussteil EStG:** „Die Übermittlung der Steuererklärung hat elektronisch zu erfolgen. Ist
   dem Steuerpflichtigen die elektronische Übermittlung der Steuererklärung mangels technischer
   Voraussetzungen unzumutbar, hat die Übermittlung der Steuererklärung unter Verwendung des amtlichen
@@ -103,9 +103,7 @@ Zitate:
 * **§ 42 Abs 2 EStG:** „Der beschränkt Steuerpflichtige hat eine Steuererklärung über die inländischen
   Einkünfte für das abgelaufene Kalenderjahr (Veranlagungszeitraum) abzugeben, wenn er vom Finanzamt dazu
   aufgefordert wird oder wenn die gesamten inländischen Einkünfte, die gemäß § 102 zur Einkommensteuer zu
-  veranlagen sind, mehr als 2 463 Euro (Anm. 3) betragen.“ Anmerkung des RIS: „(___________________ Anm. 1:
-  gemäß BGBl. II Nr. 260/2026 für 2027: 13 846 Euro Anm. 2: für 2027: 15 104 Euro Anm. 3: für 2027: 2 519
-  Euro)“
+  veranlagen sind, mehr als 2 519 Euro betragen.“ Die Vorfassung bis 31. Dezember 2026 nennt 2 463 Euro.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

@@ -43,8 +43,11 @@ TABELLEN = [
     ["zwangsgeld"],
 ]
 
+# Zeilen, deren leere Liste für 2027 „entfällt“ heißt statt „noch nicht kundgemacht“.
+ENTFAELLT = {"dienstgeberFreibetrag"}
+
 SOLL_ZEILEN: list[str] = [
-    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "526bc904bb", "56da1c3c68", "82d2954963", "b4fbe4913a",
+    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "526bc904bb", "56da1c3c68", "02df861663", "b4fbe4913a",
     "ba9519c44c", "6320d9b826", "aaaef73623", "7056726383", "aa6d92fa35", "081b384625", "aa08940b8b", "208b4016ff", "c3cf9e8ae4", "08b3e626b1",
     "11895ea0bd", "b0f9d57c7c", "66463fb9f9", "58874b375d", "7518034072", "2a17896203", "f2bd98b539", "2190601534", "fda805ecfd", "3e0b5b241b",
     "236cb3f080", "351d81e15f", "60ae71b3fa", "31e0e83a02", "be5d00d681", "44922f5790", "f55d95d4e0", "59da10bed0", "5ce01a88aa", "e355d6d2e4",
@@ -117,7 +120,10 @@ for zeilen, namen in zip(tab, TABELLEN):
         alt, neu = modul[name]
         if betraege(c[1]) != alt:
             fehler.append(f"{name} {JAHRE[0]}: Seite {betraege(c[1])}, Modul {alt}")
-        if not neu:
+        if not neu and name in ENTFAELLT:
+            if c[2] != "entfällt":
+                fehler.append(f"{name} {JAHRE[1]}: im Modul entfallen, Seite {c[2]!r}")
+        elif not neu:
             if c[2] != "noch nicht kundgemacht":
                 fehler.append(f"{name} {JAHRE[1]}: im Modul nicht kundgemacht, Seite {c[2]!r}")
         elif neu == alt:

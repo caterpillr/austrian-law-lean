@@ -546,15 +546,15 @@ Beitragsgrundlage. Fassung ab 1. Jänner 2028 (`NOR40279691`): lit f ist aufgeho
 1. Jänner 2028 in Kraft. Gleichzeitig tritt § 41 Abs. 4 lit. f außer Kraft.“
 -/
 
-/-- Änderungstest 13 (FLAG § 41 Abs 4 lit f ab 1.1.2028, `NOR40279689` vs. `NOR40279691`): Bei 4 000 Euro
+/-- Änderungstest 13 (FLAG § 41 Abs 4 lit f ab 1.1.2028, `NOR40283073` vs. `NOR40283074`): Bei 4 000 Euro
     Monatsbezug einer Person über 60 beträgt der Dienstgeberbeitrag 2027 nichts (lit f) und ab 2028 volle
-    108 Euro (2,7 % des Bezugs, lit f weggefallen); bei einer Person unter 60 sinkt er von 148 Euro (2027:
-    3,7 %) auf 108 Euro (2028). -/
+    104,60 Euro (2,615 % des Bezugs, lit f weggefallen); bei einer Person unter 60 sinkt er von 144,60 Euro (2027:
+    3,615 %) auf 104,60 Euro (2028). -/
 theorem test_flag_41_lit_f_2028 :
     FLAG.Dienstgeberbeitrag.beitrag 2027 400000 true none = some 0 ∧
-    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 true none = some 10800 ∧
-    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 false none = some 14800 ∧
-    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 false none = some 10800 := by
+    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 true none = some 10460 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 false none = some 14460 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 false none = some 10460 := by
   decide
 
 /-! ## EStG § 16 Abs 1 Z 7a (Mobiliar für den Arbeitsplatz in der Wohnung, ab 1. Jänner 2027, BGBl. I Nr. 62/2026)

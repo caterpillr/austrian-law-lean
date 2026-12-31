@@ -8,9 +8,9 @@ import AustrianLawLean.KommStG.Kommunalsteuer
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, KommStG 1993 § 9 (NOR40025065), § 10 (NOR40104704), § 11 (NOR40178486), FLAG 1967 § 41 (NOR40279689), § 43 (NOR40217821), § 55 (NOR40280955), BAO § 204 (NOR40246305), § 210 (NOR40013957).
+Fassung: RIS, seit 1. Jänner 2027: KommStG 1993 § 9 (NOR40282828), § 10 (NOR40104704), § 11 (NOR40178486), FLAG 1967 § 41 (NOR40283073, ab 2028 NOR40283074), § 43 (NOR40217821), § 55 (NOR40280955), BAO § 204 (NOR40246305), § 210 (NOR40013957). Die Kalendermonate bis 2026 rechnen die Vorfassungen (KommStG § 9 NOR40025065 und FLAG § 41 NOR40279689, beide mit Freibetrag).
 
-§ 9 Satz 1 und 2 KommStG (Auszug): „Die Steuer beträgt 3% der Bemessungsgrundlage.“ „Übersteigt bei einem Unternehmen die Bemessungsgrundlage im Kalendermonat nicht 1 460 Euro, wird von ihr 1 095 Euro abgezogen.“
+§ 9 KommStG: „Die Steuer beträgt 3% der Bemessungsgrundlage.“ Satz 2 der Vorfassung bis 31. Dezember 2026: „Übersteigt bei einem Unternehmen die Bemessungsgrundlage im Kalendermonat nicht 1 460 Euro, wird von ihr 1 095 Euro abgezogen.“
 
 § 204 Abs 2 BAO: „Für die Selbstberechnung von Abgaben (§ 201) gilt Abs. 1 sinngemäß.“ Abs 1 Satz 2: „Hiebei sind Beträge unter 0,5 Cent abzurunden, Beträge ab 0,5 Cent aufzurunden.“
 
@@ -24,7 +24,7 @@ Es rechnet je Zahlung den Termin der Kommunalsteuer und des Dienstgeberbeitrags 
 
 **Rundung der Selbstberechnung: Abrunden oder kaufmännisch runden.** § 204 Abs 2 mit Abs 1 BAO rundet die selbstberechnete Abgabe kaufmännisch auf volle Cent (unter 0,5 Cent ab, ab 0,5 Cent auf). `KommStG.Kommunalsteuer.steuer` und `FLAG.Dienstgeberbeitrag.beitrag` schneiden die Bruchteile eines Cents dagegen ab. Dieses Modul rechnet nur mit der Rundung nach § 204 BAO (`Lohnabgaben.steuerSelbstberechnet`, `Lohnabgaben.beitragMonat`); `Lohnabgaben.rundung_zwischen_abrundung` hält fest, dass beide höchstens einen Cent auseinanderliegen. Das Grundmodul bleibt unverändert (Vorschlag im Fix-Bericht).
 
-**Lesart: Freibetrag vor oder nach der Zerlegung.** § 9 Satz 2 KommStG zieht den Freibetrag ‚bei einem Unternehmen‘ von ‚der Bemessungsgrundlage‘ ab; § 10 Abs 2 zerlegt ‚die Bemessungsgrundlage‘ bei Wanderunternehmen im Verhältnis der Betriebsdauer. Der Wortlaut sagt nicht, ob der Abzug vor oder nach der Zerlegung wirkt, und eine Rechtsprechung dazu wurde nicht gefunden. Das Modul wählt keine Seite: Die Lesart ist Eingabe von `Abgabentermine.nachDauer` (`Freibetragslesart`); sie unterscheiden sich im Grenzfall (`Abgabentermine.freibetragslesarten_beispiel`).
+**Lesart: Freibetrag vor oder nach der Zerlegung (nur bis 2026).** § 9 Satz 2 KommStG (Vorfassung) zieht den Freibetrag ‚bei einem Unternehmen‘ von ‚der Bemessungsgrundlage‘ ab; § 10 Abs 2 zerlegt ‚die Bemessungsgrundlage‘ bei Wanderunternehmen im Verhältnis der Betriebsdauer. Der Wortlaut sagt nicht, ob der Abzug vor oder nach der Zerlegung wirkt, und eine Rechtsprechung dazu wurde nicht gefunden. Das Modul wählt keine Seite: Die Lesart ist Eingabe von `Abgabentermine.nachDauer` (`Freibetragslesart`); sie unterscheiden sich im Grenzfall (`Abgabentermine.freibetragslesarten_beispiel`). Ab 2027 gibt es keinen Freibetrag, die Lesart ist dann ohne Wirkung (`Abgabentermine.lesart_ab_2027_ohne_wirkung`).
 
 ## Rechtsprechung
 
@@ -32,7 +32,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 
 ## Befunde
 
-* **Modellabweichung** (`Lohnabgaben.steuerSelbstberechnet`) — KommStG § 9 und BAO § 204. Bei 109.517 Cent ergibt die gerundete Selbstberechnung einen Cent, die Abrundung im Grundmodul null. Der Satz `Lohnabgaben.rundung_zwischen_abrundung` begrenzt die Differenz auf einen Cent. Das Modell rechnet ab dem Jahr 2012: Der Wortlaut des § 9 ist in den RIS-Fassungen vom 1. 6. 2011 und vom 20. 12. 2026 gleich, die Fassungen dazwischen wurden nicht einzeln abgerufen.
+* **Modellabweichung** (`Lohnabgaben.steuerSelbstberechnet`) — KommStG § 9 und BAO § 204. Bei 109.517 Cent und einem Monat 2026 ergibt die gerundete Selbstberechnung einen Cent, die Abrundung im Grundmodul null. Der Satz `Lohnabgaben.rundung_zwischen_abrundung` begrenzt die Differenz auf einen Cent. Das Modell rechnet ab dem Jahr 2012: Der Wortlaut des § 9 ist in den RIS-Fassungen vom 1. 6. 2011 und vom 20. 12. 2026 gleich, die Fassungen dazwischen wurden nicht einzeln abgerufen.
 * **Annahme** (`Lohnabgaben.beitragMonat`) — FLAG §§ 41 und 43. Das Modell rechnet ab dem Jahr 2025 (der Satz des § 41 Abs 5 Satz 3); davor ist der Fall nicht geprüft (`none`). Den Bezugsmonat vor dem Tarifwechsel 2027/28 zuerst zuordnen. Über die Meldung der einzelnen Lohnbestandteile entscheidet diese Funktion nicht.
 * **Annahme** (`Lohntermine.effektiv`) — BAO §§ 108 und 210. Der Kalender ist Eingabe; das Modell liefert nur für die Jahre des Kalenderbereichs ein Ergebnis. Die vorgelagerte Monatszuordnung bleibt kalendarisch.
 * **Das Vorjahresfenster hängt an der Art des Bezugs (`Lohntermine.laufendGleich`):** Für laufende Bezüge fallen die Termine der Kommunalsteuer (§ 11 Abs 2 Satz 2) und des Dienstgeberbeitrags (§ 43 Satz 3) zusammen; für andere Arbeitslöhne gilt das Fenster 16. Jänner bis 15. Februar nur beim Dienstgeberbeitrag (`Lohntermine.nur_db_fenster`).
@@ -253,40 +253,45 @@ end AustrianLawLean.BAO.Lohntermine
 
 namespace AustrianLawLean.BAO.Lohnabgaben
 open AustrianLawLean.Energieabgaben.Gemeinsam (inCentGerundet)
-open AustrianLawLean.FLAG.Dienstgeberbeitrag (satzAbs5 grundlage befreitAlter)
+open AustrianLawLean.FLAG.Dienstgeberbeitrag (satzAbs5Pcm grundlage befreitAlter)
 
-/-- Die Bemessungsgrundlage nach dem Freibetrag (§ 9 Satz 2 KommStG): Übersteigt sie im Kalendermonat nicht 1 460 Euro (146 000 Cent),
-    werden 1 095 Euro (109 500 Cent) abgezogen; der Abzug macht sie nicht negativ (ein Freibetrag, kein Verlust). Dieselben
-    Beträge nennt § 41 Abs 4 Schlussteil FLAG (`FLAG.Dienstgeberbeitrag.grundlage`).
-    @key 10004841/p9/t1/satz2 -/
-def grundlageNachFreibetrag (basisCent : Nat) : Nat :=
-  if basisCent ≤ 146000 then (if basisCent ≤ 109500 then 0 else basisCent - 109500) else basisCent
+/-- Die Bemessungsgrundlage nach dem Freibetrag, für Kalenderjahre bis 2026 (§ 9 Satz 2 KommStG der Vorfassung): Übersteigt sie im
+    Kalendermonat nicht 1 460 Euro (146 000 Cent), werden 1 095 Euro (109 500 Cent) abgezogen; der Abzug macht sie nicht negativ (ein
+    Freibetrag, kein Verlust). Dieselben Beträge nannte § 41 Abs 4 Schlussteil FLAG (`FLAG.Dienstgeberbeitrag.grundlage`). Ab 2027
+    bleibt die Bemessungsgrundlage unverändert. -/
+def grundlageNachFreibetrag (jahr basisCent : Nat) : Nat :=
+  if jahr < 2027 then
+    (if basisCent ≤ 146000 then (if basisCent ≤ 109500 then 0 else basisCent - 109500) else basisCent)
+  else basisCent
 
 /-- Die selbstberechnete Kommunalsteuer eines Unternehmens und Kalendermonats in Cent: 3 % der Bemessungsgrundlage nach dem Freibetrag
     (§ 9), kaufmännisch auf volle Cent gerundet (§ 204 Abs 2 mit Abs 1 BAO). Die Rundung rechnet in Millicent (3 % von einem Cent
     sind 30 Millicent). Das Modell rechnet ab dem Jahr 2012 (siehe „Befunde“); davor `none`.
-    @key 10004841/p9/t1/satz1, 10003940/p204/abs1/satz1, 10003940/p204/abs1/satz2, 10003940/p204/abs2 -/
+    @key 10004841/p9/t1, 10003940/p204/abs1/satz1, 10003940/p204/abs1/satz2, 10003940/p204/abs2 -/
 def steuerSelbstberechnet (jahr basisCent : Nat) : Option Nat :=
-  if jahr < 2012 then none else some (inCentGerundet (grundlageNachFreibetrag basisCent * 30))
+  if jahr < 2012 then none else some (inCentGerundet (grundlageNachFreibetrag jahr basisCent * 30))
 
 /-- Die Selbstberechnung weicht von der Abrundung im Grundmodul (`KommStG.Kommunalsteuer.steuer`) um höchstens einen Cent nach oben ab
     und liegt nie darunter. -/
 theorem rundung_zwischen_abrundung (jahr b s : Nat) (h : steuerSelbstberechnet jahr b = some s) :
-    KommStG.Kommunalsteuer.steuer b ≤ s ∧ s ≤ KommStG.Kommunalsteuer.steuer b + 1 := by
+    KommStG.Kommunalsteuer.steuer jahr b ≤ s ∧ s ≤ KommStG.Kommunalsteuer.steuer jahr b + 1 := by
   unfold steuerSelbstberechnet at h
   split at h
   · simp at h
-  · have hs : inCentGerundet (grundlageNachFreibetrag b * 30) = s := Option.some.inj h
+  · have hs : inCentGerundet (grundlageNachFreibetrag jahr b * 30) = s := Option.some.inj h
     subst hs
     unfold grundlageNachFreibetrag KommStG.Kommunalsteuer.steuer inCentGerundet
-    split <;> (try split) <;> omega
+    split
+    · split <;> (try split) <;> omega
+    · omega
 
-/-- Die Nullgrenze: Ab einer Bemessungsgrundlage von 1 095,17 Euro (109 517 Cent) fällt ein Cent an, bis 1 095,16 Euro nichts. -/
-theorem nullgrenze (jahr b : Nat) (hj : 2012 ≤ jahr) :
+/-- Die Nullgrenze bis 2026: Ab einer Bemessungsgrundlage von 1 095,17 Euro (109 517 Cent) fällt ein Cent an, bis 1 095,16 Euro
+    nichts. -/
+theorem nullgrenze (jahr b : Nat) (hj : 2012 ≤ jahr) (hk : jahr < 2027) :
     steuerSelbstberechnet jahr b = some 0 ↔ b ≤ 109516 := by
   have hj' : ¬ jahr < 2012 := by omega
   unfold steuerSelbstberechnet grundlageNachFreibetrag inCentGerundet
-  simp only [hj', ite_false, Option.some.injEq]
+  simp only [hj', hk, ite_false, ite_true, Option.some.injEq]
   split <;> (try split) <;> omega
 
 /-- Ein Kalendermonat (Jahr und Monat 1 bis 12). -/
@@ -306,38 +311,41 @@ structure Bezug where
   monat60 : Kalendermonat
   deriving DecidableEq, Repr
 
-/-- Der selbstberechnete Dienstgeberbeitrag eines Dienstgebers für einen Kalendermonat in Cent: Beitragsgrundlage nach dem Freibetrag
-    (§ 41 Abs 4 Schlussteil) mal Satz (3,7 % bis 2027, 2,7 % ab 2028: § 41 Abs 5 Satz 3 und 4, § 55 Abs 59 und 72 Z 1), kaufmännisch
+/-- Der selbstberechnete Dienstgeberbeitrag eines Dienstgebers für einen Kalendermonat in Cent: Beitragsgrundlage (bis 2026 nach dem
+    Freibetrag, § 41 Abs 4 Schlussteil der Vorfassung) mal Satz (3,7 % 2025 und 2026, 3,615 % 2027, 2,615 % 2028 und 2029, 2,7 % ab 2030:
+    § 41 Abs 5, § 55 Abs 59 und 72 Z 1), kaufmännisch
     gerundet (§ 204 Abs 2 BAO). Bis 2027 sind Löhne ab dem Monat nach der Vollendung des 60. Lebensjahres ausgenommen (lit f), ab 2028
     nicht mehr (§ 55 Abs 72 Z 2). `none`: Jahr vor 2025 (das Modell rechnet erst ab dem Satz des Satzes 3) oder ein ungültiger Monat.
 
     Annahme — FLAG §§ 41 und 43. Den Bezugsmonat vor dem Tarifwechsel 2027/28 zuerst zuordnen. Über die Meldung der einzelnen
     Lohnbestandteile entscheidet diese Funktion nicht.
-    @key 10008220/p41/abs3/satz1, 10008220/p41/abs4/litf, 10008220/p41/abs4/s1, 10008220/p41/abs5/satz3, 10008220/p41/abs5/satz4, 10008220/p55/abs59/satz1, 10008220/p55/abs72/z1/satz1, 10008220/p55/abs72/z2/satz2, 10003940/p204/abs2 -/
+    @key 10008220/p41/abs3/satz1, 10008220/p41/abs4/litf, 10008220/p41/abs5/satz3, 10008220/p41/abs5/satz4, 10008220/p41/abs5/satz5, 10008220/p41/abs5/satz6, 10008220/p55/abs59/satz1, 10008220/p55/abs72/z1/satz1, 10008220/p55/abs72/z2/satz2, 10003940/p204/abs2 -/
 def beitragMonat (zeit : Kalendermonat) (posten : List Bezug) : Option Nat :=
   if zeit.jahr < 2025 || !zeit.gueltig then none
   else if !(posten.all (fun p => p.monat60.gueltig)) then none
   else if 2028 ≤ zeit.jahr then
-    some (inCentGerundet (grundlage (posten.map Bezug.lohnCent).sum * satzAbs5 zeit.jahr))
+    some (inCentGerundet (grundlage zeit.jahr (posten.map Bezug.lohnCent).sum * satzAbs5Pcm zeit.jahr / 100))
   else
     let aktiv := posten.filter fun p => !befreitAlter (index p.monat60) (index zeit)
-    some (inCentGerundet (grundlage (aktiv.map Bezug.lohnCent).sum * satzAbs5 zeit.jahr))
+    some (inCentGerundet (grundlage zeit.jahr (aktiv.map Bezug.lohnCent).sum * satzAbs5Pcm zeit.jahr / 100))
 
-/-- Ab 2028 gilt der Satz 2,7 % auf die ganze Summe, unabhängig vom Alter (lit f ist außer Kraft). -/
+/-- Ab 2028 gilt der Satz des Jahres (2,615 % bzw. 2,7 % ab 2030) auf die ganze Summe, unabhängig vom Alter (lit f ist außer Kraft). -/
 theorem ab2028 (m : Kalendermonat) (ps : List Bezug) (h : 2028 ≤ m.jahr) (g : m.gueltig = true)
     (gp : ps.all (fun p => p.monat60.gueltig) = true) :
-    beitragMonat m ps = some (inCentGerundet (grundlage (ps.map Bezug.lohnCent).sum * 27)) := by
-  simp [beitragMonat, satzAbs5, h, g, gp, show ¬ m.jahr < 2025 by omega]
+    beitragMonat m ps = some (inCentGerundet ((ps.map Bezug.lohnCent).sum * satzAbs5Pcm m.jahr / 100)) := by
+  simp [beitragMonat, grundlage, h, g, gp, show ¬ m.jahr < 2025 by omega, show ¬ m.jahr < 2027 by omega]
 
-/-- Beispiele zur Kommunalsteuer: Grenzen 109 516 und 109 517 Cent, die Sprungstelle bei 1 460 Euro. -/
+/-- Beispiele zur Kommunalsteuer: Grenzen 109 516 und 109 517 Cent, die Sprungstelle bei 1 460 Euro (bis 2026), der Jahreswechsel. -/
 example : steuerSelbstberechnet 2026 109517 = some 1 ∧ steuerSelbstberechnet 2026 109516 = some 0 ∧
     steuerSelbstberechnet 2026 146000 = some 1095 ∧ steuerSelbstberechnet 2026 146001 = some 4380 ∧
-    steuerSelbstberechnet 2011 146000 = none := by decide
+    steuerSelbstberechnet 2011 146000 = none ∧ steuerSelbstberechnet 2027 109516 = some 3285 ∧
+    steuerSelbstberechnet 2027 146000 = some 4380 := by decide
 
-/-- Grenzen des Freibetrags: bis 1 095 Euro nichts, ein Cent mehr ergibt einen Cent; bis 1 460 Euro abzüglich 1 095 Euro, ein Cent mehr
+/-- Grenzen des Freibetrags (bis 2026): bis 1 095 Euro nichts, ein Cent mehr ergibt einen Cent; bis 1 460 Euro abzüglich 1 095 Euro, ein Cent mehr
     ohne Abzug. -/
-example : grundlageNachFreibetrag 0 = 0 ∧ grundlageNachFreibetrag 109500 = 0 ∧ grundlageNachFreibetrag 109501 = 1 ∧
-    grundlageNachFreibetrag 146000 = 36500 ∧ grundlageNachFreibetrag 146001 = 146001 := by decide
+example : grundlageNachFreibetrag 2026 0 = 0 ∧ grundlageNachFreibetrag 2026 109500 = 0 ∧ grundlageNachFreibetrag 2026 109501 = 1 ∧
+    grundlageNachFreibetrag 2026 146000 = 36500 ∧ grundlageNachFreibetrag 2026 146001 = 146001 ∧
+    grundlageNachFreibetrag 2027 109500 = 109500 := by decide
 
 /-- Gültigkeit des Kalendermonats (`Kalendermonat.gueltig`): Jahr ab 1, Monat 1 bis 12. -/
 example : Kalendermonat.gueltig ⟨1,1⟩ = true ∧ Kalendermonat.gueltig ⟨0,1⟩ = false ∧ Kalendermonat.gueltig ⟨2026,0⟩ = false ∧
@@ -350,10 +358,16 @@ example : beitragMonat ⟨2024,12⟩ [] = none ∧
 
 example : beitragMonat ⟨2026,1⟩ [⟨120000,⟨2030,1⟩⟩,⟨120000,⟨2030,1⟩⟩] = some 8880 ∧
     beitragMonat ⟨2026,1⟩ [⟨120000,⟨2030,1⟩⟩,⟨200000,⟨2025,1⟩⟩] = some 389 ∧
-    beitragMonat ⟨2028,1⟩ [⟨120000,⟨2030,1⟩⟩,⟨200000,⟨2025,1⟩⟩] = some 8640 ∧
+    beitragMonat ⟨2028,1⟩ [⟨120000,⟨2030,1⟩⟩,⟨200000,⟨2025,1⟩⟩] = some 8368 ∧
     beitragMonat ⟨2026,12⟩ [⟨200000,⟨2026,12⟩⟩] = some 7400 ∧
     beitragMonat ⟨2027,1⟩ [⟨200000,⟨2026,12⟩⟩] = some 0 ∧
     beitragMonat ⟨2026,0⟩ [] = none ∧ beitragMonat ⟨2026,13⟩ [] = none := by decide
+
+/-- Jahresgrenzen: 2026 mit Freibetrag, 2027 ohne und zu 3,615 %, 2029 zu 2,615 %, 2030 zu 2,7 %. -/
+example : beitragMonat ⟨2026,12⟩ [⟨109500,⟨2030,1⟩⟩] = some 0 ∧
+    beitragMonat ⟨2027,1⟩ [⟨109500,⟨2030,1⟩⟩] = some 3958 ∧
+    beitragMonat ⟨2029,12⟩ [⟨200000,⟨2030,1⟩⟩] = some 5230 ∧
+    beitragMonat ⟨2030,1⟩ [⟨200000,⟨2030,1⟩⟩] = some 5400 := by decide
 
 /-- Innerhalb desselben Jahres entscheidet der Monat: Wer im Mai 2026 das 60. Lebensjahr vollendet, ist ab Juni befreit, im Mai selbst nicht;
     wer im Juni vollendet, ist im Mai nicht befreit. -/
@@ -392,10 +406,11 @@ structure Zerlegung where
 
     Annahme — KommStG § 10 Abs 2. Zwei Gemeinden bei einem Wanderunternehmen. Die Lesart zum Freibetrag ist Eingabe.
     @key 10004841/p10/abs2 -/
-def nachDauer (l : Freibetragslesart) (cent a b : Nat) : Option Zerlegung :=
+def nachDauer (jahr : Nat) (l : Freibetragslesart) (cent a b : Nat) : Option Zerlegung :=
   if a = 0 ∨ b = 0 then none else
+  if 2027 ≤ jahr then some ⟨cent * a, cent * b, a + b⟩ else
   match l with
-  | .amUnternehmen => some ⟨grundlageNachFreibetrag cent * a, grundlageNachFreibetrag cent * b, a + b⟩
+  | .amUnternehmen => some ⟨grundlageNachFreibetrag jahr cent * a, grundlageNachFreibetrag jahr cent * b, a + b⟩
   | .jeGemeinde =>
     let teil := fun x : Nat =>
       if cent * x ≤ 146000 * (a + b) then (if cent * x ≤ 109500 * (a + b) then 0 else cent * x - 109500 * (a + b))
@@ -404,15 +419,24 @@ def nachDauer (l : Freibetragslesart) (cent a b : Nat) : Option Zerlegung :=
 
 /-- Am Unternehmen abgezogen und zerlegt: Die beiden Anteile ergeben zusammen die Grundlage des Unternehmens nach dem Freibetrag
     (mal Nenner). -/
-theorem zerlegung_summe_gleich_unternehmen (cent a b : Nat) (z : Zerlegung)
-    (h : nachDauer .amUnternehmen cent a b = some z) :
-    z.erste + z.zweite = grundlageNachFreibetrag cent * z.nenner := by
+theorem zerlegung_summe_gleich_unternehmen (jahr cent a b : Nat) (z : Zerlegung)
+    (h : nachDauer jahr .amUnternehmen cent a b = some z) :
+    z.erste + z.zweite = grundlageNachFreibetrag jahr cent * z.nenner := by
   unfold nachDauer at h
   split at h
   · simp at h
-  · have hz := Option.some.inj h
-    subst hz
-    simp [Nat.mul_add]
+  · split at h
+    · have hz := Option.some.inj h
+      subst hz
+      simp [grundlageNachFreibetrag, show ¬ jahr < 2027 by omega, Nat.mul_add]
+    · have hz := Option.some.inj h
+      subst hz
+      simp [Nat.mul_add]
+
+/-- Ab 2027 (kein Freibetrag) hängt die Zerlegung nicht an der Lesart. -/
+theorem lesart_ab_2027_ohne_wirkung (jahr cent a b : Nat) (l : Freibetragslesart) (h : 2027 ≤ jahr) :
+    nachDauer jahr l cent a b = nachDauer jahr .amUnternehmen cent a b := by
+  simp [nachDauer, h]
 
 /-- Die Kommunalsteuer einer Gemeinde aus ihrem Anteil in Cent: 3 % des exakten Bruchteils (Zähler durch Nenner), kaufmännisch auf
     volle Cent gerundet (§ 204 BAO, je Gemeinde; eine Aufteilung von Rundungsresten ist nicht modelliert). -/
@@ -425,25 +449,27 @@ theorem anteil_einer_gemeinde (x : Nat) :
   unfold steuerAnteil inCentGerundet
   omega
 
-/-- Grenzfälle der Lesarten: Bei 1 460 Euro Bemessungsgrundlage und zwei gleich langen Betriebsdauern bleibt nach der einen Lesart
+/-- Grenzfälle der Lesarten (2026): Bei 1 460 Euro Bemessungsgrundlage und zwei gleich langen Betriebsdauern bleibt nach der einen Lesart
     ein Betrag (36 500 Cent mal 1 je Gemeinde), nach der anderen nichts (jede Gemeinde bekäme 730 Euro und läge unter dem Freibetrag).
     Bei 1 460,01 Euro entfällt der Freibetrag am Unternehmen, je Gemeinde bleibt er. Die Rundung je Gemeinde kann von der Rundung der
     Summe abweichen: 17 Cent Grundlage zu je einer Hälfte geben je 0 Cent, im Ganzen 0,51 Cent (also 1 Cent). -/
 theorem freibetragslesarten_beispiel :
-    nachDauer .amUnternehmen 146000 1 1 = some ⟨36500, 36500, 2⟩ ∧
-    nachDauer .jeGemeinde 146000 1 1 = some ⟨0, 0, 2⟩ ∧
-    nachDauer .amUnternehmen 146001 1 2 = some ⟨146001, 292002, 3⟩ ∧
-    nachDauer .jeGemeinde 146001 1 2 = some ⟨0, 0, 3⟩ ∧
-    nachDauer .amUnternehmen 146000 0 1 = none ∧
-    steuerAnteil 17 2 = 0 ∧ steuerAnteil 17 2 + steuerAnteil 17 2 = 0 ∧ steuerSelbstberechnet 2026 109517 = some 1 := by
+    nachDauer 2026 .amUnternehmen 146000 1 1 = some ⟨36500, 36500, 2⟩ ∧
+    nachDauer 2026 .jeGemeinde 146000 1 1 = some ⟨0, 0, 2⟩ ∧
+    nachDauer 2026 .amUnternehmen 146001 1 2 = some ⟨146001, 292002, 3⟩ ∧
+    nachDauer 2026 .jeGemeinde 146001 1 2 = some ⟨0, 0, 3⟩ ∧
+    nachDauer 2026 .amUnternehmen 146000 0 1 = none ∧
+    steuerAnteil 17 2 = 0 ∧ steuerAnteil 17 2 + steuerAnteil 17 2 = 0 ∧ steuerSelbstberechnet 2026 109517 = some 1 ∧
+    nachDauer 2027 .jeGemeinde 146000 1 1 = some ⟨146000, 146000, 2⟩ ∧
+    nachDauer 2027 .amUnternehmen 146000 0 1 = none := by
   decide
 
 /-- Grenzen der Lesart ‚je Gemeinde‘ bei gleich langen Betriebsdauern (Nenner 2): bis 2 190 Euro Grundlage entfällt der Anteil, jeder
     Cent mehr bleibt; ab dem Anteil über 1 460 Euro entfällt der Freibetrag. -/
-example : nachDauer .jeGemeinde 219000 1 1 = some ⟨0, 0, 2⟩ ∧ nachDauer .jeGemeinde 219001 1 1 = some ⟨1, 1, 2⟩ ∧
-    nachDauer .jeGemeinde 292000 1 1 = some ⟨73000, 73000, 2⟩ ∧ nachDauer .jeGemeinde 292001 1 1 = some ⟨292001, 292001, 2⟩ ∧
-    nachDauer .jeGemeinde 292000 0 1 = none ∧ nachDauer .jeGemeinde 292000 1 0 = none ∧
-    nachDauer .jeGemeinde 300000 1 2 = some ⟨0, 600000, 3⟩ ∧ nachDauer .jeGemeinde 300000 2 1 = some ⟨600000, 0, 3⟩ ∧
+example : nachDauer 2026 .jeGemeinde 219000 1 1 = some ⟨0, 0, 2⟩ ∧ nachDauer 2026 .jeGemeinde 219001 1 1 = some ⟨1, 1, 2⟩ ∧
+    nachDauer 2026 .jeGemeinde 292000 1 1 = some ⟨73000, 73000, 2⟩ ∧ nachDauer 2026 .jeGemeinde 292001 1 1 = some ⟨292001, 292001, 2⟩ ∧
+    nachDauer 2026 .jeGemeinde 292000 0 1 = none ∧ nachDauer 2026 .jeGemeinde 292000 1 0 = none ∧
+    nachDauer 2026 .jeGemeinde 300000 1 2 = some ⟨0, 600000, 3⟩ ∧ nachDauer 2026 .jeGemeinde 300000 2 1 = some ⟨600000, 0, 3⟩ ∧
     steuerAnteil 1 1 = 0 ∧ steuerAnteil 17 1 = 1 ∧ steuerAnteil 0 3 = 0 ∧
     steuerAnteil 33 2 = 0 ∧ steuerAnteil 34 2 = 1 := by decide
 
