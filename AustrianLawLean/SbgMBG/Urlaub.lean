@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 74 (`LSB40030047`), § 79 (`LSB40013847`), Gesetzesnummer `20000806` (Landesrecht Salzburg).
 
-§ 1 Abs 1 erfasst alle Bediensteten; §§ 74 und 79 sind ohne Unterscheidung gefasst und gelten deshalb für beide Gruppen (Lesart). Die Stunden gelten für Vollbeschäftigung; Teilbeschäftigung ist nicht modelliert.
+§ 1 Abs 1 erfasst alle Bediensteten; § 1 Abs 3 nimmt Vertragsbedienstete nach dem Theaterarbeitsgesetz, dem Hausbesorgergesetz, dem BUAG sowie Lehrlinge und Praktikanten aus (nicht im Modell geprüft). §§ 74 und 79 sind ohne Unterscheidung gefasst und gelten deshalb für die übrigen Gruppen (Lesart). Die Stunden gelten für Vollbeschäftigung; Teilbeschäftigung ist nicht modelliert.
 
 Fassung (RIS, Abruf 31. Dezember 2026):
 * § 74 Abs 2 in der Fassung ab 1. Jänner 2026 (`LSB40030047`): „Das Urlaubsausmaß beträgt bei Vollbeschäftigung in jedem Kalenderjahr
@@ -20,10 +20,17 @@ Fassung (RIS, Abruf 31. Dezember 2026):
   Folgejahr 240 Stunden; im Geburtstagsjahr bleiben es 200. Vom 1. Jänner 2016 bis 31. Dezember 2025 keine 220-Stunden-Zwischenstufe.
 * 2012 bis 2015 (`LSB40013842`): nach Dienstalter und Dienstklasse gestaffelt (200, 216, 240 Stunden): nicht modelliert, `none`.
 * § 74 Abs 3 und 5 (Eintrittsjahr, Rundung auf ganze Stunden): gelesen in den Fassungen 1. Dezember 2025 (`LSB40030039`) und 1. Jänner
-  2026 (`LSB40030047`); wortgleich. Vor 1. Dezember 2025 nicht gelesen.
+  2026 (`LSB40030047`); wortgleich. Bis 30. November 2025 (`LSB40017894`) enthielt Abs 3 einen zweiten Satz: „Hat das Dienstverhältnis
+  in diesem Kalenderjahr ununterbrochen sechs Monate gedauert, gebührt der volle Erholungsurlaub.“ Vor 1. Dezember 2025 gibt das Modell
+  für Eintritte keine Aussage.
+* § 219 Abs 4 Satz 2 (Übergang): Ein am Tag der Kundmachung bereits erworbener Anspruch von 216 bzw. 240 Stunden „bleibt jedenfalls gewahrt“.
+  Das Modell kennt diesen Erwerb nicht; `stunden` mit `altanspruch = true` antwortet `none`.
 * § 79 Abs 1 (Verfall) in der Fassung seit 1. September 2012 (`LSB40013847`), unverändert; keine frühere Fassung.
 
 ## Geltungsbeginn
+
+Die Rundung nach § 74 Abs 5 mit `Rundung.jeMonat` kann bei zwölf Monaten mehr ergeben als das Jahresausmaß (200 Stunden: 204); das
+ist eine Folge dieser Lesart, kein Befund zum Gesetz.
 
 Welche Stunden gelten, entscheidet das Kalenderjahr, für das der Urlaub gilt. Für 2026 und später gilt die Fassung mit 220 Stunden
 im Zwischenjahr; für 2016 bis 2025 die ohne. Vor 2016 antwortet das Modell `none`.
@@ -75,13 +82,19 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 Der 43. Geburtstag ist `Datum.geburtstag geb 43` (Grundlage `Lebensalter`); Jahr und Monat dieses Tages zählen. Vor dem 1. Juli (Monat ≤ 6): 240 ab diesem Jahr. Nach
 dem 30. Juni: 200 im Geburtstagsjahr (Fassung 2016 bis 2025) bzw. 220 (ab 2026), 240 ab dem Folgejahr.
 @key 20000806/p74/abs2 -/
-def stunden (geb : Datum) (jahr : Nat) : Option Nat :=
+def stundenNeu (geb : Datum) (jahr : Nat) : Option Nat :=
   if jahr < 2016 then none
   else if (Datum.geburtstag geb 43).monat ≤ 6 then
     some (if (Datum.geburtstag geb 43).jahr ≤ jahr then 240 else 200)
   else if jahr < (Datum.geburtstag geb 43).jahr then some 200
   else if jahr = (Datum.geburtstag geb 43).jahr then some (if 2026 ≤ jahr then 220 else 200)
   else some 240
+
+/-- Urlaubsausmaß nach § 74 Abs 2, mit dem Übergang des § 219 Abs 4 Satz 2: wer einen Anspruch von 216 oder 240 Stunden schon am Tag
+der Kundmachung erworben hat, fällt nicht unter die Rechnung (`altanspruch = true`, `none`: nicht gerechnet).
+@key 20000806/p74/abs2 -/
+def stunden (geb : Datum) (jahr : Nat) (altanspruch : Bool) : Option Nat :=
+  if altanspruch then none else stundenNeu geb jahr
 
 /-- Die Rundung nach § 74 Abs 5. Der Text entscheidet nicht, ob der Gesamtbetrag oder jeder Monatsteil zu runden ist (siehe Kopf). -/
 inductive Rundung where
@@ -121,26 +134,26 @@ def verfallen (urlaubsjahr : Nat) (d : Datum) (hemmungAusgeschlossen : Bool) : W
 2025 200, 2026 220, 2027 240. Geburt 15. September 1982 (43 im September 2025): 2025 200, 2026 240, vor 2016 nichts.
 @key 20000806/p74/abs2 -/
 theorem stunden_beispiele :
-    stunden ⟨1983, 3, 15⟩ 2025 = some 200 ∧ stunden ⟨1983, 3, 15⟩ 2026 = some 240 ∧
-    stunden ⟨1983, 9, 15⟩ 2025 = some 200 ∧ stunden ⟨1983, 9, 15⟩ 2026 = some 220 ∧
-    stunden ⟨1983, 9, 15⟩ 2027 = some 240 ∧
-    stunden ⟨1982, 9, 15⟩ 2025 = some 200 ∧ stunden ⟨1982, 9, 15⟩ 2026 = some 240 ∧
-    stunden ⟨1982, 9, 15⟩ 2015 = none := by decide
+    stundenNeu ⟨1983, 3, 15⟩ 2025 = some 200 ∧ stundenNeu ⟨1983, 3, 15⟩ 2026 = some 240 ∧
+    stundenNeu ⟨1983, 9, 15⟩ 2025 = some 200 ∧ stundenNeu ⟨1983, 9, 15⟩ 2026 = some 220 ∧
+    stundenNeu ⟨1983, 9, 15⟩ 2027 = some 240 ∧
+    stundenNeu ⟨1982, 9, 15⟩ 2025 = some 200 ∧ stundenNeu ⟨1982, 9, 15⟩ 2026 = some 240 ∧
+    stundenNeu ⟨1982, 9, 15⟩ 2015 = none := by decide
 
 /-- Das Zwischenjahr von 220 Stunden gibt es vor 2026 nicht: Geburtstag im zweiten Halbjahr 2025 ergibt dort 200 Stunden.
 @key 20000806/p74/abs2 -/
 theorem zwischenjahr_vor_2026 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (hm : 7 ≤ (Datum.geburtstag geb 43).monat)
     (hj : (Datum.geburtstag geb 43).jahr = jahr) (h26 : jahr < 2026) :
-    stunden geb jahr = some 200 := by
-  unfold stunden
+    stundenNeu geb jahr = some 200 := by
+  unfold stundenNeu
   repeat' split
   all_goals first | rfl | omega | simp_all
 
 /-- Ab dem Folgejahr des 43. Geburtstags beträgt das Ausmaß 240 Stunden, in jeder Fassung ab 2016.
 @key 20000806/p74/abs2 -/
 theorem folgejahr_240 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (hj : (Datum.geburtstag geb 43).jahr < jahr) :
-    stunden geb jahr = some 240 := by
-  unfold stunden
+    stundenNeu geb jahr = some 240 := by
+  unfold stundenNeu
   repeat' split
   all_goals first | rfl | omega | simp_all
 
