@@ -34,7 +34,7 @@ Zitate (Wortlaut der Gesamtfassung):
 * **§ 19 Abs 1 Z 3:** „ab dem 1. Jänner 2030 auch für alle anderen oö. Gemeinden und deren sonstige öffentliche Einrichtungen.“
 * **§ 19 Abs 2:** „Für den Zeitraum vom 11. Oktober 2025 bis zum 31. Dezember 2025 beträgt die Renovierungsquote nach § 6 Abs. 5
   und 7 anteilsmäßig 0,7 %.“
-* **Art. IV:** „Dieses Landesgesetz tritt mit dem seiner Kundmachung im Landesgesetzblatt für Oberösterreich folgenden Monatsersten in Kraft.“
+* **Art. IV** (Inkrafttreten, nicht über die Gesetzesnummer abrufbar, hier umschrieben): ‚Inkrafttreten mit dem auf die Kundmachung im Landesgesetzblatt folgenden Monatsersten‘.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
