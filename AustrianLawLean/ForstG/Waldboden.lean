@@ -40,14 +40,14 @@ tagesgenauen Grenze des § 4 Abs 1 Z 1 ForstG wurde nach der Recherche zu Issue 
 ## Modellannahmen
 
 * **Verminderter Bewuchs (Abs 2):** Ob die Fläche vorher Wald nach Abs 1 war, ist eine Tatsache (Lesart: Abs 2 setzt einen früheren forstlichen Bewuchs voraus). Ob die Verminderung nur vorübergehend ist, ist eine Wertung. Ist sie nicht
-  (feststehend) vorübergehend, ist die Antwort offen, nicht nein: Nach VwGH 2009/10/0075 geht die Waldeigenschaft durch die Entfernung des Bewuchses nicht verloren; Rodungsbewilligung, Zeitablauf (VwGH 2009/10/0052) und Feststellung
-  (§ 5) sind nicht modelliert.
+  (feststehend) vorübergehend, ist die Antwort offen, nicht nein: Nach VwGH 2009/10/0075 geht die Waldeigenschaft durch die Entfernung des Bewuchses nicht verloren; Rodungsbewilligung, Zeitablauf (VwGH 2009/10/0052) sind hier nicht modelliert, die
+  Feststellung (§ 5) steht in `ForstG.Feststellung`.
 * **Nebenflächen (Abs 3):** Dass die Fläche dauernd unbestockt ist, ist eine Tatsache; der Zusammenhang mit Wald, das unmittelbare Dienen für die Bewirtschaftung und die Erforderlichkeit für den ordnungsgemäßen forstlichen Betrieb sind getrennte Wertungen. Ein Mindestmaß nennt Abs 3 nicht. Die Erforderlichkeit steht nicht im Wortlaut;
   sie folgt für alle Nebenflächen aus der Rechtsprechung (93/10/0227 zum Weg, 96/10/0071, Ra 2015/10/0016 zum Holzlagerplatz; Annahme: sie gilt nach der Neunummerierung weiter). „insoweit“
   (nur der dienende Teil) ist nicht modelliert.
 * **Ausnahmen:** Eine Ausnahme nach Abs 4 oder 5 geht auch den Abs 2 und 3 vor (Lesart: beide Absätze sagen „Wald im Sinne des Abs. 1“, und Abs 4 und 5 sagen, was nicht als solcher Wald gilt). Ausgenommen davon ist Abs 4 lit a: Er
   gilt „unbeschadet anderer Bestimmungen dieses Bundesgesetzes“; trifft er zu und spricht Abs 2 oder 3 für Wald, ist die Antwort offen (97/10/0244 spricht eher für Wald, hat Abs 2 und 3 aber nicht entschieden).
-* **Reichweite:** „nein“ heißt nicht Wald nach § 1a; die Neubewaldung (§ 4) und die Feststellung (§ 5) sind eigene Wege.
+* **Reichweite:** „nein“ heißt nicht Wald nach § 1a; die Neubewaldung (§ 4) und die Feststellung (§ 5, `ForstG.Feststellung`) sind eigene Wege.
 * **Hochlage (Abs 3):** Höhen in Metern; die natürliche Baumgrenze ist Eingabe. Genau 500 Höhenmeter darunter und die Baumgrenze selbst zählen dazu („innerhalb“). Für Flächen über der Baumgrenze sagt der Text nichts (`hochlage` liefert `none`).
 * **Zehnjahresfrist (§ 4 Abs 1 Z 1):** Das Modell (`Wald.neubewaldungUnterliegt`) folgt § 902 Abs 2 ABGB (Analogie) und zählt die Waldeigenschaft ab dem Tag nach dem zehnten Jahrestag. Die Gegenlesart für Dauerzustände steht als
   `aufforstungUnterliegtDauerzustand` daneben; sie wird nirgends verwendet.
@@ -63,7 +63,7 @@ tagesgenauen Grenze des § 4 Abs 1 Z 1 ForstG wurde nach der Recherche zu Issue 
 
 ## Nicht modelliert
 
-* Die Verordnungen nach § 1a Abs 1a und § 4 Abs 1a (Arten und Bewuchshöhen), der Anhang, die Anwendung der §§ 43 bis 46 (§ 1a Abs 4 Schlusssatz), das Feststellungsverfahren (§ 5).
+* Die Verordnungen nach § 1a Abs 1a und § 4 Abs 1a (Arten und Bewuchshöhen), der Anhang, die Anwendung der §§ 43 bis 46 (§ 1a Abs 4 Schlusssatz). Das Feststellungsverfahren (§ 5) steht in `ForstG.Feststellung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
