@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001006",
+  "indizes": [
+    "54 Archiv"
+  ],
   "normen": [
     {
       "kurz": "NÖ AG",

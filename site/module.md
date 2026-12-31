@@ -4581,6 +4581,7 @@
 | [`SbgFischG/Fischkarte.lean`](AustrianLawLean/SbgFischG/Fischkarte.lean) | Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen` |
 | [`SbgFischG/Pacht.lean`](AustrianLawLean/SbgFischG/Pacht.lean) | Slbg FischereiG 2002 §§ 4, 5, 8 (Verpachtung, Auflösung, Bewirtschafter) | `dauerGenuegt`, `aufloesungMoeglich` |
 | [`SbgFischG/Verbote.lean`](AustrianLawLean/SbgFischG/Verbote.lean) | Slbg FischereiG 2002 §§ 23, 24 (verbotene Fangarten, Elektrobefischung) | `koeder_decapoden`, `elektroBewilligung` |
+| [`SbgFLG/Agrargemeinschaft.lean`](AustrianLawLean/SbgFLG/Agrargemeinschaft.lean) | §§ 37 bis 40 SFLG 1973 (Agrargemeinschaften: Anerkennung, Absonderung, Teilung, Veräußerung, Beschwerde) | `sbg_teilung_grenze`, `beschwerde_zwei_wochen` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
 | [`SbgGO/Aufsicht.lean`](AustrianLawLean/SbgGO/Aufsicht.lean) | §§ 22, 67, 68, 69, 70 und 72 Sbg. GdO 2019 (Salzburg) | `kassenkredit_bis_fuenf_prozent`, `ohne_genehmigung_keine_wirkung` |
