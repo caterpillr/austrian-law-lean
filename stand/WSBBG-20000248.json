@@ -1,0 +1,160 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000248",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017808",
+      "hash": "sha256:246b264819461a0a3b5771149ff03503b28dbbe8bbf0e0224b12ab7b5ebf09b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4, Abs 2 Mindestalter 18"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40004614",
+      "hash": "sha256:8861a7fe68c9ea8ec9501bf261456ba04e8c2ce2d4c3cf2cc9914a6dd930ce0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Ausbildung.lean"
+      ],
+      "notiz": "Abs 1 und 3"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017812",
+      "hash": "sha256:c7ee17ba318acb47ba7482ce06f1720a2fa968bc11bdcf2f1ea3123e9d5aa3ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Ausbildung.lean"
+      ],
+      "notiz": "Abs 1; Zahlen seit 19. 11. 2025"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017813",
+      "hash": "sha256:bd8ef3c0c9d9fa85bd3a50a814fcc6b26f81b5b2c0f40dcafe827a7cad32a86d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Ausbildung.lean"
+      ],
+      "notiz": "Abs 1; Zahlen seit 19. 11. 2025"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40004617",
+      "hash": "sha256:b5c635e423b4ca7ea625c5d714af0039452c7561ca1df27f948fdbe4b2a1ce4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Ausbildung.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017814",
+      "hash": "sha256:e6e1a2ff20997c11628ee564f13fa81f8196205a66f8efecfa0f3e58617f7c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Anerkennung.lean"
+      ],
+      "notiz": "nur in der Kopfbeschreibung genannt, nicht modelliert"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40004619",
+      "hash": "sha256:e45867e215849b11c90df4f3796d562d92c75848bd346b350390d552d4b30b3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Anerkennung.lean"
+      ],
+      "notiz": "Qualifikationsnachweis, nur Eingabe"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40011590",
+      "hash": "sha256:ef860d2c51a0d6088d18de3a12e47e2ed34d570221fd5abe263b3c98a975ebfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Anerkennung.lean"
+      ],
+      "notiz": "Abs 4 Schlussteil, Abs 6 bis 10"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40004622",
+      "hash": "sha256:0f2dcf8276dca6076b946d3f39f62a724c977a5808821b4eaa97e723915a0b3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Uebergang.lean"
+      ],
+      "notiz": "Abs 2 bis 6"
+    },
+    {
+      "kurz": "WSBBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LWI40017817",
+      "hash": "sha256:8a884d1a6e7e2b70efe4f5604d5409079610b071c76bf30f96824d06502ac2f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrSBBG/Uebergang.lean"
+      ],
+      "notiz": "Übergang Novelle 2025"
+    }
+  ]
+}

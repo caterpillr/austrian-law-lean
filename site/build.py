@@ -2213,6 +2213,7 @@ FRAGEN_GRUPPE = {
     "SchutzrechteRest": 2,  # AustrianLawLean/Fragen/SchutzrechteRest.lean (HlSchV §§ 1 bis 4, 6; PPG 2020 §§ 3, 4, 5, 8)
     "Religionsgesellschaften": 2,  # AustrianLawLean/Fragen/Religionsgesellschaften.lean (RRBG 1998 § 11, Anerkennungsgesetz 1874 §§ 1, 11)
     "SozialbetreuungsberufeLaender": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean (NÖ SBBG 2007, S.SBBG)
+    "WrSBBG": 2,  # AustrianLawLean/Fragen/WrSBBG.lean (WSBBG §§ 3, 11, 13, 16, 18a)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "NsVerfolgte": 2,  # AustrianLawLean/Fragen/NsVerfolgte.lean (ASVG §§ 500 bis 506b)
     "Sanitaetsberufe": 1,  # AustrianLawLean/Fragen/Sanitaetsberufe.lean (MMHmG, MABG, MusThG)

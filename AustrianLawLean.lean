@@ -3691,6 +3691,7 @@ import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.WrLandarbeitsOrganisation
+import AustrianLawLean.Fragen.WrSBBG
 import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.WWFSGSanierung
 import AustrianLawLean.Fragen.Zahlungsdienste
@@ -8552,6 +8553,10 @@ import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
 import AustrianLawLean.WrPSMG.Strafen
 import AustrianLawLean.WrPSMG.Verwendung
+import AustrianLawLean.WrSBBG.Anerkennung
+import AustrianLawLean.WrSBBG.Ausbildung
+import AustrianLawLean.WrSBBG.Berufsberechtigung
+import AustrianLawLean.WrSBBG.Uebergang
 import AustrianLawLean.WrSFG.Fristen
 import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
