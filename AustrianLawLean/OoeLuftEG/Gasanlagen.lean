@@ -54,7 +54,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Erster Tag der gerechneten Gestalt des § 38. -/
 def inkraft : Datum := ⟨2018, 9, 1⟩
 
-/-- Die Mengen, an die § 38 Abs 2 anknüpft, je in der kleinsten Einheit, die das Gesetz unterscheidet: Erzeugung in Litern brennbarer Gase im Normzustand je Stunde, Lagermengen in Gramm (verflüssigt, gelöst) bzw. Litern (verdichtet, Deponie- und Biogas). -/
+/-- Die Mengen, an die § 38 Abs 2 anknüpft, je in der kleinsten Einheit, die das Gesetz unterscheidet: Erzeugung in Litern brennbarer Gase im Normzustand je Stunde, Lager- oder Speicherkapazität oder bloß gelagerte Menge (§ 38 Abs 2 Z 2, maßgeblich ist jede von beiden) in Gramm (verflüssigt, gelöst) bzw. Litern (verdichtet, Deponie- und Biogas). -/
 structure Mengen where
   erzeugungLiterJeStunde : Nat
   verfluessigtGramm : Nat
@@ -75,9 +75,10 @@ def bewilligungspflichtig (tag : Datum) (m : Mengen) : Option Bool :=
 
 /-- § 38 Abs 2a: Anzeige vor der Ausführung: gasförmiger Brennstoff, Brennstoffwärmeleistung mindestens 1 MW (in kW), keine Bewilligung nach § 19 oder § 38 nötig, nicht schon nach § 21 anzuzeigen. `none` vor dem 1. September 2018.
 @key 20000208/p38@LOO40026800/abs2a/satz1 -/
-def anzeigepflichtig (tag : Datum) (leistungKW : Nat) (bewilligung19oder38 anzeigeNach21 : Bool) : Option Bool :=
+def anzeigepflichtig (tag : Datum) (gasfoermig : Bool) (leistungKW : Nat) (bewilligung19oder38 anzeigeNach21 : Bool) :
+    Option Bool :=
   if Datum.lt tag inkraft then none
-  else some (decide (1000 ≤ leistungKW) && !bewilligung19oder38 && !anzeigeNach21)
+  else some (gasfoermig && decide (1000 ≤ leistungKW) && !bewilligung19oder38 && !anzeigeNach21)
 
 /-- § 38 Abs 3 Z 1 bis 3: der Abstand der wiederkehrenden Überprüfung in Jahren nach der Brennstoffwärmeleistung in kW. -/
 def abstandNachLeistung (leistungKW : Nat) : Nat :=
@@ -121,8 +122,8 @@ theorem abstand_antiton (a b : Nat) (h : a ≤ b) : abstandNachLeistung b ≤ ab
       · split <;> omega
 
 /-- § 38 Abs 2a: Ist eine Bewilligung nach § 19 oder § 38 nötig oder eine Anzeige nach § 21 fällig, gibt es die Anzeige nach Abs 2a nicht, wie groß die Anlage auch ist. -/
-theorem anzeige_nur_als_rest (tag : Datum) (kW : Nat) (b a : Bool) (ht : Datum.lt tag inkraft = false)
-    (h : b = true ∨ a = true) : anzeigepflichtig tag kW b a = some false := by
+theorem anzeige_nur_als_rest (tag : Datum) (g : Bool) (kW : Nat) (b a : Bool) (ht : Datum.lt tag inkraft = false)
+    (h : b = true ∨ a = true) : anzeigepflichtig tag g kW b a = some false := by
   cases h with
   | inl h => simp [anzeigepflichtig, ht, h]
   | inr h => simp [anzeigepflichtig, ht, h]
@@ -130,10 +131,10 @@ theorem anzeige_nur_als_rest (tag : Datum) (kW : Nat) (b a : Bool) (ht : Datum.l
 example : abstandNachLeistung 25000 ≤ abstandNachLeistung 500 := abstand_antiton 500 25000 (by omega)
 example : bewilligungspflichtig ⟨2027, 1, 4⟩ ⟨0, 40000, 0, 0, 0⟩ = some true := by decide
 example : bewilligungspflichtig ⟨2018, 8, 31⟩ ⟨0, 40000, 0, 0, 0⟩ = none := by decide
-example : anzeigepflichtig ⟨2027, 1, 4⟩ 1000 false false = some true := by decide
-example : anzeigepflichtig ⟨2027, 1, 4⟩ 999 false false = some false := by decide
-example : anzeigepflichtig ⟨2027, 1, 4⟩ 5000 true false = some false :=
-  anzeige_nur_als_rest _ _ _ _ (by decide) (Or.inl rfl)
+example : anzeigepflichtig ⟨2027, 1, 4⟩ true 1000 false false = some true := by decide
+example : anzeigepflichtig ⟨2027, 1, 4⟩ true 999 false false = some false := by decide
+example : anzeigepflichtig ⟨2027, 1, 4⟩ true 5000 true false = some false :=
+  anzeige_nur_als_rest _ _ _ _ _ (by decide) (Or.inl rfl)
 example : ueberpruefungsAbstand ⟨2027, 1, 4⟩ true 500 none = some 6 := by decide
 example : ueberpruefungsAbstand ⟨2027, 1, 4⟩ true 500 (some 2) = some 2 := by decide
 example : ueberpruefungsAbstand ⟨2027, 1, 4⟩ false 500 none = none := by decide

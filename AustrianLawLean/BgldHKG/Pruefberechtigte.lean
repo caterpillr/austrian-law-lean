@@ -21,7 +21,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 37 Abs 3, 5 und 7 lauten seit 29. September 2021 gleich; die Funktionen zu § 37 mit Stichtag geben davor `none`. Die
+§ 37 Abs 3, 5 und 7 lauten seit 29. September 2021 gleich; `grundkenntnisseRechtzeitig` gibt für frühere Eintragungen
+`none`, die übrigen Funktionen zu § 37 prüfen keinen Stichtag. Die
 Fristen des § 42 Abs 3 und 6 standen mit denselben Zahlen schon in der Fassung ab 1. Juli 2019.
 
 ## Rechtsprechung
@@ -97,13 +98,14 @@ das Modell `offen` (der Beginn der drei Jahre ist nicht genannt).
 def befundAufbewahren (ausgestellt heute : Datum) : Wertung :=
   if Datum.le heute (Datum.plusJahre ausgestellt 3) then .ja else .offen
 
-/-- § 42 Abs 2 Z 2: Gilt Berufserfahrung als Nachweis? `vollzeitmonate` zählt die letzten zehn Jahre in einem
+/-- § 42 Abs 2 Z 2: Gilt Berufserfahrung als Nachweis? Nur für Personen, die nach Abs 1 gleichgestellt sind
+(`gleichgestellt`). `vollzeitmonate` zählt die letzten zehn Jahre in einem
 berechtigten Staat; der Beruf darf dort nicht reglementiert sein, und die Befähigungsnachweise müssen von einer
 zuständigen Behörde stammen und Vorbereitung und Gleichwertigkeit bescheinigen.
 @key 20001217/p42@LBG40023967/abs2/z2 -/
-def erfahrungGenuegt (vollzeitmonate : Nat) (imHerkunftsstaatReglementiert vonBehoerde vorbereitet gleichwertig : Bool) :
-    Bool :=
-  decide (12 ≤ vollzeitmonate) && !imHerkunftsstaatReglementiert && vonBehoerde && vorbereitet && gleichwertig
+def erfahrungGenuegt (gleichgestellt : Bool) (vollzeitmonate : Nat)
+    (imHerkunftsstaatReglementiert vonBehoerde vorbereitet gleichwertig : Bool) : Bool :=
+  gleichgestellt && decide (12 ≤ vollzeitmonate) && !imHerkunftsstaatReglementiert && vonBehoerde && vorbereitet && gleichwertig
 
 /-- § 42 Abs 3 Z 1: Bestätigung des Einlangens binnen eines Monats.
 @key 20001217/p42@LBG40023967/abs3/z1 -/
@@ -158,8 +160,8 @@ example : grundkenntnisseRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ = some .n
 example : grundkenntnisseRechtzeitig ⟨2021, 9, 28⟩ ⟨2021, 10, 1⟩ = none := by decide +kernel
 example : befundAufbewahren ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = .ja ∧ befundAufbewahren ⟨2027, 1, 4⟩ ⟨2030, 1, 5⟩ = .offen := by
   decide +kernel
-example : erfahrungGenuegt 12 false true true true = true ∧ erfahrungGenuegt 11 false true true true = false ∧
-    erfahrungGenuegt 24 true true true true = false := by decide
+example : erfahrungGenuegt true 12 false true true true = true ∧ erfahrungGenuegt true 11 false true true true = false ∧
+    erfahrungGenuegt true 24 true true true true = false ∧ erfahrungGenuegt false 12 false true true true = false := by decide
 example : bestaetigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ = some .ja := by decide +kernel
 example : bestaetigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ = some .nein := by decide +kernel
 example : bescheidRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 4⟩ = some .ja := by decide +kernel

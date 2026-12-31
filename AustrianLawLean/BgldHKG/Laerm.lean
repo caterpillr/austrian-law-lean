@@ -17,8 +17,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Fassung gilt laut RIS seit 29. September 2021. Für Überprüfungen vor diesem Tag geben die Funktionen `none` bzw.
-`offen` (keine frühere Fassung des Paragraphen im RIS). Die Übergangsbestimmungen des § 54 enthalten nichts zu § 35a.
+Die Fassung gilt laut RIS seit 29. September 2021. `ueberpruefungNoetig` und `sanierungsfrist` geben für frühere Tage `none` bzw.
+`offen` (keine frühere Fassung des Paragraphen im RIS); die übrigen Funktionen prüfen keinen Stichtag. Die Übergangsbestimmungen des § 54 enthalten nichts zu § 35a.
 
 ## Rechtsprechung
 
@@ -63,12 +63,12 @@ def ueberpruefungNoetig (tag : Datum) (klimaanlageOderWaermepumpe : Bool) (zweif
   if Datum.lt tag inkraft then none
   else some (Wertung.und (Wertung.ofBool klimaanlageOderWaermepumpe) zweifel)
 
-/-- Ergebnis der Überprüfung, soweit § 35a Abs 4 und 6 daran anknüpfen. `ueberschreitungProzent` ist die Überschreitung der lärmtechnischen Anforderungen in Prozent (`none`: nicht gemessen), `massnahmenNachweis` die Wertung, ob durch Unterlagen nachgewiesen ist, dass Maßnahmen nach Abs 3 nicht oder nur mit unverhältnismäßig großem Aufwand durchführbar wären. -/
+/-- Ergebnis der Überprüfung, soweit § 35a Abs 4 und 6 daran anknüpfen. `ueberschreitungHundertstelProzent` ist die Überschreitung der lärmtechnischen Anforderungen in Hundertstel Prozent (`none`: nicht gemessen), `massnahmenNachweis` die Wertung, ob durch Unterlagen nachgewiesen ist, dass Maßnahmen nach Abs 3 nicht oder nur mit unverhältnismäßig großem Aufwand durchführbar wären. -/
 structure Befund where
   ursacheFeststellbar : Wertung
   einhaltungGesichert : Wertung
   waermepumpeMitWarmwasser : Bool
-  ueberschreitungProzent : Option Nat
+  ueberschreitungHundertstelProzent : Option Nat
   massnahmenNachweis : Wertung
   deriving DecidableEq, Repr
 
@@ -76,9 +76,9 @@ structure Befund where
 @key 20001217/p35a@LBG40023976/abs6/satz1 -/
 def abzusehen (b : Befund) : Wertung :=
   Wertung.und b.massnahmenNachweis
-    (match b.ueberschreitungProzent with
+    (match b.ueberschreitungHundertstelProzent with
      | none => .offen
-     | some p => Wertung.ofBool (decide (p ≤ 10)))
+     | some p => Wertung.ofBool (decide (p ≤ 1000)))
 
 /-- § 35a Abs 4 Satz 1: Die Voraussetzung, dass sich die Ursache nicht feststellen lässt und auch ein Vorgehen nach Abs 3 die Einhaltung nicht mit Sicherheit gewährleistet. Der Wortlaut nennt „Lässt sich […] die Ursache […] nicht feststellen und lässt sich auch durch ein Vorgehen im Sinne des Abs. 3 nicht mit Sicherheit gewährleisten“: beides muss zutreffen. -/
 def voraussetzungAbs4 (b : Befund) : Wertung :=
@@ -94,10 +94,12 @@ def sanierungsfrist (tag : Datum) (b : Befund) : Option Wertung :=
 /-- § 35a Abs 4 Satz 1: „eine Frist von längstens acht Wochen“, also höchstens 56 Tage. -/
 def fristZulaessig (tage : Nat) : Bool := decide (tage ≤ 56)
 
-/-- § 35a Abs 5 Satz 3: Benützungsverbot, wenn der Auftrag nicht fristgerecht erfüllt wird, eine Kontrolle den Mangel nicht oder nicht ordnungsgemäß behoben findet oder die Behebung ausdrücklich verweigert wird. Nach Abs 6 Satz 3 ist es aufzuheben, wenn dessen Voraussetzungen vorliegen.
+/-- § 35a Abs 5 Satz 3: Benützungsverbot, wenn der Auftrag nicht fristgerecht erfüllt wird, eine Kontrolle den Mangel nicht oder nicht ordnungsgemäß behoben findet oder die Behebung ausdrücklich verweigert wird. Nach Abs 6 Satz 3 ist es aufzuheben, wenn dessen Voraussetzungen vorliegen. Nach Abs 4 Satz 3 gilt § 32 Abs 6 sinngemäß, der während der Heizsaison ohne Gefahr in Verzug kein Benützungsverbot zulässt; wie sich das zum ‚unverzüglich‘ des Abs 5 verhält, sagt das Gesetz nicht (dann `offen`).
 @key 20001217/p35a@LBG40023976/abs5/satz3 -/
-def benuetzungsverbot (nichtFristgerecht kontrolleNegativ verweigert : Bool) (abs6 : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (nichtFristgerecht || kontrolleNegativ || verweigert)) (Wertung.nicht abs6)
+def benuetzungsverbot (nichtFristgerecht kontrolleNegativ verweigert : Bool) (abs6 : Wertung)
+    (heizsaison gefahrInVerzug : Bool) : Wertung :=
+  Wertung.und (Wertung.und (Wertung.ofBool (nichtFristgerecht || kontrolleNegativ || verweigert)) (Wertung.nicht abs6))
+    (if heizsaison && !gefahrInVerzug then .offen else .ja)
 
 /-- Wärmepumpe mit Warmwasserbereitung: nach § 35a Abs 4 Satz 2 wird nie eine Frist gesetzt, ab dem 29. September 2021. -/
 theorem sanierungsfrist_warmwasser (tag : Datum) (b : Befund) (h : Datum.lt tag inkraft = false)
@@ -108,9 +110,9 @@ theorem sanierungsfrist_warmwasser (tag : Datum) (b : Befund) (h : Datum.lt tag 
 theorem ohne_nachweis_keine_toleranz (b : Befund) (h : b.massnahmenNachweis = .nein) : abzusehen b = .nein := by
   simp [abzusehen, h, Wertung.und]
 
-/-- § 35a Abs 6: Mit Nachweis wird bei genau 10 Prozent abgesehen, bei 11 Prozent nicht. -/
+/-- § 35a Abs 6: Mit Nachweis wird bei genau 10 Prozent abgesehen, bei 10,01 Prozent nicht. -/
 theorem laerm_zehn_prozent_grenze :
-    abzusehen ⟨.nein, .nein, false, some 10, .ja⟩ = .ja ∧ abzusehen ⟨.nein, .nein, false, some 11, .ja⟩ = .nein := by
+    abzusehen ⟨.nein, .nein, false, some 1000, .ja⟩ = .ja ∧ abzusehen ⟨.nein, .nein, false, some 1001, .ja⟩ = .nein := by
   decide
 
 /-- § 35a Abs 4: Die Frist darf 56 Tage betragen, nicht 57. -/
@@ -126,13 +128,15 @@ theorem ursache_bekannt_keine_frist (tag : Datum) (b : Befund) (h : Datum.lt tag
 example : ueberpruefungNoetig ⟨2027, 1, 15⟩ true .ja = some .ja := by decide
 example : ueberpruefungNoetig ⟨2027, 1, 15⟩ false .ja = some .nein := by decide
 example : ueberpruefungNoetig ⟨2021, 9, 28⟩ true .ja = none := by decide
-example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, false, some 30, .nein⟩ = some .ja := by decide
-example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, false, some 8, .ja⟩ = some .nein := by decide
+example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, false, some 3000, .nein⟩ = some .ja := by decide
+example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, false, some 800, .ja⟩ = some .nein := by decide
 example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, false, none, .ja⟩ = some .offen := by decide
-example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, true, some 30, .nein⟩ = some .nein :=
+example : sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, true, some 3000, .nein⟩ = some .nein :=
   sanierungsfrist_warmwasser _ _ (by decide) rfl
-example : benuetzungsverbot true false false .nein = .ja := by decide
-example : benuetzungsverbot false false false .nein = .nein := by decide
-example : benuetzungsverbot true false false .ja = .nein := by decide
+example : benuetzungsverbot true false false .nein false false = .ja := by decide
+example : benuetzungsverbot false false false .nein true false = .nein := by decide
+example : benuetzungsverbot true false false .ja false false = .nein := by decide
+example : benuetzungsverbot true false false .nein true false = .offen := by decide
+example : benuetzungsverbot true false false .nein true true = .ja := by decide
 
 end AustrianLawLean.BgldHKG.Laerm

@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # Oö. Luftreinhalte- und Energietechnikgesetz 2002: Heizungs- und Klimaanlagendatenbank (§ 49a) und Rauchfangkehrer (§ 35 Abs 6)
 
-§ 49a Abs 2, 8, 9, 10 und 11, § 35 Abs 6, § 47 Abs 2 Z 28 und 32. Fassung: RIS, Gesamtfassung am 29. Dezember 2026
+§ 49a Abs 2, 8, 9, 10 und 11, § 35 Abs 6, § 47 Abs 2 Z 28 und 32, Abs 3 Z 4. Fassung: RIS, Gesamtfassung am 29. Dezember 2026
 (Gesetzesnummer 20000208): § 49a `LOO40026788` (seit 1. Mai 2026), § 35 `LOO40004208` (seit 1. Jänner 2003), § 47
 `LOO40026803` (seit 1. Mai 2026).
 
@@ -18,7 +18,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 49a gilt laut RIS seit 1. Mai 2026 (LGBl. Nr. 30/2026, Art II Abs 1: zweitfolgender Monatserster nach der
-Kundmachung). Die Funktionen zum § 49a geben für frühere Tage `none`. Nach Art II Abs 3 sind bestehende
+Kundmachung). `erfassungspflichtig`, `eintragungRechtzeitig` und `hoechststrafeCent` geben für frühere Tage `none`
+(`ausgenommen` prüft keinen Stichtag). Nach Art II Abs 3 sind bestehende
 Anlagendatenblätter der alten Anlage 4 aufzubewahren, bis das neue Datenblatt erfasst ist
 (`altesDatenblattAufzubewahren`).
 
@@ -105,10 +106,12 @@ def altesDatenblattAufzubewahren (neuesErfasstAm : Option Datum) (heute : Datum)
 def aufzeichnungAufzubewahren (vorgenommen heute : Datum) : Wertung :=
   if Datum.le heute (Datum.plusJahre vorgenommen 5) then .ja else .offen
 
-/-- § 47 Abs 2 Z 28 und 32: Die nicht rechtzeitige Eintragung ist mit Geldstrafe bis 3.000 Euro bedroht (in Cent; ab 1. Mai 2026).
+/-- § 47 Abs 2 Z 28 und 32: Die nicht rechtzeitige Eintragung ist mit Geldstrafe bis 3.000 Euro bedroht; hängt sie mit
+einer Feuerungsanlage oder sonstigen Gasanlage ab 1 MW zusammen, bis 10.000 Euro (Abs 3 Z 4). In Cent; ab 1. Mai 2026.
+@key 20000208/p47@LOO40026803/abs2/z28
 @key 20000208/p47@LOO40026803/abs2/z32 -/
-def hoechststrafeCent (tattag : Datum) : Option Nat :=
-  if Datum.lt tattag inkraft then none else some 300000
+def hoechststrafeCent (tattag : Datum) (anlageAb1MW : Bool) : Option Nat :=
+  if Datum.lt tattag inkraft then none else some (if anlageAb1MW then 1000000 else 300000)
 
 /-- Eine neue Wärmepumpe mit 40 kW ist zu erfassen, eine bestehende nicht. -/
 theorem waermepumpe_neu_erfasst :
@@ -141,7 +144,8 @@ example : altesDatenblattAufzubewahren none ⟨2028, 1, 1⟩ = true := by decide
 example : altesDatenblattAufzubewahren (some ⟨2027, 1, 4⟩) ⟨2027, 1, 4⟩ = false := by decide
 example : aufzeichnungAufzubewahren ⟨2027, 1, 4⟩ ⟨2032, 1, 4⟩ = .ja := by decide
 example : aufzeichnungAufzubewahren ⟨2027, 1, 4⟩ ⟨2032, 1, 5⟩ = .offen := by decide
-example : hoechststrafeCent ⟨2027, 1, 4⟩ = some 300000 := by decide
-example : hoechststrafeCent ⟨2026, 4, 30⟩ = none := by decide
+example : hoechststrafeCent ⟨2027, 1, 4⟩ false = some 300000 := by decide
+example : hoechststrafeCent ⟨2027, 1, 4⟩ true = some 1000000 := by decide
+example : hoechststrafeCent ⟨2026, 4, 30⟩ false = none := by decide
 
 end AustrianLawLean.OoeLuftEG.Datenbank

@@ -94,15 +94,16 @@ def kombinationKw (alleNeu : Bool) (leistungen : List Nat) (gemeinsamerSchornste
   else (.nein, none)
 
 /-- § 45 Abs 1 Satz 1 und Abs 5: Ist die Registrierung einer neuen mittelgroßen Anlage rechtzeitig?
+`kw` ist die Brennstoffwärmeleistung; außerhalb von § 3 Z 35 (1 MW bis unter 50 MW) `none`.
 `bundesGenehmigt`: die Anlage unterliegt einer Genehmigung nach Gewerbe-, Abfall- oder Elektrizitätsrecht des Bundes
 (§ 2 Abs 3, dann `none`). `bundRegistriert`: schon auf Grund einer bundesrechtlichen Verpflichtung registriert (dann nicht erforderlich).
 Ab dem 29. September 2022 muss vor der Inbetriebnahme registriert sein; der Tag der Inbetriebnahme selbst ist offen.
 Davor lief eine Frist von vier Wochen ab Inbetriebnahme.
 @key 20001217/p45@LBG40024977/abs1/satz1
 @key 20001217/p45@LBG40024977/abs5 -/
-def neueRechtzeitig (bundesGenehmigt : Bool) (inbetriebnahme registriert : Datum) (bundRegistriert : Bool) :
+def neueRechtzeitig (bundesGenehmigt : Bool) (kw : Nat) (inbetriebnahme registriert : Datum) (bundRegistriert : Bool) :
     Option Wertung :=
-  if bundesGenehmigt then none
+  if bundesGenehmigt || !mittelgross kw then none
   else if bundRegistriert then some .ja
   else if Datum.lt inbetriebnahme inkraft then none
   else if Datum.lt inbetriebnahme neuFassungAb then
@@ -111,15 +112,16 @@ def neueRechtzeitig (bundesGenehmigt : Bool) (inbetriebnahme registriert : Datum
   else if registriert = inbetriebnahme then some .offen
   else some .nein
 
-/-- § 45 Abs 1 Satz 2: Registrierung einer geplanten Änderung binnen vier Wochen ab Änderung. Die geltende Fassung nennt
-nur bestehende Anlagen; für neuere Anlagen ist die Änderung seit dem 29. September 2022 nicht geregelt (`none`), davor
-galt die Frist für jede Änderung.
+/-- § 45 Abs 1 Satz 2 und Abs 5: Registrierung einer geplanten Änderung binnen vier Wochen ab Änderung. Die geltende
+Fassung nennt nur bestehende Anlagen, die bis 28. September 2022 geltende nur neue; für die jeweils andere Gruppe ist
+die Änderung nicht geregelt (`none`).
 @key 20001217/p45@LBG40024977/abs1/satz2 -/
-def aenderungRechtzeitig (bundesGenehmigt : Bool) (inbetriebnahme aenderung registriert : Datum) : Option Wertung :=
-  if bundesGenehmigt || Datum.lt aenderung inkraft then none
-  else if Datum.lt aenderung neuFassungAb || bestehend inbetriebnahme then
-    some ((endeMitOderOhne (Datum.plusTage aenderung 28)).rechtzeitig registriert.toTag)
-  else none
+def aenderungRechtzeitig (bundesGenehmigt : Bool) (kw : Nat) (inbetriebnahme aenderung registriert : Datum)
+    (bundRegistriert : Bool) : Option Wertung :=
+  if bundesGenehmigt || !mittelgross kw || Datum.lt aenderung inkraft then none
+  else if Datum.lt aenderung neuFassungAb = bestehend inbetriebnahme then none
+  else if bundRegistriert then some .ja
+  else some ((endeMitOderOhne (Datum.plusTage aenderung 28)).rechtzeitig registriert.toTag)
 
 /-- § 45 Abs 4: rechnerisch letzter Tag für die Registrierung einer bestehenden Anlage. -/
 def altStichtag (kw : Nat) : Datum := if 5000 < kw then ⟨2023, 12, 31⟩ else ⟨2028, 12, 31⟩
@@ -127,7 +129,7 @@ def altStichtag (kw : Nat) : Datum := if 5000 < kw then ⟨2023, 12, 31⟩ else 
 /-- § 45 Abs 4: Ist eine bestehende Anlage rechtzeitig registriert? Beide Stichtage fallen auf einen Sonntag.
 @key 20001217/p45@LBG40024977/abs4 -/
 def bestehendeRechtzeitig (bundesGenehmigt : Bool) (kw : Nat) (registriert : Datum) : Option Wertung :=
-  if bundesGenehmigt then none
+  if bundesGenehmigt || !mittelgross kw || Datum.lt registriert inkraft then none
   else some ((endeMitOderOhne (altStichtag kw)).rechtzeitig registriert.toTag)
 
 /-- § 51 Abs 1 Z 36: Höchststrafe in Cent für die Betreiberin oder den Betreiber, die oder der § 45 nicht oder nicht
@@ -138,29 +140,29 @@ def hoechststrafeCent : Nat := Strafen.hoechststrafeCent
 /-- Seit dem 29. September 2022 ist die Registrierung nach der Inbetriebnahme verspätet; davor war sie binnen vier Wochen
 rechtzeitig. -/
 theorem neue_fristwechsel :
-    neueRechtzeitig false ⟨2022, 9, 28⟩ ⟨2022, 10, 5⟩ false = some .ja ∧
-    neueRechtzeitig false ⟨2022, 9, 29⟩ ⟨2022, 10, 5⟩ false = some .nein := by decide +kernel
+    neueRechtzeitig false 2000 ⟨2022, 9, 28⟩ ⟨2022, 10, 5⟩ false = some .ja ∧
+    neueRechtzeitig false 2000 ⟨2022, 9, 29⟩ ⟨2022, 10, 5⟩ false = some .nein := by decide +kernel
 
 /-- Ab dem 29. September 2022 ist jede Registrierung an einem späteren Tag als die Inbetriebnahme verspätet. -/
 theorem neue_vorher (i r : Datum) (h1 : Datum.lt i inkraft = false) (h2 : Datum.lt i neuFassungAb = false)
-    (h3 : Datum.lt r i = false) (h4 : r ≠ i) : neueRechtzeitig false i r false = some .nein := by
-  simp [neueRechtzeitig, h1, h2, h3, h4]
+    (h3 : Datum.lt r i = false) (h4 : r ≠ i) : neueRechtzeitig false 2000 i r false = some .nein := by
+  simp [neueRechtzeitig, mittelgross, h1, h2, h3, h4]
 
 /-- Zwei Anlagen mit je 0,6 MW werden nicht zu einer Anlage von 1,2 MW. -/
 theorem zwei_kleine_bleiben_klein : kombinationKw true [600, 600] true .ja = (.nein, none) := by decide
 
 /-- Eine geplante Änderung einer seit 2019 betriebenen Anlage ist seit dem 29. September 2022 nicht geregelt. -/
 theorem aenderung_neue_anlage_nicht_geregelt :
-    aenderungRechtzeitig false ⟨2019, 8, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 2⟩ = none := by decide +kernel
+    aenderungRechtzeitig false 2000 ⟨2019, 8, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 2⟩ false = none := by decide +kernel
 
-/-- Bis zum 31. Dezember 2028 ist jede Anlage bis 5 MW rechtzeitig, auch die kleinste. -/
+/-- Am 31. Dezember 2028 ist die Registrierung bei 5000 kW rechtzeitig, bei 5001 kW nicht mehr. -/
 theorem bestehende_fristen :
     bestehendeRechtzeitig false 5000 ⟨2028, 12, 31⟩ = some .ja ∧
     bestehendeRechtzeitig false 5001 ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
 
 /-- § 2 Abs 3: Für eine bundesrechtlich genehmigte Anlage beantwortet das Modell keine der drei Registrierungsfragen. -/
 theorem bundesgenehmigt_nicht_erfasst (i a r : Datum) (kw : Nat) (b : Bool) :
-    neueRechtzeitig true i r b = none ∧ aenderungRechtzeitig true i a r = none ∧
+    neueRechtzeitig true kw i r b = none ∧ aenderungRechtzeitig true kw i a r b = none ∧
     bestehendeRechtzeitig true kw r = none := by
   simp [neueRechtzeitig, aenderungRechtzeitig, bestehendeRechtzeitig]
 
@@ -173,23 +175,27 @@ example : kombinationKw true [1000, 2000] false .offen = (.offen, none) := by de
 example : kombinationKw true [1000, 2000] false .nein = (.nein, none) := by decide
 example : kombinationKw false [1000, 2000] true .ja = (.nein, none) := by decide
 example : kombinationKw true [1000] true .ja = (.nein, none) := by decide
-example : neueRechtzeitig false ⟨2023, 5, 2⟩ ⟨2023, 5, 1⟩ false = some .ja := by decide +kernel
-example : neueRechtzeitig false ⟨2023, 5, 2⟩ ⟨2023, 5, 2⟩ false = some .offen := by decide +kernel
-example : neueRechtzeitig false ⟨2023, 5, 2⟩ ⟨2024, 1, 1⟩ true = some .ja := by decide +kernel
-example : neueRechtzeitig false ⟨2019, 6, 30⟩ ⟨2019, 7, 2⟩ false = none := by decide +kernel
-example : neueRechtzeitig false ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ false = some .nein :=
+example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2023, 5, 1⟩ false = some .ja := by decide +kernel
+example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2023, 5, 2⟩ false = some .offen := by decide +kernel
+example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2024, 1, 1⟩ true = some .ja := by decide +kernel
+example : neueRechtzeitig false 2000 ⟨2019, 6, 30⟩ ⟨2019, 7, 2⟩ false = none := by decide +kernel
+example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ false = some .nein :=
   neue_vorher _ _ (by decide) (by decide) (by decide) (by decide)
 /- Vier Wochen ab 3. Juni 2020 enden am 1. Juli 2020 (Mittwoch). -/
-example : neueRechtzeitig false ⟨2020, 6, 3⟩ ⟨2020, 7, 1⟩ false = some .ja := by decide +kernel
-example : neueRechtzeitig false ⟨2020, 6, 3⟩ ⟨2020, 7, 2⟩ false = some .nein := by decide +kernel
-example : aenderungRechtzeitig false ⟨2015, 1, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 29⟩ = some .ja := by decide +kernel
-example : aenderungRechtzeitig false ⟨2015, 1, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 30⟩ = some .nein := by decide +kernel
-example : aenderungRechtzeitig false ⟨2019, 8, 1⟩ ⟨2022, 1, 3⟩ ⟨2022, 1, 10⟩ = some .ja := by decide +kernel
-example : aenderungRechtzeitig false ⟨2015, 1, 1⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 2⟩ = none := by decide +kernel
+example : neueRechtzeitig false 2000 ⟨2020, 6, 3⟩ ⟨2020, 7, 1⟩ false = some .ja := by decide +kernel
+example : neueRechtzeitig false 2000 ⟨2020, 6, 3⟩ ⟨2020, 7, 2⟩ false = some .nein := by decide +kernel
+example : aenderungRechtzeitig false 2000 ⟨2015, 1, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 29⟩ false = some .ja := by decide +kernel
+example : aenderungRechtzeitig false 2000 ⟨2015, 1, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 30⟩ false = some .nein := by decide +kernel
+example : aenderungRechtzeitig false 2000 ⟨2019, 8, 1⟩ ⟨2022, 1, 3⟩ ⟨2022, 1, 10⟩ false = some .ja := by decide +kernel
+example : aenderungRechtzeitig false 2000 ⟨2015, 1, 1⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 2⟩ false = none := by decide +kernel
 /- 31. Dezember 2023 war ein Sonntag, der 1. Jänner ein Feiertag. -/
 example : bestehendeRechtzeitig false 6000 ⟨2024, 1, 2⟩ = some .offen := by decide +kernel
 example : bestehendeRechtzeitig false 6000 ⟨2024, 1, 3⟩ = some .nein := by decide +kernel
 example : bestehendeRechtzeitig false 6000 ⟨2023, 12, 31⟩ = some .ja := by decide +kernel
+example : bestehendeRechtzeitig false 500 ⟨2029, 6, 1⟩ = none := by decide +kernel
+example : neueRechtzeitig false 50000 ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ false = none := by decide +kernel
+example : aenderungRechtzeitig false 2000 ⟨2015, 1, 1⟩ ⟨2022, 1, 3⟩ ⟨2022, 3, 1⟩ false = none := by decide +kernel
+example : aenderungRechtzeitig false 2000 ⟨2015, 1, 1⟩ ⟨2023, 3, 1⟩ ⟨2023, 3, 30⟩ true = some .ja := by decide +kernel
 example : hoechststrafeCent = 720000 := by decide
 
 end AustrianLawLean.BgldHKG.Registrierung

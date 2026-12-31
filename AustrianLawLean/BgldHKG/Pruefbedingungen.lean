@@ -18,8 +18,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+§ 8 regelt die Prüfbedingungen für das Inverkehrbringen (2. Abschnitt, Anlagen bis 400 kW), nicht die wiederkehrende
+Überprüfung eingebauter Heizungen.
+
 Seit 29. September 2021 die geltende Fassung für Feuerungsanlagen. Vom 1. Juli 2019 bis 28. September 2021 galt § 8 für
-‚Kleinfeuerungen‘; ob eine Anlage eine solche war, ist dort Eingabe. Für frühere Tage geben die Funktionen `none`.
+‚Kleinfeuerungen‘; ob eine Anlage eine solche war, ist dort Eingabe. Für frühere Tage geben `teillastNoetig` und
+`teillastPunktZulaessig` `none`; `noxGrenzwert` und `pruefgas` prüfen keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -72,9 +76,11 @@ structure Anlage where
   kleinfeuerung : Bool
   nennW : Nat
 
-/-- Ob § 8 am Tag auf die Anlage anzuwenden ist. -/
+/-- Ob § 8 am Tag auf die Anlage anzuwenden ist: § 8 steht im 2. Abschnitt, und der gilt nur bis 400 kW Nennleistung
+(§ 2 Abs 2 Satz 2; für die frühere Fassung ebenso angenommen).
+@key 20001217/p2@LBG40024973/abs2/satz2 -/
 def erfasst (tag : Datum) (a : Anlage) : Bool :=
-  !Datum.lt tag inkraft && (!Datum.lt tag neuFassungAb || a.kleinfeuerung)
+  !Datum.lt tag inkraft && decide (a.nennW ≤ 400000) && (!Datum.lt tag neuFassungAb || a.kleinfeuerung)
 
 /-- § 8 Abs 3 Z 3 (alt wie neu am Ende): die Bauart, für die ein Pufferspeicher den Teillastnachweis erspart. -/
 def pufferBauart (tag : Datum) : Bauart :=
@@ -185,6 +191,10 @@ example : teillastPunktZulaessig ⟨2022, 1, 1⟩ ⟨true, true, false, .sonstig
     = some false := by decide +kernel
 example : teillastPunktZulaessig ⟨2022, 1, 1⟩ ⟨true, true, true, .sonstige, false, false, false, 20000⟩ 10000
     = some true := by decide +kernel
+example : teillastNoetig ⟨2022, 1, 1⟩ ⟨true, true, false, .sonstige, false, false, false, 400000⟩ = some true := by
+  decide +kernel
+example : teillastNoetig ⟨2022, 1, 1⟩ ⟨true, true, false, .sonstige, false, false, false, 400001⟩ = none := by
+  decide +kernel
 example : pruefgas true = .g31 ∧ pruefgas false = .g20 := by decide
 example : noxGrenzwert 80 150 = some 8060 := by decide
 example : noxGrenzwert 140 100 = some 13760 := nox_abschlag 140 100 (by omega)
