@@ -2940,6 +2940,7 @@ import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichPension
 import AustrianLawLean.Fragen.GewerblichPensionLeistung
 import AustrianLawLean.Fragen.GewerblichSchadenUndWechsel
+import AustrianLawLean.Fragen.GewerblichVerfahren
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -4286,6 +4287,7 @@ import AustrianLawLean.GSVG.KvVorsorge
 import AustrianLawLean.GSVG.Leistungsrecht
 import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
+import AustrianLawLean.GSVG.Mitwirkung
 import AustrianLawLean.GSVG.Nachentrichtung
 import AustrianLawLean.GSVG.Pflicht
 import AustrianLawLean.GSVG.PvAlterspension
@@ -4305,6 +4307,9 @@ import AustrianLawLean.GSVG.Schadenersatz
 import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GSVG.Sozialhilfeersatz
 import AustrianLawLean.GSVG.TraegerBeziehungen
+import AustrianLawLean.GSVG.UebergangPension
+import AustrianLawLean.GSVG.UebergangVersicherung
+import AustrianLawLean.GSVG.Verfahren
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
