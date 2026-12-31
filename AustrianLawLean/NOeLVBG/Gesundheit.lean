@@ -58,9 +58,10 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §58‘ (Justiz zwei, Vwgh kein R
 
 ## Nicht modelliert
 
-* § 58 Abs 2 (Überstellung), Abs 5 (Anpassung der Ausgleichszulage), Abs 6 (Beschäftigungsausmaß, Urlaub, Dienstverhinderung).
+* § 58 Abs 2 (Überstellung), Abs 5 (Anpassung der Ausgleichszulage, auch bei der erstmaligen Ermittlung), Abs 6 (Beschäftigungsausmaß, Urlaub, Dienstverhinderung).
 * § 59 Abs 4 ‚§ 27 Abs 1 gilt sinngemäß‘ (Teilbeschäftigung): Die Beträge gelten für Vollbeschäftigte. Die Dienstzeit und die Entlohnungsgruppe sind Eingaben.
-* Vertragslehrer des Entlohnungsschemas II L sind nach § 69 Abs 5 NÖ LVBG von § 59 ausgenommen (Eingabe `zweiIL`).
+* Vertragslehrer des Entlohnungsschemas II L sind nach § 69 Abs 5 NÖ LVBG von § 59 ausgenommen (Eingaben `lehrerZweiIL`, `dienstbeginn`).
+* Ein Sondervertrag (§ 3 NÖ LVBG) kann abweichen.
 -/
 
 -- Modultabelle: §§ 58, 59, 60 Abs 1 lit e NÖ LVBG (Angebot einer anderen Aufgabe, Ausgleichszulage, Höherversicherung) | `fristablauf_nicht_berufbar`, `ersatzbetrag_monoton`, `ersatzbeginn_nach_erfuellung`
@@ -77,9 +78,11 @@ def beginn : Datum := ⟨2015, 1, 1⟩
 /-! ## § 58 Abs 1 und RS0125343: das Angebot -/
 
 /-- § 58 Abs 1: Sind andere Aufgaben anzubieten? `antrag` ist eine Tatsache, `ungeeignet` und `zumutbareAufgaben` sind Wertungen. `keineAufgabenBewiesen`:
-Hat der Arbeitgeber bewiesen, dass er solche Aufgaben etwa mangels offener Planstellen nicht anbieten kann (RS0125343)? Nur ein Beweis hilft ihm. -/
-def angebotspflicht (antrag : Bool) (ungeeignet zumutbareAufgaben : Wertung) (keineAufgabenBewiesen : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool antrag) (Wertung.und ungeeignet (if keineAufgabenBewiesen then .nein else zumutbareAufgaben))
+`kannZumutbareAufgaben`: Kann die Person ihr zumutbare Aufgaben erfüllen? `nichtAnbietbarBewiesen`: Hat der Arbeitgeber bewiesen, dass er solche Aufgaben etwa
+mangels offener Planstellen nicht anbieten kann (RS0125343)? Die Beweislast des Rechtssatzes betrifft nur diese Anbietbarkeit; ob die Person die Aufgaben
+erfüllen kann, bleibt eine eigene Wertung. -/
+def angebotspflicht (antrag : Bool) (ungeeignet kannZumutbareAufgaben : Wertung) (nichtAnbietbarBewiesen : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool antrag) (Wertung.und ungeeignet (if nichtAnbietbarBewiesen then .nein else kannZumutbareAufgaben))
 
 /-- Ohne Antrag besteht keine Angebotspflicht nach Abs 1. -/
 theorem ohne_antrag_kein_angebot (u z : Wertung) (b : Bool) : angebotspflicht false u z b = .nein := by
@@ -87,7 +90,7 @@ theorem ohne_antrag_kein_angebot (u z : Wertung) (b : Bool) : angebotspflicht fa
 
 example : angebotspflicht false .ja .ja false = .nein := ohne_antrag_kein_angebot _ _ _
 
-/-- Erst der Beweis entlastet den Arbeitgeber; ohne ihn bleibt es bei der Pflicht. -/
+/-- Erst der Beweis, dass nichts angeboten werden kann, entlastet den Arbeitgeber; ist offen, ob die Person die Aufgaben erfüllen kann, bleibt das Ergebnis offen. -/
 theorem beweislast_beim_arbeitgeber :
     angebotspflicht true .ja .ja false = .ja ∧ angebotspflicht true .ja .ja true = .nein ∧ angebotspflicht true .ja .offen false = .offen := by decide
 
@@ -166,30 +169,37 @@ theorem ausgleichszulage_grenze :
     ausgleichszulageGebuehrt ⟨12, .ja, true⟩ = .ja ∧ ausgleichszulageGebuehrt ⟨12, .nein, true⟩ = .offen ∧
     ausgleichszulageGebuehrt ⟨240, .nein, false⟩ = .nein ∧ ausgleichszulageGebuehrt ⟨240, .offen, true⟩ = .offen := by decide
 
-/-- § 58 Abs 4: die jährliche Ausgleichszulage in Zehntel Cent: die Hälfte des Fünfjahresdurchschnitts der Entschädigungen und Zulagen (`summeFuenfJahre` in Cent,
+/-- § 58 Abs 4: die jährliche Ausgleichszulage vor der Anpassung nach Abs 5 (die auch für die erstmalige Ermittlung gilt, hier nicht gerechnet), in Zehntel Cent: die Hälfte des Fünfjahresdurchschnitts der Entschädigungen und Zulagen (`summeFuenfJahre` in Cent,
 ohne Fehlgeld- und Schmutzzulagen) abzüglich solcher Nebengebühren in der neuen Verwendung (`neu`, jährlich in Cent). -/
-def ausgleichszulage (summeFuenfJahre neu : Nat) : Nat := summeFuenfJahre - 10 * neu
+def ausgleichszulageVorAnpassung (summeFuenfJahre neu : Nat) : Nat := summeFuenfJahre - 10 * neu
 
 /-- Die neuen Nebengebühren kürzen sie, und unter null geht sie nicht. 30 000 € in fünf Jahren sind 3 000 € jährlich. -/
 theorem ausgleichszulage_beispiele :
-    ausgleichszulage 3000000 0 = 3000000 ∧ ausgleichszulage 3000000 100000 = 2000000 ∧ ausgleichszulage 3000000 400000 = 0 := by decide
+    ausgleichszulageVorAnpassung 3000000 0 = 3000000 ∧ ausgleichszulageVorAnpassung 3000000 100000 = 2000000 ∧
+    ausgleichszulageVorAnpassung 3000000 400000 = 0 := by decide
 
 /-! ## § 59: Höherversicherung -/
 
 /-- Die Voraussetzungen des § 59 Abs 1 und 2. `zugang` heißt: unkündbar oder aus gesundheitlichen Gründen nicht in das unkündbare Dienstverhältnis übernommen.
-`monateDienstzeit` ist die für die Vorrückung voll angerechnete Zeit beim Land. -/
+`monateDienstzeit` ist die für die Vorrückung voll angerechnete Zeit beim Land,
+`lehrerZweiIL`: Vertragslehrer des Schemas II L; `dienstbeginn`: Beginn des Dienstverhältnisses. -/
 structure Antragslage where
   zugang : Bool
-  zweiIL : Bool
+  lehrerZweiIL : Bool
+  dienstbeginn : Datum
   geburt : Datum
   monateDienstzeit : Nat
   durchschnittZweiJahre : Wertung
 
-/-- § 59 Abs 2 lit a und b am `stichtag`, dazu Abs 1 und § 69 Abs 5. Vor dem 1. Jänner 2015 offen. -/
+/-- § 59 Abs 2 lit a und b am `stichtag`, dazu Abs 1 und § 69 Abs 5. Vor dem 1. Jänner 2015 offen. Bei Vertragslehrern des Schemas II L mit Dienstbeginn vor 2003
+gilt § 69 in alter Fassung (§ 71 Abs 10): höchstens offen. -/
 def erfuellt (a : Antragslage) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag beginn = true then .offen
-  else Wertung.und (Wertung.ofBool (a.zugang && !a.zweiIL && Datum.vollendetAmAnfang a.geburt stichtag 45 && decide (180 ≤ a.monateDienstzeit)))
-    a.durchschnittZweiJahre
+  else
+    let altLehrer := a.lehrerZweiIL && Datum.lt a.dienstbeginn ⟨2003, 1, 1⟩
+    Wertung.und (Wertung.ofBool (a.zugang && (!a.lehrerZweiIL || altLehrer) && Datum.vollendetAmAnfang a.geburt stichtag 45 &&
+        decide (180 ≤ a.monateDienstzeit)))
+      (Wertung.und a.durchschnittZweiJahre (if altLehrer then .offen else .ja))
 
 /-- § 59 Abs 3: der Beginn des Ersatzzeitraums nach dem `stichtag`, an dem die Voraussetzungen erfüllt sind. `none`: Das ist genau ein 1. Jänner oder 1. Juli,
 oder ein Tag vor dem 1. Jänner 2015. -/
@@ -198,16 +208,21 @@ def ersatzbeginn (stichtag : Datum) : Option Datum :=
   else if stichtag.tag = 1 ∧ (stichtag.monat = 1 ∨ stichtag.monat = 7) then none
   else if stichtag.monat < 7 then some ⟨stichtag.jahr, 7, 1⟩ else some ⟨stichtag.jahr + 1, 1, 1⟩
 
-/-- Der Beginn ist immer ein 1. Jänner oder 1. Juli. -/
-theorem ersatzbeginn_nach_erfuellung (t b : Datum) (h : ersatzbeginn t = some b) : b.tag = 1 ∧ (b.monat = 1 ∨ b.monat = 7) := by
+/-- Der Beginn ist immer ein 1. Jänner oder 1. Juli und liegt nach dem Tag der Erfüllung. -/
+theorem ersatzbeginn_nach_erfuellung (t b : Datum) (h : ersatzbeginn t = some b) :
+    b.tag = 1 ∧ (b.monat = 1 ∨ b.monat = 7) ∧ Datum.lt t b = true := by
   unfold ersatzbeginn at h
   split at h
   · simp at h
   · split at h
     · simp at h
-    · split at h <;> (cases Option.some.inj h; simp)
+    · split at h
+      · cases Option.some.inj h
+        simp [Datum.lt]; omega
+      · cases Option.some.inj h
+        simp [Datum.lt]
 
-example : (⟨2027, 7, 1⟩ : Datum).tag = 1 := (ersatzbeginn_nach_erfuellung ⟨2027, 3, 5⟩ ⟨2027, 7, 1⟩ (by decide)).1
+example : Datum.lt ⟨2027, 3, 5⟩ ⟨2027, 7, 1⟩ = true := (ersatzbeginn_nach_erfuellung ⟨2027, 3, 5⟩ ⟨2027, 7, 1⟩ (by decide)).2.2
 
 /-- 30. Juni führt zum 1. Juli, 2. Juli zum folgenden 1. Jänner; am Stichtag selbst ist es offen. -/
 theorem ersatzbeginn_grenzen :
@@ -215,13 +230,18 @@ theorem ersatzbeginn_grenzen :
     ersatzbeginn ⟨2027, 1, 2⟩ = some ⟨2027, 7, 1⟩ ∧ ersatzbeginn ⟨2027, 7, 1⟩ = none ∧ ersatzbeginn ⟨2027, 1, 1⟩ = none ∧
     ersatzbeginn ⟨2014, 12, 31⟩ = none := by decide
 
+/-- Beispiel: unkündbar, geboren am 15. Mai 1982, Dienstbeginn 1. Juni 2012, 180 Monate, durchschnittlich. -/
+def beispielAntrag : Antragslage := ⟨true, false, ⟨2012, 6, 1⟩, ⟨1982, 5, 15⟩, 180, .ja⟩
+
 /-- Geboren am 15. Mai 1982, unkündbar, 15 Jahre Dienstzeit, durchschnittlich: am Vortag des 45. Geburtstags noch nicht, am Geburtstag schon; mit 179
 Monaten nicht, als Vertragslehrer des Schemas II L nicht. -/
 theorem erfuellt_grenzen :
-    erfuellt ⟨true, false, ⟨1982, 5, 15⟩, 180, .ja⟩ ⟨2027, 5, 14⟩ = .nein ∧ erfuellt ⟨true, false, ⟨1982, 5, 15⟩, 180, .ja⟩ ⟨2027, 5, 15⟩ = .ja ∧
-    erfuellt ⟨true, false, ⟨1982, 5, 15⟩, 179, .ja⟩ ⟨2027, 5, 15⟩ = .nein ∧ erfuellt ⟨true, true, ⟨1982, 5, 15⟩, 180, .ja⟩ ⟨2027, 5, 15⟩ = .nein ∧
-    erfuellt ⟨false, false, ⟨1982, 5, 15⟩, 180, .ja⟩ ⟨2027, 5, 15⟩ = .nein ∧ erfuellt ⟨true, false, ⟨1982, 5, 15⟩, 180, .offen⟩ ⟨2027, 5, 15⟩ = .offen := by
-  decide
+    erfuellt beispielAntrag ⟨2027, 5, 14⟩ = .nein ∧ erfuellt beispielAntrag ⟨2027, 5, 15⟩ = .ja ∧
+    erfuellt { beispielAntrag with monateDienstzeit := 179 } ⟨2027, 5, 15⟩ = .nein ∧
+    erfuellt { beispielAntrag with lehrerZweiIL := true } ⟨2027, 5, 15⟩ = .nein ∧
+    erfuellt { beispielAntrag with lehrerZweiIL := true, dienstbeginn := ⟨2002, 12, 31⟩ } ⟨2027, 5, 15⟩ = .offen ∧
+    erfuellt { beispielAntrag with zugang := false } ⟨2027, 5, 15⟩ = .nein ∧
+    erfuellt { beispielAntrag with durchschnittZweiJahre := .offen } ⟨2027, 5, 15⟩ = .offen := by decide
 
 /-- Die Gruppen der Tabelle in § 59 Abs 4. -/
 inductive Gruppe where
@@ -261,7 +281,7 @@ theorem ersatzbetrag_monoton (g : Gruppe) (a b x y : Nat) (h : a ≤ b) (hx : er
       cases Option.some.inj hy
       exact Nat.mul_le_mul_left _ (by omega)
 
-example : (181700 : Nat) ≤ 200000 := by decide
+example : (545000 : Nat) ≤ 572250 := ersatzbetrag_monoton .a 15 16 _ _ (by omega) (by decide) (by decide)
 
 /-- Die Gruppe a mit 15 Jahren: 54,50 €; mit 16 Jahren 57,225 € (5722,5 Cent in Hundertstel Cent); unter 15 Jahren kein Betrag. -/
 theorem noelvbg_ersatzbetrag_beispiele :

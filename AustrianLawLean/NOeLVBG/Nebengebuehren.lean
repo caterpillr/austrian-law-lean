@@ -69,7 +69,8 @@ def beginnNeuerBezug : Datum := ⟨2023, 1, 1⟩
 /-! ## § 36 Abs 2: qualitative Mehrdienstleistungsentschädigung -/
 
 /-- § 36 Abs 2: Entschädigung in Cent für `stunden` Stunden höherwertiger Verwendung. Löhne sind Stundenlöhne in Cent. `none`: Die Person ist nicht im
-Entlohnungsschema II (Abs 2 sagt dazu nichts) oder ob die Verwendung vorübergehend ist, steht nicht fest. Ist die Gruppe der Verwendung nicht höher entlohnt,
+Entlohnungsschema II, oder bei höher entlohnter Verwendung steht nicht fest, dass sie vorübergehend ist (auch wenn sie feststehend nicht vorübergehend ist:
+Abs 2 sagt dazu nichts). Ist die Gruppe der Verwendung nicht höher entlohnt,
 gebührt nichts nach Abs 2. -/
 def mehrdienstQualitativ (schemaII : Bool) (voruebergehend : Wertung) (lohnHoeher lohnEigen stunden : Nat) (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag beginn = true ∨ schemaII = false then none
@@ -111,7 +112,7 @@ theorem sonntagsstunde_ist_sieben_fuenftel (gehalt : Nat) : 5 * rufbereitschaft 
 
 example : 5 * rufbereitschaft 400000 0 1 = 7 * rufbereitschaft 400000 1 0 := sonntagsstunde_ist_sieben_fuenftel 400000
 
-/-- Bei einem Bezugsgehalt von 4 000 € bringt eine Werktagsstunde 2,00 € (20 000 000 Zehntausendstel Cent sind 2 000 Cent), eine Sonntagsstunde 2,80 €. -/
+/-- Bei einem Bezugsgehalt von 4 000 € bringt eine Werktagsstunde 2,00 € (2 000 000 Zehntausendstel Cent sind 200 Cent), eine Sonntagsstunde 2,80 €. -/
 theorem rufbereitschaft_beispiel : rufbereitschaft 400000 1 0 = 2000000 ∧ rufbereitschaft 400000 0 1 = 2800000 := by decide
 
 /-! ## § 36 Abs 9 und 11: Kürzung und Rundung der Reisebeihilfe -/
@@ -185,6 +186,8 @@ theorem rueckfall_gilt_als_fortsetzung :
 structure Aushilfe where
   /-- Abs 12 Einleitung: Ist vereinbart, dass bei Bedarf an jedem Landeskindergarten Dienst geleistet wird? -/
   jederKindergarten : Bool
+  /-- Abs 12 Einleitung: Entsteht der Verpflegungsaufwand durch Dienstortwechsel? -/
+  durchDienstortwechsel : Bool
   /-- Ständig wechselnder Dienstort? -/
   wechselnd : Bool
   /-- Ist es die erste nach der Aufnahme in den Landesdienst zugewiesene Dienststelle? -/
@@ -196,14 +199,15 @@ structure Aushilfe where
   deriving DecidableEq, Repr
 
 /-- § 36 Abs 12 lit b und Abs 13: Satz der Tagesgebühr in Promille für den `arbeitstag`-ten Arbeitstag (ab 1) bei derselben Dienststelle. `abwesend`:
-Abwesenheit vom Dienst an diesem Tag. `none`: ohne die Vereinbarung der Einleitung gilt Abs 12 nicht. -/
+Abwesenheit vom Dienst an diesem Tag. `none`: ohne die Vereinbarung der Einleitung gilt Abs 12 nicht, und zu einem
+Aufwand, der nicht durch Dienstortwechsel entsteht, sagt er nichts. -/
 def verpflegsPromille (a : Aushilfe) (arbeitstag : Nat) (abwesend : Bool) : Option Nat :=
-  if a.jederKindergarten = false then none
+  if a.jederKindergarten = false ∨ a.durchDienstortwechsel = false then none
   else if a.ersteDienststelle || a.imWohnort || abwesend || decide (a.meter ≤ 2000) then some 0
   else if a.wechselnd then some 375 else if arbeitstag ≤ 30 then some 375 else some 125
 
 /-- Beispiel: ohne wechselnden Dienstort, 5 km entfernt. -/
-def beispielAushilfe : Aushilfe := ⟨true, false, false, false, 5000⟩
+def beispielAushilfe : Aushilfe := ⟨true, true, false, false, false, 5000⟩
 
 /-- Der Satz ist nie höher als 37,5 %. -/
 theorem verpflegung_nie_ueber_dem_hohen_satz (a : Aushilfe) (t : Nat) (abwesend : Bool) (x : Nat) (h : verpflegsPromille a t abwesend = some x) :
@@ -227,7 +231,8 @@ theorem verpflegung_beispiele :
     verpflegsPromille { beispielAushilfe with meter := 2000 } 1 false = some 0 ∧ verpflegsPromille { beispielAushilfe with meter := 2001 } 1 false = some 375 ∧
     verpflegsPromille { beispielAushilfe with ersteDienststelle := true } 1 false = some 0 ∧
     verpflegsPromille { beispielAushilfe with imWohnort := true } 1 false = some 0 ∧ verpflegsPromille beispielAushilfe 1 true = some 0 ∧
-    verpflegsPromille { beispielAushilfe with jederKindergarten := false } 1 false = none := by decide
+    verpflegsPromille { beispielAushilfe with jederKindergarten := false } 1 false = none ∧
+    verpflegsPromille { beispielAushilfe with durchDienstortwechsel := false } 1 false = none := by decide
 
 /-- § 36 Abs 11 und 12: der Ersatz eines Monats in Cent, gerundet auf volle 10 Cent: `tagesgebuehr` in Cent, `erste` Arbeitstage des Monats mit 37,5 % und
 `weitere` mit 12,5 %. -/

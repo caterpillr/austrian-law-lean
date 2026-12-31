@@ -35,9 +35,9 @@ theorem frage_noe_gemeinderat_freizeit :
 
 open AustrianLawLean.NOeLVBG.Freistellung in
 /-- **Frage:** Sie sind als Vertragsbedienstete oder Vertragsbediensteter des Landes Niederösterreich nach dem alten Recht in den Nationalrat gewählt, bekommen dafür einen Bezug und bleiben im Dienst. Wird Ihr Gehalt vom Land gekürzt?
-    **Antwort:** Ja, um ein Viertel; bestimmte Nebengebühren werden nicht gekürzt (§ 50 Abs 7 NÖ LVBG). -/
+    **Antwort:** Ja, um ein Viertel, für die Zeit, für die Ihnen ein Bezug als Abgeordnete oder Abgeordneter im Sinn der Bestimmung gebührt; bestimmte Nebengebühren werden nicht gekürzt (§ 50 Abs 7 NÖ LVBG). -/
 theorem frage_noe_nationalrat_kuerzung :
-    bezuege .nationalratOderBundesrat .offen true 400000 0 ⟨2027, 1, 1⟩ = some (400000 * 75) := by decide
+    bezuege .nationalratOderBundesrat .offen .ja 400000 0 ⟨2027, 1, 1⟩ = some (400000 * 75) := by decide
 
 open AustrianLawLean.NOeLVBG.Gesundheit in
 /-- **Frage:** Sie können Ihre Arbeit beim Land Niederösterreich aus gesundheitlichen Gründen nicht mehr machen und haben am 15. Jänner 2027 schriftlich eine andere angeboten bekommen. Ohne besondere Gründe für eine Verlängerung: Reicht Ihre Stellungnahme am 16. Februar noch?
@@ -64,7 +64,7 @@ theorem frage_noe_lehrer_urlaub :
     giltFuerVertragslehrer .p44 .einsL ⟨2010, 9, 1⟩ ⟨2027, 1, 15⟩ = some false := by decide
 
 open AustrianLawLean.NOeLVBG.Sondergruppen in
-/-- **Frage:** Sie werden ohne Dienstprüfung beim Land Niederösterreich nach dem alten Vertragsbedienstetenrecht aufgenommen und sollen sie nachholen. Genügt es, wenn Ihnen dafür ein Jahr eingeräumt wird?
+/-- **Frage:** Sie werden beim Land Niederösterreich nach dem alten Vertragsbedienstetenrecht im Entlohnungsschema I ohne Dienstprüfung aufgenommen, ohne Sondervertrag, und sollen sie nachholen. Genügt es, wenn Ihnen dafür ein Jahr eingeräumt wird?
     **Antwort:** Nein. Die Frist muss mindestens 18 Monate ab Dienstantritt betragen (§ 5 Abs 2 NÖ LVBG). -/
 theorem frage_noe_dienstpruefung_frist :
     pruefungsfristReicht false ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false := by decide
