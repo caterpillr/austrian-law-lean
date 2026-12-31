@@ -1402,6 +1402,7 @@
 | [`BgldGO/Sitzung.lean`](AustrianLawLean/BgldGO/Sitzung.lean) | §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht` |
 | [`BgldGO/Volksrechte.lean`](AustrianLawLean/BgldGO/Volksrechte.lean) | §§ 52 bis 54, 56 Bgld GemO | `quorum_vierzig` |
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
+| [`BgldGrStBG/Befreiung.lean`](AustrianLawLean/BgldGrStBG/Befreiung.lean) | §§ 1 bis 5, § 7 Bgld. GStBefG 1995 (Burgenland) | `befreitImJahr`, `hundertsatz`, `wirksamImJahr` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
 | [`BgldHKG/Maengel.lean`](AustrianLawLean/BgldHKG/Maengel.lean) | § 32 Bgld. HKG | `ab_100kw_keine_frist`, `nachfrist_verkuerzt`, `kein_verbot_in_der_heizsaison` |
@@ -5114,6 +5115,7 @@
 | [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
+| [`SlbgBautenGrStBG/Befreiung.lean`](AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean) | §§ 1 bis 5 Sbg. BauGStBefG 1998 (Salzburg) | `befreitImJahr`, `begunstigt`, `wirkt` |
 | [`SlbgBJG/Zulassung.lean`](AustrianLawLean/SlbgBJG/Zulassung.lean) | §§ 2, 3, 6 Abs 6, 7 Abs 3 und 3a Salzburger Berufsjägergesetz: Zulassung und Ausbildungszeit, Anrechnung, Ablehnung, Wiederholung, Befristung der Anerkennung | `verwendung_zu_kurz_nein` |
 | [`SlbgFiakerG/Unternehmen.lean`](AustrianLawLean/SlbgFiakerG/Unternehmen.lean) | § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `fiaker_gast_grenze_14_15`, `gast_ueber_14_nie`, `verl_getilgt_kein_ausschluss`, `fiaker_untersagung_grenze`, `fiaker_geldstrafe_grenze`, `fiaker_anzeige_eine_woche` |
 | [`SlbgTZG/Besamung.lean`](AustrianLawLean/SlbgTZG/Besamung.lean) | §§ 10 bis 15 Sbg. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `embryo_nur_tierarzt` |
@@ -6785,6 +6787,7 @@
 | [`VKG/Meldungen.lean`](AustrianLawLean/VKG/Meldungen.lean) | §§ 1a Abs 3, 2 Abs 5, 3 Abs 3 VKG | `vkg_mitteilungsfristen`, `fruehgeburt_beispiele`, `karenz_teilung_vater` |
 | [`VKrG/Verbraucherkredit.lean`](AustrianLawLean/VKrG/Verbraucherkredit.lean) | §§ 25, 28, 29 VKrG 2026, OGH RS0129532 (Analogie) | `ruecktritt_nach_frist`, `spaetere_info_verlaengert`, `hoechstfrist_gilt_immer`, `ruecktritt_ohne_belehrung_unbefristet`, `kuendigungsfrist_ueber_ein_monat_unwirksam`, `bis_10000_keine_entschaedigung`, `entschaedigung_hoechstens_ein_prozent` |
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
+| [`VlbgGrStBG/Befreiung.lean`](AustrianLawLean/VlbgGrStBG/Befreiung.lean) | §§ 1, 4, 5 Vlbg. GStBefG (Vorarlberg) | `befreitImJahr`, `wirkt`, `rundeCent`, `ewRundung` |
 | [`VlbgLRH/Berichte.lean`](AustrianLawLean/VlbgLRH/Berichte.lean) | §§ 5, 5a Landes-Rechnungshof Vorarlberg (Berichtspflichten, Veröffentlichung, Zwei-Tage- und Zwei-Monats-Frist, Zwölf-Monats-Frist) | `beispiel_vlrh_veroeffentlichung`, `beispiel_vlrh_landtag_zwei_tage`, `beispiel_vlrh_bericht_zwoelf`, `beispiel_vlrh_gemeinde_zwei_monate` |
 | [`VlbgLSG/Landessymbole.lean`](AustrianLawLean/VlbgLSG/Landessymbole.lean) | §§ 4, 5, 9, 11 LS-G Vorarlberg (Landessymbole) | `vlbgLSG_fuehrung_ohne_grundlage`, `vlbgLSG_verleihung_kann`, `vlbgLSG_geldstrafe_grenze` |
 | [`VlbgLVB/Empfehlungen.lean`](AustrianLawLean/VlbgLVB/Empfehlungen.lean) | § 3 Abs 2 Landesvolksanwalt (Zwei-Monats-Frist für das Entsprechen von Empfehlungen) | `beispiel_lvb_frist_samstag`, `beispiel_lvb_frist_klemme` |
