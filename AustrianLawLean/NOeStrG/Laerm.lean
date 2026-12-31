@@ -62,6 +62,8 @@ anhängigen Verfahren, 2003/05/0037 zum Gemeingebrauch), keiner zum Umgebungslä
 * @nicht-modelliert 20000791/p20/abs4: Datenerhebung durch die Gemeinden auf Verlangen.
 * @nicht-modelliert 20000791/p21/abs3: Anforderungen nach der Verordnung.
 * @nicht-modelliert 20000791/p21/abs4: Aktionspläne begründen keine subjektiven Rechte (ohne Eingaben).
+* @nicht-modelliert 20000791/p22/abs2/satz1: Übermittlung an Umweltanwaltschaft und Gemeinden, ohne eigene Rechtsfolge; die
+  Anhörungsfrist ist gerechnet (`anhoerungsfristGenug`).
 * @nicht-modelliert 20000791/p22/abs4: sinngemäße Auflegung der fertigen Karten und Pläne.
 * §§ 23 und 24 (Umweltprüfung, Verordnungsermächtigung) und die Verordnung dazu (Lärmindizes, Schwellenwerte).
 * Ob ein Gebiet zusammenhängend ist und städtischen Charakter hat: Eingabe `zusammenhaengendStaedtisch`.
@@ -162,12 +164,12 @@ def auflegungAusreichend (beginn ende : Datum) : Option Wertung :=
     else if beginn.toTag + 41 = ende.toTag then Wertung.offen
     else nein)
 
-/-- § 22 Abs 1 Satz 3 und 4: Die Kundmachung nennt Ort, Zeitraum, Amtsstunden, Fundstelle im Internet und den Hinweis auf die
-    Stellungnahme.
+/-- § 22 Abs 1 Satz 2 bis 4: Die Auflegung ist im Amtsblatt kundzumachen; die Kundmachung nennt Ort, Zeitraum, Amtsstunden,
+    Fundstelle im Internet und den Hinweis auf die Stellungnahme.
 
-    @key 20000791/p22/abs1/satz3-4 -/
-def kundmachungVollstaendig (ort zeitraum amtsstunden internet hinweisStellungnahme : Bool) : Bool :=
-  ort && zeitraum && amtsstunden && internet && hinweisStellungnahme
+    @key 20000791/p22/abs1/satz2-4 -/
+def kundmachungVollstaendig (amtsblatt ort zeitraum amtsstunden internet hinweisStellungnahme : Bool) : Bool :=
+  amtsblatt && ort && zeitraum && amtsstunden && internet && hinweisStellungnahme
 
 /-- § 22 Abs 2 Satz 2: Umweltanwaltschaft und Gemeinden sind innerhalb einer Frist von vier Wochen zu hören: Die gesetzte Frist läuft
     mindestens 28 Tage ab der Übermittlung.
@@ -235,7 +237,9 @@ example : meldungBis .laermkarte 3 = ⟨2027, 6, 30⟩ := by decide
 example : auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = some ja
     ∧ auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 11⟩ = some Wertung.offen
     ∧ auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 10⟩ = some nein ∧ auflegungAusreichend ⟨2014, 3, 1⟩ ⟨2014, 5, 1⟩ = none := by decide
-example : kundmachungVollstaendig true true true true true = true ∧ kundmachungVollstaendig true true true true false = false := by
+example : kundmachungVollstaendig true true true true true true = true
+    ∧ kundmachungVollstaendig true true true true true false = false
+    ∧ kundmachungVollstaendig false true true true true true = false := by
   decide
 example : anhoerungsfristGenug ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some true ∧ anhoerungsfristGenug ⟨2027, 3, 1⟩ ⟨2027, 3, 28⟩ = some false
     ∧ anhoerungsfristGenug ⟨2014, 3, 1⟩ ⟨2014, 5, 1⟩ = none := by decide
