@@ -2052,6 +2052,7 @@ FRAGEN_GRUPPE = {
     "Arzneiwaren": 1,  # AustrianLawLean/Fragen/Arzneiwaren.lean (Arzneiwareneinfuhr, Arzneibuch)
     "GemeindebedienstetenBgld": 2,  # AustrianLawLean/Fragen/GemeindebedienstetenBgld.lean
     "VergabeNachpruefung": 5,  # AustrianLawLean/Fragen/VergabeNachpruefung.lean (NÖ Fristen, Gebühren)
+    "StatistikRegister": 7,  # AustrianLawLean/Fragen/StatistikRegister.lean (Registerzählung, Klassifizierung)
     "FoerderungKaernten": 5,  # AustrianLawLean/Fragen/FoerderungKaernten.lean (K-WFG, K-LWG)
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
     "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
