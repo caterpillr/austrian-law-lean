@@ -2336,6 +2336,7 @@ FRAGEN_GRUPPE = {
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
+    "SbgVertragsbediensteteDienst": 2,  # AustrianLawLean/Fragen/SbgVertragsbediensteteDienst.lean (Salzburg L-VBG: Dienstpflichten, Zulagen)
     "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
     "TiermehlG": 6,  # AustrianLawLean/Fragen/TiermehlG.lean (Verfütterungsverbot, Strafrahmen)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
