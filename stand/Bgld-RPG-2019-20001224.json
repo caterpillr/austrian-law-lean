@@ -135,7 +135,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Windkraft.lean"
+        "AustrianLawLean/LandesAbg/Windkraft.lean",
+        "AustrianLawLean/BgldRPG/Widmungsverfahren.lean"
       ],
       "land": "Burgenland",
       "notiz": "Abs 13a: rückwirkende marktpreisabhängige Erhöhung zulässig, soweit angemessen (Issue #122)"
@@ -167,6 +168,202 @@
       "dateien": [
         "AustrianLawLean/BgldRPG/Rechenzentren.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40029738",
+      "hash": "sha256:d4c40080f1e558e853ef61f759e8ef0c8fe5951a3e689aa67f83214a00be4ef1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Entwicklungskonzept.lean"
+      ],
+      "notiz": "Örtliches Entwicklungskonzept, Verfahren",
+      "historisch": [
+        "LBG40027577"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40023585",
+      "hash": "sha256:aa9b6f6cd7652cb97d9bd7450e710edb02cbc4ad7523190202e4bdb06f48012a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Entwicklungskonzept.lean"
+      ],
+      "notiz": "Prüfung nach zehn Jahren, Sperre"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG40029741",
+      "hash": "sha256:2254717b0f51f2695fd717689b7f93b38bfad1c89938487050f12fbb01c1f2d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Widmungsverfahren.lean"
+      ],
+      "notiz": "Auflage des Flächenwidmungsplans",
+      "historisch": [
+        "LBG40027582"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "LBG40029742",
+      "hash": "sha256:27bdcdaf17a761f767d496a928d26dce089ee45a6f0ac5161c3f21300b348018",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Widmungsverfahren.lean"
+      ],
+      "notiz": "Genehmigungsfiktion nach zwölf Wochen, Versagung",
+      "historisch": [
+        "LBG40027593"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LBG40027583",
+      "hash": "sha256:e35fc86e65f8f4f4b818f5e2351bf4957c918fee346e4c3a29a0434eeb9e006b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Widmungsverfahren.lean"
+      ],
+      "notiz": "Änderungsvoraussetzungen"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LBG40029743",
+      "hash": "sha256:dece082176a5c8a3a585ca686e4b93745e5e0cd2ba75a5cd886499cd2563e12e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/VereinfachtesVerfahren.lean"
+      ],
+      "notiz": "Vereinfachtes Verfahren; tritt mit 1. 1. 2028 außer Kraft",
+      "historisch": [
+        "LBG40027584"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "LBG40027594",
+      "hash": "sha256:ec4b449dc730c314e2b4e36c0dd89d294212b48539f22c5e6256eaac09ae4578",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/VereinfachtesVerfahren.lean"
+      ],
+      "notiz": "Vereinfachtes Verfahren mit Entwicklungskonzept"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LBG40029744",
+      "hash": "sha256:ad14c987bba9bb7ad0cd59a8250d9f5f625ad4a521453101e29c3228bafaf801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bebauungsplan.lean"
+      ],
+      "notiz": "Abs 6: Nichtigerklärung binnen zwei Jahren"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LBG40029838",
+      "hash": "sha256:5936a09da2e3d6a9836de880fa6e1794777706436bfd080e3eda7978f578e213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bebauungsplan.lean"
+      ],
+      "notiz": "Bebauungsplan, Verfahren",
+      "historisch": [
+        "LBG40027586",
+        "LBG40029746"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "LBG40027596",
+      "hash": "sha256:2b756ee4b43c00ba4105cb7ca51119f69d06a65d4ba8d720c951b97eeff0ab70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bebauungsplan.lean"
+      ],
+      "notiz": "Genehmigungsverfahren Bebauungsplan"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LBG40027587",
+      "hash": "sha256:230a525e7e5ce790cae532490e2bf179a854e2a8f60c7a4058a39285cabec601",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bebauungsplan.lean"
+      ],
+      "notiz": "Änderung und Aufhebung"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LBG40021160",
+      "hash": "sha256:57a3bf2dc91900df63e7a028568a2a295aaa4ff17ec53da4ece982d837b89270",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bebauungsplan.lean"
+      ],
+      "notiz": "Abs 2: Nichtigerklärung"
     }
   ]
 }

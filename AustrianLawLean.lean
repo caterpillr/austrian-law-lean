@@ -1477,7 +1477,11 @@ import AustrianLawLean.BgldRDG.Kosten
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.BgldRDG.Strafen
 import AustrianLawLean.BgldRDG.Vertraege
+import AustrianLawLean.BgldRPG.Bebauungsplan
+import AustrianLawLean.BgldRPG.Entwicklungskonzept
 import AustrianLawLean.BgldRPG.Rechenzentren
+import AustrianLawLean.BgldRPG.VereinfachtesVerfahren
+import AustrianLawLean.BgldRPG.Widmungsverfahren
 import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
@@ -2676,6 +2680,7 @@ import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.BgldGemeindebezuege
+import AustrianLawLean.Fragen.BgldPlanverfahren
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.BienenWanderung
 import AustrianLawLean.Fragen.Biersteuer
