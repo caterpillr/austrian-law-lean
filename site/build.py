@@ -2445,6 +2445,7 @@ FRAGEN_GRUPPE = {
     "Jagdschutz": 4,  # AustrianLawLean/Fragen/Jagdschutz.lean (Jagdschutz und Jagdstrafen Stmk, Tirol, Vbg)
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
     "JagdPachtWildschaden": 4,  # AustrianLawLean/Fragen/JagdPachtWildschaden.lean
+    "BerufsjaegerWildschaden": 4,  # AustrianLawLean/Fragen/BerufsjaegerWildschaden.lean
     "JagdAbschussSbgWienKtn": 4,  # AustrianLawLean/Fragen/JagdAbschussSbgWienKtn.lean
     "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
