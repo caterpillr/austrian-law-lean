@@ -29,7 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Titel „Salzburger Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung mit
+Abgefragt im RIS (Titel „Salzburger Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026; Suchworte zu Aufzeichnungen, Bescheinigung und Beschlagnahme bei Lvwg und Vwgh,
+31. 12. 2026): keine Entscheidung mit
 diesem Gesetz als Fundstelle.
 
 ## Lesarten

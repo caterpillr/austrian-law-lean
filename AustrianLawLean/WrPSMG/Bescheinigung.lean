@@ -42,6 +42,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 9e Abs 5 gilt in der heutigen Fassung seit 14. Dezember 2024. Vom 12. August 2015 bis 13. Dezember 2024 nannte Abs 5 für die
 Verlängerung nur den Weiterbildungskurs, nicht die Verlässlichkeit; `Verlaengerung.ergebnis` rechnet nach dem Tag des Antrags.
+Damals wie heute war nach Abs 7 zu entziehen, wenn die Voraussetzungen der Erteilung nicht mehr gegeben waren; für eine alte
+Verlängerung ohne Verlässlichkeit ist das Ergebnis darum `offen`.
 Für Anträge vor dem 12. August 2015 gibt es `none`. Der Erstantrag (Abs 2) wird ab 14. Dezember 2024 beantwortet, davor `none`.
 
 Frühjahr 2020: Die Zeiträume von zwei, fünf und sechs Jahren sind Zeiträume des materiellen Rechts, an denen keine Frist einer
@@ -49,7 +51,8 @@ Handlung läuft; die COVID-19-Gesetze sind auf sie nicht angewandt (Antragstage 
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Titel „Wiener Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026): keine Entscheidung mit diesem
+Abgefragt im RIS (Titel „Wiener Pflanzenschutzmittelgesetz“ bei Vwgh, Lvwg und Vfgh, 29. 12. 2026; Suchworte zu Aufzeichnungen, Bescheinigung und Beschlagnahme bei Lvwg und Vwgh,
+31. 12. 2026): keine Entscheidung mit diesem
 Gesetz als Fundstelle. Die Lesarten unten sind durch keine Entscheidung belegt.
 
 ## Lesarten
@@ -63,7 +66,7 @@ Gesetz als Fundstelle. Die Lesarten unten sind durch keine Entscheidung belegt.
 ## Befunde
 
 * **Seit Dezember 2024 zählt beim Verlängern auch die Verlässlichkeit (`verlaengerung_alt_ohne_verlaesslichkeit`):** Zwei
-  Verwaltungsstrafen stehen einem Antrag ab 14. Dezember 2024 entgegen, einem Antrag davor nach dem Wortlaut des Abs 5 nicht.
+  Verwaltungsstrafen stehen einem Antrag ab 14. Dezember 2024 entgegen; für einen Antrag davor ist das wegen Abs 7 `offen`.
 * **Ohne Kurs keine Verlängerung (`wien_verlaengerung_ohne_kurs_nein`).**
 
 ## Nicht modelliert
@@ -133,7 +136,7 @@ def Nachweis.zaehlt : Nachweis → Bool
 
 /-! ## Die erstmalige Ausstellung (§ 9e Abs 2 und 3) -/
 
-/-- „nicht länger als `jahre` Jahre zurück“: Liegt das Ereignis nicht vor dem Tag `jahre` Jahre vor dem Antrag (zurückgerechnet,
+/-- ‚nicht länger als `jahre` Jahre zurück‘: Liegt das Ereignis nicht vor dem Tag `jahre` Jahre vor dem Antrag (zurückgerechnet,
     ohne Verschiebung; Lesart im Kopf)? Ein Ereignis nach dem Antrag zählt nicht. -/
 def nichtAelterAls (ereignis : Datum) (jahre : Nat) (antrag : Datum) : Wertung :=
   if Datum.lt antrag ereignis then .nein
@@ -193,7 +196,7 @@ def Verlaengerung.kursErfuellt (v : Verlaengerung) : Wertung :=
   | some k => if Datum.lt v.antragstag k then .nein else kursImFenster k v.ablauf
 
 /-- Ob die Behörde zu verlängern hat. Ab 14. Dezember 2024: Kurs und Verlässlichkeit; davor (ab 12. August 2015) nennt Abs 5 nur
-    den Kurs. Ein Antrag nach Ablauf ist `offen`, weil Abs 5 keine Frist nennt.
+    den Kurs, ohne Verlässlichkeit bleibt es wegen Abs 7 `offen`. Ein Antrag nach Ablauf ist `offen`, weil Abs 5 keine Frist nennt.
 
 @key p9e/abs5 -/
 def Verlaengerung.ergebnis (v : Verlaengerung) : Option Wertung :=
@@ -201,7 +204,11 @@ def Verlaengerung.ergebnis (v : Verlaengerung) : Option Wertung :=
   else
     let rechtzeitig : Wertung := if Datum.le v.antragstag v.ablauf then .ja else .offen
     let person : Wertung :=
-      if Datum.lt v.antragstag geltungsbeginn then .ja else verlaesslich v.vorgeschichte v.antragstag
+      if Datum.lt v.antragstag geltungsbeginn then
+        (match verlaesslich v.vorgeschichte v.antragstag with
+          | .ja => .ja
+          | _ => .offen)
+      else verlaesslich v.vorgeschichte v.antragstag
     some (und rechtzeitig (und v.kursErfuellt person))
 
 /-- Ob die Bescheinigung zu entziehen ist, weil die Verlässlichkeit fehlt.
@@ -242,7 +249,7 @@ theorem wien_verlaengerung_ohne_kurs_nein (v : Verlaengerung) (h : v.kurs = none
   unfold Verlaengerung.ergebnis Verlaengerung.kursErfuellt
   simp only [ha, h]
   cases (if Datum.le v.antragstag v.ablauf then Wertung.ja else .offen) <;>
-    cases (if Datum.lt v.antragstag geltungsbeginn then Wertung.ja else verlaesslich v.vorgeschichte v.antragstag) <;> rfl
+    cases (Datum.lt v.antragstag geltungsbeginn) <;> cases verlaesslich v.vorgeschichte v.antragstag <;> rfl
 
 /-- Wer eine Wiener Bescheinigung mit sich führt, begeht keinen der beiden Verstöße, auch ohne Ausweis. -/
 theorem wiener_bescheinigung_genuegt (ausweis : Bool) : (⟨false, true, ausweis⟩ : Mitfuehren).verstoesse = [] := by
@@ -268,10 +275,10 @@ example : ({ musterVerlaengerung with antragstag := ⟨2027, 6, 30⟩ } : Verlae
 /-- Ein Kurs nach dem Antragstag zählt nicht. -/
 example : ({ musterVerlaengerung with kurs := some ⟨2027, 6, 1⟩ } : Verlaengerung).ergebnis = some .nein := by decide +kernel
 
-/-- Zwei Verwaltungsstrafen: Ein Antrag ab dem 14. Dezember 2024 scheitert, einer davor nach Abs 5 nicht. -/
+/-- Zwei Verwaltungsstrafen: Ein Antrag ab dem 14. Dezember 2024 scheitert, einer davor ist `offen`. -/
 theorem verlaengerung_alt_ohne_verlaesslichkeit :
     (⟨⟨2024, 12, 13⟩, ⟨2025, 1, 31⟩, some ⟨2024, 3, 1⟩, ⟨[], [⟨2022, 1, 1⟩, ⟨2023, 1, 1⟩]⟩⟩ : Verlaengerung).ergebnis
-      = some .ja ∧
+      = some .offen ∧
     (⟨⟨2024, 12, 14⟩, ⟨2025, 1, 31⟩, some ⟨2024, 3, 1⟩, ⟨[], [⟨2022, 1, 1⟩, ⟨2023, 1, 1⟩]⟩⟩ : Verlaengerung).ergebnis
       = some .nein := by decide +kernel
 
