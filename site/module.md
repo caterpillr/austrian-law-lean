@@ -3141,12 +3141,14 @@
 | [`GSVG/KvBehandlung.lean`](AustrianLawLean/GSVG/KvBehandlung.lean) | §§ 90 bis 92 GSVG, § 418 GSVG, OGH RS0083806, RS0102470 | `gsvg_heilmittel_nie_mehr_als_gebuehr`, `gsvg_rezeptgebuehr_werte`, `gsvg_obergrenze_2026` |
 | [`GSVG/KvBehelfe.lean`](AustrianLawLean/GSVG/KvBehelfe.lean) | §§ 93 bis 94a GSVG, SVS-Satzung §§ 8, 14, 15, 28, 29, OGH RS0083786 | `gsvg_heilbehelf_mindestanteil`, `gsvg_gleitsicht_nie`, `gsvg_festsitzend_nur_ausnahme` |
 | [`GSVG/KvGeld.lean`](AustrianLawLean/GSVG/KvGeld.lean) | §§ 102 bis 107 GSVG, SVS-Satzung §§ 33 und 34 | `mutterschaft_zeitraum`, `unterstuetzung_tage`, `gsvg_krankengeld_beispiele`, `gsvg_reisekosten_beispiele` |
+| [`GSVG/KvImpfung.lean`](AustrianLawLean/GSVG/KvImpfung.lean) | §§ 384, 418 Abs 2 GSVG (Impfung gegen SARS-CoV-2) | `gsvg_impfung384` |
 | [`GSVG/KvVorsorge.lean`](AustrianLawLean/GSVG/KvVorsorge.lean) | §§ 87 bis 89a, 99b, 100, 101 GSVG | `gsvg_vorsorge_ohne_anteil`, `gsvg_festigung_nie_ja`, `gsvg_kurzuzahlung_2027` |
 | [`GSVG/Leistungsrecht.lean`](AustrianLawLean/GSVG/Leistungsrecht.lean) | §§ 55 bis 81 GSVG, VwGH 2009/08/0102, 85/08/0164, 93/08/0035, 94/08/0051 | `gsvg_verfall_beispiele`, `gsvg_rueckforderung_beispiele`, `gsvg_aufrechnung_beispiele`, `gsvg_anfall_beispiele` |
 | [`GSVG/Mehrfachversicherung.lean`](AustrianLawLean/GSVG/Mehrfachversicherung.lean) | §§ 26, 35a, 35b, 36 GSVG, VwGH Ra 2019/08/0129 | `differenz_grenze`, `erstattung_beispiele`, `mindest_mehrfach` |
 | [`GSVG/Meldung.lean`](AustrianLawLean/GSVG/Meldung.lean) | §§ 18 bis 24 GSVG, VwGH Ra 2023/08/0078 | `gsvg_meldung_beispiele`, `erwerb_sieben_tage`, `strafrahmen_440` |
 | [`GSVG/Mitwirkung.lean`](AustrianLawLean/GSVG/Mitwirkung.lean) | §§ 228 bis 229h GSVG | `gsvg_daten_alle_einkunftsarten`, `gsvg_daten_zweckbindung` |
 | [`GSVG/Nachentrichtung.lean`](AustrianLawLean/GSVG/Nachentrichtung.lean) | §§ 40a bis 42 GSVG, VwGH 97/08/0171, Ra 2020/08/0155 | `rueckforderung_fuenf_jahre`, `rueckforderung_leistung_sperrt` |
+| [`GSVG/Pensionsanpassung.lean`](AustrianLawLean/GSVG/Pensionsanpassung.lean) | §§ 401, 409, 416, 421, 427 GSVG (Pensionsanpassungen 2023 bis 2027) | `gsvg_anpassung_je_jahr`, `gsvg_anteil_erste_anpassung`, `gsvg_hinterbliebene_427` |
 | [`GSVG/Pflicht.lean`](AustrianLawLean/GSVG/Pflicht.lean) | §§ 1a, 2, 3 GSVG, VwGH Ra 2025/08/0025 | `kommanditist_nicht_z2`, `pensionsversicherung_erst_ab_15`, `erziehung_grenzen`, `apg_stichtage` |
 | [`GSVG/PvAlterspension.lean`](AustrianLawLean/GSVG/PvAlterspension.lean) | §§ 130, 134, 139, 141 bis 144a GSVG (Alterspension, Ausmaß, Höherversicherung, Aufschub, Kinderzuschuss) | `gsvg_alterspension_alter_und_wartezeit`, `gsvg_hoeherversicherung_ende`, `gsvg_ausmass_beispiele` |
 | [`GSVG/PvAusgleichszulage.lean`](AustrianLawLean/GSVG/PvAusgleichszulage.lean) | §§ 149 bis 151 GSVG (Ausgleichszulage: Anspruch, Richtsatz, Nettoeinkommen, Unterhalt, Partner), OGH RS0119112 | `gsvg_az_partner_hbg`, `gsvg_az_anspruch_faelle`, `gsvg_az_richtsaetze` |
@@ -3170,6 +3172,7 @@
 | [`GSVG/UebergangLeistung.lean`](AustrianLawLean/GSVG/UebergangLeistung.lean) | §§ 251 bis 306 GSVG | `anrechnung_266`, `kinderzuschuss_259_beispiele`, `witwen_304_grenze` |
 | [`GSVG/UebergangPension.lean`](AustrianLawLean/GSVG/UebergangPension.lean) | §§ 238 bis 245, 247 GSVG | `gsvg_altleistung_bleibt`, `gsvg_antrag_ab_monatserstem` |
 | [`GSVG/UebergangPflicht.lean`](AustrianLawLean/GSVG/UebergangPflicht.lean) | §§ 273, 274, 276, 291, 306 GSVG, VwGH Ro 2014/08/0059, Ra 2021/08/0085 | `kommanditist_stichtag`, `pension_aendert_nichts_273`, `kvVertrag_beispiele` |
+| [`GSVG/UebergangSchluss.lean`](AustrianLawLean/GSVG/UebergangSchluss.lean) | §§ 373, 375, 378, 383, 406, 411 GSVG, § 120 Abs 7 und § 27g GSVG (Vorfassungen), OGH RS0134147 | `gsvg_383_bonus`, `gsvg_378_rahmenfrist`, `gsvg_406_alte_pension`, `gsvg_27g_jahre` |
 | [`GSVG/UebergangSpaet.lean`](AustrianLawLean/GSVG/UebergangSpaet.lean) | §§ 313, 318 GSVG, § 298 Abs 7 GSVG | `wahlrecht_stichtag`, `witwen313_stichtage` |
 | [`GSVG/UebergangVersicherung.lean`](AustrianLawLean/GSVG/UebergangVersicherung.lean) | §§ 232 bis 237, 246, 248, 249 GSVG | `gsvg_ausscheiden_quartal`, `gsvg_vereinbarung_unwirksam` |
 | [`GSVG/Verfahren.lean`](AustrianLawLean/GSVG/Verfahren.lean) | §§ 194 bis 194b GSVG, §§ 361, 362, 367 ASVG (Fassung 2013), § 414 ASVG | `gsvg_kein_senat`, `gsvg_sperre_ohne_ausnahmen` |

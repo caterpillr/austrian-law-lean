@@ -2230,6 +2230,7 @@ FRAGEN_GRUPPE = {
     "GewerblichVerfahren": 2,  # AustrianLawLean/Fragen/GewerblichVerfahren.lean (GSVG §§ 194 bis 249)
     "GewerblichUebergang": 2,  # AustrianLawLean/Fragen/GewerblichUebergang.lean (GSVG §§ 251 bis 306)
     "GewerblichAltfaelle": 2,  # AustrianLawLean/Fragen/GewerblichAltfaelle.lean (GSVG §§ 307 bis 372a)
+    "GewerblichSchluss": 2,  # AustrianLawLean/Fragen/GewerblichSchluss.lean (GSVG §§ 373 bis 430)
     "Langzeitpension": 2,  # AustrianLawLean/Fragen/Langzeitpension.lean (ASVG §§ 607, 617)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
