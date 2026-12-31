@@ -15,8 +15,8 @@ namespace AustrianLawLean.Fragen.ZulassungVoraussetzungen
 open AustrianLawLean.Grundlagen.Fristende (argKalender)
 
 open UG.Zulassung in
-/-- **Frage:** Sie sind Staatsangehörige Österreichs oder eines EU- oder EWR-Staates und wollen an einer öffentlichen Universität in
-    Österreich ein Bachelorstudium ohne Aufnahmeverfahren beginnen. Reicht es, sich am 8. September 2026 anzumelden?
+/-- **Frage:** Sie haben die Staatsangehörigkeit Österreichs oder eines EU- oder EWR-Staates und wollen an einer
+    öffentlichen Universität in Österreich ein Bachelorstudium ohne Aufnahmeverfahren beginnen. Reicht es, sich am 8. September 2026 anzumelden?
     **Antwort:** Nein. Die allgemeine Zulassungsfrist endet am 5. September, einem Samstag, und bis Montag ist offen, ob
     das Ende rückt (§ 61 Abs 1 UG). Antrag und Beiträge müssen beide in der Frist liegen. Die Nachfrist bis 31. Oktober
     gibt es nur, wenn Sie die Matura oder das negative Ergebnis eines Aufnahmeverfahrens oder einer Studieneingangsphase
@@ -50,12 +50,13 @@ theorem frage_jus_ohne_latein :
 open UG.Universitaetsreife in
 /-- **Frage:** Brauchen Sie die Matura, um an einer öffentlichen Universität in Österreich ein Bachelor- oder
     Diplomstudium zu beginnen?
-    **Antwort:** Nein, auch die Studienberechtigungsprüfung für die Gruppe des Studiums oder ein mindestens dreijähriges
-    abgeschlossenes Studium an einer anerkannten Einrichtung weisen die allgemeine Universitätsreife nach (§ 64 Abs 1
-    UG). Zur Prüfung wird zugelassen, wer keine Reifeprüfung hat, mindestens 20 ist, die nötige Vorbildung nachweist und
+    **Antwort:** Nein, auch die Berufsreifeprüfung, die Studienberechtigungsprüfung für die Gruppe des Studiums oder ein
+    mindestens dreijähriges abgeschlossenes Studium an einer anerkannten Einrichtung weisen die allgemeine
+    Universitätsreife nach (§ 64 Abs 1 UG). Zur Studienberechtigungsprüfung wird zugelassen, wer keine Reifeprüfung hat, mindestens 20 ist, die nötige Vorbildung nachweist und
     die EU- oder EWR-Staatsangehörigkeit oder die Zugehörigkeit zu einer Personengruppe hat (§ 64a UG). Besondere Reife,
     Sprache und ein Aufnahmeverfahren kommen dazu. -/
 theorem frage_studium_ohne_matura :
+    reifeDurchUrkunde .bachelorOderDiplom .reifezeugnis = .ja ∧
     reifeDurchUrkunde .bachelorOderDiplom (.studienberechtigung true) = .ja ∧
     reifeDurchUrkunde .bachelorOderDiplom (.postsekundaerAbschluss 3 180 true) = .ja ∧
     studienberechtigungZulassung true true 20 .ja true = .ja ∧

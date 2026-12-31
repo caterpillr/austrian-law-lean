@@ -51,6 +51,8 @@ Tage bis Montag offen.
   das Ende. Für Bachelor und Diplom steht das Ende im Gesetz (Satz 4), für Master und Doktorat ist es Eingabe.
 * Der Tag einer Fortsetzungsmeldung ist der Tag der Einzahlung (§ 8 Abs 2 UHSBV) oder, wenn nichts einzuzahlen ist,
   der Meldung; studienrechtliche Unzulässigkeit (Satz 1 am Ende) und Universitätslehrgänge bleiben außer Betracht.
+  Die Einzahlung wirkt nur an der Universität, auf deren Konto sie ging; an einer anderen ist die Fortsetzung eigens
+  zu melden, außer bei gemeinsam eingerichteten Studien (§ 8 Abs 3 UHSBV). Gerechnet wird je Universität.
 * Die Personengruppen der Personengruppenverordnung 2018 (etwa fünf Jahre Hauptwohnsitz in Österreich vor dem
   ersten Antrag, anerkannte Flüchtlinge) sind eine Eingabe.
 
@@ -294,10 +296,11 @@ def meldungWirktBis (jahr : Nat) : Semesterart → Datum
   | .winter => ⟨jahr + 1, 3, 31⟩
   | .sommer => ⟨jahr + 1, 10, 31⟩
 
-/-- § 62 Abs 1 und 2 mit § 8 Abs 2 UHSBV: Ist die Fortsetzung rechtzeitig gemeldet und wirksam? `tag` ist der Tag
-    der ordnungsgemäßen Einzahlung des vorgeschriebenen Betrags (sie bewirkt die Meldung) bzw., wenn nichts
-    einzuzahlen ist, der Meldung; die Beträge und ihr Eingang rechnet `UG.Studienbeitrag.meldungWirksam` (bis zum
-    Stichtag). Im ersten Semester offen. -/
+/-- § 62 Abs 1 und 2 mit § 8 Abs 2 UHSBV: Ist die Fortsetzung an dieser Universität rechtzeitig gemeldet und wirksam?
+    `tag` ist der Tag der ordnungsgemäßen Einzahlung des vorgeschriebenen Betrags auf ihr Konto (sie bewirkt die
+    Meldung). Ist nichts einzuzahlen oder wurde an einer anderen Universität eingezahlt (§ 8 Abs 3), ist es der Tag der
+    Meldung. Die Beträge und ihr Eingang rechnet `UG.Studienbeitrag.meldungWirksam` (bis zum Stichtag). Im ersten
+    Semester offen. -/
 def fortsetzungRechtzeitig (k : Fristkalender) (ersteSemester : Bool) (jahr : Nat) (s : Semesterart) (tag : Datum)
     (sb : UG.Studienbeitrag.Ergebnis) (erlassGewaehrt oehEingelangt sbEingelangt : Bool) (oeh : HSG.Beitrag.Pflicht) :
     Wertung :=

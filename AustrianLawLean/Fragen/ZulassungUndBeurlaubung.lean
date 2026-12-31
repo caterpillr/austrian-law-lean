@@ -22,7 +22,8 @@ open UG.Zulassung UG.Studienbeitrag in
     **Antwort:** Nein. Die Fortsetzung ist bis 31. März zu melden (§ 62 Abs 1 UG), und die ordnungsgemäße Einzahlung
     der Beiträge gilt als Meldung (§ 8 Abs 2 UHSBV). Wer die Meldung unterlässt, verliert die Zulassung (§ 68 Abs 1
     Z 2 UG). Solange der ÖH-Beitrag und ein allfälliger Studienbeitrag nicht eingelangt sind, ist die Meldung
-    unwirksam (§ 62 Abs 2 UG). -/
+    unwirksam (§ 62 Abs 2 UG). An einer anderen Universität ist die Fortsetzung eigens zu melden, außer bei einem
+    gemeinsam eingerichteten Studium (§ 8 Abs 3 UHSBV). -/
 theorem frage_meldung_fortsetzung :
     meldungRechtzeitig argKalender false 2026 .sommer ⟨2027, 3, 31⟩ = .ja ∧
     meldungRechtzeitig argKalender false 2026 .sommer ⟨2027, 4, 2⟩ = .nein ∧
@@ -44,8 +45,8 @@ theorem frage_beurlaubung_zivildienst :
   decide +kernel
 
 open UG.Beurlaubung in
-/-- **Frage:** Sie studieren an einer öffentlichen Universität in Österreich, und Ihr Kind braucht seit November plötzlich viel Betreuung. Können Sie sich noch für dieses
-    Semester beurlauben lassen?
+/-- **Frage:** Sie studieren an einer öffentlichen Universität in Österreich, und Ihr Kind braucht seit November
+    plötzlich viel Betreuung. Können Sie sich noch für dieses Semester beurlauben lassen?
     **Antwort:** Das ist offen. Während des Semesters geht es wegen Betreuungspflichten nur, wenn der Grund
     unvorhergesehen und unabwendbar eingetreten ist (§ 67 Abs 2 Z 2 UG). Ob das so ist, hängt von den
     Umständen ab. Ist es so, ist der Antrag noch rechtzeitig, sonst nicht. -/
@@ -83,8 +84,8 @@ theorem frage_zulassung_erloschen :
   decide +kernel
 
 open UG.Beurlaubung in
-/-- **Frage:** Ihre Zulassung an einer öffentlichen Universität in Österreich ist erloschen, weil Sie auch beim letzten Antritt durchgefallen sind. Können Sie darüber
-    einen Bescheid verlangen?
+/-- **Frage:** Ihre Zulassung an einer öffentlichen Universität in Österreich ist erloschen, weil Sie auch beim
+    letzten Antritt durchgefallen sind. Können Sie darüber einen Bescheid verlangen?
     **Antwort:** Ja, das Rektorat hat auf Antrag einen Feststellungsbescheid zu erlassen (§ 68 Abs 3 UG). Dasselbe gilt
     beim negativen Praktikum im Lehramt und an Kunstuniversitäten bei einer Satzungsregel. Für die anderen Gründe lässt
     das Modell das offen. Haben Sie die Frist der Mindeststudienleistung versäumt, hilft keine Wiedereinsetzung, weil
