@@ -470,6 +470,7 @@ import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
 import AustrianLawLean.Alltagsfristen.GutsAngG
+import AustrianLawLean.Alltagsfristen.GVBGTirol
 import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.HeimAufG
@@ -501,6 +502,7 @@ import AustrianLawLean.Alltagsfristen.OoeAbgG
 import AustrianLawLean.Alltagsfristen.OoeBeamteG
 import AustrianLawLean.Alltagsfristen.OoeHSchG
 import AustrianLawLean.Alltagsfristen.OoeLuftEG
+import AustrianLawLean.Alltagsfristen.OoeRGV
 import AustrianLawLean.Alltagsfristen.OoeVaeKG
 import AustrianLawLean.Alltagsfristen.OoeVergRSG
 import AustrianLawLean.Alltagsfristen.RPflG
@@ -1266,6 +1268,7 @@ import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
 import AustrianLawLean.Betraege.MusThG
+import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
 import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
