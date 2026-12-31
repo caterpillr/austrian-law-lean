@@ -48,7 +48,7 @@ Fristen festlegen, müssen auch diese eingehalten werden.“
 
 Die geprüfte Fassung gilt seit 17. März 2017 (`geltungsbeginn`). Für einen Eingang vor diesem Tag
 ist die Antwort `offen`, weil die frühere Fassung hier nicht gelesen ist. § 9 Abs 3 und 4 nennen
-Fassungen einzelner Absätze: § 4 Abs 1, Abs 2 Z 4 lit a und b, Abs 3 Z 1 und Abs 10 aus LGBl. Nr. 39/2013;
+Fassungen einzelner Absätze: § 4 Abs 1, Abs 2 Z 4 lit a und b, Abs 3 Z 1 und 3 und Abs 10 aus LGBl. Nr. 39/2013;
 § 4 Abs 2 Z 4 und 5, Abs 3 Z 3 und Abs 8 aus LGBl. Nr. 10/2017 (Kundmachung am 16. März 2017, in Kraft
 am folgenden Tag). § 4 Abs 2 Z 1 bis 3 nennt § 9 nicht; das Modell nimmt die Gesamtfassung des RIS
 (`LBG40018752`) ab 17. März 2017 als Ganzes, ohne die Herkunft der einzelnen Absätze nachzulesen.
@@ -67,15 +67,15 @@ Zu diesem Gesetz liegt im RIS keine Entscheidung vor (Vwgh, Lvwg, Vfgh; Suche na
 * **Die Grundfrist ist drei Monate, die Verlängerung hängt an Tatsachen** (`dauerMonate`): Keine der
   Verlängerungen kürzt die Grundfrist; `bgldnotifg_verlaengerung_ueber_grundfrist` zeigt, dass jede Verlängerung
   länger ist als drei Monate.
-* **Nein nur vor dem frühesten Ende, ja nur nach dem spätesten** (`bgldnotifg_ja_nur_nach_spaetem_ende`,
-  `bgldnotifg_nein_nur_vor_fruehestem_ende`): Ein Erlass vor dem frühesten Ende ist ohne Ausnahme nach Abs 4 nie
-  zulässig, und ein Erlass nach dem spätesten Ende ist es immer, wenn keine Ausnahme die Lage anders setzt.
+* **Der Vergleich mit den Enden** (`bgldnotifg_ja_nur_nach_spaetem_ende`,
+  `bgldnotifg_nein_nur_vor_fruehestem_ende`): Der Helfer `erlassVorEnde` sagt `ja` nur nach dem spätesten und
+  `nein` nur vor dem frühesten Ende. `erlassenZulaessig` setzt davor den Geltungsbeginn (`offen`) und die Ausnahme.
 * **Ein Feiertag am Ende verschiebt nur in der Lesart** (Beispiel `beispielSamstagPfingsten`): Das
   rechnerische Ende 15. Mai 2027 fällt auf einen Samstag, der Pfingstmontag 17. Mai 2027 ist frei, das
   verschobene Ende ist Dienstag, der 18. Mai 2027. Vom 15. bis zum 18. Mai ist die Antwort `offen`,
   das ist die Aussage des Modells, nicht des Gesetzes.
-* **Keine Ausnahme heißt nicht „erlaubt“**: Wer die Ausnahme nach Abs 4 nicht kennt, bekommt `offen`
-  statt `ja` (`ausnahme := .offen`).
+* **Unbekannte Ausnahme**: Bei `ausnahme := .offen` ist die Antwort bis zum Ende der Frist `offen` (vor dem Ende
+  einer anderen Frist `nein`), nach dem Ende `ja`.
 
 ## Nicht modelliert
 
@@ -89,10 +89,8 @@ Zu diesem Gesetz liegt im RIS keine Entscheidung vor (Vwgh, Lvwg, Vfgh; Suche na
   Eingabe `andereFrist` ein; ihr Inhalt ist nicht gelesen. Eine Ausnahme nach Abs 4 hebt nur die Fristen des
   Gesetzes auf, nicht eine andere Frist nach Abs 10.
 * § 4 Abs 6 (Z 4 und 5 gelten nicht für freiwillige Vereinbarungen): Eingabe, nicht erzwungen.
-* **Offen (nicht modelliert):** Neben dem gewählten Verlängerungsgrund kann ein zweiter eingetreten sein (etwa
-  eine ausführliche Stellungnahme neben einer Absicht der Kommission). Das Modell kennt nur einen Grund; ob
-  nach einem vorzeitigen Ende eine Frist weiterläuft, ist hier nicht entschieden. Ebenso nicht entschieden: ob der
-  Entwurf notifikationspflichtig ist (§ 1 Abs 2 und 3, § 3 Abs 4 schließen Fälle aus); die Eingabe setzt es voraus.
+* **Offen (nicht modelliert):** Ob der Entwurf notifikationspflichtig ist (§ 1 Abs 2 und 3, § 3 Abs 4 schließen
+  Fälle aus); die Eingabe setzt es voraus.
 * § 5 (Zuständigkeit), § 6 (Verfahren im Landtag; Abs 3 verlangt, dass der Landtag vor Ablauf der
   Frist des § 4 nicht beschließt): dieselbe Frist, im Modell nicht gesondert als Beschluss gerechnet.
 * § 7 (eigener Wirkungsbereich), § 8 (Kundmachung des endgültigen Wortlauts), § 9 (Inkrafttreten; die
@@ -118,7 +116,7 @@ inductive Ausloeser where
   | vereinbarung
   /-- § 4 Abs 2 Z 3: alle übrigen Fälle, ausführliche Stellungnahme in der Dreimonatsfrist. -/
   | sonstAusfuehrlich
-  /-- § 4 Abs 2 Z 4: Absicht der Kommission (lit a) oder Vorschlag schon vorgelegt (lit b), innerhalb der Dreimonatsfrist. -/
+  /-- § 4 Abs 2 Z 4: Absicht der Kommission (lit a, nur technische Spezifikationen und sonstige Vorschriften) oder Vorschlag schon vorgelegt (lit b), innerhalb der Dreimonatsfrist. -/
   | kommissionAbsicht
   /-- § 4 Abs 2 Z 5: gemeinsamer Standpunkt des Rates innerhalb der Frist nach Z 4; Z 4 muss vorher eingetreten sein (Eingabe). -/
   | ratStandpunkt
@@ -142,12 +140,33 @@ def vorzeitigMoeglich : Ausloeser → Bool
 /-- Geltungsbeginn der geprüften Fassung von § 4 (`LBG40018752`, 17. März 2017). -/
 def geltungsbeginn : Datum := ⟨2017, 3, 17⟩
 
+/-- Eine neben dem Verlängerungsgrund fristgerecht abgegebene ausführliche Stellungnahme (§ 4 Abs 2 Z 1 bis 3).
+    Abs 3 beendet nur die Fristen nach Z 4 und 5 vorzeitig, diese Frist läuft weiter. -/
+inductive Stellungnahme where
+  | keine
+  /-- Z 1: Vorschrift betreffend Dienste. -/
+  | dienste
+  /-- Z 2: beabsichtigte freiwillige Vereinbarung. -/
+  | vereinbarung
+  /-- Z 3: alle übrigen Fälle. -/
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- Monate ab dem Eingang, die die Stellungnahme allein trägt; ohne Stellungnahme bleibt die Grundfrist von drei Monaten. -/
+def Stellungnahme.monate : Stellungnahme → Nat
+  | .keine => 3
+  | .dienste => 4
+  | .vereinbarung => 4
+  | .sonst => 6
+
 /-- Die Tatsachen und Wertungen eines Notifikationsfalls. Alle Felder sind Pflicht, es gibt keine Voreinstellung. -/
 structure Lage where
   /-- Eingang der Notifikation bei der Europäischen Kommission (Tatsache, vom Bund bestätigt). -/
   eingang : Datum
   /-- Der eingetretene Verlängerungsgrund (Tatsache). -/
   ausloeser : Ausloeser
+  /-- Eine daneben fristgerecht abgegebene ausführliche Stellungnahme (Tatsache); `keine`, wenn es keine gibt. -/
+  stellungnahme : Stellungnahme
   /-- Tag der Mitteilung der Kommission, die die Frist vorzeitig beendet (§ 4 Abs 3); `none`: keine Mitteilung. -/
   vorzeitig : Option Datum
   /-- Liegt ein Fall des § 4 Abs 4 vor, in dem der Stillhalt nicht gilt? (Wertung, Eingabe) -/
@@ -176,9 +195,12 @@ def endenBereich (l : Lage) : Datum × Datum :=
     match vorzeitigesEnde l with
     | some v => (v, v)
     | none => (rechnerischesEnde l, Fristende.fristendeAvg33 (rechnerischesEnde l))
+  -- Grundfrist bzw. daneben laufende Stellungnahme-Frist: sie wird von einem vorzeitigen Ende nicht berührt.
+  let d := l.eingang.plusMonate l.stellungnahme.monate
+  let mit_ : Datum × Datum := (maxDatum basis.1 d, maxDatum basis.2 (Fristende.fristendeAvg33 d))
   match l.andereFrist with
-  | some a => (maxDatum basis.1 a, maxDatum basis.2 a)
-  | none => basis
+  | some a => (maxDatum mit_.1 a, maxDatum mit_.2 a)
+  | none => mit_
 
 /-- Der Erlass am Tag `tag` bei den Enden `(frueh, spaet)`: vor dem frühesten Ende `nein`, nach dem spätesten `ja`,
     dazwischen `offen`. -/
@@ -199,7 +221,11 @@ def erlassenZulaessig (l : Lage) (tag : Datum) : Grundlagen.Wertung.Wertung :=
       | none => .ja
       | some a => erlassVorEnde (a, a) tag)
     | .nein => p
-    | .offen => if p = .ja then .ja else .offen
+    | .offen =>
+      if p = .ja then .ja
+      else match l.andereFrist with
+        | some a => if erlassVorEnde (a, a) tag = .nein then .nein else .offen
+        | none => .offen
 
 theorem bgldnotifg_verlaengerung_ueber_grundfrist (a : Ausloeser) (h : a ≠ .keiner) :
     dauerMonate .keiner < dauerMonate a := by
@@ -228,21 +254,21 @@ theorem bgldnotifg_ja_nur_nach_spaetem_ende (fs : Datum × Datum) (tag : Datum)
 
 /-- Beispiel: Grundfrist, Eingang am 15. Jänner 2027. Rechnerisches Ende 15. April 2027 (Donnerstag, kein Feiertag). -/
 def beispielGrundfrist : Lage :=
-  { eingang := ⟨2027, 1, 15⟩, ausloeser := .keiner, vorzeitig := none, ausnahme := .nein, andereFrist := none }
+  { eingang := ⟨2027, 1, 15⟩, ausloeser := .keiner, stellungnahme := .keine, vorzeitig := none, ausnahme := .nein, andereFrist := none }
 
 /-- Beispiel: Grundfrist, Eingang am 15. Februar 2027. Rechnerisches Ende Samstag, 15. Mai 2027; Pfingstmontag ist
     17. Mai 2027, das verschobene Ende der Lesart ist Dienstag, 18. Mai 2027. -/
 def beispielSamstagPfingsten : Lage :=
-  { eingang := ⟨2027, 2, 15⟩, ausloeser := .keiner, vorzeitig := none, ausnahme := .nein, andereFrist := none }
+  { eingang := ⟨2027, 2, 15⟩, ausloeser := .keiner, stellungnahme := .keine, vorzeitig := none, ausnahme := .nein, andereFrist := none }
 
 /-- Beispiel: Kommission verzichtet am 1. Juni 2027 auf ihre Absicht (Z 4): die Frist endet vorzeitig, nicht verschoben. -/
 def beispielVorzeitig : Lage :=
-  { eingang := ⟨2027, 1, 15⟩, ausloeser := .kommissionAbsicht, vorzeitig := some ⟨2027, 6, 1⟩,
+  { eingang := ⟨2027, 1, 15⟩, ausloeser := .kommissionAbsicht, stellungnahme := .keine, vorzeitig := some ⟨2027, 6, 1⟩,
     ausnahme := .nein, andereFrist := none }
 
 /-- Beispiel: Eingang am 1. Juni 2016, also vor dem Geltungsbeginn der geprüften Fassung. -/
 def beispielAlteFassung : Lage :=
-  { eingang := ⟨2016, 6, 1⟩, ausloeser := .keiner, vorzeitig := none, ausnahme := .nein, andereFrist := none }
+  { eingang := ⟨2016, 6, 1⟩, ausloeser := .keiner, stellungnahme := .keine, vorzeitig := none, ausnahme := .nein, andereFrist := none }
 
 example : erlassenZulaessig beispielGrundfrist ⟨2027, 4, 14⟩ = .nein := by decide
 example : erlassenZulaessig beispielGrundfrist ⟨2027, 4, 15⟩ = .offen := by decide
@@ -257,5 +283,20 @@ example : erlassenZulaessig beispielVorzeitig ⟨2027, 6, 2⟩ = .ja := by decid
 example : erlassenZulaessig { beispielGrundfrist with ausnahme := .ja } ⟨2027, 4, 14⟩ = .ja := by decide
 example : erlassenZulaessig { beispielGrundfrist with ausnahme := .offen } ⟨2027, 4, 14⟩ = .offen := by decide
 example : erlassenZulaessig beispielAlteFassung ⟨2016, 12, 1⟩ = .offen := by decide
+
+/-- Beispiel: Verzicht der Kommission schon am 1. März 2027 bei Eingang am 15. Februar 2027: es bleibt die Dreimonatsfrist
+    mit Ende am Samstag, 15. Mai 2027, samt der Lesart zum Feiertag. -/
+def beispielFruehVerzichtet : Lage :=
+  { beispielSamstagPfingsten with ausloeser := .kommissionAbsicht, vorzeitig := some ⟨2027, 3, 1⟩ }
+
+example : erlassenZulaessig beispielFruehVerzichtet ⟨2027, 5, 14⟩ = .nein := by decide
+example : erlassenZulaessig beispielFruehVerzichtet ⟨2027, 5, 16⟩ = .offen := by decide
+example : erlassenZulaessig beispielFruehVerzichtet ⟨2027, 5, 19⟩ = .ja := by decide
+-- Daneben eine ausführliche Stellungnahme (sechs Monate): das vorzeitige Ende berührt sie nicht.
+example : erlassenZulaessig { beispielVorzeitig with stellungnahme := .sonst } ⟨2027, 6, 2⟩ = .nein := by decide
+example : erlassenZulaessig { beispielVorzeitig with stellungnahme := .sonst } ⟨2027, 7, 16⟩ = .ja := by decide
+-- Eine andere Frist steht auch bei offener Ausnahme fest.
+example : erlassenZulaessig { beispielGrundfrist with ausnahme := .offen, andereFrist := some ⟨2027, 6, 30⟩ } ⟨2027, 6, 29⟩ = .nein := by decide
+example : erlassenZulaessig { beispielGrundfrist with ausnahme := .offen, andereFrist := some ⟨2027, 6, 30⟩ } ⟨2027, 6, 30⟩ = .offen := by decide
 
 end AustrianLawLean.BgldNotifG

@@ -5240,7 +5240,7 @@
 | [`StmkLSRG/Landessanitaetsrat.lean`](AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean) | §§ 2, 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen` |
 | [`StmkLTGO/Beschluss.lean`](AustrianLawLean/StmkLTGO/Beschluss.lean) | GO Landtag Steiermark § 58, § 34 Abs 2, § 31 Abs 1: Beschluss, Ausschuss und Untersuchungsausschuss | `landtagGueltig`, `ausschussBeschlussfaehig`, `untersuchungsEinsetzbar` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
-| [`StmkNotifG/Stillhaltefrist.lean`](AustrianLawLean/StmkNotifG/Stillhaltefrist.lean) | § 4 Abs 1 und § 5 Abs 1 bis 5 Stmk. Notifikationsgesetz 2017 (Stillhaltefristen, Lesart zur Verschiebung) | `beschlussZulaessig`, `beispielWarenStellungnahme` |
+| [`StmkNotifG/Stillhaltefrist.lean`](AustrianLawLean/StmkNotifG/Stillhaltefrist.lean) | § 4 Abs 1 und § 5 Abs 1 und 3 bis 5 Stmk. Notifikationsgesetz 2017 (Stillhaltefristen, Lesart zur Verschiebung) | `beschlussZulaessig`, `beispielWarenStellungnahme` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Ergaenzung.lean`](AustrianLawLean/StmkOeffnV/Ergaenzung.lean) | § 1 Abs 1 bis 3 und § 10 Steiermärkische Öffnungszeitenverordnung 2008 | `stmk_suesswaren_voller_rahmen_ja`, `stmk_baeckerei_90_stunden_nein` |
