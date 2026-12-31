@@ -2419,6 +2419,7 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WohnbaufoerderungFoerderbar": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungFoerderbar.lean
     "FischereiPachtKtnSbg": 4,  # AustrianLawLean/Fragen/FischereiPachtKtnSbg.lean
+    "SalzburgNovellen2027": 4,  # AustrianLawLean/Fragen/SalzburgNovellen2027.lean
     "FischereiTirol": 4,  # AustrianLawLean/Fragen/FischereiTirol.lean
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
