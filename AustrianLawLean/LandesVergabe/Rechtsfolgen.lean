@@ -53,7 +53,10 @@ Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Ink
 * **Absehen und Aufhebung für die Zukunft (Abs 5):** Salzburg (Abs 2 und 6) und Kärnten im Oberschwellenbereich (Abs 2) nennen beim
   Absehen Abs 5 nicht; sind beide beantragt, ist das Ergebnis dort `offen`.
 * **Geldbuße in der Steiermark:** § 22 Abs 8 nennt nur das Absehen. Bei teilweiser Aufhebung stützt sich `ja` auf VwGH 2013/04/0046 X02
-  (Fassung 2012, **Analogie**); bei Aufhebung ab einem Zeitpunkt ist es `offen`.
+  (Fassung 2012, **Analogie**); bei Aufhebung ab einem Zeitpunkt ist es `offen`. Gegenlesart: VwGH Ra 2017/04/0005 hält unerheblich,
+  aus welchem Grund nicht für nichtig erklärt wurde; im Oberschwellenbereich verlangt Art 2d Abs 2 RL 89/665/EWG (Fassung 2014,
+  nach dem Richtlinientext gelesen) dann alternative Sanktionen nach Art 2e Abs 2 (Geldbuße oder kürzere Laufzeit). Ebenso in
+  Oberösterreich (§ 16 Abs 7).
 * **Welche Feststellungen gemeint sind:** Die Nichtigerklärung knüpft an die Feststellungen nach den Ziffern 3 bis 5 (K, Sbg, Bgld)
   bzw. 2 bis 4 (Stmk) an; ob eine solche vorliegt, setzt der Aufrufer voraus.
 * **Aufhebung nach Zeitpunkt (Abs 5):** Ist sie beantragt, entscheidet das Gericht nach Abwägung („kann“): `ermessen`.

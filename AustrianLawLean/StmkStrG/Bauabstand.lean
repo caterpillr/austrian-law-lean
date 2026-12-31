@@ -68,7 +68,7 @@ VwGH 2006/06/0230 betrifft die Straßengrenze und nennt § 24 nicht. Zum Gegenst
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p24/abs1/z1: Baufluchtlinie an Durchzugsstrecken nur, soweit festgesetzt; das Modell kennt keine Festsetzung
+* @nicht-modelliert 20000068/p24@LST40000930/abs1/z1: Baufluchtlinie an Durchzugsstrecken nur, soweit festgesetzt; das Modell kennt keine Festsetzung
 * **Baufluchtlinie (§ 24 Abs 1 Z 1):** Sie gilt nur an Durchzugsstrecken und nur, soweit sie festgesetzt ist; das Modell kennt keine
   Festsetzung.
 * **Straßenbegriffe (§ 7 Abs 1):** welche Straße Landesstraße oder Gemeindestraße ist, ist eine Tatsachenfrage; das Modell nimmt die
@@ -188,9 +188,9 @@ theorem beeintraechtigt_einmalig : Einmalig beeintraechtigtAusdruck := by
 
 /-- § 24 Abs 1 Z 2 und Z 3 mit der gebildeten Wertung ‚beeintraechtigt‘ (`ja`: Rücksichten werden beeinträchtigt). Innerhalb der sicheren Grenze entscheidet die Wertung;
     zwischen sicherer und äußerster Grenze hängt es von der Lesart ab (`lesartOffen`); außerhalb der äußersten Grenze gilt keine Zeile.
-    @key 20000068/p24/abs1/satz1
-    @key 20000068/p24/abs1/z2
-    @key 20000068/p24/abs1/z3 -/
+    @key 20000068/p24@LST40000930/abs1/satz1
+    @key 20000068/p24@LST40000930/abs1/z2
+    @key 20000068/p24@LST40000930/abs1/z3 -/
 def pruefeW (strasse : Strasse) (anlage : Anlage) (abstand : Nat) (beeintraechtigt : Wertung) : Ergebnis :=
   match sichereGrenze strasse anlage with
   | some g =>

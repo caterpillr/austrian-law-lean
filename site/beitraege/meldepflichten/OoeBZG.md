@@ -1,0 +1,2 @@
+## Bienen
+| Sie wollen in Oberösterreich einen Wanderbienenstand aufstellen. | Gemeinde des Aufstellungsplatzes | Pflicht: schriftlich, mindestens acht Tage vor der Zuwanderung, mit Zustimmung und Wanderbescheinigung. | Wanderimkerin oder Wanderimker | [§ 10 Oö. Bienenzuchtgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO12002432/LOO12002432.html) · [Modell](AustrianLawLean/OoeBZG/Wanderung.lean) |
