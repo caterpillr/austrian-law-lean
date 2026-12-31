@@ -3,7 +3,7 @@ import AustrianLawLean.GSVG.Beitragsgrundlage
 /-!
 # Pflichtversicherung und Beitragsgrundlage der Bäuerinnen und Bauern (§§ 2, 23 BSVG)
 
-Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. BSVG § 2 (`NOR40264412`), § 23 (`NOR40225019`);
+Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008431`. BSVG § 2 (`NOR40264412`), § 23 (`NOR40225019`);
 Verordnung BGBl. II Nr. 263/2025, Art. 1 § 5 (`NOR40272992`) und § 6 (`NOR40272993`). Die Fassungen von § 2 und
 § 23 ab 1. Jänner 2027 lauten im RIS gleich (Abfrage mit Stichtag 1. Jänner 2027); die Beitragssätze ab 2027 stehen in
 `BSVG.Beitrag`. Die Höchstbeitragsgrundlage kommt aus dem GSVG (`GSVG.Beitragsgrundlage`).
@@ -210,7 +210,8 @@ def hundertsaetze2026 : Hundertsaetze :=
   ⟨2663301, 2959227, 2404369, 1664569, 1350148, 998743, 739809, 554858, 425390⟩
 
 /-- Ein Hundertsatz, mit der Aufwertungszahl (`az`, Tausendstel) vervielfacht und auf fünf Dezimalstellen
-    gerundet (§ 23 Abs 2 letzter Satz; kaufmännisch, Annahme). -/
+    gerundet (§ 23 Abs 2 letzter Satz; kaufmännisch, Annahme).
+    @key p23/abs2/s1/satz2 -/
 def aufwerten (h az : Nat) : Nat := (h * az + 500) / 1000
 
 /-- Die Hundertsätze 2027: die von 2026, vervielfacht mit der Aufwertungszahl 2027 (Parameter `az`; seit
@@ -239,7 +240,9 @@ def vwRoh (hs : Hundertsaetze) (e : Nat) : Nat :=
 
 /-- Der Versicherungswert (§ 23 Abs 2 BSVG) in Cent aus dem Einheitswert `ew` in Euro: Satz 1 für die ersten
     5 000 Euro, danach je Stufe der Satz ihres Bereiches (Lesart, siehe Annahme 2); einmal kaufmännisch auf Cent
-    gerundet. -/
+    gerundet.
+    @key p23/abs2/satz1
+    @key p23/abs2/satz3 -/
 def versicherungswert (hs : Hundertsaetze) (ew : Nat) : Nat := vwRoh hs (abrunden100 ew)
 
 /-- Die Mindestbeitragsgrundlage in der Kranken- und Pensionsversicherung (§ 23 Abs 10 lit a sublit aa) 2026: der
