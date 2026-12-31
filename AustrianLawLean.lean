@@ -3233,6 +3233,7 @@ import AustrianLawLean.Fragen.SozialhilfeNiederoesterreichVerfahren
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.SozialhilfeOoe
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
+import AustrianLawLean.Fragen.Sozialunterstuetzung2
 import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.SozialversicherungSchein
@@ -5854,6 +5855,7 @@ import AustrianLawLean.SbgStrG.Benuetzung
 import AustrianLawLean.SbgStrG.Einmuendungen
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgStrG.Genossenschaft
+import AustrianLawLean.SbgSUVW.Wohnen
 import AustrianLawLean.SbgUIG.Umweltinformation
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung
@@ -7444,6 +7446,7 @@ import AustrianLawLean.VbgPFG.Wahl
 import AustrianLawLean.VbgSFG.Fristen
 import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
+import AustrianLawLean.VbgSKZG.Zuschuss
 import AustrianLawLean.VbgSpekVG.Gesetz
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Benuetzung
