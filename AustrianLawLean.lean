@@ -2547,6 +2547,7 @@ import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
 import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungen
 import AustrianLawLean.Fragen.Berufsjaeger
+import AustrianLawLean.Fragen.BerufsjaegerWildschaden
 import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
@@ -4573,6 +4574,7 @@ import AustrianLawLean.KrntTBWG.Voraussetzungen
 import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.KrntWegfreiheitG.Wegfreiheit
 import AustrianLawLean.KrntWFG.Foerderung
+import AustrianLawLean.KrntWSFG.Fonds
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
@@ -6232,6 +6234,7 @@ import AustrianLawLean.StmkAWG.Tatbestaende
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBaumSchG.Schutz
 import AustrianLawLean.StmkBauprodG.Strafen
+import AustrianLawLean.StmkBJPG.Zulassung
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkBuG.Betrieb
 import AustrianLawLean.StmkBZG.Bienenstand
