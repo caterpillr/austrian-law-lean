@@ -1,7 +1,8 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Inländer nach dem Devisengesetz 2004 (§ 1 Abs 1 Z 11 und Z 12)
+# Inländer nach dem Devisengesetz 2004 (§ 1 Abs 1 Z 11)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -18,16 +19,19 @@ Zitat (Wortlaut, RIS):
   als drei Monate, wenn der Stichtag nach dem Tag liegt, an dem drei Monate ab `beginn` vollendet sind
   (`Datum.plusMonate beginn 3`, Klemmregel: am Monatsende endet ein Monat am letzten Tag des Zielmonats). Gegenlesart:
   Tage statt Monate (dann fällt die Grenze auf eine andere Zahl).
-* **Stichtag (Lesart):** Die Eigenschaft gilt für einen Stichtag. Ein Aufenthalt, der am Stichtag noch keine drei Monate
-  gedauert hat, aber später länger dauern wird, ist an diesem Stichtag kein Inlandsaufenthalt im Sinne der Z 11; das
-  Modell sagt für einen späteren Stichtag dann ja.
-* **Aufenthalt als Beginn (Eingabe):** Der Beginn des Aufenthalts im Inland ist eine Tatsache (`none`, wenn kein
-  Aufenthalt im Inland besteht).
+* **Stichtag und Prognose (Lesart):** Die Eigenschaft gilt für einen Stichtag. Der Wortlaut „sich länger als drei Monate
+  … aufhalten“ lässt auch eine Prognose zu (der Aufenthalt wird länger dauern). Das Modell verlangt dagegen, dass der
+  Aufenthalt am Stichtag schon länger als drei Monate gedauert hat; vor diesem Tag ist die Antwort also nein, auch
+  wenn der Aufenthalt später länger dauert. Gegenlesart: Prognose, dann ist die Antwort schon am ersten Tag ja.
+  Beispiel: Aufenthalt ab 11. Jänner 2027, am 11. April 2027 nein, am 12. April 2027 ja (Satz `drei_monate_grenze`).
+* **Aufenthalt als Beginn (Eingabe):** Der Beginn ist der Tag des ununterbrochenen, am Stichtag noch andauernden
+  Aufenthalts im Inland (`none`, wenn kein solcher Aufenthalt besteht). Unterbrechungen sind nicht modelliert.
 
 ## Nicht modelliert
 
 * Juristische Personen und Personengesellschaften (Schlussteil der Z 11): nicht Teil dieses Moduls.
-* Die Ausnahme für Drittstaaten (Z 14) und die übrigen Begriffe des § 1: nicht hier.
+* Die übrigen Begriffe des § 1 (zum Beispiel Drittstaat in Z 14): nicht hier. Ausländer (Z 12) ist hier nicht
+  eigens definiert; es ist die Verneinung von Inländer.
 * Wohnsitz (Begriff des § 1 Abs 1 Z 11, Eingabe als Tatsache) wird nicht geprüft.
 
 ## Geltungsbeginn
