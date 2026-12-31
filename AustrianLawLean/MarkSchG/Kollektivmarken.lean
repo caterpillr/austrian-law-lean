@@ -45,7 +45,7 @@ Abfragen `ris.py judikatur "MSchG §N"` mit `--gericht Justiz`, je 31. Dezember 
 
 ### Klagebeitritt des Berechtigten
 
-**Art:** Unionsrecht. **Wortlaut:** § 67 sagt nichts dazu. **Rechtsprechung:** keine gefunden. **Modell:** Art 34 Abs 1 mit Art 25 Abs 4 der Richtlinie (EU) 2015/2436 lässt jeden zur Benutzung Berechtigten einer Klage des Verbands beitreten, um eigenen Schaden zu ersetzen zu verlangen; nicht gerechnet.
+**Art:** Unionsrecht. **Wortlaut:** § 67 sagt nichts dazu. **Rechtsprechung:** keine gefunden. **Modell:** Art 34 Abs 1 mit Art 25 Abs 4 der Richtlinie (EU) 2015/2436 lässt jeden zur Benutzung Berechtigten einer Klage des Verbands beitreten, um Ersatz des eigenen Schadens zu verlangen; nicht gerechnet.
 
 ### § 66 ohne „über Antrag“
 
