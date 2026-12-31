@@ -57,7 +57,7 @@ das Vorgängergesetz; sie gelten für das neue Gesetz nur als Analogie.
 * **Kinderzuschuss: die Obergrenze hat keine Folge im Text (`kinderzuschussGrenze`):** § 42 sagt nur, was nicht übersteigen darf,
   nicht, wie gekürzt wird. Die Lesarten „Rente ohne Zusatzrente“ und „Rente mit Zusatzrente“ gehen auseinander; `ja` nur, wenn beide
   innerhalb der Bemessungsgrundlage bleiben, sonst `offen`.
-* **Versehrtengeld tritt an die Stelle der Rente (`anspruch`, Eingabe `versehrtengeldStattRente`):** Nach § 44 Abs 1 ist „an Stelle der Versehrtenrente (§ 39) Versehrtengeld zu gewähren“, wenn die Minderung am 90. Tag mindestens 20 v. H. beträgt und voraussichtlich nicht länger als ein Jahr dauert. Das Modell rechnet § 44 nicht; es nimmt die Aussage, ob Versehrtengeld gebührt, als Eingabe. Ja ergibt für die Rente `nein`, offen `offen`.
+* **Versehrtengeld tritt an die Stelle der Rente (`anspruch`, Eingabe `versehrtengeldStattRente`):** § 44 Abs 1: „An Stelle der Versehrtenrente (§ 39) ist Versehrtengeld zu gewähren“, wenn die Minderung am 90. Tag mindestens 20 v. H. beträgt und voraussichtlich nicht länger als ein Jahr dauert. Das Modell rechnet § 44 nicht; es nimmt die Aussage, ob Versehrtengeld gebührt, als Eingabe. Ja ergibt für die Rente `nein`, offen `offen`.
 * **Voraussetzung der Zusatzrente:** § 41 Abs 1 verlangt einen zustehenden Rentenanspruch. `schwerversehrt`, `zusatzrente` und `kinderzuschussJeKind` prüfen ihn nicht; der Aufrufer muss ihn vorher prüfen.
 * **Stichtag 1. Oktober 2026 (`anspruchNeu`):** § 82 Abs 1 setzt das Gesetz mit 1. Oktober 2026 in Kraft. Eine Übergangsregel für Unfälle
   davor fehlt (§ 82 Abs 3 betrifft nur Verfahren nach dem alten § 87a). Das Modell gibt daher für Ereignisse vor dem Stichtag `offen` aus,

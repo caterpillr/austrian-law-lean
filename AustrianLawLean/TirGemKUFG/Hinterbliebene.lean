@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Gesamtfassung des Gemeindebeamten-Kranken- und Unfallfürsorgegesetzes 2026 (Tirol, LGBl. Nr. 71/2026, Gesetzesnummer 20001069; RIS-Abkürzung „GKUFG 2026“), Abruf für den
 31. Dezember 2026; das Gesetz tritt am 1. Oktober 2026 in Kraft (§ 82 Abs 1 `LTI40055805`). Dokumentnummern: § 46 `LTI40055769`,
 § 47 `LTI40055770`, § 48 `LTI40055771`, § 49 `LTI40055772`, § 50 `LTI40055773`, § 51 `LTI40055774`.
-Für Ereignisse vor dem 1. Oktober 2026 gibt es keine Übergangsregel (§ 82 Abs 3 betrifft nur Verfahren nach dem alten § 87a); die
+Für Ereignisse vor dem 1. Oktober 2026 gibt es keine Übergangsregel (§ 82 Abs 3 betrifft nur Verfahren nach dem alten § 87a).
 Das Inkrafttreten prüft nur `witwenAnspruchNeu` (Eingabe); die übrigen Funktionen setzen einen Todesfall ab dem
 1. Oktober 2026 voraus (siehe `## Geltungsbeginn`).
 

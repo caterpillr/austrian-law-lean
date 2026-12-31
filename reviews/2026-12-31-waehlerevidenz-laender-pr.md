@@ -71,10 +71,10 @@ Fragen zu Unionsbürgern, zehn Jahren, Beschwerde und Bauschbetrag.
 |---|---|
 | 1 | Behoben: `ehemaligeAufnahme` antwortet `offen`, wenn Alter oder Wahlrecht nicht feststehen oder fehlen; Kopf berichtigt, Satz `ehemalige_ausgeschlossen_offen`. |
 | 2 | Behoben: Beide Fragen fragen nur nach der Altersvoraussetzung und nennen § 2 Abs 2. |
-| 3 | Nicht geändert: Dass § 17 VwGVG die Verschiebung für die Beschwerde nach dem Landesgesetz anordnet, ist an der Quelle nicht geprüft; `offen` bleibt als vorsichtige Antwort. |
+| 3 | Behoben: § 17 VwGVG und VwGH Fr 2025/20/0024 stehen schon in `VwGVG/Beschwerde.lean`; die Beschwerdefrist rückt auf den nächsten Werktag. Für die Entscheidungsfrist (§ 6 Abs 5) bleibt die Verschiebung `offen`. |
 | 4 | Behoben: § 6 Abs 5 gilt seit 1. Jänner 2014 (§ 15 Abs 3); Stichtag und Kopf berichtigt. |
 | 5 | Mit 4 erledigt: Der Frühjahr-2020-Zweig ist erreichbar. |
-| 6 | Behoben: Satz `beschwerde_samstag_offen`. |
+| 6 | Behoben: Sätze `beschwerde_samstag_verschoben` und `entscheidung_samstag_offen`. |
 | 7 | Behoben: Abs 2 gilt nur für Österreicher; die Lesart ‚jedenfalls‘ ist genannt und hat den Satz `landes_bundes_trotz_ausschluss`. |
 | 8 | Behoben: Schreibweise und § 6 Abs 2 im Kopf. |
 | 9 | Behoben. |

@@ -217,7 +217,7 @@ def beschlussVorEnde (fs : Datum × Datum) (tag : Datum) : Grundlagen.Wertung.We
   else .offen
 
 /-- Darf der Entwurf am Tag `tag` beschlossen werden (§ 4 Abs 1, mit Stillhaltefrist nach § 5)? Ein Eingang vor dem
-    Geltungsbeginn von § 5 ist `offen`. Eine Ausnahme `ja` gibt `ja`; bei der Ausnahme `offen` gibt es `ja` nur,
+    Geltungsbeginn von § 5 ist `offen`. Eine Ausnahme `ja` gibt `ja`, soweit keine andere Frist (`andereFrist`) läuft; bei der Ausnahme `offen` gibt es `ja` nur,
     wenn die Frist schon abgelaufen ist. -/
 def beschlussZulaessig (l : Lage) (tag : Datum) : Grundlagen.Wertung.Wertung :=
   if Datum.lt l.eingang geltungsbeginn then .offen

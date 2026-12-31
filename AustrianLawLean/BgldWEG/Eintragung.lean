@@ -14,9 +14,11 @@ die Voraussetzungen des jeweiligen Absatzes. Unionsbürger: § 3 Abs 1 zweiter S
 und das Gemeinderatswahlrecht auch für sie gelten (der Text nennt Z 2 und Z 3 nicht ausdrücklich für Unionsbürger).
 
 Fristen: Die Entscheidung über den Berichtigungsantrag (§ 6 Abs 5) und die Beschwerde (§ 7 Abs 1) sind Fristen nach dem
-Landesgesetz. Das Gesetz verweist für die Fristberechnung nicht auf das AVG (anders als das Vorarlberger Gesetz, § 13);
-ob ein freier Tag das Ende verschiebt, ist deshalb eine offene Lesart und bleibt zwischen dem rechnerischen Ende und dem
-verschobenen Tag `offen`. Die Zählweise der Monatsfrist ist eine Annahme: gezählt wird ab dem Einlangen bzw. der Zustellung, bei kürzeren Monaten am Monatsende.
+Landesgesetz. Das Gesetz verweist für die Fristberechnung nicht auf das AVG (anders als das Vorarlberger Gesetz, § 13).
+Für die Beschwerde gilt es trotzdem: § 17 VwGVG macht die §§ 32 und 33 AVG auf das Verfahren über Bescheidbeschwerden anwendbar
+(VwGH Fr 2025/20/0024, siehe `VwGVG.Beschwerde`); ein Ende am Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag. Ob das auch für
+die Entscheidungsfrist der Gemeindewahlbehörde gilt, ist eine offene Lesart: Zwischen dem rechnerischen Ende und dem
+verschobenen Tag bleibt sie `offen`. Die Zählweise der Monatsfrist ist eine Annahme: gezählt wird ab dem Einlangen bzw. der Zustellung, bei kürzeren Monaten am Monatsende.
 
 ## Geltungsbeginn
 
@@ -136,11 +138,12 @@ def entscheidungRechtzeitig (einlangen tag : Datum) : Grundlagen.Wertung.Wertung
       (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) tag))
 
 /-- § 7 Abs 1: Die Beschwerde an das Landesverwaltungsgericht ist innerhalb von zwei Wochen nach der Zustellung einzubringen.
-    Wie oben ist die Verschiebung offen; die Zustellung selbst (Zustellgesetz) ist Eingabe. -/
+    Ein Ende an einem freien Tag rückt nach § 33 Abs 2 AVG (über § 17 VwGVG) auf den nächsten Werktag; die Zustellung selbst
+    (Zustellgesetz) ist Eingabe. -/
 def beschwerdeRechtzeitig (zustellung tag : Datum) : Grundlagen.Wertung.Wertung :=
   inFassung ⟨2014, 1, 1⟩ zustellung
-    (fruehjahr2020Offen zustellung (Fristende.fristendeAvg33 (Datum.plusTage zustellung 14))
-      (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zustellung 14) tag))
+    (let ende := Fristende.fristendeAvg33 (Datum.plusTage zustellung 14)
+     if Datum.le tag ende then .ja else fruehjahr2020Offen zustellung ende .nein)
 
 /-! ## Beispiele und Sätze -/
 
@@ -217,9 +220,15 @@ theorem union_unter_vierzehn_nein :
 theorem entscheidung_vor_2014_offen : entscheidungRechtzeitig ⟨2013, 6, 1⟩ ⟨2013, 8, 1⟩ = .offen := by decide +kernel
 
 /-- Freier Tag am Ende: Zustellung am 12. September 2026, zwei Wochen enden am Samstag, 26. September. Am Montag, 28. September,
-    ist offen, ob die Beschwerde noch rechtzeitig ist; am 29. September ist sie verspätet. -/
-theorem beschwerde_samstag_offen :
-    beschwerdeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 28⟩ = .offen ∧ beschwerdeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 29⟩ = .nein := by
+    ist die Beschwerde noch rechtzeitig (§ 33 Abs 2 AVG); am 29. September ist sie verspätet. -/
+theorem beschwerde_samstag_verschoben :
+    beschwerdeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 28⟩ = .ja ∧ beschwerdeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 29⟩ = .nein := by
+  decide +kernel
+
+/-- Bei der Entscheidung der Gemeindewahlbehörde bleibt derselbe Fall offen: Einlangen am 26. Juni 2026, rechnerisches Ende am
+    Samstag, 26. September; am Montag, 28. September, `offen`, am 29. September `nein`. -/
+theorem entscheidung_samstag_offen :
+    entscheidungRechtzeitig ⟨2026, 6, 26⟩ ⟨2026, 9, 28⟩ = .offen ∧ entscheidungRechtzeitig ⟨2026, 6, 26⟩ ⟨2026, 9, 29⟩ = .nein := by
   decide +kernel
 
 /-- Der Wahlrechtsausschluss hindert die Eintragung nach Abs 2 nicht (Lesart, ‚jedenfalls‘). -/

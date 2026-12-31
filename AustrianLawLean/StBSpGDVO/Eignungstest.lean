@@ -33,11 +33,11 @@ Funktionen beschreiben den Wortlaut dieser Fassung. Übergangsbestimmungen enth�
 3. **„dies alles in verschiedenen Gebirgsgruppen und im Schwierigkeitsgrad 3 und höher“** bezieht sich auf die zehn Eis- und Hochtouren (oder
    mehr) und bleibt als eine Wertung `verschiedeneGruppen`.
 4. **„fünftägige … Durchquerung“:** mindestens fünf Tage am Stück.
+5. **Gegenlesart zu 3:** Liest man „dies alles“ auf die ganze Aufzählung, müssten auch die Fels- und Sportklettertouren in verschiedenen
+   Gebirgsgruppen liegen; die Eingabe `verschiedeneGruppen` ist dann über alle zu beurteilen.
 6. **Ersetzter schisportlicher Teil (§ 34 Abs 2 Satz 1, § 35 Abs 2 und 3):** Welche Teile des Wintertests „schisportlich“ sind, sagt der Text
    nicht. Ist der Teil anerkannt, ergibt ein fehlender Aufstieg (Abs 2 Z 1) `offen` statt `nein`; die Schitechnik (Z 2) ist dann nicht in
    `uebrige` mitzuzählen.
-5. **Gegenlesart zu 3:** Liest man „dies alles“ auf die ganze Aufzählung, müssten auch die Fels- und Sportklettertouren in verschiedenen
-   Gebirgsgruppen liegen; die Eingabe `verschiedeneGruppen` ist dann über alle zu beurteilen.
 
 ## Nicht modelliert
 

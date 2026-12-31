@@ -211,7 +211,7 @@ def erlassVorEnde (fs : Datum × Datum) (tag : Datum) : Grundlagen.Wertung.Wertu
 
 /-- Darf die technische Vorschrift am Tag `tag` erlassen oder angewendet werden (§ 4 Abs 1, mit Verlängerung nach
     Abs 2, vorzeitigem Ende nach Abs 3 und Ausnahme nach Abs 4)? Ein Eingang vor dem Geltungsbeginn ist `offen`.
-    Eine Ausnahme `ja` gibt `ja`; bei der Ausnahme `offen` gibt es `ja` nur, wenn die Frist schon abgelaufen ist. -/
+    Eine Ausnahme `ja` gibt `ja`, soweit keine andere Frist (`andereFrist`) läuft; bei der Ausnahme `offen` gibt es `ja` nur, wenn die Frist schon abgelaufen ist. -/
 def erlassenZulaessig (l : Lage) (tag : Datum) : Grundlagen.Wertung.Wertung :=
   if Datum.lt l.eingang geltungsbeginn then .offen
   else
