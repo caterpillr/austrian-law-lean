@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Gesetzesnummer 20000307 (Wien). Wortlaut: RIS, Fassung in Kraft am 1. Jänner 2027 (Abruf 31. Dezember 2026). Die Paragraphen des Gesetzes
 heißen im RIS „Art. 1 §“, hier ebenso.
 
-**Fassungen.** Art. 1 §§ 1 bis 4, 6 und 9 gelten in der Fassung vom 19. August 2011 (`LWI40005585` bis `LWI40005593`); § 5
+**Fassungen.** Art. 1 §§ 1 bis 4, 6 und 9 gelten in der Fassung vom 19. August 2011 (Dokumentnummern der Bestimmungen in `stand/`); § 5
 hat eine Fassung seit 1. September 2025 und ist nicht modelliert. Die Funktionen mit Datum antworten vor dem 19. August 2011
 `offen`.
 
@@ -29,7 +29,7 @@ Jahres), nicht der Tag des Berichts.
 ## Befunde
 
 * **Ein Verzicht wirkt erst am Ende des Tages des Einlangens** (`verzichtImAmt`): Am Tag des Einlangens bleibt die Person im Amt; am
-  Folgetag ist sie es nicht mehr. Das gilt, wenn die Erklärung wirksam eingelangt ist; die Schriftform (§ 4 Abs 2 Satz 1) ist Ordnungsvorschrift
+  Folgetag ist sie es nicht mehr. Das gilt, wenn die Erklärung wirksam eingelangt ist; die Schriftform (§ 4 Abs 2 Satz 2) ist hier nicht als Bedingung gerechnet
   ohne genannte Rechtsfolge und hier nicht als Bedingung gerechnet.
 * **Die Berichtsfrist fällt auf ein Wochenende** (`berichtRechtzeitig`): Ist der 30. September ein Werktag, gilt er ohne Verschiebung. Fällt
   er auf Samstag oder Sonntag, ist die Antwort für die Tage bis zum folgenden Montag `offen`, weil der Text keine Verschiebung anordnet
@@ -41,8 +41,8 @@ Jahres), nicht der Tag des Berichts.
 
 ## Nicht modelliert
 
-* Art. 1 § 1 und § 2 Abs 2 bis 6: Aufgaben (Beschwerden, Aufklärung, Auskunft, Empfehlungen), Prüfbefugnisse, Zusammenarbeit mit den
-  Berufsvertretungen (Organisation, Befugnis ohne Rechenregel).
+* Art. 1 § 1 und § 2 Z 2 bis 6: Aufgaben (Aufklärung, Auskunft, Empfehlungen, sonstige Aufgaben), Zusammenarbeit mit den
+  Berufsvertretungen (Organisation, Befugnis ohne Rechenregel). § 2 hat keine Absätze; die Zuständigkeit folgt aus § 2 Z 1.
 * Art. 1 § 3 Abs 1: Pflicht der Rechtsträger, der Anwaltschaft Berichte und Akteneinsicht zu gewähren; keine Frist.
 * Art. 1 § 4 Abs 1 und 3: Bestellung für fünf Jahre nach öffentlicher Ausschreibung und Widerruf bei fehlender Eignung. Die fünf Jahre sind keine
   gerechnete Frist (Beginn nicht im Text), der Widerruf ist eine Wertung.
@@ -63,9 +63,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Stichtag der Fassung vom 19. August 2011 (Art. 1 §§ 1 bis 4, 6 und 9). Davor `offen`. -/
 def fassungStichtag : Datum := ⟨2011, 8, 19⟩
 
-/-- Zuständigkeit nach Art. 1 § 1 und § 2 Abs 1 Z 1: Beschwerden in allen Angelegenheiten des Gesundheitswesens und Pflegebereichs in
+/-- Zuständigkeit nach Art. 1 § 1 und § 2 Z 1: Beschwerden in allen Angelegenheiten des Gesundheitswesens und Pflegebereichs in
 Wien. Die Tatsachen `angelegenheit` (Gesundheits- oder Pflegeangelegenheit) und `inWien` sind Eingaben. Beide `ja`: `ja`; eine Verneinung
-einer der beiden: `nein`. Vor dem Stichtag `offen`. Stelle: Art. 1 § 1 und § 2 Abs 1 Z 1. -/
+einer der beiden: `nein`. Vor dem Stichtag `offen`. Stelle: Art. 1 § 1 und § 2 Z 1. -/
 def zustaendig (d : Datum) (angelegenheit inWien : Wertung) : Wertung :=
   if Datum.lt d fassungStichtag then .offen
   else Wertung.und angelegenheit inWien
@@ -89,7 +89,7 @@ def berichtRechtzeitig (eingang : Datum) (jahr : Nat) : Wertung :=
   else .nein
 
 /-- Die alte Patientenanwaltschaft nach Art. 1 § 9 Abs 4 gilt, solange keine Bestellung nach § 4 erfolgt ist: `ja`, wenn die Eingabe
-`bestellt` verneint ist, sonst `nein`. Die Tatsache `bestellt` ist die Bestellung nach Art. 1 § 4 Abs 1. Stelle: Art. 1 § 9 Abs 4. -/
+`bestellt` verneint ist, `nein` bei Bestellung und `offen` bei unklarer Eingabe. Die Tatsache `bestellt` ist die Bestellung nach Art. 1 § 4 Abs 1. Stelle: Art. 1 § 9 Abs 4. -/
 def altePatientenanwaltschaftGiltNoch (bestellt : Wertung) : Wertung :=
   Wertung.nicht bestellt
 

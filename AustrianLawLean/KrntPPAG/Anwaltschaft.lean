@@ -37,8 +37,8 @@ Die Funktionen mit Datum nehmen den Tag des Vorgangs (`d`) und antworten vor dem
   nach § 1 Abs 1 oder 2 KAO 1999 gepflegt wird, fällt sicher heraus, ebenso Menschen mit Behinderung nach dem Chancengleichheitsgesetz
   und die Pflege nach dem Jugendwohlfahrtsgesetz. Die Patientenanwaltschaft nimmt dagegen die Beschwerden über dieselben Krankenanstalten
   entgegen (`patientenZustaendig`).
-* **Eine sichere Ausnahme entscheidet** (`pflegeanwalt_ausnahme_schliesst_aus`): Steht eine der drei Ausnahmen fest, ist die Antwort `nein`,
-  gleich wie die übrigen Tatsachen stehen.
+* **Eine sichere Ausnahme entscheidet** (`pflegeanwalt_ausnahme_schliesst_aus`): Steht die Ausnahme der Krankenanstalt fest, ist die Antwort `nein`,
+  gleich wie die übrigen Tatsachen stehen. Der Satz ist nur für diese Ausnahme bewiesen; Behinderung und Jugendwohlfahrt folgen derselben Verknüpfung.
 * **Das Alter wirkt am Jahresende** (`altersende_erst_nach_jahr`): Ein Pflegeanwalt, der im Jahr 2026 65 wird, ist am 31. Dezember 2026
   noch im Amt.
 * **Eine Stelle, die § 1 Abs 1 nicht nennt, ist `offen`** (`andere`): Der Text sagt dazu nichts, also keine Antwort „nein“.
@@ -118,15 +118,19 @@ def pflegeanwaltZustaendig (d : Datum) (pflegebeduerftig inKrankenanstalt behind
   else Wertung.und pflegebeduerftig
     (Wertung.nicht (Wertung.oder inKrankenanstalt (Wertung.oder behinderung jugendwohlfahrt)))
 
-/-- Beschwerden über die Pflege nach § 6 Abs 1 Z 2: Die drei genannten Stellen fallen unter die Zuständigkeit der Pflegeanwaltschaft,
-soweit die Ausnahmen des § 4 Abs 2 nicht gelten. Für eine andere Stelle schweigt der Text: `offen`. Stelle: § 6 Abs 1 Z 2 und § 4 Abs 2. -/
+/-- Beschwerden über die Pflege nach § 6 Abs 1 Z 2: „in Angelegenheiten der Pflege“ ist der Oberbegriff, die Aufzählung nennt Beispiele
+(„insbesondere“). Daher gilt für jede Pflegestelle derselbe Maßstab wie in § 4 Abs 2. Stelle: § 6 Abs 1 Z 2 und § 4 Abs 2. -/
 def pflegeBeschwerdeZustaendig (d : Datum) (s : Pflegestelle) (pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt : Wertung) :
     Wertung :=
   match s with
   | .heim => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
   | .mobilerDienst => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
   | .personenbetreuung => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
-  | .andere => .offen
+  | .andere => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
+
+/-- Geburt am 1. Jänner: ob das Lebensjahr am Ende des Vortags oder am Anfang des Geburtstags vollendet ist, ist eine Lesart (Kopf). -/
+def vollendungAmVortagStrittig (geburt : Datum) : Bool :=
+  geburt.monat = 1 ∧ geburt.tag = 1
 
 /-- Ende der Bestellung der Pflegeanwaltschaft nach § 5 Abs 4 lit c: „mit Ablauf jenes Jahres, in dem der (die) Pflegeanwalt“ das
 65. Lebensjahr vollendet. Im Jahr `geburt.jahr + 65` ist die Person noch im Amt (bis 31. Dezember), ab dem Jahr `geburt.jahr + 66`
@@ -136,7 +140,7 @@ Ablaufs wechselt dann), daher `offen` (`Grundlagen/Lebensalter`, Kopf; Vollendun
 Stelle: § 5 Abs 4 lit c. -/
 def pflegeanwaltAltersEnde (d geburt : Datum) : Wertung :=
   if Datum.lt d fassungStichtagPflegeanwalt then .offen
-  else if geburt.monat = 1 ∧ geburt.tag = 1 then .offen
+  else if vollendungAmVortagStrittig geburt then .offen
   else if geburt.jahr + 66 ≤ d.jahr then .ja else .nein
 
 /-- **Beispiel (Jahresende):** Wer am 10. März 1961 geboren ist, vollendet das 65. Lebensjahr im Jahr 2026. Am 31. Dezember 2026 ist
@@ -150,11 +154,11 @@ theorem beispiel_altersende_jahresende :
 Der Satz gilt für jeden Tag ab dem Stichtag; der Geburtstag selbst spielt keine Rolle. -/
 theorem altersende_erst_nach_jahr (d geburt : Datum)
     (hs : Datum.lt d fassungStichtagPflegeanwalt = false) (hj : d.jahr ≤ geburt.jahr + 65)
-    (hgeb : ¬ (geburt.monat = 1 ∧ geburt.tag = 1)) :
+    (hgeb : vollendungAmVortagStrittig geburt = false) :
     pflegeanwaltAltersEnde d geburt = .nein := by
   unfold pflegeanwaltAltersEnde
   have hnicht : ¬ (geburt.jahr + 66 ≤ d.jahr) := by omega
-  simp only [hs, hgeb, Bool.false_eq_true, ↓reduceIte, hnicht]
+  simp [hs, hgeb, hnicht]
 
 /-- **Beispiel (1. Jänner):** Bei Geburt am 1. Jänner 1962 hängt das Ende des 65. Lebensjahres an der Lesart (Ablauf des Vortags oder
 Anfang des Geburtstags); die Antwort ist deshalb `offen`. Am 2. Jänner 1962 geboren, endet das Amt mit Ablauf des Jahres 2027 (`nein`
@@ -193,10 +197,10 @@ theorem beispiel_patient_stelle :
   decide +kernel
 
 /-- **Beispiel (Beschwerde):** Beschwerden über ein Kärntner Heim sind bei Pflegebedürftigkeit ohne Ausnahme zuständig (`ja`). Eine
-unbekannte Stelle bleibt `offen`. -/
+eine andere Pflegestelle folgt demselben Maßstab (`ja`). -/
 theorem beispiel_pflege_beschwerde :
     pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .heim .ja .nein .nein .nein = .ja ∧
-      pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .andere .ja .nein .nein .nein = .offen := by
+      pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .andere .ja .nein .nein .nein = .ja := by
   decide +kernel
 
 end AustrianLawLean.KrntPPAG.Anwaltschaft

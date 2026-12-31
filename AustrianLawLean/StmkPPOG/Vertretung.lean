@@ -33,15 +33,17 @@ für § 3 Abs 7, 7. Februar 2009 für § 4a. Die Eingabe der Funktion ist der Ta
 
 * **Die Ombudsschaft ist für vier Gruppen da, nicht für alle Gesundheitsberufe** (`aufgabeZustaendig`): Krankenanstalten, Pflegeeinrichtungen,
   mobile Dienste (nur die nicht stationären) und freiberuflich tätige Angehörige der Gesundheitsberufe, ohne Tierärzte. Eine nicht genannte
-  Stelle ist `nein` (Lesart: die Aufzählung in § 1 Abs 1 ist abschließend).
+  Stelle ist `offen`: der Text zählt die Gruppen auf, ein Umkehrschluss auf `nein` ist nicht gesichert.
 * **Offensichtlich mutwillige Anbringen sind ausgenommen** (§ 2 Abs 1): `aufgabeZustaendig` verneint sie.
-* **Die Frist für Sprechstunden ist eine Vorlaufzeit, keine Frist auf einen Werktag** (`sprechstundeRechtzeitig`): Der Termin wird nicht
-  verschoben; Wochenende und Feiertag ändern nichts.
+* **Die Frist für Sprechstunden ist eine Vorlaufzeit** (`sprechstundeRechtzeitig`): Ob ein Wochenende oder Feiertag den Tag verschiebt, sagt der
+  Text nicht; die Funktion nimmt keine Verschiebung an (Lesart, offen).
 * **Ein wichtiger Grund ist eine Befugnis, keine Pflicht** (`abberufungWichtigerGrund`): Die Landesregierung „hat das Recht“ abzuberufen;
   `ja` heißt, dass die Abberufung zulässig wäre, nicht dass sie erfolgt. Stehen alle vier Gründe `nein`, bleibt die Antwort `offen`, weil
   die Liste mit „wenn“ beginnt und andere wichtige Gründe nicht ausschließt.
 * **Die Strafe ist eine Obergrenze** (`strafrahmenSteht`): „bis zu 5000 Euro“, also höchstens 500 000 Cent; der Betrag selbst ist nicht
   festgelegt.
+* **Träger mobiler Dienste sind in § 2 Abs 4 nicht genannt** (möglicher Textfehler, offen): § 4a verweist für sie auf die Informationspflicht,
+  § 2 Abs 4 nennt aber nur Krankenanstalten, Pflegeeinrichtungen und Organe. `traeger` muss deshalb sorgfältig gesetzt werden.
 * **Ohne nachweisliche Aufforderung keine Verwaltungsübertretung** (`strafbarkeit`, `beispiel_stmk_ombud_strafe`): Rechtsträger, Betreiber und Träger
   mobiler Dienste müssen trotz Aufforderung mit angemessener Frist die Informationspflicht nach § 2 Abs 4 nicht erfüllt haben. Die Strafe
   befreit nicht von der Pflicht (§ 4a Abs 2), das ist keine Rechenregel.
@@ -96,7 +98,7 @@ inductive Stelle where
 
 /-- Geltungsbereich nach § 1 Abs 1 bis 4 für eine Stelle. Die Tatsache `definiert` sagt, ob die Stelle den Begriff der Abs 2 bis 4 erfüllt;
 `stationaer` sagt, ob ein mobiler Dienst stationär erbracht wird. Freiberufliche Angehörige von Gesundheitsberufen fallen unter Z 4
-ohne Tierärzte. Eine nicht genannte Stelle ist `nein` (Lesart: abschließende Aufzählung). Stelle: § 1 Abs 1 bis 4. -/
+ohne Tierärzte. Eine nicht genannte Stelle ist `offen` (kein Umkehrschluss aus der Aufzählung). Stelle: § 1 Abs 1 bis 4. -/
 def geltung (d : Datum) (s : Stelle) (definiert stationaer : Wertung) : Wertung :=
   if Datum.lt d stichtagGeltung then .offen
   else match s with
@@ -105,7 +107,7 @@ def geltung (d : Datum) (s : Stelle) (definiert stationaer : Wertung) : Wertung 
     | .mobilerDienst => Wertung.und definiert (Wertung.nicht stationaer)
     | .freiberuflich => .ja
     | .tieraerzt => .nein
-    | .andere => .nein
+    | .andere => .offen
 
 /-- Aufgaben nach § 2 Abs 1: Die Ombudsschaft nimmt die Aufgaben für die Personen nach § 1 wahr, „ausgenommen im Fall offensichtlich
 mutwilliger Anbringen“ (`mutwillig`). Liegt der Geltungsbereich vor und ist das Anbringen nicht mutwillig, ist die Antwort `ja`.
@@ -123,7 +125,7 @@ def sprechstundeRechtzeitig (ankuendigung termin : Datum) : Wertung :=
 /-- Abberufung nach § 3 Abs 7: „Ein wichtiger Grund liegt vor, wenn“ (1) die Voraussetzungen nachträglich weggefallen sind (`wegfall`),
 (2) gröblich oder wiederholt gegen Pflichten verstoßen wird (`groblich`), (3) die Funktion aus gesundheitlichen Gründen nicht mehr ausgeübt
 werden kann (`gesundheit`), (4) rechtskräftig eine Disziplinarstrafe oder eine gerichtlich zuständige Strafe verhängt wurde (`strafe`).
-Ein `ja` bei einem Grund heißt: die Abberufung wäre zulässig (Befugnis). Ohne `ja` bleibt die Antwort `offen`. Vor dem Stichtag `offen`.
+Der Begriff `wegfall` umfasst auch das nachträgliche Bekanntwerden des Fehlens (Z 1), `groblich` auch ein mit der Stellung unvereinbares Verhalten (Z 2). Ein `ja` bei einem Grund heißt: die Abberufung wäre zulässig (Befugnis). Ohne `ja` bleibt die Antwort `offen`. Vor dem Stichtag `offen`.
 Stelle: § 3 Abs 7 Z 1 bis 4. -/
 def abberufungWichtigerGrund (d : Datum) (wegfall groblich gesundheit strafe : Wertung) : Wertung :=
   if Datum.lt d stichtagLeitung then .offen
@@ -155,7 +157,7 @@ theorem beispiel_sprechstunde :
       sprechstundeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = .nein := by
   decide +kernel
 
-/-- **Beispiel (Abberufung):** Ein rechtskräftig verhängter Disziplinarschutz nach Z 4 macht die Abberufung zulässig (`ja`). Liegt keiner
+/-- **Beispiel (Abberufung):** Eine rechtskräftig verhängte Disziplinarstrafe nach Z 4 macht die Abberufung zulässig (`ja`). Liegt keiner
 der vier Gründe vor, bleibt die Antwort `offen` und wird nicht zu `nein`. -/
 theorem beispiel_abberufung :
     abberufungWichtigerGrund ⟨2026, 12, 29⟩ .nein .nein .nein .ja = .ja ∧

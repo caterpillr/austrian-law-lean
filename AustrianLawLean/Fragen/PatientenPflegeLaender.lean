@@ -25,10 +25,9 @@ theorem frage_ktn_krankenhaus_beschwerde :
     KrntPPAG.Anwaltschaft.patientenZustaendig ⟨2026, 12, 29⟩ .krankenanstalt = .ja := by
   decide +kernel
 
-/-- **Frage (Kärnten):** Ihre pflegebedürftige Mutter liegt in einem Kärntner Krankenhaus. Kann sich die Kärntner Pflegeanwaltschaft um
-sie kümmern?
+/-- **Frage (Kärnten):** Ihre pflegebedürftige Mutter liegt in einem Kärntner Krankenhaus. Ist für ihre Pflege dort die Kärntner Pflegeanwaltschaft zuständig?
     **Antwort:** Nein. Die Pflege von Personen in Krankenanstalten ist von der Zuständigkeit der Pflegeanwaltschaft ausgenommen (§ 4 Abs 2).
-    Für die Patientenanwaltschaft bleibt der Weg offen. -/
+    Beschwerden über die Behandlung im Krankenhaus gehören zur Patientenanwaltschaft (§ 1 Abs 1). -/
 theorem frage_ktn_pflege_krankenhaus :
     KrntPPAG.Anwaltschaft.pflegeanwaltZustaendig ⟨2026, 12, 29⟩ .ja .ja .nein .nein = .nein := by
   decide +kernel
@@ -64,9 +63,9 @@ theorem frage_stmk_ombud_abberufung :
     StmkPPOG.Vertretung.abberufungWichtigerGrund ⟨2026, 12, 29⟩ .nein .nein .ja .nein = .ja := by
   decide +kernel
 
-/-- **Frage (Wien):** Die Leitung der Wiener Pflege-, Patientinnen- und Patientenanwaltschaft will zurücktreten und schickt die Verzichtserklärung
-am 10. Mai 2027 ein. Ab wann ist die Person nicht mehr im Amt?
-    **Antwort:** Ab dem 11. Mai 2027. Der Verzicht wird mit dem Ablauf des Tages des Einlangens wirksam (Art. 1 § 4 Abs 2). -/
+/-- **Frage (Wien):** Die Leitung der Wiener Pflege-, Patientinnen- und Patientenanwaltschaft will zurücktreten. Ihre Verzichtserklärung geht am 10. Mai 2027
+bei der Landesregierung ein. Ab wann ist die Person nicht mehr im Amt?
+    **Antwort:** Ab dem 11. Mai 2027. Der Verzicht wird mit dem Ablauf des Tages des Einlangens wirksam (Art. 1 § 4 Abs 2 Satz 2). -/
 theorem frage_wr_verzicht :
     WrPPAG.Anwaltschaft.verzichtImAmt ⟨2027, 5, 10⟩ ⟨2027, 5, 11⟩ = .nein := by
   decide +kernel
