@@ -32,6 +32,8 @@ Stichtag ist der Tag des Antrags.
 * **Frühjahr 2020.** Die Sechsmonatsfrist der Behörde läuft über `Berufsanerkennung.verfahrensfrist`, das die Hemmung von
   22. März bis 30. April 2020 (COVID-19-VwBG) mitrechnet. Das Alter einer Bescheinigung und die Höchstdauer des Lehrgangs sind
   keine Verfahrensfristen.
+* **Anwendungsbereich (§ 5).** Angenommen ist, dass §§ 6 und 7 auf den Beruf anwendbar sind: Er fällt nicht unter §§ 8, 9 oder
+  Titel III Kapitel III der Richtlinie, oder es liegt ein Fall des § 5 lit a oder b vor.
 * **Zehn Jahre.** „darf nicht mehr als zehn Jahre vor Einreichung … ausgeübt worden sein“ kann die Beendigung oder die ganze
   Ausübung meinen: `ausuebungInnerhalb` antwortet bei einer Tätigkeit, die früher begann und innerhalb endete, `offen`.
 * **Sechs Monate für die Eignungsprüfung.** Es ist eine Pflicht der Behörde; das Ende verschiebt sich wie bei den Fristen in
@@ -39,12 +41,13 @@ Stichtag ist der Tag des Antrags.
 
 ## Rechtsprechung
 
-Siehe die Abfrage im Prüfbericht der Fragen; es ist kein Rechtssatz zu diesen Paragraphen verwendet.
+RECHTSPRECHUNG_K
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 6 Abs 4 (lit c) steht gegen § 7 Abs 2 lit d
-(Eignungsprüfung für lit a bei lit c). Die Richtlinie (Art. 13) und Oö. BQAG § 6 Abs 4 knüpfen die Verweigerung an lit e.
+(Eignungsprüfung für lit a bei lit c); § 7 Abs 1 gilt „Unbeschadet des § 6“, was für den Vorrang der Verweigerung spricht. Oö. BQAG
+§ 6 Abs 4 knüpft die Verweigerung an lit e.
 
 ## Befunde
 
@@ -62,6 +65,16 @@ Siehe die Abfrage im Prüfbericht der Fragen; es ist kein Rechtssatz zu diesen P
 * § 7 Abs 3 bis 5 (Begriff der wesentlichen Unterschiede, Verhältnismäßigkeit, Inhalt der Begründung): Eingabe `wesentlich`.
 * § 9 Abs 2 (Verzeichnisse I und II, Art. 17 und 18 der Richtlinie): nicht gerechnet, die Funktion antwortet `none`.
 * § 11 Abs 1 bis 5 (vorzulegende Unterlagen).
+* § 4e (Anerkennung von Berufspraktika).
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000212/p6/abs3: Nachweis des Niveaus durch Bestätigung des Herkunftsstaates: Beweisregel; das Niveau ist die Eingabe `nachweis`.
+@nicht-modelliert 20000212/p7/abs3, 20000212/p7/abs4: Begriff der wesentlichen Unterschiede und Verhältnismäßigkeit samt Ausgleich durch Berufspraxis oder lebenslanges Lernen: Wertungen im Einzelfall, Eingaben `wesentlich` und `ausgeglichen`.
+@nicht-modelliert 20000212/p7/abs5: Inhalt der Begründung des Bescheides.
+@nicht-modelliert 20000212/p9/abs2: Verzeichnisse I und II samt Art. 17 und 18 der Richtlinie: noch nicht gerechnet, `erfahrungAnerkannt` antwortet `none`.
+@nicht-modelliert 20000212/p11/abs1, 20000212/p11/abs1a, 20000212/p11/abs2: Vorzulegende Unterlagen und Befugnis der Behörde, Informationen zu verlangen: noch nicht modelliert.
+@nicht-modelliert 20000212/p11/abs3, 20000212/p11/abs4, 20000212/p11/abs5: Welche Bescheinigungen und Erklärungen als Nachweis anzuerkennen sind: Beweisregeln, noch nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -113,11 +126,14 @@ structure Antrag where
     lit c) stehen vor den Maßnahmen; danach nichts ohne Bedarf; sonst beide Maßnahmen (Abs 2a), die Prüfung (Abs 2) oder die
     Wahl der antragstellenden Person.
 
+    Ausbildungen nach gemeinsamen Ausbildungsgrundsätzen brauchen nach § 8 keine Anerkennung und stehen ganz vorne.
+
     @key 20000212/p6/abs4, 20000212/p7/abs1, 20000212/p7/abs2, 20000212/p7/abs2a -/
 def ausgleich (antrag : Datum) (x : Antrag) : Option Massnahme :=
   if Datum.le inkraftBedingungen antrag then
     some (
-      if x.nachweis = .a ∧ x.verlangt = .c then .offen
+      if x.gemeinsameGrundsaetze = .ja then .keine
+      else if x.nachweis = .a ∧ x.verlangt = .c then .offen
       else match ausgleichsbedarf x.wesentlich x.ausgeglichen x.gemeinsameGrundsaetze with
         | .nein => .keine
         | .offen => .offen
@@ -134,7 +150,7 @@ def ausgleich (antrag : Datum) (x : Antrag) : Option Massnahme :=
 /-- § 7 Abs 1: der Anpassungslehrgang dauert höchstens drei Jahre.
 
     @key 20000212/p7/abs1 -/
-def lehrgangZulaessig (antrag : Datum) (monate : Nat) : Option Bool :=
+def lehrgangDauerGewahrt (antrag : Datum) (monate : Nat) : Option Bool :=
   if Datum.le inkraftBedingungen antrag then some (decide (monate ≤ 36)) else none
 
 /-- § 7 Abs 6: Liegt der Termin der Eignungsprüfung noch innerhalb der sechs Monate nach Erlassung des Bescheides?
@@ -154,7 +170,7 @@ def erfahrungAnerkannt (antrag : Datum) (verzeichnisDrei : Bool) (e : Erfahrung)
 /-- § 11 Abs 6: Bescheinigungen nach Abs 3 bis 5 dürfen bei der Vorlage nicht älter als drei Monate sein.
 
     @key 20000212/p11/abs6 -/
-def bescheinigungGueltig (ausgestellt vorgelegt : Datum) : Option Bool :=
+def bescheinigungAlterGewahrt (ausgestellt vorgelegt : Datum) : Option Bool :=
   if Datum.le inkraftBedingungen vorgelegt then bescheinigungNichtZuAlt ausgestellt vorgelegt else none
 
 /-! ## Sätze -/
@@ -165,8 +181,8 @@ def musterAntrag (nachweis verlangt : Niveau) : Antrag :=
 
 /-- Verlangt das Landesrecht ein Diplom nach lit c und liegt nur lit a vor, sagt der Wortlaut zweierlei. -/
 theorem lit_a_fuer_lit_c_offen (antrag : Datum) (x : Antrag) (h : Datum.le inkraftBedingungen antrag)
-    (hn : x.nachweis = .a) (hv : x.verlangt = .c) : ausgleich antrag x = some .offen := by
-  simp [ausgleich, h, hn, hv]
+    (hg : x.gemeinsameGrundsaetze ≠ .ja) (hn : x.nachweis = .a) (hv : x.verlangt = .c) : ausgleich antrag x = some .offen := by
+  simp [ausgleich, h, hg, hn, hv]
 
 /-- Ohne wesentliche Unterschiede gibt es keine Maßnahme (außer im offenen Fall lit a gegen lit c). -/
 theorem ohne_unterschied_keine (antrag : Datum) (x : Antrag) (h : Datum.le inkraftBedingungen antrag)
@@ -174,7 +190,7 @@ theorem ohne_unterschied_keine (antrag : Datum) (x : Antrag) (h : Datum.le inkra
   have hb : ausgleichsbedarf x.wesentlich x.ausgeglichen x.gemeinsameGrundsaetze = .nein := by
     rw [hw]
     cases x.ausgeglichen <;> cases x.gemeinsameGrundsaetze <;> rfl
-  simp [ausgleich, h, hac, hb]
+  cases hg : x.gemeinsameGrundsaetze <;> rw [hg] at hb <;> simp [ausgleich, h, hg, hac, hb]
 
 /-- Ohne die Fälle des § 7 Abs 2 und 2a wählt die antragstellende Person zwischen Lehrgang und Prüfung. -/
 theorem ohne_ausnahme_wahl (antrag : Datum) (n v : Niveau) (h : Datum.le inkraftBedingungen antrag)
@@ -210,7 +226,7 @@ theorem kbqag_bedingungen_beispiele :
 
 /-- Drei Jahre Lehrgang, beide Seiten. -/
 theorem lehrgang_grenze :
-    lehrgangZulaessig ⟨2026, 3, 1⟩ 36 = some true ∧ lehrgangZulaessig ⟨2026, 3, 1⟩ 37 = some false := by decide +kernel
+    lehrgangDauerGewahrt ⟨2026, 3, 1⟩ 36 = some true ∧ lehrgangDauerGewahrt ⟨2026, 3, 1⟩ 37 = some false := by decide +kernel
 
 /-- Bescheid am 15. Jänner 2026: der 15. Juli 2026 liegt noch in den sechs Monaten, der 16. nicht. -/
 theorem pruefungstermin_grenze :
@@ -225,14 +241,14 @@ theorem kbqag_erfahrung_beispiele :
 
 /-- Bescheinigung: drei Monate genau sind noch in Ordnung. -/
 theorem kbqag_bescheinigung_beispiel :
-    bescheinigungGueltig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧
-    bescheinigungGueltig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by decide +kernel
+    bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧
+    bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by decide +kernel
 
 /-- Beispiel zu `lit_a_fuer_lit_c_offen`, `ohne_unterschied_keine` und `ohne_ausnahme_wahl`. -/
 example : ausgleich ⟨2026, 3, 1⟩ (musterAntrag .a .c) = some .offen ∧
     ausgleich ⟨2026, 3, 1⟩ { musterAntrag .c .d with wesentlich := .nein } = some .keine ∧
     ausgleich ⟨2026, 3, 1⟩ (musterAntrag .d .e) = some .antragstellerWaehlt :=
-  ⟨lit_a_fuer_lit_c_offen _ _ (by decide +kernel) rfl rfl,
+  ⟨lit_a_fuer_lit_c_offen _ _ (by decide +kernel) (by decide) rfl rfl,
     ohne_unterschied_keine _ _ (by decide +kernel) rfl (by decide),
     ohne_ausnahme_wahl _ _ _ (by decide +kernel) (by decide) (by decide) (by decide)⟩
 

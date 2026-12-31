@@ -33,12 +33,13 @@ ist der Tag des Antrags.
 
 ## Rechtsprechung
 
-Siehe die Abfrage im Prüfbericht; es ist kein Rechtssatz zu diesen Paragraphen verwendet.
+RECHTSPRECHUNG_O
 
 ## Befunde
 
 * **Lit a gegen lit e wird verweigert (`lit_a_fuer_lit_e_verweigert`)**; lit a gegen lit d kann beide Maßnahmen tragen.
-* **Die Behörde bestimmt die Art nur in den in § 7 Abs 4 genannten Fällen**, sonst wählt die antragstellende Person.
+* **Die Behörde bestimmt die Art nur in den in § 7 Abs 4 genannten Fällen**; bei lit a gegen lit d kann sie beide Maßnahmen
+  vorschreiben (Abs 5), sonst wählt die antragstellende Person.
 
 ## Nicht modelliert
 
@@ -46,8 +47,15 @@ Siehe die Abfrage im Prüfbericht; es ist kein Rechtssatz zu diesen Paragraphen 
   der wesentlichen Unterschiede, Verordnung): Eingabe `wesentlich` bzw. `ausgeglichen`.
 * § 10 Abs 1 bis 5, 7, 8 (vorzulegende Unterlagen; die Übermittlung binnen zwei Monaten in Abs 4 nennt keinen Beginn).
 
+* § 12 (Berufsbezeichnung nach der Anerkennung), § 22 (partieller Zugang, siehe `Berufsanerkennung.partiellerZugang`), § 23
+  (Berufspraktika).
+
 Stellen ohne Modell:
 
+@nicht-modelliert 20000917/p6/abs3: Anerkennung des vom Herkunftsstaat bescheinigten Niveaus und der Gleichwertigkeit: Beweisregel; das Niveau ist die Eingabe `nachweis`.
+@nicht-modelliert 20000917/p10@LOO40017914/abs1, 20000917/p10@LOO40017914/abs2: Vorzulegende Unterlagen und Befugnis der Behörde, Informationen zu verlangen: noch nicht modelliert.
+@nicht-modelliert 20000917/p10@LOO40017914/abs3, 20000917/p10@LOO40017914/abs4, 20000917/p10@LOO40017914/abs5: Welche Bescheinigungen und Erklärungen hinreichen, samt der Zweimonatsfrist des Abs 4 ohne genannten Beginn: noch nicht modelliert.
+@nicht-modelliert 20000917/p10@LOO40017914/abs7, 20000917/p10@LOO40017914/abs8: Bestätigung der Echtheit bei Zweifeln und Übersetzungen: Verfahrensschritte ohne Zahl oder Frist.
 @nicht-modelliert 20000917/p7@LOO40017911/abs2: Verhältnismäßigkeit und Ausgleich durch Berufspraxis oder lebenslanges Lernen: Wertung im Einzelfall, Ergebnis als Eingabe `ausgeglichen`.
 @nicht-modelliert 20000917/p7@LOO40017911/abs6: Inhalt der Begründung des Bescheides.
 @nicht-modelliert 20000917/p7@LOO40017911/abs8: Begriff der wesentlichen Unterschiede: Eingabe `wesentlich`.
@@ -121,7 +129,7 @@ def ausgleich (antrag : Datum) (x : Antrag) : Option Massnahme :=
 /-- § 7 Abs 1: der Anpassungslehrgang dauert höchstens drei Jahre.
 
     @key 20000917/p7@LOO40017911/abs1 -/
-def lehrgangZulaessig (antrag : Datum) (monate : Nat) : Option Bool :=
+def lehrgangDauerGewahrt (antrag : Datum) (monate : Nat) : Option Bool :=
   if Datum.le inkraftBedingungen antrag then some (decide (monate ≤ 36)) else none
 
 /-- § 7 Abs 7: Liegt der Prüfungstermin innerhalb der sechs Monate nach der Vorschreibung?
@@ -140,7 +148,7 @@ def erfahrungAnerkannt (antrag : Datum) (verzeichnisDrei : Bool) (e : Erfahrung)
 /-- § 10 Abs 6: Bescheinigungen nach Abs 3 bis 5 dürfen bei der Vorlage nicht älter als drei Monate sein.
 
     @key 20000917/p10@LOO40017914/abs6 -/
-def bescheinigungGueltig (ausgestellt vorgelegt : Datum) : Option Bool :=
+def bescheinigungAlterGewahrt (ausgestellt vorgelegt : Datum) : Option Bool :=
   if Datum.le inkraftBedingungen vorgelegt then bescheinigungNichtZuAlt ausgestellt vorgelegt else none
 
 /-! ## Sätze -/
@@ -173,7 +181,7 @@ theorem ooebqag_bedingungen_beispiele :
 
 /-- Höchstdauer des Lehrgangs und Sechsmonatsfrist, beide Seiten. -/
 theorem lehrgang_und_pruefung_grenze :
-    lehrgangZulaessig ⟨2026, 3, 1⟩ 36 = some true ∧ lehrgangZulaessig ⟨2026, 3, 1⟩ 37 = some false ∧
+    lehrgangDauerGewahrt ⟨2026, 3, 1⟩ 36 = some true ∧ lehrgangDauerGewahrt ⟨2026, 3, 1⟩ 37 = some false ∧
     pruefungsterminRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ = some .ja ∧
     pruefungsterminRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = some .nein := by decide +kernel
 
@@ -182,8 +190,8 @@ theorem ooebqag_erfahrung_beispiele :
     erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨24, .nein⟩, ⟨0, .nein⟩, .ja⟩ = some .ja ∧
     erfahrungAnerkannt ⟨2026, 3, 1⟩ true ⟨⟨24, .ja⟩, ⟨36, .nein⟩, .nein⟩ = some .nein ∧
     erfahrungAnerkannt ⟨2020, 10, 29⟩ true ⟨⟨36, .ja⟩, ⟨0, .nein⟩, .nein⟩ = none ∧
-    bescheinigungGueltig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧
-    bescheinigungGueltig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by decide +kernel
+    bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧
+    bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by decide +kernel
 
 /-- Beispiel zu `lit_a_fuer_lit_e_verweigert`. -/
 example : ausgleich ⟨2026, 3, 1⟩ (musterAntrag .a .e) = some .verweigerung :=

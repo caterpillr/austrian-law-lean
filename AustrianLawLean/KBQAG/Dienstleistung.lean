@@ -7,7 +7,7 @@ import AustrianLawLean.KBQAG.Fristen
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Gesamtfassung am 31. Dezember 2026, Gesetzesnummer 20000212, CC BY 4.0: § 2 (`LKT40015065`), § 14 (`LKT40015069`), § 15
+Fassung: RIS, Gesamtfassung am 31. Dezember 2026, Gesetzesnummer 20000212, CC BY 4.0: § 2 (`LKT40015065`, seit 29. Oktober 2020), § 14 (`LKT40015069`), § 15
 (`LKT40015070`), § 16 (`LKT40010612`), § 17 (`LKT40012575`), § 19b (`LKT40012578`), § 20 (`LKT40010619`).
 
 Zitate:
@@ -24,15 +24,20 @@ Zitate:
 ## Lesarten
 
 * **Berufe ohne Gesundheits- oder Sicherheitsbezug.** § 16 Abs 1 erlaubt die Überprüfung nur bei Tätigkeiten, die die
-  öffentliche Gesundheit oder die Sicherheit berühren. § 17 Abs 1 zählt die Fälle auf, in denen die Dienstleistung erbracht werden
-  darf, und nennt den Fall ohne Überprüfung nicht eigens; das Modell liest § 14 Abs 1 und § 15 Abs 1 so, dass nach der Anzeige ohne
-  Weiteres erbracht werden darf.
-* **Anzeige.** Ohne vorherige schriftliche Anzeige antwortet `dienstleistungNachAnzeige` mit `nein` (§ 15 Abs 1, § 20 lit a).
+  öffentliche Gesundheit oder die Sicherheit berühren, § 16 Abs 3 und § 17 Abs 1 unterscheiden nicht. Vor Entscheidung oder
+  Fristablauf ist die Antwort für die übrigen Berufe deshalb `offen`.
+* **Anzeige.** Ohne Anzeige oder deren Ersatz (§ 15 Abs 3, 4) und vor ihr antwortet `dienstleistungNachAnzeige` mit `nein`.
+* **Europäischer Berufsausweis.** Am Tag mit derselben Zahl im achtzehnten Folgemonat ist `offen`, ob er noch gilt.
 * **Frist ohne Entscheidung.** Ob die Frist des § 16 Abs 3 abgelaufen ist, kommt aus `KBQAG.pruefungEntschieden`.
+* **Vorübergehend und gelegentlich; jährliche Erneuerung.** Das Modell setzt voraus, dass die Tätigkeit nur vorübergehend und
+  gelegentlich ausgeübt wird und dass `anzeige` die für diesen Zeitraum gültige Anzeige ist (die erste oder ihre Erneuerung). Ob
+  rechtzeitig erneuert wurde, prüft es nicht.
+* **Frühjahr 2020.** Die Frist der Überprüfung rechnet `pruefungEntschieden` samt der Hemmung von 22. März bis 30. April 2020;
+  die übrigen Zeiträume hier (Berufsausweis, ein Jahr Berufsausübung, Tageszahlen) sind keine Verfahrensfristen.
 
 ## Rechtsprechung
 
-Siehe die Abfrage im Prüfbericht; es ist kein Rechtssatz zu diesen Paragraphen verwendet.
+RECHTSPRECHUNG_K
 
 ## Befunde
 
@@ -40,12 +45,24 @@ Siehe die Abfrage im Prüfbericht; es ist kein Rechtssatz zu diesen Paragraphen 
 * **Die Vorwarnung betrifft in Kärnten auch Gesundheitsberufe**; Oberösterreich nennt nur Pflege und Erziehung Minderjähriger
   (§ 26 Abs 1 Oö. BQAG).
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 20 lit e nennt „§ 13 Abs. 3“, § 13 hat aber nur zwei
+Absätze; § 16 Abs 5 (Frist nach der Eignungsprüfung) verweist auf „§ 3 Abs. 1 Z 2 lit. a“, eine Stelle, die § 3 nicht hat.
+
 ## Nicht modelliert
 
 * § 15 Abs 1 lit a bis f (vorzulegende Unterlagen), Abs 2 (jährliche Erneuerung), § 16 Abs 2 (Anhörung), Abs 5 (Frist nach der
   Eignungsprüfung), § 17 Abs 3 und 4 (Inhalt der Informationen), § 19b Abs 3 und 4 (unverzüglich; Rechtsschutz).
 * § 20: Verjährung nach § 31 VStG, Strafbemessung, Versuch.
 * § 4d (Teilqualifikation) nur als Eingabe bei der Berufsbezeichnung.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000212/p14/abs2: Anwendbare Berufs- und Disziplinarvorschriften: Verweisung ohne eigene Rechnung.
+@nicht-modelliert 20000212/p15/abs2: Jährliche Erneuerung der Anzeige: nicht gerechnet; `anzeige` ist die gültige Anzeige (siehe Lesarten).
+@nicht-modelliert 20000212/p17/abs3, 20000212/p17/abs4: Inhalt der Informationen an die Dienstleistungsempfänger: noch nicht modelliert.
+@nicht-modelliert 20000212/p19b/abs3, 20000212/p19b/abs4: Unverzügliche Unterrichtung, Rechtsschutz gegen die Warnung und Hinweis darauf: noch nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -65,14 +82,16 @@ def inkraftDienstleistung : Datum := ⟨2020, 10, 31⟩
 def inkraftAusuebung : Datum := ⟨2018, 12, 1⟩
 
 /-- § 14 Abs 1: berechtigt ist, wer in einem Mitgliedstaat niedergelassen ist und dort zur entsprechenden Tätigkeit berechtigt ist
-    (lit a) oder, bei dort nicht geregelter Tätigkeit, sie mindestens ein Jahr in den letzten zehn Jahren ausgeübt hat (lit b).
+    (lit a) oder, bei dort nicht geregelter Tätigkeit, sie mindestens ein Jahr in den letzten zehn Jahren in einem oder mehreren
+    Mitgliedstaaten ausgeübt hat (lit b). Ob eine Berechtigung bei nicht geregelter Tätigkeit ohne das Jahr genügt, ist `offen`.
 
     @key 20000212/p14/abs1 -/
 def dienstleistungsberechtigt (stichtag : Datum) (niedergelassen dortGeregelt dortBerechtigt : Wertung)
     (monateInZehnJahren : Nat) : Option Wertung :=
   if Datum.le inkraftDienstleistung stichtag then
     some (niedergelassen.und
-      (dortBerechtigt.oder (dortGeregelt.nicht.und (Wertung.ofBool (decide (12 ≤ monateInZehnJahren))))))
+      ((dortBerechtigt.und (dortGeregelt.oder .offen)).oder
+        (dortGeregelt.nicht.und (Wertung.ofBool (decide (12 ≤ monateInZehnJahren))))))
   else none
 
 /-- Wie die Behörde über die Dienstleistung entschieden hat (§ 16 Abs 3 bis 5, § 17 Abs 1). -/
@@ -84,34 +103,41 @@ inductive Stand where
   /-- Überprüft, keine schwerwiegende Gefährdung, Entscheidung zugestellt. -/
   | keineGefahr
   /-- Eignungsprüfung aufgetragen und erfolgreich abgelegt (oder nicht). -/
-  | eignungspruefung (bestanden : Wertung)
+  | eignungspruefung (zugestellt : Datum) (bestanden : Wertung)
   deriving DecidableEq
 
-/-- § 17 Abs 1 mit § 15 Abs 1 und § 16: darf die Dienstleistung am Tag `tag` erbracht werden? `angezeigt`: die schriftliche
-    Anzeige ist erfolgt. Vorausgesetzt ist die Berechtigung nach § 14 Abs 1 (`dienstleistungsberechtigt`): `ja` heißt, dass nach
+/-- § 17 Abs 1 mit § 15 Abs 1 und § 16: darf die Dienstleistung am Tag `tag` erbracht werden? `angezeigtOderErsetzt`: die schriftliche
+    Anzeige ist erfolgt oder ersetzt (§ 15 Abs 3 Information über die Meldung in einem anderen Bundesland, Abs 4 Europäischer
+    Berufsausweis). Eine Eignungsprüfung, die erst nach Fristablauf aufgetragen wurde, hindert nicht mehr. Vorausgesetzt ist die Berechtigung nach § 14 Abs 1 (`dienstleistungsberechtigt`): `ja` heißt, dass nach
     diesem Verfahren nichts entgegensteht. `anzeige`, `vollstaendig` und `schwierigkeiten` bestimmen die Frist des § 16 Abs 3 (`pruefungEntschieden`).
 
     @key 20000212/p15/abs1, 20000212/p17/abs1 -/
-def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigt : Bool)
+def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigtOderErsetzt : Bool)
     (beruehrtGesundheitOderSicherheit schwierigkeiten : Wertung) (stand : Stand) : Option Wertung :=
   if ¬ Datum.le inkraftDienstleistung tag then none
-  else if ¬ angezeigt then some .nein
+  else if ¬ angezeigtOderErsetzt ∨ Datum.lt tag anzeige then some .nein
   else
     let geprueft : Option Wertung :=
       match stand with
       | .keineEntscheidung =>
         (pruefungEntschieden anzeige vollstaendig tag schwierigkeiten).map (·.nicht)
       | .ohneUeberpruefung | .keineGefahr => some .ja
-      | .eignungspruefung b => some b
+      | .eignungspruefung zugestellt b =>
+        (pruefungEntschieden anzeige vollstaendig zugestellt schwierigkeiten).map fun rechtzeitig =>
+          match rechtzeitig with
+          | .nein => .ja
+          | .ja => b
+          | .offen => if b = .ja then .ja else .offen
     match beruehrtGesundheitOderSicherheit with
-    | .nein => some .ja
     | .ja => geprueft
-    | .offen => geprueft.map fun g => if g = .ja then .ja else .offen
+    | .nein | .offen => geprueft.map fun g => if g = .ja then .ja else .offen
 
 /-- Welcher Berufsbezeichnung sich der Dienstleister bedienen muss oder darf. -/
 inductive Bezeichnung where
   /-- Die Berufsbezeichnung (oder der Ausbildungsnachweis) des Herkunftsstaats. -/
   | herkunft
+  /-- Ob die Überprüfung erfolgreich war, steht noch nicht fest. -/
+  | offen
   /-- Er darf auch die landesgesetzliche Bezeichnung führen. -/
   | auchLandesbezeichnung
   deriving DecidableEq
@@ -124,7 +150,8 @@ def berufsbezeichnung (stichtag : Datum) (stand : Stand) (teilqualifikation : Bo
   if Datum.le inkraftAusuebung stichtag then
     some (match stand, teilqualifikation with
       | .keineGefahr, false => .auchLandesbezeichnung
-      | .eignungspruefung .ja, false => .auchLandesbezeichnung
+      | .eignungspruefung _ .ja, false => .auchLandesbezeichnung
+      | .eignungspruefung _ .offen, false => .offen
       | _, _ => .herkunft)
   else none
 
@@ -140,12 +167,14 @@ def information (beginn informiert : Datum) : Option Bool :=
 def ausweisGiltAlsAnzeige (uebermittelt tag : Datum) : Option Wertung :=
   if Datum.le inkraftDienstleistung tag then ausweisAlsAnzeige uebermittelt tag else none
 
-/-- § 19b Abs 1: die Vorwarnung betrifft landesgesetzlich geregelte Gesundheitsberufe und Berufe der Pflege und Erziehung
-    Minderjähriger.
+/-- § 19b Abs 1: eine Warnung, wenn einem Angehörigen eines Gesundheitsberufs oder eines Berufs der Pflege und Erziehung
+    Minderjähriger die Ausübung untersagt oder beschränkt worden ist; nach dem Schlussteil des Abs 2 außerdem bei jedem Beruf,
+    sobald gerichtlich festgestellt ist, dass die Anerkennung mit gefälschten Nachweisen beantragt wurde.
 
     @key 20000212/p19b/abs1 -/
-def vorwarnpflichtig (gesundheitsberuf pflegeOderErziehungMinderjaehriger : Bool) : Bool :=
-  gesundheitsberuf || pflegeOderErziehungMinderjaehriger
+def vorwarnpflichtig (untersagtOderBeschraenkt gesundheitsberuf pflegeOderErziehungMinderjaehriger faelschungFestgestellt : Bool) :
+    Bool :=
+  faelschungFestgestellt || (untersagtOderBeschraenkt && (gesundheitsberuf || pflegeOderErziehungMinderjaehriger))
 
 /-- § 19b Abs 2 (Übermittlung der Warnung, ab der Entscheidung) und Abs 5 (Löschung, ab Aufhebung oder Ablauf): „längstens drei
     Tage“ bzw. „innerhalb von drei Tagen“.
@@ -184,22 +213,23 @@ where inkraftBedingungenStrafe : Datum := ⟨2016, 1, 18⟩
     überschreiten.
 
     @key 20000212/p2 -/
-def schweizerArbeitstageZulaessig (stichtag : Datum) (arbeitstageImKalenderjahr : Nat) : Option Bool :=
+def schweizerArbeitstageGewahrt (stichtag : Datum) (arbeitstageImKalenderjahr : Nat) : Option Bool :=
   if Datum.le inkraftDienstleistung stichtag then some (decide (arbeitstageImKalenderjahr ≤ 90)) else none
 
 /-! ## Sätze -/
 
 /-- 90 Arbeitstage, beide Seiten. -/
 theorem schweizer_grenze :
-    schweizerArbeitstageZulaessig ⟨2026, 3, 1⟩ 90 = some true ∧ schweizerArbeitstageZulaessig ⟨2026, 3, 1⟩ 91 = some false := by
+    schweizerArbeitstageGewahrt ⟨2026, 3, 1⟩ 90 = some true ∧ schweizerArbeitstageGewahrt ⟨2026, 3, 1⟩ 91 = some false := by
   decide +kernel
 
 /-- Ist die Anzeige erfolgt und die Frist des § 16 Abs 3 ohne Entscheidung abgelaufen, darf die Dienstleistung erbracht werden. -/
 theorem kbqag_schweigen_erlaubt (anzeige vollstaendig tag : Datum) (schw : Wertung)
     (h : Datum.le inkraftDienstleistung tag)
+    (ha : Datum.lt tag anzeige = false)
     (hf : pruefungEntschieden anzeige vollstaendig tag schw = some .nein) :
     dienstleistungNachAnzeige anzeige vollstaendig tag true .ja schw .keineEntscheidung = some .ja := by
-  simp [dienstleistungNachAnzeige, h, hf, Wertung.nicht]
+  simp [dienstleistungNachAnzeige, ha, h, hf, Wertung.nicht]
 
 /-- Ohne Anzeige darf nie erbracht werden. -/
 theorem ohne_anzeige_nie (anzeige vollstaendig tag : Datum) (b s : Wertung) (st : Stand)
@@ -211,8 +241,10 @@ theorem ohne_anzeige_nie (anzeige vollstaendig tag : Datum) (b s : Wertung) (st 
 theorem kbqag_schweigen_grenze :
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true .ja .nein .keineEntscheidung = some .nein ∧
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keineEntscheidung = some .ja ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .nein .nein .keineEntscheidung = some .ja ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .ja .nein (.eignungspruefung .nein) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .nein .nein .keineEntscheidung = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ true .ja .nein (.eignungspruefung ⟨2026, 6, 1⟩ .nein) = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ true .nein .nein .keineEntscheidung = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .ja .nein (.eignungspruefung ⟨2026, 3, 2⟩ .nein) = some .nein ∧
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .offen .nein .keineGefahr = some .ja ∧
     dienstleistungNachAnzeige ⟨2020, 10, 1⟩ ⟨2020, 10, 1⟩ ⟨2020, 10, 30⟩ true .ja .nein .keineGefahr = none := by
   decide +kernel
@@ -222,6 +254,7 @@ theorem kbqag_berechtigung_beispiele :
     dienstleistungsberechtigt ⟨2026, 3, 1⟩ .ja .ja .ja 0 = some .ja ∧
     dienstleistungsberechtigt ⟨2026, 3, 1⟩ .ja .nein .nein 12 = some .ja ∧
     dienstleistungsberechtigt ⟨2026, 3, 1⟩ .ja .nein .nein 11 = some .nein ∧
+    dienstleistungsberechtigt ⟨2026, 3, 1⟩ .ja .nein .ja 0 = some .offen ∧
     dienstleistungsberechtigt ⟨2026, 3, 1⟩ .ja .ja .nein 120 = some .nein ∧
     dienstleistungsberechtigt ⟨2026, 3, 1⟩ .nein .ja .ja 0 = some .nein := by decide +kernel
 
@@ -229,9 +262,10 @@ theorem kbqag_berechtigung_beispiele :
 theorem bezeichnung_und_strafe :
     berufsbezeichnung ⟨2026, 3, 1⟩ .keineGefahr false = some .auchLandesbezeichnung ∧
     berufsbezeichnung ⟨2026, 3, 1⟩ .ohneUeberpruefung false = some .herkunft ∧
-    berufsbezeichnung ⟨2026, 3, 1⟩ (.eignungspruefung .ja) true = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ (.eignungspruefung ⟨2026, 3, 2⟩ .ja) true = some .herkunft ∧
     information ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧ information ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some false ∧
-    vorwarnpflichtig true false = true ∧ vorwarnpflichtig false false = false ∧
+    vorwarnpflichtig true true false false = true ∧ vorwarnpflichtig true false false false = false ∧
+    vorwarnpflichtig false true true false = false ∧ vorwarnpflichtig false false false true = true ∧
     strafrahmen ⟨2026, 3, 1⟩ .dienstleistungOhneAnzeige .nein = some (.bisCent 200000) ∧
     strafrahmen ⟨2026, 3, 1⟩ .dienstleistungOhneAnzeige .ja = some .strengereBestimmung ∧
     strafrahmen ⟨2016, 1, 17⟩ .dienstleistungOhneAnzeige .nein = none ∧
@@ -241,6 +275,6 @@ theorem bezeichnung_und_strafe :
 /-- Beispiel zu `kbqag_schweigen_erlaubt` und `ohne_anzeige_nie`. -/
 example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keineEntscheidung = some .ja ∧
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ false .ja .nein .keineEntscheidung = some .nein :=
-  ⟨kbqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel), ohne_anzeige_nie _ _ _ _ _ _ (by decide +kernel)⟩
+  ⟨kbqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel), ohne_anzeige_nie _ _ _ _ _ _ (by decide +kernel)⟩
 
 end AustrianLawLean.KBQAG
