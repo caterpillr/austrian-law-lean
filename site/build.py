@@ -2120,6 +2120,7 @@ FRAGEN_GRUPPE = {
     "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
     "BerufsanerkennungVoraussetzungen": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungen.lean (Tir. EU-BAG, Vbg. LDBG: Anerkennung, Berufsausweis)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
+    "HeerDisziplin2": 2,  # AustrianLawLean/Fragen/HeerDisziplin2.lean (HDG 2014 §§ 5 bis 8, 38, 50 bis 52, 65, 66)
     "Heer1": 2,  # AustrianLawLean/Fragen/Heer1.lean (HDG 2014 §§ 3, 47, 48; MBFG 2004 §§ 6, 13a)
     "KtnSHGPersonenkreis": 2,  # AustrianLawLean/Fragen/KtnSHGPersonenkreis.lean (wie SozialhilfeKaernten)
     "AufzuegeSbgStmk": 2,  # AustrianLawLean/Fragen/AufzuegeSbgStmk.lean (Prüffristen von Aufzügen in Salzburg und der Steiermark)

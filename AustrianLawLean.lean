@@ -2782,6 +2782,7 @@ import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Hebammengremium
 import AustrianLawLean.Fragen.HebammenZugang
 import AustrianLawLean.Fragen.Heer1
+import AustrianLawLean.Fragen.HeerDisziplin2
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
 import AustrianLawLean.Fragen.HeerStrafrecht
@@ -4020,6 +4021,9 @@ import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HbG.Pflichten
 import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HbG.Verguetung
+import AustrianLawLean.HDG.Disziplinarstrafen
+import AustrianLawLean.HDG.Fuehrungsblatt
+import AustrianLawLean.HDG.Rechtsmittel
 import AustrianLawLean.HDG.Strafrahmen
 import AustrianLawLean.HDG.Verjaehrung
 import AustrianLawLean.HebG.Ausuebung
