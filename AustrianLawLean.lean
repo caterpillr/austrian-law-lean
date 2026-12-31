@@ -480,6 +480,7 @@ import AustrianLawLean.Alltagsfristen.GSVG1
 import AustrianLawLean.Alltagsfristen.GSVG2
 import AustrianLawLean.Alltagsfristen.GSVG3
 import AustrianLawLean.Alltagsfristen.GSVG5
+import AustrianLawLean.Alltagsfristen.GSVG6
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -620,6 +621,7 @@ import AustrianLawLean.Altersgrenzen.StmkGVBG
 import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
+import AustrianLawLean.Altersgrenzen.UG
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
 import AustrianLawLean.AlVG.Altersteilzeitgeld
@@ -1331,6 +1333,7 @@ import AustrianLawLean.Betraege.GSVG2
 import AustrianLawLean.Betraege.GSVG3
 import AustrianLawLean.Betraege.GSVG4
 import AustrianLawLean.Betraege.GSVG5
+import AustrianLawLean.Betraege.GSVG6
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2622,6 +2625,7 @@ import AustrianLawLean.Fragen.AsvgUnfall
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.AufnahmeUndLehrgaenge
 import AustrianLawLean.Fragen.Aufsichtsorgane
 import AustrianLawLean.Fragen.AufsichtsorganeSbgStmk
 import AustrianLawLean.Fragen.Aufzuege
@@ -2909,6 +2913,7 @@ import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
 import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichPension
+import AustrianLawLean.Fragen.GewerblichPensionLeistung
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -3277,6 +3282,7 @@ import AustrianLawLean.Fragen.PflichtschulenLaender
 import AustrianLawLean.Fragen.Pflichtversicherung
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PickerlUndAusland
+import AustrianLawLean.Fragen.PlaetzeUndBescheinigungen
 import AustrianLawLean.Fragen.PolizeiAufgaben
 import AustrianLawLean.Fragen.PolizeiBefugnisse
 import AustrianLawLean.Fragen.PolizeiDaten
@@ -4248,7 +4254,11 @@ import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GSVG.Nachentrichtung
 import AustrianLawLean.GSVG.Pflicht
+import AustrianLawLean.GSVG.PvAlterspension
 import AustrianLawLean.GSVG.PvBemessung
+import AustrianLawLean.GSVG.PvErwerbsunfaehigkeit
+import AustrianLawLean.GSVG.PvHinterbliebene
+import AustrianLawLean.GSVG.PvHinterbliebenenAusmass
 import AustrianLawLean.GSVG.PvWanderversicherung
 import AustrianLawLean.GSVG.PvWartezeit
 import AustrianLawLean.GSVG.PvZeiten
@@ -7472,15 +7482,20 @@ import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
 import AustrianLawLean.UG.Anerkennung
 import AustrianLawLean.UG.Arbeiten
+import AustrianLawLean.UG.Aufnahmeverfahren
+import AustrianLawLean.UG.Ausserordentliche
 import AustrianLawLean.UG.Beurlaubung
 import AustrianLawLean.UG.Beurteilung
+import AustrianLawLean.UG.Curricula
 import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.UG.Grade
 import AustrianLawLean.UG.Nostrifizierung
+import AustrianLawLean.UG.Numerusclausus
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Pruefungsverfahren
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.StudienbeitragVerfahren
+import AustrianLawLean.UG.Studienformen
 import AustrianLawLean.UG.Studierende
 import AustrianLawLean.UG.Studium
 import AustrianLawLean.UG.Universitaetsreife

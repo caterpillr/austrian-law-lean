@@ -2046,6 +2046,8 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
+    "PlaetzeUndBescheinigungen": 2,  # AustrianLawLean/Fragen/PlaetzeUndBescheinigungen.lean (§§ 69–71c UG)
     "PruefungenUndStudienabschluss": 2,  # AustrianLawLean/Fragen/PruefungenUndStudienabschluss.lean (§§ 72–92 UG)
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
     "ZulassungUndBeurlaubung": 2,  # AustrianLawLean/Fragen/ZulassungUndBeurlaubung.lean (§§ 51–68 UG)
@@ -2217,6 +2219,7 @@ FRAGEN_GRUPPE = {
     "UnfallHinterbliebene": 2,  # AustrianLawLean/Fragen/UnfallHinterbliebene.lean (ASVG §§ 204 bis 220)
     "PensionZeiten": 2,  # AustrianLawLean/Fragen/PensionZeiten.lean (ASVG §§ 221 bis 240)
     "GewerblichPension": 2,  # AustrianLawLean/Fragen/GewerblichPension.lean (GSVG §§ 115 bis 129)
+    "GewerblichPensionLeistung": 2,  # AustrianLawLean/Fragen/GewerblichPensionLeistung.lean (GSVG §§ 130 bis 148a)
     "Langzeitpension": 2,  # AustrianLawLean/Fragen/Langzeitpension.lean (ASVG §§ 607, 617)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
