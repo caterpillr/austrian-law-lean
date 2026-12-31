@@ -340,7 +340,7 @@ inductive Uebermittlung where
 
 /-- § 48c Abs 6: Erlaubt (bei Z 3: verlangt) die Bestimmung diese Übermittlung? `none`: ihre Voraussetzungen liegen nicht vor, andere
     Grundlagen sind nicht geprüft. § 48d schließt Abs 6 für Landes- und Gemeindeabgaben aus.
-    @key p48c/abs6, p48c/abs6/satz1, p48c/abs6/satz2, p48c/abs6/lita, p48c/abs6/litb, p48c/abs6/litc, p48c/abs6/litd,
+    @key p48c/abs6, p48c/abs6/satz1, p48c/abs6/satz2, p48c/abs6/lita, p48c/abs6/litb, p48c/abs6/litd,
     @key p48c/abs6/s1/satz1, p48c/abs6/s1/satz2, p48c/abs6/z2, p48c/abs6/z3/satz1, p48c/abs6/z3/satz2 -/
 def uebermittlungNachAbs6 (landesabgabe : Bool) (u : Uebermittlung) : Option Bool :=
   if landesabgabe then none
@@ -405,7 +405,8 @@ theorem bao_ifg_und_rechtsetzung :
     verarbeitungNachAbs10 false true = none := by decide
 
 /-- § 48c Abs 11 (ab 1. Jänner 2027): Daten des Bundesamts für Eich- und Vermessungswesen zum Einheitswert dürfen auch zur
-    Abgabenerhebung verarbeitet werden. `none`: diese Befugnis gibt es am Tag noch nicht. -/
+    Abgabenerhebung verarbeitet werden. `none`: diese Befugnis gibt es am Tag noch nicht.
+    @key p48c/abs11 -/
 def einheitswertDatenWeiterverarbeiten (tag : Datum) : Option Bool :=
   if Datum.lt tag ⟨2027, 1, 1⟩ then none else some true
 

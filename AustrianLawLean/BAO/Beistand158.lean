@@ -4,10 +4,10 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Beistand der Behörden und Notare, Registerabfragen und Unbedenklichkeitsbescheinigung (§§ 158 bis 160 BAO)
 
-Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 158
-(`NOR40254850`), bis 31. Dezember 2026, § 159 (`NOR12043933`), § 160 (`NOR40258393`) seit 1. Jänner 2024.
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 158
+(`NOR40282803`), § 159 (`NOR12043933`), § 160 (`NOR40258393`) seit 1. Jänner 2024.
 
-Ab 1. Jänner 2027 gilt die neue Fassung § 158 (`NOR40279882`); sie fügt Abs 4h an (§ 323 Abs 92 BAO).
+Seit 1. Jänner 2027 hat § 158 die neuen Abs 4h und 4i (Vorfassung bis 31. Dezember 2026: `NOR40254850`; § 323 Abs 92 und 93 BAO).
 
 Zitate:
 * **§ 158 Abs 1 Satz 1 BAO:** „Die Abgabenbehörden sind für Zwecke der Abgabenerhebung berechtigt, mit allen Dienststellen der Körperschaften des öffentlichen Rechtes (soweit sie nicht als gesetzliche Berufsvertretungen tätig sind) und mit der Oesterreichischen Nationalbank (in ihrer Eigenschaft als Überwachungsstelle für die Devisenbewirtschaftung) unmittelbares Einvernehmen durch Ersuchschreiben zu pflegen.“
@@ -53,10 +53,8 @@ Zitate:
 * **§ 158 Abs 4g Z 3 BAO:** „Beurteilung von Vorfragen;“
 * **§ 158 Abs 4g Z 4 BAO:** „Einhebung, Sicherung und Einbringung von Abgaben und von nach dem FinStrG festgesetzten Geldstrafen, Wertersätzen, Kosten des Strafverfahrens sowie Zwangs- und Ordnungsstrafen;“
 * **§ 158 Abs 4g Z 5 BAO:** „Vorbereitung der Geltendmachung einer Haftung.“
-* **§ 158 Abs 4h Satz 1 BAO** (`NOR40279882`, ab 1. Jänner 2027): „Der Bundesminister für Justiz ist verpflichtet, spätestens am ersten Werktag nach der Grundbuchseintragung dem Bundesminister für Finanzen zum Zweck der Erhebung von Abgaben einschließlich des automationsunterstützten Risikomanagements über eine elektronische Schnittstelle Änderungen von Grundbuchseintragungen im Sinn des § 80 Abs. 5 Z 1 BewG 1955 oder von Pfandrechten, vorbehaltenen Pfandrechten oder Wohnungseigentum in strukturierter Form mitzuteilen.“
-* **§ 158 Abs 4i BAO** (BGBl. I Nr. 129/2026, Art 13 Z 14, § 323 Abs 93, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte ihn
-  am 30. Dezember 2026 noch nicht): Der für Wirtschaft zuständige Bundesminister übermittelt dem Finanzminister bestimmte
-  Daten aus dem Gewerbesystem GISA, einmalig zu einem per Verordnung festzulegenden Stichtag und Änderungen auf Anfrage.
+* **§ 158 Abs 4h Satz 1 BAO** (`NOR40282803`, ab 1. Jänner 2027): „Der Bundesminister für Justiz ist verpflichtet, spätestens am ersten Werktag nach der Grundbuchseintragung dem Bundesminister für Finanzen zum Zweck der Erhebung von Abgaben einschließlich des automationsunterstützten Risikomanagements über eine elektronische Schnittstelle Änderungen von Grundbuchseintragungen im Sinn des § 80 Abs. 5 Z 1 BewG 1955 oder von Pfandrechten, vorbehaltenen Pfandrechten oder Wohnungseigentum in strukturierter Form mitzuteilen.“
+* **§ 158 Abs 4i Satz 1 BAO** (ab 1. Jänner 2027): „Der für Wirtschaft zuständige Bundesminister ist verpflichtet, zum Zweck der Erhebung von Abgaben einschließlich des automationsunterstützten Risikomanagements dem Bundesminister für Finanzen in strukturierter Form die im Gewerbesystem Austria (GISA) gespeicherten Daten gemäß § 365a Abs. 1 und Abs. 2 Z 9, 10, 12 und 13, § 365b Abs. 1 und Abs. 2 Z 2, 3, 6 und 7 und § 365d Z 1 und Z 3 bis 6 der Gewerbeordnung 1994 – GewO 1994, BGBl. Nr. 194/1994, zur Verfügung zu stellen.“
 * **§ 158 Abs 5 BAO:** „Die Vorschriften zum Schutz des Brief-, Post- und Fernmeldegeheimnisses bleiben unberührt.“
 * **§ 159 Satz 1 BAO:** „§ 158 Abs. 1 gilt auch für Ersuchschreiben an Notare, soweit sich das Ersuchen auf die Tätigkeit der Notare im Rahmen ihres gesetzlichen Wirkungskreises als Gerichtskommissäre oder auf Notariatsakte mit Ausnahme der noch nicht kundgemachten letztwilligen Anordnungen bezieht.“
 * **§ 159 Satz 2 BAO:** „Die Beantwortung solcher Ersuchschreiben darf nicht mit dem Hinweis auf gesetzliche Verpflichtungen zur Verschwiegenheit abgelehnt werden.“
@@ -109,6 +107,8 @@ gelesen). § 159 nicht abgefragt, Entscheidungstexte nicht durchsucht.
 
 @nicht-modelliert p158/abs5: Vorbehalt des Brief-, Post- und Fernmeldegeheimnisses.
 
+@nicht-modelliert p158/abs4h/satz2: Verordnungsermächtigung zu weiteren Grundbuchsänderungen.
+@nicht-modelliert p158/abs4i: Übermittlung der GISA-Daten durch den Wirtschaftsminister; Stichtag erst durch Verordnung.
 @nicht-modelliert p158/abs4a, p158/abs4b, p158/abs4c, p158/abs4d, p158/abs4e, p158/abs4f: Übermittlungspflichten anderer Stellen an das Finanzministerium und Ermächtigungen zur Übermittlung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -238,7 +238,8 @@ inductive Aenderung4h where
 
 /-- § 158 Abs 4h Satz 1: Wurde rechtzeitig übermittelt? Spätestens am ersten Werktag nach der Grundbuchseintragung.
     `none`: keine Pflicht nach Satz 1 (vor 2027 oder andere Änderung; weitere kann eine Verordnung vorsehen). Die Lesarten ‚Werktag ist auch Samstag‘ und ‚nur Montag bis Freitag‘ werden
-    verglichen. -/
+    verglichen.
+    @key p158/abs4h/satz1 -/
 def bao_meldung158_4h (k : Kalender) (aenderung : Aenderung4h) (eintragung uebermittelt : Tag) : Option Wertung :=
   if eintragung < bao_ab2027 || aenderung == .sonstige then none
   else

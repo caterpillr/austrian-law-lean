@@ -75,8 +75,6 @@ betreffen überwiegend ältere Fassungen mit anderen Grenzen. Zu §§ 120a, 122,
 @nicht-modelliert p125/abs5/satz2: Geltung von Satz 1 bei jeder Buchführung
 @nicht-modelliert p125/abs5/satz3: Verordnungsermächtigung
 @nicht-modelliert p126/abs1: Aufzeichnungen nach den einzelnen Abgabenvorschriften, deren Inhalt dort steht
-@nicht-modelliert p121a/abs6/satz1: Verordnungsermächtigung (bis 2026)
-@nicht-modelliert p121a/abs6/satz2: Verordnung zur elektronischen Übermittlung (bis 2026)
 @nicht-modelliert p121a/abs9: Verweisklausel auf das Erbschafts- und Schenkungssteuergesetz 1955
 @nicht-modelliert p128/abs4: Bewilligung von Erleichterungen im Einzelfall (Ermessen)
 @nicht-modelliert p128/abs3/satz2: Zeitgerechtheit nach § 131 Abs 1 Z 2 lit a, siehe `BAO.AufzeichnungenUndKasse`
@@ -143,7 +141,7 @@ inductive Meldeweg where
 
 /-- § 121a Abs 5: Elektronisch, außer das ist nicht zumutbar; ab 2027 mit dem amtlichen Formular in FinanzOnline. Für Erwerbe bis
     31. Juli 2008 gibt es die Anzeige nicht (§ 323 Abs 22 BAO, `none`).
-    @key 10003940/p121a/abs5 -/
+    @key 10003940/p121a/abs5/satz1 -/
 def meldeweg (erwerb : Datum) (f : Fassung) (zumutbar : Bool) : Option Meldeweg :=
   if Datum.le erwerb ⟨2008, 7, 31⟩ then none
   else some (if !zumutbar then .ohneElektronik else if f == .ab2027 then .finanzOnlineFormular else .elektronisch)
@@ -173,7 +171,8 @@ theorem bao_anzeigefrist_beispiele :
 
 /-- Die Grenze des § 125 Abs 1 in Cent für die Anwendung im Kalenderjahr `j` auf den Umsatz des Jahres `y`: 700 000 Euro, ab der
     Anwendung im Jahr 2027 eine Million, auch für die Umsätze 2025 und 2026 (§ 323 Abs 93). `neu2024` ist die Lesart, dass auch
-    ein Umsatz vor 2025 an der neuen Grenze gemessen wird (im Text nicht geregelt). -/
+    ein Umsatz vor 2025 an der neuen Grenze gemessen wird (im Text nicht geregelt).
+    @key 10003940/p323/abs93/z1 -/
 def grenzeCent (j y : Nat) (neu2024 : Bool) : Nat :=
   if 2027 ≤ j ∧ (2025 ≤ y ∨ neu2024 = true) then 100000000 else 70000000
 

@@ -188,7 +188,8 @@ inductive Dienstart where
     sind ausgenommen (für sie gilt § 5 Abs 1 Z 2). Ab 1. Jänner 2027 sind auch Zeitsoldaten ausgenommen (NOR40282412): Für ab 2027
     erstmals Taugliche (`erstmalsTauglich`) gilt die erhöhte Grundvergütung des neuen § 5 Abs 1 Z 2, also `.kein`; für früher
     Taugliche bleibt nach § 61 Abs 21 der alte § 5 nur für Grundwehrdiener, was bei ihnen gilt, ist `.offen` (Lesarten, siehe Dateikopf).
-    @key 20001214/p3/abs2 -/
+    @key 20001214/p3/abs2
+    @key 20001214/p61/abs21 -/
 def einsatzmonatsgeld (stichtag erstmalsTauglich : Datum) (dienst : Dienstart) (a : Einsatzart) (g : Gruppe) (p : Phase)
     (r : Nat) : Leistung :=
   if lt stichtag beginnEinsatzmonatsgeld then .fruehereFassung
@@ -448,7 +449,8 @@ def tageAb (ab : Datum) (u : Uebung) : Nat :=
   else u.beginn.toTag + u.tage - ab.toTag |> min u.tage
 
 /-- § 61 Abs 22 Satz 2 und § 9b ab 2027: Von einer nicht freiwilligen Übung zählen nur Tage vor 2027 (§ 9b neu gilt nur für
-    freiwillige Übungen), und auch sie nur bei einem Antrag bis 31. Dezember 2030 (§ 61 Abs 22 Satz 2). -/
+    freiwillige Übungen), und auch sie nur bei einem Antrag bis 31. Dezember 2030 (§ 61 Abs 22 Satz 2).
+    @key 20001214/p61/abs22/satz2 -/
 def zaehlbar (antrag : Datum) (u : Uebung) : Uebung :=
   if u.freiwillig then u
   else if lt ⟨2030, 12, 31⟩ antrag then { u with tage := 0 }
@@ -456,8 +458,8 @@ def zaehlbar (antrag : Datum) (u : Uebung) : Uebung :=
 
 /-- § 61 Abs 20 (für Übungen vor 2027 nach Abs 22 weiter anzuwenden): Tage ab 1. 1. 2020 bis 31. 12. 2026 zählen nur, wenn ab
     1. 9. 2024 Übungstage von zusammen mindestens fünf geleistet wurden (Lesarten 5 und 9); Tage ab 2027 zählen ohne diese
-    Schwelle (§ 9b neu kennt sie nicht). § 61 Abs 22 (ab 2027) ist im Stellenbericht noch nicht schlüsselbar.
-    @key 20001214/p61/abs20 -/
+    Schwelle (§ 9b neu kennt sie nicht). 
+    @key 20001214/p61/abs22/satz1 -/
 def anrechenbareTage (uebungen : List Uebung) : Nat :=
   (uebungen.map (tageAb beginnReform)).sum +
     if (uebungen.map (tageAb ⟨2024, 9, 1⟩)).sum < 5 then 0

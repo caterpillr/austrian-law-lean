@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Leistungen des Arbeitgebers, die nicht zu den Einkünften aus nichtselbständiger Arbeit gehören (§ 26 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 26 (`NOR40280877`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 26 (`NOR40280834`; Vorfassung `NOR40280877`).
 
 § 26 zählt auf, was ein Arbeitgeber leisten kann, ohne dass es Arbeitslohn ist: Berufskleidung, durchlaufende Gelder, Ausbildung, Dienstreisen (Tages- und Nächtigungsgeld), Fahrkarten, Umzugskosten, Beiträge an Pensionskassen und BV-Kassen, Stiftungszuwendungen und digitale Arbeitsmittel samt Telearbeitspauschale. Das Modul rechnet die Beträge und Grenzen nach und gibt für unbestimmte Begriffe (typische Berufskleidung, Zumutbarkeit der täglichen Rückkehr, betriebliches Interesse) `Wertung` zurück. Die Sätze der Bundesbediensteten (Kilometergeld, Auslandstagesgeld) ändern sich per Verordnung und sind Parameter. Nicht ausgenommen bedeutet hier nicht „Lohn“: Ein Ergebnis `nein` oder `false` sagt nur, dass die Ausnahme dieser Ziffer nicht greift.
 
@@ -329,7 +329,7 @@ theorem stiftung_grenzfall :
     seine berufliche Tätigkeit unentgeltlich überlässt“, gehört nicht zum Arbeitslohn. Ob das
     Arbeitsmittel „für seine berufliche Tätigkeit“ überlassen wird, ist unbestimmt (`Wertung`); die
     unentgeltliche Überlassung ist eine Tatsache.
-    @key p26/z9/satz1 -/
+    @key p26/z9 -/
 def digitalesArbeitsmittelKeinLohn (unentgeltlichUeberlassen : Bool) (fuerBerufTaetigkeit : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool unentgeltlichUeberlassen) fuerBerufTaetigkeit
 
@@ -343,7 +343,7 @@ theorem arbeitsmittel_beispiele :
     das steuerfrei Ausgezahlte 300 Euro im Kalenderjahr, ist der Rest steuerpflichtiger Arbeitslohn.
     Der steuerfreie Betrag in Cent; `ausgewiesen` ist die Angabe im Lohnzettel bzw. in der
     Lohnbescheinigung.
-    @key p26/z9/lita, p26/z9/litb -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def telearbeitspauschaleFreiCent (telearbeitstage ausgezahltCent : Nat) (ausgewiesen : Bool) : Nat :=
   if ausgewiesen then min ausgezahltCent (min (300 * min telearbeitstage 100) 30000) else 0
 

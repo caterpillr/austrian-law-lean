@@ -113,8 +113,7 @@ das prüft der Aufrufer. (3) Ob eine Schenkung vorliegt, ist ein Parameter (`Vor
 * Die Zusammenrechnung mehrerer Erwerbe von verschiedenen Personen und die Reihenfolge, in der mehrere
   Erwerbe an einem Tag anfallen.
 
-@nicht-modelliert 10003940/p121a/abs6/satz1: Verordnungsermächtigung zu Form, Inhalt und elektronischer Übermittlung der Anzeige
-@nicht-modelliert 10003940/p121a/abs6/satz2: Anmerkung zum aufgehobenen Abs 7
+@nicht-modelliert 10003940/p121a/abs5/satz2: Anmerkung des RIS zu den aufgehobenen Abs 6 und 7
 @nicht-modelliert 10003940/p121a/abs9: Verweisung auf das Erbschafts- und Schenkungssteuergesetz 1955 in der Fassung vor BGBl. I Nr. 85/2008
 
 Keine Rechtsauskunft. Siehe README.
@@ -604,7 +603,8 @@ inductive Anzeigeform where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 121a Abs 5 (ab 2027): FinanzOnline, außer die elektronische Übermittlung ist nicht zumutbar. -/
+/-- § 121a Abs 5 (ab 2027): FinanzOnline, außer die elektronische Übermittlung ist nicht zumutbar.
+    @key 10003940/p121a/abs5/satz1 -/
 def anzeigeform (tag : Datum) (zumutbar : Bool) : Anzeigeform :=
   if tag.jahr < 2027 then .nichtGeregelt else if zumutbar then .finanzOnline else .andereForm
 

@@ -4,17 +4,17 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # e-card, ELSY, Notfallsdaten, Kontrollen und Mitwirkung (§§ 31a bis 32h ASVG)
 
-Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 31a (`NOR40272339`), § 31b
-(`NOR40264335`), § 31d (`NOR40272331`), § 32 (`NOR40211033`), § 32a (`NOR40211034`), § 32b (`NOR40259065`), § 32h
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 31a (`NOR40272339`), § 31b
+(`NOR40264335`), § 31d (`NOR40272331`), § 32 (`NOR40211033`), § 32a (`NOR40279629`), § 32b (`NOR40279576`), § 32h
 (`NOR40174088`).
 
-Künftig, ab 1. Jänner 2027: § 32a (`NOR40279629`) und § 32b (`NOR40279576`); § 32a hat dann einen neuen Abs 4 (BGBl. I
-Nr. 62/2026), § 32b eine neue Überschrift und einen neuen Abs 2 (BGBl. I Nr. 64/2026).
+Seit 1. Jänner 2027 hat § 32a den neuen Abs 4 (BGBl. I Nr. 62/2026) und § 32b eine neue Überschrift und einen neuen Abs 2
+(BGBl. I Nr. 64/2026); vorher galten § 32a (`NOR40211034`) und § 32b (`NOR40259065`).
 
 Verordnung über Lichtbilder auf e-cards (BGBl. II Nr. 231/2019, Gesetzesnummer 20010735), dieselbe Abfrage: § 2
 (`NOR40216940`), § 3 (`NOR40221652`).
 
-Geltung: die am 29. Dezember 2026 geltende Fassung, für §§ 32a und 32b auch die ab 1. Jänner 2027 (Datumsweiche über `tag`;
+Geltung: die seit 1. Jänner 2027 geltende Fassung, für §§ 32a und 32b auch die Vorfassung (Datumsweiche über `tag`;
 in Kraft nach § 824 Abs 2 und § 827). § 31a Abs 8 gilt für e-cards, die ab 1. Jänner 2020 ausgegeben oder
 ausgetauscht werden. § 31d Abs 3 Z 3 (Zugangsportal) läuft „bis längstens zum 31. Dezember 2026“.
 BGBl. I Nr. 145/2026 (in Kraft am 30. Dezember 2026, § 831; im konsolidierten RIS noch ohne Dokumentnummer) fügt dem Satz eine Z 4 an:
@@ -437,8 +437,9 @@ theorem asvg_kontrolle_nur_bei_verdacht_oder_plan (w : Wertung) (plan : Bool) :
   cases w <;> cases plan <;> decide
 
 /-- § 32a Abs 4 (ab 1. Jänner 2027): Der Dachverband berichtet jährlich im Internet über aufgedeckte Verstöße und
-    Rückforderungen, die Träger liefern die Daten. Vorher sagt § 32a dazu nichts. Die Stelle (§ 32a Abs 4, `NOR40279629`) gibt es
-    in der geltenden Fassung noch nicht, daher ohne `@key`. -/
+    Rückforderungen, die Träger liefern die Daten. Vorher sagt § 32a dazu nichts.
+    @key p32a/abs4/satz1
+    @key p32a/abs4/satz2 -/
 def kontrollberichtPflicht (tag : Datum) : Wertung := if (⟨2027, 1, 1⟩ : Datum).le tag then ja else offen
 
 example : kontrollberichtPflicht ⟨2026, 12, 31⟩ = offen ∧ kontrollberichtPflicht ⟨2027, 1, 1⟩ = ja := by decide

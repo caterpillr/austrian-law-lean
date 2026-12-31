@@ -5,10 +5,10 @@ import AustrianLawLean.BAO.Anbringenweg
 /-!
 # Anbringen, Mängel und Vertretung in FinanzOnline (§§ 83a bis 86b BAO)
 
-Fassung: RIS, geltende Fassung am 26. Dezember 2026 und Fassung ab 1. Jänner 2027, CC BY 4.0, Bundesabgabenordnung
-(Gesetzesnummer `10003940`): § 83a (`NOR40274627`), § 84 (`NOR40115711`), § 85 (`NOR40104644`, bis 31. 12. 2026;
-`NOR40274628`, ab 2027), § 85a (`NOR40145145`, bis 31. 12. 2026), § 86 (`NOR12043859`, bis 31. 12. 2026; `NOR40274629`,
-ab 2027), § 86a (`NOR40254846`, bis 31. 12. 2026), § 86b (`NOR40104645`, bis 31. 12. 2026; `NOR40274631`, ab 2027).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027 und Vorfassungen bis 31. Dezember 2026, CC BY 4.0, Bundesabgabenordnung
+(Gesetzesnummer `10003940`): § 83a (`NOR40274627`), § 84 (`NOR40115711`), § 85 (`NOR40274628`; Vorfassung
+`NOR40104644`), § 85a (Vorfassung `NOR40145145`), § 86 (`NOR40274629`; Vorfassung `NOR12043859`), § 86a (`NOR40274630`;
+Vorfassung `NOR40254846`), § 86b (`NOR40274631`; Vorfassung `NOR40104645`).
 
 Zitate:
 * **§ 83a Abs 1 BAO:** „Eine Person im Sinn des § 83 Abs. 1 Z 1, die außer Einkünften aus nichtselbständiger Arbeit keine Einkünfte erzielt, die gemäß § 41 Abs. 1 EStG 1988 zu veranlagen sind, kann sich unentgeltlich von einer volljährigen und voll handlungsfähigen Person für sämtliche Handlungen im Verfahren FinanzOnline vertreten lassen. Eine solche Person darf höchstens vier Personen vertreten. Das Setzen von Vertretungshandlungen ist ausschließlich bei Verwendung des E-ID möglich.“
@@ -56,8 +56,10 @@ Zu §§ 83a, 84, 86 und 86b wurde nichts eigens abgefragt.
 
 * Ob eine Frist zur Mängelbehebung im Beschwerdeverfahren im Frühjahr 2020 unterbrochen war (§ 323c Abs 1 BAO), ist offen: `stand`
   rechnet ohne Unterbrechung.
-* § 85a und § 85 Abs 6 („ohne unnötigen Aufschub“) sind eine Wertung; Fristen dafür gibt es hier keine (Säumnisbeschwerde:
-  `BAO.Beschwerde`). § 86a ist ab 2027 eine Verordnungsermächtigung.
+* § 85 Abs 6 (bis 2026 § 85a, „ohne unnötigen Aufschub“) ist eine Wertung; Fristen dafür gibt es hier keine
+  (Säumnisbeschwerde: `BAO.Beschwerde`). § 86a ist ab 2027 eine Verordnungsermächtigung.
+
+@nicht-modelliert p85/abs3/s1/satz2: Die Amtsstunden für den Parteienverkehr sind kundzumachen; ohne eigene Rechtsfolge
 
 @nicht-modelliert p83a/abs2/satz1: Einleitung des Nachweises ohne eigene Rechtsfolge, die Ziffern sind unten gerechnet
 
@@ -212,10 +214,10 @@ structure Muendlich where
     die Fassung bis 2026 nichts (`offen`), die ab 2027 sagt „nur“ (`nein`). Außerhalb der Amtsstunden besteht keine
     Pflicht.
     @key 10003940/p85/abs3/satz1
-    @key 10003940/p85/abs3/lita
-    @key 10003940/p85/abs3/litb
-    @key 10003940/p85/abs3/litc/satz1
-    @key 10003940/p85/abs3/litc/satz2 -/
+    @key 10003940/p85/abs3/z1
+    @key 10003940/p85/abs3/z2
+    @key 10003940/p85/abs3/z3
+    @key 10003940/p85/abs3/s1/satz1 -/
 def mussEntgegennehmen (f : Fassung) (m : Muendlich) : Wertung :=
   if !m.inAmtsstunden then .nein
   else
@@ -226,8 +228,8 @@ def mussEntgegennehmen (f : Fassung) (m : Muendlich) : Wertung :=
 
 /-- § 86 (bis 2026): Anbringen, die nicht unter § 85 Abs 1 fallen, können mündlich vorgebracht werden, soweit nicht
     Wichtigkeit oder Umfang Schriftlichkeit erfordern; dann nur, wenn die Schriftform unzumutbar ist (§ 85 Abs 3 lit c).
-    Ab 2027 regelt § 86 die Mängel; für diese Frage bleibt die Antwort `offen`.
-    @key 10003940/p86/t1 -/
+    Ab 2027 regelt § 86 die Mängel; für diese Frage bleibt die Antwort `offen`. Vorfassung, im geltenden Text ohne
+    Stelle. -/
 def andereMuendlich (f : Fassung) (schriftlichkeitErforderlich unzumutbar : Wertung) : Wertung :=
   match f with
   | .bis2026 => Wertung.oder (Wertung.nicht schriftlichkeitErforderlich) unzumutbar
@@ -259,9 +261,8 @@ inductive Mangel where
 /-- § 85 Abs 2 (bis 2026) und § 86 Abs 1 Satz 1 und 2 (ab 2027): Ist es ein Mangel, der zur Behebung führt? Inhaltliche
     Mängel nur, wenn gesetzlich geforderte Angaben fehlen. `weg86a`: Das Anbringen wurde auf einem nach § 86a Abs 1 zugelassenen
     Weg eingebracht; dort ist eine fehlende Unterschrift bis 2026 kein Mangel.
-    @key 10003940/p85/abs2/satz1
-    @key 10003940/p86/t1
-    @key 10003940/p86a/abs1/satz3 -/
+    @key 10003940/p86/abs1/satz1
+    @key 10003940/p86/abs1/satz2 -/
 def istMangel (f : Fassung) (weg86a : Bool) : Mangel → Wertung
   | .formgebrechen => .ja
   | .inhaltlich g => Wertung.ofBool g
@@ -300,7 +301,9 @@ inductive Stand where
 /-- § 85 Abs 2 Satz 2 bzw. § 86 Abs 1 Satz 3 bis 5: Stand am Tag `heute`. `behoben`: die Behebung mit Übergabe an die Post
     und Einlangen (§ 108 Abs 4). Mit dem Hinweis und einer angemessenen Frist gilt das Anbringen nach fruchtlosem Ablauf als
     zurückgenommen.
-    @key 10003940/p85/abs2/satz2 -/
+    @key 10003940/p86/abs1/satz3
+    @key 10003940/p86/abs1/satz4
+    @key 10003940/p86/abs1/satz5 -/
 def stand (k : Kalender) (auftrag : Option Auftrag) (behoben : Option AustrianLawLean.BAO.Fristen.Einbringung)
     (heute : Tag) : Stand :=
   match auftrag with
@@ -323,8 +326,7 @@ def zurueckweisungWegenMangels (f : Fassung) (weg86a : Bool) (m : Mangel) : Opti
 /-- § 86a Abs 1 Satz 4 (bis 2026): Stand eines Anbringens, zu dem die unterschriebene Bestätigung aufgetragen ist. Die Folge
     „zurückgenommen“ setzt voraus, dass die Wichtigkeit des Anbringens den Auftrag zweckmäßig erscheinen lässt; sonst `offen`.
     `bestaetigt`: die unterschriebene Bestätigung. `ursprungRichtig` heißt hier: rechtzeitig bestätigt. Ab 2027 ist § 86a eine
-    Verordnungsermächtigung (`none`).
-    @key 10003940/p86a/abs1/satz4 -/
+    Verordnungsermächtigung (`none`). Vorfassung, im geltenden Text ohne Stelle. -/
 def bestaetigungsStand (f : Fassung) (k : Kalender) (wichtigkeitZweckmaessig : Wertung) (auftrag : Option Auftrag)
     (bestaetigt : Option AustrianLawLean.BAO.Fristen.Einbringung) (heute : Tag) : Option Stand :=
   match f with
@@ -388,7 +390,7 @@ theorem bao_bestaetigung_beispiele :
 
 /-- § 85 Abs 4 bzw. § 86 Abs 2: Gelten für die nachträgliche Vollmacht die Regeln der Mängelbehebung? Wenn ein anderer
     vorbringt, ohne sich ausweisen zu können; bis 2026 auch nicht im Fall des § 83 Abs 4.
-    @key 10003940/p85/abs4 -/
+    @key 10003940/p86/abs2 -/
 def vollmachtNachzureichen (f : Fassung) (fremder kannSichAusweisen fall83Abs4 : Bool) : Bool :=
   fremder && !kannSichAusweisen && !(f == .bis2026 && fall83Abs4)
 
@@ -416,7 +418,15 @@ inductive Einbringungsart where
   deriving DecidableEq, Repr
 
 /-- § 85 Abs 4 (ab 2027): Ist der Einschreiter identifiziert? Bis 2026 gibt es die Regel nicht, und für Landes- und
-    Gemeindeabgaben gilt Abs 4 nicht (§ 86b letzter Satz); beides `none`. -/
+    Gemeindeabgaben gilt Abs 4 nicht (§ 86b letzter Satz); beides `none`.
+    @key 10003940/p85/abs1/satz2
+    @key 10003940/p85/abs4/satz1
+    @key 10003940/p85/abs4/z1/satz1
+    @key 10003940/p85/abs4/z1/lita
+    @key 10003940/p85/abs4/z1/litb
+    @key 10003940/p85/abs4/z2
+    @key 10003940/p85/abs4/z3
+    @key 10003940/p86b/t1/satz3 -/
 def identifiziert (f : Fassung) (landesOderGemeindeabgabe : Bool) (a : Einbringungsart) : Option Bool :=
   if f == .bis2026 || landesOderGemeindeabgabe then none
   else some <| match a with
@@ -451,7 +461,8 @@ theorem bao_landesanbringen_beispiele :
 /-! ## Entscheidungspflicht (§ 85a, ab 2027 § 85 Abs 6) -/
 
 /-- § 85a: Ist die Behörde im Verzug mit der Entscheidung? Sie muss „ohne unnötigen Aufschub“ entscheiden; das ist eine
-    Wertung.
+    Wertung. Seit 2027 steht der Satz in § 85 Abs 6 (in der Vorfassung § 85a).
+    @key 10003940/p85/abs6
     @key 10003940/p85a/t1 -/
 def entscheidungspflichtVerletzt (ohneUnnoetigenAufschub : Wertung) : Wertung := Wertung.nicht ohneUnnoetigenAufschub
 

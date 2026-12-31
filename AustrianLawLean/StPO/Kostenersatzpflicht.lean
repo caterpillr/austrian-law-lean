@@ -175,7 +175,7 @@ def angeklagterTraegt (l : Lage) : Ausgang := hinreichend l.schuldspruch
 
 /-- § 390 Abs 1 Satz 2 und 3 und Abs 1a: Der Privatankläger trägt, wenn das Verfahren auf andere Weise als durch Schuldspruch endet und auf sein Begehren stattgefunden hat (hinreichend); bei einem Ehrdelikt im Wege der Telekommunikation nur, wenn er den Vorwurf wissentlich falsch erhoben hat („nur“: notwendige Bedingung, `nein` ist `ausgeschlossen`).
     * @key p390/abs1/satz2
-    * @key p390/abs1a -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def privatanklaegerTraegt (l : Lage) : Ausgang :=
   geltendmachungMoeglich
     (if l.ehrdeliktImWegeDerTelekommunikation then vonWertungNotwendig l.vorwurfWissentlichFalsch else .nichtGeregelt)
@@ -207,7 +207,6 @@ def bundTraegt (l : Lage) : Ausgang :=
     * @key p390/abs1/satz1
     * @key p390/abs1/satz2
     * @key p390/abs1/satz3
-    * @key p390/abs1a
     * @key p390/abs3
     * @key p390/abs4 -/
 def kostentragung (p : Person) (l : Lage) : Ausgang :=
@@ -225,7 +224,7 @@ def ehrdeliktSonderregelGilt (entscheidungstag : Tag) (verfahrenVor2027Begonnen 
   else if verfahrenVor2027Begonnen then .offen else .nein
 
 /-- § 389, § 390 an einem bestimmten Entscheidungstag (§ 514 Abs 46): Mit der Sonderregel wie `kostentragung`, ohne sie so, als wäre das Ehrdelikt kein Fall des Abs 1a; ist offen, ob sie gilt, nur dann ein Ergebnis, wenn beide Wege dasselbe sagen.
-    * @key p390/abs1a -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def kostentragungAm (entscheidungstag : Tag) (verfahrenVor2027Begonnen : Bool) (p : Person) (l : Lage) : Ausgang :=
   let mit_ := kostentragung p l
   let ohne := kostentragung p { l with ehrdeliktImWegeDerTelekommunikation := false }
