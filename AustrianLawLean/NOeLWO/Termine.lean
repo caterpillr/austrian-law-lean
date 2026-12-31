@@ -54,7 +54,7 @@ def nachTag (d : Datum) (n : Nat) : Datum := Datum.plusTage d n
     @key p84/abs2 -/
 def rechtzeitig (letzterTag einlangen : Datum) : Bool := Datum.le einlangen letzterTag
 
-/-- Beginn der Neufassung der §§ 18, 21, 28, 31 bis 35, 44 und 56 (8. November 2022). -/
+/-- Beginn der Neufassung der §§ 18, 21, 28, 31 bis 35, 42, 44 und 56 (8. November 2022). -/
 def inkraft2022 : Datum := ⟨2022, 11, 8⟩
 
 /-- Beginn der Geltung des Gesetzes (24. Oktober 2019). -/

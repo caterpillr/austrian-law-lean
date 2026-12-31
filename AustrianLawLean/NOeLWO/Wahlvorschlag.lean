@@ -66,6 +66,10 @@ ist wie Abs 1 (nur ein Landeswahlvorschlag, gleiche Funktion). Wählbarkeit und 
 @nicht-modelliert p28/abs3/satz1: Einleitungssatz
 @nicht-modelliert p28/abs3/z1: Inhalt des Wahlvorschlags
 @nicht-modelliert p28/abs3/z3: Inhalt des Wahlvorschlags
+@nicht-modelliert p28/abs4/satz2: Anschluss der Zustimmungserklärung, keine genannte Rechtsfolge
+@nicht-modelliert p28/abs4/satz5: sinngemäße Anwendung auf die Unterzeichnenden
+@nicht-modelliert p33/t1/satz2: Streichung auf den übrigen Wahlvorschlägen
+@nicht-modelliert p33/t1/satz3: Verbleib auf dem zuerst eingelangten Vorschlag ohne Erklärung
 @nicht-modelliert p28/abs5: Form als Urkunde
 @nicht-modelliert p28/abs6: Weiterleitung zwischen Behörden
 @nicht-modelliert p29/abs1: unterscheidende Parteibezeichnung, Wertung der Behörde
@@ -141,10 +145,14 @@ def unterschriftZurueckziehbar (wahltag einlangen : Datum) (glaubhaft : Wertung)
     @key p28/abs3/z2 -/
 def listeHoechstens (mitglieder : Nat) : Nat := 2 * mitglieder
 
-/-- Ist der Bewerber aufnehmbar (§ 28 Abs 4): schriftliche Zustimmung und Eintragung in einem Wählerverzeichnis?
-    @key p28/abs4 -/
-def bewerberAufnehmbar (zustimmungSchriftlich imWaehlerverzeichnis : Bool) : Bool :=
-  zustimmungSchriftlich && imWaehlerverzeichnis
+/-- Ist der Bewerber aufnehmbar (§ 28 Abs 4): schriftliche Zustimmung und Eintragung in dem Wählerverzeichnis, das die Ebene verlangt?
+    `imVerlangtenVerzeichnis` ist beim Landeswahlvorschlag die Eintragung in einem Wählerverzeichnis einer Gemeinde, beim
+    Bezirkswahlvorschlag die Eintragung in einem solchen im Wirkungsbereich der betreffenden Bezirksbauernkammer.
+    @key p28/abs4/satz1
+    @key p28/abs4/satz3
+    @key p28/abs4/satz4 -/
+def bewerberAufnehmbar (zustimmungSchriftlich imVerlangtenVerzeichnis : Bool) : Bool :=
+  zustimmungSchriftlich && imVerlangtenVerzeichnis
 
 /-- Die Mängel, bei denen der Vorschlag als nicht eingebracht gilt (§ 31 Abs 2). -/
 structure Vorschlag where
@@ -185,15 +193,18 @@ def ergaenzungZulaessig (wahltag einlangen : Datum) (anlass alleVerzichten unter
      else if ueberschreitungZugelassen && rechtzeitig (vorWahltag wahltag 18) einlangen then .offen
      else .nein)
 
-/-- Letzter Tag der Erklärung bei mehrfacher Bewerbung (§ 33: acht Tage ab Aufforderung, spätestens am 23. Tag vor dem Wahltag).
-    @key p33 -/
+/-- Letzter Tag der Erklärung bei mehrfacher Bewerbung (§ 33: acht Tage ab Aufforderung, spätestens am 23. Tag vor dem Wahltag). Ergeht die
+    Aufforderung erst nach diesem Tag, gibt es kein Ende (`none`).
+    @key p33/t1/satz1 -/
 def entscheidungsErklaerungBis (wahltag aufforderung : Datum) : Option Datum :=
-  abInkraft2022 wahltag
+  if Datum.lt (vorWahltag wahltag 23) aufforderung then none
+  else abInkraft2022 wahltag
     (let acht := nachTag aufforderung 8
      let grenze := vorWahltag wahltag 23
      if Datum.lt acht grenze then acht else grenze)
 
 /-- Darf am Tag `tag` abgeschlossen werden (§ 34 Abs 1: frühestens am 19., spätestens am 18. Tag vor dem Wahltag)?
+    Nur das Zeitfenster; das Streichen überzähliger Bewerber und die Veröffentlichung im selben Satz bildet das Modell nicht ab.
     @key p34/abs1 -/
 def abschlussImFenster (wahltag tag : Datum) : Option Bool :=
   abInkraft2022 wahltag (Datum.le (vorWahltag wahltag 19) tag && Datum.le tag (vorWahltag wahltag 18))
@@ -201,11 +212,13 @@ def abschlussImFenster (wahltag tag : Datum) : Option Bool :=
 /-- Zurückziehung des Vorschlags (§ 35 Abs 1): schriftlich, bis zum 23. Tag vor dem Wahltag, unterfertigt von mindestens der Hälfte der
     ursprünglichen Unterzeichner; nach Abs 2 gilt er auch als zurückgezogen, wenn alle Bewerber schriftlich verzichtet haben. Für
     Vorschläge ohne Unterzeichner (vertretene Parteien, § 28 Abs 2) sagt der Text nicht, wer unterfertigt: `offen`.
+    `unterfertigt` zählt nur ursprüngliche Unterzeichner; mehr Unterfertigte als Unterzeichner ist eine unmögliche Eingabe (`none`).
     @key p35/abs1
     @key p35/abs2 -/
 def zurueckgezogen (wahltag einlangen : Datum) (schriftlich alleBewerberVerzichtet : Bool) (unterzeichner unterfertigt : Nat) :
     Option Wertung :=
-  abInkraft2022 wahltag
+  if 0 < unterzeichner ∧ unterzeichner < unterfertigt then none
+  else abInkraft2022 wahltag
     (if !(rechtzeitig (vorWahltag wahltag 23) einlangen && schriftlich) then .nein
      else if alleBewerberVerzichtet then .ja
      else if unterzeichner = 0 then .offen
@@ -269,7 +282,8 @@ theorem lwo_unterschrift_zurueckziehen :
 /-- Die Erklärung bei doppelter Bewerbung endet acht Tage nach der Aufforderung, spätestens am 8. Februar 2030. -/
 theorem lwo_erklaerung_grenze :
     entscheidungsErklaerungBis ⟨2030, 3, 3⟩ ⟨2030, 1, 20⟩ = some ⟨2030, 1, 28⟩ ∧
-      entscheidungsErklaerungBis ⟨2030, 3, 3⟩ ⟨2030, 2, 5⟩ = some ⟨2030, 2, 8⟩ := by
+      entscheidungsErklaerungBis ⟨2030, 3, 3⟩ ⟨2030, 2, 5⟩ = some ⟨2030, 2, 8⟩ ∧
+      entscheidungsErklaerungBis ⟨2030, 3, 3⟩ ⟨2030, 2, 10⟩ = none := by
   decide +kernel
 
 /-- Abschluss nur am 19. oder 18. Tag vor dem Wahltag (12. und 13. Februar 2030). -/
@@ -286,7 +300,8 @@ theorem lwo_zurueckziehen_grenze :
       zurueckgezogen ⟨2030, 3, 3⟩ ⟨2030, 2, 8⟩ true true 40 0 = some .ja ∧
       zurueckgezogen ⟨2030, 3, 3⟩ ⟨2030, 2, 9⟩ true true 40 40 = some .nein ∧
       zurueckgezogen ⟨2030, 3, 3⟩ ⟨2030, 2, 8⟩ false false 40 40 = some .nein ∧
-      zurueckgezogen ⟨2030, 3, 3⟩ ⟨2030, 2, 8⟩ true false 0 0 = some .offen := by
+      zurueckgezogen ⟨2030, 3, 3⟩ ⟨2030, 2, 8⟩ true false 0 0 = some .offen ∧
+      zurueckgezogen ⟨2030, 3, 3⟩ ⟨2030, 2, 8⟩ true false 10 20 = none := by
   decide +kernel
 
 /-- Ergänzung: bis zum 23. Tag (8. Februar 2030), nicht wenn alle Bewerber verzichten, nur mit Anlass und Unterschrift; später nur offen,

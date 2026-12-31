@@ -34,7 +34,8 @@ theorem lwo_frage_wahlkarte_telefon :
     **Antwort:** Nein. Bei der Gemeindewahlbehörde muss die Karte bis 6:30 Uhr am Wahltag sein. Bis zum Wahlschluss zählt sie nur, wenn sie
     bei Ihrer Sprengelwahlbehörde einlangt (§ 56 Abs 2 und 4 NÖ LWO 2018). -/
 theorem lwo_frage_wahlkarte_spaet :
-    Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 480 .gemeinde 720 = some false := by
+    Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 480 .gemeinde 720 = some false ∧
+      Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 480 .eigenerSprengel 720 = some true := by
   decide +kernel
 
 /-- **Frage:** Sie haben auf Ihrer Wahlkarte zur Landwirtschaftskammerwahl in Niederösterreich nicht unterschrieben. Zählt die Briefwahlstimme?

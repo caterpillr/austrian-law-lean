@@ -32,7 +32,7 @@ Zitate (wörtlich):
 Siehe `AustrianLawLean.NOeLWO.inkraft2022`: §§ 18 und 21 sind in den Fassungen seit 8. November 2022 (§ 21 auch 1. September 2025)
 modelliert; für einen Wahltag davor geben `einsichtAusreichend` und `einwendungenBis` `none`.
 
-Fristen, die im Frühjahr 2020 liefen (COVID-19), werden nicht beurteilt: `berichtigungRechtzeitig` gibt für Stichtage vor dem 1. Mai 2020
+Fristen, die im Frühjahr 2020 liefen (COVID-19), werden nicht beurteilt: `berichtigungRechtzeitig` gibt für einen Einsichtsbeginn vor dem 1. Mai 2020
 `offen`, `beschwerdeRechtzeitig` für Zustellungen davor `none`.
 
 Die übrigen Funktionen nehmen keinen Wahltag (auch `auflageBeginn`, `berichtigungBis`, `entscheidungBis` und `abschriftVerlangenBis`, die
@@ -198,6 +198,10 @@ def einwendungenBis (wahltag zustellung : Datum) : Option Datum := abInkraft2022
     @key p22/abs1/satz1 -/
 def entscheidungBis (beginn : Datum) : Datum := nachTag (berichtigungBis beginn) 7
 
+/-- Dasselbe Ende bei der anderen Zählweise (Lesart 1: der erste Auflagetag zählt mit): ein Tag früher.
+    @key p22/abs1/satz1 -/
+def entscheidungBisFrueher (beginn : Datum) : Datum := nachTag (nachTag beginn 9) 7
+
 /-- Wer kann Beschwerde erheben (§ 24 Abs 1): Antragsteller und Betroffene, schriftlich und binnen drei Tagen nach Zustellung.
     @key p24/abs1 -/
 def beschwerdeRechtzeitig (antragstellerOderBetroffen schriftlich : Bool) (zustellung einlangen : Datum) : Option Bool :=
@@ -219,12 +223,13 @@ theorem lwo_ohne_eintragung_keine_wahl :
   decide
 
 /-- Stichtag 4. Dezember 2029: Anlegung bis 22. Dezember; der 21. Tag ist der Christtag. Wird ab Donnerstag, 27. Dezember, aufgelegt, sind
-    Abschriften bis 13. Dezember zu verlangen, Änderungen von Amts wegen bis 26. Dezember möglich, Berichtigungen bis 6. Jänner 2030
-    einzubringen und bis 13. Jänner zu entscheiden. -/
+    Abschriften bis 13. Dezember zu verlangen, Änderungen von Amts wegen bis 26. Dezember möglich. Berichtigungen sind sicher bis
+    5. Jänner 2030 einzubringen (der 6. ist je nach Zählweise offen), zu entscheiden ist je nach Zählweise bis 12. oder 13. Jänner. -/
 theorem lwo_beispiel_termine :
     anlegungBis ⟨2029, 12, 4⟩ = ⟨2029, 12, 22⟩ ∧ auflageBeginn ⟨2029, 12, 4⟩ = ⟨2029, 12, 25⟩ ∧
       abschriftVerlangenBis ⟨2029, 12, 27⟩ = ⟨2029, 12, 13⟩ ∧ amtswegigeAenderungBis ⟨2029, 12, 27⟩ = ⟨2029, 12, 26⟩ ∧
-      berichtigungBis ⟨2029, 12, 27⟩ = ⟨2030, 1, 6⟩ ∧ entscheidungBis ⟨2029, 12, 27⟩ = ⟨2030, 1, 13⟩ := by
+      berichtigungBis ⟨2029, 12, 27⟩ = ⟨2030, 1, 6⟩ ∧ entscheidungBis ⟨2029, 12, 27⟩ = ⟨2030, 1, 13⟩ ∧
+      entscheidungBisFrueher ⟨2029, 12, 27⟩ = ⟨2030, 1, 12⟩ := by
   decide +kernel
 
 /-- Grenze der Berichtigungsfrist bei Auflegung ab 27. Dezember: am neunten Tag ja, am zehnten offen (Zählweise), danach und vor Beginn

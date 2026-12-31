@@ -23,9 +23,9 @@ Regeln ohne Datum.
 
 ## Befunde
 
-* **Verschiedene Parteien auf zwei Zetteln (`lwo_zwei_parteien_ungueltig`):** Ein ungültiger Stimmzettel, nicht zwei Stimmen.
-* **Leerer Zettel neben dem gültigen schadet nicht (`lwo_leerer_zettel_schadet_nicht`).**
-* **Die Stimme kommt von einem amtlichen Zettel (`lwo_hoechstens_eine_stimme`):** Je Kuvert und Wahl zählt höchstens eine Stimme.
+* **Verschiedene Parteien auf zwei Zetteln (`lwo_zwei_parteien_ungueltig`):** Im Beispiel ein ungültiger Stimmzettel, nicht zwei Stimmen.
+* **Leerer Zettel neben dem gültigen (`lwo_leerer_zettel_schadet_nicht`):** Im Beispiel bleibt die Stimme gültig.
+* **Die Stimme kommt von einem amtlichen Zettel (`lwo_hoechstens_eine_stimme`):** Eine gültig gezählte Liste stammt immer von einem amtlichen Zettel.
 
 ## Annahmen (Lesarten)
 
@@ -65,7 +65,7 @@ structure Zettel where
   amtlich : Bool
   /-- Durch Abreißen so beeinträchtigt, dass die Wahl nicht mehr erkennbar ist (§ 60 Abs 1 Z 2). -/
   unkenntlichZerrissen : Bool
-  /-- Angezeichnete Listen (auch durch Unterstreichen oder Durchstreichen der übrigen, § 58 Abs 2). -/
+  /-- Angezeichnete Listen (auch durch Unterstreichen oder Durchstreichen der übrigen, § 58 Abs 2), jede Liste höchstens einmal. -/
   markiert : List Nat
   /-- Die angezeichnete Liste hat nur eine Nummer, keine Parteibezeichnung (§ 60 Abs 1 Z 5). -/
   listeOhneBezeichnung : Bool
@@ -153,7 +153,7 @@ theorem lwo_stimme_datum :
     stimme ⟨2019, 10, 23⟩ [musterZettel 2] = none ∧ stimme ⟨2019, 10, 24⟩ [musterZettel 2] = some (.gueltig 2) := by
   decide +kernel
 
-/-- Ein Kuvert zählt höchstens eine gültige Stimme: Ist sie gültig, so kommt ihre Liste von einem amtlichen Zettel. -/
+/-- Ist die Stimme eines Kuverts gültig, so kommt ihre Liste von einem amtlichen Zettel. -/
 theorem lwo_hoechstens_eine_stimme (k : List Zettel) (l : Nat) (h : zaehlen k = .gueltig l) :
     ∃ z ∈ k, z.amtlich = true ∧ gewaehlt z = some l := by
   unfold zaehlen at h

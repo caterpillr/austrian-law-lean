@@ -73,6 +73,10 @@ Vermerke, Zweifel), § 56 Abs 3 und 5 bis 7 (Behandlung eingelangter Wahlkarten)
 @nicht-modelliert p50/abs2/satz2: Bereitstellung der Schablonen
 @nicht-modelliert p50/abs3: Entscheidung im Zweifel und Niederschrift
 @nicht-modelliert p56/abs1: Grundsatz der Briefwahl
+@nicht-modelliert p56/abs2/satz1: Einlegen in Kuvert und Wahlkarte
+@nicht-modelliert p56/abs2/satz2: Erklärung, ihr Fehlen wirkt nach Abs 4 Z 1
+@nicht-modelliert p56/abs2/satz3: Erkennbarkeit der Identität
+@nicht-modelliert p56/abs2/satz6: Entleeren des Einlaufkastens
 @nicht-modelliert p56/abs3: Behandlung eingelangter Wahlkarten
 @nicht-modelliert p56/abs5: Auszählungsvorbereitung der Behörden
 @nicht-modelliert p56/abs6: Behandlung verspäteter Wahlkarten
@@ -178,11 +182,15 @@ inductive Ziel where
   deriving DecidableEq, Repr
 
 /-- Ist die Wahlkarte rechtzeitig eingelangt (§ 56 Abs 2 und Abs 4 Z 2)? Zeit am Wahltag in Minuten; `wahlschluss` ist das Ende der
-    Wahlzeit des eigenen Sprengels.
-    @key p56/abs2
+    Wahlzeit des eigenen Sprengels. Langt die Karte schon vor dem Wahltag bei der
+    Sprengelwahlbehörde ein, nennt § 56 Abs 2 den Fall nicht (er spricht vom Wahltag): `none`.
+    @key p56/abs2/satz4
+    @key p56/abs2/satz5
+    @key p56/abs2/satz7
     @key p56/abs4/z2 -/
 def rechtzeitigEingelangt (wahltag tag : Datum) (minute : Nat) (ziel : Ziel) (wahlschluss : Nat) : Option Bool :=
-  abInkraft2022 wahltag
+  if ziel == .eigenerSprengel && Datum.lt tag wahltag then none
+  else abInkraft2022 wahltag
     (match ziel with
      | .gemeinde => Datum.lt tag wahltag || (tag == wahltag && minute ≤ 390)
      | .eigenerSprengel => tag == wahltag && minute ≤ wahlschluss
@@ -251,7 +259,7 @@ theorem lwo_briefwahl_frist_grenze :
       rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 2⟩ 1439 .gemeinde 720 = some true ∧
       rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 720 .eigenerSprengel 720 = some true ∧
       rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 721 .eigenerSprengel 720 = some false ∧
-      rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 2⟩ 600 .eigenerSprengel 720 = some false ∧
+      rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 2⟩ 600 .eigenerSprengel 720 = none ∧
       rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 1⟩ 0 .andere 720 = some false := by
   decide +kernel
 
@@ -295,7 +303,7 @@ theorem lwo_wahlkarte_anspruch :
       begleitpersonZulaessig .offen true = .offen ∧ duplikatZulaessig true = false := by
   decide
 
-/-- Ob die alte Karte abhanden gekommen ist, ändert nichts: Ein Duplikat gibt es nie. -/
+/-- Ausgewiesen (folgt unmittelbar aus der Definition): Ob die alte Karte abhanden gekommen ist, ändert nichts. -/
 theorem lwo_duplikat_nie : duplikatZulaessig true = duplikatZulaessig false := rfl
 
 /-- Übernahme durch Bevollmächtigte (zehn fremde), Strafrahmen (360 Euro), Auskunft (bis 29. Tag, 1. April 2030). -/

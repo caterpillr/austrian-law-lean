@@ -57,7 +57,8 @@ theorem nlwo_fristen_beschwerde :
 theorem nlwo_fristen_wahlkarte :
     dauer .wahlkarte = .tage 4 ∧
     AustrianLawLean.NOeLWO.Stimmabgabe.antragZulaessig ⟨2030, 3, 3⟩ ⟨2030, 2, 27⟩ 1439 .schriftlich true false = some true ∧
-    AustrianLawLean.NOeLWO.Stimmabgabe.antragZulaessig ⟨2030, 3, 3⟩ ⟨2030, 2, 28⟩ 0 .schriftlich true false = some false := by
+    AustrianLawLean.NOeLWO.Stimmabgabe.antragZulaessig ⟨2030, 3, 3⟩ ⟨2030, 2, 28⟩ 0 .schriftlich true false = some false ∧
+    AustrianLawLean.NOeLWO.Stimmabgabe.antragZulaessig ⟨2030, 3, 3⟩ ⟨2030, 2, 28⟩ 0 .schriftlich true true = some true := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.NOeLWO
