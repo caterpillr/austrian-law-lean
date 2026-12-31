@@ -1,8 +1,8 @@
 /-!
 # Gebühren für Eingaben und Beilagen (§ 14 Tarifposten 5 und 6 GebG 1957)
 
-Fassung: RIS, geltende Fassung am 7. Dezember 2026. Gebührengesetz 1957 § 14 (`NOR40278450`, gilt bis 9. Juli 2027),
-§ 11 (`NOR40273664`), § 13 (`NOR40246225`). Die Fassung des § 14 ab 10. Juli 2027 (`NOR40281470`, mit `--datum 2027-07-10`
+Fassung: RIS, geltende Fassung am 31. Dezember 2026. Gebührengesetz 1957 § 14 (`NOR40282517`, gilt bis 9. Juli 2027),
+§ 11 (`NOR40273664`), § 13 (`NOR40282515`). Die Fassung des § 14 ab 10. Juli 2027 (`NOR40282518`, mit `--datum 2027-07-10`
 abgefragt) hat in den Tarifposten 5 und 6 denselben Wortlaut; verglichen wurde der Abschnitt von „Tarifpost 5“ bis
 „Tarifpost 7“ in beiden Fassungen: gleich. Gesetzesnummer 10003882.
 
@@ -56,7 +56,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Verwaltungspraxis (Richtlinie, kein Gesetz):** GebR 2025 Rz 435 und 440 (BMF-Findok, Fassung 2 ab 17. 4. 2025, GZ 2025-0.288.445; Abschnitte 10.5.8 und 10.5.10.1, Kapitelfassung ab 1. 4. 2025; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/gebr-2025/rz-435` und `bmf-findok/gebr-2025/rz-440`; Quelle: Bundesministerium für Finanzen, Findok):
 * **GebR 2025 Rz 435:** „Unterliegt die Eingabe der erhöhten Eingabengebühr, ist diese nur für die erste Ausfertigung zu entrichten; für die zweite und jede weitere Ausfertigung ist nur die einfache Eingabengebühr zu entrichten“. Verhältnis zum modellierten Gesetz (§ 14 TP 6 Abs 4 GebG 1957): **deckt** die Lesart 1 des Modells (nur die erste Ausfertigung trägt die erhöhte Gebühr, jede weitere Gleichschrift die einfache Eingabengebühr).
-* **GebR 2025 Rz 440:** „Die einfache Eingabengebühr beträgt 14,30 Euro“. Verhältnis zum modellierten Gesetz (§ 14 TP 6 Abs 1 GebG 1957, `NOR40278450`): **weicht ab** (überholter Stand vom 17. 4. 2025 vor der Gebührenerhöhung durch BGBl. I Nr. 20/2025 ab 1. Juli 2025 auf 21 Euro) und **ergänzt** die Zuordnung „pro Antragsteller […] und pro Antrag“.
+* **GebR 2025 Rz 440:** „Die einfache Eingabengebühr beträgt 14,30 Euro“. Verhältnis zum modellierten Gesetz (§ 14 TP 6 Abs 1 GebG 1957, `NOR40282517`): **weicht ab** (überholter Stand vom 17. 4. 2025 vor der Gebührenerhöhung durch BGBl. I Nr. 20/2025 ab 1. Juli 2025 auf 21 Euro) und **ergänzt** die Zuordnung „pro Antragsteller […] und pro Antrag“.
 
 ## Rechtsprechung
 
