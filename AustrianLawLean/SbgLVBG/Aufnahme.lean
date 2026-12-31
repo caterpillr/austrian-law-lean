@@ -27,7 +27,8 @@ Zitate:
 
 §§ 8, 9 und 14a gelten in den gelesenen Fassungen seit dem genannten Tag. Nach § 87 Abs 34 L-VBG (LGBl. Nr. 68/2026) entfallen
 die §§ 1 bis 21 mit 1. 7. 2027. Funktionen mit `stichtag` geben außerhalb dieser Zeiträume `none`. § 9 Abs 3 und 4 gelten für vor
-dem 1. 8. 2022 begonnene Dienstverhältnisse und Entsendungen nur auf Verlangen (§ 87 Abs 26).
+dem 1. 8. 2022 begonnene Dienstverhältnisse und Entsendungen nur auf Verlangen (§ 87 Abs 26). Für Beginn vom 1. 8. 2022 bis
+7. 7. 2023 galt die frühere, nicht gelesene Fassung; die Funktionen geben für jeden Beginn vor dem 8. 7. 2023 `none`.
 
 ## Lesarten
 
@@ -48,7 +49,8 @@ Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH;
 
 ## Befunde
 
-* **Mit 15 ist in den Entlohnungsgruppen e, d, p 5 und p 4 kein Ermessen nach unten mehr** (`sbgAuf_jung_ohne_schulpflicht`).
+* **Unter 15 und ohne erfüllte Schulpflicht kann in den Entlohnungsgruppen e, d, p 5 und p 4 nicht abgesehen werden**
+  (`sbgAuf_jung_ohne_schulpflicht`).
   In den anderen Gruppen kann die Landesregierung vom Mindestalter 18 absehen (`sbgAuf_unter18_nur_ausnahme`).
 * **Eine vorübergehende Verwendung bis drei Monate braucht kein wichtiges dienstliches Interesse** (`sbgAuf_vorlaeufig`).
 
@@ -130,12 +132,13 @@ def aufnahme (stichtag : Datum) (b : Bewerbung) : Option Aufnahme :=
 def nurAufVerlangen (beginn : Datum) : Bool := Datum.lt beginn ⟨2022, 8, 1⟩
 
 /-- § 9 Abs 3 Satz 1: Sind die Informationen nach Abs 1 lit a bis e, g, k und l am Tag `tag` noch rechtzeitig? Siebter
-Kalendertag, gezählt vom ersten Arbeitstag. -/
+Kalendertag, gezählt vom ersten Arbeitstag. `none` auch für einen Beginn vor dem 8. 7. 2023 (vor dem 1. 8. 2022 nur auf
+Verlangen, § 87 Abs 26; danach galt die nicht gelesene frühere Fassung). -/
 def kerninfoRechtzeitig (stichtag ersterArbeitstag tag : Datum) : Option Wertung :=
-  if !inFassung ⟨2023, 7, 8⟩ stichtag || ersterArbeitstag.jahr < 2000 || nurAufVerlangen ersterArbeitstag then none
+  if !inFassung ⟨2023, 7, 8⟩ stichtag || Datum.lt ersterArbeitstag ⟨2023, 7, 8⟩ then none
   else
     let ende := Datum.toTag ersterArbeitstag + 6
-    let spaet := Regel.zivilrecht.verschiebe argKalender false (ende + 1)
+    let spaet := Regel.zivilrecht.verschiebe argKalender true (ende + 1)
     some <|
       if Datum.toTag tag ≤ ende then .ja
       else if Datum.toTag tag ≤ spaet then .offen
@@ -143,11 +146,14 @@ def kerninfoRechtzeitig (stichtag ersterArbeitstag tag : Datum) : Option Wertung
 
 /-- § 9 Abs 3 Satz 2: Ende der Monatsfrist ab dem ersten Tag des Dienstverhältnisses. -/
 def uebrigeInfoEnde (stichtag dienstBeginn : Datum) : Option Ende :=
-  if inFassung ⟨2023, 7, 8⟩ stichtag && !nurAufVerlangen dienstBeginn then some (monatsfrist dienstBeginn 1) else none
+  if inFassung ⟨2023, 7, 8⟩ stichtag && Datum.le ⟨2023, 7, 8⟩ dienstBeginn then some (monatsfrist dienstBeginn 1) else none
 
 /-- § 9 Abs 4 und 5: Zusätzliche Angaben vor der Abreise, wenn die Dienstleistung in einem anderen Staat länger als vier
-aufeinanderfolgende Wochen (28 Tage) dauert. -/
-def auslandsangaben (laengsterZeitraumTage : Nat) : Bool := decide (28 < laengsterZeitraumTage)
+aufeinanderfolgende Wochen (28 Tage) dauert. `none` außerhalb der Fassung und für Entsendungen, die vor dem 8. 7. 2023
+wirksam wurden (vor dem 1. 8. 2022 nur auf Verlangen, § 87 Abs 26 Satz 2; danach frühere Fassung). -/
+def auslandsangaben (stichtag entsendungWirksam : Datum) (laengsterZeitraumTage : Nat) : Option Bool :=
+  if !inFassung ⟨2023, 7, 8⟩ stichtag || Datum.lt entsendungWirksam ⟨2023, 7, 8⟩ then none
+  else some (decide (28 < laengsterZeitraumTage))
 
 /-! ## § 14a: Verwendungsänderung -/
 
@@ -257,7 +263,12 @@ theorem sbgAuf_info_fristen :
     kerninfoRechtzeitig ⟨2027, 1, 1⟩ ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = none ∧ uebrigeInfoEnde ⟨2027, 1, 1⟩ ⟨2022, 7, 31⟩ = none ∧
     uebrigeInfoEnde ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some (.am (Datum.toTag ⟨2027, 4, 1⟩)) ∧
     nurAufVerlangen ⟨2022, 7, 31⟩ = true ∧ nurAufVerlangen ⟨2022, 8, 1⟩ = false ∧
-    auslandsangaben 28 = false ∧ auslandsangaben 29 = true := by decide +kernel
+    kerninfoRechtzeitig ⟨2027, 1, 1⟩ ⟨2022, 9, 1⟩ ⟨2022, 9, 20⟩ = none ∧
+    uebrigeInfoEnde ⟨2027, 1, 1⟩ ⟨2023, 7, 7⟩ = none ∧
+    kerninfoRechtzeitig ⟨2027, 3, 19⟩ ⟨2027, 3, 19⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+    kerninfoRechtzeitig ⟨2027, 3, 19⟩ ⟨2027, 3, 19⟩ ⟨2027, 3, 31⟩ = some .nein ∧
+    auslandsangaben ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 28 = some false ∧ auslandsangaben ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 29 = some true ∧
+    auslandsangaben ⟨2027, 1, 1⟩ ⟨2022, 7, 31⟩ 90 = none := by decide +kernel
 
 /-- Vorübergehend bis drei Monate oder mit Ende einer vorläufigen höheren Verwendung: Abs 2 greift nicht. -/
 theorem sbgAuf_vorlaeufig (stichtag : Datum) (a : Abberufung) (h : inFassung ⟨2021, 7, 1⟩ stichtag = true)

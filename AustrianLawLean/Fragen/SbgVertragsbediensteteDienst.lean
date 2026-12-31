@@ -33,8 +33,9 @@ theorem frage_sbg_bestaetigung : bescheinigungNoetig ⟨2027, 1, 1⟩ 4 false = 
 open AustrianLawLean.SbgLVBG.Dienstpflichten in
 /-- **Frage:** Ich arbeite beim Land Salzburg, meine Arbeit eignet sich für Homeoffice, ich erfülle alle Bedingungen. Habe ich damit
 einen Anspruch auf Telearbeit?
-**Antwort:** Nein. Telearbeit kann in Salzburg mit Ihnen vereinbart werden, auch wenn alle Bedingungen erfüllt sind;
-regelmäßige Telearbeit wird jeweils für höchstens zwei Jahre vereinbart und kann verlängert werden (§ 16a L-VBG). -/
+**Antwort:** Nein. Auch wenn alle Bedingungen erfüllt sind, gibt es in Salzburg keinen Anspruch; Telearbeit kann nur vereinbart
+werden.
+Regelmäßige Telearbeit wird jeweils für höchstens zwei Jahre vereinbart und kann verlängert werden (§ 16a L-VBG). -/
 theorem frage_sbg_telearbeit :
     telearbeitVereinbar ⟨2027, 1, 1⟩ musterTele = some .ja ∧ dauerZulaessig true ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ = some false := by decide +kernel
 

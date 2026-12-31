@@ -68,6 +68,7 @@ Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH;
 
 ## Nicht modelliert
 
+* § 12 Abs 6 letzter Satz (Nachweis anderer Art bei körperlicher Behinderung).
 * § 12 Abs 1 bis 3, 5 und 7, § 12a, § 12b Abs 2, § 12c Abs 1, 4, 5 (Abberufung und Ende der Bestellung), 7 und 8 (Organisation, Ermessen, Verordnungen).
 * § 16a Abs 2 (Inhalt der Vereinbarung), die Mehrkosten und Dienstmittel nach dem Schlussteil des Abs 1.
 * § 21 Abs 1 und 3 bis 4 (Anzeige, Zweifel an der Eignung, Heranziehung von Fachärzten).
@@ -118,14 +119,19 @@ inductive Anrechnung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 6 Satz 1 bis 3. -/
-def anrechnung (voraussetzungDerVerwendung dienstpruefungAndererKoerperschaft : Bool) (gleichwertig : Wertung) :
-    Anrechnung :=
-  if voraussetzungDerVerwendung then .nichtAnrechenbar
-  else if dienstpruefungAndererKoerperschaft ∧ gleichwertig = .ja then .ersetzt
-  else if dienstpruefungAndererKoerperschaft ∧ gleichwertig = .offen then .offen
-  else if gleichwertig = .nein then .nichtAnrechenbar
-  else .nachErmessen
+/-- § 12 Abs 6 Satz 1 bis 3. `gleichwertigeGruppe` (Satz 1): Die Dienstprüfung ist für eine entsprechende gleichwertige
+Verwendungs- oder Besoldungsgruppe vorgesehen. `gleichwertigeAusbildung` (Satz 2): Mit der Anrechnung ist eine gleichwertige
+Ausbildung gewährleistet. Ob Satz 3 auch die Ersetzung nach Satz 1 ausschließt, sagt der Text nicht (`offen`). -/
+def anrechnung (voraussetzungDerVerwendung dienstpruefungAndererKoerperschaft : Bool)
+    (gleichwertigeGruppe gleichwertigeAusbildung : Wertung) : Anrechnung :=
+  if voraussetzungDerVerwendung then
+    if dienstpruefungAndererKoerperschaft ∧ gleichwertigeGruppe ≠ .nein then .offen else .nichtAnrechenbar
+  else if dienstpruefungAndererKoerperschaft ∧ gleichwertigeGruppe = .ja then .ersetzt
+  else if dienstpruefungAndererKoerperschaft ∧ gleichwertigeGruppe = .offen then .offen
+  else match gleichwertigeAusbildung with
+    | .ja => .nachErmessen
+    | .nein => .nichtAnrechenbar
+    | .offen => .offen
 
 /-! ## § 12b und § 12c: Entschädigungen und Prüfer -/
 
@@ -143,13 +149,15 @@ def prueferBestellt (bestellungsTag tag : Datum) : Option Bool :=
   if !inFassung ⟨2022, 8, 1⟩ tag || Datum.lt bestellungsTag ⟨2022, 8, 1⟩ then none
   else some (Datum.le bestellungsTag tag && Datum.lt tag (Datum.plusJahre bestellungsTag 5))
 
-/-- § 12c Abs 3: Ruht die Bestellung? `urlaub`: erster und letzter Tag eines Urlaubs, Ruhen bei mehr als drei Monaten. -/
+/-- § 12c Abs 3: Ruht die Bestellung? `urlaub`: erster und letzter Tag eines Urlaubs, Ruhen bei mehr als drei Monaten, und nur
+während dieses Urlaubs. -/
 def bestellungRuht (stichtag : Datum) (disziplinarverfahren suspendiert ausserDienst praesenzOderZivildienst : Bool)
     (urlaub : Option (Datum × Datum)) : Option Bool :=
   if !inFassung ⟨2022, 8, 1⟩ stichtag then none
   else some (disziplinarverfahren || suspendiert || ausserDienst || praesenzOderZivildienst ||
     (match urlaub with
-      | some (erster, letzter) => Datum.le (erster.plusMonate 3) letzter
+      | some (erster, letzter) =>
+          Datum.le (erster.plusMonate 3) letzter && Datum.le erster stichtag && Datum.le stichtag letzter
       | none => false))
 
 /-- § 12c Abs 6: Kommission mit mindestens zwei Mitgliedern. -/
@@ -278,15 +286,19 @@ theorem sbgDp_ausbildung_beispiele :
     fristAbgelaufen ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .ja ∧
     fristAbgelaufen ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .ja = .nein ∧
     fristAbgelaufen ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .offen = .offen ∧
-    anrechnung true true .ja = .nichtAnrechenbar ∧ anrechnung false true .ja = .ersetzt ∧
-    anrechnung false false .ja = .nachErmessen ∧ anrechnung false true .nein = .nichtAnrechenbar ∧
-    anrechnung false true .offen = .offen ∧ anrechnung false false .offen = .nachErmessen := by decide +kernel
+    anrechnung true true .ja .ja = .offen ∧ anrechnung true true .nein .ja = .nichtAnrechenbar ∧
+    anrechnung true false .ja .ja = .nichtAnrechenbar ∧ anrechnung false true .ja .nein = .ersetzt ∧
+    anrechnung false true .nein .ja = .nachErmessen ∧ anrechnung false true .nein .nein = .nichtAnrechenbar ∧
+    anrechnung false true .offen .ja = .offen ∧ anrechnung false false .nein .ja = .nachErmessen ∧
+    anrechnung false false .nein .offen = .offen := by decide +kernel
 
 theorem sbgDp_pruefer_beispiele :
     prueferBestellt ⟨2022, 9, 1⟩ ⟨2027, 6, 30⟩ = some true ∧ prueferBestellt ⟨2022, 8, 1⟩ ⟨2027, 6, 30⟩ = some true ∧
     prueferBestellt ⟨2022, 9, 1⟩ ⟨2022, 8, 31⟩ = some false ∧ prueferBestellt ⟨2022, 7, 31⟩ ⟨2027, 1, 1⟩ = none ∧
     bestellungRuht ⟨2027, 1, 1⟩ false false false false (some (⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩)) = some false ∧
     bestellungRuht ⟨2027, 1, 1⟩ false false false false (some (⟨2027, 1, 1⟩, ⟨2027, 4, 1⟩)) = some true ∧
+    bestellungRuht ⟨2027, 1, 1⟩ false false false false (some (⟨2027, 5, 1⟩, ⟨2027, 9, 30⟩)) = some false ∧
+    bestellungRuht ⟨2027, 1, 1⟩ false false false false (some (⟨2026, 8, 1⟩, ⟨2026, 12, 31⟩)) = some false ∧
     bestellungRuht ⟨2027, 1, 1⟩ true false false false none = some true ∧
     bestellungRuht ⟨2027, 1, 1⟩ false true false false none = some true ∧
     bestellungRuht ⟨2027, 1, 1⟩ false false true false none = some true ∧
