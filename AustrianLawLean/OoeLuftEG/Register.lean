@@ -69,7 +69,34 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeMitOderOhne)
 
-/-- Erster Tag der gerechneten Registrierungspflicht. -/
+/-- Erster Tag der gerechneten Registrierungspflicht.
+@key 20000208/p18a@LOO40026793/abs6/satz1
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/z1: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/z2: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/z3: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/z4: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/z5: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/z6: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs1/s1: Angaben bei der Registrierung; Inhalt des Registers, ohne eigene Rechtsfolge.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs3/satz1: Laufende Aktualisierung der Daten; das Gesetz nennt dafür hier keine Frist in Tagen, die das Modell rechnen könnte.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs4: Öffentlicher Zugang zu den Daten.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs6/z1: Aufzählung der aufzubewahrenden Unterlagen; gerechnet ist die Dauer aus Satz 1.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs6/z2: Aufzählung der aufzubewahrenden Unterlagen; gerechnet ist die Dauer aus Satz 1.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs6/z3: Aufzählung der aufzubewahrenden Unterlagen; gerechnet ist die Dauer aus Satz 1.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs6/z4: Aufzählung der aufzubewahrenden Unterlagen; gerechnet ist die Dauer aus Satz 1.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs6/z5: Aufzählung der aufzubewahrenden Unterlagen; gerechnet ist die Dauer aus Satz 1.
+@nicht-modelliert 20000208/p18a@LOO40026793/abs6/s1: Aufzählung der aufzubewahrenden Unterlagen; gerechnet ist die Dauer aus Satz 1.
+@nicht-modelliert 20000208/p52@LOO40019069/abs1: Übergang für Lagerbestände an Brennstoffen und Kleinfeuerstätten beim Inkrafttreten 2003.
+@nicht-modelliert 20000208/p52@LOO40019069/abs2: Übergang für Lagerbestände an Brennstoffen und Kleinfeuerstätten beim Inkrafttreten 2003.
+@nicht-modelliert 20000208/p52@LOO40019069/abs3: Übergang anhängiger Verfahren und alter Bewilligungen und Anzeigen; ob eine Anlage daraus als bewilligt gilt, ist in Gasanlagen Eingabe.
+@nicht-modelliert 20000208/p52@LOO40019069/abs4: Übergang anhängiger Verfahren und alter Bewilligungen und Anzeigen; ob eine Anlage daraus als bewilligt gilt, ist in Gasanlagen Eingabe.
+@nicht-modelliert 20000208/p52@LOO40019069/abs10: Übergang anhängiger Verfahren und alter Bewilligungen und Anzeigen; ob eine Anlage daraus als bewilligt gilt, ist in Gasanlagen Eingabe.
+@nicht-modelliert 20000208/p52@LOO40019069/abs5: Erstmalige Überprüfung bestehender Heizungsanlagen nach dem Inkrafttreten 2003; Fristen abgelaufen.
+@nicht-modelliert 20000208/p52@LOO40019069/abs6: Erstmalige Überprüfung bestehender Heizungsanlagen nach dem Inkrafttreten 2003; Fristen abgelaufen.
+@nicht-modelliert 20000208/p52@LOO40019069/abs7: Übergang aus dem Gasgesetz und der Kehrordnung (Bezeichnungen, Verfahren, Bescheide, Rechtsverhältnisse).
+@nicht-modelliert 20000208/p52@LOO40019069/abs8: Übergang aus dem Gasgesetz und der Kehrordnung (Bezeichnungen, Verfahren, Bescheide, Rechtsverhältnisse).
+@nicht-modelliert 20000208/p52@LOO40019069/abs9: Übergang aus dem Gasgesetz und der Kehrordnung (Bezeichnungen, Verfahren, Bescheide, Rechtsverhältnisse).
+@nicht-modelliert 20000208/p52@LOO40019069/abs11: Registrierung bereits bewilligter Anlagen bis 20. Dezember 2018; abgelaufen. -/
 def inkraft : Datum := ⟨2018, 9, 1⟩
 
 /-- § 18a Abs 1 und 2: Registrierung im Onlineregister erforderlich: mindestens 1 MW (in kW) und nicht schon auf Grund einer bundesrechtlichen Verpflichtung registriert. `none` vor dem 1. September 2018.

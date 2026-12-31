@@ -54,7 +54,20 @@ namespace AustrianLawLean.BgldHKG.Laerm
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Erster Tag der geprüften Fassung des § 35a. -/
+/-- Erster Tag der geprüften Fassung des § 35a.
+@key 20001217/p35a@LBG40023976/abs1/satz2
+@key 20001217/p35a@LBG40023976/abs6/satz2
+@key 20001217/p35a@LBG40023976/abs6/satz4
+@nicht-modelliert 20001217/p35a@LBG40023976/abs1/satz3: Ablauf der außerordentlichen Überprüfung (Prüfer, Teilnahme der Behörde und der Person mit Wahrnehmungen), ohne eigene Frist oder Schwelle.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs1/satz4: Ablauf der außerordentlichen Überprüfung (Prüfer, Teilnahme der Behörde und der Person mit Wahrnehmungen), ohne eigene Frist oder Schwelle.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs1/satz5: Ablauf der außerordentlichen Überprüfung (Prüfer, Teilnahme der Behörde und der Person mit Wahrnehmungen), ohne eigene Frist oder Schwelle.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs1/satz6: Ablauf der außerordentlichen Überprüfung (Prüfer, Teilnahme der Behörde und der Person mit Wahrnehmungen), ohne eigene Frist oder Schwelle.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs2: Umfang der Überprüfung und Schallpegelmessung nach dem Stand der Technik; das Ergebnis ist Eingabe (`Befund`).
+@nicht-modelliert 20001217/p35a@LBG40023976/abs3: Pflicht zur Abhilfe nach nicht bestandener Überprüfung samt sinngemäßem § 32 Abs 5; ob Abs 3 die Einhaltung sichert, ist Eingabe (`Befund`).
+@nicht-modelliert 20001217/p35a@LBG40023976/abs5/satz1: Nachweis der Reparatur binnen der Bescheidfrist und Kontrolle; fristgerecht und Kontrollergebnis sind Eingaben des Benützungsverbots.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs5/satz2: Nachweis der Reparatur binnen der Bescheidfrist und Kontrolle; fristgerecht und Kontrollergebnis sind Eingaben des Benützungsverbots.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs6/satz3: Beispiele für geeignete Unterlagen; ob der Nachweis erbracht ist, ist eine Wertung im `Befund`.
+@nicht-modelliert 20001217/p35a@LBG40023976/abs7: Recht der Person mit Wahrnehmungen, auf eigene Kosten Unterlagen vorzulegen, mit Vorgehen nach Abs 3 bis 5; Verfahrensrecht, nicht Gegenstand. -/
 def inkraft : Datum := ⟨2021, 9, 29⟩
 
 /-- § 35a Abs 1: Außerordentliche Überprüfung nötig, wenn die Lärmemissionen Zweifel an der Funktion oder an der Einhaltung der Anforderungen aufkommen lassen. `zweifel` ist diese Wertung. `none` vor dem 29. September 2021.

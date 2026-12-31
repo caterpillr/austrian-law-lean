@@ -29,6 +29,9 @@ vor Inbetriebnahme, für frühere die alte Frist von vier Wochen danach. Anlagen
 gibt das Modell als nicht geregelt aus (`none`). Eine eigene Übergangsbestimmung zum Wechsel hat das Modell nicht
 gefunden (§ 56 Abs 7 nennt nur das Inkrafttreten).
 
+Die Novelle LGBl. Nr. 79/2026 (in Kraft seit 24. November 2026) hat § 3 neu kundgemacht; § 3 Z 7 und 35 lauten in
+`LBG40024974` und `LBG40029803` gleich.
+
 ## Rechtsprechung
 
 Am 28. Dezember 2026 nach dem Titel des Gesetzes abgefragt (Verwaltungsgerichtshof, Verfassungsgerichtshof,
@@ -68,7 +71,96 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeMitOderOhne)
 
-/-- Beginn der ersten Fassung des § 45. -/
+/-- Beginn der ersten Fassung des § 45.
+@key 20001217/p2@LBG40024973/abs3
+@nicht-modelliert 20001217/p45@LBG40024977/abs2: Angaben bei der Registrierung; Inhalt des Datenblatts, ohne eigene Rechtsfolge in diesem Modul.
+@nicht-modelliert 20001217/p45@LBG40024977/abs3: Berichtigung unrichtiger Eintragungen auf Aufforderung der Behörde, ohne Frist in Tagen.
+@nicht-modelliert 20001217/p3@LBG40029803/z1: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z10: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z11: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z11a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z11b: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z12: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z13: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z14: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z15: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z16: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z16a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z16b: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z17: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z18: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z18a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z19: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z2: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z20: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z20a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z21: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z22: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z22a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z22b: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z23: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z23a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z24: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z24a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z25: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z26: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z27: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z28: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z28a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z28b: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z29: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z3: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z30: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z31: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z32: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z32a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z33: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z34: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z34a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z36: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z37: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z38: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z39: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z3a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z4: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z40: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z41: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z42: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z43: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z44: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z45: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z45a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z46: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z47: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z48: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z48a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z48b: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z49: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z49a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z5: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z50: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z51: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z52: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z53: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z54: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z55: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z56: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z56a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z57: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z58: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z58a: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z59: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z6: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z60: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z61: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z62: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z63: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z64: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z65: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z66: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z67: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z8: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35.
+@nicht-modelliert 20001217/p3@LBG40029803/z9: Andere Begriffsbestimmung; die Registrierung braucht nur Z 7 und Z 35. -/
 def inkraft : Datum := ⟨2019, 7, 1⟩
 
 /-- Erster Tag der Registrierung vor Inbetriebnahme. -/
