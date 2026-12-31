@@ -2934,6 +2934,7 @@ import AustrianLawLean.Fragen.GewerblichBeitraege
 import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichPension
 import AustrianLawLean.Fragen.GewerblichPensionLeistung
+import AustrianLawLean.Fragen.GewerblichSchadenUndWechsel
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -4287,10 +4288,14 @@ import AustrianLawLean.GSVG.PvGesundheitsvorsorge
 import AustrianLawLean.GSVG.PvHinterbliebene
 import AustrianLawLean.GSVG.PvHinterbliebenenAusmass
 import AustrianLawLean.GSVG.PvRehabilitation
+import AustrianLawLean.GSVG.PvUeberweisung
 import AustrianLawLean.GSVG.PvWanderversicherung
 import AustrianLawLean.GSVG.PvWartezeit
 import AustrianLawLean.GSVG.PvZeiten
+import AustrianLawLean.GSVG.Schadenersatz
 import AustrianLawLean.GSVG.Selbstversicherung
+import AustrianLawLean.GSVG.Sozialhilfeersatz
+import AustrianLawLean.GSVG.TraegerBeziehungen
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
