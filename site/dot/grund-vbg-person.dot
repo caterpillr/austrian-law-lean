@@ -1,0 +1,26 @@
+digraph "Vorarlberg: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorarlberg: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU-Recht\nund Staatsverträge)", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.auslaenderPflicht", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) ausländisch und nicht gleichgestellt? (Gleichgestellt: EU-Recht und Staatsverträge)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037550/LVB40037550.html", fillcolor="#dbe9f7"];
+  "auslfam" [label="Gerade Linie (auch Schwieger- und Stief-\nkinder), Geschwister (auch deren Partner),\nEhe- oder eingetr. Partner, oder Aufteilung\nnach Scheidung?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Gerade Linie (auch Schwieger- und Stief- kinder), Geschwister (auch deren Partner), Ehe- oder eingetr. Partner, oder Aufteilung nach Scheidung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "auslonkel" [label="Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Von Onkel/Tante an Neffe/Nichte oder umgekehrt, und Sie (Erwerber) gehören zu den gesetzlichen Erben?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "auslzweck" [label="Energie, Entsorgung, Straße, Bahn, Hoch-\nwasserschutz, Bodenreform, Bergbau oder\nLiegenschaftsteilung (§§ 13, 15)?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Energie, Entsorgung, Straße, Bahn, Hoch- wasserschutz, Bodenreform, Bergbau oder Liegenschaftsteilung (§§ 13, 15)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "auslklein" [label="Eigentum an unbebautem Feld oder Wald bis\n300 m², Teilung bewilligt?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Eigentum an unbebautem Feld oder Wald bis 300 m², Teilung bewilligt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "ausl-frei" [label="Keine Genehmigung. Fürs Grundbuch\nbraucht es meist eine Bestätigung,\ndass keine nötig ist.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Keine Genehmigung. Fürs Grundbuch braucht es meist eine Bestätigung, dass keine nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Unbebautes Bauland: die\nBebauungserklärung beilegen.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.auslaenderPflicht", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag beim Gemeinde- amt. Unbebautes Bauland: die Bebauungserklärung beilegen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037550/LVB40037550.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Weiter mit dem Bild\n‚Welcher Grund?‘", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Weiter mit dem Bild ‚Welcher Grund?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 3 Monaten ab Vertrag\nbeim Gemeindeamt, und fragen, ob eine\nErklärung fehlt. Frist vorbei? Sofort\nnachholen.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Offen: Antrag binnen 3 Monaten ab Vertrag beim Gemeindeamt, und fragen, ob eine Erklärung fehlt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "auslfam" [label="ja"];
+  "auslfam" -> "ausl-frei" [label="ja"];
+  "auslfam" -> "auslonkel" [label="nein"];
+  "auslonkel" -> "ausl-frei" [label="ja"];
+  "auslonkel" -> "auslzweck" [label="nein"];
+  "auslzweck" -> "ausl-frei" [label="ja"];
+  "auslzweck" -> "auslklein" [label="nein"];
+  "auslklein" -> "ausl-frei" [label="ja"];
+  "auslklein" -> "ausl-gen" [label="nein"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}

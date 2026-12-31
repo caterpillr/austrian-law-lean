@@ -1,0 +1,31 @@
+digraph "Burgenland: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Burgenland: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU, EWR\nin Ausübung der Freiheiten,\nStaatsvertrag)", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungNoetig", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) ausländisch und nicht gleichgestellt? (Gleichgestellt: EU, EWR in Ausübung der Freiheiten, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007704/LBG40007704.html", fillcolor="#dbe9f7"];
+  "grundart" [label="Ist es land- oder forstwirtschaftlicher\nGrund oder Baugrund (auch ein bebautes\nWohngrundstück)?", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungNoetig", tooltip="Ist es land- oder forstwirtschaftlicher Grund oder Baugrund (auch ein bebautes Wohngrundstück)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007704/LBG40007704.html", fillcolor="#f2f2f2"];
+  "verwandt" [label="Von nahen Angehörigen (Liste auf der\nSeite)?", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungsfrei12", tooltip="Von nahen Angehörigen (Liste auf der Seite)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015597/LBG40015597.html", fillcolor="#f2f2f2"];
+  "trennung" [label="Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungsfrei12", tooltip="Aufteilung nach Scheidung oder Trennung zwischen den früheren Partnern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015597/LBG40015597.html", fillcolor="#f2f2f2"];
+  "miteig" [label="Sind Sie schon Miteigentümerin oder\nMiteigentümer dieses Grundstücks?", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungsfrei12", tooltip="Sind Sie schon Miteigentümerin oder Miteigentümer dieses Grundstücks?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015597/LBG40015597.html", fillcolor="#f2f2f2"];
+  "gemeinsam" [label="Kaufen Sie gemeinsam mit Ehegatten,\neingetr. Partner oder Lebensgefährten, der\nÖsterreicher oder gleichgestellt ist?", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungsfrei12", tooltip="Kaufen Sie gemeinsam mit Ehegatten, eingetr. Partner oder Lebensgefährten, der Österreicher oder gleichgestellt ist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015597/LBG40015597.html", fillcolor="#f2f2f2"];
+  "ausl-familie" [label="Keine Genehmigung. Eine Bestätigung\nbekommen Sie auf Antrag bei der\nGrundverkehrsbehörde (fürs Grundbuch).", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungsfrei12", tooltip="Keine Genehmigung. Eine Bestätigung bekommen Sie auf Antrag bei der Grundverkehrsbehörde (fürs Grundbuch).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015597/LBG40015597.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Weiter mit dem Bild\n‚Welcher Grund?‘", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Welcher Grund?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungNoetig", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundverkehrsbehörde. Vorher darf nicht eingetragen werden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007704/LBG40007704.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-anderes" [label="Für anderen Grund verlangt dieses\nGesetz auch von Ausländern nichts.", URL="docs/AustrianLawLean/BglGVG/Auslaender.html#AustrianLawLean.BglGVG.Auslaender.genehmigungNoetig", tooltip="Für anderen Grund verlangt dieses Gesetz auch von Ausländern nichts.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007704/LBG40007704.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag oder Erklärung binnen\n3 Monaten ab Vertrag einbringen und\nbestätigen lassen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.binnenDreiMonaten", tooltip="Offen: Antrag oder Erklärung binnen 3 Monaten ab Vertrag einbringen und bestätigen lassen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "grundart" [label="ja"];
+  "grundart" -> "verwandt" [label="ja"];
+  "verwandt" -> "ausl-familie" [label="ja"];
+  "verwandt" -> "trennung" [label="nein"];
+  "trennung" -> "ausl-familie" [label="ja"];
+  "trennung" -> "miteig" [label="nein"];
+  "miteig" -> "ausl-familie" [label="ja"];
+  "miteig" -> "gemeinsam" [label="nein"];
+  "gemeinsam" -> "weiter" [label="ja"];
+  "gemeinsam" -> "ausl-gen" [label="nein"];
+  "grundart" -> "ausl-anderes" [label="nein"];
+  "grundart" -> "offen" [label="weiß nicht"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}

@@ -1,0 +1,25 @@
+digraph "Tirol: Vorbehaltsgemeinde\nUnsicher bei einer Ausnahme? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Vorbehaltsgemeinde\nUnsicher bei einer Ausnahme? Dann nein."; labelloc=t; fontname="Helvetica";
+  "vorbehalt" [label="Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Liegt es in einer Vorbehaltsgemeinde (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#dbe9f7"];
+  "freizeitausn" [label="Schon zulässiger Freizeitwohnsitz oder\nWidmung, die neue erlaubt?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Schon zulässiger Freizeitwohnsitz oder Widmung, die neue erlaubt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#f2f2f2"];
+  "vfam" [label="Familie bis 3. Grad (auch Schwieger-),\nund Grund erklärungsfrei erworben oder\nnoch in der Baufrist?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Familie bis 3. Grad (auch Schwieger-), und Grund erklärungsfrei erworben oder noch in der Baufrist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "vsch" [label="Aufteilung nach Scheidung zwischen\nden früheren Partnern?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Aufteilung nach Scheidung zwischen den früheren Partnern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "vmit" [label="Sie sind schon Miteigentümer und lösen\ndie Gemeinschaft auf oder ändern die\nAnteile?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Sie sind schon Miteigentümer und lösen die Gemeinschaft auf oder ändern die Anteile?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "vorbehalt-frei" [label="Keine Erklärung nach diesem Gesetz.\nOb ein Freizeitwohnsitz erlaubt ist,\nregelt die Raumordnung.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Keine Erklärung nach diesem Gesetz. Ob ein Freizeitwohnsitz erlaubt ist, regelt die Raumordnung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbehalt-erkl" [label="Erklärung nötig: kein neuer Freizeit-\nwohnsitz. Anzeige binnen 8 Wochen ab\nVertrag bei der Grundverkehrsbehörde.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Erklärung nötig: kein neuer Freizeit- wohnsitz. Anzeige binnen 8 Wochen ab Vertrag bei der Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Zeigen Sie das Geschäft binnen\n8 Wochen ab Vertrag bei der Grundver-\nkehrsbehörde an und fragen Sie.\nSchon später? Sofort anzeigen.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.pflicht4Regel", tooltip="Offen: Zeigen Sie das Geschäft binnen 8 Wochen ab Vertrag bei der Grundver- kehrsbehörde an und fragen Sie. Schon später? Sofort anzeigen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbehalt" -> "freizeitausn" [label="ja"];
+  "freizeitausn" -> "vorbehalt-frei" [label="ja"];
+  "freizeitausn" -> "vfam" [label="nein"];
+  "vfam" -> "vorbehalt-frei" [label="ja"];
+  "vfam" -> "vsch" [label="nein"];
+  "vsch" -> "vorbehalt-frei" [label="ja"];
+  "vsch" -> "vmit" [label="nein"];
+  "vmit" -> "vorbehalt-frei" [label="ja"];
+  "vmit" -> "vorbehalt-erkl" [label="nein"];
+  "vorbehalt" -> "vorbehalt-frei" [label="nein"];
+  "vorbehalt" -> "offen" [label="weiß nicht"];
+}

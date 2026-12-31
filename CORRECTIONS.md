@@ -14,6 +14,7 @@ Vorbild sind die öffentlichen Korrekturlisten von `lean-canadian-law` und `lean
 
 | Datum | Modul / Norm | Vorher | Nachher | Quelle / Commit |
 | --- | --- | --- | --- | --- |
+| 31. 12. 2026 | Seite ‚Jagen‘, Abschnitt ‚Wildschaden melden‘ (§ 76 Ktn. JagdG; Fehler im Seitentext) | Die Fristen laufen ab dem Tag, an dem Sie den Schaden bemerkt haben. | In Kärnten auch ab dem Tag, an dem man ihn bei gehöriger Sorgfalt hätte bemerken können; Wien hat keine Tagesfrist. | § 76 Ktn. JagdG, § 106 Wr. JagdG; `reviews/2026-12-31-baum-r-fixes.md` |
 | 30. 12. 2026 | `ASVG.Zuschlaege113.angepasst` (§ 108i ASVG mit § 810 Abs 5 und § 824 Abs 3; Modellfehler, neue Signatur: Jahr) | Bemessungsgrundlage von Rehabilitations- und Wiedereingliederungsgeld in jedem Jahr angepasst. | 2026, 2027 und 2028 keine Anpassung; vor 2023 nicht gerechnet. | BGBl. I Nr. 25/2025 und 62/2026; `reviews/2026-12-30-asvg-paket-25.md` |
 | 30. 12. 2026 | `ASVG.Ecard31a.honorarnotenPflicht` (§ 795 Abs 3 ASVG; Modellfehler, neue Eingabe Leistungstag) | Ohne Rücksicht auf den Tag der Leistung. | Die Übermittlungspflicht erfasst nur Honorarnoten für ab 1. Juli 2024 erbrachte Leistungen; davor offen. | § 795 Abs 3 ASVG; `reviews/2026-12-30-asvg-paket-25.md` |
 | 30. 12. 2026 | `ASVG.Verzugszinsen59.zinssatzBp` (§ 59 Abs 1, § 746 Abs 4 ASVG; Modellfehler, neue Signatur: Tag statt Jahr) | Auch für 1. Juli 2021 bis 30. September 2022 Basiszinssatz plus vier Prozentpunkte. | Für diese Tage plus zwei Prozentpunkte. | § 746 Abs 4 ASVG; `reviews/2026-12-30-asvg-paket-24-fixes.md` |

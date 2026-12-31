@@ -17,6 +17,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/NoeGVG/Ausnahmen.lean",
+        "AustrianLawLean/NoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1; Abs 2 (Umgehung) nicht modelliert"
@@ -33,6 +34,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/NoeGVG/Ausnahmen.lean",
+        "AustrianLawLean/NoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
@@ -114,6 +116,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ],
       "historisch": [
@@ -147,6 +150,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/NoeGVG/Auslaender.lean",
+        "AustrianLawLean/NoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ],
       "notiz": "Genehmigungspflicht beim Erwerb durch ausländische Personen"
@@ -163,6 +167,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/NoeGVG/Auslaender.lean",
+        "AustrianLawLean/NoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ]
     },

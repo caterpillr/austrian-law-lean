@@ -25,6 +25,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
   <a class="entry-card" href="diagramme/unternehmen.html"><b>Verein, Unternehmen, Veranstaltung</b><span>Veranstaltung anmelden, Mängel rügen, Bücher führen.</span></a>
   <a class="entry-card" href="diagramme/behoerde.html"><b>Strafe, Bescheid, Behörde</b><span>Strafzettel, Bescheid, Brief bei der Post, Höchstgerichte, untätige Behörde, Finanzamt.</span></a>
   <a class="entry-card" href="diagramme/wahlen.html"><b>Wahlen und Versammlung</b><span>Wahlkarte, Wahlrecht, Demonstration.</span></a>
+  <a class="entry-card" href="diagramme/grund.html"><b>Grundstück und Wildschaden</b><span>Genehmigung beim Grundkauf je Bundesland, Wildschaden melden.</span></a>
 </div>
 
 ## Arbeit

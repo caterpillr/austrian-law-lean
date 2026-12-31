@@ -1,0 +1,30 @@
+digraph "Vorarlberg: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorarlberg: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich (nicht Bauland)?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Ist der Grund land- oder forstwirtschaftlich (nicht Bauland)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#dbe9f7"];
+  "lffam" [label="Gerade Linie (auch Schwieger- und Stief-\nkinder), Geschwister (auch deren Partner),\nEhe- oder eingetr. Partner, oder Aufteilung\nnach Scheidung?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Gerade Linie (auch Schwieger- und Stief- kinder), Geschwister (auch deren Partner), Ehe- oder eingetr. Partner, oder Aufteilung nach Scheidung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "lfonkel" [label="Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Von Onkel/Tante an Neffe/Nichte oder umgekehrt, und Sie (Erwerber) gehören zu den gesetzlichen Erben?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "lfzweck" [label="Energie, Entsorgung, Straße, Bahn, Hoch-\nwasserschutz, Bodenreform, Bergbau oder\nLiegenschaftsteilung (§§ 13, 15)?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Energie, Entsorgung, Straße, Bahn, Hoch- wasserschutz, Bodenreform, Bergbau oder Liegenschaftsteilung (§§ 13, 15)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "lfklein" [label="Eigentum an unbebautem Feld oder Wald bis\n300 m², Teilung bewilligt?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Eigentum an unbebautem Feld oder Wald bis 300 m², Teilung bewilligt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "nurwohnen" [label="Bekommen Sie nur ein Wohnrecht\n(ohne Fruchtgenuss und ohne Eigentum)?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.Recht4", tooltip="Bekommen Sie nur ein Wohnrecht (ohne Fruchtgenuss und ohne Eigentum)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Fürs Grundbuch\nbraucht es meist eine Bestätigung,\ndass keine nötig ist.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Keine Genehmigung. Fürs Grundbuch braucht es meist eine Bestätigung, dass keine nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#d0d0d0", peripheries=2];
+  "wohnrecht" [label="Offen: § 4 nennt Gebrauch und Frucht-\ngenuss, das Wohnungsrecht nur § 7\neigens. Behörde fragen oder binnen\n3 Monaten beantragen.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.Recht4", tooltip="Offen: § 4 nennt Gebrauch und Frucht- genuss, das Wohnungsrecht nur § 7 eigens. Behörde fragen oder binnen 3 Monaten beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Vorher kein Grundbuch.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag beim Gemeinde- amt. Vorher kein Grundbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 3 Monaten ab Vertrag\nbeim Gemeindeamt, und fragen, ob eine\nErklärung fehlt. Frist vorbei? Sofort\nnachholen.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Offen: Antrag binnen 3 Monaten ab Vertrag beim Gemeindeamt, und fragen, ob eine Erklärung fehlt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lffam" [label="ja"];
+  "lffam" -> "lf-frei" [label="ja"];
+  "lffam" -> "lfonkel" [label="nein"];
+  "lfonkel" -> "lf-frei" [label="ja"];
+  "lfonkel" -> "lfzweck" [label="nein"];
+  "lfzweck" -> "lf-frei" [label="ja"];
+  "lfzweck" -> "lfklein" [label="nein"];
+  "lfklein" -> "lf-frei" [label="ja"];
+  "lfklein" -> "nurwohnen" [label="nein"];
+  "nurwohnen" -> "wohnrecht" [label="ja"];
+  "nurwohnen" -> "lf-gen" [label="nein"];
+  "lf" -> "bauweiter" [label="nein"];
+  "lf" -> "offen" [label="weiß nicht"];
+}

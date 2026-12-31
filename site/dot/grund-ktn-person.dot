@@ -1,0 +1,28 @@
+digraph "Kärnten: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kärnten: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.gleichgestellt", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) ausländisch und nicht gleichgestellt? (Gleichgestellt: EU, EWR, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40004066/LKT40004066.html", fillcolor="#dbe9f7"];
+  "auslfam" [label="Von Ehegatten, eingetr. Partner, gerader\nLinie, Geschwistern oder Wahlkind (auch\ngemeinsam mit deren Partner)?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.ausnahme", tooltip="Von Ehegatten, eingetr. Partner, gerader Linie, Geschwistern oder Wahlkind (auch gemeinsam mit deren Partner)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "auslmiteig" [label="Unter Miteigentümern: Gemeinschaft\naufheben oder Anteile verändern?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.ausnahme", tooltip="Unter Miteigentümern: Gemeinschaft aufheben oder Anteile verändern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "auslarr" [label="Ihr eigenes Grundstück vergrößern, nur für\nArrondierung, Zufahrt oder Parkplatz, in\n10 Jahren höchstens 500 m²?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.arrondierung", tooltip="Ihr eigenes Grundstück vergrößern, nur für Arrondierung, Zufahrt oder Parkplatz, in 10 Jahren höchstens 500 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "auslsonst" [label="Agrarverfahren, Liegenschaftsteilung\n(§§ 13, 15), oder bei Feld und Wald nur\nWege- und Leitungsrechte?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.agrarausnahme", tooltip="Agrarverfahren, Liegenschaftsteilung (§§ 13, 15), oder bei Feld und Wald nur Wege- und Leitungsrechte?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "gemeinsam" [label="Ehe- oder eingetr. Paar kauft gemeinsam,\neiner ist Österreicher oder gleichgestellt\nund erwirbt mindestens die Hälfte?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.ausnahme", tooltip="Ehe- oder eingetr. Paar kauft gemeinsam, einer ist Österreicher oder gleichgestellt und erwirbt mindestens die Hälfte?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "weiter" [label="Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter im zweiten Bild: Ist es Land- oder Forstgrund?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig (Bezirksverwaltungs-\nbehörde). Antrag binnen 4 Wochen ab\nVertrag. Bei Land- und Forstgrund\nzusätzlich das zweite Bild.", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.genehmigungNoetig", tooltip="Genehmigung nötig (Bezirksverwaltungs- behörde). Antrag binnen 4 Wochen ab Vertrag. Bei Land- und Forstgrund zusätzlich das zweite Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 4 Wochen ab Vertrag\nbei der Bezirksverwaltungsbehörde.\nFrist vorbei? Sofort nachholen: Strafe\nmöglich, nach 2 Jahren unwirksam.", URL="docs/AustrianLawLean/KGVG/Verfahren.html#AustrianLawLean.KGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Antrag binnen 4 Wochen ab Vertrag bei der Bezirksverwaltungsbehörde. Frist vorbei? Sofort nachholen: Strafe möglich, nach 2 Jahren unwirksam.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016620/LKT40016620.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "auslfam" [label="ja"];
+  "auslfam" -> "weiter" [label="ja"];
+  "auslfam" -> "auslmiteig" [label="nein"];
+  "auslmiteig" -> "weiter" [label="ja"];
+  "auslmiteig" -> "auslarr" [label="nein"];
+  "auslarr" -> "weiter" [label="ja"];
+  "auslarr" -> "auslsonst" [label="nein"];
+  "auslsonst" -> "weiter" [label="ja"];
+  "auslsonst" -> "gemeinsam" [label="nein"];
+  "gemeinsam" -> "weiter" [label="ja"];
+  "gemeinsam" -> "ausl-gen" [label="nein"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}
