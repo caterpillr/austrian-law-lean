@@ -3,8 +3,8 @@ import AustrianLawLean.GebAG.TarifUntersuchung
 /-!
 # Tarif für die Schätzung von Häusern und Baugründen (§ 51 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 51 (`NOR40053610`, seit 1. 7.
-2004). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 51 (`NOR40053610`), seit 1. 7.
+2004. Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
 
 Zitate:
 * **§ 51 Abs 2 GebAG:** „Für die Schätzung von Hausanteilen oder Baugrundanteilen, die im Verhältnis zum Ganzen bestimmt sind (§ 10 GBG 1955),

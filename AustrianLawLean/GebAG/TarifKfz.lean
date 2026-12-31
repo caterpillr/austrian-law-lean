@@ -3,8 +3,8 @@ import AustrianLawLean.GebAG.TarifUntersuchung
 /-!
 # Tarife der Sachverständigen für das Kraftfahrwesen (§ 48 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 48 (`NOR40021687`, seit 1. 1.
-2002). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 48 (`NOR40021687`), seit 1. 1.
+2002. Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
 
 Zitate:
 * **§ 48 Z 2 GebAG:** „über das Ausmaß und die Höhe eines Schadens an einem unter der Z 1 genannten Fahrzeug, Bestandteil oder Zubehör die

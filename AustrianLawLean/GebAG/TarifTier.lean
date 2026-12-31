@@ -3,8 +3,8 @@ import AustrianLawLean.GebAG.TarifUntersuchung
 /-!
 # Tarife der Tierärzte (§ 46 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 46 (`NOR40021685`, seit 1. 1.
-2002). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 46 (`NOR40021685`), seit 1. 1.
+2002. Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
 
 Zitate:
 * **§ 46 Abs 1 Z 2 lit b GebAG:** „mehr als 1 000 Stück insgesamt die zuletzt genannte Gebühr mit einem Zuschlag von 79,90 Euro“ (ab 2024

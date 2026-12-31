@@ -3,8 +3,8 @@ import AustrianLawLean.GebAG.TarifUntersuchung
 /-!
 # Tarife der Ärzte, Anthropologen und Dentisten (§§ 43 bis 45 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026. § 43 (`NOR40227469`, seit 1. 1.
-2021), § 44 (`NOR40021683`), § 45 (`NOR40021684`). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026. § 43 (`NOR40227469`), seit 1. 1.
+2021, § 44 (`NOR40021683`), § 45 (`NOR40021684`). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als
 Anmerkungen des RIS beim Gesetzestext.
 
 Zitate:
