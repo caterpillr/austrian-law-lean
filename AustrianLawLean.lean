@@ -643,6 +643,7 @@ import AustrianLawLean.AngG.Zeugnis39
 import AustrianLawLean.APflG.Ausbildungspflicht
 import AustrianLawLean.APG.Pension
 import AustrianLawLean.APG.Pensionskonto
+import AustrianLawLean.ApoKG.Disziplinar
 import AustrianLawLean.ApostilleG.Ausstellung
 import AustrianLawLean.ApothekenG.Betrieb
 import AustrianLawLean.ApothekenG.Hausapotheke
@@ -2856,6 +2857,7 @@ import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.JungeErwachsene2
 import AustrianLawLean.Fragen.JustizOrganisation
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
+import AustrianLawLean.Fragen.Kammerdisziplin
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
 import AustrianLawLean.Fragen.Kapitalmarkt
@@ -4317,6 +4319,7 @@ import AustrianLawLean.KAKuG.Uebergang
 import AustrianLawLean.KAKuG.UnterrichtUndHonorar
 import AustrianLawLean.KAKuG.Versorgungsstufen
 import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
+import AustrianLawLean.Kammern.Disziplinarfristen
 import AustrianLawLean.KardioG.Ausbildung
 import AustrianLawLean.KardioG.Berufsberechtigung
 import AustrianLawLean.KartG.Abstellung
@@ -6699,6 +6702,7 @@ import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
 import AustrianLawLean.TAeG.Berufsberechtigung
+import AustrianLawLean.TAeKG.Disziplinar
 import AustrianLawLean.TAG.Entgelt
 import AustrianLawLean.TAG.Kuendigung
 import AustrianLawLean.TAG.Ruhezeit
