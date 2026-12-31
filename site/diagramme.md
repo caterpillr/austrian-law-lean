@@ -1,8 +1,17 @@
 # Entscheidungsbäume
 
-Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder Polizei. Dazu gibt es Abläufe vor Gericht als Bild.
+Zuerst die Grundlagen: wie das Recht aufgebaut ist und wie ein Verfahren vor Gericht abläuft. Danach die Entscheidungsbäume: Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder Polizei.
 
 <p class="hinweiszeile">Die Diagramme zeigen, was das Modell rechnet, nicht, wie ein Gericht entscheiden würde. <a href="index.html#haftungsausschluss">Keine Rechtsauskunft</a>.</p>
+
+## Aufbau des Rechts und Verfahren vor Gericht
+
+<div class="entry">
+  <a class="entry-card" href="diagramme/stufenbau.html"><b>Stufenbau der Rechtsordnung</b><span>Wer steht über wem (Verfassung, Gesetz, Verordnung, Bescheid, dazu das Unionsrecht), wer gewinnt bei einem Normkonflikt (lex superior, posterior, specialis) und was gilt, bis eine rangwidrige Norm aufgehoben ist.</span></a>
+  <a class="entry-card" href="diagramme/zpo.html"><b>Zivilprozess (ZPO)</b><span>Gang eines Verfahrens erster Instanz mit Fristen, Mahnverfahren, Berufung und Revision, Wiedereinsetzung und die Verweise innerhalb des Gesetzes. Jeder Knoten führt zum Gesetzestext.</span></a>
+  <a class="entry-card" href="diagramme/stpo.html"><b>Strafprozess (StPO)</b><span>Gang eines Strafverfahrens mit Fristen, zuständiges Gericht, Untersuchungshaft, Rechtsmittel und die Verweise zwischen den Hauptstücken.</span></a>
+  <a class="entry-card" href="diagramme/ablaeufe.html"><b>Abläufe</b><span>Nachfrist und Rücktritt (§ 918 ABGB), Rücktrittsfrist (§ 3 KSchG), Grundrechts-Eingriffsprüfung (Art 8, 10, 11 EMRK).</span></a>
+</div>
 
 ## Themen
 
@@ -81,15 +90,6 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
   <a class="entry-card" href="diagramme/ohne-bewilligung-am-wasser.html"><b>Ohne Bewilligung am Wasser gebaut</b><span>Muss das weg, darf man nachträglich ansuchen, und haftet, wer das Grundstück später hat? Entscheidungsbaum zum § 138 WRG.</span></a>
   <a class="entry-card" href="diagramme/wasserrechtsbehoerde.html"><b>Wasserrechtsbehörde</b><span>Welche Behörde entscheidet über mein Wasserprojekt: Bezirkshauptmannschaft, Landeshauptmann oder Minister? Entscheidungsbaum zu den §§ 98 bis 100 WRG.</span></a>
   <a class="entry-card" href="diagramme/oelunfall.html"><b>Öl ausgelaufen</b><span>Wer muss was tun und wer zahlt, wenn Öl oder ein anderer Stoff ein Gewässer bedroht? Entscheidungsbaum zum § 31 WRG.</span></a>
-</div>
-
-## Verfahren vor Gericht und Aufbau des Rechts
-
-<div class="entry">
-  <a class="entry-card" href="diagramme/zpo.html"><b>Zivilprozess (ZPO)</b><span>Gang eines Verfahrens erster Instanz mit Fristen, Mahnverfahren, Berufung und Revision, Wiedereinsetzung und die Verweise innerhalb des Gesetzes. Jeder Knoten führt zum Gesetzestext.</span></a>
-  <a class="entry-card" href="diagramme/stpo.html"><b>Strafprozess (StPO)</b><span>Gang eines Strafverfahrens mit Fristen, zuständiges Gericht, Untersuchungshaft, Rechtsmittel und die Verweise zwischen den Hauptstücken.</span></a>
-  <a class="entry-card" href="diagramme/ablaeufe.html"><b>Abläufe</b><span>Nachfrist und Rücktritt (§ 918 ABGB), Rücktrittsfrist (§ 3 KSchG), Grundrechts-Eingriffsprüfung (Art 8, 10, 11 EMRK).</span></a>
-  <a class="entry-card" href="diagramme/stufenbau.html"><b>Stufenbau der Rechtsordnung</b><span>Wer steht über wem (Verfassung, Gesetz, Verordnung, Bescheid, dazu das Unionsrecht), wer gewinnt bei einem Normkonflikt (lex superior, posterior, specialis) und was gilt, bis eine rangwidrige Norm aufgehoben ist.</span></a>
 </div>
 
 ## Bäume auf anderen Seiten
