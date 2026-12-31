@@ -820,6 +820,11 @@ def paragraph_stellen(nor: str | None = None, kurz: str | None = None, nummer: s
                                 + ("" if p else f" (python3 tools/saetze.py {nor} --holen)"))
             pid = bez_pid(bez)
         pid = f"{pid_teile(pid)[0]}@{nor}"
+        if norm_zu_nor(nor, historisch=False) is None and norm_zu_nor(nor) is not None and _suche(f"{nor}.html") is None:
+            # frühere Fassung ohne Dokument-HTML: nicht auf die Gesamtfassung ausweichen, sie zeigt die geltende
+            if not holen_erlaubt:
+                raise TextFehlt(f"{nor}: frühere Fassung, nicht im Zwischenspeicher (python3 tools/saetze.py {nor} --holen)")
+            holen(nor)
     if not pid:
         raise TextFehlt("weder Dokumentnummer noch Bezeichnung")
     if not gesnr:
