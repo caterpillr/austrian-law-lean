@@ -1422,6 +1422,8 @@ import AustrianLawLean.BgldUHG.Anwendung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldVolksabstG.Abstimmung
+import AustrianLawLean.BgldVolksbefragungsG.Verfahren
+import AustrianLawLean.BgldVolksbegehrensG.Verfahren
 import AustrianLawLean.BgldWettGebG.Gebuehren
 import AustrianLawLean.BgldWettGebG.Sorgfalt
 import AustrianLawLean.BgldWettGebG.Strafen
@@ -3394,6 +3396,7 @@ import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Volksrechte
 import AustrianLawLean.Fragen.VolksrechteLaender
+import AustrianLawLean.Fragen.VolksrechteLaender2
 import AustrianLawLean.Fragen.VolksrechteSteiermarkGemeinde
 import AustrianLawLean.Fragen.VolksrechteSteiermarkLand
 import AustrianLawLean.Fragen.VolksrechteVbg
@@ -5980,6 +5983,7 @@ import AustrianLawLean.SlbgFiakerG.Unternehmen
 import AustrianLawLean.SlbgTZG.Besamung
 import AustrianLawLean.SlbgTZG.Strafen
 import AustrianLawLean.SlbgTZG.Verfahren
+import AustrianLawLean.SlbgVolksbefragungsG.Verfahren
 import AustrianLawLean.SlbgWettUG.Bewilligung
 import AustrianLawLean.SlbgWettUG.Strafen
 import AustrianLawLean.SlbgWettUG.Wettkunden

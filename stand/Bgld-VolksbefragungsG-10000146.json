@@ -1,0 +1,201 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000146",
+  "normen": [
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40005555",
+      "hash": "sha256:e67e88dc68a26eb7609fce923ae5016f2407eb80e9c38a7de1d57dcde45a7eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40005557",
+      "hash": "sha256:38e49951865773f7136ec42c3162b94be632627b00ccde7e505310549b3c5603",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40005559",
+      "hash": "sha256:7de94aea3822196f4a4faa288f9b640d2478809e108ed2c8c7493ce0e5b9fbd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40024233",
+      "hash": "sha256:e24c04f2719a8b5f9acad4b17fda41e2f8528ac1c4bd5602863a1333cd71d544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40024234",
+      "hash": "sha256:5c6ae3fa2f2f29333c4eade6773600d4a15a2e4148957f959f7b34f136f0f7f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40015816",
+      "hash": "sha256:e9300644f1bcaa4fa2c0d6bbda808a2b10760532b6ee30cd5906bab85a75db0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40005563",
+      "hash": "sha256:a8a466730d9d11c3ca9a4ff654dd7670056d9f877c805731abb1db65cb567ac0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40005565",
+      "hash": "sha256:376f41865e2c457aebaa9c192ca87002a8cd22e7c9278b9eceb9172d357d66cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40024236",
+      "hash": "sha256:31c5a524ed9eacb208c26b25e3968675a57ad880ee560e5b48ca463aff5ccbb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40024237",
+      "hash": "sha256:d8a7fcaefb4763555049789beca96676b53f85e8860560b40b05b09f5f5b23d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40018509",
+      "hash": "sha256:faa3a1d5c70e8be5487cf4c68c0612f1428740b1218fce5488437368750477df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40024239",
+      "hash": "sha256:58b68b939933f254c39407ebc153149d46a98c59e14d6a9f9136d76d80b54a39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksbefragungsG",
+      "gesetzesnummer": "10000146",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40024240",
+      "hash": "sha256:536611b60e408bd80e58eca5740f22aa5c5246821811cec4fb82c2469801a306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    }
+  ]
+}

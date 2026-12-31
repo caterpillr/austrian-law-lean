@@ -1,0 +1,231 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000486",
+  "normen": [
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40009720",
+      "hash": "sha256:169cb7abcab46ecdf8318f516e6d9e8f9f3b4b316c7f3aa3f262f08afc6aa683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12005735",
+      "hash": "sha256:985c5344c1279f92d8db3be6c87c4b779cafe4fb89858cc75b0366260541f1f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40028194",
+      "hash": "sha256:58ee3b0ea0fa3556c73a3fdc03216c9ad0034445ff96d6128ed28b9678f4560b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40028195",
+      "hash": "sha256:f22c7be91dff427da7c0f01a048ccbbbdd404175bfb44f66c642fc37585ad804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40028196",
+      "hash": "sha256:4e7f28fef0f80fc9c9902f8ec0db436c3719f80a8088777c152cb9aeac7bca06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40028197",
+      "hash": "sha256:c225443de8af15833bc4a84b41f610959f419919d18437aa21d8f4d91b12d2a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40028198",
+      "hash": "sha256:8035c217a373414163adc29cd8326fff87343876d1741949c8f6f6c72b335e67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40028200",
+      "hash": "sha256:4fa88aca1a158c20507b5489d938e3bf1763cdee7e631bd9b27b7466ef4f6f69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40028201",
+      "hash": "sha256:c9d3334feae6973e17fc48a7f7441cc3c13d5ccdd4e1ef8c267031b1384df9d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40028202",
+      "hash": "sha256:9f570ed8f66410f3d90d1b49535c97d563e6c9b2b95efe3f5b20407b44b47395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40028203",
+      "hash": "sha256:caa57986e214aeaa2af017702ebb657ed5a6c8b2ddb99e7e6b6a83b4432edd33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40028204",
+      "hash": "sha256:ea2f7f3a02f43673863e386be4edc19a071ba7ccb2222dd4a10e13ae60353bc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB12005751",
+      "hash": "sha256:2fe9b0ae55762d5e4f15ee582c6545a1febd16abef0b94ea1f649ba76a611d66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40012614",
+      "hash": "sha256:51e2056eb402b0f3dc05886bd30edc3fa2bf2a74fa544b05d0adcf7daefa9265",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Slbg VolksbefragungsG",
+      "gesetzesnummer": "10000486",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40028205",
+      "hash": "sha256:239c067906d6ed74d1cca2cb6da43a2683cb45ee844110e7ba87a893fe0bb6a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    }
+  ]
+}
