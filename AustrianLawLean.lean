@@ -1348,6 +1348,7 @@ import AustrianLawLean.Betraege.TirLWSchG
 import AustrianLawLean.Betraege.TirolRGV
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
+import AustrianLawLean.Betraege.UG
 import AustrianLawLean.Betraege.UGB
 import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.VlbgSpitalG
@@ -3254,6 +3255,7 @@ import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionBetrieb
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
+import AustrianLawLean.Fragen.PruefungenUndStudienabschluss
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
 import AustrianLawLean.Fragen.PsychologenAnerkennung
 import AustrianLawLean.Fragen.Psychologenberuf

@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Die Zehnjahresgrenze schützt nur das Plagiat in Bachelor-, Diplom- und Masterarbeiten.** Nach zehn Jahren ab der Beurteilung darf ein Titel wegen Plagiats in einer solchen Arbeit nicht mehr entzogen werden; für die Dissertation gibt es keine solche Grenze, und Ghostwriting bleibt auch bei der Masterarbeit ein Grund (§ 89 UG).
+- **Wer mit einer Universitätsarbeit ein Problem hat, kann nicht den Weg der Prüfungsanfechtung nehmen.** Die Aufhebung wegen schweren Mangels in vier Wochen gilt für Prüfungen, nicht für wissenschaftliche und künstlerische Arbeiten; so auch der Verwaltungsgerichtshof (§ 79 UG).
+- **Nostrifizierung: nur ein Versuch.** Wer an einer Universität rechtskräftig abgewiesen wurde, kann denselben Antrag nicht an einer anderen stellen, obwohl das Gesetz nur gleichzeitige Anträge und solche nach Zurückziehung nennt (§ 90 UG, Verwaltungsgerichtshof 2026).

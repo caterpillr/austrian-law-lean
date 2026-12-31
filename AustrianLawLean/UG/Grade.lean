@@ -45,6 +45,12 @@ VwGH, Rechtssatz (31. Dezember 2026), zur Fassung vor BGBl. I Nr. 50/2024:
 * RS 2007/10/0145 (26. 9. 2011): Nichtigerklärung und Aufhebung sind keine Strafen, sondern stellen den Zustand vor der
   Erschleichung wieder her.
 
+BVwG zur heutigen Fassung:
+* BVwG 25. März 2025, W227 2280011-1 (ECLI:AT:BVWG:2025:W227.2280011.1.00) und W128 2280076-1
+  (ECLI:AT:BVWG:2025:W128.2280076.1.00): Die Sach- und Rechtslage im Entscheidungszeitpunkt ist anzuwenden, also auch auf früher
+  verfasste Arbeiten die derzeit gültige Fassung; gegen die Zehnjahresfrist des § 89 Abs 2 sah das Gericht keine
+  verfassungsrechtlichen Bedenken. So rechnet `widerruf` mit dem Tag der Aufhebung.
+
 Das Modell übernimmt diese Schwelle nicht als Regel: Ob ein Grad durch ein Plagiat erschlichen wurde, bleibt Wertung.
 
 ## Befunde

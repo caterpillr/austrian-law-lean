@@ -36,7 +36,15 @@ das RIS führt die Fassung ab 1. Mai 2024. § 78 Abs 1 Z 2 lit d (Konservatorium
 
 ## Rechtsprechung
 
-Siehe den Paketbericht in `reviews/`.
+Die gefundenen Entscheidungen des VwGH zu § 78 Abs 1 legen die frühere Fassung aus, die „Gleichwertigkeit“ verlangte;
+die heutige verlangt, dass „keine wesentlichen Unterschiede hinsichtlich der erworbenen Kompetenzen“ bestehen. Sie
+werden deshalb nicht auf die Wertung übertragen:
+
+* VwGH 20. März 2018, Ra 2016/10/0132 (ECLI:AT:VWGH:2018:RA2016100132.L03): Wer unzulässig gleichzeitig für dasselbe
+  Studium an zwei Universitäten zugelassen ist, bekommt an der Universität der Erstzulassung keine Anerkennung
+  (entspricht dem heutigen Abs 4 Z 5).
+* VwGH 21. Jänner 2015, Ro 2014/10/0020 (ECLI:AT:VWGH:2015:RO2014100020.J01): Zur Gleichwertigkeit kam es darauf an,
+  »welcher Stoff in welchem Schwierigkeitsgrad und in welchem Umfang« vermittelt wird (frühere Fassung).
 
 ## Spannungen
 

@@ -28,13 +28,17 @@ Abs 76). Die Funktionen meinen die heutige Fassung.
 
 ## Rechtsprechung
 
-Siehe den Paketbericht in `reviews/`.
+* VwGH 16. Juni 2026, Ro 2025/10/0032 (ECLI:AT:VWGH:2026:RO2025100032.J00, Rechtssatz J02): § 90 Abs 2 UG schließt
+  »ein weiteres Nostrifizierungsverfahren an einer anderen Universität« aus, auch nach rechtskräftiger Abweisung an der
+  ersten Universität, obwohl Satz 2 nur die Gleichzeitigkeit und die Zurückziehung nennt. Über den Fall der
+  Zurückweisung hat der Gerichtshof nicht entschieden (Rz 17 der Entscheidung); er bleibt hier offen.
 
 ## Befunde
 
 * **Antrag nur bei zwingendem Bedarf (`antrag_nur_bei_zwingendem_bedarf`):** Ohne den Nachweis ist er nicht zulässig.
 * **Taxe 150 Euro, bei Abweisung oder Zurückziehung weg (`taxe_verfaellt_tabelle`).**
-* **Nicht an zwei Universitäten (`nicht_zweimal`).**
+* **Nur ein Versuch an einer Universität (`nicht_zweimal`):** Wer anderswo anhängig, zurückgezogen oder abgewiesen
+  hat, kann nicht neu einbringen (Abweisung nach VwGH Ro 2025/10/0032).
 
 ## Annahmen
 
@@ -72,19 +76,24 @@ inductive Anderswo where
   | keiner
   | anhaengig
   | zurueckgezogen
+  /-- Rechtskräftig abgewiesen (VwGH Ro 2025/10/0032). -/
+  | abgewiesen
+  /-- Zurückgewiesen; vom VwGH nicht entschieden. -/
+  | zurueckgewiesen
   deriving DecidableEq, Repr
 
 /-- § 90 Abs 1 Satz 1 und Abs 2: Zulässigkeit des Antrags. `studiumEingerichtet`: das entsprechende Studium ist an der
-    Universität oder Pädagogischen Hochschule eingerichtet. Ist alles gegeben, bleibt die Satzung offen.
+    Universität oder Pädagogischen Hochschule eingerichtet. `anderswo` meint denselben Nostrifizierungsantrag (ein
+    Antrag für ein anderes inländisches Studium zählt nicht). Die Satzung (Satz 2 des Abs 1) wird nicht geprüft.
     * @key 20002128/p90/abs1/satz1
     * @key 20002128/p90/abs2/satz1
     * @key 20002128/p90/abs2/satz2 -/
 def antragZulaessig (zwingendErforderlich : Wertung) (studiumEingerichtet : Bool) (anderswo : Anderswo) : Wertung :=
-  if !studiumEingerichtet || anderswo != .keiner then .nein
-  else match zwingendErforderlich with
-    | .ja => .ja
-    | .nein => .nein
-    | .offen => .offen
+  if !studiumEingerichtet then .nein
+  else match anderswo with
+    | .keiner => zwingendErforderlich
+    | .zurueckgewiesen => if zwingendErforderlich = .nein then .nein else .offen
+    | _ => .nein
 
 /-! ## Entscheidung und Widerruf (§ 90 Abs 3 bis 5) -/
 
@@ -187,9 +196,10 @@ def gradVerleihung (pruefungenAnerkannt arbeitVonProfessorPositiv betreutVonHabi
 theorem antrag_nur_bei_zwingendem_bedarf (s : Bool) (a : Anderswo) : antragZulaessig .nein s a = .nein := by
   cases s <;> cases a <;> decide
 
-/-- Befund: Wer anderswo einen Antrag anhängig oder zurückgezogen hat, kann nicht noch einmal einbringen. -/
+/-- Befund: Wer anderswo anhängig, zurückgezogen oder abgewiesen hat, kann nicht noch einmal einbringen. -/
 theorem nicht_zweimal (w : Wertung) (s : Bool) :
-    antragZulaessig w s .anhaengig = .nein ∧ antragZulaessig w s .zurueckgezogen = .nein := by
+    antragZulaessig w s .anhaengig = .nein ∧ antragZulaessig w s .zurueckgezogen = .nein ∧
+    antragZulaessig w s .abgewiesen = .nein := by
   cases w <;> cases s <;> decide
 
 /-- Befund: Die Taxe und ihr Verfall. -/
@@ -201,7 +211,8 @@ theorem taxe_verfaellt_tabelle :
 /-- Beispiele zum Antrag, zur Frist, zu Gleichwertigkeit, Widerruf und Vorauszahlung. -/
 example :
     antragZulaessig .ja true .keiner = .ja ∧ antragZulaessig .offen true .keiner = .offen ∧
-    antragZulaessig .ja false .keiner = .nein ∧ gleichwertigkeitsweg true false false = .voll ∧
+    antragZulaessig .ja false .keiner = .nein ∧ antragZulaessig .ja true .zurueckgewiesen = .offen ∧
+    antragZulaessig .nein true .zurueckgewiesen = .nein ∧ gleichwertigkeitsweg true false false = .voll ∧
     gleichwertigkeitsweg false true true = .ergaenzungen ∧ gleichwertigkeitsweg false true false = .nichtGeregelt ∧
     gleichwertigkeitsweg false false true = .nichtGeregelt ∧ widerrufPflicht .ja = .ja ∧ widerrufPflicht .nein = .offen ∧
     widerrufPflicht .offen = .offen ∧ vorauszahlungErbracht 15000 = true ∧ vorauszahlungErbracht 14999 = false := by
