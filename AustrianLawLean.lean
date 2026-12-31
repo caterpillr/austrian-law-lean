@@ -3165,6 +3165,7 @@ import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaeter
 import AustrianLawLean.Fragen.Sanitaetsberufe
 import AustrianLawLean.Fragen.SanitaetsratWien
+import AustrianLawLean.Fragen.SanktionenKriegsmaterial
 import AustrianLawLean.Fragen.SbgBezuegeKollegialorgane
 import AustrianLawLean.Fragen.SbgGSG
 import AustrianLawLean.Fragen.SbgLandesbedienstete
@@ -4583,6 +4584,8 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrMatG.Bewilligung
+import AustrianLawLean.KrMatG.Strafen
 import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
@@ -5705,6 +5708,8 @@ import AustrianLawLean.SanG.Ruhen
 import AustrianLawLean.SanG.Strafen
 import AustrianLawLean.SanG.Umfang
 import AustrianLawLean.SanG.Zulassung
+import AustrianLawLean.SanktG.Strafbarkeit
+import AustrianLawLean.SanktG.Verwaltungsstrafen
 import AustrianLawLean.SBBG.Sozialbetrug
 import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgBebauungsG.Abstaende

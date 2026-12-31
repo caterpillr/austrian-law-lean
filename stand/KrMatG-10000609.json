@@ -1,0 +1,65 @@
+{
+  "gesetzesnummer": "10000609",
+  "normen": [
+    {
+      "kurz": "KrMatG",
+      "gesetzesnummer": "10000609",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40129937",
+      "dateien": [
+        "AustrianLawLean/KrMatG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KrMatG",
+      "gesetzesnummer": "10000609",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40154680",
+      "dateien": [
+        "AustrianLawLean/KrMatG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KrMatG",
+      "gesetzesnummer": "10000609",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40129948",
+      "dateien": [
+        "AustrianLawLean/KrMatG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KrMatG",
+      "gesetzesnummer": "10000609",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40129941",
+      "dateien": [
+        "AustrianLawLean/KrMatG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "KrMatG",
+      "gesetzesnummer": "10000609",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40217686",
+      "dateien": [
+        "AustrianLawLean/KrMatG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "KrMatG",
+      "gesetzesnummer": "10000609",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40138774",
+      "dateien": [
+        "AustrianLawLean/KrMatG/Strafen.lean"
+      ]
+    }
+  ]
+}

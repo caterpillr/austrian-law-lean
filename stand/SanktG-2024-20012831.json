@@ -1,0 +1,85 @@
+{
+  "gesetzesnummer": "20012831",
+  "normen": [
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40283186",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40283188",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "NOR40283189",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16e",
+      "dokumentnummer": "NOR40283192",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16g",
+      "dokumentnummer": "NOR40283194",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16h",
+      "dokumentnummer": "NOR40283195",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40268368",
+      "dateien": [
+        "AustrianLawLean/SanktG/Verwaltungsstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40268369",
+      "dateien": [
+        "AustrianLawLean/SanktG/Verwaltungsstrafen.lean"
+      ]
+    }
+  ]
+}
