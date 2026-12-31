@@ -1,0 +1,104 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000256",
+  "normen": [
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40042240",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ],
+      "historisch": [
+        "LVB40003515",
+        "LVB40025583",
+        "LVB40025582"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40042241",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Bewilligung.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ],
+      "historisch": [
+        "LVB40003517"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40003518",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40003519",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40003524",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Strafen.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ],
+      "historisch": [
+        "LVB40025593",
+        "LVB40025592",
+        "LVB40025591",
+        "LVB40025590"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SpielapparateG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SpielapparateG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SpielapparateG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Strafen.lean"
+      ]
+    }
+  ]
+}

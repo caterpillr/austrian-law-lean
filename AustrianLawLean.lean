@@ -3385,6 +3385,7 @@ import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.SozialversicherungSchein
 import AustrianLawLean.Fragen.Spaltung
+import AustrianLawLean.Fragen.Spielapparate
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
 import AustrianLawLean.Fragen.SpitalAufnahmeUndPsychiatrie
@@ -5777,6 +5778,7 @@ import AustrianLawLean.OoeSHG.Leistung
 import AustrianLawLean.OoeSHG.Rueckerstattung
 import AustrianLawLean.OoeSHG.Traegerersatz
 import AustrianLawLean.OoeSHG.Verjaehrung
+import AustrianLawLean.OoeSpielV.Aggression
 import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
@@ -7821,6 +7823,9 @@ import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgSKZG.Zuschuss
 import AustrianLawLean.VbgSpekVG.Gesetz
+import AustrianLawLean.VbgSpielG.Bewilligung
+import AustrianLawLean.VbgSpielG.Geldspielapparat
+import AustrianLawLean.VbgSpielG.Strafen
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Benuetzung
 import AustrianLawLean.VbgStrG.Enteignung

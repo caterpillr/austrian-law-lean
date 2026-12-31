@@ -4612,6 +4612,7 @@
 | [`OoeSHG/Rueckerstattung.lean`](AustrianLawLean/OoeSHG/Rueckerstattung.lean) | §§ 27 und 28 Oö. SHG 1998 (Einstellung, Anzeige, Rückerstattung) | `ooe_anzeige_zwei_wochen`, `nachsicht_drei_gruende` |
 | [`OoeSHG/Traegerersatz.lean`](AustrianLawLean/OoeSHG/Traegerersatz.lean) | §§ 40–44 Oö. SHG 1998 (Kostentragung und Kostenersatz zwischen regionalen Trägern) | `verspaetete_anzeige`, `schweigen_ist_anerkennung`, `neutrale_zeit_wels`, `umlage_geht_auf` |
 | [`OoeSHG/Verjaehrung.lean`](AustrianLawLean/OoeSHG/Verjaehrung.lean) | § 51 Oö. SHG 1998 (Verjährung der Ersatzansprüche) | `ooe_verjaehrung_jahresende`, `unterbrechung_offen` |
+| [`OoeSpielV/Aggression.lean`](AustrianLawLean/OoeSpielV/Aggression.lean) | § 1 Oö Verordnung 20000194 | `ohne_eingriff_nein`, `verletzung_allein`, `gegenstandAm_vor_2002` |
 | [`OoeStrG/Anrainer.lean`](AustrianLawLean/OoeStrG/Anrainer.lean) | §§ 19, 20 Oö. Straßengesetz 1991 (Pflanzabstände neben Straßen, Wald an Landesverkehrsflächen, Anschlüsse an Landesstraßen) | `zustimmung_heilt_beeintraechtigung_nicht`, `ausserorts_anderer_weg` |
 | [`OoeStrG/Bauabstand.lean`](AustrianLawLean/OoeStrG/Bauabstand.lean) | §§ 2, 8, 18, 40a Oö. StrG 1991, VwGH 99/05/0137, 97/05/0340 | `zone_grenze`, `zone_grenze_40a`, `zustimmung_je_merkmal`, `ein_merkmal_entscheidet`, `vwgh_lesart_unterschied`, `pruefe_monoton_exakt`, `anrainer_landesstrasse_ausserorts` |
 | [`OoeStrG/Bauwerksverfahren.lean`](AustrianLawLean/OoeStrG/Bauwerksverfahren.lean) | § 18 Oö. Straßengesetz 1991 (Behörde nach sechs Wochen, Beseitigung, Bestandsschutz) | `neuerrichtung_ohne_bestandsschutz`, `bestand_schuetzt` |
@@ -6634,6 +6635,9 @@
 | [`VbgSG/Sammlung.lean`](AustrianLawLean/VbgSG/Sammlung.lean) | §§ 1, 3, 4, 5, 9 VbgSG | `vbg_auslandsbezug_bewilligungspflichtig`, `vbg_mindestalter_vierzehn`, `vbg_erteilung_nur_bei_allen_ja` |
 | [`VbgSKZG/Zuschuss.lean`](AustrianLawLean/VbgSKZG/Zuschuss.lean) | §§ 3, 4, 8 Abs 3 L-SKZG (Vorarlberg) | `beispiel_zuschuss_250_kwh`, `grenzen_des_zeitraums` |
 | [`VbgSpekVG/Gesetz.lean`](AustrianLawLean/VbgSpekVG/Gesetz.lean) | §§ 4, 5, 6, 8, 13 Vorarlberger Spekulationsverbotsgesetz (20000360) | `waehrungSteht`, `derivatSteht`, `veranlagungSteht`, `vierAugenAusnahme`, `uebergangRollierung` |
+| [`VbgSpielG/Bewilligung.lean`](AustrianLawLean/VbgSpielG/Bewilligung.lean) | § 2 Abs 2 bis 5 Vlbg SpielapparateG | `vbg_bew_feststehend_schlaegt_offen`, `vbg_bew_befristung_drei_jahre`, `drei_je_betriebsstaette` |
+| [`VbgSpielG/Geldspielapparat.lean`](AustrianLawLean/VbgSpielG/Geldspielapparat.lean) | § 1 Abs 2 bis 5, § 3 und § 4 Vlbg SpielapparateG | `verboten`, `hinweis_unerheblich`, `bauart_trotz_hinweis` |
+| [`VbgSpielG/Strafen.lean`](AustrianLawLean/VbgSpielG/Strafen.lean) | § 9 Abs 1 bis 4 Vlbg SpielapparateG | `ueberlassung_uebertretung`, `strafe_obergrenze`, `vbg_straf_versuch_strafbar` |
 | [`VbgStrG/Bauabstand.lean`](AustrianLawLean/VbgStrG/Bauabstand.lean) | §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `vbg_jenseits_zone`, `vbg_zone_grenze`, `vbg_zustimmung_steht_fest` |
 | [`VbgStrG/Benuetzung.lean`](AustrianLawLean/VbgStrG/Benuetzung.lean) | §§ 4 bis 7, 39, 64 Vorarlberger Straßengesetz (Gemeingebrauch und Beschränkung, Sondergebrauch, Zufahrten, Gefahren- und Räumpflicht) | `alte_zustimmung_genuegt`, `fussweg_keine_gefahrenpflicht` |
 | [`VbgStrG/Enteignung.lean`](AustrianLawLean/VbgStrG/Enteignung.lean) | §§ 46 bis 49, 52 Vorarlberger Straßengesetz (Entschädigungsfristen, Bausperre, Enteignungsfrist, Kostenpauschale, Rückübereignung) | `frist_stets_vor_zehn_jahren`, `pauschal_hoechstens` |
