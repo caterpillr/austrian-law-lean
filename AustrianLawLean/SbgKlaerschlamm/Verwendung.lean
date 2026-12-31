@@ -19,8 +19,9 @@ Fassung: RIS, Landesrecht Salzburg (Verordnung), Gesetzesnummer 20000210, Gesamt
   Abwasser, BGBl. Nr. 869/1993, kommt zur Anwendung) gilt für beide Punkte, also auch für die Klärgrubeninhalte der Z 1. Die RIS-Fassung
   nennt vor dem Schlussteil eine Zahl („die 3.“), deren Bezug der Text nicht erklärt; das Modell folgt der Markierung des RIS.
 * § 4 Z 3 lit. i (‚jedenfalls aber innerhalb eines 5 m breiten Streifens‘, gemessen von der Mittelwasseranschlagslinie; dazu die Kronentraufe bei Begleitgehölz): die Eingabe `abstandCm` ist der für die Grenze maßgebliche Abstand; die Grenze „innerhalb eines 5 m breiten Streifens“ schließt den Rand ein (Lesart).
-* § 5 Abs 1 Z 1 (Schlussteil: „in den auf die Verwendung … folgenden vier Jahren“): die Sperre endet am Jahrestag der Verwendung;
-  ob der Jahrestag noch in den vier Jahren liegt, ist nicht entschieden (`offen`).
+* § 5 Abs 1 Z 1 (Schlussteil: „in den auf die Verwendung … folgenden vier Jahren“): die Sperre trifft die Nahrungsnutzung nach einer
+  Kompostverwendung, nicht die Kompostverwendung selbst (`vierJahresSperre`, Aufruf für eine Nahrungsnutzung). Ob der Jahrestag noch in den
+  vier Jahren liegt, ist nicht entschieden (`offen`).
 * Die Zeit „vom 1. November bis 31. März“ (§ 4 Z 1) umfasst ganze Monate (Lesart: der 31. März ist ein Tag der Zeit).
 * § 3 Abs 2 Z 1 („mindestens dreimonatige Lagerung“): drei Monate sind um, wenn der Tag drei Monate nach dem Beginn erreicht ist
   (Grenze eingeschlossen; Lesart).
@@ -78,7 +79,9 @@ Nicht modelliert: § 1, § 2, § 4 Z 2, § 5 Abs 1 Z 1 lit. a und b, § 6 Abs 1 
 
 -/
 
-namespace AustrianLawLean.SbgKlaerschlamm-- Modultabelle: §§ 3 bis 7 Klärschlamm-Bodenschutzverordnung (Gesetzesnummer 20000210) | `ausnahme_hausabwasser`, `winter_1_november`, `meldung_2020_offen`
+namespace AustrianLawLean.SbgKlaerschlamm
+
+-- Modultabelle: §§ 3 bis 7 Klärschlamm-Bodenschutzverordnung (Gesetzesnummer 20000210) | `ausnahme_hausabwasser`, `winter_1_november`, `meldung_2020_offen`
 
 
 open AustrianLawLean.Grundlagen
@@ -142,6 +145,9 @@ inductive Ort where
   | streuFeuchtSchilf (lage : Wertung)
   /-- lit. i: fließende Gewässer, innerhalb eines 5 m breiten Streifens (Abstand in Zentimetern). -/
   | fliessend (abstandCm : Nat)
+  /-- lit. i bei Begleitgehölz: gemessen von der Kronentraufe (Wertung: im Bereich der Kronentraufe), jedenfalls innerhalb des
+      5 m breiten Streifens. -/
+  | fliessendGehoelz (kronentraufe : Wertung) (abstandCm : Nat)
   /-- lit. j: Entwässerungsgräben, die einer ständigen Wartung bedürfen, innerhalb von 1 m (Abstand in Zentimetern). -/
   | graben (abstandCm : Nat) (wartung : Wertung)
   /-- lit. k: stehende Gewässer. `ueber50ha`: Wasserfläche über 50 ha. Innerhalb von 10 m immer; darüber hinaus bei mehr als
@@ -162,13 +168,15 @@ def ortsVerbot : Ort → Wertung
   | .almGruenland w => w
   | .streuFeuchtSchilf w => w
   | .fliessend a => ofBool (decide (a ≤ 500))
+  | .fliessendGehoelz k a => oder (ofBool (decide (a ≤ 500))) k
   | .graben a w => und (ofBool (decide (a ≤ 100))) w
   | .stehend ue a h u => oder (ofBool (decide (a ≤ 1000))) (if ue then h else u)
   | .keiner => nein
 
-/-- § 5 Abs 1 Z 1 (Schlussteil): Vier Jahre nach einer Verwendung von Qualitätsklärschlammkompost darf der Boden nicht für
-    Nahrungsmittel dienen. `nein` bis zum Tag vor dem vierten Jahrestag; am Tag der Verwendung selbst und am Jahrestag `offen`
-    (Lesart: ob der Jahrestag noch zählt, ist nicht entschieden); danach `ja`. -/
+/-- § 5 Abs 1 Z 1 (Schlussteil): Eine Nahrungsnutzung des Bodens ist vier Jahre nach einer Verwendung von
+    Qualitätsklärschlammkompost nicht zulässig. Aufruf: `letzte` ist der Tag der Kompostverwendung, `heute` der Tag der Nahrungsnutzung.
+    `nein` bis zum Tag vor dem vierten Jahrestag; am Tag der Verwendung selbst und am Jahrestag `offen` (Lesart: ob der Jahrestag
+    noch zählt, ist nicht entschieden); danach `ja`. -/
 def vierJahresSperre (letzte heute : Datum) : Wertung :=
   if Datum.le heute letzte then offen
   else if Datum.lt heute (Datum.plusJahre letzte 4) then nein
@@ -176,10 +184,10 @@ def vierJahresSperre (letzte heute : Datum) : Wertung :=
   else ja
 
 /-- § 5 Abs 1: Zulässig auf landwirtschaftlichen Böden nur mit Qualitätsklärschlammkompost der Klasse A (§ 2 Z 3), Abgabe
-    unmittelbar vom Hersteller oder Importeur (Z 2), eingehaltene Höchstmengen (Z 3), keine Nutzung für Nahrungsmittel (Z 1 lit. a
-    und b) und abgelaufene Sperre. -/
-def zulaessigLandwirtschaft (qualitaetA direkt hoechstmenge unmittelbarNahrung mittelbarNahrung sperre : Wertung) : Wertung :=
-  und qualitaetA (und direkt (und hoechstmenge (und (nicht unmittelbarNahrung) (und (nicht mittelbarNahrung) sperre))))
+    unmittelbar vom Hersteller oder Importeur (Z 2), eingehaltene Höchstmengen (Z 3) und keine Nutzung für Nahrungsmittel (Z 1
+    lit. a und b). Die Sperre nach Z 1 Schlussteil betrifft spätere Nahrungsnutzung und ist in `vierJahresSperre` geführt. -/
+def zulaessigLandwirtschaft (qualitaetA direkt hoechstmenge unmittelbarNahrung mittelbarNahrung : Wertung) : Wertung :=
+  und qualitaetA (und direkt (und hoechstmenge (und (nicht unmittelbarNahrung) (nicht mittelbarNahrung))))
 
 /-- § 5 Abs 2: Auf anderen Böden mindestens Qualitätsklasse B; Landschaftsbau nur im erforderlichen Umfang. -/
 def zulaessigAnders (klasseB landschaftsbau umfangErforderlich : Wertung) : Wertung :=
@@ -214,13 +222,13 @@ def rechtzeitig (jahr : Nat) (eingang : Datum) : Wertung :=
     31. März des Folgejahres. -/
 def kompostMeldefrist (jahr : Nat) : Datum := Datum.plusMonate ⟨jahr, 12, 31⟩ 3
 
-/-- § 6 Abs 2 in der geltenden Fassung (LGBl. Nr. 74/2016, § 11 Abs 2): ab dem 1. September 2016. Der Eingang davor folgt einer
-    älteren Fassung, die hier nicht gelesen ist: `none`. -/
+/-- § 6 Abs 2 in der geltenden Fassung (LGBl. Nr. 74/2016, § 11 Abs 2): ab dem 1. September 2016. Maßgeblich ist die Fassung zum
+    Fristtag (Lesart: die Pflicht entsteht mit dem Fristtag, nicht mit dem Eingang); für einen Fristtag davor `none`. -/
 def fassungAbs2Register : Datum := ⟨2016, 9, 1⟩
 
 /-- Rechtzeitigkeit der Meldung nach § 6 Abs 2 in der geltenden Fassung; für einen Eingang vor dem 1. September 2016 `none`. -/
 def meldungAm (jahr : Nat) (eingang : Datum) : Option Wertung :=
-  if Datum.le fassungAbs2Register eingang then some (rechtzeitig jahr eingang) else none
+  if Datum.le fassungAbs2Register (meldefristJahr jahr) then some (rechtzeitig jahr eingang) else none
 
 /-- Kompost-Meldung innerhalb von drei Monaten nach dem Jahresende (§ 7 Abs 2), Ereignistag der 31. Dezember. -/
 def kompostRechtzeitig (jahr : Nat) (eingang : Datum) : Wertung :=
@@ -293,13 +301,19 @@ theorem kompost_winter_nein : kompostErlaubt ⟨2026, 12, 1⟩ nein nein ja = ne
 /-- Qualitätsklärschlammkompost der Klasse A auf landwirtschaftlichem Boden, Abgabe vom Hersteller, Höchstmengen eingehalten,
     Boden nicht für Nahrung, Sperre abgelaufen: erlaubt im Sommer. -/
 theorem kompost_landwirtschaft_erlaubt :
-    kompostErlaubt ⟨2026, 6, 1⟩ nein nein (zulaessigLandwirtschaft ja ja ja nein nein ja) = ja := by decide
+    kompostErlaubt ⟨2026, 6, 1⟩ nein nein (zulaessigLandwirtschaft ja ja ja nein nein) = ja := by decide
 
 /-- Dieselbe Verwendung auf einem Boden für Nahrungsmittel ist nicht zulässig. -/
-theorem kompost_nahrung_nein : zulaessigLandwirtschaft ja ja ja ja nein ja = nein := rfl
+theorem kompost_nahrung_nein : zulaessigLandwirtschaft ja ja ja ja nein = nein := rfl
+
+/-- Vier Jahre nach einer Kompostverwendung ist eine Nahrungsnutzung am 1. Jänner des Folgejahres nicht zulässig. -/
+theorem nahrung_nach_kompost_nein : vierJahresSperre ⟨2026, 6, 1⟩ ⟨2027, 1, 1⟩ = nein := by decide
+
+/-- Im Jahr des Kompostes ist keine Nahrungsnutzung mit dem Schlussteil zu erwarten. -/
+theorem fliessend_gehoelz_traufe : ortsVerbot (.fliessendGehoelz ja 800) = ja := by decide
 
 /-- Ohne Angabe, ob der Boden für Nahrung dient, bleibt es offen. -/
-theorem kompost_nahrung_offen : zulaessigLandwirtschaft ja ja ja offen nein ja = offen := rfl
+theorem kompost_nahrung_offen : zulaessigLandwirtschaft ja ja ja offen nein = offen := rfl
 
 /-- Landschaftsbau ohne erforderlichen Umfang ist auf anderen Böden nicht zulässig. -/
 theorem landschaftsbau_umfang : zulaessigAnders ja ja nein = nein := rfl

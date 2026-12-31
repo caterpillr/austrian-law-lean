@@ -60,7 +60,7 @@ open AustrianLawLean.SbgKlaerschlamm in
 Die Höchstmengen halten Sie ein, das Feld dient nicht der Nahrungsmittelproduktion, und die Sperre von vier Jahren ist abgelaufen.
 Dürfen Sie das ausbringen? **Antwort:** Ja (§ 5 Abs 1 Klärschlamm-Bodenschutzverordnung), wenn alle diese Angaben stimmen. -/
 theorem frage_sbg_klaerschlamm_juli :
-    kompostErlaubt ⟨2026, 7, 1⟩ nein nein (zulaessigLandwirtschaft ja ja ja nein nein ja) = ja := by decide
+    kompostErlaubt ⟨2026, 7, 1⟩ nein nein (zulaessigLandwirtschaft ja ja ja nein nein) = ja := by decide
 
 open AustrianLawLean.SbgKlaerschlamm in
 /-- **Frage:** Sie möchten rohen Klärschlamm, nicht Kompost, auf einen Acker in Salzburg aufbringen. Ist das verboten?
