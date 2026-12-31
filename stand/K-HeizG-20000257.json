@@ -1,0 +1,48 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000257",
+  "normen": [
+    {
+      "kurz": "K-HeizG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000257",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40016678",
+      "hash": "sha256:81419d2be7d7a5a34d49bab329024eef0c8458769c5bb8ef4002f6b5cb19f1c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000257",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LKT40014793",
+      "hash": "sha256:74bed4ea6f802180961edf35b71875b2ef2e47fb808120f5e8b241adfe1ca48b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000257",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40014794",
+      "hash": "sha256:248317181fbc54251492f579e653a168f4085957f911ab561aee7811341bedc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Ueberpruefung.lean"
+      ]
+    }
+  ]
+}

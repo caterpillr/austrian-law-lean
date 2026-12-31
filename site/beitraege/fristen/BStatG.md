@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Die Statistik Austria hat Ihren Betrieb einer Wirtschaftsklasse zugeordnet und Sie wollen darüber einen Bescheid verlangen | 4 Wochen | Zusendung der Zuordnung | nicht sicher, früher handeln | Sie können die Zuordnung nicht mehr mit diesem Antrag bekämpfen | [§ 21 Abs 4 BStatG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40112758/NOR40112758.html) · [Modell](AustrianLawLean/BStatG/Klassifikation.lean) |

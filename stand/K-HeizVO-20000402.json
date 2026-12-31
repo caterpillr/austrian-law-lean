@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000402",
+  "indizes": [
+    "62 Luftreinhaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40016449",
+      "hash": "sha256:ae453f02664110b2ba8389541864b07704b8a5a12825078d8b6fc22d9ee7d259",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40016450",
+      "hash": "sha256:27caae22bdb95fbeefe4645017f03786a4265b8bae97eb5a2fc9b350abd4e05d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40016451",
+      "hash": "sha256:80e8f95b0e7cee17a933819057dfb8824812333aa8c462968a9206c4170d30d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Verordnung.lean"
+      ]
+    }
+  ]
+}
