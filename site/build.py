@@ -2534,6 +2534,11 @@ FRAGEN_GRUPPE = {
     "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)
     "SachverstaendigenGebuehr": 7,  # AustrianLawLean/Fragen/SachverstaendigenGebuehr.lean (GebAG §§ 25 bis 58)
     "ZulagenBund": 3,  # AustrianLawLean/Fragen/ZulagenBund.lean (Einsatzzulage im Bundesheer, Prüfungstaxen des Bundes)
+    "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
+    "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
+    "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
+    "LandesRechnungshoefe": 7,  # AustrianLawLean/Fragen/LandesRechnungshoefe.lean (Kärnten und Oberösterreich: Amtszeit, Stellungnahmen, Berichtsfristen)
+    "ChemieGefahrgut": 2,  # AustrianLawLean/Fragen/ChemieGefahrgut.lean (Sprengmittelgesetz 2010, F-Gase-Gesetz 2009: Schein, Strafen, Verkaufsverbot)
 }
 
 

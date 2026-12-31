@@ -817,6 +817,141 @@
       "dateien": [
         "AustrianLawLean/OoeLVBG/Praktikum.lean"
       ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40018938",
+      "hash": "sha256:4c20dd9515099eeca2f93c79b21db6d03473529d2e68e6ceb88f3f4e5eb4e7f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40022559",
+      "hash": "sha256:91160fe75279aeec668e845a244515854e5b52c8fa5e65e7d412cf5c928b3a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LOO40024129",
+      "hash": "sha256:ae19ee8af7d5058c9a4cf0d72aaf4701d8d5019972a1baeebe0fc06bc537e73d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LOO40022552"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25c",
+      "dokumentnummer": "LOO40022562",
+      "hash": "sha256:d4c2145176c21c9080d3c2e53e22735d8e6cf94a9f212c47cd4e0f7fb5adade8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Zeitwertkonto.lean"
+      ],
+      "historisch": [
+        "LOO40015968"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LOO40022575",
+      "hash": "sha256:674bf749170f8c3ed642637c9aebef6c739a883d5267c5c2c8929dad0379f312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Zeitwertkonto.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "LOO40014675",
+      "hash": "sha256:773aeedc99c5324a46fdf3170480b58254ce221ada600cb7934dcb0060a9f37b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Bildungskarenz.lean"
+      ],
+      "historisch": [
+        "LOO40005760"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "51a",
+      "dokumentnummer": "LOO40015989",
+      "hash": "sha256:40946483827debf8966b1c51aa4c7700088620496402cff46133489c0f748a0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Folgebeschaeftigung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40022557",
+      "hash": "sha256:a83b63d9bd30f0dcf5ad1708c36bb31e293de09ed555a418284495777876727f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "LOO40017454",
+      "hash": "sha256:96212c24bebdcdd5cb744a08b8b0c8a794f5bb3ce92a42fa08e13a683cdd7858",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -836,6 +971,150 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/OoeLVBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §3",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §3",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §22",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §22",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §25a",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §25a",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §25c",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Zeitwertkonto.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §25c",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Zeitwertkonto.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §48a",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Bildungskarenz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §48a",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Bildungskarenz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §51a",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Folgebeschaeftigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §51a",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Folgebeschaeftigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §11",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §11",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §64a",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §64a",
+      "land": "Oberösterreich",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Aufnahme.lean"
       ]
     }
   ]
