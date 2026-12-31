@@ -136,3 +136,7 @@ Betroffene, keine Altersgrenzen und keine Beträge.
   Länder einzeln; ob es Lehrpläne gibt, die nur im Landesgesetzblatt oder in einem Verordnungsblatt stehen; die 31 schon eingestuften
   Vorschriften nicht neu.
 * Gate und Negativkontrollen nicht gelaufen (Auftrag).
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `443b69f9a`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
