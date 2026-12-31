@@ -50,7 +50,7 @@ Abgefragt am 31. Dezember 2026 (Vwgh, Rechtssätze): `HDG 2014 §5` und `HDG 201
 
 * @nicht-modelliert 20008766/p5/abs2: Bindung an die Tatsachenfeststellung des Strafurteiles
 * @nicht-modelliert 20008766/p5/abs4/satz1: weitere Ermittlung während der Unterbrechung im Einvernehmen mit der Strafbehörde
-* @nicht-modelliert 20008766/p5/abs5/s1/satz2-3: Mitteilung an den Staatsanwalt
+* @nicht-modelliert 20008766/p5/abs5/satz2-3: Mitteilung an den Staatsanwalt
 * @nicht-modelliert 20008766/p8/abs1: Inhalt des Führungsblattes
 * @nicht-modelliert 20008766/p8/abs3: Aufbewahrung der Akten unter Verschluss
 * **Sechs Monate nach § 5 Abs 4:** eine Höchstfrist ohne genannte Folge; das Modell sagt nur, ob der Abschluss innerhalb liegt.
@@ -84,7 +84,7 @@ structure Straftat where
   hoechststrafeMonate : Nat
   deriving DecidableEq, Repr
 
-/-- @key 20008766/p5/abs5/s1/satz1 -/
+/-- @key 20008766/p5/abs5/satz1 -/
 def leichteOffizialtat (t : Straftat) : Bool := t.vonAmtsWegen && decide (t.hoechststrafeMonate ≤ 24)
 
 /-- Ist das Disziplinarverfahren wegen eines Strafverfahrens zu unterbrechen? Bei einer leichten Offizialtat nicht (Abs 5),

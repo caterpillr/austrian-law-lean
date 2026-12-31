@@ -83,6 +83,8 @@ dem BDG mit Blick auf das HDG), `HDG 2014 §50`, `§52`, `§49`, `§58`, `§80` 
 * @nicht-modelliert 20008766/p52/abs4: Einbeziehung der Einsatzbezüge (Eingabe)
 * @nicht-modelliert 20008766/p58/abs1: Aufzählung der Strafarten im Ruhestand (Eingabe)
 * @nicht-modelliert 20008766/p58/abs3: Bemessungsgrundlage aus den Ruhebezügen (Eingabe)
+* @nicht-modelliert 20008766/p80/abs3/satz1: Art der Anhaltung im Haftraum
+* @nicht-modelliert 20008766/p80/abs4/satz1: Art der Anhaltung im Arrestraum
 * @nicht-modelliert 20008766/p80/abs6: ärztliche Prüfung der Hafttauglichkeit und Bewegung im Freien
 * **§ 6 Abs 1:** Die Strafbemessung im Einzelfall.
 * **§ 52 Abs 3 Satz 3 und 4:** Rückgriff auf frühere Monate und fiktive Bezüge.
@@ -145,8 +147,14 @@ def haftAufzuschieben (haftuntauglich haftraumFehlt einsatzSteheEntgegen : Wertu
 
 /-! ## Beförderungssperre (§§ 49, 58 Abs 4) -/
 
+/-- Die Dienstgrade, soweit § 49 sie unterscheidet. -/
+inductive Dienstgrad where
+  | rekrut
+  | hoeher
+  deriving DecidableEq, Repr
+
 /-- Unfähigkeit zur Beförderung kann nur über Rekruten verhängt werden. @key 20008766/p49/abs1/satz1 -/
-def unfaehigkeitVerhaengbar (istRekrut : Bool) : Bool := istRekrut
+def unfaehigkeitVerhaengbar (d : Dienstgrad) : Bool := d == .rekrut
 
 /-- Ist am Tag `tag` die Beförderung noch gesperrt (drei Jahre ab `beginn`)? Den Beginn nennt das Gesetz nicht; er ist eine
     Eingabe. Der Jahrestag zählt noch zur Sperre (Lesart).
@@ -236,10 +244,16 @@ def kostenbeitrag (tatAm entscheidung : Datum) (v : Verfahren) (art : Geldart) (
   else if Datum.lt tatAm deckel500Ab && decide (36000 < zehnVomHundert strafe) then none
   else some (min (zehnVomHundert strafe) 50000)
 
+inductive Kostentraeger where
+  | bund
+  | beschuldigter
+  deriving DecidableEq, Repr
+
 /-- Die Kosten: Der Bund trägt die Verfahrenskosten, der Beschuldigte seinen Verteidiger und seine Vertrauensperson, außer bei
     bestelltem Verteidiger. @key 20008766/p38/abs1/satz1
     @key 20008766/p38/abs3 -/
-def verteidigerkostenTraegtBund (vonBehoerdeBestellt : Bool) : Bool := vonBehoerdeBestellt
+def verteidigerkosten (vonBehoerdeBestellt : Bool) : Kostentraeger :=
+  if vonBehoerdeBestellt then .bund else .beschuldigter
 
 /-! ## Ersatzgeldstrafe (§§ 50, 80 Abs 8) -/
 
@@ -372,7 +386,7 @@ theorem arrest_ueber_haft (tage h a : Nat) (hh : ersatzSatz .einsatz (.haft tage
   · cases hh
 
 /-- Ein Beispiel für jede Ausgangsart der Ersatzgeldstrafe (Bemessungsgrundlage 1.000 Euro). -/
-theorem beispiel_ersatz :
+theorem hdg_beispiel_ersatz :
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangVoll 14) 100000 = some 80000 ∧
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .grundwehr (.ausgangVoll 15) 100000 = none ∧
     ersatzgeldstrafe ⟨2027, 1, 5⟩ .einsatz (.ausgangVoll 21) 100000 = some 115000 ∧
@@ -412,11 +426,11 @@ theorem beispiel_sonstiges :
     haftNichtAusgeschlossen .einsatz .nein .ja = .ja ∧ haftNichtAusgeschlossen .grundwehr .ja .ja = .nein ∧
     haftDauerImRahmen 24 = true ∧ haftDauerImRahmen 336 = true ∧ haftDauerImRahmen 360 = false ∧ haftDauerImRahmen 30 = false ∧
     haftAufzuschieben .nein .nein .nein = .nein ∧ haftAufzuschieben .nein .ja .nein = .ja ∧
-    unfaehigkeitVerhaengbar true = true ∧ unfaehigkeitVerhaengbar false = false ∧
+    unfaehigkeitVerhaengbar .rekrut = true ∧ unfaehigkeitVerhaengbar .hoeher = false ∧
     befoerderungGesperrt ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ = true ∧ befoerderungGesperrt ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ = false ∧
     befoerderungGesperrt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = false ∧
     ruhestandsfolge true = .rekrutMitSperre ∧ ruhestandsfolge false = .dienstgradErlischt ∧
-    verteidigerkostenTraegtBund true = true ∧ verteidigerkostenTraegtBund false = false ∧
+    verteidigerkosten true = .bund ∧ verteidigerkosten false = .beschuldigter ∧
     ersatzfall true false false = .ganzInDerEntscheidung ∧ ersatzfall false true false = .teilweiseInDerEntscheidung ∧
     ersatzfall false false true = .ausgangsverbot ∧ ersatzfall false false false = .nachtraeglich ∧
     zusatzfolge .beamter = .entlassungUndKeineAbfertigung ∧ zusatzfolge .vertragsbediensteter = .aufloesungUndErloeschenDerAnsprueche ∧
