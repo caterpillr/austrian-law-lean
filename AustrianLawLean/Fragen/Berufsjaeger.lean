@@ -45,7 +45,8 @@ open AustrianLawLean.SlbgBJG.Zulassung
     Ihr Dienstgeber stimmt einem früheren Antritt zu. Dürfen Sie die Berufsjägerprüfung am 1. September 2026 ablegen?
     **Antwort:** Ja, wenn die übrigen Voraussetzungen erfüllt sind. Mit drei Monaten Kurs endet die Ausbildungszeit am 1. März 2027, und
     der frühere Antritt ist ab sechs Monaten davor zulässig (§ 2 Abs 1 lit h Berufsjägergesetz Salzburg). Am 31. August 2026 oder ohne
-    Zustimmung und ohne Ende des Dienstverhältnisses geht es noch nicht. -/
+    Zustimmung und ohne Ende des Dienstverhältnisses geht es noch nicht. Dabei ist nur der Kurs angerechnet: Auch die Zeit Ihrer
+    forstlichen Ausbildung zählt, höchstens mit zwölf Monaten; dann geht es entsprechend früher (§ 2 Abs 1 Schlussteil). -/
 theorem frage_salzburg_frueher_antritt :
     zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := true, pruefungstag := ⟨2026, 9, 1⟩ } = true ∧
     zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, verwendungsMonate := 27, vorzeitig := true, pruefungstag := ⟨2026, 8, 31⟩ } = false ∧
@@ -53,7 +54,7 @@ theorem frage_salzburg_frueher_antritt :
   decide
 
 /-- **Frage:** Sie haben in Salzburg die Berufsjägerprüfung nicht bestanden. Wann dürfen Sie wiederholen, und wie oft?
-    **Antwort:** Ja, Sie dürfen wiederholen, aber nur einmal und frühestens nach einem Monat (§ 6 Abs 6 Berufsjägergesetz Salzburg).
+    **Antwort:** Einmal, und frühestens nach einem Monat (§ 6 Abs 6 Berufsjägergesetz Salzburg).
     Ob schon der Tag genau einen Monat nach der Prüfung zählt, ist offen. -/
 theorem frage_salzburg_wiederholung :
     wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧

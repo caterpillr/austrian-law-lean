@@ -30,7 +30,7 @@ theorem frage_noe_lak_wahlvorschlag_tag_davor :
 
 /-- **Frage:** In Niederösterreich hat Ihre Partei 30 Stimmen, eine zweite Liste ebenfalls 30, eine dritte 60; es gibt zwei Mandate. Bekommt Ihre Partei eines der beiden Mandate?
     **Antwort:** Das ist offen. Bei einem Gleichstand entscheidet das Los des Vorsitzenden der Landeswahlbehörde (§ 60 Abs 2 NÖ
-Landarbeiterkammer-Wahlordnung). Das Modell gibt deshalb keine Zuteilung aus. -/
+Landarbeiterkammer-Wahlordnung). -/
 theorem frage_noe_lak_gleichstand_offen : LWKammer.Wahlzahl.mandate 2 [60, 30, 30] = none := by decide
 
 /-- **Frage:** In Niederösterreich reicht Ihr Antrag auf Berichtigung des Wählerverzeichnisses am 15. März 2027 noch, wenn die Auflage
@@ -51,7 +51,7 @@ theorem frage_ooe_lwk_wahlalter_vor_geburtstag :
 
 /-- **Frage:** Sie wurden am 14. Juni 2010 geboren, Wahltag in Oberösterreich ist Sonntag, der 14. Juni 2026: Sind Sie zur
 Landwirtschaftskammer wahlberechtigt?
-    **Antwort:** Ja, wenn sie am Tag der Wahlausschreibung Kammermitglied war und keinen Ausschließungsgrund hat. Am Wahltag hat sie das
+    **Antwort:** Ja, wenn Sie am Tag der Wahlausschreibung Kammermitglied waren und kein Ausschließungsgrund vorliegt. Am Wahltag haben Sie das
 16. Lebensjahr vollendet (§ 2 Abs 2 lit a und Abs 4 Oö Landwirtschaftskammerwahlordnung 1973). -/
 theorem frage_ooe_lwk_wahlalter_am_geburtstag :
     OoeLWKWO.Wahl.wahlberechtigt ⟨2010, 6, 14⟩ ⟨2026, 6, 14⟩ true false = .ja := by decide
@@ -63,9 +63,9 @@ ist sie vorbei; dabei zählt der erste Tag der Auflage mit (§ 17 Abs 1 und § 1
 theorem frage_ooe_lwk_berichtigung_15_maerz :
     OoeLWKWO.Wahl.berichtigungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 15⟩ = some false := by decide
 
-/-- **Frage:** In Oberösterreich macht die Hauptwahlbehörde das Wahlergebnis am 15. März 2027 bekannt. Als Zustellungsbevollmächtigte einer Wählergruppe können Sie am 18. März 2027 noch den Einspruch gegen die Ermittlung einbringen?
-    **Antwort:** Ja. Die Frist beträgt drei Tage nach der Kundmachung (§ 40 Abs 2 Oö Landwirtschaftskammerwahlordnung 1973); ob der Tag
-der Kundmachung mitzählt, sagt die Verordnung nicht. Das Modell zählt ihn nicht mit; das ist eine Lesart. -/
+/-- **Frage:** In Oberösterreich macht die Hauptwahlbehörde das Wahlergebnis am 15. März 2027 bekannt. Sie sind zustellungsbevollmächtigt für eine Wählergruppe. Können Sie am 18. März 2027 noch Einspruch gegen die Ermittlung erheben?
+    **Antwort:** Ja, wenn der Tag der Kundmachung nicht mitzählt. Die Frist beträgt drei Tage nach der Kundmachung (§ 40 Abs 2 Oö
+Landwirtschaftskammerwahlordnung 1973); ob dieser Tag mitzählt, sagt die Verordnung nicht ausdrücklich. Sicher ist der 17. März 2027. -/
 theorem frage_ooe_lwk_anfechtung_18_maerz :
     OoeLWKWO.Wahl.anfechtungDreiTage ⟨2027, 3, 15⟩ ⟨2027, 3, 18⟩ = some true := by decide
 

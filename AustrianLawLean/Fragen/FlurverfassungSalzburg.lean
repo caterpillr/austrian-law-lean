@@ -17,7 +17,7 @@ open AustrianLawLean.SbgFLG.Agrargemeinschaft in
     **Antwort:** Ja, wenn keine Verfügung den Anteil konkret bezeichnet und kein Grund nach § 38 Abs 5 lit b oder c
     vorliegt: dass der Erwerb nicht aus wirtschaftlichen, sondern aus anderen Gründen angestrebt wird, oder dass er keinem
     land- oder forstwirtschaftlichen Betrieb nützt oder dem Zweck der Gemeinschaft widerspricht. Liegt einer dieser Gründe vor,
-    wird der Anteil nicht anerkannt; das Gesetz sieht dann die Absonderung zu einem angemessenen Preis vor. Die Prüfung setzt die Voraussetzungen als gegeben voraus (Eingaben im Modell). -/
+    wird der Anteil nicht anerkannt; das Gesetz sieht dann die Absonderung zu einem angemessenen Preis vor. -/
 theorem frage_anerkennung_ja : anerkennung ⟨2006, 1, 15⟩ ⟨2027, 1, 15⟩ .ja .ja .ja .nein true = .ja := by decide
 
 open AustrianLawLean.SbgFLG.Agrargemeinschaft in

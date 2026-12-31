@@ -43,11 +43,10 @@ theorem frage_bgld_eltern_kind_familien :
     familienGruppe ⟨2026, 1, 1⟩ 6 = .unzulaessig ∧ familienGruppe ⟨2026, 1, 1⟩ 5 = .zulaessig := by
   decide
 
-/-- **Frage:** Eine von § 22 erfasste bestehende Einrichtung in Burgenland muss am 20. Juli 2025 die Betreuungsschlüssel des § 13 und die
+/-- **Frage:** Muss eine von § 22 erfasste bestehende Einrichtung in Burgenland am 20. Juli 2025 die Betreuungsschlüssel des § 13 und die
     Gruppengrößen des § 15 schon einhalten?
     **Antwort:** Ja. Nach § 22 der Verordnung müssen bestehende Einrichtungen spätestens ein Jahr nach Inkrafttreten
-    der Fassung LGBl. Nr. 47/2024 entsprechen; das Modell rechnet den 19. Juli 2025 noch als Frist (Lesart des
-    Jahrestags, siehe Kopf). -/
+    der Fassung LGBl. Nr. 47/2024 entsprechen. Sie gilt seit 19. Juli 2024; das Jahr ist am 20. Juli 2025 jedenfalls um. -/
 theorem frage_bgld_bestand_frist :
     bestandMussErfuellen ⟨2025, 7, 20⟩ = true ∧ bestandMussErfuellen ⟨2025, 7, 19⟩ = false := by
   decide
@@ -55,7 +54,7 @@ theorem frage_bgld_bestand_frist :
 /-- **Frage:** Eine neue Fachkraft in Burgenland beginnt am 1. März 2027. Darf sie am 31. März 2027 schon
     hauptverantwortlich Dienst machen?
     **Antwort:** Nein. Nach § 14 Abs 6 muss sie zuerst eine einmonatige Einschulungszeit absolvieren; hauptverantwortlich
-    darf sie erst ab dem 1. April 2027 arbeiten (Lesart des Monatsendes, siehe Kopf). -/
+    darf sie erst ab dem 1. April 2027 arbeiten, wenn der Monat vollendet ist. -/
 theorem frage_bgld_einschulung :
     hauptverantwortlichAb ⟨2027, 3, 1⟩ = some ⟨2027, 4, 1⟩ ∧
     Datum.lt ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = true := by
@@ -73,7 +72,8 @@ theorem frage_tir_platzzahl :
     Tag noch eine Grünfläche oder einen Spielplatz in der Nähe haben?
     **Antwort:** Das ist offen. Am 31. Mai 2026 galt die Pflicht nach § 3 Abs 3; ab dem 2. Juni 2026 löst dieses Kind sie nicht mehr aus (für ein
     Angebot mit jüngeren Kindern bleibt sie). Am
-    Geburtstag selbst hängt die Antwort an der Lesart, wann das 14. Lebensjahr vollendet ist (siehe Kopf). -/
+    Geburtstag selbst kommt es darauf an, ob das 14. Lebensjahr mit dem Beginn des Geburtstags oder erst mit seinem Ablauf
+    vollendet ist; das sagt die Verordnung nicht. -/
 theorem frage_tir_gruenflaeche :
     gruenflaecheNoetig true ⟨2012, 6, 1⟩ ⟨2026, 5, 31⟩ = .ja ∧
     gruenflaecheNoetig true ⟨2012, 6, 1⟩ ⟨2026, 6, 1⟩ = .offen ∧

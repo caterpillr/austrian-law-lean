@@ -17,7 +17,7 @@ namespace AustrianLawLean.Fragen.Krankenanstaltengesetze
 open AustrianLawLean.KKAO.Aufenthaltskostenbeitrag in
 /-- **Frage:** Muss ich in Kärnten für meinen Spitalaufenthalt einen täglichen Beitrag zahlen, wenn ich sozialversichert bin, in
 der allgemeinen Gebührenklasse liege und die Kasse die Behandlung zur Gänze bezahlt? **Antwort:** Ja, außer Sie sind unter 18
-Jahre alt oder fallen unter eine Ausnahme nach § 57 Abs 2 (Mutterschaft, Organspende, Rezeptgebührbefreiung). Dann zahlen Sie
+Jahre alt oder fallen unter eine Ausnahme nach § 57 Abs 2 (Mutterschaft, Organspende, Rezeptgebührbefreiung, schon geleisteter Kostenbeitrag nach anderem Bundesrecht). Dann zahlen Sie
 höchstens an 28 Kalendertagen im Jahr den Aufenthaltskostenbeitrag, dazu 1,45 Euro und 0,73 Euro je Tag. Im Beispiel mit
 5 Tagen sind es beim Ausgangsbetrag 18,15 Euro für den Aufenthaltskostenbeitrag und 7,25 Euro für den Beitrag von 1,45 Euro
 (K-KAO § 57 Abs 1, 4, 5 und 7). -/
@@ -40,8 +40,8 @@ der allgemeinen Pflegeklasse liege und die Kasse oder der Landesgesundheitsfonds
 Sie sind unter 18 Jahre alt oder fallen unter eine Ausnahme nach § 85 Abs 5. Dann zahlen Sie je Pflegetag 7,82 Euro, dazu
 1,45 Euro und 0,73 Euro, höchstens an 28 Kalendertagen im Jahr. Die 7,82 Euro sind der Ausgangsbetrag, der sich zum 1. Jänner
 mit dem Preisindex ändert; ob
-eine soziale Härte vorliegt und der niedrigere Betrag gilt, bestimmt eine Verordnung, die das Modell nicht prüft, und dann
-ist die Antwort offen (Spitalgesetz § 85 Abs 1, 2, 3, 5, 6 und 7). Im Beispiel mit 5 Tagen sind es ohne soziale Härte
+eine soziale Härte vorliegt und der niedrigere Betrag gilt, bestimmt eine Verordnung, die hier nicht geprüft ist; insoweit
+bleibt die Antwort offen (Spitalgesetz § 85 Abs 1, 2, 3, 5, 6 und 7). Im Beispiel mit 5 Tagen sind es ohne soziale Härte
 39,10 Euro für den Kostenbeitrag und 7,25 Euro für den Finanzierungsbeitrag. -/
 theorem frage_vorarlberg_kostenbeitrag :
     kostenbeitrag (some satzVoll) (some satzVerringert) .nein (musterSv 5 0) = .cent 3910 ∧

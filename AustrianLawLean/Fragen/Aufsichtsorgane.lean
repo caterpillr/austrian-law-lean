@@ -17,8 +17,8 @@ open Grundlagen Grundlagen.Wertung.Wertung Grundlagen.Fristende
 16 Stunden gemacht, den ich während meiner Zeit als Anwärterin abgelegt habe. Kann ich als Anwärterin bestellt werden?
     **Antwort:** Offen. Alter, Staatsbürgerschaft und Wohnsitz sind nach § 2 Abs 6 Tiroler Bergwachtgesetz 2003 erfüllt; der Erste-Hilfe-Kurs ist dafür
     nicht nötig. Ob Sie
-    zuverlässig und körperlich geeignet sind, prüft die Behörde; das Modell nimmt beides als offen an. Sind diese beiden Wertungen
-    bejaht, ist die Antwort ja. -/
+    zuverlässig und körperlich geeignet sind, prüft die Behörde. Bejaht sie beides,
+    erfüllen Sie die Voraussetzungen; einen Anspruch auf die Bestellung haben Sie auch dann nicht. -/
 theorem frage_anwaerter_17 :
     anwaerterVoraussetzungen ⟨2026, 6, 1⟩
       { musterBewerber with volljaehrig := false, vollendet16 := true, zuverlaessig := .offen, geeignet := .offen } = .offen ∧
@@ -38,8 +38,8 @@ theorem frage_vorstrafe_vermoegen :
     bergwaechterVoraussetzungen ⟨2026, 6, 1⟩ { musterBewerber with vorstrafen := [⟨true, false, false, true, false⟩] } = .nein := by
   decide +kernel
 
-/-- **Frage:** Ein Betretener in Tirol ist mir unbekannt, er weist sich nicht aus, und seine Identität ist nicht sofort feststellbar. Darf der
-Bergwächter als vorläufige Sicherheit 200 Euro einheben, wenn ein begründeter Verdacht besteht, dass er sich der Strafverfolgung entzieht?
+/-- **Frage:** Ein Bergwächter in Tirol betritt jemanden auf frischer Tat, den er nicht kennt, der sich nicht ausweist und dessen Identität nicht sofort
+feststellbar ist. Darf der Bergwächter als vorläufige Sicherheit 200 Euro einheben, wenn ein begründeter Verdacht besteht, dass sich die Person der Strafverfolgung entziehen wird?
     **Antwort:** Nein, 200 Euro sind mehr als die 180 Euro, die § 5 Abs 4 zulässt. Bis 180 Euro ist die Sicherheit bei Betretung auf frischer Tat in den von der Behörde bestimmten Fällen zulässig, wenn die drei
     Umstände des lit a und der Verdacht des lit b vorliegen; die Ermächtigung muss die Bezirksverwaltungsbehörde erteilt haben. -/
 theorem frage_sicherheit_200 :
@@ -48,8 +48,8 @@ theorem frage_sicherheit_200 :
   decide +kernel
 
 /-- **Frage:** Ich bin Anwärter in Tirol und habe die Dienstprüfung dreimal nicht bestanden. Erlischt damit meine Bestellung als Anwärter?
-    **Antwort:** Ja. Nach § 8 Abs 4 gilt das sofort als Verzicht. Hätte ich die Prüfung nur nicht fristgerecht abgelegt, wäre die Antwort
-    offen: dann wirkt der Verzicht erst nach einer Aufforderung der Behörde mit einer Nachfrist von einem Jahr und deren fruchtlosem Ablauf. -/
+    **Antwort:** Ja. Nach § 8 Abs 4 gilt das sofort als Verzicht. Haben Sie nur die Frist für die Prüfung versäumt, ist die Antwort
+    offen: Dann wirkt der Verzicht erst nach einer Aufforderung der Behörde mit einer Nachfrist von einem Jahr und deren fruchtlosem Ablauf. -/
 theorem frage_verzicht_dreimal :
     verzichtWirksam Regel.avg33 ⟨2026, 6, 1⟩ ⟨true, false, none, false, false⟩ = .ja ∧
     verzichtWirksam Regel.avg33 ⟨2026, 6, 1⟩ ⟨false, true, none, false, false⟩ = .offen := by
