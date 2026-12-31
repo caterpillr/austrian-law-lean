@@ -70,18 +70,20 @@ theorem frage_kosten_widerspruch :
     widerspruchsgebuehrCent = 23000 ∧ muendlicheVerhandlungCent = 21900 ∧ nichtigkeitsantragCent 1 = 66100 ∧
     kosten .widerspruch = .jedeSelbst ∧ kosten .nichtigkeit = .nachErfolg := by decide
 
-/-- **Frage:** Gegen meine österreichische Marke wurde Widerspruch erhoben. Was muss ich tun? **Antwort:** Ja, Sie müssen reagieren:
-    Äußern Sie sich in der Frist, die das Patentamt setzt, sonst wird Ihre Marke ohne weiteres Verfahren aufgehoben (§ 29b Abs 1 MSchG).
-    Den Einwand, die ältere Marke werde nicht benutzt, müssen Sie in derselben Frist erheben. Erheben Sie ihn nicht, braucht der
-    Gegner die Benutzung nicht nachzuweisen. -/
+/-- **Frage:** Gegen meine österreichische Marke wurde Widerspruch erhoben. Muss ich darauf reagieren? **Antwort:** Ja, äußern Sie sich
+    schriftlich in der Frist, die das Patentamt setzt. Sonst wird Ihre Marke ohne weiteres Verfahren aufgehoben, soweit es der Gegner
+    beantragt hat (§ 29b Abs 1 MSchG). War die ältere Marke bei Ihrer Anmeldung schon mehr als fünf Jahre registriert, können Sie
+    einwenden, dass sie nicht benutzt wird. Auch das geht nur in derselben Frist, sonst braucht der Gegner die Benutzung im
+    Widerspruchsverfahren nicht nachzuweisen. -/
 theorem frage_widerspruch_gegen_meine_marke :
     widerspruchErfolg .nein .nein .nein .nein = .ja ∧ widerspruchErfolg .ja .nein .nein .nein = .nein ∧
     widerspruchErfolg .ja .ja .ja .nein = .nein ∧
     benutzungsnachweisNoetig ⟨2015, 1, 1⟩ ⟨2027, 1, 1⟩ (some ⟨2015, 4, 1⟩) false = .nein ∧
-    benutzungsnachweisNoetig ⟨2015, 1, 1⟩ ⟨2027, 1, 1⟩ (some ⟨2015, 4, 1⟩) true = .ja := by decide +kernel
+    benutzungsnachweisNoetig ⟨2015, 1, 1⟩ ⟨2027, 1, 1⟩ (some ⟨2015, 4, 1⟩) true = .ja ∧
+    benutzungsnachweisNoetig ⟨2023, 1, 2⟩ ⟨2027, 1, 1⟩ (some ⟨2023, 4, 3⟩) true = .nein := by decide +kernel
 
-/-- **Frage:** Gegen meine österreichische Marke wurde ein Löschungsantrag gestellt. Was muss ich tun? **Antwort:** Ja, Sie müssen
-    reagieren: Bringen Sie in der gesetzten Frist eine Gegenschrift ein, sonst wird antragsgemäß gelöscht (§ 39 Abs 3 MSchG). Einwände
+/-- **Frage:** Gegen meine österreichische Marke wurde ein Löschungsantrag gestellt. Muss ich darauf reagieren? **Antwort:** Ja, bringen
+    Sie in der gesetzten Frist eine Gegenschrift ein, sonst wird antragsgemäß gelöscht (§ 39 Abs 3 MSchG). Einwände
     wie Duldung oder Nichtbenutzung der älteren Marke müssen Sie ausdrücklich in derselben Frist erheben (§ 39 Abs 1a). Kommen sie
     später, zählen sie nicht. -/
 theorem frage_loeschungsantrag_gegen_meine_marke :
