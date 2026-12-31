@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 24: LOO40027091, § 25: LOO40025038,
 § 26: LOO40025040. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 24 Abs 1 Oö. BauO: „Folgende Bauvorhaben bedürfen einer Bewilligung der Baubehörde
 (Baubewilligung), soweit die §§ 24a, 25 und 26 nichts anderes bestimmen: 1. der Neu-, Zu- oder Umbau
 von Gebäuden; […]“

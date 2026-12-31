@@ -1,0 +1,23 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000055",
+  "indizes": [
+    "9440 Krankenanstalt, Spital"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. KAG 2000",
+      "gesetzesnummer": "20000055",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LBG40019640",
+      "hash": "sha256:3baa4701ed1b86eaa19010ba79580c33a7b5f823793e5e0c34667e92f0066252",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldKAG/Kostenbeitrag.lean"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, Gesetzesnummer `20000070`. § 4 (`LST40035829`), § 19: LST40035774, § 20: LST40035775,
 § 21: LST40035841, § 13 (`LST40031033`), § 33 (`LST40035779`), § 41 (`LST40025397`). (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 4 Z 47 Stmk BauG: „Nebengebäude: eingeschoßige, ebenerdige, unbewohnbare Bauten von untergeordneter
 Bedeutung mit einer Geschoßhöhe bis 3,0 m, einer Firsthöhe bis 5,0 m und bis zu einer bebauten Fläche von“
 40 m².

@@ -7,6 +7,10 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 2: LSB40029650. (Querschn
 Bestimmungen sind in `stand.json` als `offen` vermerkt; § 3 und § 4 wurden abgefragt und enthalten
 für diese Vorhaben nichts.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 2 Abs 1 Sbg BauPolG: „Soweit sich aus den Abs 2 und 3 nicht anderes ergibt, bedürfen folgende
 Maßnahmen unbeschadet der nach anderen Rechtsvorschriften erforderlichen behördlichen Bewilligungen udgl
 einer Bewilligung der Baubehörde: 1. die Errichtung von oberirdischen und unterirdischen Bauten

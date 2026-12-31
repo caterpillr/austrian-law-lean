@@ -164,7 +164,8 @@ def zeile_pruefen(seite: str, z: list[str], e: dict, modul: str, daten_json: dic
         alt, neu = ([int(x) for x in g.split(",") if x.strip()] for g in m.groups())
         if betraege(z[1]) != alt:
             f.append(f"{n}: erste Betragsspalte {betraege(z[1])}, Modul {alt}")
-        erwartet_ok = (z[2] == "noch nicht kundgemacht") if not neu else (z[2] == "unverändert") if neu == alt else betraege(z[2]) == neu
+        # Ist für beide Jahre kein Betrag bekannt, darf in beiden Spalten derselbe Grund stehen.
+        erwartet_ok = (z[2] == "noch nicht kundgemacht" or (not alt and z[2] == z[1])) if not neu else (z[2] == "unverändert") if neu == alt else betraege(z[2]) == neu
         if not erwartet_ok:
             f.append(f"{n}: zweite Betragsspalte {z[2]!r}, Modul {neu}")
     return f

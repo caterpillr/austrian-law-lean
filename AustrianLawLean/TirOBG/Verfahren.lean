@@ -1,6 +1,7 @@
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.Ortsbild.Anzeige
 import AustrianLawLean.Ortsbild.Fristablauf
+import AustrianLawLean.EABG.Verfahren
 
 /-!
 # Tiroler Stadt- und Ortsbildschutzgesetz 2021 (SOG 2021): Voraussetzungen, Solarfiktion und Herstellung des gesetzmäßigen Zustandes
@@ -60,6 +61,9 @@ Abgefragt am 25. 12. 2026: `StadtOrtsbildSchG Tir 2021 §24` bei `Lvwg` 0 Treffe
 
 ## Befunde
 
+* **Solar ab 2027:** Für Ansuchen ab dem 1. Jänner 2027 gilt das Erneuerbaren-Ausbau-Beschleunigungsgesetz; die Fiktion
+  nach dem SOG wird nicht gerechnet (`tir_solar_ab_2027_offen`). Die folgenden Sätze zu Solaranlagen betreffen
+  Ansuchen bis 31. Dezember 2026.
 * **Solar nur bis 11 kW:** Darüber entsteht durch Schweigen keine Genehmigung (`keine_fiktion_ueber_11kw`).
 * **Ein zu starkes Netz hindert die Fiktion nicht, ein zu schwaches schon** (`anschluss_grenze`).
 * **Ohne Untersagung läuft die Monatsfrist des § 24 Abs 1 nicht** (`ohne_untersagung_kein_auftrag`).
@@ -161,11 +165,13 @@ inductive Solar where
 
 /-- § 5 Abs 3 und 4, § 23a Abs 2 und 3: `a`: die Angaben zur Vollständigkeit; `leistungW`: Engpassleistung in Watt; `anlageW`,
 `anschlussW`: Kapazität der Anlage und des Netzanschlusses; `hemmzeiten`: Es gibt Zeiten, die nach § 52a Abs 6 nicht
-einzurechnen sind; `entschiedenAm`: Tag der Entscheidung. `none`: Einlangen vor `geltungsbeginn`. -/
+einzurechnen sind; `entschiedenAm`: Tag der Entscheidung. `none`: Einlangen vor `geltungsbeginn`. Für Ansuchen ab dem 1. Jänner 2027 (`EABG.Verfahren.inkrafttreten`) ist der
+Ausgang `offen`: Dann entscheidet das EABG (`EABG.Verfahren.verfahren`; die Dachanlage ist frei, § 13 Abs 4 EABG). -/
 def solarfiktion (a : Ansuchen) (leistungW anlageW anschlussW : Nat) (hemmzeiten : Bool) (entschiedenAm : Option Datum)
     (heute : Datum) : Option Solar :=
   geltend a.einlangen <|
-    if 11000 < leistungW ∨ anschlussW < anlageW then .keineFiktion
+    if EABG.Verfahren.inkrafttreten.toTag ≤ a.einlangen.toTag then .offen
+    else if 11000 < leistungW ∨ anschlussW < anlageW then .keineFiktion
     else if a.vor2000 || decide (heute.jahr < 2000) || entschiedenAm.any (fun d => decide (d.jahr < 2000)) then .offen
     else
       match fristbeginn a with
@@ -188,31 +194,34 @@ def solarfiktion (a : Ansuchen) (leistungW anlageW anschlussW : Nat) (hemmzeiten
 
 /-- **Über 11 kW nie:** Gleich, wie lange die Behörde schweigt. -/
 theorem keine_fiktion_ueber_11kw (a : Ansuchen) (l w s : Nat) (b : Bool) (d : Option Datum) (h : Datum) (hl : 11000 < l)
-    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) : solarfiktion a l w s b d h = some .keineFiktion := by
+    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) (hk : a.einlangen.toTag < EABG.Verfahren.inkrafttreten.toTag) :
+    solarfiktion a l w s b d h = some .keineFiktion := by
   unfold solarfiktion geltend
-  rw [ite_eq_right hg, ite_eq_left (Or.inl hl)]
+  rw [ite_eq_right hg, ite_eq_right (Nat.not_le.mpr hk), ite_eq_left (Or.inl hl)]
 
 /-- **Die Anschlusskapazität ist eine harte Grenze:** Übersteigt die Anlage sie auch nur um ein Watt, keine Fiktion. -/
 theorem anschluss_grenze (a : Ansuchen) (l s : Nat) (b : Bool) (d : Option Datum) (h : Datum)
-    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) : solarfiktion a l (s + 1) s b d h = some .keineFiktion := by
+    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) (hk : a.einlangen.toTag < EABG.Verfahren.inkrafttreten.toTag) :
+    solarfiktion a l (s + 1) s b d h = some .keineFiktion := by
   unfold solarfiktion geltend
-  rw [ite_eq_right hg, ite_eq_left (Or.inr (Nat.lt_succ_self s))]
+  rw [ite_eq_right hg, ite_eq_right (Nat.not_le.mpr hk), ite_eq_left (Or.inr (Nat.lt_succ_self s))]
 
 /-- **Bis zur Gleichheit unschädlich:** Bis 11 kW und mit einer Anlage gleich dem Netzanschluss tritt nach dem spätesten Ende der
 Monatsfrist, ohne Entscheidung und ohne nicht einzurechnende Zeiten, die Fiktion ein. -/
 theorem anschluss_gleich_unschaedlich (a : Ansuchen) (l s : Nat) (h von bis_ : Datum) (hl : l ≤ 11000)
-    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) (hv : a.vor2000 = false) (hh : ¬ h.jahr < 2000)
+    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) (hk : a.einlangen.toTag < EABG.Verfahren.inkrafttreten.toTag)
+    (hv : a.vor2000 = false) (hh : ¬ h.jahr < 2000)
     (hf : fristbeginn a = .ab von bis_) (h1 : ¬ h.toTag ≤ (fristende (Datum.plusMonate von 1)).frueh)
     (h2 : ¬ h.toTag ≤ (fristende (Datum.plusMonate bis_ 1)).spaet) :
     solarfiktion a l s s false none h = some .giltAlsErteilt := by
   unfold solarfiktion geltend
   have hn : ¬ (11000 < l ∨ s < s) := by omega
-  rw [ite_eq_right hg, ite_eq_right hn]
+  rw [ite_eq_right hg, ite_eq_right (Nat.not_le.mpr hk), ite_eq_right hn]
   simp [hv, hh, hf, h1, h2]
 
-/-- Muster: Ansuchen am Montag, 1. Februar 2027, außerhalb eines Beschleunigungsgebiets, ohne Mitteilung und ohne
-Verbesserungsauftrag. Die 45 Tage enden am Donnerstag, 18. März 2027. -/
-def musterAnsuchen : Ansuchen := ⟨⟨2027, 2, 1⟩, false, none, none⟩
+/-- Muster: Ansuchen am Montag, 31. August 2026, außerhalb eines Beschleunigungsgebiets, ohne Mitteilung und ohne
+Verbesserungsauftrag. Die 45 Tage enden am Donnerstag, 15. Oktober 2026. -/
+def musterAnsuchen : Ansuchen := ⟨⟨2026, 8, 31⟩, false, none, none⟩
 
 /-! ## § 7 Abs 1 und § 19 Abs 1 und 2: Bewilligungsvoraussetzungen -/
 
@@ -386,69 +395,69 @@ def instandsetzungsauftrag (stichtag : Datum) (charakteristisch ensembleschutzzo
 
 /-! ## Grenzfälle -/
 
-/-- Beispiele zu § 5 Abs 3 und § 52a Abs 2 TBO: Ansuchen am Montag, 1. Februar 2027, keine Mitteilung: Die 45 Tage enden am
-Donnerstag, 18. März; der Monat danach am 18. April, einem Sonntag, verschoben auf den 19. April. Am 1. April läuft die Frist
-noch, am 19. April ist offen, am 20. April gilt die Genehmigung. -/
+/-- Beispiele zu § 5 Abs 3 und § 52a Abs 2 TBO: Ansuchen am Montag, 31. August 2026, keine Mitteilung: Die 45 Tage enden am
+Donnerstag, 15. Oktober; der Monat danach am 15. November, einem Sonntag, verschoben auf den 16. November. Am 29. Oktober läuft die Frist
+noch, am 16. November ist offen, am 17. November gilt die Genehmigung. -/
 example : let a := musterAnsuchen
-    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 1⟩ = some .laeuft ∧
-    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 19⟩ = some .offen ∧
-    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 20⟩ = some .giltAlsErteilt ∧
-    solarfiktion a 9000 9000 9000 true none ⟨2027, 4, 20⟩ = some .offen ∧
-    solarfiktion a 11000 9000 9000 false none ⟨2027, 4, 20⟩ = some .giltAlsErteilt ∧
-    solarfiktion a 11001 9000 9000 false none ⟨2027, 4, 20⟩ = some .keineFiktion ∧
-    solarfiktion a 9000 9001 9000 false none ⟨2027, 4, 20⟩ = some .keineFiktion ∧
-    solarfiktion a 9000 8000 9000 false (some ⟨2027, 4, 18⟩) ⟨2027, 6, 1⟩ = some .keineFiktion ∧
-    solarfiktion a 9000 8000 9000 false (some ⟨2027, 4, 20⟩) ⟨2027, 6, 1⟩ = some .giltAlsErteilt := by decide +kernel
+    solarfiktion a 9000 9000 9000 false none ⟨2026, 10, 29⟩ = some .laeuft ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2026, 11, 16⟩ = some .offen ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2026, 11, 17⟩ = some .giltAlsErteilt ∧
+    solarfiktion a 9000 9000 9000 true none ⟨2026, 11, 17⟩ = some .offen ∧
+    solarfiktion a 11000 9000 9000 false none ⟨2026, 11, 17⟩ = some .giltAlsErteilt ∧
+    solarfiktion a 11001 9000 9000 false none ⟨2026, 11, 17⟩ = some .keineFiktion ∧
+    solarfiktion a 9000 9001 9000 false none ⟨2026, 11, 17⟩ = some .keineFiktion ∧
+    solarfiktion a 9000 8000 9000 false (some ⟨2026, 11, 15⟩) ⟨2026, 12, 29⟩ = some .keineFiktion ∧
+    solarfiktion a 9000 8000 9000 false (some ⟨2026, 11, 17⟩) ⟨2026, 12, 29⟩ = some .giltAlsErteilt := by decide +kernel
 
-/-- Mitteilung am 1. März 2027: Frist bis 1. April. Im Beschleunigungsgebiet enden die 30 Tage schon am 3. März. -/
-example : let a : Ansuchen := ⟨⟨2027, 2, 1⟩, false, some ⟨2027, 3, 1⟩, none⟩
-    let g : Ansuchen := ⟨⟨2027, 2, 1⟩, true, none, none⟩
-    fristbeginn a = .ab ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ∧ fristbeginn musterAnsuchen = .ab ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ ∧
-    fristbeginn g = .ab ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ ∧
-    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 1⟩ = some .laeuft ∧
-    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 2⟩ = some .giltAlsErteilt := by decide +kernel
+/-- Mitteilung am 28. September 2026: Frist bis 28. Oktober. Im Beschleunigungsgebiet enden die 30 Tage schon am 30. September. -/
+example : let a : Ansuchen := ⟨⟨2026, 8, 31⟩, false, some ⟨2026, 9, 28⟩, none⟩
+    let g : Ansuchen := ⟨⟨2026, 8, 31⟩, true, none, none⟩
+    fristbeginn a = .ab ⟨2026, 9, 28⟩ ⟨2026, 9, 28⟩ ∧ fristbeginn musterAnsuchen = .ab ⟨2026, 10, 15⟩ ⟨2026, 10, 15⟩ ∧
+    fristbeginn g = .ab ⟨2026, 9, 30⟩ ⟨2026, 9, 30⟩ ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2026, 10, 28⟩ = some .laeuft ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2026, 10, 29⟩ = some .giltAlsErteilt := by decide +kernel
 
-/-- Verbesserungsauftrag am 1. März 2027 zugestellt: ohne Erfüllung hat die Frist nicht begonnen; am 1. April erfüllt enden die vier
-Wochen am Donnerstag, 29. April, die Frist dann am 31. Mai (29. Mai ist ein Samstag). Ein Auftrag erst am 19. März, nach Ablauf der
-45 Tage, ändert den Beginn nicht; bei Zustellung am 18. März selbst gilt er als rechtzeitig. -/
-example : let v (z : Datum) (f : Option Datum) : Ansuchen := ⟨⟨2027, 2, 1⟩, false, none, some ⟨z, f⟩⟩
-    fristbeginn (v ⟨2027, 3, 1⟩ none) = .nochNicht ∧
-    solarfiktion (v ⟨2027, 3, 1⟩ none) 9000 9000 9000 false none ⟨2027, 9, 1⟩ = some .laeuft ∧
-    fristbeginn (v ⟨2027, 3, 1⟩ (some ⟨2027, 4, 1⟩)) = .ab ⟨2027, 4, 29⟩ ⟨2027, 4, 29⟩ ∧
-    fristbeginn (v ⟨2027, 3, 19⟩ (some ⟨2027, 4, 1⟩)) = .ab ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ ∧
-    fristbeginn (v ⟨2027, 3, 18⟩ none) = .nochNicht := by decide +kernel
+/-- Verbesserungsauftrag am 28. September 2026 zugestellt: ohne Erfüllung hat die Frist nicht begonnen; am 29. Oktober erfüllt enden die vier
+Wochen am Donnerstag, 26. November, die Frist dann am 28. Dezember (26. Dezember ist ein Feiertag und Samstag). Ein Auftrag erst am 16. Oktober, nach Ablauf der
+45 Tage, ändert den Beginn nicht; bei Zustellung am 15. Oktober selbst gilt er als rechtzeitig. -/
+example : let v (z : Datum) (f : Option Datum) : Ansuchen := ⟨⟨2026, 8, 31⟩, false, none, some ⟨z, f⟩⟩
+    fristbeginn (v ⟨2026, 9, 28⟩ none) = .nochNicht ∧
+    solarfiktion (v ⟨2026, 9, 28⟩ none) 9000 9000 9000 false none ⟨2027, 3, 31⟩ = some .laeuft ∧
+    fristbeginn (v ⟨2026, 9, 28⟩ (some ⟨2026, 10, 29⟩)) = .ab ⟨2026, 11, 26⟩ ⟨2026, 11, 26⟩ ∧
+    fristbeginn (v ⟨2026, 10, 16⟩ (some ⟨2026, 10, 29⟩)) = .ab ⟨2026, 10, 15⟩ ⟨2026, 10, 15⟩ ∧
+    fristbeginn (v ⟨2026, 10, 15⟩ none) = .nochNicht := by decide +kernel
 
-example : solarfiktion musterAnsuchen 11000 8000 8000 false none ⟨2027, 4, 20⟩ = some .giltAlsErteilt :=
-  anschluss_gleich_unschaedlich _ _ _ _ ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ (by decide) (by decide +kernel) (by decide +kernel) (by decide)
+example : solarfiktion musterAnsuchen 11000 8000 8000 false none ⟨2026, 11, 17⟩ = some .giltAlsErteilt :=
+  anschluss_gleich_unschaedlich _ _ _ _ ⟨2026, 10, 15⟩ ⟨2026, 10, 15⟩ (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide)
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-/-- Fällt das Ende der 45 Tage auf Samstag, 20. März 2027 (Ansuchen am 3. Februar), ist ein Auftrag am Montag, 22. März, offen
+/-- Fällt das Ende der 45 Tage auf Samstag, 17. Oktober 2026 (Ansuchen am 2. September), ist ein Auftrag am Montag, 19. Oktober, offen
 rechtzeitig; am Dienstag kommt er zu spät. -/
-example : let v (z : Datum) : Ansuchen := ⟨⟨2027, 2, 3⟩, false, none, some ⟨z, none⟩⟩
-    fristbeginn (v ⟨2027, 3, 20⟩) = .nochNicht ∧ fristbeginn (v ⟨2027, 3, 22⟩) = .offen ∧
-    fristbeginn (v ⟨2027, 3, 23⟩) = .ab ⟨2027, 3, 20⟩ ⟨2027, 3, 22⟩ := by decide +kernel
+example : let v (z : Datum) : Ansuchen := ⟨⟨2026, 9, 2⟩, false, none, some ⟨z, none⟩⟩
+    fristbeginn (v ⟨2026, 10, 17⟩) = .nochNicht ∧ fristbeginn (v ⟨2026, 10, 19⟩) = .offen ∧
+    fristbeginn (v ⟨2026, 10, 20⟩) = .ab ⟨2026, 10, 17⟩ ⟨2026, 10, 19⟩ := by decide +kernel
 
-/-- Daten vor 2000 rechnet das Modul nicht: offen. Eine Entscheidung am Tag des rechnerischen Endes (19. April) ist offen,
+/-- Daten vor 2000 rechnet das Modul nicht: offen. Eine Entscheidung am Tag des rechnerischen Endes (16. November) ist offen,
 ein nicht erfüllter Auftrag hält die Frist auch bei einer Entscheidung an (keine Fiktion). -/
 example :
     (⟨⟨2000, 1, 1⟩, false, some ⟨2000, 1, 1⟩, some ⟨⟨2000, 1, 1⟩, some ⟨2000, 1, 1⟩⟩⟩ : Ansuchen).vor2000 = false ∧
     (⟨⟨1999, 1, 1⟩, false, none, none⟩ : Ansuchen).vor2000 = true ∧
-    (⟨⟨2027, 2, 1⟩, false, some ⟨1999, 1, 1⟩, none⟩ : Ansuchen).vor2000 = true ∧
-    (⟨⟨2027, 2, 1⟩, false, none, some ⟨⟨1999, 1, 1⟩, none⟩⟩ : Ansuchen).vor2000 = true ∧
-    (⟨⟨2027, 2, 1⟩, false, none, some ⟨⟨2027, 3, 1⟩, some ⟨1999, 1, 1⟩⟩⟩ : Ansuchen).vor2000 = true ∧
-    solarfiktion ⟨⟨2027, 2, 1⟩, false, some ⟨1999, 1, 1⟩, none⟩ 9000 9000 9000 false none ⟨2027, 6, 1⟩ = some .offen ∧
+    (⟨⟨2026, 8, 31⟩, false, some ⟨1999, 1, 1⟩, none⟩ : Ansuchen).vor2000 = true ∧
+    (⟨⟨2026, 8, 31⟩, false, none, some ⟨⟨1999, 1, 1⟩, none⟩⟩ : Ansuchen).vor2000 = true ∧
+    (⟨⟨2026, 8, 31⟩, false, none, some ⟨⟨2026, 9, 28⟩, some ⟨1999, 1, 1⟩⟩⟩ : Ansuchen).vor2000 = true ∧
+    solarfiktion ⟨⟨2026, 8, 31⟩, false, some ⟨1999, 1, 1⟩, none⟩ 9000 9000 9000 false none ⟨2026, 12, 29⟩ = some .offen ∧
     solarfiktion musterAnsuchen 9000 9000 9000 false none ⟨1999, 6, 1⟩ = some .offen ∧
-    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨1999, 6, 1⟩) ⟨2027, 6, 1⟩ = some .offen ∧
+    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨1999, 6, 1⟩) ⟨2026, 12, 29⟩ = some .offen ∧
     solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨2000, 1, 1⟩) ⟨2000, 1, 1⟩ = some .keineFiktion ∧
-    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨2027, 4, 19⟩) ⟨2027, 6, 1⟩ = some .offen ∧
-    solarfiktion ⟨⟨2027, 2, 1⟩, false, none, some ⟨⟨2027, 3, 1⟩, none⟩⟩ 9000 9000 9000 false (some ⟨2027, 6, 1⟩) ⟨2027, 7, 1⟩
+    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨2026, 11, 16⟩) ⟨2026, 12, 29⟩ = some .offen ∧
+    solarfiktion ⟨⟨2026, 8, 31⟩, false, none, some ⟨⟨2026, 9, 28⟩, none⟩⟩ 9000 9000 9000 false (some ⟨2026, 12, 29⟩) ⟨2027, 1, 28⟩
       = some .keineFiktion := by decide +kernel
 
 example : solarfiktion musterAnsuchen 20000 1 1 false none ⟨2028, 1, 1⟩ = some .keineFiktion :=
-  keine_fiktion_ueber_11kw _ _ _ _ _ _ _ (by decide) (by decide +kernel)
+  keine_fiktion_ueber_11kw _ _ _ _ _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
 
 example : solarfiktion musterAnsuchen 5000 5001 5000 false none ⟨2028, 1, 1⟩ = some .keineFiktion :=
-  anschluss_grenze _ _ _ _ _ _ (by decide +kernel)
+  anschluss_grenze _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 /-- Beispiele zu §§ 7 und 19. -/
 example : let t : Datum := ⟨2027, 1, 4⟩
@@ -505,6 +514,12 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     instandsetzungsauftrag t false true false .offen = some .offen ∧
     instandsetzungsauftrag t false false true .nein = some .ja ∧
     instandsetzungsauftrag t false false false .nein = some .nein := by decide +kernel
+
+/-- Grenztag des EABG: Ein Ansuchen am 31. Dezember 2026 rechnet noch nach dem SOG, am 1. Jänner 2027 nicht mehr. -/
+theorem tir_solar_ab_2027_offen :
+    solarfiktion ⟨⟨2026, 12, 31⟩, false, none, none⟩ 12000 12000 12000 false none ⟨2027, 6, 1⟩ = some .keineFiktion ∧
+    solarfiktion ⟨⟨2027, 1, 1⟩, false, none, none⟩ 12000 12000 12000 false none ⟨2027, 6, 1⟩ = some .offen := by
+  decide +kernel
 
 /-- Grenztag des Geltungsbeginns: am 6. Juli 2026 nichts geregelt. -/
 theorem tir_verfahren_vor_geltungsbeginn_keine_antwort :

@@ -24,9 +24,11 @@ Vorhaben vollständig modelliert (§§ 60, 62, 62a BO für Wien), die übrigen a
 oder die Abgrenzung ist ein unbestimmter Rechtsbegriff). `some .frei` heißt dagegen ausdrücklich: nach
 der Bauordnung weder Bewilligung noch Anzeige noch Mitteilung. Raumordnung, Naturschutz,
 Elektrizitätsrecht, Nachbarrechte und die inhaltlichen Bauvorschriften (Abstände, Höhen, Bebauungsplan)
-gelten auch bei „frei“ weiter. Kärnten: Der Vergleich rechnet die Rechtslage bis
-31. Dezember 2026; ab 2027 gilt für Photovoltaik `KBO.verfahrenAm` (LGBl. Nr. 96/2026), und über das Verfahren entscheidet das
-EABG (`EABG.Verfahren.verfahren`; die Dachanlage am Haus ist frei). Schutzzonen und Ortsbild sind keine Rechenwerte, sondern der Parameter
+gelten auch bei „frei“ weiter. **Photovoltaik:** `verfahren` und die Befunde unten rechnen die Rechtslage bis
+31. Dezember 2026. Ab 1. Jänner 2027 entscheidet bundesweit das Erneuerbaren-Ausbau-Beschleunigungsgesetz
+(`EABG.Verfahren.verfahren`; die Dachanlage am Haus ist frei); `verfahrenAm` gibt dann für Photovoltaik keine Antwort
+der Länder mehr. In Kärnten hat zusätzlich LGBl. Nr. 96/2026 die Bauordnung selbst geändert (`KBO.verfahrenAm`).
+Schutzzonen und Ortsbild sind keine Rechenwerte, sondern der Parameter
 `Lage.schutzzone`; wo ein Querschnitt sie nicht abbildet, ist die Antwort `none`.
 
 ## Befunde über alle neun Länder
@@ -101,6 +103,35 @@ def verfahren (land : Bundesland) (v : Vorhaben) (l : Lage) : Option Verfahren :
 
 /-- Ein Gartenhaus mit 10 m², 2,50 m Höhe, 3 m längster Seite, freistehend (von außen an allen Seiten zugänglich) im Hausgarten. -/
 def gartenhaus10 : Vorhaben := .gartenhaus (qm 10) 250 300 true
+
+/-- Eine dachparallele Photovoltaikanlage mit 8 kW auf einem Bauwerk. -/
+def pv8 : Vorhaben := .photovoltaik ⟨kilowatt 8, true, 100, true⟩
+
+/-- Was verlangt das Baurecht des Landes am Tag `d`? Ab 1. Jänner 2027 (`EABG.Verfahren.inkrafttreten`) gibt es für
+    Photovoltaik keine Antwort der Bauordnungen mehr: Dann entscheidet `EABG.Verfahren.verfahren`. Übergangsfälle
+    (vor 2027 eingeleitet, § 63 Abs 1 EABG) rechnen mit dem Tag der Einleitung. Kärnten: `KBO.verfahrenAm`. -/
+def verfahrenAm (d : Datum) (land : Bundesland) (v : Vorhaben) (l : Lage) : Option Verfahren :=
+  match land, v with
+  | .kaernten, v => KBO.verfahrenAm d v l
+  | land, .photovoltaik p =>
+      if d.lt EABG.Verfahren.inkrafttreten then verfahren land (.photovoltaik p) l else none
+  | land, v => verfahren land v l
+
+/-- Ab 2027 antwortet keine der neun Bauordnungen zu einer Photovoltaikanlage. -/
+theorem pv_ab_2027_keine_landesantwort (d : Datum) (h : d.lt EABG.Verfahren.inkrafttreten = false) (land : Bundesland)
+    (p : Photovoltaik) (l : Lage) : verfahrenAm d land (.photovoltaik p) l = none := by
+  cases land
+  case kaernten => exact KBO.pv_ab_2027 d h p l
+  all_goals simp [verfahrenAm, h]
+
+/-- Bis 31. Dezember 2026 gilt für Wien und die Steiermark der Vergleich; am 1. Jänner 2027 nicht mehr. -/
+theorem pv_jahreswechsel_laender :
+    verfahrenAm ⟨2026, 12, 31⟩ .wien pv8 Lage.hausgarten = some .frei ∧
+    verfahrenAm ⟨2027, 1, 1⟩ .wien pv8 Lage.hausgarten = none ∧
+    verfahrenAm ⟨2026, 12, 31⟩ .steiermark pv8 Lage.hausgarten = some .mitteilung ∧
+    verfahrenAm ⟨2027, 1, 1⟩ .steiermark pv8 Lage.hausgarten = none ∧
+    verfahrenAm ⟨2027, 1, 1⟩ .wien gartenhaus10 Lage.hausgarten = some .frei := by
+  decide
 
 /-- In keinem der neun Länder braucht ein solches Gartenhaus eine Baubewilligung (auch keine im
     vereinfachten Verfahren). Gilt für den Hausgarten des Modells (siehe Dateikopf). -/
@@ -182,9 +213,6 @@ theorem pool_sbg_tirol_nicht_modelliert (v w t h : Nat) (l : Lage) :
     verfahren .salzburg (.schwimmbecken v w t h) l = none ∧
     verfahren .tirol (.schwimmbecken v w t h) l = none := by
   simp [verfahren, SbgBauPolG.verfahren, TBO.verfahren]
-
-/-- Eine dachparallele Photovoltaikanlage mit 8 kW auf einem Bauwerk. -/
-def pv8 : Vorhaben := .photovoltaik ⟨kilowatt 8, true, 100, true⟩
 
 /-- Die 8-kW-Dachanlage im Hausgarten: frei in Wien, Niederösterreich, Oberösterreich, Salzburg und
     Vorarlberg; Mitteilung in der Steiermark und in Kärnten (dort bis 31. Dezember 2026); Tirol und Burgenland `none`. -/

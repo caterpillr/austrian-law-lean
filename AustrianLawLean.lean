@@ -501,6 +501,7 @@ import AustrianLawLean.Alltagsfristen.MarkSchG
 import AustrianLawLean.Alltagsfristen.MBFG
 import AustrianLawLean.Alltagsfristen.MMHmG
 import AustrianLawLean.Alltagsfristen.MRG
+import AustrianLawLean.Alltagsfristen.NOeKAG
 import AustrianLawLean.Alltagsfristen.NOeKHG
 import AustrianLawLean.Alltagsfristen.NOeLAKWO
 import AustrianLawLean.Alltagsfristen.NoeMSchLG
@@ -1225,6 +1226,7 @@ import AustrianLawLean.Bauordnung.DiagrammKaernten
 import AustrianLawLean.Bauordnung.DiagrammNiederoesterreich
 import AustrianLawLean.Bauordnung.DiagrammOberoesterreich
 import AustrianLawLean.Bauordnung.DiagrammSalzburg
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 import AustrianLawLean.Bauordnung.DiagrammSteiermark
 import AustrianLawLean.Bauordnung.DiagrammTirol
 import AustrianLawLean.Bauordnung.DiagrammVorarlberg
@@ -1286,6 +1288,7 @@ import AustrianLawLean.Betraege.ASVG51d
 import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.BeschG
 import AustrianLawLean.Betraege.BgldJagdG
+import AustrianLawLean.Betraege.BgldKAG
 import AustrianLawLean.Betraege.BgldLBetrG
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
@@ -1303,6 +1306,7 @@ import AustrianLawLean.Betraege.KTZG
 import AustrianLawLean.Betraege.MarkSchG
 import AustrianLawLean.Betraege.MusThG
 import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
+import AustrianLawLean.Betraege.NOeKAG
 import AustrianLawLean.Betraege.NoeVergNG
 import AustrianLawLean.Betraege.OoeKAG
 import AustrianLawLean.Betraege.OoeTourismus
@@ -1325,6 +1329,7 @@ import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.VlbgSpitalG
 import AustrianLawLean.Betraege.WHLKG
 import AustrianLawLean.Betraege.WrBauprodG
+import AustrianLawLean.Betraege.WrKAG
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
 import AustrianLawLean.BezugeG.Anfall
@@ -1404,6 +1409,7 @@ import AustrianLawLean.BgldJagdG.Wildfolge
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJFG.Gesetz
 import AustrianLawLean.BgldJSchG.Querschnitt
+import AustrianLawLean.BgldKAG.Kostenbeitrag
 import AustrianLawLean.BgldKBBG.Besuchspflicht
 import AustrianLawLean.BgldKBBG.Betrieb
 import AustrianLawLean.BgldKBBG.Gruppen
@@ -3307,6 +3313,7 @@ import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
 import AustrianLawLean.Fragen.SpitalAufnahmeUndPsychiatrie
+import AustrianLawLean.Fragen.SpitalBeitragOst
 import AustrianLawLean.Fragen.SpitalKostenUndSchliessung
 import AustrianLawLean.Fragen.SpitalPatientenUndKontrolle
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
@@ -5340,6 +5347,7 @@ import AustrianLawLean.NOeJagdG.Jagdkarte
 import AustrianLawLean.NOeJagdG.Verbote
 import AustrianLawLean.NOeJagdG.Wild
 import AustrianLawLean.NOeJG.Querschnitt
+import AustrianLawLean.NOeKAG.Kostenbeitrag
 import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
@@ -8155,6 +8163,7 @@ import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Strafen
 import AustrianLawLean.WrJSchG.Verbote
+import AustrianLawLean.WrKAG.Kostenbeitrag
 import AustrianLawLean.WrKampierV.Verbot
 import AustrianLawLean.WrKGG.Aufsicht
 import AustrianLawLean.WrKGG.Betrieb

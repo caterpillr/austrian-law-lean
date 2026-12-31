@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Vorarlberg eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `VbgBauG.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: §§ 18, 19, 20 Vbg. BauG (`LVB40038701`, `LVB40009319`, `LVB40045020`), §§ 28, 34; §§ 2 Abs 1 lit f, i, l, 50b BauG (`LVB40043727`, `LVB40045024`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -43,6 +45,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -95,7 +98,7 @@ def pv_frei : Kasten := ⟨"pv-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidm
 def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LVB40045020", linkVbgBauG⟩
 def pv_bew : Kasten := ⟨"pv-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", .ende, "LVB40038701", linkVbgBauG⟩
 /-- Solaranlage (Photovoltaik) in Vorarlberg. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Sicher keine Schutzzone, kein\ngeschütztes Ortsbild und keine\neigene Regel der Gemeinde für\nSolaranlagen?" (fun a => a 0) "LVB40045020" linkVbgBauG
     (nurJa "pv1" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 1) "LVB40045020" linkVbgBauG
       (nurJa "pv2" "Auf Dach oder Wand, flach\neingefügt oder höchstens 30 cm\nparallel und nicht darüber\nhinaus?" (fun a => a 2) "LVB40045020" linkVbgBauG
@@ -103,6 +106,8 @@ def pvBaum : Baum Antworten Kasten :=
         (.blatt pv_offen))
       (.blatt pv_bew))
     (.blatt pv_offen))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Vorarlberg" id pvBaum
 
 def cp_anz : Kasten := ⟨"cp-anz", "Bauanzeige. Beginnen\nmit rechtskräftiger\nFreigabe, sonst 6\nWochen nach der\nvollständigen Anzeige\nohne Bescheid oder\nMitteilung.", .ende, "LVB40009319", linkVbgBauG⟩
@@ -215,27 +220,27 @@ theorem vbg_pool_weg4 (a : Antworten) (h0 : a 0 = false) :
   simp [poolBaum, nurJa, auswerten, h0]
 
 theorem vbg_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : l.schutzzone = false) (H1 : l.abstandsflaechenEingehalten = true) (H2 : p.aufBauwerk = true ∧ p.dachparallel = true) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .vorarlberg (.photovoltaik p) l = some .frei ∧ start .vorarlberg .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem vbg_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H0 : l.schutzzone = false) (H1 : l.abstandsflaechenEingehalten = true) (H2 : (p.aufBauwerk && p.dachparallel) = false) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .vorarlberg (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_⟩
   modell [H0, H1, H2]
 
 theorem vbg_pv_weg3 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (H0 : l.schutzzone = false) (H1 : l.abstandsflaechenEingehalten = false) :
-    auswerten a pvBaum = pv_bew ∧
+    auswerten a pvAlt = pv_bew ∧
       verfahren .vorarlberg (.photovoltaik p) l = some .bewilligung ∧ start .vorarlberg .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1], ?_, by decide⟩
   modell [H0, H1]
 
 theorem vbg_pv_weg4 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (H0 : l.schutzzone = true) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .vorarlberg (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
 theorem vbg_cp_weg1 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) :

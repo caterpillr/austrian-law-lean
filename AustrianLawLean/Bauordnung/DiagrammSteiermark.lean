@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in der Steiermark eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `StmkBauG.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: §§ 19, 20, 21 Stmk. BauG (`LST40035774`, `LST40035775`, `LST40035841`), §§ 29, 33; § 4 Z 47 BauG (`LST40035829`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -42,6 +44,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -102,7 +105,7 @@ def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas 
 def pv_vereinf : Kasten := ⟨"pv-vereinf", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\ndie Bewilligung\nrechtskräftig ist.", .ende, "LST40035775", linkStmkBauG⟩
 def pv_bew : Kasten := ⟨"pv-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", .ende, "LST40035774", linkStmkBauG⟩
 /-- Solaranlage (Photovoltaik) in der Steiermark. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LST40035841" linkStmkBauG
     (nurJa "pv1" "Wird die Anlage auf Dach oder\nFassade montiert?" (fun a => a 1) "LST40035841" linkStmkBauG
       (nurJa "pv2" "Höhe der Anlage höchstens\n3,50 m?" (fun a => a 2) "LST40035841" linkStmkBauG
@@ -120,6 +123,8 @@ def pvBaum : Baum Antworten Kasten :=
           (.blatt pv_vereinf))
         (.blatt pv_bew)))
     (.blatt pv_offen))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in der Steiermark" id pvBaum
 
 def cp_mit : Kasten := ⟨"cp-mit", "Zuerst schriftlich der\nGemeinde mitteilen\n(Lage, Beschreibung),\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", .ende, "LST40035841", linkStmkBauG⟩
@@ -269,57 +274,57 @@ theorem stmk_pool_weg5 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = 
   modell [H0]
 
 theorem stmk_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = true) (H2 : p.hoehe ≤ 350) (H3 : l.abstandsflaechenEingehalten = true) :
-    auswerten a pvBaum = pv_mit ∧
+    auswerten a pvAlt = pv_mit ∧
       verfahren .steiermark (.photovoltaik p) l = some .mitteilung ∧ start .steiermark .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem stmk_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = true) (H2 : p.hoehe ≤ 350) (H3 : l.abstandsflaechenEingehalten = false) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .steiermark (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_⟩
   modell [H0, H1, H2, H3]
 
 theorem stmk_pv_weg3 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = true) (H2 : 350 < p.hoehe) :
-    auswerten a pvBaum = pv_vereinf ∧
+    auswerten a pvAlt = pv_vereinf ∧
       verfahren .steiermark (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem stmk_pv_weg4 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 3 = true) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (H3 : p.leistung ≤ kilowatt 100) (H4 : p.hoehe ≤ 350) (H5 : l.abstandsflaechenEingehalten = true) :
-    auswerten a pvBaum = pv_mit ∧
+    auswerten a pvAlt = pv_mit ∧
       verfahren .steiermark (.photovoltaik p) l = some .mitteilung ∧ start .steiermark .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
   modell [H0, H1, H2, H3, H4, H5]
 
 theorem stmk_pv_weg5 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 3 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (H3 : p.leistung ≤ kilowatt 100) (H4 : p.hoehe ≤ 350) (H5 : l.abstandsflaechenEingehalten = false) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .steiermark (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_⟩
   modell [H0, H1, H2, H3, H4, H5]
 
 theorem stmk_pv_weg6 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (_H3 : p.leistung ≤ kilowatt 100) (H4 : 350 < p.hoehe) :
-    auswerten a pvBaum = pv_vereinf ∧
+    auswerten a pvAlt = pv_vereinf ∧
       verfahren .steiermark (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H4]
 
 theorem stmk_pv_weg7 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (H3 : kilowatt 100 < p.leistung) :
-    auswerten a pvBaum = pv_vereinf ∧
+    auswerten a pvAlt = pv_vereinf ∧
       verfahren .steiermark (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem stmk_pv_weg8 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : kilowatt 500 < p.leistung) :
-    auswerten a pvBaum = pv_bew ∧
+    auswerten a pvAlt = pv_bew ∧
       verfahren .steiermark (.photovoltaik p) l = some .bewilligung ∧ start .steiermark .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem stmk_pv_weg9 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (H0 : l.schutzzone = true) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .steiermark (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
 theorem stmk_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h7 : a 7 = true) (h4 : a 4 = true) (H0 : l.schutzzone = false) (H2 : f ≤ qm 40) (H3 : l.abstellflaechenGesamt ≤ qm 40) (H4 : l.abstandsflaechenEingehalten = true) :
