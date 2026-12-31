@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.StmkEinfG.Elementarholz
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -35,8 +36,11 @@ Aufzählung in § 5 Abs 1 ist demonstrativ.
 
 ## Annahmen
 
-* Fristen der §§ 6 Abs 4 und 8 Abs 3: Ende an freien Tagen und das Frühjahr 2020 wie bei den Anträgen (`GrundverkehrFrist.antragsfrist`;
+* Fristen der §§ 6 Abs 4 und 8 Abs 3: Ende an freien Tagen (§ 6 Abs 4 siehe unten) und das Frühjahr 2020 wie bei den Anträgen (`GrundverkehrFrist.antragsfrist`;
   Lesart, weil beide Fristen zwischen Privaten laufen).
+* § 6 Abs 4: Verlustfrist ohne angeordnete Verschiebung; zwischen rechnerischem Ende und nächstem Werktag `offen`.
+* § 13: Die Fassung gilt nach den RIS-Metadaten seit 16. November 2011; § 68 Abs 2 nennt für die Novelle LGBl. Nr. 78/2001 den 16. November 2001.
+  Das Modell antwortet erst ab 2011.
 * § 13 Abs 1: Bei genau einer berechtigten Liegenschaft ist es ihr Eigentümer (lit b). „Mindestens ein Drittel“ ohne Rundung: dreimal die Zahl
   der Antragsteller ist mindestens die Zahl der Eigentümer.
 
@@ -65,6 +69,7 @@ namespace AustrianLawLean.StmkEinfG.Bezuege
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
+open AustrianLawLean.StmkEinfG.Elementarholz (stmkeinfgVerlustfrist)
 
 def modellBeginnAbtrennung : Datum := ⟨2008, 8, 28⟩
 def modellBeginnBewilligung : Datum := ⟨2007, 9, 1⟩
@@ -91,24 +96,38 @@ example : abtrennungOhneGenehmigung ⟨2026, 1, 1⟩ 2000 .ja .ja = some .offen
     ∧ abtrennungOhneGenehmigung ⟨2026, 1, 1⟩ 2000 .nein .ja = some .nein
     ∧ abtrennungOhneGenehmigung ⟨2008, 8, 27⟩ 100 .ja .ja = none := by decide
 
-/-- § 5 Abs 1 (mit VwGH Ra 2019/07/0065): Die Vereinbarung (auch ein Verzicht) braucht die Bewilligung; ohne sie ist sie nicht
-wirksam bewilligt. Das Ergebnis sagt, ob die Vereinbarung bewilligt ist.
+/-- Art der Vereinbarung. § 5 Abs 1 nennt Übertragung und Löschung als Beispiele rechtlicher Veränderungen; den Verzicht zählt der VwGH dazu. -/
+inductive Vereinbarungsart where
+  | uebertragung
+  | loeschung
+  | verzicht
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1 (mit VwGH Ra 2019/07/0065): Vereinbarungen über rechtliche Veränderungen an den Nutzungsrechten bedürfen der Bewilligung der
+Agrarbehörde. `nein`: ohne Bewilligung wirkt die Vereinbarung nicht; `offen`: die Bewilligung allein entscheidet nicht (weitere
+Voraussetzungen, bei `sonstige` ohne rechtliche Veränderung auch § 51). `rechtlicheVeraenderung` zählt nur bei `sonstige`.
     @key p5@LST40013591/abs1
     @nicht-modelliert p5@LST40013591/abs2: Versagungsgründe
     @nicht-modelliert p5@LST40013591/abs4: entfallen
     @nicht-modelliert p5@LST40013591/abs3: Verfügung durch Bescheid ohne Zustimmung des Verpflichteten -/
-def vereinbarungBewilligt (stichtag : Datum) (bewilligt : Wertung) : Option Wertung :=
-  if Datum.le modellBeginnBewilligung stichtag then some bewilligt else none
+def vereinbarungWirksam (stichtag : Datum) (art : Vereinbarungsart) (rechtlicheVeraenderung bewilligt : Wertung) : Option Wertung :=
+  if Datum.le modellBeginnBewilligung stichtag then
+    if (art ≠ .sonstige ∨ rechtlicheVeraenderung = .ja) ∧ bewilligt = .nein then some .nein else some .offen
+  else none
 
-/-- **Rechtsprechungssatz** (VwGH 19. Mai 2022, Ra 2019/07/0065, ECLI:AT:VWGH:2022:RA2019070065.L07): Auch ein Verzicht ohne Bewilligung ist
-nicht bewilligt. -/
-theorem verzicht_ohne_bewilligung_nein (s : Datum) (hs : Datum.le modellBeginnBewilligung s = true) :
-    vereinbarungBewilligt s .nein = some .nein := by
-  unfold vereinbarungBewilligt
+/-- **Rechtsprechungssatz** (VwGH 19. Mai 2022, Ra 2019/07/0065, ECLI:AT:VWGH:2022:RA2019070065.L07): Ein Verzicht ohne Bewilligung wirkt
+nicht, obwohl § 5 Abs 1 ihn nicht nennt. -/
+theorem verzicht_ohne_bewilligung_nein (s : Datum) (r : Wertung) (hs : Datum.le modellBeginnBewilligung s = true) :
+    vereinbarungWirksam s .verzicht r .nein = some .nein := by
+  unfold vereinbarungWirksam
   simp [hs]
 
-example : vereinbarungBewilligt ⟨2026, 1, 1⟩ .nein = some .nein := verzicht_ohne_bewilligung_nein _ (by decide)
-example : vereinbarungBewilligt ⟨2026, 1, 1⟩ .ja = some .ja ∧ vereinbarungBewilligt ⟨2007, 8, 31⟩ .ja = none := by decide
+example : vereinbarungWirksam ⟨2026, 1, 1⟩ .verzicht .offen .nein = some .nein := verzicht_ohne_bewilligung_nein _ _ (by decide)
+example : vereinbarungWirksam ⟨2026, 1, 1⟩ .loeschung .offen .ja = some .offen
+    ∧ vereinbarungWirksam ⟨2026, 1, 1⟩ .sonstige .nein .nein = some .offen
+    ∧ vereinbarungWirksam ⟨2026, 1, 1⟩ .sonstige .ja .nein = some .nein
+    ∧ vereinbarungWirksam ⟨2007, 8, 31⟩ .verzicht .ja .ja = none := by decide
 
 /-- § 6 Abs 4 Satz 4: Ist der Nachbezug der aufgespeicherten Gebühr am Tag `tag` noch rechtzeitig? 30 Jahre ab der Sperre.
     @key p6@LST40013592/abs4/satz4
@@ -118,7 +137,7 @@ example : vereinbarungBewilligt ⟨2026, 1, 1⟩ .ja = some .ja ∧ vereinbarung
     @nicht-modelliert p6@LST40013592/abs4/satz1-3: Aufforderung, Sperre und Zweck des Nachbezugs
     @nicht-modelliert p6@LST40013592/abs5: Entschädigung in Holz bei Bedarfsholzbezug -/
 def nachbezugNachSperre (sperre tag : Datum) : Option Wertung :=
-  if Datum.le modellBeginnSperre sperre then some (antragsfrist sperre (Datum.plusJahre sperre 30) tag) else none
+  if Datum.le modellBeginnSperre sperre then some (stmkeinfgVerlustfrist sperre (Datum.plusJahre sperre 30) tag) else none
 
 /-- Sperre am 2. März 2021: bis 2. März 2051 rechtzeitig, am 3. März nicht mehr. Reicht die Frist über das Frühjahr 2020 (Sperre 2009), ist der
 Tag danach offen. -/
@@ -126,6 +145,9 @@ theorem nachbezug_nach_30_verloren :
     nachbezugNachSperre ⟨2021, 3, 2⟩ ⟨2051, 3, 2⟩ = some .ja ∧ nachbezugNachSperre ⟨2021, 3, 2⟩ ⟨2051, 3, 3⟩ = some .nein
     ∧ nachbezugNachSperre ⟨2009, 3, 2⟩ ⟨2039, 3, 3⟩ = some .offen := by
   decide +kernel
+
+/-- Der 4. März 2051 ist ein Samstag: am Montag danach ist offen, ob der Nachbezug noch rechtzeitig ist. -/
+example : nachbezugNachSperre ⟨2021, 3, 4⟩ ⟨2051, 3, 6⟩ = some .offen := by decide +kernel
 
 example : nachbezugNachSperre ⟨2008, 8, 27⟩ ⟨2009, 1, 1⟩ = none := by decide +kernel
 

@@ -60,14 +60,28 @@ def modellBeginnTeilung : Datum := ⟨2007, 9, 5⟩
 
 /-- § 2 Abs 2: Nichtausübung verjährt nicht.
     @key p2/abs2
-    @key p2/abs1/satz1
-    @key p2/abs3/satz1
-    @nicht-modelliert p2/abs1/satz2: vor dem 14. Juli 1853 vollendete Ersitzung
     @nicht-modelliert p2/abs3/satz2-3: Eintritt des Verpflichteten, Zwangsversteigerung -/
 def verjaehrtDurchNichtausuebungTir (stichtag : Datum) (_jahre : Nat) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then some .nein else none
 
 example : verjaehrtDurchNichtausuebungTir ⟨2026, 1, 1⟩ 40 = some .nein ∧ verjaehrtDurchNichtausuebungTir ⟨2001, 7, 19⟩ 1 = none := by decide
+
+/-- § 2 Abs 1: Keine Ersitzung. Eine schon am 14. Juli 1853 vollendete Ersitzung bleibt unberührt (`offen`: ihre Wirkung regelt das
+Gesetz nicht).
+    @key p2/abs1/satz1
+    @key p2/abs1/satz2 -/
+def nutzungsrechtErsitzbarTir (stichtag : Datum) (vollendet1853 : Wertung) : Option Wertung :=
+  if Datum.le modellBeginnBestand stichtag then
+    some (if vollendet1853 = .nein then .nein else .offen)
+  else none
+
+/-- § 2 Abs 3 Satz 1: Kein Erlöschen durch Vereinigung der Grundstücke in einer Hand.
+    @key p2/abs3/satz1 -/
+def erlischtDurchVereinigungTir (stichtag : Datum) (_jahreVereint : Nat) : Option Wertung :=
+  if Datum.le modellBeginnBestand stichtag then some .nein else none
+
+example : nutzungsrechtErsitzbarTir ⟨2026, 1, 1⟩ .nein = some .nein ∧ nutzungsrechtErsitzbarTir ⟨2026, 1, 1⟩ .ja = some .offen
+    ∧ erlischtDurchVereinigungTir ⟨2026, 1, 1⟩ 20 = some .nein := by decide
 
 /-- § 2 Abs 4: Aufhebung nur durch Entscheidung der zuständigen Behörde oder durch ein von ihr genehmigtes Rechtsgeschäft. `ja` heißt:
 der Weg ist vorhanden (das Ob der Aufhebung entscheidet das Gesetz an anderer Stelle).

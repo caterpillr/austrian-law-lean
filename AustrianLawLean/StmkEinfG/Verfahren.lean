@@ -48,7 +48,7 @@ Löschung im Grundbuch: »Die Aufzählungen der bewilligungspflichtigen Änderun
 
 * **Nichtausübung lässt das Recht nicht verjähren** (§ 2 Abs 1), auch Vereinigung beider Güter löscht es nicht.
 * **Rückübertragung: nach mehr als 50 Jahren ausgeschlossen** (`rueckuebertragung_nach_50_nein`).
-* **UVP nur über 20 ha zusammenhängend** (`uvp_bis_20ha_nein`), und nicht für Verfahren mit Rodungsbescheid vom 16. November 2001 (§ 68 Abs 3).
+* **UVP nur über 20 ha zusammenhängend** (`uvp_bis_20ha_nein`), und nicht für Verfahren mit am 16. November 2001 schon vorliegendem Rodungsbescheid (§ 68 Abs 3).
 * **Umweltorganisationen nur mit Einwendungen während der Auflage** (§ 24b Abs 10).
 
 ## Nicht modelliert
@@ -78,9 +78,7 @@ def modellBeginnVerfahren : Datum := ⟨2014, 1, 1⟩
 /-! ## Bestand (§ 2) -/
 
 /-- § 2 Abs 1 Satz 2: Die Verjährung durch Nichtausübung findet nicht statt. Die Dauer der Nichtausübung ist unerheblich.
-    @key p2@LST40013588/abs1/satz1
-    @key p2@LST40013588/abs1/satz2
-    @key p2@LST40013588/abs1/satz3 -/
+    @key p2@LST40013588/abs1/satz2 -/
 def verjaehrtDurchNichtausuebung (stichtag : Datum) (_jahre : Nat) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then some .nein else none
 
@@ -102,6 +100,23 @@ def neubegruendungMoeglich (stichtag : Datum) (vereinbar genehmigt bestimmt : We
 
 example : neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .nein .ja = some .nein
     ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .offen = some .offen := by decide
+
+/-- § 2 Abs 1 Satz 1: Nutzungsrechte können nicht ersessen werden, wie lange sie auch ausgeübt wurden.
+    @key p2@LST40013588/abs1/satz1 -/
+def nutzungsrechtErsitzbar (stichtag : Datum) (_jahre : Nat) : Option Wertung :=
+  if Datum.le modellBeginnBestand stichtag then some .nein else none
+
+/-- § 2 Abs 1 Satz 3: Kein Erlöschen durch Vereinigung beider Güter in einer Hand.
+    @key p2@LST40013588/abs1/satz3 -/
+def erlischtDurchVereinigung (stichtag : Datum) (_jahreVereint : Nat) : Option Wertung :=
+  if Datum.le modellBeginnBestand stichtag then some .nein else none
+
+theorem stmkeinfg_vereinigung_loescht_nie (s : Datum) (a b : Nat) (hs : Datum.le modellBeginnBestand s = true) :
+    erlischtDurchVereinigung s a = some .nein ∧ erlischtDurchVereinigung s a = erlischtDurchVereinigung s b := by
+  simp [erlischtDurchVereinigung, hs]
+
+example : erlischtDurchVereinigung ⟨2026, 1, 1⟩ 30 = some .nein := (stmkeinfg_vereinigung_loescht_nie _ 30 1 (by decide)).1
+example : nutzungsrechtErsitzbar ⟨2026, 1, 1⟩ 100 = some .nein ∧ nutzungsrechtErsitzbar ⟨1983, 1, 21⟩ 1 = none := by decide
 
 /-! ## Rückübertragung abgetrennter Rechte (§ 3) -/
 
@@ -137,7 +152,7 @@ example : rueckuebertragung ⟨2026, 3, 2⟩ (some ⟨1976, 3, 2⟩) .ja .ja .ja
 /-! ## Umweltverträglichkeitsprüfung bei Trennung von Wald und Weide (§§ 24a, 24b, 68 Abs 3) -/
 
 /-- § 24a Abs 2 (und Abs 6 für die Reinweide nach § 29): UVP vor dem Bescheid bei Rodung von mehr als 20 ha zusammenhängend zur Schaffung
-reiner Weide in Neuregulierungs- und Regulierungsverfahren. § 68 Abs 3: nicht bei einem am 16. November 2001 vorliegenden Rodungsbescheid.
+reiner Weide in Neuregulierungs- und Regulierungsverfahren (`regulierung`) oder in einem Verfahren nach § 29 (`verfahren29`). § 68 Abs 3: nicht bei einem am 16. November 2001 vorliegenden Rodungsbescheid.
     @key p24a@LST40013610/abs2
     @key p24a@LST40013610/abs6
     @key p68@LST40015487/abs3
@@ -150,20 +165,23 @@ reiner Weide in Neuregulierungs- und Regulierungsverfahren. § 68 Abs 3: nicht b
     @nicht-modelliert p68@LST40015487/abs5: Inkrafttreten der Novelle 2007
     @nicht-modelliert p68@LST40015487/abs6: Inkrafttreten der Novelle 2008
     @nicht-modelliert p68@LST40015487/abs7: Inkrafttreten der Novelle 2013 -/
-def uvpErforderlich (stichtag : Datum) (rodungsbescheid2001 : Bool) (reineWeide regulierung : Wertung) (quadratmeter : Nat) : Option Wertung :=
+def uvpErforderlich (stichtag : Datum) (rodungsbescheid2001 : Bool) (reineWeide regulierung verfahren29 : Wertung) (quadratmeter : Nat) :
+    Option Wertung :=
   if Datum.le modellBeginnUvp stichtag then
-    if rodungsbescheid2001 = true ∨ quadratmeter ≤ 200000 ∨ reineWeide = .nein ∨ regulierung = .nein then some .nein
-    else if reineWeide = .ja ∧ regulierung = .ja then some .ja else some .offen
+    let verfahren := Wertung.oder regulierung verfahren29
+    if rodungsbescheid2001 = true ∨ quadratmeter ≤ 200000 ∨ reineWeide = .nein ∨ verfahren = .nein then some .nein
+    else if reineWeide = .ja ∧ verfahren = .ja then some .ja else some .offen
   else none
 
-theorem uvp_bis_20ha_nein (s : Datum) (r : Bool) (w g : Wertung) (q : Nat) (hq : q ≤ 200000)
-    (hs : Datum.le modellBeginnUvp s = true) : uvpErforderlich s r w g q = some .nein := by
+theorem uvp_bis_20ha_nein (s : Datum) (r : Bool) (w g a : Wertung) (q : Nat) (hq : q ≤ 200000)
+    (hs : Datum.le modellBeginnUvp s = true) : uvpErforderlich s r w g a q = some .nein := by
   unfold uvpErforderlich
   simp [hs, hq]
 
-example : uvpErforderlich ⟨2026, 1, 1⟩ false .ja .ja 200000 = some .nein := uvp_bis_20ha_nein _ _ _ _ _ (by decide) (by decide)
-example : uvpErforderlich ⟨2026, 1, 1⟩ false .ja .ja 200001 = some .ja ∧ uvpErforderlich ⟨2026, 1, 1⟩ true .ja .ja 300000 = some .nein
-    ∧ uvpErforderlich ⟨2006, 12, 1⟩ false .ja .ja 300000 = none := by decide
+example : uvpErforderlich ⟨2026, 1, 1⟩ false .ja .ja .nein 200000 = some .nein := uvp_bis_20ha_nein _ _ _ _ _ _ (by decide) (by decide)
+example : uvpErforderlich ⟨2026, 1, 1⟩ false .ja .ja .nein 200001 = some .ja ∧ uvpErforderlich ⟨2026, 1, 1⟩ false .ja .nein .ja 250000 = some .ja
+    ∧ uvpErforderlich ⟨2026, 1, 1⟩ false .ja .nein .nein 250000 = some .nein ∧ uvpErforderlich ⟨2026, 1, 1⟩ true .ja .ja .nein 300000 = some .nein
+    ∧ uvpErforderlich ⟨2006, 12, 1⟩ false .ja .ja .nein 300000 = none := by decide
 
 /-- § 24a Abs 4 Satz 2: Der Umweltanwalt kann innerhalb von sechs Wochen ab Zustellung die Feststellung beantragen (Frist samt Frühjahr 2020).
     @key p24a@LST40013610/abs4/satz2
@@ -195,39 +213,43 @@ example : stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja
     @key p24b@LST40015478/abs7
     @nicht-modelliert p24b@LST40015478/abs4/satz1: Übermittlung an die Gemeinde
     @nicht-modelliert p24b@LST40015478/abs4/satz3-4: Abschriften, Stellungnahmen und Kundmachung -/
-def auflageAusreichend (bescheid : Bool) (tage : Nat) : Bool := decide ((if bescheid then 14 else 42) ≤ tage)
+def auflageAusreichend (stichtag : Datum) (bescheid : Bool) (tage : Nat) : Option Bool :=
+  if Datum.le modellBeginnVerfahren stichtag then some (decide ((if bescheid then 14 else 42) ≤ tage)) else none
 
-example : auflageAusreichend false 42 = true ∧ auflageAusreichend false 41 = false ∧ auflageAusreichend true 14 = true
-    ∧ auflageAusreichend true 13 = false := by decide
+example : auflageAusreichend ⟨2026, 1, 1⟩ false 42 = some true ∧ auflageAusreichend ⟨2026, 1, 1⟩ false 41 = some false
+    ∧ auflageAusreichend ⟨2026, 1, 1⟩ true 14 = some true ∧ auflageAusreichend ⟨2026, 1, 1⟩ true 13 = some false
+    ∧ auflageAusreichend ⟨2013, 12, 31⟩ true 14 = none := by decide
 
-/-- § 24b Abs 10: Eine Umweltorganisation kann die Einhaltung der Umweltschutzvorschriften geltend machen, soweit sie während der
+/-- § 24b Abs 10: Eine Umweltorganisation gemäß Abs 8 (`nachAbs8`) kann die Einhaltung der Umweltschutzvorschriften geltend machen, soweit sie während der
 Auflagefrist schriftlich Einwendungen erhoben hat.
     @key p24b@LST40015478/abs10/satz1
     @nicht-modelliert p24b@LST40015478/abs10/satz2: Revision an den Verwaltungsgerichtshof -/
-def organisationKannGeltendMachen (stichtag : Datum) (schriftlicheEinwendung waehrendAuflage : Wertung) : Option Wertung :=
+def organisationKannGeltendMachen (stichtag : Datum) (nachAbs8 schriftlicheEinwendung waehrendAuflage : Wertung) : Option Wertung :=
   if Datum.le modellBeginnVerfahren stichtag then
-    if schriftlicheEinwendung = .nein ∨ waehrendAuflage = .nein then some .nein
-    else if schriftlicheEinwendung = .ja ∧ waehrendAuflage = .ja then some .ja else some .offen
+    if nachAbs8 = .nein ∨ schriftlicheEinwendung = .nein ∨ waehrendAuflage = .nein then some .nein
+    else if nachAbs8 = .ja ∧ schriftlicheEinwendung = .ja ∧ waehrendAuflage = .ja then some .ja else some .offen
   else none
 
 theorem organisation_ohne_einwendung_nein (s : Datum) (w : Wertung) (hs : Datum.le modellBeginnVerfahren s = true) :
-    organisationKannGeltendMachen s .nein w = some .nein := by
+    organisationKannGeltendMachen s .ja .nein w = some .nein := by
   unfold organisationKannGeltendMachen
   simp [hs]
 
-example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .nein .ja = some .nein := organisation_ohne_einwendung_nein _ _ (by decide)
-example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .ja = some .ja := by decide
+example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .nein .ja = some .nein := organisation_ohne_einwendung_nein _ _ (by decide)
+example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ organisationKannGeltendMachen ⟨2026, 1, 1⟩ .nein .ja .ja = some .nein
+    ∧ organisationKannGeltendMachen ⟨2026, 1, 1⟩ .offen .ja .ja = some .offen := by decide
 
 /-! ## Strafen (§ 67) -/
 
 /-- Höchststrafe des § 67 in Euro (seit 2002). -/
 def hoechststrafeEuro : Nat := 2200
 
-/-- § 67: Ist eine Geldstrafe in Euro `betrag` im Rahmen? Ohne Tatbestand (lit a oder b) keine Strafe. `tattag` vor dem 1. Jänner 2014: `none`.
+/-- § 67: Ist eine Geldstrafe in Euro `betrag` im Rahmen? Ohne Tatbestand (lit a oder b) keine Strafe. Mindestens 7 Euro
+(§ 13 VStG, `NOR40024044`; Organstrafverfügungen ausgenommen und hier nicht gemeint). `tattag` vor dem 1. Jänner 2014: `none`.
     @key p67@LST40015485 -/
 def geldstrafeImRahmen (tattag : Datum) (zuwiderhandlung vermessungszeichen : Wertung) (betrag : Nat) : Option Wertung :=
   if Datum.le modellBeginnVerfahren tattag then
-    if (zuwiderhandlung = .nein ∧ vermessungszeichen = .nein) ∨ hoechststrafeEuro < betrag then some .nein
+    if (zuwiderhandlung = .nein ∧ vermessungszeichen = .nein) ∨ hoechststrafeEuro < betrag ∨ betrag < 7 then some .nein
     else if zuwiderhandlung = .ja ∨ vermessungszeichen = .ja then some .ja else some .offen
   else none
 
@@ -237,7 +259,8 @@ theorem strafe_nie_ueber_rahmen (t : Datum) (z v : Wertung) (b : Nat) (h : 2200 
   simp [ht, hoechststrafeEuro, h]
 
 example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .ja .nein 2201 = some .nein := strafe_nie_ueber_rahmen _ _ _ _ (by decide) (by decide)
-example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .nein .ja 2200 = some .ja ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .nein .nein 1 = some .nein := by decide
+example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .nein .ja 2200 = some .ja ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .nein .nein 100 = some .nein
+    ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .ja .nein 6 = some .nein ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .ja .nein 7 = some .ja := by decide
 
 /-- Ersatzfreiheitsstrafe: § 67 nennt keine; nach § 16 Abs 2 VStG höchstens zwei Wochen. -/
 def ersatzfreiheitHoechstTage : Nat := AustrianLawLean.VStG.Strafverfahren.ersatzfreiheitsstrafeHoechstTage none none
