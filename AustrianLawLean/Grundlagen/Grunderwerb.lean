@@ -63,10 +63,26 @@ structure Lage where
   trennung : Wertung := .offen
   /-- Ausnahme für kleine Flächen. -/
   klein : Wertung := .offen
+  /-- Einzelne Ausnahmefragen beim Land- und Forstgrund (Familie, Miteigentum oder Scheidung, Pacht, kleine Fläche, übrige). -/
+  lfFam : Wertung := .offen
+  lfAnteil : Wertung := .offen
+  lfPacht : Wertung := .offen
+  lfKlein : Wertung := .offen
+  lfSonst : Wertung := .offen
+  /-- Einzelne Ausnahmefragen beim Bauland (Familie, Miteigentum, kleine Fläche, Garage, übrige). -/
+  bauFam : Wertung := .offen
+  bauAnteil : Wertung := .offen
+  bauKlein : Wertung := .offen
+  bauGarage : Wertung := .offen
+  bauSonst : Wertung := .offen
+  /-- Wohnsitz für Beruf oder Ruhestand. -/
+  beruf : Wertung := .offen
+  /-- Schenkung auf den Todesfall an Personen außerhalb des engen Kreises. -/
+  todesfall : Wertung := .offen
 
 /-- Die ruhige Lage: jede Frage mit ‚nein‘ beantwortet. Die Beispiele ändern davon einzelne Antworten. -/
 def leer : Lage :=
-  { miete := .nein, ausl := .nein, gemeinsam := .nein, lf := .nein, bau := .nein, ort := .nein, nahe := .nein, sonst := .nein, freizeit := .nein, unbebaut := .nein, erkl := .nein, miteigentum := .nein, trennung := .nein, klein := .nein }
+  { miete := .nein, ausl := .nein, gemeinsam := .nein, lf := .nein, bau := .nein, ort := .nein, nahe := .nein, sonst := .nein, freizeit := .nein, unbebaut := .nein, erkl := .nein, miteigentum := .nein, trennung := .nein, klein := .nein, lfFam := .nein, lfAnteil := .nein, lfPacht := .nein, lfKlein := .nein, lfSonst := .nein, bauFam := .nein, bauAnteil := .nein, bauKlein := .nein, bauGarage := .nein, bauSonst := .nein, beruf := .nein, todesfall := .nein }
 
 /-- Was das Ergebnis verlangt. -/
 inductive Folge where

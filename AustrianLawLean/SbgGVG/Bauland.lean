@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Befund:** Die Anzeige für Bauland gibt es nur in Zweitwohnung-Beschränkungsgemeinden und -gebieten (§ 11 Abs 1). Bei jedem Baugrundstück braucht der Vertrag aber eine Selbsterklärung (§ 14 Abs 4, `selbsterklaerung_bei_jedem_baugrund`).
+* **Befund:** Die Anzeige für Bauland gibt es nur in Zweitwohnung-Beschränkungsgemeinden und -gebieten (§ 11 Abs 1). Außerhalb dieser Gebiete braucht der Vertrag bei einem erfassten Recht eine Selbsterklärung, in diesen Gebieten nur bei einer Ausnahme nach Z 1, 2, 6 oder 7 (§ 14 Abs 4, `selbsterklaerung_oder_anzeige`).
 
 ## Nicht modelliert
 
@@ -34,7 +34,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Rechtsprechung: nicht abgefragt.
 -/
 
--- Modultabelle: §§ 14, 24, 28, 38 S.GVG 2023 (Baugrund, Ausländer, Todesfall) | `anzeigepflicht14`, `auslaender24`, `erbschaft38`, `selbsterklaerung_bei_jedem_baugrund`
+-- Modultabelle: §§ 14, 24, 28, 38 S.GVG 2023 (Baugrund, Ausländer, Todesfall) | `anzeigepflicht14`, `auslaender24`, `erbschaft38`, `selbsterklaerung_oder_anzeige`
 
 set_option autoImplicit false
 
@@ -66,10 +66,11 @@ def anzeigepflicht14 (baugrundstueck beschraenkung : Wertung) (recht : Recht) (a
   Wertung.und (Wertung.und baugrundstueck (Wertung.und beschraenkung (Wertung.ofBool (rechtAnzeige recht)))) (Wertung.nicht ausnahme)
 
 /-- § 14 Abs 4: Selbsterklärung im Vertrag bei einem Baugrundstück, wenn es nicht in einem Beschränkungsgebiet liegt
-    oder eine Ausnahme von der Anzeige vorliegt (dann in der Selbsterklärung zu nennen).
+    (Z 1) oder dort eine Ausnahme nach § 14 Abs 2 Z 1, 2, 6 oder 7 vorliegt (Z 2, dann in der Selbsterklärung zu nennen).
+    `ausnahmeSelbst` steht nur für diese vier Ziffern: Bei Z 3 bis 5 verlangt die Norm keine Selbsterklärung.
     @key p14/abs4 -/
-def selbsterklaerung (baugrundstueck beschraenkung ausnahme : Wertung) (recht : Recht) : Wertung :=
-  Wertung.und (Wertung.und baugrundstueck (Wertung.ofBool (rechtAnzeige recht))) (Wertung.oder (Wertung.nicht beschraenkung) ausnahme)
+def selbsterklaerung (baugrundstueck beschraenkung ausnahmeSelbst : Wertung) (recht : Recht) : Wertung :=
+  Wertung.und (Wertung.und baugrundstueck (Wertung.ofBool (rechtAnzeige recht))) (Wertung.oder (Wertung.nicht beschraenkung) ausnahmeSelbst)
 
 inductive Folge24 where
   | frei
@@ -95,11 +96,18 @@ def auslaender24 (auslaender ausnahme hauptwohnsitzBeruf : Wertung) : Folge24 :=
 def erbschaft38 (naechsterKreis landForstOderAuslaender : Wertung) : Wertung :=
   Wertung.und (Wertung.nicht naechsterKreis) landForstOderAuslaender
 
-/-- **Satz:** Bei jedem Baugrundstück braucht es entweder die Anzeige oder die Selbsterklärung, wenn das Recht erfasst ist.
+/-- **Satz:** Ohne Ausnahme und bei einer Ausnahme nach Z 1, 2, 6 oder 7 braucht es bei einem erfassten Recht entweder die
+    Anzeige oder die Selbsterklärung.
     @key p14/abs4 -/
-theorem selbsterklaerung_bei_jedem_baugrund (b a : Wertung) (r : Recht) (hr : rechtAnzeige r = true) (hb : b ≠ .offen) (ha : a ≠ .offen) :
+theorem selbsterklaerung_oder_anzeige (b a : Wertung) (r : Recht) (hr : rechtAnzeige r = true) (hb : b ≠ .offen) (ha : a ≠ .offen) :
     Wertung.oder (anzeigepflicht14 .ja b r a) (selbsterklaerung .ja b a r) = .ja := by
   cases b <;> cases a <;> simp_all [anzeigepflicht14, selbsterklaerung] <;> rfl
+
+/-- **Satz:** Bei einer Ausnahme nur nach Z 3 bis 5 im Beschränkungsgebiet braucht es weder Anzeige noch Selbsterklärung.
+    @key p14/abs4 -/
+theorem keine_erklaerung_bei_z3bis5 (r : Recht) :
+    anzeigepflicht14 .ja .ja r .ja = .nein ∧ selbsterklaerung .ja .ja .nein r = .nein := by
+  cases r <;> decide
 
 /-- **Beispiele:** Alle Zweige. -/
 example : anzeigepflicht14 .ja .ja .eigentum .nein = .ja ∧ anzeigepflicht14 .ja .nein .eigentum .nein = .nein
