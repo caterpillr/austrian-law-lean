@@ -77,6 +77,7 @@ Sinn von Abs 6 und 7 ist, sagt er auch nicht (§ 13 Abs 4 nennt die ‚Meldepfli
 * §§ 2 Abs 2, 3 (Planung, Donaukraftwerke), 13 Abs 3 Z 1 bis 8 und 10, Abs 5 und 8; § 14 Abs 3; § 63 Abs 2.
 * Die materiellen Vorschriften des Landesrechts (Abstände, Bautechnik, Widmung): § 13 Abs 4 nennt nur die Pflichten
   zur Genehmigung, Anzeige und Meldung.
+* @nicht-modelliert 20013209/p2/abs1/satz1: Anwendungsbereich, Tatsachenfrage (Annahme: die Anlage fällt darunter).
 * @nicht-modelliert 20013209/p2/abs1/satz2: UVP-pflichtige Vorhaben sind ausgenommen (Annahme).
 * @nicht-modelliert 20013209/p2/abs1/satz3: Verfahrensregeln für UVP-Vorhaben.
 * @nicht-modelliert 20013209/p2/abs2: Planung und Zonierung.
@@ -252,7 +253,12 @@ def spalte1 (a : Anlage) : Bool :=
 /-- Die Zuordnung nach Anhang 1 allein: das leichteste passende Verfahren, sonst das ordentliche.
     @key 20013209/anl1/t1/satz1
     @key 20013209/anl1/t1/satz6
-    @key 20013209/anl1/t1/satz8 -/
+    @key 20013209/anl1/t1/satz8
+    @nicht-modelliert 20013209/anl1/t1/satz4: Anlagenbegriff bei vereinfachtem Verfahren und Anzeige, keine Zuordnung.
+    @nicht-modelliert 20013209/anl1/t1/satz7: verbundene Tätigkeiten, Tatsachenfrage.
+    @nicht-modelliert 20013209/anl1/t1/satz9: verbundene Tätigkeiten bei freigestellten Anlagen, Tatsachenfrage.
+    @nicht-modelliert 20013209/anl1/t1/satz11: Biomasse (Z 21) ist keine der modellierten Arten.
+    @nicht-modelliert 20013209/anl1/t1/satz12: Tiefen-Geothermie (Z 22) ist keine der modellierten Arten. -/
 def anhang (a : Anlage) : Ergebnis :=
   if spalte3 a then .frei else if spalte2 a then .anzeige else if spalte1 a then .vereinfacht else .ordentlich
 

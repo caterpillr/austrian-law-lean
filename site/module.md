@@ -455,6 +455,7 @@
 | [`Alltagsfristen/BgldGemVerbG.lean`](AustrianLawLean/Alltagsfristen/BgldGemVerbG.lean) | Übersichtsseite Fristen: Beschwerde gegen Bescheid des Verbandsvorstands (§ 22 Bgld. Gemeindeverbandsgesetz) | `bgld_beschwerde_vier_wochen` |
 | [`Alltagsfristen/BgldHKG.lean`](AustrianLawLean/Alltagsfristen/BgldHKG.lean) | Übersichtsseite Fristen: Burgenland, erste und wiederkehrende Überprüfung der Heizung und Mangelbehebung (§§ 25, 27, 32 Bgld. HKG) | `bgld_heizung_fristen`, `bgld_heizung_mangel` |
 | [`Alltagsfristen/BgldJagdG.lean`](AustrianLawLean/Alltagsfristen/BgldJagdG.lean) | Übersichtsseite Fristen: Burgenland, Hasen in der Baumschule selbst erlegen erst nach 48 Stunden (§ 101 Bgld. JagdG) | `bgld_baumschule_48_stunden` |
+| [`Alltagsfristen/BgldWEG.lean`](AustrianLawLean/Alltagsfristen/BgldWEG.lean) | Burgenländische Wählerevidenz (Zeilen der Übersichtsseite Fristen) | `dauer`, `beginn`, `frei` |
 | [`Alltagsfristen/BStFG.lean`](AustrianLawLean/Alltagsfristen/BStFG.lean) | Übersichtsseite Fristen: Rechnung einer Stiftung oder eines Fonds des Bundes (§ 20 BStFG) | `bstfg_rechnung_uebermitteln` |
 | [`Alltagsfristen/DHG.lean`](AustrianLawLean/Alltagsfristen/DHG.lean) | Übersichtsseite Fristen: Ansprüche zwischen Dienstgeber und Dienstnehmer binnen sechs Monaten (§ 6 DHG) | `dhg_sechs_monate` |
 | [`Alltagsfristen/DPMG.lean`](AustrianLawLean/Alltagsfristen/DPMG.lean) | Übersichtsseite Fristen: fehlende Angaben nach der zweiten Mahnung nachreichen (§ 20 Abs 3 DPMG) | `dpmg_mahnung_frist` |
@@ -468,6 +469,7 @@
 | [`Alltagsfristen/GebAG.lean`](AustrianLawLean/Alltagsfristen/GebAG.lean) | Übersichtsseite Fristen: Gebührenantrag vier Wochen, Rechtsmittel vierzehn Tage, Antrag der Schöffen und Geschworenen vierzehn Tage (§§ 38, 41, 55 GebAG) | `gebag_antragsfrist`, `gebag_rechtsmittelfrist`, `gebag_laienrichterfrist` |
 | [`Alltagsfristen/GenInsG.lean`](AustrianLawLean/Alltagsfristen/GenInsG.lean) | Übersichtsseite Fristen: Erinnerung gegen die Beitragsberechnung (§ 6 GenInsG) | `geninsg_fristen_uebersicht` |
 | [`Alltagsfristen/GenSpaltG.lean`](AustrianLawLean/Alltagsfristen/GenSpaltG.lean) | Übersichtsseite Fristen: nach der Spaltung einer Genossenschaft (§§ 9 und 18 GenSpaltG) | `genspaltg_fristen_uebersicht` |
+| [`Alltagsfristen/GentechnikVorsorge.lean`](AustrianLawLean/Alltagsfristen/GentechnikVorsorge.lean) | Gentechnik-Vorsorge in Kärnten und im Burgenland (Zeilen der Übersichtsseite Fristen) | `dauer`, `beginn`, `frei` |
 | [`Alltagsfristen/GenVG.lean`](AustrianLawLean/Alltagsfristen/GenVG.lean) | Übersichtsseite Fristen: nach der Verschmelzung einer Genossenschaft kündigen (§ 9 GenVG) | `genvg_fristen_uebersicht` |
 | [`Alltagsfristen/GewO.lean`](AustrianLawLean/Alltagsfristen/GewO.lean) | Übersichtsseite Fristen: Betriebsunterbrechung und alte Geräte (§§ 80, 376 Z 73 GewO) | `gewo_unterbrechung_ein_monat`, `gewo_altgeraete_frist` |
 | [`Alltagsfristen/GlBGLaender.lean`](AustrianLawLean/Alltagsfristen/GlBGLaender.lean) | Übersichtsseite Fristen: Antrag an die Gleichbehandlungskommission in Tirol, Burgenland und Kärnten (§ 42 Tir. GlBG, § 50 Bgld. GADG, § 56 K-LGlBG) | `glbg_laender_kommissionsantrag` |
@@ -521,6 +523,7 @@
 | [`Alltagsfristen/StEG.lean`](AustrianLawLean/Alltagsfristen/StEG.lean) | Übersichtsseite Fristen: Haftentschädigung binnen drei Jahren (§ 8 StEG) | `steg_drei_jahre` |
 | [`Alltagsfristen/StHebAG.lean`](AustrianLawLean/Alltagsfristen/StHebAG.lean) | Übersichtsseite Fristen: Überprüfungen von Aufzügen in der Steiermark (§ 9 Hebeanlagengesetz 2015) | `stmk_aufzug_ein_tragmittel`, `stmk_aufzug_nachruestung`, `stmk_aufzug_feststellungsbescheid` |
 | [`Alltagsfristen/StHSchG.lean`](AustrianLawLean/Alltagsfristen/StHSchG.lean) | Übersichtsseite Fristen: Steiermark, Meldestelle und Vergeltung nach einem Hinweis (§§ 11, 20 StHSchG) | `sthschg_fristen_uebersicht` |
+| [`Alltagsfristen/StmkBSG.lean`](AustrianLawLean/Alltagsfristen/StmkBSG.lean) | Steiermärkischer Bedienstetenschutz (Zeilen der Übersichtsseite Fristen) | `dauer`, `beginn`, `frei` |
 | [`Alltagsfristen/StmkDWG.lean`](AustrianLawLean/Alltagsfristen/StmkDWG.lean) | Übersichtsseite Fristen: Bescheidantrag zur Weiterverwendung von Daten in der Steiermark | `stmk_weiterverwendung_frist` |
 | [`Alltagsfristen/StmkGPVG.lean`](AustrianLawLean/Alltagsfristen/StmkGPVG.lean) | Übersichtsseite Fristen: Steiermark, Wahlvorschlag zur Gemeinde-Personalvertretungswahl (§ 28 Abs 1) | `stmk_wahlvorschlag_drei_wochen` |
 | [`Alltagsfristen/StmkKSG.lean`](AustrianLawLean/Alltagsfristen/StmkKSG.lean) | Übersichtsseite Fristen: Steiermark, Entschädigung nach Katastropheneinsatz (§ 15 Stmk. KatSchG) | `stmkksg_anmeldung_sechs_monate` |
@@ -534,6 +537,7 @@
 | [`Alltagsfristen/TirAbgG.lean`](AustrianLawLean/Alltagsfristen/TirAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Tirol (§ 9 Abs 1 Tir. AbgG) | `tirabgg_fuenf_tage` |
 | [`Alltagsfristen/TirEUBAG.lean`](AustrianLawLean/Alltagsfristen/TirEUBAG.lean) | Übersichtsseite Fristen: Anpassungslehrgang oder Ergänzungsprüfung nach der Anerkennung (§ 9 Abs 4 Tir. EU-BAG) | `tireubag_ausgleich_vier_jahre` |
 | [`Alltagsfristen/TirFeldSchG.lean`](AustrianLawLean/Alltagsfristen/TirFeldSchG.lean) | Übersichtsseite Fristen: Tirol, Beseitigungsauftrag nur vor Ablauf von fünf Jahren (§ 7 FSchG) | `tirfschg_auftrag_fuenf_jahre` |
+| [`Alltagsfristen/TirGemKUFG.lean`](AustrianLawLean/Alltagsfristen/TirGemKUFG.lean) | Tiroler Gemeindebedienstete (GKUFG 2026), Todesfall (Zeilen der Übersichtsseite Fristen) | `dauer`, `beginn`, `frei` |
 | [`Alltagsfristen/TirKKMG.lean`](AustrianLawLean/Alltagsfristen/TirKKMG.lean) | Übersichtsseite Fristen: Antrag der Lawinenkommission binnen eines Jahres, interner Notfallplan drei Monate vorher (§§ 13, 26 Tir. KKMG 2025) | `tir_kkmg_fristen` |
 | [`Alltagsfristen/TirolRGV.lean`](AustrianLawLean/Alltagsfristen/TirolRGV.lean) | Übersichtsseite Fristen: Reiserechnung im Tiroler Landesdienst (§ 16 Abs 1 TRGV) | `tirol_reiserechnung_drei_monate` |
 | [`Alltagsfristen/TirVergNG.lean`](AustrianLawLean/Alltagsfristen/TirVergNG.lean) | Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Tirol | `tir_vergabe_frist_anfechtung` |
@@ -5181,7 +5185,8 @@
 | [`StmkBSG/Aufzeichnungen.lean`](AustrianLawLean/StmkBSG/Aufzeichnungen.lean) | § 14 und § 46 Abs 6 Stmk BSG (Aufzeichnung von Dienstunfällen, 5 und 40 Jahre) | `aufzeichnungsPflicht`, `aufzeichnungenBis`, `unterlagenBis` |
 | [`StmkBSG/Baubestand.lean`](AustrianLawLean/StmkBSG/Baubestand.lean) | § 64 Abs 1 bis 3 Stmk BSG (Kostenausnahme für bauliche Veränderungen) | `anwendung`, `neubau_immer_voll` |
 | [`StmkBSG/Begehung.lean`](AustrianLawLean/StmkBSG/Begehung.lean) | § 51 Abs 2 Stmk BSG (wiederholte Begehung) | `begehungBuero`, `begehungUebrige` |
-| [`StmkBSG/Einwand.lean`](AustrianLawLean/StmkBSG/Einwand.lean) | § 9 Abs 1 und 2 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`, `bestellungZulaessig` |
+| [`StmkBSG/Bestellfrist.lean`](AustrianLawLean/StmkBSG/Bestellfrist.lean) | §§ 11, 12 Bedienstetenschutz-Verordnung Steiermark (Bestellfrist) | `bestellung_grenze` |
+| [`StmkBSG/Einwand.lean`](AustrianLawLean/StmkBSG/Einwand.lean) | § 9 Abs 1 und 2 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`, `bestellungZulaessig`, `einwandRechtzeitig` |
 | [`StmkBSG/Geltungsbereich.lean`](AustrianLawLean/StmkBSG/Geltungsbereich.lean) | § 1 Abs 2 Stmk BSG (Geltungsbereich und Ausnahmen) | `erfasst` |
 | [`StmkBSG/Kommission.lean`](AustrianLawLean/StmkBSG/Kommission.lean) | §§ 53, 55, 56 Abs 4 und 5, 57 Abs 3 Stmk BSG (Beschluss, Ruhen und Erlöschen der Mitgliedschaft, sechs Monate für das Gutachten) | `beschlussGueltig`, `innerhalbSechsMonaten`, `mitgliedschaftErlischt`, `mitgliedschaftRuht` |
 | [`StmkBSG/Sanitaer.lean`](AustrianLawLean/StmkBSG/Sanitaer.lean) | § 22 Abs 3 Stmk BSG (Trennung nach Geschlecht ab fünf und fünf gleichzeitig Anwesenden) | `geschlechtertrennung` |
@@ -5732,6 +5737,7 @@
 | [`TirFischG/Schutz.lean`](AustrianLawLean/TirFischG/Schutz.lean) | Tiroler Fischereigesetz 2020 §§ 20 Abs 4, 21, 22, 33 (Meldungen, Besatz, Weidgerechtigkeit) | `schweigen_erlaubt_besatz`, `untersuchung_nicht_erfasst` |
 | [`TirFischG/Verband.lean`](AustrianLawLean/TirFischG/Verband.lean) | Tiroler Fischereigesetz 2020 §§ 44, 47, 48, 51, 52, 54 bis 56, 59 (Verband: Quoren, Disziplinarrecht) | `enthaltung_zaehlt_als_nein_tir`, `ohne_hinweis_kein_quorum` |
 | [`TirFischG/Versagung.lean`](AustrianLawLean/TirFischG/Versagung.lean) | Tiroler Fischereigesetz 2020 §§ 18, 62 Abs 5 (Dauer der Versagung je Grund) | `laeuft_erstes_jahr`, `bemessung_verfeinert` |
+| [`TirGemKUFG/Fristen.lean`](AustrianLawLean/TirGemKUFG/Fristen.lean) | §§ 13, 24, 47 Abs 2, 49 GKUFG 2026 (Fristen für Ansprüche) | `verspaetet_ohne_nachsicht`, `antrag_spaet_spaeter` |
 | [`TirGemKUFG/Hinterbliebene.lean`](AustrianLawLean/TirGemKUFG/Hinterbliebene.lean) | §§ 46, 48, 49, 50, 51 GKUFG 2026 (Witwen-, Waisen- und Elternrente, Höchstausmaß, Witwenbeihilfe) | `witwen_ausschluss_alle_drei`, `eltern_hoechstens_20`, `eltern_nichts_bei_erschoepfung`, `gesamt_hoechstens_80`, `anteil_nicht_mehr_als_p` |
 | [`TirGemKUFG/Versehrtenrente.lean`](AustrianLawLean/TirGemKUFG/Versehrtenrente.lean) | §§ 39, 40, 41, 42 GKUFG 2026 (Versehrtenrente, Zusatzrente, Kinderzuschuss), § 82 Abs 1 | `kein_anspruch_unter_schwelle`, `tir_vollrente_zwei_drittel`, `tir_teilrente_hoechstens_vollrente`, `zusatz_nur_schwerversehrt` |
 | [`TirGlBG/Entschaedigung.lean`](AustrianLawLean/TirGlBG/Entschaedigung.lean) | § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgePflicht` |
@@ -5769,6 +5775,7 @@
 | [`TirGVBG/Ueberstundenpauschale.lean`](AustrianLawLean/TirGVBG/Ueberstundenpauschale.lean) | § 135 G-VBG 2012 (Tirol): Überstundenzuschlagspauschale | `tirgvbg_anspruch_gdw`, `alternative_nie_weniger` |
 | [`TirGVBG/Urlaub.lean`](AustrianLawLean/TirGVBG/Urlaub.lean) | §§ 74, 75, 76 Abs 2, 78, 79, 150 G-VBG 2012 (Tirol) | `tir_urlaub_grenze`, `tir_eintritt_grenze`, `tir_verfall_grenze` |
 | [`TirGVBG/Vorrueckung.lean`](AustrianLawLean/TirGVBG/Vorrueckung.lean) | §§ 43 bis 45 G-VBG 2012 Tirol: Vorrückung, Vorrückungsstichtag, Überstellung | `stichtag_erster_april`, `sonstige_hoechstens` |
+| [`TirGVBG/Wartefrist.lean`](AustrianLawLean/TirGVBG/Wartefrist.lean) | §§ 10, 19, 28 Gemeinde-Grundausbildungsverordnung Tirol (Wartefrist) | `wartefrist_grenze` |
 | [`TirGVBG/Wohnungsdienst.lean`](AustrianLawLean/TirGVBG/Wohnungsdienst.lean) | §§ 6a, 19, 21a G-VBG 2012 (Tirol): Informationen, Entsendung, Dienst in der Wohnung | `tageweise_nur_form_frei`, `aufloesung_frist_eingehalten` |
 | [`TirGVBG/Zulagen.lean`](AustrianLawLean/TirGVBG/Zulagen.lean) | §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `pflegezulage_stufengrenzen`, `vdz_sprung_a` |
 | [`TirGVBG/Zuwendungen.lean`](AustrianLawLean/TirGVBG/Zuwendungen.lean) | §§ 38, 50, 65, 65a, 99 G-VBG 2012 (Tirol), OGH 8 ObA 67/12d | `tir_jubilaeum_anspruch`, `treue_deckel_grenze`, `tir_jubilaeum_45_bei_ausscheiden` |

@@ -58,6 +58,7 @@ Dienstprüfung erfolgen, musste aber nicht (`LTI40043223`); frühere Tage geben 
 
 ## Nicht modelliert
 
+* Die Gemeinde-Grundausbildungsverordnung (LGBl. Nr. 79/2018) ist nur für die Wartefrist vor einer Wiederholung gelesen, siehe `TirGVBG.Wartefrist`; Lehrgänge, Prüfungsstoff und Senate sind nicht modelliert.
 * @nicht-modelliert 20000488/p36/abs1: Einrichtung der Lehrgänge durch Verordnung.
 * @nicht-modelliert 20000488/p36/abs2/s1/satz2: Antrag beim Bürgermeister im Dienstweg.
 * @nicht-modelliert 20000488/p36/abs3: Vorläufige Zulassung mit der Zuweisung (keine Wahl).

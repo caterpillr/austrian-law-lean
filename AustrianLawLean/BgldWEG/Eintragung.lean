@@ -13,7 +13,7 @@ Eintragung in die Landes-Wählerevidenz (§ 2 Abs 1) und die Gemeinde-Wählerevi
 die Voraussetzungen des jeweiligen Absatzes. Unionsbürger: § 3 Abs 1 zweiter Satz, mit der Lesart, dass die Altersregel
 und das Gemeinderatswahlrecht auch für sie gelten (der Text nennt Z 2 und Z 3 nicht ausdrücklich für Unionsbürger).
 
-Fristen: Die Entscheidung über den Berichtigungsantrag (§ 6 Abs 5) und die Beschwerde (§ 7 Abs 1) sind Fristen nach dem
+Fristen: Die Entscheidung über den Berichtigungsantrag (§ 6 Abs 5), die Beschwerde und die Stellungnahme der Gegenseite (§ 7 Abs 1) sind Fristen nach dem
 Landesgesetz. Das Gesetz verweist für die Fristberechnung nicht auf das AVG (anders als das Vorarlberger Gesetz, § 13).
 Für die Beschwerde gilt es trotzdem: § 17 VwGVG macht die §§ 32 und 33 AVG auf das Verfahren über Bescheidbeschwerden anwendbar
 (VwGH Fr 2025/20/0024, siehe `VwGVG.Beschwerde`); ein Ende am Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag. Ob das auch für
@@ -145,6 +145,14 @@ def beschwerdeRechtzeitig (zustellung tag : Datum) : Grundlagen.Wertung.Wertung 
     (let ende := Fristende.fristendeAvg33 (Datum.plusTage zustellung 14)
      if Datum.le tag ende then .ja else fruehjahr2020Offen zustellung ende .nein)
 
+/-- § 7 Abs 1 Satz 3: Nach der Verständigung von der Beschwerde kann die Gegenseite zwei Wochen lang Einsicht nehmen und
+    Stellung nehmen. Ob ein freier Tag das Ende verschiebt, sagt das Gesetz nicht: zwischen dem rechnerischen und dem
+    verschobenen Tag `offen`. Eine Folge des Fristablaufs nennt das Gesetz nicht. -/
+def stellungnahmeRechtzeitig (verstaendigung tag : Datum) : Grundlagen.Wertung.Wertung :=
+  inFassung ⟨2014, 1, 1⟩ verstaendigung
+    (fruehjahr2020Offen verstaendigung (Fristende.fristendeAvg33 (Datum.plusTage verstaendigung 14))
+      (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage verstaendigung 14) tag))
+
 /-! ## Beispiele und Sätze -/
 
 /-- Eine Entscheidung in der Frühjahrs-Hemmung (Einlangen 1. April 2020, rechnerisches Ende 1. Juli 2020): Nach dem Ende ist
@@ -238,6 +246,14 @@ theorem landes_bundes_trotz_ausschluss :
 
 /-- Beschwerde: zwei Wochen nach der Zustellung am 1. September 2026 (Dienstag) endet die Frist am 15. September 2026. -/
 theorem beschwerde_ende_ja : beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = .ja := by decide +kernel
+
+/-- Gegenseite: Verständigung am 1. September 2026 (Dienstag), bis 15. September `ja`, am 16. `nein`; fällt das Ende auf
+    einen Samstag (Verständigung am 12. September), ist der Montag danach `offen`. -/
+theorem stellungnahme_frist :
+    stellungnahmeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = .ja ∧ stellungnahmeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ = .nein ∧
+    stellungnahmeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 28⟩ = .offen ∧ stellungnahmeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 29⟩ = .nein ∧
+    stellungnahmeRechtzeitig ⟨2013, 6, 1⟩ ⟨2013, 6, 5⟩ = .offen := by
+  decide +kernel
 
 /-- Am 16. September 2026 ist die Beschwerde verspätet (`nein`). -/
 theorem beschwerde_nach_ende_nein : beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ = .nein := by decide +kernel

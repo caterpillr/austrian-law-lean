@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Vorarlberger Wählerkartei-Gesetz: Aufnahme (§§ 3, 4), Änderung und Berichtigung (§§ 4 Abs 5, 10)
+# Vorarlberger Wählerkartei-Gesetz: Aufnahme (§§ 3, 4), Änderung, Berichtigung und Stellungnahme (§§ 4 Abs 5, 10)
 
 Fassung: RIS, Gesamtfassung in Kraft am 31. Dezember 2026 (Gesetzesnummer 20000077). Dokumentnummern: § 3 (`LVB40037721`, seit
 3. April 2019), § 4 (`LVB40001119`, seit 14. Mai 2014), § 10 (`LVB40001125`, seit 14. Mai 2014). Der Wortlaut ist nicht gegen frühere
@@ -37,8 +37,8 @@ einzusetzen; Melderegister-Abgleich), § 4 Abs 1 bis 4
 (Antragsform, Verständigung, Pflicht zur Mitteilung, amtswegige Wahlkarte), § 5 (Änderungen nur auf Antrag oder Berichtigung),
 § 6 (Wohnsitzverlegung innerhalb des Landes; Streichung durch den Zentralen Wählerregister; Abs 2: die Eintragung bleibt bei
 Festnahme, im Feld `hauptwohnsitz` einzusetzen), § 7 (Erfassung durch Verordnung: Anordnung
-und Häufigkeit), § 8 (Einsicht, Datenweitergabe an Parteien), § 9 (Berichtigungsantrag: Form, Begründung), § 10 Abs 1 und § 11 Abs 2
-(Verständigungen in zwei Wochen: Ordnungsvorschriften ohne Rechtsfolge), § 11 Abs 1 (amtswegige Änderungen), § 12 (Behörden),
+und Häufigkeit), § 8 (Einsicht, Datenweitergabe an Parteien), § 9 (Berichtigungsantrag: Form, Begründung), die Verständigung binnen zwei Wochen nach § 10 Abs 1 und § 11 Abs 2
+(Ordnungsvorschriften ohne Rechtsfolge; die Stellungnahmefrist des § 10 Abs 1 rechnet `stellungnahmeRechtzeitig`), § 11 Abs 1 (amtswegige Änderungen), § 12 (Behörden),
 § 14 (Abgabenfreiheit), § 15 (Strafrahmen 700 Euro), § 16 (Übergang: Wahlrechtsausschluss am 1. Oktober 2011, Prüfung anhand des
 Strafregisters), § 17 (Inkrafttreten 2022). Die Wahlrechtsausschlüsse nach dem Landtagswahlgesetz (§ 20) und dem Gemeindewahlgesetz
 (§ 8) sind Eingaben.
@@ -122,14 +122,38 @@ def fruehjahr2020Offen (beginn ende : Datum) (w : Grundlagen.Wertung.Wertung) : 
 
 /-- § 10 Abs 2 Satz 1: Die Gemeindewahlbehörde entscheidet über den Berichtigungsantrag innerhalb von drei Monaten mit Bescheid.
     Das rechnerische Ende ist drei Monate nach dem Einlangen (Annahme: Monatsende), verschoben nach § 33 Abs 2 AVG (§ 13 Abs 1).
-    Antwort: `ja`, wenn der Bescheid am Tag `tag` oder davor ergeht. -/
+    Antwort: `ja`, wenn der Bescheid am Tag `tag` oder davor ergeht.
+
+    @key 20000077/p10/abs2/satz1
+    @nicht-modelliert 20000077/p10/abs2/satz2: Zurückweisungsgründe, Tatsachenfragen.
+    @nicht-modelliert 20000077/p10/abs2/satz3: Entscheidung in der Sache, keine Frist.
+    @nicht-modelliert 20000077/p10/abs2/satz4: Ausfertigung und Zustellung.
+    @nicht-modelliert 20000077/p10/abs3: Richtigstellung durch die Gemeinde, keine Frist. -/
 def bescheidRechtzeitig (einlangen tag : Datum) : Grundlagen.Wertung.Wertung :=
   inFassung ⟨2014, 5, 14⟩ einlangen
     (let ende := Fristende.fristendeAvg33 (Datum.plusMonate einlangen 3)
      if Datum.le tag ende then .ja else fruehjahr2020Offen einlangen ende .nein)
 
+/-- § 10 Abs 1: Die Person, gegen deren Aufnahme ein Berichtigungsantrag gestellt wurde, kann innerhalb von zwei Wochen nach der
+    Verständigung Stellung nehmen. Das Ende rechnet sich nach dem AVG (§ 13 Abs 1): ein freier Tag verschiebt es. Eine Folge
+    des Ablaufs nennt das Gesetz nicht.
+
+    @key 20000077/p10/abs1 -/
+def stellungnahmeRechtzeitig (verstaendigung tag : Datum) : Grundlagen.Wertung.Wertung :=
+  inFassung ⟨2014, 5, 14⟩ verstaendigung
+    (let ende := Fristende.fristendeAvg33 (Datum.plusTage verstaendigung 14)
+     if Datum.le tag ende then .ja else fruehjahr2020Offen verstaendigung ende .nein)
+
+/-- Verständigung am 12. September 2026: die zwei Wochen enden am Samstag, 26. September; am Montag noch rechtzeitig. -/
+theorem stellungnahme_frist :
+    stellungnahmeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 28⟩ = .ja ∧ stellungnahmeRechtzeitig ⟨2026, 9, 12⟩ ⟨2026, 9, 29⟩ = .nein ∧
+    stellungnahmeRechtzeitig ⟨2014, 5, 13⟩ ⟨2014, 5, 20⟩ = .offen ∧ stellungnahmeRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 4⟩ = .offen := by
+  decide +kernel
+
 /-- § 10 Abs 4: Gegen einen Bescheid nach § 10 Abs 2 ist eine Beschwerde an das Landesverwaltungsgericht nicht zulässig.
-    Ausgewiesen: der Wortlaut selbst, keine Rechtsfrage. -/
+    Ausgewiesen: der Wortlaut selbst, keine Rechtsfrage.
+
+    @key 20000077/p10/abs4 -/
 def beschwerdeZulaessig : Grundlagen.Wertung.Wertung := .nein
 
 /-! ## Beispiele und Sätze -/

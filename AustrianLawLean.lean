@@ -453,6 +453,7 @@ import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldHKG
 import AustrianLawLean.Alltagsfristen.BgldJagdG
+import AustrianLawLean.Alltagsfristen.BgldWEG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
@@ -466,6 +467,7 @@ import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GebAG
 import AustrianLawLean.Alltagsfristen.GenInsG
 import AustrianLawLean.Alltagsfristen.GenSpaltG
+import AustrianLawLean.Alltagsfristen.GentechnikVorsorge
 import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
@@ -519,6 +521,7 @@ import AustrianLawLean.Alltagsfristen.SOHAG
 import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
 import AustrianLawLean.Alltagsfristen.StHSchG
+import AustrianLawLean.Alltagsfristen.StmkBSG
 import AustrianLawLean.Alltagsfristen.StmkDWG
 import AustrianLawLean.Alltagsfristen.StmkGPVG
 import AustrianLawLean.Alltagsfristen.StmkKSG
@@ -532,6 +535,7 @@ import AustrianLawLean.Alltagsfristen.TAG
 import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
+import AustrianLawLean.Alltagsfristen.TirGemKUFG
 import AustrianLawLean.Alltagsfristen.TirKKMG
 import AustrianLawLean.Alltagsfristen.TirolRGV
 import AustrianLawLean.Alltagsfristen.TirVergNG
@@ -6283,6 +6287,7 @@ import AustrianLawLean.StmkBSG.Arbeitsplatz
 import AustrianLawLean.StmkBSG.Aufzeichnungen
 import AustrianLawLean.StmkBSG.Baubestand
 import AustrianLawLean.StmkBSG.Begehung
+import AustrianLawLean.StmkBSG.Bestellfrist
 import AustrianLawLean.StmkBSG.Einwand
 import AustrianLawLean.StmkBSG.Geltungsbereich
 import AustrianLawLean.StmkBSG.Kommission
@@ -6843,6 +6848,7 @@ import AustrianLawLean.TirFischG.Revier
 import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.TirFischG.Verband
 import AustrianLawLean.TirFischG.Versagung
+import AustrianLawLean.TirGemKUFG.Fristen
 import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
 import AustrianLawLean.TirGlBG.Entschaedigung
@@ -6880,6 +6886,7 @@ import AustrianLawLean.TirGVBG.Stufenwechsel
 import AustrianLawLean.TirGVBG.Ueberstundenpauschale
 import AustrianLawLean.TirGVBG.Urlaub
 import AustrianLawLean.TirGVBG.Vorrueckung
+import AustrianLawLean.TirGVBG.Wartefrist
 import AustrianLawLean.TirGVBG.Wohnungsdienst
 import AustrianLawLean.TirGVBG.Zulagen
 import AustrianLawLean.TirGVBG.Zuwendungen

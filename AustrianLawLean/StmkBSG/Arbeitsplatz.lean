@@ -44,6 +44,7 @@ Lesarten:
 
 ## Nicht modelliert
 
+* Einzelheiten aus der Durchführungsverordnung, die die Bildschirmarbeitsverordnung (§ 22 der Verordnung LGBl. Nr. 35/2004 (Land, Gesetzesnummer 20000225; für Gemeinden über LGBl. Nr. 36/2006, 20000227)) für anwendbar erklärt.
 * § 24 Abs 1 (Schutz der Nichtraucher, soweit die Tätigkeit es zulässt).
 * § 40 Abs 1 und 2 (Evaluierung, Software), Abs 3 Z 1 Satz 1 und die Dienstzeit nach Satz 5 (regelmäßige Unterbrechung), Z 2 bis 4 und Abs 5 (Augenuntersuchung,
   Sehhilfen, keine Mehrbelastung).
@@ -113,6 +114,7 @@ Arbeit (Wertung); `nurGelegentlich`: der Fall des Abs 4; `minuten`: ununterbroch
 `zulaessigVerlegt`: die jetzt zustehende Pause ist die erste und wurde zulässig verlegt (`verlegungZulaessig`).
 
 @key 20000224/p40/abs3/z1
+@nicht-modelliert 20000224/p40/abs3/satz1: Einleitungssatz; die Voraussetzung steht in der Eingabe `ueberwiegend`.
 @key 20000224/p40/abs4
 @nicht-modelliert 20000224/p40/abs1: Evaluierung und Maßnahmen.
 @nicht-modelliert 20000224/p40/abs2: Anforderungen an die Software.

@@ -34,7 +34,7 @@ Lesarten:
 
 ## Nicht modelliert
 
-* § 51 Abs 1 (Erstbegehung jeder Dienststelle, keine Frist), die Verordnung nach § 61 Z 6.
+* § 51 Abs 1 (Erstbegehung jeder Dienststelle, keine Frist), die Verordnung nach § 61 Z 6 (Verordnung LGBl. Nr. 35/2004 (Land, Gesetzesnummer 20000225; für Gemeinden über LGBl. Nr. 36/2006, 20000227)).
 -/
 
 -- Modultabelle: § 51 Abs 2 Stmk BSG (wiederholte Begehung) | `begehungBuero`, `begehungUebrige`

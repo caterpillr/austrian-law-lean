@@ -43,6 +43,7 @@ Für ein Datum vor dem 1. Mai 2000 gibt `geschlechtertrennung` `none` zurück.
 
 ## Nicht modelliert
 
+* Einzelheiten aus der Durchführungsverordnung, die die Arbeitsstättenverordnung (§ 17 der Verordnung LGBl. Nr. 35/2004 (Land, Gesetzesnummer 20000225; für Gemeinden über LGBl. Nr. 36/2006, 20000227)) für anwendbar erklärt.
 * § 22 Abs 1 (ausreichende Anzahl Toiletten und Waschgelegenheiten), Abs 2 (Waschräume und Umkleideräume), Abs 4 bis 6
   (Schränke, Bemessung, Trinkwasser): Die Anzahl und die Bemessung sind keine rechenbaren Grenzen im Gesetz.
 -/

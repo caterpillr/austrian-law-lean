@@ -27,7 +27,7 @@ theorem frage_haus : neubau .j2027 15000 = .cent 12400 := by decide
 
 /-- **Frage:** Kostet die nachträgliche Baubewilligung für ein ohne Bewilligung gebautes Haus in Niederösterreich immer doppelt so
     viel?
-    **Antwort:** Nein, verdoppelt werden die Ansätze, aber je einzelner Abgabe sind es nach unserer Lesart 2027 höchstens 1.462 Euro. Ab 2437 Quadratmetern
+    **Antwort:** Nein, verdoppelt werden die Ansätze, doch gilt 2027 wohl ein Höchstbetrag von 1.462 Euro je einzelner Abgabe; das ist nicht eindeutig. Ab 2437 Quadratmetern
     neuer Geschoßfläche zahlt man deshalb gleich viel wie für die rechtzeitige Bewilligung, ab 1219 Quadratmetern schon weniger als das Doppelte (Tarif 2027 Posten 29 und 34; § 2 NÖ
     Landes- und Gemeinde-Verwaltungsabgabengesetz). -/
 theorem frage_nachtraeglich :

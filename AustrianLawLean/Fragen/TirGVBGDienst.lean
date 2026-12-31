@@ -1,3 +1,4 @@
+import AustrianLawLean.TirGVBG.Wartefrist
 import AustrianLawLean.TirGVBG.Sabbatical
 import AustrianLawLean.TirGVBG.Ueberstundenpauschale
 import AustrianLawLean.TirGVBG.Grundausbildung
@@ -60,8 +61,12 @@ theorem frage_lehrgang :
     Grundausbildung.alsAbsolviert ⟨2027, 1, 1⟩ 100 20 = some .ja := by decide +kernel
 
 /-- **Frage:** Sie haben die Dienstprüfung im Tiroler Gemeindedienst schon dreimal nicht bestanden. Dürfen Sie ein viertes
-    Mal antreten? **Antwort:** Nein. Mehr als zwei Wiederholungen sind nicht zulässig (§ 36 Abs 4 G-VBG). -/
-theorem frage_tirgvbgdienst_vierter_antritt : Grundausbildung.antrittImRahmen ⟨2027, 1, 1⟩ 3 = some false := by decide
+    Mal antreten? **Antwort:** Nein. Mehr als zwei Wiederholungen sind nicht zulässig (§ 36 Abs 4 G-VBG). Eine nicht bestandene
+    Teilprüfung dürfen Sie davor frühestens nach vier Wochen wiederholen; die Zulassung beantragen Sie im Dienstweg über Ihre
+    Gemeinde (§§ 10, 19 und 28 Gemeinde-Grundausbildungsverordnung). -/
+theorem frage_tirgvbgdienst_vierter_antritt :
+    Grundausbildung.antrittImRahmen ⟨2027, 1, 1⟩ 3 = some false ∧
+    Wartefrist.wiederholungFruehestensErreicht ⟨2027, 3, 1⟩ ⟨2027, 3, 28⟩ = .nein := by decide +kernel
 
 /-- **Frage:** Sie wollen bei einer Tiroler Gemeinde aus einem bestimmten Anlass an einzelnen Tagen zu Hause arbeiten. Kann das
     auch ohne schriftliche Vereinbarung ausgemacht werden? **Antwort:** Ja. Beim anlassbezogenen Dienst an einzelnen Tagen

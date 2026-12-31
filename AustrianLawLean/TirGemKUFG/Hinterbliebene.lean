@@ -67,11 +67,11 @@ keine Treffer. Die Treffer betreffen die Versehrtenrente (siehe `Versehrtenrente
 
 ## Nicht modelliert
 
-* § 47 (frühere Ehefrau, früherer Ehemann): Unterhaltsbetrag und Anpassung über die Dienstklasse V (§ 47 Abs 4), die Antragsfrist von drei Monaten (§ 47 Abs 2) und die Befristung (§ 47 Abs 3) brauchen Eingaben, die der Text nicht festlegt; nicht modelliert.
+* § 47 (frühere Ehefrau, früherer Ehemann): Unterhaltsbetrag und Anpassung über die Dienstklasse V (§ 47 Abs 4) und die Befristung (§ 47 Abs 3) brauchen Eingaben, die der Text nicht festlegt; nicht modelliert (die Antragsfrist rechnet `TirGemKUFG.Fristen.anfallTag`).
 * § 46 Abs 5 bis 7 (Wiederaufleben der Witwenrente nach einer neuen Ehe, Anrechnung von Unterhalt, Kapitalabfindung; § 47 Abs 7 lit b): nicht modelliert.
 * § 52 (eingetragene Partner): der Text ordnet an, dass §§ 46 und 47 (ohne Abs 7 lit b) und § 51 sinngemäß auf eingetragene Partner anzuwenden sind. Das Modell rechnet die Partner nicht gesondert.
 * § 46 Abs 1 und § 48 Abs 1 (Tod durch Dienstunfall oder Berufskrankheit): die Modelle nehmen den Todesfall als Voraussetzung an, prüfen ihn aber nicht; er ist vom Aufrufer zu prüfen.
-* § 46 Abs 2 und § 49 (Bedürftigkeit, überwiegender Unterhalt, Rangfolge Eltern, Großeltern, Geschwister, Antrag nach § 47 Abs 2 sinngemäß): nicht modelliert.
+* § 46 Abs 2 und § 49 (Bedürftigkeit, überwiegender Unterhalt, Rangfolge Eltern, Großeltern, Geschwister, Antrag nach § 47 Abs 2 sinngemäß): nicht modelliert; der Antrag steht in `TirGemKUFG.Fristen`.
 * § 51 (Witwenbeihilfe): nur der Betrag (Sechsfaches); die Voraussetzung ‚Schwerversehrter, Tod nicht durch Unfall‘ ist nicht geprüft, ebenso wenig der nach § 51 zweiter Satz
   sinngemäß geltende Ausschluss des § 46 Abs 3.
 * § 26 (Erlöschen): Renten nach §§ 46 bis 48 erlöschen auch mit dem Verlust des Anspruchs auf Versorgungsbezüge nach dem
@@ -160,7 +160,8 @@ def anteilGekuerzt (p summe : Nat) : Option Nat :=
   else if (p * 80) % summe = 0 then some (p * 80 / summe)
   else none
 
-/-- Witwenbeihilfe nach § 51: das Sechsfache der Bemessungsgrundlage der letzten Rente (Cent). -/
+/-- Witwenbeihilfe nach § 51: das Sechsfache der Bemessungsgrundlage der letzten Rente (Cent). Geltend zu machen binnen zwei Jahren
+    nach dem Tod (§ 24 Abs 4, siehe `TirGemKUFG.Fristen`). -/
 def witwenbeihilfe (bgl : Nat) : Nat := 6 * bgl
 
 /-! ## Sätze -/

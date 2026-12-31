@@ -1,11 +1,10 @@
 import AustrianLawLean.BgldWEG.Eintragung
 import AustrianLawLean.VlbgWKG.Eintragung
-import AustrianLawLean.OoeUWEVKV.Bauschbetrag
 
 /-!
-# Fragen: Wählerevidenz und Wählerkartei in Burgenland, Oberösterreich und Vorarlberg
+# Fragen: Wählerevidenz und Wählerkartei im Burgenland und in Vorarlberg
 
-Beispielfragen an die Module `BgldWEG.Eintragung`, `VlbgWKG.Eintragung` und `OoeUWEVKV.Bauschbetrag`. Die Antworten gelten für
+Beispielfragen an die Module `BgldWEG.Eintragung` und `VlbgWKG.Eintragung`. Die Antworten gelten für
 die Fassung am 31. Dezember 2026 (Stichtage vor dem Geltungsbeginn der modellierten Fassung sind `offen`; siehe die Köpfe der Module)
 und nur für die genannten Fälle. Die Bundes-Wählerevidenz hat eigene Fragen in `Fragen/Waehlerevidenz.lean`.
 
@@ -14,7 +13,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.WaehlerevidenzLaender
 
-open AustrianLawLean.BgldWEG AustrianLawLean.VlbgWKG AustrianLawLean.OoeUWEVKV AustrianLawLean.Grundlagen
+open AustrianLawLean.BgldWEG AustrianLawLean.VlbgWKG AustrianLawLean.Grundlagen
 
 /-- **Frage:** Sie sind Unionsbürgerin, wohnen im Burgenland nach § 17 Abs 2 der Gemeindewahlordnung und haben keinen Antrag gestellt.
     Werden Sie in die Gemeinde-Wählerevidenz aufgenommen?
@@ -32,13 +31,6 @@ theorem frage_bgld_neujahr_offen :
     BgldWEG.vierzehnVorJahr ⟨2010, 1, 1⟩ 2024 = Wertung.Wertung.offen := by
   decide +kernel
 
-/-- **Frage:** Sie sind am 2. Jänner 2010 geboren. Erfüllen Sie 2024 im Burgenland die Altersvoraussetzung für die Landes-Wählerevidenz?
-    **Antwort:** Nein. Sie vollenden das 14. Lebensjahr nicht vor dem 1. Jänner 2024. Nur wenn Sie in der Bundes-Wählerevidenz der
-    Gemeinde stehen, werden Sie trotzdem eingetragen (§ 2 Abs 1 Z 2 und Abs 2 Bgld. Wählerevidenz-Gesetz). -/
-theorem frage_bgld_zweiter_jaenner_nein :
-    BgldWEG.vierzehnVorJahr ⟨2010, 1, 2⟩ 2024 = Wertung.Wertung.nein := by
-  decide +kernel
-
 /-- **Frage:** Sie haben Vorarlberg am 1. März 2016 verlassen, weil Ihr Hauptwohnsitz ins Ausland verlegt wurde. Können Sie am 2. März 2026
     auf Antrag wieder in die Wählerkartei aufgenommen werden?
     **Antwort:** Nein. Nach § 3 Abs 2 lit b des Vorarlberger Wählerkartei-Gesetzes darf die Verlegung höchstens zehn Jahre zurückliegen.
@@ -54,10 +46,14 @@ theorem frage_vlbg_zehn_jahre :
     an das Landesverwaltungsgericht nicht zulässig. Im Burgenland ist das anders geregelt (§ 7 Abs 1 des Burgenländischen Gesetzes). -/
 theorem frage_vlbg_keine_beschwerde : VlbgWKG.beschwerdeZulaessig = Wertung.Wertung.nein := rfl
 
-/-- **Frage:** Bekommt eine Gemeinde in Oberösterreich mit 1 000 am Jahresende erfassten Personen in der Unionsbürger-Wählerevidenz
-    einen Bauschbetrag von 2 180 Euro?
-    **Antwort:** Ja. Nach § 1 der Verordnung beträgt der Bauschbetrag 2,18 Euro je erfasster Person am Jahresende, also 2 180 Euro.
-    Die Verordnung sieht vor, dass die Hälfte der Kosten so ersetzt wird; die Kosten selbst sind im Modell nicht berechnet. -/
-theorem frage_ooe_bauschbetrag : bauschbetragCent 1000 = 218000 := bauschbetrag_tausend
+/-- **Frage:** Die Gemeindewahlbehörde hat Ihnen im Burgenland am 1. September 2026 ihre Entscheidung über Ihren Berichtigungsantrag
+    zugestellt. Bis wann können Sie Beschwerde erheben?
+    **Antwort:** Bis Dienstag, 15. September 2026, also innerhalb von zwei Wochen ab der Zustellung. Die Beschwerde muss schriftlich
+    sein und bei der Gemeindewahlbehörde eingebracht werden. Wer zu spät kommt, verliert das Rechtsmittel (§ 7 Abs 1 Burgenländisches
+    Wählerevidenz-Gesetz). -/
+theorem frage_bgld_beschwerdefrist :
+    BgldWEG.beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = Wertung.Wertung.ja ∧
+    BgldWEG.beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ = Wertung.Wertung.nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.WaehlerevidenzLaender

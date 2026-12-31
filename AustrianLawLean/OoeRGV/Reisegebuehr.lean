@@ -17,6 +17,8 @@ Zitate (wörtlich):
 * **§ 14 Abs 1 Satz 1:** „Für je 24 Stunden der Dienstreise gebührt die volle Tagesgebühr.“
 * **§ 14 Abs 1 Satz 2:** „Bruchteile bis zu drei Stunden bleiben unberücksichtigt.“
 * **§ 14 Abs 1 Satz 3:** „für jede angefangene Stunde“
+* **§ 14 Abs 1 Satz 4:** „Die Tagesgebühr wird nach Kalendertagen abgerechnet“
+* **§ 14 Abs 2:** „Das Ausmaß der anfallenden Tagesgebühr wird einheitlich nach der Gesamtdauer der Dienstreise festgestellt.“
 * **§ 15 Abs 3 Z 2:** „innerhalb einer Fahrzeit von einer Stunde erreicht werden kann“
 * **§ 19 Abs 2 Z 1:** „für die ersten 30 Tage der Dienstzuteilung 100% der Tagesgebühr und der Nächtigungsgebühr nach § 10“
 * **§ 19 Abs 2 Z 2:** „ab dem 31. Tag der Dienstzuteilung 50 % der Tagesgebühr“
@@ -36,12 +38,13 @@ seit 1. Jänner 2025 (Anmerkung: LGBl. Nr. 15/2025); § 15 hat seit 1. Juni 2023
 nennt LGBl. Nr. 79/2024 (nicht gegengeprüft, welche Fassung dort gilt). § 14 gilt seit 1. Oktober 2009 in dieser Fassung, § 19 seit
 1. Jänner 2015. Die Funktionen für Zwölftel und Beträge haben kein Datum; für Reisen vor 2025 sind die Beträge deshalb Eingaben und
 nicht die des § 10, und die Wortlaute vor diesen Tagen sind nicht gelesen. Die Beträge sind Eingaben, weil § 45 Abs 1 die Landesregierung ermächtigt,
-Beträge durch Verordnung anzupassen, auch rückwirkend (§ 45 Abs 3). Verordnungen nach § 45 sind nicht gesucht; wer einen
-Betrag für einen bestimmten Tag braucht, muss die Verordnungen zu § 45 vorher lesen.
+Beträge durch Verordnung anzupassen, auch rückwirkend (§ 45 Abs 3). Kundgemacht sind *LGBl. Nr. 15/2025* (Tages- und Nächtigungsgebühr, in § 10
+eingearbeitet) und *LGBl. Nr. 65/2025* (Kilometergeld). Im Landesgesetzblatt wurde seit 2024 keine spätere Verordnung
+gefunden (Volltextsuche „Reisegebühren“).
 
 ## Rechtsprechung
 
-Am 30. Dezember 2026 im RIS nach dem Titel „Oö. Landes-Reisegebührenvorschrift“ gesucht (Vwgh, Lvwg, Vfgh): kein Rechtssatz zu
+Am 30. Dezember 2026 im RIS nach dem Titel »Oö. Landes-Reisegebührenvorschrift« gesucht (Vwgh, Lvwg, Vfgh): kein Rechtssatz zu
 diesem Gesetz gefunden. Zusätzlich nach den Stichworten ‚Reisegebührenvorschrift‘, ‚Zuteilungsgebühr Dienstzuteilung Landesbediensteter‘,
 ‚Tagesgebühr Nächtigungsgebühr Reisegebühren‘, ‚Reisekostenvergütung Landesbediensteter Oberösterreich‘ und ‚Reiserechnung Frist
 Landesbediensteter‘ (Vwgh, Lvwg, Justiz; Rechtssätze) sowie in den Entscheidungstexten (‚Reisegebührenvorschrift‘, ‚Oö. LRGV‘): jeweils
@@ -53,10 +56,10 @@ auslegt, wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
 * **Lesart, § 14 Abs 1 (Bruchteil nach vollen 24 Stunden):** Die Zwölftel-Regel bezieht sich auf den Rest der Dienstreisedauer
   nach vollen 24 Stunden (Stunden seit dem Beginn). Der Satz „Dauert eine Dienstreise länger als drei Stunden“ wird auf diesen
   Rest bezogen; sonst müsste jede Dienstreise über 24 Stunden mehr als eine volle Tagesgebühr bekommen.
-* **Lesart, § 14 Abs 1 (Kalendertage):** Die Tagesgebühr wird „nach Kalendertagen abgerechnet“, mit höchstens zwölf Zwölfteln je
-  Kalendertag. Das Modell rechnet nicht mit Kalendertagen, weil der Beginn der Dienstreise nicht als Eingabe vorliegt. Die
-  Abweichung kann bis zu einer ganzen Tagesgebühr gehen (Beispiel: 26 Stunden ab 10 Uhr, je Kalendertag höchstens zwölf
-  Zwölftel: 24 Zwölftel, Modell 12). Reste über zwölf Stunden hängen vom Beginn ab; das Modell gibt dafür `none`.
+* **Lesart, § 14 Abs 1 Satz 4 und Abs 2 (Kalendertage und Gesamtdauer):** Das Ausmaß der Tagesgebühr wird „einheitlich nach
+  der Gesamtdauer der Dienstreise festgestellt“ (Abs 2). Die Kalendertage des Abs 1 Satz 4 betreffen die Abrechnung, nicht das
+  Ausmaß; das Modell rechnet deshalb mit der Gesamtdauer. Bei einem Rest über zwölf Stunden nach vollen 24 Stunden gibt es
+  `none`, weil offen ist, wie sich die Höchstzahl von zwölf Zwölfteln je Kalendertag dann auswirkt.
 * **Lesart, § 14 Abs 1 (Schwelle drei Stunden):** Ein Rest von genau 180 Minuten bleibt unberücksichtigt (nicht „länger als drei
   Stunden“); 181 Minuten sind vier angefangene Stunden, also vier Zwölftel.
 * **Lesart, § 1 Abs 4 Z 4 Satz 1 („soweit“):** Ist die ganze Verpflegung unentgeltlich, entfällt die Tagesgebühr. Sind nur einzelne
@@ -163,9 +166,16 @@ def gesetzSatzTagesgebuehr : Stufe → Nat
 /-- § 10 Abs 1 (Fassung im Abruf): Nächtigungsgebühr in Cent, `17,000` Euro für beide Stufen. Eingabe wie oben. -/
 def gesetzSatzNaechtigung : Nat := 1700
 
-/-- § 14 Abs 1: Zwölftel der vollen Tagesgebühr für eine Dienstreise von `dauerMinuten` Minuten (Lesart, siehe Kopf).
+/-- § 14 Abs 1 und 2: Zwölftel der vollen Tagesgebühr für eine Dienstreise von `dauerMinuten` Minuten (Lesart, siehe Kopf).
     Je volle 24 Stunden zwölf Zwölftel; der Rest nach den vollen 24 Stunden: bis 180 Minuten nichts, darüber je angefangene
-    Stunde ein Zwölftel (bis 720 Minuten, also höchstens zwölf Zwölftel). Ein Rest über zwölf Stunden hängt vom Beginn ab: `none`. -/
+    Stunde ein Zwölftel (bis 720 Minuten, also höchstens zwölf Zwölftel). Ein Rest über zwölf Stunden ist wegen der Höchstzahl je Kalendertag offen: `none`.
+    @key 10000426/p14/abs1/satz1
+    @key 10000426/p14/abs1/satz2
+    @key 10000426/p14/abs1/satz3
+    @key 10000426/p14/abs1/satz4
+    @nicht-modelliert 10000426/p14/abs1/satz5: Anmerkung des RIS (Fundstelle).
+    @nicht-modelliert 10000426/p14/abs1/satz6: Anmerkung des RIS (Fundstelle).
+    @key 10000426/p14/abs2 -/
 def zwoelftel (dauerMinuten : Nat) : Option Nat :=
   if dauerMinuten % 1440 ≤ 180 then some (12 * (dauerMinuten / 1440))
   else if dauerMinuten % 1440 ≤ 720 then

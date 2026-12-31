@@ -1,3 +1,4 @@
+import AustrianLawLean.StmkBSG.Bestellfrist
 import AustrianLawLean.StmkBSG.Einwand
 import AustrianLawLean.StmkBSG.Aufzeichnungen
 import AustrianLawLean.StmkBSG.Sanitaer
@@ -39,9 +40,12 @@ theorem frage_stmk_einwand :
 
 /-- **Frage:** Sie und vier weitere der zehn Bediensteten Ihrer Dienststelle in der Steiermark verlangen, die
 Sicherheitsvertrauensperson abzuberufen. Muss das geschehen?
-    **Antwort:** Ja. Verlangt es mindestens die Hälfte der Bediensteten, ist abzuberufen (§ 9 Abs 3 Stmk BSG). -/
-theorem frage_stmk_abberufung : Abberufung.pflichtZurAbberufung ⟨2027, 2, 1⟩ false 10 5 = some .ja := by
-  decide
+    **Antwort:** Ja. Verlangt es mindestens die Hälfte der Bediensteten, ist abzuberufen (§ 9 Abs 3 Stmk BSG). Die Nachbesetzung muss
+    binnen acht Wochen erfolgen (§ 12 der Bedienstetenschutz-Verordnung, LGBl. Nr. 35/2004). -/
+theorem frage_stmk_abberufung :
+    Abberufung.pflichtZurAbberufung ⟨2027, 2, 1⟩ false 10 5 = some .ja ∧
+    Bestellfrist.fristgerecht ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
+  decide +kernel
 
 /-- **Frage:** In Ihrer Landesdienststelle in der Steiermark ist nach einem Dienstunfall jemand vier Kalendertage arbeitsunfähig; der Unfall
 wird am 1. März 2027 aufgezeichnet.

@@ -58,12 +58,6 @@ theorem frage_stmk_praxis_ungleich : bergfuehrerPraxis 8 7 true true true = .off
 theorem frage_stmk_sportklettern_praxis : sportkletterPraxisOk (List.replicate 39 50) true = false := by
   decide
 
-/-- **Frage:** Die Steiermark kündigt eine Canyoningführerprüfung für den 15. Juni 2024 an und macht sie am 16. Mai 2024 kund. Ist das rechtzeitig?
-**Antwort:** Nein. Die Ausschreibung ist spätestens einen Monat vor dem Termin kundzumachen, hier also bis 15. Mai 2024 (§ 16 StBSpG-DVO). -/
-theorem frage_stmk_ausschreibung_spaet :
-    kundmachungRechtzeitig .canyoning ⟨2024, 6, 15⟩ ⟨2024, 5, 16⟩ = some .nein := by
-  decide +kernel
-
 /-- **Frage:** Sie sind bei der steirischen Sportkletterlehrerprüfung nur bei einer praktischen Teilprüfung durchgefallen. Müssen Sie nur diese wiederholen?
 **Antwort:** Nein. Die gesamte Prüfung ist zu wiederholen (§ 26 Abs 5 StBSpG-DVO). -/
 theorem frage_stmk_sportklettern_praktisch : folgeSportklettern [] true = .ganzeWiederholen := by

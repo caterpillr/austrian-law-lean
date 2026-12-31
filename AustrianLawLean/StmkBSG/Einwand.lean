@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Steiermärkisches Bedienstetenschutzgesetz 2000: Einwand gegen die Bestellung von Sicherheitsvertrauenspersonen (§ 9 Abs 1)
@@ -24,7 +25,7 @@ Sicherheitsvertrauenspersonen bedarf der Zustimmung der Dienststellenpersonalver
 
 Lesarten (das Gesetz sagt dazu nichts):
 * Gezählt werden nur Einwände, die binnen der vier Wochen erhoben wurden (`fristgerechteEinwaende`); ein späterer Einwand zählt nicht.
-  Das Ende der vier Wochen rechnet das Modell nicht.
+  `einwandRechtzeitig` rechnet das Ende der vier Wochen.
 * Die Person, für die die Bestellung gilt, fällt unter das Gesetz (`Geltungsbereich.erfasst`).
 * Die Zahl der Bediensteten ist die Zahl der Bediensteten der Dienststelle, für die die Person bestellt werden soll (Annahme).
 * Die vier Wochen laufen ab der Information nach Satz 2 (Lesart; der Text nennt keinen Anfang).
@@ -32,8 +33,8 @@ Lesarten (das Gesetz sagt dazu nichts):
 Umkehrschluss: Der Satz sagt: Wer die Hälfte erreicht, muss eine andere Person bestellen. Er sagt nicht, dass die
 Bestellung bei weniger Einwänden bestehen bleibt; darum gibt die Funktion dort `offen` (nicht `nein`).
 
-Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach „Bedienstetenschutz“ (VwGH, VfGH, LVwG) und „Steiermärkisches
-Bedienstetenschutzgesetz“ (Justiz) ergaben keine Treffer. Die Rechtsprechung zu dieser Bestimmung ist nicht gefunden.
+Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach »Bedienstetenschutz« (VwGH, VfGH, LVwG) und »Steiermärkisches
+Bedienstetenschutzgesetz« (Justiz) ergaben keine Treffer. Die Rechtsprechung zu dieser Bestimmung ist nicht gefunden.
 
 ## Geltungsbeginn
 
@@ -48,13 +49,13 @@ Wortlaut von Abs 1 Satz 3; die Fassung seit 2010 ändert an diesem Satz nichts.
 
 ## Nicht modelliert
 
-* § 9 Abs 1 Satz 2 (Information aller Bediensteten als Anlass der Frist) und der Lauf der vier Wochen.
+* § 9 Abs 1 Satz 2 (Information aller Bediensteten als Anlass der Frist): die Zustellung der Information ist Eingabe.
 * § 9 Abs 2 Satz 1 (nach Möglichkeit ein Mitglied der Personalvertretung; Sollvorschrift ohne genannte Rechtsfolge).
 * § 9 Abs 3 steht im Modul `Abberufung`.
 * § 9 Abs 4 (Rechte der einzelnen Bediensteten, wenn keine Sicherheitsvertrauensperson bestellt wird) und § 10.
 -/
 
--- Modultabelle: § 9 Abs 1 und 2 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`, `bestellungZulaessig`
+-- Modultabelle: § 9 Abs 1 und 2 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`, `bestellungZulaessig`, `einwandRechtzeitig`
 
 namespace AustrianLawLean.StmkBSG.Einwand
 
@@ -62,6 +63,19 @@ open AustrianLawLean.Grundlagen
 
 /-- Inkrafttreten des Gesetzes (§ 66 Abs 1): der 1. Mai 2000. -/
 def geltungsbeginn : Datum := ⟨2000, 5, 1⟩
+
+/-- § 9 Abs 1 Satz 3: Ist ein Einwand am Tag `einwand` binnen vier Wochen erhoben? Lesart: die Frist läuft ab der Information der
+Bediensteten (`information`). Ob ein freies Ende rückt, sagt das Gesetz nicht: zwischen dem rechnerischen und dem verschobenen Tag
+`offen`.
+
+@key 20000224/p9/abs1/satz3 -/
+def einwandRechtzeitig (information einwand : Datum) : Wertung.Wertung :=
+  Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage information 28) einwand
+
+/-- Vier Wochen nach der Information am 2. März 2027 (ein Dienstag) enden am 30. März: am 30. März rechtzeitig, am 31. März verspätet. -/
+theorem einwand_grenze :
+    einwandRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = .ja ∧ einwandRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = .nein := by
+  decide +kernel
 
 /-- § 9 Abs 1 Satz 3: „mindestens die Hälfte der Bediensteten“, also `bedienstete ≤ 2 * einwaende`. -/
 def halbeErreicht (bedienstete einwaende : Nat) : Bool := decide (bedienstete ≤ 2 * einwaende)
