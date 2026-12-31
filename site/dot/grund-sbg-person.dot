@@ -1,0 +1,33 @@
+digraph "Salzburg: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) Ausländer und nicht gleich-\ngestellt? (Gleichgestellt: EU-/EWR-\nFreiheiten, Staatsvertrag)", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) Ausländer und nicht gleich- gestellt? (Gleichgestellt: EU-/EWR- Freiheiten, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#dbe9f7"];
+  "afam" [label="Sind Sie Ehegatte, eingetr. Partner,\nKind, Eltern, Großeltern oder Nachkomme\ndavon, Stief-, Wahl- oder Pflegekind\n(auch als deren Partner)?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Sind Sie Ehegatte, eingetr. Partner, Kind, Eltern, Großeltern oder Nachkomme davon, Stief-, Wahl- oder Pflegekind (auch als deren Partner)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#f2f2f2"];
+  "apartner" [label="Erwerben Sie gemeinsam mit Ehegatten\noder eingetragenem Partner, der Öster-\nreicher (oder gleichgestellt) ist?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Erwerben Sie gemeinsam mit Ehegatten oder eingetragenem Partner, der Öster- reicher (oder gleichgestellt) ist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#f2f2f2"];
+  "asch" [label="Binnen 2 Jahren nach Scheidung, zwischen\nden früheren Partnern, zur Aufteilung?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Binnen 2 Jahren nach Scheidung, zwischen den früheren Partnern, zur Aufteilung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#f2f2f2"];
+  "amit" [label="Zwischen Miteigentümern, und Sie erwerben\nnicht als Wohnungseigentümer (Ausnahmen\nfür Partner und bis 10 %)?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Zwischen Miteigentümern, und Sie erwerben nicht als Wohnungseigentümer (Ausnahmen für Partner und bis 10 %)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#f2f2f2"];
+  "amiete" [label="Miete für Ausbildung oder Beruf, Miete\nbis 6 Monate (zusammengezählt), oder eine\nandere Ausnahme der Tabelle, und ihre\nBedingung ist erfüllt?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Miete für Ausbildung oder Beruf, Miete bis 6 Monate (zusammengezählt), oder eine andere Ausnahme der Tabelle, und ihre Bedingung ist erfüllt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#f2f2f2"];
+  "beruf" [label="Wird es Ihr Hauptwohnsitz für die Arbeit\nhier oder den Ruhestand danach (auch\nfür nahe Angehörige)?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Wird es Ihr Hauptwohnsitz für die Arbeit hier oder den Ruhestand danach (auch für nahe Angehörige)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029604/LSB40029604.html", fillcolor="#f2f2f2"];
+  "weiter" [label="Weiter mit dem Bild\n‚Welcher Grund?‘", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Weiter mit dem Bild ‚Welcher Grund?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-anzeige" [label="Anzeige an die Grundverkehrsbehörde\nbinnen 3 Monaten ab Vertrag, mit Frist\nfür die Nutzung. Die Behörde kann die\nBestätigung versagen. Regeln für Feld\nund Bauland gelten daneben.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Anzeige an die Grundverkehrsbehörde binnen 3 Monaten ab Vertrag, mit Frist für die Nutzung. Die Behörde kann die Bestätigung versagen. Regeln für Feld und Bauland gelten daneben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029604/LSB40029604.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-zust" [label="Zustimmung nötig. Antrag binnen 3\nMonaten ab Vertrag. Bei Feld oder\nBauland gelten deren Regeln dazu.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.auslaender24", tooltip="Zustimmung nötig. Antrag binnen 3 Monaten ab Vertrag. Bei Feld oder Bauland gelten deren Regeln dazu.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029602/LSB40029602.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Bringen Sie binnen 3 Monaten\nab Vertrag den Antrag oder die Anzeige\nbei der Grundverkehrsbehörde ein.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Offen: Bringen Sie binnen 3 Monaten ab Vertrag den Antrag oder die Anzeige bei der Grundverkehrsbehörde ein. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "afam" [label="ja"];
+  "afam" -> "weiter" [label="ja"];
+  "afam" -> "apartner" [label="nein"];
+  "apartner" -> "weiter" [label="ja"];
+  "apartner" -> "asch" [label="nein"];
+  "asch" -> "weiter" [label="ja"];
+  "asch" -> "amit" [label="nein"];
+  "amit" -> "weiter" [label="ja"];
+  "amit" -> "amiete" [label="nein"];
+  "amiete" -> "weiter" [label="ja"];
+  "amiete" -> "beruf" [label="nein"];
+  "beruf" -> "ausl-anzeige" [label="ja"];
+  "beruf" -> "ausl-zust" [label="nein"];
+  "beruf" -> "offen" [label="weiß nicht"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}

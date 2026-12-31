@@ -1,0 +1,20 @@
+digraph "Kärnten: Was bekommen Sie?\nUnsicher? Antrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kärnten: Was bekommen Sie?\nUnsicher? Antrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.Art", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#dbe9f7"];
+  "miete" [label="Pacht von Feld oder Wald: insgesamt über\n2 ha oder mit Hofgebäude? Oder mieten\noder pachten Sie als Ausländer über\n3 Jahre (Verträge zusammengerechnet)\noder wie ein Eigentümer?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.artPflichtig", tooltip="Pacht von Feld oder Wald: insgesamt über 2 ha oder mit Hofgebäude? Oder mieten oder pachten Sie als Ausländer über 3 Jahre (Verträge zusammengerechnet) oder wie ein Eigentümer?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.artPflichtig", tooltip="Keine Genehmigung nach diesem Gesetz für diese Miete oder Pacht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 4 Wochen ab Vertrag\nbei der Bezirksverwaltungsbehörde.\nFrist vorbei? Sofort nachholen: Strafe\nmöglich, nach 2 Jahren unwirksam.", URL="docs/AustrianLawLean/KGVG/Verfahren.html#AustrianLawLean.KGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Antrag binnen 4 Wochen ab Vertrag bei der Bezirksverwaltungsbehörde. Frist vorbei? Sofort nachholen: Strafe möglich, nach 2 Jahren unwirksam.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016620/LKT40016620.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben" [label="Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Keine Genehmigung nach diesem Gesetz: Es regelt Geschäfte unter Lebenden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "miete" [label="nur Miete\noder Pacht"];
+  "miete" -> "person" [label="ja"];
+  "miete" -> "miete-frei" [label="nein"];
+  "miete" -> "offen" [label="weiß nicht"];
+  "was" -> "erben" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}

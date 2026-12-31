@@ -90,7 +90,8 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BgldJagdG/Fuetterung.lean",
-        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean",
+        "AustrianLawLean/Fragen/DiagrammWildschaden.lean"
       ]
     },
     {
@@ -132,7 +133,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean",
+        "AustrianLawLean/Fragen/DiagrammWildschaden.lean"
       ]
     },
     {

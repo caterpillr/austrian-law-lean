@@ -1412,6 +1412,7 @@ import AustrianLawLean.BgldWFG.Rueckforderung
 import AustrianLawLean.BgldWFG.Uebernahme
 import AustrianLawLean.BglGVG.Auslaender
 import AustrianLawLean.BglGVG.Ausnahmen
+import AustrianLawLean.BglGVG.DiagrammKauf
 import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
@@ -2588,6 +2589,7 @@ import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.ChancengleichheitLaender
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
+import AustrianLawLean.Fragen.DiagrammWildschaden
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
 import AustrianLawLean.Fragen.DienstleistungBerufe
 import AustrianLawLean.Fragen.Dienstleistungsscheck
@@ -3886,6 +3888,7 @@ import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.Geregelt
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.Gremienbeschluss
+import AustrianLawLean.Grundlagen.Grunderwerb
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.GrundverkehrNeutermin
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
@@ -4449,6 +4452,7 @@ import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGrvG.Gesetz
 import AustrianLawLean.KGVG.Auslaender
 import AustrianLawLean.KGVG.Ausnahmen
+import AustrianLawLean.KGVG.DiagrammKauf
 import AustrianLawLean.KGVG.Erwerber
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
@@ -5141,6 +5145,7 @@ import AustrianLawLean.NOeGrvG.Gesetz
 import AustrianLawLean.NOeGRWO.Wahlrecht
 import AustrianLawLean.NoeGVG.Auslaender
 import AustrianLawLean.NoeGVG.Ausnahmen
+import AustrianLawLean.NoeGVG.DiagrammKauf
 import AustrianLawLean.NoeGVG.Erwerber
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
@@ -5334,6 +5339,7 @@ import AustrianLawLean.OoeGO.Vorstandswahl
 import AustrianLawLean.OOeGrvG.Gesetz
 import AustrianLawLean.OoeGVG.Auslaender
 import AustrianLawLean.OoeGVG.Ausnahmen
+import AustrianLawLean.OoeGVG.DiagrammKauf
 import AustrianLawLean.OoeGVG.Erwerber
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
@@ -5685,6 +5691,8 @@ import AustrianLawLean.SbgGVBG.Verbrauch
 import AustrianLawLean.SbgGVBG.Vorrueckung
 import AustrianLawLean.SbgGVBG.Wohnung
 import AustrianLawLean.SbgGVBG.Zulagen
+import AustrianLawLean.SbgGVG.Bauland
+import AustrianLawLean.SbgGVG.DiagrammKauf
 import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
@@ -6234,6 +6242,8 @@ import AustrianLawLean.StmkGVBG.Teilzeit
 import AustrianLawLean.StmkGVBG.Urlaub
 import AustrianLawLean.StmkGVBG.Verbrauch
 import AustrianLawLean.StmkGVBG.Zulagen
+import AustrianLawLean.StmkGVG.Bauland
+import AustrianLawLean.StmkGVG.DiagrammKauf
 import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
@@ -6686,6 +6696,7 @@ import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
 import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TEG.VerschollenheitAllaussagen
+import AustrianLawLean.TGVG.DiagrammKauf
 import AustrianLawLean.TGVG.Erwerber
 import AustrianLawLean.TGVG.Fristen
 import AustrianLawLean.TGVG.Geltung
@@ -7505,6 +7516,7 @@ import AustrianLawLean.VGG.Geltungsbereich
 import AustrianLawLean.VGG.Mangel
 import AustrianLawLean.VGG.Rueckgriff
 import AustrianLawLean.VGG.Zwingend
+import AustrianLawLean.VGVG.DiagrammKauf
 import AustrianLawLean.VGVG.Genehmigung
 import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
@@ -7768,6 +7780,8 @@ import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WohnInsG.Kern
 import AustrianLawLean.WrAG.Schutzfrist
+import AustrianLawLean.WrAGEG.DiagrammKauf
+import AustrianLawLean.WrAGEG.Genehmigung
 import AustrianLawLean.WrAufzG.Betrieb
 import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.WrAufzG.Sicherheitspruefung

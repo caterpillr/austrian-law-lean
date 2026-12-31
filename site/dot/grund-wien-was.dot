@@ -1,0 +1,20 @@
+digraph "Wien: Was bekommen Sie?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wien: Was bekommen Sie?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.Art", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012922/LWI40012922.html", fillcolor="#dbe9f7"];
+  "buch" [label="Soll die Miete oder Pacht ins\nGrundbuch eingetragen werden?", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.artErfasst", tooltip="Soll die Miete oder Pacht ins Grundbuch eingetragen werden?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012922/LWI40012922.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.genehmigungNoetig", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012922/LWI40012922.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Genehmigung: Eine Miete ohne\nGrundbuch ist nicht erfasst.", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.artErfasst", tooltip="Keine Genehmigung: Eine Miete ohne Grundbuch ist nicht erfasst.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012922/LWI40012922.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beantragen Sie beim Magistrat\ndie Genehmigung oder die Bestätigung,\ndass keine nötig ist.", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.genehmigungNoetig", tooltip="Offen: Beantragen Sie beim Magistrat die Genehmigung oder die Bestätigung, dass keine nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012924/LWI40012924.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben" [label="Keine Genehmigung: Das Gesetz gilt\nfür Erwerbe unter Lebenden.", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.genehmigungNoetig", tooltip="Keine Genehmigung: Das Gesetz gilt für Erwerbe unter Lebenden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012922/LWI40012922.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "buch" [label="nur Miete\noder Pacht"];
+  "buch" -> "person" [label="ja"];
+  "buch" -> "miete-frei" [label="nein"];
+  "buch" -> "offen" [label="weiß nicht"];
+  "was" -> "erben" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}

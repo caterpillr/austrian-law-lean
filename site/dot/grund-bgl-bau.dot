@@ -1,0 +1,34 @@
+digraph "Burgenland: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nErklärung binnen 3 Monaten ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Burgenland: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nErklärung binnen 3 Monaten ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Ist es Baugrund (Bauland oder bebautes Wohngrundstück)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#dbe9f7"];
+  "vorbehalt" [label="Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.freizeitAnteilErfuellt", tooltip="Liegt es in einer Vorbehaltsgemeinde (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007701/LBG40007701.html", fillcolor="#f2f2f2"];
+  "erklfam" [label="Von nahen Angehörigen (Liste auf der\nSeite)?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Von nahen Angehörigen (Liste auf der Seite)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#f2f2f2"];
+  "erkltrennung" [label="Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Aufteilung nach Scheidung oder Trennung zwischen den früheren Partnern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#f2f2f2"];
+  "erklmiteig" [label="Sind Sie schon Miteigentümerin oder\nMiteigentümer?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Sind Sie schon Miteigentümerin oder Miteigentümer?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#f2f2f2"];
+  "erklgebiet" [label="Baugebiet für Erholungs- oder Fremden-\nverkehrseinrichtungen, oder in den letzten\n5 Jahren als Freizeitwohnsitz genutzt?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Baugebiet für Erholungs- oder Fremden- verkehrseinrichtungen, oder in den letzten 5 Jahren als Freizeitwohnsitz genutzt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#f2f2f2"];
+  "erklsonst" [label="Öffentlicher Zweck (bestätigt) oder\nLiegenschaftsteilung (§§ 13 bis 22\nLiegTeilG)?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Öffentlicher Zweck (bestätigt) oder Liegenschaftsteilung (§§ 13 bis 22 LiegTeilG)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#f2f2f2"];
+  "erkl-frei" [label="Keine Erklärung nötig. Bestätigung\nauf Antrag bei der\nGrundverkehrsbehörde.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Keine Erklärung nötig. Bestätigung auf Antrag bei der Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#d0d0d0", peripheries=2];
+  "erkl" [label="Erklärung: kein Freizeitwohnsitz.\nBinnen 3 Monaten ab Vertrag an Behörde\noder Gemeinde, vorher kein Eintrag.\nBei öffentlichem Interesse kann die\nBehörde davon befreien.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.binnenDreiMonaten", tooltip="Erklärung: kein Freizeitwohnsitz. Binnen 3 Monaten ab Vertrag an Behörde oder Gemeinde, vorher kein Eintrag. Bei öffentlichem Interesse kann die Behörde davon befreien.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau-ohne" [label="Baugrund außerhalb einer\nVorbehaltsgemeinde: keine Genehmigung\nund keine Erklärung.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Baugrund außerhalb einer Vorbehaltsgemeinde: keine Genehmigung und keine Erklärung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag oder Erklärung binnen\n3 Monaten ab Vertrag einbringen und\nbestätigen lassen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.binnenDreiMonaten", tooltip="Offen: Antrag oder Erklärung binnen 3 Monaten ab Vertrag einbringen und bestätigen lassen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Nach diesem Gesetz keine\nGenehmigung und keine Erklärung.", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Nach diesem Gesetz keine Genehmigung und keine Erklärung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "vorbehalt" [label="ja"];
+  "vorbehalt" -> "erklfam" [label="ja"];
+  "erklfam" -> "erkl-frei" [label="ja"];
+  "erklfam" -> "erkltrennung" [label="nein"];
+  "erkltrennung" -> "erkl-frei" [label="ja"];
+  "erkltrennung" -> "erklmiteig" [label="nein"];
+  "erklmiteig" -> "erkl-frei" [label="ja"];
+  "erklmiteig" -> "erklgebiet" [label="nein"];
+  "erklgebiet" -> "erkl-frei" [label="ja"];
+  "erklgebiet" -> "erklsonst" [label="nein"];
+  "erklsonst" -> "erkl-frei" [label="ja"];
+  "erklsonst" -> "erkl" [label="nein"];
+  "vorbehalt" -> "bau-ohne" [label="nein"];
+  "vorbehalt" -> "offen" [label="weiß nicht"];
+  "bau" -> "ohne" [label="nein"];
+  "bau" -> "offen" [label="weiß nicht"];
+}
