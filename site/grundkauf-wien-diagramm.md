@@ -29,4 +29,4 @@ Die Versteigerung im Einzelnen, Strafen und Datenschutz.
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/WrAGEG/DiagrammKauf.lean) vergleichen die Weiche des Bildes mit dem Modell. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/WrAGEG/DiagrammKauf.lean) vergleichen die Weiche des Bildes mit dem Modell. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

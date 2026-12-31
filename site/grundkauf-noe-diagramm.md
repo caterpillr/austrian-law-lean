@@ -49,10 +49,12 @@ In Niederösterreich braucht Land- und Forstgrund eine Genehmigung. Ausländer b
 * **Vorzeitig nutzen** ist verboten und kann ein Nutzungsverbot bringen.
 * **Bauland** hat für Österreicher und Gleichgestellte keine eigene Regel.
 
+Keine Pflicht hier heißt nicht frei nutzbar: Widmung, Baurecht und Regeln zum Zweitwohnsitz gelten trotzdem.
+
 ## Nicht im Baum
 
 Ob die Genehmigung erteilt wird, die Kundmachung und Interessenten. Umgehungsgeschäfte zählen wie das umgangene Geschäft. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/NoeGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht samt den Flächengrenzen, die Ausländerregel und die Frist von drei Monaten. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/NoeGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund und die Ausländerregel. Die Frist von drei Monaten ist nur am Modell geprüft, nicht am Bild. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

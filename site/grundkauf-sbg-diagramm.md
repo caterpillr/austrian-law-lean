@@ -70,4 +70,4 @@ Ob zugestimmt wird und bis wann Sie den Grund nutzen müssen. Die Erklärungen z
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/SbgGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell für Land und Forst, Anzeige, Selbsterklärung, Ausländer und Erwerb von Todes wegen. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/SbgGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell für Land und Forst, Anzeige, Selbsterklärung, Ausländer und Erwerb von Todes wegen. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

@@ -63,4 +63,4 @@ Ob genehmigt wird, die Kundmachung für Nichtlandwirte (§ 5), Anteile an Firmen
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/VGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Land- und Forstpflicht, Ausländerregel und Bebauungserklärung. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/VGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Land- und Forstpflicht, Ausländerregel und Bebauungserklärung. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

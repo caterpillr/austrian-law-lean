@@ -50,4 +50,4 @@ Ob genehmigt wird, die Liste der Gemeinden und das Verfahren nach einem Erbfall 
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/StmkGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund (Eigentum), die Erklärung für Bauland und die Ausländerregel. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/StmkGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund (Eigentum), die Erklärung für Bauland und die Ausländerregel. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

@@ -57,4 +57,4 @@ Ob genehmigt wird, Teilungen, Sacheinlagen und Gesellschaftsanteile. Bei Mieten 
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/TGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Land- und Forstpflicht, Bauland- und Freizeitwohnsitzerklärung und Ausländerregel. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/TGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Land- und Forstpflicht, Bauland- und Freizeitwohnsitzerklärung und Ausländerregel. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

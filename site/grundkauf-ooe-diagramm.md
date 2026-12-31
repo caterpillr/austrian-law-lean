@@ -49,10 +49,12 @@ Beim **Freizeitwohnsitz im Vorbehaltsgebiet** (§ 7 Abs 2) sind frei: Widmung Zw
 * **Ausländer.** EU-Bürger sind nicht betroffen. Bei einem Freizeitwohnsitz gilt das für EWR-Personen nur, wenn sie hier als Arbeitnehmer oder selbstständig wohnen.
 * **Ohne Genehmigung** darf der Vertrag nicht ausgeübt werden. Wird sie versagt, ist er unwirksam (§ 15).
 
+Keine Pflicht hier heißt nicht frei nutzbar: Widmung, Baurecht und Regeln zum Zweitwohnsitz gelten trotzdem.
+
 ## Nicht im Baum
 
 Ob genehmigt wird. Die Gründe für die Versagung ändern sich zum 1. Jänner 2027 (LGBl. Nr. 62/2026), die Pflicht und die Frist nicht. Anteile an Gesellschaften. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/OoeGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund, das Verbot für Freizeitwohnsitze, die Ausländerregel und die Frist von vier Wochen. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/OoeGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund, das Verbot für Freizeitwohnsitze und die Ausländerregel. Die Frist von vier Wochen ist nur am Modell geprüft, nicht am Bild. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

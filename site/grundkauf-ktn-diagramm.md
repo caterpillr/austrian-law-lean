@@ -42,4 +42,4 @@ Ob genehmigt wird, Interessenten, Pfandrechte, Gesellschaftsanteile und Mitbenü
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/KGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund, die enge Familienausnahme, die Ausländerregel und die Frist von vier Wochen. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/KGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht bei Land- und Forstgrund, die enge Familienausnahme und die Ausländerregel. Die Frist von vier Wochen ist nur am Modell geprüft, nicht am Bild. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.

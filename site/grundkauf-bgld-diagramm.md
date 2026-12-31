@@ -50,4 +50,4 @@ Ob die Genehmigung erteilt wird. Welche Gemeinden Vorbehaltsgemeinden sind, steh
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/BglGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht für Land- und Forstgrund, Ausländerregel, Ausnahmen von der Erklärung und die Frist von drei Monaten. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/BglGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht für Land- und Forstgrund, die Ausländerregel und die Ausnahmen von der Erklärung. Die Frist von drei Monaten ist nur am Modell geprüft, nicht am Bild. Nicht bewiesen ist, dass die Texte in Fragen und Kästen samt Flächen und Fristen das Gesetz richtig wiedergeben.
