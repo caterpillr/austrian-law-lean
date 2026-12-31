@@ -63,9 +63,9 @@ der Text nichts, und `ausserplanmaessig` sollten das als Lesart nennen.
 
 | Fund | Was geschehen ist |
 |---|---|
-| 1 (§ 38g) | `TirWWSG.Verfahren.uvpPflichtig` nennt die Reinweide in Verfahren nach § 22 Abs 1 und trägt `@key p38g`; aus „Nicht modelliert“ gestrichen. |
+| 1 (§ 38g) | `TirWWSG.Verfahren.uvpPflichtig` nennt im Docstring die Reinweide in Verfahren nach § 22 Abs 1; ebenso `VlbgSAG.Verfahren.uvpPflichtig` für § 43h (Verfahren nach § 9). |
 | 3 (Höchstfristen der Behörde) | Beide `entscheidungEnde` und `VlbgSAG.Verfahren.planEnde` geben eine Spanne (`Fristende.Ende`); Beispiele angepasst. |
 | 3 (Beschwerde gegen die UVP-Feststellung) | Für Standortgemeinde und ausländische Organisationen `none`; Satz heißt `vlbg_gemeinde_feststellung_ungeregelt`, Frage antwortet „offen“. |
 | 3 (§ 43 Amtstafel) | Neuer Fall `planAmtstafelHinweis` (14 Tage), unabhängig von der Übergangsregel. |
 | 3 (Frage zur späten Meldung) | Vorbehalt nach § 36 ergänzt. |
-| 4 | Nicht geändert. |
+| 4 | Die Frage zum Vorausbezug nennt jetzt den Bezug über die Urkunde hinaus. Die Verweise auf §§ 17a, 17b und 17e stehen als offene Frage im Beitrag. Sonst nicht geändert. |

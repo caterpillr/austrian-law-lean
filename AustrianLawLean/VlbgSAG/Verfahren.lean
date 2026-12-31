@@ -86,7 +86,8 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 * § 46 Abs 2 (Reichsforstgesetz), die Verjährung nach § 31 VStG und die Strafe für Taten vor dem 16. Juli 2025.
 * § 43 Abs 1 Satz 1 und Abs 2 bis 7 (Erhebungen, Hauptverhandlung, Übereinkommen, Haupturkunde).
 * § 26 Abs 2 und 3 (außerordentliche Bezüge), § 43a Abs 1 und 3, § 43b Abs 1 und 5, § 43c Abs 1 und 2, § 43d Abs 3, 4, 7 und 8,
-  § 43e, § 43f Abs 1 Satz 2 und 3, Abs 2 und 3, § 43g Abs 2, § 43h.
+  § 43e, § 43f Abs 1 Satz 2 und 3, Abs 2 und 3, § 43g Abs 2. § 43h (sinngemäße Geltung bei der Schaffung von Reinweide nach § 9) steht nur im
+  Docstring von `uvpPflichtig`; die übrigen Funktionen unterscheiden die Verfahrensarten nicht.
 * Der Zeitpunkt, ab dem die Akteneinsicht zu gewähren ist (§ 43b Abs 4 Satz 3, § 43f Abs 4 Satz 3).
 
 Keine Rechtsauskunft. Siehe README.
@@ -123,6 +124,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 @nicht-modelliert p43c/abs1: Inhalt der Erklärung.
 @nicht-modelliert p43c/abs2: Übermittlung an mitwirkende Behörden.
 @nicht-modelliert p43c/abs3/satz1: Übermittlung an Naturschutzanwalt und Gemeinde.
+@nicht-modelliert p43c/abs3/satz3: Fassungsvermerk des RIS, kein Normtext.
 @nicht-modelliert p43d/abs1: Übermittlung an die Gemeinde.
 @nicht-modelliert p43d/abs2/satz2-3: Stellungnahmen und Inhalt der Veröffentlichung.
 @nicht-modelliert p43d/abs2/lita: Inhalt des Hinweises.
@@ -173,8 +175,10 @@ theorem vlbg_plan_drei_jahre :
     planEnde ⟨2025, 7, 16⟩ = some (.offen (Datum.toTag ⟨2028, 7, 16⟩) (Datum.toTag ⟨2028, 7, 17⟩)) ∧ planEnde ⟨2025, 7, 15⟩ = none := by
   decide +kernel
 
-/-- § 43a Abs 2 Satz 1: Braucht die Trennung von Wald und Weide eine Umweltverträglichkeitsprüfung? `flaecheQm`: zusammenhängende
-Rodungsfläche zur Schaffung reiner Weide in Quadratmetern. @key p43a/abs2/satz1 -/
+/-- § 43a Abs 2 Satz 1: Braucht die Trennung von Wald und Weide eine Umweltverträglichkeitsprüfung? `rodungReineWeide`: Rodung zur
+Schaffung reiner Weide in einem Neuregulierungs- oder Regulierungsverfahren oder, weil die §§ 43a bis 43g dafür sinngemäß gelten
+(§ 43h), Schaffung von Reinweide in einem Verfahren nach § 9; `flaecheQm`: zusammenhängende Rodungsfläche in Quadratmetern.
+@key p43a/abs2/satz1 -/
 def uvpPflichtig (stichtag : Datum) (rodungReineWeide : Bool) (flaecheQm : Nat) : Option Bool :=
   if Datum.lt stichtag fassungBeginn then none else some (rodungReineWeide && decide (200000 < flaecheQm))
 

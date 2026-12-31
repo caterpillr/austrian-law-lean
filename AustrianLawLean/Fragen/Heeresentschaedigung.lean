@@ -11,7 +11,7 @@ namespace AustrianLawLean.Fragen.Heeresentschaedigung
 
 open AustrianLawLean.HEG.Dienstbeschaedigung AustrianLawLean.HEG.Ueberleitung
 
-/-- **Frage:** Sie leisten in Österreich den Präsenzdienst und verunglücken auf dem Heimweg nach dem Ausgang. Kann das als
+/-- **Frage:** Sie leisten in Österreich den Präsenzdienst und verunglücken während eines Ausgangs auf dem Weg nach Hause. Kann das als
     Dienstbeschädigung zählen?
     **Antwort:** Ja. Der Weg zwischen der Wohnung und dem Ort der militärischen Dienstleistung beim Ausgang ist erfasst, auch in einer
     Fahrgemeinschaft, wenn die Regeln über Arbeitsunfälle erfüllt sind (§ 1 Abs 3 Z 6 und 12 Heeresentschädigungsgesetz). -/

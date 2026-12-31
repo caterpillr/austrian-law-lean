@@ -21,8 +21,8 @@ theorem frage_tir_spaete_meldung :
     AustrianLawLean.TirWWSG.Holzbezug.meldeFolge ⟨2026, 6, 1⟩ ⟨2026, 10, 1⟩ = some .beweislastUndAbzug := by
   decide +kernel
 
-/-- **Frage:** Sie kaufen in Tirol ein Gut mit Holzbezugsrecht. Der Vorgänger hat Holz für 30 Jahre im Voraus bezogen, im Grundbuch
-steht davon nichts. Kann man Ihnen alle 30 Jahre entgegenhalten?
+/-- **Frage:** Sie kaufen in Tirol ein Gut mit Holzbezugsrecht. Der Vorgänger hat Holz für 30 Jahre im Voraus bezogen, mehr
+als die Urkunde erlaubt, und im Grundbuch steht davon nichts. Kann man Ihnen alle 30 Jahre entgegenhalten?
     **Antwort:** Nein, ohne Eintrag im Grundbuch höchstens 20 Jahre (§ 33 Abs 1 Wald- und Weideservitutengesetz). -/
 theorem frage_tir_vorausbezug :
     AustrianLawLean.TirWWSG.Holzbezug.entgegenhaltbarJahre ⟨2026, 6, 1⟩ true false 30 = some 20 := by

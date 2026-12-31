@@ -41,7 +41,7 @@ theorem frage_lehraufgaben :
 theorem frage_masseur_eintragung :
     AustrianLawLean.MMHmG.Nostrifikation.berechtigtNachBedingungen ⟨2027, 1, 4⟩ false = some .nein := by decide
 
-/-- **Frage:** Sie haben Musiktherapie in einem anderen EU-Staat studiert, wollen ihn in Österreich anerkennen lassen, und Ihr Abschluss liegt auf dem höchsten Niveau (Niveau e nach Art 11 der Richtlinie). Dürfen Sie wählen, ob Sie fehlende Inhalte durch einen Anpassungslehrgang oder eine Eignungsprüfung nachholen?
+/-- **Frage:** Sie haben Musiktherapie in einem anderen EU-Staat studiert und wollen Ihren Abschluss in Österreich anerkennen lassen. Er liegt auf dem höchsten Niveau (Niveau e nach Art 11 der Richtlinie). Dürfen Sie wählen, ob Sie fehlende Inhalte durch einen Anpassungslehrgang oder eine Eignungsprüfung nachholen?
     **Antwort:** Ja, wenn Ihnen überhaupt eine Ausgleichsmaßnahme vorgeschrieben wird: Dann haben Sie die Wahl (§ 14 Abs 1a MusThG).
     Annahme: Antrag im Jänner 2027, Niveau e. -/
 theorem frage_musiktherapie_wahl :
