@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000617",
+  "indizes": [
+    "81 Elektrizität"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgEWG",
+      "gesetzesnummer": "20000617",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LVB40043884",
+      "hash": "sha256:84e73a350fee8ed9ec4bb68e59fbdf91e9d62097da34a6ad4bb12661406bf1b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgEWG/Strafen.lean"
+      ]
+    }
+  ]
+}

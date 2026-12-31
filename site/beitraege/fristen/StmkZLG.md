@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark, Zusammenlegung: Schaden aus einer gesetzwidrigen Abfindung beim Landesverwaltungsgericht geltend machen | 4 Wochen | Eintritt der Rechtskraft | nächster Werktag, auch nach dem 24.12. | Die Beschwerde ist verspätet | [§ 27 Abs 9 ZLG 1982](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40015382/LST40015382.html) · [Modell](AustrianLawLean/StmkZLG/Zusammenlegung.lean) |
