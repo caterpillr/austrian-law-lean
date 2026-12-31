@@ -37,7 +37,7 @@
       "gesetzesnummer": "10008220",
       "art": "§",
       "nummer": "41",
-      "dokumentnummer": "NOR40279689",
+      "dokumentnummer": "NOR40283073",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",
@@ -45,14 +45,16 @@
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
         "AustrianLawLean/WKG/Kammerumlage.lean"
       ],
-      "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text; NOR40279691 (ab 2028-01-01, BGBl. I Nr. 62/2026): Abs 4 lit f (Altersausnahme ab 60) aufgehoben, § 55 Abs 72 Z 2 (NOR40280955); im Modell ab dem Kalenderjahr 2028 nicht mehr angewendet (Dienstgeberbeitrag.beitrag)",
+      "notiz": "Seit 1. 1. 2027 NOR40283073 (BGBl. I Nr. 139/2026): Abs 4 ohne Freibetrag, Abs 5 3,615 v.H. (2027), 2,615 v.H. (2028, 2029), 2,7 v.H. (ab 2030). Ab 1. 1. 2028 NOR40283074: Abs 4 lit f (Altersausnahme ab 60) aufgehoben (BGBl. I Nr. 62/2026); NOR40279691 galt nie.",
       "bekannt": [
-        "NOR40279691"
+        "NOR40283074"
       ],
       "historisch": [
         "NOR40188452",
         "NOR40254092",
-        "NOR40259144"
+        "NOR40259144",
+        "NOR40279689",
+        "NOR40279691"
       ]
     },
     {

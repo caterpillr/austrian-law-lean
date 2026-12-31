@@ -56,17 +56,16 @@
       "gesetzesnummer": "10003831",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR12056035",
+      "dokumentnummer": "NOR40273402",
+      "hash": "sha256:6d596660f0b8db6f3ba7292de0f2ba3bdfca48b68171f3f7c31f4403d41e256e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FSchStG/Steuer.lean"
       ],
-      "befristet": "2026-12-31",
-      "notiz": "Steuerberechnung (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273402) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40273402 (vorher NOR12056035). Notiz davor: Steuerberechnung (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273402) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
       "historisch": [
-        "NOR40273402"
-      ],
-      "bekannt": [
-        "NOR40273402"
+        "NOR12056035"
       ]
     },
     {
@@ -125,17 +124,17 @@
       "gesetzesnummer": "10003831",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "NOR40273406",
+      "dokumentnummer": "NOR40282574",
+      "hash": "sha256:27f09ab40635a4d1cd1599c45c665dc12ead791bca6b955c03a769983a57f743",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FSchStG/Steuer.lean"
       ],
-      "befristet": "2026-12-31",
-      "notiz": "Inkrafttreten (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273418) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
+      "notiz": "Inkrafttreten; seit 29. 12. 2026 NOR40282574 (BGBl. I Nr. 129/2026): §§ 5 Abs 2 bis 5, 6 und 7 in der Fassung BGBl. I Nr. 97/2025 erst ab 1. 1. 2028, § 3 Abs 4 ab 1. 1. 2027",
       "historisch": [
-        "NOR40273418"
-      ],
-      "bekannt": [
-        "NOR40273418"
+        "NOR40273418",
+        "NOR40273406"
       ]
     }
   ],

@@ -234,14 +234,14 @@
       "gesetzesnummer": "10000602",
       "art": "Anl.",
       "nummer": "2",
-      "dokumentnummer": "NOR40130398",
+      "dokumentnummer": "NOR40279995",
       "dateien": [
         "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
         "AustrianLawLean/VoGrG/Amtssprache.lean"
       ],
-      "notiz": "Behörden und Dienststellen (Verfassungsbestimmung), gültig bis 31. 12. 2026; Listen nicht nachgebildet",
-      "bekannt": [
-        "NOR40279995"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279995 (vorher NOR40130398). Notiz davor: Behörden und Dienststellen (Verfassungsbestimmung), gültig bis 31. 12. 2026; Listen nicht nachgebildet",
+      "historisch": [
+        "NOR40130398"
       ]
     }
   ]

@@ -82,29 +82,35 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "27",
-      "dokumentnummer": "NOR40218736",
+      "dokumentnummer": "NOR40281004",
+      "hash": "sha256:d2d0a5badf254bea54446f3b24058a2599c7911a98238b971b41c5a2baf35504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/Beitrag.lean"
       ],
-      "bekannt": [
-        "NOR40281004"
-      ],
-      "notiz": "Beitragssätze; bis 31.12.2026"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40281004 (vorher NOR40218736). Notiz davor: Beitragssätze; bis 31.12.2026",
+      "historisch": [
+        "NOR40218736"
+      ]
     },
     {
       "kurz": "GSVG",
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "27f",
-      "dokumentnummer": "NOR40244697",
+      "dokumentnummer": "NOR40280102",
+      "hash": "sha256:1a10dccbab7297eec3700d6946c0bdc111295578fa004fa2154612141f88c49c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/Beitrag.lean"
       ],
-      "bekannt": [
-        "NOR40280102"
-      ],
-      "notiz": "Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027); Abgleich 9. 12. 2026: § 27f tritt mit Ablauf des 31. 12. 2027 außer Kraft, beide Fassungen (2026, ab 2027 NOR40280102) im Modul",
-      "befristet": "2027-12-31"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40280102 (vorher NOR40244697). Notiz davor: Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027); Abgleich 9. 12. 2026: § 27f tritt mit Ablauf des 31. 12. 2027 außer Kraft, beide Fassungen (2026, ab 2027 NOR40280102) im Modul",
+      "befristet": "2027-12-31",
+      "historisch": [
+        "NOR40244697"
+      ]
     },
     {
       "kurz": "GSVG",

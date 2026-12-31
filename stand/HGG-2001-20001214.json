@@ -23,18 +23,18 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40249191",
-      "hash": "sha256:7150ae65e3a8eab971aec3091db4268b039c88f381ad5c7e8bff4e4dc59d65c7",
+      "dokumentnummer": "NOR40282412",
+      "hash": "sha256:08332b60cb8a91a895f4eae6a2209e39808f55a9c8f40426f08b0517f1a2b746",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Faelle/Einrueckung.lean",
         "AustrianLawLean/HGG/Besoldung.lean",
         "AustrianLawLean/HGG/Bezuege.lean"
       ],
-      "notiz": "nur Abs 1 zitiert",
-      "bekannt": [
-        "NOR40282412"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40282412 (vorher NOR40249191). Notiz davor: nur Abs 1 zitiert",
+      "historisch": [
+        "NOR40249191"
       ]
     },
     {
@@ -56,16 +56,16 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40249193",
-      "hash": "sha256:fb4fc44ee38db4008a0f5e5a232c31f2c1e4566285b0accb5d8ef53078453d3b",
+      "dokumentnummer": "NOR40282414",
+      "hash": "sha256:6fbae8ac34c4a60cb054fef9674f1af35546acedb284804cba492cf3d888f74d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Bezuege.lean",
         "AustrianLawLean/Faelle/Einrueckung.lean"
       ],
-      "bekannt": [
-        "NOR40282414"
+      "historisch": [
+        "NOR40249193"
       ]
     },
     {
@@ -266,15 +266,15 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40235225",
-      "hash": "sha256:d99e6586e0a597573358d192a1599bb54c575c5d62afcf5b66750ce91d4535e3",
+      "dokumentnummer": "NOR40282415",
+      "hash": "sha256:db22e10b93bfb48dda948c5a542277f2f6873dd89b63106e09da041fe892250c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Besoldung.lean"
       ],
-      "bekannt": [
-        "NOR40282415"
+      "historisch": [
+        "NOR40235225"
       ]
     },
     {
@@ -295,15 +295,15 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "9b",
-      "dokumentnummer": "NOR40262489",
-      "hash": "sha256:24cd79e297f86e63d6152434135a3ec80bfc35d9585efe6ca74d6cd218cb5f30",
+      "dokumentnummer": "NOR40282416",
+      "hash": "sha256:7c811c576a2de758d352a76e0ab99658fc4171274d85ab0739749773cba9ae3e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Besoldung.lean"
       ],
-      "bekannt": [
-        "NOR40282416"
+      "historisch": [
+        "NOR40262489"
       ]
     },
     {
@@ -311,17 +311,17 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "61",
-      "dokumentnummer": "NOR40262487",
-      "hash": "sha256:a8701702e23d7e9549a25411c978d7360430174c06567d4a4c965eba91d20c2a",
+      "dokumentnummer": "NOR40282421",
+      "hash": "sha256:eb1260eb067a7875c1b94d2f067872de69b27ea5cd3a4066db225f4b54466ed5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Besoldung.lean",
         "AustrianLawLean/HGG/Einkommen.lean",
         "AustrianLawLean/HGG/Gesundheit.lean"
       ],
-      "bekannt": [
-        "NOR40282421"
+      "historisch": [
+        "NOR40262487"
       ]
     },
     {
@@ -472,15 +472,15 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "56",
-      "dokumentnummer": "NOR40262485",
-      "hash": "sha256:98630cfe68598c447e408e4d88d49ce0371d35c1b193edfb9b0f3d323842d83f",
+      "dokumentnummer": "NOR40282419",
+      "hash": "sha256:02f69233c7827741c7d1ec616f5815bfb5ce0b7c869873e72581c5bc0981b9ed",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Verjaehrung.lean"
       ],
-      "bekannt": [
-        "NOR40282419"
+      "historisch": [
+        "NOR40262485"
       ]
     },
     {
@@ -709,15 +709,15 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "52",
-      "dokumentnummer": "NOR40235228",
-      "hash": "sha256:08fe9982b1dcfcac4abfc9f667fd945972a66cd606c454a98e4c7db34719ef76",
+      "dokumentnummer": "NOR40282418",
+      "hash": "sha256:039a7745c34d1ede9c5b19a571d3d4dc3f3c91347919aeea912c4d20d8cb0cf2",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-25",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Pflichten.lean"
       ],
-      "bekannt": [
-        "NOR40282418"
+      "historisch": [
+        "NOR40235228"
       ]
     }
   ],

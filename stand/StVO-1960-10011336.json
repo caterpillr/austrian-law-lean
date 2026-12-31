@@ -401,21 +401,19 @@
       "gesetzesnummer": "10011336",
       "art": "§",
       "nummer": "100",
-      "dokumentnummer": "NOR40261458",
-      "hash": "sha256:90f9d9f6ebe1cb2b4d0b9338df215b100ff0fe29aad6693feb353e650deb53c8",
+      "dokumentnummer": "NOR40280100",
+      "hash": "sha256:214b8dd9098ea7db3db61eba41c958f0925c5a861fd020c31c7124eb368e7970",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-17",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Gruppen/SectionControl.lean",
         "AustrianLawLean/StVO/Strafverfahren.lean"
       ],
-      "notiz": "geltende Fassung: Abs 5b (Organmandat) und Abs 5d (Messstrecke als Ort der Begehung); die älteren Fassungen stehen als eigene Einträge",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40280100 (vorher NOR40261458). Notiz davor: geltende Fassung: Abs 5b (Organmandat) und Abs 5d (Messstrecke als Ort der Begehung); die älteren Fassungen stehen als eigene Einträge",
       "historisch": [
         "NOR40175093",
-        "NOR40065127"
-      ],
-      "bekannt": [
-        "NOR40280100"
+        "NOR40065127",
+        "NOR40261458"
       ]
     },
     {

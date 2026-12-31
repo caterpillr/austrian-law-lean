@@ -140,16 +140,19 @@
       "gesetzesnummer": "10008407",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "NOR40269857",
+      "dokumentnummer": "NOR40280219",
+      "hash": "sha256:8a7ddc98e114b9b4a15f6d9d9d12511c66c2ed0a337af30f23d85bff881bd50b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
         "AustrianLawLean/AlVG/Versicherungspflicht.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean",
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
       ],
-      "notiz": "Art 1, Abs 1 lit a; NOR40280219 (ab 2027-01-01, BGBl. I Nr. 62/2026): Abs 2 lit e ohne Ausnahme für die Korridorpension und ohne Altersgrenze (Parameter sonstigeAusnahme im Modell); Abs 1, Abs 2 lit d und Abs 4 wörtlich gleich.",
-      "bekannt": [
-        "NOR40280219"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40280219 (vorher NOR40269857). Notiz davor: Art 1, Abs 1 lit a; NOR40280219 (ab 2027-01-01, BGBl. I Nr. 62/2026): Abs 2 lit e ohne Ausnahme für die Korridorpension und ohne Altersgrenze (Parameter sonstigeAusnahme im Modell); Abs 1, Abs 2 lit d und Abs 4 wörtlich gleich.",
+      "historisch": [
+        "NOR40269857"
       ]
     },
     {
@@ -183,15 +186,15 @@
       "gesetzesnummer": "10008407",
       "art": "Art. 1 §",
       "nummer": "3",
-      "dokumentnummer": "NOR40210694",
-      "hash": "sha256:8058a2e5b98716177e8aae8c4dd5ba11f5ca7b7b8ab309df3a29d08434f9aa6c",
+      "dokumentnummer": "NOR40280220",
+      "hash": "sha256:502e2428c7d95f648a64c1b8221d62dc021c5d337d6a5f21f6c11d9e6f5aa66f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Versicherungspflicht.lean"
       ],
-      "bekannt": [
-        "NOR40280220"
+      "historisch": [
+        "NOR40210694"
       ]
     },
     {
@@ -411,17 +414,17 @@
       "gesetzesnummer": "10008407",
       "art": "Art. 2 §",
       "nummer": "22",
-      "dokumentnummer": "NOR40144548",
-      "hash": "sha256:66d7f168513ca7707c5071962e2e8e25891a82d4303552934d4ab24bbdf91641",
+      "dokumentnummer": "NOR40280221",
+      "hash": "sha256:de5567d92765d3425ca99e0be17cb4cc249aa9424e92118f50d305bd72a36db5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Pensionsleistungen.lean",
         "AustrianLawLean/AlVG/PensionsleistungenAllaussagen.lean"
       ],
-      "notiz": "NOR40280221 (ab 2027-01-01, BGBl. I Nr. 62/2026): Korridorausnahme in Abs 1 entfällt (Übergang § 80 Abs 20), Abs 3 neu; im Modell die Fassung bis 2026-12-31.",
-      "bekannt": [
-        "NOR40280221"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40280221 (vorher NOR40144548). Notiz davor: NOR40280221 (ab 2027-01-01, BGBl. I Nr. 62/2026): Korridorausnahme in Abs 1 entfällt (Übergang § 80 Abs 20), Abs 3 neu; im Modell die Fassung bis 2026-12-31.",
+      "historisch": [
+        "NOR40144548"
       ]
     },
     {
@@ -649,15 +652,15 @@
       "gesetzesnummer": "10008407",
       "art": "Art. 2 §",
       "nummer": "39b",
-      "dokumentnummer": "NOR40269862",
-      "hash": "sha256:7b48a3f07b55d92e0f954f254f65f5fec64b41c92e5748c99de09480bdcdafad",
+      "dokumentnummer": "NOR40280224",
+      "hash": "sha256:08b1ed9bb5940a6d5a2f34d4ee9aedef0291d7ec88426aa4e0309f6cf165d050",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/UebergangsgeldUmschulungsgeld.lean"
       ],
-      "bekannt": [
-        "NOR40280224"
+      "historisch": [
+        "NOR40269862"
       ]
     },
     {
@@ -706,16 +709,16 @@
       "gesetzesnummer": "10008407",
       "art": "Art. 2 §",
       "nummer": "42",
-      "dokumentnummer": "NOR40269863",
-      "hash": "sha256:8b7a634516ee5efb4ab667bca2438fb862056248bc34d7f979cf6036323372e6",
+      "dokumentnummer": "NOR40269908",
+      "hash": "sha256:8d4faceb0f2a5a9b09666b6bbfc14761bacac52b6d23cf6f73b427920476773c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ],
-      "notiz": "NOR40269908 (ab 2027-01-01): Abs 1 nennt 7,65 vH (heute Abs 5), Abs 5 betrifft das Wochengeld; im Modell die Fassung bis 2026-12-31.",
-      "bekannt": [
-        "NOR40269908"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40269908 (vorher NOR40269863). Notiz davor: NOR40269908 (ab 2027-01-01): Abs 1 nennt 7,65 vH (heute Abs 5), Abs 5 betrifft das Wochengeld; im Modell die Fassung bis 2026-12-31.",
+      "historisch": [
+        "NOR40269863"
       ]
     },
     {
@@ -1043,15 +1046,15 @@
       "gesetzesnummer": "10008407",
       "art": "Art. 6 §",
       "nummer": "70",
-      "dokumentnummer": "NOR40174010",
-      "hash": "sha256:39ae745ede72797d885b9eeb30b2f4a7a4bf4e4a8e0d47a708aa4be143158f98",
+      "dokumentnummer": "NOR40280225",
+      "hash": "sha256:610eb2d31f9412999607426a0a9a4863d4555d63867bfd798465ce41e39ba24c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
       ],
-      "bekannt": [
-        "NOR40280225"
+      "historisch": [
+        "NOR40174010"
       ]
     },
     {

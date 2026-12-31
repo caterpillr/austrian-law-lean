@@ -26,16 +26,19 @@
       "gesetzesnummer": "10003834",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40268817",
+      "dokumentnummer": "NOR40273612",
+      "hash": "sha256:7fb4dbdae8387b91ee9c98bc53573a4506d1166fe6eea5bc8ab57ca6057dfdc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/Faelle/Pkwjahr.lean",
         "AustrianLawLean/VersStG/Kraftraeder.lean",
         "AustrianLawLean/VersStG/Motorbezogen.lean"
       ],
-      "notiz": "Abs 1 Z 1 bis 3, Abs 3 bis 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
-      "bekannt": [
-        "NOR40273612"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40273612 (vorher NOR40268817). Notiz davor: Abs 1 Z 1 bis 3, Abs 3 bis 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
+      "historisch": [
+        "NOR40268817"
       ]
     },
     {

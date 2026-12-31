@@ -94,16 +94,16 @@
       "land": "Vorarlberg",
       "art": "§",
       "nummer": "46",
-      "dokumentnummer": "LVB40043048",
-      "hash": "sha256:eb70b8754cceddab40a2665b6c77e81835072765fcc6a6c337459a2ef50d09c4",
+      "dokumentnummer": "LVB40045914",
+      "hash": "sha256:75cfa76b57b701c4d2a030b701066edb56a6979b415961e1b367383fff6b4740",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean",
         "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],
-      "bekannt": [
-        "LVB40045914"
+      "historisch": [
+        "LVB40043048"
       ]
     },
     {
@@ -324,6 +324,9 @@
       "art": "§",
       "nummer": "37c",
       "dokumentnummer": "LVB40045901",
+      "hash": "sha256:8ba3bdffd77ca1e7acb029e9ba8264a1237e99c0aecdbb850f70645964a46348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],
@@ -337,6 +340,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LVB40045904",
+      "hash": "sha256:c649546f9c3ad50999ab3fe87b33d3a3945e75a40fd8a48ae264b0cc4dba8ba8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],

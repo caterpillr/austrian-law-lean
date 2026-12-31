@@ -818,10 +818,10 @@
       "gesetzesnummer": "10003898",
       "art": "§",
       "nummer": "35",
-      "dokumentnummer": "NOR40264217",
-      "hash": "sha256:f41e667592b6f14e6087840f4b54fd85351942712a3578c8fcfc983539fc8a09",
+      "dokumentnummer": "NOR40279948",
+      "hash": "sha256:2096dee69b1f0854ffafa0b1c772a1c2d4e9221adfbd2fa2ff6cedc2ae5da761",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/FinStrG/Eingangsabgaben.lean",
@@ -831,10 +831,8 @@
       "historisch": [
         "NOR40123220",
         "NOR40178604",
-        "NOR40216014"
-      ],
-      "bekannt": [
-        "NOR40279948"
+        "NOR40216014",
+        "NOR40264217"
       ]
     },
     {
@@ -909,20 +907,18 @@
       "gesetzesnummer": "10003898",
       "art": "§",
       "nummer": "43",
-      "dokumentnummer": "NOR40264218",
-      "hash": "sha256:19bca15d75b4ac6a6790c5e22c64f760c2664572d3fcbd7c1a3cc663b87106d3",
+      "dokumentnummer": "NOR40279949",
+      "hash": "sha256:1408d495eb7d11ab0da63b382678d8ea6d6eccc7460c878f7489e007cc551f65",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
         "AustrianLawLean/FinStrG/Monopol.lean"
       ],
       "historisch": [
-        "NOR40123245"
-      ],
-      "bekannt": [
-        "NOR40279949"
+        "NOR40123245",
+        "NOR40264218"
       ]
     },
     {
@@ -930,20 +926,18 @@
       "gesetzesnummer": "10003898",
       "art": "§",
       "nummer": "44",
-      "dokumentnummer": "NOR40123231",
-      "hash": "sha256:43054799ccd3bc7d894522cc85d7f602d75c78ea4bfc1137c9357be6c42fab92",
+      "dokumentnummer": "NOR40279950",
+      "hash": "sha256:057cd922555d0b978673345b494fca60ed4a5b63b7c61fcffd63e44bfc5241bf",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
         "AustrianLawLean/FinStrG/Monopol.lean"
       ],
       "historisch": [
-        "NOR12055228"
-      ],
-      "bekannt": [
-        "NOR40279950"
+        "NOR12055228",
+        "NOR40123231"
       ]
     },
     {
@@ -968,20 +962,18 @@
       "gesetzesnummer": "10003898",
       "art": "§",
       "nummer": "46",
-      "dokumentnummer": "NOR40216018",
-      "hash": "sha256:5609889400d384cdbccd8ca927935c37e3d3fed2aff1bac671776f520ab9cd1f",
+      "dokumentnummer": "NOR40279951",
+      "hash": "sha256:427add3c298f22a23effe1a3578970bb900b21d2e592adcf6346030cf01a5646",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
         "AustrianLawLean/FinStrG/Monopol.lean"
       ],
       "historisch": [
-        "NOR40144877"
-      ],
-      "bekannt": [
-        "NOR40279951"
+        "NOR40144877",
+        "NOR40216018"
       ]
     },
     {

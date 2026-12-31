@@ -5820,15 +5820,15 @@
       "gesetzesnummer": "10002326",
       "art": "§",
       "nummer": "390",
-      "dokumentnummer": "NOR40229383",
-      "hash": "sha256:5ea40758bacc7cf9bde4850da81c68c18c23e9f432aab30edf596982e749914f",
+      "dokumentnummer": "NOR40229388",
+      "hash": "sha256:9d388d42b88d0f7e4b4416af9a69a4c2172f204d1fd79c6fa9fec4f6c76e69f9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-21",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StPO/Kostenersatzpflicht.lean"
       ],
-      "bekannt": [
-        "NOR40229388"
+      "historisch": [
+        "NOR40229383"
       ]
     },
     {
@@ -5862,15 +5862,15 @@
       "gesetzesnummer": "10002326",
       "art": "§",
       "nummer": "393",
-      "dokumentnummer": "NOR40229384",
-      "hash": "sha256:c414dfc92ac78f3f931decce6c0bce40b807196e8450bddb08e464bd0472a779",
+      "dokumentnummer": "NOR40229389",
+      "hash": "sha256:004a78c16fe04734ae37543549bbcec1b76db5042204eda6e695ab3193d9fb64",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-21",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StPO/KostenVertretung.lean"
       ],
-      "bekannt": [
-        "NOR40229389"
+      "historisch": [
+        "NOR40229384"
       ]
     },
     {

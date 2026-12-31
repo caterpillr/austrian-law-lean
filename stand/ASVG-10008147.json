@@ -246,17 +246,20 @@
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "44",
-      "dokumentnummer": "NOR40272322",
+      "dokumentnummer": "NOR40279631",
+      "hash": "sha256:3e272db4edca8455ca44dbe53a68f3e76e1f33c49eb75e1751bb87770b496f5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/ASVG/Grundlage44.lean",
         "AustrianLawLean/Aenderungen.lean"
       ],
-      "bekannt": [
-        "NOR40279631"
-      ],
-      "notiz": "NOR40279631 (ab 2027-01-01, BGBl. I Nr. 62/2026): nur Abs 1 Z 13 lit b geändert (Notstandshilfe: 92 % und nach einem Jahr 69 % des Wertes nach lit a); Abs 1 Satz 1, Z 1 und Abs 2 (im Modell) wörtlich gleich, Arbeitslose sind nicht modelliert."
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279631 (vorher NOR40272322). Notiz davor: NOR40279631 (ab 2027-01-01, BGBl. I Nr. 62/2026): nur Abs 1 Z 13 lit b geändert (Notstandshilfe: 92 % und nach einem Jahr 69 % des Wertes nach lit a); Abs 1 Satz 1, Z 1 und Abs 2 (im Modell) wörtlich gleich, Arbeitslose sind nicht modelliert.",
+      "historisch": [
+        "NOR40272322"
+      ]
     },
     {
       "kurz": "ASVG",
@@ -281,22 +284,28 @@
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "49",
-      "dokumentnummer": "NOR40264389",
+      "dokumentnummer": "NOR40279632",
+      "hash": "sha256:f202d14ccd0142c499aaa217c043c86d4aa08c101bb59ca90551c011994a7b0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/Entgelt49.lean"
       ],
-      "bekannt": [
-        "NOR40279632"
-      ],
-      "notiz": "NOR40279632 (ab 2027-01-01, BGBl. I Nr. 62/2026): § 49 Abs 3 Z 31 ohne Telearbeitspauschale; Abs 1 und 2 (im Modell) wörtlich gleich, Abs 3 nicht modelliert."
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279632 (vorher NOR40264389). Notiz davor: NOR40279632 (ab 2027-01-01, BGBl. I Nr. 62/2026): § 49 Abs 3 Z 31 ohne Telearbeitspauschale; Abs 1 und 2 (im Modell) wörtlich gleich, Abs 3 nicht modelliert.",
+      "historisch": [
+        "NOR40264389"
+      ]
     },
     {
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "51",
-      "dokumentnummer": "NOR40264337",
+      "dokumentnummer": "NOR40280816",
+      "hash": "sha256:c3ea6dd681e5b3d8249ba9a29a9b9c3e9fa273d945d275d1353624eeeaf6c6c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean",
@@ -304,17 +313,20 @@
         "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/Aenderungen.lean"
       ],
-      "bekannt": [
-        "NOR40280816"
-      ],
-      "notiz": "NOR40280816 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 828 Abs 1 NOR40280818): Abs 7 neu gefasst (Pensionsversicherung zahlt den Beitragsteil der versicherten Person bei aufgeschobener Pension oder Erwerbstätigkeit neben der Pension ab Regelpensionsalter), im Modell als pvTragung2027; Abs 1 und 3 wörtlich gleich."
+      "notiz": "Seit 1. 1. 2027 gilt NOR40280816 (vorher NOR40264337). Notiz davor: NOR40280816 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 828 Abs 1 NOR40280818): Abs 7 neu gefasst (Pensionsversicherung zahlt den Beitragsteil der versicherten Person bei aufgeschobener Pension oder Erwerbstätigkeit neben der Pension ab Regelpensionsalter), im Modell als pvTragung2027; Abs 1 und 3 wörtlich gleich.",
+      "historisch": [
+        "NOR40264337"
+      ]
     },
     {
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "108",
-      "dokumentnummer": "NOR40248131",
+      "dokumentnummer": "NOR40279633",
+      "hash": "sha256:7ffac87d782a8d3f01de5d03657daeefd51d6540e8f9eaf53ad4b52466e23624",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean",
@@ -326,10 +338,10 @@
         "AustrianLawLean/AuslBG/Punkte.lean",
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
       ],
-      "bekannt": [
-        "NOR40279633"
-      ],
-      "notiz": "NOR40279633 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 824 Abs 2 NOR40279637): Abs 3 neu: Höchstbeitragsgrundlage 2027 = 231 Euro mal Aufwertungszahl 2027 plus 5 Euro (2028: plus 1,67 Euro); die Aufwertungszahl 2027 ist am 7.12.2026 nicht kundgemacht, das Modell hat nur die Formel (hbg2027Euro)."
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279633 (vorher NOR40248131). Notiz davor: NOR40279633 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 824 Abs 2 NOR40279637): Abs 3 neu: Höchstbeitragsgrundlage 2027 = 231 Euro mal Aufwertungszahl 2027 plus 5 Euro (2028: plus 1,67 Euro); die Aufwertungszahl 2027 ist am 7.12.2026 nicht kundgemacht, das Modell hat nur die Formel (hbg2027Euro).",
+      "historisch": [
+        "NOR40248131"
+      ]
     },
     {
       "kurz": "ASVG",
@@ -8108,17 +8120,17 @@
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "459f",
-      "dokumentnummer": "NOR40114535",
-      "hash": "sha256:c86fe42b290df5c46f97ebc833b23c45efaf15b69b1971b71d0bb02e11a9d465",
+      "dokumentnummer": "NOR40279635",
+      "hash": "sha256:3e5521d8dd0885713a66e615225dda07354d4607602430483c5629982f6231e9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Mitwirkung457.lean"
       ],
-      "bekannt": [
-        "NOR40279635"
-      ],
-      "notiz": "NOR40279635 (ab 2027-01-01, BGBl. I Nr. 62/2026): neuer Abs 2 (Auslandsbehandlungen von Ausgleichszulagenbeziehern), Abs 1 wörtlich gleich."
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279635 (vorher NOR40114535). Notiz davor: NOR40279635 (ab 2027-01-01, BGBl. I Nr. 62/2026): neuer Abs 2 (Auslandsbehandlungen von Ausgleichszulagenbeziehern), Abs 1 wörtlich gleich.",
+      "historisch": [
+        "NOR40114535"
+      ]
     },
     {
       "kurz": "ASVG",
@@ -8392,16 +8404,16 @@
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "32a",
-      "dokumentnummer": "NOR40211034",
-      "hash": "sha256:0e3c56ede87a2ec8811dfc83a723846d893ec57fce56c4e736ad9661f292776c",
+      "dokumentnummer": "NOR40279629",
+      "hash": "sha256:63d5072754f7a5ca9c8e9ecf80517c450a6a199de72437cfa027972751c26959",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
       ],
-      "notiz": "NOR40279629 (ab 2027-01-01, BGBl. I Nr. 62/2026): neuer Abs 4 (Kontrollbericht); im Modell mit Datumsweiche.",
-      "bekannt": [
-        "NOR40279629"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279629 (vorher NOR40211034). Notiz davor: NOR40279629 (ab 2027-01-01, BGBl. I Nr. 62/2026): neuer Abs 4 (Kontrollbericht); im Modell mit Datumsweiche.",
+      "historisch": [
+        "NOR40211034"
       ]
     },
     {
@@ -8409,16 +8421,16 @@
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "32b",
-      "dokumentnummer": "NOR40259065",
-      "hash": "sha256:d8ac7791554a8aebc6bac70b46be0063cfaab3d61566c9c33b6ab6a542719366",
+      "dokumentnummer": "NOR40279576",
+      "hash": "sha256:0030be85d1b2ca8a51d70ad7c075529d210d35bddebde1fbaad91bb4b5ef24fa",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
       ],
-      "notiz": "NOR40279576 (ab 2027-01-01, BGBl. I Nr. 64/2026): Honorarnoten auch Zahnmedizin, eigene Einrichtungen, Ambulatorien; im Modell mit Datumsweiche.",
-      "bekannt": [
-        "NOR40279576"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279576 (vorher NOR40259065). Notiz davor: NOR40279576 (ab 2027-01-01, BGBl. I Nr. 64/2026): Honorarnoten auch Zahnmedizin, eigene Einrichtungen, Ambulatorien; im Modell mit Datumsweiche.",
+      "historisch": [
+        "NOR40259065"
       ]
     },
     {

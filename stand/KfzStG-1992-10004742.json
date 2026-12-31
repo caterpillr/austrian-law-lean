@@ -68,15 +68,18 @@
       "gesetzesnummer": "10004742",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40273400",
+      "dokumentnummer": "NOR40273407",
+      "hash": "sha256:d8bf8a40942ad3c352a3b56bcd823926dffe793b33374640edfd816f9811c5fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Faelle/Pkwjahr.lean",
         "AustrianLawLean/KfzStG/Steuersatz.lean",
         "AustrianLawLean/KfzStG/SteuersatzAllaussagen.lean"
       ],
-      "notiz": "Steuersatz je Monat (Abs 1 bis 6); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273407 (elektrische Krafträder mit Gewichtsanteil und Deckel 40 Euro)",
-      "bekannt": [
-        "NOR40273407"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40273407 (vorher NOR40273400). Notiz davor: Steuersatz je Monat (Abs 1 bis 6); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273407 (elektrische Krafträder mit Gewichtsanteil und Deckel 40 Euro)",
+      "historisch": [
+        "NOR40273400"
       ]
     },
     {

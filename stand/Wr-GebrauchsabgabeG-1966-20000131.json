@@ -83,15 +83,18 @@
       "gesetzesnummer": "20000131",
       "art": "§",
       "nummer": "18",
-      "dokumentnummer": "LWI40018244",
+      "dokumentnummer": "LWI40018346",
+      "hash": "sha256:920ce55b35a980a4fbbe639af752a88d32df5672bb31363024e735e5362a10a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
       ],
       "land": "Wien",
-      "bekannt": [
-        "LWI40018346"
-      ],
-      "notiz": "§ 18 mit Tarif in der Fassung vom 7. 12. 2026 (gültig 1. 8. bis 31. 12. 2026); Abs 16 Z 3, Abs 18 Z 2 und 4; ab 1. 1. 2027 LWI40018346"
+      "notiz": "Seit 1. 1. 2027 gilt LWI40018346 (vorher LWI40018244). Notiz davor: § 18 mit Tarif in der Fassung vom 7. 12. 2026 (gültig 1. 8. bis 31. 12. 2026); Abs 16 Z 3, Abs 18 Z 2 und 4; ab 1. 1. 2027 LWI40018346",
+      "historisch": [
+        "LWI40018244"
+      ]
     }
   ],
   "judikatur": [

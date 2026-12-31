@@ -153,18 +153,17 @@
       "gesetzesnummer": "20000252",
       "art": "§",
       "nummer": "14",
-      "dokumentnummer": "LTI40053218",
-      "hash": "sha256:1b77e93980303d4b95c3ca0053d958e8e298b68848fc1d3392cebd931d5bf00f",
+      "dokumentnummer": "LTI40056615",
+      "hash": "sha256:5a827b8fe173c17f8c28a74d8da48ee75981c35bfaacac5bd48c21d4b8fd380a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Tirol",
-      "bekannt": [
-        "LTI40056615"
-      ],
-      "befristet": "2026-12-31"
+      "historisch": [
+        "LTI40053218"
+      ]
     },
     {
       "kurz": "TNSchG 2005",

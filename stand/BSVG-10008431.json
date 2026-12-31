@@ -48,14 +48,18 @@
       "gesetzesnummer": "10008431",
       "art": "§",
       "nummer": "24",
-      "dokumentnummer": "NOR40219099",
+      "dokumentnummer": "NOR40283209",
+      "hash": "sha256:3a93fc09e5b227240eb67312b0e0500523cd262d3a8156fce3b3b9da8a947714",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BSVG/Beitrag.lean"
       ],
-      "bekannt": [
+      "notiz": "Beitragssätze; seit 1. 1. 2027 NOR40283209 (BGBl. I Nr. 146/2026), NOR40280824 galt nie",
+      "historisch": [
+        "NOR40219099",
         "NOR40280824"
-      ],
-      "notiz": "Beitragssätze; bis 31.12.2026"
+      ]
     },
     {
       "kurz": "BSVG",

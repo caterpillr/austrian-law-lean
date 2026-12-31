@@ -39,15 +39,18 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40273766",
+      "dokumentnummer": "NOR40281985",
+      "hash": "sha256:a6b91ad9252fed598f9434867a002764815b6a75fb93dcc1a7e286978c7ace59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean"
       ],
-      "notiz": "NOR40281985 (ab 2027-01-01, BGBl. I Nr. 104/2026, § 15 Abs 30): Abs 2 Z 2 ohne lit a, b und Schlussteil (jetzt Z 4), Z 3 Einsatzfahrzeuge (mehr als 80 %, Bescheinigung) auch der Feuerwehr, Abs 3 ohne Einsatzfahrzeuge der Feuerwehren (frühere Z 7); im Modell als einsatzfahrzeugFeuerwehr, feuerwehrBefreit, feuerwehrVerguetung (Änderungstest 14). Abs 1 und Abs 2 Z 2 Satz 1 wörtlich gleich.",
-      "bekannt": [
-        "NOR40281985"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40281985 (vorher NOR40273766). Notiz davor: NOR40281985 (ab 2027-01-01, BGBl. I Nr. 104/2026, § 15 Abs 30): Abs 2 Z 2 ohne lit a, b und Schlussteil (jetzt Z 4), Z 3 Einsatzfahrzeuge (mehr als 80 %, Bescheinigung) auch der Feuerwehr, Abs 3 ohne Einsatzfahrzeuge der Feuerwehren (frühere Z 7); im Modell als einsatzfahrzeugFeuerwehr, feuerwehrBefreit, feuerwehrVerguetung (Änderungstest 14). Abs 1 und Abs 2 Z 2 Satz 1 wörtlich gleich.",
+      "historisch": [
+        "NOR40273766"
       ]
     },
     {

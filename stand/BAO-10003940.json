@@ -258,15 +258,18 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "245",
-      "dokumentnummer": "NOR40145084",
+      "dokumentnummer": "NOR40274688",
+      "hash": "sha256:739ddbc8469752140836cf8d166f12948a56c55c840fff7bd3367f19ebc4a89b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Beschwerde.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "site/gerichte.md"
       ],
-      "notiz": "gilt bis 31.12.2026; ab 1.1.2027 NOR40274688 (nur Abs 5: § 86 Abs 1 statt § 85 Abs 2)",
-      "bekannt": [
-        "NOR40274688"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274688 (vorher NOR40145084). Notiz davor: gilt bis 31.12.2026; ab 1.1.2027 NOR40274688 (nur Abs 5: § 86 Abs 1 statt § 85 Abs 2)",
+      "historisch": [
+        "NOR40145084"
       ]
     },
     {
@@ -337,14 +340,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "121a",
-      "dokumentnummer": "NOR40217477",
-      "bekannt": [
-        "NOR40274641"
-      ],
-      "notiz": "künftige Fassung ab 1. Jänner 2027 (§ 323 Abs 88): Abs 5 FinanzOnline-Formular, Abs 6 aufgehoben",
+      "dokumentnummer": "NOR40274641",
+      "hash": "sha256:9eaa1044a171f3f65dc71f3ecb5cbe0d57f7a565d003b6bc3177ad07bf507714",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274641 (vorher NOR40217477). Notiz davor: künftige Fassung ab 1. Jänner 2027 (§ 323 Abs 88): Abs 5 FinanzOnline-Formular, Abs 6 aufgehoben",
       "dateien": [
         "AustrianLawLean/BAO/Schenkungsmeldung.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+      ],
+      "historisch": [
+        "NOR40217477"
       ]
     },
     {
@@ -365,18 +371,18 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "211",
-      "dokumentnummer": "NOR40274683",
+      "dokumentnummer": "NOR40274685",
+      "hash": "sha256:f749e088e6c99ced766b392c4c8e50e31d66353378e1bcdd5488535b8e0c5db3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
-      "bekannt": [
-        "NOR40274685"
-      ],
-      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, in Zahlungsfolgen für Überweisungen modelliert) wörtlich gleich, Modell unverändert.",
-      "hash": "sha256:23fbd1f0ce0cfd05661658b9366b2cfb6704ab409728f05c0e8641ac63e21019",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-20"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274685 (vorher NOR40274683). Notiz davor: NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, in Zahlungsfolgen für Überweisungen modelliert) wörtlich gleich, Modell unverändert.",
+      "historisch": [
+        "NOR40274683"
+      ]
     },
     {
       "kurz": "BAO",
@@ -448,19 +454,18 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "118",
-      "dokumentnummer": "NOR40254848",
+      "dokumentnummer": "NOR40274640",
+      "hash": "sha256:4799911c54e3a156b0c8f7a586c77329d76600492d11f396ace70b442c3120a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Ermittlung113.lean",
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
         "AustrianLawLean/Fragen/Bundesgebuehren.lean"
       ],
-      "befristet": "2026-12-31",
-      "notiz": "Abs 10 und 11: Verwaltungskostenbeitrag, Fassung bis 31. 12. 2026; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40274640) ändert nur den Verweis in Abs 11 lit b (§ 86 Abs 1); beide Fassungen im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274640 (vorher NOR40254848). Notiz davor: Abs 10 und 11: Verwaltungskostenbeitrag, Fassung bis 31. 12. 2026; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40274640) ändert nur den Verweis in Abs 11 lit b (§ 86 Abs 1); beide Fassungen im Modul",
       "historisch": [
-        "NOR40274640"
-      ],
-      "bekannt": [
-        "NOR40274640"
+        "NOR40254848"
       ]
     },
     {
@@ -468,15 +473,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "85",
-      "dokumentnummer": "NOR40104644",
+      "dokumentnummer": "NOR40274628",
+      "hash": "sha256:0b56ba7cd79a14e5d338a953829306dd6bc33f2c4b33fa3f56143369d4f271ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
         "AustrianLawLean/BAO/Anbringenweg.lean"
       ],
-      "befristet": "2026-12-31",
-      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026); Abgleich 9. 12. 2026: ab 1. 1. 2027 NOR40274628 (Anbringen neu geregelt, Mängelbehebung in § 86 Abs 1); BAO/Anbringenweg liest beide Fassungen (Abs 1, 2 und 4)",
-      "bekannt": [
-        "NOR40274628"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274628 (vorher NOR40104644). Notiz davor: Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026); Abgleich 9. 12. 2026: ab 1. 1. 2027 NOR40274628 (Anbringen neu geregelt, Mängelbehebung in § 86 Abs 1); BAO/Anbringenweg liest beide Fassungen (Abs 1, 2 und 4)",
+      "historisch": [
+        "NOR40104644"
       ]
     },
     {
@@ -484,13 +491,16 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "86",
-      "dokumentnummer": "NOR12043859",
+      "dokumentnummer": "NOR40274629",
+      "hash": "sha256:666d9a3c2b5ff0b20100a1d7af82af22bc066bb8e95d93853c8fef523e9ec1e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
       ],
-      "notiz": "Abs 1: Mängelbehebung (ab 1. 1. 2027); Abgleich 9. 12. 2026: bis 31. 12. 2026 gilt die alte Fassung NOR12043859 (mündliche Anbringen), Mängelbehebung steht bis dahin in § 85 Abs 2",
-      "bekannt": [
-        "NOR40274629"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274629 (vorher NOR12043859). Notiz davor: Abs 1: Mängelbehebung (ab 1. 1. 2027); Abgleich 9. 12. 2026: bis 31. 12. 2026 gilt die alte Fassung NOR12043859 (mündliche Anbringen), Mängelbehebung steht bis dahin in § 85 Abs 2",
+      "historisch": [
+        "NOR12043859"
       ]
     },
     {
@@ -498,13 +508,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "227",
-      "dokumentnummer": "NOR40246311",
-      "bekannt": [
-        "NOR40274686"
-      ],
-      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2, BGBl. I Nr. 97/2025); Abs 2 (Mahnfrist) unverändert. Der Verweis ist in AbgEO/Vollstreckbarkeit.lean in beiden Fassungen modelliert (verweisLitA); nach ErläutRV 294 BlgNR XXVIII. GP steht die Zustellregel ab 2027 in § 99 Abs 4 (Spannung, Issue #388).",
+      "dokumentnummer": "NOR40282805",
+      "hash": "sha256:606a8bbfef1692d2bc072976f6e86063fa0a4c5c15162189e8b82f52c412b5f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "notiz": "Seit 1. 1. 2027 NOR40282805 (BGBl. I Nr. 129/2026): Abs 4 lit a verweist auf § 99 Abs 4 und § 99b statt auf § 98 Abs 2; NOR40274686 mit dem Verweis auf § 99 Abs 3 (BGBl. I Nr. 97/2025) galt nie. Abs 2 (Mahnfrist) unverändert.",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ],
+      "historisch": [
+        "NOR40246311",
+        "NOR40274686"
       ]
     },
     {
@@ -565,14 +579,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "98",
-      "dokumentnummer": "NOR40269939",
-      "bekannt": [
-        "NOR40274635"
-      ],
-      "notiz": "Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
+      "dokumentnummer": "NOR40274635",
+      "hash": "sha256:be4da7861a6df8bda596b97a5953df73f58315ae3a17a3fb4b669eb5bf3ec751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274635 (vorher NOR40269939). Notiz davor: Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean",
         "AustrianLawLean/BAO/Zustellung97.lean"
+      ],
+      "historisch": [
+        "NOR40269939"
       ]
     },
     {
@@ -581,6 +598,9 @@
       "art": "§",
       "nummer": "99",
       "dokumentnummer": "NOR40274642",
+      "hash": "sha256:354ff372c28e428e52d059d712167fc131704ad161b5f9a1eacc1dc68a1e98e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "gilt_ab": "2027-01-01",
       "notiz": "Neu durch BGBl. I Nr. 97/2025 (Art. 13 Z 14), gilt ab 2027-01-01; vorher gibt es im RIS keinen § 99 BAO. Nur Abs 3 und Abs 4 Satz 1 zitiert: Abs 3 ist das Ziel des Verweises in § 227 Abs 4 lit a und § 228, Abs 4 enthält die Zustellregel des bisherigen § 98 Abs 2 (Issue #388). Das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen.",
       "dateien": [
@@ -593,13 +613,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "228",
-      "dokumentnummer": "NOR40145079",
-      "bekannt": [
-        "NOR40274687"
-      ],
-      "notiz": "Nur Satz 2 und nur der Klammerausdruck „(§ 98 Abs. 2)“, ab 2027-01-01 (NOR40274687, BGBl. I Nr. 97/2025, Art. 13 Z 22) „(§ 99 Abs. 3)“: gleicher Verweisfehler wie in § 227 Abs 4 lit a, in AbgEO/Vollstreckbarkeit.lean in der Spannung erwähnt (Issue #388).",
+      "dokumentnummer": "NOR40282806",
+      "hash": "sha256:458b0ccfc00d8c48219a77268472b9fcf6b07b153d3f30e9c0f875ee78bbb412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "notiz": "Seit 1. 1. 2027 NOR40282806 (BGBl. I Nr. 129/2026): Klammerausdruck „(§ 99 Abs. 4 bzw. § 99b)“ statt „(§ 98 Abs. 2)“; NOR40274687 mit § 99 Abs 3 galt nie.",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ],
+      "historisch": [
+        "NOR40145079",
+        "NOR40274687"
       ]
     },
     {
@@ -676,17 +700,18 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "323",
-      "dokumentnummer": "NOR40279883",
-      "hash": "sha256:25278aec4a60ddf88acc5811b6a02abfbfa4a627cc5c925db13e190e2d5ea16a",
+      "dokumentnummer": "NOR40282812",
+      "hash": "sha256:a7364da74e80a5dc6b5e2cc173510451bb3c354983e092b151e5ddfd01522c9d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-20",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/BAO/BegleitendeKontrolle153a.lean",
         "AustrianLawLean/BAO/Gemeinnuetzigkeit34.lean",
         "AustrianLawLean/BAO/Uebergang323.lean"
       ],
-      "bekannt": [
+      "historisch": [
+        "NOR40279883",
         "NOR40279885"
       ]
     },
@@ -751,17 +776,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "111",
-      "dokumentnummer": "NOR40263544",
-      "hash": "sha256:1531854bcb3eb798085f8aa68e7eb2e99f80eee3ab6064aae7ae153db6e595a0",
+      "dokumentnummer": "NOR40274638",
+      "hash": "sha256:cd3f85ade2485d2de1b057fa26fcab8f6a2b5808a91049605e799877c6e88949",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Strafen111.lean",
         "AustrianLawLean/FinStrG/Zeugen.lean"
       ],
-      "notiz": "Höchstbetrag der Zwangsstrafe (Abs 3)",
-      "bekannt": [
-        "NOR40274638"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274638 (vorher NOR40263544). Notiz davor: Höchstbetrag der Zwangsstrafe (Abs 3)",
+      "historisch": [
+        "NOR40263544"
       ]
     },
     {
@@ -839,18 +864,17 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "86a",
-      "dokumentnummer": "NOR40254846",
-      "hash": "sha256:d810dda90be66f1a4d3fae50f7f54971897acd0d6fd22567cb0df1d1bd18f63a",
+      "dokumentnummer": "NOR40274630",
+      "hash": "sha256:1ff5350b623100ecd6310cc274974c83e221c81f44ca3e8ab3c3ddfa8cfcb584",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Anbringenweg.lean"
       ],
-      "befristet": "2026-12-31",
-      "bekannt": [
-        "NOR40274630"
-      ],
-      "notiz": "ab 1. 1. 2027 NOR40274630 (nur Verordnungsermächtigung, Zulassung der Wege in § 85 Abs 2); beide Fassungen im Modul"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40274630 (vorher NOR40254846). Notiz davor: ab 1. 1. 2027 NOR40274630 (nur Verordnungsermächtigung, Zulassung der Wege in § 85 Abs 2); beide Fassungen im Modul",
+      "historisch": [
+        "NOR40254846"
+      ]
     },
     {
       "kurz": "BAO",
@@ -1273,15 +1297,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "86b",
-      "dokumentnummer": "NOR40104645",
-      "hash": "sha256:aeedd21fd4cbcabcd4347ea750560b160774c2f71cc5779bf37c94cc976e7dee",
+      "dokumentnummer": "NOR40274631",
+      "hash": "sha256:21fecd53f30099e0102630e143852a552b35d043a5e40908c8763e29d4b6c01f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Anbringen83a.lean"
       ],
-      "bekannt": [
-        "NOR40274631"
+      "historisch": [
+        "NOR40104645"
       ]
     },
     {
@@ -1289,15 +1313,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "112a",
-      "dokumentnummer": "NOR40093317",
-      "hash": "sha256:1051c53823246bb5e0074867f7c5b4c90a2b95c313668b87b0f92078ce6e7163",
+      "dokumentnummer": "NOR40274639",
+      "hash": "sha256:2fb8ad5af684850ff85281a7b3640b2277fd620dd07ed730d211702a32b06a11",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Strafen111.lean"
       ],
-      "bekannt": [
-        "NOR40274639"
+      "historisch": [
+        "NOR40093317"
       ]
     },
     {
@@ -1305,15 +1329,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "97",
-      "dokumentnummer": "NOR40218803",
-      "hash": "sha256:24aa1814a02980eefc8daf8b4f9ebf168b9f35cd15a3030fef92b7808b6c30dc",
+      "dokumentnummer": "NOR40274633",
+      "hash": "sha256:d7be311ba2dd6537008d61bf9d16643dc3b2ad9e14e4c3583ed008e7d02e3f47",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Zustellung97.lean"
       ],
-      "bekannt": [
-        "NOR40274633"
+      "historisch": [
+        "NOR40218803"
       ]
     },
     {
@@ -1321,15 +1345,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "97a",
-      "dokumentnummer": "NOR40218804",
-      "hash": "sha256:61df56b098a2aa53a64f545d3925aa03c682a8daad13fb3a9237810c2ea935ed",
+      "dokumentnummer": "NOR40274634",
+      "hash": "sha256:174fc0fd28718a1f70d92f64d44592b1efcb540042191e68645ab3226d50536e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Zustellung97.lean"
       ],
-      "bekannt": [
-        "NOR40274634"
+      "historisch": [
+        "NOR40218804"
       ]
     },
     {
@@ -1337,15 +1361,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "98a",
-      "dokumentnummer": "NOR40124289",
-      "hash": "sha256:b7477238768109f93c3f8449590d12db0f1531cc50aeff077a791c1925569e8f",
+      "dokumentnummer": "NOR40274636",
+      "hash": "sha256:70b4b874b525b65b985c05d98c5653202279fe4f05dd51661f88453c32b0ae50",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Zustellung97.lean"
       ],
-      "bekannt": [
-        "NOR40274636"
+      "historisch": [
+        "NOR40124289"
       ]
     },
     {
@@ -1354,6 +1378,9 @@
       "art": "§",
       "nummer": "99a",
       "dokumentnummer": "NOR40274643",
+      "hash": "sha256:f809b056c9ac734e00a63425cf8dfab333d6523f75f06b2c92e3e862dc4fd7ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Zustellung97.lean"
       ],
@@ -1365,15 +1392,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "100",
-      "dokumentnummer": "NOR40211807",
-      "hash": "sha256:d93bf6734e34fe2f50fa5b155b56eb396dfaff3e1f426298f3d3a1cd987deb15",
+      "dokumentnummer": "NOR40274637",
+      "hash": "sha256:bca6acffdca8ec1b2581005541068b64aed15387d04938e751ccca20dfe0342a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Zustellung97.lean"
       ],
-      "bekannt": [
-        "NOR40274637"
+      "historisch": [
+        "NOR40211807"
       ]
     },
     {
@@ -1381,15 +1408,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "90a",
-      "dokumentnummer": "NOR40218800",
-      "hash": "sha256:1235a7f460ee9c8fd1039a25bcd88c1142afb9fd604fe932382d6f0e20fff38b",
+      "dokumentnummer": "NOR40274632",
+      "hash": "sha256:005f8e6b3928eef4da6f15758a955d670e815e49442ebd10524bcdbe7b3196ca",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Niederschrift87.lean"
       ],
-      "bekannt": [
-        "NOR40274632"
+      "historisch": [
+        "NOR40218800"
       ]
     },
     {
@@ -1959,14 +1986,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "48c",
-      "dokumentnummer": "NOR40271073",
-      "hash": "sha256:e93c7fa21cf84860e48e46453036c5fcde6de3c003c0db9a710598a6a9d91bac",
+      "dokumentnummer": "NOR40282791",
+      "hash": "sha256:891b9eaf56f720eaa51d74d82ba57e79dc0b496838e49ce6ac422d27a87d674d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Geheimhaltung48a.lean"
       ],
-      "bekannt": [
+      "historisch": [
+        "NOR40271073",
         "NOR40279881"
       ]
     },
@@ -4250,14 +4278,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "158",
-      "dokumentnummer": "NOR40254850",
-      "hash": "sha256:a1d389328beb3a6528aeb112cf54fdf0b56580ab42f18028bee1b0ff7d36bb6d",
+      "dokumentnummer": "NOR40282803",
+      "hash": "sha256:577c3d0c19dbba0d799031d9bd586acd0e9c8217ab6a5afb2b03c15d548a20c4",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Beistand158.lean"
       ],
-      "bekannt": [
+      "historisch": [
+        "NOR40254850",
         "NOR40279882"
       ]
     },
@@ -4634,14 +4663,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "324",
-      "dokumentnummer": "NOR40032057",
-      "hash": "sha256:c77acc4ffc5f51a285c4672d5b8697a1651b7d5a01f3e28bd948d4d01f5552b8",
+      "dokumentnummer": "NOR40282813",
+      "hash": "sha256:0a6a1fe8a304762103ae66d5f0ad7eb591bf339c3e65e679cb3c50a85713196b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Uebergang317.lean"
       ],
-      "bekannt": [
+      "historisch": [
+        "NOR40032057",
         "NOR40279884"
       ]
     },
@@ -5287,15 +5317,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "263",
-      "dokumentnummer": "NOR40145098",
-      "hash": "sha256:4594e84f824425d6be628ff7f73d4398e1307a0c47d437ec07e38cced179c2a0",
+      "dokumentnummer": "NOR40274689",
+      "hash": "sha256:5df12959b97d318a2c415aa2bfbafda4f1afffc1c57ca5d33cf1ae09ac1c50e5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Vorlage262.lean"
       ],
-      "bekannt": [
-        "NOR40274689"
+      "historisch": [
+        "NOR40145098"
       ]
     },
     {
@@ -5342,15 +5372,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "272",
-      "dokumentnummer": "NOR40189979",
-      "hash": "sha256:5b5af0c4823b526a9ea76d39337294edfc26b4443f82a183e59c08e9b3d752b5",
+      "dokumentnummer": "NOR40274690",
+      "hash": "sha256:e3055b64f3328c8daa15f2a4369a686d8d06734bd8401250452fcbfe025e7f27",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Gerichtsverfahren268.lean"
       ],
-      "bekannt": [
-        "NOR40274690"
+      "historisch": [
+        "NOR40189979"
       ]
     },
     {
@@ -5371,15 +5401,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "274",
-      "dokumentnummer": "NOR40274691",
-      "hash": "sha256:61e46acaa99bbffe3cf063c2ea481d29a3f854aeeb828b65dd67b9aeb514dd43",
+      "dokumentnummer": "NOR40274692",
+      "hash": "sha256:3c264f77b947c3c1f26fd072c090707bcf4a55c7400f466c429897bf62a25524",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Verhandlung274.lean"
       ],
-      "bekannt": [
-        "NOR40274692"
+      "historisch": [
+        "NOR40274691"
       ]
     },
     {
@@ -5387,15 +5417,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "278",
-      "dokumentnummer": "NOR40189976",
-      "hash": "sha256:3b3bf2f976c716e70474bf253b0b59c9b8ebaa70bb1ef1fc5240909a4cbfd63e",
+      "dokumentnummer": "NOR40274695",
+      "hash": "sha256:a74fd56430426d2df161206743af69ecdda34420315d6d651e74128549134637",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Entscheidung278.lean"
       ],
-      "bekannt": [
-        "NOR40274695"
+      "historisch": [
+        "NOR40189976"
       ]
     },
     {
@@ -5403,15 +5433,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "283",
-      "dokumentnummer": "NOR40189981",
-      "hash": "sha256:d038f017a98580c3f6fe38042d0f33b8eaf870faa376b5c80bf3db729e781603",
+      "dokumentnummer": "NOR40274696",
+      "hash": "sha256:5ff5eb390388f5c83b42e946364204b5b58bd2bd50f0cb5afdf03eccc168878b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnisbeschwerde283.lean"
       ],
-      "bekannt": [
-        "NOR40274696"
+      "historisch": [
+        "NOR40189981"
       ]
     },
     {
@@ -5419,15 +5449,15 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "285",
-      "dokumentnummer": "NOR40145119",
-      "hash": "sha256:d57aa8adc57b07a9e9d413201d333df508574e1de04f44e62d11721e882c2b6d",
+      "dokumentnummer": "NOR40274697",
+      "hash": "sha256:ba36062854ea8f25d5db6fc0c68da74f00ad870f6b5a1ba18e63d4bdd0444a49",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnisbeschwerde283.lean"
       ],
-      "bekannt": [
-        "NOR40274697"
+      "historisch": [
+        "NOR40145119"
       ]
     },
     {
