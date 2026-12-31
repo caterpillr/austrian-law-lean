@@ -21,6 +21,9 @@ namespace AustrianLawLean.Altersgrenzen.WrSBBG
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Altersgrenzen.Uebersicht (Beginn Thema)
 
+/-- Erster Tag der Fassung, für die die Zeile gilt. -/
+def giltAb : AustrianLawLean.Grundlagen.Datum := AustrianLawLean.WrSBBG.geltungsbeginn
+
 inductive Zeile where
   | sozialbetreuungWien
   deriving DecidableEq, Repr
