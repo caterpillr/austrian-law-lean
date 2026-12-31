@@ -22,20 +22,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Der Wiederholungsrahmen ist höher (`wiederholung_hoeher`):** 7 260 Euro gegenüber 3 600 Euro (Fassung des RIS).
 * **Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung (`gerichtlich_keine_uebertretung`, ausgewiesen):** Das ist die Subsidiarität des Satzes 1.
-* **Offene Zahl im Rahmen (Frage zum Gesetzestext):** § 7 Abs 1 des Arzneibuchgesetzes 2012 nennt für die Wiederholung 7 200 Euro, dieses Gesetz 7 260 Euro. Ob
-  es sich um eine Absicht oder einen Fehler handelt, ist nicht geprüft; das Modell rechnet die Zahl des Wortlauts (siehe `ArzneibuchG/Pflichten`).
+* **Zwei Beträge:** § 7 Abs 1 des Arzneibuchgesetzes 2012 nennt für die Wiederholung 7 200 Euro, dieses Gesetz 7 260 Euro. Jedes Gesetz rechnet das Modell nach seinem Wortlaut (siehe `ArzneibuchG/Pflichten`).
 
 ## Nicht modelliert
 
 * Die einzelnen Tatbestände des Abs 1 (Z 1 bis 7: Einfuhr ohne Bescheinigung, Verbringen ohne Meldung, Blutprodukte, Heilvorkommen, Aufzeichnungen, Behinderung der
   Kontrolle); das Modell kennt keinen Tatbestand.
+* Der Versuch (Abs 2) ist strafbar, aber nicht gerechnet.
 * Der Verfall (Abs 3): vorsätzliche Tat, und auch ohne verfolgbare Person möglich. Er ist eine Befugnis; das Modell rechnet ihn nicht.
 * Die Fassung vor 1. Jänner 2024 und die Strafzumessung.
 
 ## Geltungsbeginn
 
-Die Strafnorm gilt in der Fassung des RIS. § 21 Abs 1 Z 2 stammt aus BGBl. I Nr. 194/2023 (§ 26 Abs 9, Tag nach der Kundmachung). Der Strafrahmen des Eingangssatzes
-ist in den Übergangsbestimmungen nicht genannt: ob er seit 2010 unverändert ist, ist nicht verglichen. Vor dem Geltungsbeginn gibt das Modell `offen` (`inGeltung`).
+Die Strafnorm gilt in der Fassung des RIS. § 21 Abs 1 Z 2 stammt aus BGBl. I Nr. 194/2023 (§ 26 Abs 9, Tag nach der Kundmachung; das Datum ist nicht gelesen). Der Strafrahmen des Eingangssatzes
+ist in den Übergangsbestimmungen nicht genannt: ob er seit 2010 unverändert ist, ist nicht verglichen. `inGeltung` zeigt den Tag; die Ergebnisfunktionen rufen es nicht auf, Sachverhalte vor 2024 sind nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,8 +61,8 @@ def hoechstbetragCent : Wertung → Option Nat
   | .nein => some 360000
   | .offen => none
 
-/-- Verwaltungsübertretung nach § 21 Abs 1 Satz 1: nur, wenn die Tat nicht gerichtlich strafbar ist. -/
-def verwaltungsuebertretung (gerichtlich : Wertung) : Wertung :=
+/-- Nicht gerichtlich strafbar (Subsidiarität nach § 21 Abs 1 Satz 1). Ob einer der Tatbestände Z 1 bis 7 erfüllt ist, prüft das Modell nicht: `ja` heißt nur, dass die Tat nicht gerichtlich strafbar ist. -/
+def nichtGerichtlich (gerichtlich : Wertung) : Wertung :=
   nicht gerichtlich
 
 /-- Ausgewiesen: Der Wiederholungsrahmen liegt über dem Rahmen beim ersten Mal. -/
@@ -70,14 +70,14 @@ theorem aweg_strafe_wiederholung_hoeher : (hoechstbetragCent .ja).getD 0 > (hoec
   decide
 
 /-- Ausgewiesen: Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung. -/
-theorem strafe_gerichtlich_keine_uebertretung : verwaltungsuebertretung .ja = .nein := rfl
+theorem strafe_gerichtlich_keine_uebertretung : nichtGerichtlich .ja = .nein := rfl
 
 /-- Beispiele: Ersttat ist 3 600 Euro, Wiederholung 7 260 Euro, offene Wiederholung ergibt keine Zahl. -/
 example : hoechstbetragCent .nein = some 360000 ∧ hoechstbetragCent .ja = some 726000 ∧ hoechstbetragCent .offen = none := by
   decide
 
 /-- Beispiele zur Subsidiarität: eine nicht gerichtlich strafbare Tat ist Verwaltungsübertretung; offen bleibt offen. -/
-example : verwaltungsuebertretung .nein = .ja ∧ verwaltungsuebertretung .offen = .offen := by
+example : nichtGerichtlich .nein = .ja ∧ nichtGerichtlich .offen = .offen := by
   decide
 
 example : inGeltung ⟨2023, 12, 31⟩ = .offen ∧ inGeltung ⟨2024, 1, 1⟩ = .ja := by

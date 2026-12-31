@@ -31,11 +31,11 @@ Keine Entscheidung zum Arzneibuchgesetz 2012 gefunden: die Suche nach dem Titel 
 
 ## Befunde
 
-* **Ein Prüfzertifikat befreit von der Prüfpflicht, eine fehlende Herstellung nicht (`zertifikat_befreit`, `kein_herstellen_keine_pflicht`):** Liegt ein Zertifikat vor, ist
-  die Pflicht ausgeschlossen (`nein`), auch wenn der Betrieb herstellt. Stellt der Betrieb nicht her, besteht keine Pflicht, ob es ein Zertifikat gibt oder nicht.
-* **Identitätsprüfung nur bei Arzneiwaren, die keine Spezialitäten sind (`identitaetspruefungFaellig`, `identitaet_spezialitaet`):** Die Abgabe einer Arzneispezialität
+* **Ein Prüfzertifikat befreit von der Prüfpflicht, wer nicht herstellt oder prüft, hat ohnehin keine Pflicht (`zertifikat_befreit`, `kein_herstellen_keine_pflicht`):** Liegt ein Zertifikat vor, ist
+  die Pflicht ausgeschlossen (`nein`), auch wenn der Betrieb herstellt. Herstellt und prüft der Betrieb nicht (`herstellt` heißt: herstellt oder prüft), besteht keine Pflicht, ob es ein Zertifikat gibt oder nicht.
+* **Identitätsprüfung nur bei Arzneimitteln, die keine Spezialitäten sind (`identitaetspruefungFaellig`, `identitaet_spezialitaet`):** Die Abgabe einer Arzneispezialität
   an Letztverbraucher löst die Pflicht nicht aus. Die Pflicht besteht dagegen auch dann, wenn das Arzneibuch keine Angaben zur Identität enthält (§ 5 Abs 3 Satz 2).
-* **Die Aufbewahrung richtet sich nach der letzten Unterschrift (`aufbewahrungBis`, Beispiel):** Mit einer späteren Unterschrift verschiebt sich das Ende.
+* **Die Aufbewahrung richtet sich nach der letzten Unterschrift (`aufbewahrungBis`, Beispiel):** Das Modell kennt nur die letzte datierte Unterschrift; eine frühere bleibt unberücksichtigt.
 
 ## Nicht modelliert
 
@@ -44,13 +44,14 @@ Keine Entscheidung zum Arzneibuchgesetz 2012 gefunden: die Suche nach dem Titel 
   Ob eine Monographie des Arzneibuchs eine Regel verlangt, ist nicht geprüft.
 * Die Aufzeichnungsinhalte des § 5 Abs 4 Z 1 bis 8 und die Frage, ob sie elektronisch genügen.
 * Die Strafe der einzelnen Tatbestände (§ 7 Abs 1 Z 1 bis 4 je nach Verstoß); das Modell kennt die Tatbestände nicht.
+* Der Versuch (§ 7 Abs 2).
 * Die frühere Fassung (vor 1. Jänner 2024).
 
 ## Geltungsbeginn
 
 Die Regeln gelten in der Fassung des RIS. Nach § 8 Abs 3 gilt die Fassung von BGBl. I Nr. 186/2023 ab 1. Jänner 2024 für § 1 Abs 1, § 2, § 4 Abs 1 und 3, § 5 Abs 1, 3 und Abs 4 Z 2,
 § 6, § 7 Abs 1 Z 1 und 3 sowie § 9. Nicht genannt sind § 5 Abs 2, § 5 Abs 4 (Schlussteil: Aufbewahrung), § 7 Abs 1 Eingangssatz und Z 2 und 4: Ob sie seit 2012 unverändert
-sind, ist nicht verglichen. Vor dem Geltungsbeginn gibt das Modell `offen` (`inGeltung`).
+sind, ist nicht verglichen. `inGeltung` zeigt den Tag; die Ergebnisfunktionen rufen es nicht auf, Sachverhalte vor 2024 sind nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,7 +80,7 @@ def qualitaetspruefungPflicht (herstellt zertifikat : Wertung) : Wertung :=
 def identitaetspruefungFaellig (abgabeAnVerbraucher spezialitaet : Bool) : Bool :=
   abgabeAnVerbraucher && !spezialitaet
 
-/-- Die Aufbewahrung nach § 5 Abs 4 (Schlussteil): fünf Jahre von der letzten datierten Unterschrift an, als Jahrestag gezählt (Lesart). -/
+/-- Die Aufbewahrung nach § 5 Abs 4 (Schlussteil): fünf Jahre von der letzten datierten Unterschrift an, als Jahrestag gezählt (Lesart). Das Datum ist das früheste Ende der Pflicht (‚mindestens‘). -/
 def aufbewahrungBis (letzteUnterschrift : Datum) : Datum :=
   Datum.plusJahre letzteUnterschrift 5
 
@@ -111,7 +112,7 @@ example : identitaetspruefungFaellig true true = false ∧ identitaetspruefungFa
 theorem identitaet_spezialitaet (abgabe : Bool) : identitaetspruefungFaellig abgabe true = false := by
   cases abgabe <;> decide
 
-/-- Beispiele zur Aufbewahrung: die letzte Unterschrift (30. Juni 2027) bestimmt das Ende (30. Juni 2032), nicht die erste. Ein Schaltjahrtag wird zum 28. Februar. -/
+/-- Beispiele zur Aufbewahrung: die übergebene letzte Unterschrift (30. Juni 2027) bestimmt das Ende (30. Juni 2032), Ein Schaltjahrtag wird zum 28. Februar. -/
 example : aufbewahrungBis ⟨2027, 6, 30⟩ = ⟨2032, 6, 30⟩ ∧ aufbewahrungBis ⟨2028, 2, 29⟩ = ⟨2033, 2, 28⟩ := by
   decide
 

@@ -23,20 +23,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Annahmen (Lesarten)
 
-* **Zählweise:** Die Frist beginnt am Tag nach dem Ereignis (Verbringen oder Einlangen). Wochen sind Kalenderwochen zu sieben Tagen. „Zwei Monate“
+* **Zählweise:** Die Frist beginnt am Tag nach dem Ereignis (Verbringen oder Einlangen). Wochen sind sieben Kalendertage. ‚Zwei Monate‘
   endet am gleichen Tag des zweiten Monats (`Datum.plusMonate`; der 31. wird zum letzten Tag des Monats). Diese Zählweise ist eine Lesart; das Gesetz sagt
   sie nicht.
 * **Verschiebung am freien Tag:** Das Gesetz sagt nichts. Die Modelle rechnen die Enden mit `endeAvgOderArt5` (Art 5 EuFrÜb oder § 33 Abs 2 AVG): fällt das
   rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, steht das Ende fest, wenn beide Regeln gleich ausgehen, sonst ist es zwischen zwei Tagen
   offen. Die Bescheid-Fiktion ist eine Frist der Behörde; ob § 33 AVG hier gilt, bleibt offen.
 * **Vorlauf** (mindestens N Tage vor dem Verbringen) ist rückwärts gerechnet: der späte Rand ist der rechnerische Tag, der frühe der vorangehende Werktag (Lesart, siehe `rueckwaerts_vorlauf`).
-* **§ 6 Abs 3:** Ob die Verordnung nach § 81a AMG erlassen ist, ist eine Tatsache, die das Modell nicht kennt: Eingabe `verordnung` (Voreinstellung
-  `offen` ist nicht gesetzt; der Aufrufer nennt sie). Ohne Verordnung gibt es aus dieser Fassung keine Zwei-Monats-Frist; das Ergebnis ist `none`, nie „zu spät“.
+* **§ 6 Abs 3:** Ob die Verordnung nach § 81a AMG erlassen ist, ist eine Tatsache, die das Modell nicht kennt: Eingabe `verordnung` (der Aufrufer nennt sie). Ohne Verordnung gibt es aus dieser Fassung keine Zwei-Monats-Frist; das Ergebnis ist `none`, nie ‚zu spät‘.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu diesen Fristen gefunden (siehe Modultabelle der Gruppe; die Suche nach den Titeln des Gesetzes ergab keine Rechtssätze zu den
-Meldefristen in der Fassung 2024).
+Keine Entscheidung zu diesen Fristen gefunden: Die Volltexte der neuesten Treffer im Cache nennen das Gesetz nicht.
 
 ## Befunde
 
@@ -50,15 +48,16 @@ Meldefristen in der Fassung 2024).
 * Die früheren Fassungen der Meldefristen (vor 1. Jänner 2024, zum Teil aus den Jahren 2010 bis 2013; der RIS-Index nennt sie je Paragraph).
 * Der Inhalt der Meldung (§ 6 Abs 4, § 7 Abs 5, § 8 Abs 5, § 9 Abs 3) und die Befugnis, sie elektronisch zu erstatten (§ 4 Abs 2).
 * Die Verordnungen nach § 81a AMG und nach § 14 Abs 6 (Unterlagen) sind nicht geprüft.
+* Reichweite: § 1 Abs 2 (Medizinprodukte), § 11 Abs 1 (Ausnahmen von §§ 3 bis 10, auch Z 1 für zugelassene Spezialitäten), § 6 Abs 6, § 8 Abs 7 und § 16 (Blutprodukte in kleiner Menge) sind nicht modelliert. § 26 Abs 2 Satz 2: bis zur Verordnung gilt § 2 Abs 6 AWEG 2002 weiter (nicht geprüft).
 * Die Befreiung von der Meldung für klinische Prüfungen (§ 6 Abs 2, § 14 Abs 8) und das Gutachten nach § 8 Abs 2 sind nicht modelliert.
 * Die Frage, ob die Meldung beim Bundesamt eingelangt sein muss oder schon abgesendet sein darf, ist nicht geregelt; das Modell nimmt das Einlangen an.
 
 ## Geltungsbeginn
 
 Die Fristen gelten in der Fassung des RIS (Stand 31. Dezember 2026). Nach der Übergangsbestimmung § 26 Abs 8 gilt die Fassung von BGBl. I Nr. 186/2023 ab 1. Jänner 2024
-für § 7 Abs 1 (Eingangssatz und Abs 5 Z 1), § 8 Abs 1 (Eingangssatz und Z 2), Abs 2, 4, 5 Z 1 und 2, Abs 6 und 7 sowie § 9 Abs 1 bis 5. § 6a stammt aus BGBl. I Nr. 194/2023 (§ 26 Abs 9). Nicht namentlich genannt
+für § 7 Abs 1 (Einleitungssatz) und § 7 Abs 5 Z 1, § 8 Abs 1 (Eingangssatz und Z 2), Abs 2, 4, 5 Z 1 und 2, Abs 6 und 7 sowie § 9 Abs 1 bis 5. § 6a stammt aus BGBl. I Nr. 194/2023 (§ 26 Abs 9); er gilt ab dem Tag nach der Kundmachung, das Datum ist nicht gelesen. Nicht namentlich genannt
 sind § 6 Abs 3 (nur mit Verordnung nach § 26 Abs 2), § 7 Abs 2 und 4 sowie § 14 Abs 1, 5 und 7: Ob ihr Wortlaut seit 2010 unverändert ist, ist nicht verglichen (siehe
-„Nicht modelliert“). Vor dem Geltungsbeginn gibt das Modell `offen` (`inGeltung`), nie eine Frist mit Ergebnis.
+‚Nicht modelliert‘). `inGeltung` zeigt den Tag; die Ergebnisfunktionen rufen es nicht auf, Sachverhalte vor 2024 sind nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,12 +74,12 @@ open AustrianLawLean.Grundlagen.Fristende
 /-- Der Tag, ab dem die Fristen dieses Moduls in der geprüften Fassung gelten (1. Jänner 2024, § 26 Abs 8 AWEG; § 6a nach § 26 Abs 9). -/
 def geltungsbeginn : Datum := ⟨2024, 1, 1⟩
 
-/-- `ja` ab dem Geltungsbeginn. Davor kennt das Modell die frühere Fassung nicht und gibt `offen`, nie eine Frist mit Ergebnis. -/
+/-- `ja` ab dem Geltungsbeginn, `offen` davor. Die Ergebnisfunktionen rufen es nicht auf. -/
 def inGeltung (tag : Datum) : Wertung :=
   if Datum.le geltungsbeginn tag then ja else offen
 
 /-- Rückwärts gerechnetes Ende des Vorlaufs: `tage` Kalendertage vor dem Verbringen. Der späte Rand ist der rechnerische Tag (keine Verschiebung); fällt er
-    auf einen freien Tag, ist der vorangehende Werktag der frühe Rand. Ob das Gesetz rückwärts verschiebt, sagt es nicht (Lesart: beide Ränder). -/
+    auf einen freien Tag, ist der vorangehende Werktag der frühe Rand. Ob das Gesetz rückwärts verschiebt, sagt es nicht (Lesart: beide Ränder; der frühe Rand folgt hier § 903 ABGB, die Spiegelung des § 33 AVG ergäbe einen anderen Tag und ist nicht gerechnet). -/
 def rueckwaerts_vorlauf (verbringen : Datum) (tage : Nat) : Ende :=
   let rechnerisch := Datum.toTag verbringen - tage
   Ende.aus (vorangehenderWerktag (argKalender .offen) rechnerisch) rechnerisch
@@ -110,8 +109,7 @@ def meldefrist6a (verbringen : Datum) : Ende := endeTage verbringen 14
 /-- Rechtzeitig, wenn die Meldung am Tag `meldung` erfolgt? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, dazwischen `offen`. -/
 def rechtzeitig (e : Ende) (meldung : Datum) : Wertung := e.rechtzeitig meldung.toTag
 
-/-- Die Fiktion der Bewilligung (§ 7 Abs 4, § 8 Abs 4, § 9 Abs 4, § 14 Abs 5) nach `tage` Tagen ab dem Einlangen. `untersagt` sagt, ob bis zum Tag `tag`
-    eine Untersagung ergangen ist (Eingabe; `nein`: bis dahin keine). Ergebnis: `nein` bei Untersagung, `ja` erst nach Ende der Frist ohne
+/-- Die Fiktion der Bewilligung (§ 7 Abs 4, § 8 Abs 4, § 9 Abs 4, § 14 Abs 5) nach `tage` Tagen ab dem Einlangen. `untersagt` sagt, ob eine Untersagung innerhalb der Frist ergangen ist (Eingabe; eine Untersagung nach Fristende gehört nicht hierher). Ergebnis: `nein` bei Untersagung, `ja` erst nach Ende der Frist ohne
     Untersagung, sonst `offen` (die Frist läuft noch oder ihr Ende steht nicht fest). -/
 def bewilligt (einlangen tag : Datum) (tage : Nat) (untersagt : Wertung) : Wertung :=
   match untersagt with
@@ -121,6 +119,10 @@ def bewilligt (einlangen tag : Datum) (tage : Nat) (untersagt : Wertung) : Wertu
     match (endeTage einlangen tage).rechtzeitig tag.toTag with
     | .nein => .ja
     | _ => .offen
+
+/-- Der Bedarf des § 14 Abs 7 (Blutprodukte als Arzneispezialitäten, zwei Monate): gleiche Rechnung wie § 6 Abs 3, ohne Verordnungsbedingung. -/
+def meldefrist14Abs7 (verbringen : Datum) : Ende :=
+  endeAvgOderArt5 (verbringen.plusMonate 2)
 
 /-- Ein Tag nach dem spätesten Ende ist `rechtzeitig` nicht mehr `ja` oder `offen`, sondern `nein`. -/
 theorem rechtzeitig_nach_spaet (e : Ende) (tag : Nat) (hfs : e.frueh ≤ e.spaet) (h : e.spaet < tag) :
@@ -161,6 +163,9 @@ example : meldefrist6 .ja ⟨2026, 12, 31⟩ = some (.am (Datum.toTag ⟨2027, 3
   decide
 
 /-- Beispiele zu § 8 Abs 6: eine Woche bei der Folgecharge, zwei Wochen beim ersten Verbringen. -/
+example : meldefrist14Abs7 ⟨2027, 2, 10⟩ = .am (Datum.toTag ⟨2027, 4, 12⟩) := by
+  decide
+
 example : frist8Tage true = 14 ∧ frist8Tage false = 7 ∧ vorlauf ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ (frist8Tage false) = .ja ∧
     vorlauf ⟨2027, 3, 2⟩ ⟨2027, 3, 8⟩ (frist8Tage false) = .nein := by
   decide
