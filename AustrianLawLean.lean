@@ -479,6 +479,7 @@ import AustrianLawLean.Alltagsfristen.GrundkaufLaender
 import AustrianLawLean.Alltagsfristen.GSVG1
 import AustrianLawLean.Alltagsfristen.GSVG2
 import AustrianLawLean.Alltagsfristen.GSVG3
+import AustrianLawLean.Alltagsfristen.GSVG5
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -1324,6 +1325,7 @@ import AustrianLawLean.Betraege.GSVG1
 import AustrianLawLean.Betraege.GSVG2
 import AustrianLawLean.Betraege.GSVG3
 import AustrianLawLean.Betraege.GSVG4
+import AustrianLawLean.Betraege.GSVG5
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2893,6 +2895,7 @@ import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
 import AustrianLawLean.Fragen.GewerblichKrank
+import AustrianLawLean.Fragen.GewerblichPension
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -4228,6 +4231,10 @@ import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GSVG.Nachentrichtung
 import AustrianLawLean.GSVG.Pflicht
+import AustrianLawLean.GSVG.PvBemessung
+import AustrianLawLean.GSVG.PvWanderversicherung
+import AustrianLawLean.GSVG.PvWartezeit
+import AustrianLawLean.GSVG.PvZeiten
 import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
