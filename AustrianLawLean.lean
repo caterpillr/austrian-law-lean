@@ -2976,6 +2976,7 @@ import AustrianLawLean.Fragen.KassenGremienAufsicht
 import AustrianLawLean.Fragen.Kassenvertrag
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.Katastrophenhilfe
+import AustrianLawLean.Fragen.KatastrophenhilfeKrntSbgStmk
 import AustrianLawLean.Fragen.KatastrophenhilfeLaender
 import AustrianLawLean.Fragen.KatastrophenplaeneTirol
 import AustrianLawLean.Fragen.KatFGFeuerwehr
@@ -4072,6 +4073,7 @@ import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
 import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.Grundlagen.Sammlungsrecht
+import AustrianLawLean.Grundlagen.SicherWerktag
 import AustrianLawLean.Grundlagen.SpaetestesEnde2020
 import AustrianLawLean.Grundlagen.Strafenfenster
 import AustrianLawLean.Grundlagen.Stufenbau
@@ -4874,6 +4876,9 @@ import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Wildschaden
+import AustrianLawLean.KtnKHG.Entschaedigung
+import AustrianLawLean.KtnKHG.Notfallplaene
+import AustrianLawLean.KtnKHG.Strafen
 import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLGlBG.Verfahren
 import AustrianLawLean.KtnLSiG.Draussen
@@ -5990,6 +5995,7 @@ import AustrianLawLean.SbgJagdG.Paechter
 import AustrianLawLean.SbgJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Verpachtung
 import AustrianLawLean.SbgJagdG.Wildschaden
+import AustrianLawLean.SbgKatBeirat.Sitzung
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
 import AustrianLawLean.SbgKBBG.Bewilligung
@@ -6576,6 +6582,7 @@ import AustrianLawLean.StmkJagdG.Strafen
 import AustrianLawLean.StmkJagdG.Verbote
 import AustrianLawLean.StmkJagdG.Vorkehrungen
 import AustrianLawLean.StmkJagdG.Wildschaden
+import AustrianLawLean.StmkKatMedaille.Verleihung
 import AustrianLawLean.StmkKBBG.Aufnahme
 import AustrianLawLean.StmkKBBG.Aufsicht
 import AustrianLawLean.StmkKBBG.Besuchspflicht
