@@ -38,11 +38,12 @@ Wortlaut dieser Fassung; einen Stichtag führt `lehrgangEinhaltAm`, davor keine 
 2. **„Tage“** sind Ausbildungstage, als ganze Zahlen geliefert (Eingabe).
 3. **§ 6 Abs 2 „zur Hälfte im Sommer und im Winter“**: Bei genau gleichen Teilen (mindestens 14 Tage zusammen) ist das Erfordernis erfüllt;
    sind Sommer oder Winter unter sieben Tagen, nicht. Ungleiche Teile mit je mindestens sieben Tagen lässt der
-   Wortlaut offen (`offen`), ebenso eine noch fehlende Bestätigung.
-6. **„im Ausmaß von“ (§ 6 Abs 1 Z 2 bis 5)** ohne „mindestens“ wird wie Z 1 und § 5 als Mindestmaß gelesen (§ 7 spricht von mindestens).
+   Wortlaut offen (`offen`), ebenso eine noch fehlende Bestätigung. Gegenlesart: Bei einem Mindestmaß schadet der Überschuss nicht (8 und 7
+   Tage enthalten 7 und 7); dann wäre das Ergebnis `ja`.
 4. **§ 22 Abs 4** nennt nur eine hinreichende Bedingung („gilt dieser Ausbildungsabschnitt als erfolgreich besucht“); fehlt eine
    Voraussetzung, sagt der Satz nichts (`offen`). Die Mindestdauer des Abschnitts (neun Tage) ist als Voraussetzung mitgezählt (Lesart).
 5. **§ 15 Abs 1** knüpft den Status an die erfolgreiche Absolvierung des ersten, 8 Tage umfassenden Kursteiles.
+6. **„im Ausmaß von“ (§ 6 Abs 1 Z 2 bis 5)** ohne „mindestens“ wird wie Z 1 und § 5 als Mindestmaß gelesen (§ 7 spricht von mindestens).
 
 ## Nicht modelliert
 

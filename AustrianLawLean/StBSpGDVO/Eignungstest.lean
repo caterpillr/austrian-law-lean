@@ -33,6 +33,9 @@ Funktionen beschreiben den Wortlaut dieser Fassung. Übergangsbestimmungen enth�
 3. **„dies alles in verschiedenen Gebirgsgruppen und im Schwierigkeitsgrad 3 und höher“** bezieht sich auf die zehn Eis- und Hochtouren (oder
    mehr) und bleibt als eine Wertung `verschiedeneGruppen`.
 4. **„fünftägige … Durchquerung“:** mindestens fünf Tage am Stück.
+6. **Ersetzter schisportlicher Teil (§ 34 Abs 2 Satz 1, § 35 Abs 2 und 3):** Welche Teile des Wintertests „schisportlich“ sind, sagt der Text
+   nicht. Ist der Teil anerkannt, ergibt ein fehlender Aufstieg (Abs 2 Z 1) `offen` statt `nein`; die Schitechnik (Z 2) ist dann nicht in
+   `uebrige` mitzuzählen.
 5. **Gegenlesart zu 3:** Liest man „dies alles“ auf die ganze Aufzählung, müssten auch die Fels- und Sportklettertouren in verschiedenen
    Gebirgsgruppen liegen; die Eingabe `verschiedeneGruppen` ist dann über alle zu beurteilen.
 
@@ -134,15 +137,16 @@ structure Pruefungstouren where
 def pruefungstourenErfuellt (p : Pruefungstouren) : Bool := 2 ≤ p.eisklettern && 2 ≤ p.sportklettern && 2 ≤ p.felsklettern
 
 /-- § 8 Abs 2 und 3 mit Stichtag (Tag des Eignungstests): Aufstieg (Abs 2 Z 1), Prüfungstouren, Tourenbericht und die Teile ohne Rechenregel
-(Schitechnik, Eisparcours, Felsparcours, Einzelgespräch) als Wertung `uebrige`. Vor dem 13. November 2023 keine Aussage. -/
-def eignungstestAm (stichtag : Datum) (aufstiegHm aufstiegMin : Nat) (p : Pruefungstouren) (b : Tourenbericht) (uebrige : Wertung) :
-    Option Wertung :=
+(Schitechnik, Eisparcours, Felsparcours, Einzelgespräch) als Wertung `uebrige`. `schisportlichErsetzt`: der schisportliche Teil ist nach § 34
+Abs 2 oder § 35 Abs 2 oder 3 anerkannt (Lesart 6). Vor dem 13. November 2023 keine Aussage. -/
+def eignungstestAm (stichtag : Datum) (aufstiegHm aufstiegMin : Nat) (p : Pruefungstouren) (b : Tourenbericht) (uebrige : Wertung)
+    (schisportlichErsetzt : Bool) : Option Wertung :=
   if Datum.lt stichtag fassungAb then none
-  else some (if !aufstiegOk aufstiegHm aufstiegMin || !pruefungstourenErfuellt p then .nein
+  else some (if (!aufstiegOk aufstiegHm aufstiegMin && !schisportlichErsetzt) || !pruefungstourenErfuellt p then .nein
     else match tourenberichtErfuellt b, uebrige with
       | .nein, _ => .nein
       | _, .nein => .nein
-      | .ja, .ja => .ja
+      | .ja, .ja => if aufstiegOk aufstiegHm aufstiegMin then .ja else .offen
       | _, _ => .offen)
 
 /-! ## Beispiele -/
@@ -171,11 +175,12 @@ example : felstourenErfuellt (List.replicate 15 musterTour) = .ja := by decide
 example : pruefungstourenErfuellt ⟨2, 2, 2⟩ = true ∧ pruefungstourenErfuellt ⟨2, 1, 2⟩ = false := by decide
 example : musterTour.zaehltAb 15 = true ∧ Felstour.zaehltAb 15 ⟨301, 16, false⟩ = true := by decide
 
-example : eignungstestAm ⟨2023, 11, 12⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .ja = none := by decide
-example : eignungstestAm ⟨2023, 11, 13⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .ja = some .ja := by decide
-example : eignungstestAm ⟨2024, 1, 1⟩ 1000 106 ⟨2, 2, 2⟩ musterBericht .ja = some .nein := by decide
-example : eignungstestAm ⟨2024, 1, 1⟩ 1000 105 ⟨1, 2, 2⟩ musterBericht .ja = some .nein := by decide
-example : eignungstestAm ⟨2024, 1, 1⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .offen = some .offen := by decide
+example : eignungstestAm ⟨2023, 11, 12⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .ja false = none := by decide
+example : eignungstestAm ⟨2023, 11, 13⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .ja false = some .ja := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 1000 106 ⟨2, 2, 2⟩ musterBericht .ja false = some .nein := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 1000 105 ⟨1, 2, 2⟩ musterBericht .ja false = some .nein := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .offen false = some .offen := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 0 0 ⟨2, 2, 2⟩ musterBericht .ja true = some .offen := by decide
 example : tourenberichtErfuellt { musterBericht with wechselfuehrung := .offen } = .offen := by decide
 example : tourenberichtErfuellt { musterBericht with wechselfuehrung := .nein } = .nein := by decide
 

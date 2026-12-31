@@ -81,16 +81,22 @@ inductive Teil where
 structure Nachweise34 where
   /-- Die Schiführerausbildung hat den Freeridekurs beinhaltet (§ 34 Abs 2 Satz 2, § 35 Abs 3). -/
   freerideEnthalten : Bool
-  /-- Alle Kursteile bzw. alle Prüfungen der Winter- und Sommerausbildung (§ 34 Abs 3, § 35 Abs 4). -/
+  /-- Alle Kursteile der Winter- und Sommerausbildung (§ 34 Abs 3). -/
   alleWinterSommer : Bool
   /-- Die Prüfung wurde vor einer staatlichen Institution abgelegt (§ 35 Abs 4). -/
   staatlicheInstitution : Bool
+  /-- Die Abschlussprüfung nach dem Bundessportakademiengesetz wurde positiv abgelegt (§ 35 Abs 1). -/
+  abschlusspruefungBestanden : Bool
+  /-- Alle Prüfungen der Winter- und Sommerausbildung wurden absolviert (§ 35 Abs 4). -/
+  allePruefungen : Bool
 
 /-- §§ 34 und 35: ersetzt die Vorbildung die Leistung? `none`: nicht geregelt. -/
 def ersetztBergfuehrer (n : Nachweise34) : Vorbildung → Teil → Option Wertung
   | .bspaBergfuehrer, t => match t with
     | .schisportlicherAufnahmeteil => none
-    | _ => some .ja
+    | .ganzeAusbildung | .kursSchitouren | .kursSchitechnik1 | .kursSchitechnik2 | .kursFreeriden => some .ja
+    | .ganzePruefung | .pruefungSchitouren | .pruefungSchitechnik1 | .pruefungSchitechnik2 | .pruefungFreeriden =>
+      some (if n.abschlusspruefungBestanden then .ja else .nein)
   | .stmkSchifuehrer, t => match t with
     | .schisportlicherAufnahmeteil | .kursSchitouren | .kursSchitechnik1 | .kursSchitechnik2 => some .ja
     | _ => none
@@ -109,7 +115,7 @@ def ersetztBergfuehrer (n : Nachweise34) : Vorbildung → Teil → Option Wertun
     | .ganzeAusbildung | .kursSchitouren | .kursSchitechnik1 | .kursSchitechnik2 | .kursFreeriden =>
       some (if n.alleWinterSommer then .ja else .nein)
     | .ganzePruefung | .pruefungSchitouren | .pruefungSchitechnik1 | .pruefungSchitechnik2 | .pruefungFreeriden =>
-      some (if n.alleWinterSommer && n.staatlicheInstitution then .ja else .nein)
+      some (if n.allePruefungen && n.staatlicheInstitution then .ja else .nein)
 
 /-- § 34 und § 35 mit Stichtag: vor dem 13. November 2023 keine Aussage. -/
 def ersetztBergfuehrerAm (stichtag : Datum) (n : Nachweise34) (v : Vorbildung) (t : Teil) : Option Wertung :=
@@ -230,17 +236,18 @@ def wanderPruefungErsetzt : WanderVorbildung → Bool
 /-! ## Beispiele -/
 
 /-- Alle Nachweise erbracht. -/
-def alleNachweise : Nachweise34 := ⟨true, true, true⟩
+def alleNachweise : Nachweise34 := ⟨true, true, true, true, true⟩
 
 example : ersetztBergfuehrer alleNachweise .bspaBergfuehrer .ganzePruefung = some .ja := by decide
 example : ersetztBergfuehrer alleNachweise .stmkSchifuehrer .kursSchitouren = some .ja := by decide
 example : ersetztBergfuehrer alleNachweise .stmkSchifuehrer .kursFreeriden = none := by decide
-example : ersetztBergfuehrer ⟨false, true, true⟩ .stmkDiplomschilehrer .pruefungSchitouren = some .offen := by decide
+example : ersetztBergfuehrer ⟨false, true, true, true, true⟩ .stmkDiplomschilehrer .pruefungSchitouren = some .offen := by decide
 example : ersetztBergfuehrer alleNachweise .stmkDiplomschilehrer .pruefungSchitouren = some .ja := by decide
 example : ersetztBergfuehrer alleNachweise .diplomschilehrer .pruefungSchitechnik2 = some .ja := by decide
 example : ersetztBergfuehrer alleNachweise .diplomschilehrer .pruefungFreeriden = none := by decide
-example : ersetztBergfuehrer ⟨true, false, true⟩ .ivbv .ganzeAusbildung = some .nein := by decide
-example : ersetztBergfuehrer ⟨true, true, false⟩ .ivbv .ganzePruefung = some .nein := by decide
+example : ersetztBergfuehrer ⟨true, false, true, true, true⟩ .ivbv .ganzeAusbildung = some .nein := by decide
+example : ersetztBergfuehrer ⟨true, true, false, true, true⟩ .ivbv .ganzePruefung = some .nein := by decide
+example : ersetztBergfuehrer ⟨true, true, true, false, true⟩ .bspaBergfuehrer .ganzePruefung = some .nein := by decide
 example : ersetztBergfuehrerAm ⟨2023, 11, 12⟩ alleNachweise .bspaBergfuehrer .ganzePruefung = none := by decide
 example : ersetztBergfuehrerAm ⟨2023, 11, 13⟩ alleNachweise .bspaBergfuehrer .ganzePruefung = some .ja := by decide
 example : canyoningAusbildungErsetzt (.andere 9 true) = .offen ∧ canyoningAusbildungErsetzt (.andere 8 true) = .nein := by decide
@@ -256,10 +263,10 @@ example : skPruefung .instruktorLeibeserzieher false false = .ohneVierGegenstaen
 example : skPruefung .instruktorBspa false false = .nichtGeregelt := by decide
 example : skAusbildung .instruktorBspa = .ohneVierGegenstaende false := by decide
 example : skAusbildung .instruktorLeibeserzieher = .nichtGeregelt := by decide
-example : ersetztBergfuehrer ⟨false, false, false⟩ .stmkDiplomschilehrer .kursSchitouren = some .ja := by decide
+example : ersetztBergfuehrer ⟨false, false, false, false, false⟩ .stmkDiplomschilehrer .kursSchitouren = some .ja := by decide
 example : ersetztBergfuehrer alleNachweise .bspaBergfuehrer .kursFreeriden = some .ja := by decide
 example : ersetztBergfuehrer alleNachweise .bspaBergfuehrer .schisportlicherAufnahmeteil = none := by decide
-example : ersetztBergfuehrer ⟨true, false, true⟩ .ivbv .kursSchitouren = some .nein := by decide
+example : ersetztBergfuehrer ⟨true, false, true, true, true⟩ .ivbv .kursSchitouren = some .nein := by decide
 example : wanderAusbildungErsetzt (.vavoe false true) = false ∧ wanderAusbildungErsetzt (.vavoe true false) = true := by decide
 example : wanderPruefungErsetzt (.vavoe true false) = false ∧ wanderPruefungErsetzt (.vavoe false true) = true := by decide
 

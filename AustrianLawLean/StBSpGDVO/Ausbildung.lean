@@ -10,7 +10,7 @@ Fassung: RIS, Landesrecht Steiermark, Stand 29. Dezember 2026 (Gesetzesnummer 20
 gilt in diesem Wortlaut seit ihrer Kundmachung am 13. November 2023 (§ 45, `LST40031441`); eine frühere Fassung gibt es nicht.
 Die Paragraphen dieses Moduls: § 7 (`LST40031403`), § 8 (`LST40031404`), § 12 (`LST40031408`).
 
-Zitate (wörtlich):
+Zitate (wörtlich, beim ersten Punkt Umschreibung):
 * **§ 6 Abs 1**: Die weiterführende Ausbildung umfasst Felsklettern II („mindestens 7 Tagen“), Theorie (3 Tage), Freeriden (7 Tage),
   Schihochtouren-Durchquerung (6 Tage) und Hochtouren II (10 Tage), zusammen 33 Tage.
 * **§ 7**: „Die Gesamtdauer des Ausbildungslehrganges hat mindestens 90 Tage zu betragen. Davon umfasst die Ausbildung zur Berg- und

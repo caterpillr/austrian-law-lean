@@ -20,7 +20,7 @@ open AustrianLawLean.StBSpGDVO.Nachweise
 /-- **Frage:** Sie absolvieren in der Steiermark die Ausbildung zum Berg- und Schiführer mit 60 Tagen für die Anwärterausbildung und
 30 Tagen für die weiterführende Ausbildung. Reicht das?
 **Antwort:** Nein. § 7 nennt zwar mindestens 30 Tage, die Kurse der weiterführenden Ausbildung (§ 6 Abs 1 StBSpG-DVO) ergeben aber
-mindestens 33 Tage; dazu kommt eine 14-tägige Praxis (§ 6 Abs 2). -/
+mindestens 33 Tage (die Angaben „im Ausmaß von“ als Mindestmaß gelesen); dazu kommt eine 14-tägige Praxis (§ 6 Abs 2). -/
 theorem frage_ausbildung_90 : dauerOk 60 30 = false := by
   decide
 
@@ -49,7 +49,7 @@ open AustrianLawLean.StBSpGDVO.Eignungstest
 open AustrianLawLean.StBSpGDVO.Anerkennung
 
 /-- **Frage:** Sie machen in der Steiermark die Praxis für die Berg- und Schiführerausbildung und haben 8 Tage im Sommer und 7 Tage im Winter geleistet. Reicht das?
-**Antwort:** Das ist offen. Verlangt sind mindestens 14 Tage, zur Hälfte im Sommer und im Winter; ob ungleiche Teile genügen, sagt die Verordnung nicht (§ 6 Abs 2 StBSpG-DVO). -/
+**Antwort:** Das ist offen. Verlangt sind mindestens 14 Tage, zur Hälfte im Sommer und im Winter; ob ungleiche Teile genügen, sagt die Verordnung nicht. Dafür spricht, dass 8 und 7 Tage auch je 7 enthalten (§ 6 Abs 2 StBSpG-DVO). -/
 theorem frage_stmk_praxis_ungleich : bergfuehrerPraxis 8 7 true true true = .offen := by
   decide
 

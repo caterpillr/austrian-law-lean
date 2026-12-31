@@ -88,9 +88,9 @@ def vormonatsFrueh (termin : Datum) : Nat :=
   (Fristfunktion.rueckwaerts.ende (argKalender .offen) (vormonatstag termin).toTag).frueh
 
 /-- §§ 9 Abs 1, 16, 23: ist die Kundmachung am Tag `kund` rechtzeitig? `none`: keine Aussage (Termin vor Inkrafttreten, oder die Prüfung kennt
-keine Frist wie bei den Bergwanderführern). Ein Kundmachungsdatum vor dem Jahr 2000 wird nicht gerechnet (`Datum.toTag` zählt ab 2000). -/
+keine Frist wie bei den Bergwanderführern, oder die Frist lief schon vor dem Inkrafttreten ab). Ein Kundmachungsdatum vor dem Jahr 2000 wird nicht gerechnet (`Datum.toTag` zählt ab 2000). -/
 def kundmachungRechtzeitig (b : Beruf) (termin kund : Datum) : Option Wertung :=
-  if !b.kundmachungsfrist || Datum.lt termin fassungAb || kund.jahr < 2000 then none
+  if !b.kundmachungsfrist || Datum.lt termin fassungAb || Datum.lt (vormonatsSpaet termin) fassungAb || kund.jahr < 2000 then none
   else if kund.toTag ≤ vormonatsFrueh termin then some .ja
   else if (vormonatsSpaet termin).toTag < kund.toTag then some .nein
   else some .offen
@@ -126,11 +126,13 @@ def zulassungBergfuehrer (z : ZulassungBergfuehrer) : Wertung :=
   else if z.hochtouren2Positiv && z.praktischPositiv then z.stbspg4
   else if z.stbspg4 = .nein then .nein else .offen
 
-/-- § 17 Abs 2: Voraussetzungen nach § 4 StBSpG, Kurs und Praxis nach § 15 Abs 2. -/
+/-- § 17 Abs 2: Voraussetzungen nach § 4 StBSpG, Kurs und Praxis nach § 15 Abs 2. `kurs` schließt eine nach § 36 anerkannte Ausbildung ein
+(Lesart 3). -/
 def zulassungCanyoning (stbspg4 : Wertung) (kurs praxisNachgewiesen : Bool) : Wertung :=
   if !kurs || !praxisNachgewiesen then .nein else stbspg4
 
-/-- § 24 Abs 2: Voraussetzungen nach § 4 StBSpG und erfolgreicher Lehrgang oder Anerkennung nach § 38. -/
+/-- § 24 Abs 2: Voraussetzungen nach § 4 StBSpG und erfolgreicher Lehrgang oder Anerkennung nach § 38. `anerkannt38` setzt bei § 38 Abs 2 das
+dreitägige Modul voraus. -/
 def zulassungSportklettern (stbspg4 : Wertung) (lehrgangErfolgreich anerkannt38 : Bool) : Wertung :=
   if !lehrgangErfolgreich && !anerkannt38 then .nein else stbspg4
 
@@ -160,7 +162,7 @@ def zulassungAm (stichtag : Datum) (w : Wertung) : Option Wertung :=
 
 /-- § 26 mit Stichtag (Tag der Prüfung): vor dem 13. November 2023 keine Aussage. -/
 def folgeSportkletternAm (stichtag : Datum) (theorie : List Beurteilung) (praktischNegativ : Bool) : Option Folge :=
-  if Datum.lt stichtag fassungAb then none else some (folgeSportklettern theorie praktischNegativ)
+  if Datum.lt stichtag fassungAb || (theorie.isEmpty && !praktischNegativ) then none else some (folgeSportklettern theorie praktischNegativ)
 
 /-! ## Beispiele -/
 
