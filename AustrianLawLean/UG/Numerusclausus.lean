@@ -25,8 +25,8 @@ Zitate:
   einer fachlich einschlägigen Studienberechtigungsprüfung mit fünf Jahren Hauptwohnsitz (selbst oder
   Unterhaltspflichtige) „zur Verfügung“.
 * **§ 1 Personengruppenverordnung 2018 (Zusammenfassung):** Reifezeugnisse gelten als in Österreich ausgestellt
-  unter anderem für Personen, die „selbst wenigstens fünf zusammenhängende Jahre unmittelbar vor der erstmaligen
-  Antragstellung auf Zulassung zu einem Studium“ an einer Pädagogischen Hochschule, Universität oder
+  unter anderem für Personen, die selbst wenigstens fünf zusammenhängende Jahre unmittelbar vor der erstmaligen
+  Antragstellung auf Zulassung zu einem Studium an einer Pädagogischen Hochschule, Universität oder
   Fachhochschule in Österreich ihren Hauptwohnsitz in Österreich hatten oder mindestens eine gesetzliche
   Unterhaltspflichtige oder einen gesetzlichen Unterhaltspflichtigen haben, bei der oder bei dem dies der Fall
   ist (Z 3), für Asylberechtigte und andere nach dem Asylgesetz zum Aufenthalt Berechtigte (Z 6) und für Absolventinnen und Absolventen

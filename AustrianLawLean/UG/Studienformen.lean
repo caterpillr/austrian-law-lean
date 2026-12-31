@@ -31,9 +31,9 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Geltung:** Die Fassungen der §§ 54a und 54b gelten nach § 143 Abs 94 und 95 UG seit 1. Mai bzw. 1. Oktober
-2024; für frühere Tage antworten die Funktionen zum Erweiterungsstudium offen. Nach § 143 Abs 94 Z 3 UG können
-auf Lehramtsstudien der Sekundarstufe (Allgemeinbildung) § 54b Abs 2 und § 54c in der Fassung vor BGBl. I
-Nr. 50/2024 „bis spätestens 30. September 2026 weiterhin angewendet werden“.
+2024; für frühere Tage antworten die Funktionen zum Erweiterungsstudium offen. Nach § 143 Abs 94 Z 3 UG dürfen auf
+Lehramtsstudien der Sekundarstufe (Allgemeinbildung) § 54b Abs 2 und § 54c in der Fassung vor BGBl. I
+Nr. 50/2024 noch bis spätestens 30. September 2026 angewendet werden.
 
 **Auslaufen nach der Novelle 2024:** Studierende eines Bachelor- oder Masterstudiums für das Lehramt
 Sekundarstufe (Allgemeinbildung), die vor BGBl. I Nr. 50/2024 begonnen haben (§ 143 Abs 97), und Studierende
