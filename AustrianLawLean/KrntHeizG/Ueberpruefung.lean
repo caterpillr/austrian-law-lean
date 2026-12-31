@@ -10,9 +10,10 @@ Fassung: RIS, Landesrecht Kärnten, Kärntner Heizungsanlagengesetz – K-HeizG 
 
 ## Geltungsbeginn
 
-Die Funktionen geben für Tage vor dem 21. Dezember 2018 `none`. Frühere Fassungen des § 21 Abs 2 lit b sind nicht modelliert. Ob
-Z 2 und 3 nach 2018 noch geändert wurden, geht aus dem Gesetzestext nicht hervor; geprüft ist die Fassung in Kraft am
-31. Dezember 2026.
+Die Funktionen geben für Tage vor dem 21. Dezember 2018 `none`. Für Z 2 und 3 belegt Anl. 4 Art II Abs 1 Z 1 diesen Tag. Für Z 1
+nennt der Text keinen eigenen Tag; das Modell gibt sie vor dem 21. Dezember 2018 trotzdem `none`, weil die Fassung vor diesem Datum nicht
+modelliert ist (Modellgrenze, kein Befund). Ob Z 2 und 3 nach 2018 noch geändert wurden, geht aus dem Gesetzestext nicht hervor;
+geprüft ist die Fassung in Kraft am 31. Dezember 2026.
 
 ## Lesarten
 
@@ -21,7 +22,7 @@ Z 2 und 3 nach 2018 noch geändert wurden, geht aus dem Gesetzestext nicht hervo
   Brennstoffwärmeleistung, Z 2 und 3), so sagt das Gesetz nichts über ein Intervall: `nichtGeregelt`, nicht „keine
   Überprüfung nötig“. Welches Intervall die Verordnung setzt, ist nicht modelliert.
 * **Z 1 ist eine Erstprüfung**, keine Wiederholung: „spätestens innerhalb von vier Wochen nach Inbetriebnahme“. Die Frist von vier
-  Wochen wird hier nicht berechnet (Fristende offen, siehe Kopf zu § 21 Abs 2 lit b Z 1).
+  Wochen wird hier nicht berechnet (Fristende offen, siehe Abschnitt „Nicht modelliert“).
 * **Nennwärme und Brennstoffwärme.** Z 1 spricht von der Nennwärmeleistung (über 400 kW), Z 2 und 3 von der Brennstoffwärmeleistung.
   Das Modell führt beide Größen getrennt und rechnet nicht um.
 
@@ -74,7 +75,7 @@ inductive Intervall where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 2 lit b Z 2 und 3 (Brennstoffwärmeleistung in Kilowatt): wiederkehrendes Intervall der umfassenden Überprüfung.
-Vor dem 21. Dezember 2018 `none` (frühere Fassung nicht modelliert). Die Grenzen 1 MW und 20 MW sind eingeschlossen: 1 000 kW
+Vor dem 21. Dezember 2018 `none` (frühere Fassung nicht modelliert). Ausnahmen nach Abs 3a in der Verordnung sind nicht gerechnet. Die Grenzen 1 MW und 20 MW sind eingeschlossen: 1 000 kW
 und 20 000 kW fallen in Z 2, erst mehr als 20 000 kW in Z 3.
 @key 20000257/p21/abs2/satz1
 @key 20000257/p21/abs2/z2
@@ -85,15 +86,16 @@ def wiederkehrend (tag : Datum) (brennstoffwaerme : Nat) : Option Intervall :=
         else if brennstoffwaerme ≤ 20000 then .alleDreiJahre
         else .jaehrlich)
 
-/-- § 21 Abs 2 lit b Z 1: Pflicht zur umfassenden Überprüfung spätestens vier Wochen nach Inbetriebnahme für Feuerungsanlagen mit
-Nennwärmeleistung über 400 kW, für Kleinfeuerungen mit nicht standardisierten biogenen Brennstoffen und für Blockheizkraftwerke.
-Die Frist wird nicht berechnet. Vor dem 21. Dezember 2018 `none`. Eingaben sind Tatsachen (kein Vorgabewert).
+/-- § 21 Abs 2 lit b Z 1: Die Verordnung muss eine umfassende Überprüfung spätestens vier Wochen nach Inbetriebnahme für Feuerungsanlagen mit
+Nennwärmeleistung über 400 kW, für Kleinfeuerungen mit nicht standardisierten biogenen Brennstoffen und für Blockheizkraftwerke vorsehen
+(„jedenfalls“, Abs 2; die Betreiberpflicht folgt aus § 22 Abs 1 und der Verordnung). Die Frist wird nicht berechnet. Vor dem 21. Dezember 2018 `none`
+(Modellgrenze, siehe Kopf). Eingaben sind Tatsachen (kein Vorgabewert).
 @key 20000257/p21/abs2/z1 -/
 def ersteUeberpruefung (tag : Datum) (nennwaerme : Nat) (nichtStandardisiertBiogen blockheizkraftwerk : Bool) : Option Bool :=
   if Datum.lt tag giltAb then none else
   some (decide (400 < nennwaerme) || nichtStandardisiertBiogen || blockheizkraftwerk)
 
-/-- Ist eine Anlage mit 20 000 kW Brennstoffwärmeleistung „mehr als 20 MW“? Nein: Die Grenze gehört zu Z 2. -/
+/-- Vor dem 20. Dezember 2018 gibt es kein Ergebnis (`none`), unabhängig von der Leistung. -/
 theorem vor_giltab_none (b : Nat) : wiederkehrend ⟨2018, 12, 20⟩ b = none := by
   have h : Datum.lt ⟨2018, 12, 20⟩ giltAb = true := by decide
   simp [wiederkehrend, h]
