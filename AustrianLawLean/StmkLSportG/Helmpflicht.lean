@@ -37,7 +37,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 ## Nicht modelliert
 
 * Die Sorgepflicht der Erziehungsberechtigten (Satz 2): siehe Befunde.
-* Ein Verstoß ist in diesem Gesetz nicht gesondert mit Strafe bedroht (die Strafvorschriften des Gesetzes sind hier nicht gesucht).
+* Ein Verstoß ist in diesem Gesetz nicht gesondert mit Strafe bedroht (die Gesamtfassung enthält keine Strafbestimmung;
+  gelesen am 31. Dezember 2026).
   Ob ein anderes Landesrecht greift, ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.

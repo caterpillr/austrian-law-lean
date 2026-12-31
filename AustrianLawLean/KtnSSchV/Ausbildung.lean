@@ -222,7 +222,8 @@ example : gesamtbeurteilung [Note.genuegend, Note.sehrGut] = Erfolg.mitErfolg :=
 /-- § 20 Abs 1: Ohne Wiederholung des Lehrgangs darf ein Prüfungswerber höchstens zweimal zu einer Wiederholungsprüfung antreten,
     wenn seine Leistungen in höchstens drei Gegenständen mit „nicht genügend“ beurteilt wurden. `bisherige` sind die schon
     erfolgten Wiederholungsprüfungen, `nichtGenuegend` die Zahl solcher Gegenstände.
-    `ja`: Wiederholung ohne Lehrgang möglich. `nein`: nicht ohne Wiederholung des Lehrgangs; der Text regelt den Weg dann nicht. -/
+    `ja`: Wiederholung ohne Lehrgang möglich. `nein`: nicht ohne Wiederholung des Lehrgangs; der Text regelt den Weg dann nicht.
+    Ohne einen solchen Gegenstand (0) ist nichts zu wiederholen, auch dann `nein`. -/
 def wiederholungOhneLehrgang (bisherige nichtGenuegend : Nat) : Wertung :=
   if bisherige < 2 ∧ 1 ≤ nichtGenuegend ∧ nichtGenuegend ≤ 3 then ja else nein
 

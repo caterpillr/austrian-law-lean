@@ -24,8 +24,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
   bis zum vollendeten 15. Lebensjahr beim Befahren von Schipisten einen handelsüblichen Wintersporthelm tragen.
 * Das Gesetz knüpft an Schipisten an; Schirouten nennt § 3 nicht (anders als das Steiermärkische Landessportgesetz, § 12).
 * Die Strafvorschrift des § 24 Abs 1 Z 1 erfasst nur den Schilehrer („als Schilehrer den Bestimmungen dieses Gesetzes oder den in Durchführung dieses Gesetzes erlassenen Verordnungen zuwiderhandelt“).
-  Ein Verstoß der Erziehungsberechtigten nach § 3 ist in diesem Gesetz daher nicht als Verwaltungsübertretung bedroht. Das
-  setzt voraus, dass § 24 die einzige Strafnorm des Gesetzes ist (Annahme, nicht geprüft).
+  Ein Verstoß der Erziehungsberechtigten nach § 3 ist in diesem Gesetz daher nicht als Verwaltungsübertretung bedroht:
+  § 24 ist die einzige Strafbestimmung der Gesamtfassung (gelesen am 31. Dezember 2026).
 
 ## Annahmen
 

@@ -23,8 +23,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 
 ## Befunde
 
-* Die Unterweisung im Schilauf gegen Entgelt oder zur Erzielung eines sonstigen wirtschaftlichen Vorteils darf nur gegeben
-  werden, wer eine Ausbildung nach dem 3. Abschnitt hat (§ 1 Abs 2 und 3). Ein Verein, dessen Mitglieder unterrichtet werden,
+* Die Unterweisung im Schilauf gegen Entgelt oder zur Erzielung eines sonstigen wirtschaftlichen Vorteils darf nur geben,
+  wer eine Ausbildung nach dem 3. Abschnitt hat (§ 1 Abs 2 und 3). Ein Verein, dessen Mitglieder unterrichtet werden,
   fällt unter die Ausnahme des § 2 Z 5, wenn zum nicht auf Gewinn gerichteten Vereinszweck die körperliche Ertüchtigung
   der Mitglieder gehört und sich die Tätigkeit ausschließlich auf den Mitgliederkreis beschränkt.
 * Die Schiführerausbildung allein berechtigt nur zur alpinen Tourenführung, nicht zur Unterweisung (§ 10 Abs 2 Z 3 und 4).
@@ -46,7 +46,8 @@ Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehre
 * § 1 Abs 1 (Begriff des Schilaufs) und Abs 3 Schlussteil: Begriffsbestimmung, im Modell als Wahl „erwerbsmäßig“ geführt.
 * § 2 Z 1 bis 4 und 6 und 7 (Bundesheer, Schulen, Schinationalmannschaften, ausländische Schulen): Ausnahmen mit Fachbezug,
   als Eingabe `ausnahme` gedacht, nicht als eigene Liste.
-* § 10 Abs 1 (Lehrgang oder Kurs als Voraussetzung): Die Lehrgänge selbst sind nicht gerechnet.
+* § 10 Abs 1 (Lehrgang oder Kurs als Voraussetzung): Die Lehrgänge selbst sind nicht gerechnet; Abs 1 stellt nicht auf die
+  Erwerbsmäßigkeit ab, `verstossErwerb` beantwortet nur § 1 Abs 2.
 * § 11 Abs 1 Z 4, § 12 Abs 1 Z 4, § 13 Z 2 bis 4, § 14 Z 2 bis 4 (Prüfungszeugnisse, Alpinkenntnisse, Tourenberichte): Tatsachen,
   als Eingaben vorgesehen; hier nicht ausgeführt. § 13 Z 2 verlangt das Prüfungszeugnis der Diplomschilehrerausbildung: wer die
   Schiführerausbildung absolviert, hat diese Berechtigung in aller Regel bereits, das Modell trennt aber die Ausbildungen.
@@ -120,7 +121,8 @@ def erwerbsmaessig (entgelt vorteil : Wertung) : Wertung := oder entgelt vorteil
 
 /-- § 1 Abs 2 mit § 2: Erwerbsmäßige Unterweisung ist nur Personen gestattet, die eine Ausbildung nach dem 3. Abschnitt haben.
     `ja`: die Tätigkeit verstößt gegen die Regel (erwerbsmäßig, nicht von § 2 ausgenommen, ohne Berechtigung).
-    `nein`: kein Verstoß; `offen`: die Frage ist nicht entschieden. -/
+    `nein`: kein Verstoß gegen § 1 Abs 2; ob § 10 Abs 1 (Tätigkeit erst nach dem Lehrgang oder Kurs, ohne das Wort
+    ‚erwerbsmäßig‘) entgegensteht, prüft die Funktion nicht. `offen`: die Frage ist nicht entschieden. -/
 def verstossErwerb (erwerb ausnahme ausgebildet : Wertung) : Wertung :=
   und (und erwerb (nicht ausnahme)) (nicht ausgebildet)
 
