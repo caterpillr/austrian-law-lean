@@ -2031,6 +2031,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Luftreinhaltung": 6,  # AustrianLawLean/Fragen/Luftreinhaltung.lean (IG-L 2027: Tempolimit, Plan, Schadenersatz)
+    "IPPCAnlagen": 6,  # AustrianLawLean/Fragen/IPPCAnlagen.lean (Bgld. IAG, Ktn. IPPC-AnlG)
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)

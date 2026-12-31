@@ -1317,6 +1317,10 @@ import AustrianLawLean.BgldHKG.Maengel
 import AustrianLawLean.BgldHKG.Strafen
 import AustrianLawLean.BgldHKG.Ueberpruefung
 import AustrianLawLean.BgldHKV.Ueberpruefung
+import AustrianLawLean.BgldIPPC.Aenderung
+import AustrianLawLean.BgldIPPC.Betreiberpflichten
+import AustrianLawLean.BgldIPPC.Geltung
+import AustrianLawLean.BgldIPPC.Seveso
 import AustrianLawLean.BgldIPPC.Strafen
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Betreten
@@ -2800,6 +2804,7 @@ import AustrianLawLean.Fragen.InsolvenzVerwalterKosten
 import AustrianLawLean.Fragen.InsolvenzWirkungen
 import AustrianLawLean.Fragen.Integration
 import AustrianLawLean.Fragen.InvaliditaetWitwenpension
+import AustrianLawLean.Fragen.IPPCAnlagen
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdAbschuss
@@ -4506,6 +4511,9 @@ import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KrntHSchG.Hinweisgeber
+import AustrianLawLean.KrntIPPC.Aenderung
+import AustrianLawLean.KrntIPPC.Betreiberpflichten
+import AustrianLawLean.KrntIPPC.Geltung
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
