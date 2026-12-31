@@ -6,7 +6,7 @@ import AustrianLawLean.SbgLTWO.Wahlvorschlag
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht am 31. Dezember 2026 (Gesetzesnummer `10001107`), CC BY 4.0, und die ab 1. Jänner 2027 geltende
-Fassung nach LGBl. Nr. 142/2026. Dokumentnummern: § 58 `LSB40026626`, § 71 `LSB40026633`, § 72 `LSB40026634`, § 73
+Fassung nach LGBl. Nr. 142/2026. Dokumentnummern: § 58 `LSB40026622`, § 71 `LSB40026633`, § 72 `LSB40026634`, § 73
 `LSB40026636`, § 74 `LSB40026637`, § 96 `LSB40026659`, § 98 `LSB40026660`, § 100 `LSB40026661`.
 
 Zitate (wörtlich, Fassung bis 2026):
@@ -27,6 +27,8 @@ Zitate (wörtlich, Fassung bis 2026):
   zweiter Zettel schadet dem gültigen nicht (§ 73 Abs 1 Z 3).
 
 ## Geltungsbeginn
+
+Dokumentnummern dazu: § 88 `LSB40026652`, § 113 `LSB40027532`.
 
 Modelliert ist die ab 1. Dezember 2022 geltende Fassung (LGBl. Nr. 98/2022, § 113 Abs 5: „treten mit dem auf die Kundmachung
 dieses Gesetzes folgenden Monatsersten in Kraft“) und die ab 1. Jänner 2027 geltende (§ 113 Abs 7, LGBl. Nr. 142/2026, ohne
