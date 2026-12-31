@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -52,7 +53,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   modelliert. Nachweis und Bekanntgabe der Beratungsgegenstände sind Eingaben.
 * **Lesart Zwei Monate (§ 16 Abs 4):** „innerhalb von zwei Monaten nach der Wahl“ endet am Tag, der dem Wahltag zwei Monate später entspricht
   (`Datum.plusMonate`). Fällt er auf einen Tag, den der Monat nicht hat, gilt die Lesart des Datumsbausteins. Die Verschiebung auf einen Werktag
-  ist nicht geregelt; eine Woche danach gilt das Gesetz als nicht mehr eingehalten (siehe Befund unten).
+  ist nicht geregelt; fällt das Ende auf einen freien Tag, ist offen, ob es rückt.
 * **Lesart Restzuständigkeit (§ 6a und § 6 Abs 1):** Was § 6a dem Schulleiter nicht zuweist, obliegt der Bildungsdirektion nach § 6 Abs 1. Das
   Gesetz nennt das nicht ausdrücklich; die Lesart folgt dem Aufbau der Vorschriften. Die Zuständigkeit gilt nur für Lehrpersonen, die an dieser
   Schule als Stammschule verwendet werden (Eingabe `anDerStammschule`).
@@ -67,9 +68,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Schulaufsicht daneben, bleibt es `offen`. Fehlen drei Vertreter, sagt § 16 Abs 8 nichts: `offen`.
 * **Bestellung nur bei Unbescholtenheit: notwendige Bedingung.** `bestellungNichtAusgeschlossenFestgestellt` ist `true` nur, wenn beide Bedingungen
   erfüllt sind. Das ist die notwendige Bedingung des § 16 Abs 6 („zu bestellen sind nur …“) und keine Bestätigung der Bestellung.
-* **Zweimonatsfrist: nicht gebunden nach einer Woche Puffer.** `bindungAnVorschlag` gibt `nein`, wenn kein Vorschlag eingegangen und eine Woche nach dem
-  Ende der Frist vorbei ist; ein Vorschlag nach dem Ende bindet ebenfalls nicht, wenn er mehr als eine Woche später kommt. Der Puffer ist eine
-  vorsichtige Grenze für eine mögliche Verschiebung (Wochenende, Feiertag), die das Gesetz nicht regelt.
+* **Zweimonatsfrist.** Ein Vorschlag bis zum Ende der zwei Monate bindet die Landesregierung, danach nicht. Fällt das Ende auf einen freien
+  Tag, ist offen, ob es auf den nächsten Werktag rückt.
 * **Schulleitung nur bis zu einem Tag und nur an der Stammschule.** `schulleiterZustaendigFestgestellt` ist bei Sonderurlaub, Pflegefreistellung und
   Fortbildung nur für einen Tag und nur bei Stammschule wahr; die Daten (lit d) kennen keine Grenze, wohl aber die Stammschule.
 * **Altes Recht bleibt für Verfahren vor 2019.** `altesRechtWeiterFestgestellt` gilt nur, wenn beide Tatsachen vorliegen; das Gesetz nennt die
@@ -96,6 +96,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtssätze zu diesem Gesetz im RIS (Suche nach dem Titel bei Vwgh, Lvwg und Vfgh ohne Treffer, Stand 30. 12. 2026). Die Auslegung beruht
 deshalb auf dem Wortlaut.
+
+## Stellen
+
+@key 10000393/p6a
+@nicht-modelliert 10000393/p16/abs1: Abs 1 bis 3 entfallen (LGBl. Nr. 79/2013).
+@key 10000393/p16/abs4
+@key 10000393/p16/abs5
+@key 10000393/p16/abs6
+@key 10000393/p16/abs7
+@key 10000393/p16/abs8
+@nicht-modelliert 10000393/p16/abs9: Entsendung bei Religionslehrern und Losverfahren; nicht modelliert.
+@nicht-modelliert 10000393/p17/abs1: Außerkrafttreten des Gesetzes von 1986; keine Rechtsfolge für heutige Fälle.
+@nicht-modelliert 10000393/p17/abs2: Verweis auf das LDG 1984.
+@nicht-modelliert 10000393/p17/abs3-6: Inkrafttreten der Änderungsgesetze.
+@nicht-modelliert 10000393/p17/abs7/satz1: Inkrafttreten des § 13 Abs 2.
+@key 10000393/p17/abs7/satz2-3
+@nicht-modelliert 10000393/p17/abs8-9: Inkrafttreten der Änderungsgesetze.
+
 -/
 
 namespace AustrianLawLean.BgldLDHG
@@ -154,43 +172,41 @@ example : einberufungRechtzeitig true false ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ = 
 example : einberufungRechtzeitig true true ⟨2025, 3, 1⟩ ⟨2025, 3, 2⟩ = .offen := by decide
 
 /-- § 16 Abs 4 Satz 2: Der Zentralausschuss hat zwei Monate nach der Landtagswahl Zeit für den Vorschlag. Lesart Zwei Monate: Ende ist der Tag, der dem
-    Wahltag zwei Monate später entspricht (`Datum.plusMonate wahl 2`). Ein Vorschlag bis zum Ende bindet die Landesregierung (`ja`). Ein
-    späterer Vorschlag und das Ausbleiben eines Vorschlags sind für die ersten sieben Tage nach dem Ende `offen` (die Verschiebung eines Endes auf
-    einen Samstag, Sonntag oder Feiertag ist nicht geregelt; eine Woche ist eine vorsichtige Grenze und keine Rechtsfolge). Erst danach: nicht
-    gebunden (`nein`), denn das Gesetz sagt: wer innerhalb der Frist nicht vorschlägt, bindet die Landesregierung nicht. -/
+    Wahltag zwei Monate später entspricht (`Datum.plusMonate wahl 2`). Fällt er auf einen freien Tag, ist offen, ob er nach § 33 Abs 2 AVG auf den
+    nächsten Werktag rückt (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). Ein Vorschlag bis zum Ende bindet die Landesregierung
+    (`ja`), danach nicht (`nein`); ohne Vorschlag ist die Landesregierung nach dem Ende nicht gebunden (`nein`), vorher `offen`. -/
 def bindungAnVorschlag (wahl : Datum) (vorschlag : Option Datum) (stichtag : Datum) : Wertung :=
   let ende := Datum.plusMonate wahl 2
-  let puffer := Datum.plusTage ende 7
   if Datum.lt wahl geltungsbeginnBgld then .offen
   else
     match vorschlag with
     | some d =>
       if Datum.lt d wahl then .offen
-      else if Datum.le d ende then .ja
-      else if Datum.le d puffer then .offen
-      else .nein
-    | none => if Datum.lt puffer stichtag then .nein else .offen
+      else Fristende.rechtzeitigMitOderOhneVerschiebung ende d
+    | none =>
+      match Fristende.rechtzeitigMitOderOhneVerschiebung ende stichtag with
+      | .nein => .nein
+      | _ => .offen
 
-/-- Ausgewiesen: Vorschlag am letzten Tag der Frist bindet. -/
-example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 15⟩) ⟨2029, 6, 1⟩ = .ja := by decide
+/-- Ausgewiesen: Vorschlag am letzten Tag der Frist (Dienstag, 15. Mai 2029) bindet, am Tag darauf nicht mehr. -/
+example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 15⟩) ⟨2029, 6, 1⟩ = .ja ∧
+    bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 16⟩) ⟨2029, 6, 1⟩ = .nein := by decide +kernel
 
-/-- Kein Vorschlag, eine Woche nach dem Ende: die Landesregierung ist nicht gebunden. -/
-example : bindungAnVorschlag ⟨2029, 3, 15⟩ none ⟨2029, 5, 23⟩ = .nein := by decide
+/-- Kein Vorschlag: am letzten Tag noch `offen`, danach nicht gebunden. -/
+example : bindungAnVorschlag ⟨2029, 3, 15⟩ none ⟨2029, 5, 15⟩ = .offen ∧
+    bindungAnVorschlag ⟨2029, 3, 15⟩ none ⟨2029, 5, 16⟩ = .nein := by decide +kernel
 
-/-- Kein Vorschlag, am Ende selbst: `offen`. -/
-example : bindungAnVorschlag ⟨2029, 3, 15⟩ none ⟨2029, 5, 15⟩ = .offen := by decide
-
-/-- Vorschlag am Tag nach dem Ende: `offen` (Verschiebung nicht geregelt). -/
-example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 16⟩) ⟨2029, 6, 1⟩ = .offen := by decide
-
-/-- Vorschlag zehn Tage nach dem Ende: nicht gebunden. -/
-example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 25⟩) ⟨2029, 6, 1⟩ = .nein := by decide
+/-- Ende am Feiertag (Fronleichnam, 31. Mai 2029): bis dahin `ja`, am Freitag offen, ob die Frist verschoben ist, am Samstag nein. -/
+example : bindungAnVorschlag ⟨2029, 3, 31⟩ (some ⟨2029, 5, 31⟩) ⟨2029, 7, 1⟩ = .ja ∧
+    bindungAnVorschlag ⟨2029, 3, 31⟩ (some ⟨2029, 6, 1⟩) ⟨2029, 7, 1⟩ = .offen ∧
+    bindungAnVorschlag ⟨2029, 3, 31⟩ (some ⟨2029, 6, 2⟩) ⟨2029, 7, 1⟩ = .nein := by decide +kernel
 
 /-- Ein Vorschlag von vor der Wahl ist keiner „nach der Wahl“: `offen`. -/
-example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 3, 1⟩) ⟨2029, 6, 1⟩ = .offen := by decide
+example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 3, 1⟩) ⟨2029, 6, 1⟩ = .offen := by decide +kernel
 
-/-- Vor der geprüften Fassung: `offen`. -/
-example : bindungAnVorschlag ⟨2025, 3, 15⟩ none ⟨2025, 12, 1⟩ = .offen := by decide
+/-- Vor der geprüften Fassung (1. Jänner 2026): `offen`, ab diesem Tag gerechnet. -/
+example : bindungAnVorschlag ⟨2025, 12, 31⟩ none ⟨2026, 12, 1⟩ = .offen ∧
+    bindungAnVorschlag ⟨2026, 1, 1⟩ none ⟨2026, 12, 1⟩ = .nein := by decide +kernel
 
 /-- § 16 Abs 6: notwendige Bedingung für die Bestellung. `true` heißt nur, dass sie nicht entgegensteht. -/
 def bestellungNichtAusgeschlossenFestgestellt (unbescholten verfahrenAnhaengig : Bool) : Bool :=
@@ -235,9 +251,11 @@ example : schulleiterZustaendigFestgestellt .daten 30 true = true := rfl
 example : schulleiterZustaendigFestgestellt .fortbildung 1 false = false := rfl
 
 /-- § 16 Abs 8 Satz 2 bis 4: einfache Mehrheit; der Vorsitz gibt seine Stimme zuletzt ab; bei Gleichstand entscheidet die Stimme des
-    Vorsitzenden. Die Ja- und Nein-Stimmen sind Anzahlen. -/
+    Vorsitzenden. Die Ja- und Nein-Stimmen sind Anzahlen einschließlich der Stimme des Vorsitzes; hat die Seite, auf der
+    der Vorsitz gestimmt hat, keine Stimme, ist die Eingabe unmöglich: `offen`. -/
 def beschlussBgld (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
-  if nein < ja then .ja
+  if (vorsitzJa && ja == 0) || (!vorsitzJa && nein == 0) then .offen
+  else if nein < ja then .ja
   else if ja < nein then .nein
   else if vorsitzJa then .ja
   else .nein
@@ -249,9 +267,15 @@ example : beschlussBgld 2 2 true = .ja := by decide
 example : beschlussBgld 2 2 false = .nein := by decide
 
 /-- Ausgewiesen: Bei Gleichstand folgt das Ergebnis der Vorsitzstimme. -/
-theorem beschluss_gleich_vorsitz (n : Nat) (v : Bool) : beschlussBgld n n v = if v then .ja else .nein := by
+theorem beschluss_gleich_vorsitz (n : Nat) (v : Bool) (h : 0 < n) :
+    beschlussBgld n n v = if v then .ja else .nein := by
   unfold beschlussBgld
-  simp
+  have hn : n ≠ 0 := by omega
+  cases v <;> simp [hn]
+
+/-- Ohne Stimme kein Beschluss. -/
+example : beschlussBgld 0 0 true = .offen ∧ beschlussBgld 0 0 false = .offen ∧ beschlussBgld 0 3 true = .offen ∧
+    beschlussBgld 3 0 false = .offen ∧ beschlussBgld 1 0 true = .ja ∧ beschlussBgld 0 1 false = .nein := by decide
 
 /-- § 17 Abs 7 Satz 2: Das alte Recht bleibt für Verfahren vor dem Inkrafttreten bei den Landesschulrat-Disziplinarkommissionen. Beide Tatsachen sind
     Eingaben; ohne sie greift die Regel nicht. -/
@@ -261,5 +285,16 @@ def altesRechtWeiterFestgestellt (anhaengigVorInkrafttreten beimLandesschulrat :
 example : altesRechtWeiterFestgestellt true true = true := rfl
 
 example : altesRechtWeiterFestgestellt true false = false := rfl
+
+/-- Grenzen: andere Kommissionsgrößen, Tag des Geltungsbeginns, Sitzung am Tag der Einberufung, Abstimmung mit Mehrheit. -/
+example : beschlussfaehigWertung 3 1 false = .offen ∧ beschlussfaehigWertung 1 1 false = .offen ∧
+    beschlussfaehigWertung 2 2 false = .offen ∧ beschlussfaehigWertung 4 3 false = .offen ∧
+    beschlussfaehigWertung 2 1 false = .ja ∧ beschlussfaehigWertung 4 2 false = .ja ∧
+    einberufungRechtzeitig true true ⟨2026, 1, 1⟩ ⟨2026, 1, 20⟩ = .ja ∧
+    einberufungRechtzeitig true true ⟨2026, 2, 1⟩ ⟨2026, 2, 1⟩ = .nein ∧
+    einberufungRechtzeitig true true ⟨2026, 2, 2⟩ ⟨2026, 2, 1⟩ = .offen ∧
+    bindungAnVorschlag ⟨2026, 3, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = .ja ∧
+    ersatzmitgliedTrittEinFestgestellt true false false = true ∧
+    beschlussBgld 3 1 false = .ja ∧ beschlussBgld 1 3 true = .nein := by decide +kernel
 
 end AustrianLawLean.BgldLDHG

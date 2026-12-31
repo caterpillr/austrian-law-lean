@@ -61,6 +61,15 @@ RIS-Suche am 30. Dezember 2026 (Vwgh, ‚Landesverwaltungsrichter Altersgrenze S
 ## Stand der Suche
 
 Keine Entscheidung zur Altersgrenze gelesen.
+
+## Stellen
+
+@nicht-modelliert 20000339/p34/abs1: Verweis auf das Dienstrecht; keine eigene Regel.
+@nicht-modelliert 20000339/p34/abs2/satz1-2: Einleitung zu den Maßgaben.
+@nicht-modelliert 20000339/p34/abs2/z1-5: Definitivstellung, Nebentätigkeit, Vorrückungsstichtag, Urlaub, Dienstreisen; keine Altersregel.
+@key 20000339/p34/abs2/z6/satz1
+@nicht-modelliert 20000339/p34/abs2/z6/satz2-6: Dienstunfähigkeit, amtswegige Versetzung und Fassungsanmerkung; keine Altersberechnung.
+
 -/
 -- Modultabelle: § 34 Abs 2 Z 6, § 7 Abs 1 Z 3 Stmk LVwGG | `ruhestandStmk`, `stmk_ende_monatsletzter`
 

@@ -1,6 +1,7 @@
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.NoeVergNG.Fristen
+import AustrianLawLean.NoeVergNG.Gebuehren
 
 /-!
 # Mutwillensstrafe im Vergabe-Nachprüfungsverfahren in Niederösterreich für die Übersicht (§ 20 NÖ Vergabe-Nachprüfungsgesetz)
@@ -11,7 +12,7 @@ import AustrianLawLean.NoeVergNG.Fristen
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Beträge: Niederösterreich, Höchstbetrag der Mutwillensstrafe bei Vergaben (§ 20) | `zeileMutwillenNoe`
+-- Modultabelle: Übersichtsseite Beträge: Niederösterreich, Mutwillensstrafe (§ 20) und Pauschalgebühr (§ 21) bei Vergaben | `zeileMutwillenNoe`, `zeilePauschalgebuehrNoe`
 
 namespace AustrianLawLean.Betraege.NoeVergNG
 
@@ -34,5 +35,12 @@ theorem zeileMutwillenNoe : noeMutwillen .j2026 = [2000000] ∧ noeMutwillen .j2
 theorem noeMutwillen_grenze :
     AustrianLawLean.NoeVergNG.Fristen.mutwillenstrafeImRahmen 300000000 2000000 = true ∧
     AustrianLawLean.NoeVergNG.Fristen.mutwillenstrafeImRahmen 300000000 2000001 = false := by decide
+
+/-- § 1 Abs 1 NÖ Vergabe-Pauschalgebührenverordnung: kleinster und größter Satz in Cent. -/
+def noePauschalgebuehr : Jahr → List Nat
+  | _ => [AustrianLawLean.NoeVergNG.Gebuehren.grundgebuehr .direktvergabe,
+      AustrianLawLean.NoeVergNG.Gebuehren.grundgebuehr .bauOber]
+
+theorem zeilePauschalgebuehrNoe : noePauschalgebuehr .j2026 = [20000, 500000] ∧ noePauschalgebuehr .j2027 = [20000, 500000] := by decide
 
 end AustrianLawLean.Betraege.NoeVergNG

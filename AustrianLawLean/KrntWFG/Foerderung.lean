@@ -63,6 +63,21 @@ RIS-Suche am 30. Dezember 2026: Titelsuche bei Vwgh, Lvwg und Vfgh sowie eine Vo
 Der heutige § 9 Abs 2 knüpft an den Diskontsatz vom 31. Dezember 1998 an; frühere Fassungen des § 9 sind nicht gelesen.
 `verzinsung` und `verzinsungAusgeloest` gelten deshalb nur für die heutige Fassung. § 35 Abs 3 lit a gilt in der heutigen Fassung
 seit 1. Jänner 2025 mit derselben Schwelle wie seit 4. Mai 2016. Für Tage davor gibt `zustimmungErforderlichAm` `none`.
+
+Suche am 31. Dezember 2026 im RIS (Landesrecht konsolidiert, Stand 15. Jänner 2027) nach Verordnungen und späteren Gesetzen, die an diesen Regeln etwas ändern: nichts gefunden.
+
+## Stellen
+
+@nicht-modelliert 10000161/p9/t1: Überschrift.
+@key 10000161/p9/abs1
+@nicht-modelliert 10000161/p9/abs2: Lauf des Basiszinssatzes; der Basiszinssatz ist Eingabe.
+@nicht-modelliert 10000161/p9/abs3: Verordnung der Landesregierung zur Feststellung der Veränderungen; Eingabe.
+@nicht-modelliert 10000161/p35/abs1: Strategische Ziele; keine Rechtsfolge für die Förderung im Einzelfall.
+@nicht-modelliert 10000161/p35/abs2: Leitlinien des Fonds; Organisation.
+@nicht-modelliert 10000161/p35/abs2a: Richtlinien auf Auftrag der Landesregierung; Organisation.
+@key 10000161/p35/abs3
+@nicht-modelliert 10000161/p35/abs4: Weisungen bei Aufgaben für das Land.
+
 -/
 
 namespace AustrianLawLean.KrntWFG

@@ -514,6 +514,7 @@ import AustrianLawLean.Alltagsfristen.SOHAG
 import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
 import AustrianLawLean.Alltagsfristen.StHSchG
+import AustrianLawLean.Alltagsfristen.StmkDWG
 import AustrianLawLean.Alltagsfristen.StmkGPVG
 import AustrianLawLean.Alltagsfristen.StmkKSG
 import AustrianLawLean.Alltagsfristen.StmkPflSchErhG
@@ -2697,6 +2698,7 @@ import AustrianLawLean.Fragen.FuehrerscheinMachen
 import AustrianLawLean.Fragen.Fuehrerscheinpruefung
 import AustrianLawLean.Fragen.FuehrerscheinVerloren
 import AustrianLawLean.Fragen.FundUndVerjaehrung
+import AustrianLawLean.Fragen.GanztagsschuleOOe
 import AustrianLawLean.Fragen.Garagen
 import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
@@ -3209,7 +3211,6 @@ import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
-import AustrianLawLean.Fragen.StatistikDaten1
 import AustrianLawLean.Fragen.StatistikGeodaten1
 import AustrianLawLean.Fragen.StBSpGDVO
 import AustrianLawLean.Fragen.Sterbeverfuegung
@@ -3378,6 +3379,7 @@ import AustrianLawLean.Fragen.Wegzug
 import AustrianLawLean.Fragen.Wehrpflicht
 import AustrianLawLean.Fragen.Wein
 import AustrianLawLean.Fragen.Weiterbildung
+import AustrianLawLean.Fragen.WeiterverwendungSteiermark
 import AustrianLawLean.Fragen.Wertpapiere
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
@@ -5221,6 +5223,7 @@ import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NoeVergNG.Fristen
+import AustrianLawLean.NoeVergNG.Gebuehren
 import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.NOeVKG.Teilzeit
 import AustrianLawLean.NOeWettG.Strafen
@@ -5399,7 +5402,6 @@ import AustrianLawLean.OoeLVBG.Zuteilung
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoeNSchG.Baeume
-import AustrianLawLean.OOePflichtschulorgG.Fragen
 import AustrianLawLean.OOePflichtschulorgG.Tagesbetreuung
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoePolStG.Tatbestaende

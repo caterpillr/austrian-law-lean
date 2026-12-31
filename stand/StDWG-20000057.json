@@ -102,6 +102,20 @@
       "dateien": [
         "AustrianLawLean/StmkDWG/Entgelt.lean"
       ]
+    },
+    {
+      "kurz": "StDWG",
+      "gesetzesnummer": "20000057",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LST40028905",
+      "hash": "sha256:df35cae1f31f1fa6c49158636a09fddf9c99fb6f6d0df2986d5a3c3ff3cbd778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
     }
   ]
 }

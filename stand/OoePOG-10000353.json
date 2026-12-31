@@ -18,6 +18,20 @@
         "AustrianLawLean/OOePflichtschulorgG/Tagesbetreuung.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40019163",
+      "hash": "sha256:8edc84f5c9baf9f32084840750eda2c0939bebb27718818c0899417496c102f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Tagesbetreuung.lean"
+      ]
     }
   ]
 }

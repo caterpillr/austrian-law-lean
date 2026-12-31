@@ -59,6 +59,22 @@ RIS-Suche am 30. Dezember 2026: Vwgh Ro 2016/12/0019 (21. 2. 2017) betrifft die 
 ## Stand der Suche
 
 Keine Entscheidung zu § 21 Abs 5 gelesen; die Lesart des Kalenderzählers ist nicht durch eine Entscheidung belegt.
+
+## Stellen
+
+@nicht-modelliert 20000253/p21/abs1-4: Dienstverhältnis und anwendbare dienstrechtliche Vorschriften; keine Altersregel.
+@key 20000253/p21/abs5/satz1
+@nicht-modelliert 20000253/p21/abs5/satz2-3: Versetzung wegen Dienstunfähigkeit und Ausschluss der amtswegigen Versetzung; Verfahren ohne Zahl.
+@nicht-modelliert 20000253/p21/abs6-7: Dienstreisen und Verweis auf das K-DRG; keine Altersregel.
+@nicht-modelliert 20000253/p5@LKT40015250/abs1: Beginn des Amtes.
+@key 20000253/p5@LKT40015250/abs2/litb
+@nicht-modelliert 20000253/p5@LKT40015250/abs2/satz1: Einleitungssatz.
+@nicht-modelliert 20000253/p5@LKT40015250/abs2/lita: Ende durch Auflösung des Dienstverhältnisses; keine Altersregel.
+@nicht-modelliert 20000253/p5@LKT40015250/abs2/litc: Zuweisung, Disziplinarerkenntnis, Enthebung; keine Altersregel.
+@nicht-modelliert 20000253/p5@LKT40015250/abs2/litd: Zuweisung, Disziplinarerkenntnis, Enthebung; keine Altersregel.
+@nicht-modelliert 20000253/p5@LKT40015250/abs2/lite: Zuweisung, Disziplinarerkenntnis, Enthebung; keine Altersregel.
+@nicht-modelliert 20000253/p5@LKT40015250/abs3: Enthebungsgründe; keine Altersregel.
+
 -/
 -- Modultabelle: § 21 Abs 5, § 5 Abs 2 lit b Kärntner LVwGG | `ruhestandEnde`, `ruhestandJahr`
 

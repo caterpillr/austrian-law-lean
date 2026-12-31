@@ -67,6 +67,16 @@ RIS-Suche am 30. Dezember 2026: Vfgh und Vwgh ohne Entscheidung zu dieser Regel 
 
 Keine Entscheidung zum Schlussteil oder zur Wirksamkeit gelesen.
 
+## Stellen
+
+@nicht-modelliert 20000045/p5/abs1: Beginn des Amtes.
+@key 20000045/p5/abs2
+@nicht-modelliert 20000045/p5/abs3: Enthebung; Verfahren, außer über § 27 Abs 2.
+@nicht-modelliert 20000045/p5/abs4-6: Disziplinarerkenntnis, Untersuchungshaft, Unvereinbarkeit; eigene Verfahren.
+@nicht-modelliert 20000045/p27@LNO40000502/abs1: Ende des Dienstverhältnisses; die Fälle des § 5 Abs 2 sind oben gerechnet.
+@key 20000045/p27@LNO40000502/abs2
+@key 20000045/p38/t1
+
 -/
 -- Modultabelle: § 5 Abs 2 Z 1, 3, 4, § 27 Abs 2, § 38 NÖ LVwGG | `ruhestandEnde`, `endetDurchVerurteilung`, `ruhestandWirksam`
 

@@ -22,6 +22,8 @@ Vor dem 1. Juli 2026 liefern `gehaltAm` und `zulageAm` `none` (frühere Fassunge
 modelliert). § 37a Abs 1 erhöht ab dem 1. August 2027, § 37a Abs 2 ab dem 1. September 2028. Im Zeitraum dazwischen
 gilt die Erhöhung des Abs 1 allein.
 
+Suche am 31. Dezember 2026 im RIS (Landesrecht konsolidiert, Stand 15. Jänner 2027) nach Verordnungen und späteren Gesetzen, die an diesen Bezügen etwas ändern: nichts gefunden.
+
 ## Gehalt (§ 24 Abs 4)
 
 § 24 Abs 4: „Das Gehalt der Mitglieder des Landesverwaltungsgerichtes wird durch die Verwendungsgruppe und
@@ -68,6 +70,17 @@ Gehälter in Cent. `erhoehung2027 b` und `erhoehung2028 b` sind die Staffeln des
 
 RIS-Suche am 30. Dezember 2026 (Normsuche § 24 und Wortsuchen bei Vwgh, Lvwg, Vfgh): keine Entscheidung zu
 den modellierten Stellen gefunden.
+
+## Stellen
+
+@nicht-modelliert 20000946/p24/abs1: Verweis auf das Besoldungsrecht.
+@nicht-modelliert 20000946/p24/abs2: Entfallen.
+@nicht-modelliert 20000946/p24/abs3: Planstellen und Verwendungsgruppen.
+@key 20000946/p24/abs4
+@nicht-modelliert 20000946/p24/abs5-6: Vorrückung und Abgeltung der Mehrleistungen; die Vorrückung ist nicht gerechnet.
+@key 20000946/p24/abs7-9
+@nicht-modelliert 20000946/p24/abs10-12: Überleitung, Ausschlüsse und Verwendung nach der Enthebung; keine Beträge.
+@key 20000946/p37a
 
 -/
 

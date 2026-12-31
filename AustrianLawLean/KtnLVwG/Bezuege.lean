@@ -11,6 +11,8 @@ keine spätere Fassung bekannt). Frühere Fassungen (bis 31. Dezember 2025) sind
 Die Gehaltstabelle (§ 24 Abs 2) und die Zulagen (§ 24 Abs 3 bis 4) gelten in der Fassung ab 1. Januar 2026.
 Ein Betrag für einen früheren Zeitpunkt ist nicht modelliert.
 
+Suche am 31. Dezember 2026 im RIS (Landesrecht konsolidiert, Stand 15. Jänner 2027) nach Verordnungen und späteren Gesetzen, die an diesen Bezügen etwas ändern: nichts gefunden.
+
 ## Geltungsbereich (Übergangsrecht, nicht vollständig modelliert)
 
 Nach Artikel II Abs 1 LGBl. Nr. 51/2025 tritt das Gesetz mit dem der Kundmachung folgenden Tag in Kraft, soweit die
@@ -68,6 +70,17 @@ Rechenregeln dieses Moduls ausgewertet.
 Jahren seit dem Vorrückungsstichtag; `stufeAm start stichtag` rechnet mit den Vorrückungsterminen. `verwendungszulage p` rechnet `p` Prozent der Gehaltsstufe 1 und liefert `none`,
 wenn kein ganzer Cent herauskommt. `dienstalterszulage seit stichtag` unterscheidet den fehlenden Anspruch vom Betrag, der
 offen bleibt.
+
+## Stellen
+
+@nicht-modelliert 20000253/p24/abs1: Bestandteile der Bezüge; die Beträge stehen in Abs 2 bis 4.
+@key 20000253/p24/abs2
+@key 20000253/p24/abs3
+@key 20000253/p24/abs4
+@nicht-modelliert 20000253/p24/abs5: Abgeltung von Mehrleistungen; ohne Zahl.
+@nicht-modelliert 20000253/p24/abs8: Verwendung nach Ende des Amtes; Dienstrecht.
+@nicht-modelliert 20000253/p24/abs9: Verweis auf § 301 K-DRG 1994.
+
 -/
 
 namespace AustrianLawLean.KtnLVwG.Bezuege

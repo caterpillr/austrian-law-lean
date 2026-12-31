@@ -11,7 +11,8 @@ Fassung: RIS, Wiener Landeslehrer und Landeslehrerinnen-Diensthoheitsgesetz 1978
 30. Dezember 2026 (Text aus dem Zwischenspeicher des Projekts, Sammelabruf der Gruppe, 30. Dezember 2026). Dokumentnummern der
 modellierten Paragraphen (geltende Fassung): § 8 `LWI40017686` (seit 1. 9. 2025),
 § 12 `LWI40013066` (seit 1. 1. 2019), § 14 `LWI40013068` (seit 1. 1. 2019),
-§ 17 `LWI40013069` (seit 1. 1. 2019), § 18a `LWI40015535` (seit 15. 10. 2022).
+§ 17 `LWI40013069` (seit 1. 1. 2019), § 18a `LWI40015535` (seit 15. 10. 2022). Zum Verweis in § 17 Abs 2 Z 4 gelesen: § 13 `LWI40013067`, Vorfassungen `LWI40010163` und
+`LWI40002267` (siehe `site/fehler/wr-ldhg-17-abs-2-z-4-verweis-13-abs-1.md`).
 
 ## Geltungsbeginn
 
@@ -113,6 +114,28 @@ RIS-Suche am 30. Dezember 2026 (Vwgh, Lvwg, Vfgh, nach Titel und Worten): ein Re
 2002/09/0017 vom 6. 4. 2005 (ECLI:AT:VWGH:2005:2002090017.X01), zu § 9 in einer früheren Fassung (Stadtschulrat als Dienstbehörde);
 er betrifft keine hier modellierte Stelle. Die Auslegung beruht deshalb auf dem Wortlaut.
 
+## Stellen
+
+@nicht-modelliert 20000106/p8/abs1: Ruhen der Mitgliedschaft; Eingabe eines späteren Moduls.
+@nicht-modelliert 20000106/p8/abs2: Ende der Mitgliedschaft; Tatsachen ohne Berechnung.
+@nicht-modelliert 20000106/p8/abs3: Dienstpflicht und Verschwiegenheit ohne Zahl.
+@key 20000106/p8/abs4
+@key 20000106/p12/abs1
+@nicht-modelliert 20000106/p12/abs2: Zuständigkeit im Disziplinarverfahren gegen Ruhestandsangehörige; ohne Zahl.
+@nicht-modelliert 20000106/p12/abs3: Disziplinaranwaltschaft; Organisation.
+@key 20000106/p12/abs4
+@nicht-modelliert 20000106/p12/abs5: Funktionsperiode der Disziplinarsenate; wiederholt § 14 Abs 1, nicht getrennt modelliert.
+@key 20000106/p14/abs1/satz1-2
+@nicht-modelliert 20000106/p14/abs2: Bestellung durch die Bildungsdirektion bei versäumter Nominierung; Reihung nicht modelliert.
+@key 20000106/p17@LWI40013069/abs1/satz1-3
+@key 20000106/p17@LWI40013069/abs2/satz1
+@key 20000106/p17@LWI40013069/abs2/z1-3
+@nicht-modelliert 20000106/p17@LWI40013069/abs2/z4: Verweis auf § 13 Abs 1 Z 2 und 5 geht ins Leere (siehe site/fehler); Bedingung bleibt offen.
+@key 20000106/p17@LWI40013069/abs3
+@key 20000106/p17@LWI40013069/abs4
+@key 20000106/p18a/abs1
+@nicht-modelliert 20000106/p18a/abs2-4: Übergang der pensionsrechtlichen Aufgaben; ohne Berechnung.
+
 -/
 
 namespace AustrianLawLean.WrLDHG
@@ -209,9 +232,11 @@ theorem stellvertreterVerhindertFestgestellt_drittes_nicht :
 example : stellvertreterVerhindertFestgestellt ⟨false, true, false⟩ = true := rfl
 
 /-- Senatsbeschluss der Leistungsfeststellungskommission (§ 8 Abs 4): einfache Mehrheit; bei Gleichstand entscheidet die Vorsitzstimme, die zuletzt
-    abgegeben wird. Stimmenthaltung ist unzulässig, die Stimmen `ja` und `nein` ergeben zusammen die Senatsgröße. -/
+    abgegeben wird. Stimmenthaltung ist unzulässig, die Stimmen `ja` und `nein` ergeben zusammen die Senatsgröße (mit der
+    Stimme des Vorsitzes). Hat die Seite, auf der der Vorsitz gestimmt hat, keine Stimme, ist die Eingabe unmöglich: `offen`. -/
 def lfBeschluss (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
-  if nein < ja then .ja
+  if (vorsitzJa && ja == 0) || (!vorsitzJa && nein == 0) then .offen
+  else if nein < ja then .ja
   else if ja < nein then .nein
   else if vorsitzJa then .ja
   else .nein
@@ -219,7 +244,8 @@ def lfBeschluss (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
 /-- Der Disziplinarsenat übernimmt nur den letzten Satz des § 8 Abs 4 (§ 12 Abs 4). Ohne Gleichstand steht im Gesetz keine Regel: `offen`. Bei
     Gleichstand entscheidet die Vorsitzstimme. -/
 def dkGleichstand (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
-  if ja = nein then (if vorsitzJa then .ja else .nein) else .offen
+  if (vorsitzJa && ja == 0) || (!vorsitzJa && nein == 0) then .offen
+  else if ja = nein then (if vorsitzJa then .ja else .nein) else .offen
 
 /-- Gleichstand bei der Leistungsfeststellung: Die Vorsitzstimme entscheidet, auf welcher Seite der Gleichheit das Ergebnis liegt. -/
 example : lfBeschluss 2 2 true = .ja := by decide
@@ -232,18 +258,27 @@ example : lfBeschluss 3 1 false = .ja := by decide
 /-- Gleichstand bei der Disziplinarkommission mit Vorsitz gegen den Antrag: `nein`. -/
 example : dkGleichstand 2 2 false = .nein := by decide
 
+/-- Ohne Stimme kein Beschluss, und die Seite des Vorsitzes hat immer mindestens dessen Stimme. -/
+example : lfBeschluss 0 0 true = .offen ∧ lfBeschluss 0 0 false = .offen ∧ lfBeschluss 0 3 true = .offen ∧
+    lfBeschluss 3 0 false = .offen ∧ lfBeschluss 1 0 true = .ja ∧ lfBeschluss 0 1 false = .nein ∧
+    dkGleichstand 0 0 true = .offen ∧ dkGleichstand 0 0 false = .offen ∧ dkGleichstand 1 1 true = .ja := by decide
+
 /-- Ohne Gleichstand schweigt die Disziplinarkommission: `offen`, nicht `nein`. -/
 example : dkGleichstand 3 1 false = .offen := by decide
 
 /-- Bei einer Mehrheit (`nein < ja`) entscheidet die Leistungsfeststellungskommission mit `ja`, egal welche Vorsitzstimme. -/
-theorem lfBeschluss_mehrheit (ja nein : Nat) (v : Bool) (h : nein < ja) : lfBeschluss ja nein v = .ja := by
+theorem lfBeschluss_mehrheit (ja nein : Nat) (v : Bool) (h : nein < ja) (hv : v = false → nein ≠ 0) :
+    lfBeschluss ja nein v = .ja := by
   unfold lfBeschluss
-  simp [h]
+  have hj : ja ≠ 0 := by omega
+  cases v with
+  | true => simp [h, hj]
+  | false => simp [h, hv rfl]
 
 /-- Ohne Gleichstand gibt die Disziplinarkommission keine Entscheidung nach dieser Regel: `offen`. -/
 theorem dkGleichstand_ohne_gleichheit (ja nein : Nat) (v : Bool) (h : ja ≠ nein) : dkGleichstand ja nein v = .offen := by
   unfold dkGleichstand
-  simp [h]
+  split <;> first | rfl | simp [h]
 
 /-- Übergang § 18a Abs 1: Mitglieder, die vor dem 1. Jänner 2019 bestellt wurden und am 1. Jänner 2019 im Amt sind, bleiben bis
     31. August 2019. `nichtAusgeschieden`: Das Mitglied ist bis zum Tag `am` nicht ausgeschieden (§ 18a Abs 1 Satz 4, § 8 Abs 2).
@@ -274,5 +309,12 @@ example : ersteVerletzung [⟨2020, 5, 1⟩, ⟨2019, 3, 3⟩, ⟨2021, 1, 1⟩]
 
 /-- Keine Pflichtverletzung, keine Gruppe: `none`. -/
 example : ersteVerletzung [] = none := rfl
+
+/-- Grenzen der Stichtage und der Abstimmung. -/
+example : nominierungRechtzeitig 2023 ⟨2019, 1, 1⟩ = .ja ∧ ersatzFristWertung ⟨2018, 12, 31⟩ ⟨2019, 1, 1⟩ = .offen ∧
+    ersatzFristWertung ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ = .ja ∧
+    vertreterVerhindertFestgestellt ⟨true, false, false⟩ = true ∧ lfBeschluss 1 3 true = .nein ∧
+    uebergangBleibtFestgestellt true true true ⟨2018, 12, 31⟩ = false ∧
+    uebergangBleibtFestgestellt true true true ⟨2019, 1, 1⟩ = true := by decide +kernel
 
 end AustrianLawLean.WrLDHG

@@ -61,6 +61,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ],
+      "historisch": [
+        "LWI40002267"
       ]
     },
     {
@@ -75,6 +78,23 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40013067",
+      "hash": "sha256:34cf712fe3cb156931b5f79cdd88a6370bbcb8d37ef4fc6b95d6c62fce32ae60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ],
+      "historisch": [
+        "LWI40010163"
       ]
     }
   ]

@@ -60,6 +60,11 @@ RIS-Suche am 30. Dezember 2026: Vfgh und Vwgh ohne Entscheidung zu dieser Regel 
 ## Stand der Suche
 
 Keine Entscheidung zur Altersgrenze gelesen.
+
+## Stellen
+
+@key 20000531/p31/t1
+
 -/
 -- Modultabelle: § 31, § 6 Abs 2 lit b Tiroler LVwGG | `ruhestandTirol`, `tir_ende_monatsletzter`
 

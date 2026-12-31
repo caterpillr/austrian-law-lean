@@ -54,6 +54,22 @@ Keine.
 * Ältere Fassungen vor den genannten Tagen: siehe „Geltungsbeginn“.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen
+
+@nicht-modelliert 20000057/p9/abs1: Antragsrecht und Einbringungsstelle; ohne Frist.
+@nicht-modelliert 20000057/p9/abs2: Inhalt des Antrags; Formvorschrift.
+@nicht-modelliert 20000057/p9/abs3/satz1: Pflicht der Stelle, die Verbesserung zu verlangen; Frist ist in Satz 2 gerechnet.
+@key 20000057/p9/abs3/satz2-3
+@nicht-modelliert 20000057/p9/abs3/satz4: Fassungsanmerkung des RIS, kein Normtext.
+@key 20000057/p10/abs1
+@nicht-modelliert 20000057/p10/abs2: Verlängerung um vier Wochen; nicht gerechnet, siehe „Nicht modelliert“.
+@nicht-modelliert 20000057/p12/abs1: Antrag auf Bescheid; Zulässigkeit, ohne Zahl.
+@key 20000057/p12/abs2
+@nicht-modelliert 20000057/p12/abs3: Zuständigkeit der Behörden.
+@nicht-modelliert 20000057/p12/abs4-6: Entfallen.
+@nicht-modelliert 20000057/p12/abs7: Parteistellung und Rechtsmittel der öffentlichen Stelle; ohne Zahl.
+
 -/
 
 namespace AustrianLawLean.StmkDWG
@@ -95,7 +111,10 @@ def eingabeRechtzeitig (frist : Ende) (postaufgabe einlangen : Tag) : Wertung :=
     (`eingabeRechtzeitig`). -/
 def verbesserungFristgerecht (frist : Ende) (postaufgabe einlangen : Tag) : Wertung := eingabeRechtzeitig frist postaufgabe einlangen
 
-/-- § 12 Abs 2 Satz 1: Der Antrag auf Bescheid (bei Ablehnung) ist binnen zwei Wochen nach Zugang der ablehnenden Mitteilung einzubringen. -/
+/-- § 12 Abs 2 Satz 1: Der Antrag auf Bescheid ist (außer im Fall der Säumnis) binnen zwei Wochen nach Zugang der ablehnenden
+Mitteilung oder des endgültigen Vertragsangebots einzubringen (`zugang`).
+
+@key 20000057/p12/abs2/satz1 -/
 def rechtsschutzantragFrist (k : AustrianLawLean.AVG.Fristen.Kalender) (zugang : Tag) : Ende :=
   wochenEnde k zugang 2
 

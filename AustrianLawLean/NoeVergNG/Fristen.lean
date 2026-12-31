@@ -12,6 +12,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Niederösterreich, Gesamtfassung in Kraft am 30. Dezember 2026 (abgefragt am 30. Dezember 2026, CC BY 4.0).
 Gesetzesnummer 20000628. Dokumentnummern (`LNO…`): § 7 `LNO40042473`, § 12 `LNO40042495`, § 17 `LNO40042484`,
 § 19 `LNO40042486`, § 20 `LNO40042487`, § 21 `LNO40042488`. § 4 Abs 15 (AVG sinngemäß) `LNO40042498`.
+§ 8 `LNO40042474`, § 11 `LNO40042477`. Die Pauschalgebühren rechnet `NoeVergNG.Gebuehren`.
 Die Fristen des § 12 Abs 1 (zehn bzw. 15 Tage) und der Ausschreibung (§ 12 Abs 4) sind dieselben wie im gemeinsamen
 Rahmen der Länder (`LandesVergabe.Nachpruefung`); die Tageszahlen des Abs 1 werden von dort verwendet.
 
@@ -20,6 +21,11 @@ Rahmen der Länder (`LandesVergabe.Nachpruefung`); die Tageszahlen des Abs 1 wer
 * § 12 Abs 1: Antrag auf Nachprüfung, zehn Tage bei elektronischer Übermittlung oder Bekanntmachung, 15 Tage bei der Post
   (`antragsEnde`, mit dem Beginn der Übermittlung als Eingabe).
 * § 12 Abs 5: Feststellungsantrag, sechs Monate ab der Kenntnis vom Zuschlag oder Widerruf (`feststellungsEnde`).
+* § 7 Abs 5: Antrag auf Weiterführung eines anhängigen Nachprüfungsverfahrens als Feststellungsverfahren, sechs Wochen ab
+  Kenntnis, längstens sechs Monate ab Zuschlag oder Widerruf; Zeiten vor VfGH oder VwGH zählen nicht mit
+  (`weiterfuehrungsEnde`).
+* § 8 Abs 2: Einwendungen der betroffenen Unternehmer binnen zehn Tagen ab Veröffentlichung oder Verständigung, spätestens
+  in einer früheren mündlichen Verhandlung (`einwendungsEnde`).
 * § 17 Abs 7: bis wann der Antrag eingebracht sein muss, damit die Abs 2 bis 6 (Nichtigerklärung des Vertrages,
   Aufhebung) gelten (`abs7Ende`, `abs7Rechtzeitig`). Die Geldbuße des Abs 9 Satz 2 knüpft an dieselben Antragsfristen,
   ist aber nicht gerechnet.
@@ -40,6 +46,11 @@ die Fristfunktionen nehmen deshalb den Tag, an dem der jeweilige Vorgang begann 
 nicht den Tag der Einleitung.
 
 ## Lesarten
+
+* **§ 7 Abs 5, Höchstfrist:** Die sechs Monate ab Zuschlag oder Widerruf begrenzen die sechs Wochen. Endet diese Höchstfrist
+  an einem freien Tag, bleibt offen, ob sie auf den nächsten Werktag rückt (zwischen beiden Tagen `offen`).
+* **§ 7 Abs 5, Zeiten vor den Höchstgerichten:** Die Tage eines Verfahrens vor VfGH oder VwGH, die in die Frist fallen
+  (Eingabe), verlängern beide Enden um diese Zahl.
 
 * **Entscheidung = Absendung** (§ 19 Abs 3, 4, § 21 Abs 10): Nur § 19 Abs 2 nennt die Absendung als Maßstab. Für die achtwöchige
   Frist und die Frist des Gebührenersatzes wird das Gleiche gelesen (Lesart, sonst bliebe nur „zu entscheiden“ ohne Tag).
@@ -91,12 +102,10 @@ sonst nach Worten (Lvwg, Vwgh, Vfgh, Justiz); die längeren Trefferlisten sind n
 
 ## Nicht modelliert
 
-* § 8 Abs 2 (Einwendungen binnen zehn Tagen ab der Verständigung, sonst geht die Parteistellung verloren) und § 15 Abs 4
-  (Antrag auf mündliche Verhandlung).
+* § 15 Abs 4 (Antrag auf mündliche Verhandlung).
 * § 4 Abs 2 (Nachprüfung nur bis zur Zuschlagserteilung bzw. bis zum Widerruf): `antragsEnde` prüft diese Grenze nicht.
 * § 11 Abs 2 (Feststellungsantrag unzulässig, etwa wenn der Verstoß in einer Nachprüfung hätte geltend gemacht werden
-  können) und § 7 Abs 5 (Weiterführung eines anhängigen Nachprüfungsverfahrens, eigene Frist von sechs Wochen):
-  `feststellungsEnde` sagt nur, wann die Frist des § 12 Abs 5 endet.
+  können): `feststellungsEnde` sagt nur, wann die Frist des § 12 Abs 5 endet.
 * § 17 Abs 7 Satz 2 ohne Mitteilung oder Bekanntgabe: Die Funktionen verlangen das Datum.
 * § 12 Abs 2 (durch LGBl. Nr. 54/2019 entfallen), § 12 Abs 3 (Direktvergabe, zehn Tage ab Kenntnis): als Beginn der
   Antragsfrist eingebbar, nicht als eigene Funktion. § 12 Abs 6 (Einbringung bei der in der Ausschreibung angegebenen
@@ -106,15 +115,49 @@ sonst nach Worten (Lvwg, Vwgh, Vfgh, Justiz); die längeren Trefferlisten sind n
 * § 6 Abs 2 (Verkürzung der Stillhaltezeit) und § 6 Abs 3 (keine aufschiebende Wirkung).
 * § 20 gilt nur im Nachprüfungs- und im Verfahren über einstweilige Verfügungen (nicht im Feststellungsverfahren); die
   Funktion `mutwillenstrafeImRahmen` prüft nur die Höhe.
-* § 7 Abs 2 bis 5, § 17 Abs 8 (freiwillige Bekanntmachung, zehn Tage bis zum Zuschlag als Ausnahme von Abs 2 bis 7),
+* § 7 Abs 2 bis 4, § 17 Abs 8 (freiwillige Bekanntmachung, zehn Tage bis zum Zuschlag als Ausnahme von Abs 2 bis 7),
   § 17 Abs 2 bis 6 selbst (Voraussetzungen der Nichtigerklärung, Ausnahmen) und Abs 9 (Geldbuße, Bemessung nach § 17 Abs 10).
-* § 14 und § 21 Abs 3 bis 9 (Gebühren für einstweilige Verfügungen, Gebührenersatz im Einzelnen): Die Höhe der
-  Pauschalgebühr legt die Landesregierung per Verordnung fest (§ 21 Abs 2); sie ist Eingabe, nicht gerechnet.
+* § 14 (einstweilige Verfügungen) und § 21 Abs 8 und 9 (Gebührenersatz im Einzelnen). Die Höhe der Pauschalgebühren
+  nach § 21 Abs 1 bis 7 steht in `NoeVergNG.Gebuehren`.
 * § 16 und § 18 (Nichtigerklärung und Unwirksamerklärung des Widerrufs) und § 19 Abs 1 (Verfahrenshilfe, sofort).
 * Covid-Fristen (COVID-19 Begleitgesetz Vergabe, März und April 2020): Das Ende einer gehemmten Frist wird nicht
   gerechnet. `antragsEnde` liefert `none`, wenn die Frist bis 5. April 2020 begonnen hat und in die Zeit ab 22. März fällt
   (`covidBetroffenAntrag`); `feststellungsEnde` und `abs7Ende` liefern `none` bei einem Beginn bis 30. April 2020
   (`covidBetroffen`); die Entscheidungsfristen geben dann nur `ja` (schon bis zum rechnerischen Ende entschieden) oder `offen`.
+
+## Stellen
+
+@nicht-modelliert 20000628/p7/abs1: Antragsrecht und die fünf Feststellungsgegenstände; die Fristen dazu stehen in § 12 Abs 5 und § 17 Abs 7.
+@nicht-modelliert 20000628/p7/abs2: Anträge des Auftraggebers auf Ausnahme von der Nichtigerklärung; Verfahrensrecht ohne Zahl oder Frist.
+@nicht-modelliert 20000628/p7/abs3: Feststellungsantrag des Bieters zum Widerruf; Antragsrecht ohne Zahl oder Frist.
+@nicht-modelliert 20000628/p7/abs4: Verbindung und Trennung mehrerer Feststellungsanträge durch das Gericht; Verfahrensermessen.
+@key 20000628/p7/abs5
+@nicht-modelliert 20000628/p8/abs1: Parteistellung im Nachprüfungsverfahren ohne Frist; die Parteistellung ist Tatsache des Verfahrens.
+@key 20000628/p8/abs2/satz1-3
+@nicht-modelliert 20000628/p8/abs3: Verlust der Parteistellung; Folge der in Abs 2 gerechneten Frist, ohne eigene Zahl.
+@nicht-modelliert 20000628/p8/abs4: Parteien im Feststellungsverfahren und ihre Verständigung; ohne eigene Frist des Antragstellers.
+@nicht-modelliert 20000628/p8/abs5: Parteien im Verfahren über einstweilige Verfügungen; Verfahrensrecht ohne Frist.
+@key 20000628/p12/abs1
+@nicht-modelliert 20000628/p12/abs2: Entfallen (LGBl. Nr. 54/2019).
+@nicht-modelliert 20000628/p12/abs3: Direktvergabe: zehn Tage ab Kenntnis; der Beginn ist Eingabe von antragsEnde, eine eigene Funktion fehlt.
+@nicht-modelliert 20000628/p12/abs4: Ausschreibungsunterlagen: gemeinsamer Baustein LandesVergabe.Nachpruefung.ausschreibungsEnde.
+@key 20000628/p12/abs5
+@nicht-modelliert 20000628/p12/abs6: Einbringung bei der in der Ausschreibung angegebenen Kontrollbehörde wahrt die Frist; Zuständigkeit, nicht die Frist.
+@nicht-modelliert 20000628/p17/abs1: Voraussetzung einer Feststellung nach § 4 Abs 3 und 4; rechtliche Wertung ohne Zahl.
+@nicht-modelliert 20000628/p17/abs2: Voraussetzungen der Nichtigerklärung im Oberschwellenbereich; Interessenabwägung, nicht gerechnet.
+@nicht-modelliert 20000628/p17/abs3: Nichtigerklärung im Unterschwellenbereich; Interessenabwägung, nicht gerechnet.
+@nicht-modelliert 20000628/p17/abs4: Folgen der Nichtrückstellbarkeit einer Leistung; Wertung ohne Zahl.
+@nicht-modelliert 20000628/p17/abs5: Ausspruch über die Aufrechterhaltung; Interessenabwägung.
+@nicht-modelliert 20000628/p17/abs6: Ausnahme von der Aufhebung im Unterschwellenbereich; Wertung.
+@key 20000628/p17/abs7
+@nicht-modelliert 20000628/p17/abs8: Ausnahme bei freiwilliger Bekanntmachung (zehn Tage bis zum Zuschlag); nicht modelliert, siehe „Nicht modelliert“.
+@nicht-modelliert 20000628/p17/abs9: Geldbuße und Höchstsätze; nicht gerechnet, sie knüpft an die Fristen der Abs 7 und 2 bis 6.
+@nicht-modelliert 20000628/p17/abs10: Bemessung der Geldbuße; Ermessen.
+@nicht-modelliert 20000628/p19/abs1: Verfahrenshilfe „unverzüglich“; keine feste Frist.
+@key 20000628/p19/abs2
+@key 20000628/p19/abs3
+@key 20000628/p19/abs4
+@key 20000628/p20/t1
 
 -/
 
@@ -137,6 +180,35 @@ oder in der COVID-Zeit). -/
 def antragsEnde (beginn : Datum) (w : Zustellweg) : Option Fristende.Ende :=
   if !inkraft2019 beginn || covidBetroffenAntrag beginn (antragsfristTage w) then none
   else some (fristende beginn (antragsfristTage w))
+
+/-- § 7 Abs 5: Wird während eines Nachprüfungsverfahrens zugeschlagen oder widerrufen, ruht es, bis der Antragsteller die
+Weiterführung als Feststellungsverfahren beantragt: binnen sechs Wochen ab Kenntnis (`kenntnis`), längstens binnen sechs
+Monaten nach Zuschlag oder Widerruf (`zuschlag`). `hoechstgerichtTage`: Tage eines Verfahrens vor VfGH oder VwGH, die in die
+Frist fallen und nicht einzurechnen sind. `none`: Kenntnis vor dem Zuschlag (unmöglich), vor 2019 oder COVID-Zeit.
+
+@key 20000628/p7/abs5/satz2, 20000628/p7/abs5/satz3 -/
+def weiterfuehrungsEnde (zuschlag kenntnis : Datum) (hoechstgerichtTage : Nat) : Option Fristende.Ende :=
+  let monate := (zuschlag.plusMonate 6).plusTage hoechstgerichtTage
+  if !zaehlbar zuschlag || !inkraft2019 zuschlag || Datum.lt kenntnis zuschlag ||
+      covidBetroffen zuschlag (monate.toTag - zuschlag.toTag) then none
+  else
+    let e := Fristende.endeAvgOderArt5 ((kenntnis.plusTage 42).plusTage hoechstgerichtTage)
+    some (Fristende.Ende.aus (min e.frueh monate.toTag) (min e.spaet (Fristende.fristendeAvg33 monate).toTag))
+
+/-- § 8 Abs 2: Ende der Frist für begründete Einwendungen eines durch den Nachprüfungsantrag betroffenen Unternehmers, zehn
+Tage ab Veröffentlichung des Eingangs oder Verständigung (`verstaendigt`); findet vorher eine mündliche Verhandlung statt
+(`verhandlung`), spätestens dort. Wer die Frist versäumt, verliert die Parteistellung. `none`: vor 2019 oder COVID-Zeit.
+
+@key 20000628/p8/abs2/satz2, 20000628/p8/abs2/satz3 -/
+def einwendungsEnde (verstaendigt : Datum) (verhandlung : Option Datum) : Option Fristende.Ende :=
+  if !inkraft2019 verstaendigt || covidBetroffen verstaendigt 10 then none
+  else
+    let e := fristende verstaendigt 10
+    match verhandlung with
+    | none => some e
+    | some v =>
+      if Datum.lt v verstaendigt then some e
+      else some (Fristende.Ende.aus (min e.frueh v.toTag) (min e.spaet v.toTag))
 
 /-- § 12 Abs 5 (Tageszählung: alle Daten liegen nach `inkraft2019`, also nach 2000; die Differenz der Tageszahlen ist dann richtig): Feststellungsantrag, sechs Monate ab dem Tag, an dem der Antragsteller vom Zuschlag bzw. Widerruf Kenntnis
 erlangt hat oder erlangen hätte können (`kenntnis`). Der Tag im sechsten Monat wird wie im AVG gerechnet (`Datum.plusMonate`). -/
@@ -274,5 +346,87 @@ theorem noe_feststellung_sechs_monate :
     (feststellungsEnde ⟨2026, 8, 31⟩).map (fun e => e.rechtzeitig (Datum.toTag ⟨2027, 3, 1⟩)) = some .ja ∧
     (feststellungsEnde ⟨2026, 8, 31⟩).map (fun e => e.rechtzeitig (Datum.toTag ⟨2027, 3, 2⟩)) = some .nein := by
   decide
+
+/-- § 7 Abs 5: Die Höchstfrist schneidet die sechs Wochen ab. Zuschlag am 2. März 2026, Kenntnis am 20. August 2026: die sechs
+Wochen liefen bis 1. Oktober, die sechs Monate enden schon am 2. September. -/
+theorem noe_weiterfuehrung_hoechstfrist :
+    (weiterfuehrungsEnde ⟨2026, 3, 2⟩ ⟨2026, 8, 20⟩ 0).map (fun e => (e.rechtzeitig (Datum.toTag ⟨2026, 9, 2⟩),
+      e.rechtzeitig (Datum.toTag ⟨2026, 9, 3⟩))) = some (.ja, .nein) := by
+  decide +kernel
+
+/-- § 7 Abs 5: Kenntnis kurz nach dem Zuschlag, dann gelten die sechs Wochen (Ende 13. April 2026); Tage vor den
+Höchstgerichten verlängern. Kenntnis vor dem Zuschlag ergibt kein Ergebnis. -/
+example : weiterfuehrungsEnde ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ 0 = some (.am (Datum.toTag ⟨2026, 4, 13⟩)) ∧
+    weiterfuehrungsEnde ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ 30 = some (.am (Datum.toTag ⟨2026, 5, 13⟩)) ∧
+    weiterfuehrungsEnde ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ 0 = none ∧
+    weiterfuehrungsEnde ⟨2019, 7, 8⟩ ⟨2019, 7, 9⟩ 0 = none ∧
+    (weiterfuehrungsEnde ⟨2019, 7, 9⟩ ⟨2019, 7, 9⟩ 0).isSome = true ∧
+    weiterfuehrungsEnde ⟨2020, 3, 2⟩ ⟨2020, 3, 2⟩ 0 = none := by
+  decide +kernel
+
+/-- § 7 Abs 5, Höchstfrist am freien Tag: Zuschlag am 26. März 2026, die sechs Monate enden rechnerisch am Samstag,
+26. September. Ob sie auf Montag, 28. September, rücken, bleibt offen. -/
+example : (weiterfuehrungsEnde ⟨2026, 3, 26⟩ ⟨2026, 9, 1⟩ 0).map (fun e =>
+      (e.rechtzeitig (Datum.toTag ⟨2026, 9, 26⟩), e.rechtzeitig (Datum.toTag ⟨2026, 9, 28⟩),
+        e.rechtzeitig (Datum.toTag ⟨2026, 9, 29⟩))) = some (.ja, .offen, .nein) := by
+  decide +kernel
+
+/-- § 8 Abs 2: Verständigung am 2. Juni 2026, zehn Tage bis 12. Juni; eine Verhandlung am 8. Juni zieht das Ende vor,
+eine am 20. Juni nicht. -/
+theorem noe_einwendungen_verhandlung :
+    einwendungsEnde ⟨2026, 6, 2⟩ none = some (.am (Datum.toTag ⟨2026, 6, 12⟩)) ∧
+    einwendungsEnde ⟨2026, 6, 2⟩ (some ⟨2026, 6, 8⟩) = some (.am (Datum.toTag ⟨2026, 6, 8⟩)) ∧
+    einwendungsEnde ⟨2026, 6, 2⟩ (some ⟨2026, 6, 20⟩) = some (.am (Datum.toTag ⟨2026, 6, 12⟩)) ∧
+    einwendungsEnde ⟨2026, 6, 2⟩ (some ⟨2026, 6, 1⟩) = some (.am (Datum.toTag ⟨2026, 6, 12⟩)) := by
+  decide +kernel
+
+/-- Vor dem 9. Juli 2019 und in der COVID-Zeit kein Ergebnis zu den Einwendungen. -/
+example : einwendungsEnde ⟨2019, 7, 8⟩ none = none ∧ (einwendungsEnde ⟨2019, 7, 9⟩ none).isSome = true ∧
+    einwendungsEnde ⟨2020, 3, 30⟩ none = none := by
+  decide +kernel
+
+/-! ### Grenzen der Stichtage -/
+
+example : zaehlbar ⟨1999, 12, 31⟩ = false ∧ zaehlbar ⟨2000, 1, 1⟩ = true := by decide
+
+example : antragsEnde ⟨2019, 7, 8⟩ .elektronischOderBekanntmachung = none ∧
+    (antragsEnde ⟨2019, 7, 9⟩ .elektronischOderBekanntmachung).isSome = true ∧
+    feststellungsEnde ⟨2019, 7, 8⟩ = none ∧ (feststellungsEnde ⟨2019, 8, 1⟩).isSome = true ∧
+    abs7Ende .sonst ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ = none ∧
+    abs7Ende .bieterVerblieben ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ = none := by
+  decide +kernel
+
+/-- Einwendungen: COVID-Grenze und Verhandlung am Tag der Verständigung. -/
+example : einwendungsEnde ⟨2020, 3, 7⟩ none = none ∧ (einwendungsEnde ⟨2020, 3, 6⟩ none).isSome = true ∧
+    einwendungsEnde ⟨2026, 6, 2⟩ (some ⟨2026, 6, 2⟩) = some (.am (Datum.toTag ⟨2026, 6, 2⟩)) := by
+  decide +kernel
+
+/-- Einwendungen mit unsicherem Ende (24. Dezember): die spätere Verhandlung ändert nichts an der Spanne. -/
+example : (einwendungsEnde ⟨2026, 12, 14⟩ (some ⟨2026, 12, 31⟩)).map (fun e =>
+      (e.rechtzeitig (Datum.toTag ⟨2026, 12, 24⟩), e.rechtzeitig (Datum.toTag ⟨2026, 12, 28⟩))) = some (.ja, .offen) := by
+  decide +kernel
+
+/-- § 17 Abs 7 Satz 2: 30 Tage ab Mitteilung bzw. Bekanntgabe, mit der COVID-Grenze. -/
+example : abs7Ende .bieterVerblieben ⟨2020, 2, 16⟩ ⟨2020, 2, 16⟩ ⟨2020, 2, 16⟩ = none ∧
+    (abs7Ende .bieterVerblieben ⟨2020, 2, 15⟩ ⟨2020, 2, 15⟩ ⟨2020, 2, 15⟩).isSome = true ∧
+    abs7Rechtzeitig .bieterVerblieben ⟨2026, 6, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 7, 2⟩ = .ja ∧
+    abs7Rechtzeitig .bieterVerblieben ⟨2026, 6, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 7, 3⟩ = .nein ∧
+    abs7Rechtzeitig .bieterVerblieben ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ = .nein ∧
+    abs7Rechtzeitig .bieterVerblieben ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 6, 1⟩ = .offen ∧
+    abs7Rechtzeitig .bieterVerblieben ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨1999, 1, 1⟩ = .offen := by
+  decide +kernel
+
+/-- § 19 und § 21 Abs 10: vor 2019 keine Auskunft, fünfzehn Tage, COVID-Grenze des Gebührenersatzes. -/
+example : entscheidungGewahrt .zehnTage ⟨2019, 7, 1⟩ ⟨2019, 7, 2⟩ = .offen ∧
+    gebuehrenersatzGewahrt ⟨2019, 7, 1⟩ ⟨2019, 7, 2⟩ = .offen ∧
+    entscheidungGewahrt .fuenfzehnTage ⟨2026, 6, 2⟩ ⟨2026, 6, 17⟩ = .ja ∧
+    entscheidungGewahrt .fuenfzehnTage ⟨2026, 6, 2⟩ ⟨2026, 6, 18⟩ = .nein ∧
+    gebuehrenersatzGewahrt ⟨2020, 2, 25⟩ ⟨2020, 5, 20⟩ = .offen ∧
+    gebuehrenersatzGewahrt ⟨2020, 2, 24⟩ ⟨2020, 5, 20⟩ = .nein := by
+  decide +kernel
+
+/-- § 20: ein Prozent genau, ein Cent mehr nicht. -/
+example : mutwillenstrafeImRahmen 10000 100 = true ∧ mutwillenstrafeImRahmen 10000 101 = false ∧
+    mutwillenstrafeImRahmen 9999 100 = false := by decide
 
 end AustrianLawLean.NoeVergNG.Fristen

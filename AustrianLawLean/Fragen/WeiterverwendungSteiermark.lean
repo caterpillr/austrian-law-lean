@@ -8,7 +8,7 @@ Beispielfragen an die Module `StmkDWG`. Vorausgesetzt ist, dass die Daten unter 
 Bestimmung im Kopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.Fragen.StatistikDaten1
+namespace AustrianLawLean.Fragen.WeiterverwendungSteiermark
 
 open AustrianLawLean.AVG.Fristen (tagNr kalender2026)
 open AustrianLawLean.Grundlagen.Fristende (Ende)
@@ -43,4 +43,17 @@ theorem frage_stmk_ausschliesslich :
     StmkDWG.ausnahmeAusschliesslichkeit false .ja .nein = some .offen := by
   decide
 
-end AustrianLawLean.Fragen.StatistikDaten1
+/-- **Frage:** Kostet es etwas, Daten oder Dokumente des Landes Steiermark weiterzuverwenden?
+    **Antwort:** Grundsätzlich nein; die Stelle darf aber die Grenzkosten für Anonymisieren, Kopieren, Bereitstellen und Verbreiten
+    verlangen (§ 6 Abs 1 Steiermärkisches Dokumenten-Weiterverwendungsgesetz). Forschungsdaten und hochwertige Datensätze sind
+    kostenlos, letztere außer bei einer befristeten Befreiung (§ 12a Abs 2 und 3). Stellen, die Einnahmen erzielen müssen, sowie
+    Bibliotheken, Museen und Archive dürfen mehr verlangen, höchstens ihre Kosten samt angemessener Gewinnspanne (§ 6 Abs 3 und 4).
+    Fragen Sie vorab, wie das Entgelt berechnet wird. -/
+theorem frage_stmk_entgelt :
+    StmkDWG.entgeltrahmen false false false false false = .hoechstensGrenzkosten ∧
+    StmkDWG.entgeltrahmen false true false false false = .unentgeltlich ∧
+    StmkDWG.entgeltrahmen true false false false false = .unentgeltlich ∧
+    StmkDWG.entgeltrahmen false false false true false = .kostenZuzueglichGewinnspanne := by
+  decide
+
+end AustrianLawLean.Fragen.WeiterverwendungSteiermark

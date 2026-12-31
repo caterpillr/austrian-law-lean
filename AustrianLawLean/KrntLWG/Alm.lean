@@ -22,7 +22,7 @@ eine Gesamtfläche von fünf Hektar oder zumindest eine Futterfläche von drei H
   unabhängig von der Eignung.
 * Flächen in Quadratmetern (fünf Hektar = 50 000 m², drei Hektar = 30 000 m²), damit keine Rundung nötig ist.
 * Die Flächenmerkmale gelten für die Kulturfläche der Alm selbst. Was § 6b Abs 3 als „sonstige dazugehörige Grundflächen, Gebäude und andere Anlagen“
-  nennt, zählt nicht zu den fünf bzw. drei Hektar und werden nicht als eigene Alm geprüft; die Eingabe `gesamtM2` ist die
+  nennt, zählt nicht zu den fünf bzw. drei Hektar und wird nicht als eigene Alm geprüft; die Eingabe `gesamtM2` ist die
   Kulturfläche ohne sie.
 * Die Eigenschaft als Kulturfläche (Kärntner Kulturflächenschutzgesetz § 2 Abs 3 und 4) und die Eignung (Entfernung, Höhenlage,
   Vegetationsperiode) sind Wertungseingaben, je ohne Voreinstellung. Das Kulturflächenschutzgesetz ist nicht modelliert.
@@ -50,6 +50,17 @@ die Texte sind nicht gelesen. Keine Rechtssätze eingebunden.
 ## Geltungsbeginn
 
 Die Mindestfläche gilt seit 16. Dezember 2020 (LGBl. Nr. 106/2020). Für Tage davor antwortet `almNachAm` mit `none`.
+
+Suche am 31. Dezember 2026 im RIS (Landesrecht konsolidiert, Stand 15. Jänner 2027) nach Verordnungen und späteren Gesetzen, die an dieser Regel etwas ändern: nichts gefunden.
+
+## Stellen
+
+@nicht-modelliert 10000242/p6b/abs1-2: Führung des Almkatasters; Verwaltungsaufgabe.
+@key 10000242/p6b/abs3
+@nicht-modelliert 10000242/p6b/abs4: Eintragung und Inhalt des Katasters; Datenverzeichnis ohne Rechenfolge.
+@nicht-modelliert 10000242/p6b/abs5: Auskunftspflicht; Pflicht ohne Frist.
+@nicht-modelliert 10000242/p6b/abs6-7: Einsicht und Übermittlung; Datenschutz- und Verfahrensrecht.
+@nicht-modelliert 10000242/p6b/abs8: Verordnungsermächtigung.
 
 -/
 
