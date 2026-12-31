@@ -8,6 +8,9 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), geltende Fassung am 31. Dezember 2026.
 § 64 (`NOR40261565`), § 64a (`NOR40196461`), § 65 (`NOR40261566`), § 65a (`NOR40261567`), § 65b (`NOR40232356`).
 
+Fassung: RIS, Universitätsberechtigungsverordnung 1998 (Gesetzesnummer `10010067`), § 2 (`NOR40215543`), § 4 (`NOR40251427`),
+§ 6 (`NOR40208150`).
+
 Zitate:
 * **§ 64 Abs 1 Z 3 UG:** „eine Urkunde über den Abschluss eines mindestens dreijährigen Studiums (auf Vollzeitbasis
   oder 180 ECTS-Anrechnungspunkte) an einer anerkannten inländischen oder ausländischen postsekundären
@@ -39,10 +42,21 @@ ab dem Studienjahr 2022/23 zum Master- oder Doktoratsstudium zugelassen werden; 
 **Modell:** Fällt das Ende auf Samstag, Sonntag oder Feiertag, rechnet das Modell beide Lesarten und lässt die
 Tage dazwischen offen.
 
+### Studienberechtigungsprüfung unter 20 (§ 64a Abs 3)
+
+**Art:** Ergänzung.
+**Wortlaut:** „Zur Studienberechtigungsprüfung sind Personen zuzulassen, die … das 20. Lebensjahr vollendet haben“.
+**Rechtsprechung:** Hier keine gelesen.
+**Modell:** Abs 3 ist die einzige Bestimmung, die zur Zulassung berechtigt, und eine Zulassung braucht eine
+gesetzliche Grundlage (Art 18 Abs 1 B-VG). Wer 19 ist, ist darum nicht zuzulassen (`nein`).
+
 ## Annahmen
 
-* Die besonderen Zusatzprüfungen stehen in der Universitätsberechtigungsverordnung 1998 (§§ 2 bis 4 UBVO, etwa
-  Latein für Rechtswissenschaften vor dem Abschluss); ob sie für das gewählte Studium verlangt sind, ist Eingabe.
+* Die besonderen Zusatzprüfungen stehen in der Universitätsberechtigungsverordnung 1998 (§§ 2 und 4 UBVO; §§ 3 und
+  5 sind aufgehoben, § 10 Abs 2 und 10). § 2 verlangt sie vor der Zulassung, § 4 vor dem Abschluss der ersten
+  Diplom- oder der Bachelorprüfung (Nachweis vor der letzten Teilprüfung, § 6 Abs 3; das Curriculum kann ihn für
+  ein Modul früher verlangen, § 6 Abs 4). Welche Gruppe für das gewählte Studium und den Schultyp gilt, ist
+  Eingabe; bei mehreren Studienrichtungen je Richtung (§ 9).
 * Vollendete Lebensjahre sind Eingabe.
 
 ## Nicht modelliert
@@ -74,7 +88,7 @@ Tage dazwischen offen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 64, 64a, 65, 65a, 65b UG: Universitätsreife, Studienberechtigungsprüfung, besondere Reife, Einsicht in Aufnahmeverfahren | `drei_jahre_studium_reichen`, `studienberechtigung_vier_bedingungen`, `zusammensetzung_fuenf`, `einsicht_drei_monate`
+-- Modultabelle: §§ 64, 64a, 65, 65a, 65b UG: Universitätsreife, Studienberechtigungsprüfung, besondere Reife, Einsicht in Aufnahmeverfahren | `drei_jahre_studium_reichen`, `studienberechtigung_bedingungen`, `zusatzpruefung_nach_zeitpunkt`, `zusammensetzung_fuenf`, `einsicht_drei_monate`
 
 namespace AustrianLawLean.UG.Universitaetsreife
 
@@ -101,27 +115,40 @@ inductive Urkunde where
   | europaeischesAbitur
   deriving DecidableEq, Repr
 
-/-- § 64 Abs 1: Weist die Urkunde die allgemeine Universitätsreife nach? Sonst sagt Abs 1 nichts (Abs 2 kann
-    helfen).
+/-- Für welche Studien die Reife gebraucht wird: § 64 Abs 3 bis 6 regeln Master, Doktorat und kombinierte Studien
+    eigens. -/
+inductive Ebene where
+  | bachelorOderDiplom
+  | masterOderDoktorat
+  deriving DecidableEq, Repr
+
+/-- § 64 Abs 1: Weist die Urkunde die allgemeine Universitätsreife für ein Bachelor- oder Diplomstudium nach? Sonst
+    sagt Abs 1 nichts (Abs 2 kann helfen). Für Master- und Doktoratsstudien offen: dafür gilt `reifeWeiterfuehrend`.
     * @key 20002128/p64/abs1/z1
     * @key 20002128/p64/abs1/z2
     * @key 20002128/p64/abs1/z3
     * @key 20002128/p64/abs1/z4
     * @key 20002128/p64/abs1/z5
     * @key 20002128/p64/abs1/z6 -/
-def reifeDurchUrkunde : Urkunde → Wertung
-  | .reifezeugnis | .ibDiploma | .europaeischesAbitur => .ja
-  | .studienberechtigung passt => if passt then .ja else .offen
-  | .postsekundaerAbschluss jahre ects anerkannt =>
-      if anerkannt && (decide (3 ≤ jahre) || decide (180 ≤ ects)) then .ja else .offen
-  | .zulassungspruefung kunst => if kunst then .ja else .offen
+def reifeDurchUrkunde (e : Ebene) (u : Urkunde) : Wertung :=
+  match e with
+  | .masterOderDoktorat => .offen
+  | .bachelorOderDiplom =>
+      match u with
+      | .reifezeugnis | .ibDiploma | .europaeischesAbitur => .ja
+      | .studienberechtigung passt => if passt then .ja else .offen
+      | .postsekundaerAbschluss jahre ects anerkannt =>
+          if anerkannt && (decide (3 ≤ jahre) || decide (180 ≤ ects)) then .ja else .offen
+      | .zulassungspruefung kunst => if kunst then .ja else .offen
 
-/-- § 64 Abs 1 und Abs 2 Satz 1: Ist die allgemeine Universitätsreife nachgewiesen? Durch eine Urkunde des Abs 1
-    oder durch eine ausländische Qualifikation ohne wesentlichen Unterschied zum österreichischen Reifezeugnis
-    (Wertung).
+/-- § 64 Abs 1 und Abs 2 Satz 1: Ist die allgemeine Universitätsreife für ein Bachelor- oder Diplomstudium
+    nachgewiesen? Durch eine Urkunde des Abs 1 oder durch eine ausländische Qualifikation ohne wesentlichen
+    Unterschied zum österreichischen Reifezeugnis (Wertung). Für Master und Doktorat offen.
     * @key 20002128/p64/abs2/satz1 -/
-def reifeNachgewiesen (urkunde : Urkunde) (auslandOhneWesentlichenUnterschied : Wertung) : Wertung :=
-  Wertung.oder (reifeDurchUrkunde urkunde) auslandOhneWesentlichenUnterschied
+def reifeNachgewiesen (e : Ebene) (urkunde : Urkunde) (auslandOhneWesentlichenUnterschied : Wertung) : Wertung :=
+  match e with
+  | .masterOderDoktorat => .offen
+  | .bachelorOderDiplom => Wertung.oder (reifeDurchUrkunde e urkunde) auslandOhneWesentlichenUnterschied
 
 /-- § 64 Abs 2 Satz 2: Die drei Anhaltspunkte liegen zusammen vor (Zugang zu allen Hochschulsektoren im
     Ausstellungsstaat, Schulzeit mindestens zwölf Jahre, sechs allgemeinbildende Fächer). Sie sind nur
@@ -169,8 +196,6 @@ def reifeWeiterfuehrend (studienjahr : Nat) (ziel : Ziel) (a : Abschluss) (anerk
     (fachlichInFrage : Wertung) : Wertung :=
   if studienjahr < 2022 || !anerkannt then .offen
   else match ziel, a with
-    | .master, .diplomOderMaster => .offen
-    | .kombiniert, .diplomOderMaster => .offen
     | .master, .imCurriculumDefiniert => .ja
     | .kombiniert, .imCurriculumDefiniert => .ja
     | .doktorat, .imCurriculumDefiniert => .offen
@@ -202,15 +227,19 @@ inductive Gruppe where
   | paedagogik
   deriving DecidableEq, Repr
 
-/-- § 64a Abs 1 und 3 mit Abs 4 Z 2: Ist die Person zur Studienberechtigungsprüfung zuzulassen? Sie strebt ein
-    Studium der Gruppe an, ist mindestens 20, hat eine eindeutig über die Schulpflicht hinausgehende Vorbildung und
-    die EU- oder EWR-Staatsangehörigkeit oder gehört zu einer Personengruppe. `ja` setzt alles voraus; fehlt etwas,
-    ist diese Zulassung nicht gesichert.
+/-- § 64a Abs 1 und 3 mit Abs 4 Z 2: Ist die Person zur Studienberechtigungsprüfung zuzulassen? Sie hat keine
+    Reifeprüfung, strebt ein Studium der Gruppe an, ist mindestens 20, hat eine eindeutig über die Schulpflicht
+    hinausgehende Vorbildung und die EU- oder EWR-Staatsangehörigkeit oder gehört zu einer Personengruppe. `ja` setzt
+    alles voraus. Unter 20 nein (siehe Spannungen), ohne Vorbildung nein; mit Reifeprüfung, ohne Studienwunsch oder
+    ohne Staatsangehörigkeit und Gruppe offen.
     * @key 20002128/p64a/abs1
     * @key 20002128/p64a/abs3 -/
-def studienberechtigungZulassung (strebtAn : Bool) (alterJahre : Nat) (vorbildung : Wertung) (euOderGruppe : Bool) :
-    Wertung :=
-  if strebtAn && decide (20 ≤ alterJahre) && euOderGruppe then vorbildung else .offen
+def studienberechtigungZulassung (strebtAn ohneReifepruefung : Bool) (alterJahre : Nat) (vorbildung : Wertung)
+    (euOderGruppe : Bool) : Wertung :=
+  if !strebtAn || !ohneReifepruefung then .offen
+  else if alterJahre < 20 then .nein
+  else if !euOderGruppe then .offen
+  else vorbildung
 
 /-- § 64a Abs 5 Z 1 bis 3: Ist die Zusammensetzung der fünf Prüfungen zulässig? Eine Arbeit, zwei oder drei
     Pflichtfächer, ein oder zwei Wahlfächer, zusammen fünf.
@@ -221,8 +250,16 @@ def studienberechtigungZulassung (strebtAn : Bool) (alterJahre : Nat) (vorbildun
 def zusammensetzungZulaessig (pflicht wahl : Nat) : Bool :=
   (pflicht == 2 || pflicht == 3) && (wahl == 1 || wahl == 2) && (1 + pflicht + wahl == 5)
 
-/-- § 64a Abs 9 Satz 1 und 2: Dürfen `n` Prüfungen anerkannt werden? Höchstens vier.
-    * @key 20002128/p64a/abs9/satz1
+/-- § 64a Abs 9 Satz 1 und 2: Ist eine weitere Prüfung auf Antrag anzuerkennen? Positiv beurteilt an einer
+    anerkannten Bildungseinrichtung und inhaltlich und umfangmäßig gleichwertig (Wertung), solange noch nicht vier
+    anerkannt sind. Ohne Antrag oder anerkannte Einrichtung offen.
+    * @key 20002128/p64a/abs9/satz1 -/
+def anerkennungPflicht (antrag anerkannteEinrichtung : Bool) (gleichwertig : Wertung) (schonAnerkannt : Nat) : Wertung :=
+  if 4 ≤ schonAnerkannt then .nein
+  else if antrag && anerkannteEinrichtung then gleichwertig
+  else .offen
+
+/-- § 64a Abs 9 Satz 2: Dürfen `n` Prüfungen anerkannt werden? Höchstens vier.
     * @key 20002128/p64a/abs9/satz2 -/
 def anerkennungenZulaessig (n : Nat) : Bool := decide (n ≤ 4)
 
@@ -247,10 +284,13 @@ inductive Antrittslage where
 def nachNegativ (negativ : Nat) : Antrittslage :=
   if 3 ≤ negativ then .erloschen else .wiederholungMoeglich (negativ == 2)
 
-/-- § 64a Abs 13 Satz 1 und 2: Gesamturteil „bestanden“, wenn keine Prüfung „nicht bestanden“ ist.
+/-- § 64a Abs 13 Satz 1 und 2: Gesamturteil „bestanden“, wenn keine der fünf Prüfungen (Abs 5, anerkannte zählen
+    als bestanden) „nicht bestanden“ ist. Mit einer anderen Zahl von Einträgen ist die Prüfung nicht vollständig und
+    das Ergebnis offen.
     * @key 20002128/p64a/abs13/satz1
     * @key 20002128/p64a/abs13/satz2 -/
-def gesamtBestanden (pruefungen : List Bool) : Bool := pruefungen.all id
+def gesamtBestanden (pruefungen : List Bool) : Wertung :=
+  if pruefungen.length = 5 then Wertung.ofBool (pruefungen.all id) else .offen
 
 /-- § 64a Abs 14 Satz 3 und Abs 15: Berechtigt das Zeugnis der Gruppe `erworben` zu einem Studium der Gruppe
     `gewaehlt`? Es gilt an jeder Universität, Pädagogischen Hochschule und Fachhochschule.
@@ -260,11 +300,45 @@ def berechtigtZuStudium (erworben gewaehlt : Gruppe) : Bool := erworben == gewae
 
 /-! ## Besondere Universitätsreife und Eignung (§§ 65, 65a) -/
 
-/-- § 65: Ist die besondere Universitätsreife erfüllt? Ist keine Zusatzprüfung der UBVO 1998 verlangt, ja; sonst
-    nur mit Zusatz- oder Ergänzungsprüfung.
+/-- Wann die UBVO die Zusatzprüfung für das gewählte Studium verlangt. -/
+inductive Zusatzpruefung where
+  | keine
+  /-- § 2 UBVO: vor der Zulassung. -/
+  | vorZulassung
+  /-- § 4 UBVO: erst vor dem Abschluss der ersten Diplom- oder der Bachelorprüfung. -/
+  | vorAbschluss
+  /-- Nicht geklärt, welche Gruppe gilt. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- § 65 mit §§ 2, 4 UBVO: Steht die besondere Universitätsreife der Zulassung entgegen? `ja`: sie steht nicht
+    entgegen; `nein` nur, wenn die Zusatzprüfung vor der Zulassung fehlt. Entfall nach der Schule:
+    `zusatzpruefungEntfaellt` (dann ist `keine` zu übergeben).
     * @key 20002128/p65/t1 -/
-def besondereReife (zusatzpruefungVerlangt : Wertung) (nachgewiesen : Bool) : Wertung :=
-  Wertung.oder (Wertung.nicht zusatzpruefungVerlangt) (Wertung.ofBool nachgewiesen)
+def besondereReife (wann : Zusatzpruefung) (nachgewiesen : Bool) : Wertung :=
+  match wann with
+  | .keine | .vorAbschluss => .ja
+  | .vorZulassung => Wertung.ofBool nachgewiesen
+  | .unbekannt => if nachgewiesen then .ja else .offen
+
+/-- Die Fächer der Zusatzprüfungen. -/
+inductive Zusatzfach where
+  | latein
+  | griechisch
+  | darstellendeGeometrie
+  | biologie
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 2 bis 6 und § 4 Abs 2 bis 4 UBVO: Entfällt die Zusatzprüfung wegen des Unterrichts an der höheren
+    Schule? Latein mit mindestens zehn Wochenstunden erfolgreich abgeschlossen; Griechisch zehn, Darstellende
+    Geometrie und Biologie vier Wochenstunden nach der 8. Schulstufe erfolgreich besucht. `wochenstunden` zählt nur
+    solche. Biologie entfällt auch, wenn das zuständige Organ feststellt, dass das Aufnahmeverfahren die Kenntnisse
+    enthält (§ 2 Abs 6). `false`: nach diesen Absätzen entfällt sie nicht. -/
+def zusatzpruefungEntfaellt (f : Zusatzfach) (wochenstunden : Nat) (imAufnahmeverfahrenFestgestellt : Bool) : Bool :=
+  match f with
+  | .latein | .griechisch => decide (10 ≤ wochenstunden)
+  | .darstellendeGeometrie => decide (4 ≤ wochenstunden)
+  | .biologie => decide (4 ≤ wochenstunden) || imAufnahmeverfahrenFestgestellt
 
 /-- § 65a Abs 3 Satz 1: Ist vom Nachweis eines Eignungskriteriums abzusehen? Wenn es wegen einer Behinderung nach
     dem BGStG nicht erfüllt werden kann und die wesentlichen Anforderungen des Berufs erfüllt werden.
@@ -306,20 +380,29 @@ def vervielfaeltigen : Unterlage → Bool
 
 /-! ## Sätze und Beispiele -/
 
-/-- **Studium statt Matura:** Ein mindestens dreijähriges oder 180 ECTS umfassendes Studium an einer anerkannten
-    Einrichtung weist die Reife nach; kürzer oder nicht anerkannt sagt Abs 1 nichts. -/
+/-- **Studium statt Matura:** Für ein Bachelor- oder Diplomstudium weist ein mindestens dreijähriges oder 180 ECTS
+    umfassendes Studium an einer anerkannten Einrichtung die Reife nach; kürzer oder nicht anerkannt sagt Abs 1
+    nichts. Für Master und Doktorat bleibt es offen. -/
 theorem drei_jahre_studium_reichen :
-    reifeDurchUrkunde (.postsekundaerAbschluss 3 0 true) = .ja ∧ reifeDurchUrkunde (.postsekundaerAbschluss 2 180 true) = .ja ∧
-    reifeDurchUrkunde (.postsekundaerAbschluss 2 179 true) = .offen ∧ reifeDurchUrkunde (.postsekundaerAbschluss 4 240 false) = .offen ∧
-    reifeDurchUrkunde .reifezeugnis = .ja ∧ reifeDurchUrkunde .ibDiploma = .ja ∧ reifeDurchUrkunde .europaeischesAbitur = .ja ∧
-    reifeDurchUrkunde (.studienberechtigung true) = .ja ∧ reifeDurchUrkunde (.studienberechtigung false) = .offen ∧
-    reifeDurchUrkunde (.zulassungspruefung true) = .ja ∧ reifeDurchUrkunde (.zulassungspruefung false) = .offen := by decide
+    reifeDurchUrkunde .bachelorOderDiplom (.postsekundaerAbschluss 3 0 true) = .ja ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.postsekundaerAbschluss 2 180 true) = .ja ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.postsekundaerAbschluss 2 179 true) = .offen ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.postsekundaerAbschluss 4 240 false) = .offen ∧
+    reifeDurchUrkunde .bachelorOderDiplom .reifezeugnis = .ja ∧ reifeDurchUrkunde .bachelorOderDiplom .ibDiploma = .ja ∧
+    reifeDurchUrkunde .bachelorOderDiplom .europaeischesAbitur = .ja ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.studienberechtigung true) = .ja ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.studienberechtigung false) = .offen ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.zulassungspruefung true) = .ja ∧
+    reifeDurchUrkunde .bachelorOderDiplom (.zulassungspruefung false) = .offen ∧
+    reifeDurchUrkunde .masterOderDoktorat .reifezeugnis = .offen := by decide
 
 example : anhaltspunkt true 12 true = .ja ∧ anhaltspunkt true 11 true = .offen ∧ anhaltspunkt false 12 true = .offen ∧
     anhaltspunkt true 12 false = .offen ∧ ergaenzungspruefungenHoechstens 11 true = 4 ∧
     ergaenzungspruefungenHoechstens 12 true = 0 ∧ ergaenzungspruefungenHoechstens 12 false = 4 ∧
-    reifeNachgewiesen (.studienberechtigung false) .ja = .ja ∧
-    reifeNachgewiesen (.studienberechtigung false) .nein = .offen ∧ reifeNachgewiesen .reifezeugnis .nein = .ja := by decide
+    reifeNachgewiesen .bachelorOderDiplom (.studienberechtigung false) .ja = .ja ∧
+    reifeNachgewiesen .bachelorOderDiplom (.studienberechtigung false) .nein = .offen ∧
+    reifeNachgewiesen .bachelorOderDiplom .reifezeugnis .nein = .ja ∧
+    reifeNachgewiesen .masterOderDoktorat .reifezeugnis .ja = .offen := by decide
 
 example : reifeWeiterfuehrend 2026 .master (.bachelor false false) true .ja = .ja ∧
     reifeWeiterfuehrend 2026 .master (.bachelor false false) true .nein = .nein ∧
@@ -328,7 +411,8 @@ example : reifeWeiterfuehrend 2026 .master (.bachelor false false) true .ja = .j
     reifeWeiterfuehrend 2026 .master (.bachelor false false) false .ja = .offen ∧
     reifeWeiterfuehrend 2026 .master .imCurriculumDefiniert true .nein = .ja ∧
     reifeWeiterfuehrend 2026 .master .anderesGleichesNiveau true .ja = .ja ∧
-    reifeWeiterfuehrend 2026 .master .diplomOderMaster true .ja = .offen ∧
+    reifeWeiterfuehrend 2026 .master .diplomOderMaster true .ja = .ja ∧
+    reifeWeiterfuehrend 2026 .master .diplomOderMaster true .nein = .nein ∧
     reifeWeiterfuehrend 2026 .doktorat .diplomOderMaster true .ja = .ja ∧
     reifeWeiterfuehrend 2026 .doktorat .anderesGleichesNiveau true .ja = .ja ∧
     reifeWeiterfuehrend 2026 .doktorat (.bachelor true true) true .ja = .ja ∧
@@ -337,15 +421,18 @@ example : reifeWeiterfuehrend 2026 .master (.bachelor false false) true .ja = .j
     reifeWeiterfuehrend 2026 .doktorat .imCurriculumDefiniert true .ja = .offen ∧
     reifeWeiterfuehrend 2026 .kombiniert (.bachelor false false) true .ja = .ja ∧
     reifeWeiterfuehrend 2026 .kombiniert .imCurriculumDefiniert true .nein = .ja ∧
-    reifeWeiterfuehrend 2026 .kombiniert .diplomOderMaster true .ja = .offen ∧
+    reifeWeiterfuehrend 2026 .kombiniert .diplomOderMaster true .ja = .ja ∧
     ergaenzungRechtzeitig 2 = true ∧ ergaenzungRechtzeitig 3 = false := by decide
 
-/-- **Studienberechtigungsprüfung:** Zuzulassen ist, wer ein Studium der Gruppe anstrebt, 20 ist, die Vorbildung
-    hat und EU-Bürgerin ist oder zu einer Personengruppe gehört; mit 19 sagt das Modell nichts. -/
-theorem studienberechtigung_vier_bedingungen :
-    studienberechtigungZulassung true 20 .ja true = .ja ∧ studienberechtigungZulassung true 19 .ja true = .offen ∧
-    studienberechtigungZulassung false 20 .ja true = .offen ∧ studienberechtigungZulassung true 20 .ja false = .offen ∧
-    studienberechtigungZulassung true 20 .nein true = .nein := by decide
+/-- **Studienberechtigungsprüfung:** Zuzulassen ist, wer keine Reifeprüfung hat, ein Studium der Gruppe anstrebt, 20
+    ist, die Vorbildung hat und EU-Bürgerin ist oder zu einer Personengruppe gehört; mit 19 oder ohne Vorbildung
+    nicht. -/
+theorem studienberechtigung_bedingungen :
+    studienberechtigungZulassung true true 20 .ja true = .ja ∧ studienberechtigungZulassung true true 19 .ja true = .nein ∧
+    studienberechtigungZulassung false true 20 .ja true = .offen ∧ studienberechtigungZulassung true false 20 .ja true = .offen ∧
+    studienberechtigungZulassung true true 20 .ja false = .offen ∧ studienberechtigungZulassung true true 20 .nein true = .nein ∧
+    studienberechtigungZulassung false true 19 .ja true = .offen ∧ studienberechtigungZulassung true true 20 .offen true = .offen := by
+  decide
 
 /-- **Fünf Prüfungen:** Zulässig sind nur drei Pflichtfächer mit einem Wahlfach oder zwei mit zwei. -/
 theorem zusammensetzung_fuenf :
@@ -355,12 +442,28 @@ theorem zusammensetzung_fuenf :
 
 example : anerkennungenZulaessig 4 = true ∧ anerkennungenZulaessig 5 = false ∧ wahlfachBefreiung true true = true ∧
     wahlfachBefreiung true false = false ∧ wahlfachBefreiung false true = false ∧
+    anerkennungPflicht true true .ja 3 = .ja ∧ anerkennungPflicht true true .ja 4 = .nein ∧
+    anerkennungPflicht true true .nein 0 = .nein ∧ anerkennungPflicht false true .ja 0 = .offen ∧
+    anerkennungPflicht true false .ja 0 = .offen ∧
     nachNegativ 1 = .wiederholungMoeglich false ∧ nachNegativ 2 = .wiederholungMoeglich true ∧ nachNegativ 3 = .erloschen ∧
-    gesamtBestanden [true, true, true, true, true] = true ∧ gesamtBestanden [true, false, true, true, true] = false ∧
+    gesamtBestanden [true, true, true, true, true] = .ja ∧ gesamtBestanden [true, false, true, true, true] = .nein ∧
+    gesamtBestanden [] = .offen ∧ gesamtBestanden [true, true, true, true] = .offen ∧
     berechtigtZuStudium .recht .recht = true ∧ berechtigtZuStudium .recht .medizin = false ∧
-    besondereReife .nein false = .ja ∧ besondereReife .ja false = .nein ∧ besondereReife .ja true = .ja ∧
-    besondereReife .offen false = .offen ∧ besondereReife .offen true = .ja ∧
     abstandVomKriterium .ja .ja = .ja ∧ abstandVomKriterium .ja .nein = .nein ∧ abstandVomKriterium .nein .ja = .nein := by decide
+
+/-- **Latein für Rechtswissenschaften:** Die fehlende Zusatzprüfung nach § 4 UBVO hindert die Zulassung nicht, eine
+    nach § 2 UBVO schon. -/
+theorem zusatzpruefung_nach_zeitpunkt :
+    besondereReife .vorAbschluss false = .ja ∧ besondereReife .vorZulassung false = .nein ∧
+    besondereReife .vorZulassung true = .ja ∧ besondereReife .keine false = .ja ∧
+    besondereReife .unbekannt false = .offen ∧ besondereReife .unbekannt true = .ja := by decide
+
+example : zusatzpruefungEntfaellt .latein 10 false = true ∧ zusatzpruefungEntfaellt .latein 9 true = false ∧
+    zusatzpruefungEntfaellt .griechisch 10 false = true ∧ zusatzpruefungEntfaellt .griechisch 9 false = false ∧
+    zusatzpruefungEntfaellt .darstellendeGeometrie 4 false = true ∧
+    zusatzpruefungEntfaellt .darstellendeGeometrie 3 true = false ∧
+    zusatzpruefungEntfaellt .biologie 4 false = true ∧ zusatzpruefungEntfaellt .biologie 3 false = false ∧
+    zusatzpruefungEntfaellt .biologie 0 true = true := by decide
 
 /-- **Einsicht:** Drei Monate ab Bekanntgabe am 1. März 2028: bis 1. Juni (Donnerstag) rechtzeitig, am 2. nicht.
     Am 31. Oktober 2027 bekanntgegeben endet die Frist am 31. Jänner 2028. -/

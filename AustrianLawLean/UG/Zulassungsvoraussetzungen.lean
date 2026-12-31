@@ -1,11 +1,15 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UG.Universitaetsreife
 
 /-!
 # Voraussetzungen der Zulassung zu ordentlichen Studien, neuerliche Zulassung, Sprachkenntnisse, Master und Doktorat (§§ 63, 63a UG)
 
 Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), geltende Fassung am 31. Dezember 2026.
 § 63 (`NOR40261563`), § 63a (`NOR40261564`).
+
+Fassung: RIS, Universitäts- und Hochschulstatistik- und Bildungsdokumentationsverordnung (Gesetzesnummer `20011989`), § 10
+(`NOR40246707`).
 
 Zitate:
 * **§ 63 Abs 7 Satz 5 UG:** „Erlischt bei einem Studium die Zulassung aufgrund des § 68 Abs. 1 Z 2a, ist eine
@@ -36,12 +40,13 @@ Die Altersgrenze des Sprachdiploms und die Sperre nach § 68 Abs 1 Z 2a wirken a
 **Art:** Ergänzung.
 **Wortlaut:** Neuerliche Zulassung „erst nach Ablauf von zwei Studienjahren“.
 **Rechtsprechung:** Bundesverwaltungsgericht nebenbei: ECLI:AT:BVWG:2026:W129.2319133.1.00 »Der Beschwerdeführer ist daher nicht dauerhaft vom Studium ausgeschlossen, sondern kann das gegenständliche Studium an der WU Wien ab dem Jahr 2027 wieder aufnehmen.«
-Dort war die Zulassung im Studienjahr 2024/25 erloschen. Das passt zur milden und zur strengen Lesart und entscheidet
-den Tag nicht.
-**Modell:** Es nennt nicht, wann die zwei Studienjahre beginnen. Das laufende Studienjahr des Erlöschens zählt
-in der strengen Lesart nicht, in der milden schon. Vor dem 1. Oktober des zweiten Jahres nach Beginn des
-Erlöschensjahrs ist die Zulassung jedenfalls unzulässig, ab dem 1. Oktober des dritten jedenfalls nicht mehr
-gesperrt, dazwischen offen.
+Dort war die Zulassung mit 1. April 2025 erloschen. Drei Lesarten: Das Studienjahr des Erlöschens zählt mit (ab
+1. Oktober 2026), zwei volle Studienjahre nach ihm (ab 1. Oktober 2027) oder zwei Jahre ab dem Erlöschen (ab 1. April
+2027). Zum „Jahr 2027“ passen die zweite und die dritte, nicht die früheste; die Bemerkung trägt die Entscheidung
+nicht.
+**Modell:** Vor dem 1. Oktober des zweiten Jahres nach Beginn des Erlöschensjahrs ist die Zulassung jedenfalls
+unzulässig, ab dem 1. Oktober des dritten jedenfalls nicht mehr gesperrt, dazwischen offen (das deckt alle drei
+Lesarten).
 
 ### Sechssemestriges Lehramtsstudium (§ 63a Abs 3 Satz 5)
 
@@ -270,6 +275,10 @@ def weitereZulassungNichtig (dasselbeStudium andereEinrichtung : Bool) : Bool :=
     * @key 20002128/p63/abs8/satz3 -/
 def dasselbeLehramtsstudium (a b : List Nat) : Bool := a.any (fun f => b.contains f)
 
+/-- § 10 UHSBV: Gehört die Person auch dieser Einrichtung an? Mit der Zulassung zu einem gemeinsam eingerichteten
+    Studium ja, für alle beteiligten Einrichtungen (amtswegige Mitbelegung). -/
+def angehoerig (zugelassenHier beteiligtAmGemeinsamen : Bool) : Bool := zugelassenHier || beteiligtAmGemeinsamen
+
 /-! ## Prüfungen an einer anderen Universität (§ 63 Abs 9) -/
 
 /-- § 63 Abs 9: Ist die Ablegung an einer anderen österreichischen Universität oder Pädagogischen Hochschule schon
@@ -294,11 +303,15 @@ inductive Sprachpruefung where
   | vorDrittemSemester
   /-- Die Vorschreibung setzt A2 bei Antragstellung voraus; das fehlt. -/
   | nichtVorschreibbar
+  /-- Studium in einer anderen Sprache: Nachweis der Studiensprache (Abs 10), keine Ergänzungsprüfung Deutsch. -/
+  | nachweisStudiensprache
   deriving DecidableEq, Repr
 
-/-- § 63 Abs 10, 10a, 10b Satz 1 und 2, Abs 11: Lage beim Nachweis der deutschen Sprache. `nachweis`: die
+/-- § 63 Abs 10, 10a, 10b Satz 1 und 2, Abs 11: Lage beim Nachweis der Sprachkenntnisse. `studieInDeutsch`: die
+    Studiensprache ist Deutsch; sonst gilt nur Abs 10 (das Rektorat kann Nachweise festlegen). `nachweis`: die
     erforderlichen Kenntnisse sind nachgewiesen (etwa Reifeprüfungszeugnis auf Grund des Unterrichts in der
-    Sprache), `a2`: A2 ist bei Antragstellung belegt.
+    Sprache), `a2`: A2 ist bei Antragstellung belegt. Ohne A2 darf die Ergänzungsprüfung nicht vorgeschrieben werden,
+    auch wenn ein Curriculum sie nach Abs 11 aufschiebt; von A2 befreit nur Abs 10b Satz 6.
     * @key 20002128/p63/abs10/satz1
     * @key 20002128/p63/abs10/satz2
     * @key 20002128/p63/abs10a/satz1
@@ -307,11 +320,12 @@ inductive Sprachpruefung where
     * @key 20002128/p63/abs10b/satz2
     * @key 20002128/p63/abs10b/satz6
     * @key 20002128/p63/abs11 -/
-def sprachpruefung (erstspracheIstStudiensprache nachweis a2 kuenstlerisch curriculumAbs11 abweichendeFormVerordnet : Bool) :
-    Sprachpruefung :=
+def sprachpruefung (studieInDeutsch erstspracheIstStudiensprache nachweis a2 kuenstlerisch curriculumAbs11
+    abweichendeFormVerordnet : Bool) : Sprachpruefung :=
   if erstspracheIstStudiensprache || nachweis then .nichtNoetig
-  else if kuenstlerisch && curriculumAbs11 then .vorDrittemSemester
+  else if !studieInDeutsch then .nachweisStudiensprache
   else if !a2 && !(kuenstlerisch && abweichendeFormVerordnet) then .nichtVorschreibbar
+  else if kuenstlerisch && curriculumAbs11 then .vorDrittemSemester
   else .vorZulassung
 
 /-- § 63 Abs 10b Satz 4 und 5: Gilt das Sprachdiplom? Niveau mindestens A2 und bei Vorlage nicht älter als zwei
@@ -390,7 +404,8 @@ example : keinHindernisAbs7 (.letztePruefung true) ⟨true, true, false, false, 
 theorem doppelzulassung_unzulaessig :
     weitereZulassungNichtig true true = true ∧ weitereZulassungNichtig false true = false ∧
     weitereZulassungNichtig true false = false ∧ dasselbeLehramtsstudium [1, 2] [2, 3] = true ∧
-    dasselbeLehramtsstudium [1, 2] [3, 4] = false ∧ dasselbeLehramtsstudium [] [1] = false := by decide
+    dasselbeLehramtsstudium [1, 2] [3, 4] = false ∧ dasselbeLehramtsstudium [] [1] = false ∧
+    angehoerig false true = true ∧ angehoerig true false = true ∧ angehoerig false false = false := by decide
 
 /-- **Andere Universität:** Ohne Curriculumsregel und ohne vorherige Genehmigung mit Grund ist die Ablegung
     ausgeschlossen; eine Genehmigung ohne Grund genügt nicht. -/
@@ -399,17 +414,22 @@ theorem andere_universitaet_ohne_grund :
     andereUniversitaetAusgeschlossen false true true = false ∧ andereUniversitaetAusgeschlossen true false false = false := by
   decide
 
-/-- **Deutschprüfung:** Ohne A2 beim Antrag darf sie nicht vorgeschrieben werden; mit A2 ist sie vor der Zulassung
-    abzulegen. -/
+/-- **Deutschprüfung:** Ohne A2 beim Antrag darf sie nicht vorgeschrieben werden, auch nicht mit Curriculumsregel; mit
+    A2 ist sie vor der Zulassung abzulegen. Für ein Studium in anderer Sprache gibt es sie nicht. -/
 theorem sprachpruefung_braucht_a2 :
-    sprachpruefung false false false false false false = .nichtVorschreibbar ∧
-    sprachpruefung false false true false false false = .vorZulassung ∧
-    sprachpruefung true false false false false false = .nichtNoetig ∧
-    sprachpruefung false true false false false false = .nichtNoetig ∧
-    sprachpruefung false false false true true false = .vorDrittemSemester ∧
-    sprachpruefung false false false true false true = .vorZulassung ∧
-    sprachpruefung false false false true false false = .nichtVorschreibbar ∧
-    sprachpruefung false false false false true true = .nichtVorschreibbar := by decide
+    sprachpruefung true false false false false false false = .nichtVorschreibbar ∧
+    sprachpruefung true false false true false false false = .vorZulassung ∧
+    sprachpruefung true true false false false false false = .nichtNoetig ∧
+    sprachpruefung true false true false false false false = .nichtNoetig ∧
+    sprachpruefung true false false false true true false = .nichtVorschreibbar ∧
+    sprachpruefung true false false true true true false = .vorDrittemSemester ∧
+    sprachpruefung true false false false true true true = .vorDrittemSemester ∧
+    sprachpruefung true false false false true false true = .vorZulassung ∧
+    sprachpruefung true false false false true false false = .nichtVorschreibbar ∧
+    sprachpruefung true false false false false true true = .nichtVorschreibbar ∧
+    sprachpruefung false false false false false false false = .nachweisStudiensprache ∧
+    sprachpruefung false false false true true true true = .nachweisStudiensprache ∧
+    sprachpruefung false true false false false false false = .nichtNoetig := by decide
 
 example : sprachdiplomGilt true ⟨2026, 9, 1⟩ ⟨2028, 9, 1⟩ = true ∧ sprachdiplomGilt true ⟨2026, 9, 1⟩ ⟨2028, 9, 2⟩ = false ∧
     sprachdiplomGilt false ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ = false ∧ verlangteSprache true true = .studiensprache ∧
@@ -449,6 +469,11 @@ example : bachelorOhneWeiteres 1 false = .ja ∧ bachelorOhneWeiteres 2 false = 
     lehramtMasterVorbildung .primarBachelorUndMaster = .ja ∧ lehramtMasterVorbildung .sechsSemestrigPH = .offen ∧
     lehramtMasterVorbildung .primarNurBachelor = .nein ∧ lehramtMasterVorbildung .andere = .nein ∧
     fachWaehlbar true = .ja ∧ fachWaehlbar false = .offen := by decide
+
+/-- Die Matura weist die allgemeine Reife nicht für ein Master- oder Doktoratsstudium nach: keine Zusage nach Abs 1. -/
+example : voraussetzungenAbs1 ⟨false, false, false, false⟩
+    ⟨UG.Universitaetsreife.reifeNachgewiesen .masterOderDoktorat .reifezeugnis .nein, .ja, .ja, .ja, .ja, .ja⟩ = .offen := by
+  decide
 
 /-- Das Studienjahr des Erlöschens wechselt am 1. Oktober: Erlöschen am 30. September 2026 zählt zu 2025/26, am
     1. Oktober 2026 zu 2026/27. -/

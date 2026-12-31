@@ -82,9 +82,6 @@ Parameter der Lage (`aufgehoben`).
 * @nicht-modelliert 20002128/p77/abs4: Wiederholung von Praktika mit Antrag, hier nicht gerechnet.
 * @nicht-modelliert 20002128/p77/abs5: Unzulässigkeit von Fristen und Prüfungsvoraussetzungen, Vorgabe für die Satzung.
 
-* § 76 Abs 1, 2 und 5 (Verzeichnisse, Informationspflichten, pädagogisch-praktische Studien).
-* § 77 Abs 4 (Praktika, ein Wiederholungsversuch, Antrag binnen zwei Wochen), § 77 Abs 1 Satz 4
-  (Künstleruniversitäten).
 * Gemeinsam eingerichtete Studien (Antritte an allen beteiligten Einrichtungen), § 79 (Aufhebung
   von Prüfungen wegen schwerer Mängel oder Täuschung), § 78 (Anerkennung).
 

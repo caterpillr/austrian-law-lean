@@ -3594,6 +3594,7 @@ import AustrianLawLean.Fragen.ZulagenBund
 import AustrianLawLean.Fragen.ZulagenBundRest
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.Fragen.ZulassungUndBeurlaubung
+import AustrianLawLean.Fragen.ZulassungVoraussetzungen
 import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
 import AustrianLawLean.FreiwG.Fahrtkosten

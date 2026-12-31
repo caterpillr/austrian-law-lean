@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
 
 /-!
@@ -6,6 +7,9 @@ import AustrianLawLean.UG.Studium
 
 Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), geltende Fassung am 31. Dezember 2026.
 § 60 (`NOR40269921`), § 61 (`NOR40232349`), § 62 (`NOR40269710`).
+
+Fassung: RIS, Universitäts- und Hochschulstatistik- und Bildungsdokumentationsverordnung (Gesetzesnummer `20011989`), § 8
+(`NOR40246705`).
 
 Zitate:
 * **§ 60 Abs 1 Satz 1 UG:** „Das Rektorat hat Personen, welche die Zulassungsvoraussetzungen erfüllen, auf Grund
@@ -15,6 +19,9 @@ Zitate:
 * **§ 61 Abs 2 UG (Auszug):** „Die Zulassung zu einem Bachelor- oder Diplomstudium darf in den folgenden
   Ausnahmefällen im Wintersemester bis längstens 31. Oktober und im Sommersemester bis längstens 31. März
   erfolgen:“
+* **§ 8 Abs 2 Satz 1 UHSBV (Auszug):** „Die ordnungsgemäße Einzahlung des vorgeschriebenen Betrages (Studienbeitrag,
+  Studierendenbeitrag samt allfälliger Sonderbeiträge) bewirkt an jener Universität oder Pädagogischen Hochschule,
+  auf deren Studienbeitragskonto sie erfolgte, die Meldung der Fortsetzung für jedes Studium“
 * **§ 62 Abs 1 Satz 4 UG:** „Die Studierenden sind verpflichtet, für das Wintersemester bis 31. Oktober und für das
   Sommersemester bis 31. März der Universität, an der eine Zulassung zum Studium besteht, die Fortsetzung des
   Studiums zu melden.“
@@ -40,8 +47,10 @@ Tage bis Montag offen.
 
 ## Annahmen
 
-* Der Rektor oder das Rektorat legt die Fristen für die Zulassung selbst fest (Beginn); das Modell prüft nur das
-  Ende.
+* Das Rektorat legt die allgemeine Zulassungsfrist fest (§ 61 Abs 1 Satz 1); den Beginn prüft das Modell nicht, nur
+  das Ende. Für Bachelor und Diplom steht das Ende im Gesetz (Satz 4), für Master und Doktorat ist es Eingabe.
+* Der Tag einer Fortsetzungsmeldung ist der Tag der Einzahlung (§ 8 Abs 2 UHSBV) oder, wenn nichts einzuzahlen ist,
+  der Meldung; studienrechtliche Unzulässigkeit (Satz 1 am Ende) und Universitätslehrgänge bleiben außer Betracht.
 * Die Personengruppen der Personengruppenverordnung 2018 (etwa fünf Jahre Hauptwohnsitz in Österreich vor dem
   ersten Antrag, anerkannte Flüchtlinge) sind eine Eingabe.
 
@@ -63,7 +72,7 @@ Tage bis Montag offen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 60, 61, 62 UG: Zulassungsbescheid, Zulassungsfrist, Nachfrist, Meldung der Fortsetzung | `zulassungsfrist_wintersemester`, `nachfrist_nur_mit_grund`, `meldung_oktober`, `zulassung_auf_antrag`
+-- Modultabelle: §§ 60, 61, 62 UG: Zulassungsbescheid, Zulassungsfrist, Nachfrist, Meldung der Fortsetzung | `zulassungsfrist_wintersemester`, `nachfrist_nur_mit_grund`, `meldung_oktober`, `fortsetzung_einzahlung`, `zulassung_auf_antrag`
 
 namespace AustrianLawLean.UG.Zulassung
 
@@ -86,14 +95,14 @@ inductive Bescheid where
   deriving DecidableEq, Repr
 
 /-- § 60 Abs 1 und 1a: Antrag und erfüllte Zulassungsvoraussetzungen ergeben die Pflicht zur Zulassung. Steht bei
-    einem Studium mit Eignungsnachweis (§ 63 Abs 1 Z 4, 5 oder Abs 1a) nur noch das Verfahren aus, ist ein
-    bedingter Bescheid erlaubt.
+    einem Studium mit Eignungsnachweis (§ 63 Abs 1 Z 4, 5 oder Abs 1a) nur noch das Eignungsverfahren aus und sind
+    die übrigen Voraussetzungen (`ohneEignung`) erfüllt, ist ein bedingter Bescheid erlaubt.
     * @key 20002128/p60/abs1/satz1
     * @key 20002128/p60/abs1a -/
-def zulassungBescheid (antrag : Bool) (voraussetzungen : Wertung) (eignungsstudium verfahrenOffen : Bool) :
+def zulassungBescheid (antrag : Bool) (voraussetzungen ohneEignung : Wertung) (eignungsstudium verfahrenOffen : Bool) :
     Bescheid :=
   if !antrag then .offen
-  else if eignungsstudium && verfahrenOffen then .bedingtMoeglich
+  else if eignungsstudium && verfahrenOffen then (if ohneEignung = .ja then .bedingtMoeglich else .offen)
   else if voraussetzungen = .ja then .zuzulassen
   else .offen
 
@@ -157,8 +166,9 @@ def fristLangGenug (s : Semesterart) (wochen : Nat) : Bool :=
   | .winter => decide (8 ≤ wochen)
   | .sommer => decide (4 ≤ wochen)
 
-/-- § 61 Abs 1 Satz 4: Ende der allgemeinen Zulassungsfrist im Semester. Im Studienjahr `jahr` (Beginn) liegt das
-    Sommersemester im Kalenderjahr `jahr + 1`. -/
+/-- § 61 Abs 1 Satz 4: Ende der allgemeinen Zulassungsfrist für Bachelor- und Diplomstudien im Semester. Für Master
+    und Doktorat legt das Rektorat das Ende fest (Satz 1). Im Studienjahr `jahr` (Beginn) liegt das Sommersemester im
+    Kalenderjahr `jahr + 1`. -/
 def zulassungsfristDatum (jahr : Nat) : Semesterart → Datum
   | .winter => ⟨jahr, 9, 5⟩
   | .sommer => ⟨jahr + 1, 2, 5⟩
@@ -206,21 +216,26 @@ def allgemeineFristGilt : Antragsteller → Bool
   | .sonstigerDrittstaat => false
   | _ => true
 
-/-- § 61 Abs 1: Sind Antrag und Zahlung rechtzeitig? Beide müssen in der Frist sein (Satz 2). Für Master- und
-    Doktoratsstudien ist eine Zulassung auch außerhalb möglich (Satz 5); für besondere Verfahren und für die
-    sonstigen Drittstaaten gilt eine eigene Frist, dann offen.
+/-- § 61 Abs 1: Sind Antrag und Zahlung bis zum Ende der Frist da? Beide müssen in der Frist sein (Satz 2); ob die
+    Frist schon begonnen hat, prüft die Funktion nicht. Für Bachelor und Diplom endet sie nach Satz 4, für Master und
+    Doktorat mit dem vom Rektorat festgesetzten Ende (`ende`; ohne Angabe offen), und dort ist eine Zulassung auch
+    außerhalb möglich (Satz 5), darum nie `nein`. Für besondere Verfahren und für die sonstigen Drittstaaten
+    (Abs 4) gilt eine eigene Frist, dann offen.
     * @key 20002128/p61/abs1/satz2
     * @key 20002128/p61/abs1/satz4
     * @key 20002128/p61/abs1/satz5
     * @key 20002128/p61/abs1/satz6 -/
 def antragRechtzeitig (k : Fristkalender) (art : Fristart) (wer : Antragsteller) (jahr : Nat) (s : Semesterart)
-    (antrag zahlung : Datum) : Wertung :=
+    (ende : Option Datum) (antrag zahlung : Datum) : Wertung :=
   if jahr < 2025 then .offen
   else
     let spaet := if Datum.lt antrag zahlung then zahlung else antrag
     match art with
     | .masterOderDoktorat =>
-        if inFristVerschiebungOffen k (zulassungsfristDatum jahr s) spaet = .ja then .ja else .offen
+        match ende with
+        | some e =>
+            if allgemeineFristGilt wer && inFristVerschiebungOffen k e spaet = .ja then .ja else .offen
+        | none => .offen
     | .besonderesVerfahren => .offen
     | .bachelorOderDiplom =>
         if allgemeineFristGilt wer then inFristVerschiebungOffen k (zulassungsfristDatum jahr s) spaet else .offen
@@ -251,12 +266,14 @@ def ausnahmefall (jahr : Nat) (s : Semesterart) (g : Ausnahmegrund) : Wertung :=
       (g.aufenthaltstitelSpaet && !g.eigenesVerschulden) then .ja
   else g.vomRektorat
 
-/-- § 61 Abs 2 Satz 1: Darf die Zulassung nach der allgemeinen Frist noch erfolgen? Nur mit Ausnahmefall und nur
-    bis 31. Oktober bzw. 31. März; das Rektorat darf, es muss nicht. Nach dem Ende der Nachfrist nein.
+/-- § 61 Abs 2 Satz 1: Darf die Zulassung nach der allgemeinen Frist noch erfolgen? Für Bachelor- und Diplomstudien
+    nur mit Ausnahmefall; die Zulassung (nicht bloß der Antrag) muss bis 31. Oktober bzw. 31. März erfolgt sein; das
+    Rektorat darf, es muss nicht. Nach dem Ende der Nachfrist nein. Für die anderen Studienarten offen (dort gilt
+    Abs 1 Satz 5 oder 6).
     * @key 20002128/p61/abs2/satz1 -/
-def nachfristErlaubt (k : Fristkalender) (jahr : Nat) (s : Semesterart) (g : Ausnahmegrund) (zulassung : Datum) :
-    Wertung :=
-  if jahr < 2025 then .offen
+def nachfristErlaubt (k : Fristkalender) (art : Fristart) (jahr : Nat) (s : Semesterart) (g : Ausnahmegrund)
+    (zulassung : Datum) : Wertung :=
+  if jahr < 2025 || art != .bachelorOderDiplom then .offen
   else Wertung.und (ausnahmefall jahr s g) (inFristVerschiebungOffen k (nachfristDatum jahr s) zulassung)
 
 /-! ## Meldung der Fortsetzung (§ 62) -/
@@ -277,15 +294,28 @@ def meldungWirktBis (jahr : Nat) : Semesterart → Datum
   | .winter => ⟨jahr + 1, 3, 31⟩
   | .sommer => ⟨jahr + 1, 10, 31⟩
 
+/-- § 62 Abs 1 und 2 mit § 8 Abs 2 UHSBV: Ist die Fortsetzung rechtzeitig gemeldet und wirksam? `tag` ist der Tag
+    der ordnungsgemäßen Einzahlung des vorgeschriebenen Betrags (sie bewirkt die Meldung) bzw., wenn nichts
+    einzuzahlen ist, der Meldung; die Beträge und ihr Eingang rechnet `UG.Studienbeitrag.meldungWirksam` (bis zum
+    Stichtag). Im ersten Semester offen. -/
+def fortsetzungRechtzeitig (k : Fristkalender) (ersteSemester : Bool) (jahr : Nat) (s : Semesterart) (tag : Datum)
+    (sb : UG.Studienbeitrag.Ergebnis) (erlassGewaehrt oehEingelangt sbEingelangt : Bool) (oeh : HSG.Beitrag.Pflicht) :
+    Wertung :=
+  if jahr < 2025 || ersteSemester then .offen
+  else Wertung.und (meldungRechtzeitig k false jahr s tag)
+    (Wertung.ofBool (UG.Studienbeitrag.meldungWirksam sb erlassGewaehrt oehEingelangt sbEingelangt oeh))
+
 /-! ## Sätze und Beispiele -/
 
 /-- **Zulassung auf Antrag:** Wer beantragt und die Voraussetzungen erfüllt, ist zuzulassen; steht nur das
     Eignungsverfahren aus, ist ein bedingter Bescheid erlaubt. -/
 theorem zulassung_auf_antrag :
-    zulassungBescheid true .ja false false = .zuzulassen ∧ zulassungBescheid true .offen false false = .offen ∧
-    zulassungBescheid true .nein false false = .offen ∧ zulassungBescheid false .ja false false = .offen ∧
-    zulassungBescheid true .offen true true = .bedingtMoeglich ∧ zulassungBescheid true .ja true false = .zuzulassen ∧
-    zulassungBescheid true .ja false true = .zuzulassen := by decide
+    zulassungBescheid true .ja .ja false false = .zuzulassen ∧ zulassungBescheid true .offen .ja false false = .offen ∧
+    zulassungBescheid true .nein .ja false false = .offen ∧ zulassungBescheid false .ja .ja false false = .offen ∧
+    zulassungBescheid true .offen .ja true true = .bedingtMoeglich ∧
+    zulassungBescheid true .nein .nein true true = .offen ∧ zulassungBescheid true .offen .offen true true = .offen ∧
+    zulassungBescheid true .ja .ja true false = .zuzulassen ∧ zulassungBescheid true .ja .ja false true = .zuzulassen := by
+  decide
 
 example : antragsgrenzeZulaessig 4 = false ∧ antragsgrenzeZulaessig 5 = true ∧
     uebersetzungNoetig true true = true ∧ uebersetzungNoetig false true = false ∧ uebersetzungNoetig true false = false ∧
@@ -304,30 +334,32 @@ example : antragZurueckzuweisen .sonstige = true ∧ antragZurueckzuweisen .selb
 /-- **Zulassungsfrist Wintersemester 2026:** Der 4. September ist rechtzeitig, die Tage ab dem 5. (Samstag) bis
     Montag sind wegen der Verschiebung offen, der 8. ist zu spät. Zählt der spätere von Antrag und Zahlung. -/
 theorem zulassungsfrist_wintersemester :
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .winter ⟨2026, 9, 4⟩ ⟨2026, 9, 4⟩ = .ja ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .winter ⟨2026, 9, 7⟩ ⟨2026, 9, 1⟩ = .offen ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .euEwr 2026 .winter ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ = .nein ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .winter ⟨2026, 9, 8⟩ ⟨2026, 9, 1⟩ = .nein := by
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .winter none ⟨2026, 9, 4⟩ ⟨2026, 9, 4⟩ = .ja ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .winter none ⟨2026, 9, 7⟩ ⟨2026, 9, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .euEwr 2026 .winter none ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ = .nein ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .winter none ⟨2026, 9, 8⟩ ⟨2026, 9, 1⟩ = .nein := by
   decide +kernel
 
-example : antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .sommer ⟨2027, 2, 5⟩ ⟨2027, 2, 5⟩ = .ja ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .sommer ⟨2027, 2, 6⟩ ⟨2027, 2, 5⟩ = .nein ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .personengruppe 2024 .winter ⟨2024, 9, 1⟩ ⟨2024, 9, 1⟩ = .offen ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .befristetStrebend 2026 .winter ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .ja ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .sonstigerDrittstaat 2026 .winter ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
-    antragRechtzeitig (argKalender) .masterOderDoktorat .oesterreich 2026 .winter ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .ja ∧
-    antragRechtzeitig (argKalender) .masterOderDoktorat .oesterreich 2026 .winter ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = .offen ∧
-    antragRechtzeitig (argKalender) .besonderesVerfahren .oesterreich 2026 .winter ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
-    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2025 .winter ⟨2025, 9, 1⟩ ⟨2025, 9, 1⟩ = .ja := by
+example : antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .sommer none ⟨2027, 2, 5⟩ ⟨2027, 2, 5⟩ = .ja ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2026 .sommer none ⟨2027, 2, 6⟩ ⟨2027, 2, 5⟩ = .nein ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .personengruppe 2024 .winter none ⟨2024, 9, 1⟩ ⟨2024, 9, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .befristetStrebend 2026 .winter none ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .ja ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .sonstigerDrittstaat 2026 .winter none ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .masterOderDoktorat .oesterreich 2026 .winter none ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .masterOderDoktorat .oesterreich 2026 .winter (some ⟨2026, 9, 30⟩) ⟨2026, 9, 30⟩ ⟨2026, 9, 30⟩ = .ja ∧
+    antragRechtzeitig (argKalender) .masterOderDoktorat .oesterreich 2026 .winter (some ⟨2026, 9, 30⟩) ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .masterOderDoktorat .sonstigerDrittstaat 2026 .winter (some ⟨2026, 9, 30⟩) ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .besonderesVerfahren .oesterreich 2026 .winter none ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
+    antragRechtzeitig (argKalender) .bachelorOderDiplom .oesterreich 2025 .winter none ⟨2025, 9, 1⟩ ⟨2025, 9, 1⟩ = .ja := by
   decide +kernel
 
 /-- **Nachfrist nur mit Grund:** Universitätsreife erst am 1. September: bis 31. Oktober 2028 (Dienstag) möglich;
     bis 31. August erworben: kein Ausnahmefall. Ein selbst verschuldeter verspäteter Aufenthaltstitel zählt nicht. -/
 theorem nachfrist_nur_mit_grund :
     let g : Ausnahmegrund := ⟨none, some ⟨2028, 9, 1⟩, false, false, .nein⟩
-    nachfristErlaubt (argKalender) 2028 .winter g ⟨2028, 10, 31⟩ = .ja ∧
-    nachfristErlaubt (argKalender) 2028 .winter g ⟨2028, 11, 2⟩ = .nein ∧
-    nachfristErlaubt (argKalender) 2028 .winter { g with reifeErlangt := some ⟨2028, 8, 31⟩ } ⟨2028, 10, 1⟩ = .nein ∧
+    nachfristErlaubt (argKalender) .bachelorOderDiplom 2028 .winter g ⟨2028, 10, 31⟩ = .ja ∧
+    nachfristErlaubt (argKalender) .bachelorOderDiplom 2028 .winter g ⟨2028, 11, 2⟩ = .nein ∧
+    nachfristErlaubt (argKalender) .bachelorOderDiplom 2028 .winter { g with reifeErlangt := some ⟨2028, 8, 31⟩ } ⟨2028, 10, 1⟩ = .nein ∧
     ausnahmefall 2028 .winter ⟨some ⟨2028, 9, 1⟩, none, false, false, .nein⟩ = .ja ∧
     ausnahmefall 2028 .winter ⟨some ⟨2028, 8, 31⟩, none, false, false, .nein⟩ = .nein ∧
     ausnahmefall 2028 .sommer ⟨none, some ⟨2029, 2, 1⟩, false, false, .nein⟩ = .ja ∧
@@ -337,10 +369,10 @@ theorem nachfrist_nur_mit_grund :
     ausnahmefall 2028 .winter ⟨none, none, false, false, .offen⟩ = .offen := by
   decide +kernel
 
-example : nachfristErlaubt (argKalender) 2024 .winter ⟨none, none, false, false, .ja⟩ ⟨2024, 10, 1⟩ = .offen ∧
-    nachfristErlaubt (argKalender) 2025 .winter ⟨none, none, false, false, .ja⟩ ⟨2025, 10, 1⟩ = .ja ∧
-    nachfristErlaubt (argKalender) 2027 .sommer ⟨none, none, false, false, .ja⟩ ⟨2028, 3, 31⟩ = .ja ∧
-    nachfristErlaubt (argKalender) 2027 .sommer ⟨none, none, false, false, .ja⟩ ⟨2028, 4, 4⟩ = .nein := by
+example : nachfristErlaubt (argKalender) .bachelorOderDiplom 2024 .winter ⟨none, none, false, false, .ja⟩ ⟨2024, 10, 1⟩ = .offen ∧
+    nachfristErlaubt (argKalender) .bachelorOderDiplom 2025 .winter ⟨none, none, false, false, .ja⟩ ⟨2025, 10, 1⟩ = .ja ∧
+    nachfristErlaubt (argKalender) .bachelorOderDiplom 2027 .sommer ⟨none, none, false, false, .ja⟩ ⟨2028, 3, 31⟩ = .ja ∧
+    nachfristErlaubt (argKalender) .bachelorOderDiplom 2027 .sommer ⟨none, none, false, false, .ja⟩ ⟨2028, 4, 4⟩ = .nein := by
   decide +kernel
 
 /-- **Meldung der Fortsetzung:** Für das Wintersemester 2028 endet die Frist am 31. Oktober (Dienstag), für das
@@ -357,9 +389,28 @@ theorem meldung_oktober :
 
 example : meldungWirktBis 2026 .winter = ⟨2027, 3, 31⟩ ∧ meldungWirktBis 2026 .sommer = ⟨2027, 10, 31⟩ := by decide
 
+/-- Außerhalb von Bachelor und Diplom gibt es keine Nachfrist nach Abs 2. -/
+example : nachfristErlaubt argKalender .masterOderDoktorat 2028 .winter ⟨none, none, false, false, .ja⟩ ⟨2028, 11, 15⟩ = .offen ∧
+    nachfristErlaubt argKalender .besonderesVerfahren 2028 .winter ⟨none, none, false, false, .nein⟩ ⟨2028, 11, 15⟩ = .offen := by
+  decide +kernel
+
+/-- **Fortsetzung:** Die Einzahlung bis 31. Oktober 2028 genügt; später, oder ohne eingelangten ÖH-Beitrag, nicht. -/
+theorem fortsetzung_einzahlung :
+    fortsetzungRechtzeitig argKalender false 2028 .winter ⟨2028, 10, 31⟩ .keineBeitragspflicht false true false (.zuZahlen 2500) = .ja ∧
+    fortsetzungRechtzeitig argKalender false 2028 .winter ⟨2028, 11, 2⟩ .keineBeitragspflicht false true false (.zuZahlen 2500) = .nein ∧
+    fortsetzungRechtzeitig argKalender false 2028 .winter ⟨2028, 10, 31⟩ .keineBeitragspflicht false false false (.zuZahlen 2500) = .nein ∧
+    fortsetzungRechtzeitig argKalender false 2028 .winter ⟨2028, 10, 31⟩ (.zuZahlen 36336) false true false (.zuZahlen 2500) = .nein ∧
+    fortsetzungRechtzeitig argKalender true 2028 .winter ⟨2028, 10, 1⟩ .keineBeitragspflicht false true false (.zuZahlen 2500) = .offen ∧
+    fortsetzungRechtzeitig argKalender false 2024 .winter ⟨2024, 10, 1⟩ .keineBeitragspflicht false true false (.zuZahlen 2500) = .offen ∧
+    fortsetzungRechtzeitig argKalender false 2025 .winter ⟨2025, 10, 1⟩ .keineBeitragspflicht false true false (.zuZahlen 2500) = .ja ∧
+    fortsetzungRechtzeitig argKalender false 2024 .winter ⟨2024, 10, 1⟩ .keineBeitragspflicht false false false (.zuZahlen 2500) = .offen ∧
+    fortsetzungRechtzeitig argKalender false 2028 .winter ⟨2028, 10, 31⟩ .erlassAufAntrag true true false (.zuZahlen 2500) = .ja ∧
+    fortsetzungRechtzeitig argKalender false 2028 .winter ⟨2028, 10, 31⟩ .erlassAufAntrag false true false (.zuZahlen 2500) = .nein := by
+  decide +kernel
+
 /-- Randtage: 5. September 2028 (Dienstag) rechtzeitig, der 6. nicht; der 1. April 2028 liegt nach der Nachfrist. -/
-example : antragRechtzeitig argKalender .bachelorOderDiplom .oesterreich 2028 .winter ⟨2028, 9, 5⟩ ⟨2028, 9, 5⟩ = .ja ∧
-    antragRechtzeitig argKalender .bachelorOderDiplom .oesterreich 2028 .winter ⟨2028, 9, 6⟩ ⟨2028, 9, 6⟩ = .nein ∧
-    nachfristErlaubt argKalender 2027 .sommer ⟨none, none, false, false, .ja⟩ ⟨2028, 4, 1⟩ = .nein := by decide +kernel
+example : antragRechtzeitig argKalender .bachelorOderDiplom .oesterreich 2028 .winter none ⟨2028, 9, 5⟩ ⟨2028, 9, 5⟩ = .ja ∧
+    antragRechtzeitig argKalender .bachelorOderDiplom .oesterreich 2028 .winter none ⟨2028, 9, 6⟩ ⟨2028, 9, 6⟩ = .nein ∧
+    nachfristErlaubt argKalender .bachelorOderDiplom 2027 .sommer ⟨none, none, false, false, .ja⟩ ⟨2028, 4, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.UG.Zulassung

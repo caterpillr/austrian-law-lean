@@ -30,14 +30,15 @@ Diplomstudium zugelassen wurden.
 
 ## Rechtsprechung
 
-Im Volltext gelesen (Bundesverwaltungsgericht):
+Die tragenden Stellen gelesen (Bundesverwaltungsgericht):
 * ECLI:AT:BVWG:2026:W129.2319133.1.00 zur Frist der Mindeststudienleistung: »Die dafür vorgesehene Frist stellt demnach unter Heranziehung der vom Verwaltungsgerichtshof aufgezeigten und unter 3.2. zitierten Kriterien zur Unterscheidung zwischen verfahrensrechtlichen und materiell-rechtlichen Fristen eine materiellrechtliche Frist dar.«
   Eine Wiedereinsetzung wegen Krankheit gibt es darum nicht.
 * ECLI:AT:BVWG:2024:W128.2260303.3.00 zur Beurlaubung wegen Betreuungspflichten im laufenden Semester: »kommt ein Antrag während des laufenden Semesters gemäß § 67 Abs. 2 Z 2 UG nicht in Betracht, da das hierfür notwendige Erfordernis eines unvorhergesehenen und unabwendbaren Eintritts des Beurlaubungsgrundes nicht vorliegt.«
   Dort hatte der Vater nur vorgebracht, dass er Vater geworden war.
 
 VwGH und VfGH: Volltextsuche nach ‚Mindeststudienleistung‘ am 31. Dezember 2026 ohne Treffer; beim BVwG vier.
-Nicht gelesen: VwGH zu ‚Beurlaubung UND Universitätsgesetz‘ (sechs Treffer).
+Der VwGH-Treffer Ra 2021/10/0147 (Suche ‚Beurlaubung UND Universitätsgesetz‘, sechs Treffer) betrifft das Erlöschen
+nach § 68 Abs 1 Z 3 und steht dem Modell nicht entgegen; die übrigen fünf betreffen Fremden- und Beitragsrecht.
 
 ## Spannungen
 
@@ -55,7 +56,25 @@ auf Samstag, Sonntag oder Feiertag fällt, bis zum nächsten Werktag, ist offen,
 **Wortlaut:** § 66 in der Fassung BGBl. I Nr. 131/2015 tritt mit Ablauf des 31. Dezember 2027 außer Kraft.
 **Rechtsprechung:** Keine.
 **Modell:** Ob das auch die seither geänderte Fassung trifft, ist nicht ausdrücklich geregelt. Für Tage ab dem
-1. Jänner 2028 antwortet das Modell zu § 66 offen.
+1. Jänner 2028 antworten `steopVorgesehen`, `steopTermineGenuegen`, `weiterfuehrend` und `erstesSemesterGenuegt`
+offen. Die bloßen Schwellen in `UG/Studium.lean` (§ 66 Abs 1 Satz 2 und Abs 3) haben keinen Tag. Die Folge in
+`UG/Pruefungen.lean` (Erlöschen nach der letzten Wiederholung) hat keinen, weil sie auch aus § 68 Abs 1 Z 3 folgt
+(„bei einer für ihr oder sein Studium vorgeschriebenen Prüfung“).
+
+### Weiterstudieren ohne positiven Abschluss der Studieneingangsphase (§ 66 Abs 2 und 3)
+
+**Art:** Ergänzung.
+**Wortlaut:** Der positive Erfolg „berechtigt zur Absolvierung der weiteren Lehrveranstaltungen und Prüfungen“ (Abs 2
+Satz 3); vorher kann das Curriculum weiterführende bis 22 ECTS erlauben (Abs 3).
+**Rechtsprechung:** Keine.
+**Modell:** Aus beiden zusammen: ohne positiven Abschluss und ohne solche Regel oder über 22 ECTS nicht.
+
+### Wiedereinsetzung bei der Mindeststudienleistung
+
+**Art:** Ergänzung.
+**Wortlaut:** § 59a Abs 2 und 4 sagen zur Wiedereinsetzung nichts.
+**Rechtsprechung:** ECLI:AT:BVWG:2026:W129.2319133.1.00 (materiellrechtliche Frist, oben).
+**Modell:** `wiedereinsetzungStatthaft` sagt nur für diese Frist nein, sonst offen.
 
 ## Annahmen
 
@@ -153,24 +172,27 @@ def steopVorgesehen (tag : Datum) (s : Studium66) (kunstuniversitaet gemeinsames
     | .sonstiges => .offen
 
 /-- § 66 Abs 2 Satz 2: Gibt es mindestens zwei Prüfungen mit mindestens zwei Terminen in jedem Semester? Die Liste
-    nennt je Prüfung die Termine im Semester.
+    nennt je Prüfung die Termine im Semester. Ab 2028 offen (§ 143 Abs 41).
     * @key 20002128/p66/abs2/satz2 -/
-def steopTermineGenuegen (termine : List Nat) : Bool := decide (2 ≤ (termine.filter (fun n => decide (2 ≤ n))).length)
+def steopTermineGenuegen (tag : Datum) (termine : List Nat) : Wertung :=
+  if Datum.le ⟨2028, 1, 1⟩ tag then .offen
+  else Wertung.ofBool (decide (2 ≤ (termine.filter (fun n => decide (2 ≤ n))).length))
 
-/-- § 66 Abs 2 Satz 3 und Abs 3: Darf weiterstudiert werden? Mit positivem Abschluss aller StEOP-Leistungen ja; vorher
-    nur, wenn das Curriculum es erlaubt und die nicht anerkannten ECTS höchstens 22 sind. Anerkannte ECTS zählen nicht
-    mit; mehr anerkannte als absolvierte ist unmöglich (offen).
+/-- § 66 Abs 2 Satz 3 und Abs 3: Darf in einem Studium mit StEOP weiterstudiert werden? Mit positivem Abschluss aller
+    StEOP-Leistungen ja; vorher nur, wenn das Curriculum es erlaubt und die nicht anerkannten ECTS höchstens 22 sind,
+    sonst nein. Anerkannte ECTS zählen nicht mit; mehr anerkannte als absolvierte ist unmöglich (offen). Ab 2028 offen.
     * @key 20002128/p66/abs2/satz3
     * @key 20002128/p66/abs3 -/
-def weiterfuehrend (allesPositiv curriculumErlaubt : Bool) (absolviert anerkannt : Nat) : Wertung :=
-  if allesPositiv then .ja
+def weiterfuehrend (tag : Datum) (allesPositiv curriculumErlaubt : Bool) (absolviert anerkannt : Nat) : Wertung :=
+  if Datum.le ⟨2028, 1, 1⟩ tag then .offen
+  else if allesPositiv then .ja
   else if absolviert < anerkannt then .offen
-  else if UG.Studium.weiterfuehrendVorSteopZulaessig curriculumErlaubt (absolviert - anerkannt) then .ja
-  else .offen
+  else Wertung.ofBool (UG.Studium.weiterfuehrendVorSteopZulaessig curriculumErlaubt (absolviert - anerkannt))
 
-/-- § 66 Abs 3a: Muss im ersten Semester das Erreichen von 30 ECTS möglich sein? Erfüllt das Angebot das?
+/-- § 66 Abs 3a: Ist im ersten Semester das Erreichen von 30 ECTS möglich? Ab 2028 offen.
     * @key 20002128/p66/abs3a -/
-def erstesSemesterGenuegt (angeboteneEcts : Nat) : Bool := decide (30 ≤ angeboteneEcts)
+def erstesSemesterGenuegt (tag : Datum) (angeboteneEcts : Nat) : Wertung :=
+  if Datum.le ⟨2028, 1, 1⟩ tag then .offen else Wertung.ofBool (decide (30 ≤ angeboteneEcts))
 
 /-! ## Beurlaubung (§ 67) -/
 
@@ -269,6 +291,21 @@ def zulaessigWaehrend : Taetigkeit → Wertung
   | .andere => .offen
   | _ => .nein
 
+/-! ## Versäumte Frist der Mindeststudienleistung -/
+
+/-- Welche Frist versäumt wurde. -/
+inductive Fristsache where
+  | mindeststudienleistung
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Kann eine Wiedereinsetzung helfen? Bei der Mindeststudienleistung nein, weil die Frist materiellrechtlich ist
+    (ECLI:AT:BVWG:2026:W129.2319133.1.00, Lesart des Bundesverwaltungsgerichts). Für andere Fristen sagt das Modell
+    nichts. -/
+def wiedereinsetzungStatthaft : Fristsache → Wertung
+  | .mindeststudienleistung => .nein
+  | .andere => .offen
+
 /-! ## Erlöschen an Kunstuniversitäten und Mitteilung (§ 68 Abs 2 und 3) -/
 
 /-- § 68 Abs 2: Erlischt die Zulassung an einer Universität nach § 6 Abs 1 Z 16 bis 21? Nur, wenn die Satzung das
@@ -329,11 +366,23 @@ example :
     steopVorgesehen ⟨2026, 10, 1⟩ .diplomOderBachelor false false false true = .ja ∧
     steopVorgesehen ⟨2026, 10, 1⟩ .sonstiges false false false false = .offen := by decide
 
-example : steopTermineGenuegen [2, 2] = true ∧ steopTermineGenuegen [2] = false ∧ steopTermineGenuegen [2, 1] = false ∧
-    steopTermineGenuegen [3, 2, 1] = true ∧ erstesSemesterGenuegt 30 = true ∧ erstesSemesterGenuegt 29 = false ∧
-    weiterfuehrend true false 90 0 = .ja ∧ weiterfuehrend false true 22 0 = .ja ∧ weiterfuehrend false true 23 0 = .offen ∧
-    weiterfuehrend false true 25 3 = .ja ∧ weiterfuehrend false false 1 0 = .offen ∧ weiterfuehrend false true 1 2 = .offen := by
-  decide
+example :
+    let t : Datum := ⟨2027, 12, 31⟩
+    let n : Datum := ⟨2028, 1, 1⟩
+    steopTermineGenuegen t [2, 2] = .ja ∧ steopTermineGenuegen t [2] = .nein ∧ steopTermineGenuegen t [2, 1] = .nein ∧
+    steopTermineGenuegen t [3, 2, 1] = .ja ∧ steopTermineGenuegen n [2, 2] = .offen ∧
+    erstesSemesterGenuegt t 30 = .ja ∧ erstesSemesterGenuegt t 29 = .nein ∧ erstesSemesterGenuegt n 30 = .offen ∧
+    weiterfuehrend t true false 90 0 = .ja ∧ weiterfuehrend t false true 22 0 = .ja ∧ weiterfuehrend t false true 23 0 = .nein ∧
+    weiterfuehrend t false true 25 3 = .ja ∧ weiterfuehrend t false false 1 0 = .nein ∧ weiterfuehrend t false true 1 2 = .offen ∧
+    weiterfuehrend t false true 5 5 = .ja ∧ weiterfuehrend n true true 0 0 = .offen ∧
+    wiedereinsetzungStatthaft .mindeststudienleistung = .nein ∧ wiedereinsetzungStatthaft .andere = .offen := by
+  decide +kernel
+
+/-- Vor 2028 sagen die Schwelle aus `UG/Studium.lean` und `weiterfuehrend` dasselbe. -/
+theorem weiterfuehrend_wie_schwelle (c : Bool) (ects : Nat) :
+    weiterfuehrend ⟨2027, 10, 1⟩ false c ects 0 = Wertung.ofBool (UG.Studium.weiterfuehrendVorSteopZulaessig c ects) := by
+  have h : ¬ Datum.le ⟨2028, 1, 1⟩ ⟨2027, 10, 1⟩ = true := by decide
+  simp [weiterfuehrend, h]
 
 /-- **Antrag bis Semesterbeginn:** Am 30. September 2028 rechtzeitig. Der 1. Oktober 2028 ist ein Sonntag: bis
     zum 2. offen, ob noch rechtzeitig; ein Zivildienst danach ist zu spät. -/
@@ -389,7 +438,6 @@ example : leistungBleibtGueltig ⟨2028, 10, 1⟩ ⟨2028, 10, 1⟩ = .ja ∧ le
 example : antragRechtzeitig argKalender .dienst 2029 .winter ⟨2029, 10, 1⟩ .nein = .offen ∧
     antragRechtzeitig argKalender .dienst 2028 .sommer ⟨2029, 3, 1⟩ .nein = .offen ∧
     antragRechtzeitig argKalender .dienst 2022 .winter ⟨2022, 10, 3⟩ .nein = .offen ∧
-    antragRechtzeitig argKalender .dienst 2024 .sommer ⟨2025, 3, 3⟩ .nein = .offen ∧
-    weiterfuehrend false true 5 5 = .ja := by decide +kernel
+    antragRechtzeitig argKalender .dienst 2024 .sommer ⟨2025, 3, 3⟩ .nein = .offen := by decide +kernel
 
 end AustrianLawLean.UG.Beurlaubung
