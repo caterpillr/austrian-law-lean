@@ -1,0 +1,205 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000696",
+  "indizes": [
+    "57 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40018466",
+      "hash": "sha256:5210c02ea18050f608e978f4fd45cc6352b97ab160a7af161155a2f7a88d7acb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40018469",
+      "hash": "sha256:2c7540242379dafc032077f01d0f7d3a6924e98ee61283ac0e3277eb91f23201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40018471",
+      "hash": "sha256:2de05a6849ccd984d7119af03e3ca00f8f0c54c5617fdeb1b42528b8f7173dec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "LKT40018475",
+      "hash": "sha256:13e31ac302f985e3b5c3921fab8eea8546540ab333d6a0d5540455bdd351db43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40018479",
+      "hash": "sha256:8899c323f53677aefb934b929004be64cac7e33d055bed6f1dd41237f7cf8f67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40018480",
+      "hash": "sha256:c2752f87e09184d797338728a8d4fe66c38e0bbffefcf87ac37e3daf70a44d55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40018484",
+      "hash": "sha256:782739a4b8e0610c08de7f42a1f52ca5c4e0ed4d12a383b9a58609343beaa516",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "LKT40018488",
+      "hash": "sha256:6b260f5f90172e0d018c09cf978c5fc48efc52ea590e3c934da2ae305218364c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16c",
+      "dokumentnummer": "LKT40018489",
+      "hash": "sha256:937d4142122fa134b97979ce5c99fe3ff6c9ffe40ef83405f1b8ecee86f355ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40018491",
+      "hash": "sha256:1c96845129b0bad084bc58e8ece8e410dabe2aadb114a176b401ffde0176a17f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40018493",
+      "hash": "sha256:606262bb607a20a2c2a0a0970cc3cad118141adb66f6790f932044723185dd7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40018494",
+      "hash": "sha256:c1faca4d5ff5eddd59cc5d8732c3c4aefd5be7946e2ff80ebb7681fb46047294",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40018496",
+      "hash": "sha256:fe57f4b125a79275004d0425d4de2e5b43d8386d5f966bfccf4fcb5fa35f6804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40018498",
+      "hash": "sha256:4f69231eb18955469b0ddfe258e6e757e31d9b5b1118070d6812f410785b8ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
+      ]
+    }
+  ]
+}

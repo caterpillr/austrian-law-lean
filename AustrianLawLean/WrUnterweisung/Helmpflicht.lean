@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Wien, Unterweisung in Wintersportarten, Gesetzesnummer 20000195, Gesamtfassung am 31. Dezember 2026.
-Fassung: § 3 (`LWI40003696`), § 24 (`LWI40003711`).
+Fassung: § 3 (`LWI40003696`), § 24 (`LWI40003711`), Gesetzesnummer 20000195.
 
 ## Geltungsbeginn
 
@@ -16,7 +16,7 @@ Modelliert ist die Fassung vom 31. Dezember 2026. Ob § 3 in einer früheren Fas
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 3 im Modell.
+Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehrer, Schischulenverordnung, Wintersportarten, Landessportgesetz, Helmpflicht, Sportförderung): keine Entscheidung zu dieser Vorschrift gefunden. Zitiert wird nur VwGH 84/03/0354 (Lebensjahr, Strafmündigkeit), ein Entscheidungstext, der die Regel des Geburtstags stützt.
 
 ## Befunde
 

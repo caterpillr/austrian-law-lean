@@ -11,7 +11,7 @@ Fassung: RIS, Landesrecht Kärnten, Verordnung K-SSchV, Gesetzesnummer 20000696,
 im Zwischenspeicher). Eine frühere Fassung ist nicht modelliert.
 Fassung: § 1 (`LKT40018466`), § 3 (`LKT40018469`), § 5 (`LKT40018471`), § 7b (`LKT40018475`), § 9 (`LKT40018479`),
 § 10 (`LKT40018480`), § 14 (`LKT40018484`), § 16b (`LKT40018488`), § 16c (`LKT40018489`), § 17 (`LKT40018491`),
-§ 19 (`LKT40018493`), § 20 (`LKT40018494`), § 24 (`LKT40018498`).
+§ 19 (`LKT40018493`), § 20 (`LKT40018494`), § 24 (`LKT40018498`), Gesetzesnummer 20000696.
 
 Die Verordnung ergeht nach § 9 des Kärntner Schischulgesetzes (K-SSchG, eigenes Modul `KtnSSchG/`). Die Lehrgänge
 führt der Interessenverband (Kärntner Schischulverband), § 1 Abs 1.
@@ -24,7 +24,7 @@ LGBl Nr 147/1992 (§ 25 Abs 2), die nicht modelliert ist.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu dieser Verordnung im Modell (Stand der Abfrage: siehe PR-Text).
+Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehrer, Schischulenverordnung, Wintersportarten, Landessportgesetz, Helmpflicht, Sportförderung): keine Entscheidung zu dieser Vorschrift gefunden. Zitiert wird nur VwGH 84/03/0354 (Lebensjahr, Strafmündigkeit), ein Entscheidungstext, der die Regel des Geburtstags stützt.
 
 ## Befunde
 

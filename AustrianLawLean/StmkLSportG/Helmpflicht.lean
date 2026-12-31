@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, Steiermärkisches Landessportgesetz 2015, Gesetzesnummer 20001257, Gesamtfassung am
 31. Dezember 2026.
-Fassung: § 12 (`LST40018969`).
+Fassung: § 12 (`LST40018969`), Gesetzesnummer 20001257.
 
 ## Geltungsbeginn
 
@@ -18,7 +18,7 @@ Landessportgesetz 1988 (§ 15) schon eine Helmpflicht enthielt, ist nicht geprü
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 12 im Modell.
+Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehrer, Schischulenverordnung, Wintersportarten, Landessportgesetz, Helmpflicht, Sportförderung): keine Entscheidung zu dieser Vorschrift gefunden. Zitiert wird nur VwGH 84/03/0354 (Lebensjahr, Strafmündigkeit), ein Entscheidungstext, der die Regel des Geburtstags stützt.
 
 ## Befunde
 

@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, Steiermärkisches Landessportgesetz 2015, Gesetzesnummer 20001257, Gesamtfassung am
 31. Dezember 2026.
-Fassung: § 3 (`LST40018960`).
+Fassung: § 3 (`LST40018960`), Gesetzesnummer 20001257.
 
 ## Geltungsbeginn
 
@@ -18,7 +18,7 @@ ist nicht modelliert.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 3 im Modell (Stand der Abfrage: siehe PR-Text).
+Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehrer, Schischulenverordnung, Wintersportarten, Landessportgesetz, Helmpflicht, Sportförderung): keine Entscheidung zu dieser Vorschrift gefunden. Zitiert wird nur VwGH 84/03/0354 (Lebensjahr, Strafmündigkeit), ein Entscheidungstext, der die Regel des Geburtstags stützt.
 
 ## Befunde
 

@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Verordnung K-SSchV, Gesetzesnummer 20000696, Gesamtfassung am 31. Dezember 2026.
-Fassung: § 22 (`LKT40018496`).
+Fassung: § 22 (`LKT40018496`), Gesetzesnummer 20000696.
 
 ## Geltungsbeginn
 
@@ -17,7 +17,7 @@ Tag ist die Befugnis nicht gerechnet: `fassungGiltAm` gibt dafür `offen` aus. D
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 22 im Modell (Stand der Abfrage: siehe PR-Text).
+Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehrer, Schischulenverordnung, Wintersportarten, Landessportgesetz, Helmpflicht, Sportförderung): keine Entscheidung zu dieser Vorschrift gefunden. Zitiert wird nur VwGH 84/03/0354 (Lebensjahr, Strafmündigkeit), ein Entscheidungstext, der die Regel des Geburtstags stützt.
 
 ## Befunde
 

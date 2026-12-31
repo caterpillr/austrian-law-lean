@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Wien, Unterweisung in Wintersportarten, Gesetzesnummer 20000195, Gesamtfassung am 31. Dezember 2026.
 Fassung: § 1 (`LWI40003694`), § 2 (`LWI40003695`), § 10 (`LWI40003697`), § 11 (`LWI40003698`), § 12 (`LWI40003699`),
 § 13 (`LWI40003700`), § 14 (`LWI40003701`), § 15 (`LWI40003702`), § 16 (`LWI40003703`), § 17 (`LWI40003704`),
-§ 18 (`LWI40003705`), § 20 (`LWI40003707`), § 24 (`LWI40003711`).
+§ 18 (`LWI40003705`), § 20 (`LWI40003707`), § 24 (`LWI40003711`), Gesetzesnummer 20000195.
 
 ## Geltungsbeginn
 
@@ -19,7 +19,7 @@ ebenso). Frühere Fassungen des Gesetzes sind nicht modelliert; ein Zeitpunkt vo
 
 ## Rechtsprechung
 
-Keine Entscheidung zu diesem Gesetz im Modell (Stand der Abfrage: siehe PR-Text).
+Abfrage im RIS am 31. Dezember 2026 (Vwgh, LVwG, VfGH, OGH; Stichworte Schilehrer, Schischulenverordnung, Wintersportarten, Landessportgesetz, Helmpflicht, Sportförderung): keine Entscheidung zu dieser Vorschrift gefunden. Zitiert wird nur VwGH 84/03/0354 (Lebensjahr, Strafmündigkeit), ein Entscheidungstext, der die Regel des Geburtstags stützt.
 
 ## Befunde
 
