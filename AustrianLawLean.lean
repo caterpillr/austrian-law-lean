@@ -2665,6 +2665,7 @@ import AustrianLawLean.Fragen.BeitragsschuldenUndHaftung
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.BergsportSalzburg
+import AustrianLawLean.Fragen.BergsportTirolAusbildung
 import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
@@ -7178,10 +7179,15 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBergwachtG.Befugnisse
 import AustrianLawLean.TirBergwachtG.Bestellung
+import AustrianLawLean.TirBSFG.Aufsicht
+import AustrianLawLean.TirBSFG.Aufsichtsorgane
+import AustrianLawLean.TirBSFG.Ausbildung
 import AustrianLawLean.TirBSFG.Befugnis
 import AustrianLawLean.TirBSFG.Befugnisse
 import AustrianLawLean.TirBSFG.Fortbildung
 import AustrianLawLean.TirBSFG.Strafen
+import AustrianLawLean.TirBSFG.Verband
+import AustrianLawLean.TirBSFG.Verleihung
 import AustrianLawLean.TirBWG.Bienenstand
 import AustrianLawLean.TirBWG.Strafen
 import AustrianLawLean.TirBWG.Wanderung

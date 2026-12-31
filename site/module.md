@@ -5990,9 +5990,14 @@
 | [`TirAWG/Tarif.lean`](AustrianLawLean/TirAWG/Tarif.lean) | § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde` |
 | [`TirBergwachtG/Befugnisse.lean`](AustrianLawLean/TirBergwachtG/Befugnisse.lean) | §§ 5, 24, 28 Tir. Bergwachtgesetz 2003 | `vorlaeufigeSicherheitErmaechtigung`, `sicherheitFrei`, `barauslagenGeltendmachen`, `amtsAufhebungMoeglich` |
 | [`TirBergwachtG/Bestellung.lean`](AustrianLawLean/TirBergwachtG/Bestellung.lean) | §§ 2, 8 Tir. Bergwachtgesetz 2003 | `bergwaechterVoraussetzungen`, `verzichtWirksam`, `dienstpruefungRechtzeitig` |
+| [`TirBSFG/Aufsicht.lean`](AustrianLawLean/TirBSFG/Aufsicht.lean) | §§ 30 Abs 2, 36 Tiroler Bergsportführergesetz (Aufsicht über den Verband, Fristen) | `wahlanfechtung_zwei_wochen`, `aufhebung_fristgerecht_oder_spaet` |
+| [`TirBSFG/Aufsichtsorgane.lean`](AustrianLawLean/TirBSFG/Aufsichtsorgane.lean) | §§ 25k bis 25n Tiroler Bergsportführergesetz (Kontrolle, Aufsichtsorgane) | `pruefung_kein_wegfallgrund`, `parteistellung_organ_nicht_bei_litd` |
+| [`TirBSFG/Ausbildung.lean`](AustrianLawLean/TirBSFG/Ausbildung.lean) | §§ 10, 11, 18, 19, 23, 24, 25e bis 25i Tiroler Bergsportführergesetz (Lehrgänge, Prüfungen, Kommissionen) | `attest_nur_bergwander_entbehrlich`, `nachsicht_hilft_nur_dem_anwaerter` |
 | [`TirBSFG/Befugnisse.lean`](AustrianLawLean/TirBSFG/Befugnisse.lean) | §§ 2a, 13, 14, 15, 25a, 25d, 25j Tiroler Bergsportführergesetz | `ab65_grenze`, `drittstaat_ohne_niederlassung` |
 | [`TirBSFG/Fortbildung.lean`](AustrianLawLean/TirBSFG/Fortbildung.lean) | §§ 9, 13, 17, 22, 25, 25c, 25j Tiroler Bergsportführergesetz | `entzug_ab_dem_dritten`, `ab65_je_beruf` |
 | [`TirBSFG/Strafen.lean`](AustrianLawLean/TirBSFG/Strafen.lean) | §§ 35, 37 Tiroler Bergsportführergesetz | `disziplin_grenzen`, `disziplin_verjaehrt_nach_drei_jahren` |
+| [`TirBSFG/Verband.lean`](AustrianLawLean/TirBSFG/Verband.lean) | §§ 26, 29 bis 33 Tiroler Bergsportführergesetz (Verbandsmitgliedschaft, Beschlüsse, Organe) | `umlauf_schweigen_lehnt_ab`, `rechnungspruefer_nicht_enthebbar` |
+| [`TirBSFG/Verleihung.lean`](AustrianLawLean/TirBSFG/Verleihung.lean) | §§ 16, 21, 25b, 38 Abs 2 und 3 Tiroler Bergsportführergesetz (Verleihung Bergwanderführer, Schluchtenführer, Sportkletterlehrer) | `alte_pruefung_nur_bergwander`, `alte_bergwanderpruefung_ohne_winter` |
 | [`TirBWG/Bienenstand.lean`](AustrianLawLean/TirBWG/Bienenstand.lean) | §§ 3, 4, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_stand_mono`, `tirol_altbestand_sechzig` |
 | [`TirBWG/Strafen.lean`](AustrianLawLean/TirBWG/Strafen.lean) | § 12 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_strafrahmen` |
 | [`TirBWG/Wanderung.lean`](AustrianLawLean/TirBWG/Wanderung.lean) | §§ 5, 6, 7 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_pflichten_maengel`, `tirol_raubbienen` |
