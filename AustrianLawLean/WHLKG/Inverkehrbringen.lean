@@ -221,7 +221,7 @@ def noxOelHundertstel (tabellenwert stickstoff : Nat) : Nat :=
 /-- § 4: der für den Nachweis maßgebliche Grenzwert in Hundertstel mg/MJ (bei der Rußzahl Hundertstel); `none` = keiner.
 Automatisch beschickte Festbrennstoffgeräte dürfen beim Teillastnachweis den CO-Wert um 50 % überschreiten, Durchlauferhitzer,
 Vorratswasserheizer und Raumheizgeräte mit atmosphärischem Gasbrenner den NOx-Wert um 100 %.
-@key 20000505/p4/s1 -/
+@key 20000505/p4 -/
 def grenzeHundertstel (k : Klasse) (g : Parameter) (l : Last) (z : Zusatz) : Option Nat :=
   (tabelle k g).map fun w =>
     match k, g, l with
@@ -249,7 +249,8 @@ inductive Urteil where
 
 /-- § 3 Abs 1 mit § 4: ein Messwert (Zehntel mg/MJ) am Betriebspunkt `l` für ein Gerät mit `p` Zehntel kW, in Verkehr gebracht
 am `stichtag`. `union` = eine Durchführungsmaßnahme nach § 11b erfasst das Gerät.
-@key 20000505/p3/abs1 -/
+@key 20000505/p3/abs1
+@nicht-modelliert 20000505/p3/abs2: Vorlage von Unterlagen und Auskünften auf Verlangen, ohne Frist und Betrag -/
 def emission (stichtag : Datum) (union : Wertung) (k : Klasse) (g : Parameter) (l : Last) (p : Nat) (z : Zusatz)
     (messwert : Nat) : Urteil :=
   if 4000 < p then .keineKleinfeuerung
@@ -402,7 +403,7 @@ inductive Anforderung where
 
 /-- § 5: die Anforderung für eine Zeile, die Nennwärmeleistung `p` in Zehntel kW und den Betriebspunkt. Bei Z 1 bis 4 gilt derselbe
 Wert für Nennlast und Teillast, bei Z 5 gibt es eigene Werte bei Teillast von 30 %.
-@key 20000505/p5/s1 -/
+@key 20000505/p5 -/
 def anforderung (g : Geraet) (p : Nat) (l : Last) : Anforderung :=
   match g with
   | .herdFossil => .fest 730
@@ -594,7 +595,12 @@ structure Puffer where
 Die Schranke „unter 50 kW“ liest das Modell nur auf automatisch beschickte Geräte.
 @key 20000505/p10/abs1/z6
 @key 20000505/p11/abs1/z10
-@key 20000505/p11/abs2 -/
+@key 20000505/p11/abs2
+@nicht-modelliert 20000505/p10/abs2: Inhalt der Angaben bei wesentlichen Bauteilen
+@nicht-modelliert 20000505/p10/abs3: Aufbewahrung für die Dauer des Betriebs, ohne Zahl
+@nicht-modelliert 20000505/p11/abs3: entfallen
+@nicht-modelliert 20000505/p11/abs4: entfallen
+@nicht-modelliert 20000505/p11/abs5: entfallen -/
 def hinweisPuffer (a : Puffer) (o : Ort) : Wertung :=
   let erfasst := a.handbeschickt || (a.automatisch && decide (a.p < 500))
   let grund : Wertung :=
@@ -635,7 +641,11 @@ inductive Haltepflicht where
   deriving DecidableEq, Repr
 
 /-- § 11d Abs 4 Satz 1: zehn Jahre nach Herstellung des letzten Exemplars zur Einsicht bereithalten. Am zehnten Jahrestag noch ja.
-@key 20000505/p11d/abs4/satz1 -/
+@key 20000505/p11d/abs4/satz1
+@nicht-modelliert 20000505/p11d/abs1: Pflicht zur Konformitätsbewertung nach Unionsrecht
+@nicht-modelliert 20000505/p11d/abs2: Veröffentlichung einer Bewertung durch die Behörde
+@nicht-modelliert 20000505/p11d/abs3: Vermutung für Managementsysteme nach Unionsrecht
+@nicht-modelliert 20000505/p11d/abs5: Amtssprache der Unterlagen -/
 def bereithalten (letzteHerstellung tag : Datum) : Haltepflicht :=
   if Datum.lt tag beginnFassung2017 then .offen
   else if Datum.le tag (Datum.plusJahre letzteHerstellung 10) then .besteht
@@ -674,7 +684,15 @@ theorem vorlage_fruehjahr_2020 :
 letzten Kleinfeuerung zur Einsicht bereit. Der Jahrestag zählt noch. Die Vorlagefrist des Satzes 2 (zehn Arbeitstage) ist nicht
 modelliert.
 @key 20000505/p11f/abs2/satz1
-@nicht-modelliert 20000505/p11f/abs2/satz2: zehn Arbeitstage nach Eingang eines Antrags, Zählung der Arbeitstage nicht geregelt -/
+@nicht-modelliert 20000505/p11f/abs2/satz2: zehn Arbeitstage nach Eingang eines Antrags, Zählung der Arbeitstage nicht geregelt
+@nicht-modelliert 20000505/p11f/abs1: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs3: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs4: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs5: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs6: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs7: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs8: Pflichten zur Energiekennzeichnung nach Unionsrecht
+@nicht-modelliert 20000505/p11f/abs9: Pflichten zur Energiekennzeichnung nach Unionsrecht -/
 def bereithaltenEtikett (letzteHerstellung tag : Datum) : Haltepflicht :=
   if Datum.lt tag beginnFassung2017 then .offen
   else if Datum.le tag (Datum.plusJahre letzteHerstellung 5) then .besteht

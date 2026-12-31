@@ -119,7 +119,9 @@ def einfachePruefung (stichtag : Datum) (w : Pruefer) (pruefnummer : Bool) : Wer
 
 /-- § 27 Abs 2: Umfassende Überprüfung (§ 22): amtliche Sachverständige, sonst wer § 34 Emissionsschutzgesetz für
 Kesselanlagen 2013 erfüllt.
-@key 20000505/p27/abs2 -/
+@key 20000505/p27/abs2
+@nicht-modelliert 20000505/p27/abs3: Einsatz von Arbeitnehmerinnen und Arbeitnehmern als Prüforgane, Verantwortung des Unternehmens
+@nicht-modelliert 20000505/p27/abs4: Kenntnisgebiete der Prüforgane, ohne Maß -/
 def umfassendePruefung (stichtag : Datum) (w : Pruefer) (erfuellt34 : Wertung) : Wertung :=
   if Datum.lt stichtag beginnGesetz then .offen
   else match w with
@@ -143,7 +145,9 @@ inductive Befaehigung where
 /-- § 31 Abs 1 bis 3: fachkundige Person. `kenntnisseAbs2` = Kenntnisse des Gesetzes und der Kälte- und Klimatechnik.
 @key 20000505/p31/abs1
 @key 20000505/p31/abs2
-@key 20000505/p31/abs3/satz1 -/
+@key 20000505/p31/abs3/satz1
+@nicht-modelliert 20000505/p31/abs4: fehlende Gleichwertigkeit bei Ziviltechnik-Qualifikationen
+@nicht-modelliert 20000505/p31/abs5: Verfahren nach dem Ziviltechnikergesetz -/
 def fachkundig (stichtag : Datum) (b : Befaehigung) (kenntnisseAbs2 : Wertung) : Wertung :=
   if Datum.lt stichtag beginnFassung31 then .offen
   else match b with
@@ -297,7 +301,10 @@ theorem entzug_pflicht :
 
 /-- § 28 Abs 9: Die Behörde **kann** bei festgestellten Verstößen nach einer Frist zur Behebung entziehen, wenn das nicht
 unverhältnismäßig ist: Voraussetzungen der Befugnis, keine Pflicht.
-@key 20000505/p28/abs9 -/
+@key 20000505/p28/abs9
+@nicht-modelliert 20000505/p28/abs2: Anerkennung der Prüfberechtigungen anderer Bundesländer
+@nicht-modelliert 20000505/p28/abs8: Vorlage von Unterlagen auf Verlangen
+@nicht-modelliert 20000505/p28/abs11: Eintragung und Streichung im Verzeichnis -/
 def entzugAufZeitZulaessig (verstoss : Wertung) (fristEingeraeumt : Bool) (verhaeltnismaessig : Wertung) : Wertung :=
   Wertung.und (.ofBool fristEingeraeumt) (Wertung.und verstoss verhaeltnismaessig)
 
