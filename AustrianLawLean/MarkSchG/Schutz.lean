@@ -939,7 +939,8 @@ def zaehlt (antrag : Nat) (alle : List Benutzung) (b : Benutzung) : Bool :=
 /-- § 33a Abs 1: Die Marke kann gelöscht werden, soweit sie innerhalb der letzten fünf Jahre vor dem
     Antrag nicht ernsthaft benutzt wurde, es sei denn, der Markeninhaber kann die Nichtbenutzung
     rechtfertigen (Parameter `gerechtfertigt`). Bei `nachKenntnisVorbereitet = false` (Voreinstellung)
-    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3).
+    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3). **Setzt voraus, dass die Schonfrist vorbei ist:** Die fünf
+    Jahre beginnen erst nach der Widerspruchsfrist oder dem Widerspruchsverfahren (§ 33a Abs 1a und 1b, gerechnet in `MarkSchG.Verfall`).
     @key 10002180/p33a/abs1 -/
 def loeschbarWegenNichtbenutzung (antrag : Nat) (benutzungen : List Benutzung)
     (gerechtfertigt : Bool) : Bool :=

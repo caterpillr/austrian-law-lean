@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.MarkSchG.Schutzdauer
+import AustrianLawLean.MarkSchG.Verfall
 
 /-!
 # Widerspruch gegen eine Markenregistrierung (§§ 29a bis 29c MSchG)
@@ -86,9 +87,16 @@ für die mündliche Verhandlung und 661 Euro je Antrag an die Nichtigkeitsabteil
 Widerspruch gibt es nur gegen seit dem 1. Juli 2010 veröffentlichte Marken (§ 77b Abs 1); die heutige Fassung von § 29a Abs 1 gilt seit dem
 14. Jänner 2019 (§ 81c Abs 1), für frühere Veröffentlichungen antwortet das Modul offen.
 
+## Spannungen
+
+* § 29b Abs 3 Satz 1 verlangt den Nachweis, wenn der Widerspruch auf eine „seit mehr als fünf Jahren registrierte Marke“ gestützt ist; § 33a Abs 1a und Art 16 und
+  44 Richtlinie (EU) 2015/2436 zählen erst ab dem Ende des Widerspruchsverfahrens. Im Zwischenraum ist `benutzungsnachweisNoetig` offen.
+
 ## Zweifel
 
-* Ob das Ende der Widerspruchsfrist am Wochenende verschoben wird, ist offen.
+* Für die Widerspruchsfrist und die Frist des § 29b Abs 3 Satz 3 wird Art 5 EuFrÜb angewendet (die Regel des Projekts für materielle
+  Fristen); ob er beim Karfreitag verschiebt, ist offen.
+* § 29b Abs 3a: Bei einem weiteren Antrag sind beide Lesarten gerechnet (sechs Monate ab dem ersten Antrag oder insgesamt).
 * Internationale Marken: Ob die drei Monate ab dem Ersten am letzten Tag des dritten Monats oder am Ersten des vierten enden, ist offen.
 
 ## Nicht modelliert
@@ -108,20 +116,21 @@ Widerspruch gibt es nur gegen seit dem 1. Juli 2010 veröffentlichte Marken (§ 
 * @nicht-modelliert 10002180/p29c/abs1: Leitung der mündlichen Verhandlung und Protokoll: Verfahrensablauf ohne prüfbare Rechtsfolge
 * @nicht-modelliert 10002180/p29c/abs2: Verweis auf das Gebührenanspruchsgesetz für Zeugen und Sachverständige, eigenes Gesetz
 * @nicht-modelliert 10002180/p29c/abs3/satz1: Eintragung des Fristbeginns ins Register; der Beginn ist Eingabe von `Verfall.schonfristBeginn`
-* @nicht-modelliert 10002180/p29c/abs3/satz2: Ruhensanzeige als Beendigung; in `Verfall.schonfristBeginn` als Eingabe `widerspruchErledigt` beschrieben
+* @nicht-modelliert 10002180/p29c/abs3/satz2: Ruhensanzeige als Beendigung; in `Verfall.schonfristBeginn` als Eingabe `Widerspruchsstand.erledigt` beschrieben
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29a, 29b, 29c MSchG 1970, §§ 23, 28 PAG, OGH RS0134135 | `widerspruchsfrist_beispiele`, `widerspruchsfrist_international_beispiele`, `recht_und_einbringung_beispiele`, `verfahren_im_widerspruch_beispiele`
+-- Modultabelle: §§ 29a, 29b, 29c MSchG 1970, §§ 23, 28 PAG, OGH RS0134135 | `marken_widerspruchsfrist_beispiele`, `widerspruchsfrist_international_beispiele`, `recht_und_einbringung_beispiele`, `verfahren_im_widerspruch_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Widerspruch
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
-open AustrianLawLean.Grundlagen.Fristende (Ende fristendeAvg33 rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 open AustrianLawLean.MarkSchG.Schutzdauer (letzterTagMonat)
+open AustrianLawLean.MarkSchG.Verfall (schonfristVorbei)
 
 /-- Beginn der heutigen Fassung von § 29a Abs 1 (§ 81c Abs 1). -/
 def neuesWiderspruchsrecht : Datum := ⟨2019, 1, 14⟩
@@ -140,28 +149,32 @@ private def Fristlage.aus : Wertung → Fristlage
   | .nein => .verspaetet
   | .offen => .offen
 
+/-- Das Ende einer in Monaten bemessenen Frist vor der Rechtsabteilung nach Art 5 EuFrÜb: Samstag, Sonntag und Feiertag verschieben auf
+    den nächsten Werktag, beim Karfreitag ist es offen. -/
+def monatsfristEnde (rechnerisch : Datum) : Ende := Regel.art5.ende (argKalender .offen) rechnerisch.toTag
+
 /-- § 29a Abs 1 Satz 1 und Abs 3 Satz 1: Drei Monate ab dem Tag der Veröffentlichung der Registrierung; der Widerspruch muss spätestens am
-    letzten Tag eingelangt sein. Fällt das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist offen, ob es sich
-    verschiebt. Veröffentlichungen vor dem 14. Jänner 2019 bleiben offen (andere Fassung).
+    letzten Tag eingelangt sein. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, gilt der nächste Werktag (Art 5 EuFrÜb), beim
+    Karfreitag offen. Veröffentlichungen vor dem 14. Jänner 2019 bleiben offen (andere Fassung).
     @key 10002180/p29a/abs1/satz1
     @key 10002180/p29a/abs3/satz1 -/
 def widerspruchsfrist (veroeffentlicht eingelangt : Datum) : Fristlage :=
   if Datum.lt veroeffentlicht neuesWiderspruchsrecht then .offen
   else if Datum.lt eingelangt veroeffentlicht then .zuFrueh
-  else Fristlage.aus (rechtzeitigMitOderOhneVerschiebung (veroeffentlicht.plusMonate 3) eingelangt)
+  else Fristlage.aus ((monatsfristEnde (veroeffentlicht.plusMonate 3)).rechtzeitig eingelangt.toTag)
 
 /-- § 29a Abs 2: Bei internationalen Marken tritt das Veröffentlichungsblatt der WIPO an die Stelle; die Frist beginnt am Ersten des Monats
     nach dem Ausgabemonat (`jahr`, `monat`). Ob sie am letzten Tag des dritten Monats oder erst am Ersten des vierten endet, ist offen
-    (Lesart), dazu das Wochenende.
+    (Lesart); auf beide Enden wird Art 5 EuFrÜb angewendet.
     @key 10002180/p29a/abs2/satz1
     @key 10002180/p29a/abs2/satz2 -/
 def widerspruchsfristInternational (jahr monat : Nat) (eingelangt : Datum) : Fristlage :=
   let beginn : Datum := Datum.plusMonate ⟨jahr, monat, 1⟩ 1
   let frueh := letzterTagMonat (beginn.plusMonate 2)
-  let spaet := fristendeAvg33 (beginn.plusMonate 3)
+  let spaet := beginn.plusMonate 3
   if Datum.lt beginn neuesWiderspruchsrecht || monat == 0 || 12 < monat then .offen
   else if Datum.lt eingelangt beginn then .zuFrueh
-  else Fristlage.aus ((Ende.aus frueh.toTag spaet.toTag).rechtzeitig eingelangt.toTag)
+  else Fristlage.aus ((Ende.aus (monatsfristEnde frueh).frueh (monatsfristEnde spaet).spaet).rechtzeitig eingelangt.toTag)
 
 /-- Worauf jemand einen Widerspruch stützen will. -/
 inductive Recht where
@@ -180,7 +193,9 @@ inductive Recht where
   deriving DecidableEq, Repr
 
 /-- § 29a Abs 1 Satz 2, Abs 1a: Taugt das Recht für einen Widerspruch? Nur ältere Marken, notorisch bekannte Marken und
-    Herkunftsangaben; mehrere Rechte nur, wenn sie demselben Inhaber gehören (`gleicherInhaber`, bei einem Recht `.ja`).
+    Herkunftsangaben; mehrere Rechte nur, wenn sie demselben Inhaber gehören (`gleicherInhaber`, bei einem Recht `.ja`). Geprüft wird nur
+    die Art des Rechts, nicht ob es älter ist oder ob Gleichheit, Verwechslungsgefahr oder Bekanntheit vorliegen (§ 30 Abs 1 und 2,
+    `Loeschung.Antrag30.grund`).
     @key 10002180/p29a/abs1/satz2
     @key 10002180/p29a/abs1a/satz1
     @key 10002180/p29a/abs1a/satz2
@@ -204,12 +219,16 @@ def widerspruchEingebracht (lage : Fristlage) (begruendet gebuehrInDerFrist : We
   | .fristgerecht => und begruendet gebuehrInDerFrist
   | .offen => und .offen (und begruendet gebuehrInDerFrist)
 
-/-- § 29b Abs 3 Satz 1: Muss der Widersprechende die Benutzung glaubhaft machen? Wenn seine Marke am Anmelde- oder Prioritätstag der
-    jüngeren seit mehr als fünf Jahren registriert war und der Inhaber es verlangt. Hier zählt die Registrierung, nicht die Schonfrist des
-    § 33a.
+/-- § 29b Abs 3 Satz 1: Muss der Widersprechende die Benutzung glaubhaft machen? Nur, wenn der Inhaber es in der Frist verlangt und die
+    Widerspruchsmarke am Anmelde- oder Prioritätstag der jüngeren seit mehr als fünf Jahren registriert war. Liegt da noch die Schonfrist
+    (`schonfristBeginn` nach `Verfall.schonfristBeginn`; `none`: Widerspruchsverfahren der älteren Marke läuft), ist es offen: Der Wortlaut
+    zählt ab der Registrierung, Art 16 und 44 Richtlinie (EU) 2015/2436 erst ab dem Ende des Widerspruchsverfahrens.
     @key 10002180/p29b/abs3/satz1 -/
-def benutzungsnachweisNoetig (registriertAm prioJuengere : Datum) (verlangt : Bool) : Bool :=
-  verlangt && Datum.lt (registriertAm.plusJahre 5) prioJuengere
+def benutzungsnachweisNoetig (registriertAm prioJuengere : Datum) (schonfristBeginn : Option Datum) (verlangtInDerFrist : Bool) : Wertung :=
+  if !verlangtInDerFrist || !Datum.lt (registriertAm.plusJahre 5) prioJuengere then .nein
+  else match schonfristBeginn with
+  | none => .offen
+  | some b => if schonfristVorbei b prioJuengere = .ja then .ja else .offen
 
 /-- § 29b Abs 1 und 3: Wird die Marke aufgehoben? Ohne Äußerung des Inhabers in der Frist antragsgemäß (Abs 1 Satz 3). Mit Äußerung,
     wenn der Widerspruchsgrund besteht und, falls ein Nachweis nötig ist, die Benutzung glaubhaft ist (nur für die benutzten Waren,
@@ -218,22 +237,36 @@ def benutzungsnachweisNoetig (registriertAm prioJuengere : Datum) (verlangt : Bo
     @key 10002180/p29b/abs1/satz2
     @key 10002180/p29b/abs1/satz3
     @key 10002180/p29b/abs3/satz4 -/
-def widerspruchErfolg (aeusserungInDerFrist grundBesteht : Wertung) (nachweisNoetig : Bool) (glaubhaft : Wertung) : Wertung :=
-  oder (nicht aeusserungInDerFrist) (und grundBesteht (if nachweisNoetig then glaubhaft else .ja))
+def widerspruchErfolg (aeusserungInDerFrist grundBesteht nachweisNoetig glaubhaft : Wertung) : Wertung :=
+  oder (nicht aeusserungInDerFrist) (und grundBesteht (oder (nicht nachweisNoetig) glaubhaft))
 
 /-- § 29b Abs 3 Satz 3: Muss das Verfahren unterbrochen werden, weil der Inhaber gegen die Widerspruchsmarke einen Verfallsantrag
     gestellt hat? Binnen zwei Monaten ab Zustellung der Unterlagen (spätere Unterlagen verlängern nicht, RW0001009) und in angemessener
-    Frist nachgewiesen (`nachgewiesen`).
+    Frist nachgewiesen (`nachgewiesen`). Ein Antrag vor der Zustellung der Unterlagen ist offen: Der Satz nennt nur das Ende der Frist.
     @key 10002180/p29b/abs3/satz3 -/
 def zwingendeUnterbrechung (zugestellt antragAm : Datum) (nachgewiesen : Wertung) : Wertung :=
-  und (rechtzeitigMitOderOhneVerschiebung (zugestellt.plusMonate 2) antragAm) nachgewiesen
+  if Datum.lt antragAm zugestellt then und .offen nachgewiesen
+  else und ((monatsfristEnde (zugestellt.plusMonate 2)).rechtzeitig antragAm.toTag) nachgewiesen
 
-/-- § 29b Abs 3a: Ende der Frist für eine gütliche Einigung: auf gemeinsamen Antrag vor Ablauf der Äußerungs- oder Stellungnahmefrist,
-    höchstens sechs Monate ab dem Antrag; die offenen Fristen enden gleichzeitig. Sonst `none` (dieser Absatz gibt dann nichts).
+/-- § 29b Abs 3a: Ende der Frist für eine gütliche Einigung (frühestes und spätestes): auf gemeinsamen Antrag vor Ablauf der Äußerungs-
+    oder Stellungnahmefrist, „insgesamt maximal sechs Monaten ab dem Antragszeitpunkt“; die offenen Fristen enden gleichzeitig. `frueher`:
+    Tag des ersten Antrags und die damals gewährten Monate. Bei einem weiteren Antrag sagt das Gesetz nicht, ob die sechs Monate ab dem
+    ersten Antrag laufen oder ob insgesamt sechs Monate gewährt werden können: beide Lesarten. Sonst `none` (dieser Absatz gibt dann
+    nichts).
     @key 10002180/p29b/abs3a/satz1
     @key 10002180/p29b/abs3a/satz2 -/
-def einigungsfristBis (antragAm : Datum) (gemeinsam vorFristablauf : Bool) (monate : Nat) : Option Datum :=
-  if gemeinsam && vorFristablauf then some (antragAm.plusMonate (min monate 6)) else none
+def einigungsfristBis (antragAm : Datum) (gemeinsam vorFristablauf : Bool) (monate : Nat) (frueher : Option (Datum × Nat)) :
+    Option (Datum × Datum) :=
+  if !(gemeinsam && vorFristablauf) then none
+  else match frueher with
+  | none => some (antragAm.plusMonate (min monate 6), antragAm.plusMonate (min monate 6))
+  | some (erster, gewaehrt) =>
+    if 6 ≤ gewaehrt then none
+    else
+      let gesamt := antragAm.plusMonate (min monate (6 - gewaehrt))
+      let abErstem := if Datum.lt (erster.plusMonate 6) (antragAm.plusMonate monate) then erster.plusMonate 6
+        else antragAm.plusMonate monate
+      some (if Datum.lt gesamt abErstem then (gesamt, abErstem) else (abErstem, gesamt))
 
 /-- § 29b Abs 6: Ereignisse während eines Widerspruchsverfahrens. -/
 inductive Ereignis where
@@ -276,13 +309,14 @@ def nichtigkeitsantragCent (marken : Nat) : Nat := 32000 * marken + 34100
     @key 20003819/p28/abs1/z1 -/
 def muendlicheVerhandlungCent : Nat := 21900
 
-/-- Veröffentlicht am 20. Jänner 2027: letzter Tag 20. April 2027; am 20. Februar 2027 (Samstag) endet die Frist der Veröffentlichung
-    vom 20. November 2026 erst vielleicht am 22. Februar. -/
-theorem widerspruchsfrist_beispiele :
+/-- Veröffentlicht am 20. Jänner 2027: letzter Tag 20. April 2027; die Frist der Veröffentlichung vom 20. November 2026 endet am Montag,
+    22. Februar 2027; fällt das Ende auf den Karfreitag (26. März 2027), ist der folgende Dienstag offen. -/
+theorem marken_widerspruchsfrist_beispiele :
     widerspruchsfrist ⟨2027, 1, 20⟩ ⟨2027, 4, 20⟩ = .fristgerecht ∧ widerspruchsfrist ⟨2027, 1, 20⟩ ⟨2027, 4, 21⟩ = .verspaetet ∧
     widerspruchsfrist ⟨2027, 1, 20⟩ ⟨2027, 1, 20⟩ = .fristgerecht ∧ widerspruchsfrist ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .zuFrueh ∧
-    widerspruchsfrist ⟨2026, 11, 20⟩ ⟨2027, 2, 20⟩ = .fristgerecht ∧ widerspruchsfrist ⟨2026, 11, 20⟩ ⟨2027, 2, 22⟩ = .offen ∧
-    widerspruchsfrist ⟨2026, 11, 20⟩ ⟨2027, 2, 23⟩ = .verspaetet ∧
+    widerspruchsfrist ⟨2026, 11, 20⟩ ⟨2027, 2, 22⟩ = .fristgerecht ∧ widerspruchsfrist ⟨2026, 11, 20⟩ ⟨2027, 2, 23⟩ = .verspaetet ∧
+    widerspruchsfrist ⟨2026, 12, 26⟩ ⟨2027, 3, 26⟩ = .fristgerecht ∧ widerspruchsfrist ⟨2026, 12, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    widerspruchsfrist ⟨2026, 12, 26⟩ ⟨2027, 3, 31⟩ = .verspaetet ∧
     widerspruchsfrist ⟨2019, 1, 13⟩ ⟨2019, 1, 20⟩ = .offen ∧ widerspruchsfrist ⟨2019, 1, 14⟩ ⟨2019, 1, 20⟩ = .fristgerecht := by
   decide +kernel
 
@@ -306,24 +340,39 @@ theorem recht_und_einbringung_beispiele :
     widerspruchEingebracht .zuFrueh .ja .ja = .offen := by decide
 
 theorem verfahren_im_widerspruch_beispiele :
-    benutzungsnachweisNoetig ⟨2020, 5, 4⟩ ⟨2025, 5, 4⟩ true = false ∧ benutzungsnachweisNoetig ⟨2020, 5, 4⟩ ⟨2025, 5, 5⟩ true = true ∧
-    benutzungsnachweisNoetig ⟨2010, 1, 1⟩ ⟨2025, 5, 5⟩ false = false ∧
-    widerspruchErfolg .nein .nein true .nein = .ja ∧ widerspruchErfolg .ja .nein false .ja = .nein ∧
-    widerspruchErfolg .ja .ja false .nein = .ja ∧ widerspruchErfolg .ja .ja true .nein = .nein ∧
-    widerspruchErfolg .ja .ja true .ja = .ja ∧ widerspruchErfolg .offen .ja true .ja = .ja ∧
-    widerspruchErfolg .offen .nein false .ja = .offen ∧
+    benutzungsnachweisNoetig ⟨2020, 5, 4⟩ ⟨2025, 5, 4⟩ (some ⟨2020, 8, 4⟩) true = .nein ∧
+    benutzungsnachweisNoetig ⟨2020, 5, 4⟩ ⟨2025, 5, 5⟩ (some ⟨2020, 8, 4⟩) true = .offen ∧
+    benutzungsnachweisNoetig ⟨2020, 5, 4⟩ ⟨2025, 8, 4⟩ (some ⟨2020, 8, 4⟩) true = .offen ∧
+    benutzungsnachweisNoetig ⟨2020, 5, 4⟩ ⟨2025, 8, 5⟩ (some ⟨2020, 8, 4⟩) true = .ja ∧
+    benutzungsnachweisNoetig ⟨2010, 1, 1⟩ ⟨2025, 5, 5⟩ none true = .offen ∧
+    benutzungsnachweisNoetig ⟨2010, 1, 1⟩ ⟨2025, 5, 5⟩ (some ⟨2010, 4, 1⟩) false = .nein ∧
+    widerspruchErfolg .nein .nein .ja .nein = .ja ∧ widerspruchErfolg .ja .nein .nein .ja = .nein ∧
+    widerspruchErfolg .ja .ja .nein .nein = .ja ∧ widerspruchErfolg .ja .ja .ja .nein = .nein ∧
+    widerspruchErfolg .ja .ja .ja .ja = .ja ∧ widerspruchErfolg .ja .ja .offen .ja = .ja ∧
+    widerspruchErfolg .ja .ja .offen .nein = .offen ∧ widerspruchErfolg .offen .ja .ja .ja = .ja ∧
+    widerspruchErfolg .offen .nein .nein .ja = .offen ∧
     zwingendeUnterbrechung ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ .ja = .ja ∧ zwingendeUnterbrechung ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ .ja = .nein ∧
+    zwingendeUnterbrechung ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ .ja = .ja ∧ zwingendeUnterbrechung ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ .ja = .offen ∧
+    zwingendeUnterbrechung ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ .nein = .nein ∧
     zwingendeUnterbrechung ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ .nein = .nein := by decide +kernel
 
 theorem einigung_und_erledigung_beispiele :
-    einigungsfristBis ⟨2027, 1, 4⟩ true true 6 = some ⟨2027, 7, 4⟩ ∧ einigungsfristBis ⟨2027, 1, 4⟩ true true 9 = some ⟨2027, 7, 4⟩ ∧
-    einigungsfristBis ⟨2027, 1, 4⟩ true true 2 = some ⟨2027, 3, 4⟩ ∧ einigungsfristBis ⟨2027, 1, 4⟩ false true 6 = none ∧
-    einigungsfristBis ⟨2027, 1, 4⟩ true false 6 = none ∧
+    einigungsfristBis ⟨2027, 1, 4⟩ true true 6 none = some (⟨2027, 7, 4⟩, ⟨2027, 7, 4⟩) ∧
+    einigungsfristBis ⟨2027, 1, 4⟩ true true 9 none = some (⟨2027, 7, 4⟩, ⟨2027, 7, 4⟩) ∧
+    einigungsfristBis ⟨2027, 1, 4⟩ true true 2 none = some (⟨2027, 3, 4⟩, ⟨2027, 3, 4⟩) ∧
+    einigungsfristBis ⟨2027, 1, 4⟩ false true 6 none = none ∧ einigungsfristBis ⟨2027, 1, 4⟩ true false 6 none = none ∧
+    einigungsfristBis ⟨2027, 5, 4⟩ true true 4 (some (⟨2027, 1, 4⟩, 4)) = some (⟨2027, 7, 4⟩, ⟨2027, 7, 4⟩) ∧
+    einigungsfristBis ⟨2027, 3, 4⟩ true true 4 (some (⟨2027, 1, 4⟩, 2)) = some (⟨2027, 7, 4⟩, ⟨2027, 7, 4⟩) ∧
+    einigungsfristBis ⟨2027, 7, 4⟩ true true 2 (some (⟨2027, 1, 4⟩, 2)) = some (⟨2027, 7, 4⟩, ⟨2027, 9, 4⟩) ∧
+    einigungsfristBis ⟨2027, 2, 4⟩ true true 2 (some (⟨2027, 1, 4⟩, 5)) = some (⟨2027, 3, 4⟩, ⟨2027, 4, 4⟩) ∧
+    einigungsfristBis ⟨2027, 2, 4⟩ true true 2 (some (⟨2027, 1, 4⟩, 6)) = none ∧
+    einigungsfristBis ⟨2027, 5, 4⟩ true true 3 (some (⟨2027, 1, 4⟩, 1)) = some (⟨2027, 7, 4⟩, ⟨2027, 8, 4⟩) ∧
+    einigungsfristBis ⟨2027, 4, 20⟩ true true 2 (some (⟨2027, 1, 4⟩, 1)) = some (⟨2027, 6, 20⟩, ⟨2027, 6, 20⟩) ∧
     widerspruchErledigt .angegriffeneNichtig = .ja ∧ widerspruchErledigt .aelteresRechtFaelltWeg = .ja ∧
     widerspruchErledigt .angegriffeneRechtskraeftigAufgehobenOderVerweigert = .ja ∧
     widerspruchErledigt .angegriffeneFuerDieZukunftGeloescht = .offen ∧
     muendlicheVerhandlung true .nein = .ja ∧ muendlicheVerhandlung false .nein = .nein ∧ muendlicheVerhandlung false .ja = .ja ∧
     widerspruchsgebuehrCent = 23000 ∧ nichtigkeitsantragCent 1 = 66100 ∧ nichtigkeitsantragCent 2 = 98100 ∧
-    muendlicheVerhandlungCent = 21900 := by decide
+    muendlicheVerhandlungCent = 21900 := by decide +kernel
 
 end AustrianLawLean.MarkSchG.Widerspruch

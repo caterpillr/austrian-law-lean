@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.MarkSchG.Verfall
+import AustrianLawLean.Grundlagen.DatumOrdnung
 
 /-!
 # Löschung einer Marke aus älteren Rechten und aus Amtsgründen (§§ 29, 30 bis 33 MSchG)
@@ -72,20 +73,28 @@ sind als solche genannt. Nicht abgefragt: VwGH und VfGH.
 * **RS0105390:** »In einem Löschungsverfahren nach dieser Gesetzesstelle ist bei der Beurteilung der tatsächlichen und rechtlichen Eintragungsvoraussetzung immer auf den Prioritätszeitpunkt der angefochtenen Marke abzustellen. Veröff: ÖBl 1981,40 (mit Anmerkung von Barger)«
 * **RS0105420:** »Im Löschungsverfahren ist bei der Frage der Täuschungsgefahr ebenso wie bei der Frage der Verkehrsgeltung auf den Zeitpunkt der Entscheidung erster Instanz abzustellen. Veröff: ÖBl 1972,147 (zustimmend Schönherr)«
 * **RS0115896:** »Dass ein Markeninhaber bei Anmeldung seiner Marke allenfalls gegen einen Vertrag verstoßen hat, kann nur von seinem Vertragspartner, nicht aber von einem Dritten geltend gemacht werden.«
-* Im Volltext gelesen: **34R145/15s** (OLG Wien, § 32: Der Markeninhaber, der das Zeichen früher als Unternehmenskennzeichen führte,
-  muss die Löschung nicht dulden; Verkehrsbekanntheit ist dafür nicht nötig; OGH 4 Ob 103/16z hat den außerordentlichen Revisionsrekurs
-  zurückgewiesen).
+* Im Volltext gelesen: **34R145/15s** (OLG Wien, § 32: Führte der Markeninhaber das Zeichen früher als der Antragsteller als
+  Unternehmenskennzeichen, wird der Antrag abgewiesen; Verkehrsbekanntheit ist dafür nicht nötig; OGH 4 Ob 103/16z hat den
+  außerordentlichen Revisionsrekurs zurückgewiesen) und **33R105/25s** (OLG Wien 2025, § 32: ein ausländisches Unternehmen muss seine
+  Bezeichnung vor dem Prioritätstag in Österreich in Gebrauch genommen haben).
+* EuGH **C-482/09** (Budějovický Budvar), Rn 54 und 58: Die Frist der Duldung beginnt nicht vor der Eintragung der jüngeren Marke; der
+  Inhaber der älteren Marke muss von Eintragung und Benutzung wissen (zur Richtlinie 89/104; Rn 54 bis 59 gelesen).
 
 ## Geltung
 
 §§ 30, 30a, 32a bis 32c und 33 Abs 2 gelten in der heutigen Fassung seit dem 14. Jänner 2019 (§ 81c Abs 1); vorher eingereichte Anträge
-richten sich nach dem alten Recht (§ 77f Abs 1), dort offen. Ein Antrag aus § 33 gegen eine früher registrierte Marke kann nur auf §§ 1
-und 4 in der heutigen Fassung gestützt werden (§ 77f Abs 2).
+richten sich nach dem alten Recht (§ 77f Abs 1). `ausgang30`, `duldungsEinwand`, `nichtbenutzungsEinwand` und `mitGegenschrift` prüfen
+den Antragstag und antworten dort offen; die übrigen Funktionen haben keinen Antragstag, rechnen nur die heutige Fassung und sind für
+ältere Anträge nicht zu verwenden. Ein Antrag aus § 33 gegen eine früher registrierte Marke kann nur auf §§ 1 und 4 in der heutigen
+Fassung gestützt werden (§ 77f Abs 2).
 
 ## Spannungen
 
 * § 29b Abs 3 (Widerspruch) misst die fünf Jahre ab der Registrierung, § 30 Abs 6 ab der Schonfrist des § 33a, die drei Monate später
   beginnt. Dieselbe ältere Marke kann also im Widerspruch schon nachweispflichtig sein, im Löschungsverfahren noch nicht.
+
+* § 30 Abs 5 sagt „Anträge nach Abs. 1 oder 2 sind abzuweisen“, auch für den zweiten Fall (zu schwach für eine Verwechslungsgefahr).
+  Art 8 Buchst b Richtlinie (EU) 2015/2436 beschränkt diesen Fall auf Anträge wegen Verwechslungsgefahr. Das Modell folgt der Richtlinie.
 
 ## Zweifel
 
@@ -101,7 +110,7 @@ und 4 in der heutigen Fassung gestützt werden (§ 77f Abs 2).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 30, 30a, 31, 32, 32a bis 32c, 33 MSchG 1970 | `ausgang30_beispiele`, `agent_beispiele`, `nichtbenutzung_beispiele`, `uebrige_loeschungsgruende_beispiele`
+-- Modultabelle: §§ 29, 30, 30a, 31, 32, 32a bis 32c, 33 MSchG 1970, EuGH C-482/09 | `ausgang30_beispiele`, `duldung_nie_vor_fuenf_jahren_ab_eintragung`, `nichtbenutzung_beispiele`, `uebrige_loeschungsgruende_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Loeschung
 
@@ -122,26 +131,37 @@ def loeschungNach29 (antragDesInhabers nichtRechtzeitigErneuert sonstErloschen w
   if antragDesInhabers || nichtRechtzeitigErneuert || sonstErloschen || widerspruchRechtskraeftig || nichtigkeitRechtskraeftig
   then .ja else .offen
 
-/-- §§ 30 Abs 3, 31 Abs 2, 32 Abs 2: Greift der Einwand der fünfjährigen Duldung? `kenntnisSeit`: seit wann der Antragsteller die Benutzung
-    der jüngeren Marke kannte und hinnahm (`none`: nie). Er gilt nur für die benutzten Waren und nicht bei bösgläubiger Anmeldung. Am
-    fünften Jahrestag selbst offen.
+/-- Der spätere der beiden Tage. -/
+def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a
+
+/-- §§ 30 Abs 3, 31 Abs 2, 32 Abs 2 (sinngemäß §§ 32b, 32c): Greift der Einwand der fünfjährigen Duldung? Er gilt der Benutzung der
+    jüngeren eingetragenen Marke. `kenntnisSeit`: seit wann der Antragsteller von Eintragung und Benutzung dieser Marke wusste und die
+    Benutzung hinnahm (`none`: nie). Die fünf Jahre beginnen frühestens mit dem Tag der Eintragung `eintragungJuengere` (EuGH C-482/09,
+    Rn 54 und 58). Er gilt nur für die benutzten Waren und nicht bei bösgläubiger Anmeldung. Am fünften Jahrestag selbst offen; Anträge
+    vor dem 14. Jänner 2019 offen (altes Recht).
     @key 10002180/p30/abs3/satz1
     @key 10002180/p30/abs3/satz2 -/
-def duldungsEinwand (kenntnisSeit : Option Datum) (antrag : Datum) (boesglaeubig : Wertung) : Wertung :=
-  match kenntnisSeit with
+def duldungsEinwand (kenntnisSeit : Option Datum) (eintragungJuengere antrag : Datum) (boesglaeubig : Wertung) : Wertung :=
+  if Datum.lt antrag neueLoeschungAb then .offen
+  else match kenntnisSeit with
   | none => .nein
-  | some s => und (schonfristVorbei s antrag) (nicht boesglaeubig)
+  | some s => und (schonfristVorbei (spaeter s eintragungJuengere) antrag) (nicht boesglaeubig)
 
 /-- § 30 Abs 6: Greift der Einwand der Nichtbenutzung der älteren Marke? Erst wenn bei Antragstellung die Schonfrist der älteren Marke
-    (`beginn`, §§ 33a Abs 1a und 1b) vorbei ist. War sie schon am Anmelde- oder Prioritätstag der jüngeren Marke (`prioJuengere`) vorbei,
-    muss die ältere Marke auch in den fünf Jahren davor benutzt worden sein. „Benutzt“ umfasst hier auch berechtigte Gründe für die
-    Nichtbenutzung. Am Jahrestag der Schonfrist offen.
+    (`beginn` nach `Verfall.schonfristBeginn`, §§ 33a Abs 1a und 1b) vorbei ist; läuft ihr Widerspruchsverfahren noch (`none`), nicht.
+    War sie schon am Anmelde- oder Prioritätstag der jüngeren Marke (`prioJuengere`) vorbei, muss die ältere Marke auch in den fünf Jahren
+    davor benutzt worden sein. „Benutzt“ umfasst hier auch berechtigte Gründe für die Nichtbenutzung. Am Jahrestag der Schonfrist offen;
+    Anträge vor dem 14. Jänner 2019 offen.
     @key 10002180/p30/abs6/satz1
     @key 10002180/p30/abs6/satz2
     @key 10002180/p30/abs6/satz3 -/
-def nichtbenutzungsEinwand (beginn prioJuengere antrag : Datum) (benutztVorAntrag benutztVorPriorität : Wertung) : Wertung :=
-  und (schonfristVorbei beginn antrag)
-    (oder (nicht benutztVorAntrag) (und (schonfristVorbei beginn prioJuengere) (nicht benutztVorPriorität)))
+def nichtbenutzungsEinwand (beginn : Option Datum) (prioJuengere antrag : Datum) (benutztVorAntrag benutztVorPriorität : Wertung) :
+    Wertung :=
+  if Datum.lt antrag neueLoeschungAb then .offen
+  else match beginn with
+  | none => .nein
+  | some b => und (schonfristVorbei b antrag)
+      (oder (nicht benutztVorAntrag) (und (schonfristVorbei b prioJuengere) (nicht benutztVorPriorität)))
 
 /-- Die Voraussetzungen eines Löschungsantrags nach § 30 aus einer älteren Marke. -/
 structure Antrag30 where
@@ -161,9 +181,12 @@ structure Antrag30 where
   unlautereAusnutzung : Wertung
   /-- § 30 Abs 3: Ergebnis von `duldungsEinwand`. -/
   duldung : Wertung
-  /-- § 30 Abs 5: Die ältere Marke hatte am Anmelde- oder Prioritätstag der jüngeren keine hinreichende Unterscheidungskraft oder wäre
-      nach § 4 Abs 1 Z 3 bis 5 löschbar gewesen. -/
-  schwacheAeltereMarke : Wertung
+  /-- § 30 Abs 5, erster Fall: Die ältere Marke wäre am Anmelde- oder Prioritätstag der jüngeren nach § 4 Abs 1 Z 3 bis 5 löschbar
+      gewesen **und** hatte bis zu diesem Tag keine Unterscheidungskraft nach § 33 Abs 2 erworben. -/
+  ohneUnterscheidungskraft : Wertung
+  /-- § 30 Abs 5, zweiter Fall: Die ältere Marke hatte bis zu diesem Tag keine hinreichende Unterscheidungskraft erworben, um zu einer
+      Verwechslungsgefahr zu führen. Wirkt nur gegen diesen Grund. -/
+  zuSchwachFuerVerwechslung : Wertung
   /-- § 30 Abs 6: Ergebnis von `nichtbenutzungsEinwand`. -/
   unbenutzt : Wertung
   /-- § 39 Abs 1a: Der Markeninhaber hat die Einwände ausdrücklich und in der Frist für die Gegenschrift erhoben. -/
@@ -184,11 +207,18 @@ structure Antrag30 where
 def Antrag30.grund (a : Antrag30) : Wertung :=
   und a.frueherAngemeldet (oder (oder a.doppelteIdentitaet a.verwechslungsgefahr) (und a.bekannt a.unlautereAusnutzung))
 
-/-- § 30 Abs 3, 5 und 6 mit § 39 Abs 1a: Greift ein rechtzeitig erhobener Einwand?
-    @key 10002180/p30/abs5
+/-- § 30 Abs 3, 5 (erster Fall) und 6 mit § 39 Abs 1a: Greift ein rechtzeitig erhobener Einwand gegen den ganzen Antrag?
     @key 10002180/p39/abs1a/satz2 -/
 def Antrag30.einwand (a : Antrag30) : Wertung :=
-  if a.einwaendeRechtzeitig then oder a.duldung (oder a.schwacheAeltereMarke a.unbenutzt) else .nein
+  if a.einwaendeRechtzeitig then oder a.duldung (oder a.ohneUnterscheidungskraft a.unbenutzt) else .nein
+
+/-- § 30 Abs 5, zweiter Fall: Was vom Löschungsgrund bleibt. Der Einwand der zu schwachen älteren Marke nimmt nur die Verwechslungsgefahr
+    weg; Doppelidentität und Bekanntheitsschutz bleiben (Art 8 Buchst b Richtlinie (EU) 2015/2436).
+    @key 10002180/p30/abs5 -/
+def Antrag30.grundNachEinwand (a : Antrag30) : Wertung :=
+  let schwach : Wertung := if a.einwaendeRechtzeitig then a.zuSchwachFuerVerwechslung else .nein
+  und a.frueherAngemeldet
+    (oder (oder a.doppelteIdentitaet (und a.verwechslungsgefahr (nicht schwach))) (und a.bekannt a.unlautereAusnutzung))
 
 /-- Ausgang eines Löschungsantrags. -/
 inductive Ausgang where
@@ -205,18 +235,20 @@ inductive Ausgang where
     @key 10002180/p34a/abs2 -/
 def ausgang30 (a : Antrag30) : Ausgang :=
   if Datum.lt a.antrag neueLoeschungAb then .offen
-  else match a.grund, a.einwand, a.zugestimmt with
+  else match a.grundNachEinwand, a.einwand, a.zugestimmt with
   | .nein, _, _ => .abweisen
   | _, .ja, _ => .abweisen
   | .ja, .nein, .nein => if a.nurAnmeldung then .stattgebenVorbehaltlich else .stattgeben
   | _, _, _ => .offen
 
 /-- § 39 Abs 3 Satz 1 und 2: Ohne Gegenschrift in der Frist wird antragsgemäß gelöscht, übertragen oder die Ungültigkeit festgestellt,
-    auch wenn die Antragsmarke noch nicht registriert ist. Mit Gegenschrift gilt die Prüfung in der Sache (`sachausgang`).
+    auch wenn die Antragsmarke noch nicht registriert ist. Mit Gegenschrift gilt die Prüfung in der Sache (`sachausgang`). Auf vor dem
+    14. Jänner 2019 eingereichte Anträge ist § 39 in der früheren Fassung anzuwenden (§ 77f Abs 1 Satz 2): offen.
     @key 10002180/p39/abs3/satz1
     @key 10002180/p39/abs3/satz2 -/
-def mitGegenschrift (gegenschriftInDerFrist : Bool) (sachausgang : Ausgang) : Ausgang :=
-  if gegenschriftInDerFrist then sachausgang else .stattgeben
+def mitGegenschrift (antrag : Datum) (gegenschriftInDerFrist : Bool) (sachausgang : Ausgang) : Ausgang :=
+  if Datum.lt antrag neueLoeschungAb then .offen
+  else if gegenschriftInDerFrist then sachausgang else .stattgeben
 
 /-- Was bei einer Agentenmarke verfügt wird. -/
 inductive Verfuegung where
@@ -258,21 +290,39 @@ def loeschung31 (geltung gleichOderAehnlich inhaberMindestensSoLange nurOertlich
   let e := und geltung (und gleichOderAehnlich (und (nicht inhaberMindestensSoLange) (nicht duldung)))
   if e = .ja ∧ (nurOertlich ≠ .nein ∨ zugestimmt ≠ .nein) then .offen else e
 
-/-- § 32: Löschung aus Name, Firma oder besonderer Bezeichnung eines Unternehmens. `ohneZustimmung`: Die Bezeichnung (oder eine ähnliche)
-    wurde ohne Zustimmung als Marke oder Bestandteil registriert. `inhaberFruehereBenutzung`: Der Markeninhaber führte das Zeichen selbst
-    früher als Unternehmenskennzeichen; dann wird der Antrag abgewiesen (OLG Wien 34R145/15s, ohne Verkehrsbekanntheit).
+/-- § 32: Löschung aus Name, Firma oder besonderer Bezeichnung eines Unternehmens. `kennzeichenVorPriorität`: Der Antragsteller hat die
+    Bezeichnung schon vor dem Prioritätstag der Marke in Österreich geschäftlich in Gebrauch genommen (OLG Wien 33R105/25s, zu einem
+    ausländischen Unternehmen). `ohneZustimmung`: Die Bezeichnung (oder eine ähnliche) wurde ohne Zustimmung als Marke oder Bestandteil
+    registriert. `inhaberFruehereBenutzung`: Der Markeninhaber führte das Zeichen selbst früher als der Antragsteller als
+    Unternehmenskennzeichen; dann wird der Antrag abgewiesen (OLG Wien 34R145/15s, ohne Verkehrsbekanntheit).
     @key 10002180/p32/abs1
     @key 10002180/p32/abs2/satz1
     @key 10002180/p32/abs2/satz2 -/
-def loeschung32 (unternehmer ohneZustimmung verwechslungsgefahr inhaberFruehereBenutzung duldung : Wertung) : Wertung :=
-  und unternehmer (und ohneZustimmung (und verwechslungsgefahr (und (nicht inhaberFruehereBenutzung) (nicht duldung))))
+def loeschung32 (unternehmer kennzeichenVorPriorität ohneZustimmung verwechslungsgefahr inhaberFruehereBenutzung duldung : Wertung) :
+    Wertung :=
+  und unternehmer (und kennzeichenVorPriorität
+    (und ohneZustimmung (und verwechslungsgefahr (und (nicht inhaberFruehereBenutzung) (nicht duldung)))))
+
+/-- Stand des Antrags auf Eintragung der Ursprungsbezeichnung oder geografischen Angabe (§ 32a). -/
+inductive Angabestand where
+  | eingetragen
+  /-- Der Antrag läuft noch. -/
+  | beantragt
+  | abgelehnt
+  deriving DecidableEq, Repr
 
 /-- § 32a: Löschung aus einer Ursprungsbezeichnung oder geografischen Angabe: Der Antragsteller darf die jüngere Marke untersagen, und
-    der Antrag auf Eintragung der Angabe wurde vor dem Anmelde- oder Prioritätstag der Marke gestellt.
+    der Antrag auf Eintragung der Angabe wurde vor dem Anmelde- oder Prioritätstag der Marke gestellt, „vorbehaltlich deren späterer
+    Eintragung“. Ohne Eintragung wird nur vorbehaltlich stattgegeben, nach Ablehnung nicht.
     @key 10002180/p32a/t1 -/
-def loeschung32a (darfUntersagen : Wertung) (antragDerAngabe prioMarke : Datum) (zugestimmt : Wertung) : Wertung :=
-  if Datum.lt antragDerAngabe prioMarke then (if darfUntersagen = .ja ∧ zugestimmt ≠ .nein then .offen else darfUntersagen)
-  else .nein
+def loeschung32a (darfUntersagen : Wertung) (antragDerAngabe prioMarke : Datum) (stand : Angabestand) (zugestimmt : Wertung) : Ausgang :=
+  if Datum.lt antragDerAngabe prioMarke then
+    match darfUntersagen, stand with
+    | .nein, _ => .abweisen
+    | _, .abgelehnt => .abweisen
+    | .offen, _ => .offen
+    | .ja, s => if zugestimmt ≠ .nein then .offen else if s = .beantragt then .stattgebenVorbehaltlich else .stattgeben
+  else .abweisen
 
 /-- §§ 32b und 32c: Wer aus dem Urheberrecht (§§ 81, 84 Abs 2 UrhG) oder dem Musterschutz (§ 34 MuSchG) die Benutzung der Marke
     untersagen kann, kann die Löschung beantragen; die Duldung nach § 31 Abs 2 gilt sinngemäß.
@@ -307,17 +357,67 @@ theorem von_amts_und_duldung_beispiele :
     loeschungNach29 false false false false false = .offen ∧ loeschungNach29 true false false false false = .ja ∧
     loeschungNach29 false true false false false = .ja ∧ loeschungNach29 false false true false false = .ja ∧
     loeschungNach29 false false false true false = .ja ∧ loeschungNach29 false false false false true = .ja ∧
-    duldungsEinwand none ⟨2027, 1, 4⟩ .nein = .nein ∧ duldungsEinwand (some ⟨2022, 1, 3⟩) ⟨2027, 1, 4⟩ .nein = .ja ∧
-    duldungsEinwand (some ⟨2022, 1, 4⟩) ⟨2027, 1, 4⟩ .nein = .offen ∧ duldungsEinwand (some ⟨2022, 1, 5⟩) ⟨2027, 1, 4⟩ .nein = .nein ∧
-    duldungsEinwand (some ⟨2020, 1, 1⟩) ⟨2027, 1, 4⟩ .ja = .nein := by decide
+    duldungsEinwand none ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .nein = .nein ∧
+    duldungsEinwand (some ⟨2022, 1, 3⟩) ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .nein = .ja ∧
+    duldungsEinwand (some ⟨2022, 1, 4⟩) ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .nein = .offen ∧
+    duldungsEinwand (some ⟨2022, 1, 5⟩) ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .nein = .nein ∧
+    duldungsEinwand (some ⟨2015, 1, 1⟩) ⟨2025, 1, 1⟩ ⟨2027, 1, 4⟩ .nein = .nein ∧
+    duldungsEinwand (some ⟨2015, 1, 1⟩) ⟨2022, 1, 3⟩ ⟨2027, 1, 4⟩ .nein = .ja ∧
+    duldungsEinwand (some ⟨2015, 1, 1⟩) ⟨2022, 1, 4⟩ ⟨2027, 1, 4⟩ .nein = .offen ∧
+    duldungsEinwand (some ⟨2010, 1, 1⟩) ⟨2010, 1, 1⟩ ⟨2019, 1, 13⟩ .nein = .offen ∧
+    duldungsEinwand (some ⟨2010, 1, 1⟩) ⟨2010, 1, 1⟩ ⟨2019, 1, 14⟩ .nein = .ja ∧
+    duldungsEinwand (some ⟨2020, 1, 1⟩) ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .ja = .nein := by decide
+
+/-- § 30 Abs 3: Vor dem Ablauf von fünf Jahren ab der Eintragung der jüngeren Marke greift der Einwand nie, gleich seit wann der
+    Antragsteller Kenntnis hat. -/
+theorem duldung_nie_vor_fuenf_jahren_ab_eintragung (s : Option Datum) (e antrag : Datum) (b : Wertung) (he : e.gueltig = true)
+    (hs : ∀ d, s = some d → d.gueltig = true) (ha : antrag.gueltig = true) (h1600 : 1600 ≤ e.jahr)
+    (h : antrag.toTag < (e.plusJahre 5).toTag) : duldungsEinwand s e antrag b ≠ .ja := by
+  unfold duldungsEinwand
+  split
+  · simp
+  cases s with
+  | none => simp
+  | some d =>
+    have hd := hs d rfl
+    have hsp : (spaeter d e).gueltig = true ∧ Datum.le e (spaeter d e) = true := by
+      unfold spaeter
+      split
+      · exact ⟨he, by simp [Datum.le]⟩
+      · rename_i hlt
+        refine ⟨hd, ?_⟩
+        simp only [Datum.lt, Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hlt ⊢
+        omega
+    have hm : (e.plusJahre 5).toTag ≤ ((spaeter d e).plusJahre 5).toTag :=
+      Datum.plusMonate_mono e (spaeter d e) 60 he hsp.1 h1600 hsp.2
+    have hg : ((spaeter d e).plusJahre 5).gueltig = true := (Datum.plusMonate_klemmt _ 60 hsp.1).1
+    have hjahr : 1600 ≤ ((spaeter d e).plusJahre 5).jahr := by
+      have hle := hsp.2
+      simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hle
+      simp only [Datum.plusJahre, Datum.plusMonate]
+      omega
+    have h1 : Datum.lt ((spaeter d e).plusJahre 5) antrag = false := by
+      cases hl : Datum.lt ((spaeter d e).plusJahre 5) antrag
+      · rfl
+      · have := Datum.toTag_lt _ _ hg ha hjahr hl
+        omega
+    have h2 : antrag ≠ (spaeter d e).plusJahre 5 := by
+      intro heq
+      rw [heq] at h
+      omega
+    simp only [schonfristVorbei, h1, h2, Bool.false_eq_true, ite_false]
+    cases b <;> simp [und]
 
 /-- § 30 Abs 6: War die Schonfrist der älteren Marke schon am Prioritätstag der jüngeren vorbei, braucht es auch die Benutzung davor. -/
 theorem nichtbenutzung_beispiele :
-    nichtbenutzungsEinwand ⟨2015, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .ja = .nein ∧
-    nichtbenutzungsEinwand ⟨2015, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .nein = .ja ∧
-    nichtbenutzungsEinwand ⟨2015, 1, 1⟩ ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .nein = .nein ∧
-    nichtbenutzungsEinwand ⟨2015, 1, 1⟩ ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja = .ja ∧
-    nichtbenutzungsEinwand ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = .nein := by decide
+    nichtbenutzungsEinwand (some ⟨2015, 1, 1⟩) ⟨2024, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .ja = .nein ∧
+    nichtbenutzungsEinwand (some ⟨2015, 1, 1⟩) ⟨2024, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .nein = .ja ∧
+    nichtbenutzungsEinwand (some ⟨2015, 1, 1⟩) ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .nein = .nein ∧
+    nichtbenutzungsEinwand (some ⟨2015, 1, 1⟩) ⟨2019, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja = .ja ∧
+    nichtbenutzungsEinwand (some ⟨2024, 1, 1⟩) ⟨2025, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = .nein ∧
+    nichtbenutzungsEinwand none ⟨2024, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = .nein ∧
+    nichtbenutzungsEinwand (some ⟨2010, 1, 1⟩) ⟨2018, 1, 1⟩ ⟨2019, 1, 13⟩ .nein .nein = .offen ∧
+    nichtbenutzungsEinwand (some ⟨2010, 1, 1⟩) ⟨2018, 1, 1⟩ ⟨2019, 1, 14⟩ .nein .nein = .ja := by decide
 
 private def klar : Antrag30 where
   antrag := ⟨2027, 1, 4⟩
@@ -327,7 +427,8 @@ private def klar : Antrag30 where
   bekannt := .nein
   unlautereAusnutzung := .nein
   duldung := .nein
-  schwacheAeltereMarke := .nein
+  ohneUnterscheidungskraft := .nein
+  zuSchwachFuerVerwechslung := .nein
   unbenutzt := .nein
   einwaendeRechtzeitig := true
   zugestimmt := .nein
@@ -340,14 +441,22 @@ theorem ausgang30_beispiele :
     ausgang30 { klar with doppelteIdentitaet := .nein, verwechslungsgefahr := .ja } = .stattgeben ∧
     ausgang30 { klar with doppelteIdentitaet := .nein, bekannt := .ja, unlautereAusnutzung := .ja } = .stattgeben ∧
     ausgang30 { klar with doppelteIdentitaet := .nein, bekannt := .ja } = .abweisen ∧
-    ausgang30 { klar with duldung := .ja } = .abweisen ∧ ausgang30 { klar with schwacheAeltereMarke := .ja } = .abweisen ∧
+    ausgang30 { klar with duldung := .ja } = .abweisen ∧ ausgang30 { klar with ohneUnterscheidungskraft := .ja } = .abweisen ∧
+    ausgang30 { klar with zuSchwachFuerVerwechslung := .ja } = .stattgeben ∧
+    ausgang30 { klar with doppelteIdentitaet := .nein, verwechslungsgefahr := .ja, zuSchwachFuerVerwechslung := .ja } = .abweisen ∧
+    ausgang30 { klar with
+      doppelteIdentitaet := .nein, verwechslungsgefahr := .ja, zuSchwachFuerVerwechslung := .ja, einwaendeRechtzeitig := false } = .stattgeben ∧
+    ausgang30 { klar with doppelteIdentitaet := .nein, verwechslungsgefahr := .ja, zuSchwachFuerVerwechslung := .offen } = .offen ∧
+    ausgang30 { klar with
+      doppelteIdentitaet := .nein, verwechslungsgefahr := .ja, bekannt := .ja, unlautereAusnutzung := .ja, zuSchwachFuerVerwechslung := .ja } = .stattgeben ∧
     ausgang30 { klar with unbenutzt := .ja } = .abweisen ∧
     ausgang30 { klar with unbenutzt := .ja, einwaendeRechtzeitig := false } = .stattgeben ∧
     ausgang30 { klar with duldung := .offen } = .offen ∧ ausgang30 { klar with zugestimmt := .ja } = .offen ∧
     ausgang30 { klar with antrag := ⟨2019, 1, 13⟩ } = .offen ∧ ausgang30 { klar with antrag := ⟨2019, 1, 14⟩ } = .stattgeben ∧
-    mitGegenschrift false .abweisen = .stattgeben ∧ mitGegenschrift true .abweisen = .abweisen := by decide
+    mitGegenschrift ⟨2027, 1, 4⟩ false .abweisen = .stattgeben ∧ mitGegenschrift ⟨2027, 1, 4⟩ true .abweisen = .abweisen ∧
+    mitGegenschrift ⟨2019, 1, 13⟩ false .abweisen = .offen ∧ mitGegenschrift ⟨2019, 1, 14⟩ false .abweisen = .stattgeben := by decide
 
-theorem agent_beispiele :
+theorem agentenmarke_beispiele :
     agentenGrund .ja .ja .ja .nein .nein = .ja ∧ agentenGrund .nein .ja .ja .nein .nein = .nein ∧
     agentenGrund .ja .nein .ja .nein .nein = .nein ∧ agentenGrund .ja .ja .nein .nein .nein = .nein ∧
     agentenGrund .ja .ja .ja .ja .nein = .nein ∧ agentenGrund .ja .ja .ja .nein .ja = .nein ∧
@@ -361,13 +470,21 @@ theorem uebrige_loeschungsgruende_beispiele :
     loeschung31 .ja .nein .nein .nein .nein .nein = .nein ∧ loeschung31 .ja .ja .ja .nein .nein .nein = .nein ∧
     loeschung31 .ja .ja .nein .nein .ja .nein = .nein ∧ loeschung31 .ja .ja .nein .ja .nein .nein = .offen ∧
     loeschung31 .ja .ja .nein .nein .nein .ja = .offen ∧ loeschung31 .nein .ja .nein .ja .nein .nein = .nein ∧
-    loeschung32 .ja .ja .ja .nein .nein = .ja ∧ loeschung32 .nein .ja .ja .nein .nein = .nein ∧
-    loeschung32 .ja .nein .ja .nein .nein = .nein ∧ loeschung32 .ja .ja .nein .nein .nein = .nein ∧
-    loeschung32 .ja .ja .ja .ja .nein = .nein ∧ loeschung32 .ja .ja .ja .nein .ja = .nein := by decide
+    loeschung32 .ja .ja .ja .ja .nein .nein = .ja ∧ loeschung32 .nein .ja .ja .ja .nein .nein = .nein ∧
+    loeschung32 .ja .nein .ja .ja .nein .nein = .nein ∧ loeschung32 .ja .ja .nein .ja .nein .nein = .nein ∧
+    loeschung32 .ja .ja .ja .nein .nein .nein = .nein ∧ loeschung32 .ja .ja .ja .ja .ja .nein = .nein ∧
+    loeschung32 .ja .ja .ja .ja .nein .ja = .nein := by decide
 
 theorem herkunft_werk_und_amtsgrund_beispiele :
-    loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .nein = .ja ∧ loeschung32a .ja ⟨2020, 1, 2⟩ ⟨2020, 1, 2⟩ .nein = .nein ∧
-    loeschung32a .nein ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .ja = .nein ∧ loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .ja = .offen ∧
+    loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .eingetragen .nein = .stattgeben ∧
+    loeschung32a .ja ⟨2020, 1, 2⟩ ⟨2020, 1, 2⟩ .eingetragen .nein = .abweisen ∧
+    loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .beantragt .nein = .stattgebenVorbehaltlich ∧
+    loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .abgelehnt .nein = .abweisen ∧
+    loeschung32a .nein ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .eingetragen .ja = .abweisen ∧
+    loeschung32a .offen ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .eingetragen .nein = .offen ∧
+    loeschung32a .offen ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .abgelehnt .nein = .abweisen ∧
+    loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .eingetragen .ja = .offen ∧
+    loeschung32a .ja ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .beantragt .offen = .offen ∧
     loeschungAusUnterlassungsanspruch .ja .nein .nein = .ja ∧ loeschungAusUnterlassungsanspruch .ja .ja .nein = .nein ∧
     loeschungAusUnterlassungsanspruch .nein .nein .ja = .nein ∧ loeschungAusUnterlassungsanspruch .ja .nein .ja = .offen ∧
     loeschung33 .heilbar .ja .nein = .ja ∧ loeschung33 .heilbar .ja .ja = .nein ∧ loeschung33 .heilbar .ja .offen = .offen ∧

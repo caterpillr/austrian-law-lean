@@ -124,6 +124,32 @@
         "AustrianLawLean/MarkSchG/Verfahren.lean"
       ],
       "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40059486",
+      "hash": "sha256:cd26a76e85e40d0c35adeaa29a249627793a469fe0465e52498f8423a8a3ff90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40152637",
+      "hash": "sha256:eac1bb7e2a684a612b70f7de24c8a3a9bc68207b6a742f570216b502a940896d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ]
     }
   ]
 }

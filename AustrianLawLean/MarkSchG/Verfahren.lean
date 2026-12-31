@@ -1,13 +1,14 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZPO.Fristberechnung125
 
 /-!
 # Behörden, Rechtsmittel, Kosten und Akteneinsicht (§§ 35 bis 43, 50 MSchG)
 
 Wer im Patentamt entscheidet, welches Rechtsmittel es in welcher Frist gibt, wer die Kosten trägt und wer in die Akten sehen darf.
 
-Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 35 (`NOR40252859`), § 36 (`NOR40252860`), § 37 (`NOR40152727`), § 38 (`NOR40152728`), § 39 (`NOR40252861`), § 40 (`NOR40152749`), § 41 (`NOR40152730`), § 42 (`NOR40152731`), § 43 (`NOR40152750`), § 50 (`NOR40203786`). Dazu aus dem Patentgesetz 1970 (PatG, Gesetzesnummer `10002181`): § 139 (`NOR40152634`), § 140 (`NOR40152635`), § 141 (`NOR40152636`), § 143 (`NOR40152638`).
+Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 35 (`NOR40252859`), § 36 (`NOR40252860`), § 37 (`NOR40152727`), § 38 (`NOR40152728`), § 39 (`NOR40252861`), § 40 (`NOR40152749`), § 41 (`NOR40152730`), § 42 (`NOR40152731`), § 43 (`NOR40152750`), § 50 (`NOR40203786`). Dazu aus dem Patentgesetz 1970 (PatG, Gesetzesnummer `10002181`): § 139 (`NOR40152634`), § 140 (`NOR40152635`), § 141 (`NOR40152636`), § 142 (`NOR40152637`), § 143 (`NOR40152638`), § 122 (`NOR40059486`); aus der Zivilprozessordnung (ZPO, Gesetzesnummer `10001699`): § 126 (`NOR40138482`), § 222 (`NOR40124564`), § 521 (`NOR40105052`); aus dem Außerstreitgesetz (AußStrG, Gesetzesnummer `20003047`): § 23 (`NOR40124990`).
 
 Zitate:
 * **§ 35 MSchG:**
@@ -77,6 +78,13 @@ Zitate:
   * § 50 Abs 6 Z 2: „die Mitteilungspflicht gemäß Art. 19 zweiter Satz DSGVO sowie“
   * § 50 Abs 6 Z 3: „das Recht auf Einschränkung der Verarbeitung gemäß Art. 18 und das Recht auf Widerspruch gemäß Art. 21 DSGVO, wobei die betroffenen Personen darüber in geeigneter Weise zu informieren sind.“
   * § 50 Abs 6 Schlussteil: „Das Recht auf Erhalt einer Kopie dieser Daten gemäß Art. 15 Abs. 3 DSGVO wird dadurch erfüllt, dass die betroffene Person Einsicht in das Markenregister oder in öffentlich zugängliche elektronische Informationsdienste des Patentamts nehmen kann.“
+* **§ 142 Abs 2 PatG:** „Gegen Unterbrechungsbeschlüsse, Beschlüsse, mit denen eine Berufung zurückgewiesen wird, Beschlüsse gemäß § 130 Abs. 2 sowie Beschlüsse über Ansprüche nach dem Gebührenanspruchsgesetz ist der Rekurs an das Oberlandesgericht Wien zulässig.“ „Beschlüsse des Berufungsgerichts können nach Maßgabe des § 519 ZPO beim Obersten Gerichtshof angefochten werden.“
+* **§ 142 Abs 3 PatG:** „Für das Rekursverfahren gelten die Bestimmungen der ZPO sinngemäß mit folgenden Besonderheiten:“
+* **§ 521 Abs 1 ZPO:** „Die Rekursfrist beträgt 14 Tage.“ „Richtet sich der Rekurs gegen einen Endbeschluss oder einen Aufhebungsbeschluss nach § 519 Abs. 1 Z 2, so beträgt die Rekursfrist jedoch vier Wochen.“
+* **§ 222 Abs 1 ZPO:** „Zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner werden die Notfristen im Berufungs- und Revisionsverfahren sowie im Rekurs- und Revisionsrekursverfahren gehemmt.“
+* **§ 126 Abs 2 ZPO:** „Fällt das Ende einer Frist auf einen Samstag, Sonntag, Feiertag oder Karfreitag, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen.“
+* **§ 23 Abs 1 AußStrG:** „Die Bestimmungen der Zivilprozessordnung über die Fristen, ausgenommen § 222 ZPO , sind sinngemäß anzuwenden.“
+* **§ 122 Abs 1 PatG:** „Über den Ersatz der Verfahrens- und Vertretungskosten ist, vorbehaltlich des Abs. 2 und des § 117, in sinngemäßer Anwendung der §§ 40 bis 55 ZPO zu entscheiden.“
 * **§ 139 Z 2 und 7 PatG:** „Die Rekursfrist und die Frist für die Rekursbeantwortung betragen zwei Monate; sie sind nicht verlängerbar.“ „Die Parteien haben die Kosten des Verfahrens selbst zu tragen.“
 * **§ 141 Abs 2 Z 2 PatG:** „Die Berufungsfrist und die Frist für die Berufungsbeantwortung betragen zwei Monate; sie sind nicht verlängerbar.“
 * **§ 143 Abs 2 Z 1 PatG:** „Die Revisionsfrist und die Frist für die Revisionsbeantwortung betragen zwei Monate; sie sind nicht verlängerbar.“
@@ -98,12 +106,20 @@ sind als solche genannt. Nicht abgefragt: VwGH und VfGH.
 ## Geltung
 
 §§ 35 bis 43 gelten in der zitierten Fassung; § 39 ist auf Anträge vor dem 14. Jänner 2019 nur in der früheren Fassung anzuwenden (§ 77f Abs 1).
+Die Fristen der §§ 139 bis 143 PatG stehen in der heutigen Fassung seit 2014; `rechtsmittelRechtzeitig` antwortet für ältere Zustellungen
+offen. `rechtsmittel`, `rechtsmittelfrist` und `fristregel` haben keinen Tag und rechnen nur die heutige Fassung.
 
 ## Zweifel
 
-* Rechtsmittelfrist am Wochenende: offen (§ 126 ZPO wird sinngemäß anzuwenden sein, nicht geprüft).
-* Für gesondert anfechtbare Beschlüsse der Nichtigkeitsabteilung nennt § 142 Abs 3 PatG keine Frist: offen.
-* Der Kostenersatz vor der Nichtigkeitsabteilung folgt aus dem Verweis auf § 122 PatG (nicht gelesen) und der Auskunft des Patentamts.
+* **Hemmung nach § 222 ZPO:** §§ 141 Abs 2, 142 Abs 3 und 143 Abs 2 PatG erklären die ZPO „sinngemäß“ für anwendbar und nennen die
+  Fristen „nicht verlängerbar“. Dass § 222 ZPO gilt und diese Fristen Notfristen sind (§ 128 Abs 1 ZPO: gesetzliche Fristen, deren
+  Verlängerung das Gesetz ausdrücklich untersagt), ist eine Lesart. Gesucht am 31. Dezember 2026 in Entscheidungstexten der Justiz:
+  „222 ZPO“ mit „Nichtigkeitsabteilung“ (5 Treffer, keiner zur Hemmung), „141 PatG“ mit „222 ZPO“ (3 Treffer, nur Patentnummern),
+  „Nichtigkeitsabteilung“ mit „Berufungsfrist“ und „Hemmung“ (keine). Darum ist zwischen dem Ende ohne und mit Hemmung alles offen.
+  Verlassen Sie sich nicht auf die Hemmung.
+* Vor der Rechtsabteilung gilt das Außerstreitgesetz: § 222 ZPO ist ausgenommen (§ 23 Abs 1 AußStrG), auch beim Revisionsrekurs.
+* Die Zurückweisung der Berufung ist mit 14 Tagen gerechnet; dass sie ein „Endbeschluss“ (§ 521 Abs 1 ZPO, vier Wochen) wäre, wird
+  nicht angenommen.
 
 ## Nicht modelliert
 
@@ -127,8 +143,6 @@ sind als solche genannt. Nicht abgefragt: VwGH und VfGH.
 * @nicht-modelliert 10002180/p39/abs1a/satz5: Äußerung im Vorverfahren: Verfahrensablauf
 * @nicht-modelliert 10002180/p39/abs1a/satz6: Mindestdauer richterlich gesetzter Fristen (ein Monat); die gesetzte Frist ist nicht Eingabe
 * @nicht-modelliert 10002180/p39/abs2: welche Entscheidungen der Vorsitzende allein trifft: Organisation der Behörde
-* @nicht-modelliert 10002180/p41/abs2/satz2: Anfechtung von Beschlüssen des Berufungsgerichts nach § 519 ZPO: eigene Zulassungsregeln
-* @nicht-modelliert 10002180/p41/abs3: Verweis auf das Rekursverfahren des § 142 Abs 3 PatG (Einbringungsstelle, Verbesserung)
 * @nicht-modelliert 10002180/p43/abs1: Verfahrenshilfe, Zustellung und Vertretung nach dem Patentgesetz, eigene Voraussetzungen
 * @nicht-modelliert 10002180/p43/abs2: Senatszusammensetzung beim Oberlandesgericht
 * @nicht-modelliert 10002180/p50/abs3: Beglaubigung auf Antrag, ohne Voraussetzung
@@ -137,6 +151,12 @@ sind als solche genannt. Nicht abgefragt: VwGH und VfGH.
 * @nicht-modelliert 10002180/p50/abs6/z2: Ausschluss der Mitteilungspflicht, Datenschutzrecht
 * @nicht-modelliert 10002180/p50/abs6/z3: Ausschluss von Einschränkung und Widerspruch, Datenschutzrecht
 * @nicht-modelliert 10002180/p50/abs6/s1: Erfüllung des Rechts auf Kopie durch Registereinsicht, Datenschutzrecht
+* @nicht-modelliert 10002181/p122/abs2: Kostenersatz bei Zurücknahme des Antrags; `Verfahren.kosten` rechnet nur die Verteilung nach dem Erfolg
+* @nicht-modelliert 10002181/p142/abs3/z1: Auslegung der Verweise in der Zivilprozessordnung: Verfahrensablauf
+* @nicht-modelliert 10002181/p142/abs3/z2: Einbringungsstelle der Rekurse: Verfahrensablauf
+* @nicht-modelliert 10002181/p142/abs3/z3/satz1: Verbesserung mangelhafter Rekurse: die gesetzte Frist ist keine Eingabe
+* @nicht-modelliert 10002181/p142/abs3/z3/satz2: Wirkung der Verbesserung: die gesetzte Frist ist keine Eingabe
+* @nicht-modelliert 10002181/p142/abs3/z4: Zustellung der Rekursentscheidung: Verfahrensablauf
 * @nicht-modelliert 10002181/p139/t1: Verweis auf das Außerstreitgesetz für das Rekursverfahren, eigenes Gesetz
 * @nicht-modelliert 10002181/p139/z1: Auslegung der Verweise im Außerstreitgesetz: Verfahrensablauf
 * @nicht-modelliert 10002181/p139/z3: Neuerungsbeschränkung im Rekurs; ob Vorbringen neu ist, ist eine Frage des Einzelfalls
@@ -157,14 +177,16 @@ sind als solche genannt. Nicht abgefragt: VwGH und VfGH.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 35 bis 43, 50 MSchG 1970, §§ 139 bis 143 PatG | `zustaendigkeit_und_rechtsmittel_beispiele`, `rechtsmittelfrist_beispiele`, `einsicht_beispiele`
+-- Modultabelle: §§ 35 bis 43, 50 MSchG 1970, §§ 139 bis 143 PatG | `zustaendigkeit_und_rechtsmittel_beispiele`, `frist_ohne_hemmung_beispiele`, `frist_mit_hemmung_beispiele`, `frist_offen_beispiele`, `markenakten_einsicht_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Verfahren
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
+open AustrianLawLean.ZPO.Fristberechnung125 (hemmungsende)
+open AustrianLawLean.AVG.Fristen (Tag)
 
 /-- Womit man sich an das Patentamt wendet. -/
 inductive Antragsart where
@@ -206,12 +228,16 @@ inductive Entscheidung where
   | vorbereitendeVerfuegungNichtigkeit
   /-- Beschluss im Vorverfahren oder in der Verhandlung. -/
   | verfahrensbeschlussNichtigkeit
-  /-- Unterbrechungsbeschluss, Zurückweisung der Berufung, Wiedereinsetzung (§ 130 Abs 2 PatG), Gebührenanspruchsgesetz. -/
+  /-- Unterbrechungsbeschluss, Zurückweisung der Berufung, Gebührenanspruchsgesetz (§ 142 Abs 2 PatG). -/
   | gesondertAnfechtbarNichtigkeit
+  /-- Beschluss über die Wiedereinsetzung (§ 130 Abs 2 PatG). -/
+  | wiedereinsetzungNichtigkeit
   /-- Beschluss des Oberlandesgerichts im Rekursverfahren gegen die Rechtsabteilung. -/
   | rekursentscheidungOLG
   /-- Urteil des Oberlandesgerichts als Berufungsgericht. -/
   | berufungsurteilOLG
+  /-- Das Berufungsgericht hebt das Urteil auf und erklärt den Rekurs an den Obersten Gerichtshof für zulässig (§ 519 Abs 1 Z 2 ZPO). -/
+  | aufhebungsbeschlussBerufungOLG
   deriving DecidableEq, Repr
 
 inductive Rechtsmittel where
@@ -219,6 +245,7 @@ inductive Rechtsmittel where
   | berufungAnOLG
   | revisionsrekursAnOGH
   | revisionAnOGH
+  | rekursAnOGH
   /-- Kein abgesondertes Rechtsmittel; nur mit der Berufung, soweit es die Endentscheidung beeinflusst hat. -/
   | nurMitBerufung
   | keines
@@ -233,18 +260,24 @@ inductive Rechtsmittel where
     @key 10002180/p41/abs1/satz1
     @key 10002180/p41/abs1/satz2
     @key 10002180/p41/abs2/satz1
+    @key 10002180/p41/abs2/satz2
     @key 10002180/p42/t1/satz1
     @key 10002181/p140/abs1
     @key 10002181/p141/abs1
+    @key 10002181/p142/abs1/satz1
+    @key 10002181/p142/abs1/satz2
+    @key 10002181/p142/abs2/satz1
+    @key 10002181/p142/abs2/satz2
     @key 10002181/p143/abs1 -/
 def rechtsmittel : Entscheidung → Rechtsmittel
   | .beschlussRechtsabteilung | .unterbrechungWiderspruch => .rekursAnOLG
   | .zwischenschrittRechtsabteilung | .vorbereitendeVerfuegungNichtigkeit => .keines
   | .endentscheidungNichtigkeit => .berufungAnOLG
-  | .kostenNichtigkeit | .gesondertAnfechtbarNichtigkeit => .rekursAnOLG
+  | .kostenNichtigkeit | .gesondertAnfechtbarNichtigkeit | .wiedereinsetzungNichtigkeit => .rekursAnOLG
   | .verfahrensbeschlussNichtigkeit => .nurMitBerufung
   | .rekursentscheidungOLG => .revisionsrekursAnOGH
   | .berufungsurteilOLG => .revisionAnOGH
+  | .aufhebungsbeschlussBerufungOLG => .rekursAnOGH
 
 /-- Dauer einer Rechtsmittelfrist. -/
 inductive Frist where
@@ -253,29 +286,67 @@ inductive Frist where
   deriving DecidableEq, Repr
 
 /-- §§ 139 Z 2, 140 Abs 2 Z 1, 141 Abs 2 Z 2, 143 Abs 2 Z 1 PatG (sinngemäß, §§ 37 Abs 3, 38, 40, 42): zwei Monate, nicht verlängerbar.
-    Ein Kostenrekurs im Nichtigkeitsverfahren: 14 Tage (RW0000832). Wo die Bestimmungen keine Frist nennen, `none`.
+    Rekurse im Nichtigkeitsverfahren richten sich nach der ZPO (§ 142 Abs 3 PatG, § 521 Abs 1 ZPO): 14 Tage (beim Kostenrekurs auch
+    RW0000832), gegen einen Aufhebungsbeschluss nach § 519 Abs 1 Z 2 ZPO vier Wochen. Wo es kein gesondertes Rechtsmittel gibt, `none`.
     @key 10002180/p37/abs3
     @key 10002180/p38/t1/satz2
     @key 10002180/p40/t1/satz2
+    @key 10002180/p41/abs3
     @key 10002180/p42/t1/satz2
     @key 10002181/p139/z2
     @key 10002181/p140/abs2/z1
     @key 10002181/p141/abs2/z2
+    @key 10002181/p142/abs3/satz1
     @key 10002181/p143/abs2/z1 -/
 def rechtsmittelfrist : Entscheidung → Option Frist
-  | .beschlussRechtsabteilung | .unterbrechungWiderspruch | .endentscheidungNichtigkeit | .rekursentscheidungOLG => some (.monate 2)
-  | .kostenNichtigkeit => some (.tage 14)
+  | .beschlussRechtsabteilung | .unterbrechungWiderspruch | .endentscheidungNichtigkeit | .rekursentscheidungOLG
   | .berufungsurteilOLG => some (.monate 2)
-  | _ => none
+  | .kostenNichtigkeit | .gesondertAnfechtbarNichtigkeit | .wiedereinsetzungNichtigkeit => some (.tage 14)
+  | .aufhebungsbeschlussBerufungOLG => some (.tage 28)
+  | .zwischenschrittRechtsabteilung | .vorbereitendeVerfuegungNichtigkeit | .verfahrensbeschlussNichtigkeit => none
 
-/-- Ist das Rechtsmittel rechtzeitig, wenn die Entscheidung am Tag `zugestellt` zugestellt wurde? Am Wochenende beide Lesarten, ohne Frist
-    im Gesetz offen; vor der Zustellung offen. -/
+/-- Wie das Ende einer Rechtsmittelfrist vom Sommer und vom Jahreswechsel abhängt. -/
+inductive Fristregel where
+  /-- Verfahren vor der Rechtsabteilung: Außerstreitgesetz, § 222 ZPO gilt nicht (§ 23 Abs 1 AußStrG). -/
+  | ohneHemmungAusserstreit
+  /-- Zivilprozessordnung, aber Wiedereinsetzung (§ 222 Abs 2 Z 9 ZPO). -/
+  | ohneHemmungZpo
+  /-- Zivilprozessordnung: § 222 ZPO hemmt Notfristen zwischen 15. Juli und 17. August sowie 24. Dezember und 6. Jänner. -/
+  | mitHemmung
+  deriving DecidableEq, Repr
+
+/-- Welche Fristregel für die Rechtsmittelfrist gilt (§ 23 Abs 1 AußStrG, §§ 141 Abs 2, 142 Abs 3, 143 Abs 2 PatG, § 222 ZPO). -/
+def fristregel : Entscheidung → Fristregel
+  | .beschlussRechtsabteilung | .unterbrechungWiderspruch | .rekursentscheidungOLG => .ohneHemmungAusserstreit
+  | .wiedereinsetzungNichtigkeit => .ohneHemmungZpo
+  | _ => .mitHemmung
+
+/-- Das Ende der Frist `f` nach der Zustellung am Tag `zugestellt`: am Samstag, Sonntag, Feiertag oder Karfreitag der nächste Werktag
+    (§ 126 Abs 2 ZPO). Bei `.mitHemmung` zwei Lesarten: ohne und mit Hemmung. Das PatG sagt nicht ausdrücklich, dass § 222 ZPO gilt. -/
+def fristende (r : Fristregel) (f : Frist) (zugestellt : Datum) : Ende :=
+  let rechnerisch : Tag := match f with
+    | .monate n => (zugestellt.plusMonate n).toTag
+    | .tage n => zugestellt.toTag + n
+  let k := argKalender .offen
+  let ohne := Regel.zpo126.ende k rechnerisch
+  match r with
+  | .mitHemmung => Ende.aus ohne.frueh (Regel.zpo126.ende k (hemmungsende zugestellt.toTag rechnerisch)).spaet
+  | _ => ohne
+
+/-- Seit diesem Tag gelten die zitierten Fristen des PatG. -/
+def neueRechtsmittelfristen : Datum := ⟨2014, 1, 1⟩
+
+/-- Ist das Rechtsmittel rechtzeitig, wenn die Entscheidung am Tag `zugestellt` zugestellt wurde? Wo die Hemmung das Ergebnis ändert,
+    offen: **Verlassen Sie sich nicht auf die Hemmung.** Offen auch: ohne Frist, vor der Zustellung, bei Zustellungen vor 2014 und wenn die
+    Frist in die Unterbrechung im Frühjahr 2020 reichen könnte. -/
 def rechtsmittelRechtzeitig (e : Entscheidung) (zugestellt eingebracht : Datum) : Wertung :=
-  if Datum.lt eingebracht zugestellt then .offen
+  if Datum.lt eingebracht zugestellt || Datum.lt zugestellt neueRechtsmittelfristen then .offen
   else match rechtsmittelfrist e with
-  | some (.monate n) => rechtzeitigMitOderOhneVerschiebung (zugestellt.plusMonate n) eingebracht
-  | some (.tage n) => rechtzeitigMitOderOhneVerschiebung (zugestellt.plusTage n) eingebracht
   | none => .offen
+  | some f =>
+    let ende := fristende (fristregel e) f zugestellt
+    if Datum.lt zugestellt ⟨2020, 5, 1⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ ende.spaet) then .offen
+    else ende.rechtzeitig eingebracht.toTag
 
 /-- Wer die Kosten trägt. -/
 inductive Kosten where
@@ -291,10 +362,12 @@ inductive Verfahrensart where
   deriving DecidableEq, Repr
 
 /-- § 29b Abs 7, §§ 139 Z 7 und 140 Abs 2 Z 3 PatG: Im Widerspruch und im Rekurs trägt jede Partei ihre Kosten selbst. Vor der
-    Nichtigkeitsabteilung zahlt die unterliegende Partei (§ 35 Abs 5 MSchG mit §§ 117 ff, 122 PatG, sinngemäß ZPO).
+    Nichtigkeitsabteilung zahlt grundsätzlich die unterliegende Partei (§ 35 Abs 5 MSchG mit § 122 Abs 1 PatG, sinngemäß §§ 40 bis 55 ZPO;
+    wer seinen Antrag zurücknimmt, ersetzt dem Gegner die Kosten, § 122 Abs 2; Ausnahme § 117).
     @key 10002180/p29b/abs7
     @key 10002180/p35/abs5
     @key 10002181/p139/z7
+    @key 10002181/p122/abs1
     @key 10002181/p140/abs2/z3 -/
 def kosten : Verfahrensart → Kosten
   | .widerspruch | .rekursGegenRechtsabteilung => .jedeSelbst
@@ -346,20 +419,68 @@ theorem zustaendigkeit_und_rechtsmittel_beispiele :
     rechtsmittel .zwischenschrittRechtsabteilung = .keines ∧ rechtsmittel .vorbereitendeVerfuegungNichtigkeit = .keines ∧
     rechtsmittel .endentscheidungNichtigkeit = .berufungAnOLG ∧ rechtsmittel .kostenNichtigkeit = .rekursAnOLG ∧
     rechtsmittel .gesondertAnfechtbarNichtigkeit = .rekursAnOLG ∧ rechtsmittel .verfahrensbeschlussNichtigkeit = .nurMitBerufung ∧
-    rechtsmittel .rekursentscheidungOLG = .revisionsrekursAnOGH ∧ rechtsmittel .berufungsurteilOLG = .revisionAnOGH := by decide
+    rechtsmittel .rekursentscheidungOLG = .revisionsrekursAnOGH ∧ rechtsmittel .berufungsurteilOLG = .revisionAnOGH ∧
+    rechtsmittel .wiedereinsetzungNichtigkeit = .rekursAnOLG ∧ rechtsmittel .aufhebungsbeschlussBerufungOLG = .rekursAnOGH := by decide
 
 theorem rechtsmittelfrist_beispiele :
     rechtsmittelfrist .beschlussRechtsabteilung = some (.monate 2) ∧ rechtsmittelfrist .unterbrechungWiderspruch = some (.monate 2) ∧
     rechtsmittelfrist .endentscheidungNichtigkeit = some (.monate 2) ∧ rechtsmittelfrist .rekursentscheidungOLG = some (.monate 2) ∧
     rechtsmittelfrist .berufungsurteilOLG = some (.monate 2) ∧ rechtsmittelfrist .kostenNichtigkeit = some (.tage 14) ∧
-    rechtsmittelfrist .gesondertAnfechtbarNichtigkeit = none ∧ rechtsmittelfrist .verfahrensbeschlussNichtigkeit = none ∧
+    rechtsmittelfrist .gesondertAnfechtbarNichtigkeit = some (.tage 14) ∧
+    rechtsmittelfrist .wiedereinsetzungNichtigkeit = some (.tage 14) ∧
+    rechtsmittelfrist .aufhebungsbeschlussBerufungOLG = some (.tage 28) ∧
+    rechtsmittelfrist .zwischenschrittRechtsabteilung = none ∧ rechtsmittelfrist .vorbereitendeVerfuegungNichtigkeit = none ∧
+    rechtsmittelfrist .verfahrensbeschlussNichtigkeit = none ∧
+    fristregel .beschlussRechtsabteilung = .ohneHemmungAusserstreit ∧ fristregel .unterbrechungWiderspruch = .ohneHemmungAusserstreit ∧
+    fristregel .rekursentscheidungOLG = .ohneHemmungAusserstreit ∧ fristregel .wiedereinsetzungNichtigkeit = .ohneHemmungZpo ∧
+    fristregel .endentscheidungNichtigkeit = .mitHemmung ∧ fristregel .kostenNichtigkeit = .mitHemmung ∧
+    fristregel .gesondertAnfechtbarNichtigkeit = .mitHemmung ∧ fristregel .berufungsurteilOLG = .mitHemmung ∧
+    fristregel .aufhebungsbeschlussBerufungOLG = .mitHemmung := by decide
+
+/-- Ohne Hemmung (Rechtsabteilung): zwei Monate ab dem 4. Jänner 2027 enden am 4. März; fällt das Ende auf einen Samstag (6. März 2027),
+    am Montag. Auch mitten im Sommer: Zustellung am 1. Juli 2027, Ende am 1. September. -/
+theorem frist_ohne_hemmung_beispiele :
     rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = .ja ∧
     rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = .nein ∧
+    rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 1, 6⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 1, 6⟩ ⟨2027, 3, 9⟩ = .nein ∧
+    rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 7, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
+    rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 7, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧
+    rechtsmittelRechtzeitig .wiedereinsetzungNichtigkeit ⟨2027, 7, 12⟩ ⟨2027, 7, 26⟩ = .ja ∧
+    rechtsmittelRechtzeitig .wiedereinsetzungNichtigkeit ⟨2027, 7, 12⟩ ⟨2027, 7, 27⟩ = .nein := by decide +kernel
+
+/-- Mit Hemmung. Sommer: Zustellung am 1. Juli 2027, ohne Hemmung Ende am 1. September, mit ihr am 5. Oktober: dazwischen offen. Winter:
+    Zustellung am 16. Dezember 2026, ohne Hemmung Ende am 16. Februar 2027, mit ihr am 2. März. Beginn in der Hemmung: 14 Tage ab dem
+    20. Juli 2027 enden ohne sie am 3. August, mit ihr am 31. August. Ohne Berührung: 14 Tage ab dem 1. März 2027 enden am 15. März. -/
+theorem frist_mit_hemmung_beispiele :
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2027, 7, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2027, 7, 1⟩ ⟨2027, 9, 2⟩ = .offen ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2027, 7, 1⟩ ⟨2027, 10, 5⟩ = .offen ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2027, 7, 1⟩ ⟨2027, 10, 6⟩ = .nein ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2026, 12, 16⟩ ⟨2027, 2, 16⟩ = .ja ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2026, 12, 16⟩ ⟨2027, 2, 17⟩ = .offen ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2026, 12, 16⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2026, 12, 16⟩ ⟨2027, 3, 3⟩ = .nein ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 7, 20⟩ ⟨2027, 8, 3⟩ = .ja ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 7, 20⟩ ⟨2027, 8, 31⟩ = .offen ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 7, 20⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧
+    rechtsmittelRechtzeitig .aufhebungsbeschlussBerufungOLG ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .ja ∧
+    rechtsmittelRechtzeitig .aufhebungsbeschlussBerufungOLG ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein := by decide +kernel
+
+/-- Vor der Zustellung, vor 2014, ohne Frist und im Frühjahr 2020 offen. -/
+theorem frist_offen_beispiele :
     rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ = .offen ∧
     rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = .ja ∧
-    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = .ja ∧
-    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = .nein ∧
-    rechtsmittelRechtzeitig .gesondertAnfechtbarNichtigkeit ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = .offen ∧
+    rechtsmittelRechtzeitig .verfahrensbeschlussNichtigkeit ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = .offen ∧
+    rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2013, 12, 31⟩ ⟨2014, 1, 7⟩ = .offen ∧
+    rechtsmittelRechtzeitig .beschlussRechtsabteilung ⟨2014, 1, 1⟩ ⟨2014, 1, 7⟩ = .ja ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2020, 3, 5⟩ ⟨2020, 3, 6⟩ = .ja ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2020, 3, 9⟩ ⟨2020, 3, 10⟩ = .offen ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2020, 4, 30⟩ ⟨2020, 5, 4⟩ = .offen ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2020, 5, 1⟩ ⟨2020, 5, 5⟩ = .ja ∧
+    rechtsmittelRechtzeitig .kostenNichtigkeit ⟨2020, 5, 4⟩ ⟨2020, 5, 5⟩ = .ja ∧
     kosten .widerspruch = .jedeSelbst ∧ kosten .rekursGegenRechtsabteilung = .jedeSelbst ∧ kosten .nichtigkeit = .nachErfolg := by
   decide +kernel
 
@@ -370,7 +491,7 @@ private def fremd : Einsichtsfall where
   rechtlichesInteresse := .nein
   ausgenommen := .nein
 
-theorem einsicht_beispiele :
+theorem markenakten_einsicht_beispiele :
     einsichtNach50 .anmeldedaten fremd = .ja ∧ einsichtNach50 .internerTeil { fremd with beteiligt := true } = .nein ∧
     einsichtNach50 .geschaeftsstueck fremd = .nein ∧ einsichtNach50 .geschaeftsstueck { fremd with beteiligt := true } = .ja ∧
     einsichtNach50 .geschaeftsstueck { fremd with markeBesteht := true } = .ja ∧

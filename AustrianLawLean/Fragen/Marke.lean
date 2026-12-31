@@ -43,13 +43,15 @@ theorem frage_name_als_marke :
 open MarkSchG.Schutz MarkSchG.Loeschung in
 /-- **Frage:** Reicht es, dass ich meinen Firmennamen oder meine Domain verwende, um in Österreich ein Markenrecht zu haben? **Antwort:**
     Nein, das eingetragene Markenrecht entsteht erst mit der Eintragung in das Markenregister (§ 2 Abs 1 MSchG). Ihr nicht eingetragenes
-    Zeichen kann aber zur Löschung einer jüngeren Marke führen, wenn es in den beteiligten Kreisen schon als Ihr Kennzeichen galt (§ 31),
-    ebenso als Unternehmer Ihr Name oder Ihre Firma, wenn eine Marke sie ohne Zustimmung enthält und Verwechslungen drohen (§ 32). Beides
-    hat Ausnahmen, etwa wenn Sie die Marke fünf Jahre geduldet haben. -/
+    Zeichen kann aber zur Löschung einer jüngeren Marke führen, wenn es bei deren Anmeldung in den beteiligten Kreisen schon als Ihr
+    Kennzeichen für gleiche oder ähnliche Waren galt (§ 31). Das gilt auch für Ihren Namen oder Ihre Firma als Unternehmer, wenn Sie sie
+    vorher in Österreich benutzt haben, eine Marke sie ohne Zustimmung enthält und Verwechslungen drohen (§ 32). Beides hat Ausnahmen,
+    etwa wenn Sie die Marke fünf Jahre geduldet haben. -/
 theorem frage_firmenname_oder_domain_genuegt :
     markenrechtBesteht false = false ∧ markenrechtBesteht true = true ∧
     loeschung31 .ja .ja .nein .nein .nein .nein = .ja ∧ loeschung31 .ja .ja .nein .nein .ja .nein = .nein ∧
-    loeschung32 .ja .ja .ja .nein .nein = .ja ∧ loeschung32 .ja .ja .ja .nein .ja = .nein := by decide
+    loeschung32 .ja .ja .ja .ja .nein .nein = .ja ∧ loeschung32 .ja .nein .ja .ja .nein .nein = .nein ∧
+    loeschung32 .ja .ja .ja .ja .nein .ja = .nein := by decide
 
 open MarkSchG.Schutzdauer in
 /-- **Frage:** Kann ich meine österreichische Marke noch erneuern, wenn die Schutzdauer schon abgelaufen ist? **Antwort:** Ja, sechs Monate
@@ -121,7 +123,7 @@ open MarkSchG.Eintragung MarkSchG.Loeschung in
     § 22 ist kein Eintragungshindernis, suchen Sie daher vor der Anmeldung selbst nach ähnlichen Marken. -/
 theorem frage_nach_eintragung_sicher :
     sicherVorAelterenRechten .offen ≠ .ja ∧ sicherVorAelterenRechten .nein ≠ .ja ∧ sicherVorAelterenRechten .ja = .nein ∧
-    loeschung31 .ja .ja .nein .nein .nein .nein = .ja ∧ loeschung32 .ja .ja .ja .nein .nein = .ja ∧
+    loeschung31 .ja .ja .nein .nein .nein .nein = .ja ∧ loeschung32 .ja .ja .ja .ja .nein .nein = .ja ∧
     loeschung33 .sonstig .ja .nein = .ja := by decide
 
 end AustrianLawLean.Fragen.Marke

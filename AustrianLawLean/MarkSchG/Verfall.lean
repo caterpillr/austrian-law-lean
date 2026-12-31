@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Verfall: Nichtbenutzung, Gattungsbezeichnung, Irreführung, Wirkung der Löschung (§§ 33a bis 34a MSchG)
@@ -57,11 +58,13 @@ sind als solche genannt. Nicht abgefragt: VwGH und VfGH.
 ## Geltung
 
 §§ 33a bis 34a gelten in der heutigen Fassung seit dem 14. Jänner 2019 (§ 81c Abs 1). Auf vorher eingereichte Anträge ist das alte Recht
-anzuwenden (§ 77f Abs 1): Die Funktion antwortet dort offen.
+anzuwenden (§ 77f Abs 1). `verfallWegenNichtbenutzung` und `frueherVerfallstag` prüfen den Antragstag und antworten dort offen; die
+übrigen Funktionen haben keinen Antragstag, rechnen nur die heutige Fassung und sind für ältere Anträge nicht zu verwenden.
 
 ## Zweifel
 
 * Der fünfte Jahrestag selbst ist offen (Lesart zu „frühestens fünf Jahre nach“).
+* Fällt das Ende der Widerspruchsfrist auf den Karfreitag, rechnet `schonfristBeginn` mit dem nächsten Werktag (spätere Lesart).
 * Unionsrechtliche Auslegung (Richtlinie (EU) 2015/2436) nicht gelesen.
 
 ## Nicht modelliert
@@ -69,26 +72,42 @@ anzuwenden (§ 77f Abs 1): Die Funktion antwortet dort offen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33a, 33b, 33c, 34a MSchG 1970 | `schonfrist_beispiele`, `verfall_beispiele`, `verfallsgruende_beispiele`, `wirkung_beispiele`
+-- Modultabelle: §§ 33a, 33b, 33c, 34a MSchG 1970 | `schonfrist_beispiele`, `markenverfall_beispiele`, `verfallsgruende_beispiele`, `markenverfall_wirkung_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Verfall
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-- Beginn der heutigen Fassung der §§ 30 bis 34a: Anträge, die vorher eingereicht wurden, richten sich nach dem alten Recht (§ 77f Abs 1). -/
 def neueLoeschungAb : Datum := ⟨2019, 1, 14⟩
 
-/-- § 33a Abs 1a: Ab wann die fünf Jahre laufen: nach dem Ende der Widerspruchsfrist (drei Monate ab der Veröffentlichung, § 29a Abs 1),
-    oder, wenn Widerspruch erhoben wurde, ab der rechtskräftigen Entscheidung oder Beendigung (`widerspruchErledigt`; eine Ruhensanzeige
-    gilt nach § 29c Abs 3 als Beendigung). Bei vor dem 1. Juli 2010 veröffentlichten Marken gilt ebenfalls Veröffentlichung plus drei
-    Monate (§ 77f Abs 3). Für international registrierte Marken (Abs 1b) geben Sie den dort genannten Tag selbst als Beginn an.
+/-- Der Stand eines Widerspruchsverfahrens gegen die Marke, deren Schonfrist gesucht wird. -/
+inductive Widerspruchsstand where
+  /-- Es wurde kein Widerspruch erhoben. -/
+  | keiner
+  /-- Ein Widerspruchsverfahren läuft noch. -/
+  | anhaengig
+  /-- Rechtskräftig entschieden oder beendet (§§ 29b Abs 6, 29c Abs 3; eine Ruhensanzeige gilt als Beendigung). -/
+  | erledigt (am : Datum)
+  deriving DecidableEq, Repr
+
+/-- § 33a Abs 1a: Ab wann die fünf Jahre laufen: nach dem Ende der Widerspruchsfrist (drei Monate ab der Veröffentlichung, § 29a Abs 1,
+    am freien Tag der nächste Werktag wie in `Widerspruch.widerspruchsfrist`), oder, wenn Widerspruch erhoben wurde, ab der
+    rechtskräftigen Entscheidung oder Beendigung. Solange das Verfahren läuft, haben die fünf Jahre nicht begonnen (`none`). Bei vor dem
+    1. Juli 2010 veröffentlichten Marken Veröffentlichung plus drei Monate (§ 77f Abs 3). Für international registrierte Marken (Abs 1b)
+    geben Sie den dort genannten Tag selbst als `erledigt` an.
     @key 10002180/p33a/abs1a -/
-def schonfristBeginn (veroeffentlicht : Datum) (widerspruchErledigt : Option Datum) : Datum :=
-  match widerspruchErledigt with
-  | some d => d
-  | none => veroeffentlicht.plusMonate 3
+def schonfristBeginn (veroeffentlicht : Datum) (stand : Widerspruchsstand) : Option Datum :=
+  match stand with
+  | .anhaengig => none
+  | .erledigt d => some d
+  | .keiner =>
+    let ende := veroeffentlicht.plusMonate 3
+    if Datum.lt veroeffentlicht ⟨2010, 7, 1⟩ then some ende
+    else some (Datum.ofTag (Regel.art5.verschiebe (argKalender .offen) true ende.toTag))
 
 /-- §§ 33a Abs 1a und 1b: Sind die fünf Jahre ab `beginn` am Tag `antrag` vorbei? Am Tag des fünften Jahrestags selbst offen
     (Lesart: „frühestens fünf Jahre nach“ lässt beide Zählweisen zu).
@@ -130,16 +149,20 @@ def Entschuldigung.hilft : Entschuldigung → Wertung
   | .rechtfertigung w => w
   | .verkehrsbeschraenkung w => w
 
-/-- § 33a Abs 1, 2 und 5: Ist die Marke am Tag `antrag` für die fraglichen Waren wegen Nichtbenutzung zu löschen? `benutzungNachgewiesen`:
+/-- § 33a Abs 1, 1a, 2 und 5: Ist die Marke am Tag `antrag` für die fraglichen Waren wegen Nichtbenutzung zu löschen? `beginn` ist
+    `schonfristBeginn`; ohne Beginn (Widerspruchsverfahren läuft) kann der Antrag noch nicht gestellt werden. `benutzungNachgewiesen`:
     Der Inhaber weist ernsthafte kennzeichenmäßige Benutzung im Inland in den letzten fünf Jahren vor dem Antrag nach, von ihm oder mit
     seiner Zustimmung (§ 33a Abs 5; bleibt die Frage offen, geht das am Ende zu seinen Lasten, RS0123518). Eine Aufnahme in den letzten
     drei Monaten, die erst nach Kenntnis vom möglichen Antrag vorbereitet wurde, zählt nicht mit (Abs 3, gerechnet in
     `Schutz.unberuecksichtigt`). Anträge vor dem 14. Jänner 2019 bleiben offen (altes Recht).
     @key 10002180/p33a/abs2
     @key 10002180/p33a/abs5 -/
-def verfallWegenNichtbenutzung (beginn antrag : Datum) (benutzungNachgewiesen : Wertung) (e : Entschuldigung) : Wertung :=
+def verfallWegenNichtbenutzung (beginn : Option Datum) (antrag : Datum) (benutzungNachgewiesen : Wertung) (e : Entschuldigung) :
+    Wertung :=
   if Datum.lt antrag neueLoeschungAb then .offen
-  else und (schonfristVorbei beginn antrag) (und (nicht benutzungNachgewiesen) (nicht e.hilft))
+  else match beginn with
+  | none => .nein
+  | some b => und (schonfristVorbei b antrag) (und (nicht benutzungNachgewiesen) (nicht e.hilft))
 
 /-- § 33b: Die Marke ist nach der Eintragung durch Verhalten oder Untätigkeit des Inhabers zur gebräuchlichen Bezeichnung der Ware
     geworden. Ein Verschulden braucht es nicht, die objektive Zurechnung genügt (RS0112170).
@@ -190,18 +213,25 @@ def wirkung : Grundgruppe → Wirkung
 
 /-- § 34a Abs 4 Satz 2 bei § 33a: Kann der Verfall schon ab dem Tag `verlangt` festgesetzt werden? Höchstens zurück bis zum Ablauf des
     fünften Jahres ab `beginn`, nicht nach dem Antrag, und der Grund muss damals schon bestanden haben (`grundBestandDamals`).
+    Für Anträge vor dem 14. Jänner 2019 gilt § 34a nicht (§ 77f Abs 1 Satz 2): offen.
     @key 10002180/p34a/abs4/satz2 -/
 def frueherVerfallstag (beginn antrag verlangt : Datum) (grundBestandDamals : Wertung) : Wertung :=
-  if Datum.lt antrag verlangt || Datum.lt verlangt (beginn.plusJahre 5) then .nein else grundBestandDamals
+  if Datum.lt antrag neueLoeschungAb then .offen
+  else if Datum.lt antrag verlangt || Datum.lt verlangt (beginn.plusJahre 5) then .nein else grundBestandDamals
 
-/-- Die Schonfrist beginnt drei Monate nach der Veröffentlichung oder mit der Erledigung des Widerspruchs; am fünften Jahrestag offen. -/
+/-- Die Schonfrist beginnt nach der Widerspruchsfrist (am Wochenende erst am Montag) oder mit der Erledigung des Widerspruchs, bei
+    laufendem Verfahren gar nicht; am fünften Jahrestag offen. -/
 theorem schonfrist_beispiele :
-    schonfristBeginn ⟨2021, 3, 22⟩ none = ⟨2021, 6, 22⟩ ∧ schonfristBeginn ⟨2021, 3, 22⟩ (some ⟨2023, 1, 9⟩) = ⟨2023, 1, 9⟩ ∧
+    schonfristBeginn ⟨2021, 3, 22⟩ .keiner = some ⟨2021, 6, 22⟩ ∧ schonfristBeginn ⟨2021, 3, 20⟩ .keiner = some ⟨2021, 6, 21⟩ ∧
+    schonfristBeginn ⟨2010, 3, 20⟩ .keiner = some ⟨2010, 6, 20⟩ ∧
+    schonfristBeginn ⟨2010, 7, 4⟩ .keiner = some ⟨2010, 10, 4⟩ ∧ schonfristBeginn ⟨2010, 7, 2⟩ .keiner = some ⟨2010, 10, 4⟩ ∧
+    schonfristBeginn ⟨2021, 3, 22⟩ (.erledigt ⟨2023, 1, 9⟩) = some ⟨2023, 1, 9⟩ ∧
+    schonfristBeginn ⟨2021, 3, 22⟩ .anhaengig = none ∧ schonfristBeginn ⟨2026, 12, 26⟩ .keiner = some ⟨2027, 3, 30⟩ ∧
     schonfristVorbei ⟨2021, 6, 22⟩ ⟨2026, 6, 21⟩ = .nein ∧ schonfristVorbei ⟨2021, 6, 22⟩ ⟨2026, 6, 22⟩ = .offen ∧
-    schonfristVorbei ⟨2021, 6, 22⟩ ⟨2026, 6, 23⟩ = .ja := by decide
+    schonfristVorbei ⟨2021, 6, 22⟩ ⟨2026, 6, 23⟩ = .ja := by decide +kernel
 
-theorem verfall_beispiele :
-    let b : Datum := ⟨2021, 6, 22⟩
+theorem markenverfall_beispiele :
+    let b : Option Datum := some ⟨2021, 6, 22⟩
     let a : Datum := ⟨2027, 1, 11⟩
     verfallWegenNichtbenutzung b a .nein (.rechtfertigung .nein) = .ja ∧
     verfallWegenNichtbenutzung b a .ja (.rechtfertigung .nein) = .nein ∧
@@ -209,9 +239,10 @@ theorem verfall_beispiele :
     verfallWegenNichtbenutzung b a .nein (.rechtfertigung .offen) = .offen ∧
     verfallWegenNichtbenutzung b a .nein (.verkehrsbeschraenkung .ja) = .nein ∧
     verfallWegenNichtbenutzung b a .nein (.verkehrsbeschraenkung .nein) = .ja ∧
+    verfallWegenNichtbenutzung none a .nein (.rechtfertigung .nein) = .nein ∧
     verfallWegenNichtbenutzung b ⟨2024, 1, 1⟩ .nein (.rechtfertigung .nein) = .nein ∧
-    verfallWegenNichtbenutzung ⟨2012, 1, 1⟩ ⟨2019, 1, 13⟩ .nein (.rechtfertigung .nein) = .offen ∧
-    verfallWegenNichtbenutzung ⟨2012, 1, 1⟩ ⟨2019, 1, 14⟩ .nein (.rechtfertigung .nein) = .ja := by decide
+    verfallWegenNichtbenutzung (some ⟨2012, 1, 1⟩) ⟨2019, 1, 13⟩ .nein (.rechtfertigung .nein) = .offen ∧
+    verfallWegenNichtbenutzung (some ⟨2012, 1, 1⟩) ⟨2019, 1, 14⟩ .nein (.rechtfertigung .nein) = .ja := by decide
 
 theorem verfallsgruende_beispiele :
     formZaehlt .wieEingetragen = .ja ∧ formZaehlt .nurExport = .ja ∧ formZaehlt (.abweichend .nein) = .ja ∧
@@ -221,13 +252,15 @@ theorem verfallsgruende_beispiele :
     verfallWegenIrrefuehrung .ja .nein .ja = .nein ∧ verfallWegenIrrefuehrung .ja .ja .offen = .offen ∧
     nichtBenutzteWaren [1, 2, 3] [2] = [1, 3] := by decide
 
-theorem wirkung_beispiele :
+theorem markenverfall_wirkung_beispiele :
     wirkung .nichtigkeit = .abSchutzbeginn ∧ wirkung .nichtigkeitAusSatzungsaenderung = .abEintragungDerSatzung ∧
     wirkung .verfall = .abAntrag ∧
     frueherVerfallstag ⟨2019, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2024, 3, 1⟩ .ja = .ja ∧
     frueherVerfallstag ⟨2019, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2024, 2, 29⟩ .ja = .nein ∧
     frueherVerfallstag ⟨2019, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ .ja = .ja ∧
     frueherVerfallstag ⟨2019, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ .ja = .nein ∧
-    frueherVerfallstag ⟨2019, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2025, 1, 1⟩ .offen = .offen := by decide
+    frueherVerfallstag ⟨2019, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2025, 1, 1⟩ .offen = .offen ∧
+    frueherVerfallstag ⟨2010, 1, 1⟩ ⟨2019, 1, 13⟩ ⟨2017, 1, 1⟩ .ja = .offen ∧
+    frueherVerfallstag ⟨2010, 1, 1⟩ ⟨2019, 1, 14⟩ ⟨2017, 1, 1⟩ .ja = .ja := by decide
 
 end AustrianLawLean.MarkSchG.Verfall
