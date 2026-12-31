@@ -52,7 +52,7 @@ Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH)
 
 ## Nicht modelliert
 
-* Die Feststellung selbst (Wertung), § 21d Abs 2 (Stellungnahme: vier und zwei Wochen; der Verweis auf § 21a Abs 2 letzter Satz:
+* Die Feststellung selbst, also ob der Arbeitserfolg tatsächlich Übernorm ist (Ansicht bzw. Meinung genügt für Antrag und Bericht), § 21d Abs 2 (Stellungnahme: vier und zwei Wochen; der Verweis auf § 21a Abs 2 letzter Satz:
   das RIS führt § 21a seit 1. 7. 2026 nicht als geltend, ob das dem Gesetz entspricht, ist nicht geprüft), § 21e Abs 4 (Einstellung
   des Verfahrens), § 21e Abs 2 Satz 3 (Berücksichtigung zum folgenden Vorrückungstermin), eine abweichende Bestimmung der Wirkung, § 21f (Senat).
 -/
@@ -85,8 +85,6 @@ structure Anstoss where
   sonstBedeutsam : Wertung
   wochenDienst : Nat
   arbeitstageDienst : Nat
-  /-- Übernorm: erhebliche Überschreitung durch besondere Leistungen. -/
-  uebernorm : Wertung
   /-- Liegt der Tag noch in der Wirkungszeit einer früheren Feststellung? -/
   innerhalbWirkung : Wertung
 
@@ -102,8 +100,8 @@ def anstossZulaessig (tag : Datum) (a : Anstoss) : Option Wertung :=
       else if a.bericht ∧ !genugDienst a.wochenDienst a.arbeitstageDienst then .nein
       else
         let befoerderung : Wertung := if a.bericht ∧ a.nurVorrueckung then a.sonstBedeutsam else .ja
-        if befoerderung = .nein ∨ a.uebernorm = .nein then .nein
-        else if a.innerhalbWirkung = .offen ∨ rechtzeitig = .offen ∨ befoerderung = .offen ∨ a.uebernorm = .offen then .offen
+        if befoerderung = .nein then .nein
+        else if a.innerhalbWirkung = .offen ∨ rechtzeitig = .offen ∨ befoerderung = .offen then .offen
         else .ja
 
 /-- § 21e Abs 1: Ende der Entscheidungsfrist von drei Monaten ab Einlangen des Berichts oder Antrags. -/
@@ -111,8 +109,10 @@ def entscheidungsEnde (einlangen : Datum) : Option Ende :=
   if inFassung ⟨2017, 11, 1⟩ einlangen then some (monatsfrist einlangen 3) else none
 
 /-- § 21e Abs 2: Wirkt die Feststellung am `tag` noch? `abgabe`: Abgabe der Dienstgebererklärung; `karenzTage`: die Hemmung. -/
-def wirkung (abgabe : Datum) (karenzTage : Nat) (tag : Datum) : Wertung :=
+def wirkung (abgabe : Datum) (karenzTage : Nat) (tag : Datum) : Option Wertung :=
   let ende := Datum.toTag (Datum.plusJahre abgabe 3) + karenzTage
+  if !inFassung ⟨2017, 11, 1⟩ tag then none
+  else some <|
   if Datum.lt abgabe ⟨2017, 11, 1⟩ then .offen
   else if Datum.toTag tag < Datum.toTag abgabe then .nein
   else if Datum.toTag tag < ende then .ja
@@ -145,14 +145,14 @@ theorem sbgLf_bericht_grenze :
 
 def muster : Anstoss :=
   { bericht := false, nurVorrueckung := false, sonstBedeutsam := .ja, wochenDienst := 30, arbeitstageDienst := 100,
-    uebernorm := .ja, innerhalbWirkung := .nein }
+    innerhalbWirkung := .nein }
 
 /-- Der 31. Oktober 2026 ist ein Samstag: Der 2. November ist noch offen. -/
 theorem sbgLf_frist_beispiele :
     anstossZulaessig ⟨2026, 10, 31⟩ muster = some .ja ∧ anstossZulaessig ⟨2026, 11, 2⟩ muster = some .offen ∧
     anstossZulaessig ⟨2026, 11, 3⟩ muster = some .nein ∧
-    anstossZulaessig ⟨2026, 9, 1⟩ { muster with uebernorm := .offen } = some .offen ∧
-    anstossZulaessig ⟨2026, 9, 1⟩ { muster with uebernorm := .nein } = some .nein ∧
+    anstossZulaessig ⟨2026, 9, 1⟩ { muster with sonstBedeutsam := .offen, bericht := true, nurVorrueckung := true } = some .offen ∧
+    anstossZulaessig ⟨2026, 9, 1⟩ { muster with sonstBedeutsam := .nein, bericht := true, nurVorrueckung := true } = some .nein ∧
     anstossZulaessig ⟨2026, 9, 1⟩ { muster with innerhalbWirkung := .offen } = some .offen ∧
     anstossZulaessig ⟨2026, 9, 1⟩ { muster with bericht := true, wochenDienst := 12, arbeitstageDienst := 64 } = some .nein ∧
     anstossZulaessig ⟨2026, 9, 1⟩ { muster with bericht := true, nurVorrueckung := true } = some .ja ∧
@@ -162,10 +162,10 @@ theorem sbgLf_frist_beispiele :
     anstossZulaessig ⟨2027, 7, 1⟩ muster = none ∧ anstossZulaessig ⟨2017, 10, 31⟩ muster = none := by decide +kernel
 
 theorem sbgLf_wirkung_beispiele :
-    wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 2, 28⟩ = .ja ∧ wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 3, 1⟩ = .offen ∧
-    wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 3, 2⟩ = .nein ∧ wirkung ⟨2024, 3, 1⟩ 30 ⟨2027, 3, 30⟩ = .ja ∧
-    wirkung ⟨2024, 3, 1⟩ 30 ⟨2027, 3, 31⟩ = .offen ∧ wirkung ⟨2024, 3, 1⟩ 30 ⟨2027, 4, 1⟩ = .nein ∧
-    wirkung ⟨2024, 3, 1⟩ 0 ⟨2024, 2, 29⟩ = .nein ∧ wirkung ⟨2024, 3, 1⟩ 0 ⟨2024, 3, 1⟩ = .ja := by decide +kernel
+    wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 2, 28⟩ = some .ja ∧ wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 3, 1⟩ = some .offen ∧
+    wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 3, 2⟩ = some .nein ∧ wirkung ⟨2024, 3, 1⟩ 30 ⟨2027, 3, 30⟩ = some .ja ∧
+    wirkung ⟨2024, 3, 1⟩ 30 ⟨2027, 3, 31⟩ = some .offen ∧ wirkung ⟨2024, 3, 1⟩ 30 ⟨2027, 4, 1⟩ = some .nein ∧ wirkung ⟨2024, 3, 1⟩ 0 ⟨2027, 7, 1⟩ = none ∧
+    wirkung ⟨2024, 3, 1⟩ 0 ⟨2024, 2, 29⟩ = some .nein ∧ wirkung ⟨2024, 3, 1⟩ 0 ⟨2024, 3, 1⟩ = some .ja := by decide +kernel
 
 theorem sbgLf_fristen_beispiele :
     entscheidungsEnde ⟨2027, 1, 4⟩ = some (.am (Datum.toTag ⟨2027, 4, 5⟩)) ∧ entscheidungsEnde ⟨2027, 7, 1⟩ = none ∧
