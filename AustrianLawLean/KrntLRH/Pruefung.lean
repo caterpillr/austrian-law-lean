@@ -58,7 +58,8 @@ Ein Ereignis vor dem Stichtag der Stelle ist `offen`.
 
 * **Die Amtszeit endet auch mit dem Alter:** Der Leiter scheidet mit Ablauf des Jahres aus, in dem er 65 wird (§ 3 Abs 6 lit a).
   `amtNachAlterBeendet` prüft nur diesen Endgrund: bis zum 31. Dezember dieses Jahres `nein` (die Altersgrenze hat das Amt nicht beendet),
-  ab dem 1. Jänner `ja`.
+  ab dem 1. Jänner `ja`, wenn die zehn Jahre der Amtsperiode erst nach diesem 31. Dezember ablaufen. Läuft die Periode vorher ab, `nein`;
+  fällt beides zusammen, `offen`.
 * **Die Schwelle von 2 Promille ist hinreichend, nicht notwendig:** Ein Vorhaben über der Schwelle ist „jedenfalls“ von außergewöhnlicher Bedeutung
   (`ausserordentlicheBedeutung`: `ja`; nur das Merkmal lit b, einheitlicher Vorgang und Rechtsträger sind nicht geprüft). Darunter sagt der Text nichts, also `offen`, nie `nein`.
 * **Der Baukostenindex wird abgezogen:** Eine Überschreitung, die allein auf den Baukostenindex zurückgeht, führt nicht zu `ja`
@@ -87,6 +88,40 @@ Ein Ereignis vor dem Stichtag der Stelle ist `offen`.
 * § 19b, § 19c: Kann-Befugnisse ohne Frist. § 20: Zuständigkeit des Rechnungshofes unberührt. § 21: Übergangsbestimmungen (nur soweit oben
   als Stichtag genannt).
 
+
+## Stellen
+
+@nicht-modelliert 10000207/p3/abs1: Bestellung durch den Landtag, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs2: Ausschreibung und Anhörung, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs3: Bestellungsvoraussetzungen, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs4: Gelöbnis vor Amtsantritt, ohne eigene Rechtsfolge in diesem Paket
+@nicht-modelliert 10000207/p3/abs5/satz2: einmalige Wiederbestellung, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs6/litb: anderer Endgrund als das Alter, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs6/litc: anderer Endgrund als das Alter, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs6/litd: anderer Endgrund als das Alter, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p3/abs6/lite: anderer Endgrund als das Alter, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p10/abs1: Aufgabenzuweisung an den Landesrechnungshof
+@nicht-modelliert 10000207/p10/abs2: Begriff des Großvorhabens; hier nur das Merkmal des Abs 3 geprüft
+@nicht-modelliert 10000207/p10/abs4: unterliegende Rechtsträger, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p10/abs5: Inhalt und Ersteller der Berechnungsunterlagen, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p10/abs6/satz1: Übermittlung vor der Beschlussfassung, kein Zeitpunkt als Eingabe
+@nicht-modelliert 10000207/p10/abs6/satz3: Empfänger des Berichts
+@nicht-modelliert 10000207/p11/abs1: Aufgabenzuweisung an den Landesrechnungshof
+@nicht-modelliert 10000207/p11/abs3: Empfänger des Berichts
+@nicht-modelliert 10000207/p13/abs1: Verlangen auf Prüfung und Berechtigte, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p13/abs3/satz2-3: je zwei Anträge und Ersuchen im Jahr, nur bei auffälliger Entwicklung; nicht ausgearbeitet
+@nicht-modelliert 10000207/p13/abs4: Form und Weg der Verlangen, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p13/abs5: Inhalt der Verlangen, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p13/abs6: Zurücknahme nur durch den Antragsteller, nicht ausgearbeitet
+@nicht-modelliert 10000207/p15/abs1: Information des Kontrollausschusses, ohne Frist mit Zahl
+@nicht-modelliert 10000207/p15/abs2/satz2: Begründung bei neuerlichen Mängeln in der Stellungnahme
+@nicht-modelliert 10000207/p15/abs3/satz2: Begründung bei neuerlichen Mängeln in der Stellungnahme
+@nicht-modelliert 10000207/p15/abs3/satz3: Mitteilung getroffener Maßnahmen binnen drei Monaten, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p15/abs4: Vertraulichkeit
+@nicht-modelliert 10000207/p15/abs5: Umgang des Landesrechnungshofs mit Stellungnahmen im Bericht
+@nicht-modelliert 10000207/p18/t1/satz1: Bericht zum Rechnungsabschluss binnen höchstens sechs Wochen, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000207/p18/t1/satz2: Inhalt dieses Berichts
+@nicht-modelliert 10000207/p19/t1/satz2: Begründung abweichender Umsetzung im Bericht
 -/
 
 -- Modultabelle: § 3 Abs 5 und 6 (Amtszeit, Altersende), § 10 Abs 3 und 6 (Großvorhaben, Berechnungsunterlagen), § 11 Abs 2 (Kostenüberschreitung), § 13 (Einwohnergrenze), § 15 Abs 2 und 3 (acht Wochen), § 18 und § 19 (Rechnungsabschluss, Bericht der Landesregierung) des K-LRHG | `beispiel_krnt_amt_alter`, `beispiel_krnt_amtsperiode`, `beispiel_krnt_grossvorhaben`, `beispiel_krnt_kosten`, `beispiel_krnt_stellungnahme`, `beispiel_krnt_berichte`
@@ -124,15 +159,24 @@ def fruehjahr2020Beruehrt (anfang ende : Datum) : Bool :=
 
 /-- § 3 Abs 6 lit a: Das Amt endet „mit Ablauf des Jahres, in dem der Amtsinhaber das 65. Lebensjahr vollendet hat“. Das Ergebnis `ja`
 heißt: die Altersgrenze hat das Amt am Tag `tag` beendet. Bis zum 31. Dezember des Jahres der Vollendung des 65. Lebensjahres antwortet die
-Funktion `nein` (nicht durch Alter beendet; andere Endgründe sind nicht geprüft), ab dem 1. Jänner danach `ja`. Das Jahr ist das der Vollendung des 65. Lebensjahres, also des Vortags vor dem 65. Geburtstag (`Datum.vortag`; Lesart nach der Zählweise des Lebensalters). Vor dem Stichtag und vor der Geburt `offen`. Stelle: § 3 Abs 6 lit a. -/
-def amtNachAlterBeendet (geburt tag : Datum) : Wertung :=
-  if Datum.lt tag fassungStichtagAmt || Datum.lt tag geburt then .offen
+Funktion `nein` (nicht durch Alter beendet; andere Endgründe sind nicht geprüft), ab dem 1. Jänner danach `ja`. Das Jahr ist das der Vollendung des 65. Lebensjahres, also des Vortags vor dem 65. Geburtstag (`Datum.vortag`; Lesart nach der Zählweise des Lebensalters). `antritt` ist der Beginn der laufenden Amtsperiode: Der Satz gilt „vor Ablauf der Amtsperiode“. Läuft die Periode vor dem 31. Dezember
+ab, hat nicht das Alter das Amt beendet (`nein`); fällt beides zusammen, `offen`. Vor dem Stichtag (auch für den Antritt), vor der
+Geburt und vor dem Antritt `offen`. Stelle: § 3 Abs 6 lit a.
+@key 10000207/p3/abs6/satz1
+@key 10000207/p3/abs6/lita -/
+def amtNachAlterBeendet (geburt antritt tag : Datum) : Wertung :=
+  if Datum.lt tag fassungStichtagAmt || Datum.lt tag geburt || Datum.lt antritt fassungStichtagAmt || Datum.lt tag antritt then .offen
   else
     let ende : Datum := ⟨(geburt.plusJahre 65).vortag.jahr, 12, 31⟩
-    if Datum.le tag ende then .nein else .ja
+    let periodenEnde := antritt.plusJahre 10
+    if Datum.le tag ende then .nein
+    else if Datum.lt ende periodenEnde.vortag then .ja
+    else if Datum.lt periodenEnde ende then .nein
+    else .offen
 
 /-- § 3 Abs 5: Die Amtsperiode beträgt zehn Jahre ab dem Amtsantritt (`antritt`, Lesart). `ja`: die Periode läuft am Tag `tag` noch;
-`nein`: sie ist abgelaufen; am Tag des Ablaufs `offen` (Zählweise, Lesart). Stelle: § 3 Abs 5 Satz 1. -/
+`nein`: sie ist abgelaufen; am Tag des Ablaufs `offen` (Zählweise, Lesart). Stelle: § 3 Abs 5 Satz 1.
+@key 10000207/p3/abs5/satz1 -/
 def amtsperiodeLaeuft (antritt tag : Datum) : Wertung :=
   if Datum.lt antritt fassungStichtagAmt || Datum.lt tag antritt then .offen
   else
@@ -144,7 +188,8 @@ def amtsperiodeLaeuft (antritt tag : Datum) : Wertung :=
 /-- § 10 Abs 3 (Merkmal ‚außergewöhnliche finanzielle Bedeutung‘, lit b des Abs 2): Ein Vorhaben, dessen Gesamtkosten (`gesamtkostenCent`) 2 Promille der Gesamtauszahlungen (`auszahlungenCent`) des
 letztgültigen Landesvoranschlags übersteigen, ist „jedenfalls“ von außergewöhnlicher finanzieller Bedeutung: `ja`. Darunter sagt der Text
 nichts, also `offen`. Beträge in Cent. `finanzjahr` ist das Finanzjahr des letztgültigen Voranschlags; die Schwelle gilt erstmals für
-den Voranschlag 2019 (§ 21 Abs 10), für frühere Jahre `offen`. Stelle: § 10 Abs 3, § 21 Abs 10. -/
+den Voranschlag 2019 (§ 21 Abs 10), für frühere Jahre `offen`. Stelle: § 10 Abs 3, § 21 Abs 10.
+@key 10000207/p10/abs3 -/
 def ausserordentlicheBedeutung (gesamtkostenCent auszahlungenCent finanzjahr : Nat) : Wertung :=
   if finanzjahr < erstesFinanzjahrGrossvorhaben then .offen
   else if auszahlungenCent * 2 < gesamtkostenCent * 1000 then .ja
@@ -152,7 +197,8 @@ def ausserordentlicheBedeutung (gesamtkostenCent auszahlungenCent finanzjahr : N
 
 /-- § 10 Abs 6 Satz 2: Der Landesrechnungshof prüft die Berechnungsunterlagen „innerhalb von drei Monaten nach der Übermittlung“ (`uebermittlung`).
 Die Frist endet am Tag, der drei Kalendermonate später liegt, mit der Verschiebung als Lesart (`tag` ist der Tag der Erledigung).
-Stelle: § 10 Abs 6 Satz 2. -/
+Stelle: § 10 Abs 6 Satz 2.
+@key 10000207/p10/abs6/satz2 -/
 def berechnungsbericht (uebermittlung tag : Datum) : Wertung :=
   let rechnerisch := uebermittlung.plusMonate 3
   if Datum.lt uebermittlung fassungStichtagBerechnung || Datum.lt tag uebermittlung
@@ -163,7 +209,9 @@ def berechnungsbericht (uebermittlung tag : Datum) : Wertung :=
 (`istCent`, tatsächlich angefallen) ist dem Landesrechnungshof anzuzeigen. Abgezogen wird der Anteil, der allein auf den Baukostenindex
 zurückgeht (`baukostenindexCent`). `ja`: die Überschreitung ohne Index liegt über 120 v. H. des Soll (100 · ohne > 120 · soll). Sonst
 `offen`: die Prognose („zumindest in dieser Höhe zu rechnen“) ist nicht gerechnet. Unmögliche Eingaben (Index größer als Ist, kein Soll) sind
-`offen`. Am Tag `tag` vor dem Stichtag `offen`. Stelle: § 11 Abs 2. -/
+`offen`. Am Tag `tag` vor dem Stichtag `offen`. Die Anzeigepflicht trifft nur Großvorhaben (§ 10 Abs 2): Die Funktion setzt das voraus
+und prüft es nicht. Stelle: § 11 Abs 2.
+@key 10000207/p11/abs2 -/
 def kostenMeldepflicht (tag : Datum) (sollCent istCent baukostenindexCent : Nat) : Wertung :=
   if Datum.lt tag fassungStichtagKosten || baukostenindexCent > istCent || sollCent = 0 then .offen
   else
@@ -173,16 +221,19 @@ def kostenMeldepflicht (tag : Datum) (sollCent istCent baukostenindexCent : Nat)
 /-- § 15 Abs 2 Satz 1 und Abs 3 Satz 1: Die Stellungnahme ist „innerhalb einer Frist von acht Wochen“ abzugeben. Gerechnet werden acht Wochen
 (56 Tage) ab der Bekanntgabe `bekanntgabe`; der Tag der Bekanntgabe zählt nicht mit (Lesart). Ob ein Samstags-, Sonntags- oder Feiertagsende
 verschoben wird, ist offen (siehe Kopf). Am Eingang `eingang`: `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`.
-Vor dem Stichtag `offen`. Die Ausnahme des § 15 Abs 2 Satz 1 (Überprüfungen nach §§ 10, 11, Berichte nach § 18) ist nicht geprüft: der Aufrufer schließt sie aus. Stelle: § 15 Abs 2, 3. -/
-def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) : Wertung :=
+Vor dem Stichtag `offen`. Bei Überprüfungen nach §§ 10, 11 und bei Berichten nach § 18 im Bereich des Landes (`ausgenommen`) gilt § 15 Abs 2 nicht: `offen`. Stelle: § 15 Abs 2, 3.
+@key 10000207/p15/abs2/satz1
+@key 10000207/p15/abs3/satz1 -/
+def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) (ausgenommen : Bool) : Wertung :=
   let rechnerisch := bekanntgabe.plusTage 56
-  if Datum.lt bekanntgabe fassungStichtagStellungnahme || Datum.lt eingang bekanntgabe
+  if ausgenommen || Datum.lt bekanntgabe fassungStichtagStellungnahme || Datum.lt eingang bekanntgabe
       || fruehjahr2020Beruehrt bekanntgabe rechnerisch then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung rechnerisch eingang
 
 /-- § 18 Satz 3: Die Landesregierung stellt den vorläufigen Rechnungsabschluss „spätestens bis 1. April“ zur Verfügung. Ein fester Tag
 (`jahr`); ob er auf den nächsten Werktag rückt, sagt der Text nicht, darum beide Enden: `ja` bis 1. April, `nein` nach dem verschobenen
-Tag, dazwischen `offen`. Für 2020 `offen` (Frühjahr 2020). Stelle: § 18 Satz 3. -/
+Tag, dazwischen `offen`. Für 2020 `offen` (Frühjahr 2020). Stelle: § 18 Satz 3.
+@key 10000207/p18/t1/satz3 -/
 def rechnungsabschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
   if Datum.lt tag fassungStichtagRechnungsabschluss || fruehjahr2020Beruehrt ⟨jahr, 1, 1⟩ ⟨jahr, 4, 1⟩ then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 1⟩ tag
@@ -190,7 +241,8 @@ def rechnungsabschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
 /-- § 19: Die Landesregierung berichtet dem Landtag „innerhalb eines Jahres nach der Übermittlung des Berichtes“ (`uebermittlung`). Ein Jahr
 ist `plusJahre 1`; Verschiebung als Lesart (siehe Kopf). Die Pflicht besteht nur, wenn der Bericht „Beanstandungen oder Vorschläge für
 die Beseitigung von Mängeln, die die Landesregierung zu vertreten hat“, enthält (`beanstandungen`); sonst bzw. wenn das offen ist, `offen`.
-Stelle: § 19 erster Satz. -/
+Stelle: § 19 erster Satz.
+@key 10000207/p19/t1/satz1 -/
 def berichtRegierungRechtzeitig (beanstandungen : Wertung) (uebermittlung tag : Datum) : Wertung :=
   let rechnerisch := uebermittlung.plusJahre 1
   if Datum.lt uebermittlung fassungStichtagBericht || Datum.lt tag uebermittlung
@@ -198,7 +250,9 @@ def berichtRegierungRechtzeitig (beanstandungen : Wertung) (uebermittlung tag : 
   else Fristende.rechtzeitigMitOderOhneVerschiebung rechnerisch tag
 
 /-- Ob der Landesrechnungshof einen Überprüfungs-Auftrag von Amts wegen durchführt oder nur auf Beschluss des Landtages oder Ersuchen der Landesregierung. § 13 Abs 2 (Gemeinden
-mit weniger als 10 000 Einwohnern) und Abs 3 (ab 10 000). Die Einwohnerzahl ist eine Tatsache. Stelle: § 13 Abs 2 und 3, § 8 Abs 1 lit g bis n. -/
+mit weniger als 10 000 Einwohnern) und Abs 3 (ab 10 000). Die Einwohnerzahl ist eine Tatsache. Stelle: § 13 Abs 2 und 3, § 8 Abs 1 lit g bis n.
+@key 10000207/p13/abs2
+@key 10000207/p13/abs3/satz1 -/
 inductive Ausloeser where
   | vonAmtsWegen
   | aufBeschluss
@@ -214,13 +268,27 @@ def ausloeserGemeinde (einwohner : Nat) : Ausloeser :=
 Wer am 1. Jänner 1961 geboren ist, vollendet das 65. Lebensjahr am 31. Dezember 2025: Das Amt endet am 31. Dezember 2025. Geboren am 2. Jänner 1961:
 Vollendung am 1. Jänner 2026, das Amt endet am 31. Dezember 2026. -/
 theorem beispiel_krnt_amt_alter :
-    amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2026, 12, 31⟩ = .nein ∧
-      amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2027, 1, 1⟩ = .ja ∧
-      amtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2025, 12, 31⟩ = .nein ∧
-      amtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2026, 1, 1⟩ = .ja ∧
-      amtNachAlterBeendet ⟨1961, 1, 2⟩ ⟨2026, 12, 31⟩ = .nein ∧
-      amtNachAlterBeendet ⟨1961, 1, 2⟩ ⟨2027, 1, 1⟩ = .ja := by
+    amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2020, 3, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
+      amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2020, 3, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+      amtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2020, 3, 1⟩ ⟨2025, 12, 31⟩ = .nein ∧
+      amtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2020, 3, 1⟩ ⟨2026, 1, 1⟩ = .ja ∧
+      amtNachAlterBeendet ⟨1961, 1, 2⟩ ⟨2020, 3, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
+      amtNachAlterBeendet ⟨1961, 1, 2⟩ ⟨2020, 3, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+      -- Die Amtsperiode endet vorher, gleichzeitig oder danach (Antritt am 1. März 2018, 1. Jänner 2018, 2. Jänner 2018).
+      amtNachAlterBeendet ⟨1970, 6, 15⟩ ⟨2018, 3, 1⟩ ⟨2036, 1, 1⟩ = .nein ∧
+      amtNachAlterBeendet ⟨1962, 6, 15⟩ ⟨2018, 1, 1⟩ ⟨2028, 1, 1⟩ = .offen ∧
+      amtNachAlterBeendet ⟨1962, 6, 15⟩ ⟨2018, 1, 2⟩ ⟨2028, 1, 1⟩ = .ja ∧
+      amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2017, 6, 29⟩ ⟨2027, 1, 1⟩ = .offen := by
   decide +kernel
+
+/-- Grenzen der Stellungnahme: erster Tag der Fassung, davor, Eingang am Tag der Bekanntgabe und davor. -/
+example : stellungnahmeRechtzeitig ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ false = .ja ∧
+    stellungnahmeRechtzeitig ⟨2021, 6, 1⟩ ⟨2021, 6, 5⟩ false = .offen ∧
+    stellungnahmeRechtzeitig ⟨2023, 3, 1⟩ ⟨2023, 2, 28⟩ false = .offen := by decide +kernel
+
+/-- Grenzen: erster Tag der Fassung, und Periodenende am 31. Dezember des Altersjahres (beides fällt zusammen). -/
+example : amtNachAlterBeendet ⟨1960, 5, 1⟩ ⟨2017, 6, 30⟩ ⟨2017, 6, 30⟩ = .nein ∧
+    amtNachAlterBeendet ⟨1963, 5, 1⟩ ⟨2018, 12, 31⟩ ⟨2029, 1, 15⟩ = .offen := by decide +kernel
 
 /-- **Beispiel (Amtsperiode):** Amtsantritt am 1. März 2020. Am 28. Februar 2030 läuft die Periode noch, am 1. März 2030 ist es offen
 (Zählweise), am 2. März 2030 ist sie abgelaufen. -/
@@ -250,9 +318,10 @@ theorem beispiel_krnt_kosten :
 Am 28. April ist es zu spät. Bei Bekanntgabe am Samstag, 7. März 2026, enden die acht Wochen am Samstag, 2. Mai; am Montag, 4. Mai, ist es
 offen. -/
 theorem beispiel_krnt_stellungnahme :
-    stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ = .ja ∧
-      stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ = .nein ∧
-      stellungnahmeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 5, 4⟩ = .offen := by
+    stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .ja ∧
+      stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .nein ∧
+      stellungnahmeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 5, 4⟩ false = .offen ∧
+      stellungnahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ true = .offen := by
   decide +kernel
 
 /-- **Beispiel (Berichte):** Übermittlung der Berechnungsunterlagen am 10. März 2026: die drei Monate enden am 10. Juni 2026. Der vorläufige

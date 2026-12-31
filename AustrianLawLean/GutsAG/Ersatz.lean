@@ -67,6 +67,9 @@ vor 2000 `none`.
 @nicht-modelliert 10008073/p30/abs4: Insolvenz.
 @nicht-modelliert 10008073/p31/abs2: Insolvenz.
 @nicht-modelliert 10008073/p31/abs3: Schadenersatz des Dienstgebers, Höhe nach allgemeinem Recht.
+@nicht-modelliert 10008073/p31/abs1/satz1: Ersatz bei unbefristetem Vertrag; der Zeitraum hängt an der Kündigungsfrist, die hier nicht berechnet wird.
+@nicht-modelliert 10008073/p31/abs1/satz3: Naturalbezüge sind mit ihrem Geldwert in das eingegebene Monatsentgelt einzurechnen.
+@nicht-modelliert 10008073/p31/abs1/satz4: Vorbehalt weiterer Schadenersatzansprüche nach allgemeinem Recht.
 
 ## Befunde
 
@@ -83,13 +86,15 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel Ende argKalender)
 open AustrianLawLean.Grundlagen.HemmungFruehjahr2020 (endeMonate)
 
-/-- **§ 29 Abs 2:** sofort und ohne Abzug: das Entgelt für höchstens drei Monate des Zeitraums.
+/-- **§ 29 Abs 2:** sofort und ohne Abzug: das Entgelt für höchstens drei Monate des Zeitraums. Vorausgesetzt ist der Anspruch nach Abs 1
+    (vorzeitige Entlassung ohne wichtigen Grund oder verschuldeter Austritt); die Funktion prüft ihn nicht.
     * @key 10008073/p29/abs2 -/
 def sofortOhneAbzugCent (zeitraumMonate monatsentgeltCent : Nat) : Nat :=
   min zeitraumMonate 3 * monatsentgeltCent
 
 /-- **§ 29 Abs 2** („den Rest zur vereinbarten oder gesetzlichen Zeit“): der Rest des Zeitraums, gekürzt um die Anrechnung nach Abs 1. `anrechnungCent` ist nur, was aus der Zeit ab dem vierten Monat anzurechnen ist
-    (zu § 29 AngG: RS0028296, RS0028317; Übertragung auf das Gutsangestelltengesetz ist Analogie).
+    (zu § 29 AngG: RS0028296, RS0028317; Übertragung auf das Gutsangestelltengesetz ist Analogie). Vorausgesetzt ist wieder der Anspruch
+    nach Abs 1.
     * @key 10008073/p29/abs2 -/
 def restCent (zeitraumMonate monatsentgeltCent anrechnungCent : Nat) : Nat :=
   (zeitraumMonate - 3) * monatsentgeltCent - anrechnungCent
@@ -112,6 +117,13 @@ def ruecktrittDienstgeber (bedingterTag tagVersaeumt nichtAngetreten hindernisUn
     * @key 10008073/p30/abs3/satz2 -/
 def ruecktrittDienstnehmer (austrittsgrund : Wertung) (verzoegerungBeimDienstgeber : Bool) (verzoegerungTage : Nat) : Wertung :=
   if verzoegerungBeimDienstgeber && decide (14 < verzoegerungTage) then .ja else austrittsgrund
+
+/-- **§ 30 Abs 3 Satz 3:** Tritt der Dienstnehmer trotz einer Verzögerung um mehr als 14 Tage aus Verschulden oder Zufall auf Seiten des
+    Dienstgebers den Dienst an, gebührt das Entgelt ab dem Tag, an dem er hätte angetreten werden sollen (`geplant`). `none`, wenn der
+    Satz nicht eingreift.
+    * @key 10008073/p30/abs3/satz3 -/
+def entgeltAbGeplantemTag (verzoegerungBeimDienstgeber angetreten : Bool) (verzoegerungTage : Nat) (geplant : Datum) : Option Datum :=
+  if verzoegerungBeimDienstgeber && angetreten && decide (14 < verzoegerungTage) then some geplant else none
 
 /-- **§ 31 Abs 1 Satz 2:** Ersatz bei befristetem Dienstverhältnis nach dem Rücktritt durch den Dienstgeber ohne wichtigen Grund (ebenso, wenn
     der Dienstnehmer aus Verschulden des Dienstgebers zurücktritt; diesen Fall prüft die Funktion nicht gesondert):
@@ -175,6 +187,11 @@ example : ruecktrittDienstgeber true false false false 0 .offen = .offen := by d
 example : ruecktrittDienstnehmer .nein true 15 = .ja := by decide
 example : ruecktrittDienstnehmer .nein true 14 = .nein := by decide
 example : ruecktrittDienstnehmer .nein false 30 = .nein := by decide
+
+example : entgeltAbGeplantemTag true true 15 ⟨2027, 1, 1⟩ = some ⟨2027, 1, 1⟩ := by decide
+example : entgeltAbGeplantemTag true true 14 ⟨2027, 1, 1⟩ = none := by decide
+example : entgeltAbGeplantemTag false true 30 ⟨2027, 1, 1⟩ = none := by decide
+example : entgeltAbGeplantemTag true false 30 ⟨2027, 1, 1⟩ = none := by decide
 
 example : ruecktrittsErsatzCent ⟨2027, 1, 1⟩ 2 300000 = some 600000 := by decide
 example : ruecktrittsErsatzCent ⟨2027, 1, 1⟩ 3 300000 = some 900000 := by decide

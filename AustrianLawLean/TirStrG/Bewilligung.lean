@@ -51,6 +51,9 @@ dahin nicht begonnen wurde: Ob ein Ende an einem freien Tag rückt, ist offen (L
 * @nicht-modelliert 20000250/p44/abs7: andere oder zusätzliche Auflagen bei Gefährdung der Nachbarn
 * @nicht-modelliert 20000250/p44/abs8: Anzeige der Fertigstellung ohne Frist
 * @nicht-modelliert 20000250/p46/abs1: Zustand ‚angemessen und zumutbar‘, ohne Maßstab
+* @nicht-modelliert 20000250/p46/abs2/satz2: Ergebnis der Prüfung in einem Befund festhalten (Dokumentation)
+* @nicht-modelliert 20000250/p46/abs2/satz3: Aufbewahrung des Befunds durch den Straßenverwalter
+* @nicht-modelliert 20000250/p48/abs6/satz2: Befugnis der Behörde bei Gefahr im Verzug auf Kosten des Eigentümers, ohne Pflicht
 * @nicht-modelliert 20000250/p48/abs5: Auftrag bei Verletzung der Erhaltungspflichten
 * @nicht-modelliert 20000250/p48/abs4: Anzeigepflichtige Vorhaben ohne Anzeige: Untersagung, dann Frist von einem Monat wie in `beseitigungAufzutragen`; die Varianten der Sätze 1 und 3 sind nicht eigens modelliert (Satz 2 rechnet `beseitigungAufzutragen` mit)
 * @nicht-modelliert 20000250/p74b/abs1: Entscheidung durch schriftlichen Bescheid
@@ -255,11 +258,27 @@ example : (3 : Nat) = 3 := holz_dreijaehrig ⟨2026, 1, 1⟩ ⟨2000, 6, 1⟩ .s
 
 /-! ## § 48: Herstellung des gesetzmäßigen Zustandes -/
 
+/-- **§ 48 Abs 1 Satz 1**: Ist dem Straßenverwalter die Fortsetzung der Arbeiten zu untersagen? `bewilligungspflichtig` heißt nach § 40 Abs 1,
+    `ohneBewilligung`: keine rechtskräftige Straßenbaubewilligung liegt vor, `abweichung`: die Ausführung weicht so ab, dass auch bei
+    einer bestehenden Straße eine Bewilligung nötig wäre. `none` vor 2000.
+    @key 20000250/p48/abs1/satz1 -/
+def fortsetzungUntersagen (tag : Datum) (bewilligungspflichtig ohneBewilligung abweichung : Wertung) : Option Wertung :=
+  if tag.lt ab2000 then none else some (und bewilligungspflichtig (oder ohneBewilligung abweichung))
+
+/-- Ohne Bewilligung, mit Abweichung, bewilligungsfrei, keines von beidem und offen. -/
+example : fortsetzungUntersagen ⟨2026, 6, 1⟩ ja ja nein = some ja ∧ fortsetzungUntersagen ⟨2026, 6, 1⟩ ja nein ja = some ja ∧
+    fortsetzungUntersagen ⟨2026, 6, 1⟩ nein ja ja = some nein ∧ fortsetzungUntersagen ⟨2026, 6, 1⟩ ja nein nein = some nein ∧
+    fortsetzungUntersagen ⟨2026, 6, 1⟩ ja offen nein = some offen ∧ fortsetzungUntersagen ⟨1999, 12, 31⟩ ja ja nein = none := by decide
+
 /-- **§ 48 Abs 1 Satz 2, Abs 2 und Abs 4 Satz 2**: Ist am Tag `tag` die Beseitigung aufzutragen? `zustellung`: Zustellung des Untersagungsbescheides (Abs 1, 4) bzw. der
     Androhung (Abs 2); `nachgeholt`: Tag des nachträglichen Ansuchens (Abs 1, 2) bzw. der Anzeige (Abs 4); `versagt`: Bewilligung versagt bzw. Vorhaben untersagt, weil es
     § 37 Abs 1 nicht entspricht. Die Frist ist ein Monat. `nein` heißt: derzeit nicht. `none` bei Zustellung vor 2000 oder einem Tag vor der Zustellung.
     @key 20000250/p48/abs1/satz2
-    @key 20000250/p48/abs2 -/
+    @key 20000250/p48/abs2
+    Nach § 48 Abs 3 Satz 2 gilt dies sinngemäß, wenn ein angezeigtes Vorhaben untersagt wird, weil es eine Bewilligung braucht; nach Satz 3 ist
+    bei Untersagung wegen § 37 Abs 1 die Beseitigung ohne Frist aufzutragen (Eingabe `versagt`).
+    @key 20000250/p48/abs3/satz2
+    @key 20000250/p48/abs3/satz3 -/
 def beseitigungAufzutragen (zustellung : Datum) (nachgeholt : Option Datum) (versagt : Bool) (tag : Datum) : Option Wertung :=
   if zustellung.lt ab2000 ∨ tag.lt zustellung then none
   else

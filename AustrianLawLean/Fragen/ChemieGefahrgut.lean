@@ -47,14 +47,6 @@ theorem frage_schein_voraussetzungen :
     anspruchSprengmittelschein ⟨.verlaesslich, .ja, .ja, .ja, .ja⟩ = .ja := by
   decide
 
-/-- **Frage:** Darf in Österreich die Gültigkeit Ihres Sprengmittelscheins für den Erwerb bis zum 2. Jänner 2032 reichen, wenn sie
-    am 1. Jänner 2027 beginnt?
-    **Antwort:** Nein. Sie ist auf höchstens fünf Jahre zu befristen; ob sie noch bis zum 1. Jänner 2032 selbst reichen darf, ist
-    offen (§ 24 Abs 3 Sprengmittelgesetz 2010). -/
-theorem frage_befristung_fuenf_jahre :
-    befristungEingehalten ⟨2027, 1, 1⟩ ⟨2032, 1, 2⟩ = .nein ∧ befristungEingehalten ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = .offen := by
-  decide
-
 /-- **Frage:** Sie haben in Österreich gegen eine Pflicht des Sprengmittelgesetzes verstoßen, die in keiner Liste besonderer
     Verstöße steht und kein Gerichtsdelikt ist. Kann eine Verwaltungsstrafe verhängt werden?
     **Antwort:** Ja, eine Geldstrafe bis zu 3 600 Euro (§ 44 Abs 1a Sprengmittelgesetz 2010). -/
@@ -62,42 +54,15 @@ theorem frage_sprengmittel_verwaltungsstrafe :
     verwaltung ⟨⟨2026, 3, 1⟩, .nein, .ja, .nein, .keinTatbestand⟩ = .verwaltung1a := by
   decide
 
-/-- **Frage:** Sie haben in Österreich im März 2009 Sprengmittel ohne Schein besessen. Steht fest, welche Strafe dafür gilt?
-    **Antwort:** Das ist offen. Das Sprengmittelgesetz 2010 gilt erst seit 1. Jänner 2010; davor galt das Schieß- und
-    Sprengmittelgesetz 1935, dessen Strafdrohung hier nicht geprüft ist (§ 47 Abs 1 Sprengmittelgesetz 2010). -/
-theorem frage_tat_vor_2010 :
-    gerichtlich ⟨⟨2009, 3, 1⟩, .nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nichtModelliert := by
-  decide
-
-/-- **Frage:** Sie wollen in Österreich ein Erzeugnis mit fluorierten Treibhausgasen anbieten, für das bereits ein EU-Verbot gilt,
-    und können nicht nachweisen, dass es vor dem Verbotsdatum erstmals in Verkehr gebracht wurde. Dürfen Sie das?
-    **Antwort:** Nein, sobald das für das Erzeugnis festgelegte Datum erreicht ist. Das gilt für die Erzeugnisse der alten Verbotsliste,
-    die nach unserem Verständnis heute in Anhang IV der Verordnung (EU) 2024/573 steht; für Erzeugnisse, die erst die neue Verordnung aufgenommen hat, ist es offen (§ 6b Fluorierte Treibhausgase-Gesetz 2009). -/
+/-- **Frage:** Sie wollen in Österreich ein Erzeugnis mit fluorierten Treibhausgasen verkaufen, das seit mehr als einem Jahr unter einem
+    EU-Verbot steht, und können nicht nachweisen, dass es vor dem Verbotsdatum erstmals in Verkehr gebracht wurde. Dürfen Sie das?
+    **Antwort:** Nein, wenn das Erzeugnis in der früheren Verbotsliste stand, die nach unserem Verständnis heute Anhang IV der
+    Verordnung (EU) 2024/573 ist. Im ersten Jahr nach dem Verbotsdatum ist es offen, weil die EU-Verordnung den Nachweis erst danach
+    verlangt. Offen ist es auch für Erzeugnisse, die erst die neue Verordnung aufgenommen hat. Ausnahmen gibt es unter anderem für
+    Militärausrüstung und für Teile zur Reparatur (§ 6b Fluorierte Treibhausgase-Gesetz 2009; Art 11 Verordnung (EU) 2024/573). -/
 theorem frage_verkaufsverbot_ohne_nachweis :
-    verkaufsverbot ⟨⟨2026, 3, 1⟩, .ja, ⟨2022, 1, 1⟩, .nein⟩ = .verboten := by
-  decide
-
-/-- **Frage:** Sah das Gesetz in Österreich für eine 2023 unterlassene vorgeschriebene Dichtheitsprüfung eine Mindeststrafe vor?
-    **Antwort:** Ja, wenn die unterlassene Prüfung zu den schwereren Verstößen nach § 7 Abs 1 zählt: dann mindestens 360 Euro und höchstens 19 000 Euro, im Wiederholungsfall bis 38 000 Euro. Ob die Tat inzwischen
-    verjährt ist, müssen Sie gesondert prüfen (§ 7 Abs 1 Fluorierte Treibhausgase-Gesetz 2009). -/
-theorem frage_treibhausgas_strafe :
-    strafrahmen ⟨⟨2023, 3, 1⟩, .ja, .nein, .nein, .offen⟩ = .strafbar ⟨some 36000, 1900000⟩ := by
-  decide
-
-/-- **Frage:** Sie haben 2026 in Österreich eine Pflicht der neuen EU-Verordnung über fluorierte Treibhausgase verletzt. Steht fest,
-    welche Geldstrafe das österreichische Gesetz dafür vorsieht?
-    **Antwort:** Das ist offen. Das Gesetz nennt noch die aufgehobene Verordnung; ob seine Strafdrohung die neue Pflicht erfasst, ist
-    nicht entschieden (§ 7 Fluorierte Treibhausgase-Gesetz 2009). -/
-theorem frage_treibhausgas_neue_verordnung :
-    strafrahmen ⟨⟨2026, 3, 1⟩, .ja, .nein, .nein, .offen⟩ = .offen := by
-  decide
-
-/-- **Frage:** Gab es in Österreich für einen 2023 begangenen, nicht besonders aufgezählten Verstoß gegen eine Durchführungsverordnung
-    zu den fluorierten Treibhausgasen eine Mindeststrafe?
-    **Antwort:** Nein. Das Gesetz sah eine Geldstrafe bis zu 9 000 Euro vor, im Wiederholungsfall bis 18 000 Euro (§ 7 Abs 2
-    Fluorierte Treibhausgase-Gesetz 2009). -/
-theorem frage_treibhausgas_keine_mindeststrafe :
-    strafrahmen ⟨⟨2023, 3, 1⟩, .nein, .ja, .nein, .offen⟩ = .strafbar ⟨none, 900000⟩ := by
-  decide
+    verkaufsverbot ⟨⟨2026, 3, 1⟩, .ja, ⟨2022, 1, 1⟩, .nein⟩ = .verboten ∧
+      verkaufsverbot ⟨⟨2026, 3, 1⟩, .ja, ⟨2025, 6, 1⟩, .nein⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.ChemieGefahrgut

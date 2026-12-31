@@ -33,13 +33,15 @@ def beginn : Zeile → Beginn
   | .vorstellung => .zustellung
 
 def frei : Zeile → Frei
-  | .vorstellung => .nichtErfasst
+  | .vorstellung => .ohneHeiligabend
 
-/-- Zustellung am 5. Juni 2026: Vorstellung am 19. Juni rechtzeitig, am 20. Juni nicht. -/
+/-- Zustellung am 5. Juni 2026: Vorstellung am 19. Juni rechtzeitig, am 20. Juni nicht. Zustellung am 6. Juni (Ende am Samstag): am Montag,
+22. Juni, noch rechtzeitig. -/
 theorem tirstrg_vorstellung_frist :
     dauer .vorstellung = .wochen 2 ∧
     AustrianLawLean.TirStrG.Interessentschaft.vorstellungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = some ja ∧
-    AustrianLawLean.TirStrG.Interessentschaft.vorstellungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 20⟩ = some nein := by
+    AustrianLawLean.TirStrG.Interessentschaft.vorstellungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 20⟩ = some nein ∧
+    AustrianLawLean.TirStrG.Interessentschaft.vorstellungRechtzeitig ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ = some ja := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.TirStrG

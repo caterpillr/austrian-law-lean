@@ -225,7 +225,12 @@ def mslJahre (stufe : Nat) : Option Nat :=
 § 48a Abs 4), verschieben die Vorrückung; liegt eine solche Zeit seit der letzten Vorrückung (`ohneNichtZaehlendeZeit = false`), ist das
 Ergebnis `none`. Für Lehrkräfte ohne eigene Dauern sagt Abs 2 nur ‚frühestens‘: nach zwei Jahren ist es `offen`.
 @key 10000420/p22/abs1a/satz1
+@key 10000420/p22/abs2/satz5-6
 @key 10000420/p64a/abs4
+@nicht-modelliert 10000420/p22/abs1a/satz2-4: Verweis auf die Regeln des Oö. GG 2001 zum Besoldungsdienstalter, näher in Abs 2
+@nicht-modelliert 10000420/p22/abs1a/satz5-6: Änderungsvermerk
+@nicht-modelliert 10000420/p22/abs2/satz1-2: erklärt zehn Jahre Besoldungsdienstalter zu Erfahrungszeiten (Verweis auf § 7 Abs 2 Oö. GG 2001), nicht gerechnet
+@nicht-modelliert 10000420/p22/abs2/satz7-8: Änderungsvermerk
 @nicht-modelliert 10000420/p22/abs1: Geltung nur ohne Oö. GG 2001 (Annahme dieser Funktionen), Präklusion nicht ausgearbeitet
 @nicht-modelliert 10000420/p64a/abs1: Entlohnungsgruppen msl 1 bis 5, Aufzählung
 @nicht-modelliert 10000420/p64a/abs2: 14 Entlohnungsstufen, in `mslJahre` berücksichtigt

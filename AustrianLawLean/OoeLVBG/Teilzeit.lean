@@ -90,7 +90,7 @@ def imAlter (n : Nat) (stichtag geburt schuleintritt : Datum) : Wertung :=
   else if stichtag = schuleintritt then .offen
   else .nein
 
-/-- § 25a Abs 3: die Altersvoraussetzung am Tag, in der Fassung dieses Tages.
+/-- § 25a Abs 3: die Altersvoraussetzung am Tag, in der Fassung dieses Tages. Vor der Geburt gibt es kein Kind, das zu pflegen ist: `nein`.
 @key 10000420/p25a/abs3
 @nicht-modelliert 10000420/p25a/abs2: erlaubt wiederholtes Befristen, ohne Zahl, Frist oder Bedingung
 @nicht-modelliert 10000420/p25a/abs4: Recht auf das frühere Ausmaß nach Ablauf, in diesem Paket nicht ausgearbeitet
@@ -100,11 +100,21 @@ def imAlter (n : Nat) (stichtag geburt schuleintritt : Datum) : Wertung :=
 @nicht-modelliert 10000420/p25a/abs11: verweist auf § 23 Abs 8 AngG, der hier nicht gelesen wurde -/
 def alterErfuellt (stichtag geburt schuleintritt : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨2021, 8, 1⟩ then none
+  else if Datum.lt stichtag geburt then some .nein
   else if Datum.lt stichtag ⟨2022, 8, 1⟩ then some (imAlter 7 stichtag geburt schuleintritt)
   else if Datum.lt stichtag ⟨2024, 1, 1⟩ then
     some (if imAlter 7 stichtag geburt schuleintritt = imAlter 8 stichtag geburt schuleintritt then imAlter 8 stichtag geburt schuleintritt
       else .offen)
   else some (imAlter 8 stichtag geburt schuleintritt)
+
+/-- Grenzen der Altersgrenze: 31. Juli und 1. August 2022, 31. Dezember 2023 und 1. Jänner 2024; dazwischen offen, wo das siebente und das
+achte Lebensjahr verschieden antworten. -/
+example : alterErfuellt ⟨2022, 7, 31⟩ ⟨2015, 1, 1⟩ ⟨2021, 9, 1⟩ = some .nein ∧
+    alterErfuellt ⟨2022, 8, 1⟩ ⟨2015, 1, 1⟩ ⟨2021, 9, 1⟩ = some .offen ∧
+    alterErfuellt ⟨2023, 12, 31⟩ ⟨2016, 6, 1⟩ ⟨2022, 9, 1⟩ = some .offen ∧
+    alterErfuellt ⟨2024, 1, 1⟩ ⟨2016, 6, 1⟩ ⟨2022, 9, 1⟩ = some .ja ∧
+    alterErfuellt ⟨2023, 6, 1⟩ ⟨2017, 1, 1⟩ ⟨2022, 9, 1⟩ = some .ja ∧
+    alterErfuellt ⟨2023, 6, 1⟩ ⟨2015, 1, 1⟩ ⟨2021, 9, 1⟩ = some .nein := by decide +kernel
 
 /-- Die Rechtsfolge für die Teilzeit. -/
 inductive Ergebnis where
@@ -119,7 +129,8 @@ inductive Ergebnis where
 
 /-- § 25a Abs 3 und 6: Anspruch auf Teilzeit zur Pflege oder Betreuung eines Kindes. Abs 6 gilt für Abs 1 bis 3 und geht vor.
 @key 10000420/p25a/abs1
-@key 10000420/p25a/abs6/satz1 -/
+@key 10000420/p25a/abs6/satz1
+@nicht-modelliert 10000420/p25a/abs6/satz2-4: Pflicht zur schriftlichen Begründung ohne eigene Rechtsfolge; Satz 3 und 4 sind der Änderungsvermerk -/
 def teilzeit (l : Lage) : Option Ergebnis :=
   (alterErfuellt l.stichtag l.geburt l.schuleintritt).map fun alter =>
     match l.verwendbar with
@@ -138,9 +149,8 @@ theorem ohne_arbeitsplatz_nicht (l : Lage) (h : l.verwendbar = .nein) (ht : Datu
   unfold teilzeit alterErfuellt
   rw [ht, h]
   simp only [Bool.false_eq_true, ↓reduceIte]
-  split
-  · rfl
-  · split <;> rfl
+  repeat' split
+  all_goals rfl
 
 /-- Ein eigenes Kind, geboren am 10. März 2020, Schuleintritt am 7. September 2026. -/
 def musterLage : Lage :=
@@ -165,6 +175,8 @@ theorem ooelvbg_alter_grenzen :
     teilzeit { musterLage with stichtag := ⟨2023, 3, 3⟩, geburt := ⟨2016, 3, 2⟩, schuleintritt := ⟨2022, 9, 1⟩ } = some .offen ∧
     teilzeit { musterLage with stichtag := ⟨2024, 3, 3⟩, geburt := ⟨2017, 3, 2⟩, schuleintritt := ⟨2023, 9, 1⟩ } = some .zuGewaehren ∧
     teilzeit { musterLage with stichtag := ⟨2021, 7, 31⟩ } = none ∧
+    teilzeit { musterLage with geburt := ⟨2027, 1, 16⟩ } = some .nachInteressen ∧
+    teilzeit { musterLage with geburt := ⟨2027, 1, 15⟩ } = some .zuGewaehren ∧
     teilzeit { musterLage with kind := .anderes } = some .nachInteressen ∧
     teilzeit { musterLage with verwendbar := .offen } = some .offen := by
   decide +kernel
@@ -200,9 +212,12 @@ def schutzLetzterTag (ende geburt : Datum) : Nat :=
   min (ende.toTag + 28) (((geburt.plusJahre 4).vortag).toTag + 28)
 
 /-- § 25a Abs 9: ob der Schutz an einem Tag besteht. Für andere als die genannten Bediensteten regelt Abs 9 ihn nicht; den Schutz vor
-dem Beginn der Teilzeit (MSchG, VKG) modelliert die Funktion nicht (`none`). Für ein vor 2000 geborenes Kind antwortet sie ebenfalls `none`: Der Schutz endete
+dem Beginn der Teilzeit (MSchG, VKG) modelliert die Funktion nicht (`none`). Ein `true` heißt nur: innerhalb der Höchstdauer; trotz
+Schutzes kann der Dienstgeber nach Abs 9 Satz 3 kündigen (`kuendigungRechtzeitig`). Für ein vor 2000 geborenes Kind antwortet sie ebenfalls `none`: Der Schutz endete
 spätestens 2004, vor dem erfassten Zeitraum.
-@key 10000420/p25a/abs9/satz2 -/
+@key 10000420/p25a/abs9/satz2
+@nicht-modelliert 10000420/p25a/abs9/satz1: bestimmt den Personenkreis, der hier die Eingabe `gruppeAbs9` ist
+@nicht-modelliert 10000420/p25a/abs9/satz4-5: Änderungsvermerk -/
 def geschuetzt (gruppeAbs9 : Bool) (stichtag beginn ende geburt : Datum) : Option Bool :=
   if Datum.lt ende ⟨2021, 8, 1⟩ || Datum.lt geburt ⟨2000, 1, 1⟩ || Datum.lt stichtag beginn || Datum.lt beginn geburt || !gruppeAbs9 then none
   else some (stichtag.toTag ≤ schutzLetzterTag ende geburt)

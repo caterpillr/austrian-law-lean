@@ -52,12 +52,25 @@ Entscheidungstexte): kein Treffer.
 * Monatsbezug je Wochenstunde: Monatsbezug durch die Wochenstunden des letzten Monats. Ein „Monat“ der Konsumationsphase hat für die
   Resttage 30 Tage (§ 25c Abs 5 Satz 2).
 
+## Spannungen
+
+**Die Zeitwertzulage nach § 25c Abs 6 zählt die Wochen je Monat zweimal.**
+
+* Wörtlich: Monatsbezug je Wochenstunde mal Ausgleichswochenstunden mal 4,33. Bei 4 000 Euro Monatsbezug, 40 Wochenstunden und
+  10 Ausgleichswochenstunden sind das 4 330 Euro Zulage im Monat, neben dem Bezug für die Teilzeit.
+* Ohne den Faktor 4,33: 1 000 Euro. So rechnet Abs 6 Satz 1 und 2 bei der Freistellung, und die Dauer nach Abs 5 passt dazu
+  (mit 4,33 wäre das Guthaben rund 4,33-mal so schnell verbraucht wie nach Abs 5 gerechnet).
+* Denselben Wortlaut haben § 112b Abs 6 Oö. GDG 2002, § 70d Abs 6 Oö. LBG 1993 und § 70b Abs 6 Oö. StGBG 1992; keiner erklärt den
+  Faktor. Materialien nicht gelesen, Rechtsprechung: kein Treffer.
+
+`zeitwertzulage` gibt deshalb beide Rechnungen aus und entscheidet sich für keine.
+
 ## Nicht modelliert
 
 * Die COVID-19-Sonderregeln für Fristen vom Frühjahr 2020 (es sind keine Behördenfristen).
-* § 25c Abs 2 Satz 2 und 4 (Aussetzen aus schwerwiegenden Gründen, Nebengebühren), Abs 2a (Dienstgeberbeiträge; § 84 Abs 4 und
-  § 88 Abs 2 nennen dafür verschiedene Wirksamkeiten), Abs 4 (Anspruch auf die Konsumation selbst, Angaben im Ansuchen, teilweise Konsumation), Abs 6 Satz 3 und 4
-  (Nebengebühren), Abs 7 (Verbrauch, Urlaub, Abfertigung), Abs 10 (Überweisung an die Pensionskasse).
+* § 25c Abs 2 Satz 3 und 5 (Aussetzen aus schwerwiegenden Gründen, Nebengebühren), Abs 2a (Dienstgeberbeiträge; § 84 Abs 4 und
+  § 88 Abs 2 nennen dafür verschiedene Wirksamkeiten), Abs 4 (Anspruch auf die Konsumation selbst, Angaben im Ansuchen, teilweise Konsumation), Abs 6 Satz 4 bis 8
+  (Zulage als Teil des Monatsbezugs, Nebengebühren), Abs 7 (Verbrauch, Urlaub, Abfertigung), Abs 10 (Überweisung an die Pensionskasse).
 * § 15 Oö. GG 2001 und der Bezug nach § 15 Oö. LVBG: Gehalt, Monatsbezug und Höchstbeträge sind Eingaben.
 -/
 
@@ -138,7 +151,7 @@ theorem ooelvbg_genehmigung_grenzen :
 /-! ## Ansparphase (Abs 2 und 3) -/
 
 /-- § 25c Abs 2 Satz 1, § 88 Abs 1: ob ein Abzug von `punkte` ganzen Prozentpunkten mit Wirksamkeit am Tag möglich ist.
-@key 10000420/p25c/abs2/satz1 -/
+@key 10000420/p25c/abs2/satz1-2 -/
 def abzugZulaessig (wirksam : Datum) (punkte : Nat) : Option Wertung :=
   if Datum.lt wirksam ⟨2015, 1, 1⟩ then none
   else some <|
@@ -156,9 +169,12 @@ theorem abzug_grenzen :
     abzugZulaessig ⟨2014, 12, 31⟩ 5 = none := by
   decide
 
-/-- § 25c Abs 2 Satz 3: Bei einem Beschäftigungsausmaß bis zu einem Viertel der Vollzeit werden die Beiträge ausgesetzt. Die Stunden
+/-- § 25c Abs 2 Satz 4: Bei einem Beschäftigungsausmaß bis zu einem Viertel der Vollzeit werden die Beiträge ausgesetzt. Die Stunden
 sind Minuten je Woche; unmögliche Angaben ergeben `none`.
-@key 10000420/p25c/abs2/satz3 -/
+@key 10000420/p25c/abs2/satz4
+@nicht-modelliert 10000420/p25c/abs2/satz3: Aussetzen aus schwerwiegenden persönlichen Gründen ab dem Folgemonat auf Ansuchen; die Gründe und das Ansuchen sind nicht Teil der Eingaben
+@nicht-modelliert 10000420/p25c/abs2/satz5-6: Nebengebühren ungekürzt, Wochendienstzeit unverändert; ohne eigene Rechnung
+@nicht-modelliert 10000420/p25c/abs2/satz7-8: Änderungsvermerk -/
 def beitraegeAusgesetzt (ausmassMin vollzeitMin : Nat) : Option Bool :=
   if vollzeitMin = 0 || vollzeitMin < ausmassMin then none else some (4 * ausmassMin ≤ vollzeitMin)
 
@@ -167,7 +183,7 @@ theorem ausgesetzt_grenzen :
     beitraegeAusgesetzt 2401 2400 = none ∧ beitraegeAusgesetzt 0 0 = none := by
   decide
 
-/-- § 25c Abs 2 Satz 1: Ein Ansuchen, den Abzug zu ändern oder auszusetzen, wirkt für das Kalenderjahr `jahr`, wenn es bis zum
+/-- § 25c Abs 2 Satz 1 und 2: Ein Ansuchen, den Abzug zu ändern oder auszusetzen, wirkt für das Kalenderjahr `jahr`, wenn es bis zum
 31. Oktober des Vorjahres einlangt. -/
 def aenderungRechtzeitig (eingang : Datum) (jahr : Nat) : Option Wertung :=
   if eingang.jahr < 2015 || jahr < 2016 then none
@@ -182,12 +198,12 @@ theorem ooelvbg_aenderung_grenzen :
 
 /-- § 25c Abs 3 Satz 1 und 2: die Bezugswerte eines Jahres in Hundertsteln. Ein Bezugswert ist ein Prozent des Gehalts der
 Gehaltsstufe 2 der Dienstklasse V im Monat der Zuführung. Beträge in Cent.
-@key 10000420/p25c/abs3/satz2 -/
+@key 10000420/p25c/abs3/satz1-2 -/
 def bezugswerte (beitragCent gehaltCent : Nat) : Option Nat :=
   if gehaltCent = 0 then none else some ((20000 * beitragCent + gehaltCent) / (2 * gehaltCent))
 
-/-- § 25c Abs 3 Satz 3: die jährliche Gutschrift in Hundertsteln: alte und neue Bezugswerte mal 1,0075, auf zwei Stellen gerundet.
-@key 10000420/p25c/abs3/satz3 -/
+/-- § 25c Abs 3 Satz 2: die jährliche Gutschrift in Hundertsteln: alte und neue Bezugswerte mal 1,0075, auf zwei Stellen gerundet.
+@key 10000420/p25c/abs3/satz2 -/
 def gutschrift (alt neu : Nat) : Nat := ((alt + neu) * 10075 + 5000) / 10000
 
 /-- Der Stand des Kontos nach den Jahreswerten in zeitlicher Reihenfolge. -/
@@ -201,9 +217,10 @@ theorem gutschrift_nie_weniger (alt neu : Nat) : alt + neu ≤ gutschrift alt ne
 /-- Anwendung auf zwei Jahre. -/
 example : 1000 + 500 ≤ gutschrift 1000 500 := gutschrift_nie_weniger _ _
 
-/-- § 25c Abs 3 Satz 4: das Gesamtguthaben in Cent: Bezugswerte mal ein Prozent des Gehalts im letzten Dienstmonat. Eine Rundung auf
+/-- § 25c Abs 3 Satz 3: das Gesamtguthaben in Cent: Bezugswerte mal ein Prozent des Gehalts im letzten Dienstmonat. Eine Rundung auf
 Cent ordnet das Gesetz nicht an.
-@key 10000420/p25c/abs3/satz4 -/
+@key 10000420/p25c/abs3/satz3
+@nicht-modelliert 10000420/p25c/abs3/satz4-5: Änderungsvermerk -/
 def gesamtguthaben (hundertstel gehaltCent : Nat) : Rat := (hundertstel : Rat) * gehaltCent / 10000
 
 /-- Zwei Jahre mit je 3 000 Euro Beiträgen bei 3 000 Euro Vergleichsgehalt: 100 Bezugswerte je Jahr, mit Zinsen 202,26. -/
@@ -222,8 +239,14 @@ inductive Antragsfrist where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 25c Abs 4: Einlangen spätestens sechs Monate vor dem beabsichtigten Beginn.
-@key 10000420/p25c/abs4/satz2 -/
+/-- § 25c Abs 4 Satz 2 und 9: Einlangen spätestens sechs Monate vor dem beabsichtigten Beginn; ein verspätetes Ansuchen muss nicht
+berücksichtigt werden.
+@key 10000420/p25c/abs4/satz2
+@key 10000420/p25c/abs4/satz9
+@nicht-modelliert 10000420/p25c/abs4/satz1: Anspruch auf die Konsumation selbst; Frist und Ausmaß sind gerechnet, eine Gesamtprüfung nicht
+@nicht-modelliert 10000420/p25c/abs4/satz7: Zustimmung ohne Auflösungsansuchen liegt im Ermessen
+@nicht-modelliert 10000420/p25c/abs4/satz8: teilweise Konsumation liegt im Ermessen
+@nicht-modelliert 10000420/p25c/abs4/satz10-11: Änderungsvermerk -/
 def konsumationsAnsuchen (eingang beginn : Datum) : Option Antragsfrist :=
   if Datum.lt eingang ⟨2015, 1, 1⟩ then none
   else if beginn.jahr < 2000 || Datum.lt beginn eingang then none
@@ -252,7 +275,8 @@ theorem konsumation_frist_grenzen :
   decide +kernel
 
 /-- § 25c Abs 4 Satz 4 bis 6: ob die Ausgleichswochenstunden zulässig sind. `tatsaechlichMin` sind die daneben zu leistenden
-Wochenminuten, bei einer Freistellung null. -/
+Wochenminuten, bei einer Freistellung null.
+@key 10000420/p25c/abs4/satz4-6 -/
 def ausgleichZulaessig (freistellung : Bool) (ausgleichMin tatsaechlichMin : Nat) : Option Bool :=
   if freistellung && tatsaechlichMin != 0 then none
   else if ausgleichMin = 0 then some false
@@ -305,22 +329,34 @@ theorem vierzehn_bezuege_ein_jahr (m h : Nat) (hm : 0 < m) (hh : 0 < h) :
 example : konsumationsDauer (14 * 400000) 400000 2400 2400 = some (12, 0) :=
   vierzehn_bezuege_ein_jahr _ _ (by decide) (by decide)
 
-/-- § 25c Abs 6 Satz 1: während der Freistellung der Teil des bisherigen Monatsbezugs, der den Ausgleichswochenstunden entspricht,
+/-- § 25c Abs 6 Satz 1 und 2: während der Freistellung der Teil des bisherigen Monatsbezugs, der den Ausgleichswochenstunden entspricht,
 in Cent.
-@key 10000420/p25c/abs6/satz1 -/
+@key 10000420/p25c/abs6/satz1-2 -/
 def freistellungsBezug (bezugCent wochenMin ausgleichMin : Nat) : Option Rat :=
   if wochenMin = 0 then none else some ((bezugCent : Rat) * ausgleichMin / wochenMin)
 
-/-- § 25c Abs 6 Satz 2: die Zeitwertzulage bei Teilzeit in Cent: Monatsbezug je Wochenstunde mal Ausgleichsstunden mal 4,33.
-@key 10000420/p25c/abs6/satz2 -/
-def zeitwertzulage (bezugCent wochenMin ausgleichMin : Nat) : Option Rat :=
-  if wochenMin = 0 then none else some ((bezugCent : Rat) / wochenMin * ausgleichMin * 433 / 100)
+/-- Die beiden Rechnungen der Zeitwertzulage in Cent (`## Spannungen`). -/
+structure Zulage where
+  /-- Wörtlich, mit dem Faktor 4,33. -/
+  woertlich : Rat
+  /-- Ohne den Faktor. -/
+  ohneFaktor : Rat
+  deriving DecidableEq, Repr
+
+/-- § 25c Abs 6 Satz 3: die Zeitwertzulage bei Teilzeit in Cent: Monatsbezug je Wochenstunde mal Ausgleichsstunden, wörtlich mal 4,33.
+Der Wortlaut ergibt einen Betrag, der nicht zur Freistellung und zur Dauer passt; welche Rechnung gilt, ist offen.
+@key 10000420/p25c/abs6/satz3
+@nicht-modelliert 10000420/p25c/abs6/satz4-5: die Zulage gilt als Teil des Monatsbezugs; Folge für andere Ansprüche, nicht ausgearbeitet
+@nicht-modelliert 10000420/p25c/abs6/satz6-8: Nebengebühren einstellen oder anpassen, nicht ausgearbeitet -/
+def zeitwertzulage (bezugCent wochenMin ausgleichMin : Nat) : Option Zulage :=
+  if wochenMin = 0 then none else
+    some ⟨(bezugCent : Rat) / wochenMin * ausgleichMin * 433 / 100, (bezugCent : Rat) / wochenMin * ausgleichMin⟩
 
 theorem ooelvbg_dauer_beispiele :
     konsumationsDauer 2800000 400000 2400 1200 = some (12, 0) ∧
     konsumationsDauer 1000000 400000 2400 2400 = some (2, 5) ∧
     konsumationsDauer 1000000 0 2400 2400 = none ∧
-    zeitwertzulage 400000 2400 600 = some 433000 ∧
+    zeitwertzulage 400000 2400 600 = some ⟨433000, 100000⟩ ∧
     zeitwertzulage 400000 0 600 = none ∧
     freistellungsBezug 400000 2400 1200 = some 200000 ∧ freistellungsBezug 400000 0 600 = none := by
   decide +kernel

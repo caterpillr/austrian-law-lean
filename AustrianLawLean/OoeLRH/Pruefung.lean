@@ -76,6 +76,34 @@ Ein Ereignis vor dem Stichtag ist `offen`.
   diesen Fall keine eigene Funktion. Offen für das nächste Paket.
 * § 12 (Personal: Stellenplan, Aufnahme nach öffentlicher Ausschreibung), § 13 (Geschäftsordnung, keine Frist), § 14 (Übergangs- und Schlussbestimmungen).
 
+
+## Stellen
+
+@nicht-modelliert 20000737/p2/abs1: Aufgabenkatalog des Landesrechnungshofs
+@nicht-modelliert 20000737/p2/abs2/satz1: Vorrang bestimmter Prüfungen, ohne Maß
+@nicht-modelliert 20000737/p2/abs3-6: Auftragsvorbehalte, weitere Aufgaben und Meinungsverschiedenheiten, nicht ausgearbeitet
+@nicht-modelliert 20000737/p4@LOO40013995/abs1-4: Arten und Anlässe der Prüfungen, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 20000737/p4@LOO40013995/abs5/satz1: Anlass der Sonderprüfung in größeren Gemeinden, nicht ausgearbeitet
+@nicht-modelliert 20000737/p4@LOO40013995/abs5/satz3: nur bei auffälliger Entwicklung bei Schulden, Wertung
+@nicht-modelliert 20000737/p4@LOO40013995/abs6-7: Form und Weg der Prüfungsaufträge, nicht ausgearbeitet
+@nicht-modelliert 20000737/p4@LOO40013995/abs8/satz2-4: Reihenfolge bei gleichzeitigen Aufträgen und Zurückweisung, nicht ausgearbeitet
+@nicht-modelliert 20000737/p4@LOO40013995/abs9: Gutachten im Rahmen der Aufsicht, nicht ausgearbeitet
+@nicht-modelliert 20000737/p6/abs1-4: Verkehr, Befugnisse und Auskunftspflichten, nicht ausgearbeitet
+@nicht-modelliert 20000737/p6/abs5/satz1: Mitteilung des Ergebnisses an die geprüfte Stelle
+@nicht-modelliert 20000737/p6/abs5/satz3: Berücksichtigung der Stellungnahme im Bericht
+@nicht-modelliert 20000737/p8/abs1/satz2-3: Kenntnisbringung an die Landesregierung und Inhalt des Berichts
+@nicht-modelliert 20000737/p8/abs2-6: Zuleitung, Inhalt und Form der Berichte, nicht ausgearbeitet
+@nicht-modelliert 20000737/p9@LOO40018545/abs1: Teilnahme des Direktors an den Verhandlungen
+@nicht-modelliert 20000737/p9@LOO40018545/abs2/satz1-2: Beschluss des Kontrollausschusses zur Folgeprüfung, Eingabe `beschluss`
+@nicht-modelliert 20000737/p9@LOO40018545/abs2/satz4-6: Inhalt und Veröffentlichung des Folgeberichts
+@nicht-modelliert 20000737/p9@LOO40018545/abs3: Rechte im Landtag und Änderungsvermerk
+@nicht-modelliert 20000737/p11/abs1-3: Bestellung, Voraussetzungen und Gelöbnis, nicht ausgearbeitet
+@nicht-modelliert 20000737/p11/abs4/z1-3: andere Endgründe als das Alter, nicht ausgearbeitet
+@nicht-modelliert 20000737/p11/abs4/z5: Amtsverlust durch Erkenntnis, nicht ausgearbeitet
+@nicht-modelliert 20000737/p11/abs5/satz1: Einleitung zur Wiederbestellung
+@nicht-modelliert 20000737/p11/abs5/z1/satz2: vereinfachte Beschlussfassung im Landtag bei einstimmigem Vorschlag
+@nicht-modelliert 20000737/p11/abs5/z2-3: Landtagsbeschluss und Folge ohne einstimmigen Vorschlag, nicht ausgearbeitet
+@nicht-modelliert 20000737/p11/abs6-8: Verantwortung, Bezüge und Vertretung, nicht ausgearbeitet
 -/
 
 -- Modultabelle: § 2 Abs 2 (Prüfprogramm, drei Gemeindeprüfungen), § 4 Abs 8 (Klubaufträge, sechs Monate), § 6 Abs 5 (Stellungnahme sechs Wochen oder drei Monate), § 8 Abs 1 (Tätigkeitsbericht 15. April), § 9 Abs 2 (Folgeprüfung zwölf Monate), § 11 Abs 4 und 5 (Amtsperiode sechs Jahre, Altersende, 14 Monate) des Oö. Landesrechnungshofgesetzes 2013 | `beispiel_ooe_initiativ`, `beispiel_ooe_klub`, `beispiel_ooe_stellungnahme`, `beispiel_ooe_direktor`, `beispiel_ooe_folgepruefung`, `beispiel_ooe_taetigkeitsbericht`
@@ -99,7 +127,8 @@ def fruehjahr2020Beruehrt (anfang ende : Datum) : Bool :=
 /-- § 2 Abs 2 Satz 2: Das Prüfprogramm darf „nicht mehr als drei Initiativprüfungen“ im Bereich der Gemeinden nach Abs 1 Z 8 bis 12
 vorsehen. Querschnittsprüfungen (`querschnitte`, Teil von `anzahl`) gelten „nur als eine einzige Prüfung“; wie viele es dann sind, ist offen
 (zwei Lesarten), mindestens aber eine. Ohne Querschnitt: `ja` bei höchstens drei, `nein` bei mehr. Mit Querschnitt: `ja`, wenn schon
-`anzahl` höchstens drei ist; `nein`, wenn auch alle Querschnitte als eine gezählt mehr als drei sind; sonst `offen`. `offen` auch bei mehr Querschnitten als Prüfungen oder vor dem Stichtag. Stelle: § 2 Abs 2 Satz 2. -/
+`anzahl` höchstens drei ist; `nein`, wenn auch alle Querschnitte als eine gezählt mehr als drei sind; sonst `offen`. `offen` auch bei mehr Querschnitten als Prüfungen oder vor dem Stichtag. Stelle: § 2 Abs 2 Satz 2.
+@key 20000737/p2/abs2/satz2 -/
 def initiativpruefungenNichtEntgegen (tag : Datum) (anzahl querschnitte : Nat) : Wertung :=
   if Datum.lt tag fassungStichtagOoe || querschnitte > anzahl then .offen
   else if querschnitte = 0 then (if anzahl ≤ 3 then .ja else .nein)
@@ -108,7 +137,8 @@ def initiativpruefungenNichtEntgegen (tag : Datum) (anzahl querschnitte : Nat) :
 /-- § 4 Abs 8 Satz 1: Solange ein Sonderprüfungs-Bericht zu einem Klub-Verlangen fehlt, kann ein weiterer Auftrag desselben Klubs „nur erteilt
 werden, wenn … mindestens sechs Monate vergangen sind“. Ist kein Bericht vorgelegt (`berichtVorgelegt = false`) und ist die Frist von sechs
 Monaten ab dem Eingang des offenen Verlangens (`eingang`) am Tag `neu` nicht verstrichen, `nein`. Sonst `ja`: die Sperre steht nicht
-entgegen, nicht „zulässig“ (weitere Voraussetzungen wie die Reihenfolge des Vorrangs sind nicht gerechnet). Stelle: § 4 Abs 8 Satz 1. -/
+entgegen, nicht „zulässig“ (weitere Voraussetzungen wie die Reihenfolge des Vorrangs sind nicht gerechnet). Stelle: § 4 Abs 8 Satz 1.
+@key 20000737/p4@LOO40013995/abs8/satz1 -/
 def klubAuftragNichtEntgegen (eingang neu : Datum) (berichtVorgelegt : Bool) : Wertung :=
   if Datum.lt neu fassungStichtagOoe || Datum.lt neu eingang then .offen
   else if berichtVorgelegt then .ja
@@ -118,7 +148,8 @@ def klubAuftragNichtEntgegen (eingang neu : Datum) (berichtVorgelegt : Bool) : W
 
 /-- § 4 Abs 5 Satz 2: „In jedem Kalenderjahr dürfen nur je zwei derartige Anträge vom Landtag bzw. der Landesregierung gestellt werden“.
 `bisherImJahr` ist die Zahl der bereits gestellten Anträge desselben Organs im Kalenderjahr. `ja`: weniger als zwei, der Satz steht nicht
-entgegen; `nein`: zwei oder mehr. Stelle: § 4 Abs 5 Satz 2. -/
+entgegen; `nein`: zwei oder mehr. Stelle: § 4 Abs 5 Satz 2.
+@key 20000737/p4@LOO40013995/abs5/satz2 -/
 def antragZahlNichtEntgegen (tag : Datum) (bisherImJahr : Nat) : Wertung :=
   if Datum.lt tag fassungStichtagOoe then .offen
   else if bisherImJahr < 2 then .ja else .nein
@@ -127,7 +158,8 @@ def antragZahlNichtEntgegen (tag : Datum) (bisherImJahr : Nat) : Wertung :=
 (`gemeindePruefung`, Tatsache) „drei Monate“. Gerechnet ab dem Tag der Bekanntgabe (`bekanntgabe`), der Tag selbst zählt nicht mit (Lesart).
 Eine längere gesetzliche Frist geht vor (Vorbehalt des Textes):
 steht nicht fest, dass es keine gibt (`keineLaengereFrist`), wird aus `nein` ein `offen`. Am Eingang `eingang`: `ja` bis zum rechnerischen Ende, `nein`
-nach dem verschobenen, dazwischen `offen`. Stelle: § 6 Abs 5. -/
+nach dem verschobenen, dazwischen `offen`. Stelle: § 6 Abs 5.
+@key 20000737/p6/abs5/satz2 -/
 def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) (gemeindePruefung : Bool) (keineLaengereFrist : Wertung) : Wertung :=
   let rechnerisch := if gemeindePruefung then bekanntgabe.plusMonate 3 else bekanntgabe.plusTage 42
   if Datum.lt bekanntgabe fassungStichtagOoe || Datum.lt eingang bekanntgabe
@@ -138,14 +170,16 @@ def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) (gemeindePruefung : B
 
 /-- § 8 Abs 1 Satz 1: Der Tätigkeitsbericht über das vorangegangene Kalenderjahr ist „jährlich bis spätestens 15. April“ zu erstatten; `jahr`
 ist das Jahr des 15. April. Ob der Tag auf den nächsten Werktag rückt, sagt der Text nicht, darum beide Enden: `ja` bis 15. April, `nein`
-nach dem verschobenen Tag, dazwischen `offen`. Für 2020 `offen` (Frühjahr 2020). Stelle: § 8 Abs 1. -/
+nach dem verschobenen Tag, dazwischen `offen`. Für 2020 `offen` (Frühjahr 2020). Stelle: § 8 Abs 1.
+@key 20000737/p8/abs1/satz1 -/
 def taetigkeitsberichtRechtzeitig (jahr : Nat) (zuleitung : Datum) : Wertung :=
   if Datum.lt zuleitung fassungStichtagOoe || fruehjahr2020Beruehrt ⟨jahr, 1, 1⟩ ⟨jahr, 4, 15⟩ then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ zuleitung
 
 /-- § 9 Abs 2: Die Folgeprüfung nach einem Beschluss des Kontrollausschusses ist binnen „spätestens zwölf Monate nach dem Beschluss“ (`beschluss`)
 zu berichten, „sofern der Kontrollausschuss nicht einen längeren Zeitraum festlegt“ (`laengerFestgelegt`, Tatsache). Dann `ja` bis zwölf Monate nach
-dem Beschluss und danach `offen`, weil die Länge nicht im Text steht. Sonst die Zählung mit `plusJahre 1` und der Verschiebung als Lesart. Stelle: § 9 Abs 2. -/
+dem Beschluss und danach `offen`, weil die Länge nicht im Text steht. Sonst die Zählung mit `plusJahre 1` und der Verschiebung als Lesart. Stelle: § 9 Abs 2.
+@key 20000737/p9@LOO40018545/abs2/satz3 -/
 def folgepruefungBericht (beschluss tag : Datum) (laengerFestgelegt : Bool) : Wertung :=
   let rechnerisch := beschluss.plusJahre 1
   if Datum.lt beschluss fassungStichtagFolgepruefung || Datum.lt tag beschluss
@@ -154,7 +188,8 @@ def folgepruefungBericht (beschluss tag : Datum) (laengerFestgelegt : Bool) : We
   else Fristende.rechtzeitigMitOderOhneVerschiebung rechnerisch tag
 
 /-- § 11 Abs 4 Satz 1 und Z 4: Die Amtsperiode beträgt sechs Jahre ab dem Amtsantritt (`antritt`, Lesart). `ja`: läuft am Tag `tag` noch;
-`nein`: abgelaufen; am Tag des Ablaufs `offen` (Zählweise). Stelle: § 11 Abs 4 Satz 1. -/
+`nein`: abgelaufen; am Tag des Ablaufs `offen` (Zählweise). Stelle: § 11 Abs 4 Satz 1.
+@key 20000737/p11/abs4/satz1 -/
 def direktorAmtsperiodeLaeuft (antritt tag : Datum) : Wertung :=
   if Datum.lt antritt fassungStichtagOoe || Datum.lt tag antritt then .offen
   else
@@ -164,18 +199,26 @@ def direktorAmtsperiodeLaeuft (antritt tag : Datum) : Wertung :=
     else .offen
 
 /-- § 11 Abs 4 Z 4: Das Amt endet „mit Ablauf des 31. Dezember des Jahres, in dem“ die Direktorin bzw. der Direktor das 65. Lebensjahr vollendet
-(das Jahr der Vollendung, am Vortag des 65. Geburtstags gezählt; Lesart). Bis zu diesem 31. Dezember `nein` (nicht durch Alter beendet; andere Endgründe sind nicht geprüft), danach `ja`. Stelle: § 11 Abs 4 Z 4. -/
-def direktorAmtNachAlterBeendet (geburt tag : Datum) : Wertung :=
-  if Datum.lt tag fassungStichtagOoe || Datum.lt tag geburt then .offen
+(das Jahr der Vollendung, am Vortag des 65. Geburtstags gezählt; Lesart). Bis zu diesem 31. Dezember `nein` (nicht durch Alter beendet; andere Endgründe sind nicht geprüft), danach `ja`. `antritt` ist der Beginn der laufenden Amtsperiode: Der Satz gilt „vor Ablauf der
+Amtsperiode“. Läuft sie vor dem 31. Dezember ab, `nein`; fällt beides zusammen, `offen`. Stelle: § 11 Abs 4 Z 4.
+@key 20000737/p11/abs4/satz2
+@key 20000737/p11/abs4/z4 -/
+def direktorAmtNachAlterBeendet (geburt antritt tag : Datum) : Wertung :=
+  if Datum.lt tag fassungStichtagOoe || Datum.lt tag geburt || Datum.lt antritt fassungStichtagOoe || Datum.lt tag antritt then .offen
   else
     let ende : Datum := ⟨(geburt.plusJahre 65).vortag.jahr, 12, 31⟩
-    if Datum.le tag ende then .nein else .ja
+    let periodenEnde := antritt.plusJahre 6
+    if Datum.le tag ende then .nein
+    else if Datum.lt ende periodenEnde.vortag then .ja
+    else if Datum.lt periodenEnde ende then .nein
+    else .offen
 
 /-- § 11 Abs 5 Z 1: Der Beschluss über die Wiederbestellung ist „spätestens 14 Monate vor dem Ablauf der Bestellungsdauer“ zu fassen. Die Frist
 endet 14 Kalendermonate vor dem Ablauf (`ablauf`, der Tag, an dem die Bestellungsdauer abläuft, Lesart; am Monatsende zurück,
 `DatumZurueck.monateZurueck`, Lesart). `ja`, wenn der Beschluss (`beschluss`) an oder vor diesem Tag liegt, `nein` danach; fällt der Tag auf
 ein Wochenende oder einen Feiertag, ist die Zeit nach dem vorangehenden Werktag bis zu diesem Tag `offen`; ebenso für 2020 `offen`, wenn
-der Tag im Zeitraum des Frühjahrs 2020 liegt. Stelle: § 11 Abs 5 Z 1. -/
+der Tag im Zeitraum des Frühjahrs 2020 liegt. Stelle: § 11 Abs 5 Z 1.
+@key 20000737/p11/abs5/z1/satz1 -/
 def wiederbestellungBeschlussRechtzeitig (ablauf beschluss : Datum) : Wertung :=
   if Datum.lt beschluss fassungStichtagOoe || Datum.lt ablauf ⟨2000, 1, 1⟩
       || fruehjahr2020Beruehrt (DatumZurueck.monateZurueck ablauf 14) (DatumZurueck.monateZurueck ablauf 14) then .offen
@@ -226,11 +269,19 @@ theorem beispiel_ooe_direktor :
     direktorAmtsperiodeLaeuft ⟨2026, 4, 1⟩ ⟨2032, 3, 31⟩ = .ja ∧
       direktorAmtsperiodeLaeuft ⟨2026, 4, 1⟩ ⟨2032, 4, 1⟩ = .offen ∧
       direktorAmtsperiodeLaeuft ⟨2026, 4, 1⟩ ⟨2032, 4, 2⟩ = .nein ∧
-      direktorAmtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2026, 12, 31⟩ = .nein ∧
-      direktorAmtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2027, 1, 1⟩ = .ja ∧
-      direktorAmtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2025, 12, 31⟩ = .nein ∧
-      direktorAmtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2026, 1, 1⟩ = .ja := by
+      direktorAmtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2022, 4, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
+      direktorAmtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2022, 4, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+      direktorAmtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2022, 4, 1⟩ ⟨2025, 12, 31⟩ = .nein ∧
+      direktorAmtNachAlterBeendet ⟨1961, 1, 1⟩ ⟨2022, 4, 1⟩ ⟨2026, 1, 1⟩ = .ja ∧
+      direktorAmtNachAlterBeendet ⟨1970, 6, 15⟩ ⟨2020, 3, 1⟩ ⟨2036, 1, 1⟩ = .nein ∧
+      direktorAmtNachAlterBeendet ⟨1962, 6, 15⟩ ⟨2022, 1, 1⟩ ⟨2028, 1, 1⟩ = .offen ∧
+      direktorAmtNachAlterBeendet ⟨1962, 6, 15⟩ ⟨2022, 1, 2⟩ ⟨2028, 1, 1⟩ = .ja ∧
+      direktorAmtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2013, 12, 31⟩ ⟨2027, 1, 1⟩ = .offen := by
   decide +kernel
+
+/-- Grenzen: erster Tag der Fassung, und Periodenende am 31. Dezember des Altersjahres (beides fällt zusammen). -/
+example : direktorAmtNachAlterBeendet ⟨1960, 5, 1⟩ ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = .nein ∧
+    direktorAmtNachAlterBeendet ⟨1963, 5, 1⟩ ⟨2022, 12, 31⟩ ⟨2029, 1, 15⟩ = .offen := by decide +kernel
 
 /-- **Beispiel (Wiederbestellung):** Die Bestellung läuft am 1. April 2032 ab. Der Beschluss muss spätestens am 1. Februar 2031 gefasst sein
 (14 Kalendermonate zurück), einem Samstag. Am Freitag, 31. Jänner 2031, `ja`, am Samstag, 1. Februar, `offen`, am 2. Februar `nein`. -/

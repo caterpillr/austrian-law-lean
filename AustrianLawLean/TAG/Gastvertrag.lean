@@ -163,7 +163,8 @@ inductive Bestimmung where
     und § 35 Abs 3 zurück, nicht § 9 Abs 5. § 34 Abs 2 (früher) ist seit 19. 7. 2024 außer Kraft (§ 46 Abs 8 letzter Satz): bei Beginn
     ab diesem Tag `nein`, davor `offen` (maßgeblich wäre der Tag des Ereignisses). `none` für Beginn vor 2011. Alle anderen Paragraphen des Gesetzes nennt § 41 nicht.
     * @key 20007012/p41/abs4
-    * @key 20007012/p41/abs5/z1 -/
+    * @key 20007012/p41/abs5/z1
+    * @key 20007012/p46/abs8/satz4 -/
 def gilt (stichtag : Datum) (b : Bestimmung) (hoechstens : Wertung) : Option Wertung :=
   (fassung stichtag).map fun f =>
     match f with

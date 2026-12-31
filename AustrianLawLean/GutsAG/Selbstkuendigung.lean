@@ -77,7 +77,7 @@ COVID-19-Hemmungen sind hier nicht gerechnet.
   Zwölffache, die Rate mindestens die Hälfte eines Monatsentgelts.
 -/
 
--- Modultabelle: § 22a GutsAG (Abfertigung bei Selbstkündigung und Austritt) | `anspruchAbs1`, `halbeCent`, `maxRaten_hoechstens_24`, `austrittRechtzeitig`
+-- Modultabelle: § 22a GutsAG (Abfertigung bei Selbstkündigung und Austritt) | `anspruchAbs1`, `halbeCent`, `maxRaten_hoechstens_24`, `austrittRechtzeitig`, `mannAbfertigungBeiAustritt`
 
 namespace AustrianLawLean.GutsAG.Selbstkuendigung
 
@@ -148,7 +148,8 @@ def maxRaten (betragCent monatsentgeltCent : Nat) : Option Nat :=
 def ratenBeginn (ende : Datum) : Datum :=
   if ende.monat = 12 then ⟨ende.jahr + 1, 1, 1⟩ else ⟨ende.jahr, ende.monat + 1, 1⟩
 
-/-- **§ 22a Abs 3 und 4:** die Hälfte der Abfertigung nach § 22 Abs 1, höchstens das Dreifache des Monatsentgelts. `none` vor dem
+/-- **§ 22a Abs 3 und 4:** nur der Betrag: die Hälfte der Abfertigung nach § 22 Abs 1, höchstens das Dreifache des Monatsentgelts. Ob der
+    Austritt berechtigt und rechtzeitig ist, steht nicht darin (`austrittRechtzeitig`, `mannAbfertigungBeiAustritt`). `none` vor dem
     23. 12. 2018, unter fünf Jahren (60 Monaten), oder wenn die Hälfte keine ganzen Cent ergibt (das Gesetz rundet nicht).
     * @key 10008073/p22a/abs3 -/
 def halbeCent (ende : Datum) (dauerMonate monatsentgeltCent : Nat) : Option Nat :=
@@ -195,12 +196,17 @@ def adoptionsfristEnde (stichtag : Datum) : Option Ende :=
   if vorFassung stichtag then none else some
     (AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht.ende (argKalender .offen) (Datum.plusTage stichtag 56).toTag)
 
-/-- **§ 22a Abs 4 und 5:** Ein männlicher Dienstnehmer hat den Anspruch nur bei Karenz und solange der gemeinsame Haushalt und die
-    überwiegende Betreuung bestehen; die Frist prüft `austrittRechtzeitig`.
+/-- **§ 22a Abs 3 bis 5:** der Austritt eines männlichen Dienstnehmers mit Anspruch auf die halbe Abfertigung. Verlangt sind eine
+    Karenz, fünf Jahre Dauer (60 Monate), der aufrechte gemeinsame Haushalt mit dem Kind und die überwiegende Betreuung (Abs 5) sowie
+    die Erklärung in der Frist (`austrittRechtzeitig`). `stichtag` ist das Ende der Karenz; `none` vor dem 23. 12. 2018. Ein `ja` setzt
+    voraus, dass das alte Recht gilt (§ 41 Abs 2, `GutsAG.Abfertigung.altesRechtAnwendbar`); die Höhe steht in `halbeCent`.
     * @key 10008073/p22a/abs4
     * @key 10008073/p22a/abs5 -/
-def mannBerechtigtZumAustritt (karenz haushaltAufrecht betreuungUeberwiegend : Bool) : Bool :=
-  karenz && haushaltAufrecht && betreuungUeberwiegend
+def mannAbfertigungBeiAustritt (stichtag : Datum) (dauerMonate : Nat)
+    (karenz haushaltAufrecht betreuungUeberwiegend karenzUnterDreiMonaten : Bool) (zugang : Datum) : Option Wertung :=
+  if vorFassung stichtag then none
+  else if !karenz || decide (dauerMonate < 60) || !haushaltAufrecht || !betreuungUeberwiegend then some .nein
+  else austrittRechtzeitig stichtag karenzUnterDreiMonaten zugang
 
 /-! ## Sätze -/
 
@@ -304,9 +310,15 @@ example : adoptionsfristEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 
 example : adoptionsfristEnde ⟨2018, 12, 22⟩ = none := by decide
 example : austrittRechtzeitig ⟨2018, 12, 22⟩ false ⟨2018, 6, 1⟩ = none := by decide
 
-example : mannBerechtigtZumAustritt true true true = true := by decide
-example : mannBerechtigtZumAustritt true false true = false := by decide
-example : mannBerechtigtZumAustritt true true false = false := by decide
-example : mannBerechtigtZumAustritt false true true = false := by decide
+/- Karenz endet am 15. September 2026, der Austritt geht am 15. Juni zu. Reihenfolge: Karenz, Haushalt, Betreuung, unter drei Monaten. -/
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 60 true true true false ⟨2026, 6, 15⟩ = some .ja := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 59 true true true false ⟨2026, 6, 15⟩ = some .nein := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 60 false true true false ⟨2026, 6, 15⟩ = some .nein := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 60 true false true false ⟨2026, 6, 15⟩ = some .nein := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 60 true true false false ⟨2026, 6, 15⟩ = some .nein := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 60 true true true false ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2026, 9, 15⟩ 60 true true true true ⟨2026, 7, 15⟩ = some .ja := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2018, 12, 22⟩ 60 true true true false ⟨2018, 6, 1⟩ = none := by decide +kernel
+example : mannAbfertigungBeiAustritt ⟨2018, 12, 23⟩ 60 true true true false ⟨2018, 6, 1⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.GutsAG.Selbstkuendigung

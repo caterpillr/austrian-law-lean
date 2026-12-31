@@ -37,10 +37,21 @@ oder die Strafnorm die neue Pflicht erfasst), ohne deren `ja` kein Strafrahmen f
 
 Normsuchen im RIS am 30. 12. 2026 zu §§ 6b und 7 (VwGH und LVwG): kein Rechtssatz und keine Entscheidung.
 
+## Spannungen
+
+### Nachweis beim Verkauf im ersten Jahr nach dem Verbotsdatum
+**Art:** Unionsrecht
+**Wortlaut:** § 6b verbietet Angebot und Verkauf, wenn nicht nachgewiesen werden kann, dass das Erzeugnis vor dem Verbotsdatum erstmals
+in Verkehr gebracht worden ist. Art 11 Abs 1 letzter Unterabsatz der Verordnung (EU) 2024/573 verlangt den Nachweis für die
+anschließende Lieferung an Dritte erst „ein Jahr nach den in Anhang IV aufgeführten Zeitpunkten“.
+**Rechtsprechung:** nicht gesucht. Ob § 6b als strengere nationale Maßnahme (Art 193 AEUV) bestehen darf, ist nicht geprüft.
+**Modell:** Für Tage ab dem 11. 3. 2024 und vor dem ersten Jahrestag des Verbotsdatums gibt `verkaufsverbot` statt `verboten` `offen`.
+
 ## Nicht modelliert
 
 * Die Pflichten und Verbotsdaten der beiden EU-Verordnungen selbst (Anhang III alt, Anhang IV neu: Eingaben `inVerbotsliste` und
-  `verbotsdatum`), auch die Ausnahmen des Art 11 Abs 1 bis 3 der Verordnung (EU) Nr. 517/2014.
+  `verbotsdatum`), auch die Ausnahmen des Art 11 Abs 1 bis 3 der Verordnung (EU) Nr. 517/2014 und des Art 11 Abs 1 Unterabsatz 2, Abs 2 und 5 der
+  Verordnung (EU) 2024/573.
 * § 7 Abs 1 Z 1 lit a bis n und Z 2 lit a bis c als Einzeltatbestände (Eingabe `abs1`).
 * § 3 (Zertifizierung), §§ 4 bis 6a (Prüfstellen, Überwachung, Marktüberwachung), § 8 (Vollziehung): nicht geprüft.
 * Verjährung (§ 31 VStG), Strafbemessung, günstigeres Recht (§ 1 Abs 2 VStG), Versuch (Eingabe nicht gesondert).
@@ -107,7 +118,14 @@ def neueVoSeit : Datum := ⟨2024, 3, 11⟩
 
     Abs 1: „mit Geldstrafe von mindestens 360 € bis zu 19 000 €, im Wiederholungsfall bis zu 38 000 €“ (Lesart: die Untergrenze gilt
     auch im Wiederholungsfall, wie im Satzbau des Gesetzes angelegt).
-    Abs 2 (nur, wenn nicht schon Abs 1): „Geldstrafe bis zu 9 000 €, im Wiederholungsfall bis zu 18 000 €“, ohne Untergrenze. -/
+    Abs 2 (nur, wenn nicht schon Abs 1): „Geldstrafe bis zu 9 000 €, im Wiederholungsfall bis zu 18 000 €“, ohne Untergrenze.
+    @key 20006451/p7/abs1/s1/satz1
+    @key 20006451/p7/abs2/satz1
+    @nicht-modelliert 20006451/p7/abs1/satz1: Einleitungswort des Tatbestands, der Rahmen steht im Schlussteil
+    @nicht-modelliert 20006451/p7/abs1/z1: einzelne Tatbestände sind Tatfragen, Eingabe `abs1`
+    @nicht-modelliert 20006451/p7/abs1/z2: einzelne Tatbestände sind Tatfragen, Eingabe `abs1`
+    @nicht-modelliert 20006451/p7/abs1/s1/satz2: Der Versuch ist strafbar; ob nur Versuch oder Vollendung vorliegt, ist Teil der Eingabe `abs1`
+    @nicht-modelliert 20006451/p7/abs2/satz2: Der Versuch ist strafbar; Teil der Eingabe `abs2` -/
 def strafrahmenVerweis (v : Verstoss) : Ergebnis :=
   match v.abs1 with
     | .ja => match v.wiederholung with
@@ -155,7 +173,9 @@ structure Erzeugnis where
   /-- Das Erzeugnis gehört zu den Erzeugnissen der Verbotsliste, deren Verbot an einem festgelegten Datum wirksam ist. Ab dem
       11. 3. 2024: Steht es erst im neuen Anhang IV und stand es nicht im alten Anhang III, ist die Eingabe `.offen` (ob der Verweis
       des § 6b so weit reicht, ist nicht entschieden). Greift eine Ausnahme des Art 11 Abs 1 bis 3 der Verordnung (EU) Nr. 517/2014
-      (Militärausrüstung, Ökodesign, Ausnahme der Kommission), ist die Eingabe `.nein`. -/
+      (Militärausrüstung, Ökodesign, Ausnahme der Kommission) oder der neuen Verordnung (Art 11 Abs 1 Unterabs 2: Teile für Reparatur
+      und Wartung ohne Erhöhung von Kapazität, Gasmenge oder Treibhauspotenzial; Abs 2: Ökodesign; Abs 5: befristete Ausnahme der
+      Kommission), ist die Eingabe `.nein`. -/
   inVerbotsliste : Wertung
   /-- Das für dieses Erzeugnis in der Verbotsliste festgelegte Datum des Verbots (Tatsache aus dem Anhang). -/
   verbotsdatum : Datum
@@ -166,12 +186,14 @@ structure Erzeugnis where
 /-- § 6b: Erzeugnisse der Verbotsliste dürfen nicht angeboten oder verkauft werden, wenn nicht nachgewiesen werden kann, dass sie
     vor dem Verbotsdatum erstmals in Verkehr gebracht worden sind. Lesart: `nachweis = nein` heißt „nicht nachgewiesen werden kann“,
     `offen` bleibt offen. Vor dem festgelegten Datum des Verbots (`verbotsdatum`) verbietet § 6b nichts: was bis dahin angeboten wird,
-    ist vor dem Verbotsdatum in Verkehr. -/
+    ist vor dem Verbotsdatum in Verkehr. Ab dem 11. 3. 2024 ist im ersten Jahr ab dem Verbotsdatum offen, ob der Nachweis verlangt
+    werden darf (`## Spannungen`).
+    @key 20006451/p6b -/
 def verkaufsverbot (e : Erzeugnis) : Verbot :=
   if e.tag.lt stichtag6b then .nichtModelliert
   else if e.tag.lt e.verbotsdatum then .nichtVerboten
   else match Wertung.und e.inVerbotsliste (Wertung.nicht e.nachweis) with
-    | .ja => .verboten
+    | .ja => if neueVoSeit.le e.tag && e.tag.lt (e.verbotsdatum.plusJahre 1) then .offen else .verboten
     | .nein => .nichtVerboten
     | .offen => .offen
 
@@ -202,6 +224,13 @@ example : verkaufsverbot ⟨⟨2020, 12, 23⟩, .ja, ⟨2020, 1, 1⟩, .nein⟩ 
 
 /- Vor dem Verbotsdatum (hier 1. 1. 2025) verbietet § 6b nichts. -/
 example : verkaufsverbot ⟨⟨2024, 12, 31⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .nichtVerboten := by decide
-example : verkaufsverbot ⟨⟨2025, 1, 1⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .verboten := by decide
+example : verkaufsverbot ⟨⟨2025, 1, 1⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .offen := by decide
+/- Erstes Jahr nach dem Verbotsdatum: offen; ab dem ersten Jahrestag verlangt auch die EU-Verordnung den Nachweis. -/
+example : verkaufsverbot ⟨⟨2025, 12, 31⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .offen := by decide +kernel
+example : verkaufsverbot ⟨⟨2026, 1, 1⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .verboten := by decide +kernel
+/- Am Tag vor dem Inkrafttreten der neuen Verordnung gilt die Regel des ersten Jahres nicht. -/
+example : verkaufsverbot ⟨⟨2024, 3, 10⟩, .ja, ⟨2024, 1, 1⟩, .nein⟩ = .verboten := by decide +kernel
+example : verkaufsverbot ⟨⟨2024, 3, 11⟩, .ja, ⟨2024, 1, 1⟩, .nein⟩ = .offen := by decide +kernel
+example : verkaufsverbot ⟨⟨2025, 1, 1⟩, .ja, ⟨2025, 1, 1⟩, .ja⟩ = .nichtVerboten := by decide +kernel
 
 end AustrianLawLean.FGasG.Strafen

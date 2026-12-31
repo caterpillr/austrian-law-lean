@@ -68,6 +68,10 @@ Die Frist des § 21 Abs 3 ist keine Frist vor einem Gericht oder einer Behörde;
 @nicht-modelliert 20007012/p46/abs5: Außerkrafttreten des § 32 SchauspG.
 @nicht-modelliert 20007012/p46/abs6: Verweisungen in anderen Gesetzen.
 @nicht-modelliert 20007012/p46/abs7: Fortgelten von Kollektivverträgen zur Ruhezeit, deren Inhalt offen ist.
+@nicht-modelliert 20007012/p46/abs1/satz2: Übergang zu § 9 (Arbeitsverhinderung), der nicht ausgearbeitet ist.
+@nicht-modelliert 20007012/p46/abs1/satz3: Übergang zu § 15 Abs 1, 2 und 9 (Urlaub), der nicht ausgearbeitet ist.
+@nicht-modelliert 20007012/p46/abs8/satz2: Übergang zu § 42 (Vermittlung), der nicht ausgearbeitet ist.
+@nicht-modelliert 20007012/p46/abs8/satz3: Inkrafttreten der §§ 34 und 45 in neuer Fassung, deren Inhalt nicht ausgearbeitet ist.
 
 ## Befunde
 
@@ -131,6 +135,7 @@ def verguetungCent (festgesetzt jahresbezuegeCent : Nat) : Nat :=
 /-- **§ 18 Abs 2 Satz 2:** zusätzliche Entschädigung in Höhe der Vergütung, gekürzt um das im zweiten Jahr Ersparte oder Erworbene;
     „in dem gleichen Betrag“ wird als die festgesetzte Vergütung gelesen (Lesart; die andere Lesart wäre der
     Höchstbetrag eines Jahresbezugs); nur bei einer Restdauer von mindestens fünf Jahren (60 Monate). `none`, wenn die Restdauer darunter liegt.
+    Vorausgesetzt ist eine zulässige Auflösung nach Satz 1; die Funktion prüft sie nicht.
     * @key 20007012/p18/abs2/satz2 -/
 def entschaedigungCent (restMonate verguetung anrechnungCent : Nat) : Option Nat :=
   if restMonate < 60 then none else some (verguetung - anrechnungCent)

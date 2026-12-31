@@ -79,6 +79,19 @@
       "dateien": [
         "AustrianLawLean/SprengmG/Besitz.lean"
       ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40112188",
+      "hash": "sha256:48a396ae21b56e3500d78f0ecce0a80ab82f46523fa126f37f9e7ac45423490e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
     }
   ]
 }

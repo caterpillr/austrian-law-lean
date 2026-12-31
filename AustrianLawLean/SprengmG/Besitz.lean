@@ -4,9 +4,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Sprengmittelgesetz 2010 (Gesetzesnummer 20006570): Verlässlichkeit, Sprengmittelschein und Strafen (Sprengmittel)
 
-Fassung: RIS, Bundesrecht, Sprengmittelgesetz 2010 (Gesetzesnummer 20006570), geltende Fassung am 30. Dezember 2026.
+Fassung: RIS, Bundesrecht, Sprengmittelgesetz 2010 (Gesetzesnummer `20006570`), geltende Fassung am 30. Dezember 2026.
 Dokumentnummern der geltenden Fassungen (`.ris-cache/GF_20006570_2026-12-30.html`):
-§ 5 `NOR40112189` (seit 1. 1. 2010), § 22 `NOR40175950` (seit 1. 4. 2016), § 24 `NOR40112208` (seit 1. 1. 2010),
+§ 4 (`NOR40112188`), § 5 `NOR40112189` (seit 1. 1. 2010), § 22 `NOR40175950` (seit 1. 4. 2016), § 24 `NOR40112208` (seit 1. 1. 2010),
 § 43 `NOR40154759` (seit 1. 1. 2014, § 47 Abs 5), § 44 `NOR40189721` (seit 1. 1. 2017, § 47 Abs 8).
 Frühere Fassungen, gelesen: § 22 `NOR40112206` (bis 31. 3. 2016) und § 43 `NOR40112227` (bis 31. 12. 2013).
 Für die Ausnahmen vom Besitzverbot sind §§ 2, 4 und 6 herangezogen, für die Überlassung § 28.
@@ -150,7 +150,13 @@ def Person.gruende (p : Person) : List Wertung :=
     p.berauschungMehrfach, p.feststellungUnmoeglich ]
 
 /-- § 5 Abs 1 bis 6: Ein sicherer Grund macht unverlässlich. Verlässlich ist die Person nur, wenn alle Gründe verneint sind.
-    Sonst ist es offen. Die sicheren Gründe gehen vor den offenen (feststehend schlägt offen). -/
+    Sonst ist es offen. Die sicheren Gründe gehen vor den offenen (feststehend schlägt offen).
+    @key 20006570/p5/abs1
+    @key 20006570/p5/abs2
+    @key 20006570/p5/abs3
+    @key 20006570/p5/abs5
+    @key 20006570/p5/abs6
+    @nicht-modelliert 20006570/p5/abs4: Tilgung ist in die Eingaben eingerechnet (keine getilgte Verurteilung eingeben) -/
 def verlaesslichkeit (p : Person) : Verlaesslichkeit :=
   if p.gruende.any (fun w => w == .ja) then .nichtVerlaesslich
   else if p.gruende.all (fun w => w == .nein) then .verlaesslich
@@ -163,6 +169,25 @@ def musterUnauffaellig : Person :=
     gewaltVerurteilung := .nein, schmuggelVerurteilung := .nein, gefaehrdungVerurteilung := .nein,
     verurteilungZ1 := .nein, zweiteVerurteilungZ1 := .nein,
     berauschungMehrfach := .nein, feststellungUnmoeglich := .nein }
+
+/-! ## § 4 Abs 1: Mindestalter -/
+
+/-- Sprengmittel oder Schießmittel. -/
+inductive Stoff where
+  | sprengmittel
+  | schiessmittel
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1: das Alter in vollendeten Jahren, vor dem Erwerb und Besitz verboten sind. Die Ausnahmen für die Ausbildung (Abs 2 und 3)
+    heben nur das Altersverbot für die beaufsichtigte Innehabung auf.
+    @key 20006570/p4/abs1
+    @nicht-modelliert 20006570/p4/abs2: Ausnahme für die Innehabung in Lehre oder Praktikum unter Aufsicht, Tatfrage
+    @nicht-modelliert 20006570/p4/abs3: Ausnahme für die Fachkenntnisausbildung ab 18 Jahren, Tatfrage -/
+def mindestalter : Stoff → Nat
+  | .sprengmittel => 21
+  | .schiessmittel => 18
+
+example : mindestalter .sprengmittel = 21 ∧ mindestalter .schiessmittel = 18 := by decide
 
 /-! ## § 22 und § 24: Sprengmittelschein -/
 
@@ -181,7 +206,13 @@ structure Antrag where
   deriving Repr
 
 /-- Die Voraussetzungen des § 24 Abs 2 (Z 1 bis 4) und das Mindestalter des § 4 Abs 1 als Wertung. `ja`: alle erfüllt, der Schein ist auszustellen. `nein`: eine fehlt,
-    kein Anspruch nach Abs 2 (die Voraussetzungen sind notwendig). Sonst `offen`. -/
+    kein Anspruch nach Abs 2 (die Voraussetzungen sind notwendig). Sonst `offen`.
+    @key 20006570/p24/abs2
+    @nicht-modelliert 20006570/p24/abs1: Schießmittelschein, in diesem Paket nicht ausgearbeitet
+    @nicht-modelliert 20006570/p24/abs3/satz1: Höchstmenge je Lagermöglichkeit und Verwendungszweck, ohne Maß im Text
+    @nicht-modelliert 20006570/p24/abs4: Mitführpflicht beim Transport; als Verstoß Eingabe `abs1Liste`
+    @nicht-modelliert 20006570/p22/t1/satz2: Form der Bewilligung durch Ausstellung des Scheins
+    @nicht-modelliert 20006570/p22/t1/satz3: Muster des Scheins -/
 def anspruchSprengmittelschein (a : Antrag) : Wertung :=
   let v : Wertung := match a.verlaesslichkeit with
     | .verlaesslich => .ja
@@ -192,7 +223,8 @@ def anspruchSprengmittelschein (a : Antrag) : Wertung :=
 /-- § 24 Abs 3 Satz 2: Die Gültigkeit hinsichtlich des Erwerbs ist auf höchstens fünf Jahre zu befristen. Endet sie vor dem
     fünften Jahrestag des Beginns, ist das eingehalten (`ja`), nach ihm nicht (`nein`). Am Jahrestag selbst ist es `offen`: Der
     Text sagt nicht, ob der Beginntag mitzählt. Für einen Beginn am 29. Februar ist der Jahrestag der 28. Februar. Liegt das Ende vor
-    dem Beginn, ist die Eingabe unmöglich: `offen`. -/
+    dem Beginn, ist die Eingabe unmöglich: `offen`.
+    @key 20006570/p24/abs3/satz2 -/
 def befristungEingehalten (beginn ende : Datum) : Wertung :=
   if ende.lt beginn then .offen
   else if ende.lt (beginn.plusJahre 5) then .ja
@@ -251,7 +283,11 @@ def GerichtsTat.tatbestand (t : GerichtsTat) : Wertung :=
     (Wertung.nicht t.ausgenommen)
 
 /-- § 43: gerichtliche Strafbarkeit. Ein feststehender Tatbestand, der nicht durch die freiwillige Übergabe entfällt, ist strafbar;
-    fehlt der Tatbestand sicher, ist es `keinTatbestand`, auch wenn die Übergabe offen ist. -/
+    fehlt der Tatbestand sicher, ist es `keinTatbestand`, auch wenn die Übergabe offen ist.
+    @key 20006570/p43/abs1
+    @key 20006570/p43/abs2
+    @key 20006570/p22/t1/satz1
+    @nicht-modelliert 20006570/p43/abs3: Verfall der übergebenen Mittel und Entschädigung, nicht ausgearbeitet -/
 def gerichtlich (t : GerichtsTat) : GerichtsErgebnis :=
   if t.tatzeit.lt stichtag43 then .nichtModelliert
   else match t.tatbestand with
@@ -299,7 +335,10 @@ def stichtag44 : Datum := ⟨2017, 1, 1⟩
 
 /-- § 44 Abs 1 und 1a. Greift § 43 (strafbar), entfällt § 44 (Abs 1a nach dem Text, Abs 1 nach § 22 Abs 1 VStG). Bei
     freiwilliger Übergabe nach § 43 Abs 2 bleibt offen, ob die Tat noch „nach § 43 zu ahnden“ ist (Lesart: `offen`).
-    Abs 1 erfasst Verstöße gegen das Gesetz und gegen Verordnungen, Abs 1a nur Verstöße gegen das Gesetz. -/
+    Abs 1 erfasst Verstöße gegen das Gesetz und gegen Verordnungen, Abs 1a nur Verstöße gegen das Gesetz.
+@key 20006570/p44/abs1
+@key 20006570/p44/abs1a
+@nicht-modelliert 20006570/p44/abs2: Versuch ist strafbar; er ist in die Eingaben zum Verstoß einzuschließen -/
 def verwaltung (t : VerwTat) : VerwErgebnis :=
   if t.tatzeit.lt stichtag44 then .nichtModelliert
   else match t.gericht with

@@ -71,6 +71,8 @@ ist offen; berührt die Frist das Frühjahr 2020, wird wie für Behördenfristen
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000250/p18/abs1/satz1: Grundpflicht zum Beitrag nach der Bedeutung der Straße für den örtlichen Verkehr, ohne Maß; die Mindestsätze des Satzes 2 sind gerechnet
+* @nicht-modelliert 20000250/p23/abs4/satz2: Inhalt der Jahresrechnung (Einnahmen und Ausgaben)
 * @nicht-modelliert 20000250/p18/abs2: Festsetzung und Neufestsetzung des Beitrags durch die Behörde, Verfahren
 * @nicht-modelliert 20000250/p18/abs3: Zustimmung der zahlenden Gemeinden zu Beschlüssen, die die Straßenbaulast berühren
 * @nicht-modelliert 20000250/p18/abs4: Verweis auf die Vorschreibung nach § 23
@@ -288,6 +290,15 @@ example : jahresrechnungRechtzeitig 2025 ⟨2026, 6, 1⟩ = some ja ∧ jahresre
 
 /-! ## § 26 Abs 4: Erstattung beim Ausscheiden -/
 
+/-- **§ 23 Abs 4 Satz 3**: Der Unterschied zwischen Jahresvoranschlag und Jahresrechnung, in Cent. Positiv: den Interessenten ist der Betrag
+    vorzuschreiben; negativ: er ist bei den Beiträgen des nächsten Jahres anzurechnen; null: nichts. Eingegeben werden die von den
+    Interessenten zu tragenden Beträge nach Voranschlag und Rechnung.
+    @key 20000250/p23/abs4/satz3 -/
+def unterschiedCent (voranschlagCent rechnungCent : Nat) : Int := (rechnungCent : Int) - voranschlagCent
+
+/-- Nachforderung, Anrechnung und Gleichstand. -/
+example : unterschiedCent 100000 120000 = 20000 ∧ unterschiedCent 120000 100000 = -20000 ∧ unterschiedCent 100000 100000 = 0 := by decide
+
 /-- Vollendete und angebrochene Jahre seit der Zahlung: die kleinste Zahl `k ≤ 10` mit `austritt ≤ zahlung + k Jahre`, sonst 11. -/
 def angebrocheneJahre (zahlung austritt : Datum) : Nat :=
   ((List.range 11).find? fun k => austritt.le (zahlung.plusJahre k)).getD 11
@@ -331,6 +342,21 @@ def ausschuss (interessenten : Nat) : Ausschuss :=
 /-- **§ 29 Abs 1 Satz 1**: Neben Obmann und Stellvertreter mindestens zwei und höchstens neun weitere Mitglieder.
     @key 20000250/p29/abs1/satz1 -/
 def groesseZulaessig (weitere : Nat) : Bool := decide (2 ≤ weitere ∧ weitere ≤ 9)
+
+/-- **§ 29 Abs 1 Satz 2**: Die weiteren Mitglieder sind auf fünf Jahre gewählt. `ja`: die Dauer läuft am Tag noch; am fünften Jahrestag der Wahl
+    `offen` (Zählweise, Lesart); danach `nein`. `none` vor 1989 und vor der Wahl.
+    @key 20000250/p29/abs1/satz2 -/
+def ausschussPeriodeLaeuft (wahl tag : Datum) : Option Wertung :=
+  if wahl.lt giltAb ∨ tag.lt wahl then none
+  else some (if tag.lt (wahl.plusJahre 5) then ja else if (wahl.plusJahre 5).lt tag then nein else offen)
+
+/-- Die fünf Jahre auf beiden Seiten. -/
+example : ausschussPeriodeLaeuft ⟨2022, 3, 1⟩ ⟨2027, 2, 28⟩ = some ja ∧
+    ausschussPeriodeLaeuft ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ = some offen ∧
+    ausschussPeriodeLaeuft ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ = some nein ∧
+    ausschussPeriodeLaeuft ⟨2022, 3, 1⟩ ⟨2022, 2, 28⟩ = none ∧
+    ausschussPeriodeLaeuft ⟨1989, 3, 31⟩ ⟨1990, 1, 1⟩ = none ∧
+    ausschussPeriodeLaeuft ⟨1995, 3, 1⟩ ⟨1996, 1, 1⟩ = some ja := by decide +kernel
 
 /-- **§ 29 Abs 3**: Vorzeitige Neuwahl, wenn mindestens die Hälfte der Mitglieder sie verlangt oder mehr als die Hälfte vorzeitig ausgeschieden ist; `mitglieder` ist die
     Zahl aller Ausschussmitglieder einschließlich Obmann und Stellvertreter (Lesart). `none` bei mehr Verlangenden oder Ausgeschiedenen als Mitgliedern.

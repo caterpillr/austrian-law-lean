@@ -41,8 +41,8 @@ theorem frage_konto_alter :
       some (.ausgeschlossen .zuAlt) := by decide +kernel
 
 /-- **Frage:** Haben Sie als Vertragsbedienstete des Landes Oberösterreich Anspruch auf Bildungskarenz?
-**Antwort:** Nein, sie kann nach sechs Monaten Dienst gewährt werden, wenn dienstliche Interessen nicht entgegenstehen
-(§ 48a Abs 1 Oö. LVBG). -/
+**Antwort:** Nein, sie kann nach sechs Monaten Dienst gewährt werden, wenn dienstliche Interessen nicht entgegenstehen; eine neue
+frühestens vier Jahre nach Antritt der letzten (§ 48a Abs 1 Oö. LVBG). -/
 theorem frage_bildungskarenz :
     Bildungskarenz.gewaehrbar Bildungskarenz.musterKarenz = some .imErmessen := by decide +kernel
 
@@ -52,7 +52,7 @@ theorem frage_vertragsbediensteteooezeit_bildungsteilzeit : Bildungskarenz.herab
 
 /-- **Frage:** Kann das Land Oberösterreich Sie ohne österreichische Staatsbürgerschaft als Vertragsbedienstete aufnehmen, wenn Sie auch
 nicht gleichgestellt sind und sich niemand Geeigneter mit Staatsbürgerschaft findet?
-**Antwort:** Ja, auf einem nicht vorbehaltenen Arbeitsplatz kann von der Voraussetzung abgesehen werden; einen Anspruch haben Sie
+**Antwort:** Ja, wenn Sie die übrigen Voraussetzungen erfüllen: Auf einem nicht vorbehaltenen Arbeitsplatz kann von der Staatsbürgerschaft abgesehen werden; einen Anspruch haben Sie
 darauf nicht. Wer nach § 3 Abs 2 gleichgestellt ist, braucht diese Nachsicht auf einem solchen Arbeitsplatz nicht (§§ 3 und 11 Oö. LVBG). -/
 theorem frage_vertragsbediensteteooezeit_aufnahme :
     Aufnahme.aufnahme { Aufnahme.musterBewerbung with staat := .sonst, absehensGrund := .ja } = some .nurMitAbsehen := by
@@ -60,9 +60,15 @@ theorem frage_vertragsbediensteteooezeit_aufnahme :
 
 /-- **Frage:** Sie haben beim Land Oberösterreich Bescheide über eine Firma erlassen und wollen gleich danach dort arbeiten. Ist das
 erlaubt?
-**Antwort:** Nein, sechs Monate lang nicht, wenn die Tätigkeit das Vertrauen in Ihre frühere Arbeit beeinträchtigen kann, die Firma
-nicht vom Rechnungshof geprüft wird, Ihr Entgelt über der Schwelle liegt und keine Ausnahme passt (§ 51a Oö. LVBG). -/
+**Antwort:** Das kommt darauf an. Sechs Monate nach dem Ende Ihres Dienstes ist es verboten, wenn alles zusammentrifft: Ihre Bescheide der
+letzten zwölf Monate hatten Einfluss auf die Stellung der Firma, die Tätigkeit kann das Vertrauen in Ihre frühere Arbeit beeinträchtigen,
+die Firma unterliegt keiner Kontrolle durch einen Rechnungshof, und keine Ausnahme greift. Ausnahmen sind: Das Verbot erschwert Ihr
+Fortkommen unbillig, Ihr letztes Monatsentgelt liegt nicht über 17 Dreißigsteln der Höchstbeitragsgrundlage, der Dienstgeber hat Ihnen
+einen Grund zum vorzeitigen Austritt gegeben oder aus bestimmten Gründen gekündigt, oder Ihr befristetes Dienstverhältnis ist ausgelaufen.
+Bei Verstoß schulden Sie dem Land das Dreifache Ihres letzten Monatsentgelts (§ 51a Oö. LVBG). -/
 theorem frage_vertragsbediensteteooezeit_folgebeschaeftigung :
-    Folgebeschaeftigung.untersagt Folgebeschaeftigung.musterFall = some .ja := by decide +kernel
+    Folgebeschaeftigung.untersagt Folgebeschaeftigung.musterFall = some .ja ∧
+      Folgebeschaeftigung.untersagt { Folgebeschaeftigung.musterFall with befristungAbgelaufen := true } = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
