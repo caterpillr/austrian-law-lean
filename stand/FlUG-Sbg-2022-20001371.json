@@ -1,0 +1,94 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001371",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "FlUG Sbg 2022",
+      "gesetzesnummer": "20001371",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LSB40025856",
+      "ohne_normtext": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "FlUG Sbg 2022",
+      "gesetzesnummer": "20001371",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40025852",
+      "hash": "sha256:a881da09e9fd6ce49831429f5495ecda8d4e16d9837d972a3a47572c9c3889af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "FlUG Sbg 2022",
+      "gesetzesnummer": "20001371",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40025853",
+      "hash": "sha256:c2220fe99c66e080b4edc6ae4a95942702ac4b487d9880ed1f7d5b8c8c0cbccd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "FlUG Sbg 2022",
+      "gesetzesnummer": "20001371",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40025854",
+      "hash": "sha256:dcb88afabbe7f8b1ff369823b9c4e7c3735d483ab73490deb377054545739ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "FlUG Sbg 2022",
+      "gesetzesnummer": "20001371",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40027886",
+      "hash": "sha256:d06a010c2f9b3a40f6236115e9c0c4f21b3845ae085efd2faffd53c43bec98cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LSB40025855"
+      ]
+    },
+    {
+      "kurz": "FlUG Sbg 2022",
+      "gesetzesnummer": "20001371",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40027887",
+      "hash": "sha256:7637b0195ec088d40b7ce48a5b19c0b71dca7ba1801aefe75475c43af55570f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
+      ]
+    }
+  ]
+}

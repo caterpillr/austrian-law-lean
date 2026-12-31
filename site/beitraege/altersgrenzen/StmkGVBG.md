@@ -1,0 +1,2 @@
+## 18 Jahre
+| 18 | Arbeit | Steirischer Gemeindedienst: Pflegefreistellung, weil die Betreuungsperson Ihres Kindes ausfällt, gibt es seit 31. Dezember 2026 nur, solange das Kind unter 18 ist. | am Geburtstag | [§ 30b Steiermärkisches Gemeinde-Vertragsbedienstetengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40030908/LST40030908.html) · [Modell](AustrianLawLean/StmkGVBG/Freistellung.lean) |

@@ -1,0 +1,191 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000589",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40017807",
+      "hash": "sha256:99a1f4e885e896250b671b038f34dca788e038b686b12696b60a02c3d9170cf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40017808",
+      "hash": "sha256:eea484d34e0d0df28b096f5a65e4de893a9d7380aeccdd5eb4252791f4ce7fe9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40017809",
+      "hash": "sha256:0205a458ab7151901db146158fc59c5ff5f4437d1853950d5b2b0b0bb0f997c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40017810",
+      "hash": "sha256:6eec5cf27a996fb72d816f677fd27a9bb0147fef158c043548ccc9014ca09011",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40017811",
+      "hash": "sha256:78df903ecdca687df84afb24644f3327147864b792b58006bff624e25fdc98e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40017812",
+      "hash": "sha256:d7aa27e3b2148b0b3439ac8572076c215a6199e0b7fb7eefa6af99eb98413ab6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40017813",
+      "hash": "sha256:0c2f440cb3663398ec6301fd7e057b93138a2750e1b6ec8104968d01790a0fa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40017817",
+      "hash": "sha256:0dbe77c07fe8475021cb7d05eb4111fb31472ba2eab50d3ea6ec49912fee7a0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40017818",
+      "hash": "sha256:378a8666f421f55a0bafea5ff02c408a6f05601715d85f1df2e4bf572fc9e58c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40017819",
+      "hash": "sha256:660fd72111fcbe4d4aaa0728d61c781320f090a8d44a8961daae19219d664717",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40017821",
+      "hash": "sha256:16763cc9d934f4a3381dcf360f3f125c820ff583175fc29f1605b5629e241243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000589",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40017823",
+      "hash": "sha256:f4afb4e6684db0e32ba89a8d7faf4e87a12178d1e8c8e8587ae584217326e48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "gesetzesnummer": "20000589",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40019800",
+      "hash": "sha256:affe2ba86ac9e819080e4b9c71276a8a03174fbe5c48458e6f55125bcf34ab34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
+    }
+  ]
+}

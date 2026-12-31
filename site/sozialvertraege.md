@@ -3,19 +3,23 @@
 Sie haben in Österreich und in einem anderen Land gearbeitet und fragen sich, was mit Ihren Versicherungszeiten geschieht? Die
 Tabelle nennt je Land die zweiseitigen Verträge über soziale Sicherheit mit Fundstelle im Bundesgesetzblatt und Link ins RIS.
 
-<div class="warnung">
-<b>Ein leeres Feld heißt nicht „kein Schutz“.</b> In der EU, im EWR und in der Schweiz gelten die Verordnungen (EG)
-Nr. <a href="https://eur-lex.europa.eu/eli/reg/2004/883/oj">883/2004</a> und Nr.
-<a href="https://eur-lex.europa.eu/eli/reg/2009/987/oj">987/2009</a>. Zwischen den Mitgliedstaaten treten sie in ihrem
-Anwendungsbereich an die Stelle der zweiseitigen Abkommen; nur einzelne Bestimmungen gelten fort (Art. 8 Abs. 1 der
-Verordnung 883/2004). <b>Inoffiziell, keine Rechtsauskunft.</b> Stand: <!-- VERTRAEGE_STAND -->.
-</div>
+**Ein leeres Feld heißt nicht „kein Schutz“:** In der EU, im EWR und in der Schweiz gelten [eigene Verordnungen](#eu-ewr-und-schweiz).
+
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand: <!-- VERTRAEGE_STAND -->.</p>
 
 Nicht jedes Abkommen erfasst Krankheit, Unfall, Pension und Arbeitslosigkeit. Die Spalte „In Österreich erfasst“ zeigt, was
 das jeweilige Abkommen nach seinem Artikel 2 auf österreichischer Seite nennt. Ein Stern heißt: nur für die Frage, welches
 Recht gilt (Abschnitt II des Abkommens). Ob die Leistungen selbst erfasst sind, sagt der Vertragstext.
 
 <!-- THEMA_TABELLE sozial -->
+
+## EU, EWR und Schweiz
+
+In der EU, im EWR und in der Schweiz gelten die Verordnungen (EG)
+Nr. <a href="https://eur-lex.europa.eu/eli/reg/2004/883/oj">883/2004</a> und Nr.
+<a href="https://eur-lex.europa.eu/eli/reg/2009/987/oj">987/2009</a>. Zwischen den Mitgliedstaaten treten sie in ihrem
+Anwendungsbereich an die Stelle der zweiseitigen Abkommen; nur einzelne Bestimmungen gelten fort (Art. 8 Abs. 1 der
+Verordnung 883/2004).
 
 **Vereinigtes Königreich:** Seit dem Austritt aus der EU gibt es zusätzlich ein
 [Protokoll zur Koordinierung der sozialen Sicherheit](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:22021A0430%2801%29)

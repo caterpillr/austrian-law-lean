@@ -1,10 +1,11 @@
 /-!
 # Einkommensteuertarif (§ 33 Abs 1 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, <https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893>.
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, <https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40282717>.
 Abs 1 lautete am 1. Jänner 2026 gleich, und ebenso in der ab 1. Jänner 2027 geltenden Fassung
-(<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279911>): Auch dort stehen die Grenzbeträge für
+(<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40282789>): Auch dort stehen die Grenzbeträge für
 2026. Die Anmerkungen des RIS sind weggelassen.
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 33 `NOR40279893`, § 33 (ab 2027) `NOR40279911`.
 
 § 33 Abs 1: „Die Einkommensteuer beträgt jährlich
     für die ersten 13 539 Euro                               0%

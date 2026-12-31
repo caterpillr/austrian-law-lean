@@ -1,0 +1,13 @@
+digraph "Bild 4c: Letzte Klasse\nUnsicher? Sofort in der Schule fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4c: Letzte Klasse\nUnsicher? Sofort in der Schule fragen."; labelloc=t; fontname="Helvetica";
+  "matura" [label="Letzte Klasse einer\nSchule mit Matura oder\nAbschlussprüfung?", URL="docs/AustrianLawLean/SchUG/Wiederholungspruefung.html#AustrianLawLean.SchUG.Wiederholungspruefung.vorKlausurMoeglich", tooltip="Letzte Klasse einer Schule mit Matura oder Abschlussprüfung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html", fillcolor="#dbe9f7"];
+  "k-matura" [label="Sie dürfen antreten:\nauf Antrag in bis zu 2\nFächern noch vor der\nKlausur, dort noch\neinmal im Herbst.\nSonst an den ersten 2\nSchultagen im Herbst.", URL="docs/AustrianLawLean/SchUG/Wiederholungspruefung.html#AustrianLawLean.SchUG.Wiederholungspruefung.vorKlausurMoeglich", tooltip="Sie dürfen antreten: auf Antrag in bis zu 2 Fächern noch vor der Klausur, dort noch einmal im Herbst. Sonst an den ersten 2 Schultagen im Herbst.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wh-ja" [label="Sie dürfen antreten:\nan den ersten zwei\nSchultagen im Herbst\n(Schule kann Do und Fr\ndavor beschließen;\nBerufsschule anders).\nNicht bestanden: keine\nzweite Prüfung. Hat\ndie Konferenz schon\nNein zum Aufsteigen\ngesagt: auch\nWiderspruch (Bild 7).", URL="docs/AustrianLawLean/SchUG/Wiederholungspruefung.html#AustrianLawLean.SchUG.Wiederholungspruefung.pruefungstage", tooltip="Sie dürfen antreten: an den ersten zwei Schultagen im Herbst (Schule kann Do und Fr davor beschließen; Berufsschule anders). Nicht bestanden: keine zweite Prüfung. Hat die Konferenz schon Nein zum Aufsteigen gesagt: auch Widerspruch (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wh-offen" [label="Offen: Fragen Sie\nsofort in der Schule,\nob und wann Sie\nantreten dürfen. Die 5\nTage für den\nWiderspruch laufen\n(Bild 7).", URL="docs/AustrianLawLean/SchUG/Wiederholungspruefung.html#AustrianLawLean.SchUG.Wiederholungspruefung.zulassung", tooltip="Offen: Fragen Sie sofort in der Schule, ob und wann Sie antreten dürfen. Die 5 Tage für den Widerspruch laufen (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html", fillcolor="#d0d0d0", peripheries=2];
+  "matura" -> "k-matura" [label="ja"];
+  "matura" -> "k-wh-ja" [label="nein"];
+  "matura" -> "k-wh-offen" [label="unklar"];
+}

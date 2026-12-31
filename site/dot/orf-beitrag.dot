@@ -1,0 +1,28 @@
+digraph "ORF-Beitrag: Muss ich zahlen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="ORF-Beitrag: Muss ich zahlen?"; labelloc=t; fontname="Helvetica";
+  "unternehmen" [label="Geht es um ein\nUnternehmen?", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.staffelung", tooltip="Geht es um ein Unternehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271873/NOR40271873.html", fillcolor="#dbe9f7"];
+  "volljaehrig" [label="Ist an der Adresse\njemand ab 18 mit\nHauptwohnsitz im\nMelderegister?", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Ist an der Adresse jemand ab 18 mit Hauptwohnsitz im Melderegister?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#f2f2f2"];
+  "betrieb" [label="Zahlt für die Adresse ein\nBetrieb (auch: befreit),\nden eine dort Gemeldete\nselbst führt, oder wohnen\ndie dort Gemeldeten in\nseinen Unterkünften?", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Zahlt für die Adresse ein Betrieb (auch: befreit), den eine dort Gemeldete selbst führt, oder wohnen die dort Gemeldeten in seinen Unterkünften?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#f2f2f2"];
+  "sonder" [label="Diplomatisches Vorrecht,\nHaft in einer Justizanstalt\noder Unterkunft einer\nöffentlichen Einrichtung?", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Diplomatisches Vorrecht, Haft in einer Justizanstalt oder Unterkunft einer öffentlichen Einrichtung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#f2f2f2"];
+  "p-betrieb" [label="Betrieb: Beitrag,\nwenn im Vorjahr\nKommunalsteuer:\n1 bis 50 Beiträge\nnach Löhnen, höchstens\n100. Neu gegründet:\nauch für das erste\nJahr, rückwirkend.\nMeldung bis 15. April.", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.staffelung", tooltip="Betrieb: Beitrag, wenn im Vorjahr Kommunalsteuer: 1 bis 50 Beiträge nach Löhnen, höchstens 100. Neu gegründet: auch für das erste Jahr, rückwirkend. Meldung bis 15. April.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271873/NOR40271873.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-deckt" [label="Keine private\nPflicht: Der\nBetrieb zahlt\noder ist befreit.", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Keine private Pflicht: Der Betrieb zahlt oder ist befreit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-sonder" [label="Offen: Dann kann\nkeine Pflicht\nbestehen. Beim\nORF-Service\nklären.", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Offen: Dann kann keine Pflicht bestehen. Beim ORF-Service klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-ja" [label="Ja: 15,30 Euro\nmonatlich (183,60\nim Jahr), einmal\nje Adresse; alle\nhaften. In manchen\nLändern dazu eine\nLandesabgabe. Ab dem\nMonat nach der\nAnmeldung. Sofort\nmelden.", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Ja: 15,30 Euro monatlich (183,60 im Jahr), einmal je Adresse; alle haften. In manchen Ländern dazu eine Landesabgabe. Ab dem Monat nach der Anmeldung. Sofort melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-offen" [label="Offen: Im Melde-\nregister nachsehen\noder beim ORF-\nService fragen.", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Offen: Im Melde- register nachsehen oder beim ORF- Service fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-keine" [label="Keine private\nPflicht für diese\nAdresse (Neben-\nwohnsitz zählt\nnicht).", URL="docs/AustrianLawLean/ORFBeitrG/Beitragspflicht.html#AustrianLawLean.ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig", tooltip="Keine private Pflicht für diese Adresse (Neben- wohnsitz zählt nicht).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html", fillcolor="#d0d0d0", peripheries=2];
+  "unternehmen" -> "p-betrieb" [label="ja"];
+  "unternehmen" -> "volljaehrig" [label="nein"];
+  "volljaehrig" -> "betrieb" [label="ja"];
+  "betrieb" -> "p-deckt" [label="ja"];
+  "betrieb" -> "sonder" [label="nein"];
+  "sonder" -> "p-sonder" [label="ja"];
+  "sonder" -> "p-ja" [label="nein"];
+  "sonder" -> "p-offen" [label="unklar"];
+  "betrieb" -> "p-offen" [label="unklar"];
+  "volljaehrig" -> "p-keine" [label="nein"];
+  "volljaehrig" -> "p-offen" [label="unklar"];
+  "unternehmen" -> "p-offen" [label="unklar"];
+}

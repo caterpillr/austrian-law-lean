@@ -1,0 +1,44 @@
+{
+  "gesetzesnummer": "10000872",
+  "indizes": [
+    "14/01 Verwaltungsorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "StAG-DV",
+      "gesetzesnummer": "10000872",
+      "art": "Art. 1 §",
+      "nummer": "27",
+      "dokumentnummer": "NOR40176365",
+      "hash": "sha256:3eac7ae58051a78efb4999a67cde9f4097dd6ba6dc6f22700a21a2879d603a11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StAGDV/Aufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "StAG-DV",
+      "gesetzesnummer": "10000872",
+      "art": "Art. 1 §",
+      "nummer": "28",
+      "dokumentnummer": "NOR40094367",
+      "hash": "sha256:91536fbfb9d8f292fa00f4d8c030d3b98b1a2ef21de37a06fbb83154762de50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StAGDV/Aufbewahrung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StAG-DV § 27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StAGDV/Aufbewahrung.lean"
+      ]
+    }
+  ]
+}

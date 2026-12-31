@@ -3,18 +3,18 @@ import AustrianLawLean.GSpG.Konzessionsabgabe
 /-!
 # Spielbankabgabe (§ 28 GSpG)
 
-Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. GSpG § 28 (`NOR40217904`, in Kraft seit 1. Jänner 2021; unverändert gegenüber dem 1. Juni 2025; eine künftige Fassung ist nicht
-kundgemacht, Abfrage mit `--datum 2028-01-01` liefert dasselbe Dokument), § 57 Abs 6 Z 1 (`NOR40269942`, siehe `GSpG.Gluecksspielabgabe`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. GSpG § 28 (`NOR40282740`, idF BGBl. I Nr. 128/2026, seit 29. Dezember 2026; `NOR40217904` davor, der Unterschied betrifft nur die
+Behörde), § 57 Abs 6 Z 1 (`NOR40282765`, siehe `GSpG.Gluecksspielabgabe`).
 
 Zitate:
 * **§ 28 Abs 1 GSpG:** „Der Konzessionär hat eine Spielbankabgabe zu entrichten.“
 * **§ 28 Abs 2 GSpG:** „Die Bemessungsgrundlage für die Spielbankabgabe bilden die Jahresbruttospieleinnahmen eines jeden Spielbankbetriebes, im Falle von Ausspielungen über Glücksspielautomaten
   die um die gesetzliche Umsatzsteuer verminderten Jahresbruttospieleinnahmen aus Glücksspielautomaten eines jeden Spielbankbetriebes. Jahresbruttospieleinnahmen sind die im Kalenderjahr dem
   Spielbankbetrieb zugekommenen Spieleinsätze und die ihm von den Spielern für die Überlassung von Spieleinrichtungen geleisteten Vergütungen abzüglich der vom Spielbankbetrieb ausgezahlten
-  Gewinne und entweder jener Einsätze, die in Form besonders gekennzeichneter, in Geld nicht einlösbarer und nur mit Genehmigung des Finanzamtes Österreich von der Spielbankunternehmung ausgegebener
-  Spielmarken (Sonderjetons) geleistet werden oder eines vom Finanzamt Österreich festgesetzten Betrages für jeden registrierten Spielbankbesuch.“
+  Gewinne und entweder jener Einsätze, die in Form besonders gekennzeichneter, in Geld nicht einlösbarer und nur mit Genehmigung der Glücksspielaufsichtsbehörde im Einvernehmen mit dem Finanzamt Österreich von der Spielbankunternehmung ausgegebener
+  Spielmarken (Sonderjetons) geleistet werden oder eines von der Glücksspielaufsichtsbehörde im Einvernehmen mit dem Finanzamt Österreich festgesetzten Betrages für jeden registrierten Spielbankbesuch.“
 * **§ 28 Abs 3 GSpG:** „Die Spielbankabgabe beträgt 30 vH.“
-* **§ 29 Abs 1 GSpG (`NOR40248334`):** „Die Spielbankabgabe ist am 15. des der Spieleinnahme folgenden zweiten Kalendermonats fällig.“
+* **§ 29 Abs 1 GSpG (`NOR40282741`):** „Die Spielbankabgabe ist am 15. des der Spieleinnahme folgenden zweiten Kalendermonats fällig.“
 * **§ 57 Abs 6 Z 1 GSpG:** „Von der Glücksspielabgabe befreit sind 1. Ausspielungen in nach diesem Bundesgesetz konzessionierten Spielbanken im Sinne des § 21,“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.

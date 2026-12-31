@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Stimmt der Verwaltungsrat der Österreichischen Gesundheitskasse genau halb und halb ab, ist nichts beschlossen.** Weil der Vorsitz alle sechs Monate wechselt, gibt seine Stimme nicht den Ausschlag, anders als bei der Unfallversicherungsanstalt (§ 435 Abs 3 ASVG).
+- **Dauernde Geldanlagen und Verträge, die die Kasse wesentlich und dauernd belasten, kann in der Österreichischen Gesundheitskasse keine Seite allein durchsetzen.** Im Verwaltungsrat braucht es die einfache Mehrheit der gültigen Stimmen bei den Dienstnehmer- und bei den Dienstgebervertretern (§ 432 Abs 3 ASVG).
+- **Vertreter der Senioren und der Behinderten haben in den Hauptversammlungen der Gesundheitskasse, der Unfall- und der Pensionsversicherungsanstalt nur beratende Stimme.** Die gesetzliche Zahl der Versicherungsvertreter, bei der Gesundheitskasse 42, kommt ohne sie zustande (§§ 426, 428 und 435 Abs 4 ASVG).

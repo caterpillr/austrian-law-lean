@@ -1,0 +1,23 @@
+digraph "Grunderwerbsteuer: Gibt es eine Befreiung?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Grunderwerbsteuer: Gibt es eine Befreiung?"; labelloc=t; fontname="Helvetica";
+  "klein" [label="Ist der maßgebende\nWert höchstens\n1 100 Euro?", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Ist der maßgebende Wert höchstens 1 100 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#dbe9f7"];
+  "betrieb" [label="Wird ein Betrieb oder\nein Anteil daran samt\nGrund mitübergeben?", URL="docs/AustrianLawLean/GrEStG/Betriebsfreibetrag.html#AustrianLawLean.GrEStG.Betriebsfreibetrag.betriebsbefreiung", tooltip="Wird ein Betrieb oder ein Anteil daran samt Grund mitübergeben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#f2f2f2"];
+  "todes" [label="Erbschaft, Vermächtnis,\nPflichtteil, Schenkung\nauf den Todesfall oder\nAnteil am Eigentum des\nverstorbenen Partners?", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7a", tooltip="Erbschaft, Vermächtnis, Pflichtteil, Schenkung auf den Todesfall oder Anteil am Eigentum des verstorbenen Partners?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#f2f2f2"];
+  "b-klein" [label="Keine Grunderwerb-\nsteuer. Trotzdem\nanzeigen (Bild 6).\nDie Eintragung im\nGrundbuch kostet extra.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Keine Grunderwerb- steuer. Trotzdem anzeigen (Bild 6). Die Eintragung im Grundbuch kostet extra.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-betrieb" [label="Offen: Betriebsfreibetrag\nbis 900 000 Euro (Land-\nwirtschaft: 365 000),\ndarüber höchstens 0,5 %.\nBedingungen im Text.\nSchenkung eines Betriebs\nzusätzlich melden.", URL="docs/AustrianLawLean/GrEStG/Betriebsfreibetrag.html#AustrianLawLean.GrEStG.Betriebsfreibetrag.betriebsbefreiung", tooltip="Offen: Betriebsfreibetrag bis 900 000 Euro (Land- wirtschaft: 365 000), darüber höchstens 0,5 %. Bedingungen im Text. Schenkung eines Betriebs zusätzlich melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-zutod" [label="Weiter mit Bild 2\n(Wohnung beim Tod).", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7a", tooltip="Weiter mit Bild 2 (Wohnung beim Tod).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-zuehe" [label="Weiter mit Bild 3\n(Ehewohnung).", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7", tooltip="Weiter mit Bild 3 (Ehewohnung).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Nicht mit einer\nBefreiung rechnen.\nNotar oder Anwalt\nfragen. Anzeigefrist\nbeachten (Bild 6).", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Offen: Nicht mit einer Befreiung rechnen. Notar oder Anwalt fragen. Anzeigefrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "klein" -> "b-klein" [label="ja"];
+  "klein" -> "betrieb" [label="nein"];
+  "betrieb" -> "b-betrieb" [label="ja"];
+  "betrieb" -> "todes" [label="nein"];
+  "todes" -> "b-zutod" [label="ja"];
+  "todes" -> "b-zuehe" [label="nein"];
+  "todes" -> "b-offen" [label="unklar"];
+  "betrieb" -> "b-offen" [label="unklar"];
+  "klein" -> "b-offen" [label="unklar"];
+}

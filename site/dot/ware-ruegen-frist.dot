@@ -1,0 +1,21 @@
+digraph "Rechtzeitig gerügt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Rechtzeitig gerügt?"; labelloc=t; fontname="Helvetica";
+  "abgeschickt" [label="Haben Sie den Mangel\nschon gemeldet\n(abgeschickt)?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Haben Sie den Mangel schon gemeldet (abgeschickt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#dbe9f7"];
+  "rechtzeitig" [label="War das schnell genug\n(angemessen ab\nUntersuchung, bei spätem\nMangel ab Entdeckung)?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.rechtzeitig", tooltip="War das schnell genug (angemessen ab Untersuchung, bei spätem Mangel ab Entdeckung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#f2f2f2"];
+  "vorbei" [label="Ist die angemessene Frist\nschon abgelaufen?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.rechtzeitig", tooltip="Ist die angemessene Frist schon abgelaufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#f2f2f2"];
+  "b-erhalten" [label="Ihre Ansprüche gehen durch\ndie Rügepflicht nicht\nverloren. Die Fristen für\nGewährleistung und Klage\nlaufen trotzdem weiter.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Ihre Ansprüche gehen durch die Rügepflicht nicht verloren. Die Fristen für Gewährleistung und Klage laufen trotzdem weiter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter" [label="Vielleicht zu spät. Melden\nSie den Mangel trotzdem\njetzt und sehen Sie in\nBild 3 nach, ob Ausnahmen\nhelfen.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Vielleicht zu spät. Melden Sie den Mangel trotzdem jetzt und sehen Sie in Bild 3 nach, ob Ausnahmen helfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-rzoffen" [label="Offen: Was angemessen ist,\nhängt vom Fall ab. Heben\nSie den Nachweis der\nAbsendung auf und\nverfolgen Sie Ihre\nAnsprüche weiter.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Offen: Was angemessen ist, hängt vom Fall ab. Heben Sie den Nachweis der Absendung auf und verfolgen Sie Ihre Ansprüche weiter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-senden" [label="Jetzt abschicken: Mangel\ngenau beschreiben,\nNachweis aufheben. Die\nAbsendung genügt, auch\nwenn die Nachricht nicht\nankommt. Steht im Vertrag\neine kürzere Frist, halten\nSie diese ein.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Jetzt abschicken: Mangel genau beschreiben, Nachweis aufheben. Die Absendung genügt, auch wenn die Nachricht nicht ankommt. Steht im Vertrag eine kürzere Frist, halten Sie diese ein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "abgeschickt" -> "rechtzeitig" [label="ja"];
+  "rechtzeitig" -> "b-erhalten" [label="ja"];
+  "rechtzeitig" -> "b-weiter" [label="nein"];
+  "rechtzeitig" -> "b-rzoffen" [label="unklar"];
+  "abgeschickt" -> "vorbei" [label="nein"];
+  "vorbei" -> "b-weiter" [label="ja"];
+  "vorbei" -> "b-senden" [label="nein"];
+  "vorbei" -> "b-weiter" [label="unklar"];
+}

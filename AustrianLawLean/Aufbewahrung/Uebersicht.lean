@@ -1,3 +1,4 @@
+import AustrianLawLean.TirFischG.Lizenz
 import AustrianLawLean.VGG.Frist
 import AustrianLawLean.ABGB.VerjaehrungHemmung
 import AustrianLawLean.ABGB.Verjaehrung
@@ -6,9 +7,13 @@ import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.UGB.GeschaefteAufbewahrung
 import AustrianLawLean.UStG.Aufzeichnung
 import AustrianLawLean.VerG.Aufbewahrung
+import AustrianLawLean.StmkLBG.Ueberfuehrung
+import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.GlBG.Bewerbung
 import AustrianLawLean.AerzteG.Dokumentation
+import AustrianLawLean.KAKuG.BlutUndMuttermilch
 import AustrianLawLean.KAKuG.Krankengeschichte
+import AustrianLawLean.KAKuG.OrganeUndAusland
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.MTDG.Pflichten
@@ -17,10 +22,13 @@ import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.RAO.Aktenaufbewahrung
 import AustrianLawLean.FMedG.Aufzeichnungen
+import AustrianLawLean.ZTG.Ausuebung
 import AustrianLawLean.KFG.Fahrtschreiber
 import AustrianLawLean.KFG.HistorischeFahrzeuge
 import AustrianLawLean.KFG.TachoUndKilometerstand
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
+import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.HSchG.Hinweisgeber
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -64,7 +72,7 @@ Sache.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `beispiel_rechnung`
+-- Modultabelle: Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `zahl_hinweisdaten`, `beispiel_rechnung`
 
 namespace AustrianLawLean.Aufbewahrung.Uebersicht
 
@@ -94,12 +102,16 @@ inductive Zeile
   | arbeitszeit
   | urlaub
   | vereinGross
+  | thanatopraxie
+  | graeberverzeichnis
+  | fanglizenzKopie
   | betriebskosten
   | bewerbung
   | fahrtschreiber
   | oldtimer
   | fahrtschreiberPruefung
   | arbeitsunfall
+  | hinweisdaten
   | arzt
   | spital
   | pflege
@@ -108,8 +120,12 @@ inductive Zeile
   | psychologie
   | psychotherapie
   | rechtsanwalt
+  | ziviltechniker
   | mediator
   | fortpflanzung
+  | organspende
+  | blutdepot
+  | gewebe
   deriving DecidableEq, Repr
 
 /-- Gesetzliche Pflicht zum Aufbewahren oder nur klug. -/
@@ -120,6 +136,7 @@ inductive Art
 
 /-- Die Jahre der Tabellen (bei `bewerbung` die Monate, siehe `monateDazu`). -/
 def jahre : Zeile → Nat
+  | .fanglizenzKopie => 2
   | .ware => 2
   | .hauskauf => 3
   | .arbeitenAmHaus => 3
@@ -138,12 +155,15 @@ def jahre : Zeile → Nat
   | .arbeitszeit => 7
   | .urlaub => 7
   | .vereinGross => 7
+  | .thanatopraxie => 10
+  | .graeberverzeichnis => 30
   | .betriebskosten => 7
   | .bewerbung => 0
   | .fahrtschreiber => 2
   | .oldtimer => 3
   | .fahrtschreiberPruefung => 5
   | .arbeitsunfall => 5
+  | .hinweisdaten => 5
   | .arzt => 10
   | .spital => 30
   | .pflege => 10
@@ -152,8 +172,12 @@ def jahre : Zeile → Nat
   | .psychologie => 10
   | .psychotherapie => 10
   | .rechtsanwalt => 5
+  | .ziviltechniker => 30
   | .mediator => 7
   | .fortpflanzung => 30
+  | .organspende => 30
+  | .blutdepot => 30
+  | .gewebe => 30
 
 /-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze empfohlene Dauer: die Klagefrist und ein Monat). -/
 def monateDazu : Zeile → Nat
@@ -184,7 +208,7 @@ theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
     [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
-      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .ziviltechniker, .mediator, .fortpflanzung, .organspende, .blutdepot, .gewebe].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
     jahre .bewerbung = 0 := by
@@ -234,6 +258,14 @@ theorem zahl_verjaehrung :
     BAO.Verjaehrung.endeJahr 2026 (BAO.Verjaehrung.verjaehrungsfrist .sonstige false) [2027, 2032] = 2026 + jahre .veranlagung := by
   decide
 
+/-- §§ 20 und 38 Abs 3 StLBG (Steiermark): zehn Jahre für das Protokoll über die Thanatopraxie, dreißig für das Gräberverzeichnis. -/
+theorem zahl_stmk_bestattung :
+    StmkLBG.Ueberfuehrung.thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ (Datum.plusJahre ⟨2026, 3, 1⟩ (jahre .thanatopraxie)) = some true ∧
+    StmkLBG.Ueberfuehrung.thanatopraxieProtokollAufzubewahren ⟨2026, 3, 1⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 1⟩ (jahre .thanatopraxie))) = some false ∧
+    StmkLBG.Grab.verwahrungEndet (Datum.plusJahre ⟨2027, 1, 4⟩ (jahre .graeberverzeichnis)) ⟨2027, 1, 4⟩ false = some .nein ∧
+    StmkLBG.Grab.verwahrungEndet (tagDanach (Datum.plusJahre ⟨2027, 1, 4⟩ (jahre .graeberverzeichnis))) ⟨2027, 1, 4⟩ false = some .ja := by
+  decide +kernel
+
 /-- **Befund (Gesundheit und Berufe):** An jeder Grenze gilt die Zahl der Tabelle: am letzten Tag noch aufbewahren, am nächsten nicht mehr
     (bei den Mindestfristen der Hebamme: nicht mehr sicher). -/
 theorem zahl_gesundheit :
@@ -271,6 +303,38 @@ theorem zahl_arbeitsunfall :
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall))) = some .nein := by
   decide +kernel
 
+/-- § 8 Abs 11 HSchG: Daten aus Hinweisen fünf Jahre ab der letzten Verarbeitung, länger nur für schon eingeleitete Verfahren. -/
+theorem zahl_hinweisdaten :
+    HSchG.Hinweisgeber.aufbewahrungPflicht ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .hinweisdaten)) false = true ∧
+    HSchG.Hinweisgeber.aufbewahrungPflicht ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .hinweisdaten))) false = false := by
+  decide +kernel
+
+/-- §§ 3e und 3f KAKuG: Unterlagen über den Weg eines gespendeten Organs mindestens 30 Jahre. Wann die Zeit beginnt und ob sie danach weg dürfen, sagt das Gesetz nicht. -/
+theorem zahl_organspende :
+    KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende)) = .ja ∧
+    KAKuG.OrganeUndAusland.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .organspende))) = .offen := by
+  decide +kernel
+
+/-- § 8f Abs 3 KAKuG: Unterlagen des Blutdepots mindestens 30 Jahre. Wann die Zeit beginnt und ob sie danach weg dürfen, sagt das Gesetz nicht. -/
+theorem zahl_blutdepot :
+    KAKuG.BlutUndMuttermilch.blutunterlagenAufheben ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .blutdepot)) = .ja ∧
+    KAKuG.BlutUndMuttermilch.blutunterlagenAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .blutdepot))) = .offen := by
+  decide +kernel
+
+/-- § 15 Abs 1 ZTG: öffentliche Urkunden mindestens 30 Jahre. Ab wann, sagt der Satz nicht; das Modell rechnet ab der
+    Ausfertigung. -/
+theorem zahl_ziviltechniker :
+    ZTG.Ausuebung.pflichtAbgelaufen ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .ziviltechniker)).toTag - 1)) none
+      = .nein ∧
+    ZTG.Ausuebung.pflichtAbgelaufen ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .ziviltechniker)) none = .offen := by
+  decide +kernel
+
+/-- § 32 Abs 1 GSG: dreißig Jahre ab der Verwendung (Lesart zum Beginn). -/
+theorem zahl_gewebe :
+    GSG.Anwender.aufzubewahren ⟨2020, 6, 30⟩ (Datum.plusJahre ⟨2020, 6, 30⟩ (jahre .gewebe)) = some true ∧
+    GSG.Anwender.aufzubewahren ⟨2020, 6, 30⟩ (tagDanach (Datum.plusJahre ⟨2020, 6, 30⟩ (jahre .gewebe))) = some false := by
+  decide +kernel
+
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/
 theorem zahl_weitere :
     FMedG.Aufzeichnungen.pflichtAm .behandlung ⟨2000, 3, 1⟩ (Datum.plusJahre ⟨2000, 3, 1⟩ (jahre .fortpflanzung)) false = .aufbewahren ∧
@@ -296,5 +360,11 @@ theorem beispiel_privat :
 /-- **Beispiel der Seite:** Ärztliche Behandlung bis 10. März 2026 (Beginn als Lesart): mindestens bis 10. März 2036. -/
 theorem beispiel_arzt : AerzteG.Dokumentation.fristende ⟨2026, 3, 10⟩ = ⟨2036, 3, 10⟩ := by
   decide
+
+/-- § 30 Abs 5 Tiroler Fischereigesetz 2020: Kopien der Fanglizenzen zumindest zwei Jahre; am Jahrestag offen. -/
+theorem frist_fanglizenz_kopie :
+    TirFischG.aufbewahrungspflicht ⟨2026, 5, 4⟩ (Datum.plusJahre ⟨2026, 5, 4⟩ (jahre .fanglizenzKopie)) = .offen ∧
+    TirFischG.aufbewahrungspflicht ⟨2026, 5, 4⟩ (tagDanach (Datum.plusJahre ⟨2026, 5, 4⟩ (jahre .fanglizenzKopie))) = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Aufbewahrung.Uebersicht

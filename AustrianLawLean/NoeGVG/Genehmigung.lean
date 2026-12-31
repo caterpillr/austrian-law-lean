@@ -87,13 +87,12 @@ das ist nicht modelliert. `frei` heißt deshalb nur: nach §§ 4 und 5 keine Gen
 
 ## Nicht modelliert
 
-* § 4 Abs 2 (Umgehungsgeschäfte mit demselben wirtschaftlichen Zweck) als eigener Tatbestand; § 5 Abs 2 nur als Verbot ohne
-  Rechtsfolge im Modell.
-* § 5 Abs 1 Z 1 (Liegenschaftsteilungsgesetz §§ 13, 15) und Z 2 (Geh-, Fahr- und Leitungsrechte) sind nicht modelliert. Z 9
-  (Agrarbehörde) ist als Tatsache erfasst; ob die Zuteilung oder Flurbereinigung vorliegt, prüft das Modell nicht.
+* § 4 Abs 2 und § 5 Abs 1 Z 1 und 2 stehen in `NoeGVG.Ausnahmen`; `ergebnis` hier kennt sie nicht. § 5 Abs 2 nur als Verbot
+  ohne Rechtsfolge im Modell. Z 9 (Agrarbehörde) ist als Tatsache erfasst; ob die Zuteilung oder Flurbereinigung
+  vorliegt, prüft das Modell nicht.
 * § 6 Abs 1 Z 1 bis 2 „es sei denn“-Klauseln im Einzelnen (siehe Lesart) und die Bescheinigung der Wirtschaftskammer nach
   Z 2 Satz 2 (sie steckt im Parameter `gewerblich`), § 6 Abs 2 Satz 2 nur mit der Vorbedingung als Wertung `bauernstandInteresseBesteht`.
-* § 2 (Geltungsbereich), § 3 (Begriffsbestimmungen, darunter ausländische Personen und der Begriff des land- und forstwirtschaftlichen Grundstücks), die Behörden
+* § 3 (Begriffsbestimmungen: ausländische Personen u. a.; § 2 und der Begriff des Grundstücks in `NoeGVG.Ausnahmen`), die Behörden
   und die Rechtsmittel. Fristen, ausländische Personen, Versteigerung und Strafen: siehe `NoeGVG.Verfahren`.
 
 Keine Rechtsauskunft. Siehe README.

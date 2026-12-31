@@ -1,0 +1,17 @@
+digraph "Tirol: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) Ausländer und nicht gleich-\ngestellt? (Gleichgestellt: EU, EWR,\nStaatsvertrag)", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.pflicht12Regel", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) Ausländer und nicht gleich- gestellt? (Gleichgestellt: EU, EWR, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050731/LTI40050731.html", fillcolor="#dbe9f7"];
+  "scheidung" [label="Erhalten Sie Baugrund bei der Auf-\nteilung nach rechtskräftiger Scheidung\nzwischen den früheren Partnern?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme12", tooltip="Erhalten Sie Baugrund bei der Auf- teilung nach rechtskräftiger Scheidung zwischen den früheren Partnern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050731/LTI40050731.html", fillcolor="#f2f2f2"];
+  "ausl-frei" [label="Keine Genehmigung und keine Erklärung.\nDie Behörde bestätigt das auf Anzeige.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme12", tooltip="Keine Genehmigung und keine Erklärung. Die Behörde bestätigt das auf Anzeige.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050731/LTI40050731.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig. Anzeige binnen 8\nWochen ab Vertrag. Bei Feld oder un-\nbebautem Bauland gelten deren Pflichten\ndazu, in Vorbehaltsgemeinden auch die\nErklärung: kein neuer Freizeitwohnsitz.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.pflicht12Regel", tooltip="Genehmigung nötig. Anzeige binnen 8 Wochen ab Vertrag. Bei Feld oder un- bebautem Bauland gelten deren Pflichten dazu, in Vorbehaltsgemeinden auch die Erklärung: kein neuer Freizeitwohnsitz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050731/LTI40050731.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Weiter im zweiten Bild:\nLand- und Forstgrund", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Weiter im zweiten Bild: Land- und Forstgrund", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Zeigen Sie das Geschäft binnen\n8 Wochen ab Vertrag bei der Grundver-\nkehrsbehörde an und fragen Sie.\nSchon später? Sofort anzeigen.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.pflicht4Regel", tooltip="Offen: Zeigen Sie das Geschäft binnen 8 Wochen ab Vertrag bei der Grundver- kehrsbehörde an und fragen Sie. Schon später? Sofort anzeigen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "scheidung" [label="ja"];
+  "scheidung" -> "ausl-frei" [label="ja"];
+  "scheidung" -> "ausl-gen" [label="nein"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}

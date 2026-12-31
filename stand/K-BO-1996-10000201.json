@@ -35,7 +35,7 @@
         "AustrianLawLean/KBO/Querschnitt.lean",
         "AustrianLawLean/Bauordnung.lean"
       ],
-      "notiz": "Abs 1 lit a Z 1, 3, 6, 17, 20; Abs 4"
+      "notiz": "Abs 1 lit a Z 1, 3, 6, 17, 20; Abs 4; Änderung ab 1. Jänner 2027 durch LGBl. Nr. 96/2026"
     },
     {
       "kurz": "K-BO 1996",
@@ -49,7 +49,8 @@
       "dateien": [
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "notiz": "Änderung ab 1. Jänner 2027 durch LGBl. Nr. 96/2026"
     },
     {
       "kurz": "K-BO 1996",
@@ -64,6 +65,36 @@
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT12003805",
+      "hash": "sha256:7fba392b46abf5f7f10a911aa8c859a677b98d23eebd516c8a2d0ec16bff571a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40015783",
+      "hash": "sha256:99cec87c68ce1ffbe189cf9560bab39dffc058da4f975a9c10122f01154d88bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Abs 1"
     }
   ]
 }

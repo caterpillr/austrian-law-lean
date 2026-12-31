@@ -1,0 +1,20 @@
+digraph "Unterhaltsvorschuss: Kommt er in Frage?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unterhaltsvorschuss: Kommt er in Frage?"; labelloc=t; fontname="Helvetica";
+  "beschl" [label="Beschluss zum Vorschuss\nin den letzten 14 Tagen\nzugestellt? (Ein älterer\ngilt; verlängern: Bild 6)", URL="docs/AustrianLawLean/AussStrG/Rekurs.html#AustrianLawLean.AussStrG.Rekurs.rekursfristEnde46", tooltip="Beschluss zum Vorschuss in den letzten 14 Tagen zugestellt? (Ein älterer gilt; verlängern: Bild 6)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047141/NOR40047141.html", fillcolor="#dbe9f7"];
+  "mj" [label="Ist das Kind noch\nnicht 18?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Ist das Kind noch nicht 18?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#f2f2f2"];
+  "haus" [label="Lebt es im selben\nHaushalt wie der,\nder zahlen soll?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.haushalt_mit_schuldner_nie", tooltip="Lebt es im selben Haushalt wie der, der zahlen soll?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#f2f2f2"];
+  "u-beschl" [label="Frist läuft: Rekurs\nbinnen 14 Tagen ab\nZustellung. Sofort\nBeratung holen.", URL="docs/AustrianLawLean/AussStrG/Rekurs.html#AustrianLawLean.AussStrG.Rekurs.rekursfristEnde46", tooltip="Frist läuft: Rekurs binnen 14 Tagen ab Zustellung. Sofort Beratung holen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-haus" [label="Solange es so ist,\nkein Vorschuss.\nÄndert es sich,\nsofort beantragen.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.haushalt_mit_schuldner_nie", tooltip="Solange es so ist, kein Vorschuss. Ändert es sich, sofort beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-weiter1" [label="Bis hier möglich.\nWeiter mit Bild 2.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Bis hier möglich. Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-gross" [label="Vorschuss höchstens bis\nEnde des Monats, in dem\nes 18 wird. Unterhalt kann\nweiter zustehen, bis sich\ndas Kind selbst erhält.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Vorschuss höchstens bis Ende des Monats, in dem es 18 wird. Unterhalt kann weiter zustehen, bis sich das Kind selbst erhält.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "beschl" -> "u-beschl" [label="ja"];
+  "beschl" -> "mj" [label="nein"];
+  "mj" -> "haus" [label="ja"];
+  "haus" -> "u-haus" [label="ja"];
+  "haus" -> "u-weiter1" [label="nein"];
+  "mj" -> "u-gross" [label="nein"];
+  "beschl" -> "u-beschl" [label="unklar"];
+}

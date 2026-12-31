@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Burgenland: Beschwerde gegen einen Bescheid des Verbandsvorstands eines Gemeindeverbands (beim Gemeindeverband einbringen) | 4 Wochen | Zustellung | nicht sicher, früher handeln | Die Beschwerde ist verspätet | [§ 22 Bgld. Gemeindeverbandsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015423/LBG40015423.html) · [Modell](AustrianLawLean/BgldGemVerbG/Organe.lean) |

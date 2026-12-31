@@ -141,6 +141,7 @@ eine unzulässige unmittelbare Zuleitung `unterlassung` unabhängig von den Wert
 
 ## Nicht modelliert
 
+* Die Schlichtung vor der Klage wegen Licht oder Luft (Art III ZivRÄG 2004, `NOR40045310`): Sie steht in `ABGB.NovellenartikelUebergang`.
 * Die Maßstäbe selbst (örtlich gewöhnliches Maß, ortsübliche Benutzung, Unzumutbarkeit), die
   Immissionen aus Grundstücken in anderen Verhältnissen (Planung, Widmung), Immissionen durch Laub,
   Nadeln, Blüten (Auslegung von „ähnliche“, nicht im Wortlaut), Verjährung und Verwirkung.

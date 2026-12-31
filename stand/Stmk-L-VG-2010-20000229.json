@@ -61,7 +61,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean",
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
       ],
       "land": "Steiermark",
       "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2015)"

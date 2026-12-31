@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000223",
+  "indizes": [
+    "0520 Landesehrenzeichen, Orden, Ehrungen"
+  ],
+  "normen": [
+    {
+      "kurz": "EhrenzG Stmk",
+      "gesetzesnummer": "20000223",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LST40032458",
+      "hash": "sha256:7de8d15e27fca7d011cdf372023017da6284afdf1a9e0825d0971cd5ec8f6cab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEhrenzG/Ehrenzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "EhrenzG Stmk",
+      "gesetzesnummer": "20000223",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "LST40032461",
+      "hash": "sha256:469398c6a2906e3906749cc2a8d9c7d527d1432f0d4fea5324374fb11e26ca4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEhrenzG/Ehrenzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "EhrenzG Stmk",
+      "gesetzesnummer": "20000223",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4d",
+      "dokumentnummer": "LST40032463",
+      "hash": "sha256:4c6c09db76964c24e058c5bb62166be15e284729cc5d80f3b37c34a05700abc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEhrenzG/Ehrenzeichen.lean"
+      ]
+    }
+  ]
+}

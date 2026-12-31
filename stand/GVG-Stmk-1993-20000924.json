@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean",
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ],
       "notiz": "Geltungsbereich, nur als Verweis"
@@ -60,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean",
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ],
       "historisch": [
@@ -77,6 +79,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean",
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ]
     },
@@ -91,6 +94,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean",
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ]
     },
@@ -135,6 +140,155 @@
       "dateien": [
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40031133",
+      "hash": "sha256:6632d168204405525c3fe701646d7cd13ea4dfdfe15eace31c25596e7ba4d862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Abs 4 (Frist)"
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40031136",
+      "hash": "sha256:12d4c5dbe64f471ea09624b0ccbc4a843fb3aaaa2f6d659d26717e0927010ffb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Bauland.lean",
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40031132",
+      "hash": "sha256:cdaa3ed58089cd078ecaea252669ab929b72177ef7d29850276d6a68b709924e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Bauland.lean",
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40031134",
+      "hash": "sha256:48d2ed557a7b0bc67d6c8d165d2b53b3d781dd3ac51d9f89a0f546f338a92caf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Bauland.lean",
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40031130",
+      "hash": "sha256:5051a8533a2b5f64efc7cde349392124ae76a2e22d7936c79eb77a446f6e7829",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Bauland.lean",
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40031137",
+      "hash": "sha256:bfd52dae5d710db7fa3a3a05c0ad6027fb3fb856bfaa41d4cb2a157f898d7b4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Bauland.lean",
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40031138",
+      "hash": "sha256:1a38b53bc318087fdb72a57a65bec6377953b71a909fb649ae7b8de55e2b51d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Abs 1 (Frist)"
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40031139",
+      "hash": "sha256:393d27eab27c24f101dbeede24947cdbb9ec6ace2d0d5d102e9a1505e9e4f870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Unwirksamkeit"
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40031142",
+      "hash": "sha256:c8fe3eb9985079397f724cf043e0bbece403709b896519867c16174996983303",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LST40018909",
+      "hash": "sha256:a351babc9ae9764cba0249a862ff4e8e8c781bdc01016f80c0f3d1b104916ded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Strafen"
     }
   ],
   "judikatur": [

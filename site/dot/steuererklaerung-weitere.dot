@@ -1,0 +1,28 @@
+digraph "Abgeben: die weiteren Fälle" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Abgeben: die weiteren Fälle"; labelloc=t; fontname="Helvetica";
+  "kapital" [label="Zinsen, Dividenden,\nKursgewinne oder Krypto\nohne österreichische\nKapitalertragsteuer\n(etwa Konto oder Depot\nim Ausland)?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Zinsen, Dividenden, Kursgewinne oder Krypto ohne österreichische Kapitalertragsteuer (etwa Konto oder Depot im Ausland)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#dbe9f7"];
+  "grund" [label="Grund oder Wohnung\nsteuerpflichtig\nverkauft, Steuer nicht\nvom Notar abgegolten?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Grund oder Wohnung steuerpflichtig verkauft, Steuer nicht vom Notar abgegolten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#f2f2f2"];
+  "lohn" [label="Lohn oder Pension\nmit Lohnsteuer?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.pflichtveranlagung", tooltip="Lohn oder Pension mit Lohnsteuer?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#f2f2f2"];
+  "einkommen" [label="Einkommen 2026 über\n13 539 Euro\n(2027: 13 846)?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.grenzen2026", tooltip="Einkommen 2026 über 13 539 Euro (2027: 13 846)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#f2f2f2"];
+  "p-kap" [label="Ja, abgeben. Außer\nauch der normale\nTarif ergäbe keine\nSteuer.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Ja, abgeben. Außer auch der normale Tarif ergäbe keine Steuer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-grund" [label="Ja, abgeben. Ende\nJuni (online) oder\nApril (Papier). Schon\nvorbei: sofort.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Ja, abgeben. Ende Juni (online) oder April (Papier). Schon vorbei: sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-lohn" [label="Weiter mit Bild 3\n(Lohn oder Pension).", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.pflichtveranlagung", tooltip="Weiter mit Bild 3 (Lohn oder Pension).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-ja" [label="Ja, abgeben: Ende\nJuni (online) oder\nApril (Papier) des\nFolgejahres. Schon\nvorbei: sofort.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Ja, abgeben: Ende Juni (online) oder April (Papier) des Folgejahres. Schon vorbei: sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-keine" [label="Keine Erklärung nötig\n(2026 und 2027). Ohne Einkommen, mit\nAlleinverdiener- oder\nAlleinerzieher-\nabsetzbetrag: Auszahlung\nbeantragen (5 Jahre).\nUmsatzsteuer prüfen.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Keine Erklärung nötig (2026 und 2027). Ohne Einkommen, mit Alleinverdiener- oder Alleinerzieher- absetzbetrag: Auszahlung beantragen (5 Jahre). Umsatzsteuer prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-offen" [label="Offen: In FinanzOnline\noder beim Finanzamt\nfragen. Im Zweifel bis\nEnde Juni abgeben\n(Papier: April). Schon\nvorbei: sofort.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Offen: In FinanzOnline oder beim Finanzamt fragen. Im Zweifel bis Ende Juni abgeben (Papier: April). Schon vorbei: sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "kapital" -> "p-kap" [label="ja"];
+  "kapital" -> "grund" [label="nein"];
+  "grund" -> "p-grund" [label="ja"];
+  "grund" -> "lohn" [label="nein"];
+  "lohn" -> "p-lohn" [label="ja"];
+  "lohn" -> "einkommen" [label="nein"];
+  "einkommen" -> "p-ja" [label="ja"];
+  "einkommen" -> "p-keine" [label="nein"];
+  "einkommen" -> "p-offen" [label="unklar oder\nfrüheres\nJahr"];
+  "lohn" -> "p-offen" [label="unklar"];
+  "grund" -> "p-offen" [label="unklar"];
+  "kapital" -> "p-offen" [label="unklar"];
+}

@@ -1,0 +1,20 @@
+digraph "Nach dem Job: Schutz bei neuer Krankheit\nSchwanger? Dann gelten eigene Regeln." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Nach dem Job: Schutz bei neuer Krankheit\nSchwanger? Dann gelten eigene Regeln."; labelloc=t; fontname="Helvetica";
+  "vor" [label="Ausgeschieden aus Job, Lehre\noder AMS-Bezug: 26 Wochen\nversichert in 12 Monaten oder\n6 Wochen direkt davor?", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.vorversicherung", tooltip="Ausgeschieden aus Job, Lehre oder AMS-Bezug: 26 Wochen versichert in 12 Monaten oder 6 Wochen direkt davor?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#dbe9f7"];
+  "los" [label="Danach sofort ohne Arbeit\n(dazu höchstens im Monat\n708,74 € (2026) oder\n741,34 € (2027))?", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.erwerbslos", tooltip="Danach sofort ohne Arbeit (dazu höchstens im Monat 708,74 € (2026) oder 741,34 € (2027))?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#f2f2f2"];
+  "anderes" [label="Haben Sie eine andere Kranken-\nversicherung (neu, auch als\nAngehörige)?", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.gedecktDreia", tooltip="Haben Sie eine andere Kranken- versicherung (neu, auch als Angehörige)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#f2f2f2"];
+  "s-schutz" [label="Tritt eine Krankheit in den 6 Wochen\nnach dem Ende ein, während Sie ohne\nArbeit sind: Leistungen samt Krankengeld,\nBehandlung höchstens 26 Wochen\n(nicht bei neuer Versicherung oder\nAusland; Selbstversicherung schadet\nnicht). Länger bei AMS-Sperre über\n6 Wochen oder Wehr-/Zivildienst.", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.gedecktZ2", tooltip="Tritt eine Krankheit in den 6 Wochen nach dem Ende ein, während Sie ohne Arbeit sind: Leistungen samt Krankengeld, Behandlung höchstens 26 Wochen (nicht bei neuer Versicherung oder Ausland; Selbstversicherung schadet nicht). Länger bei AMS-Sperre über 6 Wochen oder Wehr-/Zivildienst.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-andere" [label="Dann zählt diese Versicherung.\nMelden Sie sich dort.", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.entfaellt", tooltip="Dann zählt diese Versicherung. Melden Sie sich dort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-dreia" [label="Neue Krankheit in 6 Wochen nach dem\nEnde: Behandlung (höchstens 26 Wochen),\nkein Krankengeld (nicht im Ausland).\nVersichern Sie sich rasch: drittes Bild.", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.gedecktDreia", tooltip="Neue Krankheit in 6 Wochen nach dem Ende: Behandlung (höchstens 26 Wochen), kein Krankengeld (nicht im Ausland). Versichern Sie sich rasch: drittes Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-offen" [label="Offen: Fragen Sie die Kasse, ob Sie\nnoch Schutz haben. Bei Krankheit\ntrotzdem sofort melden.", URL="docs/AustrianLawLean/ASVG/Schutzfrist122.html#AustrianLawLean.ASVG.Schutzfrist122.gedecktZ2", tooltip="Offen: Fragen Sie die Kasse, ob Sie noch Schutz haben. Bei Krankheit trotzdem sofort melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190883/NOR40190883.html", fillcolor="#d0d0d0", peripheries=2];
+  "vor" -> "los" [label="ja"];
+  "los" -> "s-schutz" [label="ja"];
+  "los" -> "anderes" [label="nein"];
+  "anderes" -> "s-andere" [label="ja"];
+  "anderes" -> "s-dreia" [label="nein"];
+  "vor" -> "anderes" [label="nein"];
+  "vor" -> "s-offen" [label="unklar"];
+}

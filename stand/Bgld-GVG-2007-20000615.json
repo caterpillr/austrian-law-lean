@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BglGVG/Ausnahmen.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Ziel)"
@@ -31,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Erwerber.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
@@ -48,6 +50,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Erwerber.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
@@ -108,6 +111,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -122,6 +126,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -136,6 +141,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -151,6 +157,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ],
       "notiz": "Abs 2 (Bescheid als Bieternachweis)"
@@ -180,6 +187,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -265,6 +273,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -279,6 +289,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -308,6 +319,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/Ausnahmen.lean",
         "AustrianLawLean/BglGVG/Erwerber.lean"
       ]
     },
@@ -322,7 +334,18 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BglGVG/Auslaender.lean"
+        "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Bgld. GVG 2007 §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Ausnahmen.lean"
       ]
     }
   ]

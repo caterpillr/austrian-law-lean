@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000253",
+  "indizes": [
+    "06 Organisation der Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40020699",
+      "hash": "sha256:30f5b43514fef86e0a42bc70296605b0a747ce9e9f7315f5bacd7fd5997e191d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40008769",
+      "hash": "sha256:60dcefeedcc4adebbf2b0919fe9c829996c2b8465df7faef898297ea2e97778b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40015250",
+      "hash": "sha256:183ee0c84c2dc00a9e90a3532af9dc5245a1e77362dd6708cf75e520e5058b5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

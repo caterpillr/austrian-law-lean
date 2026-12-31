@@ -1,11 +1,8 @@
 # Wie lange müssen Sie Unterlagen aufheben?
 
 Rechnungen, Kontoauszüge, Befunde, Bewerbungen: Manches müssen Sie aufheben, anderes nur vorsorglich, und manches ist zu löschen. Im Zweifel länger aufheben.
-**Pflicht** heißt: Ein Gesetz verlangt das Aufheben. **Klug** heißt: Niemand verlangt es, aber ohne Beleg stehen Sie im Streit schlecht da.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Darf das weg?
 
@@ -14,6 +11,8 @@ Folgen Sie den Antworten bis zum Kasten mit doppeltem Rand. Die Einzelheiten ste
 <!-- SVG:darf-das-weg|Entscheidungsbaum: Darf diese Unterlage weg? Streit oder Urteil zuerst, dann Betrieb oder privat. -->
 
 ## Für alle
+
+**Pflicht** heißt: Ein Gesetz verlangt das Aufheben. **Klug** heißt: Niemand verlangt es, aber ohne Beleg stehen Sie im Streit schlecht da.
 
 | Unterlage | Wie lange | Ab wann | Pflicht oder klug | Gesetz und Modell |
 |---|---|---|---|---|
@@ -58,6 +57,9 @@ Folgen Sie den Antworten bis zum Kasten mit doppeltem Rand. Die Einzelheiten ste
 | Urlaubsaufzeichnungen | 7 Jahre aufheben | Ende des Kalenderjahres | klug | [§ 8 UrlG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097977/NOR12097977.html), [§ 132 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.html) · [Modell](AustrianLawLean/BAO/AufzeichnungenUndKasse.lean) |
 | Kleiner Verein: Einnahmen-Ausgaben-Rechnung | sicherheitshalber 7 Jahre aufheben; mit Aufzeichnungspflichten für das Finanzamt ist das Pflicht | Ende des Jahres | klug | [§ 21 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html), [§ 132 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.html) |
 | Großer Verein: gewöhnliche Einnahmen oder Ausgaben zwei Jahre nacheinander jeweils über 1 Million Euro (ab dem Jahr danach) | 7 Jahre aufheben | Ende des Kalenderjahres | Pflicht | [§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html) · [Modell](AustrianLawLean/VerG/Aufbewahrung.lean) |
+| Bestattung (Steiermark): Protokoll über eine Thanatopraxie | mindestens 10 Jahre aufheben | nennt das Gesetz nicht | Pflicht | [§ 20 Stmk. Leichenbestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000221/LST40000221.html) · [Modell](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) |
+| Friedhofsträger (Steiermark): Gräberverzeichnis samt Übersichtsplan nach der Auflassung | mindestens 30 Jahre aufheben oder der Bezirksverwaltungsbehörde übergeben | Auflassung | Pflicht | [§ 38 Stmk. Leichenbestattungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000239/LST40000239.html) · [Modell](AustrianLawLean/StmkLBG/Grab.lean) |
+| Tirol, wer ein Fischereirevier bewirtschaftet: Kopien der erteilten Fanglizenzen | 2 Jahre aufheben | nennt das Gesetz nicht; das Modell zählt ab der Erteilung | Pflicht | [§ 30 Abs 5 Tiroler Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046285/LTI40046285.html) · [Modell](AustrianLawLean/TirFischG/Lizenz.lean) |
 | Belege zur Betriebskostenabrechnung (Vermieter) | 7 Jahre aufheben | Ende des Kalenderjahres | Pflicht | [§ 18 UStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263529/NOR40263529.html), [§ 132 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.html) · [Modell](AustrianLawLean/BAO/AufzeichnungenUndKasse.lean) |
 | Unterlagen zu einer abgelehnten Bewerbung | mindestens 7 Monate ab Zugang der Absage aufheben; läuft ein Verfahren, bis zu dessen Ende und der Klagefrist danach | Zugang der Absage | klug | [§ 15](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html), [§ 29 GlBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40100145/NOR40100145.html) · [Modell](AustrianLawLean/GlBG/Bewerbung.lean) |
 | Fahrtschreiber in Bussen und schweren Lastwagen: Schaublätter, Ausdrucke und heruntergeladene Daten | 2 Jahre aufheben | letzte Eintragung oder Aufzeichnung | Pflicht | [§ 103 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40253991/NOR40253991.html) · [Modell](AustrianLawLean/KFG/Fahrtschreiber.lean) |
@@ -68,6 +70,7 @@ Folgen Sie den Antworten bis zum Kasten mit doppeltem Rand. Die Einzelheiten ste
 | Als Arbeitgeber: Unterlagen über Pflichtuntersuchungen der Beschäftigten | bis die Person aus dem Betrieb ausscheidet, dann an die Unfallversicherung geben | Untersuchung | Pflicht | [§ 58 ASchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149487/NOR40149487.html) · [Modell](AustrianLawLean/ASchG/UntersuchungKosten.lean) |
 | Als Arbeitgeber: Verzeichnis der Beschäftigten, für die Lärm am Arbeitsplatz gefährlich ist | bis zum Ende der Belastung, dann an die Unfallversicherung geben | Beginn der Belastung | Pflicht | [§ 65 ASchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12108962/NOR12108962.html) · [Modell](AustrianLawLean/ASchG/Laerm.lean) |
 | Als Arbeitgeber: Prüfbefunde für Ausrüstung gegen Absturz | bis die Ausrüstung ausgeschieden wird | Prüfung | Pflicht | [§ 14 PSA-V](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40161927/NOR40161927.html) · [Modell](AustrianLawLean/ASchG/Schutzausruestung.lean) |
+| Hinweisgeber-Meldestelle (intern oder extern): personenbezogene Daten aus Hinweisen | 5 Jahre aufheben, länger, solange ein schon eingeleitetes Verfahren sie braucht; danach löschen | letzte Verarbeitung oder Übermittlung | Pflicht | [§ 8 HSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251203/NOR40251203.html) · [Modell](AustrianLawLean/HSchG/Hinweisgeber.lean) |
 
 * **Verfahren:** Sind die Unterlagen für ein anhängiges Abgabenverfahren von Bedeutung, in dem Sie Partei sind, oder für ein anhängiges gerichtliches oder behördliches Verfahren, in dem Sie Parteistellung haben, dürfen sie auch nach 7 Jahren noch nicht weg ([§ 132 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.html), [§ 212 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167603/NOR40167603.html)).
 * **Abweichendes Wirtschaftsjahr:** Dann zählt die Frist ab dem Ende des Kalenderjahres, in dem das Wirtschaftsjahr endet ([§ 132 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.html)).
@@ -93,12 +96,18 @@ Alle Zeilen dieser Tabelle sind Pflichten derer, die die Unterlagen führen.
 | Psychotherapeutin oder Psychotherapeut | 10 Jahre aufheben, dann vernichten | Ende der Leistungen | Einsicht und Abschriften, die erste Kopie gratis | [§ 44 PsychThG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40261815/NOR40261815.html) · [Modell](AustrianLawLean/PsychThG/Pflichten.lean) |
 | Sanitäterinnen und Sanitäter (ihre Rettungsorganisation) | mindestens 10 Jahre aufheben | nennt das Gesetz nicht | Einsicht, die erste Kopie gratis | [§ 5 SanG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027446/NOR40027446.html) |
 | Rechtsanwältin oder Rechtsanwalt (Akten) | 5 Jahre aufheben | Ende der Vertretung | Ihre Urkunden im Original und auf Verlangen Abschriften | [§ 12 RAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221680/NOR40221680.html) · [Modell](AustrianLawLean/RAO/Aktenaufbewahrung.lean) |
+| Ziviltechnikerin oder Ziviltechniker (öffentliche Urkunden) | mindestens 30 Jahre aufheben | nennt das Gesetz nicht | hier nicht geprüft | [§ 15 ZTG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213941/NOR40213941.html) · [Modell](AustrianLawLean/ZTG/Ausuebung.lean) |
 | Eingetragene Mediatorin oder eingetragener Mediator | mindestens 7 Jahre aufheben | Ende der Mediation | auf Verlangen eine Gleichschrift | [§ 17 ZivMediatG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40041422/NOR40041422.html) · [Modell](AustrianLawLean/ZivMediatG/Pflichten.lean) |
 | Samen- oder Eizellspende (Krankenanstalt) | 30 Jahre aufheben, danach verwahrt sie der Landeshauptmann dauerhaft | nennt das Gesetz nicht | Kind ab 14 Jahren: Einsicht und Auskunft | [§ 15](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203414/NOR40203414.html), [§ 20 FMedG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168506/NOR40168506.html) · [Modell](AustrianLawLean/FMedG/Aufzeichnungen.lean) |
+| Organspende (Krankenanstalt, die Organe entnimmt oder verpflanzt) | mindestens 30 Jahre aufheben | nennt das Gesetz nicht | hier nicht geprüft | [§ 3e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143493/NOR40143493.html), [§ 3f KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143494/NOR40143494.html) · [Modell](AustrianLawLean/KAKuG/OrganeUndAusland.lean) |
+| Bluttransfusion (Blutdepot des Spitals) | mindestens 30 Jahre aufheben | nennt das Gesetz nicht | hier nicht geprüft | [§ 8f KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060867/NOR40060867.html) · [Modell](AustrianLawLean/KAKuG/BlutUndMuttermilch.lean) |
+| Krankenanstalt oder freiberuflich verantwortliche Ärztin oder Zahnarzt: Verwendung menschlicher Zellen oder Gewebe | mindestens 30 Jahre aufheben | nennt das Gesetz nicht; das Modell zählt ab der Verwendung | hier nicht geprüft | [§ 32 Abs 1 GSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203835/NOR40203835.html) · [Modell](AustrianLawLean/GSG/Anwender.lean) |
+| Wettunternehmen in Niederösterreich: Aufzeichnungen zu ausgestellten Wettkundenkarten (Identität und Ausweisdaten) | mindestens 5 Jahre aufheben | nennt das Gesetz nicht | Pflicht | [§ 13 Abs 4 NÖ Wettgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40049318/LNO40049318.html) |
 
 * **Ab wann zählt die Frist?** Nennt das Gesetz keinen Beginn, rechnen Sie sicherheitshalber ab dem Ende der Behandlung. Das ist eine Empfehlung, kein Gesetzestext.
 * **Kopien:** Die erste Kopie Ihrer Daten ist gratis, auch wenn ein Gesetz von Kostenersatz spricht ([EuGH C-307/22](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62022CJ0307)).
 * **Pflege im Spital:** Sie gehört zur Krankengeschichte, also mindestens 30 Jahre ([§ 10 Abs 1 Z 2 und 3 KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203841/NOR40203841.html)).
+* **Obduktion im Spital und Unterbringung in der Psychiatrie:** Die Niederschrift und die Aufzeichnungen sind wie die Krankengeschichte mindestens 30 Jahre aufzuheben ([§ 25 Abs 3](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40112684/NOR40112684.html), [§ 38d Abs 1 KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211932/NOR40211932.html), [Modell](AustrianLawLean/KAKuG/Psychiatrie.lean)).
 * **Spitäler:** Für Röntgenbilder, Videos und ambulante Unterlagen kann das Landesrecht kürzere Fristen vorsehen, mindestens 10 Jahre.
 * **Oberösterreich:** Krankengeschichten bei stationärer Aufnahme 30 Jahre, ambulante Unterlagen und Röntgenbilder mindestens 10 Jahre. Die Abteilungsleitung kann länger anordnen ([§ 21 Abs 5 Oö. KAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40020824/LOO40020824.html), [Modell](AustrianLawLean/OoeKAG/Patient.lean)).
 * **Löschen:** Elektronisch geführte Unterlagen, die nicht mehr weitergeführt werden, sind nach der Aufbewahrungszeit unwiederbringlich zu löschen ([§ 51 Abs 5 ÄrzteG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279710/NOR40279710.html), [§ 19 Abs 6 ZÄG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279023/NOR40279023.html)).

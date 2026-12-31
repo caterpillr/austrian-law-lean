@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Verbotene Ablösen und Vereinbarungen (§ 27 MRG)
@@ -44,6 +45,8 @@ Zitate:
   werden.“
 
 ## Rechtsprechung
+
+* **OGH RS0034454** (`ECLI:AT:OGH0002:1992:RS0034454`): Die Verjährung des Rückforderungsanspruchs beginnt mit der Zahlung.
 
 Abgefragt: `ris.py judikatur "MRG §27"`, `"MRG §27 Abs1"` und `"MRG §27 Abs1 Z3"` (Justiz).
 * **OGH RS0069842** (`ECLI:AT:OGH0002:1995:RS0069842`): »Alles, was dem neuen Mieter neben dem Mietzins
@@ -245,6 +248,18 @@ def zulaessigerBetrag (v : Vereinbarung) : Option Nat :=
     Leistungen entgegen Abs 1 (zehn Jahre), falsch für Leistungen entgegen §§ 15 bis 26 (drei Jahre). -/
 def verjaehrungJahre (gegenAbs1 : Bool) : Nat :=
   if gegenAbs1 then 10 else 3
+
+/-- § 27 Abs 3 Satz 3 MRG: Ist der Rückforderungsanspruch aus einer verbotenen Ablöse (Abs 1) am Tag `antrag` verjährt? Die
+    Verjährung beginnt mit der Zahlung (OGH RS0034454, `ECLI:AT:OGH0002:1992:RS0034454`) und dauert zehn Jahre. Hemmung und
+    Unterbrechung sind nicht berücksichtigt; an einem Wochenende oder Feiertag am Ende ist die Verschiebung nicht berücksichtigt. Auch die
+    Fortlaufshemmung 2020 (COVID-19, 22. März bis 30. April 2020) fehlt: Für Zahlungen davor kann die Frist länger laufen, der Kasten
+    ‚spät‘ im Entscheidungsbaum beginnt deshalb mit ‚Offen‘. -/
+def rueckforderungVerjaehrt27 (zahlung antrag : Grundlagen.Datum) : Bool :=
+  Grundlagen.Datum.lt (zahlung.plusJahre (verjaehrungJahre true)) antrag
+
+/-- Grenzfall: Zahlung am 3. März 2026, Antrag bis 3. März 2036 rechtzeitig, am 4. März 2036 nicht mehr. -/
+theorem rueckforderung27_grenzen :
+    rueckforderungVerjaehrt27 ⟨2026, 3, 3⟩ ⟨2036, 3, 3⟩ = false ∧ rueckforderungVerjaehrt27 ⟨2026, 3, 3⟩ ⟨2036, 3, 4⟩ = true := by decide
 
 /-- § 27 Abs 5 Satz 1 und 2 MRG: Obergrenze der Geldstrafe in Cent. Das Höchstmaß beträgt 15 000 Euro;
     soll die Strafe den Wert der Leistung (bei zweimaliger Vorstrafe das Zweifache) übersteigen und

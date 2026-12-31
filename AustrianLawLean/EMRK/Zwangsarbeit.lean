@@ -4,7 +4,7 @@ import AustrianLawLean.ZDG.Zivildiensterklaerung
 /-!
 # Verbot der Sklaverei und der Zwangsarbeit: Art 4 EMRK (mit Zivildienst, § 1 ZDG)
 
-Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. EMRK (BGBl. Nr. 210/1958, Gesetzesnummer 10000308): Art 4 (`NOR12016935`), Art 15 (`NOR12016946`), § 0 (`NOR40233921`). ZDG § 1 (`NOR40249159`, siehe `ZDG.Zivildiensterklaerung`).
+Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. EMRK (BGBl. Nr. 210/1958, Gesetzesnummer 10000308): Art 4 (`NOR12016935`), Art 15 (`NOR12016946`), § 0 (`NOR40233921`). ZDG § 1 (`NOR40282446`, siehe `ZDG.Zivildiensterklaerung`).
 Keine kundgemachte künftige Fassung. **Rang:** Die EMRK ist nach ihrem § 0 mit Verfassungsrang ausgestattet; im § 0 steht kein Vorbehalt Österreichs zu Art 4.
 
 Zitate:
@@ -12,7 +12,7 @@ Zitate:
 * **Art 4 Abs 2 EMRK:** „Niemand darf gezwungen werden, Zwangs- oder Pflichtarbeit zu verrichten.“
 * **Art 4 Abs 3 EMRK:** „Als „Zwangs- oder Pflichtarbeit“ im Sinne dieses Artikels gilt nicht: a) jede Arbeit, die normalerweise von einer Person verlangt wird, die unter den von Artikel 5 der vorliegenden Konvention vorgesehenen Bedingungen in Haft gehalten oder bedingt freigelassen worden ist; b) jede Dienstleistung militärischen Charakters, oder im Falle der Verweigerung aus Gewissensgründen in Ländern, wo diese als berechtigt anerkannt ist, eine sonstige an Stelle der militärischen Dienstpflicht tretende Dienstleistung; c) jede Dienstleistung im Falle von Notständen und Katastrophen, die das Leben oder das Wohl der Gemeinschaft bedrohen; d) jede Arbeit oder Dienstleistung, die zu den normalen Bürgerpflichten gehört.“
 * **Art 15 Abs 2 EMRK:** „Die vorstehende Bestimmung gestattet kein Außerkraftsetzen des Artikels 2 außer bei Todesfällen, die auf rechtmäßige Kriegshandlungen zurückzuführen sind, oder der Artikel 3, 4, Abs. 1, und 7.“ (siehe `EMRK.Absolut.durchAbs2Gesperrt`: Abs 1 ist gesperrt, Abs 2 nicht.)
-* **§ 1 Abs 1 ZDG** (`NOR40249159`): „…weil sie es – von den Fällen der persönlichen Notwehr oder Nothilfe abgesehen – aus Gewissensgründen ablehnen, Waffengewalt gegen Menschen anzuwenden…“ (Wortlaut im Einzelnen in `ZDG.Zivildiensterklaerung`).
+* **§ 1 Abs 1 ZDG** (`NOR40282446`): „…weil sie es – von den Fällen der persönlichen Notwehr oder Nothilfe abgesehen – aus Gewissensgründen ablehnen, Waffengewalt gegen Menschen anzuwenden…“ (Wortlaut im Einzelnen in `ZDG.Zivildiensterklaerung`).
 
 ## Rechtsprechung
 

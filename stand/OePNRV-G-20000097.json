@@ -1,0 +1,106 @@
+{
+  "gesetzesnummer": "20000097",
+  "indizes": [
+    "50/03 Personen- und Güterbeförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40000888",
+      "hash": "sha256:ad93db53bbffaa5a0dfe6875223153c50b94290e383ca2ddea72c978d2148ab4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40000889",
+      "hash": "sha256:d0ed7d0de9050c64f22829833d20fa2e1d70fc9a4cfeb12f2bd06a4dfee8ed1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40026652",
+      "hash": "sha256:b5dbb0360835b1c6aea35628020874fb1247f010b591f805ece46bc7f33f9453",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40000890"
+      ],
+      "notiz": "Fassung seit 1. 1. 2002 (BGBl. I Nr. 32/2002, § 38 Abs 2); Altfassung 2000 bis 2001: 1 Schilling",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40000891",
+      "hash": "sha256:5f4a164487e9d420188ab90f518e3d3e2af9d81efbe455ea8cf742081428186c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40170113",
+      "hash": "sha256:220d9d13fca066f55d7b1a350af29216f20a035052182b3375a331711eb06da2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40170110",
+      "hash": "sha256:9b493fbfe391193c6e3b354cfdc3bd99195e924a9def88626878ed21ad607211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Bundesmittel.lean"
+      ],
+      "historisch": [
+        "NOR40026651"
+      ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40170118",
+      "hash": "sha256:e7a8d71a6aae2907832e3f1404984ca47ffeb415edaa0a3c907ee2c75610e3a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Bundesmittel.lean"
+      ]
+    }
+  ]
+}

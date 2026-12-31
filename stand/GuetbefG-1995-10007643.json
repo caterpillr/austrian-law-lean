@@ -8,6 +8,48 @@
       "kurz": "GütbefG 1995",
       "gesetzesnummer": "10007643",
       "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40242613",
+      "hash": "sha256:be0de2cacd9b106c5ea6cd1176066f2df7648b102db8cb9b4096bd1035d0df93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GewO/DiagrammGewerbe.lean"
+      ],
+      "notiz": "Geltungsbereich (Gewichtsgrenzen)"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40242602",
+      "hash": "sha256:cee4fadcf88b6a2fd6040f2e56869d62577276a36f0d06d56e71cb377df10073",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GewO/DiagrammGewerbe.lean"
+      ],
+      "notiz": "Konzessionspflicht Güter"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40147530",
+      "hash": "sha256:ded3ee9a5051ed431b0785b3d748e6b3f67eaba7fa2038b9942e628bd2538cb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GewO/DiagrammGewerbe.lean"
+      ],
+      "notiz": "Ausnahmen von der Konzessionspflicht"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
       "nummer": "0",
       "dokumentnummer": "NOR11007775",
       "ohne_normtext": "2026-12-22",

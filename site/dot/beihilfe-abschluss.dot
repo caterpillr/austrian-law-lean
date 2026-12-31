@@ -1,0 +1,20 @@
+digraph "Bild 2a: Schon ein Studium abgeschlossen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2a: Schon ein Studium abgeschlossen?"; labelloc=t; fontname="Helvetica";
+  "abschl" [label="Haben Sie schon ein\nStudium oder eine\ngleichwertige Ausbildung\nabgeschlossen?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Haben Sie schon ein Studium oder eine gleichwertige Ausbildung abgeschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#dbe9f7"];
+  "art" [label="Was wollen Sie jetzt studieren?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Was wollen Sie jetzt studieren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "k-weiter2b" [label="Weiter mit Bild 2b.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Weiter mit Bild 2b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter2c" [label="Weiter mit Bild 2c.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.doktoratTrotzAbschluss", tooltip="Weiter mit Bild 2c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zweit-nein" [label="Keine\nStudienbeihilfe für\nein weiteres\nStudium: nach einem\nAbschluss nur noch\nfür den ersten\nMaster oder ein\nDoktorat (ein\nzweiter Master oder\nein zweites Doktorat\nnicht).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Keine Studienbeihilfe für ein weiteres Studium: nach einem Abschluss nur noch für den ersten Master oder ein Doktorat (ein zweiter Master oder ein zweites Doktorat nicht).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-abschluss-offen" [label="Offen: Fragen Sie\nbei der\nStipendienstelle (ob\nIhr Diplom zählt)\nund stellen Sie den\nAntrag fristgerecht\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Fragen Sie bei der Stipendienstelle (ob Ihr Diplom zählt) und stellen Sie den Antrag fristgerecht (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter3" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.altersgrenzeEingehalten", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "abschl" -> "art" [label="ja"];
+  "art" -> "k-weiter2b" [label="Master (auch\nkombiniert mit\nDoktorat)"];
+  "art" -> "k-weiter2c" [label="Doktorat"];
+  "art" -> "k-zweit-nein" [label="etwas anderes"];
+  "art" -> "k-abschluss-offen" [label="unklar"];
+  "abschl" -> "k-weiter3" [label="nein"];
+  "abschl" -> "k-abschluss-offen" [label="unklar"];
+}

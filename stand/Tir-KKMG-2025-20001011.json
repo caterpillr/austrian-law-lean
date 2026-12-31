@@ -1,0 +1,257 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001011",
+  "indizes": [
+    "4450 Alarm, Katastrophenhilfe, Warnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40052607",
+      "hash": "sha256:e3e48058651ace8b90b2c04f4ee88f0e44d5cceb8f34d2ce7886839a9542c655",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LTI40052139"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Verguetung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40052608",
+      "hash": "sha256:ed6e0eccf9a81ad8a6c3886c3c86b1a265d7184557646db6ea3f64c76ae27890",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LTI40052141"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40052115",
+      "hash": "sha256:09dbac967b0d2061dd8a9a8b6fcfdc8b4c534f815201d9653e03502876055d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Stufen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40052116",
+      "hash": "sha256:ec8977b14b266f3f88fdc66a97ca05f33c6bf8a695f050e152ddb0db63b41c7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Stufen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40052117",
+      "hash": "sha256:5c63a390149264bac4f12b11ed85a656b7423cafa7d9fa58048c80a01471d822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40052118",
+      "hash": "sha256:ed966896fcf7d49450bd0ce845998bb902c6276d2769ee6092fc97aa702b04ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40052119",
+      "hash": "sha256:55a5217c7652408e6cc289ed48c98355efc5a23d1e7a4feff41091be4fd1e92d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40052125",
+      "hash": "sha256:5f56608a0f5085e4b1024fb5c9a8941b68b14bb0008dd50f4eddcfe797007a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Notfallplaene.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40052126",
+      "hash": "sha256:098dd20f6268f4cfd2ae993342c405e2995c9534c8e6bef7e2c73eef10a4e524",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Notfallplaene.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40052127",
+      "hash": "sha256:d2dee49be61fb4ff418a796b00ffd4bb93f9e40119adf8526cf888e42a3f8413",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Notfallplaene.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40052128",
+      "hash": "sha256:de55d94dc27e311a58f66f1bd559b666e641049f43619bd502c86a045fcce981",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40052130",
+      "hash": "sha256:c4baa3fbd763a6896e8c54aad4b4d7204e76a759e19714dcb6f2715d744ff02d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40052132",
+      "hash": "sha256:53c751e3c010e22f326f456601efa6f2f7b81c4ce73aa31ba52c692f877f01fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40052133",
+      "hash": "sha256:9437902948685d12644604ac8797ce7f83f18fd81d062f165b48955fba8d47cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Notfallplaene.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40052137",
+      "hash": "sha256:b4ed8b81264fef7c17fbec4a50bbf05aa308c882997b1bb634311cc3b8ba99ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Kraefte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40052138",
+      "hash": "sha256:de1b8133fb73290b1ec2dc671a6dad29b5f29bf4fc19c8d814f47275509ce76f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Lagebild.lean"
+      ],
+      "notiz": "LTI40056622 gilt ab 1. 1. 2027 (nur lit e: Verweis auf das Elektrizitätswirtschaftsgesetz)",
+      "bekannt": [
+        "LTI40056622"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40052143",
+      "hash": "sha256:9eb116fc4c59ddb3dc6bf5714398ddb8c88a07bc7f264f453370ace3fe4ecf37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Lagebild.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+digraph "Niederösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Niederösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.Art", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#dbe9f7"];
+  "miete" [label="Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie als aus-\nländische Person eine Stellung wie ein\nEigentümer?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Pachten Sie mehr als 2 ha Land- oder Forstfläche, oder bekommen Sie als aus- ländische Person eine Stellung wie ein Eigentümer?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Keine Genehmigung nach diesem Gesetz für diese Miete oder Pacht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 3 Monaten ab\nVertrag, für Feld bei der Grundverkehrs-\nbehörde, als Ausländer bei der Landes-\nregierung. Frist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Antrag binnen 3 Monaten ab Vertrag, für Feld bei der Grundverkehrs- behörde, als Ausländer bei der Landes- regierung. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088270/LNO40088270.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben" [label="Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Keine Genehmigung nach diesem Gesetz: Es regelt Geschäfte unter Lebenden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "miete" [label="nur Miete\noder Pacht"];
+  "miete" -> "person" [label="ja"];
+  "miete" -> "miete-frei" [label="nein"];
+  "miete" -> "offen" [label="weiß nicht"];
+  "was" -> "erben" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}

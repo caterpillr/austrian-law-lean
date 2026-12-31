@@ -1,0 +1,2 @@
+### Auto und Führerschein
+| Der Haftpflichtversicherung des anderen den Unfall schriftlich melden | 4 Wochen | Kenntnis von der Versicherung des anderen | nicht sicher, früher handeln | Die Versicherung zahlt höchstens so viel wie bei rechtzeitiger Meldung | [§ 29 KHVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154653/NOR12154653.html) · [Modell](AustrianLawLean/KHVG/Direktanspruch.lean) |

@@ -1,0 +1,23 @@
+digraph "Arbeitgeber kündigt: die Frist nach Dienstjahren" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Arbeitgeber kündigt: die Frist nach Dienstjahren"; labelloc=t; fontname="Helvetica";
+  "j25" [label="Am letzten Kündigungstag\nvor dem Termin: 25 volle\nJahre oder mehr dabei?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Am letzten Kündigungstag vor dem Termin: 25 volle Jahre oder mehr dabei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#dbe9f7"];
+  "j15" [label="15 volle Jahre oder mehr?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="15 volle Jahre oder mehr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#f2f2f2"];
+  "j5" [label="5 volle Jahre oder mehr?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="5 volle Jahre oder mehr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#f2f2f2"];
+  "j2" [label="2 volle Jahre oder mehr?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="2 volle Jahre oder mehr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#f2f2f2"];
+  "f-j25" [label="Mindestens 5 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Mindestens 5 Monate zum Quartalsende (Vertrag kann 15. oder Monatsletzten erlauben). Sind es mehr Jahre? Dann länger.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-j15" [label="Mindestens 4 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Mindestens 4 Monate zum Quartalsende (Vertrag kann 15. oder Monatsletzten erlauben). Sind es mehr Jahre? Dann länger.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-j5" [label="Mindestens 3 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Mindestens 3 Monate zum Quartalsende (Vertrag kann 15. oder Monatsletzten erlauben). Sind es mehr Jahre? Dann länger.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-j2" [label="Mindestens 2 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Mindestens 2 Monate zum Quartalsende (Vertrag kann 15. oder Monatsletzten erlauben). Sind es mehr Jahre? Dann länger.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-j0" [label="Mindestens 6 Wochen zum\nQuartalsende (Vertrag\nkann 15. oder Letzten\nerlauben). Unsicher bei\nden Jahren? Dann kann es\nmehr sein.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Mindestens 6 Wochen zum Quartalsende (Vertrag kann 15. oder Letzten erlauben). Unsicher bei den Jahren? Dann kann es mehr sein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "j25" -> "f-j25" [label="ja, sicher"];
+  "j25" -> "j15" [label="nein oder\nweiß nicht"];
+  "j15" -> "f-j15" [label="ja, sicher"];
+  "j15" -> "j5" [label="nein oder\nweiß nicht"];
+  "j5" -> "f-j5" [label="ja, sicher"];
+  "j5" -> "j2" [label="nein oder\nweiß nicht"];
+  "j2" -> "f-j2" [label="ja, sicher"];
+  "j2" -> "f-j0" [label="nein oder\nweiß nicht"];
+}

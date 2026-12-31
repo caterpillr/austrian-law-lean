@@ -1,0 +1,20 @@
+digraph "Tirol: Was bekommen Sie?\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Was bekommen Sie?\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#dbe9f7"];
+  "miete" [label="Hofwohnhaus über 5 Jahre, ins Grundbuch,\nPacht über 3 ha ohne eigenen Betrieb,\nFeld anders genutzt, fast wie Eigentum,\noder (Ausländer) Bauland befristet über\n10 Jahre (Verträge zusammengezählt)?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Hofwohnhaus über 5 Jahre, ins Grundbuch, Pacht über 3 ha ohne eigenen Betrieb, Feld anders genutzt, fast wie Eigentum, oder (Ausländer) Bauland befristet über 10 Jahre (Verträge zusammengezählt)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Genehmigung und keine Erklärung\nnach diesem Gesetz für diese Miete\noder Pacht.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Keine Genehmigung und keine Erklärung nach diesem Gesetz für diese Miete oder Pacht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Zeigen Sie das Geschäft binnen\n8 Wochen ab Vertrag bei der Grundver-\nkehrsbehörde an und fragen Sie.\nSchon später? Sofort anzeigen.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.pflicht4Regel", tooltip="Offen: Zeigen Sie das Geschäft binnen 8 Wochen ab Vertrag bei der Grundver- kehrsbehörde an und fragen Sie. Schon später? Sofort anzeigen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "erbfall" [label="Weiter mit dem Bild\n‚Erbschaft‘", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Weiter mit dem Bild ‚Erbschaft‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "miete" [label="nur Miete\noder Pacht"];
+  "miete" -> "person" [label="ja"];
+  "miete" -> "miete-frei" [label="nein"];
+  "miete" -> "offen" [label="weiß nicht"];
+  "was" -> "erbfall" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}

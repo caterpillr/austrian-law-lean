@@ -1,11 +1,9 @@
 # Abgaben in Land und Gemeinde: Was zahlt man wo?
 
-Ob Urlaub, Zweitwohnung, Hund oder Hausbau: Vieles regeln die Länder, und die Gemeinde legt oft die Höhe fest. Hier stehen die neun Länder nebeneinander.
-Die vollständige Liste aller Abgaben und Steuern steht auf der Seite [Steuern und Abgaben](steuern.html).
+Übernachten, Zweitwohnung, Hund, ORF, Bauen, Parken: die neun Länder nebeneinander. Vieles regeln die Länder, und die Gemeinde legt oft die Höhe fest.
+Alle Abgaben und Steuern: [Steuern und Abgaben](steuern.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Von den Verordnungen der Gemeinden ist nur die Wiener Hundeabgabe gelesen.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Von den Verordnungen der Gemeinden ist nur die Wiener Hundeabgabe gelesen.</p>
 
 ## Übernachten: Ortstaxe und Nächtigungsabgabe
 

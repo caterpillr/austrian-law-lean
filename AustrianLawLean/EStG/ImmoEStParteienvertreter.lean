@@ -180,17 +180,20 @@ def gilltAuchBetrieblich (besondererSteuersatzNichtAnwendbar : Bool) : Bool :=
     zur Begründung von Wohnungseigentum, kann die Bemessungsgrundlage der Unterschiedsbetrag zwischen
     dem Veräußerungserlös und den mit 30 % des Erlöses anzusetzenden Anschaffungskosten sein (Satz 1),
     aber nur bei mehr als fünf Wohnungseigentümern und einem Gesamterlös von höchstens
-    150 000 Euro (Satz 2). `none`: die Voraussetzungen fehlen.
+    150 000 Euro (Satz 2). `none`: die Voraussetzungen fehlen. Die 30 % gelten erst für Verkäufe nach dem
+    31. Dezember 2026 (§ 124b Z 498), davor die früheren 40 %.
     @key p30b/abs6 -/
-def wohnungseigentumBemessungCent (erloesCent anzahlEigentuemer : Nat) : Option Nat :=
-  if 5 < anzahlEigentuemer ∧ erloesCent ≤ 15000000 then some (erloesCent - erloesCent * 30 / 100)
+def wohnungseigentumBemessungCent (verkaufNach2026 : Bool) (erloesCent anzahlEigentuemer : Nat) : Option Nat :=
+  if 5 < anzahlEigentuemer ∧ erloesCent ≤ 15000000 then some (erloesCent - erloesCent * (if verkaufNach2026 then 30 else 40) / 100)
   else none
 
 theorem wohnungseigentum_grenzfaelle :
-    wohnungseigentumBemessungCent 10000000 5 = none ∧
-    wohnungseigentumBemessungCent 10000000 6 = some 7000000 ∧
-    wohnungseigentumBemessungCent 15000000 6 = some 10500000 ∧
-    wohnungseigentumBemessungCent 15000001 6 = none := by
+    wohnungseigentumBemessungCent true 10000000 5 = none ∧
+    wohnungseigentumBemessungCent true 10000000 6 = some 7000000 ∧
+    wohnungseigentumBemessungCent true 15000000 6 = some 10500000 ∧
+    wohnungseigentumBemessungCent true 15000001 6 = none ∧
+    wohnungseigentumBemessungCent false 10000000 6 = some 6000000 ∧
+    wohnungseigentumBemessungCent false 10000000 5 = none := by
   decide
 
 /-! ## § 30c: Mitteilung und Selbstberechnung durch Parteienvertreter -/

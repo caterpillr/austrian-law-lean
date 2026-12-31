@@ -1,0 +1,434 @@
+{
+  "gesetzesnummer": "20013372",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40283347",
+      "hash": "sha256:61945c8c017c1897d3a2ec4575c01ed1cc0a5b5453500591c415fc9dd0d5830c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40283349",
+      "hash": "sha256:28d7bd6667fa032365354a50116fcd14891943cee169dc488db22b143984267c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40283354",
+      "hash": "sha256:27f7c482ef5b3eb0fc6da40141e4dfaefd97dacba6a3f4f1d98dc4aa24fed1d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Messstellen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40283355",
+      "hash": "sha256:759edb732de0870981cfa3d43c192a440458993c3deb8c0647a80d96dbd89223",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Messstellen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40283356",
+      "hash": "sha256:5621a82ba40373f777256819366eb77935e8c05cbbe019f67f2bfe477176409c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Messstellen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40283357",
+      "hash": "sha256:fe369e2b22de457158aaeb1340f4cfa5e4e58394afae6267078a0f716ccd28ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40283360",
+      "hash": "sha256:467ef06b54f3f1d3473a83e2ccd465d02e4cc16f9694b1dd29036b0faffabb32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40283361",
+      "hash": "sha256:2d96aa7039220f24e96857b3bf69250818ff878b135fdc9c4cfdc4a16276bded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40283363",
+      "hash": "sha256:1cfc9aafe7de464544b781693861e98d3d72f0b15ddce51d301b21d7cdfdd626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40283364",
+      "hash": "sha256:5ff59c532d807d0da21ce1cd47024633670adc03251438f44a57f74254668380",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40283365",
+      "hash": "sha256:f8a1cf4aad42b3fe7eab71cdff45e08396736222e79a92bcaa823913fe2e9817",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40283367",
+      "hash": "sha256:290347a49b0110e6e3e64351caf14108f49adeaec8b6c633aad8598008e43b07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40283369",
+      "hash": "sha256:16f1b340678be759fecc42b351363eae7cd97ae399a94d785981a486fe42bbd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40283370",
+      "hash": "sha256:858a3a1f45885af8dfdf68588cfd8923a037ccae5f3c9d6e1d59a00751e75e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40283371",
+      "hash": "sha256:e10056049976fa9b7747fbfc4df154ba2af5ca97291811b001ab92fc07362878",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40283375",
+      "hash": "sha256:4b15b21695239bfd6c03eeda378b238eeaa41736efb2d2fc36d6657ad25740a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40283376",
+      "hash": "sha256:3c60725a78ef3e9350bbf281a194ff282bd406427d00bef1d0c3fca9f40861a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40283377",
+      "hash": "sha256:9f49fb3b18145525ab28a2778b5c9aadfa6fef68cadc63fd70789a2656b07493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40283378",
+      "hash": "sha256:974d3907b35e82f8b6169e655451703eac92988d6575c5401d09cbbc869d870a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40283380",
+      "hash": "sha256:ce245ce05469a911a278a004a9703213c775248c29f1fd58f83f2cbb6a904c06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40283381",
+      "hash": "sha256:76835b8e67afdd7026f6dcfc9bb12b70a3bb3d37620c02939e5e55fa21ce5e7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40283382",
+      "hash": "sha256:f42a5b8bb372c9a3a3b53b2fb1bc601813d58c422f324efce33bb17a410da47c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40283387",
+      "hash": "sha256:4fd4872b61c1a73a725a556daa67cd142502fd43fb5725e37d04e08ae9b90fc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40283388",
+      "hash": "sha256:47226747e7c87391c98c4e14e8b8321e9137d32950f078ab9c9ff96e1ec5a36a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40283389",
+      "hash": "sha256:b0423ec06af5f8db28431622a3e13c906d33a8759ac9515e54fc3fedfea19fa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40283392",
+      "hash": "sha256:d236ace5a9aeef9632d58ae377ba16142ad96f77100b69a6b6a117d35960098f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40283398",
+      "hash": "sha256:8f8c3c1c9e3fd23ff248c8a5e5aeaddd3ff7ef5f5e64e078a29d14527c7c9c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40283399",
+      "hash": "sha256:d8fb8a1c3b1fb80c98a23a52a2a690548bd3e33d8bf645314a616737f77db66a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Genehmigung.lean",
+        "AustrianLawLean/IGL2027/Massnahmen.lean",
+        "AustrianLawLean/IGL2027/Plaene.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40283400",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40283401",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40283402",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40283403",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "Anl.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40283404",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "IG-L 2027",
+      "gesetzesnummer": "20013372",
+      "art": "Anl.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40283406",
+      "dateien": [
+        "AustrianLawLean/IGL2027/Grenzwerte.lean"
+      ]
+    }
+  ]
+}

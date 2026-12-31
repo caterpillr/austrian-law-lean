@@ -6,9 +6,10 @@ import AustrianLawLean.Grundlagen.Richtlinie
 # Hauptwohnsitzbefreiung beim Verkauf einer geerbten Wohnung: zählt die Besitzzeit des Erblassers? (EStG 1988 § 30 Abs 1 und 2 Z 1, § 124b Z 215)
 
 Fassung: RIS, Einkommensteuergesetz 1988 (Gesetzesnummer 10004570). § 30 bis 31. 3. 2012: `NOR40124303`
-(abgefragt mit `--datum 2012-03-31`); § 30 seit 1. 4. 2012, geltende Fassung am 6. Dezember 2026:
-`NOR40279891`; § 124b (Übergangsrecht): `NOR40280839`. Materialien: Regierungsvorlage 1680 der
+(abgefragt mit `--datum 2012-03-31`); § 30 seit 1. 4. 2012, geltende Fassung am 30. Dezember 2026:
+`NOR40279891`; § 124b (Übergangsrecht): `NOR40282710`. Materialien: Regierungsvorlage 1680 der
 Beilagen XXIV. GP (1. Stabilitätsgesetz 2012), Erläuterungen, im Original auf parlament.gv.at gelesen.
+Zitate ohne Änderungsvermerk wurden am 6. Dezember 2026 gelesen, damals: § 124b `NOR40280839`.
 
 Zitate (alle wörtlich):
 * **§ 30 Abs 2 Z 1 EStG 1988 (bis 31. 3. 2012, `NOR40124303`):** „1. Eigenheimen oder Eigentumswohnungen samt Grund und

@@ -1,0 +1,235 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000218",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40018031",
+      "hash": "sha256:ef0d748048c8ed998d48596f4b6843b89228e1c2875ef1a41c2737ce4dd1ce41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Verlegung.lean",
+        "AustrianLawLean/KtnChancG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40019857",
+      "hash": "sha256:d14254a77c3f28fb3953271f1fdbe06df261e7e33ad44a7b536d2c81a03ae0fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40019890",
+      "hash": "sha256:45e1ce0a6683de1c7d1671bbbe15c99996b338113138f2936a7d94abe058f078",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40019889",
+      "hash": "sha256:964327f1733dd1ca877a1145c5064d81989866f66b640d42078ffe118e45bb42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LKT40018033",
+      "hash": "sha256:3981c8f8d5b0f38a7beb7477b7bf854802874998b8552b832177cf59f21ebe24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Kuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40018042",
+      "hash": "sha256:d33b1b9ca58009ece9b09097ef1bee1de49886d2a63d9809aa0b889456e06fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LKT40015487",
+      "hash": "sha256:5ae9aaf53e2ff21daabb4e7c33b65414ee93bbcd8250f121bbaceda1d1e35aec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40015199",
+      "hash": "sha256:98928b78cb686ef06e7f4282e784a0348bc1a9762f0a40c116874d8b22021a1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40019864",
+      "hash": "sha256:62d6d3aeba175b5ed5199a9456ee046748ad8959180839167fa3dcd66c0664a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40009227",
+      "hash": "sha256:15a407f2007c52802f7c961d5c6c832da53b61b5d9fd64b32c48b73a2cb0fc47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40018045",
+      "hash": "sha256:082705836d7262f5ad607ba832c08fcdef2959533524434c401e68c2ad9d78b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40019865",
+      "hash": "sha256:deb63880aca848c9fb81a41b6e4a612c3c4aac170bc30a451ce214bff41e14c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "LKT40019866",
+      "hash": "sha256:d0940bed8197600a8f2864bb3b84715d57da3aace3a0a056e6f47233b0cd0ae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LKT40009229",
+      "hash": "sha256:56c2fb624b252754541cac501b722d151c3e49635dec38fb770b776bdb30df49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40007156",
+      "hash": "sha256:23178291623e800def76df9a5ae0c47547cc49358f95e705b8c43c7367b41cf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40005723",
+      "hash": "sha256:e0d9cdac2619f1974d4ca4d4cd6069e194ffad8e89e9972c231c5574ce8b08c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Einkommen.lean"
+      ],
+      "notiz": "Abs 1 Satz 2: Vermögen bleibt beim Kostenzuschuss außer Ansatz"
+    }
+  ]
+}

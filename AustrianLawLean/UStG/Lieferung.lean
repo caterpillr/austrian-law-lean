@@ -1,9 +1,12 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Lieferung: Gleichstellung, Plattformen, Werklieferung, Ort und Reihengeschäft (§ 3 UStG 1994)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 3 (`NOR40219073`).
+
+Künftige Fassung (ab 1. Jänner 2027): § 3 `NOR40282575`.
 
 Zitate:
 * **§ 3 UStG 1994:**
@@ -18,6 +21,7 @@ Zitate:
   * § 3 Abs 3 Satz 2: „Bei der Verkaufskommission gilt die Lieferung des Kommittenten erst mit der Lieferung durch den Kommissionär als ausgeführt.“
   * § 3 Abs 3a Z 1: „Unternehmer, die Einfuhr-Versandhandelsumsätze (§ 3 Abs. 8a), bei denen der Einzelwert der Waren je Sendung 150 Euro nicht übersteigt, durch die Nutzung einer elektronischen Schnittstelle, beispielsweise eines Marktplatzes, einer Plattform, eines Portals oder Ähnlichem, unterstützen, werden behandelt, als ob sie diese Gegenstände selbst erhalten und geliefert hätten.“
   * § 3 Abs 3a Z 2: „Unternehmer, die die Lieferung von Gegenständen innerhalb der Gemeinschaft durch einen Unternehmer, der im Gemeinschaftsgebiet weder sein Unternehmen betreibt noch eine Betriebsstätte hat, an einen Nichtunternehmer durch die Nutzung einer elektronischen Schnittstelle, beispielsweise eines Marktplatzes, einer Plattform, eines Portals oder Ähnlichem, unterstützen, werden behandelt, als ob sie diese Gegenstände selbst erhalten und geliefert hätten.“
+  * § 3 Abs 3a Z 2 idF BGBl. I Nr. 129/2026, für Umsätze nach dem 31. Dezember 2026 (§ 28 Abs 72 Z 1): statt „an einen Nichtunternehmer“ heißt es „an einen Abnehmer gemäß Art. 3 Abs. 4“.
   * § 3 Abs 4 Satz 1: „Hat der Unternehmer die Bearbeitung oder die Verarbeitung eines vom Auftraggeber beigestellten Gegenstandes übernommen und verwendet er hiebei Stoffe, die er selbst beschafft, so ist die Leistung als Lieferung anzusehen, wenn es sich bei den Stoffen nicht nur um Zutaten oder sonstige Nebensachen handelt (Werklieferung).“
   * § 3 Abs 4 Satz 2: „Das gilt auch dann, wenn die Gegenstände mit dem Grund und Boden fest verbunden werden.“
   * § 3 Abs 5 Satz 1: „Hat ein Abnehmer dem Lieferer die Nebenerzeugnisse oder Abfälle, die bei der Bearbeitung oder Verarbeitung des ihm übergebenen Gegenstandes entstehen, zurückzugeben, so beschränkt sich die Lieferung auf den Gehalt des Gegenstandes an den Bestandteilen, die dem Abnehmer verbleiben.“
@@ -95,6 +99,8 @@ Keine belegte Spannung. Offene Wortlautfragen (nicht entschieden, im Modell sich
 `tools/mutiere.py` (16. Dezember 2026, dieses Modul): 64 Mutanten, 59 gültig, 59 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: `feste_verbindung_unerheblich` (Unerheblichkeitssatz), `befoerderung_verlegt_ort`, `ohne_befoerderung_lage`, `energie_offen_ohne_ort` (definitionsnahe Aussagen über Auswahl und `none`-Zweige, durch `rfl` bewiesen; die Mutanten der zugehörigen Definitionen werden von anderen Sätzen getötet).
 * Definitionen ohne gültigen Mutanten: `lieferort`, `teile`, `hinUndRueck`, `bordlieferungOrt`: das Werkzeug erzeugt keinen gültigen Mutanten (Typen oder Strukturfelder verhindern ihn); `lieferort` wurde von Hand mutiert (`getD lage` zu `lage`) und von `befoerderung_verlegt_ort` getötet.
+
+`tools/mutiere.py` (30. Dezember 2026, nur `schnittstelleZ2Greift`): 14 Mutanten, 14 gültig, 14 getötet.
 
 ## Nicht modelliert
 
@@ -224,11 +230,17 @@ def schnittstelleZ1Greift (unterstuetzt einfuhrVersandhandel : Bool) (einzelwert
   unterstuetzt && einfuhrVersandhandel && decide (einzelwertCent ≤ sendungsgrenzeCent)
 
 /-- Abs 3a Z 2: Wer die Lieferung innerhalb der Gemeinschaft durch einen Unternehmer ohne Unternehmen und Betriebsstätte im
-    Gemeinschaftsgebiet an einen Nichtunternehmer über eine elektronische Schnittstelle unterstützt, wird ebenso behandelt.
+    Gemeinschaftsgebiet an einen Nichtunternehmer (Umsatz ab 2027: an einen Abnehmer gemäß Art 3 Abs 4) über eine elektronische
+    Schnittstelle unterstützt, wird ebenso behandelt. Beide Eigenschaften des Abnehmers sind Eingaben; welche zählt, bestimmt der Tag `d`
+    des Umsatzes. Wer Nichtunternehmer ist, ist nicht immer Abnehmer gemäß Art 3 Abs 4 (etwa eine juristische Person, die die
+    Erwerbsschwelle überschreitet), und umgekehrt.
     @key p3/abs3a/z2 -/
-def schnittstelleZ2Greift (unterstuetzt lieferantOhneGemeinschaftsunternehmen abnehmerNichtunternehmer lieferungInnerhalbGemeinschaft : Bool) :
+def schnittstelleZ2Greift (d : AustrianLawLean.Grundlagen.Datum)
+    (unterstuetzt lieferantOhneGemeinschaftsunternehmen abnehmerNichtunternehmer abnehmerArt3Abs4 lieferungInnerhalbGemeinschaft : Bool) :
     Bool :=
-  unterstuetzt && lieferantOhneGemeinschaftsunternehmen && abnehmerNichtunternehmer && lieferungInnerhalbGemeinschaft
+  unterstuetzt && lieferantOhneGemeinschaftsunternehmen &&
+    (if AustrianLawLean.Grundlagen.Datum.le ⟨2027, 1, 1⟩ d then abnehmerArt3Abs4 else abnehmerNichtunternehmer) &&
+    lieferungInnerhalbGemeinschaft
 
 /-- **Satz (Grenze einschließlich):** 150 Euro je Sendung sind noch erfasst, 150,01 Euro nicht. -/
 theorem plattform_grenze_einschliesslich :
@@ -237,9 +249,13 @@ theorem plattform_grenze_einschliesslich :
 
 /-- Nicht-Leerheit für Z 2: alle Merkmale nötig. -/
 theorem schnittstelle_z2_beispiele :
-    schnittstelleZ2Greift true true true true = true ∧ schnittstelleZ2Greift true false true true = false ∧
-    schnittstelleZ2Greift true true false true = false ∧ schnittstelleZ2Greift false true true true = false ∧
-    schnittstelleZ2Greift true true true false = false ∧ schnittstelleZ1Greift false true 100 = false ∧
+    schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true true false true = true ∧
+    schnittstelleZ2Greift ⟨2026, 12, 31⟩ true false true false true = false ∧
+    schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true false true true = false ∧
+    schnittstelleZ2Greift ⟨2026, 12, 31⟩ false true true false true = false ∧
+    schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true true false false = false ∧
+    schnittstelleZ2Greift ⟨2027, 1, 1⟩ true true false true true = true ∧
+    schnittstelleZ2Greift ⟨2027, 1, 1⟩ true true true false true = false ∧ schnittstelleZ1Greift false true 100 = false ∧
     schnittstelleZ1Greift true false 100 = false := by decide
 
 /-! ## Werklieferung (Abs 4 bis 6) -/

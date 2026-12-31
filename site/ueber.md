@@ -1,15 +1,7 @@
 # Über das Projekt
 
-## In English
+[Summary in English](#in-english)
 
-A private hobby project that formalises Austrian law in [Lean 4](https://lean-lang.org), a programming language and
-proof assistant: statutes become precise rules, and theorems about them are machine-checked. A proof shows that a
-statement holds *in the model*, not that the model reproduces the law correctly; where the law leaves a legal question
-open, the model says "open" instead of guessing. **Unofficial, not legal advice**; only the texts published in the
-Federal Law Gazette (Bundesgesetzblatt) are binding. This website is in German (target audience: the German-speaking
-community); the technical report is in English:
-[Austrian Law in Lean 4 (PDF)](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
-The source code is on [GitHub](https://github.com/haraldschilly/austrian-law-lean).
 
 ## Worum es geht
 
@@ -36,6 +28,17 @@ theorem sperrminoritaet (a j n : Nat) (h : 3 * n > j + n) : ¬ beschlossen a j n
 Der Satz gilt für *alle* denkbaren Abstimmungen, nicht nur für ein paar ausprobierte. Und schon das Aufschreiben
 zwingt zur Genauigkeit: Die Zahl der Mitglieder des Nationalrates, 183, steht nicht im B-VG, sondern in § 1 der
 Nationalrats-Wahlordnung.
+
+## In English
+
+A private hobby project that formalises Austrian law in [Lean 4](https://lean-lang.org), a programming language and
+proof assistant: statutes become precise rules, and theorems about them are machine-checked. A proof shows that a
+statement holds *in the model*, not that the model reproduces the law correctly; where the law leaves a legal question
+open, the model says "open" instead of guessing. **Unofficial, not legal advice**; only the texts published in the
+Federal Law Gazette (Bundesgesetzblatt) are binding. This website is in German (target audience: the German-speaking
+community); the technical report is in English:
+[Austrian Law in Lean 4 (PDF)](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
+The source code is on [GitHub](https://github.com/haraldschilly/austrian-law-lean).
 
 ## Was dabei herauskommt
 

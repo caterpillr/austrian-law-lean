@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000219",
+  "indizes": [
+    "55 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LAG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000219",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40020422",
+      "hash": "sha256:7bf5255e793257e60c5aa7ba8ffcfe6de7f2a01981e24944ece46a6a06837e2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLAG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

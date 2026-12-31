@@ -1,0 +1,141 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000669",
+  "indizes": [
+    "16 Verwaltungsgemeinschaften und Gemeindeverbände"
+  ],
+  "normen": [
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40060162",
+      "hash": "sha256:01692ad25409abff65f1a98fd8ad34c4f8fc1ac41adec050d16370862e73b622",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Abs 2 (Stimmen nach Wasserverbrauch) gilt ab 25. 1. 2022 in dieser Fassung; frühere Fassung nicht gelesen",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40016096",
+      "hash": "sha256:a7338720dbd2149270040bae46e419d2625028a448121f71ee33a7664e67b739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Tarifposten ab 1. 10. 2015; Faktor-Tabelle Abs 3",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40006251",
+      "hash": "sha256:46d55ce8a1607a1d20f5e94a5054a128d9ff20ccdecabcd360f7b8d867ace030",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40016099",
+      "hash": "sha256:60b515ddc9cc746de28144c56b2aae99905f35bd34b34b85e50da3f9141ddbff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Bereitstellungsgebühr ab 1. 1. 2016; Klassen-Tabelle Abs 3",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40006254",
+      "hash": "sha256:5c33d10f52172a4657d7a2c3466a3eb480864e967cec02ba6856ecda4a40762d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Wasserbezugsgebühr; Anlage 1 zu Abs 4 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40006256",
+      "hash": "sha256:c8620f412ef40f4e4f10800d35344ff8bc7ff95ed447100b78041c04f75cb983",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40006258",
+      "hash": "sha256:7a93c011afa4383ecebf009641f5f44afddebc9b6024b2a8fb93d4d2041de7ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40006262",
+      "hash": "sha256:7ed5eb700b4f6ca169bd8f9f381acb51e6196cc8360d5ca0175f261a3a759996",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWVTriesting",
+      "gesetzesnummer": "20000669",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "LNO40068044",
+      "hash": "sha256:4a2800786748b22b6dff9cfb0c2587cdbe1de6337d6ad6d538f2f3cdece9f5b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Schwellen des § 33a Abs 2 gemeinsam mit Tir. AbgG § 13 Abs 2",
+      "dateien": [
+        "AustrianLawLean/NOeWVTriesting/Strafen.lean",
+        "AustrianLawLean/LandesabgabenStrafen/Rahmen.lean"
+      ]
+    }
+  ]
+}

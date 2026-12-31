@@ -1,0 +1,26 @@
+digraph "Sperre nach dem Ende der Arbeit?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sperre nach dem Ende der Arbeit?"; labelloc=t; fontname="Helvetica";
+  "selbst" [label="Selbst gekündigt,\nausgetreten oder die\neinvernehmliche Auflösung\nangeregt?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Selbst gekündigt, ausgetreten oder die einvernehmliche Auflösung angeregt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#dbe9f7"];
+  "wichtig" [label="Wichtiger Grund? (Neue\nStelle, Gesundheit,\nAustrittsgrund, drohende\nÜberschuldung, Saisonende)", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristNachsicht", tooltip="Wichtiger Grund? (Neue Stelle, Gesundheit, Austrittsgrund, drohende Überschuldung, Saisonende)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#f2f2f2"];
+  "schuld" [label="Wegen eigenem Verschulden\nfristlos entlassen?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Wegen eigenem Verschulden fristlos entlassen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#f2f2f2"];
+  "einv" [label="Einvernehmlich, weil der\nArbeitgeber es wollte?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Einvernehmlich, weil der Arbeitgeber es wollte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#f2f2f2"];
+  "ag" [label="Hat der Arbeitgeber\ngekündigt oder lief die\nBefristung ab?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Hat der Arbeitgeber gekündigt oder lief die Befristung ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#f2f2f2"];
+  "e-nach" [label="Nachsicht verlangen und\nBelege mitbringen. Dann\nentfällt die Sperre ganz\noder zum Teil. Gegen den\nBescheid: 4 Wochen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristNachsicht", tooltip="Nachsicht verlangen und Belege mitbringen. Dann entfällt die Sperre ganz oder zum Teil. Gegen den Bescheid: 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-sperre" [label="Vier Wochen kein Geld, ab\ndem Tag des Endes. Antrag\ntrotzdem sofort stellen.\nVielleicht doch ein guter\nGrund? Dem AMS nennen.\nGegen den Bescheid:\nBeschwerde in 4 Wochen\n(Bild 3).", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Vier Wochen kein Geld, ab dem Tag des Endes. Antrag trotzdem sofort stellen. Vielleicht doch ein guter Grund? Dem AMS nennen. Gegen den Bescheid: Beschwerde in 4 Wochen (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-einv" [label="Offen: Entscheidend ist,\nwer die Auflösung wollte.\nFesthalten, am besten\nschriftlich. Antrag beim\nAMS trotzdem sofort.\nBescheid: 4 Wochen\nBeschwerde.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Offen: Entscheidend ist, wer die Auflösung wollte. Festhalten, am besten schriftlich. Antrag beim AMS trotzdem sofort. Bescheid: 4 Wochen Beschwerde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-keine" [label="Keine Sperre wegen des\nEndes. Sofort beim AMS\nbeantragen. Doch ein\nSperrbescheid: 4 Wochen\nBeschwerde. Kündigung\nanfechten: meist 2 Wochen\nab Zugang.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Keine Sperre wegen des Endes. Sofort beim AMS beantragen. Doch ein Sperrbescheid: 4 Wochen Beschwerde. Kündigung anfechten: meist 2 Wochen ab Zugang.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-offen" [label="Offen: Schildern Sie dem\nAMS genau, wie es geendet\nhat. Antrag trotzdem\nsofort. Bescheid: 4 Wochen\nBeschwerde. Zur AK.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.sperrfristEnde", tooltip="Offen: Schildern Sie dem AMS genau, wie es geendet hat. Antrag trotzdem sofort. Bescheid: 4 Wochen Beschwerde. Zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40095433/NOR40095433.html", fillcolor="#d0d0d0", peripheries=2];
+  "selbst" -> "wichtig" [label="ja, sicher"];
+  "wichtig" -> "e-nach" [label="ja, sicher"];
+  "wichtig" -> "e-sperre" [label="nein oder\nweiß nicht"];
+  "selbst" -> "schuld" [label="nein oder\nweiß nicht"];
+  "schuld" -> "wichtig" [label="ja, sicher"];
+  "schuld" -> "einv" [label="nein oder\nweiß nicht"];
+  "einv" -> "e-einv" [label="ja, sicher"];
+  "einv" -> "ag" [label="nein oder\nweiß nicht"];
+  "ag" -> "e-keine" [label="ja, sicher"];
+  "ag" -> "e-offen" [label="nein oder\nweiß nicht"];
+}

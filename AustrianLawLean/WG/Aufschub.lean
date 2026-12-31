@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Aufschubgrenze
 /-!
 # Befreiung und Aufschub des Grundwehrdienstes (§ 26 WG 2001)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WG 2001 § 26 (`NOR40218189`).
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WG 2001 § 26 (`NOR40218189`), Gesetzesnummer `20001612`; § 25 (`NOR40032920`), § 26a (`NOR40155284`) ab 30. Dezember 2026 für den Baum gelesen.
 
 Zitate:
 * **§ 26 Abs 1 WG 2001:** „Taugliche Wehrpflichtige sind, soweit zwingende militärische Erfordernisse
@@ -147,6 +147,49 @@ def aufschubEnde (geburt abschluss : Datum) : Option Datum := Aufschubgrenze.bis
     ohne Bedeutung und kommt daher als Eingabe nicht vor. -/
 def einberufungMoeglich (rechtskraeftigerBescheid : Bool) : Bool :=
   !rechtskraeftigerBescheid
+
+/-! ## Ausschluss von der Einberufung (§ 25 WG 2001)
+
+-/
+
+/-- § 25 Abs 1 Schlussteil Satz 1 mit Z 4: Maßgeblich ist der Beginn des Jahres der Stellung, bei der erstmals (oder nach zwischenzeitlicher Untauglichkeit
+    neuerlich) die Tauglichkeit festgestellt wurde; wird diese Stellung später als zum ersten Aufforderungstermin begonnen, der Beginn des Jahres des ersten
+    Termins. `aufgefordert`: Jahr des ersten Termins dieser Stellung; `begonnen`: Jahr, in dem sie begann. -/
+def stichtagJahr25 (aufgefordert begonnen : Nat) : Nat := if aufgefordert < begonnen then aufgefordert else begonnen
+
+/-- Die Ausschlussgründe des § 25 Abs 1 und 2; ob die Zustimmung erklärt wurde, zählt bei Z 3 und 4 und bei Abs 2. -/
+structure Ausschlussgrund where
+  /-- Z 1: Freiheitsstrafe verhängt, Strafaufschub oder Strafunterbrechung bewilligt. -/
+  strafaufschub : Bool
+  /-- Z 2: in Haft oder sonst auf behördliche Anordnung angehalten. -/
+  haft : Bool
+  /-- Z 3 lit a: erfüllt § 18 Abs 3 (Geistliche und Theologiestudierende einer anerkannten Kirche oder Religionsgesellschaft). -/
+  geistlich : Bool
+  /-- Z 3 lit b: nach Völkerrecht vom Wehrdienst befreit. -/
+  abkommen : Bool
+  /-- Z 4: nachweislich in laufender Schul-, Hochschulausbildung oder Berufsvorbereitung am Stichtag. -/
+  ausbildungNachgewiesen : Bool
+  /-- Abs 2: mindestens zwei Jahre Entwicklungshilfedienst im Ausland, vom Bundesminister bestätigt. -/
+  entwicklungshilfe : Bool
+  /-- Der Einberufung wurde ausdrücklich zugestimmt. -/
+  zugestimmt : Bool
+  deriving DecidableEq, Repr
+
+/-- Muster für die Beispiele: kein Grund liegt vor, keine Zustimmung. -/
+def musterOhneGrund : Ausschlussgrund := ⟨false, false, false, false, false, false, false⟩
+
+/-- § 25 Abs 1 und 2: Ist die Einberufung zum Grundwehrdienst ausgeschlossen? Ohne die Altersgrenze (15. September des Jahres des 28. Geburtstags, § 25 Abs 1
+    Schlussteil Satz 2) und ohne das Erlöschen nach § 26a Abs 4 Z 4. -/
+def einberufungAusgeschlossen (a : Ausschlussgrund) : Bool :=
+  a.strafaufschub || a.haft || ((a.geistlich || a.abkommen || a.ausbildungNachgewiesen || a.entwicklungshilfe) && !a.zugestimmt)
+
+example : stichtagJahr25 2026 2027 = 2026 ∧ stichtagJahr25 2027 2027 = 2027 ∧ stichtagJahr25 2028 2027 = 2027 := by decide
+
+example : einberufungAusgeschlossen musterOhneGrund = false ∧ einberufungAusgeschlossen { musterOhneGrund with strafaufschub := true, zugestimmt := true } = true ∧
+    einberufungAusgeschlossen { musterOhneGrund with haft := true, zugestimmt := true } = true ∧ einberufungAusgeschlossen { musterOhneGrund with geistlich := true } = true ∧
+    einberufungAusgeschlossen { musterOhneGrund with geistlich := true, zugestimmt := true } = false ∧ einberufungAusgeschlossen { musterOhneGrund with abkommen := true } = true ∧
+    einberufungAusgeschlossen { musterOhneGrund with ausbildungNachgewiesen := true } = true ∧ einberufungAusgeschlossen { musterOhneGrund with entwicklungshilfe := true } = true ∧
+    einberufungAusgeschlossen { musterOhneGrund with entwicklungshilfe := true, zugestimmt := true } = false := by decide
 
 /-- Beispiele für alle drei Ergebnisse von `aufschub` und die Befreiung auf Antrag. -/
 example :

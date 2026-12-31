@@ -1,0 +1,27 @@
+digraph "Sie kündigen: welche Frist?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sie kündigen: welche Frist?"; labelloc=t; fontname="Helvetica";
+  "a-sonder" [label="Sind Sie Lehrling oder\nim öffentlichen Dienst?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Sind Sie Lehrling oder im öffentlichen Dienst?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#dbe9f7"];
+  "a-befr" [label="Ist Ihr Vertrag\nbefristet und steht\nkeine Kündigung darin?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Ist Ihr Vertrag befristet und steht keine Kündigung darin?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#f2f2f2"];
+  "a-probe" [label="Probezeit vereinbart und\nnoch im ersten Monat?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Probezeit vereinbart und noch im ersten Monat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#f2f2f2"];
+  "a-frei" [label="Sind Sie freie\nDienstnehmerin oder\nfreier Dienstnehmer?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Sind Sie freie Dienstnehmerin oder freier Dienstnehmer?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html", fillcolor="#f2f2f2"];
+  "a-bedarf" [label="Nur für vorübergehenden\nBedarf eingestellt und\nnoch im ersten Monat?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Nur für vorübergehenden Bedarf eingestellt und noch im ersten Monat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#f2f2f2"];
+  "a-sonder-k" [label="Offen: Hier gelten\neigene Gesetze. Vor dem\nKündigen zur AK oder\nPersonalvertretung.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Offen: Hier gelten eigene Gesetze. Vor dem Kündigen zur AK oder Personalvertretung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-befr-k" [label="Keine ordentliche\nKündigung. Vorzeitig nur\naus wichtigem Grund oder\neinvernehmlich. Sonst\ndroht Schadenersatz.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Keine ordentliche Kündigung. Vorzeitig nur aus wichtigem Grund oder einvernehmlich. Sonst droht Schadenersatz.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-probe-k" [label="Jederzeit, ohne Frist.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Jederzeit, ohne Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-frei-k" [label="4 Wochen, nach 2 Jahren\n6 Wochen, zum 15. oder\nMonatsletzten. Ältere\nVereinbarungen (vor\n2026) können weiter\ngelten.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="4 Wochen, nach 2 Jahren 6 Wochen, zum 15. oder Monatsletzten. Ältere Vereinbarungen (vor 2026) können weiter gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-bedarf-k" [label="Eine Woche Frist,\njederzeit (erster\nMonat).", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Eine Woche Frist, jederzeit (erster Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-monat" [label="Ein Monat zum\nMonatsletzten. Der\nVertrag darf länger\nvorsehen (höchstens ein\nhalbes Jahr, nie länger\nals für den\nArbeitgeber).", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAnFrist", tooltip="Ein Monat zum Monatsletzten. Der Vertrag darf länger vorsehen (höchstens ein halbes Jahr, nie länger als für den Arbeitgeber).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-sonder" -> "a-sonder-k" [label="ja, sicher"];
+  "a-sonder" -> "a-befr" [label="nein oder\nweiß nicht"];
+  "a-befr" -> "a-befr-k" [label="ja, sicher"];
+  "a-befr" -> "a-probe" [label="nein oder\nweiß nicht"];
+  "a-probe" -> "a-probe-k" [label="ja, sicher"];
+  "a-probe" -> "a-frei" [label="nein oder\nweiß nicht"];
+  "a-frei" -> "a-frei-k" [label="ja, sicher"];
+  "a-frei" -> "a-bedarf" [label="nein oder\nweiß nicht"];
+  "a-bedarf" -> "a-bedarf-k" [label="ja, sicher"];
+  "a-bedarf" -> "a-monat" [label="nein oder\nweiß nicht"];
+}

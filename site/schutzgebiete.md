@@ -1,12 +1,9 @@
 # Nationalparks und Schutzgebiete: Was darf man dort?
 
-In Schutzgebieten gelten eigene Regeln, und jedes Land macht sie selbst. Hier stehen die sechs Nationalparks, die Arten von
-Schutzgebieten und die Naturschutzgebiets-Verordnungen, die eine Titelsuche im RIS findet. Was in einem bestimmten Gebiet gilt,
-steht in seiner Verordnung.
+Die sechs Nationalparks, die Arten von Schutzgebieten in den neun Ländern und die Naturschutzgebiets-Verordnungen, die eine Titelsuche
+im RIS findet. Jedes Land macht eigene Regeln; was in einem bestimmten Gebiet gilt, steht in seiner Verordnung.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Die Nationalparks
 
@@ -29,7 +26,7 @@ Verstöße sind Verwaltungsübertretungen und werden bestraft.
 **Dazu gilt**
 
 * **Feuer im Wald:** Im Wald, in der Kampfzone des Waldes und bei Brandgefahr auch in Waldnähe darf nur Feuer machen, wer dazu befugt ist, etwa mit schriftlicher Erlaubnis des Waldeigentümers (§ 40 ForstG). Das gilt auch, wo oben nichts anderes steht.
-* **Im Wald** brauchen Sie zum Zelten, Lagern bei Dunkelheit, Radfahren und Reiten die Zustimmung des Waldeigentümers, auf Forststraßen die Zustimmung dessen, der die Straße erhält (§ 33 Abs 3 ForstG, [Zelten und Bäume fällen](zelten-baeume.html)).
+* **Im Wald** brauchen Sie zum Zelten, Lagern bei Dunkelheit, Radfahren und Reiten die Zustimmung des Waldeigentümers, auf Forststraßen die Zustimmung dessen, der die Straße erhält (§ 33 Abs 3 ForstG, [Zelten und Wohnmobil](zelten.html)).
 * **Drohnen:** In den Naturzonen in Niederösterreich gilt das Überfliegen mit unbemannten Geräten und Flugmodellen unter 500 m als Eingriff. In der Kärntner Kernzone sind Flüge unter 5000 m zu Sport und Tourismus und der Modellflug verboten. In Salzburg sind ab 2027 Drohnen unter 5000 m zu Sport und Tourismus untersagt. Außerhalb der Nationalparks verbieten etwa der Lainzer Tiergarten Drohnen und die Möchlinger Au Flüge unter 300 m. Daneben gilt das Luftfahrtrecht ([Modell](AustrianLawLean/LFG/Registrierung.lean)).
 * **Geschützte Pflanzen, Tiere und Pilze** sind auch dort geschützt, wo eine Zelle dazu nichts sagt. Im Tiroler Nationalpark gilt dafür das Tiroler Naturschutzgesetz mit (§ 3 Abs 3), im Gesäuse der Artenschutz (§ 15).
 * **Niederösterreich:** Donau-Auen und Thayatal sind in Teilen auch Naturschutzgebiet. Dort sind Eingriffe verboten, und betreten dürfen Sie nur die bezeichneten Wege, soweit das strenger ist als das Nationalparkrecht (§ 4 Abs 3 NPG, § 11 Abs 4 NSchG).
@@ -37,8 +34,8 @@ Verstöße sind Verwaltungsübertretungen und werden bestraft.
 * **Sonderschutzgebiete:** In Salzburg kann ihre Verordnung auch das herkömmliche Wandern beschränken, in Tirol sogar das Betreten verbieten (§ 9 TNPG). In Kärnten dürfen Sie in der Gamsgrube nur auf dem Gamsgrubenweg und zwei markierten Alpinsteigen gehen. Im Gebiet Großglockner-Pasterze ist jeder Eingriff verboten, das herkömmliche Wandern ausgenommen. In den Winterruhezonen der Kärntner Kernzone sind Skitouren von 1. Dezember bis 30. April verboten.
 * **Baden und Boote:** In Wien dürfen Sie nur an den ausgewiesenen Badeplätzen baden und keine Boote mitnehmen. In den Kalkalpen sind Boote und Canyoning verboten, in Tirol Wasserfahrzeuge.
 * **Klettern und Reiten:** In den Kalkalpen darf nur in ausgewiesenen Gebieten und Zeiten geklettert werden. Im Gesäuse gestattet das Gesetz Klettern und Reiten in der Bewahrungszone; für die Naturzone soll der Nationalparkplan Ausnahmen regeln. In der aktuellen Plan-Verordnung haben wir keine Besucherregeln gefunden.
-* **Zelten:** Alpines Biwakieren ist vom Zeltverbot des Kärntner Naturschutzgesetzes und vom Campierverbot in Salzburg ausgenommen, nicht aber vom Nächtigungsverbot in den Kalkalpen. Daneben gelten die allgemeinen Campingregeln des Landes, in Tirol das Campinggesetz ([Zelten](zelten-baeume.html)).
-* **Hunde:** In Salzburg sind Jagd-, Hüte-, Such- und Lawinenhunde im Einsatz ausgenommen, in den Kalkalpen Jagd-, Assistenz-, Polizei-, Hirten-, Herdenschutz- und sonstige Diensthunde. Mehr unter [Hunde](hunde.html) und [Jagen und Fischen](jagd-fischerei.html).
+* **Zelten:** Alpines Biwakieren ist vom Zeltverbot des Kärntner Naturschutzgesetzes und vom Campierverbot in Salzburg ausgenommen, nicht aber vom Nächtigungsverbot in den Kalkalpen. Daneben gelten die allgemeinen Campingregeln des Landes, in Tirol das Campinggesetz ([Zelten](zelten.html)).
+* **Hunde:** In Salzburg sind Jagd-, Hüte-, Such- und Lawinenhunde im Einsatz ausgenommen, in den Kalkalpen Jagd-, Assistenz-, Polizei-, Hirten-, Herdenschutz- und sonstige Diensthunde. Mehr unter [Hunde](hunde.html) und [Jagen](jagen.html).
 * **Kalkalpen:** Im Umkreis von 500 m um Fütterungen dürfen Sie von 1. November bis 30. April zwischen 15 und 9 Uhr die Flächen abseits öffentlicher Straßen nicht betreten.
 * **Ausnahmen** für Land- und Forstwirtschaft, Jagd, Fischerei, Grundeigentümer und Parkverwaltung stehen in den genannten Bestimmungen. Weitere Ausnahmen bewilligt je nach Land die Landesregierung, die Behörde oder die Nationalparkbehörde.
 * **Strafen:** Die Verordnung Neusiedlersee verweist auf das Naturschutzgesetz ([§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006062/LBG40006062.html)); im Wald ist das Forstgesetz eigenständig zu beachten (§ 174 ForstG). Ein Wiener Gericht hat ein Verfahren wegen eines frei herumlaufenden Hundes eingestellt (VGW-001/042/13550/2020), ein oberösterreichisches eine Radfahrt auf einer gesperrten Forststraße bestraft (LVwG-500381/6). Siehe die Module zu [Donau-Auen](AustrianLawLean/Nationalparks/DonauAuen.lean) und [Kalkalpen](AustrianLawLean/Nationalparks/Kalkalpen.lean).
@@ -59,7 +56,7 @@ Verstöße sind Verwaltungsübertretungen und werden bestraft.
 * **Naturschutzgebiet:** ein durch Verordnung geschütztes Gebiet. Die Verbote gelten für alle, mit Ausnahmen.
 * **Sonderschutzgebiet** (Tirol): Jeder Eingriff in die Natur ist verboten; die Verordnung kann auch das Betreten verbieten ([§ 22 TNSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053224/LTI40053224.html)).
 * **Landschaftsschutzgebiet:** schützt das Landschaftsbild. Die Verordnung bindet bestimmte Vorhaben an eine Bewilligung, etwa in Tirol ([§ 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021026/LTI40021026.html)).
-* **Naturdenkmal:** ein einzelnes Objekt, etwa ein Baum. Wer es verändern will, braucht je nach Land eine Bewilligung oder darf es nicht ([Bäume fällen](zelten-baeume.html)).
+* **Naturdenkmal:** ein einzelnes Objekt, etwa ein Baum. Wer es verändern will, braucht je nach Land eine Bewilligung oder darf es nicht ([Bäume fällen](baeume-faellen.html)).
 * **Europaschutzgebiet:** geschützt nach dem EU-Netz Natura 2000.
 * **Naturpark:** eine Auszeichnung für Gebiete, die sich zur Erholung eignen, etwa in Tirol ([§ 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037154/LTI40037154.html)).
 * **Biosphärenpark:** ein großes Gebiet mit Zonen, in dem Schutz und Nutzung zusammengehören.

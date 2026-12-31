@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000162",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BebauungsG Sbg",
+      "gesetzesnummer": "10000162",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40029655",
+      "hash": "sha256:c02a18c8a86f92aae80a36a25c630f7094fa1e276c852e36b8862f2bd3477c42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Fassung seit 1. 8. 2025 (LGBl. Nr. 78/2025, Abs 4, 7, 7a; § 29 Abs 7: anhängige Verfahren alte Fassung); frühere Fassung nicht gelesen",
+      "dateien": [
+        "AustrianLawLean/SbgBebauungsG/Abstaende.lean"
+      ]
+    }
+  ]
+}

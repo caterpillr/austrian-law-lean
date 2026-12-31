@@ -1,0 +1,3 @@
+## Neu, noch nicht eingeordnet
+- **Klärschlamm auf Wiesen nur hygienisiert.** Im Burgenland dürfen auf Wiesen und Weiden Klärschlamm und Müllkompost nur hygienisiert ausgebracht werden (Lesart: das gilt für beide Stoffe); das Frostverbot trifft nur Klärschlamm.
+- **Tirol: zehn Meter zum Nachbargrund und fünf Jahre.** Wer in Tirol eine bisher unbewaldete Fläche aufforstet oder verwildern lässt, muss zehn Meter Abstand zu fremden landwirtschaftlichen Grundstücken halten, außer bei einer vorgeschriebenen Aufforstung, die keine Ersatzaufforstung ist. Wurde aufgeforstet, darf die Beseitigung fünf Jahre nach der Aufforstung nicht mehr aufgetragen werden.

@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Grundverkehrsgesetz (Vorarlberg), Gesetzesnummer 20000597, Fassung vom 22. Dezember 2026 (CC BY 4.0).
 Dokumentnummern: § 1 (`LVB40037545`), § 2 (`LVB40037546`), § 3 (`LVB40042426`), § 4 (`LVB40037547`), § 5 (`LVB40042427`), § 6 (`LVB40037549`),
-§ 7 (`LVB40037550`), § 8 (`LVB40037551`), § 9 (`LVB40037552`), § 15a (`LVB40042433`). Fassungsanmerkungen: LGBl. Nr. 39/2011, 5/2019, 4/2022.
+§ 7 (`LVB40037550`), § 8 (`LVB40037551`), § 9 (`LVB40037552`), § 6a (`LVB40037574`), § 15a (`LVB40042433`). Fassungsanmerkungen: LGBl. Nr. 39/2011, 5/2019, 4/2022.
 
 Zitate (wörtlich, RIS):
 * **§ 3 Abs 1 (Einleitung):** „Soweit sich dies aus dem Recht der Europäischen Union ergibt, gelten die Regelungen über den
@@ -116,6 +116,9 @@ Kein Befund, nur Entfaltung der Definitionen: `vbg_ausschluss_gdw`, `ausschluss_
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000597/p6a/abs3: Bebauungsfrist von zehn Jahren.
+* @nicht-modelliert 20000597/p6a/abs4: Beginn und Hemmung der Bebauungsfrist.
+* @nicht-modelliert 20000597/p6a/abs5: Pflichten von Notaren und Firmenbuch.
 * § 9 Abs 1 lit c bis k nur als Wertung `andere`; § 9 Abs 2 (Erwerb von Todes wegen durch andere Personen) nicht modelliert.
 * § 1 (Ziel, Anwendungsbereich, Eisenbahnbuch) und § 2 (Begriffe: Landwirt, Ausländer, Baugrundstück): Eingaben oder
   vorausgesetzt. §§ 7 und 8 gelten nur für Ausländer im Sinne des § 2; das Modell setzt das voraus.
@@ -548,5 +551,58 @@ example : auslaenderPflicht { pfandBank with recht := .baurecht } = ja ∧
     genehmigungspflicht4 .baurecht true false keineAusnahme = ja ∧
     genehmigungspflicht4 .gebrauchFrucht true false keineAusnahme = ja ∧
     genehmigungspflicht4 .ferien true false keineAusnahme = ja := by decide
+
+
+/-! ## Erklärungspflicht bei unbebauten Bauflächen (§ 6a) -/
+
+/-- Art des Rechts am unbebauten Baugrundstück (§ 6a Abs 1 lit a und b; lit c, Unternehmensanteile, ist nicht modelliert). -/
+inductive Recht6a where
+  /-- lit a: das Eigentum. -/
+  | eigentum
+  /-- lit b: Baurecht oder anderes Recht, bauliche Anlagen auf fremdem Grund zu errichten. -/
+  | baurecht
+  /-- Jedes andere Recht (Gebrauch, Fruchtnießung, Wohnung, Miete): § 6a Abs 1 nennt es nicht. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Tatsachen der Ausnahmen des § 6a Abs 2; `ausnahme9` fasst die des § 9 Abs 1 zusammen. -/
+structure Bauausnahme where
+  /-- lit a: Erwerb durch eine natürliche Person, die die Ausnahme noch nicht genutzt hat. -/
+  natuerlicheErstmals : Bool
+  flaecheM2 : Nat
+  /-- lit b: unmittelbar an die eigene Betriebsanlage angrenzend und für ihre Erweiterung geeignet, Standort noch nicht genutzt. -/
+  betriebsanlageErstmals : Bool
+  /-- lit c: Tausch, und das betroffene Grundstück wurde erklärungsfrei erworben. -/
+  tauschErklaerungsfrei : Bool
+  /-- lit d: Miteigentumsanteil an einem erklärungsfrei erworbenen Grundstück, mit dem kein Recht auf Bebauung verbunden ist. -/
+  miteigentumOhneBebauung : Bool
+  /-- lit e: Realteilung eines erklärungsfrei erworbenen Grundstücks im Umfang des bisherigen Anteils. -/
+  realteilungImAnteil : Bool
+  /-- lit f: nach Größe, Form oder Lage nicht zur geordneten Bebauung geeignet. -/
+  ungeeignet : Wertung
+  ausnahme9 : Wertung
+
+/-- § 6a Abs 1 und 2: Braucht der Erwerb eines unbebauten Baugrundstücks die Bebauungserklärung?
+    @key 20000597/p6a/abs1-2 -/
+def erklaerungspflicht6a (recht : Recht6a) (unbebauteBauflaeche : Bool) (a : Bauausnahme) : Wertung :=
+  und (ofBool (decide (recht ≠ .anderes) && unbebauteBauflaeche)) <| und (ofBool (!((a.natuerlicheErstmals && decide (a.flaecheM2 ≤ 800))
+      || (a.betriebsanlageErstmals && decide (a.flaecheM2 ≤ 3000)) || a.tauschErklaerungsfrei || a.miteigentumOhneBebauung || a.realteilungImAnteil)))
+    (und (nicht a.ungeeignet) (nicht a.ausnahme9))
+
+/-- **Beispiel:** Die Flächengrenzen, jede Ausnahme und die Rechte, die § 6a Abs 1 nicht nennt. -/
+example : erklaerungspflicht6a .eigentum true ⟨true, 800, false, false, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨true, 801, false, false, false, false, .nein, .nein⟩ = .ja
+    ∧ erklaerungspflicht6a .baurecht true ⟨false, 800, false, false, false, false, .nein, .nein⟩ = .ja
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 3000, true, false, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 3001, true, false, false, false, .nein, .nein⟩ = .ja
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, true, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, true, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, true, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, false, .ja, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, false, .nein, .ja⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, false, .offen, .nein⟩ = .offen
+    ∧ erklaerungspflicht6a .eigentum false ⟨false, 5000, false, false, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .anderes true ⟨false, 5000, false, false, false, false, .nein, .nein⟩ = .nein := by
+  decide
 
 end AustrianLawLean.VGVG.Genehmigung

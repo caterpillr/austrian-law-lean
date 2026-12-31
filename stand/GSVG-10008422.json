@@ -15,6 +15,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/GSVG/Pflicht.lean",
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
       ],
       "notiz": "Abs 1 Z 3 (Auszug)"
@@ -29,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GSVG/Ausnahmen.lean",
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "Abs 1 Z 5: Versicherungsgrenze der Neuen Selbständigen"
@@ -143,7 +145,5055 @@
       "hash_stand": "2026-12-16",
       "notiz": "nur Abs 9 Satz 1 zitiert",
       "dateien": [
-        "AustrianLawLean/FSVG/Beitrag.lean"
+        "AustrianLawLean/FSVG/Beitrag.lean",
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12113533",
+      "hash": "sha256:4afa983b2c313d05390fdfc3fa573991f470d6c697e7a165b20472d06f076208",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Pflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40060125",
+      "hash": "sha256:524a45d5df348bf81e3a855ede2f1780d0c02b317d6280bca6fada735e2eaa67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Pflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40060126",
+      "hash": "sha256:64ac1175f180d73df4af55868ec8903faca4e16c1fe957dfa837280c0f8bcc2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Pflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "1c",
+      "dokumentnummer": "NOR40229975",
+      "hash": "sha256:177c6b1bf54c675b4736c528acabe87883b63cb863551e338719092235ebdefd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Pflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40210874",
+      "hash": "sha256:6176529f3b51adbeb7e8d16362b4c647153832e52c501e684aeb5756842c8600",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Pflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40210876",
+      "hash": "sha256:13179820c796527810f8c8f91e078a7450c874dac51028d0905e619a6659f1fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40182365",
+      "hash": "sha256:d1b85ad4f1adc674bc5749b18c0be248bd734831ab645af53fd6dcdddab51cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeginnEnde.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40182366",
+      "hash": "sha256:31454a1d3137c5a18f449a78c4b1b289693ec328e6ed0c7fe686ec6c7e6b3fd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeginnEnde.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40178445",
+      "hash": "sha256:7778c8bb3e807b6d29b1f978173962400e6aa7e3fd0dc97699f76b554531c164",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40146851",
+      "hash": "sha256:49d35e3225122bf20533ed6e51f9f7056090c4c519d564c0df3e9753be76500a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40114540",
+      "hash": "sha256:7540ea883eade670e94fb9f150b002af80842fe0a1b248e8983636f1204ce073",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12098478",
+      "hash": "sha256:bac88e6fad9929dee93b274efc15538175992f73cb6fb39d4b4c8562014caf8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40114559",
+      "hash": "sha256:c6d7383e03f2c34f33f982bd1bae877ee047b20bf51f498590b7cbdb95566c32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40114541",
+      "hash": "sha256:163ee6646e5a6a2677552194f62cf0b62e8ce29cc6df3a28f723ac2b64f202fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12098480",
+      "hash": "sha256:eecd2450983a1480e6d9ac36b81325e4b7a033307f955062624ae51d8b442251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40060130",
+      "hash": "sha256:c07473dbdc8c9e4299f88feed5d9109001f86cd32dec4926d73ab6ff3fc0c92b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40120881",
+      "hash": "sha256:3586df3ee41ac1240753fada2b7710bd4811dfe20b582d47cde4ec7815824e81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Freiwillig.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40210877",
+      "hash": "sha256:698c873a540e7d736eac7e24a138a5bd387306abbbaa68507ece2bb5ee20c690",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40210878",
+      "hash": "sha256:3b3830a2991bbdd1952c565d8e85645c72b53fc44638e1cf3919ecd261130fa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40178447",
+      "hash": "sha256:2daa8d5b668653566b0c43da400b2bc3231d7b5a0259df616390212b776e0fda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40178448",
+      "hash": "sha256:b3dcdd6856b408fa9092ed84fb9b18ed4b444e89cc845e6f7e205f0595284b8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40146856",
+      "hash": "sha256:c393c6be6999c354546f9e73575df1e96aad9fcc40e15ef26f4e1749a3188b00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14f",
+      "dokumentnummer": "NOR40218732",
+      "hash": "sha256:ccbb77ffa9cf1e9a8f8bb138d2db9fe0713bc9515f73338a3ca1d21210bfaa2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14g",
+      "dokumentnummer": "NOR12117776",
+      "hash": "sha256:c44954f11bec87f8e67cd9001eb9e334a046803c53360296203aeb2ff7e95337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "14h",
+      "dokumentnummer": "NOR40146869",
+      "hash": "sha256:7a6101d22e823ee94532af1d1f83ec6b9f7e145c6fd1453f912d2360dfe0cd57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Selbstversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12098486",
+      "hash": "sha256:072ba6dd9405ba2604aff8e51b93ad1077ad2db14a18f0770fbdfbb48030631e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40233129",
+      "hash": "sha256:fd4c6250b96a9a9c5359d8c9cc752bed2e43f49e2c8122923b877c55823fbda6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12098488",
+      "hash": "sha256:48b815390e39e37852e83da9763f1a1f3476cba517f5a6be7c7c9b2ea52adcc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40123278",
+      "hash": "sha256:c47ce8477d3d3a1ff8df0f0dee0e7d2df2ac51cfedbb8dcee8bdcbdd3dc68a27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40146885",
+      "hash": "sha256:1785d670db5b3a72deb1a6d23f181cb0bd36c651b6f0c46e74f3f6c6e9b81a51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12098491",
+      "hash": "sha256:7d657394080b7c00e9db421a3998e5d84a6d5d7ab21602c7c6fe4e451acd49bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40275050",
+      "hash": "sha256:25808d957e63fff3429b8d1dc2d344c51c55294781acd72f24bdf0fedec563e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeginnEnde.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40264393",
+      "hash": "sha256:b03e1437d698e93611bc75334911176dd27c4e752b3258b47e235c8ddda69a28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Faelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "35c",
+      "dokumentnummer": "NOR40134322",
+      "hash": "sha256:a21fb184edf416ebace6344168c79abe84a5afb93592791c2107c516687a663f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Faelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40071077",
+      "hash": "sha256:68fd7ac8b3bdf109f48a000a791511d783a25f45aca48367d40e1c75f15b6675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeBesondere.lean",
+        "AustrianLawLean/GSVG/Mehrfachversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "NOR40210880",
+      "hash": "sha256:7e3e5964d03a423a15aff02e9c5d098651a2c3b3d6bcaf245fcbfc4e7cdd6d2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mehrfachversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "35b",
+      "dokumentnummer": "NOR40210881",
+      "hash": "sha256:9d975458b3c470ef999056030d0c079856c796b083422a950630ff4af2f6084a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mehrfachversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40264394",
+      "hash": "sha256:16e60b8a3f80103343f4c2ce907b17216c5223054ec48ecbb9096a992f281408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mehrfachversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40182368",
+      "hash": "sha256:a4d6e093b852cdfeb4ceaf6396c2337b6e7db70d3e5a262b5a3426d6903e0ac4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "27c",
+      "dokumentnummer": "NOR40210879",
+      "hash": "sha256:4df7f8ae2bbd4ae62e3e192e4810d0456d588b05f7a084d1c64e0ce82e2b12b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "27e",
+      "dokumentnummer": "NOR40182369",
+      "hash": "sha256:a0b8b92e6d2e359f70f22259cf1a5417b7aaa23cf10b81bb389409196dc2bace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40125186",
+      "hash": "sha256:b3d98e5b91495082c04967499d3efd86aa0318875ad3453e72bf711090b5d012",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40269476",
+      "hash": "sha256:b9ca4e164af10d5ba8009538a2c5273e713353c1827934bc2388ca6e6e779f72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "NOR40178452",
+      "hash": "sha256:f8be616fe18855ae077664af571140ab53d504eefaa0f425ae70968731299d12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40174392",
+      "hash": "sha256:d19553b1ee852315bc1cd7ab847ac3d2a41d67d37ba7cdb5571bbb06e4d3169c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40190635",
+      "hash": "sha256:ee9f6fcd6662227908cd41f3844012b567ea7228e8e192d23469952dce5896e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40174393",
+      "hash": "sha256:b16b77d0c51b599d4e4e86b015f8515a63d6fa2b69c0c6048d7936eac60b6591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40125174",
+      "hash": "sha256:0baffe9945eac6b04ab41fd19a402775cddd3a0da80f08a492ac682e37f8a157",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40049997",
+      "hash": "sha256:43f8c6e51ecf6d220cbecadfcf558f0d65bbb973905d3baa2f884cd0efc4cf54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40060140",
+      "hash": "sha256:cfdc59205a3dcb93a489f43f25a9aff1d6dbd83e662a402097f9931cd1633308",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "34b",
+      "dokumentnummer": "NOR12098508",
+      "hash": "sha256:9c657d0b7268f4d9b7b2d956f06db87a9a90f3960bf74824bfc52c321f28e961",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/BeitraegeWeitere.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40120885",
+      "hash": "sha256:660d6842269801af531820bf77ead2e94cec792225ae98a200f6f899e691ce5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Eintreibung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40120143",
+      "hash": "sha256:77f18c9c189fabd422fa7db883a9f8b56a557cc58a3497d16bdc0a72d001f215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Eintreibung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40246536",
+      "hash": "sha256:33274123c268f187d5025414f3b43c7ee64c5dc3998e37a93d872452d02ee015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Eintreibung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40178456",
+      "hash": "sha256:20e359b2607baf89fc0fa850557ec1ae8877efcba6909bfbf7bb73b25e8005fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Eintreibung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40110407",
+      "hash": "sha256:8448f5fe9a9a28ea14b3361f7cfbabaa8cb909a155656a0d2a4fed61f4916d66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Nachentrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40252089",
+      "hash": "sha256:a8581dd33b39a1d9d1648273fe8700680c2a66f2130c33d8b161efdad4fc83ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Nachentrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12098517",
+      "hash": "sha256:2d11fa1fb6347b247f590e1e0ebde59696d181bba338f816d67f3e2cfe0b70fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Nachentrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40178460",
+      "hash": "sha256:b06a0420ad3a7ebdb113a5c0667b156d78c90e508240f72e1c04b02779aa13da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40275046",
+      "hash": "sha256:be25877cd032312fb59baef11b6b94a6e43c5fa3b092b5ffdf69ddf0f1d1acac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12113567",
+      "hash": "sha256:8f7c558e03561348db61b1072ab6bea9e100dceee4f7aa7c49db808e0bf3763f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40242791",
+      "hash": "sha256:09ad3664fcfaec2671e1a6267c1cfc569a7c9e8961483c6ef7cc8e4063dd4e92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "85a",
+      "dokumentnummer": "NOR40146864",
+      "hash": "sha256:5c3de17a2354e9348edc26eca266c75fc597573f642bca4084742aa1386c2596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40210900",
+      "hash": "sha256:9e4e26823073243d116c2837dbb991313cbf2ab197182d35656c04f84372a750",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40264398",
+      "hash": "sha256:222a8b978b44e5e96508b23b1607ec9a5e0a874ca314ac366ae5f960983eecbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "102a",
+      "dokumentnummer": "NOR40241507",
+      "hash": "sha256:b9717dd150417ced68ecd16aad469c4fec79dcf4e3d6dd3844e3d946e230a33b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "102b",
+      "dokumentnummer": "NOR40241508",
+      "hash": "sha256:3d6a9d40e5db37dd46cc7c403533a33ba2669c02090c6e329be4b627b95b7172",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "102d",
+      "dokumentnummer": "NOR40210905",
+      "hash": "sha256:ab9fa8a8e509c8b1770d9a596f814acde307912de24dc9a559f7202e0ac96b44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12098585",
+      "hash": "sha256:f04ff5870c508af038a910c55f28f71c0ef3d7652064ab25f5e1f23359bb9c30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40080787",
+      "hash": "sha256:3a8f5dc161f19bb9788d323712acf79d8c3820a0d3abf9d99b9abd66d327e407",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "104a",
+      "dokumentnummer": "NOR40211377",
+      "hash": "sha256:b110d925676c3c83360c39c9e47fb76645c2e4155940475c56050ba19bade168",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "104b",
+      "dokumentnummer": "NOR40146871",
+      "hash": "sha256:cb3cdf672bb0719b4b651b9070b5e27708a27e9281bb68350984225d9ecac3de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40146866",
+      "hash": "sha256:0f0366d0f8330aabb32c8a5db1e1a41e7b1d25992fc9ce15a7045cf40267f99c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40190636",
+      "hash": "sha256:77c02e4eb2a7426d9ea9371892b7c5c04d8e469b6447ae26a3fdf5fb2078c156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40146868",
+      "hash": "sha256:5535cb266f74e8a6d6aae1b683cb13a265a59df89504b0e2a64a0ffd0e00b797",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40261461",
+      "hash": "sha256:fb9914b041d06e6d5f08e435a5578ca082adab0485ac30a46001a9a608398dcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12098532",
+      "hash": "sha256:68dfa8fb8a0fb73befe4eecb39c7ae41d26276b51f44af66cae1586455f4be36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12098533",
+      "hash": "sha256:3e91d9907d0f86d093ab5936c647c50ad86a7bfb79e842af4af675914210dfc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40281491",
+      "hash": "sha256:96d58d3c5c42eac79c9ed54b3e19a2d775eeb13fd6630c6396bce5aaa1ef43a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40125178",
+      "hash": "sha256:6cd32d1ede60788a9f0782cb774a2c9bd901d336ea9257141a104ddb6333d2a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40130038",
+      "hash": "sha256:48f25e251e43a721f34276f02ce797172fbf9e5bf0745f5360feb8b635b4e33d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40275044",
+      "hash": "sha256:34a838ee490fa3fef363e8c817b60794cc3536de79f4ca88fa867ab4387f9cf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "61a",
+      "dokumentnummer": "NOR40275045",
+      "hash": "sha256:4bec63f5ef6506614d65a616980f7336d35718df650d178481824955f9a9ecab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12113563",
+      "hash": "sha256:77f7de64fa37f943bdc96f4a36a2418aa2a231f3ee7b7d8a533f2191d9230d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12098540",
+      "hash": "sha256:f87ac1f1905be3a4f83e15a728b2eda4a8aec808819b539fa52256d0d0e3a84f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40178457",
+      "hash": "sha256:9d4435cf0f1dccea63983abc8e3cc9486edd3fa9921ba68463fbf0e33ae2ffb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12098542",
+      "hash": "sha256:fb61c2faee25fa872b7e06365532d0dff062fe875b4d2926ce84133ff06ffecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12098543",
+      "hash": "sha256:08289a59bd713518604d0641e7ff14cf6cc220dc59ef2952fb7abf2030bb58ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12098544",
+      "hash": "sha256:b61e058312e98cd6b5d88a5558683cff8668c11b797c1869b745af12368af1a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40216129",
+      "hash": "sha256:0277235324415317e99f36bf15baa5ac7d1872cd840aba8991f7ad4243f6d650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12098546",
+      "hash": "sha256:28b7d790be2406d4bd8f6fbbf2f7d4a16f3aa56dcc14c4555bb500f173372930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12098547",
+      "hash": "sha256:84a7c793b41cbfbc7be75ee633084bd2be8479295712c173c7464a2f09e37435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40049999",
+      "hash": "sha256:73a316fd06ddce81d9c42c144755b8d784b7a68a73aabdcf513b82c5580a5ee1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40114577",
+      "hash": "sha256:222d32009b8aa923f1b0d251f9ad6dfe1d4d1b495a7da2764ab94f48612c3179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40216130",
+      "hash": "sha256:caa9c6aa9d0707daf7ef6364865c97f0888ba594d96f9985efa9b053128e309a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40204937",
+      "hash": "sha256:0710eb6266c6fbc6c3a626f0538c1b8ccc7bf89795cf20855ba3da77ae4a2852",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40120889",
+      "hash": "sha256:1b4888ba17471109a749aa937f1bfe1cdd15e37883d122b24d242d5f050003aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40114547",
+      "hash": "sha256:7d791d037a5fbdd201658c3e28f8d334ced46b8692dfa83d8972d5fafc2fa932",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40150968",
+      "hash": "sha256:0d3f74cc0f006abea535aa6755a8dbfc605c7718edea80b7b274816226921b02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40178458",
+      "hash": "sha256:cfd8ff002ae5998e18a41df59af533e23373c904c3875b40365604667b093028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40241505",
+      "hash": "sha256:ec0c20ceefccf9d356adc94daf862fffb528ab0cc73c7dd3171486d59c6af53d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "80a",
+      "dokumentnummer": "NOR40178459",
+      "hash": "sha256:0e343895ab938a2bafa5f06e459d17a33934a0ea441638a6e0d430e6130d3def",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12098558",
+      "hash": "sha256:457a4321692a7170f07272406ff8a44dc51e5c95f51df083e43e18e84ef27aa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40061373",
+      "hash": "sha256:40e4a04f6f7563e00fccb5c432725d5e81e6a038040b8c77ce56151d8fab243d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40176679",
+      "hash": "sha256:22c1d89701a25cc21c4308a93a511fa7064900d598928aa6553ffa0007577600",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40210901",
+      "hash": "sha256:06128f1d51e1a87f9d729a033817464d82767ef0cf346abe5920489b09a2cbde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "89a",
+      "dokumentnummer": "NOR12098567",
+      "hash": "sha256:5963b33b582677d629a0b647ca348fce1014cafa49973aed2e73947d66f8c7b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "99b",
+      "dokumentnummer": "NOR40150969",
+      "hash": "sha256:452bcfa71628127157965e01d026653ac6450904cada1608ffe9adabfb1054a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40264397",
+      "hash": "sha256:6cfd7df4ee348df08b75dc2fc14235955c09410f36d12b7639b21a93a28677a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40150970",
+      "hash": "sha256:883b9bdd3e7aa49d3282f6175803a5719ba3fa1b4089ed43d09b4efa2d872884",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvVorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40242782",
+      "hash": "sha256:a67658669fd87bf49c1e841213dfc7b552d6c8b5e9ef0840bd7ba51c4f48437a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40265303",
+      "hash": "sha256:c73da0ab568d87022fa33638efaefe599e4a9ddc331197026339787c1358ac4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40269477",
+      "hash": "sha256:fabde8e0640588d36c139c27d9644b9a0ae8eafa20dab3fe04cd2e330cc42c0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "418",
+      "dokumentnummer": "NOR40269484",
+      "hash": "sha256:e8c83d2321f2aab3180cf533719a1fa41fada466fdf0049d2af52f7ce9ee38e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40061370",
+      "hash": "sha256:d594966e694753fbf4282e3970f18ac39e99e19144c866ff9fafe713e4d2c2f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehelfe.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40242786",
+      "hash": "sha256:b6949cf11e21b03524415c9623272c7bd033b08f3b481b2891d18851ff7ed164",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehelfe.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "94a",
+      "dokumentnummer": "NOR40161662",
+      "hash": "sha256:d2719203b5bc536da86211000e0203f2e9236c48274e1be1a806a977d2089fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvBehelfe.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40178464",
+      "hash": "sha256:9d3426e3daa3c2322a50e24d0dcc68db511cef5bda2060f48662d5a5ea002ff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40034694",
+      "hash": "sha256:363ad49d5bea6333e3ea73cf69ea6f590e4231a0bc56fc7999aeab83b1550cdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "96a",
+      "dokumentnummer": "NOR12098575",
+      "hash": "sha256:343ad8b16a25e76071e4f85d45003c664a731836eb4ceb79cdc1b6adcfdb41f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40061380",
+      "hash": "sha256:05dc4c620c64ec6906fc27b15bf78a96c61d2c3473f431dc2da836dd0342b276",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40174394",
+      "hash": "sha256:29fc22796a3c781a002294a37bdde1154e4d74d5144445dca6be4d6ddd22bb83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "98a",
+      "dokumentnummer": "NOR40015883",
+      "hash": "sha256:e00f5d11727c3fe60d53f614c53e93ec84fabb045357bb515124f8c7b51ed493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR12116034",
+      "hash": "sha256:e3041d2e82c42cb65499725793f307b6aa20e49e266b11cc128e4005518cafd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "NOR40210903",
+      "hash": "sha256:0dd07aaf9202a63ca04250cc81a68c4fee5e332ea27b640a165d76f9e3a23f71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/KvAnstalt.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12098596",
+      "hash": "sha256:7f4bece60ea243af57cc1c334b30448c168dc8a90185ec6cdfd836b2df6ce317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40178468",
+      "hash": "sha256:b83bf949b3e0357176e5cff0fb73af11c854422bd97bbe970021532d1374bf26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40125183",
+      "hash": "sha256:2bf95bbc1a9b1b686b3c9f39aff39ff1ad7eb763a95c370c747fb779134ea3e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "116a",
+      "dokumentnummer": "NOR40228036",
+      "hash": "sha256:fc78914b691a29be3f154d883fc3ab24f5a51c2b375eeff718f63cc5d6520ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean",
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ],
+      "historisch": [
+        "NOR40151032"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "116b",
+      "dokumentnummer": "NOR40050009",
+      "hash": "sha256:39d25a5432674e4d962d26c942a6a48e6163e0afc1be4ef2d5ed18dcc786ce84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "116c",
+      "dokumentnummer": "NOR12116040",
+      "hash": "sha256:2dad5eeb3edbcd10dd30f29365b7157642c89496caccf72a7e23c14764472ea2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40071090",
+      "hash": "sha256:a567f5cfdc87323da0a2456dabf62e9424e845dd305e327c8bbc7d576bc238a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "NOR40196048",
+      "hash": "sha256:b7eed1d2b3bfb0b81474312df2491f51f1742cfac4f421c6990fb89843a05b53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "117b",
+      "dokumentnummer": "NOR40080774",
+      "hash": "sha256:a0c1f266436927003d86c05f5cb981fae6199c2d5038a981214b15e8a6399ed9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40071092",
+      "hash": "sha256:7504958fdc7b4259f2df62b833a9007fdc500574114a93db31c99c72de187f08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR12098593",
+      "hash": "sha256:81a63dee20f8b0be2b93ba3d8a1f2cba81a23611f16b190ed5ef4664e1973b9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40125182",
+      "hash": "sha256:dca033e8dbd8e56531aa4b8cfbe930fa2d9ebf12d77d76d0ed4f92b4946f4ce1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR12116037",
+      "hash": "sha256:4f73101a4864d735c1c3f16df482fe1cb3f1d7aab558590c01e4b1926629bd2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40060146",
+      "hash": "sha256:aa8bcc8c3bce0894954d335573c338829d1bca06251bec52076f7ef9f43a431e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "119a",
+      "dokumentnummer": "NOR40060147",
+      "hash": "sha256:4c058f40497483cf6650a0cfff79ebb584b0677c0fb9016acef07ff0b9aa1c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40228109",
+      "hash": "sha256:ca6bc6606a9f7ef9e8916c04d385bb22f134ef318350f6667558bc5bc2404789",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR12098608",
+      "hash": "sha256:db43900b4f0f2436622a5f79e03c22cfa2e1423374220f98ddbe330ad0090f39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40043321",
+      "hash": "sha256:51818ebae2fa04018147bb2c86eeb8d2e8a82c977dfe11338bbf1bdc774ac907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40043324",
+      "hash": "sha256:31df89df251c08cae3d2f546b4580b6fb3c10fbf051f24cb36c9443831d98e8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40021941",
+      "hash": "sha256:c2b175bc5f678bc1cb5301e16c9923239ab97ee9f82d61e28fa5df4e53d2c48c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR12098614",
+      "hash": "sha256:d4639569ec2f01306be444fd99ad678293f58760ac14223bb03dfdb5e6a674ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40060148",
+      "hash": "sha256:32fdeb35473260505370c6a354ea857462bed53c0c6ac37bfdc2e385d5c0c2f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "127b",
+      "dokumentnummer": "NOR40210907",
+      "hash": "sha256:f407583f500057a89399734ba51c8157ec0e1c94ffa8e5f560897234ea8010a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "127c",
+      "dokumentnummer": "NOR40021942",
+      "hash": "sha256:a26344236f88f29b8454fd423139451884fe14924590a58c0f22692c788db950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40264400",
+      "hash": "sha256:f789a4e01b18c8fcabd33d8b5cf509515fe6329438a8c46ca95446d893c5ef31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWanderversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40134324",
+      "hash": "sha256:96ae41eb7923180dad0701972af306699298363798610326868bf7928603b662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvWanderversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40125187",
+      "hash": "sha256:2de84ec22b1a0f4ead40e9f913bcf5a472058239395cc5b5311718f6ec7fc21d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40275047",
+      "hash": "sha256:651bb0dee54cfe5a6a2f6719253bb6eef8b64613dc2fc3ec5b91ba0c62e21864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40178469",
+      "hash": "sha256:702d2a5321d2b362dfcb83d2973e6bacf8e861c824454a23dd62f4c1227c6b2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "133a",
+      "dokumentnummer": "NOR12098627",
+      "hash": "sha256:a3d56f12e396744a792e3e7faffddb7d23f3a83762c8a3bbd3d7c1f84b3423c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "133b",
+      "dokumentnummer": "NOR12098628",
+      "hash": "sha256:1e6dbbd2987c72a89ad8678e2b597d1a5e6dc6ed72d3ffd87dad1c95157a2479",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40043325",
+      "hash": "sha256:8fb69afba724e5dcf19a8826b6a6164faedca9c805439cacd52ced7de4d9faa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40114550",
+      "hash": "sha256:fca4375c7e60b4b6c48099c727af88b27399c2637a23a61fc53672020a7b0f77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40125190",
+      "hash": "sha256:f0cdf2a3600debfe45abfd608a5e5a5c7f79ad001a3b3a89f8b8a09b66b7639b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40043329",
+      "hash": "sha256:e4b760ac9dfb1842b1e8bf939d948d3150449f0eabbbc66a53e3b31811bd1cdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40167794",
+      "hash": "sha256:edcd836016aa2365e261936531c1c34b80c74bf6e6ba2a739a2fd9014b6eb05e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40167795",
+      "hash": "sha256:8cb7c4a233e6a9bec4fae6fab60e575a19b758acea015356ff50e0615a8ef64e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "143a",
+      "dokumentnummer": "NOR40259147",
+      "hash": "sha256:d99d3fbf990560b1a1720ca2c9c3a43dbf6b691407bc572c87b355752814fca9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40021954",
+      "hash": "sha256:44d2866ce39ac77c0b2a4702ebf6c855a03567024f5571abcd8399084213561a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "144a",
+      "dokumentnummer": "NOR40264402",
+      "hash": "sha256:ff63da6f4632a9bcdd993866240299f94b7d1d32663ede9a2ab4c140ef087c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40120896",
+      "hash": "sha256:e294ae4dc7d7f32f188131e04109f5af25e53a163e5774875f8aa5007b4f32a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40264401",
+      "hash": "sha256:9887bf4bfc75b250057fd4f1fca45d71c8b86f3e7386cb32e8e750b8f7991ed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40154020",
+      "hash": "sha256:56c170852983be6de010167dc1a71f8c82e1033aef25d96973428b56ef9bf349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR12098633",
+      "hash": "sha256:a1e8f07811592c6a5dcaf7afc9c16f352d5a96f140e87c8af41d6d95c00332c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR12098642",
+      "hash": "sha256:355968ec9048bec7c072a540099c5fdb46c04504d040e09cf8d42acfb8dc4843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40178470",
+      "hash": "sha256:de5bed414b1adb40f24def256b9bab350ac5b18e4413e77a86e8828ad4932515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebenenAusmass.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR12098643",
+      "hash": "sha256:dc076c35231d77bccbdfdcaf9d8dc609a02a138734fd460829cc8035428d9d9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebenenAusmass.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "148a",
+      "dokumentnummer": "NOR40114552",
+      "hash": "sha256:8f5e61f507be5a1641dcd5b1972857fe177c5464c669924fd010186a1397c5c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvHinterbliebenenAusmass.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "425",
+      "dokumentnummer": "NOR40280815",
+      "hash": "sha256:9cb783209d788cbcbb5acd8e7ee2bf6017662d9606db899d20da4a69e2186022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR40196050",
+      "hash": "sha256:1e6d6dcbe90586bd435abab8dc24561eb8bb093ecb6929ee32f33594cd45f59a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean",
+        "AustrianLawLean/GSVG/UebergangAlter.lean",
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ],
+      "historisch": [
+        "NOR40125251"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40270622",
+      "hash": "sha256:670fc83569204e14433b7058d75d5f206ca41be4109a50d37d9fa171990499d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40270623",
+      "hash": "sha256:5a4e54fb8e4f4302d82e9d8d1ed04841d314bb255a77d4e62ede2cc81af26828",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40270624",
+      "hash": "sha256:550deb386cdd8390763c03f6f65c321d05099672f0bf0e30c5d73055bd645d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR12098649",
+      "hash": "sha256:8ecf433b410b9a3b387696e95b86dac2c060b38ef2426c72fe72041d91f2d0e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40270625",
+      "hash": "sha256:977222a9b0abab03804d0a7de866864f6e72a009f59c5d679713cb51a3218b44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR12098651",
+      "hash": "sha256:3ff8008d3b33972d0394c6096749cae407abc1b0a825e445c25924b66b9df250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40114581",
+      "hash": "sha256:a5e3d1aa5d955d3d8a044f6dad4e60e090ddd92bea4bf3db3bdeeac5eccacdcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR12098653",
+      "hash": "sha256:bfa558303815f04adc53210fef6518117971d3c95ec4f9a33b5b7753275cdb10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "156a",
+      "dokumentnummer": "NOR40270626",
+      "hash": "sha256:ff3789b318c2464fe738fd913ee578b2f483c7b096367d4ae28f14d72dd465fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40280103",
+      "hash": "sha256:12ac1badf9db643c9bc088d6ec6a172460f0ac1d4b1fbea174d044de0c1e66b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ],
+      "historisch": [
+        "NOR40125219"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40125220",
+      "hash": "sha256:70466e107d551604c045f96bf72c6fda121183df94b88b12f68500e5580b2ae9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40114557",
+      "hash": "sha256:51b33c8d820b869429e182479b44d66e0930d30f1729e888657c96ce989d611d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40211378",
+      "hash": "sha256:c0ad5a19038d4b806266c878ca3de04018b87a30d136bd4e75b31322c7753878",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR12098658",
+      "hash": "sha256:c3df985cb17759e2f3dac6ebde38f1637f76302784609295a9da22d5ba54e546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40080815",
+      "hash": "sha256:1038ae588461751d7d7287ed1e3c7537c0f03ebb59e3c1dc6d5d93160cef7ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40125222",
+      "hash": "sha256:69642c0d0d6bf218b614e1fc2eafe146dbd467323753b60768f0922c69032a19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40229976",
+      "hash": "sha256:fa12cd8d10e321d8bf2aa6ea4f2b054e492fc3a866a41868c4de7c8012b65027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "164a",
+      "dokumentnummer": "NOR40229977",
+      "hash": "sha256:2b26e47d55681008e3a003e9a1d5b8965f1f410ec6b02ff100246234aca29785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR12098662",
+      "hash": "sha256:266fe83fcdeb755786bfd3a21150b193e2f746b2d71b7b978ffe05e47370cb7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40210908",
+      "hash": "sha256:c34d23330a52adfff5da7e79e03b21ba622f4d811a33267de6689a57a91dba65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR12098664",
+      "hash": "sha256:613195f0b5b5d456cdd455b9574aa767ddee541cf61b974a5da24995165b9112",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR12098665",
+      "hash": "sha256:d53ef8908f87c7bedb14bd00290802dc1909f4b40557476910f1502e58abbf33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvRehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40264405",
+      "hash": "sha256:c7d3e7e8650b8e25b55425d8cf24aae000366f931f137bbfab5046731c6d11a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvGesundheitsvorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40022030",
+      "hash": "sha256:7a684b47979976b7c68cc7c50ede35123eae45d5a83bde83bb12858ea82101d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvGesundheitsvorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR12098668",
+      "hash": "sha256:b41d656ffd73abb7eef4eb948510e978d02af6f4908e0ded48961db5c67ebdb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvGesundheitsvorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40120899",
+      "hash": "sha256:b9677bde4a888789bb8dee9e40b65ba4ddebc42dd340877bf1fa7dcda21fcad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvUeberweisung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40034699",
+      "hash": "sha256:f9d0df2f5207d418b61acd661d277b9169fc600f9e95e184e95cf60c4ee993a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvUeberweisung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40027129",
+      "hash": "sha256:c366d7094924b0d2e4998c80ce6cf7a4070b899679f19a1d2a844ae7024def5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvUeberweisung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40146887",
+      "hash": "sha256:a224859d43c3ca236bb64b5088b99d1006a511942afbba1bc0f4656abab3b2a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvUeberweisung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40050030",
+      "hash": "sha256:ee2aa276559b37b54edc3ad2ddd2fdc18836531e699d38d8491606b5d3237d1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvUeberweisung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR12098674",
+      "hash": "sha256:fceddda1d4e996e0a1244673be01d21858089c6bdca842d148a4d6cbd6826fb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvUeberweisung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "171a",
+      "dokumentnummer": "NOR40278480",
+      "hash": "sha256:85df66e9fd5b5440b69367920680e40aee490a778fc528bfa320bb5d0ddb0df4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40122587",
+      "hash": "sha256:dc34d5d1a3027e1c002b5d1560a8613f3fb1b500a682cc96398960461aa05d4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR12098676",
+      "hash": "sha256:0bcc886978c8fd058bf187ca7c91a5a28315e107819a689065cc23771cbc1940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR12098677",
+      "hash": "sha256:eb956e6262796f65b6e3b4654352903443415c6da242ce1883d53435623aeb09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR12098678",
+      "hash": "sha256:ca596f430557d5a88f1aaeed9db9ca6978761c390cb55dcf9b09da452a996687",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR12098679",
+      "hash": "sha256:f1f4a9f4b06580c97b852e55170a27e26d9b75b6f2d36d47306c29832a66a094",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "182a",
+      "dokumentnummer": "NOR40178472",
+      "hash": "sha256:9076e4827777135861479ad61bb813f81c23ec322e57a9dfc1f464c7cf7917cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "182b",
+      "dokumentnummer": "NOR40146872",
+      "hash": "sha256:993f94b8092f50dab439bb9beab40d523f5725cbf64c4b26c27b2d531ff2c7e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40215211",
+      "hash": "sha256:1bcec3fea2d6a2b3263d2ca4439cadbb0ba991947ddff430428584234e9fca6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR12098682",
+      "hash": "sha256:437095c76709f379d2eae094647cd1a10a7a40087bd62aa08cbf5e44024ab60e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Sozialhilfeersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40256480",
+      "hash": "sha256:f90ed9cae027b54dd8e6dfa8dcf2213d3ce8d07d662be6f626bd622a25d38e67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Sozialhilfeersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR12098684",
+      "hash": "sha256:1e86368cc11f65872fa56cc4523a632787b83fdd02bd5beec26f60a3394a63bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Sozialhilfeersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40264406",
+      "hash": "sha256:322106ebb118f513f5ec3861068cf64bba731428f13fe234faa1692f5f25dc8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Sozialhilfeersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR12098686",
+      "hash": "sha256:d11e1ef7193c8cd67688bb86bb9b84b07d3b2a3bb44cdba20ff585c4180eb75e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Sozialhilfeersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR12098687",
+      "hash": "sha256:db3885665f95ec6f59cfd86d153676eba7555b873d748ea00124fed904a6758e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Sozialhilfeersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40062038",
+      "hash": "sha256:9dc716238bda1f737d406c79024fbb7919ad3eaafa94d36271a31bc562f8bed9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR12098689",
+      "hash": "sha256:806760c51098c9b22ea22a6ada235e662d414309cf1f3a591a8eb63bbf97ade4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR12098690",
+      "hash": "sha256:9cff3669add3226ccc2b035f5aacde7177e7081296d5367bb6c90aff283b7215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "189a",
+      "dokumentnummer": "NOR40210911",
+      "hash": "sha256:aef9f065cb445a90ffb1089073681be37c0976009507f49bf2ceaa8821bb5ed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "189b",
+      "dokumentnummer": "NOR40122591",
+      "hash": "sha256:cd383e1bbc03bcdb90bcc6a9b9a6e74e479ec10b26a98208c7be8d1b4a358830",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "189c",
+      "dokumentnummer": "NOR40122592",
+      "hash": "sha256:67578d01854fbbc03da22f2b8df525297df86bd011376fc141ba2fdeac0bbf3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "189d",
+      "dokumentnummer": "NOR40210912",
+      "hash": "sha256:4b7ce2378aadb770325193d6af5a7926cc83d128a26bb474a452376d2856ff78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/TraegerBeziehungen.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40167796",
+      "hash": "sha256:d35a393c7ef08208ab898589a1e0d3e372ae2a7d052d6d85f89942972c5927a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "194a",
+      "dokumentnummer": "NOR12116072",
+      "hash": "sha256:829056c070b657c2b2206ea617bc11e6f737a7b35d962ceaac259e328c18e5a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "194b",
+      "dokumentnummer": "NOR40196052",
+      "hash": "sha256:8e2229daf8b79649e10c832f37e23f138f55c646b7b0cd01273714cbc9b17ff5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40210913",
+      "hash": "sha256:de0788576e221645f7c5b384bf74dd0116b0995c6cc2d0d6df1fd7dc4fca2e19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR12113595",
+      "hash": "sha256:ef76776c2a5c99b4053bc6083da1005721f2798f190e197a469877463fcbd835",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229a",
+      "dokumentnummer": "NOR40210914",
+      "hash": "sha256:5c8a188f6ef6f32577cc9588493b3ab279c3b0de4e0bb5b558ea1d4d54179ede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229b",
+      "dokumentnummer": "NOR40190971",
+      "hash": "sha256:e5ded55a50a60e141c3b342c269dd7a08d468df079ce44a1db8b98e971dee146",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229c",
+      "dokumentnummer": "NOR40190972",
+      "hash": "sha256:b6fd737ccbb83745ff35883c61420bfded549996e532a33c719da5ad25cdaa2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229d",
+      "dokumentnummer": "NOR40120903",
+      "hash": "sha256:f75449b5df8fea6e8bb4a817d92ffd916a889783bdf7955da8505cb97746efd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229e",
+      "dokumentnummer": "NOR12117784",
+      "hash": "sha256:1e8ba954ea79dc1a73c4eea283fe61326f513d914ecbbdd9f8421b40de53def4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229f",
+      "dokumentnummer": "NOR40122594",
+      "hash": "sha256:5b599a1424e813c3c0537059c84601e88a367d10a67a6e77d8ac3668ff1f219b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229g",
+      "dokumentnummer": "NOR40210915",
+      "hash": "sha256:22e7710a031a43b97ee5144cee0f124f958305d54405608d183728dbf8a2a94c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "229h",
+      "dokumentnummer": "NOR40275051",
+      "hash": "sha256:70567e241a955704174f0932d7fd0ee62abca86ca18765af40db3101c96bad29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR12098741",
+      "hash": "sha256:23c167bf2d704720f5234f9915b233dae640e17d1f468b4c8f9a8033e0f9de51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "233",
+      "dokumentnummer": "NOR12098742",
+      "hash": "sha256:205baf9802b7c896dacab31cf8ed2e30be5cb9c605a389970f3ebc204e660bb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "234",
+      "dokumentnummer": "NOR12098743",
+      "hash": "sha256:af1ad05c9ff56cd1d0619d718abe01b4e6e96f654494a36314d30515c78f30c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR12098744",
+      "hash": "sha256:67cf1c1e3e8e20fa5cfb9963bba2ec47ea61d9eabfe964ba650fa76788b5e34b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "236",
+      "dokumentnummer": "NOR40022033",
+      "hash": "sha256:8d1454f857ae038391d5de7395075dedf0e3ddbec1b95612b2fd82364021e971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "237",
+      "dokumentnummer": "NOR12098746",
+      "hash": "sha256:8c2b3be120e6071d1529ca64c9685cb3d2a999d32d6ba010fe060c51b40f82ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR12098756",
+      "hash": "sha256:a894d04235e75475c858cb0d0c1274f81727413a9b4df8b096d80e10c3c5d1ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR12098759",
+      "hash": "sha256:fa7f6ad46108c2f9f3c7a7cc15cc114b7058be1c05e28d740ebe46cf2db97e1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR12098760",
+      "hash": "sha256:8eb49f6e32dee149c014b1415c5d4049eff3547007f8dc62f415cc8a6972bd1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangVersicherung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR12098747",
+      "hash": "sha256:b88f0e04770bb979596056f5f02ed56797be71de669d80850273f0ead0019081",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR12116075",
+      "hash": "sha256:9d3c3413bc45496ec5804c53b7663d8970a36e682afa401013a1f24b1edb06ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR12098749",
+      "hash": "sha256:41b3b1dd8a23996f0061bfb8259a45d00a06c48f45789751ee217649f49e4620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "240a",
+      "dokumentnummer": "NOR12098750",
+      "hash": "sha256:cc8ef53a81be55f4410914d16b0dbd65cc251ca88561b2cfed12986ae5f5be7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR12098751",
+      "hash": "sha256:e29a3aa6143174fe119f1b34f079e509a8398f699b083899f2dbfa5a84499663",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "242",
+      "dokumentnummer": "NOR12098752",
+      "hash": "sha256:47a3e3b97c7884510bf6af00f7d2e08fc4b9cb6122c03362e7947b92ca58bb0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR12098753",
+      "hash": "sha256:8477e85021fd9c3db25b46901136612aaf71a5b4d5562393c679f46ff7776683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR12098754",
+      "hash": "sha256:881795e10ccd9dcbe4a367479c962e81f4fdca8dcd579e768cdf975e2588d167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR12098755",
+      "hash": "sha256:a0e2657ed7dfeaa1a15cdb7ce261ac8222781530f37836fd6158363c64948f9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR12098758",
+      "hash": "sha256:4486d6cca0da6b9e9830a0cd9aea791f530e16d2d574daccd1550865772c352d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPension.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40027141",
+      "hash": "sha256:92eefae331dc15e661ce00ac82752fc19af75f5dae45872f49050d7afcb95047",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangAlter.lean",
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "281",
+      "dokumentnummer": "NOR40034704",
+      "hash": "sha256:68b08dc0c5c5ac52b1f1cd74e8b50696c7aeef9d2d807e7532cbbaed9b072f2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangAlter.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "286",
+      "dokumentnummer": "NOR40043362",
+      "hash": "sha256:489343aa644faf00b6abe2eab9bb763445f3fa989143faf0133f8665be270a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangAlter.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "306",
+      "dokumentnummer": "NOR40251090",
+      "hash": "sha256:f20e18d0d35234c84bae0224ea183ca88ab3a8564e71bf4249a2cf18f2da3a15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangAlter.lean",
+        "AustrianLawLean/GSVG/UebergangLeistung.lean",
+        "AustrianLawLean/GSVG/UebergangPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR40122589",
+      "hash": "sha256:f8bad9ef2b0db961b0385e5efabbc7078030361eaca244b41e1e16fac7acef20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "274",
+      "dokumentnummer": "NOR40027142",
+      "hash": "sha256:d24aef930347ffe22ce4488f67e1832fe309516e08d338092dc5b01a602249e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "276",
+      "dokumentnummer": "NOR40027146",
+      "hash": "sha256:eb4310619388383d8b4426c6e65d4a714440b1876460c4b206a32e136fb2e351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "291",
+      "dokumentnummer": "NOR40022501",
+      "hash": "sha256:e10ea2d08c5cbb07b6c45f64095c58ff22426e07f7e5ba968580e726303444db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR12098762",
+      "hash": "sha256:40cd0f67ea3e3e3d62aece7d84f8fe59788e4422b2a1ce06564efbf67ee91a59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR12098763",
+      "hash": "sha256:18736d444134d5a12c16d1d887d989db8dfe5ef0441b2f5f14767e9f60059f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR12098764",
+      "hash": "sha256:e3560227c70d0abcd78ac269377cd53983622c49f05927dac1541626ce85a7a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "253a",
+      "dokumentnummer": "NOR12098765",
+      "hash": "sha256:22966885213c691cf993ebd0b98f071468d4e2ee6c6c0582d17747c08ec53f68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40122588",
+      "hash": "sha256:7717cc941a3107a809e54ce5293e7004ba6069e3e6d9c8702405b2c1ef702d04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "254a",
+      "dokumentnummer": "NOR40151897",
+      "hash": "sha256:d0d3f07f3996e6f45db00aaa8b18451e8acb98f62d4d56010ade7abb9d5877cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "255",
+      "dokumentnummer": "NOR12098767",
+      "hash": "sha256:9f718c2ca00d2133c5b3155f0e4ccdf28d8333bae5ff9a8b8c639d637e71c17b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR12116076",
+      "hash": "sha256:13896dcb57d53d0c93065aeeb057c16e4a4ae776cdbf9f650e1efcf54056d425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR12116077",
+      "hash": "sha256:d658910de15defb77a132451ebddddd48cb311db00e08e5fc0bcac181c1bef18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "258",
+      "dokumentnummer": "NOR12116078",
+      "hash": "sha256:6d5761b1a7b2500c53243b78a2419f4057a10b3afd6af1dec6702c1d2fe463f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40043359",
+      "hash": "sha256:6c812295355391ea9a2b66b21d6eb510e6eb011e29ee512354ceccfbbf3e215e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "261",
+      "dokumentnummer": "NOR12116081",
+      "hash": "sha256:82536f7c19f4472cb0888fb3e2116317a61f97fa790b81e25b859709271ee9e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR12116082",
+      "hash": "sha256:9d8a215a82e28f33b7089da454f3851c1117321989ce8a20b30f13f4b0efb211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "263",
+      "dokumentnummer": "NOR12116083",
+      "hash": "sha256:ea9bf9861e7fed553db7ea98b625a5241dde84645f74350db08fdadcfe58c8b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR12116084",
+      "hash": "sha256:fc86affbc9f90f7421f09ba6121af25c26c66de446117e4f551671d5511b645a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR12116085",
+      "hash": "sha256:fd3285963c4f8601e202407361460a57e1ac7a8c16e32af0b45371b1ce01a698",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40022494",
+      "hash": "sha256:c691abcee8e431adc3a4a5c2cf08d435cac3e65ae2f6e05f7762a62cfdafda76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "267",
+      "dokumentnummer": "NOR12116087",
+      "hash": "sha256:995a684081e155c84eaa45e0e3f2a40a1e4c78bd5cd664a03c69d8a33e1afdb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "268",
+      "dokumentnummer": "NOR12116088",
+      "hash": "sha256:1d855c3f881ba1ee5842f524f163fbf4a48cae0268f9a3ad4377773c814e36af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "269",
+      "dokumentnummer": "NOR40015886",
+      "hash": "sha256:6233bd7b9536a12e67f05cc080cfaf17a1c1dafb3082388003bf1ea19886fb91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "270",
+      "dokumentnummer": "NOR12116090",
+      "hash": "sha256:a2cecac184eb685c4c3317a057d2914d83d4ad35b953468697c515683b873dfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR12116132",
+      "hash": "sha256:692f4ae70e4b7d21b0c5c5079d9ee5af17025525a2c4b6773335967b3dc84206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "272",
+      "dokumentnummer": "NOR12116092",
+      "hash": "sha256:409d92e518b8235fa155a85633451db9f0e23a9fd3bd81717d2f1f37de3da446",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "275",
+      "dokumentnummer": "NOR12116096",
+      "hash": "sha256:51c2c1d450b91352938838215b98f9b6a10a65f493e114f0841e37a093b05159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR12117014",
+      "hash": "sha256:8503a5b19b8145e6276e9c9d2e64ce09c1fc7617e4df9017166c4f7947d8c5fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR12117015",
+      "hash": "sha256:510a96a81628843a7913e32bd88ab1640d2ec9d288e02cec1b023767530f27a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40022498",
+      "hash": "sha256:1b4bb19c5ba61e9acdb1fccb44642077ef8b983442d3377f1c6cac6bbadc556e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40023272",
+      "hash": "sha256:a543e9cf3d52dee6b810629d78a09c47c0e5b26c6b2235982f7d9fe424d00e3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR12117789",
+      "hash": "sha256:d42ce8d0c37d9428b4d2702072d57190cda456ba11e9901782b74b82d5b89104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40003615",
+      "hash": "sha256:4e59eddb510b574681b777a492d5a494801ce23d190bda4de4d969642ec7f12e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40262243",
+      "hash": "sha256:5c435683872a5a1dbf5ccfb7333f98c37d86b657e6a532519a72bc70ee4b4bf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40011973",
+      "hash": "sha256:8f84e11c68d7e79fb3350746c8665284011ee43452bebfe04439483367c7ca21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "287",
+      "dokumentnummer": "NOR40015879",
+      "hash": "sha256:eb3242ebcd8f40c6fee0c5beb0c9285b0d1b50285fc05e0ce3086aa63f7809df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "288",
+      "dokumentnummer": "NOR40061383",
+      "hash": "sha256:30ffcde15e6a70328796718768942787cd4e9f41ea046b096a1a13dede6ee5a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR40015889",
+      "hash": "sha256:8cc15453d33ce42484640b3100ffb0db766b03751eae825f9f5ea6645009284e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "289a",
+      "dokumentnummer": "NOR40022500",
+      "hash": "sha256:34222f1f5e761e46181cd462d26f2fe78b4d57658aeee16ef9437076bcc66cb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "290",
+      "dokumentnummer": "NOR40022037",
+      "hash": "sha256:68aa9bf9f41bb7f7d9615d460d832300249c136ad8dbb6852642985833826eb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40034706",
+      "hash": "sha256:c3aab600d58b18bcd45e79b79b8a1fa0883f132f380f9be6281107ddd4cd652b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "293",
+      "dokumentnummer": "NOR40023273",
+      "hash": "sha256:18164dca6686b9edc935cb2ecfe1ce325bc2d8a6f18c8a734badd0307d9ecd10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR40055177",
+      "hash": "sha256:5e11c360a763035d19a6b42c8a5e59c2842a6ab997d4d220b389bf11fd57976c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "295",
+      "dokumentnummer": "NOR40038780",
+      "hash": "sha256:c8f85000e6238a92e1a6697500e8969935c7e9b6b295809767d1a91ead0b2b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "296",
+      "dokumentnummer": "NOR40038781",
+      "hash": "sha256:a489c28ad644c6a9c9a07be57ee54ecfc4456a96b2930ce82952c26cc55cc098",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "296a",
+      "dokumentnummer": "NOR40050035",
+      "hash": "sha256:ba6d3a1a20e4bcd3b388fb4ea000d65e7a8c704c3671ff1652fcee2ca7007bfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "297",
+      "dokumentnummer": "NOR40043363",
+      "hash": "sha256:d587f1cd897d2add20764622b36f48ecc6e7632a6d8a3a6f92c2d127f12ca03a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "299",
+      "dokumentnummer": "NOR40043365",
+      "hash": "sha256:844876e984c7bd387aeed4114e0ac36bcacfe64186004dc273bca496cbfa756c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "300",
+      "dokumentnummer": "NOR40050037",
+      "hash": "sha256:6ad904efbe4742e8ea5abafa126d00773cd59b09a9260153630e67662d0e27e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "301",
+      "dokumentnummer": "NOR40050038",
+      "hash": "sha256:4d180d03e751e26af754cba9ba760b7b8127dca22eda2eade2ad3abe1900a751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "302",
+      "dokumentnummer": "NOR40050455",
+      "hash": "sha256:014ed7ce1893746504e0082461cad204ccab8c428dc8a78a03190ae33f48cb28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "303",
+      "dokumentnummer": "NOR40050456",
+      "hash": "sha256:34b96741fab1e3442fc080f1884c27980f04ee97427ce507a9bd8861a70d49cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "304",
+      "dokumentnummer": "NOR40053818",
+      "hash": "sha256:58b41bece528f86acaa935b0c36924261906f5a9d384d0df942f6a26fe1e364e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "305",
+      "dokumentnummer": "NOR40055179",
+      "hash": "sha256:6dc90101e7d1eb14a31d2bfcbfffd9202783598490e4169fbd204ffde4993e6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangLeistung.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "311",
+      "dokumentnummer": "NOR40080817",
+      "hash": "sha256:e2a22c993b154a66e43983071cff221ec60f4eaa51cdabf5ec31c4d24631fba5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangBeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "327",
+      "dokumentnummer": "NOR40110441",
+      "hash": "sha256:5dc13a57aa4693e70ed1981d4ebf3b012456fc6d718a161f1fa830666a242c64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangBeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "339",
+      "dokumentnummer": "NOR40174396",
+      "hash": "sha256:436690ac7a67faa93e66a9976cf24beddb2f3f90616876bd3626da925120eba5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangBeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "359",
+      "dokumentnummer": "NOR40174399",
+      "hash": "sha256:7cd54e9469c4d960e2b9831e568098fbc6defbce1cbe980534c624ae076ed4f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangBeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "307",
+      "dokumentnummer": "NOR40061377",
+      "hash": "sha256:0779e3f98520d6bea6490fda950ab46c8695d84d833a6a9fae5cc3e7ee71b293",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "308",
+      "dokumentnummer": "NOR40094888",
+      "hash": "sha256:70ac3be782cc90af27ea64700c653a5c11b69fe527e6889bf1e12307463e03c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "309",
+      "dokumentnummer": "NOR40094913",
+      "hash": "sha256:8ea7a27fe8f409a3927957e063c9d0f87eee2de17fbf44e8ff622d80fbdd43be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "310",
+      "dokumentnummer": "NOR40066214",
+      "hash": "sha256:356b32172b43fbe60bcee29eb2c9d3f7e3210ebe5dac003d26d40ca593d70ace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "312",
+      "dokumentnummer": "NOR40080781",
+      "hash": "sha256:ddd7f652af8d339068b421689a7dcc343ab4ebc2bf3a8bff168e0af3763152fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "313",
+      "dokumentnummer": "NOR40080782",
+      "hash": "sha256:491f2f4a77655f78c31daa9b4fd227857b7f599293f3aa1ad7f671988742220e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "314",
+      "dokumentnummer": "NOR40080818",
+      "hash": "sha256:bef27325cce03b861d2fa3d212068b9e091c131bafdf3f2b184e9c50d49fb9a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "315",
+      "dokumentnummer": "NOR40085539",
+      "hash": "sha256:e5e90605f94cc1f9eecebf6884081ebeb528349ed00e063d0d4bf83cf4ee447b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "316",
+      "dokumentnummer": "NOR40088276",
+      "hash": "sha256:0574b16ab6bb09a1049686a382db3c1a25d9d033de2434a3717379fd797917c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "317",
+      "dokumentnummer": "NOR40088277",
+      "hash": "sha256:8965e938164a142b8e5e07742cb0c43732b75f801eb3ab6f3bfbed1edb097df3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "318",
+      "dokumentnummer": "NOR40088278",
+      "hash": "sha256:40d4b9401aab14dc1b552f8d38aa588b239a710bf083afb121c4a6d02a0056c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "319",
+      "dokumentnummer": "NOR40174395",
+      "hash": "sha256:5174d5bd081afc5da44a1c97fab2141f22f68ff2a2819a42419a53afcab0c88a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "320",
+      "dokumentnummer": "NOR40102072",
+      "hash": "sha256:6d9b0b565f5dd05fd8a3a6e940fc78d2282a0f0ab4a7114ed4dd305b520b5f4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "321",
+      "dokumentnummer": "NOR40102073",
+      "hash": "sha256:a22cc14a94ad03438e57b3032c341f481a7a1e528242ad5bfaac9eb9c7a0b44a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "322",
+      "dokumentnummer": "NOR40102074",
+      "hash": "sha256:c76b195d36f8dbc6d0ed0f823e7185d6611fd8f249f903216eebd1c6a735e641",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "323",
+      "dokumentnummer": "NOR40102075",
+      "hash": "sha256:246cdad19a08946b857e058e66fb9ca93781862616a28e2491e70acb513be1f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "324",
+      "dokumentnummer": "NOR40103540",
+      "hash": "sha256:4310a0cb6e62785a9dc045f9162273b949c8c0d66001ca33319d47a224577e01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "325",
+      "dokumentnummer": "NOR40104570",
+      "hash": "sha256:30546e3bffdfccd2184612a847ee38473cdc1bec92169d190e2662f2dc72a6c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "326",
+      "dokumentnummer": "NOR40110433",
+      "hash": "sha256:72b0dcd9584c29511eca3aaa91567d8599b5e242ece434986d8f8bfb885ee50b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "328",
+      "dokumentnummer": "NOR40114585",
+      "hash": "sha256:c69fdd55107d72ca1ab2f672eec4b21536414a9272472207c3da6f63d8d14d13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "329",
+      "dokumentnummer": "NOR40114586",
+      "hash": "sha256:3ba5c3f5bbdb66780e7708879456b1121c144673ad5e61caa58975b076504760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "330",
+      "dokumentnummer": "NOR40114587",
+      "hash": "sha256:1b56b0fc2a9cc42c64b838878448ec2674897034967faa9608c48df0f03795fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "331",
+      "dokumentnummer": "NOR40114560",
+      "hash": "sha256:f18992c3321f39f1a56444d3bcb01a3b781a66aa051187f583cdb780ae473e10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "332",
+      "dokumentnummer": "NOR40120909",
+      "hash": "sha256:722270194666676ac5e0ca7eac0699e000d7d1b8c7fe72cea46dc408bb6e9b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "333",
+      "dokumentnummer": "NOR40123465",
+      "hash": "sha256:3af516ef88cd50208d03bce077c5acd6cfbfe94283c103c9fcd13976652e14e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "334",
+      "dokumentnummer": "NOR40120911",
+      "hash": "sha256:6275e238b7cf51ff25d37f46a5cdfd90176eaa4ddf68e3731f887fd1b1f880ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "335",
+      "dokumentnummer": "NOR40120907",
+      "hash": "sha256:83e6a2e723c7c3668879ca30751e1bbd774aeb0939cdbef70d8b8681921d591c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "336",
+      "dokumentnummer": "NOR40120145",
+      "hash": "sha256:22ee5655faf9ef5baf686bcafcfd73d2c1b8ee782c354570bb220c7b152ade13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "337",
+      "dokumentnummer": "NOR40134331",
+      "hash": "sha256:ad1d39df3bb7e534418e5eb72cdd25697a1d64748b87c9036032cb76525595ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "338",
+      "dokumentnummer": "NOR40123283",
+      "hash": "sha256:3bd9c940293bb6550274680e1cf1927349deb5ea4386375e5ff405012fbbd2d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "340",
+      "dokumentnummer": "NOR40125255",
+      "hash": "sha256:3f27b900e2d486b92f7fbb35b701e0899a41b06bd31b2bdf7a3a221dbbf2ba0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "341",
+      "dokumentnummer": "NOR40130041",
+      "hash": "sha256:2c89794a4f5857ba6827be0cd031be6e8ffc92a4b2a4f57f6dc31b9d9eb92d3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "342",
+      "dokumentnummer": "NOR40134333",
+      "hash": "sha256:535a376ddbffa5fa34252b82e148ce15a570f45417e20cec414a8c1cd3814ced",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "343",
+      "dokumentnummer": "NOR40136869",
+      "hash": "sha256:e8ad8415f359490be0a61ef84dfc01304881f2af24a35b427f31abf0ea769c8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "344",
+      "dokumentnummer": "NOR40137696",
+      "hash": "sha256:8c32df9b101755d5fc943b7136861b32b0689c638193a274c8c15d68e4731f30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "345",
+      "dokumentnummer": "NOR40137697",
+      "hash": "sha256:9e558d07dde6981057a8ea7855ec70070eab64f0e071359e157cc951fae58a72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "346",
+      "dokumentnummer": "NOR40146889",
+      "hash": "sha256:af5b01f9a6290de2c5992b5e5f41939b42783337297ddfaa4b650ca14e746e2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "347",
+      "dokumentnummer": "NOR40146891",
+      "hash": "sha256:844b92c1657575f5c6056cad14b35b8bb5660865436f97deb004d923cc25c92f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "348",
+      "dokumentnummer": "NOR40146873",
+      "hash": "sha256:c6435578f90d445905e508040aec06ae737b19f9d6d30bf4710758a2a75cd3e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "349",
+      "dokumentnummer": "NOR40151898",
+      "hash": "sha256:4ce67c59a251c23650427476ccb087a216ea269b09ac67cc589a63ea89c595f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "350",
+      "dokumentnummer": "NOR40153350",
+      "hash": "sha256:e5e59280d83a2c056bad4fa6c1f862c136346eb85bcb47e2cd25938b6341e6ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "351",
+      "dokumentnummer": "NOR40150973",
+      "hash": "sha256:7b7b8d5604899155b699c3cfb948bd34570fb0c1d8d8218fd2906abaa5e5efce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "352",
+      "dokumentnummer": "NOR40151035",
+      "hash": "sha256:ddd7594403df920d62a4f60261fa7238d1878ef226fd7c94e1fd30e6d945b5d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "353",
+      "dokumentnummer": "NOR40154023",
+      "hash": "sha256:7a62d13d8dd8e675d09df583f829042cafc16f263eb20c73b99d390ff0be097d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "354",
+      "dokumentnummer": "NOR40161655",
+      "hash": "sha256:fae2a7ed2a43eded678a1ed228c583fd14fa29e570b41ebd2c72b079fd4b5396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "355",
+      "dokumentnummer": "NOR40164107",
+      "hash": "sha256:ed826cb5b9fa649f9a92abb684f7dcc5391f7e054b417499dfea05297e6bedbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "356",
+      "dokumentnummer": "NOR40167798",
+      "hash": "sha256:fefc0bdd71e63c5fb431c46f0331c8de1c27422c794465fff2ffa53e93fceaff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "357",
+      "dokumentnummer": "NOR40178476",
+      "hash": "sha256:aa30e148b9f1728c7cda20ffe9faf66e21446d3072a6f9ee9bc258815f534aea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "358",
+      "dokumentnummer": "NOR40174398",
+      "hash": "sha256:84507553df5aff58adf8b02887e613ce070f8b8d5269af1c3d44bbc3bead2ffb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "360",
+      "dokumentnummer": "NOR40174397",
+      "hash": "sha256:27f1dd362d1a43c8deac1866ab6d0e841a7e0cadd639c4e6e4d98df949f378e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "361",
+      "dokumentnummer": "NOR40176680",
+      "hash": "sha256:83c98bb687b2d2e4b11b49f84a2904a63bdac3bcefe2cd671c74818f8c9de404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "362",
+      "dokumentnummer": "NOR40178477",
+      "hash": "sha256:53394d8f309fb82618be816030bedd9c0eeb06fda3fb4f3d79ad8237ae57865a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "363",
+      "dokumentnummer": "NOR40178478",
+      "hash": "sha256:91e956e84921aec35e061e6b0365cad035c8bbe0f9a73293efc7aca4ca7986b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "364",
+      "dokumentnummer": "NOR40182371",
+      "hash": "sha256:74b35f45c3e979d81c54300d3a8aff856e744be0c132f3223f92f958b58f90e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "365",
+      "dokumentnummer": "NOR40190642",
+      "hash": "sha256:8ef65e49ac8bafea4fd6cadf5d1d9be8f09f55215201205b3155ddcf6df1700f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "365a",
+      "dokumentnummer": "NOR40191188",
+      "hash": "sha256:9b69137f1f860b7dd61583ed61699a9f36f951e467560cc70a4d763118bb5835",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "366",
+      "dokumentnummer": "NOR40190638",
+      "hash": "sha256:b64ef863ed6461f1c7877b5d841dae43ce7c3e1670129803f2a821ce4443c17e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "367",
+      "dokumentnummer": "NOR40196053",
+      "hash": "sha256:8f6272ae02457e3bc98530c77636c7e55dd1c468d5ec391f5d162f899cec4cc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "368",
+      "dokumentnummer": "NOR40196054",
+      "hash": "sha256:60c3ebe72ef03e96c69b810aa34f11e83797018ec94636b00346b126c33a54b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "369",
+      "dokumentnummer": "NOR40198581",
+      "hash": "sha256:c25294de2355980ec7678c1f8c63ef7cc6ccd5abf51d0aefd70ec65b56448091",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "370",
+      "dokumentnummer": "NOR40198582",
+      "hash": "sha256:cd4e430d42bfb20efaee2553d1e99fc777866f0e009c49673e2b8fe2b434ef8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "371",
+      "dokumentnummer": "NOR40204938",
+      "hash": "sha256:0640c7ecabe5f11820747885b2b1e7ac97468d6012c8c4dbc70601e5b9022a6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "372",
+      "dokumentnummer": "NOR40204939",
+      "hash": "sha256:1ff541c5e779febf9cbfc2afb62917f448c13e5f4da60d95750b9d5a6518f3b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "372a",
+      "dokumentnummer": "NOR40209625",
+      "hash": "sha256:bdb4db062fd9a1a179aa793263cf83779fa8a0f7267c6de310e4c53cafc4f03e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/UebergangSpaet.lean"
       ]
     }
   ],

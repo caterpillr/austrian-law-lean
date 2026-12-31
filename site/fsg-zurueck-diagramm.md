@@ -1,12 +1,12 @@
 # Mein Führerschein ist weg: Wann bekomme ich ihn zurück?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nach der Entziehung in Österreich gibt es den Führerschein nicht von selbst zurück. Der Baum folgt dem Führerscheingesetz (§§ 24 bis 30) in der Fassung seit dem 1. September 2026.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:fsg-zurueck|Entscheidungsbaum: Mein Führerschein ist weg: Wann bekomme ich ihn zurück? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

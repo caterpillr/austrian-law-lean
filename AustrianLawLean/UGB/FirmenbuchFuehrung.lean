@@ -59,7 +59,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 8 Abs 3 knüpft die Eintragungspflicht der Gesellschaft bürgerlichen Rechts daran, dass die Gesellschaft „den Schwellenwert des § 189“ überschreitet. Ob damit die Überschreitung im einzelnen Geschäftsjahr (700 000 Euro Umsatzerlöse) oder der Eintritt der Rechtsfolgen nach § 189 Abs 2 gemeint ist (mit Pufferjahr), sagt der Text nicht. Das Modell rechnet beide Lesarten und gibt `offen`, wo sie auseinandergehen (`gesbrEintragung`, `gesbr_lesarten_gehen_auseinander`).
+* § 8 Abs 3 knüpft die Eintragungspflicht der Gesellschaft bürgerlichen Rechts daran, dass die Gesellschaft „den Schwellenwert des § 189“ überschreitet. Ob damit die Überschreitung im einzelnen Geschäftsjahr (eine Million Euro Umsatzerlöse, für Geschäftsjahre vor 2027 700 000 Euro) oder der Eintritt der Rechtsfolgen nach § 189 Abs 2 gemeint ist (mit Pufferjahr), sagt der Text nicht. Das Modell rechnet beide Lesarten und gibt `offen`, wo sie auseinandergehen (`gesbrEintragung`, `gesbr_lesarten_gehen_auseinander`).
 * § 10 Abs 1b verlangt „zumindest einen Monat lang“ Abfragbarkeit. Der Text nennt den Endtag nicht; das Modell rechnet nach § 902 Abs 2 ABGB wie bei den übrigen Fristen des Pakets: Der Tag, der dem Aufnahmetag nach einem Monat entspricht, zählt noch dazu (`abfragbarkeitPflicht`, `abfragbarkeit_grenzen`); die Mindestdauer wird nicht verschoben.
 * § 10 Abs 2 Satz 1 („tunlichst innerhalb eines Zeitraumes von zwei Monaten“) nennt keine Regel für ein Ende an einem freien Tag. Das Modell rechnet das rechnerische Ende und das nach `Fristende.Regel.zivilrecht` verschobene und gibt dazwischen `offen` (`veroeffentlichungTunlich`, `tunlich_lesarten`). Das ist hier keine Handlungsfrist des Privatrechts, bei der das Rücken nach OGH 1 Ob 55/13i und RS0017550 feststeht, sondern eine Soll-Frist für die Veröffentlichung im Amtsblatt (Ordnungsfrist einer Stelle); ob Art 5 EuFrÜb für sie gilt, ist nicht entschieden, die zwei Lesarten bleiben (`endeBeiderLesarten`).
 * § 11 Abs 1 („in der Regel“) nennt die Ausnahmen nicht abschließend; das Modell gibt außerhalb von Abs 3 `offen`, wenn eine andere Vorschrift eine Ausnahme vorsehen könnte (`beglaubigungErforderlich`).
@@ -77,7 +77,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 **Annahmen:**
 * Tage sind Tagesnummern (`AVG.Fristen.Tag`), Datumsrechnung nach `Grundlagen.Datum`.
 * Die Regel für ein Fristende an einem freien Tag ist `Fristende.Regel.zivilrecht` mit dem Kalender des Aufrufers (`Fristende.argKalender`); die Norm nennt keine.
-* Der Schwellenwert des § 8 Abs 3 ist der des § 189 (`Rechnungslegung.schwelleCent`).
+* Der Schwellenwert des § 8 Abs 3 ist der des § 189 (`Rechnungslegung.schwelleCent`), und zwar der für das Geschäftsjahr der Umsatzerlöse.
 
 ## Mutationstest
 
@@ -85,6 +85,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 * Überlebende: `vollmachtForm`, je eines der drei Felder `selbstDurchNatuerlichePerson`, `mitEid`, `mitOnlineFormular` von `false` auf `true`: gleichwertig, weil `beglaubigungErforderlich` die Ausnahme nur bei allen drei zugleich gewährt (Abs 3). Der Mutant mit allen dreien bricht den Satz mit `vollmachtForm .nein = .beglaubigt`.
 * Satz ohne brechenden Mutanten: `marktueblich_voreinstellung_offen` (Zugriffsfunktion `hoechstsatzMarktueblichW`, Handmutant unten).
 * Definitionen ohne gültigen Mutanten: `endeBeiderLesarten` (Handmutant `Ende.aus nominal nominal`: GETÖTET durch `tunlich_lesarten`), `hoechstsatzMarktueblichW` (Handmutant Ergebnis immer `.offen`: GETÖTET durch `marktueblich_voreinstellung_offen`).
+
+`tools/mutiere.py` (30. Dezember 2026, nur `gesbrEintragung`): 13 Mutanten, 11 gültig, 11 getötet, 2 ungültig.
 
 ## Kundmachung auf EVI
 
@@ -161,13 +163,13 @@ inductive GesbrErgebnis where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 3: Mehrere Personen betreiben ein Unternehmen als Gesellschaft bürgerlichen Rechts und die Gesellschaft überschreitet den Schwellenwert des § 189.
-    Lesart A: Umsatzerlöse des Geschäftsjahres über der Schwelle (`Rechnungslegung.schwelleCent`); Lesart B: die Rechtsfolgen des § 189 treten ein
+    Lesart A: Umsatzerlöse des Geschäftsjahres, das am `gjBeginn` beginnt, über der Schwelle (`Rechnungslegung.schwelleCent`); Lesart B: die Rechtsfolgen des § 189 treten ein
     (`pflichtNach189`, mit Pufferjahr nach § 189 Abs 2). Beide gleich: Pflicht oder keine Pflicht; sonst `offen`. Eine Person allein ist keine „mehrere Personen“.
     @key p8/abs3 -/
-def gesbrEintragung (personen umsatzCent : Nat) (pflichtNach189 : Bool) : GesbrErgebnis :=
+def gesbrEintragung (gjBeginn : Datum) (personen umsatzCent : Nat) (pflichtNach189 : Bool) : GesbrErgebnis :=
   if personen < 2 then .keinePflichtNachAbs3
   else
-    let a := decide (Rechnungslegung.schwelleCent < umsatzCent)
+    let a := decide (Rechnungslegung.schwelleCent gjBeginn < umsatzCent)
     if a && pflichtNach189 then .pflicht
     else if !a && !pflichtNach189 then .keinePflichtNachAbs3
     else .offen
@@ -439,8 +441,10 @@ theorem einzelunternehmer_beispiele :
 /-- Überschreitet ein Einzelunternehmer (Z 3 des § 189) die Schwelle in zwei Jahren in Folge (Jahre 1 und 2), besteht im vierten Geschäftsjahr die Rechnungslegungspflicht
     und damit die Pflicht zur Eintragung (`Rechnungslegung.zwei_jahre_pflicht_im_vierten`); im dritten Jahr (Pufferjahr) nur das Recht. -/
 theorem eintragung_nach_schwellenueberschreitung :
-    einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 4)) = .pflicht ∧
-    einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 3)) = .berechtigt := by
+    (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 4).map
+      (fun p => einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer p)) = some .pflicht ∧
+    (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 3).map
+      (fun p => einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer p)) = some .berechtigt := by
   decide
 
 /-- Löschung auf Antrag: nur bei freiwilliger Eintragung und Antrag; bei Pflichteintragung oder ohne Antrag sagt § 8 Abs 1 Satz 3 nichts. -/
@@ -451,13 +455,14 @@ theorem loeschung_grenzen :
 /-- Gesellschaft bürgerlichen Rechts: Pflicht bei zwei Personen, Umsatz knapp über der Schwelle und Pflicht nach § 189; eine Person allein nicht; genau 700 000 Euro
     sind keine Überschreitung (Lesart A). -/
 theorem gesbr_beispiele :
-    gesbrEintragung 2 70000001 true = .pflicht ∧ gesbrEintragung 1 70000001 true = .keinePflichtNachAbs3 ∧
-    gesbrEintragung 2 70000000 false = .keinePflichtNachAbs3 ∧ gesbrEintragung 3 10000000 false = .keinePflichtNachAbs3 := by decide
+    gesbrEintragung ⟨2026, 1, 1⟩ 2 70000001 true = .pflicht ∧ gesbrEintragung ⟨2026, 1, 1⟩ 1 70000001 true = .keinePflichtNachAbs3 ∧
+    gesbrEintragung ⟨2026, 1, 1⟩ 2 70000000 false = .keinePflichtNachAbs3 ∧ gesbrEintragung ⟨2026, 1, 1⟩ 3 10000000 false = .keinePflichtNachAbs3 ∧
+    gesbrEintragung ⟨2027, 1, 1⟩ 2 100000001 true = .pflicht ∧ gesbrEintragung ⟨2027, 1, 1⟩ 2 100000000 false = .keinePflichtNachAbs3 := by decide
 
 /-- Die Lesarten gehen auseinander: Überschreitung im Geschäftsjahr ohne Rechtsfolgen nach § 189 Abs 2 (Pufferjahr) und umgekehrt (Pflicht dauert an, Umsatz
     im Jahr darunter). -/
 theorem gesbr_lesarten_gehen_auseinander :
-    gesbrEintragung 2 70000001 false = .offen ∧ gesbrEintragung 2 70000000 true = .offen := by decide
+    gesbrEintragung ⟨2026, 1, 1⟩ 2 70000001 false = .offen ∧ gesbrEintragung ⟨2026, 1, 1⟩ 2 70000000 true = .offen := by decide
 
 /-- Einsicht und Auszug für Hauptbuch und Urkundensammlung; für sonstige Teile schweigt § 9 (`none`, nicht `some false`). -/
 theorem einsicht_beispiele :

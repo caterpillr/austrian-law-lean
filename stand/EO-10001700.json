@@ -194,7 +194,8 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -212,7 +213,8 @@
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
         "AustrianLawLean/EO/Verfuegungsbewilligung391.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+        "AustrianLawLean/Fragen/Gewaltschutz.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ],
       "historisch": [
         "NOR12041163",
@@ -7484,7 +7486,8 @@
       "dateien": [
         "AustrianLawLean/EO/Kontenpfaendung422.lean",
         "AustrianLawLean/EO/Verfuegungsgericht387.lean",
-        "site/gerichte.md"
+        "site/gerichte.md",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -7758,12 +7761,15 @@
       "gesetzesnummer": "10001700",
       "art": "§",
       "nummer": "408",
-      "dokumentnummer": "NOR40187890",
-      "hash": "sha256:07927f1b4f69d5d383be5791a716af81960a08314a58dbabd1cada1c2e1d04b2",
+      "dokumentnummer": "NOR40283042",
+      "hash": "sha256:2316d787d1eb4a2e759f18e082b73e350766f30712b45cde27dda1bdba8f853f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/EO/Vollstreckbarerklaerung403.lean"
+      ],
+      "historisch": [
+        "NOR40187890"
       ]
     },
     {
@@ -8746,12 +8752,15 @@
       "gesetzesnummer": "10001700",
       "art": "§",
       "nummer": "480",
-      "dokumentnummer": "NOR40234010",
-      "hash": "sha256:5feb198799f5a073be177baff8cf5b72e84db277031f824b67056dc7df79c40d",
+      "dokumentnummer": "NOR40283043",
+      "hash": "sha256:d107556544c5cb9758d603d2e41957f4ccc42382ac18e168689ed84ea4d83154",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ],
+      "historisch": [
+        "NOR40234010"
       ]
     },
     {
@@ -9327,6 +9336,19 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/EO/Uebergang2000.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "507",
+      "dokumentnummer": "NOR40283044",
+      "hash": "sha256:f17e43cad5b17326cd220a0e20845e070295b56b065c4c3246be7b0ecdeb7984",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EO/Vollstreckbarerklaerung403.lean"
       ]
     }
   ],

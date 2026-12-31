@@ -1,10 +1,12 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Freiwilligenorganisationen, Freiwilligenpass, Berichte und Förderbeträge (§§ 2 bis 4b, 21, 27a FreiwG)
 
 Freiwilligengesetz (FreiwG), BGBl. I Nr. 17/2012, Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am
-25. Dezember 2026, CC BY 4.0. § 2 (`NOR40254758`), § 3 (`NOR40254759`), § 4 (`NOR40280199`, ab 1. 10. 2026),
+25. Dezember 2026 (§§ 21 und 27a zusätzlich die Fassung ab 1. Jänner 2027, BGBl. I Nr. 126/2026: § 21 `NOR40282478`, § 27a
+`NOR40282480`, gelesen am 30. Dezember 2026), CC BY 4.0. § 2 (`NOR40254758`), § 3 (`NOR40254759`), § 4 (`NOR40280199`, ab 1. 10. 2026),
 § 4a (`NOR40254796`), § 4b (`NOR40254797`), § 21 (`NOR40254775`), § 27a (`NOR40254800`). Frühere Fassungen,
 ebenfalls im RIS gelesen: § 3 (`NOR40137434`, bis 31. 8. 2023), § 4 (`NOR40137435`, bis 31. 8. 2023; `NOR40254760`, 1. 9. 2023 bis
 30. 9. 2026), § 21 (`NOR40137452`), § 27a (`NOR40176582`, 2016 und 2017; `NOR40198301`, ab 2018;
@@ -25,6 +27,10 @@ Zitate:
   Euro zur Verfügung.“
 * **§ 21 Satz 2 FreiwG:** „Der Bund stellt zur Unterstützung in der Durchführung, insbesondere bei der Leistung des
   Taschengeldes gemäß § 8 Abs. 4 Z 6, jährliche Zuwendungen in der Höhe von 4.500.000 € zur Verfügung.“
+* **§ 21 Satz 2 FreiwG ab 1. Jänner 2027:** „jährliche Zuwendungen in der Höhe von 4.500.000 € bis einschließlich 2028 sowie ab Inkrafttreten
+  der Verlängerung des Zivildienstes aufgrund § 1 Abs. 5 ZDG jährliche Zuwendungen in der Höhe von 6.750.000 € zur Verfügung.“
+* **§ 27a Abs 1 FreiwG ab 1. Jänner 2027:** „stellt der Bund für die Jahre 2027 und 2028 Zuwendungen in der Höhe von jeweils 3.450.000 € zur
+  Verfügung. Für das Jahr 2029 und die darauffolgenden Jahre stellt der Bund jährliche Zuwendungen in der Höhe von 3.900.000 € zur Verfügung.“
 * **§ 27a Abs 2 FreiwG:** „kann jährlich zusätzlich Mittel in der Höhe von maximal 100.000 € an anerkannte Träger
   für Aufwendungen für Informationsarbeit und für Bewusstseins- und Aufklärungsarbeit zur Aufarbeitung der
   Verbrechen des Nationalsozialismus gewähren.“
@@ -63,6 +69,8 @@ Abfragen in `FreiwG/Dienste.lean`. Keine Rechtsprechung gefunden.
 
 ## Befunde
 
+* **Ab 2029 ohne Verlängerung des Zivildienstes nennt § 21 keinen Betrag (`sozialjahr_betraege`).** Die 4,5 Millionen Euro stehen nur „bis
+  einschließlich 2028“, die 6,75 Millionen erst „ab Inkrafttreten der Verlängerung“; dazwischen schweigt der Text.
 * **Staatspreis ohne „jährlich“ (`staatspreis_nicht_mehr_jaehrlich`).** Bis 30. 9. 2026 ordnete § 4 Abs 4 eine
   jährliche Verleihung an; die Fassung ab 1. 10. 2026 nennt keinen Abstand.
 * **Auslandsdienste: 720 000, 1 200 000, 3 000 000 Euro (`auslandsdienst_betraege`).** 2016 und 2017 ging der
@@ -77,7 +85,7 @@ Abfragen in `FreiwG/Dienste.lean`. Keine Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 bis 4b, 21, 27a FreiwG | `fassungen_einig`, `auslandsdienst_betraege`, `pass_ende_am_nationalfeiertag`
+-- Modultabelle: §§ 2 bis 4b, 21, 27a FreiwG | `fassungen_einig`, `auslandsdienst_betraege`, `sozialjahr_betraege`, `pass_ende_am_nationalfeiertag`
 
 namespace AustrianLawLean.FreiwG.Organisation
 
@@ -267,15 +275,21 @@ inductive Posten where
   deriving DecidableEq, Repr
 
 /-- Der Betrag in Cent nach der am Tag geltenden Fassung; `none`: kein Betrag im Text. -/
-def zuwendungCent (p : Posten) (stichtag : Datum) : Option Nat :=
+def zuwendungCent (p : Posten) (stichtag : Datum) (verlaengerungAb : Option Datum) : Option Nat :=
   let ab2023 := Datum.le ⟨2023, 9, 1⟩ stichtag
   match p with
   | .kompetenzstelle => if ab2023 then some 30000000 else none
   | .freiwilligenzentren => if ab2023 then some 100000000 else none
-  | .sozialjahr => if ab2023 then some 450000000 else none
+  | .sozialjahr =>
+    if !ab2023 then none
+    else if Datum.lt stichtag ⟨2027, 1, 1⟩ then some 450000000
+    else if ZDG.Verlaengerung.verlaengert verlaengerungAb stichtag then some 675000000
+    else if stichtag.jahr ≤ 2028 then some 450000000 else none
   | .anerkennungsfonds => if ab2023 then some 50000000 else none
   | .auslandsdienst =>
-    if ab2023 then some 300000000
+    if Datum.le ⟨2029, 1, 1⟩ stichtag then some 390000000
+    else if Datum.le ⟨2027, 1, 1⟩ stichtag then some 345000000
+    else if ab2023 then some 300000000
     else if Datum.le ⟨2018, 1, 1⟩ stichtag then some 120000000
     else if Datum.le ⟨2016, 1, 1⟩ stichtag then some 72000000
     else none
@@ -283,20 +297,33 @@ def zuwendungCent (p : Posten) (stichtag : Datum) : Option Nat :=
 
 /-- **Satz (Auslandsdienste):** die drei Stufen an ihren Grenzen. -/
 theorem auslandsdienst_betraege :
-    zuwendungCent .auslandsdienst ⟨2015, 12, 31⟩ = none ∧
-    zuwendungCent .auslandsdienst ⟨2016, 1, 1⟩ = some 72000000 ∧
-    zuwendungCent .auslandsdienst ⟨2017, 12, 31⟩ = some 72000000 ∧
-    zuwendungCent .auslandsdienst ⟨2018, 1, 1⟩ = some 120000000 ∧
-    zuwendungCent .auslandsdienst ⟨2023, 8, 31⟩ = some 120000000 ∧
-    zuwendungCent .auslandsdienst ⟨2023, 9, 1⟩ = some 300000000 := by decide
+    zuwendungCent .auslandsdienst ⟨2015, 12, 31⟩ none = none ∧
+    zuwendungCent .auslandsdienst ⟨2016, 1, 1⟩ none = some 72000000 ∧
+    zuwendungCent .auslandsdienst ⟨2017, 12, 31⟩ none = some 72000000 ∧
+    zuwendungCent .auslandsdienst ⟨2018, 1, 1⟩ none = some 120000000 ∧
+    zuwendungCent .auslandsdienst ⟨2023, 8, 31⟩ none = some 120000000 ∧
+    zuwendungCent .auslandsdienst ⟨2023, 9, 1⟩ none = some 300000000 ∧
+    zuwendungCent .auslandsdienst ⟨2026, 12, 31⟩ none = some 300000000 ∧
+    zuwendungCent .auslandsdienst ⟨2027, 1, 1⟩ none = some 345000000 ∧
+    zuwendungCent .auslandsdienst ⟨2028, 12, 31⟩ none = some 345000000 ∧
+    zuwendungCent .auslandsdienst ⟨2029, 1, 1⟩ none = some 390000000 := by decide
 
 /-- Die übrigen Beträge heute und am Vortag der Novelle 2023. -/
 theorem betraege_2023 :
     [Posten.kompetenzstelle, .freiwilligenzentren, .sozialjahr, .anerkennungsfonds].map
-      (zuwendungCent · ⟨2023, 9, 1⟩) = [some 30000000, some 100000000, some 450000000, some 50000000] ∧
+      (zuwendungCent · ⟨2023, 9, 1⟩ none) = [some 30000000, some 100000000, some 450000000, some 50000000] ∧
     [Posten.kompetenzstelle, .freiwilligenzentren, .sozialjahr, .anerkennungsfonds].map
-      (zuwendungCent · ⟨2023, 8, 31⟩) = [none, none, none, none] ∧
-    zuwendungCent .aufklaerungHoechstens ⟨2017, 12, 31⟩ = none ∧
-    zuwendungCent .aufklaerungHoechstens ⟨2018, 1, 1⟩ = some 10000000 := by decide
+      (zuwendungCent · ⟨2023, 8, 31⟩ none) = [none, none, none, none] ∧
+    zuwendungCent .aufklaerungHoechstens ⟨2017, 12, 31⟩ none = none ∧
+    zuwendungCent .aufklaerungHoechstens ⟨2018, 1, 1⟩ none = some 10000000 := by decide
+
+/-- **Satz (Sozialjahr ab 2027):** 4,5 Millionen Euro bis 2028; mit Verlängerung des Zivildienstes 6,75 Millionen; ab 2029 ohne
+    Verlängerung nennt das Gesetz keinen Betrag. -/
+theorem sozialjahr_betraege :
+    zuwendungCent .sozialjahr ⟨2027, 1, 1⟩ none = some 450000000 ∧
+    zuwendungCent .sozialjahr ⟨2028, 12, 31⟩ none = some 450000000 ∧
+    zuwendungCent .sozialjahr ⟨2029, 1, 1⟩ none = none ∧
+    zuwendungCent .sozialjahr ⟨2029, 1, 1⟩ (some ⟨2029, 1, 1⟩) = some 675000000 ∧
+    zuwendungCent .sozialjahr ⟨2028, 12, 31⟩ (some ⟨2029, 1, 1⟩) = some 450000000 := by decide
 
 end AustrianLawLean.FreiwG.Organisation

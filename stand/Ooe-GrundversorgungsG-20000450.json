@@ -1,0 +1,119 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000450",
+  "indizes": [
+    "51 Sozialwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40017364",
+      "hash": "sha256:a2056c57a6c44b244336238b68acdafe54d76e6e4688188aad86d4c7702dc6c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40020559",
+      "hash": "sha256:21787078f143e5b4cbbef5f9fef2d1e0243bfeb1a2ea4bffdf08a7be325acc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40017731",
+      "hash": "sha256:b11f9f3a1f76b21cb57f2e860302f198a578ac03da33d4a85ff3d7879bf87d85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40017367",
+      "hash": "sha256:c4517d61bb059142daaabb7e16280e12f02fcde438bbbdffc03654b82ee6fd1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40014604",
+      "hash": "sha256:154690a440f668e6e1781c1534b59bbfd65a6a8ef69b238946472a11b68f7c3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40017368",
+      "hash": "sha256:724752a01be51afd52a0daa3c21811a0e0052988f916a33a28105dfda7f26663",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40017369",
+      "hash": "sha256:b9834c7acaa054786639158e742d9ead9525319673ca6398ba98bbcc605db374",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GrundversorgungsG",
+      "gesetzesnummer": "20000450",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOeGrvG/Gesetz.lean"
+      ],
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LOO30000455",
+      "ohne_normtext": "2026-12-29"
+    }
+  ]
+}

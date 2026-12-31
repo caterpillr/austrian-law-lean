@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Die österreichische Kleinunternehmer-Ausnahme braucht Umsatz, Gewinn und Vorgeschichte.** 2026 darf der Umsatz 55.000 Euro und der Gewinn 6.613,20 Euro nicht übersteigen; dazu kommt, dass in fünf Jahren höchstens zwölf Monate so versichert waren, das Regelpensionsalter erreicht ist oder man mindestens 57 ist und die Grenzen früher erfüllt hat. Zwischen 55.000 und 60.500 Euro Umsatz ist offen, ob die Toleranz der Umsatzsteuer gilt (§ 4 Abs 1 Z 7 GSVG).
+- **Wer sich in Österreich als Neue Selbständige zu spät meldet, ist ab Jahresbeginn versichert.** Überschreiten die Einkünfte die Grenze und fehlt die rechtzeitige Meldung, beginnt die Versicherung mit 1. Jänner dieses Jahres, außer ein späterer Beginn wird glaubhaft gemacht (§ 6 Abs 4 Z 1 GSVG).
+- **Ein Ruhen des Gewerbes wirkt höchstens 18 Monate zurück.** Meldet man es in Österreich später, gilt die Ausnahme von der Versicherung nur so weit zurück und nur, wenn in dieser Zeit keine Leistungen bezogen wurden (§ 4 Abs 1 Z 1 GSVG, so gelesen).

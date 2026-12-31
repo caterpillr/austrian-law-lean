@@ -1,0 +1,688 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000261",
+  "indizes": [
+    "7051 Bergführer, Schiführer"
+  ],
+  "normen": [
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40046070",
+      "hash": "sha256:6500bb39cf58fdb161f760445574f746991d4423e65f821b05ab01e98f9a91ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40046071",
+      "hash": "sha256:71b22a688e9ec7f58d6cd638e2898686a25c3f8b8732daa350b23f5f2bbc807e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ],
+      "historisch": [
+        "LTI40039589"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40046073",
+      "hash": "sha256:4e1902565a6c66cecbd9284e97376bb1f243023082d5e0627551f3ce3f766b2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Fragen/TirBSFG.lean",
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ],
+      "historisch": [
+        "LTI40037653",
+        "LTI40043242"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40046077",
+      "hash": "sha256:4ecfa603bde29739d2b94803697c0885d8092bf62d938c5fc3327bd337847d2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Fragen/TirBSFG.lean",
+        "AustrianLawLean/TirBSFG/Befugnis.lean",
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ],
+      "historisch": [
+        "LTI40036513"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LTI40046096",
+      "hash": "sha256:989723cfb82cb2277a43ce0647a9f2ff79edd68c63f6ca979151c9106cc86d94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40046079",
+      "hash": "sha256:1a4849582e1ba2c2d58bfc9c10697c2859c8de84dc91e8861193d5cdedcfe042",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean",
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ],
+      "historisch": [
+        "LTI40044665"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40046080",
+      "hash": "sha256:64661cdb8f828e741070befde7299780d89acbde9306a78e078e373b4c588f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40036523",
+      "hash": "sha256:ec48538d92dac3ddedbcf2999fe1579ed25fd91c61cc528a9002af83a7ab74de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40046081",
+      "hash": "sha256:2227fe36b57a524b2d289454e341bb553a30ab141c452c8848e90f9e0d80c5e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40046082",
+      "hash": "sha256:ce693134ab4564e37335730cd5a78bb7f33827bc7469b91a877fd2f4e7c9ffe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40044667",
+      "hash": "sha256:f056cac4871edbf4448c08475fc59a5fae6e055e1998bff893227a2b8aca5c24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ],
+      "historisch": [
+        "LTI40039590"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LTI40046085",
+      "hash": "sha256:475d271ac5d25e131690f1b4dce27005f71bd80c8cfe2d28114b251b6c9be4f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25c",
+      "dokumentnummer": "LTI40046086",
+      "hash": "sha256:349dfc969dd9e4c1b5c0c475025391434758a0800c087e0c8fa4d062292e6d20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25d",
+      "dokumentnummer": "LTI40046087",
+      "hash": "sha256:37cb15c8fab1f39b7fceaa71865014e79452611e6b1476d6d1bf3c8266d1bf39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25j",
+      "dokumentnummer": "LTI40046100",
+      "hash": "sha256:82619396f5c52d4bcb6662a295830b5b19209ba66f2d574ebbdc7e95e3ddcca2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean",
+        "AustrianLawLean/TirBSFG/Fortbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40053630",
+      "hash": "sha256:6814ca02c32edb16e7c51d179984f1114c2b0b2e667bbf96d86b14c631e89371",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40034891"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LTI40049900",
+      "hash": "sha256:fa53842ca96b3707f9f829e89567cf694aeaeb8957d865cf9772513a75770f7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40046095"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40046078",
+      "hash": "sha256:b757cac3d2f1767788ac5ddeb2e349c322c70c5ff73595a0b23a9163617ba530",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40051523",
+      "hash": "sha256:db7f30d9f1863bb62bbdae4a3f1a06312e1b9c52ea6d6e246879b63634ce8e37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40043243",
+      "hash": "sha256:b77dc1402b1f82e0ad090c96dd324b8460e0b9c1acde09cb549f8fd468c61d38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verleihung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40036527",
+      "hash": "sha256:fc60b4e6a1e03dd13a605ae8ada92921f695cd3b497a7a945cd094c29799bfff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40044666",
+      "hash": "sha256:1285d3563277eb8b7eaa0abc00e77c13bc5ea8c4b911b20720ea8b74ad3fa1d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40043244",
+      "hash": "sha256:63c0b8fe2fabebf5cbf483b78baea994b523ec078427a435fa16288d635265f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verleihung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40046083",
+      "hash": "sha256:eae8558bf72d7e399fdbf05ea1386d0b417842aa8e28cc01a0d4ee6e10b70849",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40046084",
+      "hash": "sha256:42603b2bafc9d36451c82e144ce02f7db1344e7859c0eae16265a93007648ffa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "LTI40043245",
+      "hash": "sha256:0ab527281c7e448f3fe1ccacb5bfef587594a7750fec25e293141dc5bb40d441",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verleihung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25e",
+      "dokumentnummer": "LTI40046088",
+      "hash": "sha256:a59f4d5c66d44ee727371b4b0e7cee09c7e6cff794d16ac53f2d0fc8ab3d3e24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25f",
+      "dokumentnummer": "LTI40046089",
+      "hash": "sha256:8ccc5242717883b725a88a467a77841e57c5687f7e482ba75b3643e14c4a0d80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25g",
+      "dokumentnummer": "LTI40046097",
+      "hash": "sha256:fce6496fddb9721e7622d01633f58d1540e265766e73ce95b8c9c1466d04d759",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25h",
+      "dokumentnummer": "LTI40046098",
+      "hash": "sha256:2f181a929dd2087612be937777993183b24fe16a0bf18fe71af0c513c1a8182d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25i",
+      "dokumentnummer": "LTI40046099",
+      "hash": "sha256:8b079199bd5e39b73a8a17fd0ac337e7d26730680624fc8f59355d02c32760f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25k",
+      "dokumentnummer": "LTI40046101",
+      "hash": "sha256:7939a67a12e5c27c0d49f3fbe49ab1994b3c4e1f9e2aede649082a5517cb75c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Aufsichtsorgane.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25l",
+      "dokumentnummer": "LTI40049898",
+      "hash": "sha256:1618821aaffc3f2b320608149439941898c30e1e5a83135952664e9c73bdc7ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Aufsichtsorgane.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ],
+      "historisch": [
+        "LTI40046102"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25m",
+      "dokumentnummer": "LTI40046103",
+      "hash": "sha256:3bf84350928fef9c3dfd6895c85c76b9775b2b6db4a854b70eba07272207c96d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Aufsichtsorgane.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25n",
+      "dokumentnummer": "LTI40046104",
+      "hash": "sha256:4adbdfd5aa935ed08dfc708756c8c1577af293a46f88b296dbd23af62089831e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Aufsichtsorgane.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40046090",
+      "hash": "sha256:8d2f2ddbf08ad746d435d2c6307dc5296851b2fac530433a459db0358ada1e1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40046092",
+      "hash": "sha256:c7a1663a612510e328b84bd55bd1c6517b4af2c979186e965ccfaf7060a75401",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40051524",
+      "hash": "sha256:6e6c5be77372b44447f4adb08f296fadd0b6c1266ac0da1137afc8a4b17e818c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verband.lean",
+        "AustrianLawLean/TirBSFG/Aufsicht.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40034890",
+      "hash": "sha256:7565b706f3f526a79599db0accde486f44107b67e751c122d4c9a08dd6ab1110",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40029012",
+      "hash": "sha256:9701aa26bf0611ded35bd7be7d4a59ef7ad2cac4d2876da86cf690de3c8c9bed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40029013",
+      "hash": "sha256:db2debf28a527c9f1124122b3c9ca776fea389483bc4336750822514470b1604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40029016",
+      "hash": "sha256:bfaaa79c739b3908210edf613a20594b4b35c727d96fed9f351f8a856f9d4f60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Aufsicht.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LTI40053631",
+      "hash": "sha256:65b53f2949f04a0bcfb0ae7d3588a4961dd4a2f77fe20363bf23ed6e348cd5a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Verleihung.lean",
+        "AustrianLawLean/Fragen/BergsportTirolAusbildung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BergsportführerG Tir 1998 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BergsportführerG Tir 1998 §13",
+      "gericht": "Vwgh",
+      "land": "Tirol",
+      "gesetzesnummer": "10000261",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnisse.lean"
+      ]
+    }
+  ]
+}

@@ -959,6 +959,201 @@
       "dateien": [
         "AustrianLawLean/KOVG/Leistungsbeginn.lean"
       ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12113128",
+      "hash": "sha256:793bfb5913292783c15daa8bc7fe2904804b96b6d08160559a0b0d7702997d87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40035571",
+      "hash": "sha256:a247c20015df2728851b58584c0a277401278956e2cc0c9aa614e44e74e83352",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40210393",
+      "hash": "sha256:7d68f903ca8f17abb4d08620a4b625be1ff6c6eedb6f0e02ab8c7ce1d1b93b43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40019701",
+      "hash": "sha256:d71d1feba8396ada540feb03b577dfe0eba16165fbddf8b20837cb422e6ddb87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "NOR40019702",
+      "hash": "sha256:b644a3929dca08259a83532a65244e1579d1081aa027ef6c91a8a8f02da45c26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12113132",
+      "hash": "sha256:d15330f0c49023598fa72944c9f3e21560066d6d0116af6255f8a510b62c7724",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40019703",
+      "hash": "sha256:63ae23649e80fb29f4e29ba0f030e289caa08838727b7682965bf45e0c198408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40210394",
+      "hash": "sha256:b53db89c339da7638bd809bfe82df6b2f98cf1840e3db0f89749a657e04dd025",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40035572",
+      "hash": "sha256:d2ec124c84edbf5a6c72bed96e17c6ba8bba3084815d7342a511356364f58761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40035575",
+      "hash": "sha256:f933c749654810b93a64af250d8f5479f5823cb79533b8b2f96e3b83d73644e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12094354",
+      "hash": "sha256:ff40426e8fbd98f7f547e6f8d6068f95b4d9dc27008cc746a63a2ff8dedf8ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40210395",
+      "hash": "sha256:71273973f927cb7228b86169d19bfc7de0ea2c7af27582a78b9c223abd46a690",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40035573",
+      "hash": "sha256:fca45b81a4ed03e3ec5f6a24f7a90b1433b1ab7e5395f1ae4075d4e682278b5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12105996",
+      "hash": "sha256:1c8ecf6c937f58c643152444ae9ed02b0aed6a82426ddd3c166a914125e4db11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Orthopaedie.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12094340",
+      "hash": "sha256:a0ec3117b828d8094ef067164359cf8a7c675a4e6bc070b3dfbdd286d7729add",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KOVG/Orthopaedie.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1080,6 +1275,46 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Heilfuersorge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Ruhen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Orthopaedie.lean"
       ]
     }
   ]

@@ -51,6 +51,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/Scheidung.lean"
       ]
     },
@@ -64,6 +65,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/Scheidung.lean"
       ]
     },
@@ -77,6 +79,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/Scheidung.lean"
       ]
     },
@@ -90,6 +93,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/Scheidung.lean"
       ]
     },
@@ -117,7 +121,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/EheG/Aufteilung.lean"
+        "AustrianLawLean/EheG/Aufteilung.lean",
+        "AustrianLawLean/EheG/DiagrammTrennung.lean"
       ]
     },
     {
@@ -133,7 +138,8 @@
         "NOR12024823"
       ],
       "dateien": [
-        "AustrianLawLean/EheG/Aufteilung.lean"
+        "AustrianLawLean/EheG/Aufteilung.lean",
+        "AustrianLawLean/EheG/DiagrammTrennung.lean"
       ]
     },
     {
@@ -173,7 +179,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Ehewohnung382j.lean",
-        "AustrianLawLean/EheG/Aufteilung.lean"
+        "AustrianLawLean/EheG/Aufteilung.lean",
+        "AustrianLawLean/EheG/DiagrammTrennung.lean"
       ]
     },
     {
@@ -695,6 +702,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/ScheidungsrechtAusschluss.lean"
       ]
     },
@@ -738,6 +746,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/UnterhaltGrundsatz.lean"
       ]
     },
@@ -793,6 +802,7 @@
         "NOR12024808"
       ],
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/UnterhaltBemessung.lean",
         "AustrianLawLean/EheG/Unterhaltsleistung.lean"
       ]
@@ -807,6 +817,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/UnterhaltUnabhaengig.lean"
       ]
     },
@@ -836,6 +847,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/UnterhaltAndereGruende.lean"
       ],
       "historisch": [
@@ -1183,6 +1195,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/EheG/DiagrammTrennung.lean",
         "AustrianLawLean/EheG/Kredithaftung.lean"
       ],
       "historisch": [

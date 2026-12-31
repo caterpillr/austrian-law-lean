@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Grunderwerbsteuer: Freibeträge für Betriebsübergaben und land- und forstwirtschaftliche Grundstücke (GrEStG § 3 Abs 1 Z 2 und 2a)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 3 (`NOR40269927`), § 18
-(`NOR40273550`). Ältere Fassungen des § 3: 2016 (`NOR40178349`), 2020 (`NOR40218868`), 2024 (`NOR40254509`). Die Wortlaute der Z 2 und 2a gelten in
+(`NOR40282691`). Ältere Fassungen des § 3: 2016 (`NOR40178349`), 2020 (`NOR40218868`), 2024 (`NOR40254509`). Die Wortlaute der Z 2 und 2a gelten in
 der hier gerechneten Form ab den ab 1. Jänner 2016 verwirklichten Erwerben oder bei Tod des Erblassers ab diesem Tag (§ 18 Abs 2p).
 
 Zitate:

@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Sie betreiben in der Steiermark eine Hebeanlage, etwa einen Aufzug. | Behörde | Pflicht: die betraute Inspektionsstelle anzeigen. Zeigen Sie binnen sechs Monaten nach der ersten positiven Abnahmeprüfung keine an, betraut die Behörde auf Ihre Kosten eine. | Betreiberin oder Betreiber | [§ 8 Abs 2 Stmk. Hebeanlagengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40019641/LST40019641.html) · [Modell](AustrianLawLean/StmkHebAG/Pruefintervalle.lean) |

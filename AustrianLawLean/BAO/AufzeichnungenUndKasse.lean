@@ -13,7 +13,7 @@ Fassung: RIS 20.12.2026, BAO § 131 (NOR40274681), § 131b (NOR40186000), § 132
 § 6 BarUV (Auszug): „Betriebe sind hinsichtlich ihrer Umsätze,“ … „von der Registrierkassenpflicht nach § 131b BAO ausgenommen.“ Dazwischen stehen die Voraussetzungen: keine Gegenleistung durch Bezahlung mit Bargeld unmittelbar an den Leistungserbringer und im Wege einer Online-Plattform abgeschlossene Vereinbarungen.
 
 Weitere Rechtsgrundlagen (nur die genannten Absätze, keine Vollabdeckung dieser Paragraphen):
-* BAO § 323 (NOR40279883): Abs 45 Satz 3 (nur im Text zitiert, ohne Stellenschlüssel: die Übergangsparagraphen § 323 BAO und § 28 UStG haben je mehrere hundert Sätze)
+* BAO § 323 (NOR40279883, Abs 45 Satz 3 seit BGBl. I Nr. 129/2026, Art 13 Z 23 lit a: 1. Jänner 2029 statt 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht) (nur im Text zitiert, ohne Stellenschlüssel: die Übergangsparagraphen § 323 BAO und § 28 UStG haben je mehrere hundert Sätze)
 * UGB § 190 (NOR40279622): Abs 4 (Veränderungen, siehe `UGB.BuchfuehrungInventar`)
 * UStG 1994 § 18 (NOR40263529): Abs 10 bis 12, § 28 (NOR40279898): Abs 47 Z 1 (ebenfalls nur im Text zitiert)
 
@@ -38,7 +38,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 
 * **Die Eintragungsfrist ist keine feste Tageszahl (`eintragungsende_grenzfaelle`, `eintragungsfrist_laenge`):** Sie endet für April am 14. Juni, für Februar am 12. April (2026), für das erste Quartal am 15. Mai, nicht jeweils am 15. des übernächsten Monats. Sie ist zwischen 43 und 46 Tagen nach dem Monats- bzw. Quartalsende lang.
 * **BAO- und UGB-Verfahren sind getrennt (`ugbVerfahren_haelt_keinenBaoBezug`):** Ein anhängiges Verfahren nach § 212 UGB verlängert die Aufbewahrung nach § 132 BAO nicht und umgekehrt; das Modul fragt beide Voraussetzungen einzeln.
-* **Altautomaten (`altautomat_nicht_vor_2027`):** Für vor dem 1. Jänner 2016 in Betrieb genommene Automaten, die den Anforderungen der §§ 131b und 132a BAO nicht entsprechen, beginnen Kassen- und Belegpflicht frühestens am 1. Jänner 2027 (§ 323 Abs 45 Satz 3 BAO); das Modul schiebt den Beginn auf diesen Tag, wenn die allgemeine Rechnung früher läge.
+* **Altautomaten (`altautomat_nicht_vor_2029`):** Für vor dem 1. Jänner 2016 in Betrieb genommene Automaten, die den Anforderungen der §§ 131b und 132a BAO nicht entsprechen, beginnen Kassen- und Belegpflicht frühestens am 1. Jänner 2029 (§ 323 Abs 45 Satz 3 BAO; bis BGBl. I Nr. 129/2026: 1. Jänner 2027); das Modul schiebt den Beginn auf diesen Tag, wenn die allgemeine Rechnung früher läge.
 * **Erleichterung und Online-Ausnahme sind hinreichende Gründe (`erleichterung_nur_bis_45000`, `onlineAusnahme_nur_ohne_direktbargeld`):** Fehlen die Voraussetzungen, sagen §§ 1 bis 6 BarUV nichts; das Ergebnis ist `nichtGeregelt`, nicht ‚nicht ausgenommen‘.
 * **Strafen (`plattformStrafe_nur_bei_vorsatz_oder_grobFahrl`, `verfaelschung_nur_bei_vorsatz`):** Eine Obergrenze gibt es nur bei Vorsatz (§ 51a) bzw. bei Vorsatz oder grober Fahrlässigkeit (§ 49d); einfache Fahrlässigkeit ist kein Tatbestand.
 
@@ -98,7 +98,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 @nicht-modelliert 20009267/p9/abs1/satz1-2: Inkrafttreten der Verordnung und Außerkrafttreten der Barbewegungs-VO: Fassung vor 2016 nicht modelliert.
 @nicht-modelliert 20009267/p9/abs3-5: Inkrafttreten späterer Fassungen: keine Rechenregel.
 -/
--- Modultabelle: Aufbewahrung, Kassen und Aufzeichnungspflichten | `verfahren_haelt_baoBezug`, `ugbVerfahren_haelt_keinenBaoBezug`, `grundstueck_ohneFristbeginn_offen`, `datentraeger_verschaerft`, `eintragungsende_grenzfaelle`, `eintragungsfrist_laenge`, `altautomat_nicht_vor_2027`, `erleichterung_nur_bis_45000`, `onlineAusnahme_nur_ohne_direktbargeld`, `protokoll_braucht_export_ab_2017`, `verfahren_haelt_plattform`, `plattformStrafe_nur_bei_vorsatz_oder_grobFahrl`, `verfaelschung_nur_bei_vorsatz`
+-- Modultabelle: Aufbewahrung, Kassen und Aufzeichnungspflichten | `verfahren_haelt_baoBezug`, `ugbVerfahren_haelt_keinenBaoBezug`, `grundstueck_ohneFristbeginn_offen`, `datentraeger_verschaerft`, `eintragungsende_grenzfaelle`, `eintragungsfrist_laenge`, `altautomat_nicht_vor_2029`, `erleichterung_nur_bis_45000`, `onlineAusnahme_nur_ohne_direktbargeld`, `protokoll_braucht_export_ab_2017`, `verfahren_haelt_plattform`, `plattformStrafe_nur_bei_vorsatz_oder_grobFahrl`, `verfaelschung_nur_bei_vorsatz`
 
 namespace AustrianLawLean.BAO.AufzeichnungenUndKasse
 open AustrianLawLean.Grundlagen
@@ -278,7 +278,7 @@ inductive Zugang where
   /-- Nur die Registrierkassenpflicht entfällt (§ 5 BarUV Fahrausweisautomaten, § 6 BarUV Online-Plattform); die Belegerteilung bleibt. -/
   | nurKasseBefreit
   /-- Vor dem 1. Jänner 2016 in Betrieb genommene Warenausgabe- und Dienstleistungsautomaten, die §§ 131b und 132a BAO nicht entsprechen: die Pflichten gelten frühestens ab
-      1. Jänner 2027 (§ 323 Abs 45 Satz 3 BAO). -/
+      1. Jänner 2029 (§ 323 Abs 45 Satz 3 BAO). -/
   | altautomatVor2016
   /-- Umsätze nach § 2 BarUV: Die Pflichten beginnen erst, wenn die Jahresumsatzgrenze von 45 000 Euro überschritten ist (§ 2 Abs 2 BarUV). -/
   | aufschub
@@ -325,11 +325,11 @@ inductive Ausgang where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Der Beginn der Pflicht, aber nicht vor dem 1. Jänner 2027 (Altautomaten, § 323 Abs 45 Satz 3 BAO). -/
-def Start.fruehestens2027 : Start → Start
+/-- Der Beginn der Pflicht, aber nicht vor dem 1. Jänner 2029 (Altautomaten, § 323 Abs 45 Satz 3 BAO). -/
+def Start.fruehestens2029 : Start → Start
   | .keine => .keine
-  | .unmittelbar => .abMonat 2027 1
-  | .abMonat j m => if j * 12 + m < 2027 * 12 + 1 then .abMonat 2027 1 else .abMonat j m
+  | .unmittelbar => .abMonat 2029 1
+  | .abMonat j m => if j * 12 + m < 2029 * 12 + 1 then .abMonat 2029 1 else .abMonat j m
 
 /-- Beginn der Pflichten, wenn die Grenzen im Voranmeldungszeitraum des Jahres erstmals überschritten wurden (Eingaben: Jahresumsatz und Barumsatz in Cent
     bis zum Ablauf dieses Zeitraums). Die Kassenpflicht besteht ab einem Jahresumsatz von 15 000 Euro, sofern die Barumsätze 7 500 Euro überschreiten (§ 131b Abs 1 Z 2),
@@ -350,29 +350,29 @@ def erstmalig (jahr : Nat) (z : Zeitraum) (umsatz bar : Nat) (art : Zugang) : Au
       | .erleichtert => .pflichten ⟨.keine, .keine⟩
       | .nurKasseBefreit => .pflichten ⟨.keine, .unmittelbar⟩
       | .altautomatVor2016 =>
-        .pflichten ⟨(if kasseErreicht then ab else Start.keine).fruehestens2027, Start.unmittelbar.fruehestens2027⟩
+        .pflichten ⟨(if kasseErreicht then ab else Start.keine).fruehestens2029, Start.unmittelbar.fruehestens2029⟩
       | .aufschub =>
         if 4500000 < umsatz then .pflichten ⟨(if 750000 < bar then ab else Start.keine), ab⟩
         else .pflichten ⟨.keine, .keine⟩
       | .normal => .pflichten ⟨if kasseErreicht then ab else Start.keine, .unmittelbar⟩
 
-private theorem fruehestens2027_spaet (s : Start) :
-    s.fruehestens2027 = .keine ∨ ∃ j m, s.fruehestens2027 = .abMonat j m ∧ 2027 * 12 + 1 ≤ j * 12 + m := by
+private theorem fruehestens2029_spaet (s : Start) :
+    s.fruehestens2029 = .keine ∨ ∃ j m, s.fruehestens2029 = .abMonat j m ∧ 2029 * 12 + 1 ≤ j * 12 + m := by
   cases s with
   | keine => exact Or.inl rfl
-  | unmittelbar => exact Or.inr ⟨2027, 1, rfl, by omega⟩
+  | unmittelbar => exact Or.inr ⟨2029, 1, rfl, by omega⟩
   | abMonat j m =>
     right
-    unfold Start.fruehestens2027
-    by_cases hc : j * 12 + m < 2027 * 12 + 1
-    · exact ⟨2027, 1, by simp [hc], by omega⟩
+    unfold Start.fruehestens2029
+    by_cases hc : j * 12 + m < 2029 * 12 + 1
+    · exact ⟨2029, 1, by simp [hc], by omega⟩
     · exact ⟨j, m, by simp [hc], by omega⟩
 
-/-- **Satz (Grenzfall):** Altautomaten haben nie vor dem 1. Jänner 2027 eine Pflicht: Die Belegpflicht beginnt am 1. Jänner 2027, die Kassenpflicht entfällt oder beginnt am 1. Jänner 2027 oder später. -/
-theorem altautomat_nicht_vor_2027 (jahr : Nat) (z : Zeitraum) (umsatz bar : Nat) (p : Pflichten)
+/-- **Satz (Grenzfall):** Altautomaten haben nie vor dem 1. Jänner 2029 eine Pflicht: Die Belegpflicht beginnt am 1. Jänner 2029, die Kassenpflicht entfällt oder beginnt am 1. Jänner 2029 oder später. -/
+theorem altautomat_nicht_vor_2029 (jahr : Nat) (z : Zeitraum) (umsatz bar : Nat) (p : Pflichten)
     (h : erstmalig jahr z umsatz bar .altautomatVor2016 = .pflichten p) :
-    p.belegBeiBarzahlung = .abMonat 2027 1 ∧
-    (p.kasse = .keine ∨ ∃ j m, p.kasse = .abMonat j m ∧ 2027 * 12 + 1 ≤ j * 12 + m) := by
+    p.belegBeiBarzahlung = .abMonat 2029 1 ∧
+    (p.kasse = .keine ∨ ∃ j m, p.kasse = .abMonat j m ∧ 2029 * 12 + 1 ≤ j * 12 + m) := by
   unfold erstmalig at h
   cases hz : z.endeMonat with
   | none => simp [hz] at h
@@ -385,7 +385,7 @@ theorem altautomat_nicht_vor_2027 (jahr : Nat) (z : Zeitraum) (umsatz bar : Nat)
       · simp only [h1, h2, ite_false] at h
         simp only [Ausgang.pflichten.injEq] at h
         subst h
-        exact ⟨rfl, fruehestens2027_spaet _⟩
+        exact ⟨rfl, fruehestens2029_spaet _⟩
 
 example : erstmalig 2026 (.quartal 3) 1500000 750000 .normal = .pflichten ⟨.keine, .unmittelbar⟩ ∧
     erstmalig 2026 (.quartal 3) 1500000 750001 .normal = .pflichten ⟨.abMonat 2027 1, .unmittelbar⟩ ∧
@@ -406,12 +406,13 @@ example : erstmalig 2026 (.quartal 3) 1500000 750000 .normal = .pflichten ⟨.ke
     erstmalig 2015 (.monat 3) 1500000 750001 .normal = .vorInkrafttreten ∧
     erstmalig 2016 (.monat 3) 1500000 750001 .normal = .pflichten ⟨.abMonat 2016 7, .unmittelbar⟩ := by decide
 
-/-- Altautomaten: Die allgemeine Rechnung gäbe für das zweite Quartal 2026 den 1. Oktober 2026, die Übergangsfrist schiebt auf den 1. Jänner 2027; ab 2027 gilt die
-    allgemeine Rechnung. Die Belegpflicht beginnt am 1. Jänner 2027. -/
-example : erstmalig 2026 (.quartal 2) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2027 1, .abMonat 2027 1⟩ ∧
-    erstmalig 2026 (.quartal 4) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2027 4, .abMonat 2027 1⟩ ∧
-    erstmalig 2026 (.quartal 2) 1500000 750000 .altautomatVor2016 = .pflichten ⟨.keine, .abMonat 2027 1⟩ ∧
-    erstmalig 2027 (.quartal 2) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2027 10, .abMonat 2027 1⟩ := by decide
+/-- Altautomaten: Die allgemeine Rechnung gäbe für das zweite Quartal 2028 den 1. Oktober 2028, die Übergangsfrist schiebt auf den 1. Jänner 2029; ab 2029 gilt die
+    allgemeine Rechnung. Die Belegpflicht beginnt am 1. Jänner 2029. -/
+example : erstmalig 2028 (.quartal 2) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2029 1, .abMonat 2029 1⟩ ∧
+    erstmalig 2028 (.quartal 4) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2029 4, .abMonat 2029 1⟩ ∧
+    erstmalig 2028 (.quartal 2) 1500000 750000 .altautomatVor2016 = .pflichten ⟨.keine, .abMonat 2029 1⟩ ∧
+    erstmalig 2029 (.quartal 2) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2029 10, .abMonat 2029 1⟩ ∧
+    erstmalig 2026 (.quartal 2) 1500000 750001 .altautomatVor2016 = .pflichten ⟨.abMonat 2029 1, .abMonat 2029 1⟩ := by decide
 
 /-! ## Erleichterungen und Ausnahmen (§ 131 Abs 4 BAO, BarUV) -/
 

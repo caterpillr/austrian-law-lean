@@ -1,0 +1,2 @@
+## Zwang durch Behörden
+| Großer Schlachtbetrieb: angemeldete Schlachtung fällt aus, ein Untersuchungsplatz, Werktag tagsüber | 66,70 € | 68,80 € | [§ 2](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247761/NOR40247761.html), [§ 5 LMSVG-KoGeV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247762/NOR40247762.html), Kundmachung des Ministeriums · [Modell](AustrianLawLean/LMSVG/Kontrollgebuehren.lean) |

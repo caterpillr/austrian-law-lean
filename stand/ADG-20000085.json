@@ -1,0 +1,88 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000085",
+  "indizes": [
+    "09 Sonstiges"
+  ],
+  "normen": [
+    {
+      "kurz": "ADG",
+      "gesetzesnummer": "20000085",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40043474",
+      "hash": "sha256:7bef84cc1976dc4206899852cb3f93cac3627fd73d4384f25d8f5d4b1920bb08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgADG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LVB40027556"
+      ]
+    },
+    {
+      "kurz": "ADG",
+      "gesetzesnummer": "20000085",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40043476",
+      "hash": "sha256:13aec4dcf39f167bebfed680a58ae6e2c178f281620fd89deaea61f8e2b22535",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgADG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LVB40027558"
+      ]
+    },
+    {
+      "kurz": "ADG",
+      "gesetzesnummer": "20000085",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40043481",
+      "hash": "sha256:6acfba13362530c69df6ffe4a0745f60d6b7c55df7f95c96a42a3d5c8108a8a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgADG/Entschaedigung.lean"
+      ],
+      "notiz": "nur Verfahren (Hemmung) genannt"
+    },
+    {
+      "kurz": "ADG",
+      "gesetzesnummer": "20000085",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40027564",
+      "hash": "sha256:28c88fd8ee84c1790d1475f0ebfd9d3ee03bac2e8482dbb08d5fc1c78d30bbb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgADG/Entschaedigung.lean"
+      ],
+      "notiz": "nur Strafen genannt, nicht modelliert"
+    },
+    {
+      "kurz": "ADG",
+      "gesetzesnummer": "20000085",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40027565",
+      "hash": "sha256:77b4452ad0470828e5a0fce65c3bac71ec35e4516712c58bcf167892ce415457",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgADG/Entschaedigung.lean"
+      ],
+      "notiz": "nur Inkrafttreten genannt"
+    }
+  ]
+}

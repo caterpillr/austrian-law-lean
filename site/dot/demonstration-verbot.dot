@@ -1,0 +1,22 @@
+digraph "Demonstration: Verbot und Leitung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: Verbot und Leitung"; labelloc=t; fontname="Helvetica";
+  "bescheid" [label="Haben Sie schon einen\nBescheid, der die\nVersammlung untersagt?", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristWochen", tooltip="Haben Sie schon einen Bescheid, der die Versammlung untersagt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154784/NOR40154784.html", fillcolor="#dbe9f7"];
+  "auslaender" [label="Ist Veranstalter, ein Leiter oder\nOrdner nicht Österreicher, und\ngeht es um öffentliche Fragen?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph8", tooltip="Ist Veranstalter, ein Leiter oder Ordner nicht Österreicher, und geht es um öffentliche Fragen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004658/NOR12004658.html", fillcolor="#f2f2f2"];
+  "eu" [label="Sind diese Nicht-Österreicher\nalle Bürger eines EU-Staates?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph8", tooltip="Sind diese Nicht-Österreicher alle Bürger eines EU-Staates?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004658/NOR12004658.html", fillcolor="#f2f2f2"];
+  "v-bescheid" [label="Binnen 4 Wochen ab Zustellung\nBeschwerde ans Landesver-\nwaltungsgericht, auch nach\ndem Termin. Nicht abhalten,\nbevor Sie geklärt haben, ob\ndas Verbot vorläufig gilt.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristWochen", tooltip="Binnen 4 Wochen ab Zustellung Beschwerde ans Landesver- waltungsgericht, auch nach dem Termin. Nicht abhalten, bevor Sie geklärt haben, ob das Verbot vorläufig gilt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154784/NOR40154784.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-eu" [label="Offen: Nicht sicher, ob das\nVerbot trifft (für EU-Bürger\nhier nicht untersucht).\nVorher Rat holen, oder alle\ndiese Aufgaben Österreichern\ngeben.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph8", tooltip="Offen: Nicht sicher, ob das Verbot trifft (für EU-Bürger hier nicht untersucht). Vorher Rat holen, oder alle diese Aufgaben Österreichern geben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004658/NOR12004658.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-auslaender" [label="Als Veranstalter, Ordner\noder Leiter nicht zulässig;\nbloßes Teilnehmen ist nicht\nerfasst. Mit Österreichern\nin allen diesen Aufgaben neu\nprüfen.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph8", tooltip="Als Veranstalter, Ordner oder Leiter nicht zulässig; bloßes Teilnehmen ist nicht erfasst. Mit Österreichern in allen diesen Aufgaben neu prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004658/NOR12004658.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-weiter" [label="Weiter mit Bild 4:\nOrt und Zeit.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7", tooltip="Weiter mit Bild 4: Ort und Zeit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006856/NOR12006856.html", fillcolor="#d0d0d0", peripheries=2];
+  "bescheid" -> "v-bescheid" [label="ja"];
+  "bescheid" -> "auslaender" [label="nein"];
+  "auslaender" -> "eu" [label="ja"];
+  "eu" -> "v-eu" [label="ja"];
+  "eu" -> "v-auslaender" [label="nein"];
+  "eu" -> "v-eu" [label="unklar"];
+  "auslaender" -> "v-weiter" [label="nein"];
+  "auslaender" -> "v-eu" [label="unklar"];
+  "bescheid" -> "v-bescheid" [label="unklar"];
+}

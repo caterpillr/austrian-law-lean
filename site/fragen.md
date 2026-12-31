@@ -1,13 +1,13 @@
 # Fragen
 
-Wer Regeln eines Gesetzes in Lean aufgeschrieben hat, kann ihnen Fragen stellen. Die Antwort kommt nicht aus einer
-Schätzung, sondern aus einem **Beweis**, den Lean prüft.
-
-Die Antworten gelten im Modell, keine Rechtsauskunft. Wie aus einer Frage ein Beweis wird, steht [unter der Liste](#die-idee).
+Kurze Fragen aus dem Alltag mit Antwort und Paragraph. Jede Antwort ist im Modell **bewiesen**, nicht geschätzt, aber keine
+Rechtsauskunft. [Wie das geht](#die-idee), steht unter der Liste.
 
 <!-- FRAGEN -->
 
 ## Die Idee
+
+Wer Regeln eines Gesetzes in Lean aufgeschrieben hat, kann ihnen Fragen stellen:
 
 1. **Das Gesetz wird zu Definitionen.** § 21 NRWO etwa wird zu einer Funktion `wahlberechtigt`, die für eine Person
    sagt, ob sie wählen darf: Staatsbürgerschaft am Stichtag, 16 Jahre am Wahltag, nicht vom Wahlrecht ausgeschlossen.

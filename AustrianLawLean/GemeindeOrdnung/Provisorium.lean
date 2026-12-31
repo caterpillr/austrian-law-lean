@@ -55,6 +55,9 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, Justiz, VfGH): ‚GdO
 
 ## Nicht modelliert
 
+* § 78 Z 4 Oö. ab 1. Jänner 2027 (LGBl. Nr. 121/2026: Verfügungsmittel und Repräsentationsausgaben, ein Zwölftel des Vorjahres
+  je Monat) kennt `ausgabeDeckung` nicht; ein `nein` für Oberösterreich gilt ab 2027 nicht für solche Ausgaben
+  (`OoeGO.Novelle2027.provisoriumZ4`).
 * Ermächtigungen aus anderen Bestimmungen (etwa Dringlichkeitsrechte), der Kassenkreditrahmen (§ 83 Oö., § 74 Bgld.) außer als
   Eingabe, die sonstigen Einnahmen, § 101 Abs 2 Oö. (nur als Eingabe `aufgehoben`).
 -/

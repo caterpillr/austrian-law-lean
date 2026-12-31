@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Das Markenschutzgesetz 1970 (Gesetzesnummer 10002180) heißt im RIS „MSchG“; das Verzeichnis `MSchG/`
 gehört schon dem Mutterschutzgesetz, deshalb liegt dieses Modul unter `MarkSchG/`.
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 10 (`NOR40209564`), § 10a (`NOR40209565`), § 10b
+Fassung: RIS, MSchG (Gesetzesnummer `10002180`): geltende Fassung am 4. Dezember 2026. § 10 (`NOR40209564`), § 10a (`NOR40209565`), § 10b
 (`NOR12041058`), § 51 (`NOR40209584`), § 53 (`NOR12041092`).
 
 Zitate:
@@ -54,6 +54,11 @@ Zitate:
   Vorsatz beruht.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltung
+
+§ 10 Abs 2 bis 3 und § 10a gelten in dieser Fassung seit 14. Jänner 2019 (§ 81c Abs 1). `istBenutzung` hat keine Datumsgrenze: Für
+Benutzungen davor sagt das Modul nichts Verlässliches.
 
 ## Rechtsprechung
 
@@ -126,9 +131,8 @@ Verfeinerung (`verbot_bestimmt_bleibt`, `hatVerbotsrecht_mono`, `hatVerbotsrecht
 * § 10 Abs 2a bis 6 (Transit, Kennzeichnungsmittel, Schranken wie Namensgebrauch, beschreibende
   Angaben, Hinweis auf Ersatzteile, Abs 3), § 10 Abs 2 Satz 2 (Zeitpunkt der Bekanntheit; im Modell
   Teil der Wertung `bekannt`), § 12 (Name, Firma), der Bezug zu UWG § 9 (siehe `UWG.Ansprueche`).
-* Die Höhe des angemessenen Entgelts (Parameter in Cent), § 53 Abs 4 und 5 (Entschädigung, Haftung zur
-  ungeteilten Hand), die Ansprüche nach §§ 54 ff, einstweilige Verfügung (§ 56), Verjährung, der
-  Anspruch auf Unterlassung im Einzelnen (§ 51 Abs 2: Anspruchsberechtigte nach § 30a).
+* Die Höhe des angemessenen Entgelts (Parameter in Cent).
+* §§ 51 Abs 2, 52, 53 Abs 4 und 5, 54, 55a: `MarkSchG.Ansprueche`; Verjährung und einstweilige Verfügung: `MarkSchG.Durchsetzung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -268,7 +272,14 @@ def Benutzung.tatbestandW (b : Benutzung) : Grundlagen.Wertung.Wertung :=
     `erschoepfungOffen` auch in den 126 (von 243) Kombinationen mit `hatVerbotsrecht = .nein`, weil ein
     festes Etikett
     (`erschoepft` oder `keinVerbotNachDiesenTatbestaenden`) gegen die Verfeinerungs-Monotonie verstieße —
-    offen ist dort nur der Konstruktor/das Etikett. -/
+    offen ist dort nur der Konstruktor/das Etikett.
+    @key 10002180/p10/abs1
+    @key 10002180/p10/abs1/satz1
+    @key 10002180/p10/abs1/z1
+    @key 10002180/p10/abs1/z2
+    @key 10002180/p10/abs2/satz1
+    @key 10002180/p10b/abs1
+    @key 10002180/p10b/abs2 -/
 def verbot (b : Benutzung) : Verbot :=
   if !b.geschaeftlichInland || b.zugestimmt then .keinVerbotNachDiesenTatbestaenden
   else if b.imEwrInVerkehrGebracht then
@@ -591,7 +602,14 @@ inductive Benutzungsart where
   deriving DecidableEq, Repr
 
 /-- § 10a: Gilt diese Handlung als Benutzung zur Kennzeichnung? Z 6 nur, wenn die vergleichende Werbung
-    dem UWG zuwiderläuft (Parameter). Die Aufzählung ist nicht abschließend („insbesondere“). -/
+    dem UWG zuwiderläuft (Parameter). Die Aufzählung ist nicht abschließend („insbesondere“).
+    @key 10002180/p10a/t1
+    @key 10002180/p10a/z1
+    @key 10002180/p10a/z2
+    @key 10002180/p10a/z3
+    @key 10002180/p10a/z4
+    @key 10002180/p10a/z5
+    @key 10002180/p10a/z6 -/
 def istBenutzung (a : Benutzungsart) (uwgWidrig : Bool) : Bool :=
   match a with
   | .vergleichendeWerbung => uwgWidrig
@@ -600,7 +618,8 @@ def istBenutzung (a : Benutzungsart) (uwgWidrig : Bool) : Bool :=
 example : istBenutzung .handelsname false = true ∧ istBenutzung .vergleichendeWerbung true = true ∧
     istBenutzung .vergleichendeWerbung false = false := by decide
 
-/-- § 51 Abs 1: Unterlassungsklage, wer verletzt wird oder eine Verletzung zu besorgen hat. -/
+/-- § 51 Abs 1: Unterlassungsklage, wer verletzt wird oder eine Verletzung zu besorgen hat.
+    @key 10002180/p51/abs1 -/
 def unterlassungsklage (verletzt verletzungZuBesorgen : Bool) : Bool := verletzt || verletzungZuBesorgen
 
 /-- Grad des Verschuldens des Verletzers. -/
@@ -636,12 +655,18 @@ structure Entgeltansprueche where
   doppeltesEntgelt : Bool
   deriving DecidableEq, Repr
 
-/-- § 53 Abs 1 bis 3. `unbefugt`: unbefugte Benutzung der Marke (Verbotsrecht, keine Zustimmung). -/
+/-- § 53 Abs 1 bis 3. `unbefugt`: unbefugte Benutzung der Marke (Verbotsrecht, keine Zustimmung).
+    @key 10002180/p53/abs1
+    @key 10002180/p53/abs2/satz1
+    @key 10002180/p53/abs2/z1
+    @key 10002180/p53/abs2/z2
+    @key 10002180/p53/abs2/s1 -/
 def ansprueche (unbefugt : Bool) (v : Verschulden) : Entgeltansprueche :=
   ⟨unbefugt, unbefugt && schuldhaft v, unbefugt && grobOderVorsatz v⟩
 
 /-- Das höchste Entgelt ohne Schadensnachweis in Cent (Abs 1 oder, bei grober Fahrlässigkeit oder
-    Vorsatz, Abs 3: das Doppelte) bei unbefugter Benutzung; `entgelt` ist das angemessene Entgelt. -/
+    Vorsatz, Abs 3: das Doppelte) bei unbefugter Benutzung; `entgelt` ist das angemessene Entgelt.
+    @key 10002180/p53/abs3 -/
 def hoechstesEntgelt (entgelt : Nat) (v : Verschulden) : Nat :=
   if grobOderVorsatz v then 2 * entgelt else entgelt
 

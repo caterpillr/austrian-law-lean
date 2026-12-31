@@ -1,0 +1,2 @@
+## Fund, Schenkung, Verlust
+| Nach einem Verkehrsunfall wollen Sie Geld vom Fachverband der Versicherer (etwa bei Fahrerflucht oder ohne Versicherung), und jemand wurde verletzt. | nächste Polizeidienststelle | Pflicht: ohne unnötigen Aufschub. Wer das absichtlich unterlässt, verliert den Anspruch. Bei grober Nachlässigkeit kann er kleiner ausfallen. | wer die Entschädigung verlangt | [§ 10 VOEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40088436/NOR40088436.html) · [Modell](AustrianLawLean/VOEG/Anspruch.lean) |

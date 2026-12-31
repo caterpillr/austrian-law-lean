@@ -7,10 +7,13 @@ import { test } from 'node:test';
 import {
   AVAB, ENDE, FAMILIENBONUS, SITZE, VERKEHRSABSETZBETRAG, steuer, tarif, umlaufbeschluss, verfassungsgesetzBeschlossen, zuschlag,
 } from '../src/scripts/rechner/regeln.ts';
+import { drittes, landeswahlkreis, type Ergebnis, type Land } from '../src/scripts/rechner/mandate-regeln.ts';
 
 interface Werte {
   nationalrat: string[]; wohnhaus: string[]; tarif: number[]; verkehr: number[]; avab: number[]; fbp: number;
   steuer: [number, number, boolean, boolean, number][];
+  mandate: { p: [number, number, number, boolean][]; e: Ergebnis }[];
+  land: { m: number; p: [number[], boolean][]; e: Land | null }[];
 }
 const pfad = process.env.RECHNER_WERTE;
 if (!pfad) throw new Error('RECHNER_WERTE fehlt: Pfad zur Ausgabe von `lake env lean --run verify/RechnerWerte.lean`');
@@ -43,5 +46,27 @@ test('Steuer nach Absetzbeträgen wie steuerNachAbsetzbetraegen, alle Fälle des
   assert.ok(lean.steuer.length > 1000);
   for (const [x, kinder, allein, arbeit, s] of lean.steuer) {
     assert.equal(steuer(x, kinder, allein, arbeit).S, s, `x ${x}, kinder ${kinder}, allein ${allein}, arbeit ${arbeit}`);
+  }
+});
+
+test('Nationalratswahl: drittes Ermittlungsverfahren wie NRWO.DrittesVerfahren.ermittlung', () => {
+  assert.ok(lean.mandate.length > 1500);
+  const arten = new Set<string>(), mehrfach = new Set<number>();
+  for (const { p, e } of lean.mandate) {
+    const ps = p.map(([stimmen, grundmandate, vorher, bundesvorschlag]) => ({ stimmen, grundmandate, vorher, bundesvorschlag }));
+    const ts = drittes(ps);
+    assert.deepEqual(ts, e, JSON.stringify(p));
+    arten.add(e.art);
+    if (e.art === 'verteilt') { mehrfach.add(e.runden); if (e.losMandate > 0) arten.add('los'); }
+  }
+  // die Grenzfälle kommen wirklich vor
+  for (const art of ['unstimmig', 'keinePartei', 'losUeberAbs7', 'verteilt', 'los']) assert.ok(arten.has(art), art);
+  assert.ok([...mehrfach].some((r) => r >= 3), 'zwei Wiederholungen nach Abs 7');
+});
+
+test('Nationalratswahl: Landeswahlkreis wie NRWO.Landeswahlkreis.ermittlung', () => {
+  assert.ok(lean.land.length > 500);
+  for (const { m, p, e } of lean.land) {
+    assert.deepEqual(landeswahlkreis(p.map(([regional, bundesweit]) => ({ regional, bundesweit })), m), e, JSON.stringify([m, p]));
   }
 });

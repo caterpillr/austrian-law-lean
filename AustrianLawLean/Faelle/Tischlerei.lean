@@ -45,9 +45,8 @@ Pensionsversicherung?
   Wohnbauförderungsbeitrag in Tirol je Seite 12,00 Euro. Lena selbst zahlt keinen Wohnbauförderungsbeitrag, weil sie
   nicht Dienstnehmerin ist (`gesellin`).
 * **Jonas:** Versicherungswert 2 739,13 Euro, so auch die Beitragsgrundlage. In der Pensionsversicherung zahlt er bei
-  Aufschub 2026 232,83 Euro selbst (8,5 %), 2027 256,38 Euro (9,36 %); die Pensionsversicherung zahlt 232,83 und
-  209,27 Euro. Die Gesamtsumme 2027 ist 465,65 Euro (17,00 %), aber 17,4 % wären 476,61 Euro (siehe
-  `BSVG/Beitrag.lean`, Spannung zu § 24 Abs 6 BSVG) (`jonas_aufschub`).
+  Aufschub 2026 232,83 Euro selbst (8,5 %), 2027 262,41 Euro (9,58 %); die Pensionsversicherung zahlt 232,83 und
+  214,20 Euro. Die Gesamtsumme 2027 ist 476,61 Euro (17,4 %), nach *BGBl. I Nr. 146/2026* (`jonas_aufschub`).
 
 ## Verwendete Normen
 
@@ -112,14 +111,14 @@ theorem gesellin :
   decide
 
 /-- Teil 6: Jonas: Einheitswert 10 000 Euro, Versicherungswert 2 739,13 Euro als Beitragsgrundlage. Bei Aufschub zahlt er
-    2026 232,83 Euro selbst, 2027 256,38 Euro; zusammen mit den Mitteln der Pensionsversicherung 2027 465,65 Euro
-    (9,36 plus 7,64 Prozent), 17,4 Prozent wären 476,61 Euro. -/
+    2026 232,83 Euro selbst, 2027 262,41 Euro; zusammen mit den Mitteln der Pensionsversicherung 2027 476,61 Euro
+    (9,58 plus 7,82 Prozent, der volle Eigenanteil). -/
 theorem jonas_aufschub :
     BSVG.Beitragsgrundlage.bgl BSVG.Beitragsgrundlage.hundertsaetze2026 10000
       BSVG.Beitragsgrundlage.mindestKvPv2026 hbgMonat2026 = 273913 ∧
     BSVG.Beitrag.pvPerson2026 true 273913 = ⟨23283, 23283⟩ ∧
-    BSVG.Beitrag.pvPerson2027 true 273913 = ⟨25638, 20927⟩ ∧
-    25638 + 20927 = 46565 ∧ BSVG.Beitrag.beitrag 273913 BSVG.Beitrag.pvSelbst2027 = 47661 := by
+    BSVG.Beitrag.pvPerson2027 true 273913 = ⟨26241, 21420⟩ ∧
+    26241 + 21420 = 47661 ∧ BSVG.Beitrag.beitrag 273913 BSVG.Beitrag.pvSelbst2027 = 47661 := by
   decide
 
 end AustrianLawLean.Faelle.Tischlerei

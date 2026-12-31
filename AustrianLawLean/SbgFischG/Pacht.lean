@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.SbgFischG.Novelle2027
 
 /-!
 # Salzburger Fischereigesetz 2002: Verpachtung, Auflösung und Bewirtschafter (§§ 4, 5, 8)
@@ -32,6 +33,15 @@ Zitate (Wortlaut aus dem RIS-Text):
 * **§ 55 Abs 3:** „Zum Zeitpunkt des Inkrafttretens dieses Gesetzes bestehende Pachtverträge gelten als Pachtverträge
   im Sinn dieses Gesetzes. Die darin vereinbarte Pachtdauer bleibt von diesem Gesetz unberührt. Solche Pachtverträge
   dürfen nur verlängert werden, wenn sie den Bestimmungen dieses Gesetzes entsprechen.“
+
+## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
+
+§ 4 (`LSB40032279`), § 8 (`LSB40032281`), Beginn nach § 57 Abs 17 (LGBl. Nr. 133/2026, Z 30); Überblick in `SbgFischG/Novelle2027.lean`.
+§ 8 verlangt neu die Bestellung binnen vier Wochen und lässt die Unwirksamerklärung nur nach einem erfolglosen Auftrag zu:
+`bestellungRechtzeitig`, `anzeigeRechtzeitig`, `auftragBewirtschafterZulaessig`, `nachweisRechtzeitig`,
+`verlaengerungZulaessig`. `unwirksamErklaerbar` ist die alte Regel und gibt ab 2027 `none`. Von § 4 ändert die Novelle keine
+der hier gerechneten Fristen; die Bekanntgabe des Bewirtschafters mit dem Pachtvertrag entfällt. Nicht gerechnet: die Folge
+eines erfolglosen Auftrags (§ 8 Abs 3 Satz 5, Unwirksamerklärung mit Bescheid).
 
 ## Geltungsbeginn
 
@@ -179,7 +189,8 @@ theorem auftrag_wochenende :
     auftragNochZulaessig ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ = some nein := by decide +kernel
 
 /-- § 4 Abs 4 Satz 2 und 4: Frist von drei Monaten, den geänderten Vertrag vorzulegen oder den Bewirtschafter bekannt zu
-geben; sonst wird der Vertrag für unwirksam erklärt. -/
+geben; sonst wird der Vertrag für unwirksam erklärt. Ab 2027 (LGBl. Nr. 133/2026) entfällt die Bekanntgabe des
+Bewirtschafters an dieser Stelle. -/
 def nachreichungRechtzeitig (auftrag eingang : Datum) : Option Wertung :=
   abGeltung auftrag (rechtzeitigAvgOderArt5 (auftrag.plusMonate 3) eingang)
 
@@ -201,7 +212,8 @@ theorem unterpacht_grenze :
 Bedarf mit Bewirtschafter, `verpachtbar`), Schriftform (Abs 3), ordnungsgemäße Bewirtschaftung (Abs 1, `bedingungen`); statt
 der neun Jahre gilt die restliche Dauer (`unterpachtDauerPasst`). Ein Verstoß gibt `nein`, sonst `offen`: Die Überprüfung des
 Vertrags durch den Verband (Abs 4) und die Vorlage (Abs 3, `uebermittlungRechtzeitig`) sind nicht gerechnet. Vor dem
-Geltungsbeginn (nach dem Beginn) `none`. -/
+Geltungsbeginn (nach dem Beginn) `none`. `bewirtschafter = false` heißt: Es wird keiner bestellt (§ 4 Abs 2 lit c), nicht
+bloß: beim Vertragsschluss noch nicht bestellt (§ 4 Abs 4 ab 2027). -/
 def unterpachtPruefung (beginn : Datum) (p : Paechter) (bewirtschafter schriftlich : Bool)
     (pachtEnde unterpachtEnde : Datum) (bedingungen : Wertung) : Option Wertung :=
   abGeltung beginn
@@ -327,10 +339,15 @@ theorem pflichtentraeger_faelle :
     pflichtentraeger false false = .berechtigter ∧ pflichtentraeger false true = .paechter ∧
     pflichtentraeger true false = .bewirtschafter ∧ pflichtentraeger true true = .bewirtschafter := by decide
 
-/-- § 8 Abs 3 letzter Satz: Kann die Bestellung noch für unwirksam erklärt werden? Drei Monate ab Einlangen der
-Anzeige. Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. -/
+/-- § 8 Abs 3 letzter Satz in der Fassung bis 31. Dezember 2026: Kann die Bestellung noch für unwirksam erklärt werden? Drei
+Monate ab Einlangen der Anzeige. Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. Ab der
+Fassung LGBl. Nr. 133/2026 (`novelle2027`) gibt es diese Frage nicht mehr (siehe `auftragBewirtschafterZulaessig`): `none`
+für Anzeigen ab 2027 und für Bescheide ab 2027, solange die drei Monate nicht schon vor 2027 abgelaufen waren. -/
 def unwirksamErklaerbar (einlangen bescheid : Datum) : Option Wertung :=
-  abGeltung einlangen (rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 3) bescheid)
+  if Datum.lt einlangen novelle2027 &&
+      (Datum.lt bescheid novelle2027 || Datum.lt (einlangen.plusMonate 3) novelle2027) then
+    abGeltung einlangen (rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 3) bescheid)
+  else none
 
 theorem unwirksam_grenze :
     unwirksamErklaerbar ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some ja ∧
@@ -340,5 +357,84 @@ theorem unwirksam_grenze :
 theorem unwirksam_wochenende :
     unwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 4⟩ = some ja ∧ unwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
     unwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 7⟩ = some nein := by decide +kernel
+
+/-- Ein Bescheid ab 2027 über eine Anzeige vom Herbst 2026: Lief die Dreimonatsfrist noch, gibt das Modell keine Antwort
+(die Novelle hat keine Übergangsbestimmung); war sie vorher abgelaufen, bleibt es beim Nein. -/
+theorem unwirksam_novelle :
+    unwirksamErklaerbar ⟨2026, 11, 2⟩ ⟨2027, 1, 7⟩ = none ∧
+    unwirksamErklaerbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = none ∧
+    unwirksamErklaerbar ⟨2026, 9, 1⟩ ⟨2027, 1, 7⟩ = some nein := by decide +kernel
+
+/-! ## Bewirtschafter in der Fassung LGBl. Nr. 133/2026 (§ 8 Abs 2 und 3, ab 1. Jänner 2027)
+
+Wortlaut (`LSB40032281`): § 8 Abs 2 verlangt die Bestellung „binnen vier Wochen ab Eintritt der Erforderlichkeit“, Abs 3
+die Anzeige „binnen vier Wochen“; fehlt eine Voraussetzung, trägt der Verband auf, sie „binnen drei Monaten“ nachzuweisen
+oder einen anderen Bewirtschafter zu bestellen, er kann die Frist „auf höchstens ein Jahr verlängern“, und „Nach Ablauf
+von sechs Wochen ab Einlangen der Anzeige kann ein solcher Auftrag nicht mehr erfolgen“. -/
+
+/-- § 8 Abs 2 Satz 1: Ist der Bewirtschafter rechtzeitig bestellt? Vier Wochen ab dem Tag, an dem die Bestellung erforderlich
+wurde. Die Bestellung ist eine Handlung des Berechtigten oder Pächters, keine Eingabe an eine Behörde: Ob ein Ende am freien
+Tag auf den nächsten Werktag rückt, ist offen (`rechtzeitigMitOderOhneVerschiebung`). `none`, wenn das Erforderliche vor 2027
+eintrat. -/
+def bestellungRechtzeitig (erforderlich bestellt : Datum) : Option Wertung :=
+  if Datum.lt erforderlich novelle2027 then none
+  else some (rechtzeitigMitOderOhneVerschiebung (erforderlich.plusTage 28) bestellt)
+
+/-- Vier Wochen ab dem 2. März 2027 enden am Dienstag, 30. März. Ab dem 1. März enden sie am Ostermontag, 29. März: Dann ist
+der 30. März `offen`. -/
+theorem sbgfischg_bestellung_grenze :
+    bestellungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = some ja ∧
+    bestellungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = some nein ∧
+    bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some ja ∧
+    bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some offen ∧
+    bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some nein ∧
+    bestellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 4⟩ = none ∧
+    bestellungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ = some ja := by decide +kernel
+
+/-- § 8 Abs 3 Satz 1: Ist die Bestellung rechtzeitig angezeigt? Vier Wochen; den Beginn nennt der Satz nicht, das Modell
+zählt ab der Bestellung (Lesart). Die Anzeige geht an den Landesfischereiverband, der sie prüft und Aufträge mit Bescheid
+durchsetzt: Fristenende wie bei Eingaben an eine Behörde (`rechtzeitigAvgOderArt5`, Lesart). `none` für Bestellungen vor 2027. -/
+def anzeigeRechtzeitig (bestellt eingang : Datum) : Option Wertung :=
+  if Datum.lt bestellt novelle2027 then none
+  else some (rechtzeitigAvgOderArt5 (bestellt.plusTage 28) eingang)
+
+theorem sbgfischg_anzeige_grenze :
+    anzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = some ja ∧
+    anzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = some nein ∧
+    anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2027, 1, 4⟩ = none := by decide +kernel
+
+/-- § 8 Abs 3 Satz 6: Kann der Verband an diesem Tag noch einen Auftrag erteilen? Sechs Wochen ab Einlangen der Anzeige.
+`none` für Anzeigen vor 2027. -/
+def auftragBewirtschafterZulaessig (einlangen auftrag : Datum) : Option Wertung :=
+  if Datum.lt einlangen novelle2027 then none
+  else some (rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 42) auftrag)
+
+theorem auftrag_bewirtschafter_grenze :
+    auftragBewirtschafterZulaessig ⟨2027, 3, 2⟩ ⟨2027, 4, 13⟩ = some ja ∧
+    auftragBewirtschafterZulaessig ⟨2027, 3, 2⟩ ⟨2027, 4, 14⟩ = some nein ∧
+    auftragBewirtschafterZulaessig ⟨2026, 12, 31⟩ ⟨2027, 1, 4⟩ = none := by decide +kernel
+
+/-- § 8 Abs 3 Satz 3: Ist der Auftrag innerhalb der drei Monate erfüllt (ohne Verlängerung)? `none` für Aufträge vor 2027. -/
+def nachweisRechtzeitig (auftrag eingang : Datum) : Option Wertung :=
+  if Datum.lt auftrag novelle2027 then none
+  else some (rechtzeitigAvgOderArt5 (auftrag.plusMonate 3) eingang)
+
+theorem sbgfischg_nachweis_grenze :
+    nachweisRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 6, 2⟩ = some ja ∧
+    nachweisRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 6, 3⟩ = some nein := by decide +kernel
+
+/-- § 8 Abs 3 Satz 4: Darf der Verband die Frist bis `neuesEnde` verlängern? Nur aus berücksichtigungswürdigen Gründen
+(Wertung) und „auf höchstens ein Jahr“: die ganze Frist ab dem Auftrag (Lesart). Ein Ende innerhalb der drei Monate ist
+keine Verlängerung. `none` für Aufträge vor 2027. -/
+def verlaengerungZulaessig (auftrag neuesEnde : Datum) (gruende : Wertung) : Option Wertung :=
+  if Datum.lt auftrag novelle2027 then none
+  else some (Wertung.und gruende
+    (Wertung.ofBool (Datum.lt (auftrag.plusMonate 3) neuesEnde && Datum.le neuesEnde (auftrag.plusMonate 12))))
+
+theorem sbgfischg_verlaengerung_grenze :
+    verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2028, 3, 2⟩ ja = some ja ∧
+    verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2028, 3, 3⟩ ja = some nein ∧
+    verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2027, 6, 2⟩ ja = some nein ∧
+    verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ offen = some offen := by decide +kernel
 
 end AustrianLawLean.SbgFischG.Pacht

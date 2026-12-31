@@ -1,0 +1,14 @@
+digraph "Wildschaden: Wer war es?\nUnsicher? Sofort schriftlich bei der Jagd melden." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wildschaden: Wer war es?\nUnsicher? Sofort schriftlich bei der Jagd melden."; labelloc=t; fontname="Helvetica";
+  "ursache" [label="Was hat den Schaden angerichtet?", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Ursache", tooltip="Was hat den Schaden angerichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030156/LSB40030156.html", fillcolor="#dbe9f7"];
+  "weiter" [label="Weiter mit dem Bild\n‚Ausnahmen‘", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Weiter mit dem Bild ‚Ausnahmen‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030156/LSB40030156.html", fillcolor="#d0d0d0", peripheries=2];
+  "jagdschaden" [label="Die Jagd haftet, außer Ihre eigene\nVereinbarung gilt. Sofort schriftlich\nmelden. Frist je Land: Tabelle.", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Die Jagd haftet, außer Ihre eigene Vereinbarung gilt. Sofort schriftlich melden. Frist je Land: Tabelle.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40019000/LBG40019000.html", fillcolor="#d0d0d0", peripheries=2];
+  "tier" [label="Nicht nach dem Jagdgesetz. Meist haftet,\nwer das Tier hält (§ 1320 ABGB).", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Nicht nach dem Jagdgesetz. Meist haftet, wer das Tier hält (§ 1320 ABGB).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#d0d0d0", peripheries=2];
+  "ursache" -> "weiter" [label="Wild\n(Reh, Hirsch,\nWildschwein, Hase …)"];
+  "ursache" -> "jagdschaden" [label="Jäger oder\nJagdhunde bei\nder Jagd"];
+  "ursache" -> "tier" [label="Vieh oder\nHaustier"];
+  "ursache" -> "weiter" [label="weiß nicht"];
+}

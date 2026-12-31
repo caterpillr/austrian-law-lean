@@ -147,7 +147,8 @@ open UWG UWG.Geschaeftspraktik UWG.Ansprueche MarkSchG BVergG
     `bekannt := .nein` (übrige Wertungen offen). Leo handelte grob fahrlässig: ohne
     Schadensnachweis das Doppelte des angemessenen Entgelts, 6 000 Euro (§ 53 Abs 3). „Sonnenkorn“
     ist wegen fünf Jahren ohne Benutzung löschbar (Antrag im Monat 95, Dezember 2026; Jänner 2019 ist Monat 0), „Sonnenbrot“
-    wird laufend benutzt (zuletzt im Monat 93) und ist nicht löschbar (§ 33a Abs 1 MSchG). -/
+    wird laufend benutzt (zuletzt im Monat 93) und ist nicht löschbar (§ 33a Abs 1 MSchG). **Angenommen:** Die ersten fünf Jahre nach dem
+    Ende der Widerspruchsfrist sind für beide Marken vorbei (`MarkSchG.Verfall`). -/
 theorem eva_marke :
     Verletzung.verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := .ja }
       = .verwechslungsgefahr ∧

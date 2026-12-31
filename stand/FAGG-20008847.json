@@ -130,6 +130,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/FAGG/Geltungsbereich.lean",
         "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
@@ -170,6 +171,19 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/FAGG/Formgebote.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40279247",
+      "hash": "sha256:95c731127f52904dcdb4b60b532e9d462fed6965ae39d98288709e1c886c367d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FAGG/Geltungsbereich.lean"
       ]
     }
   ],

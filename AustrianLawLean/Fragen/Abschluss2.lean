@@ -32,14 +32,12 @@ theorem frage_ohne_pkw :
 
 /-! ## Die Jahresvignette 2027 -/
 
-/-- **Frage:** Kostet die Jahresvignette 2027 (erster Gültigkeitstag 1. Dezember 2026) so viel wie die für 2026?
-    **Antwort:** Das sagt das Modell nicht: Die Jahresvignette 2027 hat im Modell keinen Preis, weil die Vignettenpreisverordnung für 2026
-    im RIS (Stand 7. 12. 2026) nicht kundgemacht ist; die Liste sagt `nichtBerechenbar` (nicht gelesen), nicht den Vorjahrespreis.
-    Die Jahresvignette 2026 kostet im Modell 106,80 Euro (Vignettenpreisverordnung 2025). Ob der Preis 2027 höher, gleich oder
-    niedriger ist, ist offen. -/
+/-- **Frage:** Kostet die Jahresvignette 2027 so viel wie die für 2026?
+    **Antwort:** Ja, wenn Sie sie bis 31. Dezember 2026 kaufen: Dann zahlen Sie in Österreich 106,80 Euro wie für 2026. Ab 1. Jänner 2027
+    gekauft, kostet sie 108,90 Euro (§ 12 Abs 6 BStMG, um 2 vH erhöht und gerundet). -/
 theorem frage_vignette_2027 :
     betrag .vignette familie = .cent 10680 ∧
-    betrag .vignette familie2027 = .nichtBerechenbar .satzNichtGelesen := by
+    betrag .vignette familie2027 = .cent 10890 := by
   decide
 
 /-! ## Die Summe aller Abgaben einer Mieterfamilie -/

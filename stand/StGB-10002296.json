@@ -46,6 +46,7 @@
       "dateien": [
         "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean",
+        "AustrianLawLean/MarkSchG/Strafen.lean",
         "AustrianLawLean/StGB/AllgemeinerTeil.lean",
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ]
@@ -101,8 +102,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
-        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean",
+        "AustrianLawLean/MarkSchG/Strafen.lean",
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean"
       ]
     },
     {
@@ -1355,6 +1357,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Strafen.lean",
         "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
       ]
     },
@@ -1719,6 +1722,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Strafen.lean",
         "AustrianLawLean/StGB/Verjaehrungsablauf.lean"
       ]
     },
@@ -3807,12 +3811,15 @@
       "gesetzesnummer": "10002296",
       "art": "§",
       "nummer": "165",
-      "dokumentnummer": "NOR40235982",
-      "hash": "sha256:e8359a9719f1ea40e90ce50ea3e0e57066de7f6a29d21e0c9c3d1f83da105e17",
+      "dokumentnummer": "NOR40283197",
+      "hash": "sha256:6e2f9e1bc090c8b18f559cfe9bb6bc8cdaab5cede0a81279da533e15db8af762",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/StGB/Hehlerei.lean"
+      ],
+      "historisch": [
+        "NOR40235982"
       ]
     },
     {
@@ -4524,12 +4531,15 @@
       "gesetzesnummer": "10002296",
       "art": "§",
       "nummer": "325",
-      "dokumentnummer": "NOR40281279",
-      "hash": "sha256:d2f1b4e897cca933232d3e67a09e101ecd3e65ef83736104dfabca00c2b99e8a",
+      "dokumentnummer": "NOR40283198",
+      "hash": "sha256:1d03e6e4a563b025c6c6578a885339d57b51b2a4ab628fb96a93af1dd1ad2004",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/StGB/InkrafttretenStammfassung.lean"
+      ],
+      "historisch": [
+        "NOR40281279"
       ]
     },
     {
@@ -4550,12 +4560,15 @@
       "gesetzesnummer": "10002296",
       "art": "§",
       "nummer": "327",
-      "dokumentnummer": "NOR40281280",
-      "hash": "sha256:b5b780b0a4d6d3a35b5b92e20c3a2cefe2b57b01904d4643bb15e298c4eecd8f",
+      "dokumentnummer": "NOR40283199",
+      "hash": "sha256:28ccf8f435aa4e42bdc4585222285a2c3cae2f6722b7d272008d7b6a6d497f90",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/StGB/Schlussbestimmungen.lean"
+      ],
+      "historisch": [
+        "NOR40281280"
       ]
     },
     {

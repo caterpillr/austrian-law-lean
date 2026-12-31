@@ -1,0 +1,202 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000213",
+  "indizes": [
+    "81 Regelung von Wirtschaftstätigkeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40011976",
+      "hash": "sha256:3b9f67765678b58672bca0cbf19eb7e4903e0eb6a393f85d94f5daee1de90051",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Bewilligung.lean",
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40014410",
+      "hash": "sha256:76ac3898d7f452f95b2c16e5093a59986ca933c824741ff17b70b4d8d5095f7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40011978",
+      "hash": "sha256:94d026761ef3f3b02fb8784b1e9e2d182ee6e5c7fa83f24b683584b912460fcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Bewilligung.lean",
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
+      ],
+      "historisch": [
+        "LKT40011241",
+        "LKT12004140"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40014420",
+      "hash": "sha256:228ea345214d0ce8f1603f37dd28691d065f3a0396f06f4798bd80321037e629",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Strafen.lean"
+      ],
+      "historisch": [
+        "LKT40011982",
+        "LKT40011251"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12e",
+      "dokumentnummer": "LKT40014411",
+      "hash": "sha256:f8faea63983fa7272a57943d9653cdf26197e42e0ca2a269049df10b5489abd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LKT40014417",
+      "hash": "sha256:252d7a5d4a32ebb42e82842e606bf491eecaed2eb1f13270ec339f9f754709ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Terminals.lean",
+        "AustrianLawLean/KrntTBWG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "LKT40014418",
+      "hash": "sha256:91cbe1a9d37cf917c4965e13109d729f31293827efbc283c906b4e96a416f8c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9c",
+      "dokumentnummer": "LKT40014419",
+      "hash": "sha256:781344153bb365fdac58b37d8fdc171dedd170aa648c466f34c00d5d1a4aac79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40011248",
+      "hash": "sha256:372a983035c3f7a34bdf22fc8fd2de97f29acdf7e5f49d2f7d0fbc47840d6d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "LKT40011249",
+      "hash": "sha256:5734f24ac18380511372d9ca3aefce1efed61cc0455730c80dc29feb3444811f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011240",
+      "hash": "sha256:db0e0ed492811dcbc0e6e47a32da497ffe5a990b424e03c949e3b89eabd75b7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40014416",
+      "hash": "sha256:9bf0801d94515882fa6daa0fdf7618f1de2c0b75f93c128d9f2cf1ade4cc54f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12g",
+      "dokumentnummer": "LKT40014413",
+      "hash": "sha256:dd5a9e0930300330ee03f8ae1994da5aadcbc0f79c8bc0a3a7005a1f03494678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Terminals.lean"
+      ]
+    }
+  ]
+}

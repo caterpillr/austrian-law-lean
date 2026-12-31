@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000277",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "SbgLWOG",
+      "gesetzesnummer": "10000277",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40002327",
+      "hash": "sha256:5a48fe77da180dadd13fd1d0b43f6ba3652d6bf53c84225d73b3971bd220098f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgWacheorganeG/Wacheorgane.lean"
+      ]
+    },
+    {
+      "kurz": "SbgLWOG",
+      "gesetzesnummer": "10000277",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40002333",
+      "hash": "sha256:66bec923584f6105c5c19e0067a6e7d14cac26d4b2e1523d31eefcb16faa4d2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgWacheorganeG/Wacheorgane.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000393",
+  "indizes": [
+    "2600 Lehrer/innen"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld LDHG 1995",
+      "gesetzesnummer": "10000393",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LBG40016245",
+      "hash": "sha256:7c81b32460318d8ce6e5ed73179245c44b5f5c5fc1f9e3d6a458d18e226e436c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LDHG 1995",
+      "gesetzesnummer": "10000393",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40028853",
+      "hash": "sha256:518a35771c6fe14859694e982ffdeed01211a5a3a8e93c8a66206ec68f1900e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldLDHG/Kommissionen.lean",
+        "AustrianLawLean/Fragen/LehrerDiensthoheit.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LDHG 1995",
+      "gesetzesnummer": "10000393",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40027395",
+      "hash": "sha256:ccf0ff438b2b08114b4e30c753e97f2374b665b44c6007fc888b35a093fe98db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

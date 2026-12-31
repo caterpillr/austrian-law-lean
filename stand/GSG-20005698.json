@@ -64,6 +64,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean",
         "AustrianLawLean/GSG/Spende.lean"
       ]
     },
@@ -77,6 +78,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/GSG/Aufsicht.lean",
         "AustrianLawLean/GSG/Strafen.lean"
       ]
     },
@@ -91,6 +93,11 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/GSG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40096702",
+        "NOR40107323",
+        "NOR40143497"
       ]
     },
     {
@@ -119,6 +126,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/GSG/Anwender.lean",
         "AustrianLawLean/GSG/Einrichtung.lean"
       ]
     },
@@ -213,10 +221,176 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/GSG/Aufsicht.lean",
         "AustrianLawLean/GSG/Einrichtung.lean"
       ],
       "historisch": [
         "NOR40096704"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40096675",
+      "hash": "sha256:b6236156b31b410bd46b971a7495e657e9cbab2a82189eccd93e24c6a95336cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40096676",
+      "hash": "sha256:e295a98c1cb4d966f16fc44c44f4c03e45d4a125c37d5c17f228e6d9bffb6211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40188207",
+      "hash": "sha256:b55426475b754367803f031b6a01f0cfc3ca5801ab119e424fb2ce84217d78b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean"
+      ],
+      "historisch": [
+        "NOR40096679"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40188208",
+      "hash": "sha256:887776f4be07160093557cba6735fa636fe4cde2089c09ae6a8c34cb59bfb43c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean"
+      ],
+      "historisch": [
+        "NOR40096682"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40188219",
+      "hash": "sha256:1ceba93f417169fa5448ca1c166c4e1c290a54f38071538d4ac01629d072823c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40096698",
+      "hash": "sha256:f2203478d1ce3e8619adaa99f9b3769e6589b5b6edcab119a712ce6261c197c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Gewebebank.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40188218",
+      "hash": "sha256:895d54f655746c03882aa68ff9675325da41a7233dd3c54809527dd413a0e9d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Vereinbarungen.lean"
+      ],
+      "historisch": [
+        "NOR40096678",
+        "NOR40107321",
+        "NOR40188206"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40188213",
+      "hash": "sha256:af01a8ba0252fcb4f4df0028df56bfb0ea46b381faf3724651d85c35ddc5eeca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Aufsicht.lean"
+      ],
+      "historisch": [
+        "NOR40096693",
+        "NOR40107322"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40096694",
+      "hash": "sha256:9258e7e16f41a1a0c099bdbf619f506daf628d47c3012b0dc948241cd032ec38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40203835",
+      "hash": "sha256:6d2f51c00721bb1d45dca9185c13105ec200cadc87198902157f781be12ca788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Anwender.lean"
+      ],
+      "historisch": [
+        "NOR40096699",
+        "NOR40188215"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40203836",
+      "hash": "sha256:b17a0dde50cdbecb10f00c09a8e31ef2ea15b77a59876a32e2fcb9d9b5aec7f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GSG/Anwender.lean"
+      ],
+      "historisch": [
+        "NOR40096700"
       ]
     }
   ],

@@ -1,14 +1,14 @@
 # Fingerabdrücke und DNA: Muss ich, und wann werden sie gelöscht?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Die Polizei will Ihre Fingerabdrücke, Fotos oder DNA, damit sie Sie später wiedererkennt. In Österreich darf sie das nicht bei jedem Verdacht. Die zwei Bäume folgen den §§ 65, 67, 73 und 77 des Sicherheitspolizeigesetzes.
-
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
 
 ## Muss ich?
 
 <!-- SVG:fingerabdruecke-pflicht|Entscheidungsbaum: Muss ich der Polizei Fingerabdrücke, Fotos oder DNA geben? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 **Was die Behörde zeigen muss:**
 

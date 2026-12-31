@@ -4,3 +4,7 @@ stand/*.json merge=stand
 # Erzeugte Dateien (tools/module_erzeugen.py): Importe als Menge, Tabellenzeilen je Modul; danach neu erzeugen.
 AustrianLawLean.lean merge=erzeugt
 site/module.md merge=erzeugt
+# Fortlaufendes Protokoll: beide Seiten behalten.
+CORRECTIONS.md merge=union
+# Befunde: fortlaufende Liste, beide Seiten behalten (neue Befunde kommen nach site/beitraege/befunde/).
+site/befunde.md merge=union

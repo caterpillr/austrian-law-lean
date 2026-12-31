@@ -50,19 +50,20 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p28/abs3: Übertragung der Erhaltung an die Gemeinde (‚kann‘) gegen Widerruf; die Vergütung im Einheitsausmaß hat keinen Satz im Gesetz
-* @nicht-modelliert 20000068/p30/abs2: Beteiligung der Gemeinden nur durch Vereinbarung
-* @nicht-modelliert 20000068/p31/abs3: Übernahme durch das Land bei besonderer Bedeutung (‚kann‘)
-* @nicht-modelliert 20000068/p31/abs1: Bedingung der Einbeziehung (‚grundsätzlich‘), mit Ausnahmen ohne Maß
-* @nicht-modelliert 20000068/p33/abs2/satz4-5: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung; Anmerkung zur Fassung
-* @nicht-modelliert 20000068/p28/abs2/satz1: jährliche Festsetzung des Kostenbetrags nach dem Aufwand, ohne Maß
-* @nicht-modelliert 20000068/p28/abs4/satz2-3: Entscheidung über Einwendungen durch die Landesregierung; Anmerkung zur Fassung
-* @nicht-modelliert 20000068/p32/abs1: Zuständigkeit für die Erhaltung der Landesstraßen
-* @nicht-modelliert 20000068/p32/abs3: Instandhaltung durch eigene Organe oder Übertragung an Gemeinden gegen Vergütung; vergütet wird nur, wenn
+* @nicht-modelliert 20000068/p28@LST40000935/abs3: Übertragung der Erhaltung an die Gemeinde (‚kann‘) gegen Widerruf; die Vergütung im Einheitsausmaß hat keinen Satz im Gesetz
+* @nicht-modelliert 20000068/p30@LST40000937/abs2: Beteiligung der Gemeinden nur durch Vereinbarung
+* @nicht-modelliert 20000068/p31@LST40000938/abs3: Übernahme durch das Land bei besonderer Bedeutung (‚kann‘)
+* @nicht-modelliert 20000068/p31@LST40000938/abs1: Bedingung der Einbeziehung (‚grundsätzlich‘), mit Ausnahmen ohne Maß
+* @nicht-modelliert 20000068/p33@LST40000940/abs2/satz4-5: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung; Anmerkung zur Fassung
+* @nicht-modelliert 20000068/p28@LST40000935/abs2/satz1: jährliche Festsetzung des Kostenbetrags nach dem Aufwand, ohne Maß
+* @nicht-modelliert 20000068/p28@LST40000935/abs4/satz2-3: Entscheidung über Einwendungen durch die Landesregierung; Anmerkung zur Fassung
+* @nicht-modelliert 20000068/p32@LST40000939/abs1: Zuständigkeit für die Erhaltung der Landesstraßen
+* @nicht-modelliert 20000068/p32@LST40000939/abs3: Instandhaltung durch eigene Organe oder Übertragung an Gemeinden gegen Vergütung; vergütet wird nur, wenn
   sich die Landesregierung von der ordnungsmäßigen Instandhaltung überzeugt hat (nicht gerechnet)
-* @nicht-modelliert 20000068/p33/abs1: Beschluss der Landesregierung über Herstellung, Umwandlung und Auflassung nach örtlicher Verhandlung
-* @nicht-modelliert 20000068/p36/abs1: Besorgung der Erhaltung durch das Land, Zuständigkeit
-* §§ 34 und 35 (Ausführung, Vorschüsse), §§ 37 und 38 (Zufahrtstraßen und Konkurrenzstraßen).
+* @nicht-modelliert 20000068/p33@LST40000940/abs1: Beschluss der Landesregierung über Herstellung, Umwandlung und Auflassung nach örtlicher Verhandlung
+* @nicht-modelliert 20000068/p36@LST40000943/abs1: Besorgung der Erhaltung durch das Land, Zuständigkeit
+* § 34 (Art der Bauausführung entscheidet die Landesregierung); Vorschüsse (§ 35), Zufahrtstraßen und Konkurrenzstraßen (§§ 37 und 38)
+  stehen in `AustrianLawLean.StmkStrG.Traeger`.
 -/
 
 -- Modultabelle: §§ 28 bis 33, 36 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Ortsdurchfahrten, Winterdienst, Kostentragung, Eisenbahn-Zufahrt) | `mehrkosten_braucht_beides`, `drittel_summe`
@@ -79,7 +80,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
 /-- **§ 28 Abs 1 Satz 2**: Muss die Gemeinde für die Mehrkosten einer besonderen Ausführung oder der Reinigung aufkommen? Nur wenn sie in den
     besonderen Bedürfnissen der Ortsbewohner begründet **und** im unverbauten Gebiet entbehrlich wären. Vorausgesetzt ist eine Strecke einer
     Landes- oder Konkurrenzstraße in einer geschlossenen Ortschaft (Abs 1 Satz 1).
-    @key 20000068/p28/abs1/satz2 -/
+    @key 20000068/p28@LST40000935/abs1/satz2 -/
 def gemeindeTraegtMehrkosten (beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich : Wertung) : Wertung :=
   Wertung.und beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich
 
@@ -93,7 +94,7 @@ example : gemeindeTraegtMehrkosten ja ja = ja := (mehrkosten_braucht_beides ja j
 
 /-- **§ 28 Abs 1 Satz 1**: Höchstbetrag in Cent, den die Straßenverwaltung für eine Strecke in einer geschlossenen Ortschaft bestreitet: die
     Kosten dieser Strecke, höchstens aber der Betrag, der auf eine gleich lange anstoßende Strecke im Freien entfällt.
-    @key 20000068/p28/abs1/satz1 -/
+    @key 20000068/p28@LST40000935/abs1/satz1 -/
 def verwaltungBestreitetCent (kostenOrtschaftCent freilandGleicherLaengeCent : Nat) : Nat :=
   min kostenOrtschaftCent freilandGleicherLaengeCent
 
@@ -106,7 +107,7 @@ example : verwaltungBestreitetCent 1 2 ≤ 2 := (verwaltung_gedeckelt 1 2).1
 
 /-- **§ 28 Abs 2 Satz 2**: Ist der Festsetzungszeitraum von `jahre` Jahren zulässig? Ein Jahr ist die Regel; die Straßenverwaltung kann bis auf
     fünf erweitern.
-    @key 20000068/p28/abs2/satz2 -/
+    @key 20000068/p28@LST40000935/abs2/satz2 -/
 def festsetzungsZeitraumZulaessig (jahre : Nat) : Bool := decide (1 ≤ jahre) && decide (jahre ≤ 5)
 
 /-- Beginn der modellierten Fassung. -/
@@ -120,7 +121,7 @@ def einwendungEnde (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
   Ende.aus (beginn.toTag + einwendungTage) (max (beginn.toTag + einwendungTage) (r.ende k (beginn.toTag + einwendungTage)).spaet)
 
 /-- **§ 28 Abs 4 Satz 1**: Ist eine Einwendung am Tag `eingebracht` rechtzeitig? `none` für einen Fristbeginn vor dem 5. 7. 2008.
-    @key 20000068/p28/abs4/satz1 -/
+    @key 20000068/p28@LST40000935/abs4/satz1 -/
 def einwendungRechtzeitig (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) : Option Wertung :=
   if beginn.lt geltung then none
   else some ((einwendungEnde r k beginn).rechtzeitig eingebracht.toTag)
@@ -169,10 +170,10 @@ inductive Aufgabe where
     Ortschaften nur bis zum Freilandbetrag (§ 28 Abs 1 Satz 1, `verwaltungBestreitetCent`); dort bleiben auch § 28 Abs 1 Satz 2
     (`gemeindeTraegtMehrkosten`) und beim Bau eine vereinbarte Beteiligung (§ 30 Abs 2) unberührt; § 31 Abs 3 lässt das Land Kosten nach Abs 2
     und § 28 übernehmen.
-    @key 20000068/p29
-    @key 20000068/p30/abs1
-    @key 20000068/p31/abs2
-    @key 20000068/p32/abs2 -/
+    @key 20000068/p29@LST40000936
+    @key 20000068/p30@LST40000937/abs1
+    @key 20000068/p31@LST40000938/abs2
+    @key 20000068/p32@LST40000939/abs2 -/
 def traeger : Aufgabe → Traeger
   | .winterdienst => .strassenverwaltung
   | .landesstrasseBau | .landesstrasseErhaltung => .land
@@ -195,9 +196,9 @@ structure Drittel where
 
 /-- **§ 33 Abs 2**: die Herstellungs- oder Umwandlungskosten. `nurGemeinden` (Wertung) gilt, wenn die Straße nur einer oder mehreren Gemeinden
     zugute kommt oder der Bahnhof nur ihnen dienen soll (Satz 2 und 3 des Abs); offen ergibt `none`.
-    @key 20000068/p33/abs2/satz1
-    @key 20000068/p33/abs2/satz2
-    @key 20000068/p33/abs2/satz3 -/
+    @key 20000068/p33@LST40000940/abs2/satz1
+    @key 20000068/p33@LST40000940/abs2/satz2
+    @key 20000068/p33@LST40000940/abs2/satz3 -/
 def herstellung (nurGemeinden : Wertung) : Option Drittel :=
   match nurGemeinden with
   | .ja => some ⟨1, 1, 1⟩
@@ -207,7 +208,7 @@ def herstellung (nurGemeinden : Wertung) : Option Drittel :=
 /-- **§ 36 Abs 2**: Der Anteil der Bahnunternehmung an der Erhaltung in Dritteln; ein bereits rechtskräftig festgesetzter Beitrag bleibt
     aufrecht, dann `none`. Abs 2 Satz 2 betrifft Beiträge, die bei Erlassung des Gesetzes bereits
     rechtskräftig festgesetzt waren (‚derzeit‘).
-    @key 20000068/p36/abs2 -/
+    @key 20000068/p36@LST40000943/abs2 -/
 def erhaltungBahnDrittel (frueherRechtskraeftig : Bool) : Option Nat := if frueherRechtskraeftig then none else some 1
 
 /-- **Die Anteile an der Herstellung ergeben immer das Ganze, und die Bahn trägt stets ein Drittel.** -/

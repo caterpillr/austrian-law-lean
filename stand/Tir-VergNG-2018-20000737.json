@@ -1,0 +1,150 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000737",
+  "indizes": [
+    "7200 Beschaffung, Vergabe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40041106",
+      "hash": "sha256:9aa735680776d0724ddfbca6a9c22662404b081238d426a6a3d5db66770e6053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40041111",
+      "hash": "sha256:b756af0acd6800032dd1ba45887774b6334251c06c0a18887746f9c56a1c7525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40041112",
+      "hash": "sha256:48db7a786517cad0bc1accb27b22887ce4e59bdca04ecae44991ef898c5ffe73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40041115",
+      "hash": "sha256:4e0732f1db9fcd9cce921765657e2ce91fd47c2ba9f2bb7c1204f5b79a256bdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40041121",
+      "hash": "sha256:5ae67d6c9d28a0eb3fffd9c24a9386ef1ec7ac123ebf53ed351180a5250d0cb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40041123",
+      "hash": "sha256:94806a08f6f733c4ff4dbee74d86f5fef562e05fa586150a8a6d5743b8663122",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean",
+        "AustrianLawLean/TirVergabenachpruefung/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40041125",
+      "hash": "sha256:7b0e1cf86f59d9891ac13648d980ab8ce2c94b07a940fd9375ccf0ddbeafd315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40041935",
+      "hash": "sha256:f5eb8c0d76522a6f074c49ea084d48ab3eed2714c6c87828a5c408a731ed3e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40041105",
+      "hash": "sha256:fe5043c541df7cbddd166f0f1992db8cf0d45d32228781e2f89834b5eade33f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir VergNG 2018",
+      "gesetzesnummer": "20000737",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40041124",
+      "hash": "sha256:f84f9094ddaa7533d5297b6350deabc429259a137261cd4437cd1171e7ca3102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirVergabenachpruefung/Rechtsfolgen.lean"
+      ]
+    }
+  ]
+}

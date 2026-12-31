@@ -33,7 +33,7 @@ Keine gefunden.
 
 ## Befunde
 
-Art. XVII § 2 Abs 1 Z 12 setzt den damals eingefügten § 92b (heute § 92c) für Klagen nach dem 31. Dezember 1985 in Kraft, nicht schon mit
+Art. XVII § 2 Abs 1 Z 12 setzt den damals eingefügten § 92b (heute § 92d) für Klagen nach dem 31. Dezember 1985 in Kraft, nicht schon mit
 den übrigen Ziffern am 1. Mai 1983.
 
 ## Annahmen
@@ -51,12 +51,12 @@ diesem Zeitpunkt‘; ein am 31. Dezember 1986 anhängig gewordenes Verfahren wir
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. XVII § 2 ZVN 1983 (JN) | `jnArt17_stichtage_1983`, `jnArt17_92c_ab_1986`, `jnArt17_eheverfahren`
+-- Modultabelle: Art. XVII § 2 ZVN 1983 (JN) | `jnArt17_stichtage_1983`, `jnArt17_92d_ab_1986`, `jnArt17_eheverfahren`
 
 namespace AustrianLawLean.JN.UebergangZVN1983
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.JN.WahlgerichtsstandNetzUndReise (par92cKlage)
+open AustrianLawLean.JN.WahlgerichtsstandNetzUndReise (par92dKlage)
 
 /-- Die Gruppen der Ziffern, je mit dem Ereignis, an das die Stichtagsregel knüpft. -/
 inductive Teil where
@@ -69,14 +69,14 @@ inductive Teil where
   deriving DecidableEq, Repr
 
 /-- Art. XVII § 2 Abs 1 Z 2, 6 und 12: Ist die neue Fassung bei diesem Ereignistag anzuwenden? Z 2 und Z 6 ab 1. Mai 1983, Z 12 ab
-1. Jänner 1986 (`par92cKlage`).
+1. Jänner 1986 (`par92dKlage`).
 @key 10001697/art17p2/abs1/z2
 @key 10001697/art17p2/abs1/z6
 @key 10001697/art17p2/abs1/z12 -/
 def neuesRecht (teil : Teil) (ereignisAm : Datum) : Bool :=
   match teil with
   | .vorgaenge | .beschluss => Datum.lt ⟨1983, 4, 30⟩ ereignisAm
-  | .klagen51Und92b => Datum.le par92cKlage ereignisAm
+  | .klagen51Und92b => Datum.le par92dKlage ereignisAm
 
 /-- Art. XVII § 2 Abs 1 Z 1: Art. II Z 7 verlangt, dass alle zugrundeliegenden Klagen nach dem 30. April 1983 eingelangt sind; ohne Klage keine
 Antwort.
@@ -115,8 +115,8 @@ theorem jnArt17_stichtage_1983 :
       alleKlagenNachStichtag [⟨1983, 5, 1⟩, ⟨1983, 6, 1⟩] = some true ∧ alleKlagenNachStichtag [⟨1983, 4, 30⟩, ⟨1983, 6, 1⟩] = some false ∧
       alleKlagenNachStichtag [] = none := by decide
 
-/-- Die Klagen zu § 51 Abs 1 Z 6 und 7 und § 92b erst ab 1. Jänner 1986, derselbe Tag wie beim Gerichtsstand des § 92c. -/
-theorem jnArt17_92c_ab_1986 :
+/-- Die Klagen zu § 51 Abs 1 Z 6 und 7 und § 92b erst ab 1. Jänner 1986, derselbe Tag wie beim Gerichtsstand des heutigen § 92d. -/
+theorem jnArt17_92d_ab_1986 :
     neuesRecht .klagen51Und92b ⟨1985, 12, 31⟩ = false ∧ neuesRecht .klagen51Und92b ⟨1986, 1, 1⟩ = true ∧
       neuesRecht .klagen51Und92b ⟨1983, 5, 1⟩ = false := by decide
 

@@ -3,8 +3,8 @@ import AustrianLawLean.GSpG.Abgabenschuld
 /-!
 # Konzessionsabgabe des Konzessionärs (§ 17 GSpG)
 
-Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. GSpG § 17 (`NOR40269941`, ab 1. Juli 2025; `NOR40248331` bis 30. Juni 2025, Außerkrafttreten 30.06.2025), § 57 Abs 2
-(`NOR40269942`, siehe `GSpG.Gluecksspielabgabe`). Eine künftige Fassung von § 17 ist nicht kundgemacht (Abfrage mit `--datum 2028-01-01` liefert dasselbe Dokument).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. GSpG § 17 (`NOR40282730`, idF BGBl. I Nr. 128/2026, seit 29. Dezember 2026; `NOR40269941` vom 1. Juli 2025 bis 28. Dezember 2026;
+`NOR40248331` bis 30. Juni 2025), § 57 Abs 2 (`NOR40282765`, siehe `GSpG.Gluecksspielabgabe`).
 
 Zitate:
 * **§ 17 Abs 1 GSpG:** „Der Konzessionär hat für die Überlassung des Rechts zur Durchführung der Glücksspiele eine Konzessionsabgabe zu entrichten.“
@@ -13,12 +13,12 @@ Zitate:
   Einsätze abzüglich der ausgezahlten Gewinne sind.“
 * **§ 17 Abs 3 GSpG:** „Die Konzessionsabgabe beträgt: 1. für Lotto, Toto und Zusatzspiel nach § 8 für die ersten 400 Millionen Euro 18,5 vH; für alle weiteren Beträge 27,5 vH; 2. für
   Sofortlotterien ................... 17,5 vH; 3. für die Klassenlotterie .................. 2 vH; 4. für das Zahlenlotto .................. 27,5 vH; 5. für Nummernlotterien .............. 17,5 vH;
-  6. für Bingo und Keno ................. 27,5 vH; 7. für Elektronische Lotterien, ausgenommen Elektronische Lotterien über Video Lotterie Terminals nach § 12a Abs. 2 ............ 45 vH.“
-  (bis 30. Juni 2025: Z 7 „40 vH“, `NOR40248331`)
+  6. für Bingo und Keno ................. 27,5 vH; 7. für Online-Glücksspiel (§ 14 Abs. 1 zweiter Satz in Verbindung mit § 13) ............ 45 vH.“ (bis 28. Dezember 2026: „Elektronische Lotterien, ausgenommen Elektronische
+  Lotterien über Video Lotterie Terminals nach § 12a Abs. 2“; diese Regeln bleiben nach § 60 Abs 57 bis 30. September 2027 anzuwenden. Bis 30. Juni 2025: Z 7 „40 vH“, `NOR40248331`)
 * **§ 17 Abs 5 GSpG (Satz 1):** „Die Konzessionsabgabe ist jeweils am 20. des der Leistung der Einsätze folgenden Kalendermonats fällig; bei Sofortlotterien berechnet sich die Frist ab dem Zeitpunkt, in dem
   im Verhältnis zwischen Konzessionär und Vertriebsstelle die Abrechenbarkeit der geleisteten Einsätze eingetreten ist.“
 * **§ 17 Abs 6 GSpG:** „Der Konzessionär trägt die Glücksspielabgabe nach § 57 für die durchgeführten Glücksspiele.“
-* **§ 57 Abs 2 Satz 2 GSpG:** „Besteht eine Abgabenpflicht nach § 17 Abs. 3, sind Ausspielungen gemäß § 12a von der Glücksspielabgabe befreit.“
+* **§ 57 Abs 2 Satz 2 GSpG:** „Besteht für diese Ausspielungen eine Abgabenpflicht nach § 17 Abs. 3, sind sie von der Glücksspielabgabe nach diesem Absatz befreit.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

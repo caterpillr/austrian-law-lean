@@ -1,0 +1,23 @@
+digraph "Bild 2: Frühere Staatsbürger" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2: Frühere Staatsbürger"; labelloc=t; fontname="Helvetica";
+  "kindv" [label="Verloren, als Sie noch nicht\nvoll handlungsfähig waren\n(meist: Kind), nicht durch\nEntziehung, seither fremd,\nrechtmäßig hier, und seit der\nVolljährigkeit höchstens\n2 Jahre?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.anspruchAlsKindVerloren", tooltip="Verloren, als Sie noch nicht voll handlungsfähig waren (meist: Kind), nicht durch Entziehung, seither fremd, rechtmäßig hier, und seit der Volljährigkeit höchstens 2 Jahre?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205575/NOR40205575.html", fillcolor="#dbe9f7"];
+  "ehev" [label="Verloren durch Heirat mit einem\nAusländer, durch Annahme seiner\nStaatsangehörigkeit oder weil Sie\nbeide zugleich dieselbe annahmen\n(auch eingetragene Partner), Ehe seit höchstens 5 Jahren\naufgelöst, seither fremd?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.anspruchNachEhe", tooltip="Verloren durch Heirat mit einem Ausländer, durch Annahme seiner Staatsangehörigkeit oder weil Sie beide zugleich dieselbe annahmen (auch eingetragene Partner), Ehe seit höchstens 5 Jahren aufgelöst, seither fremd?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40076030/NOR40076030.html", fillcolor="#f2f2f2"];
+  "zehnj" [label="Waren Sie mindestens 10 Jahre\nununterbrochen Österreicher,\nnicht durch Entziehung\nverloren, und leben Sie jetzt\nin Österreich?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.ohneWartezeit", tooltip="Waren Sie mindestens 10 Jahre ununterbrochen Österreicher, nicht durch Entziehung verloren, und leben Sie jetzt in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "a12z2" [label="Anspruch ohne Wartezeit: Antrag\nbinnen 2 Jahren nach der\nVolljährigkeit (nicht versäumen).\nDie anderen Bedingungen gelten:\nweiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.anspruchAlsKindVerloren", tooltip="Anspruch ohne Wartezeit: Antrag binnen 2 Jahren nach der Volljährigkeit (nicht versäumen). Die anderen Bedingungen gelten: weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205575/NOR40205575.html", fillcolor="#d0d0d0", peripheries=2];
+  "a13" [label="Anspruch ohne Wartezeit: Antrag\nbinnen 5 Jahren nach Auflösung\nder Ehe (nicht versäumen). Die\nanderen Bedingungen gelten:\nweiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.anspruchNachEhe", tooltip="Anspruch ohne Wartezeit: Antrag binnen 5 Jahren nach Auflösung der Ehe (nicht versäumen). Die anderen Bedingungen gelten: weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40076030/NOR40076030.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohnewarten" [label="Sie dürfen ohne Wartezeit wieder\neingebürgert werden, ein Anspruch\nbesteht nicht. Verwaltungsstrafen\nhindern nicht. Weiter mit Bild 6\n(bisherigen Pass in der Regel\naufgeben).", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.ohneWartezeit", tooltip="Sie dürfen ohne Wartezeit wieder eingebürgert werden, ein Anspruch besteht nicht. Verwaltungsstrafen hindern nicht. Weiter mit Bild 6 (bisherigen Pass in der Regel aufgeben).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter3" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.frist", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "fofen" [label="Offen: Fragen Sie die Behörde.\nDie Fristen (2 Jahre nach der\nVolljährigkeit, 5 Jahre nach\nder Ehe) laufen. Sonst: Bild 3.", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.anspruchNachEhe", tooltip="Offen: Fragen Sie die Behörde. Die Fristen (2 Jahre nach der Volljährigkeit, 5 Jahre nach der Ehe) laufen. Sonst: Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205575/NOR40205575.html", fillcolor="#d0d0d0", peripheries=2];
+  "kindv" -> "a12z2" [label="ja"];
+  "kindv" -> "ehev" [label="nein"];
+  "ehev" -> "a13" [label="ja"];
+  "ehev" -> "zehnj" [label="nein"];
+  "zehnj" -> "ohnewarten" [label="ja"];
+  "zehnj" -> "weiter3" [label="nein"];
+  "zehnj" -> "fofen" [label="unklar"];
+  "ehev" -> "fofen" [label="unklar"];
+  "kindv" -> "fofen" [label="unklar"];
+}

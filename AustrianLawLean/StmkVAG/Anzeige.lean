@@ -71,8 +71,9 @@ Altbewilligungen von 2012.
 * **Grenzen beidseitig:** 300 Personen und 20 000 Personen (`klein_grenze_300`, `gross_grenze_20000`), bei 300 in der
   Lesart des Modells, dass beide Zahlen passen müssen (Annahme 1, offen).
 * **Ein „oder“, zwei Verfahren:** Die beiden Lesarten des § 2 Z 9 unterscheiden sich genau dann, wenn nur eine der beiden
-  Zahlen über 300 liegt und Zeit und Dauer passen (`lesarten_klein_verschieden_gdw`). Dann heißt das Ergebnis `.anzeigen`
-  nur: nach der strengeren Lesart.
+  Zahlen über 300 liegt und Zeit und Dauer passen (`lesarten_klein_verschieden_gdw`). Dann ist die Verfahrensart offen
+  (`lesarten_offen`), außer eine Gefährdung steht fest (dann anzeigen). Eine dritte Lesart nach der Dauer
+  (`kleinTatsachenNachDauer`) geht dort mit einer der beiden mit (`lesart_dauer_zwischen`).
 * Die Kleinveranstaltung verlangt die Zeit zwischen 8 und 23 Uhr und höchstens drei Veranstaltungstage.
 
 ## Annahmen und Lesarten
@@ -86,6 +87,13 @@ Altbewilligungen von 2012.
    (Stand 11. Juni 2014) lässt die Gesamtzahl genügen, bei eintägigen Veranstaltungen auch die gleichzeitige Zahl. Für die strengere
    Lesart spricht, dass sonst eine Veranstaltung zugleich klein und groß sein kann
    (`klein_eine_zahl_und_gross`). Materialien und Rechtsprechung dazu wurden nicht gefunden.
+   **Dritte Lesart nach der Dauer** (`kleinTatsachenNachDauer`): Der Veranstaltungsleitfaden für Vereine auf
+   verwaltung.steiermark.at (Stand 21. Oktober 2014, Pkt. 11; Verwaltungsauskunft, keine Norm) nennt als Kleinveranstaltung
+   eine höchstens dreitägige mit insgesamt nicht mehr als 300 erwarteten Personen ‚oder‘ eine eintägige, die gleichzeitig von
+   nicht mehr als 300 Personen besucht werden kann. Pkt. 9 desselben Leitfadens nennt bei anzeige- und meldepflichtigen
+   Veranstaltungen allgemein die gleichzeitige Zahl. Ein Schreiben der Landesverwaltung von 2012 mit derselben Unterscheidung,
+   das ein Hinweis von außen nennt, war nicht abrufbar und ist hier nicht verwertet. Die Lesart liegt zwischen den beiden
+   anderen und entscheidet deren Streit nicht. Für § 2 Z 8 sagt der Leitfaden nichts.
 2. **Lesart Monate:** Drei Monate werden nicht in Tagen umgerechnet; `frist` liefert für die Bewilligung `none`.
 3. **Tatsachen als Eingabe:** Gesamtzahl, gleichzeitige Zahl, Beginn- und Endstunde und Dauer in Tagen sind
    Pflichtfelder.
@@ -97,15 +105,13 @@ Altbewilligungen von 2012.
 * §§ 1, 2 Z 5 und 6, 3 Abs 2, 6 und 13 (Öffentlichkeit, Ausnahmen, Veranstalter, Verbote) stehen in `StmkVAG.Geltung`. Trifft
   eine Ausnahme des § 1 Abs 2 zu (etwa Z 15 und Z 16, Laternenfeste und Maibaum-Aufstellen), ist nichts zu melden, auch wenn
   dieses Modul `.melden` ausgibt.
-* § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): hier
-  nicht eingeordnet; die Einordnung nach Größe gilt nur für die Fälle ohne diese Zusatzmerkmale.
+* § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): nur in
+  `verfahrenMitDeckung`; `verfahren` ordnet nach Größe ein und gilt für die Fälle ohne diese Zusatzmerkmale.
 * § 8 Abs 7 bis 9, § 9 Abs 8, §§ 10, 11, 15, 16, 18, 20 und 23 (Entscheidungsfristen, Fiktion, Stätten, Behörden) stehen in
   `StmkVAG.Verfahren`. Nicht modelliert sind § 8 Abs 3 bis 6, § 9 Abs 3 bis 7; § 29 Abs 1 außer Z 5 und Z 15 nur als
   Übertretung in `StmkVAG.Betrieb`.
-* § 2 Z 9 lit b, zweite Alternative: In Gastgewerbebetrieben genügen die gewerberechtlich zulässigen Betriebszeiten
-  statt der Zeit zwischen 8 und 23 Uhr. Das Modell kennt nur die Zeit zwischen 8 und 23 Uhr (`kleinveranstaltung`);
-  eine Veranstaltung in einem Gastgewerbebetrieb außerhalb dieser Zeit wird daher als nicht klein gewertet, obwohl
-  das Gesetz sie als klein zuließe (`StmkVAG.Geltung.klein` führt beide Alternativen). Das Ergebnis `.anzeigen` ist dort nicht belastbar.
+* § 2 Z 9 lit b, zweite Alternative (Betriebszeiten eines Gastgewerbebetriebs): `kleinveranstaltung` und `verfahren` kennen nur
+  8 bis 23 Uhr; die Alternative führen `kleinTatsachenMitGasthaus` und `verfahrenMitDeckung` (und `StmkVAG.Geltung.klein`).
 * Die Strafhöhe wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -123,8 +129,9 @@ inductive Verfahren where
   | melden
   | anzeigen
   | bewilligen
-  /-- Die Verfahrensart hängt an der offenen Wertung Gefährdung (§ 2 Z 9 lit a): mit `nein` melden,
-  mit `ja` anzeigen. -/
+  /-- Offen: die Verfahrensart hängt an der offenen Wertung Gefährdung (§ 2 Z 9 lit a: mit `nein` melden, mit `ja`
+  anzeigen) oder am „oder“ der Z 9 (nur eine der beiden Zahlen über 300, Annahme 1), oder, nur bei `verfahrenMitDeckung`,
+  eine Großveranstaltung ist bloß mobil bewilligt oder im Gasthaus. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -149,16 +156,22 @@ def grossveranstaltung (v : Veranstaltung) : Prop :=
   20000 < v.gesamtPersonen ∨ 20000 < v.gleichzeitig
 
 /-- § 2 Z 9 ohne lit a: die Tatsachen der Kleinveranstaltung (Lesart: beide Zahlen höchstens 300; lit b Zeit 8 bis
-23 Uhr; lit c höchstens drei Tage). Die Gastgewerbe-Alternative der lit b (Betriebszeiten statt 8 bis 23 Uhr) ist nicht
-modelliert (siehe Dateikopf). -/
+23 Uhr; lit c höchstens drei Tage). Die Gastgewerbe-Alternative der lit b (Betriebszeiten statt 8 bis 23 Uhr) steht in
+`kleinTatsachenMitGasthaus`. -/
 def kleinTatsachen (v : Veranstaltung) : Prop :=
   v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ 8 ≤ v.beginnStunde ∧
     v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
 
 /-- § 2 Z 9 ohne lit a in der Gegenlesart (Annahme 1): Eine der beiden Zahlen höchstens 300 genügt; Zeit und Dauer wie in
-`kleinTatsachen`. Das Modell rechnet nicht damit, es zeigt nur, wo die Lesarten auseinandergehen. -/
+`kleinTatsachen`. Wo sie von `kleinTatsachen` abweicht, gibt `verfahren` offen. -/
 def kleinTatsachenEineZahl (v : Veranstaltung) : Prop :=
   (v.gesamtPersonen ≤ 300 ∨ v.gleichzeitig ≤ 300) ∧ 8 ≤ v.beginnStunde ∧
+    v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
+
+/-- § 2 Z 9 ohne lit a in der dritten Lesart nach der Dauer (Leitfaden des Landes, Annahme 1): insgesamt höchstens 300
+erwartet, oder eintägig und gleichzeitig höchstens 300; Zeit und Dauer wie in `kleinTatsachen`. -/
+def kleinTatsachenNachDauer (v : Veranstaltung) : Prop :=
+  (v.gesamtPersonen ≤ 300 ∨ (v.dauerTage = 1 ∧ v.gleichzeitig ≤ 300)) ∧ 8 ≤ v.beginnStunde ∧
     v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
 
 /-- § 2 Z 9: feststehende Kleinveranstaltung: die Tatsachen (`kleinTatsachen`) und die Wertung, ob eine
@@ -175,13 +188,17 @@ instance (v : Veranstaltung) : Decidable (kleinTatsachen v) := by
 instance (v : Veranstaltung) : Decidable (kleinTatsachenEineZahl v) := by
   unfold kleinTatsachenEineZahl; infer_instance
 
+instance (v : Veranstaltung) : Decidable (kleinTatsachenNachDauer v) := by
+  unfold kleinTatsachenNachDauer; infer_instance
+
 instance (v : Veranstaltung) : Decidable (kleinveranstaltung v) := by
   unfold kleinveranstaltung; infer_instance
 
 /-- Verfahrensart: Großveranstaltung bewilligen (§ 9), Kleinveranstaltung melden (§ 7 Abs 1 Z 4),
 sonst anzeigen (§ 8 Abs 1). Feststehendes zuerst: Großveranstaltung und fehlende Tatsachen der Kleinveranstaltung
 entscheiden ohne die Wertung; sonst entscheidet die Wertung Gefährdung (lit a), offen bleibt offen.
-Lesart: Liegt nur eine der beiden Zahlen über 300, gilt `.anzeigen` nur nach der strengeren Lesart (Annahme 1). -/
+Liegt nur eine der beiden Zahlen über 300, gehen die Lesarten zum „oder“ auseinander (Annahme 1): offen, außer eine
+Gefährdung steht fest (dann in jeder Lesart anzeigen). -/
 def verfahren (v : Veranstaltung) : Verfahren :=
   if grossveranstaltung v then .bewilligen
   else if kleinTatsachen v then
@@ -189,7 +206,43 @@ def verfahren (v : Veranstaltung) : Verfahren :=
     | .nein => .melden
     | .ja => .anzeigen
     | .offen => .offen
+  else if kleinTatsachenEineZahl v then
+    match v.gefaehrdung with
+    | .ja => .anzeigen
+    | .nein => .offen
+    | .offen => .offen
   else .anzeigen
+
+/-- § 7 Abs 1 Z 1 bis 3: Wodurch eine Veranstaltung gedeckt ist. -/
+inductive Deckung where
+  | keine
+  /-- § 7 Abs 1 Z 3 und § 9 Abs 1: von einer Veranstaltungsstättenbewilligung umfasst. -/
+  | staettenbewilligung
+  /-- § 7 Abs 1 Z 1: bewilligte mobile Veranstaltung. -/
+  | mobil
+  /-- § 7 Abs 1 Z 2: fremder Veranstalter in einer dafür genehmigten Gastgewerbebetriebsanlage. -/
+  | gasthaus
+  deriving DecidableEq, Repr
+
+/-- § 2 Z 9 ohne lit a mit der Gastgewerbe-Alternative der lit b: In einem Gastgewerbebetrieb genügen die gewerberechtlich
+zulässigen Betriebszeiten statt 8 bis 23 Uhr. Die Zahlen wie in `kleinTatsachen` (strenge Lesart, Annahme 1). -/
+def kleinTatsachenMitGasthaus (inBetriebszeiten : Bool) (v : Veranstaltung) : Prop :=
+  v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ ((8 ≤ v.beginnStunde ∧ v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23) ∨ inBetriebszeiten = true) ∧
+    v.dauerTage ≤ 3
+
+instance (i : Bool) (v : Veranstaltung) : Decidable (kleinTatsachenMitGasthaus i v) := by
+  unfold kleinTatsachenMitGasthaus; infer_instance
+
+/-- §§ 7 bis 9 mit Genehmigung: Die Stättenbewilligung nimmt auch eine Großveranstaltung von der Bewilligung aus (§ 9 Abs 1), es
+genügt die Meldung. Bei bewilligter mobiler Veranstaltung und beim fremden Veranstalter im Gasthaus nennt § 7 Abs 1 Z 1 und 2 die
+Meldepflicht ohne Obergrenze, § 9 Abs 1 nimmt aber nur die Stättenbewilligung aus: Über 20 000 Personen bleibt das hier offen.
+`inBetriebszeiten`: die Alternative der lit b (`kleinTatsachenMitGasthaus`): Sie ersetzt die Zeit 8 bis 23 Uhr, sonst gilt
+`verfahren`. -/
+def verfahrenMitDeckung (d : Deckung) (inBetriebszeiten : Bool) (v : Veranstaltung) : Verfahren :=
+  match d with
+  | .staettenbewilligung => .melden
+  | .mobil | .gasthaus => if grossveranstaltung v then .offen else .melden
+  | .keine => verfahren (if inBetriebszeiten then { v with beginnStunde := 8, endeStunde := 23 } else v)
 
 /-- Frist in Tagen vor Beginn: Meldung zwei Wochen (§ 7 Abs 2), Anzeige sechs Wochen (§ 8 Abs 2).
 Die Bewilligung hat drei Monate (§ 9 Abs 2); Monate werden hier nicht in Tage gerechnet, daher `none`. Bei offener
@@ -215,6 +268,28 @@ theorem lesarten_klein_verschieden_gdw (v : Veranstaltung) :
         8 ≤ v.beginnStunde ∧ v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3) := by
   unfold kleinTatsachenEineZahl kleinTatsachen
   omega
+
+/-- § 2 Z 9: Die Lesart nach der Dauer liegt zwischen der strengeren und der Gegenlesart. -/
+theorem lesart_dauer_zwischen (v : Veranstaltung) :
+    (kleinTatsachen v → kleinTatsachenNachDauer v) ∧ (kleinTatsachenNachDauer v → kleinTatsachenEineZahl v) := by
+  unfold kleinTatsachen kleinTatsachenNachDauer kleinTatsachenEineZahl
+  omega
+
+/-- § 2 Z 9 („oder“): Liegt nur eine der beiden Zahlen über 300, keine Großveranstaltung und steht keine Gefährdung fest,
+ist die Verfahrensart offen. -/
+theorem lesarten_offen (v : Veranstaltung) (hg : ¬ grossveranstaltung v) (h1 : ¬ kleinTatsachen v)
+    (h2 : kleinTatsachenEineZahl v) (hw : v.gefaehrdung ≠ .ja) : verfahren v = .offen := by
+  unfold verfahren
+  cases h : v.gefaehrdung <;> simp_all
+
+/-- Die drei Lesarten an den Beispielen der Frage: Sommerfest, 250 erwartet, 350 gleichzeitig möglich, ein oder zwei Tage:
+nach der Dauer klein, nach der strengeren Lesart nicht. Ausstellung, 2 000 erwartet, 300 gleichzeitig: eintägig klein,
+zweitägig nicht. -/
+theorem lesart_dauer_beispiele :
+    kleinTatsachenNachDauer ⟨250, 350, 10, 20, 1, .nein⟩ ∧ ¬ kleinTatsachen ⟨250, 350, 10, 20, 1, .nein⟩ ∧
+    kleinTatsachenNachDauer ⟨2000, 300, 10, 20, 1, .nein⟩ ∧ ¬ kleinTatsachenNachDauer ⟨2000, 300, 10, 20, 2, .nein⟩ ∧
+    ¬ kleinTatsachenNachDauer ⟨301, 301, 10, 20, 1, .nein⟩ ∧ ¬ kleinTatsachenNachDauer ⟨100, 100, 10, 20, 4, .nein⟩ := by
+  decide
 
 /-- § 2 Z 9: Was nach der strengeren Lesart klein ist, ist es auch nach der Gegenlesart. -/
 theorem klein_beide_dann_eine (v : Veranstaltung) (h : kleinTatsachen v) : kleinTatsachenEineZahl v := by
@@ -255,7 +330,7 @@ theorem klein_gefaehrdung (v : Veranstaltung) (h : v.gefaehrdung = .ja) :
   · unfold verfahren
     by_cases hk : kleinTatsachen v
     · simp [hg, hk, h]
-    · simp [hg, hk]
+    · simp [hg, hk, h]
 
 /-- § 2 Z 8 und Z 9: In der Gegenlesart kann eine Veranstaltung zugleich klein und groß sein (etwa über drei Tage 20 001
 Personen, nie mehr als 300 gleichzeitig). Das spricht für die strengere Lesart (Annahme 1). -/
@@ -279,58 +354,79 @@ example : verfahren { beispielKlein with gefaehrdung := .ja } = .anzeigen :=
 example : ¬ grossveranstaltung beispielKlein := klein_nicht_gross beispielKlein (by decide)
 
 /-- Feststehend schlägt offen: Ist die Veranstaltung nach den Zahlen eine Großveranstaltung oder fehlt eine Tatsache
-der Kleinveranstaltung (§ 2 Z 8, Z 9), ist die Verfahrensart für jede Antwort auf die Wertung Gefährdung dieselbe und
-nie offen. -/
-theorem feststehend_schlaegt_offen (v : Veranstaltung) (h : grossveranstaltung v ∨ ¬ kleinTatsachen v) (w : Wertung) :
+der Kleinveranstaltung in jeder Lesart (§ 2 Z 8, Z 9), ist die Verfahrensart für jede Antwort auf die Wertung Gefährdung
+dieselbe und nie offen. -/
+theorem feststehend_schlaegt_offen (v : Veranstaltung) (h : grossveranstaltung v ∨ ¬ kleinTatsachenEineZahl v) (w : Wertung) :
     verfahren { v with gefaehrdung := w } = verfahren v ∧ verfahren v ≠ .offen := by
   have hg : grossveranstaltung { v with gefaehrdung := w } ↔ grossveranstaltung v := Iff.rfl
   have hk : kleinTatsachen { v with gefaehrdung := w } ↔ kleinTatsachen v := Iff.rfl
+  have he : kleinTatsachenEineZahl { v with gefaehrdung := w } ↔ kleinTatsachenEineZahl v := Iff.rfl
   unfold verfahren
   by_cases h1 : grossveranstaltung v
   · simp [hg, h1]
-  · have h2 : ¬ kleinTatsachen v := h.resolve_left h1
-    simp [hg, hk, h1, h2]
+  · have h3 : ¬ kleinTatsachenEineZahl v := h.resolve_left h1
+    have h2 : ¬ kleinTatsachen v := fun c => h3 (klein_beide_dann_eine v c)
+    simp [hg, hk, he, h1, h2, h3]
 
-/-- Beispiel zu `feststehend_schlaegt_offen`: 301 gleichzeitige Besucher, Gefährdung offen: trotzdem anzeigen. -/
-example : verfahren { beispielKlein with gleichzeitig := 301, gefaehrdung := .offen } = .anzeigen := by decide
+/-- Beispiel zu `feststehend_schlaegt_offen`: 301 erwartete und gleichzeitige Besucher, Gefährdung offen: trotzdem
+anzeigen. Nur eine der beiden Zahlen über 300: offen. -/
+example : verfahren { beispielKlein with gesamtPersonen := 301, gleichzeitig := 301, gefaehrdung := .offen } = .anzeigen ∧
+    verfahren { beispielKlein with gleichzeitig := 301 } = .offen ∧
+    verfahren { beispielKlein with gleichzeitig := 301, gefaehrdung := .ja } = .anzeigen := by decide
 
 /-- Die Verfahrensart als flacher Ergebnistyp mit dem Offen-Ausgang `Verfahren.offen`. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Verfahren :=
   Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Verfahren.offen
 
-/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Bei festen Tatsachen verfeinert sich die Verfahrensart, wenn man
-die Wertung Gefährdung entscheidet (offen darf sich entscheiden, Entschiedenes bleibt), und sie ist nur dann offen,
-wenn die Antworten `ja` und `nein` zu verschiedenen Verfahren führen (anzeigen und melden). -/
-theorem verfahren_monoton_exakt (v : Veranstaltung) :
+/-- **Satz (Monotonie, Schnittstelle):** Bei festen Tatsachen verfeinert sich die Verfahrensart, wenn man die Wertung
+Gefährdung entscheidet (offen darf sich entscheiden, Entschiedenes bleibt). -/
+theorem verfahren_monoton (v : Veranstaltung) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => verfahren { v with gefaehrdung := w }) := by
+  have hg : ∀ w : Wertung, grossveranstaltung { v with gefaehrdung := w } ↔ grossveranstaltung v := fun _ => Iff.rfl
+  have hk : ∀ w : Wertung, kleinTatsachen { v with gefaehrdung := w } ↔ kleinTatsachen v := fun _ => Iff.rfl
+  have he : ∀ w : Wertung, kleinTatsachenEineZahl { v with gefaehrdung := w } ↔ kleinTatsachenEineZahl v :=
+    fun _ => Iff.rfl
+  intro a b hab
+  show _ = _ ∨ _ = _
+  rcases hab with rfl | rfl
+  · unfold verfahren
+    by_cases h1 : grossveranstaltung v
+    · simp [hg, h1]
+    · by_cases h2 : kleinTatsachen v
+      · simp [hg, hk, h1, h2]
+      · by_cases h3 : kleinTatsachenEineZahl v
+        · cases b <;> simp [hg, hk, he, h1, h2, h3]
+        · simp [hg, hk, he, h1, h2, h3]
+  · exact Or.inr rfl
+
+/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Gehen die Lesarten zum „oder“ nicht auseinander, ist die
+Verfahrensart nur dann offen, wenn die Antworten `ja` und `nein` zu verschiedenen Verfahren führen (anzeigen und melden).
+Sonst hängt das Offene auch an der Lesart, nicht an der Wertung. -/
+theorem verfahren_monoton_exakt (v : Veranstaltung) (hl : kleinTatsachenEineZahl v → kleinTatsachen v) :
     Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => verfahren { v with gefaehrdung := w }) ∧
       Grundlagen.WertungSchnittstelle.Exakt (fun w : Wertung => verfahren { v with gefaehrdung := w }) := by
   have hg : ∀ w : Wertung, grossveranstaltung { v with gefaehrdung := w } ↔ grossveranstaltung v := fun _ => Iff.rfl
   have hk : ∀ w : Wertung, kleinTatsachen { v with gefaehrdung := w } ↔ kleinTatsachen v := fun _ => Iff.rfl
-  refine ⟨?_, ?_⟩
-  · intro a b hab
-    show _ = _ ∨ _ = _
-    rcases hab with rfl | rfl
-    · unfold verfahren
-      by_cases h1 : grossveranstaltung v
-      · simp [hg, h1]
-      · by_cases h2 : kleinTatsachen v
-        · simp [hg, hk, h1, h2]
-        · simp [hg, hk, h1, h2]
-    · exact Or.inr rfl
-  · intro a ha
-    have ha' : verfahren { v with gefaehrdung := a } = .offen := by
-      have := ha
-      simp only [Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden, ne_eq, Classical.not_not] at this
-      exact this
-    have h1 : ¬ grossveranstaltung v := by
-      intro h; unfold verfahren at ha'; simp [hg, h] at ha'
-    have h2 : kleinTatsachen v := by
-      apply Classical.byContradiction; intro h; unfold verfahren at ha'; simp [hg, hk, h1, h] at ha'
-    have h3 : a = .offen := by
-      unfold verfahren at ha'; cases a <;> simp [hg, hk, h1, h2] at ha' ⊢
-    refine ⟨.ja, .nein, Or.inl h3, Or.inl h3, ?_, ?_, ?_⟩ <;>
-      simp only [Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden,
-        Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, verfahren, hg, hk, h1, h2, ↓reduceIte] <;> decide
+  have he : ∀ w : Wertung, kleinTatsachenEineZahl { v with gefaehrdung := w } ↔ kleinTatsachenEineZahl v :=
+    fun _ => Iff.rfl
+  refine ⟨verfahren_monoton v, ?_⟩
+  intro a ha
+  have ha' : verfahren { v with gefaehrdung := a } = .offen := by
+    have := ha
+    simp only [Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden, ne_eq, Classical.not_not] at this
+    exact this
+  have h1 : ¬ grossveranstaltung v := by
+    intro h; unfold verfahren at ha'; simp [hg, h] at ha'
+  have h2 : kleinTatsachen v := by
+    apply Classical.byContradiction
+    intro h
+    have h3 : ¬ kleinTatsachenEineZahl v := fun c => h (hl c)
+    unfold verfahren at ha'; simp [hg, hk, he, h1, h, h3] at ha'
+  have h3 : a = .offen := by
+    unfold verfahren at ha'; cases a <;> simp [hg, hk, h1, h2] at ha' ⊢
+  refine ⟨.ja, .nein, Or.inl h3, Or.inl h3, ?_, ?_, ?_⟩ <;>
+    simp only [Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden,
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, verfahren, hg, hk, h1, h2, ↓reduceIte] <;> decide
 
 /-- Beispiel zu `verfahren_monoton_exakt`: das Beispiel mit offener Wertung ist offen; entschieden ist es melden oder
 anzeigen. -/
@@ -388,5 +484,33 @@ example : verfahren { beispielKlein with gleichzeitig := 20001, gesamtPersonen :
 def hoechstStrafeEuro : Nat := 15000
 
 example : hoechstStrafeEuro = 15000 := by decide
+
+/-- **Satz:** Die Stättenbewilligung führt immer zur Meldung; ohne Genehmigung und ohne die Gasthaus-Zeiten entscheidet
+`verfahren`; mobil bewilligt oder im Gasthaus ist eine Großveranstaltung offen, sonst zu melden. -/
+theorem deckung_und_verfahren (v : Veranstaltung) (i : Bool) :
+    verfahrenMitDeckung .staettenbewilligung i v = .melden ∧ verfahrenMitDeckung .keine false v = verfahren v ∧
+    (grossveranstaltung v → verfahrenMitDeckung .mobil i v = .offen ∧ verfahrenMitDeckung .gasthaus i v = .offen) ∧
+    (¬ grossveranstaltung v → verfahrenMitDeckung .mobil i v = .melden ∧ verfahrenMitDeckung .gasthaus i v = .melden) := by
+  refine ⟨rfl, rfl, fun hg => ?_, fun hg => ?_⟩
+  · simp [verfahrenMitDeckung, hg]
+  · simp [verfahrenMitDeckung, hg]
+
+example : verfahrenMitDeckung .staettenbewilligung false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .melden ∧
+    verfahrenMitDeckung .keine false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .bewilligen ∧
+    verfahrenMitDeckung .mobil false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .offen ∧
+    verfahrenMitDeckung .gasthaus false ⟨100, 100, 10, 22, 1, .ja⟩ = .melden := by decide
+
+/-- Grenzfälle der Gasthaus-Zeit: bis 1 Uhr klein nur in den Betriebszeiten; die Zahlen und Tage gelten weiter. -/
+example : verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 3, .nein⟩ = .melden ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 18, 25, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨301, 300, 18, 25, 3, .nein⟩ = .offen ∧
+    verfahrenMitDeckung .keine true ⟨300, 301, 18, 25, 3, .nein⟩ = .offen ∧
+    verfahrenMitDeckung .keine true ⟨301, 301, 18, 25, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 4, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 3, .ja⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 3, .offen⟩ = .offen ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 8, 23, 3, .nein⟩ = .melden ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 7, 23, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 8, 24, 3, .nein⟩ = .anzeigen := by decide
 
 end AustrianLawLean.StmkVAG.Anzeige

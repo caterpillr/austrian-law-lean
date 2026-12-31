@@ -1,0 +1,97 @@
+{
+  "gesetzesnummer": "20006570",
+  "indizes": [
+    "41/04 Sprengmittel, Waffen, Munition"
+  ],
+  "normen": [
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40112189",
+      "hash": "sha256:f68a25fcd063d0df60f2155b4efef2201494734e4e65cc733816ceb1e340fb77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40175950",
+      "hash": "sha256:e02d5b1eb82a2374f2eedc8cd0cac94abe4a65b71cdb7c6804e3e3748c729c4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR40112206"
+      ],
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40112208",
+      "hash": "sha256:a53748b1b43d8139f36861aef4d7c0b82ecbe1852a44c4ad386eca24b8faf3a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40154759",
+      "hash": "sha256:08896d9a6344d9b84b3c596a4d00da15503614fd32d2cc32cb863b653c6686b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR40112227"
+      ],
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40189721",
+      "hash": "sha256:f3f6f03e2ac8133eff7cbb7f95c5e3cc338b7d060274efa64b02e927de9bab05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR40175980",
+        "NOR40154760",
+        "NOR40139058"
+      ],
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40112188",
+      "hash": "sha256:48a396ae21b56e3500d78f0ecce0a80ab82f46523fa126f37f9e7ac45423490e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    }
+  ]
+}

@@ -56,7 +56,8 @@ open MarkSchG.Schutz in
     Dezember 2019 für meine Waren benutzt, seither nicht. Kann ein Konkurrent im Dezember 2026 die
     Löschung beantragen? **Antwort:** Ja, nach § 33a Abs 1 MSchG kann „jedermann“ die Löschung
     beantragen, wenn die Marke fünf Jahre lang nicht ernsthaft benutzt wurde, außer ich kann die
-    Nichtbenutzung rechtfertigen. Hätte ich sie im Februar 2023 noch benutzt, wäre die Löschung
+    Nichtbenutzung rechtfertigen. Die ersten fünf Jahre nach dem Ende der Widerspruchsfrist sind
+    geschützt, hier sind sie vorbei (`MarkSchG.Verfall`). Hätte ich sie im Februar 2023 noch benutzt, wäre die Löschung
     nicht möglich (Monate ab Jänner 2019 gezählt: Dezember 2019 ist Monat 11, Februar 2023 Monat 49,
     Dezember 2026 Monat 95). -/
 theorem frage_marke_nicht_benutzt :

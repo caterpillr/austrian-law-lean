@@ -1,0 +1,781 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000076",
+  "indizes": [
+    "07 Wahlen, Volksabstimmungen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40035772",
+      "hash": "sha256:c4d2c1338723718748b269bfe00eca0f67f2cd572fb6e1156880d53902523b0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean",
+        "AustrianLawLean/VbgVolksabstG/Stimmrecht.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40001042",
+      "hash": "sha256:0b8aaa0f2e22c191022cdc3d3fbb768134a856d869ebc68968bce80bf0f527c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40042143",
+      "hash": "sha256:e5831a3a6558343e6cb6cbd80449e0654252ecc124f194187500d94847b755c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40001045",
+      "hash": "sha256:c90e0fb0a69ce00ddec4c32916d47aaa9efcd6fee12b2daf63a059240f51b76f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40035773",
+      "hash": "sha256:2387f67c0a237cecf92a1152af7e1da01830ccf3bb8b8d3f208c86168178ac89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40001047",
+      "hash": "sha256:d3cfbf42118eddecfb295d6117ab085bbc0be6d6a28b918f74c51acf1064294b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40001049",
+      "hash": "sha256:50822db3c24f1c97aae670373bf73208921fec5feb56cea965699bf4338cf363",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40042145",
+      "hash": "sha256:9269fc0e1a3f212c477643f10dd17b6548810c7cb81acf350ab5330eca6de47b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LVB40042148",
+      "hash": "sha256:60d01e36183710d0562363e8c9b374df415d2162a92ca56e31a0139523a132aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LVB40001067",
+      "hash": "sha256:8065f66d492a97a9b86c7bec7fb25ac768b522d1138cac5691e6cb22081d2576",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LVB40001022",
+      "hash": "sha256:c3a8f08e67c4115b6813e7785c51dcde52e6280a802d3414e0db4abf3214ee55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40001023",
+      "hash": "sha256:489ef948bee5efc45d12560a47660d3a1e6eebc021323dd58359a88edc70d13c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40035776",
+      "hash": "sha256:ffe6feac34c358c20a259a3ad21efdac43bcdde2063405cbfe44eb4a300d14e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LVB40001069",
+      "hash": "sha256:dd4de6b99a2dcea21ab2ddae2e8a51955dcb41c69002e5d17c2ade0519724ce1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LVB40042149",
+      "hash": "sha256:ccc6bf486d2bad9c8786eb7961a984635ecf109c95c3652d7bbbc73e67d78f07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LVB40044178",
+      "hash": "sha256:f72c5655fac87934bdbc2006134c94fbe532d134dc406569bc61e37976699b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LVB40001027",
+      "hash": "sha256:12b4ddc3a55b11b4616f49f752bb0fa0defad310fb8b20e2410d1a7b022f4a35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LVB40044180",
+      "hash": "sha256:2750b332d0dd2e3c016624d9a9708ace75630e5762d1a1651148d2a79a7ffb23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LVB40001082",
+      "hash": "sha256:9ed1ebfe73bf10b438d21ae7bb2c350c52feb5a4e4decb7b39ba6bcc52ff98bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40001060",
+      "hash": "sha256:350e299caac66c2ed14797564b6c308970a58c9f3aeaf495bc8eee6cfc425b0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40001061",
+      "hash": "sha256:6819df1555d5a87f4c887b1d8ebf121f40c5e2f1a277353fea9fafc3bd613cc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40035775",
+      "hash": "sha256:b0fe676f89ee8bde0fd8bf90e3832d1ebeb2da0804a3f8f7251074634cb6aea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40042147",
+      "hash": "sha256:6ac11970628e7c6fa3636a02b0caf3278371445a057eb5fb0f9f0e22e376142f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40001065",
+      "hash": "sha256:d61962107b2c09fb775f08f543b15e5f1d8f4330696229131b70f57b9fcb8f56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LVB40042394",
+      "hash": "sha256:0e9869877d2d0ba68ee46f21ef9ff004a2e94b421b43bd89504238639dec5ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LVB40042395",
+      "hash": "sha256:bb126315eb067e91c053cd7c80c05b0a49bb9929bfa62a09f7d81faa24221469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LVB40042396",
+      "hash": "sha256:1ece6111a957f41ecb838675beb7e6cfc7be8d2d91fba2a426a45b136bd8fa3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LVB40042397",
+      "hash": "sha256:cde32002782cf201e7f32371f6884dd696cb295edfbba18670d60400c5750f06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LVB40042398",
+      "hash": "sha256:2d1a88da1ffc04ec634557c4121275661ddf69a1eb4c19e2cc93d5fae75c295f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LVB40041157",
+      "hash": "sha256:5af91ced0e120f328773a8cdce6fe665ea423dede569b23b56367e7b7423c902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LVB40042399",
+      "hash": "sha256:49f569aca67acd51f2b1fbab1dc0cdfa50f394dd64a1f52b7a41c9d7b0c07a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "LVB40042401",
+      "hash": "sha256:83b7e585f99c8161d64be7e7d064c9acd86b8e2c8e792881062e97a8d2c88e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LVB40001096",
+      "hash": "sha256:eedc0fb840e7e2de21a479621c342197c2a0013527194a696bf698b82a7ef13a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LVB40042153",
+      "hash": "sha256:d4fdbb752cb3e946a4519ec08f0a6ff6969c21b4f0e2c63cd071c534eaabb609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LVB40001098",
+      "hash": "sha256:1b5de3c5bfc1ffde8b9d00271dbfcb26cf4084e5236244c53faa647ee3952882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LVB40035782",
+      "hash": "sha256:2bf73a84d3c9124a7fe336e5bb642017894765244a6a3dcc8d251e9cbd536825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LVB40035783",
+      "hash": "sha256:16707e0c9d8d9f8eb22909fabc3e01b1d2c90dde1fcbcbf4833af08be1b29350",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LVB40042403",
+      "hash": "sha256:d57b810d5c2d9a8e8c0d6aeb6a62706f6d37d60e424df659c39366176849f05c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LVB40042155",
+      "hash": "sha256:6dba9de4b86766b9c4386d006d2c90345d4b758f853c11c3d609f2c7a72222bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LVB40044189",
+      "hash": "sha256:1d03a846d7511ef35288362d1e6c5b0705589c6107e9710024735e006ea35e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LVB40042157",
+      "hash": "sha256:6cd244f5a69afbbb85e18bcd418a5e3a05a940476f4c642c6eb794b81d701635",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LVB40044190",
+      "hash": "sha256:88a954b70b1fd7effd7421cf573069db75bd1243ee8450a1432849e5328a37bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Befragung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40001053",
+      "hash": "sha256:07b2086375fb363067ba0fb882bb9087e6e20fdcd6d9e4aec445bf4361eb71ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40001055",
+      "hash": "sha256:5c253dbf4658949626ba47dd5235c374105043775da87632fd7078c80ca77fd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40035774",
+      "hash": "sha256:b1460ea3b8b887b81966f8ca00d5b7ecb7fdadc0580ef6ec661e1a06d4552cab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40001057",
+      "hash": "sha256:0f6bbc5a58995c4e31ab4aca43fa2a8d76b7a3cc296e2d9711a2574446ba6bce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40001058",
+      "hash": "sha256:e4f0926232ffabdf1a76a62e11b2b40e3a4dbc6d2835178de99b0d30231d5c1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40001059",
+      "hash": "sha256:83a3af3a01b43034957a77497a347be91ef4af0cc2fac06d9c2e1477d50ec54a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LVB40001025",
+      "hash": "sha256:9c710fdce65459e2c1857e6404a3220cc6b843bf73dbf0b6fba944cb86bf39c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Ermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LVB40044174",
+      "hash": "sha256:c649c1e600446c357b93703d984fae9a600324e23be4a365e25c4d349df59bbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Ermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LVB40044179",
+      "hash": "sha256:6de0541c11011e0769f13c84bb15e00e48508dee57a6d74652ec9111f2e1e8e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Ermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LVB40044182",
+      "hash": "sha256:2d7c9c1b85fc9eb5f8d50e7e0566c8acab09494dc4aa10f7df818ae6b437cdb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Ermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LVB40001112",
+      "hash": "sha256:6738908820e9c75e9d5820061cdb4e3531fe0f8a472abd6c5e05fa6965e6f2aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Strafen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vbg LVolksabstG §60",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Gemeinde.lean"
+      ]
+    }
+  ]
+}

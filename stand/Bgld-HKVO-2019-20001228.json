@@ -1,0 +1,72 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001228",
+  "indizes": [
+    "8100 Immission, Luftreinhaltung, Schwefelgehalt im Heizöl, Smogalarm"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. HKVO 2019",
+      "gesetzesnummer": "20001228",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LBG40024018",
+      "hash": "sha256:7a04ab3d4a3190dea685c910ee9ead637cbdd70ef4ae6dfcf70c80c34d11c61b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LBG40021257"
+      ],
+      "notiz": "Klimaanlagen und Wärmepumpen ab 12 kW; frühere Fassung nur Klimaanlagen „mehr als 12 kW“ (bis 12. 10. 2021)",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKVO 2019",
+      "gesetzesnummer": "20001228",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "LBG40024059",
+      "hash": "sha256:4bc151b36d7c6a9c724d97c3565bd9c6da5d567e972bab78d4fc9c7e591b28f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKVO 2019",
+      "gesetzesnummer": "20001228",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24c",
+      "dokumentnummer": "LBG40024057",
+      "hash": "sha256:daa704438297729faa22139fc5836dbbd32859778d6e333a8b4bd6e0f7aae9ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKVO 2019",
+      "gesetzesnummer": "20001228",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "LBG40029476",
+      "hash": "sha256:608979dae26424976cf227da2b2dfdffea630cdec74e1e81980ed48fb9356715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Laerm.lean"
+      ],
+      "historisch": [
+        "LBG40024058"
+      ]
+    }
+  ]
+}

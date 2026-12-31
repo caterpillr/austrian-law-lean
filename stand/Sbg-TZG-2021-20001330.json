@@ -1,0 +1,207 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001330",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40025175",
+      "hash": "sha256:2173d14505e8442a8f66d4ee45044fe87e56b2eadc0c97718a515a2c8dff97b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40025169",
+      "hash": "sha256:290a458bb032cea78190f9e4e31cbacdca71c62560ee2e7df329b1ca02198e94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Strafen.lean"
+      ],
+      "notiz": "Behörde (Lesart zur Strafbehörde offen)"
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40025160",
+      "hash": "sha256:e89a89c535248147a879df430ed31fbd6ba2787a55d704928974c67ac345f510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40025161",
+      "hash": "sha256:42d92a6faa8fec7feaf66d4bb9c79354a7d54a30a98b6772c45208572117ad64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40025162",
+      "hash": "sha256:5e16bc22238c3b4f5a81f6f219d82b92ed738ddf5316f9fdc152dd7b95ac89ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40025163",
+      "hash": "sha256:8f2fcad9a5711d94b82c27bf8dd1c5eff6ab4ad4a34a6f567d0a5360950dc78f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40025164",
+      "hash": "sha256:17874bd28fe915d71bff7744ecb4ee3a39537575d98c8f4af5307c4a8a19f40e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40025165",
+      "hash": "sha256:1a54cc90582fe5bcbce0214a3e14d4c9965a7da1dd14cdd8984882bef868c12f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40025177",
+      "hash": "sha256:b26bf8b191b44e05f1b92e2cf3588953ecb4a25d1e9835c58e5b80ef7238e717",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40025152",
+      "hash": "sha256:d57eeb7ad791b876c33c3359e4ca9086af1dbba2a7f150021055c1e457afd925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40025153",
+      "hash": "sha256:26018b3f271eff95276a40a30ad1fb461f46d84beae8a367b2ca6f7c482bea1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40025155",
+      "hash": "sha256:bd6974b3190250281691d1ad40adce3c8a7f044bf227638235f6007133e1552f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40025156",
+      "hash": "sha256:b20d2fc8c15fcd67832f5b8c1201544e52b43e854e2b568424ba9a0c6f1e6dcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40025174",
+      "hash": "sha256:192d4a0e2148adff6772a2e3c5c8eb25794ccffeaa00baeca5a6c1c38187df99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Verfahren.lean"
+      ]
+    }
+  ]
+}

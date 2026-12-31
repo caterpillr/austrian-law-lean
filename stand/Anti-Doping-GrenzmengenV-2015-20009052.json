@@ -1,0 +1,55 @@
+{
+  "gesetzesnummer": "20009052",
+  "indizes": [
+    "78 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "Anti-Doping-GrenzmengenV 2015",
+      "gesetzesnummer": "20009052",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40167438",
+      "ohne_normtext": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/GrenzmengenDaten.lean"
+      ]
+    },
+    {
+      "kurz": "Anti-Doping-GrenzmengenV 2015",
+      "gesetzesnummer": "20009052",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40167435",
+      "hash": "sha256:275af868f5b7da3c14408e2b7600fe98870d6a5b8f4579ee6aa55c09c13674e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Grenzmengen.lean"
+      ]
+    },
+    {
+      "kurz": "Anti-Doping-GrenzmengenV 2015",
+      "gesetzesnummer": "20009052",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40167436",
+      "hash": "sha256:016b93637802d0d9bfa42aae23f5d4fe66e0515bd426389ae2ab243f92ed3dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/GrenzmengenDaten.lean"
+      ]
+    },
+    {
+      "kurz": "Anti-Doping-GrenzmengenV 2015",
+      "gesetzesnummer": "20009052",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40167437",
+      "dateien": [
+        "AustrianLawLean/ADBG/GrenzmengenDaten.lean"
+      ]
+    }
+  ]
+}

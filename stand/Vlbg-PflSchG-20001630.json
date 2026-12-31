@@ -1,0 +1,65 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001630",
+  "indizes": [
+    "70 Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg. PflSchG",
+      "gesetzesnummer": "20001630",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40041458",
+      "hash": "sha256:52aa269785ab4ddb1c44714e5e912780f2e00086d588b23b2a387bb7bf6876db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgPflSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. PflSchG",
+      "gesetzesnummer": "20001630",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40041459",
+      "hash": "sha256:6b7601ec60a6bfe9406384e9f0976b8d8c7b93aa528d5aceaf4fec9a4b4f3259",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgPflSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. PflSchG",
+      "gesetzesnummer": "20001630",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LVB40041475",
+      "hash": "sha256:acc51d5b91c7aa1310ebd3629dc4e0729553e7ccc581ec731d7bed5acf141081",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgPflSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. PflSchG",
+      "gesetzesnummer": "20001630",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40041454",
+      "hash": "sha256:eef52a43223ce246731fbf60223240968533d938861ba28869896b139a9e0a41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgPflSchG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

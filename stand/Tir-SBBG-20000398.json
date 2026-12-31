@@ -1,0 +1,251 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000398",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe",
+    "9210 Behindertenhilfe, Pflegegeld, Rehabilitation"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40026036",
+      "hash": "sha256:389b75076f9e6418e5f34ef8fe6231900222d85dab03a668eed2495f13900331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40052293",
+      "hash": "sha256:b6e4b24bcdd690b267089865df8a31d33b430b4850077228d7ea0851f65c2076",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40052295",
+      "hash": "sha256:d0f5095ff0545abb5d321ba060bc9ddb143af545d92f7f3e85b53006abcc1a5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40043058",
+      "hash": "sha256:40739d014c50afe64417ce9ea552769db0a5b1f5b82b0a8c350b3b077df11170",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40026044",
+      "hash": "sha256:ee2caedc4c98fc5edb876d426d272fdf17c0d847630faa761e8a33d7148a2871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40026045",
+      "hash": "sha256:4f521aafdaaafc04f0e45a7f5b84b69aeca8e253da3cbc0e028e1ba1497fec50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40044654",
+      "hash": "sha256:4f10c04cef4952f9abf04fe5364c5e26f78641ebdb410a8967b10a64478a18a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40034956",
+      "hash": "sha256:9cc50d224631007af31ee434113a2c10ad9184c2247740ee278e70f8ada57924",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40052296",
+      "hash": "sha256:9b98a0486af6209247bec2e2b50a2c55500cf0847efa82050983ba5d69f85b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40043062",
+      "hash": "sha256:4a78149a1f54b1602a54bcde263519e90217b22040d73e5bc44060b68b0ea640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40026052",
+      "hash": "sha256:4b5ca443ff57837d1950adad00a8f807c6fd635e7f42caaec8f166b97f76098b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40043063",
+      "hash": "sha256:59a5491497a2b67e1478b3d35ea30e702b63bde90e53117e5d3073a57f88c8eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LTI40026076",
+      "hash": "sha256:dd5b351cf2b57571861aee55c69d1485f74e372bb1e45c79ae058ced247a9851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "gesetzesnummer": "20000398",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LTI40039738",
+      "hash": "sha256:7beffdec03794683fd2b4a7f81c874aa4c2b5cc99648890ad2dd245f586190d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000398",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40026064",
+      "hash": "sha256:d92d665dfbf7dbc7e35a66ce8d174039ebf3908f0019e6333d49be24c22aba77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000398",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40052305",
+      "hash": "sha256:307098a6e336d2fdc91a471d68c50922717fc4f7a9bff67ae572b2e95ee03763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Aufschulung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000398",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LTI40052306",
+      "hash": "sha256:247ff292262594484834fc5af27d8183d1109baee638bceae99a6a013da20dc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "LTI40026083"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Aufschulung.lean"
+      ]
+    }
+  ]
+}

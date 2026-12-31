@@ -1,0 +1,429 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000510",
+  "indizes": [
+    "0030 Bezüge, Bürgermeisterentschädigung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12006981",
+      "hash": "sha256:35089e9fde337a0925258ca7fd51c326f16942b00e206f737a3c02896755fa2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40025455",
+      "hash": "sha256:a87b4fc67bcca89a50683df280e140a9930f600e8912fb3db3d61f3360d01524",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG12006984",
+      "hash": "sha256:003fb9f24a598834b3613d9eb3ef6cd9300376c364ffe7b2cef5e3eedd88b11f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12006985",
+      "hash": "sha256:f246f24fce5c2767b6eccfb4aebfc19123236e5d53a0f3dc74914261bf0f0a9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40025456",
+      "hash": "sha256:9b2da4de6538625ce732330b448c8d22bb894ff3ee5bc2f306988ff0eaff665a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40025457",
+      "hash": "sha256:fc664095bdafcaf182c2684d1e1cf55307c8e87cc6063036b01a3a649a60c1d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40025458",
+      "hash": "sha256:cee49255ef9378ac506923cdd6f344ec849807499285a69681f8a2613ad22abf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40018504",
+      "hash": "sha256:1aa199f096c551d97d5fa913e4749222f76e70f505fb3fe948ad2cc6e1dd6497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40018505",
+      "hash": "sha256:52fda2e200655af056ccf3647c040881e414ef0cecb30b8509583013f6fa872a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40025459",
+      "hash": "sha256:6588823487c606eab6dad5b5fe3996461f005ea3da5f8d8adaa0c984fec4505d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG12006980",
+      "hash": "sha256:c5881918eb5e91b6f5f816409ecf3e0cbc9c8987364cb67c5660d09409927d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40002137",
+      "hash": "sha256:313e5d11919f1032529f3ec4cd50bc78de3690f927c0e08da3a12590773fc839",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG12006986",
+      "hash": "sha256:fae395ab509a1054b1c750ce17d9ce4ce78daa090ecca024133d03214b0c9ede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG12006989",
+      "hash": "sha256:8a3734fd8b86925e9098582b0c884cf5caa74d12382c89bbc170b78ff5b1d531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG12006990",
+      "hash": "sha256:2d747e0983b4d4a9c109d28e8895debc5567a7c528969b86158342999b0d07b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG12006991",
+      "hash": "sha256:ce657b1688ec3b604ad3a0d9017a3c0a75c7d37ef15e8957f8f501e556f7b416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG12006992",
+      "hash": "sha256:70e2d5a0d564690ce6d74369e0124f4cd4a1999783c1385fb940f748209cf845",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG12006993",
+      "hash": "sha256:33065abe93bc018d081fa205610ff961bfbda7ae1ae0e2f8ba8ff4541b768761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG12006995",
+      "hash": "sha256:a053f4002244a4435aa42d18aa4aee7a992a016f3e7659f26e663bed0d68a2e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG12006996",
+      "hash": "sha256:0ab849cb0174a4b9a4c85b5289c9dbc9a95530f4e0302353a92745e1d5cb7681",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG12006997",
+      "hash": "sha256:a5b094904d26ea7689f499a025885e15e8310b475a0a449e61612be51cd08502",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG12006998",
+      "hash": "sha256:3be3a39630f3db9be37bdeae30e3203eb4db03ab950914266ab8bf9b84e9a5d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG12007001",
+      "hash": "sha256:c3e6cc48a0a92801969c9799e9ea634401cf7690b8cd704cb8e436379d3769e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LBG40003989",
+      "hash": "sha256:d54cc8d9cb51b58ac35f3ebc83d0ec151f8920c30852c0638be3a6b4529aade0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "LBG40018507",
+      "hash": "sha256:137aa3bde458f9dddebaa081a9511db18f90fdc3bb6eb7865da7bc64e21b5788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "25c",
+      "dokumentnummer": "LBG40018508",
+      "hash": "sha256:39a865797a00ef7427afe9ab974a712de85e0f9a92bc17ef33ccccf3cd191fe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Nebenansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40014154",
+      "hash": "sha256:ad62721277b83b06f7e66844e1f6b39bfe1b0234bf72ff2a64bb7bcf0ab899a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40014155",
+      "hash": "sha256:bf9aa7261583fbecb35b20b66cba0b88a72e3630a1454c234b52a793423fe100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG12007006",
+      "hash": "sha256:dda92c0ae27d7da4491ae2208a344041015c3dfbf35eeecd9b7bdf2a98678cf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40015014",
+      "hash": "sha256:192fac2e4b699fe891ce87457b986d7296199a7ab00912c5dd92e3e63e127814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Pension.lean"
+      ]
+    }
+  ]
+}

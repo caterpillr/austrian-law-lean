@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000170",
+  "indizes": [
+    "06 Wahlen, Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeUWEV-VO",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40002588",
+      "hash": "sha256:6b4ff6948e3d581cdc21702c6ef40628838751fd6d7ea64f48107a2cf4133c23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeUWEVKV/Bauschbetrag.lean"
+      ]
+    }
+  ]
+}

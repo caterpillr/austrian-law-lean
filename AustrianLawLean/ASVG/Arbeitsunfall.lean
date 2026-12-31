@@ -1,8 +1,11 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Arbeitsunfall, Wegunfall, gleichgestellte Unfälle, Berufskrankheit (§§ 175, 176, 177 ASVG)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ASVG (Gesetzesnummer 10008147):
-§ 175 (`NOR40264390`), § 176 (`NOR40264349`), § 177 (`NOR40260727`). Eine Abfrage mit `--datum
+§ 175 (`NOR40264390`), § 176 (`NOR40264349`), § 177 (`NOR40260727`). Die Ergänzungen zu § 175 (nahe Angehörige, Unterkunft, Alkohol,
+Unterbrechung) sind am 30. Dezember 2026 gelesen. Eine Abfrage mit `--datum
 2027-07-01` liefert für § 175 dieselbe Dokumentnummer; eine künftige Fassung ist nicht bekannt.
 
 Zitate:
@@ -90,6 +93,14 @@ ist als Anwendung gekennzeichnet.
   war, auch betrieblichen Interessen wesentlich zu dienen«; dienen im Wesentlichen allein private
   Interessen, ist es kein Arbeitsunfall. Umgesetzt in `ursaechlichGemischt`.
 
+Am 30. Dezember 2026 abgefragt (OGH, Suchworte), Rechtssätze im Wortlaut gelesen:
+* **RS0084617 (OGH):** »Alkoholisierung allein führt noch nicht zwingend zum Ausschuss des Versicherungsschutzes.« Ein Anspruch ist zu
+  verneinen, wenn die Alkoholisierung die rechtlich erhebliche Ursache des Versicherungsfalles war; war der Zusammenhang rein zufällig,
+  geht der Schutz auch bei schwerer Alkoholisierung nicht verloren. Umgesetzt in `alkoholStehtNichtEntgegen`.
+* **RS0083967 (OGH):** »Während einer privaten Verrichtungen dienenden erheblichen Unterbrechung des Weges besteht kein
+  Versicherungsschutz.« Danach ist er grundsätzlich wieder gegeben, außer aus Dauer und Art ergibt sich eine endgültige Lösung (ebenso
+  RS0084717, RS0084004). Umgesetzt in `unterbrechungStehtNichtEntgegen`.
+
 ## Spannungen
 
 ### Gemischte Wege: Die Materialien sagen „betriebliches Interesse überwiegt“, der Rechtssatz „wesentlich auch“
@@ -140,9 +151,6 @@ ist als Anwendung gekennzeichnet.
   „betriebliches Interesse überwiegt“. Das Modell folgt dem Rechtssatz RS0084858: Der Weg, der „zwar nicht
   ausschließlich, aber doch wesentlich auch der versicherten Tätigkeit zu dienen bestimmt war“, ist auf dem
   gesamten Weg geschützt, wenn er sich nicht eindeutig aufteilen lässt.
-* **Rettung (`rettung_nur_ohne_vorsatz_und_anspruch`):** Die Gleichstellung nach § 176 Abs 1 Z 2
-  entfällt bei vorsätzlicher Herbeiführung des Unglücksfalls und bei Leistungsanspruch nach anderen
-  Bestimmungen.
 
 **Annahmen:** Die Einordnung eines Wegstücks (direkter Weg, geringfügige Unterbrechung, trennbar
 oder nicht) und die Frage, ob ein Zusammenhang besteht, sind unbestimmte Rechtsbegriffe und Eingabe
@@ -153,10 +161,19 @@ Schüler und Studierende (§ 175 Abs 4 und 5).
 
 ## Nicht modelliert
 
-* Die übrigen Wegetatbestände des § 175 Abs 2 (Z 2 Arztweg, Z 3 bis 9 insbesondere Z 7 Wege für
-  lebenswichtige Bedürfnisse in der Arbeitspause, Z 8 Bankweg, Z 9 Fahrgemeinschaft), die Abs 3
-  (Land- und Forstwirtschaft), Abs 4 und 5 (Schüler, Studierende, Kinder), die übrigen Fälle des
-  § 176 Abs 1 (Z 3 bis 15), § 176 Abs 2 und Folgendes.
+* § 175 Abs 3 (Land- und Forstwirtschaft), Abs 4 und 5 (Schüler, Studierende, Kinder). Alle Fälle des § 176 rechnet
+  `ASVG/Gleichgestellt176.lean`.
+* @nicht-modelliert 10008147/p175/abs3/satz1: Zusatzfälle für land- und forstwirtschaftliche Betriebe; Versicherte dieser Betriebe
+  sind vor allem nach dem BSVG versichert.
+* @nicht-modelliert 10008147/p175/abs3/z1: wie Abs 3 Satz 1.
+* @nicht-modelliert 10008147/p175/abs3/z2: wie Abs 3 Satz 1.
+* @nicht-modelliert 10008147/p175/abs3/z4: wie Abs 3 Satz 1.
+* @nicht-modelliert 10008147/p175/abs5/satz1: Schüler und Studierende; eigene Unfallversicherung nach § 8 Abs 1 Z 3 lit h und i.
+* @nicht-modelliert 10008147/p175/abs5/z1: wie Abs 5 Satz 1.
+* @nicht-modelliert 10008147/p175/abs5/z2: wie Abs 5 Satz 1.
+* @nicht-modelliert 10008147/p175/abs5/z3: wie Abs 5 Satz 1.
+* @nicht-modelliert 10008147/p175/abs4: Arbeitsunfälle von Schülern, Studierenden und Kindergartenkindern; eigene Unfallversicherung nach § 8 Abs 1 Z 3 lit h, i und l.
+* @nicht-modelliert 10008147/p177/abs3: Berufskrankheiten von Schülern und Kindern; die Gruppe ist hier nicht modelliert.
 * Die Anlage 1 zu § 177 (Liste der Berufskrankheiten): Sie ist Parameter (`inAnlage1`); ebenso die
   Feststellung nach § 177 Abs 2 und die Zustimmung des Ministers. § 177 Abs 3 (Schüler,
   Kinder).
@@ -173,7 +190,8 @@ namespace AustrianLawLean.ASVG.Arbeitsunfall
 /-! ## Arbeitsunfall (§ 175 Abs 1, 1a, 1b) -/
 
 /-- § 175 Abs 1: Arbeitsunfall nur bei örtlichem, zeitlichem und ursächlichem Zusammenhang mit der
-    die Versicherung begründenden Beschäftigung (alle drei zugleich). -/
+    die Versicherung begründenden Beschäftigung (alle drei zugleich).
+    @key 10008147/p175/abs1 -/
 def arbeitsunfall (oertlich zeitlich ursaechlich : Bool) : Bool :=
   oertlich && zeitlich && ursaechlich
 
@@ -182,6 +200,34 @@ def arbeitsunfall (oertlich zeitlich ursaechlich : Bool) : Bool :=
     private Interessen (betriebliche bloß Nebenzweck) genügen nicht. -/
 def ursaechlichGemischt (dientAuchBetrieblichWesentlich : Bool) : Bool :=
   dientAuchBetrieblichWesentlich
+
+/-- § 175 Abs 1a Z 1 lit a: Homeoffice ist eine Wohnung mit Haupt- oder Nebenwohnsitz der versicherten Person.
+    @key 10008147/p175/abs1a/z1/lita -/
+def istHomeoffice (hauptwohnsitz nebenwohnsitz : Bool) : Bool := hauptwohnsitz || nebenwohnsitz
+
+/-- Verhältnis zur Person, in deren Wohnung gearbeitet wird (§ 175 Abs 1a Z 1 lit b). -/
+inductive Angehoerigkeit where
+  /-- Verwandtschaft; `parentel`: 1, 2, 3 usw. -/
+  | verwandt (parentel : Nat)
+  | ehegatteOderEingetragenerPartner
+  | schwiegerWahlStiefeltern
+  | lebensgefaehrte
+  | elternOderKindDesLebensgefaehrten
+  | schwiegerWahlStiefkind
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 175 Abs 1a Z 1 lit b: nahe Angehörige.
+    @key 10008147/p175/abs1a/z1/litb -/
+def naheAngehoerige : Angehoerigkeit → Bool
+  | .verwandt n => decide (1 ≤ n) && decide (n ≤ 3)
+  | .sonstige => false
+  | _ => true
+
+/-- § 175 Abs 1a Z 1 lit c: Coworking-Space heißt organisatorisch eingerichtete, von der versicherten Person angemietete Büroräume.
+    @key 10008147/p175/abs1a/z1/litc -/
+def istCoworking (organisatorischEingerichtet vonVersichertemAngemietet : Bool) : Bool :=
+  organisatorischEingerichtet && vonVersichertemAngemietet
 
 /-- Ort der Telearbeit (§ 175 Abs 1a Z 1 und 2). -/
 inductive Telearbeitsort where
@@ -198,7 +244,10 @@ inductive Telearbeitsort where
 /-- § 175 Abs 1a Z 1 letzter Satz: Ort ist Telearbeit im engeren Sinn. Wohnung des Angehörigen und
     Coworking-Space nur, wenn sie in der Nähe der Wohnung oder Arbeitsstätte liegen oder die
     Entfernung dem üblichen Arbeitsweg entspricht (`naheOderUeblich`). Sonst ist der Ort Telearbeit
-    im weiteren Sinn. -/
+    im weiteren Sinn.
+    @key 10008147/p175/abs1a/z1/satz1
+    @key 10008147/p175/abs1a/z1/s1
+    @key 10008147/p175/abs1a/z2 -/
 def engerenSinn (o : Telearbeitsort) (naheOderUeblich : Bool) : Bool :=
   match o with
   | .eigeneWohnung => true
@@ -208,13 +257,16 @@ def engerenSinn (o : Telearbeitsort) (naheOderUeblich : Bool) : Bool :=
 
 /-- § 175 Abs 1a: Unfall bei Telearbeit (eng oder weit) braucht zeitlichen und ursächlichen
     Zusammenhang; ein örtlicher entfällt. Ursächlich heißt nach RS0133633, dass die objektivierte
-    Handlungstendenz ausschließlich dienstlich war (`nurDienstlich`). -/
+    Handlungstendenz ausschließlich dienstlich war (`nurDienstlich`).
+    @key 10008147/p175/abs1a/satz1 -/
 def telearbeitUnfall (zeitlich nurDienstlich : Bool) : Bool :=
   zeitlich && nurDienstlich
 
 /-- § 175 Abs 1b: Die Wegregeln des Abs 2 Z 1, 2 und 5 bis 10 gelten nur, wenn der Ort Telearbeit im
     engeren Sinn ist (er gilt dann als Arbeitsstätte); bei Telearbeit im weiteren Sinn ist Abs 2
-    nicht anzuwenden. -/
+    nicht anzuwenden.
+    @key 10008147/p175/abs1b/satz1
+    @key 10008147/p175/abs1b/satz2 -/
 def wegregelnBeiTelearbeit (o : Telearbeitsort) (naheOderUeblich : Bool) : Bool :=
   engerenSinn o naheOderUeblich
 
@@ -260,7 +312,10 @@ structure Weg where
     Wohnung und Arbeitsstätte nicht im selben Gebäude liegen und das Wegstück geschützt ist: direkter
     Weg, nicht trennbar gemischter Weg und geringfügige Unterbrechung ja; abtrennbares privates
     Wegstück nein; Kinderweg nur mit Aufsichtspflicht (Z 10). `verbotswidrig` bleibt unbeachtet
-    (Abs 6). -/
+    (Abs 6).
+    @key 10008147/p175/abs2/z1
+    @key 10008147/p175/abs2/z10
+    @key 10008147/p175/abs6 -/
 def wegGeschuetzt (w : Weg) : Bool :=
   w.versichert && w.teilDesArbeitswegs && !w.wohnungImArbeitsgebaeude &&
   match w.stueck with
@@ -315,24 +370,7 @@ theorem verbotswidrig_egal (w : Weg) (b : Bool) :
     wegGeschuetzt { w with verbotswidrig := b } = wegGeschuetzt w := by
   rfl
 
-/-! ## Gleichgestellte Unfälle (§ 176 Abs 1 Z 1 und 2) -/
-
-/-- Auswahl der Tätigkeiten des § 176 Abs 1. -/
-inductive Taetigkeit where
-  /-- Z 1: Betriebsversammlung, Mitglied des Betriebsrates und Ähnliches. -/
-  | betriebsratsarbeit
-  /-- Z 2: Rettung, Blutspende, Hilfeleistung in Unglücksfällen und Ähnliches. -/
-  | rettungOderBlutspende
-  deriving DecidableEq, Repr
-
-/-- § 176 Abs 1: Unfall bei der Tätigkeit ist einem Arbeitsunfall gleichgestellt. Z 2 gilt nur,
-    wenn der Unglücksfall nicht durch den Retter vorsätzlich herbeigeführt wurde und wenn nicht nach
-    anderen unfallversicherungs- oder unfallfürsorgerechtlichen Bestimmungen ein Leistungsanspruch
-    besteht. -/
-def gleichgestellt (t : Taetigkeit) (vorsaetzlichHerbeigefuehrt anderweitigerAnspruch : Bool) : Bool :=
-  match t with
-  | .betriebsratsarbeit => true
-  | .rettungOderBlutspende => !vorsaetzlichHerbeigefuehrt && !anderweitigerAnspruch
+/-! Die gleichgestellten Unfälle (§ 176) rechnet `ASVG/Gleichgestellt176.lean`; hier bleiben nur Abs 3 (Ziffern) und Abs 4. -/
 
 /-! ## Berufskrankheit (§ 177 Abs 1 und 2) -/
 
@@ -351,7 +389,9 @@ inductive Berufskrankheit where
     Unternehmen der Spalte 3 verursacht. Abs 2: Sie steht nicht in der Anlage, der Träger stellt auf
     Grund gesicherter wissenschaftlicher Erkenntnisse fest, dass sie ausschließlich oder überwiegend
     durch schädigende Stoffe oder Strahlen bei der Beschäftigung entstand, und der Bundesminister
-    stimmt zu. -/
+    stimmt zu.
+    @key 10008147/p177/abs1
+    @key 10008147/p177/abs2 -/
 def berufskrankheit (inAnlage1 voraussetzungenErfuellt verursachtDurchBeschaeftigung
     traegerFeststellung ministerZustimmung : Bool) : Berufskrankheit :=
   if inAnlage1 then
@@ -410,11 +450,6 @@ theorem telearbeit_eng_wie_arbeitsstaette (n : Bool) :
     wegregelnBeiTelearbeit .eigeneWohnung n = true := by
   rfl
 
-/-- Rettung: gleichgestellt nur ohne Vorsatz des Retters und ohne anderen Leistungsanspruch. -/
-theorem rettung_nur_ohne_vorsatz_und_anspruch (v a : Bool) :
-    gleichgestellt .rettungOderBlutspende v a = true ↔ v = false ∧ a = false := by
-  cases v <;> cases a <;> simp [gleichgestellt]
-
 /-- Eine Berufskrankheit nach Abs 2 gibt es nur für Krankheiten außerhalb der Anlage 1. -/
 theorem einzelfall_nur_ausserhalb_anlage (a b c d e : Bool)
     (h : berufskrankheit a b c d e = .einzelfall) : a = false := by
@@ -464,16 +499,189 @@ example : engerenSinn .coworking true = true ∧ engerenSinn .coworking false = 
     engerenSinn .sonstiger true = false ∧ engerenSinn .eigeneWohnung false = true ∧
     engerenSinn .wohnungAngehoeriger true = true := by decide
 
-/-- Beispiel Gleichstellung: Betriebsrat ja, Rettung ja, Rettung mit anderem Anspruch nein. -/
-example : gleichgestellt .betriebsratsarbeit true true = true ∧
-    gleichgestellt .rettungOderBlutspende false false = true ∧
-    gleichgestellt .rettungOderBlutspende false true = false ∧
-    gleichgestellt .rettungOderBlutspende true false = false := by decide
-
 /-- Beispiel Berufskrankheit: alle drei Ausgänge. -/
 example : berufskrankheit true true true false false = .nachAnlage1 ∧
     berufskrankheit false false false true true = .einzelfall ∧
     berufskrankheit true true false true true = .keine ∧
     berufskrankheit false false false true false = .keine := by decide
+
+/-! ## Weitere Tätigkeiten und Wege (§ 175 Abs 2 Z 2 bis 9) -/
+
+/-- Wo die versicherte Person während einer Arbeitspause lebenswichtige Bedürfnisse befriedigt (§ 175 Abs 2 Z 7). -/
+inductive Pausenort where
+  /-- In der Nähe der Arbeits- oder Ausbildungsstätte, außerhalb der Wohnung. -/
+  | naeheArbeit
+  /-- In der eigenen Wohnung (auch wenn sie nahe liegt). -/
+  | eigeneWohnung
+  | anderswo
+  deriving DecidableEq, Repr
+
+/-- Von wo aus gearbeitet wird: an der Arbeitsstätte oder in Telearbeit (§ 175 Abs 1a Z 1 und 2). -/
+inductive Arbeitsort where
+  | betrieb
+  | telearbeit (o : Telearbeitsort) (naheOderUeblich : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 175 Abs 1b Satz 2: Für Telearbeit im weiteren Sinn ist Abs 2 nicht anzuwenden. -/
+def abs2Anwendbar : Arbeitsort → Bool
+  | .betrieb => true
+  | .telearbeit o n => engerenSinn o n
+
+/-- Die Tatbestände des § 175 Abs 2 Z 2 bis 9, jeder mit seinen eigenen Voraussetzungen. -/
+inductive Sondertatbestand where
+  /-- Z 2 erster Fall: Weg zu Arzt, Zahnbehandlung oder Vorsorgeuntersuchung; `vorherBekanntgegeben`: dem Dienstgeber oder einer
+      befugten Person vor Antritt des Weges. -/
+  | arztweg (vorherBekanntgegeben : Bool)
+  /-- Z 2 zweiter Fall: Untersuchung auf Grund von Vorschrift oder Anordnung. -/
+  | angeordneteUntersuchung
+  /-- Z 3: Tätigkeit, zu der der Dienstgeber oder sein Beauftragter herangezogen hat. -/
+  | herangezogen
+  /-- Z 4: Gewinnung und Verarbeitung von Produkten, die als Sachbezüge gewährt werden. -/
+  | sachbezug
+  /-- Z 5: Arbeitsgerät verwahren, befördern, instand halten, erneuern; `mitBeschaeftigung`: mit der Beschäftigung zusammenhängend. -/
+  | arbeitsgeraet (mitBeschaeftigung : Bool)
+  /-- Z 6: Inanspruchnahme der beruflichen Vertretung; `mitBeschaeftigung`: mit der Beschäftigung zusammenhängend. -/
+  | berufsvertretung (mitBeschaeftigung : Bool)
+  /-- Z 7: Befriedigung lebenswichtiger Bedürfnisse in der Arbeitszeit oder Pause; `aufDemWeg`: der Unfall geschieht auf dem Weg
+      dorthin oder zurück, sonst bei der Befriedigung selbst. -/
+  | pause (ort : Pausenort) (aufDemWeg : Bool)
+  /-- Z 8: Weg zum Geldinstitut zur Behebung des unbar überwiesenen Entgelts. -/
+  | bankweg
+  /-- Z 9: Fahrgemeinschaft; `mitAnderenAufWegNachZ1`: alle auf einem Weg nach Z 1. -/
+  | fahrgemeinschaft (mitAnderenAufWegNachZ1 : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 175 Abs 2 Z 2 bis 9: Fällt der Unfall unter eine dieser Ziffern? `false` heißt nur: nicht nach ihnen; ob er nach Abs 1 oder
+    1a ein Arbeitsunfall ist, bleibt davon unberührt.
+    @key 10008147/p175/abs2/satz1
+    @key 10008147/p175/abs2/z2
+    @key 10008147/p175/abs2/z3
+    @key 10008147/p175/abs2/z4
+    @key 10008147/p175/abs2/z5
+    @key 10008147/p175/abs2/z6
+    @key 10008147/p175/abs2/z7
+    @key 10008147/p175/abs2/z8
+    @key 10008147/p175/abs2/z9 -/
+def sondertatbestand (a : Arbeitsort) (t : Sondertatbestand) : Bool :=
+  abs2Anwendbar a &&
+    match t with
+    | .arztweg bekannt => bekannt
+    | .arbeitsgeraet z => z
+    | .berufsvertretung z => z
+    | .pause .naeheArbeit _ => true
+    | .pause .eigeneWohnung weg => weg
+    | .pause .anderswo _ => false
+    | .fahrgemeinschaft z1 => z1
+    | _ => true
+
+theorem asvg_arztweg_bekanntgeben :
+    sondertatbestand .betrieb (.arztweg true) = true ∧ sondertatbestand .betrieb (.arztweg false) = false ∧
+    sondertatbestand .betrieb .angeordneteUntersuchung = true ∧ sondertatbestand .betrieb .herangezogen = true ∧
+    sondertatbestand .betrieb .sachbezug = true ∧ sondertatbestand .betrieb .bankweg = true ∧
+    sondertatbestand .betrieb (.arbeitsgeraet true) = true ∧ sondertatbestand .betrieb (.arbeitsgeraet false) = false ∧
+    sondertatbestand .betrieb (.berufsvertretung true) = true ∧ sondertatbestand .betrieb (.berufsvertretung false) = false ∧
+    sondertatbestand .betrieb (.fahrgemeinschaft true) = true ∧ sondertatbestand .betrieb (.fahrgemeinschaft false) = false := by
+  decide
+
+/-- Befund: In der Pause ist der Weg auch nach Hause geschützt, das Essen selbst nur in der Nähe der Arbeitsstätte außerhalb der
+    Wohnung (Z 7). -/
+theorem asvg_pause_wohnung :
+    sondertatbestand .betrieb (.pause .eigeneWohnung true) = true ∧ sondertatbestand .betrieb (.pause .eigeneWohnung false) = false ∧
+    sondertatbestand .betrieb (.pause .naeheArbeit false) = true ∧ sondertatbestand .betrieb (.pause .naeheArbeit true) = true ∧
+    sondertatbestand .betrieb (.pause .anderswo true) = false := by
+  decide
+
+/-- Befund: Bei Telearbeit im weiteren Sinn, etwa im Café, greift keine Ziffer des Abs 2; im Homeoffice schon. -/
+theorem asvg_abs2_nicht_bei_weiter_telearbeit :
+    sondertatbestand (.telearbeit .sonstiger true) (.pause .naeheArbeit true) = false ∧
+    sondertatbestand (.telearbeit .coworking false) .herangezogen = false ∧
+    sondertatbestand (.telearbeit .eigeneWohnung false) .herangezogen = true ∧
+    sondertatbestand (.telearbeit .coworking true) .bankweg = true := by
+  decide
+
+/-! ## Gleichstellung: Leistungen ohne Versicherung und Rettung im Nachbarstaat (§ 176 Abs 3 und 4) -/
+
+/-- § 176 Abs 3: Werden die Leistungen der Unfallversicherung für eine Tätigkeit nach `ziffer` (1 bis 13) auch Nichtversicherten
+    gewährt? `karenz`: Kursbesuch (Z 5) in einer Karenz nach MSchG oder VKG ohne Anspruch nach § 7 Abs 3 B-KUVG. -/
+def leistungOhneVersicherung (ziffer : Nat) (karenz : Bool) : Bool :=
+  [2, 3, 6, 7, 8, 10, 13].contains ziffer || (decide (ziffer = 5) && karenz)
+
+theorem asvg_ohne_versicherung :
+    leistungOhneVersicherung 2 false = true ∧ leistungOhneVersicherung 1 false = false ∧
+    leistungOhneVersicherung 5 false = false ∧ leistungOhneVersicherung 5 true = true ∧
+    leistungOhneVersicherung 9 true = false ∧ leistungOhneVersicherung 13 false = true := by decide
+
+/-- § 176 Abs 4: Eine Rettung in einem Nachbarstaat ist gleichgestellt, wenn die tätige Person österreichische Staatsbürgerin oder
+    österreichischer Staatsbürger mit Wohnsitz im Inland ist.
+    @key 10008147/p176/abs4 -/
+def rettungImNachbarstaat (nachbarstaat oesterreicher wohnsitzInland : Bool) : Bool :=
+  nachbarstaat && oesterreicher && wohnsitzInland
+
+theorem asvg_rettung_nachbarstaat :
+    rettungImNachbarstaat true true true = true ∧ rettungImNachbarstaat false true true = false ∧
+    rettungImNachbarstaat true false true = false ∧ rettungImNachbarstaat true true false = false := by decide
+
+/-! ## Unterkunft nahe der Arbeit, Alkohol, Unterbrechung des Weges -/
+
+open AustrianLawLean.Grundlagen.Wertung in
+/-- § 175 Abs 2 Z 1 zweiter Halbsatz: Wer wegen der Entfernung seines ständigen Aufenthaltsortes eine Unterkunft bei der Arbeit hat, ist
+    auf dem Weg vom oder zum ständigen Aufenthaltsort nicht allein deshalb ausgeschlossen; es gilt die gewöhnliche Wegprüfung. Ohne solche
+    Unterkunft regelt der Halbsatz nichts (offen). `w` beschreibt den Weg.
+    @key 10008147/p175/abs2/z1 -/
+def wegZumStaendigenAufenthaltsort (unterkunftWegenEntfernung : Bool) (w : Weg) : Wertung :=
+  if unterkunftWegenEntfernung then Wertung.ofBool (wegGeschuetzt w) else .offen
+
+open AustrianLawLean.Grundlagen.Wertung in
+/-- RS0084617: Steht die Alkoholisierung dem Versicherungsschutz nicht entgegen? Nein, wenn sie die rechtlich erhebliche Ursache war; ja,
+    wenn sie nicht alkoholisiert war oder der Zusammenhang rein zufällig war. Sonst offen. -/
+def alkoholStehtNichtEntgegen (alkoholisiert : Bool) (rechtlichErheblicheUrsache reinZufaellig : Wertung) : Wertung :=
+  if !alkoholisiert then .ja
+  else match rechtlichErheblicheUrsache, reinZufaellig with
+    | .ja, .ja => .offen
+    | .ja, _ => .nein
+    | _, .ja => .ja
+    | _, _ => .offen
+
+open AustrianLawLean.Grundlagen.Wertung in
+/-- RS0083967: Steht eine private Unterbrechung dem Schutz nicht entgegen? Während einer erheblichen Unterbrechung nein; während einer nicht
+    erheblichen ist die Frage dem Wegstück (`Wegstueck.geringfuegigeUnterbrechung`) überlassen, hier offen. Danach lebt der Schutz wieder
+    auf, außer der Zusammenhang ist endgültig gelöst. -/
+def unterbrechungStehtNichtEntgegen (waehrendDerUnterbrechung : Bool) (erheblich endgueltigGeloest : Wertung) : Wertung :=
+  if waehrendDerUnterbrechung then (match erheblich with | .ja => .nein | _ => .offen)
+  else match endgueltigGeloest with
+    | .ja => .nein
+    | .nein => .ja
+    | .offen => .offen
+
+/-- Nach einer Unterbrechung besteht der Schutz genau dann nicht mehr, wenn der Zusammenhang endgültig gelöst ist, und zwar unabhängig davon,
+    wie erheblich die Unterbrechung war. -/
+theorem asvg_nach_unterbrechung (e1 e2 g : AustrianLawLean.Grundlagen.Wertung.Wertung) :
+    unterbrechungStehtNichtEntgegen false e1 g = unterbrechungStehtNichtEntgegen false e2 g ∧
+    (unterbrechungStehtNichtEntgegen false e1 g = .nein ↔ g = .ja) := by
+  cases g <;> simp [unterbrechungStehtNichtEntgegen]
+
+open AustrianLawLean.Grundlagen.Wertung in
+example : alkoholStehtNichtEntgegen false .ja .nein = .ja ∧ alkoholStehtNichtEntgegen true .ja .nein = .nein ∧
+    alkoholStehtNichtEntgegen true .nein .ja = .ja ∧ alkoholStehtNichtEntgegen true .nein .nein = .offen ∧
+    alkoholStehtNichtEntgegen true .offen .offen = .offen ∧ alkoholStehtNichtEntgegen true .ja .ja = .offen ∧
+    alkoholStehtNichtEntgegen true .ja .offen = .nein := by decide
+
+open AustrianLawLean.Grundlagen.Wertung in
+example : unterbrechungStehtNichtEntgegen true .ja .offen = .nein ∧ unterbrechungStehtNichtEntgegen true .nein .offen = .offen ∧
+    unterbrechungStehtNichtEntgegen true .offen .offen = .offen ∧ unterbrechungStehtNichtEntgegen false .ja .nein = .ja ∧
+    unterbrechungStehtNichtEntgegen false .ja .ja = .nein ∧ unterbrechungStehtNichtEntgegen false .ja .offen = .offen := by decide
+
+open AustrianLawLean.Grundlagen.Wertung in
+example : wegZumStaendigenAufenthaltsort true { stueck := .arbeitsweg } = .ja ∧
+    wegZumStaendigenAufenthaltsort true { stueck := .eigenwirtschaftlich } = .nein ∧
+    wegZumStaendigenAufenthaltsort false { stueck := .arbeitsweg } = .offen := by decide
+
+example : istHomeoffice true false = true ∧ istHomeoffice false true = true ∧ istHomeoffice false false = false ∧
+    naheAngehoerige (.verwandt 3) = true ∧ naheAngehoerige (.verwandt 4) = false ∧ naheAngehoerige (.verwandt 1) = true ∧
+    naheAngehoerige (.verwandt 0) = false ∧ naheAngehoerige .ehegatteOderEingetragenerPartner = true ∧
+    naheAngehoerige .schwiegerWahlStiefeltern = true ∧ naheAngehoerige .lebensgefaehrte = true ∧
+    naheAngehoerige .elternOderKindDesLebensgefaehrten = true ∧ naheAngehoerige .schwiegerWahlStiefkind = true ∧
+    naheAngehoerige .sonstige = false ∧ istCoworking true true = true ∧ istCoworking false true = false ∧
+    istCoworking true false = false := by decide
 
 end AustrianLawLean.ASVG.Arbeitsunfall

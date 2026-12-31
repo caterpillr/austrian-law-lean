@@ -144,6 +144,10 @@ lässt das offen).
 
 ## Nicht modelliert
 
+* § 125 Abs 1 Satz 2 (ohne abgeschlossenen Beitragszeitraum der laufende) rechnet `basisMonat` mit dem Feld `laufend`; Abs 1 Satz 3
+  (kollektive Lohnerhöhungen) steckt im eingegebenen Verdienst.
+* § 125 Abs 2 ist eine Ermächtigung an die Satzung; § 125 Abs 3 Satz 1 rechnet `mitZuschlag`, Abs 3 Satz 2 ist nur eine Anmerkung
+  der RIS-Redaktion (Abs 4 und 5 aufgehoben).
 * Satzungsregelungen nach Abs 2 (anderer Beitragszeitraum bei bestimmten Gruppen, z. B. geringfügig
   Beschäftigte nach § 21 Abs 1 Satzung ÖGK) und die Satzungen der anderen Träger, Lohn- und Gehaltserhöhungen nach Abs 1 letzter Satz
   (Eingabe), Rehabilitationsgeld (§ 143a), Wochengeld (§ 162; AP 92).

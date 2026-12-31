@@ -52,7 +52,8 @@
       "nummer": "6",
       "dokumentnummer": "NOR40244961",
       "dateien": [
-        "AustrianLawLean/SchOG/Fassung2027.lean"
+        "AustrianLawLean/SchOG/Fassung2027.lean",
+        "AustrianLawLean/SchOG/Lehrplanautonomie.lean"
       ],
       "bekannt": [
         "NOR40275483"

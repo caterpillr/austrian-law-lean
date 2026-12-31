@@ -1,0 +1,18 @@
+digraph "Befreiung: Wohnung beim Tod" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Befreiung: Wohnung beim Tod"; labelloc=t; fontname="Helvetica";
+  "partnerTod" [label="Sind Sie Ehe- oder\neingetragener Partner\nder verstorbenen Person\nund wohnten beim Tod\nhauptsächlich dort?", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7a", tooltip="Sind Sie Ehe- oder eingetragener Partner der verstorbenen Person und wohnten beim Tod hauptsächlich dort?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#dbe9f7"];
+  "flaecheTod" [label="Wohnfläche\nhöchstens 150 m²?", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7a", tooltip="Wohnfläche höchstens 150 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#f2f2f2"];
+  "b-tod" [label="Befreit (ganze Wohnung\nbis 150 m²). Anzeigen\nmuss man trotzdem, die\nGrundbuchgebühr kommt\ndazu. Pflichtteil: nur\nwenn vor Ende des\nVerfahrens als Wohnung\nvereinbart.", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7a", tooltip="Befreit (ganze Wohnung bis 150 m²). Anzeigen muss man trotzdem, die Grundbuchgebühr kommt dazu. Pflichtteil: nur wenn vor Ende des Verfahrens als Wohnung vereinbart.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-todanteil" [label="Befreit ist der Anteil\nbis 150 m². Für den\nRest gilt Bild 4.\nPflichtteil: nur wenn\nvor Verfahrensende so\nvereinbart. Anzeigen;\nGrundbuchgebühr extra.", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7a", tooltip="Befreit ist der Anteil bis 150 m². Für den Rest gilt Bild 4. Pflichtteil: nur wenn vor Verfahrensende so vereinbart. Anzeigen; Grundbuchgebühr extra.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Nicht mit einer\nBefreiung rechnen.\nNotar oder Anwalt\nfragen. Anzeigefrist\nbeachten (Bild 6).", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Offen: Nicht mit einer Befreiung rechnen. Notar oder Anwalt fragen. Anzeigefrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter" [label="Keine dieser Befreiun-\ngen (weitere im Text):\nweiter mit Bild 4.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Keine dieser Befreiun- gen (weitere im Text): weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "partnerTod" -> "flaecheTod" [label="ja"];
+  "flaecheTod" -> "b-tod" [label="ja"];
+  "flaecheTod" -> "b-todanteil" [label="nein"];
+  "flaecheTod" -> "b-offen" [label="unklar"];
+  "partnerTod" -> "b-weiter" [label="nein"];
+  "partnerTod" -> "b-offen" [label="unklar"];
+}

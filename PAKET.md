@@ -1,287 +1,193 @@
-# Anleitung für ein Arbeitspaket (Subagent)
+# Anleitung für ein Gesetzespaket
 
-Du formalisierst **ein** Arbeitspaket aus `PLAN.md` (Abschnitt „Reihenfolge und Langfrist-Plan“) in
-Lean 4. Welches Paket, welche Fall- oder Prüfungsnummer und welche Verzeichnisse dir gehören, steht in
-deinem Auftrag. Mehrere Agenten arbeiten **gleichzeitig im selben Verzeichnis** an verschiedenen
-Paketen. Lies diese Datei ganz, bevor du anfängst.
+[AGENTS.md](AGENTS.md) ist die vollständige Fassung; **(A …)** nennt die Stelle zum Nachschlagen. Alles auf Deutsch.
 
-## Ziel: Breite vor Tiefe
+**Umfang ([CONTRIBUTING.md](CONTRIBUTING.md)):** ein ganzes Gesetz oder ein zusammenhängender Teil eines großen
+(Richtwert 20 bis 40 Bestimmungen ohne Lücken), mit Fragen und nach Möglichkeit einem Fall. Breite vor Tiefe: jede
+Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modelliert“.
 
-Harald hat am 4. 12. 2026 entschieden: Zuerst in die Breite gehen, dann in die Tiefe. Ein Paket soll
-die Kernbestimmungen eines Themas abdecken (typisch 15 bis 40 Bestimmungen), einfach und ehrlich
-modelliert. Prüfen im Detail werden später Fachleute und weitere Reviews. Das heißt:
+## 1. Vorbereiten und RIS (A 3.1, 3d)
 
-* Lieber jede gelistete Bestimmung schlicht modellieren als eine einzige perfekt.
-* Was schwierig ist (Ermessen, unbestimmte Begriffe, Sonderfälle, Übergangsrecht), wird Parameter
-  oder steht unter „Nicht modelliert“. Nichts erfinden.
-* Ist ein Beweis zu schwer, wähle einen schwächeren, aber wahren Satz. Nie `sorry`.
-* Was nicht in den Auftrag passt, kommt als offener Punkt in die Übergabedatei.
+* Nie aus dem Gedächtnis: `python3 tools/ris.py "<Titel>" § <Nr>` (`--datum`, `--land`; `ris.py gesetz` für Nummer und
+  Liste), `python3 tools/saetze.py <Kurz> "§ N"` (Stellen mit Schlüssel). Sparsam, mit Pause, nicht parallel.
+* `python3 tools/paket_vorbereiten.py <Nr> --pakete <Liste> --gesetz <Kurz> --aus <Verzeichnis>` liefert Stellen
+  (`stellen.md`, die Arbeitsliste), Rechtssätze, Modulgerüste und belegte Namen (`namen.md`: nicht verwenden).
+* Zuerst lesen: vorhandene Module zum Gesetz und zur selben Frage. Auch nach Kurzschlüsseln suchen (`grep -rn 'p18b/' AustrianLawLean`): Der Stellenbericht
+  nennt Module ohne Schlüssel nicht. Nicht doppelt modellieren, nicht widersprechen,
+  Gerechnetes (auch anderer Gesetze) importieren, eine ältere Funktion zur selben Frage aus der neuen definieren.
+  Prüfen, welche Dokumente schon erfasst sind.
+* Geltung je Modul angeben (ab wann es gilt); widersprechen sich RIS und
+  Repo zur Aufhebung, die Vermerke lesen. Aufgehoben ist nicht ‚gibt es nicht‘.
 
-Nicht verhandelbar bleiben: wörtliche Zitate aus dem RIS, ehrliche Ergebnistypen, Nicht-Leerheit und
-die Fragen.
+## 2. Modul (A 3.2)
 
-## Pflichtlektüre (in dieser Reihenfolge)
+`AustrianLawLean/<Gesetz>/<Thema>.lean`, ohne Umlaute. Kopf `/-! … -/`: Titel, wörtliche Zitate (RIS, CC BY 4.0,
+Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§ 51 (`NOR40250135`)“ ohne Zusatz in der Klammer, sonst fehlt der Eintrag in `stand/`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
+`## Annahmen`, `## Nicht modelliert`, Schluss „Keine Rechtsauskunft. Siehe README.“. Definitionen nennen im Docstring die Stelle. Unter dem Kopf die Zeile
+``-- Modultabelle: §§ … GESETZ, OGH RS… | `satz_a`, `satz_b` ``.
+Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttreten und verlängerten Fristen durchsuchen; nur ergänzend gelesene Bestimmungen stehen in einem eigenen Absatz, nicht unter „Fassung:“.
 
-1. `AGENTS.md`, Abschnitt 3 „Verbindliche Arbeitsweise“ (Modellierungsregeln, Lean-Kniffe).
-   Abschnitt 3.3/3.4 (Gate, Commit, Push) gelten für dich **nicht**; dafür gilt diese Datei.
-2. `PLAN.md`: „Wann ein Modul fertig ist“, „Grundsätze der Modellierung“ und dein Arbeitspaket.
-3. Zwei Vorbilder, ganz: `AustrianLawLean/FSG/Vormerksystem.lean` (Modul) und
-   `AustrianLawLean/Faelle/Verkehrskontrolle.lean` (Fall). Für Prüfungen zusätzlich
-   `AustrianLawLean/Pruefungen/Arbeitsvertrag.lean`. Für Fragen die Abschnitte „Arbeitsrecht“ und
-   „Straßenverkehr“ in `AustrianLawLean/Fragen.lean`.
+* Lean-4-Core ohne Mathlib. Verboten: `sorry`, `axiom`, `native_decide`, `#exit`, `debug.`,
+  `implemented_by`. Geld in Cent, Quoten ganzzahlig oder `Rat`. Verweise sind Imports.
+* **Stellen-Tags:** jede Stelle (jeder Satz) bekommt `@key <Gesetzesnummer>/p<Nr>/abs<N>/satz<M>` an der Definition oder
+  `@nicht-modelliert <Schlüssel>: <Grund>`. Kurzform ohne Nummer und Bereiche erlaubt (A 3d). `@key` nur, wo der Satz
+  wirklich gerechnet wird. Der Grund muss tragen: Zahl, Frist, Ausnahme und Verweis mit eigener Rechtsfolge sind
+  modellierbar.
 
-## Was du lieferst
+## 3. Modellierungsregeln
 
-1. **Module** `AustrianLawLean/<Gesetz>/<Thema>.lean` (ein Verzeichnis pro Gesetzeskürzel, ohne
-   Umlaute, etwa `GBG`, `GrEStG`, `SchUG`). Jede Datei beginnt mit einem Kopf `/-! … -/`:
-   * `# Titel`, dann die zitierten Bestimmungen **wörtlich** in „…“ mit Quelle: RIS, Fassung vom
-     4. Dezember 2026 (oder dem Datum, das du abfragst), CC BY 4.0, und der Dokumentnummer
-     (`NOR…`) jeder zitierten Bestimmung. Lange Bestimmungen dürfen mit „[…]“ gekürzt werden.
-   * `## Rechtsprechung` (falls vorhanden): RS-Nummer oder ECLI, nur was im Wortlaut steht; alles
-     Weitergehende als **Analogie**, **Lehre** oder **Anwendung** kennzeichnen.
-     Für die Kernbestimmung jeder Datei (die, an der die Befunde hängen) einmal `ris.py judikatur`
-     beim zuständigen Gericht abfragen (Steuer, Sozialversicherung, Verwaltung: `Vwgh`; Zivilrecht:
-     `Justiz`). Passt kein Rechtssatz, dasselbe mit `--entscheidungstexte`: Ohne diese Option sucht das RIS bei
-     `Justiz`, `Vfgh` und `Vwgh` nur in den Rechtssätzen. „Keine Rechtsprechung“ nur nach beiden Abfragen,
-     mit Angabe, was abgefragt und worin gesucht wurde (Rechtssätze, Entscheidungstexte).
-     Was nicht abgefragt ist (anderes Gericht, Treffer jenseits der ersten zehn), heißt „nicht abgefragt“, nie „keine“; null
-     Treffer heißen nur, dass unter dieser Abfrage nichts verzeichnet ist.
-   * `## Befunde`: was die Formalisierung zeigt (mit Satznamen in Backticks).
-   * `## Nicht modelliert`: ehrliche Liste.
-   * Letzte Zeile des Kopfs: `Keine Rechtsauskunft. Siehe README.`
-   * Danach `namespace AustrianLawLean.<Gesetz>.<Thema>` (oder wie in den Vorbildern).
-   * Jede Definition nennt im Docstring Paragraph, Absatz, Ziffer, die sie umsetzt.
-2. **Mindestens ein nicht-trivialer Satz pro Modul** (Monotonie, Grenzen, Vorrang, „nie beide“,
-   Vergleich zweier Fassungen …), nicht bloß ein ausgerechnetes Beispiel.
-3. **Nicht-Leerheit (Pflicht):**
-   * Zu jedem Hauptsatz mit Annahmen ein konkretes Beispiel, das alle Annahmen erfüllt
-     (`example` oder benannter Satz), damit der Satz nicht leer gilt.
-   * Jede Entscheidungsfunktion (Bool, Aufzählung, `Option`) erreicht in Beispielen jeden ihrer
-     wesentlichen Ausgänge, mindestens `true` und `false` bzw. jeden Konstruktor.
-   * **Grenzen beidseitig absichern (seit 9. 12. 2026):** Zu jeder Schwelle, Frist und Altersgrenze im
-     Modell gibt es einen Satz für den letzten Wert, der noch passt, und einen für den ersten, der nicht
-     mehr passt, beide genau an der Grenze. Dann fällt eine um eins verschobene Grenze und ein falscher
-     Vergleich (`<` statt `≤`) beim Bauen auf. Nachbarwert ist die kleinste Einheit des Modells: ein
-     Cent, ein Tag, ein Monat, der Tag vor dem Geburtstag.
-     ```lean
-     /-- § 7 Abs 1: Frist von 14 Tagen, am 14. Tag noch rechtzeitig, am 15. nicht mehr. -/
-     theorem frist_grenze : rechtzeitig 14 = true ∧ rechtzeitig 15 = false := by decide
-     ```
-     Geht ein Betrag oder Satz nicht in eine Schwelle, sondern in eine Formel ein, sichert ihn ein
-     Rechenbeispiel mit exaktem Ergebnis ab, bei dem der Wert das Ergebnis tatsächlich bestimmt (nicht
-     durch eine Deckelung, ein Minimum oder eine Rundung verdeckt). Beispiele in Fragen und Fällen zählen
-     nur, wenn sie genau auf der Grenze liegen. Hintergrund: `site/verwandte.md`, „Was wir übersehen“,
-     Punkt 4.
-4. **Fragen (Pflicht):** eine Datei `AustrianLawLean/Fragen/<Thema>.lean` mit 3 bis 6
-   Alltagsfragen. Aufbau:
-   ```lean
-   import AustrianLawLean.<Gesetz>.<Thema>
+**Ehrliche Ergebnisse (A 3.2)**
 
-   /-!
-   # Fragen: <Thema>
+* Schweigt der Text, ist das Ergebnis `none`, `.offen` oder ‚nicht geregelt‘, nie `false`, `.nein` oder 0. Kein
+  Umkehrschluss.
+* „nur, wenn“ ist notwendig: fehlt es, `ausgeschlossen`; ist es erfüllt, folgt allein noch kein `ja`. Auch sonst nie
+  `ja` aus bloß notwendigen Bedingungen. Je ein Satz für beide Richtungen.
+* „kann“, „darf“, „insbesondere“ sind keine Pflicht und kein Verbot; Ermessen ist erlaubt, ob das Gericht es übt, ist
+  keine Eingabe. Bei ‚insbesondere‘ bleibt der Fall außerhalb der Beispiele offen. „höchstens“, „mindestens“ sind
+  Grenzen. Ein Verbot erlaubt nicht das Gegenteil. Ordnungsvorschrift ohne Rechtsfolge ist kein Ausschlussgrund.
+* Unbestimmte Begriffe und Ermessen sind `Grundlagen.Wertung.Wertung`, Voreinstellung nur `.offen`, nie `Bool`; nie
+  `== .ja` zu `Bool` pressen, wo `.offen` anders ausgehen muss (dann heißt die Funktion `…Festgestellt`). Eine Wertung je
+  Merkmal. Feststehendes (Ausschluss, Mangel) schlägt offen; sichere Teile eines Ergebnisses ausgeben.
+* Offene Lesarten nicht im Code entscheiden (vorher Materialien lesen): `.offen` oder Eingabe; fest verdrahtet nur als benannte Lesart mit Satz,
+  der den Unterschied zeigt.
+* Jede Voraussetzung ist Eingabe oder ausgewiesene Annahme; Deckel, Mindestbetrag, Ausnahme wirken. ‚soweit‘ ist ein Teilbetrag. Sinngemäße Anwendung nimmt Voraussetzungen und Ausnahmen mit. Ersetzt ein
+  Sonderweg oder eine Vereinbarung etwas, dann nur, was sie dürfen, und mit allen eigenen Voraussetzungen.
+* Eine Rechtsfolge verlangt ihren eigenen Tatbestand (je Punkt geprüft, nicht alles oder nichts). Fehlt eine
+  Voraussetzung, ist die Folge ausgeschlossen, nicht offen. Pflichten vor einer Entscheidung hängen am Tatbestand, nicht
+  am Ergebnis; eine Voraussetzung der Entscheidung in der Sache ist keine dafür, dass entschieden wird.
+* Zwei Funktionen beantworten dieselbe Frage nie verschieden (bei mehreren Wegen zur selben Folge ein Satz dazu).
+* Entscheidungsbäume: Personenbegriffe in Auswahlantworten mit der Legaldefinition belegen und jedes Ja/Nein gegen alle Absätze des Paragraphen halten. Kundgemachte Werte des Folgejahrs nennen.
+* Keine stillen Tatsachen-Voreinstellungen (`Bool := true/false`, `Option … := none`); Unbekanntes ist `Option`
+  (`verify/kernlogik.py`; neue Option-Felder in `verify/option_alle.json`).
+* Keine Scheinparameter und keine Funktion, die nur ihre Eingabe zurückgibt; ‚unerheblich‘ beweist ein Satz
+  `f … true = f … false`. Unmögliche Eingaben (Teil größer als Ganzes) abfangen.
+* Eingaben in der kleinsten Einheit, die der Text unterscheidet (Tage, Monate, Cent). Bezugsgrößen (‚ein Viertel
+  seiner Mitglieder‘, ‚je Kind‘) sind Eingaben. Rollen je Fall am Text prüfen; Instanz als Eingabe, wo nötig. ‚Nicht zu ermitteln‘ und ‚noch nicht beurteilt‘ sind verschiedene Eingaben.
+* Text eines Schlussteils nach einer Aufzählung gilt für alle Glieder (Auszeichnung ansehen, `…/s1`). Hat der Text eine
+  Definition, geht sie der Rechtsprechung zur alten Fassung vor. Bei gleichem Tag oder Zeitpunkt eigens entscheiden.
+  Ist der Vorrang einer anderen Rechtsordnung offen, ist das ganze Ergebnis offen. Rechnet das Modell anders als der
+  Text (andere Formel, Verfahren), braucht es Äquivalenzsatz oder Vergleichsbeispiele. Gleichartige Verordnungen als
+  Schema und Instanzen (A 3.2 „Gruppen“).
+* **Abwandlung durch andere Gesetze:** Vor dem Modellieren suchen, ob ein anderes Gesetz den Paragraphen ändert („§ N ASVG ist
+  so anzuwenden, dass …“; etwa § 7 APG für Jahrgänge ab 1955). Sonst rechnet das Modell für viele Personen falsch. Auch Gesetze suchen, die an den Paragraphen Rechtsfolgen knüpfen (‚in den Fällen des § N‘, etwa § 68 ASGG zu § 362 ASVG).
 
-   Beispielfragen an die Module von AP <n>. Die Antworten gelten im Modell (siehe Dateikopf der
-   Module). Keine Rechtsauskunft. Siehe README.
-   -/
+**Fristen (A 3.2)**
 
-   namespace AustrianLawLean.Fragen.<Thema>
+* Nie von Hand: `Grundlagen/Fristende.lean` und vorhandene Bausteine mit Kalender (vor 2000 wie
+  `WGG.UebergangBestand.fristBis`), mit Beispiel auf Samstag, Sonntag, Feiertag. Verschiebung vom rechnerisch letzten Tag
+  vorwärts, nie nur den Vortag eines Ereignisses prüfen.
+* Der Rahmen (AVG, ZPO, ABGB § 903, Art 5 EuFrÜb, AußStrG § 23) ist belegt oder Parameter; § 903 nennt nur Sonntag und
+  Feiertag, der Samstag kommt aus Art 5 EuFrÜb. Rückwärts-, Höchst- und Verjährungsfristen nicht still verschieben oder
+  still stehen lassen (offen zwischen beiden Enden). Bloßer Zeitablauf ohne Handlung darf stehen bleiben, als Lesart mit
+  Gegenlesart.
+* Maßgeblicher Tag nach dem Text; je Stichtag ein eigenes Datum; eine Erklärung nach Fristablauf hat ihren eigenen Tag.
+  Welches Rechtsmittel unterbricht, ist Eingabe. Vor jeder Säumnisfolge prüfen, ob die Frist überhaupt
+  läuft; solange sie läuft, ist nichts versäumt. ‚verlängert sich‘ verkürzt nie. Zählweise als Annahme nennen.
+* Einmalige oder wiederkehrende Pflichten als Fälligkeit, nicht als Dauerzustand. Sonderfristen nennt auch die
+  Rechtzeitigkeitsfunktion des allgemeinen Teils. An die Fristenunterbrechung 2020
+  denken (modellieren oder benennen).
 
-   /-! ## <Thema für die Webseite> -/
+**Zeit und Beträge**
 
-   open <Gesetz>.<Thema> in
-   /-- **Frage:** <konkret, alltagsnah, mit Zahlen>
-       **Antwort:** Ja, … / Nein, … (eine Antwort beginnt mit „Ja“ oder „Nein“, sonst ist sie „offen“) -/
-   theorem frage_name : … := by decide
+* Geltung und Übergangsrecht: eine Datumsweiche entscheidet; neues Recht nie auf frühere Tage anwenden. ‚Anhängig sind
+  oder anhängig werden‘ erfasst laufende Verfahren. ‚In Kraft‘ heißt nicht ‚Beginn eingetreten‘. ‚Nicht in Kraft‘ nur,
+  wenn es die Bestimmung nicht gab (der RIS-Geltungsbeginn ist oft nur die älteste Fassung): sonst `offen` oder
+  Vorfassung rechnen. Gab es sie nicht, das eigens ausgeben.
+* Vorfassungen einzeln und Absatz für Absatz vergleichen; Bekanntes rechnen, Unbelegtes `offen`; vor dem ältesten
+  gelesenen Stand keine Antwort. Künftige, schon kundgemachte Fassungen beachten. Verweist das Gesetz für Ausnahmen auf eine Verordnung, diese lesen; sonst `offen`. Verschiebt eine Verordnung ein
+  Inkrafttreten, prüfen, welche Paragraphen sie nennt.
+* Valorisierte Beträge mit Geltungstag, aus der Kundmachung, nie selbst hochgerechnet (dann Parameter); Grundbetrag und
+  geltender Wert getrennt. ‚Nicht gefunden‘ ist nicht ‚gibt es nicht‘.
+* Rundung: die Norm steht beim Rundungsschritt; schweigt sie, beide Lesarten rechnen. Wird ein Tatbestand verneint,
+  keine Zahl ausgeben, deren Bemessung nicht gerechnet ist.
 
-   end AustrianLawLean.Fragen.<Thema>
-   ```
-   Zwischen zwei Fragen genau eine Leerzeile, innerhalb einer Frage keine Leerzeile. Im Docstring
-   nur Fließtext, keine Aufzählungen. `**fett**` und `*kursiv*` gehen.
-5. **Fall oder Prüfung**, wenn dein Auftrag einen nennt: `AustrianLawLean/Faelle/<Name>.lean` mit
-   `# Fall <Nr>: <Titel>`, `## Sachverhalt`, `## Was der Fall zeigt`, `## Verwendete Normen`,
-   `## Nicht modelliert`; bzw. `AustrianLawLean/Pruefungen/<Name>.lean` mit `# Prüfung <Nr>: …`
-   (Musterdokument, Vollständigkeit, Rechtskonformität, Gegenbeispiele). Fälle sind nach Themen
-   nummeriert: `Fall N.M` mit der Themengruppe `N` aus `FALL_GRUPPEN` in `site/build.py` und der
-   nächsten freien Nummer `M` darin; im Text auf andere Fälle ebenso verweisen („siehe Fall 6.3“).
-   **Keine Namen echter Privatpersonen** (AGENTS.md 4.12), auch nicht aus Quellen: Rollen (Mieterin,
-   Dienstgeber) oder Person A, Person B bzw. Kläger 1, Kläger 2.
-6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten). Gemeint ist in dieser Datei immer diese Paketdatei für den
-   Hauptagenten; das frühere Verzeichnis `uebergaben/` für Pakete in eigenen Branches gibt es nicht mehr.
+## 4. Sätze und Beispiele
 
-## Regeln für paralleles Arbeiten
+* Zum Schluss jede Funktion Wort für Wort mit der Stelle vergleichen (Parameter, und/oder, Ausnahmen, Rechtsfolge,
+  Schlüssel); im Bericht eine Tabelle Funktion, Stelle, tragende Worte in „…“.
+* Je Modul ein nicht-trivialer Satz; Nicht-Leerheit: jeder Ausgang jeder Entscheidungsfunktion kommt in einem Beispiel
+  vor, je gesetzlicher Alternative eines.
+* Jede Grenze, Frist, Altersgrenze und jeder Geltungsbeginn beidseitig mit dem kleinsten Nachbarwert; ein Betrag in
+  einer Formel mit exaktem Ergebnis, das er bestimmt. Je Ausnahme: greift, greift außerhalb nicht, `offen` bleibt.
+* Sätze zeigen Rechtsregeln. Name und Docstring sagen nicht mehr als der Beweis (`…_gdw` nur bei Äquivalenz, „nie“ nur
+  mit Allquantor, `ja` des Namens richtig herum). Folgerungen bekommen eigene Beweise; reine `rfl`-Sätze heißen
+  ‚ausgewiesen‘ und stehen nicht in Modultabelle oder Befund. Satznamen projektweit eindeutig.
+* Lean-Kniffe (A 3.2): `decide` rechnet nicht mit `Rat` (ganzzahlig in Bruchteilen rechnen), kein `decide` über große Fallzahlen, kein `omega` mit vielen Divisionen; nie `-/` im
+  Kommentar (etwa „EU-/EWR“); Datumssätze mit `decide +kernel`.
 
-* Lege nur **neue** Dateien an: deine Module, deine Fragen-Datei, deinen Fall bzw. deine Prüfung,
-  deine Übergabedatei. Ändere **keine** bestehende Datei: nicht `AustrianLawLean.lean` und `site/module.md` (beide
-  erzeugt), nicht `AustrianLawLean/Fragen.lean`, `stand/`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
-  `tools/`, und keine Module anderer Pakete. Brauchst du dort eine Änderung, beschreibe sie in der
-  Übergabedatei unter `hinweise`. Bestehende Module importieren darfst du.
-* Keine git-Befehle, die etwas verändern (kein `commit`, `add`, `stash`, `checkout`, `reset`).
-  Der Hauptagent integriert, prüft und committet.
-* Baue nur deine eigenen Module, nie die ganze Bibliothek (andere Agenten haben halbfertige Dateien):
-  ```sh
-  source ~/scratch/lean/env.sh
-  tools/begrenzt.sh lake build AustrianLawLean.GBG.Eintragung AustrianLawLean.Fragen.Grundbuch --wfail
-  ```
-  Lean nur über `tools/begrenzt.sh` starten (Speichergrenze), Testdateien mit
-  `tools/begrenzt.sh lake env lean -M 2048 <Datei>`. Kein `decide` über große Fallzahlen, kein
-  `omega` mit vielen Divisionen (siehe AGENTS.md, Abschnitt „Bekannte Lean-4-Kniffe“, Speicher).
-* Prüfe deine Zitate: `python3 tools/zitate.py <deine .lean-Dateien>`. Jede Meldung prüfen: Entweder
-  das Zitat korrigieren oder (bei Umschreibungen, Urteilszitaten) bewusst belassen.
-* Prüfe auf Verbotenes: `grep -nE "sorry|axiom|native_decide|#exit|debug\.|implemented_by" <Dateien>`
-  muss leer sein.
-* Temporäre Dateien nicht ins Repo, sondern nach `/tmp/claude-1000/…/scratchpad` oder ein
-  eigenes Verzeichnis unter `paket/tmp-AP<nn>/` (wird nicht committet).
+## 5. Nachweise und Zitate (A 3.2)
 
-## RIS
+* „…“ nur Normwortlaut; »…« wörtliche Rechtsprechung hinter RS-Nummer oder ECLI in derselben Zeile; ‚…‘ alles andere
+  (Materialien, EU-Recht-Umschreibung, Überschriften, eigene Wörter).
+* `ris.py judikatur "<Kurz> §N" --gericht Justiz|Vwgh|Vfgh` für die Kernbestimmung jeder Datei (`--text` zählt je
+  Treffer ein Abruf). Ohne Treffer auch `--entscheidungstexte`, beim VfGH auch die Langform des
+  Kürzels. ‚Nichts gefunden‘ nur mit Gericht, Suchform, Trefferzahl (`--anzahl`, alle Treffer geholt); Ungeprüftes heißt
+  ‚nicht abgefragt‘. ‚Kein Höchstgericht hat entschieden‘ erst nach Volltextsuche.
+* Jeden Rechtssatz am Text der Entscheidung einordnen: Paragraph, zustimmend oder ablehnend, später verworfen, frühere
+  Fassung, anderes Gesetz, Instanz (`RW…`/`RL…`/`RG…` sind zweite Instanz, ein Leitsatz ist kein Rechtssatz). Nur
+  anwenden, was im Wortlaut steht, mit seinen Bedingungen; sonst als **Analogie** oder **Lehre** kennzeichnen (anderes Rechtsmittel: Analogie, Eingabe ohne
+  Vorgabe). ‚Rechtsprechungssatz‘ heißt nur, was über den Gesetzestext hinausgeht. Beispieldaten nur
+  einer Entscheidung zuschreiben, die sie nennt. Fortgeltung alter Sätze belegen.
+* Ein Rechtssatz im Kopf, der einer Funktion widerspricht: die Funktion wird offen oder Eingabe.
+* Zitate und ECLI aus dem geladenen Datensatz kopieren (Geschäftszahl, Datum prüfen); `tools/zitate.py` am Ende ohne
+  `--offline`. Materialien nur gelesen, mit BlgNR, GP und „Zu § …“. Richtlinien nur über `tools/richtlinien.py` mit
+  Registereintrag (A 3.2). Keine Platzhalter (`__`, `UNGELESEN`, `ZUORDNEN`).
+* Jede zitierte NOR-Nummer, auch Vorfassungen (`historisch`), steht in `stand/`.
+* **Spannungen** (A 4.8): Wortlaut und Rechtsprechung oder Materialien gehen belegt auseinander: `###`-Eintrag mit
+  **Art** (Ergänzung, Einschränkung, Analogie, Unionsrecht, Höchstgericht, Materialien, Gerichte, Novelle,
+  Verwaltungspraxis), **Wortlaut**, **Rechtsprechung**, **Modell**; feststellen, nicht entscheiden. Reine Wortlautfragen als
+  Aufzählung unter fettem Satz. Fehler im Gesetzestext selbst: `site/fehler/` (A 4.8a).
+* In Code-Schrift nur existierende, eindeutige Deklarationen und Module; Parameter, Felder und Wörter wie `offen`,
+  `besteht`, `nichtGeregelt` in Prosa und Spannungen als Text (Link-Prüfung; Ausnahmen `site/code-ohne-api.txt`).
+* Doppelt vorkommende Bezeichnungen (Anmerkungs- und Übergangsartikel): Schlüssel mit `@NOR…` (A 3d).
+* Fälle: `Faelle/<Name>.lean` mit `# Fall N.M: Titel`, Sachverhalt, Was der Fall zeigt, Normen, Nicht modelliert.
+* Keine Namen von Privatpersonen (A 4.12). Offene Rechtsfragen im Bericht nennen; sie werden Issues (A 4.6).
 
-* `python3 tools/ris.py "<Titel>" § <Nr>` liefert Wortlaut und Dokumentnummer (Zeile
-  `== Titel § Nr (NOR…)`); `python3 tools/ris.py gesetz "<Titel>"` listet die geltenden
-  Bestimmungen eines Gesetzes; `python3 tools/ris.py judikatur "<Kurz> §<Nr>" --gericht Justiz`
-  (bzw. `Vwgh`, `Vfgh`) sucht Rechtssätze; `--land Wien` für Landesrecht.
-* **Sparsam:** ein Aufruf pro Bestimmung, ein `gesetz`-Aufruf pro Gesetz, wenige Judikatur-Abfragen.
-  Kein `ris.py stand` (macht der Hauptagent), keine Schleifen über viele Paragraphen ohne Pause.
-* Die Paragraphenliste im PLAN ist eine Kandidatenliste aus dem Gedächtnis. Was im RIS anders
-  nummeriert ist, nicht gilt oder eine angekündigte neue Fassung hat, richtest du nach dem RIS und
-  meldest es in der Übergabe. Künftige Fassungen: `--datum` mit einem Datum nach dem Inkrafttreten.
-* **Richtlinien und Erlässe:** Zitierte Verwaltungsrichtlinien (z. B. `EStR 2000 Rz …`) werden über
-  `python3 tools/richtlinien.py rz "<Kürzel>" <Nr>` aus der Quelle abgerufen (nie aus dem Gedächtnis),
-  im Dateikopf als Verwaltungspraxis ohne Bindungswirkung für Gerichte gekennzeichnet und mit Fassung
-  und Abrufdatum in `hinweise` für das Register (`quellen/richtlinien/<gruppe>.json`) übergeben
-  (`verify/check_sources.sh` verlangt den Registereintrag; `tools/zitate.py` prüft Zitate auch gegen
-  das Register).
+## 6. Fragen, Befunde, Übersichtsseiten
 
-## Übergabedatei `paket/AP<nn>.json` (Paketdatei, nicht `uebergaben/`)
+* **Fragen:** `AustrianLawLean/Fragen/<Thema>.lean`, Kopf `# Fragen: <Thema>`, Abschnitte `/-! ## … -/`, 3 bis 6
+  Sätze mit `/-- **Frage:** … **Antwort:** … -/` (Beispiel: `Fragen/AntiDoping.lean`). ‚Sie‘-Form, klare Antwort zuerst
+  (Ja, Nein oder ‚Das ist offen‘), höchstens fünf kurze Sätze, Alltagssprache mit den Begriffen des Gesetzes, Land
+  genannt, nichts über das Modell, keine Geschäftszahlen, auch den Auslandsfall bedenken. Durch den Satz gedeckt (‚immer‘ braucht einen Allsatz, sonst ‚zum Beispiel‘). Neue Datei: Eintrag in `FRAGEN_GRUPPE` in
+  `site/build.py`.
+* **Befunde** (`site/beitraege/befunde/<Gesetz>.md`, erste Zeile die Überschrift aus `site/befunde.md`): zwei bis drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
+  beginnend, nur Bewiesenes, mit Bedingungen und Lesart schon beim ersten Lesen.
+  Ein Befund sagt etwas über das Recht, nie über das Projekt, seine Listen oder eine Frage aus einem Auftrag.
+* **Übersichtsseiten mitziehen** (A 3b/3c): Frist, Altersgrenze, Meldepflicht, Betrag oder Aufbewahrungsdauer, die
+  Privatpersonen oder kleine Betriebe im Alltag brauchen (keine Behördenfristen), kommt im selben Paket auf
+  `site/fristen.md`, `altersgrenzen.md`, `meldepflichten.md`, `betraege.md`, `aufbewahrung.md`, samt Ausnahmen, mit
+  Satz. Der Bericht sagt, was ergänzt wurde oder warum nichts. Nicht in diese Dateien schreiben, sondern je Gesetz
+  `site/beitraege/<seite>/<Gesetz>.md`, ein Modul im Übersichtsordner und `verify/beitraege/<seite>/<Gesetz>.json`
+  (Form: A 3 „Übersichtsseiten mitziehen“; Vorlage zum Kopieren: `UrhG.md`/`.json` unter `fristen`, dazu
+  `Alltagsfristen/UrhG.lean`). Erst nach `integrieren.py` (die Dokumente müssen in `stand/` stehen)
+  `python3 verify/test_uebersicht_beitraege.py --summen` für die Prüfsummen, dann ohne Schalter prüfen.
+  Beitragsdateien enthalten nur Datenzeilen, keinen Tabellenkopf. Fristen-Beiträge brauchen die genaue ###-Unterüberschrift mit Tabelle; ‚Ab wann‘ hat je
+  `Beginn`-Wert festen Wortlaut. Nach jeder Textänderung an einem Beitrag die Prüfsumme nachziehen.
+  Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
+* Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
+  `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).
+* Entscheidungsbäume: jeden Kasten und jede Frage Wort für Wort mit dem Normtext vergleichen, nicht nur mit dem Modell; nach der Versicherung oder dem Vertrag fragen, nicht nach der Person.
 
-```json
-{
-  "ap": 7,
-  "titel": "Immobilienkauf, Grundbuch & Nebenkosten",
-  "normen": [
-    {"kurz": "GBG 1955", "gesetzesnummer": "10001941", "art": "§", "nummer": "32",
-     "dokumentnummer": "NOR…", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
-  ],
-  "judikatur": [
-    {"norm": "GBG 1955 §32", "gericht": "Justiz", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
-  ],
-  "befund": "**Kurzer Titel.** Ein bis zwei Sätze für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
-  "commit": "Commit-Nachricht auf Deutsch: erste Zeile ≤ 72 Zeichen, Leerzeile, dann was formalisiert ist und welche Befunde.",
-  "offen": "Was vom Paket offen bleibt (für PLAN.md).",
-  "hinweise": "Nötige Änderungen an fremden Dateien, Zweifel, Auffälligkeiten im RIS."
-}
-```
+## 7. Stand, Prüfen, Abgeben
 
-* `normen`: **jede** Dokumentnummer, die in deinen Dateien vorkommt, genau ein Eintrag. `kurz` ist
-  die Abkürzung aus dem RIS (Feld `Abkuerzung`, z. B. „GBG“; steht schon ein Eintrag desselben
-  Gesetzes in `stand/`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
-  zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“), `"bekannt"` (Liste der
-  Dokumentnummern schon kundgemachter künftiger Fassungen) und `"historisch"` (Liste der
-  Dokumentnummern älterer Fassungen, die du zum Vergleich zitierst). Eine Norm steht nur einmal in
-  `normen`, mit der geltenden Fassung als `dokumentnummer`.
-* `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
-  `Vfgh`).
-* Die Zeile für die Tabelle der Module (`site/module.md`) steht nicht in der Übergabedatei, sondern in deinem Modul,
-  direkt unter dem Modulkopf: ``-- Modultabelle: §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` `` (Spalte
-  „Bestimmungen“, ` | `, Spalte „Beispiele für Sätze“), eine je Modul, Fall oder Prüfung (Fragen-Dateien brauchen
-  keine). `AustrianLawLean.lean` und `site/module.md` erzeugt der Hauptagent daraus (`tools/module_erzeugen.py`).
-  Ein altes Feld `readme` übernimmt `tools/integrieren.py` noch in die Köpfe.
+1. `python3 tools/integrieren.py --eintraege <Module>`, dann `python3 tools/ris.py stand --hash-nachtragen --gesetz
+   <Kurz>`, dann `python3 tools/module_erzeugen.py`. Fremde Dateien in `stand/`, die dabei nur neue Indizes bekommen, zurücksetzen.
+   Erzeugtes und `stand/` nie von Hand ändern (Ausnahme: ein aufgehobener Paragraph ohne Normtext bekommt dort eine `notiz`). Doppelt vergebene
+   Paragraphennummern (`verify/test_ris.py`) im Bericht nennen.
+2. Während der Arbeit: `tools/begrenzt.sh lake build <Module> --wfail` (nur eigene und direkte Aufrufer),
+   `python3 tools/zitate.py <Module>`, `tools/stellen.py --streng <Module>` (0 Warnungen), `tools/hinweise.py <Module>`,
+   `tools/hinweise.py --nur-fehler` (ganzes Repo, 0 Fehler).
+3. `python3 tools/mutiere.py <neue Module> --mut <Verzeichnis>`: jeder Überlebende, jeder Satz ohne Mutanten und jede
+   Definition ohne Killer wird durch einen Satz getötet oder begründet, das Ergebnis steht im Modul.
+4. `bash verify/check_sources.sh` und `python3 verify/zitate_gate.py`, `test_ris.py`, `test_gesetze.py`,
+   `test_rechtsprechung.py`, `hash_gate.py`, `kernlogik.py`, `test_uebersicht_*.py`. Links ohne Seitenbau (nach dem Bau):
+   `lake env lean --run verify/ApiIndex.lean > api.tsv && python3 site/build.py --check-only --api-index api.tsv`
+   (Datei nicht ins Repo).
+5. **Vor dem Review:** `python3 tools/vorpruefung.py --gegen main`; Hinweise beheben oder begründen.
+6. Ergebnisse, die sich an veröffentlichten Modulen ändern: Zeile in `CORRECTIONS.md` und im Bericht (Modul/Norm,
+   vorher, nachher, Bestimmung). Vor Commit bzw. Pull Request gilt A 3.3 und [CONTRIBUTING.md](CONTRIBUTING.md);
+   Commit-Nachricht deutsch.
 
-## Lean-Hinweise
-
-* Lean-4-Core ohne Mathlib. Geld in Cent als `Nat`/`Int`, Promille, Prozente und Brüche ganzzahlig
-  (Kreuzmultiplikation), wie in den vorhandenen Modulen.
-* `decide` über viele Bool-Variablen braucht oft `set_option synthInstance.maxSize 1024 in` **vor**
-  dem Docstring. Wird `decide` zu langsam, Hilfsfunktion über wenige Bools abstrahieren oder `cases`
-  + `simp` + `omega`.
-* `omega` sieht nicht in `decide (a ≤ b) = true`: vorher `of_decide_eq_true` anwenden oder mit
-  `simp` umformen.
-* Niemals `-/` in einem Kommentar oder Docstring (etwa „EU-/EWR-“), es beendet den Kommentar.
-* Deutsche Bezeichner ohne Umlaute (`ae`, `oe`, `ue`, `ss`).
-
-## Häufige Fehler aus früheren Paketen
-
-* **Satz und Docstring sagen Verschiedenes.** Ein grüner Beweis sichert nur die Lean-Aussage. Lies
-  jede Ungleichung in Worten nach („aufgeteilt ≤ ganz“ heißt „Aufteilen ist nie teurer“) und prüfe sie
-  mit einem Zahlenbeispiel in beide Richtungen. Rundung (`/`) wirkt oft anders, als man denkt.
-* **Alltagswort statt Fachbegriff.** „Schuljahr“ und „Unterrichtsjahr“ liegen zwei Monate auseinander.
-  Fragen und Befunde verwenden die Begriffe des Gesetzes.
-* **Befund übertreibt.** Der `befund` für die Startseite darf nur sagen, was ein Satz beweist; die
-  Bedingungen (etwa „nur mit Dreiviertelmehrheit im Vertrag“) gehören hinein.
-* **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab
-  (ohne passenden Rechtssatz auch mit `--entscheidungstexte`) und gibt im Kopf an, worin gesucht wurde;
-  oft hat der VwGH oder OGH die Frage schon entschieden.
-* **Lesart im Code entschieden.** Wo der Text oder die Rechtsprechung offen ist, gibt das Modell `.offen` oder
-  „nicht geregelt“, oder die Lesart wird eine Eingabe (Voreinstellung `.offen`); nie still eine Seite wählen
-  (AGENTS.md 3.2, „Offene Lesarten nicht im Code entscheiden“).
-* **Frist von Hand gerechnet.** Fristenden nur über `Grundlagen/Fristende.lean` und die vorhandenen Bausteine mit
-  Kalender; ein Beispiel mit Fristende auf einem Feiertag (etwa 8. Dezember) gehört dazu.
-* **Selbst hochgerechnete Beträge.** Einen valorisierten Betrag (Grenze mal Aufwertungszahl) nicht
-  ableiten, sondern in der Kundmachung des Jahres suchen; fehlt er dort, ist die Aufwertung vielleicht
-  ausgesetzt (AP 17: Geringfügigkeitsgrenze 2026). Gesetzesnummern nie aus dem Gedächtnis, sondern mit
-  `ris.py gesetz` bestätigen (AP 16: VwGVG).
-
-Aus den Reviews der Steuer- und Abgabenmodule (Ring 11) kamen sechs Fehlerklassen, die immer wieder auftraten
-(technischer Bericht, Abschnitt „Reviews und Issues“). Sie gelten für alle Pakete:
-
-* **Rundung.** Jeden Betrag für sich runden und dann abziehen ist nicht dasselbe wie die Differenz runden.
-  Die Norm, die rundet, steht beim Rundungsschritt; die Richtung eines halben Cents prüfst du an einem Beispiel.
-  Sagt das Gesetz nichts zur Richtung, ist die gewählte Richtung eine gekennzeichnete Lesart (NoVA: Abrunden gegen § 204 BAO).
-* **Voreinstellung `true`.** Ein Feld mit Voreinstellung darf nie aus „nicht angegeben“ eine Befreiung, Erlaubnis
-  oder Zulässigkeit machen. Im Zweifel keine Voreinstellung oder die strengere.
-* **„Nicht gefunden“ ist nicht „gibt es nicht“.** Ergibt die Suche im RIS keinen Satz, keine Verordnung oder
-  Entscheidung, sagt das Modell „nicht gefunden“ (eigener Konstruktor oder `none`), nie „gibt es nicht“ und nie
-  einen hochgerechneten Wert. Umgekehrt: Bevor du „nicht gelesen“ schreibst, suche im Volltext (auch im
-  Landesgesetzblatt); null Treffer sind dann ein Befund „nicht gefunden“ mit der Suche als Beleg.
-* **Grundbetrag und geltender Wert.** Ein Betrag, den eine Verordnung oder Kundmachung anpasst, steht zweimal im
-  Modell: als Grundbetrag des Gesetzes und als geltender Wert mit seiner Fundstelle. Der geltende Wert stammt aus
-  der Kundmachung, nie aus einer eigenen Rechnung.
-* **Stichtag eines Betrags.** Jeder Betrag gilt ab einem Tag. Prüfe im RIS die Fassungen: Der Betrag von heute
-  darf nicht auf frühere Stichtage durchschlagen.
-* **Sätze, die nur eine Definition entfalten** (`rfl`, oder sie folgen unmittelbar aus einer `def`), heißen im
-  Docstring *ausgewiesen*, damit niemand sie für einen Befund über das Recht hält.
-  Sie stehen nicht als Schlüsselsatz in der Modultabelle und nicht im Befund.
-
-Aus den Reviews der Pakete vom 14. bis 16. Dezember 2026 (ABGB, StGB, ZPO, UGB, AVG, B-VG, EStG, AlVG, KBGG, BPGG, MRG,
-KSchG) kamen weitere Fehlerklassen, die in vielen Paketen wiederkehrten. Die Regeln dazu stehen in `AGENTS.md`, Abschnitt 3.2;
-hier die Liste zum Durchsehen vor dem Abgeben:
-
-* **Umkehrschluss.** Sagt der Text nichts, ist das Ergebnis `none`, `.offen` oder „nicht geregelt“, nie `false` oder `.nein`
-  (auch nicht die Ersatzzahl 0 für „nicht angegeben“). Ein Rechtssatz mit hinreichendem Grund ist kein Umkehrschluss.
-* **Bedingungswörter falsch gelesen.** „nur … wenn“ ist notwendig (erfüllt heißt noch nicht „ja“), „kann“ und „insbesondere“
-  sind keine Pflicht, „höchstens“ ist eine Grenze und keine feste Dauer, ein Verbot erlaubt nicht das Gegenteil.
-* **Bezug und Quantor.** Worauf bezieht sich „ein Viertel seiner Mitglieder“, „je Kind“, „wenn und soweit“? Bezugsgrößen
-  (Mitgliederzahl, Zahl der Kinder) sind Eingaben, nie feste Zahlen; ist der Bezug unklar, ist es eine offene Lesart.
-* **Voraussetzung oder Deckel vergessen.** Jede Voraussetzung der Stelle ist Eingabe oder ausgewiesene Annahme; das Ergebnis trägt
-  Deckel, Mindestbetrag und Ausnahme derselben Stelle. Eine Verweisnorm („gilt entsprechend“) übernimmt die Voraussetzungen
-  der Zielnorm. Eine Wertung je Merkmal, keine Sammelwertung.
-* **Scheinparameter.** Ein Parameter ohne Wirkung (`let _ := p`), eine Konstante oder Identität sind kein Modell; „unerheblich“
-  beweist ein Satz `f … true = f … false`. Ein Satz, der nur aus anderen folgt, braucht trotzdem seinen eigenen Beweis.
-* **Einheit zu grob.** Alter, Dauer und Abstände in Tagen oder Monaten, nicht in ganzen Jahren; sonst fehlt der Grenzfall
-  (16 Jahre 11 Monate).
-* **Fristrahmen und Fristbeginn.** Welches Verfahrensrecht verschiebt das Fristende (AVG, ZPO, ASVG, ABGB)? Rückwärts-, Höchst- und
-  Verjährungsfristen nicht still verschieben; maßgeblicher Tag nach dem Text (Zahlungstermin, nicht Vertragstag); „verlängert
-  sich“ verkürzt nie; die Zählweise (Jahrestag, Monatsende) ist eine Annahme.
-* **`@nicht-modelliert` trägt nicht.** Eine Rechenregel mit Zahlen, Frist oder Ausnahme ist modellierbar; `@key` nur an einer Stelle,
-  die der Code abbildet, und für jeden Satz der Stelle.
-* **Rechtssatz passt nicht auf die Fassung.** Er erging zu einer früheren Gliederung, nennt einen Absatz, den es nicht mehr gibt,
-  stammt von einem Gericht zweiter Instanz (`RW…`, `RL…`, `RG…`) oder ist ein Leitsatz; was darüber hinausgeht, ist **Analogie**.
-* **Materialien nicht gelesen.** Zitate und Inhaltsangaben aus ErläutRV oder Ausschussbericht nur nach dem Volltext, mit BlgNR,
-  Gesetzgebungsperiode und „Zu § …“; sonst „Materialien nicht gelesen“. „Die Materialien sagen nichts“ braucht den Volltext.
-* **Zitatform.** „…“ nur für Normwortlaut, »…« für wörtliche Rechtsprechung hinter RS-Nummer oder ECLI, ‚…‘ für alles andere
-  (Materialien, Überschriften, eigene Wörter).
-* **Name sagt mehr als der Beweis.** `…_gdw` für eine Implikation, „nie“ ohne Allquantor, „zulässig“ bei teilweise geprüften
-  Voraussetzungen, `rueckwirkung` für ein `ja`, das „keine Rückwirkung“ heißt. Ebenso Befundtitel und Fragen („immer“, „auch wenn“)
-  über einem einzelnen Zahlenbeispiel; dort steht „im Modell“ oder „zum Beispiel“, oder der Allsatz wird bewiesen.
-* **Neue Eingabe nicht verbunden.** Eine neue Eingabe oder Ausnahme muss in jede Funktion, jeden Satz und jede Frage ankommen, die davon
-  abhängen. Je Ausnahme drei Sätze: sie greift, sie greift nicht außerhalb ihres Gegenstands (Halten, nicht Parken), und
-  `offen` bleibt `offen`. Ein Satz, der ohne die Ausnahme „verboten“ behauptet, bekommt die Voraussetzung, das Ergebnis bleibt.
-* **Lesart oder Annahme als Gesetz ausgegeben.** Wo das Ergebnis zuerst gelesen wird (Docstring, Befund, Frage), steht die Lesart
-  dabei, nicht erst weiter unten, und eine Lesart heißt nicht „Wortlautlesart“, wenn der Text offen ist.
-* **Parameter in Code-Schrift in Prosa.** In Spannungs-, Befund- und Rechtsprechungstexten Parameter und Felder als Text schreiben
-  oder mit dem vollen Namen der Deklaration; sonst wertet der Links-Check sie als API-Namen.
-* **Mutationstest ohne Beleg.** Jeder Überlebende des Mutationstests (`tools/mutiere.py`) ist erklärt (gleichwertig,
-  gewollt wirkungslos mit Satz) oder durch einen Satz getötet; das Ergebnis steht im Modul, nicht nur in einer Datei außerhalb des Repos.
-
-## Abschlussbericht an den Hauptagenten
-
-Höchstens 15 Zeilen: angelegte Dateien, Zahl der Bestimmungen, wichtigste Sätze, Befunde, Ergebnis
-von Build, Zitatprüfung und Verbots-Grep, offene Punkte und Zweifel. Keine Dateiinhalte zitieren.
+**Bericht** kurz: Commit, Bestimmungen, nicht Modelliertes mit Grund, Wortvergleich, Mutation, Rechtsprechung
+(gelesen, nicht abgefragt), geänderte Ergebnisse und Signaturen, Übersichtsseiten, Offenes. Grün heißt: endete mit „OK“;
+nichts behaupten, was der Code nicht rechnet.

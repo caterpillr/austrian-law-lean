@@ -8,6 +8,8 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS 26.12.2026, BAO (Gesetzesnummer `10003940`) § 213 (`NOR40145075`), § 213a (`NOR40104674`), § 214 (`NOR40218706`), § 215 (`NOR40224290`), § 216 (`NOR40062330`),
 § 217a (`NOR40104677`), § 218 (`NOR40246310`). CC BY 4.0.
 
+**§ 215a BAO** (neu, BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 15a): *§ 324 Abs. 3 und 4 ASVG, § 121 Abs. 3 und 4 B-KUVG, § 173 Abs. 3 und 4 BSVG und § 185 Abs. 3 und 4 GSVG, sind weder auf Gutschriften aufgrund einer Abgabenfestsetzung noch auf Guthaben gemäß § 215 anzuwenden.* Abs 2 und 3 (Abruf des Gutschrifts- oder Nachforderungsbetrags durch das Land als Träger der Sozialhilfe) sind erst anzuwenden, wenn die technischen und organisatorischen Voraussetzungen kundgemacht sind (§ 323 Abs 93 Z 3).
+
 **§ 214 Abs 1 Satz 1:** „In den Fällen einer zusammengefaßten Verbuchung der Gebarung sind Zahlungen und sonstige Gutschriften, soweit im
 folgenden nicht anderes bestimmt ist, auf die dem Fälligkeitstag nach ältesten verbuchten Abgabenschuldigkeiten zu verrechnen; an die
 Stelle des Fälligkeitstages hat der davon abweichende zuletzt maßgebliche gesetzlich zustehende oder durch Bescheid zuerkannte
@@ -45,6 +47,10 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text) zu `BAO §214`, `§
 
 ## Befunde
 
+* **Gerechnet** (`bao_sozialhilfe_215a`) — Ab 1. Jänner 2027 geht eine Steuergutschrift nicht mehr kraft Gesetzes nach den
+  Sozialversicherungsgesetzen auf den Träger der Sozialhilfe über. Das Land erfährt den Betrag erst nach der Kundmachung der
+  technischen Voraussetzungen und nur bei stationär Untergebrachten, die es gemeldet hat.
+
 * **Gerechnet** (`bao_pfandschuld_zuletzt`) — Eine Schuld mit nicht vertraglichem Pfandrecht wird erst nach allen anderen getilgt, auch
   wenn sie die älteste ist.
 * **Gerechnet** (`bao_guthaben_nie_mehr_als_guthaben`) — Die Verwendung eines Guthabens verteilt nie mehr als das Guthaben.
@@ -59,7 +65,7 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text) zu `BAO §214`, `§
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 213 bis 218 BAO, Verrechnung und Guthaben | `bao_pfandschuld_zuletzt`, `bao_guthaben_nie_mehr_als_guthaben`, `bao_weisung_nach_drei_monaten_nie`
+-- Modultabelle: §§ 213 bis 218 BAO, Verrechnung und Guthaben | `bao_pfandschuld_zuletzt`, `bao_guthaben_nie_mehr_als_guthaben`, `bao_weisung_nach_drei_monaten_nie`, `bao_sozialhilfe_215a`
 
 namespace AustrianLawLean.BAO.Gebarung213
 
@@ -381,5 +387,24 @@ example :
 /-- Ohne Festsetzung kein Fälligkeitstag; der Rest der Gutschrift geht nur so weit auf ältere Vorauszahlungen, wie er reicht. -/
 example : faelligZusammengefasst [] = none ∧ gutschriftAusBescheid true 250 200 100 = ⟨200, 50, 0⟩ := by
   decide
+
+/-! ## Sozialhilfe und Steuergutschrift (§ 215a, ab 2027) -/
+
+/-- § 215a Abs 1: Sind die Übergangsregeln der Sozialversicherungsgesetze (§ 324 Abs 3 und 4 ASVG und die entsprechenden) auf
+    eine Steuergutschrift oder ein Guthaben anzuwenden? Ab 2027 nein. Vorher sagt die BAO dazu nichts (`none`). -/
+def legalzessionAufGutschrift (tag : Datum) : Option Bool :=
+  if Datum.lt tag ⟨2027, 1, 1⟩ then none else some false
+
+/-- § 215a Abs 2: Wird dem Land der Betrag aus dem Einkommensteuerbescheid zum Abruf bereitgestellt? Erst nach der Kundmachung
+    der technischen Voraussetzungen (§ 323 Abs 93 Z 3), bei stationärer Unterbringung auf Kosten eines Trägers der Sozialhilfe
+    und nach der Meldung des Landes. -/
+def betragFuerLandBereit (tag : Datum) (kundgemacht stationaerAufKostenSozialhilfe vomLandGemeldet : Bool) : Bool :=
+  !Datum.lt tag ⟨2027, 1, 1⟩ && kundgemacht && stationaerAufKostenSozialhilfe && vomLandGemeldet
+
+theorem bao_sozialhilfe_215a :
+    legalzessionAufGutschrift ⟨2026, 12, 31⟩ = none ∧ legalzessionAufGutschrift ⟨2027, 1, 1⟩ = some false ∧
+    betragFuerLandBereit ⟨2027, 1, 1⟩ true true true = true ∧ betragFuerLandBereit ⟨2027, 1, 1⟩ false true true = false ∧
+    betragFuerLandBereit ⟨2027, 1, 1⟩ true false true = false ∧ betragFuerLandBereit ⟨2027, 1, 1⟩ true true false = false ∧
+    betragFuerLandBereit ⟨2026, 12, 31⟩ true true true = false := by decide
 
 end AustrianLawLean.BAO.Gebarung213

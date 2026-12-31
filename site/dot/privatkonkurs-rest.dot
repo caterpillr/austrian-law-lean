@@ -1,0 +1,26 @@
+digraph "Was bleibt trotz Restschuldbefreiung?\nFür jede Schuld einzeln prüfen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was bleibt trotz Restschuldbefreiung?\nFür jede Schuld einzeln prüfen."; labelloc=t; fontname="Helvetica";
+  "strafe" [label="Ist die Schuld eine\nGeldstrafe?", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Ist die Schuld eine Geldstrafe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40118534/NOR40118534.html", fillcolor="#dbe9f7"];
+  "vorsatz" [label="Schuld aus vorsätzlicher Tat\n(z. B. Betrug) oder daraus, dass\nSie strafbar nichts getan haben\n(z. B. Unterhalt nicht gezahlt)?", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Schuld aus vorsätzlicher Tat (z. B. Betrug) oder daraus, dass Sie strafbar nichts getan haben (z. B. Unterhalt nicht gezahlt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037296/NOR12037296.html", fillcolor="#f2f2f2"];
+  "abschoepfung" [label="Endet es mit dem\nAbschöpfungsverfahren?", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Endet es mit dem Abschöpfungsverfahren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037296/NOR12037296.html", fillcolor="#f2f2f2"];
+  "verschwiegen" [label="Haben Sie diesen Gläubiger\nnicht angegeben, und wusste\ner vom Verfahren nichts?", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Haben Sie diesen Gläubiger nicht angegeben, und wusste er vom Verfahren nichts?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037296/NOR12037296.html", fillcolor="#f2f2f2"];
+  "buerge" [label="Bürgt jemand oder haftet\njemand mit?", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.Verlangen.moeglich", tooltip="Bürgt jemand oder haftet jemand mit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40118534/NOR40118534.html", fillcolor="#f2f2f2"];
+  "strafe-b" [label="Sie bleibt. Geldstrafen\nfallen nicht weg.\nÜber Raten mit der\nBehörde sprechen.", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Sie bleibt. Geldstrafen fallen nicht weg. Über Raten mit der Behörde sprechen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40118534/NOR40118534.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorsatz-b" [label="Offen: Nach dem\nAbschöpfungsverfahren\nbleibt sie. Mit der\nSchuldenberatung prüfen.", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Offen: Nach dem Abschöpfungsverfahren bleibt sie. Mit der Schuldenberatung prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037296/NOR12037296.html", fillcolor="#d0d0d0", peripheries=2];
+  "vergessen" [label="Sie bleibt wahrscheinlich.\nLäuft das Verfahren noch:\nden Gläubiger sofort\nangeben.", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Sie bleibt wahrscheinlich. Läuft das Verfahren noch: den Gläubiger sofort angeben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037296/NOR12037296.html", fillcolor="#d0d0d0", peripheries=2];
+  "buerge-b" [label="Die Befreiung gilt für Sie,\nnicht für Bürgen und Mit-\nschuldner. Die bekommen von\nIhnen höchstens so viel wie\nandere Gläubiger.", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.Verlangen.moeglich", tooltip="Die Befreiung gilt für Sie, nicht für Bürgen und Mit- schuldner. Die bekommen von Ihnen höchstens so viel wie andere Gläubiger.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40118534/NOR40118534.html", fillcolor="#d0d0d0", peripheries=2];
+  "erlassen" [label="Der Rest fällt erst weg mit\nerfülltem Zahlungsplan oder\nRestschuldbefreiung. Mahnung\nim Plan: sofort handeln, sonst\nlebt die Schuld teils auf.\nPfandrechte, neue Schulden\nbleiben.", URL="docs/AustrianLawLean/IO/Restschuldbefreiung.html#AustrianLawLean.IO.Restschuldbefreiung.befreit", tooltip="Der Rest fällt erst weg mit erfülltem Zahlungsplan oder Restschuldbefreiung. Mahnung im Plan: sofort handeln, sonst lebt die Schuld teils auf. Pfandrechte, neue Schulden bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40118534/NOR40118534.html", fillcolor="#d0d0d0", peripheries=2];
+  "strafe" -> "strafe-b" [label="ja"];
+  "strafe" -> "vorsatz" [label="nein"];
+  "vorsatz" -> "abschoepfung" [label="ja"];
+  "abschoepfung" -> "vorsatz-b" [label="ja"];
+  "abschoepfung" -> "verschwiegen" [label="nein"];
+  "verschwiegen" -> "vergessen" [label="ja"];
+  "verschwiegen" -> "buerge" [label="nein"];
+  "buerge" -> "buerge-b" [label="ja"];
+  "buerge" -> "erlassen" [label="nein"];
+  "vorsatz" -> "verschwiegen" [label="nein"];
+}

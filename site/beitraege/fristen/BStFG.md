@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Stiftung oder Fonds nach dem Bundesgesetz: die Rechnung des Rechnungsjahres samt Prüfbericht und Tätigkeitsbericht der Behörde übermitteln (erstellt sein muss die Rechnung schon nach 5 Monaten) | 9 Monate | Abschluss des Rechnungsjahres | nicht sicher, früher handeln | Die Bestimmung nennt keine eigene Folge | [§ 20 BStFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189396/NOR40189396.html) · [Modell](AustrianLawLean/BStFG/Schwellen.lean) |

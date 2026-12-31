@@ -1,0 +1,27 @@
+digraph "Demonstration: dabei sein" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: dabei sein"; labelloc=t; fontname="Helvetica";
+  "aufgeloest" [label="Wurde die Versammlung\nfür aufgelöst erklärt?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.verlassenspflicht", tooltip="Wurde die Versammlung für aufgelöst erklärt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004662/NOR12004662.html", fillcolor="#dbe9f7"];
+  "waffe" [label="Haben Sie eine Waffe oder Dinge,\ndie geeignet sind und hier nur\ndazu dienen, Gewalt gegen\nMenschen oder Sachen zu üben?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph9a", tooltip="Haben Sie eine Waffe oder Dinge, die geeignet sind und hier nur dazu dienen, Gewalt gegen Menschen oder Sachen zu üben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034323/NOR40034323.html", fillcolor="#f2f2f2"];
+  "vermummt-w" [label="Verhüllen Sie auch Ihr Gesicht,\num nicht erkannt zu werden, oder\nhaben Sie Dinge mit, die ihrem\nWesen nach die Feststellung\nder Identität verhindern sollen?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Verhüllen Sie auch Ihr Gesicht, um nicht erkannt zu werden, oder haben Sie Dinge mit, die ihrem Wesen nach die Feststellung der Identität verhindern sollen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#f2f2f2"];
+  "vermummt" [label="Verhüllen Sie Ihr Gesicht, um\nnicht erkannt zu werden, oder\nhaben Sie Dinge mit, die ihrem\nWesen nach die Feststellung\nder Identität verhindern sollen?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Verhüllen Sie Ihr Gesicht, um nicht erkannt zu werden, oder haben Sie Dinge mit, die ihrem Wesen nach die Feststellung der Identität verhindern sollen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#f2f2f2"];
+  "w-verlassen" [label="Alle müssen sofort\ngehen, auch Zuschauer.\nSonst Zwang und Strafe.\nBeschwerde gegen die\nAuflösung ans\nVerwaltungsgericht:\n6 Wochen ab Kenntnis.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.verlassenspflicht", tooltip="Alle müssen sofort gehen, auch Zuschauer. Sonst Zwang und Strafe. Beschwerde gegen die Auflösung ans Verwaltungsgericht: 6 Wochen ab Kenntnis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004662/NOR12004662.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-gericht" [label="Verboten: Waffe und\nverhülltes Gesicht\nzusammen straft das\nGericht, bis 6 Monate\nHaft oder 360 Tages-\nsätze, wiederholt\nbis 1 Jahr.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.strafbarNachParagraph19a", tooltip="Verboten: Waffe und verhülltes Gesicht zusammen straft das Gericht, bis 6 Monate Haft oder 360 Tages- sätze, wiederholt bis 1 Jahr.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154785/NOR40154785.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-waffe" [label="Waffen und solche\nDinge sind bei anzeige-\npflichtigen Versamm-\nlungen verboten: ohne\nkommen. Strafe bis\n720 Euro oder 6 Wochen\nArrest.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph9a", tooltip="Waffen und solche Dinge sind bei anzeige- pflichtigen Versamm- lungen verboten: ohne kommen. Strafe bis 720 Euro oder 6 Wochen Arrest.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034323/NOR40034323.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-vermummt" [label="Vermummung ist\nverboten, bis 720 Euro\noder 6 Wochen Arrest.\nDie Behörde kann davon\nabsehen, wenn keine\nGefahr droht. Das wissen\nSie vorher nicht:\nunverhüllt kommen.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Vermummung ist verboten, bis 720 Euro oder 6 Wochen Arrest. Die Behörde kann davon absehen, wenn keine Gefahr droht. Das wissen Sie vorher nicht: unverhüllt kommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-teilnehmen" [label="Von Waffen- und\nVermummungsverbot sind\nSie nicht betroffen.\nFolgen Sie Anordnungen\nder Polizei und der\nLeitung.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph9a", tooltip="Von Waffen- und Vermummungsverbot sind Sie nicht betroffen. Folgen Sie Anordnungen der Polizei und der Leitung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034323/NOR40034323.html", fillcolor="#d0d0d0", peripheries=2];
+  "aufgeloest" -> "w-verlassen" [label="ja"];
+  "aufgeloest" -> "waffe" [label="nein"];
+  "waffe" -> "vermummt-w" [label="ja"];
+  "vermummt-w" -> "w-gericht" [label="ja"];
+  "vermummt-w" -> "w-waffe" [label="nein"];
+  "vermummt-w" -> "w-gericht" [label="unklar"];
+  "waffe" -> "vermummt" [label="nein"];
+  "vermummt" -> "w-vermummt" [label="ja"];
+  "vermummt" -> "w-teilnehmen" [label="nein"];
+  "vermummt" -> "w-vermummt" [label="unklar"];
+  "waffe" -> "vermummt-w" [label="unklar"];
+  "aufgeloest" -> "w-verlassen" [label="unklar"];
+}

@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20008662",
+  "indizes": [
+    "93/01 Eisenbahn"
+  ],
+  "normen": [
+    {
+      "kurz": "SeilbÜV 2013",
+      "gesetzesnummer": "20008662",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40176324",
+      "hash": "sha256:4f8ff808d1cdcd0cd0ce56e2fd72cbfcb43e6038ead38e3212bc086c0a46ce84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Betrieb.lean"
+      ]
+    }
+  ]
+}

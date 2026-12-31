@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20000792",
+  "indizes": [
+    "16/02 Rundfunk"
+  ],
+  "normen": [
+    {
+      "kurz": "ZugKG",
+      "gesetzesnummer": "20000792",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40009630",
+      "hash": "sha256:e92c8a0667ec637b33ad3cdb4e43ccc032d8167e88de8cf8196236924e8b339c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZugKG/Zugangskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "ZugKG",
+      "gesetzesnummer": "20000792",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40009632",
+      "hash": "sha256:7da6f4c1a3eca18ea14655598a329bbd78fa65e68640d92fd580cc1076660425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZugKG/Zugangskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "ZugKG",
+      "gesetzesnummer": "20000792",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40009638",
+      "hash": "sha256:515f080c97741c6446646014b265880684e89862cb6af7c772c5f1e75f8a1e55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZugKG/Zugangskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "ZugKG",
+      "gesetzesnummer": "20000792",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40017350",
+      "hash": "sha256:2f4ab91e28a564e3a26f5f103f9e5086bc42f21ec52055079f3de78f0117c685",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZugKG/Zugangskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "ZugKG",
+      "gesetzesnummer": "20000792",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40017351",
+      "hash": "sha256:9748edb653f00391df9794f731c8b6841c195ffe95e50a35cc20567eb0f75022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZugKG/Zugangskontrolle.lean"
+      ]
+    }
+  ]
+}

@@ -8,12 +8,13 @@ import AustrianLawLean.StPO.Nichtigkeitsgruende
 /-!
 # Beitrag zu den Kosten der Verteidigung im Hauptverfahren (§ 393a StPO)
 
-Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 393a (`NOR40263195`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 393a (`NOR40283411`).
 
 Das Modul rechnet, **wann der freigesprochene oder sonst außer Verfolgung gesetzte Angeklagte einen Beitrag zu den Kosten seiner Verteidigung vom Bund erhält** (Abs 1 Satz 1: Freispruch oder Einstellung nach
 § 215 Abs 2, § 227, § 451 Abs 2, § 485 Abs 1 Z 3 oder nach Wiederaufnahme und Erneuerung; nicht, wenn der Angeklagte lediglich auf Grund einer Privatanklage angeklagt war, und nur auf Antrag),
 **was der Beitrag umfasst** (Abs 1 Satz 2: nötig gewesene und bestrittene bare Auslagen und, außer beim Verfahrenshilfeverteidiger, ein Beitrag zu den Kosten des Verteidigers), **wie hoch er höchstens ist**
-(Abs 2: 30 000, 13 000 und 5 000 Euro je nach Gericht, bei längerer Hauptverhandlung um die Hälfte, bei extremem Umfang auf das Doppelte), **wann der Anspruch ausgeschlossen ist** (Abs 3) und
+(Abs 2: 30 000, 13 000 und 5 000 Euro je nach Gericht, bei längerer Hauptverhandlung um die Hälfte, bei extremem Umfang auf das Doppelte), **wann der Anspruch ausgeschlossen ist** (Abs 3, in der seit 29. Dezember 2026 geltenden
+Fassung ohne die Zurechnungsunfähigkeit, und davor) und
 **binnen welcher Frist der Antrag zu stellen ist** (Abs 4: drei Jahre nach Verständigung, bei sonstigem Ausschluss). Abs 5 verweist auf § 196a Abs 5 und 6. Die Brücken führen zu `StPO.BeitragKostenVerteidigung`
 (derselbe Aufbau der Höchstmaße, des Ausschlusses und der Frist beim Ermittlungsverfahren) und zu `StPO.VorbereitungHauptverhandlung` (Kostenersatz nach getrennt geführtem Verfahren,
 RS0111320). Wer den Pauschalbeitrag für den Verfahrenshilfeverteidiger trägt (§ 393 Abs 1a, mit denselben Höchstbeträgen), steht in `StPO.KostenVertretung`.
@@ -28,7 +29,12 @@ Zitate:
   * § 393a Abs 2 Z 2: „im Verfahren vor dem Einzelrichter des Landesgerichts 13 000 Euro,“
   * § 393a Abs 2 Z 3: „im Verfahren vor dem Bezirksgericht 5 000 Euro.“
   * § 393a Abs 2 Schlussteil: „Im Fall längerer Dauer der Hauptverhandlung (§ 221 Abs. 4) kann das jeweilige Höchstmaß des Beitrags um die Hälfte überschritten und im Fall extremen Umfangs des Verfahrens (§ 285 Abs. 2) auf das Doppelte erhöht werden.“
-  * § 393a Abs 3 Satz 1: „Der Ersatzanspruch ist ausgeschlossen, soweit der Angeklagte den das Verfahren begründenden Verdacht vorsätzlich herbeigeführt hat oder das Verfahren lediglich deshalb beendet worden ist, weil der Angeklagte die Tat im Zustand der Zurechnungsunfähigkeit begangen hat oder weil die Ermächtigung zur Strafverfolgung in der Hauptverhandlung zurückgenommen worden ist.“
+  * § 393a Abs 3 Satz 1: „Der Ersatzanspruch ist ausgeschlossen, soweit der Angeklagte den das Verfahren begründenden Verdacht vorsätzlich herbeigeführt hat oder das Verfahren lediglich deshalb beendet worden ist, weil die Ermächtigung zur Strafverfolgung in der Hauptverhandlung zurückgenommen worden ist.“
+
+Frühere Fassung des Satzes 1 (bis zum Ablauf des 28. Dezember 2026): Zwischen ‚beendet worden ist‘ und ‚weil die Ermächtigung‘ stand zusätzlich die Wortfolge ‚weil der Angeklagte die Tat im Zustand der Zurechnungsunfähigkeit begangen hat oder‘.
+Der VfGH hat sie mit Erkenntnis vom 10. Dezember 2026, G 188/2026-9, als verfassungswidrig aufgehoben; frühere Bestimmungen treten nicht wieder in Kraft (Kundmachung BGBl. I Nr. 121/2026, ausgegeben am 28. Dezember 2026; das Erkenntnis selbst ist nicht gelesen).
+Die Aufhebung trat mit Ablauf des Tages der Kundmachung in Kraft (Art 140 Abs 5 B-VG). Auf vorher verwirklichte Tatbestände mit Ausnahme des Anlassfalles ist die alte Fassung weiter anzuwenden, sofern der VfGH nichts anderes ausspricht (Art 140 Abs 7 Satz 2 B-VG, `NOR40152548`);
+der kundgemachte Spruch spricht nichts anderes aus.
   * § 393a Abs 3 Satz 2: „Der Ersatzanspruch steht auch dann nicht zu, wenn die Strafbarkeit der Tat aus Gründen entfällt, die erst nach Einbringung der Anklageschrift oder des Antrages auf Bestrafung eingetreten sind.“
   * § 393a Abs 4: „Der Antrag ist bei sonstigem Ausschluss innerhalb von drei Jahren nach Verständigung von der Entscheidung oder Verfügung zu stellen.“
   * § 393a Abs 5: „§ 196a Abs. 5 und 6 gilt sinngemäß.“
@@ -52,6 +58,8 @@ Gelesen und nicht übernommen:
 
 ## Spannungen
 
+**Offen (keine Spannung):** Welches Ereignis bei § 393a der „verwirklichte Tatbestand“ im Sinn des Art 140 Abs 7 B-VG ist (Freispruch, Antrag oder Entscheidung über den Antrag), sagt der Text nicht; das Modell führt es als Eingabe (Wertung `vorDerAufhebungVerwirklicht`).
+
 ### § 393a Abs 1 Satz 2: ‚vom Angeklagten bestrittene bare Auslagen‘ (Wortlaut) gegen vom Verteidiger vorgeschossene Auslagen (Rechtssatz)
 **Art:** Ergänzung
 
@@ -73,7 +81,7 @@ Gelesen und nicht übernommen:
 
 * **Anspruch (`anspruch393a_beispiele`):** Freispruch und die genannten Einstellungen mit Antrag ergeben den Anspruch; ohne Antrag oder bei Schuldspruch nicht; bei Privatanklage sagt § 393a nichts.
 * **Höhe (`hoechstmass393a_beispiele`):** Grundbeträge 30 000, 13 000 und 5 000 Euro beidseitig, die Hälfte mehr bei längerer Hauptverhandlung (45 000, 19 500, 7 500 Euro), das Doppelte bei extremem Umfang (60 000, 26 000, 10 000 Euro); eine Erhöhung nur, wenn die Wertung ‚ja‘ ist. Der festgesetzte Beitrag ist bei offenen Wertungen eine Spanne (`Beitragshoehe.offen`), sonst ein Betrag.
-* **Ausschluss (`ausschluss393a_beispiele`):** Vorsatz, Zurechnungsunfähigkeit, Zurücknahme der Ermächtigung und späterer Wegfall der Strafbarkeit schließen aus; fehlt jeder Grund, bleibt der Anspruch, wie ihn die Grundlage bestimmt.
+* **Ausschluss (`ausschluss393a_beispiele`):** Seit 29. Dezember 2026 schließen Vorsatz, Zurücknahme der Ermächtigung und späterer Wegfall der Strafbarkeit aus, die Zurechnungsunfähigkeit nicht mehr; davor verwirklichte Tatbestände außer dem Anlassfall behalten den früheren Grund; ist unklar, ob der Tatbestand davor liegt, bleibt das Ergebnis dort offen, wo die beiden Fassungen verschieden antworten.
 * **Frist (`frist393a_beispiele`):** Drei Jahre nach Verständigung, bei sonstigem Ausschluss.
 * **Getrenntes Verfahren (`anspruch393a_beispiele`):** Der Freispruch im ausgeschiedenen Verfahren begründet den Anspruch nur, wenn auch die übrige Anklage durch Freispruch erledigt ist; die Einstellung nach § 227 im getrennt geführten Verfahren nach RS0111320.
 * **Auslagen (`auslagen393a_beispiele`):** Vorgeschossene Aktenabschriften zählen bei wirtschaftlicher Belastung; Spesen des Verteidigers und Fahrtkosten des Angeklagten nie; Privatgutachten nur bei gestelltem Beweisantrag.
@@ -84,6 +92,8 @@ Gelesen und nicht übernommen:
 
 Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem Review): 49 Mutanten, 42 gültig, 40 getötet, 2 überlebt, 7 ungültig. Die 2 Überlebenden sind gleichwertig: In `BeitragKostenAngeklagter.ersatzanspruch` sind Operanden von `Wertung.oder` vertauscht (kommutativ und assoziativ). Sätze ohne brechenden Mutanten: `getrenntes_verfahren_die_bedingungen_sind_verschieden` und `frist393a_beispiele`; von Hand gebrochen (der Freispruch im ausgeschiedenen Verfahren hängt von der Wertung zum konnexen Verfahren ab; eine verspätete oder rechtzeitige Antragstellung ergibt ‚besteht‘ statt ‚nicht geregelt‘), der Bau scheitert jeweils am Satz. Der Satz `verfahrenshilfeverteidiger_kein_verteidigerbeitrag` hängt jetzt an der eigenen Definition `verteidigerbeitragUmfasst` und ist gebrochen worden. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `anspruchBeiAusgeschiedenemVerfahren`, `BeitragKostenAngeklagter.erhoehungMoeglich`, `BeitragKostenAngeklagter.sicheresHoechstmass`, `moeglichesHoechstmass`, `BeitragKostenAngeklagter.antragRechtzeitig`.
 
+Lauf vom 30. Dezember 2026 nach der Aufhebung in § 393a Abs 3 (`-j 1`): 19 Mutanten, 17 gültig, 15 getötet, 2 überlebt, gleichwertig (vertauschte Argumente in einem kommutativen Oder, in `ersatzanspruch` und im Aufruf aus `ersatzanspruchVorDerAufhebung`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p393a/abs5: Verweisung auf § 196a Abs 5 (aufschiebende Wirkung der rechtzeitig eingebrachten Beschwerde gegen den Beschluss über den Antrag) und Abs 6 (Vorbehalt weitergehender Rechte nach der StPO, dem Amtshaftungsgesetz und dem Strafrechtlichen Entschädigungsgesetz 2005); die Regel ist in `StPO.BeitragKostenVerteidigung.aufschiebendeWirkungDerBeschwerde` gerechnet, der Vorbehalt ordnet keine eigene Rechtsfolge an, ohne Rechenregel.
@@ -93,7 +103,7 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 393a StPO, OGH RS0101439, RS0101435, RS0133372, RS0133374, OLG RL0000132, RL0000127, RG0000074 | `anspruch393a_beispiele`, `hoechstmass393a_beispiele`, `ausschluss393a_beispiele`, `frist393a_beispiele`, `auslagen393a_beispiele`, `beitrag393a_nie_ueber_hoechstmass`, `beitrag393a_ueber_grundbetrag_nur_mit_erhoehung`, `bruecke_hoechstmass_wie_196a`, `bruecke_getrenntes_verfahren_227`, `ausgeschiedenes_verfahren_freispruch`, `bruecke_verteidigerbeitrag_wie_196a`, `verfahrenshilfeverteidiger_kein_verteidigerbeitrag`
+-- Modultabelle: § 393a StPO, OGH RS0101439, RS0101435, RS0133372, RS0133374, OLG RL0000132, RL0000127, RG0000074 | `anspruch393a_beispiele`, `hoechstmass393a_beispiele`, `ausschluss393a_beispiele`, `frist393a_beispiele`, `zurechnungsunfaehigkeit_unerheblich_nach_der_aufhebung`, `auslagen393a_beispiele`, `beitrag393a_nie_ueber_hoechstmass`, `beitrag393a_ueber_grundbetrag_nur_mit_erhoehung`, `bruecke_hoechstmass_wie_196a`, `bruecke_getrenntes_verfahren_227`, `ausgeschiedenes_verfahren_freispruch`, `bruecke_verteidigerbeitrag_wie_196a`, `verfahrenshilfeverteidiger_kein_verteidigerbeitrag`
 
 namespace AustrianLawLean.StPO.BeitragKostenAngeklagter
 
@@ -244,15 +254,31 @@ def beitragFestgesetzt (g : Hauptverfahrensgericht) (bemessen : Nat) (laengereDa
 
 /-! ## Abs 3: Ausschluss -/
 
-/-- § 393a Abs 3: Der Ersatzanspruch ist ausgeschlossen, soweit der Angeklagte den das Verfahren begründenden Verdacht vorsätzlich herbeigeführt hat (Wertung) oder das Verfahren lediglich deshalb beendet worden ist, weil der Angeklagte die Tat im Zustand der Zurechnungsunfähigkeit begangen hat oder weil die Ermächtigung zur Strafverfolgung in der Hauptverhandlung zurückgenommen worden ist (Satz 1); er steht auch nicht zu, wenn die Strafbarkeit der Tat aus Gründen entfällt, die erst nach Einbringung der Anklageschrift oder des Antrags auf Bestrafung eingetreten sind (Satz 2). Liegt keiner der Gründe vor, bleibt es bei der Grundlage; ist einer offen und keiner gegeben, bleibt das Ergebnis offen.
+/-- § 393a Abs 3 in der seit 29. Dezember 2026 geltenden Fassung: Der Ersatzanspruch ist ausgeschlossen, soweit der Angeklagte den das Verfahren begründenden Verdacht vorsätzlich herbeigeführt hat (Wertung) oder das Verfahren lediglich deshalb beendet worden ist, weil die Ermächtigung zur Strafverfolgung in der Hauptverhandlung zurückgenommen worden ist (Satz 1); er steht auch nicht zu, wenn die Strafbarkeit der Tat aus Gründen entfällt, die erst nach Einbringung der Anklageschrift oder des Antrags auf Bestrafung eingetreten sind (Satz 2). Liegt keiner der Gründe vor, bleibt es bei der Grundlage; ist einer offen und keiner gegeben, bleibt das Ergebnis offen.
     * @key p393a/abs3/satz1
     * @key p393a/abs3/satz2 -/
-def ersatzanspruch (grundlage : Ausgang) (vorsaetzlichHerbeigefuehrt : Wertung) (nurWegenZurechnungsunfaehigkeitBeendet nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage : Bool) : Ausgang :=
-  match Wertung.oder (Wertung.oder vorsaetzlichHerbeigefuehrt (Wertung.ofBool nurWegenZurechnungsunfaehigkeitBeendet))
+def ersatzanspruch (grundlage : Ausgang) (vorsaetzlichHerbeigefuehrt : Wertung) (nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage : Bool) : Ausgang :=
+  match Wertung.oder vorsaetzlichHerbeigefuehrt
       (Wertung.oder (Wertung.ofBool nurWegenRuecknahmeDerErmaechtigungBeendet) (Wertung.ofBool strafbarkeitEntfaelltNachAnklage)) with
   | .ja => .ausgeschlossen
   | .nein => grundlage
   | .offen => .offen
+
+/-- § 393a Abs 3 in der bis zum Ablauf des 28. Dezember 2026 geltenden Fassung: wie `ersatzanspruch`, zusätzlich ist ausgeschlossen, wenn das Verfahren lediglich deshalb beendet worden ist, weil der Angeklagte die Tat im Zustand der Zurechnungsunfähigkeit begangen hat (vom VfGH aufgehoben, G 188/2026). -/
+def ersatzanspruchVorDerAufhebung (grundlage : Ausgang) (vorsaetzlichHerbeigefuehrt : Wertung) (nurWegenZurechnungsunfaehigkeitBeendet nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage : Bool) : Ausgang :=
+  if nurWegenZurechnungsunfaehigkeitBeendet then .ausgeschlossen
+  else ersatzanspruch grundlage vorsaetzlichHerbeigefuehrt nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage
+
+/-- Art 140 Abs 7 Satz 2 B-VG zu § 393a Abs 3: Im Anlassfall gilt die neue Fassung. Sonst gilt für vor der Aufhebung (vor dem 29. Dezember 2026) verwirklichte Tatbestände die alte Fassung (`ja`), für spätere die neue (`nein`). Ist unklar, ob der Tatbestand davor verwirklicht war (`offen`; welches Ereignis dafür zählt, sagt der Text nicht), ist das Ergebnis nur dann bestimmt, wenn beide Fassungen dasselbe sagen. -/
+def ersatzanspruchNachZeit (anlassfall : Bool) (vorDerAufhebungVerwirklicht : Wertung) (grundlage : Ausgang) (vorsaetzlichHerbeigefuehrt : Wertung)
+    (nurWegenZurechnungsunfaehigkeitBeendet nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage : Bool) : Ausgang :=
+  let neu := ersatzanspruch grundlage vorsaetzlichHerbeigefuehrt nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage
+  let alt := ersatzanspruchVorDerAufhebung grundlage vorsaetzlichHerbeigefuehrt nurWegenZurechnungsunfaehigkeitBeendet nurWegenRuecknahmeDerErmaechtigungBeendet strafbarkeitEntfaelltNachAnklage
+  if anlassfall then neu
+  else match vorDerAufhebungVerwirklicht with
+    | .ja => alt
+    | .nein => neu
+    | .offen => if alt = neu then neu else .offen
 
 /-! ## Abs 4: Antragsfrist -/
 
@@ -336,16 +362,21 @@ theorem bruecke_hoechstmass_wie_196a (g : Hauptverfahrensgericht) (h : Hoechstma
     hoechstbetragCent g h * 600000 = grundHoechstbetragCent g * hoechstmassCent h := by
   cases g <;> cases h <;> decide
 
-/-- Brücke zu `StPO.BeitragKostenVerteidigung`: Ohne Zurechnungsunfähigkeit stimmt der Ausschluss des Ersatzanspruchs mit dem in § 196a Abs 3 überein (Vorsatz, Zurücknahme der Ermächtigung, späterer Wegfall der Strafbarkeit), für jede Grundlage und jede Eingabe. -/
+/-- Brücke zu `StPO.BeitragKostenVerteidigung`: Der Ausschluss des Ersatzanspruchs stimmt in der geltenden Fassung mit dem in § 196a Abs 3 überein (Vorsatz, Zurücknahme der Ermächtigung, späterer Wegfall der Strafbarkeit), für jede Grundlage und jede Eingabe. Die Zeitpunkte, nach denen der Wegfall zählt, sind verschieden (§ 393a: nach Einbringung der Anklage, § 196a: nach Beginn des Strafverfahrens); jede Seite nimmt ihr eigenes Merkmal als Eingabe. -/
 theorem bruecke_ersatzanspruch_wie_196a (gr : Ausgang) (v : Wertung) (a b : Bool) :
-    ersatzanspruch gr v false a b = AustrianLawLean.StPO.BeitragKostenVerteidigung.ersatzanspruch gr v a b := by
+    ersatzanspruch gr v a b = AustrianLawLean.StPO.BeitragKostenVerteidigung.ersatzanspruch gr v a b := by
   unfold ersatzanspruch AustrianLawLean.StPO.BeitragKostenVerteidigung.ersatzanspruch
   cases v <;> cases a <;> cases b <;> simp [Wertung.oder, Wertung.ofBool]
 
-/-- Die Zurechnungsunfähigkeit allein schließt den Anspruch aus (Abs 3 Satz 1), für jede Grundlage. -/
-theorem zurechnungsunfaehigkeit_schliesst_aus (gr : Ausgang) (v : Wertung) (a b : Bool) :
-    ersatzanspruch gr v true a b = .ausgeschlossen := by
-  cases v <;> cases a <;> cases b <;> simp [ersatzanspruch, Wertung.oder, Wertung.ofBool]
+/-- Vor der Aufhebung schloss die Zurechnungsunfähigkeit allein den Anspruch aus (Abs 3 Satz 1 der früheren Fassung), für jede Grundlage. -/
+theorem zurechnungsunfaehigkeit_schloss_vor_der_aufhebung_aus (gr : Ausgang) (v : Wertung) (a b : Bool) :
+    ersatzanspruchVorDerAufhebung gr v true a b = .ausgeschlossen := by
+  simp [ersatzanspruchVorDerAufhebung]
+
+/-- Für Tatbestände ab dem 29. Dezember 2026 und im Anlassfall kommt es auf die Zurechnungsunfähigkeit nicht an, für jede Eingabe. -/
+theorem zurechnungsunfaehigkeit_unerheblich_nach_der_aufhebung (w : Wertung) (gr : Ausgang) (v : Wertung) (z a b : Bool) :
+    ersatzanspruchNachZeit false .nein gr v z a b = ersatzanspruch gr v a b ∧ ersatzanspruchNachZeit true w gr v z a b = ersatzanspruch gr v a b := by
+  exact ⟨rfl, rfl⟩
 
 /-- Brücke zu `StPO.VorbereitungHauptverhandlung`: Bei der Einstellung nach § 227 Abs 1 in einem getrennt geführten Verfahren ist der Anspruch `ausgeschlossen`, wenn das konnexe Verfahren mit einem Schuldspruch geendet hat (RS0111320: die Sperre kommt aus `StPO.VorbereitungHauptverhandlung.kostenersatzNach393a`), für jede Eingabe der übrigen Merkmale. -/
 theorem bruecke_getrenntes_verfahren_227 (l a aus : Bool) (u : Wertung) :
@@ -393,12 +424,16 @@ theorem hoechstmass393a_beispiele :
     beitragFestgesetzt .bezirksgericht 1100000 .nein .ja = .betrag 1000000 ∧ beitragFestgesetzt .landesgerichtEinzelrichter 2000000 .nein .ja = .betrag 2000000 := by
   decide
 
-/-- Beispiele zum Ausschluss: Vorsatz, Zurechnungsunfähigkeit, Zurücknahme der Ermächtigung und späterer Wegfall der Strafbarkeit schließen aus; fehlt jeder Grund, bleibt die Grundlage; offener Vorsatz bei sonst keinem Grund bleibt offen; ein feststehender Grund schlägt offen. -/
+/-- Beispiele zum Ausschluss: In der geltenden Fassung schließen Vorsatz, Zurücknahme der Ermächtigung und späterer Wegfall der Strafbarkeit aus; fehlt jeder Grund, bleibt die Grundlage; offener Vorsatz bei sonst keinem Grund bleibt offen; ein feststehender Grund schlägt offen. In der früheren Fassung schließt auch die Zurechnungsunfähigkeit aus; welche Fassung gilt, hängt am Zeitpunkt und am Anlassfall. -/
 theorem ausschluss393a_beispiele :
-    ersatzanspruch .besteht .ja false false false = .ausgeschlossen ∧ ersatzanspruch .besteht .nein true false false = .ausgeschlossen ∧
-    ersatzanspruch .besteht .nein false true false = .ausgeschlossen ∧ ersatzanspruch .besteht .nein false false true = .ausgeschlossen ∧
-    ersatzanspruch .besteht .nein false false false = .besteht ∧ ersatzanspruch .nichtGeregelt .nein false false false = .nichtGeregelt ∧
-    ersatzanspruch .besteht .offen false false false = .offen ∧ ersatzanspruch .besteht .offen true false false = .ausgeschlossen := by
+    ersatzanspruch .besteht .ja false false = .ausgeschlossen ∧
+    ersatzanspruch .besteht .nein true false = .ausgeschlossen ∧ ersatzanspruch .besteht .nein false true = .ausgeschlossen ∧
+    ersatzanspruch .besteht .nein false false = .besteht ∧ ersatzanspruch .nichtGeregelt .nein false false = .nichtGeregelt ∧
+    ersatzanspruch .besteht .offen false false = .offen ∧ ersatzanspruch .besteht .offen true false = .ausgeschlossen ∧
+    ersatzanspruchVorDerAufhebung .besteht .nein true false false = .ausgeschlossen ∧ ersatzanspruchVorDerAufhebung .besteht .nein false false false = .besteht ∧
+    ersatzanspruchNachZeit false .ja .besteht .nein true false false = .ausgeschlossen ∧ ersatzanspruchNachZeit false .nein .besteht .nein true false false = .besteht ∧
+    ersatzanspruchNachZeit true .ja .besteht .nein true false false = .besteht ∧ ersatzanspruchNachZeit false .offen .besteht .nein true false false = .offen ∧
+    ersatzanspruchNachZeit false .offen .besteht .nein false false false = .besteht ∧ ersatzanspruchNachZeit false .offen .besteht .ja true false false = .ausgeschlossen := by
   decide
 
 /-- Beispiele zur Frist: Drei Jahre nach der Verständigung; ohne Verständigung beginnt sie nicht. Kalender `argKalender .offen`: Verständigung am Donnerstag, 10. Dezember 2026, Ende am Montag, 10. Dezember 2029 (Werktag, steht fest): am letzten Tag nichts geregelt (rechtzeitig), einen Tag später ausgeschlossen; Verständigung am Dienstag, 8. Dezember 2026: rechnerisches Ende Samstag, 8. Dezember 2029, nach Z 5 Montag, 10. Dezember 2029, dazwischen offen. -/

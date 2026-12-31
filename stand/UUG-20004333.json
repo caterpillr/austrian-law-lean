@@ -1,0 +1,143 @@
+{
+  "gesetzesnummer": "20004333",
+  "indizes": [
+    "92 Luft- und Weltraumfahrt"
+  ],
+  "normen": [
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40139226",
+      "hash": "sha256:f375a284c2026e2d3a1417ca250d5e32daeed1c8c566c2a7a2edbeff7587267b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40228492",
+      "hash": "sha256:539e86920ae3fa819591b3e39f64906fe5f113d2f7b878471faebf53480ca02a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40194195"
+      ],
+      "notiz": "Fassung seit 23. 12. 2020; 2017 bis 2020 anderer Wortlaut zu Abs 3 (NOR40194195)",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40228494",
+      "hash": "sha256:05a591935c0a9b3eb28914306a3d68d14b372d1b559cc6111edce69eafface58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40166278"
+      ],
+      "notiz": "Fassung seit 23. 12. 2020 (Frist zwei Monate, Abs 3); bis 2020 ohne diese Frist",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40139240",
+      "hash": "sha256:ed05cbe32c0de128db75f4a441503d8934ab60beea25645fbe9791ee7fa597ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40139242",
+      "hash": "sha256:245609e4063f43c28fde9abd902f0522ef7884f98fe6aa530c19bd5f2742dfac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40069557"
+      ],
+      "notiz": "Fassung seit 16. 5. 2012; 2006 bis 2012 gleiche Frist von zehn Jahren",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40139243",
+      "hash": "sha256:72ed98b10c51fca38fc3fb3745a97830840397819907c2a7f6519145ee9befe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40069558"
+      ],
+      "notiz": "Fassung seit 16. 5. 2012; 2006 bis 2012 30 und 20 Jahre",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40139244",
+      "hash": "sha256:e4cffbdfe39d6bf1bcf9c32d57d8d5a7eaa63232fc2e11c182befac3da2b1fc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40139257",
+      "hash": "sha256:4b81e9ba93e9580b53dc517a9e40a4f8ba64a7dd0fd3a40566b5365e3bff7ead",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Fassung seit 16. 5. 2012 (Strafbestimmung); Fassung 2006 bis 2012 nicht als § 27 gelesen",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "UUG",
+      "gesetzesnummer": "20004333",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40271289",
+      "hash": "sha256:07040a41bba370f4a186d0ccf30a74bbbf7d1650f6a9143562fb72c5e6e17143",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Inkrafttreten 1. 1. 2006 (Abs 1); Abs 3 Fassung 2025",
+      "dateien": [
+        "AustrianLawLean/UUG/Sicherheitsuntersuchung.lean"
+      ]
+    }
+  ]
+}

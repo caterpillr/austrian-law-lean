@@ -2382,9 +2382,9 @@
      },
      "luecken": [
       {
-       "text": "Die Berechnung der Beschwerdefrist (§ 82 VfGG) und die Formvorschriften: nicht modelliert; das Feld „fristGewahrt“ nimmt der Aufrufer aus dem Fall",
+       "text": "Verzicht, Erhebung schon ab Kenntnis und die Formvorschriften der Beschwerde (§ 82 VfGG): nicht modelliert; das Feld „fristGewahrt“ nimmt der Aufrufer aus dem Fall",
        "datei": "BVG/Beschwerde.lean",
-       "beleg": "Die Berechnung der Beschwerdefrist des § 82 Abs 1 VfGG"
+       "beleg": "§ 82 Abs 2 VfGG (früheste Erhebung ab Kenntnis)"
       }
      ]
     },

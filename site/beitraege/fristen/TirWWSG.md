@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Holzbezugsrecht in Tirol: Brand- oder Elementarschaden dem Verpflichteten melden, wenn Sie dafür Holz beziehen wollen | 4 Wochen | Sie erfahren von dem Ereignis | nicht sicher, früher handeln | Sie tragen die Beweislast, und Ihnen kann etwas abgezogen werden | [§ 35 Tir WWSG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40020931/LTI40020931.html) · [Modell](AustrianLawLean/TirWWSG/Holzbezug.lean) |

@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000096",
+  "indizes": [
+    "11 Dienst- und Personalvertretungsrecht der Gemeindebediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeGemUFAbfV",
+      "gesetzesnummer": "10000096",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO12001071",
+      "hash": "sha256:6f9a4a4a7d04b7192a0859d48bc884707f8f6270abd9cf5b4c9dae7583100b1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGemUnfallVO/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeGemUFAbfV",
+      "gesetzesnummer": "10000096",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO12001072",
+      "hash": "sha256:30d6ffb9cee784e2d7dbab9e962f84e24efd6282ab839308d27e0148d7fe5f6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGemUnfallVO/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeGemUFAbfV",
+      "gesetzesnummer": "10000096",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO12001073",
+      "hash": "sha256:258cde9288a0427744ee334aeafc1639a548514e56bb6cafeb54abe477a40841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGemUnfallVO/Abfindung.lean"
+      ]
+    }
+  ]
+}

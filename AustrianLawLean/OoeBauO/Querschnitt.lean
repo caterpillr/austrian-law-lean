@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 24: LOO40027091, § 25: LOO40025038,
 § 26: LOO40025040. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 24 Abs 1 Oö. BauO: „Folgende Bauvorhaben bedürfen einer Bewilligung der Baubehörde
 (Baubewilligung), soweit die §§ 24a, 25 und 26 nichts anderes bestimmen: 1. der Neu-, Zu- oder Umbau
 von Gebäuden; […]“
@@ -47,6 +51,8 @@ nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
 
 ## Befunde
 
+* **Geschoße (`gartenhaus_geschoss_randfaelle`):** Mit Obergeschoß oder Keller ist auch ein kleines
+  Häuschen bewilligungspflichtig; steht es nicht zu ebener Erde, ist es nicht frei.
 * **Drei Stufen beim Gartenhaus (`gartenhaus_randfaelle`):** Ein nicht Wohnzwecken dienendes,
   ebenerdiges, eingeschossiges, freistehendes Gartenhaus im Bauland ist bis einschließlich 15 m² frei
   (§ 26 Z 11), bis einschließlich 35 m² anzeigepflichtig (§ 25 Z 9) und darüber bewilligungspflichtig
@@ -70,9 +76,9 @@ nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
   Bestimmungen (§ 24 Abs 1 Z 2 stellt auf das Orts- und Landschaftsbild ab); bei `schutzzone = true`
   antwortet das Modell `none`.
 * Schutzdächer über 50 m² (Gebäude nach § 24 Abs 1 Z 1 oder sonstiges Bauwerk nach Z 2: unbestimmter
-  Begriff, `none`), Wohnzwecke, Mehrgeschossigkeit, Verordnungen nach § 24 Abs 2, Nachbarzustimmung.
-* Die Annahmen aus `Grundlagen.Bauen.Vorhaben` (Gartenhaus nicht Wohnzwecken dienend, ebenerdig,
-  eingeschossig, freistehend). Der Einhaltung der bau- und raumordnungsrechtlichen Bestimmungen
+  Begriff, `none`), Wohnzwecke, Verordnungen nach § 24 Abs 2, Nachbarzustimmung.
+* Die Annahmen aus `Grundlagen.Bauen.Vorhaben` (Gartenhaus nicht Wohnzwecken dienend). Ein Keller zählt
+  als weiteres Geschoß (Lesart). Der Einhaltung der bau- und raumordnungsrechtlichen Bestimmungen
   (§ 26 Z 11) entspricht das Feld `abstandsflaechenEingehalten`.
 * Einfriedungen auf Stützmauern (§ 25 Abs 1 Z 14 zweiter Halbsatz), Stützmauern, Ladestationen.
 
@@ -90,7 +96,8 @@ open Grundlagen.Bauen
     Bestimmungen entsprechen. „Freistehend“ ist `Lage.angebaut = false`; angebaute Bauten fallen
     nicht unter Z 11 (§ 25 Abs 1 Z 9 und Z 9b nennen dagegen auch angebaute Schutzdächer). -/
 def kleinbauFrei (flaeche : Nat) (l : Lage) : Bool :=
-  flaeche ≤ qm 15 && l.widmung.istBauland && l.abstandsflaechenEingehalten && !l.angebaut
+  flaeche ≤ qm 15 && l.widmung.istBauland && l.abstandsflaechenEingehalten && !l.angebaut &&
+    l.eingeschossig && l.ebenerdig
 
 /-- § 26 Z 7 und § 25 Abs 1 Z 6: Wasserbecken mit Tiefe bis 1,50 m und Wasserfläche bis 50 m² sind
     frei, sonst anzeigepflichtig. -/
@@ -103,7 +110,7 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   match v with
   | .gartenhaus f _ _ _ =>
       if kleinbauFrei f l then some .frei
-      else if f ≤ qm 35 then some .anzeige
+      else if f ≤ qm 35 && l.eingeschossig then some .anzeige
       else some .bewilligung
   | .schwimmbecken _ w t _ => some (if beckenFrei w t then .frei else .anzeige)
   | .photovoltaik _ => if l.elektrizitaetsrecht then none else some .frei
@@ -152,6 +159,15 @@ theorem pv_elektrorecht_none :
       { Lage.hausgarten with elektrizitaetsrecht := true } = none ∧
     verfahren (.photovoltaik ⟨kilowatt 5, true, 100, true⟩)
       { Lage.hausgarten with schutzzone := true } = none := by
+  decide
+
+/-- Ein Häuschen mit Obergeschoß oder Keller ist auch bei 10 m² bewilligungspflichtig (§ 24 Abs 1 Z 1),
+    ein angehobenes eingeschossiges ist anzeigepflichtig statt frei (§ 25 Abs 1 Z 9, § 26 Z 11). -/
+theorem gartenhaus_geschoss_randfaelle :
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with eingeschossig := false }
+      = some .bewilligung ∧
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with ebenerdig := false }
+      = some .anzeige := by
   decide
 
 /-- Randfälle beim Carport (Schutzdach): 15 m² frei, 50 m² anzeigepflichtig, darüber `none`. -/

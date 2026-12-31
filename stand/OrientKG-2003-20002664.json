@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20002664",
+  "indizes": [
+    "74/01 Gesetzliche Anerkennung, äußere Rechtsverhältnisse"
+  ],
+  "normen": [
+    {
+      "kurz": "OrientKG 2003",
+      "gesetzesnummer": "20002664",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40040442",
+      "hash": "sha256:05ed490a044ec25b0bf650ffb66ebc1be9bd1272fb66752d16e959117c01a516",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrientOrthodoxG/Kirchenrecht.lean"
+      ]
+    },
+    {
+      "kurz": "OrientKG 2003",
+      "gesetzesnummer": "20002664",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40040444",
+      "hash": "sha256:f5efd7c660430ec9b6c16afda034ee40f3e9da639b2e4582d28e30ba7db66d68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrientOrthodoxG/Kirchenrecht.lean"
+      ]
+    },
+    {
+      "kurz": "OrientKG 2003",
+      "gesetzesnummer": "20002664",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40040445",
+      "hash": "sha256:5082b8e7fdc4d674e03e87614ddcc009a62c630cee13776685e4cc3ca8a668b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrientOrthodoxG/Kirchenrecht.lean"
+      ]
+    },
+    {
+      "kurz": "OrientKG 2003",
+      "gesetzesnummer": "20002664",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40040446",
+      "hash": "sha256:657cfa3f50f1708c50cf7f424e5064e6ab378b54fb75a3a56bc7f7fcd0a5f0f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrientOrthodoxG/Kirchenrecht.lean"
+      ]
+    }
+  ]
+}

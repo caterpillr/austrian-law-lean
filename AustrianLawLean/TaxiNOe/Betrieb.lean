@@ -45,6 +45,8 @@ Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Fo
 
 ## Nicht modelliert
 
+Einige der hier genannten Bestimmungen sind inzwischen in `AustrianLawLean.TaxiNOe.Fahrdienst` modelliert.
+
 § 2 Abs 1 Satz 1 (bequemer Ein- und Ausstieg), § 4 (Ausstattung: Innenbeleuchtung, Verbandszeug, Verständigung, Euro 6 nach Z 4 mit den Ausnahmen Z 5, digitale Navigation Z 6), § 5 (Kennzeichnung, Tarifsätze am Armaturenbrett), § 7 (Pflichten der Fahrgäste), § 8 bis 10 (Schülertransporte), § 18 Abs 3 (kein Umherfahren und Anwerben; `haltenNOe` steht unbeschadet dieser Regel), § 11a (Taxilenkerausweis), § 12 Abs 1 bis 3 (Eichung, Beleuchtung, Tarifpflicht ohne Gebiet), § 13 (kürzester Weg), § 16 (Verhalten auf Standplätzen, Reihung, telefonische Bestellungen), § 17 (Ankündigungen), § 19 (Rauchverbot), § 20 (Gästewagen), § 21 (Informationsverfahren), § 6 Abs 1 im Übrigen (Auskunft, Beleg, Sitzplätze), § 6 Abs 2 (Ausschluss wegen Rauchens).
 
 Keine Rechtsauskunft. Siehe README.

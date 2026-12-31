@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Abtretung des Mietrechts und Eintritt nach dem Tod (§§ 12, 14 MRG)
@@ -66,6 +67,18 @@ Unternehmensveräußerung (§ 12a).
   behauptet, oder auch derjenige, der vorbringt, der vom Vermieter geltend gemachte Kündigungsgrund des
   § 30 Abs 2 Z 5 MRG sei wegen eines eintrittsberechtigten Dritten nicht verwirklicht.«
 
+## Eingetragene Partner und Verzicht
+
+* **§ 43 Abs 1 Z 10 EPG** (`NOR40233249`, Gesetzesnummer 20006586): Die für Ehegatten maßgebenden Bestimmungen der
+  §§ 12, 14 und 46 MRG sind auf eingetragene Partner sinngemäß anzuwenden. Eingetragene Partner werden daher als
+  `ehegatte` eingegeben.
+* **§ 1116a ABGB** für Mietverträge außerhalb des MRG steht in `ABGB.BestandErneuerung`.
+* **§ 20 Abs 1 Z 1 lit c WGG** (`NOR40244831`): Bei Heim-, Betreuungs-, Pflege-, Sanierungs- und Gastverträgen einer Bauvereinigung gelten die §§ 12 bis 14 nicht
+  (`paragraf12bis14Gilt`). **3 Ob 241/14h** (18. 3. 2015, gelesen): Mitmietrechte wachsen dem Mitmieter nicht zu; wer schon Mieter ist, tritt nicht ein (`eintrittsfrage`).
+* Rechtsprechung im Volltext gelesen: 1 Ob 578/91 (18. 9. 1991): Ein Krankenhausaufenthalt beendet den gemeinsamen
+  Haushalt nicht, solange die Rückkehr nicht ausgeschlossen und kein anderer Wille bekundet ist (Lebensgefährtin;
+  `gemeinsamerHaushalt` ist eine Tatsache mit diesem Inhalt).
+
 ## Befunde
 
 * **Der Lebensgefährte tritt ein, bekommt aber das Mietrecht nicht abgetreten:** § 14 Abs 3 nennt ihn,
@@ -128,9 +141,8 @@ Wertung, liefern sie `offen`, nie `ja` oder `nein` (`istLebensgefaehrte_mono`,
 
 ## Nicht modelliert
 
-* Die Fortführung des Mietverhältnisses mit mehreren Eintretenden (gemeinsame Haftung zur ungeteilten
-  Hand, Abs 2 Sätze 2 und 3), das Verhältnis zu Erbfolge und Verlassenschaft (Abs 2 „mit Ausschluß“),
-  die Haftung der Eintretenden für Verbindlichkeiten des Verstorbenen.
+* Das Verhältnis zu Erbfolge und Verlassenschaft (Abs 2 „mit Ausschluß“), der Innenausgleich unter mehreren
+  Haftenden, Ansprüche, die erst nach dem Tod entstehen.
 * Die Anzeigepflicht der Abtretung und die Rechtsfolgen ab dem folgenden Zinstermin (§ 12 Abs 2 MRG),
   der Eintritt nach §§ 87, 88 Ehegesetz (§ 12 Abs 1 Satz 3), die Abtretung bei Geschäftsräumlichkeiten
   (§ 12a MRG).
@@ -286,6 +298,44 @@ def eintrittsberechtigt (w : Wohnung) (p : Person) : Grundlagen.Wertung.Wertung 
 def trittEin (w : Wohnung) (p : Person) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und (eintrittsberechtigt w p)
     (Grundlagen.Wertung.Wertung.ofBool (!p.verzichtetBinnen14Tagen))
+
+/-- § 14 Abs 2 Satz 1 MRG: Letzter Tag der 14-Tage-Frist zum Verzicht, ohne Verschiebung bei Samstag, Sonntag oder
+    Feiertag: Das ist der früheste Endtag, der in Betracht kommt (§ 903 ABGB würde ihn höchstens verschieben). -/
+def verzichtFristEnde (tod : Grundlagen.Datum) : Grundlagen.Datum := Grundlagen.Datum.plusTage tod 14
+
+/-- **Satz (Beispiele):** Tod am 3. März 2027: Die Frist endet am 17. März; über den Jahreswechsel am 29. Dezember 2026
+    endet sie am 12. Jänner 2027. -/
+theorem verzichtFristEnde_beispiele :
+    verzichtFristEnde ⟨2027, 3, 3⟩ = ⟨2027, 3, 17⟩ ∧ verzichtFristEnde ⟨2026, 12, 29⟩ = ⟨2027, 1, 12⟩ := by decide +kernel
+
+/-- § 20 Abs 1 Z 1 lit c WGG (`NOR40244831`): Bei bestimmten Verträgen einer gemeinnützigen Bauvereinigung (Heim oder Beherbergung,
+    sozialpädagogisch betreutes Wohnen, Betreuung oder Pflege, auch eines Angehörigen, vor einer Sanierung, Gastvertrag im
+    Studentenheim) sind die §§ 12 bis 14 MRG nicht anzuwenden. `vertragLitC` sagt, ob der Vertrag einer davon ist. -/
+def paragraf12bis14Gilt (bauvereinigung vertragLitC : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.nicht (Grundlagen.Wertung.Wertung.und bauvereinigung vertragLitC)
+
+/-- § 14 Abs 2 Satz 1 MRG: Ein Eintritt kommt nur nach dem Tod des Hauptmieters in Betracht und nur für jemanden, der nicht schon selbst
+    im Vertrag steht (dessen Mietrecht bleibt; 3 Ob 241/14h: kein Anwachsen, kein Eintritt des Mitmieters). -/
+def eintrittsfrage (verstorbenHauptmieter selbstSchonMieter : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und verstorbenHauptmieter (Grundlagen.Wertung.Wertung.nicht selbstSchonMieter)
+
+/-- **Satz:** Nur ein Vertrag der Liste bei einer Bauvereinigung schließt die §§ 12 bis 14 aus; nur ein Nicht-Mieter nach dem Tod eines
+    Hauptmieters wird gefragt. -/
+theorem weitere_weichen_grenzen :
+    paragraf12bis14Gilt .ja .ja = .nein ∧ paragraf12bis14Gilt .nein .ja = .ja ∧ paragraf12bis14Gilt .ja .nein = .ja ∧
+    paragraf12bis14Gilt .ja .offen = .offen ∧ eintrittsfrage .ja .nein = .ja ∧ eintrittsfrage .nein .nein = .nein ∧
+    eintrittsfrage .ja .ja = .nein := by decide
+
+/-- § 14 Abs 2 Satz 2 und 3 MRG: Was die eintretende Person für die Mietzeit des Verstorbenen schuldet: den ganzen
+    Rückstand an Mietzins und Verbindlichkeiten (bei mehreren jede für alles, zur ungeteilten Hand). Tritt sie nicht sicher
+    ein, sagt Satz 2 nichts (`none`). -/
+def haftungEintritt (tritt : Grundlagen.Wertung.Wertung) (rueckstandCent : Nat) : Option Nat :=
+  if tritt = .ja then some rueckstandCent else none
+
+/-- **Satz:** Die Haftung setzt den Eintritt voraus; bei offenem oder verneintem Eintritt sagt der Satz nichts. -/
+theorem haftungEintritt_beispiele :
+    haftungEintritt .ja 120000 = some 120000 ∧ haftungEintritt .nein 120000 = none ∧ haftungEintritt .offen 120000 = none := by
+  decide
 
 /-- Ergebnis der Eintrittsprüfung mehrerer Personen nach § 14 Abs 2 Satz 3 MRG: Wer feststehend eintritt
     (`trittEin w p = .ja`) und für wen der Eintritt wegen offener Wertungen noch offen ist

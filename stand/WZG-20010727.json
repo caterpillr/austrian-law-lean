@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20010727",
+  "indizes": [
+    "14/01 Verwaltungsorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40216384",
+      "hash": "sha256:0201e137788d5e0ea08ceccd62693dd084fcbdfea4c2c8443265389acdb12397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40216385",
+      "hash": "sha256:48dc81bbef6bea76550d572b99ad1b87b0637d2af04ec19f6584a66a8c7af01c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40216386",
+      "hash": "sha256:21f3d93bbe005a424c7d076ce0b54f489f7ec2a91d94ac4271a4d179db98df2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40216392",
+      "hash": "sha256:b7687f88c41f66de46fa17f9dc4c85e7a9acbbbaf2251fe4fdeb2976cf924254",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    }
+  ]
+}

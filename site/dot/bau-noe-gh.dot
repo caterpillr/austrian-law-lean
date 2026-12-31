@@ -1,0 +1,34 @@
+digraph "Gartenhaus in Niederösterreich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gartenhaus in Niederösterreich"; labelloc=t; fontname="Helvetica";
+  "gh0" [label="Nur für Geräte, Holz oder zum\nSitzen (nicht zum Wohnen oder\nSchlafen, ohne Sauna und\nOfen)?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Nur für Geräte, Holz oder zum Sitzen (nicht zum Wohnen oder Schlafen, ohne Sauna und Ofen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#dbe9f7"];
+  "gh1" [label="Überbaute Fläche samt\nDachvorsprung höchstens 10 m²?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Überbaute Fläche samt Dachvorsprung höchstens 10 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh2" [label="Höhe höchstens 3 m?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Höhe höchstens 3 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh3" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh4" [label="Nicht im vorderen Bauwich\n(Streifen zwischen Straße und\nHaus)?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Nicht im vorderen Bauwich (Streifen zwischen Straße und Haus)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh5" [label="Kein Bauland-Sondergebiet?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Kein Bauland-Sondergebiet?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh6" [label="Steht sie in der Gartenfläche,\ndie zu einer Wohnung gehört?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Steht sie in der Gartenfläche, die zu einer Wohnung gehört?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh7" [label="Steht zu dieser Wohnung noch\nkeine Gartenhütte?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Steht zu dieser Wohnung noch keine Gartenhütte?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#f2f2f2"];
+  "gh-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-vereinf" [label="Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\nsie da ist.\nBaubeginn vorher\nmelden.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Bewilligung im vereinfachten Verfahren. Erst beginnen, wenn sie da ist. Baubeginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085453/LNO40085453.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie da ist, am besten rechtskräftig. Baubeginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085452/LNO40085452.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-offen" [label="Offen: Noch nicht\nbeginnen.\nDie Ausnahme gilt\nvielleicht nicht:\nerst das Bauamt\nfragen.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Offen: Noch nicht beginnen. Die Ausnahme gilt vielleicht nicht: erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh0" -> "gh1" [label="ja"];
+  "gh1" -> "gh2" [label="ja"];
+  "gh2" -> "gh3" [label="ja"];
+  "gh3" -> "gh4" [label="ja"];
+  "gh4" -> "gh5" [label="ja"];
+  "gh5" -> "gh6" [label="ja"];
+  "gh6" -> "gh7" [label="ja"];
+  "gh7" -> "gh-frei" [label="ja"];
+  "gh7" -> "gh-vereinf" [label="nein oder\nweiß nicht"];
+  "gh6" -> "gh-vereinf" [label="nein oder\nweiß nicht"];
+  "gh5" -> "gh-vereinf" [label="nein oder\nweiß nicht"];
+  "gh4" -> "gh-vereinf" [label="nein oder\nweiß nicht"];
+  "gh3" -> "gh-vereinf" [label="nein oder\nweiß nicht"];
+  "gh2" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh1" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh0" -> "gh-offen" [label="nein oder\nweiß nicht"];
+}

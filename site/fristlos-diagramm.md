@@ -1,17 +1,17 @@
 # Fristlos entlassen oder ausgetreten: Was steht mir zu und bis wann klagen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nach einer fristlosen Entlassung oder einem Austritt geht es um zwei Fragen: Wer zahlt wem etwas, und wie lange darf man warten. Der Baum folgt den §§ 26 bis 34 des Angestelltengesetzes.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+<!-- SVG:fristlos|Entscheidungsbaum zur fristlosen Entlassung und zum Austritt nach dem Angestelltengesetz -->
 
 So ist das Bild zu lesen:
 
 * Kästen mit **einfachem Rand** sind Fragen.
 * Kästen mit **doppeltem Rand** sind Ergebnisse. Das Wort am Anfang nennt das Ergebnis.
 
-<!-- SVG:fristlos|Entscheidungsbaum zur fristlosen Entlassung und zum Austritt nach dem Angestelltengesetz -->
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 **Stelle behalten:** Wer die Entlassung bekämpfen und weiterarbeiten will, hat nur **zwei Wochen** Zeit (§ 106 ArbVG, Anfechtung). Das gilt nur in Betrieben, für die ein Betriebsrat zu wählen ist (ab fünf Beschäftigten mit Stimmrecht).
 

@@ -48,12 +48,12 @@ berichten.“
 * §§ 23 bis 28 (Brandplatz); die Übertretungen: `VbgFwG.Strafen`.
 * Ob eine Verordnung nach § 2 Abs 4 längere Gasfristen festsetzt: Eingabe.
 
-@nicht-modelliert 20000264/p2/abs1: Grundpflicht zur regelmäßigen Reinigung, Zweck und jährliches Entfernen der Rückstände an der Sohle.
-@nicht-modelliert 20000264/p2/abs4: Verordnung über längere Gasfristen; ihr Inhalt ist Eingabe von `hoechstabstand`.
-@nicht-modelliert 20000264/p3/abs2: Verwahrung des Rußes, ohne Rechengröße.
-@nicht-modelliert 20000264/p4/abs1: Wann ein Rauchfang auszubrennen ist, ist die Eingabe `noetig`/`zustandGestattet` von `ausbrennenZulaessig`.
-@nicht-modelliert 20000264/p4/abs3: Verständigungen vor dem Ausbrennen.
-@nicht-modelliert 20000264/p6/abs1: Aufmerksamkeitspflicht des Rauchfangkehrers auf augenscheinliche grobe Mängel.
+@nicht-modelliert 20000264/p2@LVB40003630/abs1: Grundpflicht zur regelmäßigen Reinigung, Zweck und jährliches Entfernen der Rückstände an der Sohle.
+@nicht-modelliert 20000264/p2@LVB40003630/abs4: Verordnung über längere Gasfristen; ihr Inhalt ist Eingabe von `hoechstabstand`.
+@nicht-modelliert 20000264/p3@LVB40003631/abs2: Verwahrung des Rußes, ohne Rechengröße.
+@nicht-modelliert 20000264/p4@LVB40003632/abs1: Wann ein Rauchfang auszubrennen ist, ist die Eingabe `noetig`/`zustandGestattet` von `ausbrennenZulaessig`.
+@nicht-modelliert 20000264/p4@LVB40003632/abs3: Verständigungen vor dem Ausbrennen.
+@nicht-modelliert 20000264/p6@LVB40042743/abs1: Aufmerksamkeitspflicht des Rauchfangkehrers auf augenscheinliche grobe Mängel.
 @nicht-modelliert 20000264/p13/abs2: Betriebsfeuerwache im Ermessen der Gemeinde.
 @nicht-modelliert 20000264/p29/abs1: Ermittlungsauftrag an den Bürgermeister, ohne Frist.
 
@@ -96,8 +96,8 @@ inductive Brennstoff where
 /-- § 2 Abs 2: Höchstabstand der Reinigungen (bei Gas: der Überprüfungen, gereinigt wird nur nötigenfalls) in Monaten bei Feuerungsanlagen (nicht Dampfkessel); `verordnung` ist die
 längere Gasfrist einer Verordnung nach Abs 4, `gemeinde` eine kürzere nach Abs 5. `none`: der Text nennt keinen
 Höchstabstand (nicht ganzjährig mit festem Brennstoff: je einmal in und außerhalb der Heizperiode).
-@key 20000264/p2/abs2
-@key 20000264/p2/abs5 -/
+@key 20000264/p2@LVB40003630/abs2
+@key 20000264/p2@LVB40003630/abs5 -/
 def hoechstabstand (tag : Datum) (b : Brennstoff) (ganzjaehrig : Bool) (verordnung gemeinde : Option Nat) : Option Nat :=
   if Datum.lt tag giltAb then none else
   let gesetz : Option Nat := match b with
@@ -111,14 +111,14 @@ def hoechstabstand (tag : Datum) (b : Brennstoff) (ganzjaehrig : Bool) (verordnu
 
 /-- § 2 Abs 2 Satz 1 Fall 2: Bei festem (oder anderem flüssigem) Brennstoff ohne ganzjährigen Betrieb mindestens je eine
 Reinigung während und außerhalb der Heizperiode.
-@key 20000264/p2/abs2/satz1 -/
+@key 20000264/p2@LVB40003630/abs2/satz1 -/
 def nichtGanzjaehrigGenuegt (tag : Datum) (waehrendHeizperiode ausserhalb : Bool) : Option Bool :=
   if Datum.lt tag giltAb then none else some (waehrendHeizperiode && ausserhalb)
 
 /-- § 2 Abs 3: Reinigungsfrist für Feuerungsraum und Rauchzüge eines Dampfkessels (Monate) nach Betriebsstunden je Tag.
 `gemeinde` ist eine kürzere Frist nach Abs 5. `none` außerhalb von 24, 12 und weniger als 12 Stunden ohne solche.
-@key 20000264/p2/abs3
-@key 20000264/p2/abs5 -/
+@key 20000264/p2@LVB40003630/abs3
+@key 20000264/p2@LVB40003630/abs5 -/
 def dampfkesselFrist (tag : Datum) (b : Brennstoff) (stunden : Nat) (gemeinde : Option Nat) : Option Nat :=
   if Datum.lt tag giltAb then none else
   let gesetz : Option Nat := match b with
@@ -134,7 +134,7 @@ def dampfkesselFrist (tag : Datum) (b : Brennstoff) (stunden : Nat) (gemeinde : 
 
 /-- § 2 Abs 6: Nicht oder nur selten benützte Anlagen jedes Jahr prüfen; reinigen, soweit sie zeitweilig benützt werden.
 `(prüfen, reinigen)`.
-@key 20000264/p2/abs6 -/
+@key 20000264/p2@LVB40003630/abs6 -/
 def seltenBenuetzt (tag : Datum) (zeitweiligBenuetzt : Bool) : Option (Bool × Bool) :=
   if Datum.lt tag giltAb then none else some (true, zeitweiligBenuetzt)
 
@@ -149,7 +149,7 @@ inductive Reiniger where
 
 /-- § 3 Abs 1 und 3: Darf diese Person reinigen? Andere Gewerbetreibende nur Gasfeuerstätten im
 Rahmen ihrer gewerberechtlichen Befugnis, nicht Fänge und Verbindungsstücke.
-@key 20000264/p3/abs1 -/
+@key 20000264/p3@LVB40003631/abs1 -/
 def darfReinigen (tag : Datum) (w : Reiniger) (gasfeuerstaette gewerberechtlichBefugt : Bool) : Option Bool :=
   if Datum.lt tag giltAb then none else
   some (match w with
@@ -160,21 +160,21 @@ def darfReinigen (tag : Datum) (w : Reiniger) (gasfeuerstaette gewerberechtlichB
 
 /-- § 3 Abs 3 und 4: Bewilligung zum Selberreinigen nur für einzeln und vom Verkehr weit ab liegende Gebäude, und nicht ohne
 Gewähr für zuverlässige Reinigung.
-@key 20000264/p3/abs3
-@key 20000264/p3/abs4 -/
+@key 20000264/p3@LVB40003631/abs3
+@key 20000264/p3@LVB40003631/abs4 -/
 def selbstreinigungBewilligbar (tag : Datum) (abgelegen : Bool) (zuverlaessig : Wertung) : Option Wertung :=
   if Datum.lt tag giltAb then none else some (Wertung.und (Wertung.ofBool abgelegen) zuverlaessig)
 
 /-- § 3 Abs 4: Auflage jeder Bewilligung: mindestens einmal im Jahr Überprüfung durch den zuständigen Rauchfangkehrer;
 `monate` seit der letzten.
-@key 20000264/p3/abs4 -/
+@key 20000264/p3@LVB40003631/abs4 -/
 def selbstreinigungAuflageErfuellt (tag : Datum) (monate : Nat) : Option Bool :=
   if Datum.lt tag giltAb then none else some (decide (monate ≤ 12))
 
 /-- § 4 Abs 1, 2 und 4: Ausbrennen. Bei Wind oder anhaltender Trockenheit verboten; bei einem Zustand, der es nicht gestattet,
 `nein` (Lesart); ohne Nötigkeit und für schliefbare Rauchfänge („sollen nicht“) `offen`.
-@key 20000264/p4/abs2
-@key 20000264/p4/abs4 -/
+@key 20000264/p4@LVB40003632/abs2
+@key 20000264/p4@LVB40003632/abs4 -/
 def ausbrennenZulaessig (tag : Datum) (noetig zustandGestattet wind anhaltendTrocken schliefbar : Bool) :
     Option Wertung :=
   if Datum.lt tag giltAb then none else
@@ -191,7 +191,7 @@ inductive Meldestelle where
 
 /-- § 6 Abs 2: Wahrgenommene Mängel mündlich zur sofortigen Behebung; soweit nicht sofort behebbar, schriftlich an die
 Behörde. `none`: Stand vor dem 2. Jänner 2005 (nicht modelliert).
-@key 20000264/p6/abs2 -/
+@key 20000264/p6@LVB40042743/abs2 -/
 def schriftlicheMeldungAn (tag : Datum) (mangel sofortBehoben : Bool) : Option Meldestelle :=
   if Datum.lt tag giltAb then none
   else if !mangel || sofortBehoben then some .keine

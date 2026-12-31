@@ -36,13 +36,13 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
 
 /-- § 17 Abs 2 Z 2: Ist Campieren (Zelt oder Wohnmobil) am Ort verboten? `frei` heißt hier Grünland.
 
-@key 20000454/p17/abs2/z2
+@key 20000454/p17@LWI40008997/abs2/z2
 
-@nicht-modelliert 20000454/p17/abs1: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
-@nicht-modelliert 20000454/p17/abs2/satz1: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
-@nicht-modelliert 20000454/p17/abs2/z1: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
-@nicht-modelliert 20000454/p17/abs3: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
-@nicht-modelliert 20000454/p17/abs4: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert -/
+@nicht-modelliert 20000454/p17@LWI40008997/abs1: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
+@nicht-modelliert 20000454/p17@LWI40008997/abs2/satz1: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
+@nicht-modelliert 20000454/p17@LWI40008997/abs2/z1: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
+@nicht-modelliert 20000454/p17@LWI40008997/abs3: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert
+@nicht-modelliert 20000454/p17@LWI40008997/abs4: andere Verbote und Ausnahmebewilligungen des § 17, nicht modelliert -/
 def verboten (_u : Unterkunft) (o : Ort) : Wertung := ofBool (o.frei && !o.hausgarten)
 
 /-- Die Zustimmung ändert nichts. -/

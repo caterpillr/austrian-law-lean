@@ -1,0 +1,24 @@
+digraph "Anspruch auf Kinderbetreuungsgeld (1)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Anspruch auf Kinderbetreuungsgeld (1)"; labelloc=t; fontname="Helvetica";
+  "bescheid" [label="Bescheid der Kasse dazu in\nden letzten 4 Wochen\nzugestellt? (Ein älterer\nBescheid gilt weiter.)", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.bescheidPflichtNachAbs3", tooltip="Bescheid der Kasse dazu in den letzten 4 Wochen zugestellt? (Ein älterer Bescheid gilt weiter.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182295/NOR40182295.html", fillcolor="#dbe9f7"];
+  "geburt" [label="Kind am 1. März 2017\noder später geboren?", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="Kind am 1. März 2017 oder später geboren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279733/NOR40279733.html", fillcolor="#f2f2f2"];
+  "fam" [label="Familienbeihilfe für dieses\nKind: Anspruch und Bezug?\n(Ja auch bei gleicher\nLeistung aus EU, EWR\noder Schweiz)", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.familienbeihilfeVoraussetzung", tooltip="Familienbeihilfe für dieses Kind: Anspruch und Bezug? (Ja auch bei gleicher Leistung aus EU, EWR oder Schweiz)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#f2f2f2"];
+  "haus" [label="Kind lebt bei Ihnen, beide\ndort hauptgemeldet, seit oder\nvoraussichtlich 91 Tage? (Auch ja:\nSpital über 91 Tage, Sie pflegen\ntäglich 2 Stunden)", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.gemeinsamerHaushalt", tooltip="Kind lebt bei Ihnen, beide dort hauptgemeldet, seit oder voraussichtlich 91 Tage? (Auch ja: Spital über 91 Tage, Sie pflegen täglich 2 Stunden)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#f2f2f2"];
+  "a-bescheid" [label="Die Frist läuft: zum Bild\n„Bescheid“. Meist vier Wochen\nab Zustellung. Lieber sofort.", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.bescheidPflichtNachAbs3", tooltip="Die Frist läuft: zum Bild „Bescheid“. Meist vier Wochen ab Zustellung. Lieber sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182295/NOR40182295.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-weiter1" [label="Bis hier passt es.\nWeiter mit Bild 2.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.voraussetzungen", tooltip="Bis hier passt es. Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-ohnehaus" [label="Ohne gemeinsamen Haushalt kein\nGeld. Kindmeldung bis 14 Tage\nzu spät schadet nicht. Krisen-\npflege: ab 91 Tagen. Sobald es\npasst: Antrag stellen.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.gemeinsamerHaushalt", tooltip="Ohne gemeinsamen Haushalt kein Geld. Kindmeldung bis 14 Tage zu spät schadet nicht. Krisen- pflege: ab 91 Tagen. Sobald es passt: Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-ohnefb" [label="Ohne Familienbeihilfe kein Geld. Jetzt\nbeantragen, und auch den Antrag auf\nKinderbetreuungsgeld stellen: Es gibt\nihn rückwirkend nur 182 Tage.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.fruehesterBeginn", tooltip="Ohne Familienbeihilfe kein Geld. Jetzt beantragen, und auch den Antrag auf Kinderbetreuungsgeld stellen: Es gibt ihn rückwirkend nur 182 Tage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182276/NOR40182276.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-alt" [label="Offen: Für ältere Geburten gilt eine\nandere Fassung. Kasse fragen.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="Offen: Für ältere Geburten gilt eine andere Fassung. Kasse fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279733/NOR40279733.html", fillcolor="#d0d0d0", peripheries=2];
+  "bescheid" -> "a-bescheid" [label="ja"];
+  "bescheid" -> "geburt" [label="nein"];
+  "geburt" -> "fam" [label="ja"];
+  "fam" -> "haus" [label="ja"];
+  "haus" -> "a-weiter1" [label="ja"];
+  "haus" -> "a-ohnehaus" [label="nein"];
+  "fam" -> "a-ohnefb" [label="nein"];
+  "geburt" -> "a-alt" [label="nein"];
+  "bescheid" -> "a-bescheid" [label="unklar"];
+}

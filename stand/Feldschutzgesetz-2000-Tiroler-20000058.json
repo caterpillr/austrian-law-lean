@@ -1,0 +1,69 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000058",
+  "indizes": [
+    "6120 Feldschutz, LKulturwachen"
+  ],
+  "normen": [
+    {
+      "kurz": "Feldschutzgesetz 2000, Tiroler",
+      "land": "Tirol",
+      "gesetzesnummer": "20000058",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40035642",
+      "hash": "sha256:13386de439993f584f77cf175bb92ef78b9a6614133a0f396d425635b622e53e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirFeldSchG/Feldschutz.lean"
+      ],
+      "notiz": "Fassung ab 1. 1. 2014; frühere Fassung nicht gelesen"
+    },
+    {
+      "kurz": "Feldschutzgesetz 2000, Tiroler",
+      "land": "Tirol",
+      "gesetzesnummer": "20000058",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40007983",
+      "hash": "sha256:e2ca5e9b0607bd42d9c429cafbff6614515c8322c7a0c8316e4d5f764bae20f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirFeldSchG/Feldschutz.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 4 zitiert"
+    },
+    {
+      "kurz": "Feldschutzgesetz 2000, Tiroler",
+      "land": "Tirol",
+      "gesetzesnummer": "20000058",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40039722",
+      "hash": "sha256:48548e30bb40d0dea7b15f7f88b817ec3e8eb337ca86be2486e48f50e6fe1fb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirFeldSchG/Feldschutz.lean"
+      ],
+      "notiz": "Fassung ab 1. 5. 2017; frühere Fassung nicht gelesen"
+    },
+    {
+      "kurz": "Feldschutzgesetz 2000, Tiroler",
+      "land": "Tirol",
+      "gesetzesnummer": "20000058",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40039547",
+      "hash": "sha256:9044b901d7fd80677e4fbf167d5a4728fecd2a650bd49f2357181d45eba60c4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirFeldSchG/Feldschutz.lean"
+      ],
+      "notiz": "Inkrafttreten (Geltungsbeginn im Kopf)"
+    }
+  ]
+}

@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgGVG/DiagrammKauf.lean",
         "AustrianLawLean/SbgGVG/Genehmigung.lean"
       ]
     },
@@ -61,6 +62,125 @@
       "dateien": [
         "AustrianLawLean/SbgGVG/Genehmigung.lean"
       ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40029598",
+      "hash": "sha256:07b4678a8687e89733b13791347edcbcdc8e786e1856093c68cda073aa0818aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Bauland.lean",
+        "AustrianLawLean/SbgGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LSB40029618",
+      "hash": "sha256:d8fd4bd665018eba6042bedb61bfaa151160a3e60fdfe05c2285b0051722fbd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+        "AustrianLawLean/SbgGVG/Bauland.lean",
+        "AustrianLawLean/SbgGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40029604",
+      "hash": "sha256:03fe412cf58cc3c98660719be7cb2104efa396b2a97a1d875244528968cb8c2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Bauland.lean",
+        "AustrianLawLean/SbgGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40029602",
+      "hash": "sha256:4d09ff33742956865e0cb2a0e8993fa6384e335bb0a16d2721df7142b15f5c2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Bauland.lean",
+        "AustrianLawLean/SbgGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40029612",
+      "hash": "sha256:6cd607552bd168e99be0e3a8ef93c40bcbbeaeeb7efec376cdbeddbe98f02270",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/DiagrammKauf.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40026422",
+      "hash": "sha256:709af314395a27cbee8e96e2786e5879eec3874e4c30f82db92cd95b2fdde911",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Bauland.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LSB40026462",
+      "hash": "sha256:a3523ab2e3cd8a84f859f420c4894e32dee96e98ddf2db3d1d7c929daad3b922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Unwirksamkeit"
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LSB40029622",
+      "hash": "sha256:0290cea4c0253d4c3b415623c2af8af0e4e592b1eee92cb917bcabf4b5a81f0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Strafen"
     }
   ]
 }

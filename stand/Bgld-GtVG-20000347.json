@@ -1,0 +1,53 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000347",
+  "indizes": [
+    "6180 Gentechnik-Vorsorge"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld-GtVG",
+      "gesetzesnummer": "20000347",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40021498",
+      "hash": "sha256:6b18c3adfe46b66d0fbe1e86a7c8cf9df72f20774cbdbba0865d091d49f4fc98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGtVG/Vorsorge.lean",
+        "AustrianLawLean/GentechnikVorsorge/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-GtVG",
+      "gesetzesnummer": "20000347",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40015436",
+      "hash": "sha256:0f657c2b4cd5ec6a55ec49236c7169d1e14c27c40bc74de96dc9df802590d232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGtVG/Vorsorge.lean",
+        "AustrianLawLean/GentechnikVorsorge/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-GtVG",
+      "gesetzesnummer": "20000347",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40021502",
+      "hash": "sha256:0a3e43d5a99a2a42d864514ac53ed595da28e8e03253ae2b0e915c5934670f07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGtVG/Vorsorge.lean"
+      ]
+    }
+  ]
+}

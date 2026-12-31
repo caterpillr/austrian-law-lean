@@ -8,7 +8,7 @@ Das Markenschutzgesetz 1970 (Gesetzesnummer 10002180) heißt im RIS und in der R
 Das Verzeichnis `MSchG/` gehört schon dem Mutterschutzgesetz, deshalb liegt dieses Modul unter
 `MarkSchG/`.
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 1 (`NOR40209561`), § 2 (`NOR40209562`), § 4
+Fassung: RIS, MSchG (Gesetzesnummer `10002180`): geltende Fassung am 4. Dezember 2026. § 1 (`NOR40209561`), § 2 (`NOR40209562`), § 4
 (`NOR40209563`), § 19 (`NOR40194825`), § 33a (`NOR40209579`), § 34 (`NOR40209582`), § 58
 (`NOR40209586`).
 
@@ -146,10 +146,11 @@ und `hatVerbotsrecht` (Verletzung) ist Issue #601 vollständig erledigt. Regel d
 * Die weiteren Ausschlussgründe des § 4 Abs 1 (Z 1 Hoheitszeichen, Z 6 Formmarken, Z 9 bis 12
   Ursprungsbezeichnungen, Weine, Spezialitäten, Sortenbezeichnungen) außer als Sammelwertung
   `sonstigerAusschluss`, § 4 Abs 3, § 5, § 6.
-* Das Registrierungsverfahren (§§ 16 ff, Widerspruch §§ 29a bis 29c), die Benutzungsschonfrist nach § 33a
-  Abs 1a und 1b, Abs 2 (gesetzliche Beschränkungen des Verkehrs), Abs 4 (abweichende Benutzungsformen,
-  Export), § 58 Abs 2 und 3, die Unionsmarke und internationale Registrierungen (§ 2 Abs 2 und 3).
-* Die Löschung wegen Verfalls aus anderen Gründen, Nichtigkeit, Umschreibung (§ 11), Lizenzen (§ 14).
+* Das Registrierungsverfahren (§§ 16 ff; Widerspruch siehe `MarkSchG.Widerspruch`), die Benutzungsschonfrist, die
+  Verkehrsbeschränkungen und die Benutzungsformen des § 33a (gerechnet in `MarkSchG.Verfall`), § 58 Abs 1 Satz 2, Abs 2 und 3 (gerechnet in `MarkSchG.Durchsetzung`), die
+  Unionsmarke und internationale Registrierungen (§ 2 Abs 2 und 3).
+* Umschreibung (§ 11) und Lizenzen (§ 14) stehen in `UebertragungLizenz`; die übrigen Löschungsgründe in `Verfall` und `Loeschung`.
+
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -223,23 +224,32 @@ structure Zeichen where
   taeuschend : Grundlagen.Wertung.Wertung := .offen
   /-- Sonstige Ausschlussgründe des § 4 Abs 1 (Z 1, 6, 9 bis 12; Sammelwertung, Voreinstellung `offen`). -/
   sonstigerAusschluss : Grundlagen.Wertung.Wertung := .offen
-  /-- § 4 Abs 2: im Inland durch Benutzung Unterscheidungskraft erworben (Wertung, Voreinstellung `offen`). -/
+  /-- § 4 Abs 2: innerhalb der beteiligten Verkehrskreise vor der Anmeldung infolge der Benutzung Unterscheidungskraft im Inland
+      erworben (Wertung, Voreinstellung `offen`). Ist die Leistung nicht örtlich beschränkt, verlangt die Rechtsprechung die
+      Voraussetzungen im ganzen Bundesgebiet (RS0066690). -/
   verkehrsdurchgesetzt : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Eintragungsfähigkeit nach § 1 MSchG als `Wertung`: Kleene-„und“ von `unterscheidungsgeeignet` (Z 1) und
-    `darstellbar` (Z 2). -/
+    `darstellbar` (Z 2).
+    @key 10002180/p1/t1/satz1
+    @key 10002180/p4/abs1/z2 -/
 def Zeichen.eintragungsfaehigW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und z.unterscheidungsgeeignet z.darstellbar
 
 /-- Nicht durch Verkehrsdurchsetzung heilbare Ausschlussgründe des § 4 Abs 1 (Z 7, Z 8 und sonstige) als
-    Kleene-„oder“. -/
+    Kleene-„oder“.
+    @key 10002180/p4/abs1/z7
+    @key 10002180/p4/abs1/z8 -/
 def Zeichen.nichtHeilbarW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.oder z.sittenwidrig
     (Grundlagen.Wertung.Wertung.oder z.taeuschend z.sonstigerAusschluss)
 
 /-- Durch Verkehrsdurchsetzung (§ 4 Abs 2) heilbare Ausschlussgründe des § 4 Abs 1 (Z 3, Z 4, Z 5) als
-    Kleene-„oder“. -/
+    Kleene-„oder“.
+    @key 10002180/p4/abs1/z3
+    @key 10002180/p4/abs1/z4
+    @key 10002180/p4/abs1/z5 -/
 def Zeichen.heilbarW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.oder z.ohneUnterscheidungskraft
     (Grundlagen.Wertung.Wertung.oder z.beschreibend z.ueblich)
@@ -311,7 +321,9 @@ def registrierungAus (nichtheilbar heilbar verkehr : Bool) : Registrierung :=
     § 1 = `ja`, `nichtHeilbarW = .nein`, `heilbarW = .offen` und `verkehrsdurchgesetzt = .ja` liefert
     `registrierung` `ausschlussgruendeOffen`, obwohl die Eintragbarkeit selbst schon feststeht — offen ist dort
     nur der Konstruktor/das Etikett (`eintragbar` gegenüber `eintragbarWegenVerkehrsdurchsetzung`), weil ein
-    festes Etikett gegen die Verfeinerungs-Monotonie verstieße. -/
+    festes Etikett gegen die Verfeinerungs-Monotonie verstieße. **§ 5** (Marken mit Wappen oder Auszeichnungen als Bestandteil) ist nicht
+    enthalten: siehe `Eintragung.eintragbarSamtParagraf5`.
+    @key 10002180/p4/abs2 -/
 def registrierung (z : Zeichen) : Registrierung :=
   if z.ausgeschlossenW == .ja then .ausgeschlossen
   else match z.unterscheidungsgeeignet, z.darstellbar with
@@ -859,7 +871,9 @@ theorem eintragbarW_beispiele :
     ({ keinNichtHeilbar with beschreibend := .ja } : Zeichen).eintragbarW = .offen := by
   decide
 
-/-- § 2 Abs 1 und § 19 Abs 1 Satz 1: Das Markenrecht besteht erst mit der Eintragung. -/
+/-- § 2 Abs 1 und § 19 Abs 1 Satz 1: Das Markenrecht besteht erst mit der Eintragung.
+    @key 10002180/p2/abs1
+    @key 10002180/p19/abs1/satz1 -/
 def markenrechtBesteht (eingetragen : Bool) : Bool := eingetragen
 
 /-- § 19 Abs 1: Ende der Schutzdauer (in Monaten) nach `n` Verlängerungen: zehn Jahre ab dem Tag der
@@ -907,7 +921,8 @@ structure Benutzung where
 
 /-- § 33a Abs 3: Eine Benutzung bleibt unberücksichtigt, wenn sie nach fünf Jahren ununterbrochener
     Nichtbenutzung (zuvor) innerhalb von drei Monaten vor dem Antrag erfolgt und erst nach Kenntnis
-    vorbereitet wurde. -/
+    vorbereitet wurde.
+    @key 10002180/p33a/abs3 -/
 def unberuecksichtigt (antrag : Nat) (alle : List Benutzung) (b : Benutzung) : Bool :=
   b.nachKenntnisVorbereitet && antrag ≤ b.monat + 3 &&
     !(alle.any fun c => c.monat < b.monat && b.monat ≤ c.monat + 60)
@@ -921,12 +936,15 @@ def zaehlt (antrag : Nat) (alle : List Benutzung) (b : Benutzung) : Bool :=
 /-- § 33a Abs 1: Die Marke kann gelöscht werden, soweit sie innerhalb der letzten fünf Jahre vor dem
     Antrag nicht ernsthaft benutzt wurde, es sei denn, der Markeninhaber kann die Nichtbenutzung
     rechtfertigen (Parameter `gerechtfertigt`). Bei `nachKenntnisVorbereitet = false` (Voreinstellung)
-    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3). -/
+    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3). **Setzt voraus, dass die Schonfrist vorbei ist:** Die fünf
+    Jahre beginnen erst nach der Widerspruchsfrist oder dem Widerspruchsverfahren (§ 33a Abs 1a und 1b, gerechnet in `MarkSchG.Verfall`).
+    @key 10002180/p33a/abs1 -/
 def loeschbarWegenNichtbenutzung (antrag : Nat) (benutzungen : List Benutzung)
     (gerechtfertigt : Bool) : Bool :=
   !gerechtfertigt && !(benutzungen.any (zaehlt antrag benutzungen))
 
-/-- § 34: Löschung wegen Bösgläubigkeit bei der Anmeldung (Parameter). -/
+/-- § 34: Löschung wegen Bösgläubigkeit bei der Anmeldung (Parameter).
+    @key 10002180/p34/t1 -/
 def loeschbarWegenBoesglaeubigkeit (boesglaeubig : Bool) : Bool := boesglaeubig
 
 /-- Hilfssatz: Kommt eine weitere Benutzung hinzu, zählt jede Benutzung, die vorher zählte, weiter
@@ -970,7 +988,8 @@ theorem benutzung_verhindert_loeschung :
 
 /-- Befund: Die Beweislast für die Benutzung trägt der Markeninhaber (§ 33a Abs 5; OGH RS0123518):
     behauptet der Beklagte das Erlöschen wegen Nichtbenutzung und beweist der Inhaber die Benutzung
-    nicht, gilt der Löschungstatbestand. -/
+    nicht, gilt der Löschungstatbestand.
+    @key 10002180/p33a/abs5 -/
 def loeschungstatbestandGilt (beklagterBehauptetNichtbenutzung inhaberBeweistBenutzung : Bool) : Bool :=
   beklagterBehauptetNichtbenutzung && !inhaberBeweistBenutzung
 
@@ -982,7 +1001,10 @@ theorem benutzung_unbewiesen :
 /-- § 58 Abs 1: Der Inhaber der älteren Marke kann sich der Benutzung der jüngeren (für die benutzten
     Waren oder Dienstleistungen) nicht mehr widersetzen, wenn er sie fünf aufeinanderfolgende Jahre
     (60 Monate) in Kenntnis geduldet hat, es sei denn, die Anmeldung der jüngeren Marke war
-    bösgläubig. -/
+    bösgläubig. `duldungsMonate` zählt erst ab der Eintragung der jüngeren Marke (EuGH C-482/09); die tagesgenaue Rechnung mit diesem
+    Beginn steht in `MarkSchG.Durchsetzung.verwirkung`. Hier zählt der Aufrufer volle Monate; dort ist am fünften Jahrestag selbst
+    offen, welcher Tag die fünf Jahre vollendet.
+    @key 10002180/p58/abs1/satz1 -/
 def kannSichWidersetzen (duldungsMonate : Nat) (inKenntnis boesglaeubigeAnmeldung : Bool) : Bool :=
   !(60 ≤ duldungsMonate && inKenntnis) || boesglaeubigeAnmeldung
 

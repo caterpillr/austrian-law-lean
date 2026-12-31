@@ -6,7 +6,7 @@ import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 Dieses Modul ändert keine Definition von `EStG.Absetzbetraege`. Es beweist, was die dortige Einzelbegrenzung
 (`avab_erstattung_schranken`, `svRueckerstattung_schranken`) **nicht** sichert, und stellt die Gesamtbegrenzung als zweite Lesart daneben.
 
-Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, abgerufen im RIS am 22. Dezember 2026). Wortlaut:
+Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, abgerufen im RIS am 22. Dezember 2026; seit 29. Dezember 2026 `NOR40282717`). Wortlaut:
 
 * Abs 8 Z 1: „Ergibt sich nach Abs. 1 und 2 eine Einkommensteuer unter null, ist insoweit der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zu erstatten.“
 * Abs 8 Z 2 (bei Anspruch auf den Verkehrsabsetzbetrag) und Z 3 (bei Anspruch auf den Pensionistenabsetzbetrag): bei Einkommensteuer unter null SV-Rückerstattung (55 % bzw. 80 % der Werbungskosten, mit Höchstbetrag); beide Fälle schließen einander aus (Abs 5 gegen Abs 6), also höchstens ein AVAB plus eine SV-Rückerstattung. Das Modell führt dafür keine eigene Eingabe, der Prozentsatz und der Deckel sind Parameter.

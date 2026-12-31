@@ -1,0 +1,21 @@
+digraph "Sperre wegen abgelehnter Stelle oder Schulung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sperre wegen abgelehnter Stelle oder Schulung"; labelloc=t; fontname="Helvetica";
+  "verletzt" [label="Stelle, Schulung oder\nMaßnahme vom AMS abgelehnt\noder vereitelt, oder keine\nBewerbungen nachgewiesen?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Stelle, Schulung oder Maßnahme vom AMS abgelehnt oder vereitelt, oder keine Bewerbungen nachgewiesen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#dbe9f7"];
+  "zumut" [label="Hatten Sie sicher einen\nwichtigen Grund (z. B.\nStelle unzumutbar)?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Hatten Sie sicher einen wichtigen Grund (z. B. Stelle unzumutbar)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#f2f2f2"];
+  "erste" [label="Ist es das erste Mal seit\nIhrer letzten\nAnwartschaft?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Ist es das erste Mal seit Ihrer letzten Anwartschaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#f2f2f2"];
+  "s-keine" [label="Keine Sperre aus diesem\nGrund. Kommt doch ein\nBescheid: Beschwerde in 4\nWochen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Keine Sperre aus diesem Grund. Kommt doch ein Bescheid: Beschwerde in 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-unz" [label="Dann keine Sperre. Gründe\nsofort nennen, am besten\nschriftlich mit Belegen.\nBescheid: 4 Wochen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Dann keine Sperre. Gründe sofort nennen, am besten schriftlich mit Belegen. Bescheid: 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-6" [label="Kein Geld solange Sie sich\nweigern, mindestens 6\nWochen. Nachsicht möglich,\nz. B. bei neuer Arbeit.\nBescheid: Beschwerde in 4\nWochen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Kein Geld solange Sie sich weigern, mindestens 6 Wochen. Nachsicht möglich, z. B. bei neuer Arbeit. Bescheid: Beschwerde in 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-8" [label="Kein Geld solange Sie sich\nweigern, mindestens 8\nWochen. Nachsicht möglich,\nz. B. bei neuer Arbeit.\nBescheid: Beschwerde in 4\nWochen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Kein Geld solange Sie sich weigern, mindestens 8 Wochen. Nachsicht möglich, z. B. bei neuer Arbeit. Bescheid: Beschwerde in 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-68" [label="Offen: mindestens 6 Wochen\n(erstes Mal) oder 8\nWochen. Beschwerde: 4\nWochen ab Zustellung des\nBescheids.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Offen: mindestens 6 Wochen (erstes Mal) oder 8 Wochen. Beschwerde: 4 Wochen ab Zustellung des Bescheids.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "verletzt" -> "s-keine" [label="sicher nein"];
+  "verletzt" -> "zumut" [label="ja oder\nweiß nicht"];
+  "zumut" -> "s-unz" [label="ja, sicher"];
+  "zumut" -> "erste" [label="nein oder\nweiß nicht"];
+  "erste" -> "s-6" [label="ja"];
+  "erste" -> "s-8" [label="nein"];
+  "erste" -> "s-68" [label="unklar"];
+}

@@ -1,0 +1,23 @@
+digraph "Bild 9: Haupt- oder Nebenwohnsitz?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 9: Haupt- oder Nebenwohnsitz?"; labelloc=t; fontname="Helvetica";
+  "mittel" [label="Soll diese Unterkunft der\nMittelpunkt Ihres Lebens sein?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Soll diese Unterkunft der Mittelpunkt Ihres Lebens sein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#dbe9f7"];
+  "andere" [label="Ist auch eine andere Unterkunft\nso ein Mittelpunkt?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Ist auch eine andere Unterkunft so ein Mittelpunkt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#f2f2f2"];
+  "stark" [label="Zu welcher Unterkunft ist Ihre\nBindung stärker?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Zu welcher Unterkunft ist Ihre Bindung stärker?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#f2f2f2"];
+  "hws" [label="Hauptwohnsitz.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Hauptwohnsitz.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#d0d0d0", peripheries=2];
+  "andh" [label="Der andere Ort ist der\nHauptwohnsitz; diesen als\nweiteren Wohnsitz melden.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Der andere Ort ist der Hauptwohnsitz; diesen als weiteren Wohnsitz melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#d0d0d0", peripheries=2];
+  "glof" [label="Offen: Es zählt die\nüberwiegende Nähe. Bei\nGleichstand sagt das Gesetz\nnichts. Die Gemeinde kann\nein Verfahren beantragen.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Offen: Es zählt die überwiegende Nähe. Bei Gleichstand sagt das Gesetz nichts. Die Gemeinde kann ein Verfahren beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#d0d0d0", peripheries=2];
+  "miof" [label="Offen: Vergleichen Sie\nArbeit, Familie, Aufenthalt\nund Weg zur Arbeit. Sie\nbenennen selbst; die Gemeinde\nkann ein Verfahren\nbeantragen.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Offen: Vergleichen Sie Arbeit, Familie, Aufenthalt und Weg zur Arbeit. Sie benennen selbst; die Gemeinde kann ein Verfahren beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#d0d0d0", peripheries=2];
+  "weit" [label="Kein Hauptwohnsitz: als\nweiteren Wohnsitz melden,\nwenn zu melden ist.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hauptwohnsitz", tooltip="Kein Hauptwohnsitz: als weiteren Wohnsitz melden, wenn zu melden ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#d0d0d0", peripheries=2];
+  "mittel" -> "andere" [label="ja"];
+  "andere" -> "stark" [label="ja"];
+  "stark" -> "hws" [label="zu dieser"];
+  "stark" -> "andh" [label="zur anderen"];
+  "stark" -> "glof" [label="gleich oder\nunsicher"];
+  "andere" -> "hws" [label="nein"];
+  "andere" -> "miof" [label="unklar"];
+  "mittel" -> "weit" [label="nein"];
+  "mittel" -> "miof" [label="unklar"];
+}

@@ -22,7 +22,7 @@ const titel = `${g.kurz}${g.land ? ` (${g.land})` : ''}: ${g.titel}`;
 const stelle = ankerVergeber();
 ---
 <Seite titel={titel} aktuell="gesetze.html">
-<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a>{g.oben && <> · <a href={ziel(g.oben.href)}>← {g.oben.name}</a></>}</p>
+<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a>{g.oben && <> · <a href={ziel(g.oben.href)}>{g.oben.name}</a></>}</p>
 <h1 id={anker(titel)}>{titel}</h1>
 <p class="gz"><Balken x={g.x} n={g.n} /> <b>{zahl(g.x)} von {zahl(g.n)} Paragraphen erfasst ({prozent(g.x, g.n)})</b>. Fassung vom {g.fassung}. Gesetz im RIS: <a class="ris" href={g.ris}>Gesetzesnummer {g.gesetzesnummer}</a>.</p>
 {g.tabelle ? <>

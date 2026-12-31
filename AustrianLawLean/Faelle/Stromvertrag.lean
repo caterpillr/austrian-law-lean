@@ -48,7 +48,9 @@ Elektrizitätswirtschaftsgesetzes (ElWG), das seit 24. Dezember 2025 das ElWOG 2
   vollständiges Mahnverfahren würde am 28. Dezember nicht entgegenstehen
   (`abschaltung_nach_feiertag`). Auf die Grundversorgung können sie sich berufen; die Sicherheit darf
   höchstens einen Monatsbetrag betragen (`grundversorgung_sicherheit`).
-* **PV, Energiegemeinschaft, Balkonkraftwerk (`pv_und_gemeinschaft`):** Die 12-kW-Anlage muss im Mai
+* **PV, Energiegemeinschaft, Balkonkraftwerk (`pv_und_gemeinschaft`):** Für das Dach braucht es 2027 in der Regel weder
+  Genehmigung noch Anzeige (§ 13 Abs 4 EABG, `EABG.Verfahren.verfahren`; der Fall rechnet diese Frage nicht nach).
+  Die 12-kW-Anlage muss im Mai
   2027 mit der Einrichtung zur Steuerbarkeit gebaut werden, der Netzbetreiber muss sie bis Juni 2029
   ansteuerbar machen (§ 76). Die Erneuerbare-Energie-Gemeinschaft aus Familie, Gemeinde und Bäckerei
   (Teilnahme nicht Haupttätigkeit) ist zulässig (§ 79 Abs 2 EAG), die Supermarktkette darf nicht

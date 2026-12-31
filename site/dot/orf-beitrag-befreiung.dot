@@ -1,0 +1,31 @@
+digraph "ORF-Beitrag: Kann ich befreit werden?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="ORF-Beitrag: Kann ich befreit werden?"; labelloc=t; fontname="Helvetica";
+  "grund" [label="Hat jemand in Ihrem\nHaushalt, ab 18 und dort\ngemeldet (auch Sie):\nPflegegeld, AMS-,\nPensions-, Studien- oder\nSozialleistungen, ist\nLehrling, gehörlos oder\nschwer hörbehindert?", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Hat jemand in Ihrem Haushalt, ab 18 und dort gemeldet (auch Sie): Pflegegeld, AMS-, Pensions-, Studien- oder Sozialleistungen, ist Lehrling, gehörlos oder schwer hörbehindert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#dbe9f7"];
+  "grenze" [label="Haushaltsnettoeinkommen\nim Monat höchstens\nIhre Grenze (allein:\n1 465,39 Euro;\n2027: 1 513,75)?", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Haushaltsnettoeinkommen im Monat höchstens Ihre Grenze (allein: 1 465,39 Euro; 2027: 1 513,75)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#f2f2f2"];
+  "abzug" [label="Darunter, wenn 500 Euro\n(oder die höhere Miete samt\nBetriebskosten) abgezogen\nwerden?", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Darunter, wenn 500 Euro (oder die höhere Miete samt Betriebskosten) abgezogen werden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#f2f2f2"];
+  "gesunken-hoch" [label="Ist das Einkommen Ihres\nHaushalts heuer gesunken\n(auch nur bei Partner oder\nanderen; noch nicht in der\nDatenbank sichtbar)?", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Ist das Einkommen Ihres Haushalts heuer gesunken (auch nur bei Partner oder anderen; noch nicht in der Datenbank sichtbar)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#f2f2f2"];
+  "gesunken" [label="Ist das Einkommen Ihres\nHaushalts heuer gesunken\n(auch nur bei Partner oder\nanderen; noch nicht in der\nDatenbank sichtbar)?", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Ist das Einkommen Ihres Haushalts heuer gesunken (auch nur bei Partner oder anderen; noch nicht in der Datenbank sichtbar)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#f2f2f2"];
+  "b-antrag" [label="Antrag stellt die\nPerson mit dem Grund:\nLeistung, Haushalt,\nEinkommen belegen.\nHöchstens 5 Jahre,\nWegfall melden. Beim\nUmzug neu beantragen.", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Antrag stellt die Person mit dem Grund: Leistung, Haushalt, Einkommen belegen. Höchstens 5 Jahre, Wegfall melden. Beim Umzug neu beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-gesunken" [label="Offen: Antrag\nbeim ORF-Service\nstellen (Einkommen\ngesunken).", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Offen: Antrag beim ORF-Service stellen (Einkommen gesunken).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-hoch" [label="Keine Befreiung:\nEinkommen zu hoch\n(bei mehreren\nPersonen zuerst die\nhöhere Grenze\nprüfen).", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Keine Befreiung: Einkommen zu hoch (bei mehreren Personen zuerst die höhere Grenze prüfen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Bezüge und\nEinkommen prüfen\nund Antrag\nstellen.", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Offen: Bezüge und Einkommen prüfen und Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-kein" [label="Keine Befreiung:\nNiemand im Haushalt\nhat einen Grund\nnach dem Gesetz.", URL="docs/AustrianLawLean/ORFBeitrG/Befreiung.html#AustrianLawLean.ORFBeitrG.Befreiung.pruefen", tooltip="Keine Befreiung: Niemand im Haushalt hat einen Grund nach dem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271875/NOR40271875.html", fillcolor="#d0d0d0", peripheries=2];
+  "grund" -> "grenze" [label="ja"];
+  "grenze" -> "b-antrag" [label="ja"];
+  "grenze" -> "abzug" [label="nein"];
+  "abzug" -> "b-antrag" [label="ja"];
+  "abzug" -> "gesunken-hoch" [label="nein"];
+  "gesunken-hoch" -> "b-gesunken" [label="ja"];
+  "gesunken-hoch" -> "b-hoch" [label="nein"];
+  "gesunken-hoch" -> "b-offen" [label="unklar"];
+  "abzug" -> "b-offen" [label="unklar"];
+  "grenze" -> "b-offen" [label="unklar"];
+  "grund" -> "gesunken" [label="nein"];
+  "gesunken" -> "b-gesunken" [label="ja"];
+  "gesunken" -> "b-kein" [label="nein"];
+  "gesunken" -> "b-offen" [label="unklar"];
+  "grund" -> "b-offen" [label="unklar"];
+}

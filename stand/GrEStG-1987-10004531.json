@@ -123,10 +123,10 @@
       "gesetzesnummer": "10004531",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40273540",
-      "hash": "sha256:03134e9026b6495e7f86a54eb4777419220787e9ccfbf9fe2a3e8af85f413d31",
+      "dokumentnummer": "NOR40273538",
+      "hash": "sha256:0bd590acd7d80ac156f846c494769b4f13b8c31c469f21b6e5b75b613c873232",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Faelle/ErsteWohnung.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean",
@@ -146,8 +146,8 @@
         "NOR40178352",
         "NOR40254510",
         "NOR40269931",
-        "NOR40273538",
-        "NOR40273539"
+        "NOR40273539",
+        "NOR40273540"
       ]
     },
     {
@@ -174,10 +174,10 @@
       "gesetzesnummer": "10004531",
       "art": "§",
       "nummer": "18",
-      "dokumentnummer": "NOR40273550",
-      "hash": "sha256:defcd4f6d684589c75cebc5a7b6b244ed1e18f5eabc8921ea52fb83652275668",
+      "dokumentnummer": "NOR40282691",
+      "hash": "sha256:2d5739816571affbf5b6a99c47f1e8666b2ef2e6b27ac04df304d2c44517802e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
@@ -188,7 +188,10 @@
         "AustrianLawLean/GrEStG/Mehrfacherwerb.lean",
         "AustrianLawLean/GrEStG/Uebergang.lean"
       ],
-      "notiz": "Abs 2w (Inkrafttreten und Übergang)"
+      "notiz": "Abs 2w (Inkrafttreten und Übergang)",
+      "historisch": [
+        "NOR40273550"
+      ]
     },
     {
       "kurz": "GrEStG 1987",

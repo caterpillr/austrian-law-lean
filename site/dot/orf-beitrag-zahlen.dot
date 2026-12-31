@@ -1,0 +1,18 @@
+digraph "ORF-Beitrag: zahlen und sich wehren" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="ORF-Beitrag: zahlen und sich wehren"; labelloc=t; fontname="Helvetica";
+  "bescheid" [label="Haben Sie einen\nBescheid bekommen?", URL="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig", tooltip="Haben Sie einen Bescheid bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271882/NOR40271882.html", fillcolor="#dbe9f7"];
+  "auto" [label="Steht darauf, dass er\nvollständig automatisch\nerstellt wurde?", URL="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig", tooltip="Steht darauf, dass er vollständig automatisch erstellt wurde?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271882/NOR40271882.html", fillcolor="#f2f2f2"];
+  "z-einspruch" [label="Einspruch beim ORF-\nBeitragsservice binnen\nzwei Wochen; der Bescheid\ntritt außer Kraft.", URL="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig", tooltip="Einspruch beim ORF- Beitragsservice binnen zwei Wochen; der Bescheid tritt außer Kraft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271882/NOR40271882.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-beschwerde" [label="Beschwerde an das\nBundesverwaltungsgericht,\nbinnen vier Wochen ab\nZustellung.", URL="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig", tooltip="Beschwerde an das Bundesverwaltungsgericht, binnen vier Wochen ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271882/NOR40271882.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-offen" [label="Offen: Binnen zwei Wochen\nEinspruch erheben und die\nBelehrung im Bescheid\nlesen.", URL="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig", tooltip="Offen: Binnen zwei Wochen Einspruch erheben und die Belehrung im Bescheid lesen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271882/NOR40271882.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-zahlen" [label="Innerhalb 14 Tagen nach\nder Zahlungsaufforderung\n(jährlich), mit SEPA auf\nAntrag alle 2 oder 6\nMonate. Sonst Bescheid\nund bis 10 % Zuschlag.\nBescheid verlangen ist\nmöglich.", URL="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig", tooltip="Innerhalb 14 Tagen nach der Zahlungsaufforderung (jährlich), mit SEPA auf Antrag alle 2 oder 6 Monate. Sonst Bescheid und bis 10 % Zuschlag. Bescheid verlangen ist möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271882/NOR40271882.html", fillcolor="#d0d0d0", peripheries=2];
+  "bescheid" -> "auto" [label="ja"];
+  "auto" -> "z-einspruch" [label="ja"];
+  "auto" -> "z-beschwerde" [label="nein"];
+  "auto" -> "z-offen" [label="unklar"];
+  "bescheid" -> "z-zahlen" [label="nein"];
+  "bescheid" -> "z-offen" [label="unklar"];
+}

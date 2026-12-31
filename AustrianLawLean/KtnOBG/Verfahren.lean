@@ -58,7 +58,7 @@ vom 22. März bis 30. April 2020, rechnet das Modell ein frühestes und ein spä
 * Erstreckungsantrag (§ 7 Abs 2): verfahrenseinleitender Antrag, § 2 Abs 1 Z 1 (nicht eingerechnet); die bewilligte Dauer ist
   höchstens fünf Jahre (§ 7 Abs 1), ein früherer Beginn wird nicht angenommen.
 * Übernahme (§ 10 Abs 2): nach § 1 Abs 1 neu ab 1. Mai 2020, wenn die Frist in einem anhängigen Verfahren läuft.
-* Untersagungsfrist (§ 9 Abs 5 über § 5 Abs 2): § 2 Abs 1 Z 2 verlängert Entscheidungsfristen, § 1 Abs 1 lässt sie neu laufen.
+* Untersagungsfrist (§ 9 Abs 5 über § 5 Abs 2): § 2 Abs 1 Z 2 rechnet die Zeit nicht ein und verlängert Entscheidungsfristen, § 1 Abs 1 lässt sie neu laufen.
 
 ## Geltungsbeginn
 
@@ -508,13 +508,13 @@ example : nachVerordnungDarfBeginnen .anstrich true ⟨2027, 1, 4⟩ none none �
     nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none (some ⟨2020, 3, 20⟩) ⟨2020, 4, 20⟩ = some .ja := by
   decide +kernel
 
-/-- Die Ränder des Frühjahrs 2020: Die Untersagungsfrist zur Anzeige vom 10. März bleibt bis 29. Mai 2020 offen, die zur
-Anzeige vom 28. April bis 23. Juni; eine Feststellung am letzten Tag der Frist (7. April) macht die Antwort sicher. Eine Frist
+/-- Die Ränder des Frühjahrs 2020: Die Untersagungsfrist zur Anzeige vom 10. März bleibt bis 15. Juni 2020 offen, die zur
+Anzeige vom 28. April bis 25. Juni; eine Feststellung am letzten Tag der Frist (7. April) macht die Antwort sicher. Eine Frist
 zur Untersagung wird durch eine verspätete Feststellung nach Ablauf nicht zum Ja. -/
-example : nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 5, 29⟩ = some .offen ∧
-    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 5, 30⟩ = some .ja ∧
-    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 4, 28⟩ none none ⟨2020, 6, 23⟩ = some .offen ∧
-    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 4, 28⟩ none none ⟨2020, 6, 24⟩ = some .ja ∧
+example : nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 6, 15⟩ = some .offen ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 6, 16⟩ = some .ja ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 4, 28⟩ none none ⟨2020, 6, 25⟩ = some .offen ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 4, 28⟩ none none ⟨2020, 6, 26⟩ = some .ja ∧
     nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none (some ⟨2020, 4, 7⟩) ⟨2020, 4, 20⟩ = some .ja ∧
     nachVerordnungDarfBeginnen .anstrich true ⟨2027, 1, 4⟩ (some ⟨2027, 1, 18⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩
       = some .nein := by decide +kernel

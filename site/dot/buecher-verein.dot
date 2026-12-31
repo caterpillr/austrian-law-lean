@@ -1,0 +1,26 @@
+digraph "Verein: Welche Rechnung?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Verein: Welche Rechnung?"; labelloc=t; fontname="Helvetica";
+  "gross" [label="Zwei Jahre\nhintereinander je mehr\nals 3 Millionen Euro\ngewöhnliche\nEinnahmen (oder je\nAusgaben), oder je mehr\nals 1 Million Euro\nPublikumsspenden?", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.erweitert", tooltip="Zwei Jahre hintereinander je mehr als 3 Millionen Euro gewöhnliche Einnahmen (oder je Ausgaben), oder je mehr als 1 Million Euro Publikumsspenden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#dbe9f7"];
+  "grossf" [label="Galt das früher schon,\nohne seither zwei Jahre\nin Folge nicht mehr\nüberschritten zu sein?", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.pflichtBleibt", tooltip="Galt das früher schon, ohne seither zwei Jahre in Folge nicht mehr überschritten zu sein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#f2f2f2"];
+  "mio" [label="Zwei Jahre\nhintereinander je mehr\nals 1 Million Euro\ngewöhnliche Einnahmen\n(oder je Ausgaben)?", URL="docs/AustrianLawLean/VerG/Aufbewahrung.html#AustrianLawLean.VerG.Aufbewahrung.grosserVerein", tooltip="Zwei Jahre hintereinander je mehr als 1 Million Euro gewöhnliche Einnahmen (oder je Ausgaben)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#f2f2f2"];
+  "miof" [label="Galt das früher schon,\nohne seither zwei Jahre\nin Folge nicht mehr\nüberschritten zu sein?", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.pflichtBleibt", tooltip="Galt das früher schon, ohne seither zwei Jahre in Folge nicht mehr überschritten zu sein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#f2f2f2"];
+  "b-erweitert" [label="Erweiterter\nJahresabschluss binnen\n5 Monaten und Prüfung\ndurch einen\nAbschlussprüfer.", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.erweitert", tooltip="Erweiterter Jahresabschluss binnen 5 Monaten und Prüfung durch einen Abschlussprüfer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ja-verein" [label="Jahresabschluss mit\nBilanz und Gewinn- und\nVerlustrechnung, ab dem\nfolgenden Rechnungsjahr,\nbinnen 5 Monaten.", URL="docs/AustrianLawLean/VerG/Aufbewahrung.html#AustrianLawLean.VerG.Aufbewahrung.grosserVerein", tooltip="Jahresabschluss mit Bilanz und Gewinn- und Verlustrechnung, ab dem folgenden Rechnungsjahr, binnen 5 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ear" [label="Einnahmen und Ausgaben\naufrechnen, mit\nVermögensübersicht,\ninnerhalb von 5 Monaten\nnach Ende des\nRechnungsjahres.", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.erstellungsfristMonate", tooltip="Einnahmen und Ausgaben aufrechnen, mit Vermögensübersicht, innerhalb von 5 Monaten nach Ende des Rechnungsjahres.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-vereinoffen" [label="Offen: Klären Sie die\nZahlen und fragen Sie\neine Beratung. Bis dahin\nden strengeren Abschluss\nvorbereiten.", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.erweitert", tooltip="Offen: Klären Sie die Zahlen und fragen Sie eine Beratung. Bis dahin den strengeren Abschluss vorbereiten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#d0d0d0", peripheries=2];
+  "gross" -> "b-erweitert" [label="ja"];
+  "gross" -> "grossf" [label="nein"];
+  "grossf" -> "b-erweitert" [label="ja"];
+  "grossf" -> "mio" [label="nein"];
+  "mio" -> "b-ja-verein" [label="ja"];
+  "mio" -> "miof" [label="nein"];
+  "miof" -> "b-ja-verein" [label="ja"];
+  "miof" -> "b-ear" [label="nein"];
+  "miof" -> "b-vereinoffen" [label="unklar"];
+  "mio" -> "b-vereinoffen" [label="unklar"];
+  "grossf" -> "b-vereinoffen" [label="unklar"];
+  "gross" -> "b-vereinoffen" [label="unklar"];
+}

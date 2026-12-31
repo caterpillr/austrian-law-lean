@@ -12,6 +12,8 @@ Salzburg Art 13 `LSB12014064`, Art 34 `LSB40029495`, Art 35 `LSB40019530`; Steie
 Art 15 `LVB40000050`, Art 41 `LVB40000023`; Wien § 10 `LWI40005604`, § 34 `LWI40005628`, § 113 `LWI40005749`, § 114
 `LWI40005750`, § 132 `LWI40005781`.
 
+LGBl. Nr. 142/2026 ändert Art 13 Abs 2 und 3 L-VG (Wahlkreise) ab 1. Jänner 2027; Abs 1 (36 Mitglieder) bleibt.
+
 ## Bundesrecht
 
 * **Art 101 Abs 3 B-VG:** „Die Landesregierung besteht aus dem Landeshauptmann, der erforderlichen Zahl von Stellvertretern und

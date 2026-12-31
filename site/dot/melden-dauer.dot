@@ -1,0 +1,17 @@
+digraph "Bild 4: Ausnahmen: Dauer und Entgelt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4: Ausnahmen: Dauer und Entgelt"; labelloc=t; fontname="Helvetica";
+  "zwei" [label="Bleiben Sie länger als zwei\nMonate?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hoechstensZweiMonate", tooltip="Bleiben Sie länger als zwei Monate?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#dbe9f7"];
+  "ent" [label="Zahlen Sie etwas für die\nUnterkunft?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Zahlen Sie etwas für die Unterkunft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#f2f2f2"];
+  "pflicht" [label="Anmelden: binnen\ndrei Tagen nach dem\nEinzug beim Meldeamt,\nmit Unterschrift des\nUnterkunftgebers.\nEnde an Sa, So oder\nFeiertag: besser vorher.\nStrafe bis 726 Euro,\nwieder bis 2180 Euro.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Anmelden: binnen drei Tagen nach dem Einzug beim Meldeamt, mit Unterschrift des Unterkunftgebers. Ende an Sa, So oder Feiertag: besser vorher. Strafe bis 726 Euro, wieder bis 2180 Euro.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#d0d0d0", peripheries=2];
+  "frei2" [label="Nicht zu melden:\nhöchstens zwei Monate\nunentgeltlich. Sobald klar\nist, dass Sie länger bleiben:\nbinnen drei Tagen anmelden.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hoechstensZweiMonate", tooltip="Nicht zu melden: höchstens zwei Monate unentgeltlich. Sobald klar ist, dass Sie länger bleiben: binnen drei Tagen anmelden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "entoffen" [label="Offen: Ob ein Beitrag\nschon Entgelt ist, ist\noffen. Vorsorglich binnen\ndrei Tagen anmelden.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Offen: Ob ein Beitrag schon Entgelt ist, ist offen. Vorsorglich binnen drei Tagen anmelden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "zwei" -> "pflicht" [label="ja"];
+  "zwei" -> "ent" [label="nein"];
+  "ent" -> "pflicht" [label="ja"];
+  "ent" -> "frei2" [label="nein"];
+  "ent" -> "entoffen" [label="unklar"];
+  "zwei" -> "pflicht" [label="unklar"];
+}

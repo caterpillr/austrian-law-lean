@@ -1,0 +1,567 @@
+{
+  "gesetzesnummer": "20001744",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40221519",
+      "hash": "sha256:3fbf31c0e36cd81d0d37cafd22bb1686886e4812dbb8fd6bf7b54915c1fd15f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ],
+      "historisch": [
+        "NOR40027455"
+      ],
+      "notiz": "Fassung 2020 vor § 14 Abs 4 (Pandemie), Wortlaut des Abs 2 gleich"
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40027456",
+      "hash": "sha256:5434f704819ea2d711d366d15f977e0b94bdd316b970347002311de4e230bd4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40221520",
+      "hash": "sha256:69f28d9c59c2721fc82838d46707a9578220448cba0cf17817c039a33c8e01e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Ruhen.lean",
+        "site/fristen.md"
+      ],
+      "historisch": [
+        "NOR40027467"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40027470",
+      "hash": "sha256:9ff7b35f0774f6721430c185efa149c98dd02e520bd6509aea5b44106602d9e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40027492",
+      "hash": "sha256:c4e48a794dad933c3ac4f4f75debac14fe2f4700af8299431dfcf72226a1b757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean",
+        "AustrianLawLean/SanG/Ruhen.lean",
+        "site/fristen.md"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40027494",
+      "hash": "sha256:4803716fad08d5591fe067fcaf1680b1057dab9d35858e449e13af72dbba4821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40027495",
+      "hash": "sha256:0821257095cf3a0b6735cf1b24baf95c61bc21d9c01037546628d1c2d26e818b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean"
+      ],
+      "notiz": "nur Kopfzitat (Abs 2), nicht umgesetzt"
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40253491",
+      "hash": "sha256:18be7a9c0890e18f19173a8429c51c1a888619914d1c12b8a76439c8405688c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SanG/Berufsberechtigung.lean",
+        "AustrianLawLean/SanG/Kompetenzen.lean",
+        "AustrianLawLean/SanG/Ruhen.lean"
+      ],
+      "notiz": "nur Abs 9 Satz 3 (Fristen) berücksichtigt"
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40078487",
+      "hash": "sha256:41c040e7f1d6deed05d373e8adee1fed04e09cb66af511809137a8dda5d07d76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR40027468"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40078488",
+      "hash": "sha256:85071e885bb7c520fa93b0e3f943f4046ab143252933f70a9dbedd22693c93f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR40027469"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40027477",
+      "hash": "sha256:cab1d5e61e6e5d79c70861b5fb8598af785bf79f6f01b3802a01a21ee3ef2bf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40027479",
+      "hash": "sha256:4ca72547f305d3e4c386d28aa806cd57b41abf8c43e4a07393c576810451202a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40027482",
+      "hash": "sha256:6e923233bdc06765969d98a4f974888aa2245285fd8c7749f3986d397ab24510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40027471",
+      "hash": "sha256:26d986565661899ab39791847488ebd201cb9dae81d3ff522bc89de951619d01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40027473",
+      "hash": "sha256:b447696cd983dff8eb7295cd8222a5ec506ade5fed9591ae00814a2b2935ac75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40027475",
+      "hash": "sha256:54376e1fcefa85d94d67d3ee12eea3ecebd531cdab7780302fd418200ee19af2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40027476",
+      "hash": "sha256:9fd177e70233a7ded04a86a3af424e70a91a2c7cba67e53defd0af551c1ecb87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40027480",
+      "hash": "sha256:fd07b34a920ef64a3971e1a91a2938eea2b8134cd75c5059fe5055f5bb8ff631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40027481",
+      "hash": "sha256:0adf47c3e0c0b03233286dcee80dd3a414fb7f16c12a164a3f2f962e0d6cf18e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40027483",
+      "hash": "sha256:f97be687d7ad383d7e6955363ba446ab0cca4cf46cabddc33e70a28c2aeb95bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40221521",
+      "hash": "sha256:c05fd49ad843466cf69c2ea1e48396318a5e1a890049ddddd39d65af9f69595e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ],
+      "historisch": [
+        "NOR40027484"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40027485",
+      "hash": "sha256:5111491298db35717231a7b6774aa546b0d2fd09867768f85086da4cd8e9bb62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40027488",
+      "hash": "sha256:e78c3555b5fa66e69187edc64fde02cdae40a122c92b8a4d15959ef104ae1907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Umfang.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40253490",
+      "hash": "sha256:6b01650e29d30cd6ef984a6816f9db02245cf298db4cd73335dd3351c6659148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40027451",
+      "hash": "sha256:6b38ea3241b0090a018c0708852bea4862cbbc139a89e9c01cf772de4d6082a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40027452",
+      "hash": "sha256:b175df352662d3809f73173562390d08e30b19ddd24a2272cbd923f8db72882d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40027453",
+      "hash": "sha256:0f697e2d4768a1628a8b4a5889da9b067d11a9611d725bbee8d4b07671f8fd2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40027464",
+      "hash": "sha256:e9c50e4fefb2b58fe4eccdf7b2b2b83fa274c17d668f0e99b2ccf3de4a39d241",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40204912",
+      "hash": "sha256:3efb661f252327a33e627576bc1b0cc1c3611db374b83976034191a131d5db09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Ruhen.lean"
+      ],
+      "historisch": [
+        "NOR40078484"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40204913",
+      "hash": "sha256:578eeddba170b8a31e4907c90360b81d743b063fd0677c1955216d24f5abb651",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40150029",
+      "hash": "sha256:f4cccf5b6b9182f2825667d0324e3657267df6fd33037564b7a73c5159fcbb33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40027446",
+      "hash": "sha256:31aebdb9452842dc7dd37263f14e6c7f2b2f4e2a275be8acbb3d842ebcfe14cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40218018",
+      "hash": "sha256:16256a2c044d97468d272675a80fc03ac7c45842188d9f0ed881c1c054d1a0e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40218017",
+      "hash": "sha256:ce9965facea2d78395169dabde28925a2f2df93d5dd88e8b93654006a72e7e5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40027448",
+      "hash": "sha256:d7491a1289dd55434364318eab44d6a57442799d23985fc37a7ff58a896a4f7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40027501",
+      "hash": "sha256:deb66a158c7129edc329ecb4cadd185a40ef809d03662f57c92d14650cffb7da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SanG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40179793",
+      "hash": "sha256:b354291030b3cbe52e2419696d374b163668e74b5c8531cbd88fb9818aaae318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40231551",
+      "hash": "sha256:c56d46ad3f09724b26112440482f906bd85cec332c18ee9c8d8d4e8642494e2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40097369",
+      "hash": "sha256:802ed7f2fc4b8ecde03671ca72a85e1c53484f46115436e5987e0ab0aa89229e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40161802",
+      "hash": "sha256:49f44fe3b23aa5187a2e8ef43d78af022a9356a6151299d01f1281ea1f8d857c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40027462",
+      "hash": "sha256:5fb89f33bfe275d7aee622365789f0c71065c514c38ed5c1e54d1ce96235a34d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Nostrifikation.lean"
+      ]
+    }
+  ]
+}

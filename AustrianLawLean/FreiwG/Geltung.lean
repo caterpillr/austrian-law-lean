@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Inkrafttreten, befristete Sätze und Übergang (§ 46 FreiwG)
 
 Freiwilligengesetz (FreiwG), BGBl. I Nr. 17/2012, Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am
-25. Dezember 2026, CC BY 4.0. § 46 (`NOR40280200`).
+30. Dezember 2026, CC BY 4.0. § 46 (`NOR40282482`, mit Abs 19 aus BGBl. I Nr. 126/2026: §§ 7, 7a, 8, 11, 21, 27, 27a und 39 in dieser
+Fassung seit 1. Jänner 2027).
 
 Zitate:
 * **§ 46 Abs 1 FreiwG:** „Dieses Bundesgesetz tritt mit 1. Juni 2012 in Kraft.“

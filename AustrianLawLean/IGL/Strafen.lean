@@ -3,8 +3,11 @@ import AustrianLawLean.VStG.Strafverfahren
 /-!
 # Immissionsschutzgesetz – Luft: Verwaltungsstrafen (§ 30 IG-L)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 30 (`NOR40208922`). Eine kundgemachte künftige Fassung ab 1. Jänner 2027 gibt es nicht
-(Abfrage mit `--datum 2031-01-01`); beide Fassungen sind gleich. Beträge in Cent.
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 30 (`NOR40208922`). Beträge in Cent. Diese Fassung ist die letzte.
+
+**Außer Kraft seit 29. Dezember 2026.** Das Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, kundgemacht am 28. Dezember 2026) ist seit dem Tag nach der Kundmachung in Kraft. Dieses Modul gilt für Sachverhalte bis 28. Dezember 2026 und bleibt für diese Zeit von Bedeutung. Das neue Recht samt Übergang rechnen `IGL2027.Grenzwerte`, `IGL2027.Plaene`, `IGL2027.Massnahmen`, `IGL2027.Genehmigung`, `IGL2027.Strafen` und `IGL2027.Rechtsschutz` (RIS-Nummer 20013372). Wortlaut laut Kundmachung:
+* **§ 54 Abs 1 IG-L 2027:** *Dieses Bundesgesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.* **Abs 2 Z 1:** außer Kraft treten *Art. I und Art. VII des Bundesgesetzes […] (Immissionsschutzgesetz – Luft, IG-L), BGBl. I Nr. 115/1997, in der Fassung BGBl. I Nr. 73/2018, unbeschadet § 55 Abs. 4*.
+* Geltung als Datum: `IGL.Grenzwerte.altesRechtGilt`.
 
 Zitate:
 * **§ 30 Abs 1 Z 1 IG-L (Einleitung und Z 1):** „Sofern die Tat nicht den Tatbestand einer mit gerichtlicher Strafe bedrohten Handlung bildet, begeht eine Verwaltungsübertretung und ist zu bestrafen 1. mit Geldstrafe bis zu 36 340 Euro, wer einen gemäß § 13a Abs. 2 erteilten Auftrag nicht oder nicht fristgerecht befolgt oder eine Anlage gemäß § 21a Abs. 1 oder eine Anlage gemäß einer Verordnung nach § 21 ohne Genehmigung errichtet oder eine wesentliche Änderung vornimmt;“

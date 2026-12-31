@@ -1,0 +1,210 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000418",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017155",
+      "hash": "sha256:4f57a2ecc04ce28f35ba90bd678c0354e34a892f0d92fa24dad3a098563d4be0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LWI40007413"
+      ]
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017156",
+      "hash": "sha256:938e55feadee6c639ef2ba1df7bbce9a49d5832552cb58bc9ea0efdaff876c3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Bescheinigung.lean",
+        "AustrianLawLean/WrPSMG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LWI40010729"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40017159",
+      "hash": "sha256:c0b83ba20f10fd1066875dca5ce8fc3f084e0b91376ccc58785ee95b75307f87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LWI40007418"
+      ],
+      "notiz": "Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017163",
+      "hash": "sha256:fb1b574829aca3940d3cbec0afccaab59fc7bd58cbefe52f910b5ffd1f957a1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Strafen.lean"
+      ],
+      "historisch": [
+        "LWI40010731"
+      ],
+      "notiz": "Abs 1 bis 4; Fassung seit 14. 12. 2024"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40018439",
+      "hash": "sha256:0e1ff33906705099cb604c0834084eb3e22d224a72b8d52dde5fe2d6bc7ecd7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Aufzeichnungen.lean"
+      ],
+      "historisch": [
+        "LWI40007416",
+        "LWI40017157"
+      ],
+      "notiz": "Abs 2; Fassung seit 10. 11. 2026, davor LWI40017157"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "LWI40007423",
+      "hash": "sha256:d4a1c0a74d3dedfd0fdc075ac4ba29fba5bf851e7386107968b7feabf29fc174",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Bescheinigung.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9c",
+      "dokumentnummer": "LWI40007424",
+      "hash": "sha256:7ab7b824dd8424f081d8cd500560dd7b84e95f930cddd094af07d9cca9882de9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Bescheinigung.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9e",
+      "dokumentnummer": "LWI40017162",
+      "hash": "sha256:93bc690ddf8ade318fffbe4146e075637db6aa27147080372fd13f7f51026fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Bescheinigung.lean"
+      ],
+      "historisch": [
+        "LWI40007426",
+        "LWI40010730"
+      ],
+      "notiz": "Abs 2, 3, 5, 7, 8; Fassung seit 14. 12. 2024"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10c",
+      "dokumentnummer": "LWI40007431",
+      "hash": "sha256:532047b450273a84a198fe494813a93827a4c0309a875dab177820a2b3d88a35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Massnahmen.lean"
+      ],
+      "notiz": "Abs 3 und 4"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "LWI40007430",
+      "hash": "sha256:0f07c569bcd53fcbbe36b24cbc0a9e0a7393f13f43d358c442e00e38ea5dacb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Aufzeichnungen.lean"
+      ],
+      "notiz": "Abs 1 Z 3 und Abs 3 (Aufbewahrung)"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10d",
+      "dokumentnummer": "LWI40007432",
+      "hash": "sha256:7d00ae8546a4f019cc077dfa7c922b516ee8c0fc08f8bb49a7a995cfb03fc417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Massnahmen.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10e",
+      "dokumentnummer": "LWI40007433",
+      "hash": "sha256:1dddc23378f2482d0a3bbc31f8ec73ea496080d0c054db285040954385e45e34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Massnahmen.lean"
+      ],
+      "notiz": "Abs 1"
+    }
+  ]
+}

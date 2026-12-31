@@ -91,11 +91,11 @@ Erwerbe zusammenzurechnen sind, sagt der Text nicht.
 ## Nicht modelliert
 
 * § 5 Abs 1 Satz 2 (Inhalt der Mitteilung). Ob der Vorsitzende nach Abs 2 Satz 1 absieht, ist Ermessen.
-* § 1 Abs 3 (Erwerbe, die ganz ausgenommen sind): wird als nicht vorliegend vorausgesetzt.
+* § 1 Abs 3 (Erwerbe, die ganz ausgenommen sind): wird als nicht vorliegend vorausgesetzt (`OoeGVG.Ausnahmen.nichtAusgenommen`).
 * Welche Ausnahmen von der Genehmigungspflicht (§ 4 Abs 1) bei Anteilen sinngemäß passen (§ 4 Abs 8 letzter Satz):
   Eingabe. § 5 Abs 5 nimmt nur von Bekanntmachung und Untersagung aus.
 * § 4 Abs 4a (welche natürliche Person die Voraussetzungen erfüllen muss) und die Verordnung nach § 4 Abs 7.
-* § 2 Abs 5 bis 8 (Wohnsitz, Angehörige, Lebensgefährten) im Einzelnen: die Angehörigeneigenschaft ist Eingabe.
+* § 2 Abs 5 (Wohnsitz). Angehörige und Lebensgefährten sind hier Eingabe (§ 2 Abs 7 und 8: `OoeGVG.Ausnahmen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

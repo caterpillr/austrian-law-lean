@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000258",
+  "indizes": [
+    "05 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeGemVerbG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000258",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LOO40019480",
+      "hash": "sha256:8c29a9444844663738263050ab7ee56fa67ef8baa862b4a51f849aaf7291948f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeGemVerbG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "OoeGemVerbG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000258",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40019474",
+      "hash": "sha256:885531b3453fcc26f961973b867de074564c44b74ebd364f17119d42eb9bf461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeGemVerbG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "OoeGemVerbG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000258",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40019475",
+      "hash": "sha256:4155c952e127391db8d66e7f02b3034ebc05bfd27efdc8198872f1153b0f6640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeGemVerbG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "OoeGemVerbG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000258",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40019936",
+      "hash": "sha256:0dca8e058b19be21e85e1e0ae0afa298ca7f164418cbf5407607d32d84553e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeGemVerbG/Organe.lean"
+      ]
+    }
+  ]
+}

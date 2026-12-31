@@ -21,13 +21,23 @@ import AustrianLawLean.ABGB.Uferbefestigung
 import AustrianLawLean.ABGB.ErsitzungDreissigJahre
 import AustrianLawLean.ABGB.BessererKaeufer
 import AustrianLawLean.KSchG.Heimvertrag
+import AustrianLawLean.EStG.Veranlagungsverfahren
+import AustrianLawLean.EStG.Absetzbetraege
+import AustrianLawLean.EStG.Belastung
+import AustrianLawLean.EStG.LohnsteuerkarteVerweise
+import AustrianLawLean.EStG.Gewinnfreibetrag
+import AustrianLawLean.EStG.Pauschalierung
+import AustrianLawLean.EStG.Einkunftsarten
+import AustrianLawLean.EStG.Kapitalertraege
+import AustrianLawLean.EStG.Tarifstellen
+import AustrianLawLean.EStG.LohnsteuerBesondere
 
 /-!
 # Register der Befunde: bestehende Befunde der Bibliothek als Aussagen einer Befundart
 
 Dieses Modul ist wie die Dateien unter `Fragen/` eine Anwendung: Es importiert Module, ändert keines und definiert keine Rechtsregel. Zu jedem Eintrag steht ein Satz in der Form der
 jeweiligen Art aus `Grundlagen.Befund`, **bewiesen aus den Sätzen des Moduls, das den Befund trägt** (nicht neu gerechnet, wo das Modul schon einen Satz hat), und ein `Befund.Eintrag`
-(Art, Titel, Normen mit Dokumentnummer, Modul, Name des belegenden Satzes, Meldung von Offenes Recht). Die Liste `register` hat dreiundzwanzig Einträge. Dass ein Eintrag „formal belegt“ ist, heißt wörtlich:
+(Art, Titel, Normen mit Dokumentnummer, Modul, Name des belegenden Satzes, Meldung von Offenes Recht). Die Liste `register` hat 41 Einträge. Dass ein Eintrag „formal belegt“ ist, heißt wörtlich:
 `belegte` enthält ihn zusammen mit dem Beweis seiner Aussage (`Grundlagen.Befund.BelegterEintrag`, `register_belegt`).
 
 Dieses Modul zitiert keine Norm im Wortlaut; die Wortlaute stehen in den Köpfen der genannten Module (jeweils mit Dokumentnummer, hier in den Einträgen). Rechtsprechung: siehe dort.
@@ -39,7 +49,7 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 
 | Art | Titel (kurz) | Satz hier | gestützt auf | Offenes Recht |
 |---|---|---|---|---|
-| Mehrdeutigkeit | Vignette: „ab dem 1. Dezember 2026 berechtigen“ | `befund_vignette` | `BStMG.Vignette.lesarten_weichen_ab_gdw` | nein |
+| Mehrdeutigkeit | Vignette: „ab dem 1. Dezember 2026 […] berechtigen“ | `befund_vignette` | `BStMG.Vignette.lesarten_weichen_ab_gdw` | nein |
 | Mehrdeutigkeit | KSchG § 3 Abs 1: „zwölf Monaten und 14 Tagen“ | `befund_kschg3` | `KSchG.Ruecktritt.reihenfolge_weicht_ab` | Befund 1 |
 | Mehrdeutigkeit | ZustG § 26 Abs 2: Werktag mit oder ohne Samstag | `befund_zustg26` | `ZustG.Zustellung.zustellungOhneNachweis` | Befund 2 |
 | Mehrdeutigkeit | ZustG § 10 Abs 1: Zustellfiktion bei Sonntag, Samstag, Feiertag | `befund_zustg10` | `ZustG.Uebersendung.ohne_avg33_gdw` | Befund 3 |
@@ -57,14 +67,32 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 | Mehrdeutigkeit | ABGB § 1468: „und“ und „oder wenn“ der dreißigjährigen Ersitzung | `befund_abgb1468` | `ABGB.ErsitzungDreissigJahre.lesarten_weichen_ab_gdw` | Befund 13 |
 | Mehrdeutigkeit | ABGB § 1084 Satz 2: „bey dem Kaufe auf die Probe angenommene Zeitraum“ seit der Neufassung des § 1082 | `befund_abgb1084` | `ABGB.BessererKaeufer.lesarten_zeit_weichen_ab_gdw` | Befund 14 |
 | Mehrdeutigkeit | KSchG § 27g Abs 1: Kaution bei Sozialhilfe, 300 Euro anstelle oder zusätzlich zum Monatsentgelt | `befund_kschg27g` | `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw` | Befund 15 |
+| Mehrdeutigkeit | EStG § 45 Abs 1: 300-Euro-Grenze vor oder nach dem Abrunden | `befund_estg45` | `EStG.Veranlagungsverfahren.vorauszahlung_lesarten_weichen_ab_gdw` | Befund 16 |
+| Mehrdeutigkeit | EStG § 33 Abs 7 lit b: Partnergrenze bei mehreren Kindern | `befund_estg33abs7` | `EStG.Absetzbetraege.kindermehr_partner_lesarten_weichen_ab_gdw` | Befund 17 |
+| Mehrdeutigkeit | EStG § 35 Abs 1: Pflegegeld einer anderen Person | `befund_estg35` | `EStG.Belastung.freibetrag_lesarten_weichen_ab_gdw` | Befund 18 |
+| Toter Verweis | EStG § 10 Abs 5: „Abs. 7 Z 2“ | `befund_estg10` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 19 |
+| Mehrdeutigkeit | EStG § 11 Abs 1 Z 2: angebrochene Monate | `befund_estg11` | `EStG.Gewinnfreibetrag.ifb_monate_lesarten_weichen_ab_gdw` | Befund 20 |
+| Mehrdeutigkeit | EStG § 17 Abs 3a Z 5: Gleichstand im Mischbetrieb | `befund_estg17` | `EStG.Pauschalierung.mischbetrieb_lesarten_weichen_ab_gdw` | Befund 21 |
+| Mehrdeutigkeit | EStG § 22 Z 1 lit a: Stipendien, Freigrenze oder Freibetrag | `befund_estg22` | `EStG.Einkunftsarten.stipendium_lesarten_weichen_ab_gdw` | Befund 22 |
+| Mehrdeutigkeit | EStG § 27 Abs 7: Deckel von 15 000 Euro | `befund_estg27` | `EStG.Kapitalertraege.mifi_lesarten_weichen_ab_gdw` | Befund 23 |
+| Mehrdeutigkeit | EStG § 33a: Restvolumen der kalten Progression | `befund_estg33a` | `EStG.Tarifstellen.restVolumen_lesarten_weichen_ab_gdw` | Befund 24 |
+| Toter Verweis | EStG § 54 Abs 2: Umrechnung in § 66 Abs 1 | `befund_estg54` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 25 |
+| Toter Verweis | EStG § 49 Abs 1: § 48 Abs 3 | `befund_estg49` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 26 |
+| Toter Verweis | EStG § 57 Abs 4: § 62 Abs 1 | `befund_estg57` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 27 |
+| Toter Verweis | EStG § 58: § 57 Abs 4 BAO | `befund_estg58` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 28 |
+| Toter Verweis | EStG § 72 Abs 2: aufgehobenes Recht | `befund_estg72` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 29 |
+| Toter Verweis | EStG § 73 Abs 2: § 62 Abs 2 | `befund_estg73` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 30 |
+| Toter Verweis | EStG § 74: § 48 Abs 3 und § 57 Abs 4 BAO | `befund_estg74` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 31 |
+| Toter Verweis | EStG § 75 Abs 1: Umrechnung in § 66 Abs 1 | `befund_estg75` | `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer` | Befund 32 |
+| Mehrdeutigkeit | EStG § 69 Abs 3: „20% der Lohnsteuer“ | `befund_estg69` | `EStG.LohnsteuerBesondere.heeres_lesarten_weichen_ab_gdw` | Befund 33 |
 | Widerspruch (zwischen Kollisionsregeln, je für sich angewandt) | Kollisionsregeln (lex posterior, lex specialis, lex superior) | `befund_kollisionsregeln` | `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` | nein |
 | Toter Verweis (teilweise) | EPG § 19 Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3 | `befund_epg_verweis` | `EPG.Begruendung.fassung_nach_begruendung` | nein |
 | Schwellenfehler | WerbeAbgG: Freigrenze 10 000 Euro, Sprung bei der Abgabe | `befund_werbeabgabe` | `WerbeAbgG.Abgabe.sprung_an_der_grenze` | nein |
 | Lücke | WTBG § 127 Abs 3: genau 25 000 Euro | `befund_wtbg_luecke` | `WTBG.Disziplinar.ersatz_luecke_25000` | nein |
 | Leerlauf | BezG § 26 Abs 3 Z 2: Untergrenze 48 %, ohne Kürzung nie wirksam | `befund_bezg_untergrenze` | `BezugeG.Ruhebezug.untergrenze_ohne_wirkung` | nein |
 
-„Offenes Recht: Befund 1 bis 15“ sind die fünfzehn Befunde, die die Plattform bis 14. 12. 2026 unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/15`); alle fünfzehn sind Mehrdeutigkeiten. Die ersten acht: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
-§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: „eine Zustellfiktion, keine Frist“), fünf weitere (§ 13 ZustG: wer Empfänger ist; § 19 Abs 3 StGB: Rundung; § 73 Abs 3 AVG: Einlangenstag; § 33 Abs 2 StGB: Reichweite von „vorsätzliche“; § 25 ZustG: Tag der Zustellung).
+‚Offenes Recht: Befund 1 bis 33‘ sind die Befunde, die die Plattform bis 28. 12. 2026 unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/33`); Befund 1 bis 15 sind Mehrdeutigkeiten. Die ersten acht: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
+§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: ‚eine Zustellfiktion, keine Frist‘), fünf weitere (§ 13 ZustG: wer Empfänger ist; § 19 Abs 3 StGB: Rundung; § 73 Abs 3 AVG: Einlangenstag; § 33 Abs 2 StGB: Reichweite von „vorsätzliche“; § 25 ZustG: Tag der Zustellung).
 Die Zuordnung ist nachgesehen (Befund 1 bis 3 über die öffentliche API am 10. 12. 2026, Befund 4 bis 8 anhand der Rohdaten vom 14. 12. 2026). Bei Befund 3 nimmt Offenes Recht als zweite Lesart § 903 ABGB, nicht § 33 AVG; im Ergebnis ist das hier die Lesart `sonntagFeiertag`
 (siehe `ZustG.Uebersendung`), deshalb belegt `befund_zustg10` beide Abweichungen.
 Unser Befund zu § 26 ZustG steht seit 5. 12. 2026 im Modul (Issue 5), der zu § 3 KSchG seit 10. 12. 2026, der zu § 10 ZustG ist neu (`ZustG.Uebersendung`); die Module zu Befund 4 bis 8 (`ZustG.Empfaenger`, `StGB.Ersatzfreiheitsstrafe`, `AVG.Entscheidungsfrist`,
@@ -74,13 +102,15 @@ Befund 9 (OGH 11 Os 154/17g) und Befund 12 (OGH 1 Ob 31/79 mit § 41 Abs 3 WRG) 
 für die kumulative Lesart, bei 11 und 13 ist eine Lesart besser gestützt, aber ohne Entscheidung zur Satzstruktur.
 Zu Befund 14 und 15 (`ABGB.BessererKaeufer`, `KSchG.Heimvertrag`) gilt dasselbe, beide sind im Wortlaut offen und ohne Entscheidung: Bei Befund 14 sagen die Materialien zum HaRÄG nichts zu § 1084 (der Verweis wurde nicht angepasst, die Vermutung läuft nach Lesart B leer);
 bei Befund 15 stützen die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) Lesart B etwas besser, äußern sich aber nicht zum Entgelt unter 300 Euro. Die Lesarten unterscheiden sich in beiden Fällen nur in einem engen Bereich.
+Befund 16 bis 33 (alle zum EStG 1988, abgerufen am 28. Dezember 2026) wurden selbst am RIS-Text, an der Richtlinienebene und in Stichproben an der Rechtsprechung geprüft; die Lesarten stehen als Funktionen in den genannten Modulen.
+Bei Befund 25 und 32 kommen wir zu einem anderen Ergebnis als Offenes Recht (Verweis auf eine ausgewechselte Regel statt Mehrdeutigkeit); Befund 24 halten wir nur für teilweise berechtigt. Die §§ 49 bis 75, die Befund 25 bis 32 betreffen, werden für Lohnzahlungszeiträume ab 1994 nicht mehr angewendet (§ 127 Abs 1 EStG).
 
 ## Befunde
 
-* **Achtzehn von dreiundzwanzig Einträgen sind Mehrdeutigkeiten** (`register_arten`): sieben betreffen Fristen, Stichtage, Werktage und Zustelltage, eine die Reihenfolge zweier Rechenschritte (BezG), eine die Rundung (StGB § 19), eine die Reichweite eines Beiworts (StGB § 33),
-  eine die Person des Adressaten (ZustG § 13), fünf die Bedeutung von „oder“, „und“ und der Aufzählung (StGB § 50, ABGB § 219, § 345, § 413, § 1468), eine den Zeitraum einer Vermutung nach geänderter Verweisung (ABGB § 1084) und eine, ob ein Betrag an die Stelle einer Grenze tritt oder zu ihr hinzukommt (KSchG § 27g). Alle fünfzehn Meldungen von Offenes Recht sind Mehrdeutigkeiten.
+* **27 von 41 Einträgen sind Mehrdeutigkeiten** (`register_arten`): sieben betreffen Fristen, Stichtage, Werktage und Zustelltage, eine die Reihenfolge zweier Rechenschritte (BezG), eine die Rundung (StGB § 19), eine die Reichweite eines Beiworts (StGB § 33),
+  eine die Person des Adressaten (ZustG § 13), fünf die Bedeutung von „oder“, „und“ und der Aufzählung (StGB § 50, ABGB § 219, § 345, § 413, § 1468), eine den Zeitraum einer Vermutung nach geänderter Verweisung (ABGB § 1084) und eine, ob ein Betrag an die Stelle einer Grenze tritt oder zu ihr hinzukommt (KSchG § 27g). Dazu kommen aus dem EStG 1988: Grenzen und Deckel (§ 45, § 27 Abs 7, § 33 Abs 7), Personen (§ 35), Monate (§ 11), Gleichstand (§ 17), Freigrenze oder Freibetrag (§ 22), Volumen (§ 33a) und ein Wortlautfehler (§ 69 Abs 3).
 * **Die Sätze der Register stützen sich auf Sätze der Module** (`register_belegt`): Es gibt keinen Eintrag ohne Beweis, weil `BelegterEintrag` den Beweis als Feld trägt.
-* **Fünfzehn Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`).
+* **33 Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`): 24 führen wir als Mehrdeutigkeit, 9 als Verweis ins Leere.
 * **Zu Redundanz und Zirkelverweis gibt es keinen Eintrag:** Im Lesestand fand sich kein Modulsatz in dieser Form (`VoBG.Eintragung.laender_alternative_ueberfluessig` ist eine Redundanz nur unter Annahmen über die Zahlen, kein Satz
   über das geltende Recht). Das heißt nicht, dass es keinen Befund dieser Art gibt.
 
@@ -94,7 +124,7 @@ bei Befund 15 stützen die Materialien (Justizausschussbericht 377 BlgNR XXII. G
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Register: einundzwanzig Befunde der Bibliothek als Aussagen einer Befundart, mit Beweis aus den Modulsätzen | `register`, `register_belegt`, `register_arten`, `befund_vignette`, `befund_kschg3`, `befund_zustg26`, `befund_zustg10`, `befund_kollisionsregeln`, `befund_epg_verweis`, `befund_werbeabgabe`, `befund_zustg13`, `befund_stgb19`, `befund_avg73`, `befund_stgb33`, `befund_zustg25`, `befund_stgb50`, `befund_abgb219`, `befund_abgb345`, `befund_abgb413`, `befund_abgb1468`
+-- Modultabelle: Register: 41 Befunde der Bibliothek als Aussagen einer Befundart, mit Beweis aus den Modulsätzen | `register`, `register_belegt`, `register_arten`, `befund_vignette`, `befund_kschg3`, `befund_zustg26`, `befund_zustg10`, `befund_kollisionsregeln`, `befund_epg_verweis`, `befund_werbeabgabe`, `befund_zustg13`, `befund_stgb19`, `befund_avg73`, `befund_stgb33`, `befund_zustg25`, `befund_stgb50`, `befund_abgb219`, `befund_abgb345`, `befund_abgb413`, `befund_abgb1468`, `befund_estg45`, `befund_estg35`, `befund_estg49`, `befund_estg69`
 
 namespace AustrianLawLean.Befunde.Register
 
@@ -103,7 +133,7 @@ open AustrianLawLean.Grundlagen.Befund
 /-! ## Mehrdeutigkeiten -/
 
 /-- Befund (Mehrdeutigkeit, § 11 Abs 2 Satz 2 BStMG, § 12 Abs 5 letzter Satz BStMG): Die Lesarten `wortlaut` und `beginn` der Formel „ab dem 1. Dezember 2026 zur Benützung der Mautstrecken berechtigen“ gehen
-    für die Frage „ist eine Klebevignette zulässig?“ verschieden aus, etwa für die Jahresvignette 2026. *Ausgewiesen:* Der Satz folgt aus `BStMG.Vignette.lesarten_weichen_ab_gdw`; der Befund steckt dort. -/
+    für die Frage ‚ist eine Klebevignette zulässig?‘ verschieden aus, etwa für die Jahresvignette 2026. *Ausgewiesen:* Der Satz folgt aus `BStMG.Vignette.lesarten_weichen_ab_gdw`; der Befund steckt dort. -/
 theorem befund_vignette :
     Mehrdeutigkeit (fun v : BStMG.Vignette.Vignette => v.klebevignetteZulaessig .wortlaut)
       (fun v => v.klebevignetteZulaessig .beginn) :=
@@ -261,12 +291,115 @@ theorem befund_abgb1084 :
       (fun f => ABGB.BessererKaeufer.zeitende1084L .leerlauf none f) :=
   ⟨some ⟨2027, 3, 14⟩, by decide⟩
 
-/-- Befund (Mehrdeutigkeit, § 27g Abs 1 Satz 1 KSchG; Offenes Recht Befund 15): Bei Sozialhilfe und einem Monatsentgelt von 200 Euro ist die Höchstgrenze der Kaution nach der Lesart „Monatsentgelt und 300 Euro“ 200 Euro, nach der Lesart „nur 300 Euro“ 300 Euro.
-    *Ausgewiesen:* folgt aus `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw`; eine Entscheidung fand sich nicht, die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) stützen „nur 300 Euro“ etwas besser, ohne den Fall zu nennen. -/
+/-- Befund (Mehrdeutigkeit, § 27g Abs 1 Satz 1 KSchG; Offenes Recht Befund 15): Bei Sozialhilfe und einem Monatsentgelt von 200 Euro ist die Höchstgrenze der Kaution nach der Lesart ‚Monatsentgelt und 300 Euro‘ 200 Euro, nach der Lesart ‚nur 300 Euro‘ 300 Euro.
+    *Ausgewiesen:* folgt aus `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw`; eine Entscheidung fand sich nicht, die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) stützen ‚nur 300 Euro‘ etwas besser, ohne den Fall zu nennen. -/
 theorem befund_kschg27g :
     Mehrdeutigkeit (fun e : Nat => KSchG.Heimvertrag.kautionHoechstL .monatsentgeltUndGrenze true e)
       (fun e => KSchG.Heimvertrag.kautionHoechstL .nurGrenze true e) :=
   ⟨20000, by decide⟩
+
+/-! ## EStG 1988: Offenes Recht Befund 16 bis 33 -/
+
+/-- Befund (Mehrdeutigkeit, § 45 Abs 1 EStG; Offenes Recht Befund 16): Ein ungerundeter Jahresbetrag von 300,0088 Euro wird nach der Lesart „vor dem Abrunden“ mit 300 Euro, nach „nach dem Abrunden“ mit
+    null festgesetzt. *Ausgewiesen:* folgt aus `EStG.Veranlagungsverfahren.vorauszahlung_lesarten_fall`. -/
+theorem befund_estg45 :
+    Mehrdeutigkeit (EStG.Veranlagungsverfahren.vorauszahlungLesartVorAbrunden 28847)
+      (EStG.Veranlagungsverfahren.vorauszahlungLesartNachAbrunden 28847) := by
+  refine ⟨4, fun h => ?_⟩
+  rw [EStG.Veranlagungsverfahren.vorauszahlung_lesarten_fall.1, EStG.Veranlagungsverfahren.vorauszahlung_lesarten_fall.2] at h
+  exact absurd h (by decide)
+
+/-- Befund (Mehrdeutigkeit, § 33 Abs 7 lit b EStG; Offenes Recht Befund 17): Bei zwei Kindern und 900 Euro Steuer des Partners besteht nach der festen 700-Euro-Grenze kein Anspruch, nach der vervielfachten Grenze
+    schon. *Ausgewiesen:* folgt aus `EStG.Absetzbetraege.kindermehr_partner_beispiele`. -/
+theorem befund_estg33abs7 :
+    Mehrdeutigkeit EStG.Absetzbetraege.kindermehrPartnerUnterGrenzeFest (EStG.Absetzbetraege.kindermehrPartnerUnterGrenzeVervielfacht 2) := by
+  refine ⟨90000, fun h => ?_⟩
+  have h' := EStG.Absetzbetraege.kindermehr_partner_beispiele
+  rw [h'.1, h'.2.1] at h
+  exact absurd h (by decide)
+
+/-- Befund (Mehrdeutigkeit, § 35 Abs 1 EStG; Offenes Recht Befund 18): Bezieht nur eine andere Person Pflegegeld, gibt die Lesart „Gesamt“ keinen Freibetrag, die Lesart „je Person“ schon (Grad 60 Prozent).
+    *Ausgewiesen:* folgt aus `EStG.Belastung.freibetrag_lesarten_weichen_ab_gdw`. -/
+theorem befund_estg35 :
+    Mehrdeutigkeit (EStG.Belastung.freibetragLesartGesamtCent 60 false) (fun _ : Bool => EStG.Belastung.freibetragLesartPersonCent 60 false) :=
+  ⟨true, (EStG.Belastung.freibetrag_lesarten_weichen_ab_gdw 60 false true).2 (by decide)⟩
+
+/-- Befund (Verweis ins Leere, § 10 Abs 5 Z 2 und 3 EStG, gültig bis 31. Dezember 2026; Offenes Recht Befund 19): „Abs. 7 Z 2“, Abs 7 hat seit 2023 keine Ziffern. *Ausgewiesen:* folgt aus
+    `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer`. -/
+theorem befund_estg10 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p10abs7z2 :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .p10abs7z2
+
+/-- Befund (Mehrdeutigkeit, § 11 Abs 1 Z 2 EStG; Offenes Recht Befund 20): Sechs volle Monate und 15 Tage sind sieben oder sechs Monate. *Ausgewiesen:* folgt aus
+    `EStG.Gewinnfreibetrag.ifb_monate_lesarten_weichen_ab_gdw`. -/
+theorem befund_estg11 :
+    Mehrdeutigkeit (EStG.Gewinnfreibetrag.ifbMonate true 6) (EStG.Gewinnfreibetrag.ifbMonate false 6) :=
+  ⟨15, (EStG.Gewinnfreibetrag.ifb_monate_lesarten_weichen_ab_gdw 6 15).2 (by decide)⟩
+
+/-- Befund (Mehrdeutigkeit, § 17 Abs 3a Z 5 EStG; Offenes Recht Befund 21): Bei gleich hohen Betriebseinnahmen kann 45 oder 20 Prozent gelten. *Ausgewiesen:* folgt aus
+    `EStG.Pauschalierung.mischbetrieb_lesarten_weichen_ab_gdw`. -/
+theorem befund_estg17 :
+    Mehrdeutigkeit (EStG.Pauschalierung.massgeblichBeiGleichstand false 2000000) (EStG.Pauschalierung.massgeblichBeiGleichstand true 2000000) :=
+  ⟨2000000, (EStG.Pauschalierung.mischbetrieb_lesarten_weichen_ab_gdw 2000000 2000000).2 rfl⟩
+
+/-- Befund (Mehrdeutigkeit, § 22 Z 1 lit a EStG; Offenes Recht Befund 22): Die Studienbeihilfe als Freigrenze oder Freibetrag. *Ausgewiesen:* folgt aus
+    `EStG.Einkunftsarten.stipendium_lesarten_weichen_ab_gdw`. -/
+theorem befund_estg22 :
+    Mehrdeutigkeit (fun s => EStG.Einkunftsarten.stipendiumEinkommensersatzCent .freigrenze s 1000000)
+      (fun s => EStG.Einkunftsarten.stipendiumEinkommensersatzCent .freibetrag s 1000000) :=
+  ⟨1200000, (EStG.Einkunftsarten.stipendium_lesarten_weichen_ab_gdw 1200000 1000000).2 (by decide)⟩
+
+/-- Befund (Mehrdeutigkeit, § 27 Abs 7 EStG; Offenes Recht Befund 23): Die 15 000 Euro begrenzen die Ausschüttung oder den steuerfreien Betrag. *Ausgewiesen:* folgt aus
+    `EStG.Kapitalertraege.mifi_lesarten_weichen_ab_gdw`. -/
+theorem befund_estg27 :
+    Mehrdeutigkeit EStG.Kapitalertraege.mifiFreiAusschuettungGedeckeltCent EStG.Kapitalertraege.mifiFreiBetragGedeckeltCent :=
+  ⟨2500000, (EStG.Kapitalertraege.mifi_lesarten_weichen_ab_gdw 2500000).2 (by decide)⟩
+
+/-- Befund (Mehrdeutigkeit, § 33a Abs 2 und Abs 6 Z 1 lit c EStG; Offenes Recht Befund 24): Das Restvolumen mit oder ohne den Höchststeuersatz-Grenzbetrag. *Ausgewiesen:* folgt aus
+    `EStG.Tarifstellen.restVolumen_lesarten_weichen_ab_gdw`. -/
+theorem befund_estg33a :
+    Mehrdeutigkeit (fun d : Int => EStG.Tarifstellen.restVolumen false d 90 89) (fun d => EStG.Tarifstellen.restVolumen true d 90 89) :=
+  ⟨100, (EStG.Tarifstellen.restVolumen_lesarten_weichen_ab_gdw 100 90 89).2 (by decide)⟩
+
+/-- Befund (Verweis ins Leere, § 54 Abs 2 EStG; Offenes Recht Befund 25; nicht mehr angewendet): Die Umrechnung steht nicht mehr in § 66 Abs 1. *Ausgewiesen:* folgt aus
+    `EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer`. -/
+theorem befund_estg54 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p66abs1Umrechnung :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .p66abs1Umrechnung
+
+/-- Befund (Verweis ins Leere, § 49 Abs 1 EStG; Offenes Recht Befund 26; nicht mehr angewendet): § 48 hat keinen Abs 3 mehr. *Ausgewiesen:* folgt aus `verweis_teilweise_leer`. -/
+theorem befund_estg49 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p48abs3 :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .p48abs3
+
+/-- Befund (Verweis ins Leere, § 57 Abs 4 EStG; Offenes Recht Befund 27; nicht mehr angewendet): § 62 hat keinen Abs 1. -/
+theorem befund_estg57 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p62abs1 :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .p62abs1
+
+/-- Befund (Verweis ins Leere, § 58 Abs 1 und 3 EStG; Offenes Recht Befund 28; nicht mehr angewendet): § 57 BAO hat keinen Abs 4. -/
+theorem befund_estg58 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .bao57abs4 :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .bao57abs4
+
+/-- Befund (Verweis ins Leere, § 72 Abs 2 EStG; Offenes Recht Befund 29; nicht mehr angewendet): § 57 Abs 2 Z 3 lit b ist aufgehoben (der Verweis auf § 57 Abs 4 BAO steht bei Befund 28). -/
+theorem befund_estg72 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p57litb :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .p57litb
+
+/-- Befund (Verweis ins Leere, § 73 Abs 2 EStG; Offenes Recht Befund 30; nicht mehr angewendet): § 62 hat keinen Abs 2. -/
+theorem befund_estg73 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p62abs2 :=
+  EStG.LohnsteuerkarteVerweise.verweis_teilweise_leer .p62abs2
+
+/-- Befund (Verweis ins Leere, § 74 Abs 2 und 5 EStG; Offenes Recht Befund 31; nicht mehr angewendet): § 48 Abs 3 und § 57 Abs 4 BAO bestehen beide nicht mehr. -/
+theorem befund_estg74 :
+    TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p48abs3 ∧ TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .bao57abs4 :=
+  ⟨befund_estg49, befund_estg58⟩
+
+/-- Befund (Verweis ins Leere, § 75 Abs 1 EStG; Offenes Recht Befund 32; nicht mehr angewendet): Wie Befund 25, die Umrechnung steht nicht mehr in § 66 Abs 1. -/
+theorem befund_estg75 : TeilweiseLeer EStG.LohnsteuerkarteVerweise.besteht .p66abs1Umrechnung :=
+  befund_estg54
+
+/-- Befund (Mehrdeutigkeit, § 69 Abs 3 Satz 1 EStG; Offenes Recht Befund 33): „20% der Lohnsteuer“: 20 % des Überschusses oder 20 % der Tarifsteuer. *Ausgewiesen:* folgt aus
+    `EStG.LohnsteuerBesondere.heeres_lesarten`. -/
+theorem befund_estg69 :
+    Mehrdeutigkeit (fun _ : Unit => EStG.LohnsteuerBesondere.heeresEinbehaltLesartA 12000 1)
+      (fun _ => EStG.LohnsteuerBesondere.heeresEinbehaltLesartB 3000) :=
+  ⟨(), EStG.LohnsteuerBesondere.heeres_lesarten.2.2.2.2⟩
 
 /-! ## Widerspruch: zwei Kollisionsregeln -/
 
@@ -367,7 +500,7 @@ def ersatzdauer : Rechtsregel Nat Nat := fun cent =>
   | .nichtGeregelt => none
 
 /-- Befund (Lücke, § 127 Abs 3 Satz 4 WTBG 2017): Erfasst sind Geldbußen im erhöhten Rahmen bei schwerem Schaden (§ 127 Abs 2: 2 000 bis 30 000 Euro, `WTBG.Disziplinar.geldbusseImRahmen`); für genau 25 000 Euro nennt das Gesetz
-    keine Dauer. Die Staffel „unter 20 000“, „ab 20 000 jedoch unter 25 000“, „über 25 000 Euro“ lässt diesen einen Betrag aus. *Ausgewiesen:* folgt aus `WTBG.Disziplinar.ersatz_luecke_25000`. -/
+    keine Dauer. Die Staffel „unter 20 000 Euro“, „ab 20 000 Euro jedoch unter 25 000 Euro“, „über 25 000 Euro“ lässt diesen einen Betrag aus. *Ausgewiesen:* folgt aus `WTBG.Disziplinar.ersatz_luecke_25000`. -/
 theorem befund_wtbg_luecke :
     Luecke [ersatzdauer] (fun cent => WTBG.Disziplinar.geldbusseImRahmen .sonstiges true cent = true) := by
   refine ⟨2500000, by decide, ?_⟩
@@ -399,8 +532,8 @@ theorem befund_bezg_untergrenze : Leerlauf untergrenzeRegel := by
 
 /-- Die belegten Einträge: Eintrag, Aussage und Beweis. -/
 def belegte : List BelegterEintrag :=
-  [ ⟨{ art := .mehrdeutigkeit, titel := "Vignette: „ab dem 1. Dezember 2026 zur Benützung berechtigen“ wörtlich oder als Beginn der Gültigkeit",
-       normen := ["BStMG § 11 (NOR40272738)", "BStMG § 12 (NOR40272739)"], modul := "BStMG.Vignette",
+  [ ⟨{ art := .mehrdeutigkeit, titel := "Vignette: „ab dem 1. Dezember 2026 zur Benützung […] berechtigen“ wörtlich oder als Beginn der Gültigkeit",
+       normen := ["BStMG § 11 (NOR40272738)", "BStMG § 12 (NOR40282979)"], modul := "BStMG.Vignette",
        satz := "AustrianLawLean.Befunde.Register.befund_vignette", offenesRecht := none }, _, befund_vignette⟩,
     ⟨{ art := .mehrdeutigkeit, titel := "KSchG § 3 Abs 1: „zwölf Monaten und 14 Tagen“, erst die Monate oder erst die Tage",
        normen := ["KSchG § 3 (NOR40204682)"], modul := "KSchG.Ruecktritt",
@@ -453,6 +586,60 @@ def belegte : List BelegterEintrag :=
     ⟨{ art := .mehrdeutigkeit, titel := "KSchG § 27g Abs 1: Kaution bei Sozialhilfe, 300 Euro an Stelle des Monatsentgelts oder zusätzlich zu ihm",
        normen := ["KSchG § 27g (NOR40050347)"], modul := "KSchG.Heimvertrag",
        satz := "AustrianLawLean.Befunde.Register.befund_kschg27g", offenesRecht := some "https://offenesrecht.at/#/code/befund/15" }, _, befund_kschg27g⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 45 Abs 1: 300-Euro-Grenze vor oder nach dem Abrunden",
+       normen := ["EStG 1988 § 45 Abs 1 (NOR40174045)"], modul := "AustrianLawLean/EStG/Veranlagungsverfahren.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg45", offenesRecht := some "https://offenesrecht.at/#/code/befund/16" }, _, befund_estg45⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 33 Abs 7 lit b: Partnergrenze des Kindermehrbetrags bei mehreren Kindern",
+       normen := ["EStG 1988 § 33 Abs 7 (NOR40279893)"], modul := "AustrianLawLean/EStG/Absetzbetraege.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg33abs7", offenesRecht := some "https://offenesrecht.at/#/code/befund/17" }, _, befund_estg33abs7⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 35 Abs 1: Pflegegeld einer anderen Person und Freibetrag",
+       normen := ["EStG 1988 § 35 Abs 1 (NOR40274878)"], modul := "AustrianLawLean/EStG/Belastung.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg35", offenesRecht := some "https://offenesrecht.at/#/code/befund/18" }, _, befund_estg35⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 10 Abs 5 verweist auf Abs 7 Z 2",
+       normen := ["EStG 1988 § 10 Abs 5 und 7 (NOR40279887)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg10", offenesRecht := some "https://offenesrecht.at/#/code/befund/19" }, _, befund_estg10⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 11 Abs 1 Z 2: angebrochene Monate im Rumpfwirtschaftsjahr",
+       normen := ["EStG 1988 § 11 Abs 1 Z 2 (NOR40254893)"], modul := "AustrianLawLean/EStG/Gewinnfreibetrag.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg11", offenesRecht := some "https://offenesrecht.at/#/code/befund/20" }, _, befund_estg11⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 17 Abs 3a Z 5: Gleichstand im Mischbetrieb",
+       normen := ["EStG 1988 § 17 Abs 3a Z 5 (NOR40279889)"], modul := "AustrianLawLean/EStG/Pauschalierung.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg17", offenesRecht := some "https://offenesrecht.at/#/code/befund/21" }, _, befund_estg17⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 22 Z 1 lit a: Stipendien, Freigrenze oder Freibetrag",
+       normen := ["EStG 1988 § 22 Z 1 (NOR40254896)"], modul := "AustrianLawLean/EStG/Einkunftsarten.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg22", offenesRecht := some "https://offenesrecht.at/#/code/befund/22" }, _, befund_estg22⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 27 Abs 7: Deckel von 15 000 Euro",
+       normen := ["EStG 1988 § 27 Abs 7 (NOR40278425)"], modul := "AustrianLawLean/EStG/Kapitalertraege.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg27", offenesRecht := some "https://offenesrecht.at/#/code/befund/23" }, _, befund_estg27⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 33a: Höchststeuersatz-Grenzbetrag im Volumen der kalten Progression",
+       normen := ["EStG 1988 § 33a Abs 2 und 6 (NOR40247560)"], modul := "AustrianLawLean/EStG/Tarifstellen.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg33a", offenesRecht := some "https://offenesrecht.at/#/code/befund/24" }, _, befund_estg33a⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 54 Abs 2 verweist auf die frühere Umrechnung in § 66 Abs 1",
+       normen := ["EStG 1988 § 54 Abs 2 (NOR12049949)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg54", offenesRecht := some "https://offenesrecht.at/#/code/befund/25" }, _, befund_estg54⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 49 Abs 1 verweist auf § 48 Abs 3",
+       normen := ["EStG 1988 § 49 Abs 1 (NOR12051431)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg49", offenesRecht := some "https://offenesrecht.at/#/code/befund/26" }, _, befund_estg49⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 57 Abs 4 verweist auf § 62 Abs 1",
+       normen := ["EStG 1988 § 57 Abs 4 (NOR12056912)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg57", offenesRecht := some "https://offenesrecht.at/#/code/befund/27" }, _, befund_estg57⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 58 Abs 1 und 3 verweisen auf § 57 Abs 4 BAO",
+       normen := ["EStG 1988 § 58 Abs 1 und 3 (NOR12051435)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg58", offenesRecht := some "https://offenesrecht.at/#/code/befund/28" }, _, befund_estg58⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 72 Abs 2 verweist auf aufgehobenes und entfallenes Recht",
+       normen := ["EStG 1988 § 72 Abs 2 (NOR12051440)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg72", offenesRecht := some "https://offenesrecht.at/#/code/befund/29" }, _, befund_estg72⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 73 Abs 2 verweist auf § 62 Abs 2",
+       normen := ["EStG 1988 § 73 Abs 2 (NOR12052255)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg73", offenesRecht := some "https://offenesrecht.at/#/code/befund/30" }, _, befund_estg73⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 74 verweist auf § 48 Abs 3 und § 57 Abs 4 BAO",
+       normen := ["EStG 1988 § 74 Abs 2 und 5 (NOR12050395)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg74", offenesRecht := some "https://offenesrecht.at/#/code/befund/31" }, _, befund_estg74⟩,
+  ⟨{ art := .toterVerweis, titel := "EStG § 75 Abs 1 verweist auf die frühere Umrechnung in § 66 Abs 1",
+       normen := ["EStG 1988 § 75 Abs 1 (NOR12049977)"], modul := "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg75", offenesRecht := some "https://offenesrecht.at/#/code/befund/32" }, _, befund_estg75⟩,
+  ⟨{ art := .mehrdeutigkeit, titel := "EStG § 69 Abs 3: 20 % der Lohnsteuer",
+       normen := ["EStG 1988 § 69 Abs 3 (NOR40254910)"], modul := "AustrianLawLean/EStG/LohnsteuerBesondere.lean",
+       satz := "AustrianLawLean.Befunde.Register.befund_estg69", offenesRecht := some "https://offenesrecht.at/#/code/befund/33" }, _, befund_estg69⟩,
     ⟨{ art := .widerspruch, titel := "Kollisionsregeln, je für sich angewandt: lex posterior gegen lex specialis, lex superior gegen lex posterior (Widerspruch zwischen Metaregeln, nicht zwischen Normen)",
        normen := ["ABGB § 9 (NOR12017699)", "B-VG Art 44 (NOR40045767)"], modul := "Grundlagen.Stufenbau",
        satz := "AustrianLawLean.Befunde.Register.befund_kollisionsregeln", offenesRecht := none }, _, befund_kollisionsregeln⟩,
@@ -475,14 +662,14 @@ def register : List Eintrag := belegte.map (·.eintrag)
 /-- **Satz:** Jeder Eintrag des Registers ist belegt: Seine Aussage ist bewiesen. Das ist wörtlich das, was „formal belegt“ bei Offenes Recht heißt, hier mit dem Beweis als Feld des Eintrags. (*Ausgewiesen:* Entfaltung von `BelegterEintrag`.) -/
 theorem register_belegt : ∀ b ∈ belegte, b.aussage := fun b _ => b.beleg
 
-/-- Das Register hat dreiundzwanzig Einträge. -/
-theorem register_laenge : register.length = 23 := by decide
+/-- Das Register hat 41 Einträge. -/
+theorem register_laenge : register.length = 41 := by decide
 
-/-- Die Arten im Register: achtzehn Mehrdeutigkeiten, je ein Widerspruch, toter Verweis, Schwellenfehler, eine Lücke und ein Leerlauf; Redundanz und Zirkelverweis kommen nicht vor. -/
+/-- Die Arten im Register: 27 Mehrdeutigkeiten, 10 tote Verweise, je ein Widerspruch, ein Schwellenfehler, eine Lücke und ein Leerlauf; Redundanz und Zirkelverweis kommen nicht vor. -/
 theorem register_arten :
-    (register.filter (·.art == .mehrdeutigkeit)).length = 18 ∧
+    (register.filter (·.art == .mehrdeutigkeit)).length = 27 ∧
     (register.filter (·.art == .widerspruch)).length = 1 ∧
-    (register.filter (·.art == .toterVerweis)).length = 1 ∧
+    (register.filter (·.art == .toterVerweis)).length = 10 ∧
     (register.filter (·.art == .schwellenfehler)).length = 1 ∧
     (register.filter (·.art == .luecke)).length = 1 ∧
     (register.filter (·.art == .leerlauf)).length = 1 ∧
@@ -490,10 +677,12 @@ theorem register_arten :
     (register.filter (·.art == .zirkelverweis)).length = 0 := by
   decide
 
-/-- Fünfzehn Einträge hat Offenes Recht unabhängig gemeldet (Befunde 1 bis 8 vom 10. 12. 2026, Befunde 9 bis 15 danach); alle fünfzehn sind Mehrdeutigkeiten. -/
+/-- 33 Einträge hat Offenes Recht unabhängig gemeldet (Stand 28. 12. 2026); hier sind 24 davon Mehrdeutigkeiten und 9 Verweise ins Leere (Offenes Recht selbst zählt 26 und 7: Befund 25 und 32 führt es als
+    Mehrdeutigkeit, nach der alten Fassung von § 66 Abs 1 sind es Verweise auf eine ausgewechselte Regel). -/
 theorem register_offenes_recht :
-    (register.filter (·.offenesRecht.isSome)).length = 15 ∧
-    (register.filter (·.offenesRecht.isSome)).all (·.art == .mehrdeutigkeit) = true := by
+    (register.filter (·.offenesRecht.isSome)).length = 33 ∧
+    (register.filter (fun e => e.offenesRecht.isSome && e.art == .mehrdeutigkeit)).length = 24 ∧
+    (register.filter (fun e => e.offenesRecht.isSome && e.art == .toterVerweis)).length = 9 := by
   decide
 
 /-- Die Einträge zu Befund 14 und 15 von Offenes Recht nennen genau die Normen, auf die sich ihre Module stützen (bei Befund 14 auch die Fassung von § 1082 bis 2006, deren Wortlaut die Lesart A und B erst erklärt). -/

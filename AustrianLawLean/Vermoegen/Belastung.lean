@@ -285,7 +285,7 @@ def verkaufen (v : EStG.Immobilienertragsteuer.Veraeusserung) : List Posten :=
     Hauptwohnsitzbefreiung. -/
 def verkaufNachErbe (erloesCent akRechtsvorgaengerCent : Nat) : List Posten :=
   verkaufen
-    { privat := true, erloes := erloesCent, anschaffungskosten := akRechtsvorgaengerCent,
+    { privat := true, verkaufNach2026 := false, erloes := erloesCent, anschaffungskosten := akRechtsvorgaengerCent,
       hauptwohnsitz :=
         { eigenheimOderWohnung := true, durchgehendSeitAnschaffung := false, monateSeitAnschaffung := 0,
           laengsterDurchgehenderInLetzten10Jahren := 0, aufgegeben := true } }

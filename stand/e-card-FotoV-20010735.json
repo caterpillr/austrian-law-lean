@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20010735",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "e-card FotoV",
+      "gesetzesnummer": "20010735",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40216940",
+      "hash": "sha256:a4e3ef8655fac23bfefee1f867ec57cc69a5858e86eb9b42809a44793de85e6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    },
+    {
+      "kurz": "e-card FotoV",
+      "gesetzesnummer": "20010735",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40221652",
+      "hash": "sha256:3323401255a1294ff45ab934a10b9b6a5e7e3c394711047f3e1ed882b2119757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    }
+  ]
+}

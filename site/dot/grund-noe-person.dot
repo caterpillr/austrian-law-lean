@@ -1,0 +1,25 @@
+digraph "Niederösterreich: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Niederösterreich: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht gleich-\ngestellt? (EU, EWR, Staatsvertrag)", URL="docs/AustrianLawLean/NoeGVG/Auslaender.html#AustrianLawLean.NoeGVG.Auslaender.genehmigungNoetig", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) ausländisch und nicht gleich- gestellt? (EU, EWR, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40012347/LNO40012347.html", fillcolor="#dbe9f7"];
+  "agem" [label="Kaufen Sie gemeinsam mit Ehegatten oder\neingetragenem Partner, der Österreicher\noder gleichgestellt ist?", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.genehmigungsfrei18", tooltip="Kaufen Sie gemeinsam mit Ehegatten oder eingetragenem Partner, der Österreicher oder gleichgestellt ist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041042/LNO40041042.html", fillcolor="#f2f2f2"];
+  "afam" [label="Von Ehegatten oder eingetr. Partner nach\n10 Jahren, oder in gerader Linie oder von\nGeschwistern (Adoption seit über 10\nJahren)?", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.genehmigungsfrei18", tooltip="Von Ehegatten oder eingetr. Partner nach 10 Jahren, oder in gerader Linie oder von Geschwistern (Adoption seit über 10 Jahren)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041042/LNO40041042.html", fillcolor="#f2f2f2"];
+  "asch" [label="Binnen 2 Jahren nach Scheidung, zwischen\nden früheren Partnern, zur Aufteilung?", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.genehmigungsfrei18", tooltip="Binnen 2 Jahren nach Scheidung, zwischen den früheren Partnern, zur Aufteilung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041042/LNO40041042.html", fillcolor="#f2f2f2"];
+  "atrenn" [label="Geringwertiges Trennstück nach dem\nLiegenschaftsteilungsgesetz?", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.genehmigungsfrei18", tooltip="Geringwertiges Trennstück nach dem Liegenschaftsteilungsgesetz?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041042/LNO40041042.html", fillcolor="#f2f2f2"];
+  "weiter" [label="Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter im zweiten Bild: Ist es Land- oder Forstgrund?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig. Antrag binnen 3\nMonaten ab Vertrag bei der Landes-\nregierung. Bei Land- und Forstgrund\nbraucht es zusätzlich die Grundver-\nkehrsbehörde (zweites Bild).", URL="docs/AustrianLawLean/NoeGVG/Auslaender.html#AustrianLawLean.NoeGVG.Auslaender.genehmigungNoetig", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Landes- regierung. Bei Land- und Forstgrund braucht es zusätzlich die Grundver- kehrsbehörde (zweites Bild).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40012347/LNO40012347.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 3 Monaten ab\nVertrag, für Feld bei der Grundverkehrs-\nbehörde, als Ausländer bei der Landes-\nregierung. Frist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Antrag binnen 3 Monaten ab Vertrag, für Feld bei der Grundverkehrs- behörde, als Ausländer bei der Landes- regierung. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088270/LNO40088270.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "agem" [label="ja"];
+  "agem" -> "weiter" [label="ja"];
+  "agem" -> "afam" [label="nein"];
+  "afam" -> "weiter" [label="ja"];
+  "afam" -> "asch" [label="nein"];
+  "asch" -> "weiter" [label="ja"];
+  "asch" -> "atrenn" [label="nein"];
+  "atrenn" -> "weiter" [label="ja"];
+  "atrenn" -> "ausl-gen" [label="nein"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}

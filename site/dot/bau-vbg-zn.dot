@@ -1,0 +1,26 @@
+digraph "Zaun oder Mauer in Vorarlberg" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zaun oder Mauer in Vorarlberg"; labelloc=t; fontname="Helvetica";
+  "zn0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#dbe9f7"];
+  "zn1" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "zn2" [label="Hält es sicher keine Erde\nzurück (keine Stützmauer)?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Hält es sicher keine Erde zurück (keine Stützmauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "zn3" [label="Nicht an einer öffentlichen\nVerkehrsfläche?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Nicht an einer öffentlichen Verkehrsfläche?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "zn4" [label="Höhe über dem Nachbargrund\nhöchstens 1,80 m?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Höhe über dem Nachbargrund höchstens 1,80 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "zn-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045020/LVB40045020.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-anz" [label="Bauanzeige. Beginnen\nmit rechtskräftiger\nFreigabe, sonst 6\nWochen nach der\nvollständigen Anzeige\nohne Bescheid oder\nMitteilung.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Bauanzeige. Beginnen mit rechtskräftiger Freigabe, sonst 6 Wochen nach der vollständigen Anzeige ohne Bescheid oder Mitteilung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-anz2" [label="Bauanzeige. Beginnen\nmit rechtskräftiger\nFreigabe, sonst 6\nWochen nach der\nvollständigen Anzeige\nohne Bescheid oder\nMitteilung.\nBei Gefahr für viele\nMenschen Bewilligung.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Bauanzeige. Beginnen mit rechtskräftiger Freigabe, sonst 6 Wochen nach der vollständigen Anzeige ohne Bescheid oder Mitteilung. Bei Gefahr für viele Menschen Bewilligung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038701/LVB40038701.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn0" -> "zn1" [label="ja"];
+  "zn1" -> "zn2" [label="ja"];
+  "zn2" -> "zn3" [label="ja"];
+  "zn3" -> "zn4" [label="ja"];
+  "zn4" -> "zn-frei" [label="ja"];
+  "zn4" -> "zn-anz" [label="nein oder\nweiß nicht"];
+  "zn3" -> "zn-anz" [label="nein oder\nweiß nicht"];
+  "zn2" -> "zn-anz2" [label="nein oder\nweiß nicht"];
+  "zn1" -> "zn-bew" [label="nein oder\nweiß nicht"];
+  "zn0" -> "zn-offen" [label="nein oder\nweiß nicht"];
+}

@@ -5,6 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 7 (`NOR40189963`), § 8 (`NOR12055674`), § 9 (`NOR12053208`).
 
+Künftige Fassung (ab 1. Jänner 2027): § 7 `NOR40282577`.
+
 Zitate:
 * **§ 7 UStG 1994:**
   * § 7 Abs 1 Satz 1: „Eine Ausfuhrlieferung (§ 6 Abs. 1 Z 1) liegt vor, wenn“
@@ -14,6 +16,7 @@ Zitate:
   * § 7 Abs 1 Z 3 lit a: „der Abnehmer keinen Wohnsitz (Sitz) oder gewöhnlichen Aufenthalt im Gemeinschaftsgebiet hat,“
   * § 7 Abs 1 Z 3 lit b: „der Gegenstand der Lieferung vor Ablauf des dritten Kalendermonates, der auf den Monat der Lieferung folgt, ausgeführt wird und“
   * § 7 Abs 1 Z 3 lit c: „der Gesamtbetrag der Rechnung für die von einem Unternehmer an den Abnehmer gelieferten Gegenstände 75 Euro übersteigt.“
+  * § 7 Abs 1 Z 3 lit c idF BGBl. I Nr. 129/2026, für Umsätze nach dem 31. Dezember 2026 (§ 28 Abs 72 Z 1): „der Gesamtbetrag der Rechnung für die von einem Unternehmer an den Abnehmer gelieferten Gegenstände 100 Euro übersteigt.“
   * § 7 Abs 1 Schlussteil Satz 1: „Als Wohnsitz oder gewöhnlicher Aufenthalt gilt der Ort, der im Reisepaß oder sonstigen Grenzübertrittsdokument eingetragen ist.“
   * § 7 Abs 1 Schlussteil Satz 2: „Der Gegenstand der Lieferung kann durch Beauftragte vor der Ausfuhr bearbeitet oder verarbeitet worden sein.“
   * § 7 Abs 1 Schlussteil Satz 3: „Die vorstehenden Voraussetzungen müssen buchmäßig nachgewiesen sein.“
@@ -81,7 +84,7 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 ## Befunde
 
-* **Gepäckausfuhr: Rechnungsbetrag über 75 Euro und Ausfuhr bis zum Ablauf des dritten Folgemonats (`reisegepaeck_grenzen`):** 75,00 Euro genügen nicht, 75,01 Euro schon; die Ausfuhr am letzten Tag des dritten Kalendermonats nach der Lieferung ist noch rechtzeitig, am Tag danach nicht.
+* **Gepäckausfuhr: Rechnungsbetrag über 75 Euro (Lieferung ab 2027: über 100 Euro) und Ausfuhr bis zum Ablauf des dritten Folgemonats (`reisegepaeck_grenzen`):** 75,00 Euro genügen nicht, 75,01 Euro schon (Lieferung ab 2027: 100,00 Euro genügen nicht, 100,01 Euro schon); die Ausfuhr am letzten Tag des dritten Kalendermonats nach der Lieferung ist noch rechtzeitig, am Tag danach nicht.
 * **Ein Wohnsitz im Gemeinschaftsgebiet schließt die Gepäckausfuhr aus (`gemeinschaftswohnsitz_keine_ausfuhr`),** gleich wie hoch der Rechnungsbetrag ist.
 * **Ohne buchmäßigen Nachweis keine Ausfuhrlieferung (`ohne_buchnachweis_keine_ausfuhr`),** auch wenn die Ware das Land verlassen hat; die Bearbeitung durch Beauftragte vor der Ausfuhr ist unerheblich (`bearbeitung_unerheblich`).
 * **Ausrüstung und Versorgung von Beförderungsmitteln:** Im Reisegepäck nie Ausfuhrlieferung; bei Beförderung durch den Abnehmer nur an einen ausländischen Unternehmer für ein Beförderungsmittel seines Unternehmens (`ausruestung_nur_fuer_auslaendischen_unternehmer`).
@@ -94,6 +97,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 `tools/mutiere.py` (16. Dezember 2026, dieses Modul): 73 Mutanten, 69 gültig, 69 getötet, 0 überlebt, 4 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: `bearbeitung_unerheblich`, `weitere_bearbeitung_unerheblich` (Unerheblichkeitssätze, `rfl`).
+
+`tools/mutiere.py` (30. Dezember 2026, nur `gepaeckGrenzeCent`, `gepaeckVoraussetzungen`): 22 Mutanten, 22 gültig, 22 getötet.
 
 ## Nicht modelliert
 
@@ -151,8 +156,9 @@ theorem abnehmer_beispiele :
 
 /-! ## Ausfuhrlieferung (§ 7 Abs 1 und 3) -/
 
-/-- Grenzbetrag des Rechnungsbetrages bei Ausfuhr im Reisegepäck in Cent („75 Euro übersteigt“). -/
-def gepaeckGrenzeCent : Nat := 7500
+/-- Grenzbetrag des Rechnungsbetrages bei Ausfuhr im Reisegepäck in Cent, nach dem Tag der Lieferung: bis Ende 2026 75 Euro, ab 2027
+    100 Euro (§ 28 Abs 72 Z 1). -/
+def gepaeckGrenzeCent (lieferung : Datum) : Nat := if Datum.le ⟨2027, 1, 1⟩ lieferung then 10000 else 7500
 
 /-- Fortlaufende Monatszahl eines Datums (für den Vergleich von Kalendermonaten). -/
 def monatszahl (d : Datum) : Nat := d.jahr * 12 + d.monat
@@ -172,10 +178,10 @@ structure Reisegepaeck where
 
 /-- Abs 1 Z 3 lit a bis c: Bei Ausfuhr im persönlichen Reisegepäck liegt eine Ausfuhrlieferung nur vor, wenn der Abnehmer keinen Wohnsitz im
     Gemeinschaftsgebiet hat, der Gegenstand vor Ablauf des dritten Kalendermonates, der auf den Monat der Lieferung folgt, ausgeführt wird und der
-    Rechnungsbetrag 75 Euro übersteigt.
+    Rechnungsbetrag 75 Euro (Lieferung ab 2027: 100 Euro) übersteigt.
     @key p7/abs1/z3 -/
 def gepaeckVoraussetzungen (r : Reisegepaeck) : Bool :=
-  !r.wohnsitzInGemeinschaft && decide (monatszahl r.ausfuhr ≤ monatszahl r.lieferung + 3) && decide (gepaeckGrenzeCent < r.rechnungsbetragCent)
+  !r.wohnsitzInGemeinschaft && decide (monatszahl r.ausfuhr ≤ monatszahl r.lieferung + 3) && decide (gepaeckGrenzeCent r.lieferung < r.rechnungsbetragCent)
 
 /-- Eine Lieferung mit den Merkmalen des § 7 Abs 1 und 3. -/
 structure Lieferung where
@@ -257,6 +263,13 @@ theorem reisegepaeck_grenzen :
     gepaeckVoraussetzungen beispielGepaeck = true ∧ gepaeckVoraussetzungen { beispielGepaeck with rechnungsbetragCent := 7500 } = false ∧
     gepaeckVoraussetzungen { beispielGepaeck with ausfuhr := ⟨2026, 5, 1⟩ } = false ∧
     gepaeckVoraussetzungen { beispielGepaeck with ausfuhr := ⟨2026, 4, 1⟩ } = true := by decide
+
+/-- **Satz (Grenze ab 2027):** Für eine Lieferung am 31. Dezember 2026 genügen 75,01 Euro, für eine am 1. Jänner 2027 erst 100,01 Euro. -/
+theorem reisegepaeck_grenze_2027 :
+    gepaeckVoraussetzungen ⟨⟨2026, 12, 31⟩, ⟨2027, 1, 15⟩, false, 7501⟩ = true ∧
+    gepaeckVoraussetzungen ⟨⟨2027, 1, 1⟩, ⟨2027, 1, 15⟩, false, 7501⟩ = false ∧
+    gepaeckVoraussetzungen ⟨⟨2027, 1, 1⟩, ⟨2027, 1, 15⟩, false, 10000⟩ = false ∧
+    gepaeckVoraussetzungen ⟨⟨2027, 1, 1⟩, ⟨2027, 1, 15⟩, false, 10001⟩ = true := by decide
 
 /-- **Satz:** Mit Wohnsitz im Gemeinschaftsgebiet liegt bei Gepäckausfuhr keine Ausfuhrlieferung vor, gleich wie hoch der Betrag ist. -/
 theorem gemeinschaftswohnsitz_keine_ausfuhr (r : Reisegepaeck) (h : r.wohnsitzInGemeinschaft = true) :

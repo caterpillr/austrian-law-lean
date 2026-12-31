@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000045",
+  "indizes": [
+    "00 Landesverfassung, Landtag und Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "NOeLVwG",
+      "gesetzesnummer": "20000045",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40000480",
+      "hash": "sha256:a3c19fff6d4198a42cb5abb3f46f9350ca12493584a7efc39335a0b2f8cf3ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "NOeLVwG",
+      "gesetzesnummer": "20000045",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40000502",
+      "hash": "sha256:e8863af739d4b389409fef7e8abdd315ccc16059556cba583ee35e6cde2d6a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "NOeLVwG",
+      "gesetzesnummer": "20000045",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40000513",
+      "hash": "sha256:fdbbb0be00011dd60b081c974154a40d706e196e47a0bd97ae802938968aa216",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

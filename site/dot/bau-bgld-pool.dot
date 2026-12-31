@@ -1,0 +1,17 @@
+digraph "Schwimmbecken im Burgenland" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken im Burgenland"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#dbe9f7"];
+  "pool1" [label="Im Durchschnitt höchstens\n1,80 m tief?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Im Durchschnitt höchstens 1,80 m tief?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "pool2" [label="Höchstens 50 m² Wasserfläche?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Höchstens 50 m² Wasserfläche?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "pool-mit" [label="Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Schriftliche Mitteilung samt Unterlagen an die Baubehörde, mindestens 14 Tage vor Baubeginn. Nur wenn baupolizeiliche Interessen nicht wesentlich betroffen sind.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool1" [label="ja"];
+  "pool1" -> "pool2" [label="ja"];
+  "pool2" -> "pool-mit" [label="ja"];
+  "pool2" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool1" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool0" -> "pool-offen" [label="nein oder\nweiß nicht"];
+}

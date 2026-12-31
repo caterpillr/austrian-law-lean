@@ -63,7 +63,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/WrTanzG/Betrieb.lean",
-        "AustrianLawLean/WrTanzG/Bewilligung.lean"
+        "AustrianLawLean/WrTanzG/Bewilligung.lean",
+        "AustrianLawLean/WrTanzG/Erloeschen.lean"
       ]
     },
     {
@@ -91,6 +92,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean",
         "AustrianLawLean/WrTanzG/Betrieb.lean"
       ]
     },
@@ -105,7 +107,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/WrTanzG/Betrieb.lean"
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
+        "AustrianLawLean/WrTanzG/Erloeschen.lean"
       ]
     },
     {
@@ -119,7 +122,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/WrTanzG/Betrieb.lean"
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
+        "AustrianLawLean/WrTanzG/Erloeschen.lean"
       ]
     },
     {
@@ -133,7 +137,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/WrTanzG/Betrieb.lean"
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
+        "AustrianLawLean/WrTanzG/Erloeschen.lean"
       ]
     },
     {
@@ -147,7 +152,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/WrTanzG/Betrieb.lean"
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
+        "AustrianLawLean/WrTanzG/Erloeschen.lean"
       ]
     },
     {
@@ -190,6 +196,146 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40017100",
+      "hash": "sha256:66dfdfb78adc871ef2b8358b4746928a5305554c124e8bf8301dfc27dce8cbf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40017090",
+      "hash": "sha256:571119557a5a7b976ade5ef56d5972b07d97255d4fed3d528055a1342c6f8566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017092",
+      "hash": "sha256:2c7231d0e26cafcbfcfa34b2022358fac4f1d45466d4018542816d930cc9dfbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40017109",
+      "hash": "sha256:c963647a1f7cc12679672a83a3f3277621898c61c32781f6f8c3dd8efb551f62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017110",
+      "hash": "sha256:46b2409f7259ca8307b60ea00eba69375a9ba68eacf7821ef5855f63084d883a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40017112",
+      "hash": "sha256:c2adc61eee926e0f099f301c4269028260d79ae6dae2e8e4489568e07d0347eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40017113",
+      "hash": "sha256:01c9a60e54921a4b36232784717e0c1abd657c63a9224ab6d644c32824bd4123",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40017114",
+      "hash": "sha256:e800e4f44916cf029379d3609f419141a365426b5656f04cec692cef91fbab77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40017116",
+      "hash": "sha256:e875b762e4eac34bbb7ab6dc8eb0b8ac80655a1d8fd42697e737f910f4927dd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "land": "Wien",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40017117",
+      "hash": "sha256:ef8166cd16c9ae125a5cf35173bae07104fca203b976099ce2a468723fc98a68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Anerkennung.lean"
       ]
     }
   ]

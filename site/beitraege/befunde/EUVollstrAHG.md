@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Österreich: Nicht jede Forderung aus einem anderen EU-Staat wird hier eingetrieben.** Ersucht ein anderer EU-Staat um Vollstreckung von Abgaben, die insgesamt weniger als 1.500 Euro betragen, leistet Österreich diese Amtshilfe nicht, außer eine weitergehende Übereinkunft verpflichtet dazu. Auch Forderungen, die beim ersten Ersuchen älter als fünf Jahre sind, werden grundsätzlich nicht eingetrieben; bei Anfechtung oder Zahlungsaufschub beginnt diese Frist später.

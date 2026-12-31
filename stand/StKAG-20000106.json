@@ -16,10 +16,12 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
-        "AustrianLawLean/StKAG/Betrieb.lean"
+        "AustrianLawLean/StKAG/Betrieb.lean",
+        "AustrianLawLean/StKAG/Bewilligung.lean"
       ],
       "historisch": [
-        "LST40001615"
+        "LST40001615",
+        "LST40019872"
       ]
     },
     {
@@ -232,7 +234,163 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
+        "AustrianLawLean/StKAG/Aufsicht.lean",
         "AustrianLawLean/StKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40033302",
+      "hash": "sha256:0a341c94bc6a2a103d935a41dc09c082cf9eafc894a879b43de79eaad19616d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40025293",
+      "hash": "sha256:2962330ef4908a4d1bbee621b85d811a193e5b20f4efa049f390770f8a68d1f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40022176",
+      "hash": "sha256:dfc77c50cff10d5542a1232e0c4852f6b0cedc111ba794618a9b7096fe60683e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40001616",
+      "hash": "sha256:da161408b352f28291818553c7a50b15bf036a63f764c3c84609d3b3878f9382",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "LST40022198",
+      "hash": "sha256:997f141ca9ce5bb894f0262e66f550fbf4b5fa3a55020b4d0e8cc8fc73b935cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Aufsicht.lean",
+        "AustrianLawLean/StKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40025298",
+      "hash": "sha256:9a8d6268f50cef5e091b494ca980097f6ed374ffa1fbfe6c309c0d1348f1bad4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40022183",
+      "hash": "sha256:2581c866f0a7f2c99b69c5ba8a945680afb7b9c1bd7bade1345fcaa1fe3acb49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40001631",
+      "hash": "sha256:8a85e4f955f6d3fa5209a418b7bc50335d393d26fae5633207df7e6448e252bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40025300",
+      "hash": "sha256:26a3b5765f06c947b050435fe49029a649c1c817b4d425675b805e1bfdabe6cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40025301",
+      "hash": "sha256:6dc650e1918793b168ee8a8721b043baa50c78cc303c2c62b050f67f8edbc9bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40019882",
+      "hash": "sha256:71ef2fa17889d6e461835ad6dc6a8ee14aa98d5011e5335674353e3481143906",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKAG/Aufsicht.lean"
       ]
     }
   ],
@@ -243,6 +401,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StKAG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StKAG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StKAG/Bewilligung.lean"
       ]
     }
   ]

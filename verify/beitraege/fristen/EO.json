@@ -1,0 +1,17 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/EO.lean",
+ "ab_wann": {
+  "kenntnisTatsachen": "Kenntnis vom Vollzug",
+  "zustellung": "Zustellung des Überweisungsbeschlusses an die Bank"
+ },
+ "zeilen": [
+  {
+   "summe": "ef4dfafa11",
+   "id": "vollzugsbeschwerde"
+  },
+  {
+   "summe": "ff07868699",
+   "id": "bankWartet"
+  }
+ ]
+}

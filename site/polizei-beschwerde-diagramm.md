@@ -1,12 +1,12 @@
 # Ärger mit der Polizei: Wohin und bis wann?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Sie sind in Österreich mit der Polizei aneinandergeraten und halten ihr Vorgehen für falsch. Wo Sie sich beschweren können, hängt davon ab, was geschehen ist. Der Baum folgt den §§ 88 bis 90 des Sicherheitspolizeigesetzes und nennt auch die Wege nach der Strafprozessordnung.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:polizei-beschwerde|Entscheidungsbaum: Wo kann ich mich über die Polizei beschweren, und welche Frist gilt? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 * **Haftbefehl:** Hier ist die Frist besonders kurz. Stört Sie auch, wie die Polizei Sie festgenommen hat, verbinden Sie den Einspruch mit der Beschwerde gegen den Gerichtsbeschluss.
 * **Die Polizei ist weiter gegangen als angeordnet:** Hat sie die Anordnung der Staatsanwaltschaft offenkundig überschritten, antworten Sie auf die erste Frage mit „nein“.

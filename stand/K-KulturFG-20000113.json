@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000113",
+  "indizes": [
+    "55 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KulturFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000113",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40005421",
+      "hash": "sha256:1ca172585c49fc0582271c11af83fecf8e2313c9aad439d4df2c6862a711f066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KKFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KulturFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000113",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40008801",
+      "hash": "sha256:9751c276ef0dcfc264594d7fcabc9c0beb52d4ba481e9a029d6d265feffc040a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KKFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KulturFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000113",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40006726",
+      "hash": "sha256:e7ca0b55e9b5e04d08441535d6a60f2a4814e9d273f62870af225129040e3665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KKFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KulturFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000113",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40006729",
+      "hash": "sha256:e732bb8350a6f848cbb725261b3b54360e6cacfcb2f5f2a452dbbc7a3cb63e47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KKFG/Foerderung.lean"
+      ]
+    }
+  ]
+}

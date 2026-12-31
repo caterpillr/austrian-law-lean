@@ -1,0 +1,112 @@
+{
+  "gesetzesnummer": "20007798",
+  "indizes": [
+    "50/02 Sonstiges Gewerberecht"
+  ],
+  "normen": [
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40138515",
+      "hash": "sha256:d84e95e09db9042a69989c360f52043b01cbf09c63cffec78f388c9929a27bcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40138518",
+      "hash": "sha256:b80e9cc9574068154480f186f4ded22c36d83ee6676f156727cb77c39b1637c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40138519",
+      "hash": "sha256:ba45debc7f5bd64d8bab09a564b7e6a6645206a0a587bcef562eedc8fa169212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40138520",
+      "hash": "sha256:4c816d20b2b333ffa2d1d57b4786b6a114b170e7f8abf320e44d8ed006ae13cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40138521",
+      "hash": "sha256:de4add14ed6c92e2f90eeb41b6cd4779859d67d00d9f95a14d019bc1fb16ada6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40138522",
+      "hash": "sha256:972fc6182e5c3b761449e9ff233ef4aefa0b858a97a08ccec16132ff2179d36a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40138524",
+      "hash": "sha256:3125f9290cb5e148e2baedc0d4c3a95224923244e01eb56454ced33f76ba0247",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    },
+    {
+      "kurz": "AkkG 2012",
+      "gesetzesnummer": "20007798",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40162512",
+      "hash": "sha256:60569248993520f1ac3cae49adfcf89f873a4a11b62f818205467b7a3a0b39f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AkkG/Akkreditierungsgesetz2012.lean"
+      ]
+    }
+  ]
+}

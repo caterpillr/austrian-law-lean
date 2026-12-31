@@ -1,0 +1,101 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000106",
+  "indizes": [
+    "20 Dienstrecht (D)",
+    "20/10 Dienst-, Besoldungs- und Pensionsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017686",
+      "hash": "sha256:abe4db212e74b8d9a6a30048089d2bfeabcbe7d669df90556c36fb21ce3758a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40013066",
+      "hash": "sha256:031d8855219c3b28724c29d8517a0fc780284d764dac6d68593b99007b66d3a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40013068",
+      "hash": "sha256:d9ef3e697809d0416d04a4d30c5019f38f5c9a3792eb6828428f4af3c81755e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean",
+        "AustrianLawLean/Fragen/LehrerDiensthoheit.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40013069",
+      "hash": "sha256:6ba6aaa5b84554f84bc2ae1a27a54c10f8c842ef29c4c38ffe341cdd2019282f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ],
+      "historisch": [
+        "LWI40002267"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LWI40015535",
+      "hash": "sha256:32588ea468fc4a288ffde169a67f28e08262ab49e44c6a3798123380aa52c1b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40013067",
+      "hash": "sha256:34cf712fe3cb156931b5f79cdd88a6370bbcb8d37ef4fc6b95d6c62fce32ae60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ],
+      "historisch": [
+        "LWI40010163"
+      ]
+    }
+  ]
+}

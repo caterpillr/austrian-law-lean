@@ -1,0 +1,366 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001598",
+  "indizes": [
+    "9290 Antidiskriminierung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40029672",
+      "hash": "sha256:d569e62dd333b03f6a1d3f812a25b389e4aa11458cfc15e4489a5a3079ddeb79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40029676",
+      "hash": "sha256:73451de91670867e298e413a263dc9bd4966707d45935593005b6f4219702358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean",
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40029679",
+      "hash": "sha256:00a08f5b213c7b2a96b968384a58ea68851f86f8db5dc124a196d19822edbc28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40029680",
+      "hash": "sha256:2fb32ab95ae2b9d77debb5009b3d94f3155baf60f46c639c6188304365e1e0ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40029682",
+      "hash": "sha256:1d675d90304b4805ccd7c13d7bb57d58b69793c6d18118409aff3b89bd9e36ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean",
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40029683",
+      "hash": "sha256:434d5c31f3af1ea19ab59c4d8250edc564ad86c1b9d8bfd7c1107a2099a56d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LBG40029688",
+      "hash": "sha256:86846a46f633461d2bd13445904a87f5c7debd8ad337e64996aaa3562f77a63c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LBG40029689",
+      "hash": "sha256:3e9008be8cac28ff0dbca2dce6c734b0f864e9493f2555f952919aa0b48813ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LBG40029690",
+      "hash": "sha256:1c73f3b43d68361e08c4fe1e3e889042ac7044da549416cfa8e651ff70a074da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LBG40029717",
+      "hash": "sha256:71b97da568e1e32bd5af7f7013068c649e5f9bb9fa05978fdd2284b05c13c801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean",
+        "AustrianLawLean/BgldGlBG/Organe.lean",
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ],
+      "notiz": "nur Übergang genannt"
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LBG40029718",
+      "hash": "sha256:37a37b223b47d91562cffbf46b29882af8dfd063b86714c46e76fa03772ee98b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Entschaedigung.lean",
+        "AustrianLawLean/BgldGlBG/Foerderung.lean",
+        "AustrianLawLean/BgldGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40029664",
+      "hash": "sha256:f20a195ef0e2f7333c421b14cb372c409012e62b6f8f2250ed5e451eb84cdc24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40029665",
+      "hash": "sha256:0e6712cd8f2129a62b24804dcc099b19a5513eaccc0a67222ab3ec46437c787d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40029677",
+      "hash": "sha256:59fdfe2770fedb5e2a9a558222dbf460c5f0fabcca34a8622df4c5a8d2246732",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LBG40029700",
+      "hash": "sha256:d2e56d20de975383eafbd9fa6964d3b885371d7d746089bb23a661b327fded28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LBG40029709",
+      "hash": "sha256:3541e6dcf93535fc928d1f6b41ecfa1db04a6c1ae3d24c85e3abc0d554e224fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/LandesWebzugang.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40029668",
+      "hash": "sha256:7fca3cdb27c2995a278ffee9a82817e4059451af6b074a9c3d39c5643f2f83ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40029669",
+      "hash": "sha256:3e08be51a4b85c5445ec452d7b05a4c8b80ce21b783a1b96601f9e4423b5d6ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40029670",
+      "hash": "sha256:44c78bced6e90f76ba360cc01590f1ef128efd13e68a586de26c1bcd14b60b8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40029671",
+      "hash": "sha256:fcf2db4abbc4b356b29895cbfe35e58d112a6b056a8ac1de96345041786017a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LBG40029696",
+      "hash": "sha256:c0942798f4f61a8e496d2a400f83249b034fd2a8ec1233f1dbc5e2c9455defd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LBG40029697",
+      "hash": "sha256:5df1ea5714bfbb5bd5e51874a0561e4e01d6ec30e5508bbaf24ba72bf3cc600b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LBG40029698",
+      "hash": "sha256:dbdd83901c7c2dc0050e7b3008e707d762040cb3905c8eac14d3ad0da6ebfbc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LBG40029703",
+      "hash": "sha256:e3ebe85c4679bc573c7376c26ae94719682699ce731a2367ab7ec12bd7bd1d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GADG",
+      "gesetzesnummer": "20001598",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LBG40029707",
+      "hash": "sha256:9f3ec712224689200593cdd0de04b77134207d2b10938fed08f850562925f3be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGlBG/Organe.lean"
+      ]
+    }
+  ]
+}

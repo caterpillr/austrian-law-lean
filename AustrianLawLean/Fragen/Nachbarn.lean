@@ -16,9 +16,10 @@ namespace AustrianLawLean.Fragen.Nachbarn
 open ABGB.Nachbarrecht in
 /-- **Frage:** Die Äste vom Baum meines Nachbarn hängen über meinen Garten. Darf ich sie selbst
     abschneiden?
-    **Antwort:** Ja, nach § 422 Abs 1 ABGB, aber fachgerecht und so, dass der Baum möglichst
-    geschont wird. Gibt es eine Baumschutzverordnung oder ein Baumschutzgesetz, bleibt das davon
-    unberührt und ist vorher zu prüfen; sonst ist das Abschneiden erlaubt. -/
+    **Antwort:** Ja, wenn dir das Grundstück gehört: Du darfst abschneiden, was über deinem Grund
+    hängt, aber fachgerecht und so, dass der Baum möglichst geschont wird (§ 422 Abs 1 ABGB).
+    Schutzregeln für Bäume, etwa aus Baum-, Wald- oder Naturschutz, gehen weiter vor. Kläre sie,
+    bevor du schneidest. -/
 theorem aeste_abschneiden :
     schnittErlaubnis { aesteHaengenUeber := true } = .erlaubtFachgerechtUndSchonend ∧
     schnittErlaubnis { aesteHaengenUeber := true, baumschutzvorschrift := true }

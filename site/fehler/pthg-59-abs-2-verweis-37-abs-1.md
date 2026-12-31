@@ -3,7 +3,7 @@ titel: Psychotherapiegesetz verweist bei den Berufssitzen auf den falschen Absat
 bestimmung: § 59 Abs 2 Psychotherapiegesetz 2024 (PThG 2024)
 art: Verweis auf den falschen Absatz (die Zahl der Berufssitze steht im folgenden Absatz)
 issue: keines
-modul: AustrianLawLean/PsychThG/Pflichten.lean
+modul: AustrianLawLean/PsychThG/Berufssitz.lean
 kurz: Wer schon mehr als zwei Berufssitze hatte, darf sie laut § 59 Abs 2 entgegen § 37 Abs 1 behalten. Die Grenze von zwei steht aber in § 37 Abs 2.
 ---
 
@@ -25,4 +25,4 @@ Er steht so im Bundesgesetzblatt: BGBl. I Nr. 49/2024 enthält den Verweis auf �
 
 ## Was das Modell tut
 
-Es rechnet die Übergangsregel nicht. Die Stelle ist nur im Kopf von `PsychThG.Pflichten` vermerkt.
+`PsychThG.Berufssitz.ortsZahlZulaessig` liest den Verweis als § 37 Abs 2: Wer Ende 2024 mehr als zwei Berufssitze hatte, darf sie behalten.

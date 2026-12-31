@@ -70,8 +70,8 @@ befristet geändert. Die Zeiten, für die das Modell diese Fragen beantwortet (�
 
 ## Nicht modelliert
 
-* §§ 67 (Gliederung), 68 Abs 1 bis 3 und 5, 69 (Haushaltsführung ohne Voranschlag: Ermächtigung des Bürgermeisters), 70 Abs 1, 2, 4 und 5, 71 (Anordnung), 72 Abs 1 (Zweck und Gefährdung als
-  Voraussetzungen), Abs 2 bis 4, 73 (Gewähren von Darlehen und Haftungen).
+* § 67 (Gliederung). Die Haushaltsführung ohne Voranschlag, Abweichungen, Anordnung, Darlehen und Haftungen (§§ 68 bis 73)
+  stehen, mit dem dort Offengelassenen, in `BgldGO.Haushaltsfuehrung`.
 * § 87 Abs 2 Z 8 und 9 (Unternehmungen, Veranlagungen), Abs 3 (Versagung), Abs 4 (Rechtswirksamkeit).
 
 -/

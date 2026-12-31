@@ -1,0 +1,136 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000094",
+  "indizes": [
+    "80 Elektrizität"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40023505",
+      "hash": "sha256:2225c1bb022e6cb508d879a5546e0337b54bb741797dac33271cddb9c32aa1c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40023763",
+      "hash": "sha256:7924e93d4f2c303f2583302f666e541bb887cb59da9f082bc55f2cdf97289244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40023765",
+      "hash": "sha256:eb93d39055c4071251819acba72b4ab566946cdf0c47bd18bb720215d71bd9b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO12001050",
+      "hash": "sha256:469ea24e56459f34b58cb753548e205e11a055a1ea6d9eec982e43892b0d1634",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO12001051",
+      "hash": "sha256:422cd983ca101195045298f1bc677e9da62ccfe895063ba98ec27590072e54d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO12001054",
+      "hash": "sha256:271927f9a69d295ee87f671bf1f3fdd7d7f1b43d751b9bc0817d0cea02694242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40023506",
+      "hash": "sha256:fc3adf01c24bd4d01777d39fcbf0b070f5046898b129eb6f494c238cb6fe784a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO12001061",
+      "hash": "sha256:9ef786be16e718b182a5831602287fd66f69c681eb3dc9eab3cdaf4e2fac32a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean",
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeStWG",
+      "gesetzesnummer": "10000094",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40023507",
+      "hash": "sha256:f088b0dfb01b0cee4cb72ca4bb805cb7647ac740aee27cc66510ac19206538f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Strafen.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

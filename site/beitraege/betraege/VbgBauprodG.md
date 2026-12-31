@@ -1,0 +1,2 @@
+## Zwang durch Behörden
+| Vorarlberg: Geldstrafe höchstens, wenn Sie Bauprodukte entgegen dem Bauproduktegesetz anbieten (bei Messehinweis, Prüfunterlagen und Unterrichtung der Nutzer 14 000 €; nur, wenn die Tat nicht gerichtlich strafbar ist) | 50 000 € | unverändert | [§ 36 Bauproduktegesetz Vorarlberg](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40044891/LVB40044891.html) · [Modell](AustrianLawLean/VbgBauprodG/Strafen.lean) |

@@ -1,0 +1,33 @@
+digraph "Reha: Welches Geld bekomme ich?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Reha: Welches Geld bekomme ich?"; labelloc=t; fontname="Helvetica";
+  "unfall" [label="Reha nach Arbeitsunfall oder\nBerufskrankheit (AUVA)?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.reha", tooltip="Reha nach Arbeitsunfall oder Berufskrankheit (AUVA)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40061177/NOR40061177.html", fillcolor="#dbe9f7"];
+  "anderes" [label="Bekommen Sie Rehabilitationsgeld oder\nUmschulungsgeld?", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Bekommen Sie Rehabilitationsgeld oder Umschulungsgeld?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#f2f2f2"];
+  "pens" [label="Beziehen Sie schon eine Pension?", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Beziehen Sie schon eine Pension?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#f2f2f2"];
+  "ausb" [label="Ist es eine berufliche Ausbildung der\nPensionsversicherung?", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Ist es eine berufliche Ausbildung der Pensionsversicherung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#f2f2f2"];
+  "w27" [label="Medizinische Reha der PVA, und hat die\nArbeitsunfähigkeit vor mehr als\n26 Wochen begonnen?", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.abWoche27", tooltip="Medizinische Reha der PVA, und hat die Arbeitsunfähigkeit vor mehr als 26 Wochen begonnen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#f2f2f2"];
+  "u-auva" [label="AUVA: bei beruflicher Ausbildung\nÜbergangsgeld (§ 199, eine Pension wird\nangerechnet). Bei Anstalts- oder Kurpflege\nFamilien- oder Taggeld, mit Bedingungen\n(§ 195). Fragen Sie die AUVA.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.reha", tooltip="AUVA: bei beruflicher Ausbildung Übergangsgeld (§ 199, eine Pension wird angerechnet). Bei Anstalts- oder Kurpflege Familien- oder Taggeld, mit Bedingungen (§ 195). Fragen Sie die AUVA.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40061177/NOR40061177.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-anderes" [label="Kein Übergangsgeld. Ihr Geld läuft\nweiter; melden Sie die Reha.", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Kein Übergangsgeld. Ihr Geld läuft weiter; melden Sie die Reha.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-pension" [label="Kein Übergangsgeld für Pensionisten.", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Kein Übergangsgeld für Pensionisten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-ausb" [label="Übergangsgeld während der Ausbildung,\nmindestens in Höhe des Richtsatzes.\nAngerechnet: Erwerbseinkommen,\nWiedereingliederungsgeld, AlVG-Geld,\nAMS-Beihilfe.", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Übergangsgeld während der Ausbildung, mindestens in Höhe des Richtsatzes. Angerechnet: Erwerbseinkommen, Wiedereingliederungsgeld, AlVG-Geld, AMS-Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-ueber" [label="Übergangsgeld ab der 27. Woche,\nmindestens in Höhe des Richtsatzes.\nAngerechnet: Erwerbseinkommen,\nWiedereingliederungsgeld, AlVG-Geld,\nAMS-Beihilfe.", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.abWoche27", tooltip="Übergangsgeld ab der 27. Woche, mindestens in Höhe des Richtsatzes. Angerechnet: Erwerbseinkommen, Wiedereingliederungsgeld, AlVG-Geld, AMS-Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-vorher" [label="Noch nicht oder gar nicht: nur bei\nReha der PVA, medizinisch erst ab der\n27. Woche. Sonst Lohnfortzahlung oder\nKrankengeld: Arbeitgeber, Kasse.", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.abWoche27", tooltip="Noch nicht oder gar nicht: nur bei Reha der PVA, medizinisch erst ab der 27. Woche. Sonst Lohnfortzahlung oder Krankengeld: Arbeitgeber, Kasse.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-offen" [label="Offen: Fragen Sie die Versicherung,\ndie die Reha bewilligt hat.", URL="docs/AustrianLawLean/ASVG/PensionRehabilitation300.html#AustrianLawLean.ASVG.PensionRehabilitation300.uebergangsgeldDemGrunde", tooltip="Offen: Fragen Sie die Versicherung, die die Reha bewilligt hat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229981/NOR40229981.html", fillcolor="#d0d0d0", peripheries=2];
+  "unfall" -> "u-auva" [label="ja"];
+  "unfall" -> "anderes" [label="nein"];
+  "anderes" -> "u-anderes" [label="ja"];
+  "anderes" -> "pens" [label="nein"];
+  "pens" -> "u-pension" [label="ja"];
+  "pens" -> "ausb" [label="nein"];
+  "ausb" -> "u-ausb" [label="ja"];
+  "ausb" -> "w27" [label="nein"];
+  "w27" -> "u-ueber" [label="ja"];
+  "w27" -> "u-vorher" [label="nein"];
+  "w27" -> "u-offen" [label="unklar"];
+  "ausb" -> "u-offen" [label="unklar"];
+  "pens" -> "u-offen" [label="unklar"];
+  "anderes" -> "u-offen" [label="unklar"];
+  "unfall" -> "u-offen" [label="unklar"];
+}

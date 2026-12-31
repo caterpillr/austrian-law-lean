@@ -414,7 +414,8 @@ def selbstversicherungKindPflege (tag : Datum) (p : PflegeKind) : Wertung :=
       !p.anderePflegeSelbstversicherung))
 
 /-- § 18a Abs 5: Beginn mit dem gewählten Zeitpunkt, frühestens ab dem Monatsersten der erhöhten Familienbeihilfe, spätestens
-    dem Monatsersten nach dem Antrag (`none` außerhalb). Rückwirkende Monate zusätzlich nach § 669 Abs 3.
+    dem Monatsersten nach dem Antrag (`none` außerhalb). Rückwirkende Monate zusätzlich nach § 669 Abs 3
+    (`ASVG/PflegeKindNachtraeglich669`).
     @key p18a/abs5 -/
 def beginnKindPflege (antrag gewaehlt familienbeihilfeAb : Datum) : Option Datum :=
   if (⟨familienbeihilfeAb.jahr, familienbeihilfeAb.monat, 1⟩ : Datum).le gewaehlt &&

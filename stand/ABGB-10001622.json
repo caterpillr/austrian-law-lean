@@ -623,6 +623,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/ABGB/VorausvermaechtnisHausrat.lean",
         "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
       ]
     },
@@ -1115,6 +1116,7 @@
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/ABGB/TestamentZerstoerung.lean",
         "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
+        "AustrianLawLean/ABGB/VorausvermaechtnisHausrat.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
@@ -1184,6 +1186,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean",
         "site/gerichte.md"
       ]
@@ -1198,6 +1201,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean"
       ]
     },
@@ -1211,6 +1215,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean"
       ]
     },
@@ -1690,6 +1695,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1703,6 +1709,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1716,6 +1723,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1730,6 +1738,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ],
       "historisch": [
@@ -1747,6 +1756,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1760,6 +1770,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean",
         "AustrianLawLean/PsychThG/Einwilligung.lean"
       ]
@@ -1774,6 +1785,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1975,7 +1987,8 @@
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
         "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
-        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/MarkSchG/Durchsetzung.lean"
       ]
     },
     {
@@ -2029,7 +2042,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/HaftungDritte.lean",
-        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean"
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/Fragen/DiagrammWildschaden.lean"
       ],
       "notiz": "Abs 1 zitiert, Abs 2 nur erwähnt"
     },
@@ -3356,6 +3370,7 @@
         "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/MarkSchG/Durchsetzung.lean",
         "AustrianLawLean/UrlG/Verjaehrung.lean"
       ]
     },
@@ -4050,7 +4065,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/Besitzschutz.lean"
+        "AustrianLawLean/ABGB/Besitzschutz.lean",
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean"
       ]
     },
     {
@@ -4271,6 +4287,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/EigentumSchranken.lean"
       ]
     },
@@ -10776,6 +10793,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/BestandErhaltungZinsbefreiung.lean",
         "AustrianLawLean/ABGB/Nichtschuld.lean"
       ]
     },
@@ -10789,6 +10807,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/BestandErhaltungZinsbefreiung.lean",
         "AustrianLawLean/ABGB/Nichtschuld.lean"
       ]
     },
@@ -12317,6 +12336,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
       ]
     },
@@ -12347,6 +12367,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/ObsorgeInhalt.lean",
         "AustrianLawLean/JN/Adoptionszustaendigkeit.lean"
       ],
@@ -12522,6 +12543,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
       ]
     },
@@ -12561,6 +12583,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/KontakteInformation.lean"
       ]
     },
@@ -12574,6 +12597,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/KontakteInformation.lean"
       ]
     },
@@ -12717,6 +12741,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/KjhtAufgaben.lean"
       ]
     },
@@ -13109,6 +13134,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean",
         "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean",
         "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
@@ -14298,7 +14324,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/BaumEigentum.lean"
+        "AustrianLawLean/ABGB/BaumEigentum.lean",
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean"
       ]
     },
     {
@@ -17203,6 +17230,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
       ]
     },
@@ -17255,6 +17283,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
       ]
     },

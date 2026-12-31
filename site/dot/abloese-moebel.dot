@@ -1,0 +1,19 @@
+digraph "Ablöse für Möbel und Einbauten" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ablöse für Möbel und Einbauten"; labelloc=t; fontname="Helvetica";
+  "m" [label="Sollen Sie für Möbel, Küche\noder Einbauten zahlen, die Sie\nübernehmen?", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Sollen Sie für Möbel, Küche oder Einbauten zahlen, die Sie übernehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#dbe9f7"];
+  "w" [label="Ist der Betrag sicher\nhöchstens so hoch wie der\nheutige Zeitwert dieser Dinge?", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.zulaessigerBetrag", tooltip="Ist der Betrag sicher höchstens so hoch wie der heutige Zeitwert dieser Dinge?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#f2f2f2"];
+  "w-n" [label="Sind die Dinge sicher deutlich\nweniger wert als verlangt?", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.zulaessigerBetrag", tooltip="Sind die Dinge sicher deutlich weniger wert als verlangt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#f2f2f2"];
+  "n-erlaubt" [label="Erlaubt bis zum Zeitwert.\nVerlangen Sie eine Liste der\nSachen und eine Quittung.\nZahlen Sie nichts für\nEinbauten, die Sie nicht\nbekommen.", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.zulaessigerBetrag", tooltip="Erlaubt bis zum Zeitwert. Verlangen Sie eine Liste der Sachen und eine Quittung. Zahlen Sie nichts für Einbauten, die Sie nicht bekommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-zuviel" [label="Der Teil über dem Zeitwert ist\nverboten. Zahlen Sie ihn\ntrotzdem, weil Sie sonst die\nWohnung verlieren, können Sie\nihn zurückverlangen. Quittung\nsichern (Bild 3).", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Der Teil über dem Zeitwert ist verboten. Zahlen Sie ihn trotzdem, weil Sie sonst die Wohnung verlieren, können Sie ihn zurückverlangen. Quittung sichern (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-eoffen" [label="Offen: Der Zeitwert\nentscheidet. Machen Sie Fotos\nund fragen Sie einen\nSachkundigen. Quittung mit\nListe sichern (Bild 3).", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.zulaessigerBetrag", tooltip="Offen: Der Zeitwert entscheidet. Machen Sie Fotos und fragen Sie einen Sachkundigen. Quittung mit Liste sichern (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-weiter" [label="Nicht für Möbel: Weiter mit\nBild 2.", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Nicht für Möbel: Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "m" -> "w" [label="ja"];
+  "w" -> "n-erlaubt" [label="ja"];
+  "w" -> "w-n" [label="nein oder\nweiß nicht"];
+  "w-n" -> "n-zuviel" [label="ja"];
+  "w-n" -> "n-eoffen" [label="nein oder\nweiß nicht"];
+  "m" -> "n-weiter" [label="nein oder\nweiß nicht"];
+}

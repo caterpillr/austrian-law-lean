@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie wollen in Salzburg als Besamungstechnikerin, Besamungstechniker oder Eigenbestandsbesamer (Besamung im eigenen Betrieb) arbeiten. | Landwirtschaftskammer, mit den Nachweisen zur Eignung und zur Verlässlichkeit | Pflicht: vor Beginn der Tätigkeit. | wer beginnen will, nicht Tierärztinnen und Tierärzte; nicht, wer beim Inkrafttreten 2021 schon rechtmäßig so tätig war | [§ 15 Abs 4 Sbg. TZG 2021](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40025165/LSB40025165.html) · [Modell](AustrianLawLean/SlbgTZG/Besamung.lean) |

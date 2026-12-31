@@ -1,0 +1,40 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000531",
+  "indizes": [
+    "0015 Landesverwaltungsgericht"
+  ],
+  "normen": [
+    {
+      "kurz": "TirLVwG",
+      "gesetzesnummer": "20000531",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40049072",
+      "hash": "sha256:056821d64957e87ef4b6933e4b54ea31aabe7b993e478e37348dddc65abec29c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirLVwG/Ruhestand.lean"
+      ],
+      "historisch": [
+        "LTI40034525"
+      ]
+    },
+    {
+      "kurz": "TirLVwG",
+      "gesetzesnummer": "20000531",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40043105",
+      "hash": "sha256:9469e1ff9f59917ad4c4d049ff430250b0aa6608200ffe864101540aa53616f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+digraph "Kündigung wegen Eigenbedarfs:\nTrägt er? Einwendungen erheben\nSie in jedem Fall binnen vier\nWochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kündigung wegen Eigenbedarfs:\nTrägt er? Einwendungen erheben\nSie in jedem Fall binnen vier\nWochen."; labelloc=t; fontname="Helvetica";
+  "haelfte" [label="Ist der Vermieter bloß\nMiteigentümer mit weniger als\nder Hälfte?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Ist der Vermieter bloß Miteigentümer mit weniger als der Hälfte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#dbe9f7"];
+  "wer-k" [label="Braucht der Vermieter sie für\nsich, Kinder oder Enkel?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Braucht der Vermieter sie für sich, Kinder oder Enkel?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "ersatz" [label="Steht in der Kündigung ein\nErsatzangebot oder ein\nVorbehalt dazu?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Steht in der Kündigung ein Ersatzangebot oder ein Vorbehalt dazu?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "gekauft" [label="Gekauft oder geschenkt\nbekommen (auch so geerbt), und\nbis zum Kündigungstermin\nweniger als zehn Jahre?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.zehnJahreErfuellt", tooltip="Gekauft oder geschenkt bekommen (auch so geerbt), und bis zum Kündigungstermin weniger als zehn Jahre?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "mieter" [label="Waren Sie schon Mieter, als er\n(oder der Erblasser) erworben\nhat?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.zehnJahreErfuellt", tooltip="Waren Sie schon Mieter, als er (oder der Erblasser) erworben hat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "wer-e" [label="Braucht er sie für Eltern oder\nGroßeltern?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Braucht er sie für Eltern oder Großeltern?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "ersatz-e" [label="Steht in der Kündigung ein\nErsatzangebot oder ein\nVorbehalt dazu? (Für Eltern\nund Großeltern nötig.)", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Steht in der Kündigung ein Ersatzangebot oder ein Vorbehalt dazu? (Für Eltern und Großeltern nötig.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "wer-a" [label="Ist es jemand anderer, etwa\nGeschwister oder Partner?", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Ist es jemand anderer, etwa Geschwister oder Partner?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#f2f2f2"];
+  "g-haelfte" [label="Offen: Ein bloßer\nMiteigentümer braucht meist\ndie Hälfte (auch zusammen).\nWohnungseigentümer der\nWohnung, wer sie allein nutzen\ndarf (etwa Fruchtgenuss,\nBenützungsregelung), kann\nkündigen. Trotzdem\nEinwendungen.", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Offen: Ein bloßer Miteigentümer braucht meist die Hälfte (auch zusammen). Wohnungseigentümer der Wohnung, wer sie allein nutzen darf (etwa Fruchtgenuss, Benützungsregelung), kann kündigen. Trotzdem Einwendungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-bedarf" [label="Offen: Er muss dringenden\nBedarf beweisen, oft auch,\ndass ihn die Absage härter\ntrifft als Sie der Auszug. Das\nGericht wägt ab.", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Offen: Er muss dringenden Bedarf beweisen, oft auch, dass ihn die Absage härter trifft als Sie der Auszug. Das Gericht wägt ab.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-sperre" [label="Offen: Meist gilt eine Sperre\nvon zehn Jahren. Ausnahme:\nSchon der Vorbesitzer hätte\nwegen desselben Bedarfs\nkündigen können. Nennen Sie\ndie Sperre in den\nEinwendungen.", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.zehnJahreErfuellt", tooltip="Offen: Meist gilt eine Sperre von zehn Jahren. Ausnahme: Schon der Vorbesitzer hätte wegen desselben Bedarfs kündigen können. Nennen Sie die Sperre in den Einwendungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-eltern" [label="Offen: Für Eltern oder\nGroßeltern trägt Eigenbedarf\nmeist nur mit Ersatzwohnung,\naußer der Mietvertrag nennt\nden Grund schriftlich.\nTrotzdem Einwendungen.", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Offen: Für Eltern oder Großeltern trägt Eigenbedarf meist nur mit Ersatzwohnung, außer der Mietvertrag nennt den Grund schriftlich. Trotzdem Einwendungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-andere" [label="Offen: Als Eigenbedarf meist\nnicht genug. Anders, wenn der\nVertrag schriftlich einen\nGrund nennt oder Sie\nUntermieter sind. Trotzdem\nEinwendungen.", URL="docs/AustrianLawLean/MRG/Kuendigung.html#AustrianLawLean.MRG.Kuendigung.liegtVor", tooltip="Offen: Als Eigenbedarf meist nicht genug. Anders, wenn der Vertrag schriftlich einen Grund nennt oder Sie Untermieter sind. Trotzdem Einwendungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026135/NOR40026135.html", fillcolor="#d0d0d0", peripheries=2];
+  "haelfte" -> "g-haelfte" [label="ja"];
+  "haelfte" -> "wer-k" [label="nein oder\nweiß nicht"];
+  "wer-k" -> "ersatz" [label="ja"];
+  "ersatz" -> "gekauft" [label="sicher nein"];
+  "gekauft" -> "g-bedarf" [label="sicher nein"];
+  "gekauft" -> "mieter" [label="ja oder\nweiß nicht"];
+  "mieter" -> "g-bedarf" [label="sicher nein"];
+  "mieter" -> "g-sperre" [label="ja oder\nweiß nicht"];
+  "ersatz" -> "g-bedarf" [label="ja oder\nweiß nicht"];
+  "wer-k" -> "wer-e" [label="nein oder\nweiß nicht"];
+  "wer-e" -> "ersatz-e" [label="ja"];
+  "ersatz-e" -> "g-eltern" [label="sicher nein"];
+  "ersatz-e" -> "g-bedarf" [label="ja oder\nweiß nicht"];
+  "wer-e" -> "wer-a" [label="nein oder\nweiß nicht"];
+  "wer-a" -> "g-andere" [label="ja"];
+  "wer-a" -> "g-bedarf" [label="nein oder\nweiß nicht"];
+}

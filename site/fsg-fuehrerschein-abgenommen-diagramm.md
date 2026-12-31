@@ -1,12 +1,12 @@
 # Die Polizei hat mir den Führerschein abgenommen: Was jetzt?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Die Polizei nimmt den Führerschein vorläufig ab, etwa ab 0,8 Promille, bei Verweigerung des Alkotests oder bei einer schweren Geschwindigkeitsüberschreitung. Bis Sie ihn zurückhaben, dürfen Sie nicht fahren. Der Baum folgt dem Führerscheingesetz (§§ 37 und 39) in der Fassung seit dem 1. September 2026.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:fsg-abnahme|Entscheidungsbaum: Die Polizei hat mir den Führerschein abgenommen: Was jetzt? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

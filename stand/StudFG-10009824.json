@@ -15,7 +15,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
-        "AustrianLawLean/StudFG/Beihilfe.lean"
+        "AustrianLawLean/StudFG/Beihilfe.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
       ]
     },
     {
@@ -42,6 +43,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean",
         "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
     },
@@ -56,7 +58,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
-        "AustrianLawLean/StudFG/Beihilfe.lean"
+        "AustrianLawLean/StudFG/Beihilfe.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
       ]
     },
     {
@@ -70,7 +73,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
-        "AustrianLawLean/StudFG/Beihilfe.lean"
+        "AustrianLawLean/StudFG/Beihilfe.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
       ]
     },
     {
@@ -84,7 +88,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
-        "AustrianLawLean/StudFG/Beihilfe.lean"
+        "AustrianLawLean/StudFG/Beihilfe.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
       ]
     },
     {
@@ -110,7 +115,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StudFG/Beihilfe.lean"
+        "AustrianLawLean/StudFG/Beihilfe.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
       ]
     },
     {
@@ -137,9 +143,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
-        "AustrianLawLean/StudFG/Studienwechsel.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean",
         "AustrianLawLean/StudFG/Meldung.lean",
-        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
     },
     {
@@ -153,6 +160,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean",
         "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
     },
@@ -167,6 +175,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean",
         "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
     },
@@ -184,6 +193,126 @@
       ],
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40244261",
+      "hash": "sha256:bfb57c28e151e5e0008048356c042800934bca2cda2b35e29d3541337d67162e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/Antrag.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40244270",
+      "hash": "sha256:6a139a4d61bbe255c89d093ed836b2e3740c76c8a5da46a76cab72f55def70a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/Antrag.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40244275",
+      "hash": "sha256:f311fb356914ec65deadde3a785adfe598ee588135649005f582d0e30b8c5a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/Antrag.lean",
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40244257",
+      "hash": "sha256:37646b6f29def7359995b39de75df583fc8b6d1e5c3f2a1815ac60adb372b33d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40244258",
+      "hash": "sha256:8030a1cc06939441d19d33089c806c4b1fe2a6c93db8e4af36981e854ecf2bf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40181975",
+      "hash": "sha256:511a15c23a085da046c0b88137289bfb8e5a4026c6702647c3d33979edbb481d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40244262",
+      "hash": "sha256:052a39569152f97f57d23eaa000688b6e0a93b75cd9e49a103ea0e2968630d13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40244265",
+      "hash": "sha256:bd08a43aa6300d363b40fb9837a6c9dcb31a7fec3a13837a681b1aed1b8ce5e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40244281",
+      "hash": "sha256:c466a80459fb116e9649f73409260c83aa6455969e4f9607086c7052a1a87429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
       ]
     }
   ],

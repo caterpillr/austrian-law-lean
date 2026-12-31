@@ -1,0 +1,194 @@
+{
+  "gesetzesnummer": "20011970",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40246122",
+      "hash": "sha256:aed54518bc5bf82ecf5aa5214f28284d79661be634474322cc7c58e91da295d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40246124",
+      "hash": "sha256:e34c3eee2bca92f67db0e4f714624145f151fa33c62aadbd12fee8196f5a5903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40273340",
+      "hash": "sha256:f2954d9e66b92bc46dd59d31fcc8a1f4e1209d580bb36a35a53e05b076624037",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40246126",
+      "hash": "sha256:4a5a477e897c809b7fa4f318e5e4fd3102086221d35d4e3353cacfb796e92535",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean",
+        "AustrianLawLean/Fragen/DPMG.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40246127",
+      "hash": "sha256:be19dec8764831bd06bc7c4ccd4a203108ba83e121e27fc497e9fad9209e634c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40246133",
+      "hash": "sha256:16a7971d11bdd14142b8ad25617d9999cd89cbd6010845bacf87c6b775dbbc01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean",
+        "AustrianLawLean/DPMG/Meldepflicht.lean",
+        "AustrianLawLean/Fragen/DPMG.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40246135",
+      "hash": "sha256:b652c0c22e3c90b7036a5c08d108bbf18cd20a7565e5649b9907ac89f28bdab0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40246141",
+      "hash": "sha256:64a80e5db53392606a4c82391838257d5dbb4117664afb57fc9a4c276a9641a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40246148",
+      "hash": "sha256:5ef7f0f8cb7ec32dff18d1381621ba1918ad0e5869317243572d9aac7f7faa39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40246149",
+      "hash": "sha256:42a8a35b4751b57a5c07661b8f1b9955dbfc0d34088d2a1b72ec057ed2f55639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Strafen.lean",
+        "AustrianLawLean/Fragen/DPMG.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40246150",
+      "hash": "sha256:a800e25e8b8c6acf11e8810427b7f21e11874cd71110ec0bd1b84a32abe5bf18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40246151",
+      "hash": "sha256:eec02d0754a098df35f0a742043b616e7a6195cece2abd967f259883d0021631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40246129",
+      "hash": "sha256:c6b5fbfb8e9a054db1f181b6510ea34255a26d1d431e7195552ce8d88ddeb061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40246139",
+      "hash": "sha256:903101f11ef13e54cf93a5a19519646a949581fd41d4fb9ba75d4129e38319b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
+    }
+  ]
+}

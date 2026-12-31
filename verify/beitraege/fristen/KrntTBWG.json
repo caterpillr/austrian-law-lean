@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/KrntTBWG.lean",
+ "ab_wann": {"eintrittEreignis": "rückwärts vom letzten Tag der Bankbestätigung", "rueckwaertsBetriebsbeginn": "rückwärts vom Beginn der Tätigkeit"},
+ "zeilen": [{"summe": "0e4bc9232d", "id": "bankbestaetigung"}, {"summe": "65e67a5c2a", "id": "voruebergehendeTaetigkeit"}]}

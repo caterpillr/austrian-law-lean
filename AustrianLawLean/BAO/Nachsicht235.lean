@@ -52,7 +52,10 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text):
 
 ## Nicht modelliert
 
-* § 211a Abs 3 (Sondermasse und Rang der Immobilienertragsteuer): Zuweisung im Insolvenzverfahren.
+* § 211a Abs 3 (Sondermasse und Rang der Immobilienertragsteuer): Zuweisung im Insolvenzverfahren. Ab 2027 (BGBl. I
+  Nr. 129/2026, Art 13 Z 15, für Grundstücksveräußerungen nach dem 31. Dezember 2026, § 323 Abs 93 Z 2) folgt der Satz
+  *Dies gilt auch dann, wenn die Veräußerung durch eine Personengesellschaft erfolgt.*; die RIS-Gesamtfassung zeigte ihn am
+  30. Dezember 2026 noch nicht.
 * Der Wortlaut von Art 9 des Bundesgesetzes BGBl. I Nr. 112/2005 (Katastrophenschäden) und das Verfahren über die Nachsicht.
 
 @nicht-modelliert 10003940/p211a/abs3/satz1: Sondermasse im Insolvenzverfahren, Verteilung nach IO und EO.

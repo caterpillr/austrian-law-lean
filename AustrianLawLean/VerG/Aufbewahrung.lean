@@ -21,12 +21,10 @@ Abgefragt am 25. Dezember 2026, Justiz, Rechtssätze zu ‚VerG §22‘: keine T
 
 ## Nicht modelliert
 
-* Der Wegfall der Pflicht (§ 22 Abs 1 Satz 3), der erweiterte Jahresabschluss (Abs 2), Rechnungskreise öffentlicher Förderungen (Abs 3).
+* Der Wegfall der Pflicht und der erweiterte Jahresabschluss stehen in `VerG.Rechnungslegung`; Rechnungskreise öffentlicher Förderungen (Abs 3).
 * Die Aufbewahrung nach Steuerrecht (§ 132 BAO), die für jeden Verein mit Aufzeichnungspflichten gilt.
 * Ob ‚jeweils‘ verlangt, dass dieselbe Größe (Einnahmen oder Ausgaben) in beiden Jahren über der Grenze liegt, sagt der Text nicht; das Modell
   lässt den gemischten Fall offen.
-* @nicht-modelliert p22/abs1/satz3: Ende der Pflicht zum Jahresabschluss beim Unterschreiten; die Seite behandelt nur die Aufbewahrung.
-* @nicht-modelliert p22/abs2: Erweiterte Rechnungslegung und Abschlussprüfung der noch größeren Vereine; keine Aufbewahrungsregel.
 * @nicht-modelliert p22/abs3: Prüfung durch öffentliche Subventionsgeber; keine Aufbewahrungsregel.
 * @nicht-modelliert p22/abs4: Wer Abschlussprüfer sein kann; keine Aufbewahrungsregel.
 * @nicht-modelliert p22/abs5: Mitteilung des Abschlussprüfers an die Vereinsbehörde; keine Aufbewahrungsregel.

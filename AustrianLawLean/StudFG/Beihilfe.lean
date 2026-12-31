@@ -284,13 +284,15 @@ inductive Nachweis where
 /-- § 20 Abs 1: Nachweis, der bei `semester` bereits zurückgelegten Semestern des Studiums gefordert
     ist, bis zum nächsten Prüfpunkt. Bachelor und Diplom (ohne Studienabschnitte): ab zwei
     Semestern 30, ab sechs 90, ab acht 120 ECTS (Z 2, 4, 4a); Master: 20 (Z 5); Doktorat: 12
-    (Z 5), danach nicht modelliert. -/
+    (Z 5). Ab sechs Semestern ist beides nicht modelliert: Z 5 weicht nur von Z 2 ab, nicht von Z 4 und 4a; ob ein
+    Master dann 90 ECTS braucht, ist offen. Vor einem Studienwechsel zurückgelegte Semester (Z 2: ‚insgesamt‘) zählt
+    das Modell nicht mit. -/
 def nachweisFuer (art : Studienart) (semester : Nat) : Nachweis :=
   if semester < 2 then .zulassungGenuegt
   else match art with
     | .bachelorOderDiplom =>
         if semester < 6 then .ects 30 else if semester < 8 then .ects 90 else .ects 120
-    | .master => .ects 20
+    | .master => if semester < 6 then .ects 20 else .nichtModelliert
     | .doktorat => if semester < 6 then .ects 12 else .nichtModelliert
 
 /-- Ist der Studienerfolg nach § 20 Abs 1 nachgewiesen? `none`: das Modell weiß es nicht
@@ -300,6 +302,36 @@ def studienerfolgNachgewiesen (art : Studienart) (semester ects : Nat) : Option 
   | .zulassungGenuegt => some true
   | .ects n => some (decide (n ≤ ects))
   | .nichtModelliert => none
+
+/-- Beispiele an den Grenzen: fünf, sechs, sieben und acht Semester ohne Abschnitte; Doktorat nach fünf Semestern. -/
+example :
+    nachweisFuer .bachelorOderDiplom 5 = .ects 30 ∧ nachweisFuer .bachelorOderDiplom 6 = .ects 90 ∧
+    nachweisFuer .bachelorOderDiplom 7 = .ects 90 ∧ nachweisFuer .bachelorOderDiplom 8 = .ects 120 ∧
+    nachweisFuer .doktorat 5 = .ects 12 ∧ nachweisFuer .doktorat 6 = .nichtModelliert := by
+  decide
+
+/-- § 20 Abs 1 Z 2 und 4 bei Diplomstudien mit Studienabschnitten: nach den ersten beiden Semestern 30 ECTS, ab sechs
+    zurückgelegten Semestern 90 ECTS, wenn der erste Abschnitt mindestens sechs Semester Studienzeit hat. Die 120 ECTS
+    (Z 4a) gelten nur ohne Abschnitte. Die Diplomprüfung je Abschnitt (Z 3) rechnet das Modell nicht.
+ -/
+def nachweisAbschnitt (ersterAbschnittSemester semester : Nat) : Nachweis :=
+  if semester < 2 then .zulassungGenuegt
+  else if 6 ≤ ersterAbschnittSemester ∧ 6 ≤ semester then .ects 90 else .ects 30
+
+/-- Beispiele: erster Abschnitt mit vier Semestern: auch nach acht Semestern 30; mit sechs: ab dem sechsten 90, nie 120. -/
+example :
+    nachweisAbschnitt 4 8 = .ects 30 ∧ nachweisAbschnitt 6 6 = .ects 90 ∧ nachweisAbschnitt 6 5 = .ects 30 ∧
+    nachweisAbschnitt 6 12 = .ects 90 ∧ nachweisAbschnitt 6 1 = .zulassungGenuegt ∧
+    nachweisAbschnitt 6 2 = .ects 30 ∧ nachweisAbschnitt 5 6 = .ects 30 := by
+  decide
+
+/-- § 18 Abs 1 und 4: Anspruchsdauer eines Studienabschnitts in Semestern. Wurde die erste Diplomprüfung in der vorgesehenen
+    Studienzeit abgelegt (Diplomstudium, zweiter Abschnitt; bei drei Abschnitten entsprechend die zweite), ein Semester mehr. -/
+def anspruchsdauerAbschnitt (vorgesehenSemester : Nat) (vorigePruefungRechtzeitig : Bool) : Nat :=
+  anspruchsdauer vorgesehenSemester + (if vorigePruefungRechtzeitig then 1 else 0)
+
+/-- Beispiel: Abschnitt mit vier Semestern: fünf, nach rechtzeitiger erster Diplomprüfung sechs. -/
+example : anspruchsdauerAbschnitt 4 false = 5 ∧ anspruchsdauerAbschnitt 4 true = 6 := by decide
 
 /-- § 20 Abs 2: Die erste Diplomprüfung muss innerhalb der zweifachen vorgesehenen Studienzeit
     plus einem Semester abgelegt sein. -/
@@ -316,6 +348,8 @@ example :
     studienerfolgNachgewiesen .bachelorOderDiplom 6 89 = some false ∧
     studienerfolgNachgewiesen .bachelorOderDiplom 8 120 = some true ∧
     studienerfolgNachgewiesen .master 2 20 = some true ∧
+    studienerfolgNachgewiesen .master 5 19 = some false ∧
+    studienerfolgNachgewiesen .master 6 20 = none ∧
     studienerfolgNachgewiesen .doktorat 2 11 = some false ∧
     studienerfolgNachgewiesen .doktorat 6 0 = none ∧
     diplomFristEingehalten 8 17 = true ∧ diplomFristEingehalten 8 18 = false := by

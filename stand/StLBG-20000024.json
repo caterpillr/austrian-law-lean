@@ -285,8 +285,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
+        "AustrianLawLean/StmkLBG/Anzeige.lean",
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean"
       ]
     },
     {
@@ -300,8 +301,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
+        "AustrianLawLean/StmkLBG/Anzeige.lean",
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean"
       ]
     },
     {
@@ -332,6 +334,267 @@
       "dateien": [
         "AustrianLawLean/StmkLBG/Totenbeschau.lean",
         "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40000205",
+      "hash": "sha256:ade2bde4a773552b3b37240f175bb4eea0cf57d76cb56128b87c1168240c1fae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40000206",
+      "hash": "sha256:7082756fe33b402f7d35f81df3dad6939cd8ebb33130c6baf9a0dfc4add5da80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40000208",
+      "hash": "sha256:d0fc4e69bb3e19683bd4614a0279986f7930fd1e444934daf94a9b3efe978906",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40022812",
+      "hash": "sha256:7bb632949d758049cd209275bdc2ec0a11ce3c4fcadf84d18173ac5612797c1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ],
+      "historisch": [
+        "LST40000211"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40000212",
+      "hash": "sha256:3b2ac14dc404805ece80bd03324223d4deef65b3e9bcb331588a8ae616e820b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40014880",
+      "hash": "sha256:7594eba2ebd6a7ae93af1876d5443fb635e31aa71f3f66d360c0315d6d2bb40b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ],
+      "historisch": [
+        "LST40000215"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40000216",
+      "hash": "sha256:88f3d7d763e6f92fa195d3b63fe602f78181d633b02e66e5ad7cfc99858b866d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40000220",
+      "hash": "sha256:ffccfde457ca0a65f300f5dd923a12e0c4e53ecbf88dced6b2dcaee3fbb6eb50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40000221",
+      "hash": "sha256:c7eaf29d24016231473f8ed732a089f5a9b156935f94a237e7e921868b4d8cdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40000223",
+      "hash": "sha256:4ac298c0a14c09047dc339d5e2ff1e7e0bb9062a1ca89bec213621549b2fe813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40000227",
+      "hash": "sha256:f4df45dc8bcec1400ad03f615d7ac1cefec8b75361104a2817e55c4979b2d530",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40000228",
+      "hash": "sha256:5e1b1cdfeaf7663b4f74fbb8732f86e638753b62e081d4b40a75744a1bc44d90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40000229",
+      "hash": "sha256:c701403e77e80cadd755ad1d2ad8bead220ae7a6b61d1a66133208184e8dbfa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40000232",
+      "hash": "sha256:9a35a6b458c874f9bfac0ff6f326e9e0faf5df126abc09c8b6f50df6db48e17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40000237",
+      "hash": "sha256:5011cd639d01dabd8eee647ca5113443a136febdad9dae9ba925100a2379612d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Friedhof.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40000238",
+      "hash": "sha256:c425cfe0c700ab3e59fa92d4566126b72d928fba118e37024424015cb469f17b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Friedhof.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40000240",
+      "hash": "sha256:921379323450a101534a36d23b06a97fceea9c842a69591d8c6a4f60de283ba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Friedhof.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "gesetzesnummer": "20000024",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40035728",
+      "hash": "sha256:5da80616c25123cab5381dbf492e546e6c9a7efbbb1f0c85db110acd873d4414",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Friedhof.lean"
+      ],
+      "historisch": [
+        "LST40000241"
       ]
     }
   ]

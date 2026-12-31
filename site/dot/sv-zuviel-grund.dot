@@ -1,0 +1,31 @@
+digraph "Zu viel bekommen: Muss ich zurückzahlen?\nKranken-, Unfall- und Pensionsleistungen (ASVG).\nUnsicher? Bescheid verlangen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zu viel bekommen: Muss ich zurückzahlen?\nKranken-, Unfall- und Pensionsleistungen (ASVG).\nUnsicher? Bescheid verlangen."; labelloc=t; fontname="Helvetica";
+  "art" [label="Geht es um Geld (Krankengeld, Pension,\nRente), Heilbehelf, Spitalskosten oder\neine Kostenerstattung?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.tatbestand", tooltip="Geht es um Geld (Krankengeld, Pension, Rente), Heilbehelf, Spitalskosten oder eine Kostenerstattung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#dbe9f7"];
+  "grund" [label="Kam das Zuviel durch bewusst falsche\nAngaben, Verschweigen oder eine versäumte\nMeldung, oder mussten Sie erkennen, dass\nes nicht (so viel) zusteht?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.tatbestand", tooltip="Kam das Zuviel durch bewusst falsche Angaben, Verschweigen oder eine versäumte Meldung, oder mussten Sie erkennen, dass es nicht (so viel) zusteht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#f2f2f2"];
+  "verj" [label="Waren beim ersten Bescheid oder der ersten\nAufforderung schon mehr als 3 Jahre um,\nseit die Kasse oder PVA davon wusste?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.nichtVerjaehrt", tooltip="Waren beim ersten Bescheid oder der ersten Aufforderung schon mehr als 3 Jahre um, seit die Kasse oder PVA davon wusste?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#f2f2f2"];
+  "unt" [label="Hat sie lange nichts getan, obwohl sie\nden Fehler erkennen musste?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.rueckforderung", tooltip="Hat sie lange nichts getan, obwohl sie den Fehler erkennen musste?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#f2f2f2"];
+  "nach" [label="Geld, und muss der Arbeitgeber für dieselbe\nZeit jetzt doch Entgelt zahlen?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.tatbestand", tooltip="Geld, und muss der Arbeitgeber für dieselbe Zeit jetzt doch Entgelt zahlen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#f2f2f2"];
+  "g-verj" [label="Verjährt. Berufen Sie sich darauf,\nim Bescheid- oder Klageverfahren\n(Bild 2).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.nichtVerjaehrt", tooltip="Verjährt. Berufen Sie sich darauf, im Bescheid- oder Klageverfahren (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-unt" [label="Dann darf nicht zurückgefordert werden,\nwenn die Verzögerung unangemessen war.\nWenden Sie das ein (Bild 2).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.rueckforderung", tooltip="Dann darf nicht zurückgefordert werden, wenn die Verzögerung unangemessen war. Wenden Sie das ein (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-zahlen" [label="Rückforderung möglich. Jetzt: Bescheid\nprüfen (Bild 2) und Verzicht oder Raten\nbeantragen (Familie, Einkommen,\nVermögen; kein Anspruch darauf).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.verzichtOderRatenErlaubt", tooltip="Rückforderung möglich. Jetzt: Bescheid prüfen (Bild 2) und Verzicht oder Raten beantragen (Familie, Einkommen, Vermögen; kein Anspruch darauf).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-offen" [label="Offen: Verlangen Sie einen Bescheid\nund lassen Sie ihn prüfen (Arbeiter-\nkammer).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.rueckforderung", tooltip="Offen: Verlangen Sie einen Bescheid und lassen Sie ihn prüfen (Arbeiter- kammer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-kein" [label="Nach § 107 keine Rückforderung.\nBestreiten: Bescheid verlangen, in der\nFrist klagen (Bild 2). Vorschüsse und\nDoppelzahlungen können trotzdem\nabgezogen werden (Bild 3).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.tatbestand", tooltip="Nach § 107 keine Rückforderung. Bestreiten: Bescheid verlangen, in der Frist klagen (Bild 2). Vorschüsse und Doppelzahlungen können trotzdem abgezogen werden (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-sach" [label="Andere Sachleistungen (etwa Behandlung\nauf e-card) fordert § 107 nicht zurück.\nBekommen Sie dennoch eine Forderung,\nverlangen Sie einen Bescheid (Bild 2).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.tatbestand", tooltip="Andere Sachleistungen (etwa Behandlung auf e-card) fordert § 107 nicht zurück. Bekommen Sie dennoch eine Forderung, verlangen Sie einen Bescheid (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40121008/NOR40121008.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "grund" [label="ja"];
+  "grund" -> "verj" [label="ja"];
+  "verj" -> "g-verj" [label="ja"];
+  "verj" -> "unt" [label="nein"];
+  "unt" -> "g-unt" [label="ja"];
+  "unt" -> "g-zahlen" [label="nein"];
+  "unt" -> "g-offen" [label="unklar"];
+  "verj" -> "g-offen" [label="unklar"];
+  "grund" -> "nach" [label="nein"];
+  "nach" -> "verj" [label="ja"];
+  "nach" -> "g-kein" [label="nein"];
+  "nach" -> "g-offen" [label="unklar"];
+  "grund" -> "g-offen" [label="unklar"];
+  "art" -> "g-sach" [label="nein"];
+}

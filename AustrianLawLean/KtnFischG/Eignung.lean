@@ -10,6 +10,8 @@ Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026, § 25 (`LKT40011
 (`LKT40001754`), § 28 (`LKT40016970`), § 29 (`LKT40016971`), § 30 (`LKT40016972`), § 31 (`LKT40016973`), § 32
 (`LKT40011425`), § 63 (`LKT40016982`); Gesetzesnummer 20000023. Kärntner Fischerkartenabgabeverordnung 2024 (K-FV 2024,
 LGBl Nr 98/2023): § 1 (`LKT40018717`), § 2 (`LKT40018718`), § 3 (`LKT40018719`); Gesetzesnummer 20000702.
+Ab 1. Jänner 2027: Kärntner Fischerkartenabgabeverordnung 2027 (K-FV 2027), LGBl. Nr. 87/2026, kundgemacht am
+17. Dezember 2026, gelesen im Landesgesetzblatt am 31. Dezember 2026; sie setzt die K-FV 2024 außer Kraft (§ 3).
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 25 Abs 2b:** Personen, die wegen einer Behinderung die fachliche Eignung nicht aufweisen, „dürfen den Fischfang ohne
@@ -35,6 +37,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 28 Abs 3, § 31 Abs 2:** Jahresabgabe 39 Euro; Gastabgabe 7 Euro (eine Woche) und 15 Euro (vier Wochen).
 * **K-FV 2024 §§ 1, 2:** „Die Höhe der Jahresfischerkartenabgabe beträgt jährlich € 43,--.“; Gastkarten „einer Woche € 8,--“
   und „vier Wochen € 17,--“ (Verordnung nach § 28 Abs 5 und § 31 Abs 4, in Kraft seit 1. Jänner 2024).
+* **K-FV 2027 §§ 1 bis 3:** ‚Die Höhe der Jahresfischerkartenabgabe beträgt jährlich € 47,--.‘; Gastkarten ‚einer Woche € 9,--‘,
+  ‚vier Wochen € 19,--‘; ‚Diese Verordnung tritt am 1. Jänner 2027 in Kraft.‘
 * **§ 63 Abs 3 bis 6:** Geldstrafe bis zu 4 000 Euro (Abs 1) und bis zu 2 000 Euro (Abs 2); keine Ersatzfreiheitsstrafe; bei
   erschwerenden Umständen Entziehung der Karte bis zu drei Jahren; „Der Versuch ist strafbar.“
 
@@ -48,9 +52,11 @@ Verweise auf die Berufsausbildungsordnung in lit d Z 4 und 6 unterscheiden sich)
 Einen Stichtag haben `eignung`, `gastGueltigKtn`, `erwerbGesperrt`, `gastWeitergabeW`, `hoechststrafeCent` und die Abgaben (Jahr);
 die übrigen Funktionen rechnen den Text der gelesenen Fassung ohne Stichtag und sind für frühere Sachverhalte nicht zu
 verwenden.
-Die Abgabensätze: `jahresabgabeCent` kennt 2024 bis 2026 (Verordnung, Stand 25. Dezember 2026); davor und danach `none` (bis
-Ende 2023 galt nach § 3 Abs 2 K-FV 2024 die nicht gelesene Verordnung LGBl Nr 79/2019, eine neue Verordnung kann die Sätze
-ändern).
+Die Abgabensätze: `jahresabgabeCent` und `gastabgabeCent` rechnen 2024 bis 2026 nach der K-FV 2024 und 2027 nach der
+K-FV 2027; davor und danach `none` (bis Ende 2023 galt nach § 3 Abs 2 K-FV 2024 die nicht gelesene Verordnung LGBl Nr 79/2019;
+die K-FV 2027 ist nicht befristet, doch kann nach § 28 Abs 5 und § 31 Abs 4
+neu verordnet werden, daher ab 2028 vorsichtshalber `none`). Das Jahr ist das Kalenderjahr, für das die Abgabe gilt;
+bei einer Gastkarte, die 2026 weitergegeben wird und 2027 noch gilt, ist die Zuordnung nicht modelliert.
 
 ## Rechtsprechung
 
@@ -66,7 +72,7 @@ Tilgung nach fünf Jahren nicht entgegen. Ob die Überlegung auf § 26 Abs 3 lit
 ## Befunde
 
 * **Die Abgaben stehen nicht mehr im Gesetz (`abgaben_verordnung`, ausgewiesen):** §§ 28 und 31 nennen 39, 7 und 15 Euro, seit 2024 gelten nach
-  der Verordnung 43, 8 und 17 Euro.
+  der Verordnung 43, 8 und 17 Euro und ab 2027 47, 9 und 19 Euro (`abgaben_2027`).
 * **Das Zehnjahresfenster am Rand (`litB_rand`):** Ein Kalenderjahr, das nur teilweise in die letzten zehn Jahre fällt (das
   Antragsjahr und das zehnte davor), zählt `offen`, nicht „nein“.
 * **Gastkarte: der letzte Tag ist offen (`gastGueltigKtn_letzter_tag`):** § 30 Abs 2 sagt nur „gerechnet vom Tag der
@@ -93,7 +99,7 @@ Tagen trägt (`Grundlagen.Fristende.endeAvgOderArt5`).
   Verfolgungsverjährung und Strafmündigkeit) und anhängige Verfahren nach Art II LGBl Nr 55/2010.
 -/
 
--- Modultabelle: K-FG §§ 25, 26, 29, 30, 63 und K-FV 2024 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `keinesfallsVerlaesslich_litB`, `gastGueltigKtn_letzter_tag`
+-- Modultabelle: K-FG §§ 25, 26, 29, 30, 63, K-FV 2024 und K-FV 2027 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `keinesfallsVerlaesslich_litB`, `gastGueltigKtn_letzter_tag`
 
 namespace AustrianLawLean.KtnFischG
 
@@ -441,16 +447,25 @@ example : meldungRechtzeitig 2023 ⟨2024, 1, 30⟩ = nein := by decide +kernel
 
 /-! ## §§ 28, 31 und die Verordnung: Abgaben -/
 
-/-- Höhe der Jahresfischerkartenabgabe in Cent für das Kalenderjahr: 2024 bis 2026 nach § 1 K-FV 2024 (Stand 25. Dezember
-2026). Bis 2023 galt eine nicht gelesene Verordnung, für 2027 kann noch bis Jahresende neu verordnet werden (§ 28 Abs 5): `none`. -/
+/-- Höhe der Jahresfischerkartenabgabe in Cent für das Kalenderjahr: 2024 bis 2026 nach § 1 K-FV 2024, 2027 nach § 1 K-FV 2027.
+Bis 2023 galt eine nicht gelesene Verordnung, ab 2028 kann neu verordnet werden (§ 28 Abs 5): `none`. -/
 def jahresabgabeCent (jahr : Nat) : Option Nat :=
   if 2024 ≤ jahr && jahr ≤ 2026 then some 4300
+  else if jahr == 2027 then some 4700
   else none
 
-/-- Höhe der Fischergastkartenabgabe in Cent: 2024 bis 2026 nach § 2 K-FV 2024. -/
+/-- Höhe der Fischergastkartenabgabe in Cent: 2024 bis 2026 nach § 2 K-FV 2024, 2027 nach § 2 K-FV 2027. -/
 def gastabgabeCent (d : Dauer) (jahr : Nat) : Option Nat :=
   if 2024 ≤ jahr && jahr ≤ 2026 then some (match d with | .eineWoche => 800 | .vierWochen => 1700)
+  else if jahr == 2027 then some (match d with | .eineWoche => 900 | .vierWochen => 1900)
   else none
+
+/-- Ab 1. Jänner 2027 (K-FV 2027): 47, 9 und 19 Euro; am Jahr davor noch 43, 8 und 17 Euro. -/
+theorem abgaben_2027 :
+    jahresabgabeCent 2026 = some 4300 ∧ jahresabgabeCent 2027 = some 4700 ∧
+    gastabgabeCent .eineWoche 2026 = some 800 ∧ gastabgabeCent .vierWochen 2026 = some 1700 ∧
+    gastabgabeCent .eineWoche 2027 = some 900 ∧ gastabgabeCent .vierWochen 2027 = some 1900 := by
+  decide
 
 /-- Seit 2024 gelten nach der Verordnung 43, 8 und 17 Euro statt der im Gesetz genannten 39, 7 und 15 Euro (ausgewiesen:
 entfaltet die Definition). -/
@@ -466,11 +481,14 @@ theorem gastabgabe_staffel (jahr a b : Nat) (ha : gastabgabeCent .eineWoche jahr
   unfold gastabgabeCent at ha hb
   split at ha
   · simp_all; omega
-  · exact absurd ha (by simp)
+  · split at ha
+    · simp_all; omega
+    · exact absurd ha (by simp)
 
 example : jahresabgabeCent 2022 = none := by decide
-example : jahresabgabeCent 2027 = none := by decide
-example : gastabgabeCent .eineWoche 2027 = none := by decide
+example : jahresabgabeCent 2028 = none := by decide
+example : gastabgabeCent .eineWoche 2028 = none := by decide
+example : 2 * 900 ≤ 1900 ∧ 1900 < 4 * 900 := gastabgabe_staffel 2027 900 1900 (by decide) (by decide)
 example : 2 * 800 ≤ 1700 ∧ 1700 < 4 * 800 := gastabgabe_staffel 2026 800 1700 (by decide) (by decide)
 
 /-! ## § 25 Abs 2b, § 32: Fischen mit Behinderung, Erlaubnisschein -/

@@ -1,0 +1,28 @@
+digraph "Schwimmbecken in Wien" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken in Wien"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Ist es ein fest eingebautes\nBecken (kein Planschbecken zum\nAbbauen)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Ist es ein fest eingebautes Becken (kein Planschbecken zum Abbauen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#dbe9f7"];
+  "pool1" [label="Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Liegt Ihr Grundstück im Bauland (Flächenwidmungsplan)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pool2" [label="Liegt das Becken in der Höhe\ndes umgebenden Geländes?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Liegt das Becken in der Höhe des umgebenden Geländes?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pool3" [label="Mindestens 3 m Abstand zu\njeder Nachbargrenze?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Mindestens 3 m Abstand zu jeder Nachbargrenze?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pool4" [label="Höchstens 60 m³ Rauminhalt?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höchstens 60 m³ Rauminhalt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pool5" [label="Oberer Rand höchstens 1,50 m\nüber dem Gelände?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Oberer Rand höchstens 1,50 m über dem Gelände?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pool-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Mit Bauführer; Beginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016441/LWI40016441.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndie MA 37 fragen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst die MA 37 fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen2" [label="Offen: vielleicht\nkein Verfahren nötig.\nVorher das Bauamt\nfragen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Offen: vielleicht kein Verfahren nötig. Vorher das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool1" [label="ja"];
+  "pool1" -> "pool2" [label="ja"];
+  "pool2" -> "pool3" [label="ja"];
+  "pool3" -> "pool4" [label="ja"];
+  "pool4" -> "pool5" [label="ja"];
+  "pool5" -> "pool-frei" [label="ja"];
+  "pool5" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool4" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool3" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool2" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool1" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool0" -> "pool-offen2" [label="nein oder\nweiß nicht"];
+}

@@ -198,6 +198,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AussStrG/Fristen.lean",
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/UbG/Fristen.lean"
       ],
       "notiz": "Abs 1: Fristen der ZPO sinngemäß, ausgenommen § 222; Abs 2: Notfristen"

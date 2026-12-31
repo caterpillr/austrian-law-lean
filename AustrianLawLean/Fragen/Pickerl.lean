@@ -16,14 +16,12 @@ open AustrianLawLean.KFG.Begutachtung AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Auf dem Pickerl meines Pkw ist der Jänner 2027 gelocht. Ich komme erst am 25. Mai 2027 zur
     Begutachtung. Ist das noch rechtzeitig?
-    **Antwort:** Nein, im Modell nicht. Nach der alten Fassung des § 57a Abs 3 KFG ginge es bis Ende Mai,
-    aber ab 19. Mai 2027 gilt die neue Fassung ohne Nachfrist, und die Übergangsregel des § 132 Abs 37 Z 3
-    nennt nur die Stichtage Februar bis Juli und August bis Oktober, nicht den Jänner. Am 18. Mai 2027 wäre
-    es noch rechtzeitig; es fehlen 13 Tage (19. bis 31. Mai) auf das Ende des Fensters nach der alten Fassung. Dass die alte
-    Nachfrist hier nicht weiterläuft, folgt dem Wortlaut der Z 3 (Jänner nicht genannt). Z 2 lässt bis zur Austauschplakette die
-    „Begutachtungsfrist“ der Lochung weitergelten und nennt die Nachfrist nicht; ob sie mitgemeint ist, sagen auch die Materialien nicht,
-    und eine Entscheidung gibt es nicht (Dateikopf, **Lesart**). Annahme: Maßgeblich ist die Fassung am Tag der Begutachtung (so setzen es die
-    Materialien voraus, siehe Dateikopf); eine Entscheidung dazu wurde nicht gefunden. -/
+    **Antwort:** Nein, nach dem Gesetzeswortlaut nicht, wenn Sie keine Austauschplakette haben: Ab 19. Mai 2027 gibt es keine
+    Nachfrist mehr, und die Übergangsregel des § 132 Abs 37 Z 3 KFG nennt nur Stichtage von Februar bis Oktober, nicht den
+    Jänner. Gehen Sie deshalb spätestens am 18. Mai 2027 zur Begutachtung. Die Wirtschaftskammer (Stand 07/2026) und der ÖAMTC
+    zählen zwar auch den Jänner zu den Übergangsmonaten, was eine Frist bis Ende Mai ergäbe; eine Entscheidung dazu gibt es
+    aber nicht, verlassen Sie sich nicht darauf. Fragen Sie auch nach, ob Sie eine Austauschplakette verlangen können, denn damit kann Ihr nächster Termin
+    später liegen. -/
 theorem frage_jaenner_2027 :
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 5, 25⟩ = .nein ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 5, 18⟩ = .ja := by

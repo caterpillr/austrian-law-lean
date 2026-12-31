@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/MTDG/Berechtigung.lean"
+        "AustrianLawLean/MTDG/Berechtigung.lean",
+        "AustrianLawLean/MTDG/Vorbehalt.lean"
       ]
     },
     {
@@ -333,6 +334,351 @@
       "dateien": [
         "AustrianLawLean/MTDG/Dienstleistung.lean"
       ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264007",
+      "dateien": [
+        "AustrianLawLean/MTDG/Vorbehalt.lean"
+      ],
+      "hash": "sha256:65d2b6b5a3d4572ce86782828f2a4dd47c3c6f92e52e505b94dc31f001c76ca0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40264121",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:0bf69335d69394461e8829f65d5f5be21167a41f734cf3f8f92923e0b7984383",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40264010",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:daa56d11983e5a42f893d15ac1e5ce09da9627050d242ace636624bb20adf5a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40264011",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:b343e99307aa711acc06cb7f9e5d776f7f32b599df0f9fccc72eca1123669900",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40264072",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:50301451ee8069d85ac672fe95b64ff27484d3892d1ddaab2ea8aefc6ea63081",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40264013",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:9ff99379819fb70955932dba80edd3a26cc28ba9132a9ac93daa13eecea73bc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40264014",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:a360f66b48099b5d6e02b33fa2c69f3a9c87a1331f3dddb29812a06feb5b4ffb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40264073",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:7aca55504b17c6d534fe5afc9ee3f7598b3bc4ba7bb98f0b03f7076241cf452c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40264016",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:3327947e9b6d5248bca9f9fbab1d83795867b3b31c0f8906f3c5a503fa9de9e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40264017",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:cefd6080b1b342aaf72274db4f0a8f5c1422dd8d5bb6e733770dc4aa23bfe7d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40264074",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:94c65304a1562c9d58e6f50f319a895f300b84bfb353c282e2e211b4ff1e3c87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40264019",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:1a5fd0b3c4b0dd690fd593ec00f29e9851ff541c445725a4daa3ebfd39490389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40264020",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:4551b3a251788a4ccbbfa4d25d376e1eb483a28f839ee63f9b0cf3f92ac1b150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40264075",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:04786cb5c9f711085cdc118acb606b7f971d5ee101815a7b80652668b039831e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40264022",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:f68f9f5d919384754e28f1ce014842bfc301703dbeb1a7e62f2aa14fe69c86e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40264023",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:db074cdd041ab5e8d08bbc41f403526b61062e0b899e5dfc6cbc146c4434dd81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40264076",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:ca59ce343b7052cadeab540b67e180528af8c8de6a7653c39299d9bc907d1197",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40264025",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:5fd5a2be563dafaed196c9546707021814f0c825872f79f8305632fdc81b79ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40264026",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:52a061f342428698d3fffd8b859ddb18b63e5e06e8056fb4fef9fdd2e3e90cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40264077",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:5e657fe9d064826391a181941542caa63e5de495df5d7049a68aeba2d5a41db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40264028",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:9237fee04aec3dc5f88771f1e5950478a0ecac404d37d99c4cfab47fa42588af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40264029",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean",
+        "AustrianLawLean/MTDG/Anordnung.lean"
+      ],
+      "hash": "sha256:2db72cdfce9cd9b62712413f83edea4947e6dad1cf31556d3ff1b37c2ef8ed36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40264031",
+      "dateien": [
+        "AustrianLawLean/MTDG/Notfall.lean"
+      ],
+      "hash": "sha256:83fdff898584f2c46c5f85923690fcb874798079dd7fc4dc8bba0b1979920307",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40264037",
+      "dateien": [
+        "AustrianLawLean/MTDG/Notfall.lean"
+      ],
+      "hash": "sha256:cf3df7467caa73effaa9214922ae7aefb9202fef9250a7aface372108137142c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40264038",
+      "dateien": [
+        "AustrianLawLean/MTDG/Notfall.lean"
+      ],
+      "hash": "sha256:3af4015ce44da0d6c928df330d909329d671471bf1285760a5f0afb43ee568ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40264048",
+      "dateien": [
+        "AustrianLawLean/MTDG/Kompetenzen.lean"
+      ],
+      "hash": "sha256:9c20b6a711e4701d7de0bf8f33f0e5670f96949c0175160476c2539d0501161d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
     }
   ],
   "judikatur": [

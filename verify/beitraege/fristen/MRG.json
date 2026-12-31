@@ -1,0 +1,17 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/MRG.lean",
+ "ab_wann": {
+  "eintrittEreignis": "Zahlung",
+  "todVersicherten": "Tod der Mieterin oder des Mieters"
+ },
+ "zeilen": [
+  {
+   "summe": "24bc7c7da8",
+   "id": "abloeseZurueck"
+  },
+  {
+   "summe": "417aeec6a3",
+   "id": "eintrittAblehnen"
+  }
+ ]
+}

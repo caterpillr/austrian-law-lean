@@ -10,7 +10,7 @@ Fassung: RIS 20.12.2026, BAO § 238 (NOR40246314), AbgEO § 26 (NOR40246266), §
 
 Weitere Rechtsgrundlagen (nur im Text zitiert, ohne Stellenschlüssel: §§ 33 und 37 GebG enthalten alle Tarifposten und Übergangsbestimmungen mit mehreren hundert Sätzen):
 * GebG 1957 § 33 (NOR40273691): Tarifpost 5 Abs 5 Z 3 Satz 2 bis 4
-* GebG 1957 § 37 (NOR40281471): Abs 53 Z 5 (Inkrafttreten der Änderung von Tarifpost 5 Abs 5 Z 3 am 1. Jänner 2028, durch Verordnung bis 1. Jänner 2029 verschiebbar)
+* GebG 1957 § 37 (NOR40282516): Abs 53 Z 5 (Inkrafttreten der Änderung von Tarifpost 5 Abs 5 Z 3 am 1. Jänner 2028, durch Verordnung bis 1. Jänner 2029 verschiebbar)
 
 ## Was das Modul rechnet
 

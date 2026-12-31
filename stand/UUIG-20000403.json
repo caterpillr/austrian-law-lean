@@ -1,0 +1,465 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000403",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40018360",
+      "hash": "sha256:aedd45846ddf30a1ea4035e60a6e2a718a4c56e3ce44f74a4b234f599bf268b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40032334",
+      "hash": "sha256:30dd8c1642197bbaa48aa326ec4cb3ed283382f709d1ffdaa749dab17f0b6bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LSB40008804"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40008805",
+      "hash": "sha256:a71b8954d6627b44e8a8962c7c1a1f14390a03ba0a5df8bcc8b3078432f2938f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40021747",
+      "hash": "sha256:5bf9a70841739235d658c4699ad97ffc4139930b5d5cf7f417d7a9458a5ad84c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40008807",
+      "hash": "sha256:c2336954d521306096d52cc74e358243244cc6d6e23dc284fabde13a5bcc6cdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40018362",
+      "hash": "sha256:b6dd781adcb1469b5e71b2f002b4511b942058a8c7b549b7887e3ad3152ac034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LSB40032335",
+      "hash": "sha256:62e32bfe2f0ba536d1ea9ab5900a365b9fe6980b50d6f25875e735751269a107",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean",
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40024877",
+      "hash": "sha256:0cde34eb936bd343cf79d986a7860d506b79e132b06f95673807b2674cab89a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB40016168"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40024878",
+      "hash": "sha256:f650eac608a017a087b9db1e45c0643d8b7fb424ff743d2629098c829077d7ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40016170",
+      "hash": "sha256:45392b11dc38c2fa5994ff502da1fbca6c0bd4c7e852c11c93a588f4f4e50514",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40028879",
+      "hash": "sha256:bc360d72103d8ca29c86264b93b71a41ac61cda52adca05514f41defa73a7b5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40024880",
+      "hash": "sha256:6f11ce56906055a0aa82bfadafc248cd895c316b3fdf5dda87160a828642dcc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40024881",
+      "hash": "sha256:7264987e52f248a2b324d58a78e0ca711b3c3045455a13799e99e3e08bfb36c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40024882",
+      "hash": "sha256:a8762f363acbfee37ded73ee34340d64e2f7c57f348470b465d9c66d125a20b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40024883",
+      "hash": "sha256:72d99b880fad36c71649aa27ba5049230728132b1f4f2d038154a824b3e647e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40024884",
+      "hash": "sha256:5beb72fb32c338068b60b8c935bcbd202230b697a9c6138098e18c4130ba5b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40024885",
+      "hash": "sha256:7e9671ae2488c84a22d8394fea5b9dae730d9699440f65e53915b5a009a7f6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB40016177"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40016178",
+      "hash": "sha256:f44029fc90f28af903f4cbac8a3f4a787c59f8874d85529821edbe517f721f21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40024886",
+      "hash": "sha256:f6d3d0d2265f35f7742b5a2b15fcc948db35988ed0437130be7c9b2f843fd2a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB40016179"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40024887",
+      "hash": "sha256:721eb49d34d224d5b6574fa06aaabecd31e7a9488db0df700cd5dbf97b18d393",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40024894",
+      "hash": "sha256:a56867838e89aff8ff6a871a30df80fb4261fa9233ef736b3c8b11450084331b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Strafen.lean"
+      ],
+      "historisch": [
+        "LSB40016181"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40021748",
+      "hash": "sha256:46683d46376a97ddf2bd505745881f00c67a8a0231b2d060f57668fecf46def1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ],
+      "historisch": [
+        "LSB40011630"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40013243",
+      "hash": "sha256:0ae6c1474140a378943220b180eddce0faa5cceec7d319dbb9c51260197e7148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40011632",
+      "hash": "sha256:2a7e4ac96e87723996a52d710591c1f6fae863294aed7f13128e0c98609e0d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40011633",
+      "hash": "sha256:0bcea643b63a261980696d1daae4ca3018db639626a0e2a6a35389f810505910",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40011634",
+      "hash": "sha256:c3716030f47ca4e766ecb7ef0ecfc24ad91a27125ac01180aa61648f6b081644",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40011635",
+      "hash": "sha256:aea3657a7e77f0cddaa258d6f0c27a59221469733528c2526ddf2d6e2bdf71bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40011636",
+      "hash": "sha256:0b035b2f281593e51b42a30682905aec63866e3efd29283e0d86c7daf2b1c072",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40024896",
+      "hash": "sha256:222d98c46aa3c8352d603e7a63618d97d3d13a83fcf6af132560dcd877fa3517",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40015864",
+      "hash": "sha256:77c7039cfb77afc26a5eb6bf7600ae70dadff950342a7bc6bce0589b46206013",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltschaden.lean"
+      ],
+      "historisch": [
+        "LSB40011638"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40011640",
+      "hash": "sha256:593115b5641a9c23b69a4876c850759f4ad6dd7a2713d299b0cb1bd6e000dcd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Strafen.lean"
+      ]
+    }
+  ]
+}

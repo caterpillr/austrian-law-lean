@@ -569,7 +569,7 @@ def bewertungBindetOberstenGerichtshof (offenkundigeFehlbewertung : Wertung) : A
   | .ja => .ausgeschlossen
   | .offen => .offen
 
-/-- Fehlt ein für die Beurteilung der Anfechtbarkeit notwendiger Ausspruch, hat ihn das Gericht zweiter Instanz in sinngemäßer Anwendung des § 423 nachzutragen (OGH RS0041371): `besteht`, wenn er fehlt, sonst ‚nicht geregelt‘.
+/-- Fehlt ein für die Beurteilung der Anfechtbarkeit notwendiger Ausspruch, hat ihn das Gericht zweiter Instanz in sinngemäßer Anwendung des § 420 (bis 23. Dezember 2026 § 423) nachzutragen (OGH RS0041371): `besteht`, wenn er fehlt, sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 500 Abs 2. -/
 def fehlenderAusspruchNachzutragen (notwendigerAusspruchFehlt : Bool) : Ausgang :=
   if notwendigerAusspruchFehlt then .besteht else .nichtGeregelt

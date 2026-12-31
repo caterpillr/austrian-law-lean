@@ -4,8 +4,11 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Immissionsschutzgesetz – Luft: Zusätzliche Maßnahmen und Fahrverbote (§ 14 Abs 1 bis 3, § 16 Abs 1 und 2)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 14 (`NOR40208921`), § 16 (`NOR40120338`). Eine kundgemachte künftige Fassung ab 1. Jänner 2027 gibt es nicht
-(Abfrage mit `--datum 2031-01-01`); beide Fassungen sind gleich.
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 14 (`NOR40208921`), § 16 (`NOR40120338`). Diese Fassung ist die letzte.
+
+**Außer Kraft seit 29. Dezember 2026.** Das Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, kundgemacht am 28. Dezember 2026) ist seit dem Tag nach der Kundmachung in Kraft. Dieses Modul gilt für Sachverhalte bis 28. Dezember 2026 und bleibt für diese Zeit von Bedeutung. Das neue Recht samt Übergang rechnen `IGL2027.Grenzwerte`, `IGL2027.Plaene`, `IGL2027.Massnahmen`, `IGL2027.Genehmigung`, `IGL2027.Strafen` und `IGL2027.Rechtsschutz` (RIS-Nummer 20013372). Wortlaut laut Kundmachung:
+* **§ 54 Abs 1 IG-L 2027:** *Dieses Bundesgesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.* **Abs 2 Z 1:** außer Kraft treten *Art. I und Art. VII des Bundesgesetzes […] (Immissionsschutzgesetz – Luft, IG-L), BGBl. I Nr. 115/1997, in der Fassung BGBl. I Nr. 73/2018, unbeschadet § 55 Abs. 4*.
+* Geltung als Datum: `IGL.Grenzwerte.altesRechtGilt`.
 
 Zitate:
 * **§ 16 Abs 1 IG-L (Satz 1):** „Bei Überschreitungen des Jahresmittelwerts für Stickstoffdioxid gemäß Anlage 1a um mehr als 10 […] oder bei mehr als 35 Überschreitungen des Tagesmittelwerts für PM 10 gemäß Anlage 1a und wenn zu erwarten ist, dass trotz Anordnung und Umsetzung von Maßnahmen gemäß §§ 13 bis 15 in der Fassung dieses Bundesgesetzes BGBl. I Nr. 77/2010 weitere Überschreitungen des Jahresmittelwerts für Stickstoffdioxid gemäß Anlage 1a um mehr als 10 […] oder mehr als 35 Überschreitungen des Tagesmittelwerts für PM 10 gemäß Anlage 1a auftreten, sind unter Beachtung der Grundsätze des § 9b Maßnahmen anzuordnen.“ Z 4: „zeitliche und räumliche Beschränkungen für Kraftfahrzeuge, ausgenommen die in Abs. 2 genannten Fahrzeuge“.

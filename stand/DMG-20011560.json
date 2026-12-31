@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20011560",
+  "indizes": [
+    "80/04 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "DMG",
+      "gesetzesnummer": "20011560",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40234810",
+      "hash": "sha256:b434df696d336b9478d1ea5f9841e60ab425b73a3447ff5365a793d81a31b410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DuengMG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "DMG",
+      "gesetzesnummer": "20011560",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234817",
+      "hash": "sha256:417c4dc55b21fdf9cfbe9ce5c7fdad05f14b3151ebb9548e3b7b0c1751739d9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DuengMG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "DMG",
+      "gesetzesnummer": "20011560",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40234820",
+      "hash": "sha256:dd2d81923d89d0362217677920ef8cf5b3c618db470b95f372d8573252a19f36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DuengMG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "DMG",
+      "gesetzesnummer": "20011560",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40234823",
+      "hash": "sha256:3902a39ef0593d57531ee6c80a0117e73f46f07e90103da652c7a71c1272af60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DuengMG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "DMG",
+      "gesetzesnummer": "20011560",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40234803",
+      "hash": "sha256:0d90d8d62b6e56edb30b3e47c61ce57093c1f3891dccb6b1a8c3a5f246161336",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DuengMG/Zulassung.lean"
+      ]
+    }
+  ]
+}

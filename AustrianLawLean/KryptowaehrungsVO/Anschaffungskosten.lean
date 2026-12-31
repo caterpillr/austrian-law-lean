@@ -3,11 +3,12 @@ import AustrianLawLean.EStG.Krypto
 /-!
 # Kryptowährungsverordnung: Anschaffungskosten und Bewertung (§§ 1 bis 6 KryptowährungsVO)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026. Kryptowährungsverordnung, BGBl. II Nr. 455/2022
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. Kryptowährungsverordnung, BGBl. II Nr. 455/2022
 (Kurzbezeichnung im RIS: `KryptowährungsVO`, Gesetzesnummer 20012106): § 1 (`NOR40248953`), § 2
 (`NOR40248954`), § 3 (`NOR40248955`), § 4 (`NOR40248956`), § 5 (`NOR40248957`), § 6 (`NOR40248958`),
 § 7 (`NOR40248959`). Ermächtigung: § 27a Abs 4 Z 3a und § 93 Abs 4a Z 1 EStG 1988 (`NOR40263362`,
-`NOR40254915`).
+`NOR40282706`).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 93 `NOR40254915`.
 
 Zitate:
 * **§ 27a Abs 4 Z 3a Satz 1 EStG:** „Bei allen auf einer Kryptowährungsadresse bzw. Kryptowährungswallet

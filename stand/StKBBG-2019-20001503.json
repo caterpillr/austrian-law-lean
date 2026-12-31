@@ -84,7 +84,8 @@
       "hash_stand": "2026-12-25",
       "notiz": "Übergang zur Novelle 83/2026 (Betriebe); für die Besuchspflicht ohne Wirkung",
       "dateien": [
-        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean"
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/StmkKBBG/Tageseltern.lean"
       ]
     },
     {
@@ -282,6 +283,216 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/StmkKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40025100",
+      "hash": "sha256:fab55fa953d9d93c0b8c39651d71a48f8bb5897b4dc813975d8549c7f18ece28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LST40036579",
+      "hash": "sha256:532caf83a4ebecbb02a39c3315115dca113ff5bf494e4c73167ff70cbda340d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40025105",
+      "hash": "sha256:db12a5e67993a256335a519e48bd0a6e904a62d9e2cfb9bf1116ec91f409d65e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40036580",
+      "hash": "sha256:1592cbb9445fdccdf5654438b9248705643caf32c88476d47f836a1f20f3f5cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40036581",
+      "hash": "sha256:aa71844e074e4b4d648117393aeaf4ba72c7db83dfbe0d603322197f0cc1d3d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40025117",
+      "hash": "sha256:e4855f93c5c55cd4d4a927f19f2125b5734ea0c9de209acba2e41810b827041c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40036589",
+      "hash": "sha256:fe2a349fa1e495ba929a927ac2f6ab04c80bafd41ad434edcad5de19b267ee36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40036590",
+      "hash": "sha256:d2cf860030135062c7558f47df220080f32cb3de71e5cc7f3b7141b751b1d34d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LST40025121",
+      "hash": "sha256:628e9e03e2d620bf0591ee02c9f809de640d481d9fc0a7023e4d1b17d4eaaad5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LST40025136",
+      "hash": "sha256:c90293f81f90be3f34d8ebc63958d1de6ee47828dfe339eaae60ee9d1bcf96af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LST40025137",
+      "hash": "sha256:2a94aaae8c6a7e10e6b65ed9bda5b6d240575cec1b2490d03040ca7f219bdbdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LST40033190",
+      "hash": "sha256:0c794a64d4057154c87f92e659b0edfff50ee3a8aff481bb82948447f8f88edf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LST40036594",
+      "hash": "sha256:cac2b1b1bcd93205416754271ed3c6d99963ec782ede87966382866c70c76409",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Tageseltern.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40025128",
+      "hash": "sha256:ef185db8fb335c15a30c1246414bba1fd28a86fd68371047f6e09ca32320358d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Tageseltern.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LST40036595",
+      "hash": "sha256:66534885e503d0e35f64fb9e58d777ef2412253c6455a088f1da38d0eb557edd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Tageseltern.lean"
       ]
     }
   ]

@@ -3,8 +3,12 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Immissionsschutzgesetz – Luft: Grenzwerte, Überschreitung und Alarmwerte (§ 3, Anlagen 1, 4 und 6, § 26a)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, BGBl. I Nr. 115/1997, Gesetzesnummer 10011027) § 3 (`NOR40192299`), Anlage 1 (`NOR40192316`), Anlage 4 (`NOR40120352`), Anlage 6 (`NOR40192318`), § 26a (`NOR40019222`). Eine kundgemachte künftige Fassung ab 1. Jänner 2027 gibt es nicht
-(Abfrage mit `--datum 2031-01-01`); beide Fassungen sind gleich.
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, BGBl. I Nr. 115/1997, Gesetzesnummer 10011027) § 3 (`NOR40192299`), Anlage 1 (`NOR40192316`), Anlage 4 (`NOR40120352`), Anlage 6 (`NOR40192318`), § 26a (`NOR40019222`). Diese Fassungen sind die letzten.
+
+**Außer Kraft seit 29. Dezember 2026.** Das Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, kundgemacht am 28. Dezember 2026) ist seit dem Tag nach der Kundmachung in Kraft. Dieses Modul gilt für Sachverhalte bis 28. Dezember 2026 und bleibt für diese Zeit von Bedeutung. Das neue Recht samt Übergang rechnen `IGL2027.Grenzwerte`, `IGL2027.Plaene`, `IGL2027.Massnahmen`, `IGL2027.Genehmigung`, `IGL2027.Strafen` und `IGL2027.Rechtsschutz` (RIS-Nummer 20013372). Wortlaut laut Kundmachung:
+* **§ 54 Abs 1 IG-L 2027:** *Dieses Bundesgesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.* **Abs 2 Z 1:** außer Kraft treten *Art. I und Art. VII des Bundesgesetzes […] (Immissionsschutzgesetz – Luft, IG-L), BGBl. I Nr. 115/1997, in der Fassung BGBl. I Nr. 73/2018, unbeschadet § 55 Abs. 4*.
+* **§ 55 Abs 1 Satz 1:** *Die auf Grund des IG-L vor Inkrafttreten dieses Bundesgesetzes erlassenen Verordnungen des Bundesministers für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft bleiben bis zur Neuregelung der entsprechenden Sachgebiete durch Verordnungen auf Grund dieses Bundesgesetzes in Geltung.*
+* **§ 55 Abs 2 bis 4 (nicht gerechnet):** Für Verordnungen des Landeshauptmanns, Programme nach § 9a und Genehmigungen nach § 20 gelten eigene Übergänge (bei bestehender Überschreitung eines Grenzwerts nach Anlage 1 Punkt 1.2 des neuen Gesetzes, bis 31. Dezember 2028 bzw. 1. Jänner 2028).
 
 Zitate:
 * **§ 3 Abs 1 IG-L:** „Im gesamten Bundesgebiet gelten die unter Bedachtnahme auf die einschlägigen wissenschaftlichen Erkenntnisse in den Anlagen 1 und 2 festgelegten Immissionsgrenzwerte zum dauerhaften Schutz der menschlichen Gesundheit.“ **Abs 2:** „Für die Luftschadstoffe Schwefeldioxid und Stickstoffdioxid gelten im gesamten Bundesgebiet die in Anlage 4 festgelegten Alarmwerte.“
@@ -30,6 +34,10 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "IG-L §3" --gericht Vwgh --text`, `.
 
 **Annahmen:** (1) Die Messwerte sind Eingaben in der Einheit der letzten Stelle des Grenzwerts (bei Blei Zehntel µg/m³, sonst ganze Einheiten); ein um eine Stelle genauerer Messwert ist in einem Zehntel dieser Einheit angegeben. (2) Die Anlage 6 lit a gilt nach ihrem Wortlaut für Immissionsgrenzwerte; für Alarmwerte wird sie sinngemäß angewendet (Annahme; § 7 Abs 2 sagt dasselbe für den AEI). (3) Ob ein Messwert gültig ist und ob eine Messstelle nach § 5 betrieben wird, ist Eingabe. (4) Der Schaltjahrbezug des Jahresmittels folgt `Grundlagen.Datum.schaltjahr`. (5) **Toleranzmarge Stickstoffdioxid (Lesart, gestützt auf Wortlaut und Behördenpraxis, keine Entscheidung):** Der Grenzwert des Jahresmittelwerts bleibt 30 µg/m³; für die Überschreitung zählt nach Anlage 6 lit a („unter Berücksichtigung der festgelegten Überschreitungsmöglichkeiten und Toleranzmargen“), § 2 Abs 13 („Toleranzmarge im Sinne dieses Bundesgesetzes bezeichnet das Ausmaß, in dem der Immissionsgrenzwert innerhalb der in Anlage 1 festgesetzten Fristen überschritten werden darf, ohne die Erstellung von Statuserhebungen (§ 8) und Programmen (§ 9a) zu bedingen“) und der Fußnote **) die Toleranzmarge von 5 µg/m³, die „gleich bleibend ab 1. Jänner 2010“ gilt und mangels Entfalls-Verordnung weitergilt: Überschritten ist der Wert also erst ab 36 µg/m³ (`Grenzwert.toleranzmarge`, `Grenzwert.ueberschreitungsschwelle`, `no2_toleranzmarge`). Gegenlesart: Dieselbe Fußnote sagt, der Grenzwert von 30 µg/m³ sei „ab 1. Jänner 2012 einzuhalten“; wer das als Ende der Marge liest, rechnet mit 31. Die Verordnung zum Entfall steht nicht im RIS, die Behörden rechnen mit 35 (Sekundärquelle). Ob § 16 Abs 1 („um mehr als 10 […] gemäß Anlage 1a“) auf 30 oder 35 aufbaut, ist nicht entschieden; `IGL.Fahrverbot` rechnet mit dem Grenzwert 30 (**Lesart**, keine Entscheidung; die Materialien ErläutRV 782 BlgNR XXIV. GP zu Z 37 und Z 39 sprechen eher für 30 plus 10, siehe dort, Issue 140, teilweise).
 
+## Mutationstest
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die neue Definition `altesRechtGilt`: 6 Mutanten, 6 gültig, 6 getötet, 0 überlebt.
+
 ## Nicht modelliert
 
 * Die Anlage 2 (weitere Immissionsgrenzwerte), die Anlagen 5, 5a bis 5c (Zielwerte), 7 und 8 (AEI), der Schwefeldioxid-Sonderfall der Fußnote *) (drei Halbstundenmittelwerte pro Tag bis 350 µg/m³, höchstens 48 im Kalenderjahr), die Grenzwerte für Arsen, Kadmium, Nickel und Benzo(a)pyren (Anlage 1a, ng/m³), Kennwerte wie Winter- und Perzentilwerte, die Verordnungsermächtigung des § 3 Abs 5, das Messkonzept (§ 4) und die Messstellen (§ 5).
@@ -42,6 +50,13 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.IGL.Grenzwerte
 
 open AustrianLawLean.Grundlagen
+
+/-- **Geltung des alten IG-L** (BGBl. I Nr. 115/1997): bis einschließlich 28. Dezember 2026; seit dem 29. Dezember 2026 gilt das IG-L 2027
+(§ 54 Abs 1 und 2 Z 1, BGBl. I Nr. 125/2026). Die übrigen Funktionen dieses Gebiets rechnen nur das alte Recht. -/
+def altesRechtGilt (tag : Datum) : Bool := Datum.le tag ⟨2026, 12, 28⟩
+
+theorem altes_recht_bis :
+    altesRechtGilt ⟨2026, 12, 28⟩ = true ∧ altesRechtGilt ⟨2026, 12, 29⟩ = false := by decide
 
 /-- Die Immissionsgrenzwerte der Anlagen 1a und 1b, die das Modell kennt (Auswahl). -/
 inductive Grenzwert where

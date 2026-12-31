@@ -1,0 +1,65 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001302",
+  "indizes": [
+    "5710 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "Sportehrenzeichen-VO Stmk",
+      "gesetzesnummer": "20001302",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40019911",
+      "hash": "sha256:2cfedd36756818939deb168122860722debd0c733ff592fd952d408b5b560e3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkSportEhrenzV/Auszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sportehrenzeichen-VO Stmk",
+      "gesetzesnummer": "20001302",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40019912",
+      "hash": "sha256:2fd7217bb2ad4a176c38e464b3efdb38e19f1f9ed79c165be70059cc98dd079f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkSportEhrenzV/Auszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sportehrenzeichen-VO Stmk",
+      "gesetzesnummer": "20001302",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40019913",
+      "hash": "sha256:e81fba9130ae1b975cd7d1e815bcade9ac981905d6e79aef28b8f434e5740f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkSportEhrenzV/Auszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sportehrenzeichen-VO Stmk",
+      "gesetzesnummer": "20001302",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40019915",
+      "hash": "sha256:c67c6a9b6167e978caf1233d6bcd47f5f6609b55f5be1db16fe1cc6d896ec637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkSportEhrenzV/Auszeichnungen.lean"
+      ]
+    }
+  ]
+}

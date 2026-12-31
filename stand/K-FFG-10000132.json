@@ -1,0 +1,107 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000132",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40016566",
+      "hash": "sha256:ca8a837e36021fba88861263e481addbe93f8f3dc71bbcda9d5c7639ad71b838",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40019942",
+      "hash": "sha256:08c41a7cd315e9db757cf4682c3f30949bb42f50c6f23d7d1d99b5bbdc855a4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40016568",
+      "hash": "sha256:83c3b5bcca7fb107d24a1fc8cde30d3efdd53e8f3a7eaf8c7bf495292e316548",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40019943",
+      "hash": "sha256:675064a7de94ca1c29cd662c303e1ee83d632e6298285957ae6164801abd9990",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40019945",
+      "hash": "sha256:6a4709f75146e04786c6a27423db6afdc2a7ea0407f49f841d4e577a907dcb93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LKT40019947",
+      "hash": "sha256:3774752d69e165c96d60e1ea5f980ba208a52189c5cbe5a5b08f14ad3d1868f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019946",
+      "hash": "sha256:aa9761c8638f9064da59c4e66133450690da6df21ae213a5b2507ed2ba1bfd5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
+    }
+  ]
+}

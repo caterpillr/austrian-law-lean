@@ -73,6 +73,7 @@
         "AustrianLawLean/FLAG/Studienzeit.lean",
         "AustrianLawLean/FLAG/Ueberbrueckung.lean",
         "AustrianLawLean/FLAG/Verlaengerung.lean",
+        "AustrianLawLean/FLAG/WaisenVolljaehrig.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/FamilienbeihilfeZweiHaushalte.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
@@ -121,7 +122,8 @@
         "AustrianLawLean/FLAG/Ausschluss.lean",
         "AustrianLawLean/FLAG/DiagrammFamilienbeihilfe.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
-        "AustrianLawLean/FLAG/Kalender.lean"
+        "AustrianLawLean/FLAG/Kalender.lean",
+        "AustrianLawLean/FLAG/WaisenVolljaehrig.lean"
       ]
     },
     {
@@ -257,7 +259,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/FLAG/Waisen.lean"
+        "AustrianLawLean/FLAG/Waisen.lean",
+        "AustrianLawLean/FLAG/WaisenVolljaehrig.lean",
+        "AustrianLawLean/Fragen/FamilienbeihilfeWaisen.lean"
       ]
     },
     {
@@ -1231,6 +1235,14 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/WaisenVolljaehrig.lean"
       ]
     }
   ]

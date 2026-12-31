@@ -7,6 +7,11 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): § 1 (`NOR40269857`), Art. 1 § 1a (`NOR40269866`), Art. 1 § 2 (`NOR12098164`), Art. 1 § 3 (`NOR40210694`), Art. 1 § 4 (`NOR40269858`), Art. 1 § 5 (`NOR40269859`).
 
+Zum 1. Jänner 2027 (BGBl. I Nr. 62/2026, § 79 Abs 193): § 3 Abs 1 (`NOR40280220`) streicht die Worte „auf Grund ihres
+Lebensalters“: „wenn diese nicht gemäß § 1 Abs. 2 lit. e von der Arbeitslosenversicherungspflicht ausgenommen sind.“ § 1 Abs 2
+lit e (`NOR40280219`) verliert zugleich die Ausnahme für die Korridorpension und die Altersgrenze. Die Funktion
+`einbezogen` rechnet nach dem Tag.
+
 Dieses Modul bildet Art. I des AlVG ab: den Kreis der Versicherten (§ 1) samt den Ausnahmen, die mehrfach geringfügig Beschäftigten (§ 1a), die Heimarbeiter (§ 2), die Einbeziehung Selbständiger mit ihren Fristen (§ 3), die Meldepflichten (§ 4) und den erweiterten Dienstgeberbegriff (§ 5). Die Summenregel der Geringfügigkeit (§ 1 Abs 2 lit d und Abs 4 Satz 1, § 5 Abs 2 ASVG) steht schon in `AlVG.Arbeitslosengeld` (`Arbeitslosengeld.arbeitslosenversichert`); hier ist sie die Eingabe `Fall.geringfuegig`. Die Anwartschaft, die Bezugsdauer und die Höhe (§§ 14, 18, 21) stehen ebenfalls dort. Aufgehobene Teile (lit f des Abs 1, die Anmerkungen des RIS) sind nicht modelliert.
 
 Zitate:
@@ -107,6 +112,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Norm „AlVG
 ## Mutationstest
 
 Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 158 Mutanten, 141 gültig, 134 getötet, 7 überlebt, 17 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: naechsterMonatsletzter und austrittEnde; gezielt von Hand mutiert (Tag 28, Tag 1 statt des letzten Tages, erster statt letzter Tag, keine Verschiebung): alle getötet durch die Sätze zu den Monatsgrenzen. Überlebende (7), alle gleichwertig: ausnahmeSchulpflicht mit Tag 0 statt 1 (der 0. Juli ist kein gültiges Datum, für gültige Daten dieselbe Entscheidung); fünfmal vertauschte Argumente von spaeter (einbeziehungsbeginn dreimal, neuerlicheEinbeziehung, entsandtenBeginn): spaeter ist symmetrisch (Satz spaeter_comm); in einbeziehungsbeginn kleiner statt kleiner-gleich beim Ordnen des Paares (bei gleichen Tagen ist die Reihenfolge gleichgültig). Nicht mutiert: das Muster musterDienstnehmer (Beispieldaten).
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die geänderte Definition `einbezogen`: 14 Mutanten, 14 gültig, 14 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -298,11 +305,16 @@ def naechsterMonatsletzter (d : Datum) : Datum :=
   ⟨e.jahr, e.monat, Datum.tageImMonat e.jahr e.monat⟩
 
 /-- Abs 1: Wer der Pflichtversicherung in der Pensionsversicherung nach dem GSVG unterliegt oder nach § 5 GSVG davon
-    ausgenommen ist, kann einbezogen werden, wenn er nicht nach § 1 Abs 2 lit e (Lebensalter) ausgenommen ist. Abs 2: Er wird
-    einbezogen, wenn er fristgerecht seinen Eintritt erklärt.
+    ausgenommen ist, kann einbezogen werden, wenn er nicht nach § 1 Abs 2 lit e ausgenommen ist. Bis 31. Dezember 2026 zählt
+    nur die Ausnahme „auf Grund ihres Lebensalters“ (`litEAlter`), ab 1. Jänner 2027 jede Ausnahme nach lit e, die dann
+    keine Altersgrenze mehr hat (`litELeistung`: Leistung zuerkannt oder Anspruchsvoraussetzungen erfüllt, ab dem folgenden
+    Kalendermonat). `tag` ist der Tag, für den die Einbeziehung beurteilt wird. Abs 2: Er wird einbezogen, wenn er
+    fristgerecht seinen Eintritt erklärt.
     @key art1p3/abs1, art1p3/abs2/satz1 -/
-def einbezogen (gsvgPensionspflicht gsvgAusnahmeNachParagraf5 ausnahmeNachLitE : Bool) (eintrittFristgerecht : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool ((gsvgPensionspflicht || gsvgAusnahmeNachParagraf5) && !ausnahmeNachLitE)) eintrittFristgerecht
+def einbezogen (tag : Datum) (gsvgPensionspflicht gsvgAusnahmeNachParagraf5 litEAlter litELeistung : Bool)
+    (eintrittFristgerecht : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool ((gsvgPensionspflicht || gsvgAusnahmeNachParagraf5)
+    && !(if Datum.le ⟨2027, 1, 1⟩ tag then litELeistung else litEAlter))) eintrittFristgerecht
 
 /-- Abs 3 Satz 1: Der Eintritt ist innerhalb von sechs Monaten ab der Verständigung zu erklären. Der Tag, auf den die Frist
     der Monate nach der Verständigung fällt (gleiche Tageszahl), gehört noch dazu (Annahme, siehe Spannungen). Fällt er auf einen Samstag, Sonntag oder
@@ -529,10 +541,13 @@ theorem sonstige_beginne_beispiele :
 /-- Beispiel: Einbezogen sind nur Selbständige, die Abs 1 erfüllen und fristgerecht eintreten; ein Austritt beendet die
     Einbeziehung am letzten Tag. -/
 theorem einbezogen_beispiele :
-    einbezogen true false false .ja = .ja ∧ einbezogen false true false .ja = .ja ∧
-    einbezogen false false false .ja = .nein ∧ einbezogen true false true .ja = .nein ∧
-    einbezogen true false false .nein = .nein ∧ einbezogen true false false .offen = .offen ∧
-    einbezogen false false false .offen = .nein ∧
+    einbezogen ⟨2026, 6, 1⟩ true false false false .ja = .ja ∧ einbezogen ⟨2026, 6, 1⟩ false true false false .ja = .ja ∧
+    einbezogen ⟨2026, 6, 1⟩ false false false false .ja = .nein ∧ einbezogen ⟨2026, 6, 1⟩ true false true false .ja = .nein ∧
+    einbezogen ⟨2026, 6, 1⟩ true false false true .ja = .ja ∧
+    einbezogen ⟨2026, 12, 31⟩ true false true false .ja = .nein ∧ einbezogen ⟨2027, 1, 1⟩ true false true false .ja = .ja ∧
+    einbezogen ⟨2026, 12, 31⟩ true false false true .ja = .ja ∧ einbezogen ⟨2027, 1, 1⟩ true false false true .ja = .nein ∧
+    einbezogen ⟨2027, 1, 1⟩ true false false false .nein = .nein ∧ einbezogen ⟨2027, 1, 1⟩ true false false false .offen = .offen ∧
+    einbezogen ⟨2027, 1, 1⟩ false false false false .offen = .nein ∧
     einbezogenAm ⟨2020, 1, 1⟩ (some ⟨2025, 2, 28⟩) true ⟨2025, 2, 28⟩ = true ∧
     einbezogenAm ⟨2020, 1, 1⟩ (some ⟨2025, 2, 28⟩) true ⟨2025, 3, 1⟩ = false ∧
     einbezogenAm ⟨2020, 1, 1⟩ none false ⟨2025, 3, 1⟩ = false := by

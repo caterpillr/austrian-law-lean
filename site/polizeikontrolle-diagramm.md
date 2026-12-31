@@ -1,12 +1,12 @@
 # Polizeikontrolle: Muss ich mich ausweisen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Die Polizei spricht Sie an und will wissen, wer Sie sind. In Österreich müssen Sie nicht immer einen Ausweis zeigen. Der Baum folgt § 35 des Sicherheitspolizeigesetzes.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:polizeikontrolle|Entscheidungsbaum: Muss ich mich bei einer Polizeikontrolle ausweisen? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

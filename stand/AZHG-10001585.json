@@ -1,0 +1,232 @@
+{
+  "gesetzesnummer": "10001585",
+  "indizes": [
+    "12/03 Entsendung ins Ausland"
+  ],
+  "normen": [
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40134217",
+      "hash": "sha256:d58a21b05b160c48e3c30d8279d2994ec8c2193bc08a1998c52166ca0a49c09c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40172080",
+      "hash": "sha256:a428f3d0ea687b2d0bdee0f2a14f5cdfa7bb5e20e3aabf436dea67340e8acc38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40189304",
+      "hash": "sha256:3a57604eb95ddb1235b9541381a4e973f008063815751e8599bec9cf3cef95cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40134218",
+      "hash": "sha256:b42b4d2d652cdb05803b4c967f0d76c62edbc20e8a1ccc98b0b9113ed63b81b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12017513",
+      "hash": "sha256:8439990fe379b2fce4acb328fb155292f30939932298386ed740cf2815d32315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12017514",
+      "hash": "sha256:59471681740f96482fab6ddc26c5a1f753c4c81c3c27b00561d73510cc27d171",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40205829",
+      "hash": "sha256:9e6860069e0c81dfcf3dc8fb3f85b785711fa546f30c1cb8199825212b4792ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40134220",
+      "hash": "sha256:752ee54dc188bcbd677f9c89d983218387f0a9ce8bc9ea207cba6653c86e39dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40134221",
+      "hash": "sha256:e9609151e94428284940958a39f12c33e5e084912a6b41cd3546c547c881b46d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40185839",
+      "hash": "sha256:d070eafdfb0977f595f9c3bf5cf36c9a1b0984b2583e6102afb082f160e1e6fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40134223",
+      "hash": "sha256:e81b00b30e18ff9069e7895bd3a6b33a3f41a2febf00a6ebef099f7a0eedfd37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40048823",
+      "hash": "sha256:ef156b193a3a9720263164436048a9134809889bcbc7c7f25f533945db360caf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40061727",
+      "hash": "sha256:d2a55ecd8199d708d144a09e54b25b3970c61adcfbabe7fb217ce44a34366433",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40134225",
+      "hash": "sha256:eb641d5eb873bba3f10fdfdffe434a1ae8c8d1f29caed94dc9c73356898a399a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AZHG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    }
+  ]
+}

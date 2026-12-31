@@ -81,20 +81,17 @@ einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 * **Offene Wertung bleibt offen (ausgewiesen, `uvp_offen_ktn`):** Sind lit a, lit b und lit d nicht erfüllt und ist die Lage nach
   lit c offen, ist die UVP-Pflicht offen und nicht „nein“.
 * **Auflagefrist (`auflage_grenze`):** Für die Umweltverträglichkeitserklärung und den Planentwurf genügen 42 Tage, 41 nicht
-  (sechs Wochen). Den fertigen Plan regelt § 20b Abs 7 (mindestens zwei Wochen), er ist nicht modelliert.
+  (sechs Wochen). Den fertigen Plan regelt § 20b Abs 7 (mindestens zwei Wochen, `AustrianLawLean/KtnFLG/Fristen.lean`).
 
 ## Nicht modelliert
 
-* § 11 Abs 1 und 2 (Stimmrecht der Miteigentümer, Wahlkörper, Stichwahl, Los, Neuwahl): nicht modelliert; das Quorum der Wahl ist der einzige Teil.
-* § 11 Abs 4 Satz 3 und 4 (Mitteilung an die Agrarbehörde, Genehmigung als erteilt, wenn nicht binnen einem Monat versagt):
-  nicht modelliert. Der Monat ist ein Kalendermonat und braucht das Fristende aus `Grundlagen/Fristende.lean`, das hier nicht
-  verdrahtet ist; die Versagungsgründe (lit a bis c) sind nicht modelliert.
-* § 17 Abs 5 (Antragsfrist von zwei Monaten nach der Übernahme): nicht modelliert. § 19 Abs 3 steht in
-  `AustrianLawLean/KtnFLG/Abfindung.lean`.
+* § 11 Abs 1 Satz 3, Abs 2 lit c bis e, Abs 4 Satz 3 bis 5 (Ausscheiden, Stimmrecht, Stichwahl, Genehmigungsfiktion) und
+  § 17 Abs 2, 3 und 5 stehen in `AustrianLawLean/KtnFLG/Fristen.lean`; § 11 Abs 2 lit a und b (Ausschreibung, Wahlkörper) sind
+  nicht modelliert. § 19 Abs 3 steht in `AustrianLawLean/KtnFLG/Abfindung.lean`.
 * § 20a Abs 2 lit c und lit d (Schutzgebiete und naturnahe Strukturelemente): nur als Wertungsparameter, keine Auswertung der
   Schutzgebiete.
-* § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung binnen sechs Wochen ab Zustellung, Entscheidung binnen drei Monaten): nicht modelliert.
-* § 20b Abs 3 und Abs 4 Satz 3 (Stellungnahmefristen) und § 20b Abs 7 (Auflage des fertigen Plans, zwei Wochen): nicht modelliert.
+* § 20a Abs 4, § 20b Abs 3, Abs 4 Satz 3, Abs 5 Satz 1, Abs 7 und 10 sowie § 116 Abs 2 und 3 stehen in
+  `AustrianLawLean/KtnFLG/Fristen.lean`.
 * § 22 Abs 1 (Kosten je nach Wert der Grundabfindungen und anderen Vorteilen, neben § 115 Abs 2) und § 115 Abs 2 soweit „nicht anderes vereinbart“ ist: nicht modelliert; die Vereinbarung hat hier keine Eingabe.
 * § 31 Abs 1 (vorläufige Übernahme) steht in `AustrianLawLean/KtnFLG/Abfindung.lean`.
 * § 115 Abs 3 (Befreiung von der Kostentragung zur Vermeidung unbilliger Härten) und § 22 Abs 2 (Beitrag nicht einbezogener

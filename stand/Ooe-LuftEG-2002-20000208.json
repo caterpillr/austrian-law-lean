@@ -1,0 +1,320 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000208",
+  "indizes": [
+    "61 Luftreinhaltung, Lärmschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40026797",
+      "hash": "sha256:5e1cb146676f5e81f1ec590de31ed877991910c7fd6870a7faf087d5d43187e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LOO40021774"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3 gegen die Fassung vom 1. 6. 2025 abgeglichen",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "LOO40026799",
+      "hash": "sha256:971704b4ae97d5685be0fa688178bf3e57adbfe4cfd923cf3e2c6c28f576e224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LOO40021781"
+      ],
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO40015433",
+      "hash": "sha256:03ccc1ce27c5a6c6d35b9ba01f79d961a404b1f9023c8faeee3bfa214b677eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Kehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40004209",
+      "hash": "sha256:a2bac89fa103cdebe711853bdff29eb7e92d52f3185f5b0951ac4be831ded4a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Kehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40026794",
+      "hash": "sha256:1ccfa2ffd17474c0fcebea93c8a764ade5fd84f59f518b75de0984afca05cc69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LOO40015427"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40026795",
+      "hash": "sha256:7a98b6d559f44a501ebbf0b7162b6d47013500d3165cdb3b64a06d02b0b3c808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40004193"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40019063",
+      "hash": "sha256:ae181f43073e7817262defdf7f8bf3dec8a4e7ccfae1a1a07256019e6a0202e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Bewilligung.lean",
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40026796",
+      "hash": "sha256:bcda017584a21870034ce3efe3a644b00f36b2ed5755dc49687b94ddcbc13026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Abnahme.lean"
+      ],
+      "historisch": [
+        "LOO40015429"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40004197",
+      "hash": "sha256:374ac0dce04c6c94a6e0c2bd3b14c03e9e4735adfed062bfa4cc56239a53e263",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40019065",
+      "hash": "sha256:be487e6417ac4d7eeea5f1db3b218bf9226d189acdab444e800c2cfbf1b58355",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Maengel.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO40004202",
+      "hash": "sha256:a2eb3bd59d2cd949cb2435341bcf784c3061b22bfba60edbd45496615a537f61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "LOO40026798",
+      "hash": "sha256:718329fa54a97f393be45682cd5a32798692729ad208038ea8318831b8135853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Inspektion.lean"
+      ],
+      "bekannt": [
+        "LOO40026805"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LOO40021779",
+      "hash": "sha256:848fd35b51a331191d8758b84ae81e9a106709354a522a2e92d2aea2ca3d6273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40026803",
+      "hash": "sha256:dc482dc5041b8a10cafc43c412098bce0a06380f2d39b20f31075e8aa3a0928b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Datenbank.lean",
+        "AustrianLawLean/OoeLuftEG/Register.lean",
+        "AustrianLawLean/OoeLuftEG/Strafen.lean"
+      ],
+      "historisch": [
+        "LOO40024990"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40019066",
+      "hash": "sha256:2f7d5e2ca526194c2d0ecd5f4cf211b3a996172efa922e4419294a843cfcea6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Abnahme.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LOO40026793",
+      "hash": "sha256:191cb14e33837760d96b628d084e884d855cf791eee9de504fda62bdb7314747",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Register.lean"
+      ],
+      "historisch": [
+        "LOO40019070"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LOO40004208",
+      "hash": "sha256:006c64fb7850eb0445ffcacf487acd00a95bc7aaf3d2cc0d6310c4574a1ebb4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Datenbank.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LOO40026800",
+      "hash": "sha256:5e9e9246d54181d49f0b967c7c92fed9082ab7bba1ac783acc99239ac1d912cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Gasanlagen.lean"
+      ],
+      "historisch": [
+        "LOO40019067"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "LOO40026788",
+      "hash": "sha256:45986a170092e18fdb90d2403419c65bde8cbeb57b00b2a6b021b676118a17a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Datenbank.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LOO40019069",
+      "hash": "sha256:017fe54bf168c23366e96aa812fb7e4705bb8297ca46f9ff3b22b3317523d519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Register.lean"
+      ]
+    }
+  ]
+}

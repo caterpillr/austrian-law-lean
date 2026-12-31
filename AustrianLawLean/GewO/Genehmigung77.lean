@@ -9,6 +9,8 @@ die beiden Maßstäbe, die Luftschadstoffregel, die Abfälle, das Recht, vor Rec
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 77 (`NOR40124685`) seit 1. Jänner 2011, § 78 (`NOR40150218`) seit 1. Jänner 2014.
 Vor dem jeweiligen Beginn gibt das Modul keine Antwort.
 
+**Hinweis (Dezember 2026):** Das hier genannte Immissionsschutzgesetz – Luft ist seit 29. Dezember 2026 durch das IG-L 2027 (BGBl. I Nr. 125/2026) ersetzt. Nach dessen § 50 Abs 2 sind Verweisungen auf ersetzte Bestimmungen *auf die entsprechenden neuen Bestimmungen zu beziehen*. Der Wortlaut der GewO ist unverändert zitiert. Das Modell rechnet ihn bis 28. Dezember 2026 mit den bisherigen Werten; ab dem 29. Dezember 2026 gibt `immissionsschranke` `offen`, soweit es auf diese Werte ankommt. Die Entsprechung ist offen: Statt § 10 ordnet `IGL2027.Massnahmen` Verordnungen nach § 25; statt der Anlagen 1a, 1b und 5b hat das neue Gesetz die Anlage 1 mit zwei Tabellen (`IGL2027.Grenzwerte`); Halbstundenmittelwerte gibt es dort nicht mehr (Einstundenmittelwerte). Die neuen Voraussetzungen des § 32 IG-L 2027 gelten nach dessen Abs 4 nicht für Anlagen nach der GewO.
+
 Zitate:
 * **§ 77 GewO** (`NOR40124685`):
   * § 77 Abs 1 Satz 1: „Die Betriebsanlage ist zu genehmigen, wenn nach dem Stand der Technik (§ 71a) und dem Stand der medizinischen und der sonst in Betracht kommenden Wissenschaften zu erwarten ist, daß überhaupt oder bei Einhaltung der erforderlichenfalls vorzuschreibenden bestimmten geeigneten Auflagen die nach den Umständen des Einzelfalles voraussehbaren Gefährdungen im Sinne des § 74 Abs. 2 Z 1 vermieden und Belästigungen, Beeinträchtigungen oder nachteilige Einwirkungen im Sinne des § 74 Abs. 2 Z 2 bis 5 auf ein zumutbares Maß beschränkt werden.“
@@ -194,13 +196,17 @@ def iglVerordnungAnzuwenden (tag : Datum) (verordnungNachParagraph10Erlassen bes
 
 /-- **§ 77 Abs 3 Satz 3 mit Z 1 und Z 2:** Im belasteten Gebiet ist eine neue Anlage oder emissionserhöhende Erweiterung nur zu genehmigen, wenn die Emissionen keinen relevanten Beitrag leisten
     (Z 1) oder (Z 2) der zusätzliche Beitrag begrenzt und erforderlichenfalls so kompensiert wird, dass langfristig keine weiteren Überschreitungen anzunehmen sind. Sonst rechnet der Absatz nichts.
+
+    **Ab 29. Dezember 2026** ist das IG-L, auf dessen Werte Satz 3 verweist, ersetzt; welche neuen Werte entsprechen, ist offen (§ 50 Abs 2 IG-L 2027). Das Ergebnis ist dann nur `ja`, wenn es von den Werten nicht abhängt (keine neue oder emissionserhöhende Anlage, oder Z 1 oder Z 2 erfüllt), sonst `offen`; `tagesueberschreitungenPm10` und `ueberschritten` zählen nicht.
     * @key 10007517/p77/abs3/z1
     * @key 10007517/p77/abs3/z2 -/
 def immissionsschranke (tag : Datum) (neuOderEmissionserhoehend : Bool) (tagesueberschreitungenPm10 : Nat) (ueberschritten : List Grenzwert)
     (keinRelevanterBeitrag begrenzt kompensiert : Wertung) : Option Wertung :=
   seit fassung77 tag
-    (if neuOderEmissionserhoehend && belastetesGebiet tagesueberschreitungenPm10 ueberschritten then
-       Wertung.oder keinRelevanterBeitrag (Wertung.und begrenzt kompensiert)
+    (let beitrag := Wertung.oder keinRelevanterBeitrag (Wertung.und begrenzt kompensiert)
+     if Datum.le ⟨2026, 12, 29⟩ tag then
+       (if neuOderEmissionserhoehend && beitrag != .ja then .offen else .ja)
+     else if neuOderEmissionserhoehend && belastetesGebiet tagesueberschreitungenPm10 ueberschritten then beitrag
      else .ja)
 
 /-! ## § 77 Abs 4: Abfälle -/
@@ -346,6 +352,16 @@ theorem grenze_luft :
     abfallVoraussetzung t .nein .nein .ja .nein = some .nein ∧
     abfallVoraussetzung t .nein .nein .nein .ja = some .nein ∧
     abfallVoraussetzung v .ja .ja .ja .ja = none := by decide
+
+/-- Seit dem IG-L 2027 (29. Dezember 2026) ist die Schranke im Zweifel offen, außer es kommt auf die Werte nicht an. -/
+theorem immissionsschranke_neues_igl :
+    immissionsschranke ⟨2026, 12, 28⟩ true 36 [] .nein .nein .nein = some .nein ∧
+    immissionsschranke ⟨2026, 12, 29⟩ true 36 [] .nein .nein .nein = some .offen ∧
+    immissionsschranke ⟨2027, 3, 1⟩ true 0 [] .nein .nein .nein = some .offen ∧
+    immissionsschranke ⟨2027, 3, 1⟩ false 36 [] .nein .nein .nein = some .ja ∧
+    immissionsschranke ⟨2027, 3, 1⟩ true 36 [] .ja .nein .nein = some .ja ∧
+    immissionsschranke ⟨2027, 3, 1⟩ true 36 [] .nein .ja .ja = some .ja ∧
+    immissionsschranke ⟨2027, 3, 1⟩ true 36 [] .offen .nein .nein = some .offen := by decide
 
 set_option maxRecDepth 4000 in
 theorem grenze_vor_rechtskraft :

@@ -1,0 +1,178 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000164",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40003150",
+      "hash": "sha256:56c92834326c3d17990b6665a74a4e59b928c29ee81731a224e54a6eec4d172f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40012560",
+      "hash": "sha256:7948fc02a943a2c7aa53409715538a8aadad30617cbb16cf94c95728a4509b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40003154",
+      "hash": "sha256:4a375bbee9d716a02a845926278882d7d9608ba25bd624261b4a830d41a4e947",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40003155",
+      "hash": "sha256:a3122e4ba984207b13a1b6b68cd2eaa918e95031e382c6c6a496e4938fe4edd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40003156",
+      "hash": "sha256:7ae8dbbdffa527f797652330198013e1ab8c71ab4ce3f194496c1146faae9256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40003157",
+      "hash": "sha256:88b0b179ec5f74a3228c6eca52d5b848a42b685bac057f2a19f26f53e578350e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40003166",
+      "hash": "sha256:1a2dcb81744a321acaf1d57acfd6bbec63c7965d096509f907c03bf69b17eb09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40012561",
+      "hash": "sha256:d090ef5b84c6c309882193433ba3702a160e94086d147d0f5d690655b060c42d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40003170",
+      "hash": "sha256:2aa97e2814253579c44fb265ec240717bc86dcc6f75f6021e29504917c66723f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40003171",
+      "hash": "sha256:47f88cd3c8d11a8d78436546b16193bfff5b3ab9b43334b288e9739a05174751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40003172",
+      "hash": "sha256:a55f4bf5deee842dfd52075b9d010c14fe59bce2142464c36816d4cf0566be51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "land": "Wien",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40003173",
+      "hash": "sha256:cfcebcf840b10a9c2320c805413a2601308e24b9628d30b911386d1853c23d7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    }
+  ]
+}

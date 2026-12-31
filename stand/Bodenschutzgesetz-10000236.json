@@ -1,0 +1,69 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000236",
+  "indizes": [
+    "6160 Bodenschutz, Klärschlamm"
+  ],
+  "normen": [
+    {
+      "kurz": "Bodenschutzgesetz",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000236",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40021512",
+      "hash": "sha256:ed06d6aa72c88f4730a2c15aeb5abc2153ea65e411169c1953a0b3a0d5f72ccf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldBodSchG/Bodenschutz.lean"
+      ],
+      "notiz": "Abs 3 (Befristung), Fassung ab 25. 10. 2019"
+    },
+    {
+      "kurz": "Bodenschutzgesetz",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000236",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40001078",
+      "hash": "sha256:4a364e929956cec2c03b3b021fc62f4446efe943242d1c656dd5b7a8d2bc9fb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldBodSchG/Bodenschutz.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (Verbote), Fassung ab 16. 12. 2000"
+    },
+    {
+      "kurz": "Bodenschutzgesetz",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000236",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40021513",
+      "hash": "sha256:7a4678139ec2ac87493ae0ae3ea6430392e78562a6cb8017c0a0ceed5f7b166a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldBodSchG/Bodenschutz.lean"
+      ],
+      "notiz": "Abs 1 und 2 (Strafrahmen), Fassung ab 25. 10. 2019"
+    },
+    {
+      "kurz": "Bodenschutzgesetz",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000236",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40021514",
+      "hash": "sha256:369907d3cf16428a7579b77d1ad6e2ed1434a2db5a7d1af0e344379504fe5c50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldBodSchG/Bodenschutz.lean"
+      ],
+      "notiz": "Inkrafttreten (Geltungsbeginn im Kopf)"
+    }
+  ]
+}

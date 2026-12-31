@@ -84,8 +84,8 @@ Der Wortlaut trägt die Modellierung allein.
   `AustrianLawLean.MTDG.Anerkennung`.
 * Verbot der verwechselbaren und anderen, nicht gesetzlich zugelassenen Bezeichnungen (§ 3 Abs 5 Z 2
   und 3): nur die Hauptbezeichnungen nach § 1 Abs 1 sind erfasst.
-* Ausbildungsbezeichnungen aus dem EWR und der Schweiz (§ 3 Abs 3) und Zusatzbezeichnungen nach
-  Sonderausbildung oder Spezialisierung (§ 3 Abs 4).
+* Ausbildungsbezeichnungen aus dem EWR und der Schweiz (§ 3 Abs 3) und Zusatzbezeichnungen (§ 3 Abs 4) stehen in
+  `MTDG/Vorbehalt.lean`.
 * Die Tätigkeit unter der Berufsbezeichnung (§ 57 Abs 1 Z 3 erste Alternative) und die Doppelnorm: § 3 Abs 5 verbietet die Führung, § 57 Abs 1 Z 3 und Z 4 stellen sie unter Strafe; modelliert ist das Verbot nach Abs 5 Z 1 und die Strafe nach Z 3 für die Titelführung.
 * Tätigkeitsverbote (§ 57 Abs 1 Z 1 und Z 2 mit den Ausnahmen der Abs 3 und 4) und die Liste der Anordnungen der Z 4 stehen in
   `AustrianLawLean.MTDG.Ausuebung`; hier wird der Titelfall nur über Z 3 erfasst.

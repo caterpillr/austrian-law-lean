@@ -121,10 +121,7 @@ Rechtssätze (1932, 1958, 1992), keiner zur Frage, wann eine besondere Strafe fe
 
 * § 3a Abs 3 bis 5 (Verbleib in der Kindertagesstätte, Aufnahme Schulpflichtiger in den Kindergarten, Mutter-Kind-Pass).
 * Ob die Voraussetzung des § 11 VStG für eine Freiheitsstrafe im Einzelfall vorliegt, und § 16 VStG (Ersatzfreiheitsstrafe).
-* § 15 Abs 2 (mindestens fünf Wochen Ferien außerhalb der Einrichtung).
-
-* § 14a Abs 3 und 4: befristeter Ausschluss im Pflichtjahr (höchstens im Ausmaß des zulässigen Fernbleibens nach § 23) und das
-  Antragsrecht der Gemeinde nach § 21 Abs 3.
+* Die Ferien nach § 15 Abs 2 stehen in `KKBBG.Jahr`, der Ausschluss nach § 14a (samt Pflichtjahr) in `KKBBG.Ausschluss`.
 * § 23 Abs 1 Satz 2 (Aushang der Zeiten) und Abs 3 Satz 2 (Benachrichtigung der Leiterin): Ordnungsvorschriften ohne
   genannte Rechtsfolge.
 * Wann eine Behinderung, medizinische Gründe oder eine Entfernung den Besuch ausschließen: Wertungen, Eingaben.

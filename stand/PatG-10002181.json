@@ -27,6 +27,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Ansprueche.lean",
         "AustrianLawLean/UWG/HaftungUndFristen.lean"
       ]
     },
@@ -41,6 +42,153 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40194879",
+      "hash": "sha256:37a34d02226de5aac9cc77206c7154d1febd83b12d9a5e57ae5b72192f7e87ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/UebertragungLizenz.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40059397",
+      "hash": "sha256:f5c40e3e8899cfe6f79d6b76b3bc9d0ac3447dde53152d644da16f9064aab06a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/UebertragungLizenz.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40152634",
+      "hash": "sha256:45336d28ee7c3545cac69d1920c7ccf65679e15156458aa6a870448a3d095dc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40152635",
+      "hash": "sha256:382ef0f3b699ef75636d036640136226d105520c38c84b4e84a7e0dbae2de499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40152636",
+      "hash": "sha256:8ae24d03f9c6a6530079e65a6c152af9f06fcf40454bf2903145d6002ef019fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40152638",
+      "hash": "sha256:227cf06463645d9e7c1b1530f3b5429698f8cee78aa6862e4074afccf9a906b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ],
+      "notiz": "Patentgesetz 1970; Rechtsmittel gegen Entscheidungen des Patentamts"
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40059486",
+      "hash": "sha256:cd26a76e85e40d0c35adeaa29a249627793a469fe0465e52498f8423a8a3ff90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40152637",
+      "hash": "sha256:eac1bb7e2a684a612b70f7de24c8a3a9bc68207b6a742f570216b502a940896d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40152626",
+      "hash": "sha256:aeace83b6a22195d6f0073310514169eac225abe9e4abfbad624ab70347d5093",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR12028803",
+      "hash": "sha256:43134f550043d5a28d62870472113935d1e273949ec567a7c9962b8e9b6bed29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40059535",
+      "hash": "sha256:40ff398679b6a08945ac500ed014983372c5c3b81140e350abee5fe77f608bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Durchsetzung.lean"
       ]
     }
   ]

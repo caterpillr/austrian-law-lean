@@ -1,5 +1,6 @@
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Arbeitslosengeld: Versicherung, Anwartschaft, Bezugsdauer und Höhe (§§ 1, 14, 18, 21 AlVG)
@@ -62,6 +63,17 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+BGBl. I Nr. 137/2026 (kundgemacht am 29. Dezember 2026, am 30. Dezember 2026 im RIS noch nicht konsolidiert) fasst § 21
+Abs 3 neu; er tritt am 1. Jänner 2027 in Kraft (§ 79 Abs 195). Wortlaut der Kundmachung, soweit er sich ändert: *Beim Abzug der
+sozialen Abgaben sind die jeweils geltenden gesetzlichen Dienstnehmerbeitragssätze ohne Berücksichtigung einkommens-,
+alters- oder berufsbezogener Beitragsermäßigungen und Beitragsbefreiungen anzuwenden. Der Arbeitslosenversicherungsbeitrag
+ist einheitlich mit 2,95 Prozent, die Arbeiterkammerumlage und der Wohnbauförderungsbeitrag einheitlich jeweils mit 0,5
+Prozent anzusetzen.* Die Abgabenliste nennt dort die Kranken-, Pensions- und Arbeitslosenversicherung, die
+Arbeiterkammerumlage und den Wohnbauförderungsbeitrag; der Grundbetrag bleibt 55 Prozent des täglichen Nettoeinkommens.
+Außerdem ergänzt das Gesetz § 21 Abs 1 Z 5 rückwirkend ab 1. Jänner 2026 (Weiterbildungsbeihilfe während einer
+Bildungsteilzeit) und fügt § 81 Abs 21 an (Nachzahlung zu niedrig bemessener Leistungen nach VwGH 3. 7. 2026,
+Ra 2023/08/0148).
+
 ## Rechtsprechung
 
 VwGH, Abfragen `ris.py judikatur "AlVG 1977 §14" --gericht Vwgh` (90 Treffer, die ersten zehn gesehen)
@@ -99,8 +111,18 @@ das Brutto nicht in Netto um. `nettoTag` rechnet ein Monatsnetto mit zwölf mal 
 (3) Rundung „kaufmännisch“ auf Cent: halbe Cent werden aufgerundet. (4) Familienzuschläge (§ 20) sind
 ein Parameter (`Option`: kein Anspruch oder Betrag pro Tag).
 
+## Mutationstest
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die neue Definition `nettoAbzugssaetze`: 16 Mutanten, 14 gültig, 14 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
+
 ## Nicht modelliert
 
+* § 81 Abs 21 (BGBl. I Nr. 137/2026): *Soweit Leistungen für vor dem 1. Jänner 2027 liegende Anspruchs- oder
+  Leistungszeiträume nach der im Erkenntnis des Verwaltungsgerichtshofes vom 3. Juli 2026, Ra 2023/08/0148, dargelegten
+  Rechtsanschauung zu niedrig bemessen wurden, sind diese gemäß § 24 Abs. 2 und § 25 Abs. 6 von Amts wegen zu berichtigen
+  und nachzuzahlen. Für diese Berichtigungen und Nachzahlungen ist der Lauf der Fristen nach § 24 Abs. 2 und § 25 Abs. 6 ab
+  22. September 2026 bis zur vollständigen Berichtigung und Nachzahlung im jeweiligen Fall gehemmt.* (Verfahren von Amts
+  wegen mit Verweisen auf § 24 und § 25, die hier nicht modelliert sind.)
 * Die Arbeitslosigkeit selbst (§ 12), Arbeitsfähigkeit, Arbeitswilligkeit und Verfügbarkeit (§ 7),
   Ausschluss, Ruhen und Sperrfristen (§§ 10, 11, 16), die Rahmenfristerstreckung (§ 15), die Höhe der
   Familienzuschläge (§ 20), die Höchstbeitragsgrundlage als Deckel des Einkommens (§ 21 Abs 3 Satz 3), die
@@ -183,6 +205,17 @@ def monatsBrutto (bgl : List Nat) : Nat :=
 /-- Tägliches Nettoeinkommen aus dem monatlichen Netto (§ 21 Abs 3 Satz 2: mit zwölf vervielfachen und
     durch 365 teilen), abgerundet, in Cent. -/
 def nettoTag (nettoMonat : Nat) : Nat := nettoMonat * 12 / 365
+
+/-- Die fest angesetzten Sätze beim Abzug der Abgaben vom Bruttoeinkommen (§ 21 Abs 3 in der Fassung BGBl. I Nr. 137/2026),
+    in Hundertstel Prozent, nach dem Tag der Geltendmachung: Arbeitslosenversicherung 2,95 %, Arbeiterkammerumlage und
+    Wohnbauförderungsbeitrag je 0,5 %. Vor dem 1. Jänner 2027 nennt der Text keine festen Sätze (`none`). -/
+def nettoAbzugssaetze (geltendmachung : Grundlagen.Datum) : Option (Nat × Nat × Nat) :=
+  if Grundlagen.Datum.le ⟨2027, 1, 1⟩ geltendmachung then some (295, 50, 50) else none
+
+/-- Befund: Ab 1. Jänner 2027 stehen die Sätze fest, am Tag davor nennt der Text keine. -/
+theorem netto_abzugssaetze_ab_2027 :
+    nettoAbzugssaetze ⟨2026, 12, 31⟩ = none ∧ nettoAbzugssaetze ⟨2027, 1, 1⟩ = some (295, 50, 50) := by
+  decide
 
 /-- Grundbetrag je Tag (§ 21 Abs 3 Satz 1): 55 % des täglichen Nettoeinkommens. -/
 def grundbetrag (netto : Nat) : Nat := prozent 55 netto

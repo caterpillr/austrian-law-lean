@@ -1,0 +1,13 @@
+digraph "Kinder im Verfahren\nBild 8 von 12" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kinder im Verfahren\nBild 8 von 12"; labelloc=t; fontname="Helvetica";
+  "vertreter" [label="Ist die Person, die das\nKind vertritt, selbst\nverdächtig, in einem\nInteressenkonflikt oder\nnicht verfügbar?", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.kuratorAnzuregen", tooltip="Ist die Person, die das Kind vertritt, selbst verdächtig, in einem Interessenkonflikt oder nicht verfügbar?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250148/NOR40250148.html", fillcolor="#dbe9f7"];
+  "k-kurator" [label="Regen Sie beim\nPflegschaftsgericht einen\nKurator an und verständigen\nSie die Kinder- und\nJugendhilfe.", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.kuratorAnzuregen", tooltip="Regen Sie beim Pflegschaftsgericht einen Kurator an und verständigen Sie die Kinder- und Jugendhilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250148/NOR40250148.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-vertr" [label="Die gesetzliche Vertretung\nstellt die Anträge. Stellt\nsie eine nötige\neinstweilige Verfügung\nnicht unverzüglich, kann\ndie Kinder- und Jugendhilfe\nsie beantragen.", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.kuratorAnzuregen", tooltip="Die gesetzliche Vertretung stellt die Anträge. Stellt sie eine nötige einstweilige Verfügung nicht unverzüglich, kann die Kinder- und Jugendhilfe sie beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233200/NOR40233200.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-kind-unklar" [label="Offen. Holen Sie die\nKinder- und Jugendhilfe\noder eine\nOpferschutzeinrichtung dazu\nund regen Sie\nvorsichtshalber einen\nKurator an.", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.kuratorAnzuregen", tooltip="Offen. Holen Sie die Kinder- und Jugendhilfe oder eine Opferschutzeinrichtung dazu und regen Sie vorsichtshalber einen Kurator an.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250148/NOR40250148.html", fillcolor="#d0d0d0", peripheries=2];
+  "vertreter" -> "k-kurator" [label="ja"];
+  "vertreter" -> "k-vertr" [label="nein"];
+  "vertreter" -> "k-kind-unklar" [label="unklar"];
+}

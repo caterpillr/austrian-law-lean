@@ -1,0 +1,30 @@
+digraph "Steiermark: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag oder Erklärung binnen einem Monat." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag oder Erklärung binnen einem Monat."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Bauland oder bebauter Grund (auch ein\nWochenendhaus im Freiland)?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Bauland oder bebauter Grund (auch ein Wochenendhaus im Freiland)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#dbe9f7"];
+  "zone" [label="Liegt es in einer Vorbehaltsgemeinde in\neiner Beschränkungszone für Zweit-\nwohnsitze (Gemeinde fragen)?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Liegt es in einer Vorbehaltsgemeinde in einer Beschränkungszone für Zweit- wohnsitze (Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031130/LST40031130.html", fillcolor="#f2f2f2"];
+  "bfam" [label="An Ehegatten, eingetr. Partner, Lebens-\ngefährten (3 Jahre), gerade Linie, Schwie-\ngerkind oder -eltern, Wahl-/Stiefkind,\nGeschwister, Onkel, Neffen, Nichten?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="An Ehegatten, eingetr. Partner, Lebens- gefährten (3 Jahre), gerade Linie, Schwie- gerkind oder -eltern, Wahl-/Stiefkind, Geschwister, Onkel, Neffen, Nichten?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#f2f2f2"];
+  "bmit" [label="Sie sind schon Miteigentümer und lösen die\nGemeinschaft auf oder ändern die Anteile?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Sie sind schon Miteigentümer und lösen die Gemeinschaft auf oder ändern die Anteile?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#f2f2f2"];
+  "bzweit" [label="Mind. 1 Jahr vor der Zone nur als Zweit-\nwohnsitz genutzt und für dauerndes\nWohnen ungeeignet?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Mind. 1 Jahr vor der Zone nur als Zweit- wohnsitz genutzt und für dauerndes Wohnen ungeeignet?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#f2f2f2"];
+  "bsonst" [label="Gastgewerbliche Beherbergung, öffentliche\nVerwaltung oder Verkehr, oder Trennstück?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Gastgewerbliche Beherbergung, öffentliche Verwaltung oder Verkehr, oder Trennstück?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#f2f2f2"];
+  "bau-frei" [label="Keine Erklärung. Eine Bestätigung dazu\nbeantragen Sie binnen einem Monat ab\nVertrag.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Keine Erklärung. Eine Bestätigung dazu beantragen Sie binnen einem Monat ab Vertrag.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#d0d0d0", peripheries=2];
+  "erklaerung" [label="Erklärung nötig (kein Zweitwohnsitz),\nbinnen einem Monat ab Vertrag an die\nGrundverkehrsbehörde. Ohne sie kein\nGrundbuch.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Erklärung nötig (kein Zweitwohnsitz), binnen einem Monat ab Vertrag an die Grundverkehrsbehörde. Ohne sie kein Grundbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Keine Erklärung nach diesem Gesetz. Ein\nZweitwohnsitz kann trotzdem nach der\nRaumordnung verboten sein.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Keine Erklärung nach diesem Gesetz. Ein Zweitwohnsitz kann trotzdem nach der Raumordnung verboten sein.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031130/LST40031130.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie binnen einem Monat ab\nVertrag den Antrag oder die Erklärung bei\nder Grundverkehrsbehörde.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.antragsfrist", tooltip="Offen: Stellen Sie binnen einem Monat ab Vertrag den Antrag oder die Erklärung bei der Grundverkehrsbehörde. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "zone" [label="ja"];
+  "zone" -> "bfam" [label="ja"];
+  "bfam" -> "bau-frei" [label="ja"];
+  "bfam" -> "bmit" [label="nein"];
+  "bmit" -> "bau-frei" [label="ja"];
+  "bmit" -> "bzweit" [label="nein"];
+  "bzweit" -> "bau-frei" [label="ja"];
+  "bzweit" -> "bsonst" [label="nein"];
+  "bsonst" -> "bau-frei" [label="ja"];
+  "bsonst" -> "erklaerung" [label="nein"];
+  "zone" -> "ohne" [label="nein"];
+  "zone" -> "offen" [label="weiß nicht"];
+  "bau" -> "ohne" [label="nein"];
+  "bau" -> "offen" [label="weiß nicht"];
+}

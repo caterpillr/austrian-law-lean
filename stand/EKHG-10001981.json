@@ -68,6 +68,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean",
         "AustrianLawLean/Faelle/HundUndFahrrad.lean"
       ],
       "notiz": "nur im Fall erwähnt"
@@ -122,6 +123,45 @@
       "hash": "sha256:93cf21e6bba9e71bfd4914764b168279f9abbac94fb21ba476db1febee32edfd",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12026256",
+      "hash": "sha256:946eb13bb4d89e1a814418d9c8dc7a0b15f3395c9438a2fde3eaa5b256073f02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12026269",
+      "hash": "sha256:b5c73f0cbe89388e350cfa6855d6e341f23e2cf51de20be3ebc149f31ec7c859",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12026268",
+      "hash": "sha256:909b39ff182df70a7016d8e0a9d168747ab44c946e8b2938bf43bdf684c04802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EKHG/Haftung.lean"
       ]

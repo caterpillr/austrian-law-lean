@@ -29,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/Einkunftsarten.lean",
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
       ],
       "notiz": "nur Z 2 zitiert"
@@ -87,10 +88,10 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "27",
-      "dokumentnummer": "NOR40278425",
-      "hash": "sha256:fe0f8737cc606e581b9e7a5929c6a17f23b2e4f1772322058db330ad610c1da5",
+      "dokumentnummer": "NOR40282696",
+      "hash": "sha256:8511fd4c9b405aa2e6c5a2ea54f2b332b94954d6f71adeb249e0d929e9473ea3",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
@@ -104,7 +105,17 @@
         "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean"
       ],
-      "notiz": "nur Abs 2 Z 1 lit a zitiert"
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40278425). nur Abs 2 Z 1 lit a zitiert",
+      "historisch": [
+        "NOR40278425"
+      ],
+      "historische_hashes": {
+        "NOR40278425": {
+          "hash": "sha256:fe0f8737cc606e581b9e7a5929c6a17f23b2e4f1772322058db330ad610c1da5",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-13"
+        }
+      }
     },
     {
       "kurz": "EStG 1988",
@@ -132,10 +143,10 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "93",
-      "dokumentnummer": "NOR40254915",
-      "hash": "sha256:e6f52f314378cf5e80525d482a63b57dcb5ddefa64ec5417b706a8281a9ca5fc",
+      "dokumentnummer": "NOR40282706",
+      "hash": "sha256:e9ede13fe6fa14a2742f8311b15145c44db8e6086ffd9e37b9e43ff1f4a3022b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
@@ -144,7 +155,18 @@
         "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40254915"
+      ],
+      "historische_hashes": {
+        "NOR40254915": {
+          "hash": "sha256:e6f52f314378cf5e80525d482a63b57dcb5ddefa64ec5417b706a8281a9ca5fc",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-13"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40254915)."
     },
     {
       "kurz": "EStG 1988",
@@ -197,24 +219,30 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40279886",
-      "hash": "sha256:488b2f86ea82468d65bd929c13a6b1ae921cdbaa0fc8138a4935518d59946527",
+      "dokumentnummer": "NOR40282693",
+      "hash": "sha256:bf3c1e86507f79fd7c061ea5c24e4d7047631dd200f5f6fccf9fff1b2839ff17",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
-      "notiz": "Abs 3 in Gewinnermittlung, Abs 4 Z 8 in BetrieblicheMeldung nach Maßgabe von § 124b Z 495.",
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40279886). Abs 3 in Gewinnermittlung, Abs 4 Z 8 in BetrieblicheMeldung nach Maßgabe von § 124b Z 495.",
       "historisch": [
-        "NOR40274822"
+        "NOR40274822",
+        "NOR40279886"
       ],
       "historische_hashes": {
         "NOR40274822": {
           "hash": "sha256:105a79cb885eb241cb5e716b1c480e3fded3b7a8431c93b38c8fefb2d8ee5067",
           "hash_art": "norm-text-v1",
           "hash_stand": "2026-06-30"
+        },
+        "NOR40279886": {
+          "hash": "sha256:488b2f86ea82468d65bd929c13a6b1ae921cdbaa0fc8138a4935518d59946527",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-13"
         }
       }
     },
@@ -223,14 +251,25 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "17",
-      "dokumentnummer": "NOR40279889",
-      "hash": "sha256:f15522384870fe8f9ad063c8cecc639980e20ff85a026493bf7d6b32c2ba42fd",
+      "dokumentnummer": "NOR40282695",
+      "hash": "sha256:26127618b9fdec2c9fa6be16677fabb4215bf6d29f3ae0f0535e5924684d8d25",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/Pauschalierung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40279889"
+      ],
+      "historische_hashes": {
+        "NOR40279889": {
+          "hash": "sha256:f15522384870fe8f9ad063c8cecc639980e20ff85a026493bf7d6b32c2ba42fd",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-13"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40279889)."
     },
     {
       "kurz": "EStG 1988",
@@ -269,13 +308,15 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "124b",
-      "dokumentnummer": "NOR40280839",
-      "hash": "sha256:e2041eda4996917ac746ec34533c1fffa7c6fc825d08a09d9bffa2f86567d62c",
+      "dokumentnummer": "NOR40282710",
+      "hash": "sha256:0f54b21710f9898ad46b7c192e660e162cbed89b1cf56d36bbbd2ef495567bab",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
+        "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/Aktivitaetsfreibetrag.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
@@ -295,7 +336,17 @@
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028); Z 495 für das Arbeitsplatzpauschale in BetrieblicheMeldung."
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40280839). Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028); Z 495 für das Arbeitsplatzpauschale in BetrieblicheMeldung.",
+      "historisch": [
+        "NOR40280839"
+      ],
+      "historische_hashes": {
+        "NOR40280839": {
+          "hash": "sha256:e2041eda4996917ac746ec34533c1fffa7c6fc825d08a09d9bffa2f86567d62c",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-13"
+        }
+      }
     },
     {
       "kurz": "EStG 1988",
@@ -324,7 +375,11 @@
       "dateien": [
         "AustrianLawLean/EStG/Belastung.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40282698"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -338,7 +393,11 @@
       "dateien": [
         "AustrianLawLean/EStG/Belastung.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40282713"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -352,7 +411,11 @@
       "dateien": [
         "AustrianLawLean/EStG/Veranlagung.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40282701"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -430,7 +493,10 @@
       "dateien": [
         "AustrianLawLean/EStG/WegzugFolgen.lean"
       ],
-      "notiz": "nur Abs 2 und 3 zitiert"
+      "notiz": "nur Abs 2 und 3 zitiert Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
+      "bekannt": [
+        "NOR40282692"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -460,7 +526,10 @@
       "dateien": [
         "AustrianLawLean/EStG/Abzugsteuer.lean"
       ],
-      "notiz": "Steuerabzug in besonderen Fällen; Betrag in Abs 2 Z 2 für 2027: 2 519 Euro (BGBl. II Nr. 260/2026), im Text als Anmerkung"
+      "notiz": "Steuerabzug in besonderen Fällen; Betrag in Abs 2 Z 2 für 2027: 2 519 Euro (BGBl. II Nr. 260/2026), im Text als Anmerkung Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
+      "bekannt": [
+        "NOR40282707"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -695,13 +764,24 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "107",
-      "dokumentnummer": "NOR40263377",
-      "hash": "sha256:9beb2c2e159c566ac86663ea0a0ffd795368fa57b142bd52f91313770ee9bdce",
+      "dokumentnummer": "NOR40282709",
+      "hash": "sha256:8118af9af138d898dd641d22e1e893ee65b7dc80f2164db5de7c97dff72d60e7",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/Leitungsrechte.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40263377"
+      ],
+      "historische_hashes": {
+        "NOR40263377": {
+          "hash": "sha256:9beb2c2e159c566ac86663ea0a0ffd795368fa57b142bd52f91313770ee9bdce",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40263377)."
     },
     {
       "kurz": "EStG 1988",
@@ -774,13 +854,24 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "15",
-      "dokumentnummer": "NOR40254894",
-      "hash": "sha256:508e4d0f5822d1dcbfb4c51ddd43b5d97a3cfd5a6cea95324edba91a990745e2",
+      "dokumentnummer": "NOR40282694",
+      "hash": "sha256:2481439294263436b7dfa259cbbbfdd4d09397d4173bbb4f2f72c352265d257d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/Einkunftsarten.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40254894"
+      ],
+      "historische_hashes": {
+        "NOR40254894": {
+          "hash": "sha256:508e4d0f5822d1dcbfb4c51ddd43b5d97a3cfd5a6cea95324edba91a990745e2",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40254894)."
     },
     {
       "kurz": "EStG 1988",
@@ -992,7 +1083,11 @@
       "dateien": [
         "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/Arbeitgeberleistungen.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40280834"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -1017,7 +1112,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Dienstverhaeltnis.lean"
+        "AustrianLawLean/EStG/Dienstverhaeltnis.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1090,13 +1186,24 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "37",
-      "dokumentnummer": "NOR40275480",
-      "hash": "sha256:4822a154b985d24eef51cc28ce6197c86c21f0c412d8603c9d51dee0b0fe6c7e",
+      "dokumentnummer": "NOR40282700",
+      "hash": "sha256:91188eb1367fbd9c306c2e69711fc0e13d7e6ef4bbddf6b63ed3fce2afbf3961",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/Progressionsermaessigung.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40275480"
+      ],
+      "historische_hashes": {
+        "NOR40275480": {
+          "hash": "sha256:4822a154b985d24eef51cc28ce6197c86c21f0c412d8603c9d51dee0b0fe6c7e",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40275480)."
     },
     {
       "kurz": "EStG 1988",
@@ -1129,12 +1236,27 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "32",
-      "dokumentnummer": "NOR40263363",
-      "hash": "sha256:c19def91ea9605db7ab59bff75e80f605b25dcabcd25fa0731a108077e6b2264",
+      "dokumentnummer": "NOR40282697",
+      "hash": "sha256:3a4afd4f94c3cde322fea6fe185ffaed733fc9c90cfe718d1b0aee898a0c385c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/SonstigeEinkuenfte.lean"
+      ],
+      "historisch": [
+        "NOR40263363"
+      ],
+      "historische_hashes": {
+        "NOR40263363": {
+          "hash": "sha256:c19def91ea9605db7ab59bff75e80f605b25dcabcd25fa0731a108077e6b2264",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40263363). Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
+      "bekannt": [
+        "NOR40282711",
+        "NOR40282712"
       ]
     },
     {
@@ -1225,7 +1347,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1290,7 +1413,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1355,7 +1479,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1368,7 +1493,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1395,7 +1521,11 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Freibetragsbescheid.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40282702"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -1433,7 +1563,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean"
+        "AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ],
       "bekannt": [
         "NOR40280836"
@@ -1511,13 +1642,24 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "68",
-      "dokumentnummer": "NOR40278426",
-      "hash": "sha256:40e8620ed8f5b2013af0035cc3bf824079f79cd078cdc2b1c26514fa956c6d0b",
+      "dokumentnummer": "NOR40282703",
+      "hash": "sha256:acf8e1da003e24db27e3876f833fc681e69a16187ce33967359c84d0d458d5b7",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EStG/Zuschlaege.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40278426"
+      ],
+      "historische_hashes": {
+        "NOR40278426": {
+          "hash": "sha256:40e8620ed8f5b2013af0035cc3bf824079f79cd078cdc2b1c26514fa956c6d0b",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40278426)."
     },
     {
       "kurz": "EStG 1988",
@@ -1568,7 +1710,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+        "AustrianLawLean/EStG/LohnsteuerBesondere.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1583,6 +1726,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Jahresausgleich.lean",
         "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
         "AustrianLawLean/Fragen/JahresausgleichAllaussagen.lean"
       ]
     },
@@ -1598,6 +1742,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Jahresausgleich.lean",
         "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
         "AustrianLawLean/Fragen/JahresausgleichAllaussagen.lean"
       ]
     },
@@ -1612,7 +1757,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Jahresausgleich.lean",
-        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean"
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1641,7 +1787,11 @@
       "dateien": [
         "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
         "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40282704"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -1653,9 +1803,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BAO/GesamtschuldUndHaftung6.lean",
         "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
-        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean",
-        "AustrianLawLean/BAO/GesamtschuldUndHaftung6.lean"
+        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean"
       ]
     },
     {
@@ -1670,7 +1820,11 @@
       "dateien": [
         "AustrianLawLean/EStG/AbfuhrHaftung.lean",
         "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40282705"
+      ],
+      "notiz": "Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
     },
     {
       "kurz": "EStG 1988",
@@ -2001,7 +2155,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Anwendungsbeginn.lean",
-        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ],
       "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
     },
@@ -2524,8 +2679,11 @@
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
-      "notiz": "NOR40280878 (ab 2027-01-01, BGBl. I Nr. 62/2026 und 88/2026, § 124b Z 497 und 500 NOR40280839): Abs 1 Z 12 lit f (Telearbeitspauschale) aufgehoben, neue lit m (Aktivitätsfreibetrag nach § 105a); Abs 1 Z 1 und 2, Z 12 lit d, g, h, i, Abs 2, 2a und 4 (im Modell) wörtlich gleich, Modell unverändert. Davor: nur Abs 1 Z 1 zitiert.",
+      "notiz": "NOR40280878 (ab 2027-01-01, BGBl. I Nr. 62/2026 und 88/2026, § 124b Z 497 und 500 NOR40280839): Abs 1 Z 12 lit f (Telearbeitspauschale) aufgehoben, neue lit m (Aktivitätsfreibetrag nach § 105a); Abs 1 Z 1 und 2, Z 12 lit d, g, h, i, Abs 2, 2a und 4 (im Modell) wörtlich gleich, Modell unverändert. Davor: nur Abs 1 Z 1 zitiert. Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
       "bekannt": [
+        "NOR40282688"
+      ],
+      "historisch": [
         "NOR40280878"
       ]
     },
@@ -2542,9 +2700,9 @@
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/EStG/VeranlagungBeschraenkt.lean"
       ],
-      "notiz": "Veranlagung beschränkt Steuerpflichtiger, Abs 1 (Auszug); Fassung für 2027 ändert Beträge, nicht modelliert; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40280838) fügt in Abs 1 Z 2 lit b einen Spiegelstrich zum Aktivitätsfreibetrag (§ 105a) hinzu; lit b ist nicht modelliert, im Kopf vermerkt",
+      "notiz": "Veranlagung beschränkt Steuerpflichtiger, Abs 1 (Auszug); Fassung für 2027 ändert Beträge, nicht modelliert; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40280838) fügt in Abs 1 Z 2 lit b einen Spiegelstrich zum Aktivitätsfreibetrag (§ 105a) hinzu; lit b ist nicht modelliert, im Kopf vermerkt Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
       "bekannt": [
-        "NOR40280838"
+        "NOR40282690"
       ]
     },
     {
@@ -2559,6 +2717,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/EStG/Gewinnfreibetrag.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean",
         "AustrianLawLean/EStG/Pauschalierung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
@@ -2572,10 +2731,10 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "16",
-      "dokumentnummer": "NOR40274823",
-      "hash": "sha256:58ecdab79a4797d3c2e0ee2df2c79c705002e4f69559f33f77a99a84429ecb91",
+      "dokumentnummer": "NOR40282686",
+      "hash": "sha256:c6668268f63ebfd676ab1dc6d99677a50c75a2486600e78fa893ebcb74e972d2",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
@@ -2586,9 +2745,20 @@
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "NOR40279888 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 124b Z 497 NOR40280839): Z 7 ohne Kürzung digitaler Arbeitsmittel um das Telearbeitspauschale, Z 7a ohne lit b; lit a (Mobiliar bis 300 Euro) verlangt statt 26 Telearbeitstagen eine Vereinbarung mit dem Arbeitgeber über die berufliche Tätigkeit (auch) in der Wohnung; im Modell als mobiliarCent2027 (Änderungstest 15). Abs 1 Z 6, Z 8 und Abs 3 (im Modell) wörtlich gleich.",
-      "bekannt": [
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40274823). NOR40279888 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 124b Z 497 NOR40280839): Z 7 ohne Kürzung digitaler Arbeitsmittel um das Telearbeitspauschale, Z 7a ohne lit b; lit a (Mobiliar bis 300 Euro) verlangt statt 26 Telearbeitstagen eine Vereinbarung mit dem Arbeitgeber über die berufliche Tätigkeit (auch) in der Wohnung; im Modell als mobiliarCent2027 (Änderungstest 15). Abs 1 Z 6, Z 8 und Abs 3 (im Modell) wörtlich gleich. Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
+      "historisch": [
+        "NOR40274823",
         "NOR40279888"
+      ],
+      "historische_hashes": {
+        "NOR40274823": {
+          "hash": "sha256:58ecdab79a4797d3c2e0ee2df2c79c705002e4f69559f33f77a99a84429ecb91",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "bekannt": [
+        "NOR40282687"
       ]
     },
     {
@@ -2619,14 +2789,11 @@
       "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "33",
-      "dokumentnummer": "NOR40279893",
-      "hash": "sha256:d505d842097425c700c34d5e72c2ec2987654341938ed9ade51a040bcd39a28a",
+      "dokumentnummer": "NOR40282717",
+      "hash": "sha256:b7ee1a72b6418d75d078a11cf65de88d9cd7503fb39e4b16ea0d9725b73ab08f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
-      "bekannt": [
-        "NOR40279911"
-      ],
-      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert. BetrieblicheMeldung verwendet nur den Grenzbetrag für 2026.",
+      "hash_stand": "2026-12-30",
+      "notiz": "30. 12. 2026: BGBl. I Nr. 129/2026, neue Fassung ab 29. 12. 2026 (vorher NOR40279893). NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert. BetrieblicheMeldung verwendet nur den Grenzbetrag für 2026. Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026).",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
         "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
@@ -2637,6 +2804,20 @@
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
         "AustrianLawLean/KStG/Vergleich.lean"
+      ],
+      "historisch": [
+        "NOR40279893",
+        "NOR40279911"
+      ],
+      "historische_hashes": {
+        "NOR40279893": {
+          "hash": "sha256:d505d842097425c700c34d5e72c2ec2987654341938ed9ade51a040bcd39a28a",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-12-15"
+        }
+      },
+      "bekannt": [
+        "NOR40282789"
       ]
     },
     {
@@ -2654,9 +2835,21 @@
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ],
       "bekannt": [
-        "NOR40280837"
+        "NOR40282689",
+        "NOR40283076"
       ],
-      "notiz": "NOR40280837 (ab 2028-01-01, BGBl. I Nr. 88/2026, § 124b Z 502 NOR40280839): Abs 8 lit e erfasst auch Pensionsabfindungen aus Pensionskassen nach § 7 Abs 2a PKVG (halber Steuersatz); Abs 8 nicht modelliert, übriger Wortlaut gleich, Modell unverändert."
+      "notiz": "NOR40280837 (ab 2028-01-01, BGBl. I Nr. 88/2026, § 124b Z 502 NOR40280839): Abs 8 lit e erfasst auch Pensionsabfindungen aus Pensionskassen nach § 7 Abs 2a PKVG (halber Steuersatz); Abs 8 nicht modelliert, übriger Wortlaut gleich, Modell unverändert. Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "105a",
+      "dokumentnummer": "NOR40282714",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/EStG/Aktivitaetsfreibetrag.lean"
+      ]
     }
   ],
   "judikatur": [

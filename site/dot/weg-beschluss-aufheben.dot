@@ -1,0 +1,21 @@
+digraph "Bild 4: Änderung am Haus aufheben?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4: Änderung am Haus aufheben?"; labelloc=t; fontname="Helvetica";
+  "aend" [label="Geht es um eine Änderung an\nallgemeinen Teilen, die über\ndas Erhalten hinausgeht (etwa\nUmbau oder Verbesserung)?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.aufhebungsantragRechtzeitig", tooltip="Geht es um eine Änderung an allgemeinen Teilen, die über das Erhalten hinausgeht (etwa Umbau oder Verbesserung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#dbe9f7"];
+  "bel" [label="Belastet Sie die Änderung?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.entscheidung", tooltip="Belastet Sie die Änderung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#f2f2f2"];
+  "ruek" [label="Reicht die Rücklage für die\nKosten, auch wenn man die\nbald nötigen Erhaltungs-\narbeiten mitrechnet?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.entscheidung", tooltip="Reicht die Rücklage für die Kosten, auch wenn man die bald nötigen Erhaltungs- arbeiten mitrechnet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#f2f2f2"];
+  "w5" [label="Weiter mit Bild 5.\nStarke Belastung kann zur\nAufhebung führen, eine\nausgleichbare nur zu Geld.\nFehlt nur die Rücklage, keine\nAufhebung, wenn die Mehrheit\nden Rest zahlt oder die\nVerbesserung allen eindeutig\nnützt.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.entscheidung", tooltip="Weiter mit Bild 5. Starke Belastung kann zur Aufhebung führen, eine ausgleichbare nur zu Geld. Fehlt nur die Rücklage, keine Aufhebung, wenn die Mehrheit den Rest zahlt oder die Verbesserung allen eindeutig nützt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "kein29" [label="Ohne Belastung und mit\ngenügender Rücklage gibt es\nweder Aufhebung noch Geld.\nFehler beim Beschluss: Bild 3\n(1 Monat).", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.entscheidung", tooltip="Ohne Belastung und mit genügender Rücklage gibt es weder Aufhebung noch Geld. Fehler beim Beschluss: Bild 3 (1 Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "ordent" [label="Diese Aufhebung gibt es\nnur bei Änderungen über\ndie Erhaltung hinaus. Fehler\nbeim Beschluss: Bild 3\n(1 Monat).", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.aufhebungsantragRechtzeitig", tooltip="Diese Aufhebung gibt es nur bei Änderungen über die Erhaltung hinaus. Fehler beim Beschluss: Bild 3 (1 Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "aend" -> "bel" [label="ja"];
+  "bel" -> "w5" [label="ja"];
+  "bel" -> "ruek" [label="nein"];
+  "ruek" -> "kein29" [label="ja"];
+  "ruek" -> "w5" [label="nein"];
+  "ruek" -> "w5" [label="unklar"];
+  "bel" -> "w5" [label="unklar"];
+  "aend" -> "ordent" [label="nein"];
+  "aend" -> "bel" [label="unklar"];
+}

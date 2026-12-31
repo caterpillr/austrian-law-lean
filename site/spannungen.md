@@ -1,13 +1,14 @@
 # Gesetz und Gerichte: Spannungen
 
-Manchmal gibt der Wortlaut eines Gesetzes allein eine andere Antwort als die Rechtsprechung. Gerichte legen
-aus, ergänzen, schränken ein, übertragen Regeln auf ungeregelte Fälle, und Unionsrecht geht vor. Materialien
-sagen „keine inhaltliche Änderung“, wo sich der Text doch geändert hat. Zwei Gerichte entscheiden denselben
-Fall verschieden.
-
-Diese Seite sammelt solche Stellen. Sie urteilt nicht, wer recht hat.
+Hier stehen Stellen, an denen der Wortlaut eines Gesetzes allein eine andere Antwort gibt als die Rechtsprechung. Die Seite urteilt
+nicht, wer recht hat.
 
 <!-- SPANNUNGEN -->
+
+## Wie es dazu kommt
+
+Gerichte legen aus, ergänzen, schränken ein, übertragen Regeln auf ungeregelte Fälle, und Unionsrecht geht vor. Materialien
+sagen „keine inhaltliche Änderung“, wo sich der Text doch geändert hat. Zwei Gerichte entscheiden denselben Fall verschieden.
 
 ## Wie die Einträge entstehen
 

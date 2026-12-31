@@ -16,7 +16,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
-      "notiz": "Grenzwerte und Alarmwerte (Abs 1, 2)"
+      "notiz": "Grenzwerte und Alarmwerte (Abs 1, 2)",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -27,7 +28,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
-      "notiz": "Anlage 1a und 1b: Immissionsgrenzwerte, PM-10-Überschreitungstage"
+      "notiz": "Anlage 1a und 1b: Immissionsgrenzwerte, PM-10-Überschreitungstage",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -38,7 +40,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
-      "notiz": "Alarmwerte Schwefeldioxid und Stickstoffdioxid"
+      "notiz": "Alarmwerte Schwefeldioxid und Stickstoffdioxid",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -49,7 +52,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
-      "notiz": "Anlage 6 lit a und c: Überschreitung, Rundung, Mindestdatenmenge"
+      "notiz": "Anlage 6 lit a und c: Überschreitung, Rundung, Mindestdatenmenge",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -63,7 +67,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
-      "notiz": "Information der Bevölkerung im Alarmfall (Abs 1, 4)"
+      "notiz": "Information der Bevölkerung im Alarmfall (Abs 1, 4)",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -77,7 +82,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Verfahren.lean"
       ],
-      "notiz": "Ausweisung der Überschreitung (Berichtsart)"
+      "notiz": "Ausweisung der Überschreitung (Berichtsart)",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -91,7 +97,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Verfahren.lean"
       ],
-      "notiz": "Statuserhebung: neun Monate, Ausnahmeursachen, Unterbleiben (Abs 1, 5, 6, 7)"
+      "notiz": "Statuserhebung: neun Monate, Ausnahmeursachen, Unterbleiben (Abs 1, 5, 6, 7)",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -105,7 +112,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Verfahren.lean"
       ],
-      "notiz": "Maßnahmenverordnung: 21 Monate nach Ablauf des Jahres (Abs 1)"
+      "notiz": "Maßnahmenverordnung: 21 Monate nach Ablauf des Jahres (Abs 1)",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -119,7 +127,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Fahrverbot.lean"
       ],
-      "notiz": "Abs 1 bis 3: Beschränkungen für Kraftfahrzeuge, Ausnahmen, Dauer"
+      "notiz": "Abs 1 bis 3: Beschränkungen für Kraftfahrzeuge, Ausnahmen, Dauer",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -133,7 +142,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Fahrverbot.lean"
       ],
-      "notiz": "Abs 1 und 2: zusätzliche Maßnahmen, Fahrverbote, Ausnahmen"
+      "notiz": "Abs 1 und 2: zusätzliche Maßnahmen, Fahrverbote, Ausnahmen",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -147,7 +157,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Strafen.lean"
       ],
-      "notiz": "Strafbestimmungen Abs 1, 3: Rahmen, Organstrafverfügung, vorläufige Sicherheit"
+      "notiz": "Strafbestimmungen Abs 1, 3: Rahmen, Organstrafverfügung, vorläufige Sicherheit",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "IG-L",
@@ -161,7 +172,8 @@
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
-      "notiz": "Abs 13: Begriff der Toleranzmarge (Stützung der Toleranzmarge beim NO2-Jahresmittelwert)"
+      "notiz": "Abs 13: Begriff der Toleranzmarge (Stützung der Toleranzmarge beim NO2-Jahresmittelwert)",
+      "ausser_kraft": "2026-12-28"
     }
   ],
   "judikatur": [

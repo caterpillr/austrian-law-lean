@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "20002869",
+  "indizes": [
+    "31/05 Förderungen, Zuschüsse, Fonds"
+  ],
+  "normen": [
+    {
+      "kurz": "LuftEG",
+      "gesetzesnummer": "20002869",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40043655",
+      "hash": "sha256:ad81d3cf87fed7e435bf1f89a71ca0d47fc4c97c753b5826c83765ae145a67be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LuftEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "LuftEG",
+      "gesetzesnummer": "20002869",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40043657",
+      "hash": "sha256:3daa33b574b81edc6d49806c0d94c628b6ddd81c07d57cc87b59b63e52982260",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LuftEG/Entschaedigung.lean",
+        "AustrianLawLean/Fragen/HaftungBesondereGesetze.lean"
+      ]
+    }
+  ]
+}

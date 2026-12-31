@@ -1,10 +1,14 @@
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wehrpflicht, Präsenzdienstarten und Grundwehrdienst (§§ 10, 19, 20 WG 2001)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WG 2001 § 10 (`NOR40218180`),
-§ 19 (`NOR40155280`), § 20 (`NOR40218184`).
+§ 19 (`NOR40155280`), § 20 (`NOR40218184`). Die Fassungen ab 1. Jänner 2027 (BGBl. I Nr. 127/2026) sind am 30. Dezember 2026 gelesen: § 10
+(`NOR40282376`), § 19 (`NOR40282377`), § 20 (`NOR40282378`). § 20 bleibt bei sechs Monaten und dem ersten Antritt vor dem 35. Geburtstag,
+ist neu in Abs 1 bis 4 gegliedert und begrenzt andere Dienstleistungen (Abs 4); wer vor 2027 erstmals „Tauglich“ war, behält § 20 in der
+alten Fassung (§ 61 Abs 38). Den Zeitsoldaten danach regelt `WG.Grundwehrdienst`.
 
 Zitate:
 * **§ 10 Abs 1 WG 2001:** „Alle österreichischen Staatsbürger männlichen Geschlechtes, die das 17.
@@ -31,6 +35,13 @@ Zitate:
   Monate. Die Dauer von Wehrdienstleistungen in einem Dienstverhältnis nach § 1 Abs. 3 Z 2 und einem
   Auslandseinsatzpräsenzdienst nach § 19 Abs. 1 Z 8 sind auf die Dauer des Grundwehrdienstes
   anzurechnen.“
+
+* **§ 10 Abs 1 letzter Satz WG 2001 ab 1. Jänner 2027:** „Für Chargen und Wehrpflichtige ohne Chargengrad kann der Bundesminister für
+  Landesverteidigung das Ende der Wehrpflicht mit Zustimmung des Betroffenen durch Bescheid bis zum Ablauf des Monats, in dem sie das
+  65. Lebensjahr vollenden, aufschieben.“
+* **§ 20 Abs 4 Satz 2 WG 2001 ab 1. Jänner 2027:** „Die regelmäßige Heranziehung zu anderen Dienstleistungen im Bundesheer darf, sofern dem
+  zwingende militärische Erfordernisse nicht entgegenstehen, maximal 30 vH der Wehrpflichtigen eines Kalenderjahres, die den Grundwehrdienst
+  vollständig leisten, betreffen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -78,6 +89,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.WG.Wehrpflicht
 
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
 open Grundlagen
 open Grundlagen.Datum
 
@@ -117,6 +130,24 @@ def endeErreicht (p : Person) (stichtag : Datum) : Bool :=
     17. Lebensjahr vollendet hat und dessen Wehrpflicht noch nicht geendet hat. -/
 def wehrpflichtig (p : Person) (stichtag : Datum) : Bool :=
   p.oesterreicher && p.maennlich && vollendetAmAnfang p.geburt stichtag 17 && !endeErreicht p stichtag
+
+/-- § 10 Abs 1 letzter Satz (ab 1. Jänner 2027): Kann der Bundesminister das Ende der Wehrpflicht eines Chargen oder Wehrpflichtigen ohne
+    Chargengrad bis zum 65. Lebensjahr aufschieben? Nur mit Zustimmung; es bleibt Ermessen (`offen`). Vorher `none`. -/
+def chargenAufschubMoeglich (stichtag : Datum) (zustimmung : Bool) : Option Wertung :=
+  if Datum.lt stichtag ⟨2027, 1, 1⟩ then none else some (if zustimmung then .offen else .nein)
+
+/-- § 20 Abs 4 Satz 2 (ab 1. Jänner 2027): Ist der Anteil der regelmäßig zu anderen Dienstleistungen Herangezogenen (höchstens 30 vH der
+    Wehrpflichtigen eines Jahres, die den Grundwehrdienst vollständig leisten) eingehalten? Darüber nur, wenn zwingende militärische
+    Erfordernisse entgegenstehen. Vorher `none`. -/
+def andereDiensteAnteilZulaessig (stichtag : Datum) (herangezogen leistende : Nat) (zwingend : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2027, 1, 1⟩ then none
+  else some (if herangezogen * 100 ≤ 30 * leistende then .ja else zwingend)
+
+example :
+    chargenAufschubMoeglich ⟨2027, 1, 1⟩ true = some .offen ∧ chargenAufschubMoeglich ⟨2027, 1, 1⟩ false = some .nein ∧
+    chargenAufschubMoeglich ⟨2026, 12, 31⟩ true = none ∧ andereDiensteAnteilZulaessig ⟨2027, 1, 1⟩ 30 100 .nein = some .ja ∧
+    andereDiensteAnteilZulaessig ⟨2027, 1, 1⟩ 31 100 .nein = some .nein ∧ andereDiensteAnteilZulaessig ⟨2027, 1, 1⟩ 31 100 .offen = some .offen ∧
+    andereDiensteAnteilZulaessig ⟨2026, 12, 31⟩ 31 100 .nein = none := by decide
 
 /-- § 19 Abs 1 WG 2001: die Arten des Präsenzdienstes. -/
 inductive Praesenzdienstart where
@@ -238,5 +269,8 @@ example :
     antrittZulaessig ⟨2000, 5, 1⟩ ⟨2035, 5, 1⟩ = false ∧
     sollEinberufenBis ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ := by
   decide
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : andereDiensteAnteilZulaessig ⟨2027, 1, 1⟩ 301 1000 .nein = some .nein := by decide
 
 end AustrianLawLean.WG.Wehrpflicht

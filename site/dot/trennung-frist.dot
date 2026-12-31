@@ -1,0 +1,23 @@
+digraph "Aufteilung: die Jahresfrist" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Aufteilung: die Jahresfrist"; labelloc=t; fontname="Helvetica";
+  "rk" [label="Ist die Scheidung\nrechtskräftig? Streit\nnur um die Schuld\nzählt nicht.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.jahresEnde95", tooltip="Ist die Scheidung rechtskräftig? Streit nur um die Schuld zählt nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#dbe9f7"];
+  "jahr" [label="Seit der Rechtskraft\nhöchstens ein Jahr\nvergangen?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.inJahresfrist95", tooltip="Seit der Rechtskraft höchstens ein Jahr vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#f2f2f2"];
+  "gelt" [label="Wurde der Anspruch auf\nAufteilung innerhalb\ndieses Jahres anerkannt\noder beim Gericht\nbeantragt?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.anspruchBleibt", tooltip="Wurde der Anspruch auf Aufteilung innerhalb dieses Jahres anerkannt oder beim Gericht beantragt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#f2f2f2"];
+  "f-jetzt" [label="Jetzt: Vergleich oder\nAntrag bei Gericht, er\nmuss dort ankommen.\nKredite: Antrag in\nderselben Frist.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.anspruchBleibt", tooltip="Jetzt: Vergleich oder Antrag bei Gericht, er muss dort ankommen. Kredite: Antrag in derselben Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108873/NOR40108873.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-gelt" [label="Der Anspruch bleibt.\nDas Verfahren\nweiter betreiben.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.anspruchBleibt", tooltip="Der Anspruch bleibt. Das Verfahren weiter betreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-erl" [label="In der Regel erloschen.\nNur bei Hemmung (etwa\nVergleichsgespräche) noch\nmöglich: sofort beraten.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.inJahresfrist95", tooltip="In der Regel erloschen. Nur bei Hemmung (etwa Vergleichsgespräche) noch möglich: sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-offen" [label="Offen: Sofort beraten und\nden Antrag stellen.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.inJahresfrist95", tooltip="Offen: Sofort beraten und den Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-noch" [label="Die Jahresfrist beginnt\nmit der Rechtskraft der\nScheidung. Unterlagen\njetzt sammeln.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.jahresEnde95", tooltip="Die Jahresfrist beginnt mit der Rechtskraft der Scheidung. Unterlagen jetzt sammeln.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#d0d0d0", peripheries=2];
+  "rk" -> "jahr" [label="ja"];
+  "jahr" -> "f-jetzt" [label="ja"];
+  "jahr" -> "gelt" [label="nein"];
+  "gelt" -> "f-gelt" [label="ja"];
+  "gelt" -> "f-erl" [label="nein"];
+  "gelt" -> "f-offen" [label="unklar"];
+  "jahr" -> "f-offen" [label="unklar"];
+  "rk" -> "f-noch" [label="nein"];
+  "rk" -> "f-offen" [label="unklar"];
+}

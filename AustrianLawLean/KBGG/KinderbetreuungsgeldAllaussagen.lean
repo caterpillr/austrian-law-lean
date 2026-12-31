@@ -113,15 +113,15 @@ theorem bezug_grenzen :
     bezugGueltig 365 ⟨1, 1, 1, 61⟩ = true := by
   decide
 
-/-- Anspruchsprüfung an den Einkommensgrenzen (§ 2 Abs 1 Z 3, § 24 Abs 1 Z 3): Konto 18 000 Euro ja, 18 001 Euro nein
-    (außer mit höherem individuellem Grenzbetrag), einkommensabhängig 8 600 Euro ja, 8 601 Euro nein. -/
+/-- Anspruchsprüfung an den Einkommensgrenzen (§ 2 Abs 1 Z 3, § 24 Abs 1 Z 3): Konto 18 000 Euro ungekürzt, 18 001 Euro um 1 Euro
+    gekürzt (außer mit höherem individuellem Grenzbetrag), einkommensabhängig 8 600 Euro ungekürzt, 8 601 Euro um 1 Euro. -/
 theorem einkuenfte_grenzen :
     pruefung .konto ⟨true, true, true, 18000, false, false⟩ = .anspruch ∧
-    pruefung .konto ⟨true, true, true, 18001, false, false⟩ = .einkommenZuHoch ∧
+    pruefung .konto ⟨true, true, true, 18001, false, false⟩ = .gekuerzt 1 ∧
     pruefung .konto ⟨true, true, true, 18001, false, false⟩ 18001 = .anspruch ∧
-    pruefung .konto ⟨true, true, true, 18002, false, false⟩ 18001 = .einkommenZuHoch ∧
+    pruefung .konto ⟨true, true, true, 18002, false, false⟩ 18001 = .gekuerzt 1 ∧
     pruefung .einkommensabhaengig ⟨true, true, true, 8600, true, false⟩ = .anspruch ∧
-    pruefung .einkommensabhaengig ⟨true, true, true, 8601, true, false⟩ = .einkommenZuHoch := by
+    pruefung .einkommensabhaengig ⟨true, true, true, 8601, true, false⟩ = .gekuerzt 1 := by
   decide
 
 /-! ## Konto: Rundung und Bereich des Tagesbetrags (§§ 3, 5) -/

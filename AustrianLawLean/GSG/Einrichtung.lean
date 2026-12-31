@@ -35,14 +35,16 @@ Normen ‚GSG §19‘ (`Vwgh`), ‚GSG §5‘ und ‚GSG §18‘ (`Justiz`) ohne
 * VwGH Ra 2015/11/0113 (§ 1 Abs 3 Z 1): siehe `GSG/Spende.lean`.
 * VwGH Ro 2016/11/0002, ECLI:AT:VWGH:2017:RO2016110002.J02: Abs 1 (Betrieb) und Abs 2 (Änderung) sind zu unterscheiden.
 * OGH 6 Ob 230/23a, RS0135238 (Eigentum an Stammzellen, § 285 ABGB): betrifft die hier modellierten Bestimmungen nicht.
-* BVwG W127 2349376-1 und W174 2100448-1 (Verfahren zu §§ 22, 27): nur als Treffer gesehen, nicht ausgewertet.
+* BVwG 27. 8. 2026, W127 2349376-1, ECLI:AT:BVWG:2026:W127.2349376.1.00 (Übersiedlung, §§ 22, 27): Der neue Standort braucht eine
+  Bewilligung nach Abs 1 (folgt VwGH Ro 2016/11/0002); siehe `GSG/Aufsicht.lean`.
+* BVwG W174 2100448-1 (Verfahren zu § 22): nur als Treffer gesehen, nicht ausgewertet.
 
 ## Geltungsbeginn
 
 § 3 Abs 1a gilt seit 16. Juli 2009, § 22 Abs 3 und 4 seit 29. April 2017, das GSG selbst seit 20. März 2008. Funktionen mit Stichtag
 geben davor `none` oder die frühere Regel. § 37 Abs 1 und 4: Wer am 20. März 2008 schon Zellen gewann, hatte sechs Monate für die
 Meldung; ob er bis dahin ungemeldet gewinnen durfte, sagt der Text nicht (`offen`). § 37 Abs 2 (bestehende Gewebebanken dürfen
-bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
+bis zur Entscheidung weiterbetrieben werden) steht in `GSG/Aufsicht.lean`.
 
 ## Befunde
 
@@ -59,6 +61,7 @@ bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
   (Änderungen nach der Meldung), § 23 (Bewilligungsvoraussetzungen und Unterlagen).
 * Ob eine Änderung Auswirkungen auf Qualität oder Spenderschutz haben kann (Wertung, Eingabe) und ob Abweichungen „wesentlich“ sind,
   die § 22 Abs 3 Satz 2 nicht aufzählt.
+* § 25 (Wechsel des Inhabers) und § 25a (Einstellung des Betriebs).
 * Das Verfahren und die Strafen (`GSG/Strafen.lean`).
 
 Keine Rechtsauskunft. Siehe README.

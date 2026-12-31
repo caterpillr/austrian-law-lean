@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20013096",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "SBPFV",
+      "gesetzesnummer": "20013096",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40275548",
+      "hash": "sha256:7a84e4a9d1a7f531c0cc7315a81bdffa1a98cabbbeb0a4b33c32513de1274991",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "SBPFV",
+      "gesetzesnummer": "20013096",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40275549",
+      "hash": "sha256:816989d9d4e13aa8dedec7e792dff77ae9aec896e3b12533dab720a42cad294b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}

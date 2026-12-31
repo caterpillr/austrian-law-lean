@@ -64,11 +64,22 @@ Abgefragt: `ris.py judikatur "MRG §30"` und `"MRG §33"` (Justiz).
 * **OGH RS0070380** (`ECLI:AT:OGH0002:1988:RS0070380`): Der nach § 33 Abs 2 MRG geschuldete Betrag
   umfasst alle bis zur Beschlussfassung fällig gewordenen Beträge, nicht nur den schon geltend gemachten
   Rückstand.
+* **OGH RS0070441** (`ECLI:AT:OGH0002:1988:RS0070441`): »Vor der Urteilsfällung muß die Rechtskraft des Beschlusses nach § 33 Abs 2 MRG abgewartet werden.«
+* **OGH RS0111942** (`ECLI:AT:OGH0002:1999:RS0111942`): Bei Räumungs- und Zahlungsklage ist über den behaupteten Rückstand zwingend mit Teilurteil zu entscheiden.
 * **OGH RS0103727** (`ECLI:AT:OGH0002:1996:RS0103727`): Fehlt es an eintrittsberechtigten Personen, kann
   der Vermieter gemäß § 30 Abs 2 Z 5 MRG kündigen; der Mietvertrag besteht bis zur Kündigung fort.
 * **OGH RS0070752** (`ECLI:AT:OGH0002:1991:RS0070752`): Der nach Z 13 im Mietvertrag angegebene Umstand
   muss bestimmt bezeichnet, für den Vermieter objektiv bedeutsam und den sonst in § 30 Abs 2 angeführten
   Gründen ähnlich sein (Z 13 ist im Modell nur über `weitere` abgebildet).
+
+## Spannungen
+
+### Zehnjahressperre beim Eigenbedarf
+
+**Art:** Einschränkung.
+**Wortlaut:** § 30 Abs 3 Satz 2 sperrt die Kündigung nach Z 8 ohne Ausnahme zehn Jahre nach dem Erwerb durch Rechtsgeschäft unter Lebenden.
+**Rechtsprechung:** OGH RS0118679 (`ECLI:AT:OGH0002:2004:RS0118679`, 8 Ob 75/20t, im Volltext gelesen am 29. Dezember 2026): Die Sperre gilt nicht, wenn schon der Rechtsvorgänger denselben Eigenbedarf hätte geltend machen können; bei Erwerb von Todes wegen wird dessen Besitzzeit angerechnet.
+**Modell:** rechnet den Wortlaut (`liegtVor`); die Ausnahme ist nicht modelliert und steht im Entscheidungsbaum als ‚offen‘.
 
 ## Befunde
 
@@ -79,6 +90,9 @@ Abgefragt: `ris.py judikatur "MRG §30"` und `"MRG §33"` (Justiz).
   vorliegt (`zahlung_hebt_zinsrueckstandskuendigung_auf`); bei grobem Verschulden bleibt sie wirksam
   (`grobes_verschulden_zahlung_hilft_nicht`), bei offenem grobem Verschulden liefert das Modell
   `Ausgang.grobesVerschuldenOffen`.
+* **Nachzahlen rettet nur vollständig, rechtzeitig und ohne grobes Verschulden:** Bei der Kündigung wegen Rückstands
+  braucht es außerdem rechtzeitige Einwendungen; bei der Räumungsklage nach § 1118 ABGB gilt dasselbe (`nachzahlung_grenzen`,
+  `nachzahlung_wie_ausgang`).
 * **Nachgeschobene Gründe zählen nicht:** Nur in der Kündigung angeführte Gründe tragen sie
   (`nur_angefuehrte_gruende_tragen`).
 * **Der Vermieter kann nie formlos kündigen:** Er kündigt nur gerichtlich, der Mieter auch schriftlich
@@ -151,12 +165,13 @@ Wertungen (`liegtVor_mono`, `liegtVor_bestimmt_bleibt`, `wichtigerGrund_mono`,
   hinaus, Kündigungstermine und -fristen (§ 560 ZPO, § 33 Abs 1 Satz 2), Räumung, Wiedereinsetzung.
 * Das Gericht prüft Z 8 und Z 9 und die Abwägung im Einzelfall; das Modell zeigt nur den Rahmen des
   Gesetzes. Die Beweislast (§ 33 Abs 1 letzter Satz; RS0069316) ist nicht gesondert modelliert.
-* § 33 Abs 3 (sinngemäße Geltung für Z 16 und für § 1118 ABGB) und die Kostenentscheidung.
+* Die Kostenentscheidung und der Beschluss über die strittige Höhe (§ 33 Abs 2 Satz 2) als Verfahren; die Zustimmung zur
+  Standardverbesserung bei Z 16 (§ 33 Abs 3 erster Fall).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30, 33 MRG (Kündigungsgründe, Verfahren), OGH RS0042773, RS0107946 | `eigenbedarf_z8_erst_nach_zehn_jahren`, `miteigentuemer_unter_haelfte_kein_eigenbedarf`, `zahlung_hebt_zinsrueckstandskuendigung_auf`, `nur_angefuehrte_gruende_tragen`, `liegtVor_bestimmt_bleibt`, `wichtigerGrund_bestimmt_bleibt`, `ausgang_bestimmt_bleibt` (verbleibende Tatsachen-Voreinstellungen: `MRG.Kuendigung.Eigenbedarf.mindestensHaelfteEigentum` `true`, `MRG.Kuendigung.Eigenbedarf.person` `.vermieterSelbst` und `MRG.Kuendigung.Eigenbedarf.jahreSeitErwerbUnterLebenden` `none` = permissiv für Vermieter; `MRG.Kuendigung.Eigenbedarf.eigentumswohnungNachBegruendung`, `MRG.Kuendigung.Eigenbedarf.ersatzWirdBeschafft`, `MRG.Kuendigung.Lage.mahnungNachFaelligkeit`, `MRG.Kuendigung.Lage.ganzWeitergegeben`, `MRG.Kuendigung.Lage.mieterVerstorben` `false` sowie `MRG.Kuendigung.Lage.weitere` `[]` = streng gegen Vermieter; `MRG.Kuendigung.Lage.abwesendKurUnterrichtBeruf` `false` = streng gegen Mieter)
+-- Modultabelle: §§ 30, 33 MRG (Kündigungsgründe, Verfahren, Nachzahlung), OGH RS0042773, RS0107946 | `nachzahlung_wie_ausgang`, `eigenbedarf_z8_erst_nach_zehn_jahren`, `miteigentuemer_unter_haelfte_kein_eigenbedarf`, `zahlung_hebt_zinsrueckstandskuendigung_auf`, `nur_angefuehrte_gruende_tragen`, `liegtVor_bestimmt_bleibt`, `wichtigerGrund_bestimmt_bleibt`, `ausgang_bestimmt_bleibt` (verbleibende Tatsachen-Voreinstellungen: `MRG.Kuendigung.Eigenbedarf.mindestensHaelfteEigentum` `true`, `MRG.Kuendigung.Eigenbedarf.person` `.vermieterSelbst` und `MRG.Kuendigung.Eigenbedarf.jahreSeitErwerbUnterLebenden` `none` = permissiv für Vermieter; `MRG.Kuendigung.Eigenbedarf.eigentumswohnungNachBegruendung`, `MRG.Kuendigung.Eigenbedarf.ersatzWirdBeschafft`, `MRG.Kuendigung.Lage.mahnungNachFaelligkeit`, `MRG.Kuendigung.Lage.ganzWeitergegeben`, `MRG.Kuendigung.Lage.mieterVerstorben` `false` sowie `MRG.Kuendigung.Lage.weitere` `[]` = streng gegen Vermieter; `MRG.Kuendigung.Lage.abwesendKurUnterrichtBeruf` `false` = streng gegen Mieter)
 
 namespace AustrianLawLean.MRG.Kuendigung
 
@@ -382,6 +397,21 @@ private theorem foldl_oder_mono {α : Type} (f g : α → Grundlagen.Wertung.Wer
   | x :: xs, _, _, hab =>
       foldl_oder_mono f g hf xs _ _ (Grundlagen.Wertung.Wertung.oder_mono hab (hf x))
 
+/-- § 30 Abs 2 Z 4 Satz 2 MRG: Die teilweise Weitergabe einer Wohnung kommt der gänzlichen gleich, wenn die nicht
+    weitergegebenen Teile nicht regelmäßig dem Wohnbedürfnis des Mieters oder der Eintrittsberechtigten dienen. Ergebnis ist
+    die Eingabe `ganzWeitergegeben` für Z 4. -/
+def weitergabeGilt30Z4 (ganz teilweise : Bool) (restRegelmaessigVerwendet : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.ofBool ganz)
+    (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool teilweise)
+      (Grundlagen.Wertung.Wertung.nicht restRegelmaessigVerwendet))
+
+/-- **Satz:** Ganze Weitergabe zählt immer; eine teilweise nur, wenn der Rest nicht regelmäßig dem Wohnen dient. -/
+theorem teilweise_weitergabe_gleich_ganz (w : Grundlagen.Wertung.Wertung) :
+    weitergabeGilt30Z4 true false w = .ja ∧ weitergabeGilt30Z4 false false w = .nein ∧
+    weitergabeGilt30Z4 false true .nein = .ja ∧ weitergabeGilt30Z4 false true .ja = .nein ∧
+    weitergabeGilt30Z4 false true .offen = .offen := by cases w <;> decide
+
 /-- § 30 Abs 1 und 2 MRG: Alle Gründe, deren Vorliegen feststeht (`liegtVor l g = ja`). Offene Gründe
     stehen in `offeneGruende`. -/
 def feststehendeGruende (l : Lage) : List Grund :=
@@ -542,6 +572,60 @@ theorem ausgang_bestimmt_bleibt {l l' : Lage} (hl : l.Verfeinert l') (angefuehrt
   generalize h2 : andererAngefuehrterGrund l' angefuehrt = a2 at ha ⊢
   cases a1 <;> cases a2 <;> cases z1 <;> cases zahltVorSchluss <;> cases g <;> cases g' <;>
     simp_all [Grundlagen.Wertung.Wertung.Verfeinert, Ausgang.istOffen]
+
+/-! ## Nachzahlen beim Mietrückstand (§ 33 Abs 2 und 3 MRG) -/
+
+/-- In welchem Verfahren die Zahlung des Rückstands die Kündigung oder Auflösung aufheben kann. -/
+inductive Rueckstandsverfahren
+  /-- Gerichtliche Kündigung wegen Mietrückstands (§ 30 Abs 2 Z 1). -/
+  | kuendigungZ1
+  /-- Rechtsstreit wegen Aufhebung und Räumung, weil der Zins nach Einmahnung nicht vollständig entrichtet war (§ 1118 ABGB). -/
+  | raeumung1118
+  /-- Jedes andere Verfahren, auch eine Kündigung aus anderen Gründen: § 33 Abs 2 und 3 sagen dazu nichts. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 33 Abs 2 Satz 1 MRG: Ist der „geschuldete Betrag“ (alle bis zur Beschlussfassung fällig gewordenen Beträge,
+    OGH RS0070380) vollständig und „vor Schluß der“ letzten Verhandlung erster Instanz entrichtet? Beträge in Cent, Tage
+    als fortlaufende Tagesnummern. Am Tag des Schlusses selbst hängt es an der Uhrzeit: `offen`. -/
+def rechtzeitigEntrichtet (geschuldetCent gezahltCent zahlungstag schlusstag : Nat) : Grundlagen.Wertung.Wertung :=
+  if gezahltCent < geschuldetCent then .nein
+  else if schlusstag < zahlungstag then .nein
+  else if zahlungstag = schlusstag then .offen
+  else .ja
+
+/-- § 33 Abs 2 Satz 1 und Abs 3 MRG: Hebt die Zahlung die Kündigung oder Auflösung auf? Verlangt: rechtzeitig und
+    vollständig entrichtet, kein grobes Verschulden am Rückstand (Wertung, Beweislast beim Mieter, RS0069316), bei der
+    Kündigung außerdem rechtzeitig erhobene Einwendungen (sonst gibt es kein Verfahren mehr, in dem aufgehoben wird,
+    §§ 562, 571 ZPO; die Wiedereinsetzung bleibt außer Betracht). -/
+def nachzahlungRettet (v : Rueckstandsverfahren) (einwendungenRechtzeitig : Bool)
+    (entrichtet grobesVerschulden : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  match v with
+  | .kuendigungZ1 =>
+      if einwendungenRechtzeitig then Grundlagen.Wertung.Wertung.und entrichtet (Grundlagen.Wertung.Wertung.nicht grobesVerschulden)
+      else .nein
+  | .raeumung1118 => Grundlagen.Wertung.Wertung.und entrichtet (Grundlagen.Wertung.Wertung.nicht grobesVerschulden)
+  | .anderes => .offen
+
+/-- § 33 Abs 2: Ein Cent zu wenig, ein Tag zu spät oder grobes Verschulden genügen, damit die Zahlung nicht hilft;
+    bei genauer und früherer Zahlung ohne grobes Verschulden hilft sie. -/
+theorem nachzahlung_grenzen :
+    rechtzeitigEntrichtet 100000 100000 9 10 = .ja ∧ rechtzeitigEntrichtet 100000 99999 9 10 = .nein ∧
+    rechtzeitigEntrichtet 100000 100000 11 10 = .nein ∧ rechtzeitigEntrichtet 100000 100000 10 10 = .offen ∧
+    rechtzeitigEntrichtet 0 0 1 2 = .ja ∧
+    nachzahlungRettet .kuendigungZ1 true .ja .nein = .ja ∧ nachzahlungRettet .kuendigungZ1 true .ja .ja = .nein ∧
+    nachzahlungRettet .kuendigungZ1 true .ja .offen = .offen ∧ nachzahlungRettet .kuendigungZ1 false .ja .nein = .nein ∧
+    nachzahlungRettet .kuendigungZ1 true .nein .nein = .nein ∧ nachzahlungRettet .raeumung1118 false .ja .nein = .ja ∧
+    nachzahlungRettet .raeumung1118 false .ja .ja = .nein ∧ nachzahlungRettet .anderes true .ja .nein = .offen := by
+  decide
+
+/-- § 33 Abs 2 Satz 1: Bei reiner Kündigung wegen Rückstands sagen `ausgang` und `nachzahlungRettet` dasselbe: Steht
+    fest, ob rechtzeitig entrichtet wurde, wird genau dann aufgehoben, wenn `nachzahlungRettet` das bejaht. -/
+theorem nachzahlung_wie_ausgang (l : Lage) (h : liegtVor l .z1 = .ja) (g : Grundlagen.Wertung.Wertung) (z : Bool) :
+    ausgang l [.z1] g z = .aufgehobenWegenZahlung ↔
+      nachzahlungRettet .kuendigungZ1 true (Grundlagen.Wertung.Wertung.ofBool z) g = .ja := by
+  cases z <;> cases g <;> simp [ausgang, andererAngefuehrterGrund, h, nachzahlungRettet, Grundlagen.Wertung.Wertung.ofBool,
+    Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.nicht]
 
 /-! ## Sätze -/
 

@@ -1,0 +1,13 @@
+digraph "Bild 2a: Beurlaubt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2a: Beurlaubt?"; labelloc=t; fontname="Helvetica";
+  "url" [label="Sind Sie in diesem\nSemester beurlaubt?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Sind Sie in diesem Semester beurlaubt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#dbe9f7"];
+  "k-url" [label="Kein Studienbeitrag. Den\nÖH-Beitrag müssen Sie\ntrotzdem zahlen (26,20 Euro\nim Studienjahr 2026/27).\nSchon bezahlt: Bild 8.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Kein Studienbeitrag. Den ÖH-Beitrag müssen Sie trotzdem zahlen (26,20 Euro im Studienjahr 2026/27). Schon bezahlt: Bild 8.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter2b" [label="Weiter mit Bild 2b.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Weiter mit Bild 2b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-url-offen" [label="Offen: Sehen Sie im Bescheid\nnach. Bis dahin zahlen Sie\ndie Beiträge, sonst erlischt\ndie Zulassung.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Offen: Sehen Sie im Bescheid nach. Bis dahin zahlen Sie die Beiträge, sonst erlischt die Zulassung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#d0d0d0", peripheries=2];
+  "url" -> "k-url" [label="ja"];
+  "url" -> "k-weiter2b" [label="nein"];
+  "url" -> "k-url-offen" [label="unklar"];
+}

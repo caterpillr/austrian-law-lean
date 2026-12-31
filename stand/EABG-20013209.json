@@ -1,0 +1,97 @@
+{
+  "gesetzesnummer": "20013209",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40278923",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
+        "AustrianLawLean/EABG/Verfahren.lean",
+        "AustrianLawLean/GewO/DiagrammBetriebsanlage.lean"
+      ],
+      "notiz": "Z 16 lit c, Z 17 lit c: Batteriespeicher, auf die § 80a GewO verweist; in Kraft ab 2027-01-01"
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40278922",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
+        "AustrianLawLean/EABG/Verfahren.lean",
+        "AustrianLawLean/KBO/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278860",
+      "hash": "sha256:d6eda4dabab19d9295411a19059e353e330c4d8c1d4f363a3cec44d7e5a13985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EABG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40278863",
+      "hash": "sha256:f79ebc75e09d1a93fbd02f7887ce661e4f32804d840362443e6f33f40f1f89ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EABG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40278871",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
+        "AustrianLawLean/EABG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40278872",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
+        "AustrianLawLean/EABG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40278932",
+      "hash": "sha256:19f5a7db61e3775bcbf24bac82095fdbb8b982374da2df17ccd578567fc67e7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/EABG/Verfahren.lean"
+      ]
+    }
+  ]
+}

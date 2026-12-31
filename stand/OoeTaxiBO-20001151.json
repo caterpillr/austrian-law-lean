@@ -44,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+        "AustrianLawLean/TaxiOOe/Betrieb.lean",
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
       ]
     },
     {
@@ -72,7 +73,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+        "AustrianLawLean/TaxiOOe/Betrieb.lean",
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
       ]
     },
     {
@@ -86,7 +88,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiOOe/Betrieb.lean"
+        "AustrianLawLean/TaxiOOe/Betrieb.lean",
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
       ]
     },
     {
@@ -101,6 +104,188 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/TaxiOOe/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40022214",
+      "hash": "sha256:58f88cd602271f4c60915d379f7827aa688c6590b5802ae4a1e12e6bd1d6289f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40022216",
+      "hash": "sha256:667ddc8f094facaa11c922c2fd47bc79342adaf91e255c33cde209ccad0adf27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40022220",
+      "hash": "sha256:d5a0527602ec2171aa3b74666ebe681b953ef10e40a833fbfa93893c73c13370",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40024508",
+      "hash": "sha256:18bcc1f8cd831ec04aa8163ee40585f231317c0a31ae204a2718f26de0dffc3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40022223",
+      "hash": "sha256:a6f084e78ade13cbfa3023a6777c29ad1583dc9fbe2ed7b346a863836283f4ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40022231",
+      "hash": "sha256:b402c748741bca7061b247b7b5f40aed9ded764ff9c89c69e54ea1a151e97b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40022232",
+      "hash": "sha256:d41fa251c04302ed12cac2d4545fd9895e525c4b11a24b380c4b7a299ab386a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40022236",
+      "hash": "sha256:28273e3a68862507276cecf90b570e9f21c1d61b88199575b8012f68233205b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40022237",
+      "hash": "sha256:7ead83549208e24d0d2e246452f4ae9589a58cc73c1da9cd314fa2fcb24ebd1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40022239",
+      "hash": "sha256:73e053b49f83151c29828dc93bc25e7b5986203300925d36621b070b3fe6803e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40022241",
+      "hash": "sha256:fe143ca296cc8cc1924a9b6cb7f803d1d60473ef018a37d3c96e158995de357a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LOO40022244",
+      "hash": "sha256:4c14a84077638b3219683aa0e8025efb04441acbf24bedfaa8fbe51bd6ac23f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "OoeTaxiBO",
+      "gesetzesnummer": "20001151",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO40024509",
+      "hash": "sha256:3078f8183c3b3d187e7cd8cd8f4dc2c92856806baa447e35f50b9fd52cd52429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiOOe/Fahrdienst.lean"
       ]
     }
   ]

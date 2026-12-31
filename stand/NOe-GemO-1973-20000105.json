@@ -192,7 +192,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/NOeGO/Haushalt.lean"
+        "AustrianLawLean/NOeGO/Haushalt.lean",
+        "AustrianLawLean/NOeGO/Haushaltsfuehrung.lean"
       ]
     },
     {
@@ -472,7 +473,11 @@
       "hash_stand": "2026-12-27",
       "land": "Niederösterreich",
       "dateien": [
-        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean"
+        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean",
+        "AustrianLawLean/NOeGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LNO40015571"
       ]
     },
     {
@@ -599,6 +604,71 @@
       "land": "Niederösterreich",
       "dateien": [
         "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LNO40085255",
+      "hash": "sha256:e98d9b40e38832197f70f1d642287392968a0c5612517da5e6d6fb3702a2c833",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LNO40055225"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LNO40085256",
+      "hash": "sha256:8dc19af99011d62a816ca3caa8b81900fb18a0801785bd03ea103ff15daa3f91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushaltsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LNO40038729",
+      "hash": "sha256:9af14b08321f341217f2eaffe233b318277f674cf571d3962cb31b939c7f82f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LNO40001753"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "LNO40055228",
+      "hash": "sha256:711171677f19e4d593220df165c0447e67aee2f43544f986e7f742b0e537d686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushaltsfuehrung.lean"
+      ],
+      "historisch": [
+        "LNO40038730"
       ]
     }
   ]

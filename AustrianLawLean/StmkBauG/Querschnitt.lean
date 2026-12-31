@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, Gesetzesnummer `20000070`. § 4 (`LST40035829`), § 19: LST40035774, § 20: LST40035775,
 § 21: LST40035841, § 13 (`LST40031033`), § 33 (`LST40035779`), § 41 (`LST40025397`). (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 4 Z 47 Stmk BauG: „Nebengebäude: eingeschoßige, ebenerdige, unbewohnbare Bauten von untergeordneter
 Bedeutung mit einer Geschoßhöhe bis 3,0 m, einer Firsthöhe bis 5,0 m und bis zu einer bebauten Fläche von“
 40 m².
@@ -74,7 +78,8 @@ Zur Höhe: LVwG Steiermark 5. 5. 2025, LVwG 50.40-973/2025 (ECLI:AT:LVWGST:2025:
   gilt nur im Bauland) braucht schon die höhere Hütte die Baubewilligung (Lesart, siehe unten). Außerhalb des Baulands gibt das Modell
   für ein Nebengebäude das vereinfachte Verfahren (ohne die Meldefälle der Land- und Forstwirtschaft, § 21
   Abs 1 Z 1, und der Kleingärten, § 21 Abs 1 Z 2 lit m). Frei ist in der Steiermark kein Gartenhaus.
-  Geschoßhöhe und die Gesamtfläche mehrerer Nebengebäude prüft das Modell nicht; das vereinfachte Verfahren setzt die
+  Ebenso ohne Antwort bleibt eine Hütte, der ein anderes Merkmal des § 4 Z 47 fehlt
+  (`nebengebaeude_merkmale_randfaelle`). Die Gesamtfläche mehrerer Nebengebäude prüft das Modell nicht; das vereinfachte Verfahren setzt die
   Zustimmungen der angrenzenden Grundstückseigentümer voraus (§ 33 Abs 2 Z 1 und Abs 5).
 * **Pool bis 100 m³ (`pool_randfaelle`):** Bis einschließlich 100 m³ Rauminhalt meldepflichtig, darüber
   baubewilligungspflichtig.
@@ -82,8 +87,8 @@ Zur Höhe: LVwG Steiermark 5. 5. 2025, LVwG 50.40-973/2025 (ECLI:AT:LVWGST:2025:
   solange die Anlage höchstens 3,50 m hoch ist; auf Freiflächen bis einschließlich 100 kW p
   meldepflichtig, darüber bis einschließlich 500 kW p im vereinfachten Verfahren, darüber
   baubewilligungspflichtig. Genau 100 kW und genau 500 kW gehören zur jeweils milderen Stufe.
-* **Carport und Einfriedung (`carport_einfriedung_randfaelle`):** Schutzdach bis einschließlich 40 m²
-  meldepflichtig, Einfriedung bis einschließlich 1,5 m meldepflichtig; jeweils darüber vereinfachtes
+* **Carport und Einfriedung (`carport_einfriedung_randfaelle`, `carport_abstellflaechen_randfaelle`):** Schutzdach bis einschließlich 40 m²
+  meldepflichtig, wenn auch alle Stellplätze zusammen höchstens 40 m² haben, Einfriedung bis einschließlich 1,5 m meldepflichtig; jeweils darüber vereinfachtes
   Verfahren.
 * **Meldung und Abstände (`melden_nur_mit_abstaenden`, `verfahren_none_gdw`):** Werden die
   Abstandsvorschriften nicht eingehalten, ist die Meldung kein zulässiger Weg (Abs 4); das Modell
@@ -117,11 +122,11 @@ Zustimmungen nicht ab.
   Nebengebäude geringere Abstände zulassen (§ 13 Abs 8), mit Zustimmung des Nachbarn an der Grundgrenze
   (§ 13 Abs 10); eine solche Zulassung, ihr Verfahren und der Beseitigungsauftrag (§ 41 Abs 3) sind
   nicht modelliert. Ist ein geringerer Abstand zugelassen, gilt er als eingehalten.
-* Die Geschoßhöhe (bis 3,0 m), die Zahl der Geschoße und die Frage der Bewohnbarkeit: Das Modell liest
-  `hoehe` als Firsthöhe und nimmt die übrigen Merkmale des § 4 Z 47 als erfüllt an. Die `grundflaeche`
-  steht für die bebaute Fläche.
+* Die Frage der Bewohnbarkeit: Das Modell liest `hoehe` als Firsthöhe und nimmt an, dass die Hütte
+  unbewohnbar ist. Die `grundflaeche` steht für die bebaute Fläche.
 * Ob eine Hütte im Bauland mit höchstens 40 m² und mehr als 5,0 m Firsthöhe doch eine vergleichbare kleinere
-  bauliche Anlage nach § 21 Abs 1 Z 3 sein kann (`none`); ebenso bei zu großer Geschoßhöhe (nicht Eingabe). Über
+  bauliche Anlage nach § 21 Abs 1 Z 3 sein kann (`none`); ebenso bei zu großer Geschoßhöhe, zweitem
+  Geschoß oder fehlender Ebenerdigkeit. Über
   40 m² Fläche liest das Modell die Frage nach der Rechtsprechung des VwGH als verneint.
 * Bestehende Anlagen aus früherem Recht (rechtmäßiger Bestand, Übergangsbestimmungen).
 * „Gesamtfläche von insgesamt“: die Summe mehrerer Nebengebäude. Das Modell prüft das einzelne Gartenhaus.
@@ -147,11 +152,16 @@ open Grundlagen.Bauen
 def meldung (l : Lage) : Option Verfahren :=
   if l.abstandsflaechenEingehalten then some .mitteilung else none
 
-/-- Ein Gartenhaus im Bauland mit höchstens 40 m² und mehr als 5,0 m Firsthöhe: kein Nebengebäude (§ 4 Z 47),
-    und ob es eine vergleichbare kleinere bauliche Anlage nach § 21 Abs 1 Z 3 ist, ist nicht entschieden. -/
+/-- § 4 Z 47, außer Fläche und Nutzung: eingeschoßig, ebenerdig, Geschoßhöhe bis 3,0 m, Firsthöhe bis 5,0 m. -/
+def nebengebaeudeMasse (h : Nat) (l : Lage) : Bool :=
+  l.eingeschossig && l.ebenerdig && l.geschosshoehe ≤ 300 && h ≤ 500
+
+/-- Ein Gartenhaus im Bauland mit höchstens 40 m², dem ein Merkmal des § 4 Z 47 fehlt (Geschoße,
+    Ebenerdigkeit, Geschoßhöhe, Firsthöhe): kein Nebengebäude, und ob es eine vergleichbare kleinere
+    bauliche Anlage nach § 21 Abs 1 Z 3 ist, ist nicht entschieden. -/
 def hoeheUngeklaert (v : Vorhaben) (l : Lage) : Bool :=
   match v with
-  | .gartenhaus f h _ _ => l.widmung.istBauland && f ≤ qm 40 && 500 < h
+  | .gartenhaus f h _ _ => l.widmung.istBauland && f ≤ qm 40 && !nebengebaeudeMasse h l
   | _ => false
 
 /-- Was verlangt das Steiermärkische Baugesetz für das Vorhaben? Beim Gartenhaus: bis 40 m² und 5,0 m First
@@ -162,7 +172,7 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   if l.schutzzone then none else
   match v with
   | .gartenhaus f h _ _ =>
-      if f ≤ qm 40 && h ≤ 500 then
+      if f ≤ qm 40 && nebengebaeudeMasse h l then
         (if l.widmung.istBauland then meldung l else some .bewilligungVereinfacht)
       else if f ≤ qm 40 && l.widmung.istBauland then none
       else some .bewilligung
@@ -173,7 +183,10 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
       else if kilowatt 500 < p.leistung then some .bewilligung
       else if kilowatt 100 < p.leistung || 350 < p.hoehe then some .bewilligungVereinfacht
       else meldung l
-  | .carport f _ => if f ≤ qm 40 then meldung l else some .bewilligungVereinfacht
+  | .carport f _ =>
+      if qm 250 < l.abstellflaechenGesamt then some .bewilligung
+      else if f ≤ qm 40 && l.abstellflaechenGesamt ≤ qm 40 then meldung l
+      else some .bewilligungVereinfacht
   | .einfriedung h _ _ => if h ≤ 150 then meldung l else some .bewilligungVereinfacht
 
 /-- Randfälle beim Gartenhaus im Hausgarten (§ 4 Z 47, § 19 Z 1, § 20 Z 2 lit d, § 21 Abs 1 Z 2 lit g):
@@ -230,6 +243,31 @@ theorem carport_einfriedung_randfaelle :
     verfahren (.einfriedung 151 30 false) Lage.hausgarten = some .bewilligungVereinfacht := by
   decide
 
+/-- Fehlt ein Merkmal des § 4 Z 47 (zwei Geschoße, nicht ebenerdig, Geschoßhöhe 3,01 m), gibt es im Bauland
+    keine Antwort und außerhalb die Baubewilligung; genau 3,0 m Geschoßhöhe bleibt meldepflichtig. -/
+theorem nebengebaeude_merkmale_randfaelle :
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with geschosshoehe := 300 }
+      = some .mitteilung ∧
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with geschosshoehe := 301 } = none ∧
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with eingeschossig := false } = none ∧
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with ebenerdig := false } = none ∧
+    verfahren (.gartenhaus (qm 10) 250 400 true)
+      { Lage.hausgarten with eingeschossig := false, widmung := .gruenland } = some .bewilligung := by
+  decide
+
+/-- Carport und Abstellflächen (§ 21 Abs 1 Z 2 lit b, § 20 Z 2 lit a): Alle Stellplätze zusammen bis 40 m²
+    meldepflichtig, darüber bis 250 m² vereinfacht, darüber Baubewilligung. -/
+theorem carport_abstellflaechen_randfaelle :
+    verfahren (.carport (qm 20) 250) { Lage.hausgarten with abstellflaechenGesamt := qm 40 }
+      = some .mitteilung ∧
+    verfahren (.carport (qm 20) 250) { Lage.hausgarten with abstellflaechenGesamt := qm 40 + 1 }
+      = some .bewilligungVereinfacht ∧
+    verfahren (.carport (qm 20) 250) { Lage.hausgarten with abstellflaechenGesamt := qm 250 }
+      = some .bewilligungVereinfacht ∧
+    verfahren (.carport (qm 20) 250) { Lage.hausgarten with abstellflaechenGesamt := qm 250 + 1 }
+      = some .bewilligung := by
+  decide
+
 /-- Eine Meldung (`mitteilung`) setzt voraus, dass die Abstandsvorschriften eingehalten werden
     (§ 21 Abs 4). -/
 theorem melden_nur_mit_abstaenden (v : Vorhaben) (l : Lage)
@@ -263,18 +301,21 @@ def meldungVerletztAbstandFestgestellt (v : Vorhaben) (l : Lage) : Bool :=
 theorem verfahren_none_gdw (v : Vorhaben) (l : Lage) :
     verfahren v l = none ↔ l.schutzzone = true ∨ hoeheUngeklaert v l = true ∨
       meldungVerletztAbstandFestgestellt v l = true := by
+  have hm : ∀ n, nebengebaeudeMasse n { l with abstandsflaechenEingehalten := true } = nebengebaeudeMasse n l :=
+    fun _ => rfl
   cases h : l.abstandsflaechenEingehalten <;> cases hs : l.schutzzone <;> cases v <;>
-    simp only [verfahren, hoeheUngeklaert, meldungVerletztAbstandFestgestellt, meldung, h, hs] <;>
+    simp [verfahren, hoeheUngeklaert, meldungVerletztAbstandFestgestellt, meldung, h, hs] <;>
     (repeat' split) <;> simp_all <;> grind
 
 /-- Gartenhaus im Bauland ohne Schutzzone und ohne gewahrte Abstände: Für jede Grundfläche bis 40 m² und
-    jede Höhe bis 5 m ist die bloß gemeldete Hütte vorschriftswidrig. Ausgewiesen: entfaltet die Definition von
+    jede Hütte mit den Maßen des § 4 Z 47 ist die bloß gemeldete Hütte vorschriftswidrig. Ausgewiesen: entfaltet die Definition von
     `meldungVerletztAbstandFestgestellt`; die Rechtsfolge stammt aus der Anwendung von VwGH 2003/06/0064. -/
 theorem gartenhaus_ohne_abstand_vorschriftswidrig (f h s : Nat) (d : Bool) (l : Lage)
-    (hf : f ≤ qm 40) (hh : h ≤ 500) (hb : l.widmung.istBauland = true) (hs : l.schutzzone = false)
+    (hf : f ≤ qm 40) (hh : nebengebaeudeMasse h l = true) (hb : l.widmung.istBauland = true) (hs : l.schutzzone = false)
     (ha : l.abstandsflaechenEingehalten = false) :
     meldungVerletztAbstandFestgestellt (.gartenhaus f h s d) l = true := by
-  simp [meldungVerletztAbstandFestgestellt, verfahren, meldung, hf, hh, hb, hs, ha]
+  simp only [nebengebaeudeMasse] at hh
+  simp [meldungVerletztAbstandFestgestellt, verfahren, meldung, nebengebaeudeMasse, hf, hh, hb, hs, ha]
 
 /-- Anwendung der beiden allgemeinen Sätze auf die 22-m²-Hütte ohne gewahrte Abstände: vorschriftswidrig, und `verfahren` hat
     deshalb keine Antwort. -/

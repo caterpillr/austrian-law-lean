@@ -94,6 +94,66 @@
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. BauG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40042506",
+      "hash": "sha256:0ae3e69e054215e59c0685e1718162c4a17a15fe38bfe71922054dda34dabe2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "Vbg. BauG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LVB40042508",
+      "hash": "sha256:1f58fd3c988ebe0b87727ccd0bc38f492e46289eda96ce4013bbf9b8c674249a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "Vbg. BauG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40043727",
+      "hash": "sha256:037f7fdcd2b6dd2f38fbaff54f4801abc202f410f6a065b527b390f4a1c102ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammVorarlberg.lean"
+      ],
+      "notiz": "Begriffe"
+    },
+    {
+      "kurz": "Vbg. BauG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "50b",
+      "dokumentnummer": "LVB40045024",
+      "hash": "sha256:062fa163b9360891015e49ef6da611678a91daba6210157a1a8b60f6ac25baf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "aufschiebende Wirkung"
     }
   ]
 }

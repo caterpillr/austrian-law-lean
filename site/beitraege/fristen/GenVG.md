@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Nach der Verschmelzung Ihrer Genossenschaft die neue Mitgliedschaft kündigen, wenn Sie dazu berechtigt sind (höchstens 6 Monate nach der Eintragung) | 1 Monat | Zustellung | nicht sicher, früher handeln | Sie bleiben Mitglied der übernehmenden Genossenschaft | [§ 9 GenVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12035615/NOR12035615.html) · [Modell](AustrianLawLean/GenVerschG/Austritt.lean) |

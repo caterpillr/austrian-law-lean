@@ -1,0 +1,2 @@
+## Unternehmen, Vermietung, Vereine
+| Salzburg, beruflicher Pflanzenschutz: Aufzeichnungen über die Verwendung von Pflanzenschutzmitteln | mindestens 3 Jahre | Verwendung | Pflicht | [§ 3a Sbg. PflSchMG 2014](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030718/LSB40030718.html) und [Art 67 VO (EG) Nr 1107/2009](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32009R1107) · [Modell](AustrianLawLean/SbgPSMG/Aufzeichnungen.lean) |

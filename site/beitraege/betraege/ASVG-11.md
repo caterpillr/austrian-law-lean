@@ -1,0 +1,3 @@
+## Pension und Pflege
+| Bonus zur eigenen Pension (Ausgleichszulagen- oder Pensionsbonus): Ihr Einkommen darf höchstens sein, mit 30 Beitragsjahren aus Arbeit, mit 40 Jahren und für Paare mit 40 Jahren (mit dem Einkommen beider) | 1 423,63 €; 1 700,76 €; 2 295,69 € je Monat | 1 465,63 €; 1 750,93 €; 2 363,41 € je Monat | [§ 299a ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270823/NOR40270823.html) · [Modell](AustrianLawLean/ASVG/Pensionsbonus299a.lean) |
+| Bonus zur Pension, höchstens (in derselben Reihenfolge) | 193,69 €; 493,99 €; 493,46 € je Monat | 199,40 €; 508,56 €; 508,02 € je Monat | [§ 299a ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270823/NOR40270823.html) · [Modell](AustrianLawLean/ASVG/Pensionsbonus299a.lean) |

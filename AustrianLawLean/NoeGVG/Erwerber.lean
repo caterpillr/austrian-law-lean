@@ -74,7 +74,7 @@ Nr. 38/2019 abgeschlossen wurden, die frühere Fassung; die Fassung vom 7. Mai 2
 
 ## Nicht modelliert
 
-* § 3 Z 1, 3, 5 und 6 (Grundstück, Betrieb, gesunder Grundbesitz, ausländische Personen) und § 3 Z 4 lit a im Detail der
+* § 3 Z 3, 5 und 6 (§ 3 Z 1: `NoeGVG.Ausnahmen.landForst`; Betrieb, gesunder Grundbesitz, ausländische Personen) und § 3 Z 4 lit a im Detail der
   ‚für den Verkäufer lebensnotwendigen‘ Vertragsbedingungen.
 * § 36 Abs 1 bis 3, 5 und 7 (Auflagen, Aufhebung, Form der Kaution, Rechtsnachfolger).
 

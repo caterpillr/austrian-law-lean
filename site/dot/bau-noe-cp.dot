@@ -1,0 +1,11 @@
+digraph "Carport in Niederösterreich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Carport in Niederösterreich"; labelloc=t; fontname="Helvetica";
+  "cp0" [label="Überbaute Fläche höchstens\n50 m² und Höhe höchstens 3 m?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Überbaute Fläche höchstens 50 m² und Höhe höchstens 3 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#dbe9f7"];
+  "cp-bew" [label="Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.\nBaubeginn vorher\nmelden.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Baubewilligung nötig, vielleicht im vereinfachten Verfahren. Erst beginnen, wenn sie da ist. Baubeginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085453/LNO40085453.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-bew2" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie da ist, am besten rechtskräftig. Baubeginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085452/LNO40085452.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp0" -> "cp-bew" [label="ja"];
+  "cp0" -> "cp-bew2" [label="nein oder\nweiß nicht"];
+}

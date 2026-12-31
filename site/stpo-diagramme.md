@@ -1,6 +1,6 @@
 # Strafprozess (StPO)
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Strafverfahren in Bildern: von den Ermittlungen bis zum Rechtsmittel, dazu das zuständige Gericht und die Untersuchungshaft. Geltende Fassung im
 Dezember 2026. Die Diagramme zeigen, was das Modell rechnet, nicht, wie ein Gericht entscheiden würde

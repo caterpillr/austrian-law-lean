@@ -78,9 +78,9 @@ Steuersatz), KStG (Körperschaftsteuer), PSG (Privatstiftung, Grunderwerb) und G
 
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 GrEStG § 1 (`NOR40269926`), § 3 (`NOR40269927`), § 4 (`NOR40273537`), § 5 (`NOR12049301`), § 6
-(`NOR40269929`), § 7 (`NOR40273540`), § 9 (`NOR40273543`), § 18 (`NOR40273550`); EStG § 8
+(`NOR40269929`), § 7 (`NOR40273538`), § 9 (`NOR40273543`), § 18 (`NOR40282691`); EStG § 8
 (`NOR40225594`), § 16 (`NOR40274823`), § 28 (`NOR40261067`), § 124b (`NOR40280839`); KStG § 7
-(`NOR40254334`), § 22 (`NOR40269396`), § 24 (`NOR40269397`); UStG § 6 (`NOR40273856`), § 10
+(`NOR40254334`; ab 1. Jänner 2027 `NOR40282424`), § 22 (`NOR40269396`), § 24 (`NOR40269397`); UStG § 6 (`NOR40273856`), § 10
 (`NOR40278068`), § 12 (`NOR40263528`); PSG § 1 (`NOR40070515`), § 3 (`NOR12037009`), § 4
 (`NOR40022047`), § 5 (`NOR40217654`), § 7 (`NOR12037013`), § 9 (`NOR12037015`), § 10
 (`NOR12037016`), § 15 (`NOR40124537`), § 33 (`NOR12037039`), § 34 (`NOR12037040`), § 35

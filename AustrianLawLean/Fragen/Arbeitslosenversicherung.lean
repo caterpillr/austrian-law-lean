@@ -69,13 +69,13 @@ open AMPFG.Arbeitslosenversicherung in
 /-- **Frage:** Ich bin selbständig und freiwillig arbeitslosenversichert und habe die kleinste Beitragsgrundlage gewählt, ein
     Viertel der Höchstbeitragsgrundlage nach § 48 GSVG (2026: 2 021,25 Euro). Angenommen, sie liegt nicht über der ersten Grenze
     der Staffel: Zahle ich 2027 so wenig wie 2026?
-    **Antwort:** Nein, nach der Lesart des Modells: § 11 Abs 6 AMPFG lässt § 2a nur in Abs 1 bis 4 und 7 und nur für
-    Dienstverhältnisse weiter gelten, nicht die Regel für Selbständige in Abs 5. 2026 sind es 59,62 Euro (2,95 Prozent), 2027
-    119,25 Euro (5,9 Prozent, mit der Höchstbeitragsgrundlage 2026 gerechnet). Eine Entscheidung dazu fand die Abfrage im RIS
-    nicht. Ob die Annahme stimmt, hängt von den aufgewerteten Grenzen ab, die das Modell nicht kennt. -/
+    **Antwort:** Nein. 2027 bis 2030 beträgt der Beitrag 4,43 Prozent statt der 2,95 Prozent von 2026 (§ 11 Abs 7 AMPFG), also
+    89,54 statt 59,62 Euro im Monat (mit der Höchstbeitragsgrundlage 2026 gerechnet). Ab 2031 sind es 5,9 Prozent, das wären
+    119,25 Euro. Ob die Annahme stimmt, hängt von den aufgewerteten Grenzen des Jahres ab. -/
 theorem frage_selbstaendig_2027 (g : Grenzen) (h : bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 ≤ 100 * g.g1) :
     beitragSelbstJahr g 2026 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 5962 ∧
-    beitragSelbstJahr g 2027 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 11925 :=
+    beitragSelbstJahr g 2027 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 8954 ∧
+    beitragSelbstJahr g 2031 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 11925 :=
   selbstaendig_viertel g h
 
 end AustrianLawLean.Fragen.Arbeitslosenversicherung

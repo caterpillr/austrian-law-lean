@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000830",
+  "indizes": [
+    "21 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. WettG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000830",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40016726",
+      "hash": "sha256:2c53b2473a7f0cba31df292dda64088a33027cf4f969a07840db16dcda4e1d55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeSpielV/Aggression.lean"
+      ]
+    }
+  ]
+}

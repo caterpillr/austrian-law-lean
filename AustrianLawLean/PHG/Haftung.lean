@@ -90,6 +90,11 @@ wenn die geschädigte Person ‚aufgrund der Latenzzeit einer Körperverletzung�
 (Art 17). Welche Regel das österreichische Recht für solche Produkte treffen wird, steht nicht fest: Nach den zehn Jahren sagt `erloschen`
 für sie `offen` (`richtlinie_2024_offen`).
 
+Nachtrag (30. Dezember 2026): Im RIS (Applikation RegV) liegt die Regierungsvorlage eines Produkthaftungsgesetzes 2027 vor; nach Presseberichten
+hat sie der Ministerrat am 9. Dezember 2026 beschlossen, der Nationalrat noch nicht. Nach ihrem § 19 gilt das neue Gesetz ab 1. April 2027 für
+Produkte, die nach dem 31. März 2027 in Verkehr gebracht oder in Betrieb genommen werden; nach § 20 bleibt das Gesetz von 1988 für frühere
+Produkte anwendbar. Gelesen wurden die §§ 1 bis 2 (Anfang) und 16 bis 21 der Vorlage, nicht die Erläuterungen. Das Modell ändert das nicht.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu PHG § 1, § 2, § 5 und § 8.

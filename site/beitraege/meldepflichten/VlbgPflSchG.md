@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Auf Ihrem Grundstück, in Ihrem Gebäude oder Transportmittel in Vorarlberg tritt ein Pflanzenschädling ungewöhnlich auf (oder Sie haben den Verdacht) und vermehrt sich gefahrdrohend (nicht: Schädlinge, die unter das EU-Pflanzengesundheitsrecht fallen). | Behörde | Pflicht: ohne unnötigen Aufschub, mündlich oder schriftlich. | Eigentümer und sonstige Verfügungsberechtigte | [§ 11 Abs 2 Vlbg. Pflanzenschutzgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041454/LVB40041454.html) · [Modell](AustrianLawLean/VlbgPflSchG/Bewilligung.lean) |

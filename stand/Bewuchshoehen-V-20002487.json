@@ -1,0 +1,24 @@
+{
+  "gesetzesnummer": "20002487",
+  "indizes": [
+    "80/02 Forstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Bewuchshöhen-V",
+      "gesetzesnummer": "20002487",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40276469",
+      "hash": "sha256:8ead277d97766baf497756a84692122ca0f4aa24abdff5c6b6ab3a354ac72119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Bewuchshoehe.lean"
+      ],
+      "historisch": [
+        "NOR40039001"
+      ]
+    }
+  ]
+}

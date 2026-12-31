@@ -1,0 +1,2 @@
+## Pension und Pflege
+| Aktivitätsfreibetrag, höchstens: Arbeiten ab dem Regelpensionsalter neben oder statt der Pension, für Einkünfte ab 2027; bei Bezug 480 (Männer) oder 408 Versicherungsmonate (Frauen, ab 2028 mehr), ausgenommen Sonderzahlungen | gibt es noch nicht | 1 250 € je Monat | [§ 105a EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282714/NOR40282714.html) · [Modell](AustrianLawLean/EStG/Aktivitaetsfreibetrag.lean) |

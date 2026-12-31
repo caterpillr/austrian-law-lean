@@ -1,7 +1,6 @@
 # Verträge mit anderen Ländern
 
-Mit welchem Land hat Österreich worüber einen Vertrag? Die Listen zeigen die <!-- VERTRAEGE_ZWEISEITIG --> Verträge, die das
-Rechtsinformationssystem (RIS) nicht als mehrseitig führt und als geltend ausweist, nach Thema und nach Land.
+Mit welchem Land hat Österreich worüber einen Vertrag? Wählen Sie ein [Thema](#themen) oder ein [Land](#lander).
 
 <div class="warnung">
 <b>Vieles steht nicht hier.</b> Viele Fragen regeln mehrseitige Übereinkommen (<!-- VERTRAEGE_MEHRSEITIG --> im RIS) oder das Recht
@@ -13,7 +12,8 @@ sagt die Liste nicht. <b>Inoffiziell, keine Rechtsauskunft.</b> Stand: <!-- VERT
 
 <!-- VERTRAEGE_THEMEN -->
 
-„Länder“ zählt die heutigen Staaten. „Verträge“ zählt auch jene mit früheren Staaten und mit Organisationen. Die Zuordnung zu den
+Gezählt sind die <!-- VERTRAEGE_ZWEISEITIG --> Verträge, die das Rechtsinformationssystem (RIS) nicht als mehrseitig führt und als geltend
+ausweist. „Länder“ zählt die heutigen Staaten. „Verträge“ zählt auch jene mit früheren Staaten und mit Organisationen. Die Zuordnung zu den
 Themen richtet sich nach dem Titel und kann im Einzelfall anders liegen.
 
 ## Länder

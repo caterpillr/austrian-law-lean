@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20010222",
+  "indizes": [
+    "95/08 Sonstiges Technik"
+  ],
+  "normen": [
+    {
+      "kurz": "IngG-DV 2018",
+      "gesetzesnummer": "20010222",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40203825",
+      "hash": "sha256:1e95ad770aa1fd388b60b298920bcfeaec8075b552c8f5d883de35ea290383fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IngG/Durchfuehrung2018.lean"
+      ]
+    }
+  ]
+}

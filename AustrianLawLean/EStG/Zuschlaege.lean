@@ -3,8 +3,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Zulagen und Zuschläge (§ 68 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 68 (`NOR40278426`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 68 (`NOR40282703`).
 Das Modul rechnet die Steuerfreiheit von Schmutz-, Erschwernis- und Gefahrenzulagen sowie von Zuschlägen für Sonntags-, Feiertags- und Nachtarbeit (400 Euro monatlich, bei überwiegender Nachtarbeit 600 Euro) und von Zuschlägen für die ersten zehn Überstunden (zusätzlich 120 Euro) und prüft, wann Arbeitszeit eine Überstunde und eine Zulage begünstigt ist. Die Besteuerung nach dem Tarif steht in `Tarif`, die Lohnsteuer im Ganzen in `Lohnsteuer`.
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 68 `NOR40278426`.
 
 Zitate:
 * **§ 68 EStG 1988:**
@@ -85,6 +86,8 @@ Nebenaussagen, die nur im Kommentar stehen: die Gleichstellung des Abs 7 (freige
 * @nicht-modelliert p68/abs7: Gleichstellungsverweis: Zulagen und Zuschläge für freigestellte Betriebsräte, Personalvertreter und im Krankheitsfall weitergezahlter Arbeitslohn „sind auch zu behandeln“ wie nach Abs 1 bis 5; ohne eigene Zahl oder Frist, die Rechenregeln stehen in Abs 1 bis 6
 * @nicht-modelliert p68/abs8: Verweis auf die Personen des § 67 Abs 11 und eine Überprüfbarkeit auf Grund eines Rechtsschutz- und Rechtshilfevertrages in Abgabensachen, Voraussetzung ohne Zahl oder Frist; § 67 Abs 11 steht nicht in diesem Modul
 
+
+**Änderung BGBl. I Nr. 129/2026** (§ 68 Abs 5 erster Teilstrich, `NOR40282703`, erstmalig für Lohnzahlungszeiträume nach dem 31. Dezember 2026, § 124b Z 512): Verschmutzung zählt „unabhängig davon, ob der Arbeitnehmer den Aufwand zur Beseitigung der Verschmutzung selbst zu tragen hat“. Die Verschmutzung bleibt Eingabe (Wertung), das Ergebnis ändert sich nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -57,7 +57,7 @@ RIS, geltende Fassung am 4. Dezember 2026. Der Wortlaut steht in den importierte
 (`NOR12025520`), § 26 (`NOR12025542`), § 27 (`NOR40138273`), § 31 (`NOR40204928`), § 32
 (`NOR12025548`), § 29 (`NOR12025545`), §§ 53 und 56 (`NOR40138274`, `NOR40138276`); GGG Tarifpost 9
 lit b (`NOR40280379`), § 26 (`NOR40232522`), § 26a (`NOR40243698`); GrEStG § 4 (`NOR40273537`), § 7
-(`NOR40273540`); MaklerG § 6 (`NOR12038518`), § 7 (`NOR12038519`).
+(`NOR40273538`); MaklerG § 6 (`NOR12038518`), § 7 (`NOR12038519`).
 
 ## Nicht modelliert
 

@@ -1,0 +1,19 @@
+digraph "Befristung abgelaufen, ich wohne noch" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Befristung abgelaufen, ich wohne noch"; labelloc=t; fontname="Helvetica";
+  "gericht" [label="Haben Sie Post vom Gericht:\nÜbergabsauftrag oder Klage?", URL="docs/AustrianLawLean/ZPO/Aufkuendigung560.html#AustrianLawLean.ZPO.Aufkuendigung560.einwendungsfristEnde567", tooltip="Haben Sie Post vom Gericht: Übergabsauftrag oder Klage?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105065/NOR40105065.html", fillcolor="#dbe9f7"];
+  "wirk" [label="Gilt das Mietrechtsgesetz, und\nist die Befristung sicher\nwirksam? (Bild 1 und 2)", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.giltAlsUnbefristet", tooltip="Gilt das Mietrechtsgesetz, und ist die Befristung sicher wirksam? (Bild 1 und 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "abgelehnt" [label="Sicher weder eine Ablehnung\nnoch eine Klage rund um das\nEnde?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Sicher weder eine Ablehnung noch eine Klage rund um das Ende?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105102/NOR40105102.html", fillcolor="#f2f2f2"];
+  "a-klage" [label="Übergabsauftrag: Einwendungen\nbinnen vier Wochen. Klage: zum\nGerichtstermin gehen, ein\nBrief ersetzt das nicht. Sonst\nwird es verbindlich. Sagen\nSie, dass Sie weitergewohnt\nhaben.", URL="docs/AustrianLawLean/ZPO/Aufkuendigung560.html#AustrianLawLean.ZPO.Aufkuendigung560.einwendungsfristEnde567", tooltip="Übergabsauftrag: Einwendungen binnen vier Wochen. Klage: zum Gerichtstermin gehen, ein Brief ersetzt das nicht. Sonst wird es verbindlich. Sagen Sie, dass Sie weitergewohnt haben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105065/NOR40105065.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-weiter" [label="Weiter mit Bild 3b: Wie oft ist\nder Vertrag schon\nweitergelaufen?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Weiter mit Bild 3b: Wie oft ist der Vertrag schon weitergelaufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Dann kommt es auf\nZeitpunkt und Wortlaut an.\nEine klare Ablehnung nahe am\nEnde kann die Verlängerung\nverhindern. Notieren Sie, wann\nwas kam, und lassen Sie es\nprüfen.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Offen: Dann kommt es auf Zeitpunkt und Wortlaut an. Eine klare Ablehnung nahe am Ende kann die Verlängerung verhindern. Notieren Sie, wann was kam, und lassen Sie es prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105102/NOR40105102.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-bild1" [label="Offen: War die Befristung\nunwirksam, endet der Vertrag\nnicht durch Ablauf. Klären Sie\nzuerst Bild 1 und 2. Bis dahin\nnichts unterschreiben.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.giltAlsUnbefristet", tooltip="Offen: War die Befristung unwirksam, endet der Vertrag nicht durch Ablauf. Klären Sie zuerst Bild 1 und 2. Bis dahin nichts unterschreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "gericht" -> "a-klage" [label="ja"];
+  "gericht" -> "wirk" [label="nein oder\nweiß nicht"];
+  "wirk" -> "abgelehnt" [label="ja"];
+  "abgelehnt" -> "a-weiter" [label="ja"];
+  "abgelehnt" -> "a-offen" [label="nein oder\nweiß nicht"];
+  "wirk" -> "a-bild1" [label="nein oder\nweiß nicht"];
+}

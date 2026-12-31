@@ -1,0 +1,27 @@
+digraph "Muss ich eine Steuererklärung abgeben?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich eine Steuererklärung abgeben?"; labelloc=t; fontname="Helvetica";
+  "aufgefordert" [label="Hat das Finanzamt\nSie zur Erklärung\naufgefordert?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Hat das Finanzamt Sie zur Erklärung aufgefordert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#dbe9f7"];
+  "ansaessig" [label="Wohnsitz in Österreich\noder meist hier?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Wohnsitz in Österreich oder meist hier?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#f2f2f2"];
+  "bilanz" [label="Betrieb, für den eine\nBilanz (doppelte\nBuchführung) nötig ist\noder gemacht wird?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Betrieb, für den eine Bilanz (doppelte Buchführung) nötig ist oder gemacht wird?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#f2f2f2"];
+  "inland" [label="Österreichische\nEinkünfte zur\nVeranlagung 2026\nüber 2 463 Euro\n(2027: 2 519)?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Österreichische Einkünfte zur Veranlagung 2026 über 2 463 Euro (2027: 2 519)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#f2f2f2"];
+  "p-auf" [label="Ja, abgeben. Frist\nlaut Schreiben, sonst\nEnde Juni (online)\noder April (Papier).\nSchon vorbei: sofort.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Ja, abgeben. Frist laut Schreiben, sonst Ende Juni (online) oder April (Papier). Schon vorbei: sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-ja" [label="Ja, abgeben: Ende\nJuni (online) oder\nApril (Papier) des\nFolgejahres. Schon\nvorbei: sofort.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Ja, abgeben: Ende Juni (online) oder April (Papier) des Folgejahres. Schon vorbei: sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-weiter" [label="Weiter mit Bild 2.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-offen" [label="Offen: In FinanzOnline\noder beim Finanzamt\nfragen. Im Zweifel bis\nEnde Juni abgeben\n(Papier: April). Schon\nvorbei: sofort.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Offen: In FinanzOnline oder beim Finanzamt fragen. Im Zweifel bis Ende Juni abgeben (Papier: April). Schon vorbei: sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-nak" [label="Keine Pflicht zur\nEinkommensteuer-\nerklärung\n(2026 und 2027).", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.erklaerungspflicht", tooltip="Keine Pflicht zur Einkommensteuer- erklärung (2026 und 2027).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274892/NOR40274892.html", fillcolor="#d0d0d0", peripheries=2];
+  "aufgefordert" -> "p-auf" [label="ja"];
+  "aufgefordert" -> "ansaessig" [label="nein"];
+  "ansaessig" -> "bilanz" [label="ja"];
+  "bilanz" -> "p-ja" [label="ja"];
+  "bilanz" -> "p-weiter" [label="nein"];
+  "bilanz" -> "p-offen" [label="unklar"];
+  "ansaessig" -> "inland" [label="nein"];
+  "inland" -> "p-ja" [label="ja"];
+  "inland" -> "p-nak" [label="nein"];
+  "inland" -> "p-offen" [label="unklar oder\nfrüheres\nJahr"];
+  "ansaessig" -> "p-offen" [label="unklar"];
+  "aufgefordert" -> "p-offen" [label="unklar"];
+}

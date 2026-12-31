@@ -8,7 +8,84 @@ import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.BglGVG.DiagrammKauf
+import AustrianLawLean.NoeGVG.DiagrammKauf
+import AustrianLawLean.OoeGVG.DiagrammKauf
+import AustrianLawLean.KGVG.DiagrammKauf
+import AustrianLawLean.SbgGVG.DiagrammKauf
+import AustrianLawLean.StmkGVG.DiagrammKauf
+import AustrianLawLean.TGVG.DiagrammKauf
+import AustrianLawLean.VGVG.DiagrammKauf
+import AustrianLawLean.WrAGEG.DiagrammKauf
+import AustrianLawLean.Fragen.DiagrammWildschaden
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.UGB.DiagrammRuege
+import AustrianLawLean.UGB.DiagrammBuecher
+import AustrianLawLean.Veranstaltung.Diagramm
+import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
+import AustrianLawLean.KFG.DiagrammAutoimport
+import AustrianLawLean.GrEStG.DiagrammGrundstueck
+import AustrianLawLean.EStG.DiagrammSteuererklaerung
+import AustrianLawLean.EStG.DiagrammImmoEst
+import AustrianLawLean.TilgG.DiagrammTilgung
+import AustrianLawLean.FinStrG.DiagrammSelbstanzeige
+import AustrianLawLean.StPO.DiagrammOpfer
+import AustrianLawLean.VGG.DiagrammMangel
+import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ABGB.DiagrammKlagefrist
+import AustrianLawLean.KHVG.DiagrammUnfall
+import AustrianLawLean.ABGB.DiagrammSchaden
+import AustrianLawLean.ABGB.DiagrammSchadenSonder
+import AustrianLawLean.ASVG.DiagrammKrankengeld
+import AustrianLawLean.ASVG.DiagrammHinterbliebene
+import AustrianLawLean.ASVG.DiagrammAnmeldung
+import AustrianLawLean.ASVG.DiagrammInvaliditaet
+import AustrianLawLean.ASVG.DiagrammWitwenpension
+import AustrianLawLean.ASVG.DiagrammBescheidSv
+import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.KBGG.DiagrammKinderbetreuungsgeld
+import AustrianLawLean.UVG.DiagrammVorschuss
+import AustrianLawLean.EheG.DiagrammTrennung
+import AustrianLawLean.ABGB.DiagrammObsorge
+import AustrianLawLean.ASVG.DiagrammJobEnde
+import AustrianLawLean.ASVG.DiagrammGeringfuegig
+import AustrianLawLean.ASVG.DiagrammWahlarzt
+import AustrianLawLean.ASVG.DiagrammWiedereingliederung
+import AustrianLawLean.ASVG.DiagrammPflegeSv
+import AustrianLawLean.ASVG.DiagrammRueckforderung
+import AustrianLawLean.ASVG.DiagrammRehaKur
+import AustrianLawLean.ASVG.DiagrammWochengeld
+import AustrianLawLean.FAGG.DiagrammRuecktritt
+import AustrianLawLean.KSchG.DiagrammLieferung
+import AustrianLawLean.ABGB.DiagrammErbfolge
+import AustrianLawLean.ABGB.DiagrammPflichtteil
+import AustrianLawLean.ABGB.DiagrammErbschaft
+import AustrianLawLean.ArbVG.DiagrammAnfechtung
+import AustrianLawLean.MSchG.DiagrammKuendigungsschutz
+import AustrianLawLean.AngG.DiagrammKuendigungsfrist
+import AustrianLawLean.AlVG.DiagrammArbeitslosengeld
+import AustrianLawLean.AlVG.DiagrammSperre
+import AustrianLawLean.GlBG.DiagrammDiskriminierung
+import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.MRG.DiagrammBefristung
+import AustrianLawLean.MRG.DiagrammMiethoehe
+import AustrianLawLean.MRG.DiagrammAbloese
+import AustrianLawLean.MRG.DiagrammSchimmel
+import AustrianLawLean.MRG.DiagrammNachfolge
+import AustrianLawLean.MRG.DiagrammUmbau
+import AustrianLawLean.ABGB.DiagrammNachbar
+import AustrianLawLean.VStG.DiagrammStrafzettel
+import AustrianLawLean.AVG.DiagrammBescheid
+import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.GewO.DiagrammGewerbe
+import AustrianLawLean.GewO.DiagrammBetriebsanlage
+import AustrianLawLean.UStG.DiagrammKleinunternehmer
+import AustrianLawLean.EO.DiagrammPfaendung
+import AustrianLawLean.ZPO.DiagrammEinspruch
+import AustrianLawLean.IO.DiagrammPrivatkonkurs
+import AustrianLawLean.VwGVG.DiagrammSaeumnis
+import AustrianLawLean.BAO.DiagrammFinanzamt
+import AustrianLawLean.VwGG.DiagrammHoechstgericht
 import AustrianLawLean.BMSVG.DiagrammAbfertigung
 import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
@@ -27,6 +104,9 @@ import AustrianLawLean.AZG.DiagrammDienstplan
 import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.WaffG.DiagrammWaffe
+import AustrianLawLean.NRWO.DiagrammWahlrecht
+import AustrianLawLean.NRWO.DiagrammWahlkarte
+import AustrianLawLean.VersG.DiagrammDemonstration
 import AustrianLawLean.FLAG.DiagrammFamilienbeihilfe
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
@@ -50,6 +130,27 @@ import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
 import AustrianLawLean.Wahlen.DiagrammGemeinde
 import AustrianLawLean.JagdFischerei.DiagrammFischen
+import AustrianLawLean.BPGG.DiagrammPflegegeld
+import AustrianLawLean.ABGB.DiagrammVertretung
+import AustrianLawLean.HeimAufG.DiagrammFreiheit
+import AustrianLawLean.AVRAG.DiagrammAngehoerigePflege
+import AustrianLawLean.Bauordnung.DiagrammWien
+import AustrianLawLean.Bauordnung.DiagrammNiederoesterreich
+import AustrianLawLean.Bauordnung.DiagrammOberoesterreich
+import AustrianLawLean.Bauordnung.DiagrammSalzburg
+import AustrianLawLean.Bauordnung.DiagrammSteiermark
+import AustrianLawLean.Bauordnung.DiagrammTirol
+import AustrianLawLean.Bauordnung.DiagrammVorarlberg
+import AustrianLawLean.Bauordnung.DiagrammKaernten
+import AustrianLawLean.Bauordnung.DiagrammBurgenland
+import AustrianLawLean.SchUG.DiagrammAufsteigen
+import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
+import AustrianLawLean.UG.DiagrammStudienbeitrag
+import AustrianLawLean.StbG.DiagrammVerleihung
+import AustrianLawLean.StbG.DiagrammVerlust
+import AustrianLawLean.ZDG.DiagrammZivildienst
+import AustrianLawLean.WEG.DiagrammBeschluss
+import AustrianLawLean.MeldeG.DiagrammMeldepflicht
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -74,6 +175,21 @@ def beispiele : List (String × Diagramm) :=
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("baum-faellen", Draussen.DiagrammBaum.diagramm),
+    ("erbe-start", ABGB.DiagrammErbfolge.startDiagramm),
+    ("erbe-partner", ABGB.DiagrammErbfolge.partnerDiagramm),
+    ("erbe-ohne-partner", ABGB.DiagrammErbfolge.ohneDiagramm),
+    ("erbe-ferner", ABGB.DiagrammErbfolge.fernDiagramm),
+    ("erbe-eigentum", ABGB.DiagrammErbfolge.eigentumDiagramm),
+    ("erbe-wohnung", ABGB.DiagrammErbfolge.wohnDiagramm),
+    ("pflichtteil-wer", ABGB.DiagrammPflichtteil.werDiagramm),
+    ("pflichtteil-enterbt", ABGB.DiagrammPflichtteil.enterbtDiagramm),
+    ("pflichtteil-frist", ABGB.DiagrammPflichtteil.fristDiagramm),
+    ("pflichtteil-schenkung", ABGB.DiagrammPflichtteil.schenkDiagramm),
+    ("erbschaft-erklaeren", ABGB.DiagrammErbschaft.erklaerDiagramm),
+    ("erbschaft-ausschlagen", ABGB.DiagrammErbschaft.ausDiagramm),
+    ("erbschaft-frist", ABGB.DiagrammErbschaft.fristDiagramm),
+    ("erbschaft-vorher", ABGB.DiagrammErbschaft.vorherDiagramm),
+    ("erbschaft-geld", ABGB.DiagrammErbschaft.geldDiagramm),
     ("testament-form", Formvorschriften.DiagrammTestament.diagramm),
     ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
@@ -97,6 +213,28 @@ def beispiele : List (String × Diagramm) :=
     ("wasserrechtsbehoerde", WRG.DiagrammZustaendigkeit98.diagramm),
     ("oelunfall", WRG.DiagrammOelunfall31.diagramm),
     ("fristlos", AngG.DiagrammFristlos26.diagramm),
+    ("anfechtung-weg", ArbVG.DiagrammAnfechtung.wegDiagramm),
+    ("anfechtung-br", ArbVG.DiagrammAnfechtung.brDiagramm),
+    ("anfechtung-grund", ArbVG.DiagrammAnfechtung.grundDiagramm),
+    ("anfechtung-andere", ArbVG.DiagrammAnfechtung.andereDiagramm),
+    ("kschutz-mutter", MSchG.DiagrammKuendigungsschutz.mutterDiagramm),
+    ("kschutz-mutter2", MSchG.DiagrammKuendigungsschutz.mutterRestDiagramm),
+    ("kschutz-karenz", MSchG.DiagrammKuendigungsschutz.karenzDiagramm),
+    ("kschutz-dienst", MSchG.DiagrammKuendigungsschutz.dienstDiagramm),
+    ("kschutz-betrieb", MSchG.DiagrammKuendigungsschutz.betriebDiagramm),
+    ("kschutz-behindert", MSchG.DiagrammKuendigungsschutz.behindertDiagramm),
+    ("kfrist-ag", AngG.DiagrammKuendigungsfrist.agDiagramm),
+    ("kfrist-jahre", AngG.DiagrammKuendigungsfrist.jahreDiagramm),
+    ("kfrist-an", AngG.DiagrammKuendigungsfrist.anDiagramm),
+    ("kfrist-zukurz", AngG.DiagrammKuendigungsfrist.zuKurzDiagramm),
+    ("alg-anspruch", AlVG.DiagrammArbeitslosengeld.anspruchDiagramm),
+    ("alg-dauer", AlVG.DiagrammArbeitslosengeld.dauerDiagramm),
+    ("alg-zuverdienst", AlVG.DiagrammArbeitslosengeld.zuverdienstDiagramm),
+    ("sperre-ende", AlVG.DiagrammSperre.endeDiagramm),
+    ("sperre-weigerung", AlVG.DiagrammSperre.weigerungDiagramm),
+    ("sperre-bescheid", AlVG.DiagrammSperre.bescheidDiagramm),
+    ("diskr-gleich", GlBG.DiagrammDiskriminierung.gleichDiagramm),
+    ("diskr-behinderung", GlBG.DiagrammDiskriminierung.behDiagramm),
     ("ohne-bewilligung-am-wasser", WRG.DiagrammOhneBewilligung138.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
@@ -105,6 +243,385 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("ware-ruegen", UGB.DiagrammRuege.diagramm),
+    ("ware-ruegen-frist", UGB.DiagrammRuege.fristDiagramm),
+    ("ware-ruegen-spaet", UGB.DiagrammRuege.spaetDiagramm),
+    ("ware-ruegen-vertrag", UGB.DiagrammRuege.restDiagramm),
+    ("buecher-rechtsform", UGB.DiagrammBuecher.rechtsformDiagramm),
+    ("buecher-umsatz", UGB.DiagrammBuecher.umsatzDiagramm),
+    ("buecher-umsatz-frueher", UGB.DiagrammBuecher.umsatzFrueherDiagramm),
+    ("buecher-groesse", UGB.DiagrammBuecher.groesseDiagramm),
+    ("buecher-verein", UGB.DiagrammBuecher.vereinDiagramm),
+    ("ware-aufbewahren", UGB.DiagrammRuege.aufbewahrenDiagramm),
+    ("veranstaltung-zuerst", Veranstaltung.Diagramm.diagramm),
+    ("veranstaltung-wien", Veranstaltung.Diagramm.wienDiagramm),
+    ("veranstaltung-noe", Veranstaltung.Diagramm.noeDiagramm),
+    ("veranstaltung-stmk", Veranstaltung.Diagramm.stmkDiagramm),
+    ("veranstaltung-ktn", Veranstaltung.Diagramm.ktnDiagramm),
+    ("veranstaltung-sbg", Veranstaltung.Diagramm.sbgDiagramm),
+    ("veranstaltung-tirol", Veranstaltung.Diagramm.tirDiagramm),
+    ("veranstaltung-vbg", Veranstaltung.Diagramm.vbgDiagramm),
+    ("vorstrafe-eingang", TilgG.DiagrammTilgung.eingangDiagramm),
+    ("vorstrafe-beginn", TilgG.DiagrammTilgung.beginnDiagramm),
+    ("vorstrafe-dauer", TilgG.DiagrammTilgung.dauerDiagramm),
+    ("vorstrafe-grundfrist", TilgG.DiagrammTilgung.grundDiagramm),
+    ("vorstrafe-mehrere", TilgG.DiagrammTilgung.mehrereDiagramm),
+    ("vorstrafe-bescheinigung", TilgG.DiagrammTilgung.bescheinigungDiagramm),
+    ("vorstrafe-beschraenkung", TilgG.DiagrammTilgung.beschraenkungDiagramm),
+    ("vorstrafe-angeben", TilgG.DiagrammTilgung.angebenDiagramm),
+    ("opfer-jetzt", StPO.DiagrammOpfer.jetztDiagramm),
+    ("opfer-schutz", StPO.DiagrammOpfer.schutzDiagramm),
+    ("opfer-begleitung", StPO.DiagrammOpfer.begleitungDiagramm),
+    ("opfer-ersatz", StPO.DiagrammOpfer.privatDiagramm),
+    ("opfer-vorschuss", StPO.DiagrammOpfer.vorschussDiagramm),
+    ("opfer-haft", StPO.DiagrammOpfer.haftDiagramm),
+    ("opfer-akte", StPO.DiagrammOpfer.akteDiagramm),
+    ("opfer-kinder", StPO.DiagrammOpfer.kinderDiagramm),
+    ("opfer-vog-wer", StPO.DiagrammOpfer.tatDiagramm),
+    ("opfer-vog-ausschluss", StPO.DiagrammOpfer.ausschlussDiagramm),
+    ("opfer-vog-frist", StPO.DiagrammOpfer.fristDiagramm),
+    ("opfer-vog-pauschale", StPO.DiagrammOpfer.pauschaleDiagramm),
+    ("selbstanzeige-art", FinStrG.DiagrammSelbstanzeige.artDiagramm),
+    ("selbstanzeige-zu-spaet", FinStrG.DiagrammSelbstanzeige.sperrDiagramm),
+    ("selbstanzeige-pruefung", FinStrG.DiagrammSelbstanzeige.pruefDiagramm),
+    ("selbstanzeige-inhalt", FinStrG.DiagrammSelbstanzeige.inhaltDiagramm),
+    ("selbstanzeige-frist", FinStrG.DiagrammSelbstanzeige.fristDiagramm),
+    ("selbstanzeige-zahlung", FinStrG.DiagrammSelbstanzeige.zahlDiagramm),
+    ("selbstanzeige-verjaehrung", FinStrG.DiagrammSelbstanzeige.verjDiagramm),
+    ("pflegegeld-stufe", BPGG.DiagrammPflegegeld.stufeDiagramm),
+    ("pflegegeld-hoch", BPGG.DiagrammPflegegeld.hochDiagramm),
+    ("pflegegeld-zuschlag", BPGG.DiagrammPflegegeld.zuschlagDiagramm),
+    ("pflegegeld-mindeststufe", BPGG.DiagrammPflegegeld.mindestDiagramm),
+    ("pflegegeld-antrag", BPGG.DiagrammPflegegeld.antragDiagramm),
+    ("pflegegeld-bescheid", BPGG.DiagrammPflegegeld.bescheidDiagramm),
+    ("vertretung-wer", AustrianLawLean.ABGB.DiagrammVertretung.werDiagramm),
+    ("vertretung-art", AustrianLawLean.ABGB.DiagrammVertretung.erwDiagramm),
+    ("vertretung-behandlung", AustrianLawLean.ABGB.DiagrammVertretung.behandlungDiagramm),
+    ("vertretung-umzug", AustrianLawLean.ABGB.DiagrammVertretung.umzugDiagramm),
+    ("vertretung-verfuegung", AustrianLawLean.ABGB.DiagrammVertretung.verfuegungDiagramm),
+    ("freiheit-ort", AustrianLawLean.HeimAufG.DiagrammFreiheit.ortDiagramm),
+    ("freiheit-heim", AustrianLawLean.HeimAufG.DiagrammFreiheit.heimDiagramm),
+    ("freiheit-psychiatrie", AustrianLawLean.HeimAufG.DiagrammFreiheit.psychDiagramm),
+    ("angehoerige-art", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.artDiagramm),
+    ("angehoerige-karenz", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.karenzDiagramm),
+    ("angehoerige-betrieb", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.betriebDiagramm),
+    ("angehoerige-geld", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.geldDiagramm),
+    ("sv-bescheid-art", ASVG.DiagrammBescheidSv.artDiagramm),
+    ("sv-bescheid-verwaltung", ASVG.DiagrammBescheidSv.verwaltungDiagramm),
+    ("sv-bescheid-versaeumt", ASVG.DiagrammBescheidSv.versaeumtDiagramm),
+    ("sv-mitvers-kind", ASVG.DiagrammMitversicherung.kindDiagramm),
+    ("sv-mitvers-partner", ASVG.DiagrammMitversicherung.partnerDiagramm),
+    ("sv-mitvers-beitrag", ASVG.DiagrammMitversicherung.beitragDiagramm),
+    ("kbg-anspruch", KBGG.DiagrammKinderbetreuungsgeld.anspruchDiagramm),
+    ("kbg-wohnen", KBGG.DiagrammKinderbetreuungsgeld.wohnDiagramm),
+    ("kbg-wahl", KBGG.DiagrammKinderbetreuungsgeld.wahlDiagramm),
+    ("kbg-art", KBGG.DiagrammKinderbetreuungsgeld.artDiagramm),
+    ("kbg-art-eae", KBGG.DiagrammKinderbetreuungsgeld.eaeArtDiagramm),
+    ("kbg-art-sonder", KBGG.DiagrammKinderbetreuungsgeld.sonderArtDiagramm),
+    ("kbg-konto", KBGG.DiagrammKinderbetreuungsgeld.dauerKontoDiagramm),
+    ("kbg-eae", KBGG.DiagrammKinderbetreuungsgeld.dauerEaeDiagramm),
+    ("kbg-bescheid", KBGG.DiagrammKinderbetreuungsgeld.bescheidDiagramm),
+    ("kbg-beihilfe", KBGG.DiagrammKinderbetreuungsgeld.beihilfeDiagramm),
+    ("uvg-anspruch", UVG.DiagrammVorschuss.anspruchDiagramm),
+    ("uvg-wohnt", UVG.DiagrammVorschuss.wohnDiagramm),
+    ("uvg-grund", UVG.DiagrammVorschuss.grundDiagramm),
+    ("uvg-titel", UVG.DiagrammVorschuss.titelDiagramm),
+    ("uvg-hoehe", UVG.DiagrammVorschuss.hoeheDiagramm),
+    ("uvg-dauer", UVG.DiagrammVorschuss.dauerDiagramm),
+    ("trennung-start", EheG.DiagrammTrennung.startDiagramm),
+    ("trennung-stand", EheG.DiagrammTrennung.standDiagramm),
+    ("trennung-einig", EheG.DiagrammTrennung.einigDiagramm),
+    ("trennung-strittig", EheG.DiagrammTrennung.strittigDiagramm),
+    ("trennung-frist", EheG.DiagrammTrennung.fristDiagramm),
+    ("trennung-teilung", EheG.DiagrammTrennung.teilDiagramm),
+    ("trennung-unterhalt", EheG.DiagrammTrennung.unterhaltDiagramm),
+    ("trennung-schuld", EheG.DiagrammTrennung.schuldDiagramm),
+    ("trennung-kind", EheG.DiagrammTrennung.kindDiagramm),
+    ("trennung-beklagt", EheG.DiagrammTrennung.beklagtDiagramm),
+    ("obsorge-wer", ABGB.DiagrammObsorge.werDiagramm),
+    ("obsorge-trennung", ABGB.DiagrammObsorge.trennDiagramm),
+    ("obsorge-umzug", ABGB.DiagrammObsorge.umzugDiagramm),
+    ("obsorge-umzug-beide", ABGB.DiagrammObsorge.umzugBeideDiagramm),
+    ("obsorge-kontakt", ABGB.DiagrammObsorge.kontaktDiagramm),
+    ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
+    ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
+    ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
+    ("schaden-wer", ABGB.DiagrammSchaden.startDiagramm),
+    ("schaden-verschulden", ABGB.DiagrammSchaden.verschuldenDiagramm),
+    ("schaden-helfer", ABGB.DiagrammSchaden.helferDiagramm),
+    ("schaden-kinder", ABGB.DiagrammSchaden.kinderDiagramm),
+    ("schaden-tier", ABGB.DiagrammSchaden.tierDiagramm),
+    ("schaden-baum", ABGB.DiagrammSchaden.baumDiagramm),
+    ("schaden-wohnung", ABGB.DiagrammSchaden.wohnungDiagramm),
+    ("schaden-gebaeude", ABGB.DiagrammSchaden.gebaeudeDiagramm),
+    ("schaden-schnee", ABGB.DiagrammSchaden.schneeDiagramm),
+    ("schaden-weg", ABGB.DiagrammSchaden.wegDiagramm),
+    ("schaden-kfz", ABGB.DiagrammSchadenSonder.kfzDiagramm),
+    ("schaden-anzeige", ABGB.DiagrammSchadenSonder.anzeigeDiagramm),
+    ("schaden-produkt", ABGB.DiagrammSchadenSonder.produktDiagramm),
+    ("schaden-amt", ABGB.DiagrammSchadenSonder.amtDiagramm),
+    ("schaden-haft", ABGB.DiagrammSchadenSonder.haftDiagramm),
+    ("schaden-unfall-direkt", KHVG.DiagrammUnfall.direktDiagramm),
+    ("schaden-unfall-fachverband", KHVG.DiagrammUnfall.fachverbandDiagramm),
+    ("schaden-unfall-regress", KHVG.DiagrammUnfall.regressDiagramm),
+    ("schaden-unfall-zahlung", KHVG.DiagrammUnfall.zahlungDiagramm),
+    ("schaden-frist-welche", ABGB.DiagrammKlagefrist.welcheDiagramm),
+    ("schaden-frist-drei", ABGB.DiagrammKlagefrist.dreiDiagramm),
+    ("schaden-frist-hemmung", ABGB.DiagrammKlagefrist.hemmungDiagramm),
+    ("sv-gering-versichert", ASVG.DiagrammGeringfuegig.versichertDiagramm),
+    ("sv-gering-selbst", ASVG.DiagrammGeringfuegig.selbstDiagramm),
+    ("sv-gering-beitrag", ASVG.DiagrammGeringfuegig.beitragDiagramm),
+    ("sv-wahlarzt-hoehe", ASVG.DiagrammWahlarzt.hoeheDiagramm),
+    ("sv-wahlarzt-frist", ASVG.DiagrammWahlarzt.fristDiagramm),
+    ("sv-wochengeld-anspruch", ASVG.DiagrammWochengeld.anspruchDiagramm),
+    ("sv-wochengeld-dauer", ASVG.DiagrammWochengeld.dauerDiagramm),
+    ("sv-wochengeld-nachher", ASVG.DiagrammWochengeld.nachherDiagramm),
+    ("sv-wiedereingl-geht", ASVG.DiagrammWiedereingliederung.gehtDiagramm),
+    ("sv-wiedereingl-verlaengern", ASVG.DiagrammWiedereingliederung.verlaengernDiagramm),
+    ("sv-wiedereingl-ende", ASVG.DiagrammWiedereingliederung.endeDiagramm),
+    ("sv-pflege-pension", ASVG.DiagrammPflegeSv.pensionDiagramm),
+    ("sv-pflege-kranken", ASVG.DiagrammPflegeSv.krankenDiagramm),
+    ("sv-zuviel-grund", ASVG.DiagrammRueckforderung.grundDiagramm),
+    ("sv-zuviel-bescheid", ASVG.DiagrammRueckforderung.bescheidDiagramm),
+    ("sv-zuviel-abzug", ASVG.DiagrammRueckforderung.abzugDiagramm),
+    ("sv-reha-anspruch", ASVG.DiagrammRehaKur.anspruchDiagramm),
+    ("sv-reha-zuzahlung", ASVG.DiagrammRehaKur.zuzahlungDiagramm),
+    ("sv-reha-geld", ASVG.DiagrammRehaKur.geldDiagramm),
+    ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
+    ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
+    ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
+    ("sv-krankengeld-anspruch", ASVG.DiagrammKrankengeld.anspruchDiagramm),
+    ("sv-krankengeld-dauer", ASVG.DiagrammKrankengeld.dauerDiagramm),
+    ("sv-krankengeld-wieder", ASVG.DiagrammKrankengeld.wiederDiagramm),
+    ("sv-tod-wer", ASVG.DiagrammHinterbliebene.werDiagramm),
+    ("sv-tod-partner", ASVG.DiagrammHinterbliebene.partnerDiagramm),
+    ("sv-tod-familie", ASVG.DiagrammHinterbliebene.familieDiagramm),
+    ("sv-tod-antrag", ASVG.DiagrammHinterbliebene.antragDiagramm),
+    ("sv-anmeldung-art", ASVG.DiagrammAnmeldung.artDiagramm),
+    ("sv-anmeldung-tun", ASVG.DiagrammAnmeldung.tunDiagramm),
+    ("sv-invalid-pension", ASVG.DiagrammInvaliditaet.ivDiagramm),
+    ("sv-invalid-dauer", ASVG.DiagrammInvaliditaet.dauerDiagramm),
+    ("sv-invalid-schutz", ASVG.DiagrammInvaliditaet.schutzDiagramm),
+    ("sv-witwen-stand", ASVG.DiagrammWitwenpension.standDiagramm),
+    ("sv-witwen-ehe", ASVG.DiagrammWitwenpension.eheDiagramm),
+    ("sv-witwen-geschieden", ASVG.DiagrammWitwenpension.geschiedenDiagramm),
+    ("kaufen-art", VGG.DiagrammMangel.artDiagramm),
+    ("kaufen-maengel", VGG.DiagrammMangel.fristDiagramm),
+    ("kaufen-behelfe", VGG.DiagrammMangel.behelfDiagramm),
+    ("kaufen-privat", VGG.DiagrammMangel.privatDiagramm),
+    ("lieferung", KSchG.DiagrammLieferung.diagramm),
+    ("lieferung-gefahr", KSchG.DiagrammLieferung.gefahrDiagramm),
+    ("kuendigung-start", MRG.DiagrammKuendigung.startDiagramm),
+    ("kuendigung-grund", MRG.DiagrammKuendigung.grundDiagramm),
+    ("kuendigung-eigenbedarf", MRG.DiagrammKuendigung.bedarfDiagramm),
+    ("kuendigung-zahlen", MRG.DiagrammKuendigung.zahlDiagramm),
+    ("kuendigung-zeit", MRG.DiagrammKuendigung.zeitDiagramm),
+    ("befristung-endet", MRG.DiagrammBefristung.endetDiagramm),
+    ("befristung-dauer", MRG.DiagrammBefristung.dauerDiagramm),
+    ("befristung-abgelaufen", MRG.DiagrammBefristung.abgelaufenDiagramm),
+    ("befristung-weitergelaufen", MRG.DiagrammBefristung.weitergelaufenDiagramm),
+    ("befristung-frueher", MRG.DiagrammBefristung.frueherDiagramm),
+    ("befristung-jahr", MRG.DiagrammBefristung.jahrDiagramm),
+    ("miethoehe-geltung", MRG.DiagrammMiethoehe.geltungDiagramm),
+    ("miethoehe-hoehe", MRG.DiagrammMiethoehe.hoeheDiagramm),
+    ("miethoehe-ohne-wasser", MRG.DiagrammMiethoehe.kategorieDDiagramm),
+    ("miethoehe-frist", MRG.DiagrammMiethoehe.fristDiagramm),
+    ("abloese-erlaubt", MRG.DiagrammAbloese.erlaubtDiagramm),
+    ("abloese-moebel", MRG.DiagrammAbloese.moebelDiagramm),
+    ("abloese-weitere", MRG.DiagrammAbloese.weitereDiagramm),
+    ("abloese-zurueck", MRG.DiagrammAbloese.rueckDiagramm),
+    ("schimmel-minderung", MRG.DiagrammSchimmel.minderungDiagramm),
+    ("schimmel-zahlen", MRG.DiagrammSchimmel.zahlenDiagramm),
+    ("schimmel-reparatur", MRG.DiagrammSchimmel.reparaturDiagramm),
+    ("nachfolge-geltung", MRG.DiagrammNachfolge.geltungDiagramm),
+    ("nachfolge-eintritt", MRG.DiagrammNachfolge.eintrittDiagramm),
+    ("nachfolge-lebensgefaehrte", MRG.DiagrammNachfolge.lgDiagramm),
+    ("nachfolge-miete", MRG.DiagrammNachfolge.mieteDiagramm),
+    ("nachfolge-abtretung", MRG.DiagrammNachfolge.abtretenDiagramm),
+    ("umbau-miete", MRG.DiagrammUmbau.umbauDiagramm),
+    ("umbau-eigentum", MRG.DiagrammUmbau.eigentumDiagramm),
+    ("umbau-untervermieten", MRG.DiagrammUmbau.untervermietDiagramm),
+    ("nachbar-start", ABGB.DiagrammNachbar.startDiagramm),
+    ("nachbar-aeste", ABGB.DiagrammNachbar.aesteDiagramm),
+    ("nachbar-baum", ABGB.DiagrammNachbar.baumDiagramm),
+    ("nachbar-licht", ABGB.DiagrammNachbar.lichtDiagramm),
+    ("nachbar-laerm", ABGB.DiagrammNachbar.laermDiagramm),
+    ("bau-wien-gh", Bauordnung.DiagrammWien.ghDiagramm),
+    ("bau-wien-pool", Bauordnung.DiagrammWien.poolDiagramm),
+    ("bau-wien-pv", Bauordnung.DiagrammWien.pvDiagramm),
+    ("bau-wien-cp", Bauordnung.DiagrammWien.cpDiagramm),
+    ("bau-wien-zn", Bauordnung.DiagrammWien.znDiagramm),
+    ("bau-noe-gh", Bauordnung.DiagrammNiederoesterreich.ghDiagramm),
+    ("bau-noe-pool", Bauordnung.DiagrammNiederoesterreich.poolDiagramm),
+    ("bau-noe-pv", Bauordnung.DiagrammNiederoesterreich.pvDiagramm),
+    ("bau-noe-cp", Bauordnung.DiagrammNiederoesterreich.cpDiagramm),
+    ("bau-noe-zn", Bauordnung.DiagrammNiederoesterreich.znDiagramm),
+    ("bau-ooe-gh", Bauordnung.DiagrammOberoesterreich.ghDiagramm),
+    ("bau-ooe-pool", Bauordnung.DiagrammOberoesterreich.poolDiagramm),
+    ("bau-ooe-pv", Bauordnung.DiagrammOberoesterreich.pvDiagramm),
+    ("bau-ooe-cp", Bauordnung.DiagrammOberoesterreich.cpDiagramm),
+    ("bau-ooe-zn", Bauordnung.DiagrammOberoesterreich.znDiagramm),
+    ("bau-sbg-gh", Bauordnung.DiagrammSalzburg.ghDiagramm),
+    ("bau-sbg-pv", Bauordnung.DiagrammSalzburg.pvDiagramm),
+    ("bau-sbg-zn", Bauordnung.DiagrammSalzburg.znDiagramm),
+    ("bau-stmk-gh", Bauordnung.DiagrammSteiermark.ghDiagramm),
+    ("bau-stmk-pool", Bauordnung.DiagrammSteiermark.poolDiagramm),
+    ("bau-stmk-pv", Bauordnung.DiagrammSteiermark.pvDiagramm),
+    ("bau-stmk-cp", Bauordnung.DiagrammSteiermark.cpDiagramm),
+    ("bau-stmk-zn", Bauordnung.DiagrammSteiermark.znDiagramm),
+    ("bau-tirol-gh", Bauordnung.DiagrammTirol.ghDiagramm),
+    ("bau-tirol-pv", Bauordnung.DiagrammTirol.pvDiagramm),
+    ("bau-tirol-cp", Bauordnung.DiagrammTirol.cpDiagramm),
+    ("bau-tirol-zn", Bauordnung.DiagrammTirol.znDiagramm),
+    ("bau-vbg-gh", Bauordnung.DiagrammVorarlberg.ghDiagramm),
+    ("bau-vbg-pool", Bauordnung.DiagrammVorarlberg.poolDiagramm),
+    ("bau-vbg-pv", Bauordnung.DiagrammVorarlberg.pvDiagramm),
+    ("bau-vbg-cp", Bauordnung.DiagrammVorarlberg.cpDiagramm),
+    ("bau-vbg-zn", Bauordnung.DiagrammVorarlberg.znDiagramm),
+    ("bau-ktn-gh", Bauordnung.DiagrammKaernten.ghDiagramm),
+    ("bau-ktn-pool", Bauordnung.DiagrammKaernten.poolDiagramm),
+    ("bau-ktn-pv", Bauordnung.DiagrammKaernten.pvDiagramm),
+    ("bau-ktn-cp", Bauordnung.DiagrammKaernten.cpDiagramm),
+    ("bau-ktn-zn", Bauordnung.DiagrammKaernten.znDiagramm),
+    ("bau-bgld-gh", Bauordnung.DiagrammBurgenland.ghDiagramm),
+    ("bau-bgld-pool", Bauordnung.DiagrammBurgenland.poolDiagramm),
+    ("bau-bgld-pv", Bauordnung.DiagrammBurgenland.pvDiagramm),
+    ("bau-bgld-cp", Bauordnung.DiagrammBurgenland.cpDiagramm),
+    ("bau-bgld-zn", Bauordnung.DiagrammBurgenland.znDiagramm),
+    ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
+    ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
+    ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),
+    ("ruecktritt-kosten", FAGG.DiagrammRuecktritt.kostenDiagramm),
+    ("strafzettel", VStG.DiagrammStrafzettel.zettelDiagramm),
+    ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
+    ("gewerbe-ueberhaupt", GewO.DiagrammGewerbe.diagramm1),
+    ("gewerbe-ausnahmen", GewO.DiagrammGewerbe.diagramm1b),
+    ("gewerbe-anmelden", GewO.DiagrammGewerbe.diagramm2),
+    ("gewerbe-beginn", GewO.DiagrammGewerbe.diagramm3),
+    ("aufsteigen-schule", SchUG.DiagrammAufsteigen.diagramm1a),
+    ("aufsteigen-sonderfaelle", SchUG.DiagrammAufsteigen.diagramm1b),
+    ("aufsteigen-zeugnis", SchUG.DiagrammAufsteigen.diagramm2a),
+    ("aufsteigen-niveau", SchUG.DiagrammAufsteigen.diagramm2b),
+    ("aufsteigen-fuenfer", SchUG.DiagrammAufsteigen.diagramm2c),
+    ("aufsteigen-semester", SchUG.DiagrammAufsteigen.diagramm3a),
+    ("aufsteigen-semester-eins", SchUG.DiagrammAufsteigen.diagramm3b),
+    ("aufsteigen-semester-zwei", SchUG.DiagrammAufsteigen.diagramm3c),
+    ("aufsteigen-pruefung", SchUG.DiagrammAufsteigen.diagramm4a),
+    ("aufsteigen-termin", SchUG.DiagrammAufsteigen.diagramm4b),
+    ("aufsteigen-matura", SchUG.DiagrammAufsteigen.diagramm4c),
+    ("aufsteigen-wiederholen", SchUG.DiagrammAufsteigen.diagramm5a),
+    ("aufsteigen-hoechstdauer", SchUG.DiagrammAufsteigen.diagramm5b),
+    ("aufsteigen-freiwillig", SchUG.DiagrammAufsteigen.diagramm6),
+    ("aufsteigen-widerspruch", SchUG.DiagrammAufsteigen.diagramm7a),
+    ("aufsteigen-frist", SchUG.DiagrammAufsteigen.diagramm7b),
+    ("beihilfe-gehoere", StudFG.DiagrammStudienbeihilfe.diagramm1),
+    ("beihilfe-eu", StudFG.DiagrammStudienbeihilfe.diagramm1b),
+    ("beihilfe-abschluss", StudFG.DiagrammStudienbeihilfe.diagramm2),
+    ("beihilfe-abschluss-master", StudFG.DiagrammStudienbeihilfe.diagramm2b),
+    ("beihilfe-abschluss-doktorat", StudFG.DiagrammStudienbeihilfe.diagramm2c),
+    ("beihilfe-alter", StudFG.DiagrammStudienbeihilfe.diagramm3),
+    ("beihilfe-erfolg", StudFG.DiagrammStudienbeihilfe.diagramm4),
+    ("beihilfe-diplom", StudFG.DiagrammStudienbeihilfe.diagramm4b),
+    ("beihilfe-studienart", StudFG.DiagrammStudienbeihilfe.diagramm4c),
+    ("beihilfe-bachelor", StudFG.DiagrammStudienbeihilfe.diagramm4d),
+    ("beihilfe-abschnitte", StudFG.DiagrammStudienbeihilfe.diagramm4e),
+    ("beihilfe-master", StudFG.DiagrammStudienbeihilfe.diagramm4f),
+    ("beihilfe-doktorat", StudFG.DiagrammStudienbeihilfe.diagramm4g),
+    ("beihilfe-dauer", StudFG.DiagrammStudienbeihilfe.diagramm4h),
+    ("beihilfe-wechsel", StudFG.DiagrammStudienbeihilfe.diagramm5),
+    ("beihilfe-wechsel-ausnahme", StudFG.DiagrammStudienbeihilfe.diagramm5a2),
+    ("beihilfe-wechsel-folge", StudFG.DiagrammStudienbeihilfe.diagramm5b),
+    ("beihilfe-wartezeit", StudFG.DiagrammStudienbeihilfe.diagramm5c),
+    ("beihilfe-vorstudium", StudFG.DiagrammStudienbeihilfe.diagramm5d),
+    ("beihilfe-antrag", StudFG.DiagrammStudienbeihilfe.diagramm6),
+    ("beihilfe-zuverdienst", StudFG.DiagrammStudienbeihilfe.diagramm7),
+    ("beihilfe-melden", StudFG.DiagrammStudienbeihilfe.diagramm7b),
+    ("beihilfe-rueckzahlung", StudFG.DiagrammStudienbeihilfe.diagramm7c),
+    ("beihilfe-rueckzahlung-abbruch", StudFG.DiagrammStudienbeihilfe.diagramm7d),
+    ("beihilfe-rueckzahlung-ects", StudFG.DiagrammStudienbeihilfe.diagramm7e),
+    ("beihilfe-rueckzahlung-vorlage", StudFG.DiagrammStudienbeihilfe.diagramm7f),
+    ("beitrag-studium", UG.DiagrammStudienbeitrag.diagramm1),
+    ("beitrag-einzeln", UG.DiagrammStudienbeitrag.diagramm1b),
+    ("beitrag-urlaub", UG.DiagrammStudienbeitrag.diagramm2a),
+    ("beitrag-herkunft", UG.DiagrammStudienbeitrag.diagramm2),
+    ("beitrag-zeit", UG.DiagrammStudienbeitrag.diagramm3),
+    ("beitrag-erlass", UG.DiagrammStudienbeitrag.diagramm4),
+    ("beitrag-student", UG.DiagrammStudienbeitrag.diagramm5),
+    ("beitrag-ausserordentlich", UG.DiagrammStudienbeitrag.diagramm6),
+    ("beitrag-zahlen", UG.DiagrammStudienbeitrag.diagramm7),
+    ("beitrag-zurueck", UG.DiagrammStudienbeitrag.diagramm8),
+    ("staat-wege", StbG.DiagrammVerleihung.diagramm1),
+    ("staat-frueher", StbG.DiagrammVerleihung.diagramm2),
+    ("staat-dauer", StbG.DiagrammVerleihung.diagramm3),
+    ("staat-dauer2", StbG.DiagrammVerleihung.diagramm4),
+    ("staat-dauer3", StbG.DiagrammVerleihung.diagramm5),
+    ("staat-ausschluss", StbG.DiagrammVerleihung.diagramm6),
+    ("staat-ausschluss2", StbG.DiagrammVerleihung.diagramm7),
+    ("staat-antrag", StbG.DiagrammVerleihung.diagramm8),
+    ("staat-nachweis", StbG.DiagrammVerleihung.diagramm9),
+    ("staat-pass", StbG.DiagrammVerleihung.diagramm10),
+    ("staat-erworben", StbG.DiagrammVerlust.diagramm1),
+    ("staat-minderjaehrig", StbG.DiagrammVerlust.diagramm2),
+    ("staat-vertreter", StbG.DiagrammVerlust.diagramm3),
+    ("staat-elternteil", StbG.DiagrammVerlust.diagramm4),
+    ("staat-vorher", StbG.DiagrammVerlust.diagramm5),
+    ("staat-militaer", StbG.DiagrammVerlust.diagramm6),
+    ("zivi-erklaerung", ZDG.DiagrammZivildienst.diagramm1),
+    ("zivi-erklaerung2", ZDG.DiagrammZivildienst.diagramm2),
+    ("zivi-ruhen", ZDG.DiagrammZivildienst.diagramm3),
+    ("zivi-abgeben", ZDG.DiagrammZivildienst.diagramm4),
+    ("zivi-wehrausschluss", ZDG.DiagrammZivildienst.diagramm5),
+    ("zivi-wehraufschub", ZDG.DiagrammZivildienst.diagramm6),
+    ("zivi-wehraufschub2", ZDG.DiagrammZivildienst.diagramm7),
+    ("zivi-aufschub", ZDG.DiagrammZivildienst.diagramm8),
+    ("zivi-aufschub2", ZDG.DiagrammZivildienst.diagramm9),
+    ("weg-beschluss", WEG.DiagrammBeschluss.diagramm1),
+    ("weg-beschluss-anschlag", WEG.DiagrammBeschluss.diagramm2),
+    ("weg-beschluss-fehler", WEG.DiagrammBeschluss.diagramm3),
+    ("weg-beschluss-aufheben", WEG.DiagrammBeschluss.diagramm4),
+    ("weg-beschluss-frist", WEG.DiagrammBeschluss.diagramm5),
+    ("melden-ob", MeldeG.DiagrammMeldepflicht.diagramm1),
+    ("melden-hotel", MeldeG.DiagrammMeldepflicht.diagramm2),
+    ("melden-ausnahmen", MeldeG.DiagrammMeldepflicht.diagramm3),
+    ("melden-dauer", MeldeG.DiagrammMeldepflicht.diagramm4),
+    ("melden-frist", MeldeG.DiagrammMeldepflicht.diagramm5),
+    ("melden-abmelden", MeldeG.DiagrammMeldepflicht.diagramm6),
+    ("melden-wer", MeldeG.DiagrammMeldepflicht.diagramm7),
+    ("melden-vertretung", MeldeG.DiagrammMeldepflicht.diagramm8),
+    ("melden-wohnsitz", MeldeG.DiagrammMeldepflicht.diagramm9),
+    ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
+    ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
+    ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),
+    ("betrieb-verfahren", GewO.DiagrammBetriebsanlage.diagramm3),
+    ("betrieb-beginn", GewO.DiagrammBetriebsanlage.diagramm4),
+    ("betrieb-gastgarten", GewO.DiagrammBetriebsanlage.diagramm5),
+    ("klein-anfang", UStG.DiagrammKleinunternehmer.diagramm0),
+    ("klein-grenze", UStG.DiagrammKleinunternehmer.diagramm1),
+    ("klein-rechnung", UStG.DiagrammKleinunternehmer.diagramm2),
+    ("klein-bezug", UStG.DiagrammKleinunternehmer.diagramm3),
+    ("klein-waren", UStG.DiagrammKleinunternehmer.diagramm4),
+    ("klein-verzicht", UStG.DiagrammKleinunternehmer.diagramm5),
+    ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
+    ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
+    ("zahlungsbefehl-schreiben", ZPO.DiagrammEinspruch.schreibenDiagramm),
+    ("zahlungsbefehl-einspruch", ZPO.DiagrammEinspruch.befehlDiagramm),
+    ("privatkonkurs-weg", IO.DiagrammPrivatkonkurs.wegDiagramm),
+    ("privatkonkurs-plan", IO.DiagrammPrivatkonkurs.planDiagramm),
+    ("privatkonkurs-rest", IO.DiagrammPrivatkonkurs.restDiagramm),
+    ("zahlungsbefehl-vorbei", ZPO.DiagrammEinspruch.vorbeiDiagramm),
+    ("exekution-lohn", EO.DiagrammPfaendung.lohnDiagramm),
+    ("exekution-konto", EO.DiagrammPfaendung.kontoDiagramm),
+    ("exekution-sachen", EO.DiagrammPfaendung.sachenDiagramm),
+    ("exekution-wehr", EO.DiagrammPfaendung.wehrDiagramm),
+    ("saeumnis", VwGVG.DiagrammSaeumnis.behoerdeDiagramm),
+    ("saeumnis-finanzamt", VwGVG.DiagrammSaeumnis.abgabenDiagramm),
+    ("fristsetzung", VwGVG.DiagrammSaeumnis.gerichtDiagramm),
+    ("finanzamt", BAO.DiagrammFinanzamt.bescheidDiagramm),
+    ("finanzamt-zahlen", BAO.DiagrammFinanzamt.zahlenDiagramm),
+    ("hoechstgericht", VwGG.DiagrammHoechstgericht.diagramm),
+    ("bescheid", AVG.DiagrammBescheid.bescheidDiagramm),
+    ("bescheid-klage", AVG.DiagrammBescheid.klageDiagramm),
+    ("bescheid-vorentscheidung", AVG.DiagrammBescheid.vorentscheidungDiagramm),
     ("abfertigung", BMSVG.DiagrammAbfertigung.diagramm),
     ("schwanger-arbeit", MSchG.DiagrammSchwangerArbeit.diagramm),
     ("elternteilzeit", MSchG.DiagrammElternteilzeit.diagramm),
@@ -126,7 +643,82 @@ def beispiele : List (String × Diagramm) :=
     ("polizei-beschwerde", SPG.DiagrammBeschwerde.diagramm),
     ("polizei-schuss", WaffGG.DiagrammSchuss.diagramm),
     ("waffe", WaffG.DiagrammWaffe.diagramm),
+    ("wahlrecht", NRWO.DiagrammWahlrecht.waehlenDiagramm),
+    ("waehlbarkeit", NRWO.DiagrammWahlrecht.kandidierenDiagramm),
+    ("wahlkarte-anspruch", NRWO.DiagrammWahlkarte.anspruchDiagramm),
+    ("wahlkarte-termine", NRWO.DiagrammWahlkarte.terminDiagramm),
+    ("wahlkarte-ort", NRWO.DiagrammWahlkarte.ortDiagramm),
+    ("wahlkarte-karte", NRWO.DiagrammWahlkarte.karteDiagramm),
+    ("wahlkarte-zustand", NRWO.DiagrammWahlkarte.zustandDiagramm),
+    ("wahlkarte-rueck", NRWO.DiagrammWahlkarte.rueckDiagramm),
+    ("demonstration-anmelden", VersG.DiagrammDemonstration.anmeldenDiagramm),
+    ("demonstration-frist", VersG.DiagrammDemonstration.fristDiagramm),
+    ("demonstration-verbot", VersG.DiagrammDemonstration.verbotDiagramm),
+    ("demonstration-ort", VersG.DiagrammDemonstration.ortDiagramm),
+    ("demonstration-waehrend", VersG.DiagrammDemonstration.waehrendDiagramm),
     ("familienbeihilfe", FLAG.DiagrammFamilienbeihilfe.diagramm),
+    ("immoest", EStG.DiagrammImmoEst.befreiungDiagramm),
+    ("immoest-haus", EStG.DiagrammImmoEst.hausDiagramm),
+    ("immoest-wieviel", EStG.DiagrammImmoEst.rechnenDiagramm),
+    ("immoest-zahlen", EStG.DiagrammImmoEst.zahlenDiagramm),
+    ("steuererklaerung", AustrianLawLean.EStG.DiagrammSteuererklaerung.pflichtDiagramm),
+    ("steuererklaerung-weitere", AustrianLawLean.EStG.DiagrammSteuererklaerung.weitereDiagramm),
+    ("steuererklaerung-lohn", AustrianLawLean.EStG.DiagrammSteuererklaerung.lohnDiagramm),
+    ("steuererklaerung-antrag", AustrianLawLean.EStG.DiagrammSteuererklaerung.antragDiagramm),
+    ("steuererklaerung-bescheid", AustrianLawLean.EStG.DiagrammSteuererklaerung.bescheidDiagramm),
+    ("grunderwerbsteuer", AustrianLawLean.GrEStG.DiagrammGrundstueck.befreiungDiagramm),
+    ("grunderwerbsteuer-tod", AustrianLawLean.GrEStG.DiagrammGrundstueck.todDiagramm),
+    ("grunderwerbsteuer-ehe", AustrianLawLean.GrEStG.DiagrammGrundstueck.eheDiagramm),
+    ("grunderwerbsteuer-luf", AustrianLawLean.GrEStG.DiagrammGrundstueck.lufDiagramm),
+    ("grunderwerbsteuer-tarif", AustrianLawLean.GrEStG.DiagrammGrundstueck.tarifDiagramm),
+    ("grunderwerbsteuer-zahlen", AustrianLawLean.GrEStG.DiagrammGrundstueck.zahlenDiagramm),
+    ("autoimport", AustrianLawLean.KFG.DiagrammAutoimport.kennzeichenDiagramm),
+    ("autoimport-papiere", AustrianLawLean.KFG.DiagrammAutoimport.papierDiagramm),
+    ("autoimport-nova", AustrianLawLean.KFG.DiagrammAutoimport.novaDiagramm),
+    ("autoimport-ust", AustrianLawLean.KFG.DiagrammAutoimport.ustDiagramm),
+    ("orf-beitrag", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.pflichtDiagramm),
+    ("orf-beitrag-befreiung", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.befreiungDiagramm),
+    ("orf-beitrag-zahlen", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.zahlungDiagramm),
+    ("grund-bgl-was", AustrianLawLean.BglGVG.DiagrammKauf.wasDiagramm),
+    ("grund-bgl-person", AustrianLawLean.BglGVG.DiagrammKauf.personDiagramm),
+    ("grund-bgl-lf", AustrianLawLean.BglGVG.DiagrammKauf.lfDiagramm),
+    ("grund-bgl-bau", AustrianLawLean.BglGVG.DiagrammKauf.bauDiagramm),
+    ("grund-noe-was", AustrianLawLean.NoeGVG.DiagrammKauf.wasDiagramm),
+    ("grund-noe-person", AustrianLawLean.NoeGVG.DiagrammKauf.personDiagramm),
+    ("grund-noe-lf", AustrianLawLean.NoeGVG.DiagrammKauf.lfDiagramm),
+    ("grund-ooe-was", AustrianLawLean.OoeGVG.DiagrammKauf.wasDiagramm),
+    ("grund-ooe-miete", AustrianLawLean.OoeGVG.DiagrammKauf.mieteDiagramm),
+    ("grund-ooe-person", AustrianLawLean.OoeGVG.DiagrammKauf.personDiagramm),
+    ("grund-ooe-lf", AustrianLawLean.OoeGVG.DiagrammKauf.lfDiagramm),
+    ("grund-ooe-bau", AustrianLawLean.OoeGVG.DiagrammKauf.bauDiagramm),
+    ("grund-ktn-was", AustrianLawLean.KGVG.DiagrammKauf.wasDiagramm),
+    ("grund-ktn-person", AustrianLawLean.KGVG.DiagrammKauf.personDiagramm),
+    ("grund-ktn-lf", AustrianLawLean.KGVG.DiagrammKauf.lfDiagramm),
+    ("grund-sbg-was", AustrianLawLean.SbgGVG.DiagrammKauf.wasDiagramm),
+    ("grund-sbg-person", AustrianLawLean.SbgGVG.DiagrammKauf.personDiagramm),
+    ("grund-sbg-erben", AustrianLawLean.SbgGVG.DiagrammKauf.erbDiagramm),
+    ("grund-sbg-lf", AustrianLawLean.SbgGVG.DiagrammKauf.lfDiagramm),
+    ("grund-sbg-bau", AustrianLawLean.SbgGVG.DiagrammKauf.bauDiagramm),
+    ("grund-stmk-was", AustrianLawLean.StmkGVG.DiagrammKauf.wasDiagramm),
+    ("grund-stmk-person", AustrianLawLean.StmkGVG.DiagrammKauf.personDiagramm),
+    ("grund-stmk-erben", AustrianLawLean.StmkGVG.DiagrammKauf.erbDiagramm),
+    ("grund-stmk-lf", AustrianLawLean.StmkGVG.DiagrammKauf.lfDiagramm),
+    ("grund-stmk-bau", AustrianLawLean.StmkGVG.DiagrammKauf.bauDiagramm),
+    ("grund-tir-was", AustrianLawLean.TGVG.DiagrammKauf.wasDiagramm),
+    ("grund-tir-person", AustrianLawLean.TGVG.DiagrammKauf.personDiagramm),
+    ("grund-tir-erben", AustrianLawLean.TGVG.DiagrammKauf.erbDiagramm),
+    ("grund-tir-lf", AustrianLawLean.TGVG.DiagrammKauf.lfDiagramm),
+    ("grund-tir-bau", AustrianLawLean.TGVG.DiagrammKauf.bauDiagramm),
+    ("grund-tir-vorbehalt", AustrianLawLean.TGVG.DiagrammKauf.vorbehaltDiagramm),
+    ("grund-vbg-was", AustrianLawLean.VGVG.DiagrammKauf.wasDiagramm),
+    ("grund-vbg-person", AustrianLawLean.VGVG.DiagrammKauf.personDiagramm),
+    ("grund-vbg-erben", AustrianLawLean.VGVG.DiagrammKauf.erbDiagramm),
+    ("grund-vbg-lf", AustrianLawLean.VGVG.DiagrammKauf.lfDiagramm),
+    ("grund-vbg-bau", AustrianLawLean.VGVG.DiagrammKauf.bauDiagramm),
+    ("grund-wien-was", AustrianLawLean.WrAGEG.DiagrammKauf.wasDiagramm),
+    ("grund-wien-person", AustrianLawLean.WrAGEG.DiagrammKauf.personDiagramm),
+    ("wildschaden", AustrianLawLean.Fragen.DiagrammWildschaden.werDiagramm),
+    ("wildschaden-ausnahmen", AustrianLawLean.Fragen.DiagrammWildschaden.wildDiagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

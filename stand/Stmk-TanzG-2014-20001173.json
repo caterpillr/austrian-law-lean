@@ -76,7 +76,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StmkTanzG/Betrieb.lean",
-        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean",
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
       ]
     },
     {
@@ -91,7 +92,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StmkTanzG/Betrieb.lean",
-        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean",
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
       ]
     },
     {
@@ -119,7 +121,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
       ]
     },
     {
@@ -161,6 +164,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StmkTanzG/Anerkennung.lean",
         "AustrianLawLean/StmkTanzG/Betrieb.lean"
       ]
     },
@@ -189,7 +193,120 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40016827",
+      "hash": "sha256:935851ef04aaba1f0567efd13e64635380b67757fa288e25632ce19f5cb48b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40016829",
+      "hash": "sha256:0e4ccfd73f37b3e5e6beeb95d6215f691e3eb1a7da8a52ed161f8a58436f58da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40016834",
+      "hash": "sha256:9b08ced95b4819f7f440a89ff06d1fcc6c72447e2933c0b2e3dbbeea68292c48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40016839",
+      "hash": "sha256:fbd99ca721bff90684ce89de08db864da6b28c0e604cdbf7c8fa233c2642789a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40020515",
+      "hash": "sha256:45f342a7aec77e0ec7687c85f5a57130f27da396bfc842232d6415c3017d03ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40016841",
+      "hash": "sha256:c48c3f279e6cef35e3f0b7f5e1bf91ebd684e3ebdda1d02a78255e5eb3ada1a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40016843",
+      "hash": "sha256:41794f79ae32041376f1c754a4c2e23229591f282634c66e7a2342a950c4d8f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001173",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40016844",
+      "hash": "sha256:1e42b33a5e4dc5ea5328c259d27ae25e3c2c539e59e07e4f66ee3e0406ad7507",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Anerkennung.lean"
       ]
     }
   ]

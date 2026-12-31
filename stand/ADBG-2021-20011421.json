@@ -1,0 +1,215 @@
+{
+  "gesetzesnummer": "20011421",
+  "indizes": [
+    "78 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40229471",
+      "hash": "sha256:2ec8d63ad4e698cf899701f96268a3ba7d07847372df49e89c57a84c62fe2ba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40271030",
+      "hash": "sha256:9bcb72d7cfffdada6311b688e84f9627cb31912a7b477e3fdb8dc2eba098d919",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Grenzmengen.lean"
+      ],
+      "notiz": "Vorfassung NOR40229477 (1. 1. 2021 bis 24. 7. 2025) verglichen: Abs 1 bis 6 gleich, Abs 7 andere Bezeichnung der Ministerien",
+      "historisch": [
+        "NOR40229477"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40229485",
+      "hash": "sha256:23900d7d0dbccc9b30388c48a6d1f50f7d561b42b33fd923d78154dbd9914d98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Fristen.lean",
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229450",
+      "hash": "sha256:60f2ddafbe0c98f1fd6a45d4fb29560f4b598e40b4bfbcc99f079fe950d7ed75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Ausnahmegenehmigung.lean",
+        "AustrianLawLean/ADBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40271033",
+      "hash": "sha256:a64317840e18a5a1b873763dac279db963abd60d2870c552c5abbe9eace21601",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40229456",
+      "hash": "sha256:3bb54485c382e5984e1f9ea151e47790e2da0c63793b065a98b916357b0c5c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40271028",
+      "hash": "sha256:95cd7efc2f802a1a09a10577e6f1877ffff1b074ade9a9aa5c2e26bbddedce34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40229459",
+      "hash": "sha256:9d34ea20ea147eff408208b384995eb7ce6e56391b97a0f23a0632763b21711a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40229461",
+      "hash": "sha256:b4dc0317199d32d895144466dffcf070b9df54bfec584a3b1a0b106c839ea242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Ausnahmegenehmigung.lean",
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40229469",
+      "hash": "sha256:2c7a15b4822a78ae5e8e0d96bc1ed63cd8fb1d82d78153acd0cbcff470647f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40229470",
+      "hash": "sha256:fe84bc8ef80ec2a805787fce8e47b8095423924e326d9d3541d01e4021ce2e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40229472",
+      "hash": "sha256:08ac13db9cf12944835da2309a1e8770b3adf12f894ad07cd4975f8d56f34b23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40229473",
+      "hash": "sha256:4f9c1d6fdff502d6cb1ec99cc88a59176e2bfad6eba298a8b65faffd7474ff18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40229474",
+      "hash": "sha256:53885a60cbce5f32b5e0105071d24fa906c0068e0955dbf87c66d673efddcdbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ADBG/Pflichten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ADBG 2007 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ADBG 2021 §21",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/ADBG/Verfahren.lean"
+      ]
+    }
+  ]
+}

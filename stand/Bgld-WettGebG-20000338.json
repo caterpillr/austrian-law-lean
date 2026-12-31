@@ -1,0 +1,224 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000338",
+  "indizes": [
+    "7030 Buchmacher, Totalisateur, Wetten"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40010419",
+      "hash": "sha256:75846eef7fe36b878ba00ae072c893906e6c82362815fab099bebd82c43050c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LBG40005343",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40019411",
+      "hash": "sha256:5e02cf4eb7633ca494fa80bc17536c8d19bc711abf131e7c2e6f613ae568191e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Gebuehren.lean"
+      ],
+      "historisch": [
+        "LBG40010420"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40022531",
+      "hash": "sha256:cc5363433aa75194fdbb0caf2bbf5ad4165cb34eb02d4b02bdaaa6f34866b6a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Strafen.lean"
+      ],
+      "historisch": [
+        "LBG40021183",
+        "LBG40019412",
+        "LBG40005335"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LBG40019413",
+      "hash": "sha256:f142c63780adae645fdf88f003c458d7dfece88a063f1368653d2154573e8203",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "LBG40019414",
+      "hash": "sha256:a0ab44ddf3911c62bbb054bbd41587a72e73851ba1140ce76a36483a78f53a09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2e",
+      "dokumentnummer": "LBG40023156",
+      "hash": "sha256:dcd79b62936b83fee9e75fd3a6cd2109b0fbd68cd09c70b242dbe21c3f3bdeab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2g",
+      "dokumentnummer": "LBG40023157",
+      "hash": "sha256:26141d99de21172dceee44b848bf459c7f5bf3a2bb56ef9fbe709cde1a05c9ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40005328",
+      "hash": "sha256:82e98d23d37f413bc95e9e439f82592114f7ab2542e494d078f9f4e49f761f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40005333",
+      "hash": "sha256:76690df1ccc169b6bdfc6ebc64b21f93bb2327081b3f126e503cea3a959feeca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40005334",
+      "hash": "sha256:e2ee14bb0243d1d0a69191fd03ec2ed9b4a4e187505fbf64630e5daa56a86e1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40022528",
+      "hash": "sha256:9fce33a87310d18c4bbea3f38154be0ac681f782e52199bb605e73ee53a9657f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40019410",
+      "hash": "sha256:3846488b58b04343de54f5f51bcf53a3130db66c71bc5fa927836bd2d3940efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2h",
+      "dokumentnummer": "LBG40023158",
+      "hash": "sha256:0b28d9f6355fa33958c6d58c1ed3dfb366e243f0168ccb327fa32ea12cc82b75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "LBG40005338",
+      "hash": "sha256:19d9b7e8d97997a247bb9846a114db50f098799558588f004a372b3fdfbaa5c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Voraussetzungen.lean"
+      ]
+    }
+  ]
+}

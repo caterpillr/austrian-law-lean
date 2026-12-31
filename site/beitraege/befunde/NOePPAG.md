@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland: kein Rechtsanspruch.** In Niederösterreich läuft die Jahresfrist ab Abschluss der außergerichtlichen Abklärung oder Rechtskraft des Schadenersatzprozesses, und über 30 000 Euro geht es nur im Härtefall. In Vorarlberg braucht es über 5 000 Euro einen Lösungsvorschlag der Schiedskommission, mehr als 45 000 Euro sind nicht möglich; im Burgenland liegt die Grenze bei 25 000 Euro, außer im Härtefall.

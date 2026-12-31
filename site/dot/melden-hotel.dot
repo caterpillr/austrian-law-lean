@@ -1,0 +1,13 @@
+digraph "Bild 2: Hotel, Hütte, Camping" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2: Hotel, Hütte, Camping"; labelloc=t; fontname="Helvetica";
+  "hzwei" [label="Bleiben Sie im Betrieb\nlänger als zwei Monate?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.langzeitgast", tooltip="Bleiben Sie im Betrieb länger als zwei Monate?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247580/NOR40247580.html", fillcolor="#dbe9f7"];
+  "gastlang" [label="Im Gästeverzeichnis\nanmelden: sofort, spätestens\n24 Stunden nach Ankunft.\nZusätzlich beim Meldeamt,\nspätestens am dritten Tag\nnach Ablauf der zwei Monate.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.langzeitgast", tooltip="Im Gästeverzeichnis anmelden: sofort, spätestens 24 Stunden nach Ankunft. Zusätzlich beim Meldeamt, spätestens am dritten Tag nach Ablauf der zwei Monate.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247580/NOR40247580.html", fillcolor="#d0d0d0", peripheries=2];
+  "gast" [label="Im Gästeverzeichnis\nanmelden: sofort, spätestens\n24 Stunden nach Ankunft.\nFamilie: eine Anmeldung mit\nden Namen der anderen;\nGruppen ab acht, höchstens\nzwei Wochen: Sammelliste\ndes Reiseleiters.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.gastAnmeldung", tooltip="Im Gästeverzeichnis anmelden: sofort, spätestens 24 Stunden nach Ankunft. Familie: eine Anmeldung mit den Namen der anderen; Gruppen ab acht, höchstens zwei Wochen: Sammelliste des Reiseleiters.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247580/NOR40247580.html", fillcolor="#d0d0d0", peripheries=2];
+  "gastoffen" [label="Gästeverzeichnis binnen 24\nStunden. Werden es mehr als\nzwei Monate, auch zum\nMeldeamt, spätestens am\ndritten Tag danach.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.langzeitgastFrist", tooltip="Gästeverzeichnis binnen 24 Stunden. Werden es mehr als zwei Monate, auch zum Meldeamt, spätestens am dritten Tag danach.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247580/NOR40247580.html", fillcolor="#d0d0d0", peripheries=2];
+  "hzwei" -> "gastlang" [label="ja"];
+  "hzwei" -> "gast" [label="nein"];
+  "hzwei" -> "gastoffen" [label="unklar"];
+}

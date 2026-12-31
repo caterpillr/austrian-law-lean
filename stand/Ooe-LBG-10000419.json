@@ -1,0 +1,68 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000419",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. LBG",
+      "gesetzesnummer": "10000419",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LOO40024124",
+      "hash": "sha256:74bf796d0f4c5ca07dbdc886ec5f968012d197c0e2568a21d6d2a0cca2d99950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBeamteG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LOO40015942"
+      ]
+    },
+    {
+      "kurz": "Oö. LBG",
+      "gesetzesnummer": "10000419",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LOO40000956",
+      "hash": "sha256:9387ebad82b662ddb3af6809c58c9bb270d72900d5d462d131f13089d18ccc10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBeamteG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LBG",
+      "gesetzesnummer": "10000419",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LOO40007999",
+      "hash": "sha256:ba9eefd6227fef9444711a9729cf6d59a710947e6aed881a413b0b9c05b68a05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBeamteG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LBG",
+      "gesetzesnummer": "10000419",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LOO40015943",
+      "hash": "sha256:6f28b3ed456185ed16d4c2980d954de0f3e96989b6c03c64f4be9a8053775dcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBeamteG/Teilzeit.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000905",
+  "indizes": [
+    "15 Fremdenverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg. FiakerG",
+      "gesetzesnummer": "10000905",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40019495",
+      "hash": "sha256:1f5a29b33fbc4164c1af67a499e5ede9fde71427309ca876fed0593dd1e537fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgFiakerG/Unternehmen.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. FiakerG",
+      "gesetzesnummer": "10000905",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40019496",
+      "hash": "sha256:3ec101fe67ee19d2da94def0cfd7b1143f12624b9fe6cd765121e76f800f1c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgFiakerG/Unternehmen.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. FiakerG",
+      "gesetzesnummer": "10000905",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12010194",
+      "hash": "sha256:918ac7a63fb37ce4086180baabf6242a111a40793acacd7ef5ef6152aa1c146e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgFiakerG/Unternehmen.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. FiakerG",
+      "gesetzesnummer": "10000905",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40002427",
+      "hash": "sha256:1f48e33ba20418c81d96a43ddfdd8f2474fecf2f0767c5e069e14d36d2eaeeb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgFiakerG/Unternehmen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000102",
+  "indizes": [
+    "78 Landwirtschaftskammer"
+  ],
+  "normen": [
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40015378",
+      "hash": "sha256:52aeef3e555081766ab0975559e4aa2d24b0a2a02f9d391b8ada97559f153b0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO12001204",
+      "hash": "sha256:1313db27f46b316055ae382abf235de48fce10f0a62a2fe995a7ff8cc238c236",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40015385",
+      "hash": "sha256:4b45aa269a9d8b7b787ab26947029cfcda5d0e65e492ae6b07876dd1dd4e6a13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40015386",
+      "hash": "sha256:804fe8ebe42cc007a259683576c8711d08b77c16857ed981d43c6ee53cf63d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40015388",
+      "hash": "sha256:82fcc127a45604dc03478533596040bd5d35b07212f7b4132c1bf03f87303e01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40026399",
+      "hash": "sha256:c191ac83d8e3caae8d5eaf3d85da49429f17ece18fc4a31381989c435652224b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO12001241",
+      "hash": "sha256:e09a140a4c6973e506f503511fa86db76b5f689d4a89052b1a9019147feb70ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean",
+        "AustrianLawLean/LWKammer/Wahlzahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40015406",
+      "hash": "sha256:ce6447ed4caca066c6f41c41552087d7360c2d4b5f0922c48a9a5cfee1e83c6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ LWKWO 1973",
+      "gesetzesnummer": "10000102",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO12001245",
+      "hash": "sha256:b888100517fc9a02317dcd5a180dd26548b0e8b44eb5ee39e8445ffcdf9fe6c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeLWKWO/Wahl.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+digraph "Bild 2b: Staatsangehörigkeit" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2b: Staatsangehörigkeit"; labelloc=t; fontname="Helvetica";
+  "gleich" [label="EU oder EWR? Oder gleichgestellt:\nVertrag, Asyl (auch laufendes\nVerfahren) oder subsidiärer\nSchutz, 5 Jahre Hauptwohnsitz hier\nvor der ersten Zulassung (Sie oder\nUnterhaltspflichtige), österr.\nAuslandsschule, Südtiroler Matura,\nStipendium, Diplomat, Journalist?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="EU oder EWR? Oder gleichgestellt: Vertrag, Asyl (auch laufendes Verfahren) oder subsidiärer Schutz, 5 Jahre Hauptwohnsitz hier vor der ersten Zulassung (Sie oder Unterhaltspflichtige), österr. Auslandsschule, Südtiroler Matura, Stipendium, Diplomat, Journalist?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#dbe9f7"];
+  "stud" [label="Welchen Aufenthaltstitel\nhaben Sie?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Welchen Aufenthaltstitel haben Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#f2f2f2"];
+  "k-weiter3" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.ueberschritten", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter5" [label="Weiter mit Bild 5.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.hatErlassgrund", tooltip="Weiter mit Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gruppe-offen" [label="Offen: Fragen Sie die\nStudienabteilung. Zahlen Sie\nbis zur Frist, sonst erlischt\ndie Zulassung. Zu viel\nGezahltes: Bild 8.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Offen: Fragen Sie die Studienabteilung. Zahlen Sie bis zur Frist, sonst erlischt die Zulassung. Zu viel Gezahltes: Bild 8.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "gleich" -> "k-weiter3" [label="ja"];
+  "gleich" -> "stud" [label="nein"];
+  "stud" -> "k-weiter5" [label="Aufenthaltsbewilligung Student"];
+  "stud" -> "k-weiter3" [label="anderer Titel"];
+  "stud" -> "k-gruppe-offen" [label="keiner, nur Visum o. ä."];
+  "stud" -> "k-gruppe-offen" [label="unklar"];
+  "gleich" -> "k-gruppe-offen" [label="unklar"];
+}

@@ -1,5 +1,6 @@
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Bemessungsgrundlage der Unfallversicherung (§§ 178 bis 182 ASVG) und Versehrtenrente der Höhe nach
@@ -104,9 +105,8 @@ Beträge der Unfallversicherung: Die Sonderregel der Pensionserhöhung 2026 (§ 
 bis 2 500 Euro, darüber 67,50 Euro) betrifft nur die Pensionserhöhung, nicht diese Beträge. Die
 Beträge 2026 sind die Beträge 2025 mal 1,027, auf Cent gerundet (kaufmännisch; `festbetraege_2026_aus_2025`
 rechnet es für alle sieben Beträge nach; die Rundung nennt § 108 Abs 6 nur als „auf Cent zu runden“).
-Für 2027 steht der Anpassungsfaktor fest (1,034, BGBl. II Nr. 308/2026), die Beträge für 2027 waren am
-6. Dezember 2026 noch nicht kundgemacht; seit BGBl. II Nr. 386/2026 (23. Dezember 2026) sind sie es (etwa § 181b
-lit a: 13 880,45 Euro). Das Modul setzt sie nicht ein.
+Die Beträge 2027 stehen in BGBl. II Nr. 386/2026 (23. Dezember 2026), Art. 1 § 2 Z 36 bis 42 (gelesen am 30. Dezember 2026); sie ergeben
+sich aus den Beträgen 2026 mal 1,034 (Anpassungsfaktor 2027, BGBl. II Nr. 308/2026; `festbetraege_2027_aus_2026`).
 
 ## Rechtsprechung
 
@@ -221,14 +221,27 @@ und 4 ebenfalls.
 
 ## Nicht modelliert
 
-* Abs 4 des § 179 (Vergleichsperson) und die Ermessensfeststellung nach § 182 (auch bei Unbilligkeit),
+* § 182: Wie das Gericht nach billigem Ermessen rechnet; die Maßstäbe (Fähigkeiten, Ausbildung, Lebensstellung) wägt das Modell nicht.
+* @nicht-modelliert 10008147/p178/abs1a: Wiedereingliederungsteilzeit; welche Beitragsgrundlage nach dieser Anrechnung gilt, ist Eingabe.
+* @nicht-modelliert 20013024/art1p1/t1: Kundmachung BGBl. II Nr. 263/2025, Art. 1 § 1: Aufwertungszahl, Höchstbeitragsgrundlage und
+  Aufwertungsfaktoren; die Höchstbeitragsgrundlage steht in `ASVG.Beitragsgrundlage`.
+* @nicht-modelliert 20013024/art1p1/z1: wie Art. 1 § 1.
+* @nicht-modelliert 20013024/art1p1/z2: wie Art. 1 § 1.
+* @nicht-modelliert 20013024/art1p1/z3: wie Art. 1 § 1.
+* @nicht-modelliert 20013024/art1p2/t1: Einleitung der Liste der festen Beträge.
+* @nicht-modelliert 20013024/art1p2/z1-34: feste Beträge zu anderen Bestimmungen des ASVG.
+* @nicht-modelliert 20013024/art1p2/z42-72: feste Beträge zu anderen Bestimmungen des ASVG.
+* @nicht-modelliert 10008147/p181b/s1/satz3: Anmerkung des RIS mit den Beträgen früherer Jahre; die Beträge 2026 und 2027 stehen oben.
+* @nicht-modelliert 10008147/p181b/litc/s1: Fortsetzung derselben Anmerkung.
+* @nicht-modelliert 10008147/p181/abs6/satz3: Anmerkung des RIS mit den Beträgen früherer Jahre.
+* Die Rechnung nach § 179 Abs 4 (Vergleichsperson) und die Ermessensfeststellung nach § 182,
   Zusammenrechnung mehrerer Tätigkeiten im Einzelnen (nur als Summe der Teile, `zusammenrechnung`),
   mehrere Teilversicherungen im Einzelnen, § 181 Abs 3 und 4 (360faches einer Beitragsgrundlage nach
   §§ 76b, 74), § 181a, Höherversicherung (§ 77 Abs 4, § 20).
 * Wer zu welcher Gruppe gehört (`§ 8 Abs 1 Z 3` lit. a, d, h, i, k, l), die Anrechnung von Kinder-
   zeiten und Wiedereingliederungsteilzeit (§ 178 Abs 1a), Pensionsanpassung (Rentenerhöhung nach
   § 108h), Rentenzahlung in Raten (Jahresbetrag), Integritätsabgeltung, Hinterbliebenenrenten.
-* Die Beträge für 2027 (Kundmachung steht aus).
+* Die Anpassung der festen Beträge ab 2028 (nicht kundgemacht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -273,7 +286,9 @@ def fest181bC_2026 : Nat := 2685014
 
 /-- Die Beitragsdaten eines Kalenderjahres (§ 179 Abs 1): Summe der allgemeinen Beitragsgrundlagen,
     angefallene Sonderzahlungen mit fällig gewordenen Sonderbeiträgen, und Versicherungstage (30-Tage-
-    Monate, höchstens 360). -/
+    Monate, höchstens 360).
+    @key 10008147/p179/abs1/satz1
+    @key 10008147/p179/abs1/satz2 -/
 structure Jahr where
   /-- Summe der allgemeinen Beitragsgrundlagen in Cent. -/
   laufend : Nat
@@ -294,7 +309,9 @@ def hochrechnen (j : Jahr) : Nat × Nat :=
 /-- § 179 Abs 1 bis 3: Die Jahresgrundlage (laufend, Sonderzahlungen) oder `none`, wenn die
     Versicherung insgesamt kürzer als sechs Wochen dauerte (Abs 4, nicht modelliert).
     `letztes` ist das letzte Kalenderjahr vor dem Versicherungsfall, `unfalljahr` das Jahr des
-    Versicherungsfalles, `gesamtTage` die gesamte Dauer der Versicherung vor dem Versicherungsfall. -/
+    Versicherungsfalles, `gesamtTage` die gesamte Dauer der Versicherung vor dem Versicherungsfall.
+    @key 10008147/p179/abs2
+    @key 10008147/p179/abs3 -/
 def grundlage179 (letztes unfalljahr : Jahr) (gesamtTage : Nat) : Option (Nat × Nat) :=
   if sechsWochen ≤ letztes.tage then some (hochrechnen letztes)
   else if sechsWochen ≤ gesamtTage && 0 < unfalljahr.tage then some (hochrechnen unfalljahr)
@@ -303,7 +320,9 @@ def grundlage179 (letztes unfalljahr : Jahr) (gesamtTage : Nat) : Option (Nat ×
 /-- § 179 Abs 5 mit § 178 Abs 2: Anpassung mit dem Faktor des Jahres des Versicherungsfalles
     (`faktor`, Promille), danach Kappung: laufend höchstens das 360fache, Sonderzahlungen höchstens
     das 60fache der täglichen Höchstbeitragsgrundlage des letzten Kalenderjahres (`hbg`). Lesart des
-    Modells: Die Kappung wirkt auf die angepasste Grundlage. -/
+    Modells: Die Kappung wirkt auf die angepasste Grundlage.
+    @key 10008147/p178/abs2
+    @key 10008147/p179/abs5 -/
 def bemessung (hbg faktor : Nat) (t : Nat × Nat) : Nat :=
   min (aufwerten faktor t.1) (360 * hbg) + min (aufwerten faktor t.2) (60 * hbg)
 
@@ -322,7 +341,8 @@ inductive Ergebnis where
   | ermessen
   deriving DecidableEq, Repr
 
-/-- Bemessungsgrundlage eines Dienstnehmers nach §§ 178, 179. -/
+/-- Bemessungsgrundlage eines Dienstnehmers nach §§ 178, 179.
+    @key 10008147/p179/abs4 -/
 def unselbstaendig (hbg faktor : Nat) (letztes unfalljahr : Jahr) (gesamtTage : Nat) : Ergebnis :=
   match grundlage179 letztes unfalljahr gesamtTage with
   | some t => .betrag (bemessung hbg faktor t)
@@ -335,7 +355,9 @@ def unselbstaendig (hbg faktor : Nat) (letztes unfalljahr : Jahr) (gesamtTage : 
     (nach Kollektivvertrag oder üblichem Verdienst; Eingabe), sonst `normal`. War er unter 30
     (`unter30`) und nicht in Ausbildung, gilt der günstigere Betrag. Danach Kappung bei der
     Höchstgrenze nach § 178 Abs 2 (hier als 420faches der Höchstbeitragsgrundlage, die Aufteilung
-    in laufend und Sonderzahlungen ist bei einer einzigen Zahl nicht möglich). -/
+    in laufend und Sonderzahlungen ist bei einer einzigen Zahl nicht möglich).
+    @key 10008147/p180/abs1
+    @key 10008147/p180/abs2 -/
 def mitAusbildung (hbg : Nat) (inAusbildung nachAbschluss unter30 : Bool) (alternativ normal : Nat) : Nat :=
   min (420 * hbg)
     (if inAusbildung then (if nachAbschluss then alternativ else normal)
@@ -355,7 +377,8 @@ inductive Gruppe where
   | litK
   deriving DecidableEq, Repr
 
-/-- Der feste Betrag 2026 in Cent (§ 181 Abs 1, 2, 6 mit Kundmachung BGBl. II Nr. 263/2025). -/
+/-- Der feste Betrag 2026 in Cent (§ 181 Abs 1, 2, 6 mit Kundmachung BGBl. II Nr. 263/2025).
+    @key 20013024/art1p2/z35-38 -/
 def fest2026 : Gruppe → Nat
   | .selbstaendigLitA => fest181Abs1_2026
   | .bauernSchwerversehrtOderWitwe => fest181Abs2Z1_2026
@@ -364,9 +387,18 @@ def fest2026 : Gruppe → Nat
 
 /-- § 181 Abs 5 mit § 178 Abs 1: Kommen mehrere Bemessungsgrundlagen in Betracht, werden sie
     zusammengerechnet („unbeschadet des § 178“: laufende Teile höchstens das 360fache, Sonderzahlungen
-    höchstens das 60fache der täglichen Höchstbeitragsgrundlage `hbg`). -/
+    höchstens das 60fache der täglichen Höchstbeitragsgrundlage `hbg`).
+    @key 10008147/p178/abs1
+    @key 10008147/p181/abs5 -/
 def zusammenrechnung (hbg : Nat) (laufendeTeile : List Nat) (sonder : Nat) : Nat :=
   min (laufendeTeile.foldl (· + ·) 0) (360 * hbg) + min sonder (60 * hbg)
+
+/-- § 181 Abs 3 und 4: Das 360fache der Beitragsgrundlage (§ 76b Abs 1 bzw. § 74 Abs 2; welche gilt, ist Eingabe).
+    @key 10008147/p181/abs3
+    @key 10008147/p181/abs4 -/
+def grundlage360fach (beitragsgrundlageTag : Nat) : Nat := 360 * beitragsgrundlageTag
+
+example : grundlage360fach 5000 = 1800000 := by decide
 
 /-! ## § 181b: Schüler, Studierende, Kinder im letzten Kindergartenjahr -/
 
@@ -401,6 +433,136 @@ theorem aufwerten_monoton (f a b : Nat) (h : a ≤ b) : aufwerten f a ≤ aufwer
   apply Nat.div_le_div_right
   have : a * f ≤ b * f := Nat.mul_le_mul_right f h
   omega
+
+/-! ## Beträge 2027 und § 181 im Einzelnen -/
+
+/-- § 181 Abs 1 (2027): 27 763,04 Euro (BGBl. II Nr. 386/2026, Z 36). -/
+def fest181Abs1_2027 : Nat := 2776304
+/-- § 181 Abs 2 Z 1 (2027): 17 637,61 Euro (Z 37). -/
+def fest181Abs2Z1_2027 : Nat := 1763761
+/-- § 181 Abs 2 Z 2 und Abs 6 (2027): 8 818,14 Euro (Z 38 und 39). -/
+def fest181Abs2Z2_2027 : Nat := 881814
+/-- § 181b lit a (2027): 13 880,45 Euro (Z 40). -/
+def fest181bA_2027 : Nat := 1388045
+/-- § 181b lit b (2027): 18 509,05 Euro (Z 41). -/
+def fest181bB_2027 : Nat := 1850905
+/-- § 181b lit c (2027): 27 763,04 Euro (Z 42). -/
+def fest181bC_2027 : Nat := 2776304
+
+/-- § 181 Abs 1, 2 und 6 mit dem Jahr des Betrags: feste Bemessungsgrundlage in Cent; `none` außerhalb 2026 und 2027.
+    @key 10008147/p181/abs1/satz1
+    @key 10008147/p181/abs1/satz2
+    @key 10008147/p181/abs2/satz1
+    @key 10008147/p181/abs2/z1
+    @key 10008147/p181/abs2/z2
+    @key 10008147/p181/abs2/s1
+    @key 10008147/p181/abs6/satz2 -/
+def festJahr (jahr : Nat) (g : Gruppe) : Option Nat :=
+  if jahr = 2026 then some (fest2026 g)
+  else if jahr = 2027 then some (match g with
+    | .selbstaendigLitA => fest181Abs1_2027
+    | .bauernSchwerversehrtOderWitwe => fest181Abs2Z1_2027
+    | .bauernUebrige => fest181Abs2Z2_2027
+    | .litK => fest181Abs2Z2_2027)
+  else none
+
+/-- § 181 Abs 1 Satz 3: Wer als selbständig Teilversicherter (lit a) höherversichert ist, bei dem erhöht sich die Grundlage um die der
+    Beitragszahlung nach § 77 Abs 4 zugrunde gelegten Beträge.
+    @key 10008147/p181/abs1/satz3 -/
+def mitHoeherversicherung (fest hoeherBeitragsgrundlage : Nat) (hoeherversichert : Bool) : Nat :=
+  if hoeherversichert then fest + hoeherBeitragsgrundlage else fest
+
+/-- § 181 Abs 6 Satz 1: Für lit k gilt der feste Betrag nur, wenn aus anderen Dienstverhältnissen oder Erwerbstätigkeiten keine
+    Bemessungsgrundlage ermittelt werden kann; sonst die ermittelte (`andere`).
+    @key 10008147/p181/abs6/satz1 -/
+def grundlageLitK (jahr : Nat) (andere : Option Nat) : Option Nat :=
+  match andere with
+  | some a => some a
+  | none => festJahr jahr .litK
+
+/-- § 181b mit dem Jahr des Betrags, nach dem Alter zur Zeit der Leistung; unter 15 Jahren und außerhalb 2026/2027 ohne Betrag (`ermessen`
+    bzw. `none`). Nach dem Schlussteil Satz 2 bleibt § 180 für diese Gruppe außer Betracht: Das Ergebnis hängt nicht von den Angaben zu
+    Ausbildung und Alter unter 30 (`mitAusbildung`) ab.
+    @key 10008147/p181b/t1/satz1
+    @key 10008147/p181b/lita
+    @key 10008147/p181b/litb
+    @key 10008147/p181b/litc/satz1
+    @key 10008147/p181b/s1/satz1
+    @key 10008147/p181b/s1/satz2
+    @key 20013024/art1p2/z39-41 -/
+def schuelerJahr (jahr alter : Nat) : Option Ergebnis :=
+  if jahr = 2026 then some (schueler2026 alter)
+  else if jahr = 2027 then some (
+    if alter < 15 then .ermessen
+    else if alter < 18 then .betrag fest181bA_2027
+    else if alter < 24 then .betrag fest181bB_2027
+    else .betrag fest181bC_2027)
+  else none
+
+/-- § 179 Abs 1 Satz 3: Bei Teilversicherten nach § 7 Z 3 lit b zählen die Sonderzahlungen, als ob Beiträge wie für Vollversicherte zu
+    entrichten wären (`faelligWieVollversichert`); sonst nur, soweit Sonderbeiträge fällig geworden sind.
+    @key 10008147/p179/abs1/satz3 -/
+def angerechneteSonderzahlung (sonder : Nat) (teilversichertZ3litB beitragFaelligGeworden faelligWieVollversichert : Bool) : Nat :=
+  if (if teilversichertZ3litB then faelligWieVollversichert else beitragFaelligGeworden) then sonder else 0
+
+/-- Die Beitragsdaten eines Jahres für `grundlage179`: die Sonderzahlungen nach § 179 Abs 1 Satz 2 und 3 angerechnet. -/
+def jahrMitSonderzahlungen (laufend sonder tage : Nat)
+    (teilversichertZ3litB beitragFaelligGeworden faelligWieVollversichert : Bool) : Jahr :=
+  { laufend := laufend, tage := tage
+    sonder := angerechneteSonderzahlung sonder teilversichertZ3litB beitragFaelligGeworden faelligWieVollversichert }
+
+/-! ## § 182: billiges Ermessen -/
+
+/-- § 182 Satz 1: Ist die Grundlage nach billigem Ermessen festzustellen? Ja, wenn sie nach §§ 179 bis 181b nicht errechnet werden kann, sonst
+    je nach Unbilligkeit (nur Ausnahmsfall, RS0110094).
+    @key 10008147/p182/t1/satz1 -/
+def ermessen182 (errechenbar : Bool) (unbilligkeit : AustrianLawLean.Grundlagen.Wertung.Wertung) :
+    AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if errechenbar then unbilligkeit else .ja
+
+/-- Die Erwerbstätigkeit, die beim Ermessen zu berücksichtigen ist. -/
+inductive Erwerbstaetigkeit182 where
+  | ausgeuebteZurZeitDesVersicherungsfalles
+  | gleichartigeOderVergleichbare
+  deriving DecidableEq, Repr
+
+/-- § 182 Satz 2: Neben Fähigkeiten, Ausbildung und Lebensstellung die Erwerbstätigkeit zur Zeit des Versicherungsfalles, oder, soweit die
+    Person nicht gegen Entgelt tätig war, eine gleichartige oder vergleichbare.
+    @key 10008147/p182/t1/satz2 -/
+def massstabErwerbstaetigkeit (gegenEntgeltTaetig : Bool) : Erwerbstaetigkeit182 :=
+  if gegenEntgeltTaetig then .ausgeuebteZurZeitDesVersicherungsfalles else .gleichartigeOderVergleichbare
+
+/-- Alle Beträge 2027 sind die Beträge 2026 mal 1,034, kaufmännisch auf Cent gerundet. -/
+theorem festbetraege_2027_aus_2026 :
+    aufwerten anpassungsfaktor2027 fest181Abs1_2026 = fest181Abs1_2027 ∧
+    aufwerten anpassungsfaktor2027 fest181Abs2Z1_2026 = fest181Abs2Z1_2027 ∧
+    aufwerten anpassungsfaktor2027 fest181Abs2Z2_2026 = fest181Abs2Z2_2027 ∧
+    aufwerten anpassungsfaktor2027 fest181bA_2026 = fest181bA_2027 ∧
+    aufwerten anpassungsfaktor2027 fest181bB_2026 = fest181bB_2027 ∧
+    aufwerten anpassungsfaktor2027 fest181bC_2026 = fest181bC_2027 := by
+  decide
+
+example : festJahr 2026 .litK = some 852818 ∧ festJahr 2027 .selbstaendigLitA = some 2776304 ∧
+    festJahr 2027 .bauernSchwerversehrtOderWitwe = some 1763761 ∧ festJahr 2027 .bauernUebrige = some 881814 ∧
+    festJahr 2027 .litK = some 881814 ∧ festJahr 2025 .litK = none ∧ festJahr 2028 .litK = none ∧
+    mitHoeherversicherung 2685014 500000 true = 3185014 ∧ mitHoeherversicherung 2685014 500000 false = 2685014 ∧
+    grundlageLitK 2027 none = some 881814 ∧ grundlageLitK 2027 (some 100) = some 100 ∧ grundlageLitK 2030 none = none := by decide
+
+example : schuelerJahr 2027 14 = some .ermessen ∧ schuelerJahr 2027 15 = some (.betrag 1388045) ∧
+    schuelerJahr 2027 17 = some (.betrag 1388045) ∧ schuelerJahr 2027 18 = some (.betrag 1850905) ∧
+    schuelerJahr 2027 23 = some (.betrag 1850905) ∧ schuelerJahr 2027 24 = some (.betrag 2776304) ∧
+    schuelerJahr 2026 18 = some (.betrag 1790044) ∧ schuelerJahr 2028 18 = none := by decide
+
+example : grundlage179 (jahrMitSonderzahlungen 270000 100 90 false false true) { laufend := 0, tage := 0 } 90 = some (1080000, 0) ∧
+    grundlage179 (jahrMitSonderzahlungen 270000 100 90 true false true) { laufend := 0, tage := 0 } 90 = some (1080000, 400) := by decide
+
+example : angerechneteSonderzahlung 100 false true false = 100 ∧ angerechneteSonderzahlung 100 false false true = 0 ∧
+    angerechneteSonderzahlung 100 true false true = 100 ∧ angerechneteSonderzahlung 100 true true false = 0 := by decide
+
+open AustrianLawLean.Grundlagen.Wertung in
+example : ermessen182 false .nein = .ja ∧ ermessen182 true .nein = .nein ∧ ermessen182 true .offen = .offen ∧
+    ermessen182 true .ja = .ja ∧ massstabErwerbstaetigkeit true = .ausgeuebteZurZeitDesVersicherungsfalles ∧
+    massstabErwerbstaetigkeit false = .gleichartigeOderVergleichbare := by decide
 
 /-- Alle sieben festen Beträge 2026 der Kundmachung sind die Beträge 2025 mal 1,027, kaufmännisch
     auf Cent gerundet (Beträge 2025 aus den Anmerkungen zu §§ 181 und 181b). -/

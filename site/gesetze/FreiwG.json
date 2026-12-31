@@ -1,5 +1,5 @@
-{"kurz": "FreiwG", "gesetzesnummer": "20007753", "titel": "Freiwilligengesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 52,"eintraege":[
-["§ 0","NOR40254756","Norm","",[]],
+{"kurz": "FreiwG", "gesetzesnummer": "20007753", "titel": "Freiwilligengesetz", "stand": "2026-12-30", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 53,"eintraege":[
+["§ 0","NOR40282445","Norm","",[]],
 ["§ 1","NOR40254757","Paragraph","Ziele",[["g1","Abschnitt 1"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","NOR40254758","Paragraph","Förderung von freiwilligem Engagement",[]],
 ["§ 3","NOR40254759","Paragraph","Freiwilligenorganisationen",[]],
@@ -9,6 +9,7 @@
 ["§ 5","NOR40254761","Paragraph","Regelungsgegenstand",[["g1","Abschnitt 2"],["g2","Freiwilliges Sozialjahr"]]],
 ["§ 6","NOR40254762","Paragraph","Freiwilliges Sozialjahr",[]],
 ["§ 7","NOR40254763","Paragraph","Teilnehmende",[]],
+["§ 7a","NOR40282483","Paragraph","Variante Ehrenamt gem. § 12c Abs. 1 ZDG",[]],
 ["§ 8","NOR40254764","Paragraph","Träger",[]],
 ["§ 9","NOR40254765","Paragraph","Einsatzstelle",[]],
 ["§ 10","NOR40254766","Paragraph","Informationspflichten",[]],
@@ -49,6 +50,6 @@
 ["§ 43","NOR40254792","Paragraph","Verwaltung des Fonds",[]],
 ["§ 44","NOR40254793","Paragraph","Kostentragung",[]],
 ["§ 45","NOR40137476","Paragraph","",[["g1","Abschnitt 7"],["g2","Schlussbestimmungen"]]],
-["§ 46","NOR40280200","Paragraph","",[]],
+["§ 46","NOR40282482","Paragraph","",[]],
 ["§ 47","NOR40254795","Paragraph","",[]]
 ]}

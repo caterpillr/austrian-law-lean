@@ -1,0 +1,51 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000432",
+  "indizes": [
+    "53 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "Sportbeirat-Statut",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000432",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40006116",
+      "hash": "sha256:ebd1327564e3eef5c65277227ebabe55b8949c839376f9c04b03abd8c3304bdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgSportbeirat/Statut.lean"
+      ]
+    },
+    {
+      "kurz": "Sportbeirat-Statut",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000432",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40006117",
+      "hash": "sha256:689e6d12cb42f83e6fff1c52d267fa2b3867f2ad66f9c2719cc1e406bbe6cc19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgSportbeirat/Statut.lean"
+      ]
+    },
+    {
+      "kurz": "Sportbeirat-Statut",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000432",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40006110",
+      "hash": "sha256:7d78fbc0281843e330824e6b34b7226ae07b3620422cfea34cd3c0581dae14c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgSportbeirat/Statut.lean"
+      ]
+    }
+  ]
+}

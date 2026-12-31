@@ -1,0 +1,54 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001779",
+  "indizes": [
+    "6405 Fleischuntersuchung"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkFlUGV",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001779",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40035520",
+      "hash": "sha256:214e02fa2e1822c5c45dc2970327f44b6f71a3999889e84d9a474eb39aecb822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGV/Gebuehren.lean"
+      ],
+      "historisch": [
+        "LST40033521"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGV",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001779",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40035521",
+      "hash": "sha256:806a489aa6476b1bf195635da07dd8c5794150052db78d8125132fb70f7e6682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGV/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGV",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001779",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40035522",
+      "hash": "sha256:520b19fb601c1886b1aab1f2aba009dc3061b8f60e82fd71f95d05a8d48f35e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGV/Gebuehren.lean"
+      ]
+    }
+  ]
+}

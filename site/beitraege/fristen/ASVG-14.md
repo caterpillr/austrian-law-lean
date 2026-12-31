@@ -1,0 +1,4 @@
+## Arbeit
+
+| Als Kassenärztin oder Kassenarzt: die Kündigung des Kassenvertrags durch die Krankenkasse bei der Landesschiedskommission anfechten | 2 Wochen | Zugang der Kündigung | nicht sicher, früher handeln | Die Kündigung wird wirksam; Sie können sie nicht mehr anfechten. | [§ 343 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264361/NOR40264361.html) · [Modell](AustrianLawLean/ASVG/Einzelvertrag343.lean) |
+| Als Apothekerin oder Apotheker: eine Teilkündigung des Gesamtvertrags beim Schlichtungsausschuss beeinspruchen | 2 Wochen | Zugang der Kündigung | nicht sicher, früher handeln | Die Kündigung wird wirksam; Sie können sie nicht mehr anfechten. | [§ 348c ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211115/NOR40211115.html) · [Modell](AustrianLawLean/ASVG/Schiedskommissionen344.lean) |

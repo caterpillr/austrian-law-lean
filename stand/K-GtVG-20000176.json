@@ -1,0 +1,67 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000176",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GtVG",
+      "gesetzesnummer": "20000176",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40012078",
+      "hash": "sha256:45419a69c31c648a68ad3d598ecec78bf9d5d3f4a4dc5c3f5ea0cd503ff53115",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KGtVG/Vorsorge.lean",
+        "AustrianLawLean/GentechnikVorsorge/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-GtVG",
+      "gesetzesnummer": "20000176",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40012079",
+      "hash": "sha256:3829433afd0b8d285d0b586b2c87767047b5b9531626606bc789188bf0547b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KGtVG/Vorsorge.lean"
+      ]
+    },
+    {
+      "kurz": "K-GtVG",
+      "gesetzesnummer": "20000176",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40009285",
+      "hash": "sha256:fb17247e80e90fe916cc09631f5f1725354c3be5031012f8d6d2a01981619557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KGtVG/Vorsorge.lean",
+        "AustrianLawLean/GentechnikVorsorge/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-GtVG",
+      "gesetzesnummer": "20000176",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40012082",
+      "hash": "sha256:4fe2e398275f7e2adcad599188216ef335c845c2619dc1ec3a49f78611727849",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KGtVG/Vorsorge.lean"
+      ]
+    }
+  ]
+}

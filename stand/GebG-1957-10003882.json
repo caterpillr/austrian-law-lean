@@ -9,7 +9,7 @@
       "gesetzesnummer": "10003882",
       "art": "§",
       "nummer": "14",
-      "dokumentnummer": "NOR40278450",
+      "dokumentnummer": "NOR40282517",
       "dateien": [
         "AustrianLawLean/BVwAbgV/Tarif.lean",
         "AustrianLawLean/Faelle/Bundesgebuehren.lean",
@@ -19,12 +19,13 @@
         "AustrianLawLean/GebG/Reisedokumente.lean",
         "AustrianLawLean/Praxisfaelle/VerwaltungsabgabeFeldstuecke.lean"
       ],
-      "notiz": "nur Tarifpost 9 (Reisedokumente) zitiert; ab 2027-07-10 NOR40281470 mit gleichen Beträgen",
+      "notiz": "nur Tarifpost 9 (Reisedokumente) zitiert; ab 2027-07-10 NOR40282518 mit gleichen Beträgen",
       "bekannt": [
-        "NOR40281470"
+        "NOR40282518",
+        "NOR40282519"
       ],
       "historisch": [
-        "NOR40281470"
+        "NOR40282518"
       ]
     },
     {
@@ -97,10 +98,10 @@
       "gesetzesnummer": "10003882",
       "art": "§",
       "nummer": "37",
-      "dokumentnummer": "NOR40281471",
-      "hash": "sha256:f7a0fbf707ef5e2575c39cd32440ef66c9dc3a7ccddef05d905886ee2999a5ec",
+      "dokumentnummer": "NOR40282516",
+      "hash": "sha256:db161a20bc6f0fe22d2919c2e49b67369f11a76d5f5e97200df94e9cffa957e8",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/GebG/Wettgebuehr.lean"
@@ -126,10 +127,10 @@
       "gesetzesnummer": "10003882",
       "art": "§",
       "nummer": "13",
-      "dokumentnummer": "NOR40246225",
-      "hash": "sha256:f8f202d1fbc49e7034bb3f39c3d2438a40b3755720d099cb524836727624af44",
+      "dokumentnummer": "NOR40282515",
+      "hash": "sha256:4e27303b07f866202210e4bb175cb831d5dd8b2904396d44edad6d2362c93e9a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/GebG/Eingaben.lean"
       ],

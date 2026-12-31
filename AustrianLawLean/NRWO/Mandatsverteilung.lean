@@ -83,12 +83,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* Losentscheid bei exaktem Gleichstand der D'Hondt-Quotienten (§ 107 Abs 6): Das Modell bricht
-  Gleichstände deterministisch nach dem kleineren Listenindex.
-* Wiederholung bei Überhangmandaten im 1. und 2. Verfahren (§ 107 Abs 7) sowie Parteien ohne
-  Bundeswahlvorschlag (§ 106 Abs 1).
-* Verteilung der 183 Mandate auf die neun Landes- und 39 Regionalwahlkreise nach der Volkszählung
-  (§ 4 NRWO). Die Vorzugsstimmen (§§ 98, 102, 108 NRWO) stehen in `NRWO.Vorzugsstimmen`.
+* Der Losentscheid bei exaktem Gleichstand (§ 107 Abs 6), die Wiederholung bei Überhang (§ 107 Abs 7) und Parteien ohne
+  Bundeswahlvorschlag (§ 106 Abs 1) sind hier nicht gerechnet; `dhondt` bricht Gleichstände nach dem kleineren
+  Listenindex. Die ganze Rechnung mit offen gemeldetem Los steht in `NRWO.DrittesVerfahren`, die eines
+  Landeswahlkreises in `NRWO.Landeswahlkreis`.
+* Die Verteilung der 183 Mandate auf die Wahlkreise (§ 4) steht in `NRWO.Wahlkreise`, die Vorzugsstimmen (§§ 98, 102,
+  108) in `NRWO.Vorzugsstimmen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -97,28 +97,35 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.NRWO.Mandatsverteilung
 
-/-- § 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern“. -/
+/-- § 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern“.
+    @key 10001199/p1/abs1 -/
 def mitglieder : Nat := 183
 
 /-! ## Erstes und zweites Ermittlungsverfahren (§§ 96 Abs 7, 97, 100, 101) -/
 
 /-- § 96 Abs 7 NRWO: Wahlzahl im Landeswahlkreis — Gesamtsumme der gültigen Stimmen geteilt durch
-    die Mandate des Landeswahlkreises, „in jedem Fall auf die nächstfolgende ganze Zahl zu erhöhen“. -/
+    die Mandate des Landeswahlkreises, „in jedem Fall auf die nächstfolgende ganze Zahl zu erhöhen“.
+    @key 10001199/p96/abs7/satz1
+    @key 10001199/p96/abs7/satz2 -/
 def wahlzahl (gesamtStimmen mandate : Nat) : Nat :=
   gesamtStimmen / mandate + 1
 
-/-- § 97 NRWO: Mandate einer Partei im Regionalwahlkreis (1. Ermittlungsverfahren). -/
+/-- § 97 NRWO: Mandate einer Partei im Regionalwahlkreis (1. Ermittlungsverfahren).
+    @key 10001199/p97/t1 -/
 def regionalMandate (parteiStimmen w : Nat) : Nat :=
   parteiStimmen / w
 
 /-- § 100 Abs 1, § 107 Abs 2 NRWO: Erfüllt eine Partei die Eintrittsschwelle (mindestens 1
     Grundmandat in einem Regionalwahlkreis oder mindestens 4 % der bundesweit gültigen Stimmen)?
-    Exakt ganzzahlig: `4 %` heißt `gesamtStimmen ≤ 25 * parteiStimmen` (und `0 < gesamtStimmen`). -/
+    Exakt ganzzahlig: `4 %` heißt `gesamtStimmen ≤ 25 * parteiStimmen` (und `0 < gesamtStimmen`).
+    @key 10001199/p100/abs2 -/
 def ueberSperrklausel (parteiStimmen gesamtStimmen grundmandate : Nat) : Bool :=
   0 < grundmandate || (0 < gesamtStimmen && gesamtStimmen ≤ 25 * parteiStimmen)
 
 /-- § 101 NRWO: Zusätzliche Mandate einer berechtigten Partei im Landeswahlkreis
-    (2. Ermittlungsverfahren). -/
+    (2. Ermittlungsverfahren).
+    @key 10001199/p101/t1/satz1
+    @key 10001199/p101/t1/satz2 -/
 def landesRestmandate (landesParteiStimmen w ersteMandate : Nat) : Nat :=
   landesParteiStimmen / w - ersteMandate
 

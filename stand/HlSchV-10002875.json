@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "10002875",
+  "indizes": [
+    "26/04 Sonstiges Gewerblicher Rechtsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "HlSchV",
+      "gesetzesnummer": "10002875",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12034576",
+      "hash": "sha256:8f7e956bc9fbc7daa1b2e1302460f4f1f2f22bbd714bf60eb088fabce6be428e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchV",
+      "gesetzesnummer": "10002875",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12038775",
+      "hash": "sha256:7637b3e48d8400d37c6c5894e0b2614a3cce6469e58cfd2b0a660bb66e99863d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchV",
+      "gesetzesnummer": "10002875",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12034578",
+      "hash": "sha256:cf06ca271dd555d170ec3385faba24ab929ccfda8be43ae68f02f7afdbe32dcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchV",
+      "gesetzesnummer": "10002875",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12034579",
+      "hash": "sha256:9f42068f40629a75f3c3d64470b96f886da47e0368d8ff7608cf87007e34682f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchV",
+      "gesetzesnummer": "10002875",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12034580",
+      "hash": "sha256:458c8e70d13916721982e2e46df7129e550490b70b3e729913bc85e4060433db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchV",
+      "gesetzesnummer": "10002875",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12038776",
+      "hash": "sha256:2333997a87da9fd72dafc75a5401d5d1665d93d8870ddb5ba32e1ebb12dba6b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    }
+  ]
+}

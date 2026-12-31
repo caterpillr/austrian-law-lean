@@ -1,0 +1,2 @@
+## Arbeitslos, Studium, Kind und Pflege
+| Unterhaltsvorschuss verlängern (Weitergewährung) beantragen | 3 Monate | Ablauf des Monats, für den der letzte Vorschuss gezahlt wird | nicht sicher, früher handeln | Die Weitergewährung gibt es nicht; ein neuer Antrag wirkt erst ab seinem Monat | [§ 18 UVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108921/NOR40108921.html) · [Modell](AustrianLawLean/UVG/Hoehe.lean) |

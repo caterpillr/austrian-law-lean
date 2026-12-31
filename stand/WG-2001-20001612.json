@@ -16,7 +16,10 @@
       "dateien": [
         "AustrianLawLean/WG/Wehrpflicht.lean"
       ],
-      "notiz": "Abs 1 und 3 zitiert"
+      "notiz": "Abs 1 und 3 zitiert",
+      "bekannt": [
+        "NOR40282376"
+      ]
     },
     {
       "kurz": "WG 2001",
@@ -30,7 +33,10 @@
       "dateien": [
         "AustrianLawLean/WG/Wehrpflicht.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "nur Abs 1 zitiert",
+      "bekannt": [
+        "NOR40282377"
+      ]
     },
     {
       "kurz": "WG 2001",
@@ -42,7 +48,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/WG/Grundwehrdienst.lean",
         "AustrianLawLean/WG/Wehrpflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40282378"
       ]
     },
     {
@@ -86,6 +96,97 @@
         "AustrianLawLean/WG/Aufschub.lean"
       ],
       "notiz": "Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40262471",
+      "hash": "sha256:2bdcc3328d4d9c93e783450db9a8ba1166d7d9bd8200f6f87c945fea90dcc9c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Grundwehrdienst.lean"
+      ],
+      "bekannt": [
+        "NOR40282379"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40218186",
+      "hash": "sha256:e97962d78630d18e9ed86486e7d5de1e0aee409fc1d54003d653fd4c7e77b818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Grundwehrdienst.lean"
+      ],
+      "bekannt": [
+        "NOR40282380"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40262475",
+      "hash": "sha256:f8900c962c2fbfccd9b27b92051ed1fd8ab93b40082f38e8b740dbc8c1b3189e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Grundwehrdienst.lean"
+      ],
+      "bekannt": [
+        "NOR40282385"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40262479",
+      "hash": "sha256:70ae2505617e1446c4ee1a7e5f5cd5841cc7d26a7997fa1804fde7ae8a9acc5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Grundwehrdienst.lean",
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40282388"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40032920",
+      "hash": "sha256:86ab16d0bda1262ccde575b2112629f9c072d7c1fd45552439df080f59af4b5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40155284",
+      "hash": "sha256:ff66a79659232c7354d9f5e2cd046599fe059813b127e4764bd3745142bcf0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ]
     }
   ]
 }

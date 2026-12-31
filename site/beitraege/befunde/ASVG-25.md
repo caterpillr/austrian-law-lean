@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Die Grundlage von Rehabilitations- und Wiedereingliederungsgeld wird in Österreich 2026, 2027 und 2028 nicht an die Teuerung angepasst.** Die jährliche Anpassung zum 1. Jänner ist für diese Jahre ausgesetzt, auch dort, wo eine Satzung sie für das Krankengeld vorsieht (§§ 108i, 810 Abs 5 und 824 Abs 3 ASVG).
+- **Eine Hautkrankheit von der Arbeit ist in Österreich nach der Liste der Berufskrankheiten erst dann eine, wenn Sie die schädigende Tätigkeit deshalb aufgeben müssen und auch aufgegeben haben.** Keine Aufgabe braucht es, wenn sie Teil einer Allgemeinerkrankung durch einen in den Körper aufgenommenen Stoff der Liste ist; beim allergischen Asthma gibt es diese Ausnahme nicht (Anlage 1 Nr 1.6 und 2.1 ASVG).

@@ -31,8 +31,8 @@ open GSpG.Begriffe in
     **Antwort:** Ja, nach § 4 Abs 6 GSpG fällt ein Kartenturnier zum bloßen Zeitvertreib aus dem
     Glücksspielmonopol, wenn der Einsatz höchstens 10 Euro beträgt, höchstens 100 Spieler teilnehmen, die
     Gewinne die Einsätze nicht übersteigen, es im Gastgewerbe höchstens einmal im Quartal stattfindet und
-    am selben Ort höchstens eines im Monat. Die Anzeige beim Finanzamt ist eine eigene Pflicht (nicht
-    modelliert). -/
+    am selben Ort höchstens eines im Monat. Die Anzeige bei der Glücksspielaufsichtsbehörde (Finanzamt
+    Österreich) ist eine eigene Pflicht (nicht modelliert). -/
 theorem kartenturnier_im_gasthaus :
     kartenturnier.einordnung = .vomMonopolAusgenommen .kartenturnier := by
   decide

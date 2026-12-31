@@ -49,13 +49,12 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 
 ## Nicht modelliert
 
-* Wechselwild (§ 65), ausgebrochenes Schalenwild (§ 66: Abschusspflicht, keine Ersatzregel), Rückgriff (§ 67).
+* Wechselwild (§ 65), Rückgriff (§ 67); ausgebrochenes Schalenwild (§ 66) steht in `StmkJagdG.Schadensverfahren`.
 * § 63 Abs 1 Satz 5 (Ausschaufeln bei Schnee), letzter Satz (Verletzungsgefahr der Vorkehrungen) und Abs 2
-  (ortsübliches Einfrieden intensiver Kulturen: keine genannte Rechtsfolge), Vorkehrungen gegen Wildschäden (§ 62), darunter der Ausschluss des
-  Ersatzes nach § 62 Abs 4, wenn der Zweck angeordneter Vorkehrungen durch ein Verschulden der oder des Geschädigten vereitelt
-  worden ist: `haftet` prüft das nicht.
-* Schadensermittlung (§§ 68, 69), Schiedsrichter (§ 70), Besichtigung und ihre Fristen (§ 71 Abs 2 Satz 2 bis 5, Abs 3), Kosten
-  (§ 71 Abs 4 letzte Sätze), einstweilige Verfügung (§ 73).
+  (ortsübliches Einfrieden intensiver Kulturen: keine genannte Rechtsfolge). Die Vorkehrungen des § 62 stehen in
+  `StmkJagdG.Vorkehrungen`; den Ausschluss nach § 62 Abs 4 prüft `haftet` nicht.
+* Schadensermittlung im Wald (§ 69), Schiedsrichter (§ 70), § 71 Abs 3; Ernteverlust (§ 68), Besichtigung, Bezahlung,
+  Kosten (§ 71 Abs 2 und 4) und einstweilige Verfügung (§ 73) stehen in `StmkJagdG.Schadensverfahren`.
 * `haftet` prüft die Vorkehrungen nach § 63 nicht („nur dann zu ersetzen“): `baumschutzGenuegt` und `zaunGenuegt` stehen für
   sich.
 * Unterbrechung und Hemmung der Verjährung nach § 72; welche Fassung für einen Schaden gilt, ist nach dem Tag des Schadens

@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20001632",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Südtirol-Studienförderung",
+      "gesetzesnummer": "20001632",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40024892",
+      "hash": "sha256:a564d4909d557dae92ef064a5067f9740bf2f880e835f1eb8948217fc1064d52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001583",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg Grenzwerte",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001583",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030108",
+      "hash": "sha256:55ac1e6354556bf7b6dcbdfdb9c8a7490dee769961f025ac200837dbb1d33179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgBezGrenz/Beitragsgrenzen.lean"
+      ],
+      "ausser_kraft": "2026-12-31",
+      "notiz": "Grenzwerte 2026 (gilt 1. 1. bis 31. 12. 2026; RIS: aufgehoben durch LGBl. Nr. 145/2026)"
+    }
+  ]
+}

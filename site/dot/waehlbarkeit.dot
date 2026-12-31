@@ -1,0 +1,29 @@
+digraph "Darf ich für den Nationalrat kandidieren?\nUnsicher bei einer Frage? Fragen Sie die Wahlbehörde." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf ich für den Nationalrat kandidieren?\nUnsicher bei einer Frage? Fragen Sie die Wahlbehörde."; labelloc=t; fontname="Helvetica";
+  "k-staat" [label="Sind Sie am Stichtag (82 Tage vor\nder Wahl) österreichische\nStaatsbürgerin oder Staatsbürger?", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind Sie am Stichtag (82 Tage vor der Wahl) österreichische Staatsbürgerin oder Staatsbürger?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#dbe9f7"];
+  "k-18" [label="Sind Sie spätestens am\nWahltag 18 Jahre alt?", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind Sie spätestens am Wahltag 18 Jahre alt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#f2f2f2"];
+  "k-wahlrecht" [label="Sind Sie vom Wahlrecht\nausgeschlossen? (§ 22)", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind Sie vom Wahlrecht ausgeschlossen? (§ 22)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40129345/NOR40129345.html", fillcolor="#f2f2f2"];
+  "k-waehlbarkeit" [label="Wurden Sie wegen einer vorsätzlichen,\nvon Amts wegen verfolgten Tat\nrechtskräftig verurteilt zu mehr als\n6 Monaten unbedingter oder mehr als\n1 Jahr bedingter Haft (bei\nKorruption: mehr als 6 Monate)?", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Wurden Sie wegen einer vorsätzlichen, von Amts wegen verfolgten Tat rechtskräftig verurteilt zu mehr als 6 Monaten unbedingter oder mehr als 1 Jahr bedingter Haft (bei Korruption: mehr als 6 Monate)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#f2f2f2"];
+  "k-folgen" [label="Sind die Rechtsfolgen ausgeschlossen,\nerloschen oder nachgesehen (etwa bei\nmanchen Jugendstraftaten)? (§ 41 Abs 2)", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind die Rechtsfolgen ausgeschlossen, erloschen oder nachgesehen (etwa bei manchen Jugendstraftaten)? (§ 41 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#f2f2f2"];
+  "k-frist" [label="Sind seit dem Ende der Strafe samt\nvorbeugender Maßnahmen schon mehr als\n6 Monate vergangen? (Ganz bedingt\noder nur durch Vorhaft verbüßt: seit\nder Rechtskraft.)", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Sind seit dem Ende der Strafe samt vorbeugender Maßnahmen schon mehr als 6 Monate vergangen? (Ganz bedingt oder nur durch Vorhaft verbüßt: seit der Rechtskraft.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#f2f2f2"];
+  "kb-staat" [label="Nein. Wählbar sind nur\nÖsterreicherinnen und\nÖsterreicher.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein. Wählbar sind nur Österreicherinnen und Österreicher.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-jung" [label="Nein. Sie sind am Wahltag\nnoch nicht 18.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein. Sie sind am Wahltag noch nicht 18.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-wahlrecht" [label="Nein. Wer nicht wählen darf,\nkann auch nicht gewählt werden.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein. Wer nicht wählen darf, kann auch nicht gewählt werden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188240/NOR40188240.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-waehlbarkeit" [label="Nein, Sie sind nicht wählbar.\nWählen dürfen Sie aber.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Nein, Sie sind nicht wählbar. Wählen dürfen Sie aber.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "kb-ja" [label="Ja. Eine Partei muss Sie\nauf ihren Wahlvorschlag setzen,\nund Sie müssen zustimmen.", URL="docs/AustrianLawLean/NRWO/DiagrammWahlrecht.html#AustrianLawLean.NRWO.DiagrammWahlrecht.kandidieren_baum_wie_modell", tooltip="Ja. Eine Partei muss Sie auf ihren Wahlvorschlag setzen, und Sie müssen zustimmen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254279/NOR40254279.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-staat" -> "k-18" [label="ja"];
+  "k-staat" -> "kb-staat" [label="nein"];
+  "k-18" -> "k-wahlrecht" [label="ja"];
+  "k-18" -> "kb-jung" [label="nein"];
+  "k-wahlrecht" -> "kb-wahlrecht" [label="ja"];
+  "k-wahlrecht" -> "k-waehlbarkeit" [label="nein"];
+  "k-waehlbarkeit" -> "k-folgen" [label="ja"];
+  "k-waehlbarkeit" -> "kb-ja" [label="nein"];
+  "k-folgen" -> "kb-ja" [label="ja"];
+  "k-folgen" -> "k-frist" [label="nein"];
+  "k-frist" -> "kb-ja" [label="ja"];
+  "k-frist" -> "kb-waehlbarkeit" [label="nein"];
+}

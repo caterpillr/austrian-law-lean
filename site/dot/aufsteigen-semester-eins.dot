@@ -1,0 +1,13 @@
+digraph "Bild 3b: Ein betroffenes Fach\nUnsicher? In der Schule fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3b: Ein betroffenes Fach\nUnsicher? In der Schule fragen."; labelloc=t; fontname="Helvetica";
+  "fach1" [label="Kommt das Fach in\neiner höheren Stufe\nvor, und war es in der\nvorigen Schulstufe\nbeurteilt und positiv?", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Kommt das Fach in einer höheren Stufe vor, und war es in der vorigen Schulstufe beurteilt und positiv?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#dbe9f7"];
+  "k-s-eins" [label="Sie dürfen aufsteigen.", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Sie dürfen aufsteigen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-nein" [label="Mit diesem Stand\nnicht. Semesterprüfung\nablegen (Bild 4): Eine\nneue Note zählt.\nWiderspruch binnen 5\nTagen (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Mit diesem Stand nicht. Semesterprüfung ablegen (Bild 4): Eine neue Note zählt. Widerspruch binnen 5 Tagen (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-offen" [label="Offen: Zählen Sie in\nbeiden\nSemesterzeugnissen\nnach oder fragen Sie\nin der Schule.\nWiderspruchsfrist: 5\nTage (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Offen: Zählen Sie in beiden Semesterzeugnissen nach oder fragen Sie in der Schule. Widerspruchsfrist: 5 Tage (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "fach1" -> "k-s-eins" [label="ja"];
+  "fach1" -> "k-s-nein" [label="nein"];
+  "fach1" -> "k-s-offen" [label="unklar"];
+}

@@ -1,0 +1,121 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000097",
+  "indizes": [
+    "25 Staatsbürgerschafts-, Stiftungs- und Fondswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40014798",
+      "hash": "sha256:6a0c464f5e380bee49e9ce660d898fbdebc5f7ce8296f24ca78bf7f24a89b09b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12000913",
+      "hash": "sha256:42dc1ab0ae6991512006822e3ccd374994c2b2bff768033a6731c97585faabaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40014799",
+      "hash": "sha256:8900f174e91e1eb26954a26a01c70ca4334ea5ab528e9dd5d3fe7bf42467af99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT12000918",
+      "hash": "sha256:87899803ca4b50891d98846de6b4e682fd00dac3eb834637e49b1efa1675e008",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT12000919",
+      "hash": "sha256:b453c0e9b971f0ae53bb597d1fb82ffec8a72dcbd93d9c30b6f4e031ef84a031",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT12000916",
+      "hash": "sha256:b7d883f217152f062e72275218fac11ff8dec551f86ebb35b84cc4140a2ca44b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT12000917",
+      "hash": "sha256:c270f19cbc0385fd0ffd00d20521e9bf205d83add808cef7035de2b2d4c17099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT12000934",
+      "hash": "sha256:10363ceabebd35e53895864a32be43c8dbc3212833da9b695e95a9ccb344464b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    }
+  ]
+}

@@ -348,13 +348,18 @@ class TestRegisterKonsistenz(unittest.TestCase):
         erwartete_ids = [
             "bmf-findok/estr-2000/rz-2518b",
             "bmf-findok/estr-2000/rz-3711",
+            "bmf-findok/estr-2000/rz-3809",
             "bmf-findok/estr-2000/rz-4102",
             "bmf-findok/estr-2000/rz-4139k",
+            "bmf-findok/estr-2000/rz-4139l",
+            "bmf-findok/estr-2000/rz-430c",
+            "bmf-findok/estr-2000/rz-5254c",
             "bmf-findok/estr-2000/rz-6103",
             "bmf-findok/estr-2000/rz-6103e",
             "bmf-findok/estr-2000/rz-6153",
             "bmf-findok/estr-2000/rz-6156",
             "bmf-findok/estr-2000/rz-6178ab",
+            "bmf-findok/estr-2000/rz-6220",
             "bmf-findok/estr-2000/rz-6223",
             "bmf-findok/estr-2000/rz-6225a",
             "bmf-findok/estr-2000/rz-6225b",
@@ -371,6 +376,7 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-6668",
             "bmf-findok/estr-2000/rz-6682",
             "bmf-findok/estr-2000/rz-684",
+            "bmf-findok/estr-2000/rz-7561",
             "bmf-findok/estr-2000/rz-7703",
             "bmf-findok/estr-2000/rz-7709d",
             "bmf-findok/estr-2000/rz-7751",
@@ -405,6 +411,7 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/lrl-2012/rz-77",
             "bmf-findok/lrl-2012/rz-90a",
             "bmf-findok/lstr-2002/rz-1057",
+            "bmf-findok/lstr-2002/rz-1173",
             "bmf-findok/lstr-2002/rz-250",
             "bmf-findok/lstr-2002/rz-320",
             "bmf-findok/lstr-2002/rz-589",
@@ -413,9 +420,11 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/lstr-2002/rz-767",
             "bmf-findok/lstr-2002/rz-767a",
             "bmf-findok/lstr-2002/rz-769",
+            "bmf-findok/lstr-2002/rz-810a",
             "bmf-findok/lstr-2002/rz-811a",
             "bmf-findok/lstr-2002/rz-811e",
             "bmf-findok/lstr-2002/rz-835",
+            "bmf-findok/lstr-2002/rz-852",
             "bmf-findok/lstr-2002/rz-873",
             "bmf-findok/lstr-2002/rz-912",
             "bmf-findok/pv-erlass/rz-14",
@@ -1373,14 +1382,14 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 113)
+        self.assertEqual(len(register["bmf-findok"]), 122)
 
         # Gruppen-Übersichtstabelle
         self.assertIn('<a class="entry-card" href="richtlinien/bmf.html"><b>BMF-Richtlinien (Findok) →</b>', uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("113 Stellen aus 13 Richtlinien", uebersicht_md)
-        self.assertIn("2026-12-23", uebersicht_md)
+        self.assertIn("122 Stellen aus 13 Richtlinien", uebersicht_md)
+        self.assertIn("2026-12-30", uebersicht_md)
 
         # Text der Seite und die Zellen ihrer Tabellen (die Stellentabelle geht als Einschub an Astro)
         nach_url = {s["rel_url"]: s["md"] + "".join(z for e in s.get("einschuebe", []) for zeile in e["tabelle"]["zeilen"]

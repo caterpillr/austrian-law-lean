@@ -1,0 +1,195 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000091",
+  "indizes": [
+    "7810 Starkstromwege"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40024603",
+      "hash": "sha256:bd1106b6284e8a41a80e31bf8f4c4505fb34ce548be76833d903fa6d2e87be1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG12001598",
+      "hash": "sha256:1c1c4d3ec6041b954c7ea79b7255f539ee727edbd21c6e06c1ce0f8aa8f33804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12001601",
+      "hash": "sha256:346414a4ff3c43ceae0b10ab1be3c1ed3e9edfc214fc36d25ab6e07943f7c134",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40022440",
+      "hash": "sha256:5e49ae382d77f8729e21626aa5cf9341db961d4391fcfce85bbec1185da39ebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ],
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40022356",
+        "LBG40023135"
+      ]
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG12001604",
+      "hash": "sha256:d4cd34efb66fbe9091776165e8548fede36e25d28d2010a0dd7976850d16a5f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG12001606",
+      "hash": "sha256:555173413cb8e210c58ef10f25916792144f833f80bf4aaee6501b2beff87b6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG12001607",
+      "hash": "sha256:e3e2398382907a35ed9d95ef920ee43917e7b64620e71b7fef9a0265bc171a4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG12001608",
+      "hash": "sha256:46d6fa1d2818fe2a879a8e28fbb4345cf11094bf50cb2fffdac9e540441e9b2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG12001610",
+      "hash": "sha256:8fccaa93d55839e38a075a922a1a571ebdffaebcdb5d34a028ccc06a950371ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG12001611",
+      "hash": "sha256:2702582117df33c051358d736c857b2f540ef5de77e686e4f1b324f4904a6841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG12001612",
+      "hash": "sha256:380563d36d0e395999fd9d90fb831ef0c67d7aa54f3d9639c66f7a2b191fd7d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40015488",
+      "hash": "sha256:8158eae90b1fb8a51f2e7800aaacfceda384933694f5b41be74bbe1e9a0dddc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldStWG",
+      "gesetzesnummer": "10000091",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40015490",
+      "hash": "sha256:9b5509e69a251e3ad87d8c2d87c218e653af10020808845d15b5ba6028ec1e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Strafen.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

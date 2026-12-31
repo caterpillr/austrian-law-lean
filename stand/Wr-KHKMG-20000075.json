@@ -1,0 +1,65 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000075",
+  "indizes": [
+    "10/20 Brand- und Katastrophenschutz, Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40001627",
+      "hash": "sha256:574b8bd7aa7745d5dbb8f77d6956986f4f007a151418a47b3176e01e88cab7e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40001628",
+      "hash": "sha256:d85f5e65ffd276825f034afe3d52a2154af638d424d007381160dda0471d4278",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40001629",
+      "hash": "sha256:4d68f9bd8e7119e157dc68beccf4b4c816907df870dcfff3bc90f5f8d3765808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40014917",
+      "hash": "sha256:56d8aa37349b87cb010cb0ca4f094a0f4500bcfa55ba5f966e87322ce895363d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Strafen.lean"
+      ]
+    }
+  ]
+}

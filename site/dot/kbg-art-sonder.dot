@@ -1,0 +1,11 @@
+digraph "Sonderleistung: Grenze" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sonderleistung: Grenze"; labelloc=t; fontname="Helvetica";
+  "g8b" [label="Einkünfte beim Bezug\nhöchstens 8 600 € im Jahr?\n(Gehalt × 1,3)", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.sonderleistungZusteht", tooltip="Einkünfte beim Bezug höchstens 8 600 € im Jahr? (Gehalt × 1,3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269657/NOR40269657.html", fillcolor="#dbe9f7"];
+  "w-sonder" [label="Nicht 80 Prozent, aber auf Antrag\nSonderleistung 41,14 € am Tag (zählt\nbeim eigenen Unterhalt). Mit dem Konto\nvergleichen: dort bis 18 000 € und\nlängere Dauer. Bei Ablehnung: klagen,\nsiehe Bild zum Bescheid.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.sonderleistungZusteht", tooltip="Nicht 80 Prozent, aber auf Antrag Sonderleistung 41,14 € am Tag (zählt beim eigenen Unterhalt). Mit dem Konto vergleichen: dort bis 18 000 € und längere Dauer. Bei Ablehnung: klagen, siehe Bild zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269657/NOR40269657.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-sonderk" [label="Sonderleistung 41,14 € am Tag möglich,\naber gekürzt um den Betrag über\n8 600 € im Jahr. Mit dem Konto\nvergleichen (Grenze 18 000 €).\nVorher genau rechnen.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.kuerzung8a", tooltip="Sonderleistung 41,14 € am Tag möglich, aber gekürzt um den Betrag über 8 600 € im Jahr. Mit dem Konto vergleichen (Grenze 18 000 €). Vorher genau rechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269657/NOR40269657.html", fillcolor="#d0d0d0", peripheries=2];
+  "g8b" -> "w-sonder" [label="ja"];
+  "g8b" -> "w-sonderk" [label="nein"];
+}

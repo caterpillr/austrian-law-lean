@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "20001413",
+  "indizes": [
+    "16/02 Rundfunk"
+  ],
+  "normen": [
+    {
+      "kurz": "FernsehExklG",
+      "gesetzesnummer": "20001413",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40119606",
+      "hash": "sha256:856c2512964fef23e4f9442ee0dc795b825f2e740504ce12c3aaefef0fc8a292",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FernsehExklG/Exklusivrechte.lean"
+      ]
+    },
+    {
+      "kurz": "FernsehExklG",
+      "gesetzesnummer": "20001413",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40254988",
+      "hash": "sha256:3e5a32b05105f37d5a536b7cba8a9a12bad8241e5eeab4ecb3266a4b15d013df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FernsehExklG/Exklusivrechte.lean"
+      ]
+    },
+    {
+      "kurz": "FernsehExklG",
+      "gesetzesnummer": "20001413",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40019564",
+      "hash": "sha256:604f0ba38784e3d4ac0c0d883316994ec8b6091226a267a34179364ddab5a280",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FernsehExklG/Exklusivrechte.lean"
+      ]
+    },
+    {
+      "kurz": "FernsehExklG",
+      "gesetzesnummer": "20001413",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40119608",
+      "hash": "sha256:b73d0207d32b0fac648ce2e93d616d6fd8f52d3b062a1dbb1ee571b7a838d86e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FernsehExklG/Exklusivrechte.lean"
+      ]
+    },
+    {
+      "kurz": "FernsehExklG",
+      "gesetzesnummer": "20001413",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40119615",
+      "hash": "sha256:df697d30fc72770a8431df2c3f6922301862d128b0b297c8eb1de1834e75e259",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FernsehExklG/Exklusivrechte.lean"
+      ]
+    },
+    {
+      "kurz": "FernsehExklG",
+      "gesetzesnummer": "20001413",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254989",
+      "hash": "sha256:c0bbe12f5ed4af3f6aad6b0d7691d5ebae860171c1822477d1a06d4a4766fbce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/FernsehExklG/Exklusivrechte.lean"
+      ]
+    }
+  ]
+}

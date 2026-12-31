@@ -1,0 +1,16 @@
+digraph "Darf ich mit dem ausländischen Kennzeichen fahren?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf ich mit dem ausländischen Kennzeichen fahren?"; labelloc=t; fontname="Helvetica";
+  "wohnsitz" [label="Haben Sie (oder Ihre\nFirma) den Hauptwohnsitz\noder Sitz in Österreich?", URL="docs/AustrianLawLean/KFG/AuslaendischesKennzeichen.html#AustrianLawLean.KFG.AuslaendischesKennzeichen.standortHier", tooltip="Haben Sie (oder Ihre Firma) den Hauptwohnsitz oder Sitz in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277038/NOR40277038.html", fillcolor="#dbe9f7"];
+  "beweis" [label="Können Sie beweisen,\ndass das Auto dauernd\nim Ausland steht?", URL="docs/AustrianLawLean/KFG/AuslaendischesKennzeichen.html#AustrianLawLean.KFG.AuslaendischesKennzeichen.standortHier", tooltip="Können Sie beweisen, dass das Auto dauernd im Ausland steht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277038/NOR40277038.html", fillcolor="#f2f2f2"];
+  "k-offen" [label="Offen: Höchstens ein Jahr\nab Einreise, mit Ver-\nsicherung und Unter-\nscheidungszeichen. Im\nZweifel bei der Behörde\nfragen.", URL="docs/AustrianLawLean/KFG/AuslaendischesKennzeichen.html#AustrianLawLean.KFG.AuslaendischesKennzeichen.standortHier", tooltip="Offen: Höchstens ein Jahr ab Einreise, mit Ver- sicherung und Unter- scheidungszeichen. Im Zweifel bei der Behörde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-monat" [label="Nur ein Monat ab der\nersten Einreise (Ausreise\nunterbricht nicht); zweiter\nMonat nur, wenn Anmelden\nnicht möglich war. Danach\nSchein und Tafeln bei der\nBehörde abgeben.", URL="docs/AustrianLawLean/KFG/AuslaendischesKennzeichen.html#AustrianLawLean.KFG.AuslaendischesKennzeichen.standortHier", tooltip="Nur ein Monat ab der ersten Einreise (Ausreise unterbricht nicht); zweiter Monat nur, wenn Anmelden nicht möglich war. Danach Schein und Tafeln bei der Behörde abgeben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277038/NOR40277038.html", fillcolor="#d0d0d0", peripheries=2];
+  "wohnsitz" -> "beweis" [label="ja"];
+  "beweis" -> "k-offen" [label="ja"];
+  "beweis" -> "k-monat" [label="nein"];
+  "beweis" -> "k-monat" [label="unklar"];
+  "wohnsitz" -> "k-offen" [label="nein"];
+  "wohnsitz" -> "k-monat" [label="unklar"];
+}

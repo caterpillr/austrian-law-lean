@@ -28,6 +28,7 @@ Zitate:
   Unrichtigkeit stützt.“
 * **§ 299 Abs 2 BAO:** „Mit dem aufhebenden Bescheid ist der den aufgehobenen Bescheid ersetzende Bescheid zu
   verbinden.“ „Dies gilt nur, wenn dieselbe Abgabenbehörde zur Erlassung beider Bescheide zuständig ist.“
+* **§ 299 Abs 2a BAO** (BGBl. I Nr. 129/2026 (§ 323 Abs 93 BAO), ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 20): *Unabhängig von der tatsächlichen Reihenfolge der Bekanntgabe gilt der aufhebende Bescheid als gleichzeitig mit jenem Bescheid zugestellt, der den aufgehobenen Bescheid ersetzt, wenn der Behördenwille in der gleichzeitigen Erlassung der beiden Bescheide gelegen ist und eine gleichzeitige Zustellung wegen Umständen, die ihre Ursache in der Zustellung der Bescheide haben, nicht möglich war.* *Für den Lauf von Fristen ist der Zeitpunkt der tatsächlichen Bekanntgabe des später bekanntgegebenen Bescheids maßgeblich.*
 * **§ 299 Abs 3 BAO:** „Durch die Aufhebung des aufhebenden Bescheides (Abs. 1) tritt das Verfahren in die Lage zurück, in
   der es sich vor der Aufhebung (Abs. 1) befunden hat.“
 * **§ 299a BAO:** „Für Landes- und Gemeindeabgaben gilt Folgendes: Abgabenbehörden im Sinn des § 299 im Anwendungsbereich
@@ -239,6 +240,24 @@ inductive Stand where
 /-- § 299 Abs 1: die Aufhebung. -/
 def aufheben : Stand → Stand
   | _ => .aufgehoben
+
+/-- § 299 Abs 2a (ab 2027) und § 307 Abs 2 (ab 2027): Ab welchem Tag laufen die Fristen, wenn zwei Bescheide gleichzeitig
+    erlassen werden sollten, aber aus Gründen der Zustellung nicht gleichzeitig zugestellt wurden? Ab der tatsächlichen
+    Bekanntgabe des später bekanntgegebenen Bescheids. `none`: Die Fiktion greift nicht (vor 2027 gibt es sie nicht; nach
+    dem 1. Jänner 2027 nur bei Behördenwille und zustellbedingter Unmöglichkeit). Lesart: Es zählt der Tag der späteren
+    Bekanntgabe; eine Übergangsregel nennt das Gesetz nicht. -/
+def fristlaufGleichzeitig (behoerdenwille gleichzeitigUnmoeglichWegenZustellung : Bool) (spaeter : Datum)
+    (erste zweite : Tag) : Option Tag :=
+  if spaeter.jahr < 2027 then none
+  else if behoerdenwille && gleichzeitigUnmoeglichWegenZustellung then some (Nat.max erste zweite)
+  else none
+
+/-- Ab 2027 läuft die Frist ab der späteren Bekanntgabe, gleich in welcher Reihenfolge; ohne eine der beiden Bedingungen
+    und vor 2027 sagt die Regel nichts. -/
+theorem fristlauf_gleichzeitig_beispiele :
+    fristlaufGleichzeitig true true ⟨2027, 1, 1⟩ 10 12 = some 12 ∧ fristlaufGleichzeitig true true ⟨2027, 1, 1⟩ 12 10 = some 12 ∧
+    fristlaufGleichzeitig false true ⟨2027, 1, 1⟩ 10 12 = none ∧ fristlaufGleichzeitig true false ⟨2027, 1, 1⟩ 10 12 = none ∧
+    fristlaufGleichzeitig true true ⟨2026, 12, 31⟩ 10 12 = none := by decide
 
 /-- § 299 Abs 3: Aufhebung des aufhebenden Bescheids: zurück in die Lage vor der Aufhebung. Stand der Bescheid
     ohne Aufhebung, ändert sich nichts.

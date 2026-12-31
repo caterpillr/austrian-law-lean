@@ -1,0 +1,2 @@
+## Arbeit
+| Als Gutsangestellte vom Dienstgeber gekündigt: Mindestabstand bis zum Ende des Dienstverhältnisses (ab 2 Dienstjahren 2 Monate, ab 5 Jahren 3, ab 15 Jahren 4, ab 25 Jahren 5; der Termin ist das Ende eines Kalendervierteljahres, bei Vereinbarung auch der 15. oder der Monatsletzte) | 6 Wochen, höchstens 5 Monate | rückwärts vom Kündigungstermin | hier nicht geprüft, früher handeln | Die Frist ist nicht eingehalten | [§ 17 GutsAngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198612/NOR40198612.html) · [Modell](AustrianLawLean/GutsAG/Kuendigung.lean) |

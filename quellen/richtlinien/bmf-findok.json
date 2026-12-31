@@ -73,6 +73,42 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-3809",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "3809",
+      "kapitel": "9.2.2.3 Ermittlung des Investitionshöchstbetrages"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "a0eebe8d-1e4a-4039-8f91-beb3ca0b2c4d"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a0eebe8d-1e4a-4039-8f91-beb3ca0b2c4d#RZ_3809",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0ccfb5997050d4faf519a83f63142f8d5cbc0f5b2fb1bbdd69752c2e19778f07",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Investitionsfreibetrag kann - ungeachtet des anzuwendenden Prozentsatzes (siehe Rz 3806) - insgesamt höchstens von Anschaffungs- oder Herstellungskosten in Höhe von 1.000.000 Euro im Wirtschaftsjahr geltend gemacht werden (Investitionshöchstbetrag). Umfasst das Wirtschaftsjahr nicht zwölf Monate, ist für jeden angefangenen Monat ein Zwölftel des Höchstbetrages anzusetzen (§ 11 Abs. 1 Z 2 EStG 1988), dh. im Fall eines Rumpfwirtschaftsjahres ist der Betrag entsprechend zu aliquotieren (für jeden angefangenen Monat ein Zwölftel). Zu den Auswirkungen von Umgründungen mit abweichenden Stichtagen auf den Investitionshöchstbetrag siehe näher UmgrStR 2002 Rz 123. Zur Aliquotierung des Höchstbetrages im Zusammenhang mit der befristeten Erhöhung des Investitionsfreibetrages (§ 124b Z 480 EStG 1988) siehe Rz 3832.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Gewinnfreibetrag.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-4102",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -142,6 +178,114 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Pauschalierung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-4139l",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "4139l",
+      "kapitel": "11.2.3.2 Betriebsausgaben"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "7e49571f-7316-4f9f-859c-c6477ee6bcbb"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7e49571f-7316-4f9f-859c-c6477ee6bcbb#RZ_4139l",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:5eab6d3b998a785245a5c754e18c611b1c3e52828eced45c0b0cc8b256ce7fbd",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Welche Betriebe Dienstleistungsbetriebe sind, ergibt sich aus § 1 Abs. 1 Dienstleistungsbetriebe-Verordnung - DLB-V, BGBl. II Nr. 615/2020 idF BGBl. II Nr. 300/2025. Bei Inanspruchnahme der Pauschalierung für einen Dienstleistungsbetrieb ist in der Steuererklärung die für den Betrieb maßgebende Branchenkennzahl anzuführen. Eine unterrichtende Tätigkeit als Vortragender ist nach der genannten Verordnung als \"Unterricht (außerhalb Schulen und Kindergärten)\" - Branchenkennzahl 855 - zu qualifizieren (zB Vortragender an einer Universität oder Fachhochschule mit selbständigen Einkünften). Eine Tätigkeit als Arzt mit Sonderklassengebühren fällt unter die Branchenkennzahl 869 \"Dienstleistungen im Gesundheitswesen, anderweitig nicht genannt\". Bei einem Betrieb, der branchenbezogen nicht ausschließlich § 1 der VO zuzuordnen ist, muss aus den Aufzeichnungen klar erkennbar sein, für welche Tätigkeiten der Pauschalsatz von 20% oder der Pauschalsatz von 45% maßgeblich ist. Für die Anwendung des einheitlichen Pauschalsatzes von 20% oder 45% ist die Tätigkeit maßgebend, aus der die höheren Betriebseinnahmen stammen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Pauschalierung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-430c",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "430c",
+      "kapitel": "4.1.6.2.2 Gewinnermittlung nach § 5 EStG 1988 idF StruktAnpG 2006 ab 2007"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "3b075265-5ce8-44a7-a729-99bec45dc584"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3b075265-5ce8-44a7-a729-99bec45dc584#RZ_430c",
+    "abgerufen": "2026-12-30",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:1b3393a5648e9d77b2eebdc3d0c2f3babf04bbb4377c5a494853bbde1e123587",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Fortführungsoption ist für das Jahr auszuüben, in dem das Wirtschaftsjahr endet, für das erstmals die Pflicht zur Gewinnermittlung nach § 5 EStG 1988 wegfällt. Der Entfall der Rechnungslegungspflicht kann sich - zB auf Grund einer Wiederaufnahme des Verfahrens im Rahmen einer abgabenbehördlichen Prüfung - auch erst nach Einreichung einer Steuererklärung ergeben. Für die Ausübung der Fortführungsoption in der Steuererklärung gilt die allgemeine Regelung über die Ausübung von Besteuerungswahlrechten und Anträgen gemäß § 39 Abs. 4 EStG 1988. Daher kann sie nach Maßgabe der allgemeinen verfahrensrechtlichen Vorschriften der BAO auch nach erstmaligem Eintritt der Rechtskraft des Bescheides ausgeübt werden (vgl. Rz 7511a ff), zB wenn sich im Rahmen einer Außenprüfung eine Unterschreitung der Umsatzgrenze ergibt. Im Fall einer Gewinnfeststellung (§ 188 BAO) ist der Antrag in der Feststellungserklärung für alle Beteiligten einheitlich zu stellen. Mit der Fortführungsoption unterwirft sich der Steuerpflichtige allen Besonderheiten der Gewinnermittlung nach § 5 EStG 1988. Wird bei Entfall der zwingenden Gewinnermittlung nach § 5 EStG 1988 keine Fortführungsoption ausgeübt, gilt gewillkürtes Betriebsvermögen mit Beginn des Wirtschaftsjahres, für das erstmals keine Gewinnermittlung nach § 5 EStG 1988 erfolgt, als entnommen, entfällt die Bindung an die unternehmensrechtlichen Grundsätze ordnungsmäßiger Buchführung, bei Gewinnermittlung nach § 4 Abs. 1 EStG 1988 kann sich aber aus dem Grundsatz der Bewertungsstetigkeit (Rz 431 und Rz 2126 ff) eine Bindung an die bisher angewendeten Bewertungsgrundsätze ergeben. entfällt für Gewerbetreibende die Berechtigung zur Gewinnermittlung nach einem abweichenden Wirtschaftsjahr. In diesem Fall wirkt das Nichtausüben der Fortführungsoption insoweit zurück, als zum 31. Dezember des jeweiligen Jahres ein Rumpfwirtschaftsjahr eingeschaltet werden muss. Der Antrag bindet den Steuerpflichtigen und dessen den Betrieb auf Grund (zumindest steuerlicher) Gesamtrechtsnachfolge übernehmenden Rechtsnachfolger so lange, als er nicht in einer Steuererklärung für das jeweils zu veranlagende Wirtschaftsjahr mit Wirkung für dieses und die folgenden Wirtschaftsjahre widerrufen wird. Ein bloß vorübergehender Widerruf ist nicht vorgesehen. Für die Ausübung des Widerrufs gilt § 39 Abs. 4 EStG 1988 (vgl. Rz 7511a ff). Im Fall einer Gewinnfeststellung (§ 188 BAO) ist der gestellte Antrag in der Feststellungserklärung für alle Beteiligten einheitlich zu widerrufen. Sollte der Steuerpflichtige oder dessen den Betrieb auf Grund Gesamtrechtsnachfolge übernehmender Rechtsnachfolger nach erfolgter Option wegen Überschreitung des Schwellenwerts des § 189 UGB wieder in die verpflichtende Gewinnermittlung nach § 5 EStG 1988 \"hineinwachsen\", erlischt damit der Antrag. Im Falle eines sodann eintretenden neuerlichen Unterschreitens der Umsatzschwelle des § 189 UGB kann neuerlich in die Gewinnermittlung nach § 5 EStG 1988 optiert werden.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/Fragen/Gewerbe.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-5254c",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "5254c",
+      "kapitel": "16.2.6a Stipendien für freiberufliche Tätigkeiten (§ 22 Z 1 lit. a EStG 1988)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "46473cd1-bc5a-4c64-bca0-313cfaed45ad"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=46473cd1-bc5a-4c64-bca0-313cfaed45ad#RZ_5254c",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:8a81affe81ccc005a2a001309c2b618554aa7a8a2ceeed4b013de36fd37580ff",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Ein Stipendium stellt wirtschaftlich jedenfalls keinen Einkommensersatz dar, soweit dieses jährlich insgesamt nicht höher ist als die Studienbeihilfe nach Selbsterhalt gemäß § 31 Abs. 4 Studienförderungsgesetz 1992. Diese beträgt ab September 2023 977 Euro , ab September 2024 1.072 Euro und ab September 2025 1.082 Euro monatlich (jährliche Indexierung gemäß § 32a StudFG 1992 ab 1. September eines jeden Jahres, erstmals ab 1. September 2023). Für die Berechnung des nicht steuerbaren Betrags sind daher ab September jeweils die erhöhten Monatsbeträge heranzuziehen (für das Kalenderjahr 2024 somit 8 x 977 Euro + 4 x 1.072 Euro). Stipendien, die diesen Betrag nicht überschreiten und nicht unter § 25 EStG 1988 zu subsumieren sind, sind somit nicht steuerbar.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Einkunftsarten.lean"
     ]
   },
   {
@@ -324,6 +468,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Krypto.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6220",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6220",
+      "kapitel": "20.2.5.2 Ausschüttungen aus Aktien und aus Genussrechten von Mittelstandsfinanzierungsgesellschaften"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "4a9c8a27-2ae2-4738-9049-ffc11ad4eeb2"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=4a9c8a27-2ae2-4738-9049-ffc11ad4eeb2#RZ_6220",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:d3fd3999b00a9b6610e76d08c37b0dacd60d8903edf2f6f45fefd2154b7a7b63",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Mit dem Mittelstandsfinanzierungsgesellschaftengesetz 2017 (MiFiG-Gesetz 2017), BGBl. I Nr. 106/2017, wurde ein neues Regime für Mittelstandsfinanzierungsgesellschaften geschaffen, das sich im Grundsatz am ausgelaufenen Regime für Mittelstandsfinanzierungsgesellschaften orientieren soll. Da das MiFiG-Gesetz 2017 als Rechtsgrundlage für Risikokapitalbeihilfen der EU-beihilferechtlichen Mitteilungspflicht an die Europäische Kommission unterliegt (Notifizierungspflicht), trat es - sowie auch § 27 Abs. 7 EStG 1988 - nach EU-beihilferechtlicher Nichtuntersagung der mitteilungspflichtigen Regelungen durch die Europäische Kommission am 1. Oktober 2019 in Kraft. 75% der Ausschüttungen aus Aktien und aus Genussrechten an natürliche Personen, die von Mittelstandsfinanzierungsgesellschaften im Sinne des § 6b Abs. 1 KStG 1988 ausgegeben wurden, sind gemäß § 27 Abs. 7 EStG 1988 bis zu einer Höhe von 15.000 Euro pro Kalenderjahr steuerfrei. Die Beschränkung auf 75% des Ausschüttungsbetrages erfolgte aus EU-beihilfenrechtlichen Gründen deshalb, weil auch die Mittelstandsfinanzierungsgesellschaft selbst lediglich im - mindestens 75% des Eigenkapitals betragenden - Finanzierungsbereich gemäß § 6b KStG 1988 idF MIFIGG 2017 steuerlich begünstigt ist. Beispiel 1: A bezieht im Jahr X1 eine Ausschüttung einer Mittelstandsfinanzierungsgesellschaft in Höhe von 15.000 Euro; folglich sind 75% des Ausschüttungsbetrages - somit 11.250 Euro - steuerfrei. Beispiel 2: B bezieht im Jahr X1 eine Ausschüttung einer Mittelstandsfinanzierungsgesellschaft in Höhe von 18.000 Euro; folglich sind 75% des Ausschüttungsbetrages - somit 13.500 Euro - steuerfrei. Beispiel 3: C bezieht im Jahr X1 eine Ausschüttung einer Mittelstandsfinanzierungsgesellschaft in Höhe von 25.000 Euro; 75% des Ausschüttungsbetrages betragen 18.750 Euro, daher sind lediglich 15.000 Euro steuerfrei. Die Steuerbefreiung gilt nicht für im Betriebsvermögen gehaltene Anteile. Die Steuerbefreiung erfolgt im Rahmen der Veranlagung durch Anrechnung beziehungsweise Erstattung der Kapitalertragsteuer. Die Befreiung ist nur zu gewähren, wenn die Mittelstandsfinanzierungsgesellschaft im Zeitpunkt des Ausschüttungsbeschlusses auf der zuletzt veröffentlichten Liste der Mittelstandsfinanzierungsgesellschaften genannt ist. Wird der Beschluss über eine Ausschüttung beispielsweise am 1.5.X1 gefasst, ist für die Gewährung der Befreiung des Investors im Rahmen seiner Veranlagung für das Kalenderjahr X1 entscheidend, ob die Gesellschaft zum 1.5.X1 auf der zuletzt veröffentlichten Liste geführt wird; je nach Zeitpunkt der Veröffentlichung der Jahresliste wird das die Liste für das Jahr X0 oder X1 sein. Das exakte Datum der Veröffentlichung ist gemäß § 6b Abs. 5 KStG 1988 auf der Liste anzugeben.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Kapitalertraege.lean"
     ]
   },
   {
@@ -910,6 +1090,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Gewinnermittlung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-7561",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "7561",
+      "kapitel": "28.5.2 Festsetzung der Vorauszahlungen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "eddea927-30ff-4cb1-b60a-e05bfad026f8"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=eddea927-30ff-4cb1-b60a-e05bfad026f8#RZ_7561",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:3e544793cf3776e97db51bb670c8508bbfdd4d8c6c983ae4d1e3e1fb0f8901fd",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Vorauszahlungen bis zu 300 Euro bleiben unberücksichtigt. Dies bedeutet aber nicht, dass die Festsetzung gänzlich entfällt, es findet vielmehr eine Null-Festsetzung statt. Damit ist gewährleistet, dass sämtliche Regelungen über die Festsetzung von Vorauszahlungen (zB Ausgleichsviertel) anzuwenden sind. Die sich auf Grund der Veranlagung ergebende Steuer ist aber voll zu entrichten. Die 300 Euro-Grenze ist unter Berücksichtigung der Zuschläge (4% bzw. 5%) zu ermitteln. Bei ausschließlichen Pensionseinkünften erfolgt die Anpassung der Vorauszahlungen gemäß § 45 Abs. 4 EStG 1988 entsprechend der jeweiligen Pensionserhöhung.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
     ]
   },
   {
@@ -2180,6 +2396,42 @@
     ]
   },
   {
+    "id": "bmf-findok/lstr-2002/rz-1173",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1173",
+      "kapitel": "21.4 Bezüge nach dem Heeresgebührengesetz (§ 69 Abs. 3 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2020-12-15",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "e0e8dd31-3f0f-42cb-99ea-5ed1fa7cf0fc"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=e0e8dd31-3f0f-42cb-99ea-5ed1fa7cf0fc#RZ_1173",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:149af165d5d105d2fbd6cba8043e9b5debcc9900a94e9596e2535aeaa5857ea4",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bezüge gemäß dem 6. Hauptstück des Heeresgebührengesetzes 2001, BGBl. I Nr. 31/2001, sind als Einkünfte aus nichtselbständiger Arbeit zur Gänze steuerpflichtig, unabhängig davon, ob eine Pauschalentschädigung oder ob eine Entschädigung in Höhe des tatsächlichen Verdienstentganges erfolgt. Die Ausführungen in Rz 1171 und 1172 gelten sinngemäß, wobei bei Auszahlung von Bezügen nach dem Heeresgebührengesetz 20% Lohnsteuer (bis 31.12.2020 22%) einzubehalten sind, soweit diese Bezüge 20 Euro täglich übersteigen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/lstr-2002/rz-250",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -2468,6 +2720,42 @@
     ]
   },
   {
+    "id": "bmf-findok/lstr-2002/rz-810a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "810a",
+      "kapitel": "11.11a Kindermehrbetrag (§ 33 Abs. 7 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-04",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "88b6afcc-4405-4714-b946-00b16c52cf73"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=88b6afcc-4405-4714-b946-00b16c52cf73#RZ_810a",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:8d1c0011ce9bbca4e0fc46eb7f084ba146ffef5c0e178669ff361fc4a760a040",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Alleinverdienenden oder alleinerziehenden Steuerpflichtigen steht in der Veranlagung ein Kindermehrbetrag in Höhe von bis zu 700 Euro (bis 2023: 550 Euro, bis 2021: 250 Euro) pro Kind gemäß § 106 EStG 1988 zu. Die Berechnung der Höhe des zustehenden Kindermehrbetrages erfolgt vor Berücksichtigung des Familienbonus Plus und der Absetzbeträge gemäß § 33 Abs. 4 bis 6 EStG 1988. Die Höhe des Kindermehrbetrages ergibt sich aus der Differenz zwischen der Steuer gemäß § 33 Abs. 1 EStG 1988 und 700 Euro (bis 2023: 550 Euro, bis 2021: 250 Euro). Der EuGH hat mit Urteil vom 16. Juni 2022, C-328/20, ausgesprochen, dass die ab 1. Jänner 2019 geltende Indexierung des Kindermehrbetrages für Kinder, die sich ständig in einem anderen Mitgliedstaat der EU oder im Hoheitsgebiet einer anderen Vertragspartei des Abkommens über den Europäischen Wirtschaftsraum oder der Schweiz aufgehalten haben oder aufhalten, nicht dem EU-Recht entspricht. Zur Umsetzung des Urteils siehe Rz 769 und § 124b Z 410 EStG 1988. Der Kindermehrbetrag steht nicht für Kinder in Drittstaaten zu. Bis zur Veranlagung 2021 steht der Kindermehrbetrag nicht zu, wenn mindestens an 330 Tagen im Kalenderjahr steuerfreie Leistungen gemäß § 3 Abs. 1 Z 5 lit. a oder lit. c EStG 1988 (zB Arbeitslosengeld) oder Leistungen aus der Grundversorgung oder Mindestsicherung bezogen wurden; dies gilt auch für so genannte \"Aufstocker\", die aufgrund eines zu geringen Einkommens zusätzlich Leistungen aus der Mindestsicherung erhalten. Ab der Veranlagung 2022 besteht Anspruch auf den Kindermehrbetrag, wenn der Alleinverdiener- oder Alleinerzieherabsetzbetrag zusteht und eine errechnete Tarifsteuer unter 700 Euro (bis 2023: 550 Euro) vorliegt oder wenn in einer (Ehe)Partnerschaft beide Partner Einkünfte erzielen und die darauf entfallende Tarifsteuer jeweils weniger als 700 Euro (bis 2023: 550 Euro) beträgt. Der Kindermehrbetrag steht in diesen Fällen nur einmal pro Kind der familienbeihilfenberechtigten Person zu. Der Betrag von 700 Euro (bis 2023: 550 Euro) kommt bei einem Kind zur Anwendung und erhöht sich für jedes weitere Kind (§ 106 Abs. 1 EStG 1988) um den Betrag von 700 Euro (bis 2023: 550 Euro). Voraussetzung ist, dass zumindest 30 Tage im Kalenderjahr steuerpflichtige Erwerbseinkünfte erzielt werden (darunter fallen Einkünfte aus Land- und Forstwirtschaft, aus selbständiger Arbeit, aus Gewerbebetrieb oder aus nichtselbständiger Arbeit). Die Voraussetzungen können beispielsweise auch bei Bezug von Kranken- oder Rehabilitationsgeld vorliegen. Ein Anspruch auf den Kindermehrbetrag besteht außerdem, wenn im gesamten Kalenderjahr nur Kinderbetreuungsgeld, Wochengeld oder Pflegekarenzgeld bezogen wurde. Der Kindermehrbetrag und der Familienbonus Plus schließen einander nicht aus. Demnach kann einem Elternteil der Kindermehrbetrag und dem anderen Elternteil der Familienbonus Plus zustehen, wenn die gesetzlichen Voraussetzungen vorliegen. Beispiel 1: Eine nichtselbständige Alleinerzieherin bezieht im Kalenderjahr 2023 für ein in Österreich lebendes Kind für mehr als sechs Monate Familienbeihilfe. Ihre Tarifsteuer vor Berücksichtigung des Familienbonus Plus und sonstiger Absetzbeträge beträgt 150 Euro. Der Steuerpflichtigen steht ein Kindermehrbetrag von 400 Euro zu (Differenz zwischen 550 Euro und der Steuer gemäß § 33 Abs. 1 EStG 1988 in Höhe von 150 Euro), wenn sie sämtliche Voraussetzungen erfüllt. Steuer gemäß § 33 Abs. 1 EStG 1988 150 Euro abzüglich Familienbonus Plus (begrenzt mit Tarifsteuer) -150 Euro abzüglich Alleinerzieherabsetzbetrag für ein Kind (für 2023) -520 Euro abzüglich Verkehrsabsetzbetrag (für 2023) abzüglich Zuschlag zum Verkehrsabsetzbetrag (für 2023) -421 Euro -684 Euro Steuer nach Abzug der Absetzbeträge -1.625 Euro Maximaler Erstattungsbetrag gemäß § 33 Abs. 8 EStG 1988 1.625 Euro + Kindermehrbetrag 400 Euro Erstattungsbetrag gesamt 2.025 Euro Beispiel 2: Eine nichtselbständige Alleinerzieherin bezieht im Kalenderjahr 2024 für ihren Sohn für mehr als sechs Monate Familienbeihilfe. Ihre Tarifsteuer vor Berücksichtigung der Absetzbeträge beträgt 100 Euro. Der getrenntlebende Kindesvater zahlt den gesetzlichen Unterhalt 2024 in vollem Umfang. Seine Tarifsteuer beträgt vor Berücksichtigung der Absetzbeträge 2.500 Euro. Er beantragt nach Abstimmung mit der Kindesmutter den ganzen Familienbonus Plus. Dem Kindesvater steht der Familienbonus Plus zu, da er aufgrund der geleisteten Unterhaltszahlungen Anspruch auf den Unterhaltsabsetzbetrag hat und daher die gesetzlichen Voraussetzungen erfüllt. Der Alleinerzieherin steht der Kindermehrbetrag von 600 Euro zu (Differenz zwischen 700 Euro und der Steuer gemäß § 33 Abs. 1 EStG 1988 in Höhe von 100 Euro), wenn sie sämtliche Voraussetzungen erfüllt. Steuer gemäß § 33 Abs. 1 EStG 1988 100 Euro abzüglich Alleinerzieherabsetzbetrag für ein Kind (für 2024) -572 Euro abzüglich Verkehrsabsetzbetrag (für 2024) abzüglich Zuschlag zum Verkehrsabsetzbetrag (für 2024) -463 Euro -752 Euro Steuer nach Abzug der Absetzbeträge -1.687 Euro Maximaler Erstattungsbetrag gemäß § 33 Abs. 8 EStG 1988 1.687 Euro + Kindermehrbetrag 600 Euro Erstattungsbetrag gesamt 2.287 Euro",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Absetzbetraege.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/lstr-2002/rz-811a",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -2569,6 +2857,42 @@
     "hash": "sha256:50eba15a7f1ff71f31fa316a78882cc08014c068e4dd96b4fde9b1705753ef8f",
     "hash_art": "rz-text-v1",
     "wortlaut": "Die Höhe des Selbstbehaltes wird durch Anwendung des jeweils zutreffenden Prozentsatzes nach § 34 Abs. 4 EStG 1988 auf die Bemessungsgrundlage ermittelt. Danach beträgt der Selbstbehalt bei einem Einkommen von höchstens 7.300,00 Euro 6% mehr als 7.300,00 Euro bis 14.600,00 Euro 8% mehr als 14.600,00 Euro bis 36.400,00 Euro 10% mehr als 36.400,00 Euro 12% Der Selbstbehalt vermindert sich um je einen Prozentpunkt, wenn dem Steuerpflichtigen der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zusteht, und/oder für jedes Kind (§ 106 EStG 1988) oder wenn dem Steuerpflichtigen kein Alleinverdiener- oder Alleinerzieherabsetzbetrag zusteht, er aber mehr als sechs Monate im Kalenderjahr verheiratet oder eingetragener Partner ist und vom (Ehe)Partner nicht dauernd getrennt lebt und die Einkünfte des (Ehe-)Partners den jährlichen Höchstbetrag gemäß § 33 Abs. 4 Z 1 EStG 1988 nicht übersteigen (siehe Rz 773 und 774).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Belastung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-852",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "852",
+      "kapitel": "12.5.3.1 Behinderte Kinder ohne erhöhte Familienbeihilfe"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2020-12-15",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "089063dd-2e05-4cd8-9362-f89d7f97b447"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=089063dd-2e05-4cd8-9362-f89d7f97b447#RZ_852",
+    "abgerufen": "2026-12-28",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:6c1d6dbb4e4906b28b9f4878ab2d8e69bf44028df243d76bc886c2b919ffebcb",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Mehraufwendungen des Steuerpflichtigen für behinderte Kinder sind bei einem Grad der Behinderung des Kindes von mindestens 25%, aber ohne Bezug der erhöhten Familienbeihilfe, wenn der Steuerpflichtige oder sein (Ehe-)Partner Anspruch auf den Kinderabsetzbetrag oder den Unterhaltsabsetzbetrag hat, durch den Freibetrag gemäß § 35 Abs. 3 EStG 1988 zu berücksichtigen; Voraussetzung dafür ist, dass für dieses Kind keine pflegebedingte Geldleistung bezogen wird.",
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [

@@ -1,12 +1,12 @@
 # Darf ich mit meinem ausländischen Führerschein in Österreich fahren?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Führerscheine aus EU- und EWR-Staaten gelten weiter. Bei Führerscheinen aus anderen Staaten läuft nach dem Umzug eine Frist von sechs Monaten. Der Baum folgt dem Führerscheingesetz (§§ 1, 20 und 23) in der Fassung seit dem 1. September 2026.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:fsg-ausland|Entscheidungsbaum: Darf ich mit meinem ausländischen Führerschein in Österreich fahren? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

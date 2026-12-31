@@ -6,7 +6,7 @@ import AustrianLawLean.EStG.Tarif
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026. EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40280879`); für 2027
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`).
 
-Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
+Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40283076` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
 lit e erfasst dann auch „Zahlungen für Pensionsabfindungen aus Pensionskassen auf Grundlage von § 7 Abs. 2a
 Pensionskassenvorsorgegesetz“ (Hälfte des Steuersatzes); Abs 8 ist nicht modelliert, der übrige Wortlaut ist gleich.
 
@@ -90,6 +90,8 @@ des Abs 6 Z 2 liest das Modell »bei einer Dienstzeit von X Jahren« als »ab X 
   (`zusatzLohnsteuer`). Hier weist das Modell nur die Bemessungsgrundlage aus (`tarifBasis`).
 * Der Zuordnungsweg der Sozialversicherung (Höchstbeitragsgrundlagen, Sonderzahlungs-Beiträge),
   Abs 6 Z 2 letzter Satz bei mehreren Arbeitgebern, die Höchstbeitragsgrundlage selbst (Parameter).
+
+**Ab 1. Jänner 2027** (`NOR40282689`, § 124b Z 505): § 67 Abs 1 nennt 2 675 Euro selbst (wie im Modell für 2027).
 
 Keine Rechtsauskunft. Siehe README.
 -/

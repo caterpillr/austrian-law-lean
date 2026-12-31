@@ -1,0 +1,203 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000958",
+  "indizes": [
+    "92 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40025362",
+      "hash": "sha256:a6a8d3735bd9ee1f16f3c69bdeaaf1f00b76fb1c402a6e784fe7e9c70db4a42f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "LNO40025387",
+      "hash": "sha256:8d11a9985f64e4e0c5f11af8bf30c91df81e8b9fc6a52d4427e6ba70be1ade50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40009728",
+      "hash": "sha256:2b363ba40028247099fb9869821a8acf6b34a09af0371c605f137d1e77f1b9b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40009729",
+      "hash": "sha256:bedd602bd40112c02d3ec61cf916c1d6a7cfc35d4962cdee7247b5bbec268a13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40009730",
+      "hash": "sha256:bcac2b9e4d3d3c614414701351af5a0aadf1894a15e6fc9a9a62c15078704e09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40025374",
+      "hash": "sha256:7341c3e9c570d8f2a761e356536cadea902804ca7103589b924d9dfdc5107a74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean",
+        "AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40025377",
+      "hash": "sha256:e784bffa3b5fdf77d34e937ffa3e1945a22d1ff60bd321a6fbdb3ae89dfa7c9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean",
+        "AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40020046",
+      "hash": "sha256:9e9b049293a06b5ca0abb1bcd26f0bae9bb29eb1b226012d56d5ee7fcd01bfd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ],
+      "historisch": [
+        "LNO40009735"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40009736",
+      "hash": "sha256:b9f7419efba5c2d1b5d1a98163c07ab498c18415719c0418397eb27597cbff6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40009740",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "LNO40025388",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40009738",
+      "hash": "sha256:e5e9b26892cb444bdf178a1a5336ec96d03d71c55094583977bacde5750b26a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ SBBG 2007 §17",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean",
+        "AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ SBBG 2007 §18",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ SBBG 2007 §10a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
+    }
+  ]
+}

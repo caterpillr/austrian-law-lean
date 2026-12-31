@@ -1,0 +1,129 @@
+{
+  "gesetzesnummer": "10011186",
+  "indizes": [
+    "93/01 Eisenbahn"
+  ],
+  "normen": [
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12144001",
+      "hash": "sha256:91a80529570caed325d8fca00f8c101bae1c82921718df1979b394e7a13c9f3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12144004",
+      "hash": "sha256:56f5a339a1708d4205b89b8c4baf93cf57fdd2cbb88231bf8ebb9176179d451c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12144007",
+      "hash": "sha256:f94edd4ea625194b39370595927502b2971aaddfd4a1e37dca1fa6fc649f3dfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12144017",
+      "hash": "sha256:949a3956dc3e4a4211363717edd842d80c2351a29efc9017eb349355a891aa4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12144018",
+      "hash": "sha256:f2363fcff44d5a906b551990e068e4783e298b5f6e7a7583db4c1aaa2d05ef5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12144024",
+      "hash": "sha256:74a1088d9ba863db3d0a05fc59ea1e7c6f914ba91f7523bf3d9f3d5eef627281",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12144025",
+      "hash": "sha256:fade0c549f5654be91d5a3e1283b50c978ef288b67331703fd8eac53909d4ba1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40043974",
+      "hash": "sha256:120d4cd048aeee0bdfb897f3e2ffb5a13b3a32c673f9291f76dbc91a77de01ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12144037"
+      ],
+      "notiz": "Wirksamkeit mit Kundmachung 2. 6. 1874 (Abs 1); Abs 3 Fassung 2003",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbuchG",
+      "gesetzesnummer": "10011186",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12144005",
+      "hash": "sha256:3a3c60e6c146ce85b41391082f76a0db9da5226fb211a6cf7a1492e2167ec68f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EisbuchG/Verfahren.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "gesetzesnummer": "10001678",
+  "indizes": [
+    "20/07 Schadenersatz, Haftpflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "RHPG",
+      "gesetzesnummer": "10001678",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40013092",
+      "hash": "sha256:2c979a2385d3b5773a63f0e41828873d08fb10237fa47a9deeddcd016ff95980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "RHPG",
+      "gesetzesnummer": "10001678",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40241350",
+      "hash": "sha256:b49bc2aace087553353b1abf52f128fdb4818e46a490dcd66c6c7050d92dd591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean",
+        "AustrianLawLean/Fragen/HaftungBesondereGesetze.lean"
+      ]
+    },
+    {
+      "kurz": "RHPG",
+      "gesetzesnummer": "10001678",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40241351",
+      "hash": "sha256:ca263cf364c7ded13d9fe2596b3d4d9c473b056bec308adf0e33a67677e47cdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean",
+        "AustrianLawLean/Fragen/HaftungBesondereGesetze.lean"
+      ]
+    },
+    {
+      "kurz": "RHPG",
+      "gesetzesnummer": "10001678",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12039769",
+      "hash": "sha256:f28c59bec25090405b054933d9fb5da0f09a053abbf7ea4f9ed1f9ee5229b5b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "RHPG",
+      "gesetzesnummer": "10001678",
+      "art": "§",
+      "nummer": "9g",
+      "dokumentnummer": "NOR40241352",
+      "hash": "sha256:5282d17715e7541b3c0602c405fb23953620fbb2fc8d5d1786c800601d9867ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "RHPG",
+      "gesetzesnummer": "10001678",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160345",
+      "hash": "sha256:dc0a795b851563dee3219bc475a5009c80a1d3245909069724a2c7117c66d7fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    }
+  ]
+}

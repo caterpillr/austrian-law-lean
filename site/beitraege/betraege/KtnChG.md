@@ -1,0 +1,2 @@
+## Familie
+* **Kärnten, Chancengleichheit:** Ersparnisse bis zum Zwanzigfachen des monatlichen Netto-Ausgleichszulagen-Richtsatzes für Alleinstehende bleiben Ihnen. Darüber zählen sie mit. Sind Sie in einer stationären oder teilstationären Einrichtung untergebracht oder bekommen Sie einen Kostenzuschuss, zählen sie nicht. Einen Eurobetrag nennen wir nicht; fragen Sie die Behörde nach dem Richtsatz Ihres Jahres ([§ 6 Abs 8 K-ChG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019889/LKT40019889.html), [Modell](AustrianLawLean/KtnChancG/Einkommen.lean)).

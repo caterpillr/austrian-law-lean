@@ -1,0 +1,164 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000435",
+  "indizes": [
+    "46 Vergabewesen"
+  ],
+  "normen": [
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40019227",
+      "hash": "sha256:d49e6178cf695a1cf5fab8132864e122544e88f1ed18935f669850226427017b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40019228",
+      "hash": "sha256:1a12d56514ed2cccbc3b2e68cea15c0f0267f3494145ed6e856d9cfc917f41e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40019230",
+      "hash": "sha256:b3155549952e4b5c5a243a2c2842c0e4327a3e7197c15f4fd37c766f0f8a0682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40019235",
+      "hash": "sha256:e12f1f5cf00b9df6298387bfc879dec6724a28ca60ee508f944af42cc4ed8b29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40019238",
+      "hash": "sha256:3d457db4d73a961083cdd76c3b274b3880ffa721173bf2427ff8dfcdee9ade59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean",
+        "AustrianLawLean/OoeVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40019243",
+      "hash": "sha256:98f432fec4c57d5010c88fbc83f9716bab75b85c5e5903025822cec8e759c175",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40007394",
+      "hash": "sha256:a1e5f15c827d0ed6815f7e8d01866fc674b484ea618f116aabf78017db4cbffc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LOO40019246",
+      "hash": "sha256:fe19aabb419723fa9664a425854b5b5386dc92397520c6503bb21465081da017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40019236",
+      "hash": "sha256:ecf8db78fdf2315b622b4272ddcb68b7e38614cb832e9f4609f01557b35dd50b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40019226",
+      "hash": "sha256:bac0dff78c972cc7a7d67c3688224c3639b7c9c2f5ca62f56eb6b3e082b1fd8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LOO40014333",
+      "hash": "sha256:7cfc92e8fe0e76b1e7994a68825bf2c434cd80364a7f0cbdc7f21d12ebfea5b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    }
+  ]
+}

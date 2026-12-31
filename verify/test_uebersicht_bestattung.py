@@ -60,7 +60,7 @@ SOLL_TABELLEN = [
     ],
 ]
 # SHA-256 (10 Stellen) des Textes außerhalb der Tabellen.
-SOLL_REST = "68ba1ea988"
+SOLL_REST = "c20fb53e93"
 
 fehler: list[str] = []
 

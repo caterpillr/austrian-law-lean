@@ -1,0 +1,108 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001053",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40020637",
+      "hash": "sha256:a0736f2b783a9036607b8e1492bf9299e0e0876c558544d191c5887d83f1c7f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    },
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40020619",
+      "hash": "sha256:4e35561f183001ca7ba33f12b0b8ed077f2fd1eb9500a07f52f1b467acf08396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40020620",
+      "hash": "sha256:b40320d646a24166426fda0d155ad1586214d52fb9c24ebc13f313af7fd4d403",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40020624",
+      "hash": "sha256:b6185cc51f7aaba96196bb7d726ef629c367b42833a6399c2e993a174a5890b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40020626",
+      "hash": "sha256:7f9e6eb14aa69bf6a2d05aab1005aa91cd26e773dce343244f11557d1c0566cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40020629",
+      "hash": "sha256:9f1ff375a9d5b6822c881e59f84d004bf9966705a2b740bc5ae7a9285e982e7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40020638",
+      "hash": "sha256:fe65474333d8419ba39d16266fef4e9beb37df454f588fc8ee6acaa67d5a374d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Besamung.lean"
+      ]
+    }
+  ]
+}

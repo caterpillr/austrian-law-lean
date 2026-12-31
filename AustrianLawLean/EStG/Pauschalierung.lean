@@ -4,8 +4,9 @@ import AustrianLawLean.UStG.Kleinunternehmer
 /-!
 # Pauschalierung: Basispauschalierung und Kleinunternehmerpauschalierung (§ 17 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40279889`);
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40282695`);
 § 10 (`NOR40279887`) steht im Modul `EStG.Gewinnermittlung`.
+Zitate ohne Änderungsvermerk wurden am 4. Dezember 2026 gelesen, damals: § 17 `NOR40279889`.
 
 Zitate:
 * **§ 17 Abs 1 EStG** (gekürzt): „Bei den Einkünften aus einer Tätigkeit im Sinne des § 22 oder des
@@ -77,6 +78,7 @@ Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 ge
 * **Kleinunternehmerpauschalierung kommt mit Umsatzsteuerbefreiung oder Verzicht
   (`moeglich_befreit`, `moeglich_verzicht`):** Wer die Grenze um mehr als 10 % überschreitet, kann sie für
   dieses Jahr nicht mehr anwenden (`unmoeglich_ab_ueberschreiten`).
+* **Gleichstand im Mischbetrieb (Offenes Recht Befund 21):** Maßgeblich ist die Tätigkeit mit den höheren Betriebseinnahmen; sind sie gleich, sagt das Gesetz nichts, und `massgeblich` liefert kein Ergebnis. Die beiden möglichen Antworten stehen als `massgeblichBeiGleichstand` nebeneinander (`mischbetrieb_lesarten_weichen_ab_gdw`). **EStR 2000 Rz 4139l** (Register-Id `bmf-findok/estr-2000/rz-4139l`) wiederholt nur die Regel („die Tätigkeit maßgebend, aus der die höheren Betriebseinnahmen stammen“). VwGH: Rechtssätze zu § 17 mit den Suchworten höheren Betriebseinnahmen, keine Treffer (28. Dezember 2026).
 
 ## Nicht modelliert
 
@@ -87,6 +89,8 @@ Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 ge
 * Der Wechsel zurück: Die Sperrfristen nach Abs 3 (fünf) und Abs 3a Z 9 (drei Wirtschaftsjahre) sind
   nur als Zahl `sperrfrist` mit einer Prüffunktion modelliert, nicht das Wirtschaftsjahr selbst.
 * Der Betrag der Umsätze „im Sinne des § 125 Abs. 1 der Bundesabgabenordnung“ ist Eingabe.
+
+**Änderung BGBl. I Nr. 129/2026** (§ 17 Abs 1 letzter Satz, `NOR40282695`, in Kraft seit 29. Dezember 2026, ohne eigene Übergangsbestimmung): „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen, die im Zusammenhang stehen mit Einkünften aus realisierten Wertsteigerungen (bzw. der Entnahme) von Kapitalvermögen im Sinne des § 27 Abs. 3, von Derivaten im Sinne des § 27 Abs. 4 oder Kryptowährungen im Sinne des § 27 Abs. 4a sowie Einkünften aus der Veräußerung (bzw. der Entnahme) von Grundstücken im Sinne des § 30.“ Modelliert in `basisGewinnImJahr`: ab der Veranlagung 2027 abziehbar, 2026 offen; vor 2026 gibt die Funktion nichts an, weil die damals geltenden Sätze (§ 124b Z 474: 2025 13,5 %, höchstens 43 200 Euro) nicht modelliert sind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -276,5 +280,62 @@ theorem wiederEintritt_monoton {s j k : Nat} (h : j ≤ k) (hj : wiederEintritt 
     wiederEintritt s k = true := by
   simp only [wiederEintritt, decide_eq_true_eq] at *
   omega
+
+/-! ## Gleichstand im Mischbetrieb (§ 17 Abs 3a Z 5 Satz 2) -/
+
+/-- Zwei Lesarten für gleich hohe Betriebseinnahmen aus beiden Tätigkeiten: Lesart A (`false`) bleibt beim
+    Grundsatz von 45 %, Lesart B (`true`) wendet den Dienstleistungssatz an. Sonst entscheiden die höheren Einnahmen. -/
+def massgeblichBeiGleichstand (gleichstandIstDienstleistung : Bool) (dienstleistungCent andereCent : Nat) : Betriebsart :=
+  if andereCent < dienstleistungCent then .dienstleistung
+  else if dienstleistungCent < andereCent then .andere
+  else if gleichstandIstDienstleistung then .dienstleistung else .andere
+
+/-- Die Lesarten weichen genau beim Gleichstand ab. -/
+theorem mischbetrieb_lesarten_weichen_ab_gdw (d a : Nat) :
+    massgeblichBeiGleichstand false d a ≠ massgeblichBeiGleichstand true d a ↔ d = a := by
+  unfold massgeblichBeiGleichstand
+  by_cases h1 : a < d
+  · simp [h1]; omega
+  · by_cases h2 : d < a
+    · simp [h1, h2]; omega
+    · simp [h1, h2]; omega
+
+/-- `massgeblich` antwortet genau dort, wo beide Lesarten übereinstimmen, und dann mit ihrem Wert. -/
+theorem massgeblich_gdw_lesarten (d a : Nat) (b : Betriebsart) :
+    massgeblich d a = some b ↔ massgeblichBeiGleichstand false d a = b ∧ massgeblichBeiGleichstand true d a = b := by
+  unfold massgeblich massgeblichBeiGleichstand
+  by_cases h1 : a < d
+  · simp [h1]
+  · by_cases h2 : d < a
+    · simp [h1, h2]
+    · cases b <;> simp [h1, h2]
+
+/-- Je 20 000 Euro Einnahmen aus Dienstleistungen und Handel: Pauschale 18 000 Euro (45 %) oder 8 000 Euro (20 %). -/
+theorem mischbetrieb_fall :
+    kuPauschaleCent (massgeblichBeiGleichstand false 2000000 2000000) 4000000 = 1800000 ∧
+    kuPauschaleCent (massgeblichBeiGleichstand true 2000000 2000000) 4000000 = 800000 := by
+  decide
+
+/-! ## Buchwertabgänge (§ 17 Abs 1 letzter Satz, BGBl. I Nr. 129/2026) -/
+
+/-- § 17 Abs 1 letzter Satz (BGBl. I Nr. 129/2026, in Kraft seit 29. Dezember 2026, ohne eigene Übergangsbestimmung):
+    „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen“, die mit Einkünften aus realisierten
+    Wertsteigerungen (oder der Entnahme) von Kapitalvermögen, aus Derivaten, Kryptowährungen oder Grundstücken
+    zusammenhängen. Gewinn in Cent: Gewinn der Basispauschalierung minus `buchwertabgaengeCent` (nur diese Art,
+    vom Aufrufer genannt). Ab der Veranlagung 2027 abziehbar; 2026 ist offen, ob der Satz schon gilt, deshalb dann
+    `none` bei Buchwertabgängen. Vor der Veranlagung 2026 immer `none`: die Sätze ab 2026 (6 % und 15 %) gelten dort
+    nicht (§ 124b Z 474: 2025 im zweiten Fall 13,5 %, höchstens 43 200 Euro), die alten sind nicht modelliert.
+    Stelle: § 17 Abs 1 letzter Satz. -/
+def basisGewinnImJahr (jahr : Nat) (t : Taetigkeit) (u zusaetzlich buchwertabgaengeCent : Nat) : Option Int :=
+  if 2027 ≤ jahr ∨ (jahr = 2026 ∧ buchwertabgaengeCent = 0) then some (basisGewinn t u zusaetzlich - (buchwertabgaengeCent : Int))
+  else none
+
+theorem buchwertabgang_beispiele :
+    basisGewinnImJahr 2027 .sonstige 10000000 0 2000000 = some 6500000 ∧
+    basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none ∧
+    basisGewinnImJahr 2026 .sonstige 10000000 0 0 = some 8500000 ∧
+    basisGewinnImJahr 2027 .beratungUndAehnliche 10000000 1000000 500000 = some 7900000 ∧
+    basisGewinnImJahr 2025 .sonstige 10000000 0 0 = none ∧
+    basisGewinnImJahr 2025 .sonstige 10000000 0 2000000 = none := by decide
 
 end AustrianLawLean.EStG.Pauschalierung

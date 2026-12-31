@@ -37,7 +37,7 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 
 ## Nicht modelliert
 
-Das Ansuchen und die Verhandlung (§ 4), die Anforderungen (§ 5 Abs 2 und 3), die Fertigstellungsanzeige (§ 8), die Bestandrechte (§ 8a), die Pflichten (§§ 9 und 10), die Mängelbehebungsaufträge und die Gefahr in Verzug (§ 11 Abs 2, 4 bis 6), das Herstellen eines hygienischen Zustandes (§ 12 Abs 2 erster Satz), die Ver- und Entsorgungsanforderungen (§ 12a Abs 2 und 3), die Untersagungsgründe (§ 12a Abs 7) und das Campieren außerhalb (§ 13).
+Das Herstellen eines hygienischen Zustandes (§ 12 Abs 2 erster Satz) und das Campieren außerhalb (§ 13, `SbgCampG.Ausserhalb`). Ansuchen, Verhandlung und Anforderungen (§§ 4, 5) stehen in `SbgCampG.Bewilligung`, Betriebsaufnahme, Bestandrechte, Pflichten, der Mängelbehebungsauftrag und Teile der §§ 8 bis 11 in `SbgCampG.Betrieb`, Ausstattung und Untersagungsgründe der Wohnmobil-Campingplätze (§ 12a Abs 2, 3 und 7) in `SbgCampG.Wohnmobil`, die Übergangsregeln für anhängige Verfahren und Bestand (§ 16) in `SbgCampG.Uebergang`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

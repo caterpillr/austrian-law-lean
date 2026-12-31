@@ -1,0 +1,211 @@
+{
+  "gesetzesnummer": "10009051",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40165327",
+      "hash": "sha256:ff702d78174ad4382eaf974ea3ebd9e49482341cc2435ea8bf41554d1c8c4377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40234838",
+      "hash": "sha256:ec8b91f954f31661611a8dafdb3a8aceabc4849c19c72c523094ef392e79c33a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean",
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12113185",
+      "hash": "sha256:519e7e39cee735e127ad0a2ec4e23c63fa636c08c8bb8a785a2b388487859cac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean",
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40165329",
+      "hash": "sha256:fd011502c31279a2c8404d90fec5464f9287085930ba842d686c1b3ffe39ab6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean",
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40034259",
+      "hash": "sha256:d90ec88424155213850b35a936f27d14bcf0f3d5e8239cfc754667939ced9682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40034260",
+      "hash": "sha256:47a60436dab0c435453ae0a88ff00017e4ac2ede065e3b02559bc6e840740330",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40034261",
+      "hash": "sha256:075f290e072996d932f29fd4cd7f674f7559422625ef02a4312f7e0a636aaade",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40165330",
+      "hash": "sha256:9537b4257d79946cb3cae8cbe2a61b24b6b2ad2049c368dae64fec1cfa8ebd76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40165331",
+      "hash": "sha256:8999c67ab7f7f919f922593aca970525ba09fde77d61fabd113e860fdb3adab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40165334",
+      "hash": "sha256:970240ca155793348e882107cb9a8b937d65c9a3d55e695a5fa3f63c43400caf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40165332",
+      "hash": "sha256:d0f9fe6c362dfe543b4964760872d61a617f1a88389a91bd7d84a2206c3fcc00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40101222",
+      "hash": "sha256:46302dd2c5e2d0e80e6480ffe437305f8e0e7e2ae70d7859934849f7e2848ab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40242657",
+      "hash": "sha256:9234cd0b5488cefe6a7b1ea3327ee62d14abad878b9999242c5570d06213ece5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40101223",
+      "hash": "sha256:c4887b5a826be520e843e650071e2c692c8c37497124bd245d60d784dea6e063",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KA-AZG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KA-AZG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Ausnahmen.lean"
+      ]
+    }
+  ]
+}

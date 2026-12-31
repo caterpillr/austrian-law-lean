@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20007569",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EU-VollstrAHG",
+      "gesetzesnummer": "20007569",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40133623",
+      "hash": "sha256:fd0e564dda3a37c31360883fc19e3d9a9367bfd6813b44f08e9f98c0c5f8825f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EUVollstrAHG/Ersuchen.lean"
+      ]
+    },
+    {
+      "kurz": "EU-VollstrAHG",
+      "gesetzesnummer": "20007569",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40217597",
+      "hash": "sha256:af0e70d445040f50c0405e29c86e538b36f2ace597842c03830c97e34e46a37b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40133630"
+      ],
+      "dateien": [
+        "AustrianLawLean/EUVollstrAHG/Ersuchen.lean"
+      ]
+    }
+  ]
+}

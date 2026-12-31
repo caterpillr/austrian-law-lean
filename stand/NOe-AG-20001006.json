@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001006",
+  "indizes": [
+    "54 Archiv"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ AG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001006",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40032026",
+      "hash": "sha256:fca76f23b2676b3069dc39aea6ab8f31b51d5f1e6e0b0c7ade9ed1c9ba8f112d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeAG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001006",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40079793",
+      "hash": "sha256:1efdd150d3af74736b21ac7671eeb0eda7de33a343ba5a99c51881bd75ff7922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeAG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001006",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40032028",
+      "hash": "sha256:aeba4bd3f347231f258c7ea6147b4cbd2dc08df2c8bad2ee67ccaa57795759a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeAG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000628",
+  "indizes": [
+    "72 Vergaberecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40042498",
+      "hash": "sha256:ca6f1ca98e465631664117f6c3a09fc46fdc3739f0aef47840ee1614d421cf02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40042473",
+      "hash": "sha256:5363efd76797fc00b346581a96c7df56715b1eca5b2ac8771249a07b4ff8ed8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40042495",
+      "hash": "sha256:74855c5605ef0a908ad165388c30b7ccf2ab5f1f04dc31899bbffcda6d3e37be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40042484",
+      "hash": "sha256:58d6472b20798948a50730f384165bd7cc316f3bbeb54859b66a828f55ab30ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40042486",
+      "hash": "sha256:20c94f7690bd0eda5d58c3e57af8a4933557d3d78da5be0566c042ad79857491",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40042487",
+      "hash": "sha256:d075f033645c3c79594ab13502f806de5663d1768ba96c30476dc5fad9903fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40042488",
+      "hash": "sha256:1131591af5a7f0762251157ffebffaf552f2251c00b96eff1405f331a82e64ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40042474",
+      "hash": "sha256:f889d030392d6ca849df4d15220b9db3db36b823aac1761a83d75c8035b2918b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40042477",
+      "hash": "sha256:721e5bbaf713c772c1b58428a75d7f01f3d9b7fee9a592c7ed1bcbd228fce0fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40042485",
+      "hash": "sha256:dfee2ff2409f67ca70ed14d6019e46f9c0fe7075acbb27bf5270035cbe2ac558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
+      ]
+    }
+  ]
+}

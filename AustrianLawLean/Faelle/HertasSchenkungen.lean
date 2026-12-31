@@ -46,7 +46,7 @@ Haus geht, Grunderwerbsteuer und Einkommensteuer.
   (`erbe_grunderwerbsteuer`).
 * **Verkauf des Erben.** Verkauft Lena das Haus, wird auf den Anschaffungszeitpunkt der Mutter
   abgestellt (§ 30 Abs 1 EStG, VwGH Ra 2022/13/0086): Angenommen, 1995 war es am 31. März 2012 nicht mehr
-  steuerverfangen, gilt der pauschale Ansatz der Anschaffungskosten mit 80 % des Erlöses; bei 500 000
+  steuerverfangen, gilt der pauschale Ansatz der Anschaffungskosten mit 80 % des Erlöses (bei Verkauf ab 2027; bis 2026 sind es 86 %); bei 500 000
   Euro sind das Einkünfte von 100 000 Euro und 30 000 Euro Immobilienertragsteuer (`lena_verkauft`).
 
 ## Verwendete Normen
@@ -54,7 +54,7 @@ Haus geht, Grunderwerbsteuer und Einkommensteuer.
 RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: BAO § 121a
 (`NOR40217477`; ab 2028 künftige Fassung `NOR40274641`), BAO § 25 (`NOR40112945`); FinStrG § 49a
 (`NOR40123234`); EStG § 6 (`NOR40254928`), § 30 (`NOR40279891`); GrEStG § 1 (`NOR40269926`), § 7
-(`NOR40273540`).
+(`NOR40273538`).
 
 ## Nicht modelliert
 
@@ -166,7 +166,7 @@ theorem lena_verkauft :
     let a : Unentgeltlich.Anschaffung :=
       .unentgeltlich (Unentgeltlich.monatNr 2027 3) (.entgeltlich (Unentgeltlich.monatNr 1995 6))
     let v : Immobilienertragsteuer.Veraeusserung :=
-      { privat := true, erloes := 50000000, anschaffungskosten := 0,
+      { privat := true, verkaufNach2026 := true, erloes := 50000000, anschaffungskosten := 0,
         hauptwohnsitz := ⟨false, false, 0, 0, false⟩,
         ermittlung := Unentgeltlich.ermittlung Unentgeltlich.beispielStichtag false a }
     v.ermittlung = .altPauschal ∧

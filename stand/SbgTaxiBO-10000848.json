@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiSbg/Betrieb.lean"
+        "AustrianLawLean/TaxiSbg/Betrieb.lean",
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
       ]
     },
     {
@@ -114,7 +115,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/TaxiSbg/Betrieb.lean"
+        "AustrianLawLean/TaxiSbg/Betrieb.lean",
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
       ]
     },
     {
@@ -128,7 +130,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiSbg/Betrieb.lean"
+        "AustrianLawLean/TaxiSbg/Betrieb.lean",
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
       ]
     },
     {
@@ -170,7 +173,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/TaxiSbg/Betrieb.lean"
+        "AustrianLawLean/TaxiSbg/Betrieb.lean",
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
       ]
     },
     {
@@ -185,6 +189,160 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/TaxiSbg/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40027033",
+      "hash": "sha256:b76c4a1f6219b874d44ec47b965eddc35e8928b4ba6a2b97aad99fc4b8574074",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40021110",
+      "hash": "sha256:360b287e5c083cbee3e539f12c1cb91f208fe50a9352826043dcacccad198072",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40011924",
+      "hash": "sha256:ec4c8dce9b93d6157e112dae21e6145d38405de5dc4a4b3e677e4018fdbee0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40011925",
+      "hash": "sha256:39567c5ac6922274a55a220178cba968629e63753f1c9e47023ec8649f398f88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40027034",
+      "hash": "sha256:df10fc41953aff7c478f615de3de892579a08a2dbf8ac7aafe4141a77962d64b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40027036",
+      "hash": "sha256:b5ec6402c164f7ed4dc6acafcdcfd6ffb3e9f3224cb0549f00db85fc0e122438",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40021113",
+      "hash": "sha256:6de0175f8d5c2db48f1b61c7680e1e45d345e1784cbb6dcdff7a2153b369e59d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB12009469",
+      "hash": "sha256:e073e03ee6563e1c8eee6d26945b48b78284db764a98d35ce540b3682e70e017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40027048",
+      "hash": "sha256:42616109ac7d6fc428562173f7d38533934d9ba7fc8a675796d247bb0132f72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40027052",
+      "hash": "sha256:c9ddf5c2ba4a64cb4e4e2969c5ff5426f450d9588794e74bfda05ac7fd7b5912",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40027056",
+      "hash": "sha256:8a99c3185172581750743593354079e62ba51a3affa383a15dce409589994cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Fahrdienst.lean"
       ]
     }
   ]

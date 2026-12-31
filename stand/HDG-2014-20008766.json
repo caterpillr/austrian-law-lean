@@ -1,0 +1,470 @@
+{
+  "gesetzesnummer": "20008766",
+  "indizes": [
+    "43/01 Wehrrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40215958",
+      "hash": "sha256:15fbf950b3e55d82f692a815aea6ed4195ae0ddd94fa836e9ecf5d90e699017f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40160826"
+      ],
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40235230",
+      "hash": "sha256:7ab9708cf1396a9186c9e16e2ebf2eba8c7c08cf997b42bc58e1e7caef952a71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40160870"
+      ],
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40160871",
+      "hash": "sha256:1f2b9891554b4c756f7ccb9c4ce4fb39b676b38352ab6e8262aeff99dfc9510b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40235232",
+      "hash": "sha256:02a8c6b9c55031cbe7b4ff2eb5d0b70fec889e31cce91ebf9f9f9946ff1f179a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean",
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40160903",
+      "hash": "sha256:7c2f39c57910bf21f3511aad7a613307e0575f6646b20ba756e37332c2f85fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean",
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ],
+      "bekannt": [
+        "NOR40282406"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40215965",
+      "hash": "sha256:9ac90bb3a7a65bf7b2b5ff966416f7a77b17e2f0b1adcfae4205ab1c01a91f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean",
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ],
+      "bekannt": [
+        "NOR40282399"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40215988",
+      "hash": "sha256:e97aba8383d023de994b73c20097e5ccd6233b08e4c037b28d62a0443b33aa7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40160829",
+      "hash": "sha256:5fc6de4c07230ebc83329c166deefa3e71bda9466d2b8135dde848729840430c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40262469",
+      "hash": "sha256:05dae76f4d044039da857d98ad3b9fd270dce150994364d992ea602a71d9b6c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "historisch": [
+        "NOR40160861",
+        "NOR40215973"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40160872",
+      "hash": "sha256:3d5e4ec4e4aab3e57c4a4c850c846a5bc576ad98a114c2978e984c10949c919c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40160877",
+      "hash": "sha256:d314161ef97471bf3695d9eecfeb888c50290b508d9fb06880df1c6413f2724c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "bekannt": [
+        "NOR40282403"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40160880",
+      "hash": "sha256:a0c6938a3ae91bb431bff819a65c6f21bfcafde081f2db6b0ee67a0843fb2f82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40218504",
+      "hash": "sha256:daadf85d79bd2c1dd282b7a21923b9c25e12f51d2c7182cd4a3fc134e5d04882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "historisch": [
+        "NOR40160873"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40160874",
+      "hash": "sha256:f400c8b669def738fb4236b6b2860ef8dfe1a84ad913788fe1cdfaccea9530c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "bekannt": [
+        "NOR40282402"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40235231",
+      "hash": "sha256:24edfde673ebc80fe72e3373d92ced3ba9c7f6f6222e744088d23075994483bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "historisch": [
+        "NOR40160875",
+        "NOR40215980"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40160881",
+      "hash": "sha256:59a1e214fae007ad44f695668e5f3005e71b6749903b32c8110943ca07b2494b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40215969",
+      "hash": "sha256:a04f890304650f95fd07923eee35ee36183dc7c4daf92b9190187e37afbc1314",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40160854",
+      "hash": "sha256:90f21247a52309e994e0b2027c1243e431008ef70260964ef10866cf4d6960ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40215971",
+      "hash": "sha256:9501d9b43e8879da3a0bd46b85c35f2b0a9df4c6456a06c7dd4b57d69a0fc013",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40215972",
+      "hash": "sha256:51aa4831ed74547ed3fd9dd188ceb9b989a66cbbb35d855056123f3ca6bd785d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "historisch": [
+        "NOR40160859"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40160888",
+      "hash": "sha256:367178b6edf48a81f5811a8774b555c86c595797eb306dd9ece3327b1eb083bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "bekannt": [
+        "NOR40282404"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40218506",
+      "hash": "sha256:2a0fa4fb71095d5cb0abff42600e837d718f0d76caf89cfc93a200619f44cf28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "historisch": [
+        "NOR40160889"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40218507",
+      "hash": "sha256:8106891c516fb66d909a477d9ef189db9a1756e6de0c74ad15d4e0a94c01eb66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "historisch": [
+        "NOR40160890"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40249188",
+      "hash": "sha256:93bdae3c853526f8c31ff0af6d49b3715129a260fcb1064943c83eaa6e7da8f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Rechtsmittel.lean"
+      ],
+      "bekannt": [
+        "NOR40282405"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40215960",
+      "hash": "sha256:704e24ac5e7f91d82da7f8bb31980c77f7b36f0b812dd24f834ced2effa78f24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Fuehrungsblatt.lean"
+      ],
+      "historisch": [
+        "NOR40160828"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40160831",
+      "hash": "sha256:df893041b89a3ce8e8a3a7b97388179aad62f47bee20dda33c2d263f1ca6af55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Fuehrungsblatt.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40160869",
+      "hash": "sha256:2c4e58f6e37601d7dae5c18bcd39fa919fcf8dd3b348883f0b7cd9e7f5491d6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "bekannt": [
+        "NOR40282401"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40160906",
+      "hash": "sha256:519a1e08583caf7b8746c7e8a8c592bcccce6244773c8b56aea0976dc2403248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "bekannt": [
+        "NOR40282407"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40221642",
+      "hash": "sha256:ae9854b84109c5e236d75d60609075fe3d5161f3d8f0563cbd11bb1c3f12896b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ],
+      "bekannt": [
+        "NOR40282409"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HDG 2014 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HDG 2014 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HDG 2014 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HDG/Disziplinarstrafen.lean"
+      ]
+    }
+  ]
+}

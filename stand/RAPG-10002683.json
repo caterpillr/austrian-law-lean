@@ -1,0 +1,184 @@
+{
+  "gesetzesnummer": "10002683",
+  "indizes": [
+    "27/01 Rechtsanwälte"
+  ],
+  "normen": [
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40269722",
+      "hash": "sha256:087fe5f73ca9118dc2620e85ae966e5ae637cccdcc9c8be277dd7feef324486b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR40124544",
+        "NOR40180959"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40095117",
+      "hash": "sha256:ad0181a26db68c2f138d73d8b288581f81f37a8b5be355ac9a479139cf51ada1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40280238",
+      "hash": "sha256:9e0fa1bd9bfd3bb3ce9a001c9a1618b731c92a322570581d7804c14d2cc7d6a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12033862"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40280239",
+      "hash": "sha256:47fbccdb3bdd87741d5af66d0fd8f403b2d80c1dc93136ab75ad15b9ffcb2cd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12033863"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40221893",
+      "hash": "sha256:f03f33eb91052b4ecb08eb669e236e05fe4d833f4cc8aad354d6ae072584957f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40280241",
+      "hash": "sha256:5cfe2963f41e218e2e1265d555978f0d27fd20539385054e8206a382aaa2808e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12033871",
+        "NOR40221894"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40280242",
+      "hash": "sha256:03a5be871fb89bd977321d8283390a2fc48eba9f5ef30c968be9812538eca05e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12033872"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12033876",
+      "hash": "sha256:c0cc95dc8cf63f6f3dc07f5a82aafdfb1524d8325e7b63b8d99ce08a35841f9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40221895",
+      "hash": "sha256:2b5795ed6235c3f107bd8215008fe1ebd8ed61f6c124e34053771dc219966d50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40221896",
+      "hash": "sha256:9d73631226104311123cee20e7bd1608a9370807011297f842540c3230fd4159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR40058261"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40280244",
+      "hash": "sha256:34214f9156ccfc0f32427173e1428d86a8819501d0dee3dec088a9168b7bac74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RAPG",
+      "gesetzesnummer": "10002683",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40180960",
+      "hash": "sha256:7e70076664639c55764fa64f83d51dfdf95fed7590e1df3630d4b5ea16531f3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RAPG/Pruefung.lean"
+      ]
+    }
+  ]
+}

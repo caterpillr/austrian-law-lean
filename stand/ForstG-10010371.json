@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ForstG/Bewuchshoehe.lean",
         "AustrianLawLean/ForstG/Wald.lean",
         "AustrianLawLean/ForstG/WaldAllaussagen.lean",
         "AustrianLawLean/ForstG/Waldboden.lean"
@@ -173,9 +174,290 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean",
         "AustrianLawLean/ForstG/Wiederbewaldung.lean"
       ],
-      "notiz": "nur Abs 1 lit a zitiert"
+      "notiz": "nur Abs 1 lit a zitiert",
+      "historisch": [
+        "NOR12132216"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40029340",
+      "hash": "sha256:8b8e29d7cc5823ca1ac8fb26f239af5788ab152703edaf00cd45130a8b31cdff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ],
+      "historisch": [
+        "NOR12132212"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12132217",
+      "hash": "sha256:8093bc71a4cae998e65eb0c32e8978836dcba7a1eca971856f41621539cf74c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12132222",
+      "hash": "sha256:47062f552fe8e20888d2a83cfadcf7f20d300f54fd5a40fd87a3b3f1547c22cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40029343",
+      "hash": "sha256:f6b8f089eeb0ad9b54e1cd795d86fe27b03aacd76edd218460b165078c151adf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ],
+      "historisch": [
+        "NOR12132223"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40152116",
+      "hash": "sha256:67199955f1e064b6df8d3ff18940dbfca7626966295fe727b0a3a9b74c7a98ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40152117",
+      "hash": "sha256:1dfdc68fc0f60dddcd4a267b195eceee837c92f6b8fb089b557a2b1111eb48e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40256552",
+      "hash": "sha256:3183e19abbe144495e0a7e1d5e7b8f6b355c1ee6251b5f3d485cb6d78d4236cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ],
+      "historisch": [
+        "NOR12132211",
+        "NOR40029339",
+        "NOR40152130"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40029311",
+      "hash": "sha256:b2850bc8d2cb9553bc5333fffd86e7b309feca4799a5a413e40d51aedae99fee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
+        "AustrianLawLean/ForstG/Deckungsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12132143"
+      ],
+      "notiz": "Überhang und Wurzeln aus Wald: Duldung nach Abs 1 (Kasten im Nachbarbild)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40152118",
+      "hash": "sha256:442c62fe5616dfbcfb095e1664f51e4031ab5da07d1f01f38d85e5c8203e2677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodungsanmeldung.lean"
+      ],
+      "historisch": [
+        "NOR40029314",
+        "NOR40044343"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40152115",
+      "hash": "sha256:d16e80696169d2526dc2601861be668461675581c8eded3717ab4b7d99b4962a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Feststellung.lean"
+      ],
+      "historisch": [
+        "NOR12132134",
+        "NOR40029261"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40029337",
+      "hash": "sha256:ec06bfc3382b0bebd615ae2ef8e009ea45ee1eca7964ef1e7e6403e49630d970",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40152139",
+      "hash": "sha256:28a4dfc710981696442f81895482aae9c115ebac54654711097b6bd2936a16c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Feststellung.lean"
+      ],
+      "historisch": [
+        "NOR40029355"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40256571",
+      "hash": "sha256:33b6f740b031be9db79e16b8496e5f5935b34189facfce0d4f17163596ef47dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Waldbrandkosten.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40152122",
+      "hash": "sha256:7037ae11904b0a9f38200224c715f9768045586b1e469ade5cfb9bc95f23f63b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Fristen.lean"
+      ],
+      "historisch": [
+        "NOR40029322"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12132183",
+      "hash": "sha256:e1c90ba64f81a20ce63ae74f54b1196398309782a3acb75438642af2660efa1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12132185",
+      "hash": "sha256:2c854d366c2f1edc769b730c940e69001daf8919e631cf274bd58095207303ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40152126",
+      "hash": "sha256:b65193635be68bcf9a2eff81d27c5f5b241dc4f28987692b5975d36e38f07734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "70a",
+      "dokumentnummer": "NOR40152149",
+      "hash": "sha256:13f21896c5411a1dc7e19b65bce8df9864eb70d2e75a20c66e849b8427f3b99f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12132187",
+      "hash": "sha256:77bd6485399367db75b2b7a6e254569de4d6c1c9f402c6c8cff6fd98bb55ab23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ForstG/Fristen.lean"
+      ]
     }
   ],
   "judikatur": [

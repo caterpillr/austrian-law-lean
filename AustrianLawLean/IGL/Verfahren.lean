@@ -4,8 +4,11 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Immissionsschutzgesetz – Luft: Ausweisung, Statuserhebung und Maßnahmenverordnung (§§ 7, 8, 10)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 7 (`NOR40192301`), § 8 (`NOR40192302`), § 10 (`NOR40192304`). Eine kundgemachte künftige Fassung ab 1. Jänner 2027 gibt es nicht
-(Abfrage mit `--datum 2031-01-01`); beide Fassungen sind gleich.
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 7 (`NOR40192301`), § 8 (`NOR40192302`), § 10 (`NOR40192304`). Diese Fassung ist die letzte.
+
+**Außer Kraft seit 29. Dezember 2026.** Das Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, kundgemacht am 28. Dezember 2026) ist seit dem Tag nach der Kundmachung in Kraft. Dieses Modul gilt für Sachverhalte bis 28. Dezember 2026 und bleibt für diese Zeit von Bedeutung. Das neue Recht samt Übergang rechnen `IGL2027.Grenzwerte`, `IGL2027.Plaene`, `IGL2027.Massnahmen`, `IGL2027.Genehmigung`, `IGL2027.Strafen` und `IGL2027.Rechtsschutz` (RIS-Nummer 20013372). Wortlaut laut Kundmachung:
+* **§ 54 Abs 1 IG-L 2027:** *Dieses Bundesgesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.* **Abs 2 Z 1:** außer Kraft treten *Art. I und Art. VII des Bundesgesetzes […] (Immissionsschutzgesetz – Luft, IG-L), BGBl. I Nr. 115/1997, in der Fassung BGBl. I Nr. 73/2018, unbeschadet § 55 Abs. 4*.
+* Geltung als Datum: `IGL.Grenzwerte.altesRechtGilt`.
 
 Zitate:
 * **§ 7 Abs 1 IG-L (Satz 1):** „Sofern an einer gemäß § 5 betriebenen Messstelle eine Überschreitung eines in den Anlagen 1, 2, 4 oder 5 oder in einer Verordnung nach § 3 Abs. 5 festgelegten Immissionsgrenz-, Immissionsziel- oder Alarmwerts festgestellt wird, hat der Landeshauptmann diese Überschreitung im Monatsbericht, sofern es sich um einen Halbstundenmittelwert, einen Mittelwert über acht Stunden oder einen Tagesmittelwert handelt, oder im Jahresbericht (§ 4 Abs. 2 Z 8 lit. c), sofern es sich um einen Halbjahresmittelwert, einen Jahresmittelwert oder einen Wert mit jahresbezogenen Überschreitungsmöglichkeiten handelt, auszuweisen und festzustellen, ob die Überschreitung eines Immissionsgrenzwerts auf 1. einen Störfall, 2. eine andere in absehbarer Zeit nicht wiederkehrende erhöhte Immission, 3. die Aufwirbelung von Partikeln nach der Ausbringung von Streusand, Streusalz oder Splitt auf Straßen im Winterdienst oder 4. Emissionen aus natürlichen Quellen zurückzuführen ist.“

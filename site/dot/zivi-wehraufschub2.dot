@@ -1,0 +1,22 @@
+digraph "Bild 7: Wehrdienst später oder gar nicht? Teil 3" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7: Wehrdienst später oder gar nicht? Teil 3"; labelloc=t; fontname="Helvetica";
+  "weit" [label="Haben Sie vor der\nEinberufung eine\nweiterführende Ausbildung\nbegonnen, deren Unter-\nbrechung eine außerordentliche\nHärte wäre?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.aufschub", tooltip="Haben Sie vor der Einberufung eine weiterführende Ausbildung begonnen, deren Unter- brechung eine außerordentliche Härte wäre?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#dbe9f7"];
+  "nach" [label="Wurden Sie nicht binnen 1\nJahr nach Heranziehbarkeit\neinberufen, und schadet\neine Unterbrechung der\nAusbildung Ihnen sehr?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.aufschubGrund", tooltip="Wurden Sie nicht binnen 1 Jahr nach Heranziehbarkeit einberufen, und schadet eine Unterbrechung der Ausbildung Ihnen sehr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#f2f2f2"];
+  "grund" [label="Haben Sie besonders\nwirtschaftliche oder\nfamiliäre Gründe gegen den\nDienst jetzt?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.befreiungAufAntrag", tooltip="Haben Sie besonders wirtschaftliche oder familiäre Gründe gegen den Dienst jetzt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#f2f2f2"];
+  "aufschub" [label="Aufschub beim\nMilitärkommando\nbeantragen. Bis zum\nBescheid gilt die\nEinberufung: hingehen.\nLängstens bis 15.\nSeptember im Jahr Ihres\n28. Geburtstags.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.aufschubEnde", tooltip="Aufschub beim Militärkommando beantragen. Bis zum Bescheid gilt die Einberufung: hingehen. Längstens bis 15. September im Jahr Ihres 28. Geburtstags.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "befreiung" [label="Befreiung beim\nMilitärkommando (oder bei\nder Stellung) beantragen.\nBis zum Bescheid einer\nEinberufung folgen.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.befreiungAufAntrag", tooltip="Befreiung beim Militärkommando (oder bei der Stellung) beantragen. Bis zum Bescheid einer Einberufung folgen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "keingr" [label="Derzeit kein Grund dafür.\nÄndert sich etwas, können\nSie beantragen. Folgen Sie\nder Einberufung, sonst\ndroht Strafe.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungMoeglich", tooltip="Derzeit kein Grund dafür. Ändert sich etwas, können Sie beantragen. Folgen Sie der Einberufung, sonst droht Strafe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "wehrof" [label="Offen: Fragen Sie beim\nMilitärkommando und\nstellen Sie den Antrag\nfrüh. Eine Einberufung\ngilt bis zum Bescheid.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungMoeglich", tooltip="Offen: Fragen Sie beim Militärkommando und stellen Sie den Antrag früh. Eine Einberufung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "weit" -> "aufschub" [label="ja"];
+  "weit" -> "nach" [label="nein"];
+  "nach" -> "aufschub" [label="ja"];
+  "nach" -> "grund" [label="nein"];
+  "grund" -> "befreiung" [label="ja"];
+  "grund" -> "keingr" [label="nein"];
+  "grund" -> "wehrof" [label="unklar"];
+  "nach" -> "wehrof" [label="unklar"];
+  "weit" -> "wehrof" [label="unklar"];
+}

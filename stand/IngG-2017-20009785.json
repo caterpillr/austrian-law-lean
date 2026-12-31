@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20009785",
+  "indizes": [
+    "95/08 Sonstiges Technik"
+  ],
+  "normen": [
+    {
+      "kurz": "IngG 2017",
+      "gesetzesnummer": "20009785",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40190492",
+      "hash": "sha256:1cb06a06fdf5cdb2bf2302ad7d4e7536d1f4938308f391983339d3725e134c08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IngG/Ingenieurgesetz2017.lean"
+      ]
+    },
+    {
+      "kurz": "IngG 2017",
+      "gesetzesnummer": "20009785",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40190495",
+      "hash": "sha256:d2f55c36299058233ac04377d5418c9b64813bfc83bdd10f401daaf3c2392666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IngG/Ingenieurgesetz2017.lean"
+      ]
+    },
+    {
+      "kurz": "IngG 2017",
+      "gesetzesnummer": "20009785",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40190499",
+      "hash": "sha256:6e768fc49240f73034cfdba82b0095a3995aa7821495ab1b28604b030720b45b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IngG/Ingenieurgesetz2017.lean"
+      ]
+    },
+    {
+      "kurz": "IngG 2017",
+      "gesetzesnummer": "20009785",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40190502",
+      "hash": "sha256:05052c4084bb8314158d21a363bec0d94f3c5bd58ce993efced1d83f3777015a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IngG/Ingenieurgesetz2017.lean"
+      ]
+    },
+    {
+      "kurz": "IngG 2017",
+      "gesetzesnummer": "20009785",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40202726",
+      "hash": "sha256:111a7f152742817a0050a03b7e7bb0877a0fa4549a23fddf79aa8a737a52b70d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/IngG/Ingenieurgesetz2017.lean"
+      ]
+    }
+  ]
+}

@@ -96,7 +96,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean",
         "AustrianLawLean/KKBBG/GruppenAusnahmen.lean"
+      ],
+      "historisch": [
+        "LKT40017871"
       ]
     },
     {
@@ -450,9 +454,362 @@
       "nummer": "1",
       "dokumentnummer": "LKT40021380",
       "dateien": [
-        "AustrianLawLean/KKBBG/Tagesbetreuung.lean",
-        "AustrianLawLean/KKBBG/Personal.lean"
+        "AustrianLawLean/KKBBG/Anstellung.lean",
+        "AustrianLawLean/KKBBG/Personal.lean",
+        "AustrianLawLean/KKBBG/Tagesbetreuung.lean"
+      ],
+      "notiz": "Art. II Abs. 5 LGBl. Nr. 63/2019 zitiert"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011263",
+      "hash": "sha256:8d021eb4a4d8da148fdc6be8253c2073fa41a1de5acfea0256c58ce41e56f26b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean"
       ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40013109",
+      "hash": "sha256:2eea1f2f01d40b0afd6da5f0e4f24781978b6f32b1ffe54f5429ec40a12fa840",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40011267",
+      "hash": "sha256:4336b1fb308bbc528241ab409ad4d882e70d97c8f9dadb73999cc015e17583ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40011268",
+      "hash": "sha256:20e2d4f9eb9955ced02699057396ec5d5c0bd5a7be8d469f9a6305511ab1dbdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40017877",
+      "hash": "sha256:ccf8916db8797fc53c771277daacf2938c0dd3c890d94307a1932dde62f63661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40011286",
+      "hash": "sha256:be9574be4c5e8b7449d378366bc13a503454896889776d444281be6fc97b3180",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LKT40019736",
+      "hash": "sha256:8b1a0faaa739016c45051912908f812997a45460155b1eb9eb9e9ea5269ef784",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40017882",
+      "hash": "sha256:3e8f9ba8d6b08ac40cce91bf2bfc9200c030e192f8323baff04511c70e9c0c4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ],
+      "historisch": [
+        "LKT40011285"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40021370",
+      "hash": "sha256:a1e94424dbc8a1b70196c662648387b952f53b2f8f4274a9fe6e2ca0bd9d5713",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ],
+      "historisch": [
+        "LKT40017035"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40017036",
+      "hash": "sha256:89230c9b573f5b1f5a47b26ce5f043dafe724ca32a26a170511bc8e924818c9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40019737",
+      "hash": "sha256:0b0cb9600c8f891aecb2e797c52b709dbc932c95034f77f4b7a084b91dd9725f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "LKT40017862",
+      "hash": "sha256:e67ae945bf61680921133d7f0d9c2aab3a16d2d16047e26327d9290c5a40e231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40017883",
+      "hash": "sha256:ba0375176f02a310b09f95f599e82c63d72caad3d35e8565fb4b44ea47f06bf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT40017039",
+      "hash": "sha256:a138ec4c5c86c64f30c5b35b26e73fa9115b206bd5dd5553d94c5cc2651cb987",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40017884",
+      "hash": "sha256:ce8a8fd415d0b4fa428ae76051d1773b3294b5315112ec38c599a9510c92bdf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40021371",
+      "hash": "sha256:85731f33aca1e6af738f684521a6d5e1584f0d9d224a9e119ef88fa142e0f8d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ],
+      "historisch": [
+        "LKT40019738"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40006280",
+      "hash": "sha256:fc836effa53ad98b94f6564d0a4b46e1a96d027f3fceb61725c7c2c9d8e8e306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Anstellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LKT40021369",
+      "hash": "sha256:967fb4a8fa081e664f69ae0b047441e72572b186b23bc7b8cc9c3d733d345a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Ausschluss.lean"
+      ],
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40015028"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40017876",
+      "hash": "sha256:257199de8c19c8f73db82ebabf6fef7fc0f45b8f76a4485e2029125b547add28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Jahr.lean"
+      ],
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40011274"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LKT40017857",
+      "hash": "sha256:8dbe10eaecdc653bcef4255dec5151d3f4b88a9e863b4b1059f0e5eb0b0beedf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Jahr.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "LKT40011277",
+      "hash": "sha256:eba86345dcecd3105d876488a9e2d3a7461084a4e3a96cdeb46c0d7509d22a7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Versorgung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LKT40017860",
+      "hash": "sha256:4bc1e7175defb5ad9afc6aefcf8da192e8bfd4364ce8c8bd2fd23b145968b773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Versorgung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LKT40013106",
+      "hash": "sha256:a495352e89aab99168b354613442837e88fb3ec137c5fb4d9ad07724f8054ae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Kinderschutz.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "LKT40021362",
+      "hash": "sha256:9f0cbc79915727d4726d740f9ded207621a9a26ef9b5fab7ae215fc36c338a67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Kinderschutz.lean"
+      ],
+      "land": "Kärnten"
     }
   ]
 }

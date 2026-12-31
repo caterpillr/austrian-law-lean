@@ -1,0 +1,38 @@
+digraph "Muss ich Bücher führen und bilanzieren?\nBei „unklar“ weiter Bücher führen" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich Bücher führen und bilanzieren?\nBei „unklar“ weiter Bücher führen"; labelloc=t; fontname="Helvetica";
+  "verein" [label="Geht es um einen\nVerein?", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.erweitert", tooltip="Geht es um einen Verein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#dbe9f7"];
+  "gen" [label="Um eine Genossenschaft?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Um eine Genossenschaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "stift" [label="Um eine Privatstiftung?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Um eine Privatstiftung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html", fillcolor="#f2f2f2"];
+  "kap" [label="Um eine GmbH, AG,\nFlexCo oder andere\nKapitalgesellschaft?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.Art", tooltip="Um eine GmbH, AG, FlexCo oder andere Kapitalgesellschaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "voll" [label="OG oder KG, die ein\nUnternehmen betreibt\nund bei der kein Mensch\nunbeschränkt haftet\n(etwa GmbH & Co KG)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.Art", tooltip="OG oder KG, die ein Unternehmen betreibt und bei der kein Mensch unbeschränkt haftet (etwa GmbH & Co KG)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "aus" [label="Ist dieser Betrieb nur\nfreier Beruf, nur Land-\noder Forstwirtschaft\noder nur Überschuss\nder Einnahmen (etwa\nVermietung)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.Art", tooltip="Ist dieser Betrieb nur freier Beruf, nur Land- oder Forstwirtschaft oder nur Überschuss der Einnahmen (etwa Vermietung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "b-verein" [label="Für Vereine gelten\neigene Regeln: weiter\nmit Bild 5.", URL="docs/AustrianLawLean/VerG/Rechnungslegung.html#AustrianLawLean.VerG.Rechnungslegung.erweitert", tooltip="Für Vereine gelten eigene Regeln: weiter mit Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-gen" [label="Ja: Rechnungswesen und\njedes Jahr ein\nAbschluss. Bilanz nach\nUGB: bei über 1 Mio\nUmsatz oder zwei von\n6,25 Mio Bilanz,\n12,5 Mio Umsatz,\n50 Beschäftigten.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Ja: Rechnungswesen und jedes Jahr ein Abschluss. Bilanz nach UGB: bei über 1 Mio Umsatz oder zwei von 6,25 Mio Bilanz, 12,5 Mio Umsatz, 50 Beschäftigten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275603/NOR40275603.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-stift" [label="Ja: Der\nStiftungsvorstand muss\nBücher führen und\nbilanzieren.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Ja: Der Stiftungsvorstand muss Bücher führen und bilanzieren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-kap" [label="Ja, immer: Bücher und\nJahresabschluss. Wie\ngroß die Gesellschaft\nist, sagt Bild 4.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Ja, immer: Bücher und Jahresabschluss. Wie groß die Gesellschaft ist, sagt Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ohnevoll" [label="Ja, immer: Bücher und\nJahresabschluss. Wie\ngroß die Gesellschaft\nist, sagt Bild 4.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Ja, immer: Bücher und Jahresabschluss. Wie groß die Gesellschaft ist, sagt Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ausgenommen" [label="Nach dem UGB nein.\nSteuerlich\nAufzeichnungen führen.\nLand- und\nforstwirtschaftliche\nBetriebe: ab 2027 bei\nmehr als 1 Million Euro\nUmsatz in zwei Jahren\nBücher auch steuerlich.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Nach dem UGB nein. Steuerlich Aufzeichnungen führen. Land- und forstwirtschaftliche Betriebe: ab 2027 bei mehr als 1 Million Euro Umsatz in zwei Jahren Bücher auch steuerlich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-umsatz" [label="Es kommt auf den Umsatz\nan: weiter mit Bild 2.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Es kommt auf den Umsatz an: weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-formoffen" [label="Offen: Lassen Sie die\nRechtsform klären.\nFühren Sie bis dahin\nBücher.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig", tooltip="Offen: Lassen Sie die Rechtsform klären. Führen Sie bis dahin Bücher.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "verein" -> "b-verein" [label="ja"];
+  "verein" -> "gen" [label="nein"];
+  "gen" -> "b-gen" [label="ja"];
+  "gen" -> "stift" [label="nein"];
+  "stift" -> "b-stift" [label="ja"];
+  "stift" -> "kap" [label="nein"];
+  "kap" -> "b-kap" [label="ja"];
+  "kap" -> "voll" [label="nein"];
+  "voll" -> "b-ohnevoll" [label="ja"];
+  "voll" -> "aus" [label="nein"];
+  "aus" -> "b-ausgenommen" [label="ja"];
+  "aus" -> "b-umsatz" [label="nein"];
+  "aus" -> "b-formoffen" [label="unklar"];
+  "voll" -> "b-formoffen" [label="unklar"];
+  "kap" -> "b-formoffen" [label="unklar"];
+  "stift" -> "b-formoffen" [label="unklar"];
+  "gen" -> "b-formoffen" [label="unklar"];
+  "verein" -> "b-formoffen" [label="unklar"];
+}

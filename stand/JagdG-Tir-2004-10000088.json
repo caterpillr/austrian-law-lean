@@ -89,6 +89,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Fragen/DiagrammWildschaden.lean",
         "AustrianLawLean/TirJagdG/Wildschaden.lean"
       ]
     },
@@ -201,7 +202,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TirJagdG/Pacht.lean"
+        "AustrianLawLean/TirJagdG/Pacht.lean",
+        "AustrianLawLean/TirJagdG/Pachtbindung.lean"
+      ],
+      "historisch": [
+        "LTI40037549"
       ]
     },
     {
@@ -215,7 +220,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TirJagdG/Pacht.lean"
+        "AustrianLawLean/TirJagdG/Pacht.lean",
+        "AustrianLawLean/TirJagdG/Pachtbindung.lean"
       ]
     },
     {
@@ -471,6 +477,82 @@
       "dateien": [
         "AustrianLawLean/TirJagdG/Jagdschutz.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LTI40053954",
+      "hash": "sha256:e1b4357ead197a1b4c3df5c8835cf62251d000d1eeca13eb8d7e6d9bc0abf412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verhuetung.lean"
+      ],
+      "historisch": [
+        "LTI40051043"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "52b",
+      "dokumentnummer": "LTI40053962",
+      "hash": "sha256:d736973f1df68933563d2e1356a028f56633f79138b703c0ca93491b9101a3c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verhuetung.lean"
+      ],
+      "historisch": [
+        "LTI40037587"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "52c",
+      "dokumentnummer": "LTI40053963",
+      "hash": "sha256:a2628d6e62dd220ff096627141e24e397d574909df6e28feb2e61175e23981e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verhuetung.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "52d",
+      "dokumentnummer": "LTI40053956",
+      "hash": "sha256:b00279123fedf7d7bf2ad3748ad2e400e53c6bae457f81c460b60cff3be31518",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verhuetung.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LTI40037552",
+      "hash": "sha256:c3ec00356c54bc8621c18d5402c9825cca4fbb370da63f9799af5a22df74f618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pachtbindung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -528,6 +610,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TirJagdG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verhuetung.lean"
       ]
     }
   ]

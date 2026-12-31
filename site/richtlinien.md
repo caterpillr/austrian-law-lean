@@ -1,9 +1,9 @@
 # Richtlinien
 
-*Inoffiziell, keine Rechtsauskunft (siehe [Haftungsausschluss](index.html#haftungsausschluss)).*
+Wie Behörden ein Gesetz auslegen, vor allem das Finanzministerium im Steuerrecht: die Richtlinien und Erlässe, die das Projekt
+heranzieht, nach Herausgeber. Sie binden die Gerichte nicht ([Rechtsstatus](#rechtsstatus)).
 
-In der Praxis zählt oft auch, wie eine Behörde ein Gesetz auslegt. Das steht in Richtlinien und Erlässen, im Steuerrecht vor allem
-in denen des Finanzministeriums. Hier stehen die Stellen, die das Projekt heranzieht, geordnet nach Herausgeber:
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 <!-- RICHTLINIEN_GRUPPEN -->
 

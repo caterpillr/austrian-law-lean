@@ -1,0 +1,23 @@
+digraph "Bild 5: Wehrdienst später oder gar nicht? Teil 1" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Wehrdienst später oder gar nicht? Teil 1"; labelloc=t; fontname="Helvetica";
+  "haft" [label="Sind Sie in Haft oder sonst\nangehalten, oder haben Sie\nStrafaufschub oder\nStrafunterbrechung?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Sind Sie in Haft oder sonst angehalten, oder haben Sie Strafaufschub oder Strafunterbrechung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#dbe9f7"];
+  "geist" [label="Gehören Sie einer anerkannten\nKirche oder Religionsgesellschaft\nan und sind Priester, in\nSeelsorge oder geistlichem\nLehramt nach Theologiestudium,\nOrdensmitglied mit ewigen\nGelübden oder Theologie-\nstudent fürs geistliche Amt\n(ohne Zustimmung zur\nEinberufung)?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Gehören Sie einer anerkannten Kirche oder Religionsgesellschaft an und sind Priester, in Seelsorge oder geistlichem Lehramt nach Theologiestudium, Ordensmitglied mit ewigen Gelübden oder Theologie- student fürs geistliche Amt (ohne Zustimmung zur Einberufung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#f2f2f2"];
+  "abk" [label="Befreit Sie ein Abkommen vom\nWehrdienst, oder haben Sie 2\nJahre bestätigten Entwicklungs-\nhilfedienst im Ausland geleistet\n(ohne Zustimmung zur\nEinberufung)?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Befreit Sie ein Abkommen vom Wehrdienst, oder haben Sie 2 Jahre bestätigten Entwicklungs- hilfedienst im Ausland geleistet (ohne Zustimmung zur Einberufung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#f2f2f2"];
+  "haftaus" [label="Für die Zeit der Haft oder des\nAufschubs keine Einberufung.\nDanach wieder möglich.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Für die Zeit der Haft oder des Aufschubs keine Einberufung. Danach wieder möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#d0d0d0", peripheries=2];
+  "geistaus" [label="Keine Einberufung zum\nPräsenzdienst ohne Ihre\nZustimmung. Belegen Sie das\nbeim Militärkommando.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Keine Einberufung zum Präsenzdienst ohne Ihre Zustimmung. Belegen Sie das beim Militärkommando.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#d0d0d0", peripheries=2];
+  "abkommen" [label="Offen: Dann keine Einberufung\nohne Ihre Zustimmung. Belegen\nSie es beim Militärkommando und\nlassen Sie es sich bestätigen.\nNach Entwicklungshilfe bleibt\nder Einsatzdienst möglich.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Offen: Dann keine Einberufung ohne Ihre Zustimmung. Belegen Sie es beim Militärkommando und lassen Sie es sich bestätigen. Nach Entwicklungshilfe bleibt der Einsatzdienst möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#d0d0d0", peripheries=2];
+  "w6" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#d0d0d0", peripheries=2];
+  "wehrof" [label="Offen: Fragen Sie beim\nMilitärkommando und\nstellen Sie den Antrag\nfrüh. Eine Einberufung\ngilt bis zum Bescheid.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungMoeglich", tooltip="Offen: Fragen Sie beim Militärkommando und stellen Sie den Antrag früh. Eine Einberufung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "haft" -> "haftaus" [label="ja"];
+  "haft" -> "geist" [label="nein"];
+  "geist" -> "geistaus" [label="ja"];
+  "geist" -> "abk" [label="nein"];
+  "abk" -> "abkommen" [label="ja"];
+  "abk" -> "w6" [label="nein"];
+  "abk" -> "wehrof" [label="unklar"];
+  "geist" -> "wehrof" [label="unklar"];
+  "haft" -> "wehrof" [label="unklar"];
+}

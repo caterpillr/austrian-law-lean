@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "10002891",
+  "indizes": [
+    "20/04 Erbrecht einschließlich Anerbenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KEHG",
+      "gesetzesnummer": "10002891",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40173207",
+      "hash": "sha256:7c49f8a723f9cd98bda6a597f5b70370bc15d22211ca56746c97efc71ca294b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean"
+      ]
+    },
+    {
+      "kurz": "KEHG",
+      "gesetzesnummer": "10002891",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40214146",
+      "hash": "sha256:4cbcdece609fdc9db5f3160fec1b0d77f6a0b5204431c488353fe6d3e492a8e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean"
+      ]
+    },
+    {
+      "kurz": "KEHG",
+      "gesetzesnummer": "10002891",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12034997",
+      "hash": "sha256:9462cb4316cb8c2b31b4efce72632d4144bd11c8625440742361228d4e98a708",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean"
+      ]
+    },
+    {
+      "kurz": "KEHG",
+      "gesetzesnummer": "10002891",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40173219",
+      "hash": "sha256:24a8575495c6b9401bfb09cc1df0fb4a16506b37446e3d404bf4f1e4a951cf7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean",
+        "AustrianLawLean/Hoefe/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "KEHG",
+      "gesetzesnummer": "10002891",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40173220",
+      "hash": "sha256:4f8359518d87e086ceef5428fafde41da09bee09baa4cd32255c2ea106af1d11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean",
+        "AustrianLawLean/Hoefe/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "KEHG",
+      "gesetzesnummer": "10002891",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40214152",
+      "hash": "sha256:937ce46b3cb39eb43640fcad4051a0da1d93880f993893ac07f6d526b2c4a21b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KEHG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KEHG/Erbhof.lean",
+        "AustrianLawLean/Hoefe/Gemeinsam.lean"
+      ]
+    }
+  ]
+}

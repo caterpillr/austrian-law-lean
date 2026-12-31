@@ -1,0 +1,2 @@
+## Bis 13 Jahre
+| 7 | Arbeit | Als Beamter in Oberösterreich (Vater) haben Sie bei Annahme oder unentgeltlicher Pflege mit Adoptionsabsicht eines Kindes, das schon 2 ist, Anspruch auf sechs Monate Karenz, wenn das Kind noch keine 7 ist. | um den Geburtstag | [§ 5 Oö. VKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40007065/LOO40007065.html) · [Modell](AustrianLawLean/OoeVaeKG/Adoption.lean) |

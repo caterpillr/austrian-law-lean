@@ -140,9 +140,231 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KflG/Betrieb.lean"
+        "AustrianLawLean/KflG/Betrieb.lean",
+        "AustrianLawLean/KflG/Pflichten.lean"
       ],
       "notiz": "Strafrahmen"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40147464",
+      "hash": "sha256:27ab6251dd76deab2e66b03c99d8fb9e07a34c5d6696a328016f0b5d691fa78b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Berufszugang.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40147465",
+      "hash": "sha256:9dc133c4eee2cf8d77c72134a17b07453717327f0d2b88b6abdfe65f45983cf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Berufszugang.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40147485",
+      "hash": "sha256:ac608ef63b443ff2d2e423bc0ffd265e6be1c3e006050a72cf77efd2555cc8dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Berufszugang.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40000909",
+      "hash": "sha256:6d91ac77042b33550d94414fb153ea1a147a7bbf23db881148d5beb1e6a2dfe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Berufszugang.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40074080",
+      "hash": "sha256:be1668801422c342217695c3569b0d8a2daade17e473f6989bcf27681bd73eca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40170314",
+      "hash": "sha256:7ac4938f5dff55ab2367507fbdfaa02a0b5c8a04699276f909b3a7fccd9f86f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40170315",
+      "hash": "sha256:49634668010d09c693a4bfe40dc7b7a3bbc9d113a7f7920e8d60702965be928d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40170316",
+      "hash": "sha256:6bf1dd71e76442ce7e995fff646e5a879b73eb27d0e7bf1b0fa436a518bc8e2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40170323",
+      "hash": "sha256:59f073b1390b2e1ea9efdadc34ee897a421b6b093fae2e52671501544fb6763d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40259186",
+      "hash": "sha256:68f6f4fec0434ea733a6113eb0c556d197026e8ca1610b678da0908ec0adf2be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Haltestellen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40259187",
+      "hash": "sha256:80f7ee299449ece74812802d561ce4388bd318300def4c673aa10fc2f5ada96f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Haltestellen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40259188",
+      "hash": "sha256:729adfbce1a1e9a32395a8a3ed00212a3ae523fa332d572b593d90b654238b24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Haltestellen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40259190",
+      "hash": "sha256:d3b56bc2c678c2050fd070d80f2f8468b56c8eaed4145deec97b87b73307df16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Haltestellen.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40242630",
+      "hash": "sha256:d65abe3fcefc263e995599c03418b47d7625a1623d131a7b1a5496a356ffc0de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40147486",
+      "hash": "sha256:655adba155bd3682081bec431a576d857b37f964c6fcc134f7e5f57789487d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40147487",
+      "hash": "sha256:25bb3d9029b516911a8cf66df32026ae76fe2d86fbc0194be5236e14c822a588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40270591",
+      "hash": "sha256:707e542fefb3d814e4063c924d0c2b2fc0dea94f2fa759566753b4ea0503654a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KflG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -209,6 +431,38 @@
         "AustrianLawLean/KflG/Konzession.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Berufszugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Erloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Haltestellen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Haltestellen.lean"
+      ]
     }
   ]
 }

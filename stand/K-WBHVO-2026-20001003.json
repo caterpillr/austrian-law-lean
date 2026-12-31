@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20001003",
+  "indizes": [
+    "38 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-WBHVO-2026",
+      "gesetzesnummer": "20001003",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020742",
+      "hash": "sha256:c4018812d6999a75aba7d3f9cbe24e12a14b914961e430846c6cb131167e6d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBHG/Beihilfe.lean"
+      ]
+    }
+  ]
+}

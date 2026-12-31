@@ -1,13 +1,10 @@
 # Steuern und Abgaben
 
-Welche Steuern, Abgaben und Gebühren es in Österreich gibt, **auf welchem Gesetz sie beruhen** und **ob das Projekt sie im
-Modell nachrechnet**. Wie gezählt wird und woher die Liste stammt, steht [unter der Liste](#uber-diese-liste).
+Welche Steuern, Abgaben und Gebühren es in Österreich gibt und auf welchem Gesetz sie beruhen. [Wie gezählt wird](#uber-diese-liste), steht unter der Liste.
 
 <!-- STEUERN_KENNZAHL -->
 
 ## Die Liste nach Gruppen
-
-Jede Gruppe hat eine eigene Unterseite mit allen Einträgen, Rechtsgrundlagen, Sätzen und Modell-Links:
 
 <!-- STEUERN_UEBERSICHT -->
 
@@ -18,17 +15,15 @@ die dem Land oder der Gemeinde zufließen):
 
 ## Über diese Liste
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Die Liste ist eine Übersicht, kein Steuerratgeber. Beträge und Sätze stehen nur
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Die Liste ist eine Übersicht, kein Steuerratgeber. Beträge und Sätze stehen nur
 dort, wo sie im Gesetzestext gelesen wurden, mit dem Stand vom 7. Dezember 2026; sie ändern sich laufend. Verbindlich ist
 nur der im Bundesgesetzblatt oder Landesgesetzblatt kundgemachte Text. Im Zweifel fragen Sie die Finanzverwaltung, eine
-Steuerberaterin oder einen Steuerberater.
-</div>
+Steuerberaterin oder einen Steuerberater.</p>
 
 ## Wie viele Steuern gibt es?
 
-Immer wieder heißt es, Österreich habe „über 100 Steuern“. Das lässt sich nachzählen: Die Liste nennt jede Abgabe einzeln,
-mit Gesetz und Paragraph, und kommt auf deutlich mehr als 100. Mitgezählt sind neben den Steuern im engeren Sinn auch
+Eine amtliche Zahl haben wir nicht gefunden. Diese Liste nennt jede Abgabe einzeln, mit Gesetz und Paragraph; wie viele es sind, steht
+oben auf der Seite. Mitgezählt sind neben den Steuern im engeren Sinn auch
 Gebühren, Beiträge und Umlagen sowie die Abgaben der Länder und Gemeinden. So wird gezählt:
 
 * **Eine Zeile je Land:** Dieselbe Abgabenart (etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte

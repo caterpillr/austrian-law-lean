@@ -1,0 +1,125 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000373",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40014851",
+      "hash": "sha256:25983bd2093f2e35ab7dced07e873438b8691ddfa814b0814ff34b52e145d7a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40014834",
+      "hash": "sha256:03a7339aed5f2e9fff4519496d92350ed9201918b77957ec74a7c40aae2aec21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40014835",
+      "hash": "sha256:6387a8049f8ba16b5fda87a8151f5062b7cfdc5a54cd5bec49628f7310350315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40014839",
+      "hash": "sha256:4aab88eea402ec36112e9ce7f33d8b3535a6cf5fa6044b5079fefe7420722964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40014841",
+      "hash": "sha256:6f63b62bac3e16bfbfe821995c25dc7df4472b777baab8ac8a23cfa815483786",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40019679",
+      "hash": "sha256:ad895237a4af642b9526ae8c3cff0871feea4c4cfc25edd3e38a5e2a629bb09d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Besamung.lean"
+      ],
+      "historisch": [
+        "LKT40014844"
+      ]
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40014853",
+      "hash": "sha256:4a0d9b586a1061b00d47a859be5fe653371bea88bf54ab13123792349c405ae7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40014846",
+      "hash": "sha256:7831124856af853969bb027721c0993a69d840613418180092c818c979bcc18b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KTZG/Gemeinden.lean"
+      ]
+    }
+  ]
+}

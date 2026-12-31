@@ -229,6 +229,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean",
         "AustrianLawLean/BgldFLG/Wirkungen.lean",
         "AustrianLawLean/Flurverfassung/Belastungen.lean"
       ]
@@ -330,6 +331,238 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40003785",
+      "hash": "sha256:c47e8c1b599a7319d80f9750e0fe58441a47cd965e39283d2800f1d46caf83a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean"
+      ],
+      "historisch": [
+        "LBG12006088",
+        "LBG40009649",
+        "LBG40009650"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG12001425",
+      "hash": "sha256:e4d1903002432b479c011e5aee04520b5c2dabb484120511411e2d5eb5881529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40015843",
+      "hash": "sha256:3caec36e35cfc61784d2e4451f62bcaf5abeec9f8a9296ecd64aab57c37a7241",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG12001431",
+      "hash": "sha256:6068b64d851ec15fcc1772c5767bb9246cc06195d56f7059f83f4efeec66ba6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LBG12001427",
+      "hash": "sha256:1c893615911627ed03ce0d2298a879b57e8f7bed149c128b7149a1ed6402b806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40003786",
+      "hash": "sha256:10d76dae3ab3e8d088809f6720227c02280f45729fbefbc66387bb4ba0c59db3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG12001434",
+      "hash": "sha256:b1b4822d5a400100317a981790c548788e74bab97ab5767922ba4543baa797db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LBG12001436",
+      "hash": "sha256:1024f08ccc01df51091fb794a42b8436ba787b726620bded087224d127069afa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LBG12001437",
+      "hash": "sha256:9ca8fa6771ebaa456f283252637f8dace564cc7abf193603d7a197ec37732de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LBG12001439",
+      "hash": "sha256:0952881892d9a3214b3a6022346db71d9b7b4fabbfb804ce885798b360884695",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG12001440",
+      "hash": "sha256:6192ecff7b10f673f45c4d0ab867a36791bcd0b455d0ac94e88c0a0cb7f7408b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG12001441",
+      "hash": "sha256:4343ef375bab976c28b4e05e3a4924b112e8a4d5b2de02d7c20c623dfc6de808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LBG12001442",
+      "hash": "sha256:96545cc8e101a47d6f4324845d44c0d39ecc29c06aff72c99df59c7376a68891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LBG40009658",
+      "hash": "sha256:6c7fe4e2d6c175f7e072ffda19ae3a96a9b89e4b1805012891797379e45199fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ],
+      "historisch": [
+        "LBG12001443"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LBG40009659",
+      "hash": "sha256:811e0f75919fa5a0dd25693debdaff90ebaa35a0380611be68209d1ef86b2aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Flurbereinigung.lean"
+      ],
+      "historisch": [
+        "LBG12006084"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Bgld-FLG §25",
+      "gericht": "Vwgh",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Plan.lean"
       ]
     }
   ]

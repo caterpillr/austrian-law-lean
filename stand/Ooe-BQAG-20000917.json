@@ -1,0 +1,192 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000917",
+  "indizes": [
+    "89 Sonstiges (Wirtschaft)"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40017915",
+      "hash": "sha256:31ae5e4f3e94fd8b019d72f352b81f6feab60ab98855a3a207d5d031441fdb59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40017919",
+      "hash": "sha256:906fbeb84cca9e4eed924db66a3f9a1ea48d53280aff81e0659da82c7ed66682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Dienstleistung.lean",
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40017924",
+      "hash": "sha256:5927f3ba497bbf81352afaecf6da0bc111b20c82e08100358dac7b10ab21b2ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40017925",
+      "hash": "sha256:5eb790749d02c24c7d360458f2a1526e01f720607055b44b96c1c10eacefcb55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40017910",
+      "hash": "sha256:be5c89bcb4c46ec7c50ec8e85d29a6b6e31a0d0d7cc6d7a1e2165f983ea0dd20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40017911",
+      "hash": "sha256:1b54c4af4d83db4ba4361b047b53d503aca7cc240c86c832b3df2d6a1bcbc8e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40017912",
+      "hash": "sha256:309f222ae89ae09ae0931055b55844992c2396cc80fc7326fa69950f488be41f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40021595",
+      "hash": "sha256:44c1d71d2196a4e0118546846657878174cad8c99e86d02cca4cab42b37bc57f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40017914",
+      "hash": "sha256:7756528ec9233d57dd8863826ffa5d3e4431a1dbd123d722b7113418afbb942a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40017917",
+      "hash": "sha256:a5f1da36e767b8f653eb41971d723d84c7962ea61685e2e00b6e040b29594808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40021596",
+      "hash": "sha256:f00db8efbda4f8b32bafc00601b9cddf9ee8caaa14f0872b07650499cd10b02a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40017920",
+      "hash": "sha256:7acb437bc774a67c0f6b53bdc42ff5b977f2fab79048189e2410486269a04efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40017930",
+      "hash": "sha256:43c2939c295c3bc32dcd97d3c65c98c342675313e4568e96aea46980a0006f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Dienstleistung.lean"
+      ]
+    }
+  ]
+}

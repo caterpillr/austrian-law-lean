@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000122",
+  "indizes": [
+    "9440 Krankenanstalt, Spital"
+  ],
+  "normen": [
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40053869",
+      "hash": "sha256:dae27f3eceed649548716944bf65c341608dca30dbc75279f6956c3b5e3bb274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40041796",
+      "hash": "sha256:8c27fa3b63b92dbc7dba5ac59f82d98e14703e815d02f82a1f87c67008fe430a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40015488",
+      "hash": "sha256:5d9c690412f815f93a8d902d097a0e449ce5fe8cd3885e620bcbd888d6d4c3a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40049866",
+      "hash": "sha256:5b6e2f25299e29bd614543b66fd55d5c642d38ee139cb6d30d718dae45301689",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40049867",
+      "hash": "sha256:c3ce9f18204b1225c3d6dac89a281cd74eb2edb30a0bab472f1cc2d5ab0eb30e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

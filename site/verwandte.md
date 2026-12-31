@@ -1,11 +1,7 @@
 # Verwandte Projekte
 
 Seit Anfang Dezember 2026 schreiben mehrere Projekte Recht in Lean 4: das Recht ganzer Länder (USA, Kanada, Italien und
-weitere), die Verfassung Indiens, und in Österreich die Plattform Offenes Recht. Diese Seite ordnet sie ein; jedes Projekt oder jede Gruppe hat eine eigene Unterseite mit Stand und Quellen.
-
-Eine Übersicht über alle bekannten Projekte weltweit führt die [Lean Law Map](https://lszoszk.github.io/lean-law-map/): eine Karte
-mit Stand, Ansatz und Prüfung des Lean-Baus je Eintrag (am 16. 12. 2026 über 300 Einträge aus 69 Ländern, in 139 läuft ein
-Lean-Bau in GitHub Actions). Dieses Projekt ist dort unter „austrian-law-lean“ eingetragen.
+weitere), die Verfassung Indiens, und in Österreich die Plattform Offenes Recht. Die Tabelle ordnet sie ein.
 
 | Projekt | Gegenstand | Was Lean dort prüft | Unterseite |
 |---|---|---|---|
@@ -16,6 +12,10 @@ Lean-Bau in GitHub Actions). Dieses Projekt ist dort unter „austrian-law-lean�
 | [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (Indien) | die Verfassung mit allen Änderungen | Wiedergabe der Änderungsgeschichte Wort für Wort, Gesetzentwürfe gegen Tests | [leanvidhan](verwandte/leanvidhan.html) |
 | Türkei, UN-Vertragsreihe, EU, Deutschland, Niederlande, Ungarn und weitere | ausgewählte Gesetze oder Verweise ganzer Bestände | meist Verweise, teils Modelle mit Sätzen | [Weitere Projekte in Lean](verwandte/lean-projekte.html) |
 | Catala, L4, Schweiz (Sprachfassungen), Arbeiten aus Österreich | eigene Sprachen für Gesetze, Fehlersuche, Prototypen | kein Lean oder nur Verweise; bei L4 ein SMT-Solver | [Weitere verwandte Arbeiten](verwandte/weitere-arbeiten.html) |
+
+Eine Übersicht über alle bekannten Projekte weltweit führt die [Lean Law Map](https://lszoszk.github.io/lean-law-map/): eine Karte
+mit Stand, Ansatz und Prüfung des Lean-Baus je Eintrag (am 16. 12. 2026 über 300 Einträge aus 69 Ländern, in 139 läuft ein
+Lean-Bau in GitHub Actions). Dieses Projekt ist dort unter „austrian-law-lean“ eingetragen.
 
 ## Offenes Recht (Österreich)
 

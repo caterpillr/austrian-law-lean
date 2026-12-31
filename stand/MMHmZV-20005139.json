@@ -1,0 +1,125 @@
+{
+  "gesetzesnummer": "20005139",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40174841",
+      "hash": "sha256:a99b418aceacb5972fc15da214fc049dbad3d4cdb2edfe5241d05e30e39f6e26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40085119",
+      "hash": "sha256:a36be9cbdcdf69e62e1e9ea05a53817b7f2eb6c9d58359c78ca275bc14da3b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40174838",
+      "hash": "sha256:11d7dce3256729a3d4847c4cc6adc4bce8a8beec0e2c1b1ad10493d886b69d9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40085121",
+      "hash": "sha256:3e56e9683f2e4a43f8a177f0657ba2452242023635fe121375a8fb162054ad9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40085122",
+      "hash": "sha256:55115fce5171a6c89fa1a7ed166618af4af42329499131ad14507a54adccbdd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40085123",
+      "hash": "sha256:5d35c6d92068026b215ef4a0ee06295608401b57a3113fc3e01cc02dcc15d749",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40085124",
+      "hash": "sha256:cfae0ef6840f944f174c77c0d493dcb88c71448663191d54a772cd3eb83f539c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40174840",
+      "hash": "sha256:bd74533bf62dd45fc0009ff2cd56b11893ff1924f40ccda990212180ce787614",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmZV",
+      "gesetzesnummer": "20005139",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40174839",
+      "hash": "sha256:e7504d07aff115f7eb924e463ed6209d4263d0b290d014179c592143a976066b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmZV/Zeugnis.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001084",
+  "indizes": [
+    "8205 Bauprodukte"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40026951",
+      "hash": "sha256:7143ac81948420c17b3abdfe9d8e119990859926784d1d9bc4b25d7510069ef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40018279",
+      "hash": "sha256:021c17aacf5f51a2ebacf8e0b57a2d89a1b1b05201492bce3bd6cc7215e2ebd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "art": "§",
+      "nummer": "16d",
+      "dokumentnummer": "LBG40026958",
+      "hash": "sha256:95e48a9cd4676e9acf5ffee5690510bc861d78bff997ffc657e25ae5264d7f93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40018268",
+      "hash": "sha256:ba6a3eaa394f3e11a22ad229c56dbc585a855e880975ec6a8a020338edc5167c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40018269",
+      "hash": "sha256:3a753ba19774f3054fe0e53131936a355d623df842d4dca3690620af50518065",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LBG40026954",
+      "hash": "sha256:0e784d18a8ff273b0bb054c515b6b32d6e6627bdbc80e27892e190eeb28a5d13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40026946",
+      "hash": "sha256:62bb63ee46e5f602188d2b84b63085215e8108a5559822a8a2bbcd65b12a5523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40018277",
+      "hash": "sha256:59365721baed1a16d39fa0d16cff564dccbced3a5afa1e135d38f953009983a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40018271",
+      "hash": "sha256:afb307bf33c6dd1ae008cb7c99c5985ac420449b07babb41a6ceb033b4b51c12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40018272",
+      "hash": "sha256:4aaa41de31a92ea4f8fd0335c9d7ac5909e6a072400ff6e18026405bbf248153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40018274",
+      "hash": "sha256:0023ff144ea582dd3484b036be8c4cb5f6373272a7f9fa64a7f5822d3f384b60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40018278",
+      "hash": "sha256:6ca29c2d75810012fca88f829feb622072a175cde2142d5056ee9f931cc323d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Zulassung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+digraph "Ein Tier hat den Schaden gemacht. Unsicher? Halter anschreiben, beraten.\nDie Pflichten beim Hund stehen auf der Seite Hunde." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ein Tier hat den Schaden gemacht. Unsicher? Halter anschreiben, beraten.\nDie Pflichten beim Hund stehen auf der Seite Hunde."; labelloc=t; fontname="Helvetica";
+  "reiz" [label="Hat jemand das Tier\nangetrieben, gereizt\noder schlecht\nverwahrt? (auch ein\nFremder)", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Hat jemand das Tier angetrieben, gereizt oder schlecht verwahrt? (auch ein Fremder)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#dbe9f7"];
+  "alm" [label="War es ein Weidetier\nauf Alm oder Weide?", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="War es ein Weidetier auf Alm oder Weide?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#f2f2f2"];
+  "stand" [label="Beweist der Halter,\ndass er richtig\nverwahrt hat?\nAnerkannte Standards\nder Tierhaltung\nzählen; Besucher\nmüssen auch selbst\naufpassen.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Beweist der Halter, dass er richtig verwahrt hat? Anerkannte Standards der Tierhaltung zählen; Besucher müssen auch selbst aufpassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#f2f2f2"];
+  "beweis" [label="Beweist der Halter,\ndass er für die nötige\nVerwahrung oder\nAufsicht gesorgt hat?", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Beweist der Halter, dass er für die nötige Verwahrung oder Aufsicht gesorgt hat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#f2f2f2"];
+  "taeter" [label="Diese Person haftet,\nauch wenn sie das Tier\nnicht hält. Auch den\nHalter können Sie\nbelangen, wenn er die\nVerwahrung nicht\nbeweist.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Diese Person haftet, auch wenn sie das Tier nicht hält. Auch den Halter können Sie belangen, wenn er die Verwahrung nicht beweist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#d0d0d0", peripheries=2];
+  "halter-nein" [label="Der Halter des Tieres\nhaftet so nicht. Seine\nBeweise prüfen, Zeugen\nsuchen. Andere\nSchuldige bleiben\n(Bild 2).", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Der Halter des Tieres haftet so nicht. Seine Beweise prüfen, Zeugen suchen. Andere Schuldige bleiben (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#d0d0d0", peripheries=2];
+  "halter-ja" [label="Der Halter haftet, weil\ner die Verwahrung\nnicht beweist. Melden\nSie den Fall seiner\nHaftpflicht- oder\nTierhalter-\nversicherung. Mitschuld\nkürzt nur.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Der Halter haftet, weil er die Verwahrung nicht beweist. Melden Sie den Fall seiner Haftpflicht- oder Tierhalter- versicherung. Mitschuld kürzt nur.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#d0d0d0", peripheries=2];
+  "halter-offen" [label="Offen: Anspruch beim\nHalter und seiner\nVersicherung anmelden.\nDer Halter muss die\nVerwahrung beweisen.\nZeugen suchen, nichts\nabfinden lassen,\nberaten.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier", tooltip="Offen: Anspruch beim Halter und seiner Versicherung anmelden. Der Halter muss die Verwahrung beweisen. Zeugen suchen, nichts abfinden lassen, beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216683/NOR40216683.html", fillcolor="#d0d0d0", peripheries=2];
+  "reiz" -> "taeter" [label="ja"];
+  "reiz" -> "alm" [label="nein"];
+  "alm" -> "stand" [label="ja"];
+  "stand" -> "halter-nein" [label="ja"];
+  "stand" -> "halter-ja" [label="nein"];
+  "stand" -> "halter-offen" [label="unklar"];
+  "alm" -> "beweis" [label="nein"];
+  "beweis" -> "halter-nein" [label="ja"];
+  "beweis" -> "halter-ja" [label="nein"];
+  "beweis" -> "halter-offen" [label="unklar"];
+}

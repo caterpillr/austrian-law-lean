@@ -1,0 +1,22 @@
+digraph "Sachen in der Wohnung: was darf weg?\nUnsicher? Gericht oder Schuldenberatung fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sachen in der Wohnung: was darf weg?\nUnsicher? Gericht oder Schuldenberatung fragen."; labelloc=t; fontname="Helvetica";
+  "fremd" [label="Gehört die Sache jemand\nanderem (Partnerin, Eltern,\nLeasing, geliehen)?", URL="docs/AustrianLawLean/EO/Einwendungen35.html#AustrianLawLean.EO.Einwendungen35.widerspruch37", tooltip="Gehört die Sache jemand anderem (Partnerin, Eltern, Leasing, geliehen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237068/NOR40237068.html", fillcolor="#dbe9f7"];
+  "besonders" [label="Ehering, Familienfoto, Brief,\nHaustier als Gefährte, Kult-\ngegenstand? Oder nötig für\nBeruf, Schule, Behinderung,\nPflege oder Therapie?", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Ehering, Familienfoto, Brief, Haustier als Gefährte, Kult- gegenstand? Oder nötig für Beruf, Schule, Behinderung, Pflege oder Therapie?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#f2f2f2"];
+  "vorrat" [label="Essen, Heizstoff oder Nutz-\ntiere für die eigene Ernährung\n(mit Futter), oder Bargeld\nfürs Nötige?", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Essen, Heizstoff oder Nutz- tiere für die eigene Ernährung (mit Futter), oder Bargeld fürs Nötige?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#f2f2f2"];
+  "haushalt" [label="Sache für Haushalt oder Sie\npersönlich, die zu einfachem\nLeben gehört oder beim Verkauf\nfast nichts bringt?", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Sache für Haushalt oder Sie persönlich, die zu einfachem Leben gehört oder beim Verkauf fast nichts bringt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#f2f2f2"];
+  "dritter" [label="Die andere Person kann klagen,\ndamit die Sache nicht verkauft\nwird. Sofort, mit Belegen,\nund Aufschiebung beantragen.", URL="docs/AustrianLawLean/EO/Einwendungen35.html#AustrianLawLean.EO.Einwendungen35.widerspruch37", tooltip="Die andere Person kann klagen, damit die Sache nicht verkauft wird. Sofort, mit Belegen, und Aufschiebung beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237068/NOR40237068.html", fillcolor="#d0d0d0", peripheries=2];
+  "schutz" [label="Unpfändbar. Doch gepfändet:\nBeschwerde binnen 14 Tagen\nab Kenntnis. Auch später:\nEinstellung beantragen,\nsolange nicht verkauft.", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Unpfändbar. Doch gepfändet: Beschwerde binnen 14 Tagen ab Kenntnis. Auch später: Einstellung beantragen, solange nicht verkauft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorrat-b" [label="Unpfändbar: Essen und Heizstoff\nfür vier Wochen; Bargeld nur\nbei Einkommen mit Pfändungs-\nschutz bis zum nächsten Zahltag.\nDoch gepfändet: Beschwerde\nbinnen 14 Tagen ab Kenntnis.", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.bargeld250", tooltip="Unpfändbar: Essen und Heizstoff für vier Wochen; Bargeld nur bei Einkommen mit Pfändungs- schutz bis zum nächsten Zahltag. Doch gepfändet: Beschwerde binnen 14 Tagen ab Kenntnis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#d0d0d0", peripheries=2];
+  "sonst" [label="Offen: Diese Regel schützt\nnicht. Fehler beim Vollzug:\nBeschwerde binnen 14 Tagen\nab Kenntnis.", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Offen: Diese Regel schützt nicht. Fehler beim Vollzug: Beschwerde binnen 14 Tagen ab Kenntnis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#d0d0d0", peripheries=2];
+  "fremd" -> "dritter" [label="ja"];
+  "fremd" -> "besonders" [label="nein"];
+  "besonders" -> "schutz" [label="ja"];
+  "besonders" -> "vorrat" [label="nein"];
+  "vorrat" -> "vorrat-b" [label="ja"];
+  "vorrat" -> "haushalt" [label="nein"];
+  "haushalt" -> "schutz" [label="ja"];
+  "haushalt" -> "sonst" [label="nein"];
+}

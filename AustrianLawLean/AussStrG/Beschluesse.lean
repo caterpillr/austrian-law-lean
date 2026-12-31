@@ -277,7 +277,7 @@ def gerichtGebunden (verkuendetAm zurAusfertigungAbgegebenAm : Option Tag) (verf
     * @key 20003047/p41/t1 -/
 def berichtigung41 (f : Fehlerart419) (offenbar : Wertung) : Ausgang := berichtigungMoeglich f offenbar
 
-/-- **§ 41 mit § 423 Abs 2 ZPO sinngemäß:** Letzter Tag für den Ergänzungsantrag, vierzehn Tage ab Zustellung, berechnet nach § 23 (ohne Hemmung).
+/-- **§ 41 mit § 420 Abs 2 ZPO (bis 23. Dezember 2026 § 423 Abs 2) sinngemäß:** Letzter Tag für den Ergänzungsantrag, vierzehn Tage ab Zustellung, berechnet nach § 23 (ohne Hemmung).
     War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
     * @key 20011087/p1/abs1
     * @key 20003047/p41/t1 -/

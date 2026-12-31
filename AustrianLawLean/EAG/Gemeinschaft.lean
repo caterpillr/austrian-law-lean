@@ -3,10 +3,8 @@ import AustrianLawLean.ElWG.Eigenerzeugung
 /-!
 # Erneuerbare-Energie-Gemeinschaft: Gründung und Förderung (§§ 79, 80 EAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt geändert
-durch BGBl. I Nr. 47/2026, Gesetzesnummer 20011619): § 79 (`NOR40242346`, in Kraft seit 15. Februar 2022), § 80 (`NOR40236734`, seit
-28. Juli 2021). Für beide Bestimmungen ist im RIS keine spätere Fassung kundgemacht (Abfrage der Liste mit `--datum 2027-01-01` und
-`--datum 2030-01-01`: dieselben Dokumentnummern).
+Fassung: RIS, Stand 30. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, Gesetzesnummer 20011619): § 79 (`NOR40242346`), § 80 (`NOR40236734`,
+bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283138`: Abs 1 nennt dann auch § 56b; Abs 2 gleich).
 
 Zitate:
 * **§ 79 Abs 1 EAG:** „Eine Erneuerbare-Energie-Gemeinschaft darf Energie aus erneuerbaren Quellen erzeugen, die eigenerzeugte Energie

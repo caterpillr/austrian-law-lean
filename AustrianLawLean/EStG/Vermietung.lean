@@ -3,8 +3,9 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 /-!
 # Einkünfte aus Vermietung und Gebäude-AfA (EStG § 28, § 16 Abs 1 Z 8, § 8 Abs 1 und 1a)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 28 (`NOR40261067`), § 16
-(`NOR40274823`), § 8 (`NOR40225594`), § 124b (`NOR40280839`); KStG 1988 § 7 (`NOR40254334`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. EStG 1988 § 28 (`NOR40261067`), § 16
+(`NOR40282686`), § 8 (`NOR40225594`), § 124b (`NOR40282710`); KStG 1988 § 7 (`NOR40254334`; ab 1. Jänner 2027 `NOR40282424`).
+Zitate ohne Änderungsvermerk wurden am 4. Dezember 2026 gelesen, damals: § 16 `NOR40274823`, § 124b `NOR40280839`.
 
 Zitate:
 * **§ 28 Abs 1 Z 1 EStG:** „Folgende Einkünfte sind, soweit sie nicht zu den Einkünften im Sinne des

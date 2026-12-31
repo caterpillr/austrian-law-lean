@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Wird für die Sozialversicherung ein Missbrauch von Gestaltungen festgestellt, hilft die gewählte Vertragsform nicht.** Beurteilt wird dann die Gestaltung, die den wirtschaftlichen Vorgängen angemessen gewesen wäre; wann ein Missbrauch vorliegt, ist eine Wertung im Einzelfall (§ 539a Abs 2 und 3 ASVG).
+- **Wer am 1. August 1998 eine Krankheit hatte, die erst die damalige Novelle zur Berufskrankheit gemacht hat, kann die Leistungen der Unfallversicherung noch immer beantragen.** Sie beginnen dann frühestens mit dem Antragstag, wenn der Versicherungsfall nach dem 31. Dezember 1955 eingetreten ist (§ 575 Abs 11 ASVG).

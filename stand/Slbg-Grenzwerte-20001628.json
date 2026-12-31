@@ -1,0 +1,22 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001628",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg Grenzwerte 2027",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001628",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40032263",
+      "dateien": [
+        "AustrianLawLean/SbgBezGrenz/Beitragsgrenzen.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Grenzwerte 2027 (LGBl. Nr. 145/2026)"
+    }
+  ]
+}

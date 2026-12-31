@@ -3,11 +3,11 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Marktprämie nach dem Erneuerbaren-Ausbau-Gesetz (§§ 5, 9 bis 16 EAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt
-geändert durch BGBl. I Nr. 47/2026, Gesetzesnummer 20011619): § 5 (`NOR40242352`), § 9 (`NOR40236661`), § 10 (`NOR40249496`),
-§ 11 (`NOR40249497`), § 12 (`NOR40242316`), § 13 (`NOR40236665`), § 14 (`NOR40242317`), § 15 (`NOR40236667`), § 16 (`NOR40236668`);
-alle seit 2022 unverändert (§ 5 seit 15. Februar 2022). Für diese Bestimmungen ist im RIS keine spätere Fassung kundgemacht (Liste der
-Bestimmungen mit `--datum 2027-01-01` und `--datum 2030-01-01`: dieselben Dokumentnummern).
+Fassung: RIS, Stand 30. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, Gesetzesnummer 20011619):
+§ 5 (`NOR40283079`, seit 24. Dezember 2026; ab 1. Jänner 2027 `NOR40283084`), § 9 (`NOR40236661`), § 10 (`NOR40249496`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283089`),
+§ 11 (`NOR40249497`), § 12 (`NOR40242316`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283090`), § 13 (`NOR40236665`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283091`),
+§ 14 (`NOR40242317`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283092`), § 15 (`NOR40236667`), § 16 (`NOR40236668`). Die Novelle BGBl. I Nr. 112/2026 ändert ab 2027
+Zähler (§ 10 Abs 2), Preisintervall (§§ 12, 13) und Akontierung (§ 14 Abs 2); § 15 spricht weiter vom Stundenpreis.
 
 Zitate:
 * **§ 9 Abs 2 EAG:** „Die Marktprämie ist darauf gerichtet, die Differenz zwischen den Produktionskosten von Strom aus erneuerbaren
@@ -33,6 +33,8 @@ Zitate:
   österreichische öffentliche Elektrizitätsnetz angeschlossen, nach Maßgabe der technischen und organisatorischen Regeln gemäß § 22 des
   Energie-Control-Gesetzes ferngesteuert regelbar und mit einem Lastprofilzähler oder unterhalb der Grenze des § 17 Abs. 2 ElWOG 2010 mit
   einem intelligenten Messgerät gemäß § 7 Abs. 1 Z 31 ElWOG 2010 ausgestattet ist.“
+* **§ 10 Abs 2 EAG** (ab 1. Jänner 2027): „[…] ferngesteuert regelbar und mit einem intelligenten Messgerät gemäß § 6 Abs. 1 Z 73 ElWG oder mit einem Lastprofilzähler ausgestattet ist.
+  Bei Verwendung eines intelligenten Messgerätes müssen die Energiewerte pro Viertelstunde gemessen, ausgelesen und verwendet werden.“
 * **§ 10 Abs 6 EAG:** „Eine Förderung durch Marktprämie ist ausgeschlossen, wenn sie keinen Anreizeffekt nach den beihilferechtlichen
   Regelungen der Europäischen Union hat oder die Gewährung einer Förderung gegen andere Vorgaben des unionsrechtlichen Beihilferechts
   verstoßen würde.“
@@ -62,7 +64,11 @@ Zitate:
 * **§ 11 Abs 7 EAG:** „Im anzulegenden Wert ist die Umsatzsteuer nicht enthalten.“
 * **§ 12 Abs 2 Satz 1 EAG:** „Der Referenzmarktpreis in Cent pro kWh ermittelt sich aus dem arithmetischen Mittelwert aller Stundenpreise
   gemäß Abs. 1 eines Kalenderjahres.“
-* **§ 13 Abs 3 EAG:** „Für jede Stunde eines Monats wird zunächst der Preis gemäß Abs. 1 mit der Menge des in dieser Stunde aus einer
+* **§ 12 Abs 2 Satz 1 und § 13 Abs 3 EAG** (ab 1. Jänner 2027): „aller Viertelstundenpreise gemäß Abs. 1 eines Kalenderjahres“; „Für jede Viertelstunde eines Monats wird zunächst der Preis
+  gemäß Abs. 1 mit der Menge des in dieser Viertelstunde aus einer Technologie gemäß Abs. 2 erzeugten Stroms multipliziert.“
+* **§ 14 Abs 2 Satz 1 EAG** (ab 1. Jänner 2027): „Für Anlagen auf Basis von Biomasse und Biogas hat die EAG-Förderabwicklungsstelle eine monatliche Akontierung auf Grundlage des
+  Referenzmarktpreises des jeweiligen Kalendermonats zu leisten, der gemäß § 12 Abs. 2 zweiter Satz zu ermitteln ist.“ (bis 2026: Referenzmarktpreis des vorangegangenen Kalenderjahres)
+* **§ 13 Abs 3 EAG** (bis 31. Dezember 2026): „Für jede Stunde eines Monats wird zunächst der Preis gemäß Abs. 1 mit der Menge des in dieser Stunde aus einer
   Technologie gemäß Abs. 2 erzeugten Stroms multipliziert. Die Summe dieser Berechnungen wird sodann durch die Menge des im gesamten
   Monat erzeugten Stroms aus dieser Technologie dividiert.“
 * **§ 14 Abs 2 Satz 2 EAG:** „Die Differenz zwischen der Akontierung und der tatsächlich auszubezahlenden Marktprämie ist von der
@@ -138,6 +144,10 @@ Frage bleibt Lesart; die Gegenlesart steht als `ergebnisGanzeDifferenz`.
   `biogas_ueber_250kw_nie`, `pv_bis_10kwp_nicht`):** Förderfähig sind nur die ersten 5 MW el einer Biomasseanlage, Biogasanlagen nur bis
   250 kW el, Photovoltaikanlagen erst über 10 kW peak (kleinere Anlagen haben die Marktprämie nicht; für sie gibt es den
   Investitionszuschuss, siehe `Investitionszuschuss`).
+* **Ab 2027 reicht das intelligente Messgerät ohne Schwelle (`zaehler_beispiele`):** Bis 2026 war es nur unterhalb der Grenze des § 17 Abs 2 ElWOG 2010 ausreichend; ab 2027 gilt es
+  immer, wenn die Werte je Viertelstunde gemessen, ausgelesen und verwendet werden.
+* **Ab 2027 rechnet die Akontierung mit dem Monatspreis (`akontierung_ab_2027`).** Die Referenzwerte rechnen ab 2027 mit Viertelstundenpreisen; die Funktionen nehmen die übergebene
+  Preisliste, die Aufrufer mit Stunden bis 2026 und Viertelstunden ab 2027 füllen.
 * **Der Referenzwert hängt von der Technologie ab (`referenz_biomasse_jahr`, `referenz_pv_monat`):** Biomasse und Biogas rechnen
   mit dem Jahresmittel der Stundenpreise (Referenzmarktpreis), Wind, Wasser und Photovoltaik mit dem monatlichen
   erzeugungsmengengewichteten Mittel (Referenzmarktwert), die gemeinsame Ausschreibung von Wind und Wasser mit dem
@@ -161,9 +171,9 @@ des Zuwachses an; der Aufrufer gibt in `Vorhaben.pvNeu` den maßgeblichen Wert a
 ## Nicht modelliert
 
 * Die Ausschreibungen (siehe `Ausschreibung`), die Antragsförderung (§§ 45 bis 53 EAG: anzulegende Werte stehen in der
-  EAG-Marktprämienverordnung, BGBl. II Nr. 369/2022 in der Fassung BGBl. II Nr. 13/2026, § 17a EAG lässt für 2026 die Fassung BGBl. II
+  EAG-Marktprämienverordnung, BGBl. II Nr. 369/2022 in der Fassung BGBl. II Nr. 13/2026, § 17a EAG (bis 2026) lässt für 2026 die Fassung BGBl. II
   Nr. 77/2024 gelten; keine Zahl daraus modelliert), der Wechsel nach dem Ökostromgesetz (§ 54), die Akontierung im Einzelnen (§ 14
-  Abs 2 Satz 1) und die Allgemeinen Förderbedingungen (§ 17).
+  Abs 2 Satz 1; nur die Basis, `akontierungsbasis`) und die Allgemeinen Förderbedingungen (§ 17).
 * Revitalisierte Wasserkraftanlagen (§ 10 Abs 1 Z 1 lit b: bis 1 MW und über 1 MW „für maximal die ersten zusätzlichen 25 MW“) sind in
   `Vorhaben` und `foerderfaehig` nicht enthalten, nur die Schwelle der Revitalisierung (`schwelle_1mw`); ebenso Revitalisierung und Erweiterung bei
   Wasserkraft im Einzelnen (die Z 38 verlangt neben der Leistungserhöhung, dass mindestens zwei wesentliche Anlagenteile weiter verwendet
@@ -181,7 +191,7 @@ des Zuwachses an; der Aufrufer gibt in `Vorhaben.pvNeu` den maßgeblichen Wert a
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 9 bis 16 EAG (Förderfähigkeit, Marktprämie je kWh, Rückvergütung bei großen Anlagen, Referenzwerte, negative Preise, Förderende) | `pv_bis_10kwp_nicht`, `biogas_ueber_250kw_nie`, `grosse_anlage_band`, `auszahlung_mono_aw`, `klein_nie_rueckverguetung`, `ausgesetzteStunden_le`, `schwelle_1mw`
+-- Modultabelle: §§ 5, 9 bis 16 EAG (Förderfähigkeit, Marktprämie je kWh, Rückvergütung bei großen Anlagen, Referenzwerte, negative Preise, Förderende) | `zaehler_beispiele`, `akontierung_ab_2027`, `pv_bis_10kwp_nicht`, `biogas_ueber_250kw_nie`, `grosse_anlage_band`, `auszahlung_mono_aw`, `klein_nie_rueckverguetung`, `ausgesetzteStunden_le`, `schwelle_1mw`
 
 namespace AustrianLawLean.EAG.Marktpraemie
 
@@ -205,9 +215,9 @@ inductive Technologie where
 
 /-- Der Vergleichswert, auf dessen Grundlage die Marktprämie berechnet wird. -/
 inductive Referenz where
-  /-- Referenzmarktpreis, Mittelwert der Stundenpreise eines Kalenderjahres (§ 12 Abs 2 Satz 1). -/
+  /-- Referenzmarktpreis, Mittelwert der Stundenpreise (ab 2027: Viertelstundenpreise) eines Kalenderjahres (§ 12 Abs 2 Satz 1). -/
   | referenzmarktpreisJahr
-  /-- Referenzmarktpreis, Mittelwert der Stundenpreise eines Monats (§ 12 Abs 2 Satz 2, gemeinsame Ausschreibung). -/
+  /-- Referenzmarktpreis, Mittelwert der Stundenpreise (ab 2027: Viertelstundenpreise) eines Monats (§ 12 Abs 2 Satz 2, gemeinsame Ausschreibung). -/
   | referenzmarktpreisMonat
   /-- Referenzmarktwert der Technologie, erzeugungsmengengewichtetes Mittel eines Monats (§ 13). -/
   | referenzmarktwertMonat
@@ -427,12 +437,12 @@ theorem foerdermenge_viertelstunde_grenzen (g w : Nat) :
 
 /-! ## Referenzmarktpreis und Referenzmarktwert (§§ 12, 13) -/
 
-/-- § 12 Abs 2: Arithmetischer Mittelwert der Stundenpreise (abgerundet; `none` ohne Stundenpreise). -/
+/-- § 12 Abs 2: Arithmetischer Mittelwert der Preise je Marktzeiteinheit (bis 2026 Stundenpreise, ab 2027 Viertelstundenpreise; abgerundet; `none` ohne Preise). -/
 def referenzmarktpreis (stundenpreise : List Int) : Option Int :=
   if stundenpreise.length = 0 then none
   else some (stundenpreise.foldl (· + ·) 0 / (stundenpreise.length : Int))
 
-/-- § 13 Abs 3: Summe der mit der erzeugten Strommenge (kWh) multiplizierten Stundenpreise, geteilt durch die Menge des gesamten Monats
+/-- § 13 Abs 3: Summe der mit der erzeugten Strommenge (kWh) multiplizierten Preise je Stunde (bis 2026) oder Viertelstunde (ab 2027), geteilt durch die Menge des gesamten Monats
     (abgerundet; `none` bei Menge null). -/
 def referenzmarktwert (stunden : List (Int × Nat)) : Option Int :=
   let menge := stunden.foldl (fun (s : Nat) x => s + x.2) 0
@@ -444,6 +454,38 @@ def referenzmarktwert (stunden : List (Int × Nat)) : Option Int :=
 theorem beispiel_mittel :
     referenzmarktpreis [10, 30] = some 20 ∧ referenzmarktwert [(10, 100), (30, 300)] = some 25 ∧
     referenzmarktpreis [] = none ∧ referenzmarktwert [(10, 0)] = none := by
+  decide
+
+/-! ## Zähler und Akontierungsbasis (§ 10 Abs 2, § 14 Abs 2) -/
+
+/-- § 10 Abs 2: Ist der Zähler ausreichend? Bis 31. Dezember 2026: Lastprofilzähler oder, unterhalb der Grenze des § 17 Abs 2 ElWOG 2010 (`unterGrenze`), intelligentes Messgerät.
+    Ab 1. Jänner 2027: Lastprofilzähler oder intelligentes Messgerät, dieses nur mit Werten je Viertelstunde. Teil der technischen Voraussetzung `technikOk`. -/
+def zaehlerOk (tag : Datum) (lastprofilzaehler intelligentesMessgeraet unterGrenze viertelstundenwerte : Bool) : Bool :=
+  if Datum.lt tag ⟨2027, 1, 1⟩ then lastprofilzaehler || (intelligentesMessgeraet && unterGrenze)
+  else lastprofilzaehler || (intelligentesMessgeraet && viertelstundenwerte)
+
+theorem zaehler_beispiele :
+    zaehlerOk ⟨2026, 12, 31⟩ false true false true = false ∧
+    zaehlerOk ⟨2027, 1, 1⟩ false true false true = true ∧
+    zaehlerOk ⟨2027, 1, 1⟩ false true true false = false ∧
+    zaehlerOk ⟨2026, 12, 31⟩ false true true false = true ∧
+    zaehlerOk ⟨2027, 1, 1⟩ true false false false = true := by
+  decide
+
+/-- Worauf die monatliche Akontierung bei Biomasse und Biogas beruht (§ 14 Abs 2 Satz 1). -/
+inductive Akontierungsbasis where
+  /-- Referenzmarktpreis des vorangegangenen Kalenderjahres (bis 2026). -/
+  | referenzmarktpreisVorjahr
+  /-- Referenzmarktpreis des jeweiligen Kalendermonats (§ 12 Abs 2 Satz 2, ab 2027). -/
+  | referenzmarktpreisKalendermonat
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 2 Satz 1 für die Kalenderjahre der Akontierung. -/
+def akontierungsbasis (kalenderjahr : Nat) : Akontierungsbasis :=
+  if kalenderjahr < 2027 then .referenzmarktpreisVorjahr else .referenzmarktpreisKalendermonat
+
+theorem akontierung_ab_2027 :
+    akontierungsbasis 2026 = .referenzmarktpreisVorjahr ∧ akontierungsbasis 2027 = .referenzmarktpreisKalendermonat := by
   decide
 
 /-! ## Auszahlung und Dauer (§§ 14, 16) -/

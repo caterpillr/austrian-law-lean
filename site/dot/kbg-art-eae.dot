@@ -1,0 +1,11 @@
+digraph "Einkommensabhängig: Grenze" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Einkommensabhängig: Grenze"; labelloc=t; fontname="Helvetica";
+  "g8a" [label="Einkünfte beim Bezug\nhöchstens 8 600 € im Jahr?\n(Gehalt × 1,3)", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="Einkünfte beim Bezug höchstens 8 600 € im Jahr? (Gehalt × 1,3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268783/NOR40268783.html", fillcolor="#dbe9f7"];
+  "w-beide" [label="Beide Modelle möglich. Einkommensab-\nhängig: 80 Prozent (41,14 € bis 80,12 €\nam Tag), bis 365 Tage, mit Partner 426.\nZählt aber beim eigenen Unterhalt.\nKonto: 41,14 € am Tag bei 365 Tagen,\nlänger ist es weniger. Vorher rechnen:\nändern nur 14 Tage ab Antrag.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.eaeTagesbetragCent", tooltip="Beide Modelle möglich. Einkommensab- hängig: 80 Prozent (41,14 € bis 80,12 € am Tag), bis 365 Tage, mit Partner 426. Zählt aber beim eigenen Unterhalt. Konto: 41,14 € am Tag bei 365 Tagen, länger ist es weniger. Vorher rechnen: ändern nur 14 Tage ab Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269656/NOR40269656.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-beidek" [label="Einkommensabhängig wird gekürzt:\num den Betrag über 8 600 € im Jahr,\nsonst Rückforderung. Konto: Grenze\n18 000 €. Vorher genau rechnen.\nÄndern nur 14 Tage ab Antrag.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.kuerzung8a", tooltip="Einkommensabhängig wird gekürzt: um den Betrag über 8 600 € im Jahr, sonst Rückforderung. Konto: Grenze 18 000 €. Vorher genau rechnen. Ändern nur 14 Tage ab Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111561/NOR40111561.html", fillcolor="#d0d0d0", peripheries=2];
+  "g8a" -> "w-beide" [label="ja"];
+  "g8a" -> "w-beidek" [label="nein"];
+}

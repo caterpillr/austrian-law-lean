@@ -1,0 +1,15 @@
+digraph "Pflegegeld: Wo beantragen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegegeld: Wo beantragen?"; labelloc=t; fontname="Helvetica";
+  "pension" [label="Bezieht die Person eine\nPension oder Rente\n(auch als Beamtin)?", URL="docs/AustrianLawLean/BPGG/Entscheidungstraeger.html#AustrianLawLean.BPGG.Entscheidungstraeger.traeger", tooltip="Bezieht die Person eine Pension oder Rente (auch als Beamtin)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205190/NOR40205190.html", fillcolor="#dbe9f7"];
+  "inland" [label="Lebt sie in Österreich und\nist Österreicherin, Österreicher\noder gleichgestellt (z. B. EU)?", URL="docs/AustrianLawLean/BPGG/Entscheidungstraeger.html#AustrianLawLean.BPGG.Entscheidungstraeger.traeger", tooltip="Lebt sie in Österreich und ist Österreicherin, Österreicher oder gleichgestellt (z. B. EU)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205190/NOR40205190.html", fillcolor="#f2f2f2"];
+  "a-pens" [label="Antrag bei der Stelle,\ndie die Pension zahlt.\nGeld ab dem Monat\nnach dem Antrag.\nAngehörige dürfen ihn\nstellen, wenn kein\nZweifel besteht.", URL="docs/AustrianLawLean/BPGG/Entscheidungstraeger.html#AustrianLawLean.BPGG.Entscheidungstraeger.traeger", tooltip="Antrag bei der Stelle, die die Pension zahlt. Geld ab dem Monat nach dem Antrag. Angehörige dürfen ihn stellen, wenn kein Zweifel besteht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205190/NOR40205190.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-inl" [label="Antrag bei der\nPensionsversicherung.\nGeld ab dem Monat\nnach dem Antrag.\nAuch bei Gemeinde\noder Kasse zählt er.", URL="docs/AustrianLawLean/BPGG/Entscheidungstraeger.html#AustrianLawLean.BPGG.Entscheidungstraeger.traeger", tooltip="Antrag bei der Pensionsversicherung. Geld ab dem Monat nach dem Antrag. Auch bei Gemeinde oder Kasse zählt er.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205190/NOR40205190.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-off" [label="Offen: Trotzdem\nbeantragen, etwa bei\nder Pensionsversicherung.\nOhne Antrag gibt\nes kein Geld.", URL="docs/AustrianLawLean/BPGG/Entscheidungstraeger.html#AustrianLawLean.BPGG.Entscheidungstraeger.traeger", tooltip="Offen: Trotzdem beantragen, etwa bei der Pensionsversicherung. Ohne Antrag gibt es kein Geld.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205190/NOR40205190.html", fillcolor="#d0d0d0", peripheries=2];
+  "pension" -> "a-pens" [label="ja, sicher"];
+  "pension" -> "inland" [label="nein oder\nweiß nicht"];
+  "inland" -> "a-inl" [label="ja, sicher"];
+  "inland" -> "a-off" [label="nein oder\nweiß nicht"];
+}

@@ -1,4 +1,4 @@
-{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 158977, "Land": 110502}, "erwartet": {"Bund": 158977, "Land": 110498},"gesetze":[
+{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 159055, "Land": 110502}, "erwartet": {"Bund": 159055, "Land": 110498},"gesetze":[
 {"kreis":"Bund","gesetzesnummer":"10001622","titel":"Allgemeines bürgerliches Gesetzbuch","typ":"BG","dokumente":1380},
 {"kreis":"Bund","gesetzesnummer":"10008147","titel":"Allgemeines Sozialversicherungsgesetz","typ":"BG","dokumente":1121},
 {"kreis":"Bund","gesetzesnummer":"10001702","titel":"Unternehmensgesetzbuch","typ":"BG","dokumente":774},
@@ -424,7 +424,7 @@
 {"kreis":"Bund","gesetzesnummer":"10000467","titel":"Wiener Übereinkommen über konsularische Beziehungen samt Fakultativprotokoll über die obligatorische","typ":"Vertrag – Multilateral","dokumente":81},
 {"kreis":"Bund","gesetzesnummer":"10002337","titel":"Gebührenanspruchsgesetz","typ":"BG","dokumente":81},
 {"kreis":"Bund","gesetzesnummer":"10002462","titel":"Konsumentenschutzgesetz","typ":"BG","dokumente":81},
-{"kreis":"Bund","gesetzesnummer":"10004611","titel":"Glücksspielgesetz","typ":"BG","dokumente":81},
+{"kreis":"Bund","gesetzesnummer":"10004611","titel":"Glücksspielgesetz","typ":"BG","dokumente":95},
 {"kreis":"Bund","gesetzesnummer":"20001704","titel":"Gehaltskassengesetz 2002","typ":"BG","dokumente":81},
 {"kreis":"Bund","gesetzesnummer":"20002726","titel":"Medizinischer Masseur- und Heilmasseur-Ausbildungsverordnung","typ":"V","dokumente":81},
 {"kreis":"Bund","gesetzesnummer":"20008228","titel":"Personenstandsgesetz 2013","typ":"BG","dokumente":81},
@@ -625,6 +625,7 @@
 {"kreis":"Tirol","gesetzesnummer":"20000439","titel":"Kinderbildungs- und Kinderbetreuungsgesetz, Tiroler","typ":"LG","dokumente":65},
 {"kreis":"Vorarlberg","gesetzesnummer":"20000024","titel":"Geschäftsordnung für den Vorarlberger Landtag","typ":"LG","dokumente":65},
 {"kreis":"Vorarlberg","gesetzesnummer":"20000735","titel":"Bautechnikverordnung","typ":"V","dokumente":65},
+{"kreis":"Bund","gesetzesnummer":"20013372","titel":"Immissionsschutzgesetz – Luft 2027","typ":"BG","dokumente":64},
 {"kreis":"Bund","gesetzesnummer":"10000308","titel":"Europäische Menschenrechtskonvention","typ":"Vertrag – Multilateral","dokumente":64},
 {"kreis":"Bund","gesetzesnummer":"10004908","titel":"Mineralölsteuergesetz 2022","typ":"BG","dokumente":64},
 {"kreis":"Bund","gesetzesnummer":"10007244","titel":"AMA-Gesetz 1992","typ":"BG","dokumente":64},

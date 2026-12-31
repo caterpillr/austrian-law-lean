@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.SbgFischG.Novelle2027
 
 /-!
 # Salzburger Fischereigesetz 2002: Meldungen, Besatz, Verständigung und Ruhen (§§ 9 bis 11, 14, 27)
@@ -34,6 +35,12 @@ Zitate (Wortlaut aus dem RIS-Text):
 * **§ 27 Abs 5:** „Ist der Pächter zugleich auch der Bewirtschafter, ist eine Ruhenderklärung von Amts wegen nur
   zulässig, wenn der Fischereiberechtigte trotz Aufforderung unter gleichzeitigem Hinweis auf eine ansonsten von Amts
   wegen erfolgende Ruhenderklärung die versäumten Handlungen nicht innerhalb einer Frist von vier Wochen nachholt.“
+
+## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
+
+§ 14 (`LSB40032283`): Verständigung „schriftlich, nachweislich und zeitgerecht“ (`verstaendigungRechtzeitig2027`);
+`verstaendigungRechtzeitig` ist die alte Regel und gibt für Ausführungen ab 2027 `none`. §§ 9 bis 11 und 27 sind nicht
+geändert. Die Pflicht nach § 14 Abs 2, Wassergeflügel zu dulden, trifft ab 2027 auch den Bewirtschafter (nicht gerechnet).
 
 ## Geltungsbeginn
 
@@ -184,12 +191,15 @@ def rueckwaertsRechtzeitig (ereignis : Datum) (tage : Nat) (tag : Datum) : Wertu
 /-! ## Verständigung bei Trockenlegung, Räumung, Spülung (§ 14 Abs 1 und 3) -/
 
 /-- § 14 Abs 1: Hat der Betreiber rechtzeitig verständigt? Außer im Notstandsfall „zeitgerecht“ (Wertung), mindestens aber drei Wochen
-(21 Tage) vor der Ausführung; im Notstandsfall „unverzüglich“ (Wertung). -/
+(21 Tage) vor der Ausführung; im Notstandsfall „unverzüglich“ (Wertung). Fassung bis 31. Dezember 2026; für Ausführungen ab
+2027 `none` (siehe `verstaendigungRechtzeitig2027`). -/
 def verstaendigungRechtzeitig (verstaendigt ausfuehrung : Datum) (notstand : Bool) (unverzueglich zeitgerecht : Wertung) :
     Option Wertung :=
-  abGeltung ausfuehrung
-    (if notstand then unverzueglich
-     else Wertung.und (rueckwaertsRechtzeitig ausfuehrung 21 verstaendigt) zeitgerecht)
+  if Datum.lt ausfuehrung novelle2027 then
+    abGeltung ausfuehrung
+      (if notstand then unverzueglich
+       else Wertung.und (rueckwaertsRechtzeitig ausfuehrung 21 verstaendigt) zeitgerecht)
+  else none
 
 /-- 20 Tage davor genügt nie; bei 21 Tagen entscheidet noch „zeitgerecht“. -/
 theorem sbg_fisch_verstaendigung_grenze :
@@ -198,11 +208,34 @@ theorem sbg_fisch_verstaendigung_grenze :
     verstaendigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 23⟩ false offen ja = some nein := by decide +kernel
 
 /-- Im Notstandsfall zählt die Frist nicht. -/
-theorem verstaendigung_notstand (v a : Datum) (w z : Wertung) (h : Datum.lt a inkraft = false) :
-    verstaendigungRechtzeitig v a true w z = some w := by
-  simp [verstaendigungRechtzeitig, abGeltung, h]
+theorem verstaendigung_notstand (v a : Datum) (w z : Wertung) (h : Datum.lt a inkraft = false)
+    (hn : Datum.lt a novelle2027 = true) : verstaendigungRechtzeitig v a true w z = some w := by
+  simp [verstaendigungRechtzeitig, abGeltung, h, hn]
 
 example : verstaendigungRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 3, 21⟩ true ja offen = some ja := by decide
+
+/-- § 14 Abs 1 in der Fassung LGBl. Nr. 133/2026 (`LSB40032283`), Ausführung ab 2027: Der Betreiber verständigt „schriftlich,
+nachweislich und zeitgerecht“. Das Modell verlangt Schriftform und Nachweis auch im Notstandsfall (Lesart; die
+Strafbestimmung § 51 Abs 1 Z 8 nennt beides ohne Ausnahme). Wurde schon 2026 ohne diese Form verständigt, ist `offen`, ob das
+für eine Ausführung ab 2027 genügt (keine Übergangsbestimmung). -/
+def verstaendigungRechtzeitig2027 (verstaendigt ausfuehrung : Datum) (notstand : Bool) (unverzueglich zeitgerecht : Wertung)
+    (schriftlich nachweislich : Bool) : Option Wertung :=
+  if Datum.lt ausfuehrung novelle2027 then none
+  else
+    let zeit := if notstand then unverzueglich
+      else Wertung.und (rueckwaertsRechtzeitig ausfuehrung 21 verstaendigt) zeitgerecht
+    some (if schriftlich && nachweislich then zeit
+      else if Datum.lt verstaendigt novelle2027 then Wertung.und zeit offen
+      else nein)
+
+theorem verstaendigung2027_form :
+    verstaendigungRechtzeitig2027 ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ false offen ja true true = some ja ∧
+    verstaendigungRechtzeitig2027 ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ false offen ja false true = some nein ∧
+    verstaendigungRechtzeitig2027 ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ false offen ja true false = some nein ∧
+    verstaendigungRechtzeitig2027 ⟨2027, 3, 2⟩ ⟨2027, 3, 22⟩ false offen ja true true = some nein ∧
+    verstaendigungRechtzeitig2027 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ true ja offen false false = some nein ∧
+    verstaendigungRechtzeitig2027 ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ false offen ja false false = some offen ∧
+    verstaendigungRechtzeitig2027 ⟨2026, 12, 1⟩ ⟨2026, 12, 31⟩ false offen ja true true = none := by decide +kernel
 
 /-- § 14 Abs 3: Information des Verbandes und des Bewirtschafters mindestens eine Woche vor der Fischbestandsuntersuchung. -/
 def informationRechtzeitig (information massnahme : Datum) : Option Wertung :=

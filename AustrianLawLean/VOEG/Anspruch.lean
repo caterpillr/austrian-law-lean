@@ -1,11 +1,12 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Verkehrsopfer-Entschädigung: Entschädigungsfälle und Mitfahrer (§ 4 Abs 1, 3, 4, 5 VOEG)
+# Verkehrsopfer-Entschädigung: Entschädigungsfälle, Mitfahrer und Meldepflicht (§ 4 Abs 1, 3, 4, 5, § 10 VOEG)
 
-Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädigungsgesetz (VOEG), Gesetzesnummer 20005369:
-§ 4 (`NOR40256436`, in der Fassung des Kraftfahr-Versicherungsrechts-Änderungsgesetzes 2023, BGBl. I Nr. 129/2023, seit 23. 12. 2023;
-§ 19 Abs 6 regelt die Anwendung auf ältere Anträge). Zitate:
+Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädigungsgesetz (VOEG), Gesetzesnummer `20005369`:
+§ 10 (`NOR40088436`), § 4 (`NOR40256436`, in der Fassung des Kraftfahr-Versicherungsrechts-Änderungsgesetzes 2023, BGBl. I Nr. 129/2023, seit 23. 12. 2023;
+§ 19 Abs 6 regelt die Anwendung auf ältere Anträge).
+Für §§ 6, 8 Abs 3 und 4 und 9 (Abfrage vom 30. Dezember 2026): § 6 (`NOR40256438`), § 8 (`NOR40190522`), § 9 (`NOR40088434`). Zitate:
 
 * **§ 4 Abs 1:** „Der Fachverband hat Entschädigung für Personen- und Sachschäden zu leisten, die im Inland durch ein nach den
   kraftfahrrechtlichen Bestimmungen versicherungspflichtiges Fahrzeug verursacht wurden, wenn 1. trotz bestehender Versicherungspflicht
@@ -14,6 +15,9 @@ Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädi
   ist, weil der Schädiger den Eintritt der Tatsache, für die er schadenersatzpflichtig ist, vorsätzlich und rechtswidrig herbeiführte, oder
   5. der Versicherungsvertrag aufgrund einer Hinterlegung des Zulassungsscheines und der Kennzeichentafeln gemäß § 52 des
   Kraftfahrgesetzes 1967 (KFG 1967), BGBl. Nr. 267/1967, ruhend gestellt wurde.“
+* **§ 10 Abs 2:** „Verletzt der Geschädigte die ihm nach Abs. 1 auferlegten Pflichten vorsätzlich, so verliert er den Anspruch auf
+  Entschädigung. Bei grob fahrlässiger Verletzung bleibt der Anspruch nur insoweit bestehen, als der Umfang des Schadens auch bei gehöriger
+  Erfüllung dieser Pflichten nicht geringer gewesen wäre.“ Abs 1 Z 1: Personenschäden ohne unnötigen Aufschub der nächsten Polizeidienststelle zu melden.
 * **§ 4 Abs 3:** „Der Fachverband hat im Fall des Abs. 1 Z 1 auch dann Entschädigung zu leisten, wenn mit einem Fahrzeug Schäden nicht im
   Inland verursacht wurden, das Risiko aber als im Inland belegen gilt (§ 5 Z 20 lit. a sublit. bb des Versicherungsaufsichtsgesetzes 2016,
   BGBl. I Nr. 34/2015).“
@@ -87,10 +91,10 @@ der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
   wirkt auf die Fallauswahl und ist nur für die bestrittene und die strittige Deckung gerechnet, nicht für den Einwand, ein
   Haftpflichtiger habe zu leisten. Dass der Schadenersatzanspruch des Verkehrsopfers berechtigt ist, ist vorausgesetzt.
 * § 5 und § 8a (Insolvenz des Versicherers, Entschädigungsstellen anderer EWR-Staaten), § 6 (nicht versicherungspflichtige Fahrzeuge),
-  § 8 (Auslandsunfälle), § 9: eigene Fallgruppen, hier nicht.
-* Die Fristen (drei Monate nach § 5 Abs 6, vier Wochen nach § 8 Abs 3) und das Verfahren nach § 5 Abs 6 bis 9.
+  § 8 Abs 1 (Umfang der Entschädigungsstelle), Abs 2 im Einzelnen und Abs 5 (gerichtliche Geltendmachung), § 8a: hier nicht.
+* Die Frist von drei Monaten nach § 5 Abs 6 und das Verfahren nach § 5 Abs 6 bis 9.
 * § 4 Abs 6 (Sachschäden) und § 7 (Gurten- und Helmpflicht): siehe `Sachschaden`.
-* Die Pflichten des Geschädigten nach § 10 (Meldung, Mitwirkung, Schadenminderung).
+* Welche Handlung eine Pflicht nach § 10 Abs 1 verletzt (nur die Folge nach Abs 2 ist abgebildet).
 * § 19 Abs 1 und 2: Das Gesetz gilt für Schadensfälle nach dem 30. 6. 2007; für ältere gilt das Bundesgesetz über den erweiterten
   Schutz der Verkehrsopfer, BGBl. Nr. 322/1977, weiter. Das Modell fragt nicht nach dem Unfalltag.
 * Die Anwendung der Ziffer 5 und der Fassung 2023 auf ältere Anträge (§ 19 Abs 6): Das Modell rechnet mit der geltenden Fassung.
@@ -98,7 +102,7 @@ der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1 bis 5 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`
+-- Modultabelle: §§ 4 Abs 1 bis 5, 6 Abs 2, 8 Abs 3 und 4, 9, 10 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`, `vorsatz_verliert`
 
 namespace AustrianLawLean.VOEG.Anspruch
 
@@ -318,5 +322,66 @@ example : mitfahrerAusschlussW { beispielOhneVertrag with keinVertrag := false }
   mitfahrer_nur_z1_z3 _ _ _ rfl rfl
 example : mitfahrerAusschlussW beispielOhneVertrag true nein = nein := mitfahrer_wissen_fehlt _ _
 example : mitfahrerAusschlussW beispielOhneVertrag false offen = nein := mitfahrer_ohne_willen _ _
+
+/-! ## Pflichtverletzung (§ 10 Abs 2) -/
+
+/-- § 10 Abs 2: Bleibt der Anspruch nach Verletzung einer Pflicht nach Abs 1? Vorsätzlich: nein. Grob fahrlässig: nur, soweit der Umfang des
+    Schadens auch bei Erfüllung nicht geringer gewesen wäre (`schadenNichtGeringer`, Wertung). Sonst bleibt er. -/
+def anspruchNachVerletzung (vorsaetzlich grobFahrlaessig : Bool) (schadenNichtGeringer : Wertung) : Wertung :=
+  if vorsaetzlich then nein else if grobFahrlaessig then schadenNichtGeringer else ja
+
+/-- **Satz:** Die vorsätzliche Verletzung verliert den Anspruch, gleich wie der Schaden ausgefallen wäre. -/
+theorem vorsatz_verliert (g : Bool) (w : Wertung) : anspruchNachVerletzung true g w = nein := rfl
+
+/-- Beispiel zu § 10 Abs 2. -/
+example : anspruchNachVerletzung false false offen = ja ∧ anspruchNachVerletzung false true offen = offen ∧
+    anspruchNachVerletzung true false ja = nein := by decide
+
+/-! ## Andere Fahrzeuge, Auslandsunfälle (§§ 6, 8, 9) -/
+
+/-- § 6 Abs 2 VOEG: Fahrzeug im Sinn des § 6 (für Fahrzeuge, die nicht versicherungspflichtig sind). Ausschließlich
+    maschinell an Land angetrieben, nicht auf Schienen, mehr als 25 km/h oder mehr als 25 kg und mehr als 14 km/h.
+    Rollstühle für Menschen mit Behinderung zählen nicht; Fahrzeuge nach § 1 Abs 2a KFG (leichte E-Fahrräder) zählen.
+    Anhänger sind nicht abgebildet. -/
+def fahrzeugNachParagraph6 (maschinellAnLand aufSchienen rollstuhl ebikeNachKfg : Bool) (hoechstKmh nettoKg : Nat) : Bool :=
+  !rollstuhl && (ebikeNachKfg || (maschinellAnLand && !aufSchienen && (decide (25 < hoechstKmh) || (decide (25 < nettoKg) && decide (14 < hoechstKmh)))))
+
+/-- § 8 Abs 2 Z 1 VOEG: Antwortfrist des Versicherers in Monaten; § 8 Abs 3: Wochen zur Geltendmachung beim Fachverband,
+    beginnend mit dem Ablauf der Antwortfrist oder ab Kenntnis, dass kein Beauftragter bestellt ist. -/
+def paragraph8AntwortMonate : Nat := 3
+
+/-- § 8 Abs 3 VOEG: vier Wochen. -/
+def paragraph8FristWochen : Nat := 4
+
+/-- § 8 Abs 4 VOEG: Keine Entschädigung, wenn gerichtlich gegen Schädiger oder Versicherer vorgegangen wurde oder der
+    Versicherer rechtzeitig antwortet. -/
+def paragraph8Ausgeschlossen (gerichtlicheSchritte versichererAntwortet : Bool) : Bool :=
+  gerichtlicheSchritte || versichererAntwortet
+
+/-- § 9 VOEG: Unfall in einem anderen EWR-Staat, Wohnsitz im Inland, Fall des § 4 Abs 1 Z 1 oder 2. -/
+def paragraph9 (wohnsitzInland unfallImEwrAusland : Bool) (keinVertrag nichtErmittelt : Wertung) : Wertung :=
+  und (ofBool (wohnsitzInland && unfallImEwrAusland)) (oder keinVertrag nichtErmittelt)
+
+/-- Beispiele zu §§ 6, 8 und 9: ein E-Scooter mit 25 km/h und 14 kg fällt nicht darunter, ein schwerer mit 26 kg und 25 km/h schon;
+    ein Rollstuhl nie; ein leichtes E-Fahrrad immer; wer geklagt hat, bekommt nach § 8 nichts; § 9 nur mit Wohnsitz im Inland. -/
+example :
+    fahrzeugNachParagraph6 true false false false 25 14 = false ∧ fahrzeugNachParagraph6 true false false false 25 26 = true ∧
+    fahrzeugNachParagraph6 true false false false 26 1 = true ∧ fahrzeugNachParagraph6 true false true false 30 40 = false ∧
+    fahrzeugNachParagraph6 false false false true 25 20 = true ∧ paragraph8Ausgeschlossen true false = true ∧
+    paragraph9 true true .ja .nein = .ja ∧ paragraph9 false true .ja .ja = .nein := by
+  decide
+
+/-- Die Grenzen des § 6 Abs 2: 25 km/h und 25 kg zählen noch nicht mit, 14 km/h auch nicht; Schienenfahrzeuge und nicht maschinell angetriebene Fahrzeuge scheiden aus. -/
+example :
+    fahrzeugNachParagraph6 true false false false 25 1 = false ∧ fahrzeugNachParagraph6 true false false false 15 26 = true ∧
+    fahrzeugNachParagraph6 true false false false 14 26 = false ∧ fahrzeugNachParagraph6 true false false false 15 25 = false ∧
+    fahrzeugNachParagraph6 true true false false 30 40 = false ∧ fahrzeugNachParagraph6 false false false false 30 40 = false := by
+  decide
+
+/-- § 8 Abs 3 und 4: drei Monate Antwortfrist, vier Wochen danach; ausgeschlossen ist, wer geklagt hat oder rechtzeitig eine Antwort bekam. -/
+example :
+    paragraph8AntwortMonate = 3 ∧ paragraph8FristWochen = 4 ∧ paragraph8Ausgeschlossen false false = false ∧
+    paragraph8Ausgeschlossen false true = true := by
+  decide
 
 end AustrianLawLean.VOEG.Anspruch

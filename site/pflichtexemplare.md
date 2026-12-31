@@ -10,9 +10,7 @@ Die beiden Bilder: Oben folgen Sie den Antworten bis zu einem Kasten mit doppelt
 
 <!-- SVG:pflichtexemplare-stellen|Je Bundesland die Bibliotheken mit den Stückzahlen für Buch und Zeitschrift, dazu die beiden Angebote -->
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 24. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 24. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Wer ist verpflichtet?
 

@@ -4,7 +4,7 @@ import AustrianLawLean.GSpG.Abgabenschuld
 # Wettgebühr und Gebühr für Glücksverträge (§ 33 Tarifpost 17 GebG 1957)
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Gebührengesetz 1957, Gesetzesnummer 10003882: § 33 TP 17 (`NOR40273691`, gilt bis 31. Dezember 2027; ab 1. Jänner 2028 `NOR40273692`, mit `--datum 2028-01-01`
-abgefragt; bis 31. März 2025 `NOR40254883` mit 2 vH), § 16 Abs 5 und § 28 Abs 3 (`NOR40124242` und `NOR40130701`), § 9 Abs 2 (`NOR40218848`), § 37 Abs 51 und 53 (`NOR40281471`), UStG 1994 § 6 (`NOR40273856`), BAO § 204
+abgefragt; bis 31. März 2025 `NOR40254883` mit 2 vH), § 16 Abs 5 und § 28 Abs 3 (`NOR40124242` und `NOR40130701`), § 9 Abs 2 (`NOR40218848`), § 37 Abs 51 und 53 (`NOR40282516`), UStG 1994 § 6 (`NOR40273856`), BAO § 204
 (`NOR40246305`), GSpG § 2 Abs 2 (siehe `GSpG.Begriffe`).
 
 Zitate:
@@ -199,7 +199,7 @@ def monatsgebuehr (zahlungsMonat : Monat) (wetten : List Wette) : Nat :=
 
 /-- Eine Sportwette beim Wettbüro: kein Zufallsspiel im Sinn des § 1, Anbieter ist Unternehmer, 100 Euro Einsatz, im Inland abgeschlossen. -/
 def sportwette : Wette :=
-  { spiel := { zufallVorwiegend := false, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 10000, gewinnInAussicht := true },
+  { spiel := { spielAm := ⟨2025, 5, 1⟩, zufallVorwiegend := false, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 10000, gewinnInAussicht := true },
     gegeneinsatzCent := 20000, abschlussImInland := true, vermitteltInsAusland := false, teilnahmeVomInland := false,
     anleiheTreffer := false, differenzgeschaeft := false }
 

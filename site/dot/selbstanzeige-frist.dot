@@ -1,0 +1,13 @@
+digraph "Bis wann zahlen?\nBild 5 von 7" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bis wann zahlen?\nBild 5 von 7"; labelloc=t; fontname="Helvetica";
+  "selbst" [label="Rechnen Sie diese Steuer\nselbst aus (etwa\nUmsatzsteuer-Voranmeldung,\nLohnsteuer)?", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.fristBeginn", tooltip="Rechnen Sie diese Steuer selbst aus (etwa Umsatzsteuer-Voranmeldung, Lohnsteuer)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#dbe9f7"];
+  "k-ab-anzeige" [label="1 Monat ab dem Einlangen\nder Selbstanzeige. Mit\nbewilligter\nZahlungserleichterung\nhöchstens 24 Monate. Weiter\nmit Bild 6. Vorher mit\nBeratung Beträge rechnen.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.fristBeginn", tooltip="1 Monat ab dem Einlangen der Selbstanzeige. Mit bewilligter Zahlungserleichterung höchstens 24 Monate. Weiter mit Bild 6. Vorher mit Beratung Beträge rechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-ab-bescheid" [label="1 Monat ab Bekanntgabe des\nBescheides. Mit bewilligter\nZahlungserleichterung\nhöchstens 24 Monate. Weiter\nmit Bild 6. Frist\nvormerken, Beratung fragen.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.fristBeginn", tooltip="1 Monat ab Bekanntgabe des Bescheides. Mit bewilligter Zahlungserleichterung höchstens 24 Monate. Weiter mit Bild 6. Frist vormerken, Beratung fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar-frist" [label="Offen. Rechnen Sie 1 Monat\nab der Anzeige: früher geht\nimmer. Lassen Sie sich die\nFrist von der\nSteuerberatung bestätigen.\nWeiter mit Bild 6.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.fristEnde", tooltip="Offen. Rechnen Sie 1 Monat ab der Anzeige: früher geht immer. Lassen Sie sich die Frist von der Steuerberatung bestätigen. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "selbst" -> "k-ab-anzeige" [label="ja"];
+  "selbst" -> "k-ab-bescheid" [label="nein"];
+  "selbst" -> "k-unklar-frist" [label="unklar"];
+}

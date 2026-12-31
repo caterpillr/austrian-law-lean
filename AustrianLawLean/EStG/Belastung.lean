@@ -83,8 +83,16 @@ gesichtet).
 * **Der abzugsfähige Betrag sinkt mit steigendem Einkommen (`abzug_antiton_einkommen`)** und ist nie
   höher als die Belastung (`abzug_hoechstens_belastung`).
 * **Die Freibeträge für Behinderte wachsen mit dem Grad (`freibetrag_monoton`),** gibt es aber nicht bei
-  Pflegegeld (`freibetrag_nicht_bei_pflegegeld`). Der Freibetrag und die tatsächlichen Kosten sind eine
-  Wahl, kein Zusammenzählen (`behinderung_ist_wahl`).
+  Pflegegeld der behinderten Person (`freibetrag_nicht_bei_pflegegeld`). Der Freibetrag und die tatsächlichen
+  Kosten sind eine Wahl, kein Zusammenzählen (`behinderung_ist_wahl`).
+* **Ob das Pflegegeld einer anderen Person den Freibetrag ausschließt, ist offen (Offenes Recht Befund 18).** Der
+  Schlussteil verneint für drei Personen zusammen („weder der Steuerpflichtige noch sein (Ehe-)Partner noch sein
+  Kind“) und gibt dann „jeweils“ einen Freibetrag. Die Lesarten weichen ab genau dann, wenn nur eine andere Person
+  Pflegegeld bezieht (`freibetrag_lesarten_weichen_ab_gdw`); das Modell rechnete bisher still mit dem Ausschluss
+  für alle und liefert jetzt kein Ergebnis. **LStR 2002 Rz 852** (Register-Id `bmf-findok/lstr-2002/rz-852`) liest
+  für Kinder je Person: „Voraussetzung dafür ist, dass für dieses Kind keine pflegebedingte Geldleistung bezogen
+  wird.“ VwGH: Rechtssätze zu § 35 mit dem Suchwort Pflegegeld (7 Treffer, 28. Dezember 2026), keiner zu dieser
+  Frage.
 * **Kindesunterhalt ist nie eine außergewöhnliche Belastung (`kindesunterhalt_abgegolten`)** (Abs 7 Z 1).
 
 **Annahmen:** Das Einkommen ist in Cent und enthält die Sechstel-Bezüge (Abs 5) schon (Parameter);
@@ -102,6 +110,8 @@ abgerundet.
   Hörgeräte u. a.).
 * Der Grad der Behinderung und seine Bescheinigung (§ 35 Abs 2), die Aufteilung bei mehreren
   Berechtigten (Abs 4), mehrere Arbeitgeber (Abs 6) und die Datenübermittlung (Abs 8).
+
+**Ab 1. Jänner 2027** (BGBl. I Nr. 129/2026, § 124b Z 505 und 509): § 34 Abs 4 nennt 7 579 Euro, § 35 Abs 1 und 7 sprechen nur noch von „Behinderung“. Die Grenze des Partners ist im Modell Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -254,10 +264,30 @@ def freibetragEuro (grad : Nat) : Nat :=
   else if grad < 55 then 401 else if grad < 65 then 486 else if grad < 75 then 599
   else if grad < 85 then 718 else if grad < 95 then 837 else 1198
 
-/-- § 35 Abs 1: Der Freibetrag steht nicht zu, wenn der Steuerpflichtige, sein Partner oder sein Kind
-    eine pflegebedingte Geldleistung erhält. In Cent. -/
-def freibetragCent (grad : Nat) (pflegeleistung : Bool) : Nat :=
-  if pflegeleistung then 0 else 100 * freibetragEuro grad
+/-- Lesart A zu § 35 Abs 1 Schlussteil (Wortlaut, „weder … noch … noch“): Bezieht irgendeine der drei Personen
+    (Steuerpflichtiger, (Ehe-)Partner, Kind) eine pflegebedingte Geldleistung, steht kein Freibetrag zu. `eigene`:
+    die Person, für deren Behinderung der Freibetrag geltend gemacht wird, bezieht sie; `andere`: eine der anderen. -/
+def freibetragLesartGesamtCent (grad : Nat) (eigene andere : Bool) : Nat :=
+  if eigene || andere then 0 else 100 * freibetragEuro grad
+
+/-- Lesart B zu § 35 Abs 1 Schlussteil (je Person): Nur die Leistung der behinderten Person schadet. -/
+def freibetragLesartPersonCent (grad : Nat) (eigene : Bool) : Nat :=
+  if eigene then 0 else 100 * freibetragEuro grad
+
+/-- Die Lesarten weichen genau dann ab, wenn nur eine andere Person die Geldleistung bezieht und der Grad der
+    Behinderung einen Freibetrag gibt. -/
+theorem freibetrag_lesarten_weichen_ab_gdw (grad : Nat) (eigene andere : Bool) :
+    freibetragLesartGesamtCent grad eigene andere ≠ freibetragLesartPersonCent grad eigene ↔
+      eigene = false ∧ andere = true ∧ 0 < freibetragEuro grad := by
+  unfold freibetragLesartGesamtCent freibetragLesartPersonCent
+  cases eigene <;> cases andere <;> simp <;> omega
+
+/-- § 35 Abs 1 und 3: Der Freibetrag in Cent. Stimmen die beiden Lesarten des Schlussteils nicht überein, ist das
+    Ergebnis `none`. -/
+def freibetragCent (grad : Nat) (eigene andere : Bool) : Option Nat :=
+  if freibetragLesartGesamtCent grad eigene andere = freibetragLesartPersonCent grad eigene then
+    some (freibetragLesartPersonCent grad eigene)
+  else none
 
 set_option maxHeartbeats 1000000 in
 /-- Ein höherer Grad gibt nie einen niedrigeren Freibetrag (in Euro). -/
@@ -265,36 +295,52 @@ theorem freibetragEuro_monoton {a b : Nat} (h : a ≤ b) : freibetragEuro a ≤ 
   unfold freibetragEuro
   (repeat' split) <;> omega
 
-/-- Ein höherer Grad gibt nie einen niedrigeren Freibetrag. -/
-theorem freibetrag_monoton {a b : Nat} (h : a ≤ b) (p : Bool) :
-    freibetragCent a p ≤ freibetragCent b p := by
+/-- Ein höherer Grad gibt nie einen niedrigeren Freibetrag, wo beide bestimmt sind. -/
+theorem freibetrag_monoton {a b : Nat} (h : a ≤ b) (eigene andere : Bool) (x y : Nat)
+    (hx : freibetragCent a eigene andere = some x) (hy : freibetragCent b eigene andere = some y) : x ≤ y := by
   have := freibetragEuro_monoton h
-  unfold freibetragCent
-  split <;> omega
+  unfold freibetragCent freibetragLesartGesamtCent freibetragLesartPersonCent at hx hy
+  cases eigene <;> cases andere <;> simp at hx hy <;> omega
 
-/-- Bei Pflegegeld gibt es keinen Freibetrag. -/
-theorem freibetrag_nicht_bei_pflegegeld (grad : Nat) : freibetragCent grad true = 0 := by
-  simp [freibetragCent]
+/-- Bezieht die behinderte Person selbst Pflegegeld, gibt es keinen Freibetrag, in beiden Lesarten. -/
+theorem freibetrag_nicht_bei_pflegegeld (grad : Nat) (andere : Bool) : freibetragCent grad true andere = some 0 := by
+  simp [freibetragCent, freibetragLesartGesamtCent, freibetragLesartPersonCent]
 
 /-- § 35 Abs 5 und § 34 Abs 6: Der Steuerpflichtige wählt den Freibetrag oder die tatsächlichen
     Kosten (ohne Selbstbehalt), im Modell das Größere von beiden; die Kosten vermindert um die
-    pflegebedingten Geldleistungen (Abs 6 Teilstrich 5, hier schon abgezogen). -/
-def behinderungAbzugCent (grad : Nat) (pflegeleistung : Bool) (tatsaechlichCent : Nat) : Nat :=
-  max (freibetragCent grad pflegeleistung) tatsaechlichCent
+    pflegebedingten Geldleistungen (Abs 6 Teilstrich 5, hier schon abgezogen). Ist der Freibetrag offen, ist das
+    Ergebnis nur bestimmt, wenn die Kosten ihn in jeder Lesart erreichen. -/
+def behinderungAbzugCent (grad : Nat) (eigene andere : Bool) (tatsaechlichCent : Nat) : Option Nat :=
+  match freibetragCent grad eigene andere with
+  | some f => some (max f tatsaechlichCent)
+  | none => if freibetragLesartPersonCent grad eigene ≤ tatsaechlichCent then some tatsaechlichCent else none
 
-/-- Es ist eine Wahl, kein Zusammenzählen: Der Abzug ist genau eine der beiden Größen. -/
-theorem behinderung_ist_wahl (g : Nat) (p : Bool) (t : Nat) :
-    behinderungAbzugCent g p t = freibetragCent g p ∨ behinderungAbzugCent g p t = t := by
-  unfold behinderungAbzugCent
-  omega
+/-- Es ist eine Wahl, kein Zusammenzählen: Ein bestimmter Abzug ist genau eine der beiden Größen. -/
+theorem behinderung_ist_wahl (g : Nat) (e o : Bool) (t v : Nat) (h : behinderungAbzugCent g e o t = some v) :
+    freibetragCent g e o = some v ∨ v = t := by
+  unfold behinderungAbzugCent at h
+  split at h
+  · rename_i f hf
+    simp only [Option.some.injEq] at h
+    have : v = f ∨ v = t := by omega
+    rcases this with h1 | h1
+    · left; rw [hf, h1]
+    · exact Or.inr h1
+  · split at h
+    · simp only [Option.some.injEq] at h
+      exact Or.inr h.symm
+    · simp at h
 
-/-- Beispiele: Grad 60 %: 486 Euro; Grad 100 %: 1 198 Euro; mit Pflegegeld keiner; tatsächliche Kosten
-    von 2 000 Euro statt des Freibetrags von 486 Euro. -/
+/-- Beispiele: Grad 60 %: 486 Euro; Grad 100 %: 1 198 Euro; bei eigenem Pflegegeld keiner; bezieht nur eine andere
+    Person Pflegegeld, ist er offen, außer die tatsächlichen Kosten erreichen ihn; unter 25 % gibt es nichts, auch dann. -/
 theorem beispiele_freibetrag :
-    freibetragCent 60 false = 48600 ∧ freibetragCent 100 false = 119800 ∧
-    freibetragCent 60 true = 0 ∧ freibetragCent 24 false = 0 ∧
-    behinderungAbzugCent 60 false 200000 = 200000 ∧
-    behinderungAbzugCent 60 false 10000 = 48600 := by
+    freibetragCent 60 false false = some 48600 ∧ freibetragCent 100 false false = some 119800 ∧
+    freibetragCent 60 true false = some 0 ∧ freibetragCent 60 false true = none ∧
+    freibetragCent 24 false true = some 0 ∧
+    behinderungAbzugCent 60 false false 200000 = some 200000 ∧
+    behinderungAbzugCent 60 false false 10000 = some 48600 ∧
+    behinderungAbzugCent 60 false true 48600 = some 48600 ∧
+    behinderungAbzugCent 60 false true 48599 = none := by
   decide
 
 end AustrianLawLean.EStG.Belastung

@@ -1,0 +1,3 @@
+## Stiftungen
+| Bei Ihrer Stiftung oder Ihrem Fonds in Vorarlberg wurde ein Organ zusätzlich bestellt oder abberufen. | Behörde | Pflicht: innerhalb von zwei Wochen. | Stiftung oder Fonds | [§ 9 Abs 4 Stiftungs- und Fondsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40040857/LVB40040857.html) · [Modell](AustrianLawLean/VbgSFG/Fristen.lean) |
+| Ihre Stiftung in Vorarlberg hat ein Kalenderjahr abgeschlossen. | Behörde | Pflicht: Unterlagen bis 30. Juni des Folgejahres. | Stiftungsorgane | [§ 11 Abs 2 Stiftungs- und Fondsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40035979/LVB40035979.html) · [Modell](AustrianLawLean/VbgSFG/Fristen.lean) |

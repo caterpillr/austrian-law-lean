@@ -1,0 +1,29 @@
+digraph "In der Psychiatrie: Wer prüft?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="In der Psychiatrie: Wer prüft?"; labelloc=t; fontname="Helvetica";
+  "verl" [label="Ist die Person auf\neigenen schriftlichen\nWunsch dort?", URL="docs/AustrianLawLean/UbG/Voraussetzungen.html#AustrianLawLean.UbG.Voraussetzungen.aufVerlangen", tooltip="Ist die Person auf eigenen schriftlichen Wunsch dort?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245843/NOR40245843.html", fillcolor="#dbe9f7"];
+  "noch" [label="Ist sie schon wieder\nentlassen?", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Ist sie schon wieder entlassen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#f2f2f2"];
+  "zul" [label="Hat das Gericht die\nUnterbringung nach einer\nVerhandlung für\nzulässig erklärt?", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Hat das Gericht die Unterbringung nach einer Verhandlung für zulässig erklärt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html", fillcolor="#f2f2f2"];
+  "zul2" [label="Gibt es schon eine\nvorläufige Entscheidung?", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Gibt es schon eine vorläufige Entscheidung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html", fillcolor="#f2f2f2"];
+  "drei" [label="Seit dem Ende mehr\nals 3 Jahre vorbei?", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Seit dem Ende mehr als 3 Jahre vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#f2f2f2"];
+  "p-verl" [label="Sie kann jederzeit\nwiderrufen, auch ohne\nWorte. Patientenanwalt-\nschaft verlangen. Auch\nspäter prüfbar (3 Jahre).", URL="docs/AustrianLawLean/UbG/Voraussetzungen.html#AustrianLawLean.UbG.Voraussetzungen.aufVerlangen", tooltip="Sie kann jederzeit widerrufen, auch ohne Worte. Patientenanwalt- schaft verlangen. Auch später prüfbar (3 Jahre).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245843/NOR40245843.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-rek" [label="Rekurs binnen 14 Tagen ab\nZustellung: Person oder\nVertretung. Auch später:\nAntrag auf neue Prüfung.", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.rekurs", tooltip="Rekurs binnen 14 Tagen ab Zustellung: Person oder Vertretung. Auch später: Antrag auf neue Prüfung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-vorl" [label="Kein Rekurs dagegen.\nVerhandlung binnen 14 Tagen.\nZweiten Sachverständigen\nverlangen. Patienten-\nanwaltschaft beiziehen.", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Kein Rekurs dagegen. Verhandlung binnen 14 Tagen. Zweiten Sachverständigen verlangen. Patienten- anwaltschaft beiziehen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245857/NOR40245857.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-vor" [label="Gericht hört binnen 4 Tagen an.\nPatientenanwaltschaft\nverlangen. Zweite ärztliche\nUntersuchung verlangen.", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Gericht hört binnen 4 Tagen an. Patientenanwaltschaft verlangen. Zweite ärztliche Untersuchung verlangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254146/NOR40254146.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-unk" [label="Offen: Patientenanwaltschaft\nfragen, was entschieden ist.\nRekurs: 14 Tage ab\nZustellung des Beschlusses.", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.rekurs", tooltip="Offen: Patientenanwaltschaft fragen, was entschieden ist. Rekurs: 14 Tage ab Zustellung des Beschlusses.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-spaet" [label="Offen: Frist wohl vorbei.\nSofort bei der Patienten-\nanwaltschaft fragen.", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Offen: Frist wohl vorbei. Sofort bei der Patienten- anwaltschaft fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-nach" [label="Nachträglich prüfen lassen:\nAntrag beim Bezirksgericht,\nbis 3 Jahre nach dem Ende.\nBeschluss zugestellt? Rekurs\nbinnen 14 Tagen läuft auch.", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Nachträglich prüfen lassen: Antrag beim Bezirksgericht, bis 3 Jahre nach dem Ende. Beschluss zugestellt? Rekurs binnen 14 Tagen läuft auch.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#d0d0d0", peripheries=2];
+  "verl" -> "p-verl" [label="ja, sicher"];
+  "verl" -> "noch" [label="nein oder\nweiß nicht"];
+  "noch" -> "zul" [label="sicher nein"];
+  "zul" -> "p-rek" [label="ja, sicher"];
+  "zul" -> "zul2" [label="nein oder\nweiß nicht"];
+  "zul2" -> "p-vorl" [label="ja"];
+  "zul2" -> "p-vor" [label="nein"];
+  "zul2" -> "p-unk" [label="unklar"];
+  "noch" -> "drei" [label="ja oder\nweiß nicht"];
+  "drei" -> "p-spaet" [label="ja, sicher"];
+  "drei" -> "p-nach" [label="nein oder\nweiß nicht"];
+}

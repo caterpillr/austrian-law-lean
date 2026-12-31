@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000241",
+  "indizes": [
+    "81 Regelung von Wirtschaftstätigkeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "K-DLG",
+      "gesetzesnummer": "20000241",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015076",
+      "hash": "sha256:7e2668192cd459e2427fd33ed3d049e578a278924407abd9cbc05e28d50f7dc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-DLG",
+      "gesetzesnummer": "20000241",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40007287",
+      "hash": "sha256:8f06d00af8086d3836fa0f68eeb4f5ef1a5d4d8501bbfb5aa9c01d8a7447b67d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

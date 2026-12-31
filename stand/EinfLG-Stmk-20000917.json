@@ -1,0 +1,146 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000917",
+  "indizes": [
+    "6610 Wald- und Weideservituten"
+  ],
+  "normen": [
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40013593",
+      "hash": "sha256:4967941d13e44515b4064d3066f9ea8d52612247d44f3085aa082d58684271f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40013597",
+      "hash": "sha256:90192f6c5b3726b2e99e5e7cdd1613d7ebd22fc454c0a369741496b62fe86719",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeideSbgStmk.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40013601",
+      "hash": "sha256:80875286c96f13d5a7aca35d1e8d88339bb876a0f26c4db20c527580d16b469a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeideSbgStmk.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40013607",
+      "hash": "sha256:e70c9b25d7dee85c74ce8df32551e2421f28a088b23b29ad68e12ca56188c07b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeideSbgStmk.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40013617",
+      "hash": "sha256:cab7578d5c8d38272c81b0587caba445b92818e7612f822ece27d701feb4104b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Einforstung/Gemeinsam.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40013621",
+      "hash": "sha256:ea14326905cac91b30a08adc079d34793e7e23ab199686ca894b8e0cb226dd02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Einforstung/Gemeinsam.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40013623",
+      "hash": "sha256:7c529f5ca535910e699aa35b630acb9e0026832cdf5187c4a3b123704023d239",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Einforstung/Gemeinsam.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40013614",
+      "hash": "sha256:e45e1553a01ec1625f2671893545450d4346dea159603f95dea52ecf805f6de6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean",
+        "AustrianLawLean/Einforstung/Gemeinsam.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EinfLG Stmk §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EinfLG Stmk §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Ablosung.lean"
+      ]
+    }
+  ]
+}

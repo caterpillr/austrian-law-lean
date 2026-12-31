@@ -1,0 +1,26 @@
+digraph "Ehe: Wo stehen Sie?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ehe: Wo stehen Sie?"; labelloc=t; fontname="Helvetica";
+  "besch" [label="Schon Urteil oder\nBeschluss zur\nScheidung bekommen?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Schon Urteil oder Beschluss zur Scheidung bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html", fillcolor="#dbe9f7"];
+  "rks" [label="Ist die Scheidung\nschon rechtskräftig?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Ist die Scheidung schon rechtskräftig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html", fillcolor="#f2f2f2"];
+  "gkl" [label="Hat der andere\nschon eine Klage\neingebracht?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Hat der andere schon eine Klage eingebracht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#f2f2f2"];
+  "einig" [label="Wollen beide die\nScheidung, einig in\nallem?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.einvernehmlicheScheidung", tooltip="Wollen beide die Scheidung, einig in allem?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#f2f2f2"];
+  "w-rk" [label="Weiter: Bild 5\n(Teilen) und Bild 7\n(Unterhalt).", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.jahresEnde95", tooltip="Weiter: Bild 5 (Teilen) und Bild 7 (Unterhalt).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-frist" [label="Frist kann laufen:\nRekurs 14 Tage,\nBerufung 4 Wochen ab\nZustellung. Sofort\nberaten.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.jahresEnde95", tooltip="Frist kann laufen: Rekurs 14 Tage, Berufung 4 Wochen ab Zustellung. Sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039811/NOR12039811.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-klg" [label="Weiter mit Bild 10.\nSofort beraten.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Weiter mit Bild 10. Sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-einig" [label="Weiter mit\nBild 3.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.einvernehmlicheScheidung", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-strit" [label="Weiter mit\nBild 4.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.verschuldensgrund", tooltip="Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041166/NOR12041166.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-offen" [label="Offen: beraten\nlassen, nichts\nunterschreiben.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Offen: beraten lassen, nichts unterschreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#d0d0d0", peripheries=2];
+  "besch" -> "rks" [label="ja"];
+  "rks" -> "w-rk" [label="ja"];
+  "rks" -> "w-frist" [label="nein"];
+  "rks" -> "w-frist" [label="unklar"];
+  "besch" -> "gkl" [label="nein"];
+  "gkl" -> "w-klg" [label="ja"];
+  "gkl" -> "einig" [label="nein"];
+  "einig" -> "w-einig" [label="ja"];
+  "einig" -> "w-strit" [label="nein"];
+  "einig" -> "w-offen" [label="unklar"];
+}

@@ -19,6 +19,7 @@ if ! command -v pnpm >/dev/null; then
   exit 2
 fi
 export ASTRO_TELEMETRY_DISABLED=1
+export NODE_DISABLE_COMPILE_CACHE=1  # Node räumt den Cache nie auf (rund 200 MB je Bau), der Gewinn sind wenige Sekunden
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env lean --run verify/ApiIndex.lean > "$tmp/api-index.tsv"

@@ -76,11 +76,15 @@ Zitate:
 * **§ 376 GewO** (`NOR40281316`):
   * § 376 Z 73 Satz 1: „E-Ladestationen für elektrisch betriebene Kraftfahrzeuge, Photovoltaikanlagen und elektrische Batteriespeicher im Sinne des Anhangs 1 Z 16 lit. c oder Z 17 lit. c EABG, die Gegenstand oder Bestandteil einer gewerblichen Betriebsanlage sind und bis zum Tag vor dem Inkrafttreten dieses Bundesgesetzes errichtet und betrieben worden sind, bedürfen keiner Genehmigung im Sinne des Ersten Hauptstücks, 8. Kapitel.“
   * § 376 Z 73 Satz 2: „Sofern für solche Geräte und Ausstattungen nicht entweder a) eine höchstens fünf Jahre alte Ausführungsbestätigung durch einen uneingeschränkt im Sinne der §§ 76b Abs. 2 und 80a Abs. 2 zur Ausübung des Gewerbes der Elektrotechnik oder uneingeschränkt zur Ausübung des Gewerbes der Baumeister befugten Gewerbetreibenden, oder b) ein höchstens fünf Jahre, bei außergewöhnlicher Beanspruchung (beispielsweise explosionsgefährdete Bereiche oder Verwendung explosionsgefährlicher Arbeitsstoffe) ein höchstens drei Jahre, alter Prüfbericht und die Dokumentation zur Überprüfung der elektrotechnischen Betriebssicherheit gemäß der ESV 2012 und den dem Stand der Technik entsprechenden Regeln der Technik, erstellt worden ist und im Sinne der §§ 76b Abs. 4 oder 80a Abs. 4 zur jederzeitigen Einsicht durch die Behörde bereit gehalten wird, muss für solche Geräte und Ausstattungen bis spätestens sechs Monate nach dem im § 382 Abs. 122 bestimmten Zeitpunkt eine Überprüfung der elektrotechnischen Betriebssicherheit gemäß den dem Stand der Technik entsprechenden Regeln der Technik durchgeführt und der Prüfbericht und die Dokumentation im Sinne der §§ 76b Abs. 4 oder §80a Abs. 4 zur jederzeitigen Einsicht durch die Behörde bereitgehalten werden.“
-* **§ 382 GewO** (`NOR40281317`):
+* **§ 382 GewO** (`NOR40282672`):
   * § 382 Abs 122: „§ 81 Abs. 2 Z 11 in der Fassung des Bundesgesetzes BGBl. I Nr. 33/2026 tritt mit Ablauf des Tages seiner Kundmachung in Kraft.“
   * § 382 Abs 123: „§ 2 Abs. 1 Z 14 und Abs. 4 Z 10, § 57 Abs. 5, § 76b, § 79d Abs. 2 Z 2, § 80 Abs. 1 und 3, § 80a, § 82c, § 90a, § 114, § 144 Abs. 2 Z 4, § 333b, § 358a, § 366 Abs. 1 Z 3b und 11, § 367 Z 24b bis 24d und § 376 Z 73 in der Fassung des Bundesgesetzes BGBl. I Nr. 100/2026 treten mit Ablauf des Tages der Kundmachung in Kraft; gleichzeitig tritt § 54 Abs. 3 außer Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Ab 1. Jänner 2027 (EABG):** Die Freistellung des § 80a ist von § 13 EABG zu unterscheiden: Eine Solaranlage auf oder an
+einem Gebäude, die nicht vor allem der Erzeugung dient, ist in der Regel frei (§ 13 Abs 4 EABG, `EABG.Verfahren.verfahren`); für
+andere Energieanlagen gilt das Verfahren nach dem EABG. Dieses Modul rechnet nur die Gewerbeordnung.
 
 ## Rechtsprechung
 

@@ -1,0 +1,20 @@
+digraph "Bild 4g: Doktorat" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4g: Doktorat"; labelloc=t; fontname="Helvetica";
+  "semD" [label="Semester im Doktorat schon\nhinter Ihnen?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Semester im Doktorat schon hinter Ihnen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#dbe9f7"];
+  "e12" [label="Zeugnisse über mindestens\n12 ECTS aus dem Doktorat?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.studienerfolgNachgewiesen", tooltip="Zeugnisse über mindestens 12 ECTS aus dem Doktorat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#f2f2f2"];
+  "k-zulassung" [label="Die Zulassung genügt\nals Studienerfolg.\nAusnahme: Nach einem\nWechsel braucht es in\nBachelor und Diplom\n30 ECTS, sobald Sie\ninsgesamt 2 Semester\nstudiert haben.\nWeiter mit Bild 4h.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.studienerfolgNachgewiesen", tooltip="Die Zulassung genügt als Studienerfolg. Ausnahme: Nach einem Wechsel braucht es in Bachelor und Diplom 30 ECTS, sobald Sie insgesamt 2 Semester studiert haben. Weiter mit Bild 4h.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter4h" [label="Studienerfolg erbracht.\n(Mit Abschnitten auch die\nPrüfung je Abschnitt.)\nWeiter mit Bild 4h.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.studienerfolgNachgewiesen", tooltip="Studienerfolg erbracht. (Mit Abschnitten auch die Prüfung je Abschnitt.) Weiter mit Bild 4h.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-ects-nein" [label="Für dieses Semester kein\ngünstiger Studienerfolg.\nBis Ende der Antragsfrist\nnachholen zählt noch. Sonst\nim folgenden Semester mit\ngenug ECTS neu ansuchen.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.studienerfolgNachgewiesen", tooltip="Für dieses Semester kein günstiger Studienerfolg. Bis Ende der Antragsfrist nachholen zählt noch. Sonst im folgenden Semester mit genug ECTS neu ansuchen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244262/NOR40244262.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erfolg-offen" [label="Offen: Sammeln Sie Ihre\nZeugnisse und fragen Sie\nbei der Stipendienstelle.\nAntragsfrist beachten\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Offen: Sammeln Sie Ihre Zeugnisse und fragen Sie bei der Stipendienstelle. Antragsfrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-dokt-spaet" [label="Offen: Nach dem 6. und 8.\nSemester braucht es eine\nBestätigung des Betreuers\nüber den Fortgang der\nDissertation. Fragen Sie\nbei der Stipendienstelle.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Offen: Nach dem 6. und 8. Semester braucht es eine Bestätigung des Betreuers über den Fortgang der Dissertation. Fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "semD" -> "k-zulassung" [label="0 oder 1"];
+  "semD" -> "e12" [label="2 bis 5"];
+  "e12" -> "k-weiter4h" [label="ja"];
+  "e12" -> "k-ects-nein" [label="nein"];
+  "e12" -> "k-erfolg-offen" [label="unklar"];
+  "semD" -> "k-dokt-spaet" [label="6 oder mehr"];
+  "semD" -> "k-erfolg-offen" [label="unklar"];
+}

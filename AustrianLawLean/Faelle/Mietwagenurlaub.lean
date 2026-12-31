@@ -75,7 +75,7 @@ KFG § 103 (`NOR40253991`), § 103a (`NOR40034359`), § 134 (`NOR40279612`), § 
 * Die Geschwindigkeitsübertretung selbst (siehe Fall 6.15 und `StVO/Geschwindigkeit`), das Verschulden
   der GmbH nach § 5 VStG, Rückgriffsansprüche der GmbH gegen Zeller aus dem Mietvertrag, die Anfrage an
   Zeller und seine Frist, Verjährung.
-* Die Preise der Vignette 2027 (noch nicht kundgemacht, siehe `BStMG/Vignette`), die Mautordnung, die
+* Die Preise der Vignette 2027 (nach § 12 Abs 6 BStMG, siehe `BStMG/Vignette`), die Mautordnung, die
   tatsächliche Höhe der Ersatzmaut (Parameter), ob Zeller die Vignette für das Kennzeichen noch gekauft
   hat.
 * Die Prüfung, ob die Kombination „88“ in der Verordnung (§ 26 Abs 8 KDV) steht; das Modell nimmt den

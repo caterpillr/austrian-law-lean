@@ -1,0 +1,17 @@
+digraph "Muss ich meine Veranstaltung anmelden? Zuerst" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich meine Veranstaltung anmelden? Zuerst"; labelloc=t; fontname="Helvetica";
+  "priv" [label="Private Feier in privaten\nRäumen, nur persönlich\neingeladene Familie und\nFreunde, ohne Eintritt,\nGewinn und Werbung, kein\nTeil eines Fests?", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.oeffentlich", tooltip="Private Feier in privaten Räumen, nur persönlich eingeladene Familie und Freunde, ohne Eintritt, Gewinn und Werbung, kein Teil eines Fests?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40014294/LWI40014294.html", fillcolor="#dbe9f7"];
+  "vers" [label="Gottesdienst einer\ngesetzlich anerkannten Kirche\noder Religionsgesellschaft,\noder eine Versammlung\n(Kundgebung, kein Fest)?", URL="docs/AustrianLawLean/VersG/Begriff.html#AustrianLawLean.VersG.Begriff.Einordnung", tooltip="Gottesdienst einer gesetzlich anerkannten Kirche oder Religionsgesellschaft, oder eine Versammlung (Kundgebung, kein Fest)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004654/NOR12004654.html", fillcolor="#f2f2f2"];
+  "v-privat" [label="Keine Anmeldung nach den\nVeranstaltungsgesetzen.\nLärm und Nachbarn:\ntrotzdem Rücksicht.", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.oeffentlich", tooltip="Keine Anmeldung nach den Veranstaltungsgesetzen. Lärm und Nachbarn: trotzdem Rücksicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277961/NOR40277961.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-vers" [label="Kein Veranstaltungsgesetz.\nFür Versammlungen gilt das\nVersammlungsgesetz mit\neigener Anzeige.", URL="docs/AustrianLawLean/VersG/Begriff.html#AustrianLawLean.VersG.Begriff.Einordnung", tooltip="Kein Veranstaltungsgesetz. Für Versammlungen gilt das Versammlungsgesetz mit eigener Anzeige.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004654/NOR12004654.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-land" [label="Weiter mit dem Bild für\nIhr Bundesland. Burgenland\nund Oberösterreich: siehe\nText.", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.oeffentlich", tooltip="Weiter mit dem Bild für Ihr Bundesland. Burgenland und Oberösterreich: siehe Text.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277961/NOR40277961.html", fillcolor="#d0d0d0", peripheries=2];
+  "priv" -> "v-privat" [label="ja"];
+  "priv" -> "vers" [label="nein"];
+  "vers" -> "v-vers" [label="ja"];
+  "vers" -> "v-land" [label="nein"];
+  "vers" -> "v-land" [label="unklar"];
+  "priv" -> "vers" [label="unklar"];
+}

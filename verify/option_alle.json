@@ -15,6 +15,7 @@
  "AustrianLawLean/BAO/Verjaehrung.lean": 1,
  "AustrianLawLean/BEinstG/Diskriminierung.lean": 2,
  "AustrianLawLean/BPGG/Angehoerigenbonus.lean": 12,
+ "AustrianLawLean/BPGG/DiagrammPflegegeld.lean": 1,
  "AustrianLawLean/BStMG/Mautprellerei.lean": 3,
  "AustrianLawLean/BVG/Gesetzgebung.lean": 4,
  "AustrianLawLean/BWAG/Abgabe.lean": 1,
@@ -64,8 +65,10 @@
  "AustrianLawLean/StGB/Vermoegensentziehung.lean": 4,
  "AustrianLawLean/StGB/Wahldelikte.lean": 1,
  "AustrianLawLean/StPO/Sicherstellung.lean": 2,
+ "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean": 3,
  "AustrianLawLean/TNRSG/Rauchverbot.lean": 1,
  "AustrianLawLean/TilgG/Tilgungsfrist.lean": 1,
+ "AustrianLawLean/UG/DiagrammStudienbeitrag.lean": 3,
  "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean": 2,
  "AustrianLawLean/UGB/ZeitlicheBegrenzungHaftung.lean": 1,
  "AustrianLawLean/UIG/Zugang.lean": 3,
@@ -79,5 +82,5 @@
  "AustrianLawLean/Vermoegen/Belastung.lean": 1,
  "AustrianLawLean/VersVG/Beendigung.lean": 2,
  "AustrianLawLean/VersVG/Obliegenheit.lean": 1,
- "AustrianLawLean/ZDG/Zivildiensterklaerung.lean": 3
+ "AustrianLawLean/ZDG/Zivildiensterklaerung.lean": 4
 }

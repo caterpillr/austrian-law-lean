@@ -1,0 +1,247 @@
+{
+  "gesetzesnummer": "10006274",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12069352",
+      "hash": "sha256:15e2f4ee0034118aaff00f47f3a0d352d919ef8041571b001804803570101593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12069353",
+      "hash": "sha256:6b1eff46ea3f3ea41b1ecb6f7d7662e7c7ca2da0c128dd52586561e877189a92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40236759",
+      "hash": "sha256:44defa9f1e27e3e66108309d231dcd80eda02d8e0d3441742c03a96caf35179e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12069356",
+      "hash": "sha256:2ad4c773f2fac49d713543a28ce0db5d30cabc3f15ea4a5f16c93b0edac38003",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12069359",
+      "hash": "sha256:1fcee80e75030c38c8d8b60e9bad5e28d3b4d6f0e128ad32ab3bc0f91729d8a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12069360",
+      "hash": "sha256:12d7c984c6fc6a2b43e1bf10003a0c1f1c7873e7a42327d5e96dd7c1fe0c3bbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12069361",
+      "hash": "sha256:469ea24e56459f34b58cb753548e205e11a055a1ea6d9eec982e43892b0d1634",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12069362",
+      "hash": "sha256:4c1ef3ee602caa9935a3db5d65cad0081fc51768583f53923f3aeb8f6e408a86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12069364",
+      "hash": "sha256:958fe45f5ef1b164f11a4a8cf6340fe3c0958f30ecaa2b921df61b7cb470bbff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12069365",
+      "hash": "sha256:985516ff0b401f0afe911180c8e3d5d148965a59607a8c990509cd2e77d95356",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12069366",
+      "hash": "sha256:4ef65cc9387c6b4fcc19f6734f17318a84a7ebf54d898bcb80feedeebeabfa39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12069368",
+      "hash": "sha256:2e8a3249d014b5b1d7b28add132418e9457d1398458a3dfd5ef626a7d6cef75c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12069369",
+      "hash": "sha256:2702582117df33c051358d736c857b2f540ef5de77e686e4f1b324f4904a6841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12069370",
+      "hash": "sha256:9acb2de5d58a842c0da4c0990fdf05b483a76d09de803df0210c67933d58067c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40048277",
+      "hash": "sha256:769f2e02c1274f315f20fe1fafa0d0343ceaa08c2ed516e39d3fd86315498747",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12069372",
+      "hash": "sha256:3c1dd357f6acb4b4c0f4727f7837c80d1e8ac30c37446ea19506f38256aeda35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StWG",
+      "gesetzesnummer": "10006274",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40023560",
+      "hash": "sha256:af29ae354238dc2222faac8f0bcdf11a52aaef7ccf8500146572620e64328189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Strafen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StWG 1968 §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StWG 1968 §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ]
+    }
+  ]
+}

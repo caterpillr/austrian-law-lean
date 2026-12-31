@@ -57,6 +57,36 @@
     },
     {
       "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40085461",
+      "hash": "sha256:397502248cd02a796e6b966ec7648e58fc02f70d35380caccffe784dff37b6db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40085464",
+      "hash": "sha256:97b5746ebd2d95a7020ce7981a6f1e8251740134f0f281481e7c2e6f9f009b3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "NÖ BO 2014",
       "gesetzesnummer": "20001079",
       "art": "§",
       "nummer": "42",
@@ -124,6 +154,36 @@
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40085445",
+      "hash": "sha256:9e2e690702cad8c48b672d8a3d6296a88b6a22be98db7652a3745a48f4d6ac96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammNiederoesterreich.lean"
+      ],
+      "notiz": "Begriffe"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40085488",
+      "hash": "sha256:01d24184b9032c6b0b593966ef1f42b0913c16e1acc2a6fba6528cf0fd02ce1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Abs 3"
     }
   ]
 }

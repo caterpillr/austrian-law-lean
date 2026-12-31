@@ -22,7 +22,7 @@ Werte (`decide`); hier stehen Aussagen **für alle Umsätze, Monate und Daten**,
 * **Monatsrechnung (§ 20 Abs 2 Z 2):** `ausMonatsnummer` macht `monatsnummer` rückgängig (`aus_monatsnummer`); die Einfuhrumsatzsteuer nach § 26 Abs 3 Z 2 fällt genau zwei Kalendermonate vor den Fälligkeitsmonat,
   auch über den Jahreswechsel (`einfuhrumsatzsteuer_zwei_monate_vorher`).
 
-**Befristung:** Die Fassung des § 21 (`NOR40265464`) ist im RIS mit 31. 12. 2026 befristet; eine Nachfolgefassung wurde nicht geprüft. Daten ab 2027 sind Rechenbeispiele nach dieser Fassung.
+**Befristung:** Die Fassung des § 21 (`NOR40265464`) ist im RIS mit 31. 12. 2026 befristet. Die Nachfolgefassung (`NOR40273701`) streicht nach dem Wortvergleich vom 30. 12. 2026 nur den Satz über die Zustellung in Abs 11; Daten ab 2027 sind Rechenbeispiele nach derselben Regel.
 
 ## Rechtsprechung
 

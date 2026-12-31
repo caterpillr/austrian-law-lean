@@ -1,0 +1,96 @@
+{
+  "gesetzesnummer": "10010768",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "AIDS-G",
+      "gesetzesnummer": "10010768",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12136723",
+      "hash": "sha256:ae5d80dd0330b141bce05bd38ba396e42a7305407f6323d5418c2754458170a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    },
+    {
+      "kurz": "AIDS-G",
+      "gesetzesnummer": "10010768",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12136724",
+      "hash": "sha256:c94fd19d419a53e3b14ad7901431cbed04eea4248ff08c8b29d4595484a733ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    },
+    {
+      "kurz": "AIDS-G",
+      "gesetzesnummer": "10010768",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12136725",
+      "hash": "sha256:0388fb77e0b90aeadaf5b7b379f525ae2d799fa6c17ffd369cca0e976805232d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    },
+    {
+      "kurz": "AIDS-G",
+      "gesetzesnummer": "10010768",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12136726",
+      "hash": "sha256:32d8a53ba575b120d9dcd0419651823bbbb670f9fe54278c0528e909bef7dd2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    },
+    {
+      "kurz": "AIDS-G",
+      "gesetzesnummer": "10010768",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40021242",
+      "hash": "sha256:8ed1ef6f200afd168cc5d0dc4e9e1795c47cc5a77feb52a361f30762231e5458",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    },
+    {
+      "kurz": "AIDS-G",
+      "gesetzesnummer": "10010768",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12143579",
+      "hash": "sha256:331122fe09c8d51bba8bcc9b88b06bfff7fa21c4a655e0f3f8ace07153481fd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AIDS-G § 2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AIDSG/AIDS.lean"
+      ]
+    }
+  ]
+}

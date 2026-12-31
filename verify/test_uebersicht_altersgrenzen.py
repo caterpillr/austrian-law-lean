@@ -25,13 +25,14 @@ SOLL = [
     ("ungeboren", "§ 22 ABGB", "NOR12017712", "ABGB/Rechtsfaehigkeit", "0e5d214ae6"),
     ("kleinkindgruppeSbg", "§ 19a + § 19b S.KBBG", "LSB40030581 LSB40030204", "SbgKBBG/Gruppen", "b3300001c6"),
     ("karenz", "§ 15 + § 15a + § 15b Mutterschutzgesetz", "NOR40255811 NOR40255812 NOR40255813", "MSchG/Mutterschutz", "9a625ce290"),
+    ("noeVaterKarenz", "§ 4 NÖ Vater-Karenzurlaubsgesetz", "LNO40003188", "NOeVKG/Karenzurlaub", "49dc922676"),
     ("familienbeihilfeStufe", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "e1902cad4e"),
     ("kindergartenpflicht", "Burgenland + Kärnten + Niederösterreich + Oberösterreich + Salzburg + Steiermark + Tirol + Vorarlberg + Wien", "LBG40026986 LKT40017880 LNO40064971 LOO40019756 LSB40030582 LST40036585 LTI40051531 LVB40043028 LWI40013501", "Altersgrenzen/Uebersicht", "acd238342c"),
     ("traktorMitfahren", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Mitfahren", "8cf763fb98"),
     ("schulbeginn", "§ 2 Schulpflichtgesetz", "NOR40197105", "SchPflG/Schulpflicht", "30bca3152b"),
     ("familienbeihilfeSchulstart", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "9e22c89fee"),
     ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "f6a8f0342a"),
-    ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "d0a39247a4"),
+    ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "3eb2e5bfad"),
     ("elternteilzeit", "§ 15h Mutterschutzgesetz + § 15j Mutterschutzgesetz", "NOR40255815 NOR40178140", "MSchG/Mutterschutz", "f166dbc149"),
     ("tirHerabsetzungKind", "§ 32 G-VBG", "LTI40051646", "TirGVBG/Herabsetzung", "03c65035b9"),
     ("radKindersitz", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Radverkehr", "80ed9c1502"),
@@ -41,6 +42,7 @@ SOLL = [
     ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "3e2706a511"),
     ("pflegeSpital", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "de94734d73"),
     ("spitalSteiermarkGemeinde", "§ 30b Steiermärkisches Gemeinde-Vertragsbedienstetengesetz", "LST40030908", "StmkGVBG/Freistellung", "37f73d359b"),
+    ("zuschussKaernten", "§ 8 Kärntner Familienförderungsgesetz", "LKT40019945", "KFFG/Familienzuschuss", "807737a8c3"),
     ("religionNichtGegenWillen", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "3bbaf26eec"),
     ("fingerabdruck", "§ 8 Passgesetz", "NOR40105904", "PassG/Ausstellung", "ac46d4039e"),
     ("radAllein", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "e12514b574"),
@@ -70,6 +72,7 @@ SOLL = [
     ("schutzUnmuendige", "§ 206 + § 207 StGB", "NOR40152325 NOR40152326", "StGB/SexuelleIntegritaet", "af41f6b23f"),
     ("alleinflugSegel", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU)", "02018R1976-20211115 02018R0395-20211115", "ZLPV/Mindestalter", "745d3be45e"),
     ("treiberJagd", "§ 87 Wiener Jagdgesetz + § 68 Kärntner Jagdgesetz + § 71 Salzburger Jagdgesetz", "LWI40008273 LKT40020208 LSB12008396", "WrJagdG/Verbote KtnJG/Verbote SbgJagdG/Verbote", "554ebb2c3e"),
+    ("angelteichTirol", "§ 35 Tiroler Fischereigesetz", "LTI40045341", "TirFischG/Anlagen", "d56885ef8c"),
     ("verfahrenSelbst", "§ 104 Außerstreitgesetz", "NOR40147051", "AussStrG/MinderjaehrigeImVerfahren", "d3c79741ae"),
     ("mindestsicherungTirol", "§ 29 Tiroler Mindestsicherungsgesetz", "LTI40039855", "TMSG/Verfahren", "3135998638"),
     ("abstammungAuskunft", "§ 20 Fortpflanzungsmedizingesetz", "NOR40168506", "FMedG/Spende", "5b7c090dae"),
@@ -86,6 +89,8 @@ SOLL = [
     ("feuerwehr", "Feuerwehrgesetze der Länder", "", "Altersgrenzen/Uebersicht", "5bf0352a78"),
     ("integrationskurs", "§ 4 Integrationsgesetz", "NOR40244536", "IntG/Zielgruppen", "860c55b088"),
     ("selbstPension", "§ 16a ASVG", "NOR40027849", "ASVG/FreiwilligeVersicherung16", "665b78ceed"),
+    ("heilbehelfeFrei", "§ 137 ASVG", "NOR40061065", "ASVG/Heilbehelfe137", "8c73512596"),
+    ("jugendlichenuntersuchung", "§ 132a ASVG", "NOR40211066", "ASVG/Vorsorge132", "95b4e16422"),
     ("schilehrerKaernten", "§ 9 Kärntner Schischulgesetz", "LKT40016794", "KtnSSchG/Ausbildung", "57f0856089"),
     ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "b5746a7493"),
     ("waehlenEU", "§ 10 Europawahlordnung", "NOR40245521", "EuWO/Wahlrecht", "1c7a110cd4"),
@@ -100,7 +105,7 @@ SOLL = [
     ("alkohol", "neun Jugendschutzgesetze", "", "Jugendschutz", "e106e1b76c"),
     ("segelschein", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU) + Pilotenverordnung (EU)", "02018R1976-20211115 02018R0395-20211115 02011R1178-20260430", "ZLPV/Mindestalter", "26d66b6ca0"),
     ("fernpilot", "Art 9 Drohnenverordnung (EU)", "02019R0947-20250501", "ZLPV/Mindestalter", "14cbd3b8ab"),
-    ("jagdkarte", "Jagdgesetze der Länder", "", "Altersgrenzen/Uebersicht", "b41acc1013"),
+    ("jagdkarte", "Jagdgesetze der Länder", "", "Altersgrenzen/Uebersicht", "6b1a959c11"),
     ("tattoo", "§ 2 Piercing- und Tätowierverordnung", "NOR40100339", "GewO/Koerper", "f022a52ed4"),
     ("schoenheit", "§ 7 Ästhetik-Operationen-Gesetz", "NOR40205124", "AesthOpG/Altersgrenze", "f716efc834"),
     ("feuerwerkF2", "§ 15 + § 38 Pyrotechnikgesetz", "NOR40113770 NOR40167843", "PyroTG/Altersgrenzen", "a21d60d702"),
@@ -116,7 +121,9 @@ SOLL = [
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
-    ("schilehrerSalzburg", "§ 17 + § 18 + § 18a Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437", "SbgSSchG/Ausbildung", "a62f484b5b"),
+    ("jugendfischerausweisVbg", "§ 14 Vorarlberger Fischereigesetz", "LVB40045594", "VbgFischG/Fischkarte", "69b3deaf0f"),
+    ("schilehrerSalzburg", "§ 17 + § 18 + § 18a + § 18b Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437 LSB40015438", "SbgSSchG/Ausbildung SbgSSchG/Snowboard", "a3f2f9db4f"),
+    ("schilehrerTirol", "§ 17 + § 18 Tiroler Schischulgesetz", "LTI40029393 LTI40029394", "TSchischG/Lehrkraefte", "f862fd224c"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
     ("lehrlingFahrschule", "§ 6 Führerscheingesetz + § 122a Kraftfahrgesetz", "NOR40188561 NOR40213201", "KFG/Lehrfahrten", "0a0ecdd6db"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "6bda9f8b4a"),
@@ -126,19 +133,21 @@ SOLL = [
     ("wehrpflicht", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "75d68ad211"),
     ("privatpilot", "Pilotenverordnung (EU) + § 3 ZLPV", "02011R1178-20260430 NOR40180637", "ZLPV/Mindestalter", "71c2476c93"),
     ("sozialjahr", "§ 7 Freiwilligengesetz", "NOR40254763", "FreiwG/Sozialjahr", "3ece6ec7a0"),
+    ("masseurAusbildung", "§ 18 MMHmG", "NOR40078491", "MMHmG/Ausbildung", "9bd5328e6e"),
     ("kinderbetreuungTirol", "§ 29 Tiroler Kinderbildungs- und Kinderbetreuungsgesetz", "LTI40051532", "TKBG/Personal", "4e162f067c"),
     ("anwaerterVbg", "§ 20 Vorarlberger Bergführergesetz", "LVB40039723", "VbgBergfG/Befugnis", "0001992d2f"),
     ("volljaehrig", "§ 21 ABGB", "NOR40192976", "ABGB/Geschaeftsfaehigkeit", "5d7ca8d7af"),
     ("lehrvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "a171c30b2f"),
     ("eigenhaendigTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "ae844ab10b"),
     ("ehe", "§ 1 Ehegesetz", "NOR40270601", "EheG/Ehefaehigkeit", "4b7c00f837"),
+    ("zahnspange", "§ 153a ASVG", "NOR40211074", "ASVG/Zahn153", "ee33c76676"),
     ("waehlbarNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "40b29ff7e1"),
     ("auto", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8ad2f242cd"),
     ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "21093d5549"),
     ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "d809571aeb"),
     ("lkwC1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8df332be00"),
     ("feuerwehrFuehrerschein", "§ 32a Führerscheingesetz", "NOR40277352", "FSG/AndereDokumente32", "7049da5024"),
-    ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "cee48b72fe"),
+    ("spielbank", "§ 25 Glücksspielgesetz", "NOR40282738", "GSpG/Spielbank", "5f8704ad7b"),
     ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "d2eabdc85f"),
     ("schusswaffe", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Dokumente", "55bfda516f"),
     ("drohneBetreiber", "§ 24j Luftfahrtgesetz", "NOR40280183", "LFG/Betrieb", "bd3d8ee0af"),
@@ -149,6 +158,9 @@ SOLL = [
     ("wanderfuehrerVbg", "§ 23 Vorarlberger Bergführergesetz", "LVB40039724", "VbgBergfG/Wanderfuehrer", "fff46590fb"),
     ("konzessionBergfuehrerVbg", "§ 4 Vorarlberger Bergführergesetz", "LVB40039721", "VbgBergfG/Bergfuehrer", "ead0c6f8cf"),
     ("assistenzKinderbetreuungVbg", "§ 14 Vorarlberger Kinderbildungs- und -betreuungsgesetz", "LVB40043017", "VbgKBBG/Personal", "2ed064e9e2"),
+    ("sozialbetreuungSbg", "§ 23 Salzburger Sozialbetreuungsberufegesetz", "LSB40029458", "SbgSBG/Zulassung", "b445275a0e"),
+    ("sozialbetreuungNoeHeimhilfe", "§ 17 NÖ Sozialbetreuungsberufegesetz", "LNO40025377", "NOeSBG/Zulassung", "4f5e5bbbbd"),
+    ("bergsportfuehrerTirol", "§ 4 Tiroler Bergsportführergesetz", "LTI40046073", "TirBSFG/Befugnis", "8806ddc021"),
     ("bergsportfuehrerSbg", "§ 9 + § 10 Salzburger Bergsportführergesetz", "LSB40015805 LSB40015806", "SbgBSFG/Ausbildung", "ff075a54bd"),
     ("lebendspende", "§ 8 Organtransplantationsgesetz", "NOR40144657", "OTPG/Lebendspende", "d386ef9399"),
     ("sterbeverfuegung", "§ 6 Sterbeverfügungsgesetz", "NOR40279540", "StVfG/Errichtung", "b546ed8da4"),
@@ -158,7 +170,7 @@ SOLL = [
     ("solarium", "§ 1 Solarien-Verordnung", "NOR40116925", "GewO/Koerper", "d49fc9480c"),
     ("landtagWaehlbar", "Art 95 B-VG + Wählen in Land und Gemeinde", "NOR40180898", "Landesverfassung/Wahlrecht", "8d1ac2a5d4"),
     ("gemeindeWaehlbar", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "8461c11039"),
-    ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz", "LWI40012705 LWI40012683", "WrWettG/Spielerschutz", "235c6475b7"),
+    ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz + § 8 NÖ Wettgesetz + § 9b K-TBWG", "LWI40012705 LWI40012683 LNO40049313 LKT40014418", "WrWettG/Spielerschutz NOeWettG/Wettschutz KrntTBWG/Wettschutz", "bd9a2ea18c"),
     ("bordellZutritt", "§ 8 Kärntner Prostitutionsgesetz + § 8 Oö. Sexualdienstleistungsgesetz + § 10 Steiermärkisches Prostitutionsgesetz", "LKT40008312 LOO40018709 LST40033178", "KtnProstG/Betrieb", "e6129802c5"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "ecddad03a1"),
     ("freiwilligesJahrOhneAbschluss", "§ 32 Schulunterrichtsgesetz", "NOR40212102", "SchUG/Schuldauer", "4b0422da66"),
@@ -171,11 +183,13 @@ SOLL = [
     ("hundGefaehrlich", "§ 19 Salzburger Landessicherheitsgesetz + § 22 Burgenländisches Landes-Sicherheitsgesetz", "LSB40014148 LBG40020813", "SbgLSG/Hundehaltung BgldLSG/Hundehaltung", "86e818e98f"),
     ("bestattung", "§ 13 + § 14 Kärntner Bestattungsgesetz + § 15 Salzburger + § 17 Steiermärkisches Leichenbestattungsgesetz", "LKT40013037 LKT40017354 LSB40020416 LST40000218", "KtnBStG/Bestimmung SbgLBG/Bestimmung StmkLBG/Angehoerige", "5ffcc3bfee"),
     ("berufsreife", "§ 4 Berufsreifeprüfungsgesetz", "NOR40192070", "BRPG/Zugang", "501d19c6aa"),
+    ("sozialbetreuungNoeFach", "§ 17 NÖ Sozialbetreuungsberufegesetz", "LNO40025377", "NOeSBG/Zulassung", "acee2b1705"),
     ("motorradAVorbesitz", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "6f2a068578"),
     ("alkoholKlasseF", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "a8094c6ec3"),
     ("mopedGutachten", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "fafc536ceb"),
     ("mopedAlkohol", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "213c416bc5"),
     ("studienberechtigungFH", "§ 5 Fachhochschulgesetz", "NOR40196358", "FHG/Studienberechtigung", "036822d8f6"),
+    ("sozialbetreuungNoeDiplom", "§ 17 NÖ Sozialbetreuungsberufegesetz", "LNO40025377", "NOeSBG/Zulassung", "f572218619"),
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "72832d14f3"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "fbdfb21eb1"),
     ("dreiradB", "§ 2 Führerscheingesetz", "NOR40277331", "FSG/Anhaenger2", "bdb4d5774f"),
@@ -198,29 +212,39 @@ SOLL = [
     ("sterilisation", "§ 90 StGB", "NOR40281263", "StGB/Gefaehrdung", "8ac8655f66"),
     ("mitversicherungEnde", "§ 123 ASVG", "NOR40275019", "ASVG/Kindeseigenschaft", "d1b4907706"),
     ("waisenpensionEnde", "§ 252 ASVG", "NOR40264354", "ASVG/Kindeseigenschaft", "65f4450b9d"),
+    ("wartezeitSechsMonate", "§ 236 ASVG", "NOR40228013", "ASVG/WartezeitPension236", "4eaac44085"),
     ("fahrpruefer", "§ 34b Führerscheingesetz", "NOR40277416", "FSG/Fahrpruefer34", "1d29ea0e2e"),
     ("mediator", "§ 9 Zivilrechts-Mediations-Gesetz", "NOR40041414", "ZivMediatG/Eintragung", "489a5f5077"),
     ("verjaehrung", "§ 58 StGB", "NOR40234378", "StGB/Verjaehrungsablauf", "36ba94fef9"),
     ("studienbeihilfe", "§ 6 Studienförderungsgesetz", "NOR40244259", "StudFG/Beihilfe", "41a64181fb"),
     ("bundespraesident", "Art 60 B-VG", "NOR40235171", "BPraesWG/Wahlvorschlag", "1e994a9653"),
-    ("zivildienstEnde", "§ 7 + § 21 Zivildienstgesetz", "NOR40263249 NOR40221549", "ZDG/Dauer", "a4c0ef9110"),
+    ("zivildienstEnde", "§ 7 + § 21 Zivildienstgesetz", "NOR40282451 NOR40282457", "ZDG/Dauer", "12225b91d0"),
     ("grundwehrdienstEnde", "§ 20 Wehrgesetz", "NOR40218184", "WG/Wehrpflicht", "b0dea981c9"),
     ("schulbeihilfe", "§ 2 Schülerbeihilfengesetz", "NOR40153546", "SchBG/Anspruch", "4c5315e148"),
     ("jungfamilieTirol", "§ 2 Tiroler Wohnbauförderungsgesetz", "LTI40051020", "TirWFG/Gleichstellung", "feedf8cf65"),
     ("jungfamilieStmk", "§ 2 Steiermärkisches Wohnbauförderungsgesetz", "LST40034350", "StmkWFG/Beguenstigte", "868076e84a"),
+    ("witwenpensionBefristung", "§ 258 ASVG", "NOR40264355", "ASVG/Witwenpension258", "1173f52c79"),
     ("jungfamilieWien", "§ 2 Wiener Wohnbauförderungsgesetz", "LWI40017738", "WWFSG/Grundbegriffe", "082c156cba"),
     ("arbeitslos39", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "0ee3a17300"),
     ("ivfFrau", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "53801099bf"),
+    ("ooeKarenzPflegeKind", "§ 49 Oö. LVBG", "LOO40011662", "OoeLVBG/KarenzurlaubPflege", "9b5ecb917e"),
+    ("pensionNachkaufAb40", "§ 227 ASVG", "NOR40124981", "ASVG/Ersatzzeiten227", "a291d8302f"),
     ("eizellenDritter", "§ 3 Fortpflanzungsmedizingesetz", "NOR40168491", "FMedG/Zulaessigkeit", "aa15d7ead1"),
-    ("wehrpflichtEnde", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "adf52181af"),
+    ("wehrpflichtEnde", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "a5c893e108"),
     ("arbeitslos52", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "da04f9a724"),
     ("nachtarbeitUntersuchung", "§ 12b Arbeitszeitgesetz", "NOR40034220", "AZG/Nachtarbeit12a", "414af3c5de"),
     ("ivfPartner", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "2f1e188008"),
+    ("haertefallInvaliditaet", "§ 255 ASVG", "NOR40178781", "ASVG/Invaliditaet255", "34ba3454bb"),
+    ("schwerarbeitFeststellung", "§ 247 ASVG", "NOR40196110", "ASVG/Bemessungsgrundlage242", "0e3e3823cf"),
+    ("wartezeitSteigt", "§ 236 ASVG", "NOR40228013", "ASVG/WartezeitPension236", "0686ab85b3"),
     ("schwerarbeit", "§ 4 Pensionsgesetz (APG)", "NOR40269794", "APG/Pension", "71c932e16b"),
     ("regelpensionFrauen", "§ 16 Abs 6 APG", "NOR40274909", "APG/Pension", "a3777a047d"),
     ("abfertigungSelbstkuendigung", "§ 56 Oö. Landes-Vertragsbedienstetengesetz + § 70 Salzburger Landes-Vertragsbedienstetengesetz", "LOO40015984 LSB40024180", "OoeLVBG/Abfertigung SbgLVBG/Abfertigung", "7df68e570e"),
+    ("witweUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "027eb787d6"),
+    ("taetigkeitsschutz", "§ 255 ASVG", "NOR40178781", "ASVG/Invaliditaet255", "b5ae2c5f79"),
     ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "2c99290fc6"),
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "320243bcbd"),
+    ("witwerUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "bd5eca0457"),
     ("geschworeneEnde", "§ 1 Geschworenen- und Schöffengesetz", "NOR12035404", "GSchG/Berufung", "d2b9eadd39"),
     ("laienrichterArbeitEnde", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "808dd0cf69"),
     ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "0466c6cd8d"),
@@ -234,7 +258,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "c169306ebc58808b"
+REST = "ed01d381bd31b1df"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
@@ -257,7 +281,7 @@ ANKER = {"Fischereigesetze der Länder": "#feuerwehr-jagd-und-fischerei", "Feuer
          "Gemeindewahlordnungen der Länder": "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde": "wahlen-land-gemeinde.html",
          "Tabelle": "#regelpensionsalter-der-frauen"}
 # Verweise in den Tabellen auf andere Seiten, deren Linktext anderswo auf einen Abschnitt zeigt
-ZEILEN_ANKER = {"Fischereigesetze der Länder": "jagd-fischerei.html#fischen", "Jagdgesetze der Länder": "jagd-fischerei.html#jagen",
+ZEILEN_ANKER = {"Fischereigesetze der Länder": "fischen.html", "Jagdgesetze der Länder": "jagen.html",
                 "neun Jugendschutzgesetze": "jugendschutz.html#wie-lange-darf-man-allein-drauen-sein"}
 LAND = "https://www.ris.bka.gv.at/Dokumente/Landesnormen/"
 
@@ -363,7 +387,7 @@ if ist_rest != REST:
     fehler.append(f"Text außerhalb der Tabellen nach Alter geändert ({ist_rest} statt {REST})")
 
 # Ländertabelle: jede Zelle gegen die Zahl im Modul (`feuerwehrAlter`) und die hier festgehaltene Nummer. Jagd- und
-# Fischerkarte stehen auf site/jagd-fischerei.md; ihre Zahlen müssen zu `jagdAlter` und `fischAlter` passen.
+# Fischerkarte stehen auf site/jagen.md und site/fischen.md; ihre Zahlen müssen zu `jagdAlter` und `fischAlter` passen.
 LAENDER = [("Burgenland", "burgenland", "LBG40021940"), ("Kärnten", "kaernten", "LKT40015519"),
            ("Niederösterreich", "niederoesterreich", "LNO40080361"), ("Oberösterreich", "oberoesterreich", "LOO40025506"),
            ("Salzburg", "salzburg", "LSB40020768"), ("Steiermark", "steiermark", "LST40036512"), ("Tirol", "tirol", "LTI40048029"),
@@ -389,17 +413,17 @@ for z, (titel, land, nummer) in zip(land_ist, LAENDER):
     if z != soll_zellen:
         fehler.append(f"{titel}: Ländertabelle {z} statt {soll_zellen}")
 
-JF = (ROOT / "site/jagd-fischerei.md").read_text(encoding="utf-8")
-jagen, fischen = JF[JF.index("## Jagen"):], JF[JF.index("## Fischen"):JF.index("## Jagen")]
+jagen = (ROOT / "site/jagen.md").read_text(encoding="utf-8")
+fischen = (ROOT / "site/fischen.md").read_text(encoding="utf-8")
 for titel, land, _ in LAENDER:
     jagd = re.search(rf"^\| {titel} \| [^|]+ \| (\d+)", jagen, re.M)
     if not jagd or zahlen["jagdAlter"][land] != f"some {jagd[1]}":
-        fehler.append(f"{titel}: Jagdalter auf jagd-fischerei.md passt nicht zum Modul")
+        fehler.append(f"{titel}: Jagdalter auf jagen.md passt nicht zum Modul")
     fisch = re.search(rf"^\| {titel} \| [^|]+ \| ([^|]+) \|", fischen, re.M)
     wert = zahlen["fischAlter"][land]
     muster = {"niederoesterreich": r"Unter 14", "vorarlberg": rf"Unter {wert.split()[-1]} keine Erlaubnis"}
     if not fisch or not re.search(muster.get(land, rf"Karte ab {wert.split()[-1]}\b"), fisch[1]):
-        fehler.append(f"{titel}: Fischeralter auf jagd-fischerei.md passt nicht zum Modul")
+        fehler.append(f"{titel}: Fischeralter auf fischen.md passt nicht zum Modul")
 kurs = re.search(r"def fischerkursMindestalter : Nat := (\d+)",
                  (ROOT / "AustrianLawLean/NOeFischG/Fischerkarte.lean").read_text(encoding="utf-8"))
 if not kurs or f"Fischerkurs erst ab {kurs[1]} zu" not in SEITE:

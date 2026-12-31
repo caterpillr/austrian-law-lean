@@ -1,0 +1,18 @@
+digraph "Bild 7c: Rückzahlung: Start" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7c: Rückzahlung: Start"; labelloc=t; fontname="Helvetica";
+  "rueck" [label="Studienbeihilfe im 1. oder\n2. Semester bekommen (auch\nim Master oder Doktorat)?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Studienbeihilfe im 1. oder 2. Semester bekommen (auch im Master oder Doktorat)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#dbe9f7"];
+  "abbr" [label="Nach dem 1. Semester\naufgehört oder\nunterbrochen?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungNachAbbruch", tooltip="Nach dem 1. Semester aufgehört oder unterbrochen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#f2f2f2"];
+  "k-weiter7d" [label="Weiter mit Bild 7d.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.mindestNachweisAbbruch", tooltip="Weiter mit Bild 7d.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter7e" [label="Weiter mit Bild 7e.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.mindestNachweisRueckzahlung", tooltip="Weiter mit Bild 7e.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-offen" [label="Offen: Zählen Sie die ECTS\nund fragen Sie bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Offen: Zählen Sie die ECTS und fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-keine-rueck" [label="Aus diesem Grund keine\nRückforderung der\nersten Semester.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungNachVorlage", tooltip="Aus diesem Grund keine Rückforderung der ersten Semester.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "rueck" -> "abbr" [label="ja"];
+  "abbr" -> "k-weiter7d" [label="ja"];
+  "abbr" -> "k-weiter7e" [label="nein"];
+  "abbr" -> "k-rueck-offen" [label="unklar"];
+  "rueck" -> "k-keine-rueck" [label="nein"];
+  "rueck" -> "k-rueck-offen" [label="unklar"];
+}

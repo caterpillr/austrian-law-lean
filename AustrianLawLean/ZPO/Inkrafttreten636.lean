@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.Verfahrensgang
 /-!
 # Inkrafttreten und Übergangsbestimmungen der ZPO (§ 636 ZPO)
 
-Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 636 (`NOR40279839`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 636 (`NOR40283030`).
 
 Zitate:
 * **§ 636 ZPO:**
@@ -36,6 +36,8 @@ Zitate:
   * § 636 Abs 5 Satz 2: „§ 320 Z 3 in der Fassung des Informationsfreiheits-Anpassungsgesetzes, BGBl. I Nr. 50/2025, tritt mit 1. September 2025 in Kraft.“
   * § 636 Abs 6: „§ 528 Abs. 3a in der Fassung des Bundesgesetzes BGBl. I Nr. 112/2025 tritt mit 1. Jänner 2026 in Kraft und tritt mit Ablauf des 31. Dezember 2033 außer Kraft.“
   * § 636 Abs 7: „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten mit 1. Jänner 2027 in Kraft und sind anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026 liegt.“
+  * § 636 Abs 8 Satz 1: „§§ 62a, 73c samt Überschrift, § 239 Abs. 3 Z 1a und Z 3, §§ 262, 408 Abs. 1 und 1a, §§ 408a, 420, 421, 422 samt Überschrift, § 423 samt Überschrift und §§ 430 und 485 jeweils in der Fassung der Anti-SLAPP-Richtlinie-Umsetzungsnovelle, BGBl. I Nr. 110/2026, treten mit Ablauf des Tages der Kundmachung in Kraft.“
+  * § 636 Abs 8 Satz 2: „§§ 62a, 73c samt Überschrift, § 239 Abs. 3 Z 1a und Z 3, §§ 262, 408 Abs. 1 und 1a, §§ 408a, 422 samt Überschrift und § 423 samt Überschrift in dieser Fassung sind auf Verfahren anzuwenden, in denen die Klage nach dem Tag der Kundmachung eingebracht wurde.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -58,7 +60,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil zu § 636
 
 ## Befunde
 
-Das Modul `Inkrafttreten636` bildet alle sieben Absätze des § 636 ZPO mit ihren Stichtagen ab; alle Sätze sind ohne `sorry` bewiesen.
+Das Modul `Inkrafttreten636` bildet die sieben ersten Absätze des § 636 ZPO mit ihren Stichtagen ab (Abs 8 zur Anti-SLAPP-Novelle steht in `AustrianLawLean.ZPO.AntiSlapp`); alle Sätze sind ohne `sorry` bewiesen.
 
 * **Abs 1 (`abs1_beispiele`, `abs1_z5_grenzfall`, `listen_genau_wie_im_text`):** §§ 502 und 549 in Kraft am 1. Jänner 2021, anzuwenden auf Klagen nach dem 31. Dezember 2020; § 502 Abs 5 Z 5 tritt mit Ablauf des 31. Dezember 2030 außer Kraft und gilt für Klagen nach diesem Tag nicht mehr (der Satz `abs1_z5_ausserkraft_und_klage_gleicher_tag` zeigt, dass beides am selben Tag beginnt).
 * **Abs 2 Z 1 (`listen_genau_wie_im_text`, `stellen_mit_zusatz_oder_teil`, `z1_beispiele`, `z1_liste_laenge`, `z1_ausserkraft_ist_frueher_als_ablauf`, `z1_z6_ausserkraft_beispiele`):** 1. Mai 2022 für die genannten Paragraphen (42 Stellen der Liste, `z1_liste_laenge`), 30. April 2022 für das Außerkrafttreten der §§ 80, 214 bis 217 und 219 Abs 3, Ablauf des 30. April 2032 für § 502 Abs 5 Z 6.

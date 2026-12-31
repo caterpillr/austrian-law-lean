@@ -4,8 +4,9 @@ import AustrianLawLean.GmbHG.Gruendung
 # Körperschaftsteuer: Steuerpflicht, Einkommen, Steuersatz, Mindeststeuer (§§ 1, 7, 22, 24 KStG 1988)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. KStG 1988 § 1 (`NOR40254333`), § 7
-(`NOR40254334`), § 22 (`NOR40269396`), § 24 (`NOR40269397`).
-Ab 1. Jänner 2028 gilt § 24 in der Fassung `NOR40279876` (BGBl. I Nr. 62/2026; § 26c Z 102 lit a und c, `NOR40279878`):
+(`NOR40254334`; ab 1. Jänner 2027 `NOR40282424`, die Umsatzschwelle für Betriebe gewerblicher Art in Abs 3 steigt von 700 000 auf
+1 000 000 Euro (§ 26c Z 104: erstmals Veranlagung 2027, auch die Umsätze 2025 und 2026 zählen; `NOR40282426`), hier nicht gerechnet), § 22 (`NOR40269396`), § 24 (`NOR40269397`).
+Ab 1. Jänner 2028 gilt § 24 in der Fassung `NOR40279876` (BGBl. I Nr. 62/2026; § 26c Z 102 lit a und c, `NOR40282426`):
 Der hier zitierte Abs 4 ist unverändert; neu sind Abs 2a (der Steuerabzug gilt unter einer Bedingung nicht als
 abgegolten) und in Abs 7 Z 1 die Abzugsteuer von 7,75 % statt 7,5 %, beides nicht modelliert.
 

@@ -1,0 +1,20 @@
+digraph "Steiermark: Was bekommen Sie?\nUnsicher? Antrag binnen einem Monat." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Was bekommen Sie?\nUnsicher? Antrag binnen einem Monat."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.Recht", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#dbe9f7"];
+  "miete" [label="Pacht über 2 ha (nahe Verträge zusammen)\nund über 20 Jahre, Feld anders genutzt,\nBauland über 20 Jahre oder unbefristet,\noder Rechte fast wie ein Eigentümer?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Pacht über 2 ha (nahe Verträge zusammen) und über 20 Jahre, Feld anders genutzt, Bauland über 20 Jahre oder unbefristet, oder Rechte fast wie ein Eigentümer?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Genehmigung und keine Erklärung\nfür diese Miete oder Pacht.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Keine Genehmigung und keine Erklärung für diese Miete oder Pacht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie binnen einem Monat ab\nVertrag den Antrag oder die Erklärung bei\nder Grundverkehrsbehörde.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.antragsfrist", tooltip="Offen: Stellen Sie binnen einem Monat ab Vertrag den Antrag oder die Erklärung bei der Grundverkehrsbehörde. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "erbfall" [label="Weiter mit dem Bild\n‚Erbschaft‘", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Weiter mit dem Bild ‚Erbschaft‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "miete" [label="nur Miete\noder Pacht"];
+  "miete" -> "person" [label="ja"];
+  "miete" -> "miete-frei" [label="nein"];
+  "miete" -> "offen" [label="weiß nicht"];
+  "was" -> "erbfall" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}

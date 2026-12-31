@@ -25,6 +25,20 @@
       "kurz": "APG",
       "gesetzesnummer": "20003831",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40151004",
+      "hash": "sha256:a4b03b8f56efe9b6cd43e5f14f7432fcb85e27c59a3399842925696f66268e5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verlustdeckel607.lean"
+      ],
+      "notiz": "ergänzend gelesen: Kontoerstgutschrift (Abs 2 Z 7 schließt § 607 Abs 23 aus)"
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
       "nummer": "16",
       "dokumentnummer": "NOR40274909",
       "hash": "sha256:8e0664796ef6a192392a7be5bb71e00699bda3023cabc91d2228749b32844c6c",
@@ -90,6 +104,34 @@
         "AustrianLawLean/APG/Pension.lean"
       ],
       "notiz": "Abs 2 zitiert"
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247726",
+      "hash": "sha256:deee8e41c9282f294f9e5d5e6a7917ccaf3c8fcfd00fd9cf5b856452af048290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean",
+        "AustrianLawLean/ASVG/Witwenpensionsausmass264.lean"
+      ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40270639",
+      "hash": "sha256:fdc7fb6046951632e6972b5377913ce28cb74bbdae9d643eaae041261ee9f16d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean",
+        "AustrianLawLean/ASVG/Witwenpensionsausmass264.lean"
+      ]
     }
   ],
   "judikatur": [

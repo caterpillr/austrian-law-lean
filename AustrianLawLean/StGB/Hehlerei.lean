@@ -2,11 +2,14 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.StGB.Vermoegensrahmen
 import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.StGB.Betrugsdelikte
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Hehlerei, Geldwäscherei und tätige Reue bei Geldwäscherei (§§ 164, 165, 165a StGB)
 
-Fassung: RIS, Gesamtfassung des StGB vom 13. Dezember 2026 (abgefragt am 15. Dezember 2026), CC BY 4.0, Strafgesetzbuch (StGB, BGBl. Nr. 60/1974, Gesetzesnummer `10002296`): § 164 (`NOR40173669`), § 165 (`NOR40235982`), § 165a (`NOR12036318`).
+Fassung: RIS, Gesamtfassung des StGB vom 13. Dezember 2026 (abgefragt am 15. Dezember 2026), § 165 Fassung vom 30. Dezember 2026, CC BY 4.0, Strafgesetzbuch (StGB, BGBl. Nr. 60/1974, Gesetzesnummer `10002296`): § 164 (`NOR40173669`), § 165 (`NOR40283197`), § 165a (`NOR12036318`).
+
+§ 165 Abs 5 nennt seit dem 24. Dezember 2026 (BGBl. I Nr. 109/2026, § 325 Abs 2) auch § 16b des Sanktionengesetzes 2024 als Vortat. Für Geldwäscherei, die vor diesem Tag begangen wurde, gilt die frühere Aufzählung (§§ 1, 61 StGB; Vorfassung `NOR40235982`).
 
 Das Modul prüft die Hehlerei (§ 164), die Geldwäscherei (§ 165) und die tätige Reue bei der Geldwäscherei (§ 165a). Der Prüfausgang
 ist `Vermoegensrahmen.Ergebnis`: „Tatbestand nicht erfüllt“ ist nie „straflos“, eine fehlende Wertung führt zu `offen`. Geld in Cent;
@@ -26,7 +29,7 @@ Zitate:
 * **§ 165 StGB Abs 2:** „Ebenso ist zu bestrafen, wer Vermögensbestandteile erwirbt, sonst an sich bringt, besitzt, umwandelt, einem anderen überträgt oder sonst verwendet, wenn er zur Zeit des Erlangens weiß, dass sie aus einer kriminellen Tätigkeit (Abs. 5) eines anderen herrühren.“
 * **§ 165 StGB Abs 3:** „Ebenso ist zu bestrafen, wer Vermögensbestandteile, die der Verfügungsmacht einer kriminellen Organisation (§ 278a) oder einer terroristischen Vereinigung (§ 278b) unterliegen, in deren Auftrag oder Interesse erwirbt, sonst an sich bringt, besitzt, umwandelt, einem anderen überträgt oder sonst verwendet, wenn er zur Zeit des Erlangens von dieser Verfügungsmacht weiß.“
 * **§ 165 StGB Abs 4:** „Wer die Tat in Bezug auf einen Vermögensbestandteil, dessen Wert 50 000 Euro übersteigt, oder als Mitglied einer kriminellen Vereinigung begeht, die sich zur fortgesetzten Geldwäscherei verbunden hat, ist mit Freiheitsstrafe von einem bis zu zehn Jahren zu bestrafen.“
-* **§ 165 StGB Abs 5:** „Kriminelle Tätigkeiten sind mit mehr als einjähriger Freiheitsstrafe oder nach den §§ 223, 229, 289, 293, 295 oder den §§ 27 oder 30 des Suchtmittelgesetzes mit Strafe bedrohte Handlungen, wenn sie […] den österreichischen Strafgesetzen unterliegen und rechtswidrig begangen wurden oder […] im Ausland begangen wurden, ohne den österreichischen Strafgesetzen zu unterliegen, aber sowohl nach den österreichischen Strafgesetzen als auch – sofern es sich nicht um Taten nach Art. 2 Z 1 lit. a bis e und h der Richtlinie (EU) 2018/1673 über die strafrechtliche Bekämpfung der Geldwäsche, ABl. […] Nr. L 284 vom 12.11.2018 S 22, und geltendem Unionsrecht handelt – nach den Gesetzen des Tatorts den Tatbestand einer mit gerichtlicher Strafe bedrohten Handlung erfüllen und rechtswidrig begangen wurden. […] Es ist weder erforderlich, dass der Täter wegen der kriminellen Tätigkeit verurteilt werden kann, noch dass alle Sachverhaltselemente oder alle Umstände im Zusammenhang mit dieser Tätigkeit, wie etwa die Identität des Täters, feststehen.“
+* **§ 165 StGB Abs 5:** „Kriminelle Tätigkeiten sind mit mehr als einjähriger Freiheitsstrafe oder nach den §§ 223, 229, 289, 293 oder 295, den §§ 27 oder 30 des Suchtmittelgesetzes oder § 16b des Sanktionengesetzes 2024 (SanktG 2024), BGBl. I Nr. 5/2025, mit Strafe bedrohte Handlungen, wenn sie […] den österreichischen Strafgesetzen unterliegen und rechtswidrig begangen wurden oder […] im Ausland begangen wurden, ohne den österreichischen Strafgesetzen zu unterliegen, aber sowohl nach den österreichischen Strafgesetzen als auch – sofern es sich nicht um Taten nach Art. 2 Z 1 lit. a bis e und h der Richtlinie (EU) 2018/1673 über die strafrechtliche Bekämpfung der Geldwäsche, ABl. […] Nr. L 284 vom 12.11.2018 S 22, und geltendem Unionsrecht handelt – nach den Gesetzen des Tatorts den Tatbestand einer mit gerichtlicher Strafe bedrohten Handlung erfüllen und rechtswidrig begangen wurden. […] Es ist weder erforderlich, dass der Täter wegen der kriminellen Tätigkeit verurteilt werden kann, noch dass alle Sachverhaltselemente oder alle Umstände im Zusammenhang mit dieser Tätigkeit, wie etwa die Identität des Täters, feststehen.“
 * **§ 165 StGB Abs 6:** „Vermögensbestandteile sind Vermögenswerte aller Art, ob körperlich oder unkörperlich, beweglich oder unbeweglich, materiell oder immateriell, und Rechtstitel oder Urkunden in jeder – einschließlich elektronischer oder digitaler – Form, die das Eigentumsrecht oder Rechte an solchen Vermögenswerten belegen, weiters Einheiten virtueller Währungen und die auf diese entfallenden Wertzuwächse oder durch diese belegte Rechte, nicht aber bloße Ersparnisse, wie etwa nicht eingetretene Wertverluste, Forderungsverzichte oder ersparte Aus- und Abgaben.“
 * **§ 165 StGB Abs 7:** „Ein Vermögensbestandteil rührt aus einer kriminellen Tätigkeit (Abs. 5) her, wenn ihn der Täter der kriminellen Tätigkeit durch die Tat erlangt oder für ihre Begehung empfangen hat oder wenn sich in ihm der Wert des ursprünglich erlangten oder empfangenen Vermögensbestandteils verkörpert.“
 * **§ 165a StGB Abs 1:** „Wegen Geldwäscherei ist nicht zu bestrafen, wer freiwillig und bevor die Behörde (§ 151 Abs. 3) von seinem Verschulden erfahren hat, durch Mitteilung an die Behörde oder auf andere Weise die Sicherstellung wesentlicher Vermögensbestandteile, auf die sich die Geldwäscherei bezogen hat, bewirkt.“
@@ -70,7 +73,7 @@ je Paragraph gelesen; mehr als zehn Treffer, die übrigen nicht gelesen. Nicht a
 * **Geldwäscherei: Vortäter (`geldwaescherei_vortaeter`):** Der Vortäter kann nach Abs 1 strafbar sein, nach Abs 2 nicht (OGH RS0133923 betrifft Abs 2); nach Abs 3 schließt der Wortlaut ihn nicht aus.
 * **Geldwäscherei für eine Organisation (`geldwaescherei_organisation`):** Abs 3 verlangt Verfügungsmacht der Organisation, Auftrag oder Interesse und Wissen davon, aber keine kriminelle Tätigkeit nach Abs 5 und kein Herrühren; fehlt eines der drei Merkmale, ist der Tatbestand nicht erfüllt.
 * **Stufe bei 50 000 Euro streng (`geldwaescherei_stufe`):** Genau 50 000 Euro: sechs Monate bis fünf Jahre; ein Cent mehr: ein bis zehn Jahre.
-* **Kriminelle Tätigkeit (`kriminelleTaetigkeit_grenze`):** Mehr als ein Jahr (genau 12 Monate nicht), oder eine der aufgezählten Vortaten.
+* **Kriminelle Tätigkeit (`kriminelleTaetigkeit_grenze`, `kriminelleTaetigkeit_sanktG16b`):** Mehr als ein Jahr (genau 12 Monate nicht), oder eine der aufgezählten Vortaten; die unterlassene Meldung nach § 16b Sanktionengesetz 2024 zählt für Geldwäscherei ab dem 24. Dezember 2026.
 * **Tätige Reue (`taetigeReue165a_pruefung`):** Abs 1 und Abs 2.
 
 **Annahmen:**
@@ -84,9 +87,11 @@ je Paragraph gelesen; mehr als zehn Treffer, die übrigen nicht gelesen. Nicht a
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 164, 165, 165a StGB, OGH RS0120218, RS0119272, RS0094947, RS0095357, RS0091358, RS0090397, RS0090384, RS0094974 | `hehlerei_stufen`, `hehlerei_vortat`, `hehlerei_privileg`, `kriminelleTaetigkeit_grenze`
+-- Modultabelle: §§ 164, 165, 165a StGB, OGH RS0120218, RS0119272, RS0094947, RS0095357, RS0091358, RS0090397, RS0090384, RS0094974 | `hehlerei_stufen`, `hehlerei_vortat`, `hehlerei_privileg`, `kriminelleTaetigkeit_grenze`, `kriminelleTaetigkeit_sanktG16b`
 
 namespace AustrianLawLean.StGB.Hehlerei
+
+open AustrianLawLean.Grundlagen (Datum)
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StGB.Vermoegensrahmen (Rahmen Ergebnis Verfolgung aus ausMitAufhebung uebersteigt)
@@ -233,6 +238,9 @@ theorem hehlerei_privileg :
 /-- Wertgrenze des § 165 Abs 4: 50 000 Euro (in Cent). -/
 def wertgrenzeGeldwaescherei : Nat := 5000000
 
+/-- Ab diesem Tag (§ 325 Abs 2) nennt § 165 Abs 5 auch § 16b Sanktionengesetz 2024. -/
+def sanktG16bAb : Datum := ⟨2026, 12, 24⟩
+
 /-- § 165 Abs 5: Kriminelle Tätigkeit. -/
 structure KriminelleTaetigkeit where
   /-- Höchststrafe der Tat in Monaten (Freiheitsstrafe). -/
@@ -248,23 +256,35 @@ structure KriminelleTaetigkeit where
   richtlinientat : Bool
   /-- Z 2: auch nach den Gesetzen des Tatorts eine mit gerichtlicher Strafe bedrohte Handlung. -/
   tatortStrafbar : Bool
+  /-- Eine Tat nach § 16b Sanktionengesetz 2024 (unterlassene Meldung von Vermögenswerten oder Informationen), seit
+      24. Dezember 2026 aufgezählt. -/
+  sanktG16b : Bool
 
 /-- § 165 Abs 5: Kriminelle Tätigkeiten sind mit mehr als einjähriger Freiheitsstrafe oder nach den aufgezählten Vorschriften mit
     Strafe bedrohte Handlungen, wenn sie Z 1 oder Z 2 erfüllen. Ob jemand verurteilt werden kann, ist nicht verlangt (Z 2 Satz 2).
+    `tatTag` ist der Tag der Geldwäscherei: § 16b Sanktionengesetz 2024 steht erst seit dem 24. Dezember 2026 in der Aufzählung.
     @key p165/abs5/satz1 p165/abs5/z1 p165/abs5/z2/satz1 p165/abs5/z2/satz2 -/
-def istKriminelleTaetigkeit (k : KriminelleTaetigkeit) : Bool :=
-  (decide (12 < k.drohungBisMonate) || k.aufgezaehlteTat) &&
+def istKriminelleTaetigkeit (tatTag : Datum) (k : KriminelleTaetigkeit) : Bool :=
+  (decide (12 < k.drohungBisMonate) || k.aufgezaehlteTat || (k.sanktG16b && Datum.le sanktG16bAb tatTag)) &&
     (k.inlandUndRechtswidrig || (k.auslandNachOesterreichischemRecht && (k.tatortStrafbar || k.richtlinientat)))
 
 /-- Eine Tat ist erst bei mehr als einem Jahr eine kriminelle Tätigkeit: Genau zwölf Monate genügen nicht, dreizehn schon. -/
 theorem kriminelleTaetigkeit_grenze :
-    istKriminelleTaetigkeit ⟨12, false, true, false, false, false⟩ = false ∧
-    istKriminelleTaetigkeit ⟨13, false, true, false, false, false⟩ = true ∧
-    istKriminelleTaetigkeit ⟨0, true, true, false, false, false⟩ = true ∧
-    istKriminelleTaetigkeit ⟨60, false, false, true, false, true⟩ = true ∧
-    istKriminelleTaetigkeit ⟨60, false, false, true, false, false⟩ = false ∧
-    istKriminelleTaetigkeit ⟨60, false, false, true, true, false⟩ = true ∧
-    istKriminelleTaetigkeit ⟨60, false, false, false, false, true⟩ = false := by decide
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨12, false, true, false, false, false, false⟩ = false ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨13, false, true, false, false, false, false⟩ = true ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨0, true, true, false, false, false, false⟩ = true ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨60, false, false, true, false, true, false⟩ = true ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨60, false, false, true, false, false, false⟩ = false ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨60, false, false, true, true, false, false⟩ = true ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 30⟩ ⟨60, false, false, false, false, true, false⟩ = false := by decide
+
+/-- **Satz (§ 16b Sanktionengesetz 2024):** Die unterlassene Meldung (höchstens ein Jahr) ist seit 24. Dezember 2026 eine kriminelle Tätigkeit, für Geldwäscherei davor nicht; sonst ändert sich nichts. -/
+theorem kriminelleTaetigkeit_sanktG16b :
+    istKriminelleTaetigkeit ⟨2026, 12, 24⟩ ⟨12, false, true, false, false, false, true⟩ = true ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 23⟩ ⟨12, false, true, false, false, false, true⟩ = false ∧
+    istKriminelleTaetigkeit ⟨2027, 1, 1⟩ ⟨12, false, true, false, false, false, false⟩ = false ∧
+    istKriminelleTaetigkeit ⟨2026, 12, 23⟩ ⟨12, true, true, false, false, false, true⟩ = true ∧
+    istKriminelleTaetigkeit ⟨2027, 1, 1⟩ ⟨12, false, false, false, false, false, true⟩ = false := by decide
 
 /-- Der Gegenstand: ein Vermögensbestandteil im Sinn des Abs 6 und 7. -/
 structure Vermoegensbestandteil where
@@ -293,6 +313,8 @@ inductive Handlung165 where
 
 /-- Sachverhalt der Geldwäscherei. -/
 structure Geldwaescherei where
+  /-- Tag der Geldwäscherei (bestimmt, welche Aufzählung in § 165 Abs 5 gilt). -/
+  tatTag : Datum
   handlung : Handlung165
   gegenstand : Vermoegensbestandteil
   taetigkeit : KriminelleTaetigkeit
@@ -317,7 +339,7 @@ def tatbestand165 (g : Geldwaescherei) : Wertung :=
   if g.handlung = .keine || g.gegenstand.blosseErsparnis then .nein
   else if g.handlung = .organisationMitWissen then
     Wertung.und g.verfuegungsmachtOrganisation (Wertung.und g.imAuftragOderInteresse g.vorsatzOderWissen)
-  else if !istKriminelleTaetigkeit g.taetigkeit then .nein
+  else if !istKriminelleTaetigkeit g.tatTag g.taetigkeit then .nein
   else if g.anVortatBeteiligt && g.handlung = .erwerbenMitWissen then .nein
   else Wertung.und g.gegenstand.herruehrt g.vorsatzOderWissen
 
@@ -329,7 +351,7 @@ def geldwaescherei (g : Geldwaescherei) : Ergebnis :=
 
 /-- Beispiel: Ein Täter wandelt Geld aus einem Betrug um, um die Herkunft zu verschleiern. -/
 def beispielGeldwaesche : Geldwaescherei :=
-  { handlung := .umwandelnMitVorsatz, gegenstand := ⟨100000, false, .ja⟩, taetigkeit := ⟨36, false, true, false, false, false⟩,
+  { tatTag := ⟨2026, 12, 30⟩, handlung := .umwandelnMitVorsatz, gegenstand := ⟨100000, false, .ja⟩, taetigkeit := ⟨36, false, true, false, false, false, false⟩,
     vorsatzOderWissen := .ja, anVortatBeteiligt := false, vereinigung := false, verfuegungsmachtOrganisation := .ja,
     imAuftragOderInteresse := .ja }
 
@@ -357,7 +379,7 @@ theorem geldwaescherei_vortaeter :
     Abs 5 noch das Herrühren und schließt den Vortäter nicht aus; es braucht die Verfügungsmacht der Organisation, Auftrag oder
     Interesse und das Wissen. Fehlt eines davon, ist der Tatbestand nicht erfüllt; ist es offen, ist der Ausgang offen. -/
 theorem geldwaescherei_organisation :
-    geldwaescherei { beispielGeldwaesche with taetigkeit := ⟨0, false, false, false, false, false⟩,
+    geldwaescherei { beispielGeldwaesche with taetigkeit := ⟨0, false, false, false, false, false, false⟩,
                                               gegenstand := ⟨100000, false, .nein⟩, handlung := .organisationMitWissen } =
       .strafbar (Rahmen.vonBis 6 60) ∧
     geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, verfuegungsmachtOrganisation := .nein } =
@@ -375,7 +397,7 @@ theorem geldwaescherei_organisation :
     Geldwäscherei; ist das Wissen oder das Herrühren offen, ist der Ausgang offen. -/
 theorem geldwaescherei_gegenstand :
     geldwaescherei { beispielGeldwaesche with gegenstand := ⟨100000, true, .ja⟩ } = .nichtErfuellt ∧
-    geldwaescherei { beispielGeldwaesche with taetigkeit := ⟨12, false, true, false, false, false⟩ } = .nichtErfuellt ∧
+    geldwaescherei { beispielGeldwaesche with taetigkeit := ⟨12, false, true, false, false, false, false⟩ } = .nichtErfuellt ∧
     geldwaescherei { beispielGeldwaesche with vorsatzOderWissen := .offen } = .offen ∧
     geldwaescherei { beispielGeldwaesche with gegenstand := ⟨100000, false, .offen⟩ } = .offen ∧
     geldwaescherei { beispielGeldwaesche with gegenstand := ⟨100000, false, .nein⟩ } = .nichtErfuellt := by decide

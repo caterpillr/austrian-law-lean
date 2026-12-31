@@ -1,6 +1,6 @@
 # Zivilprozess (ZPO)
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Zivilprozess in Bildern: vom Einbringen der Klage bis zum Urteil, mit Fristen, Mahnverfahren, Rechtsmitteln und dem Weg zurück,
 wenn man eine Frist versäumt hat. Geltende Fassung im Dezember 2026. Die Diagramme zeigen, was das Modell rechnet, nicht, wie ein Gericht
@@ -28,6 +28,8 @@ drei Wochen zwischen Ladung und vorbereitender Tagsatzung und vier Wochen für d
 <!-- SVG:zpo-ablauf|Diagramm des Gangs eines Verfahrens erster Instanz: Klage, Verzweigung nach § 244 in bedingten Zahlungsbefehl, Zahlungsauftrag, Zurückweisung oder Auftrag zur Klagebeantwortung, Einspruch, vorbereitende Tagsatzung, Schluss der Verhandlung und Urteil, Berufung; sechs gestrichelte Fristkanten -->
 
 ## Mahnverfahren
+
+Sie haben einen Zahlungsbefehl bekommen? Aus Sicht der beklagten Partei: [Zahlungsbefehl bekommen: Was tun?](zahlungsbefehl-diagramm.md)
 
 Geht es nur um Geld, höchstens 75 000 Euro, erlässt das Gericht den Zahlungsbefehl ohne Verhandlung, wenn keines dieser Hindernisse vorliegt:
 

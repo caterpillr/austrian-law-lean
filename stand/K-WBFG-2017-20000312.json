@@ -182,6 +182,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KtnWBFG/Grundsaetze.lean",
         "AustrianLawLean/KtnWBFG/Kuendigung.lean"
       ]
     },
@@ -224,6 +225,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/KtnWBFG/Grundsaetze.lean",
         "AustrianLawLean/KtnWBFG/Sanierung.lean"
       ]
     },
@@ -435,6 +437,97 @@
       "historisch": [
         "LKT40011849"
       ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40019909",
+      "hash": "sha256:37475e62b4bac0a770fe4b473b4be3115955e21c841fe807eb043ff18e503369",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Grundsaetze.lean"
+      ],
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40011822"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40020738",
+      "hash": "sha256:b22b937cecc267fd9c6ec81aa9bfffeceb9cf6ca2835fe1e387c112f9e2e2781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Baubeginn.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40011828",
+      "hash": "sha256:79151e778ad74117e7fd7af476c97d0cd0b369a130c92994b49108fc7141c5cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Grundsaetze.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40011831",
+      "hash": "sha256:d058ddbc7b996b6b68cdf4a7460a9b334fe75b252524b561ad049f4bacc12e24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Grundsaetze.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LKT40017398",
+      "hash": "sha256:307f163a044c208b0f0e14ad3d456397ddbbe74b61eeb48a0312d30cfe783407",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Baubeginn.lean"
+      ],
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40011863",
+        "LKT40014408"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LKT40011864",
+      "hash": "sha256:35cae13a4d425077b1b1ce56d59a472ca2e8632c0baac54fefa0d41c9592a27e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Baubeginn.lean"
+      ],
+      "land": "Kärnten"
     }
   ],
   "judikatur": [

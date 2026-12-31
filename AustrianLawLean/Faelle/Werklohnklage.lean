@@ -67,9 +67,9 @@ Ein Zivilprozess von der Klage bis zur Berufung, mit allen Modulen von AP 31.
 
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 JN §§ 49 (`NOR40229287`), 54 (`NOR12020833`), 65 (`NOR12020844`), 66 (`NOR12020845`), 88
-(`NOR40070368`), 104 (`NOR12039784`); ZPO §§ 27 (`NOR40106053`), 43 (`NOR12020174`), 63
+(`NOR40070368`), 104 (`NOR40283013`); ZPO §§ 27 (`NOR40106053`), 43 (`NOR12020174`), 63
 (`NOR40132674`), 64 (`NOR40243638`), 244 (`NOR40106062`), 248 (`NOR40030230`), 464 (`NOR12039811`), 501
-(`NOR40106070`, ab 1. Jänner 2027 `NOR40279836`, Übergang § 636 Abs 7 `NOR40279839`), 125 (`NOR12020258`), 126 (`NOR40138482`), 222 (`NOR40124564`); GGG Art 1 § 32 mit Tarifpost 1
+(`NOR40106070`, ab 1. Jänner 2027 `NOR40279836`, Übergang § 636 Abs 7 `NOR40283030`), 125 (`NOR12020258`), 126 (`NOR40138482`), 222 (`NOR40124564`); GGG Art 1 § 32 mit Tarifpost 1
 (`NOR40280379`), § 2 (`NOR40279819`).
 
 ## Nicht modelliert

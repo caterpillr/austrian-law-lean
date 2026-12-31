@@ -1,21 +1,13 @@
 # Stufenbau der Rechtsordnung
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nicht jede Rechtsvorschrift ist gleich viel wert. Eine Verordnung ändert ein Gesetz grundsätzlich nicht, ein einfaches Gesetz ändert keine Verfassungsbestimmung,
-und ein Bescheid steht unter beiden. Diese Ordnung heißt **Stufenbau der Rechtsordnung**. Der OGH beschreibt sie so (OGH 5 Ob 736/82,
+und ein Bescheid steht unter beiden. Diese Ordnung heißt **Stufenbau der Rechtsordnung**. Die Bilder zeigen, wer über wem
+steht, wer bei einem Widerspruch gewinnt und was gilt, solange eine rangwidrige Norm noch nicht aufgehoben ist. Der OGH beschreibt sie so (OGH 5 Ob 736/82,
 Rechtssatz RS0008916): Aus dem Umstand, dass die Rechtsordnung „verschiedener Formen des Rechts, wie Verfassungsgesetze, Gesetze, Verordnungen“ kennt,
 ergebe sich „ein Stufenbau der Rechtserzeugung (Rang der Rechtsquellen), der zur Folge hat, daß Normen höherer Stufe wohl solcher niedrigerer
 Rechtsform aufheben können, nicht aber von diesen aufgehoben werden können“.
-
-Diese Seite erklärt das Modell des Projekts in [`Grundlagen/Stufenbau.lean`](AustrianLawLean/Grundlagen/Stufenbau.lean) in Bildern: wer über wem steht, wer
-bei einem Widerspruch gewinnt und was gilt, solange eine rangwidrige Norm noch nicht aufgehoben ist. **Das Unionsrecht gehört eigentlich nicht zum Umfang des
-Projekts** (es modelliert österreichisches Recht), steht aber im Bild, weil der Stufenbau ohne es unvollständig wäre. Alles auf dieser Seite steht im
-Modul oder in den dort zitierten Quellen, für die Erlässe und Richtlinien in [`Grundlagen/Auslegungsquellen.lean`](AustrianLawLean/Grundlagen/Auslegungsquellen.lean) und
-[`Grundlagen/Unionsrecht.lean`](AustrianLawLean/Grundlagen/Unionsrecht.lean); was nur eine Lesart oder Annahme ist, ist so gekennzeichnet.
-
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)). Die Diagramme zeigen, was das Modell rechnet, nicht,
-wie ein Gericht entscheiden würde.
 
 ## Das Bild
 
@@ -229,3 +221,14 @@ Das Modul benennt seine Grenzen selbst; hier die wichtigsten (die vollständige 
 
 Mehr dazu: der Quelltext [`Grundlagen/Stufenbau.lean`](AustrianLawLean/Grundlagen/Stufenbau.lean) mit Belegen, Rechtsprechung, Spannungen und allen Sätzen, die Übersicht [Inhalt](inhalt.html) mit allen Modulen und ihren wichtigsten Sätzen und die
 Seite [Befunde](befunde.html) (Abschnitt „Im Modell kein Landesgesetz über dem Bundesgesetz“).
+
+## Zu dieser Seite
+
+Diese Seite erklärt das Modell des Projekts in [`Grundlagen/Stufenbau.lean`](AustrianLawLean/Grundlagen/Stufenbau.lean) in Bildern: wer über wem steht, wer
+bei einem Widerspruch gewinnt und was gilt, solange eine rangwidrige Norm noch nicht aufgehoben ist. **Das Unionsrecht gehört eigentlich nicht zum Umfang des
+Projekts** (es modelliert österreichisches Recht), steht aber im Bild, weil der Stufenbau ohne es unvollständig wäre. Alles auf dieser Seite steht im
+Modul oder in den dort zitierten Quellen, für die Erlässe und Richtlinien in [`Grundlagen/Auslegungsquellen.lean`](AustrianLawLean/Grundlagen/Auslegungsquellen.lean) und
+[`Grundlagen/Unionsrecht.lean`](AustrianLawLean/Grundlagen/Unionsrecht.lean); was nur eine Lesart oder Annahme ist, ist so gekennzeichnet.
+
+Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)). Die Diagramme zeigen, was das Modell rechnet, nicht,
+wie ein Gericht entscheiden würde.

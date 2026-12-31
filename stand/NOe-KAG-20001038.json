@@ -19,6 +19,62 @@
         "AustrianLawLean/KAKuG/Aufnahme.lean"
       ],
       "notiz": "Aufnahme von Patienten (Ausführungsgesetz, Issue #128)."
+    },
+    {
+      "kurz": "NÖ KAG",
+      "gesetzesnummer": "20001038",
+      "art": "§",
+      "nummer": "45a",
+      "dokumentnummer": "LNO40034085",
+      "hash": "sha256:d43979a7ffe3d0959df5ef9f801df03880afd2f76ea3fffe64d0e7fd31571529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeKAG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ KAG",
+      "gesetzesnummer": "20001038",
+      "art": "§",
+      "nummer": "45b",
+      "dokumentnummer": "LNO40011547",
+      "hash": "sha256:281240cc45244977f63cb2a4e2a81885d693193f72a2b392e534b246ae6beacb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeKAG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ KAG",
+      "gesetzesnummer": "20001038",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LNO40074779",
+      "hash": "sha256:b67d36f31b510a3e23249a94d15008abc81caccc74f969abf35f24586107f8f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeKAG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ KAG",
+      "gesetzesnummer": "20001038",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LNO40034091",
+      "hash": "sha256:20c5b1b6680967896d2331ca7b55277e4656724a5bf190aeb5e953cbd731c2f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeKAG/Kostenbeitrag.lean"
+      ]
     }
   ]
 }

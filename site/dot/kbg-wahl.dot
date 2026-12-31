@@ -1,0 +1,17 @@
+digraph "Die Wahl des Modells\nSie gilt für beide Eltern." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Die Wahl des Modells\nSie gilt für beide Eltern."; labelloc=t; fontname="Helvetica";
+  "antrag" [label="Antrag auf Kinderbetreuungs-\ngeld schon gestellt?", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.aenderung", tooltip="Antrag auf Kinderbetreuungs- geld schon gestellt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182294/NOR40182294.html", fillcolor="#dbe9f7"];
+  "t14" [label="Erster Antrag höchstens\n14 Tage her?", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.aenderung", tooltip="Erster Antrag höchstens 14 Tage her?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182294/NOR40182294.html", fillcolor="#f2f2f2"];
+  "w-aendern" [label="Einmal ändern: binnen 14 Tagen ab dem\nersten Antrag der Kasse melden, nicht\nbis zum letzten Tag warten, mit Nachweis.\nGilt dann auch für den anderen Elternteil.", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.aenderung", tooltip="Einmal ändern: binnen 14 Tagen ab dem ersten Antrag der Kasse melden, nicht bis zum letzten Tag warten, mit Nachweis. Gilt dann auch für den anderen Elternteil.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182294/NOR40182294.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-fest" [label="Die Wahl bindet beide Eltern. Beim Antrag\nfalsch angekreuzt und noch kein Bescheid:\nAntrag zurückziehen und gleichzeitig neu\nstellen (OGH 10 ObS 13/13d). Sofort zur\nArbeiterkammer.", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.aenderung", tooltip="Die Wahl bindet beide Eltern. Beim Antrag falsch angekreuzt und noch kein Bescheid: Antrag zurückziehen und gleichzeitig neu stellen (OGH 10 ObS 13/13d). Sofort zur Arbeiterkammer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182294/NOR40182294.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-offen" [label="Offen: Antrag schon gestellt? Eine\nÄnderung sofort schriftlich der Kasse\nmelden. Noch nicht: zuerst beraten\nlassen (Kasse, Arbeiterkammer), aber\nrechtzeitig beantragen (182 Tage).", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.aenderung", tooltip="Offen: Antrag schon gestellt? Eine Änderung sofort schriftlich der Kasse melden. Noch nicht: zuerst beraten lassen (Kasse, Arbeiterkammer), aber rechtzeitig beantragen (182 Tage).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182294/NOR40182294.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-weiter" [label="Noch frei: Vergleichen Sie erst\ndie Modelle (Bild zur Art).\nÄndern geht nur 14 Tage ab Antrag.", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.aenderung", tooltip="Noch frei: Vergleichen Sie erst die Modelle (Bild zur Art). Ändern geht nur 14 Tage ab Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182294/NOR40182294.html", fillcolor="#d0d0d0", peripheries=2];
+  "antrag" -> "t14" [label="ja"];
+  "t14" -> "w-aendern" [label="ja"];
+  "t14" -> "w-fest" [label="nein"];
+  "t14" -> "w-offen" [label="unklar"];
+  "antrag" -> "w-weiter" [label="nein"];
+}

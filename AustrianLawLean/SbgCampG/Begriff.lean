@@ -38,7 +38,7 @@ Zu § 7 Abs 2 und § 12 keine Entscheidung gefunden. Am 26. 12. 2026 abgefragt: 
 
 ## Nicht modelliert
 
-Der erste Satz von § 2 Z 2 (Tourismus, Zwecke, Abstellen von Kraftfahrzeugen), der dritte (Zusammenzählen der Stellplätze bei räumlichem Naheverhältnis, unabhängig vom Eigentümer) und der vierte (entgeltlich oder unentgeltlich, öffentlich oder für geladene Gäste: gleichgültig). Die übrigen Begriffe in § 2 (Campieren, Zelt, Wohnmobil, Wohnwagen, Zubehör, Einrichtung, wesentliche Änderung), die Wohnmobil-Campingplätze in § 2 Z 2a und § 12a, die Ausnahmen in § 1 Abs 2, das Ansuchen und die Verhandlung (§§ 3 bis 6), die Bestandrechte nach § 8a, die Aufsicht nach § 10 und das Campieren außerhalb nach § 13. Erlöschen, Einstellung, Wohnmobil-Campingplätze und Übergang stehen in `SbgCampG.Verfahren`, die Strafen in `SbgCampG.Strafen`.
+Der erste Satz von § 2 Z 2 (Tourismus, Zwecke, Abstellen von Kraftfahrzeugen), der dritte (Zusammenzählen der Stellplätze bei räumlichem Naheverhältnis, unabhängig vom Eigentümer) und der vierte (entgeltlich oder unentgeltlich, öffentlich oder für geladene Gäste: gleichgültig). Die übrigen Begriffe in § 2 (Campieren, Zelt, Wohnmobil, Wohnwagen, Zubehör, Einrichtung, wesentliche Änderung), die Ausnahmen in § 1 Abs 2 und das Campieren außerhalb nach § 13 (`SbgCampG.Ausserhalb`). Ansuchen und Bewilligung (§§ 4, 5) stehen in `SbgCampG.Bewilligung`, Wohnmobil-Campingplätze (§§ 2 Z 2a, 12a) in `SbgCampG.Wohnmobil`, §§ 8 bis 11 in `SbgCampG.Betrieb`, Erlöschen und Einstellung in `SbgCampG.Verfahren`, die Strafen in `SbgCampG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

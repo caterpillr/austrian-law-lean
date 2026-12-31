@@ -1,0 +1,17 @@
+digraph "Bild 2a: Jahreszeugnis\nUnsicher? Zeugnis ansehen, im Zweifel fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2a: Jahreszeugnis\nUnsicher? Zeugnis ansehen, im Zweifel fragen."; labelloc=t; fontname="Helvetica";
+  "beurteilt" [label="Hat jedes Pflichtfach\neine Note, steht also\nnirgends „nicht\nbeurteilt“? (Befreit\nist in Ordnung.)", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.aufsteigen", tooltip="Hat jedes Pflichtfach eine Note, steht also nirgends „nicht beurteilt“? (Befreit ist in Ordnung.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#dbe9f7"];
+  "nachtrag" [label="Ist für dieses Fach\nnoch eine Prüfung\noffen (Nachtrags- oder\nPraxisprüfung)?", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.alleBeurteilt", tooltip="Ist für dieses Fach noch eine Prüfung offen (Nachtrags- oder Praxisprüfung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247612/NOR40247612.html", fillcolor="#f2f2f2"];
+  "k-w2b" [label="Weiter mit Bild 2b.", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.aufsteigen", tooltip="Weiter mit Bild 2b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-nachtrag" [label="Offen: Noch ist nichts\nentschieden. Nach der\nPrüfung kommt das\nZeugnis. Nachtrags-\nprüfung nicht\nbestanden:\nWiederholung binnen 2\nWochen, Antrag bis zum\n3. Tag danach. Bei\neiner Praxisprüfung\nin der Schule fragen.", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.alleBeurteilt", tooltip="Offen: Noch ist nichts entschieden. Nach der Prüfung kommt das Zeugnis. Nachtrags- prüfung nicht bestanden: Wiederholung binnen 2 Wochen, Antrag bis zum 3. Tag danach. Bei einer Praxisprüfung in der Schule fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247612/NOR40247612.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-nichtbeurteilt" [label="Nicht erfolgreich\nabgeschlossen: kein\nAufsteigen mit diesem\nZeugnis. Widerspruch\nbinnen 5 Tagen (Bild\n7). Wiederholen: Bild\n5.", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.aufsteigen", tooltip="Nicht erfolgreich abgeschlossen: kein Aufsteigen mit diesem Zeugnis. Widerspruch binnen 5 Tagen (Bild 7). Wiederholen: Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zeugnis-offen" [label="Offen: Sehen Sie im\nZeugnis (und im\nVorjahreszeugnis) nach\noder fragen Sie den\nKlassenvorstand. Die 5\nTage für den\nWiderspruch laufen\ntrotzdem (Bild 7).", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.aufsteigen", tooltip="Offen: Sehen Sie im Zeugnis (und im Vorjahreszeugnis) nach oder fragen Sie den Klassenvorstand. Die 5 Tage für den Widerspruch laufen trotzdem (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "beurteilt" -> "k-w2b" [label="ja"];
+  "beurteilt" -> "nachtrag" [label="nein"];
+  "nachtrag" -> "k-nachtrag" [label="ja"];
+  "nachtrag" -> "k-nichtbeurteilt" [label="nein"];
+  "beurteilt" -> "k-zeugnis-offen" [label="unklar"];
+}

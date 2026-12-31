@@ -7,7 +7,7 @@ import AustrianLawLean.KSchG.Gerichtsstand
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, Jurisdiktionsnorm (Gesetzesnummer 10001697).
 § 49 (`NOR40229287`), § 54 (`NOR12020833`), § 66 (`NOR12020845`), § 81 (`NOR12020863`), § 88 (`NOR40070368`),
-§ 104 (`NOR12039784`). Ergänzt `JN.Zustaendigkeit`.
+§ 104 (`NOR40283013`). Ergänzt `JN.Zustaendigkeit`.
 
 Zitate:
 * **§ 49 Abs 2 Z 2 JN:** „Streitigkeiten über den aus dem Gesetz gebührenden Unterhalt, mit Ausnahme der Angelegenheiten des gesetzlichen
@@ -32,7 +32,7 @@ Zitate:
   Faktura im allgemeinen als vertragswidrig beanständet oder die Faktura ohne Bemerkung zurückgestellt oder die fakturierte Sendung als
   nicht bestellt zurückgewiesen wird.“
 * **§ 104 Abs 1, 4 und 5 JN** (Auszug): „Die Parteien können sich durch ausdrückliche Vereinbarung unterwerfen: 1. der inländischen
-  Gerichtsbarkeit;“ „In Rechtssachen nach den §§ 81, 83, 83b und 92b kann die inländische Gerichtsbarkeit nach den Abs. 1 oder 3 nicht
+  Gerichtsbarkeit;“ „In Rechtssachen nach den §§ 81, 83, 83b und 92d kann die inländische Gerichtsbarkeit nach den Abs. 1 oder 3 nicht
   begründet werden.“ „Die Abs. 1 bis 4 sind insoweit zur Gänze oder zum Teil nicht anzuwenden, als nach Völkerrecht oder besonderen
   gesetzlichen Anordnungen ausdrücklich anderes bestimmt ist.“
 
@@ -64,13 +64,23 @@ einschlägige Entscheidung gefunden. VwGH und VfGH: nicht abgefragt.
   der ZVN 1983 kommt bei einer a limine Zurückweisung nicht in Betracht.« Einordnung: Die Zurückweisung vor jeder Einlassung ist der Fall
   `eingelassen = false`.
 
+### § 104 Abs 4: Zitat „92b“ statt des Gerichtsstands der Gesellschaft
+
+**Art:** Novelle
+
+**Wortlaut:** § 104 Abs 4 (`NOR12039784`, bis 23. Dezember 2026) nannte „§§ 81, 83, 83b und 92b“; seit 24. Dezember 2026 (`NOR40283013`) „§§ 81, 83, 83b und 92d“. ErläutRV 720 BlgNR 28. GP, ‚Zu Art. 1 Z 3‘: ein Redaktionsversehen der Zivilverfahrens-Novelle 2022; gemeint war der Gerichtsstand aus dem Gesellschaftsverhältnis, der damals die Bezeichnung § 92c erhielt.
+
+**Rechtsprechung:** Keine gefunden.
+
+**Modell:** `abs4Gesperrt` sperrt den Gerichtsstand der Gesellschaft (`par92d`); für Klagen vor dem 24. Dezember 2026 ist die Lesart nach dem Wortlaut (Persönlichkeitsrecht im Netz) nicht gerechnet.
+
 ## Befunde
 
 * § 49 Abs 3 nennt nur die Z 1 bis 2d. Die übrigen Ziffern knüpfen an den Gegenstand des Streits an; eine Rechtsnachfolge ändert dort
   nach dem Wortlaut nichts, aber auch Abs 3 begründet dafür nichts.
 * § 88 Abs 2 verlangt, dass der Vermerk für Zahlung und Klage denselben Ort nennt; verschiedene Orte begründen den Gerichtsstand nicht
   (`faktura_orte_verschieden`).
-* § 104 Abs 4 sperrt in den Sachen der §§ 81, 83, 83b und 92b auch die Heilung durch Einlassung, nicht nur die Vereinbarung
+* § 104 Abs 4 sperrt in den Sachen der §§ 81, 83, 83b und 92d auch die Heilung durch Einlassung, nicht nur die Vereinbarung
   (`abs4_sperrt_einlassung`).
 
 **Annahmen:**
@@ -287,7 +297,7 @@ inductive Sachart104 where
   | par81
   | par83
   | par83b
-  | par92b
+  | par92d
   | sonstige
   deriving DecidableEq, Repr
 
@@ -414,7 +424,7 @@ example : inlandVereinbart .nein .sonstige true true true = .wirksam := by decid
 example : inlandVereinbart .nein .sonstige false true true = .unwirksam := by decide
 example : inlandVereinbart .nein .sonstige true false true = .unwirksam := by decide
 example : inlandVereinbart .nein .sonstige true true false = .unwirksam := by decide
-example : [Sachart104.par81, .par83, .par83b, .par92b].all abs4Gesperrt = true := by decide
+example : [Sachart104.par81, .par83, .par83b, .par92d].all abs4Gesperrt = true := by decide
 example : inlandVereinbart .ja .par81 true true true = .nachAnderemRecht := by decide
 example : inlandVereinbart .offen .sonstige true true true = .offen := by decide
 example : inlandDurchEinlassung .nein .sonstige true false true false = .wirksam := by decide

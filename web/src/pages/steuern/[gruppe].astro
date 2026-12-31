@@ -15,8 +15,8 @@ const { s } = Astro.props;
 const leer = 'nicht angegeben';
 ---
 <Seite titel={s.gruppe} aktuell="steuern.html">
+<p class="quelle"><a href={ziel('steuern.html')}>← Alle Steuern und Abgaben</a></p>
 <h1 id={anker(s.gruppe)}>{s.gruppe}</h1>
-<p><a href={ziel('steuern.html')}>← Alle Steuern und Abgaben</a></p>
 <p><strong>{s.n} Einträge</strong>, davon <strong>{s.modelliert} im Modell</strong>. Stand der Beträge: 7. Dezember 2026.</p>
 {s.abschnitte.map((a) => <>
 {a.kopf && <><h2 id={a.anker}>{a.kopf}</h2>

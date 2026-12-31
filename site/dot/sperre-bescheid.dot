@@ -1,0 +1,23 @@
+digraph "Sperre: was tun gegen den Bescheid?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sperre: was tun gegen den Bescheid?"; labelloc=t; fontname="Helvetica";
+  "bve" [label="Ist es schon die Antwort\nauf Ihre Beschwerde\n(Beschwerdevorentscheidung)?", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.vorlageantragFristEnde", tooltip="Ist es schon die Antwort auf Ihre Beschwerde (Beschwerdevorentscheidung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235309/NOR40235309.html", fillcolor="#dbe9f7"];
+  "bescheid" [label="Haben Sie einen Bescheid\ndes AMS bekommen?", URL="docs/AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.html#AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren.antragGestelltAm", tooltip="Haben Sie einen Bescheid des AMS bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#f2f2f2"];
+  "spaet" [label="Sind seit der Zustellung\nschon mehr als vier Wochen\nvorbei?", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristWochen", tooltip="Sind seit der Zustellung schon mehr als vier Wochen vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#f2f2f2"];
+  "mitt" [label="Haben Sie nur eine\nMitteilung bekommen?", URL="docs/AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.html#AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren.antragGestelltAm", tooltip="Haben Sie nur eine Mitteilung bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#f2f2f2"];
+  "b-spaet" [label="Offen: Meist zu spät. Gab\nes ein Hindernis? Dann\nbinnen 2 Wochen nach dessen\nWegfall Wiedereinsetzung\nbeantragen. Sofort zur AK.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristWochen", tooltip="Offen: Meist zu spät. Gab es ein Hindernis? Dann binnen 2 Wochen nach dessen Wegfall Wiedereinsetzung beantragen. Sofort zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-beschw" [label="Beschwerde binnen 4 Wochen\nab Zustellung, schriftlich\nbeim AMS. Sagen Sie, was\nfalsch ist. AK hilft.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristWochen", tooltip="Beschwerde binnen 4 Wochen ab Zustellung, schriftlich beim AMS. Sagen Sie, was falsch ist. AK hilft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verl" [label="Bescheid binnen 3 Monaten\nab Zustellung der\nMitteilung verlangen.\nSonst ist die Sache\nerledigt.", URL="docs/AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.html#AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren.antragGestelltAm", tooltip="Bescheid binnen 3 Monaten ab Zustellung der Mitteilung verlangen. Sonst ist die Sache erledigt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-unkl" [label="Verlangen Sie einen\nBescheid, am besten\nschriftlich. Ohne ihn\nkeine Beschwerde. Antrag\nbeim AMS trotzdem stellen.", URL="docs/AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.html#AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren.antragGestelltAm", tooltip="Verlangen Sie einen Bescheid, am besten schriftlich. Ohne ihn keine Beschwerde. Antrag beim AMS trotzdem stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251684/NOR40251684.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-vorl" [label="Ist es die Antwort auf\nIhre Beschwerde:\nVorlageantrag beim AMS\nbinnen 2 Wochen ab\nZustellung. Im Zweifel\nbinnen 2 Wochen handeln.\nAK hilft.", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.vorlageantragFristEnde", tooltip="Ist es die Antwort auf Ihre Beschwerde: Vorlageantrag beim AMS binnen 2 Wochen ab Zustellung. Im Zweifel binnen 2 Wochen handeln. AK hilft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235309/NOR40235309.html", fillcolor="#d0d0d0", peripheries=2];
+  "bve" -> "bescheid" [label="sicher nein"];
+  "bescheid" -> "spaet" [label="ja, sicher"];
+  "spaet" -> "b-spaet" [label="ja, sicher"];
+  "spaet" -> "b-beschw" [label="nein oder\nweiß nicht"];
+  "bescheid" -> "mitt" [label="nein oder\nweiß nicht"];
+  "mitt" -> "b-verl" [label="ja, sicher"];
+  "mitt" -> "b-unkl" [label="nein oder\nweiß nicht"];
+  "bve" -> "b-vorl" [label="ja oder\nweiß nicht"];
+}

@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Burgenland, Baumschule oder Intensivobstanlage: eingedrungene Hasen oder Kaninchen (trotz hasendichten Zauns) selbst erlegen erst 48 Stunden nach der Aufforderung an die Jagdausübungsberechtigten (frühestens) | 2 Tage | Aufforderung an die Jagdausübungsberechtigten | rückt nicht | Vorher dürfen Sie nicht selbst erlegen | [§ 101 Abs 4 Bgld. JagdG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023409/LBG40023409.html) · [Modell](AustrianLawLean/BgldJagdG/Betreten.lean) |

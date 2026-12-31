@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Bauen
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 18: LVB40038701, § 19: LVB40009319,
 § 20: LVB40045020. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 18 Abs 1 Vbg. BauG: „Einer Baubewilligung bedürfen a) die Errichtung oder wesentliche Änderung von
 Gebäuden; ausgenommen sind jene kleinen Gebäude, die nach § 19 lit. a bis c nur anzeigepflichtig sind,
 […] f) andere Bauvorhaben, wenn für sie eine Abstandsnachsicht erforderlich ist.“

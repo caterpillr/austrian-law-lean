@@ -119,6 +119,8 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/ASGG/Sozialklage67.lean",
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean",
         "site/gerichte.md"
       ]
     },
@@ -1046,7 +1048,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASGG/Klagewirkung71.lean"
+        "AustrianLawLean/ASGG/Klagewirkung71.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -1124,7 +1127,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASGG/Sozialurteil89.lean"
+        "AustrianLawLean/ASGG/Sozialurteil89.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {

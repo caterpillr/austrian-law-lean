@@ -23,6 +23,21 @@
     },
     {
       "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40055073",
+      "hash": "sha256:880cab7b44e4b550ee44d1ff6de0aa7ef6771c71dff384087f7cfc3b7c778ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "TBO 2022",
       "gesetzesnummer": "20000911",
       "art": "§",
       "nummer": "34",
@@ -76,6 +91,51 @@
       "dateien": [
         "AustrianLawLean/TirOBG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LTI40047514",
+      "hash": "sha256:17339aee4436b969c85cbf64d199e1417b83c79e321ae703fd0190be32c4d6fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LTI40047543",
+      "hash": "sha256:0309bf6eebe8d61a942ee2445a50b446ae9622fe04732b815dddb530cbee3438",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Abs 2"
+    },
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40053243",
+      "hash": "sha256:b2df6634f09bf1c5a5092c70e4abe1f9c6834128978ffa5ffacc8358f8dcc85d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammTirol.lean"
+      ],
+      "notiz": "Abs 3"
     }
   ]
 }

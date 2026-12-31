@@ -9,7 +9,7 @@ import AustrianLawLean.OoeSHG.Leistung
 Beispielfragen an die Module `OoeSHG.Ersatz`, `OoeSHG.Verjaehrung`, `OoeSHG.Rueckerstattung` und `OoeSHG.Leistung`. Die Antworten
 gelten im Modell (siehe Dateikopf der Module) für soziale Hilfe nach dem Oö. Sozialhilfegesetz 1998, vor allem Hilfe zur Pflege.
 Für die Sozialhilfe zum Lebensunterhalt und Wohnen gilt das Oö. Sozialhilfe-Ausführungsgesetz mit eigenen Regeln über Rückerstattung,
-Ersatz und Verjährung (dort §§ 28 bis 34); sie sind hier nicht gerechnet. Keine Rechtsauskunft. Siehe README.
+Ersatz und Verjährung (dort §§ 28 bis 34); sie stehen in den Fragen `Fragen.SozialhilfeOoe`. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.SozialhilfeOberoesterreich

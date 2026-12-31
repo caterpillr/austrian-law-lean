@@ -10,7 +10,7 @@ keine Rechtsaussage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Fassung des Gesetzestextes: 2026-12-19
+-- Fassung des Gesetzestextes: 2026-12-29
 
 namespace AustrianLawLean.ZPO.DiagrammVerweiseDaten
 
@@ -38,9 +38,11 @@ structure Verweis where
   beispiel : String
   deriving DecidableEq, Repr
 
-/-- Die 143 Module der ZPO mit Modultabelle. -/
+/-- Die 145 Module der ZPO mit Modultabelle. -/
 def module : List Modul :=
   [ { name := "Akten218", bestimmungen := "§§ 218, 219", kurz := "§§ 218, 219", nor := "NOR12020352" },
+    { name := "AntiSlapp", bestimmungen := "§§ 62a, 73c, 262", kurz := "§§ 62a, 73c, 262", nor := "NOR40283032" },
+    { name := "AntiSlappUrteil", bestimmungen := "§§ 408, 408a, 422, 423", kurz := "§§ 408, 408a, 422, 423", nor := "NOR40283025" },
     { name := "Anwaltspflicht27", bestimmungen := "§ 27", kurz := "§ 27", nor := "NOR40106053" },
     { name := "Aufkuendigung560", bestimmungen := "§§ 560 bis 564 und 567", kurz := "§§ 560 bis 564 und 567", nor := "NOR12020706" },
     { name := "Augenschein368", bestimmungen := "§§ 368, 369, 370", kurz := "§§ 368, 369, 370", nor := "NOR12020504" },
@@ -83,9 +85,9 @@ def module : List Modul :=
     { name := "Gebaerdensprachdolmetscher", bestimmungen := "§ 73a", kurz := "§ 73a", nor := "NOR40105041" },
     { name := "Gesetzeskopf", bestimmungen := "§ 0", kurz := "§ 0", nor := "NOR30004070" },
     { name := "Gutachtenserstattung357", bestimmungen := "§§ 357, 358, 359, 360, 361, 362, 363", kurz := "§§ 357, 358, …", nor := "NOR40243666" },
-    { name := "Inkrafttreten636", bestimmungen := "§ 636", kurz := "§ 636", nor := "NOR40279839" },
+    { name := "Inkrafttreten636", bestimmungen := "§ 636", kurz := "§ 636", nor := "NOR40283030" },
     { name := "Klage226", bestimmungen := "§§ 226, 227, 228, 229, 230, 230a", kurz := "§§ 226, 227, …", nor := "NOR12020360" },
-    { name := "Klagebeantwortung239", bestimmungen := "§§ 239, 240", kurz := "§§ 239, 240", nor := "NOR40030218" },
+    { name := "Klagebeantwortung239", bestimmungen := "§§ 239, 240", kurz := "§§ 239, 240", nor := "NOR40283024" },
     { name := "Klagsaenderung235", bestimmungen := "§§ 235, 236", kurz := "§§ 235, 236", nor := "NOR12020370" },
     { name := "Klagsruecknahme237", bestimmungen := "§§ 237, 238", kurz := "§§ 237, 238", nor := "NOR40030216" },
     { name := "Kosten", bestimmungen := "§§ 41, 43, 45", kurz := "§§ 41, 43, 45", nor := "NOR12020172" },
@@ -143,7 +145,7 @@ def module : List Modul :=
     { name := "UrkundenVorlage299", bestimmungen := "§§ 299, 300, 301, 302, 303, 304", kurz := "§§ 299, 300, …", nor := "NOR40243662" },
     { name := "UrkundenVorlageVerweigerung305", bestimmungen := "§§ 305, 306, 307, 308, 309, 310", kurz := "§§ 305, 306, …", nor := "NOR12020441" },
     { name := "Urkundenbeweis292", bestimmungen := "§§ 292, 293, 294, 296, 297, 298", kurz := "§§ 292, 293, …", nor := "NOR40072247" },
-    { name := "Urteilsberichtigung419", bestimmungen := "§§ 419, 423, 424", kurz := "§§ 419, 423, 424", nor := "NOR40243671" },
+    { name := "Urteilsberichtigung419", bestimmungen := "§§ 419, 420, 421", kurz := "§§ 419, 420, 421", nor := "NOR40243671" },
     { name := "Urteilsfaellung412", bestimmungen := "§§ 412, 413, 414, 415, 416, 417, 417a, 418", kurz := "§§ 412, 413, …", nor := "NOR12020549" },
     { name := "Urteilsinhalt404", bestimmungen := "§§ 404, 405, 406, 407, 408, 409, 410, 411", kurz := "§§ 404, 405, …", nor := "NOR12020541" },
     { name := "VerbandsklageAbhilfe623", bestimmungen := "§§ 623 bis 628", kurz := "§§ 623 bis 628", nor := "NOR40263857" },
@@ -184,9 +186,16 @@ def module : List Modul :=
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 350 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 363 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
-  [ { von := "Anwaltspflicht27", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 27 → § 29" },
+  [ { von := "AntiSlapp", nach := "AntiSlappUrteil", anzahl := 1, beispiel := "§ 62a → § 408" },
+    { von := "AntiSlapp", nach := "Klagebeantwortung239", anzahl := 3, beispiel := "§ 62a → § 239" },
+    { von := "AntiSlapp", nach := "Sicherheitsleistung56", anzahl := 5, beispiel := "§ 62a → § 56" },
+    { von := "AntiSlapp", nach := "Urteilsinhalt404", anzahl := 1, beispiel := "§ 62a → § 408" },
+    { von := "AntiSlapp", nach := "Verfahrenshilfeverlauf62", anzahl := 1, beispiel := "§ 62a → § 62" },
+    { von := "AntiSlappUrteil", nach := "Strafen220", anzahl := 1, beispiel := "§ 423 → § 220" },
+    { von := "AntiSlappUrteil", nach := "Urteilsinhalt404", anzahl := 1, beispiel := "§ 408a → § 408" },
+    { von := "Anwaltspflicht27", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 27 → § 29" },
     { von := "Anwaltspflicht27", nach := "Revisionszulaessigkeit502", anzahl := 1, beispiel := "§ 27 → § 502" },
     { von := "Anwaltspflicht27", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 27 → § 502" },
     { von := "Aufkuendigung560", nach := "SchriftsatzVerbesserung", anzahl := 1, beispiel := "§ 562 → § 84" },
@@ -228,9 +237,9 @@ def verweise : List Verweis :=
     { von := "Berufungsverhandlung479", nach := "Berufungsmitteilung473a", anzahl := 2, beispiel := "§ 479 → § 474" },
     { von := "Berufungsverhandlung479", nach := "RuhenVerfahren168", anzahl := 3, beispiel := "§ 483 → § 168" },
     { von := "Berufungsverhandlung479", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 483 → § 416" },
+    { von := "Berufungszuruecknahme484", nach := "AntiSlappUrteil", anzahl := 1, beispiel := "§ 485 → § 423" },
     { von := "Berufungszuruecknahme484", nach := "Berufungsverhandlung479", anzahl := 2, beispiel := "§ 483a → § 482" },
     { von := "Berufungszuruecknahme484", nach := "Prozessfaehigkeit", anzahl := 2, beispiel := "§ 483a → § 2" },
-    { von := "Berufungszuruecknahme484", nach := "Urteilsberichtigung419", anzahl := 1, beispiel := "§ 485 → § 423" },
     { von := "Beschluesse425", nach := "Urteilsfaellung412", anzahl := 2, beispiel := "§ 425 → § 412" },
     { von := "Beschluesse427", nach := "Urteilsberichtigung419", anzahl := 3, beispiel := "§ 430 → § 419" },
     { von := "Beschluesse427", nach := "Urteilsfaellung412", anzahl := 2, beispiel := "§ 429 → § 417" },
@@ -278,15 +287,20 @@ def verweise : List Verweis :=
     { von := "Gutachtenserstattung357", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 360 → § 286" },
     { von := "Gutachtenserstattung357", nach := "Prozessleitung180", anzahl := 1, beispiel := "§ 363 → § 183" },
     { von := "Inkrafttreten636", nach := "Akten218", anzahl := 1, beispiel := "§ 636 → § 219" },
+    { von := "Inkrafttreten636", nach := "AntiSlapp", anzahl := 3, beispiel := "§ 636 → § 62a" },
+    { von := "Inkrafttreten636", nach := "AntiSlappUrteil", anzahl := 4, beispiel := "§ 636 → § 408" },
     { von := "Inkrafttreten636", nach := "Auslandszustellung", anzahl := 1, beispiel := "§ 636 → § 121" },
     { von := "Inkrafttreten636", nach := "Berufungsurteil497", anzahl := 1, beispiel := "§ 636 → § 499" },
+    { von := "Inkrafttreten636", nach := "Berufungszuruecknahme484", anzahl := 1, beispiel := "§ 636 → § 485" },
     { von := "Inkrafttreten636", nach := "Beschluesse425", anzahl := 1, beispiel := "§ 636 → § 426" },
+    { von := "Inkrafttreten636", nach := "Beschluesse427", anzahl := 1, beispiel := "§ 636 → § 430" },
     { von := "Inkrafttreten636", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 636 → § 286" },
     { von := "Inkrafttreten636", nach := "BeweisaufnahmeAusland290", anzahl := 1, beispiel := "§ 636 → § 291a" },
     { von := "Inkrafttreten636", nach := "Bezirksgericht431", anzahl := 2, beispiel := "§ 636 → § 433a" },
     { von := "Inkrafttreten636", nach := "Ehesachen460", anzahl := 1, beispiel := "§ 636 → § 460" },
     { von := "Inkrafttreten636", nach := "Gutachtenserstattung357", anzahl := 1, beispiel := "§ 636 → § 357" },
     { von := "Inkrafttreten636", nach := "Klage226", anzahl := 1, beispiel := "§ 636 → § 227" },
+    { von := "Inkrafttreten636", nach := "Klagebeantwortung239", anzahl := 1, beispiel := "§ 636 → § 239" },
     { von := "Inkrafttreten636", nach := "Klagsaenderung235", anzahl := 1, beispiel := "§ 636 → § 236" },
     { von := "Inkrafttreten636", nach := "Mahnverfahren245", anzahl := 1, beispiel := "§ 636 → § 251" },
     { von := "Inkrafttreten636", nach := "ProtokollWiderspruch210", anzahl := 4, beispiel := "§ 636 → § 210" },
@@ -305,8 +319,9 @@ def verweise : List Verweis :=
     { von := "Inkrafttreten636", nach := "UrkundenVorlage299", anzahl := 1, beispiel := "§ 636 → § 299" },
     { von := "Inkrafttreten636", nach := "UrkundenVorlageVerweigerung305", anzahl := 1, beispiel := "§ 636 → § 306" },
     { von := "Inkrafttreten636", nach := "Urkundenbeweis292", anzahl := 1, beispiel := "§ 636 → § 297" },
-    { von := "Inkrafttreten636", nach := "Urteilsberichtigung419", anzahl := 1, beispiel := "§ 636 → § 419" },
+    { von := "Inkrafttreten636", nach := "Urteilsberichtigung419", anzahl := 3, beispiel := "§ 636 → § 419" },
     { von := "Inkrafttreten636", nach := "Urteilsfaellung412", anzahl := 3, beispiel := "§ 636 → § 414" },
+    { von := "Inkrafttreten636", nach := "Urteilsinhalt404", anzahl := 1, beispiel := "§ 636 → § 408" },
     { von := "Inkrafttreten636", nach := "VerbandsklageVerfahren629", anzahl := 1, beispiel := "§ 636 → § 637" },
     { von := "Inkrafttreten636", nach := "Verfahrensgang", anzahl := 2, beispiel := "§ 636 → § 501" },
     { von := "Inkrafttreten636", nach := "Verfahrenshilfe", anzahl := 2, beispiel := "§ 636 → § 64" },

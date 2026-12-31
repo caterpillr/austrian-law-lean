@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001268",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ PPAG",
+      "gesetzesnummer": "20001268",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40044830",
+      "hash": "sha256:7c556a0f7b36e5d58dcd9f97cf3f1abf6c8db69cb71bd1039cff1997248c4766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOePPAG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PPAG",
+      "gesetzesnummer": "20001268",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40044835",
+      "hash": "sha256:1b8fc3ec2e35e2083214583561d84fc67d2905c85dfb3d1fea8da5b9d5485e09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOePPAG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PPAG",
+      "gesetzesnummer": "20001268",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40044836",
+      "hash": "sha256:0af3c1e7f10967d7ed1e46a94ae460ef8c5de6da1b7c6e152eef1e3edf681a6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOePPAG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

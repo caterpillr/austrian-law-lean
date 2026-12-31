@@ -51,6 +51,11 @@ Zitate (Wortlaut RIS):
 
 **Annahmen:** (1) Ob das Vorhaben zur Widmungsart passt (`Sachverhalt.vorhabenPasst`), ist ein unbestimmter Rechtsbegriff und Eingabe (Tirol § 35 Abs 4: nach Art, Verwendungszweck und Verkehrsauswirkungen), ebenso ob ein Aufschließungsgebiet freigegeben, ob die Fläche Vorbehaltsfläche und ob eine Bausperre verordnet ist. Ein Wohnhaus „passt“ nicht zum Grünland, außer es dient einem land- oder forstwirtschaftlichen Betrieb (Oberösterreich § 30 Abs 5 Oö. ROG 1994, `LOO40021975`: „Im Grünland dürfen nur Bauwerke und Anlagen errichtet werden, die nötig sind, um dieses bestimmungsgemäß zu nutzen.“). (2) Die Widmungsart des Grundstücks wird für `Bauordnung.verfahren` in `Lage.widmung` übernommen (`zuWidmung`: Bauland, Grünland; sonst `Widmung.sonstige`). (3) Der „Weg“ (`weg`) beschreibt nur, wo der Wortlaut den Widerspruch zum Plan behandelt; er ändert das Ergebnis nicht. Die Ausnahmen (Salzburg §§ 40 Abs 4, 46, 47 ROG, Tirol § 1 Abs 3 lit. d TBO, Wien Abweichungen) sind nicht modelliert.
 
+## Novellen
+
+Tirol, LGBl. Nr. 107/2026 (Art 1, in Kraft ab 1. Jänner 2027) ändert beim Tiroler Raumordnungsgesetz 2022 die §§ 104, 106, 108,
+110 und 112 bis 114 (Bodenfonds). Diese Bestimmungen sind hier nicht modelliert.
+
 ## Nicht modelliert
 
 * Ausnahmen und Einzelbewilligungen (Salzburg §§ 46, 47 ROG, Vorarlberg § 22 Abs 2 Ausnahmebewilligung), widmungswidrige Bestandsbauten, Entschädigung.

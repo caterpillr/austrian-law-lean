@@ -1,0 +1,188 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000280",
+  "indizes": [
+    "55 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LKT40011729",
+      "hash": "sha256:aca423c8b7e7ee7c58fd8c0c4b4287e3ef290682f09f0f7e2c683956e82d2a34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40011730",
+      "hash": "sha256:1782b9e16ae3fdc594b39689657b32e1370a86474763daed1c6f39fd39385394",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40011732",
+      "hash": "sha256:6817ff5b676d6442b5bc99a33cc61ed4c7135007cdb3cf2bf91d0125260b4da9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40011737",
+      "hash": "sha256:8d8aaba6c7c6f1ed8e7b701d5b28565553cf37416cf2cefe73590d2dd42cbc50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LKT40011746",
+      "hash": "sha256:e36bfc16c28b8e0403a073a0bdcd7590f8f7587b9f08905769aaf2823ad16d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT12005315",
+      "hash": "sha256:f8389626dc337d4b1b5b0be397f99eedc90719a0835dba3c6d84a6a5550859dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40011752",
+      "hash": "sha256:e883f70c35b3b6ebd5c1ea6930b0c6448bc1a6b384b2bed5ec7e2509198c0f61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40011753",
+      "hash": "sha256:1e2e455a31368af39bd62e82c62a15573355e4e5be7f8415f26a1b7f0bcbc4b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40011756",
+      "hash": "sha256:a44560e5816763b4f0ee0d3a87bdd7dce3324cff82d695b1758381f7d477308e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40011757",
+      "hash": "sha256:e9fc858d06d0dc1d027a684559a0c0992a9c3b873ba3f52d380bc1fd34241ef1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40011735",
+      "hash": "sha256:57213504b31381eada8d4ff6e7faba466b9eeee70c2da31639c28776c6e588dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000280",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40011738",
+      "hash": "sha256:829953f20b60c2561a2ee1758d54407ae89e16d92db6e6c8ec2b748149cba57e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    },
+    {
+      "kurz": "K-LMG",
+      "gesetzesnummer": "10000280",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40005181",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
+    }
+  ]
+}

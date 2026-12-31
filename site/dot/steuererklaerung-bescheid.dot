@@ -1,0 +1,18 @@
+digraph "Der Bescheid ist schon da" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Der Bescheid ist schon da"; labelloc=t; fontname="Helvetica";
+  "antragslos" [label="Ist der Bescheid\nantragslos ergangen\n(steht im Bescheid)?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragsloseVeranlagung", tooltip="Ist der Bescheid antragslos ergangen (steht im Bescheid)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#dbe9f7"];
+  "nachzahlung" [label="Verlangt er Geld,\nobwohl keine Pflicht\nbesteht (Bild 1 bis 3)?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Verlangt er Geld, obwohl keine Pflicht besteht (Bild 1 bis 3)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263365/NOR40263365.html", fillcolor="#f2f2f2"];
+  "a-los" [label="Passt er nicht: binnen\nfünf Jahren selbst\nerklären, oder binnen\neinem Monat Beschwerde\nohne Begründung.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragsloseVeranlagung", tooltip="Passt er nicht: binnen fünf Jahren selbst erklären, oder binnen einem Monat Beschwerde ohne Begründung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-zurueck" [label="Binnen einem Monat ab\nZustellung Beschwerde\nund Antrag zurück-\nziehen. Später nur in\nSonderfällen.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Binnen einem Monat ab Zustellung Beschwerde und Antrag zurück- ziehen. Später nur in Sonderfällen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263365/NOR40263365.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-nichts" [label="Passt etwas nicht:\nBeschwerde binnen\neinem Monat.", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Passt etwas nicht: Beschwerde binnen einem Monat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Binnen einem\nMonat ab Zustellung\nBeschwerde, dann\nklären (Bild 1 bis 3).", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Offen: Binnen einem Monat ab Zustellung Beschwerde, dann klären (Bild 1 bis 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263365/NOR40263365.html", fillcolor="#d0d0d0", peripheries=2];
+  "antragslos" -> "a-los" [label="ja"];
+  "antragslos" -> "nachzahlung" [label="nein"];
+  "nachzahlung" -> "a-zurueck" [label="ja"];
+  "nachzahlung" -> "a-nichts" [label="nein"];
+  "nachzahlung" -> "a-offen" [label="unklar"];
+  "antragslos" -> "a-offen" [label="unklar"];
+}

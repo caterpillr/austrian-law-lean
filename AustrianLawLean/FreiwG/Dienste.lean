@@ -8,8 +8,7 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 Bundesgesetz zur Förderung von freiwilligem Engagement (Freiwilligengesetz – FreiwG), BGBl. I Nr. 17/2012,
 Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. § 1 (`NOR40254757`),
 § 2 (`NOR40254758`), § 8 (`NOR40254764`), § 13a (`NOR40254798`), § 24 (`NOR40254777`), § 26
-(`NOR40254778`), § 27 (`NOR40254799`), alle ab 1. 9. 2023, nur § 13a ab 1. 10. 2023 (§ 46 Abs 16 und 17); § 46 (`NOR40280200`, in der Fassung BGBl. I Nr. 62/2026,
-ab 30. 7. 2026). Historisch: § 8 in der
+(`NOR40254778`), § 27 (`NOR40254799`), alle ab 1. 9. 2023, nur § 13a ab 1. 10. 2023 (§ 46 Abs 16 und 17); § 46 (`NOR40282482`, in der Fassung BGBl. I Nr. 126/2026). Historisch: § 8 in der
 Fassung vom 31. August 2023 (`NOR40137439`).
 
 Zitate:

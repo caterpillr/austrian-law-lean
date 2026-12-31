@@ -1,0 +1,2 @@
+## Jagd
+| Sie haben im Burgenland lebendes oder verendetes Wild in Ihren Besitz bekommen und sind nicht zur Jagd zugelassen. | Jagdausübungsberechtigte, Jagdschutzorgan oder die nächste Polizeiinspektion | Pflicht: unverzüglich; das Wild ist der oder dem Jagdausübungsberechtigten oder dem Jagdschutzorgan zur Verfügung zu stellen. | jagdfremde Person | [§ 101 Abs 2 Bgld. JagdG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023409/LBG40023409.html) · [Modell](AustrianLawLean/BgldJagdG/Betreten.lean) |

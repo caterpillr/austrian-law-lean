@@ -59,9 +59,10 @@ Tarifs als Eventualantrag gelesen; das ist eine Auslegung eines Antrags im Einze
 
 ## Nicht modelliert
 
-* Alle Pflichten des Berechtigungsinhabers außer den genannten (Haltestellen, Fahrpläne, Fahrausweise, Meldepflichten, Dienstanweisung), die Pflichten der Lenker (§ 20 Abs 2) und des Verkehrsleiters (§ 20 Abs 1a), die Haftung des
-  Unternehmers für Strafen der Lenker (§ 47 Abs 8), die Strafen nach den Abs 2, 4, 11, die Verständigung und die vorläufige Sicherheit (Abs 6 und 7; sinngemäß wie § 15 Abs 4 und § 15a GelverkG).
-* Der Regelbeförderungspreis und sein Index (§ 31 Abs 3 und 4), Verbundregelbeförderungspreise (Abs 2), die Genehmigung Besonderer Beförderungspreise nach dem Maßstab des Abs 6 Satz 2, Fahrgastrechte, Haltestellen, Aufsicht.
+* Alle Pflichten des Berechtigungsinhabers außer den genannten (Fahrpläne, Fahrausweise, Dienstanweisung), die Pflichten der Lenker (§ 20 Abs 2) und des Verkehrsleiters (§ 20 Abs 1a), die Verständigung und die vorläufige Sicherheit
+  (Abs 6 und 7; sinngemäß wie § 15 Abs 4 und § 15a GelverkG), § 47 Abs 11.
+* Haltestellen stehen in `AustrianLawLean.KflG.Haltestellen`, Meldepflichten, § 47 Abs 2, 4 und 8 in `AustrianLawLean.KflG.Pflichten`.
+* Der Regelbeförderungspreis und sein Index (§ 31 Abs 3 und 4), Verbundregelbeförderungspreise (Abs 2), die Genehmigung Besonderer Beförderungspreise nach dem Maßstab des Abs 6 Satz 2, Fahrgastrechte, Aufsicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

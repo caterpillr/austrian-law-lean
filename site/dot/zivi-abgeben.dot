@@ -1,0 +1,17 @@
+digraph "Bild 4: Bevor Sie abgeben" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4: Bevor Sie abgeben"; labelloc=t; fontname="Helvetica";
+  "bed" [label="Wollen Sie die Erklärung an\neine Bedingung oder einen\nVorbehalt knüpfen?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.maengel", tooltip="Wollen Sie die Erklärung an eine Bedingung oder einen Vorbehalt knüpfen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#dbe9f7"];
+  "waf" [label="Brauchen Sie in den nächsten\n20 Jahren eine Schusswaffe\n(Beruf, Jagd, Sport)?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.waffenverbot", tooltip="Brauchen Sie in den nächsten 20 Jahren eine Schusswaffe (Beruf, Jagd, Sport)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282449/NOR40282449.html", fillcolor="#f2f2f2"];
+  "mangel" [label="So wirkt sie nicht. Geben Sie\ndie Erklärung ohne Bedingung\nund Vorbehalt ab.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.maengel", tooltip="So wirkt sie nicht. Geben Sie die Erklärung ohne Bedingung und Vorbehalt ab.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "waffen" [label="Überlegen Sie zuerst: 20 Jahre\nkein Erwerb und Besitz von\nverbotenen Waffen, Kriegs-\nmaterial und genehmigungs-\npflichtigen Schusswaffen, und\nkein Führen von Schusswaffen.\nAusnahmen mit Bescheid: Jagd,\ntraditionelle Schützenvereine,\nSportschützen. Abgabe: bei der\nStellung oder Militärkommando.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.waffenverbot", tooltip="Überlegen Sie zuerst: 20 Jahre kein Erwerb und Besitz von verbotenen Waffen, Kriegs- material und genehmigungs- pflichtigen Schusswaffen, und kein Führen von Schusswaffen. Ausnahmen mit Bescheid: Jagd, traditionelle Schützenvereine, Sportschützen. Abgabe: bei der Stellung oder Militärkommando.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282449/NOR40282449.html", fillcolor="#d0d0d0", peripheries=2];
+  "abgeben" [label="Schriftlich oder mündlich bei\nder Stellungskommission gleich\nnach der Stellung, sonst beim\nMilitärkommando. Lebenslauf\ndazu. Auf den Bescheid warten.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.maengel", tooltip="Schriftlich oder mündlich bei der Stellungskommission gleich nach der Stellung, sonst beim Militärkommando. Lebenslauf dazu. Auf den Bescheid warten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282449/NOR40282449.html", fillcolor="#d0d0d0", peripheries=2];
+  "bed" -> "mangel" [label="ja"];
+  "bed" -> "waf" [label="nein"];
+  "waf" -> "waffen" [label="ja"];
+  "waf" -> "abgeben" [label="nein"];
+  "waf" -> "waffen" [label="unklar"];
+  "bed" -> "mangel" [label="unklar"];
+}

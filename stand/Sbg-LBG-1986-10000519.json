@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/SbgLBG/Fristen.lean"
+        "AustrianLawLean/SbgLBG/Fristen.lean",
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
       ],
       "notiz": "Abs 1: Totenbeschau nicht vor drei Stunden nach dem vermutlichen Eintritt des Todes (gültig ab 1. 10. 1986)"
     },
@@ -63,8 +64,9 @@
       "hash_stand": "2026-12-25",
       "land": "Salzburg",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
         "AustrianLawLean/SbgLBG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/SbgLBG/Ueberfuehrung.lean"
       ]
     },
     {
@@ -189,9 +191,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean",
         "AustrianLawLean/SbgLBG/Grab.lean"
       ],
-      "notiz": "Abs 1 und 2: gemeindliche Anlagen, Schließung und Auflassung"
+      "notiz": "Abs 1 und 2: gemeindliche Anlagen, Schließung und Auflassung",
+      "historisch": [
+        "LSB12005889"
+      ]
     },
     {
       "kurz": "Sbg. LBG 1986",
@@ -219,6 +225,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean",
         "AustrianLawLean/SbgLBG/Bestimmung.lean"
       ],
       "notiz": "Abs 2 und 3: Ausfolgung der Urne und Urne außerhalb eines Friedhofes"
@@ -237,6 +244,429 @@
         "AustrianLawLean/SbgLBG/Bestimmung.lean"
       ],
       "notiz": "Verstreuen außerhalb eines Friedhofs verboten"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40010901",
+      "hash": "sha256:0e5543b9c1d279d1b4db00ea617367f1988c84901e231a5d69a4323da494ea3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40020414",
+      "hash": "sha256:5b73eabb0fa0523a43c477abdaf4f029c7065d71cc9c7ac1bc990cf0ce2facc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ],
+      "historisch": [
+        "LSB40017229"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40006754",
+      "hash": "sha256:9554986abbd5ddf80f6e84c581300437aafc7ceb1e74ec5a6c87f9f6ae09f701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40005713",
+      "hash": "sha256:dbb9944e4e7c86353c6d3c6b1414b2acf8fe964dda60b0cb569f582112a887dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40026408",
+      "hash": "sha256:cda308497afd9de510be5a0a3ac9f99a8b9c6169508ea74827b4337cc0379b8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ],
+      "historisch": [
+        "LSB12005866"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40010903",
+      "hash": "sha256:8a98f4d56a254c98fa22e5b08eb5d751a8cd7c287198713c06e2969cde0d86a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40010904",
+      "hash": "sha256:b329652da81f95965b30fd37b77c86ef9bf743b6f2dd3f0ae1dc1ea8964c3ee6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40009070",
+      "hash": "sha256:23152c7d14833e847ffbf379eddb69e29d0cfce00aef0ee5b37609a4bdaadf58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB12005871",
+      "hash": "sha256:d1c984e94f2382a524fee2231bb788bfcbe21e7d0f41659566b01d7346564a52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40027106",
+      "hash": "sha256:55914cd8a4fc003eb6ced342a2d38402f0bd63a0d47709ee3ca8429791b57158",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ],
+      "historisch": [
+        "LSB40010905",
+        "LSB40021523"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB12005874",
+      "hash": "sha256:5980a90fb036a8cf4a7afc1f322abeba8a1733ce26ee768224fffc67eb3bc367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40011365",
+      "hash": "sha256:4265071503776819a188f748f416d4a3f2b8c3c16fe75052c05d3f7b12e93c92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Ueberfuehrung.lean"
+      ],
+      "historisch": [
+        "LSB12005878"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB12005879",
+      "hash": "sha256:41caa80a661cdacba6d477e3190d60190946357200bff434afbbd702986888e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40005715",
+      "hash": "sha256:076bfa7c6a2d7c15fbb23d1a565d7d24f1f406f8d7ec0cf2508f3dbe50c1daef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Ueberfuehrung.lean"
+      ],
+      "historisch": [
+        "LSB12005883"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40011366",
+      "hash": "sha256:b603dce19c18a231742064c79563ee7ee980b94c6f6eca20c560428c11d340f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB12009300"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40011367",
+      "hash": "sha256:1e6211f3a0ccd8768c4491649a4c7d1e2117cc0d8a525556561c491ecaa377e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB12005886"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB12009301",
+      "hash": "sha256:f01cffaffedda4733e775f6e00462a50a26fc661b5bccacbcc301b89f9eb870b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB12005887"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40010909",
+      "hash": "sha256:4bb99f48dc793181c950dbe36fc263d0270afdd972c94de10cd70f25ba40b8a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB12005888"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB12005895",
+      "hash": "sha256:8cb635ecb51981f16ea7266b09e0a77f28d85ca7c7a803181f2c787ebb761429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB12005896",
+      "hash": "sha256:f43e52954862cabffd31ca0f8aafe8fc7ce1a5b9b017cbae980e1582ea33dc5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40007955",
+      "hash": "sha256:7ccb55acd7219aa37977ea09dc1e8f5f69da06f82e7e864863105617475311ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ],
+      "historisch": [
+        "LSB12005897"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB12005899",
+      "hash": "sha256:2d7c7e055b6d25c13d1d6d9ec6b699dc895793c4e82986b0ae71f534abff7c1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB12005902",
+      "hash": "sha256:44e1c796ed15346f657aea01a486a84290b2cf31838e99af51237c88bcd710ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB12005903",
+      "hash": "sha256:da012d0518bf3b9cfb3f50b1934a230ba7f08de004074243c5853d54cd1fef96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB12005904",
+      "hash": "sha256:5ad4ca3ecffe1e03ebb33c266b565eb1f4e6b8ce557893a308fe683cf136a1a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB12005905",
+      "hash": "sha256:58f72302e4c7a0875366040f5c5bdd2fafb309fed37c63034e16c7714948ff8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB12005906",
+      "hash": "sha256:6bc6a3c9fde1d04adb5e38367ab7092228e6512cc0b66bb1a6d156693a8a987a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "gesetzesnummer": "10000519",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LSB40027107",
+      "hash": "sha256:acf29385f2743f39aff1632909d5b99728f75f38a8fbefb3edc40af905fba9a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Anlagen.lean"
+      ]
     }
   ]
 }

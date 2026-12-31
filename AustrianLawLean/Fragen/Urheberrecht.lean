@@ -61,8 +61,8 @@ open UrhG.Nutzung in
     Beschaffenheit und Bezeichnung nach zum Schul- oder Unterrichtsgebrauch bestimmt sind, sind
     ausgenommen. -/
 theorem lehrerin_kopiert :
-    pruefeSchulgebrauch { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25, umfangGerechtfertigt := true, traeger := .papier } = .zulaessigAbs6 ∧
-    pruefeSchulgebrauch { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25, umfangGerechtfertigt := true, traeger := .papier, fuerSchulgebrauchBestimmt := true } = .schulgebrauchswerkAusgenommen := by
+    pruefeSchulgebrauch { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25, umfangGerechtfertigt := true, traeger := .papier, computerprogramm := false } = .zulaessigAbs6 ∧
+    pruefeSchulgebrauch { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25, umfangGerechtfertigt := true, traeger := .papier, computerprogramm := false, fuerSchulgebrauchBestimmt := true } = .schulgebrauchswerkAusgenommen := by
   decide
 
 open UrhG.Nutzung in

@@ -90,6 +90,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 * @nicht-modelliert p26/z7/litb: Aufzählungstatbestand (Kostenersatz für Pensionsverpflichtungen eines früheren Arbeitgebers oder Vergütung nach § 14 Abs 9): keine Rechenregel, der Betrag ist nicht begrenzt; das Modell hat keinen Eingang dafür.
 * @nicht-modelliert p26/z7/litc: Aufzählungstatbestand (Übertragung von Anwartschaften nach dem Betriebspensionsgesetz an einen Rechtsnachfolger oder eine ausländische Einrichtung, Rückkauf ausgeschlossen): ohne Betragsgrenze, reine Tatbestandsfrage.
 
+**Ab 1. Jänner 2027** (`NOR40280834`, § 124b Z 497): § 26 Z 9 nennt nur noch die digitalen Arbeitsmittel; das Telearbeitspauschale ist nicht mehr ausgenommen (`telearbeitspauschaleImJahrFreiCent`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -431,5 +433,15 @@ theorem bv_kasse_grenzfall_gross : bvKasseGrenzeCent 1000000 = 15300 := by decid
 theorem tagesgeld_teil_dreistundengrenze :
     tagesgeldTeilCent 179 = 0 ∧ tagesgeldTeilCent 180 = 0 ∧ tagesgeldTeilCent 181 = 1000 := by
   decide
+
+/-- § 26 Z 9 in der Fassung ab 1. Jänner 2027 (BGBl. I Nr. 62/2026 und 88/2026, § 124b Z 497): Die Ausnahme für das
+    Telearbeitspauschale entfällt; nur die digitalen Arbeitsmittel bleiben ausgenommen. Steuerfreier Betrag in
+    Cent nach Kalenderjahr: bis 2026 `telearbeitspauschaleFreiCent`, ab 2027 nichts (nach dieser Ziffer). -/
+def telearbeitspauschaleImJahrFreiCent (jahr telearbeitstage ausgezahltCent : Nat) (ausgewiesen : Bool) : Nat :=
+  if jahr < 2027 then telearbeitspauschaleFreiCent telearbeitstage ausgezahltCent ausgewiesen else 0
+
+theorem telearbeit_ab_2027 :
+    telearbeitspauschaleImJahrFreiCent 2026 100 30000 true = 30000 ∧
+    telearbeitspauschaleImJahrFreiCent 2027 100 30000 true = 0 := by decide
 
 end AustrianLawLean.EStG.Arbeitgeberleistungen

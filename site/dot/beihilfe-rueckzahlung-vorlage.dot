@@ -1,0 +1,18 @@
+digraph "Bild 7f: Später vorgelegt oder nachgeholt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7f: Später vorgelegt oder nachgeholt"; labelloc=t; fontname="Helvetica";
+  "vorl" [label="Hatten Sie diese Nachweise\nrechtzeitig erworben und nur\nzu spät vorgelegt?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungNachVorlage", tooltip="Hatten Sie diese Nachweise rechtzeitig erworben und nur zu spät vorgelegt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#dbe9f7"];
+  "spaeter" [label="Studieren Sie weiter und\nschaffen Sie den vollen\nErfolg bis zur Antragsfrist\ndes 5. Semesters?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Studieren Sie weiter und schaffen Sie den vollen Erfolg bis zur Antragsfrist des 5. Semesters?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#f2f2f2"];
+  "k-keine-rueck" [label="Aus diesem Grund keine\nRückforderung der\nersten Semester.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungNachVorlage", tooltip="Aus diesem Grund keine Rückforderung der ersten Semester.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-entfaellt-wenn" [label="Keine Rückforderung, wenn\nSie bis zur Antragsfrist des\n5. Semesters wieder günstigen\nStudienerfolg nachweisen.\nSchaffen Sie das nicht,\nmüssen Sie zurückzahlen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Keine Rückforderung, wenn Sie bis zur Antragsfrist des 5. Semesters wieder günstigen Studienerfolg nachweisen. Schaffen Sie das nicht, müssen Sie zurückzahlen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueckzahlung" [label="Die Beihilfe der\nbetroffenen Semester ist\nzurückzuzahlen. Stundung\nund Raten sind möglich,\nnicht bei erschlichener\nBeihilfe.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Die Beihilfe der betroffenen Semester ist zurückzuzahlen. Stundung und Raten sind möglich, nicht bei erschlichener Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-offen" [label="Offen: Zählen Sie die ECTS\nund fragen Sie bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Offen: Zählen Sie die ECTS und fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorl" -> "k-keine-rueck" [label="ja"];
+  "vorl" -> "spaeter" [label="nein"];
+  "spaeter" -> "k-entfaellt-wenn" [label="ja"];
+  "spaeter" -> "k-rueckzahlung" [label="nein"];
+  "spaeter" -> "k-rueck-offen" [label="unklar"];
+  "vorl" -> "k-rueck-offen" [label="unklar"];
+}

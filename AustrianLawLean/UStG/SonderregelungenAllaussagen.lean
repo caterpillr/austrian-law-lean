@@ -5,6 +5,8 @@ import AustrianLawLean.UStG.Sonderregelungen
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Umsatzsteuergesetz 1994 (UStG 1994, Gesetzesnummer `10004873`): § 25a (`NOR40218718`), § 25b (`NOR40246176`), § 26a (`NOR40278069`). Dieselbe Fassung wie `UStG.Sonderregelungen`; neu gelesen wurde nichts, die Zitate sind aus dessen Kopf übernommen.
 
+Künftige Fassung (ab 1. Jänner 2027): § 25b `NOR40282578`.
+
 `UStG.Sonderregelungen` prüft die Fristen und Zeiträume der drei Sonderregelungen an einzelnen Tagen (die Beispiele dort stehen im Jahr 2026 und 2027). Dieses Modul beweist sie für **jedes** Jahr ab 1600 und jeden Zeitraum: den Abstand der Erklärungsfrist zum Ende des Erklärungszeitraums (Kalendermonat 28 bis 31 Tage, Kalendervierteljahr 30 oder 31 Tage), die Fälligkeit nach § 26a (immer 15 Tage), die Spannweite der Meldefrist (10 bis 40 Tage), den Abstand der beiden Lesarten der Fünfzehn-Tage-Frist (immer genau ein Tag, mit der Bedingung, wann sie auseinandergehen), die Dauer der Sperre (730 oder 731 Tage), die Eigenschaften von `Sonderregelungen.periodenbeginnNach` (Wirkung eines Ausschlusses, Beginn der Sonderregelung) und das Verhältnis der Sperre des Vertreters zu der des Unternehmers. Keine Definition des Moduls `UStG.Sonderregelungen` wird geändert; neu ist nur `Sonderregelungen.beendigungMoeglichB` (die zweite Lesart als Entscheidung, bisher nur als Tag `beendigungsfristLesartB`).
 
 Zitate (aus dem Kopf von `UStG.Sonderregelungen` übernommen, dort gegen das RIS geprüft):

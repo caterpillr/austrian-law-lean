@@ -73,16 +73,13 @@ Keine Entscheidung zur Kreditkündigung nach § 23 oder zur Einstellung nach § 
 
 ## Nicht modelliert
 
-* § 23 Abs 3 (Teilbetrag je Wohnung oder Geschäftsraum) und Abs 4 (Verzinsung ab dem Kündigungsgrund mit dem höchstzulässigen Zinssatz nach § 6 Abs 5
-  lit c Z 3): Berechnungsschlüssel und Zinssatz stehen in anderen Bestimmungen.
+* § 23 Abs 3 (Teilbetrag) und Abs 4 (Zinssatz) stehen in `TirWFG.Kreditbedingungen`.
 * § 24 Abs 2 (Einstellung spätestens mit der Tilgung des bezuschussten Kredits): Der Satz nennt nur den spätesten Zeitpunkt, es gibt nichts zu
   rechnen. Die Höhe der Rückforderung ist nicht modelliert.
 * Ob ein vor 2021 eingetretener Grund nach der damaligen Fassung zu beurteilen ist (Übergang nicht geregelt gefunden).
 * Wer „nahestehende Person“ ist (§ 2) und ob eine Person begünstigt ist (§ 18): Tatsachen des Aufrufers. Die Wohnung in Abs 2 lit a ist als
   nicht benützt vorausgesetzt.
-* Die Fassung des § 23 vor 2021 und die Regeln der früheren Förderungsgesetze (§ 45 Abs 1 bis 4).
-* @nicht-modelliert 20000205/p23/abs3: Teilbetrag des Kredits je Wohnung oder Geschäftsraum nach dem Schlüssel des § 2 Abs 14, der nicht modelliert ist.
-* @nicht-modelliert 20000205/p23/abs4: Befugnis zur Verzinsung zum Höchstzinssatz des § 6 Abs 5, der nicht modelliert ist.
+* Die Fassung des § 23 vor 2021 und der Inhalt der früheren Förderungsgesetze (welches Recht gilt: `TirWFG.Altfoerderungen`).
 * @nicht-modelliert 20000205/p24/abs2: nennt nur den spätesten Zeitpunkt der Einstellung (mit der Tilgung), es gibt nichts zu rechnen.
 
 Keine Rechtsauskunft. Siehe README.

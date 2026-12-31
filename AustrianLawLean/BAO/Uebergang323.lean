@@ -15,7 +15,8 @@ Zitate:
 * **§ 323 Abs 7 Satz 3 BAO:** § 214 Abs. 4 lit. e ist erstmals auf Abgaben anzuwenden, „für die der Abgabenanspruch am
   31. Dezember 2000 entstanden ist.“
 * **§ 323 Abs 45 Satz 3 BAO:** §§ 131b und 132a für Automaten ab 1. Jänner 2017, für „vor dem 1. Jänner 2016 in Betrieb
-  genommene“, nicht entsprechende Automaten „erst ab 1. Jänner 2027“.
+  genommene“, nicht entsprechende Automaten „erst ab 1. Jänner 2029“ (BGBl. I Nr. 129/2026, Art 13 Z 23 lit a; davor
+  „2027“).
 * **§ 323a Abs 1 Z 1 BAO:** Die Fassung BGBl. I Nr. 20/2009 gilt für Landes- und Gemeindeabgaben ab „1. Jänner 2010“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -27,8 +28,8 @@ Vorschriften steht in deren Modulen.
 
 ## Befunde
 
-* **Automatenregel läuft mit Jahresende aus (`automaten_bis_2027`):** Für vor 2016 aufgestellte Warenausgabe- und
-  Dienstleistungsautomaten, die §§ 131b und 132a nicht entsprechen, gelten diese erst ab 1. Jänner 2027.
+* **Automatenregel läuft mit Ende 2028 aus (`automaten_bis_2029`):** Für vor 2016 aufgestellte Warenausgabe- und
+  Dienstleistungsautomaten, die §§ 131b und 132a nicht entsprechen, gelten diese erst ab 1. Jänner 2029.
 * **Ein Satz mit ‚am‘ statt ‚nach‘ (`stichtag_am_31_12_2000`):** § 323 Abs 7 Satz 3 nennt Ansprüche, die *am*
   31. Dezember 2000 entstanden sind, die Nachbarsätze ‚nach‘ diesem Tag. Das Modell folgt dem Wortlaut.
 
@@ -48,7 +49,7 @@ Verordnungsermächtigungen, Evaluierungsaufträge, Anmerkungen und Landesgesetze
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 323, 323a BAO | `automaten_bis_2027`, `stichtag_am_31_12_2000`, `erstanwendung_grenztage`, `uebergang_323_sonderfaelle`, `uebergang_323a_faelle`, `bao323_unerledigt_und_laender`
+-- Modultabelle: §§ 323, 323a BAO | `automaten_bis_2029`, `stichtag_am_31_12_2000`, `erstanwendung_grenztage`, `uebergang_323_sonderfaelle`, `uebergang_323a_faelle`, `bao323_unerledigt_und_laender`
 
 -- @nicht-modelliert p323/abs1: Inkrafttreten der BAO 1962; Grundlage von `BAO.Uebergang317.neueFristGilt`
 -- @nicht-modelliert p323/abs2/satz1: reines Inkrafttreten; wirkt nur mit Satz 2 (`neuBeiAnhaengig1993`)
@@ -448,7 +449,7 @@ def neues188lit_d (wirtschaftsjahrBeginn auftragsvergabe : Datum) : Bool :=
     anzuwenden? Ob eine Pflicht zur Registrierkasse oder zum Beleg besteht, rechnet `AufzeichnungenUndKasse.erstmalig`.
     @key p323/abs45/satz3 -/
 def automatenregelGilt (tag inBetriebSeit : Datum) (entspricht : Bool) : Bool :=
-  if Datum.lt inBetriebSeit ⟨2016, 1, 1⟩ && !entspricht then Datum.le ⟨2027, 1, 1⟩ tag
+  if Datum.lt inBetriebSeit ⟨2016, 1, 1⟩ && !entspricht then Datum.le ⟨2029, 1, 1⟩ tag
   else Datum.le ⟨2017, 1, 1⟩ tag
 
 /-- Abs 55 Z 2: Ist das Pilotprojekt ‚Horizontal Monitoring‘ fortzusetzen? Unternehmer: Teilnahme am 31. Dezember 2018,
@@ -510,10 +511,11 @@ def landesAltrechtWeiter (anspruch : Datum) : Bool := Datum.lt anspruch ⟨2010,
 
 /-! ## Sätze -/
 
-/-- Die Automaten-Grenze 2027. -/
-theorem automaten_bis_2027 :
-    automatenregelGilt ⟨2026, 12, 31⟩ ⟨2015, 12, 31⟩ false = false ∧
-    automatenregelGilt ⟨2027, 1, 1⟩ ⟨2015, 12, 31⟩ false = true ∧
+/-- Die Automaten-Grenze 2029. -/
+theorem automaten_bis_2029 :
+    automatenregelGilt ⟨2028, 12, 31⟩ ⟨2015, 12, 31⟩ false = false ∧
+    automatenregelGilt ⟨2029, 1, 1⟩ ⟨2015, 12, 31⟩ false = true ∧
+    automatenregelGilt ⟨2027, 1, 1⟩ ⟨2015, 12, 31⟩ false = false ∧
     automatenregelGilt ⟨2017, 1, 1⟩ ⟨2015, 12, 31⟩ true = true ∧
     automatenregelGilt ⟨2016, 12, 31⟩ ⟨2016, 1, 1⟩ false = false ∧
     automatenregelGilt ⟨2017, 1, 1⟩ ⟨2016, 1, 1⟩ false = true := by

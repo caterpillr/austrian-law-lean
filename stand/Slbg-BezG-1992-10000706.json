@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000706",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg BezG 1992",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000706",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LSB40018689",
+      "hash": "sha256:51ab5e48030d0085c03021a39cb14a4149a1fb1dd39ce48f505b133cfdf5152d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgBezGrenz/Beitragsgrenzen.lean"
+      ],
+      "notiz": "Salzburger Bezügegesetz 1992 § 23a Abs 1 (Beitrag, Grundlage der Verordnung), Fassung ab 1. 8. 2016"
+    }
+  ]
+}

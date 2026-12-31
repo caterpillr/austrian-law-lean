@@ -1,0 +1,587 @@
+{
+  "gesetzesnummer": "10005361",
+  "indizes": [
+    "43/01 Wehrrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40095506",
+      "hash": "sha256:405d2688b6bb9f60a723ad61a94460e46ada622d633d74b5c8684eb77e3ca92c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12059520"
+      ],
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40095507",
+      "hash": "sha256:723731530405be01f47fd07b7b2c06a854f20b211622c1dc07225d195e2f8ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12059521"
+      ],
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12059522",
+      "hash": "sha256:85003bcb3a9155f6abb66a9dfc48dc57cad7e8c561335ca90a0083d4069be3a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12059523",
+      "hash": "sha256:206c16afcf6482f1881ba0d8e3ee5269cc856bcfaf83b406775df86eef3be0b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12059526",
+      "hash": "sha256:af3725f6ea6a3713382de0a1e41dcec7932a405196306db47271bfade6250ea3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12059528",
+      "hash": "sha256:f0423b01cdd99e9fb50bf6040c5886a938617603cd75f2319addf3a840aba168",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12059531",
+      "hash": "sha256:a1794e7987fab981774a70109623af5cf7a9cc4a01c9e6b42da3ff11f4ef7af4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40023091",
+      "hash": "sha256:b2ad7cddac3bcf77ca65234d2c6b62b570787d7edbbdd6b02cf80aec207a0c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Rahmen.lean",
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12059524",
+      "hash": "sha256:371711e412d8f3cd9c9ec733b08c084b2352ba336e99473b6ca2e416c4c7071f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12059525",
+      "hash": "sha256:a6acdc89c0dc3176f639bd15a6500ff71dfca5a8ee5d30f2e3ea6d216953be74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12059527",
+      "hash": "sha256:7185a2aa763e43316ee5312ad52a149e5c922975b2cdfd29746032fab1cd3b6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12059529",
+      "hash": "sha256:65d2a9866180be8fed06c94b1d33294a9f83283a082cb9897eedf72a3cc1cefa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12059530",
+      "hash": "sha256:2c83ee98c84c0ebfb3bcb027fc521d8c5e2f565456326f2ee51bb7e8c0b3c973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12059532",
+      "hash": "sha256:62129b9100f5207a08ef63f7c6ac3067c2e49d0fe78c5790a9b762cfdc7c415c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12059533",
+      "hash": "sha256:fe6ce19c196ae70330a3aa51b66cdbd2beafe5d3e8a403b0273fc25ebb7620fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12059534",
+      "hash": "sha256:ac24e741b0798cde7d43107f36103b4becc39b56a4c20d4d7e0f5638fc42aebf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12059535",
+      "hash": "sha256:7b529b35bd28f50d1e9edc93ad3b702b3b2afa08702d0729b57fce774d37d6ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12059536",
+      "hash": "sha256:4fabaab34f6e5535fa8920f00cb158c45258d08ff5e5575b44ac1aa7635abb8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12059537",
+      "hash": "sha256:70a3cc06fa44c0d71ab7bb2d450d6870cf367f693b6df07f5a1d71ebca57d886",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12059538",
+      "hash": "sha256:24824f289ded969fb1a4865aadb69232ddb5a8d9e62beb4e5ff85bf0342918c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12059539",
+      "hash": "sha256:5d33baad6fa5e0b55920c29e887bc99ffe6635052e7b98fe0d21088c86bd75d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12059540",
+      "hash": "sha256:a262ea21f75cd33b1fb1b50709cd5717113c8daec88fd713ff9101f06b9bfac3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12059541",
+      "hash": "sha256:039a36d2110ec95d7b21e311c9e99ee6fa615b62925ca5b4eaf3acb3980f5bad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12059542",
+      "hash": "sha256:f8d609eb6f2fd92a33892ddbef6773c6e13a9118e8a38dce0680d58ae2680d35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12059543",
+      "hash": "sha256:3aa9411cc30a7e5f25232fe2260a59975c1549e1a917842c1b055ab339387d7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12059544",
+      "hash": "sha256:2a326ec87291ad804fa4206f4c999e70ab0c11b9c660663f4354631b1988639b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12059545",
+      "hash": "sha256:5a25a3a57f2cc3fd723962c1982414f13783e3d8c94d54383891cc8519c57c03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40023093",
+      "hash": "sha256:b04cda943acf3d50848f3d810773481741c329428d4ab912be8f709cdf9b8703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12059547",
+      "hash": "sha256:e6f40cc553b4d442f4049429eb18a1a5904ab5e10bb906b0f7ac2f2d17b4b4b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12059548",
+      "hash": "sha256:1714c9a130907f17a812d42fc94195e42d4eed4e50a5f8606826a3053f68aad5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12059549",
+      "hash": "sha256:15ef177c277bd21d0773fa23f7c2ba09eb317c683e68a347813221c46812358c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12059550",
+      "hash": "sha256:29e6f4a6ccc01a87dfed9ec90ec6f65978e8e4e7828a8483c041f03b6d703c75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12059551",
+      "hash": "sha256:b0464e45dc6b33f8862191e85a7f975c49424a115a87972e77c14aac9b8dad3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12059552",
+      "hash": "sha256:1b0ee9c9486ce8fb432cb58bb31ded49bd53645b871d14044908969353bac812",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MilStG/Einsatz.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Entziehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Ordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Vorgesetzte.lean"
+      ]
+    }
+  ]
+}

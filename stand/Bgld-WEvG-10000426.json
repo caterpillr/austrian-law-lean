@@ -1,0 +1,65 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000426",
+  "indizes": [
+    "0300 Landtagswahl, Wählerevidenz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. WEvG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000426",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40021395",
+      "hash": "sha256:c0e965b624d825980ee7d7c8ba1989888cf3895f38e4625d8b18f16122c77163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldWEG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WEvG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000426",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40021396",
+      "hash": "sha256:40cc1d353a0cba1d90d0c16d37822bac3cc614a73885d566eaf7c9966b0a6802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldWEG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WEvG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000426",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40028403",
+      "hash": "sha256:9520729510397ac2c6edf7d898014543c732cf37077fac19068e3b03356e868d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldWEG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WEvG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000426",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40016009",
+      "hash": "sha256:5d2c0760c07139ab861a6f54810080e5b3ead36664580a110edd5104bc8db7b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldWEG/Eintragung.lean"
+      ]
+    }
+  ]
+}

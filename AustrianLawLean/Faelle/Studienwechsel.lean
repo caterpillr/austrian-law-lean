@@ -121,10 +121,10 @@ theorem jonas_keine_rueckzahlung :
     unwirksam, auch bei Beitragsfreiheit (der Betrag `b` ist der für das Semester bekannt gegebene
     ÖH-Beitrag). -/
 theorem jonas_beitraege (b : Nat) :
-    Studienbeitrag.studienbeitrag .euEwrGleichgestellt 6 1 false { beihilfe := true }
+    Studienbeitrag.studienbeitrag .euEwrGleichgestellt 6 1 false { UG.Studienbeitrag.Erlass.keine with beihilfe := true }
       = .keineBeitragspflicht ∧
-    Studienbeitrag.studienbeitrag .euEwrGleichgestellt 6 9 false {} = .zuZahlen 36336 ∧
-    Studienbeitrag.studienbeitrag .euEwrGleichgestellt 6 9 false { beihilfe := true }
+    Studienbeitrag.studienbeitrag .euEwrGleichgestellt 6 9 false UG.Studienbeitrag.Erlass.keine = .zuZahlen 36336 ∧
+    Studienbeitrag.studienbeitrag .euEwrGleichgestellt 6 9 false { UG.Studienbeitrag.Erlass.keine with beihilfe := true }
       = .erlassAufAntrag ∧
     HSG.Beitrag.pflicht b false = .zuZahlen b ∧
     Studienbeitrag.meldungWirksam .keineBeitragspflicht false false false

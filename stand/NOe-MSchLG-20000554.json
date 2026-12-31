@@ -1,0 +1,257 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000554",
+  "indizes": [
+    "20 Dienstrecht - Allgemeine Bestimmungen"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40057622",
+      "hash": "sha256:6bfeb16d582dda429b6fc6fa73b6a71486bed9a34355b0e359e9ee956657c4e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ],
+      "historisch": [
+        "LNO40003715"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40003717",
+      "hash": "sha256:fe64e08336b791b5a8d96d79de1c84f29361b6906d3f9aeebe7f6d63f9321b83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40003724",
+      "hash": "sha256:4cc0a60e013ae51e019128b34646876e2f23f56c8c5d274fc976d48dd8596355",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40003728",
+      "hash": "sha256:eed1747773b733c1ecac049b43a59d5d338da8424047a2de4f8428d0bd2d9861",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ],
+      "notiz": "nur als Verweisziel von § 4 Abs 1 zitiert (Verweis ins Leere)"
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40003731",
+      "hash": "sha256:018624794c50b43989c8b01046afc460ee06c4f3278eee47354493e04ac3a9ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "LNO40003733",
+      "hash": "sha256:98b20a0b7564fba0e6d6a854a848a91a9ee33a3bc593c99731883188f1f03007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Karenz.lean",
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15f",
+      "dokumentnummer": "LNO40057644",
+      "hash": "sha256:aee693d2d77efd3239f5dd0f60d4fa3f105cb2bda074ddd73df1c5b90a50b8ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean",
+        "AustrianLawLean/NoeMSchLG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003737"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40003719",
+      "hash": "sha256:1cd7245bcc596167b0069706849a3bf1d9ca935829a5000ffcca26122c6ec00e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40057627",
+      "hash": "sha256:94759112d92c51bb8f89944e0bb5844611801d116755899ba03757325cf17566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Arbeitszeit.lean"
+      ],
+      "historisch": [
+        "LNO40003720"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40003721",
+      "hash": "sha256:d245599b442c4dd01a24183d313a744431dd38729263833f06df130ed1707963",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40003723",
+      "hash": "sha256:b6fe4bdd128bf8356c57586cdd9ff4e14b52bee45ed95e635aa427f69a854913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LNO40003732",
+      "hash": "sha256:465f9e3aeb1069ad5e76593150b6a392d62f4f00c1aced4432b3de807e0f458b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "LNO40057641",
+      "hash": "sha256:3380c0e5bd70938048e7edc097d17c2d1ece3b907451078718270d7b370cb972",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ],
+      "historisch": [
+        "LNO40003734"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "LNO40057642",
+      "hash": "sha256:e1c4b57ee6d851862cd3fd947e0828f52e20f9cd8217d0b55a749b6e20453560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ],
+      "historisch": [
+        "LNO40003735"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "15h",
+      "dokumentnummer": "LNO40057646",
+      "hash": "sha256:3443b2dbc359d4707ef87e21e7f3feccc793f2c8feeaa4bb0a53305eeefe29fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ],
+      "historisch": [
+        "LNO40003739"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "15g",
+      "dokumentnummer": "LNO40057645",
+      "hash": "sha256:b6697b61c571635d2f2f5a954c1e78f0d8f48b475ed2c0d076855ab3c584c1ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003738"
+      ]
+    }
+  ]
+}

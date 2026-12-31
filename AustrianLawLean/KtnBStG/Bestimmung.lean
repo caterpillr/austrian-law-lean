@@ -30,8 +30,8 @@ Zu diesem Gesetz wurde keine Entscheidung ausgewertet; wer ohne Landesregel ents
 ## Nicht modelliert
 
 * Ob eine Urne in einer Familienanlage daheim aufbewahrt werden kann, hängt an der Bewilligung des Bürgermeisters (§ 20);
-  die Bewilligung selbst ist nicht modelliert. Verwahrung ist nur in Sonderbestattungsanlagen (§ 17 Abs 5) genannt.
-* Ausfolgung der Urne (§ 23a Abs 3), Überführung (§ 16), Friedhofsordnung (§ 26).
+  die Bewilligung selbst steht in Teilen in `KtnBStG/Anlagen.lean`. Verwahrung ist nur in Sonderbestattungsanlagen (§ 17 Abs 5) genannt.
+* Überführung (§ 16), Friedhofsordnung (§ 26); die Ausfolgung der Urne (§ 23a Abs 3) steht in `KtnBStG/Anlagen.lean`.
 * Eine feste Höchstfrist und eine Zahl zur Ruhezeit nennt das Gesetz nicht (Negativbefund; § 26 Abs 4 legt nur die
   Benützungsdauer fest).
 -/

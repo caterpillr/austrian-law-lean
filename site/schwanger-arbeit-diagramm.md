@@ -1,12 +1,12 @@
 # Schwanger: Darf ich diese Arbeit noch machen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Sie sind schwanger und fragen sich, ob Sie eine Arbeit noch machen müssen oder dürfen. Der Baum folgt den Beschäftigungsverboten im Mutterschutzgesetz. Sagen Sie Ihrem Arbeitgeber gleich Bescheid, dass Sie schwanger sind: Schutz und Lohn hängen daran.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
-
 <!-- SVG:schwanger-arbeit|Entscheidungsbaum: Schwanger, darf ich diese Arbeit noch machen? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was verboten ist
 

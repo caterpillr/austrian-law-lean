@@ -3,8 +3,9 @@ import AustrianLawLean.EStG.Wertpapiere
 /-!
 # Wegzug und Depotübertrag: Grundzüge (§ 27 Abs 6 Z 1 und 2, § 27a Abs 3 Z 2 lit b EStG 1988)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40278425`), § 27a
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40282696`), § 27a
 (`NOR40263362`).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 27 `NOR40278425`.
 
 Diese Datei legt nur die **Grundzüge** an (Tatbestand und Wert). Die Wegzugsbesteuerung im
 Einzelnen (Nichtfestsetzung und Ratenzahlung bei EU und EWR, § 6 Z 6, Krypto, Nachweispflicht) kommt

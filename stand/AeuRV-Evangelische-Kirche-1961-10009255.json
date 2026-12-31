@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10009255",
+  "indizes": [
+    "74/01 Gesetzliche Anerkennung, äußere Rechtsverhältnisse"
+  ],
+  "normen": [
+    {
+      "kurz": "AeuRV Evangelische Kirche 1961",
+      "gesetzesnummer": "10009255",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12118323",
+      "hash": "sha256:9036b73d578feff78641b8264c417ba7dab86226954f00b11d12b160a223f9ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EvKircheG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AeuRV Evangelische Kirche 1961",
+      "gesetzesnummer": "10009255",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12118324",
+      "hash": "sha256:f03c0a8f3986bc363905c5ca2384082221bd35a0b5f7247ebc2ef9d67ef2b8ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EvKircheG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AeuRV Evangelische Kirche 1961",
+      "gesetzesnummer": "10009255",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12118327",
+      "hash": "sha256:e707f35ebf01fcd42ed7d2c3c962dd120b4663e48e0333207910275faa0371aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/EvKircheG/Rechtspersoenlichkeit.lean"
+      ]
+    }
+  ]
+}

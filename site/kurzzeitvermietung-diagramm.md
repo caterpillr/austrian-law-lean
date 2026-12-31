@@ -1,10 +1,10 @@
 # Kurzzeitvermietung der Eigentumswohnung
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Darf ich meine Eigentumswohnung kurzfristig vermieten, etwa über Airbnb? Der Baum gilt für **Wien**. Zuerst kommt das Haus (WEG), dann die Stadt (Bauordnung für Wien). Sie brauchen beides.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+<!-- SVG:kurzzeitvermietung|Entscheidungsbaum zur kurzfristigen Vermietung einer Eigentumswohnung in Wien: zwei Fragen zum Ort und zum Haus, dann die Fragen der Bauordnung für Wien -->
 
 So ist das Bild zu lesen:
 
@@ -13,7 +13,7 @@ So ist das Bild zu lesen:
   <span class="farbe besteht"></span> ERLAUBT, <span class="farbe bewilligung"></span> NUR MIT BEWILLIGUNG, <span class="farbe ausgeschlossen"></span> NICHT ERLAUBT,
   <span class="farbe offen"></span> OFFEN (das Modell entscheidet nicht), <span class="farbe ungeregelt"></span> NICHT ERFASST.
 
-<!-- SVG:kurzzeitvermietung|Entscheidungsbaum zur kurzfristigen Vermietung einer Eigentumswohnung in Wien: zwei Fragen zum Ort und zum Haus, dann die Fragen der Bauordnung für Wien -->
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 **Ab 1. Jänner 2027** kommt die Registrierung im Wiener Register für Kurzzeitvermietungen dazu (bestehende Angebote bis 1. April 2027). Ortstaxe, Gewerberecht und Verwaltungsstrafen prüft das Modell nicht.
 

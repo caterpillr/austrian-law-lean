@@ -1,0 +1,1247 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000542",
+  "indizes": [
+    "0060 Volksrechte"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40008983",
+      "hash": "sha256:e9e8f55e51ed2049e6bd6aa6483353f0e07a15757718687dd65c70b7231ff540",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean",
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40008985",
+      "hash": "sha256:72bc3cc0a7e7c7ab8608e6ea2fc3aa266c80c52d5fbead31c985940d0e5e3f8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean",
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40008987",
+      "hash": "sha256:b90eb2442329b195c1062604523fd7bfe4288f084e4873f7b2b1dd2f54212955",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean",
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40008989",
+      "hash": "sha256:f542efee54da540715431cb29185e0ad277c8626d6bd158dbfc8e18c778d50df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40008991",
+      "hash": "sha256:fd09e6426dc10c498c0f809adabada84a89c32d517314efbc868b916852530fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40009009",
+      "hash": "sha256:e63603716179e76951804248bcfa562a1d91a8c57da990192da0c2a212359c71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40009011",
+      "hash": "sha256:a885d3ea7b6b937ae2a4cd9a7721246e23b3b4a2018d4444ed55dd8ad83dbcfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LST40017350",
+      "hash": "sha256:f802636083cee056893cd23713a0fa649d167db14704fcbeaddeae321f84bcb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LST40009024",
+      "hash": "sha256:27e2dd4ba95a3bd75d756775a7dc0fb30b395f5f166ebde089897f97facc8d4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LST40009027",
+      "hash": "sha256:d07eadc1c4c499fa1177014228843341c3c26b417b83cfdcafd8b7d94dcf5f66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LST40017351",
+      "hash": "sha256:df1d3aa26721e11b0d5d572e86c8a9d404296f882529436e8a17824f2a4cf1a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LST40009029",
+      "hash": "sha256:3f367ea388996614f4ea70be7feb04f300696dafe12976732c7bbab105dec811",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LST40009031",
+      "hash": "sha256:85fad58bf11db3dbda50b9c0a0913d79b87d873921aec32373cdeba5df332015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LST40009034",
+      "hash": "sha256:ddf81fdd0efaf73a16c8bd410aba825f6ad10a6267a09b86b420552108844b00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LST40009038",
+      "hash": "sha256:eb9757afee0a0e453ee8a6e0eb3c26ab8182733e3b8ff3b7584b95d59139e59e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "LST40009153",
+      "hash": "sha256:aa82a40210dcb763caed80206fa65e6e8335f40bb0ca6fba7b889c2955486c60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean",
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean",
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LST40009049",
+      "hash": "sha256:bd5d7c273b2e10ae6fd7181d0c656684a8100917528921054b528636ea055420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "LST40009084",
+      "hash": "sha256:9e1bc2f8336c0a9b37ea0f433620c6c0a430644bced9c8425402476839c08882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "LST40009085",
+      "hash": "sha256:c723b2d2aa950271be2fd679af298247bfe6b1e0b3124362c3549a9b0f920ecc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "LST40021359",
+      "hash": "sha256:c9ef40dcd05cb682c836aed4d4a598e9a7c3368978c0f7aab4a41f44051fe6b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "LST40009087",
+      "hash": "sha256:335330968eab4e1d1c5994f711b4fe3f746a870c023f571e6211c59987141770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "LST40009088",
+      "hash": "sha256:761d543fea355339f9d57783e5848b95f13880ee9483e6f21726e80795f71abf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "LST40009089",
+      "hash": "sha256:016b0f17cff233a7765e2a2c4aa70f1c0774c93cf1a946e5e16c5b3459910044",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "LST40009090",
+      "hash": "sha256:72d590e79d5bb219e7ccfe0b59d041d3d22ec213ef0a68c0d870f18640ce4c12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "LST40009091",
+      "hash": "sha256:c17c80c38bd51c23a4016e62a0726e240b385cd898846468d7b4f3e53f78accd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Initiative.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "LST40009098",
+      "hash": "sha256:5d2be625afcc511e1f4165388fe5e8b148643b151b3334a9d9f81c50c5abda31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf",
+      "historisch": [
+        "LST40021630"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "LST40009100",
+      "hash": "sha256:4bc318cc6a63b5fc1c700b06769ffd7714e9e231cb647db3d101aa40eba213be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "LST40009101",
+      "hash": "sha256:6edf13d9f10bbb674321105d7e4ce68ade30b2db9950eeccfe2becc19632892b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "LST40009102",
+      "hash": "sha256:56bc5cb84d5ccd5d3508135d4d7a1b117f607118aa309e2196a7f1e2fee686a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "LST40009104",
+      "hash": "sha256:4f1128499a815c4bbb44afd0932830e5122b2c74e81fd3a10315577cb89526b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "LST40017347",
+      "hash": "sha256:07fb17c4984e4c9f8469bd186737a157638a2b42702f97bc75a0f390d7ec0c7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "LST40009106",
+      "hash": "sha256:a44622d0ad8bc4d96a8414ab6321a424680e5e01a893455e6a293be814c82a23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "LST40009108",
+      "hash": "sha256:7eeaaf1dc5553e5f5ad7e161ec3b6c7a7c6987cc78fbe3a5aab2b0dfb6f57600",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "LST40009114",
+      "hash": "sha256:2edd9f82cc7d586cb43979f0400994a5092a7b31702ac3bbee7ff450a95fad4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "LST40009115",
+      "hash": "sha256:95e26c209bc9128f078ef9fdef1a8e4d241f7ea11f859e1062606d34cc20c4b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "LST40009116",
+      "hash": "sha256:acc82ab2d04168a30256f04d047f7ab350369c9ab273e7d5158ef4d85cc57021",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "LST40009117",
+      "hash": "sha256:fd664c6145fa5888d3d7d372b10293066ec346fe3b0ee03fe8c6b7e2e587aeb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf",
+      "historisch": [
+        "LST40021609"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "LST40009118",
+      "hash": "sha256:c18794e3857d4224da5fb773d04d0b2febd88c7c68eee80079e133bdd5c70fe9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf",
+      "historisch": [
+        "LST40021648",
+        "LST40021653",
+        "LST40021679"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "LST40021360",
+      "hash": "sha256:f2a18bf52898245ba0624a76f751812296a0248e50f1843bd29acb657fce4362",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "LST40009120",
+      "hash": "sha256:a7a283a965145995ce55929af13ba1f2ef24fcf80680c9ead6717d11ac9bbba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "LST40009122",
+      "hash": "sha256:b8f8bc9e0515b07478419f4738eaf99db9e82b4063217229f6adf887b7e18ca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean",
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "LST40009123",
+      "hash": "sha256:359aba3d9289f77b60d28fed7061d724f3ab5f4a9e30377937040ed80cefc609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "LST40009125",
+      "hash": "sha256:2f75b8cff19dfc52779359c0784b40786b292b54c53434ed4cd6b646cdb94fb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "LST40009129",
+      "hash": "sha256:e1ea9eff7449839e1bce1f48054b64cd26c24e435b4d45583b81e8e962c9b706",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "LST40009136",
+      "hash": "sha256:773ea5af7e375efbe744c35dd92c396eae57457603a45bedebcf976aa4091ec6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "LST40009137",
+      "hash": "sha256:5fd4cc4300c5992dbfe1c626b606b92272a1b85c2150ad3c3dba7c22ee118e78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "LST40009139",
+      "hash": "sha256:b54ec40dfa1ed1f854b20c4bf536db467fc652cb7df98022d81861071ec95d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "LST40021361",
+      "hash": "sha256:722cbdbd3d3cb902bd5f4f4459e64fa4f5aab9bacbccdfb5cf283719f77052a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "LST40009141",
+      "hash": "sha256:a70415c7a56995a2cf31491f770a85bc45110b75cff0817556bdac7cdf223f1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "LST40035194",
+      "hash": "sha256:31db6e408639732e76ee45cb981cd7bce82773bd080e5575f688610c922837a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf",
+      "historisch": [
+        "LST40009144"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "LST40009145",
+      "hash": "sha256:5d10852ba11782e8ad24f1f219a5a53a334a0de2e5a2772cfbd6f27f208138e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf"
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "LST40035199",
+      "hash": "sha256:88c2f4e97b3775f167f7f4eb4b48267682ba73a3c65c92ad271a659a5eef2c26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf",
+      "historisch": [
+        "LST40009148"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "LST40035196",
+      "hash": "sha256:51a0198e7bb9ffbac30a02a7db7d426417b13975cf3b3582afb72ea5218593a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/Versammlung.lean"
+      ],
+      "notiz": "modelliert; Fassung laut Modulkopf",
+      "historisch": [
+        "LST40009149"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40008984",
+      "hash": "sha256:cfbf916964734b2e1842edce3120e1ae1efb516a4bca881b2771ab80c6f506e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40021354",
+      "hash": "sha256:d910dcd14141fb7d93d4fd883e9a7a91612c014c6fa700eb67f09a1511e940b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40009003",
+      "hash": "sha256:f674dba2f41721a9effbb92aaf1ba91aed75e9d274f8e8c693f4ff689b075a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40009004",
+      "hash": "sha256:b620bebb5372a8e0dfca9d21d3485b8ea8bf91e123dbc3144f15f9304778bdd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40009006",
+      "hash": "sha256:2ca76a690e098fd13101fabd593e4652fa59be29dea8d82ad8ed90c845beb94a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40009007",
+      "hash": "sha256:cfb01f81cb6b64a364798191424f0322d0983e85525cfafb7347b1d78c5c9435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LST40009047",
+      "hash": "sha256:9e91d508d375b0a3e3cb0bd3521b4bc07299e2cb89abd48282dc13dd9082fd43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LST40009048",
+      "hash": "sha256:517c9a2fbaf96ff633d103e9b04b601129cf17882e86deb29d11c0306026cd1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LST40017352",
+      "hash": "sha256:1878978e5f145f843e8988d369936bb0cd27ea43e69aeefc8599c1b5910a0ea7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ],
+      "historisch": [
+        "LST40009050"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LST40009051",
+      "hash": "sha256:217a664ef23020fb7ce4f1bdb98a0b4ef0ccc1fa13b8935a2f506cf50a590d2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LST40009052",
+      "hash": "sha256:44ca743f0363707c534a225fdcc8c636fbcf22877c18712f050086a1768f3355",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LST40021357",
+      "hash": "sha256:60637fe3e92c11c39d316a6829c0e8c2e651d79e2f3c17790efa864f1aa7202e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LST40009054",
+      "hash": "sha256:93840fc3bf43c00bfbe429d1f2e0afb87185d46e8f159f7a6e1c5100d0420ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LST40009055",
+      "hash": "sha256:17d8e708321d88476db7dd1a79a174e1afdee06b119ced960d9591233b057dc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LST40009056",
+      "hash": "sha256:589ade56967e0c17e3760d142a41d937c10b949a98f74b1b6ce95422bbe048db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LST40009057",
+      "hash": "sha256:c7d762c9be74f9604c4532fa4200b30102658d00d1a1c011e906df870bc3ee32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LST40009058",
+      "hash": "sha256:ccaed875da49d30316384fbba623abdc7f99bcd056346beaa1dfe064811ebe26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "LST40009059",
+      "hash": "sha256:150d8b946b5959ccacd6704830f2b854643f03a1ced7b7fbc9acc6e48e7965c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LST40009060",
+      "hash": "sha256:b92188fe954c0e2f6e1c75872495f0d5d93ddd8bdd5bc90008deee60da49954a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LST40009062",
+      "hash": "sha256:ccf4bc3d32bd10c14489de6bff5319d4cfb8fab80ca55cf4fb143e2865b48f90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LST40017346",
+      "hash": "sha256:fdee2976cbaca1e8aee7acc2ce5bebab2af0d929a5bc7eef8a07ff51b0d84faf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LST40009064",
+      "hash": "sha256:de72df13977329798c6ea9866c5f1613373b65a8546c57a74ef814b10dec77d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LST40009066",
+      "hash": "sha256:e1ea9eff7449839e1bce1f48054b64cd26c24e435b4d45583b81e8e962c9b706",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "LST40009075",
+      "hash": "sha256:c27dd57c15230fc8a9070bdf3871f90aacdc97e5eb578a4745a0930af5e28c51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "LST40009076",
+      "hash": "sha256:ebae436f96e5e79ef0d499a5f13e03deb866d094d00d83bc571f9d149e29a380",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LST40035192",
+      "hash": "sha256:02004fed44356f37a3889d73b9f70c1332535935479ec23954f823bf0a07e78e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEingaben.lean"
+      ],
+      "historisch": [
+        "LST40021358"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "LST40009079",
+      "hash": "sha256:9893dd937f55258f822c94e198a03b3e6b0ffb95b0b071b66bde74ce3f3859f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEingaben.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "LST40035198",
+      "hash": "sha256:320c044f7e8513250b247ab1444c9d4b01686df63253a3edf92fe7c09fce6798",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEingaben.lean"
+      ],
+      "historisch": [
+        "LST40009082"
+      ]
+    },
+    {
+      "kurz": "Stmk VolksrechteG",
+      "gesetzesnummer": "20000542",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "LST40035193",
+      "hash": "sha256:1b13e176f56b2345976ca5c8fbfdb79ea9eb09adc01064ebfadf67b2aed00887",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkVolksrechteG/LandesEingaben.lean"
+      ],
+      "historisch": [
+        "LST40009083"
+      ]
+    }
+  ]
+}

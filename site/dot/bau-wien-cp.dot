@@ -1,0 +1,27 @@
+digraph "Carport in Wien" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Carport in Wien"; labelloc=t; fontname="Helvetica";
+  "cp0" [label="Höchstens die Hälfte des\nUmfangs mit Wänden\ngeschlossen?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höchstens die Hälfte des Umfangs mit Wänden geschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#dbe9f7"];
+  "cp1" [label="Bebaute Fläche höchstens\n25 m²?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Bebaute Fläche höchstens 25 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "cp2" [label="Höhe höchstens 2,50 m?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höhe höchstens 2,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "cp3" [label="Ist die Fläche unmittelbar\nbebaubar (Bauamt,\nBebauungsplan)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Ist die Fläche unmittelbar bebaubar (Bauamt, Bebauungsplan)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "cp4" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "cp5" [label="Sicher keine Bausperre?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Sicher keine Bausperre?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "cp-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Mit Bauführer; Beginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016441/LWI40016441.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-bew2" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.\nMehr Wände: Das ist\nkein Flugdach.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Mit Bauführer; Beginn vorher melden. Mehr Wände: Das ist kein Flugdach.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016441/LWI40016441.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp0" -> "cp1" [label="ja"];
+  "cp1" -> "cp2" [label="ja"];
+  "cp2" -> "cp3" [label="ja"];
+  "cp3" -> "cp4" [label="ja"];
+  "cp4" -> "cp5" [label="ja"];
+  "cp5" -> "cp-frei" [label="ja"];
+  "cp5" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp4" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp3" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp2" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp1" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp0" -> "cp-bew2" [label="nein oder\nweiß nicht"];
+}

@@ -64,6 +64,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/TKBG/Anmeldung.lean",
+        "AustrianLawLean/TKBG/Flexibel.lean",
         "AustrianLawLean/TKBG/GruppenAusnahmen.lean",
         "AustrianLawLean/TKBG/Versorgung.lean"
       ]
@@ -79,7 +80,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/TKBG/Flexibel.lean",
         "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
+      ],
+      "historisch": [
+        "LTI40047733",
+        "LTI40050767"
       ]
     },
     {
@@ -93,6 +99,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/TKBG/Flexibel.lean",
         "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
       ]
     },
@@ -348,7 +355,11 @@
       "hash_stand": "2026-12-26",
       "land": "Tirol",
       "dateien": [
-        "AustrianLawLean/TKBG/Errichtung.lean"
+        "AustrianLawLean/TKBG/Errichtung.lean",
+        "AustrianLawLean/TKBG/Tagesbetreuung.lean"
+      ],
+      "historisch": [
+        "LTI40042458"
       ]
     },
     {
@@ -363,7 +374,9 @@
       "land": "Tirol",
       "dateien": [
         "AustrianLawLean/TKBG/Errichtung.lean",
-        "AustrianLawLean/TKBG/Personal.lean"
+        "AustrianLawLean/TKBG/Flexibel.lean",
+        "AustrianLawLean/TKBG/Personal.lean",
+        "AustrianLawLean/TKBG/Tagesbetreuung.lean"
       ]
     },
     {
@@ -482,6 +495,83 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/TKBG/Besuch.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40049361",
+      "hash": "sha256:c8e95aa7f29a0c32d55aa2f6b449d5c4f153bc43c50a5f8cc5222d82ef5e6e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TKBG/Oeffnungszeiten.lean"
+      ],
+      "historisch": [
+        "LTI40047728",
+        "LTI40038798"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40047731",
+      "hash": "sha256:6fc7a01bff28f99b4924ce84be68fb0df635f927f9af4925c862763c77acdebe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TKBG/Flexibel.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40049363",
+      "hash": "sha256:5f7716da28ef139e400ae87870b0fc7123f871e52b6e926316b6765215865693",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TKBG/Inklusion.lean"
+      ],
+      "historisch": [
+        "LTI40047732"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "LTI40049070",
+      "hash": "sha256:426432e02c1d591c14792740fe2afa96477c62e692f500cb174836bbaa594a63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TKBG/Inklusion.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LTI40029312",
+      "hash": "sha256:c866cb8f9f0219ab8de45677892b830c2d80f76bc18558d58152d964caedc056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TKBG/Tagesbetreuung.lean"
       ]
     }
   ],

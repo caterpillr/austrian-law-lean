@@ -1,12 +1,14 @@
 # Wann darf die Polizei auf einen Menschen schießen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Schuss auf einen Menschen gilt in Österreich als lebensgefährlich und ist nur in wenigen Fällen erlaubt. Der Baum folgt den §§ 7 und 8 des Waffengebrauchsgesetzes und dem Recht auf Leben in der Europäischen Menschenrechtskonvention.
 
-Er zeigt nur den gesetzlichen Rahmen. Ob ein bestimmter Schuss **unbedingt erforderlich** war, hängt von allen Umständen ab; das prüfen im Streit die Gerichte. Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+Er zeigt nur den gesetzlichen Rahmen. Ob ein bestimmter Schuss **unbedingt erforderlich** war, hängt von allen Umständen ab; das prüfen im Streit die Gerichte.
 
 <!-- SVG:polizei-schuss|Entscheidungsbaum: Wann darf die Polizei in Österreich auf einen Menschen schießen? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 * **Flucht:** Wer niemanden bedroht und keiner Gewalttat verdächtig ist, auf den darf nicht lebensgefährlich geschossen werden, auch wenn er sonst entkommt. Das hat der Europäische Gerichtshof für Menschenrechte 2005 entschieden. Das österreichische Gesetz nennt auch die Gefahr für das Eigentum, das Recht auf Leben geht aber vor.
 * **Notwehr:** Hier braucht es keine Warnung. Auch dass Unbeteiligte gefährdet werden, verbietet den Schuss nach dem Waffengebrauchsgesetz nicht von vornherein; es zählt aber bei der Frage, ob er unbedingt erforderlich ist.

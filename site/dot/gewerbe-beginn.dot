@@ -1,0 +1,29 @@
+digraph "Welches Gewerbe, ab wann? (Bild 4 von 4)\nUnsicher? Nicht anfangen, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welches Gewerbe, ab wann? (Bild 4 von 4)\nUnsicher? Nicht anfangen, fragen."; labelloc=t; fontname="Helvetica";
+  "auto" [label="Personen oder Güter mit\ndem Auto befördern (Taxi,\nMietwagen, Lieferfahrten)?", URL="docs/AustrianLawLean/GewO/DiagrammGewerbe.html#AustrianLawLean.GewO.DiagrammGewerbe.bild3", tooltip="Personen oder Güter mit dem Auto befördern (Taxi, Mietwagen, Lieferfahrten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147505/NOR40147505.html", fillcolor="#dbe9f7"];
+  "liste" [label="Reglementiertes Gewerbe\n(Liste unten)?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Reglementiertes Gewerbe (Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194282/NOR40194282.html", fillcolor="#f2f2f2"];
+  "nachweis" [label="Befähigung nachweisbar\n(Prüfung, Schule, Praxis)?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.befaehigungsnachweis", tooltip="Befähigung nachweisbar (Prüfung, Schule, Praxis)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40058312/NOR40058312.html", fillcolor="#f2f2f2"];
+  "p95" [label="Gewerbe mit Bescheid\nvor Beginn (Liste\nunten)?", URL="docs/AustrianLawLean/GewO/Anmeldung339.html#AustrianLawLean.GewO.Anmeldung339.darfBeginnen", tooltip="Gewerbe mit Bescheid vor Beginn (Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40084840/NOR40084840.html", fillcolor="#f2f2f2"];
+  "vermittlung" [label="Versicherungs-, Wertpapier-\noder Kreditvermittlung?", URL="docs/AustrianLawLean/GewO/Anmeldung339.html#AustrianLawLean.GewO.Anmeldung339.darfBeginnen", tooltip="Versicherungs-, Wertpapier- oder Kreditvermittlung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272180/NOR40272180.html", fillcolor="#f2f2f2"];
+  "fahrten" [label="Offen: Eigene Gesetze.\nPersonen brauchen eine\nKonzession, Güter oft\n(Ausnahmen). Wirtschafts-\nkammer fragen, vorher\nnicht anfangen.", URL="docs/AustrianLawLean/GewO/DiagrammGewerbe.html#AustrianLawLean.GewO.DiagrammGewerbe.bild3", tooltip="Offen: Eigene Gesetze. Personen brauchen eine Konzession, Güter oft (Ausnahmen). Wirtschafts- kammer fragen, vorher nicht anfangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147505/NOR40147505.html", fillcolor="#d0d0d0", peripheries=2];
+  "bescheid" [label="Erst anfangen, wenn der\nBescheid rechtskräftig ist.\nVermittlung und Reisen:\nauch die Eintragung abwarten.", URL="docs/AustrianLawLean/GewO/Anmeldung339.html#AustrianLawLean.GewO.Anmeldung339.darfBeginnen", tooltip="Erst anfangen, wenn der Bescheid rechtskräftig ist. Vermittlung und Reisen: auch die Eintragung abwarten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40084840/NOR40084840.html", fillcolor="#d0d0d0", peripheries=2];
+  "eintragung" [label="Erst anfangen, wenn die\nTätigkeit im Gewerberegister\neingetragen ist.\nVersicherung nötig.", URL="docs/AustrianLawLean/GewO/Anmeldung339.html#AustrianLawLean.GewO.Anmeldung339.darfBeginnen", tooltip="Erst anfangen, wenn die Tätigkeit im Gewerberegister eingetragen ist. Versicherung nötig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272180/NOR40272180.html", fillcolor="#d0d0d0", peripheries=2];
+  "anfangen" [label="Anfangen, wenn alle Voraus-\nsetzungen wirklich erfüllt\nsind und Anmeldung samt\nNachweisen eingelangt ist.\nFehlt etwas: Untersagung,\nStrafe möglich. Lokal oder\nWerkstatt: erst Betriebs-\nanlage prüfen.", URL="docs/AustrianLawLean/GewO/Anmeldung339.html#AustrianLawLean.GewO.Anmeldung339.tagDerAnmeldung", tooltip="Anfangen, wenn alle Voraus- setzungen wirklich erfüllt sind und Anmeldung samt Nachweisen eingelangt ist. Fehlt etwas: Untersagung, Strafe möglich. Lokal oder Werkstatt: erst Betriebs- anlage prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272180/NOR40272180.html", fillcolor="#d0d0d0", peripheries=2];
+  "befaeh-offen" [label="Noch nicht anfangen:\nBefähigung feststellen lassen\noder Geschäftsführer\nanstellen (mindestens halbe\nArbeitszeit, voll versichert;\nbei manchen Gewerben mit\nGenehmigung). Nicht bei\nRauchfangkehrern.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.befaehigungsnachweis", tooltip="Noch nicht anfangen: Befähigung feststellen lassen oder Geschäftsführer anstellen (mindestens halbe Arbeitszeit, voll versichert; bei manchen Gewerben mit Genehmigung). Nicht bei Rauchfangkehrern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40224716/NOR40224716.html", fillcolor="#d0d0d0", peripheries=2];
+  "liste-offen" [label="Offen: Wirtschaftskammer\noder Behörde fragen. Bis\ndahin nicht anfangen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Offen: Wirtschaftskammer oder Behörde fragen. Bis dahin nicht anfangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194282/NOR40194282.html", fillcolor="#d0d0d0", peripheries=2];
+  "auto" -> "fahrten" [label="ja"];
+  "auto" -> "liste" [label="nein"];
+  "liste" -> "nachweis" [label="ja"];
+  "nachweis" -> "p95" [label="ja"];
+  "p95" -> "bescheid" [label="ja"];
+  "p95" -> "vermittlung" [label="nein"];
+  "vermittlung" -> "eintragung" [label="ja"];
+  "vermittlung" -> "anfangen" [label="nein"];
+  "nachweis" -> "befaeh-offen" [label="nein"];
+  "liste" -> "anfangen" [label="nein"];
+  "liste" -> "liste-offen" [label="unklar"];
+  "auto" -> "fahrten" [label="unklar"];
+}

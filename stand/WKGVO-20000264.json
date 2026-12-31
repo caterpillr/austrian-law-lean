@@ -1,0 +1,142 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000264",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/20 Jugendschutz und Jugendwohlfahrt, Kindertagesheimwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40009913",
+      "hash": "sha256:c45b792a32aaf2c96bf852b8ce2072efe81744faa839cf1b346985ab65678f5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Verordnung.lean"
+      ],
+      "historisch": [
+        "LWI40004984"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40016665",
+      "hash": "sha256:e60e4560503713f1e1e257ecc89ad50098e931a10b7115951717671f7c3eac50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Verordnung.lean"
+      ],
+      "historisch": [
+        "LWI40004985"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40015730",
+      "hash": "sha256:33ab0d767dc3ffcb6f17858c02cf5bc0a05b1d0d6c48e39e4f1662f9afc132ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40009915",
+      "hash": "sha256:4e6634ef1d0858a204de2d5312919e868984446a240f1e8c114ebf4c055c9d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Raeume.lean"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40004987",
+      "hash": "sha256:f76d010238321ac61eb13e81a271566683eb47243f4c3be55f38e0cdb1d3f7ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Raeume.lean"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40009917",
+      "hash": "sha256:5432484a2be26de1027589e2609adc19681d6b8c5cb5c282bdd0c267e712fc53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Raeume.lean"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40009918",
+      "hash": "sha256:62f8d847e5e1c6d16a684b607d9faa3e64d7818f401cf7de2e8a39c196738ec4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Raeume.lean"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40009919",
+      "hash": "sha256:f7e624f65c0c61df8de487cbfe488a7fc9ce69e02ee87ac0ab0710a3040142cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Raeume.lean"
+      ]
+    },
+    {
+      "kurz": "WKGVO",
+      "land": "Wien",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40009921",
+      "hash": "sha256:c4f813b221247529d6a0f1a4623f11e5219bdd686b50ab09acd5adb5d7e5e45c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Raeume.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+digraph "Unfall am Weg oder in der Pause: War es ein Arbeitsunfall?\nUnsicher? Melden Sie den Unfall trotzdem sofort." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unfall am Weg oder in der Pause: War es ein Arbeitsunfall?\nUnsicher? Melden Sie den Unfall trotzdem sofort."; labelloc=t; fontname="Helvetica";
+  "unterwegs" [label="Waren Sie am Weg oder in der Pause?", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.wegGeschuetzt", tooltip="Waren Sie am Weg oder in der Pause?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#dbe9f7"];
+  "weg" [label="Welcher Weg war es?", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.wegGeschuetzt", tooltip="Welcher Weg war es?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#f2f2f2"];
+  "arzt" [label="Haben Sie der Firma den Arztbesuch\nvor dem Weg gesagt?", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.sondertatbestand", tooltip="Haben Sie der Firma den Arztbesuch vor dem Weg gesagt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#f2f2f2"];
+  "pause" [label="Wo waren Sie in der Pause?", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.sondertatbestand", tooltip="Wo waren Sie in der Pause?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#f2f2f2"];
+  "au" [label="Meist Arbeitsunfall. Nicht, wenn Alkohol\nder wesentliche Grund war; nach längerer\nprivater Pause am Weg prüfen lassen.\nSofort Arbeitgeber und Arzt sagen.\nIm dritten Bild: Was steht mir zu?", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.arbeitsunfall", tooltip="Meist Arbeitsunfall. Nicht, wenn Alkohol der wesentliche Grund war; nach längerer privater Pause am Weg prüfen lassen. Sofort Arbeitgeber und Arzt sagen. Im dritten Bild: Was steht mir zu?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#d0d0d0", peripheries=2];
+  "weg-privat" [label="Auf dem privaten Umweg meist kein\nSchutz. Ausnahmen: Arzt, Bank zum\nAbheben des Lohns, Fahrgemeinschaft.\nBei Zweifel trotzdem melden.", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.privates_wegstueck_ungeschuetzt", tooltip="Auf dem privaten Umweg meist kein Schutz. Ausnahmen: Arzt, Bank zum Abheben des Lohns, Fahrgemeinschaft. Bei Zweifel trotzdem melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#d0d0d0", peripheries=2];
+  "arzt-nein" [label="Meist kein Schutz. Ausnahme: Die\nUntersuchung ist vorgeschrieben oder\nvon Versicherung oder Firma angeordnet.\nBei Zweifel trotzdem melden.", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.sondertatbestand", tooltip="Meist kein Schutz. Ausnahme: Die Untersuchung ist vorgeschrieben oder von Versicherung oder Firma angeordnet. Bei Zweifel trotzdem melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Melden Sie den Unfall sofort\n(Firma, Arzt) und stellen Sie den\nAntrag bei der Unfallversicherung\n(AUVA). Arbeiterkammer fragen.", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.arbeitsunfall", tooltip="Offen: Melden Sie den Unfall sofort (Firma, Arzt) und stellen Sie den Antrag bei der Unfallversicherung (AUVA). Arbeiterkammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#d0d0d0", peripheries=2];
+  "pause-nein" [label="Meist kein Arbeitsunfall: Nur der Weg\n(auch heim) und das Essen nahe der\nArbeit zählen.\nMelden Sie ihn trotzdem.", URL="docs/AustrianLawLean/ASVG/Arbeitsunfall.html#AustrianLawLean.ASVG.Arbeitsunfall.sondertatbestand", tooltip="Meist kein Arbeitsunfall: Nur der Weg (auch heim) und das Essen nahe der Arbeit zählen. Melden Sie ihn trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264390/NOR40264390.html", fillcolor="#d0d0d0", peripheries=2];
+  "unterwegs" -> "weg" [label="am Weg"];
+  "weg" -> "au" [label="Weg zur oder\nvon der Arbeit\n(auch Kind mit\nAufsicht\nbringen)"];
+  "weg" -> "weg-privat" [label="privater\nUmweg"];
+  "weg" -> "arzt" [label="Weg zum\nArzt"];
+  "arzt" -> "au" [label="ja"];
+  "arzt" -> "arzt-nein" [label="nein"];
+  "weg" -> "offen" [label="weiß nicht,\ngemischt"];
+  "unterwegs" -> "pause" [label="in der\nPause"];
+  "pause" -> "au" [label="Weg zum\nEssen nahe\noder heim"];
+  "pause" -> "au" [label="beim Essen\nnahe der\nArbeit"];
+  "pause" -> "pause-nein" [label="beim Essen\nzu Hause"];
+  "pause" -> "pause-nein" [label="weiter weg,\nnicht zu\nHause"];
+  "pause" -> "offen" [label="weiß nicht"];
+  "unterwegs" -> "offen" [label="weiß nicht"];
+}

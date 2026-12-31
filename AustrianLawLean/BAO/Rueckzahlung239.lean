@@ -13,6 +13,14 @@ als nicht a) eine Rückzahlung oder ein Ausgleich gemäß Abs. 1 erfolgt ist, b)
 Ausgleich im Wege der Veranlagung zu erfolgen hat oder im Fall eines Antrages auf Veranlagung zu erfolgen hätte. Der Antrag kann bis zum
 Ablauf des fünften Kalenderjahres, das auf das Jahr der Einbehaltung folgt, gestellt werden.“
 
+**§ 239 Abs 2 ab 1. Jänner 2028** (BGBl. I Nr. 129/2026 Art 13 Z 19; § 323 Abs 94): *Die Rückzahlung hat durch Überweisung auf ein
+Zahlungskonto (§ 4 Z 12 ZaDiG 2018) bei einem in- oder ausländischen Kreditinstitut zu erfolgen. Dies gilt nicht für Rückzahlungen an
+einen Verbraucher im Sinne des § 2 Z 1 des Verbraucherzahlungskontogesetzes – VZKG, BGBl. I Nr. 35/2016, wenn dieser über kein in- oder
+ausländisches Zahlungskonto verfügt, und 1. ihm kein Recht auf Zugang zu einem Zahlungskonto mit grundlegenden Funktionen gemäß Art. 16
+der Richtlinie 2014/92/EU […] zusteht oder 2. die in Z 1 genannte Richtlinie auf ihn nicht anzuwenden ist. Das Vorliegen dieser
+Tatbestände ist der Abgabenbehörde im Rahmen des Rückzahlungsantrags mitzuteilen.* Die Stelle ist in RIS noch nicht konsolidiert; der
+Wortlaut stammt aus dem Bundesgesetzblatt (`rueckzahlungsweg`).
+
 ## Was das Modul rechnet
 
 Rückzahlung von Guthaben (`mindestRueckzahlbar`), Verbot bei ungerechtfertigter Bereicherung (`bereicherungssperre`), Rückzahlung einbehaltener
@@ -251,5 +259,34 @@ example : rueckzahlungZwangsweise true true 500 = 500 ∧ rueckzahlungZwangsweis
 /-- Ein Jahr ab Bekanntgabe am 10. März 2026. -/
 example : antragNachBescheid48Ende kalender2026 ⟨2026, 3, 10⟩ = tagNr 2027 3 10 := by
   decide +kernel
+
+/-! ## Weg der Rückzahlung ab 2028 (§ 239 Abs 2 neu) -/
+
+/-- Wie zurückgezahlt werden muss. -/
+inductive Rueckzahlungsweg where
+  /-- Nur durch Überweisung auf ein Zahlungskonto. -/
+  | ueberweisung
+  /-- Die Ausnahme greift: Die Überweisungspflicht gilt nicht; welcher Weg dann gilt, sagt der Absatz nicht. -/
+  | ohneUeberweisungspflicht
+  /-- § 239 Abs 2 gilt noch nicht. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 239 Abs 2 (ab 1. Jänner 2028, § 323 Abs 94): Rückzahlung durch Überweisung auf ein Zahlungskonto, außer an einen
+    Verbraucher ohne Zahlungskonto, dem kein Recht auf ein Basiskonto zusteht oder auf den die Zahlungskonten-Richtlinie
+    nicht anzuwenden ist. Er muss das im Antrag mitteilen. -/
+def rueckzahlungsweg (tag : Datum) (verbraucher hatZahlungskonto rechtAufBasiskonto richtlinieAnwendbar : Bool) :
+    Rueckzahlungsweg :=
+  if Datum.lt tag ⟨2028, 1, 1⟩ then .nichtGeregelt
+  else if verbraucher && !hatZahlungskonto && (!rechtAufBasiskonto || !richtlinieAnwendbar) then .ohneUeberweisungspflicht
+  else .ueberweisung
+
+theorem rueckzahlungsweg_beispiele :
+    rueckzahlungsweg ⟨2027, 12, 31⟩ true true true true = .nichtGeregelt ∧
+    rueckzahlungsweg ⟨2028, 1, 1⟩ true true true true = .ueberweisung ∧
+    rueckzahlungsweg ⟨2028, 1, 1⟩ true false true true = .ueberweisung ∧
+    rueckzahlungsweg ⟨2028, 1, 1⟩ true false false true = .ohneUeberweisungspflicht ∧
+    rueckzahlungsweg ⟨2028, 1, 1⟩ true false true false = .ohneUeberweisungspflicht ∧
+    rueckzahlungsweg ⟨2028, 1, 1⟩ false false false false = .ueberweisung := by decide
 
 end AustrianLawLean.BAO.Rueckzahlung239

@@ -27,7 +27,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/PsychThG/Berechtigung.lean"
+        "AustrianLawLean/PsychThG/Berechtigung.lean",
+        "AustrianLawLean/PsychThG/Strafen.lean"
       ]
     },
     {
@@ -54,6 +55,7 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/PsychThG/Berechtigung.lean",
+        "AustrianLawLean/PsychThG/Berufssitz.lean",
         "AustrianLawLean/PsychThG/Eintragung.lean"
       ]
     },
@@ -68,7 +70,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/PsychThG/AusbildungUebergang.lean",
-        "AustrianLawLean/PsychThG/Berechtigung.lean"
+        "AustrianLawLean/PsychThG/Berechtigung.lean",
+        "AustrianLawLean/PsychThG/Strafen.lean"
       ]
     },
     {
@@ -81,10 +84,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean",
         "AustrianLawLean/PsychThG/Ausbildung.lean",
         "AustrianLawLean/PsychThG/AusbildungUebergang.lean",
         "AustrianLawLean/PsychThG/Berechtigung.lean",
-        "AustrianLawLean/PsychThG/Eintragung.lean"
+        "AustrianLawLean/PsychThG/Berufssitz.lean",
+        "AustrianLawLean/PsychThG/Dienstleistung.lean",
+        "AustrianLawLean/PsychThG/Eintragung.lean",
+        "AustrianLawLean/PsychThG/Strafen.lean"
       ]
     },
     {
@@ -191,6 +198,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean",
         "AustrianLawLean/PsychThG/Pflichten.lean"
       ]
     },
@@ -299,7 +307,8 @@
       "dateien": [
         "AustrianLawLean/PsychThG/Ausbildung.lean",
         "AustrianLawLean/PsychThG/Einwilligung.lean",
-        "AustrianLawLean/PsychThG/Entbindung.lean"
+        "AustrianLawLean/PsychThG/Entbindung.lean",
+        "AustrianLawLean/PsychThG/Strafen.lean"
       ]
     },
     {
@@ -471,6 +480,188 @@
         "AustrianLawLean/PsychThG/Einwilligung.lean",
         "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40261819",
+      "hash": "sha256:fdc5a122217cdcdf7a6bdbbed015ba51d0e140ff3d704c598f91ca63b33a1bc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40261820",
+      "hash": "sha256:40600e3cbacb11219e678296329e4f50802b43e69ae1e620d79a44df2f47088e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40261808",
+      "hash": "sha256:d7b5cb7558a83c35067e45da78d15a096fdfc3330d9eabd9460d7fb849e1fe96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40261809",
+      "hash": "sha256:fd8ccccf71f176ef37dce330552cd434f39e38fb54ed58d864548942bb1682e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40261810",
+      "hash": "sha256:0ddc64e3e61ddf585d001dadccb2d83a3e829fda32e956cc26c65de623ab0e52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40261805",
+      "hash": "sha256:606bd4dd880f9870208f2cc64c1ba1a55844c78790cdf97a1f71f247e1a44d02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40261807",
+      "hash": "sha256:3b6e78750415ff96bf00d960f04f07b3e7a3c8d7a8b8989afa935b8952767904",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40261799",
+      "hash": "sha256:39dd0da9a83e7354fa868b6fcdedad4420cf1791f0d462c2befbce5f02a7f90a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40261800",
+      "hash": "sha256:e80e4352ee0ff974a5b5a8c184f50907203d2c6022a2f7e589e1d6c3c9dc4e0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40261801",
+      "hash": "sha256:a3ed48470c51eece8cabd6fdb0339fceac4e846c897b9af92a5ca3d410808ee8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40261802",
+      "hash": "sha256:9c5fca3da505d3e1be0afc4c432b9c3eda289cfe8a59844635a4cce34fe02ae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40261803",
+      "hash": "sha256:d9666410f8c649461a088a0e362995e21f0c39ca9d68c3f95f17fe92f14f02ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40261804",
+      "hash": "sha256:4d8bd160781f2917b03dd0c0998daa1be323bd29e0268e84a73a8e28c1815c04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40261806",
+      "hash": "sha256:f43e30deb6aee0bb2fc601b91f35c4e7f39cbfeff7706b4e73d5f236d70aff69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -512,6 +703,102 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PsychThG/Entbindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §55",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berufssitz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Anerkennung.lean"
       ]
     }
   ]

@@ -1,0 +1,26 @@
+digraph "Befristet gemietet: früher ausziehen" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Befristet gemietet: früher ausziehen"; labelloc=t; fontname="Helvetica";
+  "gbv" [label="Genossenschafts- oder\ngemeinnützige Wohnung? (Dann\ngilt der Kündigungsschutz auch\nim kleinen Haus.)", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Genossenschafts- oder gemeinnützige Wohnung? (Dann gilt der Kündigungsschutz auch im kleinen Haus.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244831/NOR40244831.html", fillcolor="#dbe9f7"];
+  "wirk" [label="Ist die Befristung sicher\nwirksam? (Bild 1 und 2)", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.giltAlsUnbefristet", tooltip="Ist die Befristung sicher wirksam? (Bild 1 und 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "still" [label="Läuft der Vertrag schon ohne\nneuen Vertrag weiter? (Bild 3)", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Läuft der Vertrag schon ohne neuen Vertrag weiter? (Bild 3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "unwirk" [label="Ist sie sicher unwirksam?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.giltAlsUnbefristet", tooltip="Ist sie sicher unwirksam?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "ausnahme" [label="Ausnahme vom Mietrecht?\n(Dienst-, Hotel-, Heim-,\nErholungs-Zweitwohnung,\nberufliche Zweitwohnung bis\n6 Monate laut Vertrag; ab\n2002 auch sozialpädagogisch\nbetreutes Wohnen oder Haus\nmit höchstens 2 Wohnungen\noder Lokalen; spätere\nDachausbauten zählen nicht)", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Ausnahme vom Mietrecht? (Dienst-, Hotel-, Heim-, Erholungs-Zweitwohnung, berufliche Zweitwohnung bis 6 Monate laut Vertrag; ab 2002 auch sozialpädagogisch betreutes Wohnen oder Haus mit höchstens 2 Wohnungen oder Lokalen; spätere Dachausbauten zählen nicht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105099/NOR40105099.html", fillcolor="#f2f2f2"];
+  "f-jeder" [label="Sie können jederzeit kündigen:\nschriftlich oder bei Gericht,\ndrei Monate zum Monatsletzten.\nNachweis des Zugangs sichern.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Sie können jederzeit kündigen: schriftlich oder bei Gericht, drei Monate zum Monatsletzten. Nachweis des Zugangs sichern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-weiter" [label="Weiter mit Bild 4b: Seit wann\nmieten Sie?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Weiter mit Bild 4b: Seit wann mieten Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-unwirk" [label="Vor dem vereinbarten Ende\nkönnen Sie in der Regel nicht\nordentlich kündigen, außer der\nVertrag erlaubt es. Danach wie\nbei unbefristet. Bei\nunbrauchbarer Wohnung gibt es\nandere Wege: beraten lassen.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.giltAlsUnbefristet", tooltip="Vor dem vereinbarten Ende können Sie in der Regel nicht ordentlich kündigen, außer der Vertrag erlaubt es. Danach wie bei unbefristet. Bei unbrauchbarer Wohnung gibt es andere Wege: beraten lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-offen" [label="Offen: Kündigen Sie\nschriftlich, mit Nachweis. Ob\nund ab wann das wirkt, klären\ndie Bilder 1 und 2.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Offen: Kündigen Sie schriftlich, mit Nachweis. Ob und ab wann das wirkt, klären die Bilder 1 und 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-aus" [label="Offen: Außerhalb des\nMietrechtsgesetzes gilt Ihr\nVertrag. Prüfen Sie, ob er\neine frühere Kündigung\nerlaubt.", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Offen: Außerhalb des Mietrechtsgesetzes gilt Ihr Vertrag. Prüfen Sie, ob er eine frühere Kündigung erlaubt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105099/NOR40105099.html", fillcolor="#d0d0d0", peripheries=2];
+  "gbv" -> "wirk" [label="ja"];
+  "wirk" -> "still" [label="ja"];
+  "still" -> "f-jeder" [label="ja"];
+  "still" -> "f-weiter" [label="nein oder\nweiß nicht"];
+  "wirk" -> "unwirk" [label="nein oder\nweiß nicht"];
+  "unwirk" -> "f-unwirk" [label="ja"];
+  "unwirk" -> "f-offen" [label="nein oder\nweiß nicht"];
+  "gbv" -> "ausnahme" [label="nein oder\nweiß nicht"];
+  "ausnahme" -> "wirk" [label="sicher nein"];
+  "ausnahme" -> "f-aus" [label="ja oder\nweiß nicht"];
+}

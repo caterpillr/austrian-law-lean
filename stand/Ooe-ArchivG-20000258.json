@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000258",
+  "indizes": [
+    "28 Statistik und Datenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. ArchivG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40026192",
+      "hash": "sha256:4f48f0e0c1593e5706a0a465ee4c58890c3a6a745fdf593a75921086175ef598",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OOeAG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. ArchivG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40026193",
+      "hash": "sha256:ae526b60824280897f801ce8e28059d84f6bdd583dab312dab4fe097f45404f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OOeAG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. ArchivG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40026194",
+      "hash": "sha256:cfae0fdc6f482388c411a5ed280f709865f70becaa86aaa8c5f796a54f858478",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OOeAG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

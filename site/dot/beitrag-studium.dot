@@ -1,0 +1,18 @@
+digraph "Bild 1a: Welches Studium?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1a: Welches Studium?"; labelloc=t; fontname="Helvetica";
+  "uni" [label="Studieren Sie an einer\nöffentlichen Universität\n(nicht FH, PH oder\nPrivatuniversität)?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Studieren Sie an einer öffentlichen Universität (nicht FH, PH oder Privatuniversität)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#dbe9f7"];
+  "ord" [label="Ordentliches Studium\n(Bachelor, Master, Diplom,\nDoktorat, Erweiterung)?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Ordentliches Studium (Bachelor, Master, Diplom, Doktorat, Erweiterung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#f2f2f2"];
+  "k-weiter2" [label="Weiter mit Bild 2a.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Weiter mit Bild 2a.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter1b" [label="Weiter mit Bild 1b.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Weiter mit Bild 1b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-art-offen" [label="Offen: Fragen Sie die\nStudienabteilung, wie Sie\nzugelassen sind. Zahlen Sie,\nwas vorgeschrieben ist.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Offen: Fragen Sie die Studienabteilung, wie Sie zugelassen sind. Zahlen Sie, was vorgeschrieben ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-nicht-uni" [label="Nicht in diesem Baum: FH,\nPH und Privatuniversität\nhaben eigene Regeln.\nFragen Sie dort.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Nicht in diesem Baum: FH, PH und Privatuniversität haben eigene Regeln. Fragen Sie dort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "uni" -> "ord" [label="ja"];
+  "ord" -> "k-weiter2" [label="ja"];
+  "ord" -> "k-weiter1b" [label="nein"];
+  "ord" -> "k-art-offen" [label="unklar"];
+  "uni" -> "k-nicht-uni" [label="nein"];
+  "uni" -> "k-art-offen" [label="unklar"];
+}

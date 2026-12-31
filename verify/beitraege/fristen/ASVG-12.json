@@ -1,0 +1,4 @@
+{"modul": "AustrianLawLean/Alltagsfristen/ASVG12.lean",
+ "ab_wann": {"eintrittEreignis": "Entstehen des Anspruchs", "leistungOderAufwand": "Inanspruchnahme der Leistung",
+             "ablaufBeitragsmonat": "Ablauf des Beschäftigungsmonats", "arbeitsunfall": "Eintritt des Versicherungsfalls"},
+ "zeilen": [{"summe": "e0652559a8", "id": "kvLeistung"}, {"summe": "31b6314263", "id": "kostenerstattung"}, {"summe": "4a2a00d2d6", "id": "pensionsrate"}, {"summe": "1b53160e53", "id": "dienstleistungsscheck"}, {"summe": "6b53a5b315", "id": "unfallantrag"}]}

@@ -92,9 +92,6 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 * @nicht-modelliert 20012578/p50/abs4: Meldepflicht der Versicherer.
 * @nicht-modelliert 20012578/p50/abs5: Nachweis auf Verlangen der Behörde.
 * @nicht-modelliert 20012578/p50/abs6: Auskunft an Patientinnen.
-* @nicht-modelliert 20012578/p52/abs2: Fiktion der Beendigung.
-* @nicht-modelliert 20012578/p52/abs3: Streichung und Aufbewahrung der Daten.
-* @nicht-modelliert 20012578/p52/abs4: Tod: Streichung.
 * @nicht-modelliert 20012578/p52/abs5: Wahrnehmung von Amts wegen.
 * @nicht-modelliert 20012578/p53/abs3: Wiederausübung nach Meldung der Rücknahme oder nach Ablauf des Verzichts.
 * @nicht-modelliert 20012578/p53/abs4: Verbot der Berufsausübung während einer Maßnahme.

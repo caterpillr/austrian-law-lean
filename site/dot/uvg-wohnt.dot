@@ -1,0 +1,21 @@
+digraph "Unterhaltsvorschuss: Wo lebt das Kind?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unterhaltsvorschuss: Wo lebt das Kind?"; labelloc=t; fontname="Helvetica";
+  "heim" [label="Lebt es durch Sozial-\nhilfe oder volle\nErziehung in Pflege\noder Heim?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.fremdunterbringung_nie", tooltip="Lebt es durch Sozial- hilfe oder volle Erziehung in Pflege oder Heim?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#dbe9f7"];
+  "inl" [label="Lebt das Kind\ngewöhnlich in\nÖsterreich?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Lebt das Kind gewöhnlich in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#f2f2f2"];
+  "st" [label="Österreichisch,\nstaatenlos oder Asyl/\nsubsidiärer Schutz?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Österreichisch, staatenlos oder Asyl/ subsidiärer Schutz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#f2f2f2"];
+  "u-fremd" [label="Solange es so ist,\nkein Vorschuss.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.fremdunterbringung_nie", tooltip="Solange es so ist, kein Vorschuss.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-weiter" [label="Grundsätzlich möglich.\nWeiter mit Bild 3.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Grundsätzlich möglich. Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-staat" [label="Offen: Für EU-Bürger\nund andere kann anderes\ngelten. Fragen und\nAntrag stellen.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Offen: Für EU-Bürger und andere kann anderes gelten. Fragen und Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-offen" [label="Offen: Jugendhilfe oder\nGericht fragen. Antrag\nstellen: gilt erst ab\nseinem Monat.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.gewaehrungsmonate", tooltip="Offen: Jugendhilfe oder Gericht fragen. Antrag stellen: gilt erst ab seinem Monat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-ausl" [label="Offen: Ausnahme etwa\nbei Auslandsdienst.\nGericht oder Jugend-\nhilfe fragen.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.anspruchsberechtigt", tooltip="Offen: Ausnahme etwa bei Auslandsdienst. Gericht oder Jugend- hilfe fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html", fillcolor="#d0d0d0", peripheries=2];
+  "heim" -> "u-fremd" [label="ja"];
+  "heim" -> "inl" [label="nein"];
+  "inl" -> "st" [label="ja"];
+  "st" -> "u-weiter" [label="ja"];
+  "st" -> "u-staat" [label="nein"];
+  "st" -> "u-offen" [label="unklar"];
+  "inl" -> "u-ausl" [label="nein"];
+}

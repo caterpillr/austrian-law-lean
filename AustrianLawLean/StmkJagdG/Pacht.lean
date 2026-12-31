@@ -59,10 +59,9 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Stmk 1986 §15“ (7 Tr
 
 ## Nicht modelliert
 
-* § 15 Abs 8 (Änderungen einer Jagdgesellschaft während der Pachtzeit): Die Auswechslung von Mitgliedern braucht Zustimmung des
-  Gemeinderates und Genehmigung der Bezirksverwaltungsbehörde, „widrigenfalls das Pachtverhältnis erlischt“.
-* § 15 Abs 3, 4 und 7 (Ausschluss durch die Behörde, Gesellschaftsvertrag), § 15 Abs 6 (Gemeinden und juristische Personen mit
-  Jagdverwalter), § 23 Abs 1 Sätze 1 bis 3 und Abs 2 (Bestellung von Amts wegen, Aufwandersatz), § 24 Abs 1 (Interesse der
+* § 15 Abs 3, 4 (Ausschluss durch die Behörde), § 15 Abs 7 Sätze 1 bis 3 (Gesellschaftsvertrag); § 15 Abs 6, 7 (Haftung) und 8
+  sowie § 23 Abs 1 Satz 2 und Abs 2 stehen in `StmkJagdG.Pachtbindung`; § 23 Abs 1 Sätze 1 und 3 (Verwaltung, Abberufung),
+  § 24 Abs 1 (Interesse der
   Grundeigentümer als Voraussetzung: Sache des Aufrufers), Abs 3 Sätze 2 ff (Verfahren des Pächtervorschlags, Frist siehe
   `vorschlagImFenster`), Abs 5 und 6 (Gegenvorschlag, Genehmigung).
 

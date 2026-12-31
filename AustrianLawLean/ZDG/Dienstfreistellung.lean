@@ -1,16 +1,19 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Dienstfreistellung, Krankheit und vorzeitige Entlassung (§§ 15 Abs 2 Z 3, 16 Abs 3 und 4, 19a, 23a, 23b, 23c Abs 2 ZDG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 15 (`NOR40263252`), § 16 (`NOR40122083`),
-§ 19a (`NOR40211682`), § 23a (`NOR40263254`), § 23b (`NOR40122089`), § 23c (`NOR40263255`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 15 (`NOR40263252`), § 16 (`NOR40122083`),
+§ 19a (`NOR40211682`), § 23a (`NOR40282461`), § 23b (`NOR40122089`), § 23c (`NOR40282462`). Zum Vergleich: §§ 23a und 23c in der bis 28. Dezember 2026 geltenden Fassung
+(`NOR40263254`, `NOR40263255`).
 
 Zitate:
 * **§ 23a Abs 2 ZDG:** „Das Ausmaß der Freistellung beträgt zwei Wochen oder zwölf Arbeitstage, bei einer Fünftagewoche zehn Arbeitstage. Im
   Falle einer Dienstzeit von acht Monaten (§ 1 Abs. 5 Z 3) gebührt die Freistellung im halben Ausmaß.“ **Abs 3 Satz 2:** „Der
-  Zivildienstleistende hat Anspruch, die Hälfte der Freistellung ungeteilt zu verbrauchen.“ **Abs 4:** „Kommt eine Vereinbarung gemäß Abs. 3
+  Zivildienstleistende hat Anspruch, die Hälfte der Freistellung ungeteilt zu verbrauchen.“ **Satz 3** (seit 29. Dezember 2026):
+  „Freistellungstage können auch in Halbtage geteilt und verbraucht werden.“ **Abs 4:** „Kommt eine Vereinbarung gemäß Abs. 3
   nicht zustande, so gebührt dem Zivildienstleistenden die Hälfte der Dienstfreistellung zu Beginn des siebenten Monats und der Rest am Ende
   des letzten Monats seiner Dienstleistung.“ **Abs 4a:** „Aus beruflichen Gründen oder aus Gründen der Ausbildung ist dem
   Zivildienstleistenden unbeschadet des Anspruches nach Abs. 1 eine Dienstfreistellung im Ausmaß von bis zu zwei Tagen, die auch stundenweise
@@ -88,6 +91,11 @@ gibt.
 
 Abgefragt beim VwGH (nur Rechtssätze): „ZDG 1986 §15“ (14 Treffer), „§19a“ (20), „§23a“ (0), „§23c“ (10).
 
+## Spannungen
+
+* § 15 Abs 2 Z 4 nennt weiter den „Amts- oder Vertrauensarzt der Einrichtung“; § 23c Abs 2 Z 3 und Abs 3 sprechen seit BGBl. I Nr. 126/2026
+  vom Arzt, den die Einrichtung bekannt gegeben hat. Das Modell liest beide als dieselbe Untersuchung.
+
 ## Befunde
 
 * **Ohne Einigung, kein erster Teil bei kurzem Dienst (`halbeSiebenterMonat_nur_ab_sieben`).** Die Zuweisung der Hälfte „zu Beginn des
@@ -103,7 +111,7 @@ Abgefragt beim VwGH (nur Rechtssätze): „ZDG 1986 §15“ (14 Treffer), „§1
 * Die Vereinbarung über den Verbrauch (§ 23a Abs 3 Satz 1), die Ansprüche während der Freistellung und die weiteren Regeln zum Verbrauch
   nach der Geburt (§ 23a Abs 6 Satz 2 bis 4, 6 und 7; zu den Ansprüchen siehe `ZDG.Bezuege`); die Bedeutung von „Arbeitstag“ und „Werktag“ bei unregelmäßiger Dienstverteilung.
 * Die Meldepflichten im Krankheitsfall (§ 23c Abs 1, 1a, Abs 2 Z 1 und 3, Abs 3 und Abs 4 Satz 1 und 2), die Untersuchung durch
-  den Amtsarzt und die Feststellung des Entlassungszeitpunkts (§ 19a Abs 2 Satz 2 und 3), § 19a Abs 4 und 5 (Strafe siehe `ZDG.Strafen`).
+  den Amtsarzt, die Prüfung der Wehrtauglichkeit durch die Stellungskommission (§ 23c Abs 5, seit 29. Dezember 2026) und die Feststellung des Entlassungszeitpunkts (§ 19a Abs 2 Satz 2 und 3), § 19a Abs 4 und 5 (Strafe siehe `ZDG.Strafen`).
 * Der Zeitraum der Zurückstellung nach § 16 Abs 2 (Ermessen), § 15 Abs 1 und 3.
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,12 +142,15 @@ def ausmass (w : Dienstwoche) (achtMonateKommission : Bool) : Nat :=
   let voll := match w with | .sechsTage => 12 | .fuenfTage => 10
   if achtMonateKommission then voll / 2 else voll
 
-/-- § 23a Abs 3 Satz 2: So viele Arbeitstage darf der Zivildienstleistende mindestens ungeteilt verbrauchen: die Hälfte. Ist das Ausmaß
-    ungerade (fünf Tage bei Kommission und Fünftagewoche), sagt der Text nicht, wie halbe Tage zählen (`none`).
+/-- § 23a Abs 3 Satz 2 und 3: So viele **halbe** Arbeitstage darf der Zivildienstleistende mindestens ungeteilt verbrauchen: die Hälfte des
+    Ausmaßes. Seit 29. Dezember 2026 lässt Satz 3 Halbtage zu; vorher sagt der Text bei ungeradem Ausmaß (fünf Tage bei Kommission und
+    Fünftagewoche) nicht, wie halbe Tage zählen (`none`).
     @key 10005603/p23a/abs3/satz2
+    @key 10005603/p23a/abs3/satz3
     @nicht-modelliert 10005603/p23a/abs3/satz1: Gebot, eine Vereinbarung zu treffen. -/
-def ungeteilt (w : Dienstwoche) (achtMonateKommission : Bool) : Option Nat :=
-  if ausmass w achtMonateKommission % 2 = 0 then some (ausmass w achtMonateKommission / 2) else none
+def ungeteiltHalbtage (stichtag : Datum) (w : Dienstwoche) (achtMonateKommission : Bool) : Option Nat :=
+  if Datum.lt stichtag Verlaengerung.abNovelle2026 && ausmass w achtMonateKommission % 2 != 0 then none
+  else some (ausmass w achtMonateKommission)
 
 /-- § 23a Abs 4: Kommt keine Vereinbarung zustande, so gebührt die erste Hälfte zu Beginn des siebenten Monats. Endet der Dienst vorher,
     gibt es diesen Zeitpunkt nicht (`none`, nicht geregelt).
@@ -178,12 +189,12 @@ example :
     restAmLetztenMonatsende ⟨2027, 9, 1⟩ ⟨2028, 5, 31⟩ = some ⟨2028, 5, 31⟩ := by
   decide
 
-/-- Beispiele: zwölf bzw. zehn Arbeitstage, bei Kommission sechs bzw. fünf; die Hälfte von fünf ist nicht geregelt; Dienstbeginn 1. März
+/-- Beispiele: zwölf bzw. zehn Arbeitstage, bei Kommission sechs bzw. fünf; die Hälfte von fünf Tagen sind fünf Halbtage (vor dem 29. Dezember 2026 nicht geregelt); Dienstbeginn 1. März
     2027: Der siebente Monat beginnt am 1. September (auch bei Antritt am 3. März); endet der Dienst am 31. August, gibt es ihn nicht. -/
 example :
     ausmass .sechsTage false = 12 ∧ ausmass .fuenfTage false = 10 ∧ ausmass .sechsTage true = 6 ∧ ausmass .fuenfTage true = 5 ∧
-    ungeteilt .sechsTage false = some 6 ∧ ungeteilt .fuenfTage false = some 5 ∧ ungeteilt .sechsTage true = some 3 ∧
-    ungeteilt .fuenfTage true = none ∧
+    ungeteiltHalbtage ⟨2027, 3, 1⟩ .sechsTage false = some 12 ∧ ungeteiltHalbtage ⟨2027, 3, 1⟩ .fuenfTage true = some 5 ∧
+    ungeteiltHalbtage ⟨2026, 12, 28⟩ .sechsTage true = some 6 ∧ ungeteiltHalbtage ⟨2026, 12, 28⟩ .fuenfTage true = none ∧
     halbeSiebenterMonat ⟨2027, 3, 1⟩ ⟨2027, 11, 30⟩ = some ⟨2027, 9, 1⟩ ∧ halbeSiebenterMonat ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some ⟨2027, 9, 1⟩ ∧
     halbeSiebenterMonat ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = none := by
   decide +kernel
@@ -386,7 +397,8 @@ example :
     @nicht-modelliert 10005603/p23c/abs1: Anzeige- und Glaubhaftmachungspflicht.
     @nicht-modelliert 10005603/p23c/abs1a: Meldepflicht.
     @nicht-modelliert 10005603/p23c/abs2: Pflichten bei Krankheit; die Folge der verspäteten Bestätigung steht in § 15 Abs 2 Z 3 (`nichtEingerechnet`).
-    @nicht-modelliert 10005603/p23c/abs3: Befugnis des Vorgesetzten. -/
+    @nicht-modelliert 10005603/p23c/abs3: Befugnis des Vorgesetzten.
+    @nicht-modelliert 10005603/p23c/abs5: Untersuchung der Wehrtauglichkeit bei Zweifeln, Verfahren vor der Stellungskommission. -/
 def dienstNachFacharzt (tag : Datum) (untersucht unfaehigFestgestellt : Bool) : Option Bool :=
   if Datum.lt tag abGeburtsurlaub then none else some (!untersucht || !unfaehigFestgestellt)
 
@@ -474,5 +486,9 @@ example :
     verlaengerungZulaessig ⟨2027, 3, 1⟩ 14 7 true = some true ∧ verlaengerungZulaessig ⟨2027, 3, 1⟩ 14 8 true = some false ∧
     verlaengerungZulaessig ⟨2027, 3, 1⟩ 0 1 false = some false ∧ verlaengerungZulaessig ⟨2010, 10, 31⟩ 0 1 true = none := by
   decide
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : ungeteiltHalbtage ⟨2026, 12, 29⟩ .fuenfTage true = some 5 ∧
+    ungeteiltHalbtage ⟨2026, 12, 28⟩ .fuenfTage false = some 10 := by decide
 
 end AustrianLawLean.ZDG.Dienstfreistellung

@@ -1,13 +1,17 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Einkunftsarten, Einkommen und zeitliche Zuordnung (§§ 2, 15, 19, 21, 23 EStG 1988)
+# Einkunftsarten, Einkommen und zeitliche Zuordnung (§§ 2, 15, 19, 21, 22, 23 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 2 (`NOR40246516`), § 15 (`NOR40254894`), § 19 (`NOR40246107`), § 21 (`NOR40218825`), § 23 (`NOR40078674`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 2 (`NOR40246516`), § 15 (`NOR40282694`), § 19 (`NOR40246107`), § 21 (`NOR40218825`), § 23 (`NOR40078674`), § 22 (`NOR40254896`, abgerufen am 28. Dezember 2026).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 15 `NOR40254894`.
 
 Das Modul beantwortet, welche Einkunftsart vorliegt und wie das Einkommen aus den Einkünften entsteht (§ 2), was Einnahmen und geldwerte Vorteile sind (§ 15), wann sie zufließen (§ 19), was zu den Einkünften aus Land- und Forstwirtschaft (§ 21) und aus Gewerbebetrieb (§ 23) zählt. Wertungen des Gesetzes (Gewinnabsicht, gewichtiger Grund, kurze Zeit) bleiben Eingaben vom Typ `Wertung`.
 
 Zitate:
+* **§ 22 Z 1 lit a EStG 1988:**
+  * Satz 2: „Dazu zählen auch Einkünfte aus Stipendien für eine der genannten Tätigkeiten, wenn diese wirtschaftlich einen Einkommensersatz darstellen und keine Einkünfte aus nichtselbständiger Arbeit sind.“
+  * Satz 3: „Stipendien stellen keinen wirtschaftlichen Einkommensersatz dar, soweit sie jährlich insgesamt nicht höher sind als die Studienbeihilfe nach Selbsterhalt gemäß § 31 Abs. 4 des Studienförderungsgesetzes 1992.“
 * **§ 2 EStG 1988:**
   * § 2 Abs 1: „Der Einkommensteuer ist das Einkommen zugrunde zu legen, das der Steuerpflichtige innerhalb eines Kalenderjahres bezogen hat.“
   * § 2 Abs 2: „Einkommen ist der Gesamtbetrag der Einkünfte aus den im Abs. 3 aufgezählten Einkunftsarten nach Ausgleich mit Verlusten, die sich aus einzelnen Einkunftsarten ergeben, und nach Abzug der Sonderausgaben (§ 18) und außergewöhnlichen Belastungen (§§ 34 und 35) sowie des Freibetrags nach § 105.“
@@ -63,8 +67,8 @@ Zitate:
   * § 15 Abs 1 Z 3 lit a Satz 2: „Sind die Abnehmer des Arbeitgebers keine Letztverbraucher (beispielsweise Großhandel), ist der um übliche Preisnachlässe verminderte übliche Endpreis des Abgabeortes anzusetzen.“
   * § 15 Abs 1 Z 3 lit b: „Liegen die Voraussetzungen gemäß § 3 Abs. 1 Z 21 vor, ist für Mitarbeiterrabatte der geldwerte Vorteil insoweit mit null zu bemessen.“
   * § 15 Abs 3 Satz 1: „Für Zuwendungen an und von Privatstiftungen sind die Z 1 und 2 zu beachten.“
-  * § 15 Abs 3 Z 1: „Für Zuwendungen an die Privatstiftung gilt Folgendes: Die zugewendeten Wirtschaftsgüter sind mit dem Betrag anzusetzen, der für die Ermittlung von Einkünften beim Stifter im Zeitpunkt der Zuwendung maßgeblich war oder maßgeblich gewesen wäre.“
-  * § 15 Abs 3 Z 2 Satz 1: „Für Zuwendungen der Privatstiftung gilt folgendes:“
+  * § 15 Abs 3 Z 1: „Für Zuwendungen an Privatstiftungen sowie an ausländische Stiftungen oder sonstige Vermögensmassen, die jeweils mit einer nicht unter § 5 Z 6 des Körperschaftsteuergesetzes 1988 fallenden privatrechtlichen Stiftung vergleichbar sind, gilt Folgendes: Die zugewendeten Wirtschaftsgüter sind mit dem Betrag anzusetzen, der für die Ermittlung von Einkünften beim Stifter im Zeitpunkt der Zuwendung maßgeblich war oder maßgeblich gewesen wäre.“
+  * § 15 Abs 3 Z 2 Satz 1: „Für Zuwendungen von Privatstiftungen sowie von ausländischen Stiftungen oder sonstigen Vermögensmassen, die jeweils mit einer nicht unter § 5 Z 6 des Körperschaftsteuergesetzes 1988 fallenden privatrechtlichen Stiftung vergleichbar sind, gilt Folgendes:“
   * § 15 Abs 3 Z 2 lit a: „Die zugewendeten Wirtschaftsgüter und zugewendetes sonstiges Vermögen gelten bei Ermittlung der Einkünfte als angeschafft; zugewendete sonstige geldwerte Vorteile gelten als zugeflossen.“
   * § 15 Abs 3 Z 2 lit b Satz 1: „Die Zuwendungen sind mit dem Betrag anzusetzen, der für das einzelne Wirtschaftsgut, für sonstiges Vermögen oder sonstige geldwerte Vorteile im Zeitpunkt der Zuwendung hätte aufgewendet werden müssen (insbesondere fiktive Anschaffungskosten).“
   * § 15 Abs 3 Z 2 lit b Satz 2: „Die fiktiven Anschaffungskosten sind um negative Anschaffungskosten des zugewendeten Wirtschaftsgutes bzw. negative Buchwerte des zugewendeten sonstigen Vermögens zu vermindern.“
@@ -127,6 +131,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung. Offene Wortlautf
 * **Regelbeispiel genau beim Doppelten (`rendite_grenze`):** Das Gesetz sagt „mehr als das Doppelte“; genau das Doppelte erfüllt es nicht.
 * **Allein ein Steuervorteil ist kein Grund (`steuervorteil_allein_kein_grund`).**
 * **Die Voraussetzungen des § 3 Abs 1 Z 21 schlagen die Verordnung (`z21_schlaegt_verordnung`).**
+* **Stipendien über der Studienbeihilfe (§ 22 Z 1 lit a, Offenes Recht Befund 22):** „soweit“ spricht für einen Freibetrag, „insgesamt nicht höher“ kann als Freigrenze gelesen werden; der Wortlaut sagt nicht ausdrücklich, ob bei Überschreiten das ganze Stipendium oder nur der Überschuss Einkommensersatz ist (`stipendiumEinkommensersatzCent`, `stipendium_lesarten_weichen_ab_gdw`). **EStR 2000 Rz 5254c** (Register-Id `bmf-findok/estr-2000/rz-5254c`): „Für die Berechnung des nicht steuerbaren Betrags sind daher ab September jeweils die erhöhten Monatsbeträge heranzuziehen“; das spricht für den Freibetrag, ohne den Fall über der Grenze zu nennen. VwGH: Rechtssätze mit den Suchworten Stipendium und Studienbeihilfe, ein Treffer (2009/10/0106, betrifft das Studienförderungsgesetz; 28. Dezember 2026).
 
 **Annahmen:** Beträge in Cent; die Grenzen des Abs 2a (Rendite) und der Arbeitsgemeinschaft (700 000 Euro) sind als Promille bzw. Cent aus dem Gesetzestext gelesen. „Kurze Zeit“ (§ 19) ist eine Wertung und nicht auf Tage festgelegt. Mitarbeiterrabatt (§ 15 Abs 1 Z 3 lit c „insoweit“): alles oder nichts gelesen, nicht betragsmäßig geteilt. Mitunternehmer: Der Schlussteil des § 2 Abs 4 gilt für Mitunternehmer eines Gewerbebetriebes; eine freiberufliche Mitunternehmerschaft ist damit nicht gesagt (`mitunternehmerLesartSpezial` liefert dort `none`). Umgründung (§ 12 Abs 10 Strich 2) steht im Modul `Gewinnfreibetrag`. Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
@@ -136,6 +141,8 @@ Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`einkommensjahr`, `
 
 ## Nicht modelliert
 
+* @nicht-modelliert p22/t1, p22/z1/satz1, p22/z1/satz2, p22/z1/strich1, p22/z1/strich2, p22/z1/s1, p22/z1/lita/satz1, p22/z1/lita/satz2, p22/z1/litb, p22/z1/litc: § 22 ist hier nur für den Stipendiensatz (Z 1 lit a Satz 3) erfasst; die Kataloge der selbständigen Einkünfte gehören nicht zum Befund.
+* @nicht-modelliert p22/z2, p22/z3, p22/z4, p22/z5: Weitere Arten selbständiger Arbeit; außerhalb des Stipendienfalls, noch nicht modelliert.
 * @nicht-modelliert p2/abs8/satz1: Einleitungssatz zu Z 1 bis 4 (ausländische Einkünfte); die Ziffern sind einzeln zugeordnet oder begründet.
 * @nicht-modelliert p2/abs8/z1: Verweisnorm: Für ausländische Einkünfte gelten die Bestimmungen dieses Bundesgesetzes; sie hat keine eigene Rechenregel und keine Voraussetzung.
 * @nicht-modelliert p2/abs8/z2: Gewinnermittlungsart, Wirtschaftsjahr und Betriebsstätte ausländischer Betriebe richten sich nach der inländischen Gewinnermittlung (§§ 4, 5, 2 Abs 5); der Satz ordnet nur zu und hat keine Zahl oder Frist, die zu prüfen wäre.
@@ -145,6 +152,8 @@ Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`einkommensjahr`, `
 * @nicht-modelliert p15/abs3: Zuwendungen an und von Privatstiftungen: Bewertungsregeln, die auf den Ansatz beim Stifter, fiktive Anschaffungskosten und negative Buchwerte verweisen; die dafür nötigen Eingaben (Wertverlauf beim Stifter) gehören zu § 4 Abs 12 und zur Stiftungsbesteuerung außerhalb dieses Pakets.
 * @nicht-modelliert p15/abs4: Verweis auf § 4 Abs 12 (Wertansatz); § 4 steht nicht in diesem Paket, und der Satz enthält keine eigene Rechenregel.
 * @nicht-modelliert p19/abs2/satz4: Vorbehalt zugunsten der Vorschriften über die Gewinnermittlung (kein Rechenschritt, er grenzt nur den Anwendungsbereich des § 19 ab).
+
+**Änderung BGBl. I Nr. 129/2026** (§ 15 Abs 3, `NOR40282694`, seit 29. Dezember 2026): Die Zuwendungsregeln gelten auch für ausländische Stiftungen und Vermögensmassen, die mit einer nicht unter § 5 Z 6 KStG fallenden privatrechtlichen Stiftung vergleichbar sind. Sie sind weiter nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -868,6 +877,41 @@ theorem tatbestand_einzeln :
       gewerbebetriebTatbestand .ja .ja .nein .ja .nein = .nein ∧ gewerbebetriebTatbestand .ja .ja .ja .nein .nein = .nein ∧
       gewerbebetriebTatbestand .offen .ja .ja .ja .nein = .offen ∧ gewerbebetriebTatbestand .ja .offen .ja .ja .nein = .offen ∧
       gewerbebetriebTatbestand .ja .ja .offen .ja .nein = .offen ∧ gewerbebetriebTatbestand .ja .ja .ja .offen .nein = .offen := by
+  decide
+
+/-! ## § 22 Z 1 lit a: Stipendien und Studienbeihilfe nach Selbsterhalt -/
+
+/-- Wie die Grenze der Studienbeihilfe nach Selbsterhalt wirkt: als Freigrenze (bis zu ihr kein Einkommensersatz,
+    darüber das ganze Stipendium) oder als Freibetrag (nur der übersteigende Teil). -/
+inductive StipendiumGrenze where
+  | freigrenze
+  | freibetrag
+  deriving DecidableEq, Repr
+
+/-- Der Teil eines Stipendiums in Cent, der wirtschaftlich Einkommensersatz ist, nach der gewählten Lesart. Der Text
+    sagt „keinen wirtschaftlichen Einkommensersatz …, soweit sie jährlich insgesamt nicht höher sind“. Ob das
+    Stipendium sonst Einkommensersatz ist und die Befreiung nach § 3 Abs 1 Z 3 lit e sind nicht Teil der Rechnung.
+    @key p22/z1/lita/satz3 -/
+def stipendiumEinkommensersatzCent (l : StipendiumGrenze) (stipendiumCent studienbeihilfeCent : Nat) : Nat :=
+  match l with
+  | .freigrenze => if stipendiumCent ≤ studienbeihilfeCent then 0 else stipendiumCent
+  | .freibetrag => stipendiumCent - studienbeihilfeCent
+
+/-- Die Lesarten weichen genau dann ab, wenn das Stipendium die Studienbeihilfe übersteigt und diese nicht null ist. -/
+theorem stipendium_lesarten_weichen_ab_gdw (s g : Nat) :
+    stipendiumEinkommensersatzCent .freigrenze s g ≠ stipendiumEinkommensersatzCent .freibetrag s g ↔
+      g < s ∧ 0 < g := by
+  unfold stipendiumEinkommensersatzCent
+  simp only
+  split <;> omega
+
+/-- Stipendium 12 000 Euro, Studienbeihilfe 10 000 Euro: als Freigrenze 12 000, als Freibetrag 2 000 Euro; bis zur
+    Studienbeihilfe in beiden Lesarten nichts. -/
+theorem stipendium_fall :
+    stipendiumEinkommensersatzCent .freigrenze 1200000 1000000 = 1200000 ∧
+    stipendiumEinkommensersatzCent .freibetrag 1200000 1000000 = 200000 ∧
+    stipendiumEinkommensersatzCent .freigrenze 1000000 1000000 = 0 ∧
+    stipendiumEinkommensersatzCent .freibetrag 1000000 1000000 = 0 := by
   decide
 
 end AustrianLawLean.EStG.Einkunftsarten

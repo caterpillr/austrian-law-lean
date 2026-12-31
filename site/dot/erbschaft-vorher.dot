@@ -1,0 +1,11 @@
+digraph "Bild 4: Was darf ich schon tun?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4: Was darf ich schon tun?"; labelloc=t; fontname="Helvetica";
+  "v-aus" [label="Haben Sie die Erbschaft\nangetreten und Ihr\nErbrecht dabei\nnachgewiesen?", URL="docs/AustrianLawLean/ABGB/Erbantritt.html#AustrianLawLean.ABGB.Erbantritt.erwirbt", tooltip="Haben Sie die Erbschaft angetreten und Ihr Erbrecht dabei nachgewiesen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173021/NOR40173021.html", fillcolor="#dbe9f7"];
+  "verwalten" [label="Sie dürfen den Nachlass\nnutzen und verwalten,\nmit Miterben gemeinsam.\nAußergewöhnliches\nbraucht, bis alle\nerklärt haben, das\nGericht; solche Verkäufe\nauch danach. Zahlen Sie\nkeine Schulden, bevor\ndie Gläubiger aufgerufen\nwurden.", URL="docs/AustrianLawLean/ABGB/Erbantritt.html#AustrianLawLean.ABGB.Erbantritt.erwirbt", tooltip="Sie dürfen den Nachlass nutzen und verwalten, mit Miterben gemeinsam. Außergewöhnliches braucht, bis alle erklärt haben, das Gericht; solche Verkäufe auch danach. Zahlen Sie keine Schulden, bevor die Gläubiger aufgerufen wurden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173021/NOR40173021.html", fillcolor="#d0d0d0", peripheries=2];
+  "nichts" [label="Nichts an sich nehmen,\nkein Konto räumen, keine\nSchulden zahlen.\nBegräbniskosten sind\nSchulden des Nachlasses:\nSprechen Sie mit dem\nNotar, bevor Sie zahlen.\nSichern dürfen Sie.", URL="docs/AustrianLawLean/ABGB/Erbantritt.html#AustrianLawLean.ABGB.Erbantritt.erwirbt", tooltip="Nichts an sich nehmen, kein Konto räumen, keine Schulden zahlen. Begräbniskosten sind Schulden des Nachlasses: Sprechen Sie mit dem Notar, bevor Sie zahlen. Sichern dürfen Sie.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173007/NOR40173007.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-aus" -> "verwalten" [label="ja"];
+  "v-aus" -> "nichts" [label="nein oder\nweiß nicht"];
+}

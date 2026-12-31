@@ -1,7 +1,16 @@
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
+import AustrianLawLean.MMHmG.Ausbildung
+import AustrianLawLean.SbgSBG.Zulassung
+import AustrianLawLean.NOeSBG.Zulassung
+import AustrianLawLean.TirBSFG.Befugnis
+import AustrianLawLean.ASVG.WartezeitPension236
+import AustrianLawLean.ASVG.Ersatzzeiten227
+import AustrianLawLean.ASVG.Heilbehelfe137
+import AustrianLawLean.ASVG.Zahn153
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.ASGG.Laienrichter15
 import AustrianLawLean.KtnJG.Verbote
+import AustrianLawLean.KFFG.Familienzuschuss
 import AustrianLawLean.WrJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Verbote
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
@@ -35,6 +44,7 @@ import AustrianLawLean.UVG.Voraussetzungen
 import AustrianLawLean.VbgFwG.Mitglieder
 import AustrianLawLean.TirGVBG.Herabsetzung
 import AustrianLawLean.VKG.Karenz
+import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KFG.Kindersitz
@@ -54,6 +64,7 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.TirFischG.Anlagen
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgKBBG.Gruppen
@@ -85,13 +96,20 @@ import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WrJagdG.Jagdkarte
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.NOeWettG.Wettschutz
+import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ABGB.Adoption
 import AustrianLawLean.ABGB.KindEinwilligung
 import AustrianLawLean.ABGB.Rechtsfaehigkeit
 import AustrianLawLean.APflG.Ausbildungspflicht
 import AustrianLawLean.APG.Pension
+import AustrianLawLean.ASVG.HinterbliebeneUnfall214
+import AustrianLawLean.ASVG.Invaliditaet255
+import AustrianLawLean.ASVG.Bemessungsgrundlage242
+import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Kindeseigenschaft
+import AustrianLawLean.ASVG.Vorsorge132
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.FLAG.Auszahlung
@@ -154,9 +172,11 @@ import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.StKJHG.JungeErwachsene
 import AustrianLawLean.TKJHG.JungeErwachsene
 import AustrianLawLean.TMSG.Verfahren
+import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KtnSSchG.Ausbildung
 import AustrianLawLean.SbgSSchG.Ausbildung
+import AustrianLawLean.SbgSSchG.Snowboard
 import AustrianLawLean.FHG.Studienberechtigung
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.SbgLVBG.Abfertigung
@@ -164,6 +184,7 @@ import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Fahrpruefer34
 import AustrianLawLean.FSG.Mindestalter6
 import AustrianLawLean.FSG.Moped18
+import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 import AustrianLawLean.FSG.AndereDokumente32
 import AustrianLawLean.FSG.AuslaendischerFuehrerschein23
 
@@ -212,7 +233,7 @@ dann neu zu prüfen.
 
 * Alterswerte im Landesrecht außer Landtags- und Gemeindewahl, Jugendschutz, Kindergartenpflicht (alle neun Länder nur an einem
   Beispielkind, `kindergarten_alle_neun`; das allgemeine Beginnjahr nur für Niederösterreich und Oberösterreich), Feuerwehr, Jagd- und Fischerkarte, Schilehrerausbildung in Kärnten und
-  Salzburg, alte Abfertigung in Oberösterreich und Salzburg sowie die Wiener Wettregel (Höchstalter außer den Zeilen zur
+  Salzburg, alte Abfertigung in Oberösterreich und Salzburg sowie die Wettregeln in Wien, Niederösterreich und Kärnten (Höchstalter außer den Zeilen zur
   Feuerwehr in Kärnten, Oberösterreich und der Steiermark und
   Berufsjägerausbildung stehen nur in den Einzelmodulen); die Bedingungen der einzelnen Rechte neben dem Alter (sie
   stehen in den Einzelmodulen).
@@ -234,6 +255,7 @@ inductive Zeile
   | ungeboren
   | kleinkindgruppeSbg
   | karenz
+  | noeVaterKarenz
   | familienbeihilfeStufe
   | kindergartenpflicht
   | traktorMitfahren
@@ -250,6 +272,7 @@ inductive Zeile
   | religionAnhoeren
   | pflegeSpital
   | spitalSteiermarkGemeinde
+  | zuschussKaernten
   | religionNichtGegenWillen
   | fingerabdruck
   | radAllein
@@ -279,6 +302,7 @@ inductive Zeile
   | schutzUnmuendige
   | alleinflugSegel
   | treiberJagd
+  | angelteichTirol
   | verfahrenSelbst
   | mindestsicherungTirol
   | abstammungAuskunft
@@ -295,6 +319,8 @@ inductive Zeile
   | feuerwehr
   | integrationskurs
   | selbstPension
+  | heilbehelfeFrei
+  | jugendlichenuntersuchung
   | schilehrerKaernten
   | waehlenNR
   | waehlenEU
@@ -325,7 +351,9 @@ inductive Zeile
   | naechtigung
   | tierAbgabe
   | hundHalten
+  | jugendfischerausweisVbg
   | schilehrerSalzburg
+  | schilehrerTirol
   | waffeMitBewilligung
   | lehrlingFahrschule
   | l17
@@ -335,12 +363,14 @@ inductive Zeile
   | wehrpflicht
   | privatpilot
   | sozialjahr
+  | masseurAusbildung
   | kinderbetreuungTirol
   | anwaerterVbg
   | volljaehrig
   | lehrvertrag
   | eigenhaendigTestament
   | ehe
+  | zahnspange
   | waehlbarNR
   | auto
   | motorradA2
@@ -358,6 +388,9 @@ inductive Zeile
   | wanderfuehrerVbg
   | konzessionBergfuehrerVbg
   | assistenzKinderbetreuungVbg
+  | sozialbetreuungSbg
+  | sozialbetreuungNoeHeimhilfe
+  | bergsportfuehrerTirol
   | bergsportfuehrerSbg
   | lebendspende
   | sterbeverfuegung
@@ -381,11 +414,13 @@ inductive Zeile
   | hundGefaehrlich
   | bestattung
   | berufsreife
+  | sozialbetreuungNoeFach
   | motorradAVorbesitz
   | alkoholKlasseF
   | mopedGutachten
   | mopedAlkohol
   | studienberechtigungFH
+  | sozialbetreuungNoeDiplom
   | jungerErwachsenerEnde
   | lkw
   | dreiradB
@@ -409,6 +444,7 @@ inductive Zeile
   | sterilisation
   | mitversicherungEnde
   | waisenpensionEnde
+  | wartezeitSechsMonate
   | fahrpruefer
   | mediator
   | verjaehrung
@@ -419,19 +455,28 @@ inductive Zeile
   | schulbeihilfe
   | jungfamilieTirol
   | jungfamilieStmk
+  | witwenpensionBefristung
   | jungfamilieWien
   | arbeitslos39
   | ivfFrau
+  | ooeKarenzPflegeKind
+  | pensionNachkaufAb40
   | eizellenDritter
   | wehrpflichtEnde
   | arbeitslos52
   | nachtarbeitUntersuchung
   | ivfPartner
+  | haertefallInvaliditaet
+  | schwerarbeitFeststellung
+  | wartezeitSteigt
   | schwerarbeit
   | regelpensionFrauen
   | abfertigungSelbstkuendigung
+  | witweUnfallrente
+  | taetigkeitsschutz
   | korridor
   | regelpensionMaenner
+  | witwerUnfallrente
   | geschworeneEnde
   | laienrichterArbeitEnde
   | beamteRuhestand
@@ -443,9 +488,12 @@ inductive Zeile
 
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
 def alter : Zeile → Nat
+  | .ooeKarenzPflegeKind => 40
+  | .pensionNachkaufAb40 => 40
   | .ungeboren => 0
   | .kleinkindgruppeSbg => 1
   | .karenz => 2
+  | .noeVaterKarenz => 2
   | .familienbeihilfeStufe => 3
   | .kindergartenpflicht => 5
   | .traktorMitfahren => 5
@@ -462,6 +510,7 @@ def alter : Zeile → Nat
   | .religionAnhoeren => 10
   | .pflegeSpital => 10
   | .spitalSteiermarkGemeinde => 10
+  | .zuschussKaernten => 10
   | .spitalSalzburgGemeinde => 14
   | .religionNichtGegenWillen => 12
   | .fingerabdruck => 12
@@ -492,6 +541,7 @@ def alter : Zeile → Nat
   | .schutzUnmuendige => 14
   | .alleinflugSegel => 14
   | .treiberJagd => 14
+  | .angelteichTirol => 14
   | .verfahrenSelbst => 14
   | .mindestsicherungTirol => 14
   | .abstammungAuskunft => 14
@@ -537,6 +587,7 @@ def alter : Zeile → Nat
   | .tierAbgabe => 16
   | .hundHalten => 16
   | .schilehrerSalzburg => 16
+  | .schilehrerTirol => 16
   | .waffeMitBewilligung => 16
   | .lehrlingFahrschule => 16
   | .l17 => 17
@@ -546,6 +597,8 @@ def alter : Zeile → Nat
   | .wehrpflicht => 17
   | .privatpilot => 17
   | .sozialjahr => 17
+  | .masseurAusbildung => 17
+  | .jugendlichenuntersuchung => 15
   | .kinderbetreuungTirol => 17
   | .volljaehrig => 18
   | .lehrvertrag => 18
@@ -568,6 +621,11 @@ def alter : Zeile → Nat
   | .konzessionBergfuehrerVbg => 18
   | .anwaerterVbg => 17
   | .assistenzKinderbetreuungVbg => 18
+  | .sozialbetreuungSbg => 18
+  | .sozialbetreuungNoeHeimhilfe => 18
+  | .sozialbetreuungNoeFach => 19
+  | .sozialbetreuungNoeDiplom => 20
+  | .bergsportfuehrerTirol => 18
   | .bergsportfuehrerSbg => 18
   | .lebendspende => 18
   | .sterbeverfuegung => 18
@@ -615,6 +673,11 @@ def alter : Zeile → Nat
   | .sterilisation => 25
   | .mitversicherungEnde => 27
   | .waisenpensionEnde => 27
+  | .wartezeitSechsMonate => 27
+  | .wartezeitSteigt => 50
+  | .witweUnfallrente => 60
+  | .taetigkeitsschutz => 60
+  | .witwerUnfallrente => 65
   | .fahrpruefer => 27
   | .mediator => 28
   | .verjaehrung => 28
@@ -625,6 +688,7 @@ def alter : Zeile → Nat
   | .schulbeihilfe => 35
   | .jungfamilieTirol => 35
   | .jungfamilieStmk => 35
+  | .witwenpensionBefristung => 35
   | .jungfamilieWien => 40
   | .arbeitslos39 => 40
   | .ivfFrau => 40
@@ -633,8 +697,12 @@ def alter : Zeile → Nat
   | .arbeitslos52 => 50
   | .nachtarbeitUntersuchung => 50
   | .ivfPartner => 50
+  | .haertefallInvaliditaet => 50
+  | .schwerarbeitFeststellung => 50
   | .schwerarbeit => 60
   | .selbstPension => 15
+  | .heilbehelfeFrei => 15
+  | .zahnspange => 18
   | .korridor => 62
   | .regelpensionFrauen => 60
   | .abfertigungSelbstkuendigung => 60
@@ -643,6 +711,7 @@ def alter : Zeile → Nat
   | .laienrichterArbeitEnde => 65
   | .beamteRuhestand => 65
   | .reserveOoe => 65
+  | .jugendfischerausweisVbg => 16
   | .zugskommandantStmk => 65
   | .reserveKaernten => 70
   | .mopedOhneEinwilligung => 16
@@ -679,6 +748,7 @@ def beginn : Zeile → Beginn
   | .lehrlingPraxis => .achtMonateDanach
   | .reserveOoe => .jahresende
   | .reserveKaernten => .jahresende
+  | .jugendfischerausweisVbg => .jahresende
   | .ungeboren => .vorGeburt
   | .kindergartenpflicht => .september
   | .schulbeginn => .schuljahr
@@ -697,6 +767,11 @@ def beginn : Zeile → Beginn
   | .jungerErwachsenerEnde => .umGeburtstag
   | .mitversicherungEnde => .umGeburtstag
   | .waisenpensionEnde => .umGeburtstag
+  | .wartezeitSechsMonate => .umGeburtstag
+  | .wartezeitSteigt => .umGeburtstag
+  | .pensionNachkaufAb40 => .umGeburtstag
+  | .witweUnfallrente => .umGeburtstag
+  | .witwerUnfallrente => .umGeburtstag
   | .studienbeihilfe => .umGeburtstag
   | .zivildienstEnde => .umGeburtstag
   | .grundwehrdienstEnde => .umGeburtstag
@@ -716,11 +791,13 @@ def beginn : Zeile → Beginn
   | .regelpensionFrauen => .stichtag
   | .regelpensionMaenner => .stichtag
   | .karenz => .umGeburtstag
+  | .noeVaterKarenz => .umGeburtstag
   | .familienbeihilfeStufe => .monatsbeginn
   | .elternteilzeit => .umGeburtstag
   | .radKindersitz => .umGeburtstag
   | .pflegeSpital => .umGeburtstag
   | .spitalSteiermarkGemeinde => .umGeburtstag
+  | .zuschussKaernten => .monatsende
   | .spitalSalzburgGemeinde => .umGeburtstag
   | .pflegeKind => .umGeburtstag
   | .kindersitz => .umGeburtstag
@@ -747,15 +824,21 @@ def beginn : Zeile → Beginn
   | .nachtruhe => .umGeburtstag
   | .abfertigungSelbstkuendigung => .umGeburtstag
   | .unterhaltsvorschuss => .umGeburtstag
+  | .jugendlichenuntersuchung => .umGeburtstag
+  | .witwenpensionBefristung => .umGeburtstag
+  | .haertefallInvaliditaet => .umGeburtstag
+  | .schwerarbeitFeststellung => .umGeburtstag
+  | .taetigkeitsschutz => .umGeburtstag
   | _ => .geburtstag
 
 /-- Die Zeilen, die nur vom Alter abhängen. -/
 def nurAlter : Zeile → Bool
+  | .witwenpensionBefristung | .haertefallInvaliditaet | .taetigkeitsschutz | .schwerarbeitFeststellung
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss
   | .selbstPension | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .uebungsfahrt | .lehrlingPraxis
-  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg | .reserveOoe | .zugskommandantStmk | .reserveKaernten | .jungfamilieStmk => false
+  | .schilehrerTirol | .treiberJagd | .angelteichTirol | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .noeVaterKarenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .zuschussKaernten | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .sozialbetreuungSbg | .sozialbetreuungNoeHeimhilfe | .sozialbetreuungNoeFach | .sozialbetreuungNoeDiplom | .bergsportfuehrerTirol | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg | .jugendlichenuntersuchung | .reserveOoe | .zugskommandantStmk | .reserveKaernten | .jungfamilieStmk | .heilbehelfeFrei | .zahnspange | .jugendfischerausweisVbg | .ooeKarenzPflegeKind => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -785,6 +868,7 @@ def wirkt : Zeile → Nat → Bool
   | .motorradA1, n => Altersgrenzen.erreicht .fuehrerscheinA1 n
   | .vergehenPrivileg, n => Altersgrenzen.erreicht .keinVergehensprivilegJGG n
   | .l17, n => Altersgrenzen.erreicht .fuehrerscheinL17 n
+  | .masseurAusbildung, n => decide (MMHmG.Ausbildung.alterW ⟨2010, 1, 15⟩ ⟨2010 + n, 1, 15⟩ = .ja)
   | .lehrlingFahrschule, n => decide (FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2010 + n, 7, 15⟩ .B {} true = ja)
   | .lehrlingTheorie, n => decide (FSG.Mindestalter6.lehrlingPruefungAlterErfuellt false ⟨2010, 1, 15⟩ ⟨2010 + n, 1, 15⟩ = ja)
   | .uebungsfahrt, n => decide (KFG.Uebungsfahrten.altGenug { KFG.Uebungsfahrten.kind with geburt := ⟨2010, 1, 15⟩ } ⟨2010 + n, 7, 15⟩ = ja)
@@ -828,6 +912,11 @@ def wirkt : Zeile → Nat → Bool
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
   | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = some nein)
   | .waisenpensionEnde, n => decide (ASVG.Kindeseigenschaft.waisenpension (lernend n) false true nein = nein)
+  | .wartezeitSechsMonate, n => !ASVG.WartezeitPension236.vorVollendung27 ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
+  | .wartezeitSteigt, n => decide (60 < ASVG.WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit (12 * n + 1))
+  | .pensionNachkaufAb40, n => ASVG.Ersatzzeiten227.vollendet40 ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
+  | .witweUnfallrente, n => decide (ASVG.HinterbliebeneUnfall214.altersgrenze .frau ≤ n)
+  | .witwerUnfallrente, n => decide (ASVG.HinterbliebeneUnfall214.altersgrenze .mann ≤ n)
   | .alleinflugSegel, n => ZLPV.Mindestalter.euAlterGenuegt .alleinflugSegel n && ZLPV.Mindestalter.euAlterGenuegt .alleinflugBallon n
   | .paragleiter, n => ZLPV.Mindestalter.zlpvAlterGenuegt .haengeParagleiter n && ZLPV.Mindestalter.zlpvAlterGenuegt .fallschirm n
   | .segelschein, n => ZLPV.Mindestalter.euAlterGenuegt .spl n && ZLPV.Mindestalter.euAlterGenuegt .bpl n &&
@@ -991,6 +1080,14 @@ theorem fuehrerschein_zusatz_ab (z : Zeile) (h : istFuehrerscheinZusatz z = true
     · simp [FSG.Moped18.verletztAlkoholGrenze, FSG.Stichtag.seit, vor h8]; omega
     · by_cases h20 : 20 ≤ n <;> simp [FSG.Moped18.verletztAlkoholGrenze, FSG.Stichtag.seit, nach h8, hv, ofBool, h20, StVO.Alkohol.uebersteigt, StVO.Alkohol.Grenzwert.blut]
 
+/-- Zeile ‚Angelteich in Tirol‘ (§ 35 Abs 4 Tir. Fischereigesetz 2020): Allein fischen und begleiten erst ab dem 14. Geburtstag. -/
+theorem angelteichTirol_ab :
+    alter .angelteichTirol = 14 ∧
+    TirFischG.teichfischenErlaubt ⟨⟨2012, 11, 1⟩, false, none⟩ ⟨2026, 10, 31⟩ = some false ∧
+    TirFischG.teichfischenErlaubt ⟨⟨2012, 11, 1⟩, false, none⟩ ⟨2026, 11, 1⟩ = some true ∧
+    TirFischG.teichfischenErlaubt ⟨⟨2018, 1, 1⟩, false, some ⟨2012, 11, 1⟩⟩ ⟨2026, 10, 31⟩ = some false ∧
+    TirFischG.teichfischenErlaubt ⟨⟨2018, 1, 1⟩, false, some ⟨2012, 11, 1⟩⟩ ⟨2026, 11, 1⟩ = some true := by decide +kernel
+
 /-- Zeile ‚Treiber‘: In Kärnten ist jede Verwendung unter 14 verboten, in Wien die bei der Treibjagd; mit dem 14. Geburtstag nicht mehr.
     Salzburg verlangt ‚über 14‘, Einsicht und Aufsicht; vom 14. bis zum 15. Geburtstag ist offen, ob das erfüllt ist. -/
 theorem treiberJagd_ab :
@@ -1016,7 +1113,39 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
   · subst hk
     simp [wirkt, alter, FSG.Mindestalter6.alkoholGrenzeGilt, Datum.vollendetAmAnfang, Datum.geburtstag, Datum.le, Datum.tageImMonat]
     omega
-  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp [istFuehrerscheinZusatz] at hm <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases ha : z = .masseurAusbildung
+  · subst ha
+    have e : Datum.plusJahre ⟨2010, 1, 15⟩ 17 = ⟨2027, 1, 15⟩ := by decide
+    have l : Datum.le ⟨2027, 1, 15⟩ ⟨2010 + n, 1, 15⟩ = decide (17 ≤ n) := by
+      rw [Bool.eq_iff_iff]
+      simp [Datum.le]
+      omega
+    by_cases h17 : 17 ≤ n <;> simp [wirkt, alter, MMHmG.Ausbildung.alterW, e, l, ofBool, h17]
+  by_cases hu : z = .witweUnfallrente
+  · subst hu
+    simp only [wirkt, alter, ASVG.HinterbliebeneUnfall214.altersgrenze]
+    exact decide_eq_true_iff
+  by_cases hv : z = .witwerUnfallrente
+  · subst hv
+    simp only [wirkt, alter, ASVG.HinterbliebeneUnfall214.altersgrenze]
+    exact decide_eq_true_iff
+  by_cases hj : z = .wartezeitSechsMonate
+  · subst hj
+    simp [wirkt, alter, ASVG.WartezeitPension236.vorVollendung27, Datum.vollendetAmAnfang, Datum.geburtstag, Datum.le,
+      Datum.tageImMonat]
+    omega
+  by_cases hp : z = .pensionNachkaufAb40
+  · subst hp
+    simp [wirkt, alter, ASVG.Ersatzzeiten227.vollendet40, Datum.vollendetAmAnfang, Datum.geburtstag, Datum.le,
+      Datum.tageImMonat]
+    omega
+  by_cases hs : z = .wartezeitSteigt
+  · subst hs
+    have m : ASVG.WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit (12 * n + 1) =
+        min 180 (60 + (12 * n + 1 - 600)) := rfl
+    simp only [wirkt, alter, m, decide_eq_true_eq]
+    omega
+  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> (try exact absurd rfl ha) <;> (try exact absurd rfl hu) <;> (try exact absurd rfl hv) <;> (try exact absurd rfl hj) <;> (try exact absurd rfl hs) <;> (try exact absurd rfl hp) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp [istFuehrerscheinZusatz] at hm <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -1077,27 +1206,27 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
 
 /-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
 def alleZeilen : List Zeile :=
-  [.ungeboren, .kleinkindgruppeSbg, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .traktorMitfahren, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
-   .fischerkarte, .elternteilzeit, .tirHerabsetzungKind, .radKindersitz, .mopedMitfahren, .tretrollerAllein, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .spitalSteiermarkGemeinde, .religionNichtGegenWillen,
+  [.ungeboren, .kleinkindgruppeSbg, .karenz, .noeVaterKarenz, .familienbeihilfeStufe, .kindergartenpflicht, .traktorMitfahren, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
+   .fischerkarte, .elternteilzeit, .tirHerabsetzungKind, .radKindersitz, .mopedMitfahren, .tretrollerAllein, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .spitalSteiermarkGemeinde, .zuschussKaernten, .religionNichtGegenWillen,
    .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .motorradMitfahren, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag, .spitalSalzburgGemeinde,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
-   .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .treiberJagd, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .schuelerkarte, .piercing, .kindersitz,
+   .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .treiberJagd, .angelteichTirol, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .schuelerkarte, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
-   .integrationskurs, .selbstPension, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .mopedOhneEinwilligung, .traktor, .langsamFahrzeug,
+   .integrationskurs, .selbstPension, .jugendlichenuntersuchung, .heilbehelfeFrei, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .mopedOhneEinwilligung, .traktor, .langsamFahrzeug,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
-   .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .uebungsfahrt, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .anwaerterVbg, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
-   .ehe, .waehlbarNR, .auto, .motorradA2, .auslandsFuehrerschein, .lkwC1, .feuerwehrFuehrerschein, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
-   .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .konzessionBergfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
+   .hundHalten, .jugendfischerausweisVbg, .schilehrerSalzburg, .schilehrerTirol, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .uebungsfahrt, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .masseurAusbildung, .kinderbetreuungTirol, .anwaerterVbg, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .ehe, .zahnspange, .waehlbarNR, .auto, .motorradA2, .auslandsFuehrerschein, .lkwC1, .feuerwehrFuehrerschein, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
+   .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .konzessionBergfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .sozialbetreuungSbg, .sozialbetreuungNoeHeimhilfe, .bergsportfuehrerTirol, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesJahrOhneAbschluss, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
-   .berufsreife, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
+   .berufsreife, .sozialbetreuungNoeFach, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .sozialbetreuungNoeDiplom, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
-   .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
-   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .jungfamilieWien, .arbeitslos39,
-   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
-   .korridor, .regelpensionMaenner, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
+   .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .wartezeitSechsMonate, .fahrpruefer, .mediator, .verjaehrung,
+   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .witwenpensionBefristung, .jungfamilieWien, .arbeitslos39,
+   .ivfFrau, .ooeKarenzPflegeKind, .pensionNachkaufAb40, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .haertefallInvaliditaet, .schwerarbeitFeststellung, .wartezeitSteigt, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung, .witweUnfallrente, .taetigkeitsschutz,
+   .korridor, .regelpensionMaenner, .witwerUnfallrente, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
 theorem alleZeilen_vollstaendig (z : Zeile) : z ∈ alleZeilen := by cases z <;> decide
@@ -1138,22 +1267,22 @@ theorem kleinkindgruppeSbg_ab (klein : Bool) :
   cases klein <;> decide
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_bis13 : (zeilenIn .bis13).length = 30 := by decide +kernel
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 32 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 27 := by decide +kernel
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 28 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 49 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 54 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 42 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 46 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 31 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 34 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 27 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 36 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1173,33 +1302,35 @@ inductive Thema
 
 /-- Das Thema jeder Zeile (jede Zeile ist einzeln zugeordnet). -/
 def thema : Zeile → Thema
+  | .masseurAusbildung => .schuleAusbildung
   | .ungeboren | .genehmigtesGeschaeft | .religionAnhoeren | .religionNichtGegenWillen | .eigenesGeld |
     .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .schutzUnmuendige |
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kleinkindgruppeSbg | .kindergartenpflicht | .schulbeginn | .schuelerkarte | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
-    .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
+    .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .schilehrerTirol | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
-  | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
-    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
-    .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
+  | .karenz | .noeVaterKarenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
+    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .sozialbetreuungSbg | .sozialbetreuungNoeHeimhilfe | .sozialbetreuungNoeFach | .sozialbetreuungNoeDiplom | .bergsportfuehrerTirol | .arbeitsschutzEnde |
+    .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung | .ooeKarenzPflegeKind => .arbeit
   | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
     .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .lehrlingFahrschule | .l17 | .lehrlingTheorie | .uebungsfahrt | .lehrlingPraxis | .auto | .motorradA2 | .lkwC1 | .feuerwehrFuehrerschein | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus | .fahrpruefer | .mopedOhneEinwilligung | .auslandsFuehrerschein | .mopedGutachten | .mopedAlkohol => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
-    .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
+    .spitalsbeitrag | .jugendlichenuntersuchung | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner | .heilbehelfeFrei | .zahnspange => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
     .gemeindeWaehlen | .volksbegehren | .wehrpflicht | .waehlbarNR | .landtagWaehlbar | .gemeindeWaehlbar |
     .geschworene | .bundespraesident | .fischereiausschussWien | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde => .waehlenStaat
-  | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .treiberJagd | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
+  | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .treiberJagd | .angelteichTirol | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .bordellZutritt | .hundGefaehrlich | .waffenKategorieC |
-    .waffenbesitzkarte | .waffeMitBewilligung | .reserveOoe |
+    .waffenbesitzkarte | .waffeMitBewilligung | .reserveOoe | .jugendfischerausweisVbg |
     .zugskommandantStmk | .reserveKaernten => .freizeit
   | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .familienbeihilfeKonto | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .freifahrtEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
-    .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
+    .waisenpensionEnde | .wartezeitSechsMonate | .wartezeitSteigt | .pensionNachkaufAb40 | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
-    .abfertigungSelbstkuendigung | .selbstPension => .geldPension
+    .abfertigungSelbstkuendigung | .selbstPension | .zuschussKaernten | .witweUnfallrente | .witwerUnfallrente |
+    .witwenpensionBefristung | .haertefallInvaliditaet | .taetigkeitsschutz | .schwerarbeitFeststellung => .geldPension
 
 /-! ## Zeilen, die noch von anderem abhängen -/
 
@@ -1529,6 +1660,13 @@ theorem reserveOoe_alter (g j : Nat) :
     OoeFwG.Dienstpflicht.ooeReserve g j = true ↔ g + alter .reserveOoe < j :=
   OoeFwG.Dienstpflicht.ooeReserve_iff g j
 
+/-- Vorarlberg (§ 14 Abs 1 Satz 3 Fischereigesetz): Der vor dem Geburtstag der Zeile ausgestellte Jugend-Fischerausweis läuft mit
+Ablauf des Jahres ab, in dem das Alter der Zeile erreicht wird: bis dahin nicht, danach schon. -/
+theorem jugendfischerausweisVbg_bis :
+    VbgFischG.satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ (⟨2012 + alter .jugendfischerausweisVbg, 12, 31⟩ : Datum) = ja ∧
+    VbgFischG.satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ (⟨2013 + alter .jugendfischerausweisVbg, 1, 1⟩ : Datum) = nein := by
+  decide
+
 /-- Steiermark (§ 8 Abs 8 StFWG): die Funktion als Zugs- oder Gruppenkommandant endet am Geburtstag der Zeile. -/
 theorem zugskommandant_alter (geburt tag : Datum) (h : Datum.lt tag StmkFwG.Mitglieder.giltAbNovelle2026 = false) :
     StmkFwG.Funktionen.zugskommandantEnde geburt tag
@@ -1607,6 +1745,10 @@ theorem karenz_bis (o m a g : Bool) (n : Nat) :
   refine ⟨?_, by simp [VKG.Karenz.aufschiebenMoeglich], by simp [VKG.Karenz.aufschiebenMoeglich]⟩
   rw [MSchG.Mutterschutz.karenz_ohne_anderen_anspruch]
   rfl
+
+/-- § 4 Abs 4 NÖ VKUG 2000: Der Karenzurlaub des Vaters endet spätestens am Tag vor dem Geburtstag, den die Zeile nennt. -/
+theorem noeVaterKarenz_bis (g : Datum) :
+    NOeVKG.Karenzurlaub.spaetestesEnde g false = NOeVKG.Karenzurlaub.fristEnde g (12 * alter .noeVaterKarenz) := rfl
 
 /-- § 8 Abs 8 FLAG: Die Erhöhung für August gibt es ab dem Jahr, in dem das Kind das sechste Lebensjahr vollendet (bis vor das
 sechzehnte). -/
@@ -1718,6 +1860,15 @@ theorem spital_steiermark_gemeinde (n : Nat) :
     simp [StmkGVBG.Freistellung.grundTraegt, StmkGVBG.Freistellung.beispielFall, hs, h, h', alter, ofBool, und]
   · have h' : 10 ≤ n := by omega
     simp [StmkGVBG.Freistellung.grundTraegt, StmkGVBG.Freistellung.beispielFall, hs, h, h', alter, ofBool, und]
+
+/-- § 5 Abs 1 lit a und § 8 Abs 6 K-FFG: Der Kärntner Familienzuschuss ist in vollen Lebensjahren genau bis unter 10 zahlbar;
+    im Monat des zehnten Geburtstags wird er noch letztmalig gewährt. -/
+theorem zuschuss_kaernten_bis (n : Nat) :
+    (KFFG.Familienzuschuss.alterZahlbar (12 * n) false = false ↔ alter .zuschussKaernten ≤ n) ∧
+    KFFG.Familienzuschuss.alterZahlbar (12 * alter .zuschussKaernten) true = true := by
+  refine ⟨?_, by decide⟩
+  simp [KFFG.Familienzuschuss.alterZahlbar, alter]
+  omega
 
 /-- § 55 Abs 1 Z 3 des Salzburger Gemeinde-Vertragsbedienstetengesetzes: Die Pflegefreistellung zur Begleitung ins Spital
     endet mit dem vierzehnten Geburtstag. -/
@@ -2061,6 +2212,36 @@ theorem assistenzKinderbetreuungVbg_ab (n : Nat) (h : n < alter .assistenzKinder
   simp [VbgKBBG.Personal.assistenzAlterErfuellt]
   omega
 
+/-- § 23 Abs 1 und 2 S.SBBG: Ist das Mindestalter noch nicht erreicht, darf die Berufsbezeichnung nicht geführt werden
+(Stichtag ab dem Geltungsbeginn der Fassung, sonst `offen`; ohne alte Heimhilfe-Ausbildung nach § 30 Abs 1 oder 7). -/
+theorem sozialbetreuungSbg_ab (s : SbgSBG.Stufe) (geburt stichtag : Datum) (q g u : Bool) (a : SbgSBG.Strafakte)
+    (p : Grundlagen.Wertung.Wertung) (ha : SbgSBG.mindestalter s = alter .sozialbetreuungSbg)
+    (hs : Datum.le SbgSBG.geltungsbeginn stichtag = true)
+    (h : Datum.vollendetAmAnfang geburt stichtag (alter .sozialbetreuungSbg) = false) :
+    SbgSBG.darfFuehren s geburt stichtag q false g u false a p = .nein := by
+  have h2 : SbgSBG.altersErfuellt s geburt stichtag = .nein := by
+    simp [SbgSBG.altersErfuellt, hs, ha, h]
+  simp [SbgSBG.darfFuehren, SbgSBG.darfFuehrenAbs1, hs, h2]
+
+/-- § 17 NÖ SBBG: Ist das Mindestalter der Stufe (Heimhilfe und Alltagsbegleitung 18, Fach 19, Diplom 20) noch nicht erreicht,
+darf die Berufsbezeichnung nicht geführt werden (Stichtag ab dem Geltungsbeginn, sonst `offen`). -/
+theorem sozialbetreuungNoe_ab (s : NOeSBG.Stufe) (z : Zeile) (geburt stichtag : Datum) (q g h0 : Bool) (a : NOeSBG.Strafakte)
+    (p : Grundlagen.Wertung.Wertung) (ha : NOeSBG.mindestalter s = alter z)
+    (hs : Datum.le NOeSBG.geltungsbeginn stichtag = true) (h : Datum.vollendetAmAnfang geburt stichtag (alter z) = false) :
+    NOeSBG.darfFuehren s geburt stichtag q h0 g a p = .nein := by
+  have h2 : NOeSBG.altersErfuellt s geburt stichtag = .nein := by
+    simp [NOeSBG.altersErfuellt, hs, ha, h]
+  simp [NOeSBG.darfFuehren, hs, h2]
+
+/-- § 4 Abs 1 lit a Tiroler Bergsportführergesetz: Wer am Antragstag nicht 18 ist, ist von der Befugnis ausgeschlossen. -/
+theorem bergsportfuehrerTirol_ab (x : TirBSFG.Befugnis.Antrag) (h1 : x.antragstag.lt TirBSFG.Befugnis.fassungAntragAb = false)
+    (h : Datum.lebensalter x.geburtstag x.antragstag < alter .bergsportfuehrerTirol) :
+    TirBSFG.Befugnis.verleihung x = .ausgeschlossen := by
+  refine TirBSFG.Befugnis.unter_18_ausgeschlossen x h1 ?_
+  simp only [alter] at h
+  simp [TirBSFG.Befugnis.volljaehrig]
+  omega
+
 /-- § 9 Abs 3 und § 10 Abs 3 Salzburger Bergsportführergesetz: Vor dem 18. Geburtstag wird niemand zum Ausbildungslehrgang
 zugelassen. -/
 theorem bergsportfuehrerSbg_ab (geburt stichtag : Datum) (e : Bool) (r : Grundlagen.Wertung.Wertung)
@@ -2139,6 +2320,13 @@ theorem keimzellspende_samen (g e v : Datum) :
     FMedG.Spende.spendeZulaessig .samen g e v true = Datum.vollendetAmAnfang g v (alter .keimzellspende) := by
   simp [FMedG.Spende.spendeZulaessig, alter]
 
+/-- § 132a ASVG: Die Untersuchung gibt es vom 15. Geburtstag (bei früherem Ende der Schulpflicht) an, am Tag davor nicht und ab
+    dem 18. Geburtstag nicht mehr. -/
+theorem jugendlichenuntersuchung_ab :
+    ASVG.Vorsorge132.jugendlich ⟨2011, 3, 1⟩ (Datum.geburtstag ⟨2011, 3, 1⟩ (alter .jugendlichenuntersuchung)) none = true ∧
+    ASVG.Vorsorge132.jugendlich ⟨2011, 3, 1⟩ ⟨2026, 2, 28⟩ none = false ∧
+    ASVG.Vorsorge132.jugendlich ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ none = false := by decide +kernel
+
 /-- § 27a KAKuG: Den Kostenbeitrag im Spital zahlt erst, wer 18 ist. -/
 theorem spitalsbeitrag_ab (p : KAKuG.Kostenbeitrag.Pflegling) (h : p.alter < alter .spitalsbeitrag) :
     p.kostenbeitragPflichtig = false ∧ p.entschaedigungPflichtig = false := by
@@ -2157,6 +2345,13 @@ theorem landtagWaehlbar_hoechstens (l : Grundlagen.Bundesland) (n : Nat)
 
 /-- § 19 Abs 1, § 25 Abs 1 Z 1 Wiener Wettengesetz: Wetten erst ab 18. -/
 theorem wetten_ab (g s : Datum) : WrWettG.Spielerschutz.volljaehrig g s = Datum.vollendetAmAnfang g s (alter .wetten) := rfl
+
+/-- § 8 Abs 1 Z 1 NÖ Wettgesetz und § 9b Abs 1 K-TBWG: mit 17 Jahren verboten, mit 18 steht das Alter nicht entgegen. -/
+theorem wetten_ab_noe_kaernten :
+    NOeWettG.verbotenAlterOderEinsatz ⟨2026, 12, 29⟩ (alter .wetten - 1) 0 = some true ∧
+    NOeWettG.verbotenAlterOderEinsatz ⟨2026, 12, 29⟩ (alter .wetten) 0 = some false ∧
+    KrntTBWG.ausschlussWegenAlter ⟨2026, 12, 29⟩ (alter .wetten - 1) = some true ∧
+    KrntTBWG.ausschlussWegenAlter ⟨2026, 12, 29⟩ (alter .wetten) = some false := by decide
 
 /-- § 4 Abs 3 BRPG: Zur letzten Teilprüfung der Berufsreifeprüfung erst ab 19. -/
 theorem berufsreife_ab (a : BRPG.Zugang.Antritt) (hl : a.letzteTeilpruefung = true)
@@ -2229,6 +2424,30 @@ theorem schulbeihilfe_hoechstens (a : SchBG.Anspruch.Alter) (h : SchBG.Anspruch.
     unfold SchBG.Anspruch.erhoehungHalbmonate; split <;> omega
   simp [SchBG.Anspruch.altersgrenzeEingehalten] at h
   simp only [alter]; omega
+
+/-- § 258 Abs 2 ASVG: Wer beim Tod 35 ist, bekommt die Pension im Muster unbefristet, ein paar Tage davor befristet. -/
+theorem witwenpension_befristung_alter :
+    ASVG.Witwenpension258.befristet { ASVG.Witwenpension258.musterEhe with
+      geburtUeberlebend := ⟨2026 - alter .witwenpensionBefristung, 1, 14⟩ } = .nein ∧
+    ASVG.Witwenpension258.befristet { ASVG.Witwenpension258.musterEhe with
+      geburtUeberlebend := ⟨2026 - alter .witwenpensionBefristung, 1, 17⟩ } = .ja := by decide +kernel
+
+/-- § 255 Abs 3a ASVG: Die Härtefallregel braucht am Stichtag 50 Jahre. -/
+theorem haertefall_alter :
+    ASVG.Invaliditaet255.haertefall ⟨2026, 5, 1⟩ { ASVG.Invaliditaet255.musterHaertefall with
+      geburtstag := ⟨2026 - alter .haertefallInvaliditaet, 4, 1⟩ } = .ja ∧
+    ASVG.Invaliditaet255.haertefall ⟨2026, 5, 1⟩ { ASVG.Invaliditaet255.musterHaertefall with
+      geburtstag := ⟨2026 - alter .haertefallInvaliditaet, 5, 3⟩ } = .nein := by decide +kernel
+
+/-- § 247 Abs 2 ASVG: Zehn Jahre vor dem frühesten Antritt der Schwerarbeitspension mit 60 (§ 4 Abs 3 APG). -/
+theorem schwerarbeit_feststellung_alter :
+    ASVG.Bemessungsgrundlage242.schwerarbeitFeststellen ⟨1977 + alter .schwerarbeitFeststellung, 3, 1⟩ ⟨1977 + alter .schwerarbeit, 3, 1⟩ .ja = .ja ∧
+    ASVG.Bemessungsgrundlage242.schwerarbeitFeststellen ⟨1976 + alter .schwerarbeitFeststellung, 12, 31⟩ ⟨1977 + alter .schwerarbeit, 3, 1⟩ .ja = .nein := by
+  decide
+
+/-- §§ 255 Abs 4 und 666 Abs 4 ASVG: Seit 2017 gilt der Tätigkeitsschutz ab 60. -/
+theorem taetigkeitsschutz_alter :
+    ASVG.Invaliditaet255.schutzalter 2026 = some (alter .taetigkeitsschutz) := by decide
 
 /-- Vorzeiten mit `w10` Wochen in zehn und `w15` in 15 Jahren. -/
 def vorzeiten (w10 w15 alter : Nat) : AlVG.Arbeitslosengeld.Vorzeiten :=
@@ -2364,14 +2583,23 @@ theorem schilehrerKaernten_ab (g t : Datum) (h : Datum.lt t KtnSSchG.Betrieb.ink
     KtnSSchG.Betrieb.alterErreicht, KtnSSchG.Betrieb.Zulassung.alter, h, alter]
   cases Datum.vollendetAmAnfang g t 15 <;> cases Datum.vollendetAmAnfang g t 16 <;> decide
 
-/-- §§ 17, 18 und 18a Salzburger Schischulgesetz: Anwärterprüfung ab 16, staatliche Ausbildung und Schiführer ab 18. -/
+/-- §§ 17 Abs 4 und 18 Abs 1 Tiroler Schischulgesetz: Anwärterprüfung ab 16 (mit besuchtem Lehrgang). -/
+theorem schilehrerTirol_ab (g t : Datum) :
+    TSchischG.Lehrkraefte.zugelassen .schilehrerAnwaerter ⟨g, true, false, .wochen 0⟩ t = .ja ↔
+      Datum.vollendetAmAnfang g t (alter .schilehrerTirol) = true := by
+  simp only [TSchischG.Lehrkraefte.zugelassen, TSchischG.Lehrkraefte.mindestalter, TSchischG.Lehrkraefte.taetigkeitVerlangt, alter]
+  cases Datum.vollendetAmAnfang g t 16 <;> decide
+
+/-- §§ 17, 18, 18a und 18b Salzburger Schischulgesetz: Anwärterprüfungen für Schi- und Snowboardlehrer ab 16, staatliche Ausbildung und Schiführer ab 18. -/
 theorem schilehrerSalzburg_ab (g t : Datum) (h : Datum.lt t ⟨2013, 12, 31⟩ = false) (h' : Datum.lt t ⟨2000, 1, 1⟩ = false) :
     SbgSSchG.Ausbildung.alterAnwaerterpruefung g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg)) ∧
+    SbgSSchG.Snowboard.alterAnwaerter g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg)) ∧
     SbgSSchG.Ausbildung.alterSchifuehrer g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg + 2)) ∧
     (SbgSSchG.Ausbildung.zulassungStaatlich g t true true ja = some ja ↔
       Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg + 2) = true) := by
+  have h'' : Datum.lt t SbgSSchG.Snowboard.inkraft2013 = false := h
   simp only [SbgSSchG.Ausbildung.alterAnwaerterpruefung, SbgSSchG.Ausbildung.alterSchifuehrer,
-    SbgSSchG.Ausbildung.zulassungStaatlich, h, h', alter]
+    SbgSSchG.Snowboard.alterAnwaerter, SbgSSchG.Ausbildung.zulassungStaatlich, h, h', h'', alter]
   cases Datum.vollendetAmAnfang g t 18 <;> simp [und, ofBool]
 
 /-- § 5 Abs 3 FHG: Die Studienberechtigungsprüfung an einer Fachhochschule steht (bei sonst erfüllten Voraussetzungen) genau ab
@@ -2416,6 +2644,28 @@ theorem selbstversicherung_pension_alter :
       ⟨⟨2012, 3, 1⟩, true, false, false, false, false, false⟩ = .ja ∧
     ASVG.FreiwilligeVersicherung16.selbstversicherungPv ⟨2027, 2, 27⟩ ⟨⟨2012, 3, 1⟩, true, false, false, false, false, false⟩ = .nein ∧
     ASVG.FreiwilligeVersicherung16.selbstversicherungPv ⟨2027, 2, 28⟩ ⟨⟨2012, 3, 1⟩, true, false, false, false, false, false⟩ = .offen := by
+  decide +kernel
+
+/-- Heilbehelfe ohne Kostenanteil (§ 137 Abs 4 ASVG): bis zum Tag vor dem 15. Geburtstag befreit, ab dem Geburtstag nicht mehr
+    (ohne erhöhte Familienbeihilfe und ohne soziale Schutzbedürftigkeit). -/
+theorem heilbehelf_frei_bis :
+    ASVG.Heilbehelfe137.befreit ⟨2012, 3, 1⟩ ⟨2027, 2, 28⟩ false false = true ∧
+    ASVG.Heilbehelfe137.befreit ⟨2012, 3, 1⟩ ((⟨2012, 3, 1⟩ : Datum).plusJahre (alter .heilbehelfeFrei)) false false = false := by
+  decide +kernel
+
+/-- Zahnspange als Sachleistung (§ 153a Abs 1 ASVG) bei erheblicher Fehlstellung: vor dem 18. Geburtstag ja, bei Behandlungsbeginn
+    danach nein. -/
+theorem zahnspange_bis :
+    ASVG.Zahn153.spange ⟨2012, 3, 1⟩ ⟨2030, 2, 28⟩ ⟨2030, 2, 28⟩ ja = ja ∧
+    ASVG.Zahn153.spange ⟨2012, 3, 1⟩ ((⟨2012, 3, 1⟩ : Datum).plusJahre (alter .zahnspange))
+      ((⟨2012, 3, 1⟩ : Datum).plusJahre (alter .zahnspange)) ja = nein := by
+  decide +kernel
+
+/-- Oö. Landesdienst: Karenzurlaub zur Pflege eines behinderten Kindes längstens bis zum 40. Geburtstag (§ 49 Abs 1 Oö. LVBG);
+    geboren am 1. März 1987: am 28. Februar 2027 noch, am 1. März 2027 nicht mehr. -/
+theorem ooeKarenzPflegeKind_bis :
+    OoeLVBG.KarenzurlaubPflege.unter40 ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ = ja ∧
+    OoeLVBG.KarenzurlaubPflege.unter40 ⟨1987, 3, 1⟩ ((⟨1987, 3, 1⟩ : Datum).plusJahre (alter .ooeKarenzPflegeKind)) = nein := by
   decide +kernel
 
 end AustrianLawLean.Altersgrenzen.Uebersicht

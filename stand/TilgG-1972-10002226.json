@@ -104,6 +104,32 @@
         "AustrianLawLean/TilgG/Auskunft.lean",
         "AustrianLawLean/Faelle/AltesUrteil.lean"
       ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40270723",
+      "hash": "sha256:2b5db5138dfd24a6e177e8a8d8d6d52618e50f85beec69f35cf65f99d2acfb1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40272234",
+      "hash": "sha256:f6a12f1c70a0f29d35eee4e2d4d73041ef04dd4ca27bd6f97b362bbd00187c03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TilgG/DiagrammTilgung.lean"
+      ]
     }
   ],
   "judikatur": [

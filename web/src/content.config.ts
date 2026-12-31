@@ -135,6 +135,7 @@ const allgemein = defineCollection({
     titel: z.string(),
     repo: z.url(),
     rechtsstand: z.string(),
+    veroeffentlicht: z.object({ tag: z.string(), commit: z.string().regex(/^[0-9a-f]{40}$/) }),   // Fußzeile: Tag des Baus und Commit
     menue: z.array(z.object({
       titel: z.string(),
       // Abschnitte mit Zwischentitel (leer: ohne)
@@ -144,7 +145,7 @@ const allgemein = defineCollection({
                                     unter: z.array(z.object({ ziel: z.string(), name: z.string(),
                                                               trenner: z.boolean().optional() })).optional() })) })),
     })),
-    // Sprungziele aus dem Menü für die Suche (`uebersichten.html#wohnen-und-miete`): Titel, Ziel, Gruppe, Stichwörter
+    // Ziele aus dem Menü für die Suche, die Astro selbst baut (Gruppen gleichartiger Verordnungen): Titel, Ziel, Gruppe, Stichwörter
     suchziele: z.array(z.tuple([z.string(), z.string(), z.string(), z.string()])),
   }),
 });

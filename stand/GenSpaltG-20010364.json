@@ -1,0 +1,121 @@
+{
+  "gesetzesnummer": "20010364",
+  "indizes": [
+    "21/04 Genossenschaftsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263729",
+      "hash": "sha256:9023ab9fc7bbf1de0c25cc6ccafe57cc45260a526223da65bdc3ff8eb40000ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ],
+      "historisch": [
+        "NOR40208729"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40208730",
+      "hash": "sha256:cd9316d0a8bd5a1db650ff2445f604213c3f263a29ac743d7185496dc8173821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263730",
+      "hash": "sha256:cb3dca124ad55dd393e1d6f6fa6b1a077bc7e4cd8f86202d131fa5bea9ac0f10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ],
+      "historisch": [
+        "NOR40208734"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40263731",
+      "hash": "sha256:a7c634fb8073a332f3fdf93c938a7bfa1c2fa9d2bfc01d031b128119a6bc551a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ],
+      "historisch": [
+        "NOR40208735"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40208736",
+      "hash": "sha256:4c2d11e56856188a93114655bc28b3d42b933e04d03533d9483e107f21a00a66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40208737",
+      "hash": "sha256:17414be9acc526d4e9ecca08485b75f0a5a8dee0a5440a2fa28a32a9897184d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40208744",
+      "hash": "sha256:c9cd996e9a5fac811147d89027cf1a0619095498469b4860a415a4620af88fed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40208745",
+      "hash": "sha256:4939d3a159c36202380090da9e22fbbe70d1ca099592f6bf46217f07a6e06256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    }
+  ]
+}

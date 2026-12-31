@@ -1,6 +1,30 @@
 {
   "judikatur": [
     {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
       "norm": "NÖ BestattungsG 2007",
       "gericht": "Lvwg",
       "dateien": [
@@ -3362,6 +3386,190 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KindergartenG Wr §11 Abs1 Z2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §34",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG OÖ 1998 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG OÖ 1998 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG OÖ 1998 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RHPflG §1a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RHPflG §7a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Einsatzzulagengesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LGdVwAbgG NÖ 1975 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. Landesrechnungshofgesetz 2013",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLRH/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §11",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §22",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG NÖ 1999 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG NÖ 1999 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
       ]
     }
   ]

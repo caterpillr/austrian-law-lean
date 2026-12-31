@@ -1,0 +1,2 @@
+## Arbeit
+| Als Tiroler Landesbediensteter die Reiserechnung für eine Dienstreise oder Übersiedlung abgeben (Zuteilungs- und Trennungsgebühr haben eigene Fristen) | 3 Monate | Ende des Monats, in dem die Dienstreise oder Übersiedlung endet | nicht sicher, früher handeln | Der Anspruch auf die Gebühren erlischt | [§ 16 TRGV](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40033105/LTI40033105.html) · [Modell](AustrianLawLean/TirolRGV/Reisegebuehr.lean) |

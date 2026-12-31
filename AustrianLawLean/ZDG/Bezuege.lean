@@ -3,19 +3,20 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.HGG.Verjaehrung
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Zivildienst: Bezüge und Leistungen (§§ 25 bis 28a, 31 bis 32a, 34, 34b, 76b Abs 8 ZDG)
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 25 (`NOR40122091`),
-§ 25a (`NOR40249161`), § 26 (`NOR40021220`), § 27 (`NOR40122092`), § 28 (`NOR40249162`), § 28a (`NOR40249163`),
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 25 (`NOR40122091`),
+§ 25a (`NOR40282463`), § 26 (`NOR40021220`), § 27 (`NOR40122092`), § 28 (`NOR40282464`), § 28a (`NOR40249163`),
 § 31 (`NOR40249164`), § 32 (`NOR40263256`), § 32a (`NOR40068178`), § 34 (`NOR40263257`), § 34b (`NOR40249167`),
 § 76b (`NOR40211695`).
 
 Zitate:
 * **§ 25 Abs 4 ZDG:** „Keine Ansprüche bestehen für Zeiten, die in den Zivildienst nicht eingerechnet werden (§ 15).“
-* **§ 25a Abs 2 ZDG:** „1. für die Grundvergütung bei ordentlichem oder außerordentlichem Zivildienst 17,76 vH und 2. für den Zuschlag
-  zur Grundvergütung bei Einsätzen a) nach § 8a Abs. 6 59,60 vH und b) nach § 21 Abs. 1 55,19 vH dieses Referenzbetrages“
+* **§ 25a Abs 2 ZDG:** „1. für die Grundvergütung bei ordentlichem oder außerordentlichem Zivildienst 17,76 vH, ab Inkrafttreten der
+  Verlängerung des Zivildienstes gemäß § 1 Abs. 5 Z 1 22,71 vH und 2. für den Zuschlag zur Grundvergütung bei Einsätzen a) nach § 8a Abs. 6 59,60 vH und b) nach § 21 Abs. 1 55,19 vH dieses Referenzbetrages“
 * **§ 25a Abs 3 ZDG:** „Das gilt jedoch nicht, wenn der Zivildienst bis längstens zum 5. des Monats angetreten wird, für die zwischen dem
   ersten und dem fünften liegenden Tage.“
 * **§ 26 Abs 2 ZDG:** „Sofern bei der Berechnung nach Abs. 1 ein Betrag nicht auf einen vollen 10-Cent-Betrag lautet, sind Bruchteile dieses
@@ -24,7 +25,11 @@ Zitate:
   Z 1 nicht mehr als zwei Stunden, so hat der Zivildienstleistende die eigene Wohnung zu benützen.“
 * **§ 28 Abs 3 ZDG:** „Als solche Beherrschung gilt nicht, wenn der Rechtsträger die Dienstleistung – ohne sonst an die
   Gebietskörperschaft gebunden zu sein – für diese auf Grund eines Vertrages erbringt.“
-* **§ 28 Abs 4 ZDG:** „im Rettungswesen und in der Katastrophenhilfe 740 Euro“ und „550 Euro“.
+* **§ 28 Abs 4 ZDG:** „1. im Rettungswesen und in der Katastrophenhilfe 740 Euro, ab Inkrafttreten der Verlängerung des Zivildienstes gemäß
+  § 1 Abs. 5 Z 1 950 Euro, 2. in der Sozial- und Behindertenhilfe, in der Altenbetreuung, in der Krankenbetreuung, in der Betreuung von
+  Drogenabhängigen, Vertriebenen, Asylwerbern, Flüchtlingen oder von Menschen in Schubhaft 550 Euro, ab Inkrafttreten der Verlängerung des
+  Zivildienstes gemäß § 1 Abs. 5 Z 1 760 Euro und 3. ab Inkrafttreten der Verlängerung des Zivildienstes gemäß § 1 Abs. 5 Z 1 bei den
+  weiteren in § 3 Abs. 2 genannten Dienstleistungsgebieten 210 Euro.“
 * **§ 31 Abs 1 Z 4 ZDG:** „vier Fahrten im Monat während des ordentlichen Zivildienstes in beliebiger Richtung auf der in Z 1 genannten
   Strecke, soweit im selben Monat nicht Z 2 oder Z 3 anzuwenden ist“
 * **§ 31 Abs 1 ZDG, letzter Satz davor:** „Der Ersatz gilt mit der Zurverfügungstellung einer bundesweit gültigen Netzkarte des öffentlichen
@@ -44,13 +49,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 25a Abs 2 (Prozentsätze) und § 28 Abs 3 bis 5 in dieser Fassung seit 1. Jänner 2023 (BGBl. I Nr. 208/2022, § 76a Abs 5); § 32 Abs 2
+§ 25a Abs 2 (Prozentsätze) und § 28 Abs 3 bis 5 seit 1. Jänner 2023 (BGBl. I Nr. 208/2022, § 76a Abs 5), mit den höheren Sätzen „ab
+Inkrafttreten der Verlängerung“ seit 29. Dezember 2026 (BGBl. I Nr. 126/2026, siehe `ZDG.Verlaengerung`); die Verlängerung tritt erst mit
+einer Verordnung in Kraft, die noch nicht ergangen ist (Eingabe `verlaengerungAb`); § 32 Abs 2
 (Auszahlung bis zum Monatsersten) seit 19. Juli 2024 (davor bis zum 15., `NOR40155173`); § 27 Abs 1 und 2 seit 1. November 2010
 (die Fassung davor, `NOR40014282`, lautet dort gleich, ihr Quartiergeld ist nicht modelliert). §§ 31 und 34b in dieser Fassung seit 1. Jänner 2023, § 34
 seit 19. Juli 2024, § 76b Abs 8 (Funktion ab Dienstende 2011). Die Funktionen mit Stichtag geben für frühere Zeitpunkte `none` oder
 `offen`; die reinen Rechenschritte (Dreißigstel, Runden, Kostenträger) haben keinen Stichtag. Die Beträge der Pauschalvergütung stammen aus der Anmerkung zu § 25a mit den Verordnungen BGBl. II
 Nr. 513/2022, 436/2023, 418/2024 und 112/2026 (ab 1. Juli 2026); für 2027 ist im RIS am 25. Dezember 2026 keine Kundmachung genannt,
-das Modell gibt dafür `none`.
+das Modell gibt dafür `none`. Für die 22,71 vH nach einer Verlängerung gibt es noch keine Beträge.
 
 ## Rechtsprechung
 
@@ -123,6 +130,11 @@ inductive Dienst where
     @nicht-modelliert 10005603/p25/abs3: Verweis auf die Minderungen der §§ 27 bis 31, die nicht als eigener Abzug gerechnet werden.
     @nicht-modelliert 10005603/p25/abs5: Verweis auf die Exekutionsordnung zur Pfändbarkeit; nicht geprüft. -/
 def anteilGrund : Nat := 1776
+
+/-- § 25a Abs 2 Z 1 am Tag `am`: 22,71 vH, sobald die Verlängerung in Kraft ist (`verlaengerungAb`), sonst 17,76 vH.
+    @key 10005603/p25a/abs2 -/
+def anteilGrundAm (verlaengerungAb : Option Datum) (am : Datum) : Nat :=
+  if Verlaengerung.verlaengert verlaengerungAb am then 2271 else anteilGrund
 
 /-- § 25a Abs 2 Z 2: Zuschlag in Zehntausendsteln; ordentlicher Dienst ohne Zuschlag. -/
 def anteilZuschlag : Dienst → Nat
@@ -240,17 +252,22 @@ inductive Gebiet where
     @key 10005603/p28/abs3 -/
 def beherrschtIm (beherrscht nurVertraglich : Wertung) : Wertung := Wertung.und beherrscht (Wertung.nicht nurVertraglich)
 
-/-- § 28 Abs 3 und 4: Zivildienstgeld je Zivildienstleistendem und Monat in Cent; `none`, wenn offen oder vor dem 1. 1. 2023.
+/-- § 28 Abs 3 und 4: Zivildienstgeld je Zivildienstleistendem und Monat in Cent; `none`, wenn offen oder vor dem 1. 1. 2023. `verlaengerungAb`: erster Tag, ab dem die
+    Verlängerung nach § 1 Abs 5 Z 1 in Kraft ist (`none`: keine Verordnung).
     Gebietskörperschaften und von ihnen beherrschte Rechtsträger erhalten nichts (`some 0`).
     @key 10005603/p28/abs4
     @nicht-modelliert 10005603/p28/abs1: Pflichten der Rechtsträger (Verpflegung, Ausbildung, Bekleidung, Beiträge), nicht gerechnet.
     @nicht-modelliert 10005603/p28a/abs1: Feststellungsbescheid des Landeshauptmanns über das Gebiet; Zuständigkeit und Verfahren.
     @nicht-modelliert 10005603/p28a/abs1a: Abänderung und Aufhebung des Bescheids durch den Bundesminister; Aufsichtsverfahren.
     @nicht-modelliert 10005603/p28a/abs3: Verweis auf die Härteklausel des § 56 HGG 2001 und Zuständigkeit für die Auszahlung. -/
-def zivildienstgeld (am : Datum) (g : Gebiet) (gebietskoerperschaft : Bool) (beherrscht nurVertraglich : Wertung) : Option Nat :=
+def zivildienstgeld (verlaengerungAb : Option Datum) (am : Datum) (g : Gebiet) (gebietskoerperschaft : Bool)
+    (beherrscht nurVertraglich : Wertung) : Option Nat :=
   if Datum.lt am ⟨2023, 1, 1⟩ then none
   else
-    let satz := match g with | .rettungKatastrophe => 74000 | .sozial => 55000 | .sonstiges => 0
+    let satz :=
+      if Verlaengerung.verlaengert verlaengerungAb am then
+        match g with | .rettungKatastrophe => 95000 | .sozial => 76000 | .sonstiges => 21000
+      else match g with | .rettungKatastrophe => 74000 | .sozial => 55000 | .sonstiges => 0
     if satz = 0 ∨ gebietskoerperschaft then some 0
     else match beherrschtIm beherrscht nurVertraglich with
       | .ja => some 0
@@ -581,13 +598,18 @@ example : unterbringungPflicht ⟨2026, 1, 1⟩ 200 .offen = .ja := by decide
 
 /-- Gebietskörperschaft, Beherrschung und sonstige Gebiete bringen nichts; reine Vertragsbindung ist keine Beherrschung. -/
 theorem zivildienstgeld_faelle :
-    zivildienstgeld ⟨2026, 1, 1⟩ .rettungKatastrophe false .nein .nein = some 74000 ∧
-      zivildienstgeld ⟨2026, 1, 1⟩ .sozial false .ja .ja = some 55000 ∧
-      zivildienstgeld ⟨2026, 1, 1⟩ .sozial false .ja .nein = some 0 ∧
-      zivildienstgeld ⟨2026, 1, 1⟩ .sozial false .offen .nein = none ∧
-      zivildienstgeld ⟨2026, 1, 1⟩ .sozial true .nein .nein = some 0 ∧
-      zivildienstgeld ⟨2026, 1, 1⟩ .sonstiges false .nein .nein = some 0 ∧
-      zivildienstgeld ⟨2022, 12, 31⟩ .sozial false .nein .nein = none := by
+    zivildienstgeld none ⟨2026, 1, 1⟩ .rettungKatastrophe false .nein .nein = some 74000 ∧
+      zivildienstgeld none ⟨2026, 1, 1⟩ .sozial false .ja .ja = some 55000 ∧
+      zivildienstgeld none ⟨2026, 1, 1⟩ .sozial false .ja .nein = some 0 ∧
+      zivildienstgeld none ⟨2026, 1, 1⟩ .sozial false .offen .nein = none ∧
+      zivildienstgeld none ⟨2026, 1, 1⟩ .sozial true .nein .nein = some 0 ∧
+      zivildienstgeld none ⟨2026, 1, 1⟩ .sonstiges false .nein .nein = some 0 ∧
+      zivildienstgeld none ⟨2022, 12, 31⟩ .sozial false .nein .nein = none ∧
+      zivildienstgeld (some ⟨2030, 1, 1⟩) ⟨2029, 12, 31⟩ .sozial false .nein .nein = some 55000 ∧
+      zivildienstgeld (some ⟨2030, 1, 1⟩) ⟨2030, 1, 1⟩ .sozial false .nein .nein = some 76000 ∧
+      zivildienstgeld (some ⟨2030, 1, 1⟩) ⟨2030, 1, 1⟩ .rettungKatastrophe false .nein .nein = some 95000 ∧
+      zivildienstgeld (some ⟨2030, 1, 1⟩) ⟨2030, 1, 1⟩ .sonstiges false .nein .nein = some 21000 ∧
+      anteilGrundAm (some ⟨2030, 1, 1⟩) ⟨2030, 1, 1⟩ = 2271 ∧ anteilGrundAm (some ⟨2030, 1, 1⟩) ⟨2029, 12, 31⟩ = 1776 := by
   decide
 
 /-- Wer 15 von 30 Tagen leistet, bringt dem Rechtsträger die halbe Rettungsgeld-Höhe. -/
@@ -679,5 +701,9 @@ theorem zdg_verjaehrung_grenze :
       anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 30⟩ ⟨2020, 6, 1⟩ = .nein ∧
       anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 21⟩ ⟨2020, 4, 15⟩ = .offen := by
   decide +kernel
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : zivildienstgeld none ⟨2022, 12, 31⟩ .sonstiges false .nein .nein = none ∧
+    zivildienstgeld none ⟨2023, 1, 1⟩ .sonstiges false .nein .nein ≠ none := by decide +kernel
 
 end AustrianLawLean.ZDG.Bezuege

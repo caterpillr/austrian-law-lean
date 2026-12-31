@@ -102,9 +102,9 @@ Vorgängergesetz 1992 nur Dienstrecht der Totenbeschauer, Steuerrecht und Urnenf
 ## Nicht modelliert
 
 * Obduktionen in öffentlichen Krankenanstalten (Krankenanstaltenrecht).
-* §§ 2, 4, 5, 7 (Beschau, Todesfallsanzeige, Behandlungsschein, Durchführung), § 6 Abs 3 (Einsargung) und 4, §§ 10 und 11 (Protokoll,
-  Formblätter), § 12 Abs 1 und 3, § 13 Abs 1, 2 und 4, §§ 14 und 15 (Durchführung der Obduktion), §§ 19 und 20 (Einsargung, Thanatopraxie), § 25
-  Abs 3, 5 und 6, §§ 26 bis 28 (Verfahren und Durchführung der Überführung).
+* § 2 (Pflicht zur Totenbeschau), § 6 Abs 3 (Einsargung) und 4, § 12 Abs 1, § 13 Abs 1 und 4, § 25 Abs 3, 5 und 6.
+* §§ 4, 5, 7, 10 bis 15 (Anzeige, Behandlungsschein, Protokoll, Obduktion) stehen in Teilen in `StmkLBG/Anzeige.lean`,
+  §§ 19, 20, 22 und 26 bis 28 (Sarg, Thanatopraxie, Einäscherung, Überführung) in `StmkLBG/Ueberfuehrung.lean`.
 -/
 
 -- Modultabelle: §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen)
@@ -166,21 +166,25 @@ def anzeigen (stichtag : Datum) (verdacht todesursacheKlar krankheit kindUnterEi
 /-- § 9 Abs 1 und 2 und § 13 Abs 3: Darf der Totenbeschauschein ausgestellt werden? `totenbeschauDurchgefuehrt`: die Totenbeschau ist
 durchgeführt; `faelleDesParagraph8`: Anzeigefall; `freigegeben`:
 die Leiche ist zur Bestattung freigegeben; `obduktionNichtBekanntgegeben`: eine Obduktion läuft oder ihr Ergebnis ist noch nicht
-bekanntgegeben bzw. ausgefolgt. -/
+bekanntgegeben bzw. ausgefolgt.
+@key 20000024/p13/abs3/satz5 -/
 def scheinAusstellbar (stichtag : Datum) (totenbeschauDurchgefuehrt faelleDesParagraph8 freigegeben
     obduktionNichtBekanntgegeben : Bool) : Option Bool :=
   ab inKraft stichtag (totenbeschauDurchgefuehrt && (!faelleDesParagraph8 || freigegeben) && !obduktionNichtBekanntgegeben)
 
 /-- § 12 Abs 2 Satz 2: Ist das dort verlangte Zustimmungserfordernis erfüllt oder gar nicht anwendbar? Das sagt nicht, dass
 obduziert werden darf: für öffentliche Krankenanstalten gilt das Krankenanstaltenrecht (nicht modelliert), für die Person des
-Obduzenten samt diesem Erfordernis `darfObduzieren`. -/
+Obduzenten samt diesem Erfordernis `darfObduzieren`.
+@key 20000024/p12/abs2/satz2 -/
 def zustimmungserfordernisErfuellt (stichtag : Datum) (behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich : Bool) :
     Option Bool :=
   ab inKraft2014 stichtag (behoerdlich || oeffentlicheAnstalt || verfuegung || angehoerigeSchriftlich)
 
 /-- § 12 Abs 2: Steht fest, dass diese Ärztin oder dieser Arzt nicht obduzieren darf? `nein`, wenn das Zustimmungserfordernis
 (Satz 2) fehlt, die Berechtigung zur selbstständigen Berufsausübung fehlt (Satz 1) oder die Person die verstorbene unmittelbar vor
-dem Tod behandelt hat (Satz 4). Sonst nur `offen`: Die Sätze nennen notwendige Bedingungen und Ausschlüsse. -/
+dem Tod behandelt hat (Satz 4). Sonst nur `offen`: Die Sätze nennen notwendige Bedingungen und Ausschlüsse.
+@key 20000024/p12/abs2/satz1
+@key 20000024/p12/abs2/satz4 -/
 def darfObduzieren (stichtag : Datum) (behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich selbststaendigBerechtigt
     unmittelbarVorTodBehandelt : Bool) : Option Wertung :=
   (zustimmungserfordernisErfuellt stichtag behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich).map fun erfuellt =>

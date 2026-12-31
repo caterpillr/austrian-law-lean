@@ -340,6 +340,382 @@
       "dateien": [
         "AustrianLawLean/KtnStrG/Benuetzung.lean"
       ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011337",
+      "hash": "sha256:2c3af4250aa7160e2f80a621bb1bb8e01e66db0f05b05be259791f26ff30094c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Einreihung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LKT40011393",
+      "hash": "sha256:8ebc6556f04c27ce68c74b941f66035027a97f92ddf1fa02f8f4b3f9e752e2b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Einreihung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40018180",
+      "hash": "sha256:0e502add32cded0b6fdf34743621e763484481f2c64d5256e6b401d870f0914b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011350"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40011359",
+      "hash": "sha256:c307e4b87dba9ed251418edf4c6ab9a2d8726c08308b1124d77353a1c049ebfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40018183",
+      "hash": "sha256:a99a609e09ed4784801a97927e931aba07fd4f8f251e10cde6906be15962e006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011358"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40018184",
+      "hash": "sha256:d307a3f8e08bc411dee7bf4435f4452543d822ce23f6f2b6e0ac3b329e6e16be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011360"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40018187",
+      "hash": "sha256:9af7089fd3bd8dabf2ab5ee007f6c9a58cdf9ddae2b472add3aa361cba262c2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ],
+      "historisch": [
+        "LKT40011367"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "LKT40019959",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "LKT40018170",
+      "hash": "sha256:a2e7ac37892b8682d5fce2e17df1587397540e763daafd505e18a868d627d00e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Tunnel.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT40011399",
+      "hash": "sha256:84e315625d228185cadb13ec2d8c07d26acf1a0b9e425e957850ff13be43cfe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LKT40011400",
+      "hash": "sha256:e03b4babb4c6b787a5f6fbb185680b1d72e4b4d653f02dfd41fba5b62cdd7853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LKT40011401",
+      "hash": "sha256:076d6b2b7df3d05b665b17bf1eb6b3c2c0121a561e35c95b13242bdb508fb083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LKT40015079",
+      "hash": "sha256:cf130b08cac15e2b3010129044c9dca502a5de4cc49cb014509e3b8659661848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ],
+      "historisch": [
+        "LKT40011402"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LKT40011398",
+      "hash": "sha256:9b762ab74f3f24d40936afeae2b593ad676775f53c1062216f06b2d12a55fba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40018176",
+      "hash": "sha256:57219621308f67072665202951ffb02ba807b63917be4c78ef91dff4421c7838",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Erhaltungspflicht.lean"
+      ],
+      "notiz": "Pflicht je Straßengruppe",
+      "historisch": [
+        "LKT40011341"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40011343",
+      "hash": "sha256:45375e42d4b63dc2e3192cf89f2e8d502a604b03ebd0a14f6092867f31ba3da7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 1 bis 6"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40019956",
+      "hash": "sha256:87a615bd9145769adf19d06cf8670db410f37caa10edc390c522a17ab2535c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 6, 7 und Schlussteil des Abs 8 nicht modelliert",
+      "historisch": [
+        "LKT40018178",
+        "LKT40011346"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40011354",
+      "hash": "sha256:159de0a5558894f1849f485cb5fd7c0ab6ba11778350387c9a7cee523307ed17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Erhaltungspflicht.lean"
+      ],
+      "notiz": "Abschlagszahlungen nicht modelliert"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40011355",
+      "hash": "sha256:41cf66835b5840177b88dcf23204338e0765f581fc37de0e435de2f3f8e4b7e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Erhaltungspflicht.lean"
+      ],
+      "notiz": "Einigungen nicht modelliert"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40018185",
+      "hash": "sha256:83dc2152b6cf5d2feef4d190cb13efc57cc1b514df19518797f2d287d41f089c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Erhaltungspflicht.lean"
+      ],
+      "notiz": "Leistungen der Gemeinde im Ortsgebiet",
+      "historisch": [
+        "LKT40011362"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40011361",
+      "hash": "sha256:d9a001904e68f7218ac2caa17dc61590f28df1d2db459e1e435f55ace13b8c32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kreuzungen.lean"
+      ],
+      "notiz": "Abs 2; Abs 1 nicht modelliert"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40019957",
+      "hash": "sha256:900fb3d9bd2f7f41cdfaf184f7b16b426235d30d0d0ab7d822f401aac3f736fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kreuzungen.lean"
+      ],
+      "notiz": "Fassung vor 1. 6. 2018 nicht gelesen",
+      "historisch": [
+        "LKT40018186",
+        "LKT40015078",
+        "LKT40011670"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40011365",
+      "hash": "sha256:38bb6808f5e83ba31c3a2e8782a25ebbfeec28031bd23cc9e593ce06dcf20280",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Kreuzungen.lean"
+      ],
+      "notiz": "Bewilligung, Herstellung und Erhaltung neuer Kreuzungen"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40018188",
+      "hash": "sha256:2bdbe1caacdaa7e552e0569373335e70aaaff9b4cbce1fb69e2adc8e1b64a3f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Erhaltungspflicht.lean"
+      ],
+      "notiz": "Abs 2 nicht modelliert",
+      "historisch": [
+        "LKT40011366"
+      ]
     }
   ],
   "judikatur": [

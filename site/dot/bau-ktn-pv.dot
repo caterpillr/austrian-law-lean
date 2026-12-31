@@ -1,0 +1,28 @@
+digraph "Solaranlage (Photovoltaik) in Kärnten" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Solaranlage (Photovoltaik) in Kärnten"; labelloc=t; fontname="Helvetica";
+  "stichtag" [label="Noch bis 31. Dezember 2026:\nAnsuchen, Anzeige oder Meldung,\nsonst die Anlage errichtet?", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Noch bis 31. Dezember 2026: Ansuchen, Anzeige oder Meldung, sonst die Anlage errichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278922/NOR40278922.html", fillcolor="#dbe9f7"];
+  "pv0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahrenAm", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "eabg1" [label="Auf oder an einem Gebäude oder\nBauwerk, das nicht vor allem der\nStromerzeugung dient?", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Auf oder an einem Gebäude oder Bauwerk, das nicht vor allem der Stromerzeugung dient?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html", fillcolor="#f2f2f2"];
+  "eabg2" [label="Sicher kein Denkmalschutz?", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Sicher kein Denkmalschutz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html", fillcolor="#f2f2f2"];
+  "eabg3" [label="Höchstens 100 m² Projektfläche oder\nsicher keine Flugplatz-\nSicherheitszone?", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Höchstens 100 m² Projektfläche oder sicher keine Flugplatz- Sicherheitszone?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html", fillcolor="#f2f2f2"];
+  "eabg4" [label="Sicher keine erheblichen Folgen für\nMensch oder Umwelt, Anlage sicher,\nStand der Technik, Fachbetrieb?", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Sicher keine erheblichen Folgen für Mensch oder Umwelt, Anlage sicher, Stand der Technik, Fachbetrieb?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278872/NOR40278872.html", fillcolor="#f2f2f2"];
+  "pv-mit" [label="Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.\nAuf freier Fläche auch\ndie Raumordnung.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahrenAm", tooltip="Zuerst schriftlich der Baubehörde mitteilen, dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten. Elektrizitätsrecht und Netzbetreiber extra prüfen. Auf freier Fläche auch die Raumordnung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahrenAm", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv27-frei" [label="Ab 2027 frei: keine\nGenehmigung, Anzeige oder\nMitteilung (EABG), auch\nnicht wegen der Schutzzone.\nNetzbetreiber und\nZustimmung der Eigentümer\nbleiben.", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Ab 2027 frei: keine Genehmigung, Anzeige oder Mitteilung (EABG), auch nicht wegen der Schutzzone. Netzbetreiber und Zustimmung der Eigentümer bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv27-pruefen" [label="Ab 2027: nicht sicher frei.\nVorher klären, ob das EABG\neine Anzeige oder\nGenehmigung verlangt.", URL="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren", tooltip="Ab 2027: nicht sicher frei. Vorher klären, ob das EABG eine Anzeige oder Genehmigung verlangt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html", fillcolor="#d0d0d0", peripheries=2];
+  "stichtag" -> "pv0" [label="ja"];
+  "pv0" -> "pv-mit" [label="ja"];
+  "pv0" -> "pv-offen" [label="nein oder\nweiß nicht"];
+  "stichtag" -> "eabg1" [label="nein oder\nweiß nicht"];
+  "eabg1" -> "eabg2" [label="ja"];
+  "eabg2" -> "eabg3" [label="ja"];
+  "eabg3" -> "eabg4" [label="ja"];
+  "eabg4" -> "pv27-frei" [label="ja"];
+  "eabg4" -> "pv27-pruefen" [label="nein oder\nweiß nicht"];
+  "eabg3" -> "pv27-pruefen" [label="nein oder\nweiß nicht"];
+  "eabg2" -> "pv27-pruefen" [label="nein oder\nweiß nicht"];
+  "eabg1" -> "pv27-pruefen" [label="nein oder\nweiß nicht"];
+}

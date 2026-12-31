@@ -46,7 +46,8 @@ theorem frage_fuenfundvierzig_quadratmeter :
   rw [hv, ueber_40_qm_immer_bewilligung land (qm 45) (by decide) v hv]
 
 /-- **Frage:** Gilt ein Gartenhaus mit 15 m² in Oberösterreich als frei?
-    **Antwort:** Ja, bis einschließlich 15 m²; mit 15 m² und einem Quadratdezimeter ist es
+    **Antwort:** Ja, bis einschließlich 15 m² bebauter Fläche, wenn es ein Geschoß zu ebener Erde hat, frei steht,
+    die Abstände einhält und im Bauland liegt (§ 26 Z 11 Oö. BauO); mit 15 m² und einem Quadratdezimeter ist es
     in Oberösterreich anzeigepflichtig (`grenze_oberoesterreich`). -/
 theorem frage_oberoesterreich_15 :
     Bauordnung.verfahren .oberoesterreich (haus (qm 15)) Lage.hausgarten = some .frei ∧

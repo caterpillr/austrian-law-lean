@@ -1,0 +1,122 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001506",
+  "indizes": [
+    "70 Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40038695",
+      "hash": "sha256:d6eb1f87007a5725edf5bf5e72127d315a750e5330fd9badb865223a1f7f9938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40038672",
+      "hash": "sha256:b54babcbbdaa21d82f03db5eb8b9f90e50a2067af222d068eb26afa3a5f686f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40038676",
+      "hash": "sha256:9bb0cc69245f9ef64734fb815fd1204eb2aa8a420194c953fa8647fc55d473b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40038679",
+      "hash": "sha256:0e47a85edccf8b2b2cd6e8f85a83aad74f6b49458807886d538b2ca6cff223e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40038681",
+      "hash": "sha256:a37de13a42805cdff50e30a60902c680f202a8ee58c166bd19dad85a8214f55b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40038682",
+      "hash": "sha256:bd850c87f2c339b3c0c87dd8bcb47c03177a64ded9fca1caea864ef7cc5b0d5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40038696",
+      "hash": "sha256:62749bc7f1e71a067341e6393cb5d49b87bf78e0b2c5e394650623808a901271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40038684",
+      "hash": "sha256:77a822273ae9bbd5fff63e9591d235bba1028d1c2c429ad41226c76211acd3f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Besamung.lean"
+      ]
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 # Fehler im RIS
 
-*Inoffiziell, keine Rechtsauskunft.*
+Stellen, an denen der Text im RIS vom Gesetzblatt abweicht, jede mit beiden Texten und dem Beleg. Verbindlich ist der Text im
+**Bundesgesetzblatt**, bei Landesrecht im **Landesgesetzblatt**: Das Recht selbst ist hier in Ordnung. Fehler im Gesetz stehen unter [Fehler im Gesetz](fehler.html).
 
-Verbindlich ist der Text im **Bundesgesetzblatt**, bei Landesrecht im **Landesgesetzblatt**. Das RIS bereitet Gesetze und
-Verordnungen daraus zu einer geltenden Fassung auf, und dabei passieren selten Fehler: ein fehlender Wert in einer Tabelle, ein
-Tippfehler, ein falscher Kurztitel. Diese Seite sammelt solche Stellen, jede mit beiden Texten und dem Beleg.
-
-Das Recht selbst ist hier in Ordnung. Fehler im Gesetz stehen unter [Fehler im Gesetz](fehler.html).
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft.</p>
 
 <!-- RIS_ABWEICHUNGEN -->
 
 ## Was hier steht und was nicht
+
+Das RIS bereitet Gesetze und Verordnungen zu einer geltenden Fassung auf, und dabei passieren selten Fehler: ein fehlender Wert in
+einer Tabelle, ein Tippfehler, ein falscher Kurztitel.
 
 * **Aufgenommen** wird nur, was am Bundes- oder Landesgesetzblatt nachgeprüft ist. Womit, steht auf der jeweiligen Seite. Für
   Niederösterreich ist es teils nur die Abschrift des Landesgesetzblatts im RIS, nicht das gedruckte Blatt.

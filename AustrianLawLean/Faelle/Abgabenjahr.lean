@@ -44,9 +44,9 @@ Was trifft die Familie an Abgaben, und was weiß das Modell nicht?
 * **Das Kalenderjahr entscheidet (`lohnsteuer_2026_2027`, `abgaben_2026_2027`, `vignette_2027`, `lohnsteuer_2028`):** Dieselbe
   Familie (mit den Daten der Vorgänge im Juni 2027, `familie2027`) zahlt 2027 weniger Lohnsteuer (4 754 Euro statt 4 877 Euro),
   aber mehr Elektrizitätsabgabe (52,50 statt 3,50 Euro) und mehr Mineralölsteuer (19,28 statt 18,60 Euro); die berechenbaren
-  Posten ergeben ohne Vignette 6 519,83 Euro statt 6 583,21 Euro. Die Jahresvignette 2027 (gültig ab 1. 12. 2026) hat im Modell
-  keinen Preis, die Vignettenpreisverordnung für 2026 ist im RIS nicht kundgemacht: `nichtBerechenbar`, nicht der
-  Vorjahrespreis. Für 2028 liegen Tarif und Absetzbeträge nicht vor.
+  Posten ergeben ohne Vignette 6 519,83 Euro statt 6 583,21 Euro. Die Jahresvignette 2027 (gültig ab 1. 12. 2026), im Jänner 2027
+  gekauft, kostet 108,90 statt 106,80 Euro (§ 12 Abs 6 BStMG; mit ihr 6 628,73 Euro); bis 31. Dezember 2026 gekauft,
+  hätte sie noch 106,80 Euro gekostet. Für 2028 liegen Tarif und Absetzbeträge nicht vor.
 * **Ohne Pkw (`ohne_pkw`):** Hat die Familie keinen Pkw, fallen die Kfz-Abgaben weg (hier fünf, die NoVA hat die Familie nicht)
   (`Lebenslage.ohne_pkw_keine_kfz_abgaben`); die Summe der berechenbaren Posten sinkt auf 6 045,47 Euro, die
   Versicherungssteuer auf die der beiden anderen Versicherungen.
@@ -61,7 +61,7 @@ typischen Kosten einer Familie.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: erfundener Fall: die Abgaben einer Wiener Mieterfamilie mit Pkw, Hund und Urlaub im Jahr 2026 (berechenbare Posten 6.690,01 Euro, je nach Lesart 5.642,71 bis 6.690,01 Euro) und im Jahr 2027 (Lohnsteuer, Elektrizitätsabgabe, Mineralölsteuer, Vignette ohne Preis); erfundene Zahlen | `summe_bekannt_2026`, `lesarten_familie`, `luecken_familie`, `abgaben_2026_2027`, `lohnsteuer_2026_2027`
+-- Modultabelle: erfundener Fall: die Abgaben einer Wiener Mieterfamilie mit Pkw, Hund und Urlaub im Jahr 2026 (berechenbare Posten 6.690,01 Euro, je nach Lesart 5.642,71 bis 6.690,01 Euro) und im Jahr 2027 (Lohnsteuer, Elektrizitätsabgabe, Mineralölsteuer, Vignette nach dem Kauftag); erfundene Zahlen | `summe_bekannt_2026`, `lesarten_familie`, `luecken_familie`, `abgaben_2026_2027`, `lohnsteuer_2026_2027`
 
 namespace AustrianLawLean.Faelle.Abgabenjahr
 
@@ -80,7 +80,7 @@ def pkw : Kfz :=
     haftpflichtpraemieCent := 60000, tankfuellungen := [fuellung],
     parken := some { ort := .kurzparkzone, fahrzeug := ⟨true, none, false⟩, satzCent := some 100, minuten := 600,
                      tarifEinheitMinuten := 15 },
-    vignette := some (BStMG.Vignette.jahresvignette 2026) }
+    vignette := some (BStMG.Vignette.jahresvignette 2026, ⟨2025, 12, 1⟩) }
 
 /-- Die Lebenslage der Familie im Jahr 2026. -/
 def familie : Lebenslage :=
@@ -146,7 +146,7 @@ def familie2027 : Lebenslage :=
   { familie with
     jahr := 2027
     strom := familie.strom.map fun s => { s with zeitpunkt := ⟨2027, 6⟩ }
-    pkw := some { pkw with tankfuellungen := [fuellung2027], vignette := some (BStMG.Vignette.jahresvignette 2027) } }
+    pkw := some { pkw with tankfuellungen := [fuellung2027], vignette := some (BStMG.Vignette.jahresvignette 2027, ⟨2027, 1, 15⟩) } }
 
 /-- Dieselbe Familie zahlt 2027 weniger Lohnsteuer (4 754 Euro statt 4 877 Euro). -/
 theorem lohnsteuer_2026_2027 :
@@ -156,17 +156,19 @@ theorem lohnsteuer_2026_2027 :
 /-- Dieselbe Familie zahlt 2027 weniger Lohnsteuer, aber mehr Elektrizitätsabgabe (52,50 Euro statt 3,50 Euro: ab 1. 1. 2027
     wieder 0,015 Euro je kWh) und mehr Mineralölsteuer (19,28 Euro statt 18,60 Euro: der Grundsatz von 482 Euro je 1 000 Liter
     statt der Abfederung von 465 Euro); die CO2-Kosten bleiben (55 Euro je Tonne). Die Summe der berechenbaren Posten ist 2027
-    6 519,83 Euro (ohne die Vignette, die 2027 keinen Preis hat), 2026 ohne Vignette 6 583,21 Euro (mit Vignette 6 690,01 Euro). -/
+    6 628,73 Euro (mit der Vignette, ohne sie 6 519,83 Euro), 2026 ohne Vignette 6 583,21 Euro (mit Vignette 6 690,01 Euro). -/
 theorem abgaben_2026_2027 :
     betrag .elektrizitaetsabgabe familie = .cent 350 ∧ betrag .elektrizitaetsabgabe familie2027 = .cent 5250 ∧
     betrag .mineraloelsteuer familie = .cent 1860 ∧ betrag .mineraloelsteuer familie2027 = .cent 1928 ∧
     betrag .co2Bepreisung familie = .cent 499 ∧ betrag .co2Bepreisung familie2027 = .cent 499 ∧
-    summeBekannt (abgaben familie2027) = 651983 ∧
+    summeBekannt (abgaben familie2027) = 662873 ∧
     summeBekannt (abgaben { familie with pkw := some { pkw with vignette := none } }) = 658321 := by
   decide
 
-/-- Die Jahresvignette 2027 (erster Gültigkeitstag 1. 12. 2026) hat keine Preisgrundlage. -/
-theorem vignette_2027 : betrag .vignette familie2027 = .nichtBerechenbar .satzNichtGelesen := by
+/-- Die Jahresvignette 2027, am 15. 1. 2027 gekauft, kostet 108,90 Euro; am 31. 12. 2026 gekauft 106,80 Euro. -/
+theorem vignette_2027 :
+    betrag .vignette familie2027 = .cent 10890 ∧
+    betrag .vignette { familie2027 with pkw := some { pkw with vignette := some (BStMG.Vignette.jahresvignette 2027, ⟨2026, 12, 31⟩) } } = .cent 10680 := by
   decide
 
 /-- Für das Jahr 2028 liegen Tarif und Absetzbeträge nicht vor. -/

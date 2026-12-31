@@ -7,7 +7,7 @@ import AustrianLawLean.ZPO.Urteilsfaellung412
 
 Das Modul erfasst den Zweiten Titel über die Beschlüsse, soweit § 425 und § 426 (Modul `Beschluesse425`) ihn nicht abdecken: die Bekanntgabe der außerhalb der Tagsatzung gefassten Beschlüsse durch Zustellung und den Sonderfall der abgewiesenen Anträge ohne Vernehmung des Gegners (§ 427), die Begründungspflicht (§ 428), die Unterschrift unter der Urschrift und die Angaben der Ausfertigung (§ 429) sowie die Verweisung für Ausfertigungen, Auszüge, Berichtigung und Ergänzung auf die Vorschriften für Urteile (§ 430). Die Verweise auf §§ 417 bis 419, 423 und 424 werden nicht neu gerechnet, sondern rufen `Urteilsberichtigung419` und `Urteilsfaellung412` auf.
 
-Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 427 (`NOR12020565`), § 428 (`NOR12020566`), § 429 (`NOR12020567`), § 430 (`NOR12020568`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 427 (`NOR12020565`), § 428 (`NOR12020566`), § 429 (`NOR12020567`), § 430 (`NOR40283028`).
 
 Zitate:
 * **§ 427 ZPO:**
@@ -22,7 +22,7 @@ Zitate:
   * § 429 Abs 2 Satz 2: „417, Z 1 und 2, bezeichneten Angaben zu enthalten.“
 * **§ 430 ZPO:**
   * § 430 Satz 1: „In Ansehung der Ertheilung von Ausfertigungen und Auszügen, dann der Berichtigung von Beschlüssen und der Ergänzung derselben, wenn über einen Antrag der Partei theilweise nicht erkannt wurde oder wenn der beantragte Ausspruch über die Erstattung der Processkosten fehlt oder unvollständig ist, gelten die Vorschriften der §§.“
-  * § 430 Satz 2: „418, 419, 423 und 424.“
+  * § 430 Satz 2: „418, 419, 420 und 421.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -63,7 +63,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zum Exekutionsverfah
 
 * **Zustellung an den Gegner (§ 427 Abs 2):** Der Text sagt „ist dem Gegner nur auf Ansuchen des Antragstellers zuzustellen“; ob die Zustellung ohne Ansuchen verboten oder nur nicht vorgeschrieben ist, sagt er nicht. Das Modell liest ‚nur‘ als notwendige Bedingung (ohne Ansuchen `ausgeschlossen`) und lässt für den Fall mit Ansuchen die Lesart als Pflichtparameter offen (`Lesart427Abs2`: Zustellung geboten, `besteht`, oder nur die Bedingung erfüllt, `nichtGeregelt`; `zustellungAnGegnerBeiAbweisung`, `lesarten_427_verschieden`).
 * **Zwei Unterschriften (§ 429 Abs 1):** Der Text nennt den Vorsitzenden und „außerdem“ den Richter, der den Beschluss gefasst hat; ob beide Rollen dieselbe Person erfassen können, sagt er nicht. Das Modell nennt beide Funktionen (`urschriftUnterzeichner`).
-* **Zielverweisung (§ 430):** § 430 nennt Ausfertigungen, Auszüge, Berichtigung und Ergänzung und verweist auf §§ 418, 419, 423 und 424, ohne jeden Gegenstand einem Ziel zuzuordnen; das Modell ordnet nach dem Inhalt der Ziele zu.
+* **Zielverweisung (§ 430):** § 430 nennt Ausfertigungen, Auszüge, Berichtigung und Ergänzung und verweist auf §§ 418, 419, 420 und 421, ohne jeden Gegenstand einem Ziel zuzuordnen; das Modell ordnet nach dem Inhalt der Ziele zu.
 * **Nichtigkeit wegen Begründungsmangels (§ 428):** OLG Graz RG0000183 und OLG Linz RL0000163 nehmen für einzelne Beschlüsse Nichtigkeit bei Mängeln der Begründung oder des Spruchs an, OGH RS0006676 verneint sie für abweisende Verfügungen im Außerstreitverfahren; die Rechtssätze betreffen verschiedene Verfahrensarten und Mängel, § 428 sagt zur Folge nichts. Das Modell bildet nur die Pflicht ab (`begruendungspflichtBeiBeschluss`).
 
 ## Befunde
@@ -73,7 +73,7 @@ Das Modul `Beschluesse427` bildet § 427 bis § 430 in 19 Definitionen und Typen
 * **Bekanntgabe (`zustellung427_beispiele`, `zustellung_an_gegner_nur_auf_ansuchen`):** Außerhalb der Tagsatzung gefasste Beschlüsse sind durch Zustellung bekannt zu geben; abgewiesene Anträge ohne vorhergehende Vernehmung des Gegners sind diesem nur auf Ansuchen zuzustellen.
 * **Begründung (`begruendung428_beispiele`, `begruendungsinhalt_beispiele`, `begruendungsinhalt_entfaellt_bei_entnehmbarem`, `begruendungsinhalt_monoton`):** Beschlüsse über widerstreitende Anträge und abweisende Beschlüsse sind zu begründen; die Anträge und der Sachverhalt sind in der Begründung nur anzugeben, soweit sie nicht dem Schriftsatz oder Protokoll zu entnehmen sind und zum Verständnis erforderlich sind (Wertung).
 * **Urschrift und Ausfertigung (`urschrift429_beispiele`, `ausfertigung429_beispiele`):** Die Urschrift eines vom Senat gefassten Beschlusses unterschreiben der Vorsitzende und der Richter, der den Beschluss gefasst hat; die Ausfertigung enthält die Angaben des § 417 Abs 1 Z 1 und 2. Das Fehlen der Gerichtsbezeichnung oder der Namen der Senatsmitglieder macht nicht nichtig (RS0041465).
-* **Berichtigung und Ergänzung (`beschluss_berichtigung_wie_urteil`, `beschluss_entscheidungswille_nie_berichtigbar`, `berichtigung430_beispiele`, `rechtsschutzbeduerfnis_monoton`, `ergaenzung_beschluss_beispiele`, `beschluss_ergaenzung_wie_urteil`):** § 430 verweist auf die Vorschriften für Urteile; das Modell ruft sie unverändert auf (Sätze `beschluss_berichtigung_wie_urteil` und `beschluss_ergaenzung_wie_urteil`). Eine Entscheidung, die den Entscheidungswillen ändert, ist nie berichtigbar. Der Ergänzungsantrag zum Beschluss ist binnen der Frist des § 423 zu stellen; in dem Beispiel mit Zustellung am 11. 12. 2026 und Frist bis 25. 12. (Feiertag) verschiebt sich das Ende auf den 28. 12. 2026.
+* **Berichtigung und Ergänzung (`beschluss_berichtigung_wie_urteil`, `beschluss_entscheidungswille_nie_berichtigbar`, `berichtigung430_beispiele`, `rechtsschutzbeduerfnis_monoton`, `ergaenzung_beschluss_beispiele`, `beschluss_ergaenzung_wie_urteil`):** § 430 verweist auf die Vorschriften für Urteile; das Modell ruft sie unverändert auf (Sätze `beschluss_berichtigung_wie_urteil` und `beschluss_ergaenzung_wie_urteil`). Eine Entscheidung, die den Entscheidungswillen ändert, ist nie berichtigbar. Der Ergänzungsantrag zum Beschluss ist binnen der Frist des § 420 zu stellen; in dem Beispiel mit Zustellung am 11. 12. 2026 und Frist bis 25. 12. (Feiertag) verschiebt sich das Ende auf den 28. 12. 2026.
 * **Auszüge (`auszug430_beispiele`):** Auszüge aus einem Beschluss sind vollständig mit Beschlussspruch, Gericht, Richtern und Parteien und erst zu erteilen, wenn die Ausfertigungen an die Parteien zugestellt sind.
 
 **Annahmen:**
@@ -114,7 +114,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Urteilsberichtigung419 (Fehlerart419 Luecke423)
+open AustrianLawLean.ZPO.Urteilsberichtigung419 (Fehlerart419 Luecke420)
 
 /-! ## Bekanntgabe außerhalb der Tagsatzung (§ 427) -/
 
@@ -232,21 +232,21 @@ def fehlenWirdNichtigkeit : FehlendeAngabe429 → Ausgang
 
 /-- **§ 430 (Verweis auf § 419):** Für die Berichtigung von Beschlüssen gilt § 419 (`Urteilsberichtigung419.berichtigungMoeglich`): Schreib- und Rechnungsfehler, offenbare Unrichtigkeiten und Abweichungen der
     Ausfertigung von der gefällten Entscheidung können berichtigt werden, was den Entscheidungswillen ändert, nicht. Der Text von § 430 Satz 1 (Sätze 1 und 2 sind ein durch die Paragraphennummern zerschnittener Satz) fasst
-    Ausfertigungen und Auszüge, Berichtigung und Ergänzung zusammen und nennt die Ziele §§ 418, 419, 423 und 424, ohne jeden Gegenstand einem Ziel zuzuordnen; das Modell ordnet nach dem Inhalt der Ziele zu (Wortlautfrage).
+    Ausfertigungen und Auszüge, Berichtigung und Ergänzung zusammen und nennt die Ziele §§ 418, 419, 420 und 421, ohne jeden Gegenstand einem Ziel zuzuordnen; das Modell ordnet nach dem Inhalt der Ziele zu (Wortlautfrage).
     * @key p430/t1/satz1
     * @key p430/t1/satz2 -/
 def berichtigungDesBeschlussesMoeglich (f : Fehlerart419) (offenbar : Wertung) : Ausgang :=
   AustrianLawLean.ZPO.Urteilsberichtigung419.berichtigungMoeglich f offenbar
 
-/-- **§ 430 (Verweis auf §§ 423, 424):** Wenn über einen Antrag der Partei teilweise nicht erkannt wurde oder wenn der beantragte Ausspruch über die Erstattung der Prozesskosten fehlt oder unvollständig ist, gilt
-    für den Beschluss, was § 423 für das Urteil anordnet (`Urteilsberichtigung419.ergaenzungsurteilZuFaellen`): Der Antrag ist binnen vierzehn Tagen nach Zustellung beim Prozessgericht zu stellen (Fristende nach
+/-- **§ 430 (Verweis auf §§ 420, 421):** Wenn über einen Antrag der Partei teilweise nicht erkannt wurde oder wenn der beantragte Ausspruch über die Erstattung der Prozesskosten fehlt oder unvollständig ist, gilt
+    für den Beschluss, was § 420 für das Urteil anordnet (`Urteilsberichtigung419.ergaenzungsurteilZuFaellen`): Der Antrag ist binnen vierzehn Tagen nach Zustellung beim Prozessgericht zu stellen (Fristende nach
     § 126 Abs 2, Parteifrist). Die Lücke ‚Anspruch übergangen‘ wird für den Beschluss als ‚über einen Antrag nicht erkannt‘ gelesen (sinngemäß; Wortlautfrage). Die Ergänzung heißt hier Ergänzungsbeschluss.
     * @key p430/t1/satz1
     * @key p430/t1/satz2 -/
-def ergaenzungDesBeschlussesZuFaellen (luecke : Luecke423) (k : Fristkalender) (zustellung eingebracht : Tag) (antragGestellt beimProzessgericht : Bool) : Ausgang :=
+def ergaenzungDesBeschlussesZuFaellen (luecke : Luecke420) (k : Fristkalender) (zustellung eingebracht : Tag) (antragGestellt beimProzessgericht : Bool) : Ausgang :=
   AustrianLawLean.ZPO.Urteilsberichtigung419.ergaenzungsurteilZuFaellen luecke k zustellung eingebracht antragGestellt beimProzessgericht
 
-/-- **§ 430 (Verweis auf § 424):** Die Verhandlung über die Ergänzung hat auf den Lauf der Rechtsmittelfristen keinen Einfluss (`Urteilsberichtigung419.ergaenzungHemmtRechtsmittelfrist`: `ausgeschlossen`, dass sie
+/-- **§ 430 (Verweis auf § 421):** Die Verhandlung über die Ergänzung hat auf den Lauf der Rechtsmittelfristen keinen Einfluss (`Urteilsberichtigung419.ergaenzungHemmtRechtsmittelfrist`: `ausgeschlossen`, dass sie
     hemmt), auch beim Ergänzungsbeschluss.
     * @key p430/t1/satz1
     * @key p430/t1/satz2 -/
@@ -408,7 +408,7 @@ theorem ergaenzung_beschluss_beispiele :
     ergaenzungsbeschlussMitRekursBekaempfbar true = .besteht ∧ ergaenzungsbeschlussMitRekursBekaempfbar false = .nichtGeregelt := by decide
 
 /-- Der Ergänzungsantrag zum Beschluss folgt dem zum Urteil (Verweisnorm: gleiche Voraussetzungen und gleiche Frist). -/
-theorem beschluss_ergaenzung_wie_urteil (l : Luecke423) (k : Fristkalender) (z e : Tag) (a b : Bool) :
+theorem beschluss_ergaenzung_wie_urteil (l : Luecke420) (k : Fristkalender) (z e : Tag) (a b : Bool) :
     ergaenzungDesBeschlussesZuFaellen l k z e a b = AustrianLawLean.ZPO.Urteilsberichtigung419.ergaenzungsurteilZuFaellen l k z e a b := rfl
 
 /-- Auszug aus einem Beschluss: mit Spruch, Gericht und Parteien vollständig, sonst nicht; vor der Zustellung nicht erteilbar. -/

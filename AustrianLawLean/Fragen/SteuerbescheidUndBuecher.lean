@@ -77,13 +77,14 @@ theorem frage_wareneingangsbuch :
     BAO.Pflichten120.wareneingangsbuchPflicht true true false false = false ∧
     BAO.Pflichten120.wareneingangsbuchPflicht true false true false = false := by decide
 
-/-- **Frage:** Der Umsatz Ihres Hofs lag 2024 und 2025 über 700 000 Euro. Müssen Sie schon 2026 für die Steuer Bücher führen?
-    **Antwort:** Nein, aus 2024 und 2025 folgt die Pflicht erst ab 1. Jänner 2027. Waren Sie auch 2023 über der Grenze, müssen Sie
-    schon 2026 Bücher führen. -/
+/-- **Frage:** Der Umsatz Ihres Hofs lag 2024 und 2025 bei 800 000 Euro. Müssen Sie 2026 oder 2027 für die Steuer Bücher führen?
+    **Antwort:** 2026 nein, denn zwei Jahre über der Grenze wirken erst ab dem übernächsten Jahr, aus 2024 und 2025 also frühestens
+    2027. 2027 auch nicht: Ab dann gilt eine Million Euro, und zwar schon für den Umsatz 2025. Waren Sie auch 2023 über 700 000 Euro,
+    müssen Sie 2026 Bücher führen. Bleibt der Umsatz 2025 und 2026 höchstens eine Million, endet diese Pflicht mit 2027. -/
 theorem frage_buchfuehrungsgrenze_hof :
-    let zwei := fun j : Nat => if j == 2024 || j == 2025 then 70000001 else 0
-    let drei := fun j : Nat => if j == 2023 || j == 2024 || j == 2025 then 70000001 else 0
-    BAO.Pflichten120.pflicht zwei 2026 = some false ∧ BAO.Pflichten120.pflicht zwei 2027 = some true ∧
-    BAO.Pflichten120.pflicht drei 2026 = some true := by decide
+    let zwei := fun j : Nat => if j == 2024 || j == 2025 then 80000000 else 0
+    let drei := fun j : Nat => if j == 2023 || j == 2024 || j == 2025 || j == 2026 then 80000000 else 0
+    BAO.Pflichten120.pflicht zwei 2026 = some false ∧ BAO.Pflichten120.pflicht zwei 2027 = some false ∧
+    BAO.Pflichten120.pflicht drei 2026 = some true ∧ BAO.Pflichten120.pflicht drei 2027 = some false := by decide
 
 end AustrianLawLean.Fragen.SteuerbescheidUndBuecher

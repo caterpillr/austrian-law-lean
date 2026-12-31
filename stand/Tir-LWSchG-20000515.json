@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000515",
+  "indizes": [
+    "5025 Land- und forstw. Schule"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40053034",
+      "hash": "sha256:939f527494e1b52d29f8a4040c620e428a5864416faa7229947a24c18337e495",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40043190",
+      "hash": "sha256:7070e29ce98b195c3ce10306c397debbc71245da26042788fbdebc3b7d00aef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40053035",
+      "hash": "sha256:d8ee4cf545d941283d8786cb85fecc31bfdd247c1d4cd9c152dd36ed78e01144",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40033926",
+      "hash": "sha256:a2a9953ec9bf6398209efde2d00f312095e47a677d1a56ef4e8229bf05806e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "LTI40043194",
+      "hash": "sha256:c903934c6920b3558ae3614f4abeca41647bffcf11cabe7fb8d9e911652d7b8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
+      ]
+    }
+  ]
+}

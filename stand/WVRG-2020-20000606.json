@@ -1,0 +1,193 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000606",
+  "indizes": [
+    "80 Wirtschafts- und Verkehrsrecht (W)",
+    "80/20 Gewerberechtliche und sonstige wirtschaftsrechtliche Vorschriften"
+  ],
+  "normen": [
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40014251",
+      "hash": "sha256:d10e05a0f61fa6083eac4f455a2ba13c8109afb2a2d6319212995248261ff39a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40014259",
+      "hash": "sha256:2a878fb9c76f45ef499789b199509845904707b3b51493a1eba96c92ca8fcf43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40014260",
+      "hash": "sha256:0533fa25b1ecf47e8771f473291b108eddc42d803a53817bd92b8408ce57d56b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40014261",
+      "hash": "sha256:bff39b6141000a5b570efd00dcae789d8f54a044340fa9402844d96f07909648",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40014264",
+      "hash": "sha256:0e8ff955e76a945e607e3013a51db9c0614368bc5e717139b0ac47b0e2ad3d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40014266",
+      "hash": "sha256:e6375b94ca72fb73d94b4250d21033ddd61e018478c99b881238f19388c9883e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40014269",
+      "hash": "sha256:70b8841472b22b7ef339f660ae0b807a51b1f81855eaec1c718635c7b9e50996",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40014271",
+      "hash": "sha256:538ddb5461c357408ac3d80ba448691b94499a61b816d847284325dc8291b9e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40014272",
+      "hash": "sha256:a7a9080fbe8e42d67788267b5286138dea23efc44b978edb684a9a32ffafe213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40014273",
+      "hash": "sha256:ae9e4a22823d71acdbfd97b38d0db3362f90c21ef196f5a3743f46afb428685d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean",
+        "AustrianLawLean/WienVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40017145",
+      "hash": "sha256:51756f38834c405c6ef8126efda58b534afe6d7e46be4694a402efd2661e807d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017144",
+      "hash": "sha256:813e7e79dac906794c95ad227ed204944c54c1cb0a7085d7337a9799fd4bccee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LWI40014275",
+      "hash": "sha256:1a623863ff4c80a297ce84835f6a6f3e27b65d3deedcdd5f8654ad3fe34c7f04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+digraph "Bild 5: Anmelden, bis wann?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Anmelden, bis wann?"; labelloc=t; fontname="Helvetica";
+  "hwe" [label="Ziehen Sie ein: Melden Sie\ndamit einen neuen\nHauptwohnsitz und haben\nschon einen in Österreich?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.umzugErfuellt", tooltip="Ziehen Sie ein: Melden Sie damit einen neuen Hauptwohnsitz und haben schon einen in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#dbe9f7"];
+  "umzug" [label="Binnen drei Tagen nach dem\nEinzug anmelden (Ende an\nSa, So, Feiertag: besser\nvorher). Gibt es schon einen\nHauptwohnsitz: gleichzeitig\ndie alte Wohnung abmelden\noder, wenn Sie sie behalten,\nummelden.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.umzugErfuellt", tooltip="Binnen drei Tagen nach dem Einzug anmelden (Ende an Sa, So, Feiertag: besser vorher). Gibt es schon einen Hauptwohnsitz: gleichzeitig die alte Wohnung abmelden oder, wenn Sie sie behalten, ummelden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#d0d0d0", peripheries=2];
+  "anm" [label="Binnen drei Tagen nach dem\nEinzug anmelden: Meldezettel,\nUnterschrift des Unterkunft-\ngebers, Ausweisurkunden.\nEnde an Sa, So oder Feiertag:\nbesser vorher.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.anmeldung", tooltip="Binnen drei Tagen nach dem Einzug anmelden: Meldezettel, Unterschrift des Unterkunft- gebers, Ausweisurkunden. Ende an Sa, So oder Feiertag: besser vorher.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#d0d0d0", peripheries=2];
+  "hwe" -> "umzug" [label="ja"];
+  "hwe" -> "anm" [label="nein"];
+  "hwe" -> "umzug" [label="unklar"];
+}

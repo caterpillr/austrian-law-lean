@@ -186,7 +186,399 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/GebAG/Frist.lean"
+        "AustrianLawLean/GebAG/Frist.lean",
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40164073",
+      "hash": "sha256:0ee080daba7cf6a7af4b1ec7c1a6e57ae5fd94cf27931050772f1b978f65b032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ],
+      "historisch": [
+        "NOR40095135"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40214135",
+      "hash": "sha256:34aa9745ff7256916d61a001c5c89feec81ba492592a05024244fcdd9fbb282b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40238967",
+      "hash": "sha256:9b7da521de92c678a640d57badd33dbd2dd2249df8f4a8d7ab2891c9809805f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40095139",
+      "hash": "sha256:9f82525f2c201b961949cd89faeea1560c421c6054f9998c46291edb0d53d175",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40095140",
+      "hash": "sha256:ea132f5a020589e206cf2db8f5b59540df5c1a78984757e6d79c95552f4a82a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40021656",
+      "hash": "sha256:434f6d48df03d560358f92e70c719e3a10011ac3854f1e86a3fa9eab4c80886d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12037750",
+      "hash": "sha256:2d9b4a13a54d6cee75d775605b80681a25b7659dfff8e2582f18fc3a07677664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "NOR40238972",
+      "hash": "sha256:15aed9e1fd062cc7b240c14b1af61598c0f520b4ea2fb8e9deb4c105aac71a7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean",
+        "AustrianLawLean/GebAG/Sachverstaendige.lean",
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40238968",
+      "hash": "sha256:3cb592fe1b4ef4537dacab23724a7ed6d006490ed38a7b1c6e3ed59bd5a8ec86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ],
+      "historisch": [
+        "NOR40095141"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40238969",
+      "hash": "sha256:e22d31dc5d692d7222dabb4ae9aaf09d0068ba89cba808f6105fca8af7bd9726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ],
+      "historisch": [
+        "NOR40124522"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40154445",
+      "hash": "sha256:190f83b3751c93f828e91b98425b68142e05c9d1bb2fefa0b20f26b4db323285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ],
+      "historisch": [
+        "NOR40105076"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40106047",
+      "hash": "sha256:0b7a17e3e4eea734ec0fcf8bac9901e33bf257cb359ed3b44059ac1605c16566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40105077",
+      "hash": "sha256:b6e9722d1d0adecfcf594dd01dc45db566c772cd5d3d16275471993a3b4a4d4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40154446",
+      "hash": "sha256:0d543a2e0050f606fb0a3664987f07c9ed911ca18b2ebaf7339c07273e15335a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40238970",
+      "hash": "sha256:87c8dff924be948db27ff2fb2d27d01de84eedc3c7542e2d32e62f18528b8728",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40238971",
+      "hash": "sha256:e13a6882c083183555f454547bb0803fa9e2d019ff47865a5be424cd06d35b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12037761",
+      "hash": "sha256:2e8a114712d8ac0b20f83b55cf5550c3a3d73aee8fcb452ddc3004515a48c6ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12037762",
+      "hash": "sha256:9e407c72c938fa7ef4a2ba69dcd8670495d05dbe3a85c3e5c2cc318e74f82bf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12037763",
+      "hash": "sha256:f19143f547252530d22d0ffef6d54e18b030912bd0c76321c472031fbebb8eeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40162298",
+      "hash": "sha256:35452a8cdd6292a70bcbb169f36efb379306d62b68a5d964182fd04f8b3f7f1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40021683",
+      "hash": "sha256:b6d9b688f7806a1cd2063da22b36fb243bc0d6eef51487eff0242bb16e75094a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40021684",
+      "hash": "sha256:367b022ad7335eb1203e3db976eac0cb4b96f25b9c308aad287c384b2aa2026f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40021686",
+      "hash": "sha256:9dd3fe39ad8449ced614faf8f069c58a6263410e0958a5c04ed68117170a2853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12037758",
+      "hash": "sha256:510dc39af82e20fead2c309579a02601f251c348efa4faec178ed23b0d02b4a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12030152",
+      "hash": "sha256:6a9a2e6c0c1a5064b91a1c0d2003babf016a6db2eedd66b261f11b44585bde80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40227469",
+      "hash": "sha256:f73ca1c61ed216a1885e3409fb191f30970a8a7ec2ecf2db6e3d2ee51e861d5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40021687",
+      "hash": "sha256:3b21329c39739d81aaa40e9091b78fd19d02197ae4a2f45391ed0f8778eb787a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifKfz.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40053610",
+      "hash": "sha256:ed01fc65f4b1c98d0435930aecf15092092e85f8c93504c8792b5e4888121da0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40021685",
+      "hash": "sha256:0baf9ce24a8f8e0bfa3e3005e2d60e0477220706e0026bfd26f55840a9f0f60b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifTier.lean"
       ]
     }
   ],
@@ -213,6 +605,126 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifTier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifKfz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifKfz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifSchaetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifSchaetzung.lean"
       ]
     }
   ]

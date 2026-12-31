@@ -1,9 +1,11 @@
-{"kurz": "VbVG", "gesetzesnummer": "20004425", "titel": "Verbandsverantwortlichkeitsgesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 33,"eintraege":[
+{"kurz": "VbVG", "gesetzesnummer": "20004425", "titel": "Verbandsverantwortlichkeitsgesetz", "stand": "2026-12-30", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 35,"eintraege":[
 ["§ 0","NOR30004820","Norm","",[]],
 ["§ 1","NOR40095468","Paragraph","Verbände",[["g1","1. Abschnitt"],["g2","Anwendungsbereich und Begriffsbestimmungen"]]],
 ["§ 2","NOR40071333","Paragraph","Entscheidungsträger und Mitarbeiter",[]],
 ["§ 3","NOR40071334","Paragraph","Verantwortlichkeit",[["g1","2. Abschnitt"],["g2","Verbandsverantwortlichkeit – Materiellrechtliche Bestimmungen"]]],
-["§ 4","NOR40254276","Paragraph","Verbandsgeldbuße",[]],
+["§ 4","NOR40283200","Paragraph","Verbandsgeldbuße",[]],
+["§ 4a","NOR40283202","Paragraph","Anzahl der Tagessätze und ihre Bemessung (Modell Richtlinienumsetzung)",[]],
+["§ 4b","NOR40283203","Paragraph","Anzahl der Tagessätze und ihre Bemessung (Modell Allgemeine Bemessung)",[]],
 ["§ 5","NOR40071336","Paragraph","Bemessung der Verbandsgeldbuße",[]],
 ["§ 6","NOR40071337","Paragraph","Bedingte Nachsicht der Verbandsgeldbuße",[]],
 ["§ 7","NOR40071338","Paragraph","Bedingte Nachsicht eines Teiles der Verbandsgeldbuße",[]],
@@ -27,7 +29,7 @@
 ["§ 25","NOR40095492","Paragraph","Verfahren bei Widerruf einer bedingten Nachsicht",[]],
 ["§ 26","NOR40095495","Paragraph","Verständigung der zuständigen Verwaltungs- oder Aufsichtsbehörde",[]],
 ["§ 27","NOR40180948","Paragraph","Vollstreckung von Verbandsgeldbußen",[]],
-["§ 28","NOR40254277","Paragraph","In-Kraft-Treten",[["g1","4. Abschnitt"],["g2","Schlussbestimmungen"]]],
+["§ 28","NOR40283201","Paragraph","In-Kraft-Treten",[["g1","4. Abschnitt"],["g2","Schlussbestimmungen"]]],
 ["§ 29","NOR40071360","Paragraph","Verweisungen",[]],
 ["§ 30","NOR40071361","Paragraph","Vollziehung",[]],
 ["§ 31","NOR40270752","Paragraph","Umsetzung von Richtlinien der Europäischen Union",[]],

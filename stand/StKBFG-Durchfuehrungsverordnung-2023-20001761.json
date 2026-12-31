@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001761",
+  "indizes": [
+    "5060 Kinderbetreuung, Hort"
+  ],
+  "normen": [
+    {
+      "kurz": "StKBFG-Durchführungsverordnung 2023",
+      "gesetzesnummer": "20001761",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40031090",
+      "hash": "sha256:d528a45e3ef52a3b1f480febe383b9faa4b47abc758814e1ef09eb5c376e5d84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Sozialstaffel.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG-Durchführungsverordnung 2023",
+      "gesetzesnummer": "20001761",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40031091",
+      "hash": "sha256:45a6806f9ba0b02ca7862c1b8abd4f10c839a80f01ce378cfcb8f927b8d8d926",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Sozialstaffel.lean"
+      ]
+    }
+  ]
+}

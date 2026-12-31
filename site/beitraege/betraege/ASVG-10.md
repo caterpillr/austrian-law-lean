@@ -1,0 +1,3 @@
+## Pension und Pflege
+| Witwen- oder Witwerpension: Bleiben eigenes Einkommen und Pension zusammen darunter, steigt der Prozentsatz der Pension, höchstens auf 60 (BGBl. II 386/2026 für 2027) | 2 616,70 € je Monat | 2 705,67 € je Monat | [§ 264 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270818/NOR40270818.html) · [Modell](AustrianLawLean/ASVG/Witwenpensionsausmass264.lean) |
+| Kinderzuschuss zur Alters-, Invaliditäts- oder Berufsunfähigkeitspension, je Kind | 29,07 € je Monat | unverändert | [§ 262 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021985/NOR40021985.html) · [Modell](AustrianLawLean/ASVG/Kinderzuschuss262.lean) |

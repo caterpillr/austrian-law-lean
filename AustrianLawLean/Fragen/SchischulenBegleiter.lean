@@ -49,7 +49,7 @@ theorem frage_sbg_anwaerter : alterAnwaerterpruefung ⟨2010, 3, 1⟩ ⟨2026, 3
 
 open KtnSSchG.Ausbildung in
 /-- **Frage:** Ihr Kind ist 15 und fährt sehr gut Schi. Kann es in Kärnten den Schilehrerlehrgang besuchen und noch mit 15 die Abschlussprüfung ablegen?
-    **Antwort:** Nein. In Kärnten darf es mit 15 in den Lehrgang, wenn es EU-Staatsbürgerschaft oder eine gleichgestellte hat und seine Fertigkeiten einen Abschluss erwarten lassen. Zur Abschlussprüfung darf es erst ab dem 16. Geburtstag. -/
+    **Antwort:** Nein. In Kärnten darf es mit 15 in den Lehrgang, wenn es EU-Staatsbürgerschaft oder eine gleichgestellte hat und seine Fertigkeiten einen Abschluss erwarten lassen. Die Kärntner Schischulenverordnung verlangt außerdem Deutschkenntnisse, die bezahlte Kursgebühr und Verlässlichkeit. Zur Abschlussprüfung darf es erst ab dem 16. Geburtstag. -/
 theorem frage_ktn_fuenfzehn :
     zulassungLehrgang ⟨2011, 6, 1⟩ ⟨2026, 12, 1⟩ true ja = some ja ∧
     zulassungAbschlusspruefung ⟨2011, 6, 1⟩ ⟨2027, 2, 1⟩ true true ja = some nein := by decide

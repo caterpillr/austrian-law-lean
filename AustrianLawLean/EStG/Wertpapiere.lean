@@ -6,8 +6,9 @@ import AustrianLawLean.Grundlagen.Richtlinie
 /-!
 # Wertpapiere: realisierte Wertsteigerungen, Derivate, Anschaffungskosten (§§ 27, 27a EStG 1988)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40278425`), § 27a
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40282696`), § 27a
 (`NOR40263362`).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 27 `NOR40278425`.
 
 Zitate:
 * **§ 27 Abs 3 EStG:** „Zu den Einkünften aus realisierten Wertsteigerungen von Kapitalvermögen gehören

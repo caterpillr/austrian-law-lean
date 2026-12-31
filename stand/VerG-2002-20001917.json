@@ -98,8 +98,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VerG/Statuten.lean",
-        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean",
+        "AustrianLawLean/VerG/Rechnungslegung.lean",
+        "AustrianLawLean/VerG/Statuten.lean"
       ]
     },
     {
@@ -302,7 +303,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VerG/Aufbewahrung.lean"
+        "AustrianLawLean/VerG/Aufbewahrung.lean",
+        "AustrianLawLean/VerG/Rechnungslegung.lean"
       ]
     }
   ],

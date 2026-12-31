@@ -1,8 +1,8 @@
 # Plan
 
-*Inoffiziell, keine Rechtsauskunft (siehe [Haftungsausschluss](index.html#haftungsausschluss)).*
-
 Wohin das Projekt will, woran gerade gearbeitet wird und wie man mitmachen kann.
+
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Ziel
 

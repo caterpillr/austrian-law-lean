@@ -196,7 +196,8 @@ inductive Verfahrensart where
 
 /-- Höchstbetrag der Geldstrafe in Euro: § 50 Abs 1 (90), § 49a Abs 1 (365), § 47 Abs 1 (600). Im
     ordentlichen Verfahren gibt es keinen Höchstbetrag des VStG, nur den Strafrahmen der
-    Verwaltungsvorschrift (`none`, nicht „unbegrenzt“ im Sinne eines Rechts auf jede Höhe). -/
+    Verwaltungsvorschrift (`none`, nicht „unbegrenzt“ im Sinne eines Rechts auf jede Höhe). Die 90 € gelten nur, soweit die Verwaltungsvorschriften nicht
+    anderes bestimmen (§ 50 Abs 1 Satz 2; § 134 Abs 3c KFG: Organstrafverfügung mit 100 € beim Telefonieren am Steuer, `NOR40279612`); das bildet die Funktion nicht ab. -/
 def hoechstbetrag : Verfahrensart → Option Nat
   | .organstrafverfuegung => some 90
   | .anonymverfuegung => some 365

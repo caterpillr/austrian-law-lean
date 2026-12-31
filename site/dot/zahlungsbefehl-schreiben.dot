@@ -1,0 +1,34 @@
+digraph "Ein Schreiben wegen Geld: was ist es?\nUnsicher? Mit der kürzesten Frist rechnen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ein Schreiben wegen Geld: was ist es?\nUnsicher? Mit der kürzesten Frist rechnen."; labelloc=t; fontname="Helvetica";
+  "gericht" [label="Kommt das Schreiben\nvon einem Gericht?", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Kommt das Schreiben von einem Gericht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#dbe9f7"];
+  "europa" [label="Ist es ein Europäischer\nZahlungsbefehl\n(Formblatt E)?", URL="docs/AustrianLawLean/ZPO/EuropaeischesMahnverfahren252.html#AustrianLawLean.ZPO.EuropaeischesMahnverfahren252.einspruchsfristEuropaTage", tooltip="Ist es ein Europäischer Zahlungsbefehl (Formblatt E)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105047/NOR40105047.html", fillcolor="#f2f2f2"];
+  "zb" [label="Steht „Zahlungsbefehl“\ndarauf?", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Steht „Zahlungsbefehl“ darauf?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#f2f2f2"];
+  "exek" [label="Ist es eine Bewilligung\nder Exekution\n(Pfändung)?", URL="docs/AustrianLawLean/EO/Bewilligungsverfahren54b.html#AustrianLawLean.EO.Bewilligungsverfahren54b.einspruch54c", tooltip="Ist es eine Bewilligung der Exekution (Pfändung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234037/NOR40234037.html", fillcolor="#f2f2f2"];
+  "gerichtspost" [label="Ein Termin, eine Klage,\nein Versäumungsurteil\noder eine\nAufkündigung?", URL="docs/AustrianLawLean/ZPO/Versaeumungsurteil396.html#AustrianLawLean.ZPO.Versaeumungsurteil396.versaeumungsurteilBeiAusbleiben", tooltip="Ein Termin, eine Klage, ein Versäumungsurteil oder eine Aufkündigung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030213/NOR40030213.html", fillcolor="#f2f2f2"];
+  "mahn" [label="Von Firma, Anwalt\noder Inkasso?", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Von Firma, Anwalt oder Inkasso?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#f2f2f2"];
+  "amt" [label="Bescheid oder\nRückstandsausweis\neines Amts?", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.berufungsfristBeginn", tooltip="Bescheid oder Rückstandsausweis eines Amts?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#f2f2f2"];
+  "europa-b" [label="Einspruch (Formblatt F, ohne\nAnwalt) binnen 30 Tagen ab\nZustellung absenden. Ferien\nverlängern nicht. Zu spät?\nSofort Überprüfung beantragen\n(nur aus besonderen Gründen).", URL="docs/AustrianLawLean/ZPO/EuropaeischesMahnverfahren252.html#AustrianLawLean.ZPO.EuropaeischesMahnverfahren252.einspruchsfristEuropaTage", tooltip="Einspruch (Formblatt F, ohne Anwalt) binnen 30 Tagen ab Zustellung absenden. Ferien verlängern nicht. Zu spät? Sofort Überprüfung beantragen (nur aus besonderen Gründen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105047/NOR40105047.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Einspruch binnen vier\nWochen ab Zustellung.\nWeiter im zweiten Bild.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Einspruch binnen vier Wochen ab Zustellung. Weiter im zweiten Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "exek-b" [label="Rechtsmittel binnen\n14 Tagen ab Zustellung.\nSiehe Baum zur Pfändung.", URL="docs/AustrianLawLean/EO/Bewilligungsverfahren54b.html#AustrianLawLean.EO.Bewilligungsverfahren54b.einspruch54c", tooltip="Rechtsmittel binnen 14 Tagen ab Zustellung. Siehe Baum zur Pfändung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234037/NOR40234037.html", fillcolor="#d0d0d0", peripheries=2];
+  "gericht-b" [label="Eigene Frist: Klage beant-\nworten 4 Wochen. Versäumungs-\nurteil: Widerspruch meist 14\nTage. Aufkündigung: 4 Wochen.\nLadung: hingehen. Sofort zum\nAmtstag.", URL="docs/AustrianLawLean/ZPO/Versaeumungsurteil396.html#AustrianLawLean.ZPO.Versaeumungsurteil396.versaeumungsurteilBeiAusbleiben", tooltip="Eigene Frist: Klage beant- worten 4 Wochen. Versäumungs- urteil: Widerspruch meist 14 Tage. Aufkündigung: 4 Wochen. Ladung: hingehen. Sofort zum Amtstag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030213/NOR40030213.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Rechnen Sie mit 14\nTagen ab Zustellung; steht ein\nTermin darauf, gehen Sie hin.\nSofort zum Amtstag oder zur\nSchuldenberatung.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Offen: Rechnen Sie mit 14 Tagen ab Zustellung; steht ein Termin darauf, gehen Sie hin. Sofort zum Amtstag oder zur Schuldenberatung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "mahn-b" [label="Offen: Ohne Gericht gibt es\nkeine Einspruchsfrist. Schulden\nSie nichts oder weniger,\nwidersprechen Sie schriftlich.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Offen: Ohne Gericht gibt es keine Einspruchsfrist. Schulden Sie nichts oder weniger, widersprechen Sie schriftlich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "amt-b" [label="Offen: Eigene Fristen,\noft 2 oder 4 Wochen.\nSiehe die Belehrung und\nden Baum zum Bescheid.", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.berufungsfristBeginn", tooltip="Offen: Eigene Fristen, oft 2 oder 4 Wochen. Siehe die Belehrung und den Baum zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "gericht" -> "europa" [label="ja"];
+  "europa" -> "europa-b" [label="ja"];
+  "europa" -> "zb" [label="nein"];
+  "zb" -> "weiter" [label="ja"];
+  "zb" -> "exek" [label="nein"];
+  "exek" -> "exek-b" [label="ja"];
+  "exek" -> "gerichtspost" [label="nein"];
+  "gerichtspost" -> "gericht-b" [label="ja"];
+  "gerichtspost" -> "nachfragen" [label="nein"];
+  "gericht" -> "mahn" [label="nein"];
+  "mahn" -> "mahn-b" [label="ja"];
+  "mahn" -> "amt" [label="nein"];
+  "amt" -> "amt-b" [label="ja"];
+  "amt" -> "nachfragen" [label="nein"];
+}

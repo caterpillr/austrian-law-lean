@@ -59,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/VGVG/DiagrammKauf.lean",
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ]
     },
@@ -102,6 +103,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/VGVG/DiagrammKauf.lean",
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ]
     },
@@ -130,8 +132,24 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/VGVG/DiagrammKauf.lean",
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40042432",
+      "hash": "sha256:45538ae1da4fd4a89e5a5d71ca4c756069df1edbd3f602b5b2534361bcea269c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Abs 2 (Frist)"
     },
     {
       "kurz": "Vbg GVG",
@@ -144,8 +162,54 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LVB40037574",
+      "hash": "sha256:3b3a2ce460ba77260efa7172f4167cc00aa1010bfd2bd0b3cb106f5fce68986c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VGVG/DiagrammKauf.lean",
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40037568",
+      "hash": "sha256:1f92ab4eec62d61da189e2df574161ca03a87f12539c710bccfd7a5d28ab7471",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Unwirksamkeit"
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LVB40037572",
+      "hash": "sha256:ac0cd398f53f15aa0a8ad46095718461e7a32e1bbc8d26f87ec61f4958647997",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Strafen"
     }
   ]
 }

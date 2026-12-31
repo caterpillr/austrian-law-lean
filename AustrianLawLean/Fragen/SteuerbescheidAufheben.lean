@@ -74,14 +74,14 @@ theorem frage_frist_fruehjahr_2020 :
 
 /-- **Frage:** Ihr Warenautomat läuft seit 2015 und erfüllt die neuen Aufzeichnungsregeln nicht. Müssen Sie ihn Anfang 2027
 umgestellt haben?
-**Antwort:** Nicht unbedingt. Eine Registrierkasse brauchen Sie erst ab 15 000 Euro Jahresumsatz und mehr als 7 500 Euro
-Barumsätzen. Unabhängig davon müssen Sie ab 1. Jänner 2027 bei Barzahlung einen Beleg ausstellen. -/
-theorem frage_automaten_2027 :
-    AustrianLawLean.BAO.Uebergang323.automatenregelGilt ⟨2027, 1, 1⟩ ⟨2015, 6, 1⟩ false = true ∧
-    AustrianLawLean.BAO.Uebergang323.automatenregelGilt ⟨2026, 12, 31⟩ ⟨2015, 6, 1⟩ false = false ∧
+**Antwort:** Nein, die Frist ist auf 1. Jänner 2029 verschoben. Ab dann müssen Sie bei Barzahlung einen Beleg ausstellen.
+Eine Registrierkasse brauchen Sie erst ab 15 000 Euro Jahresumsatz und mehr als 7 500 Euro Barumsätzen. -/
+theorem frage_automaten_2029 :
+    AustrianLawLean.BAO.Uebergang323.automatenregelGilt ⟨2027, 1, 1⟩ ⟨2015, 6, 1⟩ false = false ∧
+    AustrianLawLean.BAO.Uebergang323.automatenregelGilt ⟨2029, 1, 1⟩ ⟨2015, 6, 1⟩ false = true ∧
     AustrianLawLean.BAO.AufzeichnungenUndKasse.erstmalig 2026 (.monat 6) 1500000 800000 .altautomatVor2016 =
-      .pflichten ⟨.abMonat 2027 1, .abMonat 2027 1⟩ ∧
+      .pflichten ⟨.abMonat 2029 1, .abMonat 2029 1⟩ ∧
     AustrianLawLean.BAO.AufzeichnungenUndKasse.erstmalig 2026 (.monat 6) 1500000 700000 .altautomatVor2016 =
-      .pflichten ⟨.keine, .abMonat 2027 1⟩ := by decide
+      .pflichten ⟨.keine, .abMonat 2029 1⟩ := by decide
 
 end AustrianLawLean.Fragen.SteuerbescheidAufheben

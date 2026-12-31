@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20009265",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Studierendenvertreter-Anspruchsdauerverordnung",
+      "gesetzesnummer": "20009265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40174663",
+      "hash": "sha256:3c6516303c8aba81e86d2b6f1e7afc164f50f3fc9069501ee664d319e57f37e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}

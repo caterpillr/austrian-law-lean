@@ -215,6 +215,7 @@ selbsttest test_laendervertraege.py
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.
 selbsttest test_argv_anlage.py
+selbsttest test_vorpruefung.py
 selbsttest test_gesetze.py
 selbsttest test_gesetzesgruppen.py
 # Zahlen der Seite Pflichtexemplare gegen die Tabelle im Modul.
@@ -228,11 +229,15 @@ selbsttest test_uebersicht_hunde.py
 selbsttest test_uebersicht_jugendschutz.py
 selbsttest test_uebersicht_meldepflichten.py
 selbsttest test_uebersicht_fristen.py
-selbsttest test_uebersicht_jagd-fischerei.py
+selbsttest test_uebersicht_fischen.py
+selbsttest test_uebersicht_jagen.py
+selbsttest test_uebersicht_waffen.py
 selbsttest test_uebersicht_formvorschriften.py
+selbsttest test_uebersicht_nationalratswahl.py
 selbsttest test_uebersicht_bestattung.py
 selbsttest test_uebersicht_abgaben.py
 selbsttest test_uebersicht_betraege.py
+selbsttest test_uebersicht_beitraege.py
 selbsttest test_uebersicht_wahlen.py
 selbsttest test_uebersicht_schutzgebiete.py
 selbsttest test_uebersicht_gerichte.py
@@ -269,6 +274,8 @@ fi
 #    ist die Tabelle aus den Zeilen „-- Modultabelle:“ der Module plus site/module-text.md; beide wie erzeugt.
 python3 tools/module_erzeugen.py --pruefen || fail=1
 selbsttest test_module_erzeugen.py
+selbsttest test_codezeilen.py
+selbsttest test_statistik.py
 # 16. Prüfungsseiten-Formular-Gate (#903, AGENTS.md 3a): `formularText` jeder Prüfungsseite wird aus dem Lean-Wert erzeugt (Funktion mit Wert-Parameter,
 #     Parameter im Rumpf verwendet, `#eval` mit Wert); parameterlose Altfälle gibt es nicht mehr (ALT_BESTAND ist leer, darf nicht wachsen; sonst Ausgang 1).
 python3 verify/pruefungen_formular_gate.py || fail=1
@@ -281,6 +288,7 @@ selbsttest test_gruppen_formal.py
 selbsttest test_umfang_karte.py
 # Kataloge und Vordrucke (site/katalog.json) und die beiden Anteile (tools/katalog.py).
 selbsttest test_katalog.py
+selbsttest test_lehrplaene.py
 if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
   # Exit 2: dem Zwischenspeicher fehlen Texte der Gruppen (lokal oft unvollständig) – dann wie ohne Zwischenspeicher übersprungen
   rc=0; python3 tools/gruppen_formal.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen

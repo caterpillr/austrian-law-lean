@@ -1,0 +1,27 @@
+digraph "Demonstration: bis wann anzeigen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: bis wann anzeigen?"; labelloc=t; fontname="Helvetica";
+  "fremde" [label="Nehmen Vertreter fremder\nStaaten, internationaler\nOrganisationen oder anderer\nVölkerrechtssubjekte teil?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Nehmen Vertreter fremder Staaten, internationaler Organisationen oder anderer Völkerrechtssubjekte teil?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#dbe9f7"];
+  "woche" [label="Ist oder kann die Anzeige\nmindestens eine Woche vor\nBeginn bei der Behörde sein?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Ist oder kann die Anzeige mindestens eine Woche vor Beginn bei der Behörde sein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#f2f2f2"];
+  "zeit48" [label="Ist oder kann die Anzeige\nmindestens 48 Stunden vor\nBeginn bei der Behörde sein?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Ist oder kann die Anzeige mindestens 48 Stunden vor Beginn bei der Behörde sein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#f2f2f2"];
+  "spontan" [label="Ist sie spontan entstanden, oder\nwäre das Warten dem Zweck\nzum Verhängnis geworden?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Ist sie spontan entstanden, oder wäre das Warten dem Zweck zum Verhängnis geworden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#f2f2f2"];
+  "f-woche" [label="Schriftlich anzeigen:\nZweck, Ort, Zeit, Vertreter\nfremder Staaten. Muss eine\nWoche vorher bei der\nBehörde sein. Auf der\nStraße auch StVO.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Schriftlich anzeigen: Zweck, Ort, Zeit, Vertreter fremder Staaten. Muss eine Woche vorher bei der Behörde sein. Auf der Straße auch StVO.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-zuwoche" [label="Mit fremden Vertretern muss\ndie Anzeige eine Woche vor-\nher dort sein. Geht das\nnicht: verschieben oder ohne\nsie planen (Bild 2 neu). Bei\nSpontanversammlungen nicht\ngeklärt.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Mit fremden Vertretern muss die Anzeige eine Woche vor- her dort sein. Geht das nicht: verschieben oder ohne sie planen (Bild 2 neu). Bei Spontanversammlungen nicht geklärt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-anzeigen" [label="Schriftlich anzeigen:\nZweck, Ort, Zeit. Muss 48\nStunden vorher bei der\nPolizeidirektion oder\nBezirksbehörde sein. Auf\nder Straße: 3 Tage (StVO).", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Schriftlich anzeigen: Zweck, Ort, Zeit. Muss 48 Stunden vorher bei der Polizeidirektion oder Bezirksbehörde sein. Auf der Straße: 3 Tage (StVO).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-spontan" [label="Offen: Auch spontan ist sie\ngeschützt; das Fehlen der\nAnzeige allein rechtfertigt\nkeine Auflösung. Rat: gleich\nder Behörde melden. Ob es\nbestraft wird, prüft man im\nEinzelfall.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Offen: Auch spontan ist sie geschützt; das Fehlen der Anzeige allein rechtfertigt keine Auflösung. Rat: gleich der Behörde melden. Ob es bestraft wird, prüft man im Einzelfall.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-zuspaet" [label="Sind 48 Stunden nicht mehr\nzu schaffen: Beginn ver-\nschieben. Wer ohne Anzeige\nveranstaltet, dem droht bis\n720 Euro oder 6 Wochen\nArrest.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.rechtzeitig", tooltip="Sind 48 Stunden nicht mehr zu schaffen: Beginn ver- schieben. Wer ohne Anzeige veranstaltet, dem droht bis 720 Euro oder 6 Wochen Arrest.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "fremde" -> "woche" [label="ja"];
+  "woche" -> "f-woche" [label="ja"];
+  "woche" -> "f-zuwoche" [label="nein"];
+  "woche" -> "f-zuwoche" [label="unklar"];
+  "fremde" -> "zeit48" [label="nein"];
+  "zeit48" -> "f-anzeigen" [label="ja"];
+  "zeit48" -> "spontan" [label="nein"];
+  "spontan" -> "f-spontan" [label="ja"];
+  "spontan" -> "f-zuspaet" [label="nein"];
+  "spontan" -> "f-spontan" [label="unklar"];
+  "zeit48" -> "spontan" [label="unklar"];
+  "fremde" -> "woche" [label="unklar"];
+}

@@ -1,0 +1,19 @@
+digraph "Gekündigt: Es gibt einen Betriebsrat" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gekündigt: Es gibt einen Betriebsrat"; labelloc=t; fontname="Helvetica";
+  "stellung" [label="Was hat der\nBetriebsrat zur\ngeplanten Kündigung\ngesagt?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Was hat der Betriebsrat zur geplanten Kündigung gesagt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#dbe9f7"];
+  "verl" [label="Haben Sie dem\nBetriebsrat gesagt,\ndass er die Kündigung\nanfechten soll?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Haben Sie dem Betriebsrat gesagt, dass er die Kündigung anfechten soll?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#f2f2f2"];
+  "w-ja" [label="Der Betriebsrat hat 1\nWoche ab seiner\nVerständigung. Tut er\nnichts: sofort selbst\nklagen, sicher binnen 2\nWochen ab Zugang (Bild\n3).", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Der Betriebsrat hat 1 Woche ab seiner Verständigung. Tut er nichts: sofort selbst klagen, sicher binnen 2 Wochen ab Zugang (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-nein" [label="Heute noch verlangen,\nauch per E-Mail. Er hat\n1 Woche ab seiner\nVerständigung, danach\nSie 2 Wochen. Ohne\nVerlangen darf niemand\nklagen. Frühere\nGespräche können\nzählen. Länger her?\nSofort zur AK.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Heute noch verlangen, auch per E-Mail. Er hat 1 Woche ab seiner Verständigung, danach Sie 2 Wochen. Ohne Verlangen darf niemand klagen. Frühere Gespräche können zählen. Länger her? Sofort zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-zu" [label="Klage binnen 2 Wochen\nab Zugang.\nSozialwidrigkeit fällt\nweg; verbotenes Motiv\nbleibt (Bild 3).", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Klage binnen 2 Wochen ab Zugang. Sozialwidrigkeit fällt weg; verbotenes Motiv bleibt (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-keine" [label="Klage binnen 2 Wochen\nab Zugang, ohne den\nVergleich mit anderen\nBeschäftigten (Bild\n3).", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Klage binnen 2 Wochen ab Zugang, ohne den Vergleich mit anderen Beschäftigten (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-su" [label="Binnen 2 Wochen ab\nZugang klagen und\nzugleich vom\nBetriebsrat die\nAnfechtung verlangen.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Binnen 2 Wochen ab Zugang klagen und zugleich vom Betriebsrat die Anfechtung verlangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "stellung" -> "verl" [label="widersprochen"];
+  "verl" -> "w-ja" [label="ja, sicher"];
+  "verl" -> "w-nein" [label="nein oder\nweiß nicht"];
+  "stellung" -> "w-zu" [label="zugestimmt"];
+  "stellung" -> "w-keine" [label="nichts oder\nunklar"];
+  "stellung" -> "w-su" [label="weiß ich\nnicht"];
+}

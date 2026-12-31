@@ -62,17 +62,17 @@ example : Mehrkindzuschlag.monatsbetragCent ⟨2026, 1, 1⟩ 5500100
     darf die Beihilfe für Sie bekommen, und ein Ehepartner darf Ihnen keinen Unterhalt schulden. Grundversorgung, eine
     vergleichbare Beihilfe aus einem anderen Staat oder ein fehlendes Aufenthaltsrecht können im Weg stehen. Ob es auch gilt, wenn die öffentliche Hand Ihren ganzen
     Unterhalt trägt, ist offen. -/
-example : Waisen.anspruch ⟨2026, 12, 25⟩ Waisen.musterVollwaise = some true ∧
-    Waisen.anspruch ⟨2026, 12, 25⟩ { Waisen.musterVollwaise with unterhaltGanzOeffentlich := true } = none := by decide
+example : Waisen.anspruch ⟨2026, 12, 25⟩ .inland Waisen.musterVollwaise = some true ∧
+    Waisen.anspruch ⟨2026, 12, 25⟩ .inland { Waisen.musterVollwaise with unterhaltGanzOeffentlich := true } = none := by decide
 
 /-- **Frage:** Sie sind minderjährig, Ihre Eltern leben, sorgen aber nicht überwiegend für Sie, und die öffentliche Hand zahlt
     Ihren ganzen Lebensunterhalt. Bekommen Sie selbst Familienbeihilfe?
 
     **Antwort:** Nein, dann leider nicht, weil Ihr Unterhalt schon ganz gedeckt ist. Zahlen Sie selbst etwas dazu, etwa aus
     eigenem Einkommen, ist er nicht mehr ganz gedeckt, und Sie können den Anspruch haben. -/
-example : Waisen.anspruch ⟨2026, 12, 25⟩
+example : Waisen.anspruch ⟨2026, 12, 25⟩ .inland
     ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, none, true, false⟩ = some false ∧
-    Waisen.anspruch ⟨2026, 12, 25⟩
+    Waisen.anspruch ⟨2026, 12, 25⟩ .inland
     ⟨.lebtBekannt, .lebtBekannt, false, false, true, true, false, false, false, false, none, true, false⟩ = some true := by decide
 
 /-- **Frage:** Sie haben Familienbeihilfe bekommen, die Ihnen nicht zustand, und Sie können nichts dafür. Müssen Sie sie

@@ -1,0 +1,17 @@
+digraph "Bild 8: Wer muss melden? Vertretung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 8: Wer muss melden? Vertretung"; labelloc=t; fontname="Helvetica";
+  "ber" [label="Gehört die Meldung zum\nAufgabenbereich der Vertretung\n(auch Vorsorgevollmacht, gewählte\noder gerichtliche Erwachsenen-\nvertretung)?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Gehört die Meldung zum Aufgabenbereich der Vertretung (auch Vorsorgevollmacht, gewählte oder gerichtliche Erwachsenen- vertretung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#dbe9f7"];
+  "beiv" [label="Wohnt die Person bei oder\nmit der Vertretung?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Wohnt die Person bei oder mit der Vertretung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#f2f2f2"];
+  "vertr" [label="Melden muss die Vertretung\n(auch Vorsorgebevollmächtigte,\nErwachsenenvertretung).", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Melden muss die Vertretung (auch Vorsorgebevollmächtigte, Erwachsenenvertretung).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "ukg" [label="Melden muss der\nUnterkunftgeber.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Melden muss der Unterkunftgeber.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "weroffen" [label="Offen: Fragen Sie beim\nMeldeamt und melden Sie\nvorsorglich fristgerecht.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Offen: Fragen Sie beim Meldeamt und melden Sie vorsorglich fristgerecht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "ber" -> "beiv" [label="ja"];
+  "beiv" -> "vertr" [label="ja"];
+  "beiv" -> "ukg" [label="nein"];
+  "beiv" -> "weroffen" [label="unklar"];
+  "ber" -> "weroffen" [label="nein"];
+  "ber" -> "weroffen" [label="unklar"];
+}

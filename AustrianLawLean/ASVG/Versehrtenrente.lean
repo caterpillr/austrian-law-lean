@@ -1,12 +1,13 @@
 import AustrianLawLean.ASVG.Arbeitsunfall
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
-# Versehrtenrente (§§ 203, 205 ASVG; Bemessungsgrundlage § 178 Abs 2)
+# Versehrtenrente (§§ 203, 205, 205a ASVG; Bemessungsgrundlage § 178 Abs 2)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ASVG (Gesetzesnummer 10008147):
-§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`); § 8 Abs 1 Z 3 lit h, i, l
+§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`); § 205a (`NOR40016392`, abgerufen am 29. Dezember 2026); § 8 Abs 1 Z 3 lit h, i, l
 ASVG wird nur als Verweis des § 203 Abs 2 genannt.
 
 Zitate:
@@ -43,13 +44,15 @@ Abfrage `ris.py judikatur "ASVG §203 Abs1" --gericht Justiz --text`.
 * **RS0084203 (OGH):** »In den Fällen, in denen durch die Änderung der Verhältnisse ein
   Rentenanspruch erst entsteht, muß der Grad der Minderung der Erwerbsfähigkeit des Versehrten durch
   mehr als drei Monate geändert werden.« Das Modell prüft nur den Regelfall (Dauer ab dem
-  Versicherungsfall), nicht die Änderung der Verhältnisse.
+  Versicherungsfall); die Änderung der Verhältnisse rechnet `ASVG/Rentenaenderung183`.
 * **RS0106723 (OGH):** Für die Bewertung des Ausmaßes des unfallbedingten Schadens kommt es »auf die
   Verhältnisse im Zeitpunkt des Eintrittes der Schädigung« an. Der Grad der Minderung der
   Erwerbsfähigkeit ist daher Eingabe des Aufrufers (Stand zum Zeitpunkt des Versicherungsfalls).
 * **RS0106725 und RS0106722 (OGH):** Eine Verschlimmerung ohne ursächlichen Zusammenhang mit dem
   Unfall (Nachschaden) führt nicht zu einer höheren Unfallrente. Anwendung: Der eingegebene Grad
   muss die Unfallfolgen allein betreffen.
+* **RS0135525 (OGH, 2025):** »§ 205a Abs 1 ASVG knüpft (ebenso wie § 205 Abs 4 ASVG) an die Höhe des Anspruchs auf die
+  Versehrtenrente(n) an.« Gelesen am 30. Dezember 2026; stützt die Summe der Grade der Renten als Maß.
 * **RS0108289 (OGH):** Eine Änderung auf ein höheres Maß muss bei durchgehend mindestens 20 v. H.
   nicht ebenfalls über drei Monate hinausreichen, um berücksichtigt zu werden.
 
@@ -82,6 +85,7 @@ das Modul baut auf diesem auf, daher hier kein Import und `bemessungsgrundlage` 
 Höchstbeitragsgrundlage ist Parameter und gilt nach dem Gesetz für das letzte Kalenderjahr **vor**
 dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Euro, siehe
 `ASVG/Beitragsgrundlage.lean`). (3) Die Rente ist ein ganzzahlig abgerundeter Jahresbetrag (Cent).
+(4) § 205a Abs 1: Maß der Minderung bei mehreren Renten ist die Summe der Grade (Lesart, § 205a nennt kein eigenes Maß).
 
 ## Nicht modelliert
 
@@ -89,9 +93,11 @@ dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Eur
   Mindestbemessungsgrundlagen): siehe `ASVG/BemessungUnfall`; Wert der täglichen Höchstbeitragsgrundlage in
   der Unfallversicherung: `ASVG/Beitragsgrundlage`.
 * Wer den Grad der Minderung festlegt (Gutachten, Ermessen der Bewertung nach RS0087649), Erhöhung der
-  Teilrente bis zur Vollrente bei unverschuldeter Arbeitslosigkeit (§ 205 Abs 3, „kann“), Gesamt- und
+  Gesamt- und
   Dauerrente, Rentenänderung (§ 183), Integritätsabgeltung (§ 213a), Witwen- und Waisenrente,
   Unfallheilbehandlung und Rehabilitation, Valorisierung (Anpassung nach § 108 ASVG).
+* @nicht-modelliert 10008147/p205a/abs2: Die Vorschriften über die Versehrtenrenten gelten entsprechend für die Zusatzrente; etwa Beginn,
+  Ruhen und Änderung der Zusatzrente sind hier nicht gerechnet.
 * Mehrere Renten nach anderen Bundesgesetzen im Einzelnen (Abs 4 nimmt sie als Zahlen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -112,9 +118,18 @@ def mindestgrad (strengeSchwelle : Bool) : Nat :=
 /-- § 203 Abs 1 und 2: Anspruch auf Versehrtenrente, wenn die Minderung der Erwerbsfähigkeit
     (`grad` in v. H.) über drei Monate nach dem Eintritt des Versicherungsfalles hinaus
     (`dauerMonate` > 3, vollendete Monate; Näherung, die tagesgenaue Prüfung ist `anspruchTage`)
-    mindestens den Mindestgrad beträgt. -/
+    mindestens den Mindestgrad beträgt.
+    @key 10008147/p203/abs1
+    @key 10008147/p203/abs2 -/
 def anspruch (strengeSchwelle : Bool) (grad dauerMonate : Nat) : Bool :=
   decide (3 < dauerMonate) && decide (mindestgrad strengeSchwelle ≤ grad)
+
+/-- § 203 Abs 2: Gilt wegen dieses Arbeitsunfalls die Schwelle von 50 v. H.? Die Schwelle hängt an der Versicherung, aus der der Unfall
+    stammt: bei Teilversicherten nach § 8 Abs 1 Z 3 lit h, i und l (Schule, Universität, institutionelle Kinderbetreuung), außer bei einer
+    vorgeschriebenen oder üblichen praktischen Tätigkeit (§ 175 Abs 5 Z 2). Ein Unfall im Job oder in der Lehre zählt nicht dazu, auch wenn
+    dieselbe Person studiert. -/
+def strengeSchwelleUnfall (ausSchuleUniKindergarten vorgeschriebenePraxis : Bool) : Bool :=
+  ausSchuleUniKindergarten && !vorgeschriebenePraxis
 
 /-- § 203 Abs 2: Eine Berufskrankheit nach § 177 Abs 2 (Einzelfallfeststellung) löst die strenge
     Schwelle von 50 v. H. aus; die Anlagen-Berufskrankheit (Abs 1) und Nicht-Berufskrankheiten
@@ -152,13 +167,18 @@ def bemessungsgrundlage (hbgTag verdienstJahr : Nat) : Nat :=
 
 /-- Bemessungsgrundlage nach § 178 Abs 2 mit Sonderzahlungen: laufendes Entgelt höchstens das
     360fache, die nach § 179 zu berücksichtigenden Sonderzahlungen zusätzlich höchstens das 60fache
-    der täglichen Höchstbeitragsgrundlage. -/
+    der täglichen Höchstbeitragsgrundlage.
+    @key 10008147/p178/abs2 -/
 def bemessungsgrundlageMitSonderzahlung (hbgTag laufendJahr sonderzahlung : Nat) : Nat :=
   min laufendJahr (360 * hbgTag) + min sonderzahlung (60 * hbgTag)
 
 /-- § 205 Abs 2 Z 2: Teilrente je Jahr in Cent. Die Vollrente beträgt 66⅔ v. H. der
     Bemessungsgrundlage `bgl`, die Teilrente den Teil davon, der dem Grad `grad` (v. H.)
-    entspricht: `bgl * (200/3)/100 * grad/100 = bgl * grad / 150` (abgerundet). -/
+    entspricht: `bgl * (200/3)/100 * grad/100 = bgl * grad / 150` (abgerundet).
+    @key 10008147/p205/abs2/satz1
+    @key 10008147/p205/abs1
+    @key 10008147/p205/abs2/z1
+    @key 10008147/p205/abs2/z2 -/
 def jahresrente (bgl grad : Nat) : Nat := bgl * grad / 150
 
 /-- § 205 Abs 2 Z 1: Vollrente (völlige Erwerbsunfähigkeit, 100 v. H.). -/
@@ -166,9 +186,40 @@ def vollrente (bgl : Nat) : Nat := jahresrente bgl 100
 
 /-- § 205 Abs 4: Schwerversehrt ist, wer eine Versehrtenrente von mindestens 50 v. H. hat oder
     dessen Hundertsätze mehrerer Renten zusammen 50 erreichen (die Summe deckt auch den Fall einer
-    einzigen Rente von mindestens 50 ab). -/
+    einzigen Rente von mindestens 50 ab).
+    @key 10008147/p205/abs4 -/
 def schwerversehrt (grade : List Nat) : Bool :=
   decide (50 ≤ grade.foldl (· + ·) 0)
+
+/-! ## Zusatzrente (§ 205a) und Erhöhung bei Arbeitslosigkeit (§ 205 Abs 3) -/
+
+/-- § 205a Abs 1: Zusatzrente in Cent für Schwerversehrte, gerechnet von der Versehrtenrente oder der Summe der Renten `rente`
+    (Cent, abgerundet): 20 % bei einer Minderung unter 70 v. H., 50 % ab 70 v. H.; ohne Schwerversehrung nichts. Maß ist die
+    Summe der Grade `grade`.
+    @key 10008147/p205a/abs1/satz1
+    @key 10008147/p205a/abs1/z1
+    @key 10008147/p205a/abs1/z2 -/
+def zusatzrente (grade : List Nat) (rente : Nat) : Nat :=
+  if !schwerversehrt grade then 0
+  else if grade.foldl (· + ·) 0 < 70 then rente * 20 / 100
+  else rente * 50 / 100
+
+/-- § 205 Abs 3: Unverschuldete Arbeitslosigkeit wegen der Folgen erlaubt, die Teilrente bis zur Vollrente zu erhöhen (‚kann‘),
+    also nie `ja`; ohne diese Voraussetzung nicht.
+    @key 10008147/p205/abs3 -/
+def erhoehungArbeitslos (unverschuldetArbeitslosWegenFolgen : Bool) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if unverschuldetArbeitslosWegenFolgen then .offen else .nein
+
+/-- § 207 Abs 2: Ab dem vollendeten 18. Lebensjahr gibt es den Kinderzuschuss nur auf besonderen Antrag.
+    @key 10008147/p207/abs2 -/
+def kinderzuschussNurAufAntrag (alterDesKindes : Nat) : Bool := decide (18 ≤ alterDesKindes)
+
+theorem asvg_kinderzuschuss_ab_18 : kinderzuschussNurAufAntrag 17 = false ∧ kinderzuschussNurAufAntrag 18 = true := by decide
+
+theorem asvg_zusatzrente_schwelle :
+    zusatzrente [50] 1000000 = 200000 ∧ zusatzrente [69] 1000000 = 200000 ∧ zusatzrente [70] 1000000 = 500000 ∧
+    zusatzrente [49] 1000000 = 0 ∧ zusatzrente [30, 40] 1000000 = 500000 ∧
+    erhoehungArbeitslos true = .offen ∧ erhoehungArbeitslos false = .nein := by decide
 
 /-! ## Sätze -/
 

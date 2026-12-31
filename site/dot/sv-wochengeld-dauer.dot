@@ -1,0 +1,17 @@
+digraph "Wochengeld: wie lange?\nBeschäftigungsverbote: eigener Baum zum Mutterschutz." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wochengeld: wie lange?\nBeschäftigungsverbote: eigener Baum zum Mutterschutz."; labelloc=t; fontname="Helvetica";
+  "zeug" [label="Hat eine Fachärztin oder ein Amtsarzt\n(bei Dienstvertrag auch die Arbeits-\ninspektion) bescheinigt, dass die Arbeit\nSie oder das Kind gefährdet?", URL="docs/AustrianLawLean/ASVG/Wochengeld.html#AustrianLawLean.ASVG.Wochengeld.wochengeldBeginn", tooltip="Hat eine Fachärztin oder ein Amtsarzt (bei Dienstvertrag auch die Arbeits- inspektion) bescheinigt, dass die Arbeit Sie oder das Kind gefährdet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264344/NOR40264344.html", fillcolor="#dbe9f7"];
+  "bes" [label="Früh-, Mehrlings- oder\nKaiserschnittgeburt?", URL="docs/AustrianLawLean/ASVG/Wochengeld.html#AustrianLawLean.ASVG.Wochengeld.wochengeldTage", tooltip="Früh-, Mehrlings- oder Kaiserschnittgeburt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262585/NOR40262585.html", fillcolor="#f2f2f2"];
+  "d-frueh" [label="Wochengeld schon ab diesem Zeugnis,\nauch länger als 8 Wochen vor der\nGeburt. Zeugnis an die Kasse.\nDanach wie sonst nach der Geburt.", URL="docs/AustrianLawLean/ASVG/Wochengeld.html#AustrianLawLean.ASVG.Wochengeld.wochengeldBeginn", tooltip="Wochengeld schon ab diesem Zeugnis, auch länger als 8 Wochen vor der Geburt. Zeugnis an die Kasse. Danach wie sonst nach der Geburt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262585/NOR40262585.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-zwoelf" [label="8 Wochen vor dem Termin, der Tag\nder Geburt, 12 Wochen danach (mehr,\nwenn es früher kommt, höchstens\n16 Wochen).", URL="docs/AustrianLawLean/ASVG/Wochengeld.html#AustrianLawLean.ASVG.Wochengeld.wochengeldTage", tooltip="8 Wochen vor dem Termin, der Tag der Geburt, 12 Wochen danach (mehr, wenn es früher kommt, höchstens 16 Wochen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262585/NOR40262585.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-normal" [label="8 Wochen vor dem Termin, der Tag\nder Geburt, 8 Wochen danach. Kommt das\nKind früher, hängt die fehlende Zeit hinten\nan (danach höchstens 16 Wochen); später,\nwird bis zur Geburt weitergezahlt.", URL="docs/AustrianLawLean/ASVG/Wochengeld.html#AustrianLawLean.ASVG.Wochengeld.wochengeldTage", tooltip="8 Wochen vor dem Termin, der Tag der Geburt, 8 Wochen danach. Kommt das Kind früher, hängt die fehlende Zeit hinten an (danach höchstens 16 Wochen); später, wird bis zur Geburt weitergezahlt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262585/NOR40262585.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-offen" [label="Offen: Mindestens 8 Wochen davor und\ndanach. Die Kasse rechnet die Tage.", URL="docs/AustrianLawLean/ASVG/Wochengeld.html#AustrianLawLean.ASVG.Wochengeld.wochengeldTage", tooltip="Offen: Mindestens 8 Wochen davor und danach. Die Kasse rechnet die Tage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262585/NOR40262585.html", fillcolor="#d0d0d0", peripheries=2];
+  "zeug" -> "d-frueh" [label="ja"];
+  "zeug" -> "bes" [label="nein"];
+  "bes" -> "d-zwoelf" [label="ja"];
+  "bes" -> "d-normal" [label="nein"];
+  "bes" -> "d-offen" [label="unklar"];
+}

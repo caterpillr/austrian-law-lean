@@ -218,11 +218,12 @@ Versicherten; andere Träger können andere Hundertsätze haben.
   Zeiten vorliegen (Abs 3 Satz 7; das Modell gibt `nichtBestimmbar`), Lehrlinge (Satz 5), Zeiten des
   Bezugs von Arbeitslosengeld und Kinderbetreuungsgeld im Beobachtungszeitraum (Abs 3 Satz 4), der
   Fall des § 122 Abs 3 (Satz 8; Ende der Pflichtversicherung).
-* Sonderwochengeld selbst im Einzelnen (§ 163: Anpassungsfaktor, Selbstversicherung, Zuständigkeit); das
-  Modell rechnet nur den Betrag aus dem Verdienst vor der Karenz (60 Prozent der Bemessungsgrundlage).
+* Sonderwochengeld: hier nur der Betrag aus dem Verdienst vor der Karenz (60 Prozent der Bemessungsgrundlage);
+  Anspruch, Dauer und Aufwertung (§ 163) in `ASVG/Mutterschaft157`, die Zuständigkeit (§ 163 Abs 4) nicht.
 * Abs 5 Z 3 (Teilversicherte nach § 8 Abs 1 Z 1 lit f) und die lit g, i, j des § 138 Abs 2;
   Beschäftigungsverbot nach § 13a Tabakgesetz; Arbeitslose Bezieherinnen von Leistungen nach AlVG (§ 41
-  AlVG, das Wochengeld folgt dort anderen Regeln); die Anrechnung nach § 166 Abs 2 auf die Höchstdauer.
+  AlVG, das Wochengeld folgt dort anderen Regeln). Die Anrechnung nach § 166 Abs 2 auf die Höchstdauer steht in
+  `ASVG/Mutterschaft157`.
 * Die Rechnung `wochengeld` verwendet den Betrag 2026 nach Abs 3b Z 1; der Betrag 2027 steht als
   `selbstversichertTag2027` daneben. Mehrfachversicherte, Hundertsätze anderer Träger als der ÖGK.
 
@@ -241,18 +242,23 @@ open AustrianLawLean.Grundlagen
 /-- § 162 Abs 1: Tage des Wochengeldes nach dem Wortlaut des Abs 1 allein: die Tage vor der Entbindung, der
     Entbindungstag und die ersten acht Wochen (56 Tage) nach der Entbindung, bei Früh-, Mehrlings- oder
     Kaiserschnittgeburt zwölf Wochen (84 Tage). Eine Verlängerung nach Abs 2 Satz 3 ist hier nicht
-    eingerechnet. -/
+    eingerechnet.
+    @key 10008147/p162/abs1/satz1
+    @key 10008147/p162/abs1/satz2 -/
 def abs1Tage (g : Geburt) : Nat :=
   tageVorEntbindung g + 1 + (if g.besonders then 84 else 56)
 
 /-- § 162 Abs 1 und 2 Satz 3: Tage des Wochengeldes: die Tage vor der Entbindung, der Entbindungstag und
     die Frist nach der Entbindung, die sich „in jedem Falle bis zu dem Zeitpunkt“ verlängert, „in dem das
-    Beschäftigungsverbot nach den Vorschriften des Mutterschutzrechtes endet“ (`MSchG/Schutzfristen`). -/
+    Beschäftigungsverbot nach den Vorschriften des Mutterschutzrechtes endet“ (`MSchG/Schutzfristen`).
+    @key 10008147/p162/abs1/satz3
+    @key 10008147/p162/abs2/satz3 -/
 def wochengeldTage (g : Geburt) : Nat := verbotTage g
 
 /-- Erster Tag des Wochengeldes: der Beginn der achten Woche vor der voraussichtlichen Entbindung, bei
     früherer Entbindung der Tag der Entbindung (§ 120 Z 3 Satz 1, der Tag, an dem der Versicherungsfall der
-    Mutterschaft eintritt; § 162 Abs 2 Satz 2). -/
+    Mutterschaft eintritt; § 162 Abs 2 Satz 2).
+    @key 10008147/p162/abs2/satz2 -/
 def wochengeldBeginn (g : Geburt) : Datum := ersterTagVerbot g
 
 /-- Letzter Tag des Wochengeldes: das Ende der Schutzfrist nach der Entbindung (§ 162 Abs 2 Satz 3). -/
@@ -311,7 +317,8 @@ def neutraleTage (b : Beobachtung) : Nat := b.neutraleTage + b.auslandsTage
 
 /-- Satzung ÖGK § 45 (zu § 162 Abs 4): Erhöhung des Netto-Arbeitsverdienstes in ganzen Prozent: 14 bei
     Sonderzahlungen bis zur Höhe eines Monatsbezuges, 17 bis zu zwei Monatsbezügen, 21 darüber; ohne
-    Sonderzahlungen 0. -/
+    Sonderzahlungen 0.
+    @key 10008147/p162/abs4 -/
 def zuschlag (sonderzahlungen monatsbezug : Nat) : Nat :=
   if sonderzahlungen = 0 then 0
   else if sonderzahlungen ≤ monatsbezug then 14
@@ -326,7 +333,8 @@ def tagessatzMit (neutral : Nat) (b : Beobachtung) : Option Nat :=
     some ((b.netto + b.netto * zuschlag b.sonderzahlungen b.monatsbezug / 100) / (b.tage - neutral))
   else none
 
-/-- Tagessatz mit der Rechtsprechung (Auslandszeiten neutral). -/
+/-- Tagessatz mit der Rechtsprechung (Auslandszeiten neutral).
+    @key 10008147/p162/abs3/satz1 -/
 def tagessatzDn (b : Beobachtung) : Option Nat := tagessatzMit (neutraleTage b) b
 
 /-- Tagessatz nach dem bloßen Wortlaut (Auslandszeiten zählen mit). -/
@@ -371,7 +379,8 @@ theorem zuschlag_nie_niedriger (b : Beobachtung) (n : Nat) :
 /-! ## Selbstversicherte, geringfügig Beschäftigte, Bezieherinnen von Kinderbetreuungsgeld (Abs 3b, 5) -/
 
 /-- § 162 Abs 3b Z 1 für 2026 in Cent: 12,19 Euro täglich (Kundmachung BGBl. II Nr. 263/2025, Art 1 § 2
-    Z 34: „im § 162 Abs. 3b Z 1 statt 11,87 € mit 12,19 €“). -/
+    Z 34: „im § 162 Abs. 3b Z 1 statt 11,87 € mit 12,19 €“).
+    @key 10008147/p162/abs3b/z1 -/
 def selbstversichertTag2026 : Nat := 1219
 
 /-- § 162 Abs 3b Z 1 für 2027 in Cent: 12,60 Euro täglich (BGBl. II Nr. 386/2026, Art 1 § 2). -/
@@ -399,7 +408,8 @@ inductive Ausschluss where
   deriving DecidableEq, Repr
 
 /-- § 162 Abs 5 Z 1 nach dem Wortlaut: ausgeschlossen sind die nach § 138 Abs 2 lit a bis e und h vom
-    Krankengeld Ausgeschlossenen. -/
+    Krankengeld Ausgeschlossenen.
+    @key 10008147/p162/abs5/z1 -/
 def ausgeschlossenWortlaut : Ausschluss → Bool
   | .litA | .litB | .litC | .litD | .litE | .litH => true
   | _ => false
@@ -419,7 +429,8 @@ inductive Ergebnis where
 
 /-- § 162 Abs 3, 3b und 5: Tagessatz des Wochengeldes nach `Art`. `ausschluss`: ein Ausschlussgrund nach
     § 138 Abs 2 trifft zu (mit der Rechtsprechung); `kbgTagCent`: tägliches Kinderbetreuungsgeld
-    (Abs 3b Z 2). Die Prüfung der Dauer (nur während der Frist) macht `wochengeldTage`. -/
+    (Abs 3b Z 2). Die Prüfung der Dauer (nur während der Frist) macht `wochengeldTage`.
+    @key 10008147/p162/abs3b/z2/satz1 -/
 def wochengeld (a : Art) (ausschluss : Option Ausschluss) (b : Beobachtung) (kbgTagCent : Nat) : Ergebnis :=
   match ausschluss with
   | some x =>
@@ -484,12 +495,15 @@ theorem kbg_bezieherin_gesamt (b : Beobachtung) (kbg : Nat) :
 
 /-- § 163 Abs 3: Tagessatz des Sonderwochengeldes: das erhöhte Krankengeld (60 Prozent, § 141 Abs 2) der
     Bemessungsgrundlage aus dem Monatsverdienst `monat` (Cent) vor dem Ende des letzten Entgeltanspruchs
-    (`BemessungKrankengeld`, ohne Satzungszuschlag und Anpassungsfaktor). -/
+    (`BemessungKrankengeld`, ohne Satzungszuschlag und Anpassungsfaktor).
+    @key 10008147/p163/abs3/satz1 -/
 def sonderwochengeldTag (hbgTag monat : Nat) : Nat :=
   BemessungKrankengeld.tagessatzAusVerdienst hbgTag monat 43
 
 /-- § 162 Abs 3a: Wochengeld in Höhe des Sonderwochengeldes, wenn das günstiger ist und eine der
-    Voraussetzungen (Karenz im Beobachtungszeitraum oder verkürzte Arbeitszeit) vorliegt. -/
+    Voraussetzungen (Karenz im Beobachtungszeitraum oder verkürzte Arbeitszeit) vorliegt.
+    @key 10008147/p162/abs3a/satz1
+    @key 10008147/p162/abs3a/z1 -/
 def mitGuenstigkeit (abs3aAnwendbar : Bool) (normal sonder : Nat) : Nat :=
   if abs3aAnwendbar then max normal sonder else normal
 
@@ -507,7 +521,8 @@ theorem sonderwochengeld_60_prozent :
 /-! ## Ruhen und Zusammentreffen (§§ 165, 166) -/
 
 /-- § 166 Abs 1 Z 2: Das Wochengeld nach dem Ruhen wegen Fortbezugs der Bezüge (in Prozent): ruht ganz bei
-    mehr als 50, zur Hälfte bei genau 50 Prozent (`Krankengeld.ruhen`, dieselbe Regel wie § 143 Abs 1 Z 3). -/
+    mehr als 50, zur Hälfte bei genau 50 Prozent (`Krankengeld.ruhen`, dieselbe Regel wie § 143 Abs 1 Z 3).
+    @key 10008147/p166/abs1/z2/satz1 -/
 def nachRuhen (tag fortbezugProzent : Nat) : Nat :=
   match Krankengeld.ruhen fortbezugProzent with
   | .ganz => 0
@@ -515,7 +530,10 @@ def nachRuhen (tag fortbezugProzent : Nat) : Nat :=
   | .nein => tag
 
 /-- § 166 Abs 1 Z 2 bis 4: ausgezahltes Wochengeld je Tag: nach dem Ruhen wegen Fortbezugs (Z 2) und
-    abzüglich des täglichen Einkommens aus Erwerbstätigkeit (Z 3) und des Pflegekarenzgeldes (Z 4). -/
+    abzüglich des täglichen Einkommens aus Erwerbstätigkeit (Z 3) und des Pflegekarenzgeldes (Z 4).
+    @key 10008147/p166/abs1/satz1
+    @key 10008147/p166/abs1/z3
+    @key 10008147/p166/abs1/z4 -/
 def ausgezahlt (tag fortbezugProzent einkommen pflegekarenzgeld : Nat) : Nat :=
   nachRuhen tag fortbezugProzent - einkommen - pflegekarenzgeld
 
@@ -538,7 +556,8 @@ theorem ausgezahlt_antiton (t p p' e k : Nat) (h : p ≤ p') :
 theorem voller_fortbezug_ruht (t e k : Nat) : ausgezahlt t 100 e k = 0 := by
   simp [ausgezahlt, nachRuhen, Krankengeld.ruhen]
 
-/-- Befund (§ 165 Abs 1): Trifft Wochengeld mit Krankengeld zusammen, gebührt nur das Wochengeld. -/
+/-- Befund (§ 165 Abs 1): Trifft Wochengeld mit Krankengeld zusammen, gebührt nur das Wochengeld.
+    @key 10008147/p165/abs1 -/
 def krankengeldBeiWochengeld (wochengeldAnspruch : Bool) (krankengeld : Nat) : Nat :=
   if wochengeldAnspruch then 0 else krankengeld
 
@@ -547,7 +566,8 @@ theorem krankengeld_bei_wochengeld (k : Nat) : krankengeldBeiWochengeld true k =
   simp [krankengeldBeiWochengeld]
 
 /-- § 165 Abs 2: Wochen des Wochengeldanspruchs werden auf die Höchstdauer des Krankengeldes nicht
-    angerechnet: Die verbrauchten Krankengeldwochen ändern sich durch Wochengeldwochen nicht. -/
+    angerechnet: Die verbrauchten Krankengeldwochen ändern sich durch Wochengeldwochen nicht.
+    @key 10008147/p165/abs2 -/
 def verbrauchteKrankengeldWochen (krankengeldWochen _wochengeldWochen : Nat) : Nat := krankengeldWochen
 
 theorem wochengeld_zaehlt_nicht (k w : Nat) : verbrauchteKrankengeldWochen k w = k := rfl

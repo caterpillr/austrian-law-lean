@@ -1,0 +1,2 @@
+## Änderungen bei Leistungen
+| Sie bekommen oder beantragen Sozialhilfe in Oberösterreich, und etwas Maßgebliches ändert sich. | Bezirksverwaltungsbehörde | Pflicht: unverzüglich, längstens binnen zwei Wochen. | wer die Sozialhilfe beantragt oder bezieht, auch die Vertretung | [§ 28 Abs 1 Oö. SOHAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026616/LOO40026616.html) · [Modell](AustrianLawLean/SOHAG/Rueckerstattung.lean) |

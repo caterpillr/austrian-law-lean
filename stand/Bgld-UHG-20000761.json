@@ -1,0 +1,76 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000761",
+  "indizes": [
+    "6200 Umwelthaftung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. UHG",
+      "gesetzesnummer": "20000761",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40020783",
+      "hash": "sha256:e9223670ac141e1316ac70ff799f68eed517a1ccf02f61e6a8c46006320eca72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LBG40015793",
+        "LBG40009891"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. UHG",
+      "gesetzesnummer": "20000761",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40015792",
+      "hash": "sha256:34e65fd99101fe231e5412c626c196e130fd98d3116a192fc9867446cd3ce414",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LBG40009889"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. UHG",
+      "gesetzesnummer": "20000761",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40020779",
+      "hash": "sha256:755e3d114b14ff2df6c1493c2963e603f3343b2a63443e3566bacfe6c1ef774b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. UHG",
+      "gesetzesnummer": "20000761",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020780",
+      "hash": "sha256:72dce4bcf6a8a67aa44c83c4af05150e10e7fc56976f798f895221e1252c037a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    }
+  ]
+}

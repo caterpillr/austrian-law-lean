@@ -1,0 +1,2 @@
+## Zwang durch Behörden
+| Wien: Geldstrafe höchstens, wenn Sie Bauprodukte entgegen dem Bauproduktegesetz anbieten, zum Beispiel ohne nötige CE-Kennzeichnung (nur, wenn die Tat nicht gerichtlich strafbar ist) | 50 000 € | unverändert | [Art. 1 § 24 Wiener Bauproduktegesetz 2013](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015481/LWI40015481.html) · [Modell](AustrianLawLean/WrBauprodG/Strafen.lean) |

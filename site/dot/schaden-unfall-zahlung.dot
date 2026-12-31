@@ -1,0 +1,26 @@
+digraph "Meine eigene Versicherung zahlt nicht.\nUnsicher bei einer Frage? Früh klagen oder beraten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Meine eigene Versicherung zahlt nicht.\nUnsicher bei einer Frage? Früh klagen oder beraten."; labelloc=t; fontname="Helvetica";
+  "nein" [label="Hat die Versicherung\nschon Nein gesagt oder\nnur einen Teil\ngezahlt?", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.verjaehrt", tooltip="Hat die Versicherung schon Nein gesagt oder nur einen Teil gezahlt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037662/NOR12037662.html", fillcolor="#dbe9f7"];
+  "grund" [label="Schriftlich (auch per\nE-Mail) und mit\nGründen?", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.begruendet", tooltip="Schriftlich (auch per E-Mail) und mit Gründen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#f2f2f2"];
+  "hinweis" [label="Mit dem Hinweis, dass\nIhr Anspruch ohne\nKlage binnen 1 Jahr\nverloren geht?", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.klageZuSpaet", tooltip="Mit dem Hinweis, dass Ihr Anspruch ohne Klage binnen 1 Jahr verloren geht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#f2f2f2"];
+  "spaet" [label="Endet dieses Jahr erst\nnach dem 31. Mai 2027?", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.nochAnwendbar", tooltip="Endet dieses Jahr erst nach dem 31. Mai 2027?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#f2f2f2"];
+  "z-auf" [label="Offen: Die\nJahresfrist fällt\nmit 1. Juni 2027\nweg. Klagen Sie\nsicherheitshalber\nbinnen 1 Jahr.", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.nochAnwendbar", tooltip="Offen: Die Jahresfrist fällt mit 1. Juni 2027 weg. Klagen Sie sicherheitshalber binnen 1 Jahr.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-jahr" [label="Klagen Sie binnen 1\nJahr, sonst muss die\nVersicherung nicht\nzahlen. Während\nVergleichsgesprächen\nruht die Frist.", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.klageZuSpaet", tooltip="Klagen Sie binnen 1 Jahr, sonst muss die Versicherung nicht zahlen. Während Vergleichsgesprächen ruht die Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-kein" [label="Die Jahresfrist läuft\nnicht, Sie können\nklagen. Aber die 3\nJahre Verjährung\nlaufen weiter:\nKlagen Sie\nrechtzeitig.", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.verjaehrt", tooltip="Die Jahresfrist läuft nicht, Sie können klagen. Aber die 3 Jahre Verjährung laufen weiter: Klagen Sie rechtzeitig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-offen" [label="Offen: Lesen Sie das\nSchreiben genau. Im\nZweifel binnen 1\nJahr klagen und\nberaten.", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.klageZuSpaet", tooltip="Offen: Lesen Sie das Schreiben genau. Im Zweifel binnen 1 Jahr klagen und beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-ohne" [label="Die Jahresfrist läuft\nnicht, Sie können\nklagen. Die Verjährung\nruht, solange keine\nbegründete schriftliche\nEntscheidung da ist,\nhöchstens 10 Jahre.\nNicht bis zum Ende\nwarten.", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.begruendet", tooltip="Die Jahresfrist läuft nicht, Sie können klagen. Die Verjährung ruht, solange keine begründete schriftliche Entscheidung da ist, höchstens 10 Jahre. Nicht bis zum Ende warten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-warten" [label="Noch keine\nEntscheidung: Nach 1\nMonat ab der Meldung\neinen Abschlag\nverlangen. Seit über 2\nMonaten nichts:\nschriftlich die Gründe\nverlangen; kommt 1\nMonat nichts, ist das\nGeld fällig. Verjährung:\n3 Jahre.", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.verjaehrt", tooltip="Noch keine Entscheidung: Nach 1 Monat ab der Meldung einen Abschlag verlangen. Seit über 2 Monaten nichts: schriftlich die Gründe verlangen; kommt 1 Monat nichts, ist das Geld fällig. Verjährung: 3 Jahre.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037662/NOR12037662.html", fillcolor="#d0d0d0", peripheries=2];
+  "nein" -> "grund" [label="ja"];
+  "grund" -> "hinweis" [label="ja"];
+  "hinweis" -> "spaet" [label="ja"];
+  "spaet" -> "z-auf" [label="ja"];
+  "spaet" -> "z-jahr" [label="nein"];
+  "hinweis" -> "z-kein" [label="nein"];
+  "hinweis" -> "z-offen" [label="unklar"];
+  "grund" -> "z-ohne" [label="nein"];
+  "grund" -> "z-offen" [label="unklar"];
+  "nein" -> "z-warten" [label="nein"];
+}

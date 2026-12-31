@@ -1,0 +1,4 @@
+## 6. Strafe und Verwaltung
+
+- **Gegen Einschüchterungsklagen kann die Sicherheit auch von österreichischen Klägern verlangt werden.** In Österreich kann bei Klagen nach dem 23. Dezember 2026 die beklagte Person in der Klagebeantwortung Sicherheit verlangen, unabhängig von der Staatsangehörigkeit des Klägers. Voraussetzung sind hinreichende Anhaltspunkte, dass die Klage offensichtlich unbegründet oder missbräuchlich gegen öffentliche Beteiligung ist (§ 62a ZPO).
+- **Die Strafe für eine Einschüchterungsklage ist fest; nach dem Wortlaut gibt es sie nur mit Urteil.** Das Gericht muss dem Kläger das Dreifache des Streitwerts auferlegen, ohne Ermessen und ohne Höchstbetrag. Zieht der Kläger die Klage vorher zurück, ergeht kein Urteil und damit nach dem Wortlaut keine Strafe (§ 423 ZPO, Klagen nach dem 23. Dezember 2026).

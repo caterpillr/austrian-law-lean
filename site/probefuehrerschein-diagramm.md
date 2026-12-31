@@ -1,12 +1,14 @@
 # Probeführerschein: Was passiert nach einem Verstoß?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 In der Probezeit kann ein Verstoß eine Nachschulung nach sich ziehen, und die Probezeit wird dann um ein Jahr länger. Der Baum folgt § 4 des Führerscheingesetzes und, für die Entziehung, § 24. Er sagt nichts darüber, welche Strafe oder Vormerkung daneben droht und wann die Behörde entzieht.
 
-Er gilt für Taten ab dem 1. Jänner 2020. Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+Er gilt für Taten ab dem 1. Jänner 2020.
 
 <!-- SVG:probefuehrerschein|Entscheidungsbaum: Was passiert nach einem Verstoß in der Probezeit? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was ein schwerer Verstoß ist
 

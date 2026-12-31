@@ -388,9 +388,9 @@ def anwendbar415 (feststellungBeantragt : Bool) (merkmale : Wertung) : Ausgang :
 /-- **§ 415 Schlussteil (je Sicht und Lesart):** Ist anzuerkennen? Bei Anwendbarkeit nach §§ 406 bis 408 (`entscheidung406`), mit der Wirksamkeit im Ursprungsstaat anstelle der Vollstreckbarkeit; sonst der Ausgang der Anwendbarkeit.
     * @key p415/s1 -/
 def feststellung415 (s : Sicht5b) (l : Lesart407) (anwendbar : Ausgang) (wirksamImUrsprungsstaat : Wertung) (g : Gegenseitigkeit406)
-    (a : Antrag407) (z1 z2 z3 : Grund408) : Ausgang :=
+    (a : Antrag407) (z1 z2 z3 z4 : Grund408) : Ausgang :=
   match anwendbar with
-  | .besteht => entscheidung406 s l wirksamImUrsprungsstaat g a z1 z2 z3
+  | .besteht => entscheidung406 s l wirksamImUrsprungsstaat g a z1 z2 z3 z4
   | x => x
 
 /-! ## Sätze -/
@@ -518,10 +518,10 @@ theorem anwendbar415_beispiele :
     anwendbar415 true .offen = .offen := by decide
 
 theorem feststellung415_beispiele :
-    feststellung415 .wortlaut .nachGegenstand .besteht .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht ∧
-    feststellung415 .wortlaut .nachGegenstand .besteht .nein .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
-    feststellung415 .wortlaut .alle .besteht .ja .staatsvertrag ⟨.urkunde, .nein, .nein, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
-    feststellung415 .wortlaut .nachGegenstand .nichtGeregelt .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .nichtGeregelt ∧
-    feststellung415 .rechtsprechung .nachGegenstand .besteht .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht := by decide
+    feststellung415 .wortlaut .nachGegenstand .besteht .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht ∧
+    feststellung415 .wortlaut .nachGegenstand .besteht .nein .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
+    feststellung415 .wortlaut .alle .besteht .ja .staatsvertrag ⟨.urkunde, .nein, .nein, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
+    feststellung415 .wortlaut .nachGegenstand .nichtGeregelt .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .nichtGeregelt ∧
+    feststellung415 .rechtsprechung .nachGegenstand .besteht .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht := by decide
 
 end AustrianLawLean.EO.Vollstreckbarerklaerungsverfahren409

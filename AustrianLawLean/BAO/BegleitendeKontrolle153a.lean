@@ -9,7 +9,12 @@ Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnu
 (`NOR40217478`), § 153b (`NOR40246297`) seit 20. Juli 2022, § 153c (`NOR40217480`), § 153d (`NOR40217481`), § 153e
 (`NOR40217482`), § 153f (`NOR40217483`), § 153g (`NOR40217484`) seit 1. Jänner 2021, § 153h (`NOR40262249`), § 153j
 (`NOR40262251`), § 153k (`NOR40262252`), § 153l (`NOR40262253`) seit 1. Dezember 2024, § 153i (`NOR40271083`) seit
-1. September 2025. Vorfassung (historisch): § 153b (`NOR40217479`), mit denselben Bedingungen und derselben
+1. September 2025. **Fassung ab 1. Jänner 2027** (BGBl. I Nr. 129/2026, Art 13 Z 8 bis 13, § 323 Abs 93 BAO): §§ 153a bis 153d, 153f
+und 153g ändern sich; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung im
+BGBl. Die Zitate unten geben die Fassung bis 31. Dezember 2026 wieder; die neuen Sätze, die etwas ändern, stehen in
+„Ab 1. Jänner 2027“. Die Stellen-Tags zählen die alte Fassung.
+
+Vorfassung (historisch): § 153b (`NOR40217479`), mit denselben Bedingungen und derselben
 Umsatzgrenze; sie unterscheidet sich nur in Abs 3 (§ 323 Abs 63 BAO).
 
 Übergangsrecht (§ 323 Abs 55 BAO, `NOR40279883`): § 148 Abs 3a und die §§ 153a bis 153g gelten ab 1. Jänner 2019; für Teilnehmer des
@@ -138,6 +143,12 @@ Zitate:
 * **§ 153l Abs 3 Z 3 BAO:** „wenn für die Erhebung der Umsatzsteuer bzw. der Einkommensteuer des Antragstellers oder eines der im Antrag angeführten voraussichtlichen Erwerber oder – gegebenenfalls – für die Feststellung der Einkünfte der Mitunternehmerschaft – nicht mehr das Finanzamt Österreich zuständig ist.“
 * **§ 153l Abs 4 BAO:** „Die Betroffenen sind über die Beendigung der Unternehmensübertragung zu verständigen.“
 
+Ab 1. Jänner 2027 (Kundmachung BGBl. I Nr. 129/2026):
+* **§ 153b Abs 1 BAO:** *Ein Antrag auf begleitende Kontrolle kann von Unternehmern gemäß § 1, § 2 oder § 3 UGB oder Privatstiftungen, die alleine oder gemeinsam mit anderen Privatstiftungen mit mehr als 50% des Kapitals und der Stimmrechte an Unternehmern gemäß Z 1 unmittelbar beteiligt sind, gestellt werden, wenn diese:* *nach dem UGB oder anderen gesetzlichen Vorschriften zur Führung von Büchern verpflichtet sind oder freiwillig Bücher führen und* *im Inland ihre Geschäftsleitung, ihren Sitz, ihren Wohnsitz oder eine Betriebsstätte haben und* *über sie in den fünf Jahren vor der Antragstellung wegen eines in den letzten sieben Jahren vor der Antragstellung vorsätzlich oder grob fahrlässig begangenen Finanzvergehens rechtskräftig keine Strafe oder Verbandsgeldbuße verhängt worden ist.*
+* **§ 153b Abs 2 BAO:** *Darüber hinaus muss für die Zulässigkeit des Antrages Folgendes vorliegen:* *Ein Gutachten gemäß Abs. 6, wonach der Antragsteller und, im Fall eines Kontrollverbunds, jeder im Antrag angeführte Unternehmer von einem Steuerkontrollsystem gemäß Abs. 5 erfasst ist.* *Der Antragsteller oder, im Fall eines Kontrollverbunds, mindestens einer der im Antrag angeführten Unternehmer* (mehr als 40 Millionen Euro Umsatzerlöse in den beiden Wirtschaftsjahren, Kreditinstitut oder Versicherung, wie bisher).
+* **§ 153b Abs 6 BAO:** Das Gutachten kann auch ein Genossenschaftsrevisionsverband oder die Prüfungsstelle des Sparkassen-Prüfungsverbandes erstellen.
+* **§ 153d Abs 1 BAO** (Auszug): *die Voraussetzungen des § 153b Abs. 1 Z 1 bis 3 erfüllen, zu verfügen, soweit diese sich als steuerlich zuverlässig erwiesen haben.* *Für alle, die diese Voraussetzungen nicht erfüllen, ist der Antrag mit Bescheid abzuweisen.*
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -154,6 +165,9 @@ abgefragt.
 
 ## Befunde
 
+* **Ab 1. Jänner 2027 sperrt ein Unternehmer des Verbunds, der Buchführung, Inlandsbezug oder Unbescholtenheit nicht
+  erfüllt, nicht mehr den ganzen Antrag; er selbst wird abgewiesen. Der Antragsteller muss diese drei Bedingungen weiter
+  selbst erfüllen, und das Gutachten muss alle erfassen (`bao_antrag153b_2027`).**
 * **Antragen können Unternehmer oder Privatstiftungen mit Sitz, Geschäftsleitung, Wohnsitz oder Betriebsstätte im
   Inland, ohne einschlägige Strafe, mit Gutachten und mit Bank, Versicherung oder mehr als 40 Millionen Euro Umsatz; es
   braucht noch die Zuverlässigkeit und den Bescheid (`bao_antrag153b_grenzfaelle`).**
@@ -323,12 +337,21 @@ structure Antrag153b where
   privatstiftungImGutachten : Bool
   /-- Teilnahme am Pilotprojekt. -/
   pilot : Pilot153b
+  /-- Der Antragsteller führt Bücher (Gesetz oder freiwillig); zählt ab 2027. -/
+  antragstellerFuehrtBuecher : Bool
+  /-- Strafen und Verbandsgeldbußen des Antragstellers; zählt ab 2027. -/
+  antragstellerStrafen : List Strafe153b
   deriving Repr
 
 /-- § 153b Abs 4 Z 1, 2 und 4: Was jeder angeführte Unternehmer erfüllen muss. -/
 def bao_jeder153b (tag : Datum) (u : Unternehmer153b) : Wertung :=
   if !(u.fuehrtBuecher && u.inland && u.imGutachten) then .nein
   else u.strafen.foldl (fun w s => Wertung.und w (Wertung.nicht (bao_strafeSchliesstAus tag s))) .ja
+
+/-- § 153b Abs 1 Z 1 bis 3 (ab 2027), § 153d Abs 1: Erfüllt ein Unternehmer Buchführung, Inlandsbezug und
+    Unbescholtenheit? Ab 2027 entscheidet das je Unternehmer, ob er in die Kontrolle kommt. -/
+def bao_grundvoraussetzungen153b (tag : Datum) (u : Unternehmer153b) : Wertung :=
+  bao_jeder153b tag { u with imGutachten := true }
 
 /-- § 153b Abs 4 Z 3: Was mindestens einer erfüllen muss. -/
 def bao_einer153b (u : Unternehmer153b) : Wertung :=
@@ -347,7 +370,19 @@ def bao_pilotOhneZ3 (tag : Datum) : Pilot153b → Bool
   | .unternehmer => decide (tagNr tag.jahr tag.monat tag.tag ≤ tagNr 2019 6 30)
   | .privatstiftungen eine => eine && decide (tagNr tag.jahr tag.monat tag.tag ≤ tagNr 2019 12 31)
 
-/-- § 153b Abs 1, 2 und 4: Sind die Voraussetzungen erfüllt? Anträge vor 2019 sind nicht erfasst (offen).
+/-- Ab diesem Antragstag gilt die Fassung BGBl. I Nr. 129/2026 (§ 323 Abs 93 BAO; eine Übergangsregel für früher
+    gestellte Anträge nennt das Gesetz nicht: Lesart, dass der Antragstag zählt). -/
+def bao_neu153b (tag : Datum) : Bool := decide (tagNr 2027 1 1 ≤ tagNr tag.jahr tag.monat tag.tag)
+
+/-- § 153b Abs 1 Z 1 bis 3 und Abs 2 Z 1 (ab 2027): Die Bedingungen des Antragstellers und das Gutachten für alle. Die
+    übrigen Unternehmer des Verbunds müssen Z 1 bis 3 nicht erfüllen, damit der Antrag zulässig ist. -/
+def bao_zulaessig2027 (a : Antrag153b) : Wertung :=
+  if !(a.antragstellerFuehrtBuecher && a.inland && a.verbund.all (·.imGutachten)) then .nein
+  else a.antragstellerStrafen.foldl (fun w s => Wertung.und w (Wertung.nicht (bao_strafeSchliesstAus a.tag s))) .ja
+
+/-- § 153b Abs 1, 2 und 4: Sind die Voraussetzungen erfüllt? Anträge vor 2019 sind nicht erfasst (offen). Ab 2027
+    (`bao_neu153b`) prüft § 153b Abs 1 und 2 neu: Ein Verbundmitglied ohne Z 1 bis 3 sperrt den Antrag nicht
+    (`bao_zulaessig2027`), es wird nach § 153d Abs 1 selbst abgewiesen (`bao_mitglied153d`).
     @key p153b/abs1/satz1
     @key p153b/abs1/z1
     @key p153b/abs1/z2
@@ -364,7 +399,8 @@ def bao_voraussetzungen153b (a : Antrag153b) : Wertung :=
   else if !bao_gruppeVollstaendig153b a.gruppenbezug a.alleGruppenmitglieder then .nein
   else if !a.unternehmerUgb && !a.privatstiftungImGutachten then .nein
   else
-    Wertung.und (a.verbund.foldl (fun w u => Wertung.und w (bao_jeder153b a.tag u)) .ja)
+    Wertung.und (if bao_neu153b a.tag then bao_zulaessig2027 a
+        else a.verbund.foldl (fun w u => Wertung.und w (bao_jeder153b a.tag u)) .ja)
       (Wertung.oder (Wertung.ofBool (bao_pilotOhneZ3 a.tag a.pilot))
         (a.verbund.foldl (fun w u => Wertung.oder w (bao_einer153b u)) .nein))
 
@@ -375,9 +411,9 @@ def bao_unternehmerMuster : Unternehmer153b :=
 
 /-- Muster: sein Antrag. -/
 def bao_antragMuster : Antrag153b :=
-  { unternehmerUgb := true, privatstiftungMehrheit := false, inland := true, tag := ⟨2027, 3, 1⟩,
+  { unternehmerUgb := true, privatstiftungMehrheit := false, inland := true, tag := ⟨2026, 3, 1⟩,
     verbund := [bao_unternehmerMuster], gruppenbezug := false, alleGruppenmitglieder := false,
-    privatstiftungImGutachten := false, pilot := .keine }
+    privatstiftungImGutachten := false, pilot := .keine, antragstellerFuehrtBuecher := true, antragstellerStrafen := [] }
 
 /-- Ein kleiner Unternehmer, der selbst die Schwelle nicht erreicht. -/
 def bao_kleinMuster : Unternehmer153b := { bao_unternehmerMuster with umsatzVorjahr := 0, umsatzVorvorjahr := 0 }
@@ -421,6 +457,33 @@ theorem bao_antrag153b_grenzfaelle :
     bao_voraussetzungen153b { bao_antragMuster with verbund :=
       [{ bao_unternehmerMuster with strafen := [{ rechtskraft := ⟨2025, 1, 1⟩, begangen := ⟨2024, 1, 1⟩ }] }] }
       = .nein := by decide
+
+/-- § 153d Abs 1 (ab 2027): Kommt ein Unternehmer des Verbunds in die Kontrolle? Er braucht den zulässigen Antrag,
+    die Grundvoraussetzungen und die Zuverlässigkeit; fehlt eine, wird er abgewiesen. -/
+def bao_mitglied153d (antragZulaessig : Wertung) (tag : Datum) (u : Unternehmer153b) (zuverlaessig : Wertung) : Wertung :=
+  Wertung.und (Wertung.und antragZulaessig (bao_grundvoraussetzungen153b tag u)) zuverlaessig
+
+/-- Muster: Verbundmitglied mit Strafe. -/
+def bao_bestraft : Unternehmer153b :=
+  { bao_kleinMuster with strafen := [{ rechtskraft := ⟨2026, 1, 1⟩, begangen := ⟨2025, 1, 1⟩ }] }
+
+set_option maxRecDepth 100000 in
+/-- Bis 2026 sperrt ein bestraftes Verbundmitglied den ganzen Antrag, ab 2027 nicht mehr; das Mitglied selbst wird
+    abgewiesen. Der Antragsteller muss Buchführung, Inland, Unbescholtenheit und das Gutachten weiter erfüllen. -/
+theorem bao_antrag153b_2027 :
+    let a := { bao_antragMuster with verbund := [bao_unternehmerMuster, bao_bestraft] }
+    bao_voraussetzungen153b { a with tag := ⟨2026, 12, 31⟩ } = .nein ∧
+    bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩ } = .ja ∧
+    bao_mitglied153d .ja ⟨2027, 1, 1⟩ bao_bestraft .ja = .nein ∧
+    bao_mitglied153d .ja ⟨2027, 1, 1⟩ bao_unternehmerMuster .ja = .ja ∧
+    bao_mitglied153d .ja ⟨2027, 1, 1⟩ { bao_unternehmerMuster with imGutachten := false } .ja = .ja ∧
+    bao_mitglied153d .ja ⟨2027, 1, 1⟩ bao_unternehmerMuster .offen = .offen ∧
+    bao_mitglied153d .nein ⟨2027, 1, 1⟩ bao_unternehmerMuster .ja = .nein ∧
+    bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩, antragstellerFuehrtBuecher := false } = .nein ∧
+    bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩, inland := false } = .nein ∧
+    bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩, antragstellerStrafen := [{ rechtskraft := ⟨2026, 1, 1⟩, begangen := ⟨2025, 1, 1⟩ }] } = .nein ∧
+    bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩, verbund := [bao_unternehmerMuster, { bao_bestraft with imGutachten := false }] } = .nein ∧
+    bao_neu153b ⟨2026, 12, 31⟩ = false ∧ bao_neu153b ⟨2027, 1, 1⟩ = true := by decide
 
 /-- § 153b Abs 3: Zeitpunkt des Antrags ist die letzte Bestätigung über FinanzOnline; ohne alle Bestätigungen gibt es
     keinen.

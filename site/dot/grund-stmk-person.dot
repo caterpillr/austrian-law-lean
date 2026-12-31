@@ -1,0 +1,27 @@
+digraph "Steiermark: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie (auch als Firma, Verein oder\nStiftung) Ausländer? (EU-, EWR-Bürger und\nbestimmte Briten gelten als Inländer)", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaender23", tooltip="Sind Sie (auch als Firma, Verein oder Stiftung) Ausländer? (EU-, EWR-Bürger und bestimmte Briten gelten als Inländer)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031137/LST40031137.html", fillcolor="#dbe9f7"];
+  "auslfam" [label="Von Ehegatten, eingetr. Partnern, Lebens-\ngefährten (3 Jahre), gerader Linie,\nGeschwistern, Onkeln, Neffen oder Nichten,\noder laut Staatsvertrag frei?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaender23", tooltip="Von Ehegatten, eingetr. Partnern, Lebens- gefährten (3 Jahre), gerader Linie, Geschwistern, Onkeln, Neffen oder Nichten, oder laut Staatsvertrag frei?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031137/LST40031137.html", fillcolor="#f2f2f2"];
+  "auslkg" [label="In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz) und außerhalb einer\nZweitwohnsitz-Beschränkungszone?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaenderAbschnitt", tooltip="In einer ausgenommenen Katastralgemeinde (§ 3, etwa Graz) und außerhalb einer Zweitwohnsitz-Beschränkungszone?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031136/LST40031136.html", fillcolor="#f2f2f2"];
+  "auslgrund" [label="Land- oder Forstgrund, Bauland oder\nbebauter Grund?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaenderAbschnitt", tooltip="Land- oder Forstgrund, Bauland oder bebauter Grund?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031136/LST40031136.html", fillcolor="#f2f2f2"];
+  "ausl-frei" [label="Keine Genehmigung. Eine Bestätigung\ndazu beantragen Sie binnen einem Monat\nab Vertrag.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaender23", tooltip="Keine Genehmigung. Eine Bestätigung dazu beantragen Sie binnen einem Monat ab Vertrag.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031137/LST40031137.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-kg" [label="In dieser Katastralgemeinde gilt der\nAusländer-Teil nicht: keine Genehmigung.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaenderAbschnitt", tooltip="In dieser Katastralgemeinde gilt der Ausländer-Teil nicht: keine Genehmigung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031136/LST40031136.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig. Antrag binnen einem\nMonat ab Vertrag bei der Grundverkehrs-\nbehörde. Vorher nicht durchführen.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaender23", tooltip="Genehmigung nötig. Antrag binnen einem Monat ab Vertrag bei der Grundverkehrs- behörde. Vorher nicht durchführen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031137/LST40031137.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-anderes" [label="Kein Feld und kein Bauland: nach diesem\nGesetz keine Genehmigung.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaenderAbschnitt", tooltip="Kein Feld und kein Bauland: nach diesem Gesetz keine Genehmigung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031136/LST40031136.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie binnen einem Monat ab\nVertrag den Antrag oder die Erklärung bei\nder Grundverkehrsbehörde.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.antragsfrist", tooltip="Offen: Stellen Sie binnen einem Monat ab Vertrag den Antrag oder die Erklärung bei der Grundverkehrsbehörde. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Weiter mit dem Bild\n‚Welcher Grund?‘", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Weiter mit dem Bild ‚Welcher Grund?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "auslfam" [label="ja"];
+  "auslfam" -> "ausl-frei" [label="ja"];
+  "auslfam" -> "auslkg" [label="nein"];
+  "auslkg" -> "ausl-kg" [label="ja"];
+  "auslkg" -> "auslgrund" [label="nein"];
+  "auslgrund" -> "ausl-gen" [label="ja"];
+  "auslgrund" -> "ausl-anderes" [label="nein"];
+  "auslgrund" -> "offen" [label="weiß nicht"];
+  "auslkg" -> "offen" [label="weiß nicht"];
+  "ausl" -> "weiter" [label="nein"];
+  "ausl" -> "offen" [label="weiß nicht"];
+}

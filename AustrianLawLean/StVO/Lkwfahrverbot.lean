@@ -45,7 +45,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §42“ und nach § 4
 
 * @nicht-modelliert p42/abs2b: Verordnung über Be- und Entladebahnhöfe; ob die Fahrt darunter fällt, ist Eingabe.
 * @nicht-modelliert p42/abs9: Kundmachung der Verordnungen; siehe `StVO.Verkehrsverordnung`.
-* Welche Tage gesetzliche Feiertage sind: Eingabe (`feiertag`). Einzelne Bewilligungen: `StVO.Ausnahmebewilligung`. Fahrverbote nach dem Immissionsschutzgesetz-Luft: `IGL.Fahrverbot`.
+* Welche Tage gesetzliche Feiertage sind: Eingabe (`feiertag`). Einzelne Bewilligungen: `StVO.Ausnahmebewilligung`. Fahrverbote nach dem Immissionsschutzgesetz – Luft 2027: `IGL2027.Massnahmen` (bis 28. Dezember 2026: `IGL.Fahrverbot`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

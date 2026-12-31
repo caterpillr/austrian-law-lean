@@ -40,7 +40,7 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 
 ## Nicht modelliert
 
-Die Flächengrenze von 45 m² je Wohnwagen samt Bestandteilen und Anlagen, die § 9 Abs 1 bis 10. Juli 2026 selbst nannte. Die juristische Person (§ 7 Abs 3), der Platzwart (§ 10 Abs 1), die Sauberkeit und die Meldung einer ansteckenden Krankheit (§ 10 Abs 2 und 3), die Platzordnung (§ 8), zusätzliche Auflagen (§ 11), die Einstellung und das Ruhen (§ 13), die Ersatzfreiheit und die Bundespolizei (§§ 16 bis 18) und die frühere Fassung vor 2018.
+Die Flächengrenze von 45 m² je Wohnwagen samt Bestandteilen und Anlagen, die § 9 Abs 1 bis 10. Juli 2026 selbst nannte. Die juristische Person (§ 7 Abs 3), die Ersatzfreiheit und die Bundespolizei (§§ 16 bis 18) und die frühere Fassung vor 2018. Platzordnung, Pflichten, Auflagen und Einstellung (§§ 8, 10, 11, 13) stehen in `VbgCampG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

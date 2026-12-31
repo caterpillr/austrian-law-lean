@@ -3,7 +3,7 @@
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, Jurisdiktionsnorm (Gesetzesnummer 10001697).
 § 49 (`NOR40229287`), § 50 (`NOR12020829`), § 54 (`NOR12020833`), § 65 (`NOR12020844`), § 66
-(`NOR12020845`), § 81 (`NOR12020863`), § 88 (`NOR40070368`), § 104 (`NOR12039784`).
+(`NOR12020845`), § 81 (`NOR12020863`), § 88 (`NOR40070368`), § 104 (`NOR40283013`).
 
 Zitate:
 * **§ 49 Abs 1 JN:** „Vor die Bezirksgerichte gehören Streitigkeiten über vermögensrechtliche Ansprüche

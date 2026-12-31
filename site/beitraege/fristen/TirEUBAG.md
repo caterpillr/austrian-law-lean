@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Tirol: nach der Anerkennung Ihrer Ausbildung den verlangten Anpassungslehrgang absolvieren oder die Ergänzungsprüfung ablegen | 4 Jahre | Anerkennung der Ausbildung | nicht sicher, früher handeln | Die Anerkennung wird für erloschen erklärt | [§ 9 Tir. EU-Berufsangelegenheiten-Gesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037772/LTI40037772.html) · [Modell](AustrianLawLean/TirEUBAG/Fristen.lean) |

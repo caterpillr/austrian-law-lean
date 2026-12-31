@@ -1,0 +1,190 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000248",
+  "indizes": [
+    "28 Veranstaltungswesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40009891",
+      "hash": "sha256:e5b6a3c9d5241a8ef08e9e23228f9f0484818a427eb0e978db797bc5e05f94f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40012722",
+      "hash": "sha256:46ef2bcaabfcda52ff6bd89f33c424c3a5ebe74bd2ca7b733141c52ca2f51ee3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40019967",
+      "hash": "sha256:6dee47b0d3ba3336b477b42b0f298ceb2da4f481dc614ce4f4b8a505899bd59e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40019970",
+      "hash": "sha256:6b3d31380642be62012aa75ba35925c71c1df10e407befaa3b8e17843a257716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019965",
+      "hash": "sha256:03b7ecf7e65657c6807f3f84dc94cddb1d24496170435bc69db0943e56db4dd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Ausspielbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40019969",
+      "historisch": [
+        "LKT40012725"
+      ],
+      "hash": "sha256:903e50d35495dbf44402b8d7d60cd38dfb9f295dd0116b69f4ba23371e20740e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Salon.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40008406",
+      "hash": "sha256:d1eb8249f7cf7df57c0dd1bba1e8e3e0bc96f7e9761c21d013fc8dabbc80c37e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40009899",
+      "hash": "sha256:e84183dda7951967e0a6d3e75ee937177b64bdd78b872dfdb3d1aa4030c5e58e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40008404",
+      "hash": "sha256:75f77ac40a2d533470a3b9a8737d267d2343c473e41c80d83cf6a53792976f88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40019979",
+      "hash": "sha256:64c3d2081ca34a62b51ca2e5f06af2bcfad4f0e764074b3e29c517ea6d705ee6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34a",
+      "dokumentnummer": "LKT40014426",
+      "hash": "sha256:844f377794fa75870d8d30d5bd7febd6af10b7276be9ffafa853201423e0e06a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34c",
+      "dokumentnummer": "LKT40014428",
+      "hash": "sha256:901bef9cd67dd418ac962f26a721baa81b5b64c8ebb53ff0dec4949fde9c5ccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Strafen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-SGAG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    }
+  ]
+}

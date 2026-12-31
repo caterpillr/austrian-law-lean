@@ -56,16 +56,13 @@ nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor dem Inkrafttreten das Gr
 ## Nicht modelliert
 
 * §§ 4 und 7 (Grundstücksarten und Erwerbsarten): Eingabe `erwerbNach4Oder7`; § 4 in `BglGVG.Genehmigung`.
-* § 1 Abs 3 (Grundstücke, die nicht unterliegen): in derselben Eingabe enthalten.
+* § 1 Abs 3 (Grundstücke, die nicht unterliegen): in derselben Eingabe enthalten (`BglGVG.Ausnahmen.unterliegt`).
 * § 5 Abs 1 Z 3 bis 7 und 9 ff sowie § 5 Abs 2 (Feststellungsbescheid, Negativbestätigung).
 * Inhalt der EU-, EWR- und Staatsverträge: Freiheit und Verpflichtung sind Eingaben (§ 3 Abs 3: Nachweis durch den Erwerber).
-* § 2 Abs 1 bis 6, 8 und 9 (Begriffe, Freizeitwohnsitz, Großbetrieb).
+* § 2 Abs 1, 3, 4, 8 und 9 (Begriffe, Großbetrieb); Abs 2, 5 und 6 stehen in `BglGVG.Ausnahmen`.
 * @nicht-modelliert p2/abs1: Begriff der land- und forstwirtschaftlichen Nutzung, für § 4.
-* @nicht-modelliert p2/abs2: land- und forstwirtschaftliche Grundstücke, für § 4.
 * @nicht-modelliert p2/abs3: ökologisch verträgliche Nutzung.
 * @nicht-modelliert p2/abs4: aufgehoben.
-* @nicht-modelliert p2/abs5: Baugrundstücke, für §§ 4 und 7.
-* @nicht-modelliert p2/abs6: Freizeitwohnsitz, für den 3. Abschnitt.
 * @nicht-modelliert p2/abs8: Großbetrieb, für § 4.
 * @nicht-modelliert p2/abs9: Lebensgefährten; die Ausnahme nimmt das Verhältnis als Eingabe.
 * @nicht-modelliert p3/abs3: Nachweis durch den Erwerber; die Freiheit ist als nachgewiesene Tatsache eingegeben.

@@ -33,7 +33,7 @@ sie 2026 mit dem Gehalt zusammen mehr als ohne die Nebentätigkeit?
   (`lena_gewerbe`). Wäre es eine Unternehmensberatung (§ 94 Z 74), fehlte ihr der Befähigungsnachweis.
 * **Unternehmerin, aber nicht rechnungslegungspflichtig:** Sie betreibt ein Unternehmen
   (§ 1 UGB), das Erste Buch gilt für sie; unter 700 000 Euro Umsatz besteht keine Rechnungslegungspflicht
-  (§ 189 Abs 1 Z 3 UGB), also darf sie die Einnahmen-Ausgaben-Rechnung wählen (`lena_unternehmerin`).
+  (§ 189 Abs 1 Z 3 UGB; für Geschäftsjahre ab 2027 eine Million, `UGB.Rechnungslegung.schwelleCent`), also darf sie die Einnahmen-Ausgaben-Rechnung wählen (`lena_unternehmerin`).
 * **Kleinunternehmerin:** 40 000 Euro Umsatz sind befreit; ohne Umsatzsteuer, aber auch ohne
   Vorsteuerabzug. Bei 58 000 Euro im Jahr 2027 bleibt das Jahr befreit (Toleranz bis 60 500 Euro),
   2028 aber nicht mehr, weil das Vorjahr über 55 000 Euro lag; bei 65 000 Euro endet die Befreiung
@@ -55,7 +55,7 @@ sie 2026 mit dem Gehalt zusammen mehr als ohne die Nebentätigkeit?
 ## Verwendete Normen
 
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wortlaut in den importierten Modulen: UGB § 1
-(`NOR40069773`), § 4 (`NOR40069776`), § 189 (`NOR40275554`), § 221 (`NOR40275559`); GewO § 1
+(`NOR40069773`), § 4 (`NOR40069776`), § 189 (`NOR40283046`; bis 2026 `NOR40275554`), § 221 (`NOR40275559`); GewO § 1
 (`NOR40204188`), § 5 (`NOR40194266`), § 13 (`NOR40263411`), § 16 (`NOR40058312`), § 94
 (`NOR40194282`), § 339 (`NOR40263417`); UStG § 6 (`NOR40273856`); EStG § 4 (`NOR40279886`), § 10
 (`NOR40279887`), § 17 (`NOR40279889`), § 33 (`NOR40279893`), § 41 (`NOR40274881`).
@@ -105,12 +105,13 @@ theorem lena_gewerbe :
 def lenaUGB : Unternehmer.Sachverhalt := { dauerhafteOrganisation := true }
 
 /-- Teil 2: Lena ist Unternehmerin (§ 1 UGB), das Erste Buch gilt. Ihr Umsatz von 40 000 Euro liegt
-    unter 700 000 Euro: keine Rechnungslegungspflicht, die Einnahmen-Ausgaben-Rechnung ist zulässig
+    unter 700 000 Euro (ab 2027 unter einer Million): keine Rechnungslegungspflicht, die Einnahmen-Ausgaben-Rechnung ist zulässig
     (§ 4 Abs 3 EStG, solange sie nicht freiwillig Bücher führt). -/
 theorem lena_unternehmerin :
     Unternehmer.istUnternehmer lenaUGB = true ∧
     Unternehmer.erstesBuch lenaUGB = .anwendbar ∧
-    Rechnungslegung.pflicht (fun _ => 4000000) 5 = false ∧
+    Rechnungslegung.pflicht ⟨2026, 1, 1⟩ (fun _ => 4000000) 5 = some false ∧
+    Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 4000000) 5 = some false ∧
     Gewinnermittlung.zulaessigFuer .sonstigerUnternehmer false false = true ∧
     Gewinnermittlung.zulaessigFuer .sonstigerUnternehmer false true = false := by decide
 

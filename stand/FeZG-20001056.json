@@ -1,0 +1,98 @@
+{
+  "gesetzesnummer": "20001056",
+  "indizes": [
+    "91/01 Fernmeldewesen"
+  ],
+  "normen": [
+    {
+      "kurz": "FeZG",
+      "gesetzesnummer": "20001056",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40254978",
+      "hash": "sha256:b66013a71ecc575da738292e3eafd55d51e70301197b920260a2b0fe4c7ee4b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ],
+      "historisch": [
+        "NOR40125547"
+      ],
+      "notiz": "§ 3 Abs 2 in der Fassung ab 1. 1. 2024; alt bis 31. 12. 2023 ohne Z 9"
+    },
+    {
+      "kurz": "FeZG",
+      "gesetzesnummer": "20001056",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40125549",
+      "hash": "sha256:ec349094f28a14c0adc37f49753931f2af92635ede9788626ddb47f31d02a537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "FeZG",
+      "gesetzesnummer": "20001056",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40254983",
+      "hash": "sha256:82c359b9a58936842106bea4900f221aae662fe1dff995fe106746fb7ac8cc5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ],
+      "historisch": [
+        "NOR40125552"
+      ]
+    },
+    {
+      "kurz": "FeZG",
+      "gesetzesnummer": "20001056",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40013765",
+      "hash": "sha256:d0a390b970563bfce0fb39fc813346d2bfb269d312325f948ced447ec2ecb993",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "FeZG",
+      "gesetzesnummer": "20001056",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40254987",
+      "hash": "sha256:1fd81b2660f0da5609c5812417889768fbdc0623850a5132b37cfcdb1e6d25ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FeZG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FeZG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FeZG/Zuschuss.lean"
+      ]
+    }
+  ]
+}

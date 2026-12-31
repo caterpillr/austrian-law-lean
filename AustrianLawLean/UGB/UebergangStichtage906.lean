@@ -4,9 +4,10 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Übergangsbestimmungen: Inkrafttreten und erstmalige Anwendung (§ 906 UGB)
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 906 (`NOR40279624`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 906 (`NOR40283047`; neu gegenüber `NOR40279624` ist
+Abs 58 zum Buchführungsgrenzen-Anpassungsgesetz).
 
-§ 906 sammelt in 57 Absätzen, wann welche Fassung in Kraft trat, außer Kraft trat und ab welchem Geschäftsjahr oder Ereignis sie anzuwenden ist. **Was heute noch wirkt:** die Gewinn- und Kontenregeln für vor 2015 errichtete Gesellschaften (Abs 27), das weiter geltende Recht für alte Verträge, Herstellungsvorgänge und Firmenwerte (Abs 25, 30, 35) und die Aufbewahrungs- und Übermittlungsregeln ab 2026 und 2028 (Abs 57). Die Zeilen zu Geschäftsjahren ab 1999 dienen vor allem dem Nachschlagen für alte Jahre. Er gilt selbst seit 30. Juli 2026 in der zitierten Fassung. ‚Bestimmungen‘ sind in der Datentabelle `tabelle` mit Absatz, Satz, Art (in Kraft, außer Kraft, anzuwenden), Anknüpfung, Tag und Gegenstand erfasst; `neufassungAnwendbar` beantwortet die Frage für einen Fall, `bisherigesRechtAnwendbar` die nach dem weiter geltenden alten Recht, `aufgehobenNochInGeltung` die nach einer aufgehobenen Bestimmung. Die nur noch für längst vergangene Geschäftsjahre bedeutsamen Sätze werden nicht gerechnet.
+§ 906 sammelt in 58 Absätzen, wann welche Fassung in Kraft trat, außer Kraft trat und ab welchem Geschäftsjahr oder Ereignis sie anzuwenden ist. **Was heute noch wirkt:** die Gewinn- und Kontenregeln für vor 2015 errichtete Gesellschaften (Abs 27), das weiter geltende Recht für alte Verträge, Herstellungsvorgänge und Firmenwerte (Abs 25, 30, 35) und die Aufbewahrungs- und Übermittlungsregeln ab 2026 und 2028 (Abs 57). Die Zeilen zu Geschäftsjahren ab 1999 dienen vor allem dem Nachschlagen für alte Jahre. Er gilt selbst seit 30. Juli 2026 in der zitierten Fassung. ‚Bestimmungen‘ sind in der Datentabelle `tabelle` mit Absatz, Satz, Art (in Kraft, außer Kraft, anzuwenden), Anknüpfung, Tag und Gegenstand erfasst; `neufassungAnwendbar` beantwortet die Frage für einen Fall, `bisherigesRechtAnwendbar` die nach dem weiter geltenden alten Recht, `aufgehobenNochInGeltung` die nach einer aufgehobenen Bestimmung. Die nur noch für längst vergangene Geschäftsjahre bedeutsamen Sätze werden nicht gerechnet.
 
 **Lesarten.** ‚In Kraft‘ heißt nicht ‚anzuwenden‘: Gibt es eine Zeile zur erstmaligen Anwendung, geht sie vor. ‚Geschäftsjahre, die nach dem 31. Dezember … beginnen‘ erfasst den Beginn am Folgetag, nicht am 31. Dezember selbst. Fehlt der maßgebende Tag, gibt es keine Antwort.
 
@@ -147,6 +148,8 @@ Zitate:
   * § 906 Abs 57 Satz 1: „§ 190 Abs. 5, § 281a bis § 281c samt Überschriften und § 287 Abs. 1 in der Fassung des ESAP-Justizgesetzes – ESAP-JuG, BGBl. I Nr. 61/2026, treten mit dem auf die Kundmachung folgenden Tag in Kraft.“
   * § 906 Abs 57 Satz 2: „§ 190 Abs. 5 ist auch auf Unterlagen anzuwenden, bei denen am Tag des Inkrafttretens die Aufbewahrungsfrist (§ 212) noch nicht abgelaufen ist.“
   * § 906 Abs 57 Satz 3: „Die Verpflichtung zur Übermittlung von Unterlagen nach § 281a gilt ab dem 10. Jänner 2028 für Unterlagen, für die die gesetzlichen Vorschriften eine Einreichfrist vorsehen, die nach diesem Zeitpunkt endet.“
+  * § 906 Abs 58 Satz 1: „§ 189 Abs. 1 Z 3 und Abs. 2 Z 2 in der Fassung des Buchführungsgrenzen-Anpassungsgesetzes – BuAnpG, BGBl. I Nr. 130/2026, tritt mit 1. Jänner 2027 in Kraft und ist auf Geschäftsjahre anzuwenden, die am oder nach dem 1. Jänner 2027 beginnen.“
+  * § 906 Abs 58 Satz 2: „Für den Eintritt und den Entfall der Rechtsfolgen des § 189 Abs. 1 Z 3 sind die geänderten Werte auch für Beobachtungszeiträume nach § 189 Abs. 2 anzuwenden, die vor diesem Zeitpunkt liegen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -229,7 +232,7 @@ Abgefragt am 24. Dezember 2026: ‚UGB §906‘ (Justiz) 7 Rechtssätze, ‚HGB 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 906 UGB (Übergang: Inkrafttreten und erstmalige Anwendung) | `ohne_angaben`, `inKraft_ist_nicht_anwendbar`, `altes_recht_906`, `ias_und_hoechstbetrag_906`, `paragraf283_alt_906`, `gesbr_abs27`, `sonderregeln_906`, `grenztage_906_1`, `grenztage_906_2`, `grenztage_906_3`, `grenztage_906_4`, `grenztage_906_5`, `grenztage_906_6`, `grenztage_906_7`, `grenztage_906_8`, `grenztage_906_9`, `grenztage_906_10`, `grenztage_906_11`, `grenztage_906_12`, `grenztage_906_13`, `grenztage_906_14`, `grenztage_906_15`, `grenztage_906_16`, `grenztage_906_17`
+-- Modultabelle: § 906 UGB (Übergang: Inkrafttreten und erstmalige Anwendung) | `ohne_angaben`, `inKraft_ist_nicht_anwendbar`, `altes_recht_906`, `ias_und_hoechstbetrag_906`, `paragraf283_alt_906`, `gesbr_abs27`, `sonderregeln_906`, `grenztage_906_1`, `grenztage_906_2`, `grenztage_906_3`, `grenztage_906_4`, `grenztage_906_5`, `grenztage_906_6`, `grenztage_906_7`, `grenztage_906_8`, `grenztage_906_9`, `grenztage_906_10`, `grenztage_906_11`, `grenztage_906_12`, `grenztage_906_13`, `grenztage_906_14`, `grenztage_906_15`, `grenztage_906_16`, `grenztage_906_17`, `buanpg_abs58`
 
 namespace AustrianLawLean.UGB.UebergangStichtage906
 
@@ -278,7 +281,7 @@ structure Zeile where
   norm : String
   deriving Repr
 
-/-- Die Zeilen der Absätze 1 bis 57 in der Reihenfolge des Textes (die nur für längst vergangene Übergänge bedeutsamen Sätze fehlen, siehe ‚Nicht modelliert‘). -/
+/-- Die Zeilen der Absätze 1 bis 58 in der Reihenfolge des Textes (die nur für längst vergangene Übergänge bedeutsamen Sätze fehlen, siehe ‚Nicht modelliert‘). -/
 def tabelle : List Zeile := [
   ⟨1, 1, 0, .inKraft, .stichtag, ⟨1999, 1, 1⟩, "§ 17 Abs 2"⟩,
   ⟨2, 1, 0, .anwendung, .gjBeginnNach, ⟨1999, 12, 31⟩, "Schwellenwerte §§ 221, 246"⟩,
@@ -382,7 +385,9 @@ def tabelle : List Zeile := [
   ⟨55, 2, 0, .ausserKraft, .ausserKraftMitAblauf, ⟨2024, 12, 31⟩, "§ 14 Abs 1 Satz 4"⟩,
   ⟨56, 1, 0, .inKraft, .stichtag, ⟨2026, 6, 30⟩, "§§ 243c, 284"⟩,
   ⟨56, 2, 0, .anwendung, .gjBeginnNach, ⟨2026, 6, 29⟩, "§ 243c Abs 2"⟩,
-  ⟨57, 1, 0, .inKraft, .stichtag, ⟨2026, 7, 30⟩, "ESAP-JuG"⟩
+  ⟨57, 1, 0, .inKraft, .stichtag, ⟨2026, 7, 30⟩, "ESAP-JuG"⟩,
+  ⟨58, 1, 0, .inKraft, .stichtag, ⟨2027, 1, 1⟩, "§ 189 Abs 1 Z 3, Abs 2 Z 2 (BuAnpG)"⟩,
+  ⟨58, 1, 0, .anwendung, .gjBeginnAb, ⟨2027, 1, 1⟩, "§ 189 Abs 1 Z 3, Abs 2 Z 2 (BuAnpG)"⟩
 ]
 
 /-! ## Die Abfrage -/
@@ -619,6 +624,26 @@ def unterlagenErfasst190 (aufbewahrungsfristEnde : Datum) : Bool := Datum.le ⟨
 
 @key 10001702/p906/abs57/satz3 -/
 def uebermittlung281aPflicht (einreichfristEnde : Datum) : Bool := Datum.lt ⟨2028, 1, 10⟩ einreichfristEnde
+
+/-- § 906 Abs 58 Satz 2: Für den Eintritt und den Entfall der Rechtsfolgen des § 189 Abs 1 Z 3 gelten die neuen Werte auch für
+    Beobachtungszeiträume vor dem 1. Jänner 2027, wenn das Geschäftsjahr, um dessen Rechtsfolgen es geht, am oder nach dem 1. Jänner
+    2027 beginnt (Satz 1). Die Werte selbst (§ 189 in der neuen Fassung) rechnet `UGB.Rechnungslegung.pflicht`, nicht dieses Modul.
+
+@key 10001702/p906/abs58/satz2 -/
+def neueSchwellenwerteAuchFuerFruehereBeobachtung (beginnGeschaeftsjahr : Datum) : Bool :=
+  Datum.le ⟨2027, 1, 1⟩ beginnGeschaeftsjahr
+
+/-- **Befund (§ 906 Abs 58):** Die neuen Werte gelten für Geschäftsjahre, die am 1. Jänner 2027 oder später beginnen, nicht für das am
+    31. Dezember 2026 begonnene.
+
+@key 10001702/p906/abs58/satz1 -/
+theorem buanpg_abs58 :
+    antwort 58 1 0 .inKraft { leer with tag := some ⟨2026, 12, 31⟩ } = .nein ∧
+    antwort 58 1 0 .inKraft { leer with tag := some ⟨2027, 1, 1⟩ } = .ja ∧
+    antwort 58 1 0 .anwendung { leer with gjBeginn := some ⟨2026, 12, 31⟩ } = .nein ∧
+    antwort 58 1 0 .anwendung { leer with gjBeginn := some ⟨2027, 1, 1⟩ } = .ja ∧
+    neueSchwellenwerteAuchFuerFruehereBeobachtung ⟨2026, 12, 31⟩ = false ∧
+    neueSchwellenwerteAuchFuerFruehereBeobachtung ⟨2027, 1, 1⟩ = true := by decide +kernel
 
 /-! ## Sätze -/
 

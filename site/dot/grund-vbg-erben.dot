@@ -1,0 +1,13 @@
+digraph "Vorarlberg: Erbschaft\nUnsicher? Antrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorarlberg: Erbschaft\nUnsicher? Antrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "naechste" [label="Sind Sie Kind, Enkel, Eltern, Groß-\neltern oder deren Nachkommen, Urgroß-\nelter, Ehegatte oder Partner der\nverstorbenen Person?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Sind Sie Kind, Enkel, Eltern, Groß- eltern oder deren Nachkommen, Urgroß- elter, Ehegatte oder Partner der verstorbenen Person?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#dbe9f7"];
+  "erben-frei" [label="Keine Genehmigung. Fürs Grundbuch\nweisen Sie das Verwandtschafts-\nverhältnis nach. Binnen einem Jahr\nverbüchern.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Keine Genehmigung. Fürs Grundbuch weisen Sie das Verwandtschafts- verhältnis nach. Binnen einem Jahr verbüchern.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-fremd" [label="Offen: Genehmigung möglich (außer bei\nUmgehung ist zu genehmigen). Unbebautes\nBauland über 800 m²: auch Bebauungs-\nerklärung. Behörde fragen.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Offen: Genehmigung möglich (außer bei Umgehung ist zu genehmigen). Unbebautes Bauland über 800 m²: auch Bebauungs- erklärung. Behörde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 3 Monaten ab Vertrag\nbeim Gemeindeamt, und fragen, ob eine\nErklärung fehlt. Frist vorbei? Sofort\nnachholen.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Offen: Antrag binnen 3 Monaten ab Vertrag beim Gemeindeamt, und fragen, ob eine Erklärung fehlt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "naechste" -> "erben-frei" [label="ja"];
+  "naechste" -> "erben-fremd" [label="nein"];
+  "naechste" -> "offen" [label="weiß nicht"];
+}

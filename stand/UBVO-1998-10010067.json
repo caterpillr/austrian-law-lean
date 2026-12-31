@@ -1,0 +1,49 @@
+{
+  "gesetzesnummer": "10010067",
+  "indizes": [
+    "70/02 Schulorganisation",
+    "70/06 Schulunterricht",
+    "71 Land- und forstwirtschaftliche Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "UBVO 1998",
+      "gesetzesnummer": "10010067",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40215543",
+      "hash": "sha256:28f8a1c2db28cc9a3db804697bafd675da31f3c3ff9341b293b315527dd65b3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UBVO 1998",
+      "gesetzesnummer": "10010067",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40251427",
+      "hash": "sha256:5d59837ee2769e7c8b424f914481ad1ee86578cc62eaf73cfe55543bf228f5f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    },
+    {
+      "kurz": "UBVO 1998",
+      "gesetzesnummer": "10010067",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40208150",
+      "hash": "sha256:2f74b7efc3292a55dee7020c238178bb69c465f6da35c56214b597382254af94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsreife.lean"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,20 @@
+import AustrianLawLean.KOVG.Rehabilitation
+import AustrianLawLean.ASVG.Heilbehelfe137
+import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.KFG.Autoimport
 import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.ASVG.Entgelt49
+import AustrianLawLean.ASVG.Invaliditaetspension254
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.AZG.Teilzeit19d
 import AustrianLawLean.BPGG.Angehoerigenbonus
@@ -31,6 +38,8 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.VVG.Zwangsmittel
+import AustrianLawLean.FeZGV.Hoehe
 import AustrianLawLean.SbgSHG.Heim
 import AustrianLawLean.SchBG.Hoehe
 
@@ -48,7 +57,7 @@ Warum 2027 bei manchen Zeilen wie 2026 ist:
   Die jährliche Anpassung ist für 2026 bis 2028 ausgesetzt (§ 55 Abs 68 FLAG, § 124b Z 475 EStG, § 51
   Abs 1 KBGG, § 12 Abs 10 FamZeitbG).
 * Geringfügigkeitsgrenze: § 824 Abs 2a ASVG.
-* Familienbonus Plus, Pendlereuro, Passgebühren, ORF-Beitrag: keine Änderung
+* Familienbonus Plus, Pendlereuro, Passgebühren, ORF-Beitrag, Zwangsgeld nach § 5 VVG: keine Änderung
   kundgemacht; der Familienbonus und der Pendlereuro werden nicht jährlich angepasst.
 
 Die Fachfunktionen mit Jahr (`…ImJahr…`) geben für Jahre außerhalb des belegten Zeitraums `none`: Die Zeile
@@ -131,6 +140,49 @@ def serviceEntgelt : Jahr → List Nat
   | .j2026 => (ASVG.RezeptgebuehrAufwertung.serviceEntgeltCent 2026).toList
   | .j2027 => (ASVG.RezeptgebuehrAufwertung.serviceEntgeltCent 2027).toList
 
+/-- Mindest-Kostenanteil bei Heilbehelfen und bei Brillen (§ 137 Abs 2 und 2a ASVG), in Cent: erst Heilbehelfe (20 % der
+    Höchstbeitragsgrundlage), dann Brillen (60 %). -/
+def selbstbehaltBehelfe : Jahr → List Nat
+  | .j2026 => (ASVG.Heilbehelfe137.anteil 20 2026).toList ++ (ASVG.Heilbehelfe137.anteil 60 2026).toList
+  | .j2027 => (ASVG.Heilbehelfe137.anteil 20 2027).toList ++ (ASVG.Heilbehelfe137.anteil 60 2027).toList
+
+theorem zeileSelbstbehaltBehelfe : selbstbehaltBehelfe .j2026 = [4620, 13860] ∧ selbstbehaltBehelfe .j2027 = [4940, 14820] := by decide
+
+/-- Zuzahlung je Verpflegstag bei Rehabilitation (§ 154a Abs 7 ASVG), niedrigste und höchste Stufe, in Cent. -/
+def rehaZuzahlung : Jahr → List Nat
+  | .j2026 => (ASVG.RehaKur154a.zuzahlungTag 2026 1).toList ++ (ASVG.RehaKur154a.zuzahlungTag 2026 3).toList
+  | .j2027 => (ASVG.RehaKur154a.zuzahlungTag 2027 1).toList ++ (ASVG.RehaKur154a.zuzahlungTag 2027 3).toList
+
+theorem zeileRehaZuzahlung : rehaZuzahlung .j2026 = [1106, 2687] ∧ rehaZuzahlung .j2027 = [1157, 2811] := by decide
+
+/-- Höchstzuschüsse der Kriegsopferversorgung (§§ 22a, 22b KOVG), ohne Rechtsanspruch: Lenkerberechtigung, Wohnungsadaptierung,
+Gründung, in Cent. -/
+def kovgZuschuss : Jahr → List Nat
+  | _ => [(KOVG.Rehabilitation.hoechstbetragCent .lenkerberechtigung).getD 0,
+      (KOVG.Rehabilitation.hoechstbetragCent .wohnung).getD 0, (KOVG.Rehabilitation.hoechstbetragCent .gruendung).getD 0]
+
+theorem zeileKovgZuschuss : kovgZuschuss .j2026 = [50871, 1090093, 726728] ∧ kovgZuschuss .j2027 = [50871, 1090093, 726728] := by decide
+
+/-- Essensgutschein (§ 49 Abs 3 Z 12 ASVG), in Cent je Arbeitstag: erst Gaststätte, dann Lebensmittel. -/
+def essensgutschein : Jahr → List Nat
+  | _ => [(ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.gutscheinGaststaette 100000)).getD 0,
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.gutscheinLebensmittel 100000)).getD 0]
+
+theorem zeileEssensgutschein : essensgutschein .j2026 = [800, 200] ∧ essensgutschein .j2027 = [800, 200] := by decide
+
+/-- Betriebsveranstaltung, Sachzuwendungen dabei und zum Jubiläum (§ 49 Abs 3 Z 17 ASVG), in Cent im Jahr. -/
+def betriebsveranstaltung : Jahr → List Nat
+  | _ => [(ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.veranstaltung 1000000)).getD 0,
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.sachzuwendung 1000000)).getD 0,
+      (ASVG.Entgelt49.freierBetrag ⟨2026, 1, 1⟩ (.jubilaeumsSachzuwendung 1000000)).getD 0]
+
+theorem zeileBetriebsveranstaltung : betriebsveranstaltung .j2026 = [36500, 18600, 18600] ∧ betriebsveranstaltung .j2027 = [36500, 18600, 18600] := by decide
+
+/-- Zuverdienstgrenze im Monat für den Schutz nach dem Ende eines von mehreren Arbeitsverhältnissen (§ 122 Abs 4 ASVG), in Cent. -/
+def zuverdienstSchutzfrist : Jahr → List Nat
+  | .j2026 => (ASVG.Schutzfrist122.zuverdienstgrenze 2026).toList
+  | .j2027 => (ASVG.Schutzfrist122.zuverdienstgrenze 2027).toList
+
 /-- Familienbeihilfe je Kind und Monat: unter 3, ab 3, ab 10, ab 19 Jahren, in Cent. -/
 def familienbeihilfe : Jahr → List Nat
   | .j2026 => [0, 3, 10, 19].filterMap (FLAG.Familienbeihilfe.grundbetragImJahrCent 2026)
@@ -165,6 +217,11 @@ def kinderbetreuungsgeldKonto : Jahr → List Nat
 def kinderbetreuungsgeldEinkommen : Jahr → List Nat
   | .j2026 => (KBGG.Kinderbetreuungsgeld.eaeTagesbetragImJahrCent 2026 sehrViel.laufend).toList
   | .j2027 => (KBGG.Kinderbetreuungsgeld.eaeTagesbetragImJahrCent 2027 sehrViel.laufend).toList
+
+/-- Eigenes zu versteuerndes Einkommen eines Kindes oder einer Vollwaise im Kalenderjahr, bis zu dem die Familienbeihilfe
+    ungekürzt bleibt (§ 5 Abs 1, § 6 Abs 3 FLAG), in Cent; 2027 gleich, weil die Anpassung ausgesetzt ist (§ 55 Abs 68 FLAG). -/
+def familienbeihilfeEinkommensgrenze : Jahr → List Nat
+  | _ => [100 * FLAG.Familienbeihilfe.einkommensgrenzeEuro]
 
 /-- Familienzeitbonus je Tag, in Cent. -/
 def familienzeitbonus : Jahr → List Nat
@@ -205,6 +262,12 @@ def heimbeihilfe : Jahr → List Nat
   | .j2026 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2026).map (·.grundHeim * 100)).toList
   | .j2027 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2027).map (·.grundHeim * 100)).toList
 
+/-- Grundwehrdienst, Monatsbezug ohne Prämien in Cent (§§ 3, 5 HGG 2001) für alle, die bis 2026 erstmals für tauglich befunden
+    wurden (§ 61 Abs 21). 2027: Referenzbetrag noch nicht festgestellt, daher leer. -/
+def grundwehrdienst : Jahr → List Nat
+  | .j2026 => (HGG.Bezuege.monatsbezug ⟨2026, 3, 2⟩ HGG.Bezuege.feststellung2026 false .keine).toList
+  | .j2027 => []
+
 /-- Ausgleichszulagenrichtsatz je Monat, alleinstehend, in Cent. -/
 def richtsatzAlleinstehend : Jahr → List Nat
   | .j2026 => [richtsatzAlleinstehend2026]
@@ -219,6 +282,11 @@ def richtsatzPaar : Jahr → List Nat
 def richtsatzKind : Jahr → List Nat
   | .j2026 => [richtsatzKind2026]
   | .j2027 => [richtsatzKind2027]
+
+/-- Anteilspension (§ 254 Abs 7 ASVG): Gesamteinkommen aus Pension und Erwerb im Monat, bis zu dem nichts angerechnet wird, in Cent. -/
+def anteilspensionFrei : Jahr → List Nat
+  | .j2026 => (ASVG.Invaliditaetspension254.grenzen 2026).toList.map (·.erste)
+  | .j2027 => (ASVG.Invaliditaetspension254.grenzen 2027).toList.map (·.erste)
 
 /-- Pflegegeld Stufe 1 je Monat, in Cent. -/
 def pflegegeldStufe1 : Jahr → List Nat
@@ -344,22 +412,22 @@ def hoechstberechnungsgrundlage : Jahr → List Nat
 /-- Jahresvignette für Pkw, in Cent. -/
 def vignettePkwJahr : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .jahres]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .jahres]
 
 /-- Jahresvignette für Motorräder, in Cent. -/
 def vignetteMotorradJahr : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .einspurig .jahres]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .einspurig .jahres]
 
 /-- Zehntagesvignette für Pkw, in Cent. -/
 def vignettePkwZehnTage : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .zehntages]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .zehntages]
 
 /-- Eintagesvignette für Pkw, in Cent. -/
 def vignettePkwEinTag : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .eintages]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .eintages]
 
 /-- Zulassung eines Autos: höchster Kostenersatz der Zulassungsstelle, in Cent. Er ändert sich mit einer Kundmachung während des Jahres. -/
 def zulassungKostenersatz : Jahr → List Nat
@@ -389,6 +457,11 @@ def orfBeitrag : Jahr → List Nat
   | .j2026 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2026).toList
   | .j2027 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2027).toList
 
+/-- Zuschuss zum Fernsprechentgelt je Monat (§ 1 FeZGV), in Cent; seit 2017 unverändert. -/
+def telefonzuschuss : Jahr → List Nat
+  | .j2026 => [FeZGV.monatlichCent]
+  | .j2027 => [FeZGV.monatlichCent]
+
 /-- Ärztliches Gutachten für den Führerschein beim sachverständigen Arzt (§ 23 Abs 1 FSG-GV): Gruppe 1 und Gruppe 2, in Cent. -/
 def fuehrerscheinGutachten : Jahr → List Nat
   | .j2026 => [FSGGV.Eignung.Gruppe.eins, .zwei].filterMap (FSGGV.AerzteKosten22.honorarArzt ⟨2026, 7, 1⟩ · false false)
@@ -409,6 +482,11 @@ def fuehrerscheinVerlaengerung : Jahr → List Nat
   | .j2026 => (FSGDV.Codes2.kostenbeitragCent ⟨2026, 7, 1⟩ true false).toList
   | .j2027 => (FSGDV.Codes2.kostenbeitragCent ⟨2027, 7, 1⟩ true false).toList
 
+/-- Höchstbetrag eines Zwangsgelds je Fall (§ 5 Abs 3 VVG), in Cent. -/
+def zwangsgeld : Jahr → List Nat
+  | .j2026 => (VVG.Zwangsmittel.zwangsgeldHoechstCent ⟨2026, 7, 1⟩).toList
+  | .j2027 => (VVG.Zwangsmittel.zwangsgeldHoechstCent ⟨2027, 7, 1⟩).toList
+
 /-- Gebühr je Kurseinheit beim Verkehrscoaching (§ 15 Abs 6 FSG-DV): Gruppe und Einzelkurs, in Cent. -/
 def verkehrscoaching : Jahr → List Nat
   | .j2026 => [false, true].filterMap (fun einzeln => (FSGDV.Verkehrscoaching14.gebuehr ⟨2026, 7, 1⟩ einzeln 1).map (· * 100))
@@ -420,6 +498,7 @@ theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j20
 theorem zeileWochengeldSelbstversichert : wochengeldSelbstversichert .j2026 = [1219] ∧ wochengeldSelbstversichert .j2027 = [1260] := by decide
 theorem zeileSelbstversicherung : selbstversicherung .j2026 = [8349] ∧ selbstversicherung .j2027 = [8733] := by decide
 theorem zeileServiceEntgelt : serviceEntgelt .j2026 = [2685] ∧ serviceEntgelt .j2027 = [2810] := by decide
+theorem zeileZuverdienstSchutzfrist : zuverdienstSchutzfrist .j2026 = [70874] ∧ zuverdienstSchutzfrist .j2027 = [74134] := by decide
 theorem zeileDienstgeberFreibetrag : dienstgeberFreibetrag .j2026 = [146000, 109500] ∧ dienstgeberFreibetrag .j2027 = [146000, 109500] := by decide
 theorem zeileTeilzeitStellen : teilzeitStellen .j2026 = [10000] ∧ teilzeitStellen .j2027 = [10000] := by decide
 theorem zeileFamilienbeihilfe : familienbeihilfe .j2026 = [13840, 14800, 17180, 20040] ∧ familienbeihilfe .j2027 = [13840, 14800, 17180, 20040] := by decide
@@ -429,6 +508,8 @@ theorem zeileBehinderungszuschlag : behinderungszuschlag .j2026 = [18920] ∧ be
 theorem zeileMehrkindzuschlag : mehrkindzuschlag .j2026 = [2440] ∧ mehrkindzuschlag .j2027 = [2440] := by decide
 theorem zeileKinderbetreuungsgeldKonto : kinderbetreuungsgeldKonto .j2026 = [4114] ∧ kinderbetreuungsgeldKonto .j2027 = [4114] := by decide
 theorem zeileKinderbetreuungsgeldEinkommen : kinderbetreuungsgeldEinkommen .j2026 = [8012] ∧ kinderbetreuungsgeldEinkommen .j2027 = [8012] := by decide
+theorem zeileFamilienbeihilfeEinkommensgrenze : familienbeihilfeEinkommensgrenze .j2026 = [1721200] ∧ familienbeihilfeEinkommensgrenze .j2027 = [1721200] := by decide
+
 theorem zeileFamilienzeitbonus : familienzeitbonus .j2026 = [5487] ∧ familienzeitbonus .j2027 = [5487] := by decide
 theorem zeileSchulbeihilfe : schulbeihilfe .j2026 = [189500] ∧ schulbeihilfe .j2027 = [] := by decide
 theorem zeileHeimbeihilfe : heimbeihilfe .j2026 = [231500] ∧ heimbeihilfe .j2027 = [] := by decide
@@ -436,9 +517,11 @@ theorem zeileFreifahrtEigenanteil : freifahrtEigenanteil .j2026 = [2960] ∧ fre
 theorem zeileSchulfahrtbeihilfe : schulfahrtbeihilfe .j2026 = [3000, 4500] ∧ schulfahrtbeihilfe .j2027 = [3000, 4500] := by decide
 theorem zeileLehrlingsfahrten : lehrlingsfahrten .j2026 = [2400, 3600] ∧ lehrlingsfahrten .j2027 = [2400, 3600] := by decide
 theorem zeileStudienbeitrag : studienbeitrag .j2026 = [36336, 72672] ∧ studienbeitrag .j2027 = [36336, 72672] := by decide
+theorem zeileGrundwehrdienst : grundwehrdienst .j2026 = [62557] ∧ grundwehrdienst .j2027 = [] := by decide
 theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
 theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
 theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide
+theorem zeileAnteilspensionFrei : anteilspensionFrei .j2026 = [159999] ∧ anteilspensionFrei .j2027 = [165439] := by decide
 theorem zeilePflegegeldStufe1 : pflegegeldStufe1 .j2026 = [20620] ∧ pflegegeldStufe1 .j2027 = [21320] := by decide
 theorem zeilePflegegeldStufe2 : pflegegeldStufe2 .j2026 = [38030] ∧ pflegegeldStufe2 .j2027 = [39320] := by decide
 theorem zeilePflegegeldStufe3 : pflegegeldStufe3 .j2026 = [59260] ∧ pflegegeldStufe3 .j2027 = [61270] := by decide
@@ -463,21 +546,24 @@ theorem zeileExistenzminimumMitSonderzahlung : existenzminimumMitSonderzahlung .
 theorem zeileExistenzminimumOhneSonderzahlung : existenzminimumOhneSonderzahlung .j2026 = [152600] ∧ existenzminimumOhneSonderzahlung .j2027 = [157600] := by decide
 theorem zeileUnterhaltsZuschlag : unterhaltsZuschlag .j2026 = [26100] ∧ unterhaltsZuschlag .j2027 = [27000] := by decide
 theorem zeileHoechstberechnungsgrundlage : hoechstberechnungsgrundlage .j2026 = [522000] ∧ hoechstberechnungsgrundlage .j2027 = [540000] := by decide
-theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [] := by decide
-theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [] := by decide
-theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [] := by decide
-theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [] := by decide
+theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [10890] := by decide
+theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [4350] := by decide
+theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [1300] := by decide
+theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [980] := by decide
 theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ zulassungKostenersatz .j2027 = [] := by decide
 theorem zeileImportEintragung : importEintragung .j2026 = [18000] ∧ importEintragung .j2027 = [18000] := by decide
 theorem zeileAuslaufmodellAusnahme : auslaufmodellAusnahme .j2026 = [5000] ∧ auslaufmodellAusnahme .j2027 = [5000] := by decide
 theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
 theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide
+theorem zeileTelefonzuschuss : telefonzuschuss .j2026 = [1000] ∧ telefonzuschuss .j2027 = [1000] := by decide
 theorem zeileFuehrerscheinGutachten : fuehrerscheinGutachten .j2026 = [3500, 5000] ∧ fuehrerscheinGutachten .j2027 = [3500, 5000] := by decide
 theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verkehrspsychologie .j2027 = [48000] := by decide
 theorem zeileFuehrerscheinPruefung : fuehrerscheinPruefung .j2026 = [550, 6000, 9000, 18000] ∧ fuehrerscheinPruefung .j2027 = [550, 6000, 9000, 18000] := by decide
 theorem zeileFuehrerscheinVerlaengerung : fuehrerscheinVerlaengerung .j2026 = [1600] ∧ fuehrerscheinVerlaengerung .j2027 = [1600] := by decide
 theorem zeileVerkehrscoaching : verkehrscoaching .j2026 = [3300, 6600] ∧ verkehrscoaching .j2027 = [3300, 6600] := by decide
+
+theorem zeileZwangsgeld : zwangsgeld .j2026 = [200000] ∧ zwangsgeld .j2027 = [200000] := by decide
 
 /-- § 10 Abs 3 Bgld. SHG 2024: Das Schonvermögen ist das Sechsfache des Höchstsatzes (hier Eingabe 1 000 Euro): 6 000 Euro bleiben
     frei, darüber wird gezählt, und erst seit dem 30. Dezember 2025. -/

@@ -67,6 +67,11 @@ Gesetzgebungsperiode schon zwei zählende Anträge unterstützt hat, kann keinen
 Unterstützer ab. (3) „Anhängig“ ist ein Verfahren, solange ein Antrag eingebracht, die Einsetzung nicht entschieden oder die Behandlung des
 Berichts nicht beendet ist (Abs 3 Satz 1); das Modell nimmt das als Parameter.
 
+## Novellen
+
+LGBl. für Wien Nr. 41/2026 (9. November 2026) ändert die §§ 86, 86a, 88, 97, 101, 103 und 109 der Wiener Stadtverfassung
+(Fristen und Befugnisse im Haushalt, Schülertransporte, Bezirke); keine dieser Bestimmungen ist hier modelliert.
+
 ## Nicht modelliert
 
 * Die Darlegung des Missstandes und der Zehn-Jahres-Bezug (Abs 2 Satz 2), die Sieben-Tage-Frist vor der Sitzung (Abs 2 Satz 5), das

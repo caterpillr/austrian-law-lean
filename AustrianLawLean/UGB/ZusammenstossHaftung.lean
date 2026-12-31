@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 734 (`NOR12022271`), § 735 (`NOR12022272`), § 736 (`NOR12022273`), § 737 (`NOR12022274`), § 738 (`NOR12022275`), § 739 (`NOR12022276`), § 739a (`NOR40070079`).
 
-Den Tag, ab dem § 739a gilt, regelt nicht § 739a selbst. Aus den Übergangsbestimmungen ist nur § 906 Abs 14 UGB herangezogen (Dokumentnummer `NOR40279624`, geltende Fassung): 1. 1. 2007.
+Den Tag, ab dem § 739a gilt, regelt nicht § 739a selbst. Aus den Übergangsbestimmungen ist nur § 906 Abs 14 UGB herangezogen (Dokumentnummer `NOR40283047`, geltende Fassung): 1. 1. 2007.
 
 Zum Vorrang: Übereinkommen über den Zusammenstoß von Schiffen (Brüssel, 23. September 1910, RGBl. Nr. 33/1913, Gesetzesnummer `10011192`): Art 1 (`NOR40057603`), Art 2 (`NOR40057604`), Art 3 (`NOR40057605`), Art 4 (`NOR40057606`), Art 5 (`NOR40057607`), Art 11 (`NOR40057613`), Art 12 (`NOR40057614`), Zusatzartikel als Art 18 (`NOR40057620`). Geltungsbereich BGBl. Nr. 363/1935 (Gesetzesnummer `20003737`, `NOR40057651`) und BGBl. Nr. 302/1936 (Gesetzesnummer `20003738`, `NOR40057652`).
 

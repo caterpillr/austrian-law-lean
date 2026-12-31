@@ -52,9 +52,9 @@ Entgelts weitergezahlt wird.
 * **Wahlarzt (`bernd_wahlarzt`):** Die Kasse ersetzt 80 Prozent des Kassentarifs, also 4 800 Cent;
   die restlichen 7 200 Cent bleiben bei Bernd. Das Honorar ändert die Erstattung
   nicht, solange es nicht darunter liegt (das Mehr an Honorar trägt Bernd allein; die Satzungen deckeln die
-  Erstattung mit dem tatsächlichen Honorar, hier 120 Euro). Für ärztliche Hilfe legt § 131 Abs 1 Satz 2 die
-  Höhe der Satzung auf; die 80 Prozent sind die Regelhöhe der gelesenen Satzungen (Mustersatzung 2016,
-  Satzung der Wiener Gebietskrankenkasse 2016), die Satzung der Kasse von Bernd ist nicht geprüft.
+  Erstattung mit dem tatsächlichen Honorar, hier 120 Euro). Die 80 Prozent gelten nach dem geltenden Wortlaut des § 131 Abs 1
+  auch für ärztliche Hilfe (eine Neufassung mit Satzungshöhe ist nach § 718 Abs 4 aufgeschoben); die Satzung der Kasse von Bernd
+  ist nicht geprüft.
 * **Rezeptgebühr (`bernd_rezept`):** Für 2026 ist die Rezeptgebühr nach § 809 Abs 3 ASVG „nicht zu
   vervielfachen“ und bleibt bei 7,55 Euro (755 Cent; Betrag von 2025 nach BGBl. II Nr. 417/2024); eine neue
   Kundmachung gibt es für 2026 nicht. Mit besonderer sozialer Schutzbedürftigkeit wäre sie 0, ebenso bei

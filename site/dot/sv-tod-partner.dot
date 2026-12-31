@@ -1,0 +1,17 @@
+digraph "Tödlicher Arbeitsunfall: Witwen- oder Witwerrente (auch eingetragene Partner)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tödlicher Arbeitsunfall: Witwen- oder Witwerrente (auch eingetragene Partner)"; labelloc=t; fontname="Helvetica";
+  "aus" [label="Erst nach dem Unfall geheiratet, Tod\nim ersten Ehejahr, ohne gemeinsames\nKind und ohne Schwangerschaft?", URL="docs/AustrianLawLean/ASVG/HinterbliebeneUnfall214.html#AustrianLawLean.ASVG.HinterbliebeneUnfall214.ausgeschlossen217", tooltip="Erst nach dem Unfall geheiratet, Tod im ersten Ehejahr, ohne gemeinsames Kind und ohne Schwangerschaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264351/NOR40264351.html", fillcolor="#dbe9f7"];
+  "alt" [label="Sind Sie 60 (Frau) oder 65 (Mann),\noder seit mehr als 3 Monaten\nmindestens halb erwerbsunfähig?", URL="docs/AustrianLawLean/ASVG/HinterbliebeneUnfall214.html#AustrianLawLean.ASVG.HinterbliebeneUnfall214.hundertsatz", tooltip="Sind Sie 60 (Frau) oder 65 (Mann), oder seit mehr als 3 Monaten mindestens halb erwerbsunfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154301/NOR40154301.html", fillcolor="#f2f2f2"];
+  "p-nein" [label="Keine Witwen- oder Witwerrente aus\nder Unfallversicherung. Kinder können\nRente bekommen. Fragen Sie nach.", URL="docs/AustrianLawLean/ASVG/HinterbliebeneUnfall214.html#AustrianLawLean.ASVG.HinterbliebeneUnfall214.ausgeschlossen217", tooltip="Keine Witwen- oder Witwerrente aus der Unfallversicherung. Kinder können Rente bekommen. Fragen Sie nach.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264351/NOR40264351.html", fillcolor="#d0d0d0", peripheries=2];
+  "p40" [label="Rente 40 % der Bemessungsgrundlage,\nbis zur Wiederheirat. Bei mehreren\nBerechtigten gedeckelt. Antrag nicht\naufschieben.", URL="docs/AustrianLawLean/ASVG/HinterbliebeneUnfall214.html#AustrianLawLean.ASVG.HinterbliebeneUnfall214.hundertsatz", tooltip="Rente 40 % der Bemessungsgrundlage, bis zur Wiederheirat. Bei mehreren Berechtigten gedeckelt. Antrag nicht aufschieben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154301/NOR40154301.html", fillcolor="#d0d0d0", peripheries=2];
+  "p20" [label="Rente 20 %, bis zur Wiederheirat.\nMit 60/65 oder halber Erwerbsunfähigkeit\nsteigt sie auf 40 % (melden).", URL="docs/AustrianLawLean/ASVG/HinterbliebeneUnfall214.html#AustrianLawLean.ASVG.HinterbliebeneUnfall214.hundertsatz", tooltip="Rente 20 %, bis zur Wiederheirat. Mit 60/65 oder halber Erwerbsunfähigkeit steigt sie auf 40 % (melden).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154301/NOR40154301.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag bei der\nUnfallversicherung (AUVA) und lassen\nSie sich beraten (Arbeiterkammer).", URL="docs/AustrianLawLean/ASVG/HinterbliebeneUnfall214.html#AustrianLawLean.ASVG.HinterbliebeneUnfall214.rente", tooltip="Offen: Stellen Sie den Antrag bei der Unfallversicherung (AUVA) und lassen Sie sich beraten (Arbeiterkammer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154301/NOR40154301.html", fillcolor="#d0d0d0", peripheries=2];
+  "aus" -> "p-nein" [label="ja"];
+  "aus" -> "alt" [label="nein"];
+  "alt" -> "p40" [label="ja"];
+  "alt" -> "p20" [label="nein"];
+  "aus" -> "offen" [label="unklar"];
+}

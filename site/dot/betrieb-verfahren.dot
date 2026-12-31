@@ -1,0 +1,20 @@
+digraph "Welches Verfahren? (Bild 4 von 6)\nDie Behörde entscheidet." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welches Verfahren? (Bild 4 von 6)\nDie Behörde entscheidet."; labelloc=t; fontname="Helvetica";
+  "gross" [label="Große Industrieanlage (IPPC),\nStörfallbetrieb oder per\nVerordnung ausgenommen?", URL="docs/AustrianLawLean/GewO/Vereinfacht359b.html#AustrianLawLean.GewO.Vereinfacht359b.durchzufuehren", tooltip="Große Industrieanlage (IPPC), Störfallbetrieb oder per Verordnung ausgenommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254243/NOR40254243.html", fillcolor="#dbe9f7"];
+  "klein" [label="Alle Räume und Flächen\nzusammen höchstens 800 m²\n(nach einer Änderung) und\nhöchstens 300 kW?", URL="docs/AustrianLawLean/GewO/Vereinfacht359b.html#AustrianLawLean.GewO.Vereinfacht359b.kleinUndSchwach", tooltip="Alle Räume und Flächen zusammen höchstens 800 m² (nach einer Änderung) und höchstens 300 kW?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254243/NOR40254243.html", fillcolor="#f2f2f2"];
+  "geraete" [label="Nur Haushalts- oder dafür\nfreigestellte Geräte, oder\nsteht die Art in einer\nVerordnung?", URL="docs/AustrianLawLean/GewO/Vereinfacht359b.html#AustrianLawLean.GewO.Vereinfacht359b.tatbestandZ1bis3", tooltip="Nur Haushalts- oder dafür freigestellte Geräte, oder steht die Art in einer Verordnung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254243/NOR40254243.html", fillcolor="#f2f2f2"];
+  "ordentlich" [label="Ordentliches Verfahren:\nNachbarn sind beteiligt.\nDann Bild 5.", URL="docs/AustrianLawLean/GewO/Vereinfacht359b.html#AustrianLawLean.GewO.Vereinfacht359b.durchzufuehren", tooltip="Ordentliches Verfahren: Nachbarn sind beteiligt. Dann Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254243/NOR40254243.html", fillcolor="#d0d0d0", peripheries=2];
+  "vereinfacht" [label="Vereinfachtes Verfahren:\nNachbarn dürfen sich äußern,\nsind nur eingeschränkt Partei.\nDann Bild 5.", URL="docs/AustrianLawLean/GewO/Vereinfacht359b.html#AustrianLawLean.GewO.Vereinfacht359b.durchzufuehren", tooltip="Vereinfachtes Verfahren: Nachbarn dürfen sich äußern, sind nur eingeschränkt Partei. Dann Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254243/NOR40254243.html", fillcolor="#d0d0d0", peripheries=2];
+  "verfahren-offen" [label="Offen: Die Behörde bestimmt\ndas Verfahren. Ansuchen\nstellen und nachfragen.", URL="docs/AustrianLawLean/GewO/Vereinfacht359b.html#AustrianLawLean.GewO.Vereinfacht359b.durchzufuehren", tooltip="Offen: Die Behörde bestimmt das Verfahren. Ansuchen stellen und nachfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254243/NOR40254243.html", fillcolor="#d0d0d0", peripheries=2];
+  "gross" -> "ordentlich" [label="ja"];
+  "gross" -> "klein" [label="nein"];
+  "klein" -> "vereinfacht" [label="ja"];
+  "klein" -> "geraete" [label="nein"];
+  "geraete" -> "vereinfacht" [label="ja"];
+  "geraete" -> "ordentlich" [label="nein"];
+  "klein" -> "verfahren-offen" [label="unklar"];
+  "gross" -> "verfahren-offen" [label="unklar"];
+}

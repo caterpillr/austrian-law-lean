@@ -7,7 +7,7 @@ import AustrianLawLean.MinBestG.Ergaenzungssteuer
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, KStG 1988 § 22 (NOR40269396), § 24 (NOR40269397), § 26c (NOR40279878), AktG § 7 (NOR12040509), GmbHG § 6 (NOR40258368), FlexKapGG § 1 (NOR40258596), MinBestG § 3 (NOR40258635), § 58 (NOR40258690), § 79a (NOR40263449) und § 84 (NOR40273532).
+Fassung: RIS 20.12.2026, KStG 1988 § 22 (NOR40269396), § 24 (NOR40269397), § 26c (NOR40282426), AktG § 7 (NOR12040509), GmbHG § 6 (NOR40258368), FlexKapGG § 1 (NOR40258596), MinBestG § 3 (NOR40258635), § 58 (NOR40258690), § 79a (NOR40263449) und § 84 (NOR40273532).
 
 § 24 Abs 4 Z 1 Satz 1 KStG (Auszug): „Es ist für jedes volle Kalendervierteljahr des Bestehens der unbeschränkten Steuerpflicht eine Mindeststeuer in Höhe von 5% eines Viertels der gesetzlichen Mindesthöhe des Grund- oder Stammkapitals (§ 7 des Aktiengesetzes 1965, § 6 des GmbH-Gesetzes und Art. 4 der Verordnung (EG) Nr. 2157/2001 über das Statut der Europäischen Gesellschaft (SE) …) zu entrichten.“ Satz 3: „Ändert sich die für die Mindeststeuer maßgebliche Rechtsform während eines Kalendervierteljahres, ist dafür die am Beginn des Kalendervierteljahres bestehende Rechtsform maßgeblich.“
 

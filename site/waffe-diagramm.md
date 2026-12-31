@@ -1,12 +1,14 @@
 # Darf ich diese Schusswaffe haben und mitnehmen?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md) · [Übersicht Waffen](waffen.html)
 
 In Österreich hängt die Antwort davon ab, welche Waffe es ist und welches Papier Sie haben. Der Baum folgt dem Waffengesetz in der Fassung seit 28. April 2026. „Mitnehmen“ heißt im Gesetz „führen“: Sie haben die Waffe außerhalb Ihrer Wohnung oder Ihres Betriebs griffbereit bei sich.
 
-Der Baum gilt für Menschen, die in Österreich leben. Wie alles hier ist er **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+Der Baum gilt für Menschen, die in Österreich leben.
 
 <!-- SVG:waffe|Entscheidungsbaum: Darf ich in Österreich diese Schusswaffe haben und mitnehmen? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 * **Staatsbürger anderer Länder:** Bürgern von Staaten außerhalb des Europäischen Wirtschaftsraums und der Schweiz sind Waffen meist verboten, wenn sie in Österreich leben. Ausgenommen ist etwa, wer einen Aufenthaltstitel „Daueraufenthalt – EU“ hat. Bei laufendem Asylverfahren oder ohne Aufenthaltsrecht gilt das Verbot immer.
 * **Altes Gewehr ohne Papier:** Haben Sie ein Gewehr der Kategorie C, das vor dem 16. Oktober 2023 auf Sie registriert wurde? Dann dürfen Sie es ohne Waffenverbot behalten, wenn Sie es am 28. April 2026 rechtmäßig hatten und damals mindestens 21 waren oder eine gültige Jagdkarte hatten.

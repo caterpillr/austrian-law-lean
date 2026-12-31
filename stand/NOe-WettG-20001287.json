@@ -1,0 +1,163 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001287",
+  "indizes": [
+    "70 Regelungen des Gewerbes und anderer Wirtschaftstätigkeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40049309",
+      "hash": "sha256:68ee551b074ae4d39fe98fe399551192554cc345dae4c7299e64282115727f4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40049310",
+      "hash": "sha256:dac03ec50dcb2bfe7e96417e31bd24ba3717bc76c0e40e7584bf510857e25d1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40049313",
+      "hash": "sha256:667976fb82322833bf92c2a0b7da6de1d293ef824839ea37be24c90cfb6a09b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40049318",
+      "hash": "sha256:6331589c1c20be6dfe8ac0ecbf585fdc73bc2aa08022f5316a8db52bd93e1238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40049320",
+      "hash": "sha256:b099c5560da9c59ccbea9c366ab3e6fc60c4849f882e65dc430891dfd47b94a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40049326",
+      "hash": "sha256:04f923f48efa7ad3205305dc27b928a7560891d107e4e6527695c5e954bbc75e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettterminalabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40070063",
+      "hash": "sha256:98584a4c3a8dad088bd34c3220f45f04057c118c94d5dddeb9e3bbfab30f5022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettterminalabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40049328",
+      "hash": "sha256:ddaf1e892a2bd5483125c942c76b1da7330c814db436eb4bf8ba0e3b2af42a9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettterminalabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40049335",
+      "hash": "sha256:3be5152b3fa6c368625858ebcc4a81d2f5dc8179cfdb2602d3084e6be98ebfc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettterminalabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40049333",
+      "hash": "sha256:ea2324207efdfd0c2a43b194099195978fd95e4bbe55fcf48350465cae04c30b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40049336",
+      "hash": "sha256:e5cf86268dbb88cc20a5dde0ef6c2b5f617dec2368081a99d802adb8ae753293",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
+      ]
+    }
+  ]
+}

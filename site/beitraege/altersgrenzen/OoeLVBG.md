@@ -1,0 +1,2 @@
+## Bis 13 Jahre
+| 8 | Arbeit | Als Vertragsbedienstete oder Vertragsbediensteter des Landes Oberösterreich haben Sie Anspruch auf Teilzeit für Ihr Kind (auch Wahl-, Pflege- oder Kind im Haushalt) bis zum 8. Geburtstag oder einem späteren Schuleintritt, wenn Sie auf einem passenden Arbeitsplatz verwendet werden können. | um den Geburtstag | [§ 25a Oö. LVBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024129/LOO40024129.html) · [Modell](AustrianLawLean/OoeLVBG/Teilzeit.lean) |

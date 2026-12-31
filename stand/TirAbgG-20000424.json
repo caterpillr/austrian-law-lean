@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000424",
+  "indizes": [
+    "3400 Abgabenordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "TirAbgG",
+      "gesetzesnummer": "20000424",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40039739",
+      "hash": "sha256:060d32139ed8183a7de0270985499312673a7ecf9b99201f1cc17a7395a8d844",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Strafsatz ab 1. 5. 2017; frühere Fassung LTI40034755 gelesen",
+      "dateien": [
+        "AustrianLawLean/TirAbgG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40034755"
+      ]
+    },
+    {
+      "kurz": "TirAbgG",
+      "gesetzesnummer": "20000424",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40043271",
+      "hash": "sha256:994ce38e4c23dfc51a1f9c25567214925375c1626b3ed16dd12978a210c240e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Strafsatz ab 1. 1. 2020; frühere Fassungen gelesen",
+      "dateien": [
+        "AustrianLawLean/TirAbgG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40039740"
+      ]
+    },
+    {
+      "kurz": "TirAbgG",
+      "gesetzesnummer": "20000424",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40043874",
+      "hash": "sha256:4683d6010f893c695914c647cb52d42033b9471c487b184a51a7f4344a6111a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Strafsatz ab 7. 4. 2020; frühere Fassung LTI40039741 gelesen",
+      "dateien": [
+        "AustrianLawLean/TirAbgG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40039741"
+      ]
+    },
+    {
+      "kurz": "TirAbgG",
+      "gesetzesnummer": "20000424",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40049189",
+      "hash": "sha256:172e3bd0bc43efeb61b3687b81737453b60e73308d4bbf244b637a0e65199c2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Schwellen § 13 Abs 2 gemeinsam mit § 33a des Triestingtal-Gesetzes",
+      "dateien": [
+        "AustrianLawLean/TirAbgG/Strafen.lean",
+        "AustrianLawLean/LandesabgabenStrafen/Rahmen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+digraph "Unterhalt nach der Scheidung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unterhalt nach der Scheidung"; labelloc=t; fontname="Helvetica";
+  "ver" [label="Gibt es eine wirksame\nVereinbarung über\nden Unterhalt?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.regelungVollstaendig", tooltip="Gibt es eine wirksame Vereinbarung über den Unterhalt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#dbe9f7"];
+  "einv" [label="Wurde die Ehe\neinvernehmlich\ngeschieden?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.einvernehmlicheScheidung", tooltip="Wurde die Ehe einvernehmlich geschieden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#f2f2f2"];
+  "a55" [label="Wurden Sie nach\nTrennung geklagt, und\ndas Urteil nennt den\nanderen als schuld?", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Wurden Sie nach Trennung geklagt, und das Urteil nennt den anderen als schuld?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192571/NOR40192571.html", fillcolor="#f2f2f2"];
+  "u-ver" [label="Es gilt die wirksame\nVereinbarung. Sitten-\nwidrig ist nichtig. Vor\nÄnderung beraten.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.regelungVollstaendig", tooltip="Es gilt die wirksame Vereinbarung. Sitten- widrig ist nichtig. Vor Änderung beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-69a" [label="Ohne wirksame Verein-\nbarung: Unterhalt nach\nBilligkeit. Dazu\nBild 9 (Kind, Haushalt).", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Ohne wirksame Verein- barung: Unterhalt nach Billigkeit. Dazu Bild 9 (Kind, Haushalt).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192571/NOR40192571.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-94" [label="Unterhalt wie in der\nEhe, samt Beiträgen zur\nKrankenversicherung.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Unterhalt wie in der Ehe, samt Beiträgen zur Krankenversicherung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192571/NOR40192571.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-weiter" [label="Weiter mit Bild 8\n(Schuld).", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Weiter mit Bild 8 (Schuld).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024806/NOR12024806.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-offen" [label="Offen: beraten\nlassen. Nicht\nverzichten.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Offen: beraten lassen. Nicht verzichten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024806/NOR12024806.html", fillcolor="#d0d0d0", peripheries=2];
+  "ver" -> "u-ver" [label="ja"];
+  "ver" -> "einv" [label="nein"];
+  "einv" -> "u-69a" [label="ja"];
+  "einv" -> "a55" [label="nein"];
+  "a55" -> "u-94" [label="ja"];
+  "a55" -> "u-weiter" [label="nein"];
+  "a55" -> "u-offen" [label="unklar"];
+  "einv" -> "u-offen" [label="unklar"];
+}

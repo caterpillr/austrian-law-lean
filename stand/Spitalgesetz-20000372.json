@@ -1,0 +1,29 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000372",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Spitalgesetz",
+      "gesetzesnummer": "20000372",
+      "land": "Vorarlberg",
+      "art": "Art. 1 §",
+      "nummer": "85",
+      "dokumentnummer": "LVB40040902",
+      "hash": "sha256:cf0ddc390c77c9e4564efed3a848a014ffef0ee7d32ca7eaef884982dc2d304f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "LVB40033289",
+        "LVB40005230"
+      ],
+      "notiz": "Abs 1 bis 6 modelliert (Abs 6 Satz 1); Abs 7 und 8 und Satzteile zur Einhebung nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/VlbgSpitalG/Kostenbeitrag.lean",
+        "AustrianLawLean/Fragen/Krankenanstaltengesetze.lean"
+      ]
+    }
+  ]
+}

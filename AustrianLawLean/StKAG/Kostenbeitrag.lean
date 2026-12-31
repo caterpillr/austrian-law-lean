@@ -27,10 +27,9 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000106): �
 **Öffentlich oder privat:** § 74 steht bei den öffentlichen Anstalten; für gemeinnützige private gilt er nach § 105 Z 5
 (`LST40025308`), für private ohne Gemeinnützigkeit nennt § 105 ihn nicht. Dort gibt `betrag` `offen`.
 
-**Betrag:** Die 3,63 Euro sind der Ausgangsbetrag; § 74 Abs 3 valorisiert ihn jährlich. Für 2026 gilt die
-Verordnung LGBl. Nr. 122/2025 (§ 1: ‚beträgt 10,30 Euro pro Verpflegstag ab 1. Jänner 2026‘). Sie nennt kein
-Ablaufdatum; eine Verordnung für 2027 wurde am 23. Dezember 2026 im RIS nicht gefunden, das Modell nennt für 2027
-keinen Betrag.
+**Betrag:** Die 3,63 Euro sind der Ausgangsbetrag; § 74 Abs 3 valorisiert ihn jährlich. Kundgemacht: LGBl. Nr. 122/2025
+(§ 1: ‚beträgt 10,30 Euro pro Verpflegstag ab 1. Jänner 2026‘) und LGBl. Nr. 120/2026 (§ 1: ‚beträgt 10,70 Euro pro
+Verpflegstag ab 1. Jänner 2027‘). Die Verordnung 2026 gilt für Verpflegstage vor dem 1. Jänner 2027 weiter (§ 3 der neuen).
 
 ## Spannungen
 
@@ -41,7 +40,7 @@ keinen Betrag.
 
 ## Geltungsbeginn
 
-Erfasst sind nur Verpflegstage des Jahres 2026 (LGBl. Nr. 122/2025, in Kraft seit 1. Jänner 2026). Für frühere Tage gilt die Vorgängerverordnung
+Erfasst sind nur Verpflegstage der Jahre 2026 und 2027 (LGBl. Nr. 122/2025 und Nr. 120/2026). Für frühere Tage gilt die Vorgängerverordnung
 weiter (§ 3 der Verordnung), sie ist nicht modelliert. § 74 Abs 7 gilt seit 1. Jänner 2017.
 
 ## Rechtsprechung
@@ -94,10 +93,11 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Krankenanstalten.Kostenbeitrag
 open AustrianLawLean.Krankenanstalten
 
-/-- Der kundgemachte Betrag je Verpflegstag in Cent nach Jahr (LGBl. Nr. 122/2025 für 2026).
+/-- Der kundgemachte Betrag je Verpflegstag in Cent nach Jahr (LGBl. Nr. 122/2025 für 2026, LGBl. Nr. 120/2026 für 2027).
 @key 20000106/p74/abs3 -/
 def satzCent : Nat → Option Nat
   | 2026 => some 1030
+  | 2027 => some 1070
   | _ => none
 
 /-- § 74 Abs 1 Satz 2: höchstens 28 Kalendertage je Kalenderjahr.
@@ -207,7 +207,9 @@ example : betrag 2026 { musterPflicht with behandlungskostenStattBeitrag := true
     = .cent 0 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 27 = .cent 1030 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 28 = .cent 0 := by decide
-example : betrag 2027 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
+/-- 2027: 10,70 Euro je Tag, höchstens 28 Tage; für 2028 ist kein Betrag erfasst. -/
+example : betrag 2027 musterPflicht musterAusnahmen false 40 0 = .cent 29960 ∧
+    betrag 2028 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : betrag 2025 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : betrag 2026 musterPflicht musterAusnahmen true 3 0 = .cent 0 := by decide
 /-- § 74 Abs 7 gilt erst seit 1. Jänner 2017: für 2016 sagt das Modell auch bei Minderjährigen nichts. -/
@@ -229,7 +231,7 @@ example : betrag 2026 musterPflicht { musterAusnahmen with einkommenBisRichtsatz
   decide
 example : betrag 2026 { musterPflicht with art := .privatGemeinnuetzig } musterAusnahmen false 3 0 = .cent 3090 := by decide
 example : betrag 2026 { musterPflicht with art := .privat } musterAusnahmen false 3 0 = .offen := by decide
-example : betrag 2027 { musterPflicht with art := .privat } musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
+example : betrag 2028 { musterPflicht with art := .privat } musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : verpflegstage 10 11 true = some 1 := by decide
 example : verpflegstage 10 11 false = some 2 := by decide
 example : verpflegstage 10 10 true = some 1 := by decide

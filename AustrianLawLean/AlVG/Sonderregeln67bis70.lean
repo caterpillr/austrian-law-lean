@@ -1,9 +1,14 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Erstattung an Sozialhilfeträger, Verpfändung, Auskunftspflichten, Gebührenfreiheit (§§ 67 bis 70 AlVG)
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (Gesetzesnummer `10008407`): Art. 6 § 67 (`NOR12109077`), Art. 6 § 68 (`NOR40069447`), Art. 6 § 69 (`NOR40210718`), Art. 6 § 70 (`NOR40174010`).
+
+Zum 1. Jänner 2027 (BGBl. I Nr. 62/2026, `NOR40280225`, § 79 Abs 193) kommt § 70 Abs 3 dazu: „Die Befreiung von Gebühren,
+Verwaltungsabgaben und Barauslagen gilt auch im Beschwerdeverfahren vor dem Bundesverwaltungsgericht.“ Abs 1 und 2 sind
+gleich.
 
 Zitate:
 * **Art. 6 § 67 AlVG:**
@@ -66,13 +71,15 @@ Der VfGH wurde nicht abgefragt.
 * **Erstattung (`erstattung_beispiele`, `erstattung_nie_ueber_alg`):** Erstattet wird die Sozialhilfeleistung, höchstens der Betrag des Arbeitslosengeldes; angerechnet auf das Arbeitslosengeld verringert sie die Zahlung an den Arbeitslosen um den Erstattungsbetrag; verweigert werden darf die Erstattung nur insoweit, als ohne Kenntnis der Vorleistung ausgezahlt wurde.
 * **Verpfändung (`verpfaendung_beispiele`):** Nur zur Deckung gesetzlicher Unterhaltsansprüche und nur, soweit pfändbar.
 * **Pflichten (`pflichten_tabelle`, `gericht_beispiele`):** Wer gegenüber den Geschäftsstellen wozu verpflichtet ist; gegenüber dem Bundesverwaltungsgericht dieselben Pflichten, soweit wesentlich.
-* **Gebühren (`gebuehren_beispiele`, `avg_kosten_nicht_anwendbar`):** Erforderliche Eingaben und die anderen genannten Schriftstücke sind von Stempel- und Rechtsgebühren befreit, Beschwerden an die Höchstgerichte nicht; §§ 76 bis 78 AVG sind nicht anzuwenden.
+* **Gebühren (`gebuehren_beispiele`, `bvwg_ab_2027`, `avg_kosten_nicht_anwendbar`):** Erforderliche Eingaben und die anderen genannten Schriftstücke sind von Stempel- und Rechtsgebühren befreit, Beschwerden an die Höchstgerichte nicht; §§ 76 bis 78 AVG sind nicht anzuwenden.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die Ausübung des Ermessens (Anrechnung, Verweigerung) ist Eingabe. (3) Wertungen (Pfändbarkeit nach der EO, Erforderlichkeit der Eingabe, wesentliche Voraussetzung der Daten) sind Eingaben ohne Voreinstellung. (4) Ob ein Verfahren „nach diesem Bundesgesetz“ vorliegt, ist Tatsache des Aufrufers.
 
 ## Mutationstest
 
 `tools/mutiere.py`, 34 Mutanten, 34 gültig, 34 getötet, 0 überlebt. Gemeldet wurde ein Satz ohne brechenden Mutanten (`verpfaendung_monoton`): Die Werkzeug-Mutanten ändern Konstanten, die Monotonie bleibt dabei erhalten. Handmutant (getötet): In `verpfaendungWirksam` wird `offen` auf `ja` abgebildet; das bricht `verpfaendung_monoton` (und `verpfaendung_beispiele`).
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die neue Definition `befreiungImBeschwerdeverfahrenBVwG`: 9 Mutanten, 9 gültig, 9 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -270,6 +277,15 @@ def gebuehrenbefreit (s : Schriftstueck) (erforderlich : Wertung) : Wertung :=
 theorem gebuehren_beispiele :
     gebuehrenbefreit .eingabe .ja = .ja ∧ gebuehrenbefreit .vollmacht .nein = .nein ∧ gebuehrenbefreit .zeugnis .offen = .offen ∧
     gebuehrenbefreit .beschwerdeHoechstgericht .ja = .nein ∧ gebuehrenbefreit .beschwerdeHoechstgericht .offen = .nein := by
+  decide
+
+/-- § 70 Abs 3 (ab 1. Jänner 2027): Die Befreiung von Gebühren, Verwaltungsabgaben und Barauslagen gilt auch im
+    Beschwerdeverfahren vor dem Bundesverwaltungsgericht. Vorher sagt § 70 dazu nichts (`offen`). -/
+def befreiungImBeschwerdeverfahrenBVwG (tag : Grundlagen.Datum) : Wertung := if Grundlagen.Datum.le ⟨2027, 1, 1⟩ tag then .ja else .offen
+
+/-- **Satz (Beispiele, beidseitig):** Ab 1. Jänner 2027 befreit, am Tag davor offen. -/
+theorem bvwg_ab_2027 :
+    befreiungImBeschwerdeverfahrenBVwG ⟨2026, 12, 31⟩ = .offen ∧ befreiungImBeschwerdeverfahrenBVwG ⟨2027, 1, 1⟩ = .ja := by
   decide
 
 /-- Die Vorschriften des AVG über Kosten, soweit § 70 Abs 2 sie nennt. -/

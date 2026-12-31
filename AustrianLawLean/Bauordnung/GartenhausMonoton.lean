@@ -38,7 +38,7 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
   ist die Antwort des Modells für das kleinere Häuschen nicht strenger als für das größere. Voraussetzung
   ist, dass die Abstandsflächen eingehalten werden (die Annahme von `Lage.hausgarten`, siehe unten). Eine zweite
   Voraussetzung gilt nur in der Steiermark im Bauland ohne Schutzzone: Ist das kleinere Häuschen höchstens 40 m²
-  groß und über 5,0 m hoch (`StmkBauG.hoeheUngeklaert`), muss auch das größere höchstens 40 m² groß sein, denn
+  groß und fehlt ihm ein Merkmal des § 4 Z 47, etwa weil es über 5,0 m hoch ist (`StmkBauG.hoeheUngeklaert`), muss auch das größere höchstens 40 m² groß sein, denn
   sonst hat das größere eine Antwort (Baubewilligung) und das kleinere keine (`hoehe_voraussetzung`).
   `Bauordnung.gartenhaus_10qm_nie_bewilligung` zeigt dagegen nur, dass ein einziges Häuschen (10 m²) nirgends eine Bewilligung braucht; die Monotonie hier
   sagt nichts darüber, ob ein bestimmtes Häuschen bewilligungsfrei ist (ein 13-m²-Häuschen in Wien ist es nicht).
@@ -123,11 +123,12 @@ theorem rang_ite (c : Prop) [Decidable c] (a b : Option Verfahren) :
     eingehalten) und gleicher Zugänglichkeit `d` in keinem Land strenger behandelt als das größere; das
     Modell hat für das kleinere Häuschen mindestens dann eine Antwort, wenn es eine für das größere hat.
     Die Strenge ist die Lesart `strenge`; `rang` zählt `none` als größten Wert. `hst` ist nur in der Steiermark im
-    Bauland ohne Schutzzone bei einem kleinen, über 5,0 m hohen Häuschen nötig (`hoehe_voraussetzung`). -/
+    Bauland ohne Schutzzone bei einem kleinen Häuschen nötig, dem ein Merkmal des § 4 Z 47 fehlt, etwa ein
+    über 5,0 m hohes (`hoehe_voraussetzung`). -/
 theorem kleiner_nie_strenger (land : Bundesland) (f h s f' h' s' : Nat) (d : Bool) (l : Lage)
     (hf : f' ≤ f) (hh : h' ≤ h) (hs : s' ≤ s) (habst : l.abstandsflaechenEingehalten = true)
-    (hst : land = .steiermark → l.widmung.istBauland = true → l.schutzzone = false → 500 < h' →
-      f' ≤ qm 40 → f ≤ qm 40) :
+    (hst : land = .steiermark → l.widmung.istBauland = true → l.schutzzone = false →
+      StmkBauG.nebengebaeudeMasse h' l = false → f' ≤ qm 40 → f ≤ qm 40) :
     rang (verfahren land (.gartenhaus f' h' s' d) l) ≤ rang (verfahren land (.gartenhaus f h s d) l) := by
   cases land <;>
   simp only [verfahren, BgldBauG.verfahren, KBO.verfahren, NOeBO.verfahren, OoeBauO.verfahren,
@@ -135,7 +136,8 @@ theorem kleiner_nie_strenger (land : Bundesland) (f h s f' h' s' : Nat) (d : Boo
     rang_ite, rang_none, rang_some, strenge_ite] <;>
   (iterate 5 (all_goals (try simp only [rang_ite, rang_none, rang_some]); all_goals (try split))) <;>
   (try simp only [BgldBauG.widmungOk, NOeBO.gartenhuetteFrei, OoeBauO.kleinbauFrei,
-    SbgBauPolG.nebenanlageFrei, WrBO.gartenhausFrei, TBO.schuppenFrei, StmkBauG.meldung] at *) <;>
+    SbgBauPolG.nebenanlageFrei, WrBO.gartenhausFrei, TBO.schuppenFrei, StmkBauG.meldung,
+    StmkBauG.nebengebaeudeMasse] at *) <;>
   (iterate 3 (all_goals (try simp only [rang_ite, rang_none, rang_some]); all_goals (try split))) <;>
   (try simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true', bne_iff_ne,
     beq_iff_eq, ne_eq, Bool.not_eq_true] at *) <;>
@@ -146,8 +148,8 @@ theorem kleiner_nie_strenger (land : Bundesland) (f h s f' h' s' : Nat) (d : Boo
     (gleiche Voraussetzungen wie `kleiner_nie_strenger`). -/
 theorem kleiner_bleibt_modelliert (land : Bundesland) (f h s f' h' s' : Nat) (d : Bool) (l : Lage)
     (hf : f' ≤ f) (hh : h' ≤ h) (hs : s' ≤ s) (habst : l.abstandsflaechenEingehalten = true)
-    (hst : land = .steiermark → l.widmung.istBauland = true → l.schutzzone = false → 500 < h' →
-      f' ≤ qm 40 → f ≤ qm 40)
+    (hst : land = .steiermark → l.widmung.istBauland = true → l.schutzzone = false →
+      StmkBauG.nebengebaeudeMasse h' l = false → f' ≤ qm 40 → f ≤ qm 40)
     (r : Verfahren) (hr : verfahren land (.gartenhaus f h s d) l = some r) :
     ∃ r', verfahren land (.gartenhaus f' h' s' d) l = some r' ∧ strenge r' ≤ strenge r := by
   have h1 := kleiner_nie_strenger land f h s f' h' s' d l hf hh hs habst hst
@@ -165,7 +167,7 @@ example (land : Bundesland) :
     rang (verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       rang (verfahren land gartenhaus10 Lage.hausgarten) :=
   kleiner_nie_strenger land (qm 10) 250 300 (qm 6) 220 250 true Lage.hausgarten
-    (by simp [qm]) (by omega) (by omega) rfl (by intros; omega)
+    (by simp [qm]) (by omega) (by omega) rfl (by intros; simp [qm])
 
 /-- Beispiel zu `kleiner_bleibt_modelliert`: Das 10-m²-Gartenhaus hat in jedem Land eine Antwort
     (`Bauordnung.gartenhaus_alle_laender_erfasst`), also auch jedes kleinere Häuschen im Hausgarten. -/
@@ -177,7 +179,7 @@ example (land : Bundesland) (f h s : Nat) (hf : f ≤ qm 10) (hh : h ≤ 250) (h
     simp [h10] at this
   | some r =>
     obtain ⟨r', hr, -⟩ := kleiner_bleibt_modelliert land (qm 10) 250 300 f h s true Lage.hausgarten
-      hf hh hs rfl (by intros; omega) r h10
+      hf hh hs rfl (by intros; simp [qm]) r h10
     simp [hr]
 
 /-- Die Voraussetzung `habst` ist nötig: Steiermark, Gartenhaus im Hausgarten ohne eingehaltene

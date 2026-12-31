@@ -1,0 +1,79 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000259",
+  "indizes": [
+    "24 Stiftungs- und Fondswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeSFG",
+      "gesetzesnummer": "10000259",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO12003142",
+      "hash": "sha256:fc32c9e17789fc3e0bbb72378f39998b57b57e8d42310d16f7fb83c5003978f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeSFG",
+      "gesetzesnummer": "10000259",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO12003150",
+      "hash": "sha256:b8c81a612dbf3fc674b74a43f8e77f90656e8a2bea49b3d4bb46f2dfb43f4e29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeSFG",
+      "gesetzesnummer": "10000259",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO12003155",
+      "hash": "sha256:35ef275f38c7d319c125bef67467adc736e9e3a1e8bb2039fd994223cc01be95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeSFG",
+      "gesetzesnummer": "10000259",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40025124",
+      "hash": "sha256:14a0d59a026c29a25ab5e2000af26319faba6876b89c0e154a39d787d2b486ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeSFG",
+      "gesetzesnummer": "10000259",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO12003158",
+      "hash": "sha256:72a365e7eeb7ccb0120a29456ee94a1fee7ca9b85e691cbe4161d864a7fda3d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeSFG/Fristen.lean"
+      ]
+    }
+  ]
+}

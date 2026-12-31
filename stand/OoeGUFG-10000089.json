@@ -1,0 +1,27 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000089",
+  "indizes": [
+    "11 Dienst- und Personalvertretungsrecht der Gemeindebediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeGUFG",
+      "gesetzesnummer": "10000089",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO40009783",
+      "hash": "sha256:6bc128b0d730fd344de814a5b6ef121e6b70067dde849754430eb82e190be886",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoGemUnfallVO/Voraussetzungen.lean"
+      ],
+      "historisch": [
+        "LOO12000984",
+        "LOO40004726"
+      ]
+    }
+  ]
+}

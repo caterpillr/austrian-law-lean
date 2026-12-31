@@ -1,0 +1,107 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000209",
+  "indizes": [
+    "0301 Parteienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40035621",
+      "hash": "sha256:960a61675450c77ae5b61db78b754bb8266ab9932945d62b97acefec36ab450e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40015583",
+      "hash": "sha256:65dba8f190751404c1d867e9c0772fdcae78ae903ed1008034482c28a314f905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40003165",
+      "hash": "sha256:90570b40c8ae58a3c5ab54975a3d754e67c6577f4d2d17ee3fcda54bb41f68f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LST40035509",
+      "hash": "sha256:8f8f287195b014960ba0e61f59d5939be1f53d4babf98f22b4007d2b302a4c92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "LST40035511",
+      "hash": "sha256:1d6385d10fa2204f90be34e850f058886d41c30ee7b0dbfec07df92a3cbce56a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40035624",
+      "hash": "sha256:b45f10a7dfcc168a254f726714dcdeaf9567b346b49b56dd4645edf168beaa3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk PFöLVG",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40035626",
+      "hash": "sha256:627ef538f73b2e66d932c04e96aabcd6e7d7be2d65e903a3f0674671dec3ee4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkParteienfoerderung/Foerderung.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

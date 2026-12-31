@@ -16,7 +16,22 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/KtnFLG/Verfahren.lean"
+        "AustrianLawLean/KtnFLG/Verfahren.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT12000565",
+      "hash": "sha256:e463e1803ac14497b2827c0d0687ed2f2fc386bba26e21cdbd19e8f04452f20d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -31,7 +46,8 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/KtnFLG/Verfahren.lean",
-        "AustrianLawLean/Flurverfassung/UVP.lean"
+        "AustrianLawLean/Flurverfassung/UVP.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -45,7 +61,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/KtnFLG/Verfahren.lean"
+        "AustrianLawLean/KtnFLG/Verfahren.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -219,6 +236,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/Flurverfassung/Belastungen.lean",
+        "AustrianLawLean/KtnFLG/Plan.lean",
         "AustrianLawLean/KtnFLG/Wirkungen.lean"
       ]
     },
@@ -290,7 +308,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+        "AustrianLawLean/KtnFLG/Wirkungen.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -471,6 +490,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean",
         "AustrianLawLean/KtnFLG/Regelung.lean"
       ]
     },
@@ -485,6 +505,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean",
         "AustrianLawLean/KtnFLG/Regelung.lean"
       ]
     },
@@ -518,6 +539,194 @@
       "dateien": [
         "AustrianLawLean/KtnFLG/Regelung.lean"
       ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT12000574",
+      "hash": "sha256:6a55993ee2863806bf155c8de83e00fc19abb95bca3b3a2d52f9e155140ea864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT12000575",
+      "hash": "sha256:15b92c49f7ad3d7e79b62c5b7065be12484b1d3bf7e9bf1156814c0206450e03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT12000576",
+      "hash": "sha256:1d9b2f8d371b2f1ee442140e444761a999c6ba0f77944e846d6e1d20d7f3eea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT12000578",
+      "hash": "sha256:9926de336893b9c06ced86956fb40d1c2ef0aa34b8f20773e0ebf8ca6d077585",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT12000579",
+      "hash": "sha256:7cce9cd66d9dc29f459ca17c7cd08ff03023b125965082f80efdd4f89dbc2a40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT12000586",
+      "hash": "sha256:42783d07ebe4743cf93e0e7b99190eff67d60479c91bd39b089a00bdbf3dec69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Plan.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT12000587",
+      "hash": "sha256:91256551a6be31eacd2e22abf68820d866d9149d45b66fb8dbac8673c5de023c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT12000588",
+      "hash": "sha256:09283f931e4e7605aec6d23f1c5f637f85cf530d9d757dc67119ffa96e93f841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LKT12000589",
+      "hash": "sha256:2026748e1cab3c2d2346d13c54ff28ab39d62e63658083abeee52bca9ad00f24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LKT12000590",
+      "hash": "sha256:4405a4234b6673ceb5f9d87e2e346c772075bf8408c01f0d02fd03f0717501c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LKT12000591",
+      "hash": "sha256:1b462211aabe82d78db25245b40ea30d60f419ee8c24baae515de1977b6aa6b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LKT40009037",
+      "hash": "sha256:15da7c68e1878348246514a60ad848ecb79cec639309d77f897a17e5e4a8af90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ],
+      "historisch": [
+        "LKT12000594"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LKT40009038",
+      "hash": "sha256:21ddd4785c37e7549cc4eabe8585da7333ee3a7d7daf178284678a8d73f3570f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
+      ],
+      "historisch": [
+        "LKT12000595"
+      ]
     }
   ],
   "judikatur": [
@@ -528,6 +737,15 @@
       "land": "Kärnten",
       "dateien": [
         "AustrianLawLean/KtnFLG/Agrargemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-FLG §44",
+      "gericht": "Vwgh",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Flurbereinigung.lean"
       ]
     }
   ]

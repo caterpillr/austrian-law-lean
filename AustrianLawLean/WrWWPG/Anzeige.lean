@@ -56,8 +56,10 @@ Rechtsprechung zu § 22, § 23 und § 31 WWPG nicht abgefragt.
 
 ## Nicht modelliert
 
-Die Ersatzfreiheitsstrafen nach § 31 Abs 1 und 2, die Subsidiarität nach § 31 Abs 3 (gerichtlich strafbare Tat), die übrigen Tatbestände des § 31 Abs 1 (Z 1, 2 und 6) und
-2 (Z 1 bis 3 und 5 bis 8), der Verfall nach § 31 Abs 4, die Unterlagen nach § 22 Abs 2 und 3 (Aufzählung; sie gehen in „vollständige Unterlagen“ ein), die Untersagung nach fruchtlosem Ablauf der Frist für Unterlagen (§ 22 Abs 5), die Aufträge nach § 22 Abs 8, die Modelle nach § 24, die Aufsicht nach § 28 (nur der Mangel nach Abs 4 als Tatbestand des § 31), die Übergangsbestimmungen des § 32 (Weiterbetrieb bestehender Heime, Untersagung nach Abs 3, 6 und 9) und das Inkrafttreten (§ 33) als Text ohne Rechnung.
+Die Ersatzfreiheitsstrafen nach § 31 Abs 1 und 2, die Subsidiarität nach § 31 Abs 3 (gerichtlich strafbare Tat), die übrigen
+Tatbestände des § 31 Abs 1 (Z 1, 2 und 6) und 2 (Z 1 bis 3 und 5 bis 8), der Verfall nach § 31 Abs 4 und die Aufträge nach § 22 Abs 8.
+Die Unterlagen und die Untersagung nach § 22 Abs 2 und 5, die Modelle nach § 24, die Aufsicht nach § 28 und § 32 Abs 9 stehen in
+`WrWWPG.Aufsicht`; die Fristen des § 32 Abs 1 bis 7 und § 33 sind nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/

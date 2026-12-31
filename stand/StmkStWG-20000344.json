@@ -1,0 +1,163 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000344",
+  "indizes": [
+    "7810 Starkstromwege"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40028988",
+      "hash": "sha256:84f86407aad012277a800d6d0578af2e77e34b6462d65642dd9195fa1919b91f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40005886",
+      "hash": "sha256:30252692d0a2a2e39cb9497c04d4e585827da04eb7bd23e5731ca251d79ff68a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40005890",
+      "hash": "sha256:3ac9ab7ac5b0721de377bee17b785cee8183a461db4c0c9b564d10b96e12b1d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40005891",
+      "hash": "sha256:422cd983ca101195045298f1bc677e9da62ccfe895063ba98ec27590072e54d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40005894",
+      "hash": "sha256:55462cba8670e77a86440a072df7408b74ff63587e1e795f7b5dda4908dd19da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40005895",
+      "hash": "sha256:ca3b578b2c8c79aebefb644fecd34103b06564eec4ff780465abeda0084e9296",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40005897",
+      "hash": "sha256:b07bb330751da7f04a41d971f334f1bae84404165529f07698e86260b20a0062",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40005898",
+      "hash": "sha256:0d4540c9d91cc16c7ad635942e0fb985953b6e338b9c19937a6f4f74c21518d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40005899",
+      "hash": "sha256:7c7f369ad4ae245c3e55daa463238feaf930932bd8af41072e017a9f010775ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40005900",
+      "hash": "sha256:dad0a8b63e45b97a6563ff84920f5f37474f718c76fca5a89ee9c6ac8bc501c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StmkStWG",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40005903",
+      "hash": "sha256:67ff64cbda26489cdbb76477663bc67ea79cbf3e3edf8e2d9f19dc0ac44ef066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Strafen.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

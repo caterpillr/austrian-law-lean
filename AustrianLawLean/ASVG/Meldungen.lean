@@ -48,7 +48,7 @@ Nur die genannten Fristen sind modelliert.
 @nicht-modelliert p40/abs1/z2: keine Meldefrist dieses Moduls
 @nicht-modelliert p40/abs2: keine Meldefrist dieses Moduls
 @nicht-modelliert p40/abs3: keine Meldefrist dieses Moduls
-@nicht-modelliert p298/abs2: keine Meldefrist dieses Moduls
+@nicht-modelliert p298/abs2: gerechnet in `AusgleichszulageFeststellung`
 @nicht-modelliert p298/abs3: keine Meldefrist dieses Moduls
 
 Keine Rechtsauskunft. Siehe README.

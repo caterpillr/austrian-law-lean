@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Die Beiträge für Beitragszeiten, die nach einer strafrechtlichen Entschädigung zählen, zahlt in Österreich der Bund.** Voraussetzung sind Beitrags- oder Ersatzzeiten schon vor der Anhaltung; Anhaltungszeiten vor dem Tag, ab dem die Versichertengruppe überhaupt Beiträge entrichten konnte, zählen als Ersatzzeiten (§ 506a ASVG).
+- **Wer in Österreich nach den §§ 500 ff ASVG nur wegen seiner Auswanderung nachentrichtet, braucht nach dem Obersten Gerichtshof keine Bescheinigung der Bezirksverwaltungsbehörde.** Die Behörde hat diese Auswanderung dann selbst festzustellen (§ 506 Abs 3 ASVG).

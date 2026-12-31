@@ -1,0 +1,112 @@
+{
+  "gesetzesnummer": "20010791",
+  "indizes": [
+    "35/05 Sonstiges Zollrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218969",
+      "hash": "sha256:da705fa8885b1c1295a6d165ca6eeb79ad75645e36e286f0b47ee65ebdf543e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218970",
+      "hash": "sha256:ca0f431e7a3da334662bbc4ee9b0eb3c6a7a3c91a14a84e6862516f8a65a834b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40218971",
+      "hash": "sha256:e993859114fd63de71c25399287a7aaf681ef87daed715305970960536194127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218972",
+      "hash": "sha256:8ef56ca2501479560bf6d23bca553ab739f3cc09d7dbfb686e287f16e25e30ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40218973",
+      "hash": "sha256:4680e891493ae1bbc1811299be99469c66c56f5cc012f19a61d7507ead2a5981",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40218974",
+      "hash": "sha256:5dc0189d227e7ba80646ba62235a993d73796676a28c4c7fb66fc50419d13111",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40218975",
+      "hash": "sha256:1b8fbba1f55da98c8639e58ce808a5e9852b1192866d6ee3a7c4a85d1087cdd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ProdPirG2020",
+      "gesetzesnummer": "20010791",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40218976",
+      "hash": "sha256:c7c370ed51a90291e8994ec45e4100c618276b3b164d3a00178a0f47216b3d74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ProdPiratG2020/Kosten.lean"
+      ]
+    }
+  ]
+}

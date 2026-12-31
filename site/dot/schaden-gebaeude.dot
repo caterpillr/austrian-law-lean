@@ -1,0 +1,21 @@
+digraph "Etwas fällt von einem Gebäude oder Bauwerk." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Etwas fällt von einem Gebäude oder Bauwerk."; labelloc=t; fontname="Helvetica";
+  "ein" [label="Sind Teile eingestürzt\noder abgefallen (Dach,\nBalkon, Ziegel, Zaun,\nGerüst)?", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="Sind Teile eingestürzt oder abgefallen (Dach, Balkon, Ziegel, Zaun, Gerüst)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#dbe9f7"];
+  "mangel" [label="War der schlechte\nZustand des Bauwerks\ndie Ursache?", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="War der schlechte Zustand des Bauwerks die Ursache?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#f2f2f2"];
+  "sorg" [label="Beweist der Besitzer,\ndass er alle nötige\nSorgfalt gegen die\nGefahr angewendet hat?", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="Beweist der Besitzer, dass er alle nötige Sorgfalt gegen die Gefahr angewendet hat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#f2f2f2"];
+  "geb-frei" [label="So haftet der Besitzer\nnicht. Andere\nSchuldige bleiben, z.\nB. die Baufirma (Bild\n2), und Verträge.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="So haftet der Besitzer nicht. Andere Schuldige bleiben, z. B. die Baufirma (Bild 2), und Verträge.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#d0d0d0", peripheries=2];
+  "geb-haftet" [label="Der Besitzer des\nBauwerks haftet. Seine\nVersicherung melden.\nFotos vom Schaden und\nvom Bauwerk machen.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="Der Besitzer des Bauwerks haftet. Seine Versicherung melden. Fotos vom Schaden und vom Bauwerk machen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#d0d0d0", peripheries=2];
+  "geb-offen" [label="Offen: Fotos, Zeugen\nund Gutachten sichern,\nBesitzer und\nVersicherung\nanschreiben, beraten.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="Offen: Fotos, Zeugen und Gutachten sichern, Besitzer und Versicherung anschreiben, beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#d0d0d0", peripheries=2];
+  "geb-kein" [label="Die Haftung für\nBauwerke passt nicht.\nVerschulden (Bild 2),\nVertrag mit dem\nVermieter, Baum (Bild\n6), Wohnung (Bild 7),\nSchnee (Bild 9) oder\nWeg (Bild 10) prüfen.", URL="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungGebaeude", tooltip="Die Haftung für Bauwerke passt nicht. Verschulden (Bild 2), Vertrag mit dem Vermieter, Baum (Bild 6), Wohnung (Bild 7), Schnee (Bild 9) oder Weg (Bild 10) prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019062/NOR12019062.html", fillcolor="#d0d0d0", peripheries=2];
+  "ein" -> "mangel" [label="ja"];
+  "mangel" -> "sorg" [label="ja"];
+  "sorg" -> "geb-frei" [label="ja"];
+  "sorg" -> "geb-haftet" [label="nein"];
+  "sorg" -> "geb-offen" [label="unklar"];
+  "mangel" -> "geb-kein" [label="nein"];
+  "mangel" -> "geb-offen" [label="unklar"];
+  "ein" -> "geb-kein" [label="nein"];
+}

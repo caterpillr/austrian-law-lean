@@ -181,7 +181,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgGVBG/Urlaub.lean"
+        "AustrianLawLean/SbgGVBG/Urlaub.lean",
+        "AustrianLawLean/SbgGVBG/Vorrueckung.lean"
       ]
     },
     {
@@ -495,6 +496,521 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SbgGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40003601",
+      "hash": "sha256:48cdfb5348a0ede982d143bcaedb980ea3a669b5ca814f7c4e981d30241e3f47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40003602",
+      "hash": "sha256:011cfea6e1da7bde67b6a14dd34df70f221fd50048feabe83a0bda06337bba12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean",
+        "AustrianLawLean/SbgGVBG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40003604",
+      "hash": "sha256:e501671f266c531ca39128fcd485cc254fceb3275ca1cfc44bcd3dd34d2094c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean",
+        "AustrianLawLean/SbgGVBG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LSB40003625",
+      "hash": "sha256:90300c4e3c1c50dc0e0d328f29f7f6a0e174d74c4b7811e4ceada1cad8c74a49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LSB40016329",
+      "hash": "sha256:68949e5a08e0ca91340958996866a2e0eb2f59535af1140a7432c6fb276c9d36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LSB40021906",
+      "hash": "sha256:b690942867dfc6e264e7126dc58c4b40b1047204c95c0ab2307a7ed727e91163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40031461",
+      "hash": "sha256:03cd63ab063fc4301db8ebb040b9abde82b7315c57b2cb159abf5879fe1ab776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LSB40026955",
+      "hash": "sha256:dbb1095e2ce548c08a8cfa57e3216dbc08435f1b5ba50236ed593ffeb0b11335",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Vorrueckung.lean"
+      ],
+      "historisch": [
+        "LSB40017963"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LSB40022084",
+      "hash": "sha256:06b19021284bf177437dba7c144b70915c77cd6c5afa2ed6f825f941ccd27001",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Vorrueckung.lean"
+      ],
+      "historisch": [
+        "LSB40017964"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LSB40026956",
+      "hash": "sha256:031277046567065684fd39f23c0c09e3a5aed80cd861c08215f67154e73539b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Vorrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LSB40003652",
+      "hash": "sha256:3f8f80a5374245facc38626f7023ceaeeaf88082952db222df88a653fa1e369c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LSB40003654",
+      "hash": "sha256:50a712ee3d896ddb94a06ef5cc79a7f3a0e25e37440e30fd47b34941029e74b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LSB40003655",
+      "hash": "sha256:22fe6f9e81c1f87eb28f7799d2f2499eca69f60879b754a6511e5de0ec2fbebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LSB40031470",
+      "hash": "sha256:a0547dd6a94b407cfb4a7aaadfa6b9310824e78e342e13f1f2eb1a25773743dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
+      ],
+      "historisch": [
+        "LSB40017973"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LSB40031471",
+      "hash": "sha256:85c4cbc232be81ccce50f2e2e1633e88d1a6d57bc868d0bb4e351807e25ae465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
+      ],
+      "historisch": [
+        "LSB40016147"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "LSB40026967",
+      "hash": "sha256:f0113a9c820ea492e65b307cca4d082920e6166b586ed6a0ea2a4d0da9bb5400",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
+      ],
+      "historisch": [
+        "LSB40016149"
+      ],
+      "bekannt": [
+        "LSB40031474"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40013213",
+      "hash": "sha256:438a6aa4aa3b3d22bddaddf38ba9f7d0acc644ef01fd75b406959350db74d3af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean",
+        "AustrianLawLean/SbgGVBG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LSB40026952",
+      "hash": "sha256:6a78f9bb5e8b20365ea3401b2c95a25999c6937a0359024d48ff6c89ea383e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LSB40003663",
+      "hash": "sha256:ff233cc0e28423c1d6d6425a21ba5e01832b476aa1a0a125baa3698cf177429f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LSB40003664",
+      "hash": "sha256:12845c7b5fb958d92ad7f59dd244fce2a9a0b1ba943c4ec3cbfb1bb1e6df742c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40016134",
+      "hash": "sha256:dae66d1f68f4183ac00890f6547db7f199aff507e8ec52a5741bab7646067958",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LSB40026941",
+      "hash": "sha256:a0ca64277ef2f9ec3a06fdce997f859d5798bb737e98551823cb9d93377eac7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40031445",
+      "hash": "sha256:ebe019d253fa824fd12530b6fdd0228485be378c61232070d8c2c2aad7c42d4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Pflichten.lean"
+      ],
+      "historisch": [
+        "LSB40026320"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40026936",
+      "hash": "sha256:2c88401a64dd244a7b5fe597cb1553331b40000413a0aef3a77a8b1c957ffdcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40026322",
+      "hash": "sha256:6a1720fc53834ae1a4eb5f1992b7321ccadff5f5c30e493071a91505766d38b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40003594",
+      "hash": "sha256:242aa2d1a36c2e159440f033ecddb837650d2f2e9aa7113acad8815cb023a10c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40026940",
+      "hash": "sha256:1545686f2944b36c65a7d090d3b5159e9231673f7f0032fb317df94f12398c58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40022075",
+      "hash": "sha256:33129d47ec6eab915330b774c89889f5ea69583682095a0a640eaa488b51e56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40027301",
+      "hash": "sha256:5726f969b95127ffe6d2ee0328e50fb6739482d32b10a10c8316eb67f54ad2b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LSB40031466",
+      "hash": "sha256:f166f77f43e5cd09df870ad983944ba7a7e38e7d002ff4370bb7f341a61eb505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "LSB40031478",
+      "hash": "sha256:c37a3ad2dedd41e8ee4f0f6add5835b636a5881581155eed44ddb1eaa8720c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "LSB40003677",
+      "hash": "sha256:ba12a1380ecc0a80d9588fd8af3457bfac838ef60b53f8a44ffb9008dd34697d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Wohnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LSB40003678",
+      "hash": "sha256:4c94460aabf1471730f8927c1f292b898d21d7ecf5e00febe7fc632a70e4d289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Wohnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "LSB40026968",
+      "hash": "sha256:b70eec42e3387b1e719ec6f5e28fcf3bdbedd1fb83b06f3cd7e82e43e12a7bfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Wohnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40026938",
+      "hash": "sha256:9f1fa879ca93f4a3084aa9f97de4d47e7e8fcb79c0590078c5f8ada08b296831",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Mehrdienst.lean",
+        "AustrianLawLean/SbgGVBG/Ruhezeit.lean"
       ]
     }
   ]

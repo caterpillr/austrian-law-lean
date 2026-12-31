@@ -52,13 +52,22 @@ open VbVG.Geldbusse StGB.AllgemeinerTeil in
 /-- **Frage:** Unsere GmbH hat 3,6 Millionen Euro Jahresertrag. Die Tat ist mit bis zu zwei Jahren
     Freiheitsstrafe bedroht. Wie viele Tagessätze und wie viel Geld sind höchstens möglich?
     **Antwort:** Ja, es gibt eine feste Obergrenze: bis zu zwei Jahren Freiheitsstrafe bedeuten höchstens 70
-    Tagessätze (§ 4 Abs 3 VbVG). Der Tagessatz liegt bei einem Drittel unter bis einem Drittel über dem 360.
-    Teil des Jahresertrags (10 000 Euro), also zwischen 6 666 und 13 333 Euro (§ 4 Abs 4), höchstens
+    Tagessätze (§ 4b Abs 1 VbVG, für gewöhnliche Straftaten; bei Verstößen gegen Sanktionen, im Außenhandel oder mit Kriegsmaterial gilt ein anderes Modell). Der Tagessatz liegt bei einem Drittel unter bis einem Drittel über dem 360.
+    Teil des Jahresertrags (10 000 Euro), also zwischen 6 666 und 13 333 Euro (§ 4b Abs 2), höchstens
     also etwa 933 000 Euro. -/
 theorem frage_hoechstbusse :
     hoechstzahl (.freiheitsstrafeMonate 0 24) = some 70 ∧
     tagessatzSpanne 360000000 false = (666666, 1333333) ∧
     hoechstbusse (.freiheitsstrafeMonate 0 24) 360000000 false = some (70 * 1333333) := by
+  decide
+
+open VbVG.Geldbusse StGB.AllgemeinerTeil in
+/-- **Frage:** Unsere GmbH soll gegen Sanktionen der Europäischen Union verstoßen haben. Wie hoch kann die Geldbuße sein?
+    **Antwort:** Bei Taten seit dem 24. Dezember 2026 richtet sich der Tagessatz nach dem weltweiten Jahresumsatz: höchstens ein Tausendstel davon, im Jahr vor dem ersten Urteil (§ 4a VbVG). Bei bis zu fünf Jahren Strafdrohung sind höchstens 50 Tagessätze möglich, bei 1 Milliarde Euro Umsatz also bis zu 50 Millionen Euro. Für frühere Taten ist offen, ob das neue Recht gilt; lassen Sie das prüfen. -/
+theorem frage_sanktionsverstoss_busse :
+    modellAm ⟨2026, 12, 24⟩ .sanktG16a false = some .richtlinienumsetzung ∧ modellAm ⟨2026, 12, 23⟩ .kmg7 false = none ∧
+    hoechstzahlRichtlinie (.freiheitsstrafeMonate 0 60) = some 50 ∧
+    hoechstbusseRichtlinie (.freiheitsstrafeMonate 0 60) (grundlage (some 100000000000) none) = some 5000000000 := by
   decide
 
 open VbVG.Geldbusse in

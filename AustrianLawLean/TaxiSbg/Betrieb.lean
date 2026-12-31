@@ -47,6 +47,8 @@ Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Fo
 
 ## Nicht modelliert
 
+Einige der hier genannten Bestimmungen sind inzwischen in `AustrianLawLean.TaxiSbg.Fahrdienst` modelliert.
+
 § 2 (Ausstattung, Sauberkeit, Heizung und Klimaanlage, Euro 5 und 6 mit den Übergangsregeln in § 2 Abs 6 bis 9 und § 44 Abs 16, bargeldlose Zahlung in § 2 Abs 10), § 3 bis § 7 (Rauchverbot, Abdruck der Verordnung, Verhalten, Fahrgastpflichten), § 9 bis § 13 (Tiere, Krankentransporte, Schülertransporte), § 14 (Überprüfung nach § 56 KFG und jährliche Begutachtung nach Abs 3; die Fristen sind nicht als Eingabe modelliert), § 17 bis 20 (Innenbeleuchtung, Verständigung, Gepäckplatz von 75 kg, Alarmsystem der Funkzentrale), § 22 (Kennzeichnungen des Standorts und der Tarifsätze), § 23 (Verbandszeug), § 25 (Freizeitkleidung), § 28 bis 32 (Gründe der Weigerung, Fahrtstrecke, Beleg nach § 32 Abs 2, Auskünfte), § 33 Abs 2 bis 6 (Ablesbarkeit, Einschalten, Bestelldauer), § 36 (Umherfahren, Ankündigungen), § 37 Abs 2 bis 4 und § 38 bis 39 (Standplatzreihung, Fahrbereitschaft), § 41 bis 42 (Gästewagen, Ausnahmen), § 43a bis 43b (Verweisungen, Notifikation).
 
 Keine Rechtsauskunft. Siehe README.

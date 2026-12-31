@@ -1,0 +1,74 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000221",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg FLG 1973",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000221",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40031573",
+      "hash": "sha256:27f0927dc79eaa830122716b4a678d097bc52ac4d7c13ea8bfe0e9ea88cf0052",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFLG/Agrargemeinschaft.lean"
+      ],
+      "historisch": [
+        "LSB12002450"
+      ]
+    },
+    {
+      "kurz": "Slbg FLG 1973",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000221",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40031574",
+      "hash": "sha256:3f6cb0b4ddb94177191abea6d61076ce5dad3055253ec70776531350116def2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFLG/Agrargemeinschaft.lean"
+      ],
+      "historisch": [
+        "LSB40005049"
+      ]
+    },
+    {
+      "kurz": "Slbg FLG 1973",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000221",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40031575",
+      "hash": "sha256:d2f43b593e678c90a430a9fc5a681b91c9bd9a249cadc88c48c64198a1d27485",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFLG/Agrargemeinschaft.lean"
+      ],
+      "historisch": [
+        "LSB40005050"
+      ]
+    },
+    {
+      "kurz": "Slbg FLG 1973",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000221",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40031576",
+      "hash": "sha256:fd7038d2af71fc454aa24ff2c5af73302eb85fa3ce775147fd844fa66d792eb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgFLG/Agrargemeinschaft.lean"
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/KtnAG/Betrieb.lean",
+        "AustrianLawLean/KtnAG/Personen.lean",
         "AustrianLawLean/KtnAG/Pruefung.lean"
       ],
       "notiz": "Abs 3 zitiert; Fassung gültig ab 01.01.2014"
@@ -32,7 +33,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnAG/Betrieb.lean"
+        "AustrianLawLean/KtnAG/Betrieb.lean",
+        "AustrianLawLean/KtnAG/Verfahren.lean"
       ]
     },
     {
@@ -74,7 +76,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnAG/Betrieb.lean"
+        "AustrianLawLean/KtnAG/Betrieb.lean",
+        "AustrianLawLean/KtnAG/Personen.lean"
       ]
     },
     {
@@ -88,7 +91,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnAG/Betrieb.lean"
+        "AustrianLawLean/KtnAG/Betrieb.lean",
+        "AustrianLawLean/KtnAG/Strafen.lean"
       ]
     },
     {
@@ -103,6 +107,189 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40009756",
+      "hash": "sha256:c82946fecf29630e32a6eacab8246128cb10f93a9e0e833e33b4bd8cefc13543",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40006517",
+      "hash": "sha256:1a2c40cfe69dee7857406ceeb25e302a0f39893b8e69536866f277ebecd9ae11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40009757",
+      "hash": "sha256:329eea8939ee436905fde5db968d4ab8b008c98306072cf01f0ccb03dfdf5fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009162",
+      "hash": "sha256:f727a741e799c65c7afc3ad90a5832cf7fd66fcf583c3de5e9e41382fbc03554",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40015689",
+      "hash": "sha256:dcc8a8b984cf0fc6a1e21ec4354bcc00cf406f3254297de98a08e27527724b64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Verfahren.lean"
+      ],
+      "notiz": "Änderung ab 1. Jänner 2027 durch LGBl. Nr. 96/2026"
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009163",
+      "hash": "sha256:f543adcd7cfed522cde3f349cdc8be6399fbe2a1d1298a80c1c7ced76fc11028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40009164",
+      "hash": "sha256:58e714841b6a967e3dc5ae97287ae87e0648e30b5dc020965195325aa1399f36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40006524",
+      "hash": "sha256:c7e60789ca3d0661d16431834a079f14ff3e874525e22e1d8d1d92b001d6fcc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Personen.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LKT40006511",
+      "hash": "sha256:9dbd21afb9feeb838dec460c01da9c8e3786f0f90f30c3e7c566847fc2753071",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betriebskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40006526",
+      "hash": "sha256:18e72f761b276a1b4df9f3656a9f4ffd58a4f69c1871fd749807e661420d9d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Personen.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40006527",
+      "hash": "sha256:ce5303973dd074540b3471e1ae40617c93b995706f74b64e8bb96a2b47956404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Personen.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40015690",
+      "hash": "sha256:5bf2d759d555f739653144694a92d4000ecffcd98df50bb43127d836f76868a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Personen.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "LKT40015691",
+      "hash": "sha256:e6b6ae20dd7d761463a85a29931d6d8bf9c20270ed43c2bd0d35ae4f969b9dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Verfahren.lean"
       ]
     }
   ]

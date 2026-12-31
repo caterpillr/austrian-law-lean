@@ -1,0 +1,18 @@
+digraph "Bild 3: Altersgrenze" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3: Altersgrenze"; labelloc=t; fontname="Helvetica";
+  "vor33" [label="Haben Sie dieses Studium\nvor Ihrem 33. Geburtstag\nbegonnen?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.altersgrenzeEingehalten", tooltip="Haben Sie dieses Studium vor Ihrem 33. Geburtstag begonnen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#dbe9f7"];
+  "grund" [label="Mehr als 4 Jahre selbst\nerhalten, Pflege eines\nKindes, Behinderung, oder\nMaster nach einem\nBachelor, der unter der\nGrenze begonnen wurde?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.grundgrenze", tooltip="Mehr als 4 Jahre selbst erhalten, Pflege eines Kindes, Behinderung, oder Master nach einem Bachelor, der unter der Grenze begonnen wurde?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#f2f2f2"];
+  "k-weiter4" [label="Weiter mit Bild 4a.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.studienerfolgNachgewiesen", tooltip="Weiter mit Bild 4a.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-grenze" [label="Offen: Die Grenze steigt\n(Selbsterhalt: je Jahr\nüber 4 ein Jahr, höchstens\n5; Kind, Behinderung,\nMaster: je 5). Rechnen Sie\nnach und fragen Sie.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.grundgrenze", tooltip="Offen: Die Grenze steigt (Selbsterhalt: je Jahr über 4 ein Jahr, höchstens 5; Kind, Behinderung, Master: je 5). Rechnen Sie nach und fragen Sie.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zu-alt" [label="Keine Studienbeihilfe: Das\nStudium wurde nach\nVollendung der\nAltersgrenze begonnen.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.altersgrenzeEingehalten", tooltip="Keine Studienbeihilfe: Das Studium wurde nach Vollendung der Altersgrenze begonnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-alter-offen" [label="Offen: Rechnen Sie das\nAlter beim Studienbeginn\nnach und fragen Sie bei\nder Stipendienstelle.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.altersgrenzeEingehalten", tooltip="Offen: Rechnen Sie das Alter beim Studienbeginn nach und fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "vor33" -> "k-weiter4" [label="ja"];
+  "vor33" -> "grund" [label="nein"];
+  "grund" -> "k-grenze" [label="ja"];
+  "grund" -> "k-zu-alt" [label="nein"];
+  "grund" -> "k-alter-offen" [label="unklar"];
+  "vor33" -> "k-alter-offen" [label="unklar"];
+}

@@ -7,7 +7,8 @@ import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, Mitteilungen nach § 109a EStG §§ 1, 2, 3 und 5 (NOR40282084, NOR40025334, NOR40074917, NOR40282085). Für § 4 Abs 4 Z 8 EStG gilt bis 31.12.2026 die Fassung vom 30.6.2026 (NOR40274822), ab dem ersten nach dem 31.12.2026 beginnenden Wirtschaftsjahr die Fassung vom 20.12.2026 (NOR40279886; § 124b Z 495).
+Fassung: RIS 30.12.2026, Mitteilungen nach § 109a EStG §§ 1, 2, 3 und 5 (NOR40282084, NOR40025334, NOR40074917, NOR40282085). Für § 4 Abs 4 Z 8 EStG gilt bis 31.12.2026 die Fassung vom 30.6.2026 (NOR40274822), ab dem ersten nach dem 31.12.2026 beginnenden Wirtschaftsjahr die Fassung vom 20.12.2026 (NOR40282693; § 124b Z 495).
+Zitate ohne Änderungsvermerk wurden am 20.12.2026 gelesen, damals: § 4 `NOR40279886`.
 
 § 4 Abs 4 Z 8 Satz 1 (Fassung 20.12.2026, Auszug): „Aufwendungen und Ausgaben für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl, Beleuchtung) eines in der Wohnung eingerichteten Arbeitsplatzes bis zu insgesamt 300 Euro (Höchstbetrag pro Kalenderjahr)“
 

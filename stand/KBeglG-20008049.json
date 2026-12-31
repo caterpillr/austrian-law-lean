@@ -1,0 +1,61 @@
+{
+  "gesetzesnummer": "20008049",
+  "indizes": [
+    "20/12 Urkunden"
+  ],
+  "normen": [
+    {
+      "kurz": "KBeglG",
+      "gesetzesnummer": "20008049",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40143251",
+      "hash": "sha256:2f6459b96897f589346350929408bc5e64a251f3c51a68dfba75a09ab50e51b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBeglG/Vermerke.lean"
+      ]
+    },
+    {
+      "kurz": "KBeglG",
+      "gesetzesnummer": "20008049",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40143252",
+      "hash": "sha256:a4a2edab4ab53a59e0211aa482e75478181b31e8c84c99ea9718c4c4040ba36e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBeglG/Vermerke.lean"
+      ]
+    },
+    {
+      "kurz": "KBeglG",
+      "gesetzesnummer": "20008049",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40143253",
+      "hash": "sha256:be97d3fc2f576f2a39856310a46349f21c451d1102562955a85c9b79d91e84ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBeglG/Vermerke.lean"
+      ]
+    },
+    {
+      "kurz": "KBeglG",
+      "gesetzesnummer": "20008049",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40143258",
+      "hash": "sha256:4f4a2f33971c41e5790c219a0828f702e8220db4338d87e32086f945700c675e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBeglG/Vermerke.lean"
+      ],
+      "notiz": "Inkrafttreten 1. 1. 2013; Verordnung von 1984 außer Kraft"
+    }
+  ]
+}

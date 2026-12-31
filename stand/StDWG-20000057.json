@@ -1,0 +1,121 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000057",
+  "indizes": [
+    "0020 Auskunft, Informationsweiterverwendung"
+  ],
+  "normen": [
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40028891",
+      "hash": "sha256:b8eb72043c89c2c4b420cb327e6099543798399767bb840b1831526ececcea8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40028894",
+      "hash": "sha256:ca9d0d7d2b19680c198b9ca49a4ca2ed6273ebc26d261ad959fccf25a7a4d8af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40028897",
+      "hash": "sha256:b0a5bcb5947265ae4162fb0b65368c7177f5db19c15edd764f62e1d3735a11ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40028898",
+      "hash": "sha256:6362b344bb288fc2d3d89b7644b7836e86176bde2a72fc864010baad6e5b97ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40028899",
+      "hash": "sha256:bbf33ad76f69d68c271769dfb0b087a2688fa579726e85f2354e235f51bb0a32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40011193",
+      "hash": "sha256:41bb930578c288eb481449298521ed2c39626254826c34597810132b030672df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LST40018727",
+      "hash": "sha256:29169a2df3622b480d20e53a2af266a3d5f04f6f3961c95381c5502debf40010",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "gesetzesnummer": "20000057",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LST40028905",
+      "hash": "sha256:df35cae1f31f1fa6c49158636a09fddf9c99fb6f6d0df2986d5a3c3ff3cbd778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    }
+  ]
+}

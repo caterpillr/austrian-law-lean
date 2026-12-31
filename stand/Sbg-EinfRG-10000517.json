@@ -1,0 +1,234 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000517",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12005976",
+      "hash": "sha256:149c9b30c8873d92e008333686ccb1cdeef26915aef81e91e506edbc23d13570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40008759",
+      "hash": "sha256:c21bcadc0b98f875a1fe213cce2fbbf1180c0d30b6777ef76d939027bbf864de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40003532",
+      "hash": "sha256:bb2469f6b05d49619b69b36c4ec60fbe47f47f4bf92b09553da3afbca372cd94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40021542",
+      "hash": "sha256:8f73494103ec42a2c9cf20c77cf6e68ca629ab91c7d153968862f9e6508ba86f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40003536",
+      "hash": "sha256:e422300d07e3cfa6c2781c8f9ee9be1f9d850ca8f434b22dc4c769fb0de5d74c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40003538",
+      "hash": "sha256:78f09c89a8ece1b6330de714585f42e3db819d9b1067a16b809af9835a2300ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40008767",
+      "hash": "sha256:04d9bfefe0a96868b986a1238000f9b02c7e5f488ccb4efb5efbde7095e2efdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40008769",
+      "hash": "sha256:71f543f1502e5cf35ac62e921c49aad5d72b1eae6d336966d16b6c6a25a5e7ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB12006005",
+      "hash": "sha256:120e3e05333965d015f29d5ecda96119cf0d9b59d1b1d9ab59bff89d3e50aca4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40008770",
+      "hash": "sha256:46e492eabf1f55b28f06890e24f9ed8bb0ae43dc6b035ed0b38026c82ed96f2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40008772",
+      "hash": "sha256:e9560c7409989eb29a96caadfe2cd3eb8c17f766ee4b316a655cc9916e818826",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40008773",
+      "hash": "sha256:ede873375cc4b3882b2731cc123338abaade6a1c4877219a44f57fdcd181c165",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LSB12006019",
+      "hash": "sha256:c76d7de9597ea80b3a50f76683810f838bbb381533af1cdaff43af605b260ceb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LSB40008777",
+      "hash": "sha256:53bec1db8177e736d2fd4bc3efaaa9c0152d7d0d9d73acdc41befa280c82c9d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. EinfRG",
+      "gesetzesnummer": "10000517",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LSB40008778",
+      "hash": "sha256:d4fcaa48bae0f35096495438b428566960b2c9a36ed17c3c963f809e16b3aa8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "ausser_kraft": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSERG/Aenderungen.lean"
+      ]
+    }
+  ]
+}

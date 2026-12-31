@@ -14,7 +14,7 @@ Bürgerinnen und Bürger ab.
 
 **Offenes Recht will Gesetze verbessern, dieses Projekt will sie anwenden:** Verträge prüfen, Fälle lösen, Fragen beantworten.
 
-Stand 15. 12. 2026, beide Projekte wachsen täglich:
+Stand 15. 12. 2026 (Zahlen zu den Befunden unten: 28. 12. 2026), beide Projekte wachsen täglich:
 
 | | Offenes Recht | dieses Projekt |
 |---|---|---|
@@ -33,8 +33,11 @@ steht im Repository.
 
 ## Was wir voneinander lernen
 
-Die ersten 15 Funde von Offenes Recht, alles mehrdeutige Stellen, haben wir einzeln an Rechtsprechung und Materialien geprüft.
-Zwei hat der OGH schon geklärt (§ 50 Abs 2 StGB, § 413 ABGB). Die Ergebnisse stehen unter [Befunde](befunde.md).
+Offenes Recht führte am 28. 12. 2026 (abgerufen an diesem Tag) 33 Befunde: nach ihrer Übersicht 26 Mehrdeutigkeiten und 7 tote Verweise. Wir haben alle einzeln geprüft und führen 24 als Mehrdeutigkeit und 9 als Verweis ins Leere.
+Die ersten 15, alles mehrdeutige Stellen, haben wir an Rechtsprechung und Materialien geprüft. Zwei hat der OGH schon geklärt (§ 50 Abs 2 StGB, § 413 ABGB).
+Befund 16 bis 33 betreffen das Einkommensteuergesetz; dort bestätigen wir die meisten, zwei sehen wir nur teilweise (§ 11 und § 33a). Die Ergebnisse stehen unter [Befunde](befunde.md).
+
+Nach ihrer Übersicht vom 28. 12. 2026 sind von 158 962 codierten Paragraphen 3 914 als „Regel je Absatz“ erfasst, 19 486 „teilweise“, 17 772 „nur Etikett“, 96 512 „leere Hülle“ und 21 278 „keine Regel im Text“.
 Übernommen haben wir die Idee, Arten von Befunden einheitlich festzuhalten.
 
 [← Verwandte Projekte](verwandte.md)

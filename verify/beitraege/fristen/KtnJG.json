@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/KtnJG.lean",
+ "ab_wann": {"kundmachungGemeindeamt": "Kundmachung beim Gemeindeamt", "vertragsabschluss": "Vertragsabschluss", "erteilungGenehmigung": "Genehmigung der Verpachtung", "rueckwaertsPachtende": "rückwärts vom Ende des Pachtjahres"},
+ "zeilen": [{"summe": "9c092fdec6", "id": "jagdEinwendungen"}, {"summe": "89fd84baec", "id": "jagdAbrechnung"}, {"summe": "1c8d82061d", "id": "jagdPachtvertrag"}, {"summe": "7176ac2857", "id": "jagdKaution"}, {"summe": "78335ec543", "id": "jagdKuendigung"}]}

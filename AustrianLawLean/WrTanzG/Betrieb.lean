@@ -75,10 +75,10 @@ modellierten Stellen gefunden; die Modelle sind aus dem Wortlaut gebildet.
 
 ## Nicht modelliert
 
-§ 1 (Geltungsbereich; künstlerische Tänze und die Pflege traditioneller Volkstänze sind ausgenommen), § 12 Abs 1 (Erlöschensgründe),
-§ 12 Abs 2 Z 4 und 5 als eigene Entziehungsprüfung (nur als Grund für Abs 4 und 5 geführt), § 2 Abs 2 und 3 (Umfang der Befugnis, Anwesenheitspflicht), § 5 Abs 2 bis 4 (Tanzlehrprüfung, Nachsicht, Anhörungen), § 6 (Prüfungskommission),
-§ 8 (Inhalt der Anzeige), § 10 Abs 3 Satz 2 und 3 (Unterlagen, Stellungnahme) und Abs 4, § 11 (Standortverlegung; nur die Frist des Abs 3), § 14 Abs 1, 3 bis 5 und Abs 2 außer der Frist, §§ 15, 15a, §§ 16 bis 20,
-§§ 21, 22, 24 bis 26 (Anerkennung im Einzelnen, Sprachkenntnisse), §§ 27, 28, § 29 Abs 1 und 2 im Wortlaut der Tatbestände, § 30 (Daten).
+§ 1 (Geltungsbereich; künstlerische Tänze und die Pflege traditioneller Volkstänze sind ausgenommen), § 2 Abs 2 und 3 (Umfang der Befugnis,
+Anwesenheitspflicht), § 5 Abs 2 (Tanzlehrprüfung), § 8 außer Abs 4 (Inhalt der Anzeige), § 10 Abs 3 Satz 2 und 3 (Unterlagen, Stellungnahme),
+§ 15a, § 16, § 19, §§ 26 bis 28, § 30 (Daten). Weitere Stellen (§§ 5, 6, 8, 10 bis 12, 14, 15, 17, 18, 20 bis 22, 24, 25, 29) stehen in
+`WrTanzG.Erloeschen` und `WrTanzG.Anerkennung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

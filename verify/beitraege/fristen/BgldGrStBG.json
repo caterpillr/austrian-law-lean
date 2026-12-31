@@ -1,0 +1,12 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/BgldGrStBG.lean",
+ "ab_wann": {
+  "erlassungBescheid": "Ausstellung des Einheitswert- und Grundsteuermessbescheids"
+ },
+ "zeilen": [
+  {
+   "summe": "3a513857a0",
+   "id": "grundsteuerAntrag"
+  }
+ ]
+}

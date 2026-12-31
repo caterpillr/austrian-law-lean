@@ -1,0 +1,2 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Österreich: Auskunft und Einsicht in der Musiktherapie.** Die gesetzliche Vertretung bekommt Auskünfte über die Behandlung nur, soweit das Vertrauensverhältnis zur behandelten Person nicht gefährdet wird. Für die Einsicht in die Dokumentation, die ihr erforderlichenfalls zusteht, nennt das Gesetz diese Einschränkung nicht (§ 30 Abs 2 und § 31 Abs 2 MusThG).

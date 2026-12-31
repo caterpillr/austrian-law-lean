@@ -1,0 +1,25 @@
+digraph "Schaden durch etwas aus einer Wohnung.\nDer Inhaber ist derjenige, aus dessen Räumen es kam." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schaden durch etwas aus einer Wohnung.\nDer Inhaber ist derjenige, aus dessen Räumen es kam."; labelloc=t; fontname="Helvetica";
+  "wurf" [label="Wurde etwas geworfen\noder gegossen (auch:\nWasser floss aus)?", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Wurde etwas geworfen oder gegossen (auch: Wasser floss aus)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#dbe9f7"];
+  "wasser" [label="War es Wasser, das aus\nder Wohnung geflossen\nist?", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="War es Wasser, das aus der Wohnung geflossen ist?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#f2f2f2"];
+  "mass" [label="Beweist der Inhaber,\ndass er alle nötigen\nMaßnahmen getroffen\nhatte?", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Beweist der Inhaber, dass er alle nötigen Maßnahmen getroffen hatte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#f2f2f2"];
+  "herab" [label="Ist etwas\nherabgefallen, das\ngefährlich aufgehängt\noder hingestellt war?", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Ist etwas herabgefallen, das gefährlich aufgehängt oder hingestellt war?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#f2f2f2"];
+  "wo-frei" [label="Nach den Gerichten\nhaftet er dann so\nnicht (im\nGesetzestext steht\ndas nicht). Andere\nSchuldige, etwa\nInstallateure,\nbleiben (Bild 2).", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Nach den Gerichten haftet er dann so nicht (im Gesetzestext steht das nicht). Andere Schuldige, etwa Installateure, bleiben (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#d0d0d0", peripheries=2];
+  "wo-haftet" [label="Der Inhaber der\nWohnung oder des\nRaums haftet, auch\nohne Verschulden.\nFotos, Zeugen,\nRechnungen; seine\nHaushaltsversicherung\nmelden. Bei Rohrbruch\nist das nicht sicher:\nberaten.", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Der Inhaber der Wohnung oder des Raums haftet, auch ohne Verschulden. Fotos, Zeugen, Rechnungen; seine Haushaltsversicherung melden. Bei Rohrbruch ist das nicht sicher: beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#d0d0d0", peripheries=2];
+  "wo-offen" [label="Offen: Fotos und\nZeugen sichern,\nInhaber und seine\nVersicherung\nanschreiben, beraten.", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Offen: Fotos und Zeugen sichern, Inhaber und seine Versicherung anschreiben, beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#d0d0d0", peripheries=2];
+  "wo-sache" [label="Der Inhaber haftet\nfür die gefährlich\naufgehängte oder\ngestellte Sache.\nVersicherung melden,\nFotos und Zeugen\nsichern.", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Der Inhaber haftet für die gefährlich aufgehängte oder gestellte Sache. Versicherung melden, Fotos und Zeugen sichern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#d0d0d0", peripheries=2];
+  "wo-kein" [label="Die Haftung des\nInhabers passt nicht.\nVerschulden (Bild 2),\nGebäude (Bild 8) und\nVerträge prüfen.", URL="docs/AustrianLawLean/ABGB/WohnungBaumHaftung.html#AustrianLawLean.ABGB.WohnungBaumHaftung.haftet1318", tooltip="Die Haftung des Inhabers passt nicht. Verschulden (Bild 2), Gebäude (Bild 8) und Verträge prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019061/NOR12019061.html", fillcolor="#d0d0d0", peripheries=2];
+  "wurf" -> "wasser" [label="ja"];
+  "wasser" -> "mass" [label="ja"];
+  "mass" -> "wo-frei" [label="ja"];
+  "mass" -> "wo-haftet" [label="nein"];
+  "mass" -> "wo-offen" [label="unklar"];
+  "wasser" -> "wo-haftet" [label="nein"];
+  "wurf" -> "herab" [label="nein"];
+  "herab" -> "wo-sache" [label="ja"];
+  "herab" -> "wo-kein" [label="nein"];
+  "herab" -> "wo-offen" [label="unklar"];
+}

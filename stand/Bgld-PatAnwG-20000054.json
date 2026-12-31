@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000054",
+  "indizes": [
+    "9445 Patientenanwaltschaft, Patientenentschädigung, Pflegeanwaltschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld PatAnwG",
+      "gesetzesnummer": "20000054",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6g",
+      "dokumentnummer": "LBG40028445",
+      "hash": "sha256:f991f2c2ccbdc5fa35a1c099eff5ba9240106ed3db803a261c9d0c14da4ebd30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldPatAnwG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld PatAnwG",
+      "gesetzesnummer": "20000054",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6i",
+      "dokumentnummer": "LBG40028447",
+      "hash": "sha256:5885dd662d320c15127593edfa195c5baac9b744b1f12535b985c3c5a96fec82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldPatAnwG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld PatAnwG",
+      "gesetzesnummer": "20000054",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40028501",
+      "hash": "sha256:db4004ab9bd5243d066450b3b498e8c8160066ebe11e50ed854d8008e44de6a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldPatAnwG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+## Gericht
+
+| Freigesprochen oder das Verfahren nach der Anklage eingestellt (nicht bei bloßer Privatanklage): Beitrag zu den Kosten Ihrer Verteidigung beantragen (Österreich) | 3 Jahre | Verständigung von der Entscheidung, Verfügung oder Einstellung | nicht sicher, früher handeln | Der Anspruch ist verloren | [§ 393a StPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283411/NOR40283411.html) · [Modell](AustrianLawLean/StPO/BeitragKostenAngeklagter.lean) |
+| Ermittlungsverfahren gegen Sie eingestellt (§ 108 oder § 190 StPO): Beitrag zu den Kosten Ihrer Verteidigung bei der Staatsanwaltschaft beantragen (Österreich) | 3 Jahre | Verständigung von der Entscheidung, Verfügung oder Einstellung | nicht sicher, früher handeln | Der Anspruch ist verloren | [§ 196a StPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279862/NOR40279862.html) · [Modell](AustrianLawLean/StPO/BeitragKostenVerteidigung.lean) |

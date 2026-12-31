@@ -39,11 +39,9 @@ const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(
 <Seite titel={g.name} aktuell="gesetze/gruppen.html" seite={g.pfad}>
 <p class="quelle"><a href={ziel('gesetze/gruppen.html')}>← Alle Gruppen</a> · <a href={ziel('gesetze.html#sachgebiete')}>Sachgebiete</a></p>
 <h1 id={anker(g.name)}>{g.name}</h1>
-<p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
 <p>{g.beschreibung}</p>
 <p class="kennzahl"><b>{wort(g.n)}</b> mit zusammen {zahl(g.dokumente)} Bestimmungen (Stand {datum(g.stand)}), {g.dokumente_modell > 0 ? <>davon {zahl(g.dokumente_modell)} erfasst</> : 'noch keine davon erfasst'}.</p>
-{g.rechtsgrundlagen.length > 0 && <><p><b>Rechtsgrundlagen:</b></p>
-<ul>{g.rechtsgrundlagen.map((r) => <li><a class="ris" href={r.href}>{r.titel}</a></li>)}</ul></>}
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft (<a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</p>
 {g.karte && <>
 <h2 id="karte">Karte</h2>
 <p class="karte-hinweis">{strassen ? <>Je Punkt eine Gemeinde, die in einer Verordnung vorkommt, <b>nicht der Verlauf der Straßen</b>. Ob die Straße heute noch so verläuft, sagt die Karte nicht. </>
@@ -71,4 +69,6 @@ const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(
 <div class="table-wrap"><table class="gruppe sortierbar"><thead><tr><th data-filter="text">Titel</th>{g.spalte_art && <th data-filter="wahl">{g.spalte_art}</th>}{mitOrt && <th data-filter="text">{notare ? 'Ort' : 'Gemeinde'}</th><th data-filter="wahl">Bundesland</th>}{mehrereKreise && <th data-filter="wahl">Rechtskreis</th>}{mehrereTypen && <th data-filter="wahl">Typ</th>}<th data-art="zahl" data-filter="zahl" data-einheit="Bestimmungen">Bestimmungen</th>{g.im_modell > 0 && <th data-art="zahl" data-filter="zahl" data-einheit="Bestimmungen">Erfasst</th>}</tr></thead><tbody>{g.zeilen.map((z, i) =>
 <tr id={`z${i}`}><td><a class="ris" href={z.href}>{z.titel}{z.gekuerzt && ' …'}</a></td>{g.spalte_art && <td>{z.art}</td>}{mitOrt && <><td>{z.orte.length ? z.orte.map((o, k) => <>{k > 0 && ', '}{o.hinweis ? <span title={o.hinweis}>{ortText(o)}</span> : ortText(o)}</>) : '–'}</td><td>{[...new Set(z.orte.map((o) => o.land ?? 'nicht zugeordnet'))].join(', ') || 'nicht zugeordnet'}</td></>}{mehrereKreise && <td>{z.kreis}</td>}{mehrereTypen && <td>{z.typ}</td>}<td class="zahl" data-wert={z.dokumente}>{z.dokumente}</td>{g.im_modell > 0 && <td class="zahl" data-wert={z.x}>{z.modell ? `${z.x} von ${z.dokumente}` : 'nein'}</td>}</tr>
 )}</tbody></table></div>
+{g.rechtsgrundlagen.length > 0 && <><h2 id="rechtsgrundlagen">Rechtsgrundlagen</h2>
+<ul>{g.rechtsgrundlagen.map((r) => <li><a class="ris" href={r.href}>{r.titel}</a></li>)}</ul></>}
 </Seite>

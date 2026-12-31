@@ -13,11 +13,12 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Bundesabgabenord
 Eine Abfrage der AbgEO mit `--datum 2027-06-01` liefert dieselbe Liste von Bestimmungen und
 Dokumentnummern wie die Abfrage vom 10. Dezember 2026; `ris.py aenderungen` meldet keine kundgemachte Änderung der AbgEO
 ab 2027. **Künftige Fassung der BAO:** Für § 227 BAO gibt es ab 1. Jänner 2027 eine neue Dokumentnummer (`NOR40274686`,
-Fassung bis 31. Dezember 2026: `NOR40246311`); der Textvergleich beider Fassungen zeigt nur eine Änderung in Abs 4 lit a
-(der Verweis „§ 98 Abs. 2“ wird „§ 99 Abs. 3“, BGBl. I Nr. 97/2025, Art. 13 Z 21; in Kraft ab 1. Jänner 2027 nach § 323 Abs 88
-BAO). Abs 2 (Mahnfrist, Zustellungsvermutung), den dieses Modul rechnet, ist unverändert. Den Verweis in Abs 4 lit a bildet
-das Modul in beiden Fassungen ab (`verweisLitA`); er zeigt ab 2027 auf eine andere Regel als bisher (Issue #388, siehe
-„Spannungen“). Die Abfrage mit `--datum 2028-01-01` liefert für § 227 weiter `NOR40274686`. Für § 229 und § 230 BAO (und
+Fassung bis 31. Dezember 2026: `NOR40246311`). BGBl. I Nr. 97/2025 (Art. 13 Z 21 und 22) hatte in § 227 Abs 4 lit a und § 228
+den Verweis „§ 98 Abs. 2“ durch „§ 99 Abs. 3“ ersetzt; das ging auf die Zustellung bei der Vorsteuererstattung. BGBl. I Nr. 129/2026
+(Art 13 Z 16 und 17, § 323 Abs 93 BAO) ersetzt diesen Verweis noch vor dem Inkrafttreten durch „§ 99 Abs. 4 bzw. § 99b“; die
+RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht. Abs 2 (Mahnfrist, Zustellungsvermutung), den dieses Modul rechnet,
+ist unverändert. Den Verweis bildet das Modul in beiden Fassungen ab (`verweisLitA`). Ebenso ersetzt Art 13 Z 18 in § 230 Abs 3
+den Verweis auf „§ 212 Abs. 2 zweiter Satz“ durch „dritter Satz“. Die Abfrage mit `--datum 2028-01-01` liefert für § 227 weiter `NOR40274686`. Für § 229 und § 230 BAO (und
 § 108 BAO) gibt es keine künftige Fassung.
 
 Die AbgEO regelt, wie die Abgabenbehörde fällige Abgaben zwangsweise einbringt. Dieses Modul zeigt die Weichen davor:
@@ -48,9 +49,8 @@ Zitate:
   sollte, spätestens eine Woche vor dem Ablauf einer gesetzlich zustehenden oder durch Bescheid zuerkannten Zahlungsfrist eine
   Verständigung (Buchungsmitteilung, Lastschriftanzeige) zugesendet wurde, die ihn über Art, Höhe und Zeitpunkt der
   Zahlungsverpflichtung unterrichtet oder der Abgabepflichtige auf elektronischem Wege (§ 98 Abs. 2) davon in Kenntnis gesetzt
-  wurde, dass auf dem Abgabenkonto Buchungen erfolgt sind;“ Fassung ab 1. Jänner 2027 (`NOR40274686`) gleich, nur „auf
-  elektronischem Wege (§ 99 Abs. 3)“. § 228 Satz 2 BAO verweist ab 2027 ebenso auf „(§ 99 Abs. 3)“ (`NOR40274687`, bis 31. Dezember
-  2026 „(§ 98 Abs. 2)“, `NOR40145079`; BGBl. I Nr. 97/2025, Art. 13 Z 22).
+  wurde, dass auf dem Abgabenkonto Buchungen erfolgt sind;“ Fassung ab 1. Jänner 2027 (BGBl. I Nr. 129/2026, Art 13 Z 16) gleich, nur „auf
+  elektronischem Wege (§ 99 Abs. 4 bzw. § 99b)“; § 228 Satz 2 BAO verweist ab 2027 ebenso (Z 17).
 * **§ 98 Abs 2 Satz 1 BAO** (Fassung bis 31. Dezember 2026, `NOR40269939`; Abs 2 entfällt ab 1. Jänner 2027): „Elektronisch
   zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich des Empfängers gelangt sind.“
 * **§ 99 Abs 3 und Abs 4 Satz 1 BAO** in der Fassung BGBl. I Nr. 97/2025, Art. 13 Z 14 (ab 1. Jänner 2027, `NOR40274642`; im RIS
@@ -119,31 +119,6 @@ gibt es bei den abgefragten Normen keinen Rechtssatz, der den Verfahrensweg betr
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Das Modell setzt die Hemmung des Abs 6 ab dem Tag des Antrags an
 (`aussetzungBeantragt`).
 
-## Spannungen
-
-### Ab 2027 verweist § 227 Abs 4 lit a BAO auf die Zustellung bei der Vorsteuererstattung, die Zustellregel steht nach den Materialien in § 99 Abs 4
-**Art:** Materialien
-
-**Wortlaut:** § 227 Abs 4 lit a BAO ab 1. Jänner 2027: „oder der Abgabepflichtige auf elektronischem Wege (§ 99 Abs. 3) davon in
-Kenntnis gesetzt wurde, dass auf dem Abgabenkonto Buchungen erfolgt sind“ (`NOR40274686`; bis 31. Dezember 2026 „(§ 98 Abs. 2)“,
-`NOR40246311`). § 99 Abs 3 BAO in der Fassung BGBl. I Nr. 97/2025 regelt „Zustellungen im Zusammenhang mit der Erstattung von
-Vorsteuerbeträgen in einem anderen Mitgliedstaat gemäß § 21 Abs. 11 UStG 1994“; der Satz „Elektronisch zugestellte Dokumente gelten
-als zugestellt, sobald sie in den elektronischen Verfügungsbereich des Empfängers gelangt sind“ (bis 2026 § 98 Abs 2) steht ab 2027
-in § 99 Abs 4. Derselbe Verweis steht ab 2027 in § 228 Satz 2 BAO (BGBl. I Nr. 97/2025, Art. 13 Z 22).
-
-**Materialien:** ErläutRV 294 BlgNR XXVIII. GP (Abgabenänderungsgesetz 2025), zu Art. 13 „Zu Z 10, 11 bis 15, 21, 22 und 30“,
-S. 46 f.: „Zudem wird der Inhalt des bisherigen § 98 Abs. 2 in § 99 übernommen.“ In der Liste der Entsprechungen: „– § 99 Abs. 3
-entspricht dem bisherigen § 1 Abs. 4 FOnErklV“ und „– § 99 Abs. 4 entspricht dem bisherigen § 98 Abs. 2“. Zu § 227 Abs 4 lit a und
-§ 228 sagen die Erläuterungen nur, dass sie zu dieser Gruppe von Änderungen gehören. Der Verweis „(§ 99 Abs. 3)“ steht schon so in der
-Regierungsvorlage (294 BlgNR XXVIII. GP, Art. 13 Z 21 und 22) und unverändert im BGBl. Eine Berichtigung wurde im RIS nicht gefunden
-(§ 227 mit `--datum 2028-01-01`: weiter `NOR40274686`; BAO zuletzt geändert durch BGBl. I Nr. 62/2026; `ris.py aenderungen` seit
-24. Mai 2026 ohne weitere Änderung der BAO).
-
-**Modell:** `verweisLitA` gibt den Klammerausdruck beider Fassungen wieder, `stelleZustellregel` die Stelle der Zustellregel nach
-den Materialien. `verweis_lit_a_spannung` zeigt: bis 2026 fallen beide zusammen, ab 2027 nicht. Ob der Verweis ab 2027 als Verweis auf
-§ 99 Abs 4 zu lesen ist, entscheidet das Modell nicht; die Fälle, in denen keine Mahnung nötig ist, gibt weiter der Aufrufer an
-(`Mahnung.nichtErforderlich`).
-
 ## Befunde
 
 * **Nur bei Sachen und Geldforderungen kann die Abgabenbehörde selbst vollstrecken (`weg_beweglich`,
@@ -162,10 +137,8 @@ den Materialien. `verweis_lit_a_spannung` zeigt: bis 2026 fallen beide zusammen,
   aufschiebenden Wirkung (Ermessen der Behörde, Abs 4, Parameter) hemmt.
 * **Mahnfrist:** Die Mahnfrist läuft zwei Wochen ab der vermuteten Zustellung, das ist der dritte Tag nach der Aufgabe zur
   Post (`mahnfrist_beispiele`); am Endtag ist sie noch offen, am Tag danach abgelaufen (`mahnfrist_grenze`).
-* **Der Verweis in § 227 Abs 4 lit a wechselt am 1. Jänner 2027 die Regel (`verweis_lit_a_spannung`, `fassung_lit_a_grenze`):** Bis
-  31. Dezember 2026 verweist lit a auf § 98 Abs 2, die Stelle der Zustellregel für elektronisch zugestellte Dokumente; ab 1. Jänner
-  2027 auf § 99 Abs 3, der die Zustellung bei der Vorsteuererstattung in einem anderen Mitgliedstaat regelt, während die Zustellregel
-  nach den Materialien in § 99 Abs 4 steht (ausgewiesen: Vergleich zweier Tabellen, siehe „Spannungen“).
+* **Auch ab 2027 verweist § 227 Abs 4 lit a auf die Zustellregel (`verweis_lit_a_trifft_zustellregel`, `fassung_lit_a_grenze`):** Bis
+  31. Dezember 2026 § 98 Abs 2 BAO, ab 1. Jänner 2027 § 99 Abs 4 und § 99b.
 
 ## Annahmen und Lesarten
 
@@ -208,7 +181,7 @@ den Materialien. `verweis_lit_a_spannung` zeigt: bis 2026 fallen beide zusammen,
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4 AbgEO; §§ 227 bis 230 BAO, § 227 Abs 4 lit a mit §§ 98, 99 BAO (Vollstreckungsweg je Art der Forderung, Rückstandsausweis als Titel, Mahnfrist, Verweis auf die elektronische Zustellung bis 2026 und ab 2027, Hemmung der Einbringung und Vollstreckungsbescheid) | `weg_beweglich`, `weg_liegenschaft`, `weg_gerichtlich_oder_beide`, `ausweis_beispiele`, `tauglich_gdw`, `mahnfrist_beispiele`, `mahnfrist_grenze`, `fassung_lit_a_grenze`, `verweis_lit_a_spannung`, `ohne_vollstreckbarkeit_nie`, `wiederaufgelebt_ohne_abs4`
+-- Modultabelle: §§ 3, 4 AbgEO; §§ 227 bis 230 BAO, § 227 Abs 4 lit a mit §§ 98, 99 BAO (Vollstreckungsweg je Art der Forderung, Rückstandsausweis als Titel, Mahnfrist, Verweis auf die elektronische Zustellung bis 2026 und ab 2027, Hemmung der Einbringung und Vollstreckungsbescheid) | `weg_beweglich`, `weg_liegenschaft`, `weg_gerichtlich_oder_beide`, `ausweis_beispiele`, `tauglich_gdw`, `mahnfrist_beispiele`, `mahnfrist_grenze`, `fassung_lit_a_grenze`, `verweis_lit_a_trifft_zustellregel`, `ohne_vollstreckbarkeit_nie`, `wiederaufgelebt_ohne_abs4`
 
 namespace AustrianLawLean.AbgEO.Vollstreckbarkeit
 
@@ -398,10 +371,10 @@ theorem mahnfrist_grenze :
     mahnfristAbgelaufen kalender2026 ⟨2026, 12, 4⟩ (tagNr 2026 12 22) = true := by
   decide
 
-/-! ## Verweis in § 227 Abs 4 lit a BAO: Fassung bis 2026 und ab 2027 (Issue #388) -/
+/-! ## Verweis in § 227 Abs 4 lit a BAO: Fassung bis 2026 und ab 2027 -/
 
-/-- Die Fassung des § 227 Abs 4 lit a BAO: bis 31. Dezember 2026 (`NOR40246311`) oder ab 1. Jänner 2027 (`NOR40274686`,
-    BGBl. I Nr. 97/2025, Art. 13 Z 21, Inkrafttreten nach § 323 Abs 88 BAO). -/
+/-- Die Fassung des § 227 Abs 4 lit a BAO: bis 31. Dezember 2026 (`NOR40246311`) oder ab 1. Jänner 2027 (BGBl. I Nr. 97/2025,
+    Art. 13 Z 21, in der Fassung BGBl. I Nr. 129/2026, Art 13 Z 16; § 323 Abs 88 und 93 BAO). -/
 inductive FassungLitA where
   | bis2026
   | ab2027
@@ -410,39 +383,35 @@ inductive FassungLitA where
 /-- Welche Fassung des § 227 Abs 4 lit a BAO an einem Tag gilt: ab dem 1. Jänner 2027 die neue (§ 323 Abs 88 BAO). -/
 def fassungLitA (t : Tag) : FassungLitA := if t < tagNr 2027 1 1 then .bis2026 else .ab2027
 
-/-- Eine Stelle der BAO: Paragraph und Absatz. -/
-structure Stelle where
-  paragraf : Nat
-  absatz : Nat
+/-- Eine Stelle der BAO, auf die verwiesen wird. -/
+inductive Stelle where
+  | p98abs2
+  | p99abs4
+  | p99b
   deriving DecidableEq, Repr
 
-/-- § 227 Abs 4 lit a BAO, Klammerausdruck nach „auf elektronischem Wege“: bis 2026 „(§ 98 Abs. 2)“, ab 2027 „(§ 99 Abs. 3)“
-    (BGBl. I Nr. 97/2025, Art. 13 Z 21). Ausgewiesen: gibt den Wortlaut beider Fassungen wieder. -/
-def verweisLitA : FassungLitA → Stelle
-  | .bis2026 => ⟨98, 2⟩
-  | .ab2027 => ⟨99, 3⟩
+/-- § 227 Abs 4 lit a BAO, Klammerausdruck nach „auf elektronischem Wege“: bis 2026 „(§ 98 Abs. 2)“, ab 2027
+    „(§ 99 Abs. 4 bzw. § 99b)“ (BGBl. I Nr. 129/2026, Art 13 Z 16). Ausgewiesen: gibt den Wortlaut beider Fassungen wieder. -/
+def verweisLitA : FassungLitA → List Stelle
+  | .bis2026 => [.p98abs2]
+  | .ab2027 => [.p99abs4, .p99b]
 
-/-- Die Stelle der Regel „Elektronisch zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen
-    Verfügungsbereich des Empfängers gelangt sind“: bis 2026 § 98 Abs 2 BAO, ab 2027 § 99 Abs 4 BAO (BGBl. I Nr. 97/2025,
-    Art. 13 Z 14; ErläutRV 294 BlgNR XXVIII. GP, S. 47: „§ 99 Abs. 4 entspricht dem bisherigen § 98 Abs. 2“). -/
-def stelleZustellregel : FassungLitA → Stelle
-  | .bis2026 => ⟨98, 2⟩
-  | .ab2027 => ⟨99, 4⟩
+/-- Die Stellen der Regel, wann elektronisch zugestellte Dokumente als zugestellt gelten: bis 2026 § 98 Abs 2 BAO, ab 2027
+    § 99 Abs 4 und bei unentgeltlicher Vertretung § 99b (BGBl. I Nr. 97/2025 und 129/2026). -/
+def stelleZustellregel : FassungLitA → List Stelle
+  | .bis2026 => [.p98abs2]
+  | .ab2027 => [.p99abs4, .p99b]
 
-/-- Stichtag des Fassungswechsels, beidseitig an der Grenze: Am 31. Dezember 2026 gilt die alte Fassung mit „(§ 98 Abs. 2)“, am
-    1. Jänner 2027 die neue mit „(§ 99 Abs. 3)“. -/
+/-- Stichtag des Fassungswechsels, beidseitig an der Grenze. -/
 theorem fassung_lit_a_grenze :
     fassungLitA (tagNr 2026 12 31) = .bis2026 ∧ fassungLitA (tagNr 2027 1 1) = .ab2027 ∧
-    verweisLitA (fassungLitA (tagNr 2026 12 31)) = ⟨98, 2⟩ ∧
-    verweisLitA (fassungLitA (tagNr 2027 1 1)) = ⟨99, 3⟩ := by
+    verweisLitA (fassungLitA (tagNr 2026 12 31)) = [.p98abs2] ∧
+    verweisLitA (fassungLitA (tagNr 2027 1 1)) = [.p99abs4, .p99b] := by
   decide
 
-/-- Spannung zu Issue #388 (siehe Kopf): Bis 2026 verweist lit a genau auf die Stelle der Zustellregel; ab 2027 verweist der
-    Wortlaut auf § 99 Abs 3 (Zustellung bei der Vorsteuererstattung), die Zustellregel steht nach den Materialien in § 99 Abs 4.
-    Ausgewiesen: Vergleich der beiden Tabellen `verweisLitA` und `stelleZustellregel`. -/
-theorem verweis_lit_a_spannung :
-    verweisLitA .bis2026 = stelleZustellregel .bis2026 ∧
-    verweisLitA .ab2027 ≠ stelleZustellregel .ab2027 := by
+/-- In beiden Fassungen verweist lit a genau auf die Zustellregel (ausgewiesen: Vergleich der beiden Tabellen). -/
+theorem verweis_lit_a_trifft_zustellregel :
+    verweisLitA .bis2026 = stelleZustellregel .bis2026 ∧ verweisLitA .ab2027 = stelleZustellregel .ab2027 := by
   decide
 
 /-! ## Hemmung der Einbringung (§ 230 BAO) -/

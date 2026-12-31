@@ -6,7 +6,7 @@ import AustrianLawLean.TourismusAbg.Tourismusbeitrag
 # Fragen: Tourismusabgaben der Länder
 
 Beispielfragen an die Module von AP 125 (Nächtigungsabgaben der neun Länder, Tourismusbeiträge und Pflichtbeiträge der Unternehmen).
-Die Antworten gelten im Modell (siehe Dateikopf der Module; die Altersgrenzen „bis zum vollendeten N. Lebensjahr“ sind Lesarten, die Beträge sind Grundbeträge im Gesetz, geltende Werte nach Verordnung oder Kundmachung wurden nur teilweise gefunden), Stand 7.12.2026, Fassung ab 1.1.2027. Keine Rechtsauskunft. Siehe README.
+Die Antworten gelten im Modell (siehe Dateikopf der Module; die Altersgrenzen „bis zum vollendeten N. Lebensjahr“ sind Lesarten, die Beträge sind Grundbeträge im Gesetz, geltende Werte nach Verordnung oder Kundmachung wurden nur teilweise gefunden), Stand 7.12.2026, Fassung ab 1.1.2027 (Oberösterreich mit der Kundmachung LGBl. Nr. 100/2026). Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: fünf Fragen zu Tourismusabgaben (Jugendlicher in Kärnten und Tirol, Wiener Ortstaxe für Kinder, Satz im Gebiet eines Tiroler Tourismusverbandes, Interessentenbeitrag in Niederösterreich, Mindestbetrag der Kärntner Tourismusabgabe) | `frage_jugendlicher`, `frage_wien_kind`, `frage_tirol_satz`, `frage_noe_interessentenbeitrag`, `frage_kaernten_mindestens`
@@ -95,5 +95,13 @@ theorem frage_tirol_familie :
     summe .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ 3
       [⟨⟨1985, 1, 1⟩, false, none⟩, ⟨⟨1987, 1, 1⟩, false, none⟩, ⟨⟨2018, 9, 1⟩, false, none⟩] = some 1560 := by
   decide
+
+/-! ## Mindestbeitrag in Oberösterreich ab 2027 -/
+
+open TourismusAbg.Tourismusbeitrag in
+/-- **Frage:** Sie führen in Oberösterreich ein kleines Unternehmen der Beitragsgruppe 1 in einer Gemeinde der Ortsklasse A und
+haben nur 1.000 Euro beitragspflichtigen Umsatz. Ihr Betrieb besteht das ganze Jahr 2027 (kein Anfangs- oder Beendigungsjahr), und in Ihrem Tourismusverband gilt kein Anhebungsbeschluss nach § 43 Abs. 5. Wie hoch ist Ihr Tourismusbeitrag für 2027: noch 69 Euro?
+    **Antwort:** Nein, der Mindestbeitrag ist für 2027 auf 75,50 Euro gestiegen (§ 43 Oö. Tourismusgesetz 2018). -/
+theorem frage_ooe_mindestbeitrag_2027 : ooeBeitragJahr 2027 .a [(1, 100000)] = some 7550 := by decide
 
 end AustrianLawLean.Fragen.Tourismusabgaben

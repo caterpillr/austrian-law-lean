@@ -1,0 +1,19 @@
+digraph "Welches Modell, und wie viel\ndazuverdienen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welches Modell, und wie viel\ndazuverdienen?"; labelloc=t; fontname="Helvetica";
+  "ams" [label="Während des Bezugs\nGeld vom AMS?", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="Während des Bezugs Geld vom AMS?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268783/NOR40268783.html", fillcolor="#dbe9f7"];
+  "g18" [label="Einkünfte im Bezugsjahr\nhöchstens 18 000 €?\n(Gehalt × 1,3, AMS × 1,15,\nauf ein Jahr gerechnet)", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="Einkünfte im Bezugsjahr höchstens 18 000 €? (Gehalt × 1,3, AMS × 1,15, auf ein Jahr gerechnet)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#f2f2f2"];
+  "erw" [label="182 Tage vor der Geburt\ndurchgehend kranken- und\npensionsversichert gearbeitet\n(nicht nur geringfügig, Pausen\nbis 14 Tage, ohne AMS-Geld)?\nMutterschutz, Karenz zählen\nnach 182 Tagen, bis 2 Jahre", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="182 Tage vor der Geburt durchgehend kranken- und pensionsversichert gearbeitet (nicht nur geringfügig, Pausen bis 14 Tage, ohne AMS-Geld)? Mutterschutz, Karenz zählen nach 182 Tagen, bis 2 Jahre", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268783/NOR40268783.html", fillcolor="#f2f2f2"];
+  "w-konto" [label="Konto: 41,14 € am Tag\nbei 365 Tagen, länger\nweniger (bis 851 Tage,\nmit Partner 1063).\nDauer beim Antrag\nfestlegen.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.kontoMaxMitPartner", tooltip="Konto: 41,14 € am Tag bei 365 Tagen, länger weniger (bis 851 Tage, mit Partner 1063). Dauer beim Antrag festlegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182277/NOR40182277.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-hoch" [label="Darüber wird um das\nZuviel gekürzt, sonst\nRückforderung. Vielleicht\ngilt eine höhere eigene\nGrenze (60 Prozent vom\nfrüheren Einkommen):\nKasse fragen. Oder auf\nganze Monate verzichten.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.kuerzung8a", tooltip="Darüber wird um das Zuviel gekürzt, sonst Rückforderung. Vielleicht gilt eine höhere eigene Grenze (60 Prozent vom früheren Einkommen): Kasse fragen. Oder auf ganze Monate verzichten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111561/NOR40111561.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-zueae" [label="Weiter: Bild „einkommens-\nabhängig“.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.pruefung", tooltip="Weiter: Bild „einkommens- abhängig“.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268783/NOR40268783.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-zusonder" [label="Weiter: Bild „Sonder-\nleistung“.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.sonderleistungZusteht", tooltip="Weiter: Bild „Sonder- leistung“.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269657/NOR40269657.html", fillcolor="#d0d0d0", peripheries=2];
+  "ams" -> "g18" [label="ja"];
+  "g18" -> "w-konto" [label="ja"];
+  "g18" -> "w-hoch" [label="nein"];
+  "ams" -> "erw" [label="nein"];
+  "erw" -> "w-zueae" [label="ja"];
+  "erw" -> "w-zusonder" [label="nein"];
+}

@@ -4,10 +4,10 @@ import AustrianLawLean.ElWG.Eigenerzeugung
 /-!
 # Herkunftsnachweise und Eigenversorgung (§§ 5, 82, 83 EAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt geändert
-durch BGBl. I Nr. 47/2026, Gesetzesnummer 20011619): § 5 (`NOR40242352`), § 82 (`NOR40249534`, seit 31. Dezember 2022), § 83
-(`NOR40236737`, seit 28. Juli 2021). Für diese Bestimmungen ist im RIS keine spätere Fassung kundgemacht (Abfrage der Liste mit
-`--datum 2027-01-01` und `--datum 2030-01-01`: dieselben Dokumentnummern).
+Fassung: RIS, Stand 30. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, Gesetzesnummer 20011619): § 5 (`NOR40283079`, seit 24. Dezember 2026;
+ab 1. Jänner 2027 `NOR40283084`), § 82 (`NOR40249534`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283140`), § 83 (`NOR40236737`, bis 31. Dezember 2026; ab 1. Jänner 2027
+`NOR40283141`). Die Änderungen 2027 (Verweis auf das ElWG, Verwendung unabhängig vom Kalenderjahr, Angaben nach § 83 Abs 3 Z 4 und Norm CEN EN 16325 in Abs 3a) ändern keine
+Rechnung dieses Moduls.
 
 Zitate:
 * **§ 5 Abs 1 Z 12 EAG:** „„Eigenversorgungsanteil“ den Anteil an erzeugter Energie aus erneuerbaren Quellen, der für die Deckung des
@@ -22,11 +22,13 @@ Zitate:
   Engpassleistung von mehr als 100 kW mit einem intelligenten Messgerät gemäß § 7 Abs. 1 Z 31 ElWOG 2010 zu messen. Anlagen zur Erzeugung
   von Strom aus erneuerbaren Quellen, deren Engpassleistung in Summe weniger als 0,8 kW pro Anlage eines Netzbenutzers beträgt
   (Kleinsterzeugungsanlagen), und Notstromaggregate sind von der Registrierungspflicht nach Abs. 1 nicht erfasst.“
+* **§ 82 Abs 2 EAG** (ab 1. Jänner 2027): Der erste Satz verweist statt auf das ElWOG auf „§ 6 Abs. 1 Z 73 ElWG“.
 * **§ 83 Abs 1 EAG:** „Für jede Einheit erzeugte Energie darf nur ein Herkunftsnachweis ausgestellt werden. Ein Herkunftsnachweis gilt
   standardmäßig für 1 MWh, wobei eine Untergliederung bis zur dritten Nachkommastelle zulässig ist.“
 * **§ 83 Abs 2 EAG:** „Herkunftsnachweise gelten zwölf Monate ab der Erzeugung der betreffenden Energieeinheit. Ein Herkunftsnachweis
   ist nach seiner Verwendung zu entwerten. Herkunftsnachweise, die nicht entwertet wurden, werden spätestens 18 Monate nach der Erzeugung
   der entsprechenden Energieeinheit in der Nachweisdatenbank mit dem Status „verfallen“ versehen.“
+* **§ 83 Abs 2 Satz 2 EAG** (ab 1. Jänner 2027): „Die Verwendung des Herkunftsnachweises ist, unabhängig vom Kalenderjahr, für die Dauer der Gültigkeit möglich.“
 * **§ 83 Abs 7 EAG:** „Die Betreiber von Anlagen zur Erzeugung von Energie aus erneuerbaren Quellen, die eine Förderung nach dem 2. oder
   3. Teil dieses Bundesgesetzes in Anspruch nehmen, haben die für die erneuerbare Energie generierten Herkunftsnachweise ausschließlich
   für die Belieferung von Kunden im Inland zu verwenden.“

@@ -1,0 +1,13 @@
+digraph "Bild 7a: Zuverdienst" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7a: Zuverdienst"; labelloc=t; fontname="Helvetica";
+  "zuv" [label="Verdienen Sie im Jahr 2026\nmehr als 17 677 Euro\n(Bemessungsgrundlage; bei\nBezug nur einen Teil des\nJahres anteilig)?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.zuverdienstgrenze2026", tooltip="Verdienen Sie im Jahr 2026 mehr als 17 677 Euro (Bemessungsgrundlage; bei Bezug nur einen Teil des Jahres anteilig)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244270/NOR40244270.html", fillcolor="#dbe9f7"];
+  "k-rueckforderung" [label="Der Betrag darüber\nwird nach der\nAbrechnung\nzurückgefordert,\nhöchstens die\nBeihilfe des Jahres.\nWeiter mit Bild 7b.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.zuverdienstgrenze2026", tooltip="Der Betrag darüber wird nach der Abrechnung zurückgefordert, höchstens die Beihilfe des Jahres. Weiter mit Bild 7b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244270/NOR40244270.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zuv-ok" [label="Keine Rückforderung wegen\ndes Zuverdiensts. Weiter\nmit Bild 7b.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.zuverdienstgrenze2026", tooltip="Keine Rückforderung wegen des Zuverdiensts. Weiter mit Bild 7b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244270/NOR40244270.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zuv-offen" [label="Offen: Rechnen Sie\nIhre Einkünfte\nzusammen. Die Grenze\nfür 2027 steht noch\nnicht fest. Weiter\nmit Bild 7b.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.zuverdienstgrenze2026", tooltip="Offen: Rechnen Sie Ihre Einkünfte zusammen. Die Grenze für 2027 steht noch nicht fest. Weiter mit Bild 7b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244270/NOR40244270.html", fillcolor="#d0d0d0", peripheries=2];
+  "zuv" -> "k-rueckforderung" [label="ja"];
+  "zuv" -> "k-zuv-ok" [label="nein"];
+  "zuv" -> "k-zuv-offen" [label="unklar"];
+}

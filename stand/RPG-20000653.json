@@ -65,31 +65,5 @@
         "LVB40044473"
       ]
     }
-  ],
-  "judikatur": [
-    {
-      "gesichtet": [],
-      "norm": "RPG 2019 §22e",
-      "gericht": "Vfgh",
-      "dateien": [
-        "AustrianLawLean/LandesAbg/Windkraft.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "RPG 2019 §22e",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/LandesAbg/Windkraft.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "RPG 2019 §22e",
-      "gericht": "Lvwg",
-      "dateien": [
-        "AustrianLawLean/LandesAbg/Windkraft.lean"
-      ]
-    }
   ]
 }

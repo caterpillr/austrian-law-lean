@@ -1,0 +1,34 @@
+digraph "Selbst anmelden? (Bild 3 von 4)\nUnsicher? Nicht anfangen, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Selbst anmelden? (Bild 3 von 4)\nUnsicher? Nicht anfangen, fragen."; labelloc=t; fontname="Helvetica";
+  "eigen" [label="Volljährig und Geschäfte\nselbst führen dürfen?", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.eigenberechtigung8", tooltip="Volljährig und Geschäfte selbst führen dürfen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html", fillcolor="#dbe9f7"];
+  "ausland" [label="Österreich, EU, EWR,\nSchweiz oder Staatsvertrag,\nFamilie mit EU-Aufent-\nhaltsrecht, oder Aufent-\nhalt (auch Asyl), der\nselbstständige Arbeit\nerlaubt?", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.auslaenderDarf", tooltip="Österreich, EU, EWR, Schweiz oder Staatsvertrag, Familie mit EU-Aufent- haltsrecht, oder Aufent- halt (auch Asyl), der selbstständige Arbeit erlaubt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204189/NOR40204189.html", fillcolor="#f2f2f2"];
+  "strafe" [label="Ausschließende Strafe aus\nder Liste unten (Gericht:\nnicht getilgt, Finanzstrafe:\nkeine 5 Jahre her)?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Ausschließende Strafe aus der Liste unten (Gericht: nicht getilgt, Finanzstrafe: keine 5 Jahre her)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#f2f2f2"];
+  "insolvenz" [label="Insolvenz mangels Vermögens,\nnoch in der Insolvenzdatei,\nbei Ihnen oder einer Firma,\nauf die Sie maßgebend Einfluss\nhaben oder hatten?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Insolvenz mangels Vermögens, noch in der Insolvenzdatei, bei Ihnen oder einer Firma, auf die Sie maßgebend Einfluss haben oder hatten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#f2f2f2"];
+  "entzug" [label="Gewerbe entzogen oder\naberkannt, oder ein anderer\nGrund aus der Liste unten\n(etwa Insolvenz bei Versiche-\nrungs-, Kreditvermittlung)?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Gewerbe entzogen oder aberkannt, oder ein anderer Grund aus der Liste unten (etwa Insolvenz bei Versiche- rungs-, Kreditvermittlung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#f2f2f2"];
+  "wohnsitz" [label="Wohnen Sie in Österreich?", URL="docs/AustrianLawLean/GewO/Geschaeftsfuehrer39.html#AustrianLawLean.GewO.Geschaeftsfuehrer39.bestellpflicht", tooltip="Wohnen Sie in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215009/NOR40215009.html", fillcolor="#f2f2f2"];
+  "ausnahme39" [label="EWR-Staatsangehörigkeit und\nWohnsitz im EWR, oder\nSchweizer Staatsangehörigkeit\nund Wohnsitz in der Schweiz\noder im EWR?", URL="docs/AustrianLawLean/GewO/Geschaeftsfuehrer39.html#AustrianLawLean.GewO.Geschaeftsfuehrer39.wohnsitzPflichtEntfaellt", tooltip="EWR-Staatsangehörigkeit und Wohnsitz im EWR, oder Schweizer Staatsangehörigkeit und Wohnsitz in der Schweiz oder im EWR?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215009/NOR40215009.html", fillcolor="#f2f2f2"];
+  "aus-offen" [label="Vermutlich ausgeschlossen.\nNicht anfangen, bei der\nBehörde fragen. Nachsicht\ngibt es nicht bei jedem\nGrund.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Vermutlich ausgeschlossen. Nicht anfangen, bei der Behörde fragen. Nachsicht gibt es nicht bei jedem Grund.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#d0d0d0", peripheries=2];
+  "voraus-ja" [label="Persönlich passt es.\nWeiter mit Bild 4.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Persönlich passt es. Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#d0d0d0", peripheries=2];
+  "wohnsitz-offen" [label="Offen: Meist brauchen Sie\neinen Geschäftsführer. Vorher\nnicht anfangen, bei der\nBehörde fragen.", URL="docs/AustrianLawLean/GewO/Geschaeftsfuehrer39.html#AustrianLawLean.GewO.Geschaeftsfuehrer39.bestellpflicht", tooltip="Offen: Meist brauchen Sie einen Geschäftsführer. Vorher nicht anfangen, bei der Behörde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215009/NOR40215009.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland-offen" [label="Offen: Nicht\nanfangen. Ob\nAufenthalt oder\nVertrag selbst-\nständige Arbeit\nerlauben, bei der\nBehörde klären.", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.auslaenderDarf", tooltip="Offen: Nicht anfangen. Ob Aufenthalt oder Vertrag selbst- ständige Arbeit erlauben, bei der Behörde klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204189/NOR40204189.html", fillcolor="#d0d0d0", peripheries=2];
+  "nichteigen" [label="Selbst anmelden\ngeht nicht. Im\nErbfall gibt es\neinen Weg mit\nVertreter und\nGeschäftsführer.", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.anmeldungTrotzdem8", tooltip="Selbst anmelden geht nicht. Im Erbfall gibt es einen Weg mit Vertreter und Geschäftsführer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Vor dem\nAnfangen bei\nBehörde oder\nWirtschafts-\nkammer fragen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Offen: Vor dem Anfangen bei Behörde oder Wirtschafts- kammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "eigen" -> "ausland" [label="ja"];
+  "ausland" -> "strafe" [label="ja"];
+  "strafe" -> "aus-offen" [label="ja"];
+  "strafe" -> "insolvenz" [label="nein"];
+  "insolvenz" -> "aus-offen" [label="ja"];
+  "insolvenz" -> "entzug" [label="nein"];
+  "entzug" -> "aus-offen" [label="ja"];
+  "entzug" -> "wohnsitz" [label="nein"];
+  "wohnsitz" -> "voraus-ja" [label="ja"];
+  "wohnsitz" -> "ausnahme39" [label="nein"];
+  "ausnahme39" -> "voraus-ja" [label="ja"];
+  "ausnahme39" -> "wohnsitz-offen" [label="nein"];
+  "ausland" -> "ausland-offen" [label="nein"];
+  "eigen" -> "nichteigen" [label="nein"];
+  "eigen" -> "nachfragen" [label="unklar"];
+}

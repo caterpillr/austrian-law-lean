@@ -1,0 +1,216 @@
+{
+  "gesetzesnummer": "10008073",
+  "indizes": [
+    "60/01 Arbeitsvertragsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216912",
+      "hash": "sha256:b158011cf2d473606a91d73b9cd1139dcbbaffcee8f461cc63db279b086ecde1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40198612",
+      "hash": "sha256:927e1adb8520e14ac39150e602539f20e5e72ddc33e393f2efe784c3e31ec4e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12092521",
+      "hash": "sha256:736d23e8eef7a284c845adbefa22fd772173fc23c35f132ae80ac49ee56542ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40210103",
+      "hash": "sha256:a82f6be6919a412ee38243e29150660171f4050ae1bb47914461ad0841104a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40052742",
+      "hash": "sha256:0257fcc2cf15904ed6d94d5e1145d422ee79d879902dbcfe21a5fe653005c019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40033075",
+      "hash": "sha256:0ddb592576b11f34718fad001d7d8eb1864398df540800ca1f41b589a970d6ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12092524",
+      "hash": "sha256:f1eeb958650d0c0c4c45604211bda55cbb251fda3e6b23e9aa7841aaf8115c64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12092527",
+      "hash": "sha256:3701276ab439234669eee5e3d5c1f46e874417fc5f7d57bfe0bd109739d00304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12092531",
+      "hash": "sha256:9ab3aa8248729d7729bd387fd390e4a52dc53d9653d8657345eba7998211e1b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12092533",
+      "hash": "sha256:4ba8192330010b97f9be329fb7976384a0c878289270e8c111d65e16a12c76e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40119791",
+      "hash": "sha256:599db1222c5ed94c18d7b620504dce573fac8499f74eb1a15c52e12acc0bbaa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40119792",
+      "hash": "sha256:28025d0d8cf040296f236b250028e2f308857f8214ad85e2a0dfb1f7aa234295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12092538",
+      "hash": "sha256:c378fcd2a403e6fc840446e2f5b821debcd66e3c871ea3472f3ac42254c7ab3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "GutsAngG",
+      "gesetzesnummer": "10008073",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40210104",
+      "hash": "sha256:4b99536ee8e484b45fc8ddfea6632ddb4cad23519bdfb66a50d6b12dbdd7119b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Selbstkuendigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GutsAngG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Ersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GutsAngG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Ersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GutsAngG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GutsAG/Dienstwohnung.lean"
+      ]
+    }
+  ]
+}

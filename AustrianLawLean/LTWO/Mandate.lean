@@ -9,6 +9,10 @@ Fassung: RIS, Landesrecht in der geltenden Fassung am 21. Dezember 2026, CC BY 4
 Salzburg, LTWO 1998 § 87 Abs 2 `LSB40026651`, § 92 `LSB40026656`; Tirol, LTWO 2017 § 65 Abs 1 `LTI40040046`,
 § 68 Abs 3 `LTI40055524`; Kärnten, K-LTWO § 81 Abs 2 `LKT40001710`. Kärnten § 82a `LKT40001712`.
 
+LGBl. Nr. 142/2026 (Salzburg): Ab 1. Jänner 2027 steht die Wahlzahl des bisherigen § 87 Abs 2 in § 91a Abs 1, je Wahlkreis
+statt je Wahlbezirk, mit derselben Rechnung (die gefundene Zahl ist in jedem Fall zu erhöhen); § 92 spricht vom Wahlvorschlag
+für den Wahlkreis. Die Funktionen gelten damit weiter.
+
 Zitate (wörtlich):
 * **Salzburg § 87 Abs 2 Satz 2 und 3:** „Die Wahlzahl wird gefunden, indem die Gesamtsumme der im Wahlbezirk für die Parteilisten abgegebenen gültigen Stimmen durch die Anzahl der dem Wahlbezirk zugewiesenen Mandate (§ 2 Abs 3 und 4) geteilt wird. Die so gewonnene und in jedem Fall auf die nächstfolgende ganze Zahl zu erhöhende Zahl ist die Wahlzahl.“
 * **Kärnten § 81 Abs 2 Satz 1 und 2:** „Die Wahlzahl wird dadurch gefunden, daß die Gesamtsumme der in einem Wahlkreis abgegebenen gültigen Stimmen durch die Anzahl der im Wahlkreis zu vergebenden Mandate geteilt wird. Diese so gewonnene und in jedem Fall auf die nächstfolgende ganze Zahl zu erhöhende Zahl ist die Wahlzahl.“
@@ -51,7 +55,7 @@ Salzburger und Kärntner Wahlzahl nach dem Wortlaut 1.
 
 Die Verteilung der Mandate auf die Wahlkreise (Verhältniszahl, Dezimalreste; Salzburg § 2, Kärnten § 2b, Tirol Wahlkreis-Mandate),
 das zweite Ermittlungsverfahren (Salzburg § 93 Abs 3: Divisorreihe; Tirol § 68 Abs 4, 5; Kärnten § 82a Abs 3, Restmandate in
-Wahlkreisverbänden), die Bewerberzuweisung (Salzburg § 88, Vorzugsstimmen), die Pflicht zu einem Bezirks- und
+Wahlkreisverbänden), die Bewerberzuweisung (Salzburg § 88, Vorzugsstimmen: `SbgLTWO.Stimmzettel.zuweisung`), die Pflicht zu einem Bezirks- und
 Landeswahlvorschlag (Salzburg § 92 Abs 1 Eingang).
 
 -/

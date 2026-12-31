@@ -38,17 +38,17 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p20/abs3/satz1: Pflicht, auf Verlangen bereits vor der endgültigen Vorschreibung Sicherheit oder Vorschuss zu leisten; nur die Folge (Satz 2) ist gerechnet
-* @nicht-modelliert 20000068/p18/abs2: Abschlagszahlungen und Sicherstellung auf Verlangen, ohne Maß
-* @nicht-modelliert 20000068/p19/abs3: Ersatz schuldhaft verursachter Schäden nach allgemeinem Schadenersatzrecht
-* @nicht-modelliert 20000068/p23/abs2: Fortbestand alter Verpflichtungen bei Umreihung, außer bei abweichender Anordnung oder Vereinbarung
-* @nicht-modelliert 20000068/p20/abs1: gütliche Vereinbarung, sonst Entscheidung der Gemeinde; Verfahrensgang ohne Frist
-* @nicht-modelliert 20000068/p20/abs5: Verordnungsermächtigung für Bemessung und Höhe
-* @nicht-modelliert 20000068/p20/abs4: Bemessung nach Menge oder Gewicht (‚kann‘), ohne Satz
-* @nicht-modelliert 20000068/p23/abs1: besondere Rechtstitel bleiben unberührt, ohne eigene Rechtsfolge zum Rechnen
-* @nicht-modelliert 20000068/p23/abs4: neuerliche Entscheidung auf Antrag bei geänderten Verhältnissen
+* @nicht-modelliert 20000068/p20@LST40000926/abs3/satz1: Pflicht, auf Verlangen bereits vor der endgültigen Vorschreibung Sicherheit oder Vorschuss zu leisten; nur die Folge (Satz 2) ist gerechnet
+* @nicht-modelliert 20000068/p18@LST40000924/abs2: Abschlagszahlungen und Sicherstellung auf Verlangen, ohne Maß
+* @nicht-modelliert 20000068/p19@LST40000925/abs3: Ersatz schuldhaft verursachter Schäden nach allgemeinem Schadenersatzrecht
+* @nicht-modelliert 20000068/p23@LST40015416/abs2: Fortbestand alter Verpflichtungen bei Umreihung, außer bei abweichender Anordnung oder Vereinbarung
+* @nicht-modelliert 20000068/p20@LST40000926/abs1: gütliche Vereinbarung, sonst Entscheidung der Gemeinde; Verfahrensgang ohne Frist
+* @nicht-modelliert 20000068/p20@LST40000926/abs5: Verordnungsermächtigung für Bemessung und Höhe
+* @nicht-modelliert 20000068/p20@LST40000926/abs4: Bemessung nach Menge oder Gewicht (‚kann‘), ohne Satz
+* @nicht-modelliert 20000068/p23@LST40015416/abs1: besondere Rechtstitel bleiben unberührt, ohne eigene Rechtsfolge zum Rechnen
+* @nicht-modelliert 20000068/p23@LST40015416/abs4: neuerliche Entscheidung auf Antrag bei geänderten Verhältnissen
 * Die Höhe jedes Beitrags: ‚angemessen‘, durch Verordnung.
-* @nicht-modelliert 20000068/p20/abs2: Auskunftspflicht der Unternehmung; bei Verletzung zählen die amtlichen Feststellungen
+* @nicht-modelliert 20000068/p20@LST40000926/abs2: Auskunftspflicht der Unternehmung; bei Verletzung zählen die amtlichen Feststellungen
 -/
 
 -- Modultabelle: §§ 18 bis 20, 23 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Mehrkosten, Erhaltungsbeitrag, Ausnahmen, Fahrverbot) | `militaer_und_linienbus_frei`, `verkehrsverbot_nur_nach_androhung`
@@ -111,8 +111,8 @@ def ausgenommen : Benuetzer → Wertung
   | .linienbus | .militaer => ja
 
 /-- **§ 19 Abs 1 und 2**: Kann die Unternehmung zu einem Erhaltungsbeitrag herangezogen werden?
-    @key 20000068/p19/abs1
-    @key 20000068/p19/abs2 -/
+    @key 20000068/p19@LST40000925/abs1
+    @key 20000068/p19@LST40000925/abs2 -/
 def heranziehung (l : Lage) : Heranziehung :=
   if l.strasse = .andere then .nicht
   else
@@ -148,7 +148,7 @@ example : heranziehung { beispiel with wer := .militaer } = .nicht := militaer_u
 /-- **§ 18 Abs 1**: die Mehrkosten in Cent, die eine Unternehmung zu vergüten hat, wenn die Straße im Einvernehmen mit ihr und zu ihrem Vorteil
     kostspieliger ausgeführt wird, als der allgemeine Verkehr verlangt. `none`, wenn das offen ist oder die Zahlen nicht möglich sind
     (kostspieliger, aber nicht teurer).
-    @key 20000068/p18/abs1/satz1 -/
+    @key 20000068/p18@LST40000924/abs1/satz1 -/
 def mehrkostenNeubauCent (einvernehmen : Bool) (zuVorteil kostspieliger : Wertung) (kostenCent notwendigCent : Nat) : Option Nat :=
   match Wertung.und (Wertung.ofBool einvernehmen) (Wertung.und zuVorteil kostspieliger) with
   | .ja => if kostenCent ≤ notwendigCent then none else some (kostenCent - notwendigCent)
@@ -157,13 +157,13 @@ def mehrkostenNeubauCent (einvernehmen : Bool) (zuVorteil kostspieliger : Wertun
 
 /-- **§ 18 Abs 1 Satz 2**: Belasten die Mehrkosten der Erhaltung die Unternehmung noch? Nur für eine nach Satz 1 kostspieliger ausgeführte Straße
     (Einvernehmen, Vorteil) und insolange die Straße ihr zum Vorteil dient. Den Umfang (‚insoweit‘) rechnet das Modell nicht.
-    @key 20000068/p18/abs1/satz2 -/
+    @key 20000068/p18@LST40000924/abs1/satz2 -/
 def erhaltungsMehrkostenNochGeschuldet (einvernehmen : Bool) (zuVorteil kostspieliger dientNochZumVorteil : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool einvernehmen) (Wertung.und zuVorteil (Wertung.und kostspieliger dientNochZumVorteil))
 
 /-- **§ 18 Abs 1 Satz 1**: Ist die Vergütung am Tag `gezahlt` rechtzeitig? Spätestens bei der Freigabe der Straße; `gezahlt` und `freigabe`
     sind Tage als laufende Nummern.
-    @key 20000068/p18/abs1/satz1 -/
+    @key 20000068/p18@LST40000924/abs1/satz1 -/
 def verguetungRechtzeitig (gezahlt freigabe : Nat) : Bool := decide (gezahlt ≤ freigabe)
 
 example : mehrkostenNeubauCent true ja ja 900000 700000 = some 200000 ∧ mehrkostenNeubauCent false ja ja 900000 700000 = some 0
@@ -178,7 +178,7 @@ example : mehrkostenNeubauCent true ja ja 900000 700000 = some 200000 ∧ mehrko
 /-- **§ 20 Abs 3 Satz 2**: Darf die Gemeinde den Fahrzeugverkehr untersagen? Nur wenn die verlangte Sicherheit oder der Vorschuss nicht binnen
     angemessener Frist geleistet wurde **und** die Untersagung vorher angedroht war. `nichtGeleistet` sagt, ob die angemessene Frist ohne
     Leistung verstrichen ist.
-    @key 20000068/p20/abs3/satz2 -/
+    @key 20000068/p20@LST40000926/abs3/satz2 -/
 def verkehrsverbotZulaessig (nichtGeleistet : Wertung) (angedroht : Bool) : Wertung :=
   Wertung.und nichtGeleistet (Wertung.ofBool angedroht)
 
@@ -197,7 +197,7 @@ inductive Behoerde where
 /-- **§ 23 Abs 3**: Wer über Verpflichtungen nach Abs 1 und 2 und die Mehrkosten nach § 18 entscheidet. `privatrechtstitelVorGericht`: die
     Verpflichtung beruht auf einem privaten Rechtstitel und ist vor den ordentlichen Gerichten auszutragen; dann `none`. Der Vorbehalt gilt nur für
     Abs 1 und 2, nicht für die Mehrkosten nach § 18 (`mehrkostenNach18`).
-    @key 20000068/p23/abs3 -/
+    @key 20000068/p23@LST40015416/abs3 -/
 def entscheidetUeberVerpflichtung (stichtag : Datum) (mehrkostenNach18 landesEisenbahnZufahrtOderKonkurrenz privatrechtstitelVorGericht : Bool) : Option Behoerde :=
   if stichtag.lt ⟨2014, 1, 1⟩ || (!mehrkostenNach18 && privatrechtstitelVorGericht) then none
   else some (if landesEisenbahnZufahrtOderKonkurrenz then .landesregierung else .bezirksverwaltungsbehoerde)

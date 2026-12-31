@@ -50,23 +50,24 @@ Entschädigungsregel (kein Schnee und Streugut, kein EisbEG-Verweis in der heuti
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p26/abs1/satz2: Schneezäune und andere Vorkehrungen ohne Maß und Bedingung außer der Erforderlichkeit
-* @nicht-modelliert 20000068/p26/abs2/satz1-2: Duldungspflicht und Kotfängerverbot ohne eigene Rechtsfolge (VwGH 2001/06/0051)
-* @nicht-modelliert 20000068/p25/abs5/satz2: Kostentragung durch den Grundeigentümer, ohne Bedingung
-* @nicht-modelliert 20000068/p24/abs1/z5: straßenpolizeiliche Vorschriften bleiben unberührt, ohne eigene Rechtsfolge zum Rechnen
-* @nicht-modelliert 20000068/p47/abs1/satz1: Kundmachung des beabsichtigten Straßenbaus durch die Behörde, ohne Frist und ohne genannte Rechtsfolge
-* @nicht-modelliert 20000068/p47/abs1/satz2: besondere Mitteilung an Anrainer und Beteiligte, ohne genannte Rechtsfolge
-* @nicht-modelliert 20000068/p47/abs1/satz4: Verständigung der Militärbehörde, ohne genannte Rechtsfolge
-* @nicht-modelliert 20000068/p47/abs1/satz5: Benachrichtigung der Eisenbahn- oder Luftfahrtbehörde, ohne genannte Rechtsfolge
-* @nicht-modelliert 20000068/p47/abs1/satz6: Aufforderung an die Beteiligten, Vollmachten und Urkunden vorzuweisen, ohne genannte Rechtsfolge
-* @nicht-modelliert 20000068/p24/abs2: Messpunkt der Abstände, gemessene Entfernung ist Eingabe in `AustrianLawLean.StmkStrG.Bauabstand`
-* @nicht-modelliert 20000068/p27/abs1/satz2: Anhörung der Bezirksforstinspektion; der Verweis auf Abs 3 passt nicht zu den Fällen des § 27 Abs 3, Wortlautfrage
-* @nicht-modelliert 20000068/p47/abs3: Bedingungen im Bescheid sind inhaltliche Abwägung ohne Maßstab
+* @nicht-modelliert 20000068/p26@LST40000933/abs1/satz2: Schneezäune und andere Vorkehrungen ohne Maß und Bedingung außer der Erforderlichkeit
+* @nicht-modelliert 20000068/p26@LST40000933/abs2/satz1-2: Duldungspflicht und Kotfängerverbot ohne eigene Rechtsfolge (VwGH 2001/06/0051)
+* @nicht-modelliert 20000068/p25@LST40000931/abs5/satz2: Kostentragung durch den Grundeigentümer, ohne Bedingung
+* @nicht-modelliert 20000068/p24@LST40000930/abs1/z5: straßenpolizeiliche Vorschriften bleiben unberührt, ohne eigene Rechtsfolge zum Rechnen
+* @nicht-modelliert 20000068/p47@LST40028095/abs1/satz1: Kundmachung des beabsichtigten Straßenbaus durch die Behörde, ohne Frist und ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47@LST40028095/abs1/satz2: besondere Mitteilung an Anrainer und Beteiligte, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47@LST40028095/abs1/satz4: Verständigung der Militärbehörde, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47@LST40028095/abs1/satz5: Benachrichtigung der Eisenbahn- oder Luftfahrtbehörde, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47@LST40028095/abs1/satz6: Aufforderung an die Beteiligten, Vollmachten und Urkunden vorzuweisen, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p24@LST40000930/abs2: Messpunkt der Abstände, gemessene Entfernung ist Eingabe in `AustrianLawLean.StmkStrG.Bauabstand`
+* @nicht-modelliert 20000068/p27@LST40000934/abs1/satz2: Anhörung der Bezirksforstinspektion; der Verweis auf Abs 3 passt nicht zu den Fällen des § 27 Abs 3, Wortlautfrage
+* @nicht-modelliert 20000068/p47@LST40028095/abs3/satz2-4: Pflichtinhalt des Bescheids zu entzogenen Straßenteilen, Vorbehalt und Frist haben
+  keine Rechenregel (Satz 1 in `AustrianLawLean.StmkStrG.Enteignungsverfahren`)
 * § 25 Abs 4 Abstand selbst (Wertung), § 26 Abs 5
   (Rücksichtnahme ohne Rechtsfolge).
 * § 27 Abs 4 Satz 2 (sinngemäße Anwendung des EisbEG für Ermittlung und Ausmaß), Höhe jeder Entschädigung.
-* § 25a Abs 2 Satz 2 (Parteistellung), § 47 Abs 3 (Bedingungen im Bescheid und zuständige Behörde).
-* § 51 (Betretungsbewilligung), §§ 48 bis 50 (Enteignung; dazu `AustrianLawLean.StmkStrG.Enteignung` nur zum Bauverbot).
+* § 25a Abs 2 Satz 2 (Parteistellung). § 47 Abs 3 (Behörde und Parteistellung), §§ 48 bis 51 (Enteignung, Entschädigung, Betretung) stehen in
+  `AustrianLawLean.StmkStrG.Enteignungsverfahren`.
 -/
 
 -- Modultabelle: §§ 24 bis 27, 47 Stmk. LStVG 1964 (Ersatzentscheidung nach sechs Wochen, Gruben, Sprengungen, Gräben, Abwasser, Entschädigung, Verhandlungsfrist) | `ersatz_nach_sechs_wochen`, `jauche_auch_mit_zustimmung_verboten`, `empfindliche_einbusse_noetig`
@@ -90,7 +91,7 @@ def giltAb47 : Datum := ⟨2021, 7, 17⟩
     rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, ist offen, ob die Frist auf den nächsten Werktag rückt (Lesart, § 33 Abs 2
     AVG), der Tag ist dann `offen`. Ein ausdrückliches Nein der Straßenverwaltung vor Ablauf der Frist entscheidet der Wortlaut nicht (`abgelehnt`
     macht dann `offen`, **Lesart**). `none` für Anträge vor dem Geltungsbeginn.
-    @key 20000068/p24/abs1/z4 -/
+    @key 20000068/p24@LST40000930/abs1/z4 -/
 def ersatzAntraegbar (eingelangt heute : Datum) (erteilt abgelehnt : Bool) : Option Wertung :=
   if eingelangt.lt giltAb || heute.jahr < 2000 then none
   else some <|
@@ -111,7 +112,7 @@ inductive Behoerde where
 
 /-- **§ 24 Abs 3**: Wer ordnet die Beseitigung eines vorschriftswidrig herbeigeführten Zustandes an? Nur bei einem durch vorschriftswidriges Verhalten herbeigeführten Zustand und auf Antrag der
     Straßenverwaltung (sonst `none`). Z 1 bis 3 schließt die Zufahrtstraßen nach Z 2 und Z 2a ein.
-    @key 20000068/p24/abs3 -/
+    @key 20000068/p24@LST40000930/abs3 -/
 def beseitigungsBehoerde (vorschriftswidrigerZustand strasseNachZ1bis3 antragStrassenverwaltung : Bool) : Option Behoerde :=
   if !(vorschriftswidrigerZustand && antragStrassenverwaltung) then none
   else some (if strasseNachZ1bis3 then .landesregierung else .gemeinde)
@@ -119,20 +120,20 @@ def beseitigungsBehoerde (vorschriftswidrigerZustand strasseNachZ1bis3 antragStr
 /-! ## § 25: Sonstige Anliegerverpflichtungen -/
 
 /-- **§ 25 Abs 1**: Teiche, Sand- und Schottergruben an der Straße muss der Grundeigentümer auf seine Kosten einfrieden.
-    @key 20000068/p25/abs1 -/
+    @key 20000068/p25@LST40000931/abs1 -/
 def einfriedungspflicht (teichOderGrube anDerStrasse : Bool) : Bool := teichOderGrube && anDerStrasse
 
 /-- **§ 25 Abs 2**: Eine Verrichtung, die die Straße gefährden kann, darf **nur** mit Zustimmung der Straßenverwaltung erfolgen. Die
     Zustimmung ist eine notwendige Bedingung: Ist die Verrichtung geeignet zu gefährden und fehlt die Zustimmung, `nein`; sonst `offen`,
     denn der Absatz sagt nicht, dass die Verrichtung damit erlaubt ist (andere Genehmigungen und § 25 Abs 7 bleiben).
-    @key 20000068/p25/abs2 -/
+    @key 20000068/p25@LST40000931/abs2 -/
 def verrichtungZulaessig (geeignetZuGefaehrden : Wertung) (zustimmung : Bool) : Wertung :=
   if !zustimmung && geeignetZuGefaehrden == .ja then .nein else .offen
 
 /-- **§ 25 Abs 3**: Steinsprengungen, Pöller und Schießstätten **in der Nähe von Straßen** sind **nur dann** zu gestatten, wenn jede
     Gefährdung vermieden wird: Wird sie nicht vermieden, `nein`; sonst bleiben andere Bewilligungen offen (`offen`). Nicht in der Nähe:
     `none` (der Satz regelt den Fall nicht).
-    @key 20000068/p25/abs3 -/
+    @key 20000068/p25@LST40000931/abs3 -/
 def sprengungGestattbar (inDerNaehe : Bool) (gefaehrdungVermieden : Wertung) : Option Wertung :=
   if !inDerNaehe then none
   else some (match gefaehrdungVermieden with
@@ -141,7 +142,7 @@ def sprengungGestattbar (inDerNaehe : Bool) (gefaehrdungVermieden : Wertung) : O
 
 /-- **§ 25 Abs 4**: Holz und anderes Material darf **nur** so gelagert werden, dass es den Verkehr nicht gefährdet und die Sicht nicht
     beeinträchtigt. Gefährdet es den Verkehr oder beeinträchtigt es die Sicht, `nein`; sonst `offen` (der Satz nennt notwendige Bedingungen).
-    @key 20000068/p25/abs4 -/
+    @key 20000068/p25@LST40000931/abs4 -/
 def lagerungZulaessig (gefaehrdetVerkehr beeintraechtigtSicht : Wertung) : Wertung :=
   match gefaehrdetVerkehr.nicht.und beeintraechtigtSicht.nicht with
   | .nein => .nein
@@ -155,32 +156,32 @@ inductive Grabenquerung where
 
 /-- **§ 25 Abs 5**: Überbrücken oder Auspflastern **nur** mit Bewilligung und nach Weisungen; Überfahren ohne beides ist verboten.
     Fehlt die Bewilligung oder werden die Weisungen nicht befolgt, `nein`; sonst `offen` (notwendige Bedingungen).
-    @key 20000068/p25/abs5/satz1
-    @key 20000068/p25/abs5/satz3 -/
+    @key 20000068/p25@LST40000931/abs5/satz1
+    @key 20000068/p25@LST40000931/abs5/satz3 -/
 def grabenquerungZulaessig : Grabenquerung → Wertung
   | .ueberbruecktOderGepflastert bewilligt weisungen => if bewilligt && weisungen then .offen else .nein
   | .ohne => .nein
 
 /-- **§ 25 Abs 7**: Das Einackern der Straßengräben sowie das Abdämmen oder Verschlammen der Fahrbahn oder der Gräben ist untersagt.
-    @key 20000068/p25/abs7 -/
+    @key 20000068/p25@LST40000931/abs7 -/
 def untersagt (einackernGraben abdaemmenOderVerschlammen : Bool) : Bool := einackernGraben || abdaemmenOderVerschlammen
 
 /-! ## § 25a: Entscheidung, Anpassung, Kosten -/
 
 /-- **§ 25a Abs 2 Satz 1**: Wird die Zustimmung zum Anschluss nicht erteilt, entscheidet die Landesregierung (Landesstraße) bzw. die Gemeinde.
-    @key 20000068/p25a/abs2 -/
+    @key 20000068/p25a@LST40000932/abs2 -/
 def anschlussBehoerde : Anrainer.AnStrasse → Behoerde
   | .landesstrasse => .landesregierung
   | .gemeindeflaeche => .gemeinde
 
 /-- **§ 25a Abs 2 Satz 3**: Vorschriftswidrige Anschlüsse sind über Antrag der Straßenverwaltung zu beseitigen.
-    @key 20000068/p25a/abs2 -/
+    @key 20000068/p25a@LST40000932/abs2 -/
 def anschlussBeseitigung (vorschriftswidrig antrag : Bool) : Bool := vorschriftswidrig && antrag
 
 /-- **§ 25a Abs 2a**: Anpassung oder Entfernung einer Zu- oder Abfahrt, wenn die seit der Gestattung geänderte Nutzung durch den
     Anschlussberechtigten dies erfordert, auf Antrag der Straßenverwaltung. `none` für Gestattungen vor dem 5. 7. 2008 (Abs 2a gab es
     nicht; ob er auf alte Gestattungen wirkt, ist nicht geprüft).
-    @key 20000068/p25a/abs2a -/
+    @key 20000068/p25a@LST40000932/abs2a -/
 def zufahrtAnpassen (gestattet : Datum) (nutzungGeaendert erforderlich antrag : Wertung) : Option Wertung :=
   if gestattet.lt giltAb then none
   else some (antrag.und (nutzungGeaendert.und erforderlich))
@@ -193,7 +194,7 @@ inductive Traeger where
 /-- **§ 25a Abs 3**: Bau, Erhaltung und Änderungen eines Anschlusses trägt die Gemeinde, die an eine Verkehrsfläche des Landes angeschlossen
     hat, sonst der Grundeigentümer der angeschlossenen Grundstücke. Abs 1 Satz 3 nennt für dieselben Kosten den Erhalter der angeschlossenen
     Straße; wo dieser nicht einer der beiden ist, sagt das Modell nichts (Wortlautfrage).
-    @key 20000068/p25a/abs3 -/
+    @key 20000068/p25a@LST40000932/abs3 -/
 def anschlussKostenTraeger (gemeindeAnLandesflaeche : Bool) : Traeger :=
   if gemeindeAnLandesflaeche then .gemeinde else .grundeigentuemer
 
@@ -202,7 +203,7 @@ def anschlussKostenTraeger (gemeindeAnLandesflaeche : Bool) : Traeger :=
 /-- **§ 26 Abs 1 Satz 1**: Die Straßenverwaltung darf höchstens einen Meter breiten Streifen nicht bewirtschafteter oder sonst nicht
     genutzter, **an die Straße angrenzender** Grundstücke **zeitweilig** zur Ablagerung von Schotter, Straßenkot, Grabenaushub und Baumaterial
     benützen, wenn wegen der geringen Breite des Straßengrundes kein Platz da ist. `breiteCm` ist die Breite des benützten Streifens.
-    @key 20000068/p26/abs1/satz1 -/
+    @key 20000068/p26@LST40000933/abs1/satz1 -/
 def streifenBenuetzen (angrenzend genutzt keinPlatzAufStrassengrund zeitweilig ablagerungStrassenmaterial : Bool) (breiteCm : Nat) : Bool :=
   angrenzend && !genutzt && keinPlatzAufStrassengrund && zeitweilig && ablagerungStrassenmaterial && decide (breiteCm ≤ 100)
 
@@ -221,8 +222,8 @@ def Fluessigkeit.verboten : Fluessigkeit → Bool
     natürlichen Abflussverhältnisse nach der Einrichtung der Straße und nach dem 25. 8. 1963 verändert haben (`veraenderungNach1963`; der
     Rechtssatz betrifft die Zustimmungspflicht auf Interessentenwegen, die Übertragung auf das Verbot und andere Straßen ist **Analogie**); ohne eine solche Veränderung sagt das Modell
     `offen`. Die Zustimmung ist eine notwendige Bedingung: Ohne sie `nein`, mit ihr `offen` (andere Schranken wie § 25 Abs 7 bleiben).
-    @key 20000068/p26/abs2/satz3
-    @key 20000068/p26/abs2/satz4 -/
+    @key 20000068/p26@LST40000933/abs2/satz3
+    @key 20000068/p26@LST40000933/abs2/satz4 -/
 def ableitungZulaessig (f : Fluessigkeit) (veraenderungNach1963 zustimmung : Bool) : Wertung :=
   if !veraenderungNach1963 then .offen
   else if f.verboten || !zustimmung then .nein
@@ -236,19 +237,19 @@ def ableitungZulaessigAm (tag : Datum) (f : Fluessigkeit) (veraenderungNach1963 
 
 /-- **§ 27 Abs 1 Satz 1** (`false` = Landes-, Eisenbahn-Zufahrt- und Konkurrenzstraßen): Über Notwendigkeit und Umfang der Maßnahmen nach § 26 entscheidet bei Landes-, Eisenbahnzufahrt- und
     Konkurrenzstraßen die Landesregierung, bei Gemeindestraßen und Interessentenwegen die Gemeinde.
-    @key 20000068/p27/abs1/satz1 -/
+    @key 20000068/p27@LST40000934/abs1/satz1 -/
 def behoerde27 (gemeindeOderInteressentenweg : Bool) : Behoerde :=
   if gemeindeOderInteressentenweg then .gemeinde else .landesregierung
 
 /-- **§ 27 Abs 2 Satz 1**: Angemessene Entschädigung, wenn der Eigentümer im Fall des § 25 Abs 2 in einer Benützung beschränkt wird, die ihm
     schon **vor dem Bestand der Straße** rechtmäßig zustand.
-    @key 20000068/p27/abs2/satz1 -/
+    @key 20000068/p27@LST40000934/abs2/satz1 -/
 def entschaedigungNutzungsbeschraenkung (vorBestandRechtmaessig beschraenkt nachteilEntstanden : Bool) : Bool :=
   vorBestandRechtmaessig && beschraenkt && nachteilEntstanden
 
 /-- **§ 27 Abs 2 Satz 2**: Bei einer auf Antrag der Straßenverwaltung verfügten Wirtschaftsbeschränkung (§ 26 Abs 3) nur, wenn der
     nachhaltige Ertrag eine wesentliche Minderung im Verhältnis zur bisherigen Gesamtnutzung erfährt.
-    @key 20000068/p27/abs2/satz2 -/
+    @key 20000068/p27@LST40000934/abs2/satz2 -/
 def entschaedigungWald (verfuegtAufAntrag : Bool) (wesentlicheMinderung : Wertung) : Wertung :=
   if verfuegtAufAntrag then wesentlicheMinderung else .nein
 
@@ -262,7 +263,7 @@ inductive Schadensquelle where
 
 /-- **§ 27 Abs 3**: Schadloshaltung; bei der Ableitung nur bei empfindlicher Einbuße. Gläubiger ist der Eigentümer bzw. der allein
     geschädigte Nutzungsberechtigte.
-    @key 20000068/p27/abs3 -/
+    @key 20000068/p27@LST40000934/abs3 -/
 def schadloshaltung (q : Schadensquelle) (schaden : Bool) (empfindlicheEinbusse : Wertung) : Wertung :=
   if !schaden then .nein
   else match q with
@@ -270,7 +271,7 @@ def schadloshaltung (q : Schadensquelle) (schaden : Bool) (empfindlicheEinbusse 
     | .ableitung => empfindlicheEinbusse
 
 /-- **§ 27 Abs 4 Satz 1**: Ohne gütliche Vereinbarung entscheidet die Behörde des Abs 1.
-    @key 20000068/p27/abs4 -/
+    @key 20000068/p27@LST40000934/abs4 -/
 def entscheidetBehoerde (vereinbarung gemeindeOderInteressentenweg : Bool) : Option Behoerde :=
   if vereinbarung then none else some (behoerde27 gemeindeOderInteressentenweg)
 
@@ -279,7 +280,7 @@ def entscheidetBehoerde (vereinbarung gemeindeOderInteressentenweg : Bool) : Opt
 /-- **§ 47 Abs 1 Satz 3**: Vor Neuanlage, Verlegung oder Umbau der Straßen nach § 7 Abs 1 Z 1 bis 4 ist die mündliche Verhandlung „binnen
     zwei bis vier Wochen“ anzuberaumen, gemessen ab der Verständigung. Vor 14 Tagen `nein`; fällt das Ende der vier Wochen auf einen freien
     Tag, ist der nächste Werktag `offen` (wie bei den anderen Fristen, Lesart). `none` vor dem Geltungsbeginn.
-    @key 20000068/p47/abs1/satz3 -/
+    @key 20000068/p47@LST40028095/abs1/satz3 -/
 def verhandlungFristgerecht (verstaendigt verhandlung : Datum) : Option Wertung :=
   if verstaendigt.lt giltAb47 || verhandlung.jahr < 2000 then none
   else some (if (verstaendigt.plusTage 14).toTag ≤ verhandlung.toTag then
@@ -288,7 +289,7 @@ def verhandlungFristgerecht (verstaendigt verhandlung : Datum) : Option Wertung 
 /-- **§ 47 Abs 2**: Bei Bauvorhaben von geringfügigem Umfang **kann** von der Verhandlung abgesehen werden, wenn dies ohne Beeinträchtigung
     des öffentlichen Interesses und der Beteiligten geschehen kann; sonst muss verhandelt werden (`nein`). Ist beides erfüllt, bleibt es Ermessen
     (`offen`).
-    @key 20000068/p47/abs2 -/
+    @key 20000068/p47@LST40028095/abs2 -/
 def absehenVonVerhandlung (geringfuegig ohneBeeintraechtigung : Wertung) : Wertung :=
   match geringfuegig.und ohneBeeintraechtigung with
   | .nein => .nein

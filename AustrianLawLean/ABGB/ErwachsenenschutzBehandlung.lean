@@ -4,7 +4,7 @@ import AustrianLawLean.PatVG.Patientenverfuegung
 /-!
 # Erwachsenenschutz: Behandlung, Sterilisation, Forschung, Wohnort (§§ 252 bis 257 ABGB)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. ABGB (Gesetzesnummer 10001622):
+Fassung: RIS, geltende Fassung am 4. Dezember 2026 (§ 250 am 29. Dezember 2026), CC BY 4.0. ABGB (Gesetzesnummer 10001622):
 § 252 (`NOR40193058`), § 253 (`NOR40193059`), § 254 (`NOR40193060`), § 255 (`NOR40193061`), § 256
 (`NOR40204924`), § 257 (`NOR40193063`).
 
@@ -52,6 +52,8 @@ Zitate:
   unterbleiben, es sei denn, das Wohl der vertretenen Person wäre sonst erheblich gefährdet. Die
   Zustimmung des gesetzlichen Vertreters bedarf diesfalls auch bei Vorliegen einer befürwortenden
   Stellungnahme einer Ethikkommission der gerichtlichen Genehmigung.“
+* **§ 250 Abs 2 ABGB:** „Gibt die vertretene Person zu erkennen, dass sie die geplante Vertretungshandlung ablehnt, so hat diese bei sonstiger
+  Rechtsunwirksamkeit zu unterbleiben, es sei denn, das Wohl der vertretenen Person wäre sonst erheblich gefährdet.“ (`NOR40193056`)
 * **§ 257 ABGB:** „(1) Über eine Änderung des Wohnortes kann eine volljährige Person, soweit sie
   entscheidungsfähig ist, nur selbst entscheiden. (2) Ist sie nicht entscheidungsfähig, so hat der
   Vorsorgebevollmächtigte oder Erwachsenenvertreter, dessen Wirkungsbereich diese Angelegenheit umfasst,
@@ -100,6 +102,10 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
   Ethikkommission.
 * **Wohnort (`wohnort_dauerhaft_vorher_gericht`):** Ein dauerhafter Wohnortwechsel braucht zuvor die
   Gerichtsgenehmigung; bis zur Entscheidung ist ein Wechsel nur zulässig, wenn die Rückkehr möglich ist.
+* **Ablehnung beim Wohnort (`wohnort_ablehnung_unterbleibt`):** Zeigt die nicht entscheidungsfähige Person, dass sie den Umzug ablehnt, und ist
+  ihr Wohl sonst nicht erheblich gefährdet, hat die Vertretungshandlung zu unterbleiben (§ 250 Abs 2), auch mit Gerichtsgenehmigung. Ist das
+  Wohl erheblich gefährdet, gelten die Regeln des § 257 weiter, also auch die Genehmigung nach Abs 3. Das Gesetz verlangt wegen der Ablehnung
+  allein keine zusätzliche Genehmigung.
 
 ## Nicht modelliert
 
@@ -107,7 +113,8 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
   ist, ob eine Gefährdung im Sinn des Notfalls vorliegt, ob die Patientenverfügung die konkrete
   Behandlung erfasst (Parameter, bei der Verfügung `PatVG.Patientenverfuegung`), die Pflicht zur
   Unterstützung (§ 252 Abs 2), die Aufklärung (§ 252 Abs 4, § 253 Abs 2), die Ersetzung der Zustimmung
-  durch das Gericht (§ 254 Abs 2), die Behandlung nach dem Notfall nur als Pflicht (`nachNotfall`).
+  durch das Gericht (§ 254 Abs 2), ob eine Ablehnung bei der Sterilisation neben der Gerichtsgenehmigung des § 255 Abs 2 nach § 250 Abs 2 wirkt
+  (`sterilisation` liest die Ablehnung nicht), die Behandlung nach dem Notfall nur als Pflicht (`nachNotfall`).
 * Die Gerichtsverfahren selbst, Beschaffenheit der Ethikkommission, die Einzelheiten des
   Wohnortwechsels (Heimvertrag, Rückkehrmöglichkeit als Tatsache), die Erforderlichkeit zur Wahrung des
   Wohles (Parameter). Die Sonderregel für Vorsorgebevollmächtigte beim Wohnort (§ 257 Abs 4:
@@ -116,7 +123,7 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 252 bis 257 ABGB | `patientenverfuegung_geht_vor`, `ablehnung_braucht_gericht`, `notfall_keine_zustimmung`, `wohnort_dauerhaft_vorher_gericht`, `Behandlung.mitVerfuegung`, `mitVerfuegung_wie_feststehend`, `mitVerfuegung_offen_unterbleibt_nicht` (offene Wirksamkeit der Patientenverfügung als »Hinweise« im Sinn des § 253 Abs 4 ABGB)
+-- Modultabelle: §§ 250 Abs 2, 252 bis 257 ABGB | `wohnort_ablehnung_unterbleibt`, `patientenverfuegung_geht_vor`, `ablehnung_braucht_gericht`, `notfall_keine_zustimmung`, `wohnort_dauerhaft_vorher_gericht`, `Behandlung.mitVerfuegung`, `mitVerfuegung_wie_feststehend`, `mitVerfuegung_offen_unterbleibt_nicht` (offene Wirksamkeit der Patientenverfügung als »Hinweise« im Sinn des § 253 Abs 4 ABGB)
 
 namespace AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
 
@@ -403,6 +410,8 @@ inductive WohnortErg where
   /-- Dauerhaft, die Genehmigung steht aus: Der Wohnort darf bis zur gerichtlichen Entscheidung
       geändert werden, sofern eine Rückkehr möglich ist (§ 257 Abs 3 Satz 2). -/
   | vorlaeufigBisGericht
+  /-- Die Person lehnt ab und ihr Wohl ist sonst nicht erheblich gefährdet: Die Vertretungshandlung hat zu unterbleiben (§ 250 Abs 2). -/
+  | unterbleibt
   deriving DecidableEq, Repr
 
 /-- § 257: Wohnortänderung. Entscheidungsfähige entscheiden selbst. Sonst entscheidet der Vertreter,
@@ -410,11 +419,13 @@ inductive WohnortErg where
     weiter oder der Vertreter hat keinen Wirkungsbereich). Dauerhafte Änderung: zuvor
     Gerichtsgenehmigung; bis dahin ist eine Änderung nur zulässig, wenn die Rückkehr möglich ist
     (sonst `none`). Der Vorsorgebevollmächtigte braucht die Genehmigung nur bei dauerhafter Verlegung ins
-    Ausland (Abs 4). -/
+    Ausland (Abs 4). Lehnt die Person den Umzug ab (`b.lehntAb`) und ist ihr Wohl sonst nicht erheblich gefährdet, unterbleibt er
+    (§ 250 Abs 2); sonst gilt das Gesagte, auch die Genehmigung nach Abs 3. -/
 def wohnort (b : Behandlung) (erforderlichFuerWohl dauerhaft rueckkehrMoeglich genehmigt
-    vorsorgebevollmaechtigt insAusland : Bool) : Option WohnortErg :=
+    vorsorgebevollmaechtigt insAusland wohlErheblichGefaehrdet : Bool) : Option WohnortErg :=
   if b.entscheidungsfaehig then some .selbst
   else if !(b.vertreterBereiche.contains .wohnortHeim) || !erforderlichFuerWohl then none
+  else if b.lehntAb && !wohlErheblichGefaehrdet then some .unterbleibt
   else if !dauerhaft then some .vertreter
   else if vorsorgebevollmaechtigt && !insAusland then some .vertreter
   else if genehmigt then some .vertreterNachGerichtsgenehmigung
@@ -423,23 +434,38 @@ def wohnort (b : Behandlung) (erforderlichFuerWohl dauerhaft rueckkehrMoeglich g
 
 /-- Befund (§ 257 Abs 3): Ein dauerhafter Wohnortwechsel durch den Erwachsenenvertreter ist nie ohne
     gerichtliche Genehmigung endgültig: ohne Genehmigung nur vorläufig oder gar nicht. -/
-theorem wohnort_dauerhaft_vorher_gericht (b : Behandlung) (e r : Bool)
+theorem wohnort_dauerhaft_vorher_gericht (b : Behandlung) (e r g : Bool)
     (hf : b.entscheidungsfaehig = false) :
-    wohnort b e true r false false false ≠ some .vertreter ∧
-    wohnort b e true r false false false ≠ some .vertreterNachGerichtsgenehmigung := by
-  simp [wohnort, hf]
+    wohnort b e true r false false false g ≠ some .vertreter ∧
+    wohnort b e true r false false false g ≠ some .vertreterNachGerichtsgenehmigung := by
+  refine ⟨?_, ?_⟩ <;> (unfold wohnort; repeat' split) <;> simp_all
+
+/-- Befund (§ 250 Abs 2): Lehnt die nicht entscheidungsfähige Person den Umzug ab und ist ihr Wohl sonst nicht erheblich gefährdet, entscheidet
+    keine Vertretung für den Umzug, weder vorläufig noch mit Genehmigung. -/
+theorem wohnort_ablehnung_unterbleibt (b : Behandlung) (e d r gen v a : Bool)
+    (hf : b.entscheidungsfaehig = false) (hl : b.lehntAb = true) :
+    wohnort b e d r gen v a false ≠ some .vertreter ∧
+    wohnort b e d r gen v a false ≠ some .vertreterNachGerichtsgenehmigung ∧
+    wohnort b e d r gen v a false ≠ some .vorlaeufigBisGericht := by
+  refine ⟨?_, ?_, ?_⟩ <;> (unfold wohnort; repeat' split) <;> simp_all
 
 /-- Beispiele für alle Ausgänge (Wirkungsbereich Wohnort/Heim). -/
 example :
     let b : Behandlung := { entscheidungsfaehig := false, vertreterBereiche := [.wohnortHeim] }
-    wohnort { b with entscheidungsfaehig := true } true true true false false false = some .selbst ∧
-    wohnort b true false true false false false = some .vertreter ∧
-    wohnort b true true true true false false = some .vertreterNachGerichtsgenehmigung ∧
-    wohnort b true true true false false false = some .vorlaeufigBisGericht ∧
-    wohnort b true true false false false false = none ∧
-    wohnort b false false true false false false = none ∧
-    wohnort b true true true false true false = some .vertreter ∧
-    wohnort b true true true false true true = some .vorlaeufigBisGericht := by
+    let nein : Behandlung := { b with lehntAb := true }
+    wohnort { b with entscheidungsfaehig := true } true true true false false false false = some .selbst ∧
+    wohnort b true false true false false false false = some .vertreter ∧
+    wohnort b true true true true false false false = some .vertreterNachGerichtsgenehmigung ∧
+    wohnort b true true true false false false false = some .vorlaeufigBisGericht ∧
+    wohnort b true true false false false false false = none ∧
+    wohnort b false false true false false false false = none ∧
+    wohnort b true true true false true false false = some .vertreter ∧
+    wohnort b true true true false true true false = some .vorlaeufigBisGericht ∧
+    wohnort nein true false true false false false false = some .unterbleibt ∧
+    wohnort nein true true true true true false false = some .unterbleibt ∧
+    wohnort nein true false true false false false true = some .vertreter ∧
+    wohnort nein true true true false false false true = some .vorlaeufigBisGericht ∧
+    wohnort { nein with entscheidungsfaehig := true } true true true false false false false = some .selbst := by
   decide
 
 end AustrianLawLean.ABGB.ErwachsenenschutzBehandlung

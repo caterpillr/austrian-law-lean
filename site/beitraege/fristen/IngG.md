@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Ingenieur-Zertifizierung: das Fachgespräch absagen, damit der Teil der Taxe dafür zurückkommt (ohne Verschulden gilt das nicht) | 1 Woche | rückwärts vom Termin des Fachgesprächs | nicht sicher, früher handeln | Der Teil der Taxe verfällt | [§ 9 IngG 2017](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190499/NOR40190499.html) · [Modell](AustrianLawLean/IngG/Ingenieurgesetz2017.lean) |

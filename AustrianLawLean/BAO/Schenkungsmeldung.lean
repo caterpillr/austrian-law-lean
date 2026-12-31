@@ -4,11 +4,12 @@ import AustrianLawLean.BAO.Fristen
 # Schenkungsmeldung und Angehörigenbegriff (§ 121a, § 25 BAO)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, Bundesabgabenordnung (Gesetzesnummer 10003940).
-§ 121a (`NOR40217477`), § 25 (`NOR40112945`). Für § 121a ist eine künftige Fassung kundgemacht
-(`ris.py … § 121a --datum 2028-01-01` liefert `NOR40274641`): Abs 5 verlangt dann die Übermittlung des
-amtlichen elektronischen Formulars im Verfahren FinanzOnline, Abs 6 (Verordnungsermächtigung) entfällt
-(Art 13 Z 19 lit b, BGBl. I Nr. 97/2025). Alles, was dieses Modul modelliert (Abs 1 bis 4, 8), ist dort
-unverändert; das genaue Inkrafttreten wurde nicht geprüft.
+§ 121a (`NOR40217477`), § 25 (`NOR40112945`). Ab 1. Jänner 2027 gilt § 121a in der Fassung `NOR40274641`
+(BGBl. I Nr. 97/2025, § 323 Abs 88 BAO): Abs 5 verlangt die Übermittlung des amtlichen elektronischen Formulars im
+Verfahren FinanzOnline, Abs 6 (Verordnungsermächtigung) entfällt. Die übrigen Absätze, die dieses Modul modelliert
+(Abs 1 bis 4, 8), sind unverändert.
+
+* **§ 121a Abs 5 BAO** (ab 1. 1. 2027): „Die Anzeige hat durch Übermittlung des amtlichen elektronischen Formulars im Verfahren FinanzOnline zu erfolgen, es sei denn die elektronische Übermittlung ist nicht zumutbar.“
 
 Zitate:
 * **§ 121a Abs 1 BAO:** „Schenkungen unter Lebenden (§ 3 Erbschafts- und Schenkungssteuergesetz 1955)
@@ -107,7 +108,7 @@ das prüft der Aufrufer. (3) Ob eine Schenkung vorliegt, ist ein Parameter (`Vor
   Parameter `inlandsbezug`).
 * Die Befreiungen der lit c (§ 15 ErbStG 1955) und lit d (Stiftungseingangssteuer) nur als Parameter;
   was ein „übliches Gelegenheitsgeschenk“ ist, ebenso.
-* Form und Inhalt der Anzeige (Abs 5, 6), die Beweislast in Abs 8 nur als einfache Bedingung, die
+* Inhalt der Anzeige (Abs 6, bis 2026 auch die Form durch Verordnung), die Beweislast in Abs 8 nur als einfache Bedingung, die
   Anzeige im Fall von Rechtsanwälten und Notaren im Einzelnen.
 * Die Zusammenrechnung mehrerer Erwerbe von verschiedenen Personen und die Reihenfolge, in der mehrere
   Erwerbe an einem Tag anfallen.
@@ -590,5 +591,25 @@ theorem beweislast_beispiele :
     beweislastBeimAbgabepflichtigen tochter2 true = false ∧
     beweislastBeimAbgabepflichtigen tochter1 false = false := by
   decide
+
+/-! ## Form der Anzeige (§ 121a Abs 5, ab 2027) -/
+
+/-- Auf welchem Weg anzuzeigen ist. -/
+inductive Anzeigeform where
+  /-- Amtliches elektronisches Formular über FinanzOnline. -/
+  | finanzOnline
+  /-- Die elektronische Übermittlung ist nicht zumutbar: Die Pflicht zum Formular über FinanzOnline gilt nicht. -/
+  | andereForm
+  /-- § 121a Abs 5 in dieser Fassung gilt noch nicht. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 121a Abs 5 (ab 2027): FinanzOnline, außer die elektronische Übermittlung ist nicht zumutbar. -/
+def anzeigeform (tag : Datum) (zumutbar : Bool) : Anzeigeform :=
+  if tag.jahr < 2027 then .nichtGeregelt else if zumutbar then .finanzOnline else .andereForm
+
+theorem anzeigeform_beispiele :
+    anzeigeform ⟨2027, 1, 1⟩ true = .finanzOnline ∧ anzeigeform ⟨2027, 1, 1⟩ false = .andereForm ∧
+    anzeigeform ⟨2026, 12, 31⟩ true = .nichtGeregelt := by decide
 
 end AustrianLawLean.BAO.Schenkungsmeldung

@@ -19,6 +19,7 @@ import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.EStG.Gewinnermittlung
+import AustrianLawLean.EStG.GewinnRueckstellungen
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Handwerksrechte150
 import AustrianLawLean.GewO.Markt286
@@ -112,15 +113,39 @@ theorem frage_ueberschreiten_grenze :
 
 open UGB.Rechnungslegung EStG.Gewinnermittlung in
 /-- **Frage:** Ich bin Einzelunternehmer und mache 500 000 Euro Umsatz im Jahr. Muss ich bilanzieren?
-    **Antwort:** Nein. Einzelunternehmer sind nach § 189 Abs 1 Z 3 UGB erst rechnungslegungspflichtig,
-    wenn sie mehr als 700 000 Euro Umsatzerlöse im Geschäftsjahr erzielen, und zwar erst nach zwei
-    Jahren in Folge (ab dem zweitfolgenden Geschäftsjahr) oder schon im Folgejahr bei mindestens
-    1 000 000 Euro. Bei 500 000 Euro Umsatz dürfen Sie die Einnahmen-Ausgaben-Rechnung nach § 4
-    Abs 3 EStG verwenden, solange Sie nicht freiwillig Bücher führen. -/
+    **Antwort:** Nein, dann reicht die Einnahmen-Ausgaben-Rechnung (§ 4 Abs 3 EStG), außer Sie führen freiwillig Bücher. Pflicht
+    wird es ab dem übernächsten Jahr, wenn Sie zwei Jahre hintereinander über der Grenze liegen: eine Million Euro für
+    Geschäftsjahre ab Beginn 2027, davor 700 000 Euro. Schon im nächsten Jahr gilt sie ab 1 500 000 Euro (vor 2027: 1 000 000 Euro)
+    in einem Jahr, und freie Berufe sowie Land- und Forstwirte sind ausgenommen (§ 189 Abs 4 UGB). -/
 theorem frage_bilanzieren :
-    pflicht (fun _ => 50000000) 5 = false ∧
-    pflicht (fun _ => 80000000) 5 = true ∧
-    zulaessigFuer .sonstigerUnternehmer (pflicht (fun _ => 50000000) 5) false = true := by
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 50000000) 5 = some false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 50000000) 5 = some false ∧
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 5 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 5 = some false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 100000001) 5 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 4 then 150000000 else 0) 5 = some true ∧
+    pflicht ⟨2026, 1, 1⟩ (fun k => if k = 4 then 100000000 else 0) 5 = some true ∧
+    (pflicht ⟨2027, 1, 1⟩ (fun _ => 50000000) 5).map (zulaessigFuer .sonstigerUnternehmer · false) = some true := by
+  decide
+
+open UGB.Rechnungslegung in
+/-- **Frage:** Ich bin Einzelunternehmer, habe 2025 und 2026 jeweils 800 000 Euro umgesetzt und bilanziere. Muss ich das auch 2027?
+    **Antwort:** Nein: Für Geschäftsjahre ab Beginn 2027 endet die Pflicht, wenn der Umsatz in den zwei Geschäftsjahren davor (bei
+    Kalenderjahr 2025 und 2026) höchstens je eine Million Euro betrug (§ 189, § 906 Abs 58 UGB). Lag er in beiden darüber oder in
+    einem bei mindestens 1 500 000 Euro, müssen Sie weiter bilanzieren; liegt sonst nur eines darüber, kann die Antwort offen sein.
+    Haben Sie einen Gewerbebetrieb und wollen steuerlich bei der Gewinnermittlung nach § 5 EStG bleiben, beantragen Sie das in der
+    Steuererklärung für das erste Jahr ohne Pflicht (§ 5 Abs 2 EStG); der Antrag gilt, bis Sie ihn widerrufen. Ohne Antrag gilt
+    gewillkürtes Betriebsvermögen (nicht nötiges, aber bilanziertes Vermögen) als entnommen, was Steuer auslösen kann (EStR 2000
+    Rz 430c). Freiwillig dürfen Sie weiter Bücher führen; klären Sie das vorher mit Ihrer Steuerberatung. -/
+theorem frage_bilanzieren_ab_2027 :
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 3 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = some false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 2 then 150000000 else 80000000) 4 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 3 then 150000000 else 80000000) 4 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ beispielGemischt 4 = none ∧
+    EStG.GewinnRueckstellungen.antragWirkt 2027 none 2027 = true ∧
+    (pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4).map (EStG.Gewinnermittlung.zulaessigFuer .sonstigerUnternehmer · true) = some false := by
   decide
 
 /-! ## Mängelrüge -/

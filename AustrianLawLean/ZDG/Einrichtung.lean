@@ -1,12 +1,15 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Wer Zivildiener beschäftigen darf: Anerkennung, Widerruf, Vorgesetzte, Meldepflichten (§§ 4, 38, 39 ZDG)
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, Gesetzesnummer `10005603`: § 4 (`NOR40263247`), § 38 (`NOR40263260`), § 39
-(`NOR40263261`, alle seit 19. Juli 2024).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `10005603`: § 4 (`NOR40282448`), § 38 (`NOR40282465`), § 39
+(`NOR40263261`). Zum Vergleich: §§ 4 und 38 in der bis 28. Dezember 2026 geltenden Fassung (`NOR40263247`, `NOR40263260`). Die Änderungen
+durch BGBl. I Nr. 126/2026 (zum Inkrafttreten siehe `ZDG.Verlaengerung`) betreffen § 4 Abs 3 Satz 2 und 3 sowie § 38 Abs 1 Z 4, Abs 3
+und Abs 5a Satz 2.
 
 Zitate:
 * **§ 4 Abs 2:** „In Betracht kommen Einrichtungen 1. des Bundes, der Länder, der Gemeinden und Gemeindeverbände, 2. sonstiger
@@ -16,6 +19,11 @@ Zitate:
   genannten Gebiete dient und 2. eine dem Wesen des Zivildienstes entsprechende Einschulung, Beschäftigung, Leitung und Betreuung der
   Zivildienstpflichtigen gewährleistet und 3. dafür Sorge trägt, dass die technische Infrastruktur zur computerunterstützten Absolvierung
   des Ausbildungsmoduls gemäß § 22a im Wege des E-Learnings zur Verfügung gestellt wird.“
+* **§ 4 Abs 3 Satz 2 und 3** (seit 29. Dezember 2026): „Eine dem Wesen des Zivildienstes als Wehrersatzdienst entsprechende Leitung im
+  Sinne der Z 2 liegt vor, wenn zumindest ein Vorgesetzter in der jeweiligen Einrichtung bzw. Einsatzstelle vollzeitbeschäftigt ist und
+  während der Arbeitszeiten der Zivildienstleistenden ein Vorgesetzter in der jeweiligen Einrichtung oder Einsatzstelle beschäftigt ist.“
+  „Eine dem Wesen des Zivildienstes entsprechende Beschäftigung im Sinne der Z 2 liegt vor, wenn der Zivildienstleistende entweder in der
+  Einrichtung tätig ist, der er zugewiesen ist oder in einer einzelnen Einsatzstelle je Arbeitstag tätig ist.“
 * **§ 4 Abs 1 Z 2:** „wie viele Zivildienstplätze in der Einrichtung zugelassen werden sowie, falls der Rechtsträger dies beantragt, dass
   diese Zahl für die Dauer von höchstens zwei Monaten um höchstens zwei Plätze überschritten werden darf;“
 * **§ 4 Abs 4:** „Die Anerkennung nach Abs. 1 ist vom Landeshauptmann zu widerrufen, wenn 1. dies der Rechtsträger der Einrichtung
@@ -32,7 +40,8 @@ Zitate:
   vorangegangenen Kalenderjahr den Wert von 90%, können Anerkennungen zusätzlicher Einrichtungen und Plätze nur im Bereich der in den § 8
   Abs. 1 angeführten Sparten erfolgen.“
 * **§ 38 Abs 5a:** „Der Vorgesetzte ist verpflichtet, das Modul gemäß § 4 Abs. 3a positiv zu absolvieren und dem Rechtsträger der
-  Einrichtung die Bestätigung über den positiven Abschluss zeitgerecht zu übermitteln. Die positive Absolvierung dieses Moduls ist
+  Einrichtung die Bestätigung über den positiven Abschluss zeitgerecht zu übermitteln. Der Rechtsträger der Einrichtung hat die Bestätigung an
+  den Landeshauptmann zu übermitteln. Die positive Absolvierung dieses Moduls ist
   längstens alle drei Jahre zu wiederholen. Erfolgt kein zeitgerechter Nachweis über die positive Absolvierung, ist die Ausübung der
   Vorgesetztenfunktion durch diese Person nicht mehr zulässig.“
 * **§ 39 Abs 1 Z 1:** „unverzüglich die Zivildienstserviceagentur zu verständigen, wenn der Zivildienstleistende die ihm nach den §§ 22,
@@ -69,6 +78,8 @@ Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSi
 
 ## Annahmen und Lesarten
 
+* § 4 Abs 3 Satz 2 und 3 sagen, wann die wesensgemäße Leitung oder Beschäftigung „vorliegt, wenn …“. Das ist eine hinreichende
+  Bedingung; ob es daneben andere Wege gibt, sagt der Text nicht: Fehlt ein Merkmal, ist das Ergebnis `offen`, kein Umkehrschluss.
 * ‚in den letzten drei Jahren‘ und ‚drei Jahre lang‘: Der Nachweis bzw. die Anmeldung zählt bis einschließlich des gleich bezeichneten
   Tages drei Jahre später. Hat es nie einen Nachweis gegeben und ist die Anerkennung jünger als drei Jahre, ist es offen.
 * Fällt der Jahrestag auf einen freien Tag, sind die Tage bis zum nächsten Werktag offen (Lesart zu § 33 Abs 2 AVG; Gegenlesart: reiner
@@ -84,9 +95,10 @@ Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSi
 * @nicht-modelliert 10005603/p4/abs3a: Nachweis der Betreuung durch das Modul; der Nachweis steht in `keinModulnachweis`.
 * @nicht-modelliert 10005603/p4/abs3b: Ziel und Gestaltung des Moduls.
 * @nicht-modelliert 10005603/p4/abs6: Verzeichnis der Einrichtungen.
-* @nicht-modelliert 10005603/p38/abs1: Belehrung, Einschulung, Einsatz nach Qualifikation, ohne Zahl.
+* @nicht-modelliert 10005603/p38/abs1: Belehrung, Einschulung, Einsatz nach Qualifikation, Bekanntgabe des Arztes, ohne Zahl.
 * @nicht-modelliert 10005603/p38/abs2: Technik für das Modul.
-* @nicht-modelliert 10005603/p38/abs3: angemessene Beschäftigung, Wertung ohne Folge im Modell.
+* @nicht-modelliert 10005603/p38/abs3: angemessene Beschäftigung und (erst ab Inkrafttreten der Verlängerung) Ausbildungen samt
+  Verordnungsermächtigung, Wertung ohne Folge im Modell.
 * @nicht-modelliert 10005603/p38/abs4: Verweis auf Schutzvorschriften.
 * @nicht-modelliert 10005603/p38/abs5: Bekanntgabe der Vorgesetzten.
 * @nicht-modelliert 10005603/p38/abs6: Aufsicht der Vorgesetzten.
@@ -178,6 +190,28 @@ example : anerkennungsfaehig .gebietskoerperschaft .ja .ja true ⟨2027, 1, 4⟩
     anerkennungsfaehig .gebietskoerperschaft .offen .ja true ⟨2027, 1, 4⟩ = some .offen ∧ anerkennungsfaehig .keineJuristischePerson .ja .ja true ⟨2027, 1, 4⟩ = some .nein ∧
     anerkennungsfaehig .gebietskoerperschaft .ja .nein true ⟨2027, 1, 4⟩ = some .nein ∧
     anerkennungsfaehig .gebietskoerperschaft .ja .ja true ⟨2019, 6, 30⟩ = none := by decide
+
+/-- § 4 Abs 3 Satz 2 (seit 29. Dezember 2026): Liegt die wesensgemäße Leitung vor? „liegt vor, wenn“ ist eine hinreichende
+    Bedingung: Fehlt ein Merkmal, ist es `.offen`, nicht `nein`. Früher `none`.
+    @key 10005603/p4/abs3/s1/satz1 -/
+def leitungWesensgemaess (stichtag : Datum) (ein_vorgesetzterVollzeit waehrendArbeitszeitVorgesetzter : Bool) : Option Wertung :=
+  if Datum.lt stichtag Verlaengerung.abNovelle2026 then none
+  else some (if ein_vorgesetzterVollzeit && waehrendArbeitszeitVorgesetzter then .ja else .offen)
+
+/-- § 4 Abs 3 Satz 3 (seit 29. Dezember 2026): Liegt die wesensgemäße Beschäftigung vor? `inZugewiesener`: tätig in der zugewiesenen
+    Einrichtung; `einsatzstellenAmTag`: Zahl der Einsatzstellen, in denen er sonst an einem Arbeitstag tätig ist. Auch hier nur
+    hinreichend: sonst `.offen`. Früher `none`.
+    @key 10005603/p4/abs3/s1/satz2 -/
+def beschaeftigungWesensgemaess (stichtag : Datum) (inZugewiesener : Bool) (einsatzstellenAmTag : Nat) : Option Wertung :=
+  if Datum.lt stichtag Verlaengerung.abNovelle2026 then none
+  else some (if inZugewiesener || einsatzstellenAmTag == 1 then .ja else .offen)
+
+example :
+    leitungWesensgemaess ⟨2027, 1, 4⟩ true true = some .ja ∧ leitungWesensgemaess ⟨2027, 1, 4⟩ false true = some .offen ∧
+    leitungWesensgemaess ⟨2027, 1, 4⟩ true false = some .offen ∧ leitungWesensgemaess ⟨2026, 12, 28⟩ true true = none ∧
+    beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ true 3 = some .ja ∧ beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 1 = some .ja ∧
+    beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 2 = some .offen ∧ beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 0 = some .offen ∧
+    beschaeftigungWesensgemaess ⟨2026, 12, 28⟩ false 1 = none := by decide
 
 /-! ## Plätze: die Überschreitung (§ 4 Abs 1 Z 2) -/
 
@@ -348,9 +382,10 @@ example : neuePlaetzeGesperrt 899 false ⟨2027, 1, 4⟩ = some true ∧ neuePla
 
 /-- § 38 Abs 5a: Darf die Person am Tag `stichtag` die Vorgesetztenfunktion ausüben? `letzte`: Tag der letzten positiven, nachgewiesenen
     Absolvierung des Moduls. Vor Juli 2019 `none`.
-    @key 10005603/p38/abs5a/satz2
     @key 10005603/p38/abs5a/satz3
-    @key 10005603/p38/abs5a/satz1 -/
+    @key 10005603/p38/abs5a/satz4
+    @key 10005603/p38/abs5a/satz1
+    @nicht-modelliert 10005603/p38/abs5a/satz2: Weitergabe der Bestätigung an den Landeshauptmann. -/
 def vorgesetztenfunktionZulaessig (letzte : Option Datum) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag abJuli2019 then none
   else some (match letzte with
@@ -401,5 +436,9 @@ example :
     keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 10⟩ = some .offen ∧ keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 11⟩ = some .offen ∧
     keinModulnachweis ⟨2021, 3, 10⟩ none ⟨2024, 3, 12⟩ = some .ja := by
   decide
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : leitungWesensgemaess ⟨2026, 12, 29⟩ true true = some .ja ∧
+    beschaeftigungWesensgemaess ⟨2026, 12, 29⟩ true 1 = some .ja := by decide
 
 end AustrianLawLean.ZDG.Einrichtung

@@ -55,7 +55,7 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (60 Treff
 
 * Die Verordnung nach Abs 1a (zusätzliche Arten), die Arten im Anhang, die Kampfzone des Waldes und Windschutzanlagen (§ 2), vorübergehend verminderte Bestockung und dauernd unbestockte Nebenflächen (Abs 2 und 3, siehe `ForstG.Waldboden`), Forstgärten
   und Forstsamenplantagen, Christbaumkulturen und Agroforstflächen im Einzelnen (Abs 5), die Bestimmungen der §§ 43 bis 46 (Abs 4 Schlusssatz, Abs 6).
-* Das Verfahren der Feststellung der Waldeigenschaft (§ 5), Rodung (siehe `ForstG.Rodung`), Wiederbewaldung (siehe `ForstG.Wiederbewaldung`).
+* Das Verfahren der Feststellung der Waldeigenschaft (§ 5, siehe `ForstG.Feststellung`), Rodung (siehe `ForstG.Rodung`), Wiederbewaldung (siehe `ForstG.Wiederbewaldung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

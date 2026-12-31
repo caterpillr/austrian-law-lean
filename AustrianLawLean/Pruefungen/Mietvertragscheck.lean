@@ -458,8 +458,9 @@ theorem mindestMonate_wie_pruefung2 (d : Datum) (u : Bool) :
     mindestMonate d u = MRG.Mietvertrag.mindestbefristungAm d u := by
   simp [mindestMonate, MRG.Mietvertrag.mindestbefristungAm, abschluss_wie_uebergangsrecht49k]
 
-/-- § 1 MRG: der Anwendungsbereich aus den Tatsachen. -/
-def bereich (v : Vertrag) : MRG.Anwendungsbereich.Bereich := MRG.Anwendungsbereich.bereich v.objekt
+/-- § 1 MRG: der Anwendungsbereich aus den Tatsachen. Maßgeblich für § 49d Abs 2 MRG ist der Abschlusstag des Vertrags. -/
+def bereich (v : Vertrag) : MRG.Anwendungsbereich.Bereich :=
+  MRG.Anwendungsbereich.bereich { v.objekt with vertragsschluss := v.abschluss }
 
 /-- Gelten §§ 29 bis 36 MRG für den Vertrag? -/
 def mrgSchutz (v : Vertrag) : Bool :=
@@ -2108,7 +2109,7 @@ def entstehungText : MRG.Anwendungsbereich.Entstehung → String
   | .dachbodenMitAusbauabrede => "unausgebauter Dachboden mit Ausbauabrede"
   | .zubau => "durch Zubau"
 
-/-- Die Tatsachen zum Mietgegenstand, alle Felder von `MRG.Anwendungsbereich.Objekt` (die `bereich` liest). -/
+/-- Die Tatsachen zum Mietgegenstand, alle Felder von `MRG.Anwendungsbereich.Objekt` (die `bereich` liest) außer `vertragsschluss`, das `bereich` durch den Abschlusstag ersetzt. -/
 def objektText (o : MRG.Anwendungsbereich.Objekt) : String :=
   let befristet := match o.befristetMonate with
     | some m => s!"Befristung nach Abs 2 Z 3: {monateText m}"
@@ -2118,7 +2119,7 @@ def objektText (o : MRG.Anwendungsbereich.Objekt) : String :=
   s!"sozialpädagogisch betreutes Wohnen {jaNein o.karitativ} (Z 1a); Dienstwohnung {jaNein o.dienstwohnung} (Z 2); " ++
   s!"{befristet}; Kategorie A oder B {jaNein o.kategorieAB}; berufsbedingte Zweitwohnung {jaNein o.berufszweitwohnung}; " ++
   s!"Freizeit-Zweitwohnung {jaNein o.freizeitzweitwohnung} (Z 4); gewöhnlicher Aufenthalt anderswo {jaNein o.gewoehnlicherAufenthaltAnderswo}; " ++
-  s!"{o.selbstaendigeObjekte} selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung {jaNein o.gemeinnuetzigeBauvereinigung} (Abs 3); " ++
+  s!"{o.selbstaendigeObjekte} selbständige Objekte im Gebäude (Z 5), davon Geschäftsräume: {o.geschaeftsraeume}; gemeinnützige Bauvereinigung {jaNein o.gemeinnuetzigeBauvereinigung} (Abs 3); " ++
   s!"Baubewilligung des Gebäudes {datumTextLang o.baubewilligungGebaeude}; öffentliche Mittel {jaNein o.oeffentlicheMittel}; " ++
   s!"entstanden {entstehungText o.entstehung}; Baubewilligung des Ausbaus {datumTextLang o.baubewilligungAusbau}; " ++
   s!"Wohnungseigentum {jaNein o.wohnungseigentum}; Wirtschaftspark {jaNein o.wirtschaftspark} (Abs 5)."

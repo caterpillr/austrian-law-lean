@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/KHVG.lean", "zeilen": [{"summe": "d4e37fb5ed", "id": "khvg_fremde_versicherung_melden", "satz": "khvg_fremde_versicherung_melden", "im_satz": "anzeigeFristWochen = 4", "im_text": "vier Wochen"}], "saetze": {"khvg_fremde_versicherung_melden": "AustrianLawLean.KHVG.Direktanspruch.anzeigeFristWochen = 4"}}

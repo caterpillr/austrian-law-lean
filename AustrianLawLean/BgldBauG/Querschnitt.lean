@@ -7,6 +7,10 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 23. Dezember 2026. § 16: LBG40020734, § 17: LBG40029791. (Querschnitt:
 die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 16 Abs 1 Bgld. BauG: „Maßnahmen zur Erhaltung, Instandsetzung oder Verbesserung von Bauten und
 Bauteilen sowie sonstige Bauvorhaben, bei welchen baupolizeiliche Interessen (§ 3) nicht wesentlich
 beeinträchtigt werden, bedürfen keines Bauverfahrens, sind aber der Baubehörde vom Bauwerber spätestens
@@ -58,16 +62,15 @@ betreffen das Verfahren oder andere Vorhaben.
 
 ## Nicht modelliert
 
-* Das Feld `abstandsflaechenEingehalten` wird nicht ausgewertet; der Sockel (`sockelhoehe`, Z 4
-  erster Teil: Sockel bis 1 m) wird nicht ausgewertet: Das Modell nimmt die Einfriedung samt Sockel
-  als Einfriedung bis 2 m Höhe.
+* Das Feld `abstandsflaechenEingehalten` wird nicht ausgewertet. Die `hoehe` der Einfriedung zählt samt
+  Sockel (Lesart).
 * Photovoltaikanlagen (nicht in der Liste des § 16 Abs 3; `none`), Schutzzonen (`schutzzone = true`
   ergibt `none`).
 * Ob ein Carport ein „Bau“ nach Abs 3 Z 3 ist, ist Anwendung dieser Ziffer (unbestimmter Begriff);
   er muss freistehend sein (`Lage.angebaut = false`), sonst und über der Schwelle `none`.
 * Die Feststellung der Behörde im Zweifelsfall (§ 16 Abs 2), die „durchschnittliche“ Tiefe (das Modell
   nimmt die `tiefe` des Vorhabens), die Vorschriften der Bauverfahren (§§ 17 ff).
-* Sockel bis 1 m (Z 4 erster Teil) als eigenes Vorhaben.
+* Sockel bis 1 m (Z 4 erster Teil) als eigenes Vorhaben ohne Einfriedung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -95,7 +98,7 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   | .photovoltaik _ => none
   | .carport f _ =>
       if widmungOk l.widmung && f ≤ qm 20 && !l.angebaut then some .mitteilung else none
-  | .einfriedung h _ _ => if h ≤ meter 2 then some .mitteilung else none
+  | .einfriedung h s _ => if h ≤ meter 2 && s ≤ meter 1 then some .mitteilung else none
 
 /-- Randfälle beim Gartenhaus im Hausgarten: 20 m² mitteilungspflichtig, 1 dm² mehr `none`; in der
     Grünfläche-Hausgärten wie im Bauland, im Grünland `none`. -/
@@ -125,10 +128,22 @@ theorem angebaut_none :
     verfahren (.gartenhaus (qm 15) 250 400 true) { Lage.hausgarten with angebaut := true } = none := by
   decide
 
+/-- Randfälle beim Carport: 20 m² mitteilungspflichtig, 1 dm² mehr `none`. -/
+theorem carport_flaeche_randfaelle :
+    verfahren (.carport (qm 20) 250) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.carport (qm 20 + 1) 250) Lage.hausgarten = none := by
+  decide
+
 /-- Randfälle bei der Einfriedung: 2 m mitteilungspflichtig, 2,01 m `none`. -/
 theorem einfriedung_randfaelle :
     verfahren (.einfriedung 200 30 false) Lage.hausgarten = some .mitteilung ∧
     verfahren (.einfriedung 201 30 false) Lage.hausgarten = none := by
+  decide
+
+/-- Randfälle beim gemauerten Sockel: 1 m mitteilungspflichtig, 1,01 m `none`. -/
+theorem einfriedung_mauersockel_randfaelle :
+    verfahren (.einfriedung 200 100 false) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.einfriedung 200 101 false) Lage.hausgarten = none := by
   decide
 
 /-- Das Burgenland kennt für diese Vorhaben in diesem Querschnitt nie ein „frei“ und nie eine

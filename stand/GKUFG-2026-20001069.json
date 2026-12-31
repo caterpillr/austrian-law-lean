@@ -1,0 +1,195 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001069",
+  "indizes": [
+    "2400 Gemeindebedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40055736",
+      "hash": "sha256:0e45026f7454ad3c0f24b08f5ba4a0f9f515b8efccd9cedaaab1511b1431fa2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40055747",
+      "hash": "sha256:7a059e31864170b4c056e28ec18037dd6fd39e1e08a3820d6e89f96d839a5a03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40055762",
+      "hash": "sha256:368936ac292975d2688b8ccc39fd0b594492d565e4444075010346c01ffc897c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LTI40055763",
+      "hash": "sha256:9dbe7a49d737c8385f379c9275f932a5b24e25104798fcb44a0179e03e161dd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LTI40055764",
+      "hash": "sha256:b5878d6c7dc649acacbdfc64b260e2626406ab1bc8047fdbe3a24e4a22fcc486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LTI40055765",
+      "hash": "sha256:ae8531ee4943780b03472d6edb99520b65391bbdf6cc645ad35d9230dd5ee7f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LTI40055769",
+      "hash": "sha256:ee32f86f4b3814408a51b3ba71cf848c9e215d566ae35e118127885fb2d97159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LTI40055770",
+      "hash": "sha256:7363d1d76161b2b0189659365ae88da43a85c1d0bfee3196f6807cf7375d33de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "notiz": "nur genannt, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Fristen.lean",
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40055771",
+      "hash": "sha256:b4cc95381e0539b51e168f5b39a33417fe8c18d8ce0c53212be9f4736f4fd822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LTI40055772",
+      "hash": "sha256:ec6c5dc29b58af280727539157fe058c6f3b582337414729aaf1a3683470eb61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Fristen.lean",
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LTI40055773",
+      "hash": "sha256:9355ae890c261a509528e2c571312238ef9747876ad782e0fe60ea81dd54e8f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LTI40055774",
+      "hash": "sha256:0cced37f14f77d84dc13f1ab480c691068184a2e90bab3a5807f40d9263fa1ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "GKUFG 2026",
+      "gesetzesnummer": "20001069",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LTI40055805",
+      "hash": "sha256:57d101f72cc75dc90b5feadc0595cb8090696eb2a03c4e68abb1dca722073c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGemKUFG/Versehrtenrente.lean",
+        "AustrianLawLean/TirGemKUFG/Hinterbliebene.lean"
+      ]
+    }
+  ]
+}

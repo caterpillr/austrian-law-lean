@@ -1,8 +1,26 @@
+import AustrianLawLean.KKBBG.Jahr
+import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.Umwelthaftung.Anwendung
+import AustrianLawLean.TBG.Meldeverordnung
+import AustrianLawLean.AIDSG.AIDS
+import AustrianLawLean.SbgLVBG.Karenz
+import AustrianLawLean.WrKGG.Bewilligung
+import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgKBBG.Bewilligung
+import AustrianLawLean.WrKGG.Aufsicht
+import AustrianLawLean.OoeLVBG.Bezuege
+import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.PsychThG.Pflichten
+import AustrianLawLean.PsychThG.Dienstleistung
+import AustrianLawLean.StmkTanzG.Betrieb
+import AustrianLawLean.ZTG.Ausuebung
+import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
+import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.AmSteuer
 import AustrianLawLean.KFG.Tuning
@@ -14,6 +32,9 @@ import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.ASVG.Meldungen
+import AustrianLawLean.ASVG.Auskunft42
+import AustrianLawLean.ASVG.Dienstgeber35
+import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Vornamen
@@ -72,8 +93,13 @@ import AustrianLawLean.SbgGVBG.Freistellung
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
+import AustrianLawLean.TirFischG.Schutz
+import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.OoeLuftEG.Kehrpflicht
 import AustrianLawLean.NOeSHAG.Ansprueche
+import AustrianLawLean.KtnAG.Betriebskontrolle
+import AustrianLawLean.OoeSHG.Einrichtungen
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.TKBG.Anmeldung
 import AustrianLawLean.SbgSHG.Rueckerstattung
@@ -81,7 +107,21 @@ import AustrianLawLean.NOeBestG.Totenbeschau
 import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.VbgBestG.Leiche
+import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Anlagen
+import AustrianLawLean.StmkLBG.Anzeige
+import AustrianLawLean.StWUG.Wohnunterstuetzung
+import AustrianLawLean.KFFG.Familienzuschuss
+import AustrianLawLean.KtnBStG.Anzeige
+import AustrianLawLean.KtnBStG.Totenbeschau
+import AustrianLawLean.StmkLBG.Totenbeschau
+import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
+import AustrianLawLean.KKJHG.Pflege
+import AustrianLawLean.BgldWettGebG.Sorgfalt
+import AustrianLawLean.KHKG.Heilvorkommen
+import AustrianLawLean.NoeHKG.Heilvorkommen
+import AustrianLawLean.SbgHKG.Heilvorkommen
+import AustrianLawLean.TirHKG.Heilvorkommen
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -233,6 +273,22 @@ theorem kind_fruehkarenz_steiermark :
     StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
     StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein := by decide +kernel
 
+/-- Frühkarenz im Salzburger Landesdienst: Bekanntgabe spätestens zwei Monate vor dem voraussichtlichen Geburtstermin (§ 35b Abs 2 L-VBG). -/
+theorem kind_fruehkarenz_salzburg_land :
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 2, 28⟩ = .ja ∧
+    SbgLVBG.Karenz.zweiMonateRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 3, 1⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst (§ 38 Abs 4 L-VBG): Wegfall der Voraussetzungen des Pflegekarenzurlaubs binnen zwei Wochen melden. -/
+theorem arbeit_sbg_pflegekarenz_wegfall :
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein := by decide +kernel
+
+/-- Salzburger Landesdienst (§ 41b Abs 5 L-VBG): Wegfall des Grundes der Familienhospizfreistellung binnen zwei Wochen melden.
+    Dieselbe Zwei-Wochen-Rechnung wie § 38 Abs 4. -/
+theorem arbeit_sbg_hospiz_wegfall :
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ = .ja ∧
+    SbgLVBG.Karenz.meldungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ = .nein := by decide +kernel
+
 /-- Frühkarenz bei einer Salzburger Gemeinde: Meldung spätestens eine Woche vor dem Antritt (§ 52a Abs 4). -/
 theorem kind_fruehkarenz_salzburg :
     SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧
@@ -246,6 +302,29 @@ theorem kind_tirol_anmeldung :
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 4, 30⟩, true, .anmeldung, false⟩ = .imFenster ∧
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .abmeldung, true⟩ = .imFenster ∧
     TKBG.Anmeldung.lage ⟨2027, ⟨2027, 1, 31⟩, false, .anmeldung, true⟩ = .nichtErforderlich := by decide +kernel
+
+/-- Tageseltern Salzburg (§ 39 Abs 1 S. KBBG): Die Einstellung ist anzuzeigen, wenn sie voraussichtlich einen Monat übersteigt; mehr als
+    zwei Standorte sind unzulässig. -/
+theorem kind_tageseltern_salzburg :
+    SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧
+    SbgKBBG.Tageseltern.einstellungAnzuzeigen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = true ∧
+    SbgKBBG.Tageseltern.standorteZulaessig 3 = false := by decide
+
+/-- Salzburg (§ 9 Abs 1, § 10 Abs 1 S. KBBG): Antrag auf Genehmigung fünf Monate vorher. -/
+theorem kind_salzburg_genehmigung_antrag :
+    SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ .nein .nein = some .ja ∧
+    SbgKBBG.Bewilligung.antragGenehmigung ⟨2027, 4, 2⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 2⟩ .nein .nein = some .nein ∧
+    SbgKBBG.Bewilligung.antragTraegerwechsel ⟨2027, 4, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 1⟩ = some .ja := by decide
+
+/-- Salzburg (§ 37c Abs 6 S. KBBG): Ohne Grundausbildung ein Jahr Zeit für den Abschluss und bis dahin die halbe Kinderzahl. -/
+theorem kind_tageseltern_grundausbildung :
+    SbgKBBG.Tageseltern.grundausbildungsAuflage { SbgKBBG.Tageseltern.musterAusbildung with grundausbildung := false } ⟨2027, 1, 4⟩ 4
+      = some ⟨some ⟨2028, 1, 4⟩, 2⟩ := by decide
+
+/-- Salzburg (§ 11 S. KBBG): Nach der Schließung binnen fünf Jahren ohne neuen Antrag wieder öffnen. -/
+theorem kind_salzburg_wiederaufnahme :
+    SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 15⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 15⟩ true = some .ja ∧
+    SbgKBBG.Bewilligung.wiederaufnahmeOhneAntrag ⟨2032, 3, 16⟩ SbgKBBG.Bewilligung.musterEinstellung ⟨2032, 3, 16⟩ true = some .nein := by decide
 
 /-! ## Heirat, Scheidung, Name -/
 
@@ -263,6 +342,18 @@ theorem heirat_reisepass :
     PassG.Versagung.entziehungReisepass ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ {} ⟨2027, 1, 1⟩ = false := by
   decide
 
+/-- Kärnten (§ 16a Abs 4 K-KBBG): Eine meldepflichtige Krankheit des Kindes oder einer Person im gemeinsamen Haushalt ist zu
+    melden. -/
+theorem kind_krankheit_kaernten :
+    KKBBG.Jahr.krankheitsmeldungPflicht false true = true ∧ KKBBG.Jahr.krankheitsmeldungPflicht true false = true ∧
+    KKBBG.Jahr.krankheitsmeldungPflicht false false = false := by decide
+
+/-- Gemeindedienst Steiermark (§ 15 GVBG): Änderungen des Personenstandes binnen zwei Wochen mit Urkunden anzeigen (hier ohne
+    Verschiebung gerechnet). -/
+theorem heirat_gemeindedienst_steiermark :
+    StmkGVBG.Aufnahme.anzeigeRechtzeitig .keine Grundlagen.Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    StmkGVBG.Aufnahme.anzeigeRechtzeitig .keine Grundlagen.Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
 /-- Familienbeihilfe: ein Monat ab Bekanntwerden (FLAG § 25); hier 4. 11. bis 4. 12. 2026. -/
 theorem familienbeihilfe_meldefrist :
     FLAG.Rueckforderung.meldefristEnde kalender2026 ⟨2026, 11, 4⟩ = some (tagNr 2026 12 4) := by decide +kernel
@@ -275,6 +366,21 @@ theorem heirat_pension : ASVG.Meldungen.meldeFrist .pension .bezug = .wochen 2 :
 /-- Krankmeldung ohne Verzug; Säumnis kostet Entgelt für ihre Dauer (EFZG § 4 Abs 1, 4). -/
 theorem arbeit_krankmeldung :
     EFZG.Meldung.meldeFrist = .unverzueglich ∧ EFZG.Krankenstand.entgeltTageNachSaeumnis 10 3 = 7 := by decide
+
+/-- Landesdienst Oberösterreich (§ 13 Abs 4, 5 Oö. LVBG): ärztliche Bescheinigung bei mehr als drei Arbeitstagen oder auf Verlangen;
+sonst entfallen die Bezüge, außer unabwendbare Hindernisse sind glaubhaft. -/
+theorem arbeit_ooe_bescheinigung :
+    OoeLVBG.Bezuege.bescheinigungNoetig true 4 false = true ∧
+    OoeLVBG.Bezuege.bescheinigungNoetig true 3 false = false ∧
+    OoeLVBG.Bezuege.bescheinigungNoetig true 1 true = true ∧
+    OoeLVBG.Bezuege.bezuegeEntfallen .ja .nein = .ja := by decide
+
+/-- Landesdienst Oberösterreich (§ 14 Abs 4 Oö. LVBG): Ansuchen vor der Aufnahme, wenn die Entgelte zusammen 400 Euro im Monat
+übersteigen (nicht Konsiliarfachärzte). -/
+theorem arbeit_ooe_nebenbeschaeftigung :
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40001] false = some true ∧
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40000] false = some false ∧
+    OoeLVBG.Nebenbeschaeftigung.ansuchenNoetig ⟨2026, 12, 28⟩ [40001] true = some false := by decide
 
 /-- Arbeitsunfall, Beinaheunfall, ernste Gefahr oder Defekt an Schutzsystemen: Nicht sofort zu melden, verstößt gegen die Pflicht (ASchG § 15 Abs 5). -/
 theorem arbeit_unfall :
@@ -351,6 +457,92 @@ theorem arbeit_selbstaendig :
     GSVG.Meldung.meldeFrist true false = some (.monate 1) ∧ BAO.Anzeigen.anzeigeFrist true false = some (.monate 1) := by
   decide
 
+/-- Erkrankung auf Dienstreise außerhalb von EU, EWR, Schweiz und Abkommensstaaten: Der Dienstgeber meldet den Fall binnen einem
+    Monat (ASVG § 130 Abs 2). -/
+theorem arbeit_dienstreise_erkrankung :
+    ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 2⟩ = .ja ∧
+    ASVG.Leistungszustaendigkeit126.meldungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
+
+/-- Selbstmeldung der Dienstnehmerin oder des Dienstnehmers (§ 35 Abs 4 und § 36 Abs 3 ASVG). -/
+theorem arbeit_selbstanmelden :
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true false false = true ∧
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false false false true = true ∧
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst true false false false = true ∧
+    ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true true false = false ∧
+    ASVG.Dienstgeber35.meldetSelbst36 true false = true ∧ ASVG.Dienstgeber35.meldetSelbst36 false true = true := by decide
+
+/-- Freiwillig Versicherte: Änderungen binnen einer Woche (§ 39 ASVG). -/
+theorem arbeit_freiwillig_aenderung :
+    ASVG.Dienstgeber35.aenderungFreiwilligRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    ASVG.Dienstgeber35.aenderungFreiwilligRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Monatliche Beitragsgrundlagenmeldung (§ 34 Abs 2 und 5 ASVG). -/
+theorem arbeit_beitragsgrundlage_meldung :
+    ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 none = ⟨2027, 4, 15⟩ ∧
+    ASVG.Dienstgebermeldung34.mbgmEnde 2027 3 (some ⟨2027, 3, 16⟩) = ⟨2027, 5, 15⟩ ∧
+    ASVG.Dienstgebermeldung34.vorschreibeEnde 2027 3 = ⟨2027, 4, 7⟩ := by decide
+
+/-- Anmeldung vor Arbeitsantritt (§ 33 Abs 1 ASVG). -/
+theorem arbeit_anmeldung :
+    ASVG.Dienstgebermeldung34.anmeldungVorArbeitsantritt ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    ASVG.Dienstgebermeldung34.anmeldungVorArbeitsantritt ⟨2027, 3, 2⟩ ⟨2027, 3, 3⟩ = .nein := by decide
+
+/-- Abmeldung binnen sieben Tagen (§ 33 Abs 1 ASVG). -/
+theorem arbeit_abmeldung :
+    ASVG.Dienstgebermeldung34.abmeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    ASVG.Dienstgebermeldung34.abmeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Änderungen binnen sieben Tagen (§ 34 Abs 1 ASVG). -/
+theorem arbeit_aenderung_dienstgeber :
+    ASVG.Dienstgebermeldung34.aenderungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    ASVG.Dienstgebermeldung34.aenderungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Abschrift der bestätigten Meldung unverzüglich weitergeben (§ 41 Abs 5 Satz 2 ASVG). -/
+theorem arbeit_abschrift :
+    ASVG.Dienstgebermeldung34.abschriftWeitergabe true .ja = .ja ∧
+    ASVG.Dienstgebermeldung34.abschriftWeitergabe false .nein = .nein := by decide
+
+/-- Auskunft an den Versicherungsträger binnen 14 Tagen (§ 43 Abs 1 ASVG). -/
+theorem arbeit_auskunft :
+    ASVG.Auskunft42.auskunftRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    ASVG.Auskunft42.auskunftRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
+
+/-- Wiener Kindergarten: den Verdacht auf Gefährdung eines Kindes melden Träger, Organe, Leitung und Betreuungspersonen der
+Behörde (§ 8 Abs 3 WKGG). -/
+theorem arbeit_wien_kindergarten_verdacht :
+    WrKGG.Bewilligung.meldepflichtig .traeger .verdachtKindeswohl = true ∧
+    WrKGG.Bewilligung.meldepflichtig .organ .verdachtKindeswohl = true ∧
+    WrKGG.Bewilligung.meldepflichtig .leitung .verdachtKindeswohl = true ∧
+    WrKGG.Bewilligung.meldepflichtig .betreuungsperson .verdachtKindeswohl = true := by decide
+
+/-- Wiener Kindergarten: Schließung über zwei Monate, neue Bezeichnung, Insolvenzeröffnungsverfahren und Wechsel von Träger
+oder Leitung zeigt nur der Träger an (§ 8 Abs 1 WKGG). -/
+theorem arbeit_wien_kindergarten_aenderung :
+    WrKGG.Bewilligung.meldepflichtig .traeger (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 2⟩)) = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger (.schliessung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩)) = false ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .bezeichnungGeaendert = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .insolvenzEroeffnungsverfahren = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .traegerGeaendert = true ∧
+    WrKGG.Bewilligung.meldepflichtig .traeger .leitungGeaendert = true ∧
+    WrKGG.Bewilligung.meldepflichtig .leitung .leitungGeaendert = false := by decide
+
+/-- Wiener Kindergarten: mehr Kinder je Gruppe nach dem Widerruf anderswo ist nur unter beiden Voraussetzungen zulässig; der
+Träger zeigt es unverzüglich an (§ 11 Abs 3 WKGG). -/
+theorem arbeit_wien_kindergarten_ueberschreitung :
+    WrKGG.Aufsicht.ueberschreitung true .ja .ja = .voruebergehendZulaessig ∧
+    WrKGG.Aufsicht.ueberschreitung false .ja .ja = .unzulaessig := by decide
+
+/-- Tuberkulose: die Meldung an die Bezirksverwaltungsbehörde binnen drei Tagen nach der Diagnose (§ 5 Abs 1 TBG, § 1 Abs 1
+TBG-MeldeV). -/
+theorem arbeit_tbc_meldung :
+    TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja ∧ TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein := by
+  decide +kernel
+
+/-- AIDS: die schriftliche Meldung binnen einer Woche nach Feststehen der Diagnose (§ 3 Abs 1 AIDS-Gesetz). -/
+theorem arbeit_aids_meldung :
+    AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by
+  decide +kernel
+
 /-! ## Änderungen bei Leistungen -/
 
 /-- Kinderbetreuungsgeld: zwei Wochen nach dem Ereignis (KBGG § 29). -/
@@ -401,6 +593,13 @@ theorem leistungen_selbstversicherung_pflege :
     ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
     ASVG.FreiwilligeVersicherung16.pflegeEndeMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
 
+/-- Wohnunterstützung in der Steiermark: Jede Tatsache, die die Höhe ändern (auch erhöhen) oder zum Verlust führen kann, binnen zwei
+    Wochen nach dem Bekanntwerden (§ 7 Abs 2 StWUG); 11. Jänner 2027: der 25. ist rechtzeitig, der 26. nicht. Zur Rückzahlung über
+    10 Euro, auch trotz rechtzeitiger Meldung, § 7 Abs 3. -/
+theorem leistungen_wohnunterstuetzung_stmk :
+    StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    StWUG.Wohnunterstuetzung.meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ = some .nein := by decide +kernel
+
 /-- Sozialhilfe in Salzburg: Anzuzeigen ist eine Einkommensänderung, wegen der die Hilfe neu zu bestimmen oder einzustellen
     wäre (S.SHG § 50 Abs 1). -/
 theorem aenderung_sozialhilfe_salzburg :
@@ -420,6 +619,12 @@ theorem aenderung_buag_ueberbrueckung :
     BUAG.Ueberbrueckungsgeld.unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧
     BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = some true ∧
     BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = some false := by decide +kernel
+
+/-- Kärntner Familienzuschuss (§ 9 K-FFG): Änderungen spätestens vier Wochen nach der Kenntnis; 11. Jänner 2027: der 8. Februar
+    wahrt die Höchstfrist, der 9. nicht. -/
+theorem aenderung_kffg :
+    KFFG.Familienzuschuss.meldungHoechstfristGewahrt ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja ∧
+    KFFG.Familienzuschuss.meldungHoechstfristGewahrt ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by decide +kernel
 
 /-! ## Todesfall -/
 
@@ -463,6 +668,12 @@ theorem tod_noe :
 theorem tod_ooe :
     OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnung (fun _ => true) = some (some .angehoerigeImHaushalt) ∧ OoeLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ .einrichtung (fun _ => true) = some (some .leitungEinrichtung) := by decide
 
+/-- § 3 Abs 1 Salzburger Leichen- und Bestattungsgesetz: zuerst die Angehörigen im Haushalt; nicht nach Abs 1 bei einem Tod in einer
+    öffentlichen Krankenanstalt. In allen übrigen Fällen der Finder; in der Wohnung ohne eine der Personen ist das eine offene Lesart. -/
+theorem tod_sbg :
+    SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .wohnung (fun _ => true) = some (.trifft .angehoerigeImHaushalt) ∧ SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true .wohnung (fun _ => true) = some .nichtNachAbs1 ∧
+    SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .sonst (fun _ => false) = some (.trifft .finder) ∧ SbgLBG.Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ false .wohnung (fun _ => false) = some .finderNachLesart := by decide
+
 /-- § 5 Vbg. Bestattungsgesetz: unverzüglich beim Bürgermeister des Sterbeorts oder beim Totenbeschauer. -/
 theorem tod_vbg :
     VbgBestG.Leiche.todfallsanzeige ⟨2026, 3, 1⟩ false true false false false = some ⟨.angehoerigeImHaushalt, [.buergermeisterSterbeort, .totenbeschauer], .unverzueglich⟩ := by decide
@@ -478,6 +689,25 @@ theorem tod_noe_denkmal :
 /-- § 33 Abs 5 Z 4 Bgld. Leichen- und Bestattungswesengesetz: Wer die Arbeit selbst ausführt, muss vorher angemeldet haben. -/
 theorem tod_bgld_grabarbeit :
     BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true false false = some true ∧ BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ true true false = some false := by decide
+
+/-- § 4 Abs 3 StLBG (Steiermark): in einer Anstalt die Leitung, am Wohnsitz zuerst die Angehörigen im Haushalt. -/
+theorem tod_stmk :
+    StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .anstalt (fun _ => true) .anstaltsleitung = some .ja ∧ StmkLBG.Anzeige.anzeigepflichtig ⟨2026, 3, 1⟩ .wohnsitz (fun _ => true) (.stufe .angehoerigeImHaushalt) = some .ja := by decide
+
+/-- §§ 1 und 2 K-BStG (Kärnten): beim Bürgermeister des Sterbeorts, sonst des Fundorts; zuerst die Angehörigen, in einer Anstalt die Leitung. -/
+theorem tod_ktn :
+    KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ true = some .sterbeort ∧ KtnBStG.Anzeige.anzeigeAn ⟨2026, 3, 1⟩ false = some .fundort ∧
+    KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ false (fun _ => true) = some (.gruppe .angehoerige) ∧
+    KtnBStG.Totenbeschau.pflichtige ⟨2026, 3, 1⟩ true (fun _ => true) = some .leitung := by decide
+
+/-- § 4 Abs 4 StLBG (Steiermark): Bei Tot- und Fehlgeburten zeigt die beigezogene Ärztin, der Arzt oder die Hebamme an. -/
+theorem tod_stmk_totgeburt :
+    StmkLBG.Anzeige.beigezogenePflichtig ⟨2026, 3, 1⟩ true true true = some true := by decide
+
+/-- § 25 StLBG (Steiermark): Die Überführung wird angezeigt; enterdigt oder ins Ausland braucht sie eine Bewilligung. -/
+theorem tod_stmk_ueberfuehrung :
+    StmkLBG.Totenbeschau.ueberfuehrung ⟨2026, 3, 1⟩ .leiche false false = some ⟨true, false, false, false⟩ ∧
+    StmkLBG.Totenbeschau.ueberfuehrung ⟨2026, 3, 1⟩ .leiche false true = some ⟨false, false, true, false⟩ := by decide
 
 /-! ## Fund, Schenkung, Verlust -/
 
@@ -671,6 +901,13 @@ theorem fischen_ausfang_gast_sbg :
     SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true false = some false ∧
     SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true true = some true := by decide
 
+/-- Eingefriedetes Grundstück in Vorarlberg: erst nach Verständigung des Eigentümers betreten (§ 23 Abs 3 Vbg. Fischereigesetz). -/
+theorem fischen_verstaendigung_vbg :
+    VbgFischG.Erlaubnis.inanspruchnahme ⟨2027, 6, 1⟩ .fischfangberechtigte .betreten
+      { VbgFischG.Erlaubnis.musterLage with eingefriedet := true } = some .nein ∧
+    VbgFischG.Erlaubnis.inanspruchnahme ⟨2027, 6, 1⟩ .fischfangberechtigte .betreten
+      { VbgFischG.Erlaubnis.musterLage with eingefriedet := true, verstaendigt := true } = some .ja := by decide
+
 /-- Rauchfangkehrer in Niederösterreich beauftragt oder gewechselt: der Gemeinde unverzüglich bekannt geben (§ 17 Abs 3
 NÖ FG 2015). -/
 theorem haus_rauchfang_bekanntgabe_noe :
@@ -678,10 +915,116 @@ theorem haus_rauchfang_bekanntgabe_noe :
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja := by decide +kernel
 
+/-- Rauchfangkehrer in Oberösterreich erstmals beauftragt oder gewechselt: der Behörde unverzüglich bekannt geben (§ 36
+Abs 1 Oö. LuftEG 2002). -/
+theorem haus_rauchfang_bekanntgabe_ooe :
+    OoeLuftEG.Kehrpflicht.anzeigePflicht true false = true ∧ OoeLuftEG.Kehrpflicht.anzeigePflicht false true = true ∧
+    OoeLuftEG.Kehrpflicht.anzeigePflicht false false = false := by decide +kernel
+
 /-- Länger als ein Jahr unbenützte Feuerstätte in Niederösterreich: dem Rauchfangkehrer schriftlich anzeigen (§ 18 Abs 2
 NÖ FG 2015). -/
 theorem haus_rauchfang_nichtbenuetzung_noe :
     NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true false = some false ∧
     NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true true = some true := by decide +kernel
+
+/-- Ziviltechniker: Dienstverhältnis, Gewerbe oder Ruhen binnen zwei Wochen schriftlich der Landeskammer anzeigen (§§ 12 Abs 5 und
+    7, 16 Abs 6 ZTG 2019); 1. März 2027: der 15. März ist rechtzeitig, der 16. nicht. -/
+theorem arbeit_ziviltechniker_ruhen :
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Ziviltechniker: Dauert die Stellvertretung länger als ein Jahr, ist beim Präsidenten der Landeskammer um Genehmigung
+    anzusuchen (§ 21 Abs 4 ZTG 2019). -/
+theorem arbeit_ziviltechniker_vertretung :
+    ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some false ∧
+    ZTG.Ausuebung.genehmigungNoetig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = some true := by decide +kernel
+
+/-- Ziviltechniker: Verlegung des Kanzleisitzes binnen zwei Wochen anzeigen (§ 13 Abs 2 ZTG 2019). -/
+theorem arbeit_ziviltechniker_sitz :
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    ZTG.Ausuebung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Ziviltechniker: Die Wiederaufnahme nach dem Ruhen ist vorher anzuzeigen (§ 16 Abs 9 ZTG 2019). -/
+theorem arbeit_ziviltechniker_wiederaufnahme :
+    ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    ZTG.Ausuebung.wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
+
+/-- Schwerwiegende unerwünschte Reaktion oder ein Qualitäts- oder Sicherheitsmangel im Zusammenhang mit Zellen oder Gewebe:
+Ärztin oder Zahnarzt meldet an die Gewebebank, bei Direktverwendung an die Entnahmeeinrichtung (§ 32 Abs 2 GSG). -/
+theorem arbeit_gewebe_reaktion :
+    GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧
+    GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide +kernel
+
+/-- Unfall in einem überwachungsbedürftigen Aufzug in Kärnten: Aufzugswärter oder Betreuungsunternehmen melden unverzüglich der
+    Behörde, dem Betreiber und dem Aufzugsprüfer (§ 11a Abs 5 K-AG). Für den privaten Treppenschrägaufzug gilt § 11a nicht (§ 1 Abs 4). -/
+theorem haus_aufzug_unfall_ktn :
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ false true false = some ⟨true, true, true⟩ ∧
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ true true false = some ⟨false, false, false⟩ := by decide +kernel
+
+/-- Oberösterreich, ab drei pflege- oder betreuungsbedürftigen Erwachsenen (ohne Einrichtungen nach dem Oö. ChG und ohne anerkannte
+    oder ausgenommene): Betriebsaufnahme spätestens acht Wochen, Einstellung spätestens zwölf Wochen vorher schriftlich melden
+    (§§ 64a, 64b Oö. SHG). -/
+theorem haus_pflegeeinrichtung_ooe :
+    OoeSHG.Einrichtungen.meldepflichtig ⟨false, false, 3, true⟩ ⟨2027, 1, 1⟩ = some true ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+
+/-- Psychotherapie (§ 52 Abs 1 PThG 2024): Die Beendigung der Berufsausübung ist binnen eines Monats mitzuteilen (hier ein Monatsende
+an einem Werktag). -/
+theorem arbeit_psychotherapie_ende :
+    PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 12⟩ = some .ja ∧
+    PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = some .nein := by decide +kernel
+
+/-- Psychotherapie aus dem Ausland (§ 34 Abs 2 und 3 PThG 2024): Ohne Meldung kein Beginn mit Aufenthalt, außer bei Dringlichkeit;
+die Meldung ist jährlich zu erneuern. -/
+theorem arbeit_psychotherapie_dienstleistung :
+    PsychThG.Dienstleistung.beginnZulaessig ⟨true, false, .nein, .keine⟩ = .nein ∧
+    PsychThG.Dienstleistung.beginnZulaessig ⟨true, false, .ja, .keine⟩ = .ja ∧
+    PsychThG.Dienstleistung.meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ false = some .nein := by decide +kernel
+
+/-- Tanzschule in der Steiermark (§ 16): Ruhen und Wiederaufnahme binnen drei Wochen anzeigen (1. bis 22. März 2027). -/
+theorem arbeit_tanzschule_ruhen_stmk :
+    StmkTanzG.Betrieb.ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧
+    StmkTanzG.Betrieb.ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
+
+/-- Fangmeldung in Tirol: Wer eine Jahreslizenz hat, meldet die entnommenen Tiere bis 15. Jänner des Folgejahres (§ 20 Abs 4 Tir.
+Fischereigesetz 2020). -/
+theorem fischen_jahreslizenz_tir :
+    TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 15⟩ = some .ja ∧
+    TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 16⟩ = some .nein := by decide +kernel
+
+/-- Oö. Landesdienst: Fällt während des Karenzurlaubs zur Pflege eine Voraussetzung weg, ist das binnen zwei Wochen zu melden
+    (§ 49 Abs 4 Oö. LVBG). Wegfall 1. März 2027: der 15. März ist rechtzeitig, der 16. nicht. -/
+theorem arbeit_karenz_pflege_ooe :
+    OoeLVBG.KarenzurlaubPflege.meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    OoeLVBG.KarenzurlaubPflege.meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Kärnten: Die Übernahme eines Pflegekindes auf Grund der Bewilligung ist unverzüglich anzuzeigen (§ 27 Abs 6 K-KJHG). -/
+theorem kind_pflegekind_anzeige_ktn :
+    KKJHG.Pflege.uebernahmeAnzeige true ⟨2027, 1, 4⟩ = some .unverzueglich := by decide +kernel
+
+/-- Umweltschaden im Betrieb (Bgld. und Stmk. UHG, §§ 5 und 6): Wer die Behörde nicht oder nicht unverzüglich verständigt, riskiert den
+    Rahmen bis 3 500 Euro (Bgld. § 14 Abs 1, Stmk. § 15 Abs 1), wenn das Gesetz gilt und die Tat nicht gerichtlich strafbar ist. -/
+theorem arbeit_umweltschaden :
+    Umwelthaftung.strafeMitGericht .zeitlichNichtAusgeschlossen .verstaendigung .nein = .rahmenBisZu 3500 := by decide +kernel
+
+/-- Burgenland, § 9 Abs 1 Wettgebührengesetz: Die Anzeige genügt 48 Stunden vor der Veranstaltung, eine Minute weniger nicht. -/
+theorem arbeit_bgld_buchmacher_anzeige :
+    BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60) = some true ∧
+    BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60 - 1) = some false := by
+  decide
+
+/-- Heilvorkommen (§ 7 Abs 1 K-HKG, § 16 Abs 1 NÖ HKG, § 10 Abs 1 Sbg. HKG): Indikationen binnen sechs Monaten anzeigen. -/
+theorem arbeit_heilvorkommen_indikationen :
+    KHKG.Heilvorkommen.meldungRechtzeitig ⟨2027, 1, 12⟩ true ⟨2027, 7, 12⟩ = some .ja ∧
+    NoeHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein ∧
+    SbgHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein := by decide +kernel
+
+/-- Heilvorkommen in Tirol (§ 2 Abs 7 Tir. HKG): neue Indikationen mindestens sechs Monate vorher anzeigen. -/
+theorem arbeit_heilvorkommen_indikationen_tir :
+    TirHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ = some .ja ∧
+    TirHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

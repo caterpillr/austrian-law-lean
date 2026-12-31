@@ -1417,12 +1417,12 @@
    {
     "kurz": "GebG 1957",
     "norm": "§ 14",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282517/NOR40282517.html"
    },
    {
     "kurz": "GebG 1957",
     "norm": "§ 14 TP 5 und 6",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282517/NOR40282517.html"
    }
   ],
   "satz": "Beispiele: Eingabe an Behörden im Privatinteresse 21 Euro (§ 14 TP 6 Abs 1), Beilagen 6 Euro je Bogen, höchstens 36 Euro je Beilage (TP 5 Abs 1), amtliche Abschriften 21 Euro je Bogen (TP 1 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
@@ -1860,7 +1860,7 @@
    "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
   ],
   "satzname": "satz",
-  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2). Bis 31. 12. 2026 mindert § 2a den Anteil der Dienstnehmer mit niedrigem Entgelt (0, 1 oder 2 vH je Stufe); § 2a tritt mit Ablauf des 31. 12. 2026 außer Kraft, § 11 Abs 6 regelt einen Übergang. Selbständige können sich nach § 3 AlVG für die Arbeitslosenversicherung entscheiden (Viertel, Hälfte oder drei Viertel der Höchstbeitragsgrundlage nach dem GSVG; Lesart im Modul).",
+  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2). Bis 31. 12. 2026 mindert § 2a den Anteil der Dienstnehmer mit niedrigem Entgelt (0, 1 oder 2 vH je Stufe); § 2a tritt mit Ablauf des 31. 12. 2026 außer Kraft, § 11 Abs 6 regelt einen Übergang. Selbständige können sich nach § 3 AlVG für die Arbeitslosenversicherung entscheiden (Viertel, Hälfte oder drei Viertel der Höchstbeitragsgrundlage nach dem GSVG; Lesart im Modul). Für 2027 bis 2030 beträgt der Beitragssatz nach § 11 Abs 7 (BGBl. I Nr. 138/2026) in den dort genannten Fällen 4,43 %.",
   "quelle": "AMPFG § 2 (RIS NOR40257466); AMPFG § 2a (RIS NOR40227682); AMPFG § 11 (RIS NOR40280212)"
  },
  {
@@ -4443,7 +4443,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024543/LOO40024543.html"
    }
   ],
-  "satz": "Prozentsatz des beitragspflichtigen Umsatzes nach Ortsklasse (A, B, C, Statutarstadt) und Beitragsgruppe 1 bis 7, in Ortsklasse A von 0,50 % (Gruppe 1) bis 0,05 % (Gruppe 6); Höchstbemessungsgrundlage 4.280.000 Euro je Unternehmer und Tourismusgemeinde für alle Beitragsgruppen zusammen; Mindestbeitrag 34,50 bis 69 Euro (§ 43 Abs 1 bis 3, Grundbeträge im Gesetz; Indexierung nach Abs 4 nur mit Kundmachung im Landesgesetzblatt, eine Kundmachung wurde nicht gefunden) – Stand RIS 7. 12. 2026",
+  "satz": "Prozentsatz des beitragspflichtigen Umsatzes nach Ortsklasse (A, B, C, Statutarstadt) und Beitragsgruppe 1 bis 7, in Ortsklasse A von 0,50 % (Gruppe 1) bis 0,05 % (Gruppe 6); Höchstbemessungsgrundlage 4.280.000 Euro je Unternehmer und Tourismusgemeinde für alle Beitragsgruppen zusammen; Mindestbeitrag 34,50 bis 69 Euro (§ 43 Abs 1 bis 3, Grundbeträge im Gesetz, 2026); ab 1. 1. 2027 4.680.000 Euro und 37,50 bis 75,50 Euro (§ 43 Abs 4, Kundmachung LGBl. Nr. 100/2026) – Stand RIS 31. 12. 2026",
   "module": [
    "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
   ],

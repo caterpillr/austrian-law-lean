@@ -3,12 +3,12 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Erneuerbaren-Förderpauschale: Berechnung, Befreiung und Deckelung für Haushalte (§§ 72, 72a, 73 EAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt geändert
-durch BGBl. I Nr. 47/2026, Gesetzesnummer 20011619): § 72 (`NOR40259306`, in Kraft seit 1. Jänner 2026), § 72a (`NOR40259307`, seit
-1. Jänner 2026), § 73 (`NOR40259295`, seit 1. Jänner 2024). Erneuerbaren-Förderpauschale-Verordnung 2025 (BGBl. II Nr. 416/2024,
+Fassung: RIS, Stand 30. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt geändert
+durch BGBl. I Nr. 112/2026, Gesetzesnummer 20011619): § 72 (`NOR40259306`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283131`), § 72a (`NOR40259307`, seit
+1. Jänner 2026), § 73 (`NOR40259295`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283132`). Die Novelle ändert am Geltenden für die Rechnung nur § 73 Abs 1 (keine Pauschale für 2027), die übrigen Änderungen sind Verweise (ElWG). Erneuerbaren-Förderpauschale-Verordnung 2025 (BGBl. II Nr. 416/2024,
 Gesetzesnummer 20012807): § 1 (`NOR40267586`, in Kraft seit 1. Jänner 2025, für die Kalenderjahre 2025 bis 2027). Elektrizitätswirtschaftsgesetz (ElWG, BGBl. I Nr. 91/2025, Gesetzesnummer 20013066; Verweisungen, siehe „Nicht modelliert“): § 106 (`NOR40274022`), § 188 (`NOR40281513`), § 189 (`NOR40274105`), alle in der Fassung vom 7. Dezember 2026; für § 189 liefert eine Abfrage mit `--datum 2027-01-01` dieselbe Dokumentnummer. Für diese
 Bestimmungen ist im RIS keine spätere Fassung kundgemacht (Abfrage der Liste mit `--datum 2027-01-01` und `--datum 2030-01-01`:
-dieselben Dokumentnummern); für die Zeit ab 2028 ist die Pauschale noch nicht festgesetzt.
+dieselben Dokumentnummern); für 2027 gibt es nach dem Gesetz keine Pauschale, für die Zeit ab 2028 ist sie noch nicht festgesetzt.
 
 Zitate:
 * **§ 72 Abs 1 EAG:** „Für den Hauptwohnsitz einer Person, die gemäß § 5 des ORF-Beitrags-Gesetzes 2024, BGBl. I Nr. 112/2023, zum
@@ -24,6 +24,7 @@ Zitate:
 * **§ 73 Abs 1 Satz 1 EAG:** „Von allen an das öffentliche Elektrizitätsnetz angeschlossenen Endverbrauchern ist ab dem Kalenderjahr 2025
   eine Erneuerbaren-Förderpauschale in Euro pro Zählpunkt zu leisten, die von den Netzbetreibern in Rechnung zu stellen und gemeinsam mit
   dem jeweiligen Netznutzungsentgelt von den an ihren Netzen angeschlossenen Endverbrauchern einzuheben ist.“
+* **§ 73 Abs 1 Satz 4 EAG** (ab 1. Jänner 2027): „Für das Kalenderjahr 2027 ist keine Erneuerbaren-Förderpauschale zu entrichten.“
 * **§ 73 Abs 2 EAG:** „Als Berechnungsbasis für die Festsetzung der Erneuerbaren-Förderpauschale mit Verordnung gemäß Abs. 7 ist von
   folgenden Beträgen auszugehen: 1. für die an den Netzebenen 1 bis 3 angeschlossenen Netznutzer 114 438,65 Euro; 2. für die an den
   Netzebenen 4 angeschlossenen Netznutzer 114 438,65 Euro; 3. für die an die Netzebene 5 angeschlossenen Netznutzer 17 002,31 Euro; 4.
@@ -39,12 +40,13 @@ Zitate:
   Beginn des reduzierten Bezugszeitraums durchschnittlich bezogenen Strommenge, ist der die Monate des reduzierten Strombezugs, maximal
   jedoch neun Monate betreffende Anteil der Erneuerbaren-Förderpauschale auf Antrag in einem Ausmaß von 80% rückzuvergüten. Der Anspruch
   auf Rückvergütung besteht nur, wenn die Anlage ferngesteuert regelbar ist und mit einem Lastprofilzähler oder unterhalb der Grenze des §
-  17 Abs. 2 ElWOG 2010 mit einem intelligenten Messgerät gemäß § 7 Abs. 1 Z 31 ElWOG 2010 ausgestattet ist. Der Antrag auf
+  17 Abs. 2 ElWOG 2010 mit einem intelligenten Messgerät gemäß § 6 Abs. 1 Z 73 ElWG ausgestattet ist. Der Antrag auf
   Rückvergütung ist nach Ablauf des betreffenden Kalenderjahres bis zum 31. März des Folgejahres beim Netzbetreiber einzubringen
   [...]“
-* **§ 73 Abs 7 Satz 1 EAG:** „Die Bundesministerin für Klimaschutz, Umwelt, Energie, Mobilität, Innovation und Technologie hat im
-  Einvernehmen mit dem Bundesminister für Arbeit und Wirtschaft die für die einzelnen Netzebenen geltenden Erneuerbaren-Förderpauschalen
-  alle drei Jahre mit Verordnung neu festzusetzen.“
+* **§ 73 Abs 7 Satz 1 und 3 EAG** (ab 1. Jänner 2027): „Der Bundesminister für Wirtschaft, Energie und Tourismus hat die für die einzelnen
+  Netzebenen geltenden Erneuerbaren-Förderpauschalen alle drei Jahre mit Verordnung neu festzusetzen. […] Der Bundesminister für
+  Wirtschaft, Energie und Tourismus kann mit Verordnung die Einhebung der Erneuerbaren-Förderpauschale für das jeweils folgende
+  Kalenderjahr anpassen, sofern sich dies anhand einer Finanzierungsprognose begründen lässt.“
 * **§ 1 Erneuerbaren-Förderpauschale-Verordnung 2025:** „Die von allen an das öffentliche Netz angeschlossenen Endverbrauchern gemäß § 73
   Abs. 1 des Erneuerbaren-Ausbau-Gesetzes (EAG), BGBl. I Nr. 150/2021, in der Fassung des Bundesgesetzes BGBl. I Nr. 123/2024, zu
   entrichtende Erneuerbaren-Förderpauschale beträgt für die Kalenderjahre 2025 bis einschließlich 2027: 1. für die an den Netzebenen 1
@@ -62,8 +64,8 @@ alles folgt dem Wortlaut.
 ## Befunde
 
 * **Die Beträge im Gesetz sind nicht die Pauschale (`pauschale_unter_basis`):** § 73 Abs 2 nennt nur die „Berechnungsbasis“ für die
-  Festsetzung; die Verordnung setzt für die Jahre 2025 bis 2027 niedrigere Beträge fest (Netzebene 7: 19,02 Euro je Zählpunkt und Jahr
-  statt 35,97 Euro), auf allen fünf Stufen. Für das Jahr 2028 gibt es noch keine Verordnung (`pauschale_ab_2028_offen`): Das Modell gibt dann `none`
+  Festsetzung; die Verordnung setzt für die Jahre 2025 und 2026 niedrigere Beträge fest (Netzebene 7: 19,02 Euro je Zählpunkt und Jahr
+  statt 35,97 Euro), auf allen fünf Stufen. Für 2027 hebt das Gesetz die Pauschale ganz auf (`keine_pauschale_2027`). Für das Jahr 2028 gibt es noch keine Verordnung (`pauschale_ab_2028_offen`): Das Modell gibt dann `none`
   aus und rechnet nicht mit der Berechnungsbasis weiter.
 * **Befreiung geht vor Deckelung (`befreit_zahlt_nichts`, `deckel_hoechstens_75_euro`):** Wer zum Kreis des § 5 ORF-Beitrags-Gesetzes 2024
   gehört, zahlt für den Hauptwohnsitz nichts (§ 72); wer unter dem Befreiungsrichtsatz liegt, aber nicht befreit ist, zahlt für
@@ -78,7 +80,7 @@ alles folgt dem Wortlaut.
   Prozent für höchstens neun von zwölf Monaten, also nie mehr als 9/12 × 80 % = 60 % der Jahrespauschale.
 
 **Annahmen:** (1) Beträge in Cent, abgerundet (das Gesetz nennt keine Rundung des Zwölftels). (2) Die Verordnung gilt für die Kalenderjahre 2025
-bis 2027 (Stichtag der Fassung: 9. 12. 2026); `pauschaleCent` gibt für andere Jahre `none`. (3) „Um mehr als 80 %“ reduziert heißt: der
+bis 2027; für 2027 geht § 73 Abs 1 Satz 4 EAG als Gesetz vor (keine Pauschale, 0 Euro); `pauschaleCent` gibt für Jahre vor 2025 und ab 2028 `none`. (3) „Um mehr als 80 %“ reduziert heißt: der
 Strombezug eines Monats ist kleiner als 20 Prozent des Durchschnitts der letzten sechs Monate; ob jeder der drei Monate einzeln unter dieser
 Grenze liegen muss oder die Summe, sagt das Gesetz nicht (Modell: jeder Monat; das ist ein Parameter reduzierteMonate). (4) Die
 Staffelung des § 72a Abs 4: Das Modell liest „Kosten gemäß Abs. 1, die den Betrag von 75 Euro übersteigen, sind bis zu einem Betrag von 100 Euro auf die
@@ -88,6 +90,8 @@ der Wortlaut stützt das durch den folgenden Satz „Kosten gemäß Abs. 1, die 
 rechnet nur die Pauschale selbst und die Deckelung der Summe.
 
 ## Nicht modelliert
+
+* Die Anpassung der Einhebung durch Verordnung für das Folgejahr (§ 73 Abs 7 Satz 3); im RIS-Text von § 73 steht zudem die Anmerkung, dass eine Novellierungsanordnung zu Abs 5 (Verweis auf § 7 Abs 2 ElWOG 2010) nicht durchgeführt werden konnte.
 
 * Der Erneuerbaren-Förderbeitrag und der Grüngas-Förderbeitrag (§§ 75, 76 EAG, Verordnungen; keine Zahl gelesen), die Aufbringung der
   Fördermittel (§ 71), die Einhebung (§ 74, mit Strafe nach § 98) und das Fördermittelkonto (§ 77).
@@ -103,7 +107,7 @@ rechnet nur die Pauschale selbst und die Deckelung der Summe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 72, 72a, 73 EAG und Förderpauschale-Verordnung 2025 (Befreiung, Deckelung, Pauschale, Rückvergütung) | `pauschale_unter_basis`, `pauschale_ab_2028_offen`, `deckel_hoechstens_75_euro`, `verteilung_summe`, `rueckverguetung_hoechstens_60_prozent`, `teiljahr_hoechstens_jahr`
+-- Modultabelle: §§ 72, 72a, 73 EAG und Förderpauschale-Verordnung 2025 (Befreiung, Deckelung, Pauschale, Rückvergütung) | `pauschale_unter_basis`, `keine_pauschale_2027`, `pauschale_ab_2028_offen`, `deckel_hoechstens_75_euro`, `verteilung_summe`, `rueckverguetung_hoechstens_60_prozent`, `teiljahr_hoechstens_jahr`
 
 namespace AustrianLawLean.EAG.Foerdermittel
 
@@ -142,13 +146,18 @@ def verordnungCent : Netzebene → Nat
   | .ne6 => 55336
   | .ne7 => 1902
 
-/-- Die Pauschale je Zählpunkt in Cent für ein Kalenderjahr: nach der Verordnung für 2025 bis 2027, sonst `none` (keine Festsetzung). -/
+/-- Die Pauschale je Zählpunkt in Cent für ein Kalenderjahr: nach der Verordnung für 2025 und 2026; für 2027 nach § 73 Abs 1 Satz 4 keine (0); sonst `none` (keine Festsetzung). -/
 def pauschaleCent (jahr : Nat) (ne : Netzebene) : Option Nat :=
-  if 2025 ≤ jahr ∧ jahr ≤ 2027 then some (verordnungCent ne) else none
+  if jahr = 2027 then some 0
+  else if 2025 ≤ jahr ∧ jahr ≤ 2026 then some (verordnungCent ne) else none
 
 /-- Die Pauschale der Verordnung liegt für jede Netzebene unter der Berechnungsbasis des Gesetzes. -/
 theorem pauschale_unter_basis (ne : Netzebene) : verordnungCent ne < berechnungsbasisCent ne := by
   cases ne <;> decide
+
+/-- Befund: Für 2027 ist keine Pauschale zu entrichten (§ 73 Abs 1 Satz 4), auf keiner Netzebene. -/
+theorem keine_pauschale_2027 (ne : Netzebene) : pauschaleCent 2027 ne = some 0 := by
+  simp [pauschaleCent]
 
 /-- Für 2028 und später (und vor 2025) gibt es keine Pauschale nach der Verordnung. (ausgewiesen: entfaltet die Definition) -/
 theorem pauschale_ab_2028_offen (ne : Netzebene) : pauschaleCent 2028 ne = none ∧ pauschaleCent 2024 ne = none := by
@@ -281,10 +290,11 @@ def antragRechtzeitig (kalenderjahr : Nat) (eingang : Datum) : Bool :=
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Die Verordnung: Haushalt an Netzebene 7 zahlt 19,02 Euro je Zählpunkt und Jahr (2025 bis 2027), im Jahr 2028 steht noch nichts fest; ein
-    Betrieb an Netzebene 6 zahlt 553,36 Euro. Die Berechnungsbasis ist größer. -/
+/-- Die Verordnung: Haushalt an Netzebene 7 zahlt 19,02 Euro je Zählpunkt und Jahr (2025 und 2026), für 2027 nichts, im Jahr 2028 steht noch nichts fest; ein
+    Betrieb an Netzebene 6 zahlt 2026 553,36 Euro. Die Berechnungsbasis ist größer. -/
 theorem beispiel_pauschale :
-    pauschaleCent 2026 .ne7 = some 1902 ∧ pauschaleCent 2027 .ne6 = some 55336 ∧ pauschaleCent 2028 .ne7 = none ∧
+    pauschaleCent 2026 .ne7 = some 1902 ∧ pauschaleCent 2026 .ne6 = some 55336 ∧ pauschaleCent 2027 .ne6 = some 0 ∧
+    pauschaleCent 2028 .ne7 = none ∧
     berechnungsbasisCent .ne7 = 3597 := by
   decide
 
@@ -314,5 +324,11 @@ example : massgeblicheEbene .ne6 (some .ne7) = .ne7 ∧ massgeblicheEbene .ne6 n
 /-- Antrag für 2026: 20. März 2027 rechtzeitig, 1. April 2027 verspätet, 31. Dezember 2026 zu früh. -/
 example : antragRechtzeitig 2026 ⟨2027, 3, 20⟩ = true ∧ antragRechtzeitig 2026 ⟨2027, 4, 1⟩ = false ∧
     antragRechtzeitig 2026 ⟨2026, 12, 31⟩ = false := by decide
+
+/-- § 73: Die Beträge der Verordnung gelten in diesem Modell genau für 2025 und 2026; 2027 ist die Pauschale null. -/
+theorem pauschale_jahre (ne : Netzebene) :
+    pauschaleCent 2024 ne = none ∧ pauschaleCent 2025 ne = some (verordnungCent ne) ∧
+    pauschaleCent 2026 ne = some (verordnungCent ne) ∧ pauschaleCent 2027 ne = some 0 := by
+  simp [pauschaleCent]
 
 end AustrianLawLean.EAG.Foerdermittel

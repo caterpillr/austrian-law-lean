@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Erhaltung, Zinsbefreiung und Rückstellung beim Bestandvertrag (§§ 1096, 1109 ABGB)
 
-Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`): § 1096 (`NOR12018825`), § 1109 (`NOR12018838`).
+Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`): § 1096 (`NOR12018825`), § 1109 (`NOR12018838`), § 1431 (`NOR12019177`), § 1432 (`NOR12019178`) (diese beiden Fassung vom 29. Dezember 2026).
 
 Zitate:
 * **§ 1096 Abs 1 ABGB:** „Vermieter und Verpächter sind verpflichtet, das Bestandstück auf eigene Kosten in brauchbarem Stande zu übergeben und zu erhalten und die Bestandinhaber in dem bedungenen Gebrauche oder Genusse nicht zu stören. Ist das Bestandstück bei der Übergabe derart mangelhaft oder wird es während der Bestandzeit ohne Schuld des Bestandnehmers derart mangelhaft, daß es zu dem bedungenen Gebrauche nicht taugt, so ist der Bestandnehmer für die Dauer und in dem Maße der Unbrauchbarkeit von der Entrichtung des Zinses befreit. Auf diese Befreiung kann bei der Miete unbeweglicher Sachen im voraus nicht verzichtet werden.“
@@ -41,17 +41,25 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung, die sich aus den gelesenen 
 * **§ 1096 Abs 2: Der Pächter trägt gewöhnliche Ausbesserungen der Wirtschaftsgebäude nur so weit, wie Material und Dienste des Gutes reichen (`paechter_nie_mehr_als_gutsmittel`).**
 * **§ 1109: Zurückbehaltungsrecht, Aufrechnung und früheres Eigentum schützen nicht vor der Zurückstellung (`einwaende_schuetzen_nicht`, `zustand_beispiele`).**
 
+## Rückforderung und verhinderte Wiederherstellung
+
+* **§ 1431 ABGB:** „Wenn jemanden aus einem Irrthume, wäre es auch ein Rechtsirrthum, eine Sache oder eine Handlung geleistet worden, wozu er gegen den Leistenden kein Recht hat; so kann in der Regel im ersten Falle die Sache zurückgefordert, im zweyten aber ein dem verschafften Nutzen angemessener Lohn verlangt werden.“
+* **§ 1432 ABGB (Auszug):** „als wenn jemand eine Zahlung leistet, von der er weiß, daß er sie nicht schuldig ist.“
+* **OGH 8 Ob 526/90** (26. 2. 1991, `ECLI:AT:OGH0002:1991:0080OB00526.9.0226.000`, im Volltext gelesen): Überzahlten Zins kann der Mieter nach § 1431 zurückfordern, wenn er sich über Art oder Ausmaß der Minderung irrte; auch Zahlung unter Vorbehalt ist rückforderbar; nur die Zahlung des vollen Zinses in Kenntnis aller zinsmindernden Umstände schließt die Rückforderung aus. Ebenso RS0021337 (zum vorausbezahlten Zins).
+* **RS0024625:** Ein Mieter, der die Wiederherstellung verhindert, hat keinen Anspruch auf Zinsminderung (`befreiungNachVerhinderung`).
+
 **Annahmen:** (1) Unbrauchbarkeit, Verschulden, Hinnahme, Anzeige, Kenntnis des Vermieters, unverschuldete Unkenntnis und sachliche Rechtfertigung sind Wertungen. (2) Das Maß der Unbrauchbarkeit ist eine Eingabe in Prozent, die Dauer in Tagen; der Zins wird nach Tagen des Monats geteilt und auf ganze Cent abgerundet. (3) Bei Vereinbarung im Einzelnen wird die Überwälzung als wirksam behandelt (RS0021233); andere Grenzen (§ 879 Abs 1) sind nicht geprüft.
 
 ## Nicht modelliert
 
-* § 3 und § 8 MRG, der Vertragsrücktritt nach § 1117, Schadenersatz bei Verschulden.
+* § 3 und § 8 MRG (`MRG.Erhaltung`), der Vertragsrücktritt nach § 1117 (`ABGB.BestandAufhebung`), Schadenersatz bei Verschulden; RS0119040: Das Minderungsrecht verdrängt das allgemeine Zurückbehaltungsrecht (§ 1052), im Modell nicht gerechnet.
+* §§ 1431, 1432: Verjährung der Rückforderung, verjährte oder formlose Schulden, Irrtum in anderen Fällen als beim Mietzins.
 * § 1109: Inventar im Einzelfall, Abnützung, das Benützungsentgelt bei verzögerter Rückstellung, abweichende Vereinbarungen (RS0020737).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1096, 1109 ABGB (Erhaltung, Zinsbefreiung, Zurückstellung), OGH RS0021233, RS0126571, RS0021408 | `formblatt_ohne_rechtfertigung_unwirksam`, `befreiung_nie_ueber_zins`, `vorausverzicht_wohnung_unwirksam`, `einwaende_schuetzen_nicht`
+-- Modultabelle: §§ 1096, 1109, 1431, 1432 ABGB (Erhaltung, Zinsbefreiung, Rückforderung, Zurückstellung), OGH RS0021233, RS0126571, RS0021408, RS0024625, RS0021337 | `formblatt_ohne_rechtfertigung_unwirksam`, `verhinderung_nimmt_minderung`, `vorbehalt_wahrt_rueckforderung`, `befreiung_nie_ueber_zins`, `vorausverzicht_wohnung_unwirksam`, `einwaende_schuetzen_nicht`
 
 namespace AustrianLawLean.ABGB.BestandErhaltungZinsbefreiung
 
@@ -166,6 +174,29 @@ def verzichtWirksam (miete unbeweglich imVoraus : Bool) : Wertung :=
 theorem vorausverzicht_wohnung_unwirksam :
     verzichtWirksam true true true = .nein ∧ verzichtWirksam true false true = .offen ∧
     verzichtWirksam false true true = .offen ∧ verzichtWirksam true true false = .offen := by decide
+
+/-! ## Verhinderte Wiederherstellung und Rückforderung (RS0024625, §§ 1431, 1432) -/
+
+/-- RS0024625: Verhindert der Mieter die Wiederherstellung (etwa durch dauernd verweigerten Zutritt für Handwerker), hat er
+    keinen Anspruch auf Minderung. `befreit`: das Ergebnis dem Grunde nach. -/
+def befreiungNachVerhinderung (befreit verhindert : Wertung) : Wertung := befreit.und verhindert.nicht
+
+/-- **Befund (RS0024625):** Wer die Wiederherstellung verhindert, mindert nicht; ohne Verhinderung bleibt es beim Grund. -/
+theorem verhinderung_nimmt_minderung (w : Wertung) :
+    befreiungNachVerhinderung w .ja = .nein ∧ befreiungNachVerhinderung w .nein = w := by cases w <;> decide
+
+/-- §§ 1431, 1432 ABGB mit 8 Ob 526/90: Kann der Mieter den zu viel bezahlten Zins zurückfordern? `vorbehalt`: unter
+    Vorbehalt bezahlt; `kenntnis`: er wusste, dass er ihn nicht schuldet (alle zinsmindernden Umstände). Setzt voraus, dass
+    die Minderung besteht.
+    * @key 10001622/p1431/t1
+    * @key 10001622/p1432/t1 -/
+def zinsRueckforderbar (vorbehalt kenntnis : Wertung) : Wertung := vorbehalt.oder kenntnis.nicht
+
+/-- **Befund:** Unter Vorbehalt immer rückforderbar; ohne Vorbehalt nur, wenn die Kenntnis fehlt; bei voller Kenntnis nicht. -/
+theorem vorbehalt_wahrt_rueckforderung :
+    (∀ k, zinsRueckforderbar .ja k = .ja) ∧ zinsRueckforderbar .nein .ja = .nein ∧
+    zinsRueckforderbar .nein .nein = .ja ∧ zinsRueckforderbar .offen .ja = .offen ∧ zinsRueckforderbar .nein .offen = .offen :=
+  ⟨fun k => by cases k <;> decide, by decide, by decide, by decide, by decide⟩
 
 /-! ## Pächter (§ 1096 Abs 2) -/
 

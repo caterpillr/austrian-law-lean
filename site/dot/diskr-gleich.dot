@@ -1,0 +1,35 @@
+digraph "Benachteiligt im Job: bis wann?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Benachteiligt im Job: bis wann?"; labelloc=t; fontname="Helvetica";
+  "oeff" [label="Arbeiten Sie im\nöffentlichen Dienst?", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Arbeiten Sie im öffentlichen Dienst?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#dbe9f7"];
+  "behind" [label="Geht es (auch) um eine\nBehinderung?", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="Geht es (auch) um eine Behinderung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#f2f2f2"];
+  "beend" [label="Gekündigt, entlassen,\nin der Probezeit\naufgelöst oder\nBefristung nicht\nverlängert?", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Gekündigt, entlassen, in der Probezeit aufgelöst oder Befristung nicht verlängert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "bew" [label="Nicht eingestellt oder\nnicht befördert?", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Nicht eingestellt oder nicht befördert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "sex" [label="Sexuell belästigt?", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Sexuell belästigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "belaest" [label="Belästigt wegen\nGeschlecht, Herkunft,\nReligion, Welt-\nanschauung, Alter\noder sexueller\nAusrichtung?", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Belästigt wegen Geschlecht, Herkunft, Religion, Welt- anschauung, Alter oder sexueller Ausrichtung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "entg" [label="Geht es sicher um Lohn,\nLeistungen oder\nArbeitsbedingungen?", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Geht es sicher um Lohn, Leistungen oder Arbeitsbedingungen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "g-oeff" [label="Offen: Hier gelten\neigene Gesetze, Fristen\nkönnen kurz sein. Sofort\nzur Gleichbehandlungs-\nstelle oder Personal-\nvertretung.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Offen: Hier gelten eigene Gesetze, Fristen können kurz sein. Sofort zur Gleichbehandlungs- stelle oder Personal- vertretung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-beh" [label="Zuerst zum Sozial-\nministeriumservice\n(oft binnen 14 Tagen):\nBild 2.", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="Zuerst zum Sozial- ministeriumservice (oft binnen 14 Tagen): Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-beend" [label="Klage binnen 14 Tagen\nab Zugang (Befristung:\nab dem Ende). Nehmen Sie\ndas Ende hin:\nSchadenersatz binnen 6\nMonaten.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Klage binnen 14 Tagen ab Zugang (Befristung: ab dem Ende). Nehmen Sie das Ende hin: Schadenersatz binnen 6 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-bew" [label="Binnen 6 Monaten\nab der Ablehnung\neinklagen.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Binnen 6 Monaten ab der Ablehnung einklagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-sex" [label="Binnen 3 Jahren ab\nder Belästigung\neinklagen. Sofort\nBeweise sichern.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Binnen 3 Jahren ab der Belästigung einklagen. Sofort Beweise sichern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-bel" [label="Binnen einem Jahr\nab der Belästigung\neinklagen. Sofort\nBeweise sichern.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Binnen einem Jahr ab der Belästigung einklagen. Sofort Beweise sichern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-drei" [label="Verjährung nach 3\nJahren. Alte Teile\ngehen schrittweise\nverloren.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Verjährung nach 3 Jahren. Alte Teile gehen schrittweise verloren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-unkl" [label="Offen: Rechnen Sie mit\n14 Tagen und fragen\nSie sofort die Gleich-\nbehandlungsanwalt-\nschaft oder die AK.", URL="docs/AustrianLawLean/GlBG/Fristen.html#AustrianLawLean.GlBG.Fristen.Fristart.frist", tooltip="Offen: Rechnen Sie mit 14 Tagen und fragen Sie sofort die Gleich- behandlungsanwalt- schaft oder die AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html", fillcolor="#d0d0d0", peripheries=2];
+  "oeff" -> "g-oeff" [label="ja, sicher"];
+  "oeff" -> "behind" [label="nein oder\nweiß nicht"];
+  "behind" -> "g-beh" [label="ja, sicher"];
+  "behind" -> "beend" [label="nein oder\nweiß nicht"];
+  "beend" -> "g-beend" [label="ja, sicher"];
+  "beend" -> "bew" [label="nein oder\nweiß nicht"];
+  "bew" -> "g-bew" [label="ja, sicher"];
+  "bew" -> "sex" [label="nein oder\nweiß nicht"];
+  "sex" -> "g-sex" [label="ja, sicher"];
+  "sex" -> "belaest" [label="nein oder\nweiß nicht"];
+  "belaest" -> "g-bel" [label="ja, sicher"];
+  "belaest" -> "entg" [label="nein oder\nweiß nicht"];
+  "entg" -> "g-drei" [label="ja, sicher"];
+  "entg" -> "g-unkl" [label="nein oder\nweiß nicht"];
+}

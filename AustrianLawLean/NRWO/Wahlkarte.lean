@@ -61,7 +61,8 @@ Abfrage im VfGH zu „NRWO §60“: 0 Rechtssätze (25. 12. 2026); zu §§ 38, 3
 * @nicht-modelliert 10001199/p39/abs8: Abholung hinterlegter Wahlkarten durch die Behörden, Vernichtung im Ausland.
 * @nicht-modelliert 10001199/p39/abs9: Pflicht zur Verständigung bei Ablehnung, ohne Frist in Zahlen.
 * @nicht-modelliert 10001199/p60/abs1: Beschreibt die Briefwahl und dass sie sofort nach Erhalt möglich ist; keine Grenze.
-* @nicht-modelliert 10001199/p60/abs4: Erfassung, Verwahrung und Weitergabe durch die Behörden und die Vereinbarung mit der Post.
+* @nicht-modelliert 10001199/p60/abs4/satz1-4: Erfassung, Verwahrung und Weitergabe durch die Behörden.
+* @nicht-modelliert 10001199/p60/abs4/satz6: Verrechnung der Portokosten.
 * @nicht-modelliert 10001199/p60/abs5: Weitergabe an die Sprengelwahlbehörden am Wahltag.
 * @nicht-modelliert 10001199/p39/abs1/satz8: Glaubhaftmachung der Identität beim mündlichen Antrag.
 * @nicht-modelliert 10001199/p39/abs1/satz9: Glaubhaftmachung der Identität beim schriftlichen Antrag.
@@ -85,7 +86,7 @@ Abfrage im VfGH zu „NRWO §60“: 0 Rechtssätze (25. 12. 2026); zu §§ 38, 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `nrwo_antrag_grenzen`
+-- Modultabelle: §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `nrwo_antrag_grenzen`, `post_zusage_grenzen`
 
 namespace AustrianLawLean.NRWO.Wahlkarte
 
@@ -221,6 +222,23 @@ def spaeteWeiterleitungZulaessig (einlangenGewaehrleistet waehlerInformiert : Bo
     @key 10001199/p39/abs1/satz14 -/
 def besuchsersuchenRechtzeitig (wahltag : Nat) (t : Zeitpunkt) : Option Bool :=
   if wahltag < geltungsbeginn then none else bisUhr ⟨wahltag - 2, 720⟩ t
+
+/-- § 60 Abs 4 Satz 5: Wahlkarten, die „bis zum Tag vor dem Wahltag, 9.00 Uhr, im Inland im Postweg versendet worden sind“, sollen nach der
+    Vereinbarung mit der Post am Wahltag bis 17.00 Uhr zugestellt werden. `imInland = false`: keine Zusage. Das ist keine Frist für die
+    Gültigkeit: Dafür zählt das Einlangen (`rechtzeitig`). `none` in der Minute 9:00 und für Wahltage vor 2024.
+    @key 10001199/p60/abs4/satz5 -/
+def postZusage (wahltag : Nat) (aufgabe : Zeitpunkt) (imInland : Bool) : Option Bool :=
+  if wahltag < geltungsbeginn then none else if !imInland then some false else bisUhr ⟨wahltag - 1, 9 * 60⟩ aufgabe
+
+/-- Die Grenzen der Zusage, eine Aufgabe im Ausland und ein Tag vor 2024. -/
+theorem post_zusage_grenzen :
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 539⟩ true = some true ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 540⟩ true = none ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 541⟩ true = some false ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 29, 0⟩ true = some false ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 539⟩ false = some false ∧
+    postZusage (geltungsbeginn - 1) ⟨0, 0⟩ true = none ∧ postZusage (geltungsbeginn - 1) ⟨0, 0⟩ false = none ∧
+    postZusage geltungsbeginn ⟨0, 0⟩ true = some true := by decide
 
 /-- Ein Wahltag nach 2024 für die Beispiele: Sonntag, 29. September 2024. -/
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29

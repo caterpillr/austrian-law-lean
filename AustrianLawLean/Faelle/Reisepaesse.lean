@@ -54,7 +54,7 @@ Ein Familienausflug berührt vier Anschlüsse: Staatsbürgerschaft (StbG § 27),
 RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 PassG § 4 (`NOR40076252`), § 8 (`NOR40105904`), § 10a (`NOR40076273`), § 11 (`NOR40104177`), § 14
 (`NOR40235253`), § 15 (`NOR40140383`), § 16 (`NOR40202664`), § 17 (`NOR40202665`), § 19
-(`NOR40235254`); GebG § 14 Tarifpost 9 (`NOR40278450`, ab 10. Juli 2027 `NOR40281470`, gleiche
+(`NOR40235254`); GebG § 14 Tarifpost 9 (`NOR40282517`, ab 10. Juli 2027 `NOR40282518`, gleiche
 Beträge); StbG § 27 (siehe `StbG/Verlust.lean`); MeldeG § 1 (siehe `MeldeG/Meldepflicht.lean`);
 ABGB §§ 21, 177 (siehe `ABGB/Geschaeftsfaehigkeit.lean`, `ABGB/Obsorge.lean`).
 

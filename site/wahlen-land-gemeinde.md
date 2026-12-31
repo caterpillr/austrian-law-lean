@@ -1,17 +1,13 @@
 # Wählen in Land und Gemeinde: Wer darf, und wie oft?
 
-Dieselbe Frage hat in neun Ländern neun Gesetze. Hier stehen die Antworten für Landtag, Gemeinderat und Bürgermeister nebeneinander.
 Mit österreichischer Staatsbürgerschaft und Hauptwohnsitz dürfen Sie in allen neun Ländern **ab 16 wählen** und **ab 18 gewählt
-werden**, jeweils am Wahltag ([Modell](AustrianLawLean/Wahlen/Uebersicht.lean)). Zum Nationalrat, zum Europaparlament und zum Bundespräsidenten siehe die
+werden**, jeweils am Wahltag ([Modell](AustrianLawLean/Wahlen/Uebersicht.lean)). Zum Nationalrat siehe [Nationalratswahl](nationalratswahl.html), zum Europaparlament und zum Bundespräsidenten die
 [Fragen zum Wahlrecht](fragen.html).
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 **Wählen kann nur, wer im Wählerverzeichnis steht.** Maßgeblich ist der Stichtag vor der Wahl, für das Alter der Wahltag
-([§ 21 LTWO Salzburg](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026588/LSB40026588.html), [Modell](AustrianLawLean/Wahlen/Uebersicht.lean)). Den Stichtag nennt die Wahlausschreibung; beim Landtag in Kärnten und Oberösterreich ist
-es der 82. Tag vor der Wahl ([§ 1 K-LTWO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021234/LKT40021234.html), [§ 1 Oö. LWO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40016372/LOO40016372.html), [Modell](AustrianLawLean/Wahlen/Uebersicht.lean)).
+([§ 21 LTWO Salzburg](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026588/LSB40026588.html), [Modell](AustrianLawLean/Wahlen/Uebersicht.lean)).
 
 ## Landtag
 
@@ -94,6 +90,9 @@ Wahlordnungen keinen vorgezogenen Wahltag gefunden.
 ## Wählerverzeichnis
 
 Sehen Sie nach, ob Sie drinstehen: Während der Einsichtsfrist können Sie bei der Gemeinde eine Berichtigung beantragen.
+
+Den Stichtag nennt die Wahlausschreibung; beim Landtag in Kärnten und Oberösterreich ist
+es der 82. Tag vor der Wahl ([§ 1 K-LTWO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021234/LKT40021234.html), [§ 1 Oö. LWO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40016372/LOO40016372.html), [Modell](AustrianLawLean/Wahlen/Uebersicht.lean)).
 
 ## Darf ich in meiner Gemeinde wählen?
 

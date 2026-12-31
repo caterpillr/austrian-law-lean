@@ -93,7 +93,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   das halbe Ausmaß an Nachweisen (15 ECTS im Bachelor) erbracht wurde (`keine_rueckzahlung_ab_15`).
 * **Ein dritter Wechsel ist immer schädlich (`dritter_wechsel_schaedlich`).**
 * **Ausnahmen:** Wechsel in ein Master- oder Doktoratsstudium, unabwendbare Ereignisse, ein Wechsel
-  mit voller Anerkennung der bisherigen Studienzeit und ein Wechsel unmittelbar nach der Matura sind
+  mit voller Anerkennung der bisherigen Studienzeit und der unmittelbar nach der Matura vollzogene Wechsel eines schon während
+  der Schulzeit betriebenen Studiums (ohne Beihilfe dafür) sind
   nach Abs 2 keine Studienwechsel (`ausnahme_macht_unschaedlich`).
 * **Das unabwendbare Ereignis ist eine Wertung (`gruende_wie_bisher`, `gruende_monoton`, `gruende_exakt`,
   `gruende_offen_beispiele`):** Ob ein Ereignis unabwendbar war und den Wechsel zwingend herbeigeführt hat,
@@ -121,9 +122,7 @@ herbeigeführt hat (Z 2), ist eine Wertung der Umstände und im Modell offen, bi
 * § 17 Abs 2 Z 1 im Einzelnen (Gleichwertigkeit nach Inhalt und Umfang), § 15 (Vorstudienzeiten,
   Anspruchsdauer nach dem Wechsel), Studienwechsel zwischen den Einrichtungen des § 3.
 * Die Wirkung auf die Familienbeihilfe (§ 2 Abs 1 lit b FLAG verweist auf § 17 StudFG).
-* § 51 Abs 1 Z 1 bis 4 und 6, Abs 2 bis 6 (Erschleichung, Aufrechnung, Stundung, Verzinsung,
-  Verjährung), § 51 Abs 3 Z 2, Rückforderung für Master und Doktorat (nur die Ausmaße des Bachelors
-  sind modelliert).
+* § 51 Abs 1 Z 1 bis 4, Abs 2 und 4 bis 6 (Erschleichung, Aufrechnung, Stundung, Verzinsung, Verjährung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -145,11 +144,14 @@ structure Ausnahmen where
   /-- Z 2: unabwendbares Ereignis ohne Verschulden, das den Wechsel zwingend herbeiführt. Eine Wertung der Umstände;
       Voreinstellung offen. -/
   unabwendbaresEreignis : Wertung := .offen
-  /-- Z 3: unmittelbar nach der Reifeprüfung, ohne Beihilfebezug im Vorstudium. -/
+  /-- Z 3: Ein **schon während des Besuchs der höheren Schule betriebenes** Studium wird unmittelbar nach der Reifeprüfung
+      gewechselt, und für dieses Studium wurde keine Studienbeihilfe bezogen. Ein nach der Matura begonnenes Studium fällt nicht
+      darunter. -/
   nachReifepruefung : Bool := false
-  /-- Z 4: Aufnahme eines Masterstudiums oder kombinierten Master- und Doktoratsstudiums. -/
+  /-- Z 4: Aufnahme eines Masterstudiums oder kombinierten Master- und Doktoratsstudiums gemäß § 15 Abs 2, also nach
+      abgeschlossenem Vorstudium und in den Fristen. -/
   master : Bool := false
-  /-- Z 5: Aufnahme eines Doktoratsstudiums. -/
+  /-- Z 5: Aufnahme eines Doktoratsstudiums gemäß § 15 Abs 3, also nach abgeschlossenem Studium und in den Fristen. -/
   doktorat : Bool := false
   deriving DecidableEq, Repr
 
@@ -374,6 +376,32 @@ theorem keine_rueckzahlung_ab_15 (n : Nat) (h : 15 ≤ n) (b : Bool) :
   have : ¬ (n < mindestNachweisRueckzahlung 30) := by
     unfold mindestNachweisRueckzahlung; omega
   simp [rueckzahlungErsteSemester, this]
+
+/-! ## Abbruch nach dem ersten Semester und verspätete Vorlage (§ 48 Abs 3, § 51 Abs 1 Z 6, Abs 3 Z 2) -/
+
+/-- § 48 Abs 3: Wer im ersten Semester Beihilfe bezogen hat und danach nicht unmittelbar weiter studiert, braucht zum Ausschluss
+    der Rückzahlung Nachweise im Umfang von sieben ECTS. -/
+def mindestNachweisAbbruch : Nat := 7
+
+/-- § 51 Abs 1 Z 6 mit Abs 3 Z 1 und 2: Ist die Beihilfe des ersten Semesters nach Abbruch oder Unterbrechung zurückzuzahlen?
+    Nicht bei mindestens sieben ECTS, nicht, wenn die Nachweise rechtzeitig erworben und nur zu spät vorgelegt wurden, und nicht,
+    wenn das Studium weiter betrieben und bis zur Antragsfrist des fünften Semesters wieder günstiger Studienerfolg nachgewiesen wird. -/
+def rueckzahlungNachAbbruch (nachgewiesen : Nat) (rechtzeitigErworben weiterBetriebenUndErfolgBisSemester5 : Bool) : Bool :=
+  decide (nachgewiesen < mindestNachweisAbbruch) && !rechtzeitigErworben && !weiterBetriebenUndErfolgBisSemester5
+
+/-- § 51 Abs 3 Z 2 bei den ersten beiden Semestern: Wurden die nötigen Nachweise rechtzeitig erworben, aber zu spät vorgelegt,
+    entfällt die Rückforderung. -/
+def rueckzahlungNachVorlage (erforderlich nachgewiesen : Nat) (rechtzeitigErworben weiterBetriebenUndErfolgBisSemester5 : Bool) : Bool :=
+  rueckzahlungErsteSemester erforderlich nachgewiesen weiterBetriebenUndErfolgBisSemester5 && !rechtzeitigErworben
+
+/-- Beispiele: Bachelor, Master und Doktorat brauchen die Hälfte (15, 10, 6 ECTS); nach Abbruch genügen 7 ECTS; rechtzeitig
+    erworbene, spät vorgelegte Nachweise genügen. -/
+example :
+    mindestNachweisRueckzahlung 30 = 15 ∧ mindestNachweisRueckzahlung 20 = 10 ∧ mindestNachweisRueckzahlung 12 = 6 ∧
+    rueckzahlungNachAbbruch 7 false false = false ∧ rueckzahlungNachAbbruch 6 false false = true ∧
+    rueckzahlungNachAbbruch 6 true false = false ∧ rueckzahlungNachAbbruch 6 false true = false ∧
+    rueckzahlungNachVorlage 30 14 false false = true ∧ rueckzahlungNachVorlage 30 14 true false = false := by
+  decide
 
 /-! ## Offenes unabwendbares Ereignis (Wertung) -/
 

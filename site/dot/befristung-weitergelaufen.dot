@@ -1,0 +1,27 @@
+digraph "Wie oft ist der Vertrag weitergelaufen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wie oft ist der Vertrag weitergelaufen?"; labelloc=t; fontname="Helvetica";
+  "schon" [label="Ist der Vertrag schon einmal\nohne neuen Vertrag\nweitergelaufen?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Ist der Vertrag schon einmal ohne neuen Vertrag weitergelaufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#dbe9f7"];
+  "verl-ab" [label="Ist auch diese Verlängerung\n(drei oder fünf Jahre) schon\nabgelaufen, und Sie wohnen\nnoch immer dort?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Ist auch diese Verlängerung (drei oder fünf Jahre) schon abgelaufen, und Sie wohnen noch immer dort?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "erst" [label="Sicher zum ersten Mal?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Sicher zum ersten Mal?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "neu" [label="War das vereinbarte Ende am\n31. Dezember 2025 oder später?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.mindestbefristungAm", tooltip="War das vereinbarte Ende am 31. Dezember 2025 oder später?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "vor" [label="War es sicher früher?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.mindestbefristungAm", tooltip="War es sicher früher?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105102/NOR40105102.html", fillcolor="#f2f2f2"];
+  "a-unbef" [label="Der Vertrag gilt als\nunbefristet: Er endet nicht\nmehr durch Zeitablauf.\nKündigen kann der Vermieter\nnur über das Gericht und nur\nmit Grund.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Der Vertrag gilt als unbefristet: Er endet nicht mehr durch Zeitablauf. Kündigen kann der Vermieter nur über das Gericht und nur mit Grund.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-laeuft" [label="Die Verlängerung läuft noch\nund hat ein festes Ende (drei\noder fünf Jahre nach dem\nalten). Sie können jederzeit\nkündigen: schriftlich, drei\nMonate zum Monatsletzten.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Die Verlängerung läuft noch und hat ein festes Ende (drei oder fünf Jahre nach dem alten). Sie können jederzeit kündigen: schriftlich, drei Monate zum Monatsletzten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Dann kommt es auf\nZeitpunkt und Wortlaut an.\nEine klare Ablehnung nahe am\nEnde kann die Verlängerung\nverhindern. Notieren Sie, wann\nwas kam, und lassen Sie es\nprüfen.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Offen: Dann kommt es auf Zeitpunkt und Wortlaut an. Eine klare Ablehnung nahe am Ende kann die Verlängerung verhindern. Notieren Sie, wann was kam, und lassen Sie es prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105102/NOR40105102.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-neu" [label="Der Vertrag ist einmal\nverlängert: fünf Jahre, bei\neinem Vermieter, der kein\nUnternehmer ist, drei. Bis\ndahin müssen Sie nicht räumen\nund können jederzeit kündigen:\nschriftlich, drei Monate zum\nMonatsletzten.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Der Vertrag ist einmal verlängert: fünf Jahre, bei einem Vermieter, der kein Unternehmer ist, drei. Bis dahin müssen Sie nicht räumen und können jederzeit kündigen: schriftlich, drei Monate zum Monatsletzten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-alt" [label="Der Vertrag ist einmal um drei\nJahre verlängert. Bis dahin\nmüssen Sie nicht räumen und\nkönnen jederzeit kündigen:\nschriftlich, drei Monate zum\nMonatsletzten.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.nachAblauf29", tooltip="Der Vertrag ist einmal um drei Jahre verlängert. Bis dahin müssen Sie nicht räumen und können jederzeit kündigen: schriftlich, drei Monate zum Monatsletzten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105102/NOR40105102.html", fillcolor="#d0d0d0", peripheries=2];
+  "schon" -> "verl-ab" [label="ja"];
+  "verl-ab" -> "a-unbef" [label="ja"];
+  "verl-ab" -> "a-laeuft" [label="nein"];
+  "verl-ab" -> "a-offen" [label="unklar"];
+  "schon" -> "erst" [label="nein oder\nweiß nicht"];
+  "erst" -> "neu" [label="ja"];
+  "neu" -> "a-neu" [label="ja"];
+  "neu" -> "vor" [label="nein oder\nweiß nicht"];
+  "vor" -> "a-alt" [label="ja"];
+  "vor" -> "a-offen" [label="nein oder\nweiß nicht"];
+  "erst" -> "a-offen" [label="nein oder\nweiß nicht"];
+}

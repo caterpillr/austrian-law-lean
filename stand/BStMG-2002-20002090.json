@@ -91,14 +91,17 @@
       "gesetzesnummer": "20002090",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40272739",
-      "hash": "sha256:9a8860b4e46cab64a64cb8be0739b5664cab91c63223eb87048153f6a51df09b",
+      "dokumentnummer": "NOR40282979",
+      "hash": "sha256:0ffafebcde226c9ace553f87abe39a7ba42e416ffdb08da552f1b69f6e26e5af",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/BStMG/VignetteAuslegung.lean",
         "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "historisch": [
+        "NOR40272739"
       ]
     },
     {
@@ -234,13 +237,16 @@
       "gesetzesnummer": "20002090",
       "art": "§",
       "nummer": "33",
-      "dokumentnummer": "NOR40272746",
-      "hash": "sha256:6d3193bad36a7edfbb0a16c0380929e6b576603564a5a7689c4c5f1f03453902",
+      "dokumentnummer": "NOR40282980",
+      "hash": "sha256:51fe51eb0435fdaad4853e7057675099c6023090ddcda9039d5ff67cd2c68ce7",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/BStMG/Mautschuldner.lean",
         "AustrianLawLean/BStMG/Vignette.lean"
+      ],
+      "historisch": [
+        "NOR40272746"
       ]
     }
   ],

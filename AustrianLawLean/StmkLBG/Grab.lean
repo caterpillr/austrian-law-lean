@@ -80,9 +80,10 @@ Stammfassung gleich.
 * § 24 Abs 3: „ist zu erteilen, wenn“: sind beide Bedingungen erfüllt, ist zu erteilen; sonst sagt das Modell nur, dass
   dieser Anspruch nicht besteht. Dass auch ein entgegenstehender Wille den Anspruch ausschließt, ist unsere Lesart der
   sinngemäßen Anwendung des § 17 Abs 1 (Satz 4).
-* Frühjahr 2020: Die Frist des § 41 Abs 1 heißt im Gesetz Entscheidungsfrist und verlängert sich um sechs Wochen (§ 2 Abs 1
-  Z 2 COVID-19-VwBG). Hat die Behörde die Frist zusätzlich nach Abs 2 verlängert, ist offen, ob die sechs Wochen an das
-  verlängerte Ende anschließen; dazwischen `offen`. Die Frist des § 33 Abs 6 nennt das Gesetz nicht Entscheidungsfrist: dort
+* Frühjahr 2020: Die Frist des § 41 Abs 1 heißt im Gesetz Entscheidungsfrist (§ 2 Abs 1 Z 2 COVID-19-VwBG): Sie läuft
+  jedenfalls sechs Wochen länger. Ob die nicht eingerechnete Zeit (22. März bis 30. April) dazukommt und ob die Verlängerung
+  an ein von der Behörde nach Abs 2 verlängertes Ende anschließt, ist offen; dazwischen `offen`.
+  Die Frist des § 33 Abs 6 nennt das Gesetz nicht Entscheidungsfrist: dort
   `offen` bis zum verlängerten Ende. Das Bescheidbegehren (§ 41 Abs 4) ist im Frühjahr 2020 ebenfalls `offen` bis zum
   spätesten verlängerten Ende (§ 1 Abs 1 oder § 2 Abs 1 Z 1 COVID-19-VwBG).
 * § 41 Abs 4: Die vier Wochen sind eine Verfahrensfrist; ein Ende an einem freien Tag rückt nach § 33 Abs 2 AVG auf den
@@ -122,10 +123,11 @@ Zum **Vorgängergesetz 1992** (nicht zur geltenden Fassung ergangen):
 
 ## Nicht modelliert
 
-* § 21 Abs 2, 4 und 5 (Totenbeschauschein vor der Beerdigung, Auflassung und Anzeige privater Begräbnisstätten), § 22
-  (Feuerbestattung), § 24 Abs 1 Satz 1 und 2 (Material, Kennzeichnung), Abs 3 im Übrigen (Auflagen) und Abs 4, § 26 bis § 28 (Überführungsverfahren), § 31 (Überführung enterdigter Leichen).
-* § 32 Abs 1 und 3, § 33 Abs 1 bis 5 (Bewilligungsverfahren), § 34 (Enteignung), § 35 Abs 2 und 3 (Sperre), § 36 und § 37
-  (Friedhofsordnung), § 38 Abs 1 und 2, § 39, § 40, § 41 Abs 3 bis 5 im Übrigen.
+* § 21 Abs 2, 4 und 5 (Totenbeschauschein vor der Beerdigung, Auflassung und Anzeige privater Begräbnisstätten),
+  § 24 Abs 1 Satz 1 und 2 (Material, Kennzeichnung), Abs 3 im Übrigen (Auflagen) und Abs 4. §§ 22, 26 bis 28 und 31
+  stehen in Teilen in `StmkLBG/Ueberfuehrung.lean`.
+* § 32 Abs 1 und 3, § 33 Abs 1 bis 5 (Bewilligungsverfahren), § 34 (Enteignung), § 35 Abs 2 und 3 (Sperre),
+  § 38 Abs 1 und 2, § 41 Abs 3 bis 5 im Übrigen. §§ 36, 37, 39 und 40 stehen in Teilen in `StmkLBG/Friedhof.lean`.
 * Eine Teilmenge der Asche zum Gedenken, eine Mindestzeit und eine Zahl zur Ruhezeit nennt das Gesetz nicht (Negativbefund;
   § 36 lässt die Friedhofsordnung den Turnus der Wiederbelegung regeln).
 * Ein Benützungsrecht an Gräbern mit fester Dauer regelt das StLBG nicht selbst; es verweist auf die Friedhofsordnung (§ 36 Abs 3).
@@ -281,11 +283,12 @@ inductive Verfahren where
   deriving DecidableEq, Repr
 
 /-- Ist die Entscheidungsfrist, die mit dem Einlangen am `antrag` beginnt, am Tag `stichtag` abgelaufen? `regel`: das Ende ohne
-Verlängerung der Behörde, `ende`: das Ende mit ihr. Berührt die Frist den 22. März bis 30. April 2020, verlängert sie sich um sechs
-Wochen (§ 2 Abs 1 Z 2 COVID-19-VwBG); ob nach einer Verlängerung der Behörde noch einmal, ist offen. -/
+Verlängerung der Behörde, `ende`: das Ende mit ihr. Berührt die Frist den 22. März bis 30. April 2020, verlängert sie sich
+jedenfalls um sechs Wochen (§ 2 Abs 1 Z 2 COVID-19-VwBG). Bis zum spätesten Ende (samt nicht eingerechneter Zeit und nach
+einer Verlängerung der Behörde) ist danach `offen`. -/
 def fristAbgelaufen (antrag regel ende stichtag : Datum) : Wertung :=
   if beruehrt2020 antrag ende then
-    match nachFristende (spaeter (verlaengertEntscheidung antrag regel) ende) stichtag,
+    match nachFristende (spaeter (Datum.plusTage regel (min 42 (regel.toTag - antrag.toTag))) ende) stichtag,
         nachFristende (verlaengertEntscheidung antrag ende) stichtag with
     | .nein, _ => .nein
     | _, .ja => .ja
@@ -421,20 +424,25 @@ example : bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some 
     bescheidbegehrenRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 6, 2⟩ = some .nein := by decide +kernel
 
 /-- § 2 Abs 1 Z 2 COVID-19-VwBG: Antrag am 1. Februar 2020, drei Monate bis 1. Mai 2020, um sechs Wochen bis Freitag, 12. Juni 2020:
-am 5. Mai noch nicht genehmigt, am 13. Juni schon. Ein Antrag am 20. Dezember 2019 (Frist bis 20. März 2020) ist nicht berührt;
-ein Antrag am 1. April 2020 läuft bis 12. August 2020. -/
+am 5. Mai noch nicht genehmigt; mit der nicht eingerechneten Zeit bis 22. Juli 2020, dazwischen `offen`, am 23. Juli genehmigt.
+Ein Antrag am 20. Dezember 2019 (Frist bis 20. März 2020) ist nicht berührt;
+ein Antrag am 1. April 2020 läuft jedenfalls bis 12. August 2020. -/
 example : genehmigt .urneAusserhalb ⟨2020, 5, 5⟩ ⟨2020, 2, 1⟩ false true none = some .nein ∧
     genehmigt .urneAusserhalb ⟨2020, 6, 12⟩ ⟨2020, 2, 1⟩ false true none = some .nein ∧
-    genehmigt .urneAusserhalb ⟨2020, 6, 13⟩ ⟨2020, 2, 1⟩ false true none = some .ja ∧
+    genehmigt .urneAusserhalb ⟨2020, 6, 13⟩ ⟨2020, 2, 1⟩ false true none = some .offen ∧
+    genehmigt .urneAusserhalb ⟨2020, 7, 22⟩ ⟨2020, 2, 1⟩ false true none = some .offen ∧
+    genehmigt .urneAusserhalb ⟨2020, 7, 23⟩ ⟨2020, 2, 1⟩ false true none = some .ja ∧
     genehmigt .urneAusserhalb ⟨2020, 3, 23⟩ ⟨2019, 12, 20⟩ false true none = some .ja ∧
     genehmigt .urneAusserhalb ⟨2020, 8, 12⟩ ⟨2020, 4, 1⟩ false true none = some .nein ∧
-    genehmigt .urneAusserhalb ⟨2020, 8, 13⟩ ⟨2020, 4, 1⟩ false true none = some .ja ∧
+    genehmigt .urneAusserhalb ⟨2020, 8, 13⟩ ⟨2020, 4, 1⟩ false true none = some .offen ∧
+    genehmigt .urneAusserhalb ⟨2020, 9, 14⟩ ⟨2020, 4, 1⟩ false true none = some .ja ∧
     genehmigt .urneAusserhalb ⟨2020, 6, 13⟩ ⟨2020, 2, 1⟩ false true (some ⟨2020, 6, 15⟩) = some .nein ∧
     genehmigt .urneAusserhalb ⟨2020, 6, 16⟩ ⟨2020, 2, 1⟩ false true (some ⟨2020, 6, 15⟩) = some .offen := by decide +kernel
 
-/-- § 33 Abs 6 im Frühjahr 2020: Anzeige am 2. März 2020, drei Monate bis 2. Juni 2020, verlängert bis 14. Juli 2020. -/
+/-- § 33 Abs 6 im Frühjahr 2020: Anzeige am 2. März 2020, drei Monate bis 2. Juni 2020, spätestens verlängert bis 24. August 2020. -/
 example : uebertragungGenehmigt ⟨2020, 6, 3⟩ ⟨2020, 3, 2⟩ false = some .offen ∧
-    uebertragungGenehmigt ⟨2020, 7, 15⟩ ⟨2020, 3, 2⟩ false = some .ja := by decide +kernel
+    uebertragungGenehmigt ⟨2020, 8, 24⟩ ⟨2020, 3, 2⟩ false = some .offen ∧
+    uebertragungGenehmigt ⟨2020, 8, 25⟩ ⟨2020, 3, 2⟩ false = some .ja := by decide +kernel
 
 /-- § 24 Abs 3: Ohne Sicherheit gegen Missbrauch, gegen Anstand oder gegen den Willen besteht kein Anspruch. -/
 theorem stmk_urne_voraussetzungen :

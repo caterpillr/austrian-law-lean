@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Wien: nach einer Verletzung als Helfer bei einem Katastropheneinsatz Schadenersatz schriftlich bei der Gemeinde anmelden | 6 Monate | Eintritt des Schadens | nicht sicher, früher handeln | Der Anspruch ist verloren, außer Sie weisen nach, dass Sie nicht rechtzeitig anmelden konnten | [§ 23 Wiener KKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40001629/LWI40001629.html) · [Modell](AustrianLawLean/WrKHG/Entschaedigung.lean) |

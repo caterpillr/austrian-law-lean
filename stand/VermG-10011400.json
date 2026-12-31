@@ -1,0 +1,90 @@
+{
+  "gesetzesnummer": "10011400",
+  "indizes": [
+    "95/03 Vermessungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "VermG",
+      "gesetzesnummer": "10011400",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12147432",
+      "hash": "sha256:629009258d8cd6b4b4580ca644faa2abec5741746b4e1ff08c59cf7e3dec1daf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VermG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VermG",
+      "gesetzesnummer": "10011400",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40181955",
+      "hash": "sha256:46a6ddffda184878932456bf56224c27d180e2261e60eaf0428b5ca01ec1c333",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VermG/Fristen.lean"
+      ],
+      "notiz": "nur nicht modelliert (Ordnungsvorschrift Abs 4), in der Fassung ab 1. 11. 2016"
+    },
+    {
+      "kurz": "VermG",
+      "gesetzesnummer": "10011400",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12147458",
+      "hash": "sha256:84d74e587dac9b1c7b4ea82da60284026cebdee22f46ba214465e6a151562816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VermG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VermG",
+      "gesetzesnummer": "10011400",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40182002",
+      "hash": "sha256:1b7e1782253a753fc85c2981dd2b4da03f9dec4421a205ad8b215857d000bafe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VermG/Fristen.lean"
+      ],
+      "notiz": "Abs 1 Z 2 modelliert; Fassung seit 31. 3. 2017, davor nicht verglichen"
+    },
+    {
+      "kurz": "VermG",
+      "gesetzesnummer": "10011400",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40182124",
+      "hash": "sha256:9fe133d6d07a554a54d5817d8f5b0365be8576765829f345fc67690010f08d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VermG/Fristen.lean"
+      ],
+      "notiz": "Abs 1 und 3 Z 2 modelliert; Fassung seit 1. 11. 2016"
+    },
+    {
+      "kurz": "VermG",
+      "gesetzesnummer": "10011400",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40150008",
+      "hash": "sha256:e79e66112168a581402bf752e10815d3dab9eca0eddc5a03cd48d4117f0c0500",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VermG/Fristen.lean"
+      ],
+      "notiz": "Abs 3 modelliert; Fassung seit 1. 1. 2014"
+    }
+  ]
+}

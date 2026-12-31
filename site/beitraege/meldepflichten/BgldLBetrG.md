@@ -1,0 +1,2 @@
+## Änderungen bei Leistungen
+| Sie beziehen ab 2027 Grundversorgung im Burgenland und Einkommen, Vermögen, Familie, Wohnung, Arbeit oder Aufenthaltsstatus ändern sich. | Landesregierung, schriftlich | Pflicht: unverzüglich, spätestens innerhalb von drei Werktagen ab Kenntnis. | wer Grundversorgung beantragt oder vom Antrag erfasst ist, und deren Vertretung | [§ 5 Abs 1 Z 2 Bgld. GvG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029970/LBG40029970.html) · [Modell](AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean) |

@@ -1,0 +1,2 @@
+## 18 Jahre
+| 18 | Freizeit | In Oberösterreich dürfen Sie Spiele an Spielapparaten, die Brutalität oder Gewalt verherrlichen und bei denen Sie durch eigenes Schießen oder Zerstören Punkte machen, erwerben, besitzen und benutzen. | am Geburtstag | [§ 9 Oö. Jugendschutzgesetz 2001](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40013925/LOO40013925.html), [§ 1 Verordnung](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003706/LOO40003706.html) · [Modell](AustrianLawLean/OoeSpielV/Aggression.lean) |

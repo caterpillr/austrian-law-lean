@@ -115,7 +115,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO ArtXXXIV�
 * @nicht-modelliert art17p2/abs5/satz2: redaktionelle Anmerkung des RIS ohne Normtext.
 * @nicht-modelliert art34/abs2/satz3: redaktionelle Anmerkung des RIS ohne Normtext.
 * @nicht-modelliert art34/abs10/satz2: redaktionelle Anmerkung des RIS ohne Normtext.
-* @nicht-modelliert art4/abs2/satz1: redaktionelle Anmerkung des RIS ohne Normtext.
+* @nicht-modelliert 10001700/art4@NOR12160156/abs2/satz1: redaktionelle Anmerkung des RIS ohne Normtext.
 * @nicht-modelliert art8/abs3/satz2: redaktionelle Anmerkung des RIS ohne Normtext.
 * @nicht-modelliert art8/abs7/satz2: redaktionelle Anmerkung des RIS ohne Normtext.
 * @nicht-modelliert art32/t1/satz1: redaktionelle Anmerkung des RIS ohne Normtext.
@@ -144,12 +144,12 @@ open AustrianLawLean.EO.Kontenschutz292i (Geschaeft293 wirkung293)
 /-- Die Übergangsregeln, je mit den Bestimmungen der EO, für die sie gelten (Zählung der jeweiligen Novelle). -/
 inductive Regel1991 where
   /-- Art. IV Abs 2 lit a (BGBl. Nr. 150/1992): Bewertungen; ebenso lit c Halbsatz 2 für die Schätzung der zu versteigernden Liegenschaft (Artikel III Z 2, 4 und 5).
-    * @key art4/abs2/satz1
-    * @key art4/abs2/lita
-    * @key art4/abs2/litc -/
+    * @key 10001700/art4@NOR12160156/abs2/satz1
+    * @key 10001700/art4@NOR12160156/abs2/lita
+    * @key 10001700/art4@NOR12160156/abs2/litc -/
   | lbg1992lita
   /-- Art. IV Abs 2 lit b (BGBl. Nr. 150/1992): Artikel II im Verlassenschaftsverfahren.
-    * @key art4/abs2/litb -/
+    * @key 10001700/art4@NOR12160156/abs2/litb -/
   | lbg1992litb
   /-- Art. XXXIV Abs 1 Satz 2 und Abs 2 Satz 1 (BGBl. Nr. 628/1991): EO-Novelle 1991, allgemein, ohne die Bestimmungen in `nov1991abs4`. Es genügt der Exekutionsantrag oder die Fälligkeit der Leistung nach dem Stichtag.
     * @key art34/abs1/satz2
@@ -246,7 +246,7 @@ inductive Inkraft1991 where
     * @key art34/abs1/satz1 -/
   | nov1991
   /-- Art. IV Abs 1: Liegenschaftsbewertungsgesetz (BGBl. Nr. 150/1992).
-    * @key art4/abs1 -/
+    * @key 10001700/art4@NOR12160156/abs1 -/
   | lbg1992
   /-- Art. VIII Abs 1 Satz 1 und Abs 2 Satz 1: die dort genannten Bestimmungen der EO-Novelle 1995.
     * @key art8/abs1/satz1
@@ -306,7 +306,7 @@ def wirkungArt3 (andereVorschriftBeschraenkt : Bool) (g : Geschaeft293) : Ausgan
   if andereVorschriftBeschraenkt then wirkung293 g else .nichtGeregelt
 
 /-- **Art. IV Abs 2 lit c Halbsatz 1 (BGBl. Nr. 150/1992):** Gilt Artikel III des Liegenschaftsbewertungsgesetzes, außer Z 2, 4 und 5, für das Exekutionsverfahren? Für jedes, das am 1. Juli 1992 anhängig war oder später begann (`Uebergang502.anhaengig502`).
-    * @key art4/abs2/litc -/
+    * @key 10001700/art4@NOR12160156/abs2/litc -/
 def exekution4 (eingelangt : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
   anhaengig502 (ersterTag1991 .lbg1992) eingelangt beendet
 

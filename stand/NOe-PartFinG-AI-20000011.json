@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000011",
+  "indizes": [
+    "03 Wahlrecht - allgemeine Vertretungskörper"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ PartFinG AI",
+      "gesetzesnummer": "20000011",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40000073",
+      "hash": "sha256:d04722a6eaa045f848ebeba7ee97e8a2d31665066c6fac8bc109d61fda914144",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOePartFinG/Foerderung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+digraph "Gartenhaus in Vorarlberg" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gartenhaus in Vorarlberg"; labelloc=t; fontname="Helvetica";
+  "gh0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#dbe9f7"];
+  "gh1" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh2" [label="Nicht zum Wohnen oder\nSchlafen?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Nicht zum Wohnen oder Schlafen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh3" [label="Ohne Sauna und Ofen?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Ohne Sauna und Ofen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh4" [label="Steht auf demselben Grundstück\nschon ein Wohnhaus?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Steht auf demselben Grundstück schon ein Wohnhaus?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh5" [label="Liegt der Platz in einer\nBaufläche (Flächenwidmungsplan)?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Liegt der Platz in einer Baufläche (Flächenwidmungsplan)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh6" [label="Überbaute Fläche samt\nDachvorsprung höchstens 25 m²?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Überbaute Fläche samt Dachvorsprung höchstens 25 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh7" [label="Höhe höchstens 3,50 m?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Höhe höchstens 3,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "gh-anz" [label="Bauanzeige. Beginnen\nmit rechtskräftiger\nFreigabe, sonst 6\nWochen nach der\nvollständigen Anzeige\nohne Bescheid oder\nMitteilung.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Bauanzeige. Beginnen mit rechtskräftiger Freigabe, sonst 6 Wochen nach der vollständigen Anzeige ohne Bescheid oder Mitteilung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038701/LVB40038701.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-bew2" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nOhne Wohnhaus gibt es\ndie Anzeige nicht.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Ohne Wohnhaus gibt es die Anzeige nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038701/LVB40038701.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-offen" [label="Offen: Noch nicht\nbeginnen.\nErst die Gemeinde fragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: Noch nicht beginnen. Erst die Gemeinde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-bew3" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nZum Wohnen gilt die\nAusnahme nicht.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Zum Wohnen gilt die Ausnahme nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038701/LVB40038701.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-offen2" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh0" -> "gh1" [label="ja"];
+  "gh1" -> "gh2" [label="ja"];
+  "gh2" -> "gh3" [label="ja"];
+  "gh3" -> "gh4" [label="ja"];
+  "gh4" -> "gh5" [label="ja"];
+  "gh5" -> "gh6" [label="ja"];
+  "gh6" -> "gh7" [label="ja"];
+  "gh7" -> "gh-anz" [label="ja"];
+  "gh7" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh6" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh5" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh4" -> "gh-bew2" [label="nein oder\nweiß nicht"];
+  "gh3" -> "gh-offen" [label="nein oder\nweiß nicht"];
+  "gh2" -> "gh-bew3" [label="nein oder\nweiß nicht"];
+  "gh1" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh0" -> "gh-offen2" [label="nein oder\nweiß nicht"];
+}

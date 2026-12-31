@@ -20,6 +20,32 @@
       "historisch": [
         "NOR40163340"
       ]
+    },
+    {
+      "kurz": "HSG 2014",
+      "gesetzesnummer": "20008892",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40256615",
+      "hash": "sha256:d73c0cd26448a21bd429dc71a22c36269ecbc7596d7d1fa91e8ceb71904356ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "HSG 2014",
+      "gesetzesnummer": "20008892",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40231946",
+      "hash": "sha256:917c7ffa23e2189db3b9c06489b71920f72bfc72d77e618cfd2cae4990e10c77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -1,0 +1,17 @@
+digraph "Bild 3: Wer war Ihr Vertreter?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3: Wer war Ihr Vertreter?"; labelloc=t; fontname="Helvetica";
+  "par" [label="War Ihr Vertreter ein\nElternteil oder\nWahlelternteil?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.verliert", tooltip="War Ihr Vertreter ein Elternteil oder Wahlelternteil?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#dbe9f7"];
+  "gericht" [label="Hat das Pflegschaftsgericht\nvorher genehmigt?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.verliert", tooltip="Hat das Pflegschaftsgericht vorher genehmigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#f2f2f2"];
+  "kverl" [label="In der Regel verloren.\nSofort beraten lassen. Für\ndamals nicht voll\nHandlungsfähige gibt es\neinen Weg zurück, mit\nFrist: siehe unter den\nBildern.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.kind_unter_14_vertreter_genuegt", tooltip="In der Regel verloren. Sofort beraten lassen. Für damals nicht voll Handlungsfähige gibt es einen Weg zurück, mit Frist: siehe unter den Bildern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#d0d0d0", peripheries=2];
+  "knicht" [label="Durch Ihren eigenen Erwerb\n(§ 27) nicht verloren.\nPrüfen Sie noch Bild 4\n(Verlust eines Elternteils).\nWar das vor Jahren: es zählt\ndas Recht von damals.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.kind_ab_14_braucht_eigene_zustimmung", tooltip="Durch Ihren eigenen Erwerb (§ 27) nicht verloren. Prüfen Sie noch Bild 4 (Verlust eines Elternteils). War das vor Jahren: es zählt das Recht von damals.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#d0d0d0", peripheries=2];
+  "vofen" [label="Offen: Rechnen Sie mit dem\nVerlust, bis geklärt ist,\nwas gilt. Fragen Sie sofort\ndie Behörde und eine\nRechtsberatung.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.verliert", tooltip="Offen: Rechnen Sie mit dem Verlust, bis geklärt ist, was gilt. Fragen Sie sofort die Behörde und eine Rechtsberatung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#d0d0d0", peripheries=2];
+  "par" -> "kverl" [label="ja"];
+  "par" -> "gericht" [label="nein"];
+  "gericht" -> "kverl" [label="ja"];
+  "gericht" -> "knicht" [label="nein"];
+  "gericht" -> "vofen" [label="unklar"];
+  "par" -> "vofen" [label="unklar"];
+}

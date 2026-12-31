@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark: Sie wollten Daten oder Dokumente des Landes weiterverwenden, und der Antrag wurde abgelehnt oder Sie halten Teile des Vertragsangebots für gesetzwidrig: einen Bescheid beantragen (nicht nötig, wenn die Stelle untätig bleibt) | 2 Wochen | Zugang der ablehnenden Mitteilung oder des endgültigen Vertragsangebots | nicht sicher, früher handeln | Der Antrag ist verspätet | [§ 12 Abs 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40011193/LST40011193.html) · [Modell](AustrianLawLean/StmkDWG/Verfahren.lean) |

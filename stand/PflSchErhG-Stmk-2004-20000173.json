@@ -1,0 +1,54 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000173",
+  "indizes": [
+    "5050 Schulerhaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40031282",
+      "hash": "sha256:b90d0ffc550ccfea94229925e672104a55c8428ef19f9c758ba3697dfe16b02a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Beitraege.lean"
+      ],
+      "notiz": "Aufteilung der Schulerhaltungsbeiträge, Abs 2 und 3; Fassung seit 5. 10. 2023"
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40031286",
+      "hash": "sha256:1b352778ba6e0490de47ae2a364235be6053dfc8829460652ac0b536481aa5e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Gastschulbeitraege.lean"
+      ],
+      "notiz": "Gastschulbeiträge, Abs 1 bis 4; Fassung seit 5. 10. 2023"
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40031288",
+      "hash": "sha256:8c423584c235b6960046cbdf57864a9b26cd8f5bc8c0e8c04d65b5698717ce23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Beitraege.lean"
+      ],
+      "notiz": "Vorschreibung, Abrechnung, Teilbeträge; Fassung seit 5. 10. 2023"
+    }
+  ]
+}

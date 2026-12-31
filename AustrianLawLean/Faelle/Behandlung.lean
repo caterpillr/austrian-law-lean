@@ -27,7 +27,7 @@ Spitalsaufenthalte bei ihm schon 20 Verpflegstage verrechnet worden. Später fra
 
 ## Was der Fall zeigt
 
-* **Aufnahme:** Wer untersucht und unabweisbar ist (hier: sofortige Behandlung erforderlich), wird aufgenommen, auch wenn Zweck und Umfang der Anstalt nicht passen
+* **Aufnahme:** Wer untersucht und unabweisbar ist (hier: sofortige Behandlung erforderlich), muss von einem öffentlichen Spital aufgenommen werden, auch wenn Zweck und Umfang der Anstalt nicht passen
   (`aufnahme_unabweisbar`).
 * **Behandlung ohne Zustimmung:** Bestand die angenommene Gefahr im Verzug tatsächlich, ist die Behandlung ohne wirksame Einwilligung nach § 110 Abs 2 StGB nicht zu bestrafen
   (`operation_straflos`); wäre keine Gefahr gewesen und der Irrtum erkennbar, wäre sie eigenmächtig (`operation_ohne_gefahr`).
@@ -68,7 +68,7 @@ open AerzteG KAKuG
 /-- Der Antrag: bewusstlos eingeliefert, untersucht, sofortige Behandlung nötig, Zweck und Umfang der Anstalt passen nicht. -/
 def antrag : Aufnahme.Antrag :=
   { untersucht := true, anstaltsbeduerftigOderOperation := true, sofortigeBehandlungErforderlich := true,
-    entbindungUnmittelbar := false, behoerdlichEingewiesen := false, oeffentlicheAnstalt := true,
+    entbindungUnmittelbar := false, behoerdlichEingewiesen := false, haus := .oeffentlich,
     leistungsanspruchSozialversicherung := true, zweckUndUmfangPassen := false }
 
 /-- Teil 1: Unabweisbar, also Aufnahme. -/

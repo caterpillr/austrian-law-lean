@@ -1,0 +1,37 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000353",
+  "indizes": [
+    "2 Landesrecht Oberösterreich"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LOO40012416",
+      "hash": "sha256:b9e5f5b5a87036d623d568c13d52771e2fa0dec909e144f34267ce0e3f3772dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Tagesbetreuung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40019163",
+      "hash": "sha256:8edc84f5c9baf9f32084840750eda2c0939bebb27718818c0899417496c102f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Tagesbetreuung.lean"
+      ]
+    }
+  ]
+}

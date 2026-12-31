@@ -1,0 +1,25 @@
+digraph "Gartenhaus in Wien" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gartenhaus in Wien"; labelloc=t; fontname="Helvetica";
+  "gh0" [label="Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Liegt Ihr Grundstück im Bauland (Flächenwidmungsplan)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#dbe9f7"];
+  "gh1" [label="Nur für Geräte, Holz oder zum\nSitzen (nicht zum Wohnen oder\nSchlafen, ohne Sauna und\nOfen)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Nur für Geräte, Holz oder zum Sitzen (nicht zum Wohnen oder Schlafen, ohne Sauna und Ofen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "gh2" [label="Steht es in der Höhe des\numgebenden Geländes (nicht\nangehoben oder versenkt)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Steht es in der Höhe des umgebenden Geländes (nicht angehoben oder versenkt)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "gh3" [label="Grundfläche höchstens 12 m²?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Grundfläche höchstens 12 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "gh4" [label="Höhe höchstens 2,50 m?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höhe höchstens 2,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "gh-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Mit Bauführer; Beginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016441/LWI40016441.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-offen" [label="Offen: Noch nicht\nbeginnen.\nDie Ausnahme gilt\nvielleicht nicht:\nerst die MA 37\nfragen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Offen: Noch nicht beginnen. Die Ausnahme gilt vielleicht nicht: erst die MA 37 fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-offen2" [label="Offen: Noch nicht\nbeginnen, erst\ndie MA 37 fragen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst die MA 37 fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh0" -> "gh1" [label="ja"];
+  "gh1" -> "gh2" [label="ja"];
+  "gh2" -> "gh3" [label="ja"];
+  "gh3" -> "gh4" [label="ja"];
+  "gh4" -> "gh-frei" [label="ja"];
+  "gh4" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh3" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh2" -> "gh-bew" [label="nein oder\nweiß nicht"];
+  "gh1" -> "gh-offen" [label="nein oder\nweiß nicht"];
+  "gh0" -> "gh-offen2" [label="nein oder\nweiß nicht"];
+}

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Freiwilligengesetz (FreiwG), BGBl. I Nr. 17/2012, Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am
 25. Dezember 2026, CC BY 4.0. § 36 (`NOR40254786`), § 37 (`NOR40254787`), § 38 (`NOR40254788`), § 39
-(`NOR40254789`), § 41 (`NOR40254791`). Frühere Fassungen, im RIS gelesen: §§ 36 bis 41 bis 31. 8. 2023; § 36
+(`NOR40254789`), § 41 (`NOR40254791`). § 39 ab 1. Jänner 2027 (`NOR40282481`, BGBl. I Nr. 126/2026) berichtigt nur die Schreibweise. Frühere Fassungen, im RIS gelesen: §§ 36 bis 41 bis 31. 8. 2023; § 36
 Abs 1a besteht erst seit 2020 (BGBl. I Nr. 41/2020, § 46 Abs 12).
 
 Zitate:

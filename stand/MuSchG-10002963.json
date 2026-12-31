@@ -1,0 +1,50 @@
+{
+  "gesetzesnummer": "10002963",
+  "indizes": [
+    "26/02 Marken- und Musterschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "MuSchG",
+      "gesetzesnummer": "10002963",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40044449",
+      "hash": "sha256:5af107b5efbec25777ab3d285c220e965a20b0aa0078206f39afeeb71ac061d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12035452"
+      ],
+      "dateien": [
+        "AustrianLawLean/MusterSchG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "kurz": "MuSchG",
+      "gesetzesnummer": "10002963",
+      "art": "§",
+      "nummer": "44c",
+      "dokumentnummer": "NOR40059618",
+      "hash": "sha256:7187ceeeda267fb8f26f43fdffcbde00535fd9649f6f6581d619931e3a4d6f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusterSchG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "kurz": "MuSchG",
+      "gesetzesnummer": "10002963",
+      "art": "§",
+      "nummer": "44d",
+      "dokumentnummer": "NOR40152763",
+      "hash": "sha256:5f8a4a82f5cba3c0e94a6018598c74228793eedd977671e833184f791868b10d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusterSchG/Schutzdauer.lean"
+      ]
+    }
+  ]
+}

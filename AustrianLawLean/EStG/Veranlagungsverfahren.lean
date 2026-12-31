@@ -74,7 +74,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 ## Befunde
 
 * § 40 verweist für die Frist nicht auf § 41 Abs 2, wiederholt aber dessen Wortlaut („innerhalb von fünf Jahren ab dem Ende des jeweiligen Veranlagungszeitraums“); beide Fristen fallen zusammen (`erstattungsveranlagung_beispiele`).
-* Die Vorauszahlung wird nach dem Wortlaut erst nach dem Zuschlag auf volle Euro abgerundet und dann gegen 300 Euro gehalten: Ein Betrag von 300,99 Euro wird zu 300 Euro und damit mit null festgesetzt, ab 301 Euro nicht (`vorauszahlung_grenze_300_euro`). Für Abstand 0 (Vorauszahlung wirkt schon im Veranlagungsjahr) nennt das Gesetz keinen Zuschlag; das Ergebnis ist `none`.
+* **Ob die 300-Euro-Grenze vor oder nach dem Abrunden gilt, sagt der Wortlaut nicht (Offenes Recht Befund 16).** Abs 1 Satz 2 rundet auf volle Euro ab, der Schlussteil setzt Vorauszahlungen, deren Jahresbetrag 300 Euro nicht übersteigen würde, mit null fest. Ein Jahresbetrag von 300,0088 Euro ist vor dem Abrunden über, danach gleich 300 Euro. Die Lesarten weichen ab genau dann, wenn der ungerundete Betrag über 300 und unter 301 Euro liegt (`vorauszahlung_lesarten_weichen_ab_gdw`); das Ergebnis ist dort offen. **EStR 2000 Rz 7561** (Register-Id `bmf-findok/estr-2000/rz-7561`): „Die 300 Euro-Grenze ist unter Berücksichtigung der Zuschläge (4% bzw. 5%) zu ermitteln.“ Die Randzahl sagt zum Abrunden nichts. Für Abstand 0 (Vorauszahlung wirkt schon im Veranlagungsjahr) nennt das Gesetz keinen Zuschlag; das Ergebnis ist `none`. VwGH: Rechtssätze zu § 45 mit dem Suchwort 300, keine Treffer (abgefragt am 28. Dezember 2026).
 * Die Rangfolge von Zuschlag und Abzug bleibt offen: Das Gesetz zieht die Beträge nach § 46 Abs 1 Z 2 und 3 vor dem Zuschlag ab (erster Strich vor zweitem); das Modell folgt dem.
 * Wer nach dem 30. September keinen Antrag gestellt hat, kann nur noch bei Katastrophenschäden bis 31. Oktober eine Änderung verlangen, nach dem 31. Oktober nicht mehr (`fristen_beispiele`).
 
@@ -230,16 +230,44 @@ def vorauszahlungBasisCent (schuldCent : Nat) (a : Anrechnung) : Nat :=
 def zuschlagProzent (abstand : Nat) : Option Nat :=
   if abstand = 0 then none else some (4 + 5 * (abstand - 1))
 
-/-- Abs 1 Satz 2 und Satz 4: Vorauszahlung in Cent. Der Betrag wird um den Zuschlag erhöht und auf volle
-    Euro abgerundet; Vorauszahlungen, deren Jahresbetrag 300 Euro nicht übersteigen würde, werden
-    „mit Null“ festgesetzt (Schlussteil Satz 2, Schlüssel `s1/satz2`). Bei Abstand 0 ist die
-    Vorauszahlung nicht bestimmt (`none`).
+/-- Der Jahresbetrag in Hundertstel Cent, noch nicht abgerundet: Basis mal (100 + Zuschlagsprozent). -/
+def vorauszahlungUngerundet (basisCent prozent : Nat) : Nat := basisCent * (100 + prozent)
+
+/-- § 45 Abs 1 Satz 2: Der Jahresbetrag auf volle Euro abgerundet, in Cent. -/
+def vorauszahlungGerundetCent (basisCent prozent : Nat) : Nat :=
+  vorauszahlungUngerundet basisCent prozent / 100 / 100 * 100
+
+/-- Lesart A zu § 45 Abs 1 Schlussteil Satz 2: Die 300-Euro-Grenze gilt für den noch nicht abgerundeten
+    Jahresbetrag. -/
+def vorauszahlungLesartVorAbrunden (basisCent prozent : Nat) : Nat :=
+  if vorauszahlungUngerundet basisCent prozent ≤ 3000000 then 0 else vorauszahlungGerundetCent basisCent prozent
+
+/-- Lesart B zu § 45 Abs 1 Schlussteil Satz 2: Die 300-Euro-Grenze gilt für den auf volle Euro abgerundeten
+    Jahresbetrag. -/
+def vorauszahlungLesartNachAbrunden (basisCent prozent : Nat) : Nat :=
+  if vorauszahlungGerundetCent basisCent prozent ≤ 30000 then 0 else vorauszahlungGerundetCent basisCent prozent
+
+/-- Die beiden Lesarten weichen genau dann ab, wenn der ungerundete Jahresbetrag über 300 Euro liegt und
+    unter 301 Euro (in Hundertstel Cent: über 3 000 000 und unter 3 010 000). -/
+theorem vorauszahlung_lesarten_weichen_ab_gdw (basisCent prozent : Nat) :
+    vorauszahlungLesartVorAbrunden basisCent prozent ≠ vorauszahlungLesartNachAbrunden basisCent prozent ↔
+      3000000 < vorauszahlungUngerundet basisCent prozent ∧ vorauszahlungUngerundet basisCent prozent < 3010000 := by
+  unfold vorauszahlungLesartVorAbrunden vorauszahlungLesartNachAbrunden vorauszahlungGerundetCent
+  generalize vorauszahlungUngerundet basisCent prozent = x
+  split <;> split <;> omega
+
+/-- § 45 Abs 1: Der Jahresbetrag der Vorauszahlung in Cent: Basis mit Zuschlag, auf volle Euro abgerundet
+    („Vorauszahlungen sind auf volle Euro abzurunden“); würde der Jahresbetrag 300 Euro nicht übersteigen, wird er
+    „mit Null“ festgesetzt (Schlussteil Satz 2, Schlüssel `s1/satz2`). Ob dafür der Betrag vor oder nach dem
+    Abrunden zählt, sagt der Text nicht: Weichen die beiden Lesarten ab, ist das Ergebnis `none`. Ebenso bei
+    Abstand 0 (kein Zuschlag genannt).
     @key p45/abs1/satz1, p45/abs1/satz2, p45/abs1/s1/satz2 -/
 def vorauszahlungCent (schuldCent : Nat) (a : Anrechnung) (abstand : Nat) : Option Nat :=
-  (zuschlagProzent abstand).map fun p =>
+  (zuschlagProzent abstand).bind fun p =>
     let b := vorauszahlungBasisCent schuldCent a
-    let j := (b * (100 + p) / 100) / 100 * 100
-    if j ≤ 30000 then 0 else j
+    if vorauszahlungLesartVorAbrunden b p = vorauszahlungLesartNachAbrunden b p then
+      some (vorauszahlungLesartNachAbrunden b p)
+    else none
 
 /-- Beispiele: Schuld 10 000 Euro ohne Abzüge, Wirkung im Folgejahr (+4 %): 10 400 Euro; zwei Jahre später
     (+9 %): 10 900 Euro; bei Abstand 0 nichts. -/
@@ -249,11 +277,19 @@ theorem vorauszahlung_beispiele :
     vorauszahlungCent 1000000 { immoEStCent := 200000, steuerabzugCent := 300000 } 1 = some 520000 := by
   decide
 
-/-- Die Grenze von 300 Euro (Abstand 1, mit Zuschlag 4 %): Ein Jahresbetrag von 300,9968 Euro nach dem
-    Zuschlag, abgerundet 300 Euro, wird mit null festgesetzt; ab 301 Euro nicht. -/
+/-- Die Grenze von 300 Euro (Abstand 1, Zuschlag 4 %): 288,46 Euro Basis ergeben ungerundet unter 300 Euro
+    (null in beiden Lesarten); 288,47 Euro ergeben 300,0088 Euro und 289,42 Euro ergeben 300,9968 Euro (offen);
+    289,43 Euro ergeben 301,0072 Euro und damit 301 Euro. -/
 theorem vorauszahlung_grenze_300_euro :
-    vorauszahlungCent 28942 {} 1 = some 0 ∧ vorauszahlungCent 28943 {} 1 = some 30100 ∧
+    vorauszahlungCent 28846 {} 1 = some 0 ∧ vorauszahlungCent 28847 {} 1 = none ∧
+    vorauszahlungCent 28942 {} 1 = none ∧ vorauszahlungCent 28943 {} 1 = some 30100 ∧
     vorauszahlungCent 0 {} 1 = some 0 := by
+  decide
+
+/-- Fall zum Register: Bei 288,47 Euro Basis und 4 % Zuschlag setzt die Lesart vor dem Abrunden 300 Euro fest,
+    die Lesart danach null. -/
+theorem vorauszahlung_lesarten_fall :
+    vorauszahlungLesartVorAbrunden 28847 4 = 30000 ∧ vorauszahlungLesartNachAbrunden 28847 4 = 0 := by
   decide
 
 /-- Der Zuschlag steigt mit jedem Jahr Abstand um 5 Prozentpunkte. -/
@@ -273,8 +309,13 @@ theorem vorauszahlung_ganze_euro (schuld : Nat) (a : Anrechnung) (n v : Nat)
   cases hz : zuschlagProzent n with
   | none => simp [hz] at h
   | some p =>
-    simp only [hz, Option.map_some, Option.some.injEq] at h
-    split at h <;> omega
+    simp only [hz, Option.bind_some] at h
+    split at h
+    · simp only [Option.some.injEq] at h
+      subst h
+      unfold vorauszahlungLesartNachAbrunden vorauszahlungGerundetCent
+      split <;> omega
+    · simp at h
 
 /-- Abs 2: Die Vorauszahlungen sind „zu je einem Viertel am 15. Februar, 15. Mai, 15. August und
     15. November“ zu leisten. `nr` ist 1 bis 4; Werte darüber zählen als 4. Der Rest der

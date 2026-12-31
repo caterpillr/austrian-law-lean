@@ -1,0 +1,17 @@
+digraph "Bild 8: Reicht Ihr Einkommen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 8: Reicht Ihr Einkommen?"; labelloc=t; fontname="Helvetica";
+  "eink" [label="Reichten Ihre Einkünfte (Arbeit,\nUnterhalt, Versicherung) nach\nMiete über dem Freibetrag,\nKrediten und Unterhalt an andere\nim Schnitt von 36 Monaten aus\n6 Jahren (letzte 6 dabei) für\ndie Ausgleichszulagen-Richtsätze,\nohne Sozialhilfe?", URL="docs/AustrianLawLean/StbG/Lebensunterhalt.html#AustrianLawLean.StbG.Lebensunterhalt.lebensunterhaltGesichert", tooltip="Reichten Ihre Einkünfte (Arbeit, Unterhalt, Versicherung) nach Miete über dem Freibetrag, Krediten und Unterhalt an andere im Schnitt von 36 Monaten aus 6 Jahren (letzte 6 dabei) für die Ausgleichszulagen-Richtsätze, ohne Sozialhilfe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#dbe9f7"];
+  "unv" [label="Können Sie ohne eigene Schuld\ndauerhaft nicht genug verdienen\n(etwa Behinderung, Krankheit,\nmit ärztlichem Gutachten)?", URL="docs/AustrianLawLean/StbG/Lebensunterhalt.html#AustrianLawLean.StbG.Lebensunterhalt.lebensunterhaltGesichert", tooltip="Können Sie ohne eigene Schuld dauerhaft nicht genug verdienen (etwa Behinderung, Krankheit, mit ärztlichem Gutachten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "weiter9" [label="Weiter mit Bild 9.", URL="docs/AustrianLawLean/StbG/Lebensunterhalt.html#AustrianLawLean.StbG.Lebensunterhalt.lebensunterhaltGesichert", tooltip="Weiter mit Bild 9.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "einkommen" [label="Derzeit nicht. Prüfen Sie wieder,\nwenn Einkommen oder Unterhalt\nreichen. Zeiten mit Kinder-\nbetreuungsgeld zählen als\ngedeckt, wenn Sie es in den\nletzten 6 Monaten vor dem\nAntrag bezogen. Beim Kind unter\n14 aus Bild 1 nicht nötig.", URL="docs/AustrianLawLean/StbG/Lebensunterhalt.html#AustrianLawLean.StbG.Lebensunterhalt.lebensunterhaltGesichert", tooltip="Derzeit nicht. Prüfen Sie wieder, wenn Einkommen oder Unterhalt reichen. Zeiten mit Kinder- betreuungsgeld zählen als gedeckt, wenn Sie es in den letzten 6 Monaten vor dem Antrag bezogen. Beim Kind unter 14 aus Bild 1 nicht nötig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "unterhaltoffen" [label="Offen: Lassen Sie Einkommen,\nNachweise und Austritt von der\nBehörde prüfen, bevor Sie\nbeantragen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Offen: Lassen Sie Einkommen, Nachweise und Austritt von der Behörde prüfen, bevor Sie beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "eink" -> "weiter9" [label="ja"];
+  "eink" -> "unv" [label="nein"];
+  "unv" -> "weiter9" [label="ja"];
+  "unv" -> "einkommen" [label="nein"];
+  "unv" -> "unterhaltoffen" [label="unklar"];
+  "eink" -> "unterhaltoffen" [label="unklar"];
+}

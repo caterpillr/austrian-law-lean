@@ -1,14 +1,11 @@
 # Feiertage: Welches Gesetz sagt was?
 
-Eine einheitliche Liste ‚aller Feiertage‘ gibt es in Österreich nicht: Jedes Gesetz bestimmt für seinen Zweck, welche Tage zählen
-und was daraus folgt. Die bekannten dreizehn gesetzlichen Feiertage stehen im [Arbeitsruhegesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html) und im
+Welcher Tag als Feiertag zählt, bestimmt jedes Gesetz für seinen Zweck; eine einheitliche Liste ‚aller Feiertage‘ gibt es nicht. Die bekannten dreizehn gesetzlichen Feiertage stehen im [Arbeitsruhegesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html) und im
 [Feiertagsruhegesetz 1957](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213432/NOR40213432.html). Der Karfreitag und der 24. Dezember gehören nicht dazu; für manche
 Fristen und für die Schule zählen sie trotzdem, der 24. Dezember auch für die Geschäfte.
 
-<div class="warnung">
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 24. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Kollektivverträge,
-Betriebsvereinbarungen und Verordnungen können mehr vorsehen.
-</div>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 24. Dezember 2026. Verbindlich ist nur der kundgemachte Text. Kollektivverträge,
+Betriebsvereinbarungen und Verordnungen können mehr vorsehen.</p>
 
 ## Wie bestimmt das Gesetz die Tage?
 

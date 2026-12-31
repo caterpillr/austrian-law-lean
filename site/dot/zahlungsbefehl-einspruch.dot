@@ -1,0 +1,15 @@
+digraph "Österreichischer Zahlungsbefehl: was tun?\nUnsicher? Sofort Einspruch erheben." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Österreichischer Zahlungsbefehl: was tun?\nUnsicher? Sofort Einspruch erheben."; labelloc=t; fontname="Helvetica";
+  "vorbei" [label="Vier Wochen seit Zustellung\nvorbei? (Ende am Wochenende\noder Feiertag: erst nach dem\nnächsten Werktag)", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Vier Wochen seit Zustellung vorbei? (Ende am Wochenende oder Feiertag: erst nach dem nächsten Werktag)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#dbe9f7"];
+  "gericht" [label="Steht oben Bezirksgericht\noder Arbeits- und\nSozialgericht?", URL="docs/AustrianLawLean/ZPO/Bezirksgericht443.html#AustrianLawLean.ZPO.Bezirksgericht443.einspruchOhneAnwaltsvertretung", tooltip="Steht oben Bezirksgericht oder Arbeits- und Sozialgericht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030268/NOR40030268.html", fillcolor="#f2f2f2"];
+  "spaeter" [label="Weiter im dritten Bild.\nWarten Sie nicht.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Weiter im dritten Bild. Warten Sie nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "bg" [label="Einspruch binnen vier Wochen,\nohne Anwalt. Ein Satz genügt:\n„Ich erhebe Einspruch“. Nur\nein Teil strittig? Genau sagen.\nÜber 5.000 € danach oft ein\nAnwalt nötig. Ferien verlängern nicht.", URL="docs/AustrianLawLean/ZPO/Bezirksgericht443.html#AustrianLawLean.ZPO.Bezirksgericht443.schriftlicherEinspruchGenuegt", tooltip="Einspruch binnen vier Wochen, ohne Anwalt. Ein Satz genügt: „Ich erhebe Einspruch“. Nur ein Teil strittig? Genau sagen. Über 5.000 € danach oft ein Anwalt nötig. Ferien verlängern nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030268/NOR40030268.html", fillcolor="#d0d0d0", peripheries=2];
+  "lg" [label="Einspruch mit Anwalt, begründet,\nbinnen vier Wochen. Ohne Geld:\nin der Frist Verfahrenshilfe mit\nAnwalt beantragen; die Frist läuft\ndann ab Bestellung oder Ab-\nlehnung. Ferien verlängern nicht.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Einspruch mit Anwalt, begründet, binnen vier Wochen. Ohne Geld: in der Frist Verfahrenshilfe mit Anwalt beantragen; die Frist läuft dann ab Bestellung oder Ab- lehnung. Ferien verlängern nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbei" -> "spaeter" [label="ja"];
+  "vorbei" -> "gericht" [label="nein"];
+  "gericht" -> "bg" [label="ja"];
+  "gericht" -> "lg" [label="nein"];
+}

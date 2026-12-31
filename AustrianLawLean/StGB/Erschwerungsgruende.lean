@@ -51,7 +51,7 @@ nur bei einer nicht vorsätzlichen Gewalttat außerhalb der genannten Abschnitte
   (siehe Annahmen).
 * **Der Erschwerungsgrund selbst (`erschwerungsgrund`):** Er verlangt eine Anlasstat und mindestens einen der sechs Umstände; fehlt einer der beiden, liegt er nie vor (`ohne_umstand_nie`, `ohne_anlasstat_nie`).
 
-**Annahmen:** (1) „Sonstige“ heißt im Modell: nicht ein Delikt der genannten Abschnitte. Liest man es als „jede andere als die vorsätzliche Handlung der genannten Abschnitte“, wäre in `vorsatzNurAbschnitt` auch eine nicht vorsätzliche Tat eines dieser Abschnitte unter Gewalt
+**Annahmen:** (1) „Sonstige“ heißt im Modell: nicht ein Delikt der genannten Abschnitte. Liest man es als ‚jede andere als die vorsätzliche Handlung der genannten Abschnitte‘, wäre in `vorsatzNurAbschnitt` auch eine nicht vorsätzliche Tat eines dieser Abschnitte unter Gewalt
 erfasst; das ist nicht modelliert. (2) Ob eine Tat zu den genannten Abschnitten gehört und ob Gewalt oder gefährliche Drohung angewendet wurde, sind Tatsachen des Falles (Pflichtfelder). (3) Die sechs Umstände sind je eine Tatsache; ihr Inhalt (Waffe im funktionalen Sinn, besondere
 Schutzbedürftigkeit, Autoritätsstellung, Ausmaß der Gewalt) ist nicht modelliert.
 

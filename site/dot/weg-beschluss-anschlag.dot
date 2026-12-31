@@ -1,0 +1,18 @@
+digraph "Bild 2: Läuft schon die Frist?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2: Läuft schon die Frist?"; labelloc=t; fontname="Helvetica";
+  "ansch" [label="Hängt oder hing das Ergebnis\nschon als Anschlag im Haus\n(auch in einem anderen\nStiegenhaus)?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Hängt oder hing das Ergebnis schon als Anschlag im Haus (auch in einem anderen Stiegenhaus)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#dbe9f7"];
+  "mind" [label="Hat nur eine Minderheit\nabgestimmt, ohne die übrigen\nEigentümer einzubeziehen?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.befristetAnfechtbar", tooltip="Hat nur eine Minderheit abgestimmt, ohne die übrigen Eigentümer einzubeziehen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#f2f2f2"];
+  "nichtig" [label="Vielleicht liegt gar kein\nwirksamer Beschluss vor.\nIm Zweifel gilt trotzdem die\nFrist: Antrag binnen 1 Monat\n(Bild 3).", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.befristetAnfechtbar", tooltip="Vielleicht liegt gar kein wirksamer Beschluss vor. Im Zweifel gilt trotzdem die Frist: Antrag binnen 1 Monat (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#d0d0d0", peripheries=2];
+  "w3" [label="Fehler beim Beschluss:\nBild 3. Änderung am Haus:\nauch Bild 4.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.befristetAnfechtbar", tooltip="Fehler beim Beschluss: Bild 3. Änderung am Haus: auch Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#d0d0d0", peripheries=2];
+  "kein" [label="Die Frist läuft noch nicht:\nSie beginnt erst mit dem\nAnschlag, nicht mit der\nÜbersendung. Ob ein Antrag\nschon vorher wirkt, ist offen.\nNach dem Anschlag: Bild 3,\nbei Änderungen am Haus\nauch Bild 4.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Die Frist läuft noch nicht: Sie beginnt erst mit dem Anschlag, nicht mit der Übersendung. Ob ein Antrag schon vorher wirkt, ist offen. Nach dem Anschlag: Bild 3, bei Änderungen am Haus auch Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#d0d0d0", peripheries=2];
+  "ansoffen" [label="Offen: Sehen Sie im Haus\nnach und fragen Sie den\nVerwalter. Rechnen Sie vom\nfrühesten Tag, an dem er\nhängen konnte, auch wenn er\nein anderes Datum nennt:\nBild 3.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Offen: Sehen Sie im Haus nach und fragen Sie den Verwalter. Rechnen Sie vom frühesten Tag, an dem er hängen konnte, auch wenn er ein anderes Datum nennt: Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#d0d0d0", peripheries=2];
+  "ansch" -> "mind" [label="ja"];
+  "mind" -> "nichtig" [label="ja"];
+  "mind" -> "w3" [label="nein"];
+  "mind" -> "w3" [label="unklar"];
+  "ansch" -> "kein" [label="nein"];
+  "ansch" -> "ansoffen" [label="unklar"];
+}

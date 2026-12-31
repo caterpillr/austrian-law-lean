@@ -5,6 +5,10 @@ import AustrianLawLean.Bauordnung
 
 ## Sachverhalt
 
+**Stichtag:** Der Fall rechnet die Rechtslage am 4. Dezember 2026. Für die Photovoltaik gilt ab 1. Jänner 2027 das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz: Die Dachanlage ist dann in beiden Ländern frei, auch in der Schutzzone
+(§ 13 Abs 4 EABG; `EABG.Verfahren.verfahren`), außer bei den dort genannten Ausnahmen.
+
 Eine Familie hat ein Grundstück im Bauland, eben, mit einem Einfamilienhaus; die Nachbargrenze ist am
 nächsten Punkt 4 m entfernt. Sie plant im selben Sommer drei Vorhaben: ein Gartenhaus für Geräte und
 Gartenmöbel (11 m² Grundfläche, 2,40 m hoch, freistehend und geschlossen, nicht zum Wohnen), ein Schwimmbecken
@@ -44,6 +48,7 @@ BO für Wien § 60 (`LWI40016441`), § 62a (`LWI40018196`); NÖ BO 2014 § 14 (`
 
 ## Nicht modelliert
 
+* Die Rechtslage ab 2027 (EABG) im Einzelnen, siehe `EABG.Verfahren`.
 * Die Bauvorschriften selbst (Bebauungsplan, Abstände, Höhen) und die Bauführerpflicht (§ 62a Abs 2
   BO für Wien), Nachbarrechte, Wasser- und Naturschutzrecht für den Pool, Elektrizitätsrecht
   (Anmeldung beim Netzbetreiber), Förderungen.

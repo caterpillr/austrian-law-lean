@@ -5,7 +5,8 @@ import AustrianLawLean.FreiwG.Dienste
 
 Freiwilligengesetz (FreiwG), BGBl. I Nr. 17/2012, Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am
 11. Dezember 2026, CC BY 4.0. § 8 (`NOR40254764`), § 9 (`NOR40254765`), § 21 (`NOR40254775`), § 24
-(`NOR40254777`), § 27 (`NOR40254799`), alle ab 1. 9. 2023.
+(`NOR40254777`), § 27 (`NOR40254799`), alle ab 1. 9. 2023. Die Fassungen der §§ 8, 21 und 27 ab 1. Jänner 2027 (BGBl. I Nr. 126/2026:
+`NOR40282476`, `NOR40282478`, `NOR40282479`) ändern an den hier zitierten Sätzen nichts außer den Beträgen des § 21 (`FreiwG.Organisation`).
 
 Zitate:
 * **§ 8 Abs 1 FreiwG:** „Gemeinnützige Träger der freien Wohlfahrtspflege oder andere gemeinnützige, nicht auf Gewinn

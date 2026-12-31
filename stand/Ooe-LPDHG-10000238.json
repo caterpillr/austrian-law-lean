@@ -1,0 +1,37 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000238",
+  "indizes": [
+    "12 Dienst- und Personalvertretungsrecht der Landeslehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö LPDHG",
+      "gesetzesnummer": "10000238",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LOO40020810",
+      "hash": "sha256:a75aa80a0f0c6a442af188c6c49d77fb5cd4091508ee37fbf6e8983826284964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LPDHG",
+      "gesetzesnummer": "10000238",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40019552",
+      "hash": "sha256:d505b9170614c6f4b87edb9a8ec5896abc6229e3d0bdaef36bb3d054f7390450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+## 15 bis 17 Jahre
+| 16 | Wählen und Staat | In Vorarlberg dürfen Sie bei Volksabstimmungen mitstimmen: beim Land als Landesbürgerin oder Landesbürger (auch ehemalige unter besonderen Voraussetzungen), in der Gemeinde auch als ausländische Unionsbürgerin oder ausländischer Unionsbürger mit Hauptwohnsitz dort, jeweils wenn Sie nicht vom Wahlrecht ausgeschlossen sind. | am Geburtstag | [§ 2 Landes-Volksabstimmungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40035772/LVB40035772.html) · [Modell](AustrianLawLean/VbgVolksabstG/Stimmrecht.lean) |

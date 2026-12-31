@@ -235,7 +235,7 @@ for text, url in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", SEITE):
         fehler.append(f"Adresse nicht in der üblichen Form: {url}")
 
 # Alles außer den Tabellenzeilen (Einleitung, Überschriften, Hinweise, Verweise, Diagramm)
-REST = "d5f43bc68399321b"
+REST = "5a10507a5c68bc93"
 rest = "\n".join(z for z in SEITE.splitlines() if not z.startswith("| ") or z.startswith("| Land "))
 ist = hashlib.sha256(rest.encode()).hexdigest()[:16]
 if ist != REST:

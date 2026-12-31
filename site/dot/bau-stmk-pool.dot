@@ -1,0 +1,21 @@
+digraph "Schwimmbecken in der Steiermark" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken in der Steiermark"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#dbe9f7"];
+  "pool1" [label="Rauminhalt höchstens 100 m³?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Rauminhalt höchstens 100 m³?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "pool2" [label="Alle Becken zusammen höchstens\n100 m³ Rauminhalt?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Alle Becken zusammen höchstens 100 m³ Rauminhalt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "pool3" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "pool-mit" [label="Zuerst schriftlich der\nGemeinde mitteilen\n(Lage, Beschreibung),\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Zuerst schriftlich der Gemeinde mitteilen (Lage, Beschreibung), dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035774/LST40035774.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool1" [label="ja"];
+  "pool1" -> "pool2" [label="ja"];
+  "pool2" -> "pool3" [label="ja"];
+  "pool3" -> "pool-mit" [label="ja"];
+  "pool3" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool2" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool1" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool0" -> "pool-offen" [label="nein oder\nweiß nicht"];
+}

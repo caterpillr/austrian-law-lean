@@ -1,0 +1,65 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001126",
+  "indizes": [
+    "44 Feuerwehr, Zivilschutz und Hilfswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ KatHG 2016",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001126",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40020745",
+      "hash": "sha256:3132810b2aca303510b37fe5e5fc5013cb0e265589da2e12bd4833a86bb6e039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ KatHG 2016",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001126",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40020752",
+      "hash": "sha256:277003ed9bbddbfaae3ab18c69c11c38cfa191a0860ad493b242fad2f8d0307f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ KatHG 2016",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001126",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40020753",
+      "hash": "sha256:7c4db04d872e7002c93f8a088e7d7295fe1bfe08718ffb63ca385b2b978fcd2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ KatHG 2016",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001126",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40020754",
+      "hash": "sha256:5526baf5e38c74182ebcd2fc507b6b2c7450f17187d3b1ea7aeaf359a35f0da5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeKHG/Strafen.lean"
+      ]
+    }
+  ]
+}

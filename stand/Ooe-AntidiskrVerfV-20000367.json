@@ -1,0 +1,34 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000367",
+  "normen": [
+    {
+      "kurz": "Oö. AntidiskrVerfV",
+      "gesetzesnummer": "20000367",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40009233",
+      "hash": "sha256:38ab28fd66d9bd273bd3f349fdd0b40269b74430db868d259ba13b4106926267",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeAntidiskrVerfV/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. AntidiskrVerfV",
+      "gesetzesnummer": "20000367",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40009235",
+      "hash": "sha256:8369b8902b40f1ee2284991ecec02a6193ed8b8ccee7c30f8499af96230b770e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeAntidiskrVerfV/Bestellung.lean"
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SchUGBKV/Aufnahme.lean",
         "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
@@ -27,6 +28,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean",
         "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
@@ -53,6 +55,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean",
         "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
@@ -67,6 +70,220 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/SchUGBKV/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40119680",
+      "hash": "sha256:c1698364d648020ac446caf7476f149d22beb5b60228d0bad02db31c37ffcc14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40196894",
+      "hash": "sha256:c0b213cdb236e81eeb4750e7b787f645d025babf119c7664d86ced009b102586",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40173233",
+      "hash": "sha256:f33aa819ec7dbdfedb9f8293dda4333bf1685f81d651881b7bc801050b2b2189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean"
+      ],
+      "bekannt": [
+        "NOR40282013"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40182202",
+      "hash": "sha256:8dc36c7f4632649f6c94849a1d9571eaebc3c402d2d8fac77b5244c43a276b05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40119692",
+      "hash": "sha256:5eb61d080721885eb708cbc1ff3601908489779257fd798414c51c7ac188d1b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40119721",
+      "hash": "sha256:f5fda0cf0fa38bd52492a8bbe6b261907fbcdb72566c5c548cf7e5388c69918c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40119710",
+      "hash": "sha256:5c1a89826d8fdb2bcecfd32c9e09dbf9ea7d7dd1aace30c7afb50cbb842d6f71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Beurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40275527",
+      "hash": "sha256:5feaf155b9803e5777e1e9a786182333809ce832ba7184ebb94421085e893dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Pruefungen.lean"
+      ],
+      "historisch": [
+        "NOR40196897"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40247620",
+      "hash": "sha256:566ec6b0bfb02f8c5121501013d207870e363a4630d1c0993584af076f6a1270",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40282017",
+      "hash": "sha256:5ccfd7bccce7cda9bcc2500f4491a83be540f3da855f0198d3b596980dc4628e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Pruefungen.lean"
+      ],
+      "historisch": [
+        "NOR40182203",
+        "NOR40240079"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40240080",
+      "hash": "sha256:bb99819420b8cc5b3513104d12364f50838c74262dad23ed5ad1d09e196b55e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Pruefungen.lean"
+      ],
+      "bekannt": [
+        "NOR40282018"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40282019",
+      "hash": "sha256:8288e459ec583bda3f81fb6810ac039f6bbc64680715de97e80023f9a87d7c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Pruefungen.lean"
+      ],
+      "historisch": [
+        "NOR40235389"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40264644",
+      "hash": "sha256:5888709d373c051ecc2a6c239a60768e09a42c312522338aaba7a398c1676ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40150790",
+      "hash": "sha256:783c383815f6cf191836639a91332c9cda9a75af045750c546ee60b504202928",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Verfahren.lean"
+      ],
+      "bekannt": [
+        "NOR40282020"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40150791",
+      "hash": "sha256:4e06cfe600ca70f2c07d383f92e623e96e711f4bc24c389a87dbebf8ce73f70a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/SchUGBKV/Verfahren.lean"
       ]
     }
   ]

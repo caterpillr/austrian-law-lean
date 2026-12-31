@@ -1,0 +1,21 @@
+digraph "Gewerblich? (Bild 1 von 4)\nUnsicher? Vor dem Anfangen fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gewerblich? (Bild 1 von 4)\nUnsicher? Vor dem Anfangen fragen."; labelloc=t; fontname="Helvetica";
+  "selbst" [label="Arbeiten Sie auf eigene\nRechnung und Gefahr?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.gewerbsmaessig", tooltip="Arbeiten Sie auf eigene Rechnung und Gefahr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#dbe9f7"];
+  "oft" [label="Öfter, länger, vielen\nangeboten (Inserat, Website)\noder in einer Ausschreibung,\noder wollen Sie es\nwieder tun?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.anbietenGleich", tooltip="Öfter, länger, vielen angeboten (Inserat, Website) oder in einer Ausschreibung, oder wollen Sie es wieder tun?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#f2f2f2"];
+  "ertrag" [label="Wollen Sie Ertrag oder einen\nwirtschaftlichen Vorteil\n(auch für einen guten Zweck)?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.gewerbsmaessig", tooltip="Wollen Sie Ertrag oder einen wirtschaftlichen Vorteil (auch für einen guten Zweck)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#f2f2f2"];
+  "gewerblich" [label="Gewerblich. Jetzt die\nAusnahmen prüfen:\nBild 2.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.gewerbsmaessig", tooltip="Gewerblich. Jetzt die Ausnahmen prüfen: Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "keins" [label="Keine Gewerbeberechtigung:\nEs fehlt Selbstständigkeit,\nWiederholung oder Vorteil.\nDie Tatsachen zählen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.gewerbsmaessig", tooltip="Keine Gewerbeberechtigung: Es fehlt Selbstständigkeit, Wiederholung oder Vorteil. Die Tatsachen zählen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Vor dem\nAnfangen bei\nBehörde oder\nWirtschafts-\nkammer fragen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Offen: Vor dem Anfangen bei Behörde oder Wirtschafts- kammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "selbst" -> "oft" [label="ja"];
+  "oft" -> "ertrag" [label="ja"];
+  "ertrag" -> "gewerblich" [label="ja"];
+  "ertrag" -> "keins" [label="nein"];
+  "ertrag" -> "nachfragen" [label="unklar"];
+  "oft" -> "keins" [label="nein"];
+  "oft" -> "nachfragen" [label="unklar"];
+  "selbst" -> "keins" [label="nein"];
+  "selbst" -> "nachfragen" [label="unklar"];
+}

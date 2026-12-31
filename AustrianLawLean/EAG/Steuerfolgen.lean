@@ -4,12 +4,13 @@ import AustrianLawLean.UStG.Steuersatz
 /-!
 # Steuerfolgen einer Photovoltaikanlage: Einspeisung und Nullsteuersatz (§ 3 Abs 1 Z 39 EStG 1988, § 28 Abs 62 und 63 UStG 1994)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Einkommensteuergesetz 1988 (EStG 1988, Gesetzesnummer 10004570): § 3
-(`NOR40275479`, Z 39 seit der Veranlagung 2022, nach § 124b Z 424 EStG (`NOR40280839`) für die Veranlagung 2023 angewendet). Umsatzsteuergesetz 1994
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Einkommensteuergesetz 1988 (EStG 1988, Gesetzesnummer 10004570): § 3
+(`NOR40275479`, Z 39 seit der Veranlagung 2022, nach § 124b Z 424 EStG (`NOR40282710`) für die Veranlagung 2023 angewendet). Umsatzsteuergesetz 1994
 (UStG 1994, Gesetzesnummer 10004873): § 28 (`NOR40279898`). Für beide ist im RIS keine spätere Fassung kundgemacht (Abfrage mit
 `--datum 2027-01-01` und `--datum 2030-01-01`: dieselben Dokumentnummern). Das Modul schließt an die Förderung nach dem EAG an: wer einen
 Investitionszuschuss nach § 56 EAG bekommt, ist vom Nullsteuersatz des § 28 Abs 62 UStG nur ausgenommen, wenn der Antrag nicht bis 31. Dezember
 2023 eingebracht wurde (oder die Anlage vor 2024 in Betrieb ging).
+Zitate ohne Änderungsvermerk wurden am 9. Dezember 2026 gelesen, damals: § 124b `NOR40280839`.
 
 Zitate:
 * **§ 3 Abs 1 Z 39 EStG 1988:** „Einkünfte natürlicher Personen aus der Einspeisung von bis zu 12 500 kWh elektrischer Energie aus

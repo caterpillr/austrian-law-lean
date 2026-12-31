@@ -128,7 +128,7 @@ def nor_zu_norm(kurz_oder_nr: str, nummer: str, art: str = "§") -> dict | None:
 # offenesrecht.at: dort `art101` für „Art. 10 § 1“ und `art10_0107` (letzte vier Ziffern der Dokumentnummer) für die
 # zweite und jede weitere gleich bezeichnete Bestimmung (AGENTS.md 3d).
 
-PID = r"(?:p\d+[a-z]*\d{0,2}|art\d+[a-oq-z]*(?:p\d+[a-z]*)?|anl\d+[a-z]*)(?:@NOR\d{8})?"
+PID = r"(?:p\d+[a-z]*\d{0,2}|art\d+[a-oq-z]*(?:p\d+[a-z]*)?|anl\d+[a-z]*)(?:@(?:NOR|L[A-Z]{2})\d{8})?"
 
 
 def bez_pid(bezeichnung: str) -> str:
@@ -820,6 +820,11 @@ def paragraph_stellen(nor: str | None = None, kurz: str | None = None, nummer: s
                                 + ("" if p else f" (python3 tools/saetze.py {nor} --holen)"))
             pid = bez_pid(bez)
         pid = f"{pid_teile(pid)[0]}@{nor}"
+        if norm_zu_nor(nor, historisch=False) is None and norm_zu_nor(nor) is not None and _suche(f"{nor}.html") is None:
+            # frühere Fassung ohne Dokument-HTML: nicht auf die Gesamtfassung ausweichen, sie zeigt die geltende
+            if not holen_erlaubt:
+                raise TextFehlt(f"{nor}: frühere Fassung, nicht im Zwischenspeicher (python3 tools/saetze.py {nor} --holen)")
+            holen(nor)
     if not pid:
         raise TextFehlt("weder Dokumentnummer noch Bezeichnung")
     if not gesnr:

@@ -52,7 +52,7 @@ open ZDG.Erloeschen in
     Zivildienst im Weg steht. Die Aufnahme muss dann binnen zwölf Monaten erfolgen. Sie müssen die Aufnahme der
     Zivildienstserviceagentur auch nachweisen. -/
 theorem frage_zivildienst_polizei :
-    voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .ja ∧
     grundwehrdienstNach .erloeschen6b 6 9 = 0 := by
   decide
 

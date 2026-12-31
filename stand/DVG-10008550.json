@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10008550",
+  "indizes": [
+    "63/06 Dienstrechtsverfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "DVG",
+      "gesetzesnummer": "10008550",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40172057",
+      "hash": "sha256:794577548cbf8ce9222ed3efa9e72ceec279606943a8b282015093a6f29b7354",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40160137",
+        "NOR40146761",
+        "NOR12105321"
+      ],
+      "dateien": [
+        "AustrianLawLean/DVG/Dienstrechtsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "DVG",
+      "gesetzesnummer": "10008550",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40172159",
+      "hash": "sha256:36dcf1c4012f86c88e9a5b9e5ecde8f9726fb96a3b09e6b8932d0641b484c577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40072842",
+        "NOR12109536",
+        "NOR12105326"
+      ],
+      "dateien": [
+        "AustrianLawLean/DVG/Dienstrechtsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "DVG",
+      "gesetzesnummer": "10008550",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12105327",
+      "hash": "sha256:518cf4adacb4a21ab539386d98a2b4c36fa16f8c5230d6ce71495b31167f1566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12100915"
+      ],
+      "dateien": [
+        "AustrianLawLean/DVG/Dienstrechtsmandat.lean"
+      ]
+    }
+  ]
+}

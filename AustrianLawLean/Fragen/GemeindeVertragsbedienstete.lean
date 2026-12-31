@@ -1,6 +1,8 @@
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
+import AustrianLawLean.StmkGVBG.Entgeltfortzahlung
+import AustrianLawLean.StmkGVBG.Freistellung
 
 /-!
 # Fragen: Gemeinde-Vertragsbedienstete (Salzburg, Tirol, Steiermark)
@@ -69,5 +71,47 @@ theorem frage_sbg_frist_fuenf_jahre (d : Nat) (h1 : 60 ≤ d) (h2 : d < 120) : k
   unfold kuendigungsfrist
   repeat' (first | split)
   all_goals first | rfl | omega
+
+/-! ## Langer Krankenstand und Pflegefreistellung (Steiermark, ab 31. Dezember 2026) -/
+
+open AustrianLawLean.Grundlagen in
+open AustrianLawLean.StmkGVBG.Entgeltfortzahlung in
+/-- **Frage:** Sie arbeiten als Vertragsbedienstete bei einer steirischen Gemeinde (ohne eigenes Statut) und sind seit 1. März
+2027 ununterbrochen im Krankenstand. Die Gemeinde hat Sie am 1. Oktober 2027 nachweislich vom bevorstehenden Ende verständigt und
+nicht gekündigt. Endet Ihr Dienstverhältnis trotzdem nach einem Jahr?
+    **Antwort:** Ja, mit Ablauf des 29. Februar 2028, wenn Sie nicht vorher die Fortsetzung vereinbart haben; eine Kündigung
+    braucht es nicht mehr. Ein besonderer Kündigungsschutz, etwa für begünstigte Behinderte, ist dabei nicht geprüft
+    (§ 24 Abs 9 GVBG). -/
+theorem frage_stmk_krankenstand_ein_jahr :
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false false = some (.mitAblauf ⟨2028, 2, 29⟩) := by decide
+
+open AustrianLawLean.Grundlagen in
+open AustrianLawLean.StmkGVBG.Entgeltfortzahlung in
+/-- **Frage:** Sie arbeiten bei einer steirischen Gemeinde (ohne eigenes Statut), sind seit 1. März 2027 im Krankenstand und
+die Gemeinde verständigt Sie erst am 15. Jänner 2028 nachweislich. Ist Ihr Dienstverhältnis am 29. Februar 2028 zu Ende?
+    **Antwort:** Nein, es endet erst drei Monate nach der Verständigung, am 15. April 2028, und auch dann nur, wenn Sie bis dahin
+    weder den Dienst wieder angetreten noch die Fortsetzung vereinbart haben (§ 24 Abs 9 GVBG). -/
+theorem frage_stmk_krankenstand_spaet_verstaendigt :
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false false false = some (.nachVerstaendigung ⟨2028, 4, 15⟩) := by decide
+
+open AustrianLawLean.Grundlagen in
+open AustrianLawLean.StmkGVBG.Entgeltfortzahlung in
+/-- **Frage:** Sie arbeiten bei einer steirischen Gemeinde (ohne eigenes Statut), sind seit 1. Jänner 2026 im Krankenstand,
+wurden im Juni 2026 nachweislich verständigt und nicht gekündigt. Endet Ihr Dienstverhältnis mit Ende des Jahres 2026 von selbst?
+    **Antwort:** Das ist offen. Die Jahresfrist läuft mit dem 31. Dezember 2026 ab, an dem die neue Regel gerade in Kraft tritt;
+    nach ihr endet das Dienstverhältnis von selbst; bisher konnte die Gemeinde kündigen, und ob es ohne Kündigung endete, war
+    nicht geklärt. Eine Übergangsregel fehlt
+    (§ 24 Abs 9 GVBG). -/
+theorem frage_stmk_krankenstand_2026 :
+    endeAbs9 ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ true false false false = some .offen := by decide
+
+open AustrianLawLean.StmkGVBG.Freistellung in
+/-- **Frage:** Sie arbeiten bei einer steirischen Gemeinde (ohne eigenes Statut). Die Person, die Ihr gesundes 19-jähriges Kind
+ständig betreut, fällt 2027 aus. Bekommen Sie dafür Pflegefreistellung?
+    **Antwort:** Nein, dafür nicht mehr: Die Freistellung zur Betreuung gilt seit 31. Dezember 2026 nur für Kinder unter 18
+    Jahren. Ist das Kind krank, kann ein anderer Grund gelten (§ 30b GVBG). -/
+theorem frage_stmk_betreuung_erwachsenes_kind :
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .betreuungsausfall, alter := 19, krank := false } = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.GemeindeVertragsbedienstete

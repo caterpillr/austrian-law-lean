@@ -1,0 +1,494 @@
+{
+  "gesetzesnummer": "20002351",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40204907",
+      "hash": "sha256:306c8ea9caf22d27a533b59896f02d41601335c0a00e0f337d9c231acffa8742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ],
+      "historisch": [
+        "NOR40078489"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40204908",
+      "hash": "sha256:37334969067bc62b8bca5890bbe2500f60ca1292c9238253792c6b3098289149",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40037427",
+      "hash": "sha256:7345a0a7f0e9370a7e5f673ad030de0e4b91be931e28e9aac2ee910ec0f1e3c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40078491",
+      "hash": "sha256:62297f88fa6266013c263b1c0d00b9ca7798ee24f188b42a65bbe8d60183894a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ausbildung.lean"
+      ],
+      "historisch": [
+        "NOR40037428"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40078492",
+      "hash": "sha256:4163c09a70fcd4f78464484f9b3c0f2395f4dfdd05e6125a234a6021f8c2dbc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40168331",
+      "hash": "sha256:e5277e61515fae4d0f7997393a25376a9498e60d1983d65d3e29cd93bb168006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40037490",
+      "hash": "sha256:372549ee6f1f1876d7e96c52fbe5aac6bf3f17983d6e9ab5cf9e358f56aba99d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean",
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40168338",
+      "hash": "sha256:623d155519bde75776dd537b8a104d8d91a58b74c7990a3197301ea3c97fcc16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean",
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40037412",
+      "hash": "sha256:3232b2d880687b51647d9014719cf228b521b406020fd03d888fb85d891f75e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40203380",
+      "hash": "sha256:fdb711f166c426893dfdf3205829902d0144d9af492675c4121b688e5ea3519f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40204909",
+      "hash": "sha256:b4f3333a2f3733c25e82cfadc9e708dea6bdb755b569ef6e16e1df14bbbcba84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40150049",
+      "hash": "sha256:93f2ebb7961b105a5740381560076c975f5a448ce83f1fa8d3a9eb3339cfdb34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40196038",
+      "hash": "sha256:b1506735b19dc1f5776bfc1b8d8fae8dbc9b824ef25980a5e5a57a5a1d261481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40150050",
+      "hash": "sha256:90f2afb7c50db037108c7ac31ee8221ee79e178da2a1f407c2833668e19a0726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40179786",
+      "hash": "sha256:12f978e66f5beefcfe239a0b2db88d5c3581b354f84b5a94f62951b0d167f8fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40037462",
+      "hash": "sha256:37a1e08060b4078f27c14223ec98e0ca9f9ec29da544daa2135b5f7c43b0aef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40168334",
+      "hash": "sha256:7036b1ef5888c7a430eb38f253e9e27b3205f298b36a76d701659f13f981a7fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40150054",
+      "hash": "sha256:5e660a74cae2a086f9a8d1063766edca29af724ab69e3236ab46680bc72380d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40037479",
+      "hash": "sha256:0ecddfde10f9a9f7387ca5f295a1865ac7b54b098d9e1fbbff8dc7113c397019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40037480",
+      "hash": "sha256:0b19504bda2dd1e9f6319e46d611fd67494b9f27f224d67e43627c25acec9831",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "70a",
+      "dokumentnummer": "NOR40168337",
+      "hash": "sha256:669f5dcf8b63202c577f738e6ae999a545290de01ec0f905e1278f4e621b4f83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40179790",
+      "hash": "sha256:459036cc824f4f9da9a8ac16cc9eaa9c6c25eaa9070bac22848d9fd0cd72a884",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40097336",
+      "hash": "sha256:cdb898aaeb0911777199902cce271bd2e0af8329f87fd7cdfad9a986f54d1d66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40076151",
+      "hash": "sha256:d26d0f6dec7f61d5f06b84acc8d588a3a71263ea7743cd55a3752606706fae88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ],
+      "historisch": [
+        "NOR40037494",
+        "NOR40043038",
+        "NOR40058769"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40037496",
+      "hash": "sha256:7af1a282b7e5db837a181681cfa29cfb94e7701cd5abdc3585afdd914d880ca9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40204911",
+      "hash": "sha256:271193b4ed9f67063c3fcf7d5adc9202fc4bfbdc6d08e4b02a5a56e1b9ddd717",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40179781",
+      "hash": "sha256:5fce3aa31008e76384928873cf555a682462525b1be51cf0bb5a3b953fe98669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40179784",
+      "hash": "sha256:3938b664bb4aa3a15ee4b2a77b1b39186ac5381691c3d3a5f6f78cee56305b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40179785",
+      "hash": "sha256:818b0be1e8ac79857bb9e33ef91305eb44b5a17cd454afb1eceb1ebd25e147a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40097324",
+      "hash": "sha256:8b219c37ddc533ed269a88a261fe4fb751a9cc37b21bf327fc9e802de5dddd97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40097328",
+      "hash": "sha256:ce9849c34df3a46a74199ddacac06568bf5d0b4eebf3aff6d33a128120170575",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40161811",
+      "hash": "sha256:ac86f8737b0ecbb1298a6327f8d01713edb190f7e746b534dfa6bd76c1bf2eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40161815",
+      "hash": "sha256:8c1a1ed473e4e1121298e75041879d80dce2e37ba5717e0c939dd0a098e6f951",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40037423",
+      "hash": "sha256:6ee32d649107fe1b1262734fd94113f65fa6585996c46ffa12b01c6bdf29c028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40037453",
+      "hash": "sha256:2a58b6c096d19cf59d7ec3a7e2e0684f631751eb27e0bb965b6a8a91af3df306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MMHmG §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MMHmG §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ergaenzung.lean"
+      ]
+    }
+  ]
+}

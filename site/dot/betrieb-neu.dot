@@ -1,0 +1,36 @@
+digraph "Genehmigung nötig? (Bild 1 von 6)\nBei Änderungen: die Anlage so,\nwie sie danach ist. Unsicher? Fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Genehmigung nötig? (Bild 1 von 6)\nBei Änderungen: die Anlage so,\nwie sie danach ist. Unsicher? Fragen."; labelloc=t; fontname="Helvetica";
+  "ortsfest" [label="Fester Ort, den Sie länger\nfür Ihr Gewerbe nutzen?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.betriebsanlage", tooltip="Fester Ort, den Sie länger für Ihr Gewerbe nutzen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#dbe9f7"];
+  "lade" [label="Nur E-Ladestationen,\nsonst nichts?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.freigestellt", tooltip="Nur E-Ladestationen, sonst nichts?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281318/NOR40281318.html", fillcolor="#f2f2f2"];
+  "garten" [label="Geht es nur um einen\nGastgarten?", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.betrieb", tooltip="Geht es nur um einen Gastgarten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#f2f2f2"];
+  "liste" [label="Befreite Art, etwa Büro,\nFriseur, Geschäft bis 600 m²\ngesamte Betriebsfläche\n(Liste unten)?", URL="docs/AustrianLawLean/GewO/Freistellungsverordnung.html#AustrianLawLean.GewO.Freistellungsverordnung.artErfasst", tooltip="Befreite Art, etwa Büro, Friseur, Geschäft bis 600 m² gesamte Betriebsfläche (Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204703/NOR40204703.html", fillcolor="#f2f2f2"];
+  "zeiten" [label="Halten Sie deren Zeiten ein\n(meist werktags, Liste\nunten)?", URL="docs/AustrianLawLean/GewO/Freistellungsverordnung.html#AustrianLawLean.GewO.Freistellungsverordnung.frei", tooltip="Halten Sie deren Zeiten ein (meist werktags, Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204703/NOR40204703.html", fillcolor="#f2f2f2"];
+  "aussen" [label="Lüftung oder Klima außen,\nMusik, besonderes Lager\n(Liste unten)?", URL="docs/AustrianLawLean/GewO/Freistellungsverordnung.html#AustrianLawLean.GewO.Freistellungsverordnung.ausgeschlossen", tooltip="Lüftung oder Klima außen, Musik, besonderes Lager (Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204704/NOR40204704.html", fillcolor="#f2f2f2"];
+  "eignung" [label="Kann der Betrieb, auch durch\nGäste, Menschen oder fremdes\nEigentum gefährden, Nachbarn\nstören (Lärm, Geruch) oder\nSchulen, Spitäler, Verkehr,\nGewässer beeinträchtigen?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.geeignet", tooltip="Kann der Betrieb, auch durch Gäste, Menschen oder fremdes Eigentum gefährden, Nachbarn stören (Lärm, Geruch) oder Schulen, Spitäler, Verkehr, Gewässer beeinträchtigen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#f2f2f2"];
+  "lade-frei" [label="Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen. Geräte\nvon vor dem 30.10.2026:\nPrüfpflicht, siehe unten.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.freigestellt", tooltip="Keine Genehmigung. Planen und bauen nur uneinge- schränkt befugte Elektro- techniker oder Baumeister, regelmäßig prüfen. Geräte von vor dem 30.10.2026: Prüfpflicht, siehe unten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281318/NOR40281318.html", fillcolor="#d0d0d0", peripheries=2];
+  "zum-garten" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.betrieb", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#d0d0d0", peripheries=2];
+  "noetig" [label="Genehmigung nötig. Ohne sie\nnicht bauen, nicht betreiben.\nWeiter mit Bild 4.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.genehmigungspflichtig", tooltip="Genehmigung nötig. Ohne sie nicht bauen, nicht betreiben. Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#d0d0d0", peripheries=2];
+  "nicht-noetig" [label="Keine Genehmigung, wenn das\nsicher stimmt. Schon die\nMöglichkeit zählt: im Zweifel\nfragen.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.genehmigungspflichtig", tooltip="Keine Genehmigung, wenn das sicher stimmt. Schon die Möglichkeit zählt: im Zweifel fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#d0d0d0", peripheries=2];
+  "klaeren" [label="Offen: Bei der Behörde\nfragen, notfalls Feststellung\nbeantragen (§ 358). Bis dahin\nnicht bauen, nicht betreiben.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.geeignet", tooltip="Offen: Bei der Behörde fragen, notfalls Feststellung beantragen (§ 358). Bis dahin nicht bauen, nicht betreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#d0d0d0", peripheries=2];
+  "vo-frei" [label="Keine Genehmigung nach der\nVerordnung, solange alle\nBedingungen gelten. Baurecht\nund Gewerbe gelten daneben.", URL="docs/AustrianLawLean/GewO/Freistellungsverordnung.html#AustrianLawLean.GewO.Freistellungsverordnung.frei", tooltip="Keine Genehmigung nach der Verordnung, solange alle Bedingungen gelten. Baurecht und Gewerbe gelten daneben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204703/NOR40204703.html", fillcolor="#d0d0d0", peripheries=2];
+  "keine-anlage" [label="Keine Betriebsanlage nach\nder Gewerbeordnung. Andere\nGesetze gelten daneben.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.betriebsanlage", tooltip="Keine Betriebsanlage nach der Gewerbeordnung. Andere Gesetze gelten daneben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#d0d0d0", peripheries=2];
+  "ortsfest" -> "lade" [label="ja"];
+  "lade" -> "lade-frei" [label="ja"];
+  "lade" -> "garten" [label="nein"];
+  "garten" -> "zum-garten" [label="ja"];
+  "garten" -> "liste" [label="nein"];
+  "liste" -> "zeiten" [label="ja"];
+  "zeiten" -> "aussen" [label="ja"];
+  "aussen" -> "eignung" [label="ja"];
+  "eignung" -> "noetig" [label="ja"];
+  "eignung" -> "nicht-noetig" [label="nein"];
+  "eignung" -> "klaeren" [label="unklar"];
+  "aussen" -> "vo-frei" [label="nein"];
+  "zeiten" -> "eignung" [label="nein"];
+  "liste" -> "eignung" [label="nein"];
+  "liste" -> "eignung" [label="unklar"];
+  "ortsfest" -> "keine-anlage" [label="nein"];
+}

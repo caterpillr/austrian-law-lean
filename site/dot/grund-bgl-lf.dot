@@ -1,0 +1,29 @@
+digraph "Burgenland: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Burgenland: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich und nicht als\nBauland gewidmet?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Ist der Grund land- oder forstwirtschaftlich und nicht als Bauland gewidmet?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#dbe9f7"];
+  "lffam" [label="Von nahen Angehörigen (Liste auf der\nSeite)?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Von nahen Angehörigen (Liste auf der Seite)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#f2f2f2"];
+  "lftrennung" [label="Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Aufteilung nach Scheidung oder Trennung zwischen den früheren Partnern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#f2f2f2"];
+  "lfmiteig" [label="Sind Sie schon Miteigentümerin oder\nMiteigentümer?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Sind Sie schon Miteigentümerin oder Miteigentümer?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#f2f2f2"];
+  "lfklein" [label="Bis 0,2 ha: nur für Garten geeignet, oder\nEinheit mit gekauftem Baugrund und viel\nweniger wert?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Bis 0,2 ha: nur für Garten geeignet, oder Einheit mit gekauftem Baugrund und viel weniger wert?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#f2f2f2"];
+  "lfsonst" [label="Öffentlicher Zweck (bestätigt),\nAgrarverfahren, Liegenschaftsteilung\n(§§ 13 bis 22 LiegTeilG) oder Bergbau?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Öffentlicher Zweck (bestätigt), Agrarverfahren, Liegenschaftsteilung (§§ 13 bis 22 LiegTeilG) oder Bergbau?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Bestätigung\n(Negativbestätigung) auf Antrag bei\nder Grundverkehrsbehörde.", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Keine Genehmigung. Bestätigung (Negativbestätigung) auf Antrag bei der Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundverkehrsbehörde. Vorher darf nicht eingetragen werden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag oder Erklärung binnen\n3 Monaten ab Vertrag einbringen und\nbestätigen lassen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.binnenDreiMonaten", tooltip="Offen: Antrag oder Erklärung binnen 3 Monaten ab Vertrag einbringen und bestätigen lassen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lffam" [label="ja"];
+  "lffam" -> "lf-frei" [label="ja"];
+  "lffam" -> "lftrennung" [label="nein"];
+  "lftrennung" -> "lf-frei" [label="ja"];
+  "lftrennung" -> "lfmiteig" [label="nein"];
+  "lfmiteig" -> "lf-frei" [label="ja"];
+  "lfmiteig" -> "lfklein" [label="nein"];
+  "lfklein" -> "lf-frei" [label="ja"];
+  "lfklein" -> "lfsonst" [label="nein"];
+  "lfsonst" -> "lf-frei" [label="ja"];
+  "lfsonst" -> "lf-gen" [label="nein"];
+  "lf" -> "bauweiter" [label="nein"];
+  "lf" -> "offen" [label="weiß nicht"];
+}

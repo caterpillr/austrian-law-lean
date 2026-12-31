@@ -44,7 +44,8 @@ Jagdgesetz Baumschule Vorkehrungen‘: 0 Treffer), 25. Dezember 2026. Keine ziti
 
 * Die Verjährung nach § 1489 ABGB und das Verfahren vor den ordentlichen Gerichten (§ 56).
 * Abweichende Vereinbarungen (§ 54 Abs 1) und ihr Inhalt: `none`.
-* Maßnahmen zur Hintanhaltung von Wildschäden (§§ 52 bis 52d).
+* Maßnahmen zur Hintanhaltung von Wildschäden (§§ 52 bis 52d): Abschuss, Schutzmaßnahmen, Wolfsentnahme und Meldefristen
+  stehen in `TirJagdG.Verhuetung`.
 * Ob das Tier jagdbar ist und ganzjährig geschont (Verordnung), was ein ordentlicher Landwirt oder Tierhalter tut (Tatsachen und
   Wertungen).
 * Schäden vor dem 1. Oktober 2015: `none`.

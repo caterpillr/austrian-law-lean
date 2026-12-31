@@ -1,0 +1,318 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000652",
+  "indizes": [
+    "57 Sport, Camping"
+  ],
+  "normen": [
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40052094",
+      "hash": "sha256:b334e99de732d841bced23632464eacdb62cac5e435361ad84f05a8ef7032fa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40005859",
+      "hash": "sha256:6ac072d1a0ffe5de691953bcbef11d8fb1dfa5b47b58ac6e86ae22e3dd934305",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26b",
+      "dokumentnummer": "LNO40005861",
+      "hash": "sha256:66716c3b90e0dbf88480beb3d028aa3a1456feed33c7d0f160fbeae594630c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "LNO40005862",
+      "hash": "sha256:f51ef8aa242f330259b05eb1e34f8ba5e9927fb46a26001f2bc880a67ac2ef46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40020086",
+      "hash": "sha256:c5a624d9955a744e717fdfe8d1d210d500ace2c16d1f5be9c2010cc9cc4e00ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Anerkennung.lean",
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40005849",
+      "hash": "sha256:04804ec5687dbe56b66cda17e3fa457f820ae99e5dacbf4935ebb7e53bf8cb0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40005850",
+      "hash": "sha256:0654e0efb3e8a49f2ee465dfddd499c03023ad7dfd4b4f3706056ddaf5316b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40005851",
+      "hash": "sha256:9a6b6403917db0d41d7e190cd0db35f0c9b2ed5fe9ab24723d310c29c17b3d16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40005852",
+      "hash": "sha256:3f497b8e08c4a7712d55b99769011355c7c8c1e285dfba89ae986f99d74e1d64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40005853",
+      "hash": "sha256:56e4fa57bae47d21f82518287bfceb5dc7f169be187fc3fcf0471ee58feee1e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40005854",
+      "hash": "sha256:7fbbf5ea4ca64547ab75a0e976fbdcf2b30a0a0acaa5220deef666b155ad658e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40005855",
+      "hash": "sha256:e20f22f12f8ed6099f33adc10d346140f43ca26dbccc91279d2a29e99e0acaea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "LNO40020089",
+      "hash": "sha256:1565a8ba841d5e447c6c84afef478662857cb986b5decd65b54092865e2aac43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "LNO40020096",
+      "hash": "sha256:1b52b4d47d459cb6dbec14dde567e92741a9cff6226e81721153f4dae2760378",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "LNO40020097",
+      "hash": "sha256:e2913f2838bf3c1987cffa41d9e64f1d7d8cc3605742eba2ef314a148aaabc25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "LNO40020098",
+      "hash": "sha256:644cc017f42920d27e958c7d0495f64504ff4bd253e6d5c5ca1206e143cdef73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30e",
+      "dokumentnummer": "LNO40020099",
+      "hash": "sha256:2fe60aede8bbd00ae13941888f254daeb4119ae5ecd19c7eb027525359607afa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30f",
+      "dokumentnummer": "LNO40020100",
+      "hash": "sha256:c9c27745aeb4f3485ba74d337cc196e18304518486c306e7dd1401f9968330e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30g",
+      "dokumentnummer": "LNO40020101",
+      "hash": "sha256:c6c59c3526c88a38bcc624668e4707cb1942fc97ae5bb7f8a1dcf13e03d65e4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30h",
+      "dokumentnummer": "LNO40020102",
+      "hash": "sha256:25790d975d92b6e9efb1bfb47a0ec860542168eff71f92d944940f28cb449e7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40005866",
+      "hash": "sha256:9db2e4ae70a747fa27667d0b04ace33dc7742a991e74ea163d717e3290bec15f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40027969",
+      "hash": "sha256:3d4d1c67b94cb08ad21eb0aceb9898da77495186494e6d077976515e49987640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
+    }
+  ]
+}

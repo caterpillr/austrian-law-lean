@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "20012101",
+  "indizes": [
+    "26/01 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40248856",
+      "hash": "sha256:6f96976adcdc60d7310d3e3d72523ba5d5a27c31010bc0ae0d89511dc0bf51d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40248857",
+      "hash": "sha256:0f337936ef65c56e8fe25d2a7c7f0b671ce37985a7b4ff9b9565f318176a2d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40248859",
+      "hash": "sha256:74cb43347b6b92e93875ae0b5869c766647c23883b2cc3728c0f1bb4175033fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40248860",
+      "hash": "sha256:91d567e08adceee50e0bd5a7fb468bc64ddb2fbc09f6b2c98a393750dc3603d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40248861",
+      "hash": "sha256:9b6a9fea1e3ef8cb6803fdacd968439d354740359a2491661ba975e5c9eefda6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40248866",
+      "hash": "sha256:285b69a7790a1970f593c00fb56bf34c46dd3515b9b75ea6abc2016aa6a97f20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    }
+  ]
+}

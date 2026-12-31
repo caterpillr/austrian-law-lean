@@ -1,0 +1,79 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000774",
+  "indizes": [
+    "7 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg. BJG",
+      "gesetzesnummer": "10000774",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40019345",
+      "hash": "sha256:a2f0fce51b6958f01c26c45f1daf8b1c140afd108f7000e4b246fb7436fa4cf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBJG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. BJG",
+      "gesetzesnummer": "10000774",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40019346",
+      "hash": "sha256:2657b11dc28d4e5813d62c6c5018ff16df98173e8cd2ec118d8e08b2bbe80077",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBJG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. BJG",
+      "gesetzesnummer": "10000774",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40016124",
+      "hash": "sha256:57c1f4c8c2259ab56f431ea074413b3acf09a273d09df24e2aa604688cd59792",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBJG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. BJG",
+      "gesetzesnummer": "10000774",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40019476",
+      "hash": "sha256:fee2113084ee983b7a522fab85d3610454328b68a93cf240071b85545fc8571c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBJG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg. BJG",
+      "gesetzesnummer": "10000774",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40023009",
+      "hash": "sha256:a988c78a3f9f8dba7cb88bfdbc0415196237bb0de7827067ff02314ddbb8450f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SlbgBJG/Zulassung.lean"
+      ]
+    }
+  ]
+}

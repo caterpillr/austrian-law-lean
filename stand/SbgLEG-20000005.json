@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000005",
+  "indizes": [
+    "17 Energieversorgung"
+  ],
+  "normen": [
+    {
+      "kurz": "SbgLEG",
+      "gesetzesnummer": "20000005",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LSB40025590",
+      "hash": "sha256:4338e7d2cad0ec7d6d0e9e2d181ec8501f7f5c99a19431dec47a221b58e20527",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLEG/Strafen.lean"
+      ]
+    }
+  ]
+}

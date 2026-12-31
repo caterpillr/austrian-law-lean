@@ -1,0 +1,104 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001294",
+  "normen": [
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40026980",
+      "hash": "sha256:b911708de08d969fc7ecf876754526dad06a9de2567e54dc0a0facef52982636",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40024575",
+      "hash": "sha256:43cd2165afe63aad7ee41b9b5337d4e91c3edfac91ab61a13732dbe5ed997d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40024576",
+      "hash": "sha256:020ec6810ec8d04b42eb649f83e810c8a40f970efc36b2e1c7b667cdad501c65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40024577",
+      "hash": "sha256:db9f02ce4ad4b40a24fbdacedd952a813d1272eb20cdb673ac487e2b36c3ec3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40024578",
+      "hash": "sha256:5d0df0fa4bef109cfdd5f449ebb7ce0e843a6cced88929cf61212f11d110d19d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40024579",
+      "hash": "sha256:3a9e4fb7fd84eb3b365a3e9870579b966c647a78bf38ce7c0c95430cb5b4c615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    },
+    {
+      "kurz": "SUV-Wohnen Sbg",
+      "gesetzesnummer": "20001294",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40026981",
+      "hash": "sha256:d32a50e01b09a9b343c2fcecdd853ba64d74d3a9ce2f351008b2794cdcad5fe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSUVW/Wohnen.lean"
+      ]
+    }
+  ]
+}

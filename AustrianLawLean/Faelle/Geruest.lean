@@ -29,7 +29,7 @@ gutmacht, wenn Huber einzeln unternähme?
   verantwortlich (`geruest_ohne_organisationsmangel`).
 * **70 Tagessätze, bis rund 933 000 Euro:** Bis zu zwei Jahren Freiheitsstrafe ergeben höchstens 70
   Tagessätze; der Tagessatz liegt zwischen 6 666 und 13 333 Euro (ein Drittel um den 360. Teil von
-  3,6 Millionen Euro). Der Höchstbetrag ist 70 Tagessätze zu 13 333 Euro (`geruest_busse`, § 4 VbVG).
+  3,6 Millionen Euro). Der Höchstbetrag ist 70 Tagessätze zu 13 333 Euro (`geruest_busse`, § 4b VbVG, allgemeines Modell: Die fahrlässige Körperverletzung steht nicht in § 4 Abs 3).
 * **Mitarbeitertat mindert (`geruest_bemessung`):** Weil die GmbH nur für die Tat des Mitarbeiters
   verantwortlich ist, spricht § 5 Abs 3 Z 2 für weniger Tagessätze. Ein großer Vorteil (gespartes
   Geld) wirkt dagegen; dann wägt das Gericht ab.
@@ -45,8 +45,8 @@ gutmacht, wenn Huber einzeln unternähme?
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
-VbVG § 1 (`NOR40095468`), § 2 (`NOR40071333`), § 3 (`NOR40071334`), § 4 (`NOR40254276`), § 5
+RIS, geltende Fassung am 4. Dezember 2026 (§§ 4 und 4b VbVG in der Fassung vom 30. Dezember 2026; für eine Tat vor dem 24. Dezember 2026 ändert das nichts, § 4b ist der frühere § 4 Abs 3 und 4), CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
+VbVG § 1 (`NOR40095468`), § 2 (`NOR40071333`), § 3 (`NOR40071334`), § 4 (`NOR40283200`), § 4b (`NOR40283203`), § 5
 (`NOR40071336`), § 6 (`NOR40071337`), § 7 (`NOR40071338`), § 19 (`NOR40095482`); StGB §§ 88 (`NOR40177257`),
 146, 147 (`NOR12029690`, `NOR40239799`).
 

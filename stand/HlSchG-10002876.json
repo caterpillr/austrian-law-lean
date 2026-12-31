@@ -1,0 +1,48 @@
+{
+  "gesetzesnummer": "10002876",
+  "indizes": [
+    "26/04 Sonstiges Gewerblicher Rechtsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "HlSchG",
+      "gesetzesnummer": "10002876",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12034555",
+      "hash": "sha256:103c61befbd3c037e3082baabb6b6a7c5d9131e3274b574d0f5d289da09dfeb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchG/Schutzbeginn.lean",
+        "AustrianLawLean/Fragen/Schutzrechte1.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchG",
+      "gesetzesnummer": "10002876",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40059593",
+      "hash": "sha256:d9e6e2eceff79b5e1ec80c73623566a8fb4be1d9f1a8716e1a40bb0aec94ea1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchG",
+      "gesetzesnummer": "10002876",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40059594",
+      "hash": "sha256:d9b0ad84c0afec59b5a2d7b32ce33c5a087da192e02081d732d8c2c831fe14f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    }
+  ]
+}

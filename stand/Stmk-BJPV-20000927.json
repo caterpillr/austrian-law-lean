@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000927",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. BJPV",
+      "gesetzesnummer": "20000927",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40034075",
+      "hash": "sha256:b152a30eb55fe87dfa7d620afdc1afef087e97a6b541b0c2b066d6e36e0d7cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BJPV",
+      "gesetzesnummer": "20000927",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40013886",
+      "hash": "sha256:af39daf3e46b3b53334ee226fec0766034155bc8abfc92959f93825dfc0ef01d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BJPV",
+      "gesetzesnummer": "20000927",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40013888",
+      "hash": "sha256:6dd67db27fe9fa9ab0077820579570efa5ad319f1afda0b41fbfd7c00043bf3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkBJPG/Verordnung.lean"
+      ]
+    }
+  ]
+}

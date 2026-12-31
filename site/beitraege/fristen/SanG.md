@@ -1,0 +1,2 @@
+## Arbeit
+| Als Notfallsanitäterin oder Notfallsanitäter mit Intubationsberechtigung die Kenntnisse von einer Ärztin oder einem Arzt überprüfen lassen | 2 Jahre | Abschluss oder letzte erfolgreiche Überprüfung | nicht sicher, früher handeln | Die Berechtigung zur Intubation ruht | [§ 51 SanG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027492/NOR40027492.html) · [Modell](AustrianLawLean/SanG/Kompetenzen.lean) |

@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Burgenland, Grundversorgung: bisheriger Freibetrag vom Erwerbseinkommen je Monat (für die erwerbstätige Person; je weiterem Familienmitglied im Haushalt); ob die Verordnung 2027 weitergilt, sagt das neue Gesetz nicht ausdrücklich | 110 €; 80 € | unverändert | [§ 2 Grundversorgungs-Verordnung](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026082/LBG40026082.html) · [Modell](AustrianLawLean/BgldLBetrG/Grundversorgungsverordnung.lean) |

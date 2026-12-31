@@ -2,11 +2,14 @@ import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.Nichtigkeitsgruende
 import AustrianLawLean.StPO.AntragFortfuehrung
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Kostenersatzpflicht: wer die Kosten des Strafverfahrens trägt, wie mehrere haften, Kosten des Rechtsmittels und Eintreibung (§§ 389 bis 391 StPO)
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 389 (`NOR40093488`), § 390 (`NOR40229383`), § 390a (`NOR12030715`), § 391 (`NOR12030716`).
+
+§ 390 Abs 1a tritt mit 31. Dezember 2026 außer Kraft (§ 514 Abs 46); § 390 ab 1. Jänner 2027 (`NOR40229388`) hat ihn nicht mehr, die Abs 1 bis 4 sind sonst gleich (Wortvergleich der Gesamtfassungen vom 30. Dezember 2026).
 
 Das Modul rechnet, **wer die Kosten des Strafverfahrens zu tragen hat** (§ 389 Abs 1: der Angeklagte bei Schuldspruch; § 390 Abs 1: sonst in der Regel der Bund, auf Begehren eines Privatanklägers
 oder auf Antrag eines Privatbeteiligten dieser (soweit sie tragen, trägt der Bund nicht: ‚soweit‘ nennt keine Quote, der Bund ist dann ‚nicht geregelt‘), mit den Ausnahmen für Ehrdelikte im Wege der Telekommunikation und bei Diversion; Abs 3: nie die Staatsanwaltschaft; Abs 4: der Anzeiger bei wissentlich falscher Anzeige),
@@ -85,6 +88,7 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **Verfahren, die schon vor 2027 begonnen haben (§ 514 Abs 46):** Für das Außerkrafttreten des § 390 Abs 1a steht keine Übergangsregel im Text; ob er für eine Kostenentscheidung nach dem 31. Dezember 2026 in einem früher begonnenen Verfahren noch gilt, ist offen (`Kostenersatzpflicht.ehrdeliktSonderregelGilt`).
 * **‚Antragsteller (§ 71 Abs 1)‘ (§ 390 Abs 1a):** Der Text nennt neben dem Privatankläger den Antragsteller nach § 71 Abs 1; das Modell fasst beide in einer Person zusammen (Annahme), den Privatbeteiligten nennt Abs 1a nicht, er ist daher nicht in die Sperre einbezogen.
 * **‚Begehren‘, ‚Antrag‘ und Anzeige (§ 390 Abs 1 Satz 1, Abs 4):** Trägt ein Privatankläger, ein Privatbeteiligter oder ein Anzeiger die Kosten (auf Begehren, auf Antrag oder bei wissentlich falscher Anzeige), trägt der Bund sie nicht (nicht geregelt); ist eine dieser drei Lagen offen, ist auch der Bund offen. Dieselbe Lage ergibt nie zugleich ‚Bund trägt‘ und eine andere Person (Satz `bund_nie_zugleich_mit_anderen`, für alle Eingaben).
 * **‚In der Regel‘ (§ 390 Abs 1 Satz 1):** Wann der Bund die Kosten nicht trägt, nennt der Text nicht abschließend; das Modell führt die Ausnahme als Wertung (Voreinstellung offen).
@@ -116,7 +120,7 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 389 bis 391 StPO, OGH RS0101342, RS0133966, RS0057035, RS0114561, RS0099057, RS0101558, RS0108345, RS0105881, RS0088683, RS0110754, RS0101332, RS0112226, RS0130103, OLG RL0000208, RW0000209, RI0000076 | `kostentragung_beispiele`, `umfang_beispiele`, `haftung_beispiele`, `rechtsmittelkosten_beispiele`, `eintreibung_beispiele`, `staatsanwaltschaft_nie_kostenpflichtig`, `bund_nie_zugleich_mit_anderen`, `bruecke_einzutreiben_antragfortfuehrung`, `bruecke_haftung_antragfortfuehrung`
+-- Modultabelle: §§ 389 bis 391 StPO, OGH RS0101342, RS0133966, RS0057035, RS0114561, RS0099057, RS0101558, RS0108345, RS0105881, RS0088683, RS0110754, RS0101332, RS0112226, RS0130103, OLG RL0000208, RW0000209, RI0000076 | `kostentragung_beispiele`, `privatanklaeger_ehrdelikt_ab_2027`, `umfang_beispiele`, `haftung_beispiele`, `rechtsmittelkosten_beispiele`, `eintreibung_beispiele`, `staatsanwaltschaft_nie_kostenpflichtig`, `bund_nie_zugleich_mit_anderen`, `bruecke_einzutreiben_antragfortfuehrung`, `bruecke_haftung_antragfortfuehrung`
 
 namespace AustrianLawLean.StPO.Kostenersatzpflicht
 
@@ -126,6 +130,7 @@ open AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft (hinreichend)
 open AustrianLawLean.StPO.Nichtigkeitsgruende (geltendmachungMoeglich)
 open AustrianLawLean.StPO.AntragFortfuehrung (Haftung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 
 /-! ## § 389 Abs 1, § 390 Abs 1, 1a, 3 und 4: wer die Kosten trägt -/
 
@@ -213,6 +218,21 @@ def kostentragung (p : Person) (l : Lage) : Ausgang :=
   | .privatbeteiligter => privatbeteiligterTraegt l
   | .staatsanwaltschaft => .ausgeschlossen
   | .anzeiger => anzeigerTraegt l
+
+/-- Gilt für eine Kostenentscheidung am Tag `entscheidungstag` die Sonderregel für Ehrdelikte im Wege der Telekommunikation (§ 390 Abs 1a, § 393 Abs 4a)? Bis zum Ablauf des 31. Dezember 2026 `ja` (§ 514 Abs 46). Danach `nein`; für ein Verfahren, das schon vor 2027 begonnen hat, `offen`, weil der Text keine Übergangsregel nennt. -/
+def ehrdeliktSonderregelGilt (entscheidungstag : Tag) (verfahrenVor2027Begonnen : Bool) : Wertung :=
+  if entscheidungstag ≤ tagNr 2026 12 31 then .ja
+  else if verfahrenVor2027Begonnen then .offen else .nein
+
+/-- § 389, § 390 an einem bestimmten Entscheidungstag (§ 514 Abs 46): Mit der Sonderregel wie `kostentragung`, ohne sie so, als wäre das Ehrdelikt kein Fall des Abs 1a; ist offen, ob sie gilt, nur dann ein Ergebnis, wenn beide Wege dasselbe sagen.
+    * @key p390/abs1a -/
+def kostentragungAm (entscheidungstag : Tag) (verfahrenVor2027Begonnen : Bool) (p : Person) (l : Lage) : Ausgang :=
+  let mit_ := kostentragung p l
+  let ohne := kostentragung p { l with ehrdeliktImWegeDerTelekommunikation := false }
+  match ehrdeliktSonderregelGilt entscheidungstag verfahrenVor2027Begonnen with
+  | .ja => mit_
+  | .nein => ohne
+  | .offen => if mit_ = ohne then mit_ else .offen
 
 /-- Rechtsprechung (RS0099057) zu § 389 Abs 2 und § 390: Wurde ein Privatanklageverfahren teils mit Schuldspruch, teils mit Freispruch erledigt, trifft die Kostenersatzpflicht jede der Parteien nur insoweit, als sie unterlegen ist: der Angeklagte für die auf den Schuldspruch, der Privatankläger für die auf den Freispruch entfallenden Kosten. Das Modell nennt je Teil den Träger (Eingabe: die Kosten entfallen auf den Schuldspruch, sonst auf den Freispruch).
     * Rechtsprechung zu § 389. -/
@@ -398,6 +418,15 @@ def beschwerdeGegenUneinbringlichkeitsentscheidung (e : Uneinbringlichkeitsentsc
     | .offen => .offen
 
 /-! ## Sätze -/
+
+/-- Die Sonderregel für Ehrdelikte im Wege der Telekommunikation gilt bis Ende 2026; ab 2027 verlangt die Kostenpflicht des Privatanklägers den wissentlich falschen Vorwurf auch hier nicht mehr (für neue Verfahren), und für vorher begonnene Verfahren ist das Ergebnis offen. -/
+theorem privatanklaeger_ehrdelikt_ab_2027 :
+    let l : Lage := { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false,
+                      ehrdeliktImWegeDerTelekommunikation := true, vorwurfWissentlichFalsch := .nein }
+    kostentragungAm (tagNr 2026 12 31) false .privatanklaeger l = .ausgeschlossen ∧ kostentragungAm (tagNr 2027 1 1) false .privatanklaeger l = .besteht ∧
+    kostentragungAm (tagNr 2027 1 1) true .privatanklaeger l = .offen ∧ kostentragungAm (tagNr 2027 1 1) true .angeklagter l = .nichtGeregelt ∧
+    kostentragungAm (tagNr 2026 12 31) true .privatanklaeger l = .ausgeschlossen := by
+  decide +kernel
 
 /-- Die Staatsanwaltschaft kann nie zum Ersatz der Kosten verurteilt werden: für jede Lage (§ 390 Abs 3). -/
 theorem staatsanwaltschaft_nie_kostenpflichtig (l : Lage) : kostentragung .staatsanwaltschaft l = .ausgeschlossen := rfl

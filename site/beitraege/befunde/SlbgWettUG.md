@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Wettbüros in Salzburg: Bei der Geldwäschestrafe können Mindest- und Höchstbetrag einander ausschließen.** Bei besonders schweren Verstößen gegen bestimmte Pflichten beträgt die Strafe mindestens 500 000 Euro und höchstens das Doppelte des erzielten Gewinns. Lag der bezifferte Gewinn unter 250 000 Euro, passt beides nicht zusammen (§ 34 Abs 2 Z 3 lit b S.WuG, `slbg_strafe_z3_lit_b_widerspruch`).

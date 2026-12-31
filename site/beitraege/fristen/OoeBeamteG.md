@@ -1,0 +1,2 @@
+## Arbeit
+| Als Beamtin oder Beamter des Landes Oberösterreich: wenn Ihr Antrag auf Teilzeit fürs Kind nicht voll bewilligt wird, stattdessen Karenz (längstens bis zum zweiten Geburtstag des Kindes) bekannt geben | 1 Woche | Bekanntgabe der Entscheidung | nicht sicher, früher handeln | Die Folge nennt § 67 Abs 6 nicht; früher handeln | [§ 67 Oö. LBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024124/LOO40024124.html) · [Modell](AustrianLawLean/OoeBeamteG/Teilzeit.lean) |

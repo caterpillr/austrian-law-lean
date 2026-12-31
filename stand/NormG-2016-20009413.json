@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20009413",
+  "indizes": [
+    "95/05 Normen, Zeitzählung"
+  ],
+  "normen": [
+    {
+      "kurz": "NormG 2016",
+      "gesetzesnummer": "20009413",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40177323",
+      "hash": "sha256:185729a35188b385ae296957c833df034a89b0b25643854e982768470aef7765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NormG/Normengesetz2016.lean"
+      ]
+    },
+    {
+      "kurz": "NormG 2016",
+      "gesetzesnummer": "20009413",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40177332",
+      "hash": "sha256:556ad5173a02663b1f814cc20cd0f14b0ca16f53be31fa3ae0b4b33094cbc738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NormG/Normengesetz2016.lean"
+      ]
+    },
+    {
+      "kurz": "NormG 2016",
+      "gesetzesnummer": "20009413",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40177334",
+      "hash": "sha256:664e144ced74c76737e21f174a420d89a57eb5729369605997a5035b37f43d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NormG/Normengesetz2016.lean"
+      ]
+    },
+    {
+      "kurz": "NormG 2016",
+      "gesetzesnummer": "20009413",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40177338",
+      "hash": "sha256:ee51faa7a76c751729c3eb20b41b71d6c302ecaa7dd2adbc7f1927074640da3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NormG/Normengesetz2016.lean"
+      ]
+    }
+  ]
+}

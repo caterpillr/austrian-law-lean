@@ -1,0 +1,76 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000951",
+  "indizes": [
+    "38 Wohnbauförderung",
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-WBHG",
+      "gesetzesnummer": "20000951",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020782",
+      "hash": "sha256:ee0d634964aa4f49ac0f82d7c25e6bcd7ee351ceebd0b90c3b7765ef93dd9482",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBHG/Beihilfe.lean"
+      ],
+      "historisch": [
+        "LKT40020269",
+        "LKT40019878"
+      ]
+    },
+    {
+      "kurz": "K-WBHG",
+      "gesetzesnummer": "20000951",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40019879",
+      "hash": "sha256:3202ae2b0d8e702774d5042713eca88e91a9a330a8e7d9d883ee203f0a6af62b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBHG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBHG",
+      "gesetzesnummer": "20000951",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40020783",
+      "hash": "sha256:eeebbe872edf2fcb8bb42eed7fcf43d6459bf355372e5543a3e24291139cd90e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBHG/Beihilfe.lean"
+      ],
+      "historisch": [
+        "LKT40019880"
+      ]
+    },
+    {
+      "kurz": "K-WBHG",
+      "gesetzesnummer": "20000951",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40020784",
+      "hash": "sha256:149275c7a4dbe00059d5fc039209f2e0d541f77d722f40c83c734af7aa294542",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnWBHG/Beihilfe.lean"
+      ],
+      "historisch": [
+        "LKT40019881"
+      ]
+    }
+  ]
+}

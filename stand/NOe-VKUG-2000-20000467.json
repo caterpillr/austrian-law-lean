@@ -1,0 +1,199 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000467",
+  "indizes": [
+    "20 Dienstrecht - Allgemeine Bestimmungen"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40057679",
+      "hash": "sha256:6f17a20a7974a3213e2927c0978e015a315fab74ef397ec9c82ba5e2bfe02076",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LNO40003186"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40003187",
+      "hash": "sha256:3ff03a1545cbbbc0adf66976595ce4453573334aadf5c3fecc471a39651af825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40003188",
+      "hash": "sha256:b97de2fd56ff3643c3d7d102224bdc6a96b51c4a8880990f1018b258f0e0b6e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40057682",
+      "hash": "sha256:4fed739323f44d3a42b25f0e9f7b7848b124209ca00b2d34a3c58c5a8c8b0c73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LNO40003189"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40003190",
+      "hash": "sha256:a78203f1caf2f0ee32b93ed58ace9e952dd6d958f8a6e3c6fde6af4a30511baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40003191",
+      "hash": "sha256:d27ed4a350fc902495810a861540476bcc822f7d2077b7d3e0bfcb639a9fb1bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40057686",
+      "hash": "sha256:47fd21aa08f67cc1163d52746fbd5fe3ce33121581f20d610b36bc9eb7302a76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LNO40003193"
+      ],
+      "notiz": "Zitat § 9 Abs 1 (Verhinderung), nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40057687",
+      "hash": "sha256:8cee2e166c16b4f73822afe209c31d737bbd5a6b2e79d9ff131c152ba3ac674b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "historisch": [
+        "LNO40003194"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Karenzurlaub.lean"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40057685",
+      "hash": "sha256:533e1f3fbd70107fefa4df2af061179b9c939264b1314ff7cc6d90616c212c63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003192"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40003195",
+      "hash": "sha256:5f0558f339c0cecad40bb5ecd9caa1812eb4a33a2ddbccbc0ba65e3cc0cdf15f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40057689",
+      "hash": "sha256:69c5595f904fa0d00f3a3b551c8a6a3dde7beee0d15683028a7a815bf30e1fd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003196"
+      ]
+    },
+    {
+      "land": "Niederösterreich",
+      "kurz": "NÖ VKUG 2000",
+      "gesetzesnummer": "20000467",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40057690",
+      "hash": "sha256:6789f2e3d261a2deba70b1308b81cc3cc7543571da7abd1e0715f752663b868e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003197"
+      ]
+    }
+  ]
+}

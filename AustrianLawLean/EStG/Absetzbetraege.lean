@@ -1,14 +1,16 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EStG.Tarif
 
 /-!
 # Steuerabsetzbeträge und Familienbonus Plus (§ 33 Abs 2, 3a, 4 bis 8 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026
-(<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893>) sowie bereits kundgemachte Fassung ab
-1. Jänner 2027 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279911>) und
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026
+(<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40282717>) sowie bereits kundgemachte Fassung ab
+1. Jänner 2027 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40282789>) und
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3
 (<https://ris.bka.gv.at/eli/bgbl/ii/2026/260/P3/NOR40280617>).
-EStG 1988 (Gesetzesnummer `10004570`): § 124b (`NOR40280839`, Z 475).
+EStG 1988 (Gesetzesnummer `10004570`): § 124b (`NOR40282710`, Z 475).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 33 `NOR40279893`, § 33 `NOR40279911`, § 124b `NOR40280839`.
 
 § 33 Abs 1a EStG 1988 (Auszug): „Die für die Anwendung der Steuersätze für Einkommensteile bis eine
 Million Euro festgesetzten Grenzbeträge sowie die für die Anwendung des Abs. 4, des Abs. 5 Z 1 bis 3,
@@ -34,7 +36,7 @@ Familienbonus Plus wahlweise einem zur Gänze (100 %) oder beiden je zur Hälfte
 das nach Z 1 oder Z 2 zustehende Ausmaß hinausgeht, ist jeweils die Hälfte des monatlich zustehenden
 Betrages zu berücksichtigen.“
 
-§ 33 Abs 3a Z 2 bis 4 EStG 1988 (Fassung ab 1. Jänner 2027, NOR40279911, gekürzt): Hat das Kind das
+§ 33 Abs 3a Z 2 bis 4 EStG 1988 (Fassung ab 1. Jänner 2027, NOR40282789, gekürzt): Hat das Kind das
 4. Lebensjahr noch nicht vollendet (oder wird erhöhte Familienbeihilfe nach § 8 Abs 4 FLAG bezogen;
 bei Z 2 auch bei einem anderen haushaltszugehörigen Kind unter 4), bleibt 100 % / 0 % oder 50 % / 50 %
 möglich. Andernfalls sind bei zwei Anspruchsberechtigten nur noch **75 % / 25 %** oder **50 % / 50 %**
@@ -70,7 +72,7 @@ und 2).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Verwaltungspraxis (Richtlinie, kein Gesetz):** LStR 2002 Rz 769 (BMF-Findok, Fassung 26 ab 18. 12. 2025, GZ 2025-0.951.634; Abschnitt 11.3, Kapitelfassung ab 4. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/lstr-2002/rz-769`; Quelle: Bundesministerium für Finanzen, Findok): „Der Familienbonus Plus steht unbeschränkt Steuerpflichtigen für ein Kind zu, für das Familienbeihilfe nach dem FLAG 1967 gewährt wird. Nicht erforderlich ist, dass für das Kind für mehr als sechs Monate im Kalenderjahr Familienbeihilfe zusteht. Der Familienbonus Plus ist ein Monatsbetrag und steht nur auf Antrag zu.“ Und zu den Beträgen ab 2024: „166,68 Euro […] bis zu dem Monat, in dem das Kind den 18. Geburtstag hat, und 58,34 Euro […] ab dem Monat nach dem 18. Geburtstag, so lange für das Kind Familienbeihilfe gewährt wird.“ Verhältnis zum modellierten Gesetz (§ 33 Abs 3a Z 1 EStG 1988): **deckt** die Monatsbeträge und die altersabhängige Umstellung und **ergänzt** die Klarstellung, dass keine Sechs-Monats-Mindestdauer des Familienbeihilfenbezugs erforderlich ist (die im Gesetz ab 1. Jänner 2027 geltende Fassung `NOR40279911` liegt nach dem Fassungsdatum der LStR).
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** LStR 2002 Rz 769 (BMF-Findok, Fassung 26 ab 18. 12. 2025, GZ 2025-0.951.634; Abschnitt 11.3, Kapitelfassung ab 4. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/lstr-2002/rz-769`; Quelle: Bundesministerium für Finanzen, Findok): „Der Familienbonus Plus steht unbeschränkt Steuerpflichtigen für ein Kind zu, für das Familienbeihilfe nach dem FLAG 1967 gewährt wird. Nicht erforderlich ist, dass für das Kind für mehr als sechs Monate im Kalenderjahr Familienbeihilfe zusteht. Der Familienbonus Plus ist ein Monatsbetrag und steht nur auf Antrag zu.“ Und zu den Beträgen ab 2024: „166,68 Euro […] bis zu dem Monat, in dem das Kind den 18. Geburtstag hat, und 58,34 Euro […] ab dem Monat nach dem 18. Geburtstag, so lange für das Kind Familienbeihilfe gewährt wird.“ Verhältnis zum modellierten Gesetz (§ 33 Abs 3a Z 1 EStG 1988): **deckt** die Monatsbeträge und die altersabhängige Umstellung und **ergänzt** die Klarstellung, dass keine Sechs-Monats-Mindestdauer des Familienbeihilfenbezugs erforderlich ist (die im Gesetz ab 1. Jänner 2027 geltende Fassung `NOR40282789` liegt nach dem Fassungsdatum der LStR).
 
 ## Rechtsprechung
 
@@ -93,7 +95,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Materialien:** ErläutRV 190 BlgNR XXVI. GP (Jahressteuergesetz 2018, Zu Z 11 lit f, <https://www.parlament.gv.at/dokument/XXVI/I/190/fnameorig_698480.html>, damals mit dem Ursprungsbetrag von 250 Euro): „Bei Vorhandensein von mehreren Kindern gemäß § 106 Abs. 1 ist der Betrag von 250 Euro entsprechend zu vervielfachen. Beispiel 2: Ein nichtselbständiger Alleinerzieher bezieht für zwei in Österreich lebende Kinder für mehr als sechs Monate im Kalenderjahr Familienbeihilfe. Seine Tarifsteuer vor Berücksichtigung des Familienbonus Plus und sonstiger Absetzbeträge beträgt 300 Euro. Dem Steuerpflichtigen steht ein Kindermehrbetrag von 200 Euro zu (Differenz zwischen 500 Euro und der Steuer gemäß Abs. 1 in Höhe von 300 Euro).“ Eine VwGH-Entscheidung zu dieser Mehrkinder-Schwelle wurde nicht gefunden.
 
-**Modell:** `kindermehrbetragCent` folgt den Materialien und vervielfacht auch die Einkommensteuerschwelle mit der Kinderzahl (`70000 * kinder`). Die isolierte Wortlautlesart mit fester 700-Euro-Eingangsschwelle (`kindermehrbetragFesteSchwelleCent`) ergibt bei zwei Kindern ab 700 Euro Tarifsteuer 0 Euro statt der Differenz zu 1 400 Euro (`kindermehrbetrag_lesarten_unterschied`: bei zwei Kindern und 800 Euro Tarifsteuer 600 Euro gegen 0 Euro, sowie ein Sprung von 700,01 Euro auf 0 Euro an der 700-Euro-Grenze). Bei einem Kind stimmen beide Lesarten für jede Tarifsteuer überein (`kindermehrbetrag_lesarten_ein_kind`). Die Partner-Schwelle nach lit b ist im Parameter `berechtigt` gekapselt und nicht eigens ausmodelliert.
+**Modell:** `kindermehrbetragCent` folgt den Materialien und vervielfacht auch die Einkommensteuerschwelle mit der Kinderzahl (`70000 * kinder`). Die isolierte Wortlautlesart mit fester 700-Euro-Eingangsschwelle (`kindermehrbetragFesteSchwelleCent`) ergibt bei zwei Kindern ab 700 Euro Tarifsteuer 0 Euro statt der Differenz zu 1 400 Euro (`kindermehrbetrag_lesarten_unterschied`: bei zwei Kindern und 800 Euro Tarifsteuer 600 Euro gegen 0 Euro, sowie ein Sprung von 700,01 Euro auf 0 Euro an der 700-Euro-Grenze). Bei einem Kind stimmen beide Lesarten für jede Tarifsteuer überein (`kindermehrbetrag_lesarten_ein_kind`). Die Partner-Schwelle nach lit b ist im Parameter `berechtigt` gekapselt; ob sie sich je weiterem Kind erhöht, führen `kindermehrPartnerUnterGrenzeFest` und `kindermehrPartnerUnterGrenzeVervielfacht` als zwei Lesarten (`kindermehr_partner_lesarten_weichen_ab_gdw`, Offenes Recht Befund 17). Die Materialien nennen die Partnergrenze nicht, und **LStR 2002 Rz 810a** (Register-Id `bmf-findok/lstr-2002/rz-810a`) sagt: „Der Betrag von 700 Euro (bis 2023: 550 Euro) kommt bei einem Kind zur Anwendung und erhöht sich für jedes weitere Kind (§ 106 Abs. 1 EStG 1988) um den Betrag von 700 Euro (bis 2023: 550 Euro).“ Ob damit auch die Grenzen wachsen, sagt die Randzahl nicht.
 
 ## Befunde
 
@@ -142,12 +144,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Rundung der festgesetzten Einkommensteuer auf volle Euro (§ 39 Abs 3, siehe `EStG.Tarif`) sowie
   Durchschnittssteuersatz und Progressionsvorbehalt (§ 33 Abs 10).
 
+**Änderung BGBl. I Nr. 129/2026** (§ 33, `NOR40282717`, seit 29. Dezember 2026): § 33 Abs 7 lit a gilt „sofern nicht der (Ehe)Partner nach lit. b Anspruch auf den Kindermehrbetrag hat“ (`kindermehrLitA`). Die Fassung ab 1. Jänner 2027 (`NOR40282789`) nennt die Beträge der Verordnung 2027 selbst, auch den Kinderabsetzbetrag von 70,90 Euro (unverändert zum Modell).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: § 33 Abs 2, 3a, 4–8 EStG 1988 (2026 & ab 2027), Inflationsanpassungsverordnung 2027 § 3, VwGH Ro 2023/13/0017, Ra 2022/15/0057, VfGH VfSlg 19.517/2011 | `gesetzliche_reihenfolge_nie_schlechter`, `reihenfolge_spart_volles_avab`, `ab2027_verlust_einverdiener_paar`, `sechs_monate_weder_avab_noch_aeab`, `erhoehter_vab_grenzbelastung_ueber_55`, `betraege2027_nach_verordnung`
 
 namespace AustrianLawLean.EStG.Absetzbetraege
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Inflationsangepasste Beträge pro Kalenderjahr (§ 33 Abs 1a, 4 bis 6, 8) -/
 
@@ -360,7 +366,7 @@ def aufteilungZulaessig2026 (nurEinBerechtigter : Bool) (a b : Aufteilung) : Boo
   else
     (a == .ganz && b == .null) || (a == .null && b == .ganz) || (a == .halb && b == .halb)
 
-/-- § 33 Abs 3a Z 2 und Z 3 (Fassung ab 1. Jänner 2027, NOR40279911):
+/-- § 33 Abs 3a Z 2 und Z 3 (Fassung ab 1. Jänner 2027, NOR40282789):
     - Bei nur einem Berechtigten: 100 % / 0 % (Z 2 lit c).
     - Bei zwei Berechtigten und Kind unter 4 Jahren oder mit erhöhter Familienbeihilfe (bei Z 2 auch
       anderes haushaltszugehöriges Kind unter 4): 100 % / 0 % oder 50 % / 50 % (Z 2 lit a, Z 3 lit a).
@@ -383,7 +389,7 @@ theorem aufteilung_summe_100 (nurEin u4 : Bool) (a b : Aufteilung) :
     (aufteilungZulaessig2027 nurEin u4 a b = true → a.viertel + b.viertel = 4) := by
   cases nurEin <;> cases u4 <;> cases a <;> cases b <;> decide
 
-/-- Befund zur Reform ab 1. Jänner 2027 (`NOR40279911`): Gibt es zwei Anspruchsberechtigte und kein
+/-- Befund zur Reform ab 1. Jänner 2027 (`NOR40282789`): Gibt es zwei Anspruchsberechtigte und kein
     Kind unter 4 (und keine erhöhte Familienbeihilfe), ist 100 % / 0 % nicht mehr zulässig; jeder
     Berechtigte kann höchstens 75 % (3 Viertel) beanspruchen. -/
 theorem ab2027_kein_voller_fbp_bei_kind_ab_4 (a b : Aufteilung)
@@ -761,6 +767,30 @@ theorem kindermehrbetrag_lesarten_ein_kind (berechtigt : Bool) (tarifSteuerCent 
     kindermehrbetragFesteSchwelleCent berechtigt 1 tarifSteuerCent := by
   simp [kindermehrbetragCent, kindermehrbetragFesteSchwelleCent]
 
+/-- § 33 Abs 7 lit b, Lesart A (Wortlaut): Die Einkommensteuer des (Ehe-)Partners muss unter 700 Euro liegen. -/
+def kindermehrPartnerUnterGrenzeFest (partnerSteuerCent : Nat) : Bool := decide (partnerSteuerCent < 70000)
+
+/-- § 33 Abs 7 lit b, Lesart B: Die Grenze erhöht sich wie der Betrag je weiterem Kind (700 Euro mal Kinderzahl). -/
+def kindermehrPartnerUnterGrenzeVervielfacht (kinder partnerSteuerCent : Nat) : Bool :=
+  decide (partnerSteuerCent < 70000 * kinder)
+
+/-- Die Lesarten zur Partnergrenze weichen (bei mindestens einem Kind) genau dann ab, wenn die Steuer des Partners von
+    700 Euro an, aber unter 700 Euro mal Kinderzahl liegt. -/
+theorem kindermehr_partner_lesarten_weichen_ab_gdw (kinder s : Nat) (h : 1 ≤ kinder) :
+    kindermehrPartnerUnterGrenzeFest s ≠ kindermehrPartnerUnterGrenzeVervielfacht kinder s ↔
+      70000 ≤ s ∧ s < 70000 * kinder := by
+  unfold kindermehrPartnerUnterGrenzeFest kindermehrPartnerUnterGrenzeVervielfacht
+  by_cases h1 : s < 70000 <;> by_cases h2 : s < 70000 * kinder <;> simp [h1, h2] <;> omega
+
+/-- Zwei Kinder, Partnersteuer 900 Euro: nach dem Wortlaut kein Anspruch nach lit b, vervielfacht ja; bei genau 700 Euro
+    beginnt der Unterschied. -/
+theorem kindermehr_partner_beispiele :
+    kindermehrPartnerUnterGrenzeFest 90000 = false ∧ kindermehrPartnerUnterGrenzeVervielfacht 2 90000 = true ∧
+    kindermehrPartnerUnterGrenzeFest 69999 = true ∧ kindermehrPartnerUnterGrenzeFest 70000 = false ∧
+    kindermehrPartnerUnterGrenzeVervielfacht 2 139999 = true ∧
+    kindermehrPartnerUnterGrenzeVervielfacht 2 140000 = false := by
+  decide
+
 /-- Die Erstattung nach § 33 Abs 8 Z 1 überschreitet nie die negative Steuer (Z 5) und nie den AVAB. -/
 theorem avab_erstattung_schranken (steuerCent : Int) (avabCent : Nat) :
     avabErstattungCent steuerCent avabCent ≤ avabCent ∧
@@ -844,5 +874,19 @@ theorem absetzbetraege_randfaelle :
     kindermehrbetragCent true 2 139999 = 1 ∧
     kindermehrbetragCent true 2 140000 = 0 := by
   decide
+
+/-- § 33 Abs 7 lit a in der Fassung des BGBl. I Nr. 129/2026 (in Kraft seit 29. Dezember 2026): Der Alleinverdiener-
+    oder Alleinerzieherabsetzbetrag genügt nur, „sofern nicht der (Ehe)Partner nach lit. b Anspruch auf den
+    Kindermehrbetrag hat“. Bis 2025 ohne Vorbehalt; für 2026 ist offen, ob er schon wirkt; ab 2027 gilt er. -/
+def kindermehrLitA (jahr : Nat) (avabOderAeab partnerAnspruchLitB : Bool) : Wertung :=
+  if jahr < 2026 then Wertung.ofBool avabOderAeab
+  else if jahr = 2026 then
+    (if avabOderAeab && partnerAnspruchLitB then .offen else Wertung.ofBool avabOderAeab)
+  else Wertung.ofBool (avabOderAeab && !partnerAnspruchLitB)
+
+theorem kindermehr_litA_beispiele :
+    kindermehrLitA 2025 true true = .ja ∧ kindermehrLitA 2026 true true = .offen ∧
+    kindermehrLitA 2026 true false = .ja ∧ kindermehrLitA 2027 true true = .nein ∧
+    kindermehrLitA 2027 true false = .ja ∧ kindermehrLitA 2027 false false = .nein := by decide
 
 end AustrianLawLean.EStG.Absetzbetraege

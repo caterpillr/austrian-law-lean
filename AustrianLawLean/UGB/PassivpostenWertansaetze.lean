@@ -4,7 +4,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wertansätze von Passivposten (§ 211 UGB)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 211 (`NOR40214163`).
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 211 (`NOR40214163`), § 908 Abs 11 (`NOR40275592`).
+
+Künftige Fassung (Geschäftsjahre nach dem 31. Dezember 2026): § 211 `NOR40275558`, BGBl. I Nr. 6/2026.
 
 Zitate:
 * **§ 211 UGB:**
@@ -14,6 +16,10 @@ Zitate:
   * § 211 Abs 1 Satz 4: „Für Rückstellungen für Abfertigungsverpflichtungen, Jubiläumsgeldzusagen oder vergleichbare langfristig fällige Verpflichtungen kann der Betrag auch durch eine finanzmathematische Berechnung ermittelt werden, sofern dagegen im Einzelfall keine erheblichen Bedenken bestehen.“
   * § 211 Abs 2 Satz 1: „Rückstellungen mit einer Restlaufzeit von mehr als einem Jahr sind mit einem marktüblichen Zinssatz abzuzinsen.“
   * § 211 Abs 2 Satz 2: „Bei Rückstellungen für Abfertigungsverpflichtungen, Pensionen, Jubiläumsgeldzusagen oder vergleichbare langfristig fällige Verpflichtungen kann ein durchschnittlicher Marktzinssatz angewendet werden, der sich bei einer angenommenen Restlaufzeit von 15 Jahren ergibt, sofern dagegen im Einzelfall keine erheblichen Bedenken bestehen.“
+
+* **§ 211 Abs 1 Satz 2 in der Fassung `NOR40275558`** (die folgenden Sätze rücken um eins):
+  „Wesentliche Aufwendungen, die in unmittelbarem funktionalem Zusammenhang mit der Fremdkapitalaufnahme stehen, wie insbesondere ein Unterschiedsbetrag zwischen dem Rückzahlungsbetrag und dem Ausgabebetrag, sind bei der Ermittlung des Erfüllungsbetrags auf systematische Weise über die erwartete Laufzeit zu berücksichtigen.“
+* **§ 908 Abs 11 Satz 2:** „§ 211 Abs. 1 zweiter Satz in der Fassung des Nachhaltigkeitsberichtsgesetzes tritt am 1. Jänner 2027 in Kraft und ist erstmals auf Jahresabschlüsse für Geschäftsjahre anzuwenden, die nach dem 31. Dezember 2026 beginnen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
@@ -33,11 +39,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 211 (0 Tr
 * **Ansatz je Art (`ansatz_je_art`):** Abs 1: Verbindlichkeiten zum Erfüllungsbetrag, Renten zum Barwert, Rückstellungen zum bestmöglich geschätzten Betrag, Pensionen versicherungsmathematisch, Abfertigungen auch finanzmathematisch.
 * **Abzinsung (`abzinsung_grenze`, `barwert_beispiel`):** Abs 2 Satz 1: bei einer Restlaufzeit von mehr als einem Jahr, an der Grenze beidseitig.
 * **Kann-Regeln (`kann_regeln`):** Abs 1 Satz 4 und Abs 2 Satz 2.
+* **Finanzierungsaufwand (`aufwand_ueber_laufzeit_2027`):** Für Geschäftsjahre nach dem 31. Dezember 2026 gehört ein wesentlicher Aufwand im unmittelbaren Zusammenhang mit der Fremdkapitalaufnahme, etwa ein Disagio, über die erwartete Laufzeit in den Erfüllungsbetrag.
 
 **Annahmen:** Beträge in ganzen Cent; der Zinssatz in Tausendsteln. Der Barwert rechnet mit ganzen Jahren und Ganzzahldivision (nach unten); der Text nennt keine Rundung.
 
 ## Nicht modelliert
 
+* Die systematische Verteilung über die Laufzeit (der Text nennt kein Verfahren) und die Fortführung alter Verbindlichkeiten nach § 908 Abs 11 Satz 3 (`UebergangNachhaltigkeitsbericht.fortfuehrungErlaubt`).
 * Die versicherungsmathematischen Verfahren und die Ermittlung des marktüblichen Zinssatzes; der Durchschnittszins bei 15 Jahren Restlaufzeit rechnet der Aufrufer.
 
 ## Mutationstest
@@ -45,9 +53,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 211 (0 Tr
 Alle Mutanten wurden getötet; `beispielBetraege` ist ein Beispielwert und nicht mutiert.
 
 Keine Rechtsauskunft. Siehe README.
+
+`tools/mutiere.py` (30. Dezember 2026, nur `aufwandUeberLaufzeit`): 11 Mutanten, 9 gültig, 8 getötet, 1 überlebt (vertauschte Argumente von `Wertung.und`, gleichwertig), 2 ungültig.
 -/
 
--- Modultabelle: § 211 UGB (Wertansätze von Passivposten, Abzinsung) | `ansatz_je_art`, `abzinsung_grenze`, `barwert_beispiel`, `kann_regeln`
+-- Modultabelle: § 211 UGB (Wertansätze von Passivposten, Abzinsung) | `ansatz_je_art`, `abzinsung_grenze`, `barwert_beispiel`, `kann_regeln`, `aufwand_ueber_laufzeit_2027`
 
 namespace AustrianLawLean.UGB.PassivpostenWertansaetze
 
@@ -90,6 +100,14 @@ def ansatz (art : Art) (b : Betraege) (finanzmathematischGewaehlt : Bool) : Nat 
     @key 10001702/p211/abs1/satz4 -/
 def finanzmathematischMoeglich (art : Art) (erheblicheBedenken : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (art == .abfertigung)) (Wertung.nicht erheblicheBedenken)
+
+/-- Abs 1 Satz 2 in der Fassung ab 2027: Ist ein Aufwand bei der Ermittlung des Erfüllungsbetrags über die erwartete Laufzeit zu
+    berücksichtigen? Er muss wesentlich sein und in unmittelbarem funktionalem Zusammenhang mit der Fremdkapitalaufnahme stehen.
+    `gjBeginn`: Beginn des Geschäftsjahres; bis 31. Dezember 2026 gibt es den Satz nicht (`none`, § 908 Abs 11 Satz 2). -/
+def aufwandUeberLaufzeit (gjBeginn : Datum) (wesentlich unmittelbarerZusammenhang : Wertung) : Option Wertung :=
+  if Datum.lt ⟨2026, 12, 31⟩ gjBeginn then
+    some (Wertung.und wesentlich unmittelbarerZusammenhang)
+  else none
 
 /-! ## § 211 Abs 2: Abzinsung -/
 
@@ -143,5 +161,12 @@ theorem kann_regeln :
     finanzmathematischMoeglich .rueckstellung .nein = .nein ∧ finanzmathematischMoeglich .pension .nein = .nein ∧
     durchschnittszinsMoeglich .pension .nein = .ja ∧ durchschnittszinsMoeglich .abfertigung .nein = .ja ∧ durchschnittszinsMoeglich .rueckstellung .nein = .nein ∧
     durchschnittszinsMoeglich .pension .ja = .nein ∧ durchschnittszinsMoeglich .pension .offen = .offen := by decide
+
+/-- Abs 1 Satz 2 neu: erst für Geschäftsjahre nach dem 31. Dezember 2026, und nur für wesentlichen Aufwand mit unmittelbarem
+    Zusammenhang. -/
+theorem aufwand_ueber_laufzeit_2027 :
+    aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .ja .ja = some .ja ∧ aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .nein .ja = some .nein ∧
+    aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .ja .nein = some .nein ∧ aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .offen .ja = some .offen ∧
+    aufwandUeberLaufzeit ⟨2026, 12, 31⟩ .ja .ja = none := by decide
 
 end AustrianLawLean.UGB.PassivpostenWertansaetze

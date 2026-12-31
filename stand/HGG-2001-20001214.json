@@ -32,7 +32,10 @@
         "AustrianLawLean/HGG/Besoldung.lean",
         "AustrianLawLean/HGG/Bezuege.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "nur Abs 1 zitiert",
+      "bekannt": [
+        "NOR40282412"
+      ]
     },
     {
       "kurz": "HGG 2001",
@@ -60,6 +63,9 @@
       "dateien": [
         "AustrianLawLean/HGG/Bezuege.lean",
         "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "bekannt": [
+        "NOR40282414"
       ]
     },
     {
@@ -266,6 +272,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/HGG/Besoldung.lean"
+      ],
+      "bekannt": [
+        "NOR40282415"
       ]
     },
     {
@@ -292,6 +301,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/HGG/Besoldung.lean"
+      ],
+      "bekannt": [
+        "NOR40282416"
       ]
     },
     {
@@ -307,6 +319,9 @@
         "AustrianLawLean/HGG/Besoldung.lean",
         "AustrianLawLean/HGG/Einkommen.lean",
         "AustrianLawLean/HGG/Gesundheit.lean"
+      ],
+      "bekannt": [
+        "NOR40282421"
       ]
     },
     {
@@ -463,6 +478,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/HGG/Verjaehrung.lean"
+      ],
+      "bekannt": [
+        "NOR40282419"
       ]
     },
     {
@@ -697,6 +715,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/HGG/Pflichten.lean"
+      ],
+      "bekannt": [
+        "NOR40282418"
       ]
     }
   ],

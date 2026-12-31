@@ -1,0 +1,298 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001086",
+  "indizes": [
+    "16 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40019367",
+      "hash": "sha256:90dca5f11e1d837b24c4e5a244cf519fde563de067202d8e27ed4e557c16e604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40019378",
+      "hash": "sha256:9e3449918c27c0cec4086a5e2540dbb2a28c8ab8c8ec4a8e1724472745ad832e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40027229",
+      "hash": "sha256:e7b2d8b00dd826a8772953ccdec6c49ff44b0885968e7c57badf4713d4b38881",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean",
+        "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
+      ],
+      "historisch": [
+        "LSB40019380"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40027235",
+      "hash": "sha256:bb573d08ae8705465e52c8bd329102d8265a968182b3e3fe6e0316ad772c69de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40022694",
+      "hash": "sha256:6b1de3c3ef4f972f9bc1e43a7ac4d3d7abc7249d5ce0e0ce9f967f19a012144b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Zuverlaessigkeit.lean"
+      ],
+      "historisch": [
+        "LSB40019366"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40023839",
+      "hash": "sha256:d3bb93b0d2507c277c5bfead78fef5816338444d18591ff968d2e28b9f1f75d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40022695",
+      "hash": "sha256:6f6b1cb356e71fd091dd6b669ab11d5e9865df3b71491b405cc3088002a56182",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LSB40019370"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40019371",
+      "hash": "sha256:e6a1b5ab5c98753d4d41a934f3adcae9ddc7b0d7caeeeef9824a57eab930c308",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40019372",
+      "hash": "sha256:984d6dd7c7a552a4648881f82a71bab991d2688300f7be48b45ec8db6d8e47cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40019373",
+      "hash": "sha256:4042c31f1cba391254fa45a8be2ee665e21fba00a8df97f1f51d27f77f4f6fcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40019374",
+      "hash": "sha256:11537fb2c787b40222f37d197682d1cc6af5b39afb91923098b08963f2394c02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40027227",
+      "hash": "sha256:e70b104d47ca8702c767db27e30ed1c795b07033a97ce96aec7265bb3ac53bdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40019377",
+      "hash": "sha256:6cfb1c4f3fda123d04ab3e04a105984946e8f61daaa6e29bb04852867812f5f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40027228",
+      "hash": "sha256:da32dec7f122871535cecd199ed40e757c4cb37b03af5707f4a86d5a550eef26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24c",
+      "dokumentnummer": "LSB40027231",
+      "hash": "sha256:839fb3517d5ec0bb2810fb9c53667b6073680c5552dbc81345094110d01e458c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24l",
+      "dokumentnummer": "LSB40022709",
+      "hash": "sha256:b2e7fbdae2ca39cd9ebc152a01c49b284b8a3debc035e93f05bde75a6e45d954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "LSB40027234",
+      "hash": "sha256:2a60d656baecfd4e76c80d920f8426bcc6b98cf8ce06bada203071f16063dbea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40027239",
+      "hash": "sha256:bb08d1f314ea5fdaeec68d350c860a289eeccf1b9424928d8882c4b511ba271a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "S.WuG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "S.WuG §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Strafen.lean",
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "S.WuG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettkunden.lean"
+      ]
+    }
+  ]
+}

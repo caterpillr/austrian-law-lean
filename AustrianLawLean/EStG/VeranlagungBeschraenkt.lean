@@ -81,6 +81,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 * @nicht-modelliert p102/abs1/z2/litb/s1: Verweis: § 39 Abs 5 ist sinngemäß anzuwenden (Veranlagung nach Lohnsteuerabzug); § 39 gehört nicht zu diesem Paket
 
+**Ab 1. Jänner 2027** (`NOR40282690`, § 124b Z 505): § 102 Abs 3 nennt 11 329 Euro selbst (wie im Modell für 2027).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

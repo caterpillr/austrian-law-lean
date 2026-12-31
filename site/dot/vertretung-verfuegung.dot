@@ -1,0 +1,33 @@
+digraph "Patientenverfügung: verbindlich?\nUnklar? Dem Arzt zeigen und klären." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Patientenverfügung: verbindlich?\nUnklar? Dem Arzt zeigen und klären."; labelloc=t; fontname="Helvetica";
+  "selbst" [label="Hat die Person sie selbst und bei\nklarem Verstand errichtet?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Hat die Person sie selbst und bei klarem Verstand errichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077276/NOR40077276.html", fillcolor="#dbe9f7"];
+  "wid" [label="Hat die Person sie widerrufen\noder gezeigt, dass sie nicht\nmehr gelten soll?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Hat die Person sie widerrufen oder gezeigt, dass sie nicht mehr gelten soll?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077282/NOR40077282.html", fillcolor="#f2f2f2"];
+  "unw" [label="Unfrei oder nicht ernst gemeint\n(Irrtum, List, Täuschung, Zwang),\nstrafbar, oder hat sich die\nMedizin wesentlich geändert?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Unfrei oder nicht ernst gemeint (Irrtum, List, Täuschung, Zwang), strafbar, oder hat sich die Medizin wesentlich geändert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077282/NOR40077282.html", fillcolor="#f2f2f2"];
+  "inh" [label="Vom Arzt aufgeklärt und bestätigt,\nBehandlungen klar beschrieben,\nFolgen erkannt?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Vom Arzt aufgeklärt und bestätigt, Behandlungen klar beschrieben, Folgen erkannt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077276/NOR40077276.html", fillcolor="#f2f2f2"];
+  "form" [label="Schriftlich mit Datum und belehrt\nvor Notar, Rechtsanwalt, Patienten-\nvertretung oder Schutzverein?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Schriftlich mit Datum und belehrt vor Notar, Rechtsanwalt, Patienten- vertretung oder Schutzverein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211861/NOR40211861.html", fillcolor="#f2f2f2"];
+  "frist" [label="Keine 8 Jahre her (oder kürzere\nselbst gewählte Frist), seit\nErrichtung oder Erneuerung?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Keine 8 Jahre her (oder kürzere selbst gewählte Frist), seit Errichtung oder Erneuerung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211862/NOR40211862.html", fillcolor="#f2f2f2"];
+  "verl" [label="Konnte die Person schon vor\nFristablauf nicht mehr\nentscheiden?", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Konnte die Person schon vor Fristablauf nicht mehr entscheiden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211862/NOR40211862.html", fillcolor="#f2f2f2"];
+  "p-unw" [label="Unwirksam. Es entscheidet\nder Wille der Person\nheute oder die Vertretung.", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Unwirksam. Es entscheidet der Wille der Person heute oder die Vertretung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077282/NOR40077282.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-verb" [label="Verbindlich: Die abgelehnte\nBehandlung unterbleibt.\nIm Notfall wird gesucht,\nsoweit die Zeit reicht.", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Verbindlich: Die abgelehnte Behandlung unterbleibt. Im Notfall wird gesucht, soweit die Zeit reicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211861/NOR40211861.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-beach" [label="Nicht verbindlich, aber zu\nberücksichtigen. Zeigen Sie\nsie Ärzten und Vertretung.", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Nicht verbindlich, aber zu berücksichtigen. Zeigen Sie sie Ärzten und Vertretung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211861/NOR40211861.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-off" [label="Offen: Verfügung dem Arzt\nzeigen und die Wirkung\nklären lassen.", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Offen: Verfügung dem Arzt zeigen und die Wirkung klären lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077282/NOR40077282.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-keine" [label="Keine Patientenverfügung\nim Sinn des Gesetzes.\nDer Wille der Person\nzählt trotzdem.", URL="docs/AustrianLawLean/PatVG/Patientenverfuegung.html#AustrianLawLean.PatVG.Patientenverfuegung.status", tooltip="Keine Patientenverfügung im Sinn des Gesetzes. Der Wille der Person zählt trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40077276/NOR40077276.html", fillcolor="#d0d0d0", peripheries=2];
+  "selbst" -> "wid" [label="ja"];
+  "wid" -> "p-unw" [label="ja"];
+  "wid" -> "unw" [label="nein"];
+  "unw" -> "p-unw" [label="ja"];
+  "unw" -> "inh" [label="nein"];
+  "inh" -> "form" [label="ja"];
+  "form" -> "frist" [label="ja"];
+  "frist" -> "p-verb" [label="ja"];
+  "frist" -> "verl" [label="nein"];
+  "verl" -> "p-verb" [label="ja"];
+  "verl" -> "p-beach" [label="nein"];
+  "form" -> "p-beach" [label="nein"];
+  "inh" -> "p-beach" [label="nein"];
+  "unw" -> "p-off" [label="unklar"];
+  "selbst" -> "p-keine" [label="nein"];
+}

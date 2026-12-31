@@ -1,0 +1,121 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000048",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40027068",
+      "hash": "sha256:1c2c5b3488bd84af2dcc0f0a121db8af35ea7b76d8d24239c2c10baf475fa0f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40029399",
+      "hash": "sha256:25f224700b6f32e4f2bcac1e7055835959687ba622107f4fa7bcd6b41a941e59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40020426",
+      "hash": "sha256:df6408dcbeb8de5a93b105506576133aa2e3124a7f1b690498d5b5a6e5b2f3ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40017800",
+      "hash": "sha256:5711ff8fba280f014e852184b5f54ae98d3aa8c4d78d773eefd9b889a8db622d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40027072",
+      "hash": "sha256:bb6644248718472ef4d0c0b4b32849abc207d53a064444c7c1bdb57897b26952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40024211",
+      "hash": "sha256:3b5af73a7e485439900874eab6515f0fc0d409950e12e3d42b01e9d045d85d76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40024215",
+      "hash": "sha256:9e149c0b4bd23d740ca76cefee108d65e9f22b748da9b0995ce0db4cc5433e28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. KJHWohnfV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40024213",
+      "hash": "sha256:e17307fb0a89fb83089560673e6e9547c68f57d960c99f78abf71da07746c1a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKJHWV/Wohnformen.lean"
+      ]
+    }
+  ]
+}

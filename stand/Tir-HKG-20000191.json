@@ -1,0 +1,177 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000191",
+  "indizes": [
+    "7600 Heilvorkommen, Kurort"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40035769",
+      "hash": "sha256:b03ec0298e53dbc4d0b8f3e6b740d844cf9397cd646a894ec8388256309113ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40049873",
+      "hash": "sha256:0ea330a9c05ee400f18b87a8e9b40d1dd92bc36edafda7cc9f0df6c46142ccf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40049877",
+      "hash": "sha256:7a667082a7f571d33c97e2db482ea9c5b4c3be1a9fac785dd5fca3c3042c5722",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40043257",
+      "hash": "sha256:20f3a86738d04574814d4f277a2594388ae8567f938d0a50b6102b1ee3c65367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40033665",
+      "hash": "sha256:fce475c75615a8b921531748c2fb93ef82d988f63b412aa385e7d684f1e7ae27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40043259",
+      "hash": "sha256:fb3829023b46e56cf0a6436ffdbac119f166e34facefe46515eb3e958a6163ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40033669",
+      "hash": "sha256:046b39f52302ae1b4aa1d414cbf7af70d74ad4ff9b2946b71d8f15b3a2515190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40049874",
+      "hash": "sha256:c65d903070bd7d71e3e38c13e78caf77327d40e6c7805a67dba55f4daae233a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40049875",
+      "hash": "sha256:317f69ba5d32bcf18250e5cc81579ebeab3954805aed4c8f36ce1cde085a32cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40049876",
+      "hash": "sha256:386939b7eafdf099d15e93b6ec7d4c158cb36153d60de8fa107c49c904fcb196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40035770",
+      "hash": "sha256:4ddaa2c98a7cceab2dcf27385eb17920177b0d83bf3f9bba54dea5056ec4d89b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. HKG",
+      "gesetzesnummer": "20000191",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40013541",
+      "hash": "sha256:d7de57fae494bdb0855007d029c4906fc5556b2a8099a1dcb675d19ad68d75a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirHKG/Heilvorkommen.lean"
+      ]
+    }
+  ]
+}

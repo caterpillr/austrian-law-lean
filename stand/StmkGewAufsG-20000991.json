@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000991",
+  "indizes": [
+    "6950 Gewässeraufsicht"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkGewAufsG",
+      "gesetzesnummer": "20000991",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40014605",
+      "hash": "sha256:868076e1097b51fdbc1c5d2e4d52fbaebcd4bb1f36e21e081be09c0cb9f4789c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGewaesserAufsichtG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkGewAufsG",
+      "gesetzesnummer": "20000991",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40014610",
+      "hash": "sha256:d9a09c597764efbb5d00a0e72d27630275edaaaf11d804a208f58ded0b8e98d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGewaesserAufsichtG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkGewAufsG",
+      "gesetzesnummer": "20000991",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40014606",
+      "hash": "sha256:bb233c04cef3f25fe39909faddce8ebc0734b46218d6cfdf94b2de05cf7eb465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGewaesserAufsichtG/Bestellung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+digraph "Bild 3a: Semestrierte Oberstufe\nSchon abgelegte Semesterprüfungen mitzählen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3a: Semestrierte Oberstufe\nSchon abgelegte Semesterprüfungen mitzählen."; labelloc=t; fontname="Helvetica";
+  "festlegung" [label="Gilt an Ihrer Schule:\nZur Matura nur mit\nlauter positiven\nSemesterzeugnissen\n(fragen Sie in der\nSchule)?", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriertMitFestlegung", tooltip="Gilt an Ihrer Schule: Zur Matura nur mit lauter positiven Semesterzeugnissen (fragen Sie in der Schule)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#dbe9f7"];
+  "anzahl" [label="Wie viele „Nicht\ngenügend“ oder „nicht\nbeurteilt“ stehen\nzusammen in beiden\nSemesterzeugnissen\ndieser Stufe?", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Wie viele „Nicht genügend“ oder „nicht beurteilt“ stehen zusammen in beiden Semesterzeugnissen dieser Stufe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#f2f2f2"];
+  "k-s-fest" [label="Offen: Mit der\nSonderregel steigt man\nauf, wenn je Fach\nhöchstens eine und\ninsgesamt höchstens\nzwei Beurteilungen\noffen sind (diese oder\nvorige Stufe). Schule\nfragen. Bei Nein:\nWiderspruch (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriertMitFestlegung", tooltip="Offen: Mit der Sonderregel steigt man auf, wenn je Fach höchstens eine und insgesamt höchstens zwei Beurteilungen offen sind (diese oder vorige Stufe). Schule fragen. Bei Nein: Widerspruch (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-ja" [label="Sie dürfen aufsteigen.\n(Ausnahme: Höchstdauer\nder Schule, Bild 5.)", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Sie dürfen aufsteigen. (Ausnahme: Höchstdauer der Schule, Bild 5.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-w3b" [label="Weiter mit Bild 3b.", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Weiter mit Bild 3b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-w3c" [label="Weiter mit Bild 3c.", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Weiter mit Bild 3c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-drei" [label="Mit diesem Stand\nnicht. Bringen Sie mit\nSemesterprüfungen die\nZahl auf höchstens\nzwei (Bild 4).\nWiderspruch: Bild 7.", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Mit diesem Stand nicht. Bringen Sie mit Semesterprüfungen die Zahl auf höchstens zwei (Bild 4). Widerspruch: Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-offen" [label="Offen: Zählen Sie in\nbeiden\nSemesterzeugnissen\nnach oder fragen Sie\nin der Schule.\nWiderspruchsfrist: 5\nTage (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Offen: Zählen Sie in beiden Semesterzeugnissen nach oder fragen Sie in der Schule. Widerspruchsfrist: 5 Tage (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "festlegung" -> "k-s-fest" [label="ja"];
+  "festlegung" -> "anzahl" [label="nein"];
+  "anzahl" -> "k-s-ja" [label="keine"];
+  "anzahl" -> "k-w3b" [label="eine"];
+  "anzahl" -> "k-w3c" [label="zwei"];
+  "anzahl" -> "k-s-drei" [label="drei oder mehr"];
+  "anzahl" -> "k-s-offen" [label="unklar"];
+  "festlegung" -> "k-s-fest" [label="unklar"];
+}

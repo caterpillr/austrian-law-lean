@@ -33,6 +33,99 @@
       "dateien": [
         "AustrianLawLean/WKJHG/JungeErwachsene.lean"
       ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LWI40018327",
+      "hash": "sha256:b2ec54f66aa3aa487d48861a5878025d886c562c94c559c3edb2d092ca9db44e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Pflege.lean"
+      ],
+      "historisch": [
+        "LWI40004880"
+      ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LWI40018342",
+      "hash": "sha256:226ac30d42dc36c6705cfac363c7f20c402699cabb5cc55728c033339da34951",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Pflege.lean"
+      ],
+      "historisch": [
+        "LWI40004883"
+      ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "LWI40018343",
+      "hash": "sha256:ca4ed82b9653b6b28385753a11d72cea0247b401ee0cb35612fbed60631bf969",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LWI40004891",
+      "hash": "sha256:8066d7f8a29db174dbb365fe1a4260c0b01624c425a77e8f4805d4bc901ebad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LWI40018335",
+      "hash": "sha256:1d5f24e141699272d2b216577dc6578f036d4ed3c9d3ef754cbf97362a98ebd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Strafen.lean"
+      ],
+      "historisch": [
+        "LWI40004895"
+      ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40018339",
+      "hash": "sha256:a9a169e1f0116071855bcc420fed5d8d53bbbb560c42f3a029c3aab500606021",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Adoption.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -50,6 +143,14 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/WKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKJHG 2013 §12",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WKJHG/Adoption.lean"
       ]
     }
   ]

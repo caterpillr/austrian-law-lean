@@ -68,12 +68,16 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Betraege/UGB.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
         "AustrianLawLean/GewO/Feilbieten53.lean",
-        "AustrianLawLean/UGB/Rechnungslegung.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
       ],
       "historisch": [
         "NOR40114059"
+      ],
+      "bekannt": [
+        "NOR40283046"
       ]
     },
     {
@@ -1983,6 +1987,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
+      ],
+      "bekannt": [
+        "NOR40275557"
       ]
     },
     {
@@ -2130,6 +2137,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/PassivpostenWertansaetze.lean"
+      ],
+      "bekannt": [
+        "NOR40275558"
       ]
     },
     {
@@ -8186,15 +8196,19 @@
       "gesetzesnummer": "10001702",
       "art": "§",
       "nummer": "906",
-      "dokumentnummer": "NOR40279624",
-      "hash": "sha256:fb75192b7107774427b304c7a9164debba9af4e6721bfc49349f690486a5e4d9",
+      "dokumentnummer": "NOR40283047",
+      "hash": "sha256:5b2b56a58afc0f03b69639a1d3b8339ead17064ea5e49823173018e49c5f1b0d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean",
         "AustrianLawLean/UGB/UebergangStichtage906.lean",
         "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
       ],
-      "notiz": "Abs 14: § 739a ab 1. 1. 2007; nur zitiert"
+      "notiz": "Abs 14: § 739a ab 1. 1. 2007; nur zitiert",
+      "historisch": [
+        "NOR40279624"
+      ]
     },
     {
       "kurz": "UGB",
@@ -9504,6 +9518,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean",
+        "AustrianLawLean/UGB/PassivpostenWertansaetze.lean",
         "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
       ]
     },

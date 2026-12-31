@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Kärnten: als betroffener Grundeigentümer oder anerkannte Umweltorganisation Beschwerde gegen eine Straßenbewilligung erheben (zugestellt gilt der Bescheid zwei Wochen nach der Kundmachung) | 4 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Die Beschwerde ist verspätet | [§ 13 K-StrG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019956/LKT40019956.html) · [Modell](AustrianLawLean/KtnStrG/Bewilligung.lean) |

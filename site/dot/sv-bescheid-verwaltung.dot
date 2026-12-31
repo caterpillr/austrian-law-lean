@@ -1,0 +1,17 @@
+digraph "Versicherung und Beiträge: was tun, und bis wann?\nBescheid der Kasse oder der Versicherung." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Versicherung und Beiträge: was tun, und bis wann?\nBescheid der Kasse oder der Versicherung."; labelloc=t; fontname="Helvetica";
+  "vda" [label="Haben Sie dazu schon einen\nBescheid?", URL="docs/AustrianLawLean/ASVG/Verwaltungsverfahren410.html#AustrianLawLean.ASVG.Verwaltungsverfahren410.bescheidPflicht", tooltip="Haben Sie dazu schon einen Bescheid?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151859/NOR40151859.html", fillcolor="#dbe9f7"];
+  "vier" [label="Ist der letzte Tag der Frist\nschon vorbei? (4 Wochen ab\nZustellung; Wochenende und\nFeiertag verschieben; die\nBelehrung kann mehr nennen)", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Ist der letzte Tag der Frist schon vorbei? (4 Wochen ab Zustellung; Wochenende und Feiertag verschieben; die Belehrung kann mehr nennen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html", fillcolor="#f2f2f2"];
+  "spaet" [label="Die Beschwerde kommt zu spät. Prüfen\nSie das dritte Bild; war die Zustellung\nmangelhaft, fragen Sie sofort.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Die Beschwerde kommt zu spät. Prüfen Sie das dritte Bild; war die Zustellung mangelhaft, fragen Sie sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html", fillcolor="#d0d0d0", peripheries=2];
+  "beschwerde" [label="Beschwerde an das Bundesverwaltungs-\ngericht, binnen 4 Wochen ab Zustellung\nbei der Stelle einbringen, die den\nBescheid erlassen hat.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Beschwerde an das Bundesverwaltungs- gericht, binnen 4 Wochen ab Zustellung bei der Stelle einbringen, die den Bescheid erlassen hat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167645/NOR40167645.html", fillcolor="#d0d0d0", peripheries=2];
+  "verlangen-v" [label="Verlangen Sie einen Bescheid. Kommt\ner 6 Monate nicht: Säumnisbeschwerde\nan das Bundesverwaltungsgericht, bei\nder Kasse einbringen.", URL="docs/AustrianLawLean/ASVG/Verwaltungsverfahren410.html#AustrianLawLean.ASVG.Verwaltungsverfahren410.bescheidPflicht", tooltip="Verlangen Sie einen Bescheid. Kommt er 6 Monate nicht: Säumnisbeschwerde an das Bundesverwaltungsgericht, bei der Kasse einbringen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151859/NOR40151859.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Lassen Sie sich sofort beraten\n(Kasse, Arbeiterkammer) und handeln\nSie noch innerhalb der Frist.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Offen: Lassen Sie sich sofort beraten (Kasse, Arbeiterkammer) und handeln Sie noch innerhalb der Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "vda" -> "vier" [label="ja"];
+  "vier" -> "spaet" [label="ja"];
+  "vier" -> "beschwerde" [label="nein"];
+  "vda" -> "verlangen-v" [label="nein"];
+  "vda" -> "offen" [label="unklar"];
+}

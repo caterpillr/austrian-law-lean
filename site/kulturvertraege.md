@@ -2,26 +2,35 @@
 
 Welchen Vertrag über Zeugnisse, Studium, Kultur, Forschung, Film oder Kulturgut gibt es mit einem Land? Die Tabelle nennt je
 Land die zweiseitigen Verträge mit Fundstelle im Bundesgesetzblatt und Link ins RIS.
+Ob Ihr Zeugnis zählt, steht [unter der Tabelle](#ist-ihr-zeugnis-oder-studienabschluss-gleichwertig).
 
-<div class="warnung">
-<b>Ist Ihr Zeugnis oder Studienabschluss gleichwertig?</b><br>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand: <!-- VERTRAEGE_STAND -->.</p>
+
+„Änderung“ und „Ergänzung“ gehören zu einem anderen Vertrag. Ein leeres Feld heißt nicht, dass ein Zeugnis nicht anerkannt
+wird.
+
+<!-- THEMA_TABELLE kultur -->
+
+## Ist Ihr Zeugnis oder Studienabschluss gleichwertig?
+
 <b>Matura:</b> Verträge über die Zulassung zur Universität gibt es mit Bulgarien, Finnland, dem Kosovo, Kroatien,
 Liechtenstein, Montenegro, Nordmazedonien, Rumänien, Slowenien und Ungarn (dazu die Verträge mit dem früheren Jugoslawien
 und der Bundesrepublik Jugoslawien). Sie regeln vor allem, dass die Matura des anderen Landes für die Zulassung zur
 Universität gilt. Für Plätze und Studienrichtung gilt, was das Studienland vorsieht; bei Finnland und Bulgarien gibt es eine
 zusätzliche Bedingung. Mit Polen gibt die Matura nur das Recht, die Zulassung zu beantragen
-(<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009991">Art. 5</a>).<br>
+(<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009991">Art. 5</a>).
+
 <b>Studium und akademische Grade:</b> Verträge gibt es mit Bosnien und Herzegowina, Bulgarien, China, Deutschland, Italien,
 dem Kosovo, Kroatien, Liechtenstein, der Mongolei, Montenegro, den Niederlanden, Nordmazedonien, Polen, Portugal, der
 Schweiz, Slowenien, Spanien und Ungarn (dazu die Verträge mit den früheren Staaten). Sie sind verschieden: Manche erfassen
 nur bestimmte Studien und nur Staatsangehörige der beiden Länder, die Abkommen mit China und der Mongolei geben nur
-Empfehlungen.<br>
-<b>Berufliche Prüfungszeugnisse</b> (laut Liste): Deutschland und Ungarn.<br>
+Empfehlungen.
+
+<b>Berufliche Prüfungszeugnisse</b> (laut Liste): Deutschland und Ungarn.
+
 <b>Gleichwertig heißt noch nicht, dass Sie einen Beruf ausüben dürfen.</b> Das sagen etwa die Verträge mit der
 <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009926">Schweiz</a> und <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009991">Polen</a> über das Führen des Grades (Art. 4) und das Abkommen mit
-<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004739">China</a> (Art. 1).<br>
-<b>Inoffiziell, keine Rechtsauskunft.</b> Stand: <!-- VERTRAEGE_STAND -->.
-</div>
+<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004739">China</a> (Art. 1).
 
 ### Ohne passenden Vertrag: Nostrifikation
 
@@ -34,11 +43,6 @@ Empfehlungen.<br>
 * **Lissabonner Übereinkommen:** Wird eine Hochschulqualifikation aus einem Vertragsstaat anerkannt, gibt das Zugang zu
   weiteren Studien oder das Recht, den Grad zu führen; für den Arbeitsmarkt gelten die Gesetze des Landes
   (<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010147">Art. VI.3</a>).
-
-„Änderung“ und „Ergänzung“ gehören zu einem anderen Vertrag. Ein leeres Feld heißt nicht, dass ein Zeugnis nicht anerkannt
-wird.
-
-<!-- THEMA_TABELLE kultur -->
 
 ### Weitere Verträge
 

@@ -1,0 +1,19 @@
+digraph "Früher ausziehen: seit wann mieten Sie?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Früher ausziehen: seit wann mieten Sie?"; labelloc=t; fontname="Helvetica";
+  "verl" [label="Wurde schon einmal schriftlich\nverlängert?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Wurde schon einmal schriftlich verlängert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#dbe9f7"];
+  "jahr" [label="Ist seit Mietbeginn sicher ein\nJahr vorbei?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Ist seit Mietbeginn sicher ein Jahr vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "jahr-n" [label="Ist sicher noch kein Jahr vorbei?", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Ist sicher noch kein Jahr vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#f2f2f2"];
+  "f-jetzt" [label="Sie können kündigen:\nschriftlich oder bei Gericht,\ndrei Monate zum Monatsletzten.\nDas Recht kann der Vertrag\nnicht einschränken. Zugang\nnachweisbar, zum Beispiel\neingeschrieben.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Sie können kündigen: schriftlich oder bei Gericht, drei Monate zum Monatsletzten. Das Recht kann der Vertrag nicht einschränken. Zugang nachweisbar, zum Beispiel eingeschrieben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-vorher" [label="Sie können schon jetzt\nschriftlich kündigen. Wirksam\nwird es frühestens zum\nMonatsletzten nach 15 Monaten,\nalso meist mit Ende des 16.\nMonats. Bis dahin zahlen Sie\nMiete.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Sie können schon jetzt schriftlich kündigen. Wirksam wird es frühestens zum Monatsletzten nach 15 Monaten, also meist mit Ende des 16. Monats. Bis dahin zahlen Sie Miete.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-jahr" [label="Offen: Schauen Sie nach dem\nDatum des Mietbeginns.\nFrühestes Ende ist der\nMonatsletzte nach 15 Monaten\nab Beginn.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Offen: Schauen Sie nach dem Datum des Mietbeginns. Frühestes Ende ist der Monatsletzte nach 15 Monaten ab Beginn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-verl" [label="Offen: Ob das Jahr neu zu\nlaufen beginnt, ist nicht\ngeklärt. Kündigen Sie\nschriftlich, mit Nachweis.\nKommt die Kündigung zu früh,\nwirkt sie frühestens zum\nersten erlaubten Termin.", URL="docs/AustrianLawLean/MRG/Mietvertrag.html#AustrianLawLean.MRG.Mietvertrag.endeKuendigungBefristet29", tooltip="Offen: Ob das Jahr neu zu laufen beginnt, ist nicht geklärt. Kündigen Sie schriftlich, mit Nachweis. Kommt die Kündigung zu früh, wirkt sie frühestens zum ersten erlaubten Termin.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html", fillcolor="#d0d0d0", peripheries=2];
+  "verl" -> "jahr" [label="sicher nein"];
+  "jahr" -> "f-jetzt" [label="ja"];
+  "jahr" -> "jahr-n" [label="nein oder\nweiß nicht"];
+  "jahr-n" -> "f-vorher" [label="ja"];
+  "jahr-n" -> "f-jahr" [label="nein oder\nweiß nicht"];
+  "verl" -> "f-verl" [label="ja oder\nweiß nicht"];
+}

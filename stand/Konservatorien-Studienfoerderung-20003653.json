@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20003653",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Konservatorien-Studienförderung",
+      "gesetzesnummer": "20003653",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126011",
+      "hash": "sha256:c40855c4ab01afc69d7e119d0674ec8d7fa91228bc0a4aa8d3fae447eb5318a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}

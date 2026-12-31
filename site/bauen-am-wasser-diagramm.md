@@ -1,17 +1,17 @@
 # Bauen am Wasser: Brauche ich eine wasserrechtliche Bewilligung?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Ein Steg am Bach, ein Zaun im Hochwassergebiet, eine Ufersicherung oder eine Drainage: Braucht das neben der Baubewilligung auch eine Bewilligung der Wasserrechtsbehörde? Der Baum folgt den §§ 38, 40 und 41 des Wasserrechtsgesetzes.
 
-Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+<!-- SVG:bauen-am-wasser|Entscheidungsbaum zur wasserrechtlichen Bewilligung beim Bauen am Wasser: Herstellungen, Schutzbauten und Entwässerung -->
 
 So ist das Bild zu lesen:
 
 * Kästen mit **einfachem Rand** sind Fragen.
 * Kästen mit **doppeltem Rand** sind Ergebnisse. Das Wort am Anfang nennt das Ergebnis: BEWILLIGUNG NÖTIG, BEFREIT, OHNE BEWILLIGUNG befugt, SCHON BEWILLIGUNGSPFLICHTIG nach § 9 oder § 41, NACH DIESEN FRAGEN KEINE Bewilligung, OFFEN.
 
-<!-- SVG:bauen-am-wasser|Entscheidungsbaum zur wasserrechtlichen Bewilligung beim Bauen am Wasser: Herstellungen, Schutzbauten und Entwässerung -->
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 Ein Schutz- oder Regulierungsbau, für den § 41 keine Bewilligung verlangt, läuft in die Fragen des § 38 weiter (Bau am Ufer, Hochwassergebiet, Regionalprogramm). Offen bleibt, ob § 38 auch dann gilt, wenn das Gesetz beim Uferschutz ‚ohne Bewilligung‘ sagt (§ 41 Abs 3) oder der Bau unter § 127 (etwa Eisenbahnbau) fällt.
 

@@ -137,6 +137,7 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * **Grundfreibetrag (`grundfreibetrag_ist_erste_stufe`):** Er ist die erste Stufe der Staffel und stimmt mit der Rechnung des Moduls zur Gewinnermittlung überein.
 * **Halbes Wirtschaftsjahr (`halbes_wirtschaftsjahr`):** Die Bemessungsgrenze des Investitionsfreibetrags wird je Monat mit einem Zwölftel angesetzt.
 * **Unabhängigkeit vom Jahresabschluss (`kosten_unabhaengig_vom_jahresabschluss`).**
+* **Angebrochene Monate im Rumpfwirtschaftsjahr (Offenes Recht Befund 20):** § 11 Abs 1 Z 2 sagt „für jeden Monat ein Zwölftel“, ohne zu sagen, ob ein angebrochener Monat zählt (`ifbMonate`, `ifb_monate_lesarten_weichen_ab_gdw`). Die Verwaltung zählt angefangene Monate: **EStR 2000 Rz 3809** (Register-Id `bmf-findok/estr-2000/rz-3809`): „Umfasst das Wirtschaftsjahr nicht zwölf Monate, ist für jeden angefangenen Monat ein Zwölftel des Höchstbetrages anzusetzen (§ 11 Abs. 1 Z 2 EStG 1988)“. Für Gerichte bindend ist das nicht. VwGH: Rechtssätze zu § 11 mit dem Suchwort Monat, keine Treffer (28. Dezember 2026). Die Monatszahl ist Eingabe von `investitionsfreibetragCent`.
 
 **Annahmen:** Beträge in Cent; abgerundet, wo das Gesetz zur Rundung schweigt. Das Wahlrecht der Zuordnung auf mehrere Betriebe ist nicht modelliert; gerechnet wird im Verhältnis der Gewinne. Umgründung (Abs 10 Strich 2) ist eine Wertung; offen bleibt offen. Wohnbauanleihen (Abs 5 Z 2 und 3): „insoweit“ als Betragsgrenze gelesen; der Fristenlauf der Ersatzgüter ist nicht modelliert. Der Investitionsfreibetrag ist auf Cent abgerundet (Beispiel 105 Cent). Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
@@ -856,5 +857,25 @@ theorem wohnbauanleihe_ersatz :
     (15,75 abgerundet) bei Ökologisierung. -/
 theorem investitionsfreibetrag_abgerundet :
     investitionsfreibetragCent 105 12 .nein false = some 10 ∧ investitionsfreibetragCent 105 12 .ja false = some 15 := by decide
+
+/-! ## § 11 Abs 1 Z 2: Monate eines Rumpfwirtschaftsjahres -/
+
+/-- Die Monatszahl eines Wirtschaftsjahres aus `volleMonate` vollen Monaten und `restTage` weiteren Tagen. Ob ein
+    angebrochener Monat als Monat zählt (`angefangeneZaehlen`), sagt § 11 Abs 1 Z 2 nicht. -/
+def ifbMonate (angefangeneZaehlen : Bool) (volleMonate restTage : Nat) : Nat :=
+  volleMonate + (if angefangeneZaehlen && decide (0 < restTage) then 1 else 0)
+
+/-- Die Lesarten weichen genau dann ab, wenn das Wirtschaftsjahr einen angebrochenen Monat hat. -/
+theorem ifb_monate_lesarten_weichen_ab_gdw (volleMonate restTage : Nat) :
+    ifbMonate true volleMonate restTage ≠ ifbMonate false volleMonate restTage ↔ 0 < restTage := by
+  unfold ifbMonate
+  by_cases h : 0 < restTage <;> simp [h]
+
+/-- Rumpfwirtschaftsjahr 1. Jänner bis 15. Juli (sechs volle Monate und 15 Tage), 1 000 000 Euro Kosten ohne
+    Ökologisierung: mit angefangenen Monaten 58 333,33 Euro, nur volle Monate 50 000 Euro. -/
+theorem ifb_monate_fall :
+    investitionsfreibetragCent 100000000 (ifbMonate true 6 15) .nein false = some 5833333 ∧
+    investitionsfreibetragCent 100000000 (ifbMonate false 6 15) .nein false = some 5000000 := by
+  decide
 
 end AustrianLawLean.EStG.Gewinnfreibetrag

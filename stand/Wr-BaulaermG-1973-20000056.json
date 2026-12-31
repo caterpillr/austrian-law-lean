@@ -1,0 +1,66 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000056",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. BaulärmG 1973",
+      "gesetzesnummer": "20000056",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40001351",
+      "hash": "sha256:bcc2322f3dce1ca28b2e5ff12b6f205afb62e55b2f53c6a3fe22f44d33aeb46e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrBaulaermG/Baulaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaulärmG 1973",
+      "gesetzesnummer": "20000056",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40001352",
+      "hash": "sha256:d8c5a5f6b6f48290a0555c7c72df442565c92641efc32685479c1b7602398c6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrBaulaermG/Baulaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaulärmG 1973",
+      "gesetzesnummer": "20000056",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40001353",
+      "hash": "sha256:06af62e4cd6cf39fea396f3859045a305b03c5dbd3fc4c7f7242ad96e0443ec5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrBaulaermG/Baulaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaulärmG 1973",
+      "gesetzesnummer": "20000056",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40001356",
+      "hash": "sha256:a22a2a52913cf083257b2070876735aa529793eb1e8a4d99c887a3bc7771ad57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrBaulaermG/Baulaerm.lean"
+      ]
+    }
+  ]
+}

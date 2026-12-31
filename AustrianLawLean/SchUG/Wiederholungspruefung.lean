@@ -9,6 +9,8 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 23 (`NOR40281990`, seit 3. Dezember 2026), § 23a (`NOR40244999`), § 23b (`NOR40264627`).
 
+Fassung: RIS, Leistungsbeurteilungsverordnung (Gesetzesnummer `10009375`), geltende Fassung am 30. Dezember 2026: § 22 (`NOR40189095`).
+
 Ab 1. August 2027 gilt § 23a neu (`NOR40275509`, hier ohne Änderung in der Sache), ab 1. September 2027 § 23b (`NOR40281991`).
 
 * **Höchstens zwei Fünfer:** Mit einem oder zwei „Nicht genügend“ gibt es Wiederholungsprüfungen. In der Mittelschule zählt ein Fünfer im höheren Leistungsniveau vor der letzten Klasse nicht mit. Bei mehr als zwei Fünfern geht es auch dann, wenn höchstens zwei davon einem Übertritt in eine andere Schulart oder dem Abschluss der 8. Schulstufe entgegenstehen, und zwar in diesen Fächern.
@@ -59,6 +61,19 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p23b/abs5: Die Note gilt als Semesternote.
 * @nicht-modelliert 10009600/p23b/abs6: Zeugnis über die Prüfung.
 * @nicht-modelliert 10009600/p23b/abs8: Welche Regeln über Noten gelten.
+
+* @nicht-modelliert 10009375/p22/abs1: Teilprüfungen nach Lehrplan.
+* @nicht-modelliert 10009375/p22/abs2: Form der Teilprüfungen.
+* @nicht-modelliert 10009375/p22/abs3: Ablauf am Prüfungstag.
+* @nicht-modelliert 10009375/p22/abs4: Verlangen der Erziehungsberechtigten an Pflichtschulen.
+* @nicht-modelliert 10009375/p22/abs5: Zusammensetzung der Prüfung je Schulart.
+* @nicht-modelliert 10009375/p22/abs6: Dauer der schriftlichen Teilprüfung.
+* @nicht-modelliert 10009375/p22/abs7: Bekanntgabe der Uhrzeit.
+* @nicht-modelliert 10009375/p22/abs8: Befreiung am Prüfungstag und Zahl der Prüfungen.
+* @nicht-modelliert 10009375/p22/abs9: Beurteilung der Wiederholungsprüfung.
+* @nicht-modelliert 10009375/p22/abs11: Teilnahme am Unterricht bis zum neuen Termin; im Baum nur als Text.
+* @nicht-modelliert 10009375/p22/abs12: Lehrstoff der Prüfung.
+* @nicht-modelliert 10009375/p22/abs13: Keine Wiederholung der Wiederholungsprüfung; im Baum nur als Text.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -213,6 +228,22 @@ def vorKlausurMoeglich (tag : Datum) (letzteStufeMitAbschlusspruefung : Bool) (z
 /-- § 23 Abs 1a Satz 2: Darf der Schüler die nicht bestandene Wiederholungsprüfung noch einmal machen? Nur wenn sie vor der Klausur stattfand, einmal und auf Antrag, zum Termin im Herbst. Sonst schließt § 22 Abs 13 der Leistungsbeurteilungsverordnung eine zweite Prüfung aus.
     * @key 10009600/p23/abs1a/satz2 -/
 def zweiterVersuchImHerbst (ersteVorKlausur schonWiederholt antrag : Bool) : Bool := ersteVorKlausur && !schonWiederholt && antrag
+
+/-- § 22 Abs 10 der Leistungsbeurteilungsverordnung: Darf der neue Termin nach gerechtfertigter Verhinderung an diesem Tag liegen? Er darf nicht nach dem 30. November des Jahres `jahr` liegen (Jahr des folgenden Unterrichtsjahres). Ob jemand ohne Rechtfertigung einen Termin bekommt, sagt der Absatz nicht: `offen`. `lehrgang`: An lehrgangs- und saisonmäßigen Berufsschulen gilt die erste Unterrichtswoche der nächsten Stufe; das Modell rechnet sie nicht.
+    * @key 10009375/p22/abs10/satz1
+    * @key 10009375/p22/abs10/satz2 -/
+def neuerTerminZulaessig (gerechtfertigt : Wertung) (lehrgang : Bool) (jahr : Nat) (termin : Datum) : Wertung :=
+  match gerechtfertigt with
+  | .ja => if lehrgang then .offen else ofBool (Datum.le termin ⟨jahr, 11, 30⟩)
+  | _ => .offen
+
+/-- Befund: Die Grenze ist der 30. November; ohne Rechtfertigung oder an lehrgangsmäßigen Berufsschulen bleibt offen. -/
+theorem neuer_termin_grenzen :
+    neuerTerminZulaessig .ja false 2027 ⟨2027, 11, 30⟩ = .ja ∧ neuerTerminZulaessig .ja false 2027 ⟨2027, 12, 1⟩ = .nein ∧
+    neuerTerminZulaessig .ja false 2027 ⟨2027, 11, 31⟩ = .nein ∧
+    neuerTerminZulaessig .ja true 2027 ⟨2027, 11, 30⟩ = .offen ∧ neuerTerminZulaessig .nein false 2027 ⟨2027, 11, 30⟩ = .offen ∧
+    neuerTerminZulaessig .offen false 2027 ⟨2027, 11, 30⟩ = .offen := by
+  decide
 
 /-! ### Semesterprüfung in der semestrierten Oberstufe (§ 23a) -/
 

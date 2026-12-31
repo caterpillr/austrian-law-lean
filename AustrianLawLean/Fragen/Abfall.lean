@@ -2,12 +2,12 @@ import AustrianLawLean.AWG.Abfallbegriff
 import AustrianLawLean.AWG.Pfand
 import AustrianLawLean.AWG.Strafen
 import AustrianLawLean.UVPG.Abfallanlagen
-import AustrianLawLean.IGL.Grenzwerte
+import AustrianLawLean.IGL2027.Grenzwerte
 
 /-!
 # Fragen: Abfall und Umweltverfahren
 
-Beispielfragen an die Module von AP 140 (Abfallwirtschaftsgesetz 2002, UVP-G 2000, Immissionsschutzgesetz – Luft). Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an die Module von AP 140 (Abfallwirtschaftsgesetz 2002, UVP-G 2000, Immissionsschutzgesetz – Luft 2027). Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -58,13 +58,14 @@ theorem frage_deponie_schutzgebiet :
     pflicht (.massenabfallDeponie 500000) .kategorieA = .uvp := by
   decide
 
-open IGL.Grenzwerte in
-/-- **Frage:** Eine Messstelle zeigt an einem Tag einen PM-10-Tagesmittelwert von 50,4 µg/m³. Ist der Immissionsgrenzwert von 50 µg/m³ überschritten?
-    **Antwort:** Nein, nach Anlage 6 lit a IG-L ist ein um eine Stelle genauer angegebener Messwert erst überschritten, wenn diese Stelle mindestens 5 ist; 50,5 µg/m³ überschreiten den Grenzwert, 50,4 nicht. Ob damit der Grenzwert für das Kalenderjahr überschritten ist,
-    hängt außerdem von der Zahl der Tage ab: Ab 2010 sind 25 Überschreitungstage im Jahr zulässig, der Grenzwert ist erst beim 26. Tag überschritten. -/
+open IGL2027.Grenzwerte in
+/-- **Frage:** Eine Messstelle in Österreich zeigt an einem Tag im Jahr 2027 einen PM-10-Tagesmittelwert von 50,4 µg/m³. Ist der Immissionsgrenzwert von 50 µg/m³ überschritten?
+    **Antwort:** Nein. Nach dem seit 29. Dezember 2026 geltenden IG-L 2027 (Anlage 7 lit a) ist ein um eine Stelle genauer angegebener Messwert erst überschritten, wenn diese Stelle mindestens 5 ist.
+    50,5 µg/m³ überschreiten den Grenzwert, 50,4 nicht. Für das Kalenderjahr sind 25 Überschreitungstage zulässig, erst der 26. Tag verletzt den Grenzwert. -/
 theorem frage_pm10_50_komma_4 :
-    Grenzwert.pm10Tmw.ueberschritten 504 .eineStelleMehr = false ∧ Grenzwert.pm10Tmw.ueberschritten 505 .eineStelleMehr = true ∧
-    pm10TmwUeberschritten 2027 25 = false ∧ pm10TmwUeberschritten 2027 26 = true := by
+    (tabelle11 .pm10Tmw).map (fun w => messwertUeber w 504 .eineStelleMehr) = some false ∧
+    (tabelle11 .pm10Tmw).map (fun w => messwertUeber w 505 .eineStelleMehr) = some true ∧
+    jahrUeberschritten 2027 .pm10Tmw 25 25 false = some .nein ∧ jahrUeberschritten 2027 .pm10Tmw 26 26 false = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.Abfall

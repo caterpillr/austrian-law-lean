@@ -1,0 +1,178 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000785",
+  "indizes": [
+    "6300 Rinderzucht, Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40042375",
+      "hash": "sha256:74b10cd68022d4dff845536f94bca75120ad50682b27b14e307dc226e3209637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40042362",
+      "hash": "sha256:f6973c774a3dfe708a7d4320172df307cb15f14f3594e68cccd18db2cacd26a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40042363",
+      "hash": "sha256:3ee7fd46cf6012c9c8e716c98bb7a2343cb705f67dff91ebbee69dc7ed5961fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40042364",
+      "hash": "sha256:08e2671b9c8c80ebd38d743bf9a078397b8ce58719294e9bd9c20a93667d0cfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40042366",
+      "hash": "sha256:19c0e3353bed0ab2c6ab360686a010706968d673c5517725241451759db39d04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40042367",
+      "hash": "sha256:4dee737710378f7e5717a43c3f2a55ad1f23b14c555ff7cc08316de2fb18fa3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40042377",
+      "hash": "sha256:aaa23ec6f2c8ba9207ff507bedf9fd4f4431b14de31a85d5e11916f1e6a14e70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40046697",
+      "hash": "sha256:46faac45ba3183e64a52b1ff60b8de6dc0f5e694050ac07e9d7625c00ac1c7cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40050121",
+      "hash": "sha256:e1f8c515d6961932da0629848a2c9c663f3729c400148a3644e02e23025830ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Besamung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40042358",
+      "hash": "sha256:d877d1b9fe611f87ae593cc8dacd486a622c541cda3846381022c6291db0b31a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40042359",
+      "hash": "sha256:3def2642deea4c322a34059a4bf43cfaa472d89f24261c5f92075bffcb8816fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40042376",
+      "hash": "sha256:59a0cef8fbf72d533b452f3b3515c275829bc2a65ccd221f3cde3125088ee3c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Verfahren.lean"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import AustrianLawLean.BStMG.Mautprellerei
 
 Fassung: RIS, geltende Fassung am 6. Dezember 2026. BStMG 2002 (Gesetzesnummer 20002090): § 3
 (`NOR40033298`), § 4 (`NOR40033299`), § 11 (`NOR40272738`), § 19 (`NOR40272742`), § 14 (`NOR40272741`), § 20 (`NOR40256531`),
-§ 23 (`NOR40033318`), § 33 (`NOR40272746`). Die Abfrage mit Datum 1. Juli 2027 liefert für § 4 und § 11 dieselben
+§ 23 (`NOR40033318`), § 33 (`NOR40282980`, seit 29. Dezember 2026; Abs 2 unverändert). Die Abfrage mit Datum 1. Juli 2027 liefert für § 4 und § 11 dieselben
 Dokumentnummern (keine angekündigte Änderung); seit der Fassung ab 13. Dezember 2025 gilt § 11 in der
 heutigen Form (digitale Vignette).
 
@@ -50,7 +50,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Die Mautordnung
 
 Die Mautordnung wird nach § 14 BStMG von der ASFINAG selbst festgelegt und ministeriell genehmigt; das
-Gesetz nennt sie nicht Verordnung des Ministers (§ 33 Abs 2 BStMG, `NOR40272746`, unterscheidet
+Gesetz nennt sie nicht Verordnung des Ministers (§ 33 Abs 2 BStMG, `NOR40282980`, unterscheidet
 „Verordnungen auf Grund dieses Bundesgesetzes“ und fügt an: „Gleiches gilt für die Mautordnung.“). Zur Rechtsnatur siehe
 `BStMG/Vignette`, Abschnitt `## Spannungen` (VwGH 2022: Durchführungsverordnung nach Art 18 Abs 2 B-VG; VfGH
 V 3/2025 und OGH 8 Ob 102/25w von 2025: Rechtsakt des Privatrechts, Allgemeine Geschäftsbedingungen); der übrige Text der Mautordnung wurde hier nicht gelesen. Das Modell nimmt aus ihr nur, was das

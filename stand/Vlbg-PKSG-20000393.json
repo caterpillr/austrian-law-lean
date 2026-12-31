@@ -1,0 +1,37 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000393",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg PKSG",
+      "gesetzesnummer": "20000393",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LVB40005522",
+      "hash": "sha256:c8699299e01a1494e7278f019b69bceb097fd56c7fa9b7acdac0c911b5be1c45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgPKSG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg PKSG",
+      "gesetzesnummer": "20000393",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40005528",
+      "hash": "sha256:12b7260af73cb578ffc119404c4f4e48efe1409eb3642825b204d155d20b933c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgPKSG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

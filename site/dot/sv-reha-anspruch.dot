@@ -1,0 +1,28 @@
+digraph "Reha und Kur: Wer zahlt, habe ich einen Anspruch?\nFür Versicherte nach dem ASVG." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Reha und Kur: Wer zahlt, habe ich einen Anspruch?\nFür Versicherte nach dem ASVG."; labelloc=t; fontname="Helvetica";
+  "kur" [label="Geht es um eine Kur zur Erholung oder\nVorsorge, nicht um Reha nach Krankheit?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.kur", tooltip="Geht es um eine Kur zur Erholung oder Vorsorge, nicht um Reha nach Krankheit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264347/NOR40264347.html", fillcolor="#dbe9f7"];
+  "unfall" [label="Folge eines Arbeitsunfalls oder einer\nBerufskrankheit?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.reha", tooltip="Folge eines Arbeitsunfalls oder einer Berufskrankheit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40061177/NOR40061177.html", fillcolor="#f2f2f2"];
+  "besch" [label="Haben Sie einen Bescheid, dass Sie\nvorübergehend (mind. 6 Monate) invalid\noder berufsunfähig sind?", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.medizinischeRehabilitation", tooltip="Haben Sie einen Bescheid, dass Sie vorübergehend (mind. 6 Monate) invalid oder berufsunfähig sind?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147040/NOR40147040.html", fillcolor="#f2f2f2"];
+  "droht" [label="Brauchen Sie eine Umschulung, weil sonst\ndie Invaliditäts- oder Berufsunfähigkeits-\npension droht?", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.beruflicheRehabilitation", tooltip="Brauchen Sie eine Umschulung, weil sonst die Invaliditäts- oder Berufsunfähigkeits- pension droht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191772/NOR40191772.html", fillcolor="#f2f2f2"];
+  "w-kur" [label="Kein Anspruch: Kasse oder PVA\nentscheiden nach Ermessen. Antrag\nmit ärztlicher Begründung; bei\nAblehnung neu begründet beantragen.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.kur", tooltip="Kein Anspruch: Kasse oder PVA entscheiden nach Ermessen. Antrag mit ärztlicher Begründung; bei Ablehnung neu begründet beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264347/NOR40264347.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-unfall" [label="Die Unfallversicherung (AUVA) zahlt\nUnfallheilbehandlung und Reha. Dort\nbeantragen; Ablehnung: Bescheid\nverlangen, Klage binnen 4 Wochen\nab Zustellung.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.reha", tooltip="Die Unfallversicherung (AUVA) zahlt Unfallheilbehandlung und Reha. Dort beantragen; Ablehnung: Bescheid verlangen, Klage binnen 4 Wochen ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40061177/NOR40061177.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-med" [label="Anspruch auf medizinische Reha der\nPVA, wenn sie notwendig und zweckmäßig\nist. Rehabilitationsgeld: siehe den\nBaum ‚Reha oder Pension?‘.", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.medizinischeRehabilitation", tooltip="Anspruch auf medizinische Reha der PVA, wenn sie notwendig und zweckmäßig ist. Rehabilitationsgeld: siehe den Baum ‚Reha oder Pension?‘.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147040/NOR40147040.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-ber" [label="Anspruch auf berufliche Reha, wenn die\nVoraussetzungen erfüllt sind. Antrag\nbei der PVA; Ablehnung: Klage binnen\n3 Monaten ab Zustellung des Bescheids.", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.beruflicheRehabilitation", tooltip="Anspruch auf berufliche Reha, wenn die Voraussetzungen erfüllt sind. Antrag bei der PVA; Ablehnung: Klage binnen 3 Monaten ab Zustellung des Bescheids.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191772/NOR40191772.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-erm" [label="Kein Anspruch: Ermessen (Kasse nach\nBehandlung, PVA bei gesunkener\nArbeitskraft). Antrag mit ärztlicher\nBegründung; bei Ablehnung neu stellen.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.reha", tooltip="Kein Anspruch: Ermessen (Kasse nach Behandlung, PVA bei gesunkener Arbeitskraft). Antrag mit ärztlicher Begründung; bei Ablehnung neu stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-offen" [label="Offen: Stellen Sie den Antrag bei\nder Pensions- oder Unfallversicherung\n(sie leitet ihn weiter).", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.reha", tooltip="Offen: Stellen Sie den Antrag bei der Pensions- oder Unfallversicherung (sie leitet ihn weiter).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "kur" -> "w-kur" [label="ja"];
+  "kur" -> "unfall" [label="nein"];
+  "unfall" -> "w-unfall" [label="ja"];
+  "unfall" -> "besch" [label="nein"];
+  "besch" -> "w-med" [label="ja"];
+  "besch" -> "droht" [label="nein"];
+  "droht" -> "w-ber" [label="ja"];
+  "droht" -> "w-erm" [label="nein"];
+  "droht" -> "w-offen" [label="unklar"];
+  "besch" -> "w-offen" [label="unklar"];
+  "unfall" -> "w-offen" [label="unklar"];
+  "kur" -> "w-offen" [label="unklar"];
+}

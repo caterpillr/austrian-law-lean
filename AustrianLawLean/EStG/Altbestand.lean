@@ -4,9 +4,10 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Altbestand bei Wertpapieren und Fonds (§ 124b Z 185 EStG 1988, § 30 EStG alt)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 124b (`NOR40280839`),
-§ 27 (`NOR40278425`), § 31 (`NOR40137548`); historische Fassung von § 30 (Stand 31. Dezember 2011,
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 124b (`NOR40282710`),
+§ 27 (`NOR40282696`), § 31 (`NOR40137548`); historische Fassung von § 30 (Stand 31. Dezember 2011,
 `NOR40124303`; die geltende Fassung `NOR40279891` regelt nur noch Grundstücke).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 124b `NOR40280839`, § 27 `NOR40278425`.
 
 Zitate:
 * **§ 124b Z 185 lit a EStG** (gekürzt): „§ 27 Abs. 3 und 4 in der Fassung des Budgetbegleitgesetzes

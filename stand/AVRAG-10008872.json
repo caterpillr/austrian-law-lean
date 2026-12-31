@@ -191,6 +191,112 @@
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "notiz": "Inkrafttreten Abs 1 Z 32, 34, 57 (Stichtage)"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40268857",
+      "hash": "sha256:cb95dc4c807ade35ba902ffaf4959beea7f33940165b59b68621791bc084ef35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWiedereingliederung.lean",
+        "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40260836",
+      "hash": "sha256:88233d32cb7706871dfbd3bbd8308eda4238b18605cddc08da7f55427e368f3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWiedereingliederung.lean",
+        "AustrianLawLean/AVRAG/Kuendigungsschutz15.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40268858",
+      "hash": "sha256:a8674e22a2ce9047dd7295d2c053446271c79c4936fbaa0706c376ae93c05be9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Sterbebegleitung15a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40151314",
+      "hash": "sha256:2eb47918772b37b6afef3e29c09c0f71bda6d41e616167843e7aee52617d4d52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Familienhospiz14a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40255843",
+      "hash": "sha256:29517d1af3cf4547cf9d527793cf5fa308f445078cbd9513ea8ac571cf7d94d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Familienhospiz14a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40260835",
+      "hash": "sha256:7699b8b21ff79a43e82457b47aea108099148b0489dffe83089b7cda2d8d4c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Familienhospiz14a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40255844",
+      "hash": "sha256:59aabe270768dc87130010711dacb29c8505041b86967d11f5d374a13e7edc1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Pflegekarenz14c.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40255845",
+      "hash": "sha256:aac60d7cbf383f0f4dc62a5265f8a1f6902092e17985cde1aceb194396925370",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Pflegekarenz14c.lean"
+      ]
     }
   ],
   "judikatur": [

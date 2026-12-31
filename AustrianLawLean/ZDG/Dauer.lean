@@ -1,15 +1,18 @@
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Dauer und Altersgrenze des ordentlichen Zivildienstes (§ 1 Abs 5, § 7 ZDG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ZDG § 1 (`NOR40249159`), § 7
-(`NOR40263249`), § 21 (`NOR40221549`, Abs 3 Altersgrenze). Die künftige Fassung wurde für § 1 mit `--datum 2028-01-01` geprüft: unverändert.
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, mit BGBl. I Nr. 126/2026. ZDG § 1 (`NOR40282446`), § 7
+(`NOR40282451`), § 21 (`NOR40282457`, Abs 3 Altersgrenze). Zum Inkrafttreten (‚XX. XXXX. 202X‘, Lesart 29. Dezember 2026) siehe
+`ZDG.Verlaengerung`. Die Zahlen für einen Antritt vor dem 29. Dezember 2026 stammen aus der früheren Lektüre.
 
 Zitate:
 * **§ 1 Abs 5 Z 1 bis 3 ZDG** (so im RIS an Abs 5 angefügt): „1. Für Zivildienstpflichtige, die nach dem
   31. Dezember 2005 ihren Zivildienst antreten, dauert der ordentliche Zivildienst, sofern keine
-  Präsenzdienstzeit anzurechnen ist, neun Monate; 2. für Zivildienstpflichtige, die vor dem 1. Jänner
+  Präsenzdienstzeit anzurechnen ist, neun Monate“ (es folgt die Verlängerung durch Verordnung, siehe `ZDG.Verlaengerung`);
+  „2. für Zivildienstpflichtige, die vor dem 1. Jänner
   2006 ihren Zivildienst angetreten haben, dauert der ordentliche Zivildienst, sofern keine
   Präsenzdienstzeit anzurechnen ist, zwölf Monate; 3. Zivildienstpflichtige, deren Zivildienstpflicht
   durch die Zivildienstkommission oder Zivildienstoberkommission verfügt wurde, haben unbeschadet der
@@ -20,11 +23,11 @@ Zitate:
   erstreckt, sind verpflichtet, diesen Zivildienst noch zur Gänze zu leisten.“
 * **§ 7 Abs 2 ZDG:** „Zeiten des geleisteten Präsenzdienstes sind in den ordentlichen Zivildienst
   einzurechnen. Von Zivildienstpflichtigen, die bereits Präsenzdienst geleistet haben, ist jedoch ein
-  ordentlicher Zivildienst in der Dauer von mindestens vier Monaten zu leisten, von
+  ordentlicher Zivildienst in der Dauer von mindestens sechs Monaten zu leisten, von
   Zivildienstpflichtigen, die den Grundwehrdienst bereits vollständig geleistet haben, ist ein
-  ordentlicher Zivildienst zu leisten, der zwei Monate länger dauert, als sie noch Truppen- oder
+  ordentlicher Zivildienst zu leisten, der vier Monate länger dauert, als sie noch Truppen- oder
   Kaderübungen zu leisten hätten; in diesen Fällen ist ordentlicher Zivildienst auch nach Vollendung
-  des 35. Lebensjahres zu leisten.“
+  des 35. Lebensjahres zu leisten.“ Bis zum 28. Dezember 2026 stand dort „vier Monaten“ und „zwei Monate“.
 
 * **§ 21 Abs 3 ZDG:** „Die Pflicht, außerordentlichen Zivildienst zu leisten, erlischt mit der Vollendung des 50. Lebensjahres.“
 
@@ -43,17 +46,20 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 
   herangezogen werden, auch wenn der ordentliche mit 35 nicht mehr verlangt wird.
 * **Neun Monate, mit Präsenzdienst nie länger (`neun_monate_ohne_praesenzdienst`,
   `praesenzdienst_nie_laenger`).** Geleisteter Präsenzdienst kürzt den ordentlichen Zivildienst, aber
-  nicht unter vier Monate (`mindestens_vier_monate`).
+  nicht unter vier Monate (`mindestens_vier_monate`); bei Antritt ab dem 29. Dezember 2026
+  nicht unter sechs (`mindestens_sechs_monate_neu`).
 * **Nach vollständigem Grundwehrdienst zwei Monate mehr als die Restübungen
-  (`nach_gwd_restuebungen_plus_zwei`).** Das Modell nimmt dabei das Minimum von vier Monaten aus dem
-  vorangehenden Halbsatz mit (Annahme, siehe unten).
+  (`nach_gwd_restuebungen_plus_zwei`), bei Antritt ab dem 29. Dezember 2026 vier Monate mehr
+  (`nach_gwd_restuebungen_plus_vier_neu`).** Das Modell nimmt dabei das Minimum des vorangehenden Halbsatzes mit
+  (Annahme, siehe unten).
 * **Grenze von 35 Jahren (`ab_35_nur_nach_praesenzdienst`, Annahme 3):** Wer am Tag der Zuweisung das 35. Lebensjahr
   vollendet hat, ist nur dann noch zum ordentlichen Zivildienst verpflichtet, wenn er schon Präsenzdienst
   geleistet hat (ganz oder teilweise; **Lesart** aus Wortlaut, Plural „in diesen Fällen“ und Vorfassung, keine
   Rechtsprechung dazu). Ohne Zuweisung erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
 
 **Annahmen:** (1) Dauer in ganzen Monaten, Anrechnung in ganzen Monaten. (2) Wer den Grundwehrdienst
-vollständig geleistet hat, hat mindestens vier Monate zu leisten (`max 4 (Restübungen + 2)`): das
+vollständig geleistet hat, hat mindestens so lange zu leisten wie nach dem ersten Halbsatz
+(`max 4 (Restübungen + 2)`, ab dem 29. Dezember 2026 `max 6 (Restübungen + 4)`): das
 Gesetz nennt beide Halbsätze nebeneinander und sagt nichts über ihr Verhältnis. (3) Die Altersgrenze
 nach 35 Jahren gilt bei jedem bereits geleisteten Präsenzdienst („in diesen Fällen“), also auch bei nur
 teilweise geleistetem. Grund: Die Vorfassung des § 7 Abs 2 (Fassung vom 1. 1. 1996, `NOR12064605`)
@@ -79,6 +85,12 @@ Präsenzdienst. Fassungen von § 7 ZDG: die vom 1. 1. 1997 bis 31. 12. 2005 (NOR
 18. 7. 2024 (NOR40122076) haben in Abs 2 denselben Satz „in diesen Fällen ist ordentlicher Zivildienst auch nach
 Vollendung des 35. Lebensjahres zu leisten“ wie heute. Materialien zu späteren Novellen nicht gesondert gesucht.
 
+**Wem die neuen Mindestzeiten gelten (Lesart):** Die Novelle hat keine eigene Übergangsregel zu § 7 Abs 2. Das Modell
+richtet sich nach dem Tag des Antritts (`antritt`): ab dem 29. Dezember 2026 sechs und vier, davor vier und zwei. Ob ein
+schon zuvor zugewiesener, erst danach angetretener Dienst nach neuem Recht zu verlängern ist, ist damit nicht entschieden.
+Die Verlängerung um zwei Monate durch Verordnung (§ 1 Abs 5 Z 1 Halbsatz 2) rechnet `dauerMonateMitVerlaengerung`;
+`dauerMonate` rechnet ohne sie, solange keine Verordnung erlassen ist.
+
 ## Nicht modelliert
 
 * Unterbrechungen (§ 7 Abs 4), Dauer des außerordentlichen Zivildienstes und Einberufung dazu (§ 21; modelliert ist nur die Altersgrenze
@@ -91,7 +103,7 @@ Vollendung des 35. Lebensjahres zu leisten“ wie heute. Materialien zu spätere
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 5, § 7 ZDG, VwGH Ra 2024/11/0124 | `praesenzdienst_nie_laenger`, `mindestens_vier_monate`, `ab_35_nur_nach_praesenzdienst`
+-- Modultabelle: § 1 Abs 5, § 7 ZDG, VwGH Ra 2024/11/0124 | `praesenzdienst_nie_laenger`, `mindestens_sechs_monate_neu`, `ab_35_nur_nach_praesenzdienst`
 
 namespace AustrianLawLean.ZDG.Dauer
 
@@ -120,13 +132,29 @@ def grunddauer (d : Dienst) : Nat :=
   if d.verfuegtDurchKommission then 8
   else if 2006 ≤ d.antritt.jahr then 9 else 12
 
-/-- § 7 Abs 2: Dauer des ordentlichen Zivildienstes in Monaten. Ohne Präsenzdienst die Grunddauer. Mit
-    teilweise geleistetem Präsenzdienst die Grunddauer abzüglich des Präsenzdienstes, mindestens vier
-    Monate. Nach vollständigem Grundwehrdienst zwei Monate mehr als die Restübungen, mindestens vier. -/
+/-- § 7 Abs 2 Satz 2, Halbsatz 1: Mindestdauer mit Präsenzdienst, sechs Monate bei Antritt ab dem 29. Dezember 2026, davor vier. -/
+def mindestdauer (d : Dienst) : Nat := if Datum.lt d.antritt Verlaengerung.abNovelle2026 then 4 else 6
+
+/-- § 7 Abs 2 Satz 2, Halbsatz 2: Zuschlag auf die Restübungen nach vollständigem Grundwehrdienst, vier Monate bei Antritt ab dem
+    29. Dezember 2026, davor zwei. -/
+def zuschlagNachGwd (d : Dienst) : Nat := if Datum.lt d.antritt Verlaengerung.abNovelle2026 then 2 else 4
+
+/-- § 7 Abs 2: Dauer des ordentlichen Zivildienstes in Monaten (ohne Verlängerung nach § 1 Abs 5 Z 1). Ohne Präsenzdienst die
+    Grunddauer. Mit teilweise geleistetem Präsenzdienst die Grunddauer abzüglich des Präsenzdienstes, mindestens `mindestdauer`.
+    Nach vollständigem Grundwehrdienst `zuschlagNachGwd` Monate mehr als die Restübungen, mindestens `mindestdauer`. -/
 def dauerMonate (d : Dienst) : Nat :=
-  if d.gwdVollstaendig then max 4 (d.restuebungenMonate + 2)
+  if d.gwdVollstaendig then max (mindestdauer d) (d.restuebungenMonate + zuschlagNachGwd d)
   else if d.praesenzMonate = 0 then grunddauer d
-  else max 4 (grunddauer d - d.praesenzMonate)
+  else max (mindestdauer d) (grunddauer d - d.praesenzMonate)
+
+/-- § 1 Abs 5 Z 1 Halbsatz 2: Dauer mit einer durch Verordnung festgestellten Verlängerung um zwei Monate ab `verlaengerungAb`.
+    Sie steht in Z 1 (ohne anzurechnenden Präsenzdienst, nicht bei Verfügung durch die Kommission). Ist sie in Kraft und zugleich
+    Präsenzdienst anzurechnen, ist offen, ob die Anrechnung vom verlängerten Maß geschieht: `none`. -/
+def dauerMonateMitVerlaengerung (verlaengerungAb : Option Datum) (d : Dienst) : Option Nat :=
+  if !Verlaengerung.verlaengert verlaengerungAb d.antritt || d.verfuegtDurchKommission || d.antritt.jahr < 2006 then
+    some (dauerMonate d)
+  else if d.praesenzMonate = 0 && !d.gwdVollstaendig then some (dauerMonate d + 2)
+  else none
 
 /-- § 7 Abs 1 und 2 letzter Halbsatz: Ist der Zivildienstpflichtige am Tag der Zuweisung noch zum
     ordentlicher Zivildienst verpflichtet? Unter 35 Jahren ja, danach nur, wenn schon Präsenzdienst geleistet
@@ -145,17 +173,36 @@ theorem ausserordentlich_bis_50 :
     ausserordentlicheZivildienstPflicht ⟨1980, 5, 10⟩ ⟨2030, 5, 10⟩ = false := by decide
 
 /-- Beispiele: neun Monate heute, zwölf vor 2006, acht bei Verfügung der Kommission; mit drei Monaten
-    Präsenzdienst noch sechs; mit vollständigem Grundwehrdienst und zwei Monaten Restübungen vier. -/
+    Präsenzdienst noch sechs; mit vollständigem Grundwehrdienst und zwei Monaten Restübungen sechs. -/
 example :
     dauerMonate { antritt := ⟨2027, 1, 1⟩ } = 9 ∧
     dauerMonate { antritt := ⟨2005, 6, 1⟩ } = 12 ∧
     dauerMonate { antritt := ⟨2027, 1, 1⟩, verfuegtDurchKommission := true } = 8 ∧
     dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 3 } = 6 ∧
-    dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 8 } = 4 ∧
+    dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 8 } = 6 ∧
     dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 6, gwdVollstaendig := true,
-                  restuebungenMonate := 2 } = 4 ∧
+                  restuebungenMonate := 2 } = 6 ∧
     dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 6, gwdVollstaendig := true,
-                  restuebungenMonate := 5 } = 7 := by
+                  restuebungenMonate := 5 } = 9 := by
+  decide
+
+/-- Stichtag beidseitig (Lesart): am 28. Dezember 2026 gelten vier und zwei Monate, am 29. sechs und vier. -/
+example :
+    dauerMonate { antritt := ⟨2026, 12, 28⟩, praesenzMonate := 8 } = 4 ∧
+    dauerMonate { antritt := ⟨2026, 12, 29⟩, praesenzMonate := 8 } = 6 ∧
+    dauerMonate { antritt := ⟨2026, 12, 28⟩, gwdVollstaendig := true, restuebungenMonate := 5 } = 7 ∧
+    dauerMonate { antritt := ⟨2026, 12, 29⟩, gwdVollstaendig := true, restuebungenMonate := 5 } = 9 ∧
+    mindestdauer { antritt := ⟨2026, 12, 28⟩ } = 4 ∧ zuschlagNachGwd { antritt := ⟨2026, 12, 29⟩ } = 4 := by
+  decide
+
+/-- Verlängerung nach Verordnung: ohne Verordnung neun Monate, mit ihr elf ab dem Termin (beidseitig); mit Präsenzdienst offen. -/
+example :
+    dauerMonateMitVerlaengerung none { antritt := ⟨2029, 1, 1⟩ } = some 9 ∧
+    dauerMonateMitVerlaengerung (some ⟨2029, 1, 1⟩) { antritt := ⟨2028, 12, 31⟩ } = some 9 ∧
+    dauerMonateMitVerlaengerung (some ⟨2029, 1, 1⟩) { antritt := ⟨2029, 1, 1⟩ } = some 11 ∧
+    dauerMonateMitVerlaengerung (some ⟨2029, 1, 1⟩) { antritt := ⟨2029, 1, 1⟩, praesenzMonate := 3 } = none ∧
+    dauerMonateMitVerlaengerung (some ⟨2029, 1, 1⟩) { antritt := ⟨2029, 1, 1⟩, gwdVollstaendig := true } = none ∧
+    dauerMonateMitVerlaengerung (some ⟨2029, 1, 1⟩) { antritt := ⟨2029, 1, 1⟩, verfuegtDurchKommission := true } = some 8 := by
   decide
 
 /-- Befund: Ohne Präsenzdienst dauert der ordentliche Zivildienst bei Antritt nach dem 31. Dezember
@@ -169,11 +216,12 @@ theorem neun_monate_ohne_praesenzdienst (d : Dienst) (h1 : d.verfuegtDurchKommis
     ihn. -/
 theorem praesenzdienst_nie_laenger (d : Dienst) (h : d.gwdVollstaendig = false) :
     dauerMonate d ≤ dauerMonate { d with praesenzMonate := 0 } := by
-  have hb : 4 ≤ grunddauer d := by
+  have hb : 8 ≤ grunddauer d := by
     unfold grunddauer
     split
     · omega
     · split <;> omega
+  have hm : mindestdauer d ≤ 6 := by unfold mindestdauer; split <;> omega
   have h0 : dauerMonate { d with praesenzMonate := 0 } = grunddauer d := by
     simp only [dauerMonate, h, Bool.false_eq_true, ite_false, ite_true]
     rfl
@@ -186,6 +234,22 @@ theorem praesenzdienst_nie_laenger (d : Dienst) (h : d.gwdVollstaendig = false) 
 /-- Befund: Wer schon Präsenzdienst geleistet hat, leistet mindestens vier Monate Zivildienst. -/
 theorem mindestens_vier_monate (d : Dienst) (h : 0 < d.praesenzMonate ∨ d.gwdVollstaendig = true) :
     4 ≤ dauerMonate d := by
+  have hm : 4 ≤ mindestdauer d := by unfold mindestdauer; split <;> omega
+  unfold dauerMonate
+  split
+  · omega
+  · rename_i hg
+    split
+    · rename_i h0
+      rcases h with h | h
+      · omega
+      · exact absurd h hg
+    · omega
+
+/-- Befund: Bei Antritt ab dem 29. Dezember 2026 sind es mindestens sechs Monate. -/
+theorem mindestens_sechs_monate_neu (d : Dienst) (h : 0 < d.praesenzMonate ∨ d.gwdVollstaendig = true)
+    (ht : Datum.lt d.antritt Verlaengerung.abNovelle2026 = false) : 6 ≤ dauerMonate d := by
+  have hm : mindestdauer d = 6 := by simp [mindestdauer, ht]
   unfold dauerMonate
   split
   · omega
@@ -201,6 +265,14 @@ theorem mindestens_vier_monate (d : Dienst) (h : 0 < d.praesenzMonate ∨ d.gwdV
     die Restübungen. -/
 theorem nach_gwd_restuebungen_plus_zwei (d : Dienst) (h : d.gwdVollstaendig = true) :
     d.restuebungenMonate + 2 ≤ dauerMonate d := by
+  have hm : 2 ≤ zuschlagNachGwd d := by unfold zuschlagNachGwd; split <;> omega
+  simp only [dauerMonate, h, ite_true]
+  omega
+
+/-- Befund: Bei Antritt ab dem 29. Dezember 2026 mindestens vier Monate mehr. -/
+theorem nach_gwd_restuebungen_plus_vier_neu (d : Dienst) (h : d.gwdVollstaendig = true)
+    (ht : Datum.lt d.antritt Verlaengerung.abNovelle2026 = false) : d.restuebungenMonate + 4 ≤ dauerMonate d := by
+  have hm : zuschlagNachGwd d = 4 := by simp [zuschlagNachGwd, ht]
   simp only [dauerMonate, h, ite_true]
   omega
 
@@ -229,5 +301,11 @@ example :
     ordentlicherZivildienstPflicht ⟨1990, 5, 10⟩ ⟨2027, 1, 1⟩ (decide (0 < d.praesenzMonate)) = true ∧
     ordentlicherZivildienstPflicht ⟨1990, 5, 10⟩ ⟨2027, 1, 1⟩ d.gwdVollstaendig = false := by
   decide
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 1 } = 8 ∧
+    dauerMonateMitVerlaengerung (some ⟨2005, 1, 1⟩) { antritt := ⟨2005, 6, 1⟩ } = some 12 ∧
+    dauerMonateMitVerlaengerung (some ⟨2005, 1, 1⟩) { antritt := ⟨2006, 1, 1⟩ } = some 11 ∧
+    dauerMonateMitVerlaengerung none { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 1 } = some 8 := by decide
 
 end AustrianLawLean.ZDG.Dauer

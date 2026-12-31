@@ -1,0 +1,34 @@
+digraph "Zaun oder Mauer in Tirol" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zaun oder Mauer in Tirol"; labelloc=t; fontname="Helvetica";
+  "zn0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#dbe9f7"];
+  "zn1" [label="Hält es sicher keine Erde\nzurück (keine Stützmauer)?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Hält es sicher keine Erde zurück (keine Stützmauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn2" [label="Höhe höchstens 1,50 m?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Höhe höchstens 1,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn3" [label="Nicht zur Straße oder\nVerkehrsfläche hin?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Nicht zur Straße oder Verkehrsfläche hin?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn4" [label="Höhe höchstens 2 m?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Höhe höchstens 2 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn5" [label="Mauer höchstens 1 m, mit Zaun\ndarauf zusammen höchstens\n1,50 m?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Mauer höchstens 1 m, mit Zaun darauf zusammen höchstens 1,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn6" [label="Nicht gegenüber einer\nVerkehrsfläche?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Nicht gegenüber einer Verkehrsfläche?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn7" [label="Samt Zaun darauf höchstens\n2 m?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Samt Zaun darauf höchstens 2 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "zn-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-anz" [label="Bauanzeige. 2 Monate\nab vollständiger\nAnzeige warten. Früher\nnur mit ausdrücklicher\nZustimmung.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Bauanzeige. 2 Monate ab vollständiger Anzeige warten. Früher nur mit ausdrücklicher Zustimmung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen2" [label="Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Offen: Noch nicht beginnen. Erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn0" -> "zn1" [label="ja"];
+  "zn1" -> "zn2" [label="ja"];
+  "zn2" -> "zn3" [label="ja"];
+  "zn3" -> "zn-frei" [label="ja"];
+  "zn3" -> "zn-anz" [label="nein oder\nweiß nicht"];
+  "zn2" -> "zn4" [label="nein oder\nweiß nicht"];
+  "zn4" -> "zn-anz" [label="ja"];
+  "zn4" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn1" -> "zn5" [label="nein oder\nweiß nicht"];
+  "zn5" -> "zn6" [label="ja"];
+  "zn6" -> "zn-frei" [label="ja"];
+  "zn6" -> "zn-anz" [label="nein oder\nweiß nicht"];
+  "zn5" -> "zn7" [label="nein oder\nweiß nicht"];
+  "zn7" -> "zn-anz" [label="ja"];
+  "zn7" -> "zn-offen2" [label="nein oder\nweiß nicht"];
+  "zn0" -> "zn-offen" [label="nein oder\nweiß nicht"];
+}

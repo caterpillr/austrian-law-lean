@@ -1,0 +1,22 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001451",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg Grenzwerte 2024",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001451",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40027654",
+      "dateien": [
+        "AustrianLawLean/SbgBezGrenz/Beitragsgrenzen.lean"
+      ],
+      "ausser_kraft": "2024-12-31",
+      "notiz": "Grenzwerte 2024 (RIS: aufgehoben durch LGBl. Nr. 89/2024)"
+    }
+  ]
+}

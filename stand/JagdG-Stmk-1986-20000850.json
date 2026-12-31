@@ -106,6 +106,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/WildschadenLaender.lean",
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean",
         "AustrianLawLean/StmkJagdG/Wildschaden.lean"
       ],
       "historisch": [
@@ -236,7 +238,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkJagdG/Pacht.lean"
+        "AustrianLawLean/StmkJagdG/Pacht.lean",
+        "AustrianLawLean/StmkJagdG/Pachtbindung.lean"
       ]
     },
     {
@@ -250,7 +253,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkJagdG/Pacht.lean"
+        "AustrianLawLean/StmkJagdG/Pacht.lean",
+        "AustrianLawLean/StmkJagdG/Pachtbindung.lean"
+      ],
+      "historisch": [
+        "LST40018188"
       ]
     },
     {
@@ -292,7 +299,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkJagdG/Pacht.lean"
+        "AustrianLawLean/StmkJagdG/Pacht.lean",
+        "AustrianLawLean/StmkJagdG/Vorkehrungen.lean"
       ]
     },
     {
@@ -452,6 +460,102 @@
       "dateien": [
         "AustrianLawLean/StmkJagdG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LST40032050",
+      "hash": "sha256:d06dca13c8ee0d7a95c1291a06dd7e9680f8778655071737e986ab0ae3bdb5ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Vorkehrungen.lean"
+      ],
+      "historisch": [
+        "LST40018217"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LST40018219",
+      "hash": "sha256:811d80ad947f836635cbf740ab3da8041642e33af69038a78d9c51f252754830",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LST40036285",
+      "hash": "sha256:b26c2a96f8910a8f43b0fdf22401dfe4187840ef4d2746da92f8a3643769e090",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean"
+      ],
+      "historisch": [
+        "LST40018220"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LST40036286",
+      "hash": "sha256:d8a9826db73350d5e10c4d965585a0e0f31c724881fccceadf38b4240b6a7963",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean"
+      ],
+      "historisch": [
+        "LST40018221"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LST40018222",
+      "hash": "sha256:4a7894d2e92f7f10bd27df7749fc6056de0fa5aa7df19b21c1c74fa7568dae40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LST40032053",
+      "hash": "sha256:ddc03ae0fcbd1980ae029dcc2300b6902ac3e11347d6f0d73f04dc2ffb212c89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean"
+      ],
+      "historisch": [
+        "LST40018224"
+      ]
     }
   ],
   "judikatur": [
@@ -517,6 +621,38 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StmkJagdG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Vorkehrungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk §70",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Schadensverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pachtbindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pachtbindung.lean"
       ]
     }
   ]

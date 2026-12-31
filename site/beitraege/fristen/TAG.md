@@ -1,0 +1,2 @@
+## Arbeit
+* **Theater:** Wird ein befristeter Bühnenvertrag von mindestens einem Jahr nicht verlängert, muss das Theater dem Mitglied das schriftlich mitteilen. Die Mitteilung muss bis 31. Jänner des Jahres zugehen, in dem der Vertrag endet. Ein Kollektivvertrag kann einen früheren Tag vorsehen. Sonst gilt der Vertrag als um ein Jahr verlängert, außer das Mitglied widerspricht rechtzeitig ([§ 27 TAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123178/NOR40123178.html) · [Modell](AustrianLawLean/TAG/Kuendigung.lean)).

@@ -4,8 +4,9 @@ import AustrianLawLean.EStG.KryptoAbzug
 /-!
 # Verlustausgleich bei Wertpapieren (§ 27 Abs 8, § 93 Abs 6, § 97 Abs 2 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40278425`), § 93
-(`NOR40254915`), § 97 (`NOR40254919`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40282696`), § 93
+(`NOR40282706`), § 97 (`NOR40254919`).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 27 `NOR40278425`, § 93 `NOR40254915`.
 
 Zitate:
 * **§ 27 Abs 8 EStG:** „Der Verlustausgleich ist nur nach Maßgabe der folgenden Vorschriften zulässig:

@@ -284,6 +284,20 @@ details > summary { cursor: pointer; }
 .hinweis a { color: inherit; }
 .warnung { margin: 2rem 0; padding: .2rem 0 .2rem 1.1rem; border-left: 3px solid var(--offen); font: 1rem/1.5 var(--sans); }
 
+/* Stand und Hinweis einer Seite: eine leise Zeile statt eines Kastens, damit die Tabelle früher kommt */
+.hinweiszeile { margin: .6rem 0 1.2rem; color: var(--muted); font: .92rem/1.45 var(--sans); }
+.annahmen { color: var(--muted); font-size: .95rem; }
+
+/* Am Handy zählt jede Zeile über dem Inhalt: Rückweg, Titel, Inhaltsverzeichnis und Stand rücken zusammen */
+@media (max-width: 40rem) {
+  main { padding-top: 1rem; }
+  main > p.quelle:first-child { margin: 0 0 .4rem; }
+  h1 { margin-bottom: .7rem; }
+  .toc { margin-bottom: .7rem; }
+  .hinweiszeile { margin: .4rem 0 .9rem; font-size: .88rem; }
+  .hinweiszeile + h2, .toc + h2 { margin-top: 1.5rem; }
+}
+
 /* --- Startseite --- */
 .start h1 { font-size: clamp(2.1rem, 4.4vw, 2.95rem); line-height: 1.1; letter-spacing: -.025em; margin-top: 1rem; }
 .start main, .start footer { max-width: 68rem; }
@@ -338,6 +352,79 @@ details > summary { cursor: pointer; }
 .sitze circle { fill: var(--rule); transition: fill .15s; }
 .sitze circle.ja { fill: var(--ja); }
 .sitze circle.nein { fill: var(--nein); }
+/* Mandate der Nationalratswahl (web/src/scripts/rechner/wahl.ts): je Partei eine Farbe, ohne Bezug zu wirklichen Parteien */
+.wahl { --p0: light-dark(#0072b2, #56b4e9); --p1: light-dark(#d55e00, #ff8a3d); --p2: light-dark(#007a5a, #3fd0a4);
+  --p3: light-dark(#a8497c, #e79ec4); --p4: light-dark(#8a6d00, #f0e442); --p5: light-dark(#444a5c, #c9cbd6);
+  --p6: light-dark(#6b3fa0, #b79cf0); --p7: light-dark(#8c2f2f, #ff9a9a); }
+.wahl .p0 { --farbe: var(--p0); } .wahl .p1 { --farbe: var(--p1); } .wahl .p2 { --farbe: var(--p2); } .wahl .p3 { --farbe: var(--p3); }
+.wahl .p4 { --farbe: var(--p4); } .wahl .p5 { --farbe: var(--p5); } .wahl .p6 { --farbe: var(--p6); } .wahl .p7 { --farbe: var(--p7); }
+.wahl .sitze circle { fill: var(--farbe, var(--rule)); }
+.wahl .sitze .los circle { fill: none; stroke: var(--fg); stroke-width: 1.2; }
+.wahl .sitze .kern { display: none; } .wahl .sitze .grund .kern { display: inline; fill: var(--bg); }
+.wahl .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.2rem; margin: .5rem 0 0; font: .95rem/1.4 var(--sans); color: var(--muted); }
+.wahl .legende span { display: inline-flex; align-items: center; gap: .4rem; }
+.wahl .legende i { width: .85rem; height: .85rem; box-sizing: border-box; border-radius: 50%; background: var(--muted); }
+.wahl .legende .los { background: none; border: 1.5px solid var(--fg); }
+.wahl .legende .grund, .wahl .streifen .grund { background: radial-gradient(circle, var(--bg) 0 38%, var(--farbe, var(--muted)) 42%); }
+.wahl .ergebnis { min-height: 4.6em; }
+.parteien { margin: .6rem 0; padding: 0; list-style: none; font: 1rem/1.3 var(--sans); }
+.parteien li { display: grid; grid-template-columns: minmax(5.5rem, 1.1fr) minmax(0, 1.3fr) 4.4rem 2.8rem; gap: 0 .6rem; align-items: center; margin: 0;
+  padding: .35rem 0 .3rem; border-top: 1px solid var(--rule); }
+.parteien .name { display: flex; align-items: center; gap: .45rem; min-width: 0; min-height: 2rem; padding: 0; font: 600 1rem var(--sans); text-align: left;
+  color: var(--fg); background: none; border: 0; }
+.parteien .name::before { content: ""; flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: var(--farbe); }
+.parteien .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parteien .name svg { flex: none; width: .85rem; fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.parteien button.name { cursor: pointer; } .parteien button.name:hover span { text-decoration: underline; } .parteien button.name:hover svg { stroke: var(--accent); }
+.parteien .stimmen, .parteien .prozent { color: var(--muted); font-size: .92rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.parteien [hidden] { display: none; }
+.parteien output { font-size: 1.35rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--farbe); }
+.parteien .draussen output { color: var(--muted); }
+.parteien .chip { justify-self: end; white-space: nowrap; padding: .2rem .65rem; font: 600 .88rem/1.4 var(--sans); color: var(--accent); background: none; border: 1px solid var(--accent);
+  border-radius: 999px; cursor: pointer; }
+.parteien .chip[aria-pressed=true] { color: var(--bg); background: var(--accent); }
+.parteien .chip[aria-pressed=true]::before { content: "✓ "; }
+.parteien { container-type: inline-size; }
+@container (max-width: 25rem) {
+  .parteien li { grid-template-columns: minmax(0, 1fr) auto 3.6rem 2.2rem; gap: 0 .4rem; }
+  .parteien .stimmen span, .parteien .name svg { display: none; }
+  .parteien .name span { text-decoration: underline dotted; text-underline-offset: .2em; }
+  .parteien .chip { padding: .2rem .5rem; font-size: .82rem; } .parteien .chip[aria-pressed=true]::before { content: none; }
+}
+.parteien .schiene { position: relative; grid-column: 1 / -1; display: block; }
+.parteien input { display: block; width: 100%; height: 1.7rem; margin: 0; accent-color: var(--farbe); cursor: pointer; }
+/* die Vier-Prozent-Hürde: --h ist der Anteil an der Skala; 8px ist der halbe Knopf des Reglers */
+.parteien .schiene i { position: absolute; top: 0; bottom: 0; left: calc(8px + (100% - 16px) * var(--h, 0)); width: 2px; margin-left: -1px; background: var(--fg); opacity: .7; pointer-events: none; }
+.wahl .knoepfe, .eingabe .knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .7rem 0; font: .95rem var(--sans); }
+.wahl:not(.laeuft, .land) .knoepfe button { display: none; } .wahl:not(.laeuft) .vorlagen { display: none; }
+:is(.wahl, .eingabe) .knoepfe button { min-height: 2.3rem; padding: .3rem .8rem; font: 600 .95rem var(--sans); color: var(--accent); background: none;
+  border: 1px solid var(--accent); border-radius: 4px; cursor: pointer; }
+.wahl .knoepfe button:disabled { opacity: .45; cursor: default; }
+.wahl .knoepfe a { margin-left: .3rem; }
+#wahl .probe li { grid-template-columns: 1.1rem 13.5rem 1fr; } #wahl .beispiel { border-color: var(--accent); }
+.wahl.breit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0 2rem; align-items: start; margin: 1.5rem 0; padding: 1.3rem; background: var(--code-bg); border-radius: 8px; }
+.wahl.breit .bild { position: sticky; top: calc(var(--kopf) + 1rem); }
+.wahl.land { margin: 1.5rem 0; padding: 1.3rem; background: var(--code-bg); border-radius: 8px; font-family: var(--sans); }
+.wahl .mandate-zahl { display: block; font: 600 1rem var(--sans); } .wahl .mandate-zahl output { font-size: 1.35rem; font-weight: 700; }
+.wahl .mandate-zahl input { display: block; width: 100%; height: 1.7rem; margin: 0; accent-color: var(--accent); }
+.wahl .streifen { display: flex; flex-wrap: wrap; gap: .3rem; margin: .7rem 0; }
+.wahl .streifen i { width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--farbe, var(--rule)); }
+.wahl .kreise { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 0 2rem; } .wahl .kreise h4 { margin: 1rem 0 0; }
+.eingabe { width: min(27rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); box-sizing: border-box; padding: 1.3rem; overflow: auto; font: 1rem/1.4 var(--sans); color: var(--fg);
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 1rem 3rem rgb(0 0 0 / .3); }
+.eingabe::backdrop { background: rgb(0 0 0 / .45); }
+.eingabe h3 { margin: 0 0 .8rem; font-size: 1.25rem; }
+.eingabe label { display: block; margin-top: .8rem; font-weight: 600; }
+.eingabe label input[type=text] { display: block; width: 100%; box-sizing: border-box; min-height: 2.6rem; margin-top: .2rem; padding: 0 .6rem; font: 1.05rem var(--sans); color: var(--fg);
+  background: var(--bg); border: 1px solid var(--muted); border-radius: 4px; }
+.eingabe input[aria-invalid=true] { border-color: var(--nein); outline: 1px solid var(--nein); }
+.eingabe input[type=checkbox] { accent-color: var(--accent); }
+.eingabe small { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+.eingabe .fehler { margin: .8rem 0 0; color: var(--nein); font-weight: 600; } .eingabe .fehler:empty { display: none; }
+.eingabe .knoepfe { position: sticky; bottom: -1.3rem; justify-content: flex-end; margin: .6rem -1.3rem -1.3rem; padding: .8rem 1.3rem 1.1rem; background: var(--bg); }
+@media (max-width: 26rem) { .eingabe .knoepfe button { padding-inline: .55rem; font-size: .9rem; } }
+.eingabe .knoepfe .haupt { color: var(--bg); background: var(--accent); }
+.eingabe .knoepfe .weg { margin-right: auto; color: var(--nein); border-color: var(--nein); }
 .bogen svg { display: block; width: 100%; max-width: 25rem; margin: 0 auto; overflow: visible; }
 .bogen path { fill: var(--rule); transition: fill .15s; }
 .bogen path.ja { fill: var(--ja); } .bogen path.nein { fill: var(--nein); }
@@ -419,8 +506,8 @@ details > summary { cursor: pointer; }
 .wege .kompakt .abschnitte > div { break-inside: avoid; padding-bottom: .9rem; }
 .wege .kompakt h3 { margin-top: 0; }
 .wege .kompakt li { display: block; padding: .35rem 0; }
-@media (max-width: 52rem) { .abstimmung { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; margin-inline: -.35rem; } }
-@media (max-width: 40rem) { .reiter button { flex: 1; padding-inline: .5rem; font-size: 1rem; text-align: center; } .reiter span { display: none; } }
+@media (max-width: 52rem) { .wahl.breit { grid-template-columns: minmax(0, 1fr); } .wahl.breit .bild { position: static; } .abstimmung { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; margin-inline: -.35rem; } }
+@media (max-width: 40rem) { .reiter { gap: 0; } .reiter button { flex: 1 1 auto; padding-inline: .3rem; font-size: 1rem; text-align: center; } }
 @media (max-width: 30rem) { .abzug legend { float: none; margin-bottom: .2rem; } .abzug fieldset label { min-width: 2.7rem; padding: .4rem 0; } }
 @media (max-width: 30rem) { .wege li { grid-template-columns: 1fr; } .probe li { grid-template-columns: 1.1rem 1fr; } .probe li span { grid-column: 2; margin-top: -.4rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -555,6 +642,7 @@ table.richtlinien td code { white-space: nowrap; }
 /* Seiten „Gesetze“ (tools/gesetze_seite.py): Anteilsbalken, Gliederung, Tabellen der Paragraphen */
 .balken { display: block; height: 0.55rem; background: var(--rule); border-radius: 3px; overflow: hidden; margin: 0.35rem 0; max-width: 28rem; }
 .balken i { display: block; height: 100%; min-width: 2px; }
+td .balken.wachstum { width: 10rem; max-width: 100%; margin: 0; }
 p.gz .balken { display: inline-block; width: 12rem; vertical-align: middle; margin: 0 0.4rem 0 0; }
 /* Gliederung eines Gesetzes: links die Hierarchie (eingerückt nach `--t`), rechts Zahl und ein schmaler Fortschrittsbalken */
 .gl { display: grid; grid-template-columns: minmax(0, 1fr) auto 5.5rem; align-items: center; column-gap: .9rem;
@@ -772,3 +860,14 @@ table.koerperschaften .code-links { font-size: 0.85em; margin-top: 0.25rem; }
 /* Verträge mit anderen Ländern (tools/laendervertraege.py) */
 table.vertraege-thema td { font-size: .9rem; min-width: 8rem; }
 table.vertraege-thema td:first-child { min-width: 6rem; }
+
+/* Ein Suchfeld für alle Tabellen einer Seite (web/src/scripts/tabellensuche.ts) */
+.tabellensuche { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: flex-end; margin: 1.2rem 0; }
+.tabellensuche:empty { display: none; }
+.tabellensuche label { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; color: var(--muted); }
+.tabellensuche label:first-child { flex: 1 1 16rem; }
+.tabellensuche input, .tabellensuche select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule);
+  border-radius: 6px; padding: .4rem .6rem; min-height: 2.6rem; }
+.tabellensuche p { flex-basis: 100%; margin: 0; }
+.tabellensuche p:empty { min-height: 0; }
+.suche-weg { display: none !important; }

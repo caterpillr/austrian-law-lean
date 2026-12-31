@@ -1,0 +1,79 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001169",
+  "indizes": [
+    "13 Schul- und Erziehungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40021145",
+      "hash": "sha256:97c24b69c87cd4ac818a17a36a8eae849de7c0cb39d239913e37681b788b0ebd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40021146",
+      "hash": "sha256:f212daa0d17354c196f8f66ba8be1d7964062dde0798d59161406cdcb1044fab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40021148",
+      "hash": "sha256:2d2a5163ee8504c3ac91d902f9259199e3ad0a0f2e3115f540db3329d0df91ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40021149",
+      "hash": "sha256:aad9ed4f261637706cbb52dd9c39433dbcb88d44051d8c377d8840dd20cc121a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "LSB40021251",
+      "hash": "sha256:817ecc629687b44cad65d2352629a47206f27cff5c1f8490ea9312da43780821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
+    }
+  ]
+}

@@ -31,6 +31,14 @@ Zitate (Wortlaut aus dem RIS-Text):
 **Lesart:** Die Vorankündigungsfristen des § 24 sind zurückgerechnet (`rueckwaertsRechtzeitig` aus
 `SbgFischG.Bewirtschaftung`); an freien Tagen ist offen, ob sie auf den Werktag davor rücken.
 
+## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
+
+§ 24 (`LSB40032293`): Von Notabfischungen ist der Verband spätestens am selben Tag statt am Vortag zu informieren
+(`spaetestensAmTagSelbst`; `spaetestensAmVortag` ist die alte Regel und gibt ab 2027 `none`). Der konsolidierte RIS-Text
+lässt den neu gefassten letzten Satz des Abs 6 aus; das Modell folgt der Kundmachung. § 23 (`LSB40032292`) Abs 3 Z 1 lit d
+nennt nun ‚Krustentiere (decapoden Krebse)‘: keine Änderung der Rechnung. Ein Maßnahmengebiet nach § 21a kann von §§ 23
+und 24 abweichen (nicht gerechnet).
+
 ## Geltungsbeginn
 
 Die modellierten Fassungen gelten seit 24. März 2020 (`inkraft`). Frühere Fassungen sind nicht gelesen: `none`.
@@ -64,6 +72,7 @@ namespace AustrianLawLean.SbgFischG.Verbote
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.SbgFischG (novelle2027)
 open AustrianLawLean.SbgFischG.Bewirtschaftung (rueckwaertsRechtzeitig)
 
 /-- Ab diesem Tag gelten die modellierten Fassungen. -/
@@ -214,9 +223,24 @@ theorem mitteilungspflicht_grenze :
 def eineWocheVoraus (mitteilung befischung : Datum) : Option Wertung :=
   abGeltung befischung (rueckwaertsRechtzeitig befischung 7 mitteilung)
 
-/-- § 24 Abs 6 zweiter Fall (Vermeidung ernster Schäden durch den Bewirtschafter): spätestens am Vortag. -/
+/-- § 24 Abs 6 zweiter Fall (Vermeidung ernster Schäden durch den Bewirtschafter), Fassung bis 31. Dezember 2026:
+spätestens am Vortag. Für Befischungen ab 2027 `none` (siehe `spaetestensAmTagSelbst`). -/
 def spaetestensAmVortag (mitteilung befischung : Datum) : Option Wertung :=
-  abGeltung befischung (rueckwaertsRechtzeitig befischung 1 mitteilung)
+  if Datum.lt befischung novelle2027 then abGeltung befischung (rueckwaertsRechtzeitig befischung 1 mitteilung) else none
+
+/-- § 24 Abs 6 zweiter Fall in der Fassung LGBl. Nr. 133/2026 (Z 14.3), ab 1. Jänner 2027: ‚spätestens am selben Tag der
+Notabfischung‘. Der Tag ist ein fester Termin, das Modell verschiebt ihn nicht. Der konsolidierte RIS-Text von § 24
+(`LSB40032293`, abgerufen am 31. Dezember 2026) enthält den neu gefassten Satz nicht; maßgeblich ist die Kundmachung. -/
+def spaetestensAmTagSelbst (mitteilung befischung : Datum) : Option Wertung :=
+  if Datum.lt befischung novelle2027 then none else some (Wertung.ofBool (Datum.le mitteilung befischung))
+
+/-- Am Tag der Notabfischung genügt ab 2027, was 2026 zu spät war. -/
+theorem sbg_fisch_selber_tag :
+    spaetestensAmTagSelbst ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ = some ja ∧
+    spaetestensAmTagSelbst ⟨2027, 6, 8⟩ ⟨2027, 6, 7⟩ = some nein ∧
+    spaetestensAmTagSelbst ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = none ∧
+    spaetestensAmVortag ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = some nein ∧
+    spaetestensAmVortag ⟨2027, 6, 1⟩ ⟨2027, 6, 7⟩ = none := by decide +kernel
 
 theorem sbg_fisch_mitteilung_grenzen :
     eineWocheVoraus ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = some ja ∧ eineWocheVoraus ⟨2026, 6, 2⟩ ⟨2026, 6, 8⟩ = some nein ∧

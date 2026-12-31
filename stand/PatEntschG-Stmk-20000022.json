@@ -1,0 +1,66 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000022",
+  "indizes": [
+    "9445 Patientenrechte, Patientenvertretung"
+  ],
+  "normen": [
+    {
+      "kurz": "PatEntschG Stmk",
+      "gesetzesnummer": "20000022",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40020014",
+      "hash": "sha256:f17b13fdbea36718e2993810a1bf726ff53c7784364aa1c29267d40b71b5fd02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Stmk",
+      "gesetzesnummer": "20000022",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40020016",
+      "hash": "sha256:d653e340cf7b101d184a8a1bbad9d177dbf203ef27558f72122b0c187dfe8c47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Stmk",
+      "gesetzesnummer": "20000022",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40035732",
+      "hash": "sha256:386510682a2a5443dcfed92f932d94302700cac3dcb14be05479299096841339",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkPatEG/Entschaedigung.lean"
+      ],
+      "notiz": "Geltungsbeginn, nur gelesen"
+    },
+    {
+      "kurz": "PatEntschG Stmk",
+      "gesetzesnummer": "20000022",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40022818",
+      "hash": "sha256:da79c31808e6ba86846082cf834aec10251f6d5c9413512639485c8fc7153c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkPatEG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000802",
+  "indizes": [
+    "5301 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "KuKuFöG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000802",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40035735",
+      "historisch": [
+        "LST40020678"
+      ],
+      "hash": "sha256:a0905296d9b0cd7393ad8ccc8b22e8285d831e438f849de2665d3b46ec6621ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkKuKuFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "KuKuFöG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000802",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40020679",
+      "hash": "sha256:551c8c76bc8f5f8cb97af3d8b5b2d8c4bfdd211529d7235fbdfef69c2174f840",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkKuKuFG/Foerderung.lean"
+      ]
+    }
+  ]
+}

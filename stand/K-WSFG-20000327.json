@@ -1,0 +1,107 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000327",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020223",
+      "hash": "sha256:adc89c4387e07d25687a55feee4cbf4f17866e46c5a61fbafd720733d96075c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40020225",
+      "hash": "sha256:a598657f49d8cbf542f11b7ca4049c60603d61830bf6e5b85ad2240babed33eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40012367",
+      "hash": "sha256:954a1d044b736de8c13621e325b16f755ca8709c49a74412ce1b83db27f1c2c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40012370",
+      "hash": "sha256:032c21c66674aca5c947ff7fde168b93978cecc5eb73afd733024dcbe0763066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40012375",
+      "hash": "sha256:63c0afef981a34eceadd1117d0ded74ea7a6d2ceafb295d6a3049ec1ae645964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40012381",
+      "hash": "sha256:4e4b84973c27bbf13f2824a4fa79ac70e96d147f1954bca8f1b29084fe34f993",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40020224",
+      "hash": "sha256:a2bfaa35e6d78ece473c55f2e8a6c0269ab8031ba607ac2981b12bce86fb801b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
+    }
+  ]
+}

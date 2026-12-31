@@ -1,0 +1,20 @@
+digraph "Trennung: Was ist jetzt wichtig?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Trennung: Was ist jetzt wichtig?"; labelloc=t; fontname="Helvetica";
+  "gew" [label="Bedroht, verletzt,\nverfolgt oder\nseelisch gequält?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Bedroht, verletzt, verfolgt oder seelisch gequält?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233896/NOR40233896.html", fillcolor="#dbe9f7"];
+  "art" [label="Verheiratet,\nverpartnert oder\nnur zusammen?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Verheiratet, verpartnert oder nur zusammen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024794/NOR12024794.html", fillcolor="#f2f2f2"];
+  "s-gewalt" [label="Polizei 133. Beim\nGericht einstweilige\nVerfügung. Fristen\nlaufen weiter: dann\nab Frage 2.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Polizei 133. Beim Gericht einstweilige Verfügung. Fristen laufen weiter: dann ab Frage 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233896/NOR40233896.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-ehe" [label="Weiter mit\nBild 2.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024794/NOR12024794.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-part" [label="Eigene Regeln, oft\nähnlich. Urteil oder\nBeschluss: Frist läuft.\nTeilen: 1 Jahr ab\nRechtskraft.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Eigene Regeln, oft ähnlich. Urteil oder Beschluss: Frist läuft. Teilen: 1 Jahr ab Rechtskraft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40112739/NOR40112739.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-ohne" [label="Keine Aufteilung wie\nin der Ehe. Große\nZahlungen für Haus\noder Wohnung kann man\nmanchmal zurück-\nverlangen: bald\nberaten.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Keine Aufteilung wie in der Ehe. Große Zahlungen für Haus oder Wohnung kann man manchmal zurück- verlangen: bald beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024822/NOR12024822.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-offen" [label="Offen: beraten\nlassen, nichts\nunterschreiben.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Offen: beraten lassen, nichts unterschreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#d0d0d0", peripheries=2];
+  "gew" -> "s-gewalt" [label="ja"];
+  "gew" -> "art" [label="nein"];
+  "art" -> "s-ehe" [label="verheiratet"];
+  "art" -> "s-part" [label="eingetragene\nPartnerschaft"];
+  "art" -> "s-ohne" [label="weder noch"];
+  "art" -> "s-offen" [label="weiß nicht"];
+  "gew" -> "s-gewalt" [label="unklar"];
+}

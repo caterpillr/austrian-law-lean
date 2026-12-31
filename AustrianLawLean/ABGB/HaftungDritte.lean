@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Haftung für Gehilfen, Gebäude, Wege und Tiere (ABGB §§ 1313a, 1315, 1319, 1319a, 1320)
@@ -59,6 +60,12 @@ Abgefragt: `ris.py judikatur "ABGB §1320" --gericht Justiz` (OGH, zahlreiche Re
   Parameter. Die Einstufung von Tierschaden-Fällen unter § 1320 Abs 1 Satz 1 oder Satz 2 ist nicht
   modelliert.
 
+* **OGH RS0009113** (nur Rechtssatz, ständig, zuletzt 2025): Die juristische Person hafte für das Verschulden der Personen,
+  »die in ihrer Organisation eine leitende Stellung innehaben und dabei mit eigenverantwortlicher Entscheidungsbefugnis
+  ausgestattet sind«. Im Volltext gelesen die Stellen in OGH 4 Ob 208/23a (Zurechnung bejaht für den abfallrechtlichen
+  Geschäftsführer) und 7 Ob 24/25t (ein Skipper ohne leitende Stellung wurde nicht zugerechnet), abgefragt am
+  30. Dezember 2026.
+
 ## Befunde
 
 * **Der Tierhalter muss sich entlasten (`halter_ohne_beweis_haftet`):** Bleibt offen, ob der Halter
@@ -107,6 +114,19 @@ inductive Haftung where
   deriving DecidableEq, Repr
 
 /-! ## Gehilfen (§§ 1313a, 1315) -/
+
+/-- Repräsentantenhaftung (OGH RS0009113): Eine juristische Person haftet für das Verschulden einer Person in leitender
+    Stellung mit eigenverantwortlicher Entscheidungsbefugnis wie für eigenes. Alle drei Merkmale sind Wertungen. -/
+def repraesentantenHaftung (juristischePerson leitendeStellung eigeneEntscheidung : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und juristischePerson (Grundlagen.Wertung.Wertung.und leitendeStellung eigeneEntscheidung)
+
+/-- Repräsentantenhaftung nur, wenn alle drei Merkmale feststehen; fehlt eines, nicht; ist eines offen und keines verneint, offen. -/
+example :
+    repraesentantenHaftung .ja .ja .ja = .ja ∧ repraesentantenHaftung .nein .ja .ja = .nein ∧
+    repraesentantenHaftung .ja .nein .ja = .nein ∧ repraesentantenHaftung .ja .ja .nein = .nein ∧
+    repraesentantenHaftung .offen .ja .ja = .offen := by
+  decide
 
 /-- § 1313a: Wer einem anderen zu einer Leistung verpflichtet ist, haftet für das Verschulden seines
     gesetzlichen Vertreters und der Erfüllungsgehilfen wie für eigenes. `verpflichtet`: es besteht

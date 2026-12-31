@@ -1,0 +1,52 @@
+{
+  "gesetzesnummer": "10002119",
+  "indizes": [
+    "20/12 Urkunden"
+  ],
+  "normen": [
+    {
+      "kurz": "ApostilleG",
+      "gesetzesnummer": "10002119",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192243",
+      "hash": "sha256:ae1e972f1dca385687c3011144bb80263aecdfcdae71f783e3b073d21c6814fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ApostilleG/Ausstellung.lean"
+      ],
+      "historisch": [
+        "NOR12027810"
+      ],
+      "notiz": "Zuständigkeit ab 1. 7. 2017 (§ 6 Abs 2); frühere Fassung bis 30. 6. 2017 nicht modelliert"
+    },
+    {
+      "kurz": "ApostilleG",
+      "gesetzesnummer": "10002119",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40192244",
+      "hash": "sha256:4a87837286d345d46b065728db8eba6956babd4bc6de05149eff28a6f4a9cdc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ApostilleG/Ausstellung.lean"
+      ]
+    },
+    {
+      "kurz": "ApostilleG",
+      "gesetzesnummer": "10002119",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40192245",
+      "hash": "sha256:89a8c05c4dab7c82e9b1fccc8ca41822d311351a339c1810d16ba358c3157997",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ApostilleG/Ausstellung.lean"
+      ],
+      "notiz": "Abs 2: Inkrafttreten der §§ 3 und 4 mit 1. 7. 2017"
+    }
+  ]
+}

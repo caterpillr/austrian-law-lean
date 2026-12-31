@@ -2,11 +2,11 @@ import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
-# Berichtigung und Ergänzung des Urteils (§§ 419, 423, 424 ZPO)
+# Berichtigung und Ergänzung des Urteils (§§ 419, 420, 421 ZPO, früher §§ 423, 424)
 
-Das Modul erfasst die Berichtigung des Urteils (§ 419: Schreib- und Rechnungsfehler, offenbare Unrichtigkeiten, Abweichungen der Ausfertigung, übergangene Angaben, ohne Frist und ohne Verhandlung, mit der Behandlung der Urschrift) und die Ergänzung des Urteils (§ 423: übergangener Anspruch oder Kostenpunkt, Antragsfrist von vierzehn Tagen nach Zustellung, Verhandlung, Form der Entscheidung) mit der Wirkung auf die Rechtsmittelfristen (§ 424). Ob eine Unrichtigkeit offenbar ist, ist eine Wertung der Eingabe; die Antragsfrist ist eine Parteifrist (§ 126 Abs 2 ZPO).
+Das Modul erfasst die Berichtigung des Urteils (§ 419: Schreib- und Rechnungsfehler, offenbare Unrichtigkeiten, Abweichungen der Ausfertigung, übergangene Angaben, ohne Frist und ohne Verhandlung, mit der Behandlung der Urschrift) und die Ergänzung des Urteils (§ 420, bis 23. Dezember 2026 § 423: übergangener Anspruch oder Kostenpunkt, Antragsfrist von vierzehn Tagen nach Zustellung, Verhandlung, Form der Entscheidung) mit der Wirkung auf die Rechtsmittelfristen (§ 421, früher § 424). Ob eine Unrichtigkeit offenbar ist, ist eine Wertung der Eingabe; die Antragsfrist ist eine Parteifrist (§ 126 Abs 2 ZPO).
 
-Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 419 (`NOR40243671`), § 423 (`NOR12020561`), § 424 (`NOR12020562`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 419 (`NOR40243671`), § 420 (`NOR40283026`), § 421 (`NOR40283027`). Seit 24. Dezember 2026 (BGBl. I Nr. 110/2026) tragen die bisherigen §§ 423 und 424 die Bezeichnungen §§ 420 und 421; der Wortlaut ist unverändert, die neuen Nummern gelten in allen Verfahren (§ 636 Abs 8). Die Rechtssätze zu § 423 und § 424 meinen diese Bestimmungen.
 
 Zitate:
 * **§ 419 ZPO:**
@@ -18,20 +18,20 @@ Zitate:
   * § 419 Abs 4 Satz 2: „Ist dies unmöglich oder untunlich, so kann auch eine berichtigte Urschrift des Urteiles hergestellt werden.“
   * § 419 Abs 4 Satz 3: „Den Parteien ist eine Ausfertigung der berichtigten Urschrift zuzustellen.“
   * § 419 Abs 4 Satz 4: „Soweit eine Abforderung der Ausfertigungen möglich und tunlich ist, ist die Berichtigung in den dazu abgeforderten Ausfertigungen ersichtlich zu machen.“
-* **§ 423 ZPO:**
-  * § 423 Abs 1: „Wenn in dem Urtheile ein Anspruch, über welchen zu entscheiden war, übergangen, oder wenn in einem Urtheile über die von einer Partei begehrte Erstattung der Processkosten nicht oder nur unvollständig erkannt wurde, ist das Urtheil durch eine nachträgliche Entscheidung zu ergänzen (Ergänzungsurtheil).“
-  * § 423 Abs 2: „Der Antrag auf Ergänzung ist bei dem Prozeßgericht binnen vierzehn Tagen nach Zustellung des Urteils anzubringen.“
-  * § 423 Abs 3 Satz 1: „Das Gericht entscheidet nach vorhergehender mündlicher Verhandlung, wenn es eine solche für notwendig hält.“
-  * § 423 Abs 3 Satz 2: „Diese Verhandlung ist auf den nicht erledigten Theil des Rechtsstreites zu beschränken.“
-  * § 423 Abs 3 Satz 3: „Die Abweisung des Antrages auf Ergänzung erfolgt mittels Beschluss.“
-* **§ 424 ZPO:**
-  * § 424: „Die Verhandlung über die Ergänzung des Urteiles hat auf den Lauf der Rechtsmittelfristen keinen Einfluß.“
+* **§ 420 ZPO:**
+  * § 420 Abs 1: „Wenn in dem Urtheile ein Anspruch, über welchen zu entscheiden war, übergangen, oder wenn in einem Urtheile über die von einer Partei begehrte Erstattung der Processkosten nicht oder nur unvollständig erkannt wurde, ist das Urtheil durch eine nachträgliche Entscheidung zu ergänzen (Ergänzungsurtheil).“
+  * § 420 Abs 2: „Der Antrag auf Ergänzung ist bei dem Prozeßgericht binnen vierzehn Tagen nach Zustellung des Urteils anzubringen.“
+  * § 420 Abs 3 Satz 1: „Das Gericht entscheidet nach vorhergehender mündlicher Verhandlung, wenn es eine solche für notwendig hält.“
+  * § 420 Abs 3 Satz 2: „Diese Verhandlung ist auf den nicht erledigten Theil des Rechtsstreites zu beschränken.“
+  * § 420 Abs 3 Satz 3: „Die Abweisung des Antrages auf Ergänzung erfolgt mittels Beschluss.“
+* **§ 421 ZPO:**
+  * § 421: „Die Verhandlung über die Ergänzung des Urteiles hat auf den Lauf der Rechtsmittelfristen keinen Einfluß.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 419 (135 Treffer), § 423 (46 Treffer), § 424 (3 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
+Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 419 (135 Treffer), § 423 (heute § 420; 46 Treffer), § 424 (heute § 421; 3 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 419, OGH **RS0041362** (`ECLI:AT:OGH0002:1953:RS0041362`, 1Ob748/53; 7Ob114/57; 5Ob316/62; 7Ob382/65 (7Ob383/65); 6Ob99/66; 8Ob89/66 (8Ob90/66); 4Ob306/78; 4Ob358/83 (4Ob359/83-4Ob365/83); 8Ob35/85; 7Ob670/87; 8Ob621/87; 2Ob131/88; 7Ob570/92 (7Ob571/92; 7Ob1585/92; 7Ob1586/92); 2Ob180/97b; 9Ob67/01w; 6Ob225/01h (6Ob239/01t); 4Ob291/01z (4Ob296/01k); 6Ob293/02k (6Ob294/02g); 9Ob150/04f; 3Ob104/07a; 5Ob283/08s; 1Ob227/08a; 7Ob204/10s; 3Ob64/17h; 9ObA53/17k; 9ObA68/17s; 9ObA15/19z; 9ObA137/19s; 8Ob92/20t (8Ob93/20i); 9ObA11/21i; 8Ob133/22z; 7Ob33/20h; 2025-04-22): »Im Sinne des § 419 ZPO muss der Irrtum offenkundig sein, sich also aus dem ganzen Zusammenhang ohneweiters erkennbar ergeben, und zwar muss offensichtlich sein, dass das, was ausgesprochen wurde, nicht dem Willen des Gerichtes zur Zeit der Fällung der Entscheidung entsprochen hat. Handelt es sich um eine Unrichtigkeit des Spruches der Entscheidung, so muss sich aus den Entscheidungsgründen ergeben, dass der Spruch in diesem Punkte nicht dem Willen des Gerichtes entsprochen hat. Ein Berichtigung einer Entscheidung ist aber dann nicht möglich, wenn es sich um eine rechtlich unrichtige, aber so gewollte Entscheidung handelt.« Einordnung: Der Irrtum muss offenkundig sein und sich aus dem ganzen Zusammenhang ohne Weiteres erkennbar ergeben; modelliert in `berichtigungMoeglich`.
 * § 419, OGH **RS0041379** (`ECLI:AT:OGH0002:1973:RS0041379`, 2Ob82/73 (2Ob83/73); 3Ob516/76; 8Ob63/76; 3Ob24/76; 2Ob294/75; 2Ob57/77; 5Ob774/81; 4Ob358/83 (4Ob359/83-4Ob365/83); 3Ob300/97g; 9Ob69/98g; 1Ob269/00s; 9ObA116/04f; 6Ob25/06d; 6Ob2/08z; 9ObA105/09w; 6Ob4/10x; 8ObA70/09s; 6Ob120/11g; 9Ob11/11z; 9ObA51/15p; 7Ob148/23z; 7Ob74/25w; 2025-09-25): »Berichtigungsbeschluss einer Kostenbestimmung des OGH durch Senatsbeschluss unter Kostenzuspruch für den Berichtigungsantrag.« Einordnung: Berichtigungsbeschluss einer Kostenbestimmung des OGH durch Senatsbeschluss unter Kostenzuspruch für den Berichtigungsantrag; Kosten des Berichtigungsverfahrens, nicht modelliert; nicht modelliert.
 * § 419, OGH **RS0041519** (`ECLI:AT:OGH0002:1984:RS0041519`, 5Ob309/83; 8Ob35/85; 8Ob621/87; 7Ob659/89; 10ObS147/92; 7Ob616/94; 6Ob159/98w; 2Ob251/00a; 6Ob225/01h (6Ob239/01t); 4Ob291/01z (4Ob296/01k); 10Ob205/01x; 2Ob205/02i (2Ob206/02m); 6Ob89/02k; 3Ob187/04b; 9ObA29/05p; 10ObS116/06s; 4Ob34/08s; 8Ob21/08h; 8Ob14/08d; 5Ob283/08s; 8Ob84/08y; 6Ob8/10k; 7Ob125/12a; 4Ob180/15x; 6Ob206/16m; 3Ob64/17h; 6Ob176/17a; 1Ob2/18b; 9ObA15/19z; 6Ob71/20i (6Ob189/20t); 10ObS163/20y; 9ObA11/21i; 1Ob147/22g; 8Ob26/23s; 16Ok3/23m; 9Ob45/23t; 7Ob148/23z; 4Ob195/23i; 10ObS78/23b; 7Ob180/24g; 1Ob108/24z; 1Ob112/25i; 6Ob26/26f; 2026-08-12): »Für die Zulässigkeit einer Entscheidungsberichtigung ist maßgebend, dass durch die Berichtigung der wahre Entscheidungswille des Gerichtes zum Ausdruck gebracht wird.« Einordnung: Für die Zulässigkeit der Berichtigung ist maßgebend, dass der wahre Entscheidungswille des Gerichts zum Ausdruck gebracht wird; modelliert in `berichtigungMoeglich`.
@@ -72,12 +72,12 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssatz zu Vermerken im Pfänd
 
 * **„Offenbare Unrichtigkeiten“ (§ 419 Abs 1):** Der Text nennt keinen Maßstab; der Rechtssatz RS0041362 verlangt, dass der Irrtum aus dem ganzen Zusammenhang ohne Weiteres erkennbar ist (Wertung, `berichtigungMoeglich`).
 * **Berichtigung und Änderung des Entscheidungswillens (§ 419 Abs 1):** Der Text sagt nicht, wo die Grenze zur inhaltlichen Änderung liegt; RS0041519 nennt den wahren Entscheidungswillen (`entscheidungswille_nie_berichtigbar`).
-* **Ergänzung bei ausdrücklicher Ablehnung (§ 423 Abs 1):** Der Text spricht vom „übergangenen“ Anspruch; nach RS0041531 genügt das versehentliche Übergehen, nicht die abgelehnte Entscheidung (`luecke423Vorhanden`).
-* **Ort der Antragstellung (§ 423 Abs 2):** „bei dem Prozeßgericht“; das Modell prüft Rechtzeitigkeit und Ort gemeinsam (`ergaenzungsantragRechtzeitig`).
+* **Ergänzung bei ausdrücklicher Ablehnung (§ 420 Abs 1):** Der Text spricht vom „übergangenen“ Anspruch; nach RS0041531 genügt das versehentliche Übergehen, nicht die abgelehnte Entscheidung (`luecke420Vorhanden`).
+* **Ort der Antragstellung (§ 420 Abs 2):** „bei dem Prozeßgericht“; das Modell prüft Rechtzeitigkeit und Ort gemeinsam (`ergaenzungsantragRechtzeitig`).
 
 ## Befunde
 
-Das Modul `Urteilsberichtigung419` bildet § 419, § 423, § 424 in 24 Definitionen und Typen ab; alle 10 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Urteilsberichtigung419` bildet § 419, § 420, § 421 in 24 Definitionen und Typen ab; alle 10 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Berichtigung (`berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`):** Schreib- und Rechnungsfehler, Abweichungen der Ausfertigung und übergangene Angaben jederzeit, andere Unrichtigkeiten nur, wenn offenbar; keine Berichtigung zur Änderung des Entscheidungswillens; Urschrift, Zustellung und Abforderung.
 * **Rechtsmittelfristen (`rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`):** Die beiden Lesarten und die Ausnahme für die unanfechtbare Kostenentscheidung.
@@ -87,7 +87,7 @@ Das Modul `Urteilsberichtigung419` bildet § 419, § 423, § 424 in 24 Definitio
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
 * Die Offenbarkeit einer Unrichtigkeit und der Zweifel der beschwerten Partei sind Wertungen der Eingabe.
-* Die Antragsfrist des § 423 Abs 2 ist eine Parteifrist; das Ende steht fest (§ 126 Abs 2 ZPO).
+* Die Antragsfrist des § 420 Abs 2 ist eine Parteifrist; das Ende steht fest (§ 126 Abs 2 ZPO).
 
 ## Nicht modelliert
 
@@ -98,11 +98,11 @@ Nicht abgebildet sind die Rechtsmittelfragen zur Ergänzung und Berichtigung (R�
 Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 30 Mutanten, 27 gültig, 26 getötet, 1 überlebt, 3 ungültig (Fehler in einer Definition; zählen nicht).
 * **Sätze ohne brechenden Mutanten (4 von 10):** `berichtigung_beispiele`, `berichtigung_monoton`, `entscheidungswille_nie_berichtigbar`, `rechtsmittelfrist_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (9):** `berichtigungMoeglich`, `berichtigungFristgebunden`, `muendlicheVerhandlungNoetig`, `abgesondertesRechtsmittelGegenZurueckweisung`, `anordnungInHoehererInstanz`, `ausfertigungDerBerichtigtenUrschriftZuzustellen`, `luecke423Vorhanden`, `verhandlungsumfangZulaessig`, `ergaenzungHemmtRechtsmittelfrist`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 19 gebildet, 18 gültig, 18 getötet, 0 überlebt (die Handmutanten der früheren `ergaenzungGeboten` gelten für die umbenannte `luecke423Vorhanden`, gleicher Rumpf; sie sind unten für den neuen Namen wiederholt).
+* **Definitionen ohne gültigen Mutanten (9):** `berichtigungMoeglich`, `berichtigungFristgebunden`, `muendlicheVerhandlungNoetig`, `abgesondertesRechtsmittelGegenZurueckweisung`, `anordnungInHoehererInstanz`, `ausfertigungDerBerichtigtenUrschriftZuzustellen`, `luecke420Vorhanden`, `verhandlungsumfangZulaessig`, `ergaenzungHemmtRechtsmittelfrist`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 19 gebildet, 18 gültig, 18 getötet, 0 überlebt (die Handmutanten der früheren `ergaenzungGeboten` gelten für die umbenannte `luecke420Vorhanden`, gleicher Rumpf; sie sind unten für den neuen Namen wiederholt).
 * **Überlebende (1), alle gleichwertig:** 1 Vertauschungen von Ereignistag und Tagesanzahl in `tagesfristEnde` oder `tagesfristEndeOffen` (in `ergaenzungsfristEnde`; beide gehen nur als Summe ein, die Addition ist kommutativ).
 * **Gezielte Handmutanten (7, alle getötet):**
-  * `luecke423Vorhanden`: übergangener Anspruch ‚nicht geregelt‘: bricht `ergaenzung_beispiele`.
-  * `luecke423Vorhanden`: abgelehnte Entscheidung als Lücke (`besteht`): bricht `ergaenzung_beispiele`.
+  * `luecke420Vorhanden`: übergangener Anspruch ‚nicht geregelt‘: bricht `ergaenzung_beispiele`.
+  * `luecke420Vorhanden`: abgelehnte Entscheidung als Lücke (`besteht`): bricht `ergaenzung_beispiele`.
   * `rechtsmittelfristBeginntNeu`: Ausnahme der unanfechtbaren Kostenentscheidung in der Lesart ‚stets mit Ausnahme‘ entfällt: bricht `lesarten_stimmen_bei_zweifel_ueberein`, `rechtsmittelfrist_lesarten`.
   * `ergaenzungsurteilZuFaellen`: ohne Antrag `besteht`: bricht `ergaenzung_beispiele`.
   * `berichtigungMoeglich`: offen entschieden: bricht `berichtigung_beispiele`, `berichtigung_monoton`.
@@ -111,7 +111,7 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 419, 423, 424 ZPO, OGH RS0041362, RS0041519, RS0041527, RS0041601, RS0041760, RS0041797, RS0039606, RS0041490, RS0041531, RS0041577, RS0041765, RS0041786 | `berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`, `rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`, `ergaenzung_beispiele`, `ergaenzungsantragsfrist_beispiele`, `ergaenzung_form_beispiele`
+-- Modultabelle: §§ 419, 420, 421 ZPO, OGH RS0041362, RS0041519, RS0041527, RS0041601, RS0041760, RS0041797, RS0039606, RS0041490, RS0041531, RS0041577, RS0041765, RS0041786 | `berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`, `rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`, `ergaenzung_beispiele`, `ergaenzungsantragsfrist_beispiele`, `ergaenzung_form_beispiele`
 
 namespace AustrianLawLean.ZPO.Urteilsberichtigung419
 
@@ -220,10 +220,10 @@ def rechtsmittelfristBeginntNeu (l : Lesart419) (zweifelOhneBerichtigung : Wertu
       | .nein => .ausgeschlossen
       | .offen => .offen
 
-/-! ## Ergänzung (§§ 423, 424) -/
+/-! ## Ergänzung (§§ 420, 421) -/
 
 /-- Eine Lücke im Urteil. -/
-inductive Luecke423 where
+inductive Luecke420 where
   /-- Ein Anspruch, über den zu entscheiden war, wurde übergangen. -/
   | anspruchUebergangen
   /-- Über die begehrte Erstattung der Prozesskosten wurde nicht erkannt. -/
@@ -236,79 +236,79 @@ inductive Luecke423 where
   | keine
   deriving DecidableEq, Repr
 
-/-- **§ 423 Abs 1:** Wenn in dem Urteil ein Anspruch, über den zu entscheiden war, übergangen oder über die begehrte Erstattung der Prozesskosten nicht oder nur unvollständig erkannt wurde, ist das Urteil
+/-- **§ 420 Abs 1:** Wenn in dem Urteil ein Anspruch, über den zu entscheiden war, übergangen oder über die begehrte Erstattung der Prozesskosten nicht oder nur unvollständig erkannt wurde, ist das Urteil
     durch eine nachträgliche Entscheidung zu ergänzen (Ergänzungsurteil). Die Lücke ist die Voraussetzung dieser Ergänzung; ob ergänzt wird, hängt nach Abs 2 vom Antrag in der Frist ab
     (`ergaenzungsurteilZuFaellen`). Diese Definition sagt nur, ob eine Lücke im Sinn des Absatzes vorliegt (`besteht`; hat das Gericht die Entscheidung abgelehnt, nach OGH RS0041531 `ausgeschlossen`;
     ohne Lücke regelt der Absatz nichts).
-    * @key p423/abs1 -/
-def luecke423Vorhanden : Luecke423 → Ausgang
+    * @key p420/abs1 -/
+def luecke420Vorhanden : Luecke420 → Ausgang
   | .anspruchUebergangen => .besteht
   | .kostenNichtErkannt => .besteht
   | .kostenUnvollstaendigErkannt => .besteht
   | .entscheidungAbgelehnt => .ausgeschlossen
   | .keine => .nichtGeregelt
 
-/-- **§ 423 Abs 2:** Ende der Frist von vierzehn Tagen nach Zustellung des Urteils (der Zustellungstag zählt nicht mit, § 125 Abs 1), binnen der der Antrag auf Ergänzung beim Prozessgericht anzubringen ist; fällt das Ende auf einen
+/-- **§ 420 Abs 2:** Ende der Frist von vierzehn Tagen nach Zustellung des Urteils (der Zustellungstag zählt nicht mit, § 125 Abs 1), binnen der der Antrag auf Ergänzung beim Prozessgericht anzubringen ist; fällt das Ende auf einen
     Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere Tag der letzte (§ 126 Abs 2; Parteifrist).
     War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
     * @key 20011087/p1/abs1
-    * @key p423/abs2 -/
+    * @key p420/abs2 -/
 def ergaenzungsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
-/-- **§ 423 Abs 2:** Ist der Antrag am Tag `eingebracht` beim Prozessgericht innerhalb der Frist angebracht (`besteht`) oder nicht (`ausgeschlossen`)? Wurde er nicht beim Prozessgericht angebracht, `ausgeschlossen`.
-    * @key p423/abs2 -/
+/-- **§ 420 Abs 2:** Ist der Antrag am Tag `eingebracht` beim Prozessgericht innerhalb der Frist angebracht (`besteht`) oder nicht (`ausgeschlossen`)? Wurde er nicht beim Prozessgericht angebracht, `ausgeschlossen`.
+    * @key p420/abs2 -/
 def ergaenzungsantragRechtzeitig (k : Fristkalender) (zustellung eingebracht : Tag) (beimProzessgericht : Bool) : Ausgang :=
   if beimProzessgericht && decide (eingebracht ≤ ergaenzungsfristEnde k zustellung) then .besteht else .ausgeschlossen
 
-/-- **§ 423 Abs 1 und 2:** Ist das Urteil durch ein Ergänzungsurteil zu ergänzen? Die Lücke nach Abs 1 (`luecke423Vorhanden`), der Antrag und seine Rechtzeitigkeit beim Prozessgericht nach Abs 2
+/-- **§ 420 Abs 1 und 2:** Ist das Urteil durch ein Ergänzungsurteil zu ergänzen? Die Lücke nach Abs 1 (`luecke420Vorhanden`), der Antrag und seine Rechtzeitigkeit beim Prozessgericht nach Abs 2
     (`ergaenzungsantragRechtzeitig`) werden zusammengesetzt: Nur wenn die Lücke besteht und der Antrag rechtzeitig beim Prozessgericht gestellt ist, besteht die Pflicht zur Ergänzung (`besteht`). Ist der Antrag
     verspätet oder beim falschen Gericht, ist sie `ausgeschlossen`; fehlt der Antrag, regelt die Vorschrift nichts (`nichtGeregelt`; der nicht erledigte Teil scheidet aus, `nichtErledigtesScheidetAus`). Hat
     das Gericht die Entscheidung abgelehnt oder gibt es keine Lücke, gilt der Ausgang der Lücke.
-    * @key p423/abs1
-    * @key p423/abs2 -/
-def ergaenzungsurteilZuFaellen (luecke : Luecke423) (k : Fristkalender) (zustellung eingebracht : Tag) (antragGestellt beimProzessgericht : Bool) : Ausgang :=
-  match luecke423Vorhanden luecke with
+    * @key p420/abs1
+    * @key p420/abs2 -/
+def ergaenzungsurteilZuFaellen (luecke : Luecke420) (k : Fristkalender) (zustellung eingebracht : Tag) (antragGestellt beimProzessgericht : Bool) : Ausgang :=
+  match luecke420Vorhanden luecke with
   | .besteht =>
     if !antragGestellt then .nichtGeregelt
     else ergaenzungsantragRechtzeitig k zustellung eingebracht beimProzessgericht
   | a => a
 
-/-- **§ 423 Abs 3 Satz 1:** Das Gericht entscheidet nach vorhergehender mündlicher Verhandlung, wenn es eine solche für notwendig hält (`besteht`); sonst regelt der Satz nichts (Entscheidung ohne Verhandlung).
-    * @key p423/abs3/satz1 -/
+/-- **§ 420 Abs 3 Satz 1:** Das Gericht entscheidet nach vorhergehender mündlicher Verhandlung, wenn es eine solche für notwendig hält (`besteht`); sonst regelt der Satz nichts (Entscheidung ohne Verhandlung).
+    * @key p420/abs3/satz1 -/
 def muendlicheVerhandlungNachAbs3 (gerichtHaeltSieFuerNotwendig : Bool) : Ausgang :=
   if gerichtHaeltSieFuerNotwendig then .besteht else .nichtGeregelt
 
 /-- Der Umfang der Verhandlung über die Ergänzung. -/
-inductive Verhandlungsumfang423 where
+inductive Verhandlungsumfang420 where
   | nurNichtErledigterTeil
   | ganzerRechtsstreit
   deriving DecidableEq, Repr
 
-/-- **§ 423 Abs 3 Satz 2:** Die Verhandlung ist auf den nicht erledigten Teil des Rechtsstreits zu beschränken (`besteht`; Ausweitung auf den ganzen Rechtsstreit `ausgeschlossen`).
-    * @key p423/abs3/satz2 -/
-def verhandlungsumfangZulaessig : Verhandlungsumfang423 → Ausgang
+/-- **§ 420 Abs 3 Satz 2:** Die Verhandlung ist auf den nicht erledigten Teil des Rechtsstreits zu beschränken (`besteht`; Ausweitung auf den ganzen Rechtsstreit `ausgeschlossen`).
+    * @key p420/abs3/satz2 -/
+def verhandlungsumfangZulaessig : Verhandlungsumfang420 → Ausgang
   | .nurNichtErledigterTeil => .besteht
   | .ganzerRechtsstreit => .ausgeschlossen
 
 /-- Die Form der Entscheidung über den Ergänzungsantrag. -/
-inductive Form423 where
+inductive Form420 where
   /-- Ergänzungsurteil. -/
   | ergaenzungsurteil
   /-- Beschluss. -/
   | beschluss
   deriving DecidableEq, Repr
 
-/-- **§ 423 Abs 1 und Abs 3 Satz 3:** Wird dem Antrag stattgegeben, ergeht ein Ergänzungsurteil (auch im Kostenpunkt in Urteilsform, OGH RS0041577); die Abweisung des Antrags erfolgt mittels Beschluss.
-    * @key p423/abs3/satz3 -/
-def formDerEntscheidung (antragStattgegeben : Bool) : Form423 := if antragStattgegeben then .ergaenzungsurteil else .beschluss
+/-- **§ 420 Abs 1 und Abs 3 Satz 3:** Wird dem Antrag stattgegeben, ergeht ein Ergänzungsurteil (auch im Kostenpunkt in Urteilsform, OGH RS0041577); die Abweisung des Antrags erfolgt mittels Beschluss.
+    * @key p420/abs3/satz3 -/
+def formDerEntscheidung (antragStattgegeben : Bool) : Form420 := if antragStattgegeben then .ergaenzungsurteil else .beschluss
 
 /-- Wurde die Nichterledigung eines Anspruchs weder durch Ergänzungsantrag noch im Rechtsmittel gerügt, scheidet der nicht erledigte Teil aus dem Verfahren aus (OGH RS0041490, RS0039606: `besteht`).
-    * Keine Stelle des Gesetzes; Rechtsprechung zu § 423. -/
+    * Keine Stelle des Gesetzes; Rechtsprechung zu § 420. -/
 def nichtErledigtesScheidetAus (ergaenzungsantragGestellt imRechtsmittelGeruegt : Bool) : Ausgang :=
   if !ergaenzungsantragGestellt && !imRechtsmittelGeruegt then .besteht else .nichtGeregelt
 
-/-- **§ 424:** Die Verhandlung über die Ergänzung des Urteils hat auf den Lauf der Rechtsmittelfristen keinen Einfluss: sie hemmt oder unterbricht sie nicht (`ausgeschlossen`: Hemmung; OGH RS0041786).
-    * @key p424/t1 -/
+/-- **§ 421:** Die Verhandlung über die Ergänzung des Urteils hat auf den Lauf der Rechtsmittelfristen keinen Einfluss: sie hemmt oder unterbricht sie nicht (`ausgeschlossen`: Hemmung; OGH RS0041786).
+    * @key p421/t1 -/
 def ergaenzungHemmtRechtsmittelfrist : Ausgang := .ausgeschlossen
 
 /-! ## Sätze und Beispiele -/
@@ -366,9 +366,9 @@ theorem rechtsmittelfrist_monoton (l : Lesart419) (b : Bool) :
 
 /-- Ergänzung: nur bei versehentlichem Übergehen. -/
 theorem ergaenzung_beispiele :
-    luecke423Vorhanden .anspruchUebergangen = .besteht ∧ luecke423Vorhanden .kostenNichtErkannt = .besteht ∧
-    luecke423Vorhanden .kostenUnvollstaendigErkannt = .besteht ∧ luecke423Vorhanden .entscheidungAbgelehnt = .ausgeschlossen ∧
-    luecke423Vorhanden .keine = .nichtGeregelt ∧
+    luecke420Vorhanden .anspruchUebergangen = .besteht ∧ luecke420Vorhanden .kostenNichtErkannt = .besteht ∧
+    luecke420Vorhanden .kostenUnvollstaendigErkannt = .besteht ∧ luecke420Vorhanden .entscheidungAbgelehnt = .ausgeschlossen ∧
+    luecke420Vorhanden .keine = .nichtGeregelt ∧
     ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) true true = .besteht ∧
     ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 25) true true = .ausgeschlossen ∧
     ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) false true = .nichtGeregelt ∧

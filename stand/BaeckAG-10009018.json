@@ -1,0 +1,331 @@
+{
+  "gesetzesnummer": "10009018",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12112070",
+      "hash": "sha256:784fef3d2dfeb97d22c6bce634ff5f8b088af9284bb69d5e0aa3fdaa9b54b256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12112071",
+      "hash": "sha256:b93e955230cb8472f4f8598a64146270ef0d74f24b8e8e0a9822e8daf3d426d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12112073",
+      "hash": "sha256:c34d0ec2accd27cd3adff5290e7c23bc9409ee2cdacfc379070920417bc701ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40044455",
+      "hash": "sha256:1fd4fdc43424f0da0ad8dc4ce6c35ed8ce67e0868bcfec02a6d24a6e86f53cbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40034244",
+      "hash": "sha256:c367bf004e287551340d92b8dda1ea71ac690dfb1bc7465bad09d0046cf1fd72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean",
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40034245",
+      "hash": "sha256:8fd707467fc4e44ea05b769b74cc7cee33b32e7c58c79358450eaadd67a8f9ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12112077",
+      "hash": "sha256:ad03c16d4a00e8d427d72500c11611f2788b3599fd1de505f8033561124a059d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12112072",
+      "hash": "sha256:46f2e177188a2be507a78c70364154c48d8634ba1caca9db908ca91b048af9f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12112074",
+      "hash": "sha256:edd8a66d5e161623221c215ff51414393ed738675c289b2c3ca30688cc99a437",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12112078",
+      "hash": "sha256:398bc066ee14360fb022431cb830e779ba999542f3dd6c83b35a758a85ea5cf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12112079",
+      "hash": "sha256:c37aa11cdc24386c41847b93b2ca449de831e29471630d878d91f0f2162cdc7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12112080",
+      "hash": "sha256:dbeac9e9923d9de75428e83ab4b686298b86d4f79b3ee10e7120829eff26fc3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12112081",
+      "hash": "sha256:0006959ffb3dcb9cf16507767381485ae5f598499611b4707b67ed02d13e8a18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12112083",
+      "hash": "sha256:8b44b61d27bcdc27fac333c592f88b2428850bdd9e5e6b42066d31108a19bcbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12112084",
+      "hash": "sha256:edfe2e1d1399acc8559b400f559760146cce762bf8fead70263c545699c42f73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12112085",
+      "hash": "sha256:1fc7420b5f3ee41025ec46e923ffb43c5e75b34e6962c946a683237929e5ee2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "8c",
+      "dokumentnummer": "NOR40034246",
+      "hash": "sha256:0eaa99591970da3789775901f077b21f7d949a87b2c3e575c228559fbe7385ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40034253",
+      "hash": "sha256:f11527d97d9c704a699d6bcb4c204bab3ee7c69c68d61d6c27adb309f3d9c8c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40213433",
+      "hash": "sha256:b8a9d663812a387608e037cedadcabe6ca95ea6a3bf99fcf789917db3a4bbae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40213434",
+      "hash": "sha256:bf7527e09d7f93dc423b57a4c00aa8640a4a0a4acfa275ac07f9184df6445afd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "NOR40213435",
+      "hash": "sha256:3e87dbc712e93bc4bd0929e8489414560752c3fa2d330e16988b6ed10d1d3d73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40044457",
+      "hash": "sha256:5f3590896259179ba26ae680ac02a714e7dbf080d3839b8e7fc84117f7ad7bea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40044454",
+      "hash": "sha256:1527e5bc77cad262b17bb8d70584e80d6cdda96c70c7f189d8754674397d5680",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12112087",
+      "hash": "sha256:e78e87af41304f75e21184de32a1aa098247b471b392dd862373bc863815427e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BäckAG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    }
+  ]
+}

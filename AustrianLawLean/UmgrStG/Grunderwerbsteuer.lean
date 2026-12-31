@@ -5,7 +5,7 @@ import AustrianLawLean.GrEStG.Anteile
 # Grunderwerbsteuer bei Umgründungen (§ 6 Abs 5 und § 22 Abs 5 UmgrStG; § 4 Abs 4 und § 7 Abs 1 Z 2 lit c GrEStG)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Umgründungssteuergesetz (UmgrStG, BGBl. Nr. 699/1991): § 6 (`NOR40218440`), § 22 (`NOR40218445`). Grunderwerbsteuergesetz 1987 (GrEStG, BGBl. Nr. 309/1987):
-§ 4 (`NOR40273537`), § 7 (`NOR40273540`). Alle vier gelten in der Fassung vom 1. Jänner 2030 gleich; eine kundgemachte künftige Fassung gibt es nicht.
+§ 4 (`NOR40273537`), § 7 (`NOR40273538`). Alle vier gelten in der Fassung vom 1. Jänner 2030 gleich; eine kundgemachte künftige Fassung gibt es nicht.
 
 Zitate:
 * **§ 6 Abs 5 UmgrStG:** „Werden auf Grund einer Verschmelzung nach § 1 Erwerbsvorgänge nach § 1 des Grunderwerbsteuergesetzes 1987 verwirklicht, so ist die Grunderwerbsteuer gemäß § 4 in Verbindung mit § 7 des

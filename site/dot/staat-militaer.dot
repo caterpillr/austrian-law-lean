@@ -1,0 +1,27 @@
+digraph "Bild 6: Militärdienst für einen anderen Staat" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 6: Militärdienst für einen anderen Staat"; labelloc=t; fontname="Helvetica";
+  "heer" [label="Sind Sie in den\nMilitärdienst eines\nanderen Staates\neingetreten?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Sind Sie in den Militärdienst eines anderen Staates eingetreten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#dbe9f7"];
+  "frei" [label="Freiwillig (nicht bloß,\nweil Sie dazu\nverpflichtet waren)?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Freiwillig (nicht bloß, weil Sie dazu verpflichtet waren)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#f2f2f2"];
+  "voll3" [label="Waren Sie dabei voll\nhandlungsfähig?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Waren Sie dabei voll handlungsfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#f2f2f2"];
+  "will" [label="Wollen Sie freiwillig in\nden Militärdienst eines\nanderen Staates\neintreten?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Wollen Sie freiwillig in den Militärdienst eines anderen Staates eintreten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#f2f2f2"];
+  "entzug" [label="Die\nStaatsbürgerschaft\nist zu entziehen\n(durch Bescheid).\nSofort beraten\nlassen.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Die Staatsbürgerschaft ist zu entziehen (durch Bescheid). Sofort beraten lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "entzofen" [label="Offen: Lassen Sie das\nsofort prüfen, am\nbesten bevor Sie\neintreten.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Offen: Lassen Sie das sofort prüfen, am besten bevor Sie eintreten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "nfrei" [label="Offen: Ein\nPflichtdienst führt\nnicht zur Entziehung\nnach § 32. Ob Ihr\nDienst freiwillig\nist, prüft die\nBehörde.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Offen: Ein Pflichtdienst führt nicht zur Entziehung nach § 32. Ob Ihr Dienst freiwillig ist, prüft die Behörde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "voreintritt" [label="Nach dem freiwilligen\nEintritt wäre die\nStaatsbürgerschaft zu\nentziehen. Lassen Sie\nsich vorher beraten.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Nach dem freiwilligen Eintritt wäre die Staatsbürgerschaft zu entziehen. Lassen Sie sich vorher beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "milnein" [label="Dann greift § 32\nnicht.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Dann greift § 32 nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "heer" -> "frei" [label="ja"];
+  "frei" -> "voll3" [label="ja"];
+  "voll3" -> "entzug" [label="ja"];
+  "voll3" -> "entzofen" [label="nein"];
+  "voll3" -> "entzofen" [label="unklar"];
+  "frei" -> "nfrei" [label="nein"];
+  "frei" -> "entzofen" [label="unklar"];
+  "heer" -> "will" [label="nein"];
+  "will" -> "voreintritt" [label="ja"];
+  "will" -> "milnein" [label="nein"];
+  "will" -> "entzofen" [label="unklar"];
+  "heer" -> "entzofen" [label="unklar"];
+}

@@ -1,0 +1,100 @@
+{
+  "gesetzesnummer": "20005917",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40164164",
+      "hash": "sha256:28a8e427729f45072828bbc291ce0ba391b19485b86fee59b48b516fe2d21ed6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40236545",
+      "hash": "sha256:70890e9e6581f813212166c165e78af27b2a5ca1c697db2e402486c2baf5183c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40164167",
+      "hash": "sha256:7b1cc2cbc34cf4c362f59720cd0c073221303c50544e2b469672980246ec940c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Foerderhoehe.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40164168",
+      "hash": "sha256:cbb226da41cf6d71da1aec28fe3a917c16470f5433682c1c180ca15d8b93e24a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Foerderhoehe.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40236547",
+      "hash": "sha256:91a70f6281f23bc4b70bd2fc3511d25e5f4cc9d21a0eea9f5862edaee01f0765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40236552",
+      "hash": "sha256:75e1232f17e2cf28b8b7e17a6cad93a8fcf3c5bb40841bc84c5c81ca931afe96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40236554",
+      "hash": "sha256:b1c57c424737136cd92a1ba6e8720344a249bacb3763bfa61dfb2fec73daab2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Voraussetzungen.lean",
+        "AustrianLawLean/WKLAG/Fristen.lean"
+      ]
+    }
+  ]
+}

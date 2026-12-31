@@ -1,0 +1,424 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000433",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir SBBAV",
+      "gesetzesnummer": "20000433",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40042686",
+      "hash": "sha256:30159879bb3a565a7403a7e85c7df441147b71ede8d6fcc00890580e41909b8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "gesetzesnummer": "20000433",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40052310",
+      "hash": "sha256:adca9b50c647ce0a1a90c5c872bd44b9770d3b1e59ca4f11a2e7f67b06723d98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "gesetzesnummer": "20000433",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40029155",
+      "hash": "sha256:770d8cd7a2700b06cb961a6de62524b05fc43393604a18633ecb6bb823ff39de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "gesetzesnummer": "20000433",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40052311",
+      "hash": "sha256:fa3e5f78a748966bcff165e59fe07ed93c4141e3264c849536275af5f3b0562e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "gesetzesnummer": "20000433",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40029159",
+      "hash": "sha256:19c6f4a255681958518b7a5230460934775107dcf987eca58739cb508047ae08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40052312",
+      "hash": "sha256:4c64fde265216b92314d3b4b28f8eb5c1847876977632bd788377936d0f2ad42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ],
+      "historisch": [
+        "LTI40029160"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40029163",
+      "hash": "sha256:f7752c11d700a7a3464afcc0fa01f5ea194bbf44a382f7ab5c6525ed3829a03a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40029164",
+      "hash": "sha256:65c83813860ddaeced41d4eec016945239b79d2a599611bdaf5433f952152b04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40029165",
+      "hash": "sha256:c6b21b593e7b9e235cfc55885a07a97eb560f074d12b0457d46021fca6e86f54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40029166",
+      "hash": "sha256:ad47f96ea9b45a978e6279982f2f93da01e9733454edce5b7d09caf5226e5f91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40029167",
+      "hash": "sha256:91a21f07490d083e17e21eeb3efb0e27054816190d6ca347e045b010bccfe026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40029168",
+      "hash": "sha256:70b89529d94937d1fc78f1b211a4b66fefa4c78f9791de8fedac18021ee3f31f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40029169",
+      "hash": "sha256:afc453d6eccf684c6312867d50c21cb04bb0f4ab815324029b2120ff7077d430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40029170",
+      "hash": "sha256:5ecf9ad9977e62271bb884dcbd0f05be627846a83416bab21ffd40c2cccf93ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40029171",
+      "hash": "sha256:8edb3ce5cbae278323b4880ec4b643bbb263bb0c51ff1181079b0764641f4bba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40029172",
+      "hash": "sha256:409e62aff31339fc83b9b0245a4046e0e852f5cdb8913a8503a42d407b323436",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40052313",
+      "hash": "sha256:db8d468993b687d78e31078aea8b1aaee7930cf3008c20d597e4507c230307d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ],
+      "historisch": [
+        "LTI40029173"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40052314",
+      "hash": "sha256:ec2247c2d337fe02fd0a25c15d81432a3f79a0cb89cd8de14a2127ac2df89c38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ],
+      "historisch": [
+        "LTI40029174"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40029175",
+      "hash": "sha256:8abe05464b3d7d6a3012984d3605d1a1476bb404bad1b2836d92ced17ada0640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40029176",
+      "hash": "sha256:146ae26deb9536cca7f7454921eeaa3074aa1e50cc421585829fcde146ee6829",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40029177",
+      "hash": "sha256:917bbc3891505e1769d60b67515ff1910bf7fd570e877a82bf705e06494eada3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40029178",
+      "hash": "sha256:b2f8f1d7babd5947f82f2e552d92cd6052c137e369f8253a1a0d3b3f2b83952b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40029179",
+      "hash": "sha256:c91a653f553c7fdfc51ab3608da7305b6e5f07071799c3c0a970183fb9435b64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40029180",
+      "hash": "sha256:137b745168f0593a0df45991666739a366316ea7fc9246ab9b817f480fc682f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40042689",
+      "hash": "sha256:7b567feeb8380d574dd1fd1e05905a971aafbc1e62027cb0ee587957fe76bc00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40042690",
+      "hash": "sha256:a1784d9d3ce12fc706e5c0229c583d396be29479c6ccdbfa8f555f6f487d5982",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40052315",
+      "hash": "sha256:d4cf481dc876554213f8489e32363094c781b3779a41f03a12ebf22db5a2b504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Aufschulung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40038756",
+      "hash": "sha256:ae580136f5fe5853227507b084e5662c7bd2b58069d08a4350b050cc5ffaee70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Aufschulung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir SBBAV",
+      "land": "Tirol",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40038757",
+      "hash": "sha256:3c3fa1269467693e565daa0e99b38acd7a7505353a77d51e801a9aadcd73fa83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirSBBAV/Aufschulung.lean"
+      ]
+    }
+  ]
+}

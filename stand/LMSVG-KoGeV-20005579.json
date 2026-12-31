@@ -1,0 +1,85 @@
+{
+  "gesetzesnummer": "20005579",
+  "indizes": [
+    "82/05 Lebensmittelrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LMSVG-KoGeV",
+      "gesetzesnummer": "20005579",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247760",
+      "hash": "sha256:3e8a530a3857ae54ee3ffcc5aad10b6a352cc2f77f8012ae2a0c8442f771aa66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Kontrollgebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG-KoGeV",
+      "gesetzesnummer": "20005579",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40247761",
+      "hash": "sha256:a59ba8dc9d7b1885c921fae7e969bbe2bfde200312ff94079b8607cba1aab0e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Kontrollgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40115673"
+      ]
+    },
+    {
+      "kurz": "LMSVG-KoGeV",
+      "gesetzesnummer": "20005579",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40193130",
+      "hash": "sha256:3047f1c20f22f8e9b37abc5efc8f45bf0e55d47ff2490aa9d45b63346224e2ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Kontrollgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40115668"
+      ]
+    },
+    {
+      "kurz": "LMSVG-KoGeV",
+      "gesetzesnummer": "20005579",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40193131",
+      "hash": "sha256:baa97924a8dff0034b8a9b9afae2fb5bdccdad1ee3d367bb1089e595c57ee088",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Kontrollgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40115669"
+      ]
+    },
+    {
+      "kurz": "LMSVG-KoGeV",
+      "gesetzesnummer": "20005579",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40247762",
+      "hash": "sha256:f4a1e41cd7c096b402dd2ed186f70650d2dc4f224bff3c4025ba572eac8b0976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Kontrollgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40115670"
+      ]
+    }
+  ]
+}

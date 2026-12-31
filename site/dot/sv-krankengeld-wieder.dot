@@ -1,0 +1,21 @@
+digraph "Krankengeld: dieselbe Krankheit noch einmal" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Krankengeld: dieselbe Krankheit noch einmal"; labelloc=t; fontname="Helvetica";
+  "voll" [label="Dieselbe Krankheit: War die Höchst-\ndauer beim letzten Mal schon\naufgebraucht?", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.angerechneteTage", tooltip="Dieselbe Krankheit: War die Höchst- dauer beim letzten Mal schon aufgebraucht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#dbe9f7"];
+  "zeit" [label="Seither 13 Wochen mit Krankengeld-\nanspruch krankenversichert? (Andere\nKrankenversicherung zählt zu einem\nViertel.)", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.sperreEntfaellt", tooltip="Seither 13 Wochen mit Krankengeld- anspruch krankenversichert? (Andere Krankenversicherung zählt zu einem Viertel.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#f2f2f2"];
+  "w13" [label="Sind Sie binnen 13 Wochen wieder\nwegen derselben Krankheit arbeits-\nunfähig?", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.angerechneteTage", tooltip="Sind Sie binnen 13 Wochen wieder wegen derselben Krankheit arbeits- unfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#f2f2f2"];
+  "w-neu" [label="Für dieselbe Krankheit kann wieder\nKrankengeld entstehen. Dauer: zweites\nBild.", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.sperreEntfaellt", tooltip="Für dieselbe Krankheit kann wieder Krankengeld entstehen. Dauer: zweites Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-keiner" [label="Noch kein neuer Anspruch für diese\nKrankheit, Abwarten allein genügt nicht.\nJob aufrecht und Invaliditätspension\nabgelehnt? Siehe zweites Bild.", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.angerechneteTage", tooltip="Noch kein neuer Anspruch für diese Krankheit, Abwarten allein genügt nicht. Job aufrecht und Invaliditätspension abgelehnt? Siehe zweites Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-zus" [label="Die Zeiten zählen zusammen: Es bleibt\nnur der Rest der Höchstdauer.", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.angerechneteTage", tooltip="Die Zeiten zählen zusammen: Es bleibt nur der Rest der Höchstdauer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-frisch" [label="Nicht zusammengerechnet: Die Höchst-\ndauer läuft neu. Sofort melden.", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.angerechneteTage", tooltip="Nicht zusammengerechnet: Die Höchst- dauer läuft neu. Sofort melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-offen" [label="Offen: Fragen Sie die Kasse, wie viel\nvon Ihrer Höchstdauer noch offen ist.", URL="docs/AustrianLawLean/ASVG/KrankengeldLuecken138.html#AustrianLawLean.ASVG.KrankengeldLuecken138.angerechneteTage", tooltip="Offen: Fragen Sie die Kasse, wie viel von Ihrer Höchstdauer noch offen ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "voll" -> "zeit" [label="ja"];
+  "zeit" -> "w-neu" [label="ja"];
+  "zeit" -> "w-keiner" [label="nein"];
+  "voll" -> "w13" [label="nein"];
+  "w13" -> "w-zus" [label="ja"];
+  "w13" -> "w-frisch" [label="nein"];
+  "voll" -> "w-offen" [label="unklar"];
+}

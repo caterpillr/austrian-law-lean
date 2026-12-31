@@ -1,0 +1,160 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000115",
+  "indizes": [
+    "62 Luftreinhaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40015718",
+      "hash": "sha256:08b279a45d2a2ebe2c16739bd7629f2c0538561a565ef868a10da6dbbb8fc19f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Strafen.lean",
+        "AustrianLawLean/Fragen/AnlagenStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40015705",
+      "hash": "sha256:aaa913e783fa4d9395849266397ccf7b35eef73b27bd5a2d4808e96771997027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Geltung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40015706",
+      "hash": "sha256:25d1edde91e7091bdb3ca0cda9d4c66b343f4e18e90e84726ea35a14f41891f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40015709",
+      "hash": "sha256:d8a4e35ea7768b0a3452db36b6f46deab3af3a2450083560fdbaa9aa30332657",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40015711",
+      "hash": "sha256:15832b517e094d99b55dd8845d3cc3aca21647f9c51944d0cb783fd0db003096",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Aenderung.lean",
+        "AustrianLawLean/KrntIPPC/Betreiberpflichten.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40015712",
+      "hash": "sha256:1e7f92b341ca700cbb67016cc2655a48b3818c420cfb1f0afe650cad9b2abe98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "LKT40009740",
+      "hash": "sha256:f17136c2829d565500266305d0d6e09c2f6e1689134eadc10f14e8af5ba9e639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40015713",
+      "hash": "sha256:89d65e8791d853c7195aebca79079a399eaa6698144080218a1932ab270a925a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40009749",
+      "hash": "sha256:66cc8b3023a9ff2e6a179c4c68eee501b0401e72191a150d5f31a08909dcc12e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Betreiberpflichten.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9c",
+      "dokumentnummer": "LKT40015717",
+      "hash": "sha256:b4b70fdec0ecb23ed67882ef6f139997155c21f04a9122773dd9a62351388325",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Geltung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    }
+  ]
+}

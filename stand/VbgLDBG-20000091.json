@@ -1,0 +1,109 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000091",
+  "indizes": [
+    "09 Sonstiges"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40001283",
+      "hash": "sha256:199f3e0c03761cd85d662aa2d0344033f48cd145c658dcf19c34ac90b7ffd9e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40011740",
+      "hash": "sha256:345211754cb1875830b24857963b3eaa83eb926d2121c4d26a78dfd6e0d3ddaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean",
+        "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40011743",
+      "hash": "sha256:b235ba639f4983e75230fe23e3a114abf6c566365e72bc880e150510afa930a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean",
+        "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40011738",
+      "hash": "sha256:82c3943e902950f18ff5face1e378ccb542588c2e3cf47835f097d9c5d502541",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40011739",
+      "hash": "sha256:a0292e1dcda6f677f58939bf61fada917e0b320ecdad7c750ea2fca79667c203",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40011742",
+      "hash": "sha256:160dbad020ce5d4c8baf3ccd18e6253c0976acf664539664471ee430bcdca8ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40011747",
+      "hash": "sha256:b194e9465aa7a9d30cc0d5de7ed43cdbae964f7fa1b2715e46632bfe2417ce20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    }
+  ]
+}

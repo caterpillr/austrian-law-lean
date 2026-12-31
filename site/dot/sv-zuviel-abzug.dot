@@ -1,0 +1,18 @@
+digraph "Abgezogen: Ist das erlaubt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Abgezogen: Ist das erlaubt?"; labelloc=t; fontname="Helvetica";
+  "was" [label="Wird wegen Beiträgen oder einer\nRückzahlung von Ihrer Geldleistung\nabgezogen?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.aufrechenbar", tooltip="Wird wegen Beiträgen oder einer Rückzahlung von Ihrer Geldleistung abgezogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167621/NOR40167621.html", fillcolor="#dbe9f7"];
+  "vor" [label="Vorschuss, neue Leistung für eine schon\nanders bezahlte Zeit, oder Nachrechnung\neiner Teilpension mit Erwerbseinkommen?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.aufrechnungZulaessig", tooltip="Vorschuss, neue Leistung für eine schon anders bezahlte Zeit, oder Nachrechnung einer Teilpension mit Erwerbseinkommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167621/NOR40167621.html", fillcolor="#f2f2f2"];
+  "a-haelfte" [label="Höchstens die Hälfte, und 90 % des\nRichtsatzes bleiben (Alleinstehende\n2026: 1.177,55 €, 2027: 1.216,41 €).\nSonstiges Einkommen zählt mit.\nBeiträge: nur fällige, unstrittige;\nVerjährtes nicht. Bestreiten: Bescheid\nverlangen, klagen (Bild 2).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.aufrechenbar", tooltip="Höchstens die Hälfte, und 90 % des Richtsatzes bleiben (Alleinstehende 2026: 1.177,55 €, 2027: 1.216,41 €). Sonstiges Einkommen zählt mit. Beiträge: nur fällige, unstrittige; Verjährtes nicht. Bestreiten: Bescheid verlangen, klagen (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167621/NOR40167621.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-voll" [label="Ohne Obergrenze möglich. Verlangen Sie\neinen Bescheid, prüfen Sie die Beträge,\nklagen Sie in der Frist (Bild 2).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.aufrechenbar", tooltip="Ohne Obergrenze möglich. Verlangen Sie einen Bescheid, prüfen Sie die Beträge, klagen Sie in der Frist (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167621/NOR40167621.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-kein" [label="Nach § 103 nicht. Pfändung, Kranken-\nversicherungsbeitrag und Steuer folgen\nanderen Regeln. Sonst Bescheid\nverlangen, in der Frist klagen (Bild 2).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.aufrechnungZulaessig", tooltip="Nach § 103 nicht. Pfändung, Kranken- versicherungsbeitrag und Steuer folgen anderen Regeln. Sonst Bescheid verlangen, in der Frist klagen (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167621/NOR40167621.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Verlangen Sie einen Bescheid\nund lassen Sie ihn prüfen.", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.aufrechnungZulaessig", tooltip="Offen: Verlangen Sie einen Bescheid und lassen Sie ihn prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167621/NOR40167621.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "a-haelfte" [label="ja"];
+  "was" -> "vor" [label="nein"];
+  "vor" -> "a-voll" [label="ja"];
+  "vor" -> "a-kein" [label="nein"];
+  "vor" -> "a-offen" [label="unklar"];
+  "was" -> "a-offen" [label="unklar"];
+}

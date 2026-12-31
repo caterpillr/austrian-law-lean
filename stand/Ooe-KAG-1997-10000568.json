@@ -307,6 +307,174 @@
         "AustrianLawLean/OoeKAG/Gebuehren.lean",
         "AustrianLawLean/OoeKAG/Patient.lean"
       ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40025674",
+      "hash": "sha256:0eec52273acb0037bd5e6834069c26726dba61ff9feeb15c9753542155c3d230",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40025675",
+      "hash": "sha256:021f19c3b651ae92fde08e84d6a6c9fddc01e7a4346b7106d3354f51f0b131fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40018301",
+      "hash": "sha256:86915089669c83c9915427e1979a8f033fe703ec0524d5f67282ef0c4e36a74b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LOO40011351",
+      "hash": "sha256:ecbb7abfe5f9fa79f730e06f91289389994c9b492134ed4f8489d7b3ce763a66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LOO40018311",
+      "hash": "sha256:749f46988ef46945fba1ae18c450cee1ae92ac6c9e5fbbb0fa879daefc29c3cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40020822",
+      "hash": "sha256:f296219e842b560a7c1b3f21d426744f99b7e280c0ce67814745b73eb5accad9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40019189",
+      "hash": "sha256:9c0424159bb0239f75f23658c4b8e0844b6269ddb1a752a93ab72b1325f50e70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LOO40020823",
+      "hash": "sha256:ad95e9f141ed6c12006163d029c0709f18215a8e95f384d384a745ca81c28b49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "LOO40017433",
+      "hash": "sha256:14592d81eb01f346e4ecd7b8be5b7b5e2e7d4ba5097ef6deffb6066ec3c93ee3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40001579",
+      "hash": "sha256:ec5d855c975f9d084416b76fbd91cd9fb567dab934bc33b815ec9533fb2303cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LOO40011363",
+      "hash": "sha256:e211ce880d3bb9e60193431e72b1a6d4edf0c774d8e584db6a04561ea1dea2e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LOO40007373",
+      "hash": "sha256:4b3f9a910294e953e188023c3efb09b94b386665ea20285cb4955d7a58dff6d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Aufsicht.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -340,6 +508,22 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/OoeKAG/Patient.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. KAG 1997 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. KAG 1997 §96",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Aufsicht.lean"
       ]
     }
   ]

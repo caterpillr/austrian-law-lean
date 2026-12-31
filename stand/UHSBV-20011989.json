@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20011989",
+  "indizes": [
+    "46/01 Bundesstatistikgesetz",
+    "70/01 Schulverwaltung, Schulaufsicht",
+    "72/01 Hochschulorganisation",
+    "72/02 Studienrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "UHSBV",
+      "gesetzesnummer": "20011989",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40246705",
+      "hash": "sha256:34b5760af90facd1ea026831cc3d066d2e3d723dedbe6209ff6ebc5d50597b86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "UHSBV",
+      "gesetzesnummer": "20011989",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40246707",
+      "hash": "sha256:936ce1d5fb7ed794144aaa70aaa0de73357e7ef6749851c2a6750b5a588ab28e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Zulassungsvoraussetzungen.lean"
+      ]
+    }
+  ]
+}

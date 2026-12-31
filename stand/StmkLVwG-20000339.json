@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000339",
+  "indizes": [
+    "0016 Landesverwaltungsgericht"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkLVwG",
+      "gesetzesnummer": "20000339",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40036207",
+      "hash": "sha256:d3a4af682a0cc4c744f77f31af6a599d804fa63475c0726b6a1bb99389a58ccf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

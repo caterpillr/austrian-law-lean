@@ -63,6 +63,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TGVG/DiagrammKauf.lean",
         "AustrianLawLean/TGVG/Pflichten.lean"
       ]
     },
@@ -77,6 +78,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TGVG/DiagrammKauf.lean",
         "AustrianLawLean/TGVG/Pflichten.lean"
       ]
     },
@@ -91,8 +93,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TGVG/Pflichten.lean",
-        "AustrianLawLean/Faelle/Grundstueckserwerb.lean"
+        "AustrianLawLean/Faelle/Grundstueckserwerb.lean",
+        "AustrianLawLean/TGVG/DiagrammKauf.lean",
+        "AustrianLawLean/TGVG/Pflichten.lean"
       ]
     },
     {
@@ -106,6 +109,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TGVG/DiagrammKauf.lean",
         "AustrianLawLean/TGVG/Pflichten.lean"
       ]
     },
@@ -136,9 +140,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TGVG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Grundstueckserwerb.lean",
+        "AustrianLawLean/TGVG/DiagrammKauf.lean",
         "AustrianLawLean/TGVG/Erwerber.lean",
-        "AustrianLawLean/Faelle/Grundstueckserwerb.lean"
+        "AustrianLawLean/TGVG/Pflichten.lean"
       ]
     },
     {
@@ -167,8 +172,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TGVG/Pflichten.lean",
-        "AustrianLawLean/Faelle/Grundstueckserwerb.lean"
+        "AustrianLawLean/Faelle/Grundstueckserwerb.lean",
+        "AustrianLawLean/TGVG/DiagrammKauf.lean",
+        "AustrianLawLean/TGVG/Pflichten.lean"
       ]
     },
     {
@@ -227,8 +233,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TGVG/Fristen.lean",
-        "AustrianLawLean/Faelle/Grundstueckserwerb.lean"
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+        "AustrianLawLean/Faelle/Grundstueckserwerb.lean",
+        "AustrianLawLean/TGVG/Fristen.lean"
       ]
     },
     {
@@ -257,6 +264,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/TGVG/Pflichten.lean"
       ],
       "notiz": "Folgen der Versäumung (nur genannt)"
@@ -317,8 +325,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TGVG/Pflichten.lean",
-        "AustrianLawLean/TGVG/Geltung.lean"
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+        "AustrianLawLean/TGVG/Geltung.lean",
+        "AustrianLawLean/TGVG/Pflichten.lean"
       ],
       "notiz": "Höchststrafe"
     },

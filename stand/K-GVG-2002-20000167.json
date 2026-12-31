@@ -32,6 +32,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/KGVG/Auslaender.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Auszug, nicht ausgewertet)"
@@ -47,6 +48,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/KGVG/Ausnahmen.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 lit a bis d, Abs 2 lit a, b, c, j (Auszug), Abs 3"
@@ -95,11 +98,28 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean",
         "AustrianLawLean/KGVG/Verfahren.lean"
       ],
       "historisch": [
         "LKT40004068"
       ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40016622",
+      "hash": "sha256:53c4e0a8690ea4ce8fb3ed18bf797e77f0b4232da081ca7be8673cfec084480f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Antrag, Frist für Ausländer"
     },
     {
       "kurz": "K-GVG 2002",
@@ -142,6 +162,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/KGVG/Verfahren.lean"
       ]
     },
@@ -244,6 +265,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/KGVG/Verfahren.lean"
       ],
       "historisch": [
@@ -289,7 +311,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/KGVG/Auslaender.lean"
+        "AustrianLawLean/KGVG/Auslaender.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean"
       ]
     },
     {
@@ -332,6 +355,16 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/KGVG/Erwerber.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-GVG 2002 §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KGVG/Ausnahmen.lean"
       ]
     }
   ]

@@ -1,0 +1,21 @@
+digraph "Betrieb übernehmen (Bild 2 von 6)\nUnsicher? Erst fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Betrieb übernehmen (Bild 2 von 6)\nUnsicher? Erst fragen."; labelloc=t; fontname="Helvetica";
+  "genehmigt" [label="Gibt es für diese Anlage\neine Genehmigung?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.aenderungGenehmigungspflichtig", tooltip="Gibt es für diese Anlage eine Genehmigung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#dbe9f7"];
+  "still" [label="Nie begonnen, oder 5 Jahre\noder länger ganz still,\noder aufgelassen?", URL="docs/AustrianLawLean/GewO/Erloeschen80.html#AustrianLawLean.GewO.Erloeschen80.erloschenWegenUnterbrechung", tooltip="Nie begonnen, oder 5 Jahre oder länger ganz still, oder aufgelassen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281311/NOR40281311.html", fillcolor="#f2f2f2"];
+  "gleich" [label="Ist alles noch wie im\nBescheid, und bleibt es so?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.aenderungGenehmigungspflichtig", tooltip="Ist alles noch wie im Bescheid, und bleibt es so?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#f2f2f2"];
+  "erloschen" [label="Offen: Die Genehmigung kann\nerloschen sein. Vor dem\nÖffnen bei der Behörde\nklären.", URL="docs/AustrianLawLean/GewO/Erloeschen80.html#AustrianLawLean.GewO.Erloeschen80.erloschenWegenUnterbrechung", tooltip="Offen: Die Genehmigung kann erloschen sein. Vor dem Öffnen bei der Behörde klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281311/NOR40281311.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter-gilt" [label="Die Genehmigung gilt weiter,\nauch für Sie als neue Person.\nAuflagen einhalten.", URL="docs/AustrianLawLean/GewO/Erloeschen80.html#AustrianLawLean.GewO.Erloeschen80.erloschenWegenUnterbrechung", tooltip="Die Genehmigung gilt weiter, auch für Sie als neue Person. Auflagen einhalten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281311/NOR40281311.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter-aendern" [label="Sie ändern etwas:\nweiter mit Bild 3.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.aenderungGenehmigungspflichtig", tooltip="Sie ändern etwas: weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#d0d0d0", peripheries=2];
+  "klaeren" [label="Offen: Bei der Behörde\nfragen, notfalls Feststellung\nbeantragen (§ 358). Bis dahin\nnicht bauen, nicht betreiben.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.geeignet", tooltip="Offen: Bei der Behörde fragen, notfalls Feststellung beantragen (§ 358). Bis dahin nicht bauen, nicht betreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#d0d0d0", peripheries=2];
+  "neu" [label="Ohne Genehmigung gilt sie\nwie eine neue Anlage:\nBild 1 prüfen.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.genehmigungspflichtig", tooltip="Ohne Genehmigung gilt sie wie eine neue Anlage: Bild 1 prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194277/NOR40194277.html", fillcolor="#d0d0d0", peripheries=2];
+  "genehmigt" -> "still" [label="ja"];
+  "still" -> "erloschen" [label="ja"];
+  "still" -> "gleich" [label="nein"];
+  "gleich" -> "weiter-gilt" [label="ja"];
+  "gleich" -> "weiter-aendern" [label="nein"];
+  "gleich" -> "klaeren" [label="unklar"];
+  "genehmigt" -> "neu" [label="nein"];
+}

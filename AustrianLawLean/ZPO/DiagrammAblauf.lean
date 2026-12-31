@@ -112,7 +112,7 @@ def ablaufDiagramm : Diagramm where
       kn "einspruch" "Einspruch\n(§§ 248, 249)" .zwischen `AustrianLawLean.ZPO.Mahnverfahren245 ``Mahnverfahren245.einspruchRechtzeitig "NOR40030232",
       kn "zurueckweisung" "Klage zurückzuweisen oder zu verbessern\n(§ 230 Abs 2, nicht modelliert)" .ende `AustrianLawLean.ZPO.Klage226 ``Klage226.beantwortungsAuftrag "NOR40030213",
       kn "auftrag" "Auftrag zur\nKlagebeantwortung\n(§ 230 Abs 1)" .zwischen `AustrianLawLean.ZPO.Klage226 ``Klage226.beantwortungsAuftrag "NOR40030213",
-      kn "beantwortung" "Klagebeantwortung\n(§§ 239, 240)" .zwischen `AustrianLawLean.ZPO.Klagebeantwortung239 ``Klagebeantwortung239.beantwortungInhalt "NOR40030218",
+      kn "beantwortung" "Klagebeantwortung\n(§§ 239, 240)" .zwischen `AustrianLawLean.ZPO.Klagebeantwortung239 ``Klagebeantwortung239.beantwortungInhalt "NOR40283024",
       kn "tagsatzung" "Vorbereitende Tagsatzung\n(§ 257)" .zwischen `AustrianLawLean.ZPO.VorbereitendeTagsatzung257 ``VorbereitendeTagsatzung257.vorbereitendeTagsatzungAnzuberaumen "NOR40030237",
       kn "beweis" "Beweisaufnahme\n(§§ 276 ff)" .zwischen `AustrianLawLean.ZPO.Beweisaufnahme276 ``Beweisaufnahme276.aufnahmeInVerhandlung "NOR12020411",
       kn "schluss" "Schluss der Verhandlung\n(§ 193)" .zwischen `AustrianLawLean.ZPO.VerhandlungsSchluss193 ``VerhandlungsSchluss193.schlussErklaeren "NOR40030178",

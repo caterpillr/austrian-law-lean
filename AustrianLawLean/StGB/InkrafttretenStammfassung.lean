@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Inkrafttreten der Stammfassung und der Novellen ab 2026 (§§ 324, 325 StGB)
 
-Fassung: RIS, geltende Fassung vom 13. Dezember 2026 (Gesamtfassung, abgerufen am 15. Dezember 2026), CC BY 4.0. StGB (Gesetzesnummer `10002296`): § 324 `NOR40281270`, § 325 `NOR40281279`. Beide Paragraphen stehen in der Fassung des Strafrechtsänderungsgesetzes 2026, BGBl. I Nr. 92/2026, und gelten seit dem 1. November 2026 (§ 325). Das Stammgesetz selbst ist BGBl. Nr. 60/1974.
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0. StGB (Gesetzesnummer `10002296`): § 324 `NOR40281270`, § 325 `NOR40283198`. § 324 steht in der Fassung des Strafrechtsänderungsgesetzes 2026, BGBl. I Nr. 92/2026; § 325 hat seit dem Bundesgesetz BGBl. I Nr. 109/2026 zwei Absätze (Vorfassung `NOR40281279`, die dort den ganzen Inhalt als einen Absatz hatte). Das Stammgesetz selbst ist BGBl. Nr. 60/1974.
 
 § 324 enthält die Inkrafttretens- und Übergangsregeln der Stammfassung von 1975 (Inkrafttreten, Anstalt für gefährliche Rückfallstäter, Bewährungshelfer für junge Erwachsene), § 325 die Inkrafttretensregel für die Teile, die das Strafrechtsänderungsgesetz 2026 neu fasst. Die Übergangsbestimmungen zum Urteil erster Instanz, zu Antragsdelikten und zur Verjährung (§ 326) stehen im Modul `StGB.UebergangStammfassung`; die Schlussbestimmungen §§ 322, 323, 327, 328 im Modul `StGB.Schlussbestimmungen`.
 
@@ -13,7 +13,8 @@ Zitate:
 * **§ 324 Abs. 2 StGB (Einleitung, Z 1 und Z 2):** „§ 23 und die damit zusammenhängenden Bestimmungen über die Unterbringung in einer Anstalt für gefährliche Rückfallstäter sind auf Taten (§ 23 Abs. 1 Z 1), die vor dem Inkrafttreten dieses Bundesgesetzes begangen worden sind, mit folgender Maßgabe anzuwenden:“ Z 1: „Die Unterbringung in einer Anstalt für gefährliche Rückfallstäter ist nur anzuordnen, wenn zugleich mit den Voraussetzungen nach § 23 auch die Voraussetzungen für die Unterbringung in einem Arbeitshaus nach § 1 Abs. 2 des Arbeitshausgesetzes 1951, BGBl. Nr. 211, vorliegen.“ Z 2: „Die Unterbringung darf nicht länger als fünf Jahre dauern.“
 * **§ 324 Abs. 3 StGB:** „Die §§ 50 und 52 Abs. 3 sind bis zum 31. Dezember 1978 auf Personen, die zur Tatzeit zwar das einundzwanzigste, nicht aber das achtundzwanzigste Lebensjahr vollendet haben, mit der Maßgabe anzuwenden, daß diesen Personen ein Bewährungshelfer nur zu bestellen ist, wenn dies aus besonderen Gründen geboten ist, um den Rechtsbrecher von weiteren mit Strafe bedrohten Handlungen abzuhalten. Das Entsprechende gilt bis zum 31. Dezember 1982 für Personen, die zur Tatzeit bereits das achtundzwanzigste Lebensjahr vollendet haben.“
 * **§ 324 Abs. 4 StGB:** „Welche Bundesgesetze mit dem Tag des Inkrafttretens dieses Bundesgesetzes aufgehoben oder an die Bestimmungen dieses Bundesgesetzes angepaßt werden, bestimmen besondere Bundesgesetze.“
-* **§ 325 StGB:** „§ 33 Abs. 2 und 4, die Überschrift des § 52b, § 64 Abs. 1 Z 4a und 5a, § 90 Abs. 4, § 104a Abs. 3, § 104b samt Überschrift, der 3a. Abschnitt des Besonderen Teils, § 190 Abs. 1a und 1b, § 278 Abs. 2, die Überschrift des fünfundzwanzigsten Abschnitts des Besonderen Teils, § 321c Z 1, § 321f Abs. 1 Z 2, 4 und 5, die Überschrift nach § 321k sowie die §§ 322 bis 328 samt Überschriften in der Fassung des Strafrechtsänderungsgesetzes 2026, BGBl. I Nr. 92/2026 treten mit 1. November 2026 in Kraft.“
+* **§ 325 Abs 1 StGB:** „§ 33 Abs. 2 und 4, die Überschrift des § 52b, § 64 Abs. 1 Z 4a und 5a, § 90 Abs. 4, § 104a Abs. 3, § 104b samt Überschrift, der 3a. Abschnitt des Besonderen Teils, § 190 Abs. 1a und 1b, § 278 Abs. 2, die Überschrift des fünfundzwanzigsten Abschnitts des Besonderen Teils, § 321c Z 1, § 321f Abs. 1 Z 2, 4 und 5, die Überschrift nach § 321k sowie die §§ 322 bis 328 samt Überschriften in der Fassung des Strafrechtsänderungsgesetzes 2026, BGBl. I Nr. 92/2026 treten mit 1. November 2026 in Kraft.“
+* **§ 325 Abs 2 StGB:** „§ 165 Abs. 5 in der Fassung des Bundesgesetzes BGBl. I Nr. 109/2026 tritt mit dem der Kundmachung folgenden Tag in Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -43,7 +44,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **§ 324 Abs. 1 (`inkraft_stammfassung_beispiele`):** Ab dem 1. Jänner 1975 ist das StGB in Kraft; für frühere Tage sagt der Absatz nichts (`none`).
 * **§ 324 Abs. 2 (`unterbringung_beispiele`, `unterbringung_nur_abs2`, `dauer_beispiele`):** Für Taten vor dem 1. Jänner 1975 schließt Z 1 die Unterbringung aus, wenn eine der beiden Voraussetzungen (§ 23 und Arbeitshaus) feststehend fehlt, ist sie nicht ausgeschlossen, wenn beide vorliegen (die Anordnung hängt dann von § 23), und offen, wenn eine offen ist und keine feststehend fehlt. Z 2: höchstens fünf Jahre. Für Taten ab dem 1. Jänner 1975 sagt Abs. 2 nichts.
 * **§ 324 Abs. 3 (`bewaehrungshelfer_beispiele`, `bewaehrungshelfer_28_ab_1975`, `bewaehrungshelfer_nach_frist_keine_aussage`):** Besondere Gründe sind für die Bestellung eines Bewährungshelfers nötig: bei Personen von 21 bis 27 Jahren zur Tatzeit bis 31. Dezember 1978, ab 28 Jahren bis 31. Dezember 1982; nach Ablauf und für Jüngere sagt Abs. 3 nichts.
-* **§ 325 (`inkraft325_beispiele`, `inkraft325_grenzen`, `inkraft_zwei_daten`):** Die genannten Bestimmungen treten am 1. November 2026 in Kraft; § 322 bis § 328 liegen im Bereich, § 321 und § 329 nicht.
+* **§ 325 (`inkraft325_beispiele`, `inkraft325_grenzen`, `inkraft_zwei_daten`, `inkraft325Abs2_grenze`):** Die in Abs 1 genannten Bestimmungen treten am 1. November 2026 in Kraft; § 322 bis § 328 liegen im Bereich, § 321 und § 329 nicht. § 165 Abs 5 in der neuen Fassung gilt seit dem 24. Dezember 2026 (Abs 2; Kundmachung am 23. Dezember 2026).
 
 **Annahmen:** (1) Alle Zeitpunkte sind Kalendertage (`Datum`); die Gültigkeit der Tage wird nicht geprüft. (2) Tage, die der Wortlaut nennt („bis zum 31. Dezember 1978“), zählen mit; „mit 1. November 2026 in Kraft“ heißt Beginn des Tages. (3) Bei `none` sagt das Modell nichts, kein Umkehrschluss. (4) Die Voraussetzungen von § 23 und des Arbeitshauses sind Wertungen des Aufrufers (Voreinstellung `.offen`); die Frage, ob das Arbeitshausgesetz noch gilt, stellt sich nach RS0096435 nicht. (5) Das Alter zur Tatzeit ist in vollendeten Lebensjahren gegeben. (6) Unterbringungsbeginn und -ende sind Kalendertage; ob der Beginn mitzählt, sagt der Wortlaut nicht.
 
@@ -56,7 +57,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 324, 325 StGB (Inkrafttreten der Stammfassung am 1. 1. 1975, Unterbringung, Bewährungshelfer 21 bis 27 Jahre), OGH RS0090177 und weitere zum alten § 322 | `inkraft_zwei_daten`, `dauerZulaessig`, `bewaehrungshelfer`
+-- Modultabelle: §§ 324, 325 StGB (Inkrafttreten der Stammfassung am 1. 1. 1975, Unterbringung, Bewährungshelfer 21 bis 27 Jahre), OGH RS0090177 und weitere zum alten § 322 | `inkraft_zwei_daten`, `inkraft325Abs2_grenze`, `dauerZulaessig`, `bewaehrungshelfer`
 
 namespace AustrianLawLean.StGB.InkrafttretenStammfassung
 
@@ -226,20 +227,28 @@ inductive Bestimmung where
   deriving DecidableEq, Repr
 
 /-- § 325: Wird die Bestimmung genannt? Die §§ 322 bis 328 sind als Bereich genannt (beide Grenzen eingeschlossen).
-    @key p325/t1 -/
+    @key p325/abs1 -/
 def genannt325 : Bestimmung → Bool
   | .paragraph n => 322 ≤ n && n ≤ 328
   | .andere => false
   | _ => true
 
-/-- § 325: Die genannten Bestimmungen treten mit dem 1. November 2026 in Kraft.
-    @key p325/t1 -/
+/-- § 325 Abs 1: Die genannten Bestimmungen treten mit dem 1. November 2026 in Kraft.
+    @key p325/abs1 -/
 def inkraft325 : Datum := ⟨2026, 11, 1⟩
 
-/-- § 325: Tritt die Bestimmung am Tag `tag` in der Fassung des Strafrechtsänderungsgesetzes 2026 in Kraft? Ab dem 1. November 2026 `some true`, wenn die Bestimmung genannt ist; sonst sagt § 325 nichts (`none`).
-    @key p325/t1 -/
+/-- § 325: Tritt die Bestimmung am Tag `tag` in der Fassung des Strafrechtsänderungsgesetzes 2026 in Kraft? Ab dem 1. November 2026 `some true`, wenn die Bestimmung genannt ist; sonst sagt § 325 Abs 1 nichts (`none`).
+    @key p325/abs1 -/
 def inKraft325 (b : Bestimmung) (tag : Datum) : Option Bool :=
   if genannt325 b && Datum.le inkraft325 tag then some true else none
+
+/-- § 325 Abs 2: § 165 Abs 5 in der Fassung BGBl. I Nr. 109/2026 gilt ab dem 24. Dezember 2026, dem Tag nach der Kundmachung (ausgegeben am 23. Dezember 2026); davor sagt Abs 2 nichts (`none`).
+    @key p325/abs2 -/
+def inKraft325Abs2 (tag : Datum) : Option Bool :=
+  if Datum.le ⟨2026, 12, 24⟩ tag then some true else none
+
+/-- **Befund (§ 325 Abs 2):** Am 24. Dezember 2026 gilt die neue Fassung, am 23. Dezember sagt der Absatz nichts. -/
+theorem inkraft325Abs2_grenze : inKraft325Abs2 ⟨2026, 12, 24⟩ = some true ∧ inKraft325Abs2 ⟨2026, 12, 23⟩ = none := by decide
 
 /-- **Befund (§ 325):** Genannte Bestimmungen sind ab dem 1. November 2026 in Kraft, davor keine Aussage; nicht genannte nie. -/
 theorem inkraft325_beispiele :

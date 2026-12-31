@@ -1,0 +1,82 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000267",
+  "indizes": [
+    "5520 Bergwacht, Naturwacht"
+  ],
+  "normen": [
+    {
+      "kurz": "TirBergwachtG",
+      "gesetzesnummer": "20000267",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40050078",
+      "hash": "sha256:cd557037cbf060ffdcbf32d18508760dffbc9b4fce1a18141a7f83eb7feb97cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "LTI40043367"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirBergwachtG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "TirBergwachtG",
+      "gesetzesnummer": "20000267",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40009545",
+      "hash": "sha256:7bfb8674389f69627eb00fde11614a05f2e77dd07d81be4c8723201537a28eee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBergwachtG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "TirBergwachtG",
+      "gesetzesnummer": "20000267",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40009542",
+      "hash": "sha256:cf58addd88145ec8748a2d02d5c064d8c8c7cc5042fb504ae1b1869b134dc09b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBergwachtG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "TirBergwachtG",
+      "gesetzesnummer": "20000267",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40034805",
+      "hash": "sha256:7e50319ddc16e38137cb2aec69e208e3a9c5e4853fb9507aaf937b5d5cddc603",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBergwachtG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "TirBergwachtG",
+      "gesetzesnummer": "20000267",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40035629",
+      "hash": "sha256:27d9d4ac06448e7b8269e79375233cf0a4eafddf514ba9c656c72a036e2b4f28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBergwachtG/Befugnisse.lean"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,8 @@ Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Fo
 
 ## Nicht modelliert
 
+Einige der hier genannten Bestimmungen sind inzwischen in `AustrianLawLean.TaxiTirol.Fahrdienst` modelliert.
+
 § 2 (Pflichten des Lenkers im Einzelnen, Auskünfte, Fundsachen), § 3 Abs 1, 2, 6 und 7 (Bauart, Ein- und Ausstieg, bargeldlose Bezahlung nach Abs 6, Zustand), § 4 Abs 2 bis 4 (Kennzeichentafeln, Anzeige bei der Fachgruppe, Mietfahrzeuge), § 5 Abs 2 und 3 (AST-Verkehr, Abnahme des Schildes auf Verlangen), § 6 (Anbringung von Name und Standort), § 11 (Einzelvergabe von Sitzplätzen), § 12 Abs 1 und 3 (Mitbeförderung, Assistenzhunde nach § 39a BBG), § 13 (Rauchverbot), § 14 Abs 4 und 5 (Anreihen, Beleuchtung), § 16 Abs 1, 2, 4, 5 (Nachrücken, Anwesenheit, Motor), § 17 Abs 2 (nur als Eingabe in `haltenTirol`), § 18 bis 20 (Gästewagen, Schülertransporte), § 21 (Strafen bis 7 267 Euro, Unternehmer).
 
 Keine Rechtsauskunft. Siehe README.

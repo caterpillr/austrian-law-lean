@@ -1,0 +1,28 @@
+digraph "Bild 7: Was schließt aus? Teil 2" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7: Was schließt aus? Teil 2"; labelloc=t; fontname="Helvetica";
+  "verbot" [label="Läuft ein Verfahren zur\nAufenthaltsbeendigung, oder\ngibt es eine Rückkehr-\nentscheidung, ein Aufenthalts-\noder Einreiseverbot, eine\nAusweisung (letzte 18 Monate)\noder eine Rückführung eines\nEWR-Staats oder der Schweiz?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Läuft ein Verfahren zur Aufenthaltsbeendigung, oder gibt es eine Rückkehr- entscheidung, ein Aufenthalts- oder Einreiseverbot, eine Ausweisung (letzte 18 Monate) oder eine Rückführung eines EWR-Staats oder der Schweiz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#dbe9f7"];
+  "tat" [label="Gibt es Gründe, die ein\nEinreiseverbot tragen, etwa\nScheinehe, Scheinadoption,\nbestimmte Verurteilungen,\nProstitutionsstrafe oder\nTerror- und Gewaltbezug?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Gibt es Gründe, die ein Einreiseverbot tragen, etwa Scheinehe, Scheinadoption, bestimmte Verurteilungen, Prostitutionsstrafe oder Terror- und Gewaltbezug?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "verw" [label="Wurden Sie mehr als einmal\nwegen schwerer Verwaltungs-\nübertretungen bestraft (etwa\nAlkohol am Steuer, ohne\nFührerschein, Fremdenrecht)?\n(Zählt nicht bei Bild 2 mit\n10 Jahren.)", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Wurden Sie mehr als einmal wegen schwerer Verwaltungs- übertretungen bestraft (etwa Alkohol am Steuer, ohne Führerschein, Fremdenrecht)? (Zählt nicht bei Bild 2 mit 10 Jahren.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "sich" [label="Gibt es Zweifel an Ihrer\nHaltung zur Republik,\nSicherheitsbedenken,\nExtremismus, schädliche\nKontakte zu fremden Staaten\noder Folgen für Österreichs\nBeziehungen zu anderen?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Gibt es Zweifel an Ihrer Haltung zur Republik, Sicherheitsbedenken, Extremismus, schädliche Kontakte zu fremden Staaten oder Folgen für Österreichs Beziehungen zu anderen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "aufverbot" [label="Derzeit nicht. Fragen Sie eine\nRechtsberatung, was das\nHindernis beendet und wann.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Derzeit nicht. Fragen Sie eine Rechtsberatung, was das Hindernis beendet und wann.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "tat53" [label="Offen: Die Behörde prüft, ob\nsolche Tatsachen vorliegen. Dann\ndarf nicht verliehen werden.\nLassen Sie sich vorher beraten.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Offen: Die Behörde prüft, ob solche Tatsachen vorliegen. Dann darf nicht verliehen werden. Lassen Sie sich vorher beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "verwaltung" [label="Derzeit nicht. Nach der Tilgung\nder Strafen wieder prüfen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Derzeit nicht. Nach der Tilgung der Strafen wieder prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "sicherheit" [label="Offen: Die Behörde wägt das ab.\nLassen Sie sich beraten, bevor\nSie den Antrag stellen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Offen: Die Behörde wägt das ab. Lassen Sie sich beraten, bevor Sie den Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter8" [label="Weiter mit Bild 8.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Weiter mit Bild 8.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausschlussoffen" [label="Offen: Holen Sie einen\nStrafregisterauszug und Ihre\nAufenthaltsunterlagen und\nfragen Sie die Behörde.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Offen: Holen Sie einen Strafregisterauszug und Ihre Aufenthaltsunterlagen und fragen Sie die Behörde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "verbot" -> "aufverbot" [label="ja"];
+  "verbot" -> "tat" [label="nein"];
+  "tat" -> "tat53" [label="ja"];
+  "tat" -> "verw" [label="nein"];
+  "verw" -> "verwaltung" [label="ja"];
+  "verw" -> "sich" [label="nein"];
+  "sich" -> "sicherheit" [label="ja"];
+  "sich" -> "weiter8" [label="nein"];
+  "sich" -> "ausschlussoffen" [label="unklar"];
+  "verw" -> "ausschlussoffen" [label="unklar"];
+  "tat" -> "ausschlussoffen" [label="unklar"];
+  "verbot" -> "ausschlussoffen" [label="unklar"];
+}

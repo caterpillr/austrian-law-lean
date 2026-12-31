@@ -149,7 +149,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FinStrG/DiagrammSelbstanzeige.lean"
       ],
       "notiz": "nur Abs 1 lit a und Abs 2 zitiert"
     },
@@ -340,7 +341,7 @@
       "bekannt": [
         "NOR40274641"
       ],
-      "notiz": "künftige Fassung (ab 2028, Inkrafttreten nicht geprüft): Abs 5 FinanzOnline-Formular, Abs 6 aufgehoben",
+      "notiz": "künftige Fassung ab 1. Jänner 2027 (§ 323 Abs 88): Abs 5 FinanzOnline-Formular, Abs 6 aufgehoben",
       "dateien": [
         "AustrianLawLean/BAO/Schenkungsmeldung.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean"
@@ -483,13 +484,13 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "86",
-      "dokumentnummer": "NOR40274629",
+      "dokumentnummer": "NOR12043859",
       "dateien": [
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
       ],
       "notiz": "Abs 1: Mängelbehebung (ab 1. 1. 2027); Abgleich 9. 12. 2026: bis 31. 12. 2026 gilt die alte Fassung NOR12043859 (mündliche Anbringen), Mängelbehebung steht bis dahin in § 85 Abs 2",
       "bekannt": [
-        "NOR12043859"
+        "NOR40274629"
       ]
     },
     {
@@ -684,6 +685,9 @@
         "AustrianLawLean/BAO/BegleitendeKontrolle153a.lean",
         "AustrianLawLean/BAO/Gemeinnuetzigkeit34.lean",
         "AustrianLawLean/BAO/Uebergang323.lean"
+      ],
+      "bekannt": [
+        "NOR40279885"
       ]
     },
     {
@@ -1713,7 +1717,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BAO/Zustaendigkeit49.lean"
+        "AustrianLawLean/BAO/Zustaendigkeit49.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteVerweise.lean"
       ]
     },
     {
@@ -1960,6 +1965,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Geheimhaltung48a.lean"
+      ],
+      "bekannt": [
+        "NOR40279881"
       ]
     },
     {
@@ -4632,6 +4640,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Uebergang317.lean"
+      ],
+      "bekannt": [
+        "NOR40279884"
       ]
     },
     {
@@ -5282,6 +5293,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Vorlage262.lean"
+      ],
+      "bekannt": [
+        "NOR40274689"
       ]
     },
     {
@@ -5334,6 +5348,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Gerichtsverfahren268.lean"
+      ],
+      "bekannt": [
+        "NOR40274690"
       ]
     },
     {
@@ -5360,6 +5377,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Verhandlung274.lean"
+      ],
+      "bekannt": [
+        "NOR40274692"
       ]
     },
     {
@@ -5373,6 +5393,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Entscheidung278.lean"
+      ],
+      "bekannt": [
+        "NOR40274695"
       ]
     },
     {
@@ -5386,6 +5409,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnisbeschwerde283.lean"
+      ],
+      "bekannt": [
+        "NOR40274696"
       ]
     },
     {
@@ -5399,6 +5425,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnisbeschwerde283.lean"
+      ],
+      "bekannt": [
+        "NOR40274697"
       ]
     },
     {

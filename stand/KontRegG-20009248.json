@@ -1,0 +1,77 @@
+{
+  "gesetzesnummer": "20009248",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40278471",
+      "hash": "sha256:ad27d92c0ff2ad2b1392cb676b506bb5b092dc33d1df02657b7a433a153ab842",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Kontenregister.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40246334",
+      "hash": "sha256:311a85be00654a77a026014eed233a4bf6bd66688394e146f35138aff8f8932f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Kontenregister.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40246335",
+      "hash": "sha256:557e550ce3c653e1939ba15bc64bbca1aa933a76a282f2182cceb9341db53a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Kontenregister.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40278472",
+      "hash": "sha256:2867121dfa92721894e48e1ba408083094a7f28fb2a3606d168a72edd3e62815",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Konteneinschau.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278473",
+      "hash": "sha256:91adb2763be32acc884ce4d743ed0b601a40ef325e05cf6e8f6f6b3f95725345",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Konteneinschau.lean"
+      ]
+    }
+  ]
+}

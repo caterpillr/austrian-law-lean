@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Nachentrichtung von Pensionsbeiträgen je Monat der Auswanderung (begünstigte Personen nach den §§ 500 ff ASVG, Zeiten bis 31. März 1959) | 47,45 € je Monat | 49,63 € je Monat | [§ 502 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275010/NOR40275010.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/ASVG/NsVerfolgte500.lean) |

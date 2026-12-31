@@ -7,7 +7,7 @@ import AustrianLawLean.GrEStG.Uebergang
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, Grunderwerbsteuergesetz 1987 (Gesetzesnummer
 10004531). § 1 (`NOR40269926`), § 3 (`NOR40269927`), § 4 (`NOR40273537`), § 5 (`NOR12049301`),
-§ 6 (`NOR40269929`), § 7 (`NOR40273540`).
+§ 6 (`NOR40269929`), § 7 (`NOR40273538`).
 
 Zitate:
 * **§ 1 Abs 1 Z 1 und 2 GrEStG:** „Der Grunderwerbsteuer unterliegen die folgenden Rechtsvorgänge,

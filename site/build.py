@@ -83,13 +83,16 @@ Das Verzeichnis von `--daten` wird bei jedem Lauf neu angelegt. Braucht die Pake
 """
 
 import argparse
+import collections
 import functools
 import datetime
 import html
 import json
 import re
 import shutil
+import subprocess
 import sys
+import zoneinfo
 from pathlib import Path
 from typing import Callable
 
@@ -102,11 +105,14 @@ from markdown.extensions.toc import slugify as toc_slugify  # Anker wie im Inhal
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
+import codezeilen  # noqa: E402  (Codezeilen je Sprache)
+import statistik  # noqa: E402  (Zahlen der Seite „Statistik“)
 import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
+import uebersicht_beitraege  # noqa: E402  (Beiträge je Gesetz zu den Übersichtsseiten)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
                              link_zahlen, ziele, zuordnung)  # noqa: E402
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
-TITEL = "Österreichisches Recht in Lean 4"
+TITEL = "lean-hat-recht.at"  # Name im Kopf und im Browsertab, wie die Adresse
 
 SEITEN = [
     # (Quelle, Ausgabe); Name und Platz im Menü stehen in MENUE
@@ -140,7 +146,14 @@ SEITEN = [
 # (Quelle, Ausgabe, Name im Menü, Satz). Einzige Quelle für den Bau, das Menü „Alltag“ und die Tabellen auf `uebersichten.html`; eine
 # neue Seite braucht nur eine Zeile hier. Quelle `None`: eine Hauptseite, die in `SEITEN` steht und hier ihren Platz im Menü hat.
 # Reihenfolge: was vermutlich zuerst gebraucht wird, steht vorne.
+# „Lebensbereiche“ sind Einstiegsseiten von Hand (`site/wohnen-und-miete.md` usw.) mit Links auf Fragen, Prüfungen, Bäume und Übersichten.
 UEBERSICHT_GRUPPEN = [
+    ("Lebensbereiche", [
+        ("site/wohnen-und-miete.md", "wohnen-und-miete.html", "Wohnen und Miete", "Mietvertrag, Kündigung, Heizkosten, Kauf, Bauen, Nachbarn."),
+        ("site/arbeit.md", "arbeit.html", "Arbeit", "Urlaub, Krankenstand, Kündigung, Karenz."),
+        ("site/auto-und-verkehr.md", "auto-und-verkehr.html", "Auto und Verkehr", "Führerschein, Tempo, Section Control, Parken."),
+        ("site/erben-und-testament.md", "erben-und-testament.html", "Erben und Testament", "Testament, Pflichtteil, Steuern, Todesfall."),
+    ]),
     ("Fristen und Behörden", [
         ("site/fristen.md", "fristen.html", "Fristen", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
         ("site/meldepflichten.md", "meldepflichten.html", "Was muss ich melden?", "Umzug, Geburt, Heirat, Todesfall: wem Sie was bis wann melden."),
@@ -154,34 +167,32 @@ UEBERSICHT_GRUPPEN = [
         ("site/landesabgaben.md", "landesabgaben.html", "Abgaben in Land und Gemeinde", "Übernachten, Zweitwohnung, Hund, ORF und Bauen: die neun Länder nebeneinander."),
     ]),
     ("Familie und Alter", [
+        ("site/lehrplaene.md", "lehrplaene.html", "Lehrpläne", "Welcher Lehrplan für welche Schule gilt, Bund und Länder, mit Link ins RIS."),
         ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
         ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
         ("site/bestattung.md", "bestattung.html", "Todesfall und Bestattung", "Wer entscheidet, wie lange Zeit ist, Urne daheim: die neun Länder nebeneinander."),
     ]),
     ("Zusammenleben", [
         ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
-        ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
+        ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
+        ("site/laerm.md", "laerm.html", "Lärm", "Rasenmähen, Musik, Lärm am Abend: die neun Länder nebeneinander."),
+        ("site/betteln.md", "betteln.html", "Betteln", "Auf der Straße um Geld bitten: was in den neun Ländern erlaubt und verboten ist."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+        ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen darf, Wahlkarte, Fristen, ungültige Stimmen und Vorzugsstimmen."),
+        ("site/mandatsrechner.md", "mandatsrechner.html", "Mandatsrechner", "Stimmen schieben und sehen, wie die 183 Sitze im Nationalrat verteilt werden."),
+        ("site/nationalratswahl-kandidieren.md", "nationalratswahl-kandidieren.html", "Für den Nationalrat kandidieren", "Wer wählbar ist und wie eine Partei auf den Stimmzettel kommt."),
+        ("site/nationalratswahl-auszaehlung.md", "nationalratswahl-auszaehlung.html", "Auszählung und Wahlbehörden", "Wer die Nationalratswahl leitet, wann gezählt wird und was bei einer Wiederholung gilt."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [
-        ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
+        ("site/zelten.md", "zelten.html", "Zelten und Wohnmobil", "Zelten, im Wohnmobil oder im Auto schlafen: die neun Länder nebeneinander."),
+        ("site/baeume-faellen.md", "baeume-faellen.html", "Bäume fällen", "Darf der Baum im Garten weg? Baumschutz: die neun Länder nebeneinander."),
         ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
-        ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
+        ("site/fischen.md", "fischen.html", "Fischen", "Karte, Alter, Behinderung, fremde Grundstücke und Strafen: die Länder nebeneinander."),
+        ("site/jagen.md", "jagen.html", "Jagen", "Jagdkarte, Jagd auf eigenem Grund, Wildschaden: die neun Länder nebeneinander."),
     ]),
     ("Andere Länder", [
-        ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, nach Thema und Land."),
-        ("site/rechtshilfe.md", "rechtshilfe.html", "Rechtshilfe und Auslieferung", "Auf welchen Vertrag sich Österreich mit einem Land bei Auslieferung und Rechtshilfe beruft."),
-        ("site/steuervertraege.md", "steuervertraege.html", "Steuern und Zoll mit anderen Ländern", "Welche Verträge es mit einem Land über Einkommen, Erbschaft, Auskünfte und Zoll gibt."),
-        ("site/sozialvertraege.md", "sozialvertraege.html", "Pension und Krankenversicherung mit anderen Ländern", "Mit welchem Land es Abkommen über Pension, Krankheit, Unfall und Arbeitslosigkeit gibt."),
-        ("site/reisevertraege.md", "reisevertraege.html", "Reisen, Visum und Aufenthalt: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Visum, Rückübernahme, Grenzübertritt und Arbeit gibt."),
-        ("site/verkehrsvertraege.md", "verkehrsvertraege.html", "Flug, Bahn, Straße und Schiff: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Flüge, Lkw, Busse, Bahn und Schiffe gibt."),
-        ("site/kulturvertraege.md", "kulturvertraege.html", "Schule, Studium, Kultur und Wissenschaft: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Zeugnisse, Studium, Kultur, Forschung und Film gibt."),
-        ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html", "Polizei, Sicherheit und Katastrophenhilfe: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Polizei, Militär, Rettung und Strahlenschutz gibt."),
-        ("site/wirtschaftsvertraege.md", "wirtschaftsvertraege.html", "Investitionen, Handel und Wirtschaft: Verträge mit anderen Ländern", "Mit welchem Land es Abkommen über Investitionsschutz, Handel, Marken, Entwicklung und Kredite gibt."),
-        ("site/grenzvertraege.md", "grenzvertraege.html", "Grenze, Flüsse und Umwelt: Verträge mit anderen Ländern", "Welche Verträge es mit den Nachbarn über Staatsgrenze, Grenzübergänge, Flüsse und Umwelt gibt."),
-        ("site/konsularvertraege.md", "konsularvertraege.html", "Botschaften, Konsulate und internationale Organisationen", "Konsularverträge je Land und Verträge mit UNO, OPEC und anderen Organisationen."),
-        ("site/weiterevertraege.md", "weiterevertraege.html", "Freundschaft, Kirche, Kriegsfolgen und anderes", "Konkordat, Entschädigung nach den Kriegen, alte Verträge, Amateurfunk und mehr."),
+        ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, von Auslieferung bis Zoll, nach Thema und Land."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
@@ -189,6 +200,22 @@ UEBERSICHT_GRUPPEN = [
     ]),
 ]
 SEITEN += [(z[0], z[1]) for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen if z[0]]
+# Themenseiten der Verträge mit anderen Ländern: (Quelle, Ausgabe). Sie stehen nicht im Menü, sondern in der Tabelle „Themen“ auf
+# `vertraege.html` (Daten: `site/laendervertraege.json`); im Kopf ist dort „Verträge mit anderen Ländern“ markiert.
+VERTRAG_SEITEN = [
+    ("site/rechtshilfe.md", "rechtshilfe.html"),
+    ("site/steuervertraege.md", "steuervertraege.html"),
+    ("site/sozialvertraege.md", "sozialvertraege.html"),
+    ("site/reisevertraege.md", "reisevertraege.html"),
+    ("site/verkehrsvertraege.md", "verkehrsvertraege.html"),
+    ("site/kulturvertraege.md", "kulturvertraege.html"),
+    ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html"),
+    ("site/wirtschaftsvertraege.md", "wirtschaftsvertraege.html"),
+    ("site/grenzvertraege.md", "grenzvertraege.html"),
+    ("site/konsularvertraege.md", "konsularvertraege.html"),
+    ("site/weiterevertraege.md", "weiterevertraege.html"),
+]
+SEITEN += VERTRAG_SEITEN
 
 
 def uebersichten_tabelle() -> str:
@@ -209,17 +236,12 @@ def gruppen_untermenue() -> list[tuple]:
 # Gruppe: (Titel, Satz auf der Startseite, Abschnitte); Abschnitt: (Zwischentitel oder "", Einträge); Eintrag: (Ziel, Name im Menü,
 # Beschreibung auf der Startseite[, Untermenü]). Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es
 # klappt im Kopf seitlich auf und fehlt auf der Startseite. Trenner True zieht nach dem Eintrag einen Strich.
-# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz. Ein Ziel mit
-# Anker (`uebersichten.html#wohnen-und-miete`) zählt nicht als Platz der Seite.
+# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz. Ziele sind
+# ganze Seiten, keine Sprungmarken: Ein Menüpunkt, der nur weiter unten auf einer anderen Seite landet, verwirrt (Harald 28. 12. 2026).
 MENUE = [
     ("Alltag", "Kurz nachsehen, was gilt.", [
-        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen auf einer Seite.")]),
-        ("Lebensbereiche", [
-            ("uebersichten.html#wohnen-und-miete", "Wohnen und Miete", "Mietvertrag, Kündigung, Heizkosten, Nachbarn."),
-            ("uebersichten.html#arbeit", "Arbeit", "Urlaub, Krankenstand, Kündigung, Karenz."),
-            ("uebersichten.html#auto-und-verkehr", "Auto und Verkehr", "Führerschein, Tempo, Section Control, Parken."),
-            ("uebersichten.html#erben-und-testament", "Erben und Testament", "Testament, Verlassenschaft, Steuern."),
-        ]),
+        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen in einer Liste."),
+              ("diagramme.html", "Entscheidungsbäume", "Mit ein paar Fragen zum Ergebnis, etwa zu Arbeit, Führerschein und Polizei.")]),
     ] + [(titel, [z[1:] for z in zeilen]) for titel, zeilen in UEBERSICHT_GRUPPEN]),
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [("", [
         ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
@@ -236,14 +258,13 @@ MENUE = [
         ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
         ("gesetze/gruppen.html", "Gleichartige Verordnungen", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
          gruppen_untermenue()),
-        ("karte.html", "Was schon erfasst ist", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
+        ("karte.html", "Karte: Was schon erfasst ist", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
     ])]),
     ("Was auffällt", "Was beim genauen Lesen der Gesetze sichtbar wird.", [("", [
         ("befunde.html", "Leicht übersehen", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
         ("spannungen.html", "Gesetz und Gerichte", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
         ("ris-abweichungen.html", "Fehler im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
-        ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
     ])]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
         ("", [
@@ -256,6 +277,7 @@ MENUE = [
         ]),
         ("Der Lean-Code", [
             ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
+            ("statistik.html", "Statistik", "Wie viele Sätze, Beispiele und Bestimmungen es gibt und wie bewiesen wird."),
             ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
             ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
             (REPO, "GitHub", "Quellcode, Issues und Beiträge."),
@@ -269,7 +291,7 @@ def menue_eintraege() -> list[tuple[str, tuple]]:
     return [(g, e) for g, _, abschnitte in MENUE for _, eintraege in abschnitte for e in eintraege]
 
 
-# Unterseiten unter „Diagramme“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Diagramme“.
+# Unterseiten unter „Entscheidungsbäume“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Entscheidungsbäume“.
 DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
@@ -282,7 +304,124 @@ DIAGRAMM_SEITEN = [
     ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
+    ("site/schaden-diagramme.md", "diagramme/schaden.html"),
+    ("site/schaden-wer-diagramm.md", "diagramme/schaden-wer.html"),
+    ("site/schaden-frist-diagramm.md", "diagramme/schaden-frist.html"),
+    ("site/schaden-unfall-diagramm.md", "diagramme/schaden-unfall.html"),
+    ("site/arbeit-diagramme.md", "diagramme/arbeit.html"),
+    ("site/selbstaendig-diagramme.md", "diagramme/selbstaendig.html"),
+    ("site/unternehmen-diagramme.md", "diagramme/unternehmen.html"),
+    ("site/ruege-diagramm.md", "diagramme/ware-ruegen.html"),
+    ("site/buecher-diagramm.md", "diagramme/buecher.html"),
+    ("site/veranstaltung-diagramm.md", "diagramme/veranstaltung.html"),
+    ("site/gewerbe-diagramm.md", "diagramme/gewerbe.html"),
+    ("site/betriebsanlage-diagramm.md", "diagramme/betriebsanlage.html"),
+    ("site/kleinunternehmer-diagramm.md", "diagramme/kleinunternehmer.html"),
+    ("site/schule-diagramme.md", "diagramme/schule.html"),
+    ("site/aufsteigen-diagramm.md", "diagramme/aufsteigen.html"),
+    ("site/studienbeihilfe-diagramm.md", "diagramme/studienbeihilfe.html"),
+    ("site/studienbeitrag-diagramm.md", "diagramme/studienbeitrag.html"),
+    ("site/aufenthalt-diagramme.md", "diagramme/aufenthalt.html"),
+    ("site/staatsbuergerschaft-diagramm.md", "diagramme/staatsbuergerschaft.html"),
+    ("site/staatsbuergerschaft-verlust-diagramm.md", "diagramme/staatsbuergerschaft-verlust.html"),
+    ("site/zivildienst-diagramm.md", "diagramme/zivildienst.html"),
+    ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
+    ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
+    ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
+    ("site/arbeitslosengeld-diagramm.md", "diagramme/arbeitslosengeld.html"),
+    ("site/sperre-diagramm.md", "diagramme/sperre.html"),
+    ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/orf-beitrag-diagramm.md", "diagramme/orf-beitrag.html"),
+    ("site/grund-diagramme.md", "diagramme/grund.html"),
+    ("site/wildschaden-diagramm.md", "diagramme/wildschaden.html"),
+    ("site/grundkauf-bgld-diagramm.md", "diagramme/grundkauf-bgld.html"),
+    ("site/grundkauf-noe-diagramm.md", "diagramme/grundkauf-noe.html"),
+    ("site/grundkauf-ooe-diagramm.md", "diagramme/grundkauf-ooe.html"),
+    ("site/grundkauf-ktn-diagramm.md", "diagramme/grundkauf-ktn.html"),
+    ("site/grundkauf-sbg-diagramm.md", "diagramme/grundkauf-sbg.html"),
+    ("site/grundkauf-stmk-diagramm.md", "diagramme/grundkauf-stmk.html"),
+    ("site/grundkauf-tirol-diagramm.md", "diagramme/grundkauf-tirol.html"),
+    ("site/grundkauf-vbg-diagramm.md", "diagramme/grundkauf-vbg.html"),
+    ("site/grundkauf-wien-diagramm.md", "diagramme/grundkauf-wien.html"),
+    ("site/autoimport-diagramm.md", "diagramme/autoimport.html"),
+    ("site/grunderwerbsteuer-diagramm.md", "diagramme/grunderwerbsteuer.html"),
+    ("site/steuererklaerung-diagramm.md", "diagramme/steuererklaerung.html"),
+    ("site/steuern-diagramme.md", "diagramme/steuern.html"),
+    ("site/immobilienertragsteuer-diagramm.md", "diagramme/immobilienertragsteuer.html"),
+    ("site/beschuldigt-diagramme.md", "diagramme/beschuldigt.html"),
+    ("site/vorstrafe-diagramm.md", "diagramme/vorstrafe.html"),
+    ("site/selbstanzeige-diagramm.md", "diagramme/selbstanzeige.html"),
+    ("site/opfer-diagramm.md", "diagramme/opfer.html"),
+    ("site/pflege-diagramme.md", "diagramme/pflege.html"),
+    ("site/pflegegeld-diagramm.md", "diagramme/pflegegeld.html"),
+    ("site/vertretung-diagramm.md", "diagramme/vertretung.html"),
+    ("site/freiheit-diagramm.md", "diagramme/freiheit.html"),
+    ("site/angehoerige-pflege-diagramm.md", "diagramme/angehoerige-pflege.html"),
+    ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
+    ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
+    ("site/sozialversicherung-diagramme.md", "diagramme/sozialversicherung.html"),
+    ("site/sv-arbeitsunfall-diagramm.md", "diagramme/sv-arbeitsunfall.html"),
+    ("site/sv-krankengeld-diagramm.md", "diagramme/sv-krankengeld.html"),
+    ("site/sv-tod-diagramm.md", "diagramme/sv-tod.html"),
+    ("site/sv-anmeldung-diagramm.md", "diagramme/sv-anmeldung.html"),
+    ("site/sv-invaliditaet-diagramm.md", "diagramme/sv-invaliditaet.html"),
+    ("site/sv-witwenpension-diagramm.md", "diagramme/sv-witwenpension.html"),
+    ("site/sv-bescheid-diagramm.md", "diagramme/sv-bescheid.html"),
+    ("site/sv-mitversicherung-diagramm.md", "diagramme/sv-mitversicherung.html"),
+    ("site/sv-jobende-diagramm.md", "diagramme/sv-jobende.html"),
+    ("site/sv-geringfuegig-diagramm.md", "diagramme/sv-geringfuegig.html"),
+    ("site/sv-wahlarzt-diagramm.md", "diagramme/sv-wahlarzt.html"),
+    ("site/sv-wochengeld-diagramm.md", "diagramme/sv-wochengeld.html"),
+    ("site/sv-wiedereingliederung-diagramm.md", "diagramme/sv-wiedereingliederung.html"),
+    ("site/sv-pflege-diagramm.md", "diagramme/sv-pflege.html"),
+    ("site/sv-rueckforderung-diagramm.md", "diagramme/sv-rueckforderung.html"),
+    ("site/sv-reha-diagramm.md", "diagramme/sv-reha.html"),
+    ("site/trennung-diagramme.md", "diagramme/trennung.html"),
+    ("site/kinderbetreuungsgeld-diagramm.md", "diagramme/kinderbetreuungsgeld.html"),
+    ("site/unterhaltsvorschuss-diagramm.md", "diagramme/unterhaltsvorschuss.html"),
+    ("site/scheidung-diagramm.md", "diagramme/scheidung.html"),
+    ("site/obsorge-diagramm.md", "diagramme/obsorge.html"),
+    ("site/kaufen-diagramme.md", "diagramme/kaufen.html"),
+    ("site/mangel-diagramm.md", "diagramme/mangel.html"),
+    ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
+    ("site/lieferung-diagramm.md", "diagramme/lieferung.html"),
+    ("site/erbe-diagramme.md", "diagramme/erbe.html"),
+    ("site/erbfolge-diagramm.md", "diagramme/erbfolge.html"),
+    ("site/pflichtteil-diagramm.md", "diagramme/pflichtteil.html"),
+    ("site/erbschaft-diagramm.md", "diagramme/erbschaft.html"),
+    ("site/miete-diagramme.md", "diagramme/miete.html"),
+    ("site/kuendigung-miete-diagramm.md", "diagramme/kuendigung-miete.html"),
+    ("site/befristung-diagramm.md", "diagramme/befristung.html"),
+    ("site/miethoehe-diagramm.md", "diagramme/miethoehe.html"),
+    ("site/abloese-diagramm.md", "diagramme/abloese.html"),
+    ("site/schimmel-diagramm.md", "diagramme/schimmel.html"),
+    ("site/nachfolge-diagramm.md", "diagramme/nachfolge.html"),
+    ("site/umbau-diagramm.md", "diagramme/umbau.html"),
+    ("site/bauen-diagramme.md", "diagramme/bauen.html"),
+    ("site/nachbar-diagramm.md", "diagramme/nachbar.html"),
+    ("site/nachbar-aeste-diagramm.md", "diagramme/nachbar-aeste.html"),
+    ("site/nachbar-baum-diagramm.md", "diagramme/nachbar-baum.html"),
+    ("site/nachbar-licht-diagramm.md", "diagramme/nachbar-licht.html"),
+    ("site/nachbar-laerm-diagramm.md", "diagramme/nachbar-laerm.html"),
+    ("site/bauen-wien-diagramm.md", "diagramme/bauen-wien.html"),
+    ("site/bauen-niederoesterreich-diagramm.md", "diagramme/bauen-niederoesterreich.html"),
+    ("site/bauen-oberoesterreich-diagramm.md", "diagramme/bauen-oberoesterreich.html"),
+    ("site/bauen-salzburg-diagramm.md", "diagramme/bauen-salzburg.html"),
+    ("site/bauen-steiermark-diagramm.md", "diagramme/bauen-steiermark.html"),
+    ("site/bauen-tirol-diagramm.md", "diagramme/bauen-tirol.html"),
+    ("site/bauen-vorarlberg-diagramm.md", "diagramme/bauen-vorarlberg.html"),
+    ("site/bauen-kaernten-diagramm.md", "diagramme/bauen-kaernten.html"),
+    ("site/bauen-burgenland-diagramm.md", "diagramme/bauen-burgenland.html"),
+    ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
+    ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
+    ("site/schulden-diagramme.md", "diagramme/schulden.html"),
+    ("site/exekution-diagramm.md", "diagramme/exekution.html"),
+    ("site/zahlungsbefehl-diagramm.md", "diagramme/zahlungsbefehl.html"),
+    ("site/privatkonkurs-diagramm.md", "diagramme/privatkonkurs.html"),
+    ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
+    ("site/finanzamt-diagramm.md", "diagramme/finanzamt.html"),
+    ("site/hoechstgericht-diagramm.md", "diagramme/hoechstgericht.html"),
     ("site/abfertigung-diagramm.md", "diagramme/abfertigung.html"),
     ("site/schwanger-arbeit-diagramm.md", "diagramme/schwanger-arbeit.html"),
     ("site/elternteilzeit-diagramm.md", "diagramme/elternteilzeit.html"),
@@ -303,6 +442,12 @@ DIAGRAMM_SEITEN = [
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
     ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
+    ("site/nationalratswahl-diagramm.md", "diagramme/nationalratswahl.html"),
+    ("site/wahl-diagramme.md", "diagramme/wahlen.html"),
+    ("site/wahlkarte-diagramm.md", "diagramme/wahlkarte.html"),
+    ("site/demonstration-diagramm.md", "diagramme/demonstration.html"),
+    ("site/weg-beschluss-diagramm.md", "diagramme/weg-beschluss.html"),
+    ("site/meldepflicht-diagramm.md", "diagramme/meldepflicht.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -315,10 +460,28 @@ VERWANDTE_SEITEN = [
 # Einzelne Leserseiten (im Menü unter „Projekt“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
+    ("site/statistik.md", "statistik.html", "statistik.html"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "ris-abweichungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "koerperschaften.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
-                          "verwandte.html", "ueber.html", "vertraege.html")
+                          "verwandte.html", "ueber.html", "vertraege.html", "diagramme.html",
+                          # Alltagsseiten mit vielen Abschnitten
+                          "fristen.html", "meldepflichten.html", "gerichte.html", "formvorschriften.html", "aufbewahrung.html", "betraege.html",
+                          "landesabgaben.html", "jugendschutz.html", "bestattung.html", "hunde.html", "waffen.html",
+                          "feiertage.html", "nationalratswahl.html", "wahlen-land-gemeinde.html", "schutzgebiete.html", "fischen.html",
+                          "jagen.html", "pflichtexemplare.html")
+
+
+def rueckweg(text: str, standard: str = "") -> str:
+    """Setzt den Rückweg einer Seite („← Alltag“, „← Alle Entscheidungsbäume“) über die Überschrift, wie auf den erzeugten Unterseiten. Steht im
+    Text keiner, kommt `standard` hin (Markdown-Link; leer: keiner)."""
+    m = re.search(r'^(?:<p class="quelle">(<a [^\n]*←[^\n]*)</p>|(\[← [^\n]*))\n+', text[:1500], re.M)
+    if m and text[:m.start()].count("\n## "):
+        m = None   # erst weiter unten: kein Rückweg der Seite
+    weg = (m.group(1) or m.group(2)) if m else standard
+    if m:
+        text = text[:m.start()] + text[m.end():]
+    return f'<p class="quelle" markdown="1">{weg}</p>\n\n{text}' if weg else text
 
 
 def link(href: str, basis: str = "") -> str:
@@ -421,29 +584,29 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
-    1: "AesthOpG EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG StVfG OTPG NAeG UVG VKG AussStrG GKTG NTG ErbStG AerzteG KAKuG StKAG OoeKAG SKAG TirKAG Krankenanstalten GuKG UbG HeimAufG AMG ApothekenG BSG GSG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG TKJHG StKJHG "
-       "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG",
-    2: "AMPFG AMSG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
+    1: "AUG KFFG StKBFG StGschEG AesthOpG EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG StVfG OTPG NAeG UVG VKG AussStrG GKTG NTG ErbStG AerzteG KAKuG StKAG OoeKAG SKAG TirKAG Krankenanstalten GuKG MMHmG MABG MusThG UbG HeimAufG AMG ApothekenG BSG GSG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG TKJHG StKJHG ADBG "
+       "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG AIDSG CHlG GeschlKG TBG",
+    2: "StmkBSG KtnOG SbgLehrerPVWO NOeSBG SbgSBG TirBSFG BgldLBetrG KGrvG NOeGrvG OOeGrvG SbgGrvG StmkGrvG TirGrvG HSchG SBBG AMPFG AMSG SUG UeberbrG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
-       "WrKGG WrJSchG OoeLVBG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
+       "WrKGG WrJSchG OoeLVBG NOeLVBG SbgMBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
-    3: "TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
-       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG "
+    3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung BgldRPG EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG "
        "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
-    4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
-       "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG OoeAWG StmkAWG TirAWG UVPG IGL LMSVG "
+    4: "TKZVO RHPG LuftEG FWBG BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
+       "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG OoeAWG StmkAWG TirAWG UVPG IGL IGL2027 LMSVG "
        "BgldJagdG StmkJagdG TirJagdG VbgJagdG BgldFischG KtnFischG SbgFischG TirFischG VbgFischG WrFischG SbgJagdG KtnJG WrJagdG BgldBZG KtnBiWG OoeBZG StmkBZG TirBWG VbgBZG",
-    5: "AktG BAO EStG FinStrG FlexKapGG GenG GesAusG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG SpaltG UmwG WAG KMG BoerseG VAG "
+    5: "WrPSMG DPMG HalblSchG MusterSchG AktG BAO EStG FinStrG FlexKapGG GenG GesAusG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG SpaltG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
-       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
+       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG NOeSportG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG WaffGG StVO FSG KFG WaffG PyroTG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG ZLPV GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht OoeHHG BgldLSG KtnLSiG SbgLSG TirLPG VbgLSG "
        "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
-    7: "BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
+    7: "AnerkennungG1874 BekenntnisgemeinschaftenG OrgHG BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG KtnVbegG SbgVAVbG WrVbegG "
-       "GebAG VolksAG RATG GemeindeOrdnung BgldGO KtnAGO NOeGO OoeGO SbgGO StmkGO TirGO KtnPFG SbgPFG VbgPFG KtnFwG NOeFwG OoeFwG StmkFwG VbgFwG WrFwG TirLFG SbgFwG BgldFwG",
+       "GebAG VolksAG RAPG NotPG ABAG RATG GemeindeOrdnung BgldGO KtnAGO NOeGO OoeGO SbgGO StmkGO TirGO KtnPFG SbgPFG VbgPFG KtnFwG NOeFwG OoeFwG StmkFwG VbgFwG WrFwG TirLFG SbgFwG BgldFwG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben Aufbewahrung",
     9: "Gruppen",  # die Module der kleinen Vorschriften (AustrianLawLean/Gruppen/)
 }
@@ -513,7 +676,7 @@ def themen_karten_md(eintraege: list[dict], einheit: tuple[str, str]) -> str:
     for nr, name in list(themen().items()) + [(10**6, "Weitere")]:
         drin = [e for e in eintraege if e["sort_key"][0] == nr]
         if drin:
-            kopf = name if nr == 10**6 else f"{nr}. {name}"
+            kopf = name
             anzahl = f"{len(drin)} {einheit[0] if len(drin) == 1 else einheit[1]}"
             teile.append(f"## {kopf}\n\n{anzahl}.\n\n{uebersicht_karten(drin)}\n")
     return "\n".join(teile)
@@ -587,8 +750,8 @@ def spannung_seiten() -> list[dict]:
         liste = spannung_liste_seite(ort)
         zurueck = (f'<p class="quelle"><a href="../{liste["url"]}">← {html.escape(liste["name"])}</a> · '
                    '<a href="../spannungen.html">Alle Spannungen</a></p>\n\n')
-        md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(gruppe, 'Weitere')}*\n\n"
-              f"**Art:** {art_text}\n\n{text}\n\n"
+        md = (zurueck + f"# {e['titel']}\n\n"
+              f'<p class="hinweiszeile">{html.escape(art_text)} · Thema: {html.escape(themen().get(gruppe, "Weitere"))}</p>\n\n{text}\n\n'
               f"[Lean-Code dazu]({e['datei']})\n\n" + zurueck)
         kurz = " · ".join(x for x in (ort["paragraph"][1], modul, art_text) if x)
         eintraege.append({"sort_key": (gruppe, ort["gesetz"], ort["paragraph"][0], modul, e["titel"]), "titel": e["titel"],
@@ -639,7 +802,7 @@ def spannung_listen(seiten: list[dict]) -> list[dict]:
             unterseiten += neu
         namen = sorted(gesetze, key=lambda g: -len(gesetze[g]))
         kurz = f"{anzahl(len(drin))}: {', '.join(namen[:6])}{' …' if len(namen) > 6 else ''}"
-        aus += [{"titel": f"Spannungen: {name}", "karte_titel": name if nr == 10**6 else f"{nr}. {name}", "kurz": kurz, "thema": nr,
+        aus += [{"titel": f"Spannungen: {name}", "karte_titel": name, "kurz": kurz, "thema": nr,
                  "rel_url": drin[0]["liste"]["thema_url"], "md": md + alle, "einschuebe": einschuebe}] + unterseiten
     doppelt = {e["rel_url"] for e in seiten} & {e["rel_url"] for e in aus}
     if doppelt or len({e["rel_url"] for e in aus}) != len(aus):
@@ -714,10 +877,10 @@ def fehler_seiten() -> list[dict]:
         modul = Path(f["modul"]).with_suffix("").as_posix().removeprefix("AustrianLawLean/")
         thema = modul_thema(f["modul"])
         zurueck = '<p class="quelle"><a href="../fehler.html">← Alle Funde</a></p>\n\n'
-        md = (zurueck + f"# {f['titel']}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
+        md = (zurueck + f"# {f['titel']}\n\n"
               f"**In Kürze:** {f['kurz']}\n\n"
-              "*Mutmaßlicher Fehler. Wie Gerichte und Behörden damit umgehen, sagt diese Seite nicht. Keine Rechtsauskunft.*\n\n"
-              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n\n"
+              '<p class="hinweiszeile">Mutmaßlicher Fehler. Wie Gerichte und Behörden damit umgehen, sagt diese Seite nicht. Keine Rechtsauskunft.</p>\n\n'
+              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n* **Thema:** {themen().get(thema, 'Weitere')}\n\n"
               + fund_text(f["text"], f"* **Issue:** {fehler_issue_md(f['issue'])}\n* **Lean-Code:** [{f['modul']}]({f['modul']})",
                           "Was ungereimt ist")
               + "\n\n" + zurueck)
@@ -773,7 +936,7 @@ def ris_abweichung_seiten() -> list[dict]:
         zurueck = '<p class="quelle"><a href="../ris-abweichungen.html">← Alle Abweichungen</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n"
               f"**In Kürze:** {f['kurz']}\n\n"
-              "*Es gilt der Text im Gesetzblatt, nicht der im RIS. Keine Rechtsauskunft.*\n\n"
+              '<p class="hinweiszeile">Es gilt der Text im Gesetzblatt, nicht der im RIS. Keine Rechtsauskunft.</p>\n\n'
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
               f"* **Im RIS:** {f['ris']}\n\n"
               + fund_text(f["text"], f"* **{'Lean-Code' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})")
@@ -1291,9 +1454,9 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
             thema_url = f"befunde/{slugify('Thema ' + thema)}.html"
             zurueck = (f'<p class="quelle"><a href="../{thema_url}">← {html.escape(thema)}</a> · '
                        '<a href="../befunde.html">Alle Befunde</a></p>\n\n')
-            md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
-                  f"{ohne_satznamen(koerper)}\n\n{b['md']}\n\n"
-                  "Keine Rechtsauskunft.\n\n" + zurueck)
+            md = (zurueck + f"# {titel}\n\n{ohne_satznamen(koerper)}\n\n"
+                  f'<p class="hinweiszeile">Keine Rechtsauskunft. Thema: {html.escape(thema)}</p>\n\n{b["md"]}\n\n'
+                  f"<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n" + zurueck)
             klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ohne_satznamen(koerper)))
             klar = re.sub(r"\s+", " ", klar).strip()
             grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
@@ -1321,7 +1484,7 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
                                                         for e in drin]}})
         namen = sorted((g for g in gesetze if g != "Übergreifend"), key=lambda g: -len(gesetze[g]))
         kurz = anzahl(zahl) + (f": {', '.join(namen[:6])}{' …' if len(namen) > 6 else ''}" if namen else "")
-        listen.append({"titel": f"Befunde: {name}", "karte_titel": name if nr == 10**6 else f"{nr}. {name}", "kurz": kurz,
+        listen.append({"titel": f"Befunde: {name}", "karte_titel": name, "kurz": kurz,
                        "rel_url": f"befunde/{slugify('Thema ' + name)}.html", "md": md + alle, "einschuebe": einschuebe})
     if {e["rel_url"] for e in seiten} & {e["rel_url"] for e in listen}:
         raise SystemExit("FEHLER: Befunde: Liste und Einzelseite mit demselben Pfad")
@@ -1701,6 +1864,18 @@ DOC = re.compile(r"/--(.*?)-/", re.S)
 FRAGE_BILDER = {"airbnb_eigentumswohnung": ("diagramme/kurzzeitvermietung.html", "Als Entscheidungsbaum ansehen")}
 
 
+def antwort_teilen(antwort: str) -> tuple[str, str]:
+    """Trennt die Annahmen („Angenommen: …“, „Angenommen (Wertung): …“) am Ende einer Antwort ab: Sie stehen in einem eigenen Absatz.
+    Nennen sie Lean-Namen, ist er eingeklappt; es fällt nichts weg."""
+    m = re.search(r"\s(?=\*{0,2}Angenommen(?:e Wertungen)?(?: \([^)]*\))?:)", antwort)
+    if not m:
+        return antwort, ""
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", kursiv(antwort[m.end():]))
+    if "`" not in antwort[m.end():]:
+        return antwort[:m.start()], f'<p class="annahmen">{text}</p>'
+    return antwort[:m.start()], f'<details class="annahmen"><summary>Was die Antwort voraussetzt</summary><p>{text}</p></details>'
+
+
 def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> str:
     """Alle Fragen einer Lean-Datei (Standard: Fragen.lean) als HTML, mit Zwischenüberschriften."""
     return "\n".join((f"<h3>{html.escape(a['titel'])}</h3>\n" if a["titel"] else "") + a["html"]
@@ -1726,13 +1901,19 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
 
     def hilfen_ausgeben() -> None:
         if hilfen:
-            if not all(re.match(r"(?:open|set_option) ", h) for h in hilfen):
+            if not all(re.match(r"(?:open|set_option|namespace|end) ", h) for h in hilfen):
                 aus.append('<details class="hilfen lean-code"><summary>Lean-Code: Begriffe zu den folgenden Fragen</summary>'
                            + lean_html("\n\n".join(hilfen)) + "</details>")
             hilfen.clear()
 
+    innen: list[str] = []  # offene innere Namensräume; sie gehören zum vollen Namen der Frage
     for t in teile:
-        m = re.match(r"/-!\s*##\s*(.*?)\s*-/", t, re.S)
+        for wort, raum in re.findall(r"^(namespace|end) (\S+)", t, re.M):
+            if wort == "namespace":
+                innen.append(raum)
+            elif innen and innen[-1] == raum:
+                innen.pop()
+        m = re.match(r"/-!\s*#{2,}\s*(.*?)\s*-/", t, re.S)
         if m and m.group(1).partition("\n")[0].strip() == "Hinweis":
             text = " ".join(m.group(1).partition("\n")[2].split())
             hinweise.append(f'<p class="a"><b>Hinweis.</b> {kursiv(text)}</p>')
@@ -1753,20 +1934,22 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             code = DOC.sub("", t).replace("\n\n", "\n").strip()
             code = re.sub(r"\n\s*\n", "\n", code)
             api = ""
-            if hat_docs and name:
-                api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
+            # auch ohne gebaute docs/, wenn der Index da ist: sonst sähe verify/check_links.sh lokal diese Links nicht
+            if (hat_docs or API is not None) and name:
+                api = (f' <a class="api" href="{basis}docs/{modul}.html#{".".join([ns, *innen])}.'
                        f'{html.escape(name.group(1))}">Nachschlagen</a>')
             bild = ""
             if name and name.group(1) in FRAGE_BILDER:
                 seite, linktext = FRAGE_BILDER[name.group(1)]
                 bild = f'<p class="a"><a href="{basis}{seite}">{html.escape(linktext)}</a></p>'
+            antwort, annahmen = antwort_teilen(antwort)
             hilfen_ausgeben()
             abschnitte[-1]["anzahl"] += 1
             anker = f' id="{html.escape(name.group(1))}"' if name else ""
             abschnitte[-1]["fragen"].append((frage.replace("`", ""), name.group(1) if name else ""))
             aus.append(
                 f'<div class="frage {art}"{anker}><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
-                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
+                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{annahmen}{bild}'
                 f'<details class="satz lean-code"><summary>Lean-Code</summary>{api}{lean_html(code)}'
                 f"</details></div>")
         else:
@@ -1863,14 +2046,226 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
+    "UniversitaetOrganeUndForschung": 2,  # AustrianLawLean/Fragen/UniversitaetOrganeUndForschung.lean (§§ 23, 25, 26, 35a, 35b, 40 UG)
+    "UniversitaetPersonalUndStrafen": 2,  # AustrianLawLean/Fragen/UniversitaetPersonalUndStrafen.lean (§§ 46, 109, 110 UG)
+    "UniversitaetTitelUndBewerbung": 2,  # AustrianLawLean/Fragen/UniversitaetTitelUndBewerbung.lean (§§ 44, 103, 116, 116a UG)
+    "PlaetzeUndBescheinigungen": 2,  # AustrianLawLean/Fragen/PlaetzeUndBescheinigungen.lean (§§ 69–71c UG)
+    "PruefungenUndStudienabschluss": 2,  # AustrianLawLean/Fragen/PruefungenUndStudienabschluss.lean (§§ 72–92 UG)
+    "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
+    "ZulassungUndBeurlaubung": 2,  # AustrianLawLean/Fragen/ZulassungUndBeurlaubung.lean (§§ 51–68 UG)
+    "GrundsteuerBefreiung": 7,  # AustrianLawLean/Fragen/GrundsteuerBefreiung.lean (Grundsteuerbefreiung Bgld, Sbg, Vlbg)
+    "SchilehrerSport": 7,  # AustrianLawLean/Fragen/SchilehrerSport.lean (K-SSchV, Wiener Unterweisung, Stmk Landessportgesetz)
+    "BautechnikOoe": 2,  # AustrianLawLean/Fragen/BautechnikOoe.lean (Landesrecht: Oö. Bautechnikgesetz)
+    "LandtagswahlSalzburg": 7,  # AustrianLawLean/Fragen/LandtagswahlSalzburg.lean
+    "KatastrophenhilfeKrntSbgStmk": 5,  # AustrianLawLean/Fragen/KatastrophenhilfeKrntSbgStmk.lean
+    "Sozialunterstuetzung2Rest": 5,  # AustrianLawLean/Fragen/Sozialunterstuetzung2Rest.lean (Sonderbedarfe Sbg, Wohnbeihilfe NÖ 1990)
+    "LandwirtschaftskammerwahlNOe": 7,  # AustrianLawLean/Fragen/LandwirtschaftskammerwahlNOe.lean
+    "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)
+    "SFBG": 3,  # AustrianLawLean/Fragen/SFBG.lean (Straßenfahrzeug-Beschaffungsgesetz)
+    "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
+    "VolksrechteLaender2": 7,  # AustrianLawLean/Fragen/VolksrechteLaender2.lean (Burgenland, Salzburg)
+    "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)
+    "Kammerdisziplin": 2,  # AustrianLawLean/Fragen/Kammerdisziplin.lean (TÄKG, ApoKG)
+    "SachverstaendigenTarife": 7,  # AustrianLawLean/Fragen/SachverstaendigenTarife.lean (§§ 43–51 GebAG)
+    "Auslieferung": 6,  # AustrianLawLean/Fragen/Auslieferung.lean (INVÜG)
+    "Arzneiwaren": 1,  # AustrianLawLean/Fragen/Arzneiwaren.lean (Arzneiwareneinfuhr, Arzneibuch)
+    "GemeindebedienstetenBgld": 2,  # AustrianLawLean/Fragen/GemeindebedienstetenBgld.lean
+    "Aussenwirtschaft": 3,  # AustrianLawLean/Fragen/Aussenwirtschaft.lean (InvKG, DevG)
+    "KjhVerordnungenRest": 1,  # AustrianLawLean/Fragen/KjhVerordnungenRest.lean (Kinder- und Jugendhilfe, Kärnten und Salzburg)
+    "LandwirtschaftsschulenSbgTir": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenSbgTir.lean (Berufsschulpflicht)
+    "MilStGBesondererTeil": 2,  # AustrianLawLean/Fragen/MilStGBesondererTeil.lean (MilStG 1970 §§ 10 bis 38)
+    "HeerDisziplin2": 2,  # AustrianLawLean/Fragen/HeerDisziplin2.lean (HDG 2014 §§ 5 bis 8, 38, 50 bis 52, 65, 66)
+    "StadtrechteRest": 7,  # AustrianLawLean/Fragen/StadtrechteRest.lean (Innsbruck, Steiermark Heilpädagogik)
+    "Marke": 5,  # AustrianLawLean/Fragen/Marke.lean (Markenschutz)
+    "MarkeVerletzung": 5,  # AustrianLawLean/Fragen/MarkeVerletzung.lean (Markenverletzung, Strafe)
+    "MarkeVerletzungPraxis": 5,  # AustrianLawLean/Fragen/MarkeVerletzungPraxis.lean (Privatverkauf, Zoll, Vertreter, Gericht)
+    "MarkeVerbandUndHerkunft": 5,  # AustrianLawLean/Fragen/MarkeVerbandUndHerkunft.lean (Vereinsmarke, Herkunft)
+    "Notifikation": 7,  # AustrianLawLean/Fragen/Notifikation.lean (Stillhaltefristen Burgenland, Steiermark)
+    "VergabeNachpruefung": 5,  # AustrianLawLean/Fragen/VergabeNachpruefung.lean (NÖ Fristen, Gebühren)
+    "StatistikRegister": 7,  # AustrianLawLean/Fragen/StatistikRegister.lean (Registerzählung, Klassifizierung)
+    "FoerderungKaernten": 5,  # AustrianLawLean/Fragen/FoerderungKaernten.lean (K-WFG, K-LWG)
+    "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
+    "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
+    "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Wien, Burgenland)
+    "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
+    "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
+    "Berufsjaeger": 2,  # AustrianLawLean/Fragen/Berufsjaeger.lean (K-BJPG Kärnten, Berufsjägergesetz Salzburg: Zulassung, Termin, Wiederholung)
+    "KjhVerordnungen": 2,  # AustrianLawLean/Fragen/KjhVerordnungen.lean (Bgld. KJHEV, Tir. KJHEV: Gruppen, Fristen, Platzzahl)
+    "Luftreinhaltung": 6,  # AustrianLawLean/Fragen/Luftreinhaltung.lean (IG-L 2027: Tempolimit, Plan, Schadenersatz)
+    "TirolRGV": 2,  # AustrianLawLean/Fragen/TirolRGV.lean (Reisegebühren Tirol: Dienstreise, Gebühren, Fristen)
+    "KatastrophenplaeneTirol": 5,  # AustrianLawLean/Fragen/KatastrophenplaeneTirol.lean
+    "OoeVaeterKarenz": 2,  # AustrianLawLean/Fragen/OoeVaeterKarenz.lean
+    "GluecksspielKaernten": 6,  # AustrianLawLean/Fragen/GluecksspielKaernten.lean
+    "VolksrechteSteiermarkLand": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkLand.lean
+    "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean
+    "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
+    "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
+    "LandtagAnfragen": 7,  # AustrianLawLean/Fragen/LandtagAnfragen.lean (Anfragen in drei Landtagen)
+    "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)
+    "NoeGemeindeabgaben": 5,  # AustrianLawLean/Fragen/NoeGemeindeabgaben.lean (NÖ Gemeinde-Verwaltungsabgaben 2027)
+    "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
+    "Aufsichtsorgane": 3,  # AustrianLawLean/Fragen/Aufsichtsorgane.lean (Tiroler Bergwacht)
+    "Krankenanstaltengesetze": 2,  # AustrianLawLean/Fragen/Krankenanstaltengesetze.lean (K-KAO § 57, Spitalgesetz Vlbg § 85)
+    "SpitalBeitragOst": 1,  # Kostenbeitrag im Spital: Burgenland, Niederösterreich, Wien
+    "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
+    "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
+    "WeinStufen": 5,  # AustrianLawLean/Fragen/WeinStufen.lean (Qualitätsstufen, Prüfnummer, Lese, Strafen)
+    "OoeEnergieeffizienz": 5,  # AustrianLawLean/Fragen/OoeEnergieeffizienz.lean (Oö. EEffG: öffentliche Einrichtungen)
+    "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
+    "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
+    "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
+    "OoeRGV": 2,  # AustrianLawLean/Fragen/OoeRGV.lean (Oö. Landes-Reisegebührenvorschrift: Tagesgebühr, Zuteilung, Frist)
+    "OoeGemeindeNovelle2027": 7,  # AustrianLawLean/Fragen/OoeGemeindeNovelle2027.lean (Oö. GemO ab 1. Jänner 2027, LGBl. Nr. 121/2026)
+    "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
+    "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
+    "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)
+    "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
+    "PflichtschulenLaender": 3,  # AustrianLawLean/Fragen/PflichtschulenLaender.lean (Salzburg: sprengelfremder Besuch, Schulsachaufwand; Steiermark: Gastschulbeiträge, Schulerhaltungsbeiträge)
+    "SalzburgPflichtschulen": 3,  # AustrianLawLean/Fragen/SalzburgPflichtschulen.lean
+    "AntiDopingVerfahren": 1,  # AustrianLawLean/Fragen/AntiDopingVerfahren.lean (ADBG 2021: Verfahren, Ausnahmegenehmigung, Pflichten)
+    "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
+    "FoerdertransparenzFristen": 5,  # AustrianLawLean/Fragen/FoerdertransparenzFristen.lean (Förderungen: Meldefristen und Löschung in NÖ und Wien)
+    "Grundversorgung2": 7,  # AustrianLawLean/Fragen/Grundversorgung2.lean (Grundversorgung in Wien, der Steiermark und Salzburg)
+    "StatistikRegisterBund": 7,  # AustrianLawLean/Fragen/StatistikRegisterBund.lean (Schadloshaltung, Straferkenntnis, Löschfristen)
+    "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
+    "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
+    "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
+    "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
+    "WaldWeide": 3,  # AustrianLawLean/Fragen/WaldWeide.lean (Vorarlberg und Tirol: Ablösung von Wald- und Weiderechten)
+    "ServitutenTirVlbg": 3,  # AustrianLawLean/Fragen/ServitutenTirVlbg.lean (Tirol und Vorarlberg: Holzbezug, UVP, Fristen)
+    "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
+    "ArbeitBesondereBerufeAusbau": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeAusbau.lean (KA-AZG, BäckAG)
+    "StmkGemVerbOG": 6,  # AustrianLawLean/Fragen/StmkGemVerbOG.lean (Steiermärkisches Gemeindeverbandsorganisationsgesetz: Vertreter, Ausscheiden, Beiträge, Fristen)
+    "ParteienLaender": 7,  # AustrianLawLean/Fragen/ParteienLaender.lean (Parteienförderung Burgenland und Steiermark)
+    "Gemeindeverbaende": 7,  # AustrianLawLean/Fragen/Gemeindeverbaende.lean (Gemeindeverbände Oö. und Bgld.: Fristen, Vertretung)
+    "MesswesenTechnik": 2,  # AustrianLawLean/Fragen/MesswesenTechnik.lean (Ingenieurgesetz 2017 und DV 2018)
+    "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittel und Tiermaterialien: Strafen)
+    "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
+    "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
+    "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
+    "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
+    "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich)
+    "BauprodukteZulassung": 6,  # AustrianLawLean/Fragen/BauprodukteZulassung.lean
+    "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
+    "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
+    "StrassentunnelPflichten": 6,  # AustrianLawLean/Fragen/StrassentunnelPflichten.lean (Videodaten im Straßentunnel)
+    "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)
+    "WohnenBoden2": 3,  # AustrianLawLean/Fragen/WohnenBoden2.lean (WohnInsG, LBewG)
+    "ZulagenBundRest": 3,  # AustrianLawLean/Fragen/ZulagenBundRest.lean (Auslandszulage und Bereitstellungsprämie des Bundes)
+    "AntiSlapp": 7,  # AustrianLawLean/Fragen/AntiSlapp.lean (§§ 62a, 73c, 408, 422, 423 ZPO, Art 4 ASRUN)
+    "Baulaerm": 2,  # AustrianLawLean/Fragen/Baulaerm.lean (Wr BaulärmG 1973 §§ 2 bis 4, 6; Kärnten Wegfreiheit § 2 Abs 1)
+    "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
+    "StiftungenOoeVbg": 4,  # AustrianLawLean/Fragen/StiftungenOoeVbg.lean (Oö. Stiftungs- und Fondsgesetz, Stiftungs- und Fondsgesetz Vorarlberg: Fristen)
+    "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
+    "PensionUebergang745": 2,  # AustrianLawLean/Fragen/PensionUebergang745.lean (ASVG §§ 736, 745, 747)
+    "AsvgRehageldBerufskrankheit": 2,  # AustrianLawLean/Fragen/AsvgRehageldBerufskrankheit.lean (ASVG §§ 108i, 775 bis 823, Anlage 1)
+    "AsvgAltfaelle": 2,  # AustrianLawLean/Fragen/AsvgAltfaelle.lean (alte Ansprüche aus der Sozialversicherung)
+    "AsvgUnfall": 2,  # AustrianLawLean/Fragen/AsvgUnfall.lean (Retten ohne Versicherung, Alkohol, Unterbrechung, Kinderzuschuss)
+    "AsvgNachtraege": 2,  # AustrianLawLean/Fragen/AsvgNachtraege.lean (ASVG-Übergangsartikel: späte Anträge)
+    "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)
+    "AufsichtsorganeSbgStmk": 2,  # AustrianLawLean/Fragen/AufsichtsorganeSbgStmk.lean (Salzburg und Steiermark: Wacheorgane, Gewässeraufsicht)
+    "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
+    "Krankenkasse": 2,  # AustrianLawLean/Fragen/Krankenkasse.lean (ASVG §§ 23 bis 31d)
+    "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
+    "Landesabgaben": 5,  # AustrianLawLean/Fragen/Landesabgaben.lean (Oö. und Tir. AbgG, Triestingtal-Verband)
+    "AusgleichszulageSelbstversicherung": 2,  # AustrianLawLean/Fragen/AusgleichszulageSelbstversicherung.lean (ASVG §§ 18b, 19a, 31c, 292, 293, 367)
+    "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
+    "BerufsunfaehigkeitHinterbliebene": 2,  # AustrianLawLean/Fragen/BerufsunfaehigkeitHinterbliebene.lean (ASVG §§ 262, 264 bis 266, 269, 273)
+    "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)
+    "KinderbildungKaerntenPersonal": 2,  # AustrianLawLean/Fragen/KinderbildungKaerntenPersonal.lean (K-KBBG: Anstellung, Bewilligung, Aufsicht)
+    "Ausgleichszulage": 2,  # AustrianLawLean/Fragen/Ausgleichszulage.lean (ASVG §§ 292 bis 307h)
+    "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
+    "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
+    "MedienZugang": 7,  # AustrianLawLean/Fragen/MedienZugang.lean (FernsehExklG, ZugKG)
+    "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
+    "PatientenEntschaedigungAnwaltschaften": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungAnwaltschaften.lean
+    "KunstRG": 4,  # AustrianLawLean/Fragen/KunstRG.lean (Kunstrückgabegesetz: Rückgabe, Beirat, Denkmalschutz)
+    "ChancengleichheitLaender": 2,  # AustrianLawLean/Fragen/ChancengleichheitLaender.lean (K-ChG §§ 5, 7, 8 Abs 2; Wegzug)
+    "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
+    "GleichbehandlungsorganeTirol": 2,  # AustrianLawLean/Fragen/GleichbehandlungsorganeTirol.lean (Tir. GlBG: Kommissionen, Fristen)
+    "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
+    "SozialversicherungSchein": 2,  # AustrianLawLean/Fragen/SozialversicherungSchein.lean (ASVG §§ 539, 539a, 575 Abs 11)
+    "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
+    "BerufsanerkennungVoraussetzungen": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungen.lean (Tir. EU-BAG, Vbg. LDBG: Anerkennung, Berufsausweis)
+    "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
+    "Heer1": 2,  # AustrianLawLean/Fragen/Heer1.lean (HDG 2014 §§ 3, 47, 48; MBFG 2004 §§ 6, 13a)
+    "KtnSHGPersonenkreis": 2,  # AustrianLawLean/Fragen/KtnSHGPersonenkreis.lean (wie SozialhilfeKaernten)
+    "AufzuegeSbgStmk": 2,  # AustrianLawLean/Fragen/AufzuegeSbgStmk.lean (Prüffristen von Aufzügen in Salzburg und der Steiermark)
+    "FiakerGelaende": 2,  # AustrianLawLean/Fragen/FiakerGelaende.lean (Salzburger Fiakergesetz, Steiermärkisches Geländefahrzeugegesetz)
+    "StmkStrassenOeffentlich": 3,  # AustrianLawLean/Fragen/StmkStrassenOeffentlich.lean (Stmk. LStVG §§ 2 bis 57)
+    "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
+    "FeldschutzBoden": 7,  # AustrianLawLean/Fragen/FeldschutzBoden.lean (TirFeldSchG, BgldBodSchG)
+    "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
+    "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
+    "HinweisgeberLaender": 2,  # AustrianLawLean/Fragen/HinweisgeberLaender.lean (K-HSchG, Oö. und Stmk. Hinweisgeberschutz)
+    "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
+    "HaftungBesondereGesetze": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetze.lean (OrgHG, RHPG, LuftEG)
+    "HaftungBesondereGesetzeRest": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetzeRest.lean (AtomHG, HEG)
+    "Heeresentschaedigung": 4,  # AustrianLawLean/Fragen/Heeresentschaedigung.lean (HEG)
+    "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
+    "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
+    "AuslandBeglaubigung": 1,  # AustrianLawLean/Fragen/AuslandBeglaubigung.lean (AUG)
+    "KonsularBeglaubigung": 1,  # AustrianLawLean/Fragen/KonsularBeglaubigung.lean (ApostilleG, KBeglG)
+    "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
+    "TierzuchtLaender": 4,  # Tierzucht Wien, Tirol, Salzburg: Besamung, Embryonen, Verfahren
+    "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
+    "Verbraucherpreise": 4,  # AustrianLawLean/Fragen/Verbraucherpreise.lean (BPBG 2023, WZG)
+    "VolksrechteVbg": 3,  # AustrianLawLean/Fragen/VolksrechteVbg.lean (Vorarlberger Landes-Volksabstimmungsgesetz)
+    "LandesbedienstetenKarenz": 2,  # AustrianLawLean/Fragen/LandesbedienstetenKarenz.lean (NÖ MSchLG, Oö. VKG)
+    "GlueckspielLaender": 6,  # AustrianLawLean/Fragen/GlueckspielLaender.lean (K-SGAG, S.WuG)
+    "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
+    "HoefeErbe": 1,  # AustrianLawLean/Fragen/HoefeErbe.lean (Höfe, Abfindung, Nachtragserbteilung)
+    "Schutzrechte1": 2,  # AustrianLawLean/Fragen/Schutzrechte1.lean (MuSchG § 6, HlSchG § 8)
+    "SchutzrechteRest": 2,  # AustrianLawLean/Fragen/SchutzrechteRest.lean (HlSchV §§ 1 bis 4, 6; PPG 2020 §§ 3, 4, 5, 8)
+    "Religionsgesellschaften": 2,  # AustrianLawLean/Fragen/Religionsgesellschaften.lean (RRBG 1998 § 11, Anerkennungsgesetz 1874 §§ 1, 11)
+    "SozialbetreuungsberufeLaender": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean (NÖ SBBG 2007, S.SBBG)
+    "WrSBBG": 2,  # AustrianLawLean/Fragen/WrSBBG.lean (WSBBG §§ 3, 11, 13, 16, 18a)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
+    "NsVerfolgte": 2,  # AustrianLawLean/Fragen/NsVerfolgte.lean (ASVG §§ 500 bis 506b)
+    "Sanitaetsberufe": 1,  # AustrianLawLean/Fragen/Sanitaetsberufe.lean (MMHmG, MABG, MusThG)
+    "MusiktherapiePflichten": 2,  # AustrianLawLean/Fragen/MusiktherapiePflichten.lean
+    "MusiktherapieVerschwiegenheit": 2,  # AustrianLawLean/Fragen/MusiktherapieVerschwiegenheit.lean
+    "GesundheitsberufeMmhmgMabg": 1,  # AustrianLawLean/Fragen/GesundheitsberufeMmhmgMabg.lean (MMHmG, MABG)
+    "AntiDoping": 1,  # AustrianLawLean/Fragen/AntiDoping.lean (ADBG 2021: Verjährung, Grenzmengen)
+    "RehabilitationUnfall": 2,  # AustrianLawLean/Fragen/RehabilitationUnfall.lean (ASVG §§ 172 bis 202)
+    "UnfallHinterbliebene": 2,  # AustrianLawLean/Fragen/UnfallHinterbliebene.lean (ASVG §§ 204 bis 220)
+    "PensionZeiten": 2,  # AustrianLawLean/Fragen/PensionZeiten.lean (ASVG §§ 221 bis 240)
+    "GewerblichPension": 2,  # AustrianLawLean/Fragen/GewerblichPension.lean (GSVG §§ 115 bis 129)
+    "GewerblichPensionLeistung": 2,  # AustrianLawLean/Fragen/GewerblichPensionLeistung.lean (GSVG §§ 130 bis 148a)
+    "GewerblichAusgleichszulageReha": 2,  # AustrianLawLean/Fragen/GewerblichAusgleichszulageReha.lean (GSVG §§ 149 bis 171)
+    "GewerblichSchadenUndWechsel": 2,  # AustrianLawLean/Fragen/GewerblichSchadenUndWechsel.lean (GSVG §§ 172 bis 192)
+    "GewerblichVerfahren": 2,  # AustrianLawLean/Fragen/GewerblichVerfahren.lean (GSVG §§ 194 bis 249)
+    "GewerblichUebergang": 2,  # AustrianLawLean/Fragen/GewerblichUebergang.lean (GSVG §§ 251 bis 306)
+    "GewerblichAltfaelle": 2,  # AustrianLawLean/Fragen/GewerblichAltfaelle.lean (GSVG §§ 307 bis 372a)
+    "Langzeitpension": 2,  # AustrianLawLean/Fragen/Langzeitpension.lean (ASVG §§ 607, 617)
+    "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
+    "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
+    "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
+    "TirBSFG": 2,  # AustrianLawLean/Fragen/TirBSFG.lean (Tiroler Bergsportführergesetz, TBSFG §§ 1, 2, 4, 9)
+    "NOeSportG": 2,  # AustrianLawLean/Fragen/NOeSportG.lean (NÖ Sportgesetz §§ 15 bis 30h)
+    "StBSpGDVO": 2,  # AustrianLawLean/Fragen/StBSpGDVO.lean (StBSpG-DVO §§ 2, 7, 12, 42)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
+    "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
+    "Kassenvertrag": 2,  # AustrianLawLean/Fragen/Kassenvertrag.lean (ASVG §§ 131, 343, 348, 350)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
     "Vorsorgekasse": 2,  # AustrianLawLean/Fragen/Vorsorgekasse.lean (BMSVG §§ 25 bis 38)
     "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)
     "SchwangerArbeiten": 2,  # AustrianLawLean/Fragen/SchwangerArbeiten.lean (MSchG §§ 4 bis 14)
     "KarenzUndElternteilzeit": 2,  # AustrianLawLean/Fragen/KarenzUndElternteilzeit.lean (MSchG §§ 15c bis 15r)
+    "NoeVaterKarenzurlaub": 2,  # AustrianLawLean/Fragen/NoeVaterKarenzurlaub.lean (NÖ VKUG 2000)
+    "FeZG": 3,  # AustrianLawLean/Fragen/FeZG.lean (FeZG §§ 3, 5, 10 und FeZGV §§ 1, 2: Telefonzuschuss)
+    "HebammenZugang": 1,  # AustrianLawLean/Fragen/HebammenZugang.lean
+    "FeuerpolizeiHeizung": 3,  # AustrianLawLean/Fragen/FeuerpolizeiHeizung.lean (Heizungs- und Klimaanlagen, Kehrpflicht in Bgld., Oö., Sbg., Wien)
+    "HeizungPruefungWien": 3,  # AustrianLawLean/Fragen/HeizungPruefungWien.lean (WHLKG 2015: Inverkehrbringen, Prüfberechtigte)
+    "WienHeizung": 3,  # AustrianLawLean/Fragen/WienHeizung.lean (WHLKG 2015: Überprüfung, Mängel, Inspektion, Strafen)
+    "StrassenMautVbg": 3,  # AustrianLawLean/Fragen/StrassenMautVbg.lean (Maut, Genossenschaft, öffentlicher Weg in Vorarlberg)
+    "GemeindedienstSbgPflichten": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgPflichten.lean
+    "Volksrechte": 3,  # AustrianLawLean/Fragen/Volksrechte.lean (Volksbegehren und Volksabstimmung in Burgenland und Steiermark)
+    "VolksrechteSteiermarkGemeinde": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkGemeinde.lean (Stmk. Volksrechtegesetz: Gemeinde)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
+    "ArbeitBesondereBerufe": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufe.lean (KA-AZG §§ 3, 4, 6, 7; BäckAG §§ 2 bis 9; BZG §§ 2, 4)
+    "ArbeitBesondereBerufeRest": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeRest.lean (TAG §§ 9, 15, 17, 25 bis 27, 44; GutsAngG §§ 8, 17, 18, 20, 22, 41)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
     "TeilzeitUndDienstplan": 2,  # AustrianLawLean/Fragen/TeilzeitUndDienstplan.lean (§§ 19b bis 19g AZG)
@@ -1884,6 +2279,7 @@ FRAGEN_GRUPPE = {
     "MitbestimmungImKonzern": 2,  # AustrianLawLean/Fragen/MitbestimmungImKonzern.lean (ArbVG §§ 244 bis 271)
     "BetriebsratInDerPraxis": 2,  # AustrianLawLean/Fragen/BetriebsratInDerPraxis.lean (§§ 43 bis 75 ArbVG)
     "SeBetriebsrat": 2,  # AustrianLawLean/Fragen/SeBetriebsrat.lean
+    "Bienenzucht": 4,  # AustrianLawLean/Fragen/Bienenzucht.lean (NÖ Bienenzuchtgesetz, Bgld. Belegstellen)
     "BetriebsratRechteUndAufsichtsrat": 2,  # AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean (ArbVG §§ 89 bis 131)
     "SteuerbescheidAufheben": 5,  # AustrianLawLean/Fragen/SteuerbescheidAufheben.lean (BAO §§ 297 bis 324)
     "SteuerbescheidUndBuecher": 5,  # AustrianLawLean/Fragen/SteuerbescheidUndBuecher.lean (wie Abgabenverfahren)
@@ -1898,13 +2294,18 @@ FRAGEN_GRUPPE = {
     "ArbeitsprozessGeld": 2,  # AustrianLawLean/Fragen/ArbeitsprozessGeld.lean (ASGG §§ 44, 49a, 51, 54, 58)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
+    "Forstnachbarn": 8,  # AustrianLawLean/Fragen/Forstnachbarn.lean (ForstG §§ 14, 15, 17a, 80, 91, 92)
+    "ForstgVerfahren": 8,  # AustrianLawLean/Fragen/ForstgVerfahren.lean (ForstG §§ 5, 31, 41a, 53, 64, 70a)
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
+    "KtnGemeindeorgane": 7,  # AustrianLawLean/Fragen/KtnGemeindeorgane.lean (K-AGO §§ 19 bis 50)
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
     "KollektivvertragUndBetrieb": 2,  # AustrianLawLean/Fragen/KollektivvertragUndBetrieb.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
+    "JagdpachtSalzburg": 4,  # AustrianLawLean/Fragen/JagdpachtSalzburg.lean
+    "JagdpachtKaernten": 4,  # AustrianLawLean/Fragen/JagdpachtKaernten.lean
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
@@ -1927,16 +2328,23 @@ FRAGEN_GRUPPE = {
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
+    "SchischulVerbandSalzburg": 2,  # AustrianLawLean/Fragen/SchischulVerbandSalzburg.lean
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
+    "Gewebebank": 1,  # AustrianLawLean/Fragen/Gewebebank.lean (wie BlutEinrichtungen)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "VergabeGebuehren": 5,  # AustrianLawLean/Fragen/VergabeGebuehren.lean (wie LandesVergaberechtsschutz)
+    "VergabeNachpruefungLaender": 5,  # AustrianLawLean/Fragen/VergabeNachpruefungLaender.lean (wie LandesVergaberechtsschutz)
+    "VergabeRechtsfolgenLaender": 5,  # AustrianLawLean/Fragen/VergabeRechtsfolgenLaender.lean (wie VergabeNachpruefungLaender)
     "KtnSHGVerfahren": 2,  # AustrianLawLean/Fragen/KtnSHGVerfahren.lean (wie SozialhilfeKaernten)
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
+    "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
+    "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
+    "TiermehlG": 6,  # AustrianLawLean/Fragen/TiermehlG.lean (Verfütterungsverbot, Strafrahmen)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
     "Tiertransport": 6,  # AustrianLawLean/Fragen/Tiertransport.lean
@@ -1946,11 +2354,14 @@ FRAGEN_GRUPPE = {
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
-    "Bergfuehrer": 2, "BergsportVorarlbergRest": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "RettungsdienstBurgenland": 2, "Bergfuehrer": 2, "BergsportVorarlbergRest": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "KrankenanstaltenBewilligung": 1, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
+    "KinderbetreuungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungSteiermark.lean (Steiermark: Aufsicht, Aufnahme, Tageseltern, Räume)
+    "KinderbetreuungFoerderungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungFoerderungSteiermark.lean (Steiermark: Elternbeiträge, Sozialstaffel, Förderung)
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
+    "KinderbetreuungSalzburg": 2,  # AustrianLawLean/Fragen/KinderbetreuungSalzburg.lean (Salzburg: Bewilligung, Dienstzeit, Tageseltern)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
     "Haftentschaedigung": 6,
     "Jugendstrafrecht": 6,  # AustrianLawLean/Fragen/Jugendstrafrecht.lean
@@ -1959,7 +2370,7 @@ FRAGEN_GRUPPE = {
     "AbfuhrHaftungAllaussagen": 2, "ArbeitgebererklaerungAllaussagen": 2, "JahresausgleichAllaussagen": 2,
     "LohnkontoEinbehaltungAllaussagen": 2, "LohnsteuerBesondereAllaussagen": 2, "KapitalertragsteuerAbfuhr": 5,
     "UStGSonderregelungenAllaussagen": 5, "VeranlagungAllaussagen": 5,
-    "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "JournalistenVertraege": 2, "Katastrophenfonds": 5, "KatFGFeuerwehr": 5,
+    "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "JournalistenVertraege": 2, "Katastrophenfonds": 5, "KatFGFeuerwehr": 5, "Katastrophenhilfe": 5, "KatastrophenhilfeLaender": 5,  # AustrianLawLean/Fragen/Katastrophenhilfe.lean
     "Register": 6,  # AustrianLawLean/Fragen/Register.lean (Strafregister, Strafrecht)
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
@@ -1970,8 +2381,15 @@ FRAGEN_GRUPPE = {
     "JungeErwachsene2": 1,  # AustrianLawLean/Fragen/JungeErwachsene2.lean (Kinder- und Jugendhilfe, Tirol und Steiermark)
     "PflegeverhaeltnisseStmkTirol": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseStmkTirol.lean (Kinder- und Jugendhilfe, Pflege)
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
+    "PflegeverhaeltnisseWienKaernten": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseWienKaernten.lean (Kinder- und Jugendhilfe, Pflege)
+    "KtnStrassenErhaltung": 3,  # AustrianLawLean/Fragen/KtnStrassenErhaltung.lean (Winterdienst, Kreuzungen, Trassenverfahren in Kärnten)
+    "StrassenKosten": 3,  # AustrianLawLean/Fragen/StrassenKosten.lean (Straßenkosten, Tunnelvideo)
+    "LandesdienstOoeKarenzPraktikum": 2,  # AustrianLawLean/Fragen/LandesdienstOoeKarenzPraktikum.lean (Oö. LVBG §§ 9a bis 72c)
+    "StrassenLaermMaut": 3,  # AustrianLawLean/Fragen/StrassenLaermMaut.lean (Umgebungslärm Vbg und Ktn, Maut Vbg)
     "FamilienbeihilfeVerlaengerung": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeVerlaengerung.lean
+    "FamilienbeihilfeWaisen": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeWaisen.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
+    "FamilieJugendLand": 1,  # AustrianLawLean/Fragen/FamilieJugendLand.lean (K-FFG, StKBFG 2019, StGschEG)
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "FMedGVerfahren": 1,  # AustrianLawLean/Fragen/FMedGVerfahren.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
@@ -1985,22 +2403,31 @@ FRAGEN_GRUPPE = {
     "ProstitutionVerfahren": 7,  # AustrianLawLean/Fragen/ProstitutionVerfahren.lean
     "ProstitutionBetrieb": 7,  # AustrianLawLean/Fragen/ProstitutionBetrieb.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
+    "OpferFondsKVSG": 1,  # AustrianLawLean/Fragen/OpferFondsKVSG.lean (Entschädigungsfonds: Fristen; Kriegs- und Verfolgungssachschäden: Hausrat)
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "TanzschulenAusbau": 5,  # AustrianLawLean/Fragen/TanzschulenAusbau.lean
+    "TanzschulenVertiefung": 5,  # AustrianLawLean/Fragen/TanzschulenVertiefung.lean
     "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "MusikschulenFoerderung": 5,  # AustrianLawLean/Fragen/MusikschulenFoerderung.lean
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4, "BienenWanderung": 4,
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6, "FeuerwehrFunktionen": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
+    "PersonalvertretungGemeinde": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeinde.lean (Gemeinde-Personalvertretung Steiermark)
+    "PersonalvertretungGemeindeBetrieb": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeindeBetrieb.lean (StmkGPVG: Versammlung, Mitwirkung)
+    "GemeindedienstStmkAufnahme": 2,  # AustrianLawLean/Fragen/GemeindedienstStmkAufnahme.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
+    "TirGVBGDienst": 2,  # AustrianLawLean/Fragen/TirGVBGDienst.lean (Gemeinde-Vertragsbedienstete Tirol)
     "TirGVBGBesoldung": 2,  # AustrianLawLean/Fragen/TirGVBGBesoldung.lean
+    "TirGVBGEntlohnungssystem": 2,  # AustrianLawLean/Fragen/TirGVBGEntlohnungssystem.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
+    "OoeGemeindeMandat": 7,  # AustrianLawLean/Fragen/OoeGemeindeMandat.lean (Landesrecht: Gemeindeorgane)
+    "GemeindeOrganeOberoesterreich": 7,  # AustrianLawLean/Fragen/GemeindeOrganeOberoesterreich.lean (Landesrecht: Gemeindeorgane)
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7, "GemeindeHaushaltSbgTir": 7, "TirGemeindeVerband": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
-    "GemeindeAufsicht": 7,  # AustrianLawLean/Fragen/GemeindeAufsicht.lean (Landesrecht: Gemeindeaufsicht)
+    "GemeindeHaushaltsfuehrung": 7, "GemeindeAufsicht": 7,  # AustrianLawLean/Fragen/GemeindeAufsicht.lean (Landesrecht: Gemeindeaufsicht)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
@@ -2023,10 +2450,13 @@ FRAGEN_GRUPPE = {
     # AustrianLawLean/Fragen/<Datei>.lean
     "VeranstaltungsBetrieb": 6,  # AustrianLawLean/Fragen/VeranstaltungsBetrieb.lean
     "Veranstaltungen": 6, "Grundverkehr": 3, "Rettungsdienst": 2, "Nachtschwerarbeit": 2, "Zeugengebuehr": 7, "Volksanwaltschaft": 7, "Kuenstler": 2,
-    "NotariatstarifWeitere": 1, "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Taxi": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "TestamentZerstoerung": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "BPraesWahlTag": 7, "Waehlerevidenz": 7, "WaehlerevidenzVerlegung": 7, "Europawahl": 7, "EuropawahlAblauf": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "BundesbahnPensionen": 2, "BundesbahnHinterbliebene": 2, "WienFischfang": 4, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Freiwilligenorganisation": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "BeschwerdeGegenSteuerbescheid": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundeLaender": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "CampingplatzWeitere": 3, "CampingplatzVerfahren": 3, "SammlungenPflichten": 6, "LandesAbfall": 4, "CampingplatzKtnNoe": 3, "CampingplatzBgld": 3,  # AustrianLawLean/Fragen/LandesAbfall.lean (Landesrecht: Abfallwirtschaft)
-     "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "PsychotherapiePatienten": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
+    "Kraftfahrlinien": 6,
+    "HeizungRegisterLaerm": 3, "GleichbehandlungSteiermark": 2, "GleichbehandlungBgldKtn": 2, "AbgabenKanalJagdVbg": 5,
+    "EntgelttransparenzTirol": 2, "GrundverkehrAusnahmen": 3, "ZiviltechnikerAusuebung": 5, "TirWFGAlt": 3, "TirWFGMiete": 3, "BestattungStmkKtnRest": 1, "TaxiFahrdienst": 6, "NotariatstarifWeitere": 1, "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Taxi": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "TestamentZerstoerung": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "BPraesWahlTag": 7, "Waehlerevidenz": 7, "WaehlerevidenzVerlegung": 7, "Europawahl": 7, "EuropawahlAblauf": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "BundesbahnPensionen": 2, "BundesbahnHinterbliebene": 2, "WienFischfang": 4, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "WienKindergartenBetrieb": 2, "WohnPflegeheimeWien": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Freiwilligenorganisation": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "BeschwerdeGegenSteuerbescheid": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundeLaender": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Aktivitaetsfreibetrag": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "GleichbehandlungVerfahren": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "CampingplatzWeitere": 3, "CampingplatzVerfahren": 3, "SammlungenPflichten": 6, "LandesAbfall": 4, "CampingplatzKtnNoe": 3, "CampingplatzBgld": 3,  # AustrianLawLean/Fragen/LandesAbfall.lean (Landesrecht: Abfallwirtschaft)
+     "OoeLandesdienstBezuege": 2, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "KinderbildungInklusion": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "WohnbaufoerderungKaerntenBau": 3, "PsychotherapiePatienten": 1, "PsychotherapieAnerkennung": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
     "Kinderbetreuungsplatz": 2,  # AustrianLawLean/Fragen/Kinderbetreuungsplatz.lean
     "SozialhilfeSalzburg": 2,  # AustrianLawLean/Fragen/SozialhilfeSalzburg.lean
+    "KinderbildungKaernten": 2,  # AustrianLawLean/Fragen/KinderbildungKaernten.lean
     "SozialhilfeNiederoesterreichVerfahren": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreichVerfahren.lean
     "KtnHeimAufsicht": 2,  # AustrianLawLean/Fragen/KtnHeimAufsicht.lean (K-HG §§ 14, 14a, 15, 18a, 19, 22)
     "KinderJugendhilfeTirolEinrichtungen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeTirolEinrichtungen.lean (Kinder- und Jugendhilfe)
@@ -2038,9 +2468,15 @@ FRAGEN_GRUPPE = {
     "VereinsbetriebUndSteuervertretung": 5,  # AustrianLawLean/Fragen/VereinsbetriebUndSteuervertretung.lean
     "DraussenUebersicht": 3,  # AustrianLawLean/Fragen/DraussenUebersicht.lean (wie Nachbarn)
     "SozialhilfeOberoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeOberoesterreich.lean
+    "OoeLuftreinhaltung": 3,  # AustrianLawLean/Fragen/OoeLuftreinhaltung.lean (Oö. LuftEG 2002: Bewilligung, Abnahme, Mängel, Strafen)
+    "HeizungSalzburg": 3,  # AustrianLawLean/Fragen/HeizungSalzburg.lean (Salzburger HeizV 2010: Überprüfungen, Meldungen, Brennstoffe)
+    "HeizungSalzburgGrenzwerte": 3,  # AustrianLawLean/Fragen/HeizungSalzburgGrenzwerte.lean (Salzburger HeizV 2010: Abgaswerte)
+    "SozialhilfeOoe": 2,  # AustrianLawLean/Fragen/SozialhilfeOoe.lean
+    "KontenregisterKonteneinschau": 10**6,  # AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean (Einordnung offen: ans Ende)
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
+    "Wahlkammern": 7,  # AustrianLawLean/Fragen/Wahlkammern.lean (Landwirtschaftskammer-Wahlen, NÖ)
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
     "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
     "Gesellschafterdarlehen": 5,  # AustrianLawLean/Fragen/Gesellschafterdarlehen.lean
@@ -2059,23 +2495,33 @@ FRAGEN_GRUPPE = {
     "VersicherungTierTransport": 4,  # AustrianLawLean/Fragen/VersicherungTierTransport.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
+    "SchifffahrtAnlagen": 6,  # AustrianLawLean/Fragen/SchifffahrtAnlagen.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
-    "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "GenVerschG": 5,  # AustrianLawLean/Fragen/GenVerschG.lean (GenVG §§ 1, 2, 4 Abs 3, 9 bis 12)
+    "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "RechenzentrenBgld": 3, "BgldPlanverfahren": 3, "GrundversorgungBgld2027": 7, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "GewerblichVersichert": 2, "GewerblichBeitraege": 2, "GewerblichKrank": 2, "GewerblichBehandlung": 2, "Bauernbeitraege": 2, "Bauernrueckstaende": 2, "Bauernversicherung": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "GesundheitsberuferegisterZeugnis": 1,  # AustrianLawLean/Fragen/GesundheitsberuferegisterZeugnis.lean (Register, Fristen, Zeugnisse der Masseure)
+    "GesundheitsberufeSanKardio": 1,  # AustrianLawLean/Fragen/GesundheitsberufeSanKardio.lean (Sanitäter, Kardiotechniker: Befristung, Ausbildung, Strafen)
+    "GesundheitsAnerkennung": 1,  # AustrianLawLean/Fragen/GesundheitsAnerkennung.lean (Anerkennung und Nostrifikation: Musiktherapie, Sanitäter, Masseure)
+    "Sanitaeter": 1,  # AustrianLawLean/Fragen/Sanitaeter.lean (SanG: Zulassung, Tätigkeit, Ruhen, Anzeige)
     "Hebammengremium": 1,  # AustrianLawLean/Fragen/Hebammengremium.lean
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
     "StrassengesetzeAnrainer": 3,  # AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean (Bausperre, Zufahrten, Veräußerung, Behördenfrist)
     "StrassenVbgKtnRest": 3,  # AustrianLawLean/Fragen/StrassenVbgKtnRest.lean (Zufahrt, Zaun, Wanderweg, Straßenbeitrag)
+    "NOeStrassenBewilligung": 3,  # AustrianLawLean/Fragen/NOeStrassenBewilligung.lean (Straßenbau, Baugebiet, Lärm, Wintersperre, Tunnel in NÖ)
     "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean (Landesrecht: Gemeinde-Vertragsbedienstete Tirol)
     "VertragsbediensteteBeendigung": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBeendigung.lean (Landes-Vertragsbedienstete)
+    "VertragsbediensteteBezuege": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBezuege.lean (NÖ Landes-Vertragsbedienstete)
     "Psychologenberuf": 1,  # AustrianLawLean/Fragen/Psychologenberuf.lean
     "PsychologenAnerkennung": 1,  # AustrianLawLean/Fragen/PsychologenAnerkennung.lean (PsychG §§ 12a bis 12j)
     "PsychotherapieAusbildung": 1,
     "MtdBerufsausuebung": 1,  # AustrianLawLean/Fragen/MtdBerufsausuebung.lean
+    "MtdKompetenzen": 1,  # AustrianLawLean/Fragen/MtdKompetenzen.lean
+    "FischereiVorarlberg": 4,  # AustrianLawLean/Fragen/FischereiVorarlberg.lean (Fischen in Vorarlberg)
     "BerufsreifepruefungLehrgang": 2,  # AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean
     "FSVGPensionsfonds": 2,  # AustrianLawLean/Fragen/FSVGPensionsfonds.lean
     "TirMindestsicherungVerfahren": 2,  # AustrianLawLean/Fragen/TirMindestsicherungVerfahren.lean
-    "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
+    "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lehrplaene": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7, "SalzburgAnlagenUmweltschaden": 7, "Finanzgebarung": 7,
     "Verwaltungsstrafe": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafe.lean
     "Kurabgabe": 5,  # AustrianLawLean/Fragen/Kurabgabe.lean
     "Alkoholkontrolle": 6,  # AustrianLawLean/Fragen/Alkoholkontrolle.lean
@@ -2087,9 +2533,18 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WohnbaufoerderungFoerderbar": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungFoerderbar.lean
     "FischereiPachtKtnSbg": 4,  # AustrianLawLean/Fragen/FischereiPachtKtnSbg.lean
+    "SalzburgNovellen2027": 4,  # AustrianLawLean/Fragen/SalzburgNovellen2027.lean
+    "FischereiTirol": 4,  # AustrianLawLean/Fragen/FischereiTirol.lean
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
+    "WettenSalzburgKunden": 6,  # AustrianLawLean/Fragen/WettenSalzburgKunden.lean
+    "WettenLaender": 6,  # AustrianLawLean/Fragen/WettenLaender.lean
+    "WettenVoraussetzungen": 6,  # AustrianLawLean/Fragen/WettenVoraussetzungen.lean
+    "BergsportTirolAusbildung": 2,  # AustrianLawLean/Fragen/BergsportTirolAusbildung.lean
+    "VolksabstimmungVorarlbergStimmrecht": 7,  # AustrianLawLean/Fragen/VolksabstimmungVorarlbergStimmrecht.lean
+    "Spielapparate": 6,  # AustrianLawLean/Fragen/Spielapparate.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
+    "BestattungSalzburgRest": 1,  # AustrianLawLean/Fragen/BestattungSalzburgRest.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
     "BestattungNoeRest": 1,  # AustrianLawLean/Fragen/BestattungNoeRest.lean
     "BestattungGrabStmkKtn": 1,  # AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean
@@ -2102,6 +2557,8 @@ FRAGEN_GRUPPE = {
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
     "Jagdschutz": 4,  # AustrianLawLean/Fragen/Jagdschutz.lean (Jagdschutz und Jagdstrafen Stmk, Tirol, Vbg)
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
+    "JagdPachtWildschaden": 4,  # AustrianLawLean/Fragen/JagdPachtWildschaden.lean
+    "BerufsjaegerWildschaden": 4,  # AustrianLawLean/Fragen/BerufsjaegerWildschaden.lean
     "JagdAbschussSbgWienKtn": 4,  # AustrianLawLean/Fragen/JagdAbschussSbgWienKtn.lean
     "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
@@ -2110,15 +2567,17 @@ FRAGEN_GRUPPE = {
     "PolizeiStrafenBeschwerden": 6,  # AustrianLawLean/Fragen/PolizeiStrafenBeschwerden.lean
     "PolizeiWaffen": 6,  # AustrianLawLean/Fragen/PolizeiWaffen.lean
     "StrafregisterAuskunft": 6,  # AustrianLawLean/Fragen/StrafregisterAuskunft.lean
-    "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "NationalratswahlVorgang": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
+    "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "NationalratswahlVorgang": 7, "Kriegsopfer": 2, "KriegsopferHeilfuersorge": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "BuschenschankBetrieb": 5,  # AustrianLawLean/Fragen/BuschenschankBetrieb.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
     "PolizeistrafTatbestaende": 6,  # AustrianLawLean/Fragen/PolizeistrafTatbestaende.lean
+    "SbgGSG": 3,  # AustrianLawLean/Fragen/SbgGSG.lean (Güter- und Seilwege Salzburg)
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
     "StrassenRest": 3,  # AustrianLawLean/Fragen/StrassenRest.lean (Bauen neben Landesstraßen, vier weitere Länder)
     "StrassenAnrainerOst": 3,  # AustrianLawLean/Fragen/StrassenAnrainerOst.lean (Nachbarn an Straßen in drei Ländern)
     "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)
+    "StrassenlaermBgld": 3,  # AustrianLawLean/Fragen/StrassenlaermBgld.lean (Straßenverlauf und Straßenlärm im Burgenland)
     "StrassengesetzeRest": 3,  # AustrianLawLean/Fragen/StrassengesetzeRest.lean (Benützung und Kosten in vier Ländern)
     "StrassenKtnVbg": 3,  # AustrianLawLean/Fragen/StrassenKtnVbg.lean (Straßen in Kärnten und Vorarlberg)
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
@@ -2127,13 +2586,21 @@ FRAGEN_GRUPPE = {
     "Garagen": 6,
     "GaragenUmfang": 6,
     "GaragenTechnik": 6,
+    "Verwaltungsvollstreckung": 6,  # AustrianLawLean/Fragen/Verwaltungsvollstreckung.lean (VVG, VEG, KraftlG)
+    "AmtshilfeDienstrecht": 6,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
     "FlurverfassungAbfindung": 2,  # AustrianLawLean/Fragen/FlurverfassungAbfindung.lean (Landesrecht: Abfindung in der Zusammenlegung)
+    "FlurverfassungSalzburg": 2,  # AustrianLawLean/Fragen/FlurverfassungSalzburg.lean (Landesrecht: Agrargemeinschaften in Salzburg)
     "FlurverfassungWirkungen": 2,  # AustrianLawLean/Fragen/FlurverfassungWirkungen.lean (Landesrecht: Flurverfassung, Wirkungen und Gemeinschaften)
+    "CampingplatzBetrieb": 3,  # AustrianLawLean/Fragen/CampingplatzBetrieb.lean (wie die übrigen Campingplatzgesetze)
+    "FlurbereinigungPlan": 2,  # AustrianLawLean/Fragen/FlurbereinigungPlan.lean (Landesrecht: Nachbewertung, Ausgleich, Flurbereinigung)
     "FlurTeilungKtn": 2,  # AustrianLawLean/Fragen/FlurTeilungKtn.lean (Landesrecht: Agrargemeinschaften in Kärnten)
+    "FlurFristenKtn": 2,  # AustrianLawLean/Fragen/FlurFristenKtn.lean (Landesrecht: Zusammenlegung in Kärnten)
     "Schuelervertretung": 2,  # AustrianLawLean/Fragen/Schuelervertretung.lean (wie Schulrecht)
     "SchulNebengesetze": 2,  # AustrianLawLean/Fragen/SchulNebengesetze.lean (Schülervertretung, Schulen für Berufstätige; wie Kindergarten)
+    "SchuleFuerBerufstaetige": 2,  # AustrianLawLean/Fragen/SchuleFuerBerufstaetige.lean (wie Schulrecht)
     "NOeLandesbedienstete": 2,  # AustrianLawLean/Fragen/NOeLandesbedienstete.lean (wie Vertragsbedienstete)
+    "NOeLvbgRegeln": 2,  # AustrianLawLean/Fragen/NOeLvbgRegeln.lean (NÖ Landes-Vertragsbedienstete)
     "ZivildienstBezuege": 7,  # AustrianLawLean/Fragen/ZivildienstBezuege.lean
     "ZivildienstAustritt": 7,  # AustrianLawLean/Fragen/ZivildienstAustritt.lean
     "FamilienzeitbonusPersonen": 1,  # AustrianLawLean/Fragen/FamilienzeitbonusPersonen.lean
@@ -2143,7 +2610,33 @@ FRAGEN_GRUPPE = {
     "ArbeitAmSamstag": 2,  # AustrianLawLean/Fragen/ArbeitAmSamstag.lean (Arbeitsruhegesetz)
     "SonntagsarbeitBranchen": 2,  # AustrianLawLean/Fragen/SonntagsarbeitBranchen.lean (ARG-Verordnung)
     "JagdBurgenlandOrganisation": 4,  # AustrianLawLean/Fragen/JagdBurgenlandOrganisation.lean
+    "JagdBurgenlandWild": 4,  # AustrianLawLean/Fragen/JagdBurgenlandWild.lean
     "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
+    "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
+    "Pflanzenschutz": 5,  # AustrianLawLean/Fragen/Pflanzenschutz.lean (Vlbg. PflSchG §§ 15, 16, 32; K-LPG §§ 6, 13)
+    "PflanzenschutzSteiermark": 5,  # AustrianLawLean/Fragen/PflanzenschutzSteiermark.lean (Stmk. PSMG §§ 3, 5, 6, 22b)
+    "PflanzenschutzBescheinigung": 5,  # AustrianLawLean/Fragen/PflanzenschutzBescheinigung.lean (Wr. PSMG §§ 4, 5, 9e, 10d; Sbg. PSMG §§ 3a, 6)
+    "JustizOrganisation": 2,  # AustrianLawLean/Fragen/JustizOrganisation.lean (RPflG; StAG-DV)
+    "RechtspflegerAusbildung": 2,  # AustrianLawLean/Fragen/RechtspflegerAusbildung.lean (RPflG)
+    "HeerStrafrecht": 2,  # AustrianLawLean/Fragen/HeerStrafrecht.lean (MilStG 1970 §§ 6 bis 9, 12, 14, 17)
+    "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)
+    "SachverstaendigenGebuehr": 7,  # AustrianLawLean/Fragen/SachverstaendigenGebuehr.lean (GebAG §§ 25 bis 58)
+    "ZulagenBund": 3,  # AustrianLawLean/Fragen/ZulagenBund.lean (Einsatzzulage im Bundesheer, Prüfungstaxen des Bundes)
+    "IPPCAnlagen": 6,  # AustrianLawLean/Fragen/IPPCAnlagen.lean (Bgld. IAG, Ktn. IPPC-AnlG)
+    "Fleischuntersuchung": 2,  # AustrianLawLean/Fragen/Fleischuntersuchung.lean (Kärnten, Steiermark)
+    "OoGemUnfallVO": 2,  # AustrianLawLean/Fragen/OoGemUnfallVO.lean (OÖ Abfindung Gemeinde-Unfallfürsorge)
+    "Stadtrechte": 1,  # AustrianLawLean/Fragen/Stadtrechte.lean (Villacher Stadtrecht K-VStR 1998, Sportbeirat-Statut Vorarlberg)
+    "ElektrizitaetLaender": 2,  # AustrianLawLean/Fragen/ElektrizitaetLaender.lean (Strafen Salzburg und Vorarlberg)
+    "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
+    "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
+    "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
+    "LandesRechnungshoefe": 7,  # AustrianLawLean/Fragen/LandesRechnungshoefe.lean (Kärnten und Oberösterreich: Amtszeit, Stellungnahmen, Berichtsfristen)
+    "ChemieGefahrgut": 2,  # AustrianLawLean/Fragen/ChemieGefahrgut.lean (Sprengmittelgesetz 2010, F-Gase-Gesetz 2009: Schein, Strafen, Verkaufsverbot)
+    "WrLandarbeitsOrganisation": 2,  # AustrianLawLean/Fragen/WrLandarbeitsOrganisation.lean (Wr. LAOG)
+    "RaumplanungBurgenland": 3,  # AustrianLawLean/Fragen/RaumplanungBurgenland.lean (Bgld. RPG: Solar, Supermärkte, Speicher, Bausperre)
+    "BerufsanerkennungVoraussetzungenKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungenKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Voraussetzungen)
+    "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG)
+    "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
 }
 
 
@@ -2152,6 +2645,19 @@ def slugify(text: str) -> str:
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
         t = t.replace(a, b)
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def fragen_h2(titel: str) -> str:
+    return f'<h2 id="{toc_slugify(titel, "-")}">{html.escape(titel)}</h2>\n'
+
+
+def fragen_inhalt(abschnitte: list[str]) -> str:
+    """Inhaltsverzeichnis einer Fragenseite: Ihre Überschriften stehen im fertigen HTML, das `md_zu_html` nicht zählt."""
+    namen = list(dict.fromkeys(abschnitte))
+    if len(namen) < 3:
+        return ""
+    punkte = "".join(f'<li><a href="#{toc_slugify(t, "-")}">{html.escape(t)}</a></li>' for t in namen)
+    return f'<details class="toc" open><summary>Inhalt</summary><div class="toc"><ul>{punkte}</ul></div></details>\n\n'
 
 
 def fragen_seiten(hat_docs: bool) -> list[dict]:
@@ -2170,7 +2676,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         e = seite_fuer(datei.stem, kopf.group(1).strip() if kopf else datei.stem)
         e["quellen"].append(datei)
         for a in fragen_abschnitte(hat_docs, datei, basis="../"):
-            e["teile"].append((f"<h2>{html.escape(a['titel'])}</h2>\n" if a["titel"] else "") + a["html"])
+            e["teile"].append((fragen_h2(a["titel"]) if a["titel"] else "") + a["html"])
             e["anzahl"] += a["anzahl"]
             e["fragen"] += a["fragen"]
             if a["titel"]:
@@ -2181,7 +2687,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         e = seite_fuer(FRAGEN_ZU_DATEI.get(titel, titel), titel)
         if haupt not in e["quellen"]:
             e["quellen"].append(haupt)
-        e["teile"].append(f"<h2>{html.escape(titel)}</h2>\n" + a["html"])
+        e["teile"].append(fragen_h2(titel) + a["html"])
         e["anzahl"] += a["anzahl"]
         e["fragen"] += a["fragen"]
         e["abschnitte"].append(titel)
@@ -2193,8 +2699,8 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         quellen = ", ".join(f'<a href="{REPO}/blob/main/{q.relative_to(ROOT).as_posix()}">'
                             f'{q.stem}</a>' for q in e["quellen"])
         zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen</a></p>\n\n'
-        md = (zurueck + f"# Fragen: {e['titel']}\n\n"
-              "Jede Antwort ist mit Lean geprüft, aber keine Rechtsauskunft.\n\n"
+        md = (zurueck + f"# Fragen: {e['titel']}\n\n" + fragen_inhalt(e["abschnitte"])
+              + '<p class="hinweiszeile">Jede Antwort ist mit Lean geprüft, aber keine Rechtsauskunft.</p>\n\n'
               f'<div class="fall-fragen">\n' + "\n".join(e["teile"]) + "\n"
               f'<p class="quelle">Lean-Code: {quellen}</p>\n</div>\n\n' + zurueck)
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
@@ -2442,13 +2948,16 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[
 
 
 def menue_pruefen() -> None:
-    """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
+    """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo, und den Themenseiten der Verträge)."""
     ziele = [e[0] for _, e in menue_eintraege()]
+    if anker := [z for z in ziele if "#" in z]:
+        raise SystemExit(f"FEHLER: Menüpunkte ohne eigene Seite in MENUE (site/build.py): {', '.join(anker)}")
     unter = [z for _, e in menue_eintraege() for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
+    ohne_menue = {"index.html"} | {ausgabe for _, ausgabe in VERTRAG_SEITEN}
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
-        if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
+        if ausgabe not in ohne_menue and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
 
 
@@ -2466,17 +2975,12 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     return '<div class="wege">' + "".join(gruppe(*g) for g in gruppen) + "</div>"
 
 
-# Zählung der bewiesenen Sätze: dieselbe wie in tools/paper_zahlen.py (auch `private theorem` und `@[simp] theorem`),
-# damit Startseite, die Seite „Was Lean hier beweist“ und das Paper dieselbe Zahl nennen.
-SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
-
-
-@functools.cache
 def _lean_module_und_saetze() -> tuple[int, int]:
-    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze): `kennzahlen` wird für jede Seite mit der Kennzahl gerufen (je Lauf 24-mal),
-    die rund 3 000 Dateien müssen dafür nur einmal gelesen werden."""
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    return len(lean_dateien), sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze), für Startseite und Seite „Statistik“ dieselbe Zählung (`tools/statistik.py`,
+    gecacht). `tools/paper_zahlen.py` zählt am Commit des Papers für sich."""
+    mod = statistik.module()
+    arten = statistik.summe("arten", mod)
+    return len(mod), arten["theorem"] + arten["lemma"]
 
 
 @functools.cache
@@ -2598,43 +3102,68 @@ def _stand_datum() -> str:
     return stand_gesamt()["stand"]
 
 
-def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(_stand_datum())
+def datum_text(tag: datetime.date) -> str:
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
-    return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
+    return f"{tag.day}. {monate[tag.month - 1]} {tag.year}"
+
+
+def rechtsstand() -> str:
+    return datum_text(datetime.date.fromisoformat(_stand_datum()))
+
+
+def veroeffentlicht() -> dict[str, str]:
+    """Für die Fußzeile: Tag dieses Baus (Wiener Zeit) und der Commit, aus dem gebaut wird. So ist klar, welcher Stand auf der
+    Webseite steht. Der Tag kann jünger sein als der Commit, weil `docs.yml` auch ohne Push neu baut."""
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    return {"tag": datum_text(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Vienna")).date()), "commit": commit}
 
 
 def _zahl(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
-def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
-    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen direkt aus den Quellen gezählt."""
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    satz_re = SATZ_RE
-    beispiel_re = re.compile(r"^\s*example\b", re.M)
-    saetze = beispiele = 0
-    for f in lean_dateien:
-        t = f.read_text(encoding="utf-8")
-        saetze += len(satz_re.findall(t))
-        beispiele += len(beispiel_re.findall(t))
-    stand = stand_gesamt()
-    normen = stand.get("normen", [])
-    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
-    reviews = list((ROOT / "reviews").glob("*.md"))
-    zeilen = [
-        "| | Anzahl |",
-        "|---|---:|",
-        f"| Bewiesene Sätze | {_zahl(saetze)} |",
-        f"| Nachgerechnete Beispiele | {_zahl(beispiele)} |",
-        f"| Zitierte Bestimmungen (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
-        f"| Berichte vom Gegenlesen | {_zahl(len(reviews))} |",
-        f"| Nachgerechnete [Praxisfälle](praxisfaelle.html) | {_zahl(len(praxisfaelle))} |",
-        f"| Offene [Spannungen](spannungen.html) | {_zahl(len(spannung_liste))} |",
-        f"| Mutmaßliche [Fehler im Gesetz](fehler.html) | {_zahl(len(fehler_liste))} |",
-    ]
-    return "\n".join(zeilen)
+def statistik_bloecke(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict],
+                      befunde_liste: list[dict], pruefungen: list[dict]) -> dict[str, str]:
+    """Die Tabellen der Seite „Statistik“ je Platzhalter `<!-- STATISTIK_… -->`, direkt aus den Quellen gezählt (`tools/statistik.py`)."""
+    mod = statistik.module()
+    arten = statistik.summe("arten", mod)
+    normen = stand_normen()
+    laender = collections.Counter(n.get("land") or "Bund" for n in normen)
+    reviews = len(list((ROOT / "reviews").glob("*.md")))
+    lean_text = "\n".join((ROOT / m.pfad).read_text(encoding="utf-8") for m in mod)
+    eclis = set(re.findall(r"ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]*[A-Z0-9]", lean_text))
+    return {
+        "UEBERBLICK": statistik.tabelle("", [
+            ("Bewiesene Sätze", _lean_module_und_saetze()[1]),
+            ("Nachgerechnete Beispiele", arten["example"]),
+            ("Lean-Module (Dateien)", len(mod)),
+            (f"Zitierte Bestimmungen (aus {_zahl(_gesetze_zahl())} Gesetzen und Verordnungen)", len(normen)),
+            ("[Fragen](fragen.html) mit bewiesener Antwort", len(re.findall(r"\*\*Frage:\*\*", lean_text))),
+            ("[Befunde](befunde.html)", len(befunde_liste)),
+            ("Nachgerechnete [Praxisfälle](praxisfaelle.html)", len(praxisfaelle)),
+            ("[Prüfungen](pruefungen.html) von Verträgen und Schreiben", len(pruefungen)),
+            ("[Entscheidungsbäume](diagramme.html) und andere Diagramme", len(list((ROOT / "site" / "dot").glob("*.svg")))),
+            ("Offene [Spannungen](spannungen.html)", len(spannung_liste)),
+            ("Mutmaßliche [Fehler im Gesetz](fehler.html)", len(fehler_liste)),
+            ("Berichte vom Gegenlesen", reviews),
+        ]),
+        "LAENDER": statistik.tabelle("", laender.most_common(), "Bestimmungen"),
+        "DEKLARATIONEN": statistik.deklarationen_md(mod),
+        "ALLGEMEIN": statistik.allgemein_md(mod),
+        "BEWEISE": statistik.beweise_md(mod),
+        "TAKTIKEN": statistik.taktiken_md(mod),
+        "VERMERKE": statistik.tabelle("", [
+            ("Zuordnungen einer Definition oder eines Satzes zu einer Stelle im Gesetz (`@key`)", sum(m.schluessel for m in mod)),
+            ("Stellen, die ein Modul ausdrücklich nicht abbildet (`@nicht-modelliert`)", sum(m.nicht_modelliert for m in mod)),
+            ("Definitionen, die mit ja, nein oder **offen** antworten", sum(m.wertung for m in mod)),
+            ("Zitierte Rechtssätze des OGH (RS-Nummern)", len(set(re.findall(r"\bRS\d{7}\b", lean_text)))),
+            ("Mit ECLI zitierte Entscheidungen österreichischer Gerichte", sum(":RS" not in e for e in eclis)),
+        ]),
+        "SPRACHEN": statistik.sprachen_md(mod, codezeilen.zaehle(ohne=("Lean",))),
+        "GROESSE": statistik.groesse_md(mod),
+        "GESCHICHTE": statistik.geschichte_md(mod, statistik.geschichte(), lambda t: datum_text(datetime.date.fromisoformat(t))),
+    }
 
 
 # Jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md). `art` sagt, wer die Seite in Astro baut:
@@ -3029,6 +3558,14 @@ def umfang_karte_block() -> str:
     return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
 
+def lehrplaene_block() -> str:
+    """`<!-- LEHRPLAENE -->` auf lehrplaene.html: die Tabellen aus `site/lehrplaene.json` (tools/lehrplaene_seite.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import katalog as kt
+    import lehrplaene_seite as ls
+    return ls.seite(ls.laden(), kt.laden()["eintraege"], stand_gesamt(), ls.titel_karte())
+
+
 def kataloge_block() -> str:
     """`<!-- KATALOGE -->` auf karte.html: beide Anteile und die Tabellen aus `site/katalog.json` (tools/katalog.py, `seite`)."""
     sys.path.insert(0, str(ROOT / "tools"))
@@ -3209,9 +3746,9 @@ def statisch_kopieren(ziel: Path) -> None:
 
 
 def suche_sprungziele() -> list[tuple[str, str, str]]:
-    """Ziele des Menüs, die nicht im Register der Seiten stehen, als (Titel, Ziel, Bereich): Lebensbereiche auf `uebersichten.html`
-    und die Seiten der Gruppen (die baut Astro aus eigenen Daten)."""
-    aus = [(e[1], e[0], g) for g, e in menue_eintraege() if "#" in e[0]]
+    """Ziele des Menüs, die nicht im Register der Seiten stehen, als (Titel, Ziel, Bereich): die Seiten der Gruppen (die baut Astro
+    aus eigenen Daten)."""
+    aus = []
     for g, e in menue_eintraege():
         if len(e) > 3:
             aus += [(e[1], e[0], g)] + [(u[1], u[0], e[1]) for u in e[3] if u[0] != e[0]]
@@ -3251,7 +3788,8 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool, fragen: list[
         return {"ziel": e[0], "name": e[1], **({"unter": unter} if unter else {})}
     gruppen = [{"titel": g, "abschnitte": [{"titel": titel, "eintraege": [eintrag(e) for e in eintraege]} for titel, eintraege in abschnitte]}
                for g, _, abschnitte in menue(hat_docs, hat_leanviz)]
-    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen,
+    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(),
+                 "veroeffentlicht": veroeffentlicht(), "menue": gruppen,
                  "suchziele": [[titel, z, bereich, stichworte.get(z, "")] for titel, z, bereich in suche_sprungziele()]}
     (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")
     seiten = [{"id": s["pfad"], "nr": nr, **s, **({"stichworte": stichworte[s["pfad"]]} if s["pfad"] in stichworte else {})}
@@ -3399,7 +3937,7 @@ def main() -> None:
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
     nor_seiten = nor_seiten_aus(gesetze_liste)
-    _, befunde_liste, befunde_listen = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"),
+    _, befunde_liste, befunde_listen = befunde_seiten(uebersicht_beitraege.lies(ROOT, "site/befunde.md"),
                                                       modul_seiten, nor_seiten)
     DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
 
@@ -3407,10 +3945,9 @@ def main() -> None:
         """Der Markdown-Text einer Hauptseite mit allen Platzhaltern gefüllt; Übersichten, Tabellen und Karten setzen dabei
         Einschübe (`einschub`)."""
         if quelle == "site/befunde.md":
-            text = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"), modul_seiten,
-                                  nor_seiten)[0]
+            text = befunde_seiten(uebersicht_beitraege.lies(ROOT, quelle), modul_seiten, nor_seiten)[0]
         else:
-            text = (ROOT / quelle).read_text(encoding="utf-8")
+            text = uebersicht_beitraege.lies(ROOT, quelle)
         # Übersichten nur erzeugen, wo ihr Platzhalter steht (jede erzeugte Übersicht setzt Einschübe)
         if "<!-- INHALT -->" in text:
             text = text.replace("<!-- INHALT -->", inhalt_seiten()[0])
@@ -3432,6 +3969,7 @@ def main() -> None:
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
             "UMFANG_KARTE": umfang_karte_block,
             "KATALOGE": kataloge_block,
+            "LEHRPLAENE": lehrplaene_block,
             "UEBERSICHTEN": uebersichten_tabelle,
             **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }
@@ -3484,16 +4022,20 @@ def main() -> None:
             body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body
 
+    alltag = {"diagramme.html"} | {z[1] for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen}
     for quelle, ausgabe in SEITEN:
         EINSCHUEBE = []
         text = seite_text(quelle)
         einschuebe, EINSCHUEBE = EINSCHUEBE, None
+        text = rueckweg(text, "[← Verträge mit anderen Ländern](vertraege.html)" if (quelle, ausgabe) in VERTRAG_SEITEN
+                        else "[← Alltag](uebersichten.html)" if ausgabe in alltag else "")
         titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
         teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
+        aktuell = "vertraege.html" if (quelle, ausgabe) in VERTRAG_SEITEN else ausgabe
         if einschuebe:
-            eintragen(titel, ausgabe, teile=teile)
+            eintragen(titel, aktuell, pfad=ausgabe, teile=teile)
         else:
-            eintragen(titel, ausgabe, body=teile[0]["html"])
+            eintragen(titel, aktuell, pfad=ausgabe, body=teile[0]["html"])
 
     # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
@@ -3530,21 +4072,19 @@ def main() -> None:
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN) und Verwandte Projekte (VERWANDTE_SEITEN)
     for quelle, ausgabe in DIAGRAMM_SEITEN:
-        titel, body = md_zu_html(dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8")), toc=True, basis="../", seite=ausgabe)
+        titel, body = md_zu_html(rueckweg(dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8"))), toc=True, basis="../", seite=ausgabe)
         eintragen(titel, "diagramme.html", pfad=ausgabe, body=body)
     for quelle, ausgabe in VERWANDTE_SEITEN:
-        titel, body = md_zu_html((ROOT / quelle).read_text(encoding="utf-8"), toc=True, basis="../", seite=ausgabe)
+        titel, body = md_zu_html(rueckweg((ROOT / quelle).read_text(encoding="utf-8")), toc=True, basis="../", seite=ausgabe)
         eintragen(titel, "verwandte.html", pfad=ausgabe, body=body)
     # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
     for quelle, ausgabe, aktuell in LESER_SEITEN:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
         l_text = l_text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         l_text = l_text.replace("<!-- STAND -->", rechtsstand())
-        if "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->" in l_text:
-            l_text = l_text.replace(
-                "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->",
-                was_lean_beweist_zahlen(praxisfaelle, spannung_liste, fehler_liste),
-            )
+        if "<!-- STATISTIK_" in l_text:
+            for name, block in statistik_bloecke(praxisfaelle, spannung_liste, fehler_liste, befunde_liste, pruefungen).items():
+                l_text = l_text.replace(f"<!-- STATISTIK_{name} -->", block)
         titel, body = md_zu_html(l_text, toc=True, seite=ausgabe)
         eintragen(titel, aktuell, body=body)
 

@@ -18,7 +18,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Behandlung.lean",
         "AustrianLawLean/Fragen/Patientenrechte.lean",
-        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean",
+        "AustrianLawLean/WrKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Kostenbeitrag in Wien, ermäßigter Beitrag",
       "land": "Wien"

@@ -1,6 +1,8 @@
 {"hinweis": "Gesetze mit Detailseite (Seite „Gesetze“). Ein weiteres Gesetz: Eintrag hier (kurz, gesetzesnummer, titel) und `python3 tools/gesetze_gliederung.py abholen --gesetz <kurz>`; jedes Bundesgesetz der Tabellen steht hier (die Reihenfolge der Liste wird nirgends angezeigt: die Tabellen sortieren selbst).",
  "gesetze": [
   {"kurz": "ABGB", "gesetzesnummer": "10001622", "titel": "Allgemeines bürgerliches Gesetzbuch"},
+  {"kurz": "Bewuchshöhen-V", "gesetzesnummer": "20002487", "titel": "Abweichende Bewuchshöhe bei Neubewaldung durch Naturverjüngung"},
+  {"kurz": "LMSVG-KoGeV", "gesetzesnummer": "20005579", "titel": "LMSVG-Kontrollgebührenverordnung"},
   {"kurz": "StGB", "gesetzesnummer": "10002296", "titel": "Strafgesetzbuch"},
   {"kurz": "AVG", "gesetzesnummer": "10005768", "titel": "Allgemeines Verwaltungsverfahrensgesetz 1991"},
   {"kurz": "ZustG", "gesetzesnummer": "10005522", "titel": "Zustellgesetz"},
@@ -214,6 +216,7 @@
   {"kurz": "IESG", "gesetzesnummer": "10008418", "titel": "Insolvenz-Entgeltsicherungsgesetz"},
   {"kurz": "IFG", "gesetzesnummer": "20012537", "titel": "Informationsfreiheitsgesetz"},
   {"kurz": "IG-L", "gesetzesnummer": "10011027", "titel": "Immissionsschutzgesetz – Luft"},
+  {"kurz": "IG-L 2027", "gesetzesnummer": "20013372", "titel": "Immissionsschutzgesetz – Luft 2027"},
   {"kurz": "Inflationsanpassungsverordnung 2027", "gesetzesnummer": "20013291", "titel": "Inflationsanpassungsverordnung 2027"},
   {"kurz": "InvFG 2011", "gesetzesnummer": "20007389", "titel": "Investmentfondsgesetz 2011"},
   {"kurz": "IVF-Fonds-Gesetz", "gesetzesnummer": "10005158", "titel": "IVF-Fonds-Gesetz"},
@@ -350,6 +353,7 @@
   {"kurz": "TNRSG", "gesetzesnummer": "10010907", "titel": "Tabak- und Nichtraucherinnen- bzw. Nichtraucherschutzgesetz"},
   {"kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026", "gesetzesnummer": "20013336", "titel": "Treibstoffpreisabfederungsverordnung Dezember 2026"},
   {"kurz": "TSchG", "gesetzesnummer": "20003541", "titel": "Tierschutzgesetz"},
+  {"kurz": "TKZVO 2009", "gesetzesnummer": "20006454", "titel": "Tierkennzeichnungs- und Registrierungsverordnung 2009"},
   {"kurz": "UbG", "gesetzesnummer": "10002936", "titel": "Unterbringungsgesetz"},
   {"kurz": "UG", "gesetzesnummer": "20002128", "titel": "Universitätsgesetz 2002"},
   {"kurz": "UGB-Schwellenwerte-Verordnung", "gesetzesnummer": "20012736", "titel": "UGB-Schwellenwerte-Verordnung"},
@@ -421,5 +425,10 @@
   {"kurz": "K-SVFG", "gesetzesnummer": "20001060", "titel": "Künstler-Sozialversicherungsfondsgesetz"},
   {"kurz": "VolksAG", "gesetzesnummer": "10000732", "titel": "Volksanwaltschaftsgesetz 1982"},
   {"kurz": "NSchG", "gesetzesnummer": "10008502", "titel": "Nachtschwerarbeitsgesetz"},
-  {"kurz": "StEG 2005", "gesetzesnummer": "20003749", "titel": "Strafrechtliches Entschädigungsgesetz 2005"}
+  {"kurz": "StEG 2005", "gesetzesnummer": "20003749", "titel": "Strafrechtliches Entschädigungsgesetz 2005"},
+  {"kurz": "DPMG", "gesetzesnummer": "20011970", "titel": "Digitale Plattformen-Meldepflichtgesetz"},
+  {"kurz": "KWK-Gesetz", "gesetzesnummer": "20005916", "titel": "KWK-Gesetz"},
+  {"kurz": "Energiearmuts-Definitions-Gesetz", "gesetzesnummer": "20013067", "titel": "Energiearmuts-Definitions-Gesetz"},
+  {"kurz": "KA-AZG", "gesetzesnummer": "10009051", "titel": "Krankenanstalten-Arbeitszeitgesetz"},
+  {"kurz": "BäckAG", "gesetzesnummer": "10009018", "titel": "Bäckereiarbeiter/innengesetz 1996"}
  ]}

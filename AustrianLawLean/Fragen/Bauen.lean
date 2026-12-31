@@ -1,3 +1,4 @@
+import AustrianLawLean.EABG.Verfahren
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
@@ -27,8 +28,8 @@ theorem gartenhaus_wien_10qm :
 open Grundlagen.Bauen in
 /-- **Frage:** Und wenn mein Garten in Niederösterreich liegt (Bauland, keine Schutzzone) und das
     Gartenhaus 11 m² Grundfläche und 2,40 m Höhe hat: Darf ich es ohne Bewilligung aufstellen?
-    **Antwort:** Nein, in Niederösterreich ist eine Gartenhütte nur bis höchstens 10 m² und 3 m Höhe frei
-    (§ 17 Z 8 NÖ BO). Mit 11 m² braucht das Häuschen eine Baubewilligung (§ 14 NÖ BO). Mit 10 m² wäre
+    **Antwort:** Nein, in Niederösterreich ist eine Gartenhütte nur bis höchstens 10 m² überbauter Fläche (samt
+    Dachvorsprung) und 3 m Höhe frei, und nur eine je Wohnung mit Gartenfläche (§ 17 Z 8 NÖ BO). Mit 11 m² braucht das Häuschen eine Baubewilligung (§ 14 NÖ BO). Mit 10 m² wäre
     es frei. -/
 theorem gartenhaus_noe_11qm :
     NOeBO.verfahren (.gartenhaus (qm 11) 240 300 true) Lage.hausgarten = some .bewilligung ∧
@@ -38,15 +39,20 @@ theorem gartenhaus_noe_11qm :
 /-! ## Photovoltaik -/
 
 open Grundlagen.Bauen in
-/-- **Frage:** Ich will in Wien (keine Schutzzone, kein Grünland-Schutzgebiet) eine Photovoltaikanlage mit
-    8 kW parallel auf mein Hausdach setzen. Muss ich sie der Baubehörde melden?
-    **Antwort:** Nein, bis einschließlich 15 kW Engpassleistung ist eine Photovoltaikanlage in Wien
-    weder bewilligungs- noch anzeigepflichtig (§ 62a Abs 1 Z 24a und § 60 Abs 1 lit j BO für Wien).
-    Pflichten nach dem Elektrizitätsrecht, etwa gegenüber dem Netzbetreiber, bleiben davon unberührt. -/
+/-- **Frage:** Sie wollen in Wien (keine Schutzzone, kein Grünland-Schutzgebiet) eine Photovoltaikanlage mit 8 kW parallel auf
+    Ihr Hausdach setzen. Müssen Sie sie bei der Baubehörde melden?
+    **Antwort:** Nein, bis Ende 2026 ist sie bis 15 kW weder bewilligungs- noch anzeigepflichtig (§ 62a Abs 1 Z 24a BO für
+    Wien), und ab 2027 ist sie nach Bundesrecht auch bei mehr Leistung frei (§ 13 Abs 4 EABG). Ab 2027 gilt das nicht bei
+    Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, einem Gebäude vor allem zur Stromerzeugung oder
+    erheblichen Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig,
+    vom Fachbetrieb kommen, sonst ist sie anzuzeigen. Den Netzanschluss regeln Sie weiterhin mit dem Netzbetreiber. -/
 theorem pv_wien_8kw :
-    Bauordnung.verfahren .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten
-      = some .frei := by
-  decide
+    Bauordnung.verfahren .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahrenAm ⟨2027, 3, 1⟩ .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten = none ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with denkmalschutz := true } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with vorgaben14 := .nein } = .anzeige := by
+  decide +kernel
 
 /-! ## Schwimmbecken -/
 
@@ -99,7 +105,7 @@ theorem gartenhaus_kleiner_nicht_strenger (land : Bundesland) :
     Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land Bauordnung.gartenhaus10 Lage.hausgarten) :=
   Bauordnung.GartenhausMonoton.kleiner_nie_strenger land (qm 10) 250 300 (qm 6) 220 250 true Lage.hausgarten
-    (by simp [qm]) (by omega) (by omega) rfl (by intros; omega)
+    (by simp [qm]) (by omega) (by omega) rfl (by intros; simp [qm])
 
 open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark liegt mein Gartenhaus mit 40 m² im Bauland, aber die Abstandsflächen
@@ -125,7 +131,8 @@ open Grundlagen Grundlagen.Bauen in
     **Antwort:** Offen. Über 5,0 m Firsthöhe ist es kein Nebengebäude mehr (§ 4 Z 47 Stmk. BauG). Ob es trotzdem als
     vergleichbare kleine Anlage nur zu melden ist (§ 21 Abs 1 Z 3), beurteilt das Modell nicht. Vor dem Bau bei der
     Baubehörde (Gemeinde) fragen oder mit höchstens 5,0 m First planen; bei 5,0 m reicht die Meldung, wenn auch die
-    übrigen Merkmale erfüllt sind (eingeschoßig, ebenerdig, unbewohnbar, Abstände eingehalten). -/
+    übrigen Merkmale erfüllt sind (eingeschoßig, ebenerdig, unbewohnbar, Geschoßhöhe höchstens 3,0 m,
+    alle Nebengebäude zusammen höchstens 40 m², Abstände eingehalten). -/
 theorem gartenhaus_stmk_first_ueber_fuenf_offen :
     StmkBauG.verfahren (.gartenhaus (qm 10) 550 400 true) Lage.hausgarten = none ∧
     StmkBauG.verfahren (.gartenhaus (qm 10) 500 400 true) Lage.hausgarten = some .mitteilung := by
@@ -164,5 +171,34 @@ theorem steiermark_carport_ohne_abstand_offen :
     Bauordnung.verfahren .steiermark (.carport (qm 40) 250)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
   decide
+
+open Grundlagen.Bauen in
+/-- **Frage:** Sie wollen 2027 in Kärnten eine Photovoltaikanlage auf das Dach Ihres Wohnhauses setzen. Genügt wie 2026 eine
+    Mitteilung an die Baubehörde?
+    **Antwort:** Nein, Sie brauchen gar nichts mehr: keine Mitteilung, Anzeige oder Bewilligung, auch nicht in Schutzzone oder
+    Ortsbildgebiet (§ 13 Abs 4 EABG, § 2 Abs 4 Kärntner Bauordnung). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer
+    Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage
+    muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, vom Fachbetrieb kommen, sonst ist sie anzuzeigen (§ 14 EABG).
+    Wer vor 2027 gemeldet hat, braucht nichts Zusätzliches (§ 63 EABG). -/
+theorem photovoltaik_kaernten_2027 :
+    KBO.verfahrenAm ⟨2026, 12, 31⟩ (.photovoltaik ⟨kilowatt 8, true, 0, true⟩) Lage.hausgarten = some .mitteilung ∧
+    KBO.verfahrenAm ⟨2027, 1, 1⟩ (.photovoltaik ⟨kilowatt 8, true, 0, true⟩) Lage.hausgarten = none ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with denkmalschutz := true } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with sicherheitszone := true, flaecheQm := 101 } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with vorgaben14 := .nein } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with bereitsErfasst := true, denkmalschutz := true } = .frei := by
+  decide +kernel
+
+/-- **Frage:** Sie wollen 2027 in Kärnten eine Luftwärmepumpe aufstellen. Brauchen Sie eine Mitteilung an die Baubehörde?
+    **Antwort:** Nein, wenn sie tagsüber höchstens 40 dB und nachts höchstens 33 dB an der Grundstücksgrenze und am geschützten
+    Fenster der Nachbarn verursacht (§ 13 Abs 4 und Anhang 1 Z 13 lit b EABG). Sie muss sicher sein, dem Stand der Technik
+    entsprechen und, wo nötig, vom Fachbetrieb errichtet werden, und darf keine erheblichen Folgen für Mensch oder Umwelt haben
+    können. Ist sie lauter, ist das offen: Fragen Sie vor dem Einbau das Bauamt. -/
+theorem waermepumpe_kaernten_2027 :
+    EABG.Verfahren.verfahren
+      { EABG.Verfahren.hausdach with art := .luftwaermepumpe, sonstiges := .ungeklaert } = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with art := .luftwaermepumpe, schallEingehalten := false, sonstiges := .ungeklaert } = .offen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Bauen

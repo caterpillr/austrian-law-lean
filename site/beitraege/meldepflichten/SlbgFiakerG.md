@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie haben eine Fiaker- oder Pferdemietwagenbewilligung eines anderen Bundeslandes und wollen in Salzburg vorübergehend ohne eigene Bewilligung fahren (höchstens zwei Wochen im Kalenderjahr, bei Gegenseitigkeit). | Landesregierung, mit der Bewilligung, dem Standort, der Zahl der Fuhrwerke und der Zeit | Pflicht: spätestens eine Woche vor Beginn. | wer fahren will | [§ 3 Abs 2 Salzburger Fiakergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40019495/LSB40019495.html) · [Modell](AustrianLawLean/SlbgFiakerG/Unternehmen.lean) |

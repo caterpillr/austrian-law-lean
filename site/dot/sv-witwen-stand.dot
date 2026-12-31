@@ -1,0 +1,15 @@
+digraph "Witwen- und Witwerpension: Wer sind Sie?\nAntrag binnen 6 Monaten nach dem Tod, sonst erst ab dem Antrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Witwen- und Witwerpension: Wer sind Sie?\nAntrag binnen 6 Monaten nach dem Tod, sonst erst ab dem Antrag."; labelloc=t; fontname="Helvetica";
+  "stand" [label="Wie waren Sie mit der\nPerson verbunden?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.grundanspruch", tooltip="Wie waren Sie mit der Person verbunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#dbe9f7"];
+  "weiter" [label="Weiter im\nzweiten Bild.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.befristet", tooltip="Weiter im zweiten Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "geschieden" [label="Im dritten Bild: Unterhalt für\nGeschiedene. Antrag binnen 6 Monaten.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Im dritten Bild: Unterhalt für Geschiedene. Antrag binnen 6 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "keine" [label="Keine Witwen- oder Witwerpension für\nLebensgefährten. Kinder können Waisen-\npension bekommen.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.grundanspruch", tooltip="Keine Witwen- oder Witwerpension für Lebensgefährten. Kinder können Waisen- pension bekommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag bei der\nPensionsversicherung binnen 6 Monaten\nnach dem Tod und lassen Sie prüfen.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.befristet", tooltip="Offen: Stellen Sie den Antrag bei der Pensionsversicherung binnen 6 Monaten nach dem Tod und lassen Sie prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#d0d0d0", peripheries=2];
+  "stand" -> "weiter" [label="verheiratet\noder ein-\ngetragene\nPartner"];
+  "stand" -> "geschieden" [label="geschieden"];
+  "stand" -> "keine" [label="zusammen\ngelebt"];
+  "stand" -> "offen" [label="weiß nicht"];
+}

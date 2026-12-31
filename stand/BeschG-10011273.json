@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "10011273",
+  "indizes": [
+    "95/04 Beschussrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BeschG",
+      "gesetzesnummer": "10011273",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12145401",
+      "hash": "sha256:1db92b5158144c15a4ff8414a15df7c222b178b027a7c6bf0b2dba4493ecea55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BeschG/Beschussgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "BeschG",
+      "gesetzesnummer": "10011273",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12145405",
+      "hash": "sha256:5b5f6633bd27f8eb0ffa1475e4affff959f0ee143c265c491b71011f953c28a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BeschG/Beschussgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "BeschG",
+      "gesetzesnummer": "10011273",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12145407",
+      "hash": "sha256:b60788245d966f05a0aed02eae5eca76beb120a55f7a4121dfe30ea5dfbe1e14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BeschG/Beschussgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "BeschG",
+      "gesetzesnummer": "10011273",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12145408",
+      "hash": "sha256:5da2a0943c0b58ffa2d84d8cedbbe46be8229ef634ab74b3cc21ef4e08656acd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BeschG/Beschussgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "BeschG",
+      "gesetzesnummer": "10011273",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40023541",
+      "hash": "sha256:ec339f3ee43dfbbe76e957d3961efc727233c71222aad511a47ee4aa3ed4d5f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BeschG/Beschussgesetz.lean"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,10 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "bekannt": [
+        "LBG40029960"
+      ]
     }
   ]
 }

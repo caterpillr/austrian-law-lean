@@ -1,0 +1,23 @@
+digraph "Leistungen bezogen (Bild 4 von 6)\nJede Leistung einzeln. Unsicher? Fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Leistungen bezogen (Bild 4 von 6)\nJede Leistung einzeln. Unsicher? Fragen."; labelloc=t; fontname="Helvetica";
+  "ausland" [label="Leistung oder Einbau durch\neine Firma ohne Sitz hier\n(Werbung, Software, Cloud;\nnicht Hotel, Lokal oder\nFahrt im Ausland)?", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Leistung oder Einbau durch eine Firma ohne Sitz hier (Werbung, Software, Cloud; nicht Hotel, Lokal oder Fahrt im Ausland)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#dbe9f7"];
+  "bau" [label="Bauleistung (bauen, reparieren,\nreinigen) bezogen, und sind Sie\nselbst damit beauftragt oder\nbauen oder reinigen Sie\nüblicherweise Gebäude?", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Bauleistung (bauen, reparieren, reinigen) bezogen, und sind Sie selbst damit beauftragt oder bauen oder reinigen Sie üblicherweise Gebäude?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#f2f2f2"];
+  "geraete" [label="Handys, Chips, Laptops,\nTablets oder Spielkonsolen,\nauf der Rechnung mindestens\n5 000 Euro?", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Handys, Chips, Laptops, Tablets oder Spielkonsolen, auf der Rechnung mindestens 5 000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#f2f2f2"];
+  "sonderfall" [label="Schrott, Altstoffe (auch\nZerlegen), Metall, Gold,\nStrom, Gas, Wärme, Kälte,\nZertifikate, Sicherungs- oder\nVorbehaltsgut, Grundstück aus\nder Zwangsversteigerung?", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Schrott, Altstoffe (auch Zerlegen), Metall, Gold, Strom, Gas, Wärme, Kälte, Zertifikate, Sicherungs- oder Vorbehaltsgut, Grundstück aus der Zwangsversteigerung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#f2f2f2"];
+  "bezug-selbst" [label="Sie schulden die Umsatzsteuer\nselbst, auch als Kleinunter-\nnehmer. Melden und zahlen:\nbis 15. des zweiten Monats\nnach dem Quartal (bei mehr\nals 100 000 Euro Vorjahres-\numsatz: nach dem Monat).", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Sie schulden die Umsatzsteuer selbst, auch als Kleinunter- nehmer. Melden und zahlen: bis 15. des zweiten Monats nach dem Quartal (bei mehr als 100 000 Euro Vorjahres- umsatz: nach dem Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#d0d0d0", peripheries=2];
+  "bezug-sonder" [label="Offen: Oft schulden Sie die\nSteuer selbst. Beim Finanzamt\noder der Steuerberatung\nfragen.", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Offen: Oft schulden Sie die Steuer selbst. Beim Finanzamt oder der Steuerberatung fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#d0d0d0", peripheries=2];
+  "bezug-kein" [label="Keiner der genannten Sonder-\nfälle: Dafür schulden Sie\nkeine Steuer selbst. Waren\naus der EU: Bild 5.", URL="docs/AustrianLawLean/UStG/Vorsteuer.html#AustrianLawLean.UStG.Vorsteuer.steuerschuldner", tooltip="Keiner der genannten Sonder- fälle: Dafür schulden Sie keine Steuer selbst. Waren aus der EU: Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273700/NOR40273700.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland" -> "bezug-selbst" [label="ja"];
+  "ausland" -> "bau" [label="nein"];
+  "bau" -> "bezug-selbst" [label="ja"];
+  "bau" -> "geraete" [label="nein"];
+  "geraete" -> "bezug-sonder" [label="ja"];
+  "geraete" -> "sonderfall" [label="nein"];
+  "sonderfall" -> "bezug-sonder" [label="ja"];
+  "sonderfall" -> "bezug-kein" [label="nein"];
+  "sonderfall" -> "offen" [label="unklar"];
+}

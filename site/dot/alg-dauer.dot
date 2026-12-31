@@ -1,0 +1,23 @@
+digraph "Arbeitslosengeld: wie lange?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Arbeitslosengeld: wie lange?"; labelloc=t; fontname="Helvetica";
+  "reha" [label="Berufliche Rehabilitation\nabsolviert (seit 2011)?", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="Berufliche Rehabilitation absolviert (seit 2011)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#dbe9f7"];
+  "d50" [label="Mindestens 50 Jahre alt\nund 468 Wochen versichert\nin den letzten 15 Jahren?", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="Mindestens 50 Jahre alt und 468 Wochen versichert in den letzten 15 Jahren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#f2f2f2"];
+  "d40" [label="Mindestens 40 Jahre alt\nund 312 Wochen versichert\nin den letzten 10 Jahren?", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="Mindestens 40 Jahre alt und 312 Wochen versichert in den letzten 10 Jahren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#f2f2f2"];
+  "d3" [label="Insgesamt 156 Wochen (3\nJahre) versichert?", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="Insgesamt 156 Wochen (3 Jahre) versichert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#f2f2f2"];
+  "d78" [label="78 Wochen", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="78 Wochen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#d0d0d0", peripheries=2];
+  "d52" [label="52 Wochen", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="52 Wochen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#d0d0d0", peripheries=2];
+  "d39" [label="39 Wochen", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="39 Wochen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#d0d0d0", peripheries=2];
+  "d30" [label="30 Wochen", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="30 Wochen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#d0d0d0", peripheries=2];
+  "d20" [label="Mindestens 20 Wochen. Sind\nSie unsicher, fragen Sie\nbeim AMS nach Ihren\nZeiten.", URL="docs/AustrianLawLean/AlVG/Arbeitslosengeld.html#AustrianLawLean.AlVG.Arbeitslosengeld.bezugsdauer", tooltip="Mindestens 20 Wochen. Sind Sie unsicher, fragen Sie beim AMS nach Ihren Zeiten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html", fillcolor="#d0d0d0", peripheries=2];
+  "reha" -> "d78" [label="ja, sicher"];
+  "reha" -> "d50" [label="nein oder\nweiß nicht"];
+  "d50" -> "d52" [label="ja, sicher"];
+  "d50" -> "d40" [label="nein oder\nweiß nicht"];
+  "d40" -> "d39" [label="ja, sicher"];
+  "d40" -> "d3" [label="nein oder\nweiß nicht"];
+  "d3" -> "d30" [label="ja, sicher"];
+  "d3" -> "d20" [label="nein oder\nweiß nicht"];
+}

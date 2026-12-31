@@ -1,0 +1,94 @@
+{
+  "gesetzesnummer": "20008846",
+  "indizes": [
+    "20/02 Familienrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "AUG",
+      "gesetzesnummer": "20008846",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40162307",
+      "hash": "sha256:3658692609b4572ce5b2ee6b5b622c4ffa63ff1759d9907bfbb8cf0bcbc280db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AUG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AUG",
+      "gesetzesnummer": "20008846",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40162311",
+      "hash": "sha256:84a8c1dadd52f66a42acb29cce860d4466a49063e2a6d4504e7d6392f29eac44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AUG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AUG",
+      "gesetzesnummer": "20008846",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40194021",
+      "hash": "sha256:21fca4da5a06392813501e937c6f74e3c38a25b4a06a82a58a9ff136b88d47ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40162312"
+      ],
+      "dateien": [
+        "AustrianLawLean/AUG/Verfahren.lean"
+      ],
+      "notiz": "Abs 2 Satz 6 (25 v. H.) gleich in der Fassung bis 31. 8. 2017 (NOR40162312)"
+    },
+    {
+      "kurz": "AUG",
+      "gesetzesnummer": "20008846",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40162313",
+      "hash": "sha256:9caac92d70a48e0a643249e13c2f3c24f6b1c89079d8e10274d5dab9ffab506b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AUG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AUG",
+      "gesetzesnummer": "20008846",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40162318",
+      "hash": "sha256:328228e085a93eb83a1361c80fb378787ee3e6b21c5ace92b7fa009f244c94fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AUG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AUG",
+      "gesetzesnummer": "20008846",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40194022",
+      "hash": "sha256:bade7b2e6a3e3e884f3d7179e64e299470e9ed763064ca7b2bdbd60c099489a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40162322"
+      ],
+      "dateien": [
+        "AustrianLawLean/AUG/Verfahren.lean"
+      ],
+      "notiz": "Inkrafttreten 1. 8. 2014, Abs 5 (Stichtag der Ersuchen)"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000778",
+  "indizes": [
+    "74 Bodenreform"
+  ],
+  "normen": [
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40010114",
+      "hash": "sha256:06fe43573435c34711e757d27bcf887676f71e8313917575c003a9711d33ee5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40010117",
+      "hash": "sha256:a065cd45d773a11bc39576ecaab1ab43c7b51a4adc2b8d76129d0e31c1080017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40010136",
+      "hash": "sha256:2a0f205f2c81e1ecfe8b1191682514444b400bd6d92733e51145b728664e5408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40010139",
+      "hash": "sha256:63cf6be4549640076a3de989e67df667deb8ac4f5cce589fe7c13a3b2a66535b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40026878",
+      "hash": "sha256:eebf1e8fb0563a667be3cf246825510a88c84b2781e9178c3c1a13cacb6d9159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40010130",
+      "hash": "sha256:05bf9e254cd3cdbfd0c6d8445b9088fcc9a100238a043ce2a4c755b0eac571dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LVB40045107",
+      "hash": "sha256:c70e127dcf8e9fda904fb1ee5ad978dfb7e8324ef81ba64647a4d4e48ce64baf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "LVB40045108",
+      "hash": "sha256:8228a0b7439e7c0c9e84aada0df34b9f77d64bd96777445dd64186b23a51c999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43b",
+      "dokumentnummer": "LVB40045112",
+      "hash": "sha256:a9db4ac641550f0e7aff3b706f07c5b7d7ca1de4f059723748322817785c374e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43c",
+      "dokumentnummer": "LVB40045109",
+      "hash": "sha256:57ac0ea6d9baf08e5ba682cdc0ec803e125bf90030cffaad9be159560f88298f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43d",
+      "dokumentnummer": "LVB40045113",
+      "hash": "sha256:acc55222eb7e0fa2de52e1c6f66bbcbe3c86b5d07f95bec2c2b8d61dc904e352",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43f",
+      "dokumentnummer": "LVB40045115",
+      "hash": "sha256:f7eac0f8c4b8f74651f1f58070d472103a2264ba3a91649fa73a21d964c38d14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "43g",
+      "dokumentnummer": "LVB40045116",
+      "hash": "sha256:de72ca3ec1608304564869a5e7cac14a371b84c1377835577010ed0f7c1c54b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LVB40045111",
+      "hash": "sha256:b9ecaa1eb433f707ae969b0476367b4471fdd171bd3ef92577f0965dc637203a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Verfahren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SAG Vbg §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000607",
+  "indizes": [
+    "8060 IPPC-Anlagen, Seveso-II-Anlagen"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40023575",
+      "hash": "sha256:0e62cce7566aba06f51b15a85c4b6385dffc9a513be2617785024abb700a5c84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Strafen.lean",
+        "AustrianLawLean/Fragen/AnlagenStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40028926",
+      "hash": "sha256:013a246d91d18e3bf02d8a9675627d24440234959e26121197eba6d4fbea3adc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40023561",
+      "hash": "sha256:ec5b05cd24bbc3dcd2c0cd4a166b9fc725b68a9d03658a774880e08c9a8a316b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Geltung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LBG40016340",
+      "hash": "sha256:ff5881fc6e084d8271c7d25fab0506fc2a481971652c4a1a4f6e9b39cd316b2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Geltung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40016346",
+      "hash": "sha256:7587ea281075c6a8392fa5c8c31d7ab0a4a86cd9f7af4942eed207b48e927420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40023565",
+      "hash": "sha256:975668b22d428affc7a5f9686461998512be126ca7a4a803c640185731c77d1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Aenderung.lean",
+        "AustrianLawLean/BgldIPPC/Betreiberpflichten.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40023566",
+      "hash": "sha256:9d06af95c62a363ca559b8d7897e21e5c4147a5085bd3e1cf061ef046f19e049",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Aenderung.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40023567",
+      "hash": "sha256:6d5211e3a7dae87d670c40bd81b1bf98ffdc644ad62330cf709a174c36529220",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Aenderung.lean",
+        "AustrianLawLean/BgldIPPC/Betreiberpflichten.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LBG40023568",
+      "hash": "sha256:84407b0f5822782e4103a43ade2a58eacebd27d4ae81576a87a6c5153b32f3d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Betreiberpflichten.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40023571",
+      "hash": "sha256:50e4b84602527799ce0317bd4c75b57ba6a6031f386da80c197ee01f81c89141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Seveso.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40023572",
+      "hash": "sha256:661f5a918b0bdb562afe6da824617e3e8b5b1d4cb0668b9cf61688aa1d4b37b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Seveso.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LBG40023573",
+      "hash": "sha256:f80083c5a3b132545ddccd7765d70b463019ee74fcf7d674fc91f775b2917d09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Seveso.lean",
+        "AustrianLawLean/Fragen/IPPCAnlagen.lean"
+      ]
+    }
+  ]
+}

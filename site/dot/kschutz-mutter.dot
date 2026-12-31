@@ -1,0 +1,19 @@
+digraph "Kündigungsschutz: Schwangerschaft und Geburt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kündigungsschutz: Schwangerschaft und Geburt"; labelloc=t; fontname="Helvetica";
+  "betroffen" [label="Als die Kündigung kam:\nschwanger, Geburt vor\nweniger als 4 Monaten\noder Fehlgeburt vor\nweniger als 4 Wochen?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.inSchutzfrist", tooltip="Als die Kündigung kam: schwanger, Geburt vor weniger als 4 Monaten oder Fehlgeburt vor weniger als 4 Wochen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#dbe9f7"];
+  "probe" [label="Probezeit vereinbart und\nnoch nicht abgelaufen\n(höchstens 1 Monat)?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.aufloesung", tooltip="Probezeit vereinbart und noch nicht abgelaufen (höchstens 1 Monat)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "frei" [label="Sind Sie freie\nDienstnehmerin (freier\nDienstvertrag)?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.anfechtbarFrei", tooltip="Sind Sie freie Dienstnehmerin (freier Dienstvertrag)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#f2f2f2"];
+  "m-kein" [label="Dieser Schutz gilt\nnicht. In Karenz: Bild\n3. Sonst Anfechtung\nprüfen (2 Wochen ab\nZugang, bei\nDiskriminierung 14\nTage). Lehrlinge: eigene\nRegeln.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.inSchutzfrist", tooltip="Dieser Schutz gilt nicht. In Karenz: Bild 3. Sonst Anfechtung prüfen (2 Wochen ab Zugang, bei Diskriminierung 14 Tage). Lehrlinge: eigene Regeln.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-probe" [label="Dieser Schutz hilft hier\nnicht. Wegen der\nSchwangerschaft darf\ntrotzdem nicht gelöst\nwerden: Klage binnen 14\nTagen ab Zugang (oder\nSchadenersatz binnen 6\nMonaten).", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.aufloesung", tooltip="Dieser Schutz hilft hier nicht. Wegen der Schwangerschaft darf trotzdem nicht gelöst werden: Klage binnen 14 Tagen ab Zugang (oder Schadenersatz binnen 6 Monaten).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-frei" [label="Nicht von selbst\nunwirksam. Wegen\nSchwangerschaft\nanfechtbar: Klage binnen\n2 Wochen ab Ausspruch\nder Kündigung. Sofort\nzur AK.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.anfechtbarFrei", tooltip="Nicht von selbst unwirksam. Wegen Schwangerschaft anfechtbar: Klage binnen 2 Wochen ab Ausspruch der Kündigung. Sofort zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-weiter" [label="Sonst weiter in Bild 2.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Sonst weiter in Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "betroffen" -> "m-kein" [label="sicher nein"];
+  "betroffen" -> "probe" [label="ja oder\nweiß nicht"];
+  "probe" -> "m-probe" [label="ja, sicher"];
+  "probe" -> "frei" [label="nein oder\nweiß nicht"];
+  "frei" -> "m-frei" [label="ja, sicher"];
+  "frei" -> "m-weiter" [label="nein oder\nweiß nicht"];
+}

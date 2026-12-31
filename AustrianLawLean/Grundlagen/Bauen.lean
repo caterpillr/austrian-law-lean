@@ -66,8 +66,10 @@ structure Photovoltaik where
   dachparallel : Bool
   deriving DecidableEq, Repr
 
-/-- Die fünf Vorhaben. Annahmen: Das Gartenhaus ist ein freistehendes, ebenerdiges, eingeschossiges
-    Gebäude, das nicht Wohnzwecken dient (Gartenhäuschen, Gerätehütte); das Schwimmbecken ist ein
+/-- Die fünf Vorhaben. Annahmen: Das Gartenhaus ist ein Gebäude, das nicht Wohnzwecken dient
+    (Gartenhäuschen, Gerätehütte; Geschoße, Ebenerdigkeit und Anbau stehen in `Lage`); Flächen sind
+    die, die das jeweilige Gesetz misst (im Burgenland die Brutto-Grundfläche aller Geschoße, in Kärnten
+    und Wien die Grundfläche); das Schwimmbecken ist ein
     festes, nicht in einem Gebäude liegendes Becken; der Carport ist ein offenes Schutzdach
     (Flugdach) über einem Stellplatz. -/
 inductive Vorhaben
@@ -126,6 +128,22 @@ structure Lage where
       nur „freistehende“ Bauten freistellt (Oberösterreich § 26 Z 11, Burgenland § 16 Abs 3 Z 3),
       gilt die Freistellung dann nicht. -/
   angebaut : Bool
+  /-- Das Gartenhaus oder Schutzdach hat nur ein Geschoß (kein Keller, kein Obergeschoß). Oberösterreich
+      (§ 25 Abs 1 Z 9, § 26 Z 11), Salzburg (§ 2 Abs 2 Z 1) und die Steiermark (§ 4 Z 47) verlangen das. -/
+  eingeschossig : Bool
+  /-- Es steht zu ebener Erde, nicht angehoben oder versenkt (Oberösterreich § 26 Z 11, Steiermark § 4 Z 47). -/
+  ebenerdig : Bool
+  /-- Geschoßhöhe in cm (Steiermark § 4 Z 47: bis 3,0 m). -/
+  geschosshoehe : Nat
+  /-- Die Photovoltaikanlage ist in die Dach- oder Wandfläche eingefügt (Salzburg § 2 Abs 4 Z 1 lit a). -/
+  eingefuegt : Bool
+  /-- Die Photovoltaikanlage liegt auf einem Flachdach (Salzburg § 2 Abs 4 Z 1 lit c). -/
+  aufFlachdach : Bool
+  /-- Abstand der Anlage auf dem Flachdach zum aufgehenden Mauerwerk in cm (Salzburg: mindestens 1 m). -/
+  mauerabstand : Nat
+  /-- Gesamte Abstellfläche für Kraftfahrzeuge auf dem Grundstück samt der neuen, in dm² (Steiermark § 20
+      Z 2 und § 21 Abs 1 Z 2 lit b). -/
+  abstellflaechenGesamt : Nat
   deriving DecidableEq, Repr
 
 /-- Beispielwert: gewöhnlicher Hausgarten im Bauland, ohne Schutzzone und Sonderfälle, 5 m von der
@@ -136,7 +154,9 @@ def Lage.hausgarten : Lage :=
     gelaendegleich := true, nachbarabstand := meter 5, unmittelbarBebaubar := true,
     vordererBauwich := false, gegenOeffentlicheFlaeche := false, einsehbar := true,
     elektrizitaetsrecht := false, sonstigesFachrecht := false,
-    abstandsflaechenEingehalten := true, erleichterungSchonGenutzt := false, angebaut := false }
+    abstandsflaechenEingehalten := true, erleichterungSchonGenutzt := false, angebaut := false,
+    eingeschossig := true, ebenerdig := true, geschosshoehe := 250, eingefuegt := false,
+    aufFlachdach := false, mauerabstand := 0, abstellflaechenGesamt := 0 }
 
 /-- Was das Baurecht verlangt. -/
 inductive Verfahren

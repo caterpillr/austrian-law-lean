@@ -106,6 +106,21 @@
       "land": "Steiermark",
       "gesetzesnummer": "20000070",
       "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40029440",
+      "hash": "sha256:c5a52833f79e57beddb9727fed551c4a3e626966fa41056bf16da4dd0199fe70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000070",
+      "art": "§",
       "nummer": "41",
       "dokumentnummer": "LST40025397",
       "hash": "sha256:896709b972c33b52c9332d8df7e509eeffa04be8e5277edebf97daef443aec98",

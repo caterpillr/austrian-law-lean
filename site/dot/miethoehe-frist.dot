@@ -1,0 +1,19 @@
+digraph "Bis wann die Miete prüfen lassen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bis wann die Miete prüfen lassen?"; labelloc=t; fontname="Helvetica";
+  "bef" [label="Ist eine Befristung\nvereinbart, auch eine\nungültige?", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Ist eine Befristung vereinbart, auch eine ungültige?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#dbe9f7"];
+  "bef-n" [label="Sicher gar keine Befristung?", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Sicher gar keine Befristung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#f2f2f2"];
+  "drei" [label="Ist die Mietvereinbarung\nsicher noch keine drei Jahre\nher?", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Ist die Mietvereinbarung sicher noch keine drei Jahre her?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#f2f2f2"];
+  "f-bef" [label="Meist haben Sie mindestens\ndrei Jahre und jedenfalls bis\nsechs Monate nach dem Ende\noder nachdem der Vertrag\nunbefristet wurde (bei\nungültiger Befristung reicht\ndafür ein Schreiben des\nVermieters). Jetzt handeln:\nSchlichtungsstelle oder\nGericht.", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Meist haben Sie mindestens drei Jahre und jedenfalls bis sechs Monate nach dem Ende oder nachdem der Vertrag unbefristet wurde (bei ungültiger Befristung reicht dafür ein Schreiben des Vermieters). Jetzt handeln: Schlichtungsstelle oder Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-recht" [label="Noch in der Frist. Stellen Sie\nden Antrag bei der\nSchlichtungsstelle Ihrer\nGemeinde, sonst beim\nBezirksgericht, und zwar vor\nAblauf der drei Jahre.\nBestätigung aufheben.", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Noch in der Frist. Stellen Sie den Antrag bei der Schlichtungsstelle Ihrer Gemeinde, sonst beim Bezirksgericht, und zwar vor Ablauf der drei Jahre. Bestätigung aufheben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-spaet" [label="Offen: Nach drei Jahren ist es\nmeist zu spät. Ausnahmen: die\nMiete wurde später erhöht,\noder etwas hat die Frist\nangehalten. Prüfen lassen,\nbevor Sie aufgeben.", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Offen: Nach drei Jahren ist es meist zu spät. Ausnahmen: die Miete wurde später erhöht, oder etwas hat die Frist angehalten. Prüfen lassen, bevor Sie aufgeben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-offen" [label="Offen: Ob Ihr Vertrag\nbefristet ist, entscheidet die\nFrist. Lassen Sie ihn rasch\nprüfen und warten Sie nicht.", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.geltendmachungRechtzeitig", tooltip="Offen: Ob Ihr Vertrag befristet ist, entscheidet die Frist. Lassen Sie ihn rasch prüfen und warten Sie nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "bef" -> "f-bef" [label="ja"];
+  "bef" -> "bef-n" [label="nein oder\nweiß nicht"];
+  "bef-n" -> "drei" [label="ja"];
+  "drei" -> "f-recht" [label="ja"];
+  "drei" -> "f-spaet" [label="nein oder\nweiß nicht"];
+  "bef-n" -> "f-offen" [label="nein oder\nweiß nicht"];
+}

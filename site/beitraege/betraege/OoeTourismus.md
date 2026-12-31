@@ -1,0 +1,2 @@
+## Selbständige und kleine Betriebe
+| Oberösterreich, Tourismusbeitrag: Mindestbeitrag eines Unternehmens im Jahr, je nach Ortsklasse und Beitragsgruppe (manche Gruppen zahlen keinen; der Tourismusverband kann mehr beschließen) | 34,50 € bis 69 € | 37,50 € bis 75,50 € | [§ 43 Abs 3 Oö. Tourismusgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024543/LOO40024543.html), LGBl. Nr. 100/2026 · [Modell](AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean) |

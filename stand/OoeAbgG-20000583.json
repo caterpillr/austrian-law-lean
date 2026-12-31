@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000583",
+  "indizes": [
+    "41 Abgabenverfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeAbgG",
+      "gesetzesnummer": "20000583",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40010135",
+      "hash": "sha256:78909e7d1963030030d95a94824f2c859abb31c74c567bdc2f52369565c4d8ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeAbgG",
+      "gesetzesnummer": "20000583",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40010136",
+      "hash": "sha256:6bcf0914be8cbe6b4361b81ee88d967d5400d834c54583cb96f700b8f48bb65b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeAbgG",
+      "gesetzesnummer": "20000583",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40010137",
+      "hash": "sha256:a203226833e362b7d3248b4dae6ff3923ec463f9905ed42c6bf871acf557a779",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeAbgG",
+      "gesetzesnummer": "20000583",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40010139",
+      "hash": "sha256:a79d1c55eb304398838c86cae862c4cc1ac5d92030eb75b9ca2c1124bd312d00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeAbgG/Strafen.lean"
+      ]
+    }
+  ]
+}

@@ -56,6 +56,357 @@
       "dateien": [
         "AustrianLawLean/ZTG/Befugnis.lean"
       ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40213935",
+      "hash": "sha256:a5285864ef6c36dd9206e368d2d703a328870af0b7d92923368c1b2085ef6cd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40213937",
+      "hash": "sha256:a9e3f139651918aa746f9f697aad1a26d766c71d869f190ff9e986d713c9a2ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40213938",
+      "hash": "sha256:80c715278686117053f50860db1f80261b4b52dd86aa392fe541ced5228cfc38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40213939",
+      "hash": "sha256:41b475decf3030cd01a008d2fd79278888ae097ae2290743ab45db77a1210cab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40213941",
+      "hash": "sha256:ba317a5e85de1dca2ac2a408d1d7e3f5ae744f4b203e605672326e0380783e4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40213944",
+      "hash": "sha256:e39eed54ea484d2db15653dfd4bab919b158137ea9fb66dadc9ac97e6f92c8f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40232102",
+      "hash": "sha256:a0872dde8d5d11baf3e47ba7495943c5159dde0cefcb291766178f388eacda2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40232103",
+      "hash": "sha256:5c46dd865d402217f4fe56c5e8470b16023dabaf96fe8756b98f3b3afc0fa7dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Ausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40213942",
+      "hash": "sha256:604390d3752ef1f0b6d6c590774f30d1381540bb5c53472c48b6916dae86e82c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40213951",
+      "hash": "sha256:c4f85dfa71ca2dcdda3fa020d282369fb63072b01e9b64852f170b67e764c956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40232106",
+      "hash": "sha256:96f29614c1e5b4ebf94be57412a09aa27127c35f63682b35ead5ce8b647b457a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40213954",
+      "hash": "sha256:efaf8dbb88c4934907837c3885489c06032aae23af3564985e66d1e16148b8a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40232107",
+      "hash": "sha256:3e89a3fe59b3d4b288e48c23895aa22af9cb167e3fac8b617e2b6ae7bf35d643",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40213956",
+      "hash": "sha256:1b4c9b5de66ebd4d858ec6d2774d8b673aa42970151ac1767f735efd4a48efa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40232121",
+      "hash": "sha256:72944e2da5da8420c5edcb8ad69c5c801f15f12d484ced6762a65fafff8a7348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "NOR40232123",
+      "hash": "sha256:7d836482cba6d7782d12fd6da06ea24120c124863984a1e33ae5b44db51360ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "37f",
+      "dokumentnummer": "NOR40232126",
+      "hash": "sha256:797034dd6f8720a567b8eb2838a66d44f81bd6c25d71367937272f0f2be5f15b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40213962",
+      "hash": "sha256:cdd3db54394c9efb23367a6170ab7daee528b6655f74c4c25db84e28887e84f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40214000",
+      "hash": "sha256:90b6a73129dfd26de661c85b143b7b026abe377d6c695029d0cd54e4bd59864e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40214020",
+      "hash": "sha256:79862d15aaf6847709bf69dbd3e93987166a770ae3606c0a7df8e1c85624ff30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40214021",
+      "hash": "sha256:3e3771fb39c9cd1ff1059b397befd77efb044478f7908e6f36227043511e3d22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40214023",
+      "hash": "sha256:b77b9cc1a2eff1433de942d94b50529f121ef802200c8e6b76240d7a26c4c6da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40214031",
+      "hash": "sha256:79b8ddfd1ee1f90abbd2352486bccdf99ce01047a6bb2974d6d41a8ababbbc8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40214034",
+      "hash": "sha256:f54de250b4a1c82c5bc09bdbe9baa46cc1d8846e4ab9cb89147e1098eb6da531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40214036",
+      "hash": "sha256:dd86144f43d4d5ff8f2f8f09b3179eb4e763306252c7db37afdab91443174b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40232118",
+      "hash": "sha256:ffe4b1fa2d1abb44ab4f0d30c195e90e80731441009c69db1ab82281cd0b6f86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Kammer.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40232120",
+      "hash": "sha256:9a1c14cd2a7f1846684a72e62a567ed542946968f98335b812aa13f1f129ac90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ZTG/Kammer.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -1,0 +1,39 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000637",
+  "indizes": [
+    "4600 Jugendförderung, Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. JFG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000637",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40025492",
+      "hash": "sha256:a15bc377fbd9fb6230e6204b186c17692d552e97cf7240d971073a861d8246ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldJFG/Gesetz.lean"
+      ],
+      "notiz": "Abs 1 Z 1 Altersgrenze; Fassung ab 10. 3. 2023"
+    },
+    {
+      "kurz": "Bgld. JFG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000637",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40025495",
+      "hash": "sha256:b2687cd9c0a0d0b8afeba4e6e1802bcc23cca5235ee33cef16b4deaf18fc552d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldJFG/Gesetz.lean"
+      ],
+      "notiz": "Abs 9 Jugendbeirat; Fassung ab 10. 3. 2023"
+    }
+  ]
+}

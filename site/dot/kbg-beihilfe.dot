@@ -1,0 +1,24 @@
+digraph "Beihilfe zum Kinderbetreuungsgeld-Konto" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Beihilfe zum Kinderbetreuungsgeld-Konto"; labelloc=t; fontname="Helvetica";
+  "hk" [label="Konto (keine Härtefall-\nVerlängerung) und eigene\nEinkünfte im Jahr höchstens\n8 600 €?", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.beihilfe", tooltip="Konto (keine Härtefall- Verlängerung) und eigene Einkünfte im Jahr höchstens 8 600 €?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268782/NOR40268782.html", fillcolor="#dbe9f7"];
+  "wohnt" [label="Wie leben Sie? („allein“\nauch: getrennt, Ehepartner\nzahlt nachweislich nicht)", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.gruppe", tooltip="Wie leben Sie? („allein“ auch: getrennt, Ehepartner zahlt nachweislich nicht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111564/NOR40111564.html", fillcolor="#f2f2f2"];
+  "hu" [label="Anderen Elternteil genannt\nund erklärt, nicht mit\nPartner zu leben?", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.erklaerungenVollstaendig", tooltip="Anderen Elternteil genannt und erklärt, nicht mit Partner zu leben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111564/NOR40111564.html", fillcolor="#f2f2f2"];
+  "hp" [label="Ehepartner oder Partner\nhöchstens 18 000 €\nim Jahr?", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.beihilfe", tooltip="Ehepartner oder Partner höchstens 18 000 € im Jahr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249542/NOR40249542.html", fillcolor="#f2f2f2"];
+  "h-ja" [label="Beihilfe 6,06 € am Tag auf Antrag,\nhöchstens 365 Tage, Blöcke ab 61 Tagen.\nRückwirkend höchstens 182 Tage.", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.beihilfeTagesbetragCent", tooltip="Beihilfe 6,06 € am Tag auf Antrag, höchstens 365 Tage, Blöcke ab 61 Tagen. Rückwirkend höchstens 182 Tage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111563/NOR40111563.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-erkl" [label="Erklärung nachreichen, sonst gibt es\ndie Beihilfe nicht.", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.erklaerungenVollstaendig", tooltip="Erklärung nachreichen, sonst gibt es die Beihilfe nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111564/NOR40111564.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-partner" [label="Bis 20 700 € (und eigene bis\n9 890 €): trotzdem beantragen,\nvielleicht wird nur gekürzt.\nDarüber: keine Beihilfe.", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.beihilfe", tooltip="Bis 20 700 € (und eigene bis 9 890 €): trotzdem beantragen, vielleicht wird nur gekürzt. Darüber: keine Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249542/NOR40249542.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-offen" [label="Offen: Die Gruppe ist nicht klar.\nKasse fragen und Antrag stellen.", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.gruppe", tooltip="Offen: Die Gruppe ist nicht klar. Kasse fragen und Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111564/NOR40111564.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-konto" [label="Ohne Konto oder in der Härtefall-\nVerlängerung keine Beihilfe. Nur die\nEinkünfte zu hoch, aber bis\n9 890 €: trotzdem beantragen,\nvielleicht wird nur gekürzt.\nMehr: nichts.", URL="docs/AustrianLawLean/KBGG/Beihilfe.html#AustrianLawLean.KBGG.Beihilfe.beihilfe", tooltip="Ohne Konto oder in der Härtefall- Verlängerung keine Beihilfe. Nur die Einkünfte zu hoch, aber bis 9 890 €: trotzdem beantragen, vielleicht wird nur gekürzt. Mehr: nichts.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268782/NOR40268782.html", fillcolor="#d0d0d0", peripheries=2];
+  "hk" -> "wohnt" [label="ja"];
+  "wohnt" -> "hu" [label="allein"];
+  "hu" -> "h-ja" [label="ja"];
+  "hu" -> "h-erkl" [label="nein"];
+  "wohnt" -> "hp" [label="verheiratet oder\nPartner im\nHaushalt"];
+  "hp" -> "h-ja" [label="ja"];
+  "hp" -> "h-partner" [label="nein"];
+  "wohnt" -> "h-offen" [label="weiß nicht"];
+  "hk" -> "h-konto" [label="nein"];
+}

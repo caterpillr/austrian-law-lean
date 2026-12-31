@@ -34,6 +34,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
@@ -270,16 +271,19 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "636",
-      "dokumentnummer": "NOR40279839",
-      "hash": "sha256:214979c6459cb413022269b97e429442a89b04531c36c77a6f0f47add3d0055d",
+      "dokumentnummer": "NOR40283030",
+      "hash": "sha256:8410a17f29b0a10d85966c27b8e5f3ebdfd1f929f475f3431a5ee17240545408",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/ZPO/Inkrafttreten636.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
-      "notiz": "Alle sieben Absätze modelliert (Inkrafttreten636); Abs 7 zusätzlich im Verfahrensgang (Bagatellgrenze) zitiert"
+      "notiz": "Alle sieben Absätze modelliert (Inkrafttreten636); Abs 7 zusätzlich im Verfahrensgang (Bagatellgrenze) zitiert",
+      "historisch": [
+        "NOR40279839"
+      ]
     },
     {
       "kurz": "ZPO",
@@ -370,6 +374,7 @@
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/UbG/Fristen.lean",
         "AustrianLawLean/VfGG/FristberechnungVfGH.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
@@ -2048,6 +2053,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/EO/Versagung418.lean",
         "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
       ]
@@ -2075,6 +2081,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
       ]
     },
@@ -3127,12 +3134,15 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "239",
-      "dokumentnummer": "NOR40030218",
-      "hash": "sha256:3c03f3d7d6cc315ae3f14e8032e9a3ca906a1151296ffdfaa158bfd51d10c94e",
+      "dokumentnummer": "NOR40283024",
+      "hash": "sha256:54b4b9e6ecf7faa5a35ef1b8648a940989cac821d008c891e7f688ab6b07d235",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ZPO/Klagebeantwortung239.lean"
+      ],
+      "historisch": [
+        "NOR40030218"
       ]
     },
     {
@@ -5206,12 +5216,16 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "408",
-      "dokumentnummer": "NOR12020545",
-      "hash": "sha256:23af50b1fed57598c79470978a52f9e00beb3c7d702a6ed15c8abbf347f9e1c7",
+      "dokumentnummer": "NOR40283025",
+      "hash": "sha256:c17e6e9cbd35dbd77e28020e9439dc69a60eb7e8f5017aa1fae260eedf0f8588",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-18",
+      "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ZPO/AntiSlappUrteil.lean",
         "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ],
+      "historisch": [
+        "NOR12020545"
       ]
     },
     {
@@ -5362,25 +5376,16 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "423",
-      "dokumentnummer": "NOR12020561",
-      "hash": "sha256:33468ea281aab94906f2de418e5888fa9cd9cd2bb328fec2016b042b856b1c5d",
+      "dokumentnummer": "NOR40283037",
+      "hash": "sha256:689effafc758b4abf1b388800ba30ce979e836c37a3d85c94f4b5b7a09dfa063",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-18",
+      "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ZPO/AntiSlappUrteil.lean",
         "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
-      ]
-    },
-    {
-      "kurz": "ZPO",
-      "gesetzesnummer": "10001699",
-      "art": "§",
-      "nummer": "424",
-      "dokumentnummer": "NOR12020562",
-      "hash": "sha256:95e4ebec2c05010a3b71de0ac30b7bc04f8bc77a5f422d1835c800658e09df58",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-18",
-      "dateien": [
-        "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
+      ],
+      "historisch": [
+        "NOR12020561"
       ]
     },
     {
@@ -5453,12 +5458,15 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "430",
-      "dokumentnummer": "NOR12020568",
-      "hash": "sha256:789813314028046645b7908addf3623f1de6541f60dac18b0aca06739a94dddf",
+      "dokumentnummer": "NOR40283028",
+      "hash": "sha256:72dd2473f83a0aca686f4660b8b26c47d6d0d46469ff895fe99132d9fea24d27",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-18",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ZPO/Beschluesse427.lean"
+      ],
+      "historisch": [
+        "NOR12020568"
       ]
     },
     {
@@ -5707,6 +5715,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ZPO/Besitzstoerung454.lean",
         "site/gerichte.md"
       ]
@@ -6570,6 +6579,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/ZPO/Rekursverfahren521.lean"
       ]
     },
@@ -8017,12 +8027,15 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "637",
-      "dokumentnummer": "NOR40263876",
-      "hash": "sha256:34e50c40d62b3e4986d86cde3254093ff06dda21db8859c1f6bd16d99d8e1d0d",
+      "dokumentnummer": "NOR40283031",
+      "hash": "sha256:2661edac6fa842132c59b42fd9c99271ceb56d6d8919e21aaa843723ebe8d195",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-19",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ZPO/VerbandsklageVerfahren629.lean"
+      ],
+      "historisch": [
+        "NOR40263876"
       ]
     },
     {
@@ -8413,6 +8426,110 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "62a",
+      "dokumentnummer": "NOR40283032",
+      "hash": "sha256:3d41cd5336e30093186a79febcb2870f47504e14ae741297d52c5b5ec145576c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/AntiSlapp.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "73c",
+      "dokumentnummer": "NOR40283033",
+      "hash": "sha256:76193879a2c5cec8f2479d3753c94d14161a6209b630ca66afc84307fcc62bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/AntiSlapp.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40283034",
+      "hash": "sha256:ad0aacd781e8c687e92aa0373805e9f66057652ff219a9e2e4646c156cfc83a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/AntiSlapp.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40283039",
+      "hash": "sha256:42e03c5b568db2e501d1ec04535dc7452dedfdce6007751b38ba055f50af9f27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/AntiSlapp.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "408a",
+      "dokumentnummer": "NOR40283035",
+      "hash": "sha256:7e72927fbd09f83572038acaddd2d4a20263e92be7cb356855f98c400e01cd84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/AntiSlappUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "422",
+      "dokumentnummer": "NOR40283036",
+      "hash": "sha256:04ec016fd3cccc847038f4f5aa4d22c34f4ce673805f0ac51034bf14e7322283",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/AntiSlappUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "420",
+      "dokumentnummer": "NOR40283026",
+      "hash": "sha256:33468ea281aab94906f2de418e5888fa9cd9cd2bb328fec2016b042b856b1c5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "421",
+      "dokumentnummer": "NOR40283027",
+      "hash": "sha256:95e4ebec2c05010a3b71de0ac30b7bc04f8bc77a5f422d1835c800658e09df58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
       ]
     }
   ],

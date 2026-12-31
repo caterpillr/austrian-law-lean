@@ -1,0 +1,23 @@
+digraph "Nur beschränkte Auskunft? (ein Urteil; bei mehreren erst Bild 6)\nBild 7 von 8" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Nur beschränkte Auskunft? (ein Urteil; bei mehreren erst Bild 6)\nBild 7 von 8"; labelloc=t; fontname="Helvetica";
+  "bisdrei" [label="Haft und Ersatzhaft zusammen\nhöchstens 3 Monate (alle\nTaten vor 21: 6 Monate), oder\nUnterbringung ohne Strafe?", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.abs2", tooltip="Haft und Ersatzhaft zusammen höchstens 3 Monate (alle Taten vor 21: 6 Monate), oder Unterbringung ohne Strafe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#dbe9f7"];
+  "bissechs" [label="Höchstens 6 Monate (alle\nTaten vor 21: 1 Jahr)?", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.abs3", tooltip="Höchstens 6 Monate (alle Taten vor 21: 1 Jahr)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#f2f2f2"];
+  "dreij" [label="Sind 3 Jahre vorbei: ab\nFristbeginn, bei bedingter\nStrafe oder Entlassung ab\ndieser?", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.beschraenkungsbeginn", tooltip="Sind 3 Jahre vorbei: ab Fristbeginn, bei bedingter Strafe oder Entlassung ab dieser?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#f2f2f2"];
+  "k-sofort" [label="Steht nicht in der normalen\nBescheinigung, ab\nRechtskraft. Getilgt ist es\ndamit nicht.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.kleine_strafe_sofort_beschraenkt", tooltip="Steht nicht in der normalen Bescheinigung, ab Rechtskraft. Getilgt ist es damit nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-spaet" [label="Steht nicht mehr in der\nnormalen Bescheinigung.\nGetilgt ist es damit nicht.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.beschraenkungsbeginn", tooltip="Steht nicht mehr in der normalen Bescheinigung. Getilgt ist es damit nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-noch" [label="Steht noch drin, bis die 3\nJahre vorbei sind.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.beschraenkungsbeginn", tooltip="Steht noch drin, bis die 3 Jahre vorbei sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar4" [label="Offen. Rechnen Sie damit,\ndass es drinsteht. Eine\nBescheinigung zeigt Ihnen,\nwas heute erscheint.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.bescheinigung", tooltip="Offen. Rechnen Sie damit, dass es drinsteht. Eine Bescheinigung zeigt Ihnen, was heute erscheint.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270701/NOR40270701.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-immer" [label="Steht drin, bis es getilgt\nist.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.beschraenkungsbeginn", tooltip="Steht drin, bis es getilgt ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#d0d0d0", peripheries=2];
+  "bisdrei" -> "k-sofort" [label="ja"];
+  "bisdrei" -> "bissechs" [label="nein"];
+  "bissechs" -> "dreij" [label="ja"];
+  "dreij" -> "k-spaet" [label="ja"];
+  "dreij" -> "k-noch" [label="nein"];
+  "dreij" -> "k-unklar4" [label="unklar"];
+  "bissechs" -> "k-immer" [label="nein"];
+  "bissechs" -> "k-unklar4" [label="unklar"];
+  "bisdrei" -> "k-unklar4" [label="unklar"];
+}

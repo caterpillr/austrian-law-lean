@@ -1,0 +1,2 @@
+## Wohnen
+| Wenn Ihr Grundstück für eine Starkstromleitung enteignet wurde und die Leitung abgetragen wird: das Grundstück zurückverlangen (Bund und Länder) | 1 Jahr | Abtragung der Leitung | nicht sicher, früher handeln | Der Antrag auf Rückübereignung ist zu spät | [§ 20 StWG 1968](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40048277/NOR40048277.html) · [Modell](AustrianLawLean/StWG/Enteignung.lean) |

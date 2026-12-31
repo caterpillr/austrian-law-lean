@@ -1,0 +1,186 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000618",
+  "indizes": [
+    "81 Elektrizität"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40042494",
+      "hash": "sha256:87af68346a411d62c70fed75772de0d38c4822fbc471d4fd3d92fd00f192c7d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Geltung.lean"
+      ],
+      "land": "Vorarlberg",
+      "bekannt": [
+        "LVB40045942"
+      ]
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40042499",
+      "hash": "sha256:8001dcefd56c6b0238b1e2cc3c78306debc3189a091fcb6ac52c2f728baf5e29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Vorarbeiten.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40033066",
+      "hash": "sha256:d86b38df7a3bdda0bdc0b654cd0619fd473f478b84d637c69925d9d5eeea3c95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40008751",
+      "hash": "sha256:6b769f4d30ab953f07b4476074e4981530ff7fed135f5dd5e1c72007545f8ced",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Erloeschen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40044982",
+      "hash": "sha256:ff57a8d5f6043fd958426b64d561fdb0d002008a4db3f6446df79386bad8edbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Vorarlberg",
+      "bekannt": [
+        "LVB40045943"
+      ]
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40008754",
+      "hash": "sha256:debcb4ce77fb93bbf75f7281848a92c858796fac5a55253d95d7d5165cf9452e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40008755",
+      "hash": "sha256:e88383dd30ddd6eac60cd03a5caafd366dbd208600595d89eee1a516348a8786",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40008766",
+      "hash": "sha256:fd7eb3cec437c006322ca7ab35c3caf7276a1e0b427a8848160f01e1fe5cb53a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40008756",
+      "hash": "sha256:7e66724cb144d50f7e7818d2542c193f419cee1acc3e94e78afa61f9a3687a32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Leitungsrecht.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40044983",
+      "hash": "sha256:1b519a2321ef49beb9b88cc925a65cc0331bc82cad9c8f3db3dde4b3a4062a81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg",
+      "bekannt": [
+        "LVB40045944"
+      ]
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40008767",
+      "hash": "sha256:1e2bd9fb78962a8ce28f1afc2b5cacd90c4f9835cdd30fcf2e95b2516bca0d58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgStWG",
+      "gesetzesnummer": "20000618",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40044986",
+      "hash": "sha256:da4740c76bc4f9102034fa3093891512f50db821910064b82f45099c92a5992c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StWG/Strafen.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

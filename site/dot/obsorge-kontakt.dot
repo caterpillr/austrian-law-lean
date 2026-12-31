@@ -1,0 +1,33 @@
+digraph "Kontakt mit dem Kind" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kontakt mit dem Kind"; labelloc=t; fontname="Helvetica";
+  "wer" [label="Wer möchte Kontakt\nmit dem Kind?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Wer möchte Kontakt mit dem Kind?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146799/NOR40146799.html", fillcolor="#dbe9f7"];
+  "gew" [label="Gewalt oder akute\nGefahr für Kind oder\nBezugsperson?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Gewalt oder akute Gefahr für Kind oder Bezugsperson?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146799/NOR40146799.html", fillcolor="#f2f2f2"];
+  "bes" [label="Gibt es schon einen\nBeschluss oder eine\nVereinbarung vor Gericht?", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Gibt es schon einen Beschluss oder eine Vereinbarung vor Gericht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html", fillcolor="#f2f2f2"];
+  "14" [label="Kind ab 14 lehnt\nKontakt klar ab?", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Kind ab 14 lehnt Kontakt klar ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147056/NOR40147056.html", fillcolor="#f2f2f2"];
+  "einig" [label="Einig über die\nKontakte?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Einig über die Kontakte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146799/NOR40146799.html", fillcolor="#f2f2f2"];
+  "k-sch" [label="Akute Gefahr:\nPolizei, sofort\nAntrag beim\nGericht, auch\nvorläufig. Das\nGericht schränkt\nein oder verbietet.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontaktrecht_gewalt_untersagt", tooltip="Akute Gefahr: Polizei, sofort Antrag beim Gericht, auch vorläufig. Das Gericht schränkt ein oder verbietet.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146799/NOR40146799.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-bes" [label="Er gilt, bis er\ngeändert ist. Neu\nzugestellt: Rekurs\n14 Tage. Nicht\neingehalten:\nGericht kann\ndurchsetzen.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Er gilt, bis er geändert ist. Neu zugestellt: Rekurs 14 Tage. Nicht eingehalten: Gericht kann durchsetzen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-abl" [label="Scheitern\nBelehrung und\nEinigungsversuch,\nwird der Antrag\nabgewiesen.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Scheitern Belehrung und Einigungsversuch, wird der Antrag abgewiesen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147056/NOR40147056.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-ein" [label="Gemeinsam\nregeln. Durch-\nsetzbar nur, wenn\nvor Gericht\ngeschlossen.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Gemeinsam regeln. Durch- setzbar nur, wenn vor Gericht geschlossen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146799/NOR40146799.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-ant" [label="Antrag beim\nGericht am\nWohnort des\nKindes.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Antrag beim Gericht am Wohnort des Kindes.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192657/NOR40192657.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-off" [label="Offen: Gericht\noder Jugend-\nhilfe.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Offen: Gericht oder Jugend- hilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146799/NOR40146799.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gro" [label="Antrag beim\nGericht. Wie\nEltern, aber\neingeschränkt,\nwenn sonst das\nFamilienleben\ngestört wird.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Antrag beim Gericht. Wie Eltern, aber eingeschränkt, wenn sonst das Familienleben gestört wird.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192992/NOR40192992.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-dri" [label="Antrag bei\nnaher Beziehung,\nwenn es dem\nKind dient.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.kontakt", tooltip="Antrag bei naher Beziehung, wenn es dem Kind dient.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192992/NOR40192992.html", fillcolor="#d0d0d0", peripheries=2];
+  "wer" -> "gew" [label="Elternteil\noder Kind"];
+  "gew" -> "k-sch" [label="ja"];
+  "gew" -> "bes" [label="nein"];
+  "bes" -> "k-bes" [label="ja"];
+  "bes" -> "14" [label="nein"];
+  "14" -> "k-abl" [label="ja"];
+  "14" -> "einig" [label="nein"];
+  "einig" -> "k-ein" [label="ja"];
+  "einig" -> "k-ant" [label="nein"];
+  "14" -> "k-off" [label="unklar"];
+  "gew" -> "k-sch" [label="unklar"];
+  "wer" -> "k-gro" [label="Großeltern"];
+  "wer" -> "k-dri" [label="andere"];
+  "wer" -> "k-off" [label="weiß nicht"];
+}

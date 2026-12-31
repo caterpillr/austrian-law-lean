@@ -1,0 +1,13 @@
+digraph "Bild 6: Wehrdienst später oder gar nicht? Teil 2" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 6: Wehrdienst später oder gar nicht? Teil 2"; labelloc=t; fontname="Helvetica";
+  "aus" [label="Waren Sie am 1. Jänner des\nJahres Ihres ersten Stellungs-\ntermins (auch wenn verschoben;\nnach Untauglichkeit: Jahr der\nneuen Stellung) nachweislich in\nSchule, Studium oder Aus-\nbildung, die noch läuft (ohne\nZustimmung zur Einberufung)?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.stichtagJahr25", tooltip="Waren Sie am 1. Jänner des Jahres Ihres ersten Stellungs- termins (auch wenn verschoben; nach Untauglichkeit: Jahr der neuen Stellung) nachweislich in Schule, Studium oder Aus- bildung, die noch läuft (ohne Zustimmung zur Einberufung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#dbe9f7"];
+  "gesperrt" [label="Keine Einberufung zum Grund-\nwehrdienst bis zum Abschluss,\nlängstens bis 15. September im\nJahr Ihres 28. Geburtstags.\nDen Fortschritt alle 2 Jahre\nrechtzeitig nachweisen, sonst\nerlischt der Ausschluss. Ist die\nAusbildung fertig: Bild 7.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungAusgeschlossen", tooltip="Keine Einberufung zum Grund- wehrdienst bis zum Abschluss, längstens bis 15. September im Jahr Ihres 28. Geburtstags. Den Fortschritt alle 2 Jahre rechtzeitig nachweisen, sonst erlischt der Ausschluss. Ist die Ausbildung fertig: Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#d0d0d0", peripheries=2];
+  "w7" [label="Weiter mit Bild 7.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.aufschub", tooltip="Weiter mit Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "wehrof" [label="Offen: Fragen Sie beim\nMilitärkommando und\nstellen Sie den Antrag\nfrüh. Eine Einberufung\ngilt bis zum Bescheid.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungMoeglich", tooltip="Offen: Fragen Sie beim Militärkommando und stellen Sie den Antrag früh. Eine Einberufung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "aus" -> "gesperrt" [label="ja"];
+  "aus" -> "w7" [label="nein"];
+  "aus" -> "wehrof" [label="unklar"];
+}

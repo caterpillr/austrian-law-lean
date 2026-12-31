@@ -1,0 +1,172 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001504",
+  "indizes": [
+    "5060 Kinderbetreuung, Hort"
+  ],
+  "normen": [
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40036602",
+      "hash": "sha256:13f6f0ab92ba83f5a5dc77f8747d4e5e55c8c44eff6be442d1141233522b5d69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean",
+        "AustrianLawLean/StKBFG/Kuerzung.lean"
+      ],
+      "historisch": [
+        "LST40031631"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40031021",
+      "hash": "sha256:d6dba5e45e5919103057b219534e1d8563b58db43bdfb70975df853b45c60aa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40031022",
+      "hash": "sha256:bd8ae266b5f2dff92498c278a9c91ed35ee9e50ac1f478b5b64842d5ea1058ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean",
+        "AustrianLawLean/StKBFG/Ueberbrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40025153",
+      "hash": "sha256:c5e1eedc52b52e7026c63655abeb46142512dc6fa0388ac3945b604ae20c3968",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40025154",
+      "hash": "sha256:853883c239dc19fb816638a2e7815b97d147e50de93c7fdbfb7ad4158cd0beb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40036613",
+      "hash": "sha256:4e76719f5f0282d06a6e7033c2f1876189e826634b8b6386a098a6aaa5e8eb0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40025161",
+      "hash": "sha256:04c5d8ddbf6799b9bf45f90f9c7a2fbccfbea42924ee8f45b45e7537fc9405b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40036604",
+      "hash": "sha256:67a4411fff8e97b0d5b1a713d37e16d164201c41a455287f12b57cf3677596e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Kuerzung.lean"
+      ],
+      "historisch": [
+        "LST40031632",
+        "LST40032736",
+        "LST40034624"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40036606",
+      "hash": "sha256:951a0541d69d77a4676985968965c3359951f437406cf21a640c90ff5eff0f82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Sozialstaffel.lean"
+      ],
+      "historisch": [
+        "LST40031027"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40031030",
+      "hash": "sha256:875c60d2ce884578139b05e9a63a31a97b3c38d2d7ea48d3dcf09181a5ad0c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Sozialstaffel.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StKBFG 2019 §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    }
+  ]
+}

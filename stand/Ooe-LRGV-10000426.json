@@ -1,0 +1,107 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000426",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40016070",
+      "hash": "sha256:78f946e18ec2e59c4367612dcd296a3bb0cbfe1028d2e1988d565c81dfea9266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40025385",
+      "hash": "sha256:cd36734c9c0e127e36442a97102087dbc11bc8f64a3bca42335f731f0fd7f2ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40025816",
+      "hash": "sha256:99eecb02b49bf329c77fc20216b1dc994e45f389365fdc2a2cb96d22ebda8437",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40009869",
+      "hash": "sha256:7a74bc6b2fd49c3fa45a2a70ddda1dbbd3f11e7b6c82ec52f1ada44e0f3334f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40025386",
+      "hash": "sha256:a36ca62a3ccf95641bd99ab5b2e9430a0636206e1d2df533cd9059544440a00b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40016078",
+      "hash": "sha256:1fb1a12bd9de13c7cd3da29ebbfaaf7371997e584b2f5b2be6a236968e16c686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LRGV",
+      "gesetzesnummer": "10000426",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40003869",
+      "hash": "sha256:895bfe2d20d4b219a465148bad78970511214979651a6427037341944f656049",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeRGV/Reisegebuehr.lean"
+      ]
+    }
+  ]
+}

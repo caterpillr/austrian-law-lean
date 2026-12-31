@@ -1,0 +1,93 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000280",
+  "indizes": [
+    "27 Stiftungs- und Fondswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgSFG",
+      "gesetzesnummer": "20000280",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40035973",
+      "hash": "sha256:f65e693f7131cfb231caea84b27d864b449c1a7044c39bb873a2e29b5dbc2fa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgSFG",
+      "gesetzesnummer": "20000280",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40035976",
+      "hash": "sha256:1625f0422569ce1c8a9ab387ac7d802ac85c353ab28201646d6bb69e038b2381",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgSFG",
+      "gesetzesnummer": "20000280",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40040857",
+      "hash": "sha256:5d2be4919fec09376c7f4bd8eac96ff029fd0a1f4a3c66f3aa70069a2c2c18d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgSFG",
+      "gesetzesnummer": "20000280",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40035979",
+      "hash": "sha256:f6d310e41cee36a88873092937b9905b040b6ce1b317c78319c81ce57d54dab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgSFG",
+      "gesetzesnummer": "20000280",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40035980",
+      "hash": "sha256:382e1d8d737723fb7fd03d2a558613cca6c6c8e05ec60c1f44034c17c7ad2755",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgSFG",
+      "gesetzesnummer": "20000280",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40035981",
+      "hash": "sha256:a2988f65ddfa3b435053958088bc0dcbecb52715c68e133af58991038abd8300",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSFG/Fristen.lean"
+      ]
+    }
+  ]
+}

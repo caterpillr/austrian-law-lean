@@ -154,11 +154,19 @@ ist offen, ob der zurückgerechnete Tag gehemmt wird (siehe Kopf). `bekanntmachu
 Ergebnis für ein früher eingeleitetes Verfahren, eine Bekanntmachung vor 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (eigenesVorverfahren : Bool) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
+  -- Direktvergabe mit vorheriger Bekanntmachung: zehn Tage, auch wenn ein Postweg angegeben ist.
+  let w := if direktMitBek then .elektronischOderBekanntmachung else w
   covidFreiAntrag bekanntmachung (max (antragsfristTage w) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)) <|
     if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
     let ohne := ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w
     abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
       (if eigenesVorverfahren then .hemmungOffen ohne else .bis ohne))
+
+/-- § 15 Abs 2 und 3: Direktvergabe mit vorheriger Bekanntmachung am 2. März 2026: zehn Tage bis 12. März, auch auf dem Postweg. -/
+theorem ktn_ausschreibung_direktvergabe_zehn_tage :
+    ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true .postOderAnders false none ⟨2026, 3, 10⟩ =
+      some (.bis (.am (⟨2026, 3, 12⟩ : Datum).toTag)) := by
+  decide +kernel
 
 /-- § 15 Abs 3 und 4 K-VergRG 2018: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März.
 Mit eigenem Vorverfahren ist zusätzlich offen, ob die Hemmung greift; nach dem Zuschlag ist die Nachprüfung nicht mehr zulässig. -/

@@ -338,7 +338,459 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/VbgStrG/Maut.lean",
         "AustrianLawLean/VbgStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40009672",
+      "hash": "sha256:5cf503189df59b09c17684b79963e8125de45a4c6fdce1b0a2c7a48e58dfd90e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40042543",
+      "hash": "sha256:1e7969aec772b94b7a08be1f9ba13d769d3526a7cd74e049310562c7b8b4883a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40009676",
+      "hash": "sha256:cbdc84e9ebd90876e370ef18f42b416e6562920a889936654530f46790c4f73c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40009714",
+      "hash": "sha256:2e55e70af96cfc3f6e045be16abdaeaffd7fc2bad2ded708570e31cf0791100f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40042545",
+      "hash": "sha256:ae1eb38fd3c32b4740f823605ec148763763b66330da4d2ccbf3ddd3015d9075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40042549",
+      "hash": "sha256:3b6821fee49434ec7311a3a5d316412ec6252e5c52f07a58841874e5444287b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean"
+      ],
+      "historisch": [
+        "LVB40009683"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40009685",
+      "hash": "sha256:a80600f6dc01e4d15085b3d0c7a794982c1b132ec7178103459c59b4d8d49a0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40009687",
+      "hash": "sha256:71731599e1d7b8081900d2020c81c9307d84475215cef7f644e23a560c4137ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40009688",
+      "hash": "sha256:788c62a5044a1cf5364afffe0a935dfff4ae16711e55492246e091ffd54b383a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40009716",
+      "hash": "sha256:68a4bc62be8ef2b057c87d9dc3a250a1622dc2b91b6a8c28aa1d19abd47ed1fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Genossenschaft.lean"
+      ],
+      "historisch": [
+        "LVB40025551"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40009690",
+      "hash": "sha256:4046394768d97cfbd6885b6d3bf54cfbbdcb1f1e64b7389b9754749db1f8c438",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LVB40044396",
+      "hash": "sha256:879e950ed560e71dfefde8c65e4ca513391b552668fc91fb2b7f64b89291b97c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean",
+        "AustrianLawLean/VbgStrG/Widmung.lean"
+      ],
+      "historisch": [
+        "LVB40009691"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LVB40041431",
+      "hash": "sha256:21644cd68c33944d4091137dfbcf6530361f8d2db6cad3df4dbfc46accd0fe95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Widmung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LVB40042553",
+      "hash": "sha256:5a7a016ac3fb1d6b1880587368ed8a01c51460850a52d0258e85ac17242a84d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Planung.lean",
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ],
+      "historisch": [
+        "LVB40009706",
+        "LVB40041439"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "LVB40044389",
+      "hash": "sha256:db1e41a7ee25c0b448eabfbbfa0a1263c563d4218b68f59bc2ce3a0d4048b43d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58b",
+      "dokumentnummer": "LVB40044390",
+      "hash": "sha256:8ceef809f8cd16b2995dd7a45edf7f85538a75d07c4cc28b2d72ea08c7450cb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "LVB40044391",
+      "hash": "sha256:e67ef0384ff29f563aa8168b4e46d68c3b2f670f5463bb076818c5f019fb7d16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58e",
+      "dokumentnummer": "LVB40044393",
+      "hash": "sha256:c0b78c1ca18dbfc60ce28602eebdb6c5c40b80ee89c2923e000d8411665c4e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58g",
+      "dokumentnummer": "LVB40044395",
+      "hash": "sha256:52b35b2152b46c9f9f9f8ad6cffc2e6d7f499643ae7ef723422a492b42d77b5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LVB40044397",
+      "hash": "sha256:ffa1a61040b1efb55fbeff648331c0caa30a192032e99222f2b269105ae5e243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Widmung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LVB40009728",
+      "hash": "sha256:53757aed3fa0bd817d1d5a5bdfa2f60c682e2a898b5ca307b034a3355bc88104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Notstand.lean"
+      ],
+      "historisch": [
+        "LVB40025564"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LVB40044400",
+      "hash": "sha256:9d555eae7b124bf7eb9db355ec2e0d03792a34d2a8eb5e50f76fb5e580c9d260",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40041435",
+      "hash": "sha256:df602144e15b32e8b3ad29b8440b5ce7ce7c41c6a3cbaa820cb1f6231bb72e3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LVB40009698"
+      ],
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Tunnel.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40009666",
+      "hash": "sha256:937fde2021d53ce9d8f2f2eacb98a24493c706c8143f23f5fa241c043cd93b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LVB40009703",
+      "hash": "sha256:82422d7f699aad49e40fa7fe62c44b8b594c659639ba0160a5e0a89de211da7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LVB40009704",
+      "hash": "sha256:f5d65c1ace6791741633505ae0b9091f95bb38c7b907e09cdcb8b1f462a11b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LVB40042552",
+      "hash": "sha256:afc0af41be591765340ca261cf02fa5747d8d0b5148aa7e1d6bab87d70465c54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ],
+      "historisch": [
+        "LVB40009705"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LVB40009707",
+      "hash": "sha256:7aceee7442bec3f9d68ee90897bca094a6f184e1ebe57df1f5242703326a3a8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "LVB40044392",
+      "hash": "sha256:e7e4dbf3a8dd3b3333d05fad100c2a56f2c0032edf4647bcb1805d5462cd8690",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LVB40042554",
+      "hash": "sha256:a6b20d5450f00674e7adcc0c1bd2b92d8d44cff7756d3a24f6425b59ce3ad958",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
       ]
     }
   ],
@@ -357,6 +809,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vbg. StraßenG §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Widmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vbg. StraßenG §30",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Widmung.lean"
       ]
     }
   ]

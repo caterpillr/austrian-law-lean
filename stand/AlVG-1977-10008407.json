@@ -109,6 +109,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/AlVG/Pensionsleistungen.lean",
         "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
         "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
       ],
@@ -128,6 +129,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
         "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
         "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
       ],
@@ -187,6 +189,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40280220"
       ]
     },
     {
@@ -396,6 +401,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/AlVG/Leistungshoehe.lean",
         "AustrianLawLean/AlVG/LeistungshoeheAllaussagen.lean"
       ]
@@ -649,6 +655,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/AlVG/UebergangsgeldUmschulungsgeld.lean"
+      ],
+      "bekannt": [
+        "NOR40280224"
       ]
     },
     {
@@ -661,6 +670,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ]
     },
@@ -687,6 +697,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ]
     },
@@ -717,6 +728,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ]
     },
@@ -1037,6 +1049,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ],
+      "bekannt": [
+        "NOR40280225"
       ]
     },
     {

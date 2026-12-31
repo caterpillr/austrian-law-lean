@@ -1,12 +1,14 @@
 # Bekomme ich Familienbeihilfe?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 In Österreich bekommt die Familienbeihilfe meist, wer mit dem Kind im Haushalt lebt. Der Baum folgt den §§ 2 bis 5 des Familienlastenausgleichsgesetzes in der Fassung seit 17. Oktober 2026. Beantworten Sie die Fragen für jedes Kind einzeln.
 
-Der Baum gilt für Eltern, Großeltern, Adoptiv-, Stief- und Pflegeeltern. Wie alles hier ist er **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+Der Baum gilt für Eltern, Großeltern, Adoptiv-, Stief- und Pflegeeltern.
 
 <!-- SVG:familienbeihilfe|Entscheidungsbaum: Bekomme ich in Österreich Familienbeihilfe für mein Kind? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 * **Sie leben mit dem anderen Elternteil zusammen:** Dann geht der Elternteil vor, der den Haushalt überwiegend führt. Bis zum Nachweis des Gegenteils ist das die Mutter. Sie kann zugunsten des anderen verzichten.
 * **Sie leben getrennt:** Es zählt, bei wem das Kind wohnt. Wohnt es abwechselnd bei beiden, bekommt trotzdem nur einer die Beihilfe. Nach der Rechtsprechung gehört ein Kind nur zu einem Haushalt.

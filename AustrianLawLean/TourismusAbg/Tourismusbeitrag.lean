@@ -40,6 +40,7 @@ Zitate (Wortlaut RIS):
   Tourismusgemeinde beträgt 4.280.000 Euro des beitragspflichtigen Umsatzes. Im Fall des § 39 Abs. 3 hat die Berechnung der Tourismusbeiträge vom höchsten zum niedrigsten anzuwendenden Prozentsatz soweit zu erfolgen, bis die verrechneten Umsätze in Summe die Höchstbemessungsgrundlage erreichen.“ „Der Mindestbeitrag ist zu entrichten, wenn der aus dem Umsatz der Unternehmerin bzw. des Unternehmers errechnete
   Tourismusbeitrag unter dem jeweiligen Mindestbeitrag bleibt. Im Fall des § 39 Abs. 3 kommt ein Mindestbeitrag nur dann zur Anwendung, wenn die Summe der je Beitragsgruppe gemäß Abs. 1 ermittelten Tourismusbeiträge unter dem höchsten Mindestbeitrag der angewendeten Beitragsgruppen liegt.“ § 39 Abs 3: „so ist der Tourismusbeitrag nach Beitragsgruppen getrennt zu berechnen, jedoch in einem Gesamtbetrag zu entrichten.“
   § 43 Abs 4: Die Höchstbemessungsgrundlage und die Mindestbeiträge ändern sich mit 1. Jänner jedes Kalenderjahres nach dem Verbraucherpreisindex 2010, „soweit sich die Indexzahl um mehr als fünf Prozentpunkte geändert hat“; die Änderung „wird nur dann wirksam, wenn der geänderte Betrag von der Landesregierung vor dem Stichtag 1. Jänner im Landesgesetzblatt für Oberösterreich kundgemacht wurde“.
+  **Kundmachung LGBl. Nr. 100/2026 (15. Dezember 2026):** *Die Höchstbemessungsgrundlage gemäß § 43 Abs. 2 Oö. Tourismusgesetz 2018 beträgt ab dem 1. Jänner 2027 4.680.000 Euro.* Die Mindestbeiträge ab demselben Tag (Beitragsgruppen 1 bis 7): Ortsklasse A 75,50, 56,00, 37,50 (Gruppen 3 bis 6), 0; B 56,00, 37,50 (Gruppen 2 bis 5), 0; C und Statutarstadt 37,50 (Gruppen 1 bis 5), 0.
 * **Kärnten, K-TAG § 6 Abs 1 bis 3 (`LKT40020064`):** „Die Höhe der Abgabe beträgt für den Abgabepflichtigen in Gemeinden mit Nächtigungen je Einwohner: der Abgabegruppe: bis zu 40 von 40 bis 80 über 80 A 3,58 ‰ 3,78 ‰ 3,98 ‰ B 2,18 ‰ 2,30 ‰ 2,41 ‰ …“ „ihres im Land Kärnten im zweitvorangegangenen Jahr erzielten abgabepflichtigen Umsatzes, mindestens jedoch 16,35 Euro.“
   „Die Landeshauptstadt Klagenfurt am Wörthersee und die Stadt Villach gelten abweichend von Abs. 1 unabhängig von ihren Nächtigungszahlen als Gemeinden mit von 40 bis 80 Nächtigungen je Einwohner.“
 * **Salzburg, § 39 Abs 1 und 2 (`LSB40019118`, ab 2027 `LSB40032041`):** „Die Höhe des vom Pflichtmitglied an den Tourismusverband zu leistenden Verbandsbeitrags beträgt unter Berücksichtigung der für das Pflichtmitglied zutreffenden Beitragsgruppe den nachstehenden Promillesatz des beitragspflichtigen Umsatzes (§§ 35 bis 38): Beitragsgruppe Promillesatz 1 3,6 2 3 3 1,8 4 1,2 5 0,9 6 0,6 7 0,3“.
@@ -69,14 +70,19 @@ Zitate (Wortlaut RIS):
 
 * **Wien und Niederösterreich kennen keinen Pflichtbeitrag der Unternehmen** (`kein_pflichtbeitrag`): Niederösterreich hat den Interessentenbeitrag mit dem NÖ Tourismusgesetz 2023 abgeschafft (Inkrafttreten 1. Jänner 2024), in Wien finanziert die Ortstaxe den Verband. In den übrigen sieben Ländern bemessen sich die Beiträge nach dem Umsatz und der Beitragsgruppe (`rahmen`).
 * **Das Umsatzjahr ist in sechs Ländern das zweitvorangegangene Jahr, nur in Tirol das Jahr des Haushaltsjahrs (`rahmen`, `umsatzjahr_abstand`).**
-* **Oberösterreich: Die Höchstbemessungsgrundlage von 4,28 Millionen Euro gilt für den Gesamtumsatz aller Beitragsgruppen zusammen, nicht je Gruppe (`ooe_hoechstbemessung_gesamt`):** bei mehreren Beitragsgruppen wird vom höchsten zum niedrigsten Prozentsatz gerechnet, bis die Umsätze die Höchstbemessungsgrundlage erreichen. Eine Rechnung mit der Obergrenze je Gruppe ergäbe mehr.
+* **Oberösterreich: Die Höchstbemessungsgrundlage von 4,28 Millionen Euro gilt für den Gesamtumsatz aller Beitragsgruppen zusammen, nicht je Gruppe (`ooe_hoechstbemessung_gesamt`):** bei mehreren Beitragsgruppen wird vom höchsten zum niedrigsten Prozentsatz gerechnet, bis die Umsätze die Höchstbemessungsgrundlage erreichen. Eine Rechnung mit der Obergrenze je Gruppe ergäbe mehr. Ab dem Beitragsjahr 2027 sind es 4,68 Millionen Euro, und die Mindestbeiträge sind höher (`ooe_beitragsjahr_grenze`).
 * **Burgenland: Die Staffelung nach Ortsklassen gilt nur für die Beitragsgruppen A, B und C; Gruppe D zahlt in allen Ortsklassen 0,75 Promille (`bgld_gruppe_d_ohne_ortsklasse`).** Die Höchstbeträge (800 und 400 Euro) werden mit dem Ortsklassensatz verkleinert; Gruppe A hat keine Höchstgrenze.
 * **Steiermark: Die Interessentenbeiträge nach der Verordnung 2026 sind etwa doppelt so hoch wie die Grundbeträge im Gesetz (Mindestbeitrag der Gruppe 7 in Ortsklasse A: 31,98 Euro im Gesetz, 59 Euro in der Verordnung; `stmk_verordnung_ueber_gesetz`).**
 * **Kärnten: Der Mindestbetrag von 16,35 Euro gilt unabhängig von der Beitragsgruppe (`ktag_mindestens`).**
 
 **Annahmen:** (1) Beträge in Cent; Hundertsätze und Promillesätze sind ganzzahlige Verhältnisse; Promilleberechnungen werden auf ganze Cent abgerundet, wo der Wortlaut keine Rundung vorschreibt (Burgenland, Kärnten, Oberösterreich, Salzburg, Vorarlberg); Tirol rundet nach dem Wortlaut auf zehn Cent und den Umsatz auf zehn Euro auf.
 (2) Die Beitragsgruppe und die Ortsklasse sind Eingaben (die Verordnungen sind nicht gelesen). (3) Der beitragspflichtige Umsatz ist Eingabe (die Ermittlung nach den Umsatzsteuerbestimmungen ist nicht modelliert). (4) Burgenland, mehrere Beitragsgruppen: Der Höchstbetrag gilt je Beitragsgruppe, weil Abs 2 die getrennte Berechnung je Gruppe anordnet (Lesart); die Grenze von 20 Euro prüft das Modell am Gesamtbetrag (Lesart, der Wortlaut sagt „nach dieser Berechnung“).
-(5) Der **Grundbetrag** ist der Gesetzestext; der **geltende Wert** nach Verordnung oder Kundmachung wurde nur für die Steiermark gelesen (Verordnung 2026). Die Fassungen sind: Tirol, Burgenland, Kärnten, Oberösterreich, Vorarlberg, Steiermark: 2026 und 2027 gleich; Salzburg ändert sich ab 1. 1. 2027 (`sbgBeitrag`).
+(5) Der **Grundbetrag** ist der Gesetzestext; der **geltende Wert** nach Verordnung oder Kundmachung wurde nur für die Steiermark (Verordnung 2026) und für Oberösterreich ab 2027 (LGBl. Nr. 100/2026) gelesen. `ooeBeitrag` rechnet mit den Beträgen im Gesetz (Beitragsjahr 2026), `ooeBeitragJahr` mit denen des Beitragsjahres (dass „ab dem 1. Jänner 2027“ das Beitragsjahr 2027 meint, ist Lesart; für 2028 und später `none`, weil § 43 Abs 4 eine neue Kundmachung erlaubt, und vor 2026 `none`, weil frühere Kundmachungen nicht gelesen sind). Die Fassungen sind: Tirol, Burgenland, Kärnten, Vorarlberg, Steiermark: 2026 und 2027 gleich; Oberösterreich ändert die Beträge ab 2027; Salzburg ändert sich ab 1. 1. 2027 (`sbgBeitrag`).
+
+## Novellen
+
+Tirol, LGBl. Nr. 107/2026 (Art 9, in Kraft ab 1. Jänner 2027) ändert beim Tiroler Tourismusgesetz 2006 die §§ 43 Abs 2 und 3, 45a
+und 46 (Tourismusförderungsfonds). Der Fondsbeitrag nach § 43 Abs 4, den das Modell rechnet, bleibt unverändert.
 
 ## Nicht modelliert
 
@@ -332,13 +338,39 @@ def ooeSortiere : List OoePosten → List OoePosten
 
 /-- Der Beitrag in Cent bei Umsätzen in mehreren Beitragsgruppen (Liste aus Beitragsgruppe und beitragspflichtigem Umsatz in Cent): Die Umsätze werden vom höchsten zum niedrigsten Satz bis zur Höchstbemessungsgrundlage von insgesamt 4.280.000 Euro berücksichtigt;
     der Mindestbeitrag gilt nur, wenn die Summe unter dem höchsten Mindestbeitrag der angewendeten Gruppen liegt. -/
-def ooeBeitrag (ok : OoeOrtsklasse) (teile : List (Nat × Nat)) : Nat :=
-  let posten := ooeSortiere (teile.map fun t => (ooeSatz ok t.1, t.2, ooeMindest ok t.1))
+def ooeBeitragMit (hoechst : Nat) (mindestbeitrag : OoeOrtsklasse → Nat → Nat) (ok : OoeOrtsklasse)
+    (teile : List (Nat × Nat)) : Nat :=
+  let posten := ooeSortiere (teile.map fun t => (ooeSatz ok t.1, t.2, mindestbeitrag ok t.1))
   let r := posten.foldl (fun (acc : Nat × Nat) p =>
     let nimm := min p.2.1 acc.1
-    (acc.1 - nimm, acc.2 + nimm * p.1)) (ooeHoechstbemessung, 0)
+    (acc.1 - nimm, acc.2 + nimm * p.1)) (hoechst, 0)
   let mindest := (posten.map (fun p => p.2.2)).foldl max 0
   max (r.2 / 100000) mindest
+
+/-- Der Beitrag mit den Grundbeträgen des Gesetzes (§ 43 Abs 2 und 3): 4.280.000 Euro Höchstbemessungsgrundlage
+(Beitragsjahr 2026). -/
+def ooeBeitrag (ok : OoeOrtsklasse) (teile : List (Nat × Nat)) : Nat :=
+  ooeBeitragMit ooeHoechstbemessung ooeMindest ok teile
+
+/-- Die Mindestbeiträge in Cent ab 1. Jänner 2027 (Kundmachung LGBl. Nr. 100/2026, Z 2). -/
+def ooeMindest2027 (ok : OoeOrtsklasse) (g : Nat) : Nat :=
+  match ok, g with
+  | .a, 1 => 7550 | .a, 2 => 5600 | .a, 3 => 3750 | .a, 4 => 3750 | .a, 5 => 3750 | .a, 6 => 3750 | .a, 7 => 0
+  | .b, 1 => 5600 | .b, 2 => 3750 | .b, 3 => 3750 | .b, 4 => 3750 | .b, 5 => 3750 | .b, 6 => 0 | .b, 7 => 0
+  | .c, 1 => 3750 | .c, 2 => 3750 | .c, 3 => 3750 | .c, 4 => 3750 | .c, 5 => 3750 | .c, 6 => 0 | .c, 7 => 0
+  | .st, 1 => 3750 | .st, 2 => 3750 | .st, 3 => 3750 | .st, 4 => 3750 | .st, 5 => 3750 | .st, 6 => 0 | .st, 7 => 0
+  | _, _ => 0
+
+/-- Die Höchstbemessungsgrundlage in Cent ab 1. Jänner 2027: 4.680.000 Euro (Kundmachung LGBl. Nr. 100/2026, Z 1). -/
+def ooeHoechstbemessung2027 : Nat := 468000000
+
+/-- § 43 Abs 4: der Beitrag für das Beitragsjahr `jahr`. 2026 die Grundbeträge des Gesetzes, 2027 die der Kundmachung
+LGBl. Nr. 100/2026; sonst `none`. Annahme: Im Tourismusverband läuft kein Beschluss nach § 43 Abs 5; sonst wird eine spätere
+Anhebung erst mit dem Ende seiner Laufzeit wirksam (§ 43 Abs 4 letzter Satz, nicht modelliert). -/
+def ooeBeitragJahr (jahr : Nat) (ok : OoeOrtsklasse) (teile : List (Nat × Nat)) : Option Nat :=
+  if jahr = 2026 then some (ooeBeitrag ok teile)
+  else if jahr = 2027 then some (ooeBeitragMit ooeHoechstbemessung2027 ooeMindest2027 ok teile)
+  else none
 
 /-! ## Kärnten -/
 
@@ -612,6 +644,33 @@ theorem ooe_mindest : ooeBeitrag .a [(1, 100000)] = 6900 ∧ ooeBeitrag .a [(7, 
 /-- Oberösterreich, mehrere Gruppen: Der Mindestbeitrag kommt nur zur Anwendung, wenn die Summe unter dem höchsten Mindestbeitrag der angewendeten Gruppen (69 Euro in Gruppe 1, 51 Euro in Gruppe 2) liegt: Umsatz je 6.000 Euro ergibt 30 Euro (Gruppe 1) und 21 Euro (Gruppe 2), zusammen 51 Euro und damit unter 69 Euro, also 69 Euro (nicht die Summe der beiden Mindestbeiträge, 120 Euro); Summen über 69 Euro bleiben (je 30.000 Euro: 255 Euro). -/
 theorem ooe_mindest_mehrere :
     ooeBeitrag .a [(1, 600000), (2, 600000)] = 6900 ∧ ooeBeitrag .a [(1, 3000000), (2, 3000000)] = 25500 := by decide
+
+/-- Beide Seiten der Jahresgrenze: Ortsklasse A, Gruppe 1. Bei 1.000 Euro Umsatz der Mindestbeitrag von 69 Euro (2026) und
+75,50 Euro (2027); bei 5.000.000 Euro die Höchstbemessungsgrundlage, 21.400 Euro (2026) und 23.400 Euro (2027); für 2025 und 2028
+sagt das Modell nichts. -/
+theorem ooe_beitragsjahr_grenze :
+    ooeBeitragJahr 2026 .a [(1, 100000)] = some 6900 ∧ ooeBeitragJahr 2027 .a [(1, 100000)] = some 7550 ∧
+    ooeBeitragJahr 2026 .a [(1, 500000000)] = some 2140000 ∧ ooeBeitragJahr 2027 .a [(1, 500000000)] = some 2340000 ∧
+    ooeBeitragJahr 2025 .a [(1, 100000)] = none ∧ ooeBeitragJahr 2028 .a [(1, 100000)] = none := by decide
+
+/-- Für jede Ortsklasse, Beitragsgruppe und jeden Umsatz einer einzelnen Tätigkeit ist der Beitrag 2027 nie niedriger als
+2026 (die Sätze bleiben, Höchstbemessungsgrundlage und Mindestbeiträge steigen). -/
+theorem ooe_2027_nie_weniger (ok : OoeOrtsklasse) (g u : Nat) :
+    ooeBeitrag ok [(g, u)] ≤ ooeBeitragMit ooeHoechstbemessung2027 ooeMindest2027 ok [(g, u)] := by
+  have hm : ooeMindest ok g ≤ ooeMindest2027 ok g := by
+    unfold ooeMindest ooeMindest2027
+    split <;> simp_all
+  have hh : min u ooeHoechstbemessung ≤ min u ooeHoechstbemessung2027 := by
+    unfold ooeHoechstbemessung ooeHoechstbemessung2027
+    omega
+  have hu := Nat.div_le_div_right (c := 100000) (Nat.mul_le_mul_right (ooeSatz ok g) hh)
+  simp only [ooeBeitrag, ooeBeitragMit, List.map_cons, List.map_nil, ooeSortiere, ooeEinfuegen, List.foldl_cons,
+    List.foldl_nil, Nat.zero_add, Nat.zero_max]
+  omega
+
+/-- Anwendung auf 3.000.000 Euro Umsatz in Ortsklasse B, Gruppe 2. -/
+example : ooeBeitrag .b [(2, 300000000)] ≤ ooeBeitragMit ooeHoechstbemessung2027 ooeMindest2027 .b [(2, 300000000)] :=
+  ooe_2027_nie_weniger .b 2 300000000
 
 /-! ### Kärnten -/
 

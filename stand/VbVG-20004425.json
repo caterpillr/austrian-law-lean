@@ -51,13 +51,16 @@
       "gesetzesnummer": "20004425",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40254276",
-      "hash": "sha256:c0bd7e9b3a901bcb5ebc35b53d65d1575808f9328420730080928b8bffc8cc11",
+      "dokumentnummer": "NOR40283200",
+      "hash": "sha256:6245089d07262260884a0817c771ea43d8b8ab4ce7600fcdd4403f49c10697fd",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/VbVG/Geldbusse.lean",
         "AustrianLawLean/Faelle/Geruest.lean"
+      ],
+      "historisch": [
+        "NOR40254276"
       ]
     },
     {
@@ -121,12 +124,15 @@
       "gesetzesnummer": "20004425",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40254277",
-      "hash": "sha256:16e9931098a602857f7f2ab3f3cbca558b023d520df7e0308bfb56a06c77b3f3",
+      "dokumentnummer": "NOR40283201",
+      "hash": "sha256:e411cf48f98c3cc6813dc4543bfe71dcc022d4ee6a48df743ed95529e841d226",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/VbVG/Geltung.lean"
+      ],
+      "historisch": [
+        "NOR40254277"
       ]
     },
     {
@@ -450,6 +456,33 @@
       ],
       "historisch": [
         "NOR40071358"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40283202",
+      "hash": "sha256:b3865e60c8f6024da13b889a7be0ba814329f62ffec337f0d0b475cc0ee640fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40283203",
+      "hash": "sha256:c3302256d8149cdeceabba7379682264bf0f25886446116d26e0b7bfc74a2364",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
       ]
     }
   ],

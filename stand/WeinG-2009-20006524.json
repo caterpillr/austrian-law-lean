@@ -1,0 +1,168 @@
+{
+  "gesetzesnummer": "20006524",
+  "indizes": [
+    "80/03 Weinrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40181271",
+      "hash": "sha256:562925ee716178a8a90b58eb664532107b0a84cbdcad056f5678ea93cb766bcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WeinG/Hoechstmenge.lean"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40181275",
+      "hash": "sha256:de9a770de7f0e40f371fb619e6fcbd81884e6e0e3af126fc627e119d153800bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WeinG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40181281",
+      "hash": "sha256:2f9f4c0e504a3a4b5c36139e7d4d7e54df5fcb62e9388ef851b95a4cdec974d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WeinG/Meldungen.lean",
+        "AustrianLawLean/WeinG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40152214"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40181264",
+      "hash": "sha256:c0c411be3ef8079fd869f44282a2cde3302d99ce0253de2263f13f255f2b4043",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WeinG/Qualitaetsstufen.lean"
+      ],
+      "historisch": [
+        "NOR40111446",
+        "NOR40125922"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40254625",
+      "hash": "sha256:14b10da64f991c6e3b7e2e09f6c3e25da479d93960e281ecba4c32b5385f4243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WeinG/Qualitaetsstufen.lean"
+      ],
+      "historisch": [
+        "NOR40111447",
+        "NOR40181265",
+        "NOR40214529"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40181266",
+      "hash": "sha256:9e1e1155a8c59687bacbd20199b8c5ceb9cfa92bfdd3ce4a273f8ad711549b0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WeinG/Qualitaetsstufen.lean"
+      ],
+      "historisch": [
+        "NOR40111448",
+        "NOR40125923"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40181273",
+      "hash": "sha256:ff981ec512920ccd7e12130d0eaeb70de569674644d79e0cf629bc5d1627861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WeinG/Pruefnummer.lean"
+      ],
+      "historisch": [
+        "NOR40111462",
+        "NOR40152209"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40181280",
+      "hash": "sha256:9140f5770dd6bf2a0249005121eeb47120ce13fd430e676e7360249125f89ea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WeinG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40111494",
+        "NOR40125928"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40111449",
+      "hash": "sha256:e8b3dd8da7303015d960506a3a2f171babe0e5ad96fcb58a6aeff441bcd96326",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WeinG/Lese.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WeinG 2009 §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WeinG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WeinG 2009 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WeinG/Pruefnummer.lean"
+      ]
+    }
+  ]
+}

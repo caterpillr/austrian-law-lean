@@ -1,0 +1,2 @@
+## 19 bis 28 Jahre
+| 19 | Arbeit | In der Steiermark in die Personalvertretung der Gemeindebediensteten gewählt werden können: am Stichtag (sieben Wochen vor dem Wahltag) 19, außerdem seit sechs Monaten bei der Gemeinde. | am Geburtstag | [§ 23 Gemeinde-Personalvertretungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40007193/LST40007193.html) · [Modell](AustrianLawLean/StmkGPVG/Wahl.lean) |

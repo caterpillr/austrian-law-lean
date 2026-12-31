@@ -11,7 +11,7 @@ const seiten = [...Object.entries(stichworte).map(([pfad, s]) => ({ titel: pfad.
 const erste = (q: string) => seitenSuchen(seiten, q)[0]?.pfad;
 
 test('Stichwörter führen zur richtigen Seite', () => {
-  for (const [q, ziel] of [['Angeln', 'jagd-fischerei.html'], ['Radfahren', 'uebersichten.html#auto-und-verkehr'], ['Familienbeihilfe', 'betraege.html'],
+  for (const [q, ziel] of [['Angeln', 'fischen.html'], ['Jagdschein', 'jagen.html'], ['Radfahren', 'auto-und-verkehr.html'], ['Familienbeihilfe', 'betraege.html'],
     ['Section Control', 'gesetze/gruppen/section-control.html'], ['Rottweiler', 'hunde.html'], ['Urne', 'bestattung.html'],
     ['wie lange muss ich Rechnungen aufheben', 'aufbewahrung.html'], ['Schwammerl', 'schutzgebiete.html'], ['Umzug', 'meldepflichten.html'],
     ['Hunden', 'hunde.html'], ['Kosten Dackel Graz', 'hunde.html'], ['wer betreibt die Seite', 'impressum.html'], ['Impressum', 'impressum.html']] as const) assert.equal(erste(q), ziel, q);

@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Altes Grundstück bis Jahresende verkauft: 4,2 statt 6 Prozent.** Der Gesetzestext zeigt seit 30. Juli 2026 schon die neuen Sätze (80 und 30 Prozent pauschale Anschaffungskosten). Nach § 124b Z 498 EStG gelten sie aber erst für Verkäufe ab 1. Jänner 2027. Bis 31. Dezember 2026 sind es 86 Prozent (Steuer 4,2 Prozent vom Erlös) und nach einer Umwidmung 40 Prozent (18 Prozent). (`EStG.Immobilienertragsteuer.pauschal_nach_verkaufstag`)

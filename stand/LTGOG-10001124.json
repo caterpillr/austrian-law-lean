@@ -1,0 +1,191 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001124",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB12014145",
+      "hash": "sha256:7f56eed9ac783f3f67d10c8b74e3a83f5897396eb462972cf08e9f54c9f29966",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Beschluss.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40014089",
+      "hash": "sha256:3811a9086c7aec17ff7174eeb7f6a1b3f1fd53258cd3ced954a95f4bd5c8729b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Beschluss.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB12014149",
+      "hash": "sha256:1ee4bd51f85e0254cb33dc0441263722c12009a8c7ca9c9c36108dd603e3aa3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Beschluss.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LSB40028120",
+      "hash": "sha256:9a1db9ca602cd7d53ed94e80bb1f4689be358c59bc68c52a5462d84a4e0acba5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LSB40009249",
+      "hash": "sha256:80c41b1768a1950a2a983635d38d1bb3cde2fc08cf6a23d792805b270728348e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LSB12014172",
+      "hash": "sha256:f4f358e86d050782a7d46774e3e3e0b5d8f4f4593f196a8defc721645f15847e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LSB40000329",
+      "hash": "sha256:a83ead0adcff61c643feb7bfdece730f404246555a0f282772d2b2fbbd5a5ebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LSB40009250",
+      "hash": "sha256:c112ee540b06ea991b4a69ed641acd3493a895f0f44428dfdafaf0529398ba96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LSB40029277",
+      "hash": "sha256:4d6ef8e0c9781547a5f02e1449436d2860396c8dab156c6ab986b7da6ba2670d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "LSB40021329",
+      "hash": "sha256:2538056d3c82baca59b6d0e9557c518df8a794faa991a20cb7a78ad339abe0fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "LSB40029278",
+      "hash": "sha256:3d2db4f64800981f87e5f4af65ae1a0ea21c788af6b481a7662fae236b023ff4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LSB40029279",
+      "hash": "sha256:91ed183f07122e648ddd32d60db41394b0cb7f787b961f238df79c444416706a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGOG",
+      "gesetzesnummer": "10001124",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LSB40029280",
+      "hash": "sha256:ee4c306c49d49bb8308ac78831e0158089d150264a41b1d1802c22159a38965d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SLTGOG/Anfragen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000623",
+  "indizes": [
+    "83 Wasser"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgWVG",
+      "gesetzesnummer": "20000623",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40008801",
+      "hash": "sha256:d6a2936ebc6f47af91e759d806c9bf34da5c04e29d3d614e10df3a39db7fb001",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgWVG/Anschluss.lean"
+      ]
+    },
+    {
+      "kurz": "VbgWVG",
+      "gesetzesnummer": "20000623",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40008810",
+      "hash": "sha256:1c14f51f25f4bc43eb52ae4a43c120d4004993ae88eb900e8d16ff2ea206dd68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LVB40025468"
+      ],
+      "dateien": [
+        "AustrianLawLean/VbgWVG/Anschluss.lean"
+      ]
+    },
+    {
+      "kurz": "VbgWVG",
+      "gesetzesnummer": "20000623",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40008812",
+      "hash": "sha256:c63fa5d7580c344a437bbade3da9262481465a62411884c78e8de01d9ffdf250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgWVG/Anschluss.lean"
+      ],
+      "historisch": [
+        "LVB40025471",
+        "LVB40025472"
+      ]
+    },
+    {
+      "kurz": "VbgWVG",
+      "gesetzesnummer": "20000623",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40043572",
+      "hash": "sha256:aa99e4b3f6d07dbc9f1d9c310d196663c7b642bb2e1692f0d2faf7db2f2ec7f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Abs 2 (Behörde) und Abs 3 (GmbH) nur als Kontext genannt, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/VbgWVG/Anschluss.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VbgWVG §6",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/VbgWVG/Anschluss.lean"
+      ]
+    }
+  ]
+}

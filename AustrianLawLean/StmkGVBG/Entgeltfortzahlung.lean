@@ -40,11 +40,25 @@ Dienstgeberin hat „spätestens drei Monate vor Ablauf der Frist nachweislich z
 drei Monate nach dieser Verständigung, sofern die/der Vertragsbedienstete bis dahin den Dienst nicht wieder angetreten hat und
 vor Ablauf dieser Frist auch keine Verlängerung des Dienstverhältnisses vereinbart worden ist.“
 
+**§ 24 Abs 9 ab 31. Dezember 2026 (LGBl. Nr. 126/2026 vom 30. Dezember 2026, Art 3 Z 1, § 43 Abs 25):** *Haben
+Dienstverhinderungen wegen Unfall oder Krankheit oder aus den Gründen des Abs. 6 ein Jahr gedauert, so endet das
+Dienstverhältnis mit Ablauf dieser Frist, es sei denn, dass vorher seine Fortsetzung vereinbart wurde. Bei der Berechnung der
+einjährigen Frist gilt eine Dienstverhinderung, die innerhalb von sechs Monaten nach Wiederantritt des Dienstes eintritt, als
+Fortsetzung der früheren Dienstverhinderung. Der Dienstgeber hat den Vertragsbediensteten spätestens drei Monate vor Ablauf
+der Frist nachweislich vom bevorstehenden Ende des Dienstverhältnisses gemäß Satz 1 zu verständigen. Erfolgt die Verständigung
+später, so endet das Dienstverhältnis drei Monate nach dieser Verständigung, sofern der Vertragsbedienstete bis dahin weder den
+Dienst wieder angetreten hat noch eine Fortsetzung des Dienstverhältnisses vereinbart wurde.* Der Rest des Absatzes regelt, wann
+die Verständigung nachweislich ist. Die oben zitierte Fassung des Abs 9 gilt für Jahresfristen, die vor dem 31. Dezember 2026
+ablaufen.
+
 ## Geltungsbeginn
 
 § 24 steht in der Fassung, die seit dem 14. Oktober 2020 gilt (§ 43 Abs 17 GVBG, LGBl. Nr. 90/2020 änderte nur Abs 9).
 Die Funktionen nehmen den Beginn der Dienstverhinderung als `stichtag` und geben für frühere Tage `none`; die Fassungen davor
-sind nicht gelesen.
+sind nicht gelesen. Die neue Fassung des Abs 9 (LGBl. Nr. 126/2026) gilt seit dem 31. Dezember 2026; eine
+Übergangsbestimmung dazu enthält sie nicht. `endeAbs9` rechnet daher: Läuft die Jahresfrist vor dem 31. Dezember 2026 ab, die
+alte Fassung; beginnt die Verhinderung ab diesem Tag, die neue; liegt der Beginn davor und der Ablauf danach, ist das Ergebnis
+nur dann bestimmt, wenn beide Fassungen dasselbe ergeben, sonst `offen`. Die Abs 1 bis 8 hat die Novelle nicht geändert.
 
 ## Lesarten
 
@@ -56,6 +70,12 @@ sind nicht gelesen.
   enthalten.
 * **Frist des Rückfalls (Abs 4):** Der letzte Tag der sechs Monate zählt mit (§ 902 Abs 2 ABGB analog); eine Verschiebung wegen
   Wochenende findet nicht statt, weil es um den Eintritt eines Ereignisses geht, nicht um eine Handlung.
+* **Ohne Verständigung (neue Fassung, offen):** Ist gar nicht verständigt worden, endet nach der einen Lesart noch nichts, weil
+  Satz 4 das Ende an die Verständigung knüpft, wenn sie spät kommt (der OGH zur alten Fassung: auch ein Ende von selbst
+  verschiebt sich, 9ObA16/26g); nach der anderen endet das Dienstverhältnis nach Satz 1 mit Ablauf der Frist.
+  `endeOhneVerstaendigung` gibt deshalb `offen`.
+* **Übergang (Lesart):** Ohne Übergangsbestimmung gilt die alte Fassung für Jahresfristen, die vor dem 31. Dezember 2026
+  ablaufen, die neue für Verhinderungen ab diesem Tag; dazwischen nur, was beide ergeben.
 * **Ein Jahr und drei Monate (Abs 9):** Die Jahresfrist läuft bis zum Vortag des ersten Jahrestags. „Spätestens drei Monate vor
   Ablauf“ ist rechtzeitig, wenn drei Monate nach der Verständigung noch in die Frist fallen, verspätet, wenn sie nach dem Tag
   nach ihrem Ende liegen; am Tag danach ist die Zählweise offen, ebenso am Sonntag oder Montag nach einem Wochenende, auf das der letzte
@@ -68,12 +88,17 @@ sind nicht gelesen.
   das als Kündigung bezeichnet ist und von einer Kündigung spricht, ist eine Kündigung; bei begünstigten Behinderten braucht
   sie die vorherige Zustimmung des Behindertenausschusses (§ 8 Abs 2 BEinstG), ohne die sie unwirksam ist. Selbst bei
   einem Ende von selbst verschiebt sich das Ende, wenn nicht drei Monate davor verständigt wurde. `endeAbs9` rechnet die
-  Lesart, dass bei rechtzeitiger Verständigung gekündigt werden muss; sie setzt eine wirksame Kündigung voraus.
+  Lesart, dass bei rechtzeitiger Verständigung gekündigt werden muss; sie setzt eine wirksame Kündigung voraus. Die
+  Entscheidung erging zur alten Fassung; seit dem 31. Dezember 2026 sagt der Text „endet“.
 * Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
   ‚Gemeindevertragsbedienstetengesetz‘ mit ‚Entgeltfortzahlung‘ (keine Treffer) und ‚Dienstverhinderung‘ (1 und 4 Treffer),
   nur zum Teil gelesen. Rechtssätze der Justiz zu ‚Dienstverhinderung‘: keine Treffer.
 
 ## Befunde
+
+* **Ab dem 31. Dezember 2026 endet das Dienstverhältnis von selbst (`stmk_neu_ohne_kuendigung`):** Bei rechtzeitiger
+  Verständigung, einem Jahr Dienstverhinderung und ohne Fortsetzungsvereinbarung braucht die Gemeinde nicht mehr zu kündigen;
+  nach der alten Fassung, so wie das Modell sie liest (der OGH ließ das offen), endete ohne Kündigung nichts.
 
 * **Deckel für Beamtenbezüge (`stmk_bezuege_deckel`):** Wer Anspruch auf Bezüge aus einem öffentlich-rechtlichen
   Dienstverhältnis hat, bekommt Fortzahlung und Zuschuss höchstens vier Wochen; die Verlängerung für Kriegsbeschädigte ändert
@@ -89,7 +114,8 @@ sind nicht gelesen.
 * § 24 Abs 3 (Ansprüche enden mit dem Ende des Dienstverhältnisses), Abs 5 (freiwillige Weitergewährung bei Dienstunfall),
   Abs 7 (Mutterschutz) und Abs 10 (Zurechnung früherer Dienstzeiten: Eingabe).
 * § 24 Abs 6 letzter Satz (sinngemäße Anwendung des Abs 4: eine neuerliche Verhinderung aus denselben Gründen wird nicht
-  zusammengezählt) und die Zusammenrechnung nach Abs 9 Satz 2; `jahresablauf` setzt eine ununterbrochene Verhinderung voraus.
+  zusammengezählt). Die Zusammenrechnung nach Abs 9 Satz 2 sagt `fortsetzungAbs9` nur dem Grunde nach; `jahresablauf` setzt
+  eine ununterbrochene Verhinderung voraus, die Summe mehrerer Verhinderungen ist nicht gerechnet.
 * § 39 (Sonderverträge). § 1 Abs 7: Sinngemäß gelten die in § 305 Abs 1 Z 6 und 7 Stmk L-DBR genannten Gesetze, das
   Steiermärkische Landesvertragsbedienstetengesetz 1974 (LGBl Nr 125, idF LGBl Nr 22/2002) und das als Landesgesetz geltende
   Vertragsbedienstetengesetz 1948 (idF LGBl Nr 52/2002). Ob sich daraus für die modellierten Regeln etwas ergibt, ist nicht
@@ -103,7 +129,7 @@ sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 24 Abs 1, 2, 4, 6, 8, 9 GVBG (Steiermark) | `stmk_bezuege_deckel`, `stmk_verlaengerung_grenzen`, `stmk_verspaetet_ende_nach_ablauf`
+-- Modultabelle: § 24 Abs 1, 2, 4, 6, 8, 9 GVBG (Steiermark) | `stmk_bezuege_deckel`, `stmk_neu_ohne_kuendigung`, `stmk_verspaetet_ende_nach_ablauf`
 
 namespace AustrianLawLean.StmkGVBG.Entgeltfortzahlung
 
@@ -224,7 +250,8 @@ def verstaendigungRechtzeitig (beginn verstaendigung : Datum) : Wertung :=
 
 /-- § 24 Abs 9 GVBG: Ende des Dienstverhältnisses nach dieser Bestimmung. -/
 inductive EndeAbs9 where
-  /-- Fortsetzung vereinbart, Dienst wieder angetreten oder trotz rechtzeitiger Verständigung nicht gekündigt. -/
+  /-- Fortsetzung vereinbart, Dienst wieder angetreten, die Verhinderung kein Jahr gedauert oder (alte Fassung) trotz
+  rechtzeitiger Verständigung nicht gekündigt. -/
   | keines
   /-- Mit Ablauf der Jahresfrist. -/
   | mitAblauf (tag : Datum)
@@ -234,21 +261,74 @@ inductive EndeAbs9 where
   | offen
   deriving DecidableEq, Repr
 
+/-- Erster Tag der Neufassung des § 24 Abs 9 (LGBl. Nr. 126/2026, § 43 Abs 25). -/
+def neufassungAbs9 : Datum := ⟨2026, 12, 31⟩
+
+/-- § 24 Abs 9 GVBG in der bis 30. Dezember 2026 geltenden Fassung. `gekuendigt`: die Gemeinde hat zum Ablauf der Frist gekündigt
+(„kann … gekündigt werden“; ohne Kündigung kein Ende bei rechtzeitiger Verständigung). Die Übergangsfälle sind nur für Unfall und Krankheit gerechnet. -/
+def endeAbs9Alt (beginn verstaendigung : Datum) (vereinbart wiederAngetreten gekuendigt : Bool) : EndeAbs9 :=
+  if vereinbart = true then .keines
+  else match verstaendigungRechtzeitig beginn verstaendigung with
+    | .ja => if gekuendigt then .mitAblauf (jahresablauf beginn) else .keines
+    | .offen => .offen
+    | .nein => if wiederAngetreten then .keines else .nachVerstaendigung (Datum.plusMonate verstaendigung 3)
+
+/-- § 24 Abs 9 GVBG in der Fassung LGBl. Nr. 126/2026: Bei rechtzeitiger Verständigung endet das Dienstverhältnis mit Ablauf der
+Jahresfrist, ohne Kündigung. -/
+def endeAbs9Neu (beginn verstaendigung : Datum) (vereinbart wiederAngetreten : Bool) : EndeAbs9 :=
+  if vereinbart = true then .keines
+  else match verstaendigungRechtzeitig beginn verstaendigung with
+    | .ja => .mitAblauf (jahresablauf beginn)
+    | .offen => .offen
+    | .nein => if wiederAngetreten then .keines else .nachVerstaendigung (Datum.plusMonate verstaendigung 3)
+
 /-- § 24 Abs 9 GVBG. `einJahrGedauert`: die Verhinderung hat bis zum Ablauf ein Jahr gedauert (Satz 1; ohne das kein Ende).
-`vereinbart`: die Fortsetzung wurde vor dem Ablauf der maßgeblichen Frist vereinbart; `wiederAngetreten`:
-der Dienst wurde vor Ablauf der drei Monate wieder angetreten (nur bei verspäteter Verständigung). `none` vor dem
-Geltungsbeginn. `gekuendigt`: die Gemeinde hat zum Ablauf der Frist gekündigt („kann … gekündigt werden“; ohne Kündigung
-kein Ende bei rechtzeitiger Verständigung). Setzt eine wirksame Kündigung voraus; besonderer Kündigungsschutz wird nicht
-geprüft. -/
+`vereinbart`: die Fortsetzung wurde vor dem Ablauf der maßgeblichen Frist vereinbart; `wiederAngetreten`: der Dienst wurde vor
+Ablauf der drei Monate wieder angetreten (nur bei verspäteter Verständigung). `gekuendigt` zählt nur für die alte Fassung.
+Welche Fassung gilt: Läuft die Jahresfrist vor dem 31. Dezember 2026 ab, die alte; beginnt die Verhinderung ab diesem Tag, die
+neue; dazwischen nur, was beide ergeben, sonst `offen` (keine Übergangsbestimmung). `none` vor dem 14. Oktober 2020. Besonderer
+Kündigungsschutz wird nicht geprüft. -/
 def endeAbs9 (beginn verstaendigung : Datum) (einJahrGedauert vereinbart wiederAngetreten gekuendigt : Bool) :
     Option EndeAbs9 :=
   if Datum.lt beginn geltungsbeginn then none
   else some <|
-    if einJahrGedauert = false ∨ vereinbart = true then .keines
-    else match verstaendigungRechtzeitig beginn verstaendigung with
-      | .ja => if gekuendigt then .mitAblauf (jahresablauf beginn) else .keines
-      | .offen => .offen
-      | .nein => if wiederAngetreten then .keines else .nachVerstaendigung (Datum.plusMonate verstaendigung 3)
+    if einJahrGedauert = false then .keines
+    else
+      let alt := endeAbs9Alt beginn verstaendigung vereinbart wiederAngetreten gekuendigt
+      let neu := endeAbs9Neu beginn verstaendigung vereinbart wiederAngetreten
+      if Datum.lt (jahresablauf beginn) neufassungAbs9 then alt
+      else if Datum.le neufassungAbs9 beginn then neu
+      else if alt = neu then neu else .offen
+
+/-- § 24 Abs 9 GVBG ohne jede Verständigung (neue Fassung): offen, ob das Dienstverhältnis mit dem Jahresablauf endet oder noch
+nicht (siehe Kopf). Nur für Verhinderungen ab dem 31. Dezember 2026; für frühere `none`. -/
+def endeOhneVerstaendigung (beginn : Datum) : Option EndeAbs9 :=
+  if Datum.le neufassungAbs9 beginn then some .offen else none
+
+/-- Grund einer weiteren Dienstverhinderung für die Zusammenrechnung nach Abs 9 Satz 2. -/
+inductive Folgegrund where
+  /-- Krankheit. -/
+  | krankheit
+  /-- Folge desselben Unfalles. -/
+  | derselbeUnfall
+  /-- Ein neuer Unfall. -/
+  | andererUnfall
+  /-- Andere wichtige persönliche Gründe nach Abs 6. -/
+  | persoenlich
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 9 Satz 2 GVBG: Gilt eine Verhinderung, die am Tag `beginn` nach dem Wiederantritt eintritt, für die Jahresfrist als
+Fortsetzung der früheren? Bis 30. Dezember 2026 nur Krankheit oder derselbe Unfall, seither jede Verhinderung wegen Unfall,
+Krankheit oder aus den Gründen des Abs 6 (Satz 1); jeweils innerhalb von sechs Monaten (letzter Tag zählt mit). Tritt die
+Verhinderung vor dem 31. Dezember 2026 ein und unterscheiden sich die Fassungen, ist `none`: Welche Fassung für eine später
+ablaufende Jahresfrist zählt, sagt das Gesetz nicht. -/
+def fortsetzungAbs9 (beginn wiederantritt : Datum) (grund : Folgegrund) : Option Bool :=
+  if Datum.lt beginn geltungsbeginn then none
+  else
+    let inFrist := Datum.le beginn (Datum.plusMonate wiederantritt 6)
+    let alt := inFrist && (grund == .krankheit || grund == .derselbeUnfall)
+    if Datum.le neufassungAbs9 beginn then some inFrist
+    else if alt = inFrist then some alt else none
 
 /-! ## Sätze -/
 
@@ -347,18 +427,66 @@ example : verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 2, 28⟩ = .ja �
     verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 3, 1⟩ = .offen ∧
     verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
 
-/-- Beispiel: rechtzeitig und gekündigt endet das Dienstverhältnis mit dem Jahresablauf, verspätet drei Monate nach der Verständigung; ein
-Wiederantritt oder eine Fortsetzungsvereinbarung verhindert das Ende. -/
+/-- Beispiel (neue Fassung, Verhinderung ab 1. März 2027): rechtzeitig verständigt endet das Dienstverhältnis mit dem
+Jahresablauf, auch ohne Kündigung; verspätet drei Monate nach der Verständigung; Wiederantritt (nur bei Verspätung) oder
+Fortsetzungsvereinbarung verhindern das Ende. -/
 example :
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false true = some (.mitAblauf ⟨2028, 2, 29⟩) ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false false = some (.mitAblauf ⟨2028, 2, 29⟩) ∧
     endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ false false true true = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false false true = some (.nachVerstaendigung ⟨2028, 4, 15⟩) ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false true true = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false false false = some (.nachVerstaendigung ⟨2028, 4, 15⟩) ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false true false = some .keines ∧
     endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true true false true = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false false = some .keines ∧
     endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 12, 1⟩ true false false true = some .offen ∧
     endeAbs9 ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ true false false true = none := by
   decide
+
+/-- Beispiel (alte Fassung, Jahresfrist bis 29. Februar 2024): ohne Kündigung kein Ende. -/
+example :
+    endeAbs9 ⟨2023, 3, 1⟩ ⟨2023, 10, 1⟩ true false false false = some .keines ∧
+    endeAbs9 ⟨2023, 3, 1⟩ ⟨2023, 10, 1⟩ true false false true = some (.mitAblauf ⟨2024, 2, 29⟩) := by
+  decide
+
+/-- Beide Seiten der Grenze: Läuft die Jahresfrist am 30. Dezember 2026 ab, gilt die alte Fassung (ohne Kündigung kein Ende), läuft
+sie am 31. Dezember ab, sind die Fassungen verschieden und der Fall offen; mit Kündigung ergeben beide dasselbe; ab einem Beginn
+am 31. Dezember 2026 gilt die neue. -/
+theorem stmk_abs9_uebergang :
+    jahresablauf ⟨2025, 12, 31⟩ = ⟨2026, 12, 30⟩ ∧
+    endeAbs9 ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ true false false false = some .keines ∧
+    jahresablauf ⟨2026, 1, 1⟩ = ⟨2026, 12, 31⟩ ∧
+    endeAbs9 ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ true false false false = some .offen ∧
+    endeAbs9 ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ true false false true = some (.mitAblauf ⟨2026, 12, 31⟩) ∧
+    endeAbs9 ⟨2026, 12, 30⟩ ⟨2027, 6, 1⟩ true false false false = some .offen ∧
+    endeAbs9 ⟨2026, 12, 31⟩ ⟨2027, 6, 1⟩ true false false false = some (.mitAblauf ⟨2027, 12, 30⟩) := by
+  decide +kernel
+
+/-- § 24 Abs 9 Satz 1 und 3 (neue Fassung): Für jede Verhinderung ab dem 31. Dezember 2026, die ein Jahr gedauert hat, und jede
+rechtzeitige Verständigung endet das Dienstverhältnis ohne Fortsetzungsvereinbarung mit dem Jahresablauf, ohne dass es auf eine
+Kündigung ankommt. -/
+theorem stmk_neu_ohne_kuendigung (beginn verstaendigung : Datum) (wiederAngetreten gekuendigt : Bool)
+    (h0 : Datum.lt beginn geltungsbeginn = false) (h1 : Datum.lt (jahresablauf beginn) neufassungAbs9 = false)
+    (h2 : Datum.le neufassungAbs9 beginn = true) (hv : verstaendigungRechtzeitig beginn verstaendigung = .ja) :
+    endeAbs9 beginn verstaendigung true false wiederAngetreten gekuendigt
+      = some (.mitAblauf (jahresablauf beginn)) := by
+  simp [endeAbs9, endeAbs9Neu, h0, h1, h2, hv]
+
+/-- Beispiel: Anwendung auf eine Verhinderung seit 1. März 2027 mit Verständigung am 1. Oktober. -/
+example : endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false false = some (.mitAblauf (jahresablauf ⟨2027, 3, 1⟩)) :=
+  stmk_neu_ohne_kuendigung _ _ _ _ (by decide) (by decide) (by decide) (by decide)
+
+/-- Ohne Verständigung: für die neue Fassung offen, davor nicht beantwortet. -/
+example : endeOhneVerstaendigung ⟨2026, 12, 31⟩ = some .offen ∧ endeOhneVerstaendigung ⟨2026, 12, 30⟩ = none := by decide
+
+/-- Beide Seiten (§ 24 Abs 9 Satz 2): Wiederantritt am 10. Jänner 2027. Ein neuer Unfall und eine Verhinderung aus persönlichen
+Gründen zählen nun mit, bis einschließlich 10. Juli; davor zählten nur Krankheit und derselbe Unfall. -/
+theorem stmk_abs9_zusammenrechnung :
+    fortsetzungAbs9 ⟨2027, 7, 10⟩ ⟨2027, 1, 10⟩ .andererUnfall = some true ∧
+    fortsetzungAbs9 ⟨2027, 7, 10⟩ ⟨2027, 1, 10⟩ .persoenlich = some true ∧
+    fortsetzungAbs9 ⟨2027, 7, 11⟩ ⟨2027, 1, 10⟩ .krankheit = some false ∧
+    fortsetzungAbs9 ⟨2026, 12, 31⟩ ⟨2026, 11, 1⟩ .persoenlich = some true ∧
+    fortsetzungAbs9 ⟨2026, 12, 30⟩ ⟨2026, 11, 1⟩ .persoenlich = none ∧
+    fortsetzungAbs9 ⟨2026, 12, 30⟩ ⟨2026, 11, 1⟩ .krankheit = some true ∧
+    fortsetzungAbs9 ⟨2026, 12, 30⟩ ⟨2026, 1, 1⟩ .persoenlich = some false := by
+  decide +kernel
 
 /-- § 24 Abs 9 Satz 4: Ist die Verständigung verspätet, so liegt das Ende drei Monate nach ihr nach dem Ablauf des Jahres (für
 jeden Beginn und jeden Verständigungstag). -/

@@ -1,0 +1,2 @@
+## Bienen
+| Sie wollen im Burgenland mit Bienen wandern und Völker aufstellen. | Bürgermeisterin oder Bürgermeister des Wanderplatzes | Pflicht: schriftlich, vor der Zuwanderung, mit Seuchenbescheinigung und Zustimmung. | Wanderimkerin oder Wanderimker | [§ 11 Bgld. Bienenzuchtgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12000902/LBG12000902.html) · [Modell](AustrianLawLean/BgldBZG/Wanderung.lean) |

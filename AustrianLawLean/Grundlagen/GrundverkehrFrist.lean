@@ -10,10 +10,11 @@ Art 5 EuFrÜb), weil die Landesgesetze dazu schweigen (**Lesart**). Nach dem AVG
 1. März 2013 frei (`Grundlagen.Fristende.werktagAvg`).
 
 **Frühjahr 2020** (COVID-19-Verwaltungsrechtliches Begleitgesetz, `NOR40222502`, `NOR40222503`, `NOR40221452`): § 2 Abs 1
-nimmt die Zeit vom 22. März bis 30. April 2020 aus der Zeit für verfahrenseinleitende Anträge (Z 1) aus und verlängert
-Entscheidungsfristen um sechs Wochen, kürzere um ihre eigene Dauer (Z 2 und Schlusssatz). § 1 Abs 1 unterbricht in
+rechnet die Zeit vom 22. März bis 30. April 2020 nicht in die Zeit für verfahrenseinleitende Anträge (Z 1) und in
+Entscheidungsfristen (Z 2) ein; Entscheidungsfristen verlängert der Schlusssatz außerdem um sechs Wochen, kürzere um ihre
+eigene Dauer. Das Modell zählt bei ihnen beides zusammen (**Lesart**). § 1 Abs 1 unterbricht in
 anhängigen Verfahren laufende Fristen bis zum 30. April 2020; sie beginnen am 1. Mai 2020 neu. Nach § 6 gilt das
-sinngemäß für Verwaltungsgerichte. Die Nichteinrechnung nach Z 1 zählt `AHG.Haftung.covidTage`.
+sinngemäß für Verwaltungsgerichte. Die Nichteinrechnung zählt `AHG.Haftung.covidTage`.
 
 Ob eine Frist des Grundverkehrs ein verfahrenseinleitender Antrag, eine Entscheidungsfrist oder eine Frist in einem
 anhängigen Verfahren ist, entscheidet das Modell nicht: Berührt die Frist den Zeitraum und wäre die Handlung sonst
@@ -60,9 +61,10 @@ def verlaengertAntrag (ereignis ende : Datum) : Datum :=
   Datum.plusTage ende
     (AHG.Haftung.covidTage .zivilrecht (argKalender .offen) true true ereignis.toTag ende.toTag)
 
-/-- § 2 Abs 1 Z 2 und Schlusssatz COVID-19-VwBG: sechs Wochen (42 Tage) später, eine kürzere Frist um ihre eigene Dauer. -/
+/-- § 2 Abs 1 Z 2 und Schlusssatz COVID-19-VwBG: das spätest mögliche Ende. Die Zeit vom 22. März bis 30. April 2020 zählt
+    nicht, dazu kommen sechs Wochen (42 Tage), bei einer kürzeren Frist ihre eigene Dauer. -/
 def verlaengertEntscheidung (ereignis ende : Datum) : Datum :=
-  Datum.plusTage ende (min 42 (ende.toTag - ereignis.toTag))
+  Datum.plusTage (verlaengertAntrag ereignis ende) (min 42 (ende.toTag - ereignis.toTag))
 
 /-- Die spätere zweier Daten. -/
 def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
@@ -127,10 +129,11 @@ example : antragsfrist ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 15⟩ = .
     ∧ antragsfrist ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ ⟨2026, 4, 15⟩ = .nein := by
   decide +kernel
 
-/-- Behördenfrist vom 2. Dezember 2019 bis 2. Juni 2020: bis zum 14. Juli 2020 `offen`, am 15. Juli abgelaufen. -/
+/-- Behördenfrist vom 2. Dezember 2019 bis 2. Juni 2020: bis zum 24. August 2020 (Montag; 40 Tage und sechs Wochen
+    enden am Sonntag davor) `offen`, am 25. August abgelaufen. -/
 example : behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 6, 3⟩ = .offen
-    ∧ behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 7, 14⟩ = .offen
-    ∧ behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 7, 15⟩ = .nein
+    ∧ behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 8, 24⟩ = .offen
+    ∧ behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 8, 25⟩ = .nein
     ∧ behoerdenfrist ⟨2026, 2, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 3⟩ = .nein
     ∧ spaetestesEnde ⟨2026, 6, 29⟩ = ⟨2026, 6, 29⟩ ∧ spaetestesEnde ⟨2024, 6, 29⟩ = ⟨2024, 7, 1⟩ := by
   decide +kernel
@@ -143,15 +146,17 @@ example : antragsfrist ⟨2012, 11, 26⟩ ⟨2012, 12, 24⟩ ⟨2012, 12, 27⟩ 
 /-- Neubeginn nach § 1 Abs 1, wenn er später ist als das nach § 2 verlängerte Ende: bis zu ihm `offen`, danach `nein`. -/
 example : antragsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 3, 31⟩ ⟨2020, 5, 22⟩ ⟨2020, 5, 22⟩ = .offen
     ∧ antragsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 3, 31⟩ ⟨2020, 5, 22⟩ ⟨2020, 5, 25⟩ = .nein
-    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 6, 5⟩ ⟨2020, 6, 5⟩ = .offen
-    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 6, 5⟩ ⟨2020, 6, 8⟩ = .nein := by
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 7, 10⟩ ⟨2020, 7, 10⟩ = .offen
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 7, 10⟩ ⟨2020, 7, 13⟩ = .nein := by
   decide +kernel
 
-/-- Liegt der Neubeginn früher, zählt das nach § 2 verlängerte Ende; eine Entscheidungsfrist von 14 Tagen wird nur um 14 Tage verlängert. -/
+/-- Liegt der Neubeginn früher, zählt das nach § 2 verlängerte Ende; eine Entscheidungsfrist von 14 Tagen wird neben
+    den 40 nicht eingerechneten Tagen nur um 14 Tage verlängert (bis 27. Mai 2020). -/
 example : antragsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 5, 1⟩ ⟨2020, 5, 20⟩ = .offen
-    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 5, 1⟩ ⟨2020, 5, 19⟩ = .offen
-    ∧ behoerdenfrist ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ ⟨2020, 4, 17⟩ = .offen
-    ∧ behoerdenfrist ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ ⟨2020, 4, 20⟩ = .nein := by
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 5, 1⟩ ⟨2020, 6, 29⟩ = .offen
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 5, 1⟩ ⟨2020, 6, 30⟩ = .nein
+    ∧ behoerdenfrist ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ ⟨2020, 5, 27⟩ = .offen
+    ∧ behoerdenfrist ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ ⟨2020, 5, 28⟩ = .nein := by
   decide +kernel
 
 /-- Ränder des Zeitraums: eine Frist, die am 30. April 2020 beginnt oder am 22. März 2020 rechnerisch endet, ist berührt. -/

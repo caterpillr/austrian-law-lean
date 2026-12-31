@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Bestimmte Großereignisse müssen in Österreich mindestens 70 von 100 Personen frei im Fernsehen sehen können.** Das gilt für Ereignisse, die eine Verordnung nennt, wenn ein Sender die ausschließlichen Rechte hat; ein nachweislicher und zumutbarer Versuch zu marktüblichen Bedingungen genügt. Andere Sender dürfen darüber kurz berichten: nur so lange, wie es für die Nachricht nötig ist, und höchstens 90 Sekunden, wenn nichts anderes vereinbart ist (§§ 3 und 5 FernsehExklG).

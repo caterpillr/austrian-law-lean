@@ -75,7 +75,7 @@ EStG (Immobilienertragsteuer, Wertpapiere, Altbestand, Krypto, Kapitalertrag), v
 ## Verwendete Normen
 
 RIS, geltende Fassung am 5. Dezember 2026. Der Wortlaut steht in den importierten Modulen:
-GrEStG § 4 (`NOR40273537`), § 7 (`NOR40273540`); GGG Tarifpost 9 lit b (`NOR40280379`), § 26
+GrEStG § 4 (`NOR40273537`), § 7 (`NOR40273538`); GGG Tarifpost 9 lit b (`NOR40280379`), § 26
 (`NOR40232522`), § 26a (`NOR40243698`); GrStG § 19 (siehe `GrStG/Steuer`); BWAG §§ 1 bis 5
 (`NOR12043599`, `NOR12043600`, `NOR40013786`, `NOR40013787`, `NOR12043601`); StiftEG § 1
 (`NOR40195859`), § 2 (`NOR40269910`); ErbStG § 1 (`NOR40088538`), § 34 (`NOR40105860`); BewG § 1
@@ -258,7 +258,7 @@ theorem luecken :
       (depotVerkaufen .forderungswertpapier ⟨2005, 6, 1⟩ ⟨2026, 11, 20⟩ false 1500000 1000000)
       = some none ∧
     betragVon .immobilienertragsteuer
-      (verkaufen { privat := false, erloes := 1, anschaffungskosten := 1,
+      (verkaufen { privat := false, verkaufNach2026 := false, erloes := 1, anschaffungskosten := 1,
                    hauptwohnsitz :=
                      { eigenheimOderWohnung := false, durchgehendSeitAnschaffung := false,
                        monateSeitAnschaffung := 0, laengsterDurchgehenderInLetzten10Jahren := 0,

@@ -25,32 +25,35 @@ KOPF = f"| Wofür | {JAHRE[0]} | {JAHRE[1]} | Quelle und Modell |"
 # Je Tabelle die Definitionen des Moduls in Seitenreihenfolge.
 TABELLEN = [
     ["geringfuegigkeit", "hoechstbeitragsgrundlage", "rezeptgebuehr", "wochengeldSelbstversichert", "selbstversicherung",
-     "serviceEntgelt", "teilzeitStellen",
-     "dienstgeberFreibetrag"],
-    ["familienbeihilfe", "behinderungszuschlag", "kinderabsetzbetrag", "schulstartgeld", "mehrkindzuschlag", "kinderbetreuungsgeldKonto",
+     "serviceEntgelt", "zuverdienstSchutzfrist", "teilzeitStellen",
+     "dienstgeberFreibetrag", "selbstbehaltBehelfe", "rehaZuzahlung", "kovgZuschuss", "essensgutschein", "betriebsveranstaltung", "grundwehrdienst"],
+    ["familienbeihilfe", "behinderungszuschlag", "kinderabsetzbetrag", "familienbeihilfeEinkommensgrenze", "schulstartgeld", "mehrkindzuschlag", "kinderbetreuungsgeldKonto",
      "kinderbetreuungsgeldEinkommen", "familienzeitbonus", "schulbeihilfe", "heimbeihilfe", "freifahrtEigenanteil",
      "schulfahrtbeihilfe", "lehrlingsfahrten", "studienbeitrag"],
-    ["richtsatzAlleinstehend", "richtsatzPaar", "richtsatzKind", "pflegegeldStufe1", "pflegegeldStufe2", "pflegegeldStufe3",
+    ["richtsatzAlleinstehend", "richtsatzPaar", "richtsatzKind", "anteilspensionFrei", "pflegegeldStufe1", "pflegegeldStufe2", "pflegegeldStufe3",
      "pflegegeldStufe4", "pflegegeldStufe5", "pflegegeldStufe6", "pflegegeldStufe7", "angehoerigenbonus",
      "heimgeldSalzburg"],
     ["tarifgrenze1", "tarifgrenze2", "tarifgrenze3", "tarifgrenze4", "tarifgrenze5", "verkehrsabsetzbetrag", "pensionistenabsetzbetrag",
      "alleinverdiener",
      "pendlereuro", "familienbonus", "kinderzuschlag"],
+    [],  # Selbständige und kleine Betriebe: nur Beitragszeilen (verify/beitraege/betraege/UGB.json)
     ["existenzminimumMitSonderzahlung", "existenzminimumOhneSonderzahlung", "unterhaltsZuschlag", "hoechstberechnungsgrundlage"],
     ["vignettePkwJahr", "vignetteMotorradJahr", "vignettePkwZehnTage", "vignettePkwEinTag", "zulassungKostenersatz", "importEintragung", "auslaufmodellAusnahme", "reisepass", "personalausweis",
-     "orfBeitrag", "fuehrerscheinGutachten", "verkehrspsychologie", "fuehrerscheinPruefung", "fuehrerscheinVerlaengerung", "verkehrscoaching"],
+     "orfBeitrag", "telefonzuschuss", "fuehrerscheinGutachten", "verkehrspsychologie", "fuehrerscheinPruefung", "fuehrerscheinVerlaengerung", "verkehrscoaching"],
+    ["zwangsgeld"],
 ]
 
 SOLL_ZEILEN: list[str] = [
-    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "56da1c3c68", "82d2954963", "081b384625", "aa08940b8b",
-    "208b4016ff", "08b3e626b1", "11895ea0bd", "b0f9d57c7c", "66463fb9f9", "58874b375d", "7518034072", "2a17896203", "f2bd98b539", "2190601534",
-    "fda805ecfd", "3e0b5b241b", "236cb3f080", "351d81e15f", "60ae71b3fa", "be5d00d681", "44922f5790", "f55d95d4e0", "59da10bed0", "5ce01a88aa",
-    "e355d6d2e4", "fcc89771ba", "7e062471cb", "100473f9b2", "ab95f29713", "c8ea1597ee", "166ceeaf1b", "8448d81f9f", "569dbb1e67", "0da7ad642f",
-    "c68693f0b3", "9ed5929fb7", "622fe324f9", "85feac046b", "aeffd2366d", "48a16c3e27", "556ebdca12", "c643181e84", "e5dc9496d8", "bb2e527de3",
-    "fa01f5c090", "d431dbdb78", "3a128b30c4", "194ef71b08", "3be162cc9c", "3f9c3e253a", "d2b0749754", "a76a53210f", "eb09d4f20f", "af2093303b", "0e88b805e2", "a9c62428af",
-    "44224c8151", "0ebba49d96",
+    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "526bc904bb", "56da1c3c68", "82d2954963", "b4fbe4913a",
+    "ba9519c44c", "6320d9b826", "aaaef73623", "7056726383", "aa6d92fa35", "081b384625", "aa08940b8b", "208b4016ff", "c3cf9e8ae4", "08b3e626b1",
+    "11895ea0bd", "b0f9d57c7c", "66463fb9f9", "58874b375d", "7518034072", "2a17896203", "f2bd98b539", "2190601534", "fda805ecfd", "3e0b5b241b",
+    "236cb3f080", "351d81e15f", "60ae71b3fa", "31e0e83a02", "be5d00d681", "44922f5790", "f55d95d4e0", "59da10bed0", "5ce01a88aa", "e355d6d2e4",
+    "fcc89771ba", "7e062471cb", "100473f9b2", "ab95f29713", "c8ea1597ee", "166ceeaf1b", "8448d81f9f", "569dbb1e67", "0da7ad642f", "c68693f0b3",
+    "9ed5929fb7", "622fe324f9", "85feac046b", "aeffd2366d", "48a16c3e27", "556ebdca12", "c643181e84", "e5dc9496d8", "672463859c", "633e425a49",
+    "d0563c9adf", "9cded0eae3", "194ef71b08", "3be162cc9c", "3f9c3e253a", "5aee6ebeb8", "9be4dec626", "eb09d4f20f", "4d103fb2c3", "af2093303b",
+    "0e88b805e2", "a9c62428af", "44224c8151", "0ebba49d96", "4c033f1489",
 ]
-SOLL_REST = "b0146a55f6"
+SOLL_REST = "817dd13797"
 
 fehler: list[str] = []
 

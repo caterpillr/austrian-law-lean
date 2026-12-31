@@ -1,20 +1,28 @@
 /-!
 # Kostenerstattung bei Wahlärzten (§ 131 ASVG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Abfrage am 5. Dezember 2026; mit `--datum
-2027-07-01` derselbe Text). Allgemeines Sozialversicherungsgesetz (ASVG, Gesetzesnummer
-10008147) § 131 (`NOR40211065`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 131 (`NOR40211065`), § 718 (`NOR40276454`).
+Vorfassungen: § 131 (`NOR40196106`, Stand 31. Dezember 2019, historisch).
+Die Zitate der Absätze 2 bis 6 wurden am 4. Dezember 2026 abgerufen (mit `--datum 2027-07-01` derselbe Text).
+
+**Welcher Wortlaut von Abs 1 gilt:** Das RIS führt im Paragraphen die Neufassung des Abs 1 (`NOR40211065`). Nach § 718 Abs 4 tritt sie
+erst zu dem Zeitpunkt in Kraft, den eine Verordnung festsetzt. Eine solche Verordnung wurde nicht gefunden (RIS, Bundesgesetzblatt
+authentisch, Suchwort ‚§ 718 Abs. 4‘, 30. Dezember 2026; kein Beweis, dass es keine gibt). Das Modell rechnet deshalb mit dem Wortlaut
+davor (`NOR40196106`). Die Absätze 2 bis 6 sind in beiden Fassungen gleich gelesen.
 
 Zitate:
-* **§ 131 Abs 1 Satz 1 ASVG:** „Nimmt der/die Anspruchsberechtigte nicht die Vertragspartner (§ 338),
-  die eigenen Einrichtungen oder Vertragseinrichtungen des Versicherungsträgers zur Erbringung der
-  Sachleistungen der Krankenbehandlung (ärztliche Hilfe, Heilmittel, Heilbehelfe) in Anspruch, so
-  gebührt ihm der Ersatz der Kosten dieser Krankenbehandlung im Ausmaß von 80% des Betrages, der
-  bei Inanspruchnahme der entsprechenden Vertragspartner des Versicherungsträgers von diesem
-  aufzuwenden gewesen wäre.“
-* **§ 131 Abs 1 Satz 2 ASVG:** „Abweichend davon ist zur Gewährleistung einer bundesweit einheitlichen
-  Kostenerstattung bei ärztlicher Hilfe in der Satzung die Höhe der Kostenerstattung unter
-  Bedachtnahme auf die in den Honorarordnungen festgelegten Grundvergütungen und Zuschläge
+* **§ 131 Abs 1 Satz 1 ASVG** (geltender Wortlaut, Stand 31. Dezember 2019): „Nimmt der Anspruchsberechtigte nicht die Vertragspartner
+  (§ 338) oder die eigenen Einrichtungen (Vertragseinrichtungen) des Versicherungsträgers zur Erbringung der Sachleistungen der
+  Krankenbehandlung (ärztliche Hilfe, Heilmittel, Heilbehelfe) in Anspruch, so gebührt ihm der Ersatz der Kosten dieser
+  Krankenbehandlung im Ausmaß von 80 vH des Betrages, der bei Inanspruchnahme der entsprechenden Vertragspartner des
+  Versicherungsträgers von diesem aufzuwenden gewesen wäre.“
+* **§ 131 Abs 1 Satz 2 ASVG** (geltender Wortlaut, Stand 31. Dezember 2019): „Wird die Vergütung für die Tätigkeit des entsprechenden
+  Vertragspartners nicht nach den erbrachten Einzelleistungen oder nicht nach Fallpauschalen, wenn diese einer erbrachten
+  Einzelleistung gleichkommen, bestimmt, so hat die Satzung des Versicherungsträgers Pauschbeträge für die Kostenerstattung
+  festzusetzen.“
+* **Aufgeschobene Fassung** (§ 131 Abs 1 Satz 2 in `NOR40211065`, nicht in Kraft, solange keine Verordnung nach § 718 Abs 4 vorliegt):
+  „Abweichend davon ist zur Gewährleistung einer bundesweit einheitlichen Kostenerstattung bei ärztlicher Hilfe in der Satzung die
+  Höhe der Kostenerstattung unter Bedachtnahme auf die in den Honorarordnungen festgelegten Grundvergütungen und Zuschläge
   festzusetzen.“
 * **§ 131 Abs 3 Satz 1 und 2 ASVG** (gekürzt): „Bei im Inland eingetretenen Unfällen, plötzlichen
   Erkrankungen und ähnlichen Ereignissen kann die/der nächsterreichbare Ärztin/Arzt, […] in Anspruch
@@ -102,13 +110,9 @@ Abs 1) verweist für Kostenzuschüsse bei Wahlärzten auf § 88 Abs 1 BSVG; dess
   Mehrhonorar über der Erstattung geht voll zu Lasten des Versicherten. Der Versicherte trägt mindestens 20
   Prozent des Tarifs selbst, wenn das Honorar mindestens den Tarif erreicht (`selbstbehalt_ab_tarif`). Bei
   Honorar 30 Euro und Tarif 60 Euro gibt es nicht 48, sondern 30 Euro.
-* **Ärztliche Hilfe: Höhe durch die Satzung (Abs 1 Satz 2):** Für ärztliche Hilfe ist „abweichend
-  davon“ die Höhe in der Satzung „unter Bedachtnahme auf die in den Honorarordnungen festgelegten
-  Grundvergütungen und Zuschläge festzusetzen“. Die 80 Prozent des Satzes 1 gelten gesetzlich also
-  unmittelbar für Heilmittel und Heilbehelfe; für den Wahlarzt rechnet das Modell mit 80 Prozent als
-  Regelhöhe der gelesenen Satzungen (Mustersatzung 2016, Satzung der Wiener Gebietskrankenkasse 2016,
-  siehe oben; die Satzungen der anderen Kassen nicht gelesen). Ebenso steht Satz 3 (Pauschbeträge, wenn der
-  Vertragspartner nicht nach Einzelleistungen vergütet wird) nicht im Modell.
+* **80 Prozent auch für ärztliche Hilfe:** Nach dem geltenden Wortlaut (Satz 1) gelten die 80 Prozent für ärztliche Hilfe, Heilmittel
+  und Heilbehelfe. Die aufgeschobene Fassung überließe die Höhe bei ärztlicher Hilfe der Satzung. Satz 2 der geltenden Fassung
+  (Pauschbeträge, wenn der Vertragspartner nicht nach Einzelleistungen vergütet wird) steht nicht im Modell.
 * **Notfall und Satzung (`notfall_nach_satzung`):** Bei Notfall bemisst sich der Ersatz nach der
   Satzung (Abs 3); das Modell gibt keinen Betrag an (`erstattungNachSatzung`), denn die Satzung ist
   nicht Teil des Modells.
@@ -119,8 +123,8 @@ Abs 1) verweist für Kostenzuschüsse bei Wahlärzten auf § 88 Abs 1 BSVG; dess
   (Abs 6). Das Modell erlaubt daher die Prozente nur zwischen 80 und 100, und über 80 nur bei
   Versorgungslücke.
 
-**Annahmen:** Beträge in Cent; die Erstattung wird auf ganze Cent abgerundet. Beim Wahlarzt gilt für
-ärztliche Hilfe der Satz von 80 Prozent mit der Deckelung durch das tatsächliche Honorar als Regelhöhe der
+**Annahmen:** Beträge in Cent; die Erstattung wird auf ganze Cent abgerundet. Der Satz von 80 Prozent folgt aus Satz 1 des
+geltenden Wortlauts; die Deckelung durch das tatsächliche Honorar ist die Regelhöhe der
 gelesenen Satzungen (siehe Satzungen); die Satzung der jeweiligen Kasse kann abweichen. Zusätzlich gelesen
 (6. 12. 2026, RIS-Amtliche Verlautbarungen): Satzung der SVS, Fassung avsv Nr. 47/2020 (Anlage 1:
 „Auf die in Vorlage gebrachten saldierten Honorarnoten über geleistete ärztliche Hilfe werden Kostenersätze unter
@@ -138,8 +142,8 @@ vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).
 
 ## Nicht modelliert
 
-* Die Satzungsbeträge der Kassen im Einzelnen (Abs 1 Satz 2, Pauschbeträge; Notfall nach Abs 3), die
-  Honorarordnungen, Reisekosten (Abs 3 Satz 3), Verfahren und Krankenordnung (Abs 2), Kosten bei
+* Die Satzungsbeträge der Kassen im Einzelnen (Abs 1, Pauschbeträge; Notfall nach Abs 3), die
+  Honorarordnungen, Reisekosten (Abs 3 Satz 3), Verfahren (Abs 2 Satz 1), Inhalt der Krankenordnung, Kosten bei
   Auslandsbehandlung und Sachleistungsaushilfe, Genehmigungspflicht und Regelungen für Heilmittel
   und Heilbehelfe im Einzelnen, Antragsfrist und Verjährung.
 * Die Deckelung mit dem Honorar gilt laut Satzung „im Kalendervierteljahr“ für die Summe der
@@ -148,6 +152,15 @@ vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).
 * Die Zusatzversicherung (privat) und die Anrechnung auf die Rezeptgebühr.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht zugeordnete Stellen
+
+* @nicht-modelliert 10008147/p131/abs1/satz2: Aufgeschobene Fassung nach § 718 Abs 4 (keine Verordnung gefunden); gilt noch nicht.
+* @nicht-modelliert 10008147/p131/abs4: Keine Erstattung von Bergungs- und Talbeförderungskosten bei Sport und Touristik; Kostenarten führt das Modell nicht.
+* @nicht-modelliert 10008147/p131/abs1/satz3: In der geltenden Fassung Satz 2: Pauschbeträge der Satzung bei pauschaler Vergütung der Vertragspartner; Höhe in der Satzung.
+* @nicht-modelliert 10008147/p131/abs2/satz1: Verfahrensbestimmungen der Satzung zur Feststellung des Versicherungsfalls.
+* @nicht-modelliert 10008147/p131/abs3/satz3: Reisekosten im Notfall nach Maßgabe der Satzung (kann).
+* @nicht-modelliert 10008147/p131/abs3/satz4: Obliegenheit, für die weitere Behandlung bald einen Vertragspartner heranzuziehen; keine bezifferte Rechtsfolge.
 -/
 
 -- Modultabelle: § 131 ASVG, OGH RS0113972 | `selbstbehalt_mindestens_20_prozent`, `prozent_nur_mit_luecke`
@@ -178,12 +191,37 @@ inductive Ergebnis where
   | keineErstattung
   deriving DecidableEq, Repr
 
+/-- Ergebnis der Vermutung des § 131 Abs 6 Satz 2. -/
+inductive Regelfall where
+  | imRegelfallGesichert
+  | offen
+  deriving DecidableEq, Repr
+
 /-- Der Prozentsatz der Erstattung: 80 (Abs 1); die Satzung kann ihn bei nicht gesicherter
     flächendeckender Versorgung bis 100 erhöhen (Abs 6). `satzungProzent` ist der von der Satzung
     gewählte Satz, er wird nur berücksichtigt, wenn eine Versorgungslücke besteht und er zwischen
-    80 und 100 liegt. -/
+    80 und 100 liegt.
+    @key 10008147/p131/abs6/satz1 -/
 def prozent (versorgungsluecke : Bool) (satzungProzent : Nat) : Nat :=
   if versorgungsluecke && 80 ≤ satzungProzent && satzungProzent ≤ 100 then satzungProzent else 80
+
+/-- § 131 Abs 6 Satz 2: Ob die flächendeckende Versorgung im Regelfall gesichert ist. Mit Gesamtverträgen ist sie es im Regelfall
+    (Ausnahmen bleiben möglich), ohne sie sagt der Satz nichts.
+    @key 10008147/p131/abs6/satz2 -/
+def versorgungNachRegelfall (gesamtvertraege : Bool) : Regelfall :=
+  if gesamtvertraege then .imRegelfallGesichert else .offen
+
+/-- § 131 Abs 2 Satz 2: Die Krankenordnung kann die Erstattung ausschließen, wenn im selben Versicherungsfall auch ein
+    Vertragspartner oder eine eigene Einrichtung in Anspruch genommen wird. `true` heißt: ausgeschlossen.
+    @key 10008147/p131/abs2/satz2 -/
+def ausgeschlossenDurchKrankenordnung (krankenordnungSchliesstAus vertragspartnerImSelbenFall : Bool) : Bool :=
+  krankenordnungSchliesstAus && vertragspartnerImSelbenFall
+
+/-- Der Ausschluss braucht beides; eine Vermutung aus Gesamtverträgen allein beweist die Ausnahme nicht. -/
+theorem asvg_ausschluss_krankenordnung_beides (k v : Bool) :
+    (ausgeschlossenDurchKrankenordnung k v = true ↔ k = true ∧ v = true) ∧
+    versorgungNachRegelfall true = .imRegelfallGesichert ∧ versorgungNachRegelfall false = .offen := by
+  cases k <;> cases v <;> decide
 
 /-- Erstattung in Cent bei Tarif `tarif` der Vertragspartner und `p` Prozent (§ 131 Abs 1),
     abgerundet. -/
@@ -192,7 +230,11 @@ def erstattungBetrag (tarif p : Nat) : Nat := tarif * p / 100
 /-- Ergebnis der Krankenbehandlung: Sachleistung bei Vertragspartner; beim Wahlarzt 80 bis 100
     Prozent des Tarifs (Abs 1 und 6), aber höchstens das tatsächlich bezahlte Honorar `honorar` (Deckelung
     nach der Mustersatzung 2016 § 23 Abs 1 und anderen Satzungen, siehe Dateikopf) und nur, wenn der Arzt nach
-    Abs 5 berechtigt ist; bei Notfall der Ersatz nach der Satzung (Abs 3). -/
+    Abs 5 berechtigt ist; bei Notfall der Ersatz nach der Satzung (Abs 3).
+    @key 10008147/p131/abs1/satz1
+    @key 10008147/p131/abs3/satz1
+    @key 10008147/p131/abs3/satz2
+    @key 10008147/p131/abs5 -/
 def erstattung (a : Inanspruchnahme) (arztBerechtigt versorgungsluecke : Bool)
     (satzungProzent tarif honorar : Nat) : Ergebnis :=
   match a with

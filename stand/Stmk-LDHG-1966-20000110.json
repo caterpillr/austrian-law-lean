@@ -1,0 +1,68 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000110",
+  "indizes": [
+    "2600 Lehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40028708",
+      "hash": "sha256:a95ec0950da5959774dbb907d7de55d611a42ad138ffce62932f10a6ce774f42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean",
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40017079",
+      "hash": "sha256:d8cb7d27fab248ff43b6e6b62bf963abcc85f7fa25a24d80194229cd55162522",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40028712",
+      "hash": "sha256:597aa44c3d6af974a8af0b5ab852ee05aeff85d68e9e6695f1f9f7d5c32605fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean",
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40013398",
+      "hash": "sha256:2d0154d5c6fbca929aa703c6af84f4b46296f6ca8d1eb7b2949bb4f784f761d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean",
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

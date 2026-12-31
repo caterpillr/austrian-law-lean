@@ -1,0 +1,3 @@
+## Gericht
+| Exekution: Beschwerde, wenn beim Vollzug etwas falsch läuft, etwa eine unpfändbare Sache gepfändet wird | 14 Tage | Kenntnis vom Vollzug | nächster Werktag, der 24.12. zählt | Die Beschwerde ist zu spät; die Einstellung kann noch beantragt werden | [§ 68 EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233586/NOR40233586.html) · [Modell](AustrianLawLean/EO/Rekurs65.lean) |
+| Gepfändetes Konto: Freigabe beantragen, bevor die Bank zahlt | 14 Tage | Zustellung des Überweisungsbeschlusses an die Bank | rückt nicht | Die Bank darf an den Gläubiger zahlen | [§ 292i EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233796/NOR40233796.html) · [Modell](AustrianLawLean/EO/Kontenschutz292i.lean) |

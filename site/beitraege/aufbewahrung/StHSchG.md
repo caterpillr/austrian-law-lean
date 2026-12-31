@@ -1,0 +1,2 @@
+## Unternehmen, Vermietung, Vereine
+| Hinweisgeber-Meldestelle in der Steiermark (Landesgesetz): personenbezogene Daten aus Hinweisen | 30 Jahre aufheben, länger, solange Verfahren oder der Schutz betroffener Personen es verlangen; danach löschen | letzte Verarbeitung oder Übermittlung | Pflicht | [§ 21 StHSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029397/LST40029397.html) · [Modell](AustrianLawLean/StmkHSchG/Hinweisgeber.lean) |

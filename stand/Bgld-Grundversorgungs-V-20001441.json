@@ -1,0 +1,37 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001441",
+  "indizes": [
+    "9240 Betreuung, Grundversorgung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. Grundversorgungs-V",
+      "gesetzesnummer": "20001441",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40026081",
+      "hash": "sha256:737e1a3786a54669b731d77e02c9af137f73f890134ad3dcc8d90819e3916855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgungsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. Grundversorgungs-V",
+      "gesetzesnummer": "20001441",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026082",
+      "hash": "sha256:43f5ffb1bbd34d79c306b9e91f68217edc58c562cb29686ec0b0cf9966f51dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgungsverordnung.lean"
+      ]
+    }
+  ]
+}

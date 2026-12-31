@@ -7,6 +7,10 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 2: LSB40029650. (Querschn
 Bestimmungen sind in `stand.json` als `offen` vermerkt; § 3 und § 4 wurden abgefragt und enthalten
 für diese Vorhaben nichts.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 2 Abs 1 Sbg BauPolG: „Soweit sich aus den Abs 2 und 3 nicht anderes ergibt, bedürfen folgende
 Maßnahmen unbeschadet der nach anderen Rechtsvorschriften erforderlichen behördlichen Bewilligungen udgl
 einer Bewilligung der Baubehörde: 1. die Errichtung von oberirdischen und unterirdischen Bauten
@@ -47,7 +51,7 @@ Rechtsprechung übernommen.
 * **Gartenhaus (`gartenhaus_randfaelle`):** Frei ist eine eingeschoßige Nebenanlage zu einem Wohnbau
   im Bauland nur, wenn zugleich die überdachte Fläche höchstens 12 m², die Seitenlänge höchstens 4 m und
   der höchste Punkt höchstens 2,5 m beträgt und die Freistellung für diesen Wohnbau noch nicht genutzt
-  ist. Jede der vier Bedingungen kippt das Ergebnis allein auf „Baubewilligung“
+  ist; außerdem darf sie nur ein Geschoß haben (`gartenhaus_eingeschossig`). Jede der vier Bedingungen kippt das Ergebnis allein auf „Baubewilligung“
   (`gartenhaus_frei_nur_wenn`).
 * **Schutzgebiet bei Photovoltaik (`pv_schutzgebiet_freistehend`):** Im Schutzgebiet nach dem
   Altstadterhaltungsgesetz und in Ortsbildschutzgebieten gilt die Freistellung für Solaranlagen nicht;
@@ -62,9 +66,9 @@ Rechtsprechung übernommen.
 * Schwimmbecken und Carport: Das Gesetz nennt sie nicht ausdrücklich; ob sie „Bauten“ nach § 2 Abs 1
   Z 1 sind oder unter die Nebenanlagen fallen (Garagen sind ausgenommen), ist offen. Antwort `none`.
 * Solaranlagen: Das Modell liest „Solaranlagen“ als Photovoltaik- und Solarthermieanlagen; die
-  Begriffsbestimmung wurde nicht abgefragt (Annahme). Modelliert ist nur die dachparallele Anbringung
-  (Abs 4 Z 1 lit b, höchstens 30 cm); alle anderen Fälle (eingefügt, Flachdach, Balkon, freistehend mit
-  45-Grad-Linie und 200 m², Kennzeichnung im Flächenwidmungsplan, Erhaltungsgebot) ergeben `none`.
+  Begriffsbestimmung wurde nicht abgefragt (Annahme). Modelliert ist die Anbringung an Bauten (Abs 4 Z 1
+  lit a bis d, `pv_flachdach_randfaelle`); freistehende Anlagen mit 45-Grad-Linie und 200 m², die
+  Kennzeichnung im Flächenwidmungsplan und das Erhaltungsgebot ergeben `none` oder fehlen.
 * Gartenhaus außerhalb des Baulands (Abs 2 Z 1 „oder auf Grundstücken, für die eine gleiche Verwendung
   im Einzelfall zulässig ist“) und Nebenanlagen im Zubehör-Wohnungseigentum (lit c).
 * Die Befreiung des § 2 Abs 3 Z 4 (Anlagen nach dem Landeselektrizitätsgesetz mit Sonderfläche) gilt
@@ -84,7 +88,7 @@ open Grundlagen.Bauen
 /-- § 2 Abs 2 Z 1: eingeschoßige Nebenanlage im Bauland bis 12 m² überdachter Fläche, 4 m Seitenlänge
     und 2,5 m höchstem Punkt, wenn die Freistellung für den Wohnbau noch nicht genutzt wurde. -/
 def nebenanlageFrei (flaeche hoehe seite : Nat) (l : Lage) : Bool :=
-  l.widmung.istBauland && flaeche ≤ qm 12 && seite ≤ meter 4 && hoehe ≤ 250 &&
+  l.widmung.istBauland && l.eingeschossig && flaeche ≤ qm 12 && seite ≤ meter 4 && hoehe ≤ 250 &&
     !l.erleichterungSchonGenutzt
 
 /-- § 2 Abs 2 Z 24: Einfriedung gegen öffentliche Verkehrsflächen im Bauland, Sockel höchstens 0,8 m,
@@ -93,6 +97,14 @@ def nebenanlageFrei (flaeche hoehe seite : Nat) (l : Lage) : Bool :=
     und darf auch gemauert sein. -/
 def einfriedungOeffentlichFrei (hoehe sockel : Nat) (mauerartig : Bool) (l : Lage) : Bool :=
   l.widmung.istBauland && sockel ≤ 80 && hoehe ≤ 150 && !(mauerartig && 80 < hoehe)
+
+/-- § 2 Abs 4 Z 1: Anlagen auf oder an Bauten. lit a in die Fläche eingefügt; lit b auf geneigten Dächern
+    und lit d an Wänden, Balkongeländern oder Brüstungen höchstens 30 cm entfernt (`dachparallel`, außerhalb
+    des Flachdachs); lit c auf Flachdächern mindestens 1 m vom aufgehenden Mauerwerk zurückversetzt und
+    höchstens 1 m hoch. Dass lit d auch die Hauswand erfasst, ist eine Lesart. -/
+def solarFrei (p : Photovoltaik) (l : Lage) : Bool :=
+  l.eingefuegt ||
+    (if l.aufFlachdach then decide (100 ≤ l.mauerabstand) && decide (p.hoehe ≤ 100) else p.dachparallel)
 
 /-- Was verlangt das Salzburger Baupolizeigesetz 1997? `none`: nicht modelliert (etwa die Einfriedung gegen öffentliche
     Verkehrsflächen außerhalb des Baulands: Abs 2 Z 24 kennt dort Grundstücke mit gleicher Verwendung im
@@ -105,7 +117,7 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   | .schwimmbecken .. => none
   | .photovoltaik p =>
       if p.aufBauwerk then
-        (if !l.schutzzone && p.dachparallel then some .frei else none)
+        (if !l.schutzzone && solarFrei p l then some .frei else none)
       else (if l.schutzzone then some .bewilligung else none)
   | .carport .. => none
   | .einfriedung h sockel m =>
@@ -130,16 +142,16 @@ theorem gartenhaus_randfaelle :
     12 m², 4 m Seitenlänge, 2,5 m Höhe, Freistellung noch nicht genutzt). -/
 theorem gartenhaus_frei_nur_wenn (f h s : Nat) (d : Bool) (l : Lage)
     (hv : verfahren (.gartenhaus f h s d) l = some .frei) :
-    l.widmung.istBauland = true ∧ f ≤ qm 12 ∧ s ≤ meter 4 ∧ h ≤ 250 ∧
+    l.widmung.istBauland = true ∧ l.eingeschossig = true ∧ f ≤ qm 12 ∧ s ≤ meter 4 ∧ h ≤ 250 ∧
       l.erleichterungSchonGenutzt = false := by
   simp only [verfahren, nebenanlageFrei] at hv
   by_cases hb : (!l.widmung.istBauland) = true
   · simp [hb] at hv
-  · by_cases hn : (l.widmung.istBauland && decide (f ≤ qm 12) && decide (s ≤ meter 4) &&
+  · by_cases hn : (l.widmung.istBauland && l.eingeschossig && decide (f ≤ qm 12) && decide (s ≤ meter 4) &&
         decide (h ≤ 250) && !l.erleichterungSchonGenutzt) = true
     · simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hn
-      obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hn
-      exact ⟨h1, h2, h3, h4, h5⟩
+      obtain ⟨⟨⟨⟨⟨h1, h0⟩, h2⟩, h3⟩, h4⟩, h5⟩ := hn
+      exact ⟨h1, h0, h2, h3, h4, h5⟩
     · simp [hb, hn] at hv
 
 /-- Photovoltaik im Schutzgebiet: freistehend bewilligungspflichtig, auf einem Bauwerk `none` (die
@@ -153,6 +165,27 @@ theorem pv_schutzgebiet_freistehend :
     verfahren (.photovoltaik ⟨kilowatt 5, true, 100, true⟩) Lage.hausgarten = some .frei ∧
     verfahren (.photovoltaik ⟨kilowatt 5, true, 100, false⟩) Lage.hausgarten = none ∧
     verfahren (.photovoltaik ⟨kilowatt 5, false, 200, false⟩) Lage.hausgarten = none := by
+  decide
+
+/-- Flachdach (§ 2 Abs 4 Z 1 lit c): eine parallel aufliegende Anlage am Rand ist nicht frei; 1 m zurück
+    und 1 m hoch ist frei, 99 cm Abstand oder 1,01 m Höhe nicht; eingefügt ist auch dort frei. -/
+theorem pv_flachdach_randfaelle :
+    verfahren (.photovoltaik ⟨kilowatt 5, true, 30, true⟩)
+      { Lage.hausgarten with aufFlachdach := true, mauerabstand := 0 } = none ∧
+    verfahren (.photovoltaik ⟨kilowatt 5, true, 100, false⟩)
+      { Lage.hausgarten with aufFlachdach := true, mauerabstand := 100 } = some .frei ∧
+    verfahren (.photovoltaik ⟨kilowatt 5, true, 100, false⟩)
+      { Lage.hausgarten with aufFlachdach := true, mauerabstand := 99 } = none ∧
+    verfahren (.photovoltaik ⟨kilowatt 5, true, 101, false⟩)
+      { Lage.hausgarten with aufFlachdach := true, mauerabstand := 100 } = none ∧
+    verfahren (.photovoltaik ⟨kilowatt 5, true, 101, false⟩)
+      { Lage.hausgarten with aufFlachdach := true, eingefuegt := true } = some .frei := by
+  decide
+
+/-- Ein Gartenhaus mit Keller oder Obergeschoß ist keine eingeschoßige Nebenanlage. -/
+theorem gartenhaus_eingeschossig :
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with eingeschossig := false }
+      = some .bewilligung := by
   decide
 
 /-- Randfälle bei Einfriedungen gegen öffentliche Verkehrsflächen (Sockel 0,8 m): 1,5 m ohne Mauer
@@ -180,5 +213,11 @@ theorem einfriedung_randfaelle :
 theorem pool_carport_nicht_modelliert (a b c d : Nat) (l : Lage) (f h : Nat) :
     verfahren (.schwimmbecken a b c d) l = none ∧ verfahren (.carport f h) l = none := by
   simp [verfahren]
+
+/-- Randfälle beim Sockel an der Verkehrsfläche: 80 cm frei, 81 cm bewilligungspflichtig. -/
+theorem einfriedung_strassensockel_randfaelle :
+    verfahren (.einfriedung 150 80 false) { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .frei ∧
+    verfahren (.einfriedung 150 81 false) { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .bewilligung := by
+  decide
 
 end AustrianLawLean.SbgBauPolG

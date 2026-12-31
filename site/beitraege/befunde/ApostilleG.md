@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Österreich: Urkunden für das Ausland.** Der Präsident des Handelsgerichts Wien stellt keine Apostillen aus; für Urkunden dieses Gerichts ist der Präsident eines anderen Gerichtshofs zuständig, in dessen Sprengel sie ausgestellt wurden. Eine österreichische Vertretungsbehörde kann die Kopie einer in Österreich errichteten Urkunde nur dann als mit dem Original übereinstimmend bestätigen, wenn die Bestätigung in ihrem Amtsbereich verwendet werden soll; für Österreich gibt es die bestätigte elektronische Kopie.

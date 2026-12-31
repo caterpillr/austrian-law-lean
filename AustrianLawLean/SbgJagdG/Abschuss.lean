@@ -8,6 +8,9 @@ Dokumentnummern: § 5 (`LSB12008330`), § 54 (`LSB40029473`), § 56 (`LSB4000407
 § 62 (`LSB12010643`), § 63 (`LSB40019253`), § 64 (`LSB40030151`, in Kraft bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40032150`),
 § 158 (`LSB40028148`), § 159 (`LSB40016941`).
 
+LGBl. Nr. 131/2026: die neue Fassung des § 64 Abs 1a (Jährlinge) ist die unten genannte ab 1. Jänner 2027; § 147 Abs 2
+(Beurteilungskommission) und § 164 Abs 7 (Inkrafttreten) ändern kein Ergebnis dieses Moduls.
+
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 5 (Auszug):** „Das Jagdjahr entspricht dem Kalenderjahr.“
 * **§ 54 Abs 1 (Auszug):** „Während der Schonzeiten (einschließlich der Anfangs- und Schlußtage) dürfen diese Wildarten außer in den

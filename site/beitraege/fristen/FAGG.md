@@ -1,0 +1,2 @@
+## Kauf und Vertrag
+| Ware nach dem Rücktritt vom Online- oder Haustürkauf zurückschicken (nicht, wenn der Unternehmer sie abholt) | 14 Tage | Abgabe Ihrer Rücktrittserklärung; das Absenden genügt | hier nicht geprüft, früher handeln | Sie verletzen Ihre Pflicht; der Händler darf mit dem Geld warten | [§ 15 FAGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162341/NOR40162341.html) · [Modell](AustrianLawLean/FAGG/Verbraucherkauf.lean) |

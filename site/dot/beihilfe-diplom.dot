@@ -1,0 +1,26 @@
+digraph "Bild 4b: Diplomstudium jetzt oder früher" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4b: Diplomstudium jetzt oder früher"; labelloc=t; fontname="Helvetica";
+  "dip" [label="Ist oder war eines Ihrer\nStudien ein Diplomstudium\nmit Studienabschnitten?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.diplomFristEingehalten", tooltip="Ist oder war eines Ihrer Studien ein Diplomstudium mit Studienabschnitten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#dbe9f7"];
+  "erste" [label="Erste Diplomprüfung (dort\noder hier) binnen der\ndoppelten Studienzeit plus\n1 Semester bestanden, oder\nläuft diese Zeit noch?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.diplomFristEingehalten", tooltip="Erste Diplomprüfung (dort oder hier) binnen der doppelten Studienzeit plus 1 Semester bestanden, oder läuft diese Zeit noch?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#f2f2f2"];
+  "vorB" [label="Für den 2. oder 3.\nAbschnitt eines früheren\nStudiums schon\nStudienbeihilfe bekommen?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.vorstudiumAbschnittErlaubt", tooltip="Für den 2. oder 3. Abschnitt eines früheren Studiums schon Studienbeihilfe bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "vorA" [label="Zählt Ihr Wechsel nicht als\nStudienwechsel (Bild 5a)?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.vorstudiumAbschnittErlaubt", tooltip="Zählt Ihr Wechsel nicht als Studienwechsel (Bild 5a)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "k-weiter4c" [label="Weiter mit Bild 4c.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Weiter mit Bild 4c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-vorstudium-nein" [label="Keine Studienbeihilfe: Für\nden 2. oder 3. Abschnitt\neines Vorstudiums wurde\nschon Beihilfe bezogen und\nder Wechsel zählt als\nStudienwechsel. Fragen Sie\nbei der Stipendienstelle.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.vorstudiumAbschnittErlaubt", tooltip="Keine Studienbeihilfe: Für den 2. oder 3. Abschnitt eines Vorstudiums wurde schon Beihilfe bezogen und der Wechsel zählt als Studienwechsel. Fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erfolg-offen" [label="Offen: Sammeln Sie Ihre\nZeugnisse und fragen Sie\nbei der Stipendienstelle.\nAntragsfrist beachten\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Offen: Sammeln Sie Ihre Zeugnisse und fragen Sie bei der Stipendienstelle. Antragsfrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-diplom-spaet" [label="Offen: Ohne Nachsicht kein\nAnspruch. Auf Antrag kann\ndie Überschreitung\nnachgesehen werden, wenn\nwichtige Gründe (etwa\nKrankheit, Kind,\nBehinderung, Ausland) sie\nüberwiegend verursacht\nhaben. Fragen Sie.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.diplomFristEingehalten", tooltip="Offen: Ohne Nachsicht kein Anspruch. Auf Antrag kann die Überschreitung nachgesehen werden, wenn wichtige Gründe (etwa Krankheit, Kind, Behinderung, Ausland) sie überwiegend verursacht haben. Fragen Sie.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244265/NOR40244265.html", fillcolor="#d0d0d0", peripheries=2];
+  "dip" -> "erste" [label="ja"];
+  "erste" -> "vorB" [label="ja"];
+  "vorB" -> "vorA" [label="ja"];
+  "vorA" -> "k-weiter4c" [label="ja"];
+  "vorA" -> "k-vorstudium-nein" [label="nein"];
+  "vorA" -> "k-erfolg-offen" [label="unklar"];
+  "vorB" -> "k-weiter4c" [label="nein"];
+  "vorB" -> "k-erfolg-offen" [label="unklar"];
+  "erste" -> "k-diplom-spaet" [label="nein"];
+  "erste" -> "k-erfolg-offen" [label="unklar"];
+  "dip" -> "k-weiter4c" [label="nein"];
+  "dip" -> "k-erfolg-offen" [label="unklar"];
+}

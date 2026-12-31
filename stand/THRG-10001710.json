@@ -1,0 +1,71 @@
+{
+  "gesetzesnummer": "10001710",
+  "indizes": [
+    "20/04 Erbrecht einschließlich Anerbenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "THRG",
+      "gesetzesnummer": "10001710",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12035059",
+      "hash": "sha256:5cff319b9b734e0447d85f989eb8b2b06d23d3389c23d1e06a7c1f66377dc446",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/THRG/Hoefe.lean"
+      ]
+    },
+    {
+      "kurz": "THRG",
+      "gesetzesnummer": "10001710",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40214155",
+      "hash": "sha256:851a92e1105e4810b61a6edc01fcb150193c97b56c9a4de9c69f7a4121e96f3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/THRG/Hoefe.lean"
+      ]
+    },
+    {
+      "kurz": "THRG",
+      "gesetzesnummer": "10001710",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40173256",
+      "hash": "sha256:a5a3c2ba1d79f75b556fdae537104fdcce2ac018a9967c4ef9bf54c176de2af5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/THRG/Hoefe.lean",
+        "AustrianLawLean/Hoefe/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "THRG",
+      "gesetzesnummer": "10001710",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160259",
+      "hash": "sha256:882a70df36897ddb01a5f0c98dea61e3b2101448f43311ce07eedc4ed7e34a95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/THRG/Hoefe.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "THRG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/THRG/Hoefe.lean"
+      ]
+    }
+  ]
+}

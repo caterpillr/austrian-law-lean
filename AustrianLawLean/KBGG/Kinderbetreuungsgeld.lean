@@ -108,13 +108,13 @@ durch die Tage, abgerundet; die Rundungsvorschrift (§ 5 sagt nur „im gleichen
 
 * Die Einkünfte im Einzelnen (§ 8: Hochrechnung, Zuschlag von 30 %, individueller Grenzbetrag nach § 8b),
   Z 5 der Höhe nach § 24a Abs 1 (für Selbständige: Formel aus den Einkünften des letzten Kalenderjahres),
-  der Wochengeld-Tagsatz selbst (Eingabe), die Einkommensabhängige Sonderleistung nach § 24d Abs 2 und 3,
+  der Wochengeld-Tagsatz selbst (Eingabe), die Sonderleistung nach § 24d Abs 3 (bei Abs 2 nur der Betrag),
   Zuschuss zum Kinderbetreuungsgeld (§ 9), Verzicht (§ 2 Abs 5), Härtefallverlängerung (§ 5c) und
   gleichzeitiger Bezug (§ 5d, bis 31 Tage zum erstmaligen Wechsel).
 * Der Bezug von Leistungen aus der Arbeitslosenversicherung vor der Geburt (§ 24 Abs 1 Z 2, hier mit der
   Erwerbstätigkeit zusammengefasst); während des Bezuges ist er dagegen als Eingabe
   `alvBezugWaehrendBezug` modelliert (§ 24 Abs 1 Z 3 zweiter Halbsatz).
-* Das Änderungsrecht der Anspruchsdauer (§ 5a Abs 2), Mehrlinge (§ 3a), Adoptiv- und Pflegekinder, der
+* Beim Änderungsrecht der Anspruchsdauer (§ 5a Abs 2) nur die Frist von 91 Tagen (Zustimmung des anderen Elternteils und Rückzahlung nicht), Mehrlinge (§ 3a), Adoptiv- und Pflegekinder, der
   Eltern-Kind-Pass (§ 7) nur als Pauschalabzug von 1 300 Euro nach § 3 Abs 4.
 * Staatsangehörigkeit und Aufenthaltsrecht (§ 2 Abs 1 Z 5) und Mittelpunkt der Lebensinteressen als
   Eingaben, der Einfluss auf Unterhalt (§ 42, § 24e).
@@ -207,6 +207,22 @@ example :
     bezugGueltig 365 ⟨365, 0, 0, 365⟩ = true ∧ bezugGueltig 365 ⟨250, 206, 0, 206⟩ = false ∧
     bezugGueltig 365 ⟨365, 0, 1, 365⟩ = false := by
   decide
+
+/-- § 3 Abs 2 Satz 2, § 5 Abs 2 KBGG: Tage, die dem anderen Elternteil vorbehalten bleiben (91 bei 365 Tagen
+    gewählter Dauer, verhältnismäßig mehr bei längerer). -/
+def vorbehaltTage (d : Nat) : Nat := kontoMaxMitPartner d - d
+
+/-- **Satz:** Der Vorbehalt ist 91 Tage bei 365 und 212 Tage bei 851 Tagen gewählter Dauer. -/
+theorem vorbehalt_91_bis_212 : vorbehaltTage 365 = 91 ∧ vorbehaltTage 851 = 212 := by decide
+
+/-- **Satz:** In einem gültigen Plan bezieht jeder Elternteil höchstens die Höchstdauer mit Partner abzüglich
+    des Vorbehalts, also höchstens die gewählte Dauer `d`. -/
+theorem vorbehalt_bleibt_dem_anderen (d : Nat) (b : Bezug) (h : bezugGueltig d b = true) :
+    b.e1 ≤ kontoMaxMitPartner d - vorbehaltTage d ∧ b.e2 ≤ kontoMaxMitPartner d - vorbehaltTage d := by
+  have hd : d ≤ kontoMaxMitPartner d := by unfold kontoMaxMitPartner; omega
+  simp only [bezugGueltig, Bool.and_eq_true, decide_eq_true_eq] at h
+  unfold vorbehaltTage
+  omega
 
 /-! ## Partnerschaftsbonus (§ 5b) -/
 
@@ -310,12 +326,18 @@ structure Voraussetzungen where
   alvBezugWaehrendBezug : Bool
   deriving DecidableEq, Repr
 
+/-- § 8a Abs 1 KBGG: Übersteigen die Einkünfte eines Kalenderjahres den Grenzbetrag, wird das für dieses Jahr gebührende
+    Kinderbetreuungsgeld um den übersteigenden Betrag (in Euro) gekürzt. -/
+def kuerzung8a (grenze einkuenfte : Nat) : Nat := einkuenfte - grenze
+
 /-- Ergebnis der Prüfung. `nichtErfuelltAllgemein` heißt: eine der allgemeinen Voraussetzungen
     (Familienbeihilfe, Haushalt, Inland und Aufenthalt) fehlt. -/
 inductive Pruefung where
   | anspruch
   | nichtErfuelltAllgemein
-  | einkommenZuHoch
+  /-- Die Einkünfte übersteigen die Grenze: Der Anspruch besteht, das Geld des Jahres wird um `umEuro` gekürzt
+      (§ 8a Abs 1); bei großer Überschreitung bleibt nichts. -/
+  | gekuerzt (umEuro : Nat)
   | keineErwerbstaetigkeit
   /-- Beim einkommensabhängigen Modell: Leistungen aus der Arbeitslosenversicherung während des Bezuges
       (§ 24 Abs 1 Z 3 zweiter Halbsatz). -/
@@ -328,35 +350,41 @@ def zuverdienstgrenzeKontoEuro : Nat := 18000
 /-- § 24 Abs 1 Z 3 KBGG: Zuverdienstgrenze je Kalenderjahr beim einkommensabhängigen Modell, in Euro. -/
 def zuverdienstgrenzeEaeEuro : Nat := 8600
 
-/-- § 2 Abs 1 Z 1 bis 5 und § 24 Abs 1 KBGG, soweit modelliert. Grenzbetrag: 18 000 Euro beim Konto
+/-- § 2 Abs 1 Z 1 bis 5, § 8a Abs 1 und § 24 Abs 1 KBGG, soweit modelliert. Grenzbetrag: 18 000 Euro beim Konto
     (oder der höhere individuelle Grenzbetrag nach § 8b, Parameter `individuell`), 8 600 Euro beim
-    einkommensabhängigen. Beim einkommensabhängigen Kinderbetreuungsgeld fehlt bei fehlender
-    Erwerbstätigkeit (Z 2) nur dieser Anspruch; die Sonderleistung nach § 24d Abs 1 bleibt möglich. -/
+    einkommensabhängigen; darüber wird gekürzt (§ 8a Abs 1, § 24e Satz 1). Beim einkommensabhängigen
+    Kinderbetreuungsgeld schließen fehlende Erwerbstätigkeit (Z 2) und Geld aus der Arbeitslosenversicherung
+    (Z 3) den Anspruch aus; bei fehlender Erwerbstätigkeit bleibt die Sonderleistung nach § 24d Abs 1 möglich. -/
 def pruefung (m : Modell) (v : Voraussetzungen) (individuell : Nat := 0) : Pruefung :=
   if !(v.familienbeihilfe && v.gemeinsamerHaushalt && v.inlandUndAufenthalt) then .nichtErfuelltAllgemein
   else match m with
-    | .konto => if v.einkuenfteEuro ≤ max zuverdienstgrenzeKontoEuro individuell then .anspruch else .einkommenZuHoch
+    | .konto =>
+      if v.einkuenfteEuro ≤ max zuverdienstgrenzeKontoEuro individuell then .anspruch
+      else .gekuerzt (kuerzung8a (max zuverdienstgrenzeKontoEuro individuell) v.einkuenfteEuro)
     | .einkommensabhaengig =>
-      if zuverdienstgrenzeEaeEuro < v.einkuenfteEuro then .einkommenZuHoch
-      else if !v.erwerbstaetig182 then .keineErwerbstaetigkeit
-      else if v.alvBezugWaehrendBezug then .alvBezug else .anspruch
+      if !v.erwerbstaetig182 then .keineErwerbstaetigkeit
+      else if v.alvBezugWaehrendBezug then .alvBezug
+      else if v.einkuenfteEuro ≤ zuverdienstgrenzeEaeEuro then .anspruch
+      else .gekuerzt (kuerzung8a zuverdienstgrenzeEaeEuro v.einkuenfteEuro)
 
-/-- **Satz (Zuverdienstgrenzen):** Genau 18 000 Euro (Konto) und 8 600 Euro (einkommensabhängig) sind noch erlaubt, ein Euro mehr
-    nicht; ohne höheren individuellen Grenzbetrag. -/
+/-- **Satz (Zuverdienstgrenzen):** Genau 18 000 Euro (Konto) und 8 600 Euro (einkommensabhängig) sind noch ungekürzt, ein Euro
+    mehr kürzt um einen Euro; ohne höheren individuellen Grenzbetrag. -/
 theorem zuverdienstgrenzen_genau :
     pruefung .konto ⟨true, true, true, 18000, true, false⟩ = .anspruch ∧
-    pruefung .konto ⟨true, true, true, 18001, true, false⟩ = .einkommenZuHoch ∧
+    pruefung .konto ⟨true, true, true, 18001, true, false⟩ = .gekuerzt 1 ∧
     pruefung .einkommensabhaengig ⟨true, true, true, 8600, true, false⟩ = .anspruch ∧
-    pruefung .einkommensabhaengig ⟨true, true, true, 8601, true, false⟩ = .einkommenZuHoch := by decide
+    pruefung .einkommensabhaengig ⟨true, true, true, 8601, true, false⟩ = .gekuerzt 1 := by decide
 
 /-- Befund: Bei gleicher Lage ist der Zuverdienstspielraum beim Konto größer: Wer beim
-    einkommensabhängigen Modell wegen zu hoher Einkünfte ausscheidet (über 8 600 Euro), kann im Konto
-    (bis 18 000 Euro) noch Anspruch haben. -/
+    einkommensabhängigen Modell gekürzt wird (über 8 600 Euro), bekommt im Konto (bis 18 000 Euro) noch
+    ungekürzt. -/
 theorem zuverdienst_konto_groesser (v : Voraussetzungen) (h : v.familienbeihilfe = true)
     (hh : v.gemeinsamerHaushalt = true) (hi : v.inlandUndAufenthalt = true)
+    (he : v.erwerbstaetig182 = true) (ha : v.alvBezugWaehrendBezug = false)
     (h1 : 8600 < v.einkuenfteEuro) (h2 : v.einkuenfteEuro ≤ 18000) :
-    pruefung .einkommensabhaengig v = .einkommenZuHoch ∧ pruefung .konto v = .anspruch := by
-  constructor <;> simp [pruefung, zuverdienstgrenzeEaeEuro, zuverdienstgrenzeKontoEuro, h, hh, hi, h1] <;> omega
+    pruefung .einkommensabhaengig v = .gekuerzt (v.einkuenfteEuro - 8600) ∧ pruefung .konto v = .anspruch := by
+  have h3 : ¬ v.einkuenfteEuro ≤ 8600 := by omega
+  constructor <;> simp [pruefung, kuerzung8a, zuverdienstgrenzeEaeEuro, zuverdienstgrenzeKontoEuro, h, hh, hi, he, ha, h2, h3]
 
 /-- Befund (§ 24 Abs 1 Z 3 zweiter Halbsatz): Wer beim einkommensabhängigen Modell während des Bezuges
     Leistungen aus der Arbeitslosenversicherung erhält, hat keinen Anspruch (auch bei sonst erfüllten
@@ -364,19 +392,17 @@ theorem zuverdienst_konto_groesser (v : Voraussetzungen) (h : v.familienbeihilfe
 theorem eae_alv_bezug_kein_anspruch (v : Voraussetzungen) (h : v.alvBezugWaehrendBezug = true) :
     pruefung .einkommensabhaengig v ≠ .anspruch := by
   unfold pruefung
-  split <;> try simp
-  split <;> try simp
-  split <;> simp
+  cases v.erwerbstaetig182 <;> simp [h] <;> split <;> simp
 
 /-- Beispiele, jeder Ausgang kommt vor. -/
 example :
     pruefung .konto ⟨true, true, true, 5000, false, false⟩ = .anspruch ∧
-    pruefung .konto ⟨true, true, true, 19000, false, false⟩ = .einkommenZuHoch ∧
+    pruefung .konto ⟨true, true, true, 19000, false, false⟩ = .gekuerzt 1000 ∧
     pruefung .konto ⟨true, true, true, 19000, false, false⟩ 20000 = .anspruch ∧
     pruefung .konto ⟨false, true, true, 5000, false, false⟩ = .nichtErfuelltAllgemein ∧
     pruefung .konto ⟨true, true, true, 5000, false, true⟩ = .anspruch ∧
     pruefung .einkommensabhaengig ⟨true, true, true, 5000, true, false⟩ = .anspruch ∧
-    pruefung .einkommensabhaengig ⟨true, true, true, 12000, true, false⟩ = .einkommenZuHoch ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 12000, true, false⟩ = .gekuerzt 3400 ∧
     pruefung .einkommensabhaengig ⟨true, true, true, 5000, false, false⟩ = .keineErwerbstaetigkeit ∧
     pruefung .einkommensabhaengig ⟨true, true, true, 5000, true, true⟩ = .alvBezug := by
   decide
@@ -397,5 +423,42 @@ def ekpAbzugCent (nachgewiesen : Bool) : Nat := if nachgewiesen then 0 else 1300
 
 example : ausgezahltBeiWochengeld 5600 3000 = 2600 ∧ ausgezahltBeiWochengeld 4114 5000 = 0 ∧
     ekpAbzugCent true = 0 ∧ ekpAbzugCent false = 130000 := by decide
+
+/-! ## Fristen und Sonderleistung (§§ 5a, 5b, 24d) -/
+
+/-- § 5a Abs 2 Satz 1: Die gewählte Anspruchsdauer kann nur bis spätestens 91 Tage vor Ablauf der ursprünglich beantragten Dauer geändert werden.
+    `ablaufTag` ist der letzte Tag der beantragten Dauer. Welcher Tag genau noch zählt, sagt der Text nicht näher; gerechnet wird der 91. Tag vor dem Ablauf als letzter Tag. -/
+def dauerAenderungRechtzeitig (ablaufTag antragTag : Nat) : Bool := decide (antragTag + 91 ≤ ablaufTag)
+
+/-- **Beispiel:** Der 91. Tag vor dem Ablauf zählt noch, der 90. nicht mehr. -/
+example : dauerAenderungRechtzeitig 1000 909 = true ∧ dauerAenderungRechtzeitig 1000 910 = false := by decide
+
+/-- § 5b Satz 5: Der Antrag auf den Partnerschaftsbonus ist spätestens binnen 124 Tagen ab dem letzten Tag der höchstmöglichen Anspruchsdauer für beide Elternteile zu stellen. -/
+def bonusAntragsfristTage : Nat := 124
+
+/-- § 5b Satz 5: Ist der Antrag auf den Bonus am Tag `antragTag` rechtzeitig, wenn die höchstmögliche Dauer am Tag `letzterTag` endet? Ohne Verschiebung vom Wochenende auf den nächsten
+    Werktag gerechnet: Ob eine Verschiebung gilt, sagt das KBGG nicht; wer früher stellt, ist sicher. -/
+def bonusAntragRechtzeitig (letzterTag antragTag : Nat) : Bool := decide (antragTag ≤ letzterTag + bonusAntragsfristTage)
+
+/-- **Beispiel:** Am 124. Tag ja, am 125. Tag nicht. -/
+example : bonusAntragRechtzeitig 1000 1124 = true ∧ bonusAntragRechtzeitig 1000 1125 = false := by decide
+
+/-- § 24d Abs 1 Satz 1: Sonderleistung von 41,14 Euro auf Antrag, wenn die allgemeinen Voraussetzungen erfüllt sind,
+    während des Bezugs keine Leistung aus der Arbeitslosenversicherung bezogen wird, und entweder der ermittelte
+    Tagesbetrag unter 41,14 Euro liegt oder die Erwerbstätigkeit vor der Geburt fehlt. Einkünfte über 8 600 Euro
+    schließen nicht aus, sie kürzen (§ 8a Abs 1, § 24e Satz 1; `kuerzung8a`). -/
+def sonderleistungZusteht (allgemein alvBezug erwerbstaetig182 : Bool) (tagesbetragCent : Nat) : Bool :=
+  allgemein && !alvBezug && (decide (tagesbetragCent < kontoTagesbetrag365Cent) || !erwerbstaetig182)
+
+/-- **Beispiele:** Ohne Erwerbstätigkeit oder mit kleinem Tagesbetrag ja; sonst nein. -/
+example : sonderleistungZusteht true false false 8000 = true ∧ sonderleistungZusteht true false true 4113 = true ∧
+    sonderleistungZusteht true true false 0 = false ∧
+    sonderleistungZusteht true false true 4114 = false ∧ sonderleistungZusteht false false false 0 = false := by decide
+
+/-- § 24d Abs 2 Satz 1: Während einer Klage gegen die Ablehnung mangels Erwerbstätigkeit gibt es auf Antrag 33 Euro täglich. -/
+def sonderleistungWaehrendKlageCent : Nat := 3300
+
+/-- § 24d Abs 2 Satz 1: während der Klage 33,00 Euro täglich. -/
+theorem sonderleistung_klage_betrag : sonderleistungWaehrendKlageCent = 3300 := rfl
 
 end AustrianLawLean.KBGG.Kinderbetreuungsgeld

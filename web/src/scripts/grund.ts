@@ -1,6 +1,6 @@
 // Grundmodul jeder Seite (aus site/seite.js, konzepte/astro-umstieg.md Abschnitt 3e): Inhaltsverzeichnis, Menü, Hell/Dunkel,
 // Suchfeld und gestapelte Tabellen. Alles Weitere lädt es nur, wenn die Seite es braucht: den Code der Suche beim ersten Fokus,
-// Sortieren und Filtern bei Tabellen mit Klasse `sortierbar`, die Bildansicht bei Bildern im Text, die Vergrößerung eingebetteter Diagramme (Lupenknopf), die Beispiele der Startseite,
+// Sortieren und Filtern bei Tabellen mit Klasse `sortierbar`, die Bildansicht bei Bildern im Text, die Suche über alle Tabellen einer Seite, die Vergrößerung eingebetteter Diagramme (Lupenknopf), die Beispiele der Startseite,
 // die Umfangskarte samt Daten, wenn sie sichtbar wird.
 // Ohne JavaScript bleiben Menü und alle Seiten benutzbar.
 const basis = import.meta.env.BASE_URL;
@@ -84,7 +84,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modus.open
 // Suche über die Titel aller Seiten: das Feld steht sofort da, Code und Verzeichnis kommen erst beim ersten Fokus
 const feld = document.createElement('div');
 feld.className = 'suche';
-feld.innerHTML = '<input type="search" placeholder="Seite suchen" aria-label="Seite suchen" autocomplete="off"><ul hidden></ul>';
+feld.innerHTML = '<input type="search" placeholder="Suchen" aria-label="Seiten, Fragen und Paragraphen suchen" autocomplete="off"><ul hidden></ul>';
 marke.after(feld);
 const ein = feld.firstChild as HTMLInputElement;
 let suche: Promise<unknown> | undefined;
@@ -132,8 +132,12 @@ const diagramme = [...document.querySelectorAll<HTMLElement>('main .dot-bild')];
 if (diagramme.length) import('./diagramm').then((m) => m.einrichten(diagramme));
 const sortierbar = document.querySelectorAll<HTMLTableElement>('table.sortierbar');
 if (sortierbar.length) import('./tabelle').then((m) => m.einrichten(sortierbar));
+const tabellenSuche = document.querySelector<HTMLElement>('main .tabellensuche');  // ein Suchfeld für alle Tabellen der Seite
+if (tabellenSuche) import('./tabellensuche').then((m) => m.einrichten(tabellenSuche));
 const beispiele = document.getElementById('beispiele');
 if (beispiele) import('./beispiele').then((m) => m.einrichten(beispiele));
+const mandate = document.getElementById('mandatsrechner');  // Seite „Mandatsrechner“
+if (mandate) import('./rechner/wahl').then((m) => { m.einrichten(mandate); m.landEinrichten(document.getElementById('landesrechner')!); });
 const gruppenKarte = document.querySelector<HTMLElement>('.gruppen-karte');  // Karte einer Gesetzesgruppe: Hover und Fokus
 if (gruppenKarte) import('./gruppenkarte').then((m) => m.einrichten(gruppenKarte));
 const karte = document.getElementById('umfang-karte');

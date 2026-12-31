@@ -70,6 +70,7 @@ Zustandes aufgetragen wurde«.
 * § 61a außer Abs 3 Satz 1 (Fütterungsaufträge und ihr Verfahren).
 * § 68 Abs 1 Z 5, 14, 15, 19, 20, 25 (Gefährdungsverbote, Baustoffe); die übrigen Absätze stehen unten.
 * Welche Fanggeräte zulässig sind, bestimmt die Verordnung nach Abs 6; `fanggeraetVerboten` rechnet nur den Satz der Z 4.
+  Die Änderung der Durchführungsverordnung durch LGBl. Nr. 73/2026 (§ 11: Fallen und Abzugeisen) ist daher nicht eingearbeitet.
 
 Keine Rechtsauskunft. Siehe README.
 

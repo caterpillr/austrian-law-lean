@@ -1,0 +1,219 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000024",
+  "indizes": [
+    "41 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40015499",
+      "hash": "sha256:1a51187b8328e86f44cfa1febe5f13e51975fb3509e98314fa87c09ef9ba2e98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ],
+      "historisch": [
+        "LKT40009305"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015500",
+      "hash": "sha256:e2208651751826118935732f60bf7083b740e29af88d2e0e52106e2444d2f69e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40009312",
+      "hash": "sha256:bbb2fa861f25a4654207f6e578844b0194a670cf1d00ceab54fa98a3ccbbe539",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40015507",
+      "hash": "sha256:519a1f0315b60dd1935836ba80b7d1477c4e4d63d2423b97f700055feb5c185d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40015510",
+      "hash": "sha256:94db1944dada4ae2a015c31a8b9e5d78fa9e490eb00756d564ab12b3e3812baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40015497",
+      "hash": "sha256:177fcccf0fd30e9463fb0ad3412abebf969e1aeb2cfb904bfccd31499e759bcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40015502",
+      "hash": "sha256:d88a33689fb369ecf662e5656892351087014bdb5c5079e0ec5cd2be74aa1470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT12000072",
+      "hash": "sha256:b4a5ffdf6c707cd6670d8a7da5d54d0917aca5f307c28832edafbba380d0b6b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40009308",
+      "hash": "sha256:56aff5d0dcd9e782c4a94eaaf5b77404c6062865b8a3682b923d3cc3e6d061bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LKT40015505",
+      "hash": "sha256:bc34f215078cc859c4ba406e5327d73f49b083aa718aec71e1831afe48f1bf57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT12000080",
+      "hash": "sha256:2e8f72a3f05bc05d966d32465dd2f162c05bbe4a2c30597671a2188ecf7e8b74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LKT40015509",
+      "hash": "sha256:d9fc5d1a9fc6e8288728ffdb219894e708cb6f46d670232d50eb0f0a3fc2bec0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT12000092",
+      "hash": "sha256:71a2e8d302e2029d64bfc629a3c9eee5f3620271d0b8488d32f3ac6971f5e9e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40015501",
+      "hash": "sha256:9a7c8ef23e505c08d15e6a90de4bc4af60170d8333c55d09f562bcd03c3abcec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40015496",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    }
+  ]
+}

@@ -57,15 +57,14 @@ Tanzschule --gericht Vwgh` (9 Treffer, andere Gesetze). Keine Entscheidung zu de
 * *Fristen (§ 10 Abs 1):* Die zwei Monate der Anzeige laufen nach dem Modell ab dem Tod (der Text nennt den Beginn nicht: **Lesart**); ob das Ende
   verschoben wird, ist offen.
 * *Frühjahr 2020:* Ob das COVID-19-VwBG (BGBl. I Nr. 16/2020) solche Anzeigen erfasst, ist offen. Berührt die Frist die Zeit vom 22. März bis
-  30. April 2020, ist eine sonst verspätete Anzeige bis zu dem nach § 2 Abs 1 Z 2 um höchstens sechs Wochen verlängerten Ende `offen` (`ooe_anzeige_2020`).
+  30. April 2020, ist eine sonst verspätete Anzeige bis zu dem nach § 2 Abs 1 Z 2 verlängerten spätesten Ende `offen` (`ooe_anzeige_2020`).
 * *Verwitwung:* ‚Witwerstand‘ endet mit der Wiederverheiratung; eingetragene Partnerschaften nennt § 10 nicht.
 
 ## Nicht modelliert
 
-§ 1 (Anzeigepflicht, Formen; Gesellschafts- und Volkstanz), § 3 Abs 1 Sätze 2 und 3 (Prüfung, Qualifikationsniveau), § 4 Abs 2 (Datenverarbeitung), § 5
-(Anerkennung ausländischer Nachweise), § 6 Abs 1 und 2 (Eignung der Räume), § 7 Abs 3 (Anhörung), § 10 Abs 2 (gemeinschaftliche Ausübung, Verzicht),
-§ 11 Abs 2 (Verordnung), § 12 (Zuständigkeit), § 13 Abs 1 Z 1 (Unterricht ohne Berechtigung) und Z 4 (Verstoß gegen § 11 Abs 1), § 13 Abs 2 im
-Übrigen.
+§ 1 (Anzeigepflicht, Formen; Gesellschafts- und Volkstanz), § 3 Abs 1 Satz 3 (Qualifikationsniveau), § 4 Abs 2 (Datenverarbeitung), § 5
+(Anerkennung ausländischer Nachweise), § 6 Abs 1 und 2 (Eignung der Räume), § 7 Abs 3 (Anhörung), § 11 Abs 2 (Verordnung), § 12 (Zuständigkeit),
+§ 13 Abs 2 im Übrigen. § 3 Abs 1 Satz 2, § 10 Abs 2 und § 13 Abs 1 Z 1 und 4 stehen in `OoeTanzG.Befugnis`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -205,10 +204,11 @@ def anzeigeRechtzeitig (stichtag tod anzeige : Datum) : Option Wertung :=
   abFassung ab2010 stichtag (GrundverkehrFrist.behoerdenfrist tod (Datum.plusMonate tod 2) anzeige)
 
 /-- Tod am 10. März 2020: Die zwei Monate enden rechnerisch am 10. Mai 2020 und berühren das Frühjahr 2020; am 12. Mai ist die Anzeige `offen`, am
-23. Juni (nach der Verlängerung) verspätet. -/
+31. Juli noch, am 1. August (nach der Verlängerung) verspätet. -/
 theorem ooe_anzeige_2020 :
     anzeigeRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ = some .offen ∧
-    anzeigeRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 6, 23⟩ = some .nein := by decide +kernel
+    anzeigeRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 7, 31⟩ = some .offen ∧
+    anzeigeRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 8, 1⟩ = some .nein := by decide +kernel
 
 /-- Wer fortsetzt. -/
 inductive Fortsetzer where

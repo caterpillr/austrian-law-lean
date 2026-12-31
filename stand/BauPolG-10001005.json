@@ -34,6 +34,21 @@
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BauPolG 1997",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001005",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40006147",
+      "hash": "sha256:4a70af360365af853c89e8e41b3675e6ee0ae268b16d5961ac8aa0280095dea9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
     }
   ],
   "judikatur": [

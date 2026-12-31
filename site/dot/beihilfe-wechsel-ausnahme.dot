@@ -1,0 +1,22 @@
+digraph "Bild 5a, Teil 2: Master, Doktorat, Ereignis" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5a, Teil 2: Master, Doktorat, Ereignis"; labelloc=t; fontname="Helvetica";
+  "mst" [label="Ist es Ihr erster Master\n(auch kombiniert) nach dem\nVorstudium, und hielten Sie\ndie Fristen aus Bild 2b\nein?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Ist es Ihr erster Master (auch kombiniert) nach dem Vorstudium, und hielten Sie die Fristen aus Bild 2b ein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#dbe9f7"];
+  "dr" [label="Ist es ein Doktorat nach\neinem Abschluss, und\nhielten Sie die Fristen aus\nBild 2c ein?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.doktoratTrotzAbschluss", tooltip="Ist es ein Doktorat nach einem Abschluss, und hielten Sie die Fristen aus Bild 2c ein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "ereignis" [label="War der Wechsel durch ein\nunabwendbares Ereignis\nohne Ihr Verschulden\nerzwungen?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.Ausnahmen.liegtVorW", tooltip="War der Wechsel durch ein unabwendbares Ereignis ohne Ihr Verschulden erzwungen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#f2f2f2"];
+  "k-kein-wechsel" [label="Das zählt nicht als\nStudienwechsel. Weiter mit\nBild 6.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.Ausnahmen.liegtVorW", tooltip="Das zählt nicht als Studienwechsel. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-ereignis-offen" [label="Offen: Ob das Ereignis\nzählt, prüft die\nStipendienstelle. Belege\nsammeln. Für alle Fälle\nBild 5b ansehen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.Ausnahmen.liegtVorW", tooltip="Offen: Ob das Ereignis zählt, prüft die Stipendienstelle. Belege sammeln. Für alle Fälle Bild 5b ansehen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter5b" [label="Weiter mit Bild 5b.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Weiter mit Bild 5b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wechsel-offen" [label="Offen: Fragen Sie bei der\nStipendienstelle, bevor\nSie weiter wechseln, und\nmelden Sie jeden Wechsel\nbinnen 2 Wochen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Offen: Fragen Sie bei der Stipendienstelle, bevor Sie weiter wechseln, und melden Sie jeden Wechsel binnen 2 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "mst" -> "k-kein-wechsel" [label="ja"];
+  "mst" -> "dr" [label="nein"];
+  "dr" -> "k-kein-wechsel" [label="ja"];
+  "dr" -> "ereignis" [label="nein"];
+  "ereignis" -> "k-ereignis-offen" [label="ja"];
+  "ereignis" -> "k-weiter5b" [label="nein"];
+  "ereignis" -> "k-ereignis-offen" [label="unklar"];
+  "dr" -> "k-wechsel-offen" [label="unklar"];
+  "mst" -> "k-wechsel-offen" [label="unklar"];
+}

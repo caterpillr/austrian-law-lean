@@ -1,0 +1,52 @@
+{
+  "gesetzesnummer": "10006768",
+  "indizes": [
+    "50/02 Sonstiges Gewerberecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BZG",
+      "gesetzesnummer": "10006768",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12073785",
+      "hash": "sha256:fc9624c4a24d58e6e65314e39e6afe65807365235fcb0b8e11a10fbbabf66d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BZG/Betriebszeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BZG",
+      "gesetzesnummer": "10006768",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40023662",
+      "hash": "sha256:824f580378ce1144abcc23335e61ecf8e230772eca607300875eb723c5a06dfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BZG/Betriebszeiten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BZG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BZG/Betriebszeiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BZG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BZG/Betriebszeiten.lean"
+      ]
+    }
+  ]
+}

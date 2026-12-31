@@ -1,0 +1,2 @@
+## Kauf und Vertrag
+| Lieferung einer Ware beim Verbraucherkauf, wenn nichts anderes vereinbart ist (ohne unnötigen Aufschub, spätestens) | 30 Tage | Vertragsabschluss | hier nicht geprüft, früher handeln | Sie können eine Nachfrist setzen und danach zurücktreten | [§ 7a KSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162142/NOR40162142.html) · [Modell](AustrianLawLean/KSchG/Verzug.lean) |

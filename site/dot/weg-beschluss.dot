@@ -1,0 +1,22 @@
+digraph "Bild 1: Kann ich anfechten?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1: Kann ich anfechten?"; labelloc=t; fontname="Helvetica";
+  "eig" [label="Sind Sie Wohnungseigentümerin\noder Wohnungseigentümer\ndieses Hauses (auch nur\nAbstellplatz)?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Sind Sie Wohnungseigentümerin oder Wohnungseigentümer dieses Hauses (auch nur Abstellplatz)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#dbe9f7"];
+  "schl" [label="Ändert der Beschluss, wie\nKosten aufgeteilt oder\nallgemeine Teile benützt\nwerden?", URL="docs/AustrianLawLean/WEG/Verwaltung.html#AustrianLawLean.WEG.Verwaltung.schluessel", tooltip="Ändert der Beschluss, wie Kosten aufgeteilt oder allgemeine Teile benützt werden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240620/NOR40240620.html", fillcolor="#f2f2f2"];
+  "bew" [label="Ist Ihnen Wohnungseigentum\nzugesagt und im Grundbuch\nangemerkt, und sind Sie schon\nMiteigentümer (oder ist Ihr\nAnteil bekannt und ein anderer\nBewerber schon Miteigentümer)?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Ist Ihnen Wohnungseigentum zugesagt und im Grundbuch angemerkt, und sind Sie schon Miteigentümer (oder ist Ihr Anteil bekannt und ein anderer Bewerber schon Miteigentümer)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080396/NOR40080396.html", fillcolor="#f2f2f2"];
+  "sonder" [label="Eigene Regeln: Schlüssel\nund Benützung ändern alle\nschriftlich oder das Gericht.\nEin bloßer Mehrheitsbeschluss\nzur Benützung bindet\nÜberstimmte nicht (OGH).\nVerbrauch: zwei Drittel.\nEnergie bei Anlagen:\nMehrheit. Vorsorglich binnen\n1 Monat anfechten (Bild 2).", URL="docs/AustrianLawLean/WEG/Verwaltung.html#AustrianLawLean.WEG.Verwaltung.schluessel", tooltip="Eigene Regeln: Schlüssel und Benützung ändern alle schriftlich oder das Gericht. Ein bloßer Mehrheitsbeschluss zur Benützung bindet Überstimmte nicht (OGH). Verbrauch: zwei Drittel. Energie bei Anlagen: Mehrheit. Vorsorglich binnen 1 Monat anfechten (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240620/NOR40240620.html", fillcolor="#d0d0d0", peripheries=2];
+  "w1" [label="Weiter mit Bild 2.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#d0d0d0", peripheries=2];
+  "mieter" [label="Diese Anfechtung steht\nnur Wohnungseigentümern\nund diesen Bewerbern zu.\nAls Mieter wenden Sie sich\nan den Vermieter.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Diese Anfechtung steht nur Wohnungseigentümern und diesen Bewerbern zu. Als Mieter wenden Sie sich an den Vermieter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080396/NOR40080396.html", fillcolor="#d0d0d0", peripheries=2];
+  "eigoffen" [label="Offen: Holen Sie sofort\neinen Grundbuchauszug.\nStehen Sie darin, gilt die\nFrist von 1 Monat ab\nAnschlag (Bild 2).", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.anfechtungInFrist", tooltip="Offen: Holen Sie sofort einen Grundbuchauszug. Stehen Sie darin, gilt die Frist von 1 Monat ab Anschlag (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240614/NOR40240614.html", fillcolor="#d0d0d0", peripheries=2];
+  "eig" -> "schl" [label="ja"];
+  "schl" -> "sonder" [label="ja"];
+  "schl" -> "w1" [label="nein"];
+  "schl" -> "w1" [label="unklar"];
+  "eig" -> "bew" [label="nein"];
+  "bew" -> "schl" [label="ja"];
+  "bew" -> "mieter" [label="nein"];
+  "bew" -> "eigoffen" [label="unklar"];
+  "eig" -> "eigoffen" [label="unklar"];
+}

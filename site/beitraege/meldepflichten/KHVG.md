@@ -1,0 +1,2 @@
+## Fund, Schenkung, Verlust
+| Sie verlangen nach einem Unfall mit einem Kraftfahrzeug Geld von der Haftpflichtversicherung des anderen. | Versicherung des anderen, schriftlich | Pflicht: binnen vier Wochen, seit Sie die Versicherung kennen oder kennen mussten. Sonst zahlt sie höchstens so viel wie bei rechtzeitiger Meldung. | wer geschädigt wurde | [§ 29 KHVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154653/NOR12154653.html) · [Modell](AustrianLawLean/KHVG/Direktanspruch.lean) |

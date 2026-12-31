@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000029",
+  "indizes": [
+    "02 Landtag"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg LVB",
+      "gesetzesnummer": "20000029",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40041555",
+      "hash": "sha256:11b6be0a136224ff9b3ed7176ab0418ac8e617d705166770cfdf70370e18225a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLVB/Empfehlungen.lean"
+      ]
+    }
+  ]
+}

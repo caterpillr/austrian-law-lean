@@ -9,30 +9,37 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "NOR40249159",
-      "hash": "sha256:45891e6dd9240311e168f15ba327f77ca178dc5ebd4ee3476afba00fc1612db1",
+      "dokumentnummer": "NOR40282446",
+      "hash": "sha256:3a25254d8728966961bff85f4189fb41498eae1914ecbbe522ec8f75d29657f5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/EMRK/Zwangsarbeit.lean",
         "AustrianLawLean/ZDG/Dauer.lean",
+        "AustrianLawLean/ZDG/Verlaengerung.lean",
         "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
       ],
-      "notiz": "Abs 1 bis 5; künftige Fassung (datum 2028-01-01) unverändert"
+      "notiz": "Abs 1 bis 7 (Fassung seit 29. Dezember 2026)",
+      "historisch": [
+        "NOR40249159"
+      ]
     },
     {
       "kurz": "ZDG",
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40263248",
-      "hash": "sha256:256ef473a5704f2cf46101998a1953760f9fa8398d731a105a96d8037593095a",
+      "dokumentnummer": "NOR40282449",
+      "hash": "sha256:82d9ba1e8b708343245085edfdd3ccee9ab1c92182f7585f8e954c4eae92068e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
       ],
-      "notiz": "Abs 4 und 5 zitiert"
+      "notiz": "Abs 4 und 5 zitiert",
+      "historisch": [
+        "NOR40263248"
+      ]
     },
     {
       "kurz": "ZDG",
@@ -53,14 +60,15 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40263249",
-      "hash": "sha256:dc283e9e0b91044759974f0854cfeeb89b6625172cdd152eca3b1edeb900e75a",
+      "dokumentnummer": "NOR40282451",
+      "hash": "sha256:b8cb4823cb370e8fbd3c01790575598892abab4251be146a4aa0086b25103f94",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "historisch": [
         "NOR12064605",
         "NOR12065686",
-        "NOR40122076"
+        "NOR40122076",
+        "NOR40263249"
       ],
       "dateien": [
         "AustrianLawLean/ZDG/Aufschub.lean",
@@ -73,15 +81,18 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "25a",
-      "dokumentnummer": "NOR40249161",
-      "hash": "sha256:cc0867e8f363148403e45bbcd32aee1a4d409d73407377707aac6bf4ed2622fc",
+      "dokumentnummer": "NOR40282463",
+      "hash": "sha256:5c8be5562ede0d3076dab377099eb2daf6ecc62948cd8b395b40ae0863e73dac",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/HGG/Bezuege.lean",
         "AustrianLawLean/ZDG/Bezuege.lean"
       ],
-      "notiz": "nur Abs 2 Z 1 zitiert"
+      "notiz": "nur Abs 2 Z 1 zitiert",
+      "historisch": [
+        "NOR40249161"
+      ]
     },
     {
       "kurz": "ZDG",
@@ -103,25 +114,29 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "12c",
-      "dokumentnummer": "NOR40176866",
-      "hash": "sha256:20808cdfdccf92e1cf99a8382c296e456b867b5255dd5e4bf0fa3b051f77a867",
+      "dokumentnummer": "NOR40282456",
+      "hash": "sha256:3f1508ea71442afd2ba6e49392487d09072eaeae446ce3aae2382eb563ed24b0",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
         "AustrianLawLean/ZDG/Freiwilligendienst.lean",
-        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+        "AustrianLawLean/ZDG/Verlaengerung.lean"
       ],
-      "notiz": "Verfassungsbestimmung; Abs 1 Z 1 und Abs 2 modelliert"
+      "notiz": "Verfassungsbestimmung; Abs 1 und 2 (ZDG.Freiwilligendienst), Abs 4 und 5 (ZDG.Verlaengerung) modelliert",
+      "historisch": [
+        "NOR40176866"
+      ]
     },
     {
       "kurz": "ZDG",
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "8",
-      "dokumentnummer": "NOR40263250",
-      "hash": "sha256:f5f1473c7456fcfbd28f019149aa615465be409beba9cc5e3eeb7566b6aca14b",
+      "dokumentnummer": "NOR40282452",
+      "hash": "sha256:1736f44878a30a7e833da16afb59cb4083e2ab7cf6bb5ad90388525b032eb218",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Zuweisung.lean"
       ],
@@ -129,7 +144,8 @@
         "NOR40122078",
         "NOR40154844",
         "NOR40211680",
-        "NOR40249160"
+        "NOR40249160",
+        "NOR40263250"
       ]
     },
     {
@@ -137,15 +153,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "NOR40122079",
-      "hash": "sha256:d644ae812b4cdc1ef12283d4321aec86be5824aa327164c9767bbaefb5d77de0",
+      "dokumentnummer": "NOR40282453",
+      "hash": "sha256:853419a5661d54074a85187879d63ae91a0b89bd231aad8263184a1fb2c2695a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Zuweisung.lean"
       ],
       "historisch": [
-        "NOR40014269"
+        "NOR40014269",
+        "NOR40122079"
       ]
     },
     {
@@ -153,15 +170,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40122080",
-      "hash": "sha256:236320407ad145b9e8a8e3d8ade2861378ef29127cfe5cf8e2bc0023a8197879",
+      "dokumentnummer": "NOR40282454",
+      "hash": "sha256:b8163cc2822d9311e437b2b772991c740e25bbf250ec488895cb0b50caae76b2",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Zuweisung.lean"
       ],
       "historisch": [
-        "NOR40068155"
+        "NOR40068155",
+        "NOR40122080"
       ]
     },
     {
@@ -169,15 +187,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "12a",
-      "dokumentnummer": "NOR40068156",
-      "hash": "sha256:aba2745fb2a55c6e78a134f7b149209c0dd57ee8ff8d34d1804ab7794c564152",
+      "dokumentnummer": "NOR40282455",
+      "hash": "sha256:1474a9981de4c7d921547af36c84d76c6621337ce06dddd63a15d594e3893d1e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Zuweisung.lean"
       ],
       "historisch": [
-        "NOR12063477"
+        "NOR12063477",
+        "NOR40068156"
       ]
     },
     {
@@ -185,16 +204,17 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "22",
-      "dokumentnummer": "NOR40263253",
-      "hash": "sha256:5ae634d5cb8d75182dd89016accc56348a822844bcd2cedb43e1f2b20bd7150a",
+      "dokumentnummer": "NOR40282459",
+      "hash": "sha256:7d8e03e764a1a544d5a4a1dfec47c086c42ee22d8d76e236f234597dcec0bed9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean",
         "AustrianLawLean/ZDG/Zuweisung.lean"
       ],
       "historisch": [
-        "NOR40122086"
+        "NOR40122086",
+        "NOR40263253"
       ]
     },
     {
@@ -263,15 +283,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "NOR40221549",
-      "hash": "sha256:7903c01ddc20a3adf83d1728b9c91f159e8c8b6a293ce532a8cc510ec9844eb1",
+      "dokumentnummer": "NOR40282457",
+      "hash": "sha256:aa83c073791c83ef9c862ee6fbd6501fd5ad85f8a3b425b24414bd083350c28f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Aufschub.lean"
       ],
       "historisch": [
-        "NOR40014277"
+        "NOR40014277",
+        "NOR40221549"
       ]
     },
     {
@@ -329,16 +350,17 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "23a",
-      "dokumentnummer": "NOR40263254",
-      "hash": "sha256:b790bacd825c45ca965316cf96ed6703469bcae1d560de48505b50c33f177064",
+      "dokumentnummer": "NOR40282461",
+      "hash": "sha256:2a13b9fe992ce6656a727c98a49ef9430622b224286783e3cc1b1d6eed87df1d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Dienstfreistellung.lean"
       ],
       "historisch": [
         "NOR40068170",
-        "NOR40222257"
+        "NOR40222257",
+        "NOR40263254"
       ]
     },
     {
@@ -362,15 +384,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "23c",
-      "dokumentnummer": "NOR40263255",
-      "hash": "sha256:6fd896bcea49c456ce61659f1cea8ea767fde18e6f4313b6a3187301ac84d854",
+      "dokumentnummer": "NOR40282462",
+      "hash": "sha256:215e328a2a1eee0678ad93a0ff156bdbff772a060d0db5ee4a7ade8e6e4e1420",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Dienstfreistellung.lean"
       ],
       "historisch": [
-        "NOR40211684"
+        "NOR40211684",
+        "NOR40263255"
       ]
     },
     {
@@ -391,15 +414,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "58",
-      "dokumentnummer": "NOR40122103",
-      "hash": "sha256:bd9d0c558ef2ea58f398b57a0ee442a0d71f422ca3a62822f07754a7b3c7eeda",
+      "dokumentnummer": "NOR40282467",
+      "hash": "sha256:5c36340074aa93ae13f31f9c39888da1afa0f0b682c81e5999c47c545edb306c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
       ],
       "historisch": [
-        "NOR12061682"
+        "NOR12061682",
+        "NOR40122103"
       ]
     },
     {
@@ -420,15 +444,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "60",
-      "dokumentnummer": "NOR40154839",
-      "hash": "sha256:29f90be40dcfa8cf43fc711063bfede2cfb7387e9d7f8cf146f250f59641cafc",
+      "dokumentnummer": "NOR40282468",
+      "hash": "sha256:9c16db3cc9139088d8e2129f406e8390eb219585bef81c1fb7e5cfd6551fed9b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
       ],
       "historisch": [
-        "NOR12064630"
+        "NOR12064630",
+        "NOR40154839"
       ]
     },
     {
@@ -436,15 +461,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "61",
-      "dokumentnummer": "NOR40122105",
-      "hash": "sha256:a713cd708098444b46fdb18a31ff0e231681f428e1b073cd69dbd1c8e26b36d5",
+      "dokumentnummer": "NOR40282469",
+      "hash": "sha256:5c6efabc199301aab1459e6fe1577c2ac39b0ddf80d705c8533900015dd217d0",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
       ],
       "historisch": [
-        "NOR40021222"
+        "NOR40021222",
+        "NOR40122105"
       ]
     },
     {
@@ -458,7 +484,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-28",
+      "notiz": "aufgehoben mit BGBl. I Nr. 126/2026; nur noch als Altfassung zitiert"
     },
     {
       "kurz": "ZDG",
@@ -471,7 +499,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-28",
+      "notiz": "aufgehoben mit BGBl. I Nr. 126/2026; nur noch als Altfassung zitiert"
     },
     {
       "kurz": "ZDG",
@@ -491,12 +521,15 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "65",
-      "dokumentnummer": "NOR40021231",
-      "hash": "sha256:efad22bd1a423f79d111974f3c77cb3cfbdb7b3d07ef71b408120c452ad711be",
+      "dokumentnummer": "NOR40282470",
+      "hash": "sha256:80051dec3b52eb0150c574eb537da9d7e44e1e5fd33995aa7dc87741fc64881e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40021231"
       ]
     },
     {
@@ -575,12 +608,15 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40249162",
-      "hash": "sha256:082d5b2e0464932740eaa802fbe783413f12f76dff458b561223e75ae8a738bc",
+      "dokumentnummer": "NOR40282464",
+      "hash": "sha256:75e3376a4b00139fa09aa3e6c751e2d5e1e88b646a40f497e3afea1e96db6e71",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Bezuege.lean"
+      ],
+      "historisch": [
+        "NOR40249162"
       ]
     },
     {
@@ -795,16 +831,17 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40263247",
-      "hash": "sha256:a68a1d4d57aa3399f2273e678a0508122f2cfb3d45c4f392e25e1fc441eb0b5e",
+      "dokumentnummer": "NOR40282448",
+      "hash": "sha256:8a6f4261cd637af0272789ed7f79a50009fef05c9ce90f43d820f1428ac4764c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-27",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Einrichtung.lean"
       ],
       "historisch": [
+        "NOR40211677",
         "NOR40221547",
-        "NOR40211677"
+        "NOR40263247"
       ]
     },
     {
@@ -830,16 +867,17 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "6b",
-      "dokumentnummer": "NOR40211679",
-      "hash": "sha256:b8e4616420082b88cb8efed104062f53892c0eead27f9600273f7a2ca15841f3",
+      "dokumentnummer": "NOR40282450",
+      "hash": "sha256:f8436edba39b4d2fd5c121cd0fa479e522fbd7ee58be30505300fe0a027f7cf0",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-27",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Erloeschen.lean"
       ],
       "historisch": [
+        "NOR40122111",
         "NOR40141477",
-        "NOR40122111"
+        "NOR40211679"
       ]
     },
     {
@@ -902,15 +940,16 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "38",
-      "dokumentnummer": "NOR40263260",
-      "hash": "sha256:4b2b4b8661d6d22e5f6092cb4e0bc72330352bb2b2b48a247498defeff4251d8",
+      "dokumentnummer": "NOR40282465",
+      "hash": "sha256:0cb98fd255e1e1eb1cc37dd134fde7e8a57119aa819b3294325ccf546c2432c3",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-27",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Einrichtung.lean"
       ],
       "historisch": [
-        "NOR40211685"
+        "NOR40211685",
+        "NOR40263260"
       ]
     },
     {
@@ -934,15 +973,57 @@
       "gesetzesnummer": "10005603",
       "art": "§",
       "nummer": "76c",
-      "dokumentnummer": "NOR40270926",
-      "hash": "sha256:3771ba49dafa920ab3cd037fe0f24b0f0bf92854c27a46fc12fe24c11ec471d7",
+      "dokumentnummer": "NOR40282471",
+      "hash": "sha256:f4ff160c0279680e7020f2307a1d8c2012e50dc51337579d1bedd0b1df8ba660",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-27",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ZDG/Aenderung.lean",
         "AustrianLawLean/ZDG/Einrichtung.lean",
         "AustrianLawLean/ZDG/Erloeschen.lean",
         "AustrianLawLean/ZDG/Widerruf.lean"
+      ],
+      "historisch": [
+        "NOR40270926"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40282473",
+      "hash": "sha256:e64020d9ff35ba5deef48628588e8eea359956e13e07b8cb43c39d955ccecc29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ZDG/Verlaengerung.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40282458",
+      "hash": "sha256:a7e5433d6c476fafeee6d5f461591b247c2bc90d961805a682e8b0b72ff6d6b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aufschub.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "76a",
+      "dokumentnummer": "NOR40249168",
+      "hash": "sha256:eed949cee0e8331ed0d594120261480e2f7ab07903d94961f30737a9aec5a5b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ZDG/DiagrammZivildienst.lean"
       ]
     }
   ],

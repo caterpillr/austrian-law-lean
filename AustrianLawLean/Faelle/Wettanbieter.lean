@@ -33,7 +33,7 @@ Der Fall führt durch mehrere Module: Wettgebühr (`GebG.Wettgebuehr`), Glückss
 
 ## Verwendete Normen
 
-RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: GebG 1957 § 33 TP 17 (`NOR40273691`), § 16 Abs 5 (`NOR40124242`), § 28 Abs 3 (`NOR40130701`); GSpG § 57 (`NOR40269942`), § 59 (`NOR40217922`);
+RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: GebG 1957 § 33 TP 17 (`NOR40273691`), § 16 Abs 5 (`NOR40124242`), § 28 Abs 3 (`NOR40130701`); GSpG § 57 (`NOR40282765`), § 59 (`NOR40282766`);
 FAG 2024 § 15 (`NOR40258543`); Tiroler Zuschlagsabgabegesetz § 1 und § 2 (`LTI40039464`, `LTI40039465`); Wiener Wettterminalabgabegesetz § 3 (`LWI40018000`).
 
 ## Nicht modelliert

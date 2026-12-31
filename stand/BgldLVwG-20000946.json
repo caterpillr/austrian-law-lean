@@ -1,0 +1,37 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000946",
+  "indizes": [
+    "0015 Landesverwaltungsgericht"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldLVwG",
+      "gesetzesnummer": "20000946",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029543",
+      "hash": "sha256:5a9de701f8eda105b602a3dc79c28b84582ef844b6057bf0ef68144ebff3bcd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldLVwG/Bezugsanpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLVwG",
+      "gesetzesnummer": "20000946",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "LBG40029547",
+      "hash": "sha256:11537266c6dadee43d7b538200ab7f308847fb35a97c7dd45fc4563fcedc3d14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldLVwG/Bezugsanpassung.lean"
+      ]
+    }
+  ]
+}

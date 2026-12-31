@@ -1,12 +1,14 @@
 # Epileptischer Anfall: Wann darf ich wieder Auto fahren?
 
-[← Alle Diagramme](diagramme.md)
+[← Alle Entscheidungsbäume](diagramme.md)
 
 Nach einem Anfall gelten in Österreich Wartezeiten. Der Baum folgt § 12a der Führerscheingesetz-Gesundheitsverordnung (FSG-GV) und gilt **nur für die Gruppe 1** (Auto, Motorrad, Moped), nicht für Lkw und Bus.
 
-Ob Sie fahren dürfen, entscheidet nicht der Baum, sondern die Behörde nach einem ärztlichen Gutachten. **Sprechen Sie nach einem Anfall mit Ihrer Ärztin oder Ihrem Arzt und fahren Sie bis zur Klärung nicht.** Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+Ob Sie fahren dürfen, entscheidet nicht der Baum, sondern die Behörde nach einem ärztlichen Gutachten. **Sprechen Sie nach einem Anfall mit Ihrer Ärztin oder Ihrem Arzt und fahren Sie bis zur Klärung nicht.**
 
 <!-- SVG:anfall|Entscheidungsbaum: Ich hatte einen epileptischen Anfall: Wann darf ich wieder Auto fahren? -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 ## Was Sie wissen sollten
 

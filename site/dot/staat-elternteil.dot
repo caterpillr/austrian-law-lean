@@ -1,0 +1,30 @@
+digraph "Bild 4: Ein Elternteil hat verloren" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4: Ein Elternteil hat verloren"; labelloc=t; fontname="Helvetica";
+  "elt" [label="Hat Ihre Mutter, Ihr Vater oder\nein Wahlelternteil damals die\nösterr. Staatsbürgerschaft durch\nAnnahme einer anderen verloren?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Hat Ihre Mutter, Ihr Vater oder ein Wahlelternteil damals die österr. Staatsbürgerschaft durch Annahme einer anderen verloren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#dbe9f7"];
+  "kind" [label="Waren Sie damals minderjährig\nund ledig?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Waren Sie damals minderjährig und ledig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#f2f2f2"];
+  "and" [label="Blieb der andere Elternteil\nösterreichische Staatsbürgerin\noder Staatsbürger?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Blieb der andere Elternteil österreichische Staatsbürgerin oder Staatsbürger?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#f2f2f2"];
+  "folgt" [label="Folgten Sie dem Elternteil von\nRechts wegen in die andere\nStaatsangehörigkeit, oder wären\nSie gefolgt, hätten Sie sie\nnicht schon gehabt?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Folgten Sie dem Elternteil von Rechts wegen in die andere Staatsangehörigkeit, oder wären Sie gefolgt, hätten Sie sie nicht schon gehabt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#f2f2f2"];
+  "vierzehn" [label="Waren Sie 14 oder älter und\nhaben Sie nicht ausdrücklich\nzugestimmt?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Waren Sie 14 oder älter und haben Sie nicht ausdrücklich zugestimmt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#f2f2f2"];
+  "nerstr" [label="Der Verlust des Elternteils hat\nsich nicht auf Sie erstreckt. Ihr\neigener Erwerb: Bild 1. War das\nvor Jahren: es zählt das Recht\nvon damals.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Der Verlust des Elternteils hat sich nicht auf Sie erstreckt. Ihr eigener Erwerb: Bild 1. War das vor Jahren: es zählt das Recht von damals.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#d0d0d0", peripheries=2];
+  "erstr" [label="Der Verlust hat sich auf Sie\nerstreckt. Sofort beraten lassen.\nEs gibt einen Weg zurück, mit\nFrist: siehe unter den Bildern.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Der Verlust hat sich auf Sie erstreckt. Sofort beraten lassen. Es gibt einen Weg zurück, mit Frist: siehe unter den Bildern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#d0d0d0", peripheries=2];
+  "erstroffen" [label="Offen: Der Verlust kann sich auf\nSie erstreckt haben. Fragen Sie\ndie Behörde.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.erstrecktAufKind", tooltip="Offen: Der Verlust kann sich auf Sie erstreckt haben. Fragen Sie die Behörde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#d0d0d0", peripheries=2];
+  "neigen" [label="Durch den Elternteil nicht\nverloren. Ihr eigener Erwerb:\nBild 1. Militärdienst: Bild 6.\nWar das vor Jahren: es zählt das\nRecht von damals.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.ohne_willenserklaerung_kein_verlust", tooltip="Durch den Elternteil nicht verloren. Ihr eigener Erwerb: Bild 1. Militärdienst: Bild 6. War das vor Jahren: es zählt das Recht von damals.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40154209/NOR40154209.html", fillcolor="#d0d0d0", peripheries=2];
+  "elt" -> "kind" [label="ja"];
+  "kind" -> "and" [label="ja"];
+  "and" -> "nerstr" [label="ja"];
+  "and" -> "folgt" [label="nein"];
+  "folgt" -> "vierzehn" [label="ja"];
+  "vierzehn" -> "nerstr" [label="ja"];
+  "vierzehn" -> "erstr" [label="nein"];
+  "vierzehn" -> "erstroffen" [label="unklar"];
+  "folgt" -> "nerstr" [label="nein"];
+  "folgt" -> "erstroffen" [label="unklar"];
+  "and" -> "erstroffen" [label="unklar"];
+  "kind" -> "nerstr" [label="nein"];
+  "kind" -> "erstroffen" [label="unklar"];
+  "elt" -> "neigen" [label="nein"];
+  "elt" -> "erstroffen" [label="unklar"];
+}

@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Unterhalt der Eltern zählt bei der Ausgleichszulage, auch wenn sie nichts zahlen.** Haben Sie gegen Eltern, mit denen Sie leben, einen Unterhaltsanspruch, wird pauschal ein Teil ihres Nettoeinkommens angerechnet. Ist die Forderung trotz Exekution uneinbringlich oder ihre Verfolgung offenbar aussichtslos oder unzumutbar, zählt nur, was tatsächlich kommt (§ 294 ASVG).
+- **Die Ausgleichszulage beginnt bei spätem Antrag höchstens einen vollen Monat rückwirkend.** Wer die Voraussetzungen erst nach dem Pensionsbeginn erfüllt und den Antrag später stellt, bekommt sie frühestens ab Beginn des Monats vor dem Antragstag (§ 296 ASVG).
+- **Vierzig Jahre Arbeit bringen beim Pensionsbonus mehr als dreißig.** 2027 gebührt zur eigenen Pension allein lebenden Personen mit 480 Beitragsmonaten aus Erwerbsarbeit höchstens 508,56 Euro, mit 360 höchstens 199,40 Euro, jeweils nur bis zu einer Einkommensgrenze (§ 299a ASVG).

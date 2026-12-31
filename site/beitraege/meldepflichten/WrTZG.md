@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie wollen in Wien als Besamungstechnikerin, Besamungstechniker oder Eigenbestandsbesamer (Besamung im eigenen Betrieb) arbeiten. | Landwirtschaftskammer für Wien, mit den Nachweisen zur Eignung und zur Verlässlichkeit | Pflicht: vor Beginn der Tätigkeit. | wer beginnen will, nicht Tierärztinnen und Tierärzte; nicht, wer beim Inkrafttreten 2022 schon rechtmäßig so tätig war | [§ 12 Abs 4 Wr. TZG 2021](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015613/LWI40015613.html) · [Modell](AustrianLawLean/WrTZG/Besamung.lean) |

@@ -1,0 +1,24 @@
+digraph "Bild 2b: Master nach einem Abschluss" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2b: Master nach einem Abschluss"; labelloc=t; fontname="Helvetica";
+  "schonM" [label="Haben Sie schon einen\nMaster oder ein\nDiplomstudium abgeschlossen?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Haben Sie schon einen Master oder ein Diplomstudium abgeschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#dbe9f7"];
+  "monM" [label="Den Master spätestens 30\nMonate nach dem Abschluss\n(Bachelor oder gleichwertig)\nbegonnen?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Den Master spätestens 30 Monate nach dem Abschluss (Bachelor oder gleichwertig) begonnen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "semM" [label="Dieses Vorstudium höchstens\n3 Semester über der\nStudienzeit abgeschlossen?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Dieses Vorstudium höchstens 3 Semester über der Studienzeit abgeschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "k-weiter3" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.altersgrenzeEingehalten", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-master-semester" [label="Offen: Dienste,\nMutterschutz und\nwichtige Gründe\nzählen nicht mit.\nAußerdem kann die\nÜberschreitung auf\nAntrag nachgesehen\nwerden (etwa\nAusland, Kind,\nBehinderung,\nKrankheit). Fragen\nSie, sonst keine\nBeihilfe.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Dienste, Mutterschutz und wichtige Gründe zählen nicht mit. Außerdem kann die Überschreitung auf Antrag nachgesehen werden (etwa Ausland, Kind, Behinderung, Krankheit). Fragen Sie, sonst keine Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244265/NOR40244265.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-abschluss-offen" [label="Offen: Fragen Sie\nbei der\nStipendienstelle (ob\nIhr Diplom zählt)\nund stellen Sie den\nAntrag fristgerecht\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Fragen Sie bei der Stipendienstelle (ob Ihr Diplom zählt) und stellen Sie den Antrag fristgerecht (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-master-fristen" [label="Offen: Präsenz-,\nAusbildungs-, Zivil-\nund\nFreiwilligendienst,\nMutterschutz und\nwichtige Gründe\n(Krankheit,\nSchwangerschaft,\nunvorhergesehenes\nEreignis) zählen\nnicht mit. Fragen\nSie. Ohne solchen\nGrund: keine\nBeihilfe.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Präsenz-, Ausbildungs-, Zivil- und Freiwilligendienst, Mutterschutz und wichtige Gründe (Krankheit, Schwangerschaft, unvorhergesehenes Ereignis) zählen nicht mit. Fragen Sie. Ohne solchen Grund: keine Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zweit-nein" [label="Keine\nStudienbeihilfe für\nein weiteres\nStudium: nach einem\nAbschluss nur noch\nfür den ersten\nMaster oder ein\nDoktorat (ein\nzweiter Master oder\nein zweites Doktorat\nnicht).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Keine Studienbeihilfe für ein weiteres Studium: nach einem Abschluss nur noch für den ersten Master oder ein Doktorat (ein zweiter Master oder ein zweites Doktorat nicht).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "schonM" -> "monM" [label="nein"];
+  "monM" -> "semM" [label="ja"];
+  "semM" -> "k-weiter3" [label="ja"];
+  "semM" -> "k-master-semester" [label="nein"];
+  "semM" -> "k-abschluss-offen" [label="unklar"];
+  "monM" -> "k-master-fristen" [label="nein"];
+  "monM" -> "k-abschluss-offen" [label="unklar"];
+  "schonM" -> "k-zweit-nein" [label="Master"];
+  "schonM" -> "k-abschluss-offen" [label="Diplom"];
+  "schonM" -> "k-abschluss-offen" [label="unklar"];
+}

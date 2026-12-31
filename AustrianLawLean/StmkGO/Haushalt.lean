@@ -89,8 +89,9 @@ keiner Genehmigung“.
 
 ## Nicht modelliert
 
-* § 76 (Verfahren zum Voranschlag), § 78 Abs 2 Z 1 im Einzelnen (Wertung), § 80 Abs 1, 2, 4 bis 6, § 81, § 82 Abs 1, 3 und 4 sowie die Grenze für wirtschaftliche Unternehmungen in Abs 2,
-  § 88 (Entwurf und Auflage), § 89 Abs 1 bis 5.
+* § 78 Abs 2 Z 1 im Einzelnen (Wertung), § 82 Abs 1, 3 und 4 sowie die Grenze für wirtschaftliche Unternehmungen in Abs 2,
+  § 88 (Entwurf und Auflage), § 89 Abs 1 bis 5. Die Auflage, die Haushaltsführung ohne Voranschlag, der Vollzug, Darlehen und
+  Haftungen (§§ 76, 77, 79 bis 81) stehen, mit dem dort Offengelassenen, in `StmkGO.Haushaltsfuehrung`.
 * § 90 Abs 3 (wirtschaftliche Betrachtung), Abs 4 Versagungsgründe, Abs 5 und 5a (Rechtswirksamkeit erst mit Genehmigung).
 * § 76 Abs 2 Z 2: Der Gemeinderat beschließt mit dem Voranschlag die Höhe der erforderlichen Kassenstärker; ob ein Betrag
   diese Höhe einhält, prüft das Modell nicht (nur die Grenze des § 82 Abs 2).

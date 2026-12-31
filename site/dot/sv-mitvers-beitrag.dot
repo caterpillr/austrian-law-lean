@@ -1,0 +1,23 @@
+digraph "Mitversicherung: Kostet sie einen Zusatzbeitrag?\nNur, wenn Sie jemanden mitversichern können." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Mitversicherung: Kostet sie einen Zusatzbeitrag?\nNur, wenn Sie jemanden mitversichern können."; labelloc=t; fontname="Helvetica";
+  "kp" [label="Mitversichert als Kind (auch Stief-,\nPflegekind, Enkel) oder weil sie Sie\npflegt? (Erwachsenes Kind, das nur\nden Haushalt führt: unklar)", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.befreit", tooltip="Mitversichert als Kind (auch Stief-, Pflegekind, Enkel) oder weil sie Sie pflegt? (Erwachsenes Kind, das nur den Haushalt führt: unklar)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#dbe9f7"];
+  "erz" [label="Erzieht die Person ein Kind unter 18\nim Haushalt, oder hat sie mindestens\nvier Jahre Kinder erzogen?", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.befreit", tooltip="Erzieht die Person ein Kind unter 18 im Haushalt, oder hat sie mindestens vier Jahre Kinder erzogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#f2f2f2"];
+  "pg" [label="Hat die Person selbst Pflegegeld\nab Stufe 3?", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.befreit", tooltip="Hat die Person selbst Pflegegeld ab Stufe 3?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#f2f2f2"];
+  "netto" [label="Ihr Nettoeinkommen im Monat: höchstens\n2 064,12 € (2026) oder\n2 132,24 € (2027)?", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.folge2026", tooltip="Ihr Nettoeinkommen im Monat: höchstens 2 064,12 € (2026) oder 2 132,24 € (2027)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#f2f2f2"];
+  "z-keiner" [label="Kein Zusatzbeitrag.", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.befreit", tooltip="Kein Zusatzbeitrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-antrag" [label="Die Kasse muss den Beitrag erlassen\noder senken. Stellen Sie einen Antrag.", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.folge2026", tooltip="Die Kasse muss den Beitrag erlassen oder senken. Stellen Sie einen Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-voll" [label="Zusatzbeitrag: 3,4 Prozent Ihrer Bei-\ntragsgrundlage, Sie zahlen ihn selbst.\nBei sozialer Not: Antrag auf Erlass\noder Senkung.", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.betrag", tooltip="Zusatzbeitrag: 3,4 Prozent Ihrer Bei- tragsgrundlage, Sie zahlen ihn selbst. Bei sozialer Not: Antrag auf Erlass oder Senkung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-offen" [label="Offen: Fragen Sie die Kasse, ob ein\nZusatzbeitrag anfällt.", URL="docs/AustrianLawLean/ASVG/Zusatzbeitrag51d.html#AustrianLawLean.ASVG.Zusatzbeitrag51d.folge2026", tooltip="Offen: Fragen Sie die Kasse, ob ein Zusatzbeitrag anfällt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275016/NOR40275016.html", fillcolor="#d0d0d0", peripheries=2];
+  "kp" -> "z-keiner" [label="ja"];
+  "kp" -> "erz" [label="nein"];
+  "erz" -> "z-keiner" [label="ja"];
+  "erz" -> "pg" [label="nein"];
+  "pg" -> "z-keiner" [label="ja"];
+  "pg" -> "netto" [label="nein"];
+  "netto" -> "z-antrag" [label="ja"];
+  "netto" -> "z-voll" [label="nein"];
+  "kp" -> "z-offen" [label="unklar"];
+}

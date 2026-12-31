@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20008945",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "FH-Zusatzprüfungs-Förderungsverordnung",
+      "gesetzesnummer": "20008945",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40164919",
+      "hash": "sha256:f8d6a7d1f4c9192823bcabbbd9d6c100261e806c10b709e24eaf66f1076617af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}
