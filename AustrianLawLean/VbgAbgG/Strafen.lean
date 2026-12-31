@@ -26,7 +26,7 @@ Zitate (wörtlich, RIS, Landesnorm):
 
 § 10 Abs 1 Satz 1 Vlbg. AbgG: „Eine Abgabenhinterziehung begeht eine Person, die als abgabepflichtige Person oder bei Wahrnehmung der Angelegenheiten für eine abgabepflichtige Person zu ihrem oder einer anderen Person Vorteil vorsätzlich eine Abgabenverkürzung dadurch bewirkt, dass sie eine abgabenrechtliche Offenlegungs-, Anzeige- oder Wahrheitspflicht verletzt.“
 
-Rechtsprechung: Abfrage im RIS geplant (`state/work/grundsteuer-abgaben-2-rest/RIS-WANT.md`); bis zur Antwort kein Rechtssatz in diesem Modul.
+Rechtsprechung (RIS, Abfrage des Lesers; Entscheidungstexte, keine Rechtssätze): VwGH 2011/17/0217 (15.12.2014) und VwGH 2013/17/0507 (24.06.2014) zitieren ältere Fassungen (Abgabengesetz LGBl. Nr. 56/2009, Stammfassung ab 1. Jänner 2010); der dort zitierte § 17 Abs 1 bis 4 der Stammfassung entspricht im Strafrahmen dem heutigen § 10 Abs 2 bis 4. Die Fassung 2014 bis 2018 ist nicht gelesen. VwGH 2015/17/0015 (27.10.2017) betrifft die Kriegsopferabgabe, keinen Strafrahmen. Suche ‚Abgabengesetz‘ mit ‚Abgabenhinterziehung‘: VwGH 3 Treffer, VfGH 1 Treffer, LVwG Vorarlberg 1 Treffer, Justiz 0; zu §§ 10 bis 12 der geltenden Fassung keine Entscheidung gefunden (Normsuche ‚Vlbg AbgG‘ beim VwGH: 0 Treffer). Kein Rechtssatz in diesem Modul.
 
 ## Geltungsbeginn
 

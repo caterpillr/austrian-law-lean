@@ -22,7 +22,7 @@ Zitate (wörtlich, RIS, Landesnorm):
 
 § 4 Abs 4 Sbg. JagdrAbgG: „Die Jagdrechtsabgabe ist bis zum 15. Juli des jeweiligen Abgabenzeitraumes (Kalenderjahres) zu entrichten (Abgabenfälligkeitszeitpunkt).“
 
-Rechtsprechung: Abfrage im RIS geplant (`state/work/grundsteuer-abgaben-2-rest/RIS-WANT.md`); bis zur Antwort kein Rechtssatz in diesem Modul.
+Rechtsprechung (RIS, Abfrage des Lesers): VwGH, VfGH, LVwG Salzburg und Justiz mit den Suchworten ‚Jagdrechtsabgabe‘ und ‚Jagdrechtsabgabegesetz‘ sowie die Normsuche ‚Sbg JagdrAbgG‘ beim VwGH: jeweils 0 Treffer. Kein Rechtssatz in diesem Modul. Verordnungen nach § 2 Abs 2 Satz 2 im Landesrecht: ohne Treffer (eine andere Suchform wurde nicht versucht).
 
 ## Geltungsbeginn
 

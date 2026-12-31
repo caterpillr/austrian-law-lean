@@ -28,7 +28,7 @@ Zitate (wörtlich, RIS, Landesnorm):
 
 § 2a Abs 1 lit a und b Stmk. KanalG 1988: „a) zusammenhängende Entsorgungsgebiete mit mehr als 15.000 Einwohnerwerten bis zum 31. Dezember 2000, b) zusammenhängende Entsorgungsgebiete von 2000 bis 15.000 Einwohnerwerten bis zum 31. Dezember 2005“
 
-Rechtsprechung: Abfrage im RIS geplant (`state/work/grundsteuer-abgaben-2-rest/RIS-WANT.md`); bis zur Antwort kein Rechtssatz in diesem Modul.
+Rechtsprechung (RIS, Abfrage des Lesers; Entscheidungstexte, keine Rechtssätze): VwGH 2007/17/0142 (16.11.2011): Eine Ausnahme nach § 4 Abs 5 setzt nach dem Entscheidungstext einen Bescheid der Baubehörde voraus (dort mit Verweis auf 99/17/0185). VwGH 2015/06/0118 (27.03.2018): Die Frage, wie die kürzeste Entfernung zu messen ist, wurde nicht entschieden; die Revision legte keine Rechtsfrage von grundsätzlicher Bedeutung dar, das Verwaltungsgericht stützte sich auf die Plandarstellung. Suche ‚Kanalgesetz 1988‘: VfGH 0 Treffer, VwGH 80 Treffer (davon die oben genannten gelesen), LVwG Steiermark 11 Treffer (nicht ausgewertet). Suche ‚Anschlusspflicht‘ mit ‚100 m‘ beim VwGH: 72 Treffer, nicht ausgewertet. Fassung des § 4 vor dem 1. Juli 2010: nicht gelesen.
 
 ## Geltungsbeginn
 
