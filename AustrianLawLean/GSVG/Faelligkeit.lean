@@ -156,7 +156,7 @@ def ratenTermine (feststellungsjahr anzahl : Nat) : List Datum :=
   (List.range anzahl).map fun i => quartalsFaellig (feststellungsjahr + 1 + i / 4) (i % 4 + 1)
 
 /-- § 35 Abs 3 Satz 3: Spätester Tag der Fälligkeit solcher Beiträge: Ende des Monats, der dem Ende der Pflichtversicherung folgt,
-    oder des Monats, in dem der Pensionsstichtag liegt; `endeMonat` und `stichtag` als (Jahr, Monat), was früher kommt.
+    oder des Monats, in dem der Pensionsstichtag liegt; `endeMonat` und `stichtag` als (Jahr, Monat). Treffen beide zu, zählt das frühere (Lesart, der Satz sagt nur „oder“).
     @key p35/abs3/satz3 -/
 def spaetesteFaelligkeit (termin : Datum) (endeMonat stichtag : Option (Nat × Nat)) : Datum :=
   let ende := endeMonat.map fun (j, m) => if m = 12 then monatlichFaellig (j + 1) 1 else monatlichFaellig j (m + 1)
