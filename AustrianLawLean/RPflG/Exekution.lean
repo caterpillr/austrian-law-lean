@@ -1,0 +1,197 @@
+import AustrianLawLean.RPflG.Verlassenschaft
+
+/-!
+# Richter oder Rechtspfleger in Exekutionssachen (§ 17 RPflG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, in Kraft am 30. Dezember 2026. Rechtspflegergesetz (Gesetzesnummer `10002703`), § 17 (`NOR40243569`, in Kraft seit
+1. Mai 2022 nach § 45 Abs 17).
+
+Zitate:
+* **§ 17 Abs 1:** „Der Wirkungskreis in Zivilprozeßsachen umfaßt ausschließlich die Geschäfte nach § 16 Abs. 1.“
+* **§ 17 Abs 2 Z 3:** „die Aufnahme eines Vermögensverzeichnisses;“
+* **§ 17 Abs 3 Z 3:** „die Festsetzung des Schadens und die Auferlegung einer Mutwillensstrafe nach § 63b EO.“
+
+## Geltungsbeginn
+
+Die hier modellierte Fassung des § 17 Abs 2 gilt seit 1. Mai 2022 (§ 45 Abs 17). Für einen früheren Stichtag gibt das Modell
+`fassungNichtModelliert` aus. Der Stichtag ist der Tag, an dem der Antrag bei Gericht einlangt oder die Entscheidung von Amts wegen
+getroffen wird (**Lesart** nach dem Muster des § 46 Abs 4).
+
+## Befunde
+
+* **Der Zusammenhang entscheidet mit.** Aufschiebungsanträge gehen an den Rechtspfleger nur im Zusammenhang mit den Geschäften der Z 1 und 2,
+  Vollzugsbeschwerden auch im Zusammenhang mit dem Vermögensverzeichnis (Z 3). Ein Aufschiebungsantrag zum Vermögensverzeichnis bleibt
+  beim Richter (`aufschiebung_beim_vermoegensverzeichnis`, **Lesart** aus dem Wortlaut der Z 4 gegenüber Z 5 und aus § 1).
+* **Was § 17 nicht nennt**, ordnet das Modell dem Richter zu (**Lesart** aus § 1: nur übertragene Geschäfte); die Zwangsverwaltung ist bei der
+  Sicherstellung ausdrücklich ausgenommen, die Zwangsversteigerung einer Liegenschaft kommt in Abs 2 nicht vor.
+* **Vorbehalte gehen vor:** Ausländisches Recht, Eid, Haft, Berichte und Beschwerden (§ 16 Abs 2) und ein ausländischer Titel bis zur
+  Rechtskraft seiner Vollstreckbarerklärung gehen vor jeder Zuteilung (`auslandstitel_richter`).
+
+## Rechtsprechung
+
+Keine Rechtssätze zu § 17 gefunden: VwGH und Justiz, Normen ‚RpflG 1985‘ und ‚RpflG 1962‘ (30. 12. 2026).
+
+## Spannungen
+
+Keine bekannt.
+
+## Nicht modelliert
+
+* Die Richtigkeit der Einordnung eines Exekutionsmittels nach der EO; die Art des Geschäfts ist Eingabe.
+* § 9 und § 10 (der Richter kann die Erledigung an sich ziehen oder vorbehalten; Vorlagepflicht): das Modell sagt, wer nach dem
+  Wirkungskreis zuständig ist.
+* Die Vorgängerfassungen des § 17 (2021, 2017 und früher) und die Übergangsregeln des § 46 Abs 4 für Anträge ab 2017.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 17 RPflG (Richter oder Rechtspfleger in Zivilprozess- und Exekutionssachen: Pfändung, Sicherstellung, Vermögensverzeichnis, Aufschiebung, Vollzugsbeschwerde, ausländischer Titel) | `auslandstitel_richter`, `aufschiebung_beim_vermoegensverzeichnis`, `beispiel_exekution`
+
+namespace AustrianLawLean.RPflG.Exekution
+
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.RPflG.Verlassenschaft (Zustaendigkeit AllgemeineVorbehalte GemeinsamesGeschaeft musterOhneVorbehalt)
+
+/-- Beginn der modellierten Fassung des § 17 (1. Mai 2022). -/
+def beginnFassung : Tag := tagNr 2022 5 1
+
+/-- Worauf sich ein Aufschiebungsantrag oder eine Beschwerde bezieht. -/
+inductive Zusammenhang where
+  /-- Ein Geschäft der Z 1 (Exekution zur Hereinbringung). -/
+  | hereinbringung
+  /-- Ein Geschäft der Z 2 (Sicherstellung). -/
+  | sicherstellung
+  /-- Die Aufnahme eines Vermögensverzeichnisses (Z 3). -/
+  | vermoegensverzeichnis
+  /-- Ein anderes Exekutionsverfahren. -/
+  | anderes
+  deriving Repr, DecidableEq
+
+/-- Die Gründe eines Aufschiebungsantrags, die § 17 Abs 2 Z 4 nennt. -/
+inductive Aufschiebungsgrund where
+  /-- § 42 Abs 1 Z 2a, 3, 4 oder 6 EO. -/
+  | eo42 (ziffer : Nat)
+  /-- § 45a EO. -/
+  | eo45a
+  /-- § 264 EO. -/
+  | eo264
+  /-- § 11 Abs 3 GEG. -/
+  | geg11Abs3
+  /-- Anlässlich eines Antrags auf Aufhebung einer gesetzwidrig oder irrtümlich erteilten Bestätigung der Vollstreckbarkeit. -/
+  | bestaetigungAufheben
+  /-- Ein anderer Grund. -/
+  | anderer
+  deriving Repr, DecidableEq
+
+/-- Steht der Grund in § 17 Abs 2 Z 4? Von § 42 Abs 1 EO nur die Ziffern 2a (hier 2), 3, 4 und 6. Die Ziffer 2a ist als `2` eingegeben;
+eine Ziffer 2 ohne a kommt nicht vor. -/
+def Aufschiebungsgrund.genannt : Aufschiebungsgrund → Bool
+  | .eo42 z => z == 2 || z == 3 || z == 4 || z == 6
+  | .eo45a | .eo264 | .geg11Abs3 | .bestaetigungAufheben => true
+  | .anderer => false
+
+/-- Das Geschäft in einer Exekutionssache. -/
+inductive Geschaeft where
+  /-- Zwangsweise Pfandrechtsbegründung nach §§ 88 bis 96 EO (Z 1 lit a). -/
+  | pfandrechtsbegruendung
+  /-- Exekution auf das bewegliche Vermögen nach §§ 249 bis 345 EO (Z 1 lit b). -/
+  | beweglichesVermoegen
+  /-- Exekution zur Sicherstellung nach §§ 371, 372 EO oder Sicherstellungsaufträgen nach §§ 232, 233 BAO (Z 2). `mittelNach374` sagt, ob
+  sie mit den Exekutionsmitteln des § 374 Abs 1 EO geführt wird, `zwangsverwaltung`, ob es eine Zwangsverwaltung ist. -/
+  | sicherstellung (mittelNach374 zwangsverwaltung : Bool)
+  /-- Aufnahme eines Vermögensverzeichnisses (Z 3). -/
+  | vermoegensverzeichnis
+  /-- Entscheidung über einen Aufschiebungsantrag (Z 4). -/
+  | aufschiebung (grund : Aufschiebungsgrund) (zu : Zusammenhang)
+  /-- Vollzugsbeschwerde nach § 68 EO oder Beschwerde nach § 84 Abs 3 EO (Z 5). -/
+  | vollzugsbeschwerde (zu : Zusammenhang)
+  /-- Festsetzung des Schadens und Mutwillensstrafe nach § 63b EO (Abs 3 Z 3). -/
+  | mutwillensstrafe
+  /-- Versagung der Vollstreckung eines ausländischen Titels (Abs 3 Z 2). -/
+  | versagungAuslandstitel
+  /-- Eine andere Exekution, etwa die Zwangsversteigerung oder Zwangsverwaltung einer Liegenschaft. -/
+  | anderesGeschaeft
+  deriving Repr, DecidableEq
+
+/-- Umfasst der Wirkungskreis des Rechtspflegers das Geschäft (§ 17 Abs 2)?
+
+@key 10002703/p17/abs2/z1
+@key 10002703/p17/abs2/z2
+@key 10002703/p17/abs2/z3
+@key 10002703/p17/abs2/z4
+@key 10002703/p17/abs2/z5 -/
+def Geschaeft.imWirkungskreis : Geschaeft → Bool
+  | .pfandrechtsbegruendung | .beweglichesVermoegen | .vermoegensverzeichnis => true
+  | .sicherstellung m z => m && !z
+  | .aufschiebung g zu => g.genannt && (zu == .hereinbringung || zu == .sicherstellung)
+  | .vollzugsbeschwerde zu => zu != .anderes
+  | .mutwillensstrafe | .versagungAuslandstitel | .anderesGeschaeft => false
+
+/-- Ein Exekutionsfall. -/
+structure Fall where
+  geschaeft : Geschaeft
+  /-- Ein ausländischer Exekutionstitel, dessen Vollstreckbarerklärung oder Anpassung noch nicht rechtskräftig ist (§ 17 Abs 3 Z 1). -/
+  auslandstitelVorRechtskraft : Bool
+  vorbehalte : AllgemeineVorbehalte
+  deriving Repr
+
+/-- Wer in einer Exekutionssache zuständig ist. `stichtag` ist der Tag, an dem der Antrag einlangt oder von Amts wegen entschieden wird.
+
+@key 10002703/p17/abs3 -/
+def zustaendig (stichtag : Tag) (f : Fall) : Zustaendigkeit :=
+  if stichtag < beginnFassung then .fassungNichtModelliert
+  else if f.auslandstitelVorRechtskraft || f.vorbehalte.greift || !f.geschaeft.imWirkungskreis then .richter
+  else .rechtspfleger
+
+/-- In Zivilprozesssachen (§ 17 Abs 1) gehören nur die gemeinsamen Geschäfte des § 16 Abs 1 dazu; sonst entscheidet der Richter.
+
+@key 10002703/p17/abs1 -/
+def zustaendigZivilprozess (stichtag : Tag) (gemeinsam : Option GemeinsamesGeschaeft) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
+  if stichtag < beginnFassung then .fassungNichtModelliert
+  else match gemeinsam with
+    | some g => Verlassenschaft.zustaendigGemeinsam stichtag g v
+    | none => .richter
+
+/-- Ein ausländischer Titel vor Rechtskraft der Vollstreckbarerklärung geht an den Richter, gleich welches Geschäft. -/
+theorem auslandstitel_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaeft) (v : AllgemeineVorbehalte) :
+    zustaendig t ⟨g, true, v⟩ = .richter := by
+  simp [zustaendig, Nat.not_lt.mpr ht]
+
+/-- Greift ein Vorbehalt des § 16 Abs 2, entscheidet der Richter, auch bei einem Geschäft des Wirkungskreises. -/
+theorem vorbehalt_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaeft) (b : Bool) (v : AllgemeineVorbehalte)
+    (hv : v.greift = true) : zustaendig t ⟨g, b, v⟩ = .richter := by
+  simp [zustaendig, Nat.not_lt.mpr ht, hv]
+
+/-- Ein Aufschiebungsantrag zum Vermögensverzeichnis bleibt beim Richter, gleich aus welchem Grund; die Vollzugsbeschwerde dazu nicht. -/
+theorem aufschiebung_beim_vermoegensverzeichnis (g : Aufschiebungsgrund) :
+    (Geschaeft.aufschiebung g .vermoegensverzeichnis).imWirkungskreis = false ∧
+    (Geschaeft.vollzugsbeschwerde .vermoegensverzeichnis).imWirkungskreis = true := by
+  simp [Geschaeft.imWirkungskreis]
+
+/-- Die einzelnen Zuteilungen und die Grenze 30. April / 1. Mai 2022. -/
+theorem beispiel_exekution :
+    zustaendig (tagNr 2027 1 4) ⟨.beweglichesVermoegen, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.pfandrechtsbegruendung, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.sicherstellung true false, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.sicherstellung true true, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.sicherstellung false false, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.aufschiebung (.eo42 6) .hereinbringung, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.aufschiebung (.eo42 5) .hereinbringung, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.vollzugsbeschwerde .anderes, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.mutwillensstrafe, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.anderesGeschaeft, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2022 4 30) ⟨.beweglichesVermoegen, false, musterOhneVorbehalt⟩ = .fassungNichtModelliert ∧
+    zustaendig (tagNr 2022 5 1) ⟨.beweglichesVermoegen, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.beweglichesVermoegen, false, ⟨false, false, false, false, true⟩⟩ = .richter := by
+  decide
+
+/-- Zivilprozess: das Mahnverfahren macht der Rechtspfleger, alles andere (hier: keines der gemeinsamen Geschäfte) der Richter. -/
+theorem beispiel_zivilprozess :
+    zustaendigZivilprozess (tagNr 2027 1 4) (some (.mahnverfahren false)) musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigZivilprozess (tagNr 2027 1 4) none musterOhneVorbehalt = .richter ∧
+    zustaendigZivilprozess (tagNr 2022 4 30) none musterOhneVorbehalt = .fassungNichtModelliert := by
+  decide
+
+end AustrianLawLean.RPflG.Exekution
