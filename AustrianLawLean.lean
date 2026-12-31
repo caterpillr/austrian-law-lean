@@ -2796,6 +2796,7 @@ import AustrianLawLean.Fragen.Eherecht
 import AustrianLawLean.Fragen.EhrungenStmk
 import AustrianLawLean.Fragen.EhrungenSymbole
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
+import AustrianLawLean.Fragen.EinforstungElementarholz
 import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
@@ -6788,6 +6789,9 @@ import AustrianLawLean.StmkDWG.Entgelt
 import AustrianLawLean.StmkDWG.Verfahren
 import AustrianLawLean.StmkEhrenzG.Ehrenzeichen
 import AustrianLawLean.StmkEinfG.Ablosung
+import AustrianLawLean.StmkEinfG.Bezuege
+import AustrianLawLean.StmkEinfG.Elementarholz
+import AustrianLawLean.StmkEinfG.Verfahren
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFleischUGG.Gesetz
@@ -7498,6 +7502,7 @@ import AustrianLawLean.TirWFG.Mietzins
 import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TirWFG.Sanierungsmiete
 import AustrianLawLean.TirWWSG.Ablosung
+import AustrianLawLean.TirWWSG.Bestand
 import AustrianLawLean.TirWWSG.Holzbezug
 import AustrianLawLean.TirWWSG.Verfahren
 import AustrianLawLean.TJG.Aufenthalt
