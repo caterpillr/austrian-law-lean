@@ -473,6 +473,7 @@ import AustrianLawLean.Alltagsfristen.GentechnikVorsorge
 import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
+import AustrianLawLean.Alltagsfristen.GlBGLaender2
 import AustrianLawLean.Alltagsfristen.GrundkaufLaender
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
