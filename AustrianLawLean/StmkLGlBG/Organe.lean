@@ -20,11 +20,13 @@ vorausgesetzt und nicht geprüft.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. 6. 2023 (`geltungsbeginn`); für frühere Tage geben die Funktionen mit Datum `none`. §§ 37 und 47 sind seither
+Das Gesetz gilt seit 1. 6. 2023 (`geltungsbeginn`); für frühere Tage geben `befugnisseAm` und `bestellfehlerAm` `none` und
+`ruhtWegenAbwesenheit` `offen`. §§ 37 und 47 sind seither
 unverändert. Mit 22. 7. 2026 (LGBl. Nr. 70/2026, `novelle`) sind geändert: § 39 nur in Abs 5 (Geschäftsstelle, nicht gerechnet); § 40
 Abs 9 (früher ‚hat‘ die Kommission Vorschlag und Aufforderung zu übermitteln, heute hat sie das Recht); § 43 Abs 1 (früher war die
 Kommission vor der Bestellung nicht anzuhören); § 50 Abs 1 (früher ruhte die Funktion auch während eines Disziplinarverfahrens und
-einer Suspendierung). `befugnisseAm` und `bestellfehlerAm` geben für Tage vor der Novelle `none`. `ruhtWegenAbwesenheit` betrifft die
+einer Suspendierung). § 58a Abs 2 nennt außerdem § 40 Abs 1, 2 und 11 (Verweise auf die §§ 5 bis 15 neu gefasst) und § 50 Abs 3
+Z 2; die Funktionen geben für diese Stellen nur die heutige Fassung wieder. `befugnisseAm` und `bestellfehlerAm` geben für Tage vor der Novelle `none`. `ruhtWegenAbwesenheit` betrifft die
 Abwesenheit, die in beiden Fassungen gleich geregelt ist.
 
 ## Lesarten und Annahmen
@@ -228,8 +230,8 @@ example : beschluss 3 1 2 = .abgelehnt ↔ 2 ≤ 2 := abgelehnt_genau_ab_zwei 1 
 inductive Antragsteller where
   /-- Bewerberin oder Bewerber um Aufnahme in ein Dienst- oder Ausbildungsverhältnis (Z 1). -/
   | bewerber
-  /-- Bedienstete oder Bediensteter, die oder der eine sie oder ihn treffende Verletzung des Gleichbehandlungsgebotes oder eine
-  Verletzung des Gleichstellungsgebotes behauptet (Z 2). -/
+  /-- Bedienstete oder Bediensteter, die oder der eine ihr oder ihm zugefügte Verletzung des Gleichbehandlungsgebotes nach den §§ 5, 8,
+  9, 10, 11 und 12 oder eine Verletzung des Gleichstellungsgebotes nach § 13 und § 14 behauptet (Z 2, Fassung seit 22. 7. 2026). -/
   | bediensteter (behauptet : Bool)
   /-- Gleichbehandlungsbeauftragte oder -beauftragter (Z 3). -/
   | beauftragter
@@ -387,7 +389,8 @@ structure Kandidatur where
   /-- Hat sie als Bedienstete auf Dienstgeberseite maßgebenden Einfluss auf Personalangelegenheiten oder Regelungen? -/
   massgebenderEinfluss : Wertung
 
-/-- § 47 Abs 6 mit § 3 Z 3: Darf die Person als Kontaktperson bestellt werden? Die Landesregierung und die oberste Dienstbehörde sind
+/-- § 47 Abs 6 mit § 3 Z 3: Steht der Ausschluss der Vertretung der Dienstgeberseite der Bestellung nicht entgegen? Andere
+Voraussetzungen prüft die Funktion nicht. Die Landesregierung und die oberste Dienstbehörde sind
 Organe, keine Kandidatur.
 @key 20001756/p47@LST40030760/abs6 -/
 def bestellbar (k : Kandidatur) : Wertung :=
@@ -413,8 +416,8 @@ inductive Dienststelle where
   | land
   /-- Stadt Graz (Abs 3). -/
   | graz
-  /-- Eine andere Gemeinde (Abs 4). -/
-  | gemeinde
+  /-- Eine andere Gemeinde mit dieser Zahl von Bediensteten (Abs 4). -/
+  | gemeinde (bedienstete : Nat)
   /-- Gemeindeverband: in Abs 2 bis 4 nicht genannt. -/
   | gemeindeverband
 
@@ -425,25 +428,27 @@ geregelt.
 def bestellweg : Dienststelle → Option Bestellweg
   | .land => some .land
   | .graz => some .gemeinderat
-  | .gemeinde => some .gemeinderat
+  | .gemeinde n => if 15 ≤ n then some .gemeinderat else none
   | .gemeindeverband => none
 
-example : bestellweg .land = some .land ∧ bestellweg .graz = some .gemeinderat ∧ bestellweg .gemeinde = some .gemeinderat ∧
-    bestellweg .gemeindeverband = none := by decide
+example : bestellweg .land = some .land ∧ bestellweg .graz = some .gemeinderat ∧ bestellweg (.gemeinde 15) = some .gemeinderat ∧
+    bestellweg (.gemeinde 14) = none ∧ bestellweg .gemeindeverband = none := by decide
 
 /-! ## Ruhen und Enden (§ 50) -/
 
 /-- § 50 Abs 1 Z 2 lit c: Ruht die Funktion am Tag `tag` wegen einer Abwesenheit vom Dienst von `beginn` bis `ende`? Dauert die
 Abwesenheit höchstens drei Monate: nein. Dauert sie länger: außerhalb der Abwesenheit nein, nach den ersten drei Monaten ja, in den
-ersten drei Monaten offen (Lesart im Kopf). `ende` ist der letzte Tag der Abwesenheit.
+ersten drei Monaten offen (Lesart im Kopf). Vor dem 1. 6. 2023 offen. `ende` ist der letzte Tag der Abwesenheit.
 @key 20001756/p50@LST40036355/abs1 -/
 def ruhtWegenAbwesenheit (beginn ende tag : Datum) : Wertung :=
-  if Datum.lt tag beginn || Datum.lt ende tag then .nein
+  if Datum.lt tag geltungsbeginn then .offen
+  else if Datum.lt tag beginn || Datum.lt ende tag then .nein
   else if Datum.lt ende (beginn.plusMonate 3) then .nein
   else if Datum.le (beginn.plusMonate 3) tag then .ja
   else .offen
 
 example : ruhtWegenAbwesenheit ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 1⟩ = .nein := by decide +kernel
+example : ruhtWegenAbwesenheit ⟨2020, 1, 1⟩ ⟨2020, 6, 30⟩ ⟨2020, 5, 1⟩ = .offen := by decide +kernel
 example : ruhtWegenAbwesenheit ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 2, 1⟩ = .offen := by decide +kernel
 example : ruhtWegenAbwesenheit ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 31⟩ = .offen := by decide +kernel
 example : ruhtWegenAbwesenheit ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 4, 1⟩ = .ja := by decide +kernel

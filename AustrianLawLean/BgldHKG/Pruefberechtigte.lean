@@ -132,17 +132,18 @@ def erfahrungGenuegt (gleichgestellt : Bool) (vollzeitmonate : Nat)
     (imHerkunftsstaatReglementiert vonBehoerde vorbereitet gleichwertig : Bool) : Bool :=
   gleichgestellt && decide (12 ≤ vollzeitmonate) && !imHerkunftsstaatReglementiert && vonBehoerde && vorbereitet && gleichwertig
 
-/-- § 42 Abs 3 Z 1: Bestätigung des Einlangens binnen eines Monats.
+/-- § 42 Abs 3 Z 1: Bestätigung des Einlangens unverzüglich, längstens binnen eines Monats. `unnoetig`: Wurde unnötig zugewartet?
 @key 20001217/p42@LBG40023967/abs3/z1 -/
-def bestaetigungRechtzeitig (einlangen bestaetigt : Datum) : Option Wertung :=
+def bestaetigungRechtzeitig (einlangen bestaetigt : Datum) (unnoetig : Wertung) : Option Wertung :=
   if Datum.lt einlangen inkraft42 then none
-  else some ((endeMitOderOhne (Datum.plusMonate einlangen 1)).rechtzeitig bestaetigt.toTag)
+  else some (Wertung.und ((endeMitOderOhne (Datum.plusMonate einlangen 1)).rechtzeitig bestaetigt.toTag) unnoetig.nicht)
 
-/-- § 42 Abs 3 Z 2: Bescheid binnen vier Monaten nach Vorliegen der vollständigen Unterlagen.
+/-- § 42 Abs 3 Z 2: Bescheid ohne unnötigen Aufschub, längstens binnen vier Monaten nach Vorliegen der vollständigen Unterlagen.
+`unnoetig`: Wurde unnötig zugewartet?
 @key 20001217/p42@LBG40023967/abs3/z2 -/
-def bescheidRechtzeitig (vollstaendig bescheid : Datum) : Option Wertung :=
+def bescheidRechtzeitig (vollstaendig bescheid : Datum) (unnoetig : Wertung) : Option Wertung :=
   if Datum.lt vollstaendig inkraft42 then none
-  else some ((endeMitOderOhne (Datum.plusMonate vollstaendig 4)).rechtzeitig bescheid.toTag)
+  else some (Wertung.und ((endeMitOderOhne (Datum.plusMonate vollstaendig 4)).rechtzeitig bescheid.toTag) unnoetig.nicht)
 
 /-- § 42 Abs 4: Ist eine Ausgleichsmaßnahme zu absolvieren? Bei wesentlichem Unterschied, außer er ist durch
 anerkanntes lebenslanges Lernen ausgeglichen.
@@ -187,11 +188,12 @@ example : befundAufbewahren ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = .ja ∧ befundAu
   decide +kernel
 example : erfahrungGenuegt true 12 false true true true = true ∧ erfahrungGenuegt true 11 false true true true = false ∧
     erfahrungGenuegt true 24 true true true true = false ∧ erfahrungGenuegt false 12 false true true true = false := by decide
-example : bestaetigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ = some .ja := by decide +kernel
-example : bestaetigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ = some .nein := by decide +kernel
-example : bescheidRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 4⟩ = some .ja := by decide +kernel
-example : bescheidRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 5⟩ = some .nein := by decide +kernel
-example : bescheidRechtzeitig ⟨2019, 6, 30⟩ ⟨2019, 7, 1⟩ = none := by decide +kernel
+example : bestaetigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ .nein = some .ja := by decide +kernel
+example : bestaetigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ .offen = some .nein := by decide +kernel
+example : bescheidRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 4⟩ .nein = some .ja := by decide +kernel
+example : bescheidRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 4⟩ .offen = some .offen := by decide +kernel
+example : bescheidRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 5⟩ .offen = some .nein := by decide +kernel
+example : bescheidRechtzeitig ⟨2019, 6, 30⟩ ⟨2019, 7, 1⟩ .nein = none := by decide +kernel
 example : ausgleichNoetig .ja .nein = .ja ∧ ausgleichNoetig .nein .offen = .nein ∧ ausgleichNoetig .offen .nein = .offen := by
   decide
 example : lehrgangDauerZulaessig 36 = true ∧ lehrgangDauerZulaessig 37 = false := by decide

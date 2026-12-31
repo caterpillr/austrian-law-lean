@@ -120,12 +120,14 @@ def einstellungRechtzeitig (einstellung meldung : Datum) : Wertung :=
 
 /-- § 18a Abs 5: Gilt die Kombination als eine Anlage? Ja bei zwei oder mehreren Anlagen mit je mindestens 1 MW, deren
 Abgase über einen gemeinsamen Fang abgeleitet werden (`gemeinsamerFang`) oder abgeleitet werden können (`koennen`,
-Wertung). Bei `ja` steht daneben die zusammengerechnete Leistung in kW.
+Wertung). Bei `ja` steht daneben die zusammengerechnete Leistung der
+Anlagen ab 1 MW in kW; kleinere bleiben außer Betracht.
 @key 20000208/p18a@LOO40026793/abs5 -/
 def kombinationLeistung (leistungenKW : List Nat) (gemeinsamerFang : Bool) (koennen : Wertung) : Wertung × Option Nat :=
-  let gilt := Wertung.und (Wertung.ofBool (decide (2 ≤ leistungenKW.length) && leistungenKW.all (fun l => decide (1000 ≤ l))))
+  let m := leistungenKW.filter (fun l => decide (1000 ≤ l))
+  let gilt := Wertung.und (Wertung.ofBool (decide (2 ≤ m.length)))
     (Wertung.oder (Wertung.ofBool gemeinsamerFang) koennen)
-  (gilt, if gilt = .ja then some leistungenKW.sum else none)
+  (gilt, if gilt = .ja then some m.sum else none)
 
 /-- § 18a Abs 6: Daten sind „mindestens sechs Jahre lang“ aufzubewahren; wann die sechs Jahre beginnen, sagt das Gesetz nicht. Lesart: ab dem Entstehen der Unterlage. Bis zum sechsten Jahrestag besteht die Pflicht jedenfalls, danach ist das Ergebnis `offen` (kein sicheres Nein). -/
 def aufzubewahren (entstanden heute : Datum) : Wertung :=
@@ -147,13 +149,15 @@ def altanlageWeiterbetrieb (leistungKW : Nat) (anzeige : Option Datum) (tag : Da
       | some a => (endeMitOderOhne s).rechtzeitig a.toTag
 
 /-- § 52 Abs 12 Schlusssatz: Die Altanlage ist bis zu denselben Tagen in das Register nach § 18a Abs 1 einzutragen (nicht
-erst „vor der erstmaligen Inbetriebnahme“). `none` unter 1 MW.
+erst „vor der erstmaligen Inbetriebnahme“). `bundesrechtlich`: schon auf Grund einer bundesrechtlichen Verpflichtung registriert, dann
+ist die Eintragung nach § 18a Abs 2 nicht erforderlich. `none` unter 1 MW.
 @key 20000208/p52@LOO40019069/abs12 -/
-def altanlageRegistrierungRechtzeitig (leistungKW : Nat) (eingetragen : Datum) : Option Wertung :=
-  (altanlageStichtag leistungKW).map fun s => (endeMitOderOhne s).rechtzeitig eingetragen.toTag
+def altanlageRegistrierungRechtzeitig (leistungKW : Nat) (eingetragen : Datum) (bundesrechtlich : Bool) : Option Wertung :=
+  (altanlageStichtag leistungKW).map fun s => if bundesrechtlich then .ja else (endeMitOderOhne s).rechtzeitig eingetragen.toTag
 
-example : altanlageRegistrierungRechtzeitig 2000 ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
-example : altanlageRegistrierungRechtzeitig 6000 ⟨2027, 1, 4⟩ = some .nein := by decide +kernel
+example : altanlageRegistrierungRechtzeitig 2000 ⟨2027, 1, 4⟩ false = some .ja := by decide +kernel
+example : altanlageRegistrierungRechtzeitig 6000 ⟨2027, 1, 4⟩ false = some .nein := by decide +kernel
+example : altanlageRegistrierungRechtzeitig 6000 ⟨2027, 1, 4⟩ true = some .ja := by decide +kernel
 
 /-- Strafrahmen des § 47 in Cent für eine nicht rechtzeitige Eintragung. Abs 3 Z 1 nennt im Wiederholungsfall bis
 10.000 Euro. Beim ersten Mal nennt Abs 2 Z 5 bis 3.000 Euro, Abs 3 Z 4 aber bis 10.000 Euro für jede Übertretung nach
@@ -240,6 +244,7 @@ example : einstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ = .nein := by
 example : kombinationLeistung [1000, 2000] false .ja = (.ja, some 3000) := by decide
 example : kombinationLeistung [1000, 2000] false .nein = (.nein, none) := by decide
 example : kombinationLeistung [1000, 2000] false .offen = (.offen, none) := by decide
+example : kombinationLeistung [1000, 2000, 500] true .nein = (.ja, some 3000) := by decide
 example : aufzubewahren ⟨2027, 1, 4⟩ ⟨2033, 1, 4⟩ = .ja := by decide
 example : aufzubewahren ⟨2027, 1, 4⟩ ⟨2033, 1, 5⟩ = .offen := by decide
 example : hoechststrafeCent ⟨2027, 1, 4⟩ false = none := by decide

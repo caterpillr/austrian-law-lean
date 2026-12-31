@@ -26,12 +26,12 @@ Zitate (wörtlich, RIS, Landesnorm):
 
 § 10 Abs 1 Satz 1 Vlbg. AbgG: „Eine Abgabenhinterziehung begeht eine Person, die als abgabepflichtige Person oder bei Wahrnehmung der Angelegenheiten für eine abgabepflichtige Person zu ihrem oder einer anderen Person Vorteil vorsätzlich eine Abgabenverkürzung dadurch bewirkt, dass sie eine abgabenrechtliche Offenlegungs-, Anzeige- oder Wahrheitspflicht verletzt.“
 
-Rechtsprechung (RIS, Abfrage des Lesers; Entscheidungstexte, keine Rechtssätze): VwGH 2011/17/0217 (15.12.2014) und VwGH 2013/17/0507 (24.06.2014) zitieren ältere Fassungen (Abgabengesetz LGBl. Nr. 56/2009, Stammfassung ab 1. Jänner 2010); der dort zitierte § 17 Abs 1 bis 4 der Stammfassung entspricht im Strafrahmen dem heutigen § 10 Abs 2 bis 4. Die Fassung 2014 bis 2018 ist nicht gelesen. VwGH 2015/17/0015 (27.10.2017) betrifft die Kriegsopferabgabe, keinen Strafrahmen. Suche ‚Abgabengesetz‘ mit ‚Abgabenhinterziehung‘: VwGH 3 Treffer, VfGH 1 Treffer, LVwG Vorarlberg 1 Treffer, Justiz 0; zu §§ 10 bis 12 der geltenden Fassung keine Entscheidung gefunden (Normsuche ‚Vlbg AbgG‘ beim VwGH: 0 Treffer). Kein Rechtssatz in diesem Modul.
+Rechtsprechung (RIS, Abfrage des Lesers; Entscheidungstexte, keine Rechtssätze): VwGH 2011/17/0217 (15.12.2014) und VwGH 2013/17/0507 (24.06.2014) zitieren ältere Fassungen (Abgabengesetz LGBl. Nr. 56/2009, Stammfassung ab 1. Jänner 2010); der in 2011/17/0217 zitierte § 17 Abs 1 bis 4 der Stammfassung entspricht im Strafrahmen dem heutigen § 10 Abs 2 bis 4. Die Fassung 2014 bis 2018 ist nicht gelesen. VwGH 2015/17/0015 (27.10.2017) betrifft die Kriegsopferabgabe, keinen Strafrahmen. Suche ‚Abgabengesetz‘ mit ‚Abgabenhinterziehung‘: VwGH 3 Treffer, VfGH 1 Treffer, LVwG Vorarlberg 1 Treffer, Justiz 0; zu §§ 10 bis 12 der geltenden Fassung keine Entscheidung gefunden (Normsuche ‚Vlbg AbgG‘ beim VwGH: 0 Treffer). Kein Rechtssatz in diesem Modul.
 
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 2010 (§ 14 Abs 1). Die Strafsätze der §§ 10 bis 12 gelten nach dem Index seit 1. Jänner 2019. Vor diesem Tag
-geben die Rahmenfunktionen `none` aus. Die Verstoßfunktionen sind nach der Fassung nicht unterschieden (sie erhalten die Tatsachen als Eingabe). Ob die Frühjahrs-2020-Hemmung (COVID-19-Vorschriften) für den Strafrahmen gilt, ist nicht geprüft.
+geben die Rahmenfunktionen `none` aus. Die Verstoßfunktionen sind nach der Fassung nicht unterschieden (sie erhalten die Tatsachen als Eingabe).
 
 ## Befunde
 
@@ -57,7 +57,8 @@ geben die Rahmenfunktionen `none` aus. Die Verstoßfunktionen sind nach der Fass
 
 * § 10 Abs 1 lit a bis c (die drei Arten der Verkürzung: Festsetzung zu niedrig, Nichtentrichtung, Verzicht oder Nachsicht zu Unrecht):
   Die Verkürzung ist eine Tatsache der Eingabe; die Unterscheidung nach den Buchstaben ist nicht gerechnet.
-* Täterkreis (§ 10 Abs 1, § 11 Abs 1: „abgabepflichtige Person“ oder Vertreter, „zu ihrem oder einer anderen Person Vorteil“): Tatsache der Eingabe, nicht gerechnet.
+* Täterkreis (§ 10 Abs 1, § 11 Abs 1: „abgabepflichtige Person“ oder Vertreter, „zu ihrem oder einer anderen Person Vorteil“): vorausgesetzt, keine Eingabe.
+* § 10 Abs 4 (Versuch ist strafbar): nicht gerechnet; `hinterziehungVerstoss` betrifft nur die vollendete Tat.
 * Das Verschulden der fahrlässigen Verkürzung (§ 11 Abs 1) ist eine Wertung der Eingabe (`fahrlaessig`).
 * § 12 Abs 2 (Berufsvertreter bei fahrlässiger Ordnungswidrigkeit, schweres Verschulden): nicht gerechnet.
 * § 12 Abs 1 lit b und c (Behinderung der Nachschau, ungerechtfertigte Zahlungserleichterung): nicht gerechnet.
@@ -110,11 +111,12 @@ def fahrlaessigRahmen (stichtag : Datum) (verkuerzt : Nat) : Option Strafrahmen 
 def ordnungswidrigkeitRahmen (stichtag : Datum) : Option Strafrahmen :=
   mitFassung fassungStrafen stichtag { geldMaxCent := 60000, freiheit := false }
 
-/-- Die Schuldform der Hinterziehung (§ 10 Abs 1): Verstoß nur bei vorsätzlicher Verkürzung durch Verletzung einer Pflicht (`verkuerzungsVerstoss`). -/
+/-- Die vollendete Hinterziehung (§ 10 Abs 1), Täterkreis und Vorteil vorausgesetzt, ohne Versuch (Abs 4): Verstoß nur bei vorsätzlicher Verkürzung durch Verletzung einer Pflicht (`verkuerzungsVerstoss`). -/
 def hinterziehungVerstoss (vorsatz : Wertung) (pflichtVerletzt verkuerzt : Bool) : Wertung :=
   verkuerzungsVerstoss vorsatz pflichtVerletzt verkuerzt
 
-/-- Die Strafbarkeit nach § 11 Abs 2 (Berufsvertreter in Abgabensachen nur bei schwerem Verschulden, `schwer`),
+/-- Die Strafbarkeit nach § 11 Abs 2 (`berufsvertreter`: zur berufsmäßigen Parteienvertretung befugt und in Ausübung des Berufs
+    in Abgabensachen; nur bei schwerem Verschulden, `schwer`),
     alle anderen ohne weitere Voraussetzung. -/
 def fahrlaessigStrafbar (berufsvertreter : Bool) (schwer : Wertung) : Wertung :=
   if berufsvertreter then schwer else .ja
@@ -184,7 +186,7 @@ theorem hinterziehung_hoechstens_60000 (stichtag : Datum) (v : Nat) (w : Bool) (
     exact Nat.min_le_right _ _
   · simp at h
 
-/-- Der Verstoß nach § 10 setzt eine Verkürzung voraus: ohne Verkürzung ist er `nein`, auch bei Vorsatz. -/
+/-- Der vollendete Verstoß nach § 10 setzt eine Verkürzung voraus (der Versuch, Abs 4, ist nicht gerechnet): ohne Verkürzung ist er `nein`, auch bei Vorsatz. -/
 theorem hinterziehung_ohne_verkuerzung (vorsatz : Wertung) (pflicht : Bool) :
     hinterziehungVerstoss vorsatz pflicht false = .nein := by
   unfold hinterziehungVerstoss verkuerzungsVerstoss

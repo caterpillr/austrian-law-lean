@@ -37,7 +37,7 @@ spielt keine Rolle: Alle gerechneten Fristen hängen an Ereignissen ab dem 22. 7
 ## Befunde
 
 * **Gemeinden mit 150 bis 249 und mit 100 bis 149 Bediensteten berichten in verschiedenen Jahren zum ersten Mal** (2027 und 2031),
-  beide danach alle drei Jahre. Eine Gemeinde mit 120 Bediensteten hat also bis 2031 Zeit (`erstes_jahr_je_groesse`).
+  beide danach alle drei Jahre. Eine Gemeinde mit 120 Bediensteten hat also bis 2031 Zeit (`erstes_jahr_je_groesse` zeigt für 100 bis 149, dass vor 2031 kein Bericht fällig ist).
 * **§ 57b Abs 2 nennt Gemeinden ‚mit 150 bis 250 Bediensteten‘ beim dreijährigen Bericht**, obwohl § 51a Abs 1 bei 250 schon die
   jährliche Pflicht anordnet. Für das Ergebnis ist das ohne Folge: Beide Reihen beginnen 2027.
 * **Unter 100 Bediensteten ordnet § 51a keinen Bericht an.**
@@ -233,7 +233,8 @@ example : landtagsBerichtRechtzeitig 2035 ⟨2036, 7, 1⟩ = some .nein := by de
 example : landtagsBerichtRechtzeitig 2030 ⟨2031, 6, 1⟩ = none := by decide +kernel
 example : landtagsBerichtRechtzeitig 2032 ⟨2033, 6, 1⟩ = none := by decide +kernel
 
-/-- § 51 Abs 1: Der Jahresbericht der Kommission ist anonymisiert zu veröffentlichen.
+/-- § 51 Abs 1: Sind die beiden Pflichten zum Jahresbericht der Kommission (anonymisiert, veröffentlicht) erfüllt? Eine Rechtsfolge
+der Verletzung nennt der Text nicht.
 @key 20001756/p51@LST40036356/abs1 -/
 def kommissionsberichtZulaessig (anonymisiert veroeffentlicht : Bool) : Bool := anonymisiert && veroeffentlicht
 
@@ -273,7 +274,8 @@ example : benachrichtigungsMaengel true true true false = [] := by decide
 example : benachrichtigungsMaengel true true false false = [.gruende] := by decide
 example : benachrichtigungsMaengel false false false true = [.antragsteller, .dienstgeber] := by decide
 
-/-- § 40 Abs 7: binnen zwei Wochen ab dem vom Gesetz nicht genannten Beginn (Eingabe).
+/-- § 40 Abs 7: binnen zwei Wochen ab dem vom Gesetz nicht genannten Beginn (Eingabe). § 42 Abs 4 erklärt § 33 AVG für das Verfahren
+vor der Kommission für sinngemäß anwendbar; ob das diese Frist erfasst, ist hier nicht entschieden, an einem freien Tag bleibt es offen.
 @key 20001756/p40@LST40036351/abs7 -/
 def benachrichtigungRechtzeitig (beginn tag : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (beginn.plusTage 14) tag
@@ -330,7 +332,7 @@ example : anzeigePflicht .nein true true = .nein := by decide
 /-!
 @nicht-modelliert 20001756/p40@LST40036351/abs11: Aufnahme in den Bericht; Beginn der acht Wochen und Vorliegen eines Vorschlags nicht abgebildet.
 @nicht-modelliert 20001756/p51@LST40036356/abs5/satz1: laufende Erhebung der Daten, ohne Frist.
-@nicht-modelliert 20001756/p44@LST40036354/abs1: die übrigen Ziffern sind Aufgaben und Befugnisse ohne Frist oder Rechtsfolge.
+@nicht-modelliert 20001756/p44@LST40036354/abs1: die übrigen Ziffern sind Aufgaben und Befugnisse, nicht gerechnet; darunter die Pflicht der Z 11, mindestens einmal im Jahr Besprechungen mit den Kontaktpersonen abzuhalten.
 @nicht-modelliert 20001756/p44@LST40036354/abs2: Vernehmung als Zeuge, Verfahren.
 -/
 

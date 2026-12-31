@@ -46,14 +46,12 @@ Die Fälligkeit (§ 4) gilt nach dem Index seit 1. Jänner 2005; davor `none`.
 
 ## Annahmen
 
-* Die Verschiebung eines Fristendes nach § 33 Abs 2 AVG ist die gewählte Lesart; nach § 108 Abs 3 BAO ergibt sich für den 15. Juli dasselbe Ergebnis (Samstag und Sonntag rücken auf den Montag).
-
 * Die Fläche in Quadratmetern ist die Eingabe; ein Hektar hat 10 000 m². Der Abgabenbetrag wird je Jagdgebiet gerechnet, nicht je
   Jagdinhaber.
 * `Gemeinschaftsjagdgebiet` und `in der Stadt Salzburg` sind Tatsachen der Eingabe.
-* Fristen: Eine Zahlung am 15. Juli ist rechtzeitig. Ob ein auf einen Samstag, Sonntag oder Feiertag fallender 15. Juli auf den
-  nächsten Werktag rückt, sagt das Gesetz nicht. Das Modell rechnet beide Lesarten (Grundlagen.Fristende,
-  `rechtzeitigMitOderOhneVerschiebung`) und gibt dazwischen `offen` aus.
+* Fristen: Für Abgaben der Länder gilt seit 2010 die BAO (§ 1 Abs 1). Fällt der 15. Juli auf einen Samstag, Sonntag oder
+  Feiertag, ist der nächste Werktag der letzte Tag (§ 108 Abs 3 BAO, `fristendeBao108`). Für die Jahre 2005 bis 2009 ist die damals
+  geltende Verfahrensvorschrift nicht gelesen: zwischen dem 15. Juli und dem nächsten Werktag `offen`.
 
 ## Nicht modelliert
 
@@ -80,7 +78,7 @@ namespace AustrianLawLean.SbgJagdrAbgG
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao fristendeBao108)
 
 /-- Die Beträge des § 2 Abs 2 Satz 1 in Cent je Hektar, dazu der Mindestbetrag in Cent (`jedenfalls aber 162 €`). Die Eingabe
     ist der Gesetzestext oder eine Verordnung nach § 2 Abs 2 Satz 2 (der Aufrufer nennt die Quelle). -/
@@ -203,24 +201,29 @@ example : gemeindeAnteilFuer ⟨2010, 1, 1⟩ 10000 = some 2000 := by decide
 /-- § 4 Abs 4: Die Abgabe ist bis zum 15. Juli des Kalenderjahres zu entrichten. Die Fassung gilt seit 1. Jänner 2005. -/
 def zahlungsfrist (jahr : Nat) : Datum := ⟨jahr, 7, 15⟩
 
+/-- Rechtzeitigkeit bei Fälligkeit am 15. Juli des Jahres `jahr`: seit 2010 mit § 108 Abs 3 BAO, davor zwischen den Enden offen. -/
+def bis15Juli (jahr : Nat) (tag : Datum) : Wertung :=
+  if jahr < 2010 then rechtzeitigMitOderOhneVerschiebungBao (zahlungsfrist jahr) tag
+  else if Datum.le tag (fristendeBao108 (zahlungsfrist jahr)) then .ja else .nein
+
 /-- Ist die Zahlung am Tag `tag` rechtzeitig? `ja` bis zum 15. Juli, `nein` nach dem verschobenen Ende, dazwischen `offen`
     (ob der 15. Juli auf einen Samstag, Sonntag oder Feiertag rückt, sagt das Gesetz nicht). Davor (vor 2005) `none`. -/
 def zahlungRechtzeitig (stichtag : Datum) (tag : Datum) : Option Wertung :=
-  if stichtag.jahr < 2005 then none else some (rechtzeitigMitOderOhneVerschiebung (zahlungsfrist stichtag.jahr) tag)
+  if stichtag.jahr < 2005 then none else some (bis15Juli stichtag.jahr tag)
 
 /-- Am 14. Juli 2028 (ein Freitag): rechtzeitig. -/
 example : zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 14⟩ = some .ja := by decide
 
-/-- 15. Juli 2028 ist ein Samstag: der Tag ist noch rechtzeitig; ob der Montag, 17. Juli, es auch ist, bleibt offen. -/
-example : zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 17⟩ = some .offen := by decide
+/-- 15. Juli 2028 ist ein Samstag: letzter Tag ist Montag, der 17. Juli (§ 108 Abs 3 BAO). -/
+example : zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 17⟩ = some .ja := by decide
 
-/-- Am 18. Juli 2028 (nach beiden Lesarten zu spät): `nein`. -/
+/-- Am 18. Juli 2028 (nach dem Ende zu spät): `nein`. -/
 example : zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 18⟩ = some .nein := by decide
 
 /-- Die Erklärung nach § 4 Abs 1 Satz 1 hat dieselbe Frist: 15. Juli des ersten Jahres der Jagdpachtperiode. Der `stichtag` ist ein Tag
     dieses ersten Jahres (nur sein Jahr zählt). -/
 def erklaerungRechtzeitig (stichtag : Datum) (tag : Datum) : Option Wertung :=
-  if stichtag.jahr < 2005 then none else some (rechtzeitigMitOderOhneVerschiebung ⟨stichtag.jahr, 7, 15⟩ tag)
+  if stichtag.jahr < 2005 then none else some (bis15Juli stichtag.jahr tag)
 
 /-- Beispiel: Die Erklärung für die Pachtperiode 2028 am 14. Juli 2028 ist rechtzeitig. -/
 example : erklaerungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 14⟩ = some .ja := by decide

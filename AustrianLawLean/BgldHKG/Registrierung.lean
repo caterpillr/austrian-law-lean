@@ -176,13 +176,15 @@ def bestehend (inbetriebnahme : Datum) : Bool := Datum.lt inbetriebnahme ⟨2018
 
 /-- § 44: Brennstoffwärmeleistung (kW) der Anlage, als die eine Kombination aus neuen mittelgroßen Anlagen oder
 Blockheizkraftwerken gilt. `gemeinsamerSchornstein` ist Z 1, `koennteGemeinsam` die Ansicht der Behörde nach Z 2.
-Das Ergebnis ist `none`, wenn die Leistungen nicht addiert werden.
+Gezählt werden nur die mittelgroßen Anlagen der Liste;
+kleinere am selben Schornstein bleiben außer Betracht. Das Ergebnis ist `none`, wenn die Leistungen nicht addiert werden.
 @key 20001217/p44@LBG40020933 -/
 def kombinationKw (alleNeu : Bool) (leistungen : List Nat) (gemeinsamerSchornstein : Bool) (koennteGemeinsam : Wertung) :
     Wertung × Option Nat :=
-  if alleNeu && decide (2 ≤ leistungen.length) && leistungen.all mittelgross then
+  let m := leistungen.filter mittelgross
+  if alleNeu && decide (2 ≤ m.length) then
     let w := Wertung.oder (Wertung.ofBool gemeinsamerSchornstein) koennteGemeinsam
-    (w, if w = .ja then some leistungen.sum else none)
+    (w, if w = .ja then some m.sum else none)
   else (.nein, none)
 
 /-- § 45 Abs 1 Satz 1 und Abs 5: Ist die Registrierung einer neuen mittelgroßen Anlage rechtzeitig?
@@ -267,6 +269,7 @@ example : kombinationKw true [1000, 2000] false .offen = (.offen, none) := by de
 example : kombinationKw true [1000, 2000] false .nein = (.nein, none) := by decide
 example : kombinationKw false [1000, 2000] true .ja = (.nein, none) := by decide
 example : kombinationKw true [1000] true .ja = (.nein, none) := by decide
+example : kombinationKw true [1000, 2000, 500] true .nein = (.ja, some 3000) := by decide
 example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2023, 5, 1⟩ false = some .ja := by decide +kernel
 example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2023, 5, 2⟩ false = some .offen := by decide +kernel
 example : neueRechtzeitig false 2000 ⟨2023, 5, 2⟩ ⟨2024, 1, 1⟩ true = some .ja := by decide +kernel

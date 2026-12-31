@@ -32,8 +32,10 @@ Landesverwaltungsgerichte): kein Rechtssatz unter diesem Gesetz. Dieses Modul tr
 
 ## Befunde
 
-* **Pufferspeicher: anderes Gerät als früher.** Die Ausnahme vom Teillastnachweis mit Pufferspeicher nannte bis 28.
-  September 2021 Zentralheizgeräte, seither Raumheizgeräte (`puffer_wortwechsel`).
+* **Pufferspeicher: neuer Begriff.** Die Ausnahme vom Teillastnachweis mit Pufferspeicher nannte bis 28. September 2021
+  Zentralheizgeräte, seither Raumheizgeräte. Das sind nach § 3 Z 46 die Geräte, die eine wasserbetriebene
+  Zentralheizungsanlage mit Wärme versorgen; die Bauart `zentralheizgeraet` fällt daher weiter darunter
+  (`puffer_begriffswechsel`).
 * **Deckel beim Stickstoffzuschlag.** Ob die 130 mg/MJ den erhöhten Grenzwert deckeln oder den Zuschlag, sagt der Satz
   nicht eindeutig. Wo die beiden Lesarten auseinandergehen, gibt das Modell keinen Wert (`nox_lesarten`).
 
@@ -45,7 +47,7 @@ Landesverwaltungsgerichte): kein Rechtssatz unter diesem Gesetz. Dieses Modul tr
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 8 Bgld. Heizungs- und Klimaanlagengesetz (Prüfbedingungen: Teillast, Stickstoffzuschlag, Prüfgas) | `handbeschickt_klein_nur_nennlast`, `puffer_wortwechsel`, `nox_lesarten`
+-- Modultabelle: § 8 Bgld. Heizungs- und Klimaanlagengesetz (Prüfbedingungen: Teillast, Stickstoffzuschlag, Prüfgas) | `handbeschickt_klein_nur_nennlast`, `puffer_begriffswechsel`, `nox_lesarten`
 
 namespace AustrianLawLean.BgldHKG.Pruefbedingungen
 
@@ -87,9 +89,11 @@ structure Anlage where
 def erfasst (tag : Datum) (a : Anlage) : Bool :=
   !Datum.lt tag inkraft && decide (a.nennW ≤ 400000) && (!Datum.lt tag neuFassungAb || a.kleinfeuerung)
 
-/-- § 8 Abs 3 Z 3 (alt wie neu am Ende): die Bauart, für die ein Pufferspeicher den Teillastnachweis erspart. -/
-def pufferBauart (tag : Datum) : Bauart :=
-  if Datum.lt tag neuFassungAb then .zentralheizgeraet else .raumheizgeraet
+/-- § 8 Abs 3 Z 3 (alt wie neu am Ende): Erspart ein Pufferspeicher bei dieser Bauart den Teillastnachweis? Bis 28. September 2021
+Zentralheizgeräte, seither Raumheizgeräte im Sinn des § 3 Z 46, zu denen die Zentralheizgeräte gehören.
+@key 20001217/p3@LBG40029803/z46 -/
+def pufferBauart (tag : Datum) (b : Bauart) : Bool :=
+  decide (b = .zentralheizgeraet) || (!Datum.lt tag neuFassungAb && decide (b = .raumheizgeraet))
 
 /-- § 8 Abs 2 und Abs 3: Ist auch ein Nachweis bei kleinster Teillast nötig? `none`, wenn § 8 die Anlage nicht
 erfasst oder der Brennstoff weder fest noch flüssig ist.
@@ -98,18 +102,18 @@ erfasst oder der Brennstoff weder fest noch flüssig ist.
 def teillastNoetig (tag : Datum) (a : Anlage) : Option Bool :=
   if !erfasst tag a || !a.festOderFluessig then none
   else some (!(a.handbeschickt && decide (a.nennW < 8000)) &&
-    !(a.fest && !a.handbeschickt && a.pufferspeicher && decide (a.bauart = pufferBauart tag) && decide (a.nennW < 10000)))
+    !(a.fest && !a.handbeschickt && a.pufferspeicher && pufferBauart tag a.bauart && decide (a.nennW < 10000)))
 
 /-- § 8 Abs 3 Z 1: Ist `teillastW` ein zulässiger Prüfpunkt für die kleinste Teillast bei festen Brennstoffen? Für
 Pelletsgeräte der genannten Bauarten unter 8 kW ist es genau 2,5 kW, sonst höchstens die Hälfte (händisch) oder
-30 Prozent (automatisch) der Nennwärmeleistung.
+30 Prozent (automatisch) der Nennwärmeleistung. Ob überhaupt ein Teillastnachweis nötig ist, sagt `teillastNoetig`.
 @key 20001217/p8@LBG40023939/abs3/z1 -/
 def teillastPunktZulaessig (tag : Datum) (a : Anlage) (teillastW : Nat) : Option Bool :=
   if !erfasst tag a || !a.fest then none
   else
     let genannt : Bool :=
       if Datum.lt tag neuFassungAb then decide (a.bauart = .raumheizgeraet ∨ a.bauart = .zentralheizgeraet)
-      else decide (a.bauart = .einzelraumheizgeraet ∨ a.bauart = .raumheizgeraet)
+      else decide (a.bauart = .einzelraumheizgeraet ∨ a.bauart = .raumheizgeraet ∨ a.bauart = .zentralheizgeraet)
     if a.pellets && genannt && decide (a.nennW < 8000) then some (decide (teillastW = 2500))
     else if a.handbeschickt then some (decide (teillastW * 2 ≤ a.nennW))
     else some (decide (teillastW * 10 ≤ a.nennW * 3))
@@ -150,12 +154,12 @@ theorem handbeschickt_klein_nur_nennlast (tag : Datum) (a : Anlage) (b : Bool) (
     exact h
 
 /-- Ein automatisches Raumheizgerät mit 9 kW und Pufferspeicher braucht seit dem 29. September 2021 keinen
-Teillastnachweis, davor schon; beim Zentralheizgerät ist es umgekehrt. -/
-theorem puffer_wortwechsel :
+Teillastnachweis, davor schon; das Zentralheizgerät braucht ihn vorher wie nachher nicht. -/
+theorem puffer_begriffswechsel :
     teillastNoetig ⟨2021, 9, 28⟩ ⟨true, true, false, .raumheizgeraet, false, true, true, 9000⟩ = some true ∧
     teillastNoetig ⟨2021, 9, 29⟩ ⟨true, true, false, .raumheizgeraet, false, true, true, 9000⟩ = some false ∧
     teillastNoetig ⟨2021, 9, 28⟩ ⟨true, true, false, .zentralheizgeraet, false, true, true, 9000⟩ = some false ∧
-    teillastNoetig ⟨2021, 9, 29⟩ ⟨true, true, false, .zentralheizgeraet, false, true, true, 9000⟩ = some true := by
+    teillastNoetig ⟨2021, 9, 29⟩ ⟨true, true, false, .zentralheizgeraet, false, true, true, 9000⟩ = some false := by
   decide +kernel
 
 /-- Bei 120 mg/MJ Basiswert und 400 mg/kg Stickstoff gehen die Lesarten auseinander; bei 140 mg/kg gilt der Basiswert. -/

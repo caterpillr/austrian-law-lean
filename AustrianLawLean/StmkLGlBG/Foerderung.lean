@@ -20,7 +20,8 @@ vorausgesetzt und nicht geprüft.
 
 Die Funktionen geben die Fassung seit dem 22. 7. 2026 (LGBl. Nr. 70/2026, § 58a Abs 2) wieder; `feststehendeMaengelAm`, `vorrangAm` und
 `gemeindeProgrammFehlt` geben für frühere Tage `none`. Vergleich mit der Fassung vom 21. 7. 2026: § 7 Abs 3 verlangte das ‚monatliche Mindestgehalt‘ statt des Mindestentgelts;
-§ 13 Abs 2 nannte Bewerberinnen und Bewerber, § 13 Abs 3 nur Bewerberinnen; § 16 Abs 3 erhob jedes dritte Jahr für sechs Jahre mit
+§ 13 Abs 2 nannte Bewerberinnen und Bewerber und hatte statt ‚Entlohnungsgruppe‘ das Wort ‚Dienstzweig‘, § 13 Abs 3 nur
+Bewerberinnen; § 16 Abs 3 erhob jedes dritte Jahr für sechs Jahre mit
 Anpassung nach drei Jahren; die Gemeinden mussten das Programm nach Abs 4 nicht als Verordnung erlassen. § 7 Abs 4 und § 13 Abs 4
 sind inhaltlich gleich. § 14 gilt seit 1. 6. 2023.
 
@@ -37,7 +38,7 @@ sind inhaltlich gleich. § 14 gilt seit 1. 6. 2023.
 
 * **Die Aus- und Weiterbildung kennt keine Härteklausel.** § 13 Abs 4 nimmt nur die Abs 2 und 3 aus; die bevorzugte Zulassung zur
   Ausbildung nach § 14 steht ohne Ausnahme.
-* **Schweigen im Schweigen.** Erhebt die oder der Gleichbehandlungsbeauftragte innerhalb der zehn Arbeitstage Einwände, sagt § 7 Abs 4
+* **Einwände ohne geregelte Folge.** Erhebt die oder der Gleichbehandlungsbeauftragte innerhalb der zehn Arbeitstage Einwände, sagt § 7 Abs 4
   nicht, ob sie dennoch kundgemacht werden darf; `kundmachung` gibt dann ‚nicht geregelt‘ aus. Die Folge einer trotz Einwänden
   verwendeten Formulierung, die § 7 Abs 1 bis 3 widerspricht, steht in § 24 Abs 1 (Wiederholung der Ausschreibung auf Verlangen; die
   Frist dafür ist in `StmkLGlBG/Fristen.lean`).
@@ -146,7 +147,7 @@ inductive Kundmachung where
   | unmoeglicheEingabe
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 4: Die Ausschreibung ist vor der Kundmachung zu übermitteln. `vergangen` sind die Arbeitstage seit dem Einlangen,
+/-- § 7 Abs 4: Die Ausschreibung ist vor der Kundmachung zu übermitteln. `vergangen` sind die vollendeten Arbeitstage seit dem Einlangen,
 `einwandAm` der Arbeitstag, an dem Einwände erhoben wurden (`none`: keine). Einwände nach dem zehnten Arbeitstag zählen nicht.
 @key 20001756/p7@LST40036339/abs4 -/
 def kundmachung (uebermittelt : Bool) (vergangen : Nat) (einwandAm : Option Nat) : Kundmachung :=
@@ -188,7 +189,8 @@ structure Auswahl where
 def haerteZaehlt (a : Auswahl) : Wertung := a.haerte.und a.haerteDiskriminierend.nicht
 
 /-- § 13 Abs 2 und 3 mit der Härteklausel des Abs 4: Ist die Person bevorzugt aufzunehmen oder zu bestellen? Für Angehörige des
-stärker vertretenen Geschlechts bleibt die Antwort offen (Lesart im Kopf), außer das Verhältnis ist schon ausgewogen.
+stärker vertretenen Geschlechts bleibt die Antwort offen (Lesart im Kopf), soweit nicht schon eine andere Voraussetzung fehlt
+(dann nein).
 @key 20001756/p13@LST40036342/abs2
 @key 20001756/p13@LST40036342/abs3
 @key 20001756/p13@LST40036342/abs4/satz1

@@ -28,7 +28,7 @@ Zitate (wörtlich, RIS, Landesnorm):
 
 § 2a Abs 1 lit a und b Stmk. KanalG 1988: „a) zusammenhängende Entsorgungsgebiete mit mehr als 15.000 Einwohnerwerten bis zum 31. Dezember 2000, b) zusammenhängende Entsorgungsgebiete von 2000 bis 15.000 Einwohnerwerten bis zum 31. Dezember 2005“
 
-Rechtsprechung (RIS, Abfrage des Lesers; Entscheidungstexte, keine Rechtssätze): VwGH 2007/17/0142 (16.11.2011): Eine Ausnahme nach § 4 Abs 5 setzt nach dem Entscheidungstext einen Bescheid der Baubehörde voraus (dort mit Verweis auf 99/17/0185). VwGH 2015/06/0118 (27.03.2018): Die Frage, wie die kürzeste Entfernung zu messen ist, wurde nicht entschieden; die Revision legte keine Rechtsfrage von grundsätzlicher Bedeutung dar, das Verwaltungsgericht stützte sich auf die Plandarstellung. Suche ‚Kanalgesetz 1988‘: VfGH 0 Treffer, VwGH 80 Treffer (davon die oben genannten gelesen), LVwG Steiermark 11 Treffer (nicht ausgewertet). Suche ‚Anschlusspflicht‘ mit ‚100 m‘ beim VwGH: 72 Treffer, nicht ausgewertet. Fassung des § 4 vor dem 1. Juli 2010: nicht gelesen.
+Rechtsprechung (RIS, Abfrage des Lesers; Entscheidungstexte, keine Rechtssätze): VwGH 2007/17/0142 (16.11.2011): Eine Ausnahme nach § 4 Abs 5 setzt nach dem Entscheidungstext einen Bescheid der Baubehörde voraus (dort mit Verweis auf 99/17/0185). VwGH 2015/06/0118 (27.03.2018): Die Revision wurde zurückgewiesen: Nach der Entscheidung ist die Annahme unzutreffend, für die kürzeste Entfernung sei der Hausanschluss maßgeblich; das Verwaltungsgericht hatte die Entfernung bis zum Wohnhaus in Luftlinie nach der Plandarstellung festgestellt. Eine allgemeine Messregel stellt die Entscheidung nicht auf. Suche ‚Kanalgesetz 1988‘: VfGH 0 Treffer, VwGH 80 Treffer (davon die oben genannten gelesen), LVwG Steiermark 11 Treffer (nicht ausgewertet). Suche ‚Anschlusspflicht‘ mit ‚100 m‘ beim VwGH: 72 Treffer, nicht ausgewertet. Fassung des § 4 vor dem 1. Juli 2010: nicht gelesen.
 
 ## Geltungsbeginn
 
@@ -56,6 +56,7 @@ Die Fristen des § 2a Abs 1 gelten seit 1. November 1998 (§ 11 Abs 2); davor `n
 * Die Ausnahme nach § 4 Abs 5 gilt nach dem Wortlaut („Ausnahmen von der Verpflichtung nach Abs. 1“) nur für die Pflicht nach Abs 1; das Modell nimmt sie für die Pflicht nach Abs 3 aus (Lesart). Die unverhältnismäßigen Kosten (§ 4 Abs 5a) gelten für beide.
 * Die Ausnahme nach § 4 Abs 5 und die unverhältnismäßigen Kosten (§ 4 Abs 5a) sind Wertungen des Aufrufers: Die Baubehörde entscheidet die Ausnahme,
   das Modell rechnet nicht, ob die Voraussetzungen vorliegen.
+* **Kostendeckel (Lesart).** Satz 4 sagt ‚In diesem Fall‘; `kostenLaengeCm` deckelt im erschlossenen Bauland unabhängig vom Abstand.
 * Die Regenwasser-Pflicht setzt eine Regenwasser- oder Mischwasserkanalisation voraus (§ 4 Abs 2): Tatsache `regenKanal`.
 
 ## Nicht modelliert
@@ -66,6 +67,7 @@ Die Fristen des § 2a Abs 1 gelten seit 1. November 1998 (§ 11 Abs 2); davor `n
   Ersatzvornahme nach Abs 8): Verfahren ohne Zahl oder Rechtsfolge im Modell. Die Frist des Abwasserplans (fünf Jahre „ab Inkrafttreten
   dieses Gesetzes“, § 2a Abs 3) ist nicht gerechnet: Der Bezugspunkt ist bei der Fassung 1998 nicht eindeutig.
 * § 3 (Vorreinigung, Nachweis für Betriebe): Pflicht ohne Rechenregel.
+* § 4 Abs 1 Satz 2 (die Pflicht erstreckt sich auf Bauwerke desselben Eigentümers, die verbunden oder eng benachbart sind und bei denen Wasser anfällt): nicht gerechnet.
 * § 4 Abs 2 (Regenwasser nur bei vorhandener Regenwasser- oder Mischwasserkanalisation) ist mit `regenwasserPflicht` gerechnet (Ausnahme des Satzes 2 als Eingabe). § 4 Abs 4 (Haftung des Bauwerkseigentümers): Zuordnung der Pflicht, nicht gerechnet. § 4 Abs 6 (private Kanalanlage): nicht gerechnet; ohne öffentliche Kanalanlage gibt das Modell `offen` aus.
 * § 4 Abs 7 (kein Überschreiten der wasserrechtlichen Bewilligung): Tatsache, keine Rechenregel.
 * § 5 (Dulden der Leitungen über fremden Grund, Entschädigung nach EisbEG): Entschädigung ist Verwaltungsverfahren.
@@ -140,10 +142,30 @@ def anschlussPflicht (stichtag : Datum) (l : Lage) (ausnahme unverhaeltnismaessi
   else none
 
 /-- Die Pflicht, Regenwasser abzuleiten (§ 4 Abs 2): die Anschlusspflicht, eine Regenwasser- oder Mischwasserkanalisation und keine
-    Ausnahme für Regenwasser nach Abs 5 Satz 2 (Versickerung auf dem Grundstück, Betriebsmittel). -/
+    Ausnahme für Regenwasser nach Abs 5 Satz 2 (Versickerung auf dem Grundstück, Betriebsmittel). Die Ausnahmen des Abs 5 gelten nach
+    dem Wortlaut nur für die Pflicht nach Abs 1 (`regenAusnahme` zählt außerhalb des Bereichs nicht). `ausnahme` ist die Ausnahme des
+    Satzes 1: Ob eine für die Schmutzwasserentsorgung erteilte Ausnahme auch das Regenwasser erfasst, ist offen; nur `.nein` bleibt `.nein`. -/
 def regenwasserPflicht (stichtag : Datum) (l : Lage) (ausnahme unverhaeltnismaessig regenAusnahme : Wertung) : Option Wertung :=
-  (anschlussPflicht stichtag l ausnahme unverhaeltnismaessig).map
-    (fun w => Wertung.und (Wertung.und w (Wertung.ofBool l.regenKanal)) (Wertung.nicht regenAusnahme))
+  let a : Wertung := match ausnahme with
+    | .nein => .nein
+    | _ => .offen
+  let innen := l.abstandCm ≤ grenzeCm || (l.bauland && l.baulandErschlossen)
+  (anschlussPflicht stichtag l a unverhaeltnismaessig).map
+    (fun w => Wertung.und (Wertung.und w (Wertung.ofBool l.regenKanal))
+      (Wertung.nicht (if innen then regenAusnahme else .nein)))
+
+/-- Außerhalb des Bereichs (Abs 3) hebt die Regenwasser-Ausnahme des Abs 5 die Pflicht nicht auf. -/
+example : regenwasserPflicht ⟨2026, 12, 31⟩
+    { bebaut := true, abstandCm := 25000, bauland := false, baulandErschlossen := false,
+      kanalVorhanden := true, mehraufwandGemeinde := true, regenKanal := true, bestandteilKanal := true } .nein .nein .ja = some .ja := by decide
+
+/-- Innerhalb von 100 m: eine Ausnahme nach Satz 1 lässt das Regenwasser offen, die Regenwasser-Ausnahme hebt die Pflicht auf. -/
+example : regenwasserPflicht ⟨2026, 12, 31⟩
+    { bebaut := true, abstandCm := 5000, bauland := false, baulandErschlossen := false,
+      kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := true, bestandteilKanal := false } .ja .nein .nein = some .offen ∧
+    regenwasserPflicht ⟨2026, 12, 31⟩
+    { bebaut := true, abstandCm := 5000, bauland := false, baulandErschlossen := false,
+      kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := true, bestandteilKanal := false } .nein .nein .ja = some .nein := by decide
 
 /-- Die Kosten für die Hauskanalanlage in Zentimetern (§ 4 Abs 1 Satz 4): Im erschlossenen Bauland höchstens 100 m. Die Länge gilt nur
     für einen Anschlussverpflichteten; der Aufrufer prüft zuerst `anschlussPflicht`. -/

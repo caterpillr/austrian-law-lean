@@ -33,12 +33,12 @@ theorem frage_sbg_jagd_stadt_eigenjagd :
     abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false true 10000000 = none := by decide
 
 /-- **Frage:** Ich habe in Salzburg eine Jagd und muss die Jagdrechtsabgabe für 2028 zahlen. Kann ich am 17. Juli 2028 noch zahlen?
-    **Antwort:** Das ist offen. Der 15. Juli 2028 ist ein Samstag. Ob die Frist auf den Montag verschoben wird, sagt das Gesetz (§ 4 Abs 4) nicht. -/
+    **Antwort:** Ja. Der 15. Juli 2028 ist ein Samstag, daher ist Montag, der 17. Juli, der letzte Tag (§ 4 Abs 4 Sbg. Jagdrechtsabgabegesetz, § 108 Abs 3 Bundesabgabenordnung). -/
 theorem frage_sbg_jagd_frist_wochenende :
-    zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 17⟩ = some .offen := by decide
+    zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 17⟩ = some .ja := by decide
 
 /-- **Frage:** Mein bebautes Haus in der Steiermark liegt 80 Meter vom Kanalstrang. Muss ich anschließen?
-    **Antwort:** Ja, wenn die Gemeinde eine öffentliche Kanalanlage betreibt oder errichtet. Das Schmutzwasser leiten Sie dann über den Kanal ab (§ 4 Abs 1 Steiermärkisches Kanalgesetz 1988). Regenwasser leiten Sie nur ab, wenn eine Regenwasser- oder Mischwasserkanalisation vorhanden ist (§ 4 Abs 2). Ausnahmen nach § 4 Abs 5 sind nicht berücksichtigt. -/
+    **Antwort:** Ja, wenn die Gemeinde eine öffentliche Kanalanlage betreibt oder errichtet. Das Schmutzwasser leiten Sie dann über den Kanal ab (§ 4 Abs 1 Steiermärkisches Kanalgesetz 1988). Regenwasser leiten Sie nur ab, wenn eine Regenwasser- oder Mischwasserkanalisation vorhanden ist (§ 4 Abs 2). Das gilt nicht, wenn die Baubehörde eine Ausnahme erteilt hat (§ 4 Abs 5) oder der Anschluss nur mit unverhältnismäßig hohen Kosten möglich wäre (§ 4 Abs 5a). -/
 theorem frage_stmk_kanal_80_meter :
     anschlussPflicht ⟨2026, 12, 31⟩
       { bebaut := true, abstandCm := 8000, bauland := false, baulandErschlossen := false,
@@ -52,7 +52,7 @@ theorem frage_stmk_kanal_300_meter :
         kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := false, bestandteilKanal := true } .nein .nein = some .offen := by decide
 
 /-- **Frage:** Mein bebautes Grundstück in der Steiermark liegt im Bauland, in einem durch einen Kanalstrang erschlossenen zusammenhängenden Baulandbereich, 150 Meter vom Strang entfernt. Muss ich anschließen, und wer zahlt die Hausleitung?
-    **Antwort:** Ja, der Abstand spielt dann keine Rolle (§ 4 Abs 1 Satz 3). Die Kosten der Hauskanalanlage tragen Sie nur bis 100 Meter (§ 4 Abs 1 Satz 4). Ausnahmen nach § 4 Abs 5 sind nicht berücksichtigt. -/
+    **Antwort:** Ja, der Abstand spielt dann keine Rolle (§ 4 Abs 1 Satz 3). Die Kosten der Hauskanalanlage tragen Sie nur bis 100 Meter (§ 4 Abs 1 Satz 4). Das gilt nicht, wenn die Baubehörde eine Ausnahme erteilt hat (§ 4 Abs 5) oder der Anschluss nur mit unverhältnismäßig hohen Kosten möglich wäre (§ 4 Abs 5a). -/
 theorem frage_stmk_kanal_bauland_kosten :
     anschlussPflicht ⟨2026, 12, 31⟩
       { bebaut := true, abstandCm := 15000, bauland := true, baulandErschlossen := true,
@@ -67,8 +67,8 @@ theorem frage_stmk_kanal_bauland_kosten :
 theorem frage_vlbg_hinterziehung_haft :
     hinterziehungRahmen ⟨2026, 12, 31⟩ 4000000 false = some { geldMaxCent := 6000000, freiheit := true } := by decide
 
-/-- **Frage:** Ich habe in Vorarlberg fahrlässig 20 000 Euro Abgaben zu wenig angegeben. Droht mir Haft?
-    **Antwort:** Nein. Die Geldstrafe kann bis zu 20 000 Euro betragen, eine Freiheitsstrafe ist bei der fahrlässigen Verkürzung nicht vorgesehen (§ 11 Abs 3 Vlbg. Abgabengesetz). -/
+/-- **Frage:** Ich habe in Vorarlberg fahrlässig 20 000 Euro Abgaben zu wenig angegeben. Kann gegen mich eine Freiheitsstrafe verhängt werden?
+    **Antwort:** Nein. Die Geldstrafe kann bis zu 20 000 Euro betragen, eine Freiheitsstrafe als Strafe ist nicht vorgesehen (§ 11 Abs 3 Vlbg. Abgabengesetz). Wird die Geldstrafe nicht bezahlt, kann aber eine Ersatzfreiheitsstrafe folgen (§ 16 VStG). -/
 theorem frage_vlbg_fahrlaessig :
     fahrlaessigRahmen ⟨2026, 12, 31⟩ 2000000 = some { geldMaxCent := 2000000, freiheit := false } := by decide
 
