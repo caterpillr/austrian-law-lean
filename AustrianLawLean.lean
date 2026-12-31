@@ -2546,6 +2546,7 @@ import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
 import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungen
+import AustrianLawLean.Fragen.Berufsjaeger
 import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
@@ -4553,6 +4554,7 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntBJPG.Zulassung
 import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
@@ -5933,6 +5935,7 @@ import AustrianLawLean.SKAG.Dienste
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
+import AustrianLawLean.SlbgBJG.Zulassung
 import AustrianLawLean.SlbgFiakerG.Unternehmen
 import AustrianLawLean.SlbgTZG.Besamung
 import AustrianLawLean.SlbgTZG.Strafen
