@@ -3545,6 +3545,7 @@ import AustrianLawLean.Fragen.Verwaltungsstrafverfahren
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Verwaltungsvollstreckung
 import AustrianLawLean.Fragen.VlbgKontrolle
+import AustrianLawLean.Fragen.VolksabstimmungVorarlbergStimmrecht
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
@@ -7834,7 +7835,11 @@ import AustrianLawLean.VbgVergNG.Gebuehren
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgVolksabstG.Abstimmung
 import AustrianLawLean.VbgVolksabstG.Befragung
+import AustrianLawLean.VbgVolksabstG.Ermittlung
 import AustrianLawLean.VbgVolksabstG.Gemeinde
+import AustrianLawLean.VbgVolksabstG.Stimmrecht
+import AustrianLawLean.VbgVolksabstG.Strafen
+import AustrianLawLean.VbgVolksabstG.Volksbegehren
 import AustrianLawLean.VbgWBFG.Antragsberechtigung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
