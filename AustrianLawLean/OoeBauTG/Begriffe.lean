@@ -62,6 +62,39 @@ die Begriffsbestimmung ‚Gebäude‘ (§ 2 Z 12) an, die hier nicht modelliert 
   Gebäude ist, ist Voraussetzung.
 * § 88 Abs 5: In Flächenwidmungs- und Bebauungsplänen, die am 1. Juli 2013 schon galten, gelten für geänderte oder beseitigte
   Begriffe die früheren Begriffsbestimmungen.
+
+## Stellen ohne Modell
+
+@nicht-modelliert 20000726/p2/t1: Einleitungssatz
+@nicht-modelliert 20000726/p2/z1: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z2: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z3: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z4: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z5: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z6: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z7: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z9: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z10: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z11: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z12: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z13: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z16: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z17: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z17a: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z19: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z20: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z21: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z23: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z24: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z25: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z26: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z27: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z28: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z29: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/z30: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z31: Begriffsbestimmung für Vorschriften außerhalb dieses Pakets, noch nicht modelliert
+@nicht-modelliert 20000726/p2/z32: Begriffsbestimmung aus Tatbestandsmerkmalen; wo ein modellierter Paragraph den Begriff braucht, ist er eine Eingabe
+@nicht-modelliert 20000726/p2/s1: Fundstellen der Novellen (Anmerkung)
 -/
 
 -- Modultabelle: Oö. BauTG § 2 (Dachraum, Geschoßversatz, größere Renovierung, Nebengebäude, Stellplatz-Immissionen) | `betrieb_ausnahme_neu`, `renovierung_kostenausnahme`, `geschossversatz_genau`

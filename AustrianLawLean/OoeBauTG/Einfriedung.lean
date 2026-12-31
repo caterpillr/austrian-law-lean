@@ -60,6 +60,10 @@ Modell verwertet.
 * § 53 Abs 3 Satz 2 (weitere Ausnahmen der Baubehörde im Einzelfall bei Änderungen an am 1. Juli 2013 bestehenden Anlagen):
   `zuHoch` gilt vorbehaltlich eines solchen Bescheids.
 * § 49 Abs 1 (allgemeine Erfordernisse des § 3); Bewilligungs- und Anzeigepflicht nach der Oö. Bauordnung 1994; Abstände.
+
+## Stellen ohne Modell
+
+@nicht-modelliert 20000726/p49/abs1: Verweis auf die allgemeinen Erfordernisse des § 3, die nicht modelliert sind
 -/
 
 -- Modultabelle: Oö. BauTG § 49 (Höhe von Einfriedungen und Lärmschutzwänden, Sichtschutz, Stützmauern) | `sichtschutz_nie_hoeher`, `bis_zwei_meter`, `stuetzmauer_nicht_erfasst`

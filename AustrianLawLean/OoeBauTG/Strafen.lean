@@ -44,6 +44,11 @@ Am 31. Dezember 2026 wurde zu § 85 **keine** eigene Abfrage durchgeführt. Kein
 
 * Abs 2 (gleichgehaltene Kennzeichnung), Abs 5 (wem die Strafen zufließen); die Tatbestände selbst (Z 1 bis 16 als Wertung über den
   Sachverhalt); Verjährungsfristen des § 31 VStG.
+
+## Stellen ohne Modell
+
+@nicht-modelliert 20000726/p85/abs2: Gleichstellung von Orten der Kennzeichnung; die Subsumtion unter eine Ziffer ist Eingabe
+@nicht-modelliert 20000726/p85/abs5: Zufluss und Verwendung der Geldstrafen, keine Rechtsfolge für die bestrafte Person
 -/
 
 -- Modultabelle: Oö. BauTG § 85 (Tatbestände, Strafrahmen, Dauerdelikt, Verfall, drei Fassungen) | `rahmen_je_fassung`, `verfall_heute`, `dauerdelikt_alle_seit_august`

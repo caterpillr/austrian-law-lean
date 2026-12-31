@@ -64,6 +64,13 @@ Modell verwertet.
   (Lage der Spielplätze); § 53 (Ausnahmen der Baubehörde im Einzelfall, vor allem Abs 3 für Änderungen an am 1. Juli 2013 bestehenden
   Anlagen: jedes Ergebnis gilt vorbehaltlich eines solchen Bescheids); Verordnungen nach § 86 (sie können Ausnahmen von den Stellplatzpflichten vorsehen, Abs 1 Z 4 lit c, Z 5) und der Bebauungsplan als
   Ausschluss.
+
+## Stellen ohne Modell
+
+@nicht-modelliert 20000726/p43/abs1: „ausreichende Anzahl“ nach Verwendung und Bedarf; die Zahlen stehen in Verordnungen, die nicht gelesen sind
+@nicht-modelliert 20000726/p43/abs3: sinngemäße Geltung der Abs 1 und 2 für andere Bauvorhaben mit zusätzlichem Verkehr, noch nicht modelliert
+@nicht-modelliert 20000726/p43/abs4: Befugnis zu Nebenräumen in Garagen ohne Zahl oder Frist
+@nicht-modelliert 20000726/p46/abs3: Lage und Sicherheit der Spielplätze („kurze und günstige Wegverbindung“, „möglichst gefahrlos“), Wertung ohne Zahl
 -/
 
 -- Modultabelle: Oö. BauTG §§ 42 bis 46 (Nebengebäudefläche, Stellplätze, Ersatzstellplätze, Stauraum, Gemeinschaftsanlagen) | `ooebautg_nebengebaeude_grenzen`, `barrierefrei_je_begonnene_dreissig`, `gemeinschaft_ab_vier`
