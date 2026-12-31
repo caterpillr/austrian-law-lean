@@ -7,6 +7,11 @@ import AustrianLawLean.SbgUIG.Umweltschaden
 
 Die Zeilen dieses Gesetzes auf der Seite Fristen.
 
+## Geltungsbeginn
+
+Die Zeilen folgen den Funktionen in `SbgUIG.Anlagen` und `SbgUIG.Umweltschaden`: Vor dem Geltungsbeginn der dort modellierten
+Fassungen (Anlagen: 1. Juni 2014, Umweltschäden: 1. Juli 2010) antworten diese mit `offen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Anzeige, Stellungnahme, Ersatz und Parteistellung nach dem Salzburger UUIG | `sbg_uuig_uebersichtsfristen`

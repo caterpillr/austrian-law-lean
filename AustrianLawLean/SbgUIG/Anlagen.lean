@@ -167,6 +167,7 @@ def anzeigeRechtzeitig (ausfuehrung eingang : Datum) : Wertung :=
 
 /-- Frist einer Person im Verfahren, mit § 33 Abs 2 AVG und dem Frühjahr 2020. -/
 def verfahrensfrist (beginn ende eingang : Datum) : Wertung :=
+  if !zaehlbar beginn then .offen else
   offenBis (Wertung.ofBool (Datum.le eingang (fristendeAvg33 ende))) (beruehrt2020 beginn ende)
     (endeAvgOderArt5 (spaeter (verlaengertAntrag beginn ende) (Datum.plusTage ⟨2020, 5, 1⟩ (ende.toTag - beginn.toTag)))) eingang
 
