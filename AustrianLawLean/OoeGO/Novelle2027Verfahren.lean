@@ -181,9 +181,10 @@ def aufzeichnungEingeschraenkt (wer : Einschraenkender) (geboten : Wertung) (unt
 
 /-- § 54 Abs 4 neu: Die Reinschrift geht innerhalb einer Woche ab Unterfertigung an die Fraktionen. Für Sitzungen vor 2027 nennt die
 alte Fassung keine Frist (`none`), außer die Unterfertigung fällt in das Jahr 2027 oder später: dann fehlt eine Übergangsregel
-(`offen`). -/
-def reinschriftUebermittelt (sitzung unterfertigung uebermittlung : Datum) : Option Wertung :=
-  if neu sitzung then some (binnenTagen unterfertigung uebermittlung 7)
+(`offen`). `oeffentlich`: Für nicht öffentlich behandelte Angelegenheiten findet keine Übermittlung statt (§ 54 Abs 9); dann `none`. -/
+def reinschriftUebermittelt (oeffentlich : Bool) (sitzung unterfertigung uebermittlung : Datum) : Option Wertung :=
+  if !oeffentlich then none
+  else if neu sitzung then some (binnenTagen unterfertigung uebermittlung 7)
   else if neu unterfertigung then some .offen
   else none
 
@@ -346,10 +347,11 @@ example :
 
 /-- Unterfertigt am Montag, 11. Jänner 2027: Übermittlung bis 18. Jänner. -/
 example :
-    reinschriftUebermittelt ⟨2027, 1, 7⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 18⟩ = some .ja ∧
-    reinschriftUebermittelt ⟨2027, 1, 7⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 19⟩ = some .nein ∧
-    reinschriftUebermittelt ⟨2026, 12, 17⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 18⟩ = some .offen ∧
-    reinschriftUebermittelt ⟨2026, 11, 2⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 16⟩ = none ∧
+    reinschriftUebermittelt true ⟨2027, 1, 7⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 18⟩ = some .ja ∧
+    reinschriftUebermittelt true ⟨2027, 1, 7⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 19⟩ = some .nein ∧
+    reinschriftUebermittelt true ⟨2026, 12, 17⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 18⟩ = some .offen ∧
+    reinschriftUebermittelt true ⟨2026, 11, 2⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 16⟩ = none ∧
+    reinschriftUebermittelt false ⟨2027, 1, 7⟩ ⟨2027, 1, 11⟩ ⟨2027, 2, 1⟩ = none ∧
     unterfertigungRechtzeitig ⟨2027, 1, 7⟩ ⟨2027, 2, 4⟩ = some .ja ∧
     unterfertigungRechtzeitig ⟨2027, 1, 7⟩ ⟨2027, 2, 5⟩ = some .nein ∧
     unterfertigungRechtzeitig ⟨2026, 12, 17⟩ ⟨2027, 1, 11⟩ = none := by decide +kernel

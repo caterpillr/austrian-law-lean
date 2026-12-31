@@ -32,7 +32,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen mit Datum geben vor dem 1. Jänner 2015 `none`: Ältere Fassungen führt das RIS nicht. Die Frist des § 58 Abs 1 ist eine vertragsrechtliche Frist
+Die Funktionen mit Datum geben vor dem 1. Jänner 2015 `none` (`erfuellt`: `.offen`): Ältere Fassungen führt das RIS nicht. Die Frist des § 58 Abs 1 ist eine vertragsrechtliche Frist
 (§§ 902, 903 ABGB), keine Frist eines Verfahrens; die Hemmung im Frühjahr 2020 (COVID-19-VwBG) ist deshalb nicht gerechnet.
 
 ## Rechtsprechung
@@ -52,7 +52,7 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §58‘ (Justiz zwei, Vwgh kein R
 * Der Monat nach § 58 Abs 1 läuft ab dem Angebot (§ 902 ABGB); fällt sein Ende auf einen Samstag, Sonntag oder Feiertag, endet er nach Art 5 EuFrÜb am
   nächsten Werktag. Nimmt die Person nicht Stellung, endet das Dienstverhältnis mit dem Monat, in dem die Frist abläuft.
 * § 58 Abs 3: ‚lit b und c oder Abs 8‘ heißt: 20 Jahre Dienstzeit und durchschnittliche Leistung, oder statt der Dienstzeit ein anerkannter Dienstunfall oder eine
-  anerkannte Berufskrankheit (Abs 8 Satz 2) und durchschnittliche Leistung. Ob Abs 8 auch von lit c befreit, sagt der Wortlaut nicht: dann offen.
+  anerkannte Berufskrankheit (Abs 8 Satz 2), die die Unfähigkeit verursacht hat, und durchschnittliche Leistung. Ob Abs 8 auch von lit c befreit, sagt der Wortlaut nicht: dann offen.
 * § 59 Abs 3: ‚dem der Erfüllung folgenden‘ Stichtag; sind die Voraussetzungen genau am 1. Jänner oder 1. Juli erfüllt, ist offen, ob dieser Tag zählt.
 * Die Beträge des § 59 Abs 4 werden in Hundertstel Cent geführt: Der Zuschlag von 5 % ergibt Bruchteile eines Cents, und keine Regel rundet.
 
@@ -77,7 +77,7 @@ def beginn : Datum := ⟨2015, 1, 1⟩
 
 /-! ## § 58 Abs 1 und RS0125343: das Angebot -/
 
-/-- § 58 Abs 1: Sind andere Aufgaben anzubieten? `antrag` ist eine Tatsache, `ungeeignet` und `zumutbareAufgaben` sind Wertungen. `keineAufgabenBewiesen`:
+/-- § 58 Abs 1: Sind andere Aufgaben anzubieten? `antrag` ist eine Tatsache, `ungeeignet` und `kannZumutbareAufgaben` sind Wertungen.
 `kannZumutbareAufgaben`: Kann die Person ihr zumutbare Aufgaben erfüllen? `nichtAnbietbarBewiesen`: Hat der Arbeitgeber bewiesen, dass er solche Aufgaben etwa
 mangels offener Planstellen nicht anbieten kann (RS0125343)? Die Beweislast des Rechtssatzes betrifft nur diese Anbietbarkeit; ob die Person die Aufgaben
 erfüllen kann, bleibt eine eigene Wertung. -/
@@ -151,7 +151,8 @@ theorem stellungnahme_wochenende :
 /-! ## § 58 Abs 3 und 4: Ausgleichszulage -/
 
 /-- Die Tatsachen zu § 31 Abs 7 und 8. `monate` ist die Dienstzeit nach § 31 Abs 8 in vollendeten Monaten, `unfallOderKrankheit` der vom
-Unfallversicherungsträger anerkannte, nicht vorsätzlich oder grob fahrlässig herbeigeführte Dienstunfall oder die Berufskrankheit. -/
+Unfallversicherungsträger anerkannte, nicht vorsätzlich oder grob fahrlässig herbeigeführte Dienstunfall oder die Berufskrankheit. Die Eingabe ist nur dann wahr, wenn die Unfähigkeit zur bisherigen Tätigkeit durch den Unfall oder die
+      Berufskrankheit „verursacht wurde“ (§ 31 Abs 8 Satz 2). -/
 structure Voraussetzungen where
   monate : Nat
   durchschnittlich : Wertung

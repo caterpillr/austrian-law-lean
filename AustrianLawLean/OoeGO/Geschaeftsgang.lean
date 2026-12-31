@@ -153,6 +153,7 @@ Gemeinderatssitzung stattfindet? `sitzung`: Tag der nächsten Sitzung, `none`, w
 def schriftlichZuBeantworten (eigenerWirkungsbereich : Bool) (einbringung : Datum) (sitzung : Option Datum) : Option Wertung :=
   if !eigenerWirkungsbereich || Datum.le ⟨2027, 1, 1⟩ einbringung then none else
   seit beginn2025 einbringung <|
+    if Datum.le ⟨2027, 1, 1⟩ (einbringung.plusMonate 2) then .offen else
     match sitzung with
     | none => .ja
     | some s => Wertung.nicht (binnenMonaten einbringung s 2)
@@ -160,7 +161,8 @@ def schriftlichZuBeantworten (eigenerWirkungsbereich : Bool) (einbringung : Datu
 /-- § 63a Abs 3 Satz 3 und 4: schriftliche Antwort oder Begründung der Nichtbeantwortung bis zum Ablauf der zwei Monate. -/
 def schriftlichRechtzeitig (einbringung antwort : Datum) : Option Wertung :=
   if Datum.le ⟨2027, 1, 1⟩ einbringung then none
-  else seit beginn2025 einbringung (binnenMonaten einbringung antwort 2)
+  else seit beginn2025 einbringung
+    (if Datum.le ⟨2027, 1, 1⟩ (einbringung.plusMonate 2) then .offen else binnenMonaten einbringung antwort 2)
 
 /-- § 91 Abs 3: wenigstens vier Gebarungsprüfungen im Haushaltsjahr (eine je Vierteljahr), dazu die des Rechnungsabschlusses.
 `quartale` ist die Zahl der Vierteljahre mit Prüfung. -/
@@ -230,7 +232,8 @@ example : durchfuehrbar ⟨2027, 1, 4⟩ ⟨2027, 1, 31⟩ none = some false ∧
 /-- Eine ab 1. Jänner 2027 eingebrachte Anfrage fällt unter die neue Fassung (`OoeGO.Novelle2027Verfahren.anfrageRechtzeitig`). -/
 example : schriftlichZuBeantworten true ⟨2027, 1, 1⟩ none = none ∧
     schriftlichRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = none ∧
-    schriftlichZuBeantworten true ⟨2026, 12, 31⟩ none = some .ja := by decide +kernel
+    schriftlichZuBeantworten true ⟨2026, 10, 31⟩ none = some .ja ∧
+    schriftlichZuBeantworten true ⟨2026, 11, 1⟩ none = some .offen := by decide +kernel
 
 /-- Anfrage am 3. September 2026: Findet bis 3. November keine Sitzung statt, ist schriftlich zu antworten. -/
 example : schriftlichZuBeantworten true ⟨2026, 9, 3⟩ (some ⟨2026, 11, 3⟩) = some .nein ∧

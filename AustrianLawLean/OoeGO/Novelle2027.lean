@@ -69,7 +69,7 @@ Beginn der Auflage (Art VI Abs 3) oder der Tag der Verwendung der Mittel. Art I 
 
 ## Nicht modelliert
 
-* §§ 5 Abs 1, 13 Abs 2, 16 Abs 7 und 8, 18b, 23 Abs 1 Z 4, 34 Abs 9, 43, 44, 56 Abs 2 Z 4, § 58 Abs 2 Z 4a (Hausordnung), § 69 Abs 3 Z 3, § 73 und § 73b (Verzeichnisse, Begriffe), § 75 Abs 6
+* §§ 5 Abs 1, 13 Abs 2, 16 Abs 7 und 8, 18b, 23 Abs 1 Z 4, 34 Abs 9, 44, 56 Abs 2 Z 4, § 58 Abs 2 Z 4a (Hausordnung), § 69 Abs 3 Z 3, § 73 und § 73b (Verzeichnisse, Begriffe), § 75 Abs 6
   (entfallen), § 76 (Vorlage, Kundmachung, geheime Abstimmung), § 93 Abs 4, § 101 Abs 2 (Aufhebung nun auch teilweise), § 112.
 * § 41: die Ersatzfreiheitsstrafe (§ 16 VStG) und die Verjährung.
 * § 78 Z 4: ob nicht verbrauchte Zwölftel in einen späteren Monat mitgenommen werden dürfen.

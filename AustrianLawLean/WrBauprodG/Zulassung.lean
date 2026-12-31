@@ -19,7 +19,7 @@ Bestimmungen.
 
 ## Geltungsbeginn
 
-Jede Funktion hat einen `stichtag` und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
+Jede Funktion, die von einer Fassung abhängt, hat einen `stichtag` oder Tag und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
 Frühere Fassungen sind nicht gelesen.
 
 ## Befunde
@@ -35,6 +35,9 @@ Die Beschränkung auf Serienprodukte steht in Wien in § 1 Abs 2; sie gilt für 
 
 ## Nicht modelliert
 
+* Angenommen wird: Das Einbauzeichen bringt der Hersteller bzw. die Herstellerin an (`zeichenAnbringen` prüft das nicht).
+* Dass Produkte mit Bautechnischer Zulassung ‚jedenfalls‘ bereitgestellt werden dürfen, ist nur für Produkte der
+  Baustofflisten gerechnet, nicht für andere.
 * Die Baustofflisten ÖA und ÖE selbst (Verordnungen des Österreichischen Instituts für Bautechnik): ob ein Produkt dort
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den
@@ -214,8 +217,8 @@ example :
     zeichenAnbringen ⟨2026, 3, 1⟩ true true .ja = .erfuellt ∧
     zeichenAnbringen ⟨2026, 3, 1⟩ true true .nein = .offen ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true true true true .ja .nein .nein = .erfuellt ∧
-    antragVoraussetzungen ⟨2026, 3, 1⟩ false false true true .ja .nein .nein = .nichtErfuellt ∧
-    antragVoraussetzungen ⟨2026, 3, 1⟩ true false true true .ja .nein .nein = .offen ∧
+    antragVoraussetzungen ⟨2026, 3, 1⟩ false false true false .ja .nein .nein = .nichtErfuellt ∧
+    antragVoraussetzungen ⟨2026, 3, 1⟩ true false true false .ja .nein .nein = .offen ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true true true true .ja .ja .nein = .nichtErfuellt := by
   decide
 

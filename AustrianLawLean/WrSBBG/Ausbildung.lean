@@ -17,9 +17,10 @@ gilt das Modell nur für Ausbildungen, die ab diesem Tag begonnen wurden.
 
 ## Geltungsbeginn
 
-Die Zahlen von §§ 10 bis 12 gelten für Ausbildungen, die ab dem 19. November 2025 begonnen wurden (`geltungsbeginn` aus
-`WrSBBG.Berufsberechtigung`). Ausbildungen, die früher begonnen wurden, fallen unter § 18a (siehe `WrSBBG.Uebergang`);
-dafür steht `offen`, weil die Zahlen der früheren Fassung nicht gelesen sind.
+Die Zahlen der §§ 11 und 12 gelten für Ausbildungen, die ab dem 19. November 2025 begonnen wurden (`geltungsbeginn` aus
+`WrSBBG.Berufsberechtigung`). Früher begonnene Ausbildungen können nach § 18a nach dem alten Recht fortgeführt werden (siehe
+`WrSBBG.Uebergang`); für sie steht `offen`, weil die Zahlen der früheren Fassung nicht gelesen sind. § 10 (Heimhilfe) steht
+seit 1. Jänner 2014 unverändert (`beginnHeimhilfe`).
 
 ## Ausbildung und Zahlen
 
@@ -30,8 +31,7 @@ festgelegt.
 ## Befunde
 
 * **Die 1200 und 1800 Unterrichtseinheiten schließen die Vorstufen ein:** § 11 Abs 1 nennt die Heimhilfe-Ausbildung in
-  der Zahl, § 12 Abs 1 die Heimhelferin und die Fach-Ausbildung. Die eigenständige Fach-Theorie ohne Heimhilfe ist danach
-  1000 UE (`fach_ohne_heimhilfe`, eine Rechenfolge aus dem Wortlaut, Lesart).
+  der Zahl, § 12 Abs 1 die Heimhelferin und die Fach-Ausbildung.
 * **Praktikum und Theorie sind getrennte Mindestwerte:** Eine Ausbildung mit 1 200 Unterrichtseinheiten Theorie und 1 199 Stunden
   Praktikum erfüllt § 11 nicht (`grenze_fach_praktikum`). Das Gesetz kennt keinen Ausgleich zwischen beiden. Lesart: „im Umfang
   von“ nennt hier die Mindestzahl, weil die Zahl sonst keinen Sinn hätte; der Text sagt das nicht ausdrücklich.
@@ -39,15 +39,15 @@ festgelegt.
   Ausbildungsjahre. Eine Fach-Ausbildung in einem einzigen Jahr erfüllt den Umfang nicht, auch wenn die Stunden reichen.
 * **Praktikum der Heimhelferin:** 120 Stunden ambulant und 80 Stunden (teil-)stationär ergeben die 200 Stunden von § 10 Abs 3
   (`heimhelfer_praxis_aufteilt`). Die Aufteilung prüft `heimhelferUmfang`; `umfangErfuellt` allein prüft nur die Summe.
-* **Fortbildung in zwei Jahren:** § 13 setzt einen Zeitraum von zwei Jahren; wie viele Stunden darin liegen, ist eine
-  Eingabe. Das Modell zählt die Stunden nicht selbst (siehe „Nicht modelliert“).
+* **Fortbildung in zwei Jahren:** § 13 setzt einen Zeitraum von zwei Jahren; die Eingabe sind die darin besuchten Stunden.
+  Das Modell bestimmt den Zeitraum nicht selbst.
 * **Umfang ist keine Anrechnung:** Die Gesamtzahlen reichen; ob angerechnete Module (§ 14, Befreiung von Prüfungen und
   Unterricht) in den Zahlen stecken, muss die Schule prüfen. Die Eingabe `Umfang` soll deshalb die Summe nach Anrechnung
   enthalten (Lesart, siehe unten).
 
 ## Rechtsprechung
 
-* Suche (Stand 31. 12. 2026): Titel und § 11 / § 12 WSBBG in VwGH, LVwG, VfGH: keine Rechtssätze im RIS. Keine Rechtssätze
+* Suche (Stand 31. 12. 2026) nach dem Titel des Gesetzes in VwGH, LVwG, VfGH: keine Rechtssätze im RIS. Keine Rechtssätze
   werden hier zitiert.
 
 ## Nicht modelliert
@@ -59,7 +59,7 @@ festgelegt.
   Verordnung steht aus.
 * § 12 Abs 5 (fünfstündige Klausurarbeit und mündliche Prüfung): Voraussetzung des Abschlusses, nicht im Modell;
   `umfangErfuellt` prüft nur Stunden, Einheiten und Mindestjahre, nicht das Bestehen.
-* § 13 Abs 1 und 2: die Stunden der Fortbildung sind Zahlen, der Zeitraum von zwei Jahren wird als Eingabe genommen.
+* § 13 Abs 1 und 2: welcher Zeitraum von zwei Jahren zählt, ist nicht modelliert; die Eingabe sind die Stunden darin.
 * § 14 (Anrechnung): Entscheidung der Schule; die Summen nach Anrechnung sind Eingabe in `Umfang`.
 * § 17 (Geldstrafe bis 3 600 Euro): nicht modelliert.
 -/
@@ -106,11 +106,14 @@ structure Umfang where
   /-- Anzahl der Ausbildungsjahre, auf die die Theorie verteilt wurde. -/
   jahre : Nat
 
+/-- Beginn der Fassung von § 10 (RIS: seit 1. Jänner 2014). -/
+def beginnHeimhilfe : Datum := { jahr := 2014, monat := 1, tag := 1 }
+
 /-- Umfang nach §§ 10 bis 12: Theorie, Praktikum und die Mindestzahl der Ausbildungsjahre sind erreicht.
-    `beginn` ist der Tag, an dem die Ausbildung begonnen wurde. Vor dem 19. November 2025 begonnene Ausbildungen
-    fallen unter § 18a; für sie steht `offen`, nie ein Ergebnis nach den neuen Zahlen. Summen, keine Anrechnung. -/
+    `beginn` ist der Tag, an dem die Ausbildung begonnen wurde. Für Fach- und Diplom-Ausbildungen, die vor dem 19. November
+    2025 begonnen wurden (§ 18a), und für Heimhilfe-Ausbildungen vor 2014 steht `offen`. Summen, keine Anrechnung. -/
 def umfangErfuellt (s : Stufe) (beginn : Datum) (u : Umfang) : Wertung :=
-  if Datum.lt beginn geltungsbeginn then offen
+  if Datum.lt beginn (if s = .heimhelfer then beginnHeimhilfe else geltungsbeginn) then offen
   else ofBool (decide (theorieUE s ≤ u.ue ∧ praktikumStunden s ≤ u.stunden ∧ mindestJahre s ≤ u.jahre))
 
 /-- Heimhelferin: Umfang nach `umfangErfuellt` und die Aufteilung von § 10 Abs 3 (120 Stunden ambulant, 80 stationär).
@@ -129,25 +132,26 @@ def fortbildungStunden : Stufe → Nat
 def fortbildungErfuellt (s : Stufe) (stunden : Nat) : Wertung :=
   ofBool (decide (fortbildungStunden s ≤ stunden))
 
-/-- Die Theorie steigt von der Heimhelferin über die Fach- zur Diplom-Ausbildung. -/
+/-- Ausgewiesen (vergleicht nur Konstanten): Die Theorie steigt von der Heimhelferin über die Fach- zur Diplom-Ausbildung. -/
 theorem theorie_steigt : theorieUE .heimhelfer < theorieUE .fach ∧ theorieUE .fach < theorieUE .diplom := by
   decide
 
-/-- Eine Rechenfolge aus dem Wortlaut („einschließlich der Heimhilfe-Ausbildung“): die eigenständige Fach-Theorie ohne
+/-- Ausgewiesen (vergleicht nur Konstanten), eine Rechenfolge aus dem Wortlaut („einschließlich der Heimhilfe-Ausbildung“): die eigenständige Fach-Theorie ohne
     Heimhilfe sind 1000 UE (Lesart). -/
 theorem fach_ohne_heimhilfe : theorieUE .fach - theorieUE .heimhelfer = 1000 := by
   decide
 
-/-- Konsistenz: 120 Stunden ambulant und 80 stationär ergeben die 200 Stunden des Praktikums von § 10 Abs 3. -/
+/-- Ausgewiesen (vergleicht nur Konstanten). Konsistenz: 120 Stunden ambulant und 80 stationär ergeben die 200 Stunden des Praktikums von § 10 Abs 3. -/
 theorem heimhelfer_praxis_aufteilt : heimhelferAmbulant + heimhelferStationaer = praktikumStunden .heimhelfer := by
   decide
 
-/-- Nicht-Leerheit: 1 200 UE und 1 200 Stunden in zwei Jahren erfüllen die Fach-Ausbildung, begonnen am 1. Jänner 2027. -/
+/-- § 10 Abs 3: Ohne Stunden im stationären Bereich fehlt die Aufteilung (`nein`), mit 120 und 80 Stunden `ja`. -/
 theorem beispiel_heimhelferin_aufteilung :
     heimhelferUmfang { jahr := 2027, monat := 1, tag := 1 } ⟨200, 200, 0⟩ 200 0 = nein ∧
     heimhelferUmfang { jahr := 2027, monat := 1, tag := 1 } ⟨200, 200, 0⟩ 120 80 = ja := by
   decide
 
+/-- Nicht-Leerheit: 1 200 UE und 1 200 Stunden in zwei Jahren erfüllen die Fach-Ausbildung, begonnen am 1. Jänner 2027. -/
 theorem beispiel_fach_erfuellt :
     umfangErfuellt .fach { jahr := 2027, monat := 1, tag := 1 } ⟨1200, 1200, 2⟩ = ja := by
   decide
@@ -178,7 +182,7 @@ theorem fach_vor_fassung_offen :
     umfangErfuellt .fach { jahr := 2025, monat := 6, tag := 1 } ⟨1200, 1200, 2⟩ = offen := by
   decide
 
-/-- Fortbildung: die Fach-Sozialbetreuerin braucht das Doppelte der Heimhelferin (§ 13 Abs 1 und 2: 32 zu 16 Stunden), in zwei Jahren. -/
+/-- Ausgewiesen (vergleicht nur Konstanten). Fortbildung: die Fach-Sozialbetreuerin braucht das Doppelte der Heimhelferin (§ 13 Abs 1 und 2: 32 zu 16 Stunden), in zwei Jahren. -/
 theorem fortbildung_fach_doppelt : fortbildungStunden .fach = 2 * fortbildungStunden .heimhelfer := by
   decide
 
@@ -186,5 +190,12 @@ theorem fortbildung_fach_doppelt : fortbildungStunden .fach = 2 * fortbildungStu
 theorem beispiel_fortbildung_grenze :
     fortbildungErfuellt .heimhelfer 16 = ja ∧ fortbildungErfuellt .heimhelfer 15 = nein := by
   decide
+
+-- Grenzen der Diplom-Ausbildung, der Heimhilfe-Theorie und der Diplom-Fortbildung.
+example : umfangErfuellt .diplom ⟨2027, 1, 1⟩ ⟨1800, 1800, 2⟩ = nein ∧ umfangErfuellt .diplom ⟨2027, 1, 1⟩ ⟨1799, 1800, 3⟩ = nein ∧
+    umfangErfuellt .diplom ⟨2027, 1, 1⟩ ⟨1800, 1799, 3⟩ = nein ∧ umfangErfuellt .heimhelfer ⟨2027, 1, 1⟩ ⟨199, 200, 0⟩ = nein := by decide
+example : umfangErfuellt .heimhelfer ⟨2020, 1, 1⟩ ⟨200, 200, 0⟩ = ja ∧ umfangErfuellt .heimhelfer ⟨2013, 12, 31⟩ ⟨200, 200, 0⟩ = offen := by
+  decide
+example : fortbildungErfuellt .diplom 32 = ja ∧ fortbildungErfuellt .diplom 31 = nein := by decide
 
 end AustrianLawLean.WrSBBG

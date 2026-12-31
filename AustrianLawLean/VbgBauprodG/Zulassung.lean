@@ -19,7 +19,7 @@ Bestimmungen.
 
 ## Geltungsbeginn
 
-Jede Funktion hat einen `stichtag` und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
+Jede Funktion, die von einer Fassung abhängt, hat einen `stichtag` oder Tag und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
 Frühere Fassungen sind nicht gelesen.
 
 ## Befunde
@@ -35,6 +35,10 @@ Die Bautechnische Zulassung ist auf höchstens fünf Jahre befristet und vor Abl
 
 ## Nicht modelliert
 
+* Angenommen wird: Das Einbauzeichen bringt der Hersteller bzw. die Herstellerin an (`zeichenAnbringen` prüft das nicht).
+* Dass Produkte mit Bautechnischer Zulassung ‚jedenfalls‘ bereitgestellt werden dürfen, ist nur für Produkte der
+  Baustofflisten gerechnet, nicht für andere.
+* Was einen ‚Bevollmächtigten‘ ausmacht (Verweis auf die Begriffe der Verordnung (EU) Nr. 305/2011), ist nicht geprüft.
 * Die Baustofflisten ÖA und ÖE selbst (Verordnungen des Österreichischen Instituts für Bautechnik): ob ein Produkt dort
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den

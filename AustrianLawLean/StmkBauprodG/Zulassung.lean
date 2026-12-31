@@ -19,7 +19,7 @@ Bestimmungen.
 
 ## Geltungsbeginn
 
-Jede Funktion hat einen `stichtag` und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
+Jede Funktion, die von einer Fassung abhängt, hat einen `stichtag` oder Tag und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
 Frühere Fassungen sind nicht gelesen.
 
 ## Befunde
@@ -35,6 +35,11 @@ Strafbestimmung offen (`stmk_markt_ohne_zeichen`). Nur ihr Gesetz nennt eine Ent
 
 ## Nicht modelliert
 
+* Angenommen wird: Das Einbauzeichen bringt der Hersteller bzw. die Herstellerin an (`zeichenAnbringen` prüft das nicht).
+* Angenommen wird: Der Antrag auf Zulassung und der auf Verlängerung sind schriftlich gestellt (`antragVoraussetzungen`,
+  `verlaengerungRechtzeitig` prüfen die Schriftform nicht).
+* Dass Produkte mit Bautechnischer Zulassung ‚jedenfalls‘ bereitgestellt werden dürfen, ist nur für Produkte der
+  Baustofflisten gerechnet, nicht für andere.
 * Die Baustofflisten ÖA und ÖE selbst (Verordnungen des Österreichischen Instituts für Bautechnik): ob ein Produkt dort
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den
@@ -237,7 +242,7 @@ def registrierungsfristLaeuft (eingang tag : Datum) : Option Wertung :=
   if Datum.lt eingang ⟨2013, 8, 24⟩ then none
   else some (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist eingang (Datum.plusMonate eingang 2) tag)
 
-/-- Eingang Montag, 2. März 2026: Am 4. Mai läuft die Frist noch (der 2. Mai ist ein Samstag), am 5. Mai nicht mehr;
+/-- Eingang Montag, 2. März 2026: Der 2. Mai ist ein Samstag; am 5. Mai läuft die Frist nicht mehr;
     am 2. Mai läuft sie sicher, am 3. und 4. Mai ist es `offen`, ob sie auf den Montag rückt. -/
 theorem stmk_registrierungsfrist :
     registrierungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧

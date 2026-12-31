@@ -30,6 +30,7 @@ Fassung und sagen für frühere Tage `nichtGeregelt` bzw. `none` (`seit`).
 * **Zulassung und Europäische Bauprodukte** (`bereitstellungHarmonisiert`): Sagt ein Gesetz, dass Produkte mit Bautechnischer
   Zulassung „jedenfalls“ bereitgestellt werden dürfen, und verlangt es zugleich für harmonisierte Produkte die
   CE-Kennzeichnung, ist ein zugelassenes Produkt ohne CE-Kennzeichnung `offen`.
+* **Fünf Jahre:** Eine Zulassung, die am 1. März 2026 beginnt, darf am 1. März 2031 enden (Zählung von Tag zu Tag, Lesart).
 * **Ablauf der Zulassung** ist ein Zeitablauf und rückt an einem freien Tag nicht. Der Verlängerungsantrag ist eine
   Handlung: An einem freien letzten Tag rückt ihr Ende auf den nächsten Werktag (§ 33 Abs 2 AVG; offen nur, wo AVG und
   Art 5 EuFrÜb verschieden rechnen). Berührt die Laufzeit das Frühjahr 2020, ist ein sonst verspäteter Antrag bis zum

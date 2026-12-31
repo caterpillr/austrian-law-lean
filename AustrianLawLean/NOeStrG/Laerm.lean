@@ -33,6 +33,12 @@ Zitate:
 * **§ 22 Abs 3:** „Während der Auflegungsfrist kann jedermann bei der Landesregierung schriftlich zu den Entwürfen der Aktionspläne
   Stellung nehmen.“
 
+**Lesart zu § 19 Abs 3:** Die Mitteilung der Feststellungen nach Abs 1 und 2 knüpft an die „in Abs. 1 genannten Terminen“, also
+auch für die zweite Stufe an 2010, 2015, 2020, …, obwohl diese Feststellung nach Abs 2 erst bis 2013 + 5n fällig ist. Welcher
+dieser Termine zur n-ten Feststellung der zweiten Stufe gehört, sagt der Text nicht; `n` zählt in `meldungBis` die Termine des Abs 1.
+Die Überprüfung der Aktionspläne ‚im Fall von bedeutsamen Entwicklungen‘ (§ 21) ist nicht modelliert. Dass die vier Wochen des
+§ 22 Abs 2 ab der Übermittlung laufen und eine längere Frist genügt, ist eine Lesart.
+
 ## Geltungsbeginn
 
 Die §§ 19 bis 22 gelten in dieser Fassung seit 1. 1. 2015; die Termine davor (2010, 2012, 2013) nennt der Text selbst. Die Termine sind
@@ -55,7 +61,8 @@ Gerichten keine.
   je Quadratkilometer genügt.
 * **Die erste Stufe steckt in der zweiten (`noe_erste_in_zweiter`):** Was §§ 20 Abs 1 und 21 Abs 1 erfassen, erfassen auch die
   Abs 2.
-* **Aktionspläne geben kein Recht** (§ 21 Abs 4): Niemand kann aus ihnen Ansprüche ableiten; das Modell rechnet dazu nichts.
+* **Aktionspläne** (§ 21 Abs 4): „Durch Abs. 1 und 2 werden keine subjektiv-öffentlichen Rechte begründet.“ Das Modell
+  rechnet dazu nichts.
 
 ## Nicht modelliert
 
@@ -64,7 +71,7 @@ Gerichten keine.
 * @nicht-modelliert 20000791/p20/abs3: Anforderungen nach der Verordnung.
 * @nicht-modelliert 20000791/p20/abs4: Datenerhebung durch die Gemeinden auf Verlangen.
 * @nicht-modelliert 20000791/p21/abs3: Anforderungen nach der Verordnung.
-* @nicht-modelliert 20000791/p21/abs4: Aktionspläne begründen keine subjektiven Rechte (ohne Eingaben).
+* @nicht-modelliert 20000791/p21/abs4: Aktionspläne begründen keine subjektiv-öffentlichen Rechte (ohne Eingaben).
 * @nicht-modelliert 20000791/p22/abs2/satz1: Übermittlung an Umweltanwaltschaft und Gemeinden, ohne eigene Rechtsfolge; die
   Anhörungsfrist ist gerechnet (`anhoerungsfristGenug`).
 * @nicht-modelliert 20000791/p22/abs4: sinngemäße Auflegung der fertigen Karten und Pläne.
@@ -148,7 +155,8 @@ def ersterTermin : Aufgabe → Nat
 def termin (a : Aufgabe) (n : Nat) : Datum :=
   ⟨ersterTermin a + 5 * n, 5, 31⟩
 
-/-- §§ 19 Abs 3, 20 Abs 5, 21 Abs 5: An die Europäische Kommission binnen einem Monat nach dem Termin.
+/-- §§ 19 Abs 3, 20 Abs 5, 21 Abs 5: An die Europäische Kommission binnen einem Monat nach dem Termin;
+    für die Feststellungen beider Stufen nach den Terminen des Abs 1.
 
     @key 20000791/p19/abs3
     @key 20000791/p20/abs5
@@ -156,7 +164,7 @@ def termin (a : Aufgabe) (n : Nat) : Datum :=
 
     @key 20000791/p21/abs5 -/
 def meldungBis (r : Regel) (k : Fristkalender) (a : Aufgabe) (n : Nat) : Ende :=
-  let roh := (Datum.plusMonate (termin a n) 1).toTag
+  let roh := (Datum.plusMonate (termin (if a = .feststellungStufe2 then .feststellungStufe1 else a) n) 1).toTag
   Ende.aus roh (r.ende k roh).spaet
 
 /-! ## Auflegung und Stellungnahme (§ 22) -/
@@ -249,6 +257,10 @@ def beispielKalender : Fristkalender := {}
 example : (meldungBis .avg33 beispielKalender .laermkarte 0).rechtzeitig (⟨2012, 6, 29⟩ : Datum).toTag = ja := by decide
 example : (meldungBis .avg33 beispielKalender .laermkarte 0).rechtzeitig (⟨2012, 7, 2⟩ : Datum).toTag = Wertung.offen := by decide
 example : (meldungBis .avg33 beispielKalender .laermkarte 0).rechtzeitig (⟨2012, 7, 3⟩ : Datum).toTag = nein := by decide
+
+-- Die Mitteilung der zweiten Stufe hängt an den Terminen des Abs 1 (30. 6. 2025, nicht 2028).
+example : meldungBis .avg33 beispielKalender .feststellungStufe2 3 = meldungBis .avg33 beispielKalender .feststellungStufe1 3 := by
+  decide
 
 example : auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = some ja
     ∧ auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 11⟩ = some Wertung.offen

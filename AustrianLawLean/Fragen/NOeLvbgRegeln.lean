@@ -34,7 +34,7 @@ theorem frage_noe_gemeinderat_freizeit :
     anspruch .gemeindemandat = .freieZeit := by decide
 
 open AustrianLawLean.NOeLVBG.Freistellung in
-/-- **Frage:** Sie sind als Vertragsbedienstete oder Vertragsbediensteter des Landes Niederösterreich nach dem alten Recht in den Nationalrat gewählt, bekommen dafür einen Bezug und bleiben im Dienst. Wird Ihr Gehalt vom Land gekürzt?
+/-- **Frage:** Sie sind als Vertragsbedienstete oder Vertragsbediensteter des Landes Niederösterreich nach dem alten Recht in den Nationalrat gewählt, bekommen dafür einen Bezug im Sinn des § 50 Abs 7 und bleiben im Dienst. Wird Ihr Gehalt vom Land gekürzt?
     **Antwort:** Ja, um ein Viertel, für die Zeit, für die Ihnen ein Bezug als Abgeordnete oder Abgeordneter im Sinn der Bestimmung gebührt; bestimmte Nebengebühren werden nicht gekürzt (§ 50 Abs 7 NÖ LVBG). -/
 theorem frage_noe_nationalrat_kuerzung :
     bezuege .nationalratOderBundesrat .offen .ja 400000 0 ⟨2027, 1, 1⟩ = some (400000 * 75) := by decide
@@ -59,7 +59,7 @@ theorem frage_noe_hoeherversicherung_beginn :
 
 open AustrianLawLean.NOeLVBG.Sondergruppen in
 /-- **Frage:** Sie unterrichten seit 2010 als Vertragslehrperson an einer Privatschule des Landes Niederösterreich. Gilt für Sie das Urlaubsausmaß der übrigen Vertragsbediensteten?
-    **Antwort:** Nein. Die Bestimmungen über den Erholungsurlaub sind für Vertragslehrpersonen ausgenommen; sinngemäß gilt die Regelung über Ferien und Urlaub des Bundes (§ 69 Abs 2 und 3 NÖ LVBG). -/
+    **Antwort:** Nein. Die Bestimmungen über den Erholungsurlaub sind für Vertragslehrpersonen ausgenommen; sinngemäß gilt nach dem Gesetz die Regelung über Ferien und Urlaub des Bundes, die das Modell nicht rechnet (§ 69 Abs 2 und 3 NÖ LVBG). -/
 theorem frage_noe_lehrer_urlaub :
     giltFuerVertragslehrer .p44 .einsL ⟨2010, 9, 1⟩ ⟨2027, 1, 15⟩ = some false := by decide
 

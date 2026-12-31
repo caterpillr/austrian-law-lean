@@ -23,7 +23,7 @@ werden durften, wenn sie ihr entsprachen und das Einbauzeichen ÜA trugen (im Si
 
 ## Geltungsbeginn
 
-Jede Funktion hat einen `stichtag` und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
+Jede Funktion, die von einer Fassung abhängt, hat einen `stichtag` oder Tag und sagt für einen Tag, der früher liegt als der Beginn der gelesenen Fassung, `nichtGeregelt` bzw. `none`.
 Frühere Fassungen sind nicht gelesen.
 
 ## Befunde
@@ -34,6 +34,9 @@ Zulassung gedecktes Produkt ohne Zeichen scheidet dort aus, in der Steiermark is
 
 ## Nicht modelliert
 
+* Angenommen wird: Das Einbauzeichen bringt der Hersteller bzw. die Herstellerin an (`zeichenAnbringen` prüft das nicht).
+* Angenommen wird: Der Antrag auf Zulassung und der auf Verlängerung sind schriftlich gestellt (`antragVoraussetzungen`,
+  `verlaengerungRechtzeitig` prüfen die Schriftform nicht).
 * Die Baustofflisten ÖA und ÖE selbst (Verordnungen des Österreichischen Instituts für Bautechnik): ob ein Produkt dort
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den

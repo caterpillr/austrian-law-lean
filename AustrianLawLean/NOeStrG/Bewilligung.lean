@@ -29,6 +29,23 @@ Zitate:
 * **§ 27 Abs 3:** „Am 1. Jänner anhängige Verfahren sind nach der Rechtslage vor Inkrafttreten des § 2 in der Fassung LGBl. Nr. 104/2025
   weiterzuführen.“
 
+## Lesarten
+
+* Der Anschlag im Hausflur (`anschlagZulaessig`, `anschlagWirkt`) gilt erst seit 2026; diese Funktionen haben keinen Stichtag.
+* Die zwei Wochen des § 12 Abs 5 werden als Mindestabstand rückwärts gerechnet; die Kundmachung am gleichen Wochentag zwei
+  Wochen vorher genügt.
+
+## Spannungen
+
+### Eine andere Zufahrt muss nach dem VwGH zumutbar sein
+**Art:** Einschränkung
+
+**Wortlaut:** § 13 Abs 2 Z 3 NÖ Straßengesetz 1999: „wenn das Grundstück über keinen anderen Zugang oder keine andere Zufahrt auf der Straße erreicht werden kann“ (LNO40007541)
+
+**Rechtsprechung:** VwGH 27. 10. 2018, Ra 2016/06/0055: »Entscheidend ist, dass eine zumutbare Zufahrtsmöglichkeit, die der bisherigen annähernd entspricht, nach wie vor besteht«
+
+**Modell:** folgt dem VwGH (`zumutbarerAndererZugang`): Eine unzumutbare andere Zufahrt nimmt das Recht nicht.
+
 ## Geltungsbeginn
 
 Die Fristen des § 12 Abs 3 gelten erst für Anträge seit 2026; die Aussetzung der Verfahrensfristen im Frühjahr 2020
@@ -61,7 +78,7 @@ davon beim LVwG 50 abgerufen). Nicht alle Rechtssätze sind einzeln ausgewertet.
 * **VwGH 30. 1. 2007, 2005/05/0311**: »Ein Verwaltungsverfahren ist anhängig, wenn es noch nicht rechtskräftig abgeschlossen ist«
   (zum Übergang beim Inkrafttreten des Gesetzes 1999). Für § 27 Abs 3 Analogie; `rechtslage` stellt auf den Antragstag ab, weil ein
   früher gestellter Antrag entweder am 1. 1. 2026 anhängig oder schon abgeschlossen war.
-* **LVwG Niederösterreich 22. 10. 2024, LVwG-AV-1018/001-2024**: Die Einwendung unzumutbaren Lärms ist unzulässig, weil § 13 Abs 2
+* **LVwG Niederösterreich 22. 10. 2024, LVwG-AV-1018/001-2024** (ECLI:AT:LVWGNI:2024:LVwG.AV.1018.001.2024): Die Einwendung unzumutbaren Lärms ist unzulässig, weil § 13 Abs 2
   dieses Recht nicht nennt (bestätigt den Wortlaut).
 
 ## Befunde
@@ -380,7 +397,7 @@ theorem noe_neubau_ohne_bewilligung_erst_seit_2026 (z : Wertung) :
       bewilligungNoetig ⟨2026, 6, 1⟩ ⟨.bau, true, nein, z⟩ = some nein := by
   cases z <;> decide
 
-/-- Für die Umgestaltung sagen beide Fassungen dasselbe, an jedem Tag ab 2015. -/
+/-- Für die Umgestaltung sagen die Pflicht bis 2025 und die Pflicht seit 2026 dasselbe. -/
 theorem noe_umgestaltung_gleich (v : Vorhaben) (h : v.art = .umgestaltung) : pflichtBis2025 v = pflichtSeit2026 v := by
   simp [pflichtBis2025, pflichtSeit2026, h]
 

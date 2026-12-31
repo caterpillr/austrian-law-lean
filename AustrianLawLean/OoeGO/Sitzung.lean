@@ -36,7 +36,9 @@ Zitate (wörtlich, Auszüge):
 Modelliert ist je Paragraph die heute geltende Fassung: §§ 31 und 45 ab 1. Juli 2025 (frühere Fassungen `LOO40019328` und
 `LOO40019337`: Kundmachung an der Amtstafel anders gefasst, die Zahlen und Fristen gleich), § 46 ab 1. Jänner 2008, § 54 ab
 1. September 2025 (`LOO40019340` davor), § 64 ab 1. Jänner 2019 (davor `LOO40012373` mit eigener Aufzählung der Verwandten).
-Jede Funktion nimmt den Stichtag und antwortet für einen früheren Tag mit `none`.
+Jede Funktion nimmt den Stichtag und antwortet für einen früheren Tag mit `none`. LGBl. Nr. 121/2026 ändert ab
+1. Jänner 2027 die §§ 45 und 54 (siehe `OoeGO.Novelle2027Verfahren`); die Beispiele dieses Moduls für 2027 betreffen die
+dort unverändert gebliebenen Zahlen, der Beginn der Wochenfrist des § 45 Abs 2 ist seither das Einlangen beim Gemeindeamt.
 
 ## Rechtsprechung
 

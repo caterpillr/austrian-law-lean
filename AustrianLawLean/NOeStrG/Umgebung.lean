@@ -39,7 +39,7 @@ nicht durchsucht. Die Befunde stützen sich auf den Wortlaut.
 
 * **Wer ein Lärmschutzfenster ablehnt, steht so, als wäre es eingebaut (`noe_verweigerung_wie_gesetzt`):** § 10 Abs 1 letzter Satz, für
   Landesstraßen und eine Maßnahme, die sonst hätte gesetzt werden dürfen (Lesart).
-* **Schweigen ist hier keine Zustimmung (`noe_13a_schweigen_keine_zustimmung`):** Anders als bei Bauten an bestehenden Landesstraßen
+* **Schweigen öffnet nach sechs Wochen den Weg zur Behörde (`noe_13a_schweigen_weg_zur_behoerde`):** Anders als bei Bauten an bestehenden Landesstraßen
   (§ 13b Abs 2: Zustimmung gilt nach sechs Wochen als erteilt) öffnet im Baugebiet das Schweigen des Landes nur den Weg zur Behörde.
   § 13a Abs 1 verweist auf § 6 Abs 4 Satz 2 bis 4. Dessen fünfter Satz (Ausnahmen für früher anhängige Verfahren und
   Flurverfassung) ist nicht mitverwiesen.
@@ -61,7 +61,7 @@ nicht durchsucht. Die Befunde stützen sich auf den Wortlaut.
 * § 26 Abs 4 und 5 (als bewilligt geltende Vorhaben aus dem UVP-Übergangsrecht).
 -/
 
--- Modultabelle: §§ 10, 13a NÖ StraßenG 1999 (Lärmschutzmaßnahmen auf fremdem Grund, Einlösung, Landesstraßenbaugebiet) | `noe_verweigerung_wie_gesetzt`, `noe_13a_schweigen_keine_zustimmung`, `noe_einloesung_drei_jahre`
+-- Modultabelle: §§ 10, 13a NÖ StraßenG 1999 (Lärmschutzmaßnahmen auf fremdem Grund, Einlösung, Landesstraßenbaugebiet) | `noe_verweigerung_wie_gesetzt`, `noe_13a_schweigen_weg_zur_behoerde`, `noe_einloesung_drei_jahre`
 
 namespace AustrianLawLean.NOeStrG.Umgebung
 
@@ -96,8 +96,8 @@ def darfGesetztWerden (stichtag : Datum) (m : Massnahme) : Option Wertung :=
   else some (und m.unzumutbar (und m.geeignet (und (ofBool m.zustimmung) m.erhaltungGesichert)))
 
 /-- § 10 Abs 1 letzter Satz: Ist der Eigentümer zu behandeln, als wäre die Maßnahme gesetzt worden? Nur, wenn er die Zustimmung
-    verweigert hat. Lesart: Die übrigen Voraussetzungen der Maßnahme (unzumutbare Beeinträchtigung, Eignung, gesicherte Erhaltung)
-    müssen vorliegen. Das Feld `zustimmung` wird hier nicht gelesen. `none`: keine Landesstraße oder vor 2015.
+    verweigert hat. Das Feld `zustimmung` wird hier nicht gelesen. Lesart: Die übrigen Voraussetzungen der Maßnahme (unzumutbare Beeinträchtigung, Eignung, gesicherte Erhaltung)
+    müssen vorliegen. `none`: keine Landesstraße oder vor 2015.
 
     @key 20000791/p10/abs1 -/
 def wieGesetztZuBehandeln (stichtag : Datum) (m : Massnahme) (verweigert : Bool) : Option Wertung :=
@@ -230,9 +230,9 @@ example : zustimmungspflicht nein ja nein = nein := by decide
 /-- Kalender ohne Feiertage für die Beispiele. -/
 def beispielKalender : Fristkalender := {}
 
-/-- **Schweigen ist keine Zustimmung:** Ersuchen am 1. 6. 2026 ohne Antwort. Am 13. 7. 2026 (dem 42. Tag) kann die Behörde noch nicht
+/-- **Weg zur Behörde nach sechs Wochen Schweigen:** Ersuchen am 1. 6. 2026 ohne Antwort. Am 13. 7. 2026 (dem 42. Tag) kann die Behörde noch nicht
     angerufen werden, am 14. 7. schon. -/
-theorem noe_13a_schweigen_keine_zustimmung :
+theorem noe_13a_schweigen_weg_zur_behoerde :
     behoerdeAnrufbar .avg33 beispielKalender ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ false = some nein ∧
       behoerdeAnrufbar .avg33 beispielKalender ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ false = some ja := by
   decide

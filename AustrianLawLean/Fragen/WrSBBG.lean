@@ -7,8 +7,8 @@ import AustrianLawLean.WrSBBG.Uebergang
 # Fragen: Sozialbetreuungsberufe in Wien (WSBBG)
 
 Beispielfragen an die Module `WrSBBG.Berufsberechtigung`, `WrSBBG.Ausbildung`, `WrSBBG.Anerkennung` und
-`WrSBBG.Uebergang`. Fassung am 31. Dezember 2026, die Antworten gelten in Wien nach dem Wiener Sozialbetreuungsberufegesetz
-(WSBBG, Gesetzesnummer 20000248) in der Fassung ab 1. Jänner 2027.
+`WrSBBG.Uebergang`. Die Antworten gelten in Wien nach dem Wiener Sozialbetreuungsberufegesetz
+(WSBBG, Gesetzesnummer 20000248) in der Fassung ab 1. Jänner 2027 (RIS-Abruf am 31. Dezember 2026).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -54,7 +54,7 @@ theorem frage_wien_nachweis_alter :
 /-- **Frage:** Sie haben Ihre Ausbildung zur Heimhelferin in Wien im Juni 2025 begonnen, also vor der Novelle 2025. Dürfen Sie
     sie nach dem alten Gesetz fortführen und abschließen?
     **Antwort:** Ja. Ausbildungen, die vor dem Inkrafttreten der Novelle begonnen wurden, können nach den Bestimmungen des
-    Wiener Sozialbetreuungsberufegesetzes in der Fassung LGBl. für Wien Nr. 4/2008 fortgeführt und abgeschlossen werden
+    Wiener Sozialbetreuungsberufegesetzes LGBl. für Wien Nr. 4/2008 in der Fassung LGBl. für Wien Nr. 49/2018, fortgeführt und abgeschlossen werden
     (§ 18a WSBBG). Ob der Abschluss dann als Qualifikationsnachweis gilt, ist damit noch nicht gesagt. -/
 theorem frage_wien_altes_recht :
     altesRechtFortfuehrbar { jahr := 2025, monat := 6, tag := 1 } = ja := by

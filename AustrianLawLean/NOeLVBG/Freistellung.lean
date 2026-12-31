@@ -32,6 +32,8 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §50‘ (Justiz und Vwgh): keine 
 
 * Abs 7 kürzt die Dienstbezüge nur, soweit dem Mandatar ein Bezug nach den Bezügegesetzen gebührt; ob er gebührt, ist eine Eingabe. Die Ansprüche nach § 36
   Abs 2 bis 13 und nach dem VIII. und IX. Teil der DPL 1972 sind von der Kürzung ausgenommen: Sie stehen als eigene Eingabe (`ausgenommen`).
+* Abs 7 gilt nicht für die nach Abs 5 Freigestellten; für sie rechnet Abs 8 (`freigestelltBezug`). Die von der Kürzung
+  ausgenommenen Ansprüche zählen dort in den Deckel ‚gemäß Abs. 7‘ mit.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): Abs 7 nennt für National- und Bundesrat das „Bezügegesetz, BGBl.Nr. 273/1972“, für Landtage
 das NÖ Bezügegesetz „oder einer entsprechenden landesgesetzlichen Vorschrift“. Ob heutige Bezüge (etwa nach dem Bundesbezügegesetz) darunter fallen, entscheidet

@@ -41,7 +41,7 @@ Die Stufen selbst (§ 2) sind als Aufzählung `Stufe` modelliert, ohne die Schwe
 
 ## Rechtsprechung
 
-* Suche (Stand 31. 12. 2026): Titel „Wiener Sozialbetreuungsberufegesetz“ und § 3 WSBBG in VwGH, LVwG, VfGH: keine Rechtssätze im RIS
+* Suche (Stand 31. 12. 2026) nach dem Titel „Wiener Sozialbetreuungsberufegesetz“ in VwGH, LVwG, VfGH: keine Rechtssätze im RIS
   zu diesem Gesetz gefunden. Kein Rechtssatz wird hier zitiert.
 
 ## Nicht modelliert
@@ -51,6 +51,7 @@ Die Stufen selbst (§ 2) sind als Aufzählung `Stufe` modelliert, ohne die Schwe
 * § 3 Abs 5 (Führung der Schwerpunkt-Bezeichnung), § 3 Abs 6 (Einrichtung für die Heimhelferin), § 3 Abs 7 und 8
   (Untersagung durch den Magistrat mit Bescheid, Einziehung der Nachweise), § 3 Abs 9 (Wiedererteilung).
 * § 17 (Geldstrafe bis 3 600 Euro bei Verstößen, Versuch strafbar): nicht modelliert.
+* § 4 (Berufsbezeichnung für Berechtigte aus dem EWR und vorübergehende Dienstleistung), §§ 5 bis 9 und 19 bis 21.
 -/
 
 namespace AustrianLawLean.WrSBBG
@@ -87,7 +88,8 @@ structure Person where
 /-- Berufsberechtigung nach § 3 Abs 1 und 2 für eine Stufe am Stichtag.
     Vor dem Beginn der Fassung (`geltungsbeginn`) ist es `offen`. Sonst ist es `ja`, wenn Alter, Qualifikationsnachweis,
     gesundheitliche Eignung und Vertrauenswürdigkeit alle `ja` sind; ein `nein` in einem Teil ergibt `nein`, sonst `offen`.
-    Lesart: Das Lebensjahr ist am Geburtstag vollendet (wie in `Grundlagen.Lebensalter`). -/
+    Lesart: Das Lebensjahr ist am Geburtstag vollendet (wie in `Grundlagen.Lebensalter`). Angenommen ist, dass die Ausübung nicht
+    nach § 3 Abs 7 untersagt ist; eine Untersagung (bis zur Wiedererteilung nach Abs 9) ändert das Ergebnis und ist nicht modelliert. -/
 def berechtigt (s : Stufe) (p : Person) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag geltungsbeginn then offen
   else

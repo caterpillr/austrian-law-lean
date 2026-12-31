@@ -77,11 +77,12 @@ eine Entscheidung zur Oö. GemO wurde nicht gesucht. Beispiel `rechtsgeschaeft_o
 
 ## Befunde
 
+* **Bis Ende 2026 (neue Grenzen ab 2027: `OoeGO.Novelle2027`):**
 * **Die Grenze des Bürgermeisters wächst ohne festen Höchstbetrag mit den Einzahlungen, die des Vorstands nicht.** Bis 0,05 % der Einzahlungen (mindestens 2 000 €) vergibt der
   Bürgermeister, darüber der Vorstand bis 1 %, höchstens 100 000 €; was darüber liegt, fällt an den Gemeinderat
   (`vergabe_vorstand_gdw`; für laufende Anschaffungen nach Z 4 offen). Bei Einzahlungen ab 200 Millionen Euro bleibt für den Vorstand kein Vergabebetrag
   (`vorstand_ohne_vergabe_ab_zweihundert_millionen`).
-* **Die Fördergrenze des Vorstands liegt immer zwischen 500 € und 2 000 €** (`foerderung_grenzen`).
+* **Die Fördergrenze des Vorstands lag bis Ende 2026 immer zwischen 500 € und 2 000 €** (`foerderung_grenzen`).
 
 ## Lesarten
 

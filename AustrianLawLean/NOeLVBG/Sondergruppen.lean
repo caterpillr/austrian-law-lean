@@ -38,6 +38,7 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §5‘ und ‚NÖ LVBG §69‘ (J
 
 ## Lesarten
 
+* § 5 Abs 6: ‚bis zu‘ dem Monatsersten wird ausschließend verstanden: An diesem Tag gilt die Einschränkung nicht mehr.
 * § 69 Abs 4: Die Grenze von zehn Wochenstunden gilt nur für die Aufnahme auf unbestimmte Zeit; bei Vertretung oder vorübergehender Verwendung ist es II L,
   wie viele Stunden auch immer.
 * § 5 Abs 3 und 6: ‚der Erfüllung folgende Monatserste‘: Wird die Bedingung an einem Monatsersten erfüllt, ist offen, ob dieser schon zählt.
@@ -149,7 +150,8 @@ def giltFuerVertragslehrer (b : Bestimmung) (s : Schema) (dienstbeginn stichtag 
   if Datum.lt dienstbeginn ⟨2003, 1, 1⟩ = true ∨ Datum.lt stichtag ⟨2015, 1, 1⟩ = true then none
   else some (!ausgenommenAbs2 b && !(decide (s = .zweiL) && ausgenommenAbs5 b))
 
-/-- § 44 (Ausmaß des Erholungsurlaubes) gilt für Vertragslehrer keines Schemas (Dienstverhältnisse ab 2003); für sie gilt nach § 69 Abs 3 sinngemäß § 47 VBG
+/-- Nur die erste Hälfte ist gerechnet (§ 44 gilt nicht); die sinngemäße Geltung des § 47 VBG nach Abs 3 ist nicht modelliert.
+§ 44 (Ausmaß des Erholungsurlaubes) gilt für Vertragslehrer keines Schemas (Dienstverhältnisse ab 2003); für sie gilt nach § 69 Abs 3 sinngemäß § 47 VBG
 1948. -/
 theorem lehrer_ohne_paragraph44 (s : Schema) (d t : Datum) (h : Datum.lt d ⟨2003, 1, 1⟩ = false) (ht : Datum.lt t ⟨2015, 1, 1⟩ = false) :
     giltFuerVertragslehrer .p44 s d t = some false := by

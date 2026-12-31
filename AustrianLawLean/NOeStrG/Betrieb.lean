@@ -128,7 +128,8 @@ def verarbeitungZulaessig (gefahrAnzunehmen : Wertung) : Verarbeitung → Wertun
   | .echtzeit => ja
   | .aufzeichnung => gefahrAnzunehmen
 
-/-- § 8a Abs 5: An die Einsatzdienste darf nur übermittelt werden, wenn eine Gefahrensituation besteht.
+/-- § 8a Abs 5: An die Einsatzdienste darf übermittelt werden, wenn eine Gefahrensituation besteht; dass sonst nicht übermittelt
+    werden darf, folgt aus der Zweckbindung des Abs 2 (Lesart).
 
     @key 20000791/p8a/abs5 -/
 def uebermittlungZulaessig (gefahrBesteht anEinsatzdienste : Bool) : Bool :=

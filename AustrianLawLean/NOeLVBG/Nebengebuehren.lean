@@ -47,6 +47,8 @@ ECLI:AT:VWGH:2002:2001080219.X02) betrifft die Turnusdienstzulage in der Entgelt
 
 ## Nicht modelliert
 
+* § 36 Abs 10 Satz 1 zum Urlaub mit Bezügen (berührt die Reisebeihilfe nicht). `Fruehere` fasst eine frühere Verhinderung;
+  bei einer Kette von Verhinderungen summiert der Aufrufer die Tage.
 * § 36 Abs 1 (sinngemäße Geltung von §§ 70 bis 72 DPL 1972 und der Reisegebühren des NÖ LBG; für Vertragslehrer siehe `NOeLVBG.Sondergruppen`), Abs 3
   (Sonn- und Feiertagszulage nach § 71 Abs 7 DPL 1972).
 * § 36 Abs 5 bis 8 und die Anlage (wem die Reisebeihilfe gebührt und in welcher Höhe: Eingabe als Betrag), Abs 12 lit a (Fahrtkosten).

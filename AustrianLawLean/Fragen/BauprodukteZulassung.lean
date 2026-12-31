@@ -38,7 +38,7 @@ theorem frage_stmk_zeichen :
 
 open AustrianLawLean.StmkBauprodG.Zulassung in
 /-- **Frage:** Sie haben in der Steiermark am 2. März 2026 die Registrierung eines Bauprodukts mit mängelfreien Unterlagen beantragt. Ist die Behörde am 5. Mai 2026 noch innerhalb ihrer Entscheidungsfrist?
-**Antwort:** Nein. Die Behörde muss unverzüglich entscheiden, spätestens zwei Monate nach Einlangen; der 2. Mai 2026 ist ein Samstag, und spätestens am Montag, 4. Mai, ist die Frist vorbei. Ob sie erst an diesem Montag oder schon am Samstag endet, ist offen (§ 8 Abs 4 Steiermärkisches Bauprodukte- und Marktüberwachungsgesetz 2013). -/
+**Antwort:** Nein. Die Behörde muss unverzüglich entscheiden, spätestens zwei Monate nach Einlangen; der 2. Mai 2026 ist ein Samstag, und die Frist endet spätestens mit Ablauf des Montags, 4. Mai. Ob sie erst an diesem Montag oder schon am Samstag endet, ist offen (§ 8 Abs 4 Steiermärkisches Bauprodukte- und Marktüberwachungsgesetz 2013). -/
 theorem frage_stmk_registrierung_frist :
     registrierungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = some .nein := by
   decide +kernel
@@ -72,7 +72,7 @@ theorem frage_wr_zulassung_vertreter :
   decide
 
 open AustrianLawLean.BgldBauprodG.Zulassung in
-/-- **Frage:** Sie führen aus einem anderen EU-Staat ein rechtmäßig hergestelltes Bauprodukt ein, das von der Baustoffliste ÖA wesentlich abweicht und keine Zulassung hat; akkreditierte Stellen bestätigen gleichwertige Normen, und das Bauwerk erfüllt damit die wesentlichen Anforderungen. Kann es im Burgenland registriert werden?
+/-- **Frage:** Sie führen aus einem anderen EU-Staat ein rechtmäßig in Serie hergestelltes Bauprodukt ein, das von der Baustoffliste ÖA wesentlich abweicht und keine Zulassung hat; akkreditierte Stellen bestätigen gleichwertige Normen, und das Bauwerk erfüllt damit die wesentlichen Anforderungen. Kann es im Burgenland registriert werden?
 **Antwort:** Ja, wenn die Baustoffliste ÖA für dieses Produkt eine Registrierung vorsieht; dann braucht es keine Bautechnische Zulassung (§ 8 Abs 2 und 5 Burgenländisches Bauprodukte- und Marktüberwachungsgesetz 2016). -/
 theorem frage_bgld_eu_ware :
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt := by

@@ -28,9 +28,9 @@ Fassungen sind nicht gelesen. Für § 15 (seit 1. Jänner 2014) gibt es hier kei
 
 * **Frist für die Nachweise nach Abs 4 Z 5 und 6:** „nicht älter als drei Monate“ bei der Vorlage. Die Monatsberechnung
   folgt der Klemmregel (§ 32 Abs 2 AVG, `Datum.plusMonate`): aus dem 31. März wird der 30. Juni, aus dem 30. November der
-  28. Februar. Das ist eine Lesart, weil der Text die Monatsrechnung selbst nicht sagt. Die Altersgrenze ist keine Frist
-  für eine Handlung; die Verschiebung nach § 33 AVG wird hier nicht angewendet (Lesart): Am Sonntag 28. 2. 2027 endet
-  die Frist, und die Vorlage am 1. 3. 2027 ist `nein`.
+  28. Februar. Das ist eine Lesart, weil der Text die Monatsrechnung selbst nicht sagt. An der Grenze hängt eine
+  Handlung (die Vorlage); ob sich das Ende auf einen freien Tag nach § 33 Abs 2 AVG verschiebt, sagt der Text nicht: Am
+  Sonntag 28. 2. 2027 endet die Frist, und die Vorlage am 1. 3. 2027 ist `offen`.
 * **Entscheidungsfrist:** Abs 10 setzt die vier Monate („spätestens binnen vier Monaten“). Das Modell gibt `ja` bis zum
   rechnerischen Ende, `nein` nach dem Ende, wenn das Ende nicht auf einen freien Tag rückt, und `offen` dazwischen. Die
   Verschiebung auf einen freien Tag nach § 33 Abs 2 AVG ist eine Lesart (`Grundlagen.Fristende`, `rechtzeitigMitOderOhneVerschiebung`).
@@ -51,17 +51,22 @@ Fassungen sind nicht gelesen. Für § 15 (seit 1. Jänner 2014) gibt es hier kei
 
 ## Rechtsprechung
 
-* Suche (Stand 31. 12. 2026): Titel des Gesetzes und § 16 WSBBG in VwGH, LVwG, VfGH ohne Rechtssatz im RIS. Keine
+* Suche (Stand 31. 12. 2026) nach dem Titel des Gesetzes in VwGH, LVwG, VfGH ohne Rechtssatz im RIS. Keine
   Rechtssätze werden hier zitiert.
 
 ## Nicht modelliert
 
 * § 15 und § 16 Abs 1 bis 3 (Qualifikationsnachweise, Richtlinie 2005/36/EG): die Gleichwertigkeit ist eine Wertung der
-  Behörde. Sie steckt nur als Eingabe in `EWRFall` und in `Uebergang.whhgHeimhelferin`, nicht aus Umfang und Inhalt berechnet.
+  Behörde; `EWRFall` enthält sie nicht (nur die Fälle des Abs 6). Die Voraussetzungen des § 16 Abs 3 Satz 2 und 3
+  (Berechtigung in der Pflegeassistenz; Nachweis der Inhalte „Unterstützung bei der Basisversorgung“) prüft keine Funktion.
+* Abs 6 lässt den Antragsteller zwischen Lehrgang und Prüfung wählen, Abs 7 die Behörde eine oder beide Bedingungen
+  stellen; wer wählt, rechnet das Modell nicht.
 * § 14 (Anrechnung von Prüfungen und Praktika durch die Schule): nicht modelliert; die Summen nach Anrechnung sind Eingabe in `Ausbildung.Umfang`.
 * § 17 (Geldstrafe bis 3 600 Euro, Versuch strafbar): nicht modelliert.
 * § 16 Abs 4 Z 1 bis 4 und Abs 5 (Nachweise der Ausbildung, Aufenthalt, Glaubhaftmachung): Dokumentenfragen, nicht als Regel.
-* § 16 Abs 10 Satz 3 (nachträgliche Beurkundung im Bescheid) und die Verschiebung des Fristendes nach § 33 AVG.
+* § 16 Abs 10 Satz 3 (nachträgliche Beurkundung im Bescheid) .
+  Ob sich das Ende der Entscheidungsfrist nach § 33 AVG verschiebt, ist nicht entschieden (`offen`, siehe Befunde).
+  Ein Entscheidungstag vor der vollständigen Vorlage wird nicht abgefangen.
 * § 16 Abs 11 (Verordnung der Landesregierung zu Anpassungslehrgang und Eignungsprüfung): nicht gelesen.
 -/
 
@@ -83,7 +88,7 @@ def stichtagJetzt : Datum := { jahr := 2027, monat := 1, tag := 1 }
 def nachweisFrisch (st ausgestellt vorlage : Datum) : Wertung :=
   if Datum.lt st geltungsbeginnNachweis then offen
   else if Datum.lt vorlage ausgestellt then offen
-  else ofBool (Datum.le vorlage (Datum.plusMonate ausgestellt 3))
+  else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausgestellt 3) vorlage
 
 /-- Rechnerisches Ende der Bestätigungsfrist nach § 16 Abs 10 Satz 1: ein Monat nach dem Eingang (ohne Verschiebung; nicht geprüft). -/
 def bestaetigungBis (eingang : Datum) : Datum :=
@@ -93,7 +98,7 @@ def bestaetigungBis (eingang : Datum) : Datum :=
 def entscheidungBis (vollstaendig : Datum) : Datum :=
   Datum.plusMonate vollstaendig 4
 
-/-- Beginn und Ende der COVID-19-Hemmung im Frühjahr 2020 (COVID-19-VwBG § 1, § 2; Lesart: Behördenfristen, die in den
+/-- Beginn und Ende der COVID-19-Hemmung im Frühjahr 2020 (COVID-19-VwBG, nicht gelesen; Lesart: Behördenfristen, die in den
     Zeitraum fallen, sind gehemmt). Das Modell rechnet die Hemmung nicht; es gibt bei einer Überlappung `offen`. -/
 def fruehjahr2020Von : Datum := { jahr := 2020, monat := 3, tag := 22 }
 
@@ -155,7 +160,7 @@ theorem beispiel_entscheidung_einen_tag_spaeter :
   decide
 
 /-- Frühjahr 2020: die Frist läuft in die Hemmung hinein (vollständige Vorlage am 15. Jänner 2020, Ende am 15. Mai 2020),
-    deshalb `offen`, auch am rechnerischen Tag. -/
+    deshalb `offen`, auch schon am Tag vor dem rechnerischen Ende. -/
 theorem entscheidung_fruehjahr_2020_offen :
     entscheidungFristGewahrt stichtagJetzt { jahr := 2020, monat := 1, tag := 15 } { jahr := 2020, monat := 5, tag := 14 } = offen := by
   decide
@@ -169,7 +174,8 @@ theorem nachweis_grenze_maerz :
 /-- Klemmregel im Februar: aus dem 30. November 2026 werden drei Monate bis zum 28. Februar 2027. -/
 theorem nachweis_grenze_februar :
     nachweisFrisch stichtagJetzt { jahr := 2026, monat := 11, tag := 30 } { jahr := 2027, monat := 2, tag := 28 } = ja ∧
-    nachweisFrisch stichtagJetzt { jahr := 2026, monat := 11, tag := 30 } { jahr := 2027, monat := 3, tag := 1 } = nein := by
+    nachweisFrisch stichtagJetzt { jahr := 2026, monat := 11, tag := 30 } { jahr := 2027, monat := 3, tag := 1 } = offen ∧
+    nachweisFrisch stichtagJetzt { jahr := 2026, monat := 11, tag := 30 } { jahr := 2027, monat := 3, tag := 2 } = nein := by
   decide
 
 /-- Der Nachweis wird vor seinem Ausstellungsdatum vorgelegt: Eingabefehler, `offen`. -/
@@ -204,5 +210,9 @@ theorem wsbbg_wiederholung_grenze :
     anpassungslehrgangWiederholbar 1 = ja ∧ anpassungslehrgangWiederholbar 2 = nein ∧
     eignungspruefungWiederholbar 2 = ja ∧ eignungspruefungWiederholbar 3 = nein := by
   decide
+
+-- Lit b allein genügt; der festgestellte Unterschied nach Abs 7; die Bestätigungsfrist im Februar.
+example : ausgleichNoetig ⟨nein, ja, ja⟩ = ja ∧ drittstaatBedingung ja = ja := by decide
+example : bestaetigungBis ⟨2026, 1, 31⟩ = ⟨2026, 2, 28⟩ := by decide
 
 end AustrianLawLean.WrSBBG
