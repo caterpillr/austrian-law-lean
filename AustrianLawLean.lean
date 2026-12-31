@@ -1323,6 +1323,10 @@ import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
+import AustrianLawLean.BgldGBedG.Dienstverhaeltnis
+import AustrianLawLean.BgldGBedG.Einmalzahlung
+import AustrianLawLean.BgldGBedG.Entschaedigungen
+import AustrianLawLean.BgldGBedG.Mehraufwand
 import AustrianLawLean.BgldGBezG.Bezuege
 import AustrianLawLean.BgldGBezG.Nebenansprueche
 import AustrianLawLean.BgldGBezG.Pension
@@ -2729,6 +2733,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.GemeindeAufsicht
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
+import AustrianLawLean.Fragen.GemeindebedienstetenBgld
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.GemeindedienstSbgBezug
 import AustrianLawLean.Fragen.GemeindedienstSbgPflichten

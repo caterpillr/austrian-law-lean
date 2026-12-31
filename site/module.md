@@ -1315,6 +1315,10 @@
 | [`BgldFLG/Wirkungen.lean`](AustrianLawLean/BgldFLG/Wirkungen.lean) | §§ 4 bis 6, 27 Abs 4, 28, 55 bis 57, 62, 98 Abs 3, 105 Abs 2, 106 Bgld. FLG (Vorbehalte, Verkauf, Anteile, Teilung, Fristen, Strafen) | `bgld_schwelle_grenze`, `bgld_zweidrittel_grenze`, `vorkauf_frist_grenze`, `erklaerung_ohne_angebot_genuegt_nicht`, `stoerung_niedriger_rahmen` |
 | [`BgldFwG/Kosten.lean`](AustrianLawLean/BgldFwG/Kosten.lean) | §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen` |
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
+| [`BgldGBedG/Dienstverhaeltnis.lean`](AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean) | §§ 8, 11 GBedG Bgld (Definitivstellung, Grundausbildung) | `bgld_frist_vier_jahre`, `bgld_frist_verlaengert_gedeckelt`, `bgld_lesarten_unterscheiden_bei_pruefung_frueh` |
+| [`BgldGBedG/Einmalzahlung.lean`](AustrianLawLean/BgldGBedG/Einmalzahlung.lean) | § 45 GBedG Bgld (Einmalzahlung Februar 2014) | `bgld_beamter_beispiel`, `bgld_vertrag_sondervertrag` |
+| [`BgldGBedG/Entschaedigungen.lean`](AustrianLawLean/BgldGBedG/Entschaedigungen.lean) | § 3 Abs 8 und § 18a Abs 3 GBedG Bgld (Kilometergeld, Vergütung Disziplinarkommission) | `bgld_verguetung_angefangene_stunde`, `bgld_verguetung_nach_2025_offen` |
+| [`BgldGBedG/Mehraufwand.lean`](AustrianLawLean/BgldGBedG/Mehraufwand.lean) | §§ 22 Abs 2, 27 Abs 2 GBedG Bgld (Mehraufwand Dienstklasse VII, Versagung der Genehmigung) | `bgld_beispiel_2015`, `bgld_bewilligt_offen`, `bgld_versagen_ohne_grund` |
 | [`BgldGBezG/Bezuege.lean`](AustrianLawLean/BgldGBezG/Bezuege.lean) | §§ 4, 6–8, 10, 11, 17, 22 Bgld. GBezG | `buergermeisterProzentBgo_monoton` |
 | [`BgldGBezG/Nebenansprueche.lean`](AustrianLawLean/BgldGBezG/Nebenansprueche.lean) | §§ 3, 5, 9, 12–16, 18–21, 24, 25a–25c Bgld. GBezG | `zuschlag_erhoeht_gdw`, `dreissigTage_voll` |
 | [`BgldGBezG/Pension.lean`](AustrianLawLean/BgldGBezG/Pension.lean) | §§ 26, 27, 29, 35 Bgld. GBezG | `beitragssatz_nicht_steigend`, `vorsorge_summe` |
