@@ -1,1 +1,22 @@
-{"modul": "AustrianLawLean/Alltagsfristen/StmkGPVG.lean", "ab_wann": {"rueckwaertsWahltag": "rückwärts vom Wahltag"}, "zeilen": [{"summe": "caa39ee8dd", "id": "wahlvorschlag"}]}
+{
+ "modul": "AustrianLawLean/Alltagsfristen/StmkGPVG.lean",
+ "ab_wann": {
+  "kundmachungGemeindeamt": "Kundmachung des Wahlergebnisses",
+  "zustellungMitteilung": "Mitteilung an die Personalvertretung",
+  "rueckwaertsGewollterBeginn": "rückwärts vom Beginn der Freistellung"
+ },
+ "zeilen": [
+  {
+   "summe": "601defdad3",
+   "id": "gpvgWahlanfechtung"
+  },
+  {
+   "summe": "f415682216",
+   "id": "gpvgEinspruch"
+  },
+  {
+   "summe": "03077f0713",
+   "id": "gpvgBildungsfreistellung"
+  }
+ ]
+}

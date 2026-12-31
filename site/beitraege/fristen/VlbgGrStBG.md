@@ -1,0 +1,2 @@
+## Wohnen
+| Vorarlberg: Grundsteuerbefreiung für neu geschaffenen Wohnraum bei der Gemeinde beantragen (Eigentümerinnen und Eigentümer; die Voraussetzungen zu Förderung oder Nutzfläche prüft die Behörde) | 2 Jahre | Vollendung: Vollendungsmeldung, bei früherer Benützung oder Vermietung deren Beginn | nicht sicher, früher handeln | Die Befreiung beginnt erst mit dem Jahr des Antrags | [§ 4 GStBefG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004879/LVB40004879.html) · [Modell](AustrianLawLean/VlbgGrStBG/Befreiung.lean) |

@@ -1,0 +1,137 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000415",
+  "indizes": [
+    "2001 Personalvertretung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40006720",
+      "hash": "sha256:1e057cc4d72dbb4d12681458d299f162a0ac52a58615e98a73c1538add5c5988",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40006721",
+      "hash": "sha256:958e9f81c242ace4ee810470e910ac3ad957e8d1cc554e78a701ff0aba216e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40006722",
+      "hash": "sha256:6f82757d19ba5de5b5964fad394c3da59f9b493c9519300da2986de5e22b6fd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40006723",
+      "hash": "sha256:a7e6288eb12a2a196864f466abcc87fec8e0d638423eea4822cbd6a6588df41e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40006724",
+      "hash": "sha256:abeac20126469b84efe7c873b7244e27601d966c107d1d665e9c8d328a4b5fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40006735",
+      "hash": "sha256:efb6d93c68288f75c6eae4fd7c9c49326a5aeeee81f0f1aae710e8386afd7a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40006741",
+      "hash": "sha256:46dc2a58d5531d7f256590f745dd07693791c9852eb334b431d6fb1ed73e8aaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40006743",
+      "hash": "sha256:98a75ef012849229cabc055dfdfd2feee234d23287aee58eb10f8631e0182932",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GPVWO 1994",
+      "gesetzesnummer": "20000415",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40006745",
+      "hash": "sha256:0e0be1ec31bdd8eda620f29baf65cc4cafde4118cc0f520b4056f2a249277f48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean",
+        "AustrianLawLean/StmkGPVG/Wahlordnung.lean",
+        "AustrianLawLean/StmkGPVG/Wahlverfahren.lean"
+      ]
+    }
+  ]
+}
