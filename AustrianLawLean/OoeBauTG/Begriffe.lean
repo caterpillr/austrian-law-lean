@@ -42,6 +42,8 @@ wurde, betrifft Z 22: die Ausnahme für Stellplätze von Betrieben (lit b) ist n
    schließen die größere Renovierung nicht aus).
 4. **Z 22.** Die Aufzählung der lit a bis d sagt nur, was „nicht“ dazu zählt. Über der Zahl ist offen, ob die Einwirkung schädlich ist
    (Ergebnis `offen`, kein „ja“).
+5. **Z 8 lit b.** Ob die Öffnungen Voraussetzung des Dachraums sind (ein Raum ohne Fenster wäre keiner) oder nur sagen, was er
+   haben darf (Z 7 spricht vom ausgebauten und nicht ausgebauten Dachraum), lässt der Wortlaut offen: ohne Öffnungen `none`.
 
 ## Rechtsprechung
 
@@ -113,12 +115,14 @@ def beginnBetriebsausnahme : Datum := ⟨2025, 11, 28⟩
 /-- Ist ein Raum über dem obersten oberirdischen Geschoß ein Dachraum (§ 2 Z 8)? `uebermauerungCm` über der Rohdeckenoberkante,
     `ueberOberstemGeschossUmschlossen`: ein von Dachschrägen und Giebelwänden umschlossener Raum über dem obersten
     oberirdischen Geschoß; `oeffnungen`: Fenster oder Türen in Giebelwänden, Gaupen oder Dachflächenfenstern. Bei Mansarddach oder abweichendem
-    Bebauungsplan sagt die Ziffer nichts (`none`).
+    Bebauungsplan sagt die Ziffer nichts (`none`). Ein sonst passender Raum ohne Öffnungen ist offen (`none`, Annahme 5).
     @key 20000726/p2/z8 -/
 def istDachraum (stichtag : Datum) (mansarddach bebauungsplanAbweichend ueberOberstemGeschossUmschlossen : Bool)
     (uebermauerungCm : Nat) (oeffnungen : Bool) : Option Bool :=
   if stichtag.lt fassungBeginn || mansarddach || bebauungsplanAbweichend then none
-  else some (ueberOberstemGeschossUmschlossen && decide (uebermauerungCm ≤ 120) && oeffnungen)
+  else if !(ueberOberstemGeschossUmschlossen && decide (uebermauerungCm ≤ 120)) then some false
+  else if oeffnungen then some true
+  else none
 
 /-- Zwei versetzte Gebäudeabschnitte gelten als ein Geschoß, wenn der Versatz höchstens die halbe Geschoßhöhe ist (§ 2 Z 14 Satz 2).
     @key 20000726/p2/z14 -/
@@ -216,7 +220,7 @@ example : groessereRenovierung ⟨2026, 1, 1⟩ 80 100 1 100 = some false :=
 
 example : istDachraum ⟨2026, 1, 1⟩ false false true 120 true = some true ∧
     istDachraum ⟨2026, 1, 1⟩ false false true 121 true = some false ∧
-    istDachraum ⟨2026, 1, 1⟩ false false true 100 false = some false ∧
+    istDachraum ⟨2026, 1, 1⟩ false false true 100 false = none ∧
     istDachraum ⟨2026, 1, 1⟩ false false false 100 true = some false ∧
     istDachraum ⟨2026, 1, 1⟩ true false true 100 true = none ∧
     istDachraum ⟨2026, 1, 1⟩ false true true 100 true = none := by decide

@@ -53,7 +53,6 @@ Modell verwertet.
   entgegen: ohne andere Erforderlichkeit ist sie zu hoch, sonst offen (`sichtschutz_nie_hoeher`).
 * Vor dem 1. September 2021 kannte § 49 das Sichtschutzverbot nicht: ein höherer Sichtschutz konnte, wenn der Verwendungszweck ihn
   erforderte, zulässig sein (`sichtschutz_erst_seit_2021`).
-* Stützmauern sind keine Einfriedungen: Die 2 m gelten für sie nicht aus diesem Paragraphen (`stuetzmauer_nicht_erfasst`).
 
 ## Nicht modelliert
 
@@ -66,7 +65,7 @@ Modell verwertet.
 @nicht-modelliert 20000726/p49/abs1: Verweis auf die allgemeinen Erfordernisse des § 3, die nicht modelliert sind
 -/
 
--- Modultabelle: Oö. BauTG § 49 (Höhe von Einfriedungen und Lärmschutzwänden, Sichtschutz, Stützmauern) | `sichtschutz_nie_hoeher`, `bis_zwei_meter`, `stuetzmauer_nicht_erfasst`
+-- Modultabelle: Oö. BauTG § 49 (Höhe von Einfriedungen und Lärmschutzwänden, Sichtschutz, Stützmauern) | `sichtschutz_nie_hoeher`, `bis_zwei_meter`
 
 namespace AustrianLawLean.OoeBauTG.Einfriedung
 
@@ -166,7 +165,7 @@ theorem sichtschutz_erst_seit_2021 :
     hoehe ⟨2021, 9, 1⟩ { muster with hoeheCm := 230, sichtschutz := true, erforderlich := .ja } = .offen ∧
     hoehe ⟨2021, 8, 31⟩ { muster with hoeheCm := 230, sichtschutz := true } = .zuHoch := by decide
 
-/-- Stützmauern sind von § 49 Abs 2 nicht erfasst. -/
+/-- Stützmauern sind von § 49 Abs 2 nicht erfasst (ausgewiesen: entfaltet die Definition). -/
 theorem stuetzmauer_nicht_erfasst (s : Datum) (hs : s.lt beginn = false) (a : Anlage) (ha : a.art = .stuetzmauer) :
     hoehe s a = .nichtErfasst := by
   unfold hoehe

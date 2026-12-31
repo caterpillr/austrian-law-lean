@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.SicherWerktag
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 set_option maxRecDepth 4000
 
@@ -26,19 +26,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung im Modell; die Abfrage ist ausstehend (Prüfblatt Abschnitt 3).
+Am 31. Dezember 2026 im RIS nach den Normen ‚K-KHG‘ und ‚Kärntner Katastrophenhilfegesetz‘ bei OGH, VwGH, VfGH, BVwG und LVwG (die letzten beiden ab 2014) gesucht: kein Treffer.
 
 ## Befunde
 
-* **Acht Wochen sind 56 Tage (`anmeldefristEnde`)**: Der rechnerische Tag ist der Schadenstag plus 56 Tage. Die Frist beginnt mit dem Eintritt des
-  Schadens, nicht mit seiner Entdeckung (Wortlaut).
-* **Nach dem Fristende hängt alles an „nicht in der Lage“ (`anmeldungRechtzeitig`)**: Die späte Anmeldung ist nur zulässig, wenn der Berechtigte
-  nicht in der Lage war. Diese Frage ist eine Wertung und steht als Eingabe. `ja` heißt rechtzeitig; `nein` heißt nicht zulässig, aber nur, wenn das
-  Fristende sicher ein Werktag ist (Montag bis Freitag, kein Feiertag, `SicherWerktag.sicherWerktag`). Fällt das Ende auf einen Samstag, Sonntag
-  oder Feiertag, bleibt es `offen`, weil die Verschiebung nicht geregelt ist (Lesart).
-* **Frühjahr 2020 (COVID-19-VwBG §§ 1, 2)**: Ob die Frist des § 8 Abs 5 im Zeitraum 22. 3. bis 30. 4. 2020 gehemmt war, ist nicht geprüft. Ob der
-  Anspruch gegen das Land eine Frist im Sinn dieser Regeln ist, ist eine Lesart. Eine Hemmung würde das Fristende verschieben; das Modell
-  antwortet dann nicht „nein“, sondern „offen“, soweit die Frist ohne Verschiebung schon verstrichen wäre.
+* **Wer in der Lage war, sich zu melden, ist nach dem Fristende ausgeschlossen; wer es nicht war, nicht (`anmeldungRechtzeitig`)**: Die acht
+  Wochen beginnen mit dem Eintritt des Schadens, nicht mit seiner Entdeckung (Wortlaut). Die Ausnahme ist eine Wertung und steht als Eingabe.
+* **Ende an einem freien Tag**: Ob die Frist auf den nächsten Werktag rückt, hängt an der anwendbaren Regel (§ 33 Abs 2 AVG oder Art 5 EuFrÜb,
+  Lesart). Wo beide auseinandergehen, ist die Antwort `offen`.
+* **Frühjahr 2020**: Lief die Frist in die Zeit vom 22. März bis 30. April 2020, ist eine sonst verspätete Anmeldung bis zum verlängerten Ende
+  `offen` (`Grundlagen.GrundverkehrFrist.antragsfrist`).
 
 ## Nicht modelliert
 
@@ -49,39 +46,55 @@ Keine Entscheidung im Modell; die Abfrage ist ausstehend (Prüfblatt Abschnitt 3
 * § 8 Abs 5 letzter Satz (Verfahren außer Streitsachen beim Bezirksgericht): Zuständigkeit, keine Frist.
 -/
 
+-- Modultabelle: K-KHG § 8 Abs 5 (Anmeldung der Entschädigung binnen acht Wochen) | `ausnahme_immer_rechtzeitig`
+
 namespace AustrianLawLean.KtnKHG.Entschaedigung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Die Gesamtfassung des § 8 gilt seit diesem Tag (Gesetz vom 27. 9. 1980, `LKT12000682`). -/
+/-- § 8 ist in dieser Fassung seit diesem Tag in Kraft (`LKT12000682`). -/
 def fassungInkraft : Datum := ⟨1980, 9, 27⟩
 
 /-- § 8 Abs 5: der rechnerische Tag, bis zu dem die Forderung „binnen acht Wochen nach Eintritt des Schadens“ angemeldet sein muss. -/
 def anmeldefristEnde (schaden : Datum) : Datum := schaden.plusTage 56
 
-/-- Ist die Forderung rechtzeitig angemeldet? Bis zum Ende `ja`. Danach `ja` bei „nicht in der Lage“, `nein` bei „nicht in der Lage“ verneint,
-sofern das Ende sicher ein Werktag ist; sonst `offen`. Vor 27. 9. 1980 `offen`. -/
+/-- Ist die Forderung rechtzeitig angemeldet? Die Frist (mit Verschiebung und Frühjahr 2020) und die Ausnahme „nicht in der Lage“ sind mit
+`oder` verbunden. Vor 2000 wird ohne Verschiebung gerechnet und ein spätes Datum nicht verneint. Schäden vor dem 27. 9. 1980 sind `offen`. -/
 def anmeldungRechtzeitig (schaden anmeldung : Datum) (nichtInDerLage : Wertung) : Wertung :=
   if Datum.lt schaden fassungInkraft then .offen
-  else if Datum.le anmeldung (anmeldefristEnde schaden) then .ja
-  else if nichtInDerLage = .ja then .ja
-  else if nichtInDerLage = .nein ∧ SicherWerktag.sicherWerktag (anmeldefristEnde schaden) = true then .nein
-  else .offen
+  else
+    let frist : Wertung :=
+      if Datum.lt schaden ⟨2000, 1, 1⟩ then (if Datum.le anmeldung (anmeldefristEnde schaden) then .ja else .offen)
+      else GrundverkehrFrist.antragsfrist schaden (anmeldefristEnde schaden) anmeldung
+    Wertung.oder frist nichtInDerLage
 
--- Ausgewiesen: 1. 1. 2026 plus 56 Tage ist Donnerstag, 26. 2. 2026; Frist sicher ein Werktag.
+/-- Wer nicht in der Lage war, seinen Anspruch anzumelden, ist für jeden Schaden seit dem Inkrafttreten rechtzeitig. -/
+theorem ausnahme_immer_rechtzeitig (schaden anmeldung : Datum) (h : Datum.lt schaden fassungInkraft = false) :
+    anmeldungRechtzeitig schaden anmeldung .ja = .ja := by
+  unfold anmeldungRechtzeitig
+  simp only [h, Bool.false_eq_true, ite_false]
+  generalize (if Datum.lt schaden ⟨2000, 1, 1⟩ = true then _ else _) = x
+  cases x <;> rfl
+
 example : anmeldefristEnde ⟨2026, 1, 1⟩ = ⟨2026, 2, 26⟩ := by decide +kernel
 
 example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ .offen = .ja := by decide +kernel
 
--- Am Tag danach: ohne Auskunft `offen`, mit „nicht in der Lage“ rechtzeitig, mit verneinter Ausnahme `nein`.
 example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .offen = .offen := by decide +kernel
 
-example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .ja = .ja := by decide +kernel
+example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .ja = .ja :=
+  ausnahme_immer_rechtzeitig _ _ (by decide)
 
 example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .nein = .nein := by decide +kernel
 
--- Schaden am Sonntag 1. 2. 2026: das Ende 29. 3. 2026 ist auch ein Sonntag, also `offen` statt `nein`.
-example : anmeldungRechtzeitig ⟨2026, 2, 1⟩ ⟨2026, 3, 30⟩ .nein = .offen := by decide +kernel
+-- Ende am Karfreitag 3. 4. 2026: am Dienstag nach Ostern offen.
+example : anmeldungRechtzeitig ⟨2026, 2, 6⟩ ⟨2026, 4, 7⟩ .nein = .offen := by decide +kernel
+
+-- Ende 26. 3. 2020: die Frist lief in die Unterbrechung.
+example : anmeldungRechtzeitig ⟨2020, 1, 30⟩ ⟨2020, 4, 15⟩ .nein = .offen := by decide +kernel
+
+-- Jahre später bleibt es auch nach einem Ende am Sonntag „nein“.
+example : anmeldungRechtzeitig ⟨2026, 2, 1⟩ ⟨2030, 1, 1⟩ .nein = .nein := by decide +kernel
 
 end AustrianLawLean.KtnKHG.Entschaedigung

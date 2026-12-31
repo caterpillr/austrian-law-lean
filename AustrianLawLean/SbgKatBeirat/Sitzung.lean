@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.SicherWerktag
+import AustrianLawLean.Grundlagen.Fristende
 
 set_option maxRecDepth 4000
 
@@ -38,46 +38,43 @@ Frühjahrs 2020 (COVID-19-VwBG §§ 1, 2) sie nicht (Lesart).
 
 ## Rechtsprechung
 
-Keine Entscheidung zur Geschäftsordnung im Modell; die Abfrage ist ausstehend (Prüfblatt Abschnitt 3).
+Am 31. Dezember 2026 im RIS nach ‚Landes-Katastrophenhilfebeirat‘ bei OGH, VwGH, VfGH, BVwG und LVwG gesucht: kein Treffer.
 
 ## Befunde
 
-* **Die Ladungsfrist ist vom Sitzungstag rückwärts gerechnet (`ladungRechtzeitig`)**: Die Ladung muss spätestens am Tag 14 vor der Sitzung erfolgen.
-  Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, ist die Verschiebung nicht geregelt: Dann antwortet das Modell `offen`, sofern die Ladung
-  vor diesem Tag liegt (Lesart). Ob mit der Absendung oder dem Zugang gerechnet wird, sagt die Geschäftsordnung nicht; die Eingabe ist der Tag der Ladung.
-* **Das Quorum des ersten Satzes genügt nicht allein (`beschlussfaehigRegulaer`)**: Bei 15 stimmberechtigten Mitgliedern genügen acht Anwesende;
-  sieben genügen nicht für den ersten Satz. Ob der zweite Satz (Befürwortung nach 30 Minuten) greift, hängt vom Ergebnis des zweiten Satzes ab.
-* **Der zweite Satz braucht die Zeit und den Antrag (`beschlussfaehigNachWartezeit`)**: Die 30 Minuten und den Antrag des Vorsitzes nimmt das Modell als
-  Eingabe. Gezählt werden nur die Anwesenden und die Befürwortenden.
-* **Stimmengleichheit löst der Vorsitz (`beschluss`)**: Stimmenthaltungen zählen nicht. Ohne eine einzige Ja- oder Nein-Stimme entsteht kein Beschluss:
-  `offen`. Die Lesart „Mehrheit der Stimmen der anwesenden“ als Mehrheit der abgegebenen Ja- und Nein-Stimmen folgt aus dem Satz über die Stimmenthaltungen.
+* **Ladung: rückwärts gerechnet (`ladungRechtzeitig`)**: spätestens am 14. Tag vor der Sitzung. Ist dieser Tag kein Werktag, ist eine Ladung bis
+  zum vorangehenden Werktag rechtzeitig, dazwischen `offen` (Lesart). Ob Absendung oder Zugang zählt, sagt die Geschäftsordnung nicht.
+* **14 stimmberechtigte Sitze**: § 2 Abs 1 Z 1 bis 12 ergeben bei voller Besetzung 14 (Z 5 nennt drei Rettungsdienste). Dann sind sieben
+  Anwesende die Hälfte. Bei unbesetzten Sitzen (§ 2 Abs 5) ist die Zahl eine Eingabe.
+* **Stimmengleichheit löst der Vorsitz (`beschluss`)**: Stimmenthaltungen zählen nicht. Ohne Ja- oder Nein-Stimme `offen`.
 
 ## Nicht modelliert
 
-* § 3 Abs 3 (Beschlüsse nur über Tagesordnungspunkte) und § 4 (außerordentliche Sitzungen): dort „angemessener Vorlaufzeit“ ohne feste Zahl.
+* § 3 Abs 3 (Beschlüsse nur über Tagesordnungspunkte) und § 4 (außerordentliche Sitzungen): eigene Regeln (Ladung mit „angemessener Vorlaufzeit“, Beschlussfähigkeit nach 15 statt 30 Minuten), noch nicht modelliert.
 * § 3 Abs 8 (Ausschluss von Mitgliedern nach § 7 AVG): Tatsachen des Einzelfalls.
-* § 3 Abs 9 (virtuelle Sitzungen; seit 1. 1. 2027 neu gefasst, LGBl. Nr. 149/2026): Entscheidung des Vorsitzes über die Form. Abs 4 verweist auf Abs 9 („anwesend bzw gemäß Abs 9 teilnimmt“); ob eine virtuelle Teilnahme als anwesend zählt, ist eine Eingabe des Aufrufers und nicht aus der Neufassung abgeleitet.
+* § 3 Abs 9 (virtuelle Sitzungen; seit 1. 1. 2027 neu gefasst, LGBl. Nr. 149/2026): Entscheidung des Vorsitzes über die Form. Abs 4 verweist auf Abs 9 („anwesend ist bzw gemäß Abs 9 teilnimmt“); ob eine virtuelle Teilnahme als anwesend zählt, ist eine Eingabe des Aufrufers und nicht aus der Neufassung abgeleitet.
 * § 2 Abs 5 (Bestellung für fünf Jahre, Nachbestellung): ein Datum, das hier nicht berechnet wird.
 * § 3 Abs 1 zweiter Satz (Einberufung auf Verlangen): nur die Zahl „drei“ und die Angabe des Grundes als Eingabe.
 -/
 
+-- Modultabelle: Sbg. GO Landes-Katastrophenhilfebeirat § 3 (Einberufung, Ladung, Beschlussfähigkeit, Beschluss der ordentlichen Sitzung) | `ladungRechtzeitig`, `beschluss`
+
 namespace AustrianLawLean.SbgKatBeirat.Sitzung
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Fassung seit dem 28. 12. 2022 (Inkrafttretensbestimmung § 10). -/
 def fassungInkraft : Datum := ⟨2022, 12, 28⟩
 
-/-- § 3 Abs 2: die Ladung muss „mindestens zwei Wochen vor“ der Sitzung erfolgen. Der späteste Ladetag ist der 14. Tag vor der Sitzung; liegt er auf
-einem Nichtwerktag, antwortet das Modell `offen` (Verschiebung nicht geregelt, Lesart). Ladungen vor dem 28. 12. 2022: `offen`. -/
+/-- § 3 Abs 2: die Ladung muss „mindestens zwei Wochen vor“ der ordentlichen Sitzung erfolgen. Bis zum letzten Werktag vor dem 14. Tag `ja`,
+nach dem 14. Tag `nein`, dazwischen `offen` (Lesart). Ladungen vor dem 28. 12. 2022: `offen`. -/
 def ladungRechtzeitig (ladung sitzung : Datum) : Wertung :=
-  -- rueckwaerts: der späteste Ladetag wird vom Sitzungstag um 14 Tage zurückgerechnet.
-  let spaetesterTag := Datum.ofTag (Datum.toTag sitzung - 14)
   if Datum.lt ladung fassungInkraft ∨ Datum.lt sitzung ⟨2000, 1, 1⟩ then .offen
-  else if Datum.le ladung spaetesterTag = false then .nein
-  else if SicherWerktag.sicherWerktag spaetesterTag = true then .ja
-  else .offen
+  else
+    -- rueckwaerts: der späteste Ladetag wird vom Sitzungstag um 14 Tage zurückgerechnet.
+    (Fristfunktion.rueckwaerts.ende argKalender (Datum.toTag sitzung - 14)).rechtzeitig ladung.toTag
 
 /-- § 3 Abs 4 erster Satz: Quorum „mindestens die Hälfte der stimmberechtigten Mitglieder“ bei ordnungsgemäßer Ladung. `nein` heißt hier nur:
 dieser Satz genügt nicht; der zweite Satz bleibt. -/
@@ -85,7 +82,7 @@ def beschlussfaehigRegulaer (geladen : Wertung) (stimmberechtigt anwesend : Nat)
   if stimmberechtigt ≤ 2 * anwesend then geladen else .nein
 
 /-- § 3 Abs 4 zweiter Satz: nach 30 Minuten und auf Antrag des Vorsitzes befürwortet die Mehrheit der Anwesenden die Durchführung. Die beiden
-Umstände sind Eingaben (`nachDreissigMinuten`, `antragVorsitz`). `nein` heißt: dieser Satz genügt nicht. -/
+Umstände sind Eingaben (`nachDreissigMinuten`, `antragVorsitz`). Dass auch hier ordnungsgemäß geladen sein muss, ist eine Lesart. `nein` heißt: dieser Satz genügt nicht. -/
 def beschlussfaehigNachWartezeit (geladen : Wertung) (nachDreissigMinuten antragVorsitz : Bool)
     (anwesend befuerwortend : Nat) : Wertung :=
   if nachDreissigMinuten && antragVorsitz && anwesend < 2 * befuerwortend then geladen else .nein
@@ -98,8 +95,11 @@ def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
   else if vorsitzJa then .ja
   else .nein
 
-/-- § 3 Abs 1: die ordentliche Sitzung ist „mindestens alle zwei Jahre“ einzuberufen; fällig ist sie ab dem Tag zwei Jahre nach der letzten. -/
-def ordentlicheSitzungFaellig (letzte heute : Datum) : Bool := Datum.le (letzte.plusJahre 2) heute
+/-- § 3 Abs 1: „mindestens alle zwei Jahre“ ist ein Höchstabstand: Liegt die nächste ordentliche Sitzung spätestens zwei Jahre nach der letzten?
+Ob ein Ende an einem freien Tag weiterrückt, ist offen (Lesart). Vor der gelesenen Fassung `offen`. -/
+def abstandEingehalten (letzte naechste : Datum) : Wertung :=
+  if Datum.lt letzte fassungInkraft then .offen
+  else rechtzeitigMitOderOhneVerschiebung (letzte.plusJahre 2) naechste
 
 /-- § 3 Abs 1 zweiter Satz: drei stimmberechtigte Mitglieder verlangen die Einberufung unter Angabe des Grundes (`mitGrund`, Eingabe). -/
 def einberufungVerlangt (verlangende : Nat) (mitGrund : Bool) : Bool := decide (3 ≤ verlangende) && mitGrund
@@ -109,16 +109,18 @@ example : ladungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja := by decid
 
 example : ladungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 14⟩ = .nein := by decide +kernel
 
--- Sitzung am Sonntag 6. 6. 2027: der späteste Ladetag ist der Sonntag 23. 5. 2027; davor liegende Ladung ist `offen`.
-example : ladungRechtzeitig ⟨2027, 5, 20⟩ ⟨2027, 6, 6⟩ = .offen := by decide +kernel
+-- Sitzung am Sonntag 6. 6. 2027: der 14. Tag davor ist der Sonntag 23. 5.; eine frühere Ladung an einem Werktag ist rechtzeitig.
+example : ladungRechtzeitig ⟨2027, 5, 20⟩ ⟨2027, 6, 6⟩ = .ja := by decide +kernel
+
+example : ladungRechtzeitig ⟨2027, 5, 23⟩ ⟨2027, 6, 6⟩ = .offen := by decide +kernel
 
 -- 1. 6. 2026 ist ein Montag und sicher ein Werktag: rechtzeitig.
 example : ladungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .ja := by decide +kernel
 
--- Quorum: 15 Stimmberechtigte, sieben anwesend reicht nicht; acht reichen, und dann zählt die Ladung.
-example : beschlussfaehigRegulaer .ja 15 7 = .nein := by decide
+-- Quorum: 14 Stimmberechtigte, sechs Anwesende reichen nicht; sieben reichen, und dann zählt die Ladung.
+example : beschlussfaehigRegulaer .ja 14 6 = .nein := by decide
 
-example : beschlussfaehigRegulaer .ja 15 8 = .ja := by decide
+example : beschlussfaehigRegulaer .ja 14 7 = .ja := by decide
 
 example : beschlussfaehigRegulaer .offen 16 8 = .offen := by decide
 
@@ -138,9 +140,9 @@ example : beschluss 2 1 false = .ja := by decide
 
 example : beschluss 0 0 true = .offen := by decide
 
-example : ordentlicheSitzungFaellig ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ = false := by decide
+example : abstandEingehalten ⟨2025, 3, 3⟩ ⟨2027, 3, 3⟩ = .ja := by decide +kernel
 
-example : ordentlicheSitzungFaellig ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = true := by decide
+example : abstandEingehalten ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ = .nein := by decide +kernel
 
 example : einberufungVerlangt 2 true = false := by decide
 

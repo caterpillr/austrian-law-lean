@@ -21,10 +21,6 @@ Zitate (wörtlich, Fassung bis 2026):
 * **Beschriftetes Wahlkuvert** (`kuvert`): Bei der Briefwahl ist die Stimmabgabe schon bis 2026 nichtig (§ 54a Abs 4). Im
   Wahllokal ordnet § 74 Abs 2 bis 2026 nur für leere Kuverts die Ungültigkeit an; erst ab 2027 zählt auch ein abgesehen vom
   Aufdruck beschriftetes Kuvert als ungültiger Stimmzettel (`beschriftet_ab_2027`).
-* **Vorzugsstimme für eine fremde Partei** (`vorzug_nie_fremd`): Sie zählt nicht, der Stimmzettel bleibt für die gewählte
-  Partei gültig.
-* **Zwei Stimmzettel für zwei Parteien** machen eine ungültige Stimme, aber ein in seiner Gültigkeit beeinträchtigter
-  zweiter Zettel schadet dem gültigen nicht (§ 73 Abs 1 Z 3).
 
 ## Geltungsbeginn
 
@@ -57,10 +53,11 @@ diesen Bestimmungen.
 
 Äußere Gestaltung des Stimmzettels (§ 68), Strafen nach § 70, Ermittlung der Stimmen durch die Wahlbehörden (§§ 76 bis 84),
 das zweite Ermittlungsverfahren (§ 93), Ergänzung erschöpfter Vorschläge im Einzelnen (§ 99), mehrere auf einem Zettel
-ohne Parteizeichen bezeichnete Personen (`Bewerberzeichen` kennt nur eine).
+ohne Parteizeichen bezeichnete Personen (`Bewerberzeichen` kennt nur eine), das Beschriftungsverbot für das Kuvert (§ 58 Abs 2)
+als eigene Pflicht.
 -/
 
--- Modultabelle: §§ 71 bis 74, 88, 95, 96, 100 Salzburger Landtagswahlordnung 1998 (gültige Stimme, Vorzugsstimmen, Einspruch, Mandatsverlust) | `vorzug_nie_fremd`, `beschriftet_ab_2027`, `ohne_vorzugsstimmen_listenreihenfolge`
+-- Modultabelle: §§ 71 bis 74, 88, 95, 96, 100 Salzburger Landtagswahlordnung 1998 (gültige Stimme, Vorzugsstimmen, Einspruch, Mandatsverlust) | `beschriftet_ab_2027`, `ohne_vorzugsstimmen_listenreihenfolge`
 
 namespace AustrianLawLean.SbgLTWO.Stimmzettel
 

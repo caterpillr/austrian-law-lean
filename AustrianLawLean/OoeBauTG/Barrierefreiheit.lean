@@ -34,7 +34,8 @@ nicht gelesen; der Stichtag ist der Tag, an dem das Vorhaben beurteilt wird.
 
 1. Die Zahlen sind Eingaben: Verabreichungsplätze, Betten, Garagen-Nutzfläche in m², Personen, für die das Bauwerk ausgelegt ist.
 2. **Z 13.** ‚allgemein zugänglich‘ **und** ‚für mindestens 50‘: beide Voraussetzungen.
-3. Ob ein Bauwerk zu Z 1 bis 7, 10, 11 gehört (etwa Behörde, Arztpraxis), ist Eingabe, keine Auslegung.
+3. `erfasstNachAbs1` prüft **eine** Ziffer. Erfasst ist ein Bauwerk, wenn irgendeine Ziffer zutrifft; ‚false‘ heißt nur ‚nicht nach
+   dieser Ziffer‘. Ob ein Bauwerk zu Z 1 bis 7, 10, 11 gehört (etwa Behörde, Arztpraxis), ist Eingabe, keine Auslegung.
 4. Abs 4: Bei Zu- und Umbau, anzeigepflichtiger Änderung und bewilligungs- oder anzeigepflichtiger Verwendungszweckänderung gilt die
    Pflicht nur für die betroffenen Teile.
 
@@ -45,8 +46,8 @@ Oberösterreich) ergaben nichts zur Barrierefreiheit. Keine Entscheidung ist im 
 
 ## Befunde
 
-* Ein Gasthaus mit 25 Plätzen ist nicht erfasst, mit 26 schon; 20 Betten nicht, 21 schon; eine Garage mit genau 1 000 m² nicht
-  (`schwellen_genau`).
+* Nach Z 8 ist ein Gasthaus mit 25 Plätzen nicht erfasst, mit 26 schon; nach Z 9 ein Haus mit 20 Betten nicht, mit 21 schon; nach
+  Z 12 eine Garage mit genau 1 000 m² nicht (`schwellen_genau`). Ein Bauwerk kann unter eine andere Ziffer fallen (etwa Z 10 oder Z 13).
 * Bei Wohngebäuden fängt die anpassbare Bauweise erst bei der vierten Wohnung an (`anpassbar_ab_vier`).
 
 ## Nicht modelliert
@@ -61,7 +62,7 @@ Oberösterreich) ergaben nichts zur Barrierefreiheit. Keine Entscheidung ist im 
 @nicht-modelliert 20000726/p31/abs6: Anforderung an Anlagen für Menschen mit Beeinträchtigungen, richtet sich nach der Art der Beeinträchtigung, noch nicht modelliert
 -/
 
--- Modultabelle: Oö. BauTG § 31 (barrierefreie Bauwerke mit Schwellen, anpassbarer Wohnbau, anpassbare Arbeitsstätte, Geltung beim Umbau) | `schwellen_genau`, `anpassbar_ab_vier`, `umbau_nur_betroffene_teile`
+-- Modultabelle: Oö. BauTG § 31 (barrierefreie Bauwerke mit Schwellen, anpassbarer Wohnbau, anpassbare Arbeitsstätte, Geltung beim Umbau) | `schwellen_genau`, `anpassbar_ab_vier`
 
 namespace AustrianLawLean.OoeBauTG.Barrierefreiheit
 
@@ -90,7 +91,8 @@ inductive Zweck where
   | sonstiges (allgemeinZugaenglich : Bool) (personen : Nat)
   deriving DecidableEq, Repr
 
-/-- Ist das Bauwerk eines nach Abs 1 (die für Besucher und Kunden bestimmten Teile barrierefrei)?
+/-- Erfasst die angegebene Ziffer des Abs 1 das Bauwerk (die für Besucher und Kunden bestimmten Teile barrierefrei)? `false`
+    sagt nichts über die anderen Ziffern.
     @key 20000726/p31/abs1 -/
 def erfasstNachAbs1 : Zweck → Bool
   | .z1bis7 => true
@@ -175,7 +177,7 @@ example : anpassbarerWohnbau 4 false = true := (anpassbar_ab_vier 4 false).2 ⟨
 
 example : anpassbarerWohnbau 3 false = false ∧ anpassbarerWohnbau 40 true = false := by decide
 
-/-- Bei Änderungen sind nur die betroffenen Teile anzupassen. -/
+/-- Bei Änderungen sind nur die betroffenen Teile anzupassen (ausgewiesen: entfaltet die Definition). -/
 theorem umbau_nur_betroffene_teile (s : Datum) (hs : s.lt beginn = false) : umfang s .aenderung = .betroffeneTeile := by
   unfold umfang
   rw [hs]

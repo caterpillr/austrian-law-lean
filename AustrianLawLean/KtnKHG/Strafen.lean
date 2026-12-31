@@ -19,18 +19,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Maßgeblich ist der Tag der Tat (`stichtag`). Die Fassung ab 1. 1. 2014 ist gelesen. Die Anl. 1 Art II Abs 2 gilt vom Inkrafttreten des Gesetzes
 LGBl. Nr. 60/2000 bis 31. 12. 2001. Die Fassung dieses Gesetzes vor dem Inkrafttreten ist nicht gelesen: Taten bis 31. 12. 2000 sind `offen`.
 Ab 1. 1. 2002 gilt der Euro-Betrag: Das folgt aus der Übergangsbestimmung (Anl. 1 Art II Abs 2 gilt „bis zum 31. Dezember 2001“). Die früheren
-Fassungen auf dem RIS (RIS, Dokumentnummern nicht in der Übergabe; Fassung ab 27. 9. 1980 bis 25. 1. 2013 und vom 26. 1. bis 31. 12. 2013) nennen im Abs 2 ebenfalls 2.180 Euro.
+Fassungen (27. 9. 1980 bis 25. 1. 2013, im RIS mit dem durch LGBl. Nr. 60/2000 geänderten Text, und 26. 1. bis 31. 12. 2013) nennen im
+Abs 2 ebenfalls 2.180 Euro; über den Betrag vor 2001 sagt das nichts.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 9 im Modell; die Abfrage ist ausstehend (Prüfblatt Abschnitt 3).
+Am 31. Dezember 2026 im RIS nach den Normen ‚K-KHG‘ und ‚Kärntner Katastrophenhilfegesetz‘ bei OGH, VwGH, VfGH, BVwG und LVwG (die letzten beiden ab 2014) gesucht: kein Treffer.
 
 ## Befunde
 
-* **„Bis zu“ ist eine Obergrenze, kein fester Betrag (`hoechstbetrag`)**: Das Gesetz nennt keinen Mindestbetrag; die Funktion sagt nur, wie hoch die Strafe
-  höchstens sein darf.
-* **Der Betrag hängt vom Tatzeitpunkt ab**: Im Jahr 2001 galten laut Anl. 1 Art II Abs 2 S 30.000 (Schilling), ab 2002 der Betrag von 2.180 Euro.
-  Der Euro-Betrag steht in allen gelesenen Fassungen des Abs 2, also von 1980 bis heute.
+* **Der Höchstbetrag hängt am Tattag (`hoechstbetrag`)**: Für Taten im Jahr 2001 S 30.000 (Anl. 1 Art II Abs 2), ab 2002 2.180 Euro; davor ist
+  er hier nicht belegt. Einen Mindestbetrag nennt § 9 Abs 2 nicht.
 
 ## Nicht modelliert
 
@@ -39,6 +38,8 @@ Keine Entscheidung zu § 9 im Modell; die Abfrage ist ausstehend (Prüfblatt Abs
 * Das Verwaltungsstrafrecht des Bundes (VStG): Verfolgungsverjährung, Strafbemessung, Verschulden. Die allgemeinen Regeln gelten neben § 9.
 * Zwangs- und Ersatzstrafen: nicht im Gesetz.
 -/
+
+-- Modultabelle: K-KHG § 9 Abs 2 (Höchstbetrag der Geldstrafe nach Tattag) | `hoechstbetrag`
 
 namespace AustrianLawLean.KtnKHG.Strafen
 

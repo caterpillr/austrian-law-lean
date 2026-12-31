@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.SicherWerktag
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Kärntner Katastrophenhilfegesetz (K-KHG): externe Notfallpläne für Betriebe, Fristen (§ 2a Abs 1, 4, 5, 6; Anl. 1 Art II)
@@ -25,20 +25,16 @@ Die Fassung des § 2a ab 15. 7. 2015 ist gelesen. Vor dem 15. 7. 2015 sagt jede 
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 2a im Modell; die Abfrage ist ausstehend (Prüfblatt Abschnitt 3).
+Am 31. Dezember 2026 im RIS nach den Normen ‚K-KHG‘ und ‚Kärntner Katastrophenhilfegesetz‘ bei OGH, VwGH, VfGH, BVwG und LVwG (die letzten beiden ab 2014) gesucht: kein Treffer.
 
 ## Befunde
 
-* **Die Frist für den Plan läuft ab der Übermittlung, nicht ab dem Betrieb (`planRechtzeitig`)**: Die Zwei-Jahres-Frist des § 2a Abs 1 beginnt mit der
-  Übermittlung nach Abs 4. Nach dem Ende antwortet das Modell `nein`, wenn das Ende sicher ein Werktag ist (`SicherWerktag.sicherWerktag`). Fällt
-  es auf einen Samstag, Sonntag oder Feiertag, bleibt es `offen`: Die Verschiebung ist für das Landesrecht nicht geregelt (Lesart).
-* **Für Altbetriebe gilt ein fester Tag (`informationenFrist`)**: Anl. 1 Art II Abs 2 und 3 setzen für Betriebe, die am 1. Juni 2015 bestanden,
-  den 1. Juni 2016 für die Informationen. Für später in Betrieb gehende Betriebe gilt § 2a Abs 4 zweiter Satz: zwei Jahre nach dem Tag, ab dem
-  Abs 1 auf den Betrieb anzuwenden ist (`informationenFristSpaeter`).
-* **Mindestens sechs Wochen heißt 42 Tage, beide Tage mitgezählt (`auflageReicht`)**: Lesart. Eine Auflage vom 1. 1. bis 10. 2. 2026 (41 Tage) genügt
-  nicht, eine vom 1. 1. bis 11. 2. 2026 (42 Tage) genügt.
-* **„Höchstens drei Jahre“ ist eine Obergrenze für den Abstand (`ueberpruefungInFrist`)**: Ein Abstand bis zu drei Jahren ist `ja`, danach `nein`.
-  Ob die Behörde wesentliche Änderungen des Betriebes berücksichtigt hat, ist nicht eingerechnet.
+* **Die Frist für den Plan läuft ab der Übermittlung der Informationen (`planRechtzeitig`)**, nicht ab der Inbetriebnahme. Ob ein Ende an
+  einem freien Tag auf den nächsten Werktag rückt, ist für das Landesrecht nicht geregelt: dazwischen `offen`, ebenso im Frühjahr 2020.
+* **Zwei Wege zu den Informationen (`informationenFrist`, `informationenFristSpaeter`)**: Für Betriebe, die am 1. Juni 2015 bestanden, gilt der
+  1. Juni 2016. Entsteht die Pflicht zum Plan erst **nach** der Inbetriebnahme, gelten zwei Jahre (§ 2a Abs 4 zweiter Satz). Neu in Betrieb
+  gehende Betriebe fallen unter den ersten Satz („angemessenen Frist vor der Inbetriebnahme“, ohne Tag).
+* **Sechs Wochen Auflage als 42 Tage, beide Tage mitgezählt (`auflageReicht`)**: Lesart.
 
 ## Nicht modelliert
 
@@ -51,12 +47,14 @@ Keine Entscheidung zu § 2a im Modell; die Abfrage ist ausstehend (Prüfblatt Ab
 * § 2b (Abfallentsorgungseinrichtungen): Abs 3 verweist auf § 2a Abs 5 und 6 (sechs Wochen, drei Jahre); der Verweis ist nicht gesondert modelliert.
 -/
 
+-- Modultabelle: K-KHG § 2a Abs 4 bis 6, Anl. 1 Art II (externe Notfallpläne: Fristen und Auflage) | `planRechtzeitig`, `informationenFrist`
+
 namespace AustrianLawLean.KtnKHG.Notfallplaene
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Die Fassung des § 2a, die hier gelesen ist, gilt ab diesem Tag (`LKT40010299`, Kundmachung 15. 7. 2015). -/
+/-- Die Fassung des § 2a, die hier gelesen ist, gilt ab diesem Tag (`LKT40010299`, Inkrafttreten 15. 7. 2015). -/
 def fassungInkraft : Datum := ⟨2015, 7, 15⟩
 
 /-- Ist das Datum vor der gelesenen Fassung? Dann ist die frühere Fassung maßgeblich und nicht gelesen. -/
@@ -65,16 +63,15 @@ def vorFassung (d : Datum) : Bool := Datum.lt d fassungInkraft
 /-- § 2a Abs 1: das rechnerische Ende der Frist „innerhalb von zwei Jahren nach Übermittlung der Informationen“. -/
 def planFristEnde (uebermittlung : Datum) : Datum := uebermittlung.plusJahre 2
 
-/-- Ist der externe Notfallplan rechtzeitig, wenn die Behörde ihn am Tag `erstellt` vorlegt? `ja` bis zum Ende; nach dem Ende `nein`, wenn das
-Ende sicher ein Werktag ist, sonst `offen`. Vor der gelesenen Fassung `offen`. -/
+/-- Ist der externe Notfallplan rechtzeitig, wenn er am Tag `erstellt` vorliegt? `ja` bis zum rechnerischen Ende, `offen` bis zum verschobenen
+(auch wegen Frühjahr 2020), danach `nein`. Vor der gelesenen Fassung `offen`. -/
 def planRechtzeitig (uebermittlung erstellt : Datum) : Wertung :=
   if vorFassung uebermittlung then .offen
-  else if Datum.le erstellt (planFristEnde uebermittlung) then .ja
-  else if SicherWerktag.sicherWerktag (planFristEnde uebermittlung) = true then .nein
-  else .offen
+  else GrundverkehrFrist.behoerdenfrist uebermittlung (planFristEnde uebermittlung) erstellt
 
 /-- Anl. 1 Art II Abs 2 und 3 (LGBl. Nr. 40/2015): die Informationen für Betriebe, die am 1. Juni 2015 bestanden, bis 1. Juni 2016.
-`none` bei später in Betrieb gehenden Betrieben (dort § 2a Abs 4 zweiter Satz, `informationenFristSpaeter`). -/
+`none` bei anderen Betrieben: Für neu in Betrieb gehende gilt § 2a Abs 4 erster Satz ohne festen Tag; entsteht die Planpflicht erst nach der
+Inbetriebnahme, gilt der zweite Satz (`informationenFristSpaeter`). -/
 def informationenFrist (bestehend : Bool) : Option Datum :=
   if bestehend then some ⟨2016, 6, 1⟩ else none
 
@@ -89,16 +86,17 @@ def auflageReicht (erster letzter : Datum) : Wertung :=
 /-- § 2a Abs 6: „höchstens drei Jahre“ als Obergrenze des Abstands zur letzten Überprüfung. -/
 def ueberpruefungInFrist (letzte heute : Datum) : Wertung :=
   if vorFassung letzte then .offen
-  else if Datum.le heute (letzte.plusJahre 3) then .ja else .nein
+  else GrundverkehrFrist.behoerdenfrist letzte (letzte.plusJahre 3) heute
 
 /-! ## Beispiele -/
 
--- Ausgewiesen: 1. 3. 2026 ist ein Sonntag, die Frist kann auf den Montag rücken: danach `offen`.
+-- Ende Sonntag 1. 3. 2026: am Montag offen, am Dienstag nein.
 example : planRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja := by decide +kernel
 
 example : planRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
 
--- Übermittlung 2. 3. 2024: das Ende ist Montag, 2. 3. 2026; danach ein Werktag: `nein`.
+example : planRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 3⟩ = .nein := by decide +kernel
+
 example : planRechtzeitig ⟨2024, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by decide +kernel
 
 example : planRechtzeitig ⟨2024, 3, 2⟩ ⟨2026, 3, 3⟩ = .nein := by decide +kernel

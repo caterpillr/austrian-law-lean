@@ -59,6 +59,8 @@ Entscheidung ist im Modell verwertet.
 
 ## Nicht modelliert
 
+* § 53 Abs 1 Z 4 mit Abs 2 und Abs 3 Satz 1 (Ausnahmen der Baubehörde vom Niveau der Räume): jedes Ergebnis zu Lagerräumen und
+  Wohnräumen gilt vorbehaltlich eines solchen Bescheids.
 * § 53 Abs 3 Satz 2 (weitere Ausnahmen der Baubehörde im Einzelfall bei Änderungen an am 1. Juli 2013 bestehenden Anlagen):
   jedes `mangel` gilt vorbehaltlich eines solchen Bescheids.
 * Abs 3 Satz 2 und 3 (Auflagen, Bedingungen, Bebauungsplan); Abs 4 Z 1 bis 3 (Abdichtung, Schutzeinrichtungen, Baustoffe) und Abs 5

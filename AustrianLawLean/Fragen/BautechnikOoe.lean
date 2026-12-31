@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open AustrianLawLean.OoeBauTG.Einfriedung in
 /-- **Frage:** Sie möchten in Oberösterreich einen Sichtschutzzaun mit 2,30 m Höhe aufstellen. Ist das erlaubt?
-    **Antwort:** Nein, eine Einfriedung darf 2 m nicht nur für den Sichtschutz überschreiten (§ 49 Abs 2 des Oö. Bautechnikgesetzes
+    **Antwort:** Nein, für den Sichtschutz allein darf eine Einfriedung nicht höher als 2 m sein (§ 49 Abs 2 des Oö. Bautechnikgesetzes
     2013). Das gilt, wenn der Zweck die Höhe nicht auch aus anderen Gründen erfordert und weder der Bebauungsplan noch eine andere
     Vorschrift ein anderes Maß festlegt. Bei Änderungen an einer schon am 1. Juli 2013 bestehenden Anlage kann die Baubehörde im
     Einzelfall eine Ausnahme zulassen (§ 53 Abs 3). -/

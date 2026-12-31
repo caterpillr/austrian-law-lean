@@ -23,21 +23,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Maßgeblich ist der Tag der Verleihung (`stichtag`). Vor dem 4. 5. 2019 gab es in der gelesenen früheren Fassung keinen Ausschluss durch Verurteilung; die Ausschlussfunktion sagt dort `nein` („kein Ausschluss nach dieser Vorschrift“). Der frühere Abs 1 (Tatbestand: Naturkatastrophen) ist für Verleihungen davor nicht gerechnet.
+Maßgeblich ist der Tag der Verleihung (`stichtag`). Vor dem 4. 5. 2019 gab es in der gelesenen früheren Fassung keinen Ausschluss durch Verurteilung; die Ausschlussfunktion sagt dort `nein` (‚kein Ausschluss nach dieser Vorschrift‘). Der frühere Abs 1 (Tatbestand: Naturkatastrophen) ist für Verleihungen davor nicht gerechnet.
 § 3 ist seit 28. 6. 2023 geändert; das Modell übernimmt daraus nichts.
 
 ## Rechtsprechung
 
-Keine Entscheidung zur Medaille im Modell; die Abfrage ist ausstehend (Prüfblatt Abschnitt 3).
+Am 31. Dezember 2026 im RIS nach ‚Katastrophenhilfe-Medaille‘ bei OGH, VwGH, VfGH, BVwG und LVwG gesucht: kein Treffer.
 
 ## Befunde
 
-* **Eine Stufe nur einmal (`verleihbar`)**: Die Stufe ist das Merkmal; ist sie schon einmal verliehen, ist eine weitere Verleihung in dieser Stufe `nein`.
-  Die anderen Stufen bleiben davon unberührt. Das Modell prüft nur diese Grenze; ob die Bedingungen der Stufe (mehrmaliger Einsatz, besondere
-  Leistungen, Lebensgefahr) erfüllt sind, ist eine Tatsache des Einzelfalls und nicht eingerechnet.
-* **Der Ausschluss braucht fünf Merkmale zugleich (`ausschlussDurchStrafe`)**: rechtskräftig, unbedingt, mehr als ein Jahr, Vorsatz und Offizialdelikt.
-  Fehlt eines, schließt die Verurteilung die Verleihung nach dieser Vorschrift nicht aus. Jedes Merkmal ist eine Eingabe, keine Voreinstellung.
-* **„Mehr als einem Jahr“ wird als Tatsache eingegeben**: Ob eine Strafe länger als ein Jahr ist, entscheidet der Aufrufer nach dem Urteil.
+* **Bronze nur einmal, obwohl für mehrmaligen Einsatz (`verleihbar_ja_nicht_bisher`)**: § 1 Abs 3 gilt für jede Stufe.
+* **Eine getilgte Verurteilung schließt nicht aus (`ausschlussDurchStrafe`)**: Mit der Tilgung erlöschen die gesetzlichen Nachteile der
+  Verurteilung (§ 1 Abs 2 Tilgungsgesetz 1972, Lesart für § 1 Abs 4). Alle Merkmale sind Pflichteingaben.
 
 ## Wortlautfrage ohne Rechtssatz
 
@@ -53,6 +50,8 @@ Die Bronze-Stufe gilt „für mehrmaligen Einsatz“, § 1 Abs 3 lässt sie aber
 * § 5 (Aberkennung, wenn später Tatsachen bekannt werden, die der Verleihung entgegenstanden): nicht gerechnet; die Eingabe hätte dieselben Merkmale wie § 1 Abs 4.
 * § 6, § 6a (Gemeinde, Bezeichnungen) und § 8 (Außerkrafttreten des Hochwassermedaillen-Gesetzes 1965).
 -/
+
+-- Modultabelle: Stmk. Katastrophenhilfe-Medaille § 1 Abs 2 bis 4 (Stufen, eine Verleihung je Stufe, Ausschluss) | `verleihbar_ja_nicht_bisher`
 
 namespace AustrianLawLean.StmkKatMedaille.Verleihung
 
@@ -70,11 +69,11 @@ inductive Stufe where
 def verleihbar (stufe : Stufe) (bisher : List Stufe) : Wertung :=
   if stufe ∈ bisher then .nein else .ja
 
-/-- § 1 Abs 4: der Ausschluss gilt nur mit allen fünf Merkmalen. `stichtag` ist der Tag der Verleihung. Vor dem 4. 5. 2019 gab es die Vorschrift in der
-gelesenen früheren Fassung nicht: `nein`. `nein` heißt hier nur „kein Ausschluss nach dieser Vorschrift“. -/
-def ausschlussDurchStrafe (stichtag : Datum) (rechtskraeftig unbedingt ueberEinJahr vorsatz offizial : Bool) : Wertung :=
+/-- § 1 Abs 4: der Ausschluss gilt nur mit allen Merkmalen und nur, solange die Verurteilung nicht getilgt ist (§ 1 Abs 2 TilgG 1972). `stichtag` ist der Tag der Verleihung. Vor dem 4. 5. 2019 gab es die Vorschrift in der
+gelesenen früheren Fassung nicht: `nein`. `nein` heißt hier nur ‚kein Ausschluss nach dieser Vorschrift‘. -/
+def ausschlussDurchStrafe (stichtag : Datum) (rechtskraeftig unbedingt ueberEinJahr vorsatz offizial getilgt : Bool) : Wertung :=
   if Datum.le stichtag ⟨2019, 5, 3⟩ then .nein
-  else if rechtskraeftig && unbedingt && ueberEinJahr && vorsatz && offizial then .ja
+  else if rechtskraeftig && unbedingt && ueberEinJahr && vorsatz && offizial && !getilgt then .ja
   else .nein
 
 /-- Verleihung nur bei einer Stufe, die noch nicht verliehen ist: ein Ergebnis `ja` setzt voraus, dass die Stufe nicht in `bisher` steht. -/
@@ -90,15 +89,17 @@ example : verleihbar .bronze [.bronze, .gold] = .nein := by decide
 
 example : verleihbar .gold [] = .ja := by decide
 
--- Ausschluss: alle fünf Merkmale zugleich, und die Fassung ab 4. 5. 2019.
-example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true true = .ja := by decide
+-- Ausschluss: alle Merkmale zugleich, und die Fassung ab 4. 5. 2019.
+example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true true false = .ja := by decide
 
-example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true false true true true = .nein := by decide
+example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true false true true true false = .nein := by decide
 
-example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true false = .nein := by decide
+example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true false false = .nein := by decide
 
-example : ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true = .nein := by decide
+example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true true true = .nein := by decide
 
-example : ausschlussDurchStrafe ⟨2019, 5, 4⟩ true true true true true = .ja := by decide
+example : ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true false = .nein := by decide
+
+example : ausschlussDurchStrafe ⟨2019, 5, 4⟩ true true true true true false = .ja := by decide
 
 end AustrianLawLean.StmkKatMedaille.Verleihung

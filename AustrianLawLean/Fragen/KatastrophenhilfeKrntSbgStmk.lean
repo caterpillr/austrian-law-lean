@@ -27,8 +27,8 @@ theorem frage_kh_krnt_anmeldung_frist :
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ .offen = .ja := by decide +kernel
 
 /-- **Frage:** Ihr Schaden in Kärnten war am 1. Jänner 2026. Können Sie die Entschädigung am 27. Februar 2026 noch anmelden? **Antwort:**
-Nur, wenn Sie wegen Krankheit oder einem ähnlichen Grund nicht in der Lage waren, sich zu melden (K-KHG § 8 Abs 5). Wenn Sie nicht in der Lage
-waren, nein. Ist das offen, bleibt es offen. -/
+Nur, wenn Sie nicht in der Lage waren, Ihren Anspruch anzumelden (K-KHG § 8 Abs 5). Wenn Sie dazu in der Lage waren,
+nein. -/
 theorem frage_kh_krnt_anmeldung_nach_frist :
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .ja = .ja ∧
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .nein = .nein := by decide +kernel
@@ -44,15 +44,16 @@ theorem frage_kh_krnt_strafe_2020 :
 theorem frage_kh_krnt_auflage_41 :
     KtnKHG.Notfallplaene.auflageReicht ⟨2026, 1, 1⟩ ⟨2026, 2, 10⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Ist der Landes-Katastrophenhilfebeirat in Salzburg beschlussfähig, wenn von 15 stimmberechtigten Mitgliedern nur sieben anwesend
-sind und die Einladung ordnungsgemäß war? **Antwort:** Nach dem ersten Satz nein: Es müssen mindestens die Hälfte, also acht Mitglieder, da
+/-- **Frage:** Ist der Landes-Katastrophenhilfebeirat in Salzburg beschlussfähig, bei einer ordentlichen Sitzung von 14
+stimmberechtigten Mitgliedern nur sechs anwesend sind und die Einladung ordnungsgemäß war? **Antwort:** Nach dem ersten Satz nein: Es müssen mindestens die Hälfte, also sieben Mitglieder, da
 sein (§ 3 Abs 4 der Geschäftsordnung). Nach 30 Minuten kann die Sitzung trotzdem stattfinden, wenn die Mehrheit der Anwesenden auf Antrag des
 Vorsitzes zustimmt. -/
 theorem frage_kh_sbg_beschlussfaehig :
-    SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 15 7 = .nein ∧
-    SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 15 8 = .ja := by decide +kernel
+    SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 14 6 = .nein ∧
+    SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 14 7 = .ja := by decide +kernel
 
-/-- **Frage:** Reicht in Salzburg eine Ladung am 1. Juni 2027 für eine Sitzung am 14. Juni 2027? **Antwort:** Nein. Die Ladung muss mindestens zwei
+/-- **Frage:** Reicht in Salzburg eine Ladung am 1. Juni 2027 für eine ordentliche Sitzung des
+Landes-Katastrophenhilfebeirats am 14. Juni 2027? **Antwort:** Nein. Die Ladung muss mindestens zwei
 Wochen vorher erfolgen (§ 3 Abs 2 der Geschäftsordnung); am 15. Juni 2027 wäre es noch rechtzeitig. -/
 theorem frage_kh_sbg_ladung :
     SbgKatBeirat.Sitzung.ladungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 14⟩ = .nein ∧
@@ -64,10 +65,10 @@ theorem frage_kh_stmk_zweimal_bronze :
     StmkKatMedaille.Verleihung.verleihbar .bronze [.bronze] = .nein := by decide +kernel
 
 /-- **Frage:** Wird in der Steiermark die Katastrophenhilfe-Medaille ausgeschlossen, wenn jemand rechtskräftig zu zwei Jahren unbedingter
-Freiheitsstrafe wegen einer vorsätzlichen Tat verurteilt wurde, die von Amts wegen zu verfolgen ist? **Antwort:** Ja, für Verleihungen ab dem
+Freiheitsstrafe wegen einer vorsätzlichen Tat verurteilt wurde, die von Amts wegen zu verfolgen ist? **Antwort:** Ja, solange die Verurteilung nicht getilgt ist, für Verleihungen ab dem
 4. Mai 2019 (§ 1 Abs 4). Bei Verleihungen davor gab es diese Vorschrift nicht: nein. -/
 theorem frage_kh_stmk_ausschluss :
-    StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true true = .ja ∧
-    StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true = .nein := by decide +kernel
+    StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true true false = .ja ∧
+    StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true false = .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.KatastrophenhilfeKrntSbgStmk

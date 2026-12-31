@@ -29,7 +29,7 @@ Zitate (wörtlich):
 * **Rückporto** (`rueckportoLand`): Der Satz, nach dem das Land das Porto für die Rücksendung an die Gemeinde trägt, entfällt
   2027. Wer es dann trägt, sagt § 54a nicht.
 * **Wahllokal:** Mit Wahlkarte kann man nur vor Wahlbehörden der ausstellenden Gemeinde wählen; anderswo bleibt die
-  Briefwahl (`wahlkarte_im_lokal`).
+  Briefwahl; ausgenommen ist eine Wahlkarte nach § 34 Abs 3 vor einer besonderen Wahlbehörde (`wahlkarte_im_lokal`).
 
 ## Geltungsbeginn
 
@@ -56,7 +56,7 @@ diesen Bestimmungen.
 Die Form der Wahlkarte (§ 35 Abs 3, Anlage 2), Zustellarten und Übernahmebestätigungen (§ 35 Abs 5), Wahlsprengel und
 besondere Wahlbehörden (§§ 66, 67), Zählung und Aufbewahrung der Wahlkarten (§§ 36 Abs 2 und 3, 54a Abs 3 und 5 bis 7,
 82a), Stimmzettel-Schablonen, § 36 Abs 4 und 5 (ab 2027), Zahl und Entsendung der Wahlzeugen (§ 55 Abs 1), § 64 Abs 3,
-die Ausweise und Angaben beim Antrag (§ 35 Abs 1 und 2).
+die Ausweise und Angaben beim Antrag (§ 35 Abs 1 und 2), § 34 Abs 4 (ab 2027).
 -/
 
 -- Modultabelle: §§ 34, 35, 36, 54, 54a, 55, 60, 64 Salzburger Landtagswahlordnung 1998 (Wahlkarte und Briefwahl, bis 2026 und ab 2027) | `loser_stimmzettel_nur_bis_2026`, `antrag_zu_spaet_nie`, `wahlkarte_im_lokal`
@@ -261,7 +261,7 @@ def endeBesondere (endeFeststellend : Nat) : Nat := endeFeststellend - 60
 example : wahlzeitEndeZulaessig 1020 = true ∧ wahlzeitEndeZulaessig 1021 = false ∧ endeBesondere 960 = 900 := by decide
 
 /-- § 33 Abs 2 und § 64 Abs 1: Mit Wahlkarte im Wahllokal wählen. `gemeindeDerAusstellung`: das Lokal liegt in der
-ausstellenden Gemeinde; `ausserhalb`: Wahlkarte nach § 34 Abs 3 vor einer besonderen Wahlbehörde. -/
+ausstellenden Gemeinde; `besondere`: Wahlkarte nach § 34 Abs 3 vor einer besonderen Wahlbehörde. -/
 def stimmeImLokal (gemeindeDerAusstellung besondere : Bool) (karteNachAbs3 : Bool) : Bool :=
   gemeindeDerAusstellung || (karteNachAbs3 && besondere)
 
@@ -301,11 +301,16 @@ def nichtigAlt (s : Sendung) : Bool :=
 /-- Nichtigkeitsgründe nach § 54a Abs 4 in der Fassung 2027 (Z 1 bis 9). -/
 def nichtigNeu (s : Sendung) : Bool :=
   !s.erklaerung || !s.zugeklebt || s.beschaedigt || !s.datenErkennbar || !s.rechtzeitig ||
-    (s.amtlicheKuverts + s.andereKuverts != 1) || (s.amtlicheKuverts == 0) || s.kuvertBeschriftet
+    (s.amtlicheKuverts != 1) || s.kuvertBeschriftet
 
-/-- § 54a Abs 4: Ist die Stimmabgabe mittels Briefwahl nichtig? Die Fassung richtet sich nach dem Wahltag. -/
+/-- § 54a Abs 4: Ist die Stimmabgabe mittels Briefwahl nichtig? Die Fassung richtet sich nach dem Wahltag. Liegt ab 2027 neben
+dem einen amtlichen Wahlkuvert ein fremdes in der Karte, ist das offen (`none`): Z 7 greift nur ohne amtliches Kuvert, und ob
+Z 8 ein fremdes mitzählt, sagt der Wortlaut nicht. -/
 def briefwahl (wahltag : Datum) (s : Sendung) : Option Bool :=
-  if !abGeltungsbeginn wahltag then none else some (if neu wahltag then nichtigNeu s else nichtigAlt s)
+  if !abGeltungsbeginn wahltag then none
+  else if !neu wahltag then some (nichtigAlt s)
+  else if nichtigNeu s then some true
+  else if s.andereKuverts != 0 then none else some false
 
 /-- Muster: ordnungsgemäße Sendung. -/
 def musterSendung : Sendung :=
@@ -314,6 +319,8 @@ def musterSendung : Sendung :=
 
 example : briefwahl ⟨2027, 4, 11⟩ musterSendung = some false ∧ briefwahl ⟨2026, 4, 12⟩ musterSendung = some false := by
   decide +kernel
+example : briefwahl ⟨2027, 4, 11⟩ { musterSendung with andereKuverts := 1 } = none ∧
+    briefwahl ⟨2026, 4, 12⟩ { musterSendung with andereKuverts := 1 } = some true := by decide +kernel
 example : briefwahl ⟨2027, 4, 11⟩ { musterSendung with rechtzeitig := false } = true := by decide +kernel
 example : briefwahl ⟨2027, 4, 11⟩ { musterSendung with amtlicheKuverts := 2 } = true := by decide +kernel
 example : briefwahl ⟨2027, 4, 11⟩ { musterSendung with amtlicheKuverts := 0, andereKuverts := 1 } = true := by

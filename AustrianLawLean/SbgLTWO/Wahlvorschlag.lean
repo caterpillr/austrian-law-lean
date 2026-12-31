@@ -20,10 +20,6 @@ Zitate (wörtlich, Fassung bis 2026):
 * **Unterstützungserklärungen nach Bezirk, ab 2027 nach Wahlkreis** (`mindestUnterstuetzerAlt`, `mindestUnterstuetzerNeu`).
   Für St. Johann im Pongau und Tamsweg (bisher 100 und 80) sind ab 2027 im gemeinsamen Wahlkreis Lungau/Pongau 120
   Unterstützungen nötig (`lungau_pongau_2027`).
-* **Zwei Folgen für Mängel** (`pruefung`): Ein fehlender Beitrag oder zu wenige Unterschriften kippen den ganzen Vorschlag;
-  eine nicht wählbare Person oder eine fehlende Zustimmungserklärung führt nur zur Streichung dieser Person.
-* **Überzählige Bewerber** werden gestrichen (§ 44 Abs 1, `gestrichenWegenUeberzahl`); die Überzahl gehört nicht zu den
-  `maengel`.
 
 ## Geltungsbeginn
 
@@ -48,7 +44,7 @@ diesen Bestimmungen.
 ## Nicht modelliert
 
 Parteibezeichnungen bei Verwechslungsgefahr (§ 39), Reihung und Veröffentlichung (§ 44 Abs 2 bis 6), die Form der Zurückziehung einer
-Unterstützungserklärung nach Anlage 5, Inhalt der Parteiliste (§ 38 Abs 4 Z 3 und 4).
+Unterstützungserklärung nach Anlage 5, Inhalt der Parteiliste (§ 38 Abs 4 Z 3 und 4), die Folgen erst nach der Veröffentlichung festgestellter Mängel (§ 44 Abs 1 Satz 2).
 -/
 
 -- Modultabelle: §§ 38, 40 bis 45, 45a Salzburger Landtagswahlordnung 1998 (Wahlvorschläge, bis 2026 und ab 2027) | `ohne_beitrag_nie_eingebracht`, `lungau_pongau_2027`, `frist_vor_ende`
@@ -209,11 +205,13 @@ def maengel (wahltag : Datum) (v : Vorschlag) : List Mangel :=
   (if genuegendUnterschriften v.tag v.bezirk v.landtagsmitglieder v.unterstuetzer = some false then [.zuWenigUnterschriften] else []) ++
   (if v.beitragErlegt then [] else [.ohneBeitrag])
 
-/-- Eingebracht ist der Vorschlag, wenn keiner dieser Mängel besteht. -/
+/-- Eingebracht ist der Vorschlag, wenn keiner dieser Mängel besteht. Gilt für die Prüfung vor der Veröffentlichung; § 44 Abs 1
+Satz 2 (später festgestellte Mängel) ist nicht modelliert. -/
 def eingebracht (wahltag : Datum) (v : Vorschlag) : Option Bool :=
   if abGeltungsbeginn wahltag && abGeltungsbeginn v.tag then some (maengel wahltag v).isEmpty else none
 
-/-- Ohne Beitrag ist kein Vorschlag eingebracht, wie viele Unterschriften er auch hat. -/
+/-- Ohne Beitrag ist kein Vorschlag eingebracht, wie viele Unterschriften er auch hat. Vorausgesetzt ist die Prüfung vor der
+Veröffentlichung: Danach festgestellte Mängel berühren die Gültigkeit nicht (§ 44 Abs 1 Satz 2). -/
 theorem ohne_beitrag_nie_eingebracht (wahltag : Datum) (v : Vorschlag) (h : v.beitragErlegt = false) :
     eingebracht wahltag v ≠ some true := by
   simp [eingebracht, maengel, h]

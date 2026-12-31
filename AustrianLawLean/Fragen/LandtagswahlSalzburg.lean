@@ -17,10 +17,10 @@ open AustrianLawLean.SbgLTWO.Stimmzettel
 
 /-! ## Wählerverzeichnis -/
 
-/-- **Frage:** Für eine Salzburger Landtagswahl ist der 1. März 2027 Stichtag. Kann jemand am 7. April 2027 noch mit einem
+/-- **Frage:** Für eine Salzburger Landtagswahl ist der 1. März 2027 Stichtag. Kann jemand, der im Land Salzburg wohnt, am 7. April 2027 noch mit einem
 Berichtigungsantrag verlangen, ins Wählerverzeichnis aufgenommen zu werden?
     **Antwort:** Nein. Die Einsicht endet am 36. Tag nach dem Stichtag, hier am 6. April; danach ist der Antrag unzulässig
-(§§ 25 und 28 LTWO 1998). Für Auslandswahlberechtigte gibt es daneben eigene Wege (§§ 22a Abs 6 und 30 Abs 4). -/
+(§§ 25 und 28 LTWO 1998). Für Wahlberechtigte im Ausland gelten eigene Regeln (§§ 22a Abs 6 und 30 Abs 4). -/
 theorem frage_sbg_verzeichnis_nach_einsicht :
     antragsfolge ⟨2027, 3, 1⟩ { musterBerichtigung with eingelangt := ⟨2027, 4, 7⟩ } = .unzulaessig := by
   decide +kernel
@@ -47,10 +47,12 @@ theorem frage_sbg_wahlkarte_verloren :
 /-- **Frage:** Bei der Briefwahl in Salzburg im April 2027 liegt der Stimmzettel lose in der Wahlkarte, das Wahlkuvert ist
 aber auch drin. Ist die Stimme deswegen nichtig?
     **Antwort:** Nein, seit 2027 ist der lose Stimmzettel kein eigener Nichtigkeitsgrund mehr (§ 54a Abs 4 LTWO 1998 in der
-ab 2027 geltenden Fassung). Bis 2026 machte er die Stimme nichtig. -/
+ab 2027 geltenden Fassung). Bis 2026 machte er die Stimme nichtig. Ist das Wahlkuvert aber leer, zählt es als ungültiger
+Stimmzettel (§ 74 Abs 2). -/
 theorem frage_sbg_briefwahl_loser_stimmzettel :
-    briefwahl ⟨2027, 4, 11⟩ { musterSendung with loserStimmzettel := true } = false ∧
-    briefwahl ⟨2026, 4, 12⟩ { musterSendung with loserStimmzettel := true } = true := by decide +kernel
+    briefwahl ⟨2027, 4, 11⟩ { musterSendung with loserStimmzettel := true } = some false ∧
+    briefwahl ⟨2026, 4, 12⟩ { musterSendung with loserStimmzettel := true } = some true ∧
+    kuvert ⟨2027, 4, 11⟩ true true false = .ungueltigeStimme := by decide +kernel
 
 /-- **Frage:** Eine Wählerin in Salzburg vergisst bei der Briefwahl 2027 die eidesstattliche Erklärung zu unterschreiben.
 Zählt ihre Stimme?
@@ -70,7 +72,7 @@ theorem frage_sbg_unterstuetzer_pongau :
 
 /-- **Frage:** Eine Partei bringt ihren Salzburger Wahlvorschlag rechtzeitig mit genug Unterschriften ein, zahlt aber den
 Beitrag von 100 Euro nicht. Gilt er als eingebracht?
-    **Antwort:** Nein (§ 38 Abs 7 LTWO 1998). -/
+    **Antwort:** Nein, wenn das vor der Veröffentlichung der Wahlvorschläge auffällt (§§ 38 Abs 7 und 44 Abs 1 LTWO 1998). -/
 theorem frage_sbg_ohne_beitrag :
     eingebracht ⟨2027, 4, 11⟩ { musterVorschlag with beitragErlegt := false } = some false := by decide +kernel
 
@@ -89,7 +91,8 @@ theorem frage_sbg_nur_bewerber :
 /-- **Frage:** Auf dem Salzburger Stimmzettel ist Partei 2 angekreuzt und eine Vorzugsstimme für jemanden von Partei 3
 vergeben. Zählt die Vorzugsstimme?
     **Antwort:** Nein; sie gilt als nicht beigesetzt, die Stimme für Partei 2 bleibt (§ 72 Abs 5 LTWO 1998). -/
-theorem frage_sbg_vorzug_fremde_partei : vorzug 2 [⟨7, 3⟩] = none := by decide +kernel
+theorem frage_sbg_vorzug_fremde_partei : vorzug 2 [⟨7, 3⟩] = none ∧
+    bewertung ⟨2027, 4, 11⟩ { musterZettel with parteien := [2], bewerber := .keines } = .gueltig 2 := by decide +kernel
 
 /-- **Frage:** Jemand wählt 2027 in Salzburg im Wahllokal und schreibt etwas auf das Wahlkuvert. Zählt die Stimme darin noch?
     **Antwort:** Nein, ein beschriftetes Kuvert zählt als ungültiger Stimmzettel (§ 74 Abs 2 LTWO 1998 in der ab 2027

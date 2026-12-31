@@ -67,7 +67,7 @@ def beginnAugust2026 : Datum := ⟨2026, 8, 1⟩
 
 /-- Die Ziffern des § 85 Abs 1. -/
 inductive Ziffer where
-  /-- Ziffer 1 bis 12. -/
+  /-- Ziffer 1 bis 16 (ohne 12a). -/
   | z (n : Nat)
   /-- Ziffer 12a. -/
   | z12a
