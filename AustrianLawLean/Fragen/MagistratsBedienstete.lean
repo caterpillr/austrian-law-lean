@@ -16,14 +16,14 @@ open AustrianLawLean.Grundlagen.Fristende (Ende)
 open AustrianLawLean.SbgMBG.Kuendigung AustrianLawLean.SbgMBG.Urlaub
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Sie sind seit 1. März 2020 Vertragsbedienstete(r) der Stadt Salzburg. Darf die Stadt Ihr Dienstverhältnis am 1. März 2023
+/-- **Frage:** Sie sind seit 1. März 2020 unbefristet und außerhalb der Probezeit Vertragsbedienstete(r) der Stadt Salzburg. Darf die Stadt Ihr Dienstverhältnis am 1. März 2023
 mündlich kündigen? (§ 26 Abs 1 MBG)
     **Antwort:** Nein. Nach zwei Jahren darf die Stadt nur schriftlich und mit Angabe des Grundes kündigen. -/
 theorem frage_sbg_kuendigung_schriftlich :
     formOk ⟨2020, 3, 1⟩ ⟨2023, 3, 1⟩ false true = .nein ∧ formOk ⟨2020, 3, 1⟩ ⟨2023, 3, 1⟩ true true = .ja := by
   decide
 
-/-- **Frage:** Sie sind seit 1. Mai 2020 Vertragsbedienstete(r) der Stadt Salzburg. Beträgt Ihre Kündigungsfrist zwei Monate, wenn Sie am 15. Oktober 2024
+/-- **Frage:** Sie sind seit 1. Mai 2020 unbefristet und außerhalb der Probezeit Vertragsbedienstete(r) der Stadt Salzburg. Beträgt Ihre Kündigungsfrist zwei Monate, wenn Sie am 15. Oktober 2024
 kündigen, und endet sie mit dem 31. Dezember 2024? (§ 27 MBG)
     **Antwort:** Ja. Nach zwei Jahren beträgt die Frist zwei Monate, und sie endet mit dem Kalendermonat. -/
 theorem frage_sbg_kuendigungsfrist :
@@ -31,10 +31,10 @@ theorem frage_sbg_kuendigungsfrist :
     kuendigungsende ⟨2020, 5, 1⟩ ⟨2024, 10, 15⟩ none = some (Ende.am (Datum.toTag ⟨2024, 12, 31⟩)) := by
   decide
 
-/-- **Frage:** Sie sind am 15. September 1983 geboren und Vertragsbedienstete(r) der Stadt Salzburg. Haben Sie im Jahr 2026 schon 240 Stunden Erholungsurlaub?
-    **Antwort:** Nein, im Jahr 2026 sind es 220 Stunden; 240 Stunden haben Sie ab 2027 (§ 74 Abs 2 MBG, Fassung ab 1. Jänner 2026). -/
+/-- **Frage:** Sie sind am 15. September 1983 geboren, arbeiten in Vollbeschäftigung in der Stadt Salzburg und haben keinen Anspruch aus dem Recht vor 2016. Haben Sie im Jahr 2026 schon 240 Stunden Erholungsurlaub?
+    **Antwort:** Nein, im Jahr 2026 sind es 220 Stunden; 240 Stunden haben Sie ab 2027 (§ 74 Abs 2 MBG, Fassung ab 1. Jänner 2026). Eine Erhöhung nach § 75 (Behinderung) ist nicht berücksichtigt. -/
 theorem frage_sbg_urlaub_220 :
-    stunden ⟨1983, 9, 15⟩ 2026 = some 220 ∧ stunden ⟨1983, 9, 15⟩ 2027 = some 240 := by
+    stunden ⟨1983, 9, 15⟩ 2026 false = some 220 ∧ stunden ⟨1983, 9, 15⟩ 2027 false = some 240 := by
   decide
 
 /-- **Frage:** Sie sind Vertragsbedienstete(r) der Stadt Salzburg. Verfällt Ihr Erholungsurlaub des Jahres 2026 am 31. Dezember 2027, wenn Sie ihn nicht verbraucht haben? (§ 79 Abs 1 MBG)
