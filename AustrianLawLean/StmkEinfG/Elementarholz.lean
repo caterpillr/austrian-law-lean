@@ -269,12 +269,12 @@ def brennholzVorausbezug (stichtag : Datum) (besonders : Wertung) (monate : Nat)
     if 36 < monate ∨ besonders = .nein then some .nein else some .offen
   else none
 
-/-- § 11 Abs 1a (Schadholz): Die Behörde „kann“ auf Antrag angemessene Vorausbezüge verfügen, wenn die Vorräte erheblich vermindert sind
-und die künftige Deckung nicht gesichert ist. Ohne Antrag gibt es keine Verfügung (VwGH 2012/07/0127).
+/-- § 11 Abs 1a (Schadholz): Die Behörde „kann“ auf Antrag angemessene Vorausbezüge verfügen, wenn die Vorräte durch abiotische oder biotische
+Schäden erheblich vermindert sind (`schadenErheblichVermindert`, samt dieser Ursache) und die künftige Deckung nicht gesichert ist. Ohne Antrag gibt es keine Verfügung (VwGH 2012/07/0127).
     @key p11@LST40013597/abs1/satz5 -/
-def schadholzVorausbezug (stichtag : Datum) (antrag : Bool) (erheblichVermindert deckungUngesichert : Wertung) : Option Wertung :=
+def schadholzVorausbezug (stichtag : Datum) (antrag : Bool) (schadenErheblichVermindert deckungUngesichert : Wertung) : Option Wertung :=
   if Datum.le modellBeginnVorausbezug stichtag then
-    if antrag = false ∨ erheblichVermindert = .nein ∨ deckungUngesichert = .nein then some .nein else some .offen
+    if antrag = false ∨ schadenErheblichVermindert = .nein ∨ deckungUngesichert = .nein then some .nein else some .offen
   else none
 
 /-- § 11 Abs 1a („auf Antrag einer Partei“): ohne Antrag keine Verfügung; so auch VwGH 26. April 2013, 2012/07/0127. -/
@@ -308,7 +308,7 @@ example : anteilBeiUnzulaenglichkeit .ja false false 30 100 80 = some 24 ∧ ant
 oder, sofern kein Elementarholzanspruch besteht, für den nach einem Elementarereignis, „sofern nicht in den bestehenden
 Regulierungsurkunden andere Bestimmungen getroffen sind“. Der Satz ist eine Vorgabe für die Neuregulierung, kein fertiger Anspruch: nie `ja`.
     @key p17@LST40013602/t1/satz2
-    @nicht-modelliert p17@LST40013602/t1/satz1: Vorgabe zur Regelung des Bezugs (zehn Jahre vor und nach) -/
+    @nicht-modelliert p17@LST40013602/t1/satz1: Vorgabe für die Neuregulierung (je zehn Jahre Vor- und Nachbezug), nicht gerechnet; Satz 2 nur als Schranke -/
 def ausserordentlicherBezug (stichtag : Datum) (urkundeAnders notwendig : Wertung) (elementar : Bool) (elementaranspruch : Wertung)
     (jahre : Nat) : Option Wertung :=
   if Datum.le modellBeginnElementarholz stichtag then

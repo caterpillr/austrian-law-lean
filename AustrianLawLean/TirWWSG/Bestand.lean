@@ -46,7 +46,7 @@ dass diese Rechte erlöschen.« Zu § 3 wurde nicht gesucht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3 Tiroler Wald- und Weideservitutengesetz: Ersitzung, Verjährung, Aufhebung, Neubegründung, Teilung | `aufhebung_ohne_behoerde_nein`, `kleine_abtrennung_ohne_genehmigung`
+-- Modultabelle: §§ 2, 3 Tiroler Wald- und Weideservitutengesetz: Ersitzung, Verjährung, Aufhebung, Neubegründung, Teilung | `aufhebungsweg`, `teilungGenehmigungNoetig`
 
 namespace AustrianLawLean.TirWWSG.Bestand
 
@@ -89,6 +89,7 @@ der Weg ist vorhanden (das Ob der Aufhebung entscheidet das Gesetz an anderer St
 def aufhebungsweg (stichtag : Datum) (entscheidung genehmigtesRechtsgeschaeft : Wertung) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then some (AustrianLawLean.Grundlagen.Wertung.Wertung.oder entscheidung genehmigtesRechtsgeschaeft) else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem aufhebung_ohne_behoerde_nein (s : Datum) (hs : Datum.le modellBeginnBestand s = true) :
     aufhebungsweg s .nein .nein = some .nein := by
   unfold aufhebungsweg
@@ -122,6 +123,7 @@ def teilungGenehmigungNoetig (stichtag : Datum) (quadratmeter : Nat) (verbleib :
     if 2000 < quadratmeter ∨ verbleib = .nein then some .ja else if verbleib = .ja then some .nein else some .offen
   else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem kleine_abtrennung_ohne_genehmigung (s : Datum) (q : Nat) (h : q ≤ 2000) (hs : Datum.le modellBeginnTeilung s = true) :
     teilungGenehmigungNoetig s q .ja = some .nein := by
   unfold teilungGenehmigungNoetig

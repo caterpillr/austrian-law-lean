@@ -48,7 +48,7 @@ theorem frage_tir_kontaktperson_strafe :
 
 /-! ## Sicherheit -/
 
-/-- **Frage:** Ich bin Sicherheitsvertrauensperson an einer Tiroler Schule und falle neun Wochen aus. Bleibe ich trotzdem in der Funktion?
+/-- **Frage:** Ich bin Sicherheitsvertrauensperson an einer Tiroler Mittelschule und falle neun Wochen aus. Bleibe ich trotzdem in der Funktion?
     **Antwort:** Nein. Bei einer Verhinderung von mehr als acht Wochen endet die Funktion, und eine neue Person ist zu bestellen (§ 30 Abs 3 und 4
     Tiroler LDHG 2014). -/
 theorem frage_tir_svp_verhindert :
@@ -62,7 +62,7 @@ theorem frage_tir_svp_gemischt :
 
 /-! ## Naturalwohnung -/
 
-/-- **Frage:** Mir wurde in Tirol die Dienstwohnung als Landeslehrer entzogen, mit Wirkung vom 1. Juni 2026. Muss ich bis 1. September 2026
+/-- **Frage:** Mir wurde in Tirol die Naturalwohnung als Landeslehrer entzogen, mit Wirkung vom 1. Juni 2026. Muss ich bis 1. September 2026
     ausgezogen sein? **Antwort:** Ja, wenn die Frist weder verkürzt noch verlängert wurde und keine Benützungsbewilligung nach § 33 Abs 8 erteilt ist: Es sind drei Monate (§ 33 Abs 6 Tiroler LDHG 2014). -/
 theorem frage_tir_wohnung_raeumen :
     raeumungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 3 = some .ja ∧ raeumungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ 3 = some .nein := by

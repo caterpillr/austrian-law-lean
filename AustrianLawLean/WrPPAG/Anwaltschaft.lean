@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Wiener Pflege-, Patientinnen- und Patientenanwaltschaft: Zuständigkeit, Verzicht, Berichtsfrist, Übergang (Art. 1 § 1, § 2 Abs 1, § 4 Abs 2, § 6, § 9 Abs 4)
+# Wiener Pflege-, Patientinnen- und Patientenanwaltschaft: Zuständigkeit, Verzicht, Berichtsfrist, Übergang (Art. 1 § 1, § 2 Z 1, § 4 Abs 2, § 6, § 9 Abs 4)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -28,9 +28,9 @@ Jahres), nicht der Tag des Berichts.
 
 ## Befunde
 
-* **Ein Verzicht wirkt erst am Ende des Tages des Einlangens** (`verzichtImAmt`): Am Tag des Einlangens bleibt die Person im Amt; am
-  Folgetag ist sie es nicht mehr. Das gilt, wenn die Erklärung wirksam eingelangt ist; die Schriftform (§ 4 Abs 2 Satz 2) ist hier nicht als Bedingung gerechnet
-  ohne genannte Rechtsfolge und hier nicht als Bedingung gerechnet.
+* **Ein Verzicht wirkt erst am Ende des Tages des Einlangens** (`verzichtImAmt`): Am Tag des Einlangens bleibt die Person im Amt, am
+  Folgetag ist sie es nicht mehr. Angenommen ist eine wirksam, also schriftlich, eingelangte Erklärung (§ 4 Abs 2 Satz 2). `ja` sagt
+  nur, dass der Verzicht noch nicht wirkt; ob die Bestellung durch Zeitablauf oder Tod beendet ist, prüft die Funktion nicht.
 * **Die Berichtsfrist fällt auf ein Wochenende** (`berichtRechtzeitig`): Ist der 30. September ein Werktag, gilt er ohne Verschiebung. Fällt
   er auf Samstag oder Sonntag, ist die Antwort für die Tage bis zum folgenden Montag `offen`, weil der Text keine Verschiebung anordnet
   (Rahmen der Verschiebung nicht festgelegt).
@@ -41,9 +41,10 @@ Jahres), nicht der Tag des Berichts.
 
 ## Nicht modelliert
 
-* Art. 1 § 1 und § 2 Z 2 bis 6: Aufgaben (Aufklärung, Auskunft, Empfehlungen, sonstige Aufgaben), Zusammenarbeit mit den
+* Art. 1 § 2 Z 2 bis 6: Aufgaben (Aufklärung, Auskunft, Empfehlungen, sonstige Aufgaben), Zusammenarbeit mit den
   Berufsvertretungen (Organisation, Befugnis ohne Rechenregel). § 2 hat keine Absätze; die Zuständigkeit folgt aus § 2 Z 1.
-* Art. 1 § 3 Abs 1: Pflicht der Rechtsträger, der Anwaltschaft Berichte und Akteneinsicht zu gewähren; keine Frist.
+* Art. 1 § 3 Abs 1 und 2: Auskunfts- und Unterstützungspflichten gegenüber der Anwaltschaft samt der Unwirksamkeit von
+  Verschwiegenheitspflichten (§ 3 Abs 1 Satz 3); keine Frist.
 * Art. 1 § 4 Abs 1 und 3: Bestellung für fünf Jahre nach öffentlicher Ausschreibung und Widerruf bei fehlender Eignung. Die fünf Jahre sind keine
   gerechnete Frist (Beginn nicht im Text), der Widerruf ist eine Wertung.
 * Art. 1 § 5 (Weisungsfreiheit, Geheimhaltung, Auskunft an die Landesregierung): Fassung seit 2025, nicht gerechnet.
@@ -70,7 +71,7 @@ def zustaendig (d : Datum) (angelegenheit inWien : Wertung) : Wertung :=
   if Datum.lt d fassungStichtag then .offen
   else Wertung.und angelegenheit inWien
 
-/-- Wirksamkeit des Verzichts nach Art. 1 § 4 Abs 2: „mit dem Ablauf des Tages des Einlangens der Verzichtserklärung wirksam“. Am Tag
+/-- Wirksamkeit des Verzichts nach Art. 1 § 4 Abs 2: „mit dem Ablauf des Tages des Einlangens der Verzichtserklärung wirksam“. Angenommen ist eine schriftliche Erklärung (§ 4 Abs 2 Satz 2). Am Tag
 `einlangen` und davor ist die Person `ja` noch im Amt; ab dem Folgetag `nein`. Vor dem Stichtag `offen`. Stelle: Art. 1 § 4 Abs 2. -/
 def verzichtImAmt (einlangen d : Datum) : Wertung :=
   if Datum.lt d fassungStichtag then .offen
@@ -116,7 +117,11 @@ theorem beispiel_bericht_wochenende :
       berichtRechtzeitig ⟨2028, 10, 3⟩ 2028 = .nein := by
   decide +kernel
 
-/-- Die alte Anwaltschaft gilt, solange die Bestellung fehlt; ist sie erfolgt, gilt die alte nicht mehr. -/
+/-- **Beispiel (Sonntag):** Der 30. September 2029 ist ein Sonntag: Der Montag ist `offen`, der Dienstag zu spät. -/
+example : berichtRechtzeitig ⟨2029, 10, 1⟩ 2029 = .offen ∧ berichtRechtzeitig ⟨2029, 10, 2⟩ 2029 = .nein := by
+  decide +kernel
+
+/-- Ausgewiesen (entfaltet die Definition): Die alte Anwaltschaft gilt, solange die Bestellung fehlt; ist sie erfolgt, gilt die alte nicht mehr. -/
 theorem uebergang_endet_mit_bestellung :
     altePatientenanwaltschaftGiltNoch .nein = .ja ∧
       altePatientenanwaltschaftGiltNoch .ja = .nein := by

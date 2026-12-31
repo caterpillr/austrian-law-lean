@@ -59,7 +59,7 @@ Rechtssätze zu dessen §§ 2 und 10. Unter diesen Suchen keine Rechtsprechung z
 * **§ 36 Abs 6:** Übermittlungen der Personalvertretung an die Bildungsdirektion.
 -/
 
--- Modultabelle: § 36 Abs 2, 4, 5 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Aufbewahrung von Daten, Übermittlung an Personalvertretung und Ausbildungseinrichtung | `privatwirtschaft_laenger`, `ausbildungseinrichtung_nur_identifikation`
+-- Modultabelle: § 36 Abs 2, 4, 5 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Aufbewahrung von Daten, Übermittlung an Personalvertretung und Ausbildungseinrichtung | `ausbildungseinrichtung_nur_identifikation`
 
 namespace AustrianLawLean.TirLDHG
 
@@ -96,7 +96,7 @@ example : aufbewahrenBis ⟨2026, 12, 31⟩ .hoheit ⟨2026, 3, 15⟩ false fals
     aufbewahrenBis ⟨2018, 12, 31⟩ .hoheit ⟨2018, 6, 1⟩ false false = none ∧
     aufbewahrenBis ⟨2026, 12, 31⟩ .hoheit ⟨2018, 6, 1⟩ false false = some ⟨2028, 6, 1⟩ := by decide
 
-/-- Die Privatwirtschaftsverwaltung bewahrt länger auf als die Hoheitsverwaltung. -/
+/-- Ausgewiesen (entfaltet die Definition): Die Privatwirtschaftsverwaltung bewahrt länger auf als die Hoheitsverwaltung. -/
 theorem privatwirtschaft_laenger : Bereich.hoheit.jahre * 3 = Bereich.privatwirtschaft.jahre := rfl
 
 /-- Ausgewiesen: Dreißig ist dreimal zehn. -/

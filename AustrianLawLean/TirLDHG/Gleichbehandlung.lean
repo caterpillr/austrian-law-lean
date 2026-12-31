@@ -266,13 +266,14 @@ example : strafSperreGleichbehandlung ⟨2024, 5, 15⟩ ⟨2027, 5, 14⟩ = .nei
   decide
 
 /-- § 22 Abs 2 Satz 1 und 2: Beginnt das Schlichtungsverfahren? Nur mit einem schriftlich eingebrachten Anbringen der Lehrperson (Bewerberin,
-    Bewerber), die eine Diskriminierung behauptet (`vonBetroffener`).
+    Bewerber), die eine Diskriminierung behauptet (`vonBetroffener`). `angebracht` meint ein Anbringen, mit dem eine Schlichtung
+    begehrt wird.
     @key 20000562/p22@LTI40054387/abs2 -/
 def schlichtungBeginnt (angebracht schriftlich vonBetroffener : Bool) : Bool :=
   angebracht && schriftlich && vonBetroffener
 
 /-- § 22 Abs 4 Satz 1: Das Verfahren endet mit der Einigung oder mit der Zustellung der Bestätigung, dass keine gütliche Einigung erzielt
-    werden konnte.
+    werden konnte. `false` heißt nur, dass keiner dieser beiden Gründe vorliegt; eine Zurückziehung regelt der Satz nicht.
     @key 20000562/p22@LTI40054387/abs4/satz1 -/
 def schlichtungBeendet (einigung bestaetigungZugestellt : Bool) : Bool :=
   einigung || bestaetigungZugestellt

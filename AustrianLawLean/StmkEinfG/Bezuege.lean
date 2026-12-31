@@ -50,14 +50,15 @@ Aufzählung in § 5 Abs 1 ist demonstrativ.
   der Satz nicht (`abtrennungOhneGenehmigung` ist höchstens `offen`).
 * **Verzicht braucht die Bewilligung** (`verzicht_ohne_bewilligung_nein`).
 * **30 Jahre Nachbezug** nach einer Sperre, sonst Verlust (`nachbezug_nach_30_verloren`).
-* **Ab drei berechtigten Liegenschaften mindestens ein Drittel** der Eigentümer (`antrag_drei`).
+* **Ab drei berechtigten Liegenschaften mindestens ein Drittel** der Eigentümer für das Verfahren; darunter nur ein Einzelverfahren, wenn
+  die übrigen Rechte nicht beeinträchtigt werden (`antrag_drei`).
 
 ## Nicht modelliert
 
 * § 4 Abs 1 (Übertragung auf Trennstücke bei Zweckmäßigkeit: Abwägung), Abs 3 (Teilung des verpflichteten Gutes: Genehmigung und
   Übereinkommen).
 * § 5 Abs 2 und 3 (Versagungsgründe und Verfügung durch Bescheid: Wertungen ohne Maßstab).
-* § 6 Abs 1 bis 3 und 5, § 8 Abs 1 und 2, § 13 Abs 2 bis 6.
+* § 6 Abs 1 bis 3 und 5, § 8 Abs 1 und 2, § 13 Abs 2 und 4 bis 6.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -163,24 +164,31 @@ example : aufstellungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja �
 
 /-- § 13 Abs 1: Können die Eigentümer berechtigter Liegenschaften den Antrag stellen? `eigentuemer`: Zahl der berechtigten Liegenschaften (eine
 Stimme je Liegenschaft), `antragsteller`: Zahl der Stimmen dafür. Der Eigentümer der verpflichteten Liegenschaft kann allein beantragen (lit a).
+Unter der Schwelle bleibt das Einzelverfahren nach Abs 3 auf Antrag nur dieser Berechtigten möglich, wenn die Rechte der übrigen nicht
+beeinträchtigt werden (`uebrigeUnbeeintraechtigt`): dann `offen`, sonst `nein`. Mehr Antragsteller als Berechtigte: `none`.
     @key p13@LST40013670/abs1
+    @key p13@LST40013670/abs3
     @nicht-modelliert p13@LST40013670/abs2: Miteigentum, Agrargemeinschaft
-    @nicht-modelliert p13@LST40013670/abs3: Einzelverfahren
     @nicht-modelliert p13@LST40013670/abs4: Verfahren von Amts wegen
     @nicht-modelliert p13@LST40013670/abs5: Gleichzeitige Verfahren
     @nicht-modelliert p13@LST40013670/abs6: Absehen von der Einleitung -/
-def antragMoeglich (stichtag : Datum) (verpflichteter : Bool) (eigentuemer antragsteller : Nat) : Option Bool :=
+def antragMoeglich (stichtag : Datum) (verpflichteter : Bool) (eigentuemer antragsteller : Nat) (uebrigeUnbeeintraechtigt : Wertung) :
+    Option Wertung :=
   if Datum.le modellBeginnAntrag stichtag then
-    some (verpflichteter || (decide (1 ≤ antragsteller) && decide (antragsteller ≤ eigentuemer) &&
-      (decide (eigentuemer ≤ 2) || decide (eigentuemer ≤ 3 * antragsteller))))
+    if verpflichteter then some .ja
+    else if eigentuemer < antragsteller then none
+    else if antragsteller = 0 then some .nein
+    else if eigentuemer ≤ 2 ∨ eigentuemer ≤ 3 * antragsteller then some .ja
+    else if uebrigeUnbeeintraechtigt = .nein then some .nein else some .offen
   else none
 
-/-- Bei sieben Liegenschaften braucht es drei Stimmen, bei sechs zwei. -/
-theorem antrag_drei : antragMoeglich ⟨2026, 1, 1⟩ false 7 2 = some false ∧ antragMoeglich ⟨2026, 1, 1⟩ false 7 3 = some true ∧
-    antragMoeglich ⟨2026, 1, 1⟩ false 6 2 = some true ∧ antragMoeglich ⟨2026, 1, 1⟩ false 2 1 = some true ∧
-    antragMoeglich ⟨2026, 1, 1⟩ true 7 0 = some true ∧ antragMoeglich ⟨2026, 1, 1⟩ false 7 0 = some false := by
+/-- Bei sieben Liegenschaften braucht es drei Stimmen, bei sechs zwei; darunter bleibt nur das Einzelverfahren (`offen`). -/
+theorem antrag_drei : antragMoeglich ⟨2026, 1, 1⟩ false 7 2 .nein = some .nein ∧ antragMoeglich ⟨2026, 1, 1⟩ false 7 2 .ja = some .offen ∧
+    antragMoeglich ⟨2026, 1, 1⟩ false 7 3 .nein = some .ja ∧ antragMoeglich ⟨2026, 1, 1⟩ false 6 2 .nein = some .ja ∧
+    antragMoeglich ⟨2026, 1, 1⟩ false 2 1 .nein = some .ja ∧ antragMoeglich ⟨2026, 1, 1⟩ true 7 0 .nein = some .ja ∧
+    antragMoeglich ⟨2026, 1, 1⟩ false 7 0 .ja = some .nein := by
   decide
 
-example : antragMoeglich ⟨2011, 11, 15⟩ false 1 1 = none := by decide
+example : antragMoeglich ⟨2011, 11, 15⟩ false 1 1 .ja = none := by decide
 
 end AustrianLawLean.StmkEinfG.Bezuege

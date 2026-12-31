@@ -62,7 +62,7 @@ Löschung im Grundbuch: »Die Aufzählungen der bewilligungspflichtigen Änderun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 24a, 24b, 67 Steiermärkisches Einforstungs-Landesgesetz 1983: Ersitzung, Neubegründung, Rückübertragung, UVP, Fristen, Strafen | `stmkeinfg_verjaehrung_nie`, `rueckuebertragung_nach_50_nein`, `uvp_bis_20ha_nein`, `organisation_ohne_einwendung_nein`
+-- Modultabelle: §§ 2, 3, 24a, 24b, 67 Steiermärkisches Einforstungs-Landesgesetz 1983: Ersitzung, Neubegründung, Rückübertragung, UVP, Fristen, Strafen | `rueckuebertragungVoraussetzungen`, `uvpErforderlich`
 
 namespace AustrianLawLean.StmkEinfG.Verfahren
 
@@ -82,6 +82,7 @@ def modellBeginnVerfahren : Datum := ⟨2014, 1, 1⟩
 def verjaehrtDurchNichtausuebung (stichtag : Datum) (_jahre : Nat) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then some .nein else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem stmkeinfg_verjaehrung_nie (s : Datum) (a b : Nat) (hs : Datum.le modellBeginnBestand s = true) :
     verjaehrtDurchNichtausuebung s a = some .nein ∧ verjaehrtDurchNichtausuebung s a = verjaehrtDurchNichtausuebung s b := by
   simp [verjaehrtDurchNichtausuebung, hs]
@@ -111,6 +112,7 @@ def nutzungsrechtErsitzbar (stichtag : Datum) (_jahre : Nat) : Option Wertung :=
 def erlischtDurchVereinigung (stichtag : Datum) (_jahreVereint : Nat) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then some .nein else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem stmkeinfg_vereinigung_loescht_nie (s : Datum) (a b : Nat) (hs : Datum.le modellBeginnBestand s = true) :
     erlischtDurchVereinigung s a = some .nein ∧ erlischtDurchVereinigung s a = erlischtDurchVereinigung s b := by
   simp [erlischtDurchVereinigung, hs]
@@ -128,26 +130,27 @@ vereinigt werden, „sofern sie für das Gut, dem sie durch Abtrennung zugewachs
 `verbuechert = none`: nicht verbüchert, die Ausnahme greift nicht.
     @key p3@LST40013589/abs1
     @key p3@LST40013589/abs2 -/
-def rueckuebertragung (antrag : Datum) (verbuechert : Option Datum) (ohneBewilligung eigentuemerAntrag entbehrlich : Wertung) : Option Wertung :=
+def rueckuebertragungVoraussetzungen (antrag : Datum) (verbuechert : Option Datum) (ohneBewilligung eigentuemerAntrag entbehrlich : Wertung) : Option Wertung :=
   if Datum.le modellBeginnRueckuebertragung antrag then
     let alt := match verbuechert with | some v => laengerAls50Jahre v antrag | none => false
     if alt = true ∨ ohneBewilligung = .nein ∨ eigentuemerAntrag = .nein ∨ entbehrlich = .nein then some .nein
     else if ohneBewilligung = .ja ∧ eigentuemerAntrag = .ja ∧ entbehrlich = .ja then some .ja else some .offen
   else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem rueckuebertragung_nach_50_nein (a v : Datum) (o e b : Wertung) (h : laengerAls50Jahre v a = true)
-    (ha : Datum.le modellBeginnRueckuebertragung a = true) : rueckuebertragung a (some v) o e b = some .nein := by
-  unfold rueckuebertragung
+    (ha : Datum.le modellBeginnRueckuebertragung a = true) : rueckuebertragungVoraussetzungen a (some v) o e b = some .nein := by
+  unfold rueckuebertragungVoraussetzungen
   simp [ha, h]
 
-example : rueckuebertragung ⟨2026, 3, 2⟩ (some ⟨1976, 3, 1⟩) .ja .ja .ja = some .nein :=
+example : rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ (some ⟨1976, 3, 1⟩) .ja .ja .ja = some .nein :=
   rueckuebertragung_nach_50_nein _ _ _ _ _ (by decide +kernel) (by decide)
 
 /-- Genau 50 Jahre: noch nicht „mehr als“. -/
-example : rueckuebertragung ⟨2026, 3, 2⟩ (some ⟨1976, 3, 2⟩) .ja .ja .ja = some .ja
-    ∧ rueckuebertragung ⟨2026, 3, 2⟩ none .ja .ja .nein = some .nein
-    ∧ rueckuebertragung ⟨2026, 3, 2⟩ none .ja .ja .offen = some .offen
-    ∧ rueckuebertragung ⟨2007, 8, 31⟩ none .ja .ja .ja = none := by decide +kernel
+example : rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ (some ⟨1976, 3, 2⟩) .ja .ja .ja = some .ja
+    ∧ rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ none .ja .ja .nein = some .nein
+    ∧ rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ none .ja .ja .offen = some .offen
+    ∧ rueckuebertragungVoraussetzungen ⟨2007, 8, 31⟩ none .ja .ja .ja = none := by decide +kernel
 
 /-! ## Umweltverträglichkeitsprüfung bei Trennung von Wald und Weide (§§ 24a, 24b, 68 Abs 3) -/
 
@@ -173,6 +176,7 @@ def uvpErforderlich (stichtag : Datum) (rodungsbescheid2001 : Bool) (reineWeide 
     else if reineWeide = .ja ∧ verfahren = .ja then some .ja else some .offen
   else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem uvp_bis_20ha_nein (s : Datum) (r : Bool) (w g a : Wertung) (q : Nat) (hq : q ≤ 200000)
     (hs : Datum.le modellBeginnUvp s = true) : uvpErforderlich s r w g a q = some .nein := by
   unfold uvpErforderlich
@@ -230,6 +234,7 @@ def organisationKannGeltendMachen (stichtag : Datum) (nachAbs8 schriftlicheEinwe
     else if nachAbs8 = .ja ∧ schriftlicheEinwendung = .ja ∧ waehrendAuflage = .ja then some .ja else some .offen
   else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem organisation_ohne_einwendung_nein (s : Datum) (w : Wertung) (hs : Datum.le modellBeginnVerfahren s = true) :
     organisationKannGeltendMachen s .ja .nein w = some .nein := by
   unfold organisationKannGeltendMachen
@@ -253,6 +258,7 @@ def geldstrafeImRahmen (tattag : Datum) (zuwiderhandlung vermessungszeichen : We
     else if zuwiderhandlung = .ja ∨ vermessungszeichen = .ja then some .ja else some .offen
   else none
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem strafe_nie_ueber_rahmen (t : Datum) (z v : Wertung) (b : Nat) (h : 2200 < b) (ht : Datum.le modellBeginnVerfahren t = true) :
     geldstrafeImRahmen t z v b = some .nein := by
   unfold geldstrafeImRahmen

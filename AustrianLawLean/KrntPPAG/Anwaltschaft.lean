@@ -40,10 +40,14 @@ Die Funktionen mit Datum nehmen den Tag des Vorgangs (`d`) und antworten vor dem
 * **Eine sichere Ausnahme entscheidet** (`pflegeanwalt_ausnahme_schliesst_aus`): Steht die Ausnahme der Krankenanstalt fest, ist die Antwort `nein`,
   gleich wie die übrigen Tatsachen stehen. Der Satz ist nur für diese Ausnahme bewiesen; Behinderung und Jugendwohlfahrt folgen derselben Verknüpfung.
 * **Das Alter wirkt am Jahresende** (`altersende_erst_nach_jahr`): Ein Pflegeanwalt, der im Jahr 2026 65 wird, ist am 31. Dezember 2026
-  noch im Amt.
+  durch das Alter noch nicht ausgeschieden. Bei Geburt am 1. Jänner ist das Jahr `geburt.jahr + 65` offen.
 * **Eine Stelle, die § 1 Abs 1 nicht nennt, ist `offen`** (`andere`): Der Text sagt dazu nichts, also keine Antwort „nein“.
 
 ## Nicht modelliert
+
+* § 1 Abs 2, § 2b Abs 1 Z 2 und Z 4 bis 7: weitere Zuständigkeiten und Aufgaben der Patientenanwaltschaft.
+* § 5 Abs 4 lit a, b und d: andere Gründe für das Ende der Bestellung.
+* § 6 Abs 2 bis 7: Befugnisse und Pflichten der Pflegeanwaltschaft.
 
 * § 1 Abs 3 bis 7, § 2, § 2a, § 2b Abs 2 bis 8, § 3, § 4 Abs 3 bis 7: Weisungsfreiheit, Geheimhaltung, Aufgaben der Patientenanwaltschaft,
   Betretungs- und Einsichtsrechte, Sprechstunden, anonyme Inanspruchnahme (Organisation oder Befugnis ohne Rechenregel).
@@ -53,7 +57,7 @@ Die Funktionen mit Datum nehmen den Tag des Vorgangs (`d`) und antworten vor dem
 * § 5 Abs 1 bis 3 und 5: Dauer, Wiederbestellung, Ausschreibung, Qualifikation, Abberufung; keine Rechenregel. Die Dauer von fünf Jahren
   beginnt nicht mit einem Tag, den das Gesetz nennt.
 * § 6 Abs 1 Z 1, 3 bis 6: Beratung, Vermittlung, Begutachtung, Stellungnahmen (keine Frist).
-* § 7: Tätigkeitsbericht „bei Bedarf, mindestens jedoch alle zwei Jahre“, ohne festen Tag.
+* § 7: Tätigkeitsbericht bei Bedarf, mindestens aber alle zwei Jahre, ohne festen Tag.
 * § 8: Kostenfreiheit und Abgabenfreiheit (Feststellung ohne Rechenregel).
 * § 9: Verweisungen auf Bundesgesetze in der angegebenen Fassung (keine Rechenregel).
 
@@ -85,18 +89,6 @@ inductive Stelle where
   | andere
   deriving DecidableEq, Repr
 
-/-- Einrichtungen und Dienste, über die § 6 Abs 1 Z 2 Beschwerden nennt. -/
-inductive Pflegestelle where
-  /-- Einrichtung nach § 1 Abs 1 des Kärntner Heimgesetzes. -/
-  | heim
-  /-- Mobiler Pflege- und Betreuungsdienst nach § 8 des Kärntner Pflege- und Betreuungsgesetzes. -/
-  | mobilerDienst
-  /-- Betreuungskraft nach dem Hausbetreuungsgesetz oder Personenbetreuung nach der Gewerbeordnung 1994. -/
-  | personenbetreuung
-  /-- Eine Stelle, die § 6 Abs 1 Z 2 nicht nennt. -/
-  | andere
-  deriving DecidableEq, Repr
-
 /-- Zuständigkeit der Patientenanwaltschaft nach § 1 Abs 1 (Beschwerden nach § 2b Abs 1 Z 1 bei Krankenanstalten und bei Ärzten
 und Zahnärzten der Kammern für Kärnten). `ja` für die genannten Stellen, `offen` für die übrigen (der Text sagt dazu nichts).
 Vor dem Stichtag `offen`. Der Tag `d` ist der Tag des Vorgangs. Stelle: § 1 Abs 1. -/
@@ -118,15 +110,12 @@ def pflegeanwaltZustaendig (d : Datum) (pflegebeduerftig inKrankenanstalt behind
   else Wertung.und pflegebeduerftig
     (Wertung.nicht (Wertung.oder inKrankenanstalt (Wertung.oder behinderung jugendwohlfahrt)))
 
-/-- Beschwerden über die Pflege nach § 6 Abs 1 Z 2: „in Angelegenheiten der Pflege“ ist der Oberbegriff, die Aufzählung nennt Beispiele
-(„insbesondere“). Daher gilt für jede Pflegestelle derselbe Maßstab wie in § 4 Abs 2. Stelle: § 6 Abs 1 Z 2 und § 4 Abs 2. -/
-def pflegeBeschwerdeZustaendig (d : Datum) (s : Pflegestelle) (pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt : Wertung) :
+/-- Beschwerden über die Pflege nach § 6 Abs 1 Z 2: „in Angelegenheiten der Pflege“ (`pflegeangelegenheit`). Die genannten Stellen
+(Heime, mobile Dienste, Personenbetreuung) sind Beispiele („insbesondere“) und daher keine Eingabe; es gilt derselbe Personenkreis
+wie in § 4 Abs 2. Stelle: § 6 Abs 1 Z 2 und § 4 Abs 2. -/
+def pflegeBeschwerdeZustaendig (d : Datum) (pflegeangelegenheit pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt : Wertung) :
     Wertung :=
-  match s with
-  | .heim => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
-  | .mobilerDienst => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
-  | .personenbetreuung => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
-  | .andere => pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt
+  Wertung.und pflegeangelegenheit (pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt)
 
 /-- Geburt am 1. Jänner: ob das Lebensjahr am Ende des Vortags oder am Anfang des Geburtstags vollendet ist, ist eine Lesart (Kopf). -/
 def vollendungAmVortagStrittig (geburt : Datum) : Bool :=
@@ -134,13 +123,13 @@ def vollendungAmVortagStrittig (geburt : Datum) : Bool :=
 
 /-- Ende der Bestellung der Pflegeanwaltschaft nach § 5 Abs 4 lit c: „mit Ablauf jenes Jahres, in dem der (die) Pflegeanwalt“ das
 65. Lebensjahr vollendet. Im Jahr `geburt.jahr + 65` ist die Person noch im Amt (bis 31. Dezember), ab dem Jahr `geburt.jahr + 66`
-ist sie nicht mehr im Amt: `ja`. `nein` bedeutet nur „nicht durch das Alter beendet“. Vor dem Stichtag `offen`. Bei Geburt am
+ist sie nicht mehr im Amt: `ja`. `nein` bedeutet nur ‚nicht durch das Alter beendet‘. Vor dem Stichtag `offen`. Bei Geburt am
 1. Jänner ist offen, ob das Lebensjahr am Ende des Vortags oder am Anfang des Geburtstags vollendet ist (Lesart; das Jahr des
-Ablaufs wechselt dann), daher `offen` (`Grundlagen/Lebensalter`, Kopf; Vollendung am Vortag und Geburtstag).
+Ablaufs wechselt dann), daher `offen` im Jahr `geburt.jahr + 65`, in dem die beiden Lesarten auseinandergehen (`Grundlagen/Lebensalter`, Kopf; Vollendung am Vortag und Geburtstag).
 Stelle: § 5 Abs 4 lit c. -/
 def pflegeanwaltAltersEnde (d geburt : Datum) : Wertung :=
   if Datum.lt d fassungStichtagPflegeanwalt then .offen
-  else if vollendungAmVortagStrittig geburt then .offen
+  else if vollendungAmVortagStrittig geburt && d.jahr == geburt.jahr + 65 then .offen
   else if geburt.jahr + 66 ≤ d.jahr then .ja else .nein
 
 /-- **Beispiel (Jahresende):** Wer am 10. März 1961 geboren ist, vollendet das 65. Lebensjahr im Jahr 2026. Am 31. Dezember 2026 ist
@@ -165,6 +154,7 @@ Anfang des Geburtstags); die Antwort ist deshalb `offen`. Am 2. Jänner 1962 geb
 am 31. Dezember 2027, `ja` am 1. Jänner 2028), gleich nach beiden Lesarten. -/
 theorem beispiel_altersende_erster_januar :
     pflegeanwaltAltersEnde ⟨2027, 1, 1⟩ ⟨1962, 1, 1⟩ = .offen ∧
+      pflegeanwaltAltersEnde ⟨2028, 1, 1⟩ ⟨1962, 1, 1⟩ = .ja ∧
       pflegeanwaltAltersEnde ⟨2027, 12, 31⟩ ⟨1962, 1, 2⟩ = .nein ∧
       pflegeanwaltAltersEnde ⟨2028, 1, 1⟩ ⟨1962, 1, 2⟩ = .ja := by
   decide +kernel
@@ -196,11 +186,11 @@ theorem beispiel_patient_stelle :
       patientenZustaendig ⟨2025, 8, 31⟩ .krankenanstalt = .offen := by
   decide +kernel
 
-/-- **Beispiel (Beschwerde):** Beschwerden über ein Kärntner Heim sind bei Pflegebedürftigkeit ohne Ausnahme zuständig (`ja`). Eine
-eine andere Pflegestelle folgt demselben Maßstab (`ja`). -/
+/-- **Beispiel (Beschwerde):** Eine Beschwerde in Angelegenheiten der Pflege einer pflegebedürftigen Person ohne Ausnahme ist erfasst
+(`ja`); ohne Bezug zur Pflege ist sie es nicht (`nein`). -/
 theorem beispiel_pflege_beschwerde :
-    pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .heim .ja .nein .nein .nein = .ja ∧
-      pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .andere .ja .nein .nein .nein = .ja := by
+    pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .ja .ja .nein .nein .nein = .ja ∧
+      pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .nein .ja .nein .nein .nein = .nein := by
   decide +kernel
 
 end AustrianLawLean.KrntPPAG.Anwaltschaft

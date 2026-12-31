@@ -64,7 +64,7 @@ Rechtssätze zu dessen §§ 2 und 10. Unter diesen Suchen keine Rechtsprechung z
   Vertrauenspersonen und Erst-Helfer nötig sind, bestimmt das Bundesdienstrecht.
 -/
 
--- Modultabelle: §§ 29 bis 32 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Landesarbeitsinspektor, Sicherheitsvertrauensperson, Erst-Helfer | `sicherheitsperson_endet_verhinderung`, `gemeinsamePerson_verlangt_beides`
+-- Modultabelle: §§ 29 bis 32 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Landesarbeitsinspektor, Sicherheitsvertrauensperson, Erst-Helfer | `gemeinsamePerson_verlangt_beides`
 
 namespace AustrianLawLean.TirLDHG
 
@@ -108,23 +108,27 @@ example : endetInspektor ⟨false, false, false, false, false⟩ true = true ∧
 
 /-- § 30 Abs 1 Satz 2: Darf eine gemeinsame Sicherheitsvertrauensperson für die Schulen bestellt werden? `arten` sind die Schularten der
     Schulen. Nur Pflichtschulen oder nur Berufsschulen, beides als Wertungen: zweckmäßig (Art, Größe, örtliche Lage) und Aufgabenerfüllung
-    nicht gefährdet. `nein`, wenn weniger als zwei Schulen, gemischte Arten oder landwirtschaftliche Schulen, oder eine Voraussetzung fehlt.
+    nicht gefährdet. `nein`, wenn weniger als zwei Schulen, gemischte Arten, oder eine Voraussetzung fehlt. Nur landwirtschaftliche Schulen erfasst § 30 nicht (§ 31
+    verweist auf das Bundesdienstrecht): `offen`.
     @key 20000562/p30@LTI40041352/abs1/satz2 -/
 def gemeinsamePerson (arten : List Schulart) (zweckmaessig nichtGefaehrdet : Wertung) : Wertung :=
   let pflicht := arten.all (fun a => a == .volksschule || a == .sonstigePflichtschule)
   let beruf := arten.all (fun a => a == .berufsschule)
-  if arten.length < 2 || !(pflicht || beruf) then .nein
+  if !arten.isEmpty && arten.all (fun a => a == .landwirtschaftlich) then .offen
+  else if arten.length < 2 || !(pflicht || beruf) then .nein
   else zweckmaessig.und nichtGefaehrdet
 
 /-- Ausgewiesen: Zwei Volksschulen mit beidem festgestellt `ja`; Volksschule und Berufsschule nie; eine Schule nie. -/
 example : gemeinsamePerson [.volksschule, .sonstigePflichtschule] .ja .ja = .ja ∧ gemeinsamePerson [.volksschule, .berufsschule] .ja .ja = .nein ∧
     gemeinsamePerson [.berufsschule] .ja .ja = .nein ∧ gemeinsamePerson [.berufsschule, .berufsschule] .ja .offen = .offen ∧
-    gemeinsamePerson [.landwirtschaftlich, .landwirtschaftlich] .ja .ja = .nein := by decide
+    gemeinsamePerson [.landwirtschaftlich, .landwirtschaftlich] .ja .ja = .offen := by decide
 
 /-- Zweckmäßigkeit allein genügt nicht: Ist eine der beiden Wertungen `nein`, ist die gemeinsame Bestellung nie `ja`. -/
 theorem gemeinsamePerson_verlangt_beides (arten : List Schulart) (z g : Wertung) (h : gemeinsamePerson arten z g = .ja) : z = .ja ∧ g = .ja := by
   unfold gemeinsamePerson at h
   simp only at h
+  split at h
+  · cases h
   split at h
   · cases h
   · cases z <;> cases g <;> first | exact ⟨rfl, rfl⟩ | exact absurd h (by decide)
@@ -191,7 +195,7 @@ structure EndeSvp where
 def endetSvp (t : EndeSvp) : Bool :=
   (t.abberufen && t.aufVerlangen) || t.ausgeschieden || t.verzicht || (t.versetzt && !t.neueSchuleImBereich) || decide (56 < t.tageVerhindert)
 
-/-- Eine Verhinderung von mehr als acht Wochen beendet die Funktion, gleich was sonst gilt. -/
+/-- Ausgewiesen (entfaltet die Definition): Eine Verhinderung von mehr als acht Wochen nach § 30 beendet die Funktion, gleich was sonst gilt. -/
 theorem sicherheitsperson_endet_verhinderung (t : EndeSvp) (h : 56 < t.tageVerhindert) : endetSvp t = true := by
   unfold endetSvp
   simp [h]

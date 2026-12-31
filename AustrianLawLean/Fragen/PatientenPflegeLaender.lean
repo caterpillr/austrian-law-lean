@@ -20,7 +20,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- **Frage (Kärnten):** Sie wurden in einem Kärntner Krankenhaus behandelt und sind mit der Behandlung unzufrieden. Ist die Kärntner
 Patientenanwaltschaft für Ihre Beschwerde zuständig?
     **Antwort:** Ja. Die Patientenanwaltschaft nimmt Beschwerden über Krankenanstalten entgegen (§ 1 Abs 1 des Kärntner Patienten- und
-    Pflegeanwaltschaftsgesetzes). Für Behandlungen vor dem 1. September 2025 ist die Antwort offen. -/
+    Pflegeanwaltschaftsgesetzes). Für Beschwerden, die vor dem 1. September 2025 vorgebracht wurden, ist die Antwort offen. -/
 theorem frage_ktn_krankenhaus_beschwerde :
     KrntPPAG.Anwaltschaft.patientenZustaendig ⟨2026, 12, 29⟩ .krankenanstalt = .ja := by
   decide +kernel
@@ -33,8 +33,8 @@ theorem frage_ktn_pflege_krankenhaus :
   decide +kernel
 
 /-- **Frage (Kärnten):** Der Kärntner Pflegeanwalt wird im Jahr 2027 65 Jahre alt. Muss er sein Amt schon am Geburtstag abgeben?
-    **Antwort:** Nein. Die Bestellung endet mit Ablauf des Jahres, in dem er das 65. Lebensjahr vollendet (§ 5 Abs 4 lit c). Am 31. Dezember 2027
-    ist er noch im Amt, am 1. Jänner 2028 nicht mehr. -/
+    **Antwort:** Nein. Die Bestellung endet mit Ablauf des Jahres, in dem er das 65. Lebensjahr vollendet (§ 5 Abs 4 lit c). Durch das Alter ist sie am
+    31. Dezember 2027 noch nicht beendet, am 1. Jänner 2028 schon. -/
 theorem frage_ktn_pflegeanwalt_alter :
     KrntPPAG.Anwaltschaft.pflegeanwaltAltersEnde ⟨2027, 12, 31⟩ ⟨1962, 6, 1⟩ = .nein ∧
       KrntPPAG.Anwaltschaft.pflegeanwaltAltersEnde ⟨2028, 1, 1⟩ ⟨1962, 6, 1⟩ = .ja := by
@@ -52,7 +52,7 @@ Frist keine Auskünfte. Ist das strafbar?
     **Antwort:** Ja, als Verwaltungsübertretung mit einer Geldstrafe bis zu 5 000 Euro (§ 4a Abs 1). Die Strafe befreit nicht von der
     Auskunftspflicht (§ 4a Abs 2). -/
 theorem frage_stmk_ombud_strafe :
-    StmkPPOG.Vertretung.strafbarkeit ⟨2026, 12, 29⟩ .ja .ja .ja = .ja ∧
+    StmkPPOG.Vertretung.strafbarkeit ⟨2026, 12, 29⟩ .ja .nein .ja .ja = .ja ∧
       StmkPPOG.Vertretung.strafrahmenSteht ⟨2026, 12, 29⟩ 500000 = .ja := by
   decide +kernel
 
@@ -63,14 +63,14 @@ theorem frage_stmk_ombud_abberufung :
     StmkPPOG.Vertretung.abberufungWichtigerGrund ⟨2026, 12, 29⟩ .nein .nein .ja .nein = .ja := by
   decide +kernel
 
-/-- **Frage (Wien):** Die Leitung der Wiener Pflege-, Patientinnen- und Patientenanwaltschaft will zurücktreten. Ihre Verzichtserklärung geht am 10. Mai 2027
+/-- **Frage (Wien):** Die Leitung der Wiener Pflege-, Patientinnen- und Patientenanwaltschaft will zurücktreten. Ihre schriftliche Verzichtserklärung geht am 10. Mai 2027
 bei der Landesregierung ein. Ab wann ist die Person nicht mehr im Amt?
     **Antwort:** Ab dem 11. Mai 2027. Der Verzicht wird mit dem Ablauf des Tages des Einlangens wirksam (Art. 1 § 4 Abs 2 Satz 2). -/
 theorem frage_wr_verzicht :
     WrPPAG.Anwaltschaft.verzichtImAmt ⟨2027, 5, 10⟩ ⟨2027, 5, 11⟩ = .nein := by
   decide +kernel
 
-/-- **Frage (Wien):** Muss die Wiener Patientenanwaltschaft ihren Bericht über das Vorjahr bis zum 30. September abgeben?
+/-- **Frage (Wien):** Muss die Wiener Pflege-, Patientinnen- und Patientenanwaltschaft ihren Bericht über das Vorjahr bis zum 30. September abgeben?
     **Antwort:** Ja, spätestens bis 30. September jeden Jahres (Art. 1 § 6). Fällt der 30. September auf einen Samstag oder Sonntag, ist offen,
     ob der folgende Montag noch genügt. -/
 theorem frage_wr_bericht :

@@ -40,11 +40,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Die Lesarten
 
 * **Lesart Fristende:** Ob ein Fristende am Wochenende oder Feiertag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb verschoben wird, sagt das Gesetz für
-  diese Fristen nicht. Gerechnet wird mit beiden Regeln (`Grundlagen.Fristende.endeAvgOderArt5`), dazwischen `offen`.
+  diese Fristen nicht. Gerechnet wird mit beiden Regeln (`Grundlagen.Fristende.endeAvgOderArt5`): Samstag und Sonntag
+  verschieben beide, `offen` ist nur, was zwischen ihnen liegt (etwa Karfreitag).
 * **Lesart Einlangen:** Gerechnet wird mit dem Tag des Einlangens; ob die Tage der Postaufgabe genügen (§ 33 Abs 3 AVG), ist nicht geprüft.
 * **Lesart Beginn:** Die vier Wochen laufen ab dem Tag des Ersuchens, der letzte Tag ist der 28. Tag danach.
-* **Lesart Vorfrist (acht Wochen):** Die Frist läuft rückwärts vom Ablauf der Funktionsdauer und rückt nie auf den nächsten Werktag: bis zum
-  vorangehenden Werktag `ja`, nach dem 56. Tag davor `nein`, dazwischen `offen`.
+* **Lesart Vorfrist (acht Wochen):** Die Frist läuft rückwärts vom Ablauf der Funktionsdauer und rückt nie auf den nächsten Werktag.
+  `ablauf` ist der erste Tag danach. Ob am 56. Tag davor noch acht volle Wochen bleiben, hängt an der Zählweise: bis zum 57. Tag
+  davor `ja`, nach dem 56. `nein`, dazwischen `offen` (ebenso an freien Tagen).
 * **Lesart Frühjahr 2020:** Ob die COVID-19-Gesetze die vierwöchige Vorschlagsfrist hemmten oder unterbrachen, ist nicht geprüft: Für Fristen,
   die in die Zeit vom 22. März bis 30. April 2020 reichen, gibt `ohneVorschlag` statt `ja` nur `offen`.
 * **Lesart Volksschule mit zwei Lehrern:** Abs 1 nennt für Volksschulen ‚mindestens drei Lehrer‘. Für Volksschulen mit weniger Lehrern ordnet
@@ -68,10 +70,12 @@ Rechtssätze zu dessen §§ 2 und 10. Unter diesen Suchen keine Rechtsprechung z
 
 * **§ 3 Abs 5:** Die Vertretung im Verhinderungsfall richtet sich nach ‚den allgemeinen dienstrechtlichen Vorschriften‘.
 * **§ 3 Abs 6 letzter Satz:** Wer den Stellvertreter des Clusterleiters vertritt.
-* **§ 1, § 2 Abs 1, Abs 2 lit a und c, Abs 3, § 4:** Zuständigkeiten ohne eigene Zahl.
+* **§ 1, § 2 Abs 1, Abs 2 lit a und c, Abs 3:** Zuständigkeiten ohne eigene Zahl.
+* **Lesart ständiger Stellvertreter:** Dass Schulen mit ständigem Stellvertreter keinen weiteren brauchen, wird auch auf Volksschulen
+  und andere allgemeinbildende Pflichtschulen angewandt.
 -/
 
--- Modultabelle: § 2 Abs 2 lit b, § 3, § 5, § 6 Abs 3, § 10 Abs 3 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Stellvertretung des Schulleiters, Vorschlagsfristen | `ohneVorschlag_nach_ende`, `cluster_endet`
+-- Modultabelle: § 2 Abs 2 lit b, § 3, § 5, § 6 Abs 3, § 10 Abs 3 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Stellvertretung des Schulleiters, Vorschlagsfristen | `ohneVorschlag_nach_ende`
 
 namespace AustrianLawLean.TirLDHG
 
@@ -229,18 +233,22 @@ example : ohneVorschlag ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ none = .ja :=
 example : ohneVorschlag ⟨2020, 3, 16⟩ ⟨2020, 4, 30⟩ none = .offen ∧ ohneVorschlag ⟨2014, 6, 1⟩ ⟨2026, 1, 1⟩ none = .offen := by decide +kernel
 
 /-- § 6 Abs 3, § 10 Abs 3, § 21 Abs 3: Die Landesregierung hat spätestens acht Wochen vor dem Ablauf der Funktionsdauer um den Vorschlag zu
-    ersuchen. `ablauf` ist der erste Tag nach der Funktionsdauer, `ersuchen` der Tag des Ersuchens. Die Frist ist zurückgerechnet: bis zum
-    vorangehenden Werktag `ja`, nach dem 56. Tag davor `nein`, dazwischen `offen` (`Fristfunktion.rueckwaerts`). Vor dem 1. Jänner 2015
+    ersuchen. `ablauf` ist der erste Tag nach der Funktionsdauer, `ersuchen` der Tag des Ersuchens. Zurückgerechnet: bis zum
+    57. Tag davor `ja`, nach dem 56. Tag davor `nein`, dazwischen `offen` (Zählweise und freie Tage, Kopf; `Fristfunktion.rueckwaerts`). Vor dem 1. Jänner 2015
     `offen`.
     @key 20000562/p6@LTI40046681/abs3/satz2 @key 20000562/p10@LTI40046680/abs3/satz2
     @key 20000562/p21@LTI40056164/abs3/satz1 -/
 def ersuchenRechtzeitig (ablauf ersuchen : Datum) : Wertung :=
   if Datum.lt ersuchen geltungsbeginnGesetz || Datum.lt ablauf geltungsbeginnGesetz then .offen
-  else (Fristende.Fristfunktion.rueckwaerts.ende Fristende.argKalender (ablauf.toTag - 56)).rechtzeitig ersuchen.toTag
+  else
+    let eng := (Fristende.Fristfunktion.rueckwaerts.ende Fristende.argKalender (ablauf.toTag - 57)).rechtzeitig ersuchen.toTag
+    let weit := (Fristende.Fristfunktion.rueckwaerts.ende Fristende.argKalender (ablauf.toTag - 56)).rechtzeitig ersuchen.toTag
+    if eng = .ja then .ja else if weit = .nein then .nein else .offen
 
-/-- Ausgewiesen: Ablauf der Funktionsdauer am 1. Jänner 2024. Der 56. Tag davor ist der 6. November 2023, ein Montag: An ihm rechtzeitig, am
-    Tag danach nicht mehr. -/
-example : ersuchenRechtzeitig ⟨2024, 1, 1⟩ ⟨2023, 11, 6⟩ = .ja ∧ ersuchenRechtzeitig ⟨2024, 1, 1⟩ ⟨2023, 11, 7⟩ = .nein := by
+/-- Ausgewiesen: Ablauf der Funktionsdauer am 1. Jänner 2024. Freitag, 3. November 2023, ist rechtzeitig; am 56. Tag davor, Montag,
+    6. November, ist es `offen`, am Tag danach zu spät. -/
+example : ersuchenRechtzeitig ⟨2024, 1, 1⟩ ⟨2023, 11, 3⟩ = .ja ∧ ersuchenRechtzeitig ⟨2024, 1, 1⟩ ⟨2023, 11, 6⟩ = .offen ∧
+    ersuchenRechtzeitig ⟨2024, 1, 1⟩ ⟨2023, 11, 7⟩ = .nein := by
   decide +kernel
 
 /-- Ausgewiesen: Läuft die Funktionsdauer mit Samstag, 30. Dezember 2023 ab (Ablauf am Sonntag, 31.), ist der 56. Tag davor der Sonntag,
@@ -305,7 +313,7 @@ def stellvertreterEndetClusterbedingt (errichtet am : Datum) : Option Bool :=
   if Datum.lt errichtet geltungsbeginnCluster then none
   else some (Datum.le errichtet am)
 
-/-- Ab der Errichtung endet die Funktion (Abs 6 und 7). -/
+/-- Ausgewiesen (entfaltet die Definition): Ab der Errichtung endet die Funktion (Abs 6 und 7). -/
 theorem cluster_endet (errichtet am : Datum) (h : Datum.lt errichtet geltungsbeginnCluster = false) (h' : Datum.le errichtet am = true) :
     stellvertreterEndetClusterbedingt errichtet am = some true := by
   unfold stellvertreterEndetClusterbedingt

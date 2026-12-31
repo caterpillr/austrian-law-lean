@@ -36,14 +36,14 @@ für § 3 Abs 7, 7. Februar 2009 für § 4a. Die Eingabe der Funktion ist der Ta
   Stelle ist `offen`: der Text zählt die Gruppen auf, ein Umkehrschluss auf `nein` ist nicht gesichert.
 * **Offensichtlich mutwillige Anbringen sind ausgenommen** (§ 2 Abs 1): `aufgabeZustaendig` verneint sie.
 * **Die Frist für Sprechstunden ist eine Vorlaufzeit** (`sprechstundeRechtzeitig`): Ob ein Wochenende oder Feiertag den Tag verschiebt, sagt der
-  Text nicht; die Funktion nimmt keine Verschiebung an (Lesart, offen).
+  Text nicht; die Funktion nimmt keine Verschiebung an (Lesart).
 * **Ein wichtiger Grund ist eine Befugnis, keine Pflicht** (`abberufungWichtigerGrund`): Die Landesregierung „hat das Recht“ abzuberufen;
   `ja` heißt, dass die Abberufung zulässig wäre, nicht dass sie erfolgt. Stehen alle vier Gründe `nein`, bleibt die Antwort `offen`, weil
   die Liste mit „wenn“ beginnt und andere wichtige Gründe nicht ausschließt.
 * **Die Strafe ist eine Obergrenze** (`strafrahmenSteht`): „bis zu 5000 Euro“, also höchstens 500 000 Cent; der Betrag selbst ist nicht
   festgelegt.
 * **Träger mobiler Dienste sind in § 2 Abs 4 nicht genannt** (möglicher Textfehler, offen): § 4a verweist für sie auf die Informationspflicht,
-  § 2 Abs 4 nennt aber nur Krankenanstalten, Pflegeeinrichtungen und Organe. `traeger` muss deshalb sorgfältig gesetzt werden.
+  § 2 Abs 4 nennt aber nur Krankenanstalten, Pflegeeinrichtungen und Organe. Für sie (`mobil`) gibt `strafbarkeit` höchstens `offen`.
 * **Ohne nachweisliche Aufforderung keine Verwaltungsübertretung** (`strafbarkeit`, `beispiel_stmk_ombud_strafe`): Rechtsträger, Betreiber und Träger
   mobiler Dienste müssen trotz Aufforderung mit angemessener Frist die Informationspflicht nach § 2 Abs 4 nicht erfüllt haben. Die Strafe
   befreit nicht von der Pflicht (§ 4a Abs 2), das ist keine Rechenregel.
@@ -113,7 +113,14 @@ def geltung (d : Datum) (s : Stelle) (definiert stationaer : Wertung) : Wertung 
 mutwilliger Anbringen“ (`mutwillig`). Liegt der Geltungsbereich vor und ist das Anbringen nicht mutwillig, ist die Antwort `ja`.
 Stelle: § 2 Abs 1 und § 1. -/
 def aufgabeZustaendig (d : Datum) (s : Stelle) (definiert stationaer mutwillig : Wertung) : Wertung :=
-  Wertung.und (geltung d s definiert stationaer) (Wertung.nicht mutwillig)
+  if Datum.lt d stichtagGeltung then .offen
+  else Wertung.und (geltung d s definiert stationaer) (Wertung.nicht mutwillig)
+
+/-- **Beispiel (Aufgaben):** Ein offensichtlich mutwilliges Anbringen ist ausgenommen; vor dem Stichtag bleibt es `offen`. -/
+example : aufgabeZustaendig ⟨2026, 12, 29⟩ .krankenanstalt .ja .nein .nein = .ja ∧
+    aufgabeZustaendig ⟨2026, 12, 29⟩ .krankenanstalt .ja .nein .ja = .nein ∧
+    aufgabeZustaendig ⟨2019, 3, 20⟩ .krankenanstalt .ja .nein .ja = .offen := by
+  decide +kernel
 
 /-- Frist für die Ankündigung von Sprechstunden in Pflegeeinrichtungen (§ 2 Abs 4a Z 2): „spätestens 14 Tage im Voraus“ bekannt geben.
 Die Ankündigung am Tag `ankuendigung` ist rechtzeitig, wenn der Termin `termin` nicht vor dem Tag `ankuendigung + 14 Tage` liegt.
@@ -135,11 +142,13 @@ def abberufungWichtigerGrund (d : Datum) (wegfall groblich gesundheit strafe : W
 
 /-- Die Strafbarkeit nach § 4a Abs 1: Rechtsträger von Krankenanstalten, Betreiber von Pflegeeinrichtungen oder Träger mobiler Dienste
 (`traeger`) verletzen ihre Informationspflicht nach § 2 Abs 4 (`informationspflichtVerletzt`) trotz einer nachweislichen Aufforderung
-mit angemessener Fristsetzung (`trotzAufforderung`). Alle drei Eingaben müssen `ja` sein. Vor dem Stichtag `offen`.
+mit angemessener Fristsetzung (`trotzAufforderung`). Diese drei Eingaben müssen `ja` sein. Für Träger mobiler Dienste (`mobil`)
+nennt § 2 Abs 4 keine Pflicht; dann ist das Ergebnis höchstens `offen`. Vor dem Stichtag `offen`.
 Stelle: § 4a Abs 1. -/
-def strafbarkeit (d : Datum) (traeger informationspflichtVerletzt trotzAufforderung : Wertung) : Wertung :=
+def strafbarkeit (d : Datum) (traeger mobil informationspflichtVerletzt trotzAufforderung : Wertung) : Wertung :=
   if Datum.lt d stichtagStrafe then .offen
-  else Wertung.und traeger (Wertung.und informationspflichtVerletzt trotzAufforderung)
+  else Wertung.und (Wertung.und traeger (Wertung.und informationspflichtVerletzt trotzAufforderung))
+    (match mobil with | .nein => .ja | _ => .offen)
 
 /-- Höchstbetrag der Geldstrafe nach § 4a Abs 1 („bis zu 5000 Euro“), in Cent. -/
 def hoechststrafeCent : Nat := 500000
@@ -167,20 +176,21 @@ theorem beispiel_abberufung :
 /-- **Beispiel (Strafe):** Ohne nachweisliche Aufforderung gibt es keine Verwaltungsübertretung (`nein`). Mit allen Voraussetzungen ist
 sie gegeben (`ja`). Ein Betrag von 5 000 Euro liegt im Rahmen, 5 000,01 Euro nicht. -/
 theorem beispiel_stmk_ombud_strafe :
-    strafbarkeit ⟨2026, 12, 29⟩ .ja .ja .nein = .nein ∧
-      strafbarkeit ⟨2026, 12, 29⟩ .ja .ja .ja = .ja ∧
+    strafbarkeit ⟨2026, 12, 29⟩ .ja .nein .ja .nein = .nein ∧
+      strafbarkeit ⟨2026, 12, 29⟩ .ja .nein .ja .ja = .ja ∧
+      strafbarkeit ⟨2026, 12, 29⟩ .ja .ja .ja .ja = .offen ∧
       strafrahmenSteht ⟨2026, 12, 29⟩ 500000 = .ja ∧
       strafrahmenSteht ⟨2026, 12, 29⟩ 500001 = .nein := by
   decide +kernel
 
 /-- Eine Verwaltungsübertretung nach § 4a Abs 1 setzt voraus, dass die Aufforderung erfolgt ist: Fehlt sie (`nein`), ist die Strafbarkeit
 verneint, auch wenn Rechtsträger und Pflichtverletzung feststehen. -/
-theorem ohne_aufforderung_keine_strafe (d : Datum) (traeger pflicht : Wertung)
+theorem ohne_aufforderung_keine_strafe (d : Datum) (traeger mobil pflicht : Wertung)
     (hs : Datum.lt d stichtagStrafe = false) :
-    strafbarkeit d traeger pflicht .nein = .nein := by
+    strafbarkeit d traeger mobil pflicht .nein = .nein := by
   unfold strafbarkeit
   simp only [hs, Bool.false_eq_true, ite_false]
-  cases traeger <;> cases pflicht <;> rfl
+  cases traeger <;> cases mobil <;> cases pflicht <;> rfl
 
 /-- **Beispiel (Geltung):** Eine Krankenanstalt ist nach § 1 Abs 1 Z 1 erfasst, ein Tierarzt nicht, ein mobiler Dienst nur, wenn er nicht
 stationär erbracht wird. Vor dem 21. März 2019 bleibt es `offen`. -/

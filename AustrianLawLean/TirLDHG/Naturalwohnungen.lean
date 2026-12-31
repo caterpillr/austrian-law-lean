@@ -38,12 +38,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   andere Gründe sieht der Text keine Entziehung vor (`nichtVorgesehen`); Ausnahmen aus anderem Recht (etwa dem Bescheid selbst) sind nicht
   geprüft.
 * **Lesart Beginn der Räumungsfrist:** Die drei Monate laufen ab dem Tag, an dem die Entziehung wirksam wird (`wirksam`); wann das ist, ist
-  Eingabe. Der Tag nach drei Monaten ist der letzte Tag (Monatsfrist, § 32 AVG, § 902 ABGB). Fällt er auf einen freien Tag, ist offen, ob er
-  verschoben wird: gerechnet wird mit § 33 Abs 2 AVG und Art 5 EuFrÜb, dazwischen `offen`.
+  Eingabe. Der Tag nach drei Monaten ist der letzte Tag (Monatsfrist, § 32 AVG, § 902 ABGB). Dass ein freier letzter Tag verschoben wird, ist eine Lesart (so
+  auch § 903 ABGB); gerechnet wird mit § 33 Abs 2 AVG und Art 5 EuFrÜb. Samstag und Sonntag verschieben beide, `offen` ist nur,
+  was zwischen den beiden Regeln liegt (etwa Karfreitag).
 * **Lesart Grenzen der Frist:** Kürzer als ein Monat darf die Frist nicht werden, länger als ein Jahr nicht. Verkürzt werden darf sie nur bei
   dienstlichem Erfordernis, verlängert nur bei Glaubhaftmachung; dass beide Gründe zugleich vorliegen, regelt der Text nicht.
 * **Lesart Sondertatbestand Abs 8:** Die Bewilligung nach Abs 8 ist eine ‚kann‘-Regel: die Funktion sagt höchstens, dass Abs 8 ihr nicht
   entgegensteht (`offen`), und `nein`, wenn er nicht greift.
+
+* **Lesart Verlängerung:** ‚bis höchstens ein Jahr verlängert‘ wird als Gesamtdauer gelesen. Gemeint sein könnte auch eine
+  Verlängerung um bis zu ein Jahr; deshalb sind 13 bis 15 Monate bei Glaubhaftmachung `offen`, nicht `nein`.
 
 ## Befunde
 
@@ -63,7 +67,7 @@ Rechtssätze zu dessen §§ 2 und 10. Unter diesen Suchen keine Rechtsprechung z
 * **Verlängerung der Räumung nach § 33 Abs 8 (Benützungsbewilligung) in Verbindung mit Abs 6:** nicht verknüpft.
 -/
 
--- Modultabelle: § 33 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Naturalwohnungen, Entziehung, Räumungsfrist | `naturalwohnung_raeumungsfrist_grenzen`, `antrag_geht_vor`
+-- Modultabelle: § 33 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Naturalwohnungen, Entziehung, Räumungsfrist | `naturalwohnung_raeumungsfrist_grenzen`
 
 namespace AustrianLawLean.TirLDHG
 
@@ -110,7 +114,7 @@ def entziehung (g : Entziehgruende) : Entziehung :=
 example : entziehung ⟨false, false, .nein, true, .nein⟩ = .darf ∧ entziehung ⟨false, false, .nein, false, .nein⟩ = .nichtVorgesehen ∧
     entziehung ⟨false, false, .offen, false, .nein⟩ = .offen := by decide
 
-/-- Mit Antrag muss entzogen werden, was auch immer sonst gilt. -/
+/-- Ausgewiesen (entfaltet die Definition): Mit Antrag muss entzogen werden, was auch immer sonst gilt. -/
 theorem antrag_geht_vor (g : Entziehgruende) (h : g.antrag = true) : entziehung g = .muss := by
   unfold entziehung
   simp [h]
@@ -124,13 +128,14 @@ example : entziehung ⟨true, false, .nein, false, .nein⟩ = .muss := antrag_ge
     @key 20000562/p33@LTI40054394/abs6 -/
 def raeumungsfristZulaessig (monate : Nat) (dienstlich glaubhaft : Wertung) : Wertung :=
   if monate == 3 then .ja
-  else if monate < 1 || 12 < monate then .nein
+  else if monate < 1 || 15 < monate then .nein
+  else if 12 < monate then glaubhaft.und .offen
   else if monate < 3 then dienstlich
   else glaubhaft
 
 /-- Ausgewiesen: Ein Monat nur dienstlich, ein Jahr nur glaubhaft, dreizehn Monate und null Monate nie. -/
 example : raeumungsfristZulaessig 1 .ja .nein = .ja ∧ raeumungsfristZulaessig 2 .nein .ja = .nein ∧ raeumungsfristZulaessig 12 .nein .ja = .ja ∧
-    raeumungsfristZulaessig 13 .ja .ja = .nein ∧ raeumungsfristZulaessig 0 .ja .ja = .nein := by decide
+    raeumungsfristZulaessig 13 .ja .ja = .offen ∧ raeumungsfristZulaessig 16 .ja .ja = .nein ∧ raeumungsfristZulaessig 0 .ja .ja = .nein := by decide
 
 /-- Jede zulässige Räumungsfrist liegt zwischen einem und zwölf Monaten, gleich was die Wertungen sagen. -/
 theorem naturalwohnung_raeumungsfrist_grenzen (monate : Nat) (d g : Wertung) (h : raeumungsfristZulaessig monate d g = .ja) : 1 ≤ monate ∧ monate ≤ 12 := by
@@ -142,8 +147,11 @@ theorem naturalwohnung_raeumungsfrist_grenzen (monate : Nat) (d g : Wertung) (h 
   · split at h
     · cases h
     · rename_i hr
-      simp at hr
-      omega
+      split at h
+      · cases g <;> exact absurd h (by decide)
+      · rename_i h12
+        simp at hr
+        omega
 
 /-- Ausgewiesen: Der Satz an der längsten Frist. -/
 example : 1 ≤ 12 ∧ 12 ≤ 12 := naturalwohnung_raeumungsfrist_grenzen 12 .nein .ja (by decide)
