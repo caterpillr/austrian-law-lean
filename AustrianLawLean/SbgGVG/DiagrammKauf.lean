@@ -98,7 +98,7 @@ def erbBaum : Baum Lage Blatt :=
 
 def lfBaum : Baum Lage Blatt :=
   frageSicher "lf" "Land- oder Forstgrund? (auch mit Hofge-\nbäuden oder in den letzten 20 Jahren so\ngenutzt; gewidmetes Bauland nur mit\nHofbauten)" Lage.lf "LSB40029593" (lg `zustimmungspflicht)
-    (frageAusnahme "lffam" "Unter Ehegatten, oder der ganze Hof (ohne\neigenen Betrieb: alle Felder) an Kinder,\nEltern, Großeltern, deren Nachkommen,\nStief- oder Wahlkinder (auch an deren\nEhe- oder eingetr. Partner), oder Wohnrecht\nfür die Person, die übergibt?" Lage.lfFam "LSB40029593" (lg `zustimmungspflicht)
+    (frageAusnahme "lffam" "Unter Ehe- oder eingetr. Partnern, oder der\nganze Hof (ohne Betrieb: alle Felder) an Kinder,\nEltern, Großeltern, deren Nachkommen,\nStief- oder Wahlkinder (auch an deren\nEhe- oder eingetr. Partner), oder Wohnrecht\nfür die Person, die übergibt?" Lage.lfFam "LSB40029593" (lg `zustimmungspflicht)
       (.blatt .lfFrei)
       (frageAusnahme "lfmit" "Zwischen Miteigentümern, kein leistungs-\nfähiger Betrieb, und der Vertrag sagt\ndas ausdrücklich?" Lage.lfAnteil "LSB40029593" (lg `zustimmungspflicht)
         (.blatt .lfFrei)

@@ -36,7 +36,7 @@ In Niederösterreich braucht Land- und Forstgrund eine Genehmigung. Ausländer b
 |---|---|
 | Gemeinsam mit Ehegatten oder eingetragenem Partner | eine Person ist Österreicher oder gleichgestellt |
 | Ehegatten oder eingetragene Partner | mindestens zehn Jahre verheiratet oder verpartnert |
-| Gerade Linie, Geschwister | Adoption mindestens seit mehr als zehn Jahren |
+| Gerade Linie, Geschwister | bei Adoption: seit mehr als zehn Jahren |
 | Aufteilung nach Scheidung | binnen zwei Jahren |
 | Liegenschaftsteilung | nur Eigentum, geringwertige Trennstücke |
 

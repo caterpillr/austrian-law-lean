@@ -85,7 +85,7 @@ def wasBaum : Baum Lage Blatt :=
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich?" Lage.lf "LBG40007697" (lg `genehmigungspflichtFestgestellt)
+  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich und nicht als\nBauland gewidmet?" Lage.lf "LBG40007697" (lg `genehmigungspflichtFestgestellt)
     (frageAusnahme "lffam" "Von nahen Angehörigen (Liste auf der\nSeite)?" Lage.lfFam "LBG40016162" (lg `ausnahmeFestgestellt)
       (.blatt .lfFrei)
       (frageAusnahme "lftrennung" "Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?" Lage.trennung "LBG40016162" (lg `ausnahmeFestgestellt)

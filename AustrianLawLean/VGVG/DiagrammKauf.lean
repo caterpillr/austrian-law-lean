@@ -74,7 +74,7 @@ def auslFrage : Baum Lage Blatt :=
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LVB40037547" (lg `Recht4) (.blatt .person) (.blatt .person)
-    (frageSicher "miete" "Pacht eines Landwirtschaftsbetriebs (oder\nvon Feld in Verordnungsgebiet), Ferien-\nräume über 3 Jahre, oder (Ausländer) mehr\nals Ihr ganzjähriges Zuhause?" Lage.miete "LVB40037547" (lg `genehmigungspflicht4) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
+    (frageSicher "miete" "Pacht eines Landwirtschaftsbetriebs (oder\nvon Feld in Verordnungsgebiet), Ferien-\nräume über 3 Jahre, oder (Ausländer)\netwas anderes als Ihr ganzjähriges\nZuhause oder Ferienräume bis 3 Jahre?" Lage.miete "LVB40037547" (lg `genehmigungspflicht4) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erbfall)
     (.blatt .offen)
 

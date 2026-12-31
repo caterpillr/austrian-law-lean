@@ -73,11 +73,11 @@ def auslFrage : Baum Lage Blatt :=
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LKT40015102" (lg `Art) (.blatt .person) (.blatt .person)
-    (frageSicher "miete" "Pacht von Feld oder Wald: insgesamt über\n2 ha oder mit Hofgebäude? Oder mieten Sie\nals Ausländer über 3 Jahre (Verträge\nzusammengerechnet) oder wie ein\nEigentümer?" Lage.miete "LKT40007467" (la `artPflichtig) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
+    (frageSicher "miete" "Pacht von Feld oder Wald: insgesamt über\n2 ha oder mit Hofgebäude? Oder mieten\noder pachten Sie als Ausländer über\n3 Jahre (Verträge zusammengerechnet)\noder wie ein Eigentümer?" Lage.miete "LKT40007467" (la `artPflichtig) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LKT40015102" (lg `genehmigungspflichtFestgestellt)
+  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich und kein Bauland?\n(Hofgebäude zählen, auch im Dorfgebiet)" Lage.lf "LKT40015102" (lg `genehmigungspflichtFestgestellt)
     (frageAusnahme "lfpaar" "Zwischen Ehegatten oder eingetr. Partnern:\nMiteigentum oder Gütergemeinschaft, oder\nganzer Betrieb (Übergabe, Pacht,\nFruchtgenuss)?" Lage.lfFam "LKT40015102" (ln `familienAusnahme)
       (.blatt .lfFrei)
       (frageAusnahme "lffam" "Kind, Eltern, Enkel, Wahlkind, Geschwister,\nNichte, Neffe: Übergabe oder Pacht des\nganzen Betriebs?" Lage.lfPacht "LKT40015102" (ln `familienAusnahme)

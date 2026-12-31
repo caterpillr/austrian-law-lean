@@ -79,7 +79,7 @@ def erbBaum : Baum Lage Blatt :=
       (.blatt .erbenFrei) (.blatt .erbenAndere)
 
 def lfBaum : Baum Lage Blatt :=
-  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich genutzt (auch bei\nunterbrochener Nutzung)?" Lage.lf "LTI40050725" (lp `genehmigung4)
+  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich genutzt (auch bei\nunterbrochener Nutzung) und kein\nBaugrund (Bauland, Vorbehaltsfläche,\nEntwicklungsbereich)?" Lage.lf "LTI40050725" (lp `genehmigung4)
     (frageAusnahme "lffam" "Gehen ALLE Felder der Person ungeteilt\nals Eigentum oder Pacht an EINE Person:\nPartner (Ehe, eingetragen), Kind, Enkel,\nEltern, Geschwister, Onkel, Neffen,\nSchwiegerkind oder -eltern?" Lage.nahe "LTI40050726" (lp `ausnahme5Fuer)
       (.blatt .lfFrei)
       (frageAusnahme "lfklein" "Höchstens 300 m² oder für die Landwirt-\nschaft ohne Bedeutung, neben Ihrem Grund,\nnoch nie so vergrößert, und nicht\ngegen die örtliche Raumordnung?" Lage.klein "LTI40050726" (lp `ausnahme5Fuer)
