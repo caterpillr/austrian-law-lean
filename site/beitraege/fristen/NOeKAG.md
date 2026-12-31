@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Spital in Niederösterreich: eine Rechnung über den Kostenbeitrag bestreiten und die Entscheidung der Bezirksverwaltungsbehörde beantragen | 2 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Die Behörde kann die Forderung für vollstreckbar erklären | [§ 45a NÖ KAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40034085/LNO40034085.html), [§ 47 NÖ KAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40074779/LNO40074779.html) · [Modell](AustrianLawLean/NOeKAG/Kostenbeitrag.lean) |
