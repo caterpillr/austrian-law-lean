@@ -51,10 +51,10 @@ theorem frage_vbg_zulassung_sechs_jahre :
   decide
 
 open AustrianLawLean.VbgBauprodG.Zulassung in
-/-- **Frage:** Ihre Vorarlberger Zulassung wurde am 28. Februar 2022 erteilt und läuft am Freitag, 27. Februar 2026, ab. Ist Ihr Verlängerungsantrag rechtzeitig, wenn er erst am Samstag, 28. Februar, bei der Behörde ist?
+/-- **Frage:** Ihre Vorarlberger Zulassung wurde am 28. Februar 2022 erteilt und läuft am Freitag, 27. Februar 2026, ab. Ist Ihr Verlängerungsantrag rechtzeitig, wenn Sie ihn erst am Samstag, 28. Februar, persönlich bei der Behörde abgeben?
 **Antwort:** Nein. Der Antrag muss vor Ablauf gestellt werden, und der letzte Tag war der Freitag (§ 14 Abs 4 Vorarlberger Bauproduktegesetz). -/
 theorem frage_vbg_verlaengerung :
-    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ = some .nein := by
+    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ none = some .nein := by
   decide +kernel
 
 open AustrianLawLean.WrBauprodG.Zulassung in
@@ -68,14 +68,14 @@ open AustrianLawLean.WrBauprodG.Zulassung in
 /-- **Frage:** Sie vertreten einen Hersteller und haben Ihren Geschäftssitz außerhalb des Europäischen Wirtschaftsraums. Können Sie in Wien für ihn eine Bautechnische Zulassung beantragen?
 **Antwort:** Nein. Die Vertretung braucht einen Geschäftssitz in einem Mitgliedstaat des EWR (§ 14 Abs 1 Wiener Bauproduktegesetz 2013). -/
 theorem frage_wr_zulassung_vertreter :
-    antragVoraussetzungen ⟨2026, 3, 1⟩ false false .ja .nein .nein = .nichtErfuellt := by
+    antragVoraussetzungen ⟨2026, 3, 1⟩ false false true false .ja .nein .nein = .nichtErfuellt := by
   decide
 
 open AustrianLawLean.BgldBauprodG.Zulassung in
 /-- **Frage:** Sie führen aus einem anderen EU-Staat ein rechtmäßig hergestelltes Bauprodukt ein, das von der Baustoffliste ÖA wesentlich abweicht und keine Zulassung hat; akkreditierte Stellen bestätigen gleichwertige Normen, und das Bauwerk erfüllt damit die wesentlichen Anforderungen. Kann es im Burgenland registriert werden?
 **Antwort:** Ja, wenn die Baustoffliste ÖA für dieses Produkt eine Registrierung vorsieht; dann braucht es keine Bautechnische Zulassung (§ 8 Abs 2 und 5 Burgenländisches Bauprodukte- und Marktüberwachungsgesetz 2016). -/
 theorem frage_bgld_eu_ware :
-    registrierungEuWare ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt := by
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt := by
   decide
 
 open AustrianLawLean.NOeBauprodG.Zulassung in

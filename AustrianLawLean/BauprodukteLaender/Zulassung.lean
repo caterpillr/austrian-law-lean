@@ -106,7 +106,8 @@ def oeA (r : Zeichenregel) (p : Produkt) : Pruefung :=
 structure Harmonisiert where
   /-- Trägt die CE-Kennzeichnung. -/
   ce : Bool
-  /-- Die erklärten Leistungen entsprechen den Anforderungen der Baustoffliste ÖE. -/
+  /-- Die erklärten Leistungen genügen der Baustoffliste ÖE im Sinn der jeweiligen Bestimmung: je nach Land und Regel
+      „nicht widersprechen“ (Bereitstellung) oder „entsprechen“ (Verwendung; Wien auch Bereitstellung). -/
   leistung : Wertung
   /-- Für das Produkt liegt eine Bautechnische Zulassung vor. -/
   zulassung : Bool
@@ -164,17 +165,21 @@ def unterlagen (mangelhaft : Bool) (nichtErgaenzt fristAngemessen : Wertung) : P
 def befristung (beginn ende : Datum) : Option Bool :=
   if Datum.lt ende beginn then none else some (Datum.le ende (Datum.plusJahre beginn 5))
 
-/-- Der Verlängerungsantrag muss vor Ablauf bei der Behörde sein; der letzte Tag genügt, ein freier letzter Tag rückt auf
-    den nächsten Werktag. Bei Berührung des Frühjahrs 2020 ist eine sonst verspätete Einbringung `offen`. -/
-def antragRechtzeitig (erteilt ablauf tag : Datum) : Wertung :=
-  AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfrist erteilt ablauf tag
+/-- Bereitstellung eines Produkts der Baustoffliste ÖA, wo die Marktregel kein Einbauzeichen nennt, eine
+    Strafbestimmung aber die Bereitstellung ohne Zeichen erfasst (`strafbar`): Ohne Zeichen ist ein sonst erfülltes Ergebnis
+    `offen`. -/
+def marktOhneZeichen (strafbar : Bool) (p : Produkt) : Pruefung :=
+  if strafbar && !p.zeichen && (oeA .keines p == .erfuellt) then .offen else oeA .keines p
 
-/-- Gilt die Zulassung am Tag `tag`? Bis zum Ablauf ja. Danach nein; ist ein rechtzeitiger Verlängerungsantrag noch nicht
-    erledigt (`antragHaengt`), sagt das Gesetz dazu nichts (`offen`). -/
-def zulassungGilt (erteilt ablauf tag : Datum) (antragHaengt : Bool) : Wertung :=
-  if Datum.lt tag erteilt then .nein
-  else if Datum.le tag ablauf then .ja
-  else if antragHaengt then .offen else .nein
+/-- Der Verlängerungsantrag muss vor Ablauf bei der Behörde sein; der letzte Tag genügt, ein freier letzter Tag rückt auf
+    den nächsten Werktag. Bei Berührung des Frühjahrs 2020 ist eine sonst verspätete Einbringung `offen`. `tag` ist der Tag
+    des Einlangens, `postAufgabe` der Tag der Übergabe an die Post: Ob die Tage des Postlaufs nicht zählen (§ 33 Abs 3 AVG),
+    hängt davon ab, ob die Frist verfahrensrechtlich ist; war die Aufgabe rechtzeitig, ist ein spätes Einlangen `offen`. -/
+def antragRechtzeitig (erteilt ablauf tag : Datum) (postAufgabe : Option Datum) : Wertung :=
+  match AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfrist erteilt ablauf tag, postAufgabe with
+  | .nein, some auf =>
+    if AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfrist erteilt ablauf auf = .nein then .nein else .offen
+  | w, _ => w
 
 /-! ## Sätze -/
 
@@ -221,19 +226,13 @@ theorem bp_schalttag :
     befristung ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = some true ∧ befristung ⟨2028, 2, 29⟩ ⟨2033, 3, 1⟩ = some false := by
   decide
 
-/-- Nach dem Ablauf gilt die Zulassung nur dann nicht sicher nicht, wenn ein Verlängerungsantrag hängt. -/
-theorem bp_nach_ablauf (erteilt ablauf tag : Datum) (h1 : Datum.lt tag erteilt = false)
-    (h2 : Datum.le tag ablauf = false) :
-    zulassungGilt erteilt ablauf tag false = .nein ∧ zulassungGilt erteilt ablauf tag true = .offen := by
-  simp [zulassungGilt, h1, h2]
-
 /-- Verlängerungsantrag zu einer Zulassung mit Ablauf Freitag, 27. Februar 2026: an diesem Tag rechtzeitig, am Samstag
     nicht. Läuft sie am Sonntag, 1. März 2026, ab, reicht der Montag, der Dienstag ist zu spät. -/
 theorem bp_antrag_grenze :
-    antragRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ = .ja ∧
-    antragRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ = .nein ∧
-    antragRechtzeitig ⟨2022, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .ja ∧
-    antragRechtzeitig ⟨2022, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ = .nein := by
+    antragRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ none = .ja ∧
+    antragRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ none = .nein ∧
+    antragRechtzeitig ⟨2022, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ none = .ja ∧
+    antragRechtzeitig ⟨2022, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ none = .nein := by
   decide +kernel
 
 /-- Beispiele zu den übrigen Bausteinen: jedes Ergebnis kommt vor. -/
@@ -266,7 +265,9 @@ example : oeA .keines ⟨true, .ja, false, true⟩ = .erfuellt :=
 
 example : Monoton (fun w : Wertung => oeA .stets ⟨true, w, false, true⟩) := bp_oeA_monoton _ _ _ _
 
-example : zulassungGilt ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true = .offen :=
-  (bp_nach_ablauf _ _ _ (by decide) (by decide)).2
+example : marktOhneZeichen true ⟨true, .ja, false, false⟩ = .offen ∧ marktOhneZeichen false ⟨true, .ja, false, false⟩ = .erfuellt ∧
+    marktOhneZeichen true ⟨true, .nein, false, false⟩ = .nichtErfuellt ∧
+    antragRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 3, 3⟩ (some ⟨2026, 2, 27⟩) = .offen := by
+  decide +kernel
 
 end AustrianLawLean.BauprodukteLaender.Zulassung

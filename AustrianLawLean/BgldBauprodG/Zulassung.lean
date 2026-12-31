@@ -29,13 +29,19 @@ Burgenland fügt das Einbauzeichen in § 6 an den Fall der Bautechnischen Zulass
 Baustoffliste ÖA entspricht und kein Zeichen trägt, ist `offen`, ob es verwendet werden darf; die Steiermark verlangt das
 Zeichen dort für beide Fälle (`bgld_ohne_zeichen_offen`).
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 2a Abs 2 nennt für die Bereitstellung kein Einbauzeichen, § 26 Abs 1 Z 5 bestraft die Bereitstellung ohne das erforderliche Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
+
 ## Nicht modelliert
 
 * Die Baustofflisten ÖA und ÖE selbst (Verordnungen des Österreichischen Instituts für Bautechnik): ob ein Produkt dort
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den
   Eingaben `zulassung` und `vorgesehen`.
-* Zusätzliche Anforderungen an bestimmte Produkte, die neben den hier modellierten Regeln gelten: Baustoffe mit Gammastrahlung (§ 17) und Produkte in Berührung mit Trinkwasser (§ 17a).
+* Zusätzliche Anforderungen an bestimmte Produkte, die neben den hier modellierten Regeln gelten: Baustoffe mit Gammastrahlung (§ 17 Abs 1 und 2; § 17 Abs 3 bis 5 wiederholen § 2a) und Produkte in Berührung mit Trinkwasser (§ 17a).
 * Ökodesign (Konformitätsbewertung, CE-Kennzeichnung), Marktüberwachung, Kosten, Behörden und Verfahrensvorschriften.
 * Inhalt und Unterlagen der Zulassung, Vorschreibungen, Veröffentlichung der Liste.
 -/
@@ -77,13 +83,14 @@ def verwendungAb : Datum := ⟨2016, 11, 8⟩
 def verwendungOeA (stichtag : Datum) (p : Produkt) : Pruefung :=
   seit verwendungAb stichtag (if p.serie then oeA .beimRegelwerkUnklar p else .nichtGeregelt)
 
-/-- § 2a: Bereitstellung eines Produkts der Baustoffliste ÖA auf dem Markt.
+/-- § 2a: Bereitstellung eines Produkts der Baustoffliste ÖA auf dem Markt. Ohne Einbauzeichen ist ein sonst entsprechendes Serienprodukt `offen`, weil § 26 Abs 1 Z 5 die Bereitstellung ohne das als Nachweis
+    der Verwendbarkeit erforderliche Zeichen bestraft.
 
 @key 20001084/p2a/abs2
 @key 20001084/p2a/abs3
 @nicht-modelliert 20001084/p2a/abs4: Verhältnis zur Verordnung (EU) Nr. 305/2011 -/
 def bereitstellungOeA (stichtag : Datum) (p : Produkt) : Pruefung :=
-  seit bereitstellungAb stichtag (oeA .keines p)
+  seit bereitstellungAb stichtag (marktOhneZeichen p.serie p)
 
 /-- § 2a: Bereitstellung eines harmonisierten Produkts (Baustoffliste ÖE).
 
@@ -103,16 +110,21 @@ def verwendungOeE (stichtag : Datum) (p : Harmonisiert) : Pruefung :=
 def sonstigeVerwendung (stichtag : Datum) (inListe zulassung : Bool) (baurecht : Wertung) : Pruefung :=
   seit sonstigeAb stichtag (sonstige inListe zulassung baurecht)
 
-/-- § 11: Darf das Einbauzeichen angebracht werden? `registriert`: Für das Produkt liegt eine Registrierung vor.
+/-- § 11: Darf das Einbauzeichen angebracht werden? `registriert`: Für das Produkt liegt eine Registrierung vor. `serie`: in Serie oder
+    serienähnlich hergestellt (sonst `nichtGeregelt`).
 
 @key 20001084/p11/abs1
 @nicht-modelliert 20001084/p11/abs2: widerlegbare Vermutung der Verwendbarkeit
 @nicht-modelliert 20001084/p11/abs3: Muster der Anlage -/
-def zeichenAnbringen (stichtag : Datum) (registriert : Bool) (entsprichtGesetz : Wertung) : Pruefung :=
-  seit zeichenAb stichtag (anbringen false registriert entsprichtGesetz)
+def zeichenAnbringen (stichtag : Datum) (serie registriert : Bool) (entsprichtGesetz : Wertung) : Pruefung :=
+  seit zeichenAb stichtag (if serie then anbringen false registriert entsprichtGesetz else .nichtGeregelt)
 
-/-- §§ 8 und 9: Liegen die Voraussetzungen der Registrierung vor? `vorgesehen`: Die Baustoffliste ÖA sieht für das
-    Produkt eine Registrierung vor.
+/-- §§ 8 und 9: Liegen die Voraussetzungen der Registrierung vor? `vorgesehen`: Die Baustoffliste ÖA sieht für das Produkt
+    eine Registrierung vor. Nur für Serienprodukte. § 8 Abs 5: Eine in einem anderen Mitgliedstaat oder in der Türkei
+    rechtmäßig hergestellte und/oder in Verkehr gebrachte oder in einem EFTA-Staat des EWR rechtmäßig hergestellte Ware
+    (`rechtmaessigAusEuTuerkeiEfta`), die mehr als unwesentlich abweicht, wird auch ohne Zulassung registriert, wenn
+    gleichwertige Prüfzeugnisse (Z 1) und die Anforderungen an die baulichen Anlagen (Z 2) vorliegen; die Vorsehung in der
+    Baustoffliste bleibt nötig (§ 8 Abs 2, Lesart).
 
 @key 20001084/p8/abs2
 @key 20001084/p8/abs1
@@ -120,26 +132,34 @@ def zeichenAnbringen (stichtag : Datum) (registriert : Bool) (entsprichtGesetz :
 @nicht-modelliert 20001084/p8/abs4: Anerkennung anderer Länder (in den Eingaben)
 @nicht-modelliert 20001084/p9/abs1: Prüfung durch die Registrierungsstelle
 @key 20001084/p9/abs2
-@key 20001084/p9/abs3
-@nicht-modelliert 20001084/p9/abs4: formlose Mitteilung und Bescheid auf Verlangen -/
-def registrierungVoraussetzungen (stichtag : Datum) (vorgesehen : Bool) (p : Produkt) : Pruefung :=
-  seit registrierungAb stichtag (registrierung vorgesehen p)
+@nicht-modelliert 20001084/p9/abs4: formlose Mitteilung und Bescheid auf Verlangen
+@key 20001084/p8/abs5
+@key 20001084/p9/abs3 -/
+def registrierungVoraussetzungen (stichtag : Datum) (vorgesehen rechtmaessigAusEuTuerkeiEfta : Bool) (p : Produkt)
+    (gleichwertigBestaetigt anforderungenErfuellt : Wertung) : Pruefung :=
+  seit registrierungAb stichtag
+    (if !p.serie then .nichtGeregelt
+    else if vorgesehen then
+      ausWertung (Wertung.oder (grundlage p)
+        (Wertung.und (Wertung.ofBool rechtmaessigAusEuTuerkeiEfta) (Wertung.und gleichwertigBestaetigt anforderungenErfuellt)))
+    else .nichtErfuellt)
 
 /-- § 15 Abs 4: Höchstens fünf Jahre, ab Erteilung (`beginn`) bzw. ab dem bisherigen Ablauf. `none` vor der
     gelesenen Fassung oder bei einem Ende vor dem Beginn. Abs 1 (wer in welchen Fällen beantragen kann) und Abs 3
     (Zurückweisung) rechnet `antragVoraussetzungen`.
 
-@key 20001084/p15/abs1
-@key 20001084/p15/abs3
-@nicht-modelliert 20001084/p15/abs4/satz1-3: Entscheidung mit Bescheid, Erteilung bei Vorliegen der Voraussetzungen für die Verwendung (ohne eigene Maßstäbe) und Vorschreibungen
-@key 20001084/p15/abs4/satz4
-@nicht-modelliert 20001084/p15/abs5: Inhalte, die die Zulassung enthalten muss
-@nicht-modelliert 20001084/p15/abs6: Rechte Dritter bleiben unberührt
-@nicht-modelliert 20001084/p15/abs7: Anerkennung von Zulassungen anderer Länder (in der Eingabe `zulassung`) -/
+@key 20001084/p15/abs4/satz4 -/
 def zulassungBefristung (beginn ende : Datum) : Option Bool :=
   if Datum.lt beginn zulassungAb then none else befristung beginn ende
 
-/-- § 15 Abs 1 und 3: der Antrag auf eine Bautechnische Zulassung. -/
+/-- § 15 Abs 1 und 3: der Antrag auf eine Bautechnische Zulassung.
+
+@key 20001084/p15/abs1
+@key 20001084/p15/abs3
+@nicht-modelliert 20001084/p15/abs4/satz1-3: Entscheidung mit Bescheid, Erteilung bei Vorliegen der Voraussetzungen für die Verwendung (ohne eigene Maßstäbe) und Vorschreibungen
+@nicht-modelliert 20001084/p15/abs5: Inhalte, die die Zulassung enthalten muss
+@nicht-modelliert 20001084/p15/abs6: Rechte Dritter bleiben unberührt
+@nicht-modelliert 20001084/p15/abs7: Anerkennung von Zulassungen anderer Länder (in der Eingabe `zulassung`) -/
 def antragVoraussetzungen (stichtag : Datum) (istHersteller sitzEwr : Bool) (einFall keineAuswirkung keineNotwendigkeit : Wertung) :
     Pruefung :=
   seit zulassungAb stichtag
@@ -148,12 +168,12 @@ def antragVoraussetzungen (stichtag : Datum) (istHersteller sitzEwr : Bool) (ein
      | .nichtErfuellt => .nichtErfuellt
      | _ => if zulassungsantrag einFall keineAuswirkung keineNotwendigkeit = .nichtErfuellt then .nichtErfuellt else .offen)
 
-/-- § 15 Abs 4: Ist der Antrag auf Verlängerung am Tag `tag` noch vor Ablauf gestellt? Ein freier letzter Tag
+/-- § 15 Abs 4: Ist der Antrag auf Verlängerung, der am Tag `tag` einlangt, noch vor Ablauf gestellt? `postAufgabe`: Tag der Übergabe an die Post. Ein freier letzter Tag
     rückt auf den nächsten Werktag (Lesart im gemeinsamen Modul). `none` vor der gelesenen Fassung.
 
 @key 20001084/p15/abs4/satz5 -/
-def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) : Option Wertung :=
-  if Datum.lt tag zulassungAb then none else some (antragRechtzeitig erteilt ablauf tag)
+def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) (postAufgabe : Option Datum) : Option Wertung :=
+  if Datum.lt tag zulassungAb then none else some (antragRechtzeitig erteilt ablauf tag postAufgabe)
 
 /-- § 15 Abs 2: Zurückweisung wegen unvollständiger oder mangelhafter Unterlagen.
 
@@ -164,8 +184,8 @@ def unterlagenPruefung (stichtag : Datum) (mangelhaft : Bool) (nichtErgaenzt fri
 /-! ## Sätze und Beispiele -/
 
 /-- Verlängerungsantrag zum Ablauf Freitag, 27. Februar 2026: an diesem Tag rechtzeitig, am Samstag nicht. -/
-example : verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ = some .ja ∧
-    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ = some .nein := by
+example : verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ none = some .ja ∧
+    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ none = some .nein := by
   decide +kernel
 
 example : unterlagenPruefung ⟨2026, 3, 1⟩ true .ja .ja = .nichtErfuellt ∧
@@ -196,20 +216,13 @@ example :
     verwendungOeE ⟨2026, 3, 1⟩ ⟨false, .ja, false⟩ = .nichtErfuellt ∧
     verwendungOeE ⟨2026, 3, 1⟩ ⟨true, .offen, false⟩ = .offen ∧
     sonstigeVerwendung ⟨2026, 3, 1⟩ false false .nein = .nichtErfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ false .ja = .nichtErfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ true .ja = .erfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ true .nein = .offen ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true false .ja = .nichtErfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true true .ja = .erfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true true .nein = .offen ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true true .ja .nein .nein = .erfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ false false .ja .nein .nein = .nichtErfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true false .ja .nein .nein = .offen ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true true .ja .ja .nein = .nichtErfuellt := by
-  decide
-
-example :
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .ja, false, false⟩ = .erfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .nein, false, false⟩ = .nichtErfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .nein, true, false⟩ = .erfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false ⟨true, .ja, true, false⟩ = .nichtErfuellt := by
   decide
 
 /-- Ohne Einbauzeichen ist im Burgenland für ein der Baustoffliste entsprechendes Produkt offen, was in der Steiermark
@@ -220,27 +233,14 @@ theorem bgld_ohne_zeichen_offen :
     verwendungOeA ⟨2026, 3, 1⟩ ⟨true, .nein, true, false⟩ = .nichtErfuellt := by
   decide
 
-/-- § 8 Abs 5: Eine in der EU, der Türkei oder einem EFTA-Staat des EWR rechtmäßig hergestellte Ware, die mehr als
-    unwesentlich abweicht, wird auch ohne Zulassung registriert, wenn gleichwertige Prüfzeugnisse (Z 1) und die
-    Anforderungen an die Anlagen (Z 2) vorliegen; die Vorsehung in der Baustoffliste bleibt nötig (§ 8 Abs 2, Lesart).
-
-@key 20001084/p8/abs5
-@key 20001084/p9/abs3 -/
-def registrierungEuWare (stichtag : Datum) (vorgesehen rechtmaessigHergestellt : Bool) (p : Produkt)
-    (gleichwertigBestaetigt anforderungenErfuellt : Wertung) : Pruefung :=
-  seit registrierungAb stichtag
-    (if vorgesehen then
-      ausWertung (Wertung.oder (grundlage p)
-        (Wertung.und (Wertung.ofBool rechtmaessigHergestellt) (Wertung.und gleichwertigBestaetigt anforderungenErfuellt)))
-    else .nichtErfuellt)
-
-/-- Ohne EU-Herkunft führt kein Prüfzeugnis zur Registrierung eines wesentlich abweichenden Produkts ohne Zulassung,
-    mit EU-Herkunft schon. -/
+/-- Ohne die Herkunft des § 8 Abs 5 führt kein Prüfzeugnis zur Registrierung eines wesentlich abweichenden Produkts ohne
+    Zulassung, mit ihr schon. -/
 theorem bgld_eu_ware :
-    registrierungEuWare ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt ∧
-    registrierungEuWare ⟨2026, 3, 1⟩ true false ⟨true, .nein, false, false⟩ .ja .ja = .nichtErfuellt ∧
-    registrierungEuWare ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .offen .ja = .offen ∧
-    registrierungEuWare ⟨2026, 3, 1⟩ false true ⟨true, .ja, true, false⟩ .ja .ja = .nichtErfuellt := by
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true false ⟨true, .nein, false, false⟩ .ja .ja = .nichtErfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .offen .ja = .offen ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false true ⟨true, .ja, true, false⟩ .ja .ja = .nichtErfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨false, .ja, false, false⟩ .ja .ja = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.BgldBauprodG.Zulassung

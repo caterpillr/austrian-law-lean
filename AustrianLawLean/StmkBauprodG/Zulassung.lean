@@ -24,8 +24,14 @@ Frühere Fassungen sind nicht gelesen.
 
 ## Befunde
 
-Die Steiermark verlangt das Einbauzeichen für die Verwendung, nicht für die Bereitstellung eines Produkts der
-Baustoffliste ÖA (`stmk_markt_ohne_zeichen`). Nur ihr Gesetz nennt eine Entscheidungsfrist für die Registrierung.
+In der Steiermark fehlt ohne Einbauzeichen die Voraussetzung der Verwendung, bei der Bereitstellung ist wegen der
+Strafbestimmung offen (`stmk_markt_ohne_zeichen`). Nur ihr Gesetz nennt eine Entscheidungsfrist für die Registrierung.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 3 Abs 1 nennt für die Bereitstellung kein Einbauzeichen, § 23 Abs 1 Z 2 bestraft die Bereitstellung ohne das erforderliche Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
 
 ## Nicht modelliert
 
@@ -75,12 +81,13 @@ def verwendungAb : Datum := ⟨2023, 7, 15⟩
 def verwendungOeA (stichtag : Datum) (p : Produkt) : Pruefung :=
   seit verwendungAb stichtag (if p.serie then oeA .stets p else .nichtGeregelt)
 
-/-- § 3: Bereitstellung eines Produkts der Baustoffliste ÖA auf dem Markt.
+/-- § 3: Bereitstellung eines Produkts der Baustoffliste ÖA auf dem Markt. Ohne Einbauzeichen ist ein sonst entsprechendes Serienprodukt `offen`, weil § 23 Abs 1 Z 2 die Bereitstellung ohne das als Nachweis der
+    Verwendbarkeit erforderliche Zeichen bestraft.
 
 @key 20000036/p3/abs1
 @key 20000036/p3/abs3 -/
 def bereitstellungOeA (stichtag : Datum) (p : Produkt) : Pruefung :=
-  seit bereitstellungAb stichtag (oeA .keines p)
+  seit bereitstellungAb stichtag (marktOhneZeichen p.serie p)
 
 /-- § 3: Bereitstellung eines harmonisierten Produkts (Baustoffliste ÖE).
 
@@ -100,17 +107,18 @@ def verwendungOeE (stichtag : Datum) (p : Harmonisiert) : Pruefung :=
 def sonstigeVerwendung (stichtag : Datum) (inListe zulassung : Bool) (baurecht : Wertung) : Pruefung :=
   seit sonstigeAb stichtag (sonstige inListe zulassung baurecht)
 
-/-- § 9: Darf das Einbauzeichen angebracht werden? `registriert`: Für das Produkt liegt eine Registrierung vor.
+/-- § 9: Darf das Einbauzeichen angebracht werden? `registriert`: Für das Produkt liegt eine Registrierung vor. `serie`: in Serie oder
+    serienähnlich hergestellt (sonst `nichtGeregelt`).
 
 @key 20000036/p9/abs1
 @nicht-modelliert 20000036/p9/abs2: widerlegbare Vermutung der Verwendbarkeit
 @nicht-modelliert 20000036/p9/abs3: Muster der Anlage
 @key 20000036/p9/abs4 -/
-def zeichenAnbringen (stichtag : Datum) (registriert : Bool) (entsprichtGesetz : Wertung) : Pruefung :=
-  seit zeichenAb stichtag (anbringen true registriert entsprichtGesetz)
+def zeichenAnbringen (stichtag : Datum) (serie registriert : Bool) (entsprichtGesetz : Wertung) : Pruefung :=
+  seit zeichenAb stichtag (if serie then anbringen true registriert entsprichtGesetz else .nichtGeregelt)
 
 /-- §§ 7 und 8: Liegen die Voraussetzungen der Registrierung vor? `vorgesehen`: Die Baustoffliste ÖA sieht für das
-    Produkt eine Registrierung vor.
+    Produkt eine Registrierung vor. Nur für Serienprodukte.
 
 @key 20000036/p7/abs2
 @key 20000036/p7/abs1
@@ -119,25 +127,26 @@ def zeichenAnbringen (stichtag : Datum) (registriert : Bool) (entsprichtGesetz :
 @key 20000036/p8/abs2
 @nicht-modelliert 20000036/p8/abs3: formlose Mitteilung und Bescheid auf Verlangen -/
 def registrierungVoraussetzungen (stichtag : Datum) (vorgesehen : Bool) (p : Produkt) : Pruefung :=
-  seit registrierungAb stichtag (registrierung vorgesehen p)
+  seit registrierungAb stichtag (if p.serie then registrierung vorgesehen p else .nichtGeregelt)
 
 /-- § 12 Abs 4: Höchstens fünf Jahre, ab Erteilung (`beginn`) bzw. ab dem bisherigen Ablauf. `none` vor der
     gelesenen Fassung oder bei einem Ende vor dem Beginn. Abs 1 (wer in welchen Fällen beantragen kann) und Abs 3
     (Zurückweisung) rechnet `antragVoraussetzungen`.
 
+@key 20000036/p12/abs4/satz4 -/
+def zulassungBefristung (beginn ende : Datum) : Option Bool :=
+  if Datum.lt beginn zulassungAb then none else befristung beginn ende
+
+/-- § 12 Abs 1 und 3: der Antrag auf eine Bautechnische Zulassung.
+
 @key 20000036/p12/abs1
 @nicht-modelliert 20000036/p12/abs2: Anschluss der Unterlagen und Vorlage von Probestücken; das Gesetz nennt hier keine Rechtsfolge
 @key 20000036/p12/abs3
 @nicht-modelliert 20000036/p12/abs4/satz1-3: Entscheidung mit Bescheid, Erteilung bei Vorliegen der Voraussetzungen für die Verwendung (ohne eigene Maßstäbe) und Vorschreibungen
-@key 20000036/p12/abs4/satz4
 @nicht-modelliert 20000036/p12/abs5: Inhalte, die die Zulassung enthalten muss
 @nicht-modelliert 20000036/p12/abs6: Rechte Dritter bleiben unberührt
 @nicht-modelliert 20000036/p12/abs7: Veröffentlichung einer Liste durch die Behörde
 @nicht-modelliert 20000036/p12/abs8: Anerkennung von Zulassungen anderer Länder (in der Eingabe `zulassung`) -/
-def zulassungBefristung (beginn ende : Datum) : Option Bool :=
-  if Datum.lt beginn zulassungAb then none else befristung beginn ende
-
-/-- § 12 Abs 1 und 3: der Antrag auf eine Bautechnische Zulassung. -/
 def antragVoraussetzungen (stichtag : Datum) (istHersteller sitzEwr : Bool) (einFall keineAuswirkung keineNotwendigkeit : Wertung) :
     Pruefung :=
   seit zulassungAb stichtag
@@ -146,12 +155,12 @@ def antragVoraussetzungen (stichtag : Datum) (istHersteller sitzEwr : Bool) (ein
      | .nichtErfuellt => .nichtErfuellt
      | _ => if zulassungsantrag einFall keineAuswirkung keineNotwendigkeit = .nichtErfuellt then .nichtErfuellt else .offen)
 
-/-- § 12 Abs 4: Ist der Antrag auf Verlängerung am Tag `tag` noch vor Ablauf gestellt? Ein freier letzter Tag
+/-- § 12 Abs 4: Ist der Antrag auf Verlängerung, der am Tag `tag` einlangt, noch vor Ablauf gestellt? `postAufgabe`: Tag der Übergabe an die Post. Ein freier letzter Tag
     rückt auf den nächsten Werktag (Lesart im gemeinsamen Modul). `none` vor der gelesenen Fassung.
 
 @key 20000036/p12/abs4/satz5 -/
-def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) : Option Wertung :=
-  if Datum.lt tag zulassungAb then none else some (antragRechtzeitig erteilt ablauf tag)
+def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) (postAufgabe : Option Datum) : Option Wertung :=
+  if Datum.lt tag zulassungAb then none else some (antragRechtzeitig erteilt ablauf tag postAufgabe)
 
 /-- § 24 Abs 2: Österreichische technische Zulassungen und Übereinstimmungszeugnisse, die bei Inkrafttreten des Gesetzes
     (24. 8. 2013) erteilt waren, gelten bis zum Ablauf ihrer Geltungsdauer weiter.
@@ -165,8 +174,8 @@ def altzulassungGilt (erteilt ablauf tag : Datum) : Pruefung :=
 /-! ## Sätze und Beispiele -/
 
 /-- Verlängerungsantrag zum Ablauf Freitag, 27. Februar 2026: an diesem Tag rechtzeitig, am Samstag nicht. -/
-example : verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ = some .ja ∧
-    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ = some .nein := by
+example : verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ none = some .ja ∧
+    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ none = some .nein := by
   decide +kernel
 
 /-- Am Tag vor Beginn der gelesenen Fassungen sagt das Modell nichts, ab dem Beginn antwortet es. -/
@@ -193,9 +202,9 @@ example :
     verwendungOeE ⟨2026, 3, 1⟩ ⟨false, .ja, false⟩ = .nichtErfuellt ∧
     verwendungOeE ⟨2026, 3, 1⟩ ⟨true, .offen, false⟩ = .offen ∧
     sonstigeVerwendung ⟨2026, 3, 1⟩ false false .nein = .nichtErfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ false .ja = .nichtErfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ true .ja = .erfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ true .nein = .nichtErfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true false .ja = .nichtErfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true true .ja = .erfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true true .nein = .nichtErfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true true .ja .nein .nein = .erfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ false false .ja .nein .nein = .nichtErfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true false .ja .nein .nein = .offen ∧
@@ -206,7 +215,8 @@ example :
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .ja, false, false⟩ = .erfuellt ∧
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .nein, false, false⟩ = .nichtErfuellt ∧
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .nein, true, false⟩ = .erfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false ⟨true, .ja, true, false⟩ = .nichtErfuellt := by
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false ⟨true, .ja, true, false⟩ = .nichtErfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨false, .ja, false, false⟩ = .nichtGeregelt := by
   decide
 
 /-- Altzulassung mit Ablauf am 30. Juni 2016: an diesem Tag gültig, am Tag danach nicht; eine nach Inkrafttreten erteilte
@@ -218,7 +228,7 @@ theorem stmk_altzulassung_grenze :
   decide
 
 /-- § 8 Abs 4: Über den Registrierungsantrag ist spätestens zwei Monate nach Einlangen der mängelfreien Unterlagen zu
-    entscheiden. `some .ja`: Die Frist läuft am Tag `tag` noch. `none` vor der gelesenen Fassung.
+    entscheiden. `some .ja`: Die Höchstfrist läuft am Tag `tag` noch; daneben ist unverzüglich zu entscheiden (nicht modelliert). `none` vor der gelesenen Fassung.
 
 @key 20000036/p8/abs4 -/
 def registrierungsfristLaeuft (eingang tag : Datum) : Option Wertung :=
@@ -234,15 +244,12 @@ theorem stmk_registrierungsfrist :
     registrierungsfristLaeuft ⟨2012, 3, 2⟩ ⟨2012, 4, 2⟩ = none := by
   decide +kernel
 
-/-- Die Steiermark verlangt das Einbauzeichen für die Verwendung, nicht für die Bereitstellung. -/
-theorem stmk_markt_ohne_zeichen (p : Produkt) (stichtag : Datum) (h : p.zeichen = false)
-    (hs : p.serie = true) (hv : Datum.lt stichtag verwendungAb = false)
-    (hm : Datum.lt stichtag bereitstellungAb = false) :
-    verwendungOeA stichtag p = .nichtErfuellt ∧ bereitstellungOeA stichtag p = ausWertung (grundlage p) := by
-  simp [verwendungOeA, bereitstellungOeA, seit, hv, hm, hs, oeA, h]
-
-example : bereitstellungOeA ⟨2026, 3, 1⟩ ⟨true, .ja, false, false⟩ = .erfuellt ∧
-    verwendungOeA ⟨2026, 3, 1⟩ ⟨true, .ja, false, false⟩ = .nichtErfuellt := by
+/-- Ohne Einbauzeichen fehlt einem Serienprodukt die Voraussetzung der Verwendung; bei der Bereitstellung ist ein sonst
+    entsprechendes Serienprodukt offen, ein Einzelstück erfüllt die Regel. -/
+theorem stmk_markt_ohne_zeichen :
+    verwendungOeA ⟨2026, 3, 1⟩ ⟨true, .ja, false, false⟩ = .nichtErfuellt ∧
+    bereitstellungOeA ⟨2026, 3, 1⟩ ⟨true, .ja, false, false⟩ = .offen ∧
+    bereitstellungOeA ⟨2026, 3, 1⟩ ⟨false, .ja, false, false⟩ = .erfuellt := by
   decide
 
 end AustrianLawLean.StmkBauprodG.Zulassung
