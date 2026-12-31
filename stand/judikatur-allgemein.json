@@ -3555,6 +3555,22 @@
       "dateien": [
         "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG NÖ 1999 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG NÖ 1999 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bewilligung.lean"
+      ]
     }
   ]
 }

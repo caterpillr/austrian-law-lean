@@ -1,0 +1,39 @@
+import AustrianLawLean.Altersgrenzen.Uebersicht
+import AustrianLawLean.WrSBBG.Berufsberechtigung
+
+/-!
+# Übersicht „Altersgrenzen“: Wiener Sozialbetreuungsberufe
+
+Zeilen der Seite `site/beitraege/altersgrenzen/WrSBBG.md`, gebunden an `WrSBBG.Berufsberechtigung`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: Übersichtsseite Altersgrenzen: Wiener Sozialbetreuungsberufe (§ 3 Abs 2) | `wr_sozialbetreuung_alter_zeile`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.Altersgrenzen.WrSBBG
+
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Altersgrenzen.Uebersicht (Beginn Thema)
+
+inductive Zeile where
+  | sozialbetreuungWien
+  deriving DecidableEq, Repr
+
+def alter : Zeile → Nat
+  | .sozialbetreuungWien => 18
+
+def beginn : Zeile → Beginn
+  | .sozialbetreuungWien => .geburtstag
+
+def thema : Zeile → Thema
+  | .sozialbetreuungWien => .arbeit
+
+/-- § 3 Abs 2: am 18. Geburtstag ist das Alter erreicht, am Tag davor nicht. -/
+theorem wr_sozialbetreuung_alter_zeile :
+    alter .sozialbetreuungWien = 18 ∧
+    AustrianLawLean.WrSBBG.berechtigt .heimhelfer ⟨⟨2008, 12, 31⟩, ja, ja, ja⟩ ⟨2026, 12, 31⟩ = ja ∧
+    AustrianLawLean.WrSBBG.berechtigt .heimhelfer ⟨⟨2008, 12, 31⟩, ja, ja, ja⟩ ⟨2026, 12, 30⟩ = nein := by decide
+
+end AustrianLawLean.Altersgrenzen.WrSBBG

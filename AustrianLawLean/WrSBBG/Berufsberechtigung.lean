@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: Wiener Sozialbetreuungsberufegesetz (WSBBG), LGBl. für Wien, Gesetzesnummer 20000248, in der am
 1. Jänner 2027 geltenden Fassung (RIS-Abruf 31. 12. 2026). Dokumentnummer von § 3: LWI40017808, in Kraft seit
-19. November 2025. Die frühere Fassung LWI40004607 (1. Jänner 2014 bis 18. November 2025) ist nicht gelesen.
+19. November 2025. Die frühere Fassung (1. Jänner 2014 bis 18. November 2025) ist nicht gelesen.
 
 § 3 Abs 1 (Wortlaut, Anfang): „Zur Ausübung eines Sozialbetreuungsberufs unter Führung einer Berufsbezeichnung gemäß § 2 sind Personen berechtigt, die“
 § 3 Abs 2 (Wortlaut): „Heimhelferinnen und Heimhelfer, Fach-Sozialbetreuerinnen und Fach-Sozialbetreuer sowie Diplom-Sozialbetreuerinnen und Diplom-Sozialbetreuer müssen das 18. Lebensjahr vollendet haben.“

@@ -1,0 +1,42 @@
+import AustrianLawLean.NOeStrG.Bewilligung
+import AustrianLawLean.Alltagsfristen.Uebersicht
+
+/-!
+# Fristen für die Übersichtsseiten: NÖ Straßengesetz
+
+Die Zeilen der Seite site/fristen.md stehen in site/beitraege/fristen/NOeStrG.md.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: NÖ Straßengesetz: Einwendungsfrist (Zeilen der Übersichtsseite Fristen) | `dauer`, `beginn`, `frei`
+
+namespace AustrianLawLean.Alltagsfristen.NOeStrG
+
+open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.NOeStrG.Bewilligung (parteistellungErloschen beispielKalender)
+
+/-- Die Zeilen. -/
+inductive Zeile where
+  /-- Einwendungen ohne Verhandlung (§ 12 Abs 3). -/
+  | einwendungen
+  deriving DecidableEq, Repr
+
+def dauer : Zeile → Dauer
+  | .einwendungen => .wochen 2
+
+def beginn : Zeile → Beginn
+  | .einwendungen => .zustellung
+
+def frei : Zeile → Frei
+  | .einwendungen => .auchHeiligabend
+
+/-- Zustellung am 1. Juni 2026: am 15. Juni noch Partei, am 16. Juni nicht mehr. -/
+theorem noestrg_einwendungen_zwei_wochen :
+    dauer .einwendungen = .wochen 2 ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none false true = some nein ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
+  decide
+
+end AustrianLawLean.Alltagsfristen.NOeStrG

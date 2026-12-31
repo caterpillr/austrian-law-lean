@@ -1,0 +1,2 @@
+## Wohnen
+| Niederösterreich: Einwendungen als Nachbar oder sonst Berechtigter gegen ein Straßenbauvorhaben, wenn nicht verhandelt wird und auf den Verlust der Parteistellung hingewiesen wurde (Antrag seit 2026) | 2 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Die Parteistellung erlischt | [§ 12 NÖ StraßenG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082850/LNO40082850.html) · [Modell](AustrianLawLean/NOeStrG/Bewilligung.lean) |

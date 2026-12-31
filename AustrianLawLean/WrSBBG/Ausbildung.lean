@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: WSBBG, Gesetzesnummer 20000248, am 1. Jänner 2027 geltend (RIS-Abruf 31. 12. 2026). Dokumentnummern:
 § 10 LWI40004614 (seit 1. 1. 2014), § 11 LWI40017812 (seit 19. 11. 2025), § 12 LWI40017813 (seit 19. 11. 2025),
 § 13 LWI40004617 (seit 1. 1. 2014). Die Zahlen in §§ 11 und 12 stehen in der Fassung seit 19. November 2025; die
-frühere Fassung (LWI40011588 und LWI40011589, 5. April 2017 bis 18. November 2025) ist nicht gelesen, deshalb
+frühere Fassung (5. April 2017 bis 18. November 2025) ist nicht gelesen, deshalb
 gilt das Modell nur für Ausbildungen, die ab diesem Tag begonnen wurden.
 
 § 10 Abs 1 (Wortlaut): „Sie umfasst eine theoretische Ausbildung im Umfang von 200 Unterrichtseinheiten und ein Praktikum im Umfang von 200 Stunden.“
