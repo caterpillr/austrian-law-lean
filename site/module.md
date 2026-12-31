@@ -3169,7 +3169,9 @@
 | [`HebG/Uebergang.lean`](AustrianLawLean/HebG/Uebergang.lean) | §§ 55, 56, 61, 61a, 62a Abs 6 HebG | `ueber_fuenf_betten_unzulaessig`, `verfahren14_am_30_juni_2008` |
 | [`HebG/Wahl.lean`](AustrianLawLean/HebG/Wahl.lean) | §§ 48 und 49 HebG | `mandate_bei_51_rest`, `mandate_monoton`, `hoechstens_eine_gewaehlt` |
 | [`HebG/Zugang.lean`](AustrianLawLean/HebG/Zugang.lean) | §§ 1 Abs 2, 2 Abs 2a, 10 bis 13, 16 HebG | `eingetragen_nach_42a_berechtigt`, `automatische_anerkennung_schliesst_teilzugang_aus` |
+| [`HEG/Dienstbeschaedigung.lean`](AustrianLawLean/HEG/Dienstbeschaedigung.lean) | §§ 1, 2 HEG, Dienstbeschädigung, Wege, Ausschlüsse, Anmeldung | `frau_nur_erholung`, `arztbesuch_ankuendigen`, `anmeldung_gemeindeamt` |
 | [`HEG/Entschaedigung.lean`](AustrianLawLean/HEG/Entschaedigung.lean) | §§ 1, 3, 18, 26, 37 HEG, Mindestbemessung, Rentenbeginn, Besitzstand, Erhöhungsbetrag, Anzeige | `mindest_2016`, `rentenbeginn_monat`, `besitzstand_grenze`, `erhoehung_grenze_heg`, `anzeige_frist_heg` |
+| [`HEG/Ueberleitung.lean`](AustrianLawLean/HEG/Ueberleitung.lean) | §§ 11, 13, 14, 16, 18, 19, 22 bis 26, 28 bis 30, 38, 39, 43a HEG, Überleitung und Dauerleistungen | `leistungsanweisung_dritter_monat`, `einkommenspruefung_grenze`, `waise_nach_27` |
 | [`HeimarbG/Aufloesung.lean`](AustrianLawLean/HeimarbG/Aufloesung.lean) | §§ 18, 27a, 27b, 75 HeimarbG, OGH RS0115628 | `etappen_grenzen`, `heimarbeit_abfertigung_beispiele`, `weigerung_ungeregelt`, `feiertagsentgelt_termine` |
 | [`HeimarbG/Ausgabe.lean`](AustrianLawLean/HeimarbG/Ausgabe.lean) | §§ 14 Abs 2 und 3, 15, 17, 65 HeimarbG | `menge_vorrang_betriebsarbeit`, `umkarton_nicht_verboten`, `betriebsangehoerige_grenze`, `verbot_braucht_zwei` |
 | [`HeimarbG/Entgelt.lean`](AustrianLawLean/HeimarbG/Entgelt.lean) | §§ 13, 18, 22, 25, 27, 27a HeimarbG | `wartezeit_sprung`, `erhoehter_zuschlag_differenz`, `urlaubsentgelt_satz_vierfaches_ausmass`, `volle_arbeit_keine_differenz`, `entschaedigung_sprung` |

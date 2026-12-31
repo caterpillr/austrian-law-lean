@@ -2192,6 +2192,7 @@ FRAGEN_GRUPPE = {
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
     "HaftungBesondereGesetze": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetze.lean (OrgHG, RHPG, LuftEG)
     "HaftungBesondereGesetzeRest": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetzeRest.lean (AtomHG, HEG)
+    "Heeresentschaedigung": 4,  # AustrianLawLean/Fragen/Heeresentschaedigung.lean (HEG)
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
     "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
     "AuslandBeglaubigung": 1,  # AustrianLawLean/Fragen/AuslandBeglaubigung.lean (AUG)

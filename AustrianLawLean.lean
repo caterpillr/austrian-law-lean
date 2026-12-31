@@ -2962,6 +2962,7 @@ import AustrianLawLean.Fragen.Hebammengremium
 import AustrianLawLean.Fragen.HebammenZugang
 import AustrianLawLean.Fragen.Heer1
 import AustrianLawLean.Fragen.HeerDisziplin2
+import AustrianLawLean.Fragen.Heeresentschaedigung
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
 import AustrianLawLean.Fragen.HeerStrafrecht
@@ -4317,7 +4318,9 @@ import AustrianLawLean.HebG.Strafen
 import AustrianLawLean.HebG.Uebergang
 import AustrianLawLean.HebG.Wahl
 import AustrianLawLean.HebG.Zugang
+import AustrianLawLean.HEG.Dienstbeschaedigung
 import AustrianLawLean.HEG.Entschaedigung
+import AustrianLawLean.HEG.Ueberleitung
 import AustrianLawLean.Heilvorkommen.Fristen
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Ausgabe
