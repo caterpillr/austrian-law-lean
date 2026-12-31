@@ -31,9 +31,11 @@ Fassung: § 33 (`LTI40020929`); § 35 (`LTI40020931`); § 36 (`LTI40020932`); Ge
 
 ## Geltungsbeginn
 
-Die modellierten Fassungen gelten seit dem 1. Juli 1952; frühere Fassungen führt das RIS nicht. `meldeEnde` und `meldeFolge` antworten
-für eine Kenntnis ab diesem Tag (`none` davor). Die übrigen Funktionen haben kein Datum. Die Novelle LGBl Nr 41/2026 hat diese
-Paragraphen nicht geändert.
+Die modellierten Fassungen gelten seit dem 1. Juli 1952; frühere Fassungen führt das RIS nicht. Die Funktionen mit `stichtag` (Tag des
+Vorausbezugs, des Anspruchs, der Wiederherstellung) antworten `none` für einen Tag davor. `meldeEnde` und `meldeFolge` antworten erst
+für eine Kenntnis ab dem 1. Jänner 2000 (`none` davor), weil die Kalenderrechnung nur ab dann gilt. Die Novelle LGBl Nr 41/2026 hat
+diese Paragraphen nicht geändert. Die Fristenunterbrechungen im Frühjahr 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) betreffen Verfahren vor
+Behörden und Gerichten, nicht die Meldung an den Verpflichteten.
 
 ## Rechtsprechung
 
@@ -87,38 +89,44 @@ def fassungBeginn : Datum := ⟨1952, 7, 1⟩
 /-- § 33 Abs 1 Satz 1: für wie viele Jahre ein außerplanmäßiger Vorausbezug dem Besitznachfolger höchstens entgegengehalten werden
 kann. `ausserplanmaessig`: verabfolgt vor Fälligkeit oder über den urkundlichen Vorausbezugszeitraum hinaus. `ersichtlich`: im
 Grundbuch bei der berechtigten Liegenschaft ersichtlich gemacht. `none`, wenn § 33 Abs 1 nicht gilt. @key p33/abs1/satz1 -/
-def entgegenhaltbarJahre (ausserplanmaessig ersichtlich : Bool) (jahre : Nat) : Option Nat :=
+def entgegenhaltbarJahre (stichtag : Datum) (ausserplanmaessig ersichtlich : Bool) (jahre : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungBeginn then none else
   if ausserplanmaessig then some (if ersichtlich then jahre else min jahre 20) else none
 
 /-- § 33 Abs 1: Ohne Grundbuchseintrag sind es höchstens 20 Jahre, gleich wie lang der Vorausbezug ist. @key p33/abs1/satz1 -/
-theorem vorausbezug_hoechstens_20 (jahre n : Nat) (h : entgegenhaltbarJahre true false jahre = some n) : n ≤ 20 := by
-  simp [entgegenhaltbarJahre] at h; omega
+theorem vorausbezug_hoechstens_20 (t : Datum) (jahre n : Nat) (h : entgegenhaltbarJahre t true false jahre = some n) : n ≤ 20 := by
+  unfold entgegenhaltbarJahre at h
+  split at h
+  · simp at h
+  · simp at h; omega
 
 /-- § 33 Abs 1: 30 Jahre ohne Eintrag: 20 Jahre; mit Eintrag: 30; 20 Jahre ohne Eintrag: 20. @key p33/abs1/satz1 -/
-example : entgegenhaltbarJahre true false 30 = some 20 ∧ entgegenhaltbarJahre true true 30 = some 30 ∧
-    entgegenhaltbarJahre true false 20 = some 20 ∧ entgegenhaltbarJahre true false 5 = some 5 ∧
-    entgegenhaltbarJahre false false 30 = none := by decide
+example : entgegenhaltbarJahre ⟨2026, 6, 1⟩ true false 30 = some 20 ∧ entgegenhaltbarJahre ⟨2026, 6, 1⟩ true true 30 = some 30 ∧
+    entgegenhaltbarJahre ⟨2026, 6, 1⟩ true false 20 = some 20 ∧ entgegenhaltbarJahre ⟨2026, 6, 1⟩ true false 5 = some 5 ∧
+    entgegenhaltbarJahre ⟨2026, 6, 1⟩ false false 30 = none ∧ entgegenhaltbarJahre ⟨1952, 6, 30⟩ true false 30 = none ∧
+    entgegenhaltbarJahre ⟨1952, 7, 1⟩ true false 30 = some 20 := by decide
 
 /-- § 33 Abs 2: Kann der Nachbezug verfallener Mengen oder der Vorausbezug über `jahre` Jahre beansprucht werden? Voraussetzungen:
 die Agrarbehörde hat das Bauvorhaben für wirtschaftlich zweckmäßig erklärt (`zweckmaessig`), und der Holzvorrat lässt es ohne Gefahr
 zu (`vorrat`). Beide Richtungen sind jeweils auf 20 Jahre begrenzt. Nicht geprüft werden die „sonstigen Bedingungen der
 Berechtigungsurkunde“. @key p33/abs2 -/
-def nachOderVorausbezug (zweckmaessig vorrat : Wertung) (jahre : Nat) : Wertung :=
-  if 20 < jahre then .nein else und zweckmaessig vorrat
+def nachOderVorausbezug (stichtag : Datum) (zweckmaessig vorrat : Wertung) (jahre : Nat) : Option Wertung :=
+  if Datum.lt stichtag fassungBeginn then none else some (if 20 < jahre then .nein else und zweckmaessig vorrat)
 
 /-- § 33 Abs 2: Mehr als 20 Jahre gibt es nie, auch bei Zweckmäßigkeit und ausreichendem Vorrat. @key p33/abs2 -/
-theorem mehr_als_20_nie (z v : Wertung) (jahre : Nat) (h : 20 < jahre) : nachOderVorausbezug z v jahre = .nein := by
-  simp [nachOderVorausbezug, h]
+theorem mehr_als_20_nie (t : Datum) (z v : Wertung) (jahre : Nat) (h : 20 < jahre) (ht : Datum.lt t fassungBeginn = false) :
+    nachOderVorausbezug t z v jahre = some .nein := by
+  simp [nachOderVorausbezug, h, ht]
 
 /-- § 33 Abs 2: Bis 20 Jahre entscheiden die beiden Voraussetzungen. @key p33/abs2 -/
-example : nachOderVorausbezug .ja .ja 20 = .ja ∧ nachOderVorausbezug .ja .ja 21 = .nein ∧
-    nachOderVorausbezug .nein .ja 5 = .nein ∧ nachOderVorausbezug .ja .nein 5 = .nein ∧
-    nachOderVorausbezug .ja .offen 5 = .offen := by decide
+example : nachOderVorausbezug ⟨2026, 6, 1⟩ .ja .ja 20 = some .ja ∧ nachOderVorausbezug ⟨2026, 6, 1⟩ .ja .ja 21 = some .nein ∧
+    nachOderVorausbezug ⟨2026, 6, 1⟩ .nein .ja 5 = some .nein ∧ nachOderVorausbezug ⟨2026, 6, 1⟩ .ja .nein 5 = some .nein ∧
+    nachOderVorausbezug ⟨2026, 6, 1⟩ .ja .offen 5 = some .offen ∧ nachOderVorausbezug ⟨1952, 6, 30⟩ .ja .ja 5 = none := by decide
 
 /-- § 35 Abs 1 Satz 1: Ende der vier Wochen (28 Tage) ab Kenntnis, mit der Verschiebung für materiellrechtliche Fristen. `none` vor
-dem 1. Juli 1952. @key p35/abs1 -/
+dem 1. Jänner 2000. @key p35/abs1 -/
 def meldeEnde (kenntnis : Datum) : Option Fristende.Ende :=
-  if Datum.lt kenntnis fassungBeginn then none else some (Fristende.endeAvgOderArt5 (kenntnis.plusTage 28))
+  if Datum.lt kenntnis ⟨2000, 1, 1⟩ then none else some (Fristende.endeAvgOderArt5 (kenntnis.plusTage 28))
 
 /-- § 35 Abs 1: Ist die Meldung an den Verpflichteten am `meldung` rechtzeitig? `offen` zwischen den beiden möglichen Enden. -/
 def meldungRechtzeitig (kenntnis meldung : Datum) : Option Wertung :=
@@ -146,22 +154,25 @@ def meldeFolge (kenntnis meldung : Datum) : Option MeldeFolge :=
 theorem tir_meldefrist :
     meldeFolge ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .rechtzeitig ∧ meldeFolge ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .beweislastUndAbzug ∧
     meldeFolge ⟨2026, 5, 2⟩ ⟨2026, 6, 1⟩ = some .rechtzeitig ∧ meldeFolge ⟨2026, 5, 2⟩ ⟨2026, 6, 2⟩ = some .beweislastUndAbzug ∧
-    meldeFolge ⟨1952, 6, 30⟩ ⟨1952, 7, 1⟩ = none := by
+    meldeFolge ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none := by
   decide +kernel
 
 /-- § 35 Abs 5 Satz 1: Menge an Dachholz (in Festmeter-Tausendsteln), die nach feuersicherer Ausführung der Bedachung im Voraus
 bezogen werden kann: die entsprechende jährliche Menge auf 20 Jahre. `feuersicher`: die Bedachung wird ganz oder teilweise
 feuersicher ausgeführt. @key p35/abs5/satz1 -/
-def dachholzVoraus (feuersicher : Bool) (jahresMenge : Nat) : Nat := if feuersicher then 20 * jahresMenge else 0
+def dachholzVoraus (stichtag : Datum) (feuersicher : Bool) (jahresMenge : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungBeginn then none else some (if feuersicher then 20 * jahresMenge else 0)
 
-example : dachholzVoraus true 1500 = 30000 ∧ dachholzVoraus false 1500 = 0 := by decide
+example : dachholzVoraus ⟨2026, 6, 1⟩ true 1500 = some 30000 ∧ dachholzVoraus ⟨2026, 6, 1⟩ false 1500 = some 0 ∧
+    dachholzVoraus ⟨1952, 6, 30⟩ true 1500 = none := by decide
 
 /-- § 36: Nachforderung des verbauten oder ersparten Holzes, wenn ohne Inanspruchnahme des Servitutsrechts wiederhergestellt wurde.
 Wurde das Recht in Anspruch genommen, sagt § 36 nichts (`offen`). @key p36 -/
-def nachforderung (ohneServitutWiederhergestellt : Bool) : Wertung :=
-  if ohneServitutWiederhergestellt then .nein else .offen
+def nachforderung (stichtag : Datum) (ohneServitutWiederhergestellt : Bool) : Option Wertung :=
+  if Datum.lt stichtag fassungBeginn then none else some (if ohneServitutWiederhergestellt then .nein else .offen)
 
-example : nachforderung true = .nein ∧ nachforderung false = .offen := by decide
+example : nachforderung ⟨2026, 6, 1⟩ true = some .nein ∧ nachforderung ⟨2026, 6, 1⟩ false = some .offen ∧
+    nachforderung ⟨1952, 6, 30⟩ true = none := by decide
 
 /-- § 35 Abs 1 Satz 2: Auch eine Meldung ein Jahr nach der Kenntnis führt nur zu Beweislast und Abzug; der Text nennt keinen
 Verlust des Anspruchs. @key p35/abs1 -/
