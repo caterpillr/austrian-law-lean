@@ -71,6 +71,7 @@ aus (`geltungsbeginn`). Die Frühjahrs-2020-Hemmung ist in `rechtzeitigBis` vere
 * Die Frühjahrs-2020-Hemmung ist als Lesart übernommen; ob sie für Fristen der BAO gilt, ist nicht belegt.
 * Der Befreiungszeitraum von 15 Jahren sind 15 Kalenderjahre, beginnend mit dem Kalenderjahr, mit dem der Bescheid wirksam wird (§ 2 Abs 2),
   also das Beginnjahr bis einschließlich Beginnjahr + 14 (`letztesJahr`). Lesart.
+* Ein Antrag vor der Ausstellung des Bescheids zählt als rechtzeitig (Lesart).
 * Die Sechsmonatsfrist des § 3 Abs 2 wird nach Monaten gezählt: der Tag der Ausstellung zählt nicht mit, das Ende ist der gleiche Tag des
   sechsten Monats danach (`Datum.plusMonate`, Klemmregel). Die Verschiebung eines Endes auf einen Werktag nach § 108 Abs 3 BAO gilt nach
   § 3 Abs 4 für das Verfahren. Liegt der Eingang zwischen dem rechnerischen und dem verschobenen Ende, ist die Rechtzeitigkeit `offen`
@@ -198,7 +199,6 @@ def wirksamImJahr (f : Fall) (j : Nat) : Wertung :=
 
 /-- § 1, § 2, § 3 Abs 2 und § 5: Die Befreiung gilt im Jahr `j`: Gegenstand, Wirkung nach Antragslage und kein Entzug
     (das Jahr des Entzugs zählt noch als befreit, Lesart).
-    @key p5/abs1
     @nicht-modelliert 10000392/p3/abs1: Form des schriftlichen Antrags, ohne Rechtsfolge im Modell.
     @nicht-modelliert 10000392/p3/abs3: Unterlagen, die dem Antrag anzuschließen sind; die Eingabe unterstellt sie.
     @key p5/abs1
@@ -208,9 +208,7 @@ def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
     | .keiner => false
     | .wirksamIm e => decide (e < j)
   let r := und (und (gegenstand f) (wirksamImJahr f j)) (ofBool (!entzogen))
-  match r with
-  | .nein => .nein
-  | _ => if Datum.lt f.bescheidAusgestellt geltungsbeginn then .offen else r
+  if Datum.lt f.bescheidAusgestellt geltungsbeginn then .offen else r
 
 /-- § 4 Abs 2: Der Hundertsatz der Kürzung des Jahresbetrags ist der Anteil der begünstigten Bauführung am gesamten
     Steuergegenstand, aufgerundet auf eine ganze Zahl (Lesart, siehe Befunde). Beträge in ganzen Cent. Unmögliche Eingaben
@@ -270,6 +268,9 @@ theorem vor_beginn_nein (f : Fall) (j : Nat) (h : j < f.bescheidWirksamJahr) :
 /-- Hundertsatz: 1000 Cent gesamt, 333 begünstigt, ergibt 33,3 Prozent, aufgerundet 34. -/
 theorem hundertsatz_aufrunden : hundertsatz 1000 333 = some 34 := by decide
 
+/-- Der Unterschied zur Lesart nach dem Wortlaut (gesamt zu begünstigt): dort ergäbe sich 301 Prozent. -/
+theorem hundertsatz_lesart : hundertsatz 1000 333 = some 34 ∧ (100 * 1000 + 332) / 333 = 301 := by decide
+
 theorem hundertsatz_ganz : hundertsatz 1000 500 = some 50 ∧ hundertsatz 1000 501 = some 51 ∧ hundertsatz 1000 1000 = some 100 := by
   decide
 
@@ -292,7 +293,8 @@ theorem altbescheid_spaet : wirksamImJahr beispielAlt 1996 = .nein ∧ wirksamIm
 def beispielAlt2010 : Fall :=
   { beispielAntrag with bescheidAusgestellt := ⟨2010, 3, 15⟩, bescheidWirksamJahr := 2010, antragEingebracht := ⟨2010, 9, 15⟩ }
 
-theorem bgld_vor_geltungsbeginn_offen : befreitImJahr beispielAlt2010 2010 = .offen := by
+theorem bgld_vor_geltungsbeginn_offen : befreitImJahr beispielAlt2010 2010 = .offen ∧
+    befreitImJahr { beispielAlt2010 with antragEingebracht := ⟨2011, 9, 15⟩ } 2010 = .offen := by
   decide +kernel
 
 /-! ## Weg nach § 1 Abs 2 -/

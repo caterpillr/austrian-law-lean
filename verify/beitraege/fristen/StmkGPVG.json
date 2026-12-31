@@ -2,7 +2,7 @@
  "modul": "AustrianLawLean/Alltagsfristen/StmkGPVG.lean",
  "ab_wann": {
   "kundmachungGemeindeamt": "Kundmachung des Wahlergebnisses",
-  "zustellungMitteilung": "Mitteilung an den Ausschuss"
+  "zustellungMitteilung": "Mitteilung an die Personalvertretung"
  },
  "zeilen": [
   {
@@ -10,7 +10,7 @@
    "id": "gpvgWahlanfechtung"
   },
   {
-   "summe": "d3203f81be",
+   "summe": "f415682216",
    "id": "gpvgEinspruch"
   }
  ]

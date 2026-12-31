@@ -75,7 +75,7 @@ inductive Anspruch where
   | kannAusdehnen
   /-- Nur ein Teil des Beantragten ist gedeckt: Anspruch auf die restlichen `tage` bis zu drei Wochen. -/
   | teilweise (tage : Nat)
-  /-- Keine Freistellung nach § 39. -/
+  /-- Keine Freistellung nach § 39 in diesem Umfang. -/
   | keine
   /-- Nicht entschieden. -/
   | offen

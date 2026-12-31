@@ -37,6 +37,7 @@ def frei : Zeile → Frei
 theorem grundsteuer_antrag_sechs_monate :
     dauer .grundsteuerAntrag = .monate 6 ∧
     AustrianLawLean.BgldGrStBG.befreitImJahr AustrianLawLean.BgldGrStBG.beispielAntrag 2025 = .ja ∧
-    AustrianLawLean.BgldGrStBG.befreitImJahr AustrianLawLean.BgldGrStBG.beispielSpaet 2025 = .nein := by decide +kernel
+    AustrianLawLean.BgldGrStBG.befreitImJahr AustrianLawLean.BgldGrStBG.beispielSpaet 2025 = .nein ∧
+    AustrianLawLean.BgldGrStBG.befreitImJahr AustrianLawLean.BgldGrStBG.beispielSpaet 2026 = .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.BgldGrStBG

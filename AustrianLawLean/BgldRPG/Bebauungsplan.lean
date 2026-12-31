@@ -31,7 +31,7 @@ keine Norm-Suche gemacht.
 
 ## Geltungsbeginn
 
-§§ 48 bis 49 wie hier seit 7. Jänner 2025; die Regeln des Abs 2a und des neuen Abs 5 seit 29. Oktober 2026. Für Verfahren über
+§§ 48 bis 49 in der hier gelesenen Fassung seit 7. Jänner 2025 (frühere Fassungen nicht gelesen); die Regeln des Abs 2a und des neuen Abs 5 seit 29. Oktober 2026. Für Verfahren über
 Bebauungspläne, die vor dem Inkrafttreten der Novelle LGBl. Nr. 34/2023 anhängig wurden, gilt für § 47 die alte Fassung (§ 56
 Abs 15); § 47 ist nicht modelliert.
 
@@ -52,7 +52,8 @@ nächste Werktag offen.
 
 * § 46 und § 47 (Inhalt des Bebauungsplans), § 47a, § 50 (Bebauungsrichtlinien; Auflage ist dort nicht erforderlich),
   § 51 Abs 1 (Wirkung), § 48 Abs 4 (Beschluss: siehe `Entwicklungskonzept.beschlussFruehestensAb`), Abs 6, § 48a Abs 6 und 8,
-  § 49 Abs 3 und 4.
+  § 49 Abs 3 und 4. § 50 Abs 4 und 5 wenden § 48a Abs 1 bis 3 und 6 bis 8 (auch die Zwölf-Wochen-Fiktion) und § 49 Abs 5 auf
+  Bebauungsrichtlinien an.
 
 Keine Rechtsauskunft. Siehe README.
 -/

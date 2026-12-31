@@ -51,6 +51,10 @@ Sonntag oder Feiertag, ist auch der nächste Werktag offen. Ein Bescheid nach Fr
 Vorlage war am 7. Jänner 2025 noch anhängig, und es ist kein Genehmigungsbescheid ergangen: Ein erteilter Bescheid ist keine
 Eingabe.
 
+## Weitere Annahme
+
+`genehmigung` setzt voraus, dass noch kein Genehmigungsbescheid ergangen ist, bei Altverfahren wie bei neuen Vorlagen.
+
 ## Nicht modelliert
 
 * § 42 Abs 1 (Kundmachung der Absicht für mindestens einen Monat), Abs 7 (Vorlage); § 42a Abs 6, 7, 9, 10 (Beirat, Landesamtsblatt,
@@ -76,6 +80,7 @@ def auflageWochen : Nat := 6
 def gutachtenWochen : Nat := 6
 
 example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 12⟩ = some true
+    ∧ auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 11⟩ = some false
     ∧ gutachtenFrist gutachtenWochen ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ .ja = some (.wochen 6) := by decide +kernel
 
 /-- § 42a Abs 1: Meldung fehlender Unterlagen binnen zwei Wochen nach der Vorlage (ebenso § 48a Abs 1). -/
@@ -221,7 +226,7 @@ def z2 (g : Gruende) : Wertung :=
 def versagen (tag : Datum) (g : Gruende) : Option Wertung :=
   seit2025 tag <| g.rechtswidrig.oder ((z2 g).oder (g.entwicklung.oder (g.finanzen.oder g.nurNachtraeglich)))
 
-/-- Ist der Schutz schon bisher nicht gewährleistet, trägt Z 2 nie. -/
+/-- Stützt sich Z 2 nur auf den Artenschutz und ist der Schutz schon bisher nicht gewährleistet, trägt sie nicht. -/
 theorem z2_entfaellt_ohne_schutz (g : Gruende) (h : g.erhaltNichtGewaehrleistet = .ja) (ha : g.nurArtenschutz = .ja) :
     z2 g = .nein := by
   unfold z2; rw [h, ha]; cases g.ueberoertlich <;> rfl
@@ -234,12 +239,14 @@ example : versagen ab2025 ⟨.nein, .ja, .ja, .ja, .nein, .nein, .nein⟩ = some
     ∧ versagen ⟨2025, 1, 6⟩ ⟨.ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ = none := by decide +kernel
 
 /-- § 42a Abs 4 und 5 (ebenso § 48a Abs 4 und 5): Ist eine Stellungnahme bei der Versagung zu berücksichtigen? Entweder ist sie
-    fristgerecht eingelangt oder ihr ist eine Gefährdung von Leib, Leben und Gesundheit zu entnehmen. -/
-def stellungnahmeBeruecksichtigt (tag : Datum) (fristgerecht gefahrLeibLeben : Wertung) : Option Wertung :=
-  seit2025 tag (fristgerecht.oder gefahrLeibLeben)
+    fristgerecht eingelangt oder ihr ist eine Gefährdung von Leib, Leben und Gesundheit zu entnehmen. Abs 4 nennt daneben die
+    Unterlagen, die dem Gemeinderat beim Beschluss vorlagen; ob das eine verspätete Stellungnahme erfasst, ist `offen` (Lesart). -/
+def stellungnahmeBeruecksichtigt (tag : Datum) (fristgerecht gefahrLeibLeben demGemeinderatVorgelegen : Wertung) : Option Wertung :=
+  seit2025 tag ((fristgerecht.oder gefahrLeibLeben).oder (demGemeinderatVorgelegen.und .offen))
 
-example : stellungnahmeBeruecksichtigt ab2025 .nein .ja = some .ja ∧ stellungnahmeBeruecksichtigt ab2025 .nein .nein = some .nein
-    ∧ stellungnahmeBeruecksichtigt ab2025 .ja .nein = some .ja := by decide +kernel
+example : stellungnahmeBeruecksichtigt ab2025 .nein .ja .nein = some .ja ∧ stellungnahmeBeruecksichtigt ab2025 .nein .nein .nein = some .nein
+    ∧ stellungnahmeBeruecksichtigt ab2025 .nein .nein .ja = some .offen
+    ∧ stellungnahmeBeruecksichtigt ab2025 .ja .nein .nein = some .ja := by decide +kernel
 
 /-! ## § 43: Wann darf, wann muss der Flächenwidmungsplan geändert werden? -/
 

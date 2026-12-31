@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -43,14 +44,14 @@ Keine erfasst.
 
 Das Gesetz gilt seit 1. Juli 1998 (§ 7 Abs 1); die Fassung im RIS ist seit diesem Tag unverändert. **Aufgehoben:** Das Gesetz
 wird mit Wirkung ab 1. Jänner 2027 aufgehoben (Gesetz vom 29. April 2026, LGBl. Nr. 69/2026, kundgemacht 16. Juli 2026, § 1).
-Grundsteuerbefreiungen, die bis 31. Dezember 2026 gewährt wurden, bleiben unberührt (§ 2 des Aufhebungsgesetzes). Das Modell
-gibt für Jahre ab 2027 `offen` aus (`aufhebungJahr`): eine Nachfolgeregelung und die Weitergeltung neuer Befreiungen sind nicht geprüft.
-Der Fassungsstand 2027 war im RIS nicht abrufbar (Fassung vom 1. Jänner 2027 nicht vorhanden). Für Bauführungen, die vor dem 1. Juli 1998 beendet wurden, gibt das Modell `offen` aus: § 7 Abs 2 erhält nur die Befreiungen nach dem Bautenbegünstigungsgesetz 1953 und dem Wohnbauförderungs-Grundsteuerbefreiungsgesetz 1987; für andere Bauführungen regelt der Text das nicht. Das Modell gibt für sie
-`offen` aus (`geltungsbeginn`). Die Übergangsregel des § 7 Abs 2 (weitergeltende Befreiungen nach 1953 und 1987) ist nicht gerechnet.
+Grundsteuerbefreiungen, die bis 31. Dezember 2026 gewährt wurden, bleiben unberührt (§ 2 des Aufhebungsgesetzes). Ab 2027 rechnet das
+Modell deshalb nur mit der Eingabe `gewaehrtBis2026`; eine Nachfolgeregelung ist nicht geprüft. Der Fassungsstand 2027 war im RIS nicht
+abrufbar. Für Bauführungen, die vor dem 1. Juli 1998 beendet wurden, gibt das Modell `offen` aus (`geltungsbeginn`): § 7 Abs 2 erhält nur
+die Befreiungen nach dem Bautenbegünstigungsgesetz 1953 und dem Wohnbauförderungs-Grundsteuerbefreiungsgesetz 1987, und diese
+Übergangsregel ist nicht gerechnet.
 
 ## Befunde
 
-* § 4 Abs 3 Z 1 verlangt die Anzeige „vor dem 1. Oktober dieses Jahres“. Das Modell liest „dieses Jahres“ als das Jahr der Anzeige (Annahme). Liest man es als das Beendigungsjahr, wirkt die Regel nur für Anzeigen im Beendigungsjahr; dort gelten Z 2 und Z 3 ebenso.
 * § 3 (Ausmaß der Befreiung) ist nicht gerechnet: Der Text nennt das Verhältnis, „in dem der Steuermeßbetrag nach der begünstigten
   Bauführung (neuer Meßbetrag) zu dem Steuermeßbetrag vor dieser Bauführung (früherer Meßbetrag) steht“, und sagt: „In diesem Verhältnis
   ist der Jahresbetrag der Steuer zu kürzen.“ Ob damit der Anteil der Befreiung oder der verbleibende Anteil gemeint ist, ergibt
@@ -58,9 +59,11 @@ Der Fassungsstand 2027 war im RIS nicht abrufbar (Fassung vom 1. Jänner 2027 ni
 
 ## Annahmen
 
-* Wohnzweck und Beherbergung werden in § 2 Abs 2 Z 1 nicht zusammengerechnet (Lesart: jeder Zweck für sich mindestens zur Hälfte). Zwei Anteile von je 30 Prozent genügen danach nicht.
+* Ob Wohnzweck und Beherbergung in § 2 Abs 2 Z 1 zusammengerechnet werden, ist offen (`zusammenHalb`).
 * Der Befreiungszeitraum von zwölf Jahren sind zwölf Kalenderjahre, die auf das Jahr der Beendigung folgen (§ 1 mit § 4 Abs 4). Lesart.
-* „dieses Jahres“ in § 4 Abs 3 Z 1 ist das Jahr der Anzeige (Lesart; siehe Befunde). Die Anzeige gilt nach § 4 Abs 1 als Antrag.
+* „dieses Jahres“ in § 4 Abs 3 Z 1 ist das Jahr, das auf die Beendigung folgt (Lesart). Die Anzeige gilt nach § 4 Abs 1 als Antrag.
+  Fällt der 30. September auf einen freien Tag, ist ein Eingang bis zum nächsten Werktag `offen` (§ 108 Abs 3 BAO als Lesart).
+* § 4 Abs 3 Z 3 wird auch bei späterer Antragstellung verlangt (Lesart).
 * Die Anzeige liegt nach der Beendigung der Bauführung (§ 4 Abs 5). Liegt sie davor, gibt das Modell `offen` aus.
 * Die Zweckbestimmung nach § 5 Abs 1 zählt bis zum Ende des Kalenderjahres der Entziehung als befreit (Lesart, wie beim Burgenland).
 * Die Voraussetzungen nach § 4 Abs 3 Z 2 und Z 3 sind Tatsachen beziehungsweise eine Wertung, die die Eingabe liefert; das Modell
@@ -73,7 +76,7 @@ Der Fassungsstand 2027 war im RIS nicht abrufbar (Fassung vom 1. Jänner 2027 ni
 * § 2 Abs 1 Z 2 bis 6 (Zubau, Aufbau, Umbau, Einbau): nur als Tatsache `Bauart.sonstige`, die Definition wird nicht nachgerechnet.
 * § 3 (Ausmaß): siehe Befunde.
 * § 4 Abs 2: die Unterlagen, die vorzulegen sind; § 4 Abs 1 Satz 2 (Amtsbestätigung der Baubehörde).
-* § 5 Abs 2: die vierwöchige Anzeigepflicht. § 5 Abs 3: die Wiederherstellung auf Antrag für die Restdauer; nach einem Entzug gibt das Modell keine Wiederherstellung wieder.
+* § 5 Abs 2: die vierwöchige Anzeigepflicht. § 5 Abs 3 ist modelliert (`Entzug.wiederBeantragt`); ob der vorherige Zustand hergestellt ist, liefert die Eingabe.
 * § 6 (Zuständigkeit der Gemeinde im eigenen Wirkungsbereich) und § 7 (Außerkrafttreten des Bautenbegünstigungsgesetzes 1953 und
   des Wohnbauförderungs-Grundsteuerbefreiungsgesetzes 1987; die alten Befreiungen laufen weiter, Abs 2).
 
@@ -83,7 +86,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.SlbgBautenGrStBG
 
-open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung AustrianLawLean.Grundlagen.Fristende
 
 /-- Die Bauführung: ein Neubau (§ 2 Abs 1 Z 1, dessen Voraussetzungen zu prüfen sind) oder eine andere Bauführung nach Z 2 bis 6. -/
 inductive Bauart where
@@ -94,7 +97,10 @@ inductive Bauart where
 /-- Entzug der Zweckbestimmung nach § 5 Abs 1. `keiner` heißt: geprüft, die Zweckbestimmung ist nicht entzogen. -/
 inductive Entzug where
   | keiner
+  /-- Entzogen; eine Wiedergewährung nach § 5 Abs 3 ist nicht beantragt. -/
   | wirksamIm (jahr : Nat)
+  /-- § 5 Abs 3: entzogen, der vorherige Zustand ist wiederhergestellt und die Wiedergewährung im Jahr `antrag` beantragt. -/
+  | wiederBeantragt (jahr antrag : Nat)
   deriving DecidableEq, Repr
 
 /-- Die Tatsachen eines Falls. -/
@@ -115,6 +121,8 @@ structure Fall where
   wohnzweckHalb : Bool
   /-- § 2 Abs 2 Z 1: mindestens die Hälfte der neuen Fläche dient der gewerblichen Fremdenbeherbergung. -/
   beherbergungHalb : Bool
+  /-- § 2 Abs 2 Z 1: Wohnen und Beherbergung erreichen nur zusammen die Hälfte, keiner der Zwecke für sich. -/
+  zusammenHalb : Bool
   /-- § 2 Abs 2 Z 2: die neue Fläche dient ausschließlich sonstigen gewerblichen Zwecken. -/
   nurGewerblich : Bool
   /-- § 2 Abs 2 Z 2: Fläche nach den Bewertungsvorschriften in m². -/
@@ -129,62 +137,78 @@ structure Fall where
   baubehoerde : Wertung := .offen
   /-- § 5 Abs 1: Entzug der Zweckbestimmung. -/
   entzug : Entzug
+  /-- § 2 des Aufhebungsgesetzes LGBl. Nr. 69/2026: Die Befreiung ist bis 31. Dezember 2026 gewährt worden. -/
+  gewaehrtBis2026 : Wertung := .offen
 
 /-- § 2 Abs 1 Z 1: Ein Neubau liegt vor, wenn der Grund unverbaut war, oder einer der drei Fälle lit a bis c zutrifft. -/
 def neubauGilt (f : Fall) : Bool :=
   !f.verbaut || f.dreiJahreNachAbbruch || f.abbruchGeboten || decide (3 * f.flaecheAlt ≤ 2 * f.flaecheNeu)
 
 /-- § 2 Abs 2 mit Abs 3: die neu geschaffene Fläche dient mindestens zur Hälfte Wohnzwecken (als Hauptwohnsitz) oder der
-    Beherbergung, oder ausschließlich sonstigen gewerblichen Zwecken bis 120 m². -/
-def nutzungGenuegt (f : Fall) : Bool :=
-  f.wohnzweckHalb || f.beherbergungHalb || (f.nurGewerblich && decide (f.flaecheGewerblich ≤ 120))
+    Beherbergung, oder ausschließlich sonstigen gewerblichen Zwecken bis 120 m². Erreichen Wohnen und Beherbergung nur zusammen die
+    Hälfte, ist es `offen` (der Wortlaut lässt beide Lesarten zu). -/
+def nutzungGenuegt (f : Fall) : Wertung :=
+  if f.wohnzweckHalb || f.beherbergungHalb || (f.nurGewerblich && decide (f.flaecheGewerblich ≤ 120)) then .ja
+  else if f.zusammenHalb then .offen else .nein
 
 /-- § 2 Abs 1 Z 1 und § 2 Abs 2: Die Bauführung ist begünstigt (Bauart und Nutzung). -/
-def begunstigt (f : Fall) : Bool :=
-  (match f.bauart with
+def begunstigt (f : Fall) : Wertung :=
+  und (ofBool (match f.bauart with
     | .neubau => neubauGilt f
-    | .sonstige => true) && nutzungGenuegt f
+    | .sonstige => true)) (nutzungGenuegt f)
+
+/-- § 4 Abs 3 Z 1: Ist die Anzeige „vor dem 1. Oktober“ des Jahres nach der Beendigung `y` erstattet (Lesart: „dieses Jahres“ ist
+    dieses Folgejahr)? Fällt der 30. September auf einen freien Tag, ist ein Eingang bis zum nächsten Werktag `offen`
+    (Verschiebung nach § 108 Abs 3 BAO als Lesart). -/
+def anzeigeRechtzeitig (y : Nat) (anzeige : Datum) : Wertung :=
+  if anzeige.jahr ≤ y ∨ (anzeige.jahr = y + 1 ∧ anzeige.monat < 10) then .ja
+  else if Datum.le anzeige (fristendeBao108 ⟨y + 1, 9, 30⟩) then .offen
+  else .nein
 
 /-- § 1, § 4 Abs 3 und 4: Wirkt die Befreiung im Jahr `j`? Der Gesamtzeitraum beginnt mit dem Jahr nach der Beendigung und
-    umfasst zwölf Kalenderjahre (§ 1, § 4 Abs 4). Ab dem Jahr nach der Anzeige wirkt sie in jedem Fall (§ 4 Abs 4). Früher nur, wenn
-    die Anzeige im Jahr nach der Beendigung vor dem 1. Oktober erstattet wird (§ 4 Abs 3 Z 1, Lesart) und die Bedingungen Z 2 und Z 3
-    gelten; ist eine davon `offen`, ist es das Jahr auch. -/
+    umfasst zwölf Kalenderjahre (§ 1, § 4 Abs 4). Im ersten dieser Jahre wirkt sie nur, wenn die Anzeige rechtzeitig ist (Z 1), die
+    Nutzung bis dahin erfüllt ist (Z 2) und die Baubehörde die Übereinstimmung festgestellt hat (Z 3). In späteren Jahren wirkt sie
+    ab dem Jahr nach der Anzeige, soweit die Feststellung nicht fehlt (§ 4 Abs 4; Lesart: Z 3 gilt auch bei später Antragstellung). -/
 def wirkt (f : Fall) (j : Nat) : Wertung :=
   let y := f.bezugsfertig.jahr
   if j < y + 1 ∨ y + 12 < j then .nein
-  else if f.anzeige.jahr + 1 ≤ j then
-    (match f.baubehoerde with
-      | .nein => .nein
-      | x => x)
-  else if f.anzeige.jahr = y + 1 ∧ j = y + 1 ∧ f.anzeige.monat < 10 then
-    und (ofBool f.nutzungBisOkt) f.baubehoerde
+  else if j = y + 1 then
+    und (anzeigeRechtzeitig y f.anzeige) (und (ofBool f.nutzungBisOkt) f.baubehoerde)
+  else if f.anzeige.jahr + 1 ≤ j then f.baubehoerde
   else .nein
 
 /-- Das Gesetz gilt seit dem 1. Juli 1998 (§ 7 Abs 1). Für Bauführungen, die davor beendet wurden, ist nichts geregelt: `offen`. -/
 def geltungsbeginn : Datum := ⟨1998, 7, 1⟩
 
-/-- Mit Wirkung ab 1. Jänner 2027 aufgehoben (LGBl. Nr. 69/2026). Ab diesem Jahr gibt das Modell `offen` aus. -/
+/-- Mit Wirkung ab 1. Jänner 2027 aufgehoben (LGBl. Nr. 69/2026). Ab diesem Jahr bleiben nur bis Ende 2026 gewährte
+    Befreiungen (§ 2 des Aufhebungsgesetzes, `gewaehrtBis2026`). -/
 def aufhebungJahr : Nat := 2027
 
 /-- § 1 bis § 5: Die Befreiung gilt im Jahr `j`, wenn die Bauführung begünstigt ist, die Befreiung wirkt und die Zweckbestimmung
-    nicht entzogen ist (das Jahr des Entzugs zählt noch, Lesart). -/
+    nicht entzogen ist (das Jahr des Entzugs zählt noch, Lesart; Wiedergewährung nach § 5 Abs 3 ab dem Jahr nach dem Antrag).
+    Ab 2027 zählt nur eine bis Ende 2026 gewährte Befreiung. Wurde die Wiedergewährung erst 2026 oder später beantragt, ist ab 2027
+    `offen`. Bauführungen, die vor dem 1. Juli 1998 beendet wurden, sind `offen`. -/
 def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
   let entzogen : Bool := match f.entzug with
     | .keiner => false
     | .wirksamIm e => decide (e < j)
-  let r := und (ofBool (begunstigt f && !entzogen)) (wirkt f j)
-  match r with
-  | .nein => .nein
-  | _ =>
-    if Datum.lt f.bezugsfertig geltungsbeginn || Datum.lt f.anzeige f.bezugsfertig || decide (aufhebungJahr ≤ j) then .offen
-    else r
+    | .wiederBeantragt e a => decide (e < j ∧ j ≤ a)
+  let spaetWieder : Bool := match f.entzug with
+    | .wiederBeantragt _ a => decide (2026 ≤ a ∧ a < j)
+    | _ => false
+  let r := und (und (begunstigt f) (ofBool (!entzogen))) (wirkt f j)
+  let s := if aufhebungJahr ≤ j then und r (if spaetWieder then .offen else f.gewaehrtBis2026) else r
+  if Datum.lt f.bezugsfertig geltungsbeginn then .offen
+  else match s with
+    | .nein => .nein
+    | _ => if Datum.lt f.anzeige f.bezugsfertig then .offen else s
 
 /-! ## Sätze und Beispiele -/
 
 /-- Beispiel: Neubau auf früher verbautem Grund; die Fläche wächst auf das Eineinhalbfache (lit c). -/
 def beispielNeubau : Fall :=
   { bauart := .neubau, verbaut := true, dreiJahreNachAbbruch := false, abbruchGeboten := false,
-    flaecheAlt := 100, flaecheNeu := 150, wohnzweckHalb := true, beherbergungHalb := false,
+    flaecheAlt := 100, flaecheNeu := 150, wohnzweckHalb := true, beherbergungHalb := false, zusammenHalb := false,
     nurGewerblich := false, flaecheGewerblich := 0, bezugsfertig := ⟨2010, 11, 15⟩,
     anzeige := ⟨2011, 9, 30⟩, nutzungBisOkt := true, baubehoerde := .ja, entzug := .keiner }
 
@@ -194,13 +218,34 @@ theorem neubau_grenze_eineinhalb :
   decide
 
 /-- Unverbauter Grund ist immer ein Neubau; die Fläche spielt dann keine Rolle. -/
-theorem neubau_unverbaut : neubauGilt { beispielNeubau with verbaut := false, flaecheNeu := 10 } = true := by decide
+theorem neubau_unverbaut (f : Fall) (h : f.verbaut = false) : neubauGilt f = true := by
+  simp [neubauGilt, h]
+
+example : neubauGilt { beispielNeubau with verbaut := false, flaecheNeu := 10 } = true :=
+  neubau_unverbaut _ rfl
 
 /-- Nutzung: 120 m² sonstige gewerbliche Fläche genügen, 121 m² nicht (ohne Wohn- oder Beherbergungsanteil). -/
 theorem nutzung_grenze_120 :
-    nutzungGenuegt { beispielNeubau with wohnzweckHalb := false, nurGewerblich := true, flaecheGewerblich := 120 } = true ∧
-    nutzungGenuegt { beispielNeubau with wohnzweckHalb := false, nurGewerblich := true, flaecheGewerblich := 121 } = false := by
+    nutzungGenuegt { beispielNeubau with wohnzweckHalb := false, nurGewerblich := true, flaecheGewerblich := 120 } = .ja ∧
+    nutzungGenuegt { beispielNeubau with wohnzweckHalb := false, nurGewerblich := true, flaecheGewerblich := 121 } = .nein := by
   decide
+
+/-- Wohnen und Beherbergung nur zusammen zur Hälfte: `offen`. -/
+theorem nutzung_zusammen_offen :
+    nutzungGenuegt { beispielNeubau with wohnzweckHalb := false, zusammenHalb := true } = .offen := by
+  decide
+
+/-- Der 30. September 2012 ist ein Sonntag: eine Anzeige am Montag, 1. Oktober 2012, ist für das Jahr 2012 `offen`, ab 2013 wirkt
+    die Befreiung. -/
+theorem anzeige_wochenende_offen :
+    befreitImJahr { beispielNeubau with bezugsfertig := ⟨2011, 11, 15⟩, anzeige := ⟨2012, 10, 1⟩ } 2012 = .offen ∧
+    befreitImJahr { beispielNeubau with bezugsfertig := ⟨2011, 11, 15⟩, anzeige := ⟨2012, 10, 1⟩ } 2013 = .ja := by
+  decide +kernel
+
+/-- Auch bei einer Anzeige schon im Jahr der Beendigung verlangt das erste Jahr die Nutzung (§ 4 Abs 3 Z 2). -/
+theorem anzeige_im_beendigungsjahr_ohne_nutzung :
+    befreitImJahr { beispielNeubau with anzeige := ⟨2010, 12, 1⟩, nutzungBisOkt := false } 2011 = .nein := by
+  decide +kernel
 
 /-- Die Anzeige am 30. September 2011 (vor dem 1. Oktober) bewirkt die Befreiung schon ab 2011. -/
 theorem anzeige_30_september : befreitImJahr beispielNeubau 2011 = .ja ∧ befreitImJahr beispielNeubau 2012 = .ja := by
@@ -228,6 +273,12 @@ def beispielEntzug : Fall := { beispielNeubau with entzug := .wirksamIm 2015 }
 theorem entzug_2015 : befreitImJahr beispielEntzug 2015 = .ja ∧ befreitImJahr beispielEntzug 2016 = .nein := by
   decide +kernel
 
+/-- Wiederherstellung (§ 5 Abs 3), beantragt 2017: 2017 noch nicht befreit, ab 2018 wieder. -/
+theorem wiedergewaehrung_2018 :
+    befreitImJahr { beispielNeubau with entzug := .wiederBeantragt 2015 2017 } 2017 = .nein ∧
+    befreitImJahr { beispielNeubau with entzug := .wiederBeantragt 2015 2017 } 2018 = .ja := by
+  decide +kernel
+
 /-- Die Anzeige vor dem 1. Oktober, die baubehördliche Feststellung aber noch offen: die Lage ist `offen`. -/
 def beispielOffen : Fall := { beispielSpaet with anzeige := ⟨2011, 9, 30⟩, baubehoerde := .offen }
 
@@ -240,13 +291,17 @@ theorem sbg_vor_inkrafttreten_offen :
   decide +kernel
 
 /-- Hat die Baubehörde die Übereinstimmung verneint, ist die Befreiung auch bei später Anzeige ausgeschlossen (`nein`). -/
-theorem baubehoerde_nein : befreitImJahr { beispielNeubau with baubehoerde := .nein } 2012 = .nein := by
+theorem baubehoerde_nein : befreitImJahr { beispielSpaet with baubehoerde := .nein } 2013 = .nein := by
   decide +kernel
 
-/-- Ab 2027 ist das Gesetz aufgehoben; das Modell gibt dafür `offen`, nicht `nein`. -/
+/-- Eine junge Befreiung, die 2027 noch läuft. -/
 def beispielJung : Fall := { beispielNeubau with bezugsfertig := ⟨2020, 11, 15⟩, anzeige := ⟨2021, 9, 30⟩ }
 
-theorem nach_aufhebung_offen : befreitImJahr beispielJung 2027 = .offen := by
+/-- Nach der Aufhebung: bis Ende 2026 gewährt bleibt, nicht gewährt endet, unbekannt ist `offen`. -/
+theorem nach_aufhebung :
+    befreitImJahr { beispielJung with gewaehrtBis2026 := .ja } 2027 = .ja ∧
+    befreitImJahr { beispielJung with gewaehrtBis2026 := .nein } 2027 = .nein ∧
+    befreitImJahr beispielJung 2027 = .offen := by
   decide +kernel
 
 end AustrianLawLean.SlbgBautenGrStBG

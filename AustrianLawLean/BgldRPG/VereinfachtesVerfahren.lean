@@ -45,8 +45,8 @@ Modell für § 44 offen (Lesart). Die Widmungskategorien sind die Ziffern des §
 ## Nicht modelliert
 
 * § 44 Abs 4 (Auflage, Verständigung; Auflage zwei Wochen mit `Entwicklungskonzept.auflageLangGenug`), Abs 6 und 7.
-* § 44a Abs 2 (Anpassungen an Katastralmappe und Gemeindegrenzen), Abs 3 (Auflage zwei Wochen, ebenso), Abs 5 und 7.
-* § 44b (parallel laufende Verfahren). § 44a Abs 6 verweist auf ‚Abs. 2 und 4‘, gemeint ist nach dem Aufbau wohl die Auflage des
+* § 44a Abs 2 (Anpassungen an Katastralmappe und Gemeindegrenzen, Eintragungen nach §§ 33a, 40a und 45 Abs 2, Kenntlichmachungen nach § 32), Abs 3 (Auflage zwei Wochen, ebenso), Abs 5 und 7.
+* § 44b (parallel laufende Verfahren; Abs 2 erlaubt dort nach der Auflage nur Änderungen ohne kumulative Auswirkungen). § 44a Abs 6 verweist auf ‚Abs. 2 und 4‘, gemeint ist nach dem Aufbau wohl die Auflage des
   Abs 3; § 44b Abs 4 verweist auf ‚Abs. 4‘ für den Datenabgleich des Abs 3 (mutmaßliche Verweisfehler, nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.

@@ -68,6 +68,7 @@ Nutzflächengrenze des § 1 Abs 1 gilt laut RIS seit 12. Mai 2023; für Vollendu
 * Die Frühjahrs-2020-Hemmung ist als Lesart übernommen; ob sie für Fristen der BAO gilt, ist nicht belegt.
 * Die Befreiungszeit von 20 Jahren sind 20 Kalenderjahre, die auf das Jahr der Vollendung folgen (§ 4 Abs 2). Lesart wie beim
   Burgenland: das Jahr 20 Jahre nach der Vollendung ist noch befreit.
+* Ein Antrag vor der Vollendung zählt als rechtzeitig (Lesart).
 * Die Zwei-Jahres-Frist des § 4 Abs 1 wird nach Monaten gezählt (`plusJahre`, Klemmregel) und der Verschiebung nach § 108 Abs 3 BAO
   unterworfen (§ 6 Abs 3: BAO für das Verfahren). Liegt der Antrag zwischen dem rechnerischen und dem verschobenen Ende, ist die Lage
   `offen` (`rechtzeitigBis`).
@@ -152,7 +153,7 @@ def rechtzeitigBis (von rechnerisch eingebracht : Datum) : Wertung :=
 def grenzeLitA (personen : Nat) (rollstuhl : Bool) : Nat := if 5 < personen ∨ rollstuhl then 150 else 130
 
 /-- § 1 Abs 1 lit b: Die Grenze der neu geschaffenen Nutzfläche je Wohnung nach Haushaltsgröße, bei Dienstnehmer- und Mietwohnungen
-    80 m² (Lesart: für alle Haushaltsgrößen). `none` bei einem Haushalt ohne Person (unmögliche Eingabe).
+    80 m² (Lesart: für alle Haushaltsgrößen). `none` bei einem Haushalt ohne Person (unmögliche Eingabe; bei Mietwohnungen kommt es auf die Zahl nicht an).
     @key p1/abs1 -/
 def grenzeLitB (personen : Nat) (miet : Bool) : Option Nat :=
   if miet then some 80 else
@@ -216,9 +217,7 @@ def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
     | .keiner => false
     | .wirksamIm e => decide (e < j)
   let r := und (und (gegenstand f) (wirkt f j)) (ofBool (!beendet))
-  match r with
-  | .nein => .nein
-  | _ => if Datum.lt (vollendetAm f) geltungsbeginn then .offen else r
+  if Datum.lt (vollendetAm f) geltungsbeginn then .offen else r
 
 /-- § 5 Abs 3 Satz 1: Der Einheitswert der nicht befreiten Teile wird auf volle 100 Euro abgerundet (Beträge in ganzen Euro). -/
 def rundeEW (ew : Nat) : Nat := ew / 100 * 100
@@ -257,7 +256,7 @@ theorem vlbg_frist_einen_tag_spaeter : wirkt beispielSpaet 2026 = .nein ∧ wirk
 
 /-- Die Vollendung am Donnerstag, 8. Mai 2025: die Zwei-Jahres-Frist endet am Samstag, 8. Mai 2027, und verschiebt sich nach der
     Lesart des § 108 Abs 3 BAO auf Montag, den 10. Mai. Der Antrag am Sonntag, 9. Mai 2027, ist daher `offen` (für 2026); ab 2027
-    gilt die Befreiung, wenn die übrigen Voraussetzungen erfüllt sind,. -/
+    gilt die Befreiung, wenn die übrigen Voraussetzungen erfüllt sind. -/
 def beispielVerschoben : Fall :=
   { beispielFall with meldung := ⟨2025, 5, 8⟩, antrag := ⟨2027, 5, 9⟩ }
 
@@ -282,7 +281,12 @@ theorem benutzung_frueher : vollendetAm { beispielFall with benutzungFrueher := 
 theorem grenze_litb : grenzeLitB 1 false = some 70 ∧ grenzeLitB 5 false = some 130 ∧ grenzeLitB 1 true = some 80 := by
   decide
 
-/-- Keine Person im Haushalt ist eine unmögliche Eingabe: `none`, nicht eine Grenze. -/
+/-- Die Lesart „80 m² für alle Mietwohnungen“: für eine Person mehr, für drei Personen weniger als nach der Tabelle. -/
+theorem grenze_miet_lesart : grenzeLitB 1 true = some 80 ∧ grenzeLitB 1 false = some 70 ∧
+    grenzeLitB 3 true = some 80 ∧ grenzeLitB 3 false = some 110 := by
+  decide
+
+/-- Bei einer Wohnung, die keine Mietwohnung ist, ist ein Haushalt ohne Person eine unmögliche Eingabe: `none`. -/
 theorem grenze_null_personen : grenzeLitB 0 false = none := by decide
 
 /-- Die geförderte Wohnung: 130 m² genügen, 150 m² bei Rollstuhl oder mehr als fünf Personen. -/

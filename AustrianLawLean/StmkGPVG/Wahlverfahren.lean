@@ -143,14 +143,15 @@ def zeitUndOrtKundgemacht (wahltag kundmachung : Datum) : Wertung :=
 /-! ## §§ 32 und 34: nach der Wahl -/
 
 /-- § 32 Abs 1: Vorschläge für den Zentralausschuss (Gemeinden bis 2 000 Bedienstete) binnen zwei Wochen nach der Kundmachung des
-    Wahlergebnisses, nur von Wählergruppen mit mindestens einem Mandat in den Dienststellenausschüssen. @key p32/abs1/satz1 -/
-def zentralvorschlagZulaessig (kundmachung einbringung : Datum) (mandate : Nat) : Wertung :=
-  if Datum.lt kundmachung inkraft then .offen
+    Wahlergebnisses, nur von Wählergruppen mit mindestens einem Mandat in den Dienststellenausschüssen. Für Gemeinden mit mehr als
+    2 000 Bediensteten gilt die Regel nicht (`offen`). @key p32/abs1/satz1 -/
+def zentralvorschlagZulaessig (kundmachung einbringung : Datum) (mandate bedienstete : Nat) : Wertung :=
+  if Datum.lt kundmachung inkraft ∨ 2000 < bedienstete then .offen
   else Wertung.und (Wertung.ofBool (decide (0 < mandate)))
     (rechtzeitigMitOderOhneVerschiebung (kundmachung.plusTage 14) einbringung)
 
 /-- § 32 Abs 1 Satz 2: Von den Bewerbern eines Vorschlags zählen höchstens die ersten dreimal so vielen wie Mandate; die übrigen gelten
-    als nicht angeführt. @key p32/abs1/satz2 -/
+    als nicht angeführt. `mandate` ist hier die Zahl aller zu vergebenden Mandate, nicht die der Wählergruppe. @key p32/abs1/satz2 -/
 def zaehlendeBewerber {α : Type} (bewerber : List α) (mandate : Nat) : List α := bewerber.take (3 * mandate)
 
 /-- § 34 Abs 2: Die Wahl gilt als angenommen, wenn der Gewählte nicht binnen drei Arbeitstagen nach der Verständigung erklärt, sie
@@ -231,7 +232,7 @@ set_option maxRecDepth 100000 in
 /-- Zentralausschuss und Doppelwahl: Vorschlag nach Kundmachung am 7. Juni 2027 bis 21. Juni, nur mit Mandat; bei zwei Mandaten zählen
     sechs Bewerber; wer in einer Woche nicht wählt, wird gestrichen. Beschwerde zwei Arbeitstage nach Zustellung am 10. Juni 2027. -/
 theorem stmkgpvg_nach_der_wahl :
-    zentralvorschlagZulaessig ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ 1 = .ja ∧ zentralvorschlagZulaessig ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ 0 = .nein ∧
+    zentralvorschlagZulaessig ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ 1 500 = .ja ∧ zentralvorschlagZulaessig ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ 0 500 = .nein ∧
     zaehlendeBewerber [1, 2, 3, 4, 5, 6, 7] 2 = [1, 2, 3, 4, 5, 6] ∧
     aufAllenGestrichen ⟨2027, 6, 7⟩ ⟨2027, 6, 30⟩ none = .ja ∧ aufAllenGestrichen ⟨2027, 6, 7⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 6, 14⟩) = .nein ∧
     beschwerdeRechtzeitig ⟨2027, 6, 10⟩ ⟨2027, 6, 12⟩ .ja = .ja ∧ beschwerdeRechtzeitig ⟨2027, 6, 10⟩ ⟨2027, 6, 14⟩ .ja = .offen ∧

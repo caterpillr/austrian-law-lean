@@ -35,7 +35,7 @@ theorem frage_stmk_gemeinde_enthebung :
 
 set_option maxRecDepth 100000 in
 /-- **Frage:** Ihre steirische Gemeinde will Sie versetzen und hat das dem Dienststellenausschuss am 1. März 2027 mitgeteilt. Kann der
-Ausschuss am 16. März 2027 noch wirksam Einspruch erheben?
+Ausschuss am 16. März 2027 noch wirksam Einspruch erheben? (Einen Zentralausschuss gibt es in Ihrer Gemeinde nicht.)
 **Antwort:** Nein. Ein begründeter Einspruch ist innerhalb von zwei Wochen zu erheben, gerechnet ab der Mitteilung also bis 15. März. Ein
 rechtzeitiger Einspruch muss dem Organ der Gemeinde vorgelegt werden, das entscheidet (§ 10 Abs 6 des Gemeinde-Personalvertretungsgesetzes
 1994). -/
@@ -60,7 +60,7 @@ theorem frage_stmk_gemeinde_karenz : Ausschuss.ruhtBeiKarenzOderDienst ⟨2027, 
 /-- **Frage:** Sie wurden in einer steirischen Gemeinde zur Personalvertretung gewählt und arbeiten fünf Tage pro Woche. Haben Sie in einer
 Funktionsperiode Anspruch auf 15 Tage Bildungsfreistellung für eine geeignete Schulung?
 **Antwort:** Ja. Der Anspruch reicht bis zu drei Wochen, bezahlt und mindestens vier Wochen vorher anzukündigen. Bis zu fünf Wochen kann der
-Dienstgeber nur in Ausnahmefällen gewähren (§ 39 des Gemeinde-Personalvertretungsgesetzes 1994). -/
+Dienstgeber nur in Ausnahmefällen und bei Interesse an einer besonderen Ausbildung gewähren (§ 39 des Gemeinde-Personalvertretungsgesetzes 1994). -/
 theorem frage_stmk_gemeinde_bildung : Freistellung.bildungsfreistellung 5 0 15 .ja .nein = some .anspruch := by
   decide
 

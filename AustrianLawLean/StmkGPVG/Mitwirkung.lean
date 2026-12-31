@@ -115,7 +115,8 @@ def einvernehmenVorher (ziffer : Nat) (sofort unaufschiebbar : Wertung) : Option
 
 /-- § 10 Abs 4 und 6: verhandeln bzw. zur Kenntnis bringen „spätestens zwei Wochen vor der Entscheidung oder Antragstellung“.
     Bei Maßnahmen, die sofort getroffen werden müssen (Abs 8), gelten die Absätze 2 bis 6 nicht: `ja` heißt hier, dass keine Frist
-    verletzt ist. @key p10/abs4/satz1 @key p10/abs6 -/
+    verletzt ist. Die Ausnahme vom Einvernehmen für unaufschiebbare Maßnahmen (Abs 3) ist hier nicht erfasst: Die Frage ist nur,
+    ob zwei Wochen vorher befasst wurde. @key p10/abs4/satz1 @key p10/abs6 -/
 def befassungRechtzeitig (entscheidung befassung : Datum) (sofort : Wertung) : Wertung :=
   if Datum.lt entscheidung inkraft then .offen else Wertung.oder sofort (spaetestensVor entscheidung befassung 14)
 
@@ -133,10 +134,11 @@ def einspruchVorzulegen (mitteilung einspruch : Datum) (begruendet sofort : Wert
     (Wertung.und begruendet (rechtzeitigMitOderOhneVerschiebung (mitteilung.plusTage 14) einspruch))
 
 /-- § 10 Abs 5: Kommt im Verfahren des Abs 4 kein Einvernehmen zustande, ist vor der Entscheidung in der gemeinderätlichen
-    Personalkommission zu beraten. `none`, wenn es keinen Dienststellenausschuss und damit keine Kommission gibt (§ 47 Abs 1).
+    Personalkommission zu beraten. `none`, wenn es keinen Dienststellenausschuss und damit keine Kommission gibt (§ 47 Abs 1). Bei
+    Maßnahmen, die sofort getroffen werden müssen, gilt Abs 5 nicht (Abs 8). Unaufschiebbare Maßnahmen nach Abs 3 sind nicht erfasst.
     @key p10/abs5 -/
-def kommissionZuBefassen (ausschussBesteht : Bool) (einvernehmenErzielt : Wertung) : Option Wertung :=
-  if ausschussBesteht then some (Wertung.nicht einvernehmenErzielt) else none
+def kommissionZuBefassen (ausschussBesteht : Bool) (einvernehmenErzielt sofort : Wertung) : Option Wertung :=
+  if ausschussBesteht then some (Wertung.und (Wertung.nicht sofort) (Wertung.nicht einvernehmenErzielt)) else none
 
 /-- Zusammensetzung nach § 47 Abs 2. -/
 structure Sitze where
@@ -202,7 +204,8 @@ theorem stmkgpvg_zustaendig_beispiele :
     einvernehmenVorher 7 .ja .nein = some .nein ∧ einvernehmenVorher 11 .offen .nein = some .offen ∧
     einvernehmenVorher 14 .nein .nein = none ∧
     zustaendig .kenntnis true = .zentralausschuss ∧ zustaendig .kenntnis false = .dienststellenausschuss ∧
-    zustaendig .urlaubseinteilung true = .dienststellenausschuss ∧ kommissionZuBefassen true .nein = some .ja ∧ kommissionZuBefassen false .nein = none := by
+    zustaendig .urlaubseinteilung true = .dienststellenausschuss ∧ kommissionZuBefassen true .nein .nein = some .ja ∧ kommissionZuBefassen false .nein .nein = none ∧
+    kommissionZuBefassen true .nein .ja = some .nein := by
   decide
 
 set_option maxRecDepth 100000 in

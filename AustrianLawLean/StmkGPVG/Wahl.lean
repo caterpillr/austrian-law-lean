@@ -97,7 +97,7 @@ Lesarten sind Lesarten des Textes.
   `erfasst` in `aktivesWahlrecht`, nicht geprüft.
 * § 9 Abs 2 (Stichtag der Bediensteten zählt; Eingabe), § 9 Abs 3.
 * § 24 (Wahlausschüsse, Zusammensetzung nach dem Stärkeverhältnis), § 25 (Ruhen der Mitgliedschaft zu einem Wahlausschuss).
-* § 28 Abs 2 (drei Tage Prüfung). Wählerlisten, Kundmachungen, Annahme und Anfechtung (§§ 27 bis 29, 34, 36) stehen in
+* § 28 Abs 2 (drei Tage Prüfung). Wählerlisten, Kundmachungen, Annahme und Anfechtung (§§ 27 bis 29, 32, 34, 36) stehen in
   `StmkGPVG.Wahlverfahren`, die Wahlperiode (§ 22) in `StmkGPVG.Ausschuss`.
 * § 23 Abs 2 Z 2 und Abs 4 (Disziplinarstrafen, Dienstenthebung, Wählbarkeitsausschluss nach § 40 Abs 4) sind Eingaben (`ausgeschlossen`), nicht
   geprüft. § 23 Abs 4 Z 1 (leitende Bedienstete mit Einfluss) ist ebenfalls Eingabe.

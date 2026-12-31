@@ -220,7 +220,7 @@ def krankheitRuht (tage : Nat) : Bool := decide (42 < tage)
 /-- § 19 Abs 1 Z 2: Ruht die Funktion während eines Karenzurlaubes oder Präsenz- oder Zivildienstes von `von` bis einschließlich `bis`?
     Länger als drei Monate: `ja`. Kürzer, aber länger als sechs Wochen: `offen`, denn nach Abs 6 ruht die Funktion auch, wenn jemand „für
     länger als sechs Wochen beurlaubt“ ist; ob die Drei-Monats-Regel des Abs 1 Z 2 das für diese Abwesenheiten verdrängt, sagt der Text
-    nicht. @key p19/abs1/z2 -/
+    nicht. Ob auch ein Präsenz- oder Zivildienst eine Beurlaubung ist, ist ebenso nicht gesagt. @key p19/abs1/z2 -/
 def ruhtBeiKarenzOderDienst (von bis : Datum) : Wertung :=
   if Datum.lt von inkraft ∨ Datum.lt bis von then .offen
   else match laengerAlsDreiMonate von bis with
@@ -286,9 +286,10 @@ def vorzeitigesEnde (g : Endegruende) : Wertung :=
   Wertung.oder g.aufgelassen (Wertung.oder g.unterHaelfte (Wertung.oder g.ruecktritt (Wertung.oder g.enthebung (Wertung.oder g.aufloesung g.aufsichtAufgeloest))))
 
 /-- § 21 Satz 2: In den Fällen des § 20 Abs 2 Z 2 bis 5 ist die Neuwahl binnen sechs Wochen nach Beendigung der Tätigkeit auszuschreiben
-    (für den Rest der Periode). Bei Auflassung der Dienststelle (Z 1) nennt der Text keine. @key p21/t1/satz2 -/
-def neuwahlAusschreibung (ende ausschreibung : Datum) : Wertung :=
-  if Datum.lt ende inkraft then .offen
+    (für den Rest der Periode). Bei Auflassung der Dienststelle (Z 1) und bei Auflösung durch die Aufsicht (§ 46a) nennt der Text
+    keine: ohne festgestellten Fall nach Z 2 bis 5 (`fallMitFrist`) ist es `offen`. @key p21/t1/satz2 -/
+def neuwahlAusschreibung (ende ausschreibung : Datum) (fallMitFrist : Wertung) : Wertung :=
+  if Datum.lt ende inkraft ∨ fallMitFrist ≠ .ja then .offen
   else rechtzeitigMitOderOhneVerschiebung (ende.plusTage 42) ausschreibung
 
 /-- § 22: das fünfte Jahr nach dem Wahltag (der Jahrestag). `none` für Wahltage vor dem 3. Juni 2014. @key p22/t1/satz1 -/
@@ -370,7 +371,7 @@ theorem stmkgpvg_ausschuss_fristen :
     konstituierungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ konstituierungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
     konstituierungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
     konstituierungEinberufung ⟨2027, 3, 29⟩ ⟨2027, 3, 15⟩ = .ja ∧ konstituierungEinberufung ⟨2027, 3, 29⟩ ⟨2027, 3, 16⟩ = .nein ∧
-    neuwahlAusschreibung ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = .ja ∧ neuwahlAusschreibung ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ = .nein ∧
+    neuwahlAusschreibung ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ .ja = .ja ∧ neuwahlAusschreibung ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ .ja = .nein ∧
     sitzungEinberufungRechtzeitig ⟨2027, 5, 25⟩ ⟨2027, 5, 12⟩ .nein = .nein ∧
     pvVersammlungEinberufung ⟨2027, 5, 25⟩ ⟨2027, 5, 11⟩ .nein = .ja := by
   decide
