@@ -96,7 +96,8 @@ def waehlbar (geburt wahltag : Datum) (mitgliedAmAusschreibung staatsbuergerOder
 /-- § 3 Abs 3 Satz 2: zwischen Stichtag und Wahltag liegen mindestens zehn Wochen. Ab 71 Tagen Abstand (70 volle Tage dazwischen) `ja`,
 bei genau 70 Tagen `offen` (Zählweise nicht geregelt), darunter `nein`. -/
 def stichtagZulaessig (stichtag wahltag : Datum) : Wertung :=
-  if decide (stichtag.toTag + 71 ≤ wahltag.toTag) then .ja
+  if !decide (2000 ≤ stichtag.jahr) then .offen
+  else if decide (stichtag.toTag + 71 ≤ wahltag.toTag) then .ja
   else if decide (stichtag.toTag + 70 = wahltag.toTag) then .offen
   else .nein
 

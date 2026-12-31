@@ -83,7 +83,7 @@ def kostenbeitragCent : Nat := 40000
 def rueckwaertsFrist (wahltag : Datum) (tage : Nat) (tag : Datum) : Wertung :=
   let k := Fristende.argKalender .offen
   let g := wahltag.toTag - tage
-  if !inFassung wahltag then .offen
+  if !inFassung wahltag || !decide (2000 ≤ tag.jahr) then .offen
   else (Fristende.Fristfunktion.rueckwaertsBehoerde.ende k g).rechtzeitig tag.toTag
 
 /-- § 28 Abs 1 Satz 1 NÖ LAK-WO: Der Wahlvorschlag ist spätestens 60 Tage vor dem Wahltag bis 13 Uhr vorzulegen. Mit `bisDreizehnUhr`
@@ -91,7 +91,7 @@ meldet der Aufrufer, ob die Handlung bis 13 Uhr geschah (Pflichtfeld, keine Vore
 es ‚nein‘; ist dieser Tag frei, ist auch ein Einlangen bis 13 Uhr ‚offen‘. -/
 def wahlvorschlagRechtzeitig (wahltag eingang : Datum) (bisDreizehnUhr : Bool) : Option Wertung :=
   let g := wahltag.toTag - 60
-  if !inFassung wahltag then none
+  if !inFassung wahltag || !decide (2000 ≤ eingang.jahr) then none
   else
     let vor := Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) g
     if eingang.toTag = g && !bisDreizehnUhr then some .nein
