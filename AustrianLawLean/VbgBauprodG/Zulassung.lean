@@ -25,7 +25,13 @@ Frühere Fassungen sind nicht gelesen.
 ## Befunde
 
 Die Bautechnische Zulassung ist auf höchstens fünf Jahre befristet und vor Ablauf verlängerbar; vor der Fassung vom
-13. Juli 2021 sagt das Modell nichts (`vbg_stichtag_zulassung`).
+13. Juli 2021 sagt das Modell nichts (`vbg_zulassung_grenze`, `vbg_stichtag_zulassung`).
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 3 Abs 2 nennt für die Bereitstellung kein Einbauzeichen, § 36 Abs 1 lit i bestraft die Bereitstellung ohne das Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
 
 ## Nicht modelliert
 
@@ -75,13 +81,13 @@ def verwendungAb : Datum := ⟨2014, 1, 22⟩
 def verwendungOeA (stichtag : Datum) (p : Produkt) : Pruefung :=
   seit verwendungAb stichtag (if p.serie then oeA .stets p else .nichtGeregelt)
 
-/-- § 3: Bereitstellung eines Produkts der Baustoffliste ÖA auf dem Markt.
+/-- § 3: Bereitstellung eines Produkts der Baustoffliste ÖA auf dem Markt. Ohne Einbauzeichen ist ein sonst erfülltes Ergebnis `offen`, weil § 36 Abs 1 lit i die Bereitstellung ohne das Zeichen bestraft.
 
 @key 20000747/p3/abs2
 @key 20000747/p3/abs3
 @nicht-modelliert 20000747/p3/abs4: Verhältnis zur Verordnung (EU) Nr. 305/2011 -/
 def bereitstellungOeA (stichtag : Datum) (p : Produkt) : Pruefung :=
-  seit bereitstellungAb stichtag (oeA .keines p)
+  seit bereitstellungAb stichtag (marktOhneZeichen true p)
 
 /-- § 3: Bereitstellung eines harmonisierten Produkts (Baustoffliste ÖE).
 
@@ -101,16 +107,17 @@ def verwendungOeE (stichtag : Datum) (p : Harmonisiert) : Pruefung :=
 def sonstigeVerwendung (stichtag : Datum) (inListe zulassung : Bool) (baurecht : Wertung) : Pruefung :=
   seit sonstigeAb stichtag (sonstige inListe zulassung baurecht)
 
-/-- § 10: Darf das Einbauzeichen angebracht werden? `registriert`: Für das Produkt liegt eine Registrierung vor.
+/-- § 10: Darf das Einbauzeichen angebracht werden? `registriert`: Für das Produkt liegt eine Registrierung vor. `serie`: in Serie oder
+    serienähnlich hergestellt (sonst `nichtGeregelt`).
 
 @key 20000747/p10/abs2
 @nicht-modelliert 20000747/p10/abs1: Verweis auf den Anhang der Vereinbarung für die Form des Zeichens
 @nicht-modelliert 20000747/p10/abs3: widerlegbare Vermutung der Verwendbarkeit -/
-def zeichenAnbringen (stichtag : Datum) (registriert : Bool) (entsprichtGesetz : Wertung) : Pruefung :=
-  seit zeichenAb stichtag (anbringen false registriert entsprichtGesetz)
+def zeichenAnbringen (stichtag : Datum) (serie registriert : Bool) (entsprichtGesetz : Wertung) : Pruefung :=
+  seit zeichenAb stichtag (if serie then anbringen false registriert entsprichtGesetz else .nichtGeregelt)
 
 /-- §§ 7 und 8: Liegen die Voraussetzungen der Registrierung vor? `vorgesehen`: Die Baustoffliste ÖA sieht für das
-    Produkt eine Registrierung vor.
+    Produkt eine Registrierung vor. Nur für Serienprodukte.
 
 @key 20000747/p7/abs2
 @key 20000747/p7/abs1
@@ -121,23 +128,24 @@ def zeichenAnbringen (stichtag : Datum) (registriert : Bool) (entsprichtGesetz :
 @key 20000747/p8/abs3
 @nicht-modelliert 20000747/p8/abs4: formlose Mitteilung und Bescheid auf Verlangen -/
 def registrierungVoraussetzungen (stichtag : Datum) (vorgesehen : Bool) (p : Produkt) : Pruefung :=
-  seit registrierungAb stichtag (registrierung vorgesehen p)
+  seit registrierungAb stichtag (if p.serie then registrierung vorgesehen p else .nichtGeregelt)
 
 /-- § 14 Abs 4: Höchstens fünf Jahre, ab Erteilung (`beginn`) bzw. ab dem bisherigen Ablauf. `none` vor der
     gelesenen Fassung oder bei einem Ende vor dem Beginn. Abs 1 (wer in welchen Fällen beantragen kann) und Abs 3
     (Zurückweisung) rechnet `antragVoraussetzungen`.
 
-@key 20000747/p14/abs1
-@key 20000747/p14/abs3
-@nicht-modelliert 20000747/p14/abs4/satz1-3: Entscheidung mit Bescheid, Erteilung bei Vorliegen der Voraussetzungen für die Verwendung (ohne eigene Maßstäbe) und Vorschreibungen
-@key 20000747/p14/abs4/satz4
-@nicht-modelliert 20000747/p14/abs5: Inhalte, die die Zulassung enthalten muss
-@nicht-modelliert 20000747/p14/abs6: Rechte Dritter bleiben unberührt
-@nicht-modelliert 20000747/p14/abs7: Anerkennung von Zulassungen anderer Länder (in der Eingabe `zulassung`) -/
+@key 20000747/p14/abs4/satz4 -/
 def zulassungBefristung (beginn ende : Datum) : Option Bool :=
   if Datum.lt beginn zulassungAb then none else befristung beginn ende
 
-/-- § 14 Abs 1 und 3: der Antrag auf eine Bautechnische Zulassung. -/
+/-- § 14 Abs 1 und 3: der Antrag auf eine Bautechnische Zulassung.
+
+@key 20000747/p14/abs1
+@key 20000747/p14/abs3
+@nicht-modelliert 20000747/p14/abs4/satz1-3: Entscheidung mit Bescheid, Erteilung bei Vorliegen der Voraussetzungen für die Verwendung (ohne eigene Maßstäbe) und Vorschreibungen
+@nicht-modelliert 20000747/p14/abs5: Inhalte, die die Zulassung enthalten muss
+@nicht-modelliert 20000747/p14/abs6: Rechte Dritter bleiben unberührt
+@nicht-modelliert 20000747/p14/abs7: Anerkennung von Zulassungen anderer Länder (in der Eingabe `zulassung`) -/
 def antragVoraussetzungen (stichtag : Datum) (istHersteller sitzEwr : Bool) (einFall keineAuswirkung keineNotwendigkeit : Wertung) :
     Pruefung :=
   seit zulassungAb stichtag
@@ -146,12 +154,12 @@ def antragVoraussetzungen (stichtag : Datum) (istHersteller sitzEwr : Bool) (ein
      | .nichtErfuellt => .nichtErfuellt
      | _ => if zulassungsantrag einFall keineAuswirkung keineNotwendigkeit = .nichtErfuellt then .nichtErfuellt else .offen)
 
-/-- § 14 Abs 4: Ist der Antrag auf Verlängerung am Tag `tag` noch vor Ablauf gestellt? Ein freier letzter Tag
+/-- § 14 Abs 4: Ist der Antrag auf Verlängerung, der am Tag `tag` einlangt, noch vor Ablauf gestellt? `postAufgabe`: Tag der Übergabe an die Post. Ein freier letzter Tag
     rückt auf den nächsten Werktag (Lesart im gemeinsamen Modul). `none` vor der gelesenen Fassung.
 
 @key 20000747/p14/abs4/satz5 -/
-def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) : Option Wertung :=
-  if Datum.lt tag zulassungAb then none else some (antragRechtzeitig erteilt ablauf tag)
+def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) (postAufgabe : Option Datum) : Option Wertung :=
+  if Datum.lt tag zulassungAb then none else some (antragRechtzeitig erteilt ablauf tag postAufgabe)
 
 /-- § 14 Abs 2: Zurückweisung wegen unvollständiger oder mangelhafter Unterlagen.
 
@@ -162,8 +170,8 @@ def unterlagenPruefung (stichtag : Datum) (mangelhaft : Bool) (nichtErgaenzt fri
 /-! ## Sätze und Beispiele -/
 
 /-- Verlängerungsantrag zum Ablauf Freitag, 27. Februar 2026: an diesem Tag rechtzeitig, am Samstag nicht. -/
-example : verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ = some .ja ∧
-    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ = some .nein := by
+example : verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 27⟩ none = some .ja ∧
+    verlaengerungRechtzeitig ⟨2022, 2, 28⟩ ⟨2026, 2, 27⟩ ⟨2026, 2, 28⟩ none = some .nein := by
   decide +kernel
 
 example : unterlagenPruefung ⟨2026, 3, 1⟩ true .ja .ja = .nichtErfuellt ∧
@@ -194,9 +202,9 @@ example :
     verwendungOeE ⟨2026, 3, 1⟩ ⟨false, .ja, false⟩ = .nichtErfuellt ∧
     verwendungOeE ⟨2026, 3, 1⟩ ⟨true, .offen, false⟩ = .offen ∧
     sonstigeVerwendung ⟨2026, 3, 1⟩ false false .nein = .nichtErfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ false .ja = .nichtErfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ true .ja = .erfuellt ∧
-    zeichenAnbringen ⟨2026, 3, 1⟩ true .nein = .offen ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true false .ja = .nichtErfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true true .ja = .erfuellt ∧
+    zeichenAnbringen ⟨2026, 3, 1⟩ true true .nein = .offen ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true true .ja .nein .nein = .erfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ false false .ja .nein .nein = .nichtErfuellt ∧
     antragVoraussetzungen ⟨2026, 3, 1⟩ true false .ja .nein .nein = .offen ∧
@@ -207,7 +215,8 @@ example :
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .ja, false, false⟩ = .erfuellt ∧
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .nein, false, false⟩ = .nichtErfuellt ∧
     registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨true, .nein, true, false⟩ = .erfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false ⟨true, .ja, true, false⟩ = .nichtErfuellt := by
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false ⟨true, .ja, true, false⟩ = .nichtErfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true ⟨false, .ja, false, false⟩ = .nichtGeregelt := by
   decide
 
 /-- Vor dem 13. Juli 2021 sagt das Modell zur Befristung nichts. -/
