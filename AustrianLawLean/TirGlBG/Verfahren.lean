@@ -30,7 +30,8 @@ es eine offene Lesart, ob sie sich verschieben: zwischen rechnerischem und versc
 
 Lehrer an öffentlichen Pflichtschulen und an öffentlichen land- und forstwirtschaftlichen Berufs- und
 Fachschulen fallen nicht unter das 1. Hauptstück (§ 1 Abs 2); für den Gemeindedienst gilt es sinngemäß mit den Abweichungen des
-§ 56, von denen hier nur die zum Entgeltbericht gerechnet sind.
+§ 56, von denen hier nur die zum Entgeltbericht gerechnet sind (lit b, e und q stehen in `TirGlBG.Entgelttransparenz` und
+`TirGlBG.Organe`).
 
 Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 6. 2026.
 
@@ -70,7 +71,7 @@ Keine bekannt.
 * Andauernde Belästigung: Ob die drei Jahre des § 42 Abs 2 mit dem ersten oder dem letzten Tag beginnen, sagt der Text nicht;
   nach dem ersten Fristende ist das Ergebnis offen.
 * Die Dienstrechtsgesetze, auf die § 42 Abs 1 lit e und § 46 Abs 1 verweisen; das Verfahren der Kommission (§§ 39 bis 41, 43);
-  die Vertrauenspersonen (§ 47, § 88 Abs 6); die statistischen Erhebungen (§ 11e); der Bericht nach § 11c Abs 1 lit a bis g.
+  der Bericht nach § 11c Abs 1 lit a bis g.
 * Ob eine Auskunft vollständig und richtig ist (§ 11b Abs 2) und ob Entgeltunterschiede gerechtfertigt sind (§ 11c Abs 5):
   Wertungen.
 -/
@@ -82,7 +83,6 @@ namespace AustrianLawLean.TirGlBG
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
 /-!
-@nicht-modelliert 20001057/p11b@LTI40056159/abs1: Gegenstand der Auskunft und Weg über die Vertretung; keine Frist.
 @nicht-modelliert 20001057/p11b@LTI40056159/abs2/satz2: barrierefreie Form, keine Rechtsfolge im Modell.
 @nicht-modelliert 20001057/p11b@LTI40056159/abs3: jährliche Information durch den Dienstgeber, ohne Frist und Folge.
 @nicht-modelliert 20001057/p11b@LTI40056159/abs4: Bescheid bei Verweigerung, Verfahren.
@@ -113,8 +113,6 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 @nicht-modelliert 20001057/p46@LTI40056141/abs6: Gehör im Verfahren.
 @nicht-modelliert 20001057/p56@LTI40056147/t1: Sinngemäße Anwendung für Gemeinden; die Bezeichnungen treten an die Stelle der Landesbezeichnungen.
 @nicht-modelliert 20001057/p56@LTI40056147/lita: Ausnahme der §§ 1, 45 Abs 10 und 52, hier nicht berührt.
-@nicht-modelliert 20001057/p56@LTI40056147/litb: Entgeltentwicklung nach § 11a, nicht modelliert (Gemeinden unter 50).
-@nicht-modelliert 20001057/p56@LTI40056147/lite: Frauenförderungsprogramm (mehr als 20 Bedienstete), nicht modelliert.
 @nicht-modelliert 20001057/p56@LTI40056147/litf: Zusammensetzung der Kommissionen für Gemeinden.
 @nicht-modelliert 20001057/p56@LTI40056147/litg: Beschlussfähigkeit (drei Mitglieder) der Kommission Innsbruck.
 @nicht-modelliert 20001057/p56@LTI40056147/lith: Kanzleigeschäfte.
@@ -126,14 +124,11 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 @nicht-modelliert 20001057/p56@LTI40056147/litn: Aufgaben der Beauftragten in Innsbruck durch Verordnung.
 @nicht-modelliert 20001057/p56@LTI40056147/lito: Verweis auf Gemeindedienstrecht.
 @nicht-modelliert 20001057/p56@LTI40056147/litp: Verweis für das Schlichtungsverfahren; die Fristen des § 46 gelten sinngemäß.
-@nicht-modelliert 20001057/p56@LTI40056147/litq: Vertrauenspersonen (vier Wochen Vorschlagsfrist der Dienstnehmervertretung), nicht modelliert.
 @nicht-modelliert 20001057/p56@LTI40056147/litr: Aufgaben der Vertrauenspersonen.
 @nicht-modelliert 20001057/p56@LTI40056147/lits: Unvereinbarkeit der Beauftragten.
 @nicht-modelliert 20001057/p88@LTI40056157/abs1: Inkrafttreten, `geltungsbeginn` des Moduls `TirGlBG.Entschaedigung`.
 @nicht-modelliert 20001057/p88@LTI40056157/abs2: Außerkrafttreten der Vorgängergesetze.
 @nicht-modelliert 20001057/p88@LTI40056157/abs3: Funktionsträger bleiben im Amt.
-@nicht-modelliert 20001057/p88@LTI40056157/abs5: statistische Erhebungen (31. März 2028), § 11e nicht modelliert.
-@nicht-modelliert 20001057/p88@LTI40056157/abs6: Bestellung der Vertrauenspersonen (1. Juli 2027).
 -/
 
 /-! ## Beruflicher Aufstieg (§§ 16 und 17) -/
