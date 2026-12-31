@@ -83,6 +83,8 @@ Suche im RIS nach dem Titel „Salzburger Volksbefragungsgesetz“ (VwGH, LVwG, 
 
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 7 bis 10, 12 bis 15, 17, 19, 22, 23 Salzburger Volksbefragungsgesetz | `beispiel_zehn_prozent_genau`, `beispiel_unterstuetzung_sechs_monate`
+
 namespace AustrianLawLean.SlbgVolksbefragungsG
 
 open AustrianLawLean.Grundlagen

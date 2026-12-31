@@ -87,6 +87,8 @@ Rechtssatz, den dieses Modul auslegt. Alle Lesarten oben sind Lesarten des Model
 
 -/
 
+-- Modultabelle: §§ 1, 3 bis 7, 9 bis 11, 14, 15, 19, 21 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel`
+
 namespace AustrianLawLean.BgldVolksbegehrensG
 
 open AustrianLawLean.Grundlagen

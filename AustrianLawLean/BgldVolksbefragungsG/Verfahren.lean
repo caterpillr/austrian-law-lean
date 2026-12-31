@@ -76,6 +76,8 @@ Rechtssatz, den dieses Modul auslegt.
 
 -/
 
+-- Modultabelle: §§ 1, 4, 6 bis 10, 12 bis 14, 19, 21, 22 Burgenländisches Volksbefragungsgesetz | `beispiel_abstimmungstag_wahltag`, `beispiel_stimmberechtigt_zwei_zeitpunkte`
+
 namespace AustrianLawLean.BgldVolksbefragungsG
 
 open AustrianLawLean.Grundlagen

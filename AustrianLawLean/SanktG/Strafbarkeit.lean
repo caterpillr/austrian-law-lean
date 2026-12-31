@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 # Sanktionengesetz 2024: gerichtliche Strafbarkeit bei Verstößen gegen Sanktionen (§§ 16 bis 16h SanktG)
 
 Quelle: Sanktionengesetz 2024 (SanktG 2024), Gesetzesnummer 20012831, Gesamtfassung im RIS, Stand 2026-12-31.
-Fassung: §§ 16 bis 16h in der Fassung BGBl. I Nr. 109/2026. Dokumentnummern: § 16 NOR40283186, § 16a NOR40283188, § 16b NOR40283189, § 16e NOR40283192, § 16h NOR40283195, § 23 NOR40283187. Nach § 23 Abs 4 treten sie mit dem Tag nach der Kundmachung in Kraft,
+Fassung: §§ 16 bis 16h in der Fassung BGBl. I Nr. 109/2026. Dokumentnummern: § 16 NOR40283186, § 16a NOR40283188, § 16b NOR40283189, § 16e NOR40283192, § 16h NOR40283195. Nach § 23 Abs 4 treten sie mit dem Tag nach der Kundmachung in Kraft,
 also am 2026-12-24 (Fassungsstichtag `fassungsstichtag`). Für Taten davor gilt der frühere Text, der hier nicht modelliert ist:
 `inFassung` gibt dafür `none` zurück, das heißt ‚offen‘, nie ‚nein‘ (§ 19 Abs 2 und § 23 Abs 4).
 

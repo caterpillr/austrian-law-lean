@@ -75,6 +75,8 @@ Keine.
 
 -/
 
+-- Modultabelle: §§ 1 bis 6 NÖ Wohnbeihilfenverordnung 1990: Beihilfe, Minderung, Darlehen | `beihilfe_hoechstens_aufwand`, `darlehen_begrenzt`
+
 namespace AustrianLawLean.NOeWBV1990
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

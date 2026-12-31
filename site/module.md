@@ -507,6 +507,7 @@
 | [`Alltagsfristen/NOeKAG.lean`](AustrianLawLean/Alltagsfristen/NOeKAG.lean) | Übersichtsseite Fristen: Rechnung über den Kostenbeitrag bestreiten (§§ 45a, 47 NÖ KAG) | `noekag_spitalsrechnung_zwei_wochen` |
 | [`Alltagsfristen/NOeKHG.lean`](AustrianLawLean/Alltagsfristen/NOeKHG.lean) | Übersichtsseite Fristen: Niederösterreich, Entschädigung nach Katastropheneinsatz (§ 21 NÖ KatHG 2016) | `noekhg_entschaedigung_ein_jahr` |
 | [`Alltagsfristen/NOeLAKWO.lean`](AustrianLawLean/Alltagsfristen/NOeLAKWO.lean) | Übersichtsseite Fristen: Berichtigungsantrag zur Wahl der NÖ Landarbeiterkammer binnen 14 Tagen (§ 19 Abs 1 NÖ LAK-WO) | `noe_lak_berichtigung_vierzehn_tage` |
+| [`Alltagsfristen/NOeLWO.lean`](AustrianLawLean/Alltagsfristen/NOeLWO.lean) | Übersichtsseite Fristen: Landwirtschaftskammerwahl in Niederösterreich (§§ 20, 24, 44 NÖ LWO 2018) | `nlwo_fristen_berichtigung`, `nlwo_fristen_wahlkarte` |
 | [`Alltagsfristen/NoeMSchLG.lean`](AustrianLawLean/Alltagsfristen/NoeMSchLG.lean) | Übersichtsseite Fristen: Schutzfrist nach der Geburt im NÖ Landes- und Gemeindedienst, acht bis sechzehn Wochen; Karenzmeldungen der Mutter (§§ 4, 15, 15b NÖ MSchLG); Meldefristen der Elternteilzeit (§ 11 NÖ VKUG, §§ 15a, 15f NÖ MSchLG) | `noe_schutzfrist_acht_wochen`, `noe_karenz_meldungen`, `noe_teilzeit_meldefristen`, `noe_anschluss_meldungen` |
 | [`Alltagsfristen/NOePartFinG.lean`](AustrianLawLean/Alltagsfristen/NOePartFinG.lean) | Übersichtsseite Fristen: NÖ Parteienförderung, Antrag (§ 4 Abs 1) | `noe_partei_antrag_sechs_monate` |
 | [`Alltagsfristen/NOePPAG.lean`](AustrianLawLean/Alltagsfristen/NOePPAG.lean) | Übersichtsseite Fristen: Niederösterreich, Begehren beim Patienten-Entschädigungsfonds (§ 11 Abs 3 und 4 NÖ PPAG) | `noe_fonds_ein_jahr`, `noe_fonds_entgegennahme_drei_jahre` |
@@ -1470,6 +1471,8 @@
 | [`BgldVergRSG/Gebuehren.lean`](AustrianLawLean/BgldVergRSG/Gebuehren.lean) | §§ 21 bis 23 Bgld. VergRSG: Gebühr, Rückerstattung der Hälfte, Ersatz, Mutwillensstrafe | `bgld_rueckzug_nach_klaglosstellung` |
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
 | [`BgldVolksabstG/Abstimmung.lean`](AustrianLawLean/BgldVolksabstG/Abstimmung.lean) | §§ 1, 4, 6, 7 Abs 1 bis 3, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze_bgld_abst` |
+| [`BgldVolksbefragungsG/Verfahren.lean`](AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean) | §§ 1, 4, 6 bis 10, 12 bis 14, 19, 21, 22 Burgenländisches Volksbefragungsgesetz | `beispiel_abstimmungstag_wahltag`, `beispiel_stimmberechtigt_zwei_zeitpunkte` |
+| [`BgldVolksbegehrensG/Verfahren.lean`](AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean) | §§ 1, 3 bis 7, 9 bis 11, 14, 15, 19, 21 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel` |
 | [`BgldWettGebG/Gebuehren.lean`](AustrianLawLean/BgldWettGebG/Gebuehren.lean) | §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt` |
 | [`BgldWettGebG/Sorgfalt.lean`](AustrianLawLean/BgldWettGebG/Sorgfalt.lean) | §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt` |
 | [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw` |
@@ -3594,6 +3597,8 @@
 | [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
 | [`KraftlG/Aufgebot.lean`](AustrianLawLean/KraftlG/Aufgebot.lean) | §§ 1, 2, 7, 8, 9, 12, 14, 17 KraftlG 1951 | `inhaber_laengste`, `anmeldung_samstag`, `kraftlos_grenze`, `verlustanzeige_grenze` |
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
+| [`KrMatG/Bewilligung.lean`](AustrianLawLean/KrMatG/Bewilligung.lean) | §§ 1 Abs 2, 3 Abs 5, 4 Abs 2, 5 Abs 2a und 3 KMG (Verbringung, Ausnahmen, Globalbewilligung, Aufbewahrung) | `beispielEinfuhrEU`, `beispielGlobal` |
+| [`KrMatG/Strafen.lean`](AustrianLawLean/KrMatG/Strafen.lean) | §§ 7 und 8 KMG (Strafrahmen gerichtlich und verwaltungsrechtlich, Subsidiarität) | `beispielGewerbsmaessig`, `beispielVerwaltungsgeld` |
 | [`KrntBJPG/Zulassung.lean`](AustrianLawLean/KrntBJPG/Zulassung.lean) | §§ 4, 7, 9 und 11 K-BJPG (Kärnten): Termin, Zulassung und Nachsicht, Fachkurse, Wiederholung | `zulassung_feststehend_schlaegt_offen`, `praxis_unter_zehn_jahren_nein` |
 | [`KrntFleischUG/Gesetz.lean`](AustrianLawLean/KrntFleischUG/Gesetz.lean) | §§ 8, 11, 12, 14 und 16 Kärntner Fleischuntersuchungsgebührengesetz 2015 | `abrechnung_bei_rechtzeitig`, `abrechnung_ohne_antrag`, `vorschuss_nie_ohne_rueckstand` |
 | [`KrntFleischUG/Tarif.lean`](AustrianLawLean/KrntFleischUG/Tarif.lean) | §§ 1 bis 6 Kärntner Fleischuntersuchungsgebührenverordnung | `gebuehr_ist_summe`, `kontrolle_hoechstens`, `ueberpruefung_unbestaetigt` |
@@ -4285,6 +4290,11 @@
 | [`NOeLVBG/Urlaub.lean`](AustrianLawLean/NOeLVBG/Urlaub.lean) | §§ 43, 44, 71 Abs 11 NÖ LVBG (Erholungsurlaub: Ausmaß, Eintrittsjahr, Kürzung) | `hoehe_grenze_43`, `eintrittsjahr_beispiel`, `kuerzung_nie_unter_verbraucht` |
 | [`NOeLVBG/Vorrueckung.lean`](AustrianLawLean/NOeLVBG/Vorrueckung.lean) | §§ 23 Abs 3, 29, 30, 31 Abs 6 bis 8 NÖ LVBG (Vorrückung, Höchststufenzulage, Ergänzungszulage) | `noe_stufe_monoton`, `termin_nach_vortag` |
 | [`NOeLVwG/Ruhestand.lean`](AustrianLawLean/NOeLVwG/Ruhestand.lean) | § 5 Abs 2 Z 1, 3, 4, § 27 Abs 2, § 38 NÖ LVwGG | `ruhestandEnde`, `endetDurchVerurteilung`, `ruhestandWirksam` |
+| [`NOeLWO/Stimmabgabe.lean`](AustrianLawLean/NOeLWO/Stimmabgabe.lean) | §§ 37, 41 bis 44, 50, 56 NÖ LWO 2018: Wahlzeit, Wahlkarte, Briefwahl | `lwo_wahlkarte_antrag_grenze`, `lwo_briefwahl_frist_grenze`, `lwo_briefwahl_nichtig_gdw` |
+| [`NOeLWO/Stimmzettel.lean`](AustrianLawLean/NOeLWO/Stimmzettel.lean) | §§ 58 bis 60 NÖ LWO 2018: Gültigkeit der Stimmzettel im Wahlkuvert | `lwo_zwei_parteien_ungueltig`, `lwo_leerer_zettel_schadet_nicht`, `lwo_hoechstens_eine_stimme` |
+| [`NOeLWO/Termine.lean`](AustrianLawLean/NOeLWO/Termine.lean) | § 84 NÖ LWO 2018: Fristen ohne Verschiebung am Wochenende | `lwo_frist_am_sonntag_nicht_verschoben` |
+| [`NOeLWO/Waehlerverzeichnis.lean`](AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean) | §§ 16 bis 27 NÖ LWO 2018: Wählerverzeichnis, Berichtigung, Beschwerde | `lwo_berichtigung_grenze`, `lwo_ausbildung_wortlaut_offen`, `lwo_ohne_eintragung_keine_wahl` |
+| [`NOeLWO/Wahlvorschlag.lean`](AustrianLawLean/NOeLWO/Wahlvorschlag.lean) | §§ 28 bis 36 NÖ LWO 2018: Einreichung, Unterschriften, Mängel, Zurückziehung | `lwo_unterschriften_hoechstens_vierzig`, `lwo_vorschlag_einreichfrist_grenze`, `lwo_nicht_eingebracht_vor_behebung` |
 | [`NOeMSchG/Foerderung.lean`](AustrianLawLean/NOeMSchG/Foerderung.lean) | §§ 12 und 13 NÖ MSchG 2000 bis 2026 (Basis-, Wochenstunden-, Strukturförderung, Kürzung) | `basis_monoton`, `punkte_steigt_mit_stufe` |
 | [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
@@ -4336,6 +4346,7 @@
 | [`NoeVergNG/Gebuehren.lean`](AustrianLawLean/NoeVergNG/Gebuehren.lean) | § 21 NÖ Vergabe-Nachprüfungsgesetz, § 1 NÖ Vergabe-Pauschalgebührenverordnung | `pauschalgebuehr`, `noe_gebuehr_rueckzug` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
 | [`NOeVKG/Teilzeit.lean`](AustrianLawLean/NOeVKG/Teilzeit.lean) | §§ 8, 11 bis 13 NÖ VKUG (Adoption, Teilzeit, Meldung, spätere Karenz), keine Entscheidung | `adoption_grenzen`, `teilzeit_monate_beispiele` |
+| [`NOeWBV1990/Wohnbeihilfe.lean`](AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean) | §§ 1 bis 6 NÖ Wohnbeihilfenverordnung 1990: Beihilfe, Minderung, Darlehen | `beihilfe_hoechstens_aufwand`, `darlehen_begrenzt` |
 | [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `schwer_hoeher_gdw` |
 | [`NOeWettG/Wettschutz.lean`](AustrianLawLean/NOeWettG/Wettschutz.lean) | §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz` |
 | [`NOeWettG/Wettterminalabgabe.lean`](AustrianLawLean/NOeWettG/Wettterminalabgabe.lean) | §§ 21 bis 23, 30 NÖ Wettgesetz | `monatsAbgabe_voll`, `monatsAbgabe_le` |
@@ -4403,6 +4414,7 @@
 | [`OFG/Verfahren.lean`](AustrianLawLean/OFG/Verfahren.lean) | §§ 3 Abs 2, 16 Abs 3 und 18 Abs 6, 10, 12, 13 Satz 3, 14 und 15 OFG | `jahresfristen_enden`, `rueckwirkung_nach_frist` |
 | [`OoeAbgG/Strafen.lean`](AustrianLawLean/OoeAbgG/Strafen.lean) | §§ 10 bis 12 und 14 Oö. AbgG | `hinterziehung_hoch_wie_fahrlaessig` |
 | [`OOeAG/Schutzfrist.lean`](AustrianLawLean/OOeAG/Schutzfrist.lean) | § 5 Abs 1 bis 3 Oö. Archivgesetz (Schutzfrist 30 Jahre, Vereinbarung offen, besondere Kategorien mit 100 Jahren) | `ooe_vor_fassung`, `ooe_zugang_beispiele` |
+| [`OoeAntidiskrVerfV/Bestellung.lean`](AustrianLawLean/OoeAntidiskrVerfV/Bestellung.lean) | § 1 Abs 1 bis 3, § 4 Abs 1 der Verordnung (Oö. Antidiskriminierungsstelle) | `regulaerImFenster`, `ausschreibungEnde`, `bewerbungsfristWertung`, `stellungnahmeRechtzeitig` |
 | [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
@@ -4432,6 +4444,9 @@
 | [`OoeFwG/Mitglieder.lean`](AustrianLawLean/OoeFwG/Mitglieder.lean) | §§ 23, 24, 26, 27 Oö. FWG 2015 (Aufnahme, Austritt, Ausschluss, Suspendierung, Kommandantenwahl, Enthebung) | `amt_frueher_als_mitgliedschaft`, `kommandant_grenzen_ooe`, `wahljahr_grenzen` |
 | [`OoeFwG/Pflichten.lean`](AustrianLawLean/OoeFwG/Pflichten.lean) | §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist` |
 | [`OoeGemVerbG/Organe.lean`](AustrianLawLean/OoeGemVerbG/Organe.lean) | §§ 5a, 7, 8, 10 Oö. Gemeindeverbändegesetz: Wahl- und Sitzungsfristen, Vorstandsgröße, Vertretung, Einwohnerstichtag | `nachwahlRechtzeitig`, `vorstandGroesseZulaessig`, `einwohnerStichtag` |
+| [`OoeGlBG/Entgelttransparenz.lean`](AustrianLawLean/OoeGlBG/Entgelttransparenz.lean) | § 8c Abs 2, 4 bis 5 Oö. Gleichbehandlungsgesetz 2021 | `berichtFuer`, `korrekturPflicht`, `auskunftFrist`, `korrekturFrist` |
+| [`OoeGlBG/Entschaedigung.lean`](AustrianLawLean/OoeGlBG/Entschaedigung.lean) | § 18 Abs 3 und 4 Oö. Gleichbehandlungsgesetz 2021 | `mindestBelaestigungAb`, `mindestDiskriminierungAb` |
+| [`OoeGlBG/Fristen.lean`](AustrianLawLean/OoeGlBG/Fristen.lean) | § 19 Abs 1 bis 5 und 7, § 8a Abs 8, § 24 Abs 4 bis 6 und 8 Oö. Gleichbehandlungsgesetz 2021 | `endeVon`, `rechtzeitigMitHemmung`, `hemmungUrlaubEnde`, `gutachtenFrist` |
 | [`OoeGO/Aufsicht.lean`](AustrianLawLean/OoeGO/Aufsicht.lean) | §§ 98, 101 bis 108 Oö. GemO (Oberösterreich, Aufsicht) | `anonym_nie_ooe`, `rechtswidrigkeit_bleibt`, `ein_aufloesungsgrund_genuegt_ooe` |
 | [`OoeGO/Bezuege.lean`](AustrianLawLean/OoeGO/Bezuege.lean) | § 34 Oö. GemO | `vizeProzent_monoton`, `verspaeteter_bescheid_hindert_nicht` |
 | [`OoeGO/Gemeindegebiet.lean`](AustrianLawLean/OoeGO/Gemeindegebiet.lean) | §§ 7 bis 10, 12, 13, 13a Oö. GemO | `ooe_nur_zum_ersten_jaenner`, `ooe_verwaltungsgemeinschaft_beginnt` |
@@ -4755,6 +4770,8 @@
 | [`SanG/Ruhen.lean`](AustrianLawLean/SanG/Ruhen.lean) | §§ 16, 25, 26, 50, 51 SanG (Ruhen, Entziehung, Fortbildung) | `erloschen_erst_ab_sieben`, `ruht_nie_ohne_grund` |
 | [`SanG/Umfang.lean`](AustrianLawLean/SanG/Umfang.lean) | §§ 30, 32, 34, 35, 39, 40, 42 bis 44, 47 SanG (Stunden, Prüfung) | `ohne_vorsitz_nicht_beschlussfaehig` |
 | [`SanG/Zulassung.lean`](AustrianLawLean/SanG/Zulassung.lean) | §§ 27, 28, 36, 38, 41 SanG (Aufnahme und Ausschluss) | `venenzugang_nur_mit_arzneimittel` |
+| [`SanktG/Strafbarkeit.lean`](AustrianLawLean/SanktG/Strafbarkeit.lean) | §§ 16, 16a, 16b, 16e, 16g und 16h SanktG 2024 (Strafrahmen, Wertgrenze 100 000 Euro, Ausnahmen, Fassungsstichtag 2026-12-24) | `beispielTransaktion`, `beispielMeldung` |
+| [`SanktG/Verwaltungsstrafen.lean`](AustrianLawLean/SanktG/Verwaltungsstrafen.lean) | §§ 17 und 18 SanktG 2024 (Verwaltungsstrafen bis 150 000 und 5 000 000 Euro, Verjährung drei und fünf Jahre) | `beispielErschleichen`, `beispielVerfolgung` |
 | [`SBBG/Sozialbetrug.lean`](AustrianLawLean/SBBG/Sozialbetrug.lean) | §§ 5, 8, 8a, 9, 12 SBBG (Haftung des Auftraggebers, Widerspruch gegen die Mitteilung, Nicht-Abwicklung von Geldtransaktionen, Löschung, Veröffentlichung) | `haftung_auftraggeber`, `nichtAbwicklung_grenze`, `widerspruch_bao_grenze` |
 | [`SbgBauPolG/Querschnitt.lean`](AustrianLawLean/SbgBauPolG/Querschnitt.lean) | § 2 Sbg. BauPolG 1997 | `gartenhaus_frei_nur_wenn`, `pv_schutzgebiet_freistehend`, `einfriedung_randfaelle` |
 | [`SbgBergNaturwachtV/Bestellung.lean`](AustrianLawLean/SbgBergNaturwachtV/Bestellung.lean) | §§ 3, 22, 23 Sbg. Berg- und Naturwachtverordnung, § 56 Abs 2 Sbg. Naturschutzgesetz | `voraussetzungen`, `enthebungPflicht`, `beschlussfaehig` |
@@ -4783,6 +4800,8 @@
 | [`SbgFluechtUnterkG/Gesetz.lean`](AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean) | §§ 2 bis 4 Salzburger Flüchtlingsunterkünftegesetz 2022 (Raumordnung, Container, Befristung) | `gilt`, `raumordnungZulaessig`, `containerBefreit`, `bautechnikBestandEntspricht`, `bautechnikAusnahmeZuGewaehren` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
+| [`SbgGlBG/Entschaedigung.lean`](AustrianLawLean/SbgGlBG/Entschaedigung.lean) | §§ 12, 13, 16, 19 Abs 1 Salzburger Gleichbehandlungsgesetz | `bewerbungsersatz`, `entgeltEntschaedigung`, `aufstiegErsatz`, `belaestigungMindestAb` |
+| [`SbgGlBG/Fristen.lean`](AustrianLawLean/SbgGlBG/Fristen.lean) | § 20 Abs 1 bis 4, § 36 Abs 4 und 7, § 55 Abs 1 Salzburger Gleichbehandlungsgesetz | `fristEndeCovid`, `rechtzeitigMitHemmung`, `gutachtenFrist`, `ersteinschaetzungAntragFrist` |
 | [`SbgGO/Aufsicht.lean`](AustrianLawLean/SbgGO/Aufsicht.lean) | §§ 22, 67, 68, 69, 70 und 72 Sbg. GdO 2019 (Salzburg) | `kassenkredit_bis_fuenf_prozent`, `ohne_genehmigung_keine_wirkung` |
 | [`SbgGO/Gemeinderat.lean`](AustrianLawLean/SbgGO/Gemeinderat.lean) | §§ 30 Abs 1, 3 und 4, 31 Abs 1 bis 3, 35 Abs 1 SbgGO (Salzburg) | `sbg_vorlauf_woche`, `beschlussfaehig_neuerlich_ohne_zahl`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt` |
 | [`SbgGO/Haushalt.lean`](AustrianLawLean/SbgGO/Haushalt.lean) | §§ 55, 56, 57, 58, 59, 60 und 61 Sbg. GdO 2019 (Salzburg) | `defizit_gedeckt_ausgeglichen`, `einberufung_ein_mitglied_alt_neu` |
@@ -4910,6 +4929,7 @@
 | [`SbgStrG/Einmuendungen.lean`](AustrianLawLean/SbgStrG/Einmuendungen.lean) | §§ 16, 26, 42 Sbg. LStG 1972 (Zustimmung zu Zufahrten, erfasste Straßen, Außerkrafttreten des Bescheids durch Anrufung des Gerichts) | `benutzungsaenderung_zustimmung`, `gericht_nach_frist_nein` |
 | [`SbgStrG/Enteignung.lean`](AustrianLawLean/SbgStrG/Enteignung.lean) | §§ 13, 15, 15a, 16 Salzburger Landesstraßengesetz 1972 (gerichtliche Entschädigung, Rückübereignung, Vorarbeiten) | `alt_erloschen_2011`, `unzulaessiger_aufwand_zaehlt_nicht` |
 | [`SbgStrG/Genossenschaft.lean`](AustrianLawLean/SbgStrG/Genossenschaft.lean) | §§ 32 bis 34 Sbg. Landesstraßengesetz 1972 (Straßengenossenschaft: Bildung, Miteigentümer, Beitragsschlüssel) | `zwangsbildung_braucht_anteile`, `miteigentuemer_uneinig_ist_nein` |
+| [`SbgSUVSB/Sonderbedarfe.lean`](AustrianLawLean/SbgSUVSB/Sonderbedarfe.lean) | §§ 1 bis 7 und 9 Sonderbedarfe Salzburg (Ersparnisregel, Geburt, Schulmittel, Wohnraum, Anmietungsobergrenzen, Hausrat, Beibehaltung) | `heranziehungUnterbleibt`, `haftungUebernehmbar`, `zwei_ueber_eins` |
 | [`SbgSUVW/Wohnen.lean`](AustrianLawLean/SbgSUVW/Wohnen.lean) | § 1 bis 5 SUV-Wohnen (Salzburg) | `beispiel_stadt_eine_person`, `umland_nie_hoeher_als_stadt` |
 | [`SbgUIG/Umweltinformation.lean`](AustrianLawLean/SbgUIG/Umweltinformation.lean) | §§ 26, 27, 28, 29, 30, 31 UUIG Salzburg: Fristen für Umweltinformationen, Bescheidfrist, Schranken | `verlaengerung_kuerzt_nie`, `emission_nur_z1_z4_z5`, `beispiel_samstag_frist` |
 | [`SbgVAG/Anmeldung.lean`](AustrianLawLean/SbgVAG/Anmeldung.lean) | §§ 3, 13, 14, 23, 30 Salzburger Veranstaltungsgesetz 2026 | `kleinveranstaltung_grenze`, `ausnahme_anmeldung_grenze`, `karfreitag_verbot` |
@@ -5039,6 +5059,7 @@
 | [`SlbgTZG/Besamung.lean`](AustrianLawLean/SlbgTZG/Besamung.lean) | §§ 10 bis 15 Sbg. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `embryo_nur_tierarzt` |
 | [`SlbgTZG/Strafen.lean`](AustrianLawLean/SlbgTZG/Strafen.lean) | § 25 Sbg. TZG 2021 (Strafrahmen, Ersatzfreiheitsstrafe, Versuch) | `strafparagraph` |
 | [`SlbgTZG/Verfahren.lean`](AustrianLawLean/SlbgTZG/Verfahren.lean) | §§ 2, 3, 5, 6, 24 Sbg. TZG 2021 (Erlöschen und Entzug der Anerkennung, Überprüfung, Genehmigung durch Schweigen) | `antrag_haelt_die_anerkennung` |
+| [`SlbgVolksbefragungsG/Verfahren.lean`](AustrianLawLean/SlbgVolksbefragungsG/Verfahren.lean) | §§ 1, 3, 4, 7 bis 10, 12 bis 15, 17, 19, 22, 23 Salzburger Volksbefragungsgesetz | `beispiel_zehn_prozent_genau`, `beispiel_unterstuetzung_sechs_monate` |
 | [`SlbgWettUG/Bewilligung.lean`](AustrianLawLean/SlbgWettUG/Bewilligung.lean) | §§ 10 bis 14, 32b S.WuG | `slbg_betriebsleiter_sechs_monate`, `slbg_verzicht_genuegt` |
 | [`SlbgWettUG/Strafen.lean`](AustrianLawLean/SlbgWettUG/Strafen.lean) | § 34 Abs 2 S.WuG | `slbg_strafe_b_nur_fuer_liste`, `slbg_strafe_z3_lit_b_widerspruch` |
 | [`SlbgWettUG/Wettkunden.lean`](AustrianLawLean/SlbgWettUG/Wettkunden.lean) | §§ 15, 16 Abs 4, 18 Abs 1, 20 Abs 4, 21, 24c, 24l, 40 Abs 2 S.WuG | `slbg_einsatz_grenze`, `slbg_zustimmung_fiktion` |
@@ -5433,6 +5454,8 @@
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
+| [`StmkLGlBG/Entschaedigung.lean`](AustrianLawLean/StmkLGlBG/Entschaedigung.lean) | §§ 17, 21, 25 Abs 3 Steiermärkisches Landes-Gleichbehandlungsgesetz 2023 | `ersatzHaetteStelle`, `ersatzBessereEignung`, `aufstiegErsatz`, `belaestigungMindestCent` |
+| [`StmkLGlBG/Fristen.lean`](AustrianLawLean/StmkLGlBG/Fristen.lean) | § 27 Abs 1 bis 9, § 24 Abs 1, § 40 Abs 6 bis 10, § 45 Abs 1 Steiermärkisches Landes-Gleichbehandlungsgesetz 2023 | `endeNachHemmung`, `rechtzeitigMitHemmung`, `bewerberFrist`, `gutachtenAntragFrist`, `umsetzungFrist` |
 | [`StmkLSRG/Landessanitaetsrat.lean`](AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean) | §§ 2, 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen` |
 | [`StmkLTGO/Beschluss.lean`](AustrianLawLean/StmkLTGO/Beschluss.lean) | GO Landtag Steiermark § 58, § 34 Abs 2, § 31 Abs 1: Beschluss, Ausschuss und Untersuchungsausschuss | `landtagGueltig`, `ausschussBeschlussfaehig`, `untersuchungsEinsetzbar` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
@@ -5681,6 +5704,8 @@
 | [`StRegG/Auskunft.lean`](AustrianLawLean/StRegG/Auskunft.lean) | §§ 9, 9a, 9d, 10, 10a, 10b, 11 StRegG | `leer_erst_ohne_eintraege`, `nach_fuenf_jahren_gesperrt` |
 | [`StRegG/Loeschung.lean`](AustrianLawLean/StRegG/Loeschung.lean) | §§ 12, 13b StRegG | `loeschung_nie_vor_zwei_jahren`, `bereinigung_nach_1989_nie` |
 | [`StRegG/Mitteilungen.lean`](AustrianLawLean/StRegG/Mitteilungen.lean) | §§ 2, 7, 8 StRegG (Benachrichtigung des Gerichts, Vermerk eines anhängigen Verfahrens) | `ausschliessend_beendet_allgemein`, `mehr_mitteilung_nie_mehr_pflicht` |
+| [`StrFzBG/Bussgeld.lean`](AustrianLawLean/StrFzBG/Bussgeld.lean) | §§ 8, 9 Straßenfahrzeug-Beschaffungsgesetz | `strfzbg_hoechstgrenze_beispiel`, `verhaengung_2028_offen`, `lage_verjaehrt_vor_offen` |
+| [`StrFzBG/Mindestanteile.lean`](AustrianLawLean/StrFzBG/Mindestanteile.lean) | §§ 5, 6, 7 Straßenfahrzeug-Beschaffungsgesetz | `m3Emissionsfrei_halb`, `anteil_grenze_leicht`, `lesart_je_kategorie`, `zeitraum_erster_beginn`, `berichtTermin_2025` |
 | [`StudFG/Antrag.lean`](AustrianLawLean/StudFG/Antrag.lean) | §§ 15, 29, 39 StudFG | `antragsfenster_grenzen`, `spaet_ab_monat`, `master_grenzen`, `zuverdienst_aliquot` |
 | [`StudFG/Beihilfe.lean`](AustrianLawLean/StudFG/Beihilfe.lean) | §§ 6, 7, 18, 20, 26, 30 bis 32 StudFG | `nach_zwei_semestern_dreissig`, `grenze_erhoeht_sich`, `mehr_abzug_nie_mehr`, `ohne_erfolg_keine_beihilfe` |
 | [`StudFG/DiagrammStudienbeihilfe.lean`](AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean) | Studienbeihilfe (StudFG) als Entscheidungsbaum | `abschluss_wie_modell`, `doktorat_wie_modell`, `alter_wie_modell`, `erfolg_wie_modell`, `abschnitt_wie_modell`, `diplom_wie_modell`, `wechsel_wie_modell`, `ausnahme_wie_modell`, `rueckzahlung_wie_modell` |
