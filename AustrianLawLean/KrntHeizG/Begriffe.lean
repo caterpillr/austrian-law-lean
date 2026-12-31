@@ -42,7 +42,6 @@ Altanlagen-Regel (Anl. 4 Art II Abs 2) geht nicht aus dem Datum, sondern aus ein
 * § 32 Abs 2 (Außerkrafttreten des Vorgängergesetzes LGBl. Nr. 63/1998) und Anl. 4 Art II Abs 2 (Registrierung der Altanlagen bis
   1. Jänner 2020): die Altanlagen-Regel geht als Eingabe `bestand` ein, ihr Datum ist nicht gerechnet.
 
-@key 20000257/p2/abs3
 @key 20000257/p3/z33
 @key 20000257/p3/z38a
 @key 20000257/p20a/abs1

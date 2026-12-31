@@ -22,7 +22,6 @@ def wohnungsaufwandStadtSalzburg : Jahr → List Nat
   | .j2027 => [hoechstWohnungsaufwand .stadtSalzburg 1 ⟨2027, 1, 1⟩ true false 0,
       hoechstWohnungsaufwand .stadtSalzburg 2 ⟨2027, 1, 1⟩ true false 0].filterMap id
 
-theorem zeileWohnungsaufwandStadtSalzburg :
-    wohnungsaufwandStadtSalzburg .j2026 = [66000, 78000] ∧ wohnungsaufwandStadtSalzburg .j2027 = [66000, 78000] := by decide
+theorem zeileWohnungsaufwandStadtSalzburg : wohnungsaufwandStadtSalzburg .j2026 = [66000, 78000] ∧ wohnungsaufwandStadtSalzburg .j2027 = [66000, 78000] := by decide
 
 end AustrianLawLean.Betraege.SbgSUVW
