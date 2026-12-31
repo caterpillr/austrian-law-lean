@@ -2051,6 +2051,7 @@ FRAGEN_GRUPPE = {
     "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
     "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
     "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)
+    "NoeGemeindeabgaben": 5,  # AustrianLawLean/Fragen/NoeGemeindeabgaben.lean (NÖ Gemeinde-Verwaltungsabgaben 2027)
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)

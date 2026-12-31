@@ -3475,6 +3475,14 @@
       "dateien": [
         "AustrianLawLean/EZulG/Einsatzzulage.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LGdVwAbgG NÖ 1975 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
     }
   ]
 }
