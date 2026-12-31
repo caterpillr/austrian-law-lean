@@ -17,6 +17,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/OoeGVG/Ausnahmen.lean",
+        "AustrianLawLean/OoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/OoeGVG/Erwerber.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
@@ -51,6 +52,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/OoeGVG/Ausnahmen.lean",
+        "AustrianLawLean/OoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/OoeGVG/Erwerber.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
@@ -85,6 +87,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/OoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean",
         "AustrianLawLean/OoeGVG/Verfahren.lean"
       ],
@@ -101,6 +104,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/OoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/OoeGVG/Verfahren.lean"
       ]
     },
@@ -253,7 +257,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/OoeGVG/Auslaender.lean"
+        "AustrianLawLean/OoeGVG/Auslaender.lean",
+        "AustrianLawLean/OoeGVG/DiagrammKauf.lean"
       ]
     },
     {
@@ -267,7 +272,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/OoeGVG/Auslaender.lean"
+        "AustrianLawLean/OoeGVG/Auslaender.lean",
+        "AustrianLawLean/OoeGVG/DiagrammKauf.lean"
       ]
     },
     {

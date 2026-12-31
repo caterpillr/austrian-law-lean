@@ -1,0 +1,32 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/SERG2027.lean",
+ "ab_wann": {
+  "kenntnisEintritt": "Kenntnis vom Schaden",
+  "eintrittEreignis": "Eintragung der Teilung im Grundbuch",
+  "einlangenSperre": "Tag, an dem die Behörde Ihre Holzmenge sperrt",
+  "anschlag": "Beginn des Anschlags an der Amtstafel",
+  "kundmachungGemeindeamt": "Beginn der Auflage bei der Gemeinde"
+ },
+ "zeilen": [
+  {
+   "summe": "587e760d60",
+   "id": "elementarMeldung"
+  },
+  {
+   "summe": "de8046d464",
+   "id": "trennstueckAntrag"
+  },
+  {
+   "summe": "ffabe4deaf",
+   "id": "wiederherstellung"
+  },
+  {
+   "summe": "285514dd54",
+   "id": "entlastungEinwendung"
+  },
+  {
+   "summe": "59b7352285",
+   "id": "uvpStellungnahme"
+  }
+ ]
+}

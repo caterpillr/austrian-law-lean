@@ -1,0 +1,24 @@
+digraph "Steiermark: Erbschaft\nUnsicher bei der Familie? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Erbschaft\nUnsicher bei der Familie? Dann nein."; labelloc=t; fontname="Helvetica";
+  "kreis" [label="Kind (auch Wahl-, Stiefkind), Enkel, Eltern,\nGroßeltern oder deren Nachkommen, Urgroß-\neltern, Ehegatte, eingetr. Partner oder\nLebensgefährte der verstorbenen Person?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Kind (auch Wahl-, Stiefkind), Enkel, Eltern, Großeltern oder deren Nachkommen, Urgroß- eltern, Ehegatte, eingetr. Partner oder Lebensgefährte der verstorbenen Person?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#dbe9f7"];
+  "ezone" [label="Bauland oder bebauter Grund in einer\nBeschränkungszone für Zweitwohnsitze?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Bauland oder bebauter Grund in einer Beschränkungszone für Zweitwohnsitze?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#f2f2f2"];
+  "eausl" [label="Sind Sie Ausländer (nicht EU, EWR)?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Sind Sie Ausländer (nicht EU, EWR)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#f2f2f2"];
+  "ekg" [label="Liegt der Grund in einer ausgenommenen\nKatastralgemeinde (§ 3, etwa Graz)?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.auslaenderAbschnitt", tooltip="Liegt der Grund in einer ausgenommenen Katastralgemeinde (§ 3, etwa Graz)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40018864/LST40018864.html", fillcolor="#f2f2f2"];
+  "erben-frei" [label="Keine Genehmigung und keine Erklärung\nnach diesem Gesetz.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Keine Genehmigung und keine Erklärung nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-pruefen" [label="Erklärung oder Antrag binnen einem Monat\nab Zustellung der Einantwortung; bis etwa\nein Jahr danach verbüchern oder\nweitergeben.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Erklärung oder Antrag binnen einem Monat ab Zustellung der Einantwortung; bis etwa ein Jahr danach verbüchern oder weitergeben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie binnen einem Monat ab\nVertrag den Antrag oder die Erklärung bei\nder Grundverkehrsbehörde.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.antragsfrist", tooltip="Offen: Stellen Sie binnen einem Monat ab Vertrag den Antrag oder die Erklärung bei der Grundverkehrsbehörde. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "kreis" -> "erben-frei" [label="ja"];
+  "kreis" -> "ezone" [label="nein"];
+  "ezone" -> "erben-pruefen" [label="ja"];
+  "ezone" -> "eausl" [label="nein"];
+  "eausl" -> "ekg" [label="ja"];
+  "ekg" -> "erben-frei" [label="ja"];
+  "ekg" -> "erben-pruefen" [label="nein"];
+  "ekg" -> "offen" [label="weiß nicht"];
+  "eausl" -> "erben-frei" [label="nein"];
+  "eausl" -> "offen" [label="weiß nicht"];
+  "ezone" -> "offen" [label="weiß nicht"];
+}

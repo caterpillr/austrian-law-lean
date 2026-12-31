@@ -2041,7 +2041,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/HaftungDritte.lean",
-        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean"
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/Fragen/DiagrammWildschaden.lean"
       ],
       "notiz": "Abs 1 zitiert, Abs 2 nur erwähnt"
     },

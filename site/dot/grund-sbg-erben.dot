@@ -1,0 +1,28 @@
+digraph "Salzburg: Erbschaft\nUnsicher bei einer Ausnahme? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Erbschaft\nUnsicher bei einer Ausnahme? Dann nein."; labelloc=t; fontname="Helvetica";
+  "todes" [label="Schenkung auf den Todesfall an jemanden,\nder nicht Partner, Kind, Eltern, Groß-\noder Urgroßeltern oder deren Nachkomme\nist?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Schenkung auf den Todesfall an jemanden, der nicht Partner, Kind, Eltern, Groß- oder Urgroßeltern oder deren Nachkomme ist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#dbe9f7"];
+  "kreis" [label="Ehegatte, eingetr. Partner, Kind, Eltern,\nGroßeltern oder Nachkommen davon, Urgroß-\neltern, Stief-, Wahl-, Pflegekind, Partner\ndavon, oder Anerbe eines Erbhofs?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Ehegatte, eingetr. Partner, Kind, Eltern, Großeltern oder Nachkommen davon, Urgroß- eltern, Stief-, Wahl-, Pflegekind, Partner davon, oder Anerbe eines Erbhofs?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#f2f2f2"];
+  "emit" [label="Miteigentümer mit der verstorbenen\nPerson (nicht als Wohnungseigentümer,\naußer als ihr Partner darin)?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Miteigentümer mit der verstorbenen Person (nicht als Wohnungseigentümer, außer als ihr Partner darin)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#f2f2f2"];
+  "erblf" [label="Land- oder Forstgrund, oder sind Sie\nAusländer ohne Gleichstellung?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Land- oder Forstgrund, oder sind Sie Ausländer ohne Gleichstellung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#f2f2f2"];
+  "erbbau" [label="Baugrund in einem Beschränkungsgebiet\nfür Zweitwohnungen?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Baugrund in einem Beschränkungsgebiet für Zweitwohnungen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-frei" [label="Keine Zustimmung nötig.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Keine Zustimmung nötig.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-zust" [label="Zustimmung nötig. Antrag binnen 3\nMonaten ab Einantwortung; binnen einem\nJahr verbüchern. Genehmigt wird, wenn\nnichts umgangen wird.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Zustimmung nötig. Antrag binnen 3 Monaten ab Einantwortung; binnen einem Jahr verbüchern. Genehmigt wird, wenn nichts umgangen wird.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-bau" [label="Die Regeln für Zweitwohnsitze gelten:\nAnzeige oder, bei einer Ausnahme,\nSelbsterklärung; Antrag binnen 3\nMonaten ab Einantwortung.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Die Regeln für Zweitwohnsitze gelten: Anzeige oder, bei einer Ausnahme, Selbsterklärung; Antrag binnen 3 Monaten ab Einantwortung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Bringen Sie binnen 3 Monaten\nab Vertrag den Antrag oder die Anzeige\nbei der Grundverkehrsbehörde ein.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Offen: Bringen Sie binnen 3 Monaten ab Vertrag den Antrag oder die Anzeige bei der Grundverkehrsbehörde ein. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "todes" -> "person" [label="ja"];
+  "todes" -> "kreis" [label="nein"];
+  "kreis" -> "erben-frei" [label="ja"];
+  "kreis" -> "emit" [label="nein"];
+  "emit" -> "erben-frei" [label="ja"];
+  "emit" -> "erblf" [label="nein"];
+  "erblf" -> "erben-zust" [label="ja"];
+  "erblf" -> "erbbau" [label="nein"];
+  "erbbau" -> "erben-bau" [label="ja"];
+  "erbbau" -> "erben-frei" [label="nein"];
+  "erbbau" -> "offen" [label="weiß nicht"];
+  "erblf" -> "offen" [label="weiß nicht"];
+}

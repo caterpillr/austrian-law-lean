@@ -68,23 +68,19 @@ ausgefüllt; sie sind Eingaben des Modells.
 ## Nicht modelliert
 
 * **§ 1 Abs 4** (Ausnahme für jagdbare Tiere): der Geltungsbereich ist nicht modelliert; ein Fall, der dort liegt, fällt aus dem Modell.
-* **§ 3 Abs 3 bis 17** (Register, Kennzeichnung, Aufbrauchsfrist, Aufzeichnungen, Luftfahrzeuge): eigene Pflichten, hier nicht gerechnet; eigene
-  Strafpunkte gibt es nur bis Abs 13. Die Aufzeichnungspflicht des Abs 8 wurde mit Wirkung vom 10. 6. 2026
-  geändert (§ 22b: Aufzeichnungen 2026 brauchen kein elektronisches Format).
-* **Die Ausbildungsbescheinigung selbst** (§ 6: Ausstellung, Gültigkeit, Verlängerung, Verlässlichkeit): nicht modelliert; das
-  Modell nimmt den Besitz als Tatsache (`bescheinigung`).
+* **§ 3 Abs 7 und Abs 9 bis 17** (sachgemäße Verwendung, Lagerung, Reinigung, Luftfahrzeuge): eigene Pflichten, hier nicht
+  gerechnet; eigene Strafpunkte gibt es nur bis Abs 13.
+* **§ 3 Abs 3 bis 6** (Register, Kennzeichnung, Aufbrauchsfrist) stehen in `StmkPSMG.Aufbrauchsfrist`, **Abs 8** (Aufzeichnungen) in
+  `StmkPSMG.Aufzeichnungen`.
+* **Die Ausbildungsbescheinigung selbst** (§ 6) steht in `StmkPSMG.Bescheinigung`; hier ist der Besitz eine Tatsache
+  (`bescheinigung`).
 * **Die Begriffe selbst** (§ 2 Z 11 Beraterin, Z 15 und Z 16): Das Modell nimmt die Eigenschaften als Tatsachen des Aufrufers
   (`beruflich`, `bescheinigung`) und übernimmt die Definitionen nur mit Z 16 Satz 2.
 * **Die Strafe** für jeden Verstoß: siehe `StmkPSMG.Strafen`.
 
 Zuordnung der übrigen Stellen:
 
-* @nicht-modelliert p3@LST40036114/abs3: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
-* @nicht-modelliert p3@LST40036114/abs4: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
-* @nicht-modelliert p3@LST40036114/abs5: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
-* @nicht-modelliert p3@LST40036114/abs6: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
 * @nicht-modelliert p3@LST40036114/abs7: In diesem Paket nicht aufgenommen: sachgemäße Verwendung (Verweis auf die Verordnung (EG) Nr. 1107/2009).
-* @nicht-modelliert p3@LST40036114/abs8: In diesem Paket nicht aufgenommen: Aufzeichnungspflicht mit Fristen (zwei Tage, drei Jahre).
 * @nicht-modelliert p3@LST40036114/abs9: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
 * @nicht-modelliert p3@LST40036114/abs10: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
 * @nicht-modelliert p3@LST40036114/abs11: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.

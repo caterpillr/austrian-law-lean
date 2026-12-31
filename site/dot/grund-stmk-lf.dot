@@ -1,0 +1,35 @@
+digraph "Steiermark: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag oder Erklärung binnen einem Monat." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag oder Erklärung binnen einem Monat."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Freiland, Aufschließungs- oder Dorfgebiet\nund in einem land- oder forstwirtschaft-\nlichen Betrieb genutzt (auch wenn gerade\nbrach)?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Freiland, Aufschließungs- oder Dorfgebiet und in einem land- oder forstwirtschaft- lichen Betrieb genutzt (auch wenn gerade brach)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#dbe9f7"];
+  "lfkg" [label="In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz)?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="In einer ausgenommenen Katastralgemeinde (§ 3, etwa Graz)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40018864/LST40018864.html", fillcolor="#f2f2f2"];
+  "lffam" [label="An Ehegatten, eingetr. Partner, Lebens-\ngefährten (3 Jahre), gerade Linie, Schwie-\ngerkind oder -eltern, Wahl-/Stiefkind,\nGeschwister, Onkel, Neffen, Nichten?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.familienausnahme", tooltip="An Ehegatten, eingetr. Partner, Lebens- gefährten (3 Jahre), gerade Linie, Schwie- gerkind oder -eltern, Wahl-/Stiefkind, Geschwister, Onkel, Neffen, Nichten?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "eigentum" [label="Bekommen Sie das Eigentum?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.familienausnahme", tooltip="Bekommen Sie das Eigentum?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "lfklein" [label="Höchstens 3000 m², samt angrenzenden\nZukäufen der letzten 7 Jahre?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.freistellung", tooltip="Höchstens 3000 m², samt angrenzenden Zukäufen der letzten 7 Jahre?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "lfsonst" [label="Für öffentliche Verwaltung oder Verkehr,\nBodenreform vor der Agrarbezirksbehörde\noder Trennstück nach Teilungsgesetz?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.freistellung", tooltip="Für öffentliche Verwaltung oder Verkehr, Bodenreform vor der Agrarbezirksbehörde oder Trennstück nach Teilungsgesetz?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "nurwohnen" [label="Bekommen Sie nur ein Wohn- oder\nGebrauchsrecht (ohne Fruchtgenuss und\nohne Eigentum)?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Bekommen Sie nur ein Wohn- oder Gebrauchsrecht (ohne Fruchtgenuss und ohne Eigentum)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#f2f2f2"];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-frei" [label="Keine Genehmigung. Eine Bestätigung\ndazu beantragen Sie binnen einem\nMonat ab Vertrag.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Keine Genehmigung. Eine Bestätigung dazu beantragen Sie binnen einem Monat ab Vertrag.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie binnen einem Monat ab\nVertrag den Antrag oder die Erklärung bei\nder Grundverkehrsbehörde.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.antragsfrist", tooltip="Offen: Stellen Sie binnen einem Monat ab Vertrag den Antrag oder die Erklärung bei der Grundverkehrsbehörde. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "wohnrecht" [label="Offen: § 5 nennt dieses Recht nicht.\nEs zählt, wenn es die Land- oder Forst-\nwirtschaft beeinträchtigt. Behörde fragen\noder binnen einem Monat beantragen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Offen: § 5 nennt dieses Recht nicht. Es zählt, wenn es die Land- oder Forst- wirtschaft beeinträchtigt. Behörde fragen oder binnen einem Monat beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen einem\nMonat ab Vertrag bei der Grundverkehrs-\nbehörde. Vorher nicht durchführen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Genehmigung nötig. Antrag binnen einem Monat ab Vertrag bei der Grundverkehrs- behörde. Vorher nicht durchführen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lfkg" [label="ja"];
+  "lfkg" -> "bauweiter" [label="ja"];
+  "lfkg" -> "lffam" [label="nein"];
+  "lffam" -> "eigentum" [label="ja"];
+  "eigentum" -> "lf-frei" [label="ja"];
+  "eigentum" -> "offen" [label="nein"];
+  "eigentum" -> "offen" [label="weiß nicht"];
+  "lffam" -> "lfklein" [label="nein"];
+  "lfklein" -> "lf-frei" [label="ja"];
+  "lfklein" -> "lfsonst" [label="nein"];
+  "lfsonst" -> "lf-frei" [label="ja"];
+  "lfsonst" -> "nurwohnen" [label="nein"];
+  "nurwohnen" -> "wohnrecht" [label="ja"];
+  "nurwohnen" -> "lf-gen" [label="nein"];
+  "lfkg" -> "offen" [label="weiß nicht"];
+  "lf" -> "bauweiter" [label="nein"];
+  "lf" -> "offen" [label="weiß nicht"];
+}

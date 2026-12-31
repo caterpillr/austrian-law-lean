@@ -1,0 +1,98 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000055",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WrAGEG",
+      "gesetzesnummer": "20000055",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40001342",
+      "hash": "sha256:75204c919922d1bef633e92b4edf7fa2119d36f15e4239421b5dd40709df7940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrAGEG/DiagrammKauf.lean",
+        "AustrianLawLean/WrAGEG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "WrAGEG",
+      "gesetzesnummer": "20000055",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40012922",
+      "hash": "sha256:08dab9917b25f52e2763871885497fffe85315857a070e9a724279b792f078b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrAGEG/DiagrammKauf.lean",
+        "AustrianLawLean/WrAGEG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "WrAGEG",
+      "gesetzesnummer": "20000055",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40012924",
+      "hash": "sha256:8ec675dfa0372b7de78e83b7840419122e7754ceef80a855fd2fb38c6432f23a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrAGEG/DiagrammKauf.lean",
+        "AustrianLawLean/WrAGEG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "WrAGEG",
+      "gesetzesnummer": "20000055",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40001346",
+      "hash": "sha256:9e48b0cc7434b316f4bbedc8b3d311959aaab8b23c580cea6405d555563ab9d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrAGEG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "WrAGEG",
+      "gesetzesnummer": "20000055",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40001344",
+      "hash": "sha256:a03f42f26045c2d9cd3c5b9456dc8ac1a90039d33c7cafdece2051f1e611b4da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrAGEG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "WrAGEG",
+      "gesetzesnummer": "20000055",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40012923",
+      "hash": "sha256:96c30383430fe386bbb122260daa20b4e9a2e04b88e34d7bbb3292e330c5aaad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrAGEG/DiagrammKauf.lean",
+        "AustrianLawLean/WrAGEG/Genehmigung.lean"
+      ]
+    }
+  ]
+}
