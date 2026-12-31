@@ -18,8 +18,6 @@ Zitate:
   * § 26 Abs 3 Satz 1: „Für die Inanspruchnahme von Personal und Sachmitteln der Universität zur Durchführung von Forschungsaufträgen oder künstlerischen Arbeiten im Auftrag Dritter ist voller Kostenersatz an die Universität zu leisten.“
   * § 26 Abs 4 Satz 1: „Ein Vorhaben gemäß Abs. 1 ist dem Rektorat von der Projektleiterin oder vom Projektleiter vor der beabsichtigten Übernahme und Durchführung zu melden.“
   * § 26 Abs 4 Satz 2: „Es ist nur zu untersagen, wenn die Voraussetzungen des Abs. 2 nicht erfüllt sind oder keine Vereinbarung über den vollen Kostenersatz vorliegt.“
-  * § 26 Abs 5 Satz 1: „Über die Verwendung der Projektmittel entscheidet die Projektleiterin oder der Projektleiter.“
-  * § 26 Abs 5 Satz 2: „Die Mittel für Vorhaben gemäß Abs. 1 sind von der Universität zu verwalten und ausschließlich auf Anweisung der Projektleiterin oder des Projektleiters zu verwenden.“
   * § 26 Abs 6: „Mitarbeiterinnen und Mitarbeiter an einem Vorhaben gemäß Abs. 1 sind auf Vorschlag der oder des Universitätsangehörigen, die oder der dieses Vorhaben durchführt, gegen Ersatz der Personalkosten in ein zeitlich befristetes Arbeitsverhältnis zur Universität aufzunehmen.“
 * **§ 27 UG:**
   * § 27 Abs 1 Satz 1: „Jede Leiterin und jeder Leiter einer Organisationseinheit ist berechtigt, im Namen der Universität und im Zusammenhang mit deren Aufgaben“
@@ -30,13 +28,10 @@ Zitate:
   * § 27 Abs 1 Z 5: „von Vermögen und Rechten, die aus Rechtsgeschäften gemäß Z 1 bis 4 erworben werden, zur Erfüllung der Zwecke der Organisationseinheit Gebrauch zu machen.“
   * § 27 Abs 1 Schlussteil: „Bei Missbrauch kann diese Berechtigung vom Rektorat entzogen werden.“
   * § 27 Abs 2 Satz 1: „Jede oder jeder mit der Erfüllung von Verträgen gemäß Abs. 1 Z 3 verantwortlich betraute Universitätsangehörige (Projektleiterin oder Projektleiter) ist zum Abschluss der für die Vertragserfüllung erforderlichen Rechtsgeschäfte und zur Verfügung über die Geldmittel im Rahmen der Einnahmen aus diesem Vertrag zu ermächtigen.“
-  * § 27 Abs 2 Satz 2: „Diese Bevollmächtigungen sind im Mitteilungsblatt der Universität zu verlautbaren.“
   * § 27 Abs 3 Satz 1: „Für die Inanspruchnahme von Personal und Sachmitteln der Universität zur Durchführung von Aufträgen Dritter (Abs. 1 Z 3 und 4) ist voller Kostenersatz an die Universität zu leisten.“
   * § 27 Abs 4 Satz 1: „Die der Universität auf Grund von Tätigkeiten gemäß Abs. 1 zufließenden Drittmittel sind, sofern keine Zweckwidmung vorliegt, für Zwecke jener Organisationseinheit zu verwenden, der die zeichnungsbefugte Arbeitnehmerin oder der zeichnungsbefugte Arbeitnehmer der Universität zugeordnet ist.“
-  * § 27 Abs 5: „Die gemäß Abs. 1 berechtigten oder gemäß Abs. 2 bevollmächtigten Universitätsangehörigen haben dem Rektorat über die Durchführung der von ihnen abgeschlossenen Rechtsgeschäfte zu berichten.“
 * **§ 28 UG:**
   * § 28 Abs 1 Satz 1: „Die Rektorin oder der Rektor kann unter Beachtung der vom Rektorat erlassenen Richtlinien festlegen, welche Arbeitnehmerinnen und Arbeitnehmer der Universität Rechtsgeschäfte im Namen der Universität abschließen dürfen.“
-  * § 28 Abs 1 Satz 2: „Diese Bevollmächtigungen sind im Mitteilungsblatt der Universität zu verlautbaren.“
   * § 28 Abs 2: „§ 27 Abs. 4 und 5 gelten sinngemäß.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -65,6 +60,11 @@ Keine belegte Spannung.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002128/p27/abs5: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
+* @nicht-modelliert 20002128/p26/abs5/satz1: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
+* @nicht-modelliert 20002128/p26/abs5/satz2: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
+* @nicht-modelliert 20002128/p27/abs2/satz2: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
+* @nicht-modelliert 20002128/p28/abs1/satz2: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
 * @nicht-modelliert 20002128/p26/abs3/satz2: Verfügung des Rektorats über den Kostenersatz.
 * @nicht-modelliert 20002128/p27/abs3/satz2: Verfügung des Rektorats über den Kostenersatz.
 * @nicht-modelliert 20002128/p27/abs4/satz2: Reihenfolge der Mittel zur Erfüllung von Verpflichtungen.
@@ -118,11 +118,6 @@ def meldungRechtzeitig (meldung : Option Datum) (beginn : Datum) : Wertung :=
   | some m => ofBool (m.lt beginn)
   | none => .nein
 
-/-- § 26 Abs 5: Über die Verwendung der Projektmittel entscheidet die Projektleitung; die Universität verwaltet sie und darf
-    sie nur auf deren Anweisung verwenden.
-    * @key 20002128/p26/abs5/satz1
-    * @key 20002128/p26/abs5/satz2 -/
-def mittelverwendungZulaessig (anweisungDerProjektleitung : Bool) : Wertung := if anweisungDerProjektleitung then .ja else .nein
 
 /-- § 26 Abs 6: Mitarbeitende am Vorhaben sind auf Vorschlag der oder des Durchführenden gegen Ersatz der Personalkosten
     befristet in ein Arbeitsverhältnis zur Universität aufzunehmen.
@@ -163,10 +158,6 @@ def leiterBerechtigt (leiter entzogen zusammenhangMitAufgaben : Bool) (g : Einhe
 def projektleiterZuErmaechtigen (verantwortlichBetraut : Bool) (ausgabeCent einnahmenCent : Nat) : Wertung :=
   if !verantwortlichBetraut then .offen else ofBool (decide (ausgabeCent ≤ einnahmenCent))
 
-/-- § 27 Abs 2 Satz 2 und § 28 Abs 1 Satz 2: Bevollmächtigungen sind im Mitteilungsblatt zu verlautbaren.
-    * @key 20002128/p27/abs2/satz2
-    * @key 20002128/p28/abs1/satz2 -/
-def verlautbarungErfuellt (imMitteilungsblatt : Bool) : Wertung := ofBool imMitteilungsblatt
 
 /-- § 28 Abs 1 Satz 1: Die Rektorin oder der Rektor legt unter Beachtung der Richtlinien des Rektorats fest, wer
     Rechtsgeschäfte im Namen der Universität abschließen darf. Ob das Geschäft gedeckt ist, hängt von Festlegung und Richtlinie ab.
@@ -185,10 +176,6 @@ def kostenersatzZuLeisten (auftragDritter ressourcenInAnspruch : Bool) : Wertung
     * @key 20002128/p28/abs2 -/
 def fuerEigeneEinheitZuVerwenden (zweckgewidmet : Bool) : Wertung := if zweckgewidmet then .offen else .ja
 
-/-- § 27 Abs 5: Die nach Abs 1 Berechtigten und nach Abs 2 Bevollmächtigten haben dem Rektorat über ihre Geschäfte zu
-    berichten.
-    * @key 20002128/p27/abs5 -/
-def berichtspflicht (berechtigtOderBevollmaechtigt : Bool) : Wertung := if berechtigtOderBevollmaechtigt then .ja else .offen
 
 /-- **Drittmittelprojekte der Forschenden:** wer darf, unter welchen Voraussetzungen und wann darf das Rektorat untersagen. -/
 theorem uni_drittmittel :
@@ -201,7 +188,6 @@ theorem uni_drittmittel :
     untersagungZulaessig .offen true true = .offen ∧
     meldungRechtzeitig (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .ja ∧ meldungRechtzeitig (some ⟨2027, 3, 2⟩) ⟨2027, 3, 2⟩ = .nein ∧
     meldungRechtzeitig none ⟨2027, 3, 2⟩ = .nein ∧
-    mittelverwendungZulaessig true = .ja ∧ mittelverwendungZulaessig false = .nein ∧
     aufnahmePflicht true true = .ja ∧ aufnahmePflicht true false = .offen ∧ aufnahmePflicht false true = .offen ∧
     zaehltZurUniversitaetsforschung true true true false = .ja ∧ zaehltZurUniversitaetsforschung false true true false = .offen ∧
     zaehltZurUniversitaetsforschung true false true false = .offen ∧ zaehltZurUniversitaetsforschung true true false false = .offen ∧
@@ -222,10 +208,8 @@ theorem uni_einheit_vollmacht :
     leiterBerechtigt true false false .foerderungAnnehmen false false = .offen ∧
     projektleiterZuErmaechtigen true 100 100 = .ja ∧ projektleiterZuErmaechtigen true 101 100 = .nein ∧
     projektleiterZuErmaechtigen false 1 100 = .offen ∧
-    verlautbarungErfuellt true = .ja ∧ verlautbarungErfuellt false = .nein ∧
     vertragsbefugt true true = .ja ∧ vertragsbefugt true false = .offen ∧ vertragsbefugt false true = .offen ∧
     kostenersatzZuLeisten true true = .ja ∧ kostenersatzZuLeisten false true = .offen ∧ kostenersatzZuLeisten true false = .offen ∧
-    fuerEigeneEinheitZuVerwenden false = .ja ∧ fuerEigeneEinheitZuVerwenden true = .offen ∧
-    berichtspflicht true = .ja ∧ berichtspflicht false = .offen := by decide +kernel
+    fuerEigeneEinheitZuVerwenden false = .ja ∧ fuerEigeneEinheitZuVerwenden true = .offen := by decide +kernel
 
 end AustrianLawLean.UG.Forschung

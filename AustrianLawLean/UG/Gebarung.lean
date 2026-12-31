@@ -15,9 +15,7 @@ Zitate:
   * § 14 Abs 5 Z 1: „eine einzelne Universität betreffen, auf Veranlassung des Universitätsrats, des Rektorats oder der Bundesministerin oder des Bundesministers,“
   * § 14 Abs 5 Z 2: „mehrere Universitäten betreffen, auf Veranlassung der Universitätsräte, der Rektorate der betreffenden Universitäten oder der Bundesministerin oder des Bundesministers“
   * § 14 Abs 5 Schlussteil: „durchzuführen.“
-  * § 14 Abs 6: „Die betreffenden Universitäten und ihre Organe haben die für die Evaluierungen erforderlichen Daten und Informationen (personenbezogene Daten gemäß Art. 4 Nr. 1 DSGVO und sonstige Informationen) zur Verfügung zu stellen und sind zur Mitwirkung verpflichtet.“
   * § 14 Abs 7 Satz 1: „Die Leistungen der Universitätsprofessorinnen und Universitätsprofessoren sowie der Universitätsdozentinnen und Universitätsdozenten und der wissenschaftlichen und künstlerischen Mitarbeiterinnen und Mitarbeiter im Forschungs-, Kunst- und Lehrbetrieb sind regelmäßig, zumindest aber alle fünf Jahre, zu evaluieren.“
-  * § 14 Abs 9: „Der Aufwand für von der Bundesministerin oder vom Bundesminister veranlasste Evaluierungen ist vom Bund zu tragen.“
 * **§ 15 UG:**
   * § 15 Abs 4 Satz 1: „Die Begründung von Verbindlichkeiten, die über die laufende Geschäftstätigkeit der Universität hinausgehen, bedarf der Zustimmung des Universitätsrats.“
   * § 15 Abs 4 Satz 2: „Dieser kann das Rektorat ermächtigen, Verbindlichkeiten bis zu einer bestimmten Höhe ohne seine vorherige Zustimmung einzugehen.“
@@ -57,6 +55,8 @@ Keine belegte Spannung.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002128/p14/abs9: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
+* @nicht-modelliert 20002128/p14/abs6: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
 * @nicht-modelliert 20002128/p9/t1/satz2: Begriff der Rechtsaufsicht; das Verfahren rechnet `UG.Aufsicht`.
 * @nicht-modelliert 20002128/p10/abs2: Einwerben sonstiger Vermögenswerte ohne Voraussetzung.
 * @nicht-modelliert 20002128/p14/abs1: Aufbau eines Qualitätsmanagementsystems.
@@ -112,9 +112,6 @@ def gruendungZulaessig (dientAufgaben beeintraechtigt : Wertung) (brauchtGenehmi
     * @key 20002128/p14/abs7/satz1 -/
 def evaluierungUeberfaellig (letzte tag : Datum) : Wertung := ofBool ((letzte.plusJahre 5).lt tag)
 
-/-- § 14 Abs 9: Vom Ministerium veranlasste Evaluierungen bezahlt der Bund; sonst sagt Abs 9 nichts.
-    * @key 20002128/p14/abs9 -/
-def bundTraegtEvaluierung (vomMinisteriumVeranlasst : Bool) : Wertung := if vomMinisteriumVeranlasst then .ja else .offen
 
 /-- § 14 Abs 5: Wer kann eine externe Evaluierung veranlassen? Für eine Universität Universitätsrat, Rektorat oder Ministerium;
     für mehrere die Universitätsräte, die Rektorate oder das Ministerium.
@@ -125,9 +122,6 @@ def bundTraegtEvaluierung (vomMinisteriumVeranlasst : Bool) : Wertung := if vomM
 def externeEvaluierungVeranlasst (universitaetsrat rektorat ministerium : Bool) : Wertung :=
   if universitaetsrat || rektorat || ministerium then .ja else .offen
 
-/-- § 14 Abs 6: Universität und Organe haben Daten zu liefern und mitzuwirken.
-    * @key 20002128/p14/abs6 -/
-def evaluierungMitwirkungspflicht (universitaetOderOrgan : Bool) : Wertung := if universitaetOderOrgan then .ja else .offen
 
 /-- § 15 Abs 4: Verbindlichkeiten über die laufende Geschäftstätigkeit hinaus brauchen die Zustimmung des Universitätsrats oder
     eine Ermächtigung bis zu dieser Höhe.
@@ -173,7 +167,7 @@ def rechnungshofPrueft (tag : Datum) (selbstOderGegruendet : Bool) (anteilProzen
     Steuerberaterin, einen solchen Prüfer oder eine entsprechende Gesellschaft.
     * @key 20002128/p16/abs4/satz3 -/
 def abschlusspruefungZulaessig (wirtschaftspruefungUndSteuerberatung unabhaengig : Bool) : Wertung :=
-  if wirtschaftspruefungUndSteuerberatung && unabhaengig then .ja else .nein
+  if wirtschaftspruefungUndSteuerberatung && unabhaengig then .offen else .nein
 
 /-- § 18 Abs 1: Bei der Erfüllung ihrer Aufgaben unterliegt die Universität nicht der Gewerbeordnung.
     * @key 20002128/p18/abs1 -/
@@ -192,10 +186,8 @@ theorem uni_gebarung_aufsicht :
     gruendungZulaessig .ja .ja true true = .nein ∧ gruendungZulaessig .ja .nein true false = .nein ∧
     gruendungZulaessig .ja .nein true true = .ja ∧ gruendungZulaessig .offen .nein false false = .offen ∧
     evaluierungUeberfaellig ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ = .nein ∧ evaluierungUeberfaellig ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ = .ja ∧
-    bundTraegtEvaluierung true = .ja ∧ bundTraegtEvaluierung false = .offen ∧
     externeEvaluierungVeranlasst true false false = .ja ∧ externeEvaluierungVeranlasst false true false = .ja ∧
-    externeEvaluierungVeranlasst false false true = .ja ∧ externeEvaluierungVeranlasst false false false = .offen ∧
-    evaluierungMitwirkungspflicht true = .ja ∧ evaluierungMitwirkungspflicht false = .offen := by decide +kernel
+    externeEvaluierungVeranlasst false false true = .ja ∧ externeEvaluierungVeranlasst false false false = .offen := by decide +kernel
 
 /-- **Verbindlichkeiten und Kredite:** ab zehn Millionen Euro braucht es das Ministerium. -/
 theorem uni_gebarung_kredite :
@@ -214,7 +206,7 @@ theorem uni_gebarung_kredite :
 theorem uni_gebarung_pruefung :
     rechnungshofPrueft ⟨2027, 1, 1⟩ true 0 = .ja ∧ rechnungshofPrueft ⟨2027, 1, 1⟩ false 49 = .offen ∧
     rechnungshofPrueft ⟨2024, 4, 30⟩ true 0 = .offen ∧ rechnungshofPrueft ⟨2024, 5, 1⟩ false 50 = .ja ∧
-    abschlusspruefungZulaessig true true = .ja ∧ abschlusspruefungZulaessig false true = .nein ∧
+    abschlusspruefungZulaessig true true = .offen ∧ abschlusspruefungZulaessig false true = .nein ∧
     abschlusspruefungZulaessig true false = .nein ∧ gewoAnwendbar true = .nein ∧ gewoAnwendbar false = .offen ∧
     bundesbeguenstigung true true = .ja ∧ bundesbeguenstigung true false = .offen ∧ bundesbeguenstigung false true = .offen := by
   decide +kernel

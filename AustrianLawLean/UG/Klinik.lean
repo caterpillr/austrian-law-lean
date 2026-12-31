@@ -158,7 +158,7 @@ def arbeitsverhaeltnisDurchBetrauung (betrautBedienstetenDesTraegers : Bool) : W
     * @key 20002128/p29/abs2/satz3
     * @key 20002128/p29/abs2/satz4 -/
 def organisationsplanKlinischWirksam (einvernehmenTraeger zustimmungMinister : Bool) : Wertung :=
-  ofBool (einvernehmenTraeger && zustimmungMinister)
+  if einvernehmenTraeger && zustimmungMinister then .offen else .nein
 
 /-- § 30 Abs 1: Beurteilt die Ethikkommission ein Vorhaben? Klinische Prüfung von Arzneimitteln oder Medizinprodukten, neue
     medizinische Methoden, angewandte medizinische Forschung am Menschen.
@@ -199,7 +199,7 @@ def leiterBestellbar (qualifiziert bundesdienstZugewiesen uniArbeitsverhaeltnis 
 /-- § 32 Abs 1 Satz 4: Stellvertretung nur durch Universitätsangehörige mit Facharzt- oder Zahnarztqualifikation.
     * @key 20002128/p32/abs1/satz4 -/
 def stellvertreterBestellbar (universitaetsangehoerig facharztOderZahnarzt : Bool) : Wertung :=
-  ofBool (universitaetsangehoerig && facharztOderZahnarzt)
+  if universitaetsangehoerig && facharztOderZahnarzt then .offen else .nein
 
 /-- § 32 Abs 1 Satz 1, 3 und 5: Bestellung durch das Rektorat nach Anhörung der Professorinnen und Professoren der Einheit und
     nach Gelegenheit zur Stellungnahme an den Träger.
@@ -264,7 +264,7 @@ theorem uni_klinik_mitwirkung :
     vomForschungsanteilErfasst true false true = .ja ∧ vomForschungsanteilErfasst true true true = .nein ∧
     vomForschungsanteilErfasst false false true = .nein ∧ vomForschungsanteilErfasst true false false = .nein ∧
     arbeitsverhaeltnisDurchBetrauung true = .nein ∧ arbeitsverhaeltnisDurchBetrauung false = .offen ∧
-    organisationsplanKlinischWirksam true true = .ja ∧ organisationsplanKlinischWirksam false true = .nein ∧
+    organisationsplanKlinischWirksam true true = .offen ∧ organisationsplanKlinischWirksam false true = .nein ∧
     organisationsplanKlinischWirksam true false = .nein ∧ kostenersatzDurchUni false = .ja ∧ kostenersatzDurchUni true = .nein ∧
     vertreterZahlRichtig 5 = .ja ∧ vertreterZahlRichtig 4 = .nein ∧ vertreterZahlRichtig 6 = .nein ∧
     forschungsanteilGewahrt 299 1000 = .nein := by decide +kernel
@@ -279,7 +279,7 @@ theorem uni_klinik_organe :
     bezeichnung false true = .klinischesInstitut ∧ bezeichnung false false = .keine ∧
     leiterBestellbar true true false false = .ja ∧ leiterBestellbar true false true false = .ja ∧
     leiterBestellbar true false false true = .ja ∧ leiterBestellbar false true true true = .nein ∧
-    leiterBestellbar true false false false = .nein ∧ stellvertreterBestellbar true true = .ja ∧
+    leiterBestellbar true false false false = .nein ∧ stellvertreterBestellbar true true = .offen ∧
     stellvertreterBestellbar false true = .nein ∧ stellvertreterBestellbar true false = .nein ∧
     bestellungOrdnungsgemaess true true true = .ja ∧ bestellungOrdnungsgemaess false true true = .nein ∧
     bestellungOrdnungsgemaess true false true = .nein ∧ bestellungOrdnungsgemaess true true false = .nein ∧

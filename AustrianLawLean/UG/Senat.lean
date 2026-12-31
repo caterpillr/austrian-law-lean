@@ -188,7 +188,7 @@ def venaErforderlich (ziffer gewaehlteMitVenia : Nat) : Wertung :=
     2021 abgeschlossene (§ 143 Abs 63). Für Studierende steht hier keine Grenze (offen).
     * @key 20002128/p25/abs4/s1/satz3 -/
 def wiederwahlZulaessig (g : SenatGruppe) (tag : Datum) (vorherige : Nat) : Wertung :=
-  if !ab.le tag || g == .studierende then .offen else ofBool (decide (vorherige < 4))
+  if !ab.le tag || g == .studierende then .offen else if decide (vorherige < 4) then .offen else .nein
 
 /-- § 25 Abs 5: Die Funktionsperiode dauert drei Jahre ab 1. Oktober. Ergebnis: letzter Tag.
     * @key 20002128/p25/abs5 -/
@@ -332,9 +332,10 @@ theorem uni_senat_wahl :
     bestellweg .allgemeines = .wahl ∧ briefwahlZulaessig .mittelbau = .ja ∧ briefwahlZulaessig .studierende = .offen ∧
     venaErforderlich 1 0 = .nein ∧ venaErforderlich 1 1 = .ja ∧ venaErforderlich 15 0 = .nein ∧ venaErforderlich 22 0 = .nein ∧
     venaErforderlich 16 0 = .ja ∧ venaErforderlich 21 0 = .ja ∧ venaErforderlich 0 0 = .offen ∧ venaErforderlich 23 0 = .offen ∧
-    wiederwahlZulaessig .professoren ⟨2027, 1, 1⟩ 3 = .ja ∧ wiederwahlZulaessig .mittelbau ⟨2027, 1, 1⟩ 4 = .nein ∧
+    wiederwahlZulaessig .professoren ⟨2027, 1, 1⟩ 3 = .offen ∧ wiederwahlZulaessig .mittelbau ⟨2027, 1, 1⟩ 4 = .nein ∧
     wiederwahlZulaessig .studierende ⟨2027, 1, 1⟩ 9 = .offen ∧ wiederwahlZulaessig .allgemeines ⟨2021, 9, 30⟩ 0 = .offen ∧
-    wiederwahlZulaessig .allgemeines ⟨2021, 10, 1⟩ 0 = .ja ∧ periodenEnde 2028 = ⟨2031, 9, 30⟩ := by decide +kernel
+    wiederwahlZulaessig .allgemeines ⟨2021, 10, 1⟩ 0 = .offen ∧ periodenEnde 2028 = ⟨2031, 9, 30⟩ ∧
+    wiederwahlZulaessig .professoren ⟨2021, 10, 1⟩ 4 = .nein ∧ wiederwahlZulaessig .professoren ⟨2021, 9, 30⟩ 4 = .offen := by decide +kernel
 
 /-- **Beschlüsse und Kollegialorgane.** -/
 theorem uni_senat_beschluss :
@@ -346,7 +347,7 @@ theorem uni_senat_beschluss :
     einsetzungBeschlossen .berufung ⟨2027, 1, 1⟩ ⟨4, 5, 0⟩ 8 8 = .nein ∧ einsetzungBeschlossen .berufung ⟨2027, 1, 1⟩ ⟨10, 5, 0⟩ 8 9 = .nein ∧
     einsetzungBeschlossen .studien ⟨2027, 1, 1⟩ ⟨10, 5, 0⟩ 8 0 = .ja ∧ einsetzungBeschlossen .berufung ⟨2026, 12, 28⟩ ⟨10, 5, 0⟩ 8 5 = .offen ∧
     einsetzungBeschlossen .berufung ⟨2026, 12, 29⟩ ⟨10, 5, 0⟩ 8 5 = .ja ∧
-    beschluss 18 10 ⟨5, 4, 3⟩ = .offen := by decide +kernel
+    beschluss 18 10 ⟨9, 1, 1⟩ = .offen := by decide +kernel
 
 /-- **Kommissionen:** höchstens halb so groß wie der Senat, Studierende ein Viertel, Genehmigung durch den Senat. -/
 theorem uni_senat_kommissionen :

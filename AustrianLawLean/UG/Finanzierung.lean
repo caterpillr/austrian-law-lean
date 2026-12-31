@@ -56,6 +56,7 @@ Keine belegte Spannung.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002128/p12a/abs4/satz2: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
 * @nicht-modelliert 20002128/p12/abs1: Finanzierungspflicht und Kriterien ohne Maß; RS0128453 nur im Kopf.
 * @nicht-modelliert 20002128/p12/abs3/satz1: Verschiebung im Zuge der Verhandlungen, ohne Grenze außer Satz 2 und 3.
 * @nicht-modelliert 20002128/p12/abs4/satz1: Einleitung der Zusammensetzung.
@@ -160,9 +161,6 @@ def kuerzungZulaessig (jahr vorperiodeCent reduktionCent : Nat) : Wertung :=
     * @key 20002128/p12a/abs4/satz2 -/
 def sozialEinbehaltImRahmen (globalbudgetCent einbehaltCent : Nat) : Bool := decide (200 * einbehaltCent ≤ globalbudgetCent)
 
-/-- § 12a Abs 4 Satz 2.
-    * @key 20002128/p12a/abs4/satz2 -/
-def sozialEinbehaltAuszuzahlen (nachgewiesen : Bool) : Wertung := if nachgewiesen then .ja else .offen
 
 /-- **Fristen und Grenzen der Budgetsäulen.** -/
 theorem uni_budget_grenzen :
@@ -185,7 +183,6 @@ theorem uni_globalbudget :
     kuerzungZulaessig 1 30000 200 = .ja ∧ kuerzungZulaessig 1 30000 201 = .nein ∧
     kuerzungZulaessig 2 30000 400 = .ja ∧ kuerzungZulaessig 2 30000 401 = .nein ∧
     kuerzungZulaessig 3 30000 600 = .ja ∧ kuerzungZulaessig 3 30000 601 = .nein ∧ kuerzungZulaessig 0 30000 0 = .offen ∧
-    kuerzungZulaessig 4 30000 0 = .offen ∧ sozialEinbehaltImRahmen 200 1 = true ∧ sozialEinbehaltImRahmen 200 2 = false ∧
-    sozialEinbehaltAuszuzahlen true = .ja ∧ sozialEinbehaltAuszuzahlen false = .offen := by decide
+    kuerzungZulaessig 4 30000 0 = .offen ∧ sozialEinbehaltImRahmen 200 1 = true ∧ sozialEinbehaltImRahmen 200 2 = false := by decide
 
 end AustrianLawLean.UG.Finanzierung

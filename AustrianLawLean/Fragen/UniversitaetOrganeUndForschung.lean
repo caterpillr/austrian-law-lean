@@ -42,7 +42,7 @@ theorem frage_studierende_im_senat :
 /-! ## Forschung -/
 
 open UG.Forschung in
-/-- **Frage:** Darf das Rektorat mir als Forschende an der Universität ein Drittmittelprojekt verbieten?
+/-- **Frage:** Darf das Rektorat mir als Forschende an einer österreichischen Universität ein Drittmittelprojekt verbieten?
     **Antwort:** Ja, aber nur aus zwei Gründen. Entweder das Projekt beeinträchtigt Ihre Arbeitspflichten, die Aufgaben Ihrer Organisationseinheit oder die Rechte anderer. Oder es liegt keine Vereinbarung über den vollen Kostenersatz an die Universität vor, obwohl Sie Personal oder Sachmittel der Universität nutzen. Melden müssen Sie das Vorhaben dem Rektorat vor der Übernahme. -/
 theorem frage_drittmittel_verbieten :
     untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) true true = .nein ∧
@@ -55,13 +55,13 @@ theorem frage_drittmittel_verbieten :
 /-! ## Praktisches Jahr und Universitätssport -/
 
 open UG.Klinik in
-/-- **Frage:** Bin ich im Klinisch-Praktischen Jahr beim Krankenhaus angestellt?
+/-- **Frage:** Bin ich im Klinisch-Praktischen Jahr in Österreich beim Krankenhaus angestellt?
     **Antwort:** Nein, durch das Praktikum allein nicht. Auch eine bloße Unterstützung zum Lebensunterhalt durch den Träger begründet kein Dienst- oder Arbeitsverhältnis. Das gilt ebenso für das Zahnmedizinisch-Klinische Praktikum. Zu anderen Umständen, etwa einer bezahlten Arbeit daneben, sagt das Universitätsgesetz hier nichts. -/
 theorem frage_kpj_angestellt :
     arbeitsverhaeltnisDurchPraktikum true false = .nein ∧ arbeitsverhaeltnisDurchPraktikum true true = .offen := by decide
 
 open UG.Organisationsrecht in
-/-- **Frage:** Darf ich nach dem Studienabschluss noch beim Universitäts-Sportinstitut mitmachen?
+/-- **Frage:** Darf ich in Österreich nach dem Studienabschluss noch beim Universitäts-Sportinstitut mitmachen?
     **Antwort:** Ja, bis zwei Semester nach dem Abschluss, wenn Ihre Universität ein solches Institut hat und Sie am Universitätsstandort sind. Ein Institut haben etwa die Universitäten Wien, Graz und Innsbruck. Danach kann das Rektorat andere Gruppen zu marktüblichen Preisen zulassen, muss es aber nicht. -/
 theorem frage_usi_nach_abschluss :
     sportinstitutNutzbar 1 true (.studierend 2) = .ja ∧ sportinstitutNutzbar 1 true (.studierend 3) = .offen ∧

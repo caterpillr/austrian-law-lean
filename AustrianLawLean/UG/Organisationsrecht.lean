@@ -199,7 +199,8 @@ def vereinigungsvorschlagAufInitiative (raeteUebereinstimmend rektorateUebereins
 
 /-- § 6 Abs 4 Satz 3: Wirksam nur mit Beginn einer neuen Leistungsvereinbarungsperiode (`periodenBeginn` ist Eingabe).
     * @key 20002128/p6/abs4/satz3 -/
-def vereinigungWirksamAm (tag periodenBeginn : Datum) : Wertung := ofBool (tag.le periodenBeginn && periodenBeginn.le tag)
+def vereinigungWirksamAm (tag periodenBeginn : Datum) : Wertung :=
+  if tag.le periodenBeginn && periodenBeginn.le tag then .offen else .nein
 
 /-- § 6 Abs 5: Die Beschlüsse enthalten Rechtsnachfolge und Namen, Zeitpunkt, vorläufigen Organisations- und Entwicklungsplan,
     bei Beteiligung einer Medizinischen Universität Ressourcenregeln, Übergang für Leitungsorgane und für Organe nach dem Plan.
@@ -219,7 +220,7 @@ def initiativeVollstaendig (medizinischBeteiligt nachfolgeUndName zeitpunkt plae
     * @key 20002128/p7/abs3
     * @key 20002128/p40b/abs3 -/
 def wirkungsbereichAenderungZulaessig (leistungsvereinbarung verordnungP8 : Bool) : Wertung :=
-  ofBool (leistungsvereinbarung || verordnungP8)
+  if leistungsvereinbarung || verordnungP8 then .offen else .nein
 
 /-- § 8: Die Bundesregierung kann auf Vorschlag der Ministerin ein Studium durch Verordnung auftragen, wenn übergeordnete Gründe es
     erfordern und keine Einigung in der Leistungsvereinbarung zustande kommt.
@@ -233,7 +234,7 @@ def nationalratsberichtRechtzeitig (letzter tag : Datum) : Wertung := ofBool (ta
 
 /-- § 36 Abs 2: Die Anstaltsordnung des Tierspitals braucht die Genehmigung des Universitätsrats.
     * @key 20002128/p36/abs2 -/
-def anstaltsordnungWirksam (vomRektorat genehmigtUniRat : Bool) : Wertung := ofBool (vomRektorat && genehmigtUniRat)
+def anstaltsordnungWirksam (vomRektorat genehmigtUniRat : Bool) : Wertung := if vomRektorat && genehmigtUniRat then .offen else .nein
 
 /-- § 36 Abs 5: Die Leitungen der Einheiten des Tierspitals dürfen im Namen der Universität Verträge über tierärztliche
     Leistungen abschließen.
@@ -325,9 +326,9 @@ theorem uni_organisation :
     medizinischeUniversitaet 3 = false ∧ medizinischeUniversitaet 7 = false ∧
     vereinigungsvorschlagAufInitiative true true true = .ja ∧ vereinigungsvorschlagAufInitiative false true true = .offen ∧
     vereinigungsvorschlagAufInitiative true false true = .offen ∧ vereinigungsvorschlagAufInitiative true true false = .offen ∧
-    vereinigungWirksamAm ⟨2028, 1, 1⟩ ⟨2028, 1, 1⟩ = .ja ∧ vereinigungWirksamAm ⟨2028, 1, 2⟩ ⟨2028, 1, 1⟩ = .nein ∧
+    vereinigungWirksamAm ⟨2028, 1, 1⟩ ⟨2028, 1, 1⟩ = .offen ∧ vereinigungWirksamAm ⟨2028, 1, 2⟩ ⟨2028, 1, 1⟩ = .nein ∧
     vereinigungWirksamAm ⟨2027, 12, 31⟩ ⟨2028, 1, 1⟩ = .nein ∧
-    wirkungsbereichAenderungZulaessig true false = .ja ∧ wirkungsbereichAenderungZulaessig false true = .ja ∧
+    wirkungsbereichAenderungZulaessig true false = .offen ∧ wirkungsbereichAenderungZulaessig false true = .offen ∧
     wirkungsbereichAenderungZulaessig false false = .nein ∧
     studienauftragZulaessig .ja true false = .ja ∧ studienauftragZulaessig .ja true true = .nein ∧
     studienauftragZulaessig .ja false false = .nein ∧ studienauftragZulaessig .offen true false = .offen ∧
@@ -347,7 +348,7 @@ theorem uni_vereinigung_inhalt :
 
 /-- **Besondere Einrichtungen:** Tierspital, Lehrinstitut, Direktion der Galerie. -/
 theorem uni_besondere_einrichtungen :
-    anstaltsordnungWirksam true true = .ja ∧ anstaltsordnungWirksam true false = .nein ∧ anstaltsordnungWirksam false true = .nein ∧
+    anstaltsordnungWirksam true true = .offen ∧ anstaltsordnungWirksam true false = .nein ∧ anstaltsordnungWirksam false true = .nein ∧
     tierarztvertragBefugt true true = .ja ∧ tierarztvertragBefugt false true = .offen ∧ tierarztvertragBefugt true false = .offen ∧
     lehrinstitutVerleihbar true true = .ja ∧ lehrinstitutVerleihbar true false = .nein ∧ lehrinstitutVerleihbar false true = .nein ∧
     fachlicheVoraussetzung true true = .offen ∧ fachlicheVoraussetzung false true = .nein ∧

@@ -46,7 +46,6 @@ Zitate:
   * § 21 Abs 14 Satz 1: „Die Bundesministerin oder der Bundesminister kann ein Mitglied des Universitätsrats wegen einer schweren Pflichtverletzung, einer strafgerichtlichen Verurteilung oder wegen mangelnder gesundheitlicher Eignung mit Bescheid von seiner Funktion abberufen.“
   * § 21 Abs 14 Satz 2: „Eine Abberufung setzt übereinstimmende Beschlüsse des Senats und des Rektorats voraus, die beide einer Zweidrittelmehrheit bedürfen.“
   * § 21 Abs 15 Satz 1: „Das Rektorat, die oder der Vorsitzende des Senats, die oder der Vorsitzende des Arbeitskreises für Gleichbehandlungsfragen und die oder der Vorsitzende der Hochschülerinnen- und Hochschülerschaft an der betreffenden Universität haben das Recht, in den Sitzungen des Universitätsrats zu Tagesordnungspunkten angehört zu werden, die ihren Aufgabenbereich betreffen.“
-  * § 21 Abs 15 Satz 2: „Die Vorsitzenden der beiden Betriebsräte gemäß § 135 Abs. 3 sind einzuladen und haben jeweils das Recht, an den Sitzungen teilzunehmen, Anträge zu allen Tagesordnungspunkten zu stellen sowie zusätzliche Punkte auf die Tagesordnung setzen zu lassen, die mit der Ausübung ihrer Funktion als Betriebsrat im Rahmen ihrer innerbetrieblichen Interessenwahrnehmungskompetenz nach dem Arbeitsverfassungsgesetz (ArbVG), BGBl. Nr. 22/1974, unmittelbar in Zusammenhang stehen und in die Zuständigkeit des Universitätsrats fallen.“
   * § 21 Abs 15 Satz 3: „Sie sind bei diesen Punkten stimmberechtigt, wobei diesbezügliche Beschlüsse der Zweidrittelmehrheit der Anwesenden bedürfen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -57,7 +56,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Gelesen sind Rechtssätze, nicht die Volltexte. 
 
-* **OGH 9 ObA 113/20p**, RS0134287 (24. Februar 2021): Die Betriebsratsvorsitzenden sind zu **allen** Sitzungen einzuladen, nicht nur zu denen mit Bezug zu ihrer Funktion. In `betriebsratEinzuladen` gerechnet.
+* **OGH 9 ObA 113/20p**, RS0134287 (24. Februar 2021): Die Betriebsratsvorsitzenden sind zu **allen** Sitzungen einzuladen, nicht nur zu denen mit Bezug zu ihrer Funktion. Die Pflicht ist nicht als Funktion geführt (einzige Voraussetzung ist der Vorsitz).
 * **OGH 9 ObA 88/18h**, RS0132292 (27. September 2018): Die Mitwirkungsrechte nach § 21 Abs 15 sind bürgerlich-rechtliche Ansprüche vor den ordentlichen Gerichten. Der Rechtsweg ist nicht gerechnet.
 * **VfGH B225/07**: Der Begriff der schweren Pflichtverletzung in § 21 Abs 14 ist hinreichend bestimmt; die Abberufung durch das Ministerium setzt Beschlüsse von Senat und Rektorat mit qualifizierter Mehrheit voraus (`abberufungZulaessig`).
 * VwGH zu § 21: sieben Treffer, darunter 2011/10/0193 (siehe `UG.Senat`) und AW 2007/10/0007; nicht alle gelesen.
@@ -78,6 +77,7 @@ Keine belegte Spannung.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002128/p21/abs15/satz2: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
 * @nicht-modelliert 20002128/p21/abs1/satz1: Einleitung der Aufgabenliste; die Zuständigkeiten stehen in `UG.Zustaendigkeiten`.
 * @nicht-modelliert 20002128/p21/abs1/z1: Zuständigkeit; in `UG.Zustaendigkeiten`.
 * @nicht-modelliert 20002128/p21/abs1/z2: Zuständigkeit; in `UG.Zustaendigkeiten`.
@@ -272,10 +272,6 @@ def abberufungZulaessig (pflichtverletzung : Wertung) (verurteilung : Bool) (ges
       && zweidrittelMehrheit senat == .ja && zweidrittelMehrheit rektorat == .ja then .ja
   else .offen
 
-/-- § 21 Abs 15 Satz 2: Die Vorsitzenden der Betriebsräte sind zu den Sitzungen einzuladen und dürfen teilnehmen (nach OGH
-    RS0134287 zu allen Sitzungen).
-    * @key 20002128/p21/abs15/satz2 -/
-def betriebsratEinzuladen (betriebsratsvorsitz : Bool) : Wertung := if betriebsratsvorsitz then .ja else .offen
 
 /-- § 21 Abs 15 Satz 3: stimmberechtigt bei den eigenen Punkten (mit Zusammenhang zur Funktion und Zuständigkeit des Rats);
     Beschlüsse dazu brauchen zwei Drittel der Anwesenden.
@@ -368,7 +364,7 @@ theorem uni_unirat_periode :
 /-- **Beschlüsse, Ende der Mitgliedschaft, Abberufung.** -/
 theorem uni_unirat_beschluss :
     beschlussfaehig 7 4 = true ∧ beschlussfaehig 7 3 = false ∧ beschlussfaehig 6 3 = true ∧
-    beschluss 7 4 ⟨3, 1, 0⟩ = .ja ∧ beschluss 7 3 ⟨3, 0, 0⟩ = .nein ∧ beschluss 7 4 ⟨4, 1, 0⟩ = .offen ∧ beschluss 7 4 ⟨1, 2, 1⟩ = .nein ∧ beschluss 7 4 ⟨2, 1, 2⟩ = .offen ∧
+    beschluss 7 4 ⟨3, 1, 0⟩ = .ja ∧ beschluss 7 3 ⟨3, 0, 0⟩ = .nein ∧ beschluss 7 4 ⟨4, 1, 0⟩ = .offen ∧ beschluss 7 4 ⟨1, 2, 1⟩ = .nein ∧ beschluss 7 4 ⟨3, 1, 1⟩ = .offen ∧
     mitgliedschaftEndet [] = .offen ∧ mitgliedschaftEndet [.tod] = .ja ∧ mitgliedschaftEndet [.verzicht, .zehnJahre] = .ja ∧
     abberufungZulaessig .ja false .nein ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .ja ∧ abberufungZulaessig .nein true .nein ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .ja ∧
     abberufungZulaessig .nein false .ja ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .ja ∧ abberufungZulaessig .nein false .nein ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .offen ∧
@@ -376,8 +372,7 @@ theorem uni_unirat_beschluss :
     abberufungZulaessig .ja false .nein ⟨12, 3, 4⟩ ⟨3, 0, 0⟩ = .offen ∧ abberufungZulaessig .ja false .nein ⟨12, 6, 0⟩ ⟨2, 0, 2⟩ = .offen := by decide
 
 /-- **Teilnahmerechte.** -/
-theorem uni_unirat_teilnahme :
-    betriebsratEinzuladen true = .ja ∧ betriebsratEinzuladen false = .offen ∧ betriebsratPunktBeschlossen true ⟨4, 2, 0⟩ = .ja ∧
+theorem uni_unirat_teilnahme : betriebsratPunktBeschlossen true ⟨4, 2, 0⟩ = .ja ∧
     betriebsratPunktBeschlossen true ⟨3, 2, 0⟩ = .nein ∧ betriebsratPunktBeschlossen false ⟨5, 0, 0⟩ = .offen ∧
     angehoertWerden true true = .ja ∧ angehoertWerden true false = .offen ∧ angehoertWerden false true = .offen := by decide
 
