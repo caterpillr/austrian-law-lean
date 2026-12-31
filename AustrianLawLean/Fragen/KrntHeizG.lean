@@ -21,7 +21,7 @@ Schornstein abgeleitet werden. Gelten sie als eine mittelgroße Feuerungsanlage?
     Kombination „aus … mittelgroßen Feuerungsanlagen“; ob Anlagen unter 1 MW kombiniert werden, ist nicht entschieden und deshalb offen.
     Mit zwei Anlagen ab 1 MW über einen gemeinsamen Schornstein gilt die Kombination dagegen als mittelgroß (Abs 1 lit a; Registrierung
     nach Abs 2, hier nicht eigens modelliert). Ohne gemeinsamen Schornstein hängt es an der Wertung „technisch möglich und
-    wirtschaftlich zumutbar“ (lit b). Nicht gleichzeitig betriebene Anlagen und Altanlagen fallen nicht unter die Regel. -/
+    wirtschaftlich zumutbar“ (lit b); nicht gleichzeitig betriebene Anlagen und Altanlagen fallen nicht darunter. -/
 theorem frage_zwei_kessel :
     kombiniertMittelgross true .offen true false [600, 600] = .offen ∧
       kombiniertMittelgross false .offen true false [600, 600] = .offen ∧
