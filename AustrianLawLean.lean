@@ -3238,6 +3238,7 @@ import AustrianLawLean.Fragen.NoeElternkarenz
 import AustrianLawLean.Fragen.NoeGemeindeabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NOeSportG
+import AustrianLawLean.Fragen.NOeStrassenBewilligung
 import AustrianLawLean.Fragen.NoeVaterKarenzurlaub
 import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
@@ -5633,9 +5634,13 @@ import AustrianLawLean.NOeSportG.Berufsausweis
 import AustrianLawLean.NOeSportG.Fortbetrieb
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
+import AustrianLawLean.NOeStrG.Betrieb
+import AustrianLawLean.NOeStrG.Bewilligung
 import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeStrG.Kosten
+import AustrianLawLean.NOeStrG.Laerm
 import AustrianLawLean.NOeStrG.Sondernutzung
+import AustrianLawLean.NOeStrG.Umgebung
 import AustrianLawLean.NOeStrG.Wiederherstellung
 import AustrianLawLean.NOeTZG.Besamung
 import AustrianLawLean.NOeTZG.Gemeinden

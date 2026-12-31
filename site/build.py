@@ -2492,6 +2492,7 @@ FRAGEN_GRUPPE = {
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
     "StrassengesetzeAnrainer": 3,  # AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean (Bausperre, Zufahrten, Veräußerung, Behördenfrist)
     "StrassenVbgKtnRest": 3,  # AustrianLawLean/Fragen/StrassenVbgKtnRest.lean (Zufahrt, Zaun, Wanderweg, Straßenbeitrag)
+    "NOeStrassenBewilligung": 3,  # AustrianLawLean/Fragen/NOeStrassenBewilligung.lean (Straßenbau, Baugebiet, Lärm, Wintersperre, Tunnel in NÖ)
     "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean (Landesrecht: Gemeinde-Vertragsbedienstete Tirol)
     "VertragsbediensteteBeendigung": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBeendigung.lean (Landes-Vertragsbedienstete)
     "VertragsbediensteteBezuege": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBezuege.lean (NÖ Landes-Vertragsbedienstete)
