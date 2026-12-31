@@ -1,0 +1,37 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001206",
+  "indizes": [
+    "72 Vergaberecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Vergabe-PauschGebV",
+      "gesetzesnummer": "20001206",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40036999",
+      "hash": "sha256:f918525864a7213aa7106da88f7de05024945ec87faaf1056791380485296b6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Vergabe-PauschGebV",
+      "gesetzesnummer": "20001206",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40037000",
+      "hash": "sha256:c46657e0a1e76de73d8c13ca0d0f252c8c75cb66481194a4d19b8ff2b4ea51fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Gebuehren.lean"
+      ]
+    }
+  ]
+}
