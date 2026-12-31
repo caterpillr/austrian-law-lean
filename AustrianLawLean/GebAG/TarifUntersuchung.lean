@@ -149,12 +149,13 @@ instance : Verfeinerbar Bemessung := Verfeinerbar.flach .offen
 
 /-- **§ 66 und § 34 Abs 2 mit § 49 Abs 2:** Gar kein Anspruch nach dem GebAG für schriftliche Auskünfte, Befunde und Gutachten von Behörden
 an Strafgerichte; sonst Tarife nur in den Verfahren des § 34 Abs 2. § 49 Abs 2 nimmt wissenschaftliche Leistungen nur von den §§ 43 bis 48
-aus, nicht vom Schätzungstarif des § 51 (`schaetzung`). Steht fest, dass das Verfahren nicht dazugehört, kommt es auf die
+aus, nicht vom Schätzungstarif des § 51 (`schaetzungNach51`; die Bewertung nach § 48 Z 3 ist damit nicht gemeint). Bei einer
+wissenschaftlichen Leistung (`freieBemessung`) gilt die volle Höhe der außergerichtlichen Einkünfte; der Abschlag des § 34 Abs 2 Satz 2 gilt dann nicht. Steht fest, dass das Verfahren nicht dazugehört, kommt es auf die
 Wissenschaftlichkeit nicht an.
 
 @key 10002337/p49/abs2
 @key 10002337/p66 -/
-def bemessung (stichtag : Tag) (v : Verfahrensart) (schriftlichVonBehoerdeAnStrafgericht schaetzung : Bool) (wissenschaftlich : Wertung) :
+def bemessung (stichtag : Tag) (v : Verfahrensart) (schriftlichVonBehoerdeAnStrafgericht schaetzungNach51 : Bool) (wissenschaftlich : Wertung) :
     Bemessung :=
   if stichtag < inkraftBetraege then .nichtErfasst
   else if schriftlichVonBehoerdeAnStrafgericht && v.strafsache then .nichtAnwendbar
@@ -162,7 +163,7 @@ def bemessung (stichtag : Tag) (v : Verfahrensart) (schriftlichVonBehoerdeAnStra
     | none => .nichtErfasst
     | some false => .freieBemessung
     | some true =>
-      if schaetzung then .tarif
+      if schaetzungNach51 then .tarif
       else match wissenschaftlich with
         | .ja => .freieBemessung
         | .nein => .tarif

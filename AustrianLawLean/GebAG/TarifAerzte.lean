@@ -3,7 +3,7 @@ import AustrianLawLean.GebAG.TarifUntersuchung
 /-!
 # Tarife der Ärzte, Anthropologen und Dentisten (§§ 43 bis 45 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026. § 43 (`NOR40227469`), seit 1. 1.
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026. § 43 (`NOR40227469`, seit 1. 1.
 2021), § 44 (`NOR40021683`), § 45 (`NOR40021684`). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als
 Anmerkungen des RIS beim Gesetzestext.
 
@@ -51,6 +51,18 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §43"`, Justiz: 20 Rechtssä
   Untersuchung zur Voraussetzung«; der heutige Text nennt auch neurologische und psychiatrische Untersuchungen. Die Untersuchung ist mit der
   gewählten Position vorausgesetzt.
 
+## Spannungen
+
+### Kostenersatz für eigene Obduktionsräume einer vom Bund finanzierten Universität
+**Art:** Einschränkung
+
+**Wortlaut:** § 43 Abs 1 Z 2 lit e GebAG (`NOR40227469`) sieht eine Gebühr für die Nutzung externer Untersuchungsräume vor und nennt keine Ausnahme.
+
+**Rechtsprechung:** RL0000221 (OLG Linz 9Bs143/22a, 15. 7. 2022): Der Kostenersatz »steht der vom Bund finanzierten
+Universität nicht zu«.
+
+**Modell:** folgt dem Rechtssatz (`untersuchungsraum_universitaet`).
+
 ## Befunde
 
 * Die Abrechnung nach Zeit (§ 43 Abs 1a) zahlt sich gegenüber dem höchsten Untersuchungstarif (Z 1 lit e, 283,30 Euro) erst ab der dritten
@@ -58,6 +70,7 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §43"`, Justiz: 20 Rechtssä
 
 ## Nicht modelliert
 
+* § 43 Abs 1 Z 7: Ein genau dreijähriges Kind nennt der Wortlaut weder in lit a („über drei Jahren“) noch in lit b („unter drei Jahren“); den Posten wählt der Aufrufer.
 * Die Wahl der Position (welche Untersuchung und wie eingehend begründet) und die nächstähnliche Leistung
   (`AustrianLawLean.GebAG.TarifUntersuchung.nichtAngefuehrt`); Serienbilder (RL0000100); Gebühren für Tätigkeiten vor 2024.
 
@@ -120,7 +133,7 @@ example : aerztlich (tagNr 2026 3 1) .koerperB 2 = some 11520 ∧ aerztlich (tag
 
 /-- **Lit d und e und Abs 1a** stehen mit dem Grundbetrag der Fassung 2021 im Gesetzestext; der Betrag ab 2024 ist er mit 45 bzw. 10 vH
 Zuschlag (Abs 1a: Verordnung § 1 Abs 2). -/
-theorem ab2024_verordnung : Arzt.koerperD.cent = mitZuschlag 11620 ∧ Arzt.koerperE.cent = mitZuschlag 19540 := by decide
+theorem ab2024_verordnung : Arzt.koerperD.cent = mitZuschlag 11620 ∧ Arzt.koerperE.cent = mitZuschlag 19540 ∧ 11000 * 110 / 100 = 12100 := by decide
 
 /-! ## Z 2: Leichenöffnung -/
 
@@ -236,6 +249,14 @@ example : nachZeit (tagNr 2026 3 1) beispielZivil .ja false 121 = .betrag 36300 
     nachZeit (tagNr 2026 3 1) { beispielZivil with sozialrechtssache := true } .offen false 121 = .keinPosten ∧
     nachZeit (tagNr 2026 3 1) { beispielZivil with arbeitsrechtssacheNach50Abs2 := true } .ja false 121 = .keinPosten ∧
     nachZeit (tagNr 2023 12 31) beispielZivil .ja false 121 = .nichtErfasst := by decide
+
+/-- Ab der dritten begonnenen Stunde bringt die Abrechnung nach Zeit mehr als lit e, ab der zweiten mehr als lit d. -/
+theorem zeit_gegen_tarif (m : Nat) : (Arzt.koerperE.cent < (m + 59) / 60 * 12100 ↔ 121 ≤ m) ∧
+    (Arzt.koerperD.cent < (m + 59) / 60 * 12100 ↔ 61 ≤ m) := by
+  show (28330 < (m + 59) / 60 * 12100 ↔ 121 ≤ m) ∧ (16850 < (m + 59) / 60 * 12100 ↔ 61 ≤ m)
+  omega
+
+example : Arzt.koerperE.cent < (121 + 59) / 60 * 12100 := (zeit_gegen_tarif 121).1.mpr (by decide)
 
 /-! ## § 44: Anthropologen -/
 
