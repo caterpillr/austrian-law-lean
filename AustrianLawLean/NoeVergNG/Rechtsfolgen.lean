@@ -75,7 +75,7 @@ open AustrianLawLean.NoeVergNG.Fristen (inkraft2019)
 bzw. 10 Prozent der Auftragssumme. -/
 def regeln : Regeln :=
   { teilaufhebung := true, absehenOberDecktZeitpunkt := true, absehenUnterDecktZeitpunkt := false, direktAusnahme := false,
-    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := true,
+    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := true, geldbusseBeiZeitpunkt := true,
     halbeGrenzeUnterschwelle := true, grenzeVomRest := false }
 
 /-- § 17 Abs 2 bis 8: Was geschieht mit dem Vertrag? `rechtzeitig` richtet sich nach Abs 7 (`Fristen.abs7Rechtzeitig`), die Ausnahme des Abs 8 steht in `freiwilligBekanntgemacht`.

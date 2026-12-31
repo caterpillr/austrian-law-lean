@@ -22,8 +22,13 @@ Vor dem 5. Oktober 2018 liefert jede Funktion `none` (`Fristen.inkraft2018`, gem
 
 ## Lesarten
 
-* **Geldbuße bei teilweiser Aufhebung und Aufhebung nach Abs 5:** § 16 Abs 7 nennt nur das Absehen von der Nichtigerklärung. Das Modell gibt nach dem VwGH
-  (Ra 2017/04/0005: unerheblich, warum nicht für nichtig erklärt wurde) `zuVerhaengen` (**Analogie**).
+* **Geldbuße bei teilweiser Aufhebung (Abs 4):** § 16 Abs 7 nennt nur das Absehen von der Nichtigerklärung. Der VwGH sieht die für
+  diesen Fall vorgesehene Geldbuße des § 334 BVergG 2006 auch beim nicht rückabwickelbaren Vertragsteil (2013/04/0046 X01 und X02
+  zur Fassung 2012 in der Steiermark, mit 2012/04/0070); das Modell gibt `zuVerhaengen` (**Analogie**), wie in der Steiermark.
+* **Geldbuße bei Aufhebung für die Zukunft (Abs 5):** § 16 Abs 7 nennt sie nicht; wie § 22 Abs 8 StVergRG 2018 bleibt es `offen`.
+  Gegenlesart: VwGH Ra 2017/04/0005 hält unerheblich, aus welchem Grund nicht für nichtig erklärt wurde. Im Oberschwellenbereich
+  verlangt außerdem Art 2d Abs 2 RL 89/665/EWG (Fassung 2014, nach dem Richtlinientext gelesen) bei einer nur für die Zukunft
+  wirkenden Unwirksamkeit alternative Sanktionen nach Art 2e Abs 2; das sind Geldbußen oder eine kürzere Laufzeit.
 * **Unterschwellenbereich, nicht offenkundig:** Der Vertrag bleibt dann ohne Absehen auf Antrag; ob das ein Absehen im Sinn des Abs 7
   ist, bleibt `offen`, obwohl der genannte VwGH-Satz für eine Geldbuße spricht.
 * **Verspäteter Antrag:** Abs 9 nimmt die Abs 2 bis 8 und damit die Geldbuße aus. § 16 ordnet dann keine an. Vorbehalt:
@@ -54,7 +59,7 @@ Treffer gelesen, keine VfGH-Suche): in den gelesenen Treffern keine Entscheidung
 ## Nicht modelliert
 
 * Eine vom Gericht mit dem Zeitpunkt der Entscheidung ausgesprochene Aufhebung ist keine Eingabe (nur die beantragte,
-  `zeitpunktBeantragt`); die Geldbuße bleibt in diesem Fall oft `offen`.
+  `zeitpunktBeantragt`); ist sie beantragt, bleibt die Geldbuße offen.
 * § 16 Abs 8: Die zwölf Bemessungsumstände der Geldbuße (Katalog für die Ermessensausübung).
 * § 16 Abs 7 letzter Satz (Verwendung der Geldbußen).
 
@@ -76,7 +81,7 @@ open AustrianLawLean.OoeVergaberechtsschutz.Fristen (inkraft2018)
 Auftragssumme. -/
 def regeln : Regeln :=
   { teilaufhebung := true, absehenOberDecktZeitpunkt := true, absehenUnterDecktZeitpunkt := true, direktAusnahme := false,
-    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := false,
+    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := false, geldbusseBeiZeitpunkt := false,
     halbeGrenzeUnterschwelle := true, grenzeVomRest := false }
 
 /-- § 16 Abs 2 bis 6, 9 und 10: Was geschieht mit dem Vertrag? `rechtzeitig` richtet sich nach Abs 9 (`Fristen.abs9Rechtzeitig`), die Ausnahme des Abs 10 steht in `freiwilligBekanntgemacht`.
@@ -144,6 +149,16 @@ example :
     geldbusseFolge ⟨2026, 3, 2⟩ { musterfall with absehenBeantragt := true, zwingendeGruende := .ja } = some .zuVerhaengen ∧
     vertragsfolge ⟨2026, 3, 2⟩ { musterfall with oberschwelle := false, offenkundig := .ja } = some .nichtig ∧
     vertragsfolge ⟨2018, 10, 4⟩ musterfall = none ∧ vertragsfolge ⟨2018, 10, 5⟩ musterfall = some .nichtig := by decide +kernel
+
+/-- § 16 Abs 5 und 7: Bei beantragter Aufhebung für die Zukunft ist die Geldbuße offen, beim Absehen steht sie fest. -/
+example :
+    geldbusseFolge ⟨2026, 3, 2⟩ { musterfall with zeitpunktBeantragt := true } = some .offen ∧
+    geldbusseFolge ⟨2026, 3, 2⟩ { musterfall with zeitpunktBeantragt := true, nichtRueckstellbar := .ja } = some .offen ∧
+    geldbusseFolge ⟨2026, 3, 2⟩
+      { musterfall with zeitpunktBeantragt := true, absehenBeantragt := true, zwingendeGruende := .ja } = some .zuVerhaengen ∧
+    geldbusseFolge ⟨2026, 3, 2⟩
+      { musterfall with oberschwelle := false, offenkundig := .ja, zeitpunktBeantragt := true, absehenBeantragt := true,
+                        interesseAuftraggeber := .ja } = some .zuVerhaengen := by decide +kernel
 
 example : geldbusseFolge ⟨2026, 3, 2⟩ { musterfall with rechtzeitig := .nein } = some .nichtAngeordnet := by decide +kernel
 

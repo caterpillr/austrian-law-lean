@@ -42,7 +42,8 @@ offen. Sie haben den Antrag auf Feststellung rechtzeitig gestellt. Wird der Vert
     **Antwort:** Ja, grundsätzlich. Ausnahmen: Beantragt der Auftraggeber, davon abzusehen, und rechtfertigen zwingende Gründe des
     Allgemeininteresses den Vertrag, bleibt der Vertrag, und es ist eine Geldbuße zu verhängen. Auf seinen Antrag kann das Gericht
     den Vertrag auch erst ab einem späteren Zeitpunkt aufheben, und hatte er die Entscheidung zulässig bekannt gemacht und zehn
-    Tage gewartet, gelten diese Regeln nicht (§ 16 Abs 2, 5, 7 und 10 Oö. Vergaberechtsschutzgesetz 2006). -/
+    Tage gewartet, gelten diese Regeln nicht. Ob bei einer Aufhebung erst ab einem späteren Zeitpunkt eine Geldbuße zu verhängen
+    ist, sagt der Wortlaut nicht (§ 16 Abs 2, 5, 7 und 10 Oö. Vergaberechtsschutzgesetz 2006). -/
 theorem frage_oo_nichtig :
     OoeVergaberechtsschutz.Rechtsfolgen.vertragsfolge ⟨2026, 3, 2⟩ musterfall = some .nichtig ∧
     OoeVergaberechtsschutz.Rechtsfolgen.vertragsfolge ⟨2026, 3, 2⟩
@@ -53,8 +54,9 @@ theorem frage_oo_nichtig :
 
 /-- **Frage (Oberösterreich):** Sie haben den Antrag auf Feststellung in Oberösterreich zu spät für die Folgen beim Vertrag
 gestellt. Kommt es wenigstens zu einer Geldbuße gegen den Auftraggeber?
-    **Antwort:** Nein. Die Bestimmungen über Vertrag und Geldbuße gelten nur bei rechtzeitigem Antrag
-    (§ 16 Abs 9 Oö. Vergaberechtsschutzgesetz 2006). -/
+    **Antwort:** Nach dem Wortlaut nein: Die Bestimmungen über Vertrag und Geldbuße gelten nur bei rechtzeitigem Antrag. Ob das
+    Unionsrecht trotzdem eine Buße verlangt, ist nicht geklärt: Der Verwaltungsgerichtshof hat das für eine vergleichbare Regel
+    offengelassen (§ 16 Abs 9 Oö. Vergaberechtsschutzgesetz 2006; VwGH Ra 2017/04/0005). -/
 theorem frage_oo_verspaetet :
     OoeVergaberechtsschutz.Rechtsfolgen.geldbusseFolge ⟨2026, 3, 2⟩ { musterfall with rechtzeitig := .nein } =
       some .nichtAngeordnet := by
@@ -62,8 +64,8 @@ theorem frage_oo_verspaetet :
 
 /-- **Frage (Tirol):** Ein Tiroler Auftraggeber hat im Unterschwellenbereich einen Auftrag direkt an ein Unternehmen vergeben, ohne
 andere zu beteiligen, obwohl er ausschreiben hätte müssen. Bleibt dieser Vertrag gültig?
-    **Antwort:** Ja, für nichtig erklärt wird er nicht. Stellt das Landesverwaltungsgericht den Verstoß auf Antrag fest, ist aber
-    eine Geldbuße zu verhängen. Ist ein Teil der Leistung schon nicht mehr rückgabefähig, ist der noch offene Teil aufzuheben; auf
+    **Antwort:** Für nichtig erklärt wird er nicht, aufgehoben werden kann er aber ganz oder teilweise. Stellt das
+    Landesverwaltungsgericht den Verstoß auf rechtzeitigen Antrag fest, ist eine Geldbuße zu verhängen. Ist ein Teil der Leistung schon nicht mehr rückgabefähig, ist der noch offene Teil aufzuheben; auf
     Antrag des Auftraggebers kann der Vertrag außerdem für die Zukunft aufgehoben werden (§ 21 Abs 3 bis 5 und 9 Tiroler
     Vergabenachprüfungsgesetz 2018). -/
 theorem frage_ti_direkt :
@@ -75,7 +77,8 @@ theorem frage_ti_direkt :
 
 /-- **Frage (Niederösterreich):** Ein großer Auftrag (Oberschwellenbereich) ging in Niederösterreich ohne vorherige Mitteilung an ein anderes Unternehmen. Ein Teil
 der Leistung kann nicht mehr zurückgegeben werden, der Rest ist noch offen. Wird der ganze Vertrag nichtig?
-    **Antwort:** Nein. Wurde die Feststellung rechtzeitig beantragt, ist der Vertrag grundsätzlich nur so weit aufzuheben, als
+    **Antwort:** Nein. Wurde die Feststellung rechtzeitig beantragt und hat der Verstoß den Ausgang des Verfahrens wesentlich
+    beeinflusst, ist der Vertrag grundsätzlich nur so weit aufzuheben, als
     Leistungen noch ausständig oder zurückgebbar sind, und es ist eine Geldbuße zu verhängen (§ 17 Abs 4 und 9 NÖ Vergabe-Nachprüfungsgesetz). -/
 theorem frage_noe_teilweise :
     NoeVergNG.Rechtsfolgen.vertragsfolge ⟨2026, 3, 2⟩

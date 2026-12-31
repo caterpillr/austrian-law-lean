@@ -56,6 +56,18 @@ LVwG-S-235/001-2025 (§ 5 und § 12 Abs 1 Z 4; dieser Tatbestand ist nicht model
 * § 12 Abs 4 (Verfall bei erschwerenden Umständen): Wertung.
 * § 12 Abs 1 Z 8 alt: die Alternative ‚ohne im Besitz einer Wanderkarte‘ (Fassung bis 2025) ist nicht modelliert; die Fassung ab 2026 ist allein dargestellt.
 
+@nicht-modelliert 20000612/p14/abs1: Außerkrafttreten des früheren Gesetzes, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p14/abs2/satz1: Inkrafttreten der geänderten Bestimmungen; die Stichtage stehen in den jeweiligen Funktionen
+@nicht-modelliert 20000612/p12/abs1/satz1: Vorrang der gerichtlichen Strafbarkeit; ob die Tat eine gerichtlich strafbare Handlung bildet, ist nicht geprüft
+@nicht-modelliert 20000612/p12/abs1/z1: Abstand nicht eingehalten (§§ 2 und 7); Folge Geldstrafe bis 2 500 Euro (Abs 2), Tatbestand in `NOeBZG.Abstand`
+@nicht-modelliert 20000612/p12/abs1/z2-5: Kennzeichnung, Räuberei, Aufbewahrung und Transport (§§ 3 bis 5); Geldstrafe bis 2 500 Euro, Tatbestände nicht gerechnet
+@nicht-modelliert 20000612/p12/abs1/z7-8: unterlassene Meldung oder Aufstellung trotz Untersagung; Geldstrafe bis 2 500 Euro, Tatbestand in `NOeBZG.Wanderung`
+@nicht-modelliert 20000612/p12/abs1/z9-11: Belegstelle ohne Bewilligung, Meldung von Änderungen, zu wenige Vatervölker; Geldstrafe bis 2 500 Euro, Tatbestand teils in `NOeBZG.Schutzgebiet`
+@nicht-modelliert 20000612/p12/abs1/z12-16: Verstöße gegen das Schutzgebiet (§ 10 Abs 4 bis 7); Geldstrafe bis 2 500 Euro
+@nicht-modelliert 20000612/p12/abs1/z17: Verstoß gegen die Verordnung nach § 11; Geldstrafe bis 2 500 Euro, Verordnung nicht modelliert
+@nicht-modelliert 20000612/p12/abs3: Versuch ist strafbar; welcher Versuch vorliegt, ist nicht eingegeben
+@nicht-modelliert 20000612/p12/abs4: Verfall bei erschwerenden Umständen (‚können‘, Wertung)
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -68,7 +80,9 @@ open AustrianLawLean.Grundlagen (Datum)
 /-- Die Fassung des LGBl. Nr. 104/2025 gilt seit 1. Jänner 2026 (Stichtag für § 12 Abs 1 Z 6, § 14 Abs 2). -/
 def stichtag2026 : Datum := ⟨2026, 1, 1⟩
 
-/-- § 12 Abs 2: Die Geldstrafe ist höchstens 2 500 Euro, in Cent. -/
+/-- § 12 Abs 2: Die Geldstrafe ist höchstens 2 500 Euro, in Cent.
+
+@key 20000612/p12/abs2 -/
 def hoechststrafeCent : Nat := 250000
 
 /-- § 12 Abs 2: Hält die Geldstrafe von `betragCent` Cent die Obergrenze ein? Die Mindeststrafe nach dem VStG ist nicht geprüft. -/
@@ -81,7 +95,10 @@ theorem noe_beispiel_hoechststrafe :
   decide
 
 /-- § 12 Abs 1 Z 6 (Wanderkarte) ist seit 1. Jänner 2026 aufgehoben (§ 14 Abs 2). Für eine Tat ab diesem Tag gibt es diese
-    Übertretung nicht: `some false` (der Tatbestand fehlt). Für Taten davor `none` (Lesart Nr. 2). -/
+    Übertretung nicht: `some false` (der Tatbestand fehlt). Für Taten davor `none` (Lesart Nr. 2).
+
+@key 20000612/p12/abs1/z6
+@key 20000612/p14/abs2/satz2 -/
 def wanderkarteUebertretung (tat : Datum) : Option Bool :=
   if tat.jahr < 2000 || tat.toTag < stichtag2026.toTag then none else some false
 

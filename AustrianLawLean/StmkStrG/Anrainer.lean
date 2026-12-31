@@ -41,9 +41,9 @@ Die Funktionen mit Stichtag sagen `none` vor dem 5. 7. 2008: §§ 25, 25a und 26
 ## Nicht modelliert
 
 * §§ 25 Abs 1 bis 7, 25a Abs 2 bis 3, 26 Abs 1 und 2 und 27 stehen in `AustrianLawLean.StmkStrG.Pflichten`.
-* @nicht-modelliert 20000068/p25/abs6: entfallen
-* @nicht-modelliert 20000068/p25a/abs1/satz3: Kostentragung; der Satz nennt stets den Erhalter der angeschlossenen Straße, ohne Fallunterscheidung (Verhältnis zu Abs 3 nicht geprüft)
-* @nicht-modelliert 20000068/p26/abs5: Rücksichtnahmegebot ohne bestimmte Rechtsfolge
+* @nicht-modelliert 20000068/p25@LST40000931/abs6: entfallen
+* @nicht-modelliert 20000068/p25a@LST40000932/abs1/satz3: Kostentragung; der Satz nennt stets den Erhalter der angeschlossenen Straße, ohne Fallunterscheidung (Verhältnis zu Abs 3 nicht geprüft)
+* @nicht-modelliert 20000068/p26@LST40000933/abs5: Rücksichtnahmegebot ohne bestimmte Rechtsfolge
 -/
 
 -- Modultabelle: §§ 25, 25a, 26 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Pflügen, Anschlüsse, Waldräumung, Hecken) | `raeumung_lokal_strenger`, `hecke_hoch_genug_weit`, `anschluss_nur_ohne_nachteil`
@@ -76,7 +76,7 @@ inductive Pflug where
     freizuhalten (`wenderaum`). Die 4 m nennt nur Satz 1; ob die Freihaltepflicht des Satzes 2
     auch jenseits davon gilt, ist offen. „in einer Entfernung von 4 m“ schließt 400 cm ein (**Lesart**). `none` für eine Zeit vor dem
     Geltungsbeginn der Fassung.
-    @key 20000068/p25/abs8 -/
+    @key 20000068/p25@LST40000931/abs8 -/
 def pfluegen (tag : Datum) (abstandCm : Nat) (gleichlaufend ausnahmeBewilligt oertlicheNotwendigkeit : Bool) (wenderaum : Wertung) :
     Option Pflug :=
   if tag.lt giltAb25 then none
@@ -106,7 +106,7 @@ inductive Zustimmender where
 
 /-- **§ 25a Abs 1 Satz 1**: Wessen Zustimmung braucht ein Anschluss oder eine Zufahrt, die angelegt oder abgeändert wird
     (`anlegtOderAendert`)? `none`, wenn weder angelegt noch abgeändert wird: Dafür verlangt der Satz keine Zustimmung.
-    @key 20000068/p25a/abs1/satz1 -/
+    @key 20000068/p25a@LST40000932/abs1/satz1 -/
 def zustimmungVon (strasse : AnStrasse) (anlegtOderAendert : Bool) : Option Zustimmender :=
   if !anlegtOderAendert then none
   else match strasse with
@@ -119,19 +119,19 @@ example : zustimmungVon .landesstrasse true = some .land ∧ zustimmungVon .geme
 /-- **§ 25a Abs 1 Satz 2**: Die Zustimmung zu einem Anschluss ist zu erteilen, wenn keine Nachteile für die Leistungsfähigkeit zu
     erwarten sind **und** die Rücksichten auf die künftige Verkehrsentwicklung und § 16 nicht verletzt werden. `ja`: zu erteilen;
     `nein`: keine Pflicht (ob sie dann erteilt werden darf, sagt der Satz nicht).
-    @key 20000068/p25a/abs1/satz2 -/
+    @key 20000068/p25a@LST40000932/abs1/satz2 -/
 def anschlussZustimmungZuErteilen (nachteilLeistungsfaehigkeit widerspruchVerkehrsentwicklung widerspruchGrundsaetze : Wertung) : Wertung :=
   Wertung.und nachteilLeistungsfaehigkeit.nicht (Wertung.und widerspruchVerkehrsentwicklung.nicht widerspruchGrundsaetze.nicht)
 
 /-- **§ 26 Abs 3 Satz 2**: Höchste Entfernung in Zentimetern, mit der die Räumung von Waldungen und Gebüschen festgesetzt werden
     darf: 6 m, bei vorwiegend dem lokalen Verkehr dienenden Straßen 3 m.
-    @key 20000068/p26/abs3/satz2 -/
+    @key 20000068/p26@LST40000933/abs3/satz2 -/
 def raeumungHoechstCm (lokalerVerkehr : Bool) : Nat := if lokalerVerkehr then 300 else 600
 
 /-- **§ 26 Abs 3**: Hält eine Entfernung die gesetzlichen Grenzen ein? Nicht bei Schutz- oder Bannwäldern (Satz 1), sonst höchstens
     bis zum Deckel (Satz 2). Ob die Räumung verlangt und erforderlich ist, entscheidet nach § 27 Abs 1 die Landesregierung bzw. die
     Gemeinde; das prüft die Funktion nicht.
-    @key 20000068/p26/abs3/satz1 -/
+    @key 20000068/p26@LST40000933/abs3/satz1 -/
 def raeumungDeckelEingehalten (schutzOderBannwald lokalerVerkehr : Bool) (entfernungCm : Nat) : Bool :=
   !schutzOderBannwald && entfernungCm ≤ raeumungHoechstCm lokalerVerkehr
 
@@ -147,12 +147,12 @@ structure Hecke where
 
 /-- **§ 26 Abs 4**: Die Anforderungen: mindestens 200 cm Abstand, die Straße um höchstens 100 cm überragen, durchlässig. Alle drei
     sind nötig.
-    @key 20000068/p26/abs4/satz1 -/
+    @key 20000068/p26@LST40000933/abs4/satz1 -/
 def heckeGenuegt (h : Hecke) : Bool := 200 ≤ h.abstandCm && h.ueberragtCm ≤ 100 && h.durchlaessig
 
 /-- **§ 26 Abs 4 Satz 2**: Auf Verlangen der Straßenverwaltung zu ändern oder zu versetzen ist ein Zaun, der nicht genügt. Über
     Notwendigkeit und Umfang entscheidet nach § 27 Abs 1 die Landesregierung bzw. die Gemeinde.
-    @key 20000068/p26/abs4/satz2 -/
+    @key 20000068/p26@LST40000933/abs4/satz2 -/
 def heckeZuAendern (h : Hecke) (verlangen : Bool) : Bool := verlangen && !heckeGenuegt h
 
 /-- **Bei lokalen Straßen ist die Räumung enger gedeckelt.** -/

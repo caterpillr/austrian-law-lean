@@ -25,6 +25,8 @@ Vor dem 22. August 2018 (Einleitung des Vergabeverfahrens) liefert jede Funktion
   die Zukunft beantragt und die Gründe für das Absehen gegeben, ist die Folge `offen`.
 * **Direktzuschlag ohne andere Beteiligte** (Abs 3 Satz 2): Die Nichtigerklärung im Unterschwellenbereich entfällt, die teilweise
   Aufhebung nach Abs 4 bleibt nach dem Wortlaut möglich; die Geldbuße ist nach Abs 9 Z 3 zu verhängen.
+  Zweifelhaft: Ist die Vorgangsweise nicht offenkundig unzulässig, träte die Nichtigkeit ohnehin nicht ein; ob dann „ein Fall des
+  Abs. 3 zweiter Satz“ vorliegt, ist nicht sicher. Das Modell gibt auch dann die Geldbuße.
 * **Widerruf ohne Mitteilung bei Konzessionen:** § 3 Abs 4 Z 3 nennt nur Vergabeverfahren; für eine Konzession ist die
   Unwirksamerklärung deshalb `offen`, wenn sie beantragt ist.
 * **Freiwillige Bekanntmachung bei verspätetem Antrag:** Abs 8 nimmt die Abs 2 bis 7 aus, Abs 9 Z 2 knüpft an die Fristen des Abs 7
@@ -74,7 +76,7 @@ Ausnahme für den Direktzuschlag (Abs 3), Geldbuße auch bei teilweiser Aufhebun
 10 Prozent vom nicht aufgehobenen Teil (Abs 10). -/
 def regeln : Regeln :=
   { teilaufhebung := true, absehenOberDecktZeitpunkt := false, absehenUnterDecktZeitpunkt := false, direktAusnahme := true,
-    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := true,
+    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := true, geldbusseBeiZeitpunkt := true,
     halbeGrenzeUnterschwelle := true, grenzeVomRest := true }
 
 /-- § 21 Abs 2 bis 6 und 8: Was geschieht mit dem Vertrag? `rechtzeitig` richtet sich nach Abs 7 (`Fristen.abs7Rechtzeitig`), die Ausnahme des Abs 8 steht in `freiwilligBekanntgemacht`.

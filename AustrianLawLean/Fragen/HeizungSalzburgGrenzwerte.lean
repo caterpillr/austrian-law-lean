@@ -15,7 +15,9 @@ open AustrianLawLean.SbgHeizV.Grenzwerte
 open AustrianLawLean.SbgHeizV.Ueberpruefungen (abgasInnerhalb sanierungsfrist musterMangel)
 
 /-- **Frage:** Bei Ihrem Gaskessel in Salzburg (20 kW) werden 2027 gerundet 11 % Abgasverlust gemessen. Ist das noch in Ordnung?
-    **Antwort:** Nein. Erlaubt sind bei Gas höchstens 10 % (§ 18 Z 3 Salzburger Heizungsanlagen-Verordnung 2010). -/
+    **Antwort:** Nein. Erlaubt sind bei Gas höchstens 10 %. Sie müssen die Anlage innerhalb von längstens acht Wochen ab der
+    Feststellung sanieren; ist die Behebung nur durch Erneuerung möglich und wird niemand unzumutbar belästigt, gibt es bei Anlagen
+    unter 100 kW eine längere Frist (§§ 18 Z 3 und 29 Abs 3 Salzburger Heizungsanlagen-Verordnung 2010). -/
 theorem frage_gas_abgasverlust :
     eingehalten (feuerungsGrenze ⟨2027, 2, 1⟩ 20000 .gas .abgasverlust) 11 = .nein ∧
     eingehalten (feuerungsGrenze ⟨2027, 2, 1⟩ 20000 .gas .abgasverlust) 10 = .ja := by

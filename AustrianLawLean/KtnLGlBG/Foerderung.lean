@@ -33,7 +33,8 @@ Modell wendet die §§ 40 bis 42 deshalb nicht auf sie an (**Lesart**).
   ab 10; Aufsicht und Bestattung ohne Teilung.
 
 * **Verweis auf einen Absatz, den es nicht gibt.** § 42 Abs 1 gilt „unbeschadet des § 8 Abs. 4“; § 8 der geltenden Fassung hat
-  keine Absätze, sondern sieben Ziffern, deren vierte die Aus- und Weiterbildung nennt (Lesart: gemeint ist wohl § 8 Z 4).
+  keine Absätze, sondern sieben Ziffern, deren vierte die Aus- und Weiterbildung nennt (Lesart: gemeint ist wohl § 8 Z 4). So steht es schon im Landesgesetzblatt
+  (LGBl. Nr. 70/2021); siehe `site/fehler`.
 
 ## Rechtsprechung
 

@@ -78,7 +78,7 @@ Aufhebung für die Zukunft (Abs 2), im Unterschwellenbereich nicht (Abs 5), Geld
 verspätetem Antrag, Höchstgrenze vom nicht aufgehobenen Teil (Abs 9). -/
 def regeln : Regeln :=
   { teilaufhebung := false, absehenOberDecktZeitpunkt := true, absehenUnterDecktZeitpunkt := false, direktAusnahme := false,
-    geldbusseNurOberschwelle := true, geldbusseBeiVerspaetung := true,
+    geldbusseNurOberschwelle := true, geldbusseBeiVerspaetung := true, geldbusseBeiZeitpunkt := true,
     halbeGrenzeUnterschwelle := false, grenzeVomRest := true }
 
 /-- § 31 Abs 2 bis 7: Was geschieht mit dem Vertrag? `rechtzeitig` entscheidet sich nach Abs 6 (`Fristen.abs6Rechtzeitig`), die Ausnahme des Abs 7 steht in `freiwilligBekanntgemacht`.

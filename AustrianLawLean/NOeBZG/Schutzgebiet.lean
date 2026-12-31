@@ -63,6 +63,24 @@ Buckfastbiene abgewiesen, weil die Verordnung nach § 11 nur die Carnica zuläss
 * § 10 Abs 5 Z 2 und der Aufhebungsfall des Satzes 2 (Verlangen des Imkers, Aufhebung der Bewilligung).
 * § 10 Abs 6: Bewilligung einer Vermehrung fremder Rassen (Wertung „nicht beeinträchtigt“), § 10 Abs 7: Untersuchung durch Sachverständige.
 
+Gesucht am 31. Dezember 2026 im RIS (Landesrecht Niederösterreich, nach Titel): die NÖ Schutzgebietsverordnung für
+Reinzuchtbelegstellen (Gesetzesnummer `20000539`; Radien 4 bis 6 km je Belegstelle, nach § 10) und die Verordnung
+über Bienenrassen (Gesetzesnummer `20000540`; nach der Vorgängerbestimmung § 12, zugelassen nur die Kärntner Biene).
+Beide sind nicht modelliert.
+
+@nicht-modelliert 20000612/p9/abs1: Bewilligungspflicht und Inhalt des Antrags; Verfahren ohne gerechnete Frist (Strafe bei Betrieb ohne Bewilligung: § 12 Abs 1 Z 9)
+@nicht-modelliert 20000612/p9/abs2/satz1-2: Anhörung der Landwirtschaftskammer und Erteilung nach Interessenabwägung (Wertung)
+@nicht-modelliert 20000612/p9/abs2/satz3-4: Auflagen (‚können‘) und dingliche Wirkung, ohne gerechnete Folge
+@nicht-modelliert 20000612/p9/abs2/satz5-6: Meldung von Änderungen (Strafe: § 12 Abs 1 Z 10) und neue Bewilligung; keine Frist genannt
+@nicht-modelliert 20000612/p9/abs2/satz7-9: Widerruf bei Wegfall der Voraussetzungen mit Frist zur Mängelbehebung; die Frist ist ‚angemessen‘ (Wertung)
+@nicht-modelliert 20000612/p9/abs3/satz1: ‚abgelegen‘ und ‚möglichst bienenleer‘ (Wertung ohne Maß)
+@nicht-modelliert 20000612/p10/abs1: Auftrag an die Landesregierung, das Schutzgebiet zu verordnen; Folge ist die Verordnung `20000539`
+@nicht-modelliert 20000612/p10/abs2/satz1: Festlegung nach dem Gelände (Ermessen des Verordnungsgebers)
+@nicht-modelliert 20000612/p10/abs4: Einbringungsverbot ist als Eingabe `imSchutzgebiet` in `NOeBZG.Wanderung.zuwanderungBewilligt` gerechnet
+@nicht-modelliert 20000612/p10/abs5/z2: Umweiseln auf Verlangen durch den Belegstelleninhaber und Aufhebung der Bewilligung; keine Frist außer ‚rechtzeitig‘
+@nicht-modelliert 20000612/p10/abs6: Bewilligung für rassen- oder stammfremde Völker (Ausnahme vom Verbot, Wertung ‚nicht beeinträchtigt‘; Strafe ohne sie: § 12 Abs 1 Z 15)
+@nicht-modelliert 20000612/p10/abs7: Zutrittsrecht der Landwirtschaftskammer zur Untersuchung, ohne gerechnete Folge (Behinderung: § 12 Abs 1 Z 16)
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -73,11 +91,15 @@ namespace AustrianLawLean.NOeBZG.Schutzgebiet
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 10 Abs 2 Satz 2, harte Grenze: Der Umkreis darf höchstens 10 km umfassen. -/
+/-- § 10 Abs 2 Satz 2, harte Grenze: Der Umkreis darf höchstens 10 km umfassen.
+
+@key 20000612/p10/abs2/satz2 -/
 def radiusZuGross (radiusKm : Nat) : Bool :=
   decide (10 < radiusKm)
 
-/-- § 10 Abs 2 Satz 2, Ordnungsvorschrift („soll mindestens 5 km“): Unterschritten, ohne Rechtsfolge (Lesart Nr. 1). -/
+/-- § 10 Abs 2 Satz 2, Ordnungsvorschrift („soll mindestens 5 km“): Unterschritten, ohne Rechtsfolge (Lesart Nr. 1).
+
+@key 20000612/p10/abs2/satz2 -/
 def radiusSollUnterschritten (radiusKm : Nat) : Bool :=
   decide (radiusKm < 5)
 
@@ -88,7 +110,9 @@ theorem noe_beispiel_radius :
   decide
 
 /-- § 10 Abs 3: Zahl der Vatervölker für `koeniginnen` gleichzeitig begattete Königinnen. Je angefangene 50 Königinnen sind 5
-    Vatervölker aufzustellen; während der Betriebszeit sind mindestens 10 zu halten. -/
+    Vatervölker aufzustellen; während der Betriebszeit sind mindestens 10 zu halten.
+
+@key 20000612/p10/abs3 -/
 def vatervoelker (koeniginnen : Nat) (inBetrieb : Bool) : Nat :=
   let nachAnzahl := 5 * ((koeniginnen + 49) / 50)
   if inBetrieb then Nat.max 10 nachAnzahl else nachAnzahl
@@ -114,8 +138,12 @@ theorem noe_vatervoelker_mono (a b : Nat) (h : a ≤ b) (betrieb : Bool) : vater
   · simp only [↓reduceIte]
     exact Nat.max_le.mpr ⟨Nat.le_max_left _ _, Nat.le_trans h1 (Nat.le_max_right _ _)⟩
 
-/-- § 10 Abs 5: Die Frist „innerhalb eines Jahres ab Erlassung“ (Lesart: letzter Tag der Jahrestag, Verschiebung offen). Gibt die
-    Verbringung am Tag `verbringung` die Frist? `ja`, `nein` oder `offen` (Zählweise im Kopf). -/
+/-- § 10 Abs 5: Die Frist „innerhalb eines Jahres ab Erlassung“ (Lesart: letzter Tag der Jahrestag, Verschiebung offen). Wahrt die
+    Verbringung am Tag `verbringung` die Frist? `ja`, `nein` oder `offen` (Zählweise im Kopf). Die Alternative des Abs 5 Z 2
+    (Umweiseln auf Verlangen des Imkers durch den Belegstelleninhaber) ist nicht geprüft; `nein` betrifft nur die Verbringung.
+
+@key 20000612/p10/abs5/satz1
+@key 20000612/p10/abs5/z1 -/
 def standvoelkerFrist (erlassung verbringung : Datum) : Option Wertung :=
   if erlassung.jahr < 2000 then none
   else AustrianLawLean.Grundlagen.Bienenfrist.bisW (Datum.plusJahre erlassung 1) verbringung
@@ -129,7 +157,9 @@ theorem noe_beispiel_standvoelker :
 
 /-- § 9 Abs 3 Satz 2: Ist die Errichtung an diesem Ort verboten? Weil das Gebiet nachweislich von Wanderimkern aufgesucht wird
     (Tatsache) oder eine Beeinflussung von Bienenständen oder Forschungseinrichtungen anzunehmen ist (Prognose, Wertung). `nein`
-    heißt nicht „bewilligungsfähig“: Abgelegenheit, Bienenleere (Satz 1) und § 11 sind nicht geprüft. -/
+    heißt nicht „bewilligungsfähig“: Abgelegenheit, Bienenleere (Satz 1) und § 11 sind nicht geprüft.
+
+@key 20000612/p9/abs3/satz2 -/
 def bewilligungVerboten (trachtWanderimker : Bool) (beeinflussung : Wertung) : Wertung :=
   Wertung.oder (Wertung.ofBool trachtWanderimker) beeinflussung
 

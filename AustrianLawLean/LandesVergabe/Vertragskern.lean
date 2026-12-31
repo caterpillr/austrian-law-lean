@@ -25,6 +25,8 @@ Fassung; ab wann eine Regel gilt, prüfen die Länder-Module.
 * **Geldbuße bei offenen Wertungen:** `geldbusse` rechnet alle Ausgänge durch. Sie ist `offen`, wenn die Ausgänge sich
   unterscheiden oder der Text den Fall nicht regelt (`busseEntschieden`). Ein Absehensantrag, dem nichts gegenübersteht
   (Unterschwellenbereich, nicht offenkundig unzulässig), macht die Geldbuße nicht sicher.
+* **Geldbuße bei Aufhebung für die Zukunft:** Nennt die Bestimmung über die Geldbuße diesen Fall nicht (`geldbusseBeiZeitpunkt`
+  falsch), bleibt er `offen`, außer das Gericht sieht ohnehin ab.
 * **Aufhebung nach Zeitpunkt:** Ist sie beantragt, entscheidet das Gericht nach Abwägung („kann“): `ermessen`.
 
 ## Nicht modelliert
@@ -72,6 +74,8 @@ structure Regeln where
   geldbusseNurOberschwelle : Bool
   /-- Ist eine Geldbuße auch nach einem verspäteten Antrag vorgesehen? -/
   geldbusseBeiVerspaetung : Bool
+  /-- Nennt die Bestimmung über die Geldbuße auch die ausgesprochene Aufhebung mit dem Zeitpunkt der Entscheidung oder später? -/
+  geldbusseBeiZeitpunkt : Bool
   /-- Gilt im Unterschwellenbereich die halbe Höchstgrenze (10 statt 20 Prozent)? -/
   halbeGrenzeUnterschwelle : Bool
   /-- Wird die Höchstgrenze bei nur teilweiser Aufhebung vom nicht aufgehobenen Teil gerechnet? -/
@@ -192,7 +196,10 @@ def busseEntschieden (r : Regeln) (f : Fall) (rechtzeitig bekannt absehen offenk
     if !r.geldbusseBeiVerspaetung then .nichtAngeordnet else if bekannt = .ja then .offen else .zuVerhaengen
   else if bekannt = .ja then .nichtAngeordnet
   else if r.direktAusnahme && !f.oberschwelle && f.art == .ohneBekanntmachung && f.direktOhneAndere then .zuVerhaengen
-  else if zeitpunktAusgesprochen then .zuVerhaengen
+  else if zeitpunktAusgesprochen then
+    (if r.geldbusseBeiZeitpunkt then .zuVerhaengen
+     else if absehen == .ja && (if f.oberschwelle then r.absehenOberDecktZeitpunkt else r.absehenUnterDecktZeitpunkt) then .zuVerhaengen
+     else .offen)
   else if !f.oberschwelle && offenkundig == .nein then .offen
   else if absehen == .ja || (r.teilaufhebung && nichtRueckstellbar == .ja) then .zuVerhaengen
   else .nichtAngeordnet
@@ -338,7 +345,7 @@ theorem widerruf_konzession_unerheblich (nur : Bool) (art : Feststellung) (o b :
 /-- Regeln für die Beispiele zu den allgemeinen Sätzen (mit teilweiser Aufhebung). -/
 def musterregeln : Regeln :=
   { teilaufhebung := true, absehenOberDecktZeitpunkt := true, absehenUnterDecktZeitpunkt := true, direktAusnahme := false,
-    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := true, halbeGrenzeUnterschwelle := true, grenzeVomRest := false }
+    geldbusseNurOberschwelle := false, geldbusseBeiVerspaetung := true, geldbusseBeiZeitpunkt := true, halbeGrenzeUnterschwelle := true, grenzeVomRest := false }
 
 example : folge musterregeln { musterfall with rechtzeitig := .nein } ≠ .nichtig :=
   (verspaetet_nie_nichtig musterregeln _ rfl).1

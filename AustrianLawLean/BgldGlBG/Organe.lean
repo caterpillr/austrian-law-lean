@@ -274,8 +274,8 @@ example : ersteBestellungRechtzeitigBgld ⟨2026, 9, 30⟩ = none := by decide +
 @nicht-modelliert 20001598/p53/abs4/satz2-3: Verbleib im Amt und Wiederbestellung; der Verbleib steht in `imAmtBgld`.
 @nicht-modelliert 20001598/p57/abs2/satz2-4: Bestellung in Gemeinden, Wiederbestellung, Restperiode.
 @nicht-modelliert 20001598/p57/abs3: Auswahl nach Möglichkeit aus gewählten Vertreterinnen.
-@nicht-modelliert 20001598/p67/abs3/satz2: Verbleib der bisherigen Mitglieder.
-@nicht-modelliert 20001598/p67/abs7/satz2: Verbleib der bisherigen Beauftragten.
+@nicht-modelliert 20001598/p67/abs3/satz2-3: Verbleib der bisherigen Mitglieder.
+@nicht-modelliert 20001598/p67/abs7/satz2-3: Verbleib der bisherigen Beauftragten.
 -/
 
 end AustrianLawLean.BgldGlBG

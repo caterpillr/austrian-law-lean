@@ -122,6 +122,20 @@
       "dateien": [
         "AustrianLawLean/NOeBZG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004722",
+      "hash": "sha256:22c1571051704613df1ad78d081a588a565b699558beb31ccf344c39a45b379a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Wanderung.lean"
+      ]
     }
   ]
 }

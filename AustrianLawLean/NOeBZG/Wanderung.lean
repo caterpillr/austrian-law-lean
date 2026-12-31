@@ -5,8 +5,10 @@ import AustrianLawLean.Grundlagen.FristendeWerktag
 # NÖ Bienenzuchtgesetz (NOeBZG): Wanderung mit Bienen, Meldung und Untersagung (§ 6, § 8)
 
 Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 31. Dezember 2026 (Gesetzesnummer `20000612`). Dokumentnummern:
-§ 6 `LNO40082338` (in Kraft seit 1. Jänner 2026), § 8 `LNO40082340` (in Kraft seit 1. Jänner 2026; Fassung bis 31. Dezember 2025:
+§ 1 `LNO40004722`, § 6 `LNO40082338` (in Kraft seit 1. Jänner 2026), § 8 `LNO40082340` (in Kraft seit 1. Jänner 2026; Fassung bis 31. Dezember 2025:
 `LNO40004729`), § 14 `LNO40082346`.
+
+Fassung: § 1 (`LNO40004722`), Gesetzesnummer 20000612, Fassung vom 31. Dezember 2026.
 
 Fassung: § 6 (`LNO40082338`), Gesetzesnummer 20000612, Fassung vom 31. Dezember 2026.
 
@@ -16,6 +18,10 @@ Zitate (wörtlich, Fassung vom 31. Dezember 2026):
 * **§ 6:** „Die Wanderung mit Bienenvölkern ist zulässig, wenn der Wanderimker oder die Wanderimkerin 1. dafür die Zustimmung des
   Grundeigentümers oder der Grundeigentümerin bzw. des oder der sonstigen Nutzungsberechtigten des Aufstellungsortes eingeholt hat
   und 2. zumindest für die Aufstellungsdauer eine ausreichende Haftpflichtversicherung … abgeschlossen hat.“
+* **§ 1 Abs 8:** „Als Wanderung mit Bienen ist das Verbringen von Bienenvölkern zur Gewinnung von Honig oder anderen
+  Bienenprodukten sowie zur Entwicklung von Völkern an Standorte außerhalb ihres Heimbienenstandes zu verstehen.“ Satz 2 nimmt das
+  Verbringen „anlässlich eines Erwerbs oder einer Veräußerung“ oder „innerhalb eines Radius von 5 km um den betreffenden
+  Heimbienenstand zur Entwicklung von Ablegervölkern“ aus.
 * **§ 8 Abs 1:** „Die Aufstellung eines Wanderbienenstandes ist dem Bürgermeister oder der Bürgermeisterin mindestens fünf Tage
   vor der Zuwanderung zu melden. Die Meldung hat schriftlich zu erfolgen.“
 * **§ 8 Abs 2:** „Die Aufstellung eines Wanderbienenstandes ist zu untersagen, wenn 1. im Umkreis von 3 km vom angestrebten
@@ -66,26 +72,57 @@ NÖ Gesetzes in den angezeigten Normen. Entscheidungstexte nicht vollständig ge
 
 ## Nicht modelliert
 
-* § 1 Abs 6 bis 8: ob ein Stand Wanderbienenstand und das Verbringen eine Wanderung ist, wird vorausgesetzt. Kein Wandern ist das
-  Verbringen anlässlich eines Erwerbs oder einer Veräußerung und im Radius von 5 km um den Heimbienenstand zur Entwicklung von
-  Ablegervölkern (§ 1 Abs 8).
-* § 10 Abs 4 (keine Wandervölker in ein Schutzgebiet).
+* § 1 Abs 1 bis 5 und Abs 9: Begriffe ohne eigene Rechtsfolge; ob ein Stand Wanderbienenstand ist (Abs 6 und 7), wird vorausgesetzt.
+* § 10 Abs 4: Das Schutzgebiet einer Reinzuchtbelegstelle ist Eingabe `imSchutzgebiet` von `zuwanderungBewilligt`; welche Gebiete
+  die NÖ Schutzgebietsverordnung (Gesetzesnummer `20000539`) festlegt, ist nicht modelliert.
 * § 6 Z 2: was eine ausreichende Haftpflicht ist (Wertung, nur als Eingabe).
 * § 8 Abs 1 Z 1 bis 5: Inhalt der schriftlichen Meldung (Pflichtangaben; nur Verweis).
 * § 8 Abs 4: Die Entfernung wird nur als Pflicht (Tatsachen) gerechnet, nicht die Zuständigkeit des Bürgermeisters.
 
+@nicht-modelliert 20000612/p1/abs1: Begriff der Imkerei, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p1/abs2: Freiheit der Imkerei unter Einhaltung des Gesetzes, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p1/abs3: Begriff des Imkers, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p1/abs4: Begriff des Bienenstocks, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p1/abs5: Begriff des Bienenstands, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p1/abs6: Begriff des Heimbienenstands; ob ein Stand darunter fällt, ist vorausgesetzt
+@nicht-modelliert 20000612/p1/abs7: Begriff des Wanderbienenstands; ob ein Stand darunter fällt, ist vorausgesetzt
+@nicht-modelliert 20000612/p1/abs9: Begriff der Reinzuchtbelegstelle; die Folgen stehen in `NOeBZG.Schutzgebiet`
+@nicht-modelliert 20000612/p8/abs1/satz2: Schriftform der Meldung; die Frist rechnet nur den Tag der Meldung, nicht ihre Form
+@nicht-modelliert 20000612/p8/abs1/satz3: Verweis auf die Pflichtangaben der Meldung; die Meldung selbst wird als gegeben vorausgesetzt
+@nicht-modelliert 20000612/p8/abs1/z1-5: Pflichtangaben der Meldung; ob sie vollständig ist, prüft das Modell nicht
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6 und 8 NÖ Bienenzuchtgesetz, Wanderung mit Bienen, Meldung und Untersagung | `noe_beispiel_wanderung`, `noe_beispiel_meldefrist`, `noe_beispiel_untersagung`, `noe_beispiel_werktagsfrist`, `noe_beispiel_samstag`, `noe_beispiel_entfernung`
+-- Modultabelle: §§ 1 Abs 8, 6, 8 und 10 Abs 4 NÖ Bienenzuchtgesetz, Wanderung mit Bienen, Meldung und Untersagung | `noe_beispiel_keine_wanderung`, `noe_beispiel_wanderung`, `noe_beispiel_meldefrist`, `noe_beispiel_untersagung`, `noe_beispiel_werktagsfrist`, `noe_beispiel_samstag`, `noe_beispiel_entfernung`
 
 namespace AustrianLawLean.NOeBZG.Wanderung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
+/-- § 1 Abs 8: Ist ein Verbringen von Bienenvölkern eine Wanderung mit Bienen? `zweckTrachtOderEntwicklung`: zur Gewinnung von Honig
+    oder anderen Bienenprodukten oder zur Entwicklung der Völker; `ausserhalbHeimstand`: an einen Standort außerhalb des
+    Heimbienenstandes. Nicht als Wanderung gilt das Verbringen beim Erwerb oder Verkauf und zur Entwicklung von Ablegervölkern
+    innerhalb von 5 000 m um den Heimbienenstand (`entfernungM` ist diese Entfernung).
+
+@key 20000612/p1/abs8 -/
+def istWanderung (zweckTrachtOderEntwicklung ausserhalbHeimstand anlaesslichErwerbOderVeraeusserung ablegerEntwicklung : Bool)
+    (entfernungM : Nat) : Bool :=
+  zweckTrachtOderEntwicklung && ausserhalbHeimstand && !anlaesslichErwerbOderVeraeusserung &&
+    !(ablegerEntwicklung && decide (entfernungM ≤ 5000))
+
+/-- Nicht-Leerheit: Trachtwanderung ist eine Wanderung; Kauf oder Verkauf und Ableger bis 5 km sind keine, Ableger weiter weg schon. -/
+theorem noe_beispiel_keine_wanderung :
+    istWanderung true true false false 9000 = true ∧ istWanderung true true true false 9000 = false ∧
+    istWanderung true true false true 5000 = false ∧ istWanderung true true false true 5001 = true ∧
+    istWanderung false true false false 9000 = false ∧ istWanderung true false false false 9000 = false := by
+  decide
+
 /-- § 6: Die zwei Voraussetzungen der Wanderung, Zustimmung des Grundeigentümers und ausreichende Haftpflicht. `ja` heißt nur, dass
-    § 6 nicht entgegensteht; Meldung und Untersagung (§ 8) und das Schutzgebiet (§ 10 Abs 4) sind nicht geprüft. -/
+    § 6 nicht entgegensteht; Meldung und Untersagung (§ 8) und das Schutzgebiet (§ 10 Abs 4) sind nicht geprüft.
+
+@key 20000612/p6 -/
 def wanderungNachParagraf6 (zustimmung : Bool) (haftpflicht : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool zustimmung) haftpflicht
 
@@ -104,7 +141,9 @@ def fruehjahr2020 (d : Datum) : Bool :=
 
 /-- § 8 Abs 1: Die Meldung muss mindestens fünf Tage vor der Zuwanderung erfolgen (`vorlaufW 5`, Grundlagen Bienenfrist; die
     Rückrechnung auf einen Werktag ist dort gebaut). Liegt die Meldung, die Ankunft oder der rechnerische letzte Meldetag im
-    Frühjahr 2020, `offen`; vor dem Jahr 2000 `none` (Grundlagen Bienenfrist). -/
+    Frühjahr 2020, `offen`; vor dem Jahr 2000 `none` (Grundlagen Bienenfrist).
+
+@key 20000612/p8/abs1/satz1 -/
 def meldefristW (meldung ankunft : Datum) : Option Wertung :=
   if ankunft.jahr < 2000 then none
   else if fruehjahr2020 meldung || fruehjahr2020 ankunft || fruehjahr2020 (Datum.ofTag (ankunft.toTag - 5)) then some .offen
@@ -117,7 +156,9 @@ theorem noe_beispiel_meldefrist :
 
 /-- § 8 Abs 2: Die Aufstellung ist zu untersagen, wenn eine anzeigepflichtige Seuche im Umkreis von 3 km festgestellt ist oder die
     Sicherheit gefährdet würde (Prognose, darum eine Wertung). Für Meldungen vor dem 1. Jänner 2026 kam die Wanderkarte dazu: steht
-    dort weder Seuche noch Gefahr fest, `none`. -/
+    dort weder Seuche noch Gefahr fest, `none`.
+
+@key 20000612/p8/abs2 -/
 def untersagungsgrund (meldung : Datum) (seucheIn3km : Bool) (sicherheitGefaehrdet : Wertung) : Option Wertung :=
   if meldung.jahr < 2000 || !meldung.gueltig then none
   else
@@ -146,11 +187,19 @@ def naechsterWerktagMitSamstag (t : Nat) : Nat :=
 def dritterWerktag (naechster : Nat → Nat) (meldung : Datum) : Nat :=
   naechster (naechster (naechster (meldung.toTag + 1) + 1) + 1)
 
-/-- § 8 Abs 3: Ist die Zuwanderung am Tag `tag` bewilligt? `untersagtAm` ist der Tag der Untersagung. Eine Untersagung bis zum frühen
-    Fristende ergibt `nein`, eine zwischen frühem und spätem Ende `offen`, eine spätere ändert nichts. `ja` erst, wenn auch das späte
-    Ende vorbei ist. Eine Untersagung vor der Meldung ist eine unmögliche Eingabe (`offen`). -/
-def zuwanderungBewilligt (meldung tag : Datum) (untersagtAm : Option Datum) : Wertung :=
-  if tag.jahr < 2000 || meldung.jahr < 2000 || !meldung.gueltig || !tag.gueltig || fruehjahr2020 meldung || fruehjahr2020 tag then .offen
+/-- § 8 Abs 3 mit § 10 Abs 4: Ist die Zuwanderung am Tag `tag` bewilligt? `imSchutzgebiet`: Der Platz liegt im Schutzgebiet einer
+    Reinzuchtbelegstelle; dort dürfen Wandervölker nicht eingebracht werden (`nein`, auch ohne Untersagung). `untersagtAm` ist der
+    Tag der Untersagung. Eine Untersagung bis zum frühen Fristende ergibt `nein`, eine zwischen frühem und spätem Ende `offen`, eine
+    spätere ändert nichts. `ja` erst, wenn auch das späte Ende vorbei ist. Eine Untersagung vor der Meldung ist eine unmögliche
+    Eingabe (`offen`). Zustimmung des Grundeigentümers und Haftpflicht (§ 6) prüft die Funktion nicht; die Bewilligung nach
+    Abs 3 ersetzt sie nicht (`wanderungNachParagraf6`).
+
+@key 20000612/p8/abs3
+@key 20000612/p10/abs4 -/
+def zuwanderungBewilligt (imSchutzgebiet : Bool) (meldung tag : Datum) (untersagtAm : Option Datum) : Wertung :=
+  if tag.jahr < 2000 || meldung.jahr < 2000 || !meldung.gueltig || !tag.gueltig then .offen
+  else if imSchutzgebiet then .nein
+  else if fruehjahr2020 meldung || fruehjahr2020 tag then .offen
   else
     let frueh := dritterWerktag naechsterWerktagMitSamstag meldung
     let spaet := dritterWerktag naechsterWerktag meldung
@@ -171,12 +220,14 @@ def zuwanderungBewilligt (meldung tag : Datum) (untersagtAm : Option Datum) : We
 theorem noe_beispiel_werktagsfrist :
     dritterWerktag naechsterWerktag ⟨2027, 5, 3⟩ = (Datum.mk 2027 5 7).toTag ∧
     dritterWerktag naechsterWerktagMitSamstag ⟨2027, 5, 3⟩ = (Datum.mk 2027 5 7).toTag ∧
-    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 7⟩ none = .offen ∧
-    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ none = .ja ∧
-    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 10⟩) = .ja ∧
-    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 7⟩) = .nein ∧
-    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 1⟩) = .offen ∧
-    zuwanderungBewilligt ⟨2020, 4, 1⟩ ⟨2020, 5, 10⟩ none = .offen := by
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 7⟩ none = .offen ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ none = .ja ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 10⟩) = .ja ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 7⟩) = .nein ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 1⟩) = .offen ∧
+    zuwanderungBewilligt false ⟨2020, 4, 1⟩ ⟨2020, 5, 10⟩ none = .offen ∧
+    zuwanderungBewilligt true ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ none = .nein ∧
+    zuwanderungBewilligt true ⟨1999, 5, 3⟩ ⟨1999, 5, 10⟩ none = .offen := by
   decide +kernel
 
 /-- Die Samstagsfrage: Gemeldet am Donnerstag, 20. Mai 2027, endet die Frist mit dem Samstag als Werktag am Montag, 24. Mai, sonst
@@ -184,15 +235,28 @@ theorem noe_beispiel_werktagsfrist :
 theorem noe_beispiel_samstag :
     dritterWerktag naechsterWerktagMitSamstag ⟨2027, 5, 20⟩ = (Datum.mk 2027 5 24).toTag ∧
     dritterWerktag naechsterWerktag ⟨2027, 5, 20⟩ = (Datum.mk 2027 5 25).toTag ∧
-    zuwanderungBewilligt ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ (some ⟨2027, 5, 25⟩) = .offen ∧
-    zuwanderungBewilligt ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ (some ⟨2027, 5, 24⟩) = .nein ∧
-    zuwanderungBewilligt ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ none = .ja := by
+    zuwanderungBewilligt false ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ (some ⟨2027, 5, 25⟩) = .offen ∧
+    zuwanderungBewilligt false ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ (some ⟨2027, 5, 24⟩) = .nein ∧
+    zuwanderungBewilligt false ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ none = .ja := by
   decide +kernel
+
+/- Grenzfälle der Bewilligung: Jahr 2000, ungültige Daten, Ruhen der Fristen 2020 und Untersagung am Meldetag oder am Tag der Frage. -/
+example :
+    zuwanderungBewilligt false ⟨2000, 3, 1⟩ ⟨2000, 3, 20⟩ none = .ja ∧
+    zuwanderungBewilligt false ⟨1999, 12, 30⟩ ⟨2000, 1, 20⟩ none = .offen ∧
+    zuwanderungBewilligt false ⟨2027, 2, 30⟩ ⟨2027, 5, 10⟩ none = .offen ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 32⟩ none = .offen ∧
+    zuwanderungBewilligt false ⟨2020, 4, 1⟩ ⟨2020, 8, 3⟩ none = .offen ∧
+    zuwanderungBewilligt false ⟨2020, 3, 18⟩ ⟨2020, 5, 5⟩ none = .offen ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 3⟩) = .nein ∧
+    zuwanderungBewilligt false ⟨2027, 5, 3⟩ ⟨2027, 5, 7⟩ (some ⟨2027, 5, 7⟩) = .nein := by decide +kernel
 
 example : meldefristW ⟨2020, 4, 1⟩ ⟨2020, 5, 20⟩ = some .offen ∧ meldefristW ⟨1999, 5, 3⟩ ⟨1999, 5, 8⟩ = none := by decide +kernel
 
 /-- § 8 Abs 4: Besteht nach dieser Bestimmung die Pflicht, die Entfernung anzuordnen? Sie verlangt eine nicht fristgerechte Meldung
-    und einen Untersagungsgrund. `nein` heißt nur, dass Abs 4 keine Pflicht begründet. -/
+    und einen Untersagungsgrund. `nein` heißt nur, dass Abs 4 keine Pflicht begründet.
+
+@key 20000612/p8/abs4 -/
 def entfernungspflicht (fristgerecht untersagungsgrund : Wertung) : Wertung :=
   Wertung.und fristgerecht.nicht untersagungsgrund
 
@@ -201,5 +265,25 @@ theorem noe_beispiel_entfernung :
     entfernungspflicht .nein .ja = .ja ∧ entfernungspflicht .ja .ja = .nein ∧ entfernungspflicht .nein .nein = .nein ∧
     entfernungspflicht .offen .ja = .offen ∧ entfernungspflicht .nein .offen = .offen := by
   decide
+
+/- Grenzen: das Ruhen der Fristen vom 22. März bis 30. April 2020. -/
+example :
+    fruehjahr2020 ⟨2020, 3, 22⟩ = true ∧ fruehjahr2020 ⟨2020, 4, 30⟩ = true ∧ fruehjahr2020 ⟨2020, 3, 21⟩ = false ∧
+    fruehjahr2020 ⟨2020, 5, 1⟩ = false ∧ fruehjahr2020 ⟨2019, 12, 1⟩ = false ∧ fruehjahr2020 ⟨2021, 4, 1⟩ = false ∧
+    zuwanderungBewilligt false ⟨2020, 3, 2⟩ ⟨2020, 4, 1⟩ none = .offen ∧
+    zuwanderungBewilligt true ⟨2000, 3, 1⟩ ⟨1999, 12, 1⟩ none = .offen := by decide +kernel
+
+/- Grenzen der Meldefrist und der Untersagung: vier Tage genügen nicht, Jahr 2000, ungültiges Datum. -/
+example :
+    meldefristW ⟨2027, 5, 4⟩ ⟨2027, 5, 8⟩ = some .nein ∧ meldefristW ⟨2000, 3, 1⟩ ⟨2000, 3, 20⟩ = some .ja ∧
+    meldefristW ⟨2020, 3, 1⟩ ⟨2020, 3, 22⟩ = some .offen ∧ meldefristW ⟨2020, 3, 1⟩ ⟨2020, 5, 5⟩ = some .offen ∧
+    meldefristW ⟨2020, 3, 1⟩ ⟨2020, 5, 6⟩ = some .ja ∧
+    untersagungsgrund ⟨2000, 1, 1⟩ false .ja = some .ja ∧ untersagungsgrund ⟨1999, 6, 1⟩ true .nein = none ∧
+    untersagungsgrund ⟨2027, 2, 30⟩ true .nein = none := by decide +kernel
+
+/- Die frühe Lesart zählt den Samstag und den Karfreitag (nicht notifiziert), aber nicht den Sonntag. -/
+example :
+    dritterWerktag naechsterWerktagMitSamstag ⟨2027, 6, 9⟩ = (Datum.mk 2027 6 12).toTag ∧
+    dritterWerktag naechsterWerktagMitSamstag ⟨2027, 3, 23⟩ = (Datum.mk 2027 3 26).toTag := by decide +kernel
 
 end AustrianLawLean.NOeBZG.Wanderung

@@ -104,20 +104,20 @@ nicht abgefragt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p16a/abs4: Die Abs 1 bis 3 gelten auch für bestehende Landesstraßen; das Modell unterscheidet nicht
-* @nicht-modelliert 20000068/p16a/abs5: Ersatzmaßnahmen in der Umgebung (‚können‘)
-* @nicht-modelliert 20000068/p16a/abs6: Bedachtnahme auf Aktionspläne, ohne Maßstab
-* @nicht-modelliert 20000068/p48/abs1/satz3: Aufzählung der Rechte, die durch Enteignung beansprucht werden können (‚kann‘)
-* @nicht-modelliert 20000068/p48/abs1/satz4: Aufzählung der Verwendungen der zu erwerbenden Grundstücke
-* @nicht-modelliert 20000068/p48/abs1/strich1-3: die einzelnen Verwendungen dieser Aufzählung
-* @nicht-modelliert 20000068/p48/abs2/satz2: Novellenvermerk des RIS, kein Normtext
-* @nicht-modelliert 20000068/p51/t1/satz3: Novellenvermerk des RIS, kein Normtext
-* @nicht-modelliert 20000068/p47/abs3/satz5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
+* @nicht-modelliert 20000068/p16a@LST40000923/abs4: Die Abs 1 bis 3 gelten auch für bestehende Landesstraßen; das Modell unterscheidet nicht
+* @nicht-modelliert 20000068/p16a@LST40000923/abs5: Ersatzmaßnahmen in der Umgebung (‚können‘)
+* @nicht-modelliert 20000068/p16a@LST40000923/abs6: Bedachtnahme auf Aktionspläne, ohne Maßstab
+* @nicht-modelliert 20000068/p48@LST40000953/abs1/satz3: Aufzählung der Rechte, die durch Enteignung beansprucht werden können (‚kann‘)
+* @nicht-modelliert 20000068/p48@LST40000953/abs1/satz4: Aufzählung der Verwendungen der zu erwerbenden Grundstücke
+* @nicht-modelliert 20000068/p48@LST40000953/abs1/strich1-3: die einzelnen Verwendungen dieser Aufzählung
+* @nicht-modelliert 20000068/p48@LST40000953/abs2/satz2: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p51@LST40028096/t1/satz3: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p47@LST40028095/abs3/satz5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * Das Verfahren nach den verwiesenen Abschnitten des EisbEG außer § 18 Abs 1 und 2 und § 33 Satz 1 (etwa die Kosten nach § 44, die
   Verzugszinsen des § 33 Satz 3, das gerichtliche Verfahren).
-* @nicht-modelliert 20000068/p50/abs3: entfallen
-* @nicht-modelliert 20000068/p50/abs4: entfallen
-* @nicht-modelliert 20000068/p50/abs5: entfallen
+* @nicht-modelliert 20000068/p50@LST40015417/abs3: entfallen
+* @nicht-modelliert 20000068/p50@LST40015417/abs4: entfallen
+* @nicht-modelliert 20000068/p50@LST40015417/abs5: entfallen
 * Die Rückübereignung (vgl `AustrianLawLean.StmkStrG.Enteignung`; nach VwGH 96/06/0217 besteht bei Wegfall des Zwecks ein Anspruch
   unmittelbar aus der Verfassung, außer aus dem Enteignungsbescheid ist ein anderer Enteignungszweck ableitbar).
 -/
@@ -136,17 +136,17 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- **§ 16a Abs 1 Satz 1**: Ist bei Planung und Bau einer Landesstraße gegen die Beeinträchtigung vorzusorgen? Nicht, wenn sie wegen der
     Nutzung des benachbarten Geländes zumutbar ist; sonst so weit, wie es mit wirtschaftlich vertretbarem Aufwand geht.
-    @key 20000068/p16a/abs1/satz1 -/
+    @key 20000068/p16a@LST40000923/abs1/satz1 -/
 def vorsorgePflicht (zumutbarWegenNutzung wirtschaftlichVertretbar : Wertung) : Wertung :=
   und (nicht zumutbarWegenNutzung) wirtschaftlichVertretbar
 
 /-- **§ 16a Abs 1 Satz 2**: Hat ein Nachbar daraus ein subjektives Recht? Ausgewiesen: gibt nur den Satz wieder, keine Rechnung.
-    @key 20000068/p16a/abs1/satz2 -/
+    @key 20000068/p16a@LST40000923/abs1/satz2 -/
 def nachbarrechtAusVorsorge : Bool := false
 
 /-- **§ 16a Abs 2**: Darf die Vorsorge durch eine Maßnahme auf fremdem Grund erfolgen? Mit Zustimmung des Eigentümers und gesicherter
     Erhaltung.
-    @key 20000068/p16a/abs2 -/
+    @key 20000068/p16a@LST40000923/abs2 -/
 def massnahmeAufFremdemGrund (zustimmungEigentuemer erhaltungGesichert : Bool) : Bool := zustimmungEigentuemer && erhaltungGesichert
 
 /-- Voraussetzungen der Einlösung nach § 16a Abs 3. -/
@@ -160,7 +160,7 @@ structure Einloesung where
   unzumutbarBeeintraechtigt : Wertung
 
 /-- **§ 16a Abs 3**: Darf das Land das Grundstück einlösen? Fehlt eine Voraussetzung, nein; sonst offen (‚können‘).
-    @key 20000068/p16a/abs3 -/
+    @key 20000068/p16a@LST40000923/abs3 -/
 def einloesbar (e : Einloesung) : Wertung :=
   und e.massnahmenOhneErfolg
     (und (ofBool (e.zustimmungEigentuemer && e.gebaeudeBesteht)) (und e.unzumutbarBeeintraechtigt offen))
@@ -188,14 +188,14 @@ inductive Behoerde where
 
 /-- **§ 47 Abs 3 Satz 1**: Wer setzt die Bedingungen für den Straßenbau mit Bescheid fest? Interessentenwege fallen nicht unter § 47
     (`none`).
-    @key 20000068/p47/abs3/satz1 -/
+    @key 20000068/p47@LST40028095/abs3/satz1 -/
 def bewilligungsbehoerde : Gattung → Option Behoerde
   | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz | .begleitstrasse => some .landesregierung
   | .gemeindestrasse => some .gemeinde
   | .interessentenweg => none
 
 /-- **§ 49 Abs 1**: Bei welcher Behörde ist um die Enteignung anzusuchen? Interessentenwege sind ‚alle anderen Straßen‘.
-    @key 20000068/p49/abs1 -/
+    @key 20000068/p49@LST40028098/abs1 -/
 def enteignungsbehoerde : Gattung → Behoerde
   | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz | .begleitstrasse => .landesregierung
   | .gemeindestrasse | .interessentenweg => .bezirksverwaltungsbehoerde
@@ -218,7 +218,7 @@ example : enteignungsbehoerdeAm ⟨2021, 7, 17⟩ .zufahrt = some .landesregieru
 
 /-- **§ 47 Abs 3**: Parteistellung im Bewilligungsverfahren (VwGH 2004/06/0128): von Enteignung oder Eingriff in dingliche Rechte
     betroffen, oder unmittelbar angrenzend mit beeinträchtigbaren Interessen. `none`: der Rechtssatz sagt nichts.
-    @key 20000068/p47/abs3/satz1 -/
+    @key 20000068/p47@LST40028095/abs3/satz1 -/
 def parteistellung (vonEnteignungOderDinglichemEingriffBetroffen unmittelbarAngrenzend : Bool) (interessenBeeintraechtigbar : Wertung) :
     Option Wertung :=
   if vonEnteignungOderDinglichemEingriffBetroffen then some ja
@@ -271,9 +271,9 @@ def voraussetzungUngeklaert (a : Antrag) : Bool :=
 
 /-- **§ 48 Abs 1 Satz 1 und 2 und Abs 2**: Besteht Anspruch auf Enteignung (bei Interessentenwegen: kann die Gemeinde sie beanspruchen)?
     Fehlt eine feststehende Voraussetzung, nein; sonst hängt es an der erwiesenen Notwendigkeit, in den ungeklärten Fällen höchstens offen.
-    @key 20000068/p48/abs1/satz1
-    @key 20000068/p48/abs1/satz2
-    @key 20000068/p48/abs2 -/
+    @key 20000068/p48@LST40000953/abs1/satz1
+    @key 20000068/p48@LST40000953/abs1/satz2
+    @key 20000068/p48@LST40000953/abs2 -/
 def enteignungsanspruch (a : Antrag) : Wertung :=
   und (ofBool (!voraussetzungFehltFeststehend a))
     (und a.notwendigkeitErwiesen (if voraussetzungUngeklaert a then offen else ja))
@@ -316,24 +316,24 @@ structure Beilagen where
   grundbuchauszuege : Bool
 
 /-- **§ 49 Abs 1**: Ist der Antrag mit allen genannten Unterlagen belegt? (‚sonstige Behelfe‘ sind nicht weiter geprüft.)
-    @key 20000068/p49/abs1 -/
+    @key 20000068/p49@LST40028098/abs1 -/
 def antragBelegt (b : Beilagen) : Bool :=
   b.plaene && b.verzeichnisBetroffene && b.dinglicheRechte && b.flaechenausmass && b.grundbuchauszuege
 
 /-- **§ 49 Abs 2**: Ist die Anzeigepflicht erfüllt? Ist das Verfahren eingeleitet, muss die Behörde es dem Grundbuchgericht angezeigt haben.
-    @key 20000068/p49/abs2 -/
+    @key 20000068/p49@LST40028098/abs2 -/
 def anzeigePflichtErfuellt (verfahrenEingeleitet angezeigt : Bool) : Bool := !verfahrenEingeleitet || angezeigt
 
 /-- **§ 50 Abs 1 Satz 2**: Wurde richtig vorgegangen? Dient das Grundstück öffentlichen Zwecken, braucht es das Einvernehmen mit der
     zuständigen Behörde.
-    @key 20000068/p50/abs1/satz5 -/
+    @key 20000068/p50@LST40015417/abs1/satz5 -/
 def einvernehmenGewahrt (grundstueckDientOeffentlichenZwecken einvernehmenHergestellt : Bool) : Bool :=
   !grundstueckDientOeffentlichenZwecken || einvernehmenHergestellt
 
 /-- **§ 50 Abs 2 Satz 1 und 2**: Bestimmt das Enteignungserkenntnis die Entschädigung wie verlangt: zugleich die Höhe der Entschädigung, auf Grund der Schätzung
     beeideter, unparteiischer Sachverständiger.
-    @key 20000068/p50/abs2/satz1
-    @key 20000068/p50/abs2/satz2 -/
+    @key 20000068/p50@LST40015417/abs2/satz1
+    @key 20000068/p50@LST40015417/abs2/satz2 -/
 def erkenntnisBestimmtEntschaedigung (bestimmtEntschaedigung sachverstaendigeBeeidet sachverstaendigeUnparteiisch : Bool) : Bool :=
   bestimmtEntschaedigung && sachverstaendigeBeeidet && sachverstaendigeUnparteiisch
 
@@ -343,7 +343,7 @@ def flaecheImErforderlichen (beantragt erforderlich : Nat) : Bool := decide (bea
 
 /-- **§ 50 Abs 2 Satz 3**: Der für die Entschädigung maßgebliche Wert in Cent: der Schätzwert ohne die darin enthaltene besondere Vorliebe
     und ohne die Werterhöhung durch die Straße. Sind beide zusammen größer als der Schätzwert (unmögliche Eingabe), `none`.
-    @key 20000068/p50/abs2/satz3 -/
+    @key 20000068/p50@LST40015417/abs2/satz3 -/
 def massgeblicherWert (schaetzwert vorliebe werterhoehungDurchStrasse : Nat) : Option Nat :=
   if vorliebe + werterhoehungDurchStrasse ≤ schaetzwert then some (schaetzwert - vorliebe - werterhoehungDurchStrasse) else none
 
@@ -387,10 +387,10 @@ def covidBeruehrt (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30
 /-- **§ 50 Abs 1 Satz 1 mit § 18 Abs 1 Satz 3 EisbEG**: Wird die Festsetzung der Entschädigung beim Landesgericht rechtzeitig begehrt?
     `ja` bis zum Ende der drei Monate, `nein` nach dem auf den Werktag verschobenen Ende, dazwischen `offen`. Vor dem 1. Jänner 2014,
     vor der Rechtskraft und bei berührten COVID-Regeln nach dem Ende `offen`.
-    @key 20000068/p50/abs1/satz1
-    @key 20000068/p50/abs1/satz2
-    @key 20000068/p50/abs1/satz3
-    @key 20000068/p50/abs1/satz4 -/
+    @key 20000068/p50@LST40015417/abs1/satz1
+    @key 20000068/p50@LST40015417/abs1/satz2
+    @key 20000068/p50@LST40015417/abs1/satz3
+    @key 20000068/p50@LST40015417/abs1/satz4 -/
 def anrufungRechtzeitig (rechtskraft angerufen : Datum) : Wertung :=
   if Datum.lt rechtskraft anrufungAb || Datum.lt angerufen rechtskraft then offen
   else if covidBeruehrt rechtskraft (anrufungsfristEnde rechtskraft) && Datum.lt (anrufungsfristEnde rechtskraft) angerufen then offen
@@ -431,7 +431,7 @@ example : leistungRechtzeitig ⟨2026, 6, 3⟩ ⟨2026, 6, 17⟩ = ja ∧ leistu
 
 /-- **§ 51 Satz 1**: Die Bewilligung, fremde Grundstücke für Vorarbeiten zu betreten, kann nur auf Ansuchen der Straßenverwaltung erteilt
     werden.
-    @key 20000068/p51/t1/satz1 -/
+    @key 20000068/p51@LST40028096/t1/satz1 -/
 def betretungErteilbar (ansuchenStrassenverwaltung : Bool) (fuerVorarbeiten : Bool) : Wertung :=
   und (ofBool (ansuchenStrassenverwaltung && fuerVorarbeiten)) offen
 
@@ -441,13 +441,13 @@ def betretungsbehoerde : Gattung → Behoerde
   | .gemeindestrasse | .interessentenweg => .gemeinde
 
 /-- **§ 51 Satz 2**: Wer entscheidet über Einwendungen gegen die Zulässigkeit einer Handlung?
-    @key 20000068/p51/t1/satz2 -/
+    @key 20000068/p51@LST40028096/t1/satz2 -/
 def zulaessigkeitEinwendung : Gattung → Option Behoerde
   | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz => some .bezirksverwaltungsbehoerde
   | _ => none
 
 /-- **§ 51 Satz 2**: Über die Höhe der Schadloshaltung entscheidet die Bezirksverwaltungsbehörde. Ausgewiesen: gibt nur den Satz wieder.
-    @key 20000068/p51/t1/satz2 -/
+    @key 20000068/p51@LST40028096/t1/satz2 -/
 def schadenshoeheBehoerde : Behoerde := .bezirksverwaltungsbehoerde
 
 /-- **§ 51 Satz 1**: Ist der verursachte Schaden zu ersetzen? Ausgewiesen: gibt nur den Satz wieder. -/
@@ -456,7 +456,7 @@ def schadenErsatzpflicht (schadenVerursacht : Bool) : Bool := schadenVerursacht
 /-- **§ 51 Satz 3**: Wurde richtig vorgegangen? Dient das Grundstück dem Eisenbahn- oder Luftverkehr oder militärischen Zwecken, braucht es
     das Einvernehmen mit der jeweiligen Behörde.
     Im RIS-Text steht dieser Satz ohne Leerzeichen am zweiten und zählt dort mit ihm.
-    @key 20000068/p51/t1/satz2 -/
+    @key 20000068/p51@LST40028096/t1/satz2 -/
 def betretungEinvernehmenGewahrt (dientEisenbahnLuftfahrtOderMilitaer einvernehmenHergestellt : Bool) : Bool :=
   !dientEisenbahnLuftfahrtOderMilitaer || einvernehmenHergestellt
 

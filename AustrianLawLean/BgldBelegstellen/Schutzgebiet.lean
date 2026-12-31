@@ -1,12 +1,13 @@
-import AustrianLawLean.Grundlagen.Bienenfrist
+import AustrianLawLean.BgldBZG.Zucht
+import AustrianLawLean.BgldBZG.Strafen
 
 /-!
 # Burgenland: Schutzgebiete der anerkannten Belegstellen (Verordnungen 20000048 und 20000068)
 
 Fassung: RIS, Landesrecht Burgenland. Zwei Verordnungen über je eine anerkannte Reinzuchtbelegstelle:
-* `20000048` „Festlegung von Schutzgebieten für anerkannte Belegstellen des Landesverbandes der Bgld. Bienenzuchtv“
+* `20000048`, Verordnung über Schutzgebiete für anerkannte Belegstellen des Landesverbandes der Bgld. Bienenzuchtvereine
   (Grundstücke Nr. 1717/145, KG Illmitz, und Nr. 957, KG Deutsch Ehrensdorf); § 1 `LBG40000626`, § 2 `LBG40000627`.
-* `20000068` „Festlegung eines Schutzgebietes für eine anerkannte Belegstelle der Burgenländischen Bienenzuchtvere“
+* `20000068`, Verordnung über ein Schutzgebiet für eine anerkannte Belegstelle der Burgenländischen Bienenzuchtvereine
   (Grundstück Nr. 2056, KG Mitterpullendorf); § 1 `LBG40001062`, § 2 `LBG40001063`.
 
 Fassung: § 1 (`LBG40000626`), Gesetzesnummer 20000048, Fassung in Kraft am 31. Dezember 2026.
@@ -29,6 +30,11 @@ Zitate (wörtlich, Fassung in Kraft am 31. Dezember 2026; die Texte im RIS haben
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Wortlaut im Zwischenspeicher:
 `.ris-cache/LBG40000626.txt`, `.ris-cache/LBG40000627.txt`, `.ris-cache/LBG40001062.txt`, `.ris-cache/LBG40001063.txt`.
+
+**Rechtsgrundlage und Strafe:** Schutzgebiet, Radius (4 bis 5 km), Wanderverbot und Jahresfrist stehen auch in § 17 Bgld.
+Bienenzuchtgesetz (Gesetzesnummer `10000056`, `BgldBZG.Zucht`); dessen Abs 2 bis 4 zuwiderzuhandeln ist nach § 19 Abs 1 mit Geld bis
+220 Euro, bei Uneinbringlichkeit Arrest bis zwei Wochen, zu bestrafen (`BgldBZG.Strafen`). Ob die beiden Verordnungen auf § 17 oder
+auf eine Vorgängerregel gestützt wurden, sagt der gelesene Text (§§ 1, 2) nicht.
 
 **Annahmen (Lesarten):**
 (1) Die Verordnungen tragen kein Datum des Inkrafttretens im Text. Die Frist nach § 2 Z 2 braucht es deshalb als Eingabe
@@ -62,6 +68,13 @@ beim LVwG. Unter den angezeigten Treffern keine Entscheidung zu den beiden Veror
 * § 2 Z 3: ständige Kontrolle durch die Organe der Belegstelle (Befugnis ohne Rechtsfolge im Modell).
 * Die Grundstücke und die Lage der Belegstellen: nur als Eingabe (Radius vom Standort), nicht als Karte.
 
+@nicht-modelliert 20000048/p2/t1/satz1: Einleitungssatz der Beschränkungen, ohne eigene Rechtsfolge
+@nicht-modelliert 20000048/p2/z2/satz2-4: Umweiselung in Grenzlagen (‚kann‘), kostenlos durch die Belegstelle, nachträglich nur mit ihrer Zustimmung
+@nicht-modelliert 20000048/p2/z3: Kontrolle aller Völker durch die Organe der Belegstelle, Befugnis ohne Folge im Modell
+@nicht-modelliert 20000068/p2@LBG40001063/t1/satz1: Einleitungssatz der Beschränkungen, ohne eigene Rechtsfolge
+@nicht-modelliert 20000068/p2@LBG40001063/z2/satz2-4: Umweiselung in Grenzlagen (‚kann‘), kostenlos durch die Belegstelle, nachträglich nur mit ihrer Zustimmung
+@nicht-modelliert 20000068/p2@LBG40001063/z3: Kontrolle aller Völker durch die Organe der Belegstelle, Befugnis ohne Folge im Modell
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -75,26 +88,52 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- § 1 beider Verordnungen: der Radius des Schutzgebiets in Metern. -/
 def radiusMeter : Nat := 5000
 
-/-- § 1: Liegt ein Gelände im Abstand `abstandM` Metern vom Standort der Belegstelle im Schutzgebiet? (Grenze zählt mit, Lesart Nr. 3.) -/
+/-- § 1: Liegt ein Gelände im Abstand `abstandM` Metern vom Standort der Belegstelle im Schutzgebiet? Gerechnet wie § 17 Abs 1
+Bienenzuchtgesetz (`BgldBZG.Zucht.imSchutzgebiet`) mit dem Radius der Verordnungen; die Grenze zählt mit (Lesart Nr. 3).
+
+@key 20000048/p1@LBG40000626
+@key 20000068/p1@LBG40001062 -/
 def imSchutzgebiet (abstandM : Nat) : Bool :=
-  decide (abstandM ≤ radiusMeter)
+  AustrianLawLean.BgldBZG.Zucht.imSchutzgebiet radiusMeter abstandM == some true
 
 /-- § 2 Z 1 Satz 2: Ist die neue Wanderung nach diesem Verbot unzulässig? `zielImSchutz`: sie endet im Schutzgebiet (Tatsache).
-    `false` heißt nur, dass dieses Verbot nicht greift. -/
+    `false` heißt nur, dass dieses Verbot nicht greift.
+
+@key 20000048/p2/z1/satz2
+@key 20000068/p2@LBG40001063/z1/satz2 -/
 def neueWanderungVerboten (zielImSchutz : Bool) : Bool :=
   zielImSchutz
 
 /-- § 2 Z 1 Satz 1: Muss ein Wandervolk jetzt abziehen? Die Regel betrifft nur Völker, die bei Inkrafttreten im Schutzgebiet standen
-    (sonst `none`: für später eingebrachte gilt das Verbot neuer Wanderungen). Sie ziehen mit Beendigung der Tracht sofort ab. -/
+    (sonst `none`: für später eingebrachte gilt das Verbot neuer Wanderungen). Sie ziehen mit Beendigung der Tracht sofort ab.
+
+@key 20000048/p2/z1/satz1
+@key 20000068/p2@LBG40001063/z1/satz1 -/
 def wandervolkMussAbziehen (beiInkrafttretenDort trachtLaeuft : Bool) : Option Bool :=
   if beiInkrafttretenDort then some (!trachtLaeuft) else none
 
 /-- § 2 Z 2: Standvölker sind innerhalb eines Jahres nach Inkrafttreten aus dem Schutzgebiet zu verbringen. Die Verbringung am Tag
     `verbringung` wahrt die Frist (`ja`), versäumt sie (`nein`), oder ist offen (Verschiebung, Kopf Nr. 2). `inkraft` ist eine
-    Eingabe, weil der Text kein Datum nennt (Kopf Nr. 1). -/
+    Eingabe, weil der Text kein Datum nennt (Kopf Nr. 1). Dieselbe Rechnung wie die Frist des § 17 Abs 3 Bienenzuchtgesetz
+    (`BgldBZG.Zucht.verbringungRechtzeitig`), mit dem Tag des Inkrafttretens als Tag der Festlegung.
+
+@key 20000048/p2/z2/satz1
+@key 20000068/p2@LBG40001063/z2/satz1 -/
 def standvoelkerFrist (inkraft verbringung : Datum) : Option Wertung :=
-  if inkraft.jahr < 2000 then none
-  else AustrianLawLean.Grundlagen.Bienenfrist.bisW (Datum.plusJahre inkraft 1) verbringung
+  if inkraft.jahr < 2000 then none else AustrianLawLean.BgldBZG.Zucht.verbringungRechtzeitig inkraft verbringung
+
+/-- § 19 Abs 1 Bienenzuchtgesetz: der Strafrahmen für Zuwiderhandeln gegen § 17 Abs 2 (Wanderverbot im Schutzgebiet). -/
+def strafeWanderverbot (tattag : Datum) : Option AustrianLawLean.BgldBZG.Strafen.Rahmen :=
+  AustrianLawLean.BgldBZG.Strafen.strafrahmen tattag ⟨17, 2⟩
+
+/-- Die Verordnungen folgen § 17 Abs 2 Bienenzuchtgesetz: Ein neu eingebrachtes Wandervolk im Schutzgebiet ist unzulässig, ein
+    bei der Erklärung dort stehendes zieht nach der Tracht ab. -/
+theorem bgld_vo_folgt_gesetz :
+    AustrianLawLean.BgldBZG.Zucht.anordnung ⟨2027, 4, 1⟩ (imSchutzgebiet 5000) ⟨true, false, false⟩ = some .wanderungUnzulaessig ∧
+    neueWanderungVerboten (imSchutzgebiet 5000) = true ∧
+    AustrianLawLean.BgldBZG.Zucht.anordnung ⟨2027, 4, 1⟩ (imSchutzgebiet 5000) ⟨true, true, false⟩ = some .nachTrachtAbziehen ∧
+    strafeWanderverbot ⟨2027, 4, 1⟩ = some ⟨220, 2⟩ ∧ strafeWanderverbot ⟨2001, 4, 1⟩ = none := by
+  decide +kernel
 
 /-- Nicht-Leerheit: 4,99 km liegen im Schutzgebiet, 5 km noch, 5,01 km nicht (5 000 m und 5 001 m). -/
 theorem bgld_beispiel_radius :
@@ -118,5 +157,8 @@ theorem bgld_beispiel_standvoelker :
     standvoelkerFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = some .ja ∧ standvoelkerFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ = some .nein ∧
     standvoelkerFrist ⟨1999, 3, 15⟩ ⟨2000, 3, 14⟩ = none := by
   decide +kernel
+
+/- Die Frist ist ab dem Jahr 2000 beantwortet. -/
+example : standvoelkerFrist ⟨2000, 3, 15⟩ ⟨2001, 3, 14⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.BgldBelegstellen.Schutzgebiet
