@@ -69,3 +69,7 @@ Geänderte Module mit `--wfail`, `stellen.py --streng` (95/95 Sätze, 0 Warnunge
 `test_rechtsprechung.py`: grün. Mutation: Burgenland 53 von 54, Niederösterreich 75 von 76, Wien 50 von 62 getötet, die
 übrigen begründet in den Modulen. Nicht gelaufen: Gate, Vollbau, Linkprüfung der Seite. Rechtsprechung nicht abgefragt.
 Kein eigener Review.
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `e0cd5fc6d` (gemeinsam mit Solaranlagen und Erdwärme ab 2027 in allen Ländern (EABG)): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

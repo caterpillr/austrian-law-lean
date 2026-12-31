@@ -50,3 +50,7 @@ EABG § 2 (`NOR40278860`), § 5 Z 8, 9, 16, 23, 35 (`NOR40278863`), § 13 (`NOR4
 - Die Stände der Landesbäume („Stand 30. Dezember 2026“) wurden nicht neu gelesen.
 - Ob weitere Landesgesetze (Elektrizitäts-, Naturschutz-, Raumordnungsrecht) Anzeigepflichten für Solaranlagen kennen,
   wurde nur in den vorhandenen Modulen und Seiten gesucht, nicht in den Landesrechtstexten.
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `e0cd5fc6d` (gemeinsam mit Spitalsbeitrag im Burgenland, in Niederösterreich und in Wien): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
