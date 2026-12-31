@@ -26,3 +26,8 @@ gleich.
 
 ## Prüfungen
 
+* Mutation von `dauer` (`-j 1`): `GrundkaufLaender` 16, `WildschadenLaender` 14 gültige Mutanten, alle getötet.
+* `--wfail`: beide Module und alle, die sie oder `Alltagsfristen/Uebersicht` importieren.
+* Tests der Fristenübersicht und ihrer Beiträge. Nicht gelaufen: Vollbau, npm-Bau, Gate.
+* Fünf Sätze hängen nicht an `dauer`, sondern an den Fachmodulen und werden von diesen Mutanten nicht berührt: `grundkauf_frei_offen`,
+  `wildschaden_wald`, `wildschaden_sorgfalt`, `wildschaden_vbg_schlichtung`, `wildschaden_hoechstfrist`.
