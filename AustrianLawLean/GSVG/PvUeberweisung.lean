@@ -54,7 +54,8 @@ VfGH und BVwG nicht abgefragt.
 ### § 172 Abs 1a letzter Satz und § 3 Abs 4
 
 **Art:** Ergänzung. **Wortlaut:** § 172 Abs 1a schließt seine ersten beiden Sätze ‚in den Fällen des § 3 Abs. 4‘ aus. § 3 Abs 4
-nennt gerade die nach 2004 (oder nach § 136b BDG) in ein solches Dienstverhältnis Aufgenommenen, betrifft aber nur die
+nennt die vor 2005 aufgenommenen nach 1954 Geborenen (Z 1) und gerade die nach 2004 oder nach § 136b BDG in ein solches
+Dienstverhältnis Aufgenommenen (Z 2), betrifft aber nur die
 Pflichtversicherung aus Wehr- und Zivildienst und Kindererziehung (§ 3 Abs 3 Z 1, 2 und 4). Wörtlich gelesen bliebe vom Abs 1a
 nichts, sinnvoll gelesen meint der Satz die dort genannten Versicherungszeiten. **Rechtsprechung:** keine gefunden (Suche zu
 § 172 in den Rechtssätzen). **Modell:** ob ein Fall des § 3 Abs 4 vorliegt, ist Eingabe (Wertung, offen als Voreinstellung).
@@ -76,6 +77,9 @@ nichts, sinnvoll gelesen meint der Satz die dort genannten Versicherungszeiten. 
 
 * Beträge in Cent, Ergebnisse in Bruchteilen eines Cents; nichts wird gerundet. Die Höchstbeitragsgrundlage ist die
   monatliche (35fache tägliche) des Stichtags.
+* §§ 173 bis 176 nennen den Überweisungsbetrag ‚nach § 172 Abs. 1‘. Abs 1a weicht davon nur bei den Monaten ab; Fälligkeit, Erlöschen
+  und Rückzahlung gelten daher auch für ihn (**Lesart**). Für die Erstattung nach Abs 3 bleibt das offen: § 308 Abs 3a ASVG regelt
+  diesen Fall eigens, das GSVG nicht.
 * Eine Frist ‚binnen 18 Monaten‘ endet mit § 903 ABGB samt Verschiebung des Art 5 EuFrÜb
   (`Grundlagen.Fristende`, offen am Wochenende).
 
@@ -207,12 +211,18 @@ def erstattungsfaehig (art : Beitragsart) (zeitVorStichtag : Bool) : Wertung :=
 
 /-- § 172 Abs 3 Sätze 1 und Schlussteil: Wird der Beitrag erstattet? Auf Antrag, wenn ein Überweisungsbetrag zu leisten ist oder
     nur deshalb nicht, weil der Dienstgeber keinen Monat anrechnet (`stand`, wie beim ASVG). Vor dem 1. Juli 1996 aufgenommene:
-    offen (Übergangsbestimmungen).
+    offen (Übergangsbestimmungen). `nachAbs1a` (Ergebnis von `abs1a`): Gilt Abs 1a, ist eine sonst zustehende Erstattung offen; Abs 3
+    nennt nur den Überweisungsbetrag nach Abs 1, und eine Regel wie § 308 Abs 3a ASVG fehlt.
     @key 10008422/p172/abs3/satz1
     @key 10008422/p172/abs3/s1/satz1 -/
-def erstattung (aufnahme : Datum) (art : Beitragsart) (zeitVorStichtag antrag : Bool) (stand : Ueberweisungsstand) : Wertung :=
+def erstattung (aufnahme : Datum) (nachAbs1a : Wertung) (art : Beitragsart) (zeitVorStichtag antrag : Bool)
+    (stand : Ueberweisungsstand) : Wertung :=
   if Datum.lt aufnahme ⟨1996, 7, 1⟩ then offen
-  else (erstattungsPflicht antrag stand).und (erstattungsfaehig art zeitVorStichtag)
+  else
+    let nachAbs3 := (erstattungsPflicht antrag stand).und (erstattungsfaehig art zeitVorStichtag)
+    match nachAbs1a with
+    | .nein => nachAbs3
+    | _ => nachAbs3.und offen
 
 /-- § 172 Abs 3: Erstattungsbetrag: jeder Beitrag mit dem Aufwertungsfaktor seines Entrichtungsjahres (Tausendstel). -/
 def erstattungsbetrag172 (beitraege : List (Nat × Nat)) : Nat := erstattungsbetrag beitraege
@@ -365,14 +375,18 @@ example : zustaendig true 3 1 0 .gsvg .bsvg = .asvg ∧ zustaendig true 1 3 0 .a
     zustaendig true 3 3 0 .bsvg .gsvg = .bsvg ∧ zustaendig true 1 3 3 .asvg .gsvg = .asvg := by decide
 
 /-- Erstattung: Antrag, Art, Stichtag, Stand, Übergang 1996. -/
-example : erstattung ⟨1996, 7, 1⟩ (.hoeherversicherung false) true true .zuLeisten = ja ∧
-    erstattung ⟨1996, 7, 1⟩ (.hoeherversicherung true) true true .zuLeisten = nein ∧
-    erstattung ⟨1996, 7, 1⟩ .nachkauf true true .nichtsAngerechnet = ja ∧
-    erstattung ⟨1996, 7, 1⟩ .nachkauf false true .zuLeisten = nein ∧
-    erstattung ⟨1996, 7, 1⟩ .nachkauf true false .zuLeisten = nein ∧
-    erstattung ⟨1996, 7, 1⟩ .nachkauf true true .andererGrund = offen ∧
-    erstattung ⟨1996, 7, 1⟩ .anderer true true .zuLeisten = offen ∧
-    erstattung ⟨1996, 6, 30⟩ .nachkauf true true .zuLeisten = offen ∧
+example : erstattung ⟨1996, 7, 1⟩ nein (.hoeherversicherung false) true true .zuLeisten = ja ∧
+    erstattung ⟨1996, 7, 1⟩ nein (.hoeherversicherung true) true true .zuLeisten = nein ∧
+    erstattung ⟨1996, 7, 1⟩ nein .nachkauf true true .nichtsAngerechnet = ja ∧
+    erstattung ⟨1996, 7, 1⟩ nein .nachkauf false true .zuLeisten = nein ∧
+    erstattung ⟨1996, 7, 1⟩ nein .nachkauf true false .zuLeisten = nein ∧
+    erstattung ⟨1996, 7, 1⟩ nein .nachkauf true true .andererGrund = offen ∧
+    erstattung ⟨1996, 7, 1⟩ nein .anderer true true .zuLeisten = offen ∧
+    erstattung ⟨1996, 6, 30⟩ nein .nachkauf true true .zuLeisten = offen ∧
+    erstattung ⟨2020, 1, 1⟩ nein .nachkauf true true .zuLeisten = ja ∧
+    erstattung ⟨2020, 1, 1⟩ ja .nachkauf true true .zuLeisten = offen ∧
+    erstattung ⟨2020, 1, 1⟩ offen .nachkauf true true .zuLeisten = offen ∧
+    erstattung ⟨2020, 1, 1⟩ ja .nachkauf false true .zuLeisten = nein ∧
     erstattungsbetrag172 [(1000, 2000), (500, 1000)] = 2500000 := by decide +kernel
 
 /-- Fälligkeit nach § 173 und § 176 und ihre Rechtzeitigkeit (2. März 2026 Montag). -/

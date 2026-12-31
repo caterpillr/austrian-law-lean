@@ -48,12 +48,13 @@ theorem frage_wechsel_beamte :
   decide +kernel
 
 /-- **Frage:** Sie wechseln in Österreich in ein Beamtenverhältnis und hatten früher Zeiten nachgekauft. Bekommen Sie das Geld zurück?
-    **Antwort:** Ja, auf Antrag, wenn die Zeiten vor dem Stichtag liegen und ein Überweisungsbetrag zu zahlen ist. Das gilt auch, wenn nichts gezahlt wird, weil der Dienstgeber keinen Monat anrechnet (§ 172 Abs 3 GSVG). Wurden Sie vor dem 1. Juli 1996 aufgenommen, ist es offen. -/
+    **Antwort:** Ja, auf Antrag, wenn die Zeiten vor dem Stichtag liegen und ein Überweisungsbetrag zu zahlen ist. Das gilt auch, wenn nichts gezahlt wird, weil der Dienstgeber keinen Monat anrechnet (§ 172 Abs 3 GSVG). Offen ist es, wenn Sie vor dem 1. Juli 1996 aufgenommen wurden oder nach 2004 in ein Dienstverhältnis, für das das Pensionsrecht des ASVG oder APG gilt, etwa beim Bund. -/
 theorem frage_nachkauf_zurueck :
-    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ .nachkauf true true .zuLeisten = ja ∧
-    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ .nachkauf true true .nichtsAngerechnet = ja ∧
-    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ .nachkauf false true .zuLeisten = nein ∧
-    PvUeberweisung.erstattung ⟨1996, 6, 30⟩ .nachkauf true true .zuLeisten = offen := by decide +kernel
+    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ nein .nachkauf true true .zuLeisten = ja ∧
+    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ nein .nachkauf true true .nichtsAngerechnet = ja ∧
+    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ nein .nachkauf false true .zuLeisten = nein ∧
+    PvUeberweisung.erstattung ⟨2020, 1, 1⟩ ja .nachkauf true true .zuLeisten = offen ∧
+    PvUeberweisung.erstattung ⟨1996, 6, 30⟩ nein .nachkauf true true .zuLeisten = offen := by decide +kernel
 
 /-- **Frage:** Sie beziehen in Österreich eine Pension aus Ihrer Selbständigkeit und ziehen ins Pflegeheim, das Land zahlt mit. Wie viel Ihrer Pension bleibt Ihnen?
     **Antwort:** Mindestens ein Fünftel geht nicht auf die Sozialhilfe über. Höchstens gehen die Kosten der Verpflegung über, bei gesetzlicher Unterhaltspflicht für Angehörige höchstens 50 Prozent und je weiterem Angehörigen 10 Prozentpunkte weniger (§ 185 Abs 3 GSVG). Nach dem Recht Ihres Bundeslandes können weitere Beiträge dazukommen. -/
