@@ -32,6 +32,10 @@ nicht abgefragt.
 
 Keine aus Rechtsprechung oder Materialien belegt.
 
+**Wortlautfrage zu § 23 Abs 5 Satz 2:** Eine nicht gemeldete Flächenänderung ist „für die Dauer ihrer Nichtmeldung einer
+sonstigen Änderung gleichzuhalten“. Satz 1 kennt „sonstige Flächenänderungen“ (nächster Monatserster), Satz 4 „Sonstige
+Änderungen“ (nächstes Quartal nach dem Bescheid). Welche gemeint sind, ist hier nicht entschieden (`aenderungWirksam`).
+
 ## Befunde
 
 * **Zugepachtete Flächen zählen mit zwei Dritteln, ein ganz gepachteter Betrieb auch (`pacht_zwei_drittel`):** Zwischen
@@ -43,9 +47,10 @@ Keine aus Rechtsprechung oder Materialien belegt.
 
 (1) Beträge in vollen Euro, ein Drittel und zwei Drittel werden vor dem Abrunden auf volle hundert Euro gerechnet. (2) Die
 lit a bis h stehen als einzelne Regeln; wie sie zusammen wirken (etwa Anteil und Pacht), rechnet das Modell nicht.
-(3) Der Ersten des Monats, in dem der Nachweis erfolgt, ist bei der Vermutung offen.
+(3) Der Erste des Monats, in dem der Nachweis erfolgt, ist bei der Vermutung offen.
 
-Mutationstest: 119 Mutanten, 114 gültig, 113 getötet. Der Überlebende (Tag 0 statt 1 in `flaechenVermutung`) ist für
+Mutationstest: 119 Mutanten, 114 gültig, 113 getötet (vor der Endkontrolle; danach die geänderten
+Funktionen neu, siehe Bericht). Der Überlebende (Tag 0 statt 1 in `flaechenVermutung`) ist für
 echte Kalendertage gleichwertig.
 
 ## Nicht modelliert
@@ -187,8 +192,10 @@ def ertragswertBerechnungZulaessig (bekanntDurchDatenuebermittlung meldepflichtV
 
 /-- Art der Änderung des Einheitswertes. -/
 inductive Aenderung where
-  /-- Änderungen nach Abs 3 lit b, c, d, f und sonstige Flächenänderungen (auch nicht gemeldete). -/
+  /-- Änderungen nach Abs 3 lit b, c, d, f und sonstige Flächenänderungen. -/
   | flaeche
+  /-- Eine entgegen § 16 Abs 2 nicht gemeldete Flächenänderung, solange sie nicht gemeldet ist (Satz 2). -/
+  | flaecheNichtGemeldet
   /-- Sonstige Änderungen: maßgeblich ist die Zustellung des Bescheids des Finanzamtes. -/
   | bescheid
   deriving DecidableEq, Repr
@@ -203,14 +210,17 @@ private def quartalsErsterNach (d : Datum) : Datum :=
   else ⟨d.jahr + 1, 1, 1⟩
 
 /-- § 23 Abs 5 Satz 1, 2 und 4: Ab welchem Tag wirkt die Änderung? Flächenänderungen mit dem ersten Tag des folgenden
-    Monats, andere mit dem ersten Tag des Kalendervierteljahres nach der Zustellung.
+    Monats, andere mit dem ersten Tag des Kalendervierteljahres nach der Zustellung. Eine nicht gemeldete Flächenänderung ist
+    »einer sonstigen Änderung gleichzuhalten«: Ob damit die sonstigen Flächenänderungen des Satzes 1 oder die sonstigen
+    Änderungen des Satzes 4 (erst mit einem Bescheid) gemeint sind, sagt der Satz nicht (`none`).
     @key p23/abs5/satz1
     @key p23/abs5/satz2
     @key p23/abs5/satz4 -/
-def aenderungWirksam (a : Aenderung) (tag : Datum) : Datum :=
+def aenderungWirksam (a : Aenderung) (tag : Datum) : Option Datum :=
   match a with
-  | .flaeche => monatsErsterNach tag
-  | .bescheid => quartalsErsterNach tag
+  | .flaeche => some (monatsErsterNach tag)
+  | .flaecheNichtGemeldet => none
+  | .bescheid => some (quartalsErsterNach tag)
 
 /-! ## § 23c: Zu- und Abschläge -/
 
@@ -237,9 +247,12 @@ structure Zuschlag where
   amaOderMitteilung : Bool
   /-- Ist ein Einheitswertbescheid mit Stichtag nach der Aufgabe erlassen? -/
   neuerBescheid : Bool
+  /-- Ist die Fläche, auf die sich der Zuschlag bezieht, verpachtet? -/
+  flaecheVerpachtet : Bool
 
 /-- § 23c Abs 1 bis 5: Ist der Zuschlag beim Versicherungswert dieser Person zu berücksichtigen? Flächenbezogene Zuschläge
-    folgen der Fläche zum Pächter (Abs 2) und sind trotz Abs 1 Z 4 zu berücksichtigen (Abs 4). Ohne bewirtschaftete Fläche
+    zählen für die Dauer der Verpachtung beim Pächter statt beim Verpächter (Abs 2) und sind trotz Abs 1 Z 4 zu
+    berücksichtigen (Abs 4). Ohne bewirtschaftete Fläche
     wird nicht berücksichtigt (Z 3). Ein zur Gänze übernommener Betrieb nimmt die Zuschläge mit (Z 2).
     @key p23c/abs1/satz1
     @key p23c/abs1/z1
@@ -253,7 +266,7 @@ structure Zuschlag where
 def zuschlagBeruecksichtigt (z : Zuschlag) : Bool :=
   if !z.flaechenBewirtschaftet then false
   else if z.rolle = .paechter then z.flaechenbezogen
-  else if z.flaechenbezogen then true
+  else if z.flaechenbezogen then !z.flaecheVerpachtet
   else !(z.grenzeNurDurchZuschlag && !z.amaOderMitteilung && !z.neuerBescheid)
 
 /-- Befund: Zugepachtete Flächen mit zwei Dritteln, ein ganz gepachteter Betrieb um ein Drittel vermindert, unter nahen
@@ -266,24 +279,31 @@ theorem pacht_zwei_drittel :
 
 /-- Befund: Flächenänderungen wirken ab dem folgenden Monatsersten, Bescheidänderungen ab dem folgenden Quartal. -/
 theorem aenderung_wirksam :
-    aenderungWirksam .flaeche ⟨2026, 3, 15⟩ = ⟨2026, 4, 1⟩ ∧ aenderungWirksam .flaeche ⟨2026, 12, 1⟩ = ⟨2027, 1, 1⟩ ∧
-    aenderungWirksam .bescheid ⟨2026, 3, 31⟩ = ⟨2026, 4, 1⟩ ∧ aenderungWirksam .bescheid ⟨2026, 4, 1⟩ = ⟨2026, 7, 1⟩ ∧
-    aenderungWirksam .bescheid ⟨2026, 6, 30⟩ = ⟨2026, 7, 1⟩ ∧ aenderungWirksam .bescheid ⟨2026, 7, 1⟩ = ⟨2026, 10, 1⟩ ∧
-    aenderungWirksam .bescheid ⟨2026, 9, 30⟩ = ⟨2026, 10, 1⟩ ∧
-    aenderungWirksam .bescheid ⟨2026, 10, 1⟩ = ⟨2027, 1, 1⟩ := by
+    aenderungWirksam .flaeche ⟨2026, 3, 15⟩ = some ⟨2026, 4, 1⟩ ∧
+    aenderungWirksam .flaeche ⟨2026, 12, 1⟩ = some ⟨2027, 1, 1⟩ ∧
+    aenderungWirksam .bescheid ⟨2026, 3, 31⟩ = some ⟨2026, 4, 1⟩ ∧
+    aenderungWirksam .bescheid ⟨2026, 4, 1⟩ = some ⟨2026, 7, 1⟩ ∧
+    aenderungWirksam .bescheid ⟨2026, 6, 30⟩ = some ⟨2026, 7, 1⟩ ∧
+    aenderungWirksam .bescheid ⟨2026, 7, 1⟩ = some ⟨2026, 10, 1⟩ ∧
+    aenderungWirksam .bescheid ⟨2026, 9, 30⟩ = some ⟨2026, 10, 1⟩ ∧
+    aenderungWirksam .bescheid ⟨2026, 10, 1⟩ = some ⟨2027, 1, 1⟩ ∧
+    aenderungWirksam .flaecheNichtGemeldet ⟨2026, 3, 15⟩ = none := by
   decide
 
 /-- Befund: Die Zuschläge folgen der Person, außer sie sind flächenbezogen. -/
 theorem zuschlag_rollen :
-    zuschlagBeruecksichtigt ⟨false, .adressat, true, false, false, false⟩ = true ∧
-    zuschlagBeruecksichtigt ⟨false, .paechter, true, false, false, false⟩ = false ∧
-    zuschlagBeruecksichtigt ⟨true, .paechter, true, true, false, false⟩ = true ∧
-    zuschlagBeruecksichtigt ⟨false, .rechtsnachfolgerGanz, true, false, false, false⟩ = true ∧
-    zuschlagBeruecksichtigt ⟨false, .adressat, false, false, false, false⟩ = false ∧
-    zuschlagBeruecksichtigt ⟨false, .adressat, true, true, false, false⟩ = false ∧
-    zuschlagBeruecksichtigt ⟨false, .adressat, true, true, true, false⟩ = true ∧
-    zuschlagBeruecksichtigt ⟨false, .adressat, true, true, false, true⟩ = true ∧
-    zuschlagBeruecksichtigt ⟨true, .adressat, true, true, false, false⟩ = true := by
+    zuschlagBeruecksichtigt ⟨false, .adressat, true, false, false, false, false⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨false, .paechter, true, false, false, false, false⟩ = false ∧
+    zuschlagBeruecksichtigt ⟨true, .paechter, true, true, false, false, false⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨false, .rechtsnachfolgerGanz, true, false, false, false, false⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨false, .adressat, false, false, false, false, false⟩ = false ∧
+    zuschlagBeruecksichtigt ⟨false, .adressat, true, true, false, false, false⟩ = false ∧
+    zuschlagBeruecksichtigt ⟨false, .adressat, true, true, true, false, false⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨false, .adressat, true, true, false, true, false⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨true, .adressat, true, true, false, false, false⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨true, .adressat, true, false, false, false, true⟩ = false ∧
+    zuschlagBeruecksichtigt ⟨true, .paechter, true, false, false, false, true⟩ = true ∧
+    zuschlagBeruecksichtigt ⟨false, .adressat, true, false, false, false, true⟩ = true := by
   decide
 
 /-- Beispiele zur Art der Grundlage (Nicht-Leerheit). -/
@@ -312,6 +332,6 @@ example :
   decide
 
 /-- Flächenänderungen wirken am nächsten Monatsersten, nicht erst am Quartalsersten. -/
-example : aenderungWirksam .flaeche ⟨2026, 2, 10⟩ = ⟨2026, 3, 1⟩ := by decide
+example : aenderungWirksam .flaeche ⟨2026, 2, 10⟩ = some ⟨2026, 3, 1⟩ := by decide
 
 end AustrianLawLean.BSVG.Einheitswert

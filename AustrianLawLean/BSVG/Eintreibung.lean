@@ -200,7 +200,8 @@ def erwerberHaftungsbetrag (art : ASVG.Beitragshaftung67.Erwerbsart) (rueckstand
     Nat := ASVG.Beitragshaftung67.erwerberHaftungsbetrag art rueckstandImZeitraum ausgewiesen
 
 /-- § 38 Abs 4: Angehörige, wesentlich Beteiligte und Personen mit wesentlichem Einfluss haften wie Erwerber, außer sie
-    weisen die Unkenntnis nach.
+    weisen die Unkenntnis nach. Die Funktion rechnet nur Abs 4: Wird der Betrieb übereignet, haften sie daneben wie jeder
+    Erwerber nach Abs 2 (`erwerberHaftungsbetrag`), und dort hilft Unkenntnis nicht.
     @key p38/abs4/z1
     @key p38/abs4/z2
     @key p38/abs4/z3

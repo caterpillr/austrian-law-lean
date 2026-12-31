@@ -52,10 +52,13 @@ theorem frage_bauern_rueckforderung :
 
 open BSVG.Eintreibung in
 /-- **Frage:** Ich übernehme in Österreich den Hof meiner Eltern. Hafte ich für ihre offenen Beiträge?
-    **Antwort:** Grundsätzlich ja: Als Angehörige haften Sie wie eine Erwerberin, außer Sie beweisen, dass Sie die
-    Schulden nicht kannten und nicht kennen konnten (§ 38 Abs 4 BSVG). Die Haftung reicht höchstens zwölf Monate vor die
-    Übernahme zurück (§ 38 Abs 2 BSVG). -/
+    **Antwort:** Ja, für höchstens zwölf Monate vor der Übernahme. Geht der Hof in Ihr Eigentum über, haften Sie wie jeder
+    Erwerber; haben Sie vorher beim Versicherungsträger angefragt, nur bis zu dem Rückstand, den er Ihnen genannt hat (§ 38
+    Abs 2 BSVG). Übernehmen Sie ihn ohne Übereignung, etwa als Pacht, haften Sie als Kind ebenso, außer Sie beweisen, dass
+    Sie die Schulden nicht kannten und nicht kennen konnten (§ 38 Abs 4 BSVG). -/
 theorem frage_hofuebernahme :
+    erwerberHaftungsbetrag .rechtsgeschaeft 300000 none = 300000 ∧
+    erwerberHaftungsbetrag .rechtsgeschaeft 300000 (some 100000) = 100000 ∧
     istAngehoerig .geradeLinie = true ∧ nachfolgerHaftet .rechtsgeschaeft true false false .nein = .ja ∧
     nachfolgerHaftet .rechtsgeschaeft true false false .ja = .nein ∧
     imHaftungszeitraum ⟨2025, 5, 31⟩ ⟨2026, 6, 1⟩ = .nein := by
