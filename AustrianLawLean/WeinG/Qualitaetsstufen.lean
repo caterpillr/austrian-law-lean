@@ -5,10 +5,11 @@ import AustrianLawLean.WeinG.Hoechstmenge
 
 RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung am 31. Dezember 2026.
 Fassung: § 9 (`NOR40181264`), § 10 (`NOR40254625`), § 11 (`NOR40181266`), Weingesetz 2009 (Gesetzesnummer `20006524`).
-§ 9 und § 11 gelten in dieser Fassung ab 14. Juni 2016. § 10 wurde danach am 13. Juni 2019 und am 21. Juli 2023
-neu gefasst (`NOR40214529`, `NOR40254625`); Abs 1 und 5 blieben gleich, die Änderungen liegen in Abs 7 (DAC).
 
 ## Geltungsbeginn
+
+§ 9 und § 11 gelten in dieser Fassung ab 14. Juni 2016. § 10 wurde danach am 13. Juni 2019 und am 21. Juli 2023
+neu gefasst (`NOR40214529`, `NOR40254625`); Abs 1 und 5 blieben gleich, die Änderungen liegen in Abs 7 (DAC).
 
 Alle Prüfungen geben für einen Stichtag vor dem 14. Juni 2016 `nichtGeprueft` aus: frühere Fassungen rechnet das Modell
 nicht (`weing_vor_fassungsbeginn`). Gelesen sind sie (§ 9: `NOR40111446`, `NOR40125922`; § 10: `NOR40111447`, `NOR40181265`;
