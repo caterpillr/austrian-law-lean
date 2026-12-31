@@ -7,14 +7,17 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000327, geltende Fassung am 31. Dezember 2026. Die Abschnitte § 1 und § 4 in
-der Fassung seit 18. März 2025 (`LKT40020223` für § 1, `LKT40020225` für § 4; frühere Fassung `LKT40012363` und `LKT40012366`,
-1. Jänner 2019 bis 17. März 2025, nicht gelesen). § 8 (`LKT40012370`), § 13 (`LKT40012375`) und § 19 (`LKT40012381`) in der
+der Fassung seit 18. März 2025 (`LKT40020223` für § 1, `LKT40020225` für § 4; die frühere Fassung von 1. Jänner 2019 bis
+17. März 2025 ist nicht gelesen). § 5 (`LKT40012367`), § 8 (`LKT40012370`), § 13 (`LKT40012375`) und § 19 (`LKT40012381`) in der
 Fassung seit 1. Jänner 2019.
 
 Zitate (wörtlich, gekürzt):
 * **§ 1:** „Ziel dieses Gesetzes ist es, im Land Kärnten zur Abdeckung von Schäden, die durch Bär, Luchs, Wolf, Biber oder
   Fischotter insbesondere in der Landwirtschaft, Forstwirtschaft, Almwirtschaft oder Fischereiwirtschaft verursacht wurden,
   Unterstützungsleistungen zu erbringen.“
+* **§ 4 Abs 1:** „Als Schaden, zu dessen Abdeckung eine Unterstützungsleistung nach diesem Gesetz erbracht werden darf, gilt ein durch
+  eine Wildart gemäß § 1 an Grund und Boden und dessen noch nicht eingebrachten Erzeugnissen sowie an Haustieren, Nutztieren und
+  Fischen verursachter Schaden.“
 * **§ 4 Abs 2 Einleitung:** „Unterstützungsleistungen dürfen nur erbracht werden, wenn die in den Richtlinien (§ 5) festgesetzten
   Kriterien erfüllt sind und den nachstehenden Grundsätzen entsprochen wird:“
 * **§ 4 Abs 2 Z 1:** „eine Unterstützungsleistung darf nur aufgrund eines schriftlichen, beim Fonds einzubringenden Antrages erbracht werden;“
@@ -38,14 +41,22 @@ Zitate (wörtlich, gekürzt):
 Annahmen (Lesarten, im Modell ausdrücklich):
 * **Fassungsstichtag (`fassungStichtag`):** Für einen Schaden vor dem 18. März 2025 ist das Ergebnis `offen`, weil § 1 und § 4
   in der früheren Fassung nicht gelesen sind.
+* **Tag des Schadens (`schadensTag`):** Lesart: der Tag, an dem der Schaden eingetreten ist. Der Text sagt nicht ausdrücklich, welcher
+  Tag die Fassung bestimmt.
+* **Schadensobjekt (`objekt`):** Der Wortlaut von § 4 Abs 1 erfasst Grund und Boden samt noch nicht eingebrachten Erzeugnissen,
+  Haustiere, Nutztiere und Fische. Eingebrachte Erzeugnisse, Gebäude, Zäune und sonstiges Vermögen fallen nicht darunter.
 * **Antragsfrist (§ 4 Abs 2 Z 2):** Die Frist steht in den Richtlinien, nicht im Gesetz. Ohne Richtlinien-Frist (`none`) ist die
-  Antragstellung `offen`. Lesart: der Tag der Kenntnis zählt nicht mit; das Fristende ist der Tag `n` nach der Kenntnis
-  (`Datum.plusTage`). Ob die Frist an einem Samstag, Sonntag oder Feiertag endet, sagt das Gesetz nicht; das Modell rechnet
-  das nicht.
+  Antragstellung `offen`. Lesart: der Tag der Kenntnis zählt nicht mit; die Frist endet am Tag `n` nach der Kenntnis
+  (`Datum.plusTage`). Ob ein Fristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt das Gesetz nicht.
+  Deshalb wird aus einem späteren Eingang allein kein `nein`, sondern `offen`.
+* **Feststellung (§ 4 Abs 2 Z 2, zweiter Teil):** Die Frage, ob eine taugliche Feststellung innerhalb der Frist möglich war, ist eine
+  Eingabe (`feststellbar`); `nein` schließt aus.
+* **Abs 3 weicht von Abs 1 und 2 ab:** Für andere ganzjährig geschonte Arten ist das Ergebnis `offen`, weil die Richtlinien allein
+  über die Ausnahmen entscheiden und deren Inhalt nicht im Gesetz steht.
 * **Schadensberechnung:** Der Schadensbetrag in Cent ist eine Eingabe. § 4 Abs 1 verweist auf die Grundsätze des § 75 Abs 1 bis 4
   des Kärntner Jagdgesetzes 2000 („sinngemäß anzuwenden“); diese Grundsätze sind hier nicht modelliert.
 * **Überschuss der Drittleistungen:** Übersteigt die Drittleistung den Schaden, sagt das Gesetz nicht, ob der Überschuss
-  auszugleichen ist. Das Modell gibt dann `offen` aus und keine Null.
+  auszugleichen ist. Das Modell gibt dann `offen` aus. Bei gleicher Höhe bleibt nach Abzug nichts (`hoechstens 0`).
 * **Richtlinien-Ausmaß (§ 5 Abs 2 Z 5):** Die Obergrenze der Richtlinien ist nicht modelliert; `hoechstens` ist deshalb eine
   Höchstgrenze vor dem Richtlinien-Ausmaß.
 
@@ -69,12 +80,13 @@ Keine.
 
 ## Befunde
 
-* Die Richtlinien (§ 5) binden den Fonds und haben „keine Außenwirkung“ (§ 5 Abs 1). Eine Antragsfrist der Richtlinien ist deshalb
-  kein Recht, das der Geschädigte allein aus dem Gesetz herleitet; das Modell nimmt sie als Eingabe (`fristgerecht`).
+* Die Richtlinien (§ 5) binden den Fonds und haben nach § 5 Abs 1 „keine Außenwirkung“. Die Richtlinien-Frist ist deshalb eine Eingabe
+  (`fristgerecht`), die der Geschädigte nicht allein aus dem Gesetz herleitet. Das Gesetz nennt die rechtzeitige Antragstellung selbst
+  als Voraussetzung (§ 4 Abs 2 Z 2).
 * Die Unterstützung ist kein Anspruch (§ 4 Abs 4). Das Modell kennt deshalb kein Ergebnis „Anspruch“, nur `hoechstens` als
   Höchstgrenze einer Leistung, die der Fonds erbringen darf.
-* Ein Ausschluss, der aus den Tatsachen feststeht (Ursache außerhalb des § 1, Vorsatz oder grobe Fahrlässigkeit, nicht gestellter
-  Antrag), geht vor einer offenen Wertung (`unterstuetzung`, Reihenfolge).
+* Ein Ausschluss, der aus den Tatsachen feststeht (Ursache außerhalb des § 1, Schadensobjekt außerhalb von § 4 Abs 1, Vorsatz oder
+  grobe Fahrlässigkeit, nicht gestellter Antrag), geht vor einer offenen Wertung (`unterstuetzung`, Reihenfolge).
 
 ## Nicht modelliert
 
@@ -101,12 +113,20 @@ inductive Ursache where
   | sonstige
   deriving DecidableEq, Repr
 
+/-- Geschädigtes Objekt (§ 4 Abs 1). `bodenTierFisch`: Grund und Boden samt noch nicht eingebrachten Erzeugnissen, Haustiere,
+    Nutztiere und Fische. `anderesVermoegen`: eingebrachte Erzeugnisse, Gebäude, Zäune und sonstiges Vermögen. -/
+inductive Objekt where
+  | bodenTierFisch
+  | anderesVermoegen
+  deriving DecidableEq, Repr
+
 /-- Ergebnis der Unterstützung nach diesem Gesetz. -/
 inductive Ergebnis where
-  /-- Ein Ausschlussgrund steht fest: keine Ursache nach § 1, Antrag nicht schriftlich oder nicht fristgerecht, Vorsatz oder grobe
-      Fahrlässigkeit, Kriterien der Richtlinien nicht erfüllt oder Finanzierung nicht gesichert. -/
+  /-- Ein Ausschlussgrund steht fest: keine Ursache nach § 1, ein Objekt außerhalb von § 4 Abs 1, Antrag nicht schriftlich, keine
+      taugliche Feststellung, Vorsatz oder grobe Fahrlässigkeit, Kriterien der Richtlinien nicht erfüllt oder Finanzierung nicht gesichert. -/
   | keineUnterstuetzung
-  /-- Nicht entschieden: eine Wertung ist offen, die Richtlinien fehlen oder die Fassung ist nicht geprüft. -/
+  /-- Nicht entschieden: eine Wertung ist offen, die Richtlinien fehlen, die Fassung ist nicht geprüft oder das Fristende
+      fällt auf einen Tag, dessen Verschiebung das Gesetz nicht regelt. -/
   | offen
   /-- Höchstens dieser Betrag in Cent: Schaden minus Drittleistungen. Das Richtlinien-Ausmaß ist nicht berücksichtigt. -/
   | hoechstens (cent : Nat)
@@ -116,12 +136,16 @@ inductive Ergebnis where
 structure Fall where
   /-- Ursache des Schadens (Tatsache). -/
   ursache : Ursache
-  /-- Tag der Schadensfeststellung (Tatsache). Maßgeblich für die Fassung seit 18. März 2025. -/
+  /-- Geschädigtes Objekt (Tatsache, § 4 Abs 1). -/
+  objekt : Objekt
+  /-- Tag des Schadens (Tatsache; Lesart, siehe Dateikopf). Maßgeblich für die Fassung seit 18. März 2025. -/
   schadensTag : Datum
   /-- Der Antrag ist schriftlich eingebracht (§ 4 Abs 2 Z 1). -/
   schriftlich : Wertung.Wertung
   /-- Der Antrag ist innerhalb der Frist der Richtlinien gestellt (§ 4 Abs 2 Z 2, siehe `fristgerecht`). -/
   fristgerecht : Wertung.Wertung
+  /-- `ja`: eine taugliche Feststellung war innerhalb der Frist möglich (§ 4 Abs 2 Z 2, zweiter Teil). -/
+  feststellbar : Wertung.Wertung
   /-- `ja`: der Geschädigte hat den Schaden vorsätzlich oder grob fahrlässig herbeigeführt (§ 4 Abs 2 Z 5, schließt aus). -/
   vorsatzOderGrobFahrlaessig : Wertung.Wertung
   /-- Die Kriterien der Richtlinien sind erfüllt (§ 4 Abs 2 Einleitung, § 5). -/
@@ -137,59 +161,67 @@ structure Fall where
 def fassungStichtag : Datum := ⟨2025, 3, 18⟩
 
 /-- Antragsfrist nach § 4 Abs 2 Z 2. Die Frist steht in den Richtlinien; `none`: nicht bekannt, also `offen`.
-    Lesart: der Tag der Kenntnis zählt nicht mit, das Fristende ist der Tag `n` nach der Kenntnis. -/
+    Lesart: der Tag der Kenntnis zählt nicht mit, das Fristende ist der Tag `n` nach der Kenntnis. Liegt der Eingang vor oder am
+    Fristende, `ja`. Liegt er danach, `offen`: ob das Fristende auf einen Werktag rückt, regelt das Gesetz nicht. -/
 def fristgerecht (kenntnis eingang : Datum) (richtlinienTage : Option Nat) : Wertung.Wertung :=
   match richtlinienTage with
   | none => .offen
-  | some n => if Datum.le eingang (kenntnis.plusTage n) then .ja else .nein
+  | some n => if Datum.le eingang (kenntnis.plusTage n) then .ja else .offen
 
 /-- Unterstützung nach § 1, § 4 Abs 1 bis 4. Reihenfolge: zuerst der Stichtag der Fassung, dann die Ausschlüsse, die aus den
-    Tatsachen feststehen (`nein`), dann die offenen Wertungen, zuletzt der Betrag. Schaden und Drittleistung: Drittleistung über dem
-    Schaden ist `offen`, weil das Gesetz dazu nichts sagt. -/
+    Tatsachen feststehen (`nein`), dann Abs 3 (Richtlinien), dann die offenen Wertungen, zuletzt der Betrag. -/
 def unterstuetzung (f : Fall) : Ergebnis :=
   if Datum.lt f.schadensTag fassungStichtag then .offen
   else if f.ursache = .sonstige then .keineUnterstuetzung
-  else if f.schriftlich = .nein ∨ f.fristgerecht = .nein ∨ f.vorsatzOderGrobFahrlaessig = .ja
+  else if f.objekt = .anderesVermoegen then .keineUnterstuetzung
+  else if f.ursache = .andereGeschonteArt then .offen
+  else if f.schriftlich = .nein ∨ f.fristgerecht = .nein ∨ f.feststellbar = .nein
+      ∨ f.vorsatzOderGrobFahrlaessig = .ja
       ∨ f.richtlinienKriterien = .nein ∨ f.finanzierungGesichert = .nein then .keineUnterstuetzung
-  else if f.ursache = .andereGeschonteArt ∨ f.schriftlich = .offen ∨ f.fristgerecht = .offen
+  else if f.schriftlich = .offen ∨ f.fristgerecht = .offen ∨ f.feststellbar = .offen
       ∨ f.vorsatzOderGrobFahrlaessig = .offen ∨ f.richtlinienKriterien = .offen
       ∨ f.finanzierungGesichert = .offen then .offen
   else if f.drittleistungCent ≤ f.schadenCent then .hoechstens (f.schadenCent - f.drittleistungCent)
   else .offen
 
-/-- Ausgewiesen (Ausschluss durch die Ursache): eine Ursache außerhalb des § 1 führt in der Fassung seit 2025 nie zu einer Leistung. -/
+/-- Ausgewiesen: Eine Ursache außerhalb des § 1 führt in der Fassung seit 2025 nie zu einer Leistung. -/
 theorem wsfg_sonstige_keine (f : Fall) (h : Datum.lt f.schadensTag fassungStichtag = false) (hu : f.ursache = .sonstige) :
     unterstuetzung f = .keineUnterstuetzung := by
   simp [unterstuetzung, h, hu]
 
-/-- Vorsatz oder grobe Fahrlässigkeit des Geschädigten schließt jede Unterstützung aus, sofern die Fassung gilt. Der Grund steht
-    fest, deshalb gilt das auch dann, wenn alle anderen Wertungen offen sind. -/
+/-- Für Boden, Tier und Fisch (§ 4 Abs 1) schließt Vorsatz oder grobe Fahrlässigkeit des Geschädigten die Unterstützung aus, wenn die
+    Ursache in § 1 liegt und die Fassung gilt, auch dann, wenn alle anderen Wertungen offen sind. -/
 theorem wsfg_vorsatz_schliesst_aus (f : Fall) (h : Datum.lt f.schadensTag fassungStichtag = false)
+    (hs : f.ursache ≠ .sonstige) (hu : f.ursache ≠ .andereGeschonteArt) (ho : f.objekt = .bodenTierFisch)
     (hv : f.vorsatzOderGrobFahrlaessig = .ja) : unterstuetzung f = .keineUnterstuetzung := by
   unfold unterstuetzung
-  simp [h, hv]
+  simp [h, hs, hu, ho, hv]
 
-/-- Ein Antrag, der nicht schriftlich gestellt ist, führt zu keiner Leistung (feststehend schlägt offen). -/
+/-- Für Boden, Tier und Fisch: ein Antrag, der nicht schriftlich gestellt ist, führt zu keiner Leistung (feststehend schlägt offen). -/
 theorem wsfg_nicht_schriftlich_keine (f : Fall) (h : Datum.lt f.schadensTag fassungStichtag = false)
-    (hs : f.ursache ≠ .sonstige) (hn : f.schriftlich = .nein) : unterstuetzung f = .keineUnterstuetzung := by
+    (hs : f.ursache ≠ .sonstige) (hu : f.ursache ≠ .andereGeschonteArt) (ho : f.objekt = .bodenTierFisch)
+    (hn : f.schriftlich = .nein) : unterstuetzung f = .keineUnterstuetzung := by
   unfold unterstuetzung
-  simp [h, hs, hn]
+  simp [h, hs, hu, ho, hn]
 
 /-- Beispielfall: ein Wolf hat Schafe gerissen (Schaden 1 000 Euro, Drittleistung 200 Euro), alle Wertungen sind erfüllt. -/
 def beispielFall : Fall :=
-  ⟨.wildartNachParagraf1, ⟨2026, 6, 1⟩, .ja, .ja, .nein, .ja, .ja, 100000, 20000⟩
+  ⟨.wildartNachParagraf1, .bodenTierFisch, ⟨2026, 6, 1⟩, .ja, .ja, .ja, .nein, .ja, .ja, 100000, 20000⟩
 
 example : unterstuetzung beispielFall = .hoechstens 80000 := by decide +kernel
 example : unterstuetzung { beispielFall with richtlinienKriterien := .offen } = .offen := by decide +kernel
 example : unterstuetzung { beispielFall with ursache := .sonstige } = .keineUnterstuetzung := by decide +kernel
+example : unterstuetzung { beispielFall with objekt := .anderesVermoegen } = .keineUnterstuetzung := by decide +kernel
+example : unterstuetzung { beispielFall with ursache := .andereGeschonteArt } = .offen := by decide +kernel
 example : unterstuetzung { beispielFall with vorsatzOderGrobFahrlaessig := .ja } = .keineUnterstuetzung := by decide +kernel
+example : unterstuetzung { beispielFall with feststellbar := .nein } = .keineUnterstuetzung := by decide +kernel
 example : unterstuetzung { beispielFall with schadensTag := ⟨2025, 3, 17⟩ } = .offen := by decide +kernel
 example : unterstuetzung { beispielFall with schadensTag := ⟨2025, 3, 18⟩ } = .hoechstens 80000 := by decide +kernel
 example : unterstuetzung { beispielFall with drittleistungCent := 200000 } = .offen := by decide +kernel
 example : unterstuetzung { beispielFall with drittleistungCent := 100000 } = .hoechstens 0 := by decide +kernel
 
 example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ (some 7) = .ja := by decide +kernel
-example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ (some 7) = .nein := by decide +kernel
+example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ (some 7) = .offen := by decide +kernel
 example : fristgerecht ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ none = .offen := by decide +kernel
 
 /-- Sitzung des Kuratoriums auf Verlangen: längstens drei Wochen (21 Tage) nach dem Einlangen des Verlangens (§ 8 Abs 1). -/
@@ -206,7 +238,7 @@ inductive Beschluss where
 
 /-- § 8 Abs 5: beschlussfähig, wenn der Vorsitz oder sein Stellvertreter und mindestens zwei weitere stimmberechtigte Mitglieder
     anwesend sind. Mehrheit der abgegebenen Stimmen; die Enthaltung ist in `nein` enthalten (als Ablehnung). Bei Gleichheit
-    entscheidet die Stimme des Vorsitzenden (`vorsitzJa`). -/
+    entscheidet die Stimme des Vorsitzenden (`vorsitzJa`). Der Umlaufbeschluss nach § 8 Abs 6 ist nicht modelliert. -/
 def beschluss (vorsitzAnwesend : Bool) (weitereAnwesend : Nat) (ja nein : Nat) (vorsitzJa : Bool) : Beschluss :=
   if vorsitzAnwesend && 2 ≤ weitereAnwesend then
     if nein < ja then .ja

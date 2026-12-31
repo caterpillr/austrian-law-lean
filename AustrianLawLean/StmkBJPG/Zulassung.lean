@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Steiermärkisches Berufsjägerprüfungsgesetz: Prüfungszulassung, Gebühr und Berufsbezeichnung
+# Steiermärkisches Berufsjägerprüfungsgesetz: Prüfungszulassung und Gebühr
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -21,13 +21,14 @@ Zitate (wörtlich, gekürzt):
 * **§ 2 Z 3:** „Zuverlässigkeit und“
 * **§ 2 Z 4:** „ordnungsgemäßer Abschluss der Berufsjägerausbildung entsprechend der von der Steirischen Landesjägerschaft erlassenen
   Berufsjäger Ausbildungsordnung.“
-* **§ 2 Schlussteil:** ‚gilt zu allen Punkten davor‘ (die Voraussetzungen gelten alle zugleich; die Markierung im Text stammt vom Werkzeug).
+* **§ 2 Schlussteil:** Die Aufzählung „folgende Voraussetzungen erfüllen:“ verlangt alle vier Punkte zugleich. Die Markierung im
+  RIS-Text (Schlussteil) ist kein Gesetzesinhalt und wird nicht zitiert.
 * **§ 3 Abs 1:** „Die Prüfung findet mindestens einmal jährlich vor der von der Landesregierung bestellten Prüfungskommission statt.“
 * **§ 5 Abs 2:** „Die Landesregierung wird ermächtigt, die Prüfungsgebühr bis zu einem Betrage von EUR 15,– festzusetzen.“
 
 Annahmen (Lesarten, im Modell ausdrücklich):
-* **Vollendung des 18. Lebensjahres (§ 2 Z 1):** Das Lebensjahr ist am 18. Geburtstag vollendet; für den 29. Februar gilt
-  `Datum.plusJahre` (28. Februar). Das ist eine Rechenregel, keine Frage des Wortlauts.
+* **Vollendung des 18. Lebensjahres (§ 2 Z 1):** Lesart: das Lebensjahr ist am 18. Geburtstag vollendet. Für einen am 29. Februar
+  Geborenen rechnet das Modell mit `Datum.plusJahre` (28. Februar). Der Wortlaut sagt dazu nichts; das ist eine Lesart.
 * **Maßgeblicher Tag:** Der Stichtag (`stichtag`) ist der Tag der Prüfungszulassung, an dem die Voraussetzungen gelten sollen.
   Der Wortlaut sagt nicht, ob der Antrag oder die Entscheidung maßgeblich ist; das Modell nimmt den Stichtag als Eingabe.
 * **Eignung, Zuverlässigkeit, Ausbildung (§ 2 Z 2 bis 4):** Die Wertungen sind Eingaben ohne Voreinstellung. Die Ausbildungsordnung
@@ -62,15 +63,15 @@ Keine.
 ## Nicht modelliert
 
 * § 1 Abs 2 (Bestätigung und Beeidigung als Jagdschutzorgan nach § 34 Steiermärkisches Jagdgesetz 1986): Verweis, nicht gelesen.
-* § 2 Z 4 (Berufsjäger-Ausbildungsordnung): nicht im RIS, die Ausbildungszeit ist eine Eingabe.
+* § 2 Z 4 (Berufsjäger-Ausbildungsordnung): nicht im RIS. Der Abschluss der Ausbildung ist eine Eingabe; `nein` ist möglich und im Beispiel benutzt.
 * § 3 Abs 2 (Zusammensetzung der Prüfungskommission) und § 4 (Prüfungsstoff): Organisation beziehungsweise Stoffliste ohne Rechtsfolge
   für den Prüfling, die Stoffliste ist kein Regelungsgehalt im Sinne der Ringe.
 * § 5 Abs 1 (schriftlicher und mündlicher Teil, öffentliche mündliche Prüfung) und § 6 Abs 1 (Prüfungsvorschriften durch Verordnung,
   nicht gelesen).
 * § 6 Abs 2 (Prüfungs- und Einreichungstermine in der „Grazer Zeitung Amtsblatt für die Steiermark“): Die Frist zwischen Einreichung
   und Prüfung steht nicht im Gesetz.
-* § 5a (Anerkennung ausländischer Qualifikationen nach dem Steiermärkischen Berufsregelungen-Gesetz, seit LGBl. Nr. 97/2020):
-  eigenes Gesetz, nicht gelesen.
+* § 5a Abs 2 und 3 (Anerkennung ausländischer Qualifikationen nach dem Steiermärkischen Berufsregelungen-Gesetz, seit LGBl. Nr. 97/2020):
+  eigenes Gesetz, nicht gelesen. Die Anerkennung auch von Ausbildungen aus anderen Bundesländern kann Z 4 berühren; das Modell nimmt Z 4 als Eingabe.
 * § 6a (Personenbezogene Bezeichnungen) und § 7 (Inkrafttreten der Novellen): ohne eigene Rechtsfolge.
 -/
 
