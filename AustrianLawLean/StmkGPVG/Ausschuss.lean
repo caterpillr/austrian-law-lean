@@ -21,6 +21,7 @@ import AustrianLawLean.StmkGPVG.Wahl
 @nicht-modelliert p15/abs6: Geschäftsordnung durch Verordnung
 @nicht-modelliert p16/abs2: Aufgaben der Personalvertreterversammlung; nur die Auflösung (Z 3) in `aufloesungBeschlossen`
 @nicht-modelliert p17/abs2: Wahl des Vorsitzenden
+Die Mindestzahl der Sitzungen (§ 15 Abs 1: viermal jährlich; § 16 Abs 1: einmal jährlich) ist nicht geprüft.
 @nicht-modelliert p19/abs2/satz1: Weiterausübung durch Beschluss; Eingabe `weiterausuebungBeschlossen`
 @nicht-modelliert p19/abs4: Ersatzmitglieder
 @nicht-modelliert p19/abs5: Entscheidung im Streitfall
@@ -149,7 +150,7 @@ def ausschlussMoeglich (unentschuldigtInFolge ja abgegeben anwesend mitglieder :
 /-- §§ 15 Abs 1 und 16 Abs 1: auf Verlangen „binnen drei Wochen“ bzw. „innerhalb von drei Wochen“ einzuberufen (Lesart: die Einberufung,
     nicht die Sitzung). Das Quorum prüft `sitzungAufVerlangen`. @key p15/abs1/satz3 @key p16/abs1 -/
 def einberufungNachVerlangen (verlangen einberufung : Datum) : Wertung :=
-  if Datum.lt verlangen inkraft then .offen
+  if Datum.lt verlangen inkraft ∨ Datum.lt einberufung verlangen = true then .offen
   else rechtzeitigMitOderOhneVerschiebung (verlangen.plusTage 21) einberufung
 
 /-- § 6 Abs 1: Wird eine Dienststelle mit mindestens fünf Bediensteten neu geschaffen und keine Verfügung nach § 5 Abs 2 getroffen, ist die
@@ -158,7 +159,7 @@ def einberufungNachVerlangen (verlangen einberufung : Datum) : Wertung :=
 def ausschreibungNeueDienststelle (bedienstete : Nat) (schaffung ausschreibung : Datum) (verfuegung : Wertung) : Option Wertung :=
   if bedienstete < 5 then none
   else some <|
-    if Datum.lt schaffung fassungSeit2014 then .offen
+    if Datum.lt schaffung fassungSeit2014 ∨ Datum.lt ausschreibung schaffung = true then .offen
     else Wertung.oder verfuegung (rechtzeitigMitOderOhneVerschiebung (schaffung.plusTage 84) ausschreibung)
 
 /-- § 16 Abs 1: Personalvertreterversammlung spätestens zwei Wochen vorher (in Gemeinden mit mehr als 2 000 Bediensteten), bei besonderer
@@ -166,8 +167,12 @@ def ausschreibungNeueDienststelle (bedienstete : Nat) (schaffung ausschreibung :
 def pvVersammlungEinberufung (sitzung einberufung : Datum) (dringlich : Wertung) : Wertung :=
   sitzungEinberufungRechtzeitig sitzung einberufung dringlich
 
-/-- § 16 Abs 3: Auflösung des Zentralausschusses: drei Viertel der gewählten Personalvertreter anwesend, zwei Drittel der abgegebenen Stimmen.
-    @key p16/abs3 -/
+/-- § 16 Abs 3 Satz 1: gewöhnlicher Beschluss der Personalvertreterversammlung: mindestens die Hälfte der gewählten Personalvertreter
+    anwesend, einfache Mehrheit der abgegebenen Stimmen. `none` bei unmöglichen Zahlen. @key p16/abs3/satz1 -/
+def pvBeschluss (ja abgegeben anwesend gewaehlt : Nat) : Option Bool := ausschussBeschluss ja abgegeben anwesend gewaehlt
+
+/-- § 16 Abs 3 Satz 2: Auflösung des Zentralausschusses: drei Viertel der gewählten Personalvertreter anwesend, zwei Drittel der
+    abgegebenen Stimmen. @key p16/abs3/satz2 -/
 def aufloesungBeschlossen (ja abgegeben anwesend gewaehlt : Nat) : Option Bool :=
   if gewaehlt = 0 ∨ gewaehlt < anwesend ∨ anwesend < abgegeben ∨ abgegeben < ja then none
   else some (decide (3 * gewaehlt ≤ 4 * anwesend ∧ 2 * abgegeben ≤ 3 * ja ∧ 0 < abgegeben))
@@ -175,7 +180,7 @@ def aufloesungBeschlossen (ja abgegeben anwesend gewaehlt : Nat) : Option Bool :
 /-- § 17 Abs 1: die erste Sitzung spätestens vier Wochen nach der Kundmachung des Wahlergebnisses. Fällt das Ende auf einen freien Tag,
     ist die Verschiebung offen. @key p17/abs1/satz1 -/
 def konstituierungRechtzeitig (kundmachung sitzung : Datum) : Wertung :=
-  if Datum.lt kundmachung inkraft then .offen
+  if Datum.lt kundmachung inkraft ∨ Datum.lt sitzung kundmachung = true then .offen
   else rechtzeitigMitOderOhneVerschiebung (kundmachung.plusTage 28) sitzung
 
 /-- § 17 Abs 1 letzter Satz: die Einberufung der konstituierenden Sitzung spätestens zwei Wochen vorher. @key p17/abs1/satz4 -/
@@ -289,7 +294,7 @@ def vorzeitigesEnde (g : Endegruende) : Wertung :=
     (für den Rest der Periode). Bei Auflassung der Dienststelle (Z 1) und bei Auflösung durch die Aufsicht (§ 46a) nennt der Text
     keine: ohne festgestellten Fall nach Z 2 bis 5 (`fallMitFrist`) ist es `offen`. @key p21/t1/satz2 -/
 def neuwahlAusschreibung (ende ausschreibung : Datum) (fallMitFrist : Wertung) : Wertung :=
-  if Datum.lt ende inkraft ∨ fallMitFrist ≠ .ja then .offen
+  if Datum.lt ende inkraft ∨ Datum.lt ausschreibung ende = true ∨ fallMitFrist ≠ .ja then .offen
   else rechtzeitigMitOderOhneVerschiebung (ende.plusTage 42) ausschreibung
 
 /-- § 22: das fünfte Jahr nach dem Wahltag (der Jahrestag). `none` für Wahltage vor dem 3. Juni 2014. @key p22/t1/satz1 -/
@@ -330,7 +335,8 @@ theorem stmkgpvg_beschluss_beispiele :
     ausschussBeschluss 2 3 3 6 = some true ∧ ausschussBeschluss 2 2 2 6 = some false ∧ ausschussBeschluss 2 4 4 6 = some false ∧
     ausschlussMoeglich 3 4 6 6 8 = some true ∧ ausschlussMoeglich 2 4 6 6 8 = some false ∧
     ausschlussMoeglich 3 3 6 6 8 = some false ∧ ausschussBeschluss 3 2 3 6 = none ∧
-    sitzungAufVerlangen 2 6 .ja = some .ja ∧ sitzungAufVerlangen 1 6 .ja = some .nein := by
+    sitzungAufVerlangen 2 6 .ja = some .ja ∧ sitzungAufVerlangen 1 6 .ja = some .nein ∧
+    pvBeschluss 2 3 3 6 = some true ∧ pvBeschluss 2 4 3 6 = none ∧ pvBeschluss 2 2 2 6 = some false := by
   decide
 
 /-- **Länger als drei Monate:** Abwesenheit ab 1. März 2027 bis 31. Mai sind genau drei Monate (`nein`), bis 1. Juni länger. Ab 30. November 2026
@@ -375,5 +381,18 @@ theorem stmkgpvg_ausschuss_fristen :
     sitzungEinberufungRechtzeitig ⟨2027, 5, 25⟩ ⟨2027, 5, 12⟩ .nein = .nein ∧
     pvVersammlungEinberufung ⟨2027, 5, 25⟩ ⟨2027, 5, 11⟩ .nein = .ja := by
   decide
+
+set_option maxRecDepth 100000 in
+/-- Beginn der gerechneten Fassungen: der erste Tag zählt, der Tag davor ist offen; Handeln am selben Tag ist möglich. -/
+theorem stmkgpvg_ausschuss_fristraender :
+    einberufungNachVerlangen ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
+    einberufungNachVerlangen ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧
+    konstituierungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
+    konstituierungRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧
+    ausschreibungNeueDienststelle 5 ⟨2014, 6, 2⟩ ⟨2014, 6, 3⟩ .nein = some .offen ∧
+    ausschreibungNeueDienststelle 5 ⟨2014, 6, 3⟩ ⟨2014, 6, 3⟩ .nein = some .ja ∧
+    neuwahlAusschreibung ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ .ja = .offen ∧
+    neuwahlAusschreibung ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ .ja = .ja := by
+  decide +kernel
 
 end AustrianLawLean.StmkGPVG.Ausschuss

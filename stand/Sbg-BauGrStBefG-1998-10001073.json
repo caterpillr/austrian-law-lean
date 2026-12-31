@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001073",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg BauGrStBefG 1998",

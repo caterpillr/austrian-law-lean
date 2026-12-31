@@ -10,7 +10,13 @@ Gesetzesnummer `10000392`. Keine Rechtsauskunft. Siehe README.
 Fassung: § 1 (`LBG40027468`), § 2 (`LBG40027469`), § 3 (`LBG40027470`), § 4 (`LBG12005311`), § 5 (`LBG40007684`), § 6 (`LBG12005313`),
 § 7 (`LBG40027471`), § 8 (`LBG40027472`); geltende Fassungen am 31. Dezember 2026 (RIS). Seit 19. Dezember 2024 gelten § 1, § 2, § 3, § 7
 und § 8 in dieser Fassung, § 4 seit 1. Jänner 1996, § 5 seit 1. Jänner 2007, § 6 seit 1. Jänner 1996 (das Gesetz selbst seit 1. Jänner 1996).
-Das Modell rechnet mit diesen Fassungen; ältere Fassungen (etwa § 2 Abs 2 und § 3 Abs 2 vor 2024) sind nicht modelliert.
+
+Für das Modell gelesene Vorfassungen (RIS, Abfrage am 31. Dezember 2026, jeweils zum genannten Stichtag): § 1 (`LBG12005308`, 1. Juni 2006;
+`LBG40007681`, 1. Jänner 2019; `LBG40021060`, 1. Jänner 2024), § 2 (`LBG12005309`, `LBG40007682`, `LBG40021061`), § 3 (`LBG12005310`,
+`LBG40009951`), § 5 (`LBG12005312`), § 7 (`LBG12005314`). Die Dauer (§ 2 Abs 1), die Folge der Verspätung (§ 2 Abs 3), die Sechsmonatsfrist
+(§ 3 Abs 2) und die Regel für Bescheide vor 1996 (§ 7 Abs 1) lauten in allen gelesenen Fassungen in der Sache gleich; § 2 Abs 2 unterscheidet
+sich in den Verweisen auf das Bewertungsgesetz. § 1 Abs 2 gibt es in der Fassung zum 1. Juni 2006 nicht; er nennt in den Fassungen zum
+1. Jänner 2019 und 1. Jänner 2024 keine Frist. Die 24 Monate und der Maßstab nach dem Wohnbauförderungsgesetz 2018 kamen mit LGBl. Nr. 99/2024.
 
 Zitate (wörtlich, RIS):
 
@@ -52,20 +58,23 @@ Keine erfasst.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 1996 (§ 8 Abs 1). Materialien (ErläutRV) sind nicht im RIS und nicht gelesen; der Ausschussbericht zur
-Fassung 2007 ist nicht gelesen. Auslegung aus den Materialien steht deshalb in diesem Modul nicht. Die in diesem Modell gerechnete Fassung ist die geltende RIS-Fassung. Die Änderungen des
-§ 1 Abs 2, § 2 Abs 2, § 3 Abs 2 und § 7 Abs 1 (Fassung LGBl. Nr. 99/2024, § 8 Abs 6) gelten laut RIS seit 19. Dezember 2024. Der
-Zeitraum davor ist nicht gelesen: Bescheide, die vor dem 19. Dezember 2024 ausgestellt wurden, gibt `befreitImJahr` als `offen`
-aus (`geltungsbeginn`). Die Frühjahrs-2020-Hemmung ist in `rechtzeitigBis` vereinfacht berücksichtigt (Lesart).
+Fassung 2007 ist nicht gelesen. Die Änderungen des § 1 Abs 2, § 2 Abs 2, § 3 Abs 2 und § 7 Abs 1 (Fassung LGBl. Nr. 99/2024, § 8 Abs 6)
+gelten laut RIS seit 19. Dezember 2024 (`fassung2024`). Ältere Bescheide rechnet `befreitImJahr`, weil die gerechneten Regeln vorher in der
+Sache gleich lauteten (siehe oben). Nur beim Weg nach § 1 Abs 2 wirkt die Fassung: Vor dem 19. Dezember 2024 gab es keine Antragsfrist,
+vor dem 1. Jänner 2007 keinen Weg ohne Förderzusage. Liegt die Baufreigabe vor dem 19. Dezember 2024 und der Antrag danach, ist eine
+Versäumung der 24 Monate `offen` (keine Übergangsbestimmung, Lesart). Die Frühjahrs-2020-Hemmung ist in `rechtzeitigBis` vereinfacht
+berücksichtigt (Lesart).
 
 ## Befunde
 
 * Der Wortlaut des § 4 Abs 2 nennt das Verhältnis „des Einheitswertes des gesamten Steuergegenstandes (Bodenwert und Gebäudewert) zum Einheitswert der
-  begünstigten Bauführung“, also gesamt zu begünstigt. Dieses Verhältnis ist mindestens 1 und, auf ganze Zahlen aufgerundet, ein Hundertsatz von mindestens 100. Als Kürzung ‚um den Hundertsatz‘ ergibt es keinen Sinn. Das Modell rechnet deshalb den Anteil der begünstigten Bauführung am
+  begünstigten Bauführung“, also gesamt zu begünstigt. Dieses Verhältnis ist mindestens 1 und, auf ganze Zahlen aufgerundet, ein Hundertsatz von mindestens 100. Ob dieses Verhältnis selbst die Kürzung ‚um den Hundertsatz‘ sein soll, sagt „maßgebend“ nicht; die Formel ist unvollständig. Das Modell rechnet deshalb den Anteil der begünstigten Bauführung am
   gesamten Steuergegenstand (siehe `hundertsatz`). Das ist eine Lesart; der Wortlaut ist für die Kürzung nicht eindeutig.
 
 ## Annahmen
 
-* Eingang heißt Einlangen bei der Gemeinde. Eine Postaufgabe vor dem Fristende (§ 108 Abs 4 BAO, nicht im Zwischenspeicher und nicht geprüft) ist nicht gerechnet.
+* Bei Postsendung zählt für die Sechsmonatsfrist der Tag der Aufgabe (§ 108 Abs 4 BAO: „Die Tage des Postenlaufes werden in die Frist nicht
+  eingerechnet.“, `NOR12043881`); `postAufgabe`. Für die Wirkung eines verspäteten Antrags (§ 2 Abs 3, „Einbringung“) zählt das Einlangen.
 * Die Frühjahrs-2020-Hemmung ist als Lesart übernommen; ob sie für Fristen der BAO gilt, ist nicht belegt.
 * Der Befreiungszeitraum von 15 Jahren sind 15 Kalenderjahre, beginnend mit dem Kalenderjahr, mit dem der Bescheid wirksam wird (§ 2 Abs 2),
   also das Beginnjahr bis einschließlich Beginnjahr + 14 (`letztesJahr`). Lesart.
@@ -73,7 +82,8 @@ aus (`geltungsbeginn`). Die Frühjahrs-2020-Hemmung ist in `rechtzeitigBis` vere
 * Die Sechsmonatsfrist des § 3 Abs 2 wird nach Monaten gezählt: der Tag der Ausstellung zählt nicht mit, das Ende ist der gleiche Tag des
   sechsten Monats danach (`Datum.plusMonate`, Klemmregel). Die Verschiebung eines Endes auf einen Werktag nach § 108 Abs 3 BAO gilt nach
   § 3 Abs 4 für das Verfahren. Liegt der Eingang zwischen dem rechnerischen und dem verschobenen Ende, ist die Rechtzeitigkeit `offen`
-  (`rechtzeitigBis`); die Entscheidung über diese Lesart liegt beim Leser.
+  (`rechtzeitigBis`); die Entscheidung über diese Lesart liegt beim Leser. Vor 2010 galt die Landesabgabenordnung (§ 3 Abs 4 in der
+  Vorfassung `LBG12005310`); deren Verschiebungsregel ist nicht gelesen, der Zwischenraum bleibt `offen`.
 * Die Frist von 24 Monaten des § 1 Abs 2 wird ebenso behandelt: Zählung nach Monaten, Verschiebung offen.
 * Erlöschen nach § 5: Das Jahr, in dem die Maßnahme wirksam wird, ist noch befreit (Lesart von „mit Ablauf des Kalenderjahres“);
   ab dem Folgejahr nicht mehr.
@@ -131,8 +141,10 @@ structure Fall where
   bescheidAusgestellt : Datum
   /-- Kalenderjahr, mit dem dieser Bescheid wirksam wird (§ 2 Abs 2). -/
   bescheidWirksamJahr : Nat
-  /-- Eingang des Antrags auf Grundsteuerbefreiung bei der Gemeinde (§ 3 Abs 2). -/
+  /-- Einlangen des Antrags auf Grundsteuerbefreiung bei der Gemeinde (§ 3 Abs 2). -/
   antragEingebracht : Datum
+  /-- § 108 Abs 4 BAO: Tag der Aufgabe bei der Post; `none`: nicht mit der Post geschickt. -/
+  postAufgabe : Option Datum
   /-- Entzug der Förderung (§ 5). -/
   entzug : Entzug
 
@@ -151,20 +163,29 @@ def rechtzeitigBis (von rechnerisch eingebracht : Datum) : Wertung :=
       | x => x)
   else r
 
+/-- Die Fassung LGBl. Nr. 99/2024 (§ 1 Abs 2 mit Antragsfrist) gilt seit dem 19. Dezember 2024 (§ 8 Abs 6). -/
+def fassung2024 : Datum := ⟨2024, 12, 19⟩
+
+/-- Den Weg ohne Förderzusage (§ 1 Abs 2) gibt es seit dem 1. Jänner 2007 (§ 8 Abs 3, LGBl. Nr. 21/2007). -/
+def abs2Seit : Datum := ⟨2007, 1, 1⟩
+
 /-- § 1 Abs 1 und 2: Liegt der Gegenstand der Befreiung vor (Neubau oder Aufbau mit Zusage oder Feststellung der Förderbarkeit)?
-    Beim Weg nach Abs 2 zählt auch die Frist von 24 Monaten ab Baufreigabe (`rechtzeitigBis`).
+    Beim Weg nach Abs 2 zählt seit dem 19. Dezember 2024 auch die Frist von 24 Monaten ab Baufreigabe (`rechtzeitigBis`); für Anträge davor
+    nannte Abs 2 keine Frist, vor 2007 gab es ihn nicht. Liegt die Baufreigabe vor dem 19. Dezember 2024 und der Antrag danach zu spät,
+    ist das `offen` (keine Übergangsbestimmung).
     @key p1/abs1
     @key p1/abs2 -/
 def gegenstand (f : Fall) : Wertung :=
   if f.neubauOderAufbau then
     match f.weg with
     | .zusage => ofBool f.zusicherung
-    | .feststellung => und f.foerderbar (rechtzeitigBis f.baufreigabe (f.baufreigabe.plusMonate 24) f.feststellungsAntrag)
+    | .feststellung =>
+      if Datum.lt f.feststellungsAntrag abs2Seit then .nein
+      else if Datum.lt f.feststellungsAntrag fassung2024 then f.foerderbar
+      else
+        let r := rechtzeitigBis f.baufreigabe (f.baufreigabe.plusMonate 24) f.feststellungsAntrag
+        und f.foerderbar (if Datum.lt f.baufreigabe fassung2024 ∧ r ≠ .ja then .offen else r)
   else .nein
-
-/-- Die geltende Fassung (§ 1 Abs 2, § 2 Abs 2, § 3 Abs 2, § 7 Abs 1; § 8 Abs 6) gilt seit dem 19. Dezember 2024. Bescheide davor
-    sind mit der geltenden Fassung nicht zu rechnen; das Modell gibt dafür `offen`. -/
-def geltungsbeginn : Datum := ⟨2024, 12, 19⟩
 
 /-- § 2 Abs 1: Der Befreiungszeitraum umfasst 15 Kalenderjahre ab dem Beginnjahr; `letztesJahr` ist das letzte (Lesart,
     siehe Annahmen).
@@ -178,6 +199,19 @@ def letztesJahr (beginn : Nat) : Nat := beginn + 14
     @key p7/abs1 -/
 def altbescheid (f : Fall) : Bool := decide (f.bescheidWirksamJahr < 1996)
 
+/-- § 108 Abs 4 BAO: Der für die Sechsmonatsfrist maßgebende Tag ist bei Postsendung die Aufgabe. `none`, wenn die Aufgabe nach dem
+    Einlangen läge (unmögliche Eingabe). -/
+def fristTag (f : Fall) : Option Datum :=
+  match f.postAufgabe with
+  | none => some f.antragEingebracht
+  | some a => if Datum.le a f.antragEingebracht then some a else none
+
+/-- Die Rechtzeitigkeit des Antrags nach § 3 Abs 2 (`offen` bei unmöglicher Eingabe). -/
+def antragRechtzeitig (f : Fall) : Wertung :=
+  match fristTag f with
+  | none => .offen
+  | some t => rechtzeitigBis f.bescheidAusgestellt (f.bescheidAusgestellt.plusMonate 6) t
+
 /-- § 2 Abs 2 und 3, § 3 Abs 2 und § 7 Abs 1: Wirkt die Befreiung im Jahr `j`? Ohne rechtzeitigen Antrag (§ 3 Abs 2) und bei
     Altbescheiden (§ 7 Abs 1) wirkt sie erst vom 1. Jänner nach der Einbringung an, für die restliche Dauer. Ist die Rechtzeitigkeit
     `offen`, ist es das auch für die Jahre von Beginn bis zu diesem 1. Jänner.
@@ -190,7 +224,7 @@ def wirksamImJahr (f : Fall) (j : Nat) : Wertung :=
   let spaet := f.antragEingebracht.jahr + 1
   if j < beginn ∨ letztesJahr beginn < j then .nein
   else if altbescheid f then (if spaet ≤ j then .ja else .nein)
-  else match rechtzeitigBis f.bescheidAusgestellt (f.bescheidAusgestellt.plusMonate 6) f.antragEingebracht with
+  else match antragRechtzeitig f with
     | .ja => .ja
     | .nein => if spaet ≤ j then .ja else .nein
     | .offen => if spaet ≤ j then .ja else .offen
@@ -205,8 +239,7 @@ def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
   let entzogen : Bool := match f.entzug with
     | .keiner => false
     | .wirksamIm e => decide (e < j)
-  let r := und (und (gegenstand f) (wirksamImJahr f j)) (ofBool (!entzogen))
-  if Datum.lt f.bescheidAusgestellt geltungsbeginn then .offen else r
+  und (und (gegenstand f) (wirksamImJahr f j)) (ofBool (!entzogen))
 
 /-- § 4 Abs 2: Der Hundertsatz der Kürzung des Jahresbetrags ist der Anteil der begünstigten Bauführung am gesamten
     Steuergegenstand, aufgerundet auf eine ganze Zahl (Lesart, siehe Befunde). Beträge in ganzen Cent. Unmögliche Eingaben
@@ -225,7 +258,7 @@ def beispielAntrag : Fall :=
   { neubauOderAufbau := true, weg := .zusage, zusicherung := true, foerderbar := .offen,
     baufreigabe := ⟨2024, 5, 4⟩, feststellungsAntrag := ⟨2024, 6, 1⟩,
     bescheidAusgestellt := ⟨2025, 3, 13⟩, bescheidWirksamJahr := 2025,
-    antragEingebracht := ⟨2025, 9, 13⟩, entzug := .keiner }
+    antragEingebracht := ⟨2025, 9, 13⟩, postAufgabe := none, entzug := .keiner }
 
 /-- Der Antrag am letzten Tag der Sechsmonatsfrist ist rechtzeitig (Befreiung ab 2025). -/
 theorem frist_letzter_tag_rechtzeitig : befreitImJahr beispielAntrag 2025 = .ja := by decide +kernel
@@ -287,12 +320,27 @@ def beispielAlt : Fall :=
 theorem altbescheid_spaet : wirksamImJahr beispielAlt 1996 = .nein ∧ wirksamImJahr beispielAlt 1997 = .ja := by
   decide +kernel
 
-/-- Ein Bescheid vor dem 19. Dezember 2024 ist nicht nach der geltenden Fassung zu rechnen: `offen`, nicht `nein`. -/
+/-- Ein älterer Bescheid (2010) wird gerechnet: rechtzeitiger Antrag: befreit von 2010 bis 2024, 2025 nicht mehr. Verspäteter Antrag
+    2011: erst ab 2012. -/
 def beispielAlt2010 : Fall :=
   { beispielAntrag with bescheidAusgestellt := ⟨2010, 3, 15⟩, bescheidWirksamJahr := 2010, antragEingebracht := ⟨2010, 9, 15⟩ }
 
-theorem bgld_vor_geltungsbeginn_offen : befreitImJahr beispielAlt2010 2010 = .offen ∧
-    befreitImJahr { beispielAlt2010 with antragEingebracht := ⟨2011, 9, 15⟩ } 2010 = .offen := by
+theorem bgld_alter_bescheid : befreitImJahr beispielAlt2010 2010 = .ja ∧ befreitImJahr beispielAlt2010 2024 = .ja ∧
+    befreitImJahr beispielAlt2010 2025 = .nein ∧
+    befreitImJahr { beispielAlt2010 with antragEingebracht := ⟨2011, 9, 15⟩ } 2011 = .nein ∧
+    befreitImJahr { beispielAlt2010 with antragEingebracht := ⟨2011, 9, 15⟩ } 2012 = .ja := by
+  decide +kernel
+
+/-- Der Altbescheid vor 1996 (§ 7 Abs 1) wird auch über `befreitImJahr` gerechnet. -/
+theorem altbescheid_befreit : befreitImJahr beispielAlt 1996 = .nein ∧ befreitImJahr beispielAlt 1997 = .ja := by
+  decide +kernel
+
+/-- **Die Aufgabe bei der Post wahrt die Frist:** Die Frist endet am 13. September 2025; der Brief geht am 13. auf und langt am 18. ein:
+    rechtzeitig. Ohne Post ist es zu spät. Aufgabe nach dem Einlangen ist unmöglich (`offen`). -/
+theorem postaufgabe_wahrt_frist :
+    befreitImJahr { beispielAntrag with antragEingebracht := ⟨2025, 9, 18⟩, postAufgabe := some ⟨2025, 9, 13⟩ } 2025 = .ja ∧
+    befreitImJahr { beispielAntrag with antragEingebracht := ⟨2025, 9, 18⟩ } 2025 = .nein ∧
+    befreitImJahr { beispielAntrag with postAufgabe := some ⟨2025, 9, 14⟩ } 2025 = .offen := by
   decide +kernel
 
 /-! ## Weg nach § 1 Abs 2 -/
@@ -302,6 +350,33 @@ def beispielFeststellung : Fall :=
   { beispielAntrag with weg := .feststellung, feststellungsAntrag := ⟨2026, 5, 4⟩ }
 
 theorem feststellung_offen : gegenstand beispielFeststellung = .offen := by
+  decide +kernel
+
+/-- § 1 Abs 2 nach der Fassung: Antrag 2006: den Weg gab es nicht. Antrag 2020: keine Frist, es entscheidet die Feststellung. Antrag 2025 mit
+    Baufreigabe im Dezember 2024 nach dem 19.: 24 Monate gelten. Baufreigabe 2022 und Antrag 2025 zu spät: `offen`. -/
+theorem abs2_fassungen :
+    gegenstand { beispielFeststellung with foerderbar := .ja, feststellungsAntrag := ⟨2006, 12, 31⟩ } = .nein ∧
+    gegenstand { beispielFeststellung with foerderbar := .ja, baufreigabe := ⟨2015, 1, 10⟩, feststellungsAntrag := ⟨2020, 6, 2⟩ } = .ja ∧
+    gegenstand { beispielFeststellung with foerderbar := .ja, baufreigabe := ⟨2024, 12, 19⟩, feststellungsAntrag := ⟨2026, 12, 18⟩ } = .ja ∧
+    gegenstand { beispielFeststellung with foerderbar := .ja, baufreigabe := ⟨2024, 12, 19⟩, feststellungsAntrag := ⟨2027, 3, 1⟩ } = .nein ∧
+    gegenstand { beispielFeststellung with foerderbar := .ja, baufreigabe := ⟨2022, 1, 10⟩, feststellungsAntrag := ⟨2025, 6, 2⟩ } = .offen := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Die Stichtage 1. Jänner 2007 und 19. Dezember 2024, die 24 Monate, die Aufgabe am Tag des Einlangens und der erste
+    1. Jänner nach einer offenen Frist. -/
+theorem bgld_stichtage :
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2022, 1, 1⟩, feststellungsAntrag := ⟨2006, 12, 31⟩ } = .nein ∧
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2022, 1, 1⟩, feststellungsAntrag := ⟨2007, 1, 1⟩ } = .ja ∧
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2022, 1, 1⟩, feststellungsAntrag := ⟨2024, 12, 18⟩ } = .ja ∧
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2022, 1, 1⟩, feststellungsAntrag := ⟨2024, 12, 19⟩ } = .offen ∧
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2025, 3, 3⟩, feststellungsAntrag := ⟨2027, 3, 3⟩ } = .ja ∧
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2025, 3, 3⟩, feststellungsAntrag := ⟨2027, 3, 4⟩ } = .nein ∧
+    gegenstand { beispielAntrag with weg := .feststellung, foerderbar := .ja, baufreigabe := ⟨2024, 12, 19⟩, feststellungsAntrag := ⟨2027, 3, 4⟩ } = .nein ∧
+    gegenstand { beispielAntrag with neubauOderAufbau := false } = .nein ∧
+    fristTag { beispielAntrag with postAufgabe := some ⟨2025, 9, 13⟩ } = some ⟨2025, 9, 13⟩ ∧
+    wirksamImJahr { beispielAntrag with antragEingebracht := ⟨2025, 9, 14⟩ } 2025 = .offen ∧
+    wirksamImJahr { beispielAntrag with antragEingebracht := ⟨2025, 9, 14⟩ } 2026 = .ja := by
   decide +kernel
 
 end AustrianLawLean.BgldGrStBG

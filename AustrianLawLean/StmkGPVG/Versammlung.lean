@@ -16,6 +16,7 @@ import AustrianLawLean.StmkGPVG.Wahl
 @nicht-modelliert p8/abs5: Vorsitz
 @nicht-modelliert p45/abs1/satz1: Recht, Einrichtungen zu errichten
 @nicht-modelliert p45/abs2: Einbehalt und Abfuhr durch den Dienstgeber
+Dass die Versammlung mindestens einmal jährlich einzuberufen ist (§ 8 Abs 1), ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -97,8 +98,15 @@ def verlangenGenuegt (verlangende gesamt : Nat) (grund : Wertung) : Option Wertu
 /-- § 8 Abs 3: „binnen drei Wochen“ einzuberufen (Lesart: die Einberufung, nicht die Sitzung). Fällt das Ende auf einen freien Tag, ist
     die Verschiebung offen. @key p8/abs3 -/
 def einberufungNachVerlangen (verlangen einberufung : Datum) : Wertung :=
-  if Datum.lt verlangen inkraft then .offen
+  if Datum.lt verlangen inkraft ∨ Datum.lt einberufung verlangen = true then .offen
   else rechtzeitigMitOderOhneVerschiebung (verlangen.plusTage 21) einberufung
+
+/-- § 8 Abs 8 Satz 3: Ist eine Versammlung zur Enthebung nicht beschlussfähig, ist „innerhalb einer Woche neuerlich“ eine Versammlung
+    einzuberufen (Lesart: die Einberufung, nicht die Sitzung). Eine Einberufung vor der Versammlung ist unmöglich (`offen`).
+    @key p8/abs8/satz3 -/
+def neuerlicheEinberufungRechtzeitig (versammlung einberufung : Datum) : Wertung :=
+  if Datum.lt versammlung inkraft ∨ Datum.lt einberufung versammlung = true then .offen
+  else rechtzeitigMitOderOhneVerschiebung (versammlung.plusTage 7) einberufung
 
 /-- Zu welchem Zeitpunkt die Versammlung beschließt: zum festgesetzten Beginn, eine halbe Stunde später, oder in der nach § 8 Abs 8 Satz 3
     neu einberufenen Versammlung zur Enthebung. -/
@@ -205,5 +213,23 @@ theorem stmkgpvg_einberufung_fristen :
     verlangenGenuegt 10 30 .ja = some .ja ∧ verlangenGenuegt 9 30 .ja = some .nein ∧ verlangenGenuegt 10 30 .nein = some .nein ∧
     einberufungRechtzeitig ⟨1994, 6, 17⟩ ⟨1994, 5, 1⟩ .nein = .offen := by
   decide
+
+set_option maxRecDepth 100000 in
+/-- Neuerliche Einberufung nach der Versammlung am Dienstag, 25. Mai 2027: bis 1. Juni rechtzeitig, am 2. nicht; vorher `offen`. -/
+theorem stmkgpvg_neuerliche_einberufung :
+    neuerlicheEinberufungRechtzeitig ⟨2027, 5, 25⟩ ⟨2027, 6, 1⟩ = .ja ∧
+    neuerlicheEinberufungRechtzeitig ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    neuerlicheEinberufungRechtzeitig ⟨2027, 5, 25⟩ ⟨2027, 5, 24⟩ = .offen ∧
+    neuerlicheEinberufungRechtzeitig ⟨1999, 5, 25⟩ ⟨1999, 5, 26⟩ = .offen := by
+  decide
+
+set_option maxRecDepth 100000 in
+/-- Ab dem 1. Jänner 2000 gerechnet; Handeln am selben Tag ist möglich. -/
+theorem stmkgpvg_versammlung_fristraender :
+    einberufungNachVerlangen ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
+    einberufungNachVerlangen ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧
+    neuerlicheEinberufungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
+    neuerlicheEinberufungRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja := by
+  decide +kernel
 
 end AustrianLawLean.StmkGPVG.Versammlung

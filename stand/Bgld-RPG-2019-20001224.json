@@ -480,6 +480,20 @@
         "AustrianLawLean/BgldRPG/Bebauungsplan.lean"
       ],
       "notiz": "Abs 2: Nichtigerklärung"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "44b",
+      "dokumentnummer": "LBG40027595",
+      "hash": "sha256:ac236652594c18f293b54764952dd58ddbb46c7c74024b4242805d19f1b86a08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/VereinfachtesVerfahren.lean"
+      ]
     }
   ]
 }

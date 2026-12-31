@@ -32,6 +32,10 @@ Seit 7. Jänner 2025. **§ 44 tritt mit 1. Jänner 2028 außer Kraft** (§ 59 Ab
 
 ## Befunde
 
+* **Verweisfehler (schon im Landesgesetzblatt LGBl. Nr. 108/2024):** § 44a Abs 6 nennt „Erinnerungen gemäß Abs. 4“ und „entsprechend Abs. 2
+  und 4“, Erinnerungen und Auflage stehen in Abs 3 (Abs 4 schließt die Umweltprüfung aus, Abs 2 regelt Anpassungen). § 44b Abs 4 (`LBG40027595`) nennt den
+  „Abgleich der digitalen Daten nach Abs. 4“, der Abgleich steht in Abs 3. Siehe `site/fehler/`.
+
 * **Zwei Ziffern ohne eigenen Anwendungsbereich:** § 44a Abs 1 Z 4 und Z 5 unterscheiden sich nur darin, dass Z 4 keine
   Beeinträchtigungen und Z 5 keine unzumutbaren verlangt. Was Z 4 erlaubt, erlaubt daher immer auch Z 5 (`z4_in_z5`); ebenso
   Z 7 und Z 8 bei den Verkehrsflächen (`z7_in_z8`).

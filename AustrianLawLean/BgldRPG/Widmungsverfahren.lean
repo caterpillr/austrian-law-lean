@@ -85,14 +85,14 @@ example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 12⟩ = so
 
 /-- § 42a Abs 1: Meldung fehlender Unterlagen binnen zwei Wochen nach der Vorlage (ebenso § 48a Abs 1). -/
 def maengelmeldungRechtzeitig (vorlage tag : Datum) : Option Wertung :=
-  if zaehlbarAb ab2025 vorlage then some ((endeMitOderOhne (vorlage.plusTage 14)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 vorlage && !Datum.lt tag vorlage then some ((endeMitOderOhne (vorlage.plusTage 14)).rechtzeitig tag.toTag) else none
 
 example : maengelmeldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
     ∧ maengelmeldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 
 /-- § 42a Abs 8 (ebenso § 48a Abs 7): Kundmachung binnen zwei Wochen nach der Genehmigung. -/
 def kundmachungRechtzeitig (genehmigt tag : Datum) : Option Wertung :=
-  if zaehlbarAb ab2025 genehmigt then some ((endeMitOderOhne (genehmigt.plusTage 14)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 genehmigt && !Datum.lt tag genehmigt then some ((endeMitOderOhne (genehmigt.plusTage 14)).rechtzeitig tag.toTag) else none
 
 example : kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
     ∧ kundmachungRechtzeitig ⟨2025, 1, 2⟩ ⟨2025, 1, 10⟩ = none := by decide +kernel
@@ -295,5 +295,16 @@ example : aenderung ab2025 .ja .nein .ja .nein .nein = some .darfNicht ∧ aende
     ∧ aenderung ab2025 .nein .ja .nein .nein .nein = some .muss ∧ aenderung ab2025 .nein .offen .ja .nein .nein = some .offen
     ∧ aenderung ab2025 .nein .nein .offen .nein .nein = some .offen
     ∧ aenderung ⟨2025, 1, 6⟩ .nein .ja .nein .nein .nein = none := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Ränder: der Tag der Vorlage und der Genehmigung zählt, davor keine Antwort; zwei Wochen. -/
+theorem widmungsverfahren_fristraender :
+    maengelmeldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    maengelmeldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+    maengelmeldungRechtzeitig ⟨2024, 12, 2⟩ ⟨2025, 1, 10⟩ = none ∧
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.BgldRPG.Widmungsverfahren

@@ -1,0 +1,12 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/VlbgGrStBG.lean",
+ "ab_wann": {
+  "eintrittEreignis": "Vollendung: Vollendungsmeldung, bei früherer Benützung oder Vermietung deren Beginn"
+ },
+ "zeilen": [
+  {
+   "summe": "ec342b3bdb",
+   "id": "grundsteuerAntrag"
+  }
+ ]
+}

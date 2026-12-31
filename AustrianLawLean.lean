@@ -579,6 +579,7 @@ import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
 import AustrianLawLean.Alltagsfristen.VermG
 import AustrianLawLean.Alltagsfristen.VfGG
+import AustrianLawLean.Alltagsfristen.VlbgGrStBG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VOEG
 import AustrianLawLean.Alltagsfristen.VwGG
@@ -5238,6 +5239,7 @@ import AustrianLawLean.Meldepflichten.SbgFischG
 import AustrianLawLean.Meldepflichten.SbgGSG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.SERG2027
+import AustrianLawLean.Meldepflichten.SlbgBautenGrStBG
 import AustrianLawLean.Meldepflichten.SlbgFiakerG
 import AustrianLawLean.Meldepflichten.SlbgTZG
 import AustrianLawLean.Meldepflichten.SlbgWettUG
@@ -6680,6 +6682,7 @@ import AustrianLawLean.StmkGPVG.Freistellung
 import AustrianLawLean.StmkGPVG.Mitwirkung
 import AustrianLawLean.StmkGPVG.Versammlung
 import AustrianLawLean.StmkGPVG.Wahl
+import AustrianLawLean.StmkGPVG.Wahlordnung
 import AustrianLawLean.StmkGPVG.Wahlverfahren
 import AustrianLawLean.StmkGrvG.Gesetz
 import AustrianLawLean.StmkGrvGDVO.Verordnung

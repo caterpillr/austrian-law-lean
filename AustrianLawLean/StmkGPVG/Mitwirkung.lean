@@ -129,7 +129,7 @@ def urlaubsplanRechtzeitig (festlegung mitteilung : Datum) (groessereGruppe : We
 /-- § 10 Abs 6 Schlussteil: der begründete Einspruch innerhalb von zwei Wochen ab der Mitteilung (Lesart). Ein rechtzeitiger, begründeter
     Einspruch ist dem zuständigen Organ vorzulegen. @key p10/abs6 -/
 def einspruchVorzulegen (mitteilung einspruch : Datum) (begruendet sofort : Wertung) : Wertung :=
-  if Datum.lt mitteilung inkraft then .offen
+  if Datum.lt mitteilung inkraft ∨ Datum.lt einspruch mitteilung = true then .offen
   else Wertung.und (Wertung.nicht sofort)
     (Wertung.und begruendet (rechtzeitigMitOderOhneVerschiebung (mitteilung.plusTage 14) einspruch))
 
@@ -149,7 +149,7 @@ structure Sitze where
   deriving DecidableEq, Repr
 
 /-- § 47 Abs 1 und 2: Die Kommission besteht in Gemeinden mit Dienststellenausschuss; bis 100 Dienstnehmer 3 und 2, bis 2 000 5 und 4,
-    darüber 9 und 8. `none` ohne Dienststellenausschuss. @key p47/abs1 @key p47/abs2/strich1 @key p47/abs2/strich2 @key p47/abs2/strich3 -/
+    darüber 9 und 8. `none` ohne Dienststellenausschuss. @key p47/abs1 @key p47/abs2/satz1 @key p47/abs2/strich1 @key p47/abs2/strich2 @key p47/abs2/strich3 -/
 def kommission (dienstnehmer : Nat) (ausschussBesteht : Bool) : Option Sitze :=
   if !ausschussBesteht then none
   else if dienstnehmer ≤ 100 then some ⟨3, 2⟩
@@ -168,7 +168,7 @@ def kommissionVerlangenGenuegt (dg dgGesamt dn dnGesamt : Nat) (grund : Wertung)
 
 /-- § 48 Abs 1 Satz 2: auf Verlangen innerhalb von zwei Wochen einzuberufen. @key p48/abs1/satz2 -/
 def kommissionEinberufungNachVerlangen (verlangen einberufung : Datum) : Wertung :=
-  if Datum.lt verlangen inkraft then .offen
+  if Datum.lt verlangen inkraft ∨ Datum.lt einberufung verlangen = true then .offen
   else rechtzeitigMitOderOhneVerschiebung (verlangen.plusTage 14) einberufung
 
 /-- § 50 Abs 1: beschlussfähig, wenn je mindestens die Hälfte beider Seiten anwesend ist. @key p50/abs1 -/
@@ -181,7 +181,7 @@ def kommissionBeschlussfaehig (dg dn : Nat) (s : Sitze) : Option Bool :=
     der Beginn der drei Monate (Eingabe, siehe Kopf), `beschluss` der Tag eines gültigen Beschlusses (`none`: keiner bis `heute`). Am
     letzten Tag läuft die Frist noch; bis zum verschobenen Tag `offen`. @key p50/abs2 @key p50/abs4 -/
 def dienstgeberEntscheidet (befassung heute : Datum) (beschluss : Option Datum) (ohneEinigung : Wertung) : Wertung :=
-  if Datum.lt befassung inkraft then .offen
+  if Datum.lt befassung inkraft ∨ Datum.lt heute befassung = true ∨ beschluss.any (Datum.lt · befassung) = true then .offen
   else
     let inFrist := fun t => rechtzeitigMitOderOhneVerschiebung (befassung.plusMonate 3) t
     let ablauf := match beschluss with
@@ -242,5 +242,16 @@ theorem stmkgpvg_kommission_fristen :
     dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 5, 3⟩) .nein = .nein ∧
     dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 30⟩) .ja = .ja := by
   decide
+
+set_option maxRecDepth 100000 in
+/-- Ab dem 1. Jänner 2000 gerechnet; Handeln am selben Tag ist möglich. -/
+theorem stmkgpvg_mitwirkung_fristraender :
+    einspruchVorzulegen ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ .ja .nein = .offen ∧
+    einspruchVorzulegen ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ .ja .nein = .ja ∧
+    kommissionEinberufungNachVerlangen ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
+    kommissionEinberufungNachVerlangen ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧
+    dienstgeberEntscheidet ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ none .nein = .offen ∧
+    dienstgeberEntscheidet ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ (some ⟨2000, 1, 1⟩) .nein = .nein := by
+  decide +kernel
 
 end AustrianLawLean.StmkGPVG.Mitwirkung

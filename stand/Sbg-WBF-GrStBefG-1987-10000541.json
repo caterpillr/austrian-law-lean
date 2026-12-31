@@ -1,0 +1,39 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000541",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg WBF-GrStBefG 1987",
+      "gesetzesnummer": "10000541",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12006130",
+      "hash": "sha256:4742e64ea662f12ea9ca4a349bd2a2ed0cfa0186b3688c3865fb874b504fe1d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "1998-01-01",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ],
+      "ausser_kraft": "1998-06-30"
+    },
+    {
+      "kurz": "Sbg WBF-GrStBefG 1987",
+      "gesetzesnummer": "10000541",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12006132",
+      "hash": "sha256:2891d2b57b80c26b5b6847eeb99b4a06be9c4c9bbb4f73acd8410cfef65188a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "1998-01-01",
+      "dateien": [
+        "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
+      ],
+      "ausser_kraft": "1998-06-30"
+    }
+  ]
+}

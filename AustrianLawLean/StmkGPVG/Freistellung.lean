@@ -67,48 +67,43 @@ def dienstfreiGestellt (n : Nat) : Nat :=
   else if n ≤ 3000 then 2
   else 3 + (n - 3001) / 3000
 
-/-- Was § 39 Abs 1 und 2 für eine beantragte Freistellung gibt. -/
+/-- Was § 39 Abs 1 und 2 für eine beantragte Freistellung geben, in Arbeitstagen. -/
 inductive Anspruch where
-  /-- Anspruch nach Abs 1. -/
-  | anspruch
-  /-- Über drei bis fünf Wochen: Der Dienstgeber kann ausdehnen (Abs 2). -/
-  | kannAusdehnen
-  /-- Nur ein Teil des Beantragten ist gedeckt: Anspruch auf die restlichen `tage` bis zu drei Wochen. -/
-  | teilweise (tage : Nat)
-  /-- Keine Freistellung nach § 39 in diesem Umfang. -/
-  | keine
-  /-- Nicht entschieden. -/
+  /-- `anspruch`: Tage, auf die ein Anspruch besteht (bis drei Wochen je Funktionsperiode). `ausdehnung`: die weiteren beantragten Tage
+      bis höchstens fünf Wochen. `darueber`: beantragte Tage, für die § 39 keine Freistellung gibt. `ausdehnbar`: ob der Dienstgeber die
+      `ausdehnung` nach Abs 2 gewähren kann. -/
+  | tage (anspruch ausdehnung darueber : Nat) (ausdehnbar : Wertung)
+  /-- Nicht entschieden (Eignung der Veranstaltung nach Abs 3 offen). -/
   | offen
   deriving DecidableEq, Repr
 
 /-- § 39 Abs 1, 2 und 5: `bisher` sind die in dieser Funktionsperiode schon genommenen Tage, bei dauernd Nachgerückten einschließlich der
     Tage, die der ausgeschiedene Personalvertreter genommen hat (Abs 5). `geeignet` ist die Wertung nach Abs 3, `ausnahmefall` die nach Abs 2.
-    `none` ohne Arbeitstage je Woche. @key p39/abs1 @key p39/abs2 @key p39/abs5 -/
+    `none` bei unmöglichen Zahlen (keine oder mehr als sieben Arbeitstage je Woche, mehr als fünf Wochen schon genommen).
+    @key p39/abs1 @key p39/abs2 @key p39/abs5 -/
 def bildungsfreistellung (tageJeWoche bisher beantragt : Nat) (geeignet ausnahmefall : Wertung) : Option Anspruch :=
-  if tageJeWoche = 0 ∨ 7 < tageJeWoche then none
+  if tageJeWoche = 0 ∨ 7 < tageJeWoche ∨ 5 * tageJeWoche < bisher then none
   else some <|
     match geeignet with
-    | .nein => .keine
-    | g =>
-      let rest : Anspruch := if bisher < 3 * tageJeWoche then .teilweise (3 * tageJeWoche - bisher) else .keine
-      if bisher + beantragt ≤ 3 * tageJeWoche then (match g with | .ja => .anspruch | _ => .offen)
-      else if bisher + beantragt ≤ 5 * tageJeWoche ∧ ausnahmefall ≠ .nein then
-        (match g, ausnahmefall with | .ja, .ja => .kannAusdehnen | _, _ => .offen)
-      else (match g with | .ja => rest | _ => .offen)
+    | .nein => .tage 0 0 beantragt .nein
+    | .offen => .offen
+    | .ja =>
+      let anspruch := min beantragt (3 * tageJeWoche - bisher)
+      let ausdehnung := min (beantragt - anspruch) (5 * tageJeWoche - bisher - anspruch)
+      .tage anspruch ausdehnung (beantragt - anspruch - ausdehnung) (if ausdehnung = 0 then .nein else ausnahmefall)
 
 /-- § 39 Abs 4: die Mitteilung mindestens vier Wochen vor Beginn des Zeitraums. @key p39/abs4/satz1 -/
 def mitteilungRechtzeitig (beginn mitteilung : Datum) : Wertung :=
   if Datum.lt beginn inkraft then .offen else spaetestensVor beginn mitteilung 28
 
-/-- **Über fünf Wochen wird der Antrag nie als Ganzes gewährt**, auch nicht im Ausnahmefall. -/
-theorem stmkgpvg_nie_ueber_fuenf_wochen (t b n : Nat) (g a : Wertung) (h : 5 * t < b + n) :
-    bildungsfreistellung t b n g a ≠ some .anspruch ∧ bildungsfreistellung t b n g a ≠ some .kannAusdehnen := by
-  have h3 : ¬(b + n ≤ 3 * t) := by omega
-  have h5 : ¬(b + n ≤ 5 * t) := by omega
-  unfold bildungsfreistellung
-  by_cases h0 : t = 0 ∨ 7 < t
-  · simp [h0]
-  · by_cases hr : b < 3 * t <;> cases g <;> simp [h0, h3, h5, hr]
+/-- **Über fünf Wochen geht es nie:** Anspruch und Ausdehnung zusammen überschreiten die fünf Wochen abzüglich des Verbrauchs nicht,
+    auch nicht im Ausnahmefall. -/
+theorem stmkgpvg_nie_ueber_fuenf_wochen (t b n x y z : Nat) (g a w : Wertung)
+    (h : bildungsfreistellung t b n g a = some (.tage x y z w)) : x + y ≤ 5 * t - b := by
+  unfold bildungsfreistellung at h
+  split at h
+  · exact absurd h (by simp)
+  · cases g <;> simp only [Option.some.injEq, Anspruch.tage.injEq, reduceCtorEq] at h <;> omega
 
 /-- Die Stufen: 150, 151, 700, 701, 3 000, 3 001, 6 000, 6 001. -/
 theorem stmkgpvg_dienstfrei_stufen :
@@ -116,13 +111,17 @@ theorem stmkgpvg_dienstfrei_stufen :
     dienstfreiGestellt 3000 = 2 ∧ dienstfreiGestellt 3001 = 3 ∧ dienstfreiGestellt 6000 = 3 ∧ dienstfreiGestellt 6001 = 4 := by
   decide
 
-/-- Bei Fünftagewoche: 15 Tage Anspruch, der 16. nur im Ausnahmefall, der 26. gar nicht; Nachgerückte erben den Verbrauch. -/
+/-- Bei Fünftagewoche und zehn verbrauchten Tagen: fünf Tage sind Anspruch; ein sechster ist Ausdehnung, die der Dienstgeber nur im
+    Ausnahmefall gewähren kann. Bei 16 beantragten sind es 5 Anspruch, 10 Ausdehnung, 1 darüber. Nachgerückte erben den Verbrauch. -/
 theorem stmkgpvg_bildung_grenzen :
-    bildungsfreistellung 5 10 5 .ja .nein = some .anspruch ∧ bildungsfreistellung 5 10 6 .ja .nein = some (.teilweise 5) ∧
-    bildungsfreistellung 5 10 6 .ja .ja = some .kannAusdehnen ∧ bildungsfreistellung 5 15 10 .ja .ja = some .kannAusdehnen ∧
-    bildungsfreistellung 5 15 11 .ja .ja = some .keine ∧
-    bildungsfreistellung 5 10 16 .ja .ja = some (.teilweise 5) ∧ bildungsfreistellung 5 0 5 .nein .ja = some .keine ∧
-    bildungsfreistellung 5 0 5 .offen .nein = some .offen ∧ bildungsfreistellung 0 0 1 .ja .ja = none := by
+    bildungsfreistellung 5 10 5 .ja .nein = some (.tage 5 0 0 .nein) ∧
+    bildungsfreistellung 5 10 6 .ja .nein = some (.tage 5 1 0 .nein) ∧
+    bildungsfreistellung 5 10 6 .ja .ja = some (.tage 5 1 0 .ja) ∧
+    bildungsfreistellung 5 10 16 .ja .offen = some (.tage 5 10 1 .offen) ∧
+    bildungsfreistellung 5 25 3 .ja .ja = some (.tage 0 0 3 .nein) ∧
+    bildungsfreistellung 5 0 5 .nein .ja = some (.tage 0 0 5 .nein) ∧
+    bildungsfreistellung 5 0 5 .offen .nein = some .offen ∧ bildungsfreistellung 0 0 1 .ja .ja = none ∧
+    bildungsfreistellung 8 0 1 .ja .ja = none ∧ bildungsfreistellung 5 26 1 .ja .ja = none := by
   decide
 
 set_option maxRecDepth 100000 in
@@ -130,5 +129,11 @@ set_option maxRecDepth 100000 in
 theorem stmkgpvg_mitteilung_frist :
     mitteilungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 4, 30⟩ = .ja ∧ mitteilungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 1⟩ = .nein := by
   decide
+
+set_option maxRecDepth 100000 in
+/-- Sieben Arbeitstage je Woche sind eine mögliche Eingabe. -/
+theorem stmkgpvg_bildung_sieben_tage :
+    bildungsfreistellung 7 0 1 .ja .nein = some (.tage 1 0 0 .nein) := by
+  decide +kernel
 
 end AustrianLawLean.StmkGPVG.Freistellung

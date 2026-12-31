@@ -82,7 +82,7 @@ def seit2025 {α : Type} (tag : Datum) (x : α) : Option α := if Datum.lt tag a
 /-- Ist die Auflage mindestens `wochen` Wochen lang (erster und letzter Tag eingeschlossen)? Gemeinsam für §§ 29, 42, 44, 44a
     und 48. -/
 def auflageLangGenug (wochen : Nat) (erster letzter : Datum) : Option Bool :=
-  if zaehlbarAb ab2025 erster then some (decide (7 * wochen + erster.toTag ≤ letzter.toTag + 1)) else none
+  if zaehlbarAb ab2025 erster && !Datum.lt letzter erster then some (decide (7 * wochen + erster.toTag ≤ letzter.toTag + 1)) else none
 
 /-- Vorgeschriebene Auflage in Wochen für den Entwurf des Entwicklungskonzepts (§ 29 Abs 2). -/
 def auflageWochen : Nat := 8
@@ -93,7 +93,7 @@ example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 26⟩ = so
 /-- Ist eine Erinnerung am `tag` innerhalb der Auflagefrist eingelangt (§§ 29 Abs 4, 42 Abs 4, 44 Abs 4, 44a Abs 3, 48 Abs 3)?
     Vor dem ersten Tag offen; endet die Auflage an einem freien Tag, ist der nächste Werktag offen. -/
 def erinnerungRechtzeitig (erster letzter tag : Datum) : Option Wertung :=
-  if zaehlbarAb ab2025 erster then
+  if zaehlbarAb ab2025 erster && !Datum.lt letzter erster then
     some (if Datum.lt tag erster then .offen else (endeMitOderOhne letzter).rechtzeitig tag.toTag)
   else none
 
@@ -195,7 +195,7 @@ example : versagungsfristGenuegt ab2025 56 = some true ∧ versagungsfristGenueg
 
 /-- § 29 Abs 12: Kundmachung binnen zwei Wochen nach dem Einlangen des genehmigten Konzepts. -/
 def kundmachungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
-  if zaehlbarAb ab2025 einlangen then some ((endeMitOderOhne (einlangen.plusTage 14)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 einlangen && !Datum.lt tag einlangen then some ((endeMitOderOhne (einlangen.plusTage 14)).rechtzeitig tag.toTag) else none
 
 example : kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
     ∧ kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein
@@ -248,5 +248,21 @@ example : fwpGesperrt ab2025 ⟨true, false, false, false⟩ ⟨.ja, .nein⟩ = 
     ∧ fwpGesperrt ab2025 ⟨false, false, false, false⟩ ⟨.nein, .nein⟩ = some .nein
     ∧ fwpGesperrt ab2025 ⟨false, true, false, false⟩ ⟨.offen, .ja⟩ = some .offen
     ∧ fwpGesperrt ⟨2021, 5, 5⟩ ⟨true, false, false, false⟩ ⟨.nein, .nein⟩ = none := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Ränder der Fristfunktionen: vor dem 7. Jänner 2025 und bei verkehrter Reihenfolge keine Antwort; der erste Tag zählt. -/
+theorem entwicklungskonzept_fristraender :
+    auflageLangGenug 8 ⟨2024, 12, 2⟩ ⟨2025, 3, 3⟩ = none ∧
+    auflageLangGenug 8 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+    auflageLangGenug 8 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some false ∧
+    erinnerungRechtzeitig ⟨2024, 12, 2⟩ ⟨2025, 3, 3⟩ ⟨2025, 2, 3⟩ = none ∧
+    erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = none ∧
+    erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ ⟨2026, 3, 1⟩ = some .offen ∧
+    erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ ⟨2026, 4, 28⟩ = some .nein ∧
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.BgldRPG.Entwicklungskonzept
