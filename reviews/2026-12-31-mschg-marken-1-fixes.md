@@ -91,3 +91,4 @@ Kein voller Bau, kein Gate, kein npm-Bau.
 * `alle.sh MSchG`: 69 Prüfungen ohne Fehler. `tools/stellen.py --streng`: kein Befund beim MSchG.
 * `tools/hinweise.py`: 0 Fehler (die Hinweise betreffen andere Module). `tools/vorpruefung.py --gegen origin/main`: drei Hinweise (`monatsFrist`, `markenrechtBesteht`, `loeschbarWegenBoesglaeubigkeit`), im ersten Bericht begründet.
 * `CORRECTIONS.md`: kein Eintrag, weil sich kein Ergebnis geändert hat, das schon auf `main` steht.
+* Nach der Durchsicht der Koordination wiederholt: `--wfail`-Bau von `Fragen/Marke`, beiden Übersichtsmodulen und den drei Importeuren grün; `alle.sh MSchG` 69 Prüfungen ohne Fehler; `vorpruefung.py` dieselben drei Hinweise.
