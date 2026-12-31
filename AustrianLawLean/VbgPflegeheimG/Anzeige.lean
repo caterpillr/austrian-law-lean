@@ -35,49 +35,58 @@ Annahmen (Lesarten):
 (2) Der Rahmen einer Verschiebung des Fristendes auf einen freien Tag ist im Text nicht geregelt. Das Modell rechnet ohne Verschiebung
     (`Regel.keine`) und nach § 33 Abs 2 AVG (`Regel.avg33`); wo beide auseinandergehen, ist das Ende `offen`
     (`untersagungsEndeOffen`). Die Fristenlehre ist Lesart, nicht Gesetz.
-(3) Die Frist ist eine Frist für die Behörde, nach der sie nicht mehr untersagen kann (`untersagungNoch`). Dass sie danach die
-    Errichtung oder den Betrieb ausdrücklich erlaubt, sagt der Text nicht; das Modell gibt dafür `offen` aus, nie `ja`.
+(3) Die Frist wird als Grenze der Untersagungsbefugnis gelesen: Nach Ablauf kann die Behörde nicht mehr untersagen
+    (`untersagungNoch`). Dafür spricht Satz 2: „bereits vor Ablauf dieser Frist“ setzt voraus, dass nach Ablauf ohne Untersagung
+    begonnen werden darf. Angeordnet ist weder das eine noch das andere. Die Gegenlesart (Ordnungsfrist, spätere Untersagung
+    möglich) gibt nach Ablauf `offen` (`untersagungNochGegenlesart`, `untersagung_lesarten_verschieden`). Für den Beginn gibt
+    das Modell nach Ablauf trotzdem `offen`, nie `ja`, weil der Text ihn nicht ausdrücklich erlaubt.
 (4) Eine Erklärung nach Satz 2 ist die einzige Form, in der der Beginn vor Fristablauf erlaubt ist. Ohne sie und vor Ablauf
     gibt `baubeginn` `nein`, weil der Text den vorzeitigen Beginn nur mit der Erklärung erlaubt (notwendige Bedingung).
-(5) Eine Untersagung, die vor dem Prüftag ergangen ist, ist eine Tatsache (`untersagt : Bool`, Pflichtangabe, keine Voreinstellung; eine Untersagung nach Fristablauf ist nicht vorgesehen und wird als `nein` gelesen, Annahme 3).
-    Ob eine Erklärung und eine Untersagung zusammen wirken, sagt der Text nicht; dann ist das Ergebnis `offen`.
-(6) `wesentlich` in § 16 Abs 4 (Änderung der Betriebsrichtlinien) ist eine Wertung, Voreinstellung nur `offen`.
+(5) Eine Untersagung ist eine Tatsache (`untersagt : Bool`, Pflichtangabe). Liegt sie vor, gibt `baubeginn` ohne Erklärung `nein`,
+    gleich wann sie erging; ob eine nach Fristablauf ergangene Untersagung wirkt, prüft das Modell nicht. Ob eine Erklärung und
+    eine Untersagung zusammen wirken, sagt der Text nicht; dann ist das Ergebnis `offen`.
+(6) `wesentlich` (§ 16 Abs 4, Änderung der Betriebsrichtlinien) und `bloß geringfügig` (§ 15 Abs 4, § 16 Abs 4, Zu- und Umbauten)
+    sind Wertungen.
+(7) Vorausgesetzt ist ein Pflegeheim im Sinn des § 2 Abs 1 (entgeltlich geführte stationäre Einrichtung für pflegebedürftige ältere
+    Menschen, auch Tages- oder Nachtbetreuung; nicht die stationären Hospize, die nach dem 7. Abschnitt des Spitalgesetzes in Form
+    eines Pflegeheimes betrieben werden). Für andere Einrichtungen gelten die Funktionen nicht.
 
 ## Geltungsbeginn
 
-COVID-19: Eine Frist, die zwischen dem 22. März und dem 30. April 2020 läuft, kann nach den COVID-19-Vorschriften gehemmt oder verlängert sein. Das Modul rechnet die Hemmung nicht; die Funktionen gelten für Anzeigen nach 2020 und sagen für frühere Zeiten nichts (offen).
-
-Die Funktionen sind für Anzeigen nach dem 1. Jänner 2018 (Fassung LGBl. Nr. 78/2017 in Kraft ab 1. Jänner 2018, § 20 Abs 1).
-Für Anzeigen vor dem 1. Jänner 2018 ist der Text der Vorfassungen nicht gelesen; die Funktionen rechnen dort nach der heutigen Fassung und ihre Ergebnisse gelten für jene Fälle nicht. Die Übergangsbestimmung des § 19 Abs 2
-ist mit der Frist seit dem Inkrafttreten des Gesetzes gerechnet; das Inkrafttreten (§ 21 nicht im RIS-Text) ist als Eingabe
-übernommen (`uebergangsfristEnde`).
+Die §§ 15 und 16 gelten in dieser Fassung seit dem 1. Jänner 2018 (LGBl. Nr. 78/2017, § 20 Abs 1); am 1. Jänner 2018 anhängige
+Anzeigeverfahren führt die Bezirkshauptmannschaft zu Ende (§ 20 Abs 2). Die Funktionen rechnen für jedes Datum ab 2000 nach der
+heutigen Fassung und sind nur für Anzeigen ab dem 1. Jänner 2018 gedacht. COVID-19: Für Fristen zwischen dem 22. März und dem
+30. April 2020 sind die Fristenregeln des Jahres 2020 nicht berücksichtigt, ebenso wenig Sonderbestimmungen des Gesetzes zu
+COVID-19 (nicht gelesen). Die Frist des § 19 Abs 2 läuft nach der Lesart ab dem Inkrafttreten des Gesetzes; das Datum ist eine
+Eingabe (`uebergangsfristEnde`).
 
 ## Rechtsprechung
 
-Rechtsprechung zu § 15, § 16 und § 19 Vlbg. PHG nicht abgefragt.
+Die Suche nach „Pflegeheimgesetz“ beim LVwG, VwGH und VfGH (31. Dezember 2026) ergab keinen Treffer.
 
 ## Befunde
 
 * **Die Untersagung ist nur innerhalb der zwei Monate möglich (Lesart, Annahme 3).** `untersagungNoch` gibt `ja` bis zum Ende der
-  Frist (`untersagung_innerhalb_ja`), danach `nein` (`untersagung_nach_ablauf_nein`); die Befristung der Untersagung ist eine
-  Lesart des Wortlauts.
+  Frist (`untersagung_innerhalb_ja`), danach `nein` (`untersagung_nach_ablauf_nein`); liest man die Frist als Ordnungsfrist, ist es
+  danach offen (`untersagung_lesarten_verschieden`).
 * **Vor Fristablauf ist der Beginn ohne Erklärung nicht erlaubt (`baubeginn_vor_ablauf_nein`), mit Erklärung ab ihrem Tag erlaubt
   (`baubeginn_erklaerung_ab_tag`).**
 * **Nach Ablauf ohne Untersagung ist der Beginn `offen` (`baubeginn_nach_ablauf_offen`)**, nicht `ja`: der Text erlaubt ihn danach
   nicht ausdrücklich (Annahme 3).
-* **Verpachtung löst nur die Anzeige nach § 16 aus, nicht nach § 15 (`verpachtung_nur_betrieb`).** § 15 Abs 4 nennt Zu- und Umbauten,
-  § 16 Abs 4 zusätzlich Verpachtung und Übertragung; ein Verpachten ist keine Errichtung.
-* **Zu- und Umbauten lösen beide Anzeigen aus, aber nur, wenn sie nicht bloß geringfügig sind (`zubau_geringfuegig`).** Das ist
-  eine Tatfrage; `nichtGeringfuegig` ist eine Pflichteingabe (kein unbestimmter Rechtsbegriff im Modell; die Auslegung von „bloß geringfügig“ ist offen).
-* **Die Änderung der Betriebsrichtlinien ist bei einem bestehenden Heim nur anzeigepflichtig, wenn sie wesentlich ist
-  (`richtlinien_wesentlich_offen`).** Solange die Wesentlichkeit offen ist, ist die Pflicht offen.
-* **Die Frist des § 19 Abs 2 (sechs Monate ab Inkrafttreten) rechnet das Modell ab dem frühesten RIS-Datum (17. April 2002, Ende 17. Oktober 2002)
-  (`uebergang_2002`); die Kundmachung ist nicht gelesen, das Inkrafttreten bleibt Eingabe.**
+* **Verpachtung löst nur die Anzeige nach § 16 aus, nicht nach § 15** (ausgewiesen, `verpachtung_nur_betrieb`). § 16 Abs 4 nennt die
+  Verpachtung, § 15 Abs 4 nur Zu- und Umbauten. Wer die Anzeige einbringt, sagt Abs 4 nicht; § 18 Abs 1 lit b bestraft, wer ohne das
+  erforderliche Verfahren verpachtet oder überträgt.
+* **Zu- und Umbauten lösen beide Anzeigen aus, außer sie sind bloß geringfügig** (ausgewiesen, `zubau_geringfuegig`). Ob sie es
+  sind, ist eine Wertung; offen bleibt offen.
+* **Die Änderung der Betriebsrichtlinien ist bei einem bestehenden Heim nur anzeigepflichtig, wenn sie wesentlich ist**
+  (ausgewiesen, `richtlinien_wesentlich_offen`). Solange die Wesentlichkeit offen ist, ist die Pflicht offen.
+* **Frist des § 19 Abs 2** (ausgewiesen, `uebergang_2002`): Nimmt man als Inkrafttreten den 17. April 2002 (Geltungsdatum des
+  § 0 im RIS, `LVB40005801`; die Kundmachung ist nicht gelesen), endet die Rechnung am 17. Oktober 2002.
   § 19 Abs 3 (Weiterbetrieb im Umfang, der nach Abs 2 nachgewiesen wurde) hängt an dieser Nachweispflicht und ist nicht modelliert.
 
 ## Nicht modelliert
 
-* § 15 Abs 1 und 2 sowie § 16 Abs 1 und 2: die Unterlagen (Finanzierungskonzept, Lageplan, Betriebsrichtlinien, Leistungskatalog,
+* § 15 Abs 2 und § 16 Abs 2: die Unterlagen (Finanzierungskonzept, Lageplan, Betriebsrichtlinien, Leistungskatalog,
   ärztliche Beratung, Baubewilligung). Ob die Unterlagen Gewähr bieten (§ 15 Abs 3, § 16 Abs 3 Satz 1), ist eine Wertung und nicht
   modelliert: sie geht als Eingabe `untersagt` in die Funktionen ein.
 * § 16 Abs 2 lit b und c (Verantwortung, ärztliche Beratung): Wertung ohne Rechtsfolge außerhalb der Untersagung.
@@ -85,13 +94,11 @@ Rechtsprechung zu § 15, § 16 und § 19 Vlbg. PHG nicht abgefragt.
   § 18 (Strafen, Geldstrafen bis 10 000 und 2 000 Euro): nicht Gegenstand dieses Moduls.
 * § 19 Abs 1 (Außerkrafttreten spitalsrechtlicher Bewilligungen), Abs 3 (Weiterbetrieb im nachgewiesenen Umfang), Abs 4 (Anzeige der
   erweiterten Nutzung, sechs Monate ab der Novelle LGBl. Nr. 26/2012), Abs 5 (Pflegeleitung), Abs 6 (§ 14 nicht für Bestände):
-  Abs 4 und 2 werden nicht gerechnet; nur die Frist des Abs 2 ist modelliert.
+  Abs 4 wird nicht gerechnet; von Abs 2 ist nur die Frist modelliert.
 * Die Fristen nach § 20 und § 22 (Inkrafttretensbestimmungen zu den Novellen 2017 und 2020) und § 21 (im RIS nicht in Kraft).
-* Rechtsprechung: nicht abgefragt.
-
 -/
 
--- Modultabelle: § 15 Abs 3 und 4, § 16 Abs 3 und 4, § 19 Abs 2 Vlbg. PHG (Landesrecht Vorarlberg) | `untersagung_innerhalb_ja`, `baubeginn_vor_ablauf_nein`, `verpachtung_nur_betrieb`, `richtlinien_wesentlich_offen`, `uebergang_2002`
+-- Modultabelle: § 15 Abs 3 und 4, § 16 Abs 3 und 4, § 19 Abs 2 Vlbg. PHG (Landesrecht Vorarlberg) | `untersagung_wochenende_offen`, `baubeginn_erklaerung_ab_tag`, `baubeginn_vor_ablauf_nein`, `baubeginn_nach_ablauf_offen`
 
 namespace AustrianLawLean.VbgPflegeheimG.Anzeige
 
@@ -116,6 +123,16 @@ def untersagungsEndeOffen (vollstaendig : Datum) : Ende :=
     Frist liegt; `nein`, wenn die Frist sicher abgelaufen ist (Annahme 3); sonst `offen`. -/
 def untersagungNoch (e : Ende) (tag : Nat) : Wertung :=
   if tag ≤ e.frueh then .ja else if e.spaet < tag then .nein else .offen
+
+/-- Gegenlesart zu Annahme 3 (Ordnungsfrist): Nach Ablauf ist eine Untersagung nicht sicher ausgeschlossen (`offen`). -/
+def untersagungNochGegenlesart (e : Ende) (tag : Nat) : Wertung :=
+  if tag ≤ e.frueh then .ja else .offen
+
+/-- **Die Lesarten unterscheiden sich nach Ablauf:** Frist ab 31. März 2027, geprüft am 1. Juni 2027. -/
+theorem untersagung_lesarten_verschieden :
+    untersagungNoch (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 6, 1⟩ : Datum).toTag = .nein ∧
+      untersagungNochGegenlesart (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 6, 1⟩ : Datum).toTag = .offen := by
+  decide +kernel
 
 /-- **Innerhalb der Frist:** Bei vollständiger Anzeige am 31. März 2027 (Frist bis 31. Mai 2027) ist eine Untersagung am 1. Mai 2027
     und am 31. Mai 2027 noch möglich (ohne Verschiebung und nach § 33 Abs 2 AVG). -/
@@ -166,9 +183,11 @@ theorem baubeginn_vor_ablauf_nein :
     baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 4, 1⟩ : Datum).toTag = .nein := by
   decide +kernel
 
-/-- **Nach Ablauf ohne Untersagung:** Am 1. Juni 2027 ist der Beginn offen (Annahme 3), nicht erlaubt. -/
+/-- **Nach Ablauf ohne Untersagung:** Am 31. Mai 2027, dem letzten Tag der Frist, ist der Beginn ohne Erklärung noch nicht erlaubt;
+    am 1. Juni 2027 ist er offen (Annahme 3), nicht erlaubt. -/
 theorem baubeginn_nach_ablauf_offen :
-    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 6, 1⟩ : Datum).toTag = .offen := by
+    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 5, 31⟩ : Datum).toTag = .nein ∧
+      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 6, 1⟩ : Datum).toTag = .offen := by
   decide +kernel
 
 /-- **Untersagung ohne Erklärung:** Ist die Anzeige untersagt, ist der Beginn am 1. April 2027 ausgeschlossen (`nein`); mit einer
@@ -186,8 +205,8 @@ inductive Anlass where
   | errichtung
   /-- Betriebsaufnahme durch den Träger (§ 16 Abs 1). -/
   | betriebsaufnahme
-  /-- Zu- oder Umbau; `nichtGeringfuegig` ist eine Tatfrage (§ 15 Abs 4, § 16 Abs 4). -/
-  | zuUmbau (nichtGeringfuegig : Bool)
+  /-- Zu- oder Umbau; ob er „bloß geringfügig“ ist, ist eine Wertung (§ 15 Abs 4, § 16 Abs 4). -/
+  | zuUmbau (geringfuegig : Wertung)
   /-- Verpachtung oder sonstige Übertragung an einen anderen Rechtsträger (§ 16 Abs 4). -/
   | verpachtung
   /-- Änderung der Betriebsrichtlinien eines bestehenden Pflegeheimes; die Wesentlichkeit ist eine Wertung (§ 16 Abs 4). -/
@@ -198,43 +217,51 @@ inductive Anlass where
 def pflichtZu15 : Anlass → Wertung
   | .errichtung => .ja
   | .betriebsaufnahme => .nein
-  | .zuUmbau b => if b then .ja else .nein
+  | .zuUmbau .ja => .nein
+  | .zuUmbau .nein => .ja
+  | .zuUmbau .offen => .offen
   | .verpachtung => .nein
   | .richtlinien _ => .nein
 
 /-- Anzeige nach § 16 (Betriebsaufnahme): Abs 1 für den Betrieb und Abs 4 für Zu- und Umbauten, Verpachtung und wesentliche Änderungen
-    der Betriebsrichtlinien. Die Errichtung allein löst sie nicht aus. -/
+    der Betriebsrichtlinien. Die Errichtung allein löst sie nicht aus. Wer die Anzeige einbringt, ist nicht Teil der Funktion
+    (Abs 4 nennt nur den Anlass). -/
 def pflichtZu16 : Anlass → Wertung
   | .errichtung => .nein
   | .betriebsaufnahme => .ja
-  | .zuUmbau b => if b then .ja else .nein
+  | .zuUmbau .ja => .nein
+  | .zuUmbau .nein => .ja
+  | .zuUmbau .offen => .offen
   | .verpachtung => .ja
   | .richtlinien w => w
 
-/-- **Verpachtung:** Ein Verpachten löst nur die Anzeige nach § 16 aus, nicht die nach § 15. -/
+/-- **Verpachtung** (ausgewiesen, entfaltet die Definition): Ein Verpachten löst nur die Anzeige nach § 16 aus, nicht die nach § 15. -/
 theorem verpachtung_nur_betrieb :
     pflichtZu15 .verpachtung = .nein ∧ pflichtZu16 .verpachtung = .ja := by
   decide
 
-/-- **Zubau:** Ein geringfügiger Zubau ist nicht anzuzeigen, ein nicht geringfügiger nach § 15 und § 16 gleichermaßen. -/
+/-- **Zubau** (ausgewiesen, entfaltet die Definition): Ein geringfügiger Zubau ist nicht anzuzeigen, ein nicht geringfügiger nach
+    § 15 und § 16 gleichermaßen; ist die Geringfügigkeit offen, ist die Pflicht offen. -/
 theorem zubau_geringfuegig :
-    pflichtZu15 (.zuUmbau false) = .nein ∧ pflichtZu15 (.zuUmbau true) = .ja ∧
-      pflichtZu16 (.zuUmbau false) = .nein ∧ pflichtZu16 (.zuUmbau true) = .ja := by
+    pflichtZu15 (.zuUmbau .ja) = .nein ∧ pflichtZu15 (.zuUmbau .nein) = .ja ∧ pflichtZu15 (.zuUmbau .offen) = .offen ∧
+      pflichtZu16 (.zuUmbau .ja) = .nein ∧ pflichtZu16 (.zuUmbau .nein) = .ja ∧ pflichtZu16 (.zuUmbau .offen) = .offen := by
   decide
 
-/-- **Wesentlichkeit offen:** Ob eine Änderung der Betriebsrichtlinien wesentlich ist, sagt der Text nicht; das bleibt `offen`. -/
+/-- **Wesentlichkeit offen** (ausgewiesen, entfaltet die Definition): Ob eine Änderung der Betriebsrichtlinien wesentlich ist, sagt der Text nicht; das bleibt `offen`. -/
 theorem richtlinien_wesentlich_offen :
     pflichtZu16 (.richtlinien .offen) = .offen ∧ pflichtZu16 (.richtlinien .ja) = .ja ∧ pflichtZu16 (.richtlinien .nein) = .nein := by
   decide
 
 /-! ## Übergangsbestimmung (§ 19 Abs 2) -/
 
-/-- § 19 Abs 2: sechs Monate ab dem Inkrafttreten des Gesetzes für die Auflistung der Betriebsrichtlinien (rechnerisch, ohne
-    Verschiebung; Annahme 2 gilt hier nicht gesondert, weil die Frist nur als verstrichen oder nicht verstrichen gelesen wird). -/
+/-- § 19 Abs 2: sechs Monate für die Auflistung der Betriebsrichtlinien und den Nachweis der bisherigen Nutzung. Die Pflicht trifft
+    nur den Träger eines beim Inkrafttreten bestehenden Heimes ohne spitalsrechtliche Bewilligung, gegenüber der
+    Bezirkshauptmannschaft. Dass die Frist ab dem Inkrafttreten läuft, sagt Abs 2 nicht ausdrücklich (Lesart). Rechnerisches Ende;
+    eine Verschiebung auf den nächsten Werktag ist nicht gerechnet. -/
 def uebergangsfristEnde (inkraft : Datum) : Datum := inkraft.plusMonate 6
 
-/-- **Übergang 2002 (Rechnung):** Liegt das Inkrafttreten am 17. April 2002 (frühestes RIS-Datum, Kundmachung nicht gelesen), endete die
-    Frist am 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
+/-- **Übergang 2002** (ausgewiesen, reine Rechnung): Nimmt man das Inkrafttreten am 17. April 2002 an (Geltungsdatum des § 0 im RIS,
+    `LVB40005801`; Kundmachung nicht gelesen), ist das rechnerische Ende der 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
 theorem uebergang_2002 :
     uebergangsfristEnde ⟨2002, 4, 17⟩ = ⟨2002, 10, 17⟩ ∧ uebergangsfristEnde ⟨2002, 8, 31⟩ = ⟨2003, 2, 28⟩ := by
   decide

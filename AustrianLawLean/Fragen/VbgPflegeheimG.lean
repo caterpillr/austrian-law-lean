@@ -30,22 +30,24 @@ theorem frage_bau_mit_erklaerung :
   decide +kernel
 
 /-- **Frage:** Sie verpachten Ihr Pflegeheim in Vorarlberg an einen anderen Träger. Müssen Sie das anzeigen?
-    **Antwort:** Ja, nach § 16 Abs 4 als Anzeige der Betriebsaufnahme. Nach § 15 (Errichtung) ist eine Verpachtung nicht anzuzeigen. -/
+    **Antwort:** Ja, die Verpachtung ist anzuzeigen, als Anzeige der Betriebsaufnahme und nicht der Errichtung. Wer die Anzeige
+    einbringt, ist nicht ausdrücklich gesagt; sinngemäß ist es, wer das Heim betreiben will. Auch wer verpachtet, muss auf das
+    Verfahren achten, denn ohne es zu verpachten ist strafbar (§ 16 Abs 4, § 18 Abs 1 lit b). -/
 theorem frage_verpachtung :
     pflichtZu15 .verpachtung = .nein ∧ pflichtZu16 .verpachtung = .ja := by
   decide
 
 /-- **Frage:** Sie bauen in Vorarlberg an einem bestehenden Pflegeheim an. Ist das anzuzeigen?
-    **Antwort:** Ja, wenn der Zubau nicht bloß geringfügig ist (§ 15 Abs 4 und § 16 Abs 4). Bei einem geringfügigen Zubau gibt es keine Anzeige
-    nach diesen Bestimmungen. Ob er geringfügig ist, ist eine Frage des Einzelfalls und wird hier vorgegeben. -/
+    **Antwort:** Ja, außer der Zubau ist bloß geringfügig (§ 15 Abs 4 und § 16 Abs 4). Ob er das ist, hängt vom Einzelfall ab. -/
 theorem frage_zubau :
-    pflichtZu15 (.zuUmbau false) = .nein ∧ pflichtZu15 (.zuUmbau true) = .ja ∧
-      pflichtZu16 (.zuUmbau false) = .nein ∧ pflichtZu16 (.zuUmbau true) = .ja := by
+    pflichtZu15 (.zuUmbau .ja) = .nein ∧ pflichtZu15 (.zuUmbau .nein) = .ja ∧
+      pflichtZu16 (.zuUmbau .ja) = .nein ∧ pflichtZu16 (.zuUmbau .nein) = .ja := by
   decide
 
 /-- **Frage:** In Vorarlberg hat die Behörde auf Ihre vollständige Anzeige vom 31. März 2027 nicht innerhalb von zwei Monaten reagiert. Dürfen Sie
     dann ab dem 1. Juni 2027 beginnen?
-    **Antwort:** Das ist offen. Die Behörde kann nach Ablauf der zwei Monate nach der Lesart der Frist nicht mehr untersagen (§ 15 Abs 3). Ausdrücklich erlaubt der Text den Beginn danach aber nicht. -/
+    **Antwort:** Das ist offen. Das Gesetz erlaubt den Beginn nach Ablauf nicht ausdrücklich. Dass es vom Beginn „bereits vor
+    Ablauf“ spricht, legt nahe, dass Sie danach beginnen dürfen und die Behörde nicht mehr untersagen kann (§ 15 Abs 3). -/
 theorem frage_schweigen_offen :
     untersagungNoch (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 6, 1⟩ : Datum).toTag = .nein ∧
       baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 6, 1⟩ : Datum).toTag = .offen := by
