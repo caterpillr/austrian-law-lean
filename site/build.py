@@ -2046,9 +2046,13 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "PruefungenUndStudienabschluss": 2,  # AustrianLawLean/Fragen/PruefungenUndStudienabschluss.lean (§§ 72–92 UG)
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
     "ZulassungUndBeurlaubung": 2,  # AustrianLawLean/Fragen/ZulassungUndBeurlaubung.lean (§§ 51–68 UG)
     "GrundsteuerBefreiung": 7,  # AustrianLawLean/Fragen/GrundsteuerBefreiung.lean (Grundsteuerbefreiung Bgld, Sbg, Vlbg)
+    "BautechnikOoe": 2,  # AustrianLawLean/Fragen/BautechnikOoe.lean (Landesrecht: Oö. Bautechnikgesetz)
+    "LandtagswahlSalzburg": 7,  # AustrianLawLean/Fragen/LandtagswahlSalzburg.lean
+    "KatastrophenhilfeKrntSbgStmk": 5,  # AustrianLawLean/Fragen/KatastrophenhilfeKrntSbgStmk.lean
     "Sozialunterstuetzung2Rest": 5,  # AustrianLawLean/Fragen/Sozialunterstuetzung2Rest.lean (Sonderbedarfe Sbg, Wohnbeihilfe NÖ 1990)
     "LandwirtschaftskammerwahlNOe": 7,  # AustrianLawLean/Fragen/LandwirtschaftskammerwahlNOe.lean
     "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)
@@ -2213,6 +2217,7 @@ FRAGEN_GRUPPE = {
     "RehabilitationUnfall": 2,  # AustrianLawLean/Fragen/RehabilitationUnfall.lean (ASVG §§ 172 bis 202)
     "UnfallHinterbliebene": 2,  # AustrianLawLean/Fragen/UnfallHinterbliebene.lean (ASVG §§ 204 bis 220)
     "PensionZeiten": 2,  # AustrianLawLean/Fragen/PensionZeiten.lean (ASVG §§ 221 bis 240)
+    "GewerblichPension": 2,  # AustrianLawLean/Fragen/GewerblichPension.lean (GSVG §§ 115 bis 129)
     "Langzeitpension": 2,  # AustrianLawLean/Fragen/Langzeitpension.lean (ASVG §§ 607, 617)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)

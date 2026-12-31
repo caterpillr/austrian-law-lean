@@ -1,0 +1,20 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000414",
+  "normen": [
+    {
+      "kurz": "StmkKatMedaille",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000414",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40024182",
+      "hash": "sha256:ea955fc7879817a066ebde2bc0f626f8df50676af0b862d2c69148684ea1c751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkKatMedaille/Verleihung.lean"
+      ]
+    }
+  ]
+}
