@@ -1,6 +1,6 @@
 # Review: Einforstungsrechte Steiermark und Tirol (Elementarholz, Bezüge, Verfahren)
 
-Unabhängige semantische Prüfung nach `.agents/skills/semantische-pruefung/SKILL.md`, 31. 12. 2026. Stand: Commit `5e0bf0e85` samt der
+Unabhängige semantische Prüfung nach `.agents/skills/semantische-pruefung/SKILL.md`, 31. 12. 2026. Stand: eingecheckter Entwurf samt der
 nicht committeten Zeile in `StmkEinfG/Elementarholz.lean` (Annahme zu § 19; vor dem Push committen). Zuerst wurden die RIS-Texte
 (`.ris-cache/LST…`, `LTI…`), die Fragen und die Signaturen gelesen, dann die Umsetzung. Module nicht geändert.
 Pfade ohne Vorsatz liegen unter `AustrianLawLean/`.
@@ -85,7 +85,7 @@ nach AGENTS.md kein Rechtsprechungssatz (niedrig).
 
 ### 11. `tools/stellen.py`: neuer Fehler in einem fremden Modul (mittel)
 `OoeBQAG/Anerkennung.lean:61`: „20000917/p6: § 6 gibt es mehrmals (… LOO40017910, LST40013592)“. Die Gesetzesnummer 20000917 gibt es in
-Oberösterreich und in der Steiermark; der Stand-Eintrag `LST40013592` ist in diesem Paket neu (in `2281089cf` nicht vorhanden).
+Oberösterreich und in der Steiermark; der Stand-Eintrag `LST40013592` ist in diesem Paket neu (vorher nicht vorhanden).
 **Vorschlag:** Schlüssel dort mit Dokumentnummer schreiben oder `stellen.py` nach Land trennen. Vor dem Push prüfen.
 
 ## Klasse 4: kleinere Punkte
