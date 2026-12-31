@@ -575,6 +575,7 @@ import AustrianLawLean.Alltagsfristen.TirolRGV
 import AustrianLawLean.Alltagsfristen.TirStrG
 import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
+import AustrianLawLean.Alltagsfristen.TirWWSG
 import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
@@ -2916,6 +2917,7 @@ import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesellschafterdarlehen
+import AustrianLawLean.Fragen.GesundheitsAnerkennung
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufeMmhmgMabg
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
@@ -2971,6 +2973,7 @@ import AustrianLawLean.Fragen.Hebammengremium
 import AustrianLawLean.Fragen.HebammenZugang
 import AustrianLawLean.Fragen.Heer1
 import AustrianLawLean.Fragen.HeerDisziplin2
+import AustrianLawLean.Fragen.Heeresentschaedigung
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
 import AustrianLawLean.Fragen.HeerStrafrecht
@@ -3409,6 +3412,7 @@ import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.SeilbahnBetrieb
 import AustrianLawLean.Fragen.Selbstaendigenvorsorge
+import AustrianLawLean.Fragen.ServitutenTirVlbg
 import AustrianLawLean.Fragen.Seuchen
 import AustrianLawLean.Fragen.SFBG
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
@@ -3891,6 +3895,7 @@ import AustrianLawLean.GesAusG.Abfindung
 import AustrianLawLean.GesAusG.Voraussetzungen
 import AustrianLawLean.GesAusG.Vorbereitung
 import AustrianLawLean.GeschlKG.Geschlechtskrankheiten
+import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376
@@ -4332,7 +4337,9 @@ import AustrianLawLean.HebG.Strafen
 import AustrianLawLean.HebG.Uebergang
 import AustrianLawLean.HebG.Wahl
 import AustrianLawLean.HebG.Zugang
+import AustrianLawLean.HEG.Dienstbeschaedigung
 import AustrianLawLean.HEG.Entschaedigung
+import AustrianLawLean.HEG.Ueberleitung
 import AustrianLawLean.Heilvorkommen.Fristen
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Ausgabe
@@ -5311,9 +5318,11 @@ import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
 import AustrianLawLean.MinStG.Steuerschuld
+import AustrianLawLean.MMHmG.Anerkennung
 import AustrianLawLean.MMHmG.Ausbildung
 import AustrianLawLean.MMHmG.Berechtigung
 import AustrianLawLean.MMHmG.Ergaenzung
+import AustrianLawLean.MMHmG.Nostrifikation
 import AustrianLawLean.MMHmZV.Zeugnis
 import AustrianLawLean.MRG.AbgabenrechtlicheVorschriften
 import AustrianLawLean.MRG.Abloese
@@ -5391,6 +5400,7 @@ import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.MTDG.Vorbehalt
 import AustrianLawLean.MusterSchG.Schutzdauer
+import AustrianLawLean.MusThG.Anerkennung
 import AustrianLawLean.MusThG.Ausbildung
 import AustrianLawLean.MusThG.Berechtigung
 import AustrianLawLean.MusThG.Eintragung
@@ -6073,9 +6083,11 @@ import AustrianLawLean.RZG.Stichtag
 import AustrianLawLean.SaatG.Inverkehrbringen
 import AustrianLawLean.SaatG.Sortenzulassung
 import AustrianLawLean.SaatG.Strafen
+import AustrianLawLean.SanG.Anerkennung
 import AustrianLawLean.SanG.Ausbildung
 import AustrianLawLean.SanG.Berufsberechtigung
 import AustrianLawLean.SanG.Kompetenzen
+import AustrianLawLean.SanG.Nostrifikation
 import AustrianLawLean.SanG.Pflichten
 import AustrianLawLean.SanG.Ruhen
 import AustrianLawLean.SanG.Strafen
@@ -7411,6 +7423,8 @@ import AustrianLawLean.TirWFG.Mietzins
 import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TirWFG.Sanierungsmiete
 import AustrianLawLean.TirWWSG.Ablosung
+import AustrianLawLean.TirWWSG.Holzbezug
+import AustrianLawLean.TirWWSG.Verfahren
 import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Anmeldung
@@ -8099,6 +8113,7 @@ import AustrianLawLean.VlbgPflSchG.Bewilligung
 import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
 import AustrianLawLean.VlbgSAG.Ablosung
+import AustrianLawLean.VlbgSAG.Verfahren
 import AustrianLawLean.VlbgSpitalG.Kostenbeitrag
 import AustrianLawLean.VlbgSportbeirat.Statut
 import AustrianLawLean.VlbgTZG.Besamung
