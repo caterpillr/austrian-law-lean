@@ -39,9 +39,11 @@ Abfrage (31. 12. 2026, nur Rechtssätze, „MilStG § 38“, Justiz): 0 Treffer.
 * Abs 1 verlangt eine besondere Folge, Abs 2 Z 1 nur den Beweggrund; Abs 3 und 4 verlangen Beweggrund **oder** Folge; Abs 2 Z 2 verlangt
   beides (`abs2z2_braucht_beides`).
 * **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-  * Abs 3 nennt ‚§ 24 Abs 2 erster Fall‘ und ‚§ 29 erster Fall‘, also die Wachverfehlung mit Gefahr und die Meldeverfehlung **außerhalb**
-    des Einsatzes, obwohl Abs 3 nur im Einsatz nach lit a gilt und dort jede Tat eine Tat im Einsatz ist. Das Modell führt die
-    Nennung so, wie sie steht: Wer `p24a2f1` oder `p29f1` eingibt, erhält den Rahmen des Abs 3.
+  * Abs 3 nennt ‚§ 12‘, ‚§ 24 Abs 2 erster Fall‘ und ‚§ 29 erster Fall‘, obwohl Abs 3 nur im Einsatz nach lit a gilt. Dort ist jeder
+    Ungehorsam ein schwerer Ungehorsam (§ 14, in Abs 1 genannt) mit höherem Rahmen, und die Wachverfehlung mit Gefahr sowie die
+    Meldeverfehlung sind im Einsatz begangen (zweiter Fall, ebenfalls in Abs 1). Das Modell behandelt diese Eingaben nach Abs 1 und 2
+    (`tatsaechlich`, Lesart; § 38 Abs 5 lässt die niedrigere Drohung ohnehin zurücktreten). Welchen Anwendungsbereich die Nennung in
+    Abs 3 hat, sagt der Text nicht.
   * Treffen mehrere Absätze zu, nennt der Text keine Rangfolge. Das Modell nimmt den strengsten Rahmen (Lesart).
 
 ## Nicht modelliert
@@ -91,6 +93,18 @@ def gruppe : Delikt → Gruppe
   | .p7a1 | .p8f1 | .p10a1f1 | .p10a3f1 | .p11a3f1 | .p23 | .p27f1 | .p37 => .abs4
   | .sonstige => .keine
 
+/-- Die Tat, die tatsächlich begangen ist: In einem Einsatz nach § 2 Abs 1 lit a WG ist jeder Ungehorsam nach § 12 ein schwerer
+    Ungehorsam (§ 14), und die Wachverfehlung mit Gefahr sowie die Meldeverfehlung sind dort die im Einsatz begangenen (§ 24 Abs 2 und
+    § 29, zweiter Fall). -/
+def tatsaechlich (lage : Lage) (d : Delikt) : Delikt :=
+  if lage = .litA then
+    match d with
+    | .p12 => .p14
+    | .p24a2f1 => .p24a2f2
+    | .p29f1 => .p29f2
+    | d => d
+  else d
+
 /-- § 38 Abs 6: Dem verwerflichen Beweggrund steht Furcht vor persönlicher Gefahr gleich, wenn die soldatischen Pflichten verlangen,
     sich ihr auszusetzen.
 
@@ -132,7 +146,7 @@ def einsatzRahmen (tat : Datum) (lage : Lage) (delikt : Delikt) (beweggrund folg
     (strengerAnderswo : Wertung) (unter21 : Bool) : Rahmen :=
   if Datum.lt tat geltungsbeginn1998 then .offen
   else
-    let r := ueber beweggrund (fun v => ueber folge (fun f => rahmenEntschieden lage delikt v f pflichtverletzt))
+    let r := ueber beweggrund (fun v => ueber folge (fun f => rahmenEntschieden lage (tatsaechlich lage delikt) v f pflichtverletzt))
     if r = .keinTatbestand then .keinTatbestand
     else if r = .offen then .offen
     else entscheide false .ja strengerAnderswo unter21 r
@@ -140,7 +154,7 @@ def einsatzRahmen (tat : Datum) (lage : Lage) (delikt : Delikt) (beweggrund folg
 /-- Ohne Einsatz greift § 38 nie. -/
 theorem ohne_einsatz (tat : Datum) (h : Datum.lt tat geltungsbeginn1998 = false) (d : Delikt) (v f s : Wertung) (p u : Bool) :
     einsatzRahmen tat .keinEinsatz d v f p s u = .keinTatbestand := by
-  have hr : ∀ a b, rahmenEntschieden .keinEinsatz d a b p = .keinTatbestand := by
+  have hr : ∀ a b, rahmenEntschieden .keinEinsatz (tatsaechlich .keinEinsatz d) a b p = .keinTatbestand := by
     intro a b; simp [rahmenEntschieden]
   cases v <;> cases f <;> simp [einsatzRahmen, ueber, hr, h]
 
@@ -159,11 +173,17 @@ example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p14 .ja .nein false .nein false 
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p14 .nein .nein false .nein false = .keinTatbestand := by decide
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p14 .offen .ja false .nein false = .vonBis 12 120 := by decide
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p14 .ja .offen false .nein false = .offen := by decide
-example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 .nein .ja false .nein false = .bisZu 36 := by decide
-example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 .ja .nein false .nein false = .bisZu 36 := by decide
+/-- Ein Ungehorsam im Einsatz zur Landesverteidigung ist schwerer Ungehorsam: mit Folge gilt Abs 1, mit Beweggrund Abs 2 Z 1. -/
+theorem ungehorsam_im_einsatz_ist_schwer (tat : Datum) (v f s : Wertung) (p u : Bool) :
+    einsatzRahmen tat .litA .p12 v f p s u = einsatzRahmen tat .litA .p14 v f p s u := rfl
+
+example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 .nein .ja false .nein false = .vonBis 12 120 := by decide
+example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 .ja .nein false .nein false = .vonBis 12 60 := by decide
+example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p35 .ja .nein false .nein false = .bisZu 36 := by decide
+example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p35 .nein .ja false .nein false = .bisZu 36 := by decide
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p37 .ja .nein false .nein false = .bisZu 12 := by decide
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p37 .nein .nein false .nein false = .keinTatbestand := by decide
-example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p12 .ja .ja true .nein false = .vonBis 12 60 := by decide
+example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p35 .ja .ja true .nein false = .vonBis 12 60 := by decide
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p14 .nein .ja false .ja false = .verdraengt := by decide
 example : einsatzRahmen ⟨2026, 3, 1⟩ .litA .p14 .nein .ja false .nein true = .offen := by decide
 example : einsatzRahmen ⟨1997, 3, 1⟩ .litA .p14 .nein .ja false .nein false = .offen := by decide

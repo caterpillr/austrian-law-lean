@@ -127,7 +127,7 @@ example : taeuschungRahmen ⟨2026, 3, 1⟩ true true true false .ja 1 = .bisZu 
 example : taeuschungRahmen ⟨2026, 3, 1⟩ false false true false .offen 9 = .offen := by decide
 example : taeuschungRahmen ⟨2026, 3, 1⟩ false false true false .nein 90 = .keinTatbestand := by decide
 
-/-- **Rechtsprechungssatz** (OGH RS0087351, ECLI:AT:OGH0002:1993:RS0087351): Wer mit der vorgetäuschten Unabkömmlichkeit nur einen
+/-- **Anwendung** von OGH RS0087351 (die Absicht ist Eingabe, ECLI:AT:OGH0002:1993:RS0087351): Wer mit der vorgetäuschten Unabkömmlichkeit nur einen
     Aufschub erwirken will, erfüllt Abs 2 nicht (die Absicht fehlt). Abs 1 bleibt nach der Dauer zu prüfen. -/
 theorem taeuschung_nur_aufschub (tat : Datum) (h : Datum.lt tat geltungsbeginn1998 = false) (v e : Bool) (w : Wertung) :
     taeuschungRahmen tat v false e false w 5 = .keinTatbestand :=

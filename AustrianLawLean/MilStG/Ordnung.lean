@@ -7,7 +7,8 @@ import AustrianLawLean.MilStG.Strafrahmen
 Keine Rechtsauskunft. Siehe README.
 
 Bund, Gesetzesnummer 10005361. §§ 12 und 14 (Ungehorsam) und § 17 stehen in `MilStG.Strafrahmen`; von dort kommen die Gründe des § 17,
-die eine Handlung nach den §§ 12 bis 16 straflos lassen (`befehlStraflosFestgestellt`).
+die eine Handlung nach den §§ 12 bis 16 straflos lassen (`befehlStraflosFestgestellt`). Bei §§ 18 und 20 müssen die Eingaben die
+vorsätzliche Handlung meinen (§ 7 Abs 1 StGB).
 
 Fassung: RIS, Bundesrecht, Militärstrafgesetz, Gesetzesnummer `10005361`: § 13 (`NOR12059527`), § 15 (`NOR12059529`), § 16
 (`NOR12059530`), § 18 (`NOR12059532`), § 19 (`NOR12059533`), § 20 (`NOR12059534`), § 21 (`NOR12059535`), § 22 (`NOR12059536`), § 23
@@ -44,7 +45,7 @@ Fassung: RIS, Bundesrecht, Militärstrafgesetz, Gesetzesnummer `10005361`: § 13
   § 20 in Betracht. Die Eingabe `nurVorsaetzlich` ist so zu verstehen.
 
 Abfragen (31. 12. 2026, nur Rechtssätze, „MilStG § n“, Justiz): § 13: 1 (RS0087240, Einzelfall eines Lawinenunglücks); §§ 15, 16, 18, 19,
-23: 0; § 20: 2; § 22: 1.
+21, 23: 0; § 20: 2; § 22: 1.
 
 ## Befunde
 
@@ -58,7 +59,7 @@ Abfragen (31. 12. 2026, nur Rechtssätze, „MilStG § n“, Justiz): § 13: 1 (
 ## Nicht modelliert
 
 * **Geldstrafe in Tagessätzen** (§ 23): nicht gerechnet.
-* **Konkurrenz zwischen den Bestimmungen** dieses Gesetzes und zum StGB, soweit keine Subsidiaritätsklausel (§ 13, § 22) sie nennt.
+* **Konkurrenz zwischen den Bestimmungen** dieses Gesetzes und zum StGB, soweit keine Subsidiaritätsklausel (§ 13, § 22, § 23 gegenüber § 10) sie nennt.
 * **§ 3 Abs 2** (Absehen von der Verfolgung einer auf Befehl begangenen Tat) und **§ 4** (Furcht): nicht gerechnet, § 4 nur im Rahmen
   des § 38 Abs 6.
 -/
@@ -207,6 +208,15 @@ example : angriffRahmen ⟨2026, 3, 1⟩ 2 true true true true true false 13 = .
 example : angriffRahmen ⟨2026, 3, 1⟩ 2 true true true true true false 12 = .keinTatbestand := by decide
 example : angriffRahmen ⟨2026, 3, 1⟩ 1 true true true true true false 60 = .keinTatbestand := by decide
 
+/-- **Rechtsprechungssatz** (OGH RS0087253, ECLI:AT:OGH0002:1981:RS0087253): Eine Zusammenrottung braucht mindestens drei Personen.
+    Mit weniger als zwei anderen Soldaten ist § 20 nie erfüllt, was immer sonst geschieht. -/
+theorem zusammenrottung_braucht_drei (tat : Datum) (h : Datum.lt tat geltungsbeginn1975 = false) (n : Nat) (hn : n < 2)
+    (v d g l w u : Bool) (m : Nat) : angriffRahmen tat n v d g l w u m = .keinTatbestand := by
+  have : ¬ 2 ≤ n := by omega
+  simp [angriffRahmen, entscheide, ofBool, this, h]
+
+example : angriffRahmen ⟨2026, 3, 1⟩ 0 true true true true true false 120 = .keinTatbestand := by decide
+
 /-- § 21, Verabredung zum gemeinschaftlichen Angriff (mindestens zwei andere Soldaten), bis zu zwei Jahre; tätige Reue nach Abs 2.
 
 @key 10005361/p21/abs1
@@ -229,7 +239,7 @@ example : verabredungAngriff ⟨2026, 3, 1⟩ true 2 { beispielKeineReue with un
     = .straflos := by decide
 example : verabredungAngriff ⟨2026, 3, 1⟩ true 2 beispielKeineReue true = .offen := by decide
 
-/-- § 22: `bezugDienst`: im Dienst, mit Beziehung auf den Dienst **oder** wegen der dienstlichen Stellung des Angegriffenen;
+/-- § 22: `vorsaetzlich` (§ 1 MilStG, § 7 Abs 1 StGB; bei Z 2 der Vorsatz der Misshandlung); `bezugDienst`: im Dienst, mit Beziehung auf den Dienst **oder** wegen der dienstlichen Stellung des Angegriffenen;
     `gegenVorgesetzteOderWache`; Handlungen: `verletzt` (am Körper verletzt oder Gesundheit geschädigt), `misshandeltUndVerletzt`
     (misshandelt und dadurch fahrlässig verletzt), `taetlich` (tätlich angegriffen). Bis zu einem Jahr, subsidiär.
 
@@ -238,25 +248,26 @@ example : verabredungAngriff ⟨2026, 3, 1⟩ true 2 beispielKeineReue true = .o
 @key 10005361/p22/z2
 @key 10005361/p22/z3
 @key 10005361/p22/s1 -/
-def angriffVorgesetzter (tat : Datum) (bezugDienst gegenVorgesetzteOderWache verletzt misshandeltUndVerletzt taetlich : Bool)
+def angriffVorgesetzter (tat : Datum) (vorsaetzlich bezugDienst gegenVorgesetzteOderWache verletzt misshandeltUndVerletzt taetlich : Bool)
     (strengerAnderswo : Wertung) (unter21 : Bool) : Rahmen :=
   entscheide (Datum.lt tat geltungsbeginn1975)
-    (ofBool (bezugDienst && gegenVorgesetzteOderWache && (verletzt || misshandeltUndVerletzt || taetlich)))
+    (ofBool (vorsaetzlich && bezugDienst && gegenVorgesetzteOderWache && (verletzt || misshandeltUndVerletzt || taetlich)))
     strengerAnderswo unter21 (.bisZu 12)
 
-/-- **Rechtsprechungssatz** (OGH RS0087213, ECLI:AT:OGH0002:1983:RS0087213): Wer den Befehl befolgt und sich nur durch eine tätliche
+/-- **Anwendung** von OGH RS0087213 (der fehlende Ungehorsam ist Eingabe, ECLI:AT:OGH0002:1983:RS0087213): Wer den Befehl befolgt und sich nur durch eine tätliche
     Beleidigung dagegen wendet, ist nicht nach § 12 strafbar (`ungehorsamRahmen` ohne Ungehorsam), wohl aber nach § 22. -/
 theorem befolgt_und_taetlich (tat : Datum) (h1 : Datum.lt tat geltungsbeginn1975 = false)
     (h2 : Datum.lt tat AustrianLawLean.MilStG.Strafrahmen.geltungsbeginn = false) (g u : Bool) (m : BefehlMangel) :
     AustrianLawLean.MilStG.Strafrahmen.ungehorsamRahmen tat false g u m = .keinTatbestand ∧
-      angriffVorgesetzter tat true true false false true .nein false = .bisZu 12 := by
+      angriffVorgesetzter tat true true true false false true .nein false = .bisZu 12 := by
   refine ⟨by simp [AustrianLawLean.MilStG.Strafrahmen.ungehorsamRahmen, h2], ?_⟩
   simp [angriffVorgesetzter, entscheide, ofBool, h1]
 
-example : angriffVorgesetzter ⟨2026, 3, 1⟩ true true false false true .nein false = .bisZu 12 := by decide
-example : angriffVorgesetzter ⟨2026, 3, 1⟩ true true true false false .ja false = .verdraengt := by decide
-example : angriffVorgesetzter ⟨2026, 3, 1⟩ true true false false false .nein false = .keinTatbestand := by decide
-example : angriffVorgesetzter ⟨2026, 3, 1⟩ false true true false false .nein false = .keinTatbestand := by decide
+example : angriffVorgesetzter ⟨2026, 3, 1⟩ true true true false false true .nein false = .bisZu 12 := by decide
+example : angriffVorgesetzter ⟨2026, 3, 1⟩ true true true true false false .ja false = .verdraengt := by decide
+example : angriffVorgesetzter ⟨2026, 3, 1⟩ true true true false false false .nein false = .keinTatbestand := by decide
+example : angriffVorgesetzter ⟨2026, 3, 1⟩ true false true true false false .nein false = .keinTatbestand := by decide
+example : angriffVorgesetzter ⟨2026, 3, 1⟩ false true true true false false .nein false = .keinTatbestand := by decide
 
 /-- § 23: `vorstrafen` ist die Zahl der Disziplinarstrafen wegen eines Verhaltens derselben Art (mehr als eine, also mindestens zwei);
     `untauglichDurchRausch`: im Dienst durch Alkohol oder ein anderes berauschendes Mittel wenigstens fahrlässig ganz oder teilweise
