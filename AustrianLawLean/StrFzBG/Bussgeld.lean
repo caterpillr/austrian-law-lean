@@ -9,7 +9,8 @@ Titel: Straßenfahrzeug-Beschaffungsgesetz (Bund, Gesetzesnummer 20011618), Gesa
 
 Fassung: § 8 (`NOR40275242`), § 9 (`NOR40236641`).
 
-Die Fassung des § 8 vor dem 28. 2. 2026 ist nicht abgerufen; die Geltungsbeginn-Regel unten gilt dafür.
+Die frühere Fassung des § 8 (`NOR40236640`, 28. 7. 2021 bis 27. 2. 2026) ist verglichen: Z 1 und beide Höchstbeträge sind
+gleich, Z 2 erfasste die Berichtspflicht nach § 7 „Abs. 1 bis 3“ der damaligen Zählung.
 
 Zitate (RIS, CC BY 4.0):
 * **§ 9 Abs 1:** „Die Bezirksverwaltungsbehörde hat über einen Auftraggeber, der zumindest einen der in § 5 genannten
@@ -38,19 +39,20 @@ oder Feiertag, ist das Ende nicht geregelt: Das Modell rechnet beide Enden, den 
 Dazwischen ist das Ergebnis `offen`.
 
 Lesart: Die Höchstgrenze nach § 9 Abs 4 ist die Summe der Beträge je fehlendem Fahrzeug. Die Zahl der fehlenden
-Fahrzeuge ist eine Eingabe, die die Behörde festlegt; das Modell rechnet nur die Grenze, nicht die Höhe.
+Fahrzeuge ist eine Eingabe, die die Behörde festlegt; das Modell rechnet nur die Grenze, nicht die Höhe. Es prüft nur, ob
+die Eingabe zu den Zahlen passt (in jeder verfehlten Kategorie fehlt mindestens ein Fahrzeug, in keiner anderen eines) und
+ob das Ende zum Bezugszeitraum passt; sonst ist das Ergebnis `unmoeglich`.
 
 ## Geltungsbeginn
 
-Die Beträge des § 9 Abs 4 (Fassung `NOR40236641`) gelten seit dem 28. 7. 2021 unverändert. Die Fassung des § 8
-(`NOR40275242`) gilt seit 28. 2. 2026; `Uebertretung.obergrenzeFuer` liefert für ältere Tage `none`, bis die frühere
-Fassung gelesen ist. Das Gesetz gilt nur für Aufträge nach dem 2. 8. 2021 (§ 12 Abs 2 und 3, siehe
-`Mindestanteile.lean`). Die Verhängungsfrist des § 9 Abs 5 beginnt nach dem Ende des Bezugszeitraums, der nicht vor 2021 liegt;
-die Verlängerung 2020 (COVID-19) betrifft sie nicht.
+Das Gesetz ist am 28. 7. 2021 in Kraft getreten. Die Beträge des § 8 und des § 9 Abs 4 sind seither gleich;
+`Uebertretung.obergrenzeFuer` liefert für frühere Tage `none`. Das Gesetz gilt nur für Aufträge nach dem 2. 8. 2021
+(§ 12 Abs 2 und 3, siehe `Mindestanteile.lean`). Die Verhängungsfrist des § 9 Abs 5 beginnt nach dem Ende des
+Bezugszeitraums, der frühestens am 31. 12. 2025 endet; die COVID-19-Hemmung 2020 betrifft sie nicht.
 
 ## Rechtsprechung
 
-Abfrage „Straßenfahrzeug-Beschaffungsgesetz“ im RIS (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz gefunden. Deshalb
+Suche im RIS am 31. 12. 2026 (Justiz, Vwgh, Vfgh, Bvwg, Lvwg) nach dem Titel des Gesetzes mit § 9: 0 Treffer. Deshalb
 zu § 9 keine Entscheidung zitiert; die Lesarten oben sind Lesarten des Modells.
 
 ## Spannungen
@@ -63,7 +65,7 @@ Keine.
   ein fehlendes leichtes Fahrzeug (`strfzbg_hoechstgrenze_beispiel`).
 * Die Höchstgrenze wächst mit der Zahl der fehlenden Fahrzeuge (`hoechstgrenze_mono`).
 * Die Frist des § 9 Abs 5 endet rechnerisch am Sonntag, 31. 12. 2028; gilt § 33 Abs 2 AVG, am Dienstag, 2. 1. 2029 (1. 1. ist
-  Feiertag). Ein Bescheid am 1. 1. oder 2. 1. 2029 ist deshalb `offen`, nicht `nein` (`verhaengung_2028_offen`).
+  Feiertag). Ein Bescheid am 1. 1. oder 2. 1. 2029 ist deshalb `offen`, nicht `nein` (`verhaengung_2029_neujahr`, `verhaengung_2028_offen`).
 * Feststehend schlägt offen: eine verjährte Geldbuße ist `verjaehrt`, auch wenn die technische Frage offen ist
   (`lage_verjaehrt_vor_offen`).
 
@@ -139,14 +141,21 @@ def Uebertretung.obergrenze : Uebertretung → Nat
   | .zurechnung => 3000000
   | .berichtspflicht => 1000000
 
-/-- Stichtag 28. 2. 2026: die Obergrenze nach der Fassung ab diesem Tag (`NOR40275242`). Für frühere Tage `none`, bis die
-frühere Fassung gelesen ist (siehe Geltungsbeginn). -/
-def stichtagObergrenze : Datum := ⟨2026, 2, 28⟩
+/-- Tag des Inkrafttretens (§ 12 Abs 1); die Höchstbeträge des § 8 sind seither unverändert. -/
+def stichtagObergrenze : Datum := ⟨2021, 7, 28⟩
 
+/-- Die Obergrenze für eine Tat am Tag `d`; `none` vor dem Inkrafttreten. -/
 def Uebertretung.obergrenzeFuer (u : Uebertretung) (d : Datum) : Option Nat :=
   if Datum.lt d stichtagObergrenze then none else some u.obergrenze
 
-theorem obergrenze_vor_2026 : Uebertretung.obergrenzeFuer .zurechnung ⟨2025, 12, 31⟩ = none := by decide
+theorem obergrenze_grenze :
+    Uebertretung.obergrenzeFuer .zurechnung ⟨2021, 7, 27⟩ = none ∧
+    Uebertretung.obergrenzeFuer .zurechnung ⟨2021, 7, 28⟩ = some 3000000 ∧
+    Uebertretung.obergrenzeFuer .berichtspflicht ⟨2025, 12, 31⟩ = some 1000000 := by decide
+
+/-- Je fehlendem schweren Lkw oder Bus 125 000 Euro (§ 9 Abs 4 Z 2 und 3). -/
+theorem strfzbg_hoechstgrenze_schwer :
+    Fehlend.hoechstgrenze ⟨0, 1, 0, 0⟩ = 12500000 ∧ Fehlend.hoechstgrenze ⟨0, 0, 1, 0⟩ = 12500000 := by decide
 
 /-- Die Verhängungsfrist des § 9 Abs 5: `ja`, wenn die Entscheidung bis zum rechnerischen Ende fällt; `nein`, wenn sie
 nach dem Ende auch unter der Verschiebung nach § 33 Abs 2 AVG liegt; sonst `offen`.
@@ -163,6 +172,8 @@ theorem verhaengung_2028_ja : verhaengungsFrist ⟨2025, 12, 31⟩ ⟨2028, 12, 
 /-- Der Sonntag 31. 12. 2028 ist das rechnerische Ende; der Dienstag 2. 1. 2029 ist das Ende nach § 33 Abs 2 AVG (1. 1.
 ist Feiertag). Dazwischen ist es offen. -/
 theorem verhaengung_2028_offen : verhaengungsFrist ⟨2025, 12, 31⟩ ⟨2029, 1, 2⟩ = .offen := by decide
+
+theorem verhaengung_2029_neujahr : verhaengungsFrist ⟨2025, 12, 31⟩ ⟨2029, 1, 1⟩ = .offen := by decide
 
 theorem verhaengung_2028_nein : verhaengungsFrist ⟨2025, 12, 31⟩ ⟨2029, 1, 3⟩ = .nein := by decide
 
@@ -196,23 +207,47 @@ inductive Lage where
   | unmoeglich
   deriving DecidableEq, Repr
 
-/-- Die Lage eines Verfahrens. Keine Fahrzeuge heißt keine Pflicht (§ 5 Abs 1: wer beschafft oder einsetzt). Eine Entscheidung vor dem Ende des Bezugszeitraums ist `offen` (der Gesetzestext regelt den Zeitpunkt nicht). Feststehendes schlägt offen: eine verspätete Verhängung ist `verjaehrt`, auch wenn
-die technische Frage offen ist. Eine Erfassungsgemeinschaft oder ein technischer Ausschluss, der feststeht, beseitigt
-die Geldbuße.
+/-- Passt das eingegebene Ende zum Bezugszeitraum? Der erste endet am 31. 12. 2025, der zweite am 31. 12. 2030, die
+weiteren alle fünf Jahre danach (§ 5 Abs 3 bis 5). -/
+def Verfahren.endePasst (v : Verfahren) : Bool :=
+  v.ende.monat == 12 && v.ende.tag == 31 &&
+    match v.zeitraum with
+    | .erster => v.ende.jahr == 2025
+    | .zweiter => v.ende.jahr == 2030
+    | .weitere => decide (2035 ≤ v.ende.jahr) && (v.ende.jahr - 2035) % 5 == 0
+
+/-- Passt die Zahl der fehlenden Fahrzeuge zu den Zahlen? In jeder verfehlten Kategorie fehlt mindestens eines, in keiner
+anderen eines. Fehlende Busse können als emissionsfreie oder als sonstige saubere zählen. -/
+def Verfahren.fehlendPasst (v : Verfahren) : Bool :=
+  let verfehlt := fun (k : Kategorie) (g s : Nat) => anteilErreicht (mindestPromille v.zeitraum k) g s == some false
+  let b := v.bestand
+  let emi := verfehlt .m3Emissionsfrei b.m3Gesamt b.m3Emissionsfrei
+  (decide (0 < v.fehlend.leicht) == verfehlt .leicht b.leichtGesamt b.leichtSauber) &&
+  (decide (0 < v.fehlend.schwerN) == verfehlt .schwerN b.schwerGesamt b.schwerSauber) &&
+  (decide (0 < v.fehlend.m3Emissionsfrei) == emi) &&
+  (decide (0 < v.fehlend.m3 + v.fehlend.m3Emissionsfrei) == (verfehlt .m3 b.m3Gesamt b.m3Sauber || emi)) &&
+  (decide (0 < v.fehlend.m3) → verfehlt .m3 b.m3Gesamt b.m3Sauber)
+
+/-- Die Lage eines Verfahrens. Keine Fahrzeuge heißt keine Pflicht (§ 5 Abs 1: wer beschafft oder einsetzt). Feststehendes
+schlägt offen: eine verspätete Verhängung ist `verjaehrt`; eine Erfassungsgemeinschaft oder ein technischer Ausschluss, der
+feststeht, beseitigt die Geldbuße. Sonst ist eine Entscheidung bis zum Ende des Bezugszeitraums `offen` (der Gesetzestext
+regelt den Zeitpunkt nicht).
 @key 20011618/p9/abs1
 @key 20011618/p9/abs2
 @key 20011618/p9/abs4/s1 -/
 def Verfahren.lage (v : Verfahren) : Lage :=
-  match ergebnis v.zeitraum v.bestand with
+  if !v.endePasst then .unmoeglich
+  else match ergebnis v.zeitraum v.bestand with
   | .unmoeglich => .unmoeglich
   | .eingehalten => .keinVerstoss
   | .nichtBerechenbar => .keinVerstoss
   | .verfehlt =>
     let frist := verhaengungsFrist v.ende v.entscheidung
-    if Datum.le v.entscheidung v.ende then .offen
+    if !v.fehlendPasst then .unmoeglich
     else if frist = .nein then .verjaehrt
     else if v.erfassungsgemeinschaftErreicht then .keineBusse
     else if v.technischFuerAlle = .ja then .keineBusse
+    else if Datum.le v.entscheidung v.ende then .offen
     else if frist = .offen ∨ v.technischFuerAlle = .offen then .offen
     else .busse v.fehlend.hoechstgrenze
 
@@ -256,6 +291,19 @@ theorem lage_offen :
 theorem lage_verjaehrt_vor_offen :
     { verfahrenBeispiel with entscheidung := ⟨2029, 1, 3⟩, technischFuerAlle := .offen }.lage = .verjaehrt := by
   decide
+
+/-- Eine Entscheidung vor dem Ende des Bezugszeitraums ist offen, außer die Erfassungsgemeinschaft steht schon fest. -/
+theorem lage_vor_ende :
+    { verfahrenBeispiel with entscheidung := ⟨2025, 12, 31⟩ }.lage = .offen ∧
+    { verfahrenBeispiel with entscheidung := ⟨2025, 12, 31⟩, erfassungsgemeinschaftErreicht := true }.lage
+      = .keineBusse := by decide
+
+/-- Eingaben, die nicht zusammenpassen: fehlende Busse, obwohl nur der Anteil der leichten Fahrzeuge verfehlt ist, oder ein
+Ende, das nicht zum Bezugszeitraum gehört. -/
+theorem lage_unpassend :
+    { verfahrenBeispiel with fehlend := ⟨0, 0, 100, 0⟩ }.lage = .unmoeglich ∧
+    { verfahrenBeispiel with fehlend := ⟨0, 0, 0, 0⟩ }.lage = .unmoeglich ∧
+    { verfahrenBeispiel with ende := ⟨2030, 12, 31⟩ }.lage = .unmoeglich := by decide
 
 /-- Beispiel für `unmoeglich`: mehr saubere als Fahrzeuge. -/
 theorem lage_unmoeglich :

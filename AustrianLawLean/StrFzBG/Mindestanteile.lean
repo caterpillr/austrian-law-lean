@@ -7,7 +7,11 @@ Titel: Straßenfahrzeug-Beschaffungsgesetz (Bund, Gesetzesnummer 20011618), Gesa
 
 Fassung: § 5 (`NOR40236637`), § 6 (`NOR40275240`), § 7 (`NOR40275241`).
 
-Die Fassung von § 6 vor dem 28. 2. 2026 ist nicht abgerufen; die Zurechnung ist nur für die geltende Fassung modelliert.
+Frühere Fassungen von § 6 (`NOR40236638`) und § 7 (`NOR40236639`), in Kraft vom 28. 7. 2021 bis 27. 2. 2026, sind verglichen:
+§ 6 Abs 1 Satz 1, Abs 2 und 3 sind wortgleich, neu ist nur Abs 1 Satz 2 (Rahmenvereinbarung). Aus § 7 ist der alte Abs 1
+(Dreijahresbericht, erstmals bis 10. 2. 2029) entfallen, er wurde also nie fällig; die alten Abs 2 bis 6 sind die heutigen
+Abs 1 bis 5. Die früheren Fassungen von § 2 Z 4 lit b und § 4 Z 2 (laut § 12 Abs 6 geändert) sind nicht verglichen; beide
+gehen hier nur als Eingaben ein.
 
 Zitate (RIS, CC BY 4.0):
 * **§ 5 Abs 3 Satz 2:** „Der Mindestanteil an sauberen Straßenfahrzeugen für diesen Bezugszeitraum beträgt 38,5% für saubere leichte Straßenfahrzeuge, 10% für saubere schwere Straßenfahrzeuge der Klassen N 2 und N 3 und 45% für saubere schwere Straßenfahrzeuge der Klasse M 3 , wobei bei letzteren die Hälfte des Mindestanteils auf emissionsfreie schwere Straßenfahrzeuge entfällt.“
@@ -24,21 +28,21 @@ Die Anteile sind in Promille gerechnet (1000 = 100 %), damit keine Brüche entst
 die Hälfte von 45 % sind 225 Promille.
 
 Lesart (nicht im Gesetz entschieden): § 5 Abs 1 spricht vom „Anteil aller … Straßenfahrzeuge“ und Abs 3 und 4 nennen je
-Kategorie einen Satz. Das Modell prüft jede Kategorie für sich (`ergebnis`). Eine Zusammenrechnung über alle Fahrzeuge
-ist eine andere Lesart; im Beispiel `lesart_je_kategorie` gibt sie ein anderes Ergebnis. Eine Kategorie ohne
+Kategorie einen Satz. Das Modell prüft jede Kategorie für sich (`ergebnis`, Beispiel `lesart_je_kategorie`). Eine Zusammenrechnung
+über alle Fahrzeuge wäre eine andere Lesart; sie ist nicht modelliert. Eine Kategorie ohne
 Fahrzeuge zählt nicht (`nichtBerechenbar`, kein Anteil zu messen; Lesart).
 
 ## Geltungsbeginn
 
 § 12 Abs 2 und 3 erfassen Aufträge und Dienstleistungsaufträge, deren Bekanntmachung, Einleitung oder Zuschlag nach dem
-2. August 2021 liegt (`giltFuer`). Die Fassung des § 6 Abs 1 gilt seit 28. 2. 2026 (`NOR40275240`); für Zuschläge davor
-liefert `zurechnungFuer` `none`, weil die frühere Fassung nicht gelesen ist. Das Modell nimmt nur das Datum der
-Zuschlagserteilung als Eingabe; Rahmenvereinbarungen zählen nicht (§ 6 Abs 1 Satz 2, Eingabe). Die Zeiträume des § 5
-gelten seit dem Datum des Gesetzes; `zeitraumFuer` liefert `none` davor.
+2. August 2021 liegt (`giltFuer`). Die Zeiträume des § 5 beginnen am 3. 8. 2021; `zeitraumFuer` liefert `none` davor.
+§ 6 Abs 1 Satz 2 (die Zuschlagserteilung zum Abschluss einer Rahmenvereinbarung zählt nicht) gilt seit 28. 2. 2026
+(`NOR40275240`). Für einen solchen Zuschlag davor liefert `zurechnungFuer` `nichtGeregelt`; für alle anderen Zuschläge
+ist der Text unverändert.
 
 ## Rechtsprechung
 
-Abfrage „Straßenfahrzeug-Beschaffungsgesetz“ im RIS (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz zu diesem Gesetz gefunden.
+Suche im RIS am 31. 12. 2026 (Justiz, Vwgh, Vfgh, Bvwg, Lvwg) nach dem Titel des Gesetzes mit § 5 und § 6: jeweils 0 Treffer.
 Deshalb hier kein Rechtssatz, und keine Lesart stützt sich auf eine Entscheidung.
 
 ## Spannungen
@@ -56,7 +60,8 @@ Keine.
 ## Nicht modelliert
 
 * § 1 (Regelungsgegenstand), § 2 (Begriffsbestimmungen, mit Klassen und CO2-Grenzen): Eingaben; ob ein Fahrzeug sauber
-  ist, entscheidet seine Typgenehmigung, nicht dieses Gesetz. Anhang I (Emissionsgrenzwerte) ist deshalb nicht gerechnet.
+  ist, entscheidet sich nach § 2 Z 4 und Anhang I (Emissionsgrenzwerte, mit strengeren Werten ab 1. 1. 2026). Beides ist nicht
+  gerechnet: die Zahl der sauberen Fahrzeuge ist eine Eingabe, die diese Prüfung schon enthalten muss.
 * § 3 (Geltungsbereich) und § 4 (Ausnahmen): die Vergabe- und Einsatzarten sind Eingaben; die Schwellenwerte des
   BVergG 2018 sind in `BVergG/Schwellenwerte.lean` gerechnet und hier nicht übernommen.
 * § 5 Abs 2 (Erfassungsgemeinschaft nachweisen): die Vereinbarung ist eine Tatsache; ihre Wirkung steht in § 9 Abs 2.
@@ -64,10 +69,10 @@ Keine.
 * § 6 Abs 2 (Nachrüstung, Meldung über die Nachrüstung) und Abs 3 (Vertragsänderung, Gerichtsentscheidung): die
   Zurechnung der Nachrüstung nimmt das Datum der Meldung, des Abschlusses oder der Änderung als Eingabe auf; hier
   nicht gesondert gerechnet.
-* § 7 Abs 2 bis 5 (gemeinsamer Bericht, Darstellung der Länder, zentrales Meldesystem, Umsetzungsbericht) und Anhang III
-  (Berichtsdaten): kein Rechenschritt; der Termin des Abs 1 steht in `berichtTermin`.
-* § 10, § 11 (Verweisungen, Vollziehung), § 12 Abs 4 bis 6 (Rahmenvereinbarungen, Umsetzung): keine Rechtsfolge, die hier
-  gerechnet würde. § 12 Abs 6 (Fassung 2026 der §§ 2, 4, 6 Abs 1, 7, 8 Z 2 und 12 Abs 5, in Kraft mit der Kundmachung)
+* § 7 Abs 3 bis 5 (Darstellung der Länder, zentrales Meldesystem, Umsetzungsbericht) und Anhang III (Berichtsdaten): kein
+  Rechenschritt; der Termin der Abs 1 und 2 steht in `berichtTermin`.
+* § 10, § 11 (Verweisungen, Vollziehung), § 12 Abs 5 (Umsetzungshinweis): keine Rechtsfolge, die hier gerechnet würde.
+  § 12 Abs 6 (Fassung 2026 der §§ 2, 4, 6 Abs 1, 7, 8 Z 2 und 12 Abs 5, in Kraft mit der Kundmachung)
   ist als Fassungsfrage nicht modelliert.
 
 ## Modellfassung
@@ -125,10 +130,10 @@ theorem m3Emissionsfrei_halb (z : Bezugszeitraum) :
   cases z <;> rfl
 
 /-- Der Bezugszeitraum, dem ein Datum zugehört: der erste vom 3. 8. 2021 bis 31. 12. 2025, der zweite vom 1. 1. 2026 bis
-31. 12. 2030, danach `weitere`; davor `none`. Eingabe ist bei Aufträgen der Tag der Zuschlagserteilung (§ 6 Abs 1), bei
-Dienstleistungen nach § 3 Z 2 und 3 und bei Nachrüstungen der Tag des Erhalts der Meldung (§ 6 Abs 2), bei § 3 Z 5 der
-Abschluss der Nachrüstung. Der Zuschlag zum Abschluss einer Rahmenvereinbarung zählt nicht (§ 6 Abs 1 Satz 2).
-@key 20011618/p6/abs1
+31. 12. 2030, danach `weitere`; davor `none`. Welcher Tag einzusetzen ist, sagt § 6: bei Aufträgen und Konzessionsverträgen
+nach § 3 Z 1 bis 4 der Tag der Zuschlagserteilung (Abs 1); für ein nachgerüstetes Fahrzeug einer Dienstleistung nach § 3 Z 2
+oder 3 der Tag, an dem der Auftraggeber die Meldung über die Nachrüstung erhält, und bei § 3 Z 5 der Abschluss der
+Nachrüstung (Abs 2).
 @key 20011618/p6/abs2
 @nicht-modelliert 20011618/p5/abs2: Erfassungsgemeinschaft nachweisen: die Vereinbarung ist eine Tatsache, ihre Wirkung steht in § 9 Abs 2 (`Bussgeld.lean`).
 @nicht-modelliert 20011618/p6/abs3: nachträgliche Änderung der Zahl durch Vertrag oder Gericht: Eingabe der Zahlen, keine eigene Rechnung.
@@ -148,18 +153,42 @@ theorem giltFuer_2_8_2021 : giltFuer ⟨2021, 8, 2⟩ = false := by decide
 
 theorem giltFuer_3_8_2021 : giltFuer ⟨2021, 8, 3⟩ = true := by decide
 
-/-- Stichtag 28. 2. 2026: § 6 Abs 1 und 2 nach der Fassung ab diesem Tag (`NOR40275240`); vor diesem Tag liefert die Funktion `none`,
-weil die frühere Fassung nicht abgerufen ist (siehe Geltungsbeginn).
-@key 20011618/p6/abs1
-@key 20011618/p6/abs2 -/
+/-- Stichtag 28. 2. 2026: ab diesem Tag sagt § 6 Abs 1 Satz 2, dass der Zuschlag zum Abschluss einer Rahmenvereinbarung
+nicht zählt (`NOR40275240`). -/
 def stichtagZurechnung : Datum := ⟨2026, 2, 28⟩
 
-def zurechnungFuer (d : Datum) : Option Bezugszeitraum :=
-  if Datum.lt d stichtagZurechnung then none else zeitraumFuer d
+/-- Ergebnis der Zurechnung eines Zuschlags nach § 6 Abs 1. -/
+inductive Zurechnung where
+  /-- Die Fahrzeuge zählen in diesem Bezugszeitraum. -/
+  | zeitraum (z : Bezugszeitraum)
+  /-- Der Zuschlag schließt eine Rahmenvereinbarung ab und zählt nicht (§ 6 Abs 1 Satz 2). -/
+  | zaehltNicht
+  /-- Abschluss einer Rahmenvereinbarung vor dem 28. 2. 2026: die damalige Fassung sagt dazu nichts. -/
+  | nichtGeregelt
+  /-- Vor dem 3. 8. 2021 gibt es keinen Bezugszeitraum. -/
+  | keinZeitraum
+  deriving DecidableEq, Repr
 
-theorem zurechnung_vor_2026 : zurechnungFuer ⟨2025, 12, 31⟩ = none := by decide
+/-- Zurechnung eines Zuschlags: § 6 Abs 1. `abschlussRahmenvereinbarung` sagt, ob der Zuschlag nur eine Rahmenvereinbarung
+abschließt.
+@key 20011618/p6/abs1 -/
+def zurechnungFuer (d : Datum) (abschlussRahmenvereinbarung : Bool) : Zurechnung :=
+  match zeitraumFuer d with
+  | none => .keinZeitraum
+  | some z =>
+    if abschlussRahmenvereinbarung then
+      if Datum.lt d stichtagZurechnung then .nichtGeregelt else .zaehltNicht
+    else .zeitraum z
 
-theorem zurechnung_ab_2026 : zurechnungFuer ⟨2026, 2, 28⟩ = some .zweiter := by decide
+theorem zurechnung_vor_2026 : zurechnungFuer ⟨2025, 12, 31⟩ false = .zeitraum .erster := by decide
+
+theorem zurechnung_ab_2026 : zurechnungFuer ⟨2026, 2, 28⟩ false = .zeitraum .zweiter := by decide
+
+theorem zurechnung_rahmen_vor : zurechnungFuer ⟨2026, 2, 27⟩ true = .nichtGeregelt := by decide
+
+theorem zurechnung_rahmen_ab : zurechnungFuer ⟨2026, 2, 28⟩ true = .zaehltNicht := by decide
+
+theorem zurechnung_vor_gesetz : zurechnungFuer ⟨2021, 8, 2⟩ false = .keinZeitraum := by decide
 
 theorem zeitraum_vor_2021 : zeitraumFuer ⟨2021, 8, 2⟩ = none := by decide
 
@@ -237,6 +266,19 @@ theorem strfzbg_anteil_monoton (p g s s' : Nat) (h : s ≤ s') (hg : anteilErrei
   · simp only [h0, ↓reduceIte, Option.some.injEq, decide_eq_true_eq] at hg ⊢
     exact Nat.le_trans hg (Nat.mul_le_mul_left 1000 h)
 
+/-- Die Grenzen der Sätze des § 5 Abs 3 und 4 für schwere Fahrzeuge, Busse und emissionsfreie Busse, je mit 1000
+Fahrzeugen: erster Zeitraum 10, 45 und 22,5 %, zweiter Zeitraum 15, 65 und 32,5 %. -/
+theorem anteil_grenzen_schwer :
+    ergebnis .erster ⟨0, 0, 1000, 100, 1000, 450, 225⟩ = .eingehalten ∧
+    ergebnis .erster ⟨0, 0, 1000, 99, 0, 0, 0⟩ = .verfehlt ∧
+    ergebnis .erster ⟨0, 0, 0, 0, 1000, 449, 225⟩ = .verfehlt ∧
+    ergebnis .erster ⟨0, 0, 0, 0, 1000, 450, 224⟩ = .verfehlt ∧
+    ergebnis .zweiter ⟨0, 0, 1000, 150, 1000, 650, 325⟩ = .eingehalten ∧
+    ergebnis .zweiter ⟨0, 0, 1000, 149, 0, 0, 0⟩ = .verfehlt ∧
+    ergebnis .zweiter ⟨0, 0, 0, 0, 1000, 649, 325⟩ = .verfehlt ∧
+    ergebnis .zweiter ⟨0, 0, 0, 0, 1000, 650, 324⟩ = .verfehlt := by
+  decide
+
 /-- Grenze: 385 saubere von 1000 leichten Fahrzeugen erreichen 38,5 %, 384 nicht. -/
 theorem anteil_grenze_leicht :
     anteilErreicht 385 1000 385 = some true ∧ anteilErreicht 385 1000 384 = some false := by
@@ -268,11 +310,12 @@ wäre nach einer Zusammenrechnung (10 von 20 = 500 Promille) anders zu beurteile
 theorem lesart_je_kategorie :
     ergebnis .erster ⟨10, 10, 10, 0, 0, 0, 0⟩ = .verfehlt := by decide
 
-/-- § 7 Abs 1: der Bericht ist „bis zum 10. Februar nach Ende des jeweiligen Bezugszeitraumes“ zu übermitteln. Der
-Termin ist der 10. Februar des Jahres nach dem Ende. Das Modell liefert den rechnerischen Termin ohne Verschiebung; fällt er auf einen
-Samstag, Sonntag oder Feiertag (2036: Sonntag), ist das Ergebnis dort nicht geregelt.
+/-- § 7 Abs 1 und 2: der Bericht (auch der gemeinsame einer Erfassungsgemeinschaft) ist „bis zum 10. Februar nach Ende des
+jeweiligen Bezugszeitraumes“ zu übermitteln, also bis zum 10. Februar des Jahres nach dem Ende. Die Funktion liefert immer
+den rechnerischen Tag; ob er sich verschiebt, wenn er auf einen Samstag, Sonntag oder Feiertag fällt (2036: Sonntag), sagt
+das Modell nicht.
 @key 20011618/p7/abs1
-@nicht-modelliert 20011618/p7/abs2: gemeinsamer Bericht einer Erfassungsgemeinschaft, Eingabe der Daten, kein Rechenschritt.
+@key 20011618/p7/abs2
 @nicht-modelliert 20011618/p7/abs3: Darstellung der Berichte je Land bis 1. April, keine Rechtsfolge gerechnet.
 @nicht-modelliert 20011618/p7/abs4: zentrales Meldesystem nach Verordnung, Verfahrensregel ohne Rechenschritt.
 @nicht-modelliert 20011618/p7/abs5: Umsetzungsbericht der Bundesministerin, kein Rechenschritt. -/

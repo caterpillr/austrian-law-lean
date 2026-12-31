@@ -13,8 +13,8 @@ namespace AustrianLawLean.Fragen.StrFzBG
 
 open AustrianLawLean.StrFzBG
 
-/-- **Frage:** Eine Stadt in Österreich hat im Jahr 2027 zwanzig Busse der Klasse M3 mit einem Zuschlag im Jahr 2027 beschafft, die nicht nach
-§ 4 Z 2 ausgenommen sind. Dreizehn davon sind sauber, aber keiner ist emissionsfrei. Erfüllt die Stadt den Mindestanteil für den zweiten Bezugszeitraum (2026 bis 2030)?
+/-- **Frage:** Eine Stadt in Österreich hat im ganzen Zeitraum 2026 bis 2030 nur zwanzig Busse der Klasse M3 beschafft (Zuschlag 2027,
+nicht nach § 4 Z 2 ausgenommen). Dreizehn davon sind sauber, aber keiner ist emissionsfrei. Erfüllt die Stadt den Mindestanteil für den zweiten Bezugszeitraum (2026 bis 2030)?
 **Antwort:** Nein. Der Satz für Busse ist 65 Prozent, die Hälfte davon, also 32,5 Prozent, muss emissionsfrei sein
 (sieben von zwanzig). Der Teil der emissionsfreien Busse ist verfehlt (§ 5 Abs 4 StrFzBG). -/
 theorem frage_busse_emissionsfrei :

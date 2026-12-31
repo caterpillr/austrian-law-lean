@@ -25,6 +25,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/StrFzBG/Mindestanteile.lean"
+      ],
+      "historisch": [
+        "NOR40236638"
       ]
     },
     {
@@ -38,6 +41,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/StrFzBG/Mindestanteile.lean"
+      ],
+      "historisch": [
+        "NOR40236639"
       ]
     },
     {
@@ -51,6 +57,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/StrFzBG/Bussgeld.lean"
+      ],
+      "historisch": [
+        "NOR40236640"
       ]
     },
     {
