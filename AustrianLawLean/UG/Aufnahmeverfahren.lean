@@ -218,7 +218,7 @@ def auswahlZeitpunkt (r : Regelung) (tag : Datum) (semesterNachZulassung : Nat) 
 
 /-- § 71b Abs 4 Satz 2 und die Parallelstellen: Hatte der Senat die Gelegenheit zur Stellungnahme binnen sechs
     Wochen, bevor das Rektorat festlegt? `nein`, wenn er noch nicht geantwortet hat und die Frist am Tag der
-    Festlegung noch läuft.
+    Festlegung noch läuft. § 71c Abs 6 nennt keine Stellungnahme des Senats; dort bleibt es offen.
     * @key 20002128/p71b/abs4/satz2
     * @key 20002128/p71b/abs5/satz2
     * @key 20002128/p71d/abs1/satz2
@@ -226,21 +226,21 @@ def auswahlZeitpunkt (r : Regelung) (tag : Datum) (semesterNachZulassung : Nat) 
     * @key 20002128/p71e/abs1/satz3
     * @key 20002128/p71c/abs1/satz2 -/
 def senatGelegenheit (r : Regelung) (zugeleitet festgelegt : Datum) (stellungnahmeEingegangen : Bool) : Wertung :=
-  if !gilt r festgelegt || Datum.lt festgelegt zugeleitet then .offen
+  if !gilt r festgelegt || r == .sonstige71c6 || Datum.lt festgelegt zugeleitet then .offen
   else if stellungnahmeEingegangen then .ja
   else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (zugeleitet.plusTage 42) festgelegt)
 
 /-- § 71b Abs 4 Satz 3 und die Parallelstellen: Wirkt eine Festlegung schon ab dem Studienjahr, das im Herbst
     `jahr` beginnt? Sie muss bis 30. April `jahr` erfolgt sein. Gilt die Ermächtigung am Tag der Festlegung oder am
-    1. Oktober `jahr` nicht, ist das Ergebnis offen. Ob die Festlegung über das Außerkrafttreten hinaus gilt, sagt
-    diese Funktion nicht.
+    1. Oktober `jahr` nicht, ist das Ergebnis offen. § 71c nennt keinen solchen Stichtag, auch dort bleibt es
+    offen. Ob die Festlegung über das Außerkrafttreten hinaus gilt, sagt diese Funktion nicht.
     * @key 20002128/p71b/abs4/satz3
     * @key 20002128/p71b/abs5/satz3
     * @key 20002128/p71d/abs1/satz3
     * @key 20002128/p71d/abs2/satz3
     * @key 20002128/p71e/abs1/satz4 -/
 def wirksamAbStudienjahr (r : Regelung) (festgelegt : Datum) (jahr : Nat) : Wertung :=
-  if !gilt r festgelegt || !gilt r ⟨jahr, 10, 1⟩ then .offen
+  if !gilt r festgelegt || !gilt r ⟨jahr, 10, 1⟩ || r == .numerusclausus71c || r == .sonstige71c6 then .offen
   else if festgelegt.jahr < jahr then .ja
   else if jahr < festgelegt.jahr then .nein
   else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ festgelegt
@@ -397,7 +397,10 @@ theorem ausser_kraft_offen :
 
 example : wirksamAbStudienjahr .stark71b ⟨2022, 4, 30⟩ 2022 = .ja ∧
     wirksamAbStudienjahr .stark71b ⟨2022, 5, 1⟩ 2022 = .offen ∧ wirksamAbStudienjahr .stark71b ⟨2022, 5, 3⟩ 2022 = .nein ∧
-    wirksamAbStudienjahr .stark71b ⟨2021, 9, 30⟩ 2022 = .offen ∧ wirksamAbStudienjahr .master71e ⟨2027, 5, 1⟩ 2028 = .ja := by
+    wirksamAbStudienjahr .stark71b ⟨2021, 9, 30⟩ 2022 = .offen ∧ wirksamAbStudienjahr .master71e ⟨2027, 5, 1⟩ 2028 = .ja ∧
+    wirksamAbStudienjahr .numerusclausus71c ⟨2027, 5, 3⟩ 2027 = .offen ∧
+    wirksamAbStudienjahr .sonstige71c6 ⟨2027, 5, 3⟩ 2027 = .offen ∧
+    wirksamAbStudienjahr .universitaet71d ⟨2027, 5, 3⟩ 2027 = .nein := by
   decide +kernel
 
 example : gilt .stark71b ⟨2021, 10, 1⟩ = true ∧ gilt .stark71b ⟨2021, 9, 30⟩ = false ∧
@@ -435,7 +438,8 @@ example : senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = 
     senatGelegenheit .stark71b ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ true = .offen ∧
     senatGelegenheit .stark71b ⟨2027, 1, 2⟩ ⟨2027, 2, 15⟩ false = .offen ∧
     senatGelegenheit .stark71b ⟨2028, 1, 4⟩ ⟨2028, 1, 11⟩ true = .offen ∧
-    senatGelegenheit .numerusclausus71c ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ true = .ja := by decide +kernel
+    senatGelegenheit .numerusclausus71c ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ true = .ja ∧
+    senatGelegenheit .sonstige71c6 ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ true = .offen := by decide +kernel
 
 example : abs6Gilt .stark71b = true ∧ abs6Gilt .universitaet71d = true ∧ abs6Gilt .master71e = true ∧
     abs6Gilt .numerusclausus71c = false ∧ abs6Gilt .sonstige71c6 = false := by decide
