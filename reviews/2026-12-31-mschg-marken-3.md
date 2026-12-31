@@ -46,5 +46,7 @@ Drittes von vier Paketen zum MSchG (`10002180`). Der Branch sitzt auf Paket 2.
 Kein voller Bau, kein Gate.
 
 * Gebaut mit `--wfail`: die vier neuen Module, `Fragen/MarkeVerletzung`, `Alltagsfristen/MarkSchG`, `Verletzung`, `Schutz`.
-* Mutation: MUTATION
-* `alle.sh MSchG`: ALLE
+* Mutation (vier neue Module): 295 gültige Mutanten, 269 getötet, 26 überlebt. 20 Überlebende ändern nur Beispielwerte der Testfälle (`markenfall`, `klageAntrag`, `ware`). Sechs sind gleichwertig:
+  vertauschte Argumente eines „oder“ (`unterlassungNach30a`), der von der Fristregel nicht benützte Karfreitag (`inhaltsantragRechtzeitig`), die Untergrenze 0 Monate (`Tat.verjaehrung`),
+  zwei Stichtagswerte in `einwandAus56b` (§ 33a rechnet vor dem 14. Jänner 2019 selbst „offen“) und `nurAnmeldung` in `juengereMarkeNachAbs2` (beide Ausgänge führen zum selben Ergebnis).
+* `alle.sh MSchG`: 69 Prüfungen, eine nicht 0: `zitate` meldet das alte Fehlzitat in `TirGVBG/Wartefrist.lean` (Stand von `main`, nicht angefasst).
