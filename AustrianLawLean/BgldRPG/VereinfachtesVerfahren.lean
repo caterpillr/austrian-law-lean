@@ -10,8 +10,8 @@ Wendeflächen gewidmet werden können (`m2` ist die gesamte Widmungsfläche). Di
 sind gleich.
 
 Zitate (wörtlich, Auszüge):
-* **§ 44 Abs 2 Z 1 (LBG40029743):** „wobei die Widmungsfläche ein Größenausmaß von 1 500 m2 nicht überschreiten darf.“
-* **§ 44 Abs 2 Z 2:** „wobei die Widmungsfläche ein Größenausmaß von 500 m2 nicht überschreiten darf.“
+* **§ 44 Abs 2 Z 1 (LBG40029743):** „wobei die Widmungsfläche ein Größenausmaß von 1 500“ m² ‚nicht überschreiten darf‘.
+* **§ 44 Abs 2 Z 2:** „wobei die Widmungsfläche ein Größenausmaß von 500“ m² ‚nicht überschreiten darf‘.
 * **§ 44 Abs 3:** „Pro Widmungsverfahren können maximal drei Änderungsfälle im vereinfachten Verfahren umgewidmet werden.“
 * **§ 44 Abs 5:** „Das vereinfachte Verfahren ist nicht bei Änderungen des Flächenwidmungsplanes anzuwenden, die dem Verfahren
   einer Umweltprüfung unterliegen.“
