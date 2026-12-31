@@ -3281,6 +3281,7 @@ import AustrianLawLean.Fragen.StrassenVbgKtnRest
 import AustrianLawLean.Fragen.StrasseUndStrafe
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
+import AustrianLawLean.Fragen.StrFzBG
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
 import AustrianLawLean.Fragen.StudentenheimEntgelt
@@ -6602,6 +6603,8 @@ import AustrianLawLean.StRegG.Aufnahme
 import AustrianLawLean.StRegG.Auskunft
 import AustrianLawLean.StRegG.Loeschung
 import AustrianLawLean.StRegG.Mitteilungen
+import AustrianLawLean.StrFzBG.Bussgeld
+import AustrianLawLean.StrFzBG.Mindestanteile
 import AustrianLawLean.StudFG.Antrag
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.DiagrammStudienbeihilfe

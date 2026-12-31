@@ -5506,6 +5506,8 @@
 | [`StRegG/Auskunft.lean`](AustrianLawLean/StRegG/Auskunft.lean) | §§ 9, 9a, 9d, 10, 10a, 10b, 11 StRegG | `leer_erst_ohne_eintraege`, `nach_fuenf_jahren_gesperrt` |
 | [`StRegG/Loeschung.lean`](AustrianLawLean/StRegG/Loeschung.lean) | §§ 12, 13b StRegG | `loeschung_nie_vor_zwei_jahren`, `bereinigung_nach_1989_nie` |
 | [`StRegG/Mitteilungen.lean`](AustrianLawLean/StRegG/Mitteilungen.lean) | §§ 2, 7, 8 StRegG (Benachrichtigung des Gerichts, Vermerk eines anhängigen Verfahrens) | `ausschliessend_beendet_allgemein`, `mehr_mitteilung_nie_mehr_pflicht` |
+| [`StrFzBG/Bussgeld.lean`](AustrianLawLean/StrFzBG/Bussgeld.lean) | §§ 8, 9 Straßenfahrzeug-Beschaffungsgesetz | `strfzbg_hoechstgrenze_beispiel`, `verhaengung_2028_offen`, `lage_verjaehrt_vor_offen` |
+| [`StrFzBG/Mindestanteile.lean`](AustrianLawLean/StrFzBG/Mindestanteile.lean) | §§ 5, 6, 7 Straßenfahrzeug-Beschaffungsgesetz | `m3Emissionsfrei_halb`, `anteil_grenze_leicht`, `lesart_je_kategorie`, `zeitraum_erster_beginn`, `berichtTermin_2025` |
 | [`StudFG/Antrag.lean`](AustrianLawLean/StudFG/Antrag.lean) | §§ 15, 29, 39 StudFG | `antragsfenster_grenzen`, `spaet_ab_monat`, `master_grenzen`, `zuverdienst_aliquot` |
 | [`StudFG/Beihilfe.lean`](AustrianLawLean/StudFG/Beihilfe.lean) | §§ 6, 7, 18, 20, 26, 30 bis 32 StudFG | `nach_zwei_semestern_dreissig`, `grenze_erhoeht_sich`, `mehr_abzug_nie_mehr`, `ohne_erfolg_keine_beihilfe` |
 | [`StudFG/DiagrammStudienbeihilfe.lean`](AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean) | Studienbeihilfe (StudFG) als Entscheidungsbaum | `abschluss_wie_modell`, `doktorat_wie_modell`, `alter_wie_modell`, `erfolg_wie_modell`, `abschnitt_wie_modell`, `diplom_wie_modell`, `wechsel_wie_modell`, `ausnahme_wie_modell`, `rueckzahlung_wie_modell` |
