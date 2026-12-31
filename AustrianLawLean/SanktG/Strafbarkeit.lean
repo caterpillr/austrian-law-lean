@@ -25,7 +25,21 @@ Lesarten:
 
 SanktG 2024 § 23 Abs 4: §§ 16 bis 16h und 24 in der Fassung BGBl. I Nr. 109/2026 treten mit dem der Kundmachung folgenden Tag in Kraft, also am 2026-12-24. Für Taten davor (Stichtag `fassungsstichtag`) gilt der frühere Text, den dieses Modul nicht hat; `inFassung` gibt dann `none` zurück. Auch § 19 Abs 2 (Taten vor 2025-02-11 nach dem Sanktionengesetz 2010) ist hier nicht modelliert.
 
-Nicht modelliert: § 16c (Einreise), § 16d (Medien), § 16f (Verfall), § 16b Abs 3 (Zuständigkeit der Landesgerichte).
+Lesart (Subsidiarität): „sofern die Tat nicht nach anderen Bestimmungen mit strengerer Strafe bedroht ist“ steht in § 16 Abs 1 und 2, § 16a Abs 1, § 16b Abs 1, nicht aber in § 16a Abs 2, § 16e und § 16h. Das Modul gibt dort keine Verdrängung, sondern die Strafe nach der Norm; für § 16a Abs 2 ist das eine Lesart.
+
+Nicht modelliert: § 16c (Einreise), § 16d (Medien), § 16f (Verfall), § 16b Abs 3 (Zuständigkeit der Landesgerichte), § 29 StGB (Zusammenrechnung, § 16 Abs 2 und § 16a Abs 2: der Gesamtwert ist als eine Eingabe zu übergeben), Versuch, Teilnahme.
+
+## Rechtsprechung
+
+Keine Rechtsprechungssätze in diesem Modul; die Abfrage liegt beim Leser (RIS-WANT Punkt 3). Ergebnis fehlt.
+
+## Befunde
+
+Die Wertgrenze ist inklusiv. Eine Tat unterhalb der Wertgrenze ist nach diesem Modul nicht von dieser Norm erfasst; sie kann nach § 17 als Verwaltungsübertretung strafbar sein.
+
+## Nicht modelliert
+
+siehe oben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,7 +96,7 @@ def inFassung (tatzeit : Datum) (r : Rahmen) : Option Rahmen :=
 
 /-- Tatsachen für § 16 Abs 1 und 2 SanktG. -/
 structure Verstoss16 where
-  /-- Verstoß gegen eine Verordnung nach § 2 Abs 1 oder einen Bescheid (§ 4 Abs 1). -/
+  /-- Verstoß gegen eine Verordnung nach § 2 Abs 1 Z 1, 2 oder Z 7 oder einen Bescheid (§ 4 Abs 1); Z 1 und 2 für Transaktionen (Abs 1), Z 7 für Dienstleistungen (Abs 2). -/
   vorliegend : Bool
   vorsaetzlich : Bool
   /-- Wert der Transaktion oder der Dienstleistung in Cent. Pflichtfeld. -/
@@ -106,7 +120,7 @@ structure Verstoss16a where
   /-- Eine der Handlungen des Abs 1 Z 1 bis 8 liegt vor. -/
   vorliegend : Bool
   vorsaetzlich : Bool
-  /-- Wert der Güter, Dienstleistungen oder Tätigkeiten in Cent (Abs 2). -/
+  /-- Wert der Güter, Dienstleistungen, Tätigkeiten oder anderen Vermögenswerte in Cent (Abs 2). -/
   wertCent : Nat
   /-- Eine Handlung nach Abs 1 Z 4 in Bezug auf Güter der Gemeinsamen Militärgüterliste der EU oder auf Güter mit doppeltem
   Verwendungszweck nach den Anhängen I und IV der Verordnung (EU) 2021/821 (Abs 2, zweiter Teil). -/
@@ -117,8 +131,8 @@ structure Verstoss16a where
 /-- Strafrahmen des § 16a SanktG 2024: bis zu drei Jahre, bei Wert ab 100 000 Euro oder Militär- und Dual-Use-Gütern sechs Monate bis fünf Jahre. -/
 def Verstoss16a.rahmen (v : Verstoss16a) : Rahmen :=
   if !v.vorliegend || !v.vorsaetzlich then .nichtVonDieserNorm
-  else if v.anderesStrenger then .verdraengt
   else if erreicht v.wertCent || v.z4Militaergueter then .freiheitSechsMonateBisFuenfJahre
+  else if v.anderesStrenger then .verdraengt
   else .freiheitBisDreiJahre
 
 /-! ### § 16b: Unterlassen der Meldung von Vermögenswerten -/
@@ -150,18 +164,17 @@ structure Kriegsmaterial16e where
   befördern, Vermittlungsdienste, technische Hilfe). -/
   vorliegend : Bool
   vorsaetzlich : Bool
-  anderesStrenger : Bool
   deriving DecidableEq, Repr
 
 /-- Strafrahmen des § 16e SanktG 2024: sechs Monate bis fünf Jahre, ohne Wertgrenze. -/
 def Kriegsmaterial16e.rahmen (k : Kriegsmaterial16e) : Rahmen :=
   if !k.vorliegend || !k.vorsaetzlich then .nichtVonDieserNorm
-  else if k.anderesStrenger then .verdraengt
   else .freiheitSechsMonateBisFuenfJahre
 
 /-! ### § 16g: humanitäre Hilfe -/
 
-/-- Die Wertung der humanitären Ausnahme (§ 16g) auf den Strafrahmen angewendet. Hat die Norm keine Strafe (`strafbar = false`),
+/-- Die Wertung der humanitären Ausnahme (§ 16g) auf den Strafrahmen angewendet. `nein` heißt hier: nach dieser Norm keine Strafe, aus
+welchem Grund auch immer (Rahmen `nichtVonDieserNorm`, `verdraengt` oder die Ausnahme). Hat die Norm keine Strafe (`strafbar = false`),
 ist das Ergebnis `nein`. Trifft die Ausnahme zu (`ja`), ist die Tat nicht zu bestrafen (`nein`). Trifft sie nicht zu (`nein`), bleibt
 die Strafe (`ja`). Ungeklärt (`offen`) bleibt die Antwort. -/
 def mitHumanitaer (r : Rahmen) (humanitaer : Wertung) : Wertung :=
@@ -180,13 +193,11 @@ structure GrobFahrlaessig where
   z16aZ4Militaergueter : Bool
   /-- Eine Handlung nach § 16e (Z 2). -/
   z16e : Bool
-  anderesStrenger : Bool
   deriving DecidableEq, Repr
 
-/-- Strafrahmen des § 16h SanktG 2024. -/
+/-- Strafrahmen des § 16h SanktG 2024 (ohne Subsidiaritätsklausel: der Wortlaut hat keine). -/
 def GrobFahrlaessig.rahmen (g : GrobFahrlaessig) : Rahmen :=
   if !g.grob || !(g.z16aZ4Militaergueter || g.z16e) then .nichtVonDieserNorm
-  else if g.anderesStrenger then .verdraengt
   else .freiheitBisZweiJahreOderGeld360
 
 /-! ### Beispiele (Nicht-Leerheit) -/
@@ -205,9 +216,10 @@ example : ({ beispielTransaktion with wertCent := 10000000 } : Verstoss16).rahme
 example : beispielMeldung.rahmen = .nichtZuBestrafen := by decide
 example : ({ beispielMeldung with inEigenschaftBekannt := false } : Meldung16b).rahmen = .freiheitBisEinJahrOderGeld180 := by decide
 example : (Verstoss16a.mk true true 0 true false).rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
+example : (Verstoss16a.mk true true 200000000 false true).rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
 example : (Verstoss16a.mk true true 0 false false).rahmen = .freiheitBisDreiJahre := by decide
-example : (Kriegsmaterial16e.mk true true false).rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
-example : (GrobFahrlaessig.mk true false true false).rahmen = .freiheitBisZweiJahreOderGeld360 := by decide
+example : (Kriegsmaterial16e.mk true true).rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
+example : (GrobFahrlaessig.mk true false true).rahmen = .freiheitBisZweiJahreOderGeld360 := by decide
 example : mitHumanitaer .freiheitBisDreiJahre .ja = .nein := by decide
 example : mitHumanitaer .freiheitBisDreiJahre .offen = .offen := by decide
 example : mitHumanitaer .nichtVonDieserNorm .nein = .nein := by decide
