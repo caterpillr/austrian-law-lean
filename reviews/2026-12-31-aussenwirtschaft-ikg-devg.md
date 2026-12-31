@@ -27,3 +27,25 @@ Ohne Befund: `kleinstunternehmen` (Grenzen, `<`, „oder“ inklusiv), Schwellen
 - Fragen: 30 Prozent außerhalb Teil 1: ja (bei Erwerb von unter 25 Prozent aus). Start-up mit 8 Beschäftigten, 1,5 Mio Umsatz: nein. 4 + 6 Prozent bei Kontrolle: zusammen, 10 Prozent erreicht. Inländerin ab 11. 1. 2027: ab 12. 4. 2027 (Prognose-Lesart: früher).
 - IKG: Teil 1 999 nein, 1000 ja; sonst 2499 nein, 2500 ja (jeweils ohne beherrschenden Einfluss). 9 Beschäftigte und 199 999 999 Cent: ausgenommen; 10: nicht; 200 000 000 Cent: nur ausgenommen, wenn die Bilanzsumme darunter liegt. 24. 7. 2020: IKG nicht anwendbar; 25. 7. 2020: anwendbar.
 - DevG: 11. 4. 2027 nein, 12. 4. ja; Beginn 31. 1. 2027: 30. 4. nein, 1. 5. ja (ohne Wohnsitz).
+
+## Erledigung
+
+| Fund | Erledigung |
+| --- | --- |
+| 1 · Lücke bei lit a | Befund zurückgenommen: § 2 Abs 1 Z 3 nennt Zusatzbedingungen nur für lit b bis d; `tatbestand` gibt für `unternehmen` `ja` (Lesart mit Gegenlesart im Dateikopf; Satz `unternehmen_ohne_zusatzbedingung`). |
+| 1 · nur eine Art je Fall | `Fall.arten : List Erwerbsart`, Kleene-Oder (`tatbestand`); Satz `zwei_arten_eine_reicht`, `beherrschend_allein`. |
+| 1 · Ausschlüsse vor dem Datum | Datumsprüfung zuerst (`genehmigungspflicht`); Satz `ikg_geltungsbeginn_grenze` mit Kleinstunternehmen vor dem Stichtag. |
+| 2 · Schwelle 30 auf 31 Prozent | Lesart im Dateikopf: gezählt werden die Anteile des einen Erwerbsvorgangs (OGH 1 Ob 87/26i); Gegenlesart benannt. |
+| 2 · österreichisches Unternehmen | als Annahme im Dateikopf benannt („Annahme … nicht geprüft“). |
+| 2 · § 5 Abs 3 nicht modelliert, Antwort `nein` | im Dateikopf und in `## Nicht modelliert`: die Antwort gilt nur ohne solche Vereinbarung. Eine Eingabe dafür fehlt (offen). |
+| 2 · § 5 Abs 2 als Sammelwertung | `Fremder` mit vier Wertungen `z1` bis `z4`; Satz `zurechnung_vereinbarung`. Die Schwellen in Z 1 bis 3 sind Eingaben des Aufrufers (offen). |
+| 2 · DevG Prognose-Lesart | im Dateikopf benannt, mit Gegenlesart und Beispiel (`inlaender_drei_monate_grenze`). |
+| 2 · DevG `## Rechtsprechung` fehlt | offen: die Abfrage zu § 1 Z 11 hat der Reader nicht geliefert (`RIS-WANT.md` Punkt 2); RS-Nummern aus dem Bericht nicht übernommen, weil nicht gelesen. |
+| 2 · DevG Z 12 im Titel | Titel auf Z 11 beschränkt; Z 12 als Verneinung im Dateikopf. |
+| 2 · IKG-Kopf `sitzAusserhalb` | Kopf korrigiert (`auslaendisch`, Tatsache); § 1 Z 2 als nicht modelliert genannt. |
+| 2 · Frage DevG „ab dem 12. April“ | Antwort auf die beiden Stichtage beschränkt („Andere Tage sind nicht nachgerechnet“). |
+| 3 · Z 14 „Ausnahme für Drittstaaten“ | berichtigt: Z 14 ist die Begriffsbestimmung Drittstaat. |
+| 3 · Docstrings, Fragetexte | Fragen umformuliert (Start-up, Investor aus Kanada, „vor dem Vollzug“ gestrichen). |
+| 3 · Lit-Bezeichnungen | `lit a` bis `c` der Ziffer 3 = § 1 Z 3 lit b bis d, korrigiert im Kopf, in den Lesarten und in den Fragen. |
+| 4 · Testlücken | Sätze `kleinst_grenze` (Bilanzsumme allein), `beherrschend_allein`, `zurechnung_vereinbarung`, `zwei_arten_eine_reicht`. |
+| 4 · Commit ohne `stand/`, Importliste | im Integrationscommit nachgeholt (`stand/IKG-20011250.json`, `stand/DevG-2004-20003062.json`, `AustrianLawLean.lean`). |
