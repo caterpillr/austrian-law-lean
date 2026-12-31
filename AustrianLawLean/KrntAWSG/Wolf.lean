@@ -182,6 +182,15 @@ theorem frist_offen_nie_nein (e n : Datum) (h : Datum.le n (fristEnde e) = false
   have hle : ¬ (Datum.le n (fristEnde e) = true) := by simp [h]
   simp [hle]
 
+/-- Ein Jagdgebiet in 10 000 m Entfernung liegt noch im Umkreis (Grenze eingeschlossen; Lesart). -/
+theorem umgebung_10000 : inUmgebung false 10000 = true := by decide
+
+/-- Ein Jagdgebiet in 10 001 m Entfernung liegt außerhalb des Umkreises. -/
+theorem umgebung_10001 : inUmgebung false 10001 = false := by decide
+
+/-- Das eigene Jagdgebiet des Ereignisses zählt unabhängig von der Entfernung. -/
+theorem umgebung_eigenes : inUmgebung true 99999 = true := by decide
+
 /-- Vorhaltung in 24 Stunden ist rechtzeitig. -/
 theorem vorhaltung_24 : vorhaltungRechtzeitig 24 = true := by decide
 
