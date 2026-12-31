@@ -26,6 +26,10 @@ Zitate (wörtlich, gekürzt mit …):
 * **Geldstrafe für Jugendliche** (§ 13 Abs 8): erst, wenn die soziale Leistung nach Abs 4 nicht in Frage kommt oder scheitert;
   vorher kann die Behörde nach Abs 2 absehen. Der Betrag ist deshalb nur eine Obergrenze.
 
+* **Unter 14** (§ 4 Abs 1 VStG): Wer zur Tatzeit das 14. Lebensjahr noch nicht zurückgelegt hat, ist nicht strafbar. Das Verbot des § 9
+  Abs 3a gilt trotzdem. Zwischen 14 und 18 fehlt die Zurechnung, wenn die nötige Reife aus besonderen Gründen fehlt (§ 4 Abs 2 VStG);
+  gerechnet wird der Regelfall mit dieser Reife.
+
 ## Nicht modelliert
 
 * Ersatzfreiheitsstrafe und Verfall (§ 13 Abs 9), Bescheid und Mitteilungen.
@@ -119,13 +123,13 @@ def erwachsenerStrafbar (tag : Datum) (alter : Nat) (angebotenOderVersucht : Boo
     und (ofBool (!jung alter)) (und gefaehrdet (oder (ofBool angebotenOderVersucht) vorkehrungenUnterlassen))
   else offen
 
-/-- § 13 Abs 1 Z 8 und Abs 1a: Begeht der Jugendliche eine Verwaltungsübertretung? Ein Erwerb oder Besitz, der Folge eines
-Testkaufs ist, ist keine; der Gebrauch wird nicht ausgenommen.
+/-- § 13 Abs 1 Z 8 und Abs 1a mit § 4 Abs 1 VStG: Begeht der Jugendliche eine strafbare Verwaltungsübertretung? Ein Erwerb oder
+Besitz, der Folge eines Testkaufs ist, ist keine; der Gebrauch wird nicht ausgenommen. Unter 14 ist niemand strafbar.
     @key 20000130/p13/abs1/z8
     @key 20000130/p13/abs1a/satz1 -/
 def jugendlicherUebertretung (tag : Datum) (verordnet : Wertung) (alter : Nat) (nurErwerbOderBesitz testkauf : Bool) : Wertung :=
   if gilt tag then
-    if nurErwerbOderBesitz && testkauf then nein else erwerbBesitzGebrauchVerboten tag verordnet alter
+    if alter < 14 || (nurErwerbOderBesitz && testkauf) then nein else erwerbBesitzGebrauchVerboten tag verordnet alter
   else offen
 
 /-- § 13 Abs 8: Höchste Geldstrafe für Jugendliche in Cent.
@@ -150,10 +154,12 @@ theorem erwachsene_strafbar :
       erwachsenerStrafbar ⟨2026, 12, 31⟩ 18 false nein ja = nein ∧ erwachsenerStrafbar ⟨2026, 12, 31⟩ 17 true ja ja = nein ∧
       erwachsenerHoechststrafeCent = 700000 ∧ ersatzfreiheitsstrafeWochen = 6 := by decide
 
-/-- Jugendliche: Testkauf schützt Erwerb und Besitz, nicht den Gebrauch; Höchststrafe 200, erschwerend 300 Euro. -/
+/-- Jugendliche: strafbar erst ab 14, das Verbot gilt auch davor; Testkauf schützt Erwerb und Besitz, nicht den Gebrauch; Höchststrafe 200, erschwerend 300 Euro. -/
 theorem jugendliche_strafbar :
     jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 16 true true = nein ∧ jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 16 false true = ja ∧
       jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 16 true false = ja ∧ jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 18 false false = nein ∧
+      jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 13 false false = nein ∧ jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 14 false false = ja ∧
+      erwerbBesitzGebrauchVerboten ⟨2026, 12, 31⟩ ja 13 = ja ∧
       jugendHoechststrafeCent false = 20000 ∧ jugendHoechststrafeCent true = 30000 := by decide
 
 /-- Vor dem 1. November 2013 und nach dem 31. Dezember 2028 rechnet das Modell nicht; die Randtage gelten. -/

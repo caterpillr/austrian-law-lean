@@ -105,8 +105,8 @@ theorem frage_spielapparate_vbg_strafe :
 Schießen auf Menschen oder durch Zerstören von Gebäuden Punkte macht?
 **Antwort:** Nein, wenn das Spiel menschenverachtende Brutalität oder Gewalt verherrlicht: Dann darf es unter 18 weder
 erwerben noch besitzen oder benutzen, und niemand darf es Ihrem Kind zugänglich machen (§ 9 Oö. Jugendschutzgesetz 2001). Ob
-verherrlicht wird, ist im Einzelfall zu beurteilen; auch ein anderes Spiel kann jugendgefährdend sein. Jugendliche, die
-dagegen verstoßen, begehen eine Verwaltungsübertretung; Erwachsene, die es zugänglich machen, riskieren bis zu 7.000 Euro. -/
+verherrlicht wird, ist im Einzelfall zu beurteilen; auch ein anderes Spiel kann jugendgefährdend sein. Jugendliche ab 14, die
+dagegen verstoßen, begehen in der Regel eine Verwaltungsübertretung, jüngere Kinder sind nicht strafbar (§ 4 VStG); Erwachsene, die es zugänglich machen, riskieren bis zu 7.000 Euro. -/
 theorem frage_oberoesterreich_spiel_jugend :
     jugendlichVerboten ⟨2026, 12, 31⟩ beispielKampf 16 = ja ∧ jugendlichVerboten ⟨2026, 12, 31⟩ beispielKampf 18 = nein ∧
       jugendlichVerboten ⟨2026, 12, 31⟩ { beispielKampf with erfolgVerletzungOderToetung := false, erfolgZerstoerungSachwerte := true } 16 = ja ∧
@@ -114,6 +114,7 @@ theorem frage_oberoesterreich_spiel_jugend :
       aggressionsfoerdernd { beispielKampf with aktiverEingriff := false } = nein ∧
       AustrianLawLean.OoeJSchG.Gefaehrdung.angebotVerboten ⟨2026, 12, 31⟩ ja 16 = ja ∧
       AustrianLawLean.OoeJSchG.Gefaehrdung.jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 16 false false = ja ∧
+      AustrianLawLean.OoeJSchG.Gefaehrdung.jugendlicherUebertretung ⟨2026, 12, 31⟩ ja 13 false false = nein ∧
       AustrianLawLean.OoeJSchG.Gefaehrdung.erwachsenerHoechststrafeCent = 700000 := by
   decide
 
