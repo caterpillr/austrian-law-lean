@@ -20,7 +20,7 @@ AB_WANN = {
     "zustellung": "Zustellung", "zustellungOderVerkuendung": "Zustellung oder mündliche Verkündung", "ausfertigung": "Datum der Ausfertigung",
     "dienstantritt": "vereinbarter Dienstantritt oder letzter Tag der Frist dafür", "erstesAntreten": "erstes Antreten zur Prüfung", "belehrungVordienst": "Belehrung", "leistungOderAufwand": "erbrachte Leistung oder entstandener Aufwand", "ablehnungOderZwoelfMonate": "endgültige Ablehnung, ohne Entscheidung nach zwölf Monaten",
     "eintrittOderKenntnis": "Eintritt der Tatsache, bei nachgewiesener späterer Kenntnis diese",
-    "rueckwaertsKarenzEndeMutter": "rückwärts vom Ende der Karenz der Mutter", "inbetriebnahmeAnlage": "Inbetriebnahme", "zuerkennungZuschuss": "Zuerkennung",
+    "rueckwaertsKarenzEndeMutter": "rückwärts vom Ende der Karenz der Mutter", "rueckwaertsKarenzOderTeilzeitEndeMutter": "rückwärts vom Ende der Karenz oder Teilzeit der Mutter", "inbetriebnahmeAnlage": "Inbetriebnahme", "zuerkennungZuschuss": "Zuerkennung",
     "erteilungGenehmigung": "Genehmigung der Räume, sonst Ende der letzten Betreuung",
     "kenntnisOderFreiheit": "Kenntnis, bei Behinderung deren Ende",
     "uebergabeMandat": "Übergabe oder Hinterlassen am Tatort", "bekanntgabe": "Bekanntgabe", "zustellungUrteil": "Zustellung des Urteils",

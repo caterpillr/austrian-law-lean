@@ -1,0 +1,28 @@
+digraph "Tirol: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAnzeige binnen 8 Wochen ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAnzeige binnen 8 Wochen ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es ein Baugrundstück? (bebaut,\nBauland, Vorbehalts- oder Sonderfläche,\nEntwicklungsbereich)", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Ist es ein Baugrundstück? (bebaut, Bauland, Vorbehalts- oder Sonderfläche, Entwicklungsbereich)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#dbe9f7"];
+  "unbebaut" [label="Ist es unbebaut? (Nur Garage, Schuppen\noder Gartenhaus zählt als unbebaut.)", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Ist es unbebaut? (Nur Garage, Schuppen oder Gartenhaus zählt als unbebaut.)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#f2f2f2"];
+  "bfam" [label="Familie bis 3. Grad (auch Schwieger-),\nund Grund erklärungsfrei erworben oder\nnoch in der Baufrist?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Familie bis 3. Grad (auch Schwieger-), und Grund erklärungsfrei erworben oder noch in der Baufrist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "bsch" [label="Aufteilung nach Scheidung zwischen\nden früheren Partnern?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Aufteilung nach Scheidung zwischen den früheren Partnern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "bmit" [label="Sie sind schon Miteigentümer und lösen\ndie Gemeinschaft auf oder ändern die\nAnteile?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Sie sind schon Miteigentümer und lösen die Gemeinschaft auf oder ändern die Anteile?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "bau-frei" [label="Keine Erklärung nach § 9. Die Behörde\nbestätigt das auf Anzeige.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Keine Erklärung nach § 9. Die Behörde bestätigt das auf Anzeige.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#d0d0d0", peripheries=2];
+  "erklaerung" [label="Erklärung nötig: Sie bebauen innerhalb\nder Frist (meist 10 Jahre). Anzeige\nbinnen 8 Wochen ab Vertrag. In Vor-\nbehaltsgemeinden auch: kein neuer\nFreizeitwohnsitz.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Erklärung nötig: Sie bebauen innerhalb der Frist (meist 10 Jahre). Anzeige binnen 8 Wochen ab Vertrag. In Vor- behaltsgemeinden auch: kein neuer Freizeitwohnsitz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbehaltweiter" [label="Weiter mit dem Bild\n‚Vorbehaltsgemeinde‘", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Weiter mit dem Bild ‚Vorbehaltsgemeinde‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Zeigen Sie das Geschäft binnen\n8 Wochen ab Vertrag bei der Grundver-\nkehrsbehörde an und fragen Sie.\nSchon später? Sofort anzeigen.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.pflicht4Regel", tooltip="Offen: Zeigen Sie das Geschäft binnen 8 Wochen ab Vertrag bei der Grundver- kehrsbehörde an und fragen Sie. Schon später? Sofort anzeigen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Für Österreicher und Gleichgestellte\nkeine Pflicht nach diesem Gesetz.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Für Österreicher und Gleichgestellte keine Pflicht nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "unbebaut" [label="ja"];
+  "unbebaut" -> "bfam" [label="ja"];
+  "bfam" -> "bau-frei" [label="ja"];
+  "bfam" -> "bsch" [label="nein"];
+  "bsch" -> "bau-frei" [label="ja"];
+  "bsch" -> "bmit" [label="nein"];
+  "bmit" -> "bau-frei" [label="ja"];
+  "bmit" -> "erklaerung" [label="nein"];
+  "unbebaut" -> "vorbehaltweiter" [label="nein"];
+  "unbebaut" -> "offen" [label="weiß nicht"];
+  "bau" -> "ohne" [label="nein"];
+  "bau" -> "offen" [label="weiß nicht"];
+}

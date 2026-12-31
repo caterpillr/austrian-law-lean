@@ -330,6 +330,17 @@ DIAGRAMM_SEITEN = [
     ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/orf-beitrag-diagramm.md", "diagramme/orf-beitrag.html"),
+    ("site/grund-diagramme.md", "diagramme/grund.html"),
+    ("site/wildschaden-diagramm.md", "diagramme/wildschaden.html"),
+    ("site/grundkauf-bgld-diagramm.md", "diagramme/grundkauf-bgld.html"),
+    ("site/grundkauf-noe-diagramm.md", "diagramme/grundkauf-noe.html"),
+    ("site/grundkauf-ooe-diagramm.md", "diagramme/grundkauf-ooe.html"),
+    ("site/grundkauf-ktn-diagramm.md", "diagramme/grundkauf-ktn.html"),
+    ("site/grundkauf-sbg-diagramm.md", "diagramme/grundkauf-sbg.html"),
+    ("site/grundkauf-stmk-diagramm.md", "diagramme/grundkauf-stmk.html"),
+    ("site/grundkauf-tirol-diagramm.md", "diagramme/grundkauf-tirol.html"),
+    ("site/grundkauf-vbg-diagramm.md", "diagramme/grundkauf-vbg.html"),
+    ("site/grundkauf-wien-diagramm.md", "diagramme/grundkauf-wien.html"),
     ("site/autoimport-diagramm.md", "diagramme/autoimport.html"),
     ("site/grunderwerbsteuer-diagramm.md", "diagramme/grunderwerbsteuer.html"),
     ("site/steuererklaerung-diagramm.md", "diagramme/steuererklaerung.html"),
@@ -576,6 +587,7 @@ THEMA_GESETZ = {
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung BgldRPG EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG SbgGSG "
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG "
        "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
     4: "RHPG LuftEG FWBG BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG OoeAWG StmkAWG TirAWG UVPG IGL IGL2027 LMSVG "
@@ -2032,6 +2044,13 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Luftreinhaltung": 6,  # AustrianLawLean/Fragen/Luftreinhaltung.lean (IG-L 2027: Tempolimit, Plan, Schadenersatz)
     "TirolRGV": 2,  # AustrianLawLean/Fragen/TirolRGV.lean (Reisegebühren Tirol: Dienstreise, Gebühren, Fristen)
+    "KatastrophenplaeneTirol": 5,  # AustrianLawLean/Fragen/KatastrophenplaeneTirol.lean
+    "OoeVaeterKarenz": 2,  # AustrianLawLean/Fragen/OoeVaeterKarenz.lean
+    "GluecksspielKaernten": 6,  # AustrianLawLean/Fragen/GluecksspielKaernten.lean
+    "VolksrechteSteiermarkLand": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkLand.lean
+    "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean
+    "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
+    "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)

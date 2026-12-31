@@ -430,19 +430,25 @@ def stmkLage (d : StmkVAG.Anzeige.Deckung) (i : Bool) (v : StmkVAG.Anzeige.Veran
     staette := Wertung.ofBool (decide (d = .staettenbewilligung)),
     mobil := Wertung.ofBool (decide (d = .mobil) || decide (d = .gasthaus)),
     gross := Wertung.ofBool (decide (StmkVAG.Anzeige.grossveranstaltung v)),
-    klein := if StmkVAG.Anzeige.kleinTatsachenMitGasthaus i v then Wertung.nicht v.gefaehrdung else .nein }
+    klein := StmkVAG.Geltung.klein v i }
 
-/-- **Satz:** Ohne Ausnahme und öffentlich trifft der Kasten das Verfahren des Modells; bei offener Gefährdung führt er zur
-Anzeige, bei strittiger Großveranstaltung zum Kasten ‚offen‘. -/
+/-- **Satz:** Ohne Ausnahme und öffentlich trifft der Kasten das Verfahren des Modells; bei offener Gefährdung oder wenn nur
+eine der beiden Personenzahlen über 300 liegt, führt er zur Anzeige, bei strittiger Großveranstaltung zum Kasten ‚offen‘. -/
 theorem stmk_wie_modell (d : StmkVAG.Anzeige.Deckung) (i : Bool) (v : StmkVAG.Anzeige.Veranstaltung) :
     auswerten (stmkLage d i v) stmkBaum =
       match StmkVAG.Anzeige.verfahrenMitDeckung d i v with
       | .melden => .sMelden | .bewilligen => .sAntrag | .anzeigen => .sAnzeigen
       | .offen => if d = .keine then .sAnzeigen else .sStrittig := by
-  unfold stmkLage StmkVAG.Anzeige.verfahrenMitDeckung
+  have hz : StmkVAG.Anzeige.grossveranstaltung
+      (if i then { v with beginnStunde := 8, endeStunde := 23 } else v) ↔ StmkVAG.Anzeige.grossveranstaltung v := by
+    cases i <;> exact Iff.rfl
+  have hw : (if i then { v with beginnStunde := 8, endeStunde := 23 } else v).gefaehrdung = v.gefaehrdung := by
+    cases i <;> rfl
+  unfold stmkLage StmkVAG.Anzeige.verfahrenMitDeckung StmkVAG.Geltung.klein StmkVAG.Anzeige.verfahren
   by_cases h1 : StmkVAG.Anzeige.grossveranstaltung v <;>
-    by_cases h2 : StmkVAG.Anzeige.kleinTatsachenMitGasthaus i v <;> cases d <;> simp [h1, h2] <;>
-    cases v.gefaehrdung <;> decide
+    by_cases h2 : StmkVAG.Anzeige.kleinTatsachen (if i then { v with beginnStunde := 8, endeStunde := 23 } else v) <;>
+    by_cases h3 : StmkVAG.Anzeige.kleinTatsachenEineZahl (if i then { v with beginnStunde := 8, endeStunde := 23 } else v) <;>
+    cases d <;> simp [h1, h2, h3, hz, hw] <;> cases v.gefaehrdung <;> decide
 
 /-- **Satz:** Melden 2 Wochen, Anzeigen 6 Wochen vorher. -/
 theorem stmk_fristen : StmkVAG.Anzeige.frist .melden = some (2 * 7) ∧ StmkVAG.Anzeige.frist .anzeigen = some (6 * 7) := by decide

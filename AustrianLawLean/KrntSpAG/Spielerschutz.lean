@@ -40,8 +40,8 @@ der geltenden Fassung. Das Modell macht keine Aussage über Spielverläufe vor d
 
 ## Rechtsprechung
 
-* Suche im Zwischenspeicher (Stand 29. Dezember 2026): die Vwgh- und Lvwg-Treffer zum Gesetz betreffen § 25 Abs 4 und
-  § 8 Abs 7 und 8 sowie das Baurecht. Kein Treffer zu § 15 Abs 1 oder Abs 3 im Zwischenspeicher.
+* Gesucht (31. Dezember 2026): VwGH-Rechtssätze zur Norm ‚Spiel- und GlücksspielautomatenG Krnt‘, 5 Treffer, alle zu Ro 2014/02/0026
+  (§ 1 Abs 6 und § 9), keiner zu § 15. Die Entscheidungstexte und die Landesverwaltungsgerichte sind nicht abgefragt.
 * Daraus folgt: keine höchstgerichtliche Auslegung des Spielerschutzes. Die Lesarten sind Lesarten des Wortlauts.
 
 ## Nicht modelliert

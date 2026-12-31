@@ -16,9 +16,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+        "AustrianLawLean/OoeVaeKG/Karenz.lean",
+        "AustrianLawLean/OoeVaeKG/Teilzeit.lean"
       ],
       "historisch": [
+        "LOO40002683",
         "LOO40011759"
       ]
     },
@@ -67,6 +69,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/OoeVaeKG/Adoption.lean",
         "AustrianLawLean/OoeVaeKG/Karenz.lean"
       ],
       "historisch": [
@@ -87,6 +90,114 @@
         "AustrianLawLean/OoeVaeKG/Karenz.lean"
       ],
       "notiz": "Geltungsbeginn, § 14 Abs 2 gerechnet"
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40007065",
+      "hash": "sha256:de60d7764d54af9cc1d94d9f9e5cf07240990add1d60a018299a9c9192651704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40002687",
+      "hash": "sha256:729ddf20a94abbd1fbec6dc2658204a92044e2f399d8ed6cd5ba754993792015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LOO40004948",
+      "hash": "sha256:34eb09d9437b08ed32b9751ff1de39c32817afc6387371ec2638bb53c129982b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40011761",
+      "hash": "sha256:b58ec344c67ecf70a88c8d8315ac98f6c16c9afb08459c044efaf5a42bbfb49a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LOO40004949",
+        "LOO40002690",
+        "LOO40000871"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40011762",
+      "hash": "sha256:b73392384c4f0af0b85b3450f25ace670a26e797ca3d2fd373964a6c64390fa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LOO40004950",
+        "LOO40002691",
+        "LOO40000872"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40025394",
+      "hash": "sha256:93da301d43ea4c411a4fa4caa4b59a2762c8871ecfea874d121f73e42ab2cd28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Adoption.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40004951",
+      "hash": "sha256:7bc7bbfbc0e3875dde543ea52566d6b3b7c1d0f368f006269907d8f06c9204a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Teilzeit.lean"
+      ]
     }
   ]
 }

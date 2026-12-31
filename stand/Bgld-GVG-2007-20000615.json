@@ -32,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Erwerber.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
@@ -49,6 +50,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Erwerber.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
@@ -109,6 +111,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -137,6 +140,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -152,6 +156,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ],
       "notiz": "Abs 2 (Bescheid als Bieternachweis)"
@@ -266,6 +271,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean",
         "AustrianLawLean/BglGVG/Verfahren.lean"
       ]
     },
@@ -324,7 +330,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BglGVG/Auslaender.lean"
+        "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/DiagrammKauf.lean"
       ]
     }
   ],

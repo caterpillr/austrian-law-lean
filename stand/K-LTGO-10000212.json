@@ -1,0 +1,55 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000212",
+  "indizes": [
+    "05 Landtag, Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LTGO",
+      "gesetzesnummer": "10000212",
+      "art": "§",
+      "nummer": "68a",
+      "dokumentnummer": "LKT40020596",
+      "hash": "sha256:73351e8fbf817f134d0430fd0e06ab73f07fb0ac93e0c8bd4eb33200cdb34054",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LKT40016107",
+        "LKT40011540"
+      ],
+      "dateien": [
+        "AustrianLawLean/KLTGO/Beschluss.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LTGO",
+      "gesetzesnummer": "10000212",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40016083",
+      "hash": "sha256:1a4d05187591bcdc1360f35fbdfde343546a356f22303036ffe93b2a35b72abd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLTGO/Beschluss.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LTGO",
+      "gesetzesnummer": "10000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LKT12004117",
+      "hash": "sha256:dca30c5fe6c5d32b410da3a2b0256e01d6451f5050e2aae28244c87b3f9fc588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLTGO/Beschluss.lean"
+      ]
+    }
+  ]
+}
