@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20004488",
+  "indizes": [
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "Ausnahme KV freie Berufe (BGBl. II Nr. 471/2005)",
+      "gesetzesnummer": "20004488",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40073235",
+      "hash": "sha256:38dd2dfd3bcc2bc8dee67c8ba501aa29187f098f28cd23c6ac13031c1e1ebf8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Ausnahmen.lean"
+      ]
+    }
+  ]
+}

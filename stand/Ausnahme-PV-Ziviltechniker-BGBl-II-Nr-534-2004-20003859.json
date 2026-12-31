@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20003859",
+  "indizes": [
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "Ausnahme PV Ziviltechniker (BGBl. II Nr. 534/2004)",
+      "gesetzesnummer": "20003859",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40061136",
+      "hash": "sha256:047255cbcd71ac3ed2cd7b7f434721852b3cf2b6d69641754e7a8b8d5a47c02d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/Ausnahmen.lean"
+      ]
+    }
+  ]
+}
