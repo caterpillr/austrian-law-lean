@@ -69,8 +69,23 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/MarkSchG/Schutzdauer.lean"
+        "AustrianLawLean/MarkSchG/Schutzdauer.lean",
+        "AustrianLawLean/MarkSchG/Widerspruch.lean"
       ]
+    },
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40113650",
+      "hash": "sha256:6216e23879e50bc7b9408d0649ddfecb5fd03f6a77cffc74dc8b1b5042e46a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Widerspruch.lean"
+      ],
+      "notiz": "Patentamtsgebührengesetz; Gebühren zum Widerspruch und zum Nichtigkeitsantrag"
     }
   ]
 }

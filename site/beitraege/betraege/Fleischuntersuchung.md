@@ -1,0 +1,3 @@
+## Selbständige und kleine Betriebe
+| Steiermark, Fleischuntersuchung beim Schlachten: Pauschale für die erste Einheit; jede weitere bis zur sechsten (nicht, wenn der Bund die Gebühr Ihres Betriebs festsetzt) | 37,60 € und 14,20 € | 38,80 € und 14,70 € | [§ 2 StFlUGV](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035520/LST40035520.html), *LGBl. Stmk 117/2026* · [Modell](AustrianLawLean/StmkFleischUGV/Gebuehren.lean) |
+| Kärnten, Fleischuntersuchung beim Schlachten: Basisgebühr je Schlachtvorgang | 13,97 € | noch nicht kundgemacht | [§ 1 K-FlUGV](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020837/LKT40020837.html) · [Modell](AustrianLawLean/KrntFleischUG/Tarif.lean) |
