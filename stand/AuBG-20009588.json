@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20009588",
+  "indizes": [
+    "76 Anerkennungen"
+  ],
+  "normen": [
+    {
+      "kurz": "AuBG",
+      "gesetzesnummer": "20009588",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40244498",
+      "hash": "sha256:1cd1800bfe1074bca235d1bf1082b5f91d8fb459787fd987b68d95a77d170f40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GesundheitsAnerkennung/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "AuBG",
+      "gesetzesnummer": "20009588",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40230983",
+      "hash": "sha256:d8e3959eacffcefbf69902b85cd91c109e84399fdbe297029c2b797546d5d373",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GesundheitsAnerkennung/Gemeinsam.lean"
+      ]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 * @nicht-modelliert 20002351/p89/abs11: Inkrafttreten; soweit es Funktionen betrifft, steht es unter Geltungsbeginn.
 * @nicht-modelliert 20002351/p89/abs12: Inkrafttreten; soweit es Funktionen betrifft, steht es unter Geltungsbeginn.
 * @nicht-modelliert 20002351/p89/abs13: Inkrafttreten; soweit es Funktionen betrifft, steht es unter Geltungsbeginn.
-* §§ 10 bis 13 und 39 bis 43 (Anerkennung und Nostrifikation), §§ 73 bis 77 (Bewilligungen), §§ 50 bis 59 außer den Stunden
+* §§ 73 bis 77 (Bewilligungen), §§ 50 bis 59 außer den Stunden
   des § 52, § 83, § 87, § 88.
 
 Keine Rechtsauskunft. Siehe README.
