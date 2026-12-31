@@ -48,3 +48,36 @@ Die sechs Fragen und die Grenzfälle gehen im Ergebnis wie im Modell aus, außer
 | 13 | Docstrings kennzeichnen die zwei Sätze als Entfaltung der Definition; aus den Befunden genommen. |
 | 14 | Mit der Integration erzeugt. |
 | Nachgelesene Bestimmungen | § 50 Abs 5 (`zustellungRechtzeitigFuerAufruf`), § 33 Abs 1 Z 2 (`ausspracheAufVerlangen`) und § 40 Abs 6 (`einberufungRechtzeitig`) modelliert. |
+
+## Zweite Gegenprüfung
+
+Gegen die ganzen Gesetzestexte, ohne neue Abfrage der Rechtsprechung. Funde in Kurzform:
+
+| Fund | Klasse | Inhalt |
+| --- | --- | --- |
+| 0 | 1 | `verweisVerlangbar`: Liegt die Sitzung innerhalb der Verschiebung eines Endes am arbeitsfreien Tag, ergab sich „nein“ statt `offen`. |
+| 1 | 2 | `ausschussRechtzeitig` rechnete nur die drei Wochen, nicht die nächstfolgende Ausschusssitzung (§ 63 Abs 3). |
+| 2 | 3 | `dringlichkeitsantragRechtzeitig`: Übergabe des Wortlauts vor dem Beschluss fehlte (§ 19 Abs 3). |
+| 3 | 3 | Zu weite Aussage, die Geschäftsordnungen sagten nichts zum Wochenende. |
+| 4 | 3 | `ausspracheAufVerlangen`: Mitgliedschaft im Ausschuss, Schriftform und Reichweite des `nein` nicht gesagt. |
+| 5 | 3 | `einberufungRechtzeitig`: Anlass Ausscheiden aus der Landesregierung und Annahme zum Fünftel fehlten. |
+| 6 | 3 | Befund „drei Dinge“ war nur für das Verlangen bewiesen. |
+| 7 bis 9 | 4 | Klammern im Kopf; § 52 Abs 1 unter „Nicht modelliert“; persönliche Zustellung und Grenzbeispiele. |
+| 10 bis 13 | 4 | Beispiel mit `nein` und Wortlaute §§ 33, 40; Lesart „Gesamtredezeit“; Verlängerung des Untersuchungsausschusses; Parametername `fragen`. |
+| 14 | 4 | Sätze, die nur eine Definition auswerten, nicht gekennzeichnet. |
+
+## Erledigung
+
+| Fund | Was getan wurde |
+| --- | --- |
+| 0 | `offen`, sobald die Frist bei der Sitzung nicht sicher noch läuft; beide Gegenbeispiele als `example`. |
+| 1 | Neue Eingabe `naechsteAusschussSitzung`, mit Beispiel. |
+| 2 | Neue Eingabe `wortlautVorherUebergeben`, mit Beispiel. |
+| 3 | Aussage auf die Fristen ohne eigene Regel über freie Tage (Modulköpfe) bzw. auf Wochen- und Monatsfristen (Befund der Seite) beschränkt. |
+| 4, 5 | Im Docstring als Annahmen und Lesart genannt. |
+| 6 | Neuer Satz `muendlich_drei_bedingungen`. |
+| 7 bis 10 | Berichtigt und ergänzt. |
+| 11 | Als Lesart in Modulkopf und Frage genannt. |
+| 12 | `(konstituiert.plusMonate 12).plusMonate 3`, mit Grenzbeispiel 29. Februar 2028. |
+| 13 | Umbenannt in `fragen`. |
+| 14 | In Docstrings und Befunden als Auswertung gekennzeichnet. |

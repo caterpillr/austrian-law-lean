@@ -52,7 +52,7 @@ theorem frage_salzburg_verweis_bei_uebertragung :
 /-- **Frage:** Im steirischen Landtag redet ein Regierungsmitglied in der Aktuellen Stunde 15 Minuten. Verlängert sich die Stunde
     dadurch?
     **Antwort:** Nein. Erst wenn die Regierung insgesamt mehr als 15 Minuten spricht, verlängert sich die Redezeit um das, was darüber
-    liegt (§ 71 Abs 4 GeoLT 2005). -/
+    liegt (§ 71 Abs 4 GeoLT 2005). Der Text nennt die Gesamtredezeit; das Modell liest sie als Dauer der Stunde. -/
 theorem frage_steiermark_aktuelle_stunde :
     StmkLTGO.Anfragen.aktuelleStundeDauer false 15 = 60 ∧ StmkLTGO.Anfragen.aktuelleStundeDauer false 20 = 65 := by
   decide

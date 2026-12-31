@@ -19,7 +19,9 @@ Zitat (Wortlaut, RIS):
 * **„länger als drei Monate“ (Lesart):** Ein Aufenthalt, der mit dem Tag `beginn` anfängt, ist am Stichtag `stichtag` länger
   als drei Monate, wenn der Stichtag nach dem Tag liegt, an dem drei Monate ab `beginn` vollendet sind
   (`Datum.plusMonate beginn 3`, Klemmregel: am Monatsende endet ein Monat am letzten Tag des Zielmonats). Gegenlesart:
-  Tage statt Monate (dann fällt die Grenze auf eine andere Zahl).
+  Tage statt Monate. Setzt man etwa drei Monate mit 90 Anwesenheitstagen gleich und zählt den ersten Tag mit, ist beim
+  Aufenthalt ab 11. Jänner 2027 schon der 11. April 2027 der 91. Tag, die Antwort wäre dort `ja`
+  (Satz `tageslesart_unterschied`).
 * **Stichtag und Prognose (offen):** „sich länger als drei Monate … aufhalten“ kann den bisherigen Aufenthalt meinen oder
   auch eine Prognose. Hat der Aufenthalt am Stichtag schon länger als drei Monate gedauert, ist die Antwort ja. Davor
   ist sie offen, außer es steht fest, dass er nicht länger dauern wird (dann nein nach beiden Lesarten). Beispiel:
@@ -38,12 +40,14 @@ Zitat (Wortlaut, RIS):
 ## Rechtsprechung
 
 Zu § 1 Abs 1 Z 11 des Gesetzes von 2004 ist keine Entscheidung bekannt. Suche (31. 12. 2026) nach ‚Devisengesetz‘ beim
-VwGH (8 Treffer, bis 1992) und bei der Justiz (95 Treffer, bis 2010; die neueste gelesen, sie betrifft eine andere
-Bestimmung). Die übrigen Treffer sind nicht gelesen.
+VwGH (8 Treffer, bis 1992) und bei der Justiz (95 Treffer). Gelesen ist der neueste Entscheidungstext der Justizliste
+(1 Ob 129/09s aus 2010, zum früheren Devisengesetz idF BGBl. 1990/494, zu einer anderen Frage); ein Rechtssatz mit Datum
+2026 (RS0016327) betrifft § 877 ABGB. Die übrigen Treffer sind nicht gelesen.
 
 ## Befunde
 
-* Vor Ablauf von drei Monaten sagt das Gesetz nicht, ob die geplante Dauer schon zählt (`inlaender_drei_monate_grenze`).
+* Der Wortlaut lässt offen, ob vor Ablauf von drei Monaten die geplante Dauer schon zählt; das Modell gibt dort bei
+  erwarteter längerer Dauer `offen` aus (Beispiel `inlaender_drei_monate_grenze`).
 
 ## Geltungsbeginn
 
@@ -97,8 +101,22 @@ theorem inlaender_drei_monate_grenze :
     inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 4, 12⟩ = .ja := by
   decide
 
-/-- Steht fest, dass der Aufenthalt nicht länger als drei Monate dauern wird, ist die Antwort nach beiden Lesarten nein. -/
-theorem kurzer_aufenthalt_nein : inlaender false (some ⟨2027, 1, 11⟩) .nein ⟨2027, 2, 1⟩ = .nein := by decide
+/-- Ohne Wohnsitz, ab 2004, vom ersten Tag des Aufenthalts bis zum Ablauf der drei Monate: Steht fest, dass er nicht länger
+als drei Monate dauern wird, ist die Antwort nein (nach bisheriger Dauer und nach der Prognose). -/
+theorem kurzer_aufenthalt_nein {b stichtag : Datum} (hg : Datum.lt stichtag geltungsbeginn = false)
+    (hb : Datum.lt stichtag b = false) (h3 : Datum.lt (Datum.plusMonate b 3) stichtag = false) :
+    inlaender false (some b) .nein stichtag = .nein := by
+  simp [inlaender, hg, hb, h3]
+
+example : inlaender false (some ⟨2027, 1, 11⟩) .nein ⟨2027, 2, 1⟩ = .nein :=
+  kurzer_aufenthalt_nein (by decide) (by decide) (by decide)
+
+/-- Unterschied zur Zählung in Tagen: Der 90. Anwesenheitstag (erster Tag mitgezählt) liegt vor dem 11. April 2027, die
+Monatslesart gibt an diesem Tag noch `offen`. -/
+theorem tageslesart_unterschied :
+    Datum.lt (Datum.plusTage ⟨2027, 1, 11⟩ 89) ⟨2027, 4, 11⟩ = true ∧
+    inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 4, 11⟩ = .offen := by
+  decide +kernel
 
 /-- Ohne Wohnsitz und ohne Aufenthalt: nein. Ein Aufenthaltsbeginn nach dem Stichtag widerspricht der Eingabe (offen). -/
 theorem ohne_aufenthalt_nein :

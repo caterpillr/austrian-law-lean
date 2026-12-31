@@ -19,6 +19,8 @@ und 23 sind nicht modelliert.
 * **Drei volle Jahre (§ 18 Abs 1 lit b):** 36 Monate ununterbrochen; der letzte Tag der Jagdkarte zählt mit. Das Gesetz sagt
   ‚bereits … waren‘, daher zählt auch ein früherer Zeitraum. Gezählt wird nur, was vor dem Tag der Verpachtung abgelaufen ist;
   eine erst später endende Karte zählt nicht im Voraus.
+* **Jagdkarten aus Österreich und aus EWR- oder EU-Staaten:** Lit b verbindet beide Zeiträume mit ‚oder die‘. Ob sie
+  zusammengerechnet werden, lässt der Wortlaut offen; das Modell überlässt es der Eingabe `karteVon`/`karteBis`.
 * **21. Lebensjahr:** mit Beginn des Geburtstags (§ 903 ABGB), Lesart.
 * **Je 50 ha (§ 19 Abs 1):** angefangene 50 ha zählen nicht (abgerundet). Ein Gebiet unter 50 ha ergibt null Jäger.
 * **Halbjährige Kündigungsfrist zum Jahresende:** Die Frist ist zurückberechnet. Fällt der 30. Juni auf einen Sonn- oder
@@ -41,6 +43,8 @@ Zu den §§ 16 und 23 ist darüber hinaus nichts eingearbeitet.
 * Ob der Bevollmächtigte oder die Vereinsmitglieder die Jagd ordnungsgemäß ausüben können (§ 18 Abs 1a): Wertung des Aufrufers.
 * § 17 Abs 1 Fall der Neubildung nach § 12: derselbe Rest der Pachtdauer.
 * Die Strafbarkeit verspäteter Vorlage (§ 98 Abs 1 Z 8).
+* Die Übergangsregel zu § 101 Abs 9 des Kärntner Jagdgesetzes 1978: § 18 Abs 2 letzter Satz (Eignungsnachweis) gilt nicht für
+  Personen ohne österreichische Staatsbürgerschaft, die beim Inkrafttreten jenes Gesetzes schon Pächter waren.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -121,11 +125,12 @@ def beiGemeindejagdOffen (gemeindejagd : Bool) (w : Wertung) : Wertung :=
   if gemeindejagd then Wertung.und w .offen else w
 
 /-- § 16 Abs 3 Satz 2: Der Pächter hat den Vertrag binnen acht Tagen nach dem Abschluss vorzulegen. `vorlage` ist der Tag des
-    Einlangens. Bei Gemeindejagden höchstens `offen` (Abs 4).
+    Einlangens. Bei Gemeindejagden immer `offen` (Abs 4): Nach § 29 Abs 1 legt nach einer Versteigerung der Bürgermeister
+    ‚unverzüglich‘ vor, ob daneben die acht Tage gelten, ist offen.
     @key 20000013/p16/abs3/satz2 -/
 def vorlageRechtzeitig (gemeindejagd : Bool) (abschluss vorlage : Datum) : Option Wertung :=
   if Datum.lt abschluss inkrafttreten2018 then none
-  else some (beiGemeindejagdOffen gemeindejagd (antragsfrist abschluss (Datum.plusTage abschluss 8) vorlage))
+  else some (if gemeindejagd then .offen else antragsfrist abschluss (Datum.plusTage abschluss 8) vorlage)
 
 /-- Ob die Behörde bis zum Tag `tag` die Entscheidungsfrist ungenützt verstreichen ließ. `entschieden` ist der Tag der
     Entscheidung, falls eine erging; eine spätere Entscheidung beseitigt den Fristablauf nicht. -/
@@ -223,20 +228,26 @@ def mitpachtZulaessig (tag : Datum) (gemeindejagd : Bool) (bs : List Bewerber) (
 
 /-- § 18 Abs 3: An eine juristische Person darf nur verpachtet werden, wenn ihr Bevollmächtigter die Voraussetzungen des
     Abs 1 erfüllt und die Verpflichtungen für den Fall der Kündigung oder ihres Untergangs gesichert sind. Bei
-    Hauptniederlassung außerhalb von EWR und EU gilt Abs 2 sinngemäß (`auslandErfuellt`).
+    Hauptniederlassung außerhalb von EWR und EU gilt Abs 2 sinngemäß (`auslandErfuellt`). Bei einer Gemeindejagd muss außerdem
+    der Hauptwohnsitz des Bevollmächtigten die persönliche Ausübung ermöglichen (§ 18 Abs 1a, `wohnsitzErmoeglicht`).
     @key 20000013/p18/abs3 -/
-def juristischePersonZulaessig (bevollmaechtigter : Wertung) (sichergestellt imEwr : Bool) (auslandErfuellt : Wertung) : Wertung :=
+def juristischePersonZulaessig (bevollmaechtigter : Wertung) (sichergestellt imEwr : Bool) (auslandErfuellt : Wertung)
+    (gemeindejagd : Bool) (wohnsitzErmoeglicht : Wertung) : Wertung :=
   Wertung.und bevollmaechtigter <|
-  Wertung.und (Wertung.ofBool sichergestellt) (if imEwr then .ja else auslandErfuellt)
+  Wertung.und (Wertung.ofBool sichergestellt) <|
+  Wertung.und (if gemeindejagd then wohnsitzErmoeglicht else .ja) (if imEwr then .ja else auslandErfuellt)
 
 /-- § 18 Abs 4: An einen Verein nur, wenn die Pachtung sein satzungsgemäßer Zweck ist und die Verpflichtungen gesichert sind
     (lit a), Bevollmächtigter (lit b) und Jagdleiter (lit c) die Voraussetzungen des Abs 1 erfüllen, die Ausübung unter
-    einheitlicher Leitung gewährleistet ist und die Zahl der Mitglieder mit Jagdkarte § 19 entspricht (lit d).
+    einheitlicher Leitung gewährleistet ist und die Zahl der Mitglieder mit Jagdkarte § 19 entspricht (lit d). Bei einer
+    Gemeindejagd muss außerdem der Hauptwohnsitz der überwiegenden Zahl der Mitglieder die persönliche Ausübung ermöglichen
+    (§ 18 Abs 1a, `wohnsitzMitglieder`).
     @key 20000013/p18/abs4 -/
 def jagdgesellschaftZulaessig (zweckPacht sichergestellt einheitlicheLeitung : Bool) (bevollmaechtigter jagdleiter : Wertung)
-    (mitgliederMitKarte hoechstzahl : Nat) : Wertung :=
+    (mitgliederMitKarte hoechstzahl : Nat) (gemeindejagd : Bool) (wohnsitzMitglieder : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (zweckPacht && sichergestellt && einheitlicheLeitung &&
-    decide (mitgliederMitKarte ≤ hoechstzahl))) (Wertung.und bevollmaechtigter jagdleiter)
+    decide (mitgliederMitKarte ≤ hoechstzahl))) <|
+  Wertung.und (if gemeindejagd then wohnsitzMitglieder else .ja) (Wertung.und bevollmaechtigter jagdleiter)
 
 /-- § 18 Abs 6: Gemeinden sind von der Pachtung ausgeschlossen; eine Pachtung im Sinne des § 10 (Anschluss von Flächen) bleibt
     unberührt.
@@ -398,9 +409,12 @@ def paechterTraegtNeuverpachtung (aufgeloestNachAbs1 : Bool) (verschuldet : Wert
     (if aufgeloestNachAbs1 && verschuldet == .ja then .ja else .offen)
 
 /-- § 23 Abs 3: Trifft der Grund nicht für alle Mitpächter zu, können die übrigen mit Zustimmung des Verpächters fortsetzen.
+    Trifft er auf keinen zu (`betroffen = 0`), gibt es keine Auflösung nach Abs 1 und der Absatz sagt nichts (`offen`).
     @key 20000013/p23/abs3 -/
 def fortsetzungDerUebrigen (mitpaechter betroffen : Nat) (zustimmung : Bool) : Wertung :=
-  if mitpaechter < 2 ∨ mitpaechter ≤ betroffen then .nein else Wertung.ofBool zustimmung
+  if mitpaechter < 2 ∨ mitpaechter ≤ betroffen then .nein
+  else if betroffen = 0 then .offen
+  else Wertung.ofBool zustimmung
 
 /-! ## Kündigung (§ 23 Abs 4 bis 7) -/
 
@@ -461,6 +475,7 @@ example : genehmigungZuErteilen .ja .ja = .ja ∧ genehmigungZuErteilen .nein .o
 example : vorlageRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
     vorlageRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some .nein ∧
     vorlageRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .offen ∧
+    vorlageRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some .offen ∧
     vorlageRechtzeitig false ⟨2018, 3, 1⟩ ⟨2018, 3, 9⟩ = some .ja ∧
     vorlageRechtzeitig false ⟨2018, 2, 28⟩ ⟨2018, 3, 1⟩ = none := by decide +kernel
 example : genehmigtDurchFristablauf false ⟨2027, 3, 1⟩ none ⟨2027, 5, 1⟩ = some .nein ∧
@@ -510,12 +525,20 @@ example : geeignet ⟨2027, 1, 10⟩ false
   decide +kernel
 example : mitpachtZulaessig ⟨2027, 1, 10⟩ true [{ musterBewerber with wohnsitzErmoeglicht := .nein }] 1 = some .nein := by
   decide +kernel
-example : juristischePersonZulaessig .ja true true .offen = .ja ∧ juristischePersonZulaessig .ja false true .ja = .nein ∧
-    juristischePersonZulaessig .nein true true .ja = .nein ∧ juristischePersonZulaessig .ja true false .offen = .offen := by decide
-example : jagdgesellschaftZulaessig true true true .ja .ja 3 3 = .ja ∧ jagdgesellschaftZulaessig true true true .ja .ja 4 3 = .nein ∧
-    jagdgesellschaftZulaessig false true true .ja .ja 3 3 = .nein ∧ jagdgesellschaftZulaessig true false true .ja .ja 3 3 = .nein ∧
-    jagdgesellschaftZulaessig true true false .ja .ja 3 3 = .nein ∧ jagdgesellschaftZulaessig true true true .nein .ja 3 3 = .nein ∧
-    jagdgesellschaftZulaessig true true true .ja .offen 3 3 = .offen := by decide
+example : juristischePersonZulaessig .ja true true .offen false .nein = .ja ∧
+    juristischePersonZulaessig .ja false true .ja false .ja = .nein ∧ juristischePersonZulaessig .nein true true .ja false .ja = .nein ∧
+    juristischePersonZulaessig .ja true false .offen false .ja = .offen ∧ juristischePersonZulaessig .ja true true .ja true .nein = .nein ∧
+    juristischePersonZulaessig .ja true true .ja true .offen = .offen ∧ juristischePersonZulaessig .ja true true .ja true .ja = .ja := by
+  decide
+example : jagdgesellschaftZulaessig true true true .ja .ja 3 3 false .nein = .ja ∧
+    jagdgesellschaftZulaessig true true true .ja .ja 4 3 false .ja = .nein ∧
+    jagdgesellschaftZulaessig false true true .ja .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftZulaessig true false true .ja .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftZulaessig true true false .ja .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftZulaessig true true true .nein .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftZulaessig true true true .ja .offen 3 3 false .ja = .offen ∧
+    jagdgesellschaftZulaessig true true true .ja .ja 3 3 true .nein = .nein ∧
+    jagdgesellschaftZulaessig true true true .ja .ja 3 3 true .ja = .ja := by decide
 example : gemeindeDarfPachten true = .offen ∧ gemeindeDarfPachten false = .nein ∧ haftungZurUngeteiltenHand 2 = true ∧ haftungZurUngeteiltenHand 1 = false := by decide
 
 example : hoechstzahl 3000000 .nein = some 6 ∧ hoechstzahl 3000000 .offen = none ∧ hoechstzahl 400000 .offen = some 0 := by decide
@@ -576,7 +599,8 @@ example : paechterDarfKuendigen .nein .ja = .ja ∧ einvernehmlichAufloesbar tru
     einvernehmlichAufloesbar true false = .offen ∧ kuendigungWegenFlaeche 1000000 2000000 true = .offen := by decide
 
 example : pachtjahrEnde 2027 = ⟨2027, 12, 31⟩ := by decide
-example : fortsetzungDerUebrigen 1 0 true = .nein ∧ fortsetzungDerUebrigen 2 0 true = .ja ∧
+example : fortsetzungDerUebrigen 1 0 true = .nein ∧ fortsetzungDerUebrigen 2 0 true = .offen ∧
+    fortsetzungDerUebrigen 2 1 true = .ja ∧
     fortsetzungDerUebrigen 2 1 false = .nein := by decide
 example : verpaechterDarfKuendigen ⟨2027, 6, 2⟩ 2 none .nein false false = some .nein ∧
     verpaechterDarfKuendigen ⟨2025, 3, 18⟩ 0 none .ja false false = some .ja := by decide +kernel

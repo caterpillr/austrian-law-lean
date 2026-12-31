@@ -19,7 +19,8 @@ open AustrianLawLean.Grundlagen
 Schweiz), halten noch keine Anteile und wollen 30 Prozent der Stimmrechte an einer Firma in Österreich mit 60 Beschäftigten
 kaufen. Die Firma ist in einem sensiblen Bereich tätig, aber nicht in einem besonders sensiblen, und Unions- und
 Völkerrecht stehen nicht entgegen. Brauchen Sie eine Genehmigung?
-    **Antwort:** Ja. Wer in einem solchen Bereich erstmals 25 Prozent der Stimmrechte erreicht, braucht eine Genehmigung (§§ 2 und 4 InvKG). -/
+    **Antwort:** Ja. Als Investor aus einem Drittstaat erreichen Sie mit 30 Prozent die Schwelle von 25 Prozent. Die Firma ist
+kein Kleinstunternehmen, und Unions- und Völkerrecht stehen nicht entgegen (§§ 2 und 4 InvKG). -/
 theorem frage_invkg_dreissig_prozent : genehmigungspflicht beispielDreissig = .ja := beispiel_dreissig_pflichtig
 
 /-- **Frage:** Sie haben nur die kanadische Staatsbürgerschaft und wollen 60 Prozent eines Start-ups in Österreich übernehmen, das acht Beschäftigte und 1,5 Millionen Euro Umsatz hat. Brauchen Sie eine Genehmigung?
@@ -48,8 +49,8 @@ theorem frage_invkg_zusammenrechnung :
 
 /-- **Frage:** Sie haben keinen Wohnsitz in Österreich und beginnen am 11. Jänner 2027 einen Aufenthalt in Wien, der länger
 dauern soll. Gelten Sie nach dem Devisengesetz schon am 11. April 2027 als Inländer?
-    **Antwort:** Das ist offen, weil das Gesetz nicht sagt, ob die geplante Dauer schon zählt. Sicher ist es erst, wenn Sie
-länger als drei Monate hier sind, also ab dem 12. April 2027 (§ 1 Abs 1 Z 11 DevG). -/
+    **Antwort:** Das ist offen, weil das Gesetz nicht sagt, ob die geplante Dauer schon zählt. Zählt man die drei Monate nach
+Kalendermonaten (Annahme), sind Sie am 12. April 2027 länger als drei Monate hier und damit Inländer (§ 1 Abs 1 Z 11 DevG). -/
 theorem frage_devg_inlaender :
     inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 4, 11⟩ = .offen ∧
     inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 4, 12⟩ = .ja :=

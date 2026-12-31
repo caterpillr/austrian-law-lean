@@ -7,8 +7,10 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 Keine Rechtsauskunft. Siehe README.
 
 Gemeinsame Bausteine für die Fristen der Geschäftsordnungen der Landtage von Kärnten, Salzburg und Steiermark
-(`KLTGO.Anfragen`, `SLTGOG.Anfragen`, `StmkLTGO.Anfragen`). Die Geschäftsordnungen sagen nicht, ob sich eine Frist verlängert,
-die an einem Samstag, Sonntag oder Feiertag endet. Ob § 903 ABGB, Art 5 des Europäischen Fristenübereinkommens oder § 33 AVG
+(`KLTGO.Anfragen`, `SLTGOG.Anfragen`, `StmkLTGO.Anfragen`). Einzelne Tagesfristen nehmen freie Tage
+ausdrücklich aus (§ 24a Abs 3 K-LTGO, § 71 Abs 1 GeoLT: Samstage, Sonn- und Feiertage; §§ 24 Abs 1 und 52 Abs 4 K-LTGO: Tage
+ohne Dienstbetrieb). Wo eine Geschäftsordnung das nicht tut, sagt sie nicht, ob sich ein Ende am Samstag, Sonntag oder Feiertag
+verschiebt. Ob § 903 ABGB, Art 5 des Europäischen Fristenübereinkommens oder § 33 AVG
 auf die Verfahren eines Landtages anzuwenden sind, ist nicht belegt; die Bausteine entscheiden es nicht.
 
 ## Geltungsbeginn

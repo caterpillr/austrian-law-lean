@@ -18,13 +18,15 @@ keinen Stichtag; sie gelten nur für die Fassung in Kraft.
 ## Lesarten
 
 * **Größen in Kilowatt.** Die Eingaben sind ganze Kilowatt (kW), damit die Grenzen des Gesetzes genau gelten:
-  Kleinfeuerung „bis zu“ 400 kW (eingeschlossen), mittelgroß „mindestens 1 MW und weniger als 50 MW“.
+  Kleinfeuerung „bis zu einer Nennwärmeleistung von 400 kW“ (eingeschlossen), mittelgroß „mindestens 1 MW und weniger als 50 MW“.
 * **Nennwärmeleistung und Brennstoffwärmeleistung sind verschiedene Größen.** Die Kleinfeuerung nach § 2 Z 22 misst die
   Nennwärmeleistung, die mittelgroße Feuerungsanlage nach Z 23a die Brennstoffwärmeleistung (Z 13). Das Modell rechnet
   nicht zwischen ihnen um; beide Eingaben stehen getrennt.
 * **Lücke zwischen den Größen.** Eine Anlage mit mehr als 400 kW Nennwärmeleistung und weniger als 1 MW Brennstoffwärme ist
   weder Kleinfeuerung noch mittelgroß. Der Text nennt für sie keinen eigenen Begriff. Die Verordnung erfasst sie über
-  „Nennleistung über 400 kW“ (siehe `StmkHKanlVO.Ueberpruefung`). Das Modell gibt das nicht als „nein“ aus.
+  „Nennleistung über 400 kW“; im Gesetzesmodul `StmkHKanlG.Ueberpruefung.erstpruefung` wird sie umfassend geprüft. Die beiden
+  Begriffsfunktionen dieses Moduls geben für sie `false`; das heißt nur, dass keiner der zwei Begriffe zutrifft, nicht dass die
+  Anlage ungeprüft bleibt.
 
 ## Nicht modelliert
 

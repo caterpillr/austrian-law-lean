@@ -21,9 +21,10 @@ theorem ktn_pacht_drei_jahre_jagdkarte :
         ewrOderOesterreich := true, genehmigungLandesregierung := false, ausgeschlossen := nein } = some nein := by decide +kernel
 
 open KtnJG.Pacht in
-/-- **Frage:** Wie viele Jäger dürfen in einem 300 ha großen Kärntner Revier ohne überwiegenden Bestand an Rot- oder Gamswild
+/-- **Frage:** Dürfen in einem 300 ha großen Kärntner Revier ohne überwiegenden Bestand an Rot- oder Gamswild sechs Jäger
     ständig jagen?
-    **Antwort:** Ja, sechs: je 50 ha eine Person. Ein beeidetes Jagdschutzorgan zählt nicht dazu (§ 19 Kärntner Jagdgesetz 2000). -/
+    **Antwort:** Ja: je 50 ha eine Person. Ein für dieses Jagdgebiet bestelltes und angelobtes Jagdschutzorgan zählt nicht dazu
+    (§ 19 Kärntner Jagdgesetz 2000). -/
 theorem ktn_jaegerzahl_dreihundert_hektar :
     hoechstzahl 3000000 nein = some 6 ∧ hoechstzahlMitOrganen 3000000 nein 1 = some 7 := by decide
 
@@ -36,10 +37,12 @@ theorem ktn_pacht_tod_kuendigung :
 
 open KtnJG.Pacht in
 /-- **Frage:** Ihr Kärntner Jagdgebiet ist um genau ein Fünftel kleiner geworden. Können Sie als Pächter deshalb kündigen?
-    **Antwort:** Nein, es muss mehr als ein Fünftel sein; der Vertrag kann außerdem anderes bestimmen
-    (§ 23 Abs 6 Kärntner Jagdgesetz 2000). -/
+    **Antwort:** Nein, allein wegen der Fläche nicht: Dafür muss es mehr als ein Fünftel sein. Macht die Verkleinerung das
+    Pachtverhältnis wirtschaftlich unzumutbar, kann trotzdem gekündigt werden; der Vertrag kann Abweichendes bestimmen
+    (§ 23 Abs 5 und 6 Kärntner Jagdgesetz 2000). -/
 theorem ktn_pacht_kuendigung_ein_fuenftel :
-    kuendigungWegenFlaeche 1000000 800000 false = nein ∧ kuendigungWegenFlaeche 1000000 799999 false = ja := by decide
+    kuendigungWegenFlaeche 1000000 800000 false = nein ∧ kuendigungWegenFlaeche 1000000 799999 false = ja ∧
+    paechterDarfKuendigen nein ja = ja := by decide
 
 open KtnJG.Verwertung in
 /-- **Frage:** Sie sind Grundeigentümer in einer Kärntner Gemeindejagd. Die Gemeinde verständigt Sie nachweislich, an wen, zu

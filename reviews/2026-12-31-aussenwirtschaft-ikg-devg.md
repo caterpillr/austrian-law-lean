@@ -70,3 +70,37 @@ jetzt `InvKG/Genehmigungspflicht.lean`, `DevG/Inlaender.lean` und `Fragen/Aussen
 | Wiedergabe des OGH zum späteren Vertrag (Klasse 4) | als Annahme des Berufungsgerichts bezeichnet |
 | Abschnitte `## Rechtsprechung` (DevG) und `## Befunde` fehlen; Abkürzung InvKG; eine Wertung für zwei Merkmale | ergänzt, umbenannt, in zwei Wertungen geteilt |
 | Lit a fest im Code (Klasse 3) | Lesart mit Gegenlesart im Dateikopf; bleibt so |
+
+## Weitere Gegenprüfung
+
+### Funde
+
+1. Klasse 2 · Teil 1 sei in jedem Fall strenger: gilt nur bei gleichem Bestand, nicht für die Pflicht (Zurechnungsschwelle).
+2. Klasse 2 · DevG-Suche: die neueste Justizentscheidung war falsch bezeichnet.
+3. Klasse 3 · Frage zu 30 Prozent verallgemeinerte zu weit.
+4. Klasse 3 · Frage zum DevG: „sicher ab 12. April“ hängt an der Monatslesart.
+5. Klasse 3 · `frueher_vertrag_bleibt_frei` bewies nur die Schwelle, nicht die Pflicht.
+6. Klasse 3 · Suche beim VfGH zu breit wiedergegeben.
+7. Klasse 4 · Ausschlüsse, Unions- und Völkerrecht, leere Artenliste, Übertragungsprüfungen ohne Satz.
+8. Klasse 4 · „Ausgewiesene Sätze“ nannte Definitionen.
+9. Klasse 4 · Lit-a-Lesart ohne Gegenlesart im Docstring und ohne Unterschied im Satz.
+10. Klasse 4 · „liegen beide darüber“, obwohl beide Werte genau auf der Grenze liegen.
+11. Klasse 2 · `kurzer_aufenthalt_nein` nur für einen Tag; `ohne_zugang_keine_stufe` ohne Beispiel.
+12. Klasse 4 · Gegenlesart Tage statt Monate ohne Zahl und Satz.
+13. Klasse 3 · Befund zur geplanten Dauer klang, als beweise der Satz etwas über das Gesetz.
+
+### Erledigung
+
+| Fund | Erledigung |
+| --- | --- |
+| 1 | Docstring und Befund eingeschränkt; Satz `teil1_nicht_immer_strenger`. |
+| 2 | Rechtsprechung im DevG neu gefasst. |
+| 3, 4 | Antworten auf den Beispielfall und die Monatslesart beschränkt. |
+| 5 | Satz auf `genehmigungspflicht` umgestellt. |
+| 6 | Auf das tatsächlich Gesuchte eingeschränkt. |
+| 7 | Sätze `ausschluesse`, `entgegenstehen`, `unmoegliche_uebertragung_offen`, `unternehmen_ohne_zusatzbedingung`. |
+| 8, 10 | Wortlaut berichtigt. |
+| 9 | Gegenlesart bei `artWert`, Unterschied im Satz. |
+| 11 | Allgemeiner Satz mit Beispiel; Beispiel ergänzt. |
+| 12 | 90 Anwesenheitstage als Annahme genannt; Satz `tageslesart_unterschied`. |
+| 13 | Befund als offene Frage des Wortlauts mit Modellausgang gefasst. |

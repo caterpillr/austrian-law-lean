@@ -17,6 +17,10 @@ Quelle: Geschäftsordnung des Landtages Steiermark 2005 (GeoLT 2005, Gesetzesnum
   „eine Frist von mindestens einem Monat“.
 * § 31 Abs 10: „Der Untersuchungsausschuss endet zwölf Monate nach dessen Konstituierung.“ Abs 11: „spätestens vier Monate vor
   Ablauf der Gesetzgebungsperiode“.
+* § 33 Abs 1 Z 2: „dies von einem Mitglied des Ausschusses spätestens am dritten Werktag vor der Ausschusssitzung schriftlich
+  verlangt wird und seit mehr als sechs Monaten eine Aussprache nicht stattgefunden hat“.
+* § 40 Abs 6: „binnen fünf Werktagen einzuberufen, wenn wenigstens ein Fünftel seiner Mitglieder oder die Landesregierung es
+  verlangt, ferner im Falle des Ausscheidens eines oder mehrerer Mitglieder der Landesregierung“.
 * § 66 Abs 3: „innerhalb von zwei Monaten nach Einbringung der Anfrage schriftlich zu antworten“ (ebenso § 64 Abs 2).
 * § 67 Abs 2: „spätestens binnen fünf Werktagen ab Veröffentlichung der Anfragebeantwortung“; Abs 3: „spätestens am dritten
   Werktag 12 Uhr vor der nächstfolgenden Landtagssitzung“.
@@ -39,6 +43,8 @@ modellierten Fassung liegt. Frühere Fassungen sind nicht gelesen.
 * **Ende am Wochenende:** Bei Monatsfristen bis zum nächsten Werktag `offen`.
 * **Aussprache und Einberufung:** Der dritte Werktag vor der Ausschusssitzung (§ 33) und die fünf Werktage des § 40 Abs 6
   lassen den Samstag offen.
+* **Aktuelle Stunde (§ 71 Abs 4):** Der Text verlängert die „Gesamtredezeit“ um die Überschreitung; das Modell rechnet das als
+  Dauer der Aktuellen Stunde (Lesart).
 * **24 Stunden:** wie ein voller Diensttag zur Uhrzeit des Sitzungsbeginns gerechnet.
 
 ## Rechtsprechung
@@ -53,7 +59,7 @@ Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu 
 * **Samstag entscheidet (`besprechung_samstag_offen`):** Nach einer Veröffentlichung am Mittwoch, dem 25. März 2026, ist ein
   Verlangen am 1. April weder sicher rechtzeitig noch sicher verspätet.
 * **Aktuelle Stunde (`aktuelle_stunde_dauer_mit_verlaengerung`):** Die Regierung verlängert sie erst ab der 16. Minute ihrer
-  Redezeit.
+  Redezeit (Auswertung der Definition).
 
 ## Nicht modelliert
 
@@ -140,8 +146,8 @@ def dringlicheBegruendung : Nat := 20
 def dringlicheBeantwortung : Nat := 30
 
 /-- § 69 Abs 1: nicht in Sondersitzungen, je Klub eine Anfrage je Sitzung; Abs 3: nur eine Frage, nicht geteilt. -/
-def befragungZulaessig (sondersitzung : Bool) (schonVomKlub unterfragen : Nat) : Bool :=
-  !sondersitzung && schonVomKlub == 0 && decide (unterfragen ≤ 1)
+def befragungZulaessig (sondersitzung : Bool) (schonVomKlub fragen : Nat) : Bool :=
+  !sondersitzung && schonVomKlub == 0 && decide (fragen ≤ 1)
 
 /-- § 69 Abs 6: Einbringung bis 12 Uhr des dritten Werktages vor der Sitzung. -/
 def befragungEingebracht (sitzung tag : Datum) (minute : Nat) : Option Wertung :=
@@ -158,7 +164,9 @@ def giltAb2021 : Datum := ⟨2021, 5, 26⟩
 
 /-- § 33 Abs 1 Z 2: Die Obleute müssen die Aussprache auf die Tagesordnung setzen, wenn ein Mitglied es „spätestens am dritten
     Werktag vor der Ausschusssitzung“ schriftlich verlangt und seit mehr als sechs Monaten keine stattgefunden hat
-    (`seitMehrAlsSechsMonaten`). Ob der Samstag zählt, ist offen. -/
+    (`seitMehrAlsSechsMonaten`). Ob der Samstag zählt, ist offen. Angenommen ist, dass ein Mitglied des Ausschusses schriftlich
+    verlangt; beides prüft die Funktion nicht. `nein` heißt nur: keine Pflicht nach Z 2. Die Pflicht nach Z 1 (Beschluss des
+    Ausschusses) bleibt davon unberührt. -/
 def ausspracheAufVerlangen (seitMehrAlsSechsMonaten : Bool) (sitzung verlangt : Datum) : Option Wertung :=
   if giltAb2021.le sitzung then
     some (Wertung.und (Wertung.ofBool seitMehrAlsSechsMonaten)
@@ -166,7 +174,9 @@ def ausspracheAufVerlangen (seitMehrAlsSechsMonaten : Bool) (sitzung verlangt : 
   else none
 
 /-- § 40 Abs 6: Auf Verlangen eines Fünftels der Mitglieder oder der Landesregierung ist der Landtag „binnen fünf Werktagen
-    einzuberufen“; `einberufen` ist der Tag der Einberufung. -/
+    einzuberufen“; `einberufen` ist der Tag der Einberufung. Angenommen ist, dass das Verlangen vom Fünftel oder von der
+    Landesregierung stammt. Dieselbe Frist gilt „ferner im Falle des Ausscheidens eines oder mehrerer Mitglieder der
+    Landesregierung“; dann ist `verlangt` der Tag des Ausscheidens (Lesart: die Frist läuft ab diesem Tag). -/
 def einberufungRechtzeitig (verlangt einberufen : Datum) : Option Wertung :=
   if (⟨2018, 2, 1⟩ : Datum).le verlangt then
     some (zwischen (werktagNachMitSamstag 5 verlangt.toTag) (werktagNach 5 verlangt.toTag) einberufen.toTag)
@@ -177,7 +187,8 @@ example : ausspracheAufVerlangen true ⟨2026, 3, 24⟩ ⟨2026, 3, 19⟩ = some
     ausspracheAufVerlangen true ⟨2026, 3, 24⟩ ⟨2026, 3, 23⟩ = some .nein ∧
     ausspracheAufVerlangen false ⟨2026, 3, 24⟩ ⟨2026, 3, 19⟩ = some .nein := by decide +kernel
 example : einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 3, 31⟩ = some .ja ∧
-    einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 4, 1⟩ = some .offen := by decide +kernel
+    einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 4, 1⟩ = some .offen ∧
+    einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 4, 2⟩ = some .nein := by decide +kernel
 
 /-! ## Aktuelle Stunde (§ 71) -/
 
@@ -196,6 +207,7 @@ def aktuelleStundeRechtzeitig (sitzung : Datum) (beginn : Nat) (tag : Datum) (mi
 def aktuelleStundeDauer (verlaengert : Bool) (regierung : Nat) : Nat :=
   60 + (if verlaengert then 30 else 0) + (regierung - 15)
 
+/-- Auswertung der Definition `aktuelleStundeDauer` an drei Werten. -/
 theorem aktuelle_stunde_dauer_mit_verlaengerung :
     aktuelleStundeDauer false 15 = 60 ∧ aktuelleStundeDauer false 16 = 61 ∧ aktuelleStundeDauer true 25 = 100 := by decide
 
@@ -229,9 +241,12 @@ def rechnungshofFristAusreichend (ersuchen fristende : Datum) : Option Bool :=
   if giltAb2021.le ersuchen then some (decide ((ersuchen.plusMonate 1).toTag ≤ fristende.toTag)) else none
 
 /-- § 31 Abs 10: Ende des Untersuchungsausschusses: zwölf Monate nach der Konstituierung, mit der Verlängerung 15. Vorzeitig
-    beendet wird er durch Antrag; dafür gibt es hier keinen Tag. -/
+    beendet wird er durch Antrag; dafür gibt es hier keinen Tag. Die Verlängerung um drei Monate setzt am Ende nach zwölf
+    Monaten an. -/
 def untersuchungsausschussEnde (konstituiert : Datum) (verlaengert : Bool) : Option Datum :=
-  if giltAb2021.le konstituiert then some (konstituiert.plusMonate (if verlaengert then 15 else 12)) else none
+  if giltAb2021.le konstituiert then
+    some (if verlaengert then (konstituiert.plusMonate 12).plusMonate 3 else konstituiert.plusMonate 12)
+  else none
 
 /-- § 31 Abs 11 Satz 1: Bericht spätestens vier Monate vor Ablauf der Gesetzgebungsperiode. -/
 def berichtRechtzeitig (vorzeitigAufgeloest : Bool) (periodenende bericht : Datum) : Option Wertung :=
@@ -293,7 +308,8 @@ example : regierungsantwortRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some 
 example : rechnungshofFristAusreichend ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some true ∧
     rechnungshofFristAusreichend ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = some false := by decide +kernel
 example : untersuchungsausschussEnde ⟨2026, 3, 2⟩ false = some ⟨2027, 3, 2⟩ ∧
-    untersuchungsausschussEnde ⟨2026, 3, 2⟩ true = some ⟨2027, 6, 2⟩ := by decide +kernel
+    untersuchungsausschussEnde ⟨2026, 3, 2⟩ true = some ⟨2027, 6, 2⟩ ∧
+    untersuchungsausschussEnde ⟨2028, 2, 29⟩ true = some ⟨2029, 5, 28⟩ := by decide +kernel
 example : berichtRechtzeitig false ⟨2029, 11, 24⟩ ⟨2029, 7, 24⟩ = some .ja ∧
     berichtRechtzeitig false ⟨2029, 11, 24⟩ ⟨2029, 7, 25⟩ = some .nein ∧
     berichtRechtzeitig false ⟨2029, 6, 30⟩ ⟨2029, 2, 28⟩ = some .ja ∧

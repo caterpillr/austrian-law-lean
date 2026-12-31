@@ -24,9 +24,12 @@ mit einem Tag vor 2000 sind `offen`. Ältere Fassungen sind nicht modelliert (§
   Eigentümer nach lit c zustimmen.
 * **§ 35 Abs 4:** Der Höchstbetrag richtet sich nach dem Tag der Feststellung des Anteils. Eine Übergangsregel nennt das Gesetz
   an der Stelle nicht; nach dem Jagdjahr gerechnet könnte für 2024 noch die alte Grenze gelten.
+* **§ 35 Abs 4, ‚Anteile am Pachtzins‘:** Abs 2 teilt Pachtzins und sonstige Erträge gemeinsam auf, Abs 4 nennt nur den
+  Pachtzins. Ob sonstige Erträge zur Verfallsgrenze zählen, ist offen; gehen beide Lesarten auseinander, ist das Ergebnis `none`.
 * **§ 32:** ‚Laufzeit von zumindest drei Monaten über das Vertragsende hinaus‘ und die Rückstellung ‚vier Wochen nach Ablauf
   der Pachtzeit‘ stehen nebeneinander: Abs 1 folgt die Sicherheit (bis Laufzeitende beim Bürgermeister), Abs 5 die Kaution.
-* **Fristen:** Zahlungen und Leistungen unter den Vertragsparteien nach § 903 ABGB und Art 5 EuFrÜb (`Fristfunktion.zivilrecht`);
+* **Fristen:** Zahlungen und Leistungen, auch die der Eigentümer nach § 35 Abs 5 und 6 (Lesart), nach § 903 ABGB und Art 5
+  EuFrÜb (`Fristfunktion.zivilrecht`);
   Anbringen und Fristen von Gemeinde und Behörde nach `Grundlagen.GrundverkehrFrist`; die zurückberechnete Frist des § 26 ist
   zwischen dem rechnerischen Tag und dem Werktag davor offen.
 
@@ -34,8 +37,8 @@ mit einem Tag vor 2000 sind `offen`. Ältere Fassungen sind nicht modelliert (§
 
 * **§ 33 Abs 6 ist nach dem Wortlaut mehrdeutig.** Zwei verneinte Ausnahmen sind mit ‚oder‘ verbunden: ‚nicht in einer
   unterschiedlichen Beurteilung … § 18 Abs. 1a haben, oder die nicht ausschließlich in Verfahrensmängeln liegen‘. Wörtlich genügt
-  eine der beiden, um zu versteigern; liest man ‚weder … noch‘, braucht es beide. Liegt genau ein Grund vor, ist das Ergebnis
-  offen (`beide_lesarten_einig`, `ktnjg_lesarten_verschieden`). Wörtlich gelesen bliebe von beiden Ausnahmen nur der Fall, dass die
+  eine der beiden, um zu versteigern; liest man ‚weder … noch‘, braucht es beide. Beruht die Versagung nur auf der
+  Wohnsitzfrage oder nur auf Verfahrensmängeln, ist das Ergebnis offen; bei anderen Gründen ist zu versteigern (`beide_lesarten_einig`, `ktnjg_lesarten_verschieden`). Wörtlich gelesen bliebe von beiden Ausnahmen nur der Fall, dass die
   Versagung zugleich auf der Wohnsitzfrage beruht und ausschließlich Verfahrensmängel betrifft, was sich kaum vorstellen lässt.
 * **§ 32 Abs 3** verbindet ebenfalls zwei Voraussetzungen mit ‚oder‘ (Zuständigkeit von Gericht oder Schlichtungsstelle,
   Zustimmung des Erlegers); liegt nur eine vor, ist offen, ob die Behörde verfügt.
@@ -49,7 +52,7 @@ mit einem Tag vor 2000 sind `offen`. Ältere Fassungen sind nicht modelliert (§
   freihändige Verpachtung: nach lit a oder b mit Zustimmung des Jagdverwaltungsbeirats und Genehmigung der
   Bezirksverwaltungsbehörde, oder nach lit c mit Zustimmung der Eigentümer. Zwischen lit a, b und c besteht keine Reihung.
 * ECLI:AT:VWGH:2023:RO2022030054.J02: Ohne Zustimmung des Jagdverwaltungsbeirats wird der Beschluss des Gemeinderats unwirksam; sie
-  muss nicht erst nach dem Beschluss erteilt werden.
+  muss nicht erst nach dem Beschluss erteilt werden, aber dem Inhalt des Beschlusses entsprechen.
 * ECLI:AT:VWGH:2023:RO2022030054.J03: Zum Krnt JagdG 1961 entschieden: Nach rechtskräftiger Genehmigung kann der Gemeinderat den
   Beschluss nicht zurücknehmen; der VwGH überträgt das auf das geltende Gesetz.
 * ECLI:AT:VWGH:2023:RO2022030054.J04: Bei lit c ist die Bezirksverwaltungsbehörde für eine Genehmigung nicht zuständig.
@@ -175,12 +178,13 @@ def gleichzeitigesAnbot (ersterEwr zweiterEwr : Bool) : Vorzug :=
     @key 20000013/p28/abs6 -/
 def ergebnislos (ausrufe : Nat) (bieterGemeldet : Bool) : Bool := decide (3 ≤ ausrufe) && !bieterGemeldet
 
-/-- § 28 Abs 8 und 9: Darf der Ersteher das Vadium zurückbekommen, ohne dass es auf die Kosten angerechnet wird? Nach Ersatz der
-    Kosten und Erlag des ersten Pachtzinses. Wer nicht zum Zug kam, bekommt es gegen Bestätigung sofort zurück.
+/-- § 28 Abs 8 und 9: Darf der Ersteher das Vadium zurückbekommen, ohne dass es auf die Kosten angerechnet wird? Nach
+    fristgerechtem Ersatz der Kosten und fristgerechtem Erlag des ersten Pachtzinses; `false` heißt, dass Abs 9 keinen Anspruch
+    gibt. Wer nicht zum Zug kam, bekommt es gegen Bestätigung sofort zurück.
     @key 20000013/p28/abs8/satz1
     @key 20000013/p28/abs9 -/
-def vadiumZurueck (ersteher kostenErsetzt ersterZinsErlegt angerechnetMitZustimmung : Bool) : Bool :=
-  !ersteher || (kostenErsetzt && ersterZinsErlegt && !angerechnetMitZustimmung)
+def vadiumZurueck (ersteher kostenFristgerechtErsetzt ersterZinsFristgerechtErlegt angerechnetMitZustimmung : Bool) : Bool :=
+  !ersteher || (kostenFristgerechtErsetzt && ersterZinsFristgerechtErlegt && !angerechnetMitZustimmung)
 
 /-- Ein Bieter, der sein Anbot auf das Meistbot ergänzt. -/
 structure Nachruecker where
@@ -367,8 +371,9 @@ def freieHandVoraussetzungen (tag : Datum) (f : FreieHand) : Option Wertung :=
 def beschlussWirksam (nachLitC beiratZugestimmt eigentuemerZugestimmt : Bool) : Bool :=
   if nachLitC then eigentuemerZugestimmt else beiratZugestimmt
 
-/-- ECLI:AT:VWGH:2022:RA2022030013.L02 und ECLI:AT:VWGH:2023:RO2022030054.J01: Zwischen lit a, b und c besteht keine Reihung. Für den bisherigen Pächter ändert die
-    Zustimmung der Eigentümer an den Voraussetzungen nichts. -/
+/-- Ausgewiesene Entfaltung von § 33 Abs 1: Für den bisherigen Pächter ändert die Zustimmung der Eigentümer an den
+    Voraussetzungen nichts, weil lit a schon genügt. Dass Zustimmungen nach lit c für einen anderen Bewerber diesem keinen
+    Vorrang geben (Rechtsprechung im Kopf), bildet der Satz nicht ab: Das Modell prüft jeden Bewerber für sich. -/
 theorem ohne_rangfolge (tag : Datum) (f : FreieHand) (h : f.bisherigerPaechter = true) (e : Bool) :
     freieHandVoraussetzungen tag { f with eigentuemerZugestimmt := e } = freieHandVoraussetzungen tag f := by
   simp [freieHandVoraussetzungen, widerspruch, staatsangehoerigkeitPasst, h]
@@ -502,12 +507,14 @@ def anteil (zins sonstige flaeche gesamt : Nat) : Option (Nat × Nat) :=
   if gesamt = 0 ∨ gesamt < flaeche then none
   else some (verteilbarMalHundert zins sonstige * flaeche, 100 * gesamt)
 
-/-- § 35 Abs 4: Verfällt der Anteil zugunsten der Gemeinde? Ja, wenn er die Grenze nicht übersteigt.
+/-- § 35 Abs 4: Verfällt der Anteil zugunsten der Gemeinde? Ja, wenn er die Grenze nicht übersteigt. Geprüft mit und ohne
+    sonstige Erträge (‚Anteile am Pachtzins‘); gehen die Ergebnisse auseinander, `none`.
     @key 20000013/p35/abs4 -/
 def verfaellt (tag : Datum) (zins sonstige flaeche gesamt : Nat) : Option Bool :=
-  match verfallsgrenze tag, anteil zins sonstige flaeche gesamt with
-  | some g, some (z, n) => some (decide (z ≤ g * n))
-  | _, _ => none
+  match verfallsgrenze tag, anteil zins sonstige flaeche gesamt, anteil zins 0 flaeche gesamt with
+  | some g, some (z, n), some (p, m) =>
+    if decide (z ≤ g * n) = decide (p ≤ g * m) then some (decide (z ≤ g * n)) else none
+  | _, _, _ => none
 
 /-- Wer bei gleichem Ertrag weniger Fläche hat, dessen Anteil verfällt, wenn schon der größere verfällt. -/
 theorem kleinerer_anteil_verfaellt (tag : Datum) (zins sonstige f g gesamt : Nat) (hf : f ≤ g) (hg : g ≤ gesamt)
@@ -522,7 +529,9 @@ theorem kleinerer_anteil_verfaellt (tag : Datum) (zins sonstige f g gesamt : Nat
       have h2 : ¬ gesamt < f := by omega
       simp [hv, h0, h1] at h
       simp [h0, h2]
-      exact Nat.le_trans (Nat.mul_le_mul_left _ hf) h
+      have ha := Nat.le_trans (Nat.mul_le_mul_left (verteilbarMalHundert zins sonstige) hf) h.2
+      have hb := Nat.le_trans (Nat.mul_le_mul_left (verteilbarMalHundert zins 0) hf) (h.1.mp h.2)
+      exact ⟨iff_of_true ha hb, ha⟩
 
 /-- § 35 Abs 1 und 3 Satz 1: Die Abrechnung ist binnen zwei Monaten nach Abschluss des Jagdjahres `jahr` (31. Dezember)
     aufzulegen.
@@ -539,12 +548,28 @@ def beschwerdeRechtzeitig (kundmachung eingang : Datum) : Wertung :=
 /-- § 35 Abs 5: Beträge zur Deckung eines Abgangs sind binnen zwei Wochen ab der Mitteilung einzuzahlen.
     @key 20000013/p35/abs5 -/
 def abgangRechtzeitig (mitteilung zahlung : Datum) : Wertung :=
-  antragsfrist mitteilung (Datum.plusTage mitteilung 14) zahlung
+  leistungRechtzeitig (Datum.plusTage mitteilung 14) zahlung
 
-/-- § 35 Abs 6: Wenn die Jagd nicht verpachtet ist, kann der Gemeinderat einen Beitrag zu den Aufwendungen einheben. Für die
-    verpachtete Jagd sagt der Absatz nichts.
-    @key 20000013/p35/abs6 -/
+/-- § 35 Abs 6 Satz 1: Wenn die Jagd nicht verpachtet ist, kann der Gemeinderat einen Beitrag zu den Aufwendungen einheben. Für
+    die verpachtete Jagd sagt der Absatz nichts.
+    @key 20000013/p35/abs6/satz1 -/
 def beitragZulaessig (verpachtet : Bool) : Wertung := if verpachtet then .offen else .ja
+
+/-- § 35 Abs 6 Satz 2 mit Abs 2: Anteil eines Eigentümers am Beitrag nach dem Flächenausmaß, als Bruch in Cent (Zähler, Nenner);
+    ruhende und jagdlich nicht nutzbare Flächen zählen nicht. `none` bei unmöglichen Flächen.
+    @key 20000013/p35/abs6/satz2 -/
+def beitragsAnteil (aufwendungen flaeche gesamt : Nat) : Option (Nat × Nat) :=
+  if gesamt = 0 ∨ gesamt < flaeche then none else some (aufwendungen * flaeche, gesamt)
+
+/-- § 35 Abs 6 Satz 2: Die Leistungsfrist von zwei Wochen, gerechnet ab der Vorschreibung (Lesart).
+    @key 20000013/p35/abs6/satz2 -/
+def beitragRechtzeitig (vorschreibung zahlung : Datum) : Wertung :=
+  leistungRechtzeitig (Datum.plusTage vorschreibung 14) zahlung
+
+example : beitragsAnteil 100000 1 100 = some (100000, 100) ∧ beitragsAnteil 100000 1 0 = none ∧
+    beitragsAnteil 100000 2 1 = none ∧ beitragsAnteil 100000 1 1 = some (100000, 1) := by decide
+example : beitragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = .ja ∧ beitragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ = .nein := by
+  decide +kernel
 
 /-! ## Beispiele -/
 
@@ -605,7 +630,8 @@ example : behoerdeVerfuegt false false = .ja ∧ behoerdeVerfuegt true true = .n
 example : ergaenzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ rueckgabeRechtzeitig ⟨2036, 12, 31⟩ ⟨2037, 1, 28⟩ true = some .ja ∧
     rueckgabeRechtzeitig ⟨2036, 12, 31⟩ ⟨2037, 1, 28⟩ false = none := by decide +kernel
 
-/-- Vergabe an den bisherigen Pächter, angemessener Zins. -/
+/-- Vergabe an den bisherigen Pächter, angemessener Zins. `eignung` und `wohnsitzErfuellt` sind hier unabhängig gesetzt, um die
+    Alternativen einzeln zu prüfen; bei einer Gemeindejagd verlangt die Eignung nach § 18 Abs 1a selbst schon den Wohnsitz. -/
 def musterFreieHand : FreieHand :=
   { geordneterBetrieb := .ja, zinsUnverhaeltnismaessigNiedrig := .nein, sonstigerWiderspruch := .nein, eignung := .ja,
     bisherigerPaechter := true,
@@ -645,7 +671,7 @@ example : verfallsgrenze ⟨2025, 3, 17⟩ = some 500 ∧ verfallsgrenze ⟨2025
 /- 1 000 Euro Zins, davon bleiben 950 Euro; ein Hundertstel der Fläche sind 9,50 Euro. -/
 example : verfaellt ⟨2027, 1, 10⟩ 100000 0 1 100 = some true ∧ verfaellt ⟨2024, 1, 10⟩ 100000 0 1 100 = some false ∧
     verfaellt ⟨2027, 1, 10⟩ 100000 0 2 100 = some false ∧ verfaellt ⟨2027, 1, 10⟩ 100000 5000 1 100 = some true ∧
-    verfaellt ⟨2027, 1, 10⟩ 100000 6000 1 100 = some false ∧ verfaellt ⟨2027, 1, 10⟩ 100000 0 1 0 = none := by decide
+    verfaellt ⟨2027, 1, 10⟩ 100000 6000 1 100 = none ∧ verfaellt ⟨2027, 1, 10⟩ 100000 6000 2 100 = some false ∧ verfaellt ⟨2027, 1, 10⟩ 100000 0 1 0 = none := by decide
 example : verfaellt ⟨2027, 1, 10⟩ 100000 0 1 100 = some true :=
   kleinerer_anteil_verfaellt _ _ _ 1 1 100 (by decide) (by decide) (by decide)
 /- Der 28. Februar 2027 ist ein Sonntag. -/

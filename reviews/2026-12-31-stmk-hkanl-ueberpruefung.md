@@ -71,3 +71,25 @@ Gegengeprüft: PRUEFBLATT Tabelle 3 (Rechtsprechung): nicht wiederholt, offen.
 | Klasse 3: `nichtGeregelt` für nicht gelesene Fassung | belassen: der Kopf sagt, dass die frühere Fassung nicht gelesen ist |
 | Klasse 3: Docstring „widersprechen sich nicht“ | behoben: Satz `hkanl_einklang_umfassend` beschreibt nur, was er beweist |
 | Schritt 2: Rechtsprechung nicht gegengeprüft | offen: Abfrage nach Norm für §§ 1, 21, 24 StHKanlG und §§ 12, 13, 13a StHKanlVO fehlt (siehe PRUEFBLATT Tabelle 3); im Kopf als offen benannt |
+
+## Zweite Gegenprüfung
+
+Funde in Kurzform, je mit Erledigung. Wo sie einer früheren Erledigung widersprechen (Warmwasserbereiter, nicht standardisiertes Gas),
+gilt diese Tabelle.
+
+| Fund | Erledigung |
+| --- | --- |
+| Docstring: 20 bis 50 MW „alle drei Jahre“ | behoben: `hkanl_einklang_umfassend` beweist beide Intervalle (bis 20 MW drei Jahre, darüber jährlich), mit Beispiel |
+| Gas unter 26 kW mit nicht standardisiertem Brennstoff still jährlich | behoben: `offen` (`gas_nicht_standardisiert_offen`) |
+| Warmwasserbereiter unter 26 kW und ab 50 kW (§ 2 Z 18 StHKanlG) | behoben: `offen`; ab 50 kW mit nicht standardisiertem Brennstoff jährlich (beide Striche der Z 3) |
+| Genau 250 Stunden: zweijährliche Kontrolle nach der Verordnung | behoben in der Prosa (Kopf, Satz); die Pflicht selbst bleibt ausdrücklich nicht modelliert |
+| Befundzeile verkürzt oder falsch (umfassend, Brennstoffe, Ausnahmen, Überschreitung) | neu gefasst |
+| Fristenzeile ohne Verlängerung | Verlängerung im Klammertext genannt |
+| Frage zur Verlängerung ohne Nachkontrolle und Gefahr im Verzug | Frage, Antwort, Kopf und Docstring ergänzt |
+| `ausfall_ausgenommen` setzt nur das Flag | Satz verwendet `verordnungsAusnahme` |
+| § 24a behauptet, aber nicht genannt | unter „Nicht modelliert“; Befundzeile eingeschränkt |
+| Allgemeine Docstrings, Sätze nur für einen Tag | Sätze zu Geltungsbeginn, Genehmigungspflicht und Kontrolle ab 1 MW über alle Tage, mit Beispielen |
+| `inspektionsIntervall` vor dem Stichtag `nichtGeregelt` | `none`; der Ausgang `nichtGeregelt` entfällt |
+| Prosa: § 1 Abs 3, Messöffnung, Stichtag je Funktion, § 23 Abs 1 Satz 2, Umkehrschluss aus § 12 Abs 2, Ausnahmen in den Fragen, Gebäudeheizung, Begriffslücke | angepasst |
+| Wortlautzitate in den Köpfen nicht wörtlich | wörtlich gefasst |
+| Modultabelle nennt mit `decide` bewiesene Grenzsätze als Schlüsselsätze | belassen: es sind die Grenzfälle der Regeln, keine bloßen Entfaltungen mit `rfl` |

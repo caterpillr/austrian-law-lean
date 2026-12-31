@@ -7,8 +7,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: Geschäftsordnung des Kärntner Landtages (K-LTGO, Gesetzesnummer 10000212). Fassungen (RIS-Text vom 30. 12. 2026):
 § 6a `LKT40020822` (seit 23. Dezember 2025), § 22a `LKT40016076` (seit 1. Jänner 2022), § 19 `LKT40016083` (seit 1. Jänner 2022), § 22 `LKT40020580`
-(seit 1. Jänner 2026), § 24 `LKT40016086` und § 24a `LKT40016087` (beide seit 1. Jänner 2022), § 49 `LKT12004101`, § 50 `LKT40020591` (seit 1. Jänner 2026)
-(seit 1. Jänner 1997), § 51 `LKT40020592` und § 52 `LKT40020593` (beide seit 1. Jänner 2026). Wortlaut der gerechneten Sätze:
+(seit 1. Jänner 2026), § 24 `LKT40016086` und § 24a `LKT40016087` (beide seit 1. Jänner 2022), § 49 `LKT12004101` (seit 1. Jänner 1997),
+§ 50 `LKT40020591` (seit 1. Jänner 2026), § 51 `LKT40020592` und § 52 `LKT40020593` (beide seit 1. Jänner 2026). Wortlaut der gerechneten Sätze:
 
 * § 6a Abs 1: „Ein Mitglied des Landtages kann für die Dauer von mindestens einem Monat und höchstens einem Jahr gegen
   Entfall der Bezüge einen Karenzurlaub in Anspruch nehmen“; Abs 5: „Im Falle des Karenzurlaubes gemäß Abs. 1 Z 1 hat diese
@@ -40,8 +40,8 @@ einer Abweichung; die Reihenfolge der Antragsrechte ist hier nicht modelliert.
 
 * **Frühjahr 2020:** Die Hemmung der Fristen durch die COVID-19-Gesetze betrifft Verfahren vor Behörden und Gerichten, nicht
   die Geschäftsbehandlung eines Landtages; sie ist hier nicht gerechnet (Lesart).
-* **Ende am Wochenende:** Die Geschäftsordnung sagt nicht, ob sich ein Fristende am Samstag, Sonntag oder Feiertag verschiebt;
-  dazwischen ist das Ergebnis `offen` (`Landtag.Fristen.rechtzeitig`).
+* **Ende am Wochenende:** Wo die Geschäftsordnung freie Tage nicht ausdrücklich ausnimmt, sagt sie nicht, ob sich ein Fristende
+  am Samstag, Sonntag oder Feiertag verschiebt; dazwischen ist das Ergebnis `offen` (`Landtag.Fristen.rechtzeitig`).
 * **Vor der Sitzung:** 24 und 48 Stunden werden als ein und zwei volle Tage zur Uhrzeit des Sitzungsbeginns gerechnet; Tage ohne
   Dienstbetrieb zählen nicht. Die Tage ohne Dienstbetrieb sind eine Eingabe.
 * **Aktuelle Stunde nach Abs 6a:** Ohne 48-Stunden-Frist genügt der Eingang vor dem Sitzungsbeginn (Lesart).
@@ -58,11 +58,11 @@ beim VfGH und bei den ordentlichen Gerichten keinen.
 
 * **Dringlichkeitsantrag je nach Lager (`opposition_zwei_antraege`):** Der Klub einer Partei außerhalb der Landesregierung darf
   zwei je Sitzung einbringen, ein Klub der Regierungsparteien und eine Interessengemeinschaft der Opposition je einen; zur
-  Interessengemeinschaft einer Regierungspartei sagt § 19 Abs 1 nichts (`none`).
-* **Mündliche Antwort braucht drei Dinge (`muendlich_nur_auf_verlangen`):** Ohne Verlangen ist keine mündliche Antwort geschuldet,
-  auch wenn die Sitzung innerhalb des Monats stattfindet.
+  Interessengemeinschaft einer Regierungspartei sagt § 19 Abs 1 nichts (`none`; Auswertung der Definition).
+* **Mündliche Antwort braucht drei Dinge (`muendlich_drei_bedingungen`):** Sie steht nur fest, wenn sie verlangt ist, der
+  Befragte nicht verhindert ist und die nächste Sitzung sicher in den Monat fällt.
 * **Aktuelle Stunde verlängert sich (`aktuelle_stunde_regierungsueberschreitung`):** Bei 25 Minuten Redezeit der Regierung dauert
-  sie 75 Minuten.
+  sie 75 Minuten (Auswertung der Definition).
 
 ## Nicht modelliert
 
@@ -72,7 +72,7 @@ beim VfGH und bei den ordentlichen Gerichten keinen.
   `schriftlichRechtzeitig`) und § 23 (Besprechung der Beantwortung).
 * § 24 Abs 2 bis 5 (Einreichung beim Präsidenten, Behandlung, Redezeiten); § 24a Abs 1 Ausnahmen (Geheimhaltung, wirtschaftliche Interessen des Landes) als
   Wertung `keinAusschluss`, Abs 5 bis 7 nicht.
-* § 50 Abs 1 bis 4 (Form und Reihung der mündlichen Anfrage), § 51 Abs 1 bis 4, 6 und 7; § 52 Abs 1 bis 3, 5 bis 7; § 52a.
+* § 50 Abs 1 bis 4 (Form und Reihung der mündlichen Anfrage), § 51 Abs 1 bis 4, 6 und 7; § 52 Abs 1 außer der Zahl der Antragsteller, Abs 2, 3, 5 bis 7; § 52a.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -141,6 +141,14 @@ theorem muendlich_nur_auf_verlangen (verhindert : Bool) (m s : Datum) (h : giltA
   simp only [muendlichGeschuldet, h, hs, Bool.and_self, ite_true, Bool.false_and]
   cases rechtzeitig (monatsEnde m) s.toTag <;> rfl
 
+/-- Mündlich ist genau dann sicher zu antworten, wenn verlangt, nicht verhindert und die Sitzung sicher innerhalb des Monats. -/
+theorem muendlich_drei_bedingungen (verlangt verhindert : Bool) (m s : Datum) (h : giltAb22.le m = true)
+    (hs : m.le s = true) :
+    muendlichGeschuldet verlangt verhindert m s = some .ja ↔
+      verlangt = true ∧ verhindert = false ∧ rechtzeitig (monatsEnde m) s.toTag = .ja := by
+  simp only [muendlichGeschuldet, h, hs, Bool.and_self, ite_true]
+  cases verlangt <;> cases verhindert <;> cases rechtzeitig (monatsEnde m) s.toTag <;> decide
+
 example : muendlichGeschuldet false false ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ = some .nein := muendlich_nur_auf_verlangen false _ _ (by decide) (by decide)
 
 -- Mitteilung am 2. März 2026: bis 2. April (Donnerstag) rechtzeitig, am 3. April nicht mehr.
@@ -199,17 +207,24 @@ def antragUnterstuetzt (unterschriften organisiert gleicheIg : Nat) : Option Boo
 def gegenstandZulaessig (gesetzesvorschlag : Bool) : Bool := !gesetzesvorschlag
 
 /-- § 19 Abs 3: längstens innerhalb einer Stunde ab dem Eingehen in die Tagesordnung; später nur, wenn der Landtag es
-    beschließt. `minuten` sind seit dem Eingehen vergangen. `none` vor der modellierten Fassung. -/
-def dringlichkeitsantragRechtzeitig (sitzung : Datum) (minuten : Nat) (spaetereEinbringungBeschlossen : Bool) : Option Bool :=
-  if giltAb2022.le sitzung then some (decide (minuten ≤ 60) || spaetereEinbringungBeschlossen) else none
+    beschließt; den Beschluss darf er nur fassen, wenn den Obleuten der Klubs und Interessengemeinschaften der Wortlaut vorher
+    schriftlich übergeben wurde (`wortlautVorherUebergeben`: vor dem Geschäftsbehandlungsantrag). Ein Beschluss ohne diese
+    Übergabe wird hier nicht als Zulassung gezählt (Lesart). `minuten` sind seit dem Eingehen vergangen. `none` vor der
+    modellierten Fassung. -/
+def dringlichkeitsantragRechtzeitig (sitzung : Datum) (minuten : Nat)
+    (spaetereEinbringungBeschlossen wortlautVorherUebergeben : Bool) : Option Bool :=
+  if giltAb2022.le sitzung then
+    some (decide (minuten ≤ 60) || (spaetereEinbringungBeschlossen && wortlautVorherUebergeben))
+  else none
 
 example : gegenstandZulaessig false = true ∧ gegenstandZulaessig true = false := by decide
-example : dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 60 false = some true ∧
-    dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 61 false = some false ∧
-    dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 61 true = some true ∧
-    dringlichkeitsantragRechtzeitig ⟨2021, 3, 10⟩ 10 false = none := by decide +kernel
+example : dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 60 false false = some true ∧
+    dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 61 false true = some false ∧
+    dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 61 true true = some true ∧
+    dringlichkeitsantragRechtzeitig ⟨2026, 3, 10⟩ 61 true false = some false ∧
+    dringlichkeitsantragRechtzeitig ⟨2021, 3, 10⟩ 10 false false = none := by decide +kernel
 
-/-- Nur der Klub außerhalb der Regierung darf zwei Anträge einbringen. -/
+/-- Nur der Klub außerhalb der Regierung darf zwei Anträge einbringen (Auswertung der Definition `antraegeHoechstens`). -/
 theorem opposition_zwei_antraege (l : Lager) : antraegeHoechstens l = some 2 ↔ l = ⟨true, false⟩ := by
   rcases l with ⟨_ | _, _ | _⟩ <;> decide
 
@@ -306,7 +321,8 @@ example : antwortNachVerlangenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = s
 
 /-- § 50 Abs 5: Die Anfrage darf in der Fragestunde nur aufgerufen werden, wenn das befragte Mitglied sie „spätestens am
     achten Tag vor dem Sitzungstag“ zugestellt erhalten hat. Fällt dieser Tag auf einen arbeitsfreien, ist die Zustellung
-    nach dem vorangehenden Werktag `offen`. -/
+    nach dem vorangehenden Werktag `offen`. Angenommen ist, dass `zugestellt` der Tag der persönlichen Zustellung ist
+    („persönlich zugestellt“). -/
 def zustellungRechtzeitigFuerAufruf (sitzung zugestellt : Datum) : Option Wertung :=
   if (⟨2026, 1, 1⟩ : Datum).le sitzung then
     let letzter := sitzung.toTag - 8
@@ -316,7 +332,10 @@ def zustellungRechtzeitigFuerAufruf (sitzung zugestellt : Datum) : Option Wertun
 
 example : zustellungRechtzeitigFuerAufruf ⟨2026, 3, 12⟩ ⟨2026, 3, 4⟩ = some .ja ∧
     zustellungRechtzeitigFuerAufruf ⟨2026, 3, 12⟩ ⟨2026, 3, 5⟩ = some .nein ∧
-    zustellungRechtzeitigFuerAufruf ⟨2026, 3, 16⟩ ⟨2026, 3, 7⟩ = some .offen := by decide +kernel
+    zustellungRechtzeitigFuerAufruf ⟨2026, 3, 16⟩ ⟨2026, 3, 7⟩ = some .offen ∧
+    zustellungRechtzeitigFuerAufruf ⟨2026, 3, 16⟩ ⟨2026, 3, 6⟩ = some .ja ∧
+    zustellungRechtzeitigFuerAufruf ⟨2026, 3, 16⟩ ⟨2026, 3, 8⟩ = some .offen ∧
+    zustellungRechtzeitigFuerAufruf ⟨2026, 3, 16⟩ ⟨2026, 3, 9⟩ = some .nein := by decide +kernel
 
 /-! ## Aktuelle Stunde (§ 52) -/
 
@@ -344,7 +363,8 @@ def nochEinRedner (gedauert : Nat) (letzterOderParagraph69 : Bool) : Bool := let
 /-- § 52 Abs 8: fünf Minuten je Redner. -/
 def redezeitAktuelleStunde : Nat := 5
 
-/-- 25 Minuten Regierung verlängern die Stunde um 15 Minuten; bis zehn Minuten bleibt es bei 60. -/
+/-- 25 Minuten Regierung verlängern die Stunde um 15 Minuten; bis zehn Minuten bleibt es bei 60 (Auswertung der Definition
+    `aktuelleStundeDauer`). -/
 theorem aktuelle_stunde_regierungsueberschreitung :
     aktuelleStundeDauer 25 = 75 ∧ aktuelleStundeDauer 10 = 60 ∧ aktuelleStundeDauer 11 = 61 := by decide
 

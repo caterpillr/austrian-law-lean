@@ -42,7 +42,8 @@ modellierten Fassung liegt. Frühere Fassungen der §§ 24a, 63, 77, 78, 78a, 79
 * **Verweis bei Übertragung:** Abs 1a nennt die Frist „gemäß Abs. 1 erster Satz“, also sechs Wochen; die Verlängerung um eine
   Woche steht im zweiten Satz. Ob der Verweis bei Übertragung schon in der siebenten Woche verlangt werden kann, ist `offen`.
 * **Verweis (§ 77 Abs 1a):** Für die Form der Einbringung gilt § 60 Abs 5 zweiter Satz. War die Antwortfrist beim Einbringen
-  noch offen, bei der Sitzung aber abgelaufen, ist das Ergebnis `offen`.
+  noch nicht abgelaufen, bei der Sitzung aber abgelaufen oder wegen eines Endes am arbeitsfreien Tag nicht sicher noch offen,
+  ist das Ergebnis `offen`.
 * **Zwischen den Sitzungen (§ 78 Abs 5):** Ob die Verlängerung um eine Woche bei Übertragung mitgilt, ist `offen`.
 
 ## Rechtsprechung
@@ -112,7 +113,8 @@ def vorSitzung (sitzung tag : Datum) (minute uhr : Nat) : Wertung :=
     sechsten und der siebenten Woche zu rechnen, beide Lesarten, `offen`, wo sie verschieden ausgehen. Für die Einbringung
     gilt § 60 Abs 5 zweiter Satz: in der vorbereitenden Präsidialkonferenz (`konferenz`, `inKonferenz`), sonst bis 16 Uhr des
     zweiten Tages vor der Sitzung (`eingebracht`, `minute`). Ist die Antwortfrist bei der Einbringung noch nicht abgelaufen,
-    wohl aber bei der Sitzung, ist das Ergebnis `offen`. -/
+    bei der Sitzung aber abgelaufen oder wegen eines Endes am arbeitsfreien Tag nicht sicher noch offen, ist das Ergebnis
+    `offen`. -/
 def verweisVerlangbar (uebertragen mitteilung konferenz inKonferenz : Bool) (zugestellt sitzung eingebracht : Datum)
     (minute : Nat) (eingang : Option Datum) : Option Wertung :=
   if giltAb2025.le zugestellt then
@@ -122,7 +124,7 @@ def verweisVerlangbar (uebertragen mitteilung konferenz inKonferenz : Bool) (zug
         | none => Wertung.ja
         | some e => Wertung.nicht (rechtzeitig ende e.toTag)
       let abgelaufen := if rechtzeitig ende eingebracht.toTag == .nein then Wertung.ja
-        else if rechtzeitig ende sitzung.toTag == .nein then .offen else .nein
+        else if rechtzeitig ende sitzung.toTag != .ja then .offen else .nein
       Wertung.und abgelaufen zuSpaet
     let w := if uebertragen then
         (if versaeumt 42 == versaeumt 49 then versaeumt 42 else .offen)
@@ -261,9 +263,13 @@ def dringlicherBeschlussRechtzeitig (gesetzesvorschlag : Bool) (sitzung beschlus
     some (rechtzeitig (sitzung.toTag + 5) beschluss.toTag)
   else none
 
-/-- § 63 Abs 3: Vorberatung im Ausschuss in dessen nächstfolgender Sitzung, längstens binnen drei Wochen. -/
-def ausschussRechtzeitig (sitzung ausschuss : Datum) : Option Wertung :=
-  if (⟨2008, 5, 1⟩ : Datum).le sitzung then some (rechtzeitig (sitzung.toTag + 21) ausschuss.toTag) else none
+/-- § 63 Abs 3: Vorberatung im Ausschuss „in der auf die Sitzung des Landtages nächstfolgenden Sitzung des Ausschusses,
+    längstens aber binnen drei Wochen“. `naechsteAusschussSitzung` sagt, ob `ausschuss` der Tag dieser nächstfolgenden
+    Sitzung ist. -/
+def ausschussRechtzeitig (naechsteAusschussSitzung : Bool) (sitzung ausschuss : Datum) : Option Wertung :=
+  if (⟨2008, 5, 1⟩ : Datum).le sitzung then
+    some (Wertung.und (Wertung.ofBool naechsteAusschussSitzung) (rechtzeitig (sitzung.toTag + 21) ausschuss.toTag))
+  else none
 
 /-- § 64 Abs 2: Begehren der Kostenschätzung binnen vier Wochen nach Zuweisung. -/
 def kostenschaetzungBegehrenRechtzeitig (zugewiesen begehrt : Datum) : Option Wertung :=
@@ -310,6 +316,11 @@ example : verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4,
     verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ ⟨2026, 4, 10⟩ 600 none = some .nein ∧
     verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ ⟨2026, 4, 28⟩ 600 (some ⟨2026, 4, 1⟩) = some .nein ∧
     verweisVerlangbar true false false false ⟨2026, 3, 2⟩ ⟨2026, 5, 7⟩ ⟨2026, 5, 5⟩ 600 none = some .ja := by decide +kernel
+-- Die Frist endet rechnerisch am Ostermontag (6. April) bzw. am Samstag (11. April), die Sitzung liegt am nächsten Werktag:
+-- Ohne Verschiebung wäre die Frist bei der Sitzung abgelaufen, mit ihr nicht.
+example : verweisVerlangbar false false false false ⟨2026, 2, 23⟩ ⟨2026, 4, 7⟩ ⟨2026, 4, 3⟩ 600 none = some .offen ∧
+    verweisVerlangbar false false false false ⟨2026, 2, 28⟩ ⟨2026, 4, 13⟩ ⟨2026, 4, 10⟩ 600 none = some .offen := by
+  decide +kernel
 example : mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 -- Sitzung am Mittwoch, 11. März 2026: mündlich verlangbar bis Dienstag 12:00.
@@ -345,8 +356,9 @@ example : zusatzfragen = 2 ∧ redezeitAntwort = 5 ∧ redezeitSchlusswort = 2 �
     anfrageFoermlich true 1 = false ∧ anfrageFoermlich false 2 = false := by decide
 example : dringlicherBeschlussRechtzeitig false ⟨2026, 3, 11⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     dringlicherBeschlussRechtzeitig true ⟨2026, 3, 11⟩ ⟨2026, 3, 16⟩ = none ∧
-    ausschussRechtzeitig ⟨2026, 3, 11⟩ ⟨2026, 4, 1⟩ = some .ja ∧
-    ausschussRechtzeitig ⟨2026, 3, 11⟩ ⟨2026, 4, 2⟩ = some .nein := by decide +kernel
+    ausschussRechtzeitig true ⟨2026, 3, 11⟩ ⟨2026, 4, 1⟩ = some .ja ∧
+    ausschussRechtzeitig true ⟨2026, 3, 11⟩ ⟨2026, 4, 2⟩ = some .nein ∧
+    ausschussRechtzeitig false ⟨2026, 3, 11⟩ ⟨2026, 4, 1⟩ = some .nein := by decide +kernel
 example : kostenschaetzungBegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧
     kostenschaetzungBegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein ∧
     beurteilungImSollRahmen ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja ∧

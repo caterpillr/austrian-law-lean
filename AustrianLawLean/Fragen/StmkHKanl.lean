@@ -7,7 +7,9 @@ import AustrianLawLean.StmkHKanlVO.Ueberpruefung
 
 Beispielfragen an die Module `StmkHKanlG.Begriffe`, `StmkHKanlG.Ueberpruefung` und `StmkHKanlVO.Ueberpruefung`. Die Antworten
 gelten in der Fassung in Kraft am 31. Dezember 2026 und für Tage ab 8. Oktober 2021 (Gesetz) bzw. 16. Oktober 2021 (Verordnung).
-Mehr zu den Lesarten steht in den Köpfen der Module.
+Mehr zu den Lesarten steht in den Köpfen der Module. Die Antworten zur Überprüfung setzen voraus, dass keine Ausnahme nach § 10
+Abs 3 StHKanlVO 2021 greift (etwa Raumheizgerät, Ausfallreserve oder höchstens 250 Stunden unter 1 MW, isolierte Lage, keine
+zumutbare Messöffnung bei bestehender Anlage) und die Anlage in den Anwendungsbereich fällt (§ 1 Abs 2 und 3 StHKanlG 2021).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -37,20 +39,23 @@ theorem frage_pelletkessel_zwei_jahre :
   decide
 
 /-- **Frage:** Meine Heizung in der Steiermark hat 80 kW Nennwärmeleistung, und ich habe keinen Bescheid über eine Ausnahme. Muss ich eine
-Inspektion machen lassen, und wie oft?
+Inspektion machen lassen, und wie oft? Die Anlage dient der Gebäudeheizung.
     **Antwort:** Ja. Heizungsanlagen zur Gebäudeheizung mit mehr als 70 kW sind der regelmäßigen Inspektion zu unterziehen (§ 24
     Abs 1 StHKanlG 2021). Sie ist alle fünf Jahre fällig (§ 13 Abs 1 StHKanlVO 2021). Eine Ausnahme gibt es nur mit Bescheid
     (§ 24 Abs 5). -/
 theorem frage_inspektion_fuenf_jahre :
     inspektionspflicht ⟨2026, 1, 1⟩ true 80 false = .ja ∧
-      inspektionsIntervall ⟨2026, 1, 1⟩ 80 = .fuenfJahre := by
+      inspektionsIntervall ⟨2026, 1, 1⟩ 80 = some .fuenfJahre := by
   decide
 
-/-- **Frage:** In der Steiermark hat der Prüfer an meinem Kessel unter 1 MW Mängel festgestellt, und ich muss ihn ersetzen, weil eine Reparatur nicht
-reicht. Darf ich dafür mehr als zwei Jahre Zeit haben?
-    **Antwort:** Ja, wenn die Emissionsgrenzwerte höchstens um 100 % und der Abgasverlust höchstens um 20 % überschritten sind;
-    dann höchstens fünf Jahre (§ 23 Abs 3 StHKanlG 2021). Sonst höchstens zwei Jahre. Ohne die Notwendigkeit einer Erneuerung bleibt
-    es bei der Regel von höchstens acht Wochen (§ 23 Abs 1). Die Verlängerung setzt die Erneuerung voraus (Lesart). -/
+/-- **Frage:** In der Steiermark ergibt die Nachkontrolle an meinem Kessel unter 1 MW, dass Emissionsgrenzwerte und Abgasverluste
+nicht durch Wartung oder Reparatur, sondern nur durch Erneuerung eingehalten werden können. Darf ich dafür mehr als zwei Jahre
+Zeit haben?
+    **Antwort:** Ja, wenn die Emissionsgrenzwerte um höchstens 100 % und die Abgasverluste um höchstens 20 % überschritten sind;
+    dann höchstens fünf Jahre (§ 23 Abs 3 StHKanlG 2021). Sonst höchstens zwei Jahre. Vor der Nachkontrolle setzt die
+    prüfberechtigte Person im Prüfprotokoll eine Frist von höchstens acht Wochen, außer bei Gefahr im Verzug (§ 23 Abs 1; bei
+    mittelgroßen Anlagen mit verfehlten Grenzwerten gilt eine eigene Regel). Dass auch die fünf Jahre die Erneuerung
+    voraussetzen, ist eine Lesart. -/
 theorem frage_mangelfrist_fuenf_jahre :
     verlaengerung 500 true 80 10 = .fuenfJahre ∧
       verlaengerung 500 true 150 10 = .zweiJahre ∧

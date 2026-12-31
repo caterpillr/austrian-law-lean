@@ -93,16 +93,18 @@ nicht.
 * **OLG Wien 30. 3. 2026, 15 R 108/25z** (Berufungsurteil im selben Verfahren): Kauft jemand 20 Prozent und später weitere
   10 Prozent, unterliegt allenfalls allein das zweite Geschäft der Genehmigungspflicht; die schon gehaltenen Anteile,
   auch aus bloßen Verpflichtungsgeschäften, sind mitzuzählen (Punkte 2.1.2 und 2.1.4.3). Nicht als Rechtssatz zitiert.
-* Suche (31. 12. 2026): VwGH und VfGH ohne Treffer zum Investitionskontrollgesetz und zu „Direktinvestition“; Justiz zwei
-  Treffer (die beiden Entscheidungen oben). Die Materialien (ErläutRV 240 BlgNR 27. GP) sind nicht selbst gelesen.
+* Suche (31. 12. 2026): VwGH ohne Treffer zu ‚Investitionskontrollgesetz‘ und ‚Direktinvestition‘, VfGH ohne Treffer zu
+  ‚Investitionskontrollgesetz‘ (dort nur danach gesucht); Justiz zwei Treffer (die beiden Entscheidungen oben). Die Materialien (ErläutRV 240 BlgNR 27. GP) sind nicht selbst gelesen.
 
 ## Befunde
 
 * Wer schon mindestens 50 Prozent hält, erreicht durch keinen Zuerwerb mehr eine Stufe des § 4
   (`ab_fuenfzig_keine_stufe`); ein beherrschender Einfluss (lit c) bleibt davon unberührt.
-* Was außerhalb von Teil 1 eine Stufe erreicht, erreicht sie auch in Teil 1 (`teil1_strenger`).
+* Bei gleichem Bestand davor und danach gilt: Was außerhalb von Teil 1 eine Stufe erreicht, erreicht auch in Teil 1 eine
+  (`teil1_strenger`). Für die Pflicht selbst gilt das nicht: In Teil 1 ist die Zurechnungsschwelle des § 5 Abs 2 Z 1 bis 3
+  niedriger, dadurch kann der Bestand davor schon höher sein (`teil1_nicht_immer_strenger`).
 
-## Ausgewiesene Sätze
+## Ausgewiesene Definitionen
 
 Die Listen `schwellenTeil1` und `schwellenSonst` geben § 4 unverändert wieder.
 -/
@@ -165,7 +167,8 @@ theorem mehr_zugang_bleibt {teil1 : Bool} {vorher z z' : Nat} (hz : z ≤ z') (h
 example : ueberschreitet false 2000 1000 = true :=
   mehr_zugang_bleibt (z := 500) (by decide) (by decide)
 
-/-- Teil 1 ist in jedem Fall strenger: was außerhalb eine Stufe erreicht, erreicht in Teil 1 auch eine. -/
+/-- Teil 1 ist bei gleichem Bestand davor und danach strenger: was außerhalb eine Stufe erreicht, erreicht in Teil 1 auch
+eine. -/
 theorem teil1_strenger {vorher zugang : Nat} (h : ueberschreitet false vorher zugang = true) :
     ueberschreitet true vorher zugang = true := by
   simp only [ueberschreitet, List.any_eq_true] at h ⊢
@@ -173,6 +176,8 @@ theorem teil1_strenger {vorher zugang : Nat} (h : ueberschreitet false vorher zu
   exact ⟨s, List.mem_cons_of_mem _ hs, hp⟩
 
 example : ueberschreitet true 2000 1000 = true := teil1_strenger (by decide)
+
+example : ueberschreitet true 6000 0 = false := ohne_zugang_keine_stufe true 6000
 
 /-- Ein Stimmrechtsanteil einer anderen ausländischen Person (§ 5 Abs 2). Jede Ziffer des § 5 Abs 2 ist eine eigene
 Wertung (`ja`, `nein` oder `offen`, vom Aufrufer zu entscheiden); zugerechnet wird, wenn eine davon zutrifft. -/
@@ -287,7 +292,9 @@ structure Fall where
   /-- Tag, an dem die Genehmigungspflicht entsteht (§ 29 Abs 4). Vor dem 25. Juli 2020 ist die Fassung nicht gelesen. -/
   datum : Datum
 
-/-- Der Beitrag einer Art zum Tatbestand des § 2 Abs 1 Z 3. -/
+/-- Der Beitrag einer Art zum Tatbestand des § 2 Abs 1 Z 3. Für `unternehmen` (§ 1 Z 3 lit a) ist `ja` eine Lesart: Z 3
+nennt für lit a keine Zusatzbedingung. Gegenlesart: lit a ist von Z 3 gar nicht erfasst, dann `nein` (Satz
+`unternehmen_ohne_zusatzbedingung`). -/
 def artWert (f : Fall) : Erwerbsart → Wertung
   | .unternehmen => .ja
   | .stimmrechte => mindestanteilErreicht f.teil1 f.erwerb
@@ -364,9 +371,20 @@ theorem stufe_fuenfundzwanzig_teil1 :
 theorem zuerwerb_zwischen_stufen : mindestanteilErreicht false ⟨3000, [1000], [], false⟩ = .nein := by decide
 
 /-- Rechtsprechung (OGH 1 Ob 87/26i, `ECLI:AT:OGH0002:2026:0010OB00087.26I.0827.000`; OLG Wien 15 R 108/25z):
-Der frühere Kauf von 20 Prozent bleibt frei, der spätere von weiteren 10 Prozent ist pflichtig. -/
+Der frühere Kauf von 20 Prozent bleibt frei; der spätere von weiteren 10 Prozent ist bei sonst erfüllten
+Voraussetzungen (`beispielDreissig`) pflichtig. -/
 theorem frueher_vertrag_bleibt_frei :
-    mindestanteilErreicht false ⟨0, [2000], [], false⟩ = .nein ∧ mindestanteilErreicht false ⟨2000, [1000], [], false⟩ = .ja := by
+    genehmigungspflicht { beispielDreissig with erwerb := ⟨0, [2000], [], false⟩ } = .nein ∧
+    genehmigungspflicht { beispielDreissig with erwerb := ⟨2000, [1000], [], false⟩ } = .ja := by
+  decide
+
+/-- Teil 1 ist nicht in jedem Fall strenger: 20 Prozent Bestand, 10 Prozent Zukauf, eine andere Person hält 6 Prozent, an
+ihr hält der Erwerber 15 Prozent. Außerhalb von Teil 1 reicht das nach § 5 Abs 2 Z 1 nicht zur Zurechnung (20 auf 30
+Prozent, Stufe 25 erreicht); in Teil 1 reicht es (26 auf 36 Prozent, keine Stufe). Die Zurechnung ist als Wertung
+eingegeben. -/
+theorem teil1_nicht_immer_strenger :
+    mindestanteilErreicht false ⟨2000, [1000], [⟨600, false, 0, .nein, .nein, .nein, .nein⟩], false⟩ = .ja ∧
+    mindestanteilErreicht true ⟨2000, [1000], [⟨600, false, 0, .ja, .nein, .nein, .nein⟩], false⟩ = .nein := by
   decide
 
 /-- Zurechnung nach § 5 Abs 2 Z 1: 600 Basispunkte, die eine kontrollierte andere Person schon hält, zählen mit; ein
@@ -416,8 +434,14 @@ theorem gemeinsamer_erwerb : mindestanteilErreicht true ⟨0, [400, 600], [], fa
 /-- Unmögliche Angaben (mehr als alle Stimmrechte) geben keine Antwort. -/
 theorem unmoeglich_offen : mindestanteilErreicht false ⟨6000, [4001], [], false⟩ = .offen := by decide
 
+/-- Unmöglich ist auch, mehr zu übertragen, als die andere Person hält, oder mehr, als mit dem Vorgang erworben wird. -/
+theorem unmoegliche_uebertragung_offen :
+    mindestanteilErreicht false ⟨0, [3000], [⟨100, false, 200, .nein, .nein, .nein, .nein⟩], false⟩ = .offen ∧
+    mindestanteilErreicht false ⟨0, [1000], [⟨3000, false, 3000, .nein, .nein, .nein, .nein⟩], false⟩ = .offen := by
+  decide
+
 /-- Kleinstunternehmen: neun Beschäftigte und Umsatz unter zwei Millionen Euro (1 999 999,99 Euro) sind ausgenommen. Liegt
-nur die Bilanzsumme unter der Grenze, ist es ebenfalls ausgenommen; liegen beide darüber, nicht. -/
+nur die Bilanzsumme unter der Grenze, ist es ebenfalls ausgenommen; erreichen beide die Grenze, nicht. -/
 theorem kleinst_grenze :
     kleinstunternehmen ⟨9, 199999999, 500000000⟩ = true ∧
     kleinstunternehmen ⟨9, 500000000, 199999999⟩ = true ∧
@@ -432,9 +456,25 @@ theorem kleinst_schlaegt_offen :
       groesse := ⟨9, 100000000, 100000000⟩, keinEntgegenstehen := .offen } = .nein := by
   decide
 
-/-- Lit a braucht keine Schwelle (Lesart): der Erwerb des ganzen Unternehmens ist bei erfüllten Z 1 und Z 2 pflichtig. -/
+/-- Lit a braucht keine Schwelle (Lesart): der Erwerb des ganzen Unternehmens ist bei erfüllten Z 1 und Z 2 pflichtig.
+Nach der Gegenlesart zählt lit a nicht; das entspricht dem Fall ohne Art, der `nein` ergibt. -/
 theorem unternehmen_ohne_zusatzbedingung :
-    genehmigungspflicht { beispielDreissig with arten := [.unternehmen], erwerb := ⟨0, [], [], false⟩ } = .ja := by
+    genehmigungspflicht { beispielDreissig with arten := [.unternehmen], erwerb := ⟨0, [], [], false⟩ } = .ja ∧
+    genehmigungspflicht { beispielDreissig with arten := [], erwerb := ⟨0, [], [], false⟩ } = .nein := by
+  decide
+
+/-- Feststehende Ausschlüsse: keine Tätigkeit in der Anlage und keine ausländische Person ergeben `nein`; Teil 1 ohne
+Tätigkeit in der Anlage widerspricht sich (`offen`). -/
+theorem ausschluesse :
+    genehmigungspflicht { beispielDreissig with anlageTaetig := false } = .nein ∧
+    genehmigungspflicht { beispielDreissig with auslaendisch := false } = .nein ∧
+    genehmigungspflicht { beispielDreissig with anlageTaetig := false, teil1 := true } = .offen := by
+  decide
+
+/-- § 2 Abs 1 Z 2: Steht Unions- oder Völkerrecht entgegen, ist die Antwort `nein`; ist das offen, bleibt sie offen. -/
+theorem entgegenstehen :
+    genehmigungspflicht { beispielDreissig with keinEntgegenstehen := .nein } = .nein ∧
+    genehmigungspflicht { beispielDreissig with keinEntgegenstehen := .offen } = .offen := by
   decide
 
 /-- Lit c allein: ein beherrschender Einfluss auf das Unternehmen ohne Stimmrechtsanteil ist pflichtig; ein Einfluss nur

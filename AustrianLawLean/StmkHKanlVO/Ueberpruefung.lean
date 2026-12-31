@@ -13,28 +13,31 @@ Fassung: RIS, Landesrecht Steiermark, Steiermärkische Heizungs- und Klimaanlage
 
 ## Geltungsbeginn
 
-Die Funktionen `einfach` und `umfassend` geben für Tage vor dem 16. Oktober 2021 `none`, `inspektionsIntervall` den
-Ausgang `nichtGeregelt`. Die Stichjahre des § 17
+Die Funktionen `einfach`, `umfassend` und `inspektionsIntervall` geben für Tage vor dem 16. Oktober 2021 `none`. Die Stichjahre des § 17
 (Anlagen vor dem 1. Juli 2016) und des § 17a (bestehende Anlagen) sind nicht modelliert: sie kommen aus Berichten der Anlage.
 
 ## Lesarten
 
-* **Gasfeuerungen unter 26 kW: drei Jahre (§ 11 Abs 1 Z 1), nicht zwei (Z 2).** Z 2 nennt „Feuerungsanlagen unter 50 kW“ mit
-  standardisierten Brennstoffen, und Gas ist fossil; ohne Vorrang der engeren Regel der Z 1 wäre es zwei Jahre. Das Modell
-  folgt der Lesart, dass Z 1 vorgeht (Beispiel im Satz `gas_unter_26_drei_jahre`). Das ist eine Lesart, kein Wortlaut.
-* **Warmwasserbereiter ab 50 kW.** Z 2 nennt Warmwasserbereiter ab 26 kW ohne obere Grenze, wenn sie standardisiert betrieben werden;
-  Z 3 nennt sie ab 26 kW für nicht standardisierte Brennstoffe. Die Fälle sind durch den Brennstoff getrennt, es gibt keinen Widerspruch
-  zur Z 3 „Feuerungsanlagen ab 50 kW“, weil die nur Feuerungsanlagen nennt.
-* **Warmwasserbereiter unter 26 kW: `nichtGeregelt`.** Z 2 und Z 3 nennen Warmwasserbereiter erst ab 26 kW; Z 1 spricht von
-  Gasfeuerungsanlagen. Ob ein kleiner Warmwasserbereiter eine Feuerungsanlage im Sinne der Z 1 ist, sagt der Text nicht. Das
-  Modell gibt deshalb keinen Turnus aus.
-* **Einfache Überprüfung zwischen 1 MW und 20 MW: `offen`.** § 12 Abs 2 sagt, dass in den Jahren der umfassenden Überprüfung eine einfache
-  nicht nötig ist. Ob in den Zwischenjahren (umfassend alle drei Jahre) eine einfache Überprüfung nach § 11 verlangt ist, lässt der
-  Text offen: § 11 Abs 1 sagt „soweit … keine umfassende Überprüfung durchzuführen ist“. Über 20 MW ist jedes Jahr umfassend, dort
-  gibt es keine einfache Überprüfung (`nichtHier`).
-* **Grenzen.** „Unter 50 kW“ und „ab 50 kW“ teilen die Feuerungen bei 50 kW; die Nennwärmeleistung (nicht die Brennstoffwärme)
+* **Gasfeuerungen unter 26 kW mit fossilem oder standardisiertem Brennstoff: drei Jahre (§ 11 Abs 1 Z 1), nicht zwei (Z 2).** Z 2
+  nennt „Feuerungsanlagen mit einer Nennwärmeleistung unter 50 kW“ mit standardisierten oder fossilen Brennstoffen. Ohne Vorrang
+  der engeren Regel der Z 1 wäre es zwei Jahre. Das Modell folgt der Lesart, dass Z 1 vorgeht (Satz `gas_unter_26_drei_jahre`).
+  Das ist eine Lesart, kein Wortlaut.
+* **Gasfeuerungen unter 26 kW mit nicht standardisiertem Brennstoff: `offen`.** Z 1 nennt „Gasfeuerungsanlagen“ ohne
+  Einschränkung nach dem Brennstoff (drei Jahre), Z 3 nennt Feuerungen unter 50 kW mit nicht standardisierten biogenen
+  Brennstoffen (jährlich). Der Text sagt nicht, welche Ziffer vorgeht.
+* **Warmwasserbereiter.** Wer Brennstoffe zur Warmwasserbereitung verbrennt, ist nach § 2 Z 18 StHKanlG auch eine
+  Feuerungsanlage; die Verordnung nennt Warmwasserbereiter in Z 2 und Z 3 aber eigens „ab 26 kW“. Unter 26 kW ist deshalb
+  `offen`, ob Z 1, Z 2 oder Z 3 über die Feuerungsanlage gilt oder kein Turnus. Ab 50 kW mit fossilem oder standardisiertem
+  Brennstoff ist ebenfalls `offen`: Z 2 (Warmwasserbereiter, zwei Jahre) und Z 3 (Feuerungsanlagen „ab 50 kW“, jährlich) treffen
+  beide zu. Mit nicht standardisiertem Brennstoff sagen ab 26 kW beide Striche der Z 3 jährlich. Ein Warmwasserbereiter ohne
+  Verbrennung (etwa elektrisch) ist nicht erfasst.
+* **Einfache Überprüfung zwischen 1 MW und 20 MW: `offen`.** § 12 Abs 2 sagt, dass in den Jahren der umfassenden Überprüfung eine
+  einfache nicht nötig ist. Daraus lässt sich im Umkehrschluss folgern, dass in den Zwischenjahren einfach zu prüfen ist. § 11 Abs 1
+  gilt aber nur, soweit „keine umfassende Überprüfung (§ 12) durchzuführen ist“, was man auch auf die ganze Anlage beziehen kann.
+  Das Modell entscheidet das nicht. Über 20 MW ist jedes Jahr umfassend, dort gibt es keine einfache Überprüfung (`nichtHier`).
+* **Grenzen.** „unter 50 kW“ und „ab 50 kW“ teilen die Feuerungen bei 50 kW; die Nennwärmeleistung (nicht die Brennstoffwärme)
   zählt. Die Umschaltung zwischen einfach und umfassend nach § 12 Abs 1 Z 1 lit b liegt bei „über 400 kW“ Nennleistung, die
-  Kleinfeuerungsgrenze des Gesetzes (§ 2 Z 22, „bis zu 400 kW“) ist eingeschlossen.
+  Kleinfeuerungsgrenze des Gesetzes (§ 2 Z 22) ist eingeschlossen.
 
 ## Nicht modelliert
 
@@ -97,23 +100,25 @@ inductive Anlage where
   | gasturbine
   deriving DecidableEq, Repr
 
-/-- Intervall einer Überprüfung oder Inspektion. `nichtGeregelt`: der Text nennt keinen Turnus (Lücke). `nichtHier`: diese
+/-- Intervall einer Überprüfung oder Inspektion. `nichtHier`: diese
 Vorschrift gilt für den Fall nicht (der Fall fällt unter eine andere Vorschrift). `offen`: die Lesart ist offen. -/
 inductive Intervall where
   | jaehrlich
   | zweiJahre
   | dreiJahre
   | fuenfJahre
-  | nichtGeregelt
   | nichtHier
   | offen
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 1 Z 1 bis 3 (wiederkehrende einfache Überprüfung, Intervall). Z 1: Gasfeuerungen unter 26 kW alle drei Jahre
-(Lesart: vorrangig vor Z 2). Z 2: Feuerungen unter 50 kW und Warmwasserbereiter ab 26 kW mit standardisierten Brennstoffen
-alle zwei Jahre. Z 3: nicht standardisierte biogene Brennstoffe bei Feuerungen unter 50 kW und Warmwasserbereitern ab 26 kW,
-Feuerungen ab 50 kW, Blockheizkraftwerke und Gasturbinen jährlich. Zwischen 1 MW und 20 MW Brennstoffwärme `offen` (siehe Kopf); über 20 MW `nichtHier` (jedes Jahr umfassend, § 12 Abs 2). Vor dem
-16. Oktober 2021 `none`. Nennwärme in kW, Brennstoffwärme in kW, `gas` ist eine Tatsache.
+(Lesart: vorrangig vor Z 2; mit nicht standardisiertem Brennstoff gegen Z 3 `offen`). Z 2: Feuerungen unter 50 kW und
+Warmwasserbereiter ab 26 kW mit standardisierten oder fossilen Brennstoffen alle zwei Jahre. Z 3: jährlich bei nicht
+standardisierten biogenen Brennstoffen (Feuerungen unter 50 kW, Warmwasserbereiter ab 26 kW), bei Feuerungen ab 50 kW,
+Blockheizkraftwerken und Gasturbinen. Warmwasserbereiter unter 26 kW und ab 50 kW (dort nur mit fossilem oder
+standardisiertem Brennstoff) `offen`. Zwischen 1 MW und 20 MW Brennstoffwärme `offen`; über 20 MW `nichtHier` (jedes Jahr
+umfassend, § 12 Abs 2); Gründe im Kopf. Vor dem 16. Oktober 2021 `none`. Die Ausnahmen des § 10 Abs 3 sind hier nicht
+geprüft. Nennwärme und Brennstoffwärme in kW, `gas` ist eine Tatsache.
 @key 20001306/p11/abs1 -/
 def einfach (tag : Datum) (anlage : Anlage) (gas : Bool) (nennKW bwlKW : Nat) (brennstoff : Brennstoff) : Option Intervall :=
   if Datum.lt tag giltAbVO then none
@@ -123,11 +128,13 @@ def einfach (tag : Datum) (anlage : Anlage) (gas : Bool) (nennKW bwlKW : Nat) (b
     | .bhkw => some .jaehrlich
     | .gasturbine => some .jaehrlich
     | .warmwasserbereiter =>
-        if nennKW < 26 then some .nichtGeregelt
-        else if brennstoff = .fossilOderStandardisiert then some .zweiJahre
-        else some .jaehrlich
+        if nennKW < 26 then some .offen
+        else if brennstoff = .nichtStandardisiertBiogen then some .jaehrlich
+        else if 50 ≤ nennKW then some .offen
+        else some .zweiJahre
     | .feuerung =>
-        if gas && nennKW < 26 && brennstoff = .fossilOderStandardisiert then some .dreiJahre
+        if gas && nennKW < 26 then
+          if brennstoff = .fossilOderStandardisiert then some .dreiJahre else some .offen
         else if 50 ≤ nennKW then some .jaehrlich
         else if brennstoff = .fossilOderStandardisiert then some .zweiJahre
         else some .jaehrlich
@@ -145,12 +152,12 @@ def umfassend (tag : Datum) (bwlKW : Nat) : Option Intervall :=
 /-- § 13 Abs 1 und § 13a Abs 1: regelmäßige Inspektion nach den Regeln der Technik alle fünf Jahre, bei Heizungsanlagen (und
 kombinierten Heizungs- und Lüftungsanlagen) mit mehr als 70 kW Nennwärmeleistung und bei Klimaanlagen mit mehr als 70 kW
 Nennkälteleistung. Die Grenze 70 kW ist nicht eingeschlossen. Unter oder gleich 70 kW: `nichtHier`. Vor dem 16. Oktober 2021
-`nichtGeregelt`: die Fassung ist nicht gelesen.
+`none`: die Fassung ist nicht gelesen.
 @key 20001306/p13/abs1 -/
-def inspektionsIntervall (tag : Datum) (kw : Nat) : Intervall :=
-  if Datum.lt tag giltAbVO then .nichtGeregelt
-  else if 70 < kw then .fuenfJahre
-  else .nichtHier
+def inspektionsIntervall (tag : Datum) (kw : Nat) : Option Intervall :=
+  if Datum.lt tag giltAbVO then none
+  else if 70 < kw then some .fuenfJahre
+  else some .nichtHier
 
 /-- **Satz (Gasfeuerung unter 26 kW):** Eine Gasfeuerung mit 20 kW braucht die einfache Überprüfung alle drei Jahre (Lesart,
 siehe Kopf); ohne Gas (fossil, gleiche Leistung) sind es zwei Jahre. -/
@@ -169,10 +176,19 @@ theorem feuerung_grenzen :
   decide
 
 /-- **Satz (nicht standardisierte Brennstoffe):** Stroh in einer Feuerung unter 50 kW ist jährlich zu prüfen (§ 11 Abs 1 Z 3 erster
-Strich). Ein Warmwasserbereiter unter 26 kW hat keinen genannten Turnus (Lücke, siehe Kopf). -/
-theorem biogen_jaehrlich_und_luecke :
+Strich), ebenso in einem Warmwasserbereiter ab 26 kW. -/
+theorem biogen_jaehrlich :
     einfach ⟨2026, 1, 1⟩ .feuerung false 40 300 .nichtStandardisiertBiogen = some .jaehrlich ∧
-      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter false 20 300 .fossilOderStandardisiert = some .nichtGeregelt := by
+      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter false 26 300 .nichtStandardisiertBiogen = some .jaehrlich := by
+  decide
+
+/-- **Satz (Warmwasserbereiter, Grenzen):** Unter 26 kW offen, von 26 bis unter 50 kW mit fossilem Brennstoff alle zwei Jahre,
+ab 50 kW offen (Kopf). -/
+theorem warmwasser_grenzen :
+    einfach ⟨2026, 1, 1⟩ .warmwasserbereiter true 25 300 .fossilOderStandardisiert = some .offen ∧
+      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter true 26 300 .fossilOderStandardisiert = some .zweiJahre ∧
+      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter true 49 300 .fossilOderStandardisiert = some .zweiJahre ∧
+      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter true 50 300 .fossilOderStandardisiert = some .offen := by
   decide
 
 /-- **Satz (Blockheizkraftwerk und Gasturbine):** Unter 1 MW jährlich (§ 11 Abs 1 Z 3 vierter und fünfter Strich). -/
@@ -187,18 +203,18 @@ theorem ab_1mw_offen :
       einfach ⟨2026, 1, 1⟩ .feuerung false 500 20001 .fossilOderStandardisiert = some .nichtHier := by
   decide
 
-/-- **Satz (Gasfeuerung mit nicht standardisiertem Brennstoff):** Biogas außerhalb der Erdgasqualität oder Holzgas unter 26 kW ist
-nach Z 3 jährlich, nicht nach Z 1 (Z 1 nennt nur fossile und standardisierte Gasfeuerungen, siehe Kopf). -/
-theorem gas_nicht_standardisiert_jaehrlich :
-    einfach ⟨2026, 1, 1⟩ .feuerung true 20 300 .nichtStandardisiertBiogen = some .jaehrlich := by
+/-- **Satz (Gasfeuerung mit nicht standardisiertem Brennstoff):** Unter 26 kW treffen Z 1 (drei Jahre) und Z 3 (jährlich) zu; das
+Modell entscheidet nicht (siehe Kopf). -/
+theorem gas_nicht_standardisiert_offen :
+    einfach ⟨2026, 1, 1⟩ .feuerung true 20 300 .nichtStandardisiertBiogen = some .offen := by
   decide
 
-/-- **Satz (Geltungsbeginn):** Vor dem 16. Oktober 2021 gibt § 11 kein Ergebnis aus der modellierten Fassung. -/
-theorem vor_geltungsbeginn_einfach (nennKW : Nat) :
-    einfach ⟨2021, 10, 15⟩ .feuerung true nennKW 300 .fossilOderStandardisiert = none := by
-  unfold einfach
-  have h : Datum.lt ⟨2021, 10, 15⟩ giltAbVO = true := by decide
-  simp [h]
+/-- **Satz (Geltungsbeginn):** An jedem Tag vor dem 16. Oktober 2021 gibt § 11 kein Ergebnis aus der modellierten Fassung. -/
+theorem vor_geltungsbeginn_einfach (tag : Datum) (h : Datum.lt tag giltAbVO = true) (anlage : Anlage) (gas : Bool)
+    (nennKW bwlKW : Nat) (b : Brennstoff) : einfach tag anlage gas nennKW bwlKW b = none := by
+  simp [einfach, h]
+
+example : Datum.lt ⟨2021, 10, 15⟩ giltAbVO = true := by decide
 
 /-- **Satz (umfassend, Grenzen):** 999 kW: nicht hier (§ 11); 1 000 kW und 20 000 kW: alle drei Jahre; 20 001 kW: jährlich. -/
 theorem hkanl_umfassend_grenzen :
@@ -211,32 +227,35 @@ theorem hkanl_umfassend_grenzen :
 /-- **Satz (Inspektion, Grenze):** 70 kW sind nicht über 70 kW (keine Inspektion nach dieser Vorschrift); 71 kW sind es:
 fünf Jahre. -/
 theorem hkanl_inspektion_grenze :
-    inspektionsIntervall ⟨2026, 1, 1⟩ 70 = .nichtHier ∧ inspektionsIntervall ⟨2026, 1, 1⟩ 71 = .fuenfJahre := by
+    inspektionsIntervall ⟨2026, 1, 1⟩ 70 = some .nichtHier ∧ inspektionsIntervall ⟨2026, 1, 1⟩ 71 = some .fuenfJahre ∧
+      inspektionsIntervall ⟨2021, 10, 15⟩ 71 = none := by
   decide
 
-/-- **Satz (Einklang Gesetz und Verordnung):** Für 1 MW bis unter 50 MW Brennstoffwärme verlangt das Gesetz die umfassende
-Überprüfung (§ 21 Abs 1 Z 1 StHKanlG), und die Verordnung gibt für diesen Bereich ein Intervall (§ 12 Abs 1 Z 2 und 3, alle drei
-Jahre bis 20 MW; bei 20 MW bis unter 50 MW ebenfalls das Intervall „alle drei Jahre“, nicht `nichtHier`). -/
+/-- **Satz (Gesetz und Verordnung, umfassend):** Für 1 MW bis unter 50 MW Brennstoffwärme verlangt das Gesetz die umfassende
+Überprüfung (§ 21 Abs 1 Z 1 StHKanlG), und die Verordnung gibt dafür ein Intervall (§ 12 Abs 1 Z 2 und 3): bis 20 MW alle drei
+Jahre, darüber jährlich. -/
 theorem hkanl_einklang_umfassend (b : Nat) (h1 : 1000 ≤ b) (h2 : b < 50000) :
     AustrianLawLean.StmkHKanlG.Ueberpruefung.wiederkehrend ⟨2026, 1, 1⟩ true false b false = .art .umfassend ∧
-      umfassend ⟨2026, 1, 1⟩ b ≠ some .nichtHier := by
+      umfassend ⟨2026, 1, 1⟩ b = some (if b ≤ 20000 then .dreiJahre else .jaehrlich) := by
   have hg : Datum.lt ⟨2026, 1, 1⟩ AustrianLawLean.StmkHKanlG.Ueberpruefung.giltAb = false := by decide
   have hn : ¬ b < 1000 := by omega
   constructor
   · unfold AustrianLawLean.StmkHKanlG.Ueberpruefung.wiederkehrend
     simp [hg, AustrianLawLean.StmkHKanlG.Ueberpruefung.imAnwendungsbereich, hn, h2]
-  · unfold umfassend
-    have hg2 : Datum.lt ⟨2026, 1, 1⟩ giltAbVO = false := by decide
-    simp [hg2, hn] <;> (split <;> simp)
+  · have hg2 : Datum.lt ⟨2026, 1, 1⟩ giltAbVO = false := by decide
+    simp only [umfassend, hg2, hn, ite_false, Bool.false_eq_true]
+    split <;> rfl
 
-/-- **Nicht-Leerheit (Ergebnisse):** Jeder Turnus, den `einfach` ausgeben kann, kommt in den Sätzen vor (jährlich, zwei, drei
-Jahre, Lücke, offen). -/
+example : (1000 : Nat) ≤ 30000 ∧ (30000 : Nat) < 50000 := by decide
+
+/-- **Nicht-Leerheit (Ergebnisse):** Jedes Ergebnis, das `einfach` ausgeben kann, kommt vor (jährlich, zwei, drei Jahre,
+`nichtHier`, `offen`). -/
 theorem alle_turnusse_bewohnt :
     einfach ⟨2026, 1, 1⟩ .bhkw false 300 300 .fossilOderStandardisiert = some .jaehrlich ∧
       einfach ⟨2026, 1, 1⟩ .feuerung false 20 300 .fossilOderStandardisiert = some .zweiJahre ∧
       einfach ⟨2026, 1, 1⟩ .feuerung true 20 300 .fossilOderStandardisiert = some .dreiJahre ∧
-      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter false 20 300 .fossilOderStandardisiert = some .nichtGeregelt ∧
-      einfach ⟨2026, 1, 1⟩ .feuerung false 500 1000 .fossilOderStandardisiert = some .offen := by
+      einfach ⟨2026, 1, 1⟩ .feuerung false 500 20001 .fossilOderStandardisiert = some .nichtHier ∧
+      einfach ⟨2026, 1, 1⟩ .warmwasserbereiter false 20 300 .fossilOderStandardisiert = some .offen := by
   decide
 
 end AustrianLawLean.StmkHKanlVO.Ueberpruefung

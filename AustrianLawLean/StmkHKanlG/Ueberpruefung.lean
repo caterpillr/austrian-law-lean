@@ -14,8 +14,9 @@ Fassung: RIS, Landesrecht Steiermark, Steiermärkisches Heizungs- und Klimaanlag
 
 ## Geltungsbeginn
 
-Die Funktionen geben für Tage vor dem 8. Oktober 2021 `vorGeltungsbeginn` (bzw. `.offen` bei der Inspektion und bei
-der Kontrolle). Für frühere Tage ist die Fassung nicht gelesen; das ist eine Modellgrenze, kein Befund.
+`erstpruefung` und `wiederkehrend` geben für Tage vor dem 8. Oktober 2021 `vorGeltungsbeginn`, `inspektionspflicht` und
+`zweijaehrigeKontrolle` geben `.offen`. `verordnungsAusnahme`, `mangelfristHoechstWochen` und `verlaengerung` haben keinen
+Tag als Eingabe; sie gelten nur für die geltende Fassung. Für frühere Tage ist die Fassung nicht gelesen; das ist eine Modellgrenze, kein Befund.
 Die Fristen der §§ 20 und 23 gelten in der Fassung, die seit 2019 unverändert ist; die Fassung von 2016 bis 2019 ist
 nicht verglichen.
 
@@ -23,13 +24,21 @@ nicht verglichen.
 
 * **Erstüberprüfung nach § 20 Abs 1: Art, nicht Frist.** Die Frist „binnen vier Wochen nach Erstinbetriebnahme“ wird hier nicht
   berechnet. Ihr Ende hängt an der Verschiebung auf einen Werktag, die der Text nicht ausdrücklich regelt; eine Rechnung mit
-  „Tag + 28“ wäre ein eigener Vergleich und ist deshalb nicht gemacht (siehe „Nicht modelliert“).
+  ‚Tag + 28‘ wäre ein eigener Vergleich und ist deshalb nicht gemacht (siehe ‚Nicht modelliert‘).
 * **§ 21 Abs 1 Z 2 gegen § 12 Abs 1 Z 3 der Verordnung.** Für Anlagen ab 50 MW Brennstoffwärme verlangt das Gesetz „die in der
-  Verordnung vorgesehene einfache Überprüfung“; die Verordnung sieht dort die umfassende jährliche Überprüfung vor. Das
+  Verordnung nach § 3 Abs. 1 Z 5 vorgesehene einfache Überprüfung“; die Verordnung sieht dort die umfassende jährliche Überprüfung vor. Das
   Modell gibt für diesen Bereich `widerspruch` und entscheidet nicht.
-* **§ 21 Abs 3 nur bei Nachweis, nicht bei 250 Stunden.** „Nachweislich weniger als 250 Stunden“: ohne nachgewiesene Stunden steht
+* **§ 21 Abs 3 nur bei Nachweis, nicht bei 250 Stunden.** Der Text verlangt „nachweislich weniger als 250 h/a“: ohne nachgewiesene Stunden steht
   die Tatfrage offen; eine nachgewiesene Zahl von 250 oder mehr gibt für diesen Absatz „nein“. Bis 250 Stunden nimmt die Verordnung
   (§ 10 Abs 3 Z 1) die Anlage ganz aus der Überprüfung aus; das kommt über `verordnungAusnahme` in die Art (`ausgenommenVO`).
+  Dieselbe Ziffer verlangt, dass die verfügungsberechtigte Person das Vorliegen der Voraussetzung alle zwei Jahre kontrolliert und
+  dokumentiert, also auch bei genau 250 Stunden. Diese Pflicht ist nicht modelliert; `zweijaehrigeKontrolle` beantwortet nur
+  § 21 Abs 3 des Gesetzes.
+* **§ 23 Abs 1 Satz 2 verdrängt die acht Wochen.** Bei mittelgroßen Anlagen mit verfehlten Emissionsgrenzwerten ist „eine solche
+  Frist“ zu setzen, dass die Werte ohne vermeidbare Verzögerungen wieder eingehalten werden können. Das Modell liest das als
+  eigene Regel ohne die Obergrenze des ersten Satzes.
+* **§ 23 Abs 3 knüpft an die neuerliche Überprüfung.** Verlängert wird erst, wenn die Überprüfung nach Abs 2 ergibt, dass nur
+  eine Erneuerung hilft. Die Eingabe `erneuerungNoetig` meint genau dieses Ergebnis.
 * **§ 23 Abs 3 Satz 2 setzt die Erneuerung aus Satz 1 voraus.** Der Satz beginnt mit „Die Frist verlängert sich“ und bezieht sich
   damit auf die Frist des ersten Satzes. Die Prozentwerte sind ganze Prozent, eingeschlossen.
 * **Ausnahme von der Inspektion nur mit Bescheid (§ 24 Abs 5).** Ohne Bescheid bleibt die Pflicht. Die Tatbestände der Ausnahme
@@ -43,6 +52,8 @@ nicht verglichen.
   nicht berechnet.
 * Die behördlichen Anordnungen bei nicht fristgerechter Mängelbehebung (§ 23 Abs 4 und 5, Stilllegung, Ersatzvornahme): keine Frist des Modells.
 * Die Stichjahre aus den Übergangsvorschriften (§ 36, Verordnung § 17 und § 17a): hängen an Daten der Anlage und an früheren Berichten.
+* Die Inspektionspflicht für Klimaanlagen und ihre Ausnahme (§ 24a).
+* Die Kontrolle der Voraussetzung nach § 10 Abs 3 Z 1 der Verordnung.
 * Die Strafen (§ 35) und die Registrierung mittelgroßer Anlagen (§ 10 Abs 7, § 36 Abs 5).
 
 @key 20001304/p1/abs2/satz1
@@ -67,6 +78,8 @@ nicht verglichen.
 @nicht-modelliert 20001304/p24/abs3: Tatbestände der Ausnahme (Energieleistungsverträge, Versorger, Gebäudeautomation); nur als Bescheid-Eingabe erfasst.
 @nicht-modelliert 20001304/p24/abs4: Antrag auf Ausnahme und vorzulegende Nachweise; Verfahrenspflicht.
 @nicht-modelliert 20001304/p24/abs5: Bescheid und Erfassung in der Datenbank; nur die Bescheid-Eingabe ist modelliert.
+
+@nicht-modelliert 20001304/p24a: Inspektion von Klimaanlagen und ihre Ausnahme; nicht modelliert.
 
 ## Rechtsprechung
 
@@ -95,7 +108,8 @@ inductive Art where
 inductive Pruefung where
   /-- Die Überprüfung gilt in der Art `a`. -/
   | art (a : Art)
-  /-- § 1 Abs 2 und 3: keine Überprüfung nach diesem Gesetz (Betriebszweck nicht Raum, oder Genehmigungspflicht nach Bundesrecht). -/
+  /-- § 1 Abs 2 und 3: keine Überprüfung nach diesem Gesetz (anderer Betriebszweck, oder Genehmigungspflicht nach gewerbe-, abfall-,
+  elektrizitäts- oder kesselrechtlichen Vorschriften des Bundes). -/
   | nichtImAnwendungsbereich
   /-- § 19 Abs 1 StHKanlG: die Verordnung nimmt die Anlage aus der Überprüfung aus (§ 10 Abs 3 StHKanlVO 2021). -/
   | ausgenommenVO
@@ -106,27 +120,29 @@ inductive Pruefung where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 2 und 3: Anwendungsbereich der Überprüfung. Erfasst sind nur Anlagen, deren Betriebszweck die Beheizung, Kühlung,
-Lüftung oder Warmwasserbereitung von Räumen ist (Abs 2), und die nicht nach Bundesrecht genehmigungspflichtig sind; bei einer
-Genehmigungspflicht beschränkt sich das Gesetz auf Inverkehrbringen und Inspektion (Abs 3). Beide Eingaben sind Tatsachen. -/
+oder Lüftung von Räumen oder die Warmwasserbereitung ist (Abs 2). Unterliegen sie einer Genehmigungspflicht nach gewerbe-,
+abfall-, elektrizitäts- oder kesselrechtlichen Vorschriften des Bundes (`bundesGenehmigungspflichtig` meint nur diese), beschränkt
+sich das Gesetz auf Inverkehrbringen und Inspektion (Abs 3). Beide Eingaben sind Tatsachen. -/
 def imAnwendungsbereich (betriebszweckRaum bundesGenehmigungspflichtig : Bool) : Bool :=
   betriebszweckRaum && !bundesGenehmigungspflichtig
 
-/-- **Satz (Anwendungsbereich):** Eine Genehmigungspflicht nach Bundesrecht nimmt die Anlage aus der Überprüfung, auch wenn der
+/-- **Satz (Anwendungsbereich):** Eine Genehmigungspflicht im Sinne des § 1 Abs 3 nimmt die Anlage aus der Überprüfung, auch wenn der
 Betriebszweck Raumheizung ist. -/
 theorem genehmigt_nicht_im_bereich (betrieb : Bool) : imAnwendungsbereich betrieb true = false := by
   cases betrieb <;> rfl
 
 /-- § 10 Abs 3 StHKanlVO 2021 (vom Gesetz § 19 Abs 1 vorbehalten): ausgenommen sind Anlagen unter 1 MW Brennstoffwärme, die nur als
 Ausfallreserve dienen oder nachweislich nicht mehr als 250 Stunden im Jahr laufen; Anlagen in isolierten Lagen; Raumheizgeräte;
-bestehende Anlagen, bei denen eine Messöffnung nur mit unverhältnismäßig großem Aufwand möglich ist. Die Voraussetzungen sind
-Tatsachen der Eingabe (jede als eigene Eingabe; die Verordnung sagt bis 250 Stunden „nicht mehr als“, eingeschlossen). -/
-def verordnungsAusnahme (bwlKW : Nat) (ausfallOder250h isoliert raumheizgeraet messoeffnungUnmoeglich : Bool) : Bool :=
-  (decide (bwlKW < 1000) && ausfallOder250h) || isoliert || raumheizgeraet || messoeffnungUnmoeglich
+bestehende Anlagen, bei denen eine Messöffnung nur mit unverhältnismäßig großem Aufwand eingebaut werden kann. Die
+Voraussetzungen sind Tatsachen der Eingabe. Ausfallreserve und höchstens 250 Stunden (die Verordnung sagt „nicht mehr als“,
+eingeschlossen) stehen in einer Eingabe; bei der Messöffnung meint die Eingabe eine bestehende Anlage mit diesem Aufwand. -/
+def verordnungsAusnahme (bwlKW : Nat) (ausfallOder250h isoliert raumheizgeraet bestehendOhneZumutbareMessoeffnung : Bool) : Bool :=
+  (decide (bwlKW < 1000) && ausfallOder250h) || isoliert || raumheizgeraet || bestehendOhneZumutbareMessoeffnung
 
 /-- § 20 Abs 1 (Erstinbetriebnahme, Art): umfassend bei Blockheizkraftwerken und Gasturbinen (Z 1 lit c und d), bei
 Feuerungsanlagen über 400 kW Nennwärmeleistung (Z 1 lit b) und bei Kleinfeuerungen mit nicht standardisierten biogenen
 Brennstoffen (Z 1 lit a); einfach bei den übrigen Kleinfeuerungen (Z 2). Die Frist von vier Wochen ist nicht berechnet.
-Die Kleinfeuerungsgrenze „bis zu 400 kW“ ist eingeschlossen (§ 2 Z 22). Eingaben sind Tatsachen ohne Vorgabewert.
+Die Kleinfeuerungsgrenze „bis zu einer Nennwärmeleistung von 400 kW“ ist eingeschlossen (§ 2 Z 22). Eingaben sind Tatsachen ohne Vorgabewert.
 @key 20001304/p20/abs1 -/
 def erstpruefung (tag : Datum) (betriebszweckRaum bundesGenehmigungspflichtig : Bool) (nennKW : Nat)
     (brennstoff : Brennstoff) (bhkwOderGasturbine verordnungAusnahme : Bool) : Pruefung :=
@@ -183,7 +199,7 @@ inductive Verlaengerung where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 3 (Obergrenze): Bei einer Anlage unter 1 MW Brennstoffwärmeleistung, die erneuert werden muss (Wartung oder
-Reparatur genügt nicht), höchstens zwei Jahre. Höchstens fünf Jahre, wenn die Emissionsgrenzwerte um nicht mehr als 100 %
+Reparatur genügt nicht; Ergebnis der neuerlichen Überprüfung nach Abs 2), höchstens zwei Jahre. Höchstens fünf Jahre, wenn die Emissionsgrenzwerte um nicht mehr als 100 %
 und der Abgasverlust um nicht mehr als 20 % überschritten sind (beide Grenzen eingeschlossen). Lesart: Der Satz über fünf
 Jahre setzt die Erneuerung voraus. Die Prozentwerte sind ganze Prozent.
 @key 20001304/p23/abs3 -/
@@ -220,19 +236,23 @@ theorem biogen_und_bhkw_umfassend :
       erstpruefung ⟨2026, 1, 1⟩ true false 30 .fossilOderStandardisiert true false = .art .umfassend := by
   decide
 
-/-- **Satz (Geltungsbeginn):** Vor dem 8. Oktober 2021 gibt die Erstüberprüfung kein Ergebnis aus der modellierten Fassung. -/
-theorem vor_geltungsbeginn_erst (nennKW : Nat) :
-    erstpruefung ⟨2021, 10, 7⟩ true false nennKW .fossilOderStandardisiert false false = .vorGeltungsbeginn := by
-  unfold erstpruefung
-  have h : Datum.lt ⟨2021, 10, 7⟩ giltAb = true := by decide
-  simp [h]
+/-- **Satz (Geltungsbeginn):** An jedem Tag vor dem 8. Oktober 2021 gibt die Erstüberprüfung kein Ergebnis aus der modellierten
+Fassung. -/
+theorem vor_geltungsbeginn_erst (tag : Datum) (h : Datum.lt tag giltAb = true) (zweck genehmigt : Bool) (nennKW : Nat)
+    (b : Brennstoff) (bhkw ausnahme : Bool) :
+    erstpruefung tag zweck genehmigt nennKW b bhkw ausnahme = .vorGeltungsbeginn := by
+  simp [erstpruefung, h]
 
-/-- **Satz (Anwendungsbereich):** Eine genehmigungspflichtige Anlage hat keine Überprüfung nach diesem Gesetz. -/
-theorem genehmigt_keine_erstpruefung (nennKW : Nat) (b : Brennstoff) (bhkw : Bool) :
-    erstpruefung ⟨2026, 1, 1⟩ true true nennKW b bhkw false = .nichtImAnwendungsbereich := by
-  unfold erstpruefung
-  have h : Datum.lt ⟨2026, 1, 1⟩ giltAb = false := by decide
-  simp [h, imAnwendungsbereich]
+example : Datum.lt ⟨2021, 10, 7⟩ giltAb = true := by decide
+
+/-- **Satz (Anwendungsbereich):** Ab dem Geltungsbeginn hat eine nach § 1 Abs 3 genehmigungspflichtige Anlage keine
+Erstüberprüfung nach diesem Gesetz. -/
+theorem genehmigt_keine_erstpruefung (tag : Datum) (h : Datum.lt tag giltAb = false) (zweck : Bool) (nennKW : Nat)
+    (b : Brennstoff) (bhkw ausnahme : Bool) :
+    erstpruefung tag zweck true nennKW b bhkw ausnahme = .nichtImAnwendungsbereich := by
+  simp [erstpruefung, h, imAnwendungsbereich]
+
+example : Datum.lt ⟨2026, 1, 1⟩ giltAb = false := by decide
 
 /-- **Satz (wiederkehrend, Grenzen):** 999 kW sind einfach, 1 000 kW (eingeschlossen) umfassend, 49 999 kW umfassend,
 50 000 kW ist der Widerspruch zur Verordnung. -/
@@ -243,28 +263,30 @@ theorem wiederkehrend_grenzen :
       wiederkehrend ⟨2026, 1, 1⟩ true false 50000 false = .widerspruch := by
   decide
 
-/-- **Satz (Kontrolle, Schwelle):** Mit nachgewiesenen 249 Stunden ist die zweijährige Kontrolle Pflicht, mit 250 Stunden nicht;
-ohne Nachweis bleibt die Tatfrage offen. (Nicht-Leerheit: alle drei Werte kommen vor.) -/
+/-- **Satz (Kontrolle, Schwelle):** Mit nachgewiesenen 249 Stunden ist die zweijährige Kontrolle Pflicht, mit 250 Stunden nach § 21 Abs 3
+nicht (die Kontrolle der Ausnahme-Voraussetzung nach der Verordnung bleibt, siehe Kopf); ohne Nachweis bleibt die Tatfrage offen. (Nicht-Leerheit: alle drei Werte kommen vor.) -/
 theorem kontrolle_schwelle :
     zweijaehrigeKontrolle ⟨2026, 1, 1⟩ true false 500 (some 249) = .ja ∧
       zweijaehrigeKontrolle ⟨2026, 1, 1⟩ true false 500 (some 250) = .nein ∧
       zweijaehrigeKontrolle ⟨2026, 1, 1⟩ true false 500 none = .offen := by
   decide
 
-/-- **Satz (Kontrolle, Anwendungsbereich):** Ab 1 MW gilt Abs 3 nie, egal wie viele Stunden die Anlage läuft. -/
-theorem kontrolle_ab_1mw (h : Option Nat) (b : Nat) (hb : 1000 ≤ b) :
-    zweijaehrigeKontrolle ⟨2026, 1, 1⟩ true false b h = .nein := by
-  unfold zweijaehrigeKontrolle
-  have hg : Datum.lt ⟨2026, 1, 1⟩ giltAb = false := by decide
-  simp [hg, imAnwendungsbereich, hb]
+/-- **Satz (Kontrolle, ab 1 MW):** Ab dem Geltungsbeginn gibt § 21 Abs 3 ab 1 MW immer `nein`, egal wie viele Stunden die
+Anlage läuft. -/
+theorem kontrolle_ab_1mw (tag : Datum) (hg : Datum.lt tag giltAb = false) (zweck genehmigt : Bool) (h : Option Nat) (b : Nat)
+    (hb : 1000 ≤ b) : zweijaehrigeKontrolle tag zweck genehmigt b h = .nein := by
+  simp [zweijaehrigeKontrolle, hg, hb]
 
-/-- **Satz (Mängelfrist):** Acht Wochen gelten, außer bei Gefahr im Verzug; dann gibt das Gesetz keine Höchstfrist. -/
+example : zweijaehrigeKontrolle ⟨2026, 1, 1⟩ true false 1000 (some 100) = .nein := by decide
+
+/-- **Satz (Mängelfrist):** Acht Wochen gelten, außer bei Gefahr im Verzug und bei einer mittelgroßen Anlage mit verfehlten
+Emissionsgrenzwerten; dort gibt das Modell keine Höchstfrist aus. -/
 theorem mangel_frist :
     mangelfristHoechstWochen false false = some 8 ∧ mangelfristHoechstWochen true false = none ∧
       mangelfristHoechstWochen false true = none := by
   decide
 
-/-- **Satz (Ausnahme der Verordnung):** Eine Ausfallreserve unter 1 MW ist ausgenommen; über 1 MW hilft diese Ausnahme nicht. -/
+/-- **Satz (Ausnahme der Verordnung):** Eine Ausfallreserve unter 1 MW ist ausgenommen; ab 1 MW hilft diese Ausnahme nicht. -/
 theorem ausfall_nur_unter_1mw :
     verordnungsAusnahme 500 true false false false = true ∧
       verordnungsAusnahme 1000 true false false false = false := by
@@ -273,7 +295,8 @@ theorem ausfall_nur_unter_1mw :
 /-- **Satz (Ausnahme, Art):** Eine Anlage unter 1 MW, die nachweislich ausschließlich Ausfallreserve ist, wird nicht geprüft
 (`ausgenommenVO`), auch wenn sie fossil ist und 300 kW hat. -/
 theorem ausfall_ausgenommen :
-    erstpruefung ⟨2026, 1, 1⟩ true false 300 .fossilOderStandardisiert false true = .ausgenommenVO := by
+    erstpruefung ⟨2026, 1, 1⟩ true false 300 .fossilOderStandardisiert false
+      (verordnungsAusnahme 300 true false false false) = .ausgenommenVO := by
   decide
 
 /-- **Satz (Verlängerung, Grenzen):** Bei Erneuerung unter 1 MW sind 100 % und 20 % (eingeschlossen) noch fünf Jahre; ein Prozent

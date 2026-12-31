@@ -131,3 +131,37 @@ Abdeckungsprüfung hat § 18 Abs 5 Satz 2 und die Ablaufsätze der §§ 28 und 3
 (`tools/mutiere.py`, vor den letzten Grenztag-Beispielen): 622 Mutanten, 570 gültig, 37 überlebt. Grenztage, die sie zeigte,
 sind als Beispiele ergänzt; der Rest sind vor allem vertauschte Argumente von `Wertung.und`/`oder` und Verschiebungen, die am
 Ergebnis nichts ändern. Die Probe wurde danach nicht wiederholt.
+
+## Zweite Gegenprüfung
+
+Ergebnisse aus dem Code gelesen. Kein Fund der Klasse 1.
+
+**Funde in Kurzform**
+
+1. Fristenzeile Einwendungen: ‚schriftlich‘ und die Beschränkung auf lit a und b fehlen.
+2. Vorlagefrist bei Gemeindejagd ergibt nach Fristablauf ‚nein‘ statt offen.
+3. Juristische Person und Jagdgesellschaft: § 18 Abs 1a fehlt.
+4. Vadium: ‚fristgerecht‘ fehlt.
+5. Befund zu § 33 Abs 6 missverständlich (‚nur ein Grund‘).
+6. Frage zum Fünftel: § 23 Abs 5 bleibt möglich.
+7. Verfall: sonstige Erträge zählen mit, Abs 4 nennt nur den Pachtzins.
+8. `ohne_rangfolge` belegt die Rechtssätze nicht.
+9. Abgang (§ 35 Abs 5) als Anbringen statt als Zahlung gerechnet.
+10. § 35 Abs 6 Satz 2 nicht abgebildet.
+11. Fristenzeile Abrechnung unvollständig.
+12. Frage zur Jägerzahl: Antwortform und Jagdschutzorgan.
+13. Fortsetzung ohne betroffene Mitpächter ergibt ‚ja‘.
+14. Muster der freien Hand: Eignung ohne Wohnsitz bei Gemeindejagd unmöglich.
+15. Übergangsregel zu § 101 Abs 9 K-JG 1978 fehlt.
+16. Zusammenrechnung der Jagdkartenzeiten nicht als Lesart genannt.
+17. J02: Zustimmung muss dem Inhalt des Beschlusses entsprechen.
+18. Keine Fristenzeile für die Vorlage des Pachtvertrags.
+
+## Erledigung
+
+1. Zeile ergänzt, mit Hinweis auf den Weg bei Zustimmung der Eigentümer. 2. Bei Gemeindejagd immer offen, Beispiel zum 10. März.
+3. Gemeindejagd und Wohnsitz als Eingaben. 4. Parameter und Text nennen ‚fristgerecht‘. 5. Befund und Kopf neu gefasst.
+6. Antwort nennt Abs 5. 7. Gehen die Lesarten auseinander, `none`; Lesart im Kopf. 8. Als Entfaltung gekennzeichnet, ECLI nicht mehr
+als Beleg (ersetzt Punkt 13 der ersten Erledigung insoweit). 9. Als Zahlung gerechnet, Kopf angepasst. 10. `beitragsAnteil` und
+`beitragRechtzeitig`. 11. Zeile ergänzt. 12. Als Ja-Nein-Frage gestellt. 13. Offen. 14. Im Docstring erklärt. 15, 16, 17. Im Kopf ergänzt.
+18. Keine Zeile: die Übersicht wird dafür nicht erweitert; die Frist bleibt im Modell (`vorlageRechtzeitig`).
