@@ -2528,6 +2528,7 @@ import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.AnlagenStrafen
 import AustrianLawLean.Fragen.AntidiskriminierungLaender
+import AustrianLawLean.Fragen.AntidiskriminierungOeSbgStmk
 import AustrianLawLean.Fragen.AntiDoping
 import AustrianLawLean.Fragen.AntiDopingVerfahren
 import AustrianLawLean.Fragen.AntiSlapp
@@ -5471,6 +5472,7 @@ import AustrianLawLean.OFG.Tatbestaende
 import AustrianLawLean.OFG.Verfahren
 import AustrianLawLean.OoeAbgG.Strafen
 import AustrianLawLean.OOeAG.Schutzfrist
+import AustrianLawLean.OoeAntidiskrVerfV.Bestellung
 import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeAufzG.Sicherheitspruefung
@@ -5502,6 +5504,9 @@ import AustrianLawLean.OoeFwG.Funktionen
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGemVerbG.Organe
+import AustrianLawLean.OoeGlBG.Entgelttransparenz
+import AustrianLawLean.OoeGlBG.Entschaedigung
+import AustrianLawLean.OoeGlBG.Fristen
 import AustrianLawLean.OoeGO.Aufsicht
 import AustrianLawLean.OoeGO.Bezuege
 import AustrianLawLean.OoeGO.Gemeindegebiet
@@ -5859,6 +5864,8 @@ import AustrianLawLean.SbgFischG.Verbote
 import AustrianLawLean.SbgFLG.Agrargemeinschaft
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
+import AustrianLawLean.SbgGlBG.Entschaedigung
+import AustrianLawLean.SbgGlBG.Fristen
 import AustrianLawLean.SbgGO.Aufsicht
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGO.Haushalt
@@ -6506,6 +6513,8 @@ import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
+import AustrianLawLean.StmkLGlBG.Entschaedigung
+import AustrianLawLean.StmkLGlBG.Fristen
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
 import AustrianLawLean.StmkLSRG.Landessanitaetsrat
 import AustrianLawLean.StmkLTGO.Beschluss

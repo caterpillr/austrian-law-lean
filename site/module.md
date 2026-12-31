@@ -4352,6 +4352,7 @@
 | [`OFG/Verfahren.lean`](AustrianLawLean/OFG/Verfahren.lean) | §§ 3 Abs 2, 16 Abs 3 und 18 Abs 6, 10, 12, 13 Satz 3, 14 und 15 OFG | `jahresfristen_enden`, `rueckwirkung_nach_frist` |
 | [`OoeAbgG/Strafen.lean`](AustrianLawLean/OoeAbgG/Strafen.lean) | §§ 10 bis 12 und 14 Oö. AbgG | `hinterziehung_hoch_wie_fahrlaessig` |
 | [`OOeAG/Schutzfrist.lean`](AustrianLawLean/OOeAG/Schutzfrist.lean) | § 5 Abs 1 bis 3 Oö. Archivgesetz (Schutzfrist 30 Jahre, Vereinbarung offen, besondere Kategorien mit 100 Jahren) | `ooe_vor_fassung`, `ooe_zugang_beispiele` |
+| [`OoeAntidiskrVerfV/Bestellung.lean`](AustrianLawLean/OoeAntidiskrVerfV/Bestellung.lean) | § 1 Abs 1 bis 3, § 4 Abs 1 der Verordnung (Oö. Antidiskriminierungsstelle) | `regulaerImFenster`, `ausschreibungEnde`, `bewerbungsfristWertung`, `stellungnahmeRechtzeitig` |
 | [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
@@ -4381,6 +4382,9 @@
 | [`OoeFwG/Mitglieder.lean`](AustrianLawLean/OoeFwG/Mitglieder.lean) | §§ 23, 24, 26, 27 Oö. FWG 2015 (Aufnahme, Austritt, Ausschluss, Suspendierung, Kommandantenwahl, Enthebung) | `amt_frueher_als_mitgliedschaft`, `kommandant_grenzen_ooe`, `wahljahr_grenzen` |
 | [`OoeFwG/Pflichten.lean`](AustrianLawLean/OoeFwG/Pflichten.lean) | §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist` |
 | [`OoeGemVerbG/Organe.lean`](AustrianLawLean/OoeGemVerbG/Organe.lean) | §§ 5a, 7, 8, 10 Oö. Gemeindeverbändegesetz: Wahl- und Sitzungsfristen, Vorstandsgröße, Vertretung, Einwohnerstichtag | `nachwahlRechtzeitig`, `vorstandGroesseZulaessig`, `einwohnerStichtag` |
+| [`OoeGlBG/Entgelttransparenz.lean`](AustrianLawLean/OoeGlBG/Entgelttransparenz.lean) | § 8c Abs 2, 4 bis 5 Oö. Gleichbehandlungsgesetz 2021 | `berichtFuer`, `korrekturPflicht`, `auskunftFrist`, `korrekturFrist` |
+| [`OoeGlBG/Entschaedigung.lean`](AustrianLawLean/OoeGlBG/Entschaedigung.lean) | § 18 Abs 3 und 4 Oö. Gleichbehandlungsgesetz 2021 | `mindestBelaestigungAb`, `mindestDiskriminierungAb` |
+| [`OoeGlBG/Fristen.lean`](AustrianLawLean/OoeGlBG/Fristen.lean) | § 19 Abs 1 bis 5 und 7, § 8a Abs 8, § 24 Abs 4 bis 6 und 8 Oö. Gleichbehandlungsgesetz 2021 | `endeVon`, `rechtzeitigMitHemmung`, `hemmungUrlaubEnde`, `gutachtenFrist` |
 | [`OoeGO/Aufsicht.lean`](AustrianLawLean/OoeGO/Aufsicht.lean) | §§ 98, 101 bis 108 Oö. GemO (Oberösterreich, Aufsicht) | `anonym_nie_ooe`, `rechtswidrigkeit_bleibt`, `ein_aufloesungsgrund_genuegt_ooe` |
 | [`OoeGO/Bezuege.lean`](AustrianLawLean/OoeGO/Bezuege.lean) | § 34 Oö. GemO | `vizeProzent_monoton`, `verspaeteter_bescheid_hindert_nicht` |
 | [`OoeGO/Gemeindegebiet.lean`](AustrianLawLean/OoeGO/Gemeindegebiet.lean) | §§ 7 bis 10, 12, 13, 13a Oö. GemO | `ooe_nur_zum_ersten_jaenner`, `ooe_verwaltungsgemeinschaft_beginnt` |
@@ -4730,6 +4734,8 @@
 | [`SbgFLG/Agrargemeinschaft.lean`](AustrianLawLean/SbgFLG/Agrargemeinschaft.lean) | §§ 37 bis 40 SFLG 1973 (Agrargemeinschaften: Anerkennung, Absonderung, Teilung, Veräußerung, Beschwerde) | `sbg_teilung_grenze`, `beschwerde_zwei_wochen` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
+| [`SbgGlBG/Entschaedigung.lean`](AustrianLawLean/SbgGlBG/Entschaedigung.lean) | §§ 12, 13, 16, 19 Abs 1 Salzburger Gleichbehandlungsgesetz | `bewerbungsersatz`, `entgeltEntschaedigung`, `aufstiegErsatz`, `belaestigungMindestAb` |
+| [`SbgGlBG/Fristen.lean`](AustrianLawLean/SbgGlBG/Fristen.lean) | § 20 Abs 1 bis 4, § 36 Abs 4 und 7, § 55 Abs 1 Salzburger Gleichbehandlungsgesetz | `fristEndeCovid`, `rechtzeitigMitHemmung`, `gutachtenFrist`, `ersteinschaetzungAntragFrist` |
 | [`SbgGO/Aufsicht.lean`](AustrianLawLean/SbgGO/Aufsicht.lean) | §§ 22, 67, 68, 69, 70 und 72 Sbg. GdO 2019 (Salzburg) | `kassenkredit_bis_fuenf_prozent`, `ohne_genehmigung_keine_wirkung` |
 | [`SbgGO/Gemeinderat.lean`](AustrianLawLean/SbgGO/Gemeinderat.lean) | §§ 30 Abs 1, 3 und 4, 31 Abs 1 bis 3, 35 Abs 1 SbgGO (Salzburg) | `sbg_vorlauf_woche`, `beschlussfaehig_neuerlich_ohne_zahl`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt` |
 | [`SbgGO/Haushalt.lean`](AustrianLawLean/SbgGO/Haushalt.lean) | §§ 55, 56, 57, 58, 59, 60 und 61 Sbg. GdO 2019 (Salzburg) | `defizit_gedeckt_ausgeglichen`, `einberufung_ein_mitglied_alt_neu` |
@@ -5375,6 +5381,8 @@
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
+| [`StmkLGlBG/Entschaedigung.lean`](AustrianLawLean/StmkLGlBG/Entschaedigung.lean) | §§ 17, 21, 25 Abs 3 Steiermärkisches Landes-Gleichbehandlungsgesetz 2023 | `ersatzHaetteStelle`, `ersatzBessereEignung`, `aufstiegErsatz`, `belaestigungMindestCent` |
+| [`StmkLGlBG/Fristen.lean`](AustrianLawLean/StmkLGlBG/Fristen.lean) | § 27 Abs 1 bis 9, § 24 Abs 1, § 40 Abs 6 bis 10, § 45 Abs 1 Steiermärkisches Landes-Gleichbehandlungsgesetz 2023 | `endeNachHemmung`, `rechtzeitigMitHemmung`, `bewerberFrist`, `gutachtenAntragFrist`, `umsetzungFrist` |
 | [`StmkLSRG/Landessanitaetsrat.lean`](AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean) | §§ 2, 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen` |
 | [`StmkLTGO/Beschluss.lean`](AustrianLawLean/StmkLTGO/Beschluss.lean) | GO Landtag Steiermark § 58, § 34 Abs 2, § 31 Abs 1: Beschluss, Ausschuss und Untersuchungsausschuss | `landtagGueltig`, `ausschussBeschlussfaehig`, `untersuchungsEinsetzbar` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
