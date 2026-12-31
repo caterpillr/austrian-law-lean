@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Landesrecht Vorarlberg, Landes-Stromkostenzuschussgesetz – L-SKZG (Gesetzesnummer `20001732`), Stand 31. Dezember 2026.
 § 4 in der Fassung LGBl Nr 36/2024 (seit 18. Juni 2024; frühere Fassung ab 1. April 2023 bis 17. Juni 2024, nicht modelliert).
 
-Fassung: § 3 (`LVB40043314`), § 4 (`LVB40044192`), § 8 (`LVB40044195`).
+Fassung: § 1 (`LVB40043312`), § 3 (`LVB40043314`), § 4 (`LVB40044192`), § 8 (`LVB40044195`).
 
 Zitate (wörtlich, Auszüge in „…“):
 * **§ 3:** „natürlichen Personen“, die „aus einem Stromlieferungsvertrag für einen Zählpunkt in Vorarlberg mit Entnahme … zahlungspflichtig sind“;
