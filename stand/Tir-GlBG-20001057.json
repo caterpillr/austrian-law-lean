@@ -416,6 +416,93 @@
       "dateien": [
         "AustrianLawLean/TirGlBG/Organe.lean"
       ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40054489",
+      "hash": "sha256:84aec690e133e6a2e0a6a40d8894a5cc5227b7965b97cfd495d486a4f014fe48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LTI40054507",
+      "hash": "sha256:91c2e6a04cf1c4f63c34d989c45be686c4fd5e8f55d72f5594cc0cc6fe8a37ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LTI40054508",
+      "hash": "sha256:b1f55ce127c6ed724787c67aacf8db097e86a32d613bf9868cb9284eea1da5db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LTI40054525",
+      "hash": "sha256:9f9b023a47cb03d6cbd43aaea0fae696cb5a18ebd74263fdc8ddb81f0c70cc40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LTI40056151",
+      "hash": "sha256:002369e822cae93fa87643d70aee7d2e56934b30e1b06ecd1f33344c7e28e782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "LTI40056152",
+      "hash": "sha256:84db3f3c0053227a571afa3df3078217e38bba9c72dca81044bb9a096c4a4184",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Kommissionen.lean"
+      ],
+      "historisch": [
+        "LTI40054528"
+      ]
     }
   ]
 }

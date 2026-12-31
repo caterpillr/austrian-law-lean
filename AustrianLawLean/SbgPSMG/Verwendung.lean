@@ -53,25 +53,10 @@ Fundstelle. Die Begriffe „Ausbildungsbescheinigung“ und „Verkauf und Vertr
 * **§ 1 Abs 3** (Ausnahme des Geltungsbereichs für Forstflächen und jagdbare Tiere): nicht modelliert; solche Fälle darf der
   Aufrufer nicht eingeben.
 * **§ 9** (Dienstleistungsfreiheit): nur dass die Bescheinigung genügt (siehe Befunde); seine übrigen Voraussetzungen sind nicht modelliert.
-* **Abs 4 bis 13** (Ausstellung, fachliche Eignung nach Abs 5, Zuverlässigkeit nach Abs 6 mit den Verurteilungen und Bestrafungen
-  der letzten fünf Jahre, Gültigkeit von sechs Jahren, Ungültigkeit, Gleichwertigkeit ausländischer Bescheinigungen): nicht modelliert.
-  Der Besitz einer gültigen Bescheinigung ist Eingabe (`bescheinigung`); das Modell prüft nicht, wie sie zustande kommt.
-* **Fünf-Jahres-Frist des Abs 6:** eine Rückwärtsfrist mit Monaten und Jahrestagen ist nicht gerechnet, daher nicht im Modell.
+* **§ 6 Abs 4 bis 12** (Ausstellung, Eignung, Zuverlässigkeit, Gültigkeit): siehe `SbgPSMG.Bescheinigung`; hier bleibt der Besitz
+  einer gültigen Bescheinigung Eingabe (`bescheinigung`).
 * **Die Verwendung im Einzelnen** (§ 3 Abs 1 bis 9: Registereintrag, Kennzeichnung, Aufbrauchfrist, Nachbarn, Unfälle):
   nicht hier; siehe `SbgPSMG.Strafen` für die Strafe.
-
-Zuordnung der übrigen Stellen:
-
-* @nicht-modelliert p6/abs4: In diesem Paket nicht aufgenommen: Ausstellung und Antrag der Ausbildungsbescheinigung (Verfahren).
-* @nicht-modelliert p6/abs7: In diesem Paket nicht aufgenommen: Ausstellung und Antrag der Ausbildungsbescheinigung (Verfahren).
-* @nicht-modelliert p6/abs5: In diesem Paket nicht aufgenommen: fachliche Eignung und Zuverlässigkeit als Voraussetzungen der Ausstellung; die Bescheinigung ist hier Eingabe.
-* @nicht-modelliert p6/abs6: In diesem Paket nicht aufgenommen: fachliche Eignung und Zuverlässigkeit als Voraussetzungen der Ausstellung; die Bescheinigung ist hier Eingabe.
-* @nicht-modelliert p6/abs8: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
-* @nicht-modelliert p6/abs9: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
-* @nicht-modelliert p6/abs10: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
-* @nicht-modelliert p6/abs11: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
-* @nicht-modelliert p6/abs12: In diesem Paket nicht aufgenommen: Gleichwertigkeit von Bescheinigungen anderer Länder.
-* @nicht-modelliert p6/abs13: Zuständige Behörde.
 
 -/
 

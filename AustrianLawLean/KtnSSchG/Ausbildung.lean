@@ -11,6 +11,13 @@ Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 26. Dezember 2026, Geset
 * **§ 9a Abs 2 K-SSchG:** Zum Lehrgang der Unternehmerprüfung sind Personen zuzulassen, die „das 23. Lebensjahr vollendet haben“, die EU-Staatsbürgerschaft besitzen und „die Diplomschilehrerprüfung erfolgreich abgelegt haben“.
 * **§ 9a Abs 2a K-SSchG:** „Anstelle des Lehrganges gemäß Abs. 1 kann der Nachweis erbracht werden durch“ eine kaufmännische Ausbildung, ein einschlägiges Studium oder „mindestens fünf Jahre Berufserfahrung als Geschäftsführer einer GmbH oder als umsatzsteuerpflichtiger Einzelunternehmer“.
 
+## Spannungen
+
+**„sind zuzulassen“ und die Verordnung.** Die Kärntner Schischulenverordnung verlangt in § 1 Abs 3 zusätzliche Voraussetzungen
+(„nur Personen zuzulassen“) und nennt EWR statt EU. Die Funktionen dieses Moduls geben nur an, was das Gesetz sagt. Die
+Antwort unter beiden Vorschriften steht in `KtnSSchV.Ausbildung.zulassungAnwaerter` und den weiteren Zulassungen dort; wo sich
+beide widersprechen, ist sie offen.
+
 ## Geltungsbeginn
 
 Die Funktionen geben für einen Tag vor dem 9. August 2022 `none` aus. Davor lag das Mindestalter für den Lehrgang bei 16
@@ -54,7 +61,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnSSchG.Betrieb (inkraft alterErreicht)
 
-/-- § 9 Abs 2: Ist zum Ausbildungslehrgang zuzulassen? 15 Jahre, EU-Staatsbürgerschaft (samt Gleichgestellten) und
+/-- § 9 Abs 2: Ist nach dem Gesetz zum Ausbildungslehrgang zuzulassen? Nur das Gesetz; mit der Verordnung siehe
+    `KtnSSchV.Ausbildung`. 15 Jahre, EU-Staatsbürgerschaft (samt Gleichgestellten) und
     Fertigkeiten, die den Abschluss erwarten lassen. `none` vor dem 9. 8. 2022.
 
     @key 10000216/p9/abs2 -/
