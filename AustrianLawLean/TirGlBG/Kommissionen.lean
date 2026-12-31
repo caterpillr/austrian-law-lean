@@ -12,15 +12,22 @@ LGBl. Nr. 89/2026. Quellen (RIS, Landesnormen, CC BY 4.0): § 39 (LTI40054489), 
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. 6. 2026 (`geltungsbeginnKommissionTir`, § 88 Abs 1); davor beantwortet das Modell die Fristen mit `none`. Die
+Das Gesetz gilt seit 1. 6. 2026 (`geltungsbeginnKommissionTir`, § 88 Abs 1); Mängel, Vorschlagsfrist, Antwortfrist, Amtsende
+und Widerruf beantwortet das Modell davor mit `none`. Die reinen Zeitrechnungen (Aktionsplan, Funktionsablauf, Verzicht)
+kennen keinen Stichtag. Die
 zu diesem Tag im Amt befindlichen Kommissionsmitglieder und die Beauftragte bleiben bis zur Neubestellung im Amt (§ 88 Abs 3).
 
 ## Lesarten und Annahmen
 
-* **Mindestzahl an Frauen** (§ 39 Abs 5, § 57 Abs 3, § 58 Abs 3): „Mitglieder und Ersatzmitglieder“ zählt das Modell zusammen.
+* **Mindestzahl an Frauen** (§ 39 Abs 5, § 57 Abs 3, § 58 Abs 3): „stimmberechtigte Mitglieder und Ersatzmitglieder“ zählt das
+  Modell zusammen (Lesart; auch eine Lesart je Gruppe wäre möglich). Beispiel: zwei Frauen als Mitglieder und zwei als
+  Ersatzmitglieder genügen beim Land.
+* **Übergang:** Die Mängelprüfung gilt für nach dem neuen Gesetz bestellte Kommissionen; die am 1. 6. 2026 im Amt befindlichen
+  bleiben bis zur Neubestellung (§ 88 Abs 3).
 * **Rechtskundiger Verwaltungsdienst:** § 39 Abs 6 („müssen“, zwei) und § 58 Abs 4 („muss“, eine Person) sind Mängel; § 57 Abs 4
   sagt „sollen“, das ist eine Ordnungsvorschrift ohne genannte Rechtsfolge und kein Mangel.
 * **Ende der Fristen** (vier Wochen, drei Monate, 30. Juni): mit und ohne Verschiebung nach § 33 Abs 2 AVG, dazwischen `offen`.
+* **Zeiträume:** `beginn` und `letzte` sind die Tage, von denen an gezählt wird; die Jahrestage sind ohne Verschiebung.
 * **Aktionsplan** (§ 75 Abs 2): „Mindestens alle fünf Jahre“; der Jahrestag selbst ist `offen`.
 
 ## Rechtsprechung
@@ -31,6 +38,8 @@ eigens gesucht.
 
 ## Nicht modelliert
 
+* Die Herkunft der Mitglieder (etwa Bezirkshauptmannschaft und Personalvertretung nach § 39 Abs 2 lit a, Bezirkskrankenhaus
+  nach § 57 Abs 2 lit b).
 * Die Vorschlagsinhalte der Personalvertretungen und Gewerkschaften, Vorsitzwahl und Einberufung der Kommissionen.
 * Die Aufgaben der Antidiskriminierungsbeauftragten außer den Fristen (§ 78) und die Sach- und Geldmittel (§ 77 Abs 6).
 -/
@@ -119,7 +128,8 @@ inductive KommissionsMangel where
   | zuWenigRechtskundige
   deriving DecidableEq, Repr
 
-/-- `frauen`, `rechtskundige`: unter Mitgliedern und Ersatzmitgliedern zusammen.
+/-- `frauen`: unter stimmberechtigten Mitgliedern und Ersatzmitgliedern zusammen; `rechtskundige`: unter Mitgliedern und
+Ersatzmitgliedern zusammen.
 @key 20001057/p39@LTI40054489/abs5
 @key 20001057/p39@LTI40054489/abs6 -/
 def kommissionMaengelTir (stichtag : Datum) (k : Kommission) (frauen rechtskundige : Nat) : Option (List KommissionsMangel) :=
@@ -260,6 +270,17 @@ def berichtsfristAntidiskrTir (jahr : Nat) : Option Datum :=
   if jahr < 2026 then none else some ⟨jahr + 1, 6, 30⟩
 
 example : berichtsfristAntidiskrTir 2026 = some ⟨2027, 6, 30⟩ ∧ berichtsfristAntidiskrTir 2025 = none := by decide
+
+/-- Ob die Berichte für `jahr` am `tag` rechtzeitig vorgelegt werden. `offen` zwischen dem 30. Juni und dem nach § 33 Abs 2 AVG
+verschobenen Tag. `none`: Jahre vor 2026.
+@key 20001057/p78@LTI40056152/abs5 -/
+def berichtRechtzeitigAntidiskrTir (jahr : Nat) (tag : Datum) : Option Wertung :=
+  (berichtsfristAntidiskrTir jahr).map (rechtzeitigMitOderOhneVerschiebung · tag)
+
+/- Der 30. Juni 2029 ist ein Samstag. -/
+example : berichtRechtzeitigAntidiskrTir 2028 ⟨2029, 6, 30⟩ = some .ja ∧
+    berichtRechtzeitigAntidiskrTir 2028 ⟨2029, 7, 2⟩ = some .offen ∧
+    berichtRechtzeitigAntidiskrTir 2028 ⟨2029, 7, 3⟩ = some .nein := by decide +kernel
 
 /-- Wie oft die Empfehlungsberichte (Abs 4 lit c) kommen: alle vier Jahre; der spätestfällige nach einem Bericht vom Jahr `letztes`.
 @key 20001057/p78@LTI40056152/abs4 -/

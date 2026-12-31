@@ -24,12 +24,12 @@ theorem frage_bgld_kontaktperson :
 /-- **Frage (Burgenland):** Sie haben sich um eine Stelle beim Land Burgenland beworben und sind gleich geeignet wie der
 bestgeeignete Mitbewerber; Frauen sind dort noch unterrepräsentiert. Haben Sie als Frau automatisch Vorrang?
     **Antwort:** Nein. Sie haben Vorrang, außer Gründe in der Person des Mitbewerbers überwiegen; diese Gründe dürfen Sie nicht
-    diskriminieren (§ 18 Abs 5 und 7 Bgld. GADG). Für Verwendungen, die zwingend ein bestimmtes Geschlecht verlangen, gilt
-    der Vorrang nicht (§ 18 Abs 3). -/
+    diskriminieren (§ 18 Abs 5 und 7 Bgld. GADG). Für Verwendungen, die zwingend ein bestimmtes Geschlecht verlangen, ist
+    das offen (§ 18 Abs 3). -/
 theorem frage_bgld_vorrang :
     AustrianLawLean.BgldGlBG.vorrangFrauenBgld ⟨2027, 1, 4⟩ true .ja .nein .nein = some .ja ∧
     AustrianLawLean.BgldGlBG.vorrangFrauenBgld ⟨2027, 1, 4⟩ true .ja .nein .ja = some .nein ∧
-    AustrianLawLean.BgldGlBG.vorrangFrauenBgld ⟨2027, 1, 4⟩ false .ja .nein .nein = some .nein := by
+    AustrianLawLean.BgldGlBG.vorrangFrauenBgld ⟨2027, 1, 4⟩ false .ja .nein .nein = some .offen := by
   decide
 
 /-- **Frage (Burgenland):** Seit 1. Oktober 2026 gilt im Burgenland ein neues Gleichbehandlungsgesetz. Ist die bisherige
@@ -37,12 +37,12 @@ Gleichbehandlungsbeauftragte des Landes noch im Amt, solange niemand neu bestell
     **Antwort:** Ja. Sie bleibt bis zur Bestellung der neuen Person, obwohl für die Bestellung eine Frist von drei Monaten ab
     Inkrafttreten gilt (§ 67 Abs 7 Bgld. GADG). -/
 theorem frage_bgld_uebergang :
-    AustrianLawLean.BgldGlBG.altesOrganImAmtBgld false ⟨2027, 6, 1⟩ = some true ∧
+    AustrianLawLean.BgldGlBG.altesOrganImAmtBgld .beauftragteLand false ⟨2027, 6, 1⟩ = some true ∧
     AustrianLawLean.BgldGlBG.uebergangsfristBgld = ⟨2027, 1, 1⟩ := by
   decide
 
-/-- **Frage (Tirol):** Ihr Vorschlag an eine Gemeinde in Tirol, gerichtet von der Antidiskriminierungsbeauftragten, wurde nach
-vier Monaten beantwortet. War das rechtzeitig?
+/-- **Frage (Tirol):** Die Antidiskriminierungsbeauftragte hat einer Tiroler Gemeinde einen Vorschlag zur Gleichbehandlung
+übermittelt, die Gemeinde hat nach vier Monaten geantwortet. War das rechtzeitig?
     **Antwort:** Nein. Die Antwort muss in angemessener Frist kommen, längstens aber binnen drei Monaten
     (§ 78 Abs 1 lit d Tir. GlBG). -/
 theorem frage_tir_antwort :
@@ -50,7 +50,7 @@ theorem frage_tir_antwort :
   decide +kernel
 
 /-- **Frage (Tirol):** Die Gleichbehandlungskommission der Stadt Innsbruck hat unter Mitgliedern und Ersatzmitgliedern nur eine
-Frau. Reicht das?
+Frau (stimmberechtigt). Reicht das?
     **Antwort:** Nein. In Innsbruck sind mindestens zwei Frauen vorgeschrieben, beim Land vier und in den übrigen Gemeinden drei
     (§§ 39 Abs 5, 57 Abs 3 und 58 Abs 3 Tir. GlBG). -/
 theorem frage_tir_kommission :
@@ -65,7 +65,7 @@ Frauen bei der Aufnahme dort bevorzugt?
     Hälfte ist das bei keinem Geschlecht der Fall. -/
 theorem frage_ktn_haelfte :
     AustrianLawLean.KtnLGlBG.unterrepraesentiertKtn 5 10 = none ∧
-    AustrianLawLean.KtnLGlBG.vorrangKtn ⟨2027, 1, 1⟩ .frau 5 10 .ja .nein .nein = some .nein := by
+    AustrianLawLean.KtnLGlBG.vorrangKtn ⟨2027, 1, 1⟩ false .frau 5 10 .ja .nein .nein = some .nein := by
   decide
 
 /-- **Frage (Kärnten):** Sind Männer in einem Bereich Ihrer Gemeinde in Kärnten in der Minderheit und Sie als Mann gleich gut
@@ -73,7 +73,7 @@ geeignet wie die beste Mitbewerberin: Haben Sie Vorrang?
     **Antwort:** Ja, außer in der Person der Mitbewerberin liegende Gründe überwiegen. Das Förder- und Gleichstellungsgebot
     gilt für beide Geschlechter (§ 41 Abs 1 K-LGlBG). -/
 theorem frage_ktn_mann :
-    AustrianLawLean.KtnLGlBG.vorrangKtn ⟨2027, 1, 1⟩ .mann 6 10 .ja .nein .nein = some .ja := by
+    AustrianLawLean.KtnLGlBG.vorrangKtn ⟨2027, 1, 1⟩ false .mann 6 10 .ja .nein .nein = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.GleichbehandlungsorganeLaender
