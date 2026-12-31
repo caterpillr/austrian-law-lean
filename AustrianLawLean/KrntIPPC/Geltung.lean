@@ -35,7 +35,7 @@ Für Stichtage vor dem 1. August 2021 antworten die Funktionen mit `none`. Früh
 
 ## Rechtsprechung
 
-LVwG Kärnten 26. Februar 2018, KLVwG-2022-2023/5/2017 betrifft § 1, erging aber zu einer früheren Fassung; das Modell übernimmt daraus nichts.
+LVwG Kärnten 26. Februar 2018, KLVwG-2022-2023/5/2017 (ECLI:AT:LVWGKA:2018:KLVwG.2022.2023.5.2017) betrifft § 1, erging aber zu einer früheren Fassung; das Modell übernimmt daraus nichts.
 
 ## Befunde
 
