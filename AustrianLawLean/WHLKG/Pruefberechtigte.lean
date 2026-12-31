@@ -42,9 +42,14 @@ modellierten Befugnisse.
 
 * Ein „Fachunternehmen“ oder eine „Fachperson“ braucht für die einfache Überprüfung die Prüfnummer (§ 28 Abs 1); amtliche
   Sachverständige nicht.
-* **Lesart:** Die Jahresabstände und Aufbewahrungszeiten zählen der Tag des Jahrestags noch mit; an Wochenenden und Feiertagen wird
+* **Lesart:** Bei den Jahresabständen und Aufbewahrungszeiten zählt der Tag des Jahrestags noch mit; an Wochenenden und Feiertagen wird
   nicht verschoben, weil die Handlung an diesen Tagen auch früher möglich ist (bloßer Abstand zwischen zwei Terminen).
 * **Lesart:** Die drei Jahre Aufbewahrung der Prüfberichte über Messgeräte beginnen mit dem Datum des Berichts.
+* **Lesart:** § 28 Abs 6 wird auf Prüforgane bezogen, die nur beim Hersteller geschult sind.
+* Die Eingabe `pruefnummer` umfasst auch eine nach § 28 Abs 2 in Wien anerkannte Prüfberechtigung eines anderen Bundeslandes.
+* Ein `ja` heißt nur, dass die genannte Bestimmung nicht entgegensteht: Unabhängigkeit (§ 28 Abs 3), Entzug (§ 28 Abs 9 und
+  10) und der Umfang der Befugnis oder Akkreditierung (§ 31 Abs 1 Z 3 und 4) sind gesondert zu prüfen.
+* Die `Befaehigung` ist diejenige, auf die sich die Person stützt; wer mehrere hat, wird mit jeder gefragt.
 * **Lesart:** Wer unter § 31 Abs 1 fällt, braucht dazu auch die Kenntnisse des § 31 Abs 2.
 
 ## Rechtsprechung
@@ -73,6 +78,7 @@ namespace AustrianLawLean.WHLKG.Pruefberechtigte
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 
 /-- Tag des Inkrafttretens; § 27 Abs 1 und 2 gelten seither unverändert. -/
 def beginnGesetz : Datum := ⟨2016, 6, 5⟩
@@ -326,5 +332,16 @@ theorem uebergang_ende :
     altBestellungTraegt true ⟨2017, 6, 5⟩ = .ja ∧ altBestellungTraegt true ⟨2017, 6, 6⟩ = .nein ∧
     altBestellungTraegt false ⟨2016, 6, 5⟩ = .nein ∧ altBestellungTraegt true ⟨2016, 6, 4⟩ = .offen := by
   decide
+
+/-- § 27 Abs 5: der Antrag auf die Prüfnummer binnen einem Jahr nach Inkrafttreten. Der letzte Tag, der 5. Juni 2017, war
+Pfingstmontag; die Frist endet am 6. Juni.
+@key 20000505/p27/abs5/satz1 -/
+def antragPruefnummerRechtzeitig (tag : Datum) : Wertung :=
+  if Datum.lt tag beginnGesetz then .offen
+  else rechtzeitigAvgOderArt5 endeUebergang tag
+
+theorem antrag_pfingstmontag :
+    antragPruefnummerRechtzeitig ⟨2017, 6, 6⟩ = .ja ∧ antragPruefnummerRechtzeitig ⟨2017, 6, 7⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.WHLKG.Pruefberechtigte
