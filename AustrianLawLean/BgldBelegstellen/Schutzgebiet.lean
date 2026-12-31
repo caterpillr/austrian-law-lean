@@ -1,0 +1,118 @@
+import AustrianLawLean.Grundlagen.Bienenfrist
+
+/-!
+# Burgenland: Schutzgebiete der anerkannten Belegstellen (Verordnungen 20000048 und 20000068)
+
+Fassung: RIS, Landesrecht Burgenland. Zwei Verordnungen über je eine anerkannte Reinzuchtbelegstelle:
+* `20000048` „Festlegung von Schutzgebieten für anerkannte Belegstellen des Landesverbandes der Bgld. Bienenzuchtv“
+  (Grundstücke Nr. 1717/145, KG Illmitz, und Nr. 957, KG Deutsch Ehrensdorf); § 1 `LBG40000626`, § 2 `LBG40000627`.
+* `20000068` „Festlegung eines Schutzgebietes für eine anerkannte Belegstelle der Burgenländischen Bienenzuchtvere“
+  (Grundstück Nr. 2056, KG Mitterpullendorf); § 1 `LBG40001062`, § 2 `LBG40001063`.
+
+Fassung: § 1 (`LBG40000626`), Gesetzesnummer 20000048, Fassung in Kraft am 31. Dezember 2026.
+
+Fassung: § 2 (`LBG40000627`), Gesetzesnummer 20000048, Fassung in Kraft am 31. Dezember 2026.
+
+Fassung: § 1 (`LBG40001062`), Gesetzesnummer 20000068, Fassung in Kraft am 31. Dezember 2026.
+
+Fassung: § 2 (`LBG40001063`), Gesetzesnummer 20000068, Fassung in Kraft am 31. Dezember 2026.
+
+Zitate (wörtlich, Fassung in Kraft am 31. Dezember 2026; die Texte im RIS haben Schreibfehler, die hier nicht übernommen werden):
+* **§ 1 (20000048):** „… werden als Schutzgebiete das jeweilige Gelände festgelegt, das innerhalb eines vom Standort der Belegstelle
+  als Mittelpunkt gezogenen Kreises mit einem Radius von 5 km liegt.“
+* **§ 1 (20000068):** „… wird als Schutzgebiet das Gelände festgelegt, das innerhalb eines vom Standort der Belegstelle als
+  Mittelpunkt gezogenen Kreises mit einem Radius von 5 km liegt.“
+* **§ 2 Z 1 (beide):** „Neue Wanderungen in das Schutzgebiet sind unzulässig.“ Davor: die im Zeitpunkt des Inkrafttretens im
+  Schutzgebiet befindlichen Wandervölker „sind sofort mit Beendigung der Tracht abzuziehen“.
+* **§ 2 Z 2 (beide):** „Standvölker sind innerhalb eines Jahres nach Inkrafttreten dieser Verordnung aus dem Schutzgebiet zu verbringen.“
+  (Im Text der Verordnung 20000048 steht „aus den Schutzgebieten zur verbringen“; die Lesart ist dieselbe.)
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Wortlaut im Zwischenspeicher:
+`.ris-cache/LBG40000626.txt`, `.ris-cache/LBG40000627.txt`, `.ris-cache/LBG40001062.txt`, `.ris-cache/LBG40001063.txt`.
+
+**Annahmen (Lesarten):**
+(1) Die Verordnungen tragen kein Datum des Inkrafttretens im Text. Die Frist nach § 2 Z 2 braucht es deshalb als Eingabe
+(`inkraft`); das RIS nennt bei beiden Verordnungen ein Datum der Fassung, das nicht ohne Prüfung als Inkrafttreten gilt.
+(2) „Innerhalb eines Jahres“: wie beim NÖ Bienenzuchtgesetz (§ 10 Abs 5), mit dem Jahrestag als letztem Tag (Lesart;
+Verschiebung nach § 33 Abs 2 AVG bleibt `offen`, `Grundlagen.Bienenfrist.bisW`).
+(3) Der Radius ist die Luftlinie vom Standort der Belegstelle; die Grenze (genau 5 km) zählt zum Schutzgebiet (Lesart).
+(4) Die Verpflichtung zur Umweiselung auf Kosten der Belegstelle (§ 2 Z 2 Satz 2 und 3) und die Kontrolle (Z 3) sind nicht modelliert.
+
+## Geltungsbeginn
+
+Der Text der beiden Verordnungen nennt kein Datum des Inkrafttretens. Das RIS führt als Datum der Fassung den 15. Juni 2000 (20000048)
+bzw. den 29. November 2000 (20000068). Ob das auch das Inkrafttreten ist, ist ungeprüft; deshalb ist das Datum in
+`standvoelkerFrist` eine Eingabe. Fristen vor dem Jahr 2000 antworten `none`.
+
+## Rechtsprechung
+
+Abfrage steht aus (RIS-Wunsch, Reader).
+
+## Befunde
+
+* Der Text nennt kein Datum des Inkrafttretens; die Ein-Jahres-Frist braucht es deshalb als Eingabe (`standvoelkerFrist`).
+* Das Schutzgebiet reicht genau 5 km weit; darüber hinaus gelten die Beschränkungen nicht mehr (`bgld_beispiel_radius`).
+
+## Nicht modelliert
+
+* § 2 Z 2 Satz 2 und 3: Umweiselung in Grenzlagen, Umweiselung auf Kosten der Belegstelle, Zustimmung der Belegstelle zu nachträglichen
+  Umweiselungen (Verpflichtungen und Ermessen der Belegstelle).
+* § 2 Z 3: ständige Kontrolle durch die Organe der Belegstelle (Befugnis ohne Rechtsfolge im Modell).
+* Die Grundstücke und die Lage der Belegstellen: nur als Eingabe (Radius vom Standort), nicht als Karte.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Verordnungen über die Schutzgebiete der Belegstellen 20000048 und 20000068, Burgenland | `bgld_beispiel_radius`, `bgld_beispiel_wanderung`, `bgld_beispiel_wandervolk`, `bgld_beispiel_standvoelker`
+
+namespace AustrianLawLean.BgldBelegstellen.Schutzgebiet
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- § 1 beider Verordnungen: der Radius des Schutzgebiets in Metern. -/
+def radiusMeter : Nat := 5000
+
+/-- § 1: Liegt ein Gelände im Abstand `abstandM` Metern vom Standort der Belegstelle im Schutzgebiet? (Grenze zählt mit, Lesart Nr. 3.) -/
+def imSchutzgebiet (abstandM : Nat) : Bool :=
+  decide (abstandM ≤ radiusMeter)
+
+/-- § 2 Z 1: Eine neue Wanderung in das Schutzgebiet ist unzulässig. `zielImSchutz`: die Wanderung endet dort (Tatsache). -/
+def neueWanderungZulaessig (zielImSchutz : Bool) : Bool :=
+  !zielImSchutz
+
+/-- § 2 Z 1 Satz 1: Ein Wandervolk, das bei Inkrafttreten im Schutzgebiet steht, darf nur bleiben, solange die Tracht dauert
+    (`trachtLaeuft`); mit ihrem Ende ist es sofort abzuziehen. -/
+def wandervolkDarfBleiben (trachtLaeuft : Bool) : Bool :=
+  trachtLaeuft
+
+/-- § 2 Z 2: Standvölker sind innerhalb eines Jahres nach Inkrafttreten aus dem Schutzgebiet zu verbringen. Die Verbringung am Tag
+    `verbringung` wahrt die Frist (`ja`), versäumt sie (`nein`), oder ist offen (Verschiebung, Kopf Nr. 2). `inkraft` ist eine
+    Eingabe, weil der Text kein Datum nennt (Kopf Nr. 1). -/
+def standvoelkerFrist (inkraft verbringung : Datum) : Option Wertung :=
+  if inkraft.jahr < 2000 then none
+  else AustrianLawLean.Grundlagen.Bienenfrist.bisW (Datum.plusJahre inkraft 1) verbringung
+
+/-- Nicht-Leerheit: 4,99 km liegen im Schutzgebiet, 5 km noch, 5,01 km nicht (5 000 m und 5 001 m). -/
+theorem bgld_beispiel_radius :
+    imSchutzgebiet 4990 = true ∧ imSchutzgebiet 5000 = true ∧ imSchutzgebiet 5001 = false := by
+  decide
+
+/-- Nicht-Leerheit: Eine neue Wanderung in das Schutzgebiet ist unzulässig; eine Wanderung, die daran vorbeiführt, ist es nicht. -/
+theorem bgld_beispiel_wanderung :
+    neueWanderungZulaessig true = false ∧ neueWanderungZulaessig false = true := by
+  decide
+
+/-- Nicht-Leerheit: Ein Wandervolk darf nur bleiben, solange die Tracht läuft. -/
+theorem bgld_beispiel_wandervolk :
+    wandervolkDarfBleiben true = true ∧ wandervolkDarfBleiben false = false := by
+  decide
+
+/-- Nicht-Leerheit: Inkrafttreten am 15. März 2027 — verbracht am 15. März 2028 (Mittwoch, ein Werktag) ist die Frist gewahrt
+    nach dem Modell, verbracht am 16. März 2028 versäumt. Ohne Inkrafttreten (Eingabe) gibt es kein Ergebnis. -/
+theorem bgld_beispiel_standvoelker :
+    standvoelkerFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = some .ja ∧ standvoelkerFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ = some .nein ∧
+    standvoelkerFrist ⟨1999, 3, 15⟩ ⟨2000, 3, 14⟩ = none := by
+  decide +kernel
+
+end AustrianLawLean.BgldBelegstellen.Schutzgebiet
