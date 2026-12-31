@@ -5,7 +5,7 @@ import AustrianLawLean.KtnChancG.Leistungen
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Abruf vom 29. Dezember 2026 (Gesetzesnummer 20000218). § 6 (`LKT40019889`), diese Fassung seit 1. 1. 2025.
+Fassung: RIS, Abruf vom 29. Dezember 2026 (Gesetzesnummer 20000218). § 6 (`LKT40019889`), diese Fassung seit 1. 1. 2025; § 18 (`LKT40005723`).
 Für frühere Tage geben die Funktionen `none` (ältere Fassungen nicht verglichen).
 
 ## Geltungsbeginn

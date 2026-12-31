@@ -43,7 +43,7 @@ def beginn : Zeile → Beginn
 def frei : Zeile → Frei
   | .schadenbeschwerde => .auchHeiligabend
   | .neubewertung => .auchHeiligabend
-  | .wertausgleich => .auchHeiligabend
+  | .wertausgleich => .offen
 
 /-- Rechtskraft am 4. Jänner 2027: am 1. Februar ist die Beschwerde rechtzeitig, am 2. Februar nicht. -/
 theorem stmk_zlg_schaden_frist :

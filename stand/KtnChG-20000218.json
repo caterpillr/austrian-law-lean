@@ -215,6 +215,21 @@
       "dateien": [
         "AustrianLawLean/KtnChancG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40005723",
+      "hash": "sha256:e0d9cdac2619f1974d4ca4d4cd6069e194ffad8e89e9972c231c5574ce8b08c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Einkommen.lean"
+      ],
+      "notiz": "Abs 1 Satz 2: Vermögen bleibt beim Kostenzuschuss außer Ansatz"
     }
   ]
 }
