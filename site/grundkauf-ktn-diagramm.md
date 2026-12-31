@@ -25,12 +25,14 @@ In Kärnten braucht Land- und Forstgrund eine Genehmigung. Ausländer brauchen s
 | Ehegatten oder eingetragene Partner | Gütergemeinschaft oder Miteigentum, Übergabe oder Pacht des ganzen Betriebs, Fruchtgenuss am ganzen Betrieb |
 | Kinder, Eltern und gerade Linie, Wahlkinder, Geschwister, Nichten, Neffen (auch mit Partner) | nur Übergabe oder Verpachtung des ganzen Betriebs |
 | Andere | keine Familienausnahme |
-| Weitere Ausnahmen | Agrarverfahren, Weg- und Weiderechte, Liegenschaftsteilung, Pacht oder Fruchtgenuss ohne Hofgebäude bis 2 ha, Aufhebung von Miteigentum, Ausgedinge, Enteignung, öffentlicher Zweck, Vergrößerung bis 500 m² in zehn Jahren |
+| Weitere Ausnahmen | Agrarverfahren, Weg- und Weiderechte, Liegenschaftsteilung, Fruchtgenuss, Pacht oder sonstige Überlassung ohne Hofgebäude, insgesamt bis 2 ha; Miteigentümer (Gemeinschaft aufheben oder Anteile ändern); Ausgedinge (Fruchtgenuss oder Nutzung); Enteignung; öffentlicher Zweck; eigenes Grundstück zur Arrondierung oder für Zufahrt oder Parkplatz um höchstens 500 m² in zehn Jahren vergrößern |
 
 ## Was Sie wissen sollten
 
 * **Frist.** Antrag binnen vier Wochen ab Vertrag (§§ 9, 14). Braucht es zuerst eine Teilungs- oder Forstbewilligung oder die Ausländergenehmigung, beginnt die Frist mit deren Rechtskraft. Zu spät bis 3630 Euro (§ 34).
-* **Nach zwei Jahren** ohne Antrag wird das Geschäft unwirksam (§ 19).
+* **Frist vorbei?** Holen Sie den Antrag sofort nach. Nach zwei Jahren ab Fristende ohne Antrag wird das Geschäft unwirksam (§ 19).
+* **Wohnrecht an Feld und Wald.** § 8 Abs 1 nennt es für Österreicher nicht, § 13 Abs 1 lit b für Ausländer schon. Das Bild lässt es offen.
+* **Keine Pflicht hier heißt nicht frei nutzbar.** Widmung, Forstrecht und Baurecht gelten trotzdem.
 * **Ausländer** sind in der Familie großzügiger behandelt als Österreicher beim Feld: Ehegatten, Partner, gerade Linie, Geschwister, Wahlkinder (§ 13 Abs 2).
 * **Ausländer und Miete:** erst ab mehr als drei Jahren.
 

@@ -47,6 +47,7 @@ inductive Blatt where
   | auslGenehmigung
   | lfFrei
   | lfGenehmigung
+  | wohnrecht
   | ohne
   | offen
   deriving DecidableEq, Repr
@@ -57,24 +58,41 @@ def la (n : Lean.Name) : String := docs `AustrianLawLean.KGVG.Auslaender (`Austr
 def lv (n : Lean.Name) : String := docs `AustrianLawLean.KGVG.Verfahren (`AustrianLawLean.KGVG.Verfahren ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)" Lage.ausl "LKT40004066" (la `gleichgestellt) .offen
-    (.fragen2 "auslausn" "Ausnahme? Von Ehegatten, Partner, gerader\nLinie, Geschwistern oder Wahlkind;\nMiteigentum; eigenen Grund bis 500 m²\nvergrößern; Agrar- oder Teilungsverfahren?" Lage.nahe "LKT40007467" (la `ausnahme) .offen (.blatt .weiter)
-      (.fragen2 "gemeinsam" "Gemeinsam mit Ehegatten oder Partner,\nder Österreicher oder gleichgestellt ist\nund mindestens die Hälfte erwirbt?" Lage.gemeinsam "LKT40007467" (la `ausnahme) .offen
-        (.blatt .weiter) (.blatt .auslGenehmigung)))
-    (.blatt .weiter)
+  frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)" Lage.ausl "LKT40004066" (la `gleichgestellt)
+    (frageAusnahme "auslfam" "Von Ehegatten, eingetr. Partner, gerader\nLinie, Geschwistern oder Wahlkind (auch\ngemeinsam mit deren Partner)?" Lage.nahe "LKT40007467" (la `ausnahme)
+      (.blatt .weiter)
+      (frageAusnahme "auslmiteig" "Unter Miteigentümern: Gemeinschaft\naufheben oder Anteile verändern?" Lage.miteigentum "LKT40007467" (la `ausnahme)
+        (.blatt .weiter)
+        (frageAusnahme "auslarr" "Ihr eigenes Grundstück vergrößern, nur für\nArrondierung, Zufahrt oder Parkplatz, in\n10 Jahren höchstens 500 m²?" Lage.bauKlein "LKT40007467" (la `arrondierung)
+          (.blatt .weiter)
+          (frageAusnahme "auslsonst" "Agrarverfahren, Liegenschaftsteilung\n(§§ 13, 15), oder bei Feld und Wald nur\nWege- und Leitungsrechte?" Lage.bauSonst "LKT40007467" (la `agrarausnahme)
+            (.blatt .weiter)
+            (frageAusnahme "gemeinsam" "Ehe- oder eingetr. Paar kauft gemeinsam,\neiner ist Österreicher oder gleichgestellt\nund erwirbt mindestens die Hälfte?" Lage.gemeinsam "LKT40007467" (la `ausnahme)
+              (.blatt .weiter) (.blatt .auslGenehmigung))))))
+    (.blatt .weiter) (.blatt .offen)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LKT40015102" (lg `Art) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pachten Sie Land- oder Forstfläche über\n2 ha oder mit Hofgebäude? Oder mieten Sie\nals Ausländer länger als 3 Jahre oder\nfast wie ein Eigentümer?" Lage.miete "LKT40007467" (la `artPflichtig) .offen (.blatt .person) (.blatt .mieteFrei))
+    (frageSicher "miete" "Pacht von Feld oder Wald: insgesamt über\n2 ha oder mit Hofgebäude? Oder mieten Sie\nals Ausländer über 3 Jahre (Verträge\nzusammengerechnet) oder wie ein\nEigentümer?" Lage.miete "LKT40007467" (la `artPflichtig) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LKT40015102" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "familie" "Familienausnahme? Ehegatte oder Partner:\nMiteigentum, ganzer Hof, Fruchtgenuss.\n(Wahl-)Kind, Eltern, Geschwister, Nichte,\nNeffe: nur der ganze Hof (Übergabe, Pacht)." Lage.nahe "LKT40015102" (ln `familienAusnahme) .offen
+  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LKT40015102" (lg `genehmigungspflichtFestgestellt)
+    (frageAusnahme "lfpaar" "Zwischen Ehegatten oder eingetr. Partnern:\nMiteigentum oder Gütergemeinschaft, oder\nganzer Betrieb (Übergabe, Pacht,\nFruchtgenuss)?" Lage.lfFam "LKT40015102" (ln `familienAusnahme)
       (.blatt .lfFrei)
-      (.fragen2 "sonst" "Andere Ausnahme? Agrarverfahren, Wege-\nrechte, Liegenschaftsteilung, Pacht bis\n2 ha ohne Gebäude, Miteigentum, Ausge-\ndinge, Enteignung, öffentlicher Zweck,\nbis 500 m² Vergrößerung" Lage.sonst "LKT40015102" (lg `ausnahmeFestgestellt) .offen
-        (.blatt .lfFrei) (.blatt .lfGenehmigung)))
-    (.blatt .ohne)
+      (frageAusnahme "lffam" "Kind, Eltern, Enkel, Wahlkind, Geschwister,\nNichte, Neffe: Übergabe oder Pacht des\nganzen Betriebs?" Lage.lfPacht "LKT40015102" (ln `familienAusnahme)
+        (.blatt .lfFrei)
+        (frageAusnahme "lfklein" "Nur Fruchtgenuss, Pacht oder Nutzung,\nohne Hofgebäude, insgesamt bis 2 ha?" Lage.lfKlein "LKT40015102" (lg `ausnahmeFestgestellt)
+          (.blatt .lfFrei)
+          (frageAusnahme "lfarr" "Eigenes Grundstück vergrößern, nur für\nArrondierung, Zufahrt oder Parkplatz, in\n10 Jahren höchstens 500 m²?" Lage.bauKlein "LKT40015102" (lg `ausnahmeFestgestellt)
+            (.blatt .lfFrei)
+            (frageAusnahme "lfmiteig" "Unter Miteigentümern: Gemeinschaft\naufheben oder Anteile verändern?" Lage.miteigentum "LKT40015102" (ln `sachAusnahme)
+              (.blatt .lfFrei)
+              (frageAusnahme "lfsonst" "Agrarverfahren, Teilung (§§ 13, 15), öffent-\nlicher Zweck, Enteignung, Ausgedinge\n(nur Nutzung), oder nur Wege-, Leitungs-\nund Weiderechte?" Lage.lfSonst "LKT40015102" (lg `ausnahmeFestgestellt)
+                (.blatt .lfFrei)
+                (frageAusnahme "nurwohnen" "Bekommen Sie nur ein Wohnrecht\n(ohne Fruchtgenuss und ohne Eigentum)?" Lage.lfAnteil "LKT40015102" (lg `Art)
+                  (.blatt .wohnrecht) (.blatt .lfGenehmigung))))))))
+    (.blatt .ohne) (.blatt .offen)
 
 /-- Das Bild zum Grund. -/
 def grund (l : Lage) : Blatt := auswerten l lfBaum
@@ -93,7 +111,7 @@ def Blatt.folge : Blatt → Folge
   | .weiter => .offen
   | .erben | .mieteFrei | .lfFrei | .ohne => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
-  | .offen => .offen
+  | .wohnrecht | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
   | .person => ⟨"person", "Weiter mit dem Bild\n‚Wer sind Sie?‘", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
@@ -101,34 +119,36 @@ def Blatt.kasten : Blatt → Kasten
   | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LKT40007467", la `artPflichtig⟩
   | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig (Bezirksverwaltungs-\nbehörde). Antrag binnen 4 Wochen ab\nVertrag. Bei Land- und Forstgrund\nzusätzlich das zweite Bild.", .ende, "LKT40007467", la `genehmigungNoetig⟩
-  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Auf Antrag stellt\ndie Grundverkehrskommission eine\nNegativbestätigung aus.", .ende, "LKT40015102", ln `genehmigungsfrei⟩
+  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Auf Antrag bestätigt\ndas die Bezirksverwaltungsbehörde\n(Negativbestätigung).", .ende, "LKT40015102", ln `genehmigungsfrei⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig (Grundverkehrs-\nkommission). Antrag binnen 4 Wochen ab\nVertrag bei der Bezirksverwaltungs-\nbehörde. Vorher nicht durchführen.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
+  | .wohnrecht => ⟨"wohnrecht", "Offen: Das Wohnrecht nennt § 8 nicht.\nFragen Sie die Behörde oder stellen Sie\nden Antrag binnen 4 Wochen ab Vertrag.", .ende, "LKT40015102", lg `Art⟩
   | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
-  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen\n4 Wochen ab Vertrag bei der Bezirks-\nverwaltungsbehörde.", .ende, "LKT40016620", lv `antragRechtzeitig⟩
+  | .offen => ⟨"offen", "Offen: Antrag binnen 4 Wochen ab Vertrag\nbei der Bezirksverwaltungsbehörde.\nFrist vorbei? Sofort nachholen: Strafe\nmöglich, nach 2 Jahren unwirksam.", .ende, "LKT40016620", lv `antragRechtzeitig⟩
 
 def wasDiagramm : Diagramm :=
   zeichnen "Kärnten: Was bekommen Sie?\nUnsicher? Antrag binnen 4 Wochen." Blatt.kasten wasBaum
 
 def personDiagramm : Diagramm :=
-  zeichnen "Kärnten: Wer sind Sie?\nUnsicher? Antrag binnen 4 Wochen." Blatt.kasten auslFrage
+  zeichnen "Kärnten: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen." Blatt.kasten auslFrage
 
 def lfDiagramm : Diagramm :=
-  zeichnen "Kärnten: Land- und Forstgrund\nUnsicher? Antrag binnen 4 Wochen ab Vertrag." Blatt.kasten lfBaum
+  zeichnen "Kärnten: Land- und Forstgrund\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen ab Vertrag." Blatt.kasten lfBaum
 
 /-! ## Vergleich mit dem Modell -/
 
 open Genehmigung (Art Rechtsgeschaeft)
 
-/-- Die Antworten als Geschäft: die übrigen Ausnahmen gesammelt im Feld `agrarverfahren` (eines von mehreren gleich wirkenden Feldern). -/
-def geschaeft (art : Art) (lf sonst : Bool) : Rechtsgeschaeft :=
-  ⟨art, lf, sonst, false, false, false, 100000, false, 100000⟩
+/-- Die Antworten als Geschäft. -/
+def geschaeft (art : Art) (lf sonst klein arr : Bool) : Rechtsgeschaeft :=
+  ⟨art, lf, sonst, false, false, klein, if klein then 20000 else 100000, arr, if arr then 500 else 100000⟩
 
-/-- **Satz:** Ohne Familienausnahme sagt das zweite Bild ‚Genehmigung‘ genau dann, wenn das Modell die Pflicht feststellt. -/
-theorem ktn_land_wie_modell (lf sonst : Bool) :
-    let l : Lage := { leer with lf := .ofBool lf, sonst := .ofBool sonst }
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf sonst) = true) ∧
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .baurecht lf sonst) = true) := by
-  cases lf <;> cases sonst <;> decide
+/-- **Satz:** Ohne Familienausnahme, Miteigentum und Wohnrecht sagt das Bild ‚Genehmigung‘ genau dann, wenn das Modell die Pflicht feststellt. -/
+theorem ktn_land_wie_modell (lf sonst klein arr : Bool) :
+    (let l : Lage := { leer with lf := .ofBool lf, lfSonst := .ofBool sonst, bauKlein := .ofBool arr }
+     grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf sonst false arr) = true) ∧
+    (let l : Lage := { leer with lf := .ofBool lf, lfSonst := .ofBool sonst, lfKlein := .ofBool klein }
+     grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .fruchtgenuss lf sonst klein false) = true) := by
+  cases lf <;> cases sonst <;> cases klein <;> cases arr <;> decide
 
 /-- **Befund:** Für ein Kind ist die Ausnahme des § 8 Abs 2 lit f nur beim ganzen Betrieb gegeben, nicht beim einzelnen Feld. -/
 theorem ktn_familie_nur_betrieb :
@@ -136,13 +156,13 @@ theorem ktn_familie_nur_betrieb :
     Ausnahmen.familienAusnahme .eigentum ⟨false, .geradeLinie, .einzelnes, .niemand, .ja, false, .keines, false, false⟩ = .nein := by
   decide
 
-/-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig` (Eigentum, ohne Gleichstellung). -/
-theorem ktn_ausl_wie_modell (nahe gem : Bool) :
-    let l : Lage := { leer with ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+/-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig` (Eigentum, ohne Gleichstellung, ohne Agrarverfahren). -/
+theorem ktn_ausl_wie_modell (nahe miteig arr gem : Bool) :
+    let l : Lage := { leer with ausl := .ja, nahe := .ofBool nahe, miteigentum := .ofBool miteig, bauKlein := .ofBool arr, gemeinsam := .ofBool gem }
     (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum
-        { Auslaender.musterAusnahmen with angehoerige := nahe, gemeinsamMitInlaenderAnteil := if gem then some 5000 else none } = some .ja) := by
-  cases nahe <;> cases gem <;> decide +kernel
+        { Auslaender.musterAusnahmen with angehoerige := nahe, miteigentuemer := miteig, arrondierungM2 := if arr then some 500 else none, gemeinsamMitInlaenderAnteil := if gem then some 5000 else none } = some .ja) := by
+  cases nahe <;> cases miteig <;> cases arr <;> cases gem <;> decide +kernel
 
 theorem ktn_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesamt l).folge = .keine := by
   have e : auswerten l wasBaum = .erben := by rw [wasBaum, wasFrage_wert, h]; rfl
@@ -156,8 +176,8 @@ theorem ktn_frist :
   decide +kernel
 
 theorem ktn_jedes_blatt :
-    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, nahe := .ja }, { leer with lf := .ja }, leer, { leer with was := .unklar }].map gesamt =
-    [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .offen] := by
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, { leer with lf := .ja, lfAnteil := .ja }, leer, { leer with was := .unklar }].map gesamt =
+    [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .wohnrecht, .ohne, .offen] := by
   decide +kernel
 
 theorem ktn_bilder :
