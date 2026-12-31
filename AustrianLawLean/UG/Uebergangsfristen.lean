@@ -1,9 +1,10 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.UG.Studienformen
 
 /-!
 # Befristete Übergangsregeln des § 143 UG
 
-Fassung: RIS, geltende Fassung am 31. Dezember 2026, Universitätsgesetz 2002 (Gesetzesnummer `20002128`). § 143 (`NOR40282514`).
+Fassung: RIS, geltende Fassung am 31. Dezember 2026, Universitätsgesetz 2002 (Gesetzesnummer `20002128`). § 143 (`NOR40282514`); Fassung zum 15. September 2021 (`NOR40237387`) für den Beginn des Abs 92.
 
 Zitate:
 * **§ 143 UG:**
@@ -206,11 +207,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘), VwGH und VfGH (‚UniversitätsG 2002 §143‘). Die Treffer betreffen die Änderungen 2002 bis 2025 und keine der hier gerechneten Regeln. VwGH 2005/10/0219 (`ECLI:AT:VWGH:2008:2005100219.X01`) behandelt den Wegfall alter Berufungsbehörden 2004, VfGH G35/2013 (`ECLI:AT:VFGH:2013:G35.2013`) die Studienbeiträge 2013.
 
+## Materialien
+
+Zu Abs 97 bis 99 die Erläuterungen zur Regierungsvorlage 2504 BlgNR 27. GP (Novelle BGBl. I Nr. 50/2024, Z 83): Wer vor der Novelle begonnen hat, soll wahlweise nach altem oder neuem Recht fertigstellen; wer den alten Bachelor Sekundarstufe (Allgemeinbildung) abgeschlossen hat, studiert den Master nach neuem Recht. Zum schon nach altem Recht begonnenen Master sagen sie nichts.
+
 ## Spannungen
 
 ## Befunde
 
-**Annahmen:** ‚Binnen‘ Zeiträumen ab einem 1. Oktober: Der letzte sichere Tag ist der Vortag des gleichzahligen Tages, der gleichzahlige Tag selbst bleibt offen (§ 902 ABGB zählt den Ereignistag nicht mit, ‚ab dem‘ lässt beides lesen). Studienzeiten in Monaten.
+**Annahmen:** Die Auswahl der Studierenden nach der Zulassung ‚bis längstens ein Semester nach der Zulassung‘ (Abs 92 Satz 1) ist nicht gerechnet, weil das Gesetz Beginn und Ende eines Semesters hier nicht datiert. ‚Binnen‘ Zeiträumen ab einem 1. Oktober: Der letzte sichere Tag ist der Vortag des gleichzahligen Tages, der gleichzahlige Tag selbst bleibt offen (§ 902 ABGB zählt den Ereignistag nicht mit, ‚ab dem‘ lässt beides lesen). Studienzeiten in Monaten.
 
 ## Nicht modelliert
 
@@ -237,7 +242,8 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 * @nicht-modelliert 20002128/p143/abs17/satz1: Senate von 2010 und Wahlen 2009, abgelaufen.
 * @nicht-modelliert 20002128/p143/abs17/satz2: Senate von 2010 und Wahlen 2009, abgelaufen.
 * @nicht-modelliert 20002128/p143/abs17/satz3: Senate von 2010 und Wahlen 2009, abgelaufen.
-* @nicht-modelliert 20002128/p143/abs18: Fiktion für Organe vom 1. Oktober 2009; ihre Perioden sind beendet.
+* @nicht-modelliert 20002128/p143/abs18: Fiktion für Organe vom 1. Oktober 2009, gilt bis zum Ende der damaligen Funktionsperiode; ob eine noch läuft, ist nicht
+  geprüft.
 * @nicht-modelliert 20002128/p143/abs19: Anerkennungsanträge vor 1. Jänner 2011, erledigt.
 * @nicht-modelliert 20002128/p143/abs20: Rektorswahlen, die 2009 schon eingeleitet waren, erledigt.
 * @nicht-modelliert 20002128/p143/abs21/satz1: Qualifikationsprofile bis 1. Oktober 2013, abgelaufen.
@@ -268,14 +274,16 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 * @nicht-modelliert 20002128/p143/abs34/satz3: § 14h von 2013 bis 2015 und Bericht, abgelaufen.
 * @nicht-modelliert 20002128/p143/abs35: Inkrafttreten am 1. Jänner 2014; der Stichtag wird in `UG.BehoerdenVerfahren` und `UG.Habilitation` verwendet.
 * @nicht-modelliert 20002128/p143/abs35a: Studierende ab Wintersemester 2014/15: eingetreten.
-* @nicht-modelliert 20002128/p143/abs36: Fiktion für Organe vom 1. März 2015; ihre Perioden sind beendet.
+* @nicht-modelliert 20002128/p143/abs36: Fiktion für Organe vom 1. März 2015, gilt bis zum Ende der damaligen Funktionsperiode; ob eine noch läuft, ist nicht
+  geprüft.
 * @nicht-modelliert 20002128/p143/abs37/satz1: Inkrafttreten 2016, eingetreten.
 * @nicht-modelliert 20002128/p143/abs37/satz2: Inkrafttreten 2016, eingetreten.
 * @nicht-modelliert 20002128/p143/abs37/satz3: Inkrafttreten 2016, eingetreten.
 * @nicht-modelliert 20002128/p143/abs38: Gerechnet in `UG.Universitaetsrat` (Unvereinbarkeit ab 1. März 2018).
 * @nicht-modelliert 20002128/p143/abs39: § 21 Abs 11 ab 1. März 2018, eingetreten.
 * @nicht-modelliert 20002128/p143/abs40: Außerkrafttreten mit Ende 2015.
-* @nicht-modelliert 20002128/p143/abs41/satz1: Außerkrafttreten des § 66 mit Ende 2027: gerechnet in `UG.Beurlaubung.steopVorgesehen` und den Sätzen dort (ab 2028 offen).
+* @nicht-modelliert 20002128/p143/abs41/satz1: § 66 in der Fassung BGBl. I Nr. 131/2015 tritt mit Ende 2027 außer Kraft: gerechnet in `UG.Beurlaubung` und
+  `UG.Studium` (ab 2028 offen).
 * @nicht-modelliert 20002128/p143/abs41/satz2: Evaluierungs- und Berichtspflicht bis Dezember 2026, eine Behördenpflicht.
 * @nicht-modelliert 20002128/p143/abs42/satz1: Anfang des in zwei Sätze zerlegten Satzes über das Außerkrafttreten der §§ 71a bis 71d mit Ende 2027: gerechnet in `UG.Aufnahmeverfahren.gilt`.
 * @nicht-modelliert 20002128/p143/abs42/satz2: §§ 71a bis 71d mit Ende 2027 außer Kraft: gerechnet in `UG.Aufnahmeverfahren.gilt`.
@@ -323,7 +331,8 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 * @nicht-modelliert 20002128/p143/abs64: Krems: §§ 40b bis 40e seit 1. Jänner 2022.
 * @nicht-modelliert 20002128/p143/abs65/satz1: UWKG außer Kraft; Verweisungsregel ohne Voraussetzung.
 * @nicht-modelliert 20002128/p143/abs65/satz2: UWKG außer Kraft; Verweisungsregel ohne Voraussetzung.
-* @nicht-modelliert 20002128/p143/abs66: Krems: Fortbestand der Organe für die laufende Periode, 2022 abgelaufen oder ohne eigene Folge.
+* @nicht-modelliert 20002128/p143/abs66: Krems: die 2021 eingerichteten Organe bleiben für ihre jeweilige Funktionsperiode; ohne eigene Schwelle, ob noch eine
+  läuft, ist nicht geprüft.
 * @nicht-modelliert 20002128/p143/abs67: Krems: Fortgeltung der Pläne und der Satzung, ohne Voraussetzung.
 * @nicht-modelliert 20002128/p143/abs68/satz1: Krems: Weiterbestand und Curricula der Studien von 2021, eine Regel ohne Voraussetzung.
 * @nicht-modelliert 20002128/p143/abs68/satz2: Krems: Weiterbestand und Curricula der Studien von 2021, eine Regel ohne Voraussetzung.
@@ -332,7 +341,8 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 * @nicht-modelliert 20002128/p143/abs70/satz2: Krems: Betriebsratswahlen bis Ende 2022, abgelaufen.
 * @nicht-modelliert 20002128/p143/abs71: Krems: Zugehörigkeit zum Dachverband ab 2022, Organisation.
 * @nicht-modelliert 20002128/p143/abs72: Krems: Arbeitsverhältnisse seit 1. Jänner 2022 übergeleitet.
-* @nicht-modelliert 20002128/p143/abs73: Krems: Weitergeltung der alten Dienst- und Besoldungsordnung.
+* @nicht-modelliert 20002128/p143/abs73: Krems: die Dienst- und Besoldungsordnung des früheren Universitätszentrums gilt weiter; ihr Inhalt ist nicht im RIS.
+  Ob sie für jemanden von `UG.Dienstverhaeltnis` oder `UG.Befristung` abweicht, ist nicht geprüft.
 * @nicht-modelliert 20002128/p143/abs74/satz1: Arbeitskreis und Senat: nur Perioden ab 1. Oktober 2021 nicht abgeschlossen; Eingabe in `UG.Gleichbehandlungsorgane`.
 * @nicht-modelliert 20002128/p143/abs74/satz2: Arbeitskreis und Senat: nur Perioden ab 1. Oktober 2021 nicht abgeschlossen; Eingabe in `UG.Gleichbehandlungsorgane`.
 * @nicht-modelliert 20002128/p143/abs74/satz3: Arbeitskreis und Senat: nur Perioden ab 1. Oktober 2021 nicht abgeschlossen; Eingabe in `UG.Gleichbehandlungsorgane`.
@@ -344,7 +354,8 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 * @nicht-modelliert 20002128/p143/abs78: Gerechnet in `UG.Beurlaubung` (§§ 59a, 59b bei Zulassung ab Wintersemester 2022/23).
 * @nicht-modelliert 20002128/p143/abs79: Zulassung zum Master und Doktorat ab 2022/23: eingetreten.
 * @nicht-modelliert 20002128/p143/abs80: §§ 76, 76a, 79 ab Wintersemester 2021/22; der Stichtag wird in `UG.Pruefungsverfahren` verwendet.
-* @nicht-modelliert 20002128/p143/abs81: Fiktion für Organe vom 1. Oktober 2021; die Funktionsperioden sind beendet oder laufen ohne eigene Folge aus.
+* @nicht-modelliert 20002128/p143/abs81: Fiktion für Organe vom 1. Oktober 2021, gilt bis zum Ende der damaligen Funktionsperiode; ob eine noch läuft, ist nicht
+  geprüft.
 * @nicht-modelliert 20002128/p143/abs82/satz1: Evaluierungspflicht bis Ende 2025.
 * @nicht-modelliert 20002128/p143/abs82/satz2: Evaluierungspflicht bis Ende 2025.
 * @nicht-modelliert 20002128/p143/abs83/satz1: Gerechnet in `UG.Befristung` (neue Verträge ab 1. Oktober 2021, Zählung der Zeiten).
@@ -364,29 +375,25 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 * @nicht-modelliert 20002128/p143/abs94/satz1: Einleitungssatz.
 * @nicht-modelliert 20002128/p143/abs94/z1: Inkrafttreten mit Kundmachung.
 * @nicht-modelliert 20002128/p143/abs94/z2: Inkrafttreten am 1. Oktober 2024.
+* @nicht-modelliert 20002128/p143/abs94/z3: Übergangsbefugnis bis 30. September 2026, die alten Regeln auf Lehramtsstudien weiter anzuwenden; sie richtet sich an
+  die Curricula. Wer vor der Novelle begonnen hat, für den rechnet `lehramtRechtslage` (Abs 97 bis 99).
 * @nicht-modelliert 20002128/p143/abs95/satz1: Einleitungssatz.
 * @nicht-modelliert 20002128/p143/abs95/z1: Inkrafttreten 2024; die Stichtage werden in `UG.Dienstverhaeltnis`, `UG.Studienformen`, `UG.Strafbestimmungen` und `UG.Gebarung` verwendet.
 * @nicht-modelliert 20002128/p143/abs95/z2: Inkrafttreten 2024; die Stichtage werden in `UG.Dienstverhaeltnis`, `UG.Studienformen`, `UG.Strafbestimmungen` und `UG.Gebarung` verwendet.
 * @nicht-modelliert 20002128/p143/abs95/z3: Inkrafttreten 2024; die Stichtage werden in `UG.Dienstverhaeltnis`, `UG.Studienformen`, `UG.Strafbestimmungen` und `UG.Gebarung` verwendet.
 * @nicht-modelliert 20002128/p143/abs95/z4: Inkrafttreten 2024; die Stichtage werden in `UG.Dienstverhaeltnis`, `UG.Studienformen`, `UG.Strafbestimmungen` und `UG.Gebarung` verwendet.
-* @nicht-modelliert 20002128/p143/abs96/satz1: Anfang des in zwei Sätze zerlegten Satzes; die Zulassungsfrist (Satz 2) rechnet `UG.Ausserordentliche`.
-* @nicht-modelliert 20002128/p143/abs96/satz2: Zulassung bis 30. September 2024: gerechnet in `UG.Ausserordentliche.masterLehrgangZulassung`.
+* @nicht-modelliert 20002128/p143/abs96/satz1: Anfang des in zwei Sätze zerlegten Satzes; die Zulassungsfrist (Satz 2) rechnet `zulassungZuAltemLehrgang`.
 * @nicht-modelliert 20002128/p143/abs96/satz4: Für diese Teilnehmenden gilt das frühere Recht; Verweis ohne eigene Schwelle.
-* @nicht-modelliert 20002128/p143/abs97/satz1: Wahlrecht der Lehramtsstudierenden zwischen alter und neuer Rechtslage; die Fristen rechnet `UG.Studienformen.auslauffristUebergang`.
-* @nicht-modelliert 20002128/p143/abs97/z1: Wahlrecht der Lehramtsstudierenden zwischen alter und neuer Rechtslage; die Fristen rechnet `UG.Studienformen.auslauffristUebergang`.
-* @nicht-modelliert 20002128/p143/abs97/z2: Wahlrecht der Lehramtsstudierenden zwischen alter und neuer Rechtslage; die Fristen rechnet `UG.Studienformen.auslauffristUebergang`.
-* @nicht-modelliert 20002128/p143/abs98/satz1: Masterstudium nach neuem Recht und Bedacht auf Anerkennungen, ohne eigene Schwelle.
-* @nicht-modelliert 20002128/p143/abs98/satz2: Masterstudium nach neuem Recht und Bedacht auf Anerkennungen, ohne eigene Schwelle.
-* @nicht-modelliert 20002128/p143/abs99/satz1: Mindestfristen: gerechnet in `UG.Studienformen.auslauffristUebergang`; bei Fristablauf gilt Abs 97 Z 2.
-* @nicht-modelliert 20002128/p143/abs99/satz2: Mindestfristen: gerechnet in `UG.Studienformen.auslauffristUebergang`; bei Fristablauf gilt Abs 97 Z 2.
+* @nicht-modelliert 20002128/p143/abs98/satz2: Bedacht auf höchstmögliche Anerkennungen aus dem Bachelorstudium, ohne Maß.
 * @nicht-modelliert 20002128/p143/abs100: Bedacht auf Anerkennungen, ohne Maß.
-* @nicht-modelliert 20002128/p143/abs101/satz1: Erweiterungsstudien: die Mindestfrist rechnet `UG.Studienformen.auslauffristUebergang`.
-* @nicht-modelliert 20002128/p143/abs101/satz2: Erweiterungsstudien: die Mindestfrist rechnet `UG.Studienformen.auslauffristUebergang`.
+* @nicht-modelliert 20002128/p143/abs101/satz2: Mindestdauer der Frist des Rektorats (Studiendauer plus zwei Semester, sonst zwei Semester):
+  `UG.Studienformen.auslauffristUebergang`.
 * @nicht-modelliert 20002128/p143/abs102: Gesamtbetrag 2025 bis 2027 erneut festsetzen: Behördenpflicht ohne eigene Frist und ohne Betrag; `UG.Finanzierung.gesamtbetragFestgesetztRechtzeitig` rechnet nur die regelmäßige Frist des § 12 Abs 2 und ist darauf nicht angewendet.
 * @nicht-modelliert 20002128/p143/abs103: Inkrafttreten am Tag nach der Kundmachung 2025.
-* @nicht-modelliert 20002128/p143/abs104/satz1: Inkrafttreten 2025; die Zwei-Monats-Frist des § 23 Abs 2 rechnet `UG.Rektorat`.
-* @nicht-modelliert 20002128/p143/abs104/z1: Inkrafttreten 2025; die Zwei-Monats-Frist des § 23 Abs 2 rechnet `UG.Rektorat`.
-* @nicht-modelliert 20002128/p143/abs104/z2: Inkrafttreten 2025; die Zwei-Monats-Frist des § 23 Abs 2 rechnet `UG.Rektorat`.
+* @nicht-modelliert 20002128/p143/abs104/satz1: Einleitung der Aufzählung zum Inkrafttreten der Novelle BGBl. I Nr. 28/2025.
+* @nicht-modelliert 20002128/p143/abs104/z1: Inkrafttreten mit Kundmachung 2025; die Zwei-Monats-Frist des § 23 Abs 2 rechnet `UG.Rektorat`.
+* @nicht-modelliert 20002128/p143/abs104/z2: § 60 Abs 4 und § 62 Abs 5 gelten seit 1. September 2025; beide betreffen den Studierendenausweis und sind in
+  `UG.Zulassung` und `UG.Studienbeitrag` als nicht modelliert vermerkt.
 * @nicht-modelliert 20002128/p143/abs105/satz1: Ausnahmen für Personen mit Forschungsmittelpunkt in den USA, 1. Juli 2025 bis 30. September 2026 (abgelaufen): gerechnet in `UG.Dienstverhaeltnis` und `UG.Berufung`.
 * @nicht-modelliert 20002128/p143/abs105/satz2: Ausnahmen für Personen mit Forschungsmittelpunkt in den USA, 1. Juli 2025 bis 30. September 2026 (abgelaufen): gerechnet in `UG.Dienstverhaeltnis` und `UG.Berufung`.
 * @nicht-modelliert 20002128/p143/abs106: § 48 seit 1. September 2025, gerechnet in `UG.BehoerdenVerfahren`.
@@ -397,7 +404,7 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §143‘ und ‚UG 2002 §143‘),
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 143 UG: Abschlussfristen alter Universitätslehrgänge und Lehramts-Masterstudien, Studienplätze nach Abs 92, alte Lehramtsregeln bis September 2026 | `uni_uebergangsfristen_lehrgang`, `uni_uebergangsfristen_studienplaetze`
+-- Modultabelle: § 143 UG: Abschlussfristen alter Universitätslehrgänge und Lehramts-Masterstudien, Studienplätze nach Abs 92, welches Recht für alte Lehramtsstudien gilt | `uni_uebergangsfristen_lehrgang`, `uni_uebergangsfristen_studienplaetze`, `uni_uebergangsfristen_lehramt`
 
 set_option autoImplicit false
 
@@ -422,16 +429,23 @@ def zulassungsende : Lehrgangsregel → Datum
   | .abs88 => ⟨2023, 9, 30⟩
   | .abs96 => ⟨2024, 9, 30⟩
 
-/-- § 143 Abs 87 bis 89: Ist die Zulassung zu einem Lehrgang alter Art (Abs 87) am Tag `tag` möglich? Bis 30. September 2023
-    ja, danach nein, außer für einen über Erasmus Mundus finanzierten gemeinsamen Masterlehrgang bis zum Ende seiner
-    genehmigten Programmperiode. Die übrigen Zulassungsvoraussetzungen sind nicht Gegenstand, darum bis 2023 `offen` statt
-    `ja`.
-    * @key 20002128/p143/abs87
+/-- § 143 Abs 87: Darf ein Universitätslehrgang alter Art (mit Mastergrad nach § 87a Abs 1 alt) am Tag `tag` noch
+    eingerichtet werden? Nach dem 30. September 2023 nein. Bis dahin sagt die Frist nichts über die übrigen Voraussetzungen
+    (`offen`).
+    * @key 20002128/p143/abs87 -/
+def einrichtungAlterLehrgang (tag : Datum) : Wertung := if tag.le ⟨2023, 9, 30⟩ then .offen else .nein
+
+/-- § 143 Abs 88 Satz 1, Abs 89 und Abs 96 Satz 2: Ist die Zulassung zu einem Lehrgang alter Art am Tag `tag` noch möglich?
+    Bis zum Zulassungsende der Regel (30. September 2023 nach Abs 88, 30. September 2024 nach Abs 96) sind die übrigen
+    Voraussetzungen maßgeblich (`offen`), danach nein. Abs 89 nennt nur Lehrgänge nach § 56 alt: für einen über Erasmus
+    Mundus finanzierten gemeinsamen Masterlehrgang nach Abs 88 bleibt es bis zum Ende seiner genehmigten Programmperiode bei
+    `offen`.
     * @key 20002128/p143/abs88/satz1
-    * @key 20002128/p143/abs89 -/
-def zulassungZuAltemLehrgang (erasmusMundus : Bool) (programmende : Datum) (tag : Datum) : Wertung :=
-  if tag.le (zulassungsende .abs88) then .offen
-  else if erasmusMundus && tag.le programmende then .ja else .nein
+    * @key 20002128/p143/abs89
+    * @key 20002128/p143/abs96/satz2 -/
+def zulassungZuAltemLehrgang (r : Lehrgangsregel) (erasmusMundus : Bool) (programmende tag : Datum) : Wertung :=
+  if tag.le (zulassungsende r) then .offen
+  else if r == .abs88 && erasmusMundus && tag.le programmende then .offen else .nein
 
 /-- § 143 Abs 88 Satz 2 und 96 Satz 3: Ist der Abschluss am Tag `abschluss` rechtzeitig, wenn die Zulassung bis zum
     Zulassungsende erfolgt ist? Binnen der dreifachen Dauer der Studienzeit des Curriculums ab dem 1. Oktober danach, oder
@@ -483,13 +497,14 @@ inductive Feld where
   deriving DecidableEq, Repr
 
 /-- § 143 Abs 92 Satz 2 und 4: Wie viele Studienplätze für Studienanfängerinnen und -anfänger pro Studienjahr kann die
-    Verordnung des Rektorats festlegen? Mit Ende 2027 tritt die Ermächtigung außer Kraft (`none`); für Tage vor 2022
-    ebenfalls `none`, weil der Beginn nicht nachgelesen ist.
+    Verordnung des Rektorats festlegen? Abs 92 gilt seit 10. September 2021 (BGBl. I Nr. 177/2021, ausgegeben am 9.
+    September 2021, ohne eigenen Termin) mit denselben Zahlen und tritt mit Ende 2027 außer Kraft. Außerhalb dieser Zeit
+    `none`.
     * @key 20002128/p143/abs92/satz1
     * @key 20002128/p143/abs92/satz2
     * @key 20002128/p143/abs92/satz4 -/
 def studienplaetzeAbs92 (tag : Datum) (f : Feld) : Option Nat :=
-  if !tag.le ⟨2027, 12, 31⟩ || tag.lt ⟨2022, 1, 1⟩ then none
+  if !tag.le ⟨2027, 12, 31⟩ || tag.lt ⟨2021, 9, 10⟩ then none
   else some (match f with
     | .wienBildendeKunst => 300
     | .wienMusikDarstellendeKunst => 590
@@ -501,27 +516,81 @@ def studienplaetzeAbs92 (tag : Datum) (f : Feld) : Option Nat :=
     | .bokuNaturraeume => 280
     | .linzBerufsbildendeFaecher => 170)
 
-/-- § 143 Abs 92 Satz 3: Wurde die Festlegung so beschlossen, dass sie ab dem Studienjahr `jahr` (1. Oktober) wirkt? Sie hat
-    bis spätestens 30. April zu erfolgen, um ab dem darauffolgenden Studienjahr wirksam zu werden.
+/-- § 143 Abs 92: Wirkt die Festlegung des Rektorats ab dem Studienjahr `jahr` (1. Oktober)? Sie braucht eine Verordnung
+    (Satz 1), davor hat der Senat sechs Wochen Gelegenheit zur Stellungnahme (Satz 2), und sie hat bis spätestens 30. April
+    zu erfolgen (Satz 3). Ist sie verspätet, `nein`; rechtzeitig mit Verordnung und Gelegenheit, `ja`; sonst `offen`.
     * @key 20002128/p143/abs92/satz3 -/
-def festlegungWirktAbStudienjahr (jahr : Nat) (festlegung : Datum) : Wertung :=
-  if decide (2027 < jahr) || decide (jahr < 2022) then .offen else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ festlegung
+def festlegungWirktAbStudienjahr (jahr : Nat) (durchVerordnung senatSechsWochenGelegenheit : Bool) (festlegung : Datum) :
+    Wertung :=
+  if decide (2027 < jahr) || decide (jahr < 2022) then .offen
+  else match rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ festlegung with
+    | .nein => .nein
+    | .ja => if durchVerordnung && senatSechsWochenGelegenheit then .ja else .offen
+    | .offen => .offen
 
-/-! ## Alte Lehramtsregeln (Abs 94 Z 3) -/
+/-! ## Lehramt Sekundarstufe (Allgemeinbildung), Studienbeginn vor BGBl. I Nr. 50/2024 (Abs 97 bis 101) -/
 
-/-- § 143 Abs 94 Z 3: Durften die Lehramtsstudien der Sekundarstufe (Allgemeinbildung) die Regeln vor BGBl. I Nr. 50/2024
-    weiter anwenden? Bis spätestens 30. September 2026 (Befugnis). Danach nein. Vor dem 1. Oktober 2024 (Inkrafttreten der neuen Regeln,
-    Abs 94 Z 2) `offen`; der genaue Umfang der alten Regeln ist nicht Gegenstand.
-    * @key 20002128/p143/abs94/z3 -/
-def alteLehramtsregelnWeiterAnwendbar (lehramtSekundarstufe : Bool) (tag : Datum) : Wertung :=
-  if !lehramtSekundarstufe || tag.lt ⟨2024, 10, 1⟩ then .offen else if tag.le ⟨2026, 9, 30⟩ then .ja else .nein
+/-- Wie weit das Lehramtsstudium beim Übergang ist. -/
+inductive LehramtStand where
+  /-- Bachelor nach altem Recht begonnen, noch nicht beendet. -/
+  | bachelorBegonnen
+  /-- Bachelor beendet (innerhalb der Frist oder schon vorher), Master noch nicht begonnen. -/
+  | bachelorBeendetMasterNichtBegonnen
+  /-- Master nach altem Recht begonnen; `nachBeendetemBachelor`, wenn davor ein Lehramtsbachelor beendet wurde. -/
+  | masterBegonnen (nachBeendetemBachelor : Bool)
+  /-- Studium erst nach der Novelle begonnen. -/
+  | spaeterBegonnen
+
+/-- Nach welchem Recht weiterstudiert wird. -/
+inductive LehramtRecht where
+  /-- Wahl zwischen alter und neuer Rechtslage. -/
+  | wahlrecht
+  | neuesRecht
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 143 Abs 97 bis 99: Nach welchem Recht wird weiterstudiert, ab der Änderung oder Neuerlassung des Curriculums? Wer
+    Bachelor oder Master nach altem Recht begonnen hat, darf innerhalb der Frist des Curriculums nach altem Recht fortsetzen
+    oder wechseln (Abs 97). Wird das Studium nicht in der Frist beendet, gilt das neue Recht (Abs 99 Satz 2); eine zu kurze
+    Frist (unter Studiendauer plus zwei Semestern, bei schon erreichter Studiendauer unter zwei Semestern, Abs 99 Satz 1) lässt
+    das offen. Ist der Bachelor beendet und der Master noch nicht begonnen, gilt für den Master das neue Recht (Abs 98 Satz 1).
+    Wer den Bachelor beendet und den Master schon nach altem Recht begonnen hat, fällt nach dem Wortlaut unter Abs 97 und Abs
+    98 zugleich: `offen`.
+    * @key 20002128/p143/abs97/satz1
+    * @key 20002128/p143/abs97/z1
+    * @key 20002128/p143/abs97/z2
+    * @key 20002128/p143/abs98/satz1
+    * @key 20002128/p143/abs99/satz1
+    * @key 20002128/p143/abs99/satz2 -/
+def lehramtRechtslage (stand : LehramtStand) (innerhalbFrist studiendauerErreicht : Bool)
+    (gewaehrteSemester studiendauerSemester : Nat) : LehramtRecht :=
+  let nachFrist : LehramtRecht :=
+    if UG.Studienformen.auslauffristUebergang true studiendauerErreicht gewaehrteSemester studiendauerSemester == .nein
+    then .offen else .neuesRecht
+  match stand with
+  | .spaeterBegonnen => .offen
+  | .bachelorBeendetMasterNichtBegonnen => .neuesRecht
+  | .bachelorBegonnen => if innerhalbFrist then .wahlrecht else nachFrist
+  | .masterBegonnen bachelorBeendet =>
+      if innerhalbFrist then (if bachelorBeendet then .offen else .wahlrecht) else nachFrist
+
+/-- § 143 Abs 101: Darf ein vor dem Studienjahr 2024/25 (1. Oktober 2024) begonnenes Erweiterungsstudium nach § 54c noch
+    abgeschlossen werden? Innerhalb der vom Rektorat festgelegten Frist ja. Danach oder bei späterem Beginn sagt der Satz
+    nichts.
+    * @key 20002128/p143/abs101/satz1 -/
+def altesErweiterungsstudiumAbschliessbar (begonnen : Datum) (innerhalbFrist : Bool) : Wertung :=
+  if begonnen.lt ⟨2024, 10, 1⟩ && innerhalbFrist then .ja else .offen
 
 /-- **Alte Lehrgänge und Masterstudien.** -/
 theorem uni_uebergangsfristen_lehrgang :
-    zulassungZuAltemLehrgang false ⟨2027, 12, 31⟩ ⟨2023, 9, 30⟩ = .offen ∧
-    zulassungZuAltemLehrgang false ⟨2027, 12, 31⟩ ⟨2023, 10, 1⟩ = .nein ∧
-    zulassungZuAltemLehrgang true ⟨2027, 12, 31⟩ ⟨2027, 12, 31⟩ = .ja ∧
-    zulassungZuAltemLehrgang true ⟨2027, 12, 31⟩ ⟨2028, 1, 1⟩ = .nein ∧
+    einrichtungAlterLehrgang ⟨2023, 9, 30⟩ = .offen ∧ einrichtungAlterLehrgang ⟨2023, 10, 1⟩ = .nein ∧
+    zulassungZuAltemLehrgang .abs88 false ⟨2027, 12, 31⟩ ⟨2023, 9, 30⟩ = .offen ∧
+    zulassungZuAltemLehrgang .abs88 false ⟨2027, 12, 31⟩ ⟨2023, 10, 1⟩ = .nein ∧
+    zulassungZuAltemLehrgang .abs88 true ⟨2027, 12, 31⟩ ⟨2027, 12, 31⟩ = .offen ∧
+    zulassungZuAltemLehrgang .abs88 true ⟨2027, 12, 31⟩ ⟨2028, 1, 1⟩ = .nein ∧
+    zulassungZuAltemLehrgang .abs96 false ⟨2027, 12, 31⟩ ⟨2024, 9, 30⟩ = .offen ∧
+    zulassungZuAltemLehrgang .abs96 false ⟨2027, 12, 31⟩ ⟨2024, 10, 1⟩ = .nein ∧
+    zulassungZuAltemLehrgang .abs96 true ⟨2027, 12, 31⟩ ⟨2025, 1, 1⟩ = .nein ∧
     abschlussRechtzeitig .abs88 ⟨2023, 9, 30⟩ 12 none ⟨2026, 9, 30⟩ = .ja ∧
     abschlussRechtzeitig .abs88 ⟨2023, 9, 30⟩ 12 none ⟨2026, 10, 1⟩ = .offen ∧
     abschlussRechtzeitig .abs88 ⟨2023, 9, 30⟩ 12 none ⟨2026, 10, 2⟩ = .nein ∧
@@ -536,7 +605,7 @@ theorem uni_uebergangsfristen_lehrgang :
     abschlussEinFachMaster ⟨2029, 9, 30⟩ 24 ⟨2033, 10, 2⟩ = .nein ∧ abschlussEinFachMaster ⟨2029, 10, 1⟩ 24 ⟨2033, 1, 1⟩ = .offen ∧
     abschlussEinFachMaster ⟨2029, 9, 1⟩ 24 ⟨2029, 8, 31⟩ = .offen := by decide +kernel
 
-/-- **Studienplätze nach Abs 92 und alte Lehramtsregeln.** -/
+/-- **Studienplätze nach Abs 92.** -/
 theorem uni_uebergangsfristen_studienplaetze :
     studienplaetzeAbs92 ⟨2027, 12, 31⟩ .wienBildendeKunst = some 300 ∧
     studienplaetzeAbs92 ⟨2027, 12, 31⟩ .wienMusikDarstellendeKunst = some 590 ∧
@@ -545,13 +614,32 @@ theorem uni_uebergangsfristen_studienplaetze :
     studienplaetzeAbs92 ⟨2027, 1, 1⟩ .wienSoziologie = some 830 ∧ studienplaetzeAbs92 ⟨2027, 1, 1⟩ .wienChemie = some 250 ∧
     studienplaetzeAbs92 ⟨2027, 1, 1⟩ .grazUmweltschutz = some 380 ∧ studienplaetzeAbs92 ⟨2027, 1, 1⟩ .bokuNaturraeume = some 280 ∧
     studienplaetzeAbs92 ⟨2027, 1, 1⟩ .linzBerufsbildendeFaecher = some 170 ∧
-    studienplaetzeAbs92 ⟨2028, 1, 1⟩ .wienChemie = none ∧ studienplaetzeAbs92 ⟨2021, 12, 31⟩ .wienChemie = none ∧
-    studienplaetzeAbs92 ⟨2022, 1, 1⟩ .wienChemie = some 250 ∧
-    festlegungWirktAbStudienjahr 2027 ⟨2027, 4, 30⟩ = .ja ∧ festlegungWirktAbStudienjahr 2027 ⟨2027, 5, 1⟩ = .nein ∧
-    festlegungWirktAbStudienjahr 2028 ⟨2028, 4, 1⟩ = .offen ∧
-    festlegungWirktAbStudienjahr 2022 ⟨2022, 4, 30⟩ = .ja ∧ festlegungWirktAbStudienjahr 2021 ⟨2021, 4, 30⟩ = .offen ∧
-    alteLehramtsregelnWeiterAnwendbar true ⟨2026, 9, 30⟩ = .ja ∧ alteLehramtsregelnWeiterAnwendbar true ⟨2026, 10, 1⟩ = .nein ∧
-    alteLehramtsregelnWeiterAnwendbar false ⟨2026, 1, 1⟩ = .offen ∧
-    alteLehramtsregelnWeiterAnwendbar true ⟨2024, 10, 1⟩ = .ja ∧ alteLehramtsregelnWeiterAnwendbar true ⟨2024, 9, 30⟩ = .offen := by decide +kernel
+    studienplaetzeAbs92 ⟨2028, 1, 1⟩ .wienChemie = none ∧ studienplaetzeAbs92 ⟨2021, 9, 9⟩ .wienChemie = none ∧
+    studienplaetzeAbs92 ⟨2021, 9, 10⟩ .wienChemie = some 250 ∧
+    festlegungWirktAbStudienjahr 2027 true true ⟨2027, 4, 30⟩ = .ja ∧
+    festlegungWirktAbStudienjahr 2027 false true ⟨2027, 4, 30⟩ = .offen ∧
+    festlegungWirktAbStudienjahr 2027 true false ⟨2027, 4, 30⟩ = .offen ∧
+    festlegungWirktAbStudienjahr 2027 false false ⟨2027, 5, 1⟩ = .nein ∧
+    festlegungWirktAbStudienjahr 2028 true true ⟨2028, 4, 1⟩ = .offen ∧
+    festlegungWirktAbStudienjahr 2022 true true ⟨2022, 4, 30⟩ = .ja ∧
+    festlegungWirktAbStudienjahr 2021 true true ⟨2021, 4, 30⟩ = .offen ∧
+    festlegungWirktAbStudienjahr 2027 true true ⟨2027, 5, 1⟩ = .nein ∧
+    festlegungWirktAbStudienjahr 2023 true true ⟨2023, 5, 2⟩ = .offen := by decide +kernel
+
+/-- **Lehramt: welches Recht gilt, und alte Erweiterungsstudien.** -/
+theorem uni_uebergangsfristen_lehramt :
+    lehramtRechtslage .bachelorBegonnen true false 10 8 = .wahlrecht ∧
+    lehramtRechtslage .bachelorBegonnen false false 10 8 = .neuesRecht ∧
+    lehramtRechtslage .bachelorBegonnen false false 9 8 = .offen ∧
+    lehramtRechtslage .bachelorBegonnen false true 2 8 = .neuesRecht ∧
+    lehramtRechtslage .bachelorBegonnen false true 1 8 = .offen ∧
+    lehramtRechtslage .bachelorBeendetMasterNichtBegonnen true false 10 8 = .neuesRecht ∧
+    lehramtRechtslage (.masterBegonnen true) true false 6 4 = .offen ∧
+    lehramtRechtslage (.masterBegonnen false) true false 6 4 = .wahlrecht ∧
+    lehramtRechtslage (.masterBegonnen true) false false 6 4 = .neuesRecht ∧
+    lehramtRechtslage .spaeterBegonnen true false 10 8 = .offen ∧
+    altesErweiterungsstudiumAbschliessbar ⟨2024, 9, 30⟩ true = .ja ∧
+    altesErweiterungsstudiumAbschliessbar ⟨2024, 10, 1⟩ true = .offen ∧
+    altesErweiterungsstudiumAbschliessbar ⟨2023, 3, 1⟩ false = .offen := by decide +kernel
 
 end AustrianLawLean.UG.Uebergangsfristen

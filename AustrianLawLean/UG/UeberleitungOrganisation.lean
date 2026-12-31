@@ -198,7 +198,8 @@ Abgefragt am 31. Dezember 2026 zu §§ 120 bis 123 bei Justiz, VwGH und VfGH, zu
 * @nicht-modelliert 20002128/p122/abs4/z5: Aufgabe: Nachwuchs.
 * @nicht-modelliert 20002128/p122/abs4/z6: Aufgabe: Verwaltung.
 * @nicht-modelliert 20002128/p122/abs4/z7: Aufgabe: Evaluierung.
-* @nicht-modelliert 20002128/p123/t1: Vor 2004 konstituierte Kommissionen führen ihr Verfahren nach altem Recht zu Ende; solche Verfahren sind abgeschlossen (VwGH 2006/10/0004).
+* @nicht-modelliert 20002128/p123/t1: Vor 2004 konstituierte Kommissionen, die schon tätig waren, führen ihr Verfahren in alter
+  Zusammensetzung nach altem Recht; ob noch eines offen ist, ist nicht geprüft.
 * @nicht-modelliert 20002128/p123b/abs1: Stellenwidmungen im Entwicklungsplan (Organisation).
 
 Keine Rechtsauskunft. Siehe README.
@@ -330,14 +331,18 @@ def leitungBetraubar (dozentNachAbs3 einheitMitForschungOderLehre : Bool) (vorsc
 
 /-! ## § 123a und § 123b: eine neu errichtete Medizinische Fakultät -/
 
-/-- § 123a Satz 1: Sind die nach § 29 Abs 9 betrauten Bediensteten der Krankenanstalt in den ersten drei Jahren ab der
-    Einrichtung den Universitätsangehörigen nach § 94 Abs 2 Z 2 gleichgestellt? Nur, wenn sie in einem Durchrechnungszeitraum
-    von 26 Wochen mindestens 30 vH der Normalarbeitszeit mit Lehre und Forschung betraut sind: darunter `nein`, darüber
-    entscheidet § 29 Abs 9 (`offen`, die Bedingung ist nur notwendig). Außerhalb der drei Jahre sagt der Satz nichts.
+/-- § 123a Satz 1 mit § 29 Abs 9 Satz 7: Sind die Bediensteten des Trägers der Krankenanstalt in den ersten drei Jahren ab der
+    Einrichtung der Fakultät den Universitätsangehörigen nach § 94 Abs 2 Z 2 gleichgestellt? Wer von der Rektorin oder dem
+    Rektor konkret mit wissenschaftlichen Aufgaben betraut ist (§ 29 Abs 9 Satz 7) und in einem Durchrechnungszeitraum von 26
+    Wochen mindestens 30 vH der Normalarbeitszeit mit Lehre und Forschung betraut ist, ja. Unter 30 vH nein; das Rektorat kann
+    die Eigenschaft ausnahmsweise zuerkennen (Satz 2, `angehoerigkeitZuerkennbar`). Ohne diese Betrauung und außerhalb der drei
+    Jahre `offen`.
     * @key 20002128/p123a/t1/satz1 -/
-def gleichstellungSpitalsbedienstete (einrichtung tag : Datum) (anteilZehntelProzent : Nat) : Wertung :=
+def gleichstellungSpitalsbedienstete (einrichtung tag : Datum) (mitWissenschaftlichenAufgabenBetraut : Bool)
+    (anteilZehntelProzent : Nat) : Wertung :=
   if tag.lt einrichtung || rechtzeitigMitOderOhneVerschiebung (einrichtung.plusJahre 3).vortag tag != .ja then .offen
-  else if anteilZehntelProzent < 300 then .nein else .offen
+  else if anteilZehntelProzent < 300 then .nein
+  else if mitWissenschaftlichenAufgabenBetraut then .ja else .offen
 
 /-- § 123a Satz 2: Kann das Rektorat die Angehörigeneigenschaft zuerkennen? Ja (Befugnis), in den ersten drei Jahren auf
     Antrag eines betrauten Bediensteten, in einem Ausnahmefall und wenn es im universitären Interesse liegt. Ohne Antrag
@@ -351,34 +356,38 @@ def angehoerigkeitZuerkennbar (antrag betraut inDenErstenDreiJahren : Bool) (aus
     Fachbereich für die Widmung gibt: Vorschläge zweier Professorinnen oder Professoren des Fachs aus mindestens zwei anderen
     Universitäten, mindestens drei externe Gutachterinnen oder Gutachter, und in der Berufungskommission solche des Fachs aus
     mindestens zwei anderen Universitäten. Das Ergebnis sagt nur, ob diese zusätzlichen Schritte vorliegen, nicht ob die
-    Berufung sonst gültig ist. Besteht ein Fachbereich, gelten die Abs 2 bis 4 nicht mehr (`none`).
+    Berufung sonst gültig ist. Die Sätze gelten nur für die neu errichtete Medizinische Fakultät; für andere und bei
+    bestehendem Fachbereich `none`.
     * @key 20002128/p123b/abs2/satz1
     * @key 20002128/p123b/abs2/satz2
     * @key 20002128/p123b/abs3
     * @key 20002128/p123b/abs5 -/
-def zusatzschritteErfuellt (fachbereichBesteht : Bool) (vorschlagendeAnzahl vorschlagendeUnis externeGutachter kommissionUnis : Nat) :
-    Option Bool :=
-  if fachbereichBesteht then none
+def zusatzschritteErfuellt (neueFakultaet fachbereichBesteht : Bool)
+    (vorschlagendeAnzahl vorschlagendeUnis externeGutachter kommissionUnis : Nat) : Option Bool :=
+  if !neueFakultaet || fachbereichBesteht then none
   else some (decide (2 ≤ vorschlagendeAnzahl ∧ 2 ≤ vorschlagendeUnis ∧ 3 ≤ externeGutachter ∧ 2 ≤ kommissionUnis))
 
 /-- § 123b Abs 4: Darf die Universität dort ohne Ausschreibungs- und Berufungsverfahren nach § 99 berufen? Nur in besonders
     begründeten Ausnahmefällen (fehlt einer, `nein`). Liegt er vor, braucht die Auswahl die Anhörung mindestens zweier
     Professorinnen oder Professoren aus mindestens zwei anderen Universitäten; die Anhörung des Senats wählt diese aus. Mehr
-    Bedingungen setzen § 99 und die Berufungsregeln (`offen`). Ab dem Fachbereich gilt Abs 4 nicht mehr.
+    Bedingungen setzen § 99 und die Berufungsregeln (`offen`). Ab dem Fachbereich gilt Abs 4 nicht mehr; außerhalb der neu
+    errichteten Medizinischen Fakultät `offen`.
     * @key 20002128/p123b/abs4/satz1
     * @key 20002128/p123b/abs4/satz2
     * @key 20002128/p123b/abs4/satz3 -/
-def berufungNach99Zulaessig (fachbereichBesteht : Bool) (ausnahmefall : Wertung) (angehoerte angehoerteUnis : Nat)
-    (senatGehoert : Bool) : Wertung :=
-  if fachbereichBesteht then .offen
+def berufungNach99Zulaessig (neueFakultaet fachbereichBesteht : Bool) (ausnahmefall : Wertung)
+    (angehoerte angehoerteUnis : Nat) (senatGehoert : Bool) : Wertung :=
+  if !neueFakultaet || fachbereichBesteht then .offen
   else if ausnahmefall == .nein then .nein
   else if decide (angehoerte < 2 ∨ angehoerteUnis < 2) || !senatGehoert then .nein
   else .offen
 
 /-- § 123b Abs 6: Gelten die Zusatzschritte für die Gutachten und die Vorschläge (Abs 2 und 3) auch im Habilitationsverfahren?
-    Sinngemäß ja, solange an der Fakultät kein entsprechender Fachbereich besteht.
+    Sinngemäß ja an der neu errichteten Medizinischen Fakultät, solange an ihr kein entsprechender Fachbereich besteht; sonst
+    `offen`.
     * @key 20002128/p123b/abs6 -/
-def habilitationMitZusatzschritten (fachbereichBesteht : Bool) : Wertung := if fachbereichBesteht then .offen else .ja
+def habilitationMitZusatzschritten (neueFakultaet fachbereichBesteht : Bool) : Wertung :=
+  if !neueFakultaet || fachbereichBesteht then .offen else .ja
 
 /-- **Einordnung und Rechte.** -/
 theorem uni_uebergang_einordnung :
@@ -401,20 +410,24 @@ theorem uni_uebergang_einordnung :
 
 /-- **Neue Medizinische Fakultät.** -/
 theorem uni_uebergang_fakultaet :
-    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ 299 = .nein ∧
-    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ 300 = .offen ∧
-    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ 100 = .offen ∧
-    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 2, 28⟩ 100 = .nein ∧
-    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ 100 = .offen ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true 299 = .nein ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true 300 = .ja ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false 300 = .offen ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ true 100 = .offen ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 2, 28⟩ false 100 = .nein ∧
+    gleichstellungSpitalsbedienstete ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ true 100 = .offen ∧
     angehoerigkeitZuerkennbar true true true .ja .ja = .ja ∧ angehoerigkeitZuerkennbar false true true .ja .ja = .offen ∧
     angehoerigkeitZuerkennbar true false true .ja .ja = .offen ∧ angehoerigkeitZuerkennbar true true false .ja .ja = .offen ∧
     angehoerigkeitZuerkennbar true true true .offen .ja = .offen ∧ angehoerigkeitZuerkennbar true true true .ja .nein = .offen ∧
-    zusatzschritteErfuellt false 2 2 3 2 = some true ∧ zusatzschritteErfuellt false 1 2 3 2 = some false ∧
-    zusatzschritteErfuellt false 2 1 3 2 = some false ∧ zusatzschritteErfuellt false 2 2 2 2 = some false ∧
-    zusatzschritteErfuellt false 2 2 3 1 = some false ∧ zusatzschritteErfuellt true 2 2 3 2 = none ∧
-    berufungNach99Zulaessig false .ja 2 2 true = .offen ∧ berufungNach99Zulaessig false .nein 2 2 true = .nein ∧
-    berufungNach99Zulaessig false .ja 1 2 true = .nein ∧ berufungNach99Zulaessig false .ja 2 1 true = .nein ∧
-    berufungNach99Zulaessig false .ja 2 2 false = .nein ∧ berufungNach99Zulaessig true .nein 0 0 false = .offen ∧
-    habilitationMitZusatzschritten false = .ja ∧ habilitationMitZusatzschritten true = .offen := by decide +kernel
+    zusatzschritteErfuellt true false 2 2 3 2 = some true ∧ zusatzschritteErfuellt true false 1 2 3 2 = some false ∧
+    zusatzschritteErfuellt true false 2 1 3 2 = some false ∧ zusatzschritteErfuellt true false 2 2 2 2 = some false ∧
+    zusatzschritteErfuellt true false 2 2 3 1 = some false ∧ zusatzschritteErfuellt true true 2 2 3 2 = none ∧
+    zusatzschritteErfuellt false false 2 2 3 2 = none ∧
+    berufungNach99Zulaessig true false .ja 2 2 true = .offen ∧ berufungNach99Zulaessig true false .nein 2 2 true = .nein ∧
+    berufungNach99Zulaessig true false .ja 1 2 true = .nein ∧ berufungNach99Zulaessig true false .ja 2 1 true = .nein ∧
+    berufungNach99Zulaessig true false .ja 2 2 false = .nein ∧ berufungNach99Zulaessig true true .nein 0 0 false = .offen ∧
+    berufungNach99Zulaessig false false .nein 0 0 false = .offen ∧
+    habilitationMitZusatzschritten true false = .ja ∧ habilitationMitZusatzschritten true true = .offen ∧
+    habilitationMitZusatzschritten false false = .offen := by decide +kernel
 
 end AustrianLawLean.UG.UeberleitungOrganisation

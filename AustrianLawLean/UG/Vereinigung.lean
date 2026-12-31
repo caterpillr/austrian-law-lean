@@ -78,10 +78,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- § 140a Abs 2: Muss die rechtsnachfolgende Universität eine Medizinische Fakultät einrichten? Ja, wenn eine beteiligte
-    Medizinische Universität nicht die Rechtsnachfolgerin ist.
+    Medizinische Universität nicht die Rechtsnachfolgerin ist. Sonst sagt der Satz nichts.
     * @key 20002128/p140a/abs2 -/
-def medizinischeFakultaetEinzurichten (medUniBeteiligt medUniIstNachfolgerin : Bool) : Bool :=
-  medUniBeteiligt && !medUniIstNachfolgerin
+def medizinischeFakultaetEinzurichten (medUniBeteiligt medUniIstNachfolgerin : Bool) : Wertung :=
+  if medUniBeteiligt && !medUniIstNachfolgerin then .ja else .offen
 
 /-- § 140a Abs 3 und § 140c: Was geht beim Wirksamwerden auf die rechtsnachfolgende Universität über? -/
 inductive Position where
@@ -159,13 +159,14 @@ def lehrbefugnisGiltAlsVonNachfolgerin (vonBeteiligterVerliehen : Bool) (wirksam
 def neuwahlRechtzeitig (wirksam wahl : Datum) : Wertung :=
   if wahl.lt wirksam then .offen else rechtzeitigMitOderOhneVerschiebung (wirksam.plusJahre 1) wahl
 
-/-- § 140e Abs 1 Satz 3: Bis wann dauert die Funktionsperiode der vereinigten Betriebsräte? Bis zur Konstituierung der neu
-    gewählten.
+/-- § 140e Abs 1 Satz 3: Bis wann dauert die Funktionsperiode der vereinigten Betriebsräte? Ab dem Wirksamwerden der
+    Vereinigung bis zur Konstituierung der neu gewählten. Vor dem Wirksamwerden `offen`.
     * @key 20002128/p140e/abs1/satz3 -/
-def alterBetriebsratImAmt (neuKonstituiert : Option Datum) (tag : Datum) : Wertung :=
-  match neuKonstituiert with
-  | none => .ja
-  | some k => if tag.lt k then .ja else .nein
+def alterBetriebsratImAmt (wirksam : Datum) (neuKonstituiert : Option Datum) (tag : Datum) : Wertung :=
+  if tag.lt wirksam then .offen
+  else match neuKonstituiert with
+    | none => .ja
+    | some k => if tag.lt k then .ja else .nein
 
 /-- § 140e Abs 2: Für die Betriebsvereinbarungen der beteiligten Universitäten gilt § 31 Abs 7 ArbVG; die Weitergeltung
     rechnet `ArbVG.Betriebsvereinbarung97` für die Aufnahme in einen anderen Betrieb.
@@ -205,8 +206,8 @@ def vertragErloschen (zivilrechtlich zwischenNachfolgerinUndBeteiligter : Bool) 
 
 /-- **Personal, Positionen und Abgaben.** -/
 theorem uni_vereinigung_personal :
-    medizinischeFakultaetEinzurichten true false = true ∧ medizinischeFakultaetEinzurichten true true = false ∧
-    medizinischeFakultaetEinzurichten false false = false ∧ gehtUeber .leistungsvereinbarung true = .ja ∧
+    medizinischeFakultaetEinzurichten true false = .ja ∧ medizinischeFakultaetEinzurichten true true = .offen ∧
+    medizinischeFakultaetEinzurichten false false = .offen ∧ gehtUeber .leistungsvereinbarung true = .ja ∧
     gehtUeber .mietrecht true = .ja ∧ gehtUeber .pachtOderLeihvertrag true = .ja ∧ gehtUeber .anderes true = .offen ∧
     gehtUeber .mietrecht false = .offen ∧ rechtsfolgen12a46a true = .nein ∧ rechtsfolgen12a46a false = .offen ∧
     beamtenUeberleitung true true false = .ja ∧ beamtenUeberleitung true true true = .offen ∧
@@ -229,8 +230,11 @@ theorem uni_vereinigung_fristen :
     vorlaeufigeGelten ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ true = .offen ∧
     neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧ neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 6⟩ = .nein ∧
     neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen ∧
-    alterBetriebsratImAmt none ⟨2028, 1, 1⟩ = .ja ∧ alterBetriebsratImAmt (some ⟨2028, 1, 10⟩) ⟨2028, 1, 9⟩ = .ja ∧
-    alterBetriebsratImAmt (some ⟨2028, 1, 10⟩) ⟨2028, 1, 10⟩ = .nein ∧
+    alterBetriebsratImAmt ⟨2027, 3, 1⟩ none ⟨2028, 1, 1⟩ = .ja ∧
+    alterBetriebsratImAmt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) ⟨2028, 1, 9⟩ = .ja ∧
+    alterBetriebsratImAmt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) ⟨2028, 1, 10⟩ = .nein ∧
+    alterBetriebsratImAmt ⟨2027, 3, 1⟩ none ⟨2027, 3, 1⟩ = .ja ∧
+    alterBetriebsratImAmt ⟨2027, 3, 1⟩ none ⟨2027, 2, 28⟩ = .offen ∧
     lehrbefugnisGiltAlsVonNachfolgerin true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
     lehrbefugnisGiltAlsVonNachfolgerin true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
     lehrbefugnisGiltAlsVonNachfolgerin false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen ∧

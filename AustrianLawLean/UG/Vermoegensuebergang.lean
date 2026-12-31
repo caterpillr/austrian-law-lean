@@ -50,7 +50,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** §§ 136 bis 140 regeln den einmaligen Übergang beim vollen Wirksamwerden des Gesetzes am 1. Jänner 2004. Er ist vollzogen; gerechnet ist nur, was bis heute sagt, wem die beweglichen Sachen des Bundes gehören.
+**Geltung:** §§ 136 bis 140 regeln den einmaligen Übergang beim vollen Wirksamwerden des Gesetzes am 1. Jänner 2004. Er ist vollzogen; gerechnet ist nur, an wen die beweglichen Sachen des Bundes damals übergingen.
 
 ## Rechtsprechung
 
@@ -97,7 +97,7 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 136 bis 140: kein
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 139 UG: Eigentum an den beweglichen Sachen des Bundes seit 2004 samt Ausnahmen für Bibliotheken, Leihgaben und Akademiesammlungen | `uni_vermoegen_mobilien`
+-- Modultabelle: § 139 UG: Übergang der beweglichen Sachen des Bundes 2004 samt Ausnahmen für Bibliotheken, Leihgaben und Akademiesammlungen | `uni_vermoegen_mobilien`
 
 set_option autoImplicit false
 
@@ -106,7 +106,7 @@ namespace AustrianLawLean.UG.Vermoegensuebergang
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Wem gehört die Sache? -/
+/-- Wem die Sache mit dem Übergang gehörte. -/
 inductive Eigentuemer where
   | universitaet
   | bund
@@ -123,22 +123,23 @@ structure Mobilie where
   /-- Gehört zu den Sammlungen der Gemäldegalerie oder des Kupferstichkabinetts der Akademie der bildenden Künste Wien. -/
   akademieSammlung : Bool
 
-/-- § 139 Abs 1 bis 5: Die überlassenen beweglichen Sachen gehören seit 1. Jänner 2004 der nutzenden Universität (samt
-    Rechten, Forderungen und Schulden). Beim Bund bleiben geschlossene Bibliotheksbestände und vorübergehende Leihgaben
-    (Abs 4); bei den Sammlungen der Akademie ändert sich das Eigentum nicht (Abs 5).
+/-- § 139 Abs 1 bis 5: An wen ging am 1. Jänner 2004 das Eigentum an den überlassenen beweglichen Sachen des Bundes (samt
+    Rechten, Forderungen und Schulden)? An die nutzende Universität, außer bei geschlossenen Bibliotheksbeständen und
+    vorübergehenden Leihgaben (Abs 4). Bei den Sammlungen der Akademie ändert sich nichts (Abs 5); dass sie dem Bund
+    gehören, folgt nur aus der Vorgabe, dass es Sachen des Bundes waren. Spätere Veräußerungen sind nicht erfasst.
     * @key 20002128/p139/abs1/satz1
     * @key 20002128/p139/abs2/satz1
     * @key 20002128/p139/abs3/satz1
     * @key 20002128/p139/abs4/satz1
     * @key 20002128/p139/abs4/satz2
     * @key 20002128/p139/abs5 -/
-def eigentumSeit2004 (m : Mobilie) : Eigentuemer :=
+def eigentumsuebergang2004 (m : Mobilie) : Eigentuemer :=
   if m.akademieSammlung || m.geschlossenerBibliotheksbestand || m.nurLeihweise then .bund else .universitaet
 
 /-- **Mobilien.** -/
 theorem uni_vermoegen_mobilien :
-    eigentumSeit2004 ⟨false, false, false⟩ = .universitaet ∧ eigentumSeit2004 ⟨true, false, false⟩ = .bund ∧
-    eigentumSeit2004 ⟨false, true, false⟩ = .bund ∧ eigentumSeit2004 ⟨false, false, true⟩ = .bund ∧
-    eigentumSeit2004 ⟨true, true, true⟩ = .bund := by decide
+    eigentumsuebergang2004 ⟨false, false, false⟩ = .universitaet ∧ eigentumsuebergang2004 ⟨true, false, false⟩ = .bund ∧
+    eigentumsuebergang2004 ⟨false, true, false⟩ = .bund ∧ eigentumsuebergang2004 ⟨false, false, true⟩ = .bund ∧
+    eigentumsuebergang2004 ⟨true, true, true⟩ = .bund := by decide
 
 end AustrianLawLean.UG.Vermoegensuebergang

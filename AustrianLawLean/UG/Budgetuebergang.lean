@@ -6,6 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, Universitätsgesetz 2002 (Gesetzesnummer `20002128`). § 141 (`NOR40232397`), § 141b (`NOR40227884`), § 141c (`NOR40200484`), § 142 (`NOR40034036`), § 144 (`NOR40269701`).
 
+Außerdem gelesen: Bildungsdokumentationsgesetz 2020 (Gesetzesnummer `20011451`) § 18 (`NOR40269781`).
+
 Zitate:
 * **§ 141 UG:**
   * § 141 Abs 1 Satz 1: „Die Auswirkungen der Budgetierung der Universitäten aufgrund der §§ 12, 12a, und 13 in der Fassung des Bundesgesetzes BGBl. I Nr. 8/2018 sind ab der Leistungsvereinbarungsperiode 2019 bis 2021 durch die Bundesministerin oder den Bundesminister in Zusammenarbeit mit der Bundesministerin oder dem Bundesminister für Finanzen begleitend zu evaluieren.“
@@ -111,11 +113,20 @@ inductive Zweck where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 141 Abs 2: Darf die Universität in einem Aufnahme- oder Auswahlverfahren personenbezogene Daten nach § 18 Abs 6
-    BilDokG 2020 erfassen und verarbeiten? Ja, anonymisiert und aggregiert für Statistik und Evaluierung. Für andere Zwecke,
-    andere Daten oder nicht anonymisiert erlaubt der Satz nichts; andere Rechtsgründe bleiben möglich (`offen`).
+/-- § 141 Abs 2: Darf die Universität in einem Aufnahme- oder Auswahlverfahren personenbezogene Daten nach § 18 Abs 6 BilDokG
+    2020 erfassen (Sozialversicherungsnummer oder Ersatzkennzeichen, Geschlecht, Geburtsdatum, Herkunft, Staatsangehörigkeit,
+    Auslandsaufenthalte, Herkunft und Bildungslaufbahn der Eltern, private E-Mail-Adresse und weitere dort genannte)? Ja. Für
+    andere Daten und außerhalb solcher Verfahren erlaubt der Satz nichts; andere Rechtsgründe bleiben möglich (`offen`).
     * @key 20002128/p141/abs2 -/
-def datenNachAbs2 (aufnahmeOderAuswahlverfahren datenNach18Abs6 anonymisiertUndAggregiert : Bool) (z : Zweck) : Wertung :=
+def erfassenNachAbs2 (aufnahmeOderAuswahlverfahren datenNach18Abs6 : Bool) : Wertung :=
+  if aufnahmeOderAuswahlverfahren && datenNach18Abs6 then .ja else .offen
+
+/-- § 141 Abs 2: Darf sie die so erfassten Daten weiterverarbeiten? Ja, anonymisiert und aggregiert für Statistik und
+    Evaluierung. Für andere Zwecke oder nicht anonymisiert erlaubt der Satz nichts; andere Rechtsgründe bleiben möglich
+    (`offen`).
+    * @key 20002128/p141/abs2 -/
+def verarbeitenNachAbs2 (aufnahmeOderAuswahlverfahren datenNach18Abs6 anonymisiertUndAggregiert : Bool) (z : Zweck) :
+    Wertung :=
   if aufnahmeOderAuswahlverfahren && datenNach18Abs6 && anonymisiertUndAggregiert && z != .anderer then .ja else .offen
 
 /-- Wonach die Medizinische Fakultät in Linz budgetiert und finanziert wird. -/
@@ -136,9 +147,10 @@ def medFakultaetLinz (tag : Datum) : Option LinzFinanzierung :=
 
 /-- **Daten und Finanzierung.** -/
 theorem uni_budgetuebergang_daten_linz :
-    datenNachAbs2 true true true .statistik = .ja ∧ datenNachAbs2 true true true .evaluierung = .ja ∧
-    datenNachAbs2 true true true .anderer = .offen ∧ datenNachAbs2 true true false .statistik = .offen ∧
-    datenNachAbs2 true false true .statistik = .offen ∧ datenNachAbs2 false true true .statistik = .offen ∧
+    erfassenNachAbs2 true true = .ja ∧ erfassenNachAbs2 true false = .offen ∧ erfassenNachAbs2 false true = .offen ∧
+    verarbeitenNachAbs2 true true true .statistik = .ja ∧ verarbeitenNachAbs2 true true true .evaluierung = .ja ∧
+    verarbeitenNachAbs2 true true true .anderer = .offen ∧ verarbeitenNachAbs2 true true false .statistik = .offen ∧
+    verarbeitenNachAbs2 true false true .statistik = .offen ∧ verarbeitenNachAbs2 false true true .statistik = .offen ∧
     medFakultaetLinz ⟨2028, 12, 31⟩ = some .vereinbarung15a ∧ medFakultaetLinz ⟨2029, 1, 1⟩ = some .paragraphen12Bis13 ∧
     medFakultaetLinz ⟨2019, 1, 1⟩ = some .vereinbarung15a ∧ medFakultaetLinz ⟨2018, 12, 31⟩ = none := by decide
 

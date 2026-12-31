@@ -181,6 +181,19 @@
         "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean"
       ],
       "notiz": "Abs 1 bis 3: Kaufkraftausgleichszulage, monatliche Hundertsätze durch Verordnung; Fassung 2007: NOR40088993"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40274314",
+      "hash": "sha256:dd1f3f6aa55606529c397c3bcd90c49f8d2fb1cd34e8ea0dc8917bfc80f19232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Personalueberleitung.lean"
+      ]
     }
   ],
   "judikatur": [

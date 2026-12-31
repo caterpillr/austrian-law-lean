@@ -5,6 +5,8 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, Universitätsgesetz 2002 (Gesetzesnummer `20002128`). § 125 (`NOR40204840`), § 126 (`NOR40232395`), § 127 (`NOR40034021`), § 128 (`NOR40110384`), § 129 (`NOR40034023`), § 130 (`NOR40034024`), § 131 (`NOR40034025`), § 132 (`NOR40034026`), § 133 (`NOR40034027`), § 134 (`NOR40034028`).
 
+Außerdem gelesen: Gehaltsgesetz 1956 (Gesetzesnummer `10008163`) § 22 (`NOR40274314`).
+
 Zitate:
 * **§ 125 UG:**
   * § 125 Abs 1 Satz 1: „Für den Bereich jeder Universität wird ein … Amt der Universität ... … eingerichtet, das in seiner Bezeichnung den Namen der betreffenden Universität zu führen hat.“
@@ -106,7 +108,7 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 125 bis 134 (Just
 * § 126 Abs 4, OGH **RS0131987** (`ECLI:AT:OGH0002:2018:RS0131987`, 9ObA147/17h): »§ 126 Abs 4 UG 2002 ist dahin zu verstehen, dass nur jene Bestimmungen des VBG in der jeweils geltenden Fassung zum „Inhalt des Arbeitsvertrags“ erklärt werden, die auch Inhalt eines Individualvertrags sein können.«
 * § 126 Abs 4, OGH **RS0127184** (`ECLI:AT:OGH0002:2011:RS0127184`, 8ObA68/10y): »Ein gemäß § 175a Abs 1 BDG iVm § 491 VBG auf die Universität übergeleitetes befristetes Arbeitsverhältnis wird gemäß § 126 Abs 4 UG unverändert von der Universität fortgesetzt und endet mit dem ursprünglich vereinbarten Endtermin.«
 * § 128, OGH **RS0122698** (`ECLI:AT:OGH0002:2007:RS0122698`, 8ObA3/07k): »§ 128 UG 2002 ist teleologisch zu reduzieren und nur auf jene Arbeitnehmer anzuwenden, deren Rechtsverhältnisse auch vor dem 1.1.2004 dem VBG zu unterstellen gewesen wären.«
-* § 125 Abs 12, VfGH 14. 6. 2017, G279/2016 (`ECLI:AT:VFGH:2017:G279.2016`): Antrag einer Universität auf Aufhebung zurückgewiesen. § 125 Abs 14, VfGH 29. 6. 2011, G70/10 (`ECLI:AT:VFGH:2011:G70.2010`): Individualantrag zurückgewiesen. In beiden Fällen keine Sachentscheidung.
+* § 125 Abs 12, VfGH 14. 6. 2017, G279/2016 (`ECLI:AT:VFGH:2017:G279.2016`): Antrag einer Universität auf Aufhebung zurückgewiesen. Die Entscheidung erging vor BGBl. I Nr. 52/2018, mit dem § 125 Abs 12 neu gefasst wurde (§ 143 Abs 57); heute sagt Satz 8, dass die Universität bestimmte Überweisungsbeträge leistet. Die Entscheidung beschreibt darum nicht die heutige Lage. § 125 Abs 14, VfGH 29. 6. 2011, G70/10 (`ECLI:AT:VFGH:2011:G70.2010`): Individualantrag zurückgewiesen. In beiden Fällen keine Sachentscheidung.
 
 ## Spannungen
 
@@ -125,7 +127,15 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 125 bis 134 (Just
 * @nicht-modelliert 20002128/p125/abs3: Fortdauer einer Dienstzuteilung bei Bedarf, ohne Maß.
 * @nicht-modelliert 20002128/p125/abs4: Zuordnung an die Medizinischen Universitäten, mit dem Stichtag vollzogen; die Zuweisung selbst rechnet `zugewiesen`.
 * @nicht-modelliert 20002128/p125/abs5: Zuordnung aus Interuniversitären Einrichtungen, vollzogen.
+* @nicht-modelliert 20002128/p125/abs10/satz1: Beim Übertritt nach Abs 8 oder 9 zählt die Bundesdienstzeit für die zeitabhängigen
+  Ansprüche; keine weitere Voraussetzung, eine Funktion gäbe nur die Eingabe zurück.
+* @nicht-modelliert 20002128/p125/abs10/satz2: Übergang der bis zum Austritt entstandenen Forderungen des Bundes beim Begründen
+  des Arbeitsverhältnisses nach Abs 8 oder 9, ohne weitere Voraussetzung.
+* @nicht-modelliert 20002128/p125/abs11/satz1: Beim Übertritt gebührt keine Abfertigung nach § 26 oder § 54 Gehaltsgesetz 1956;
+  ohne weitere Voraussetzung.
 * @nicht-modelliert 20002128/p125/abs12/satz1: Ersatzpflicht der Universität gegenüber dem Bund, ohne Voraussetzung.
+* @nicht-modelliert 20002128/p125/abs12/satz2: Ausgangswert von 31,8 vH; er hat sich mit § 22 Gehaltsgesetz 1956 geändert
+  (Satz 5), darum ist der Prozentsatz in `deckungsbeitragCent` Eingabe.
 * @nicht-modelliert 20002128/p125/abs12/satz3: Begriffsbestimmung der Aktivbezüge.
 * @nicht-modelliert 20002128/p125/abs12/satz6: Überweisungspflicht zwischen Universität und Bund.
 * @nicht-modelliert 20002128/p125/abs12/satz7: Fälligkeit am 10. des Monats zwischen Universität und Bund.
@@ -142,7 +152,8 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 125 bis 134 (Just
 * @nicht-modelliert 20002128/p127/t1/satz2: Eintritt in die Ausbildungsverpflichtung, mit den Lehrverhältnissen beendet.
 * @nicht-modelliert 20002128/p128/t1/satz1: Vertragsbedienstetengesetz als Vertragsinhalt für Neuaufnahmen nur bis zum Kollektivvertrag, der längst gilt (zur Auslegung RS0122698).
 * @nicht-modelliert 20002128/p128/t1/satz2: Verweis auf § 108a, dort gerechnet.
-* @nicht-modelliert 20002128/p129/abs2: Übernahme der Anwartschaften durch die Universität ohne weitere Voraussetzung.
+* @nicht-modelliert 20002128/p129/abs2: Die Universität übernimmt die Anwartschaften auf Abfertigungen und
+  Jubiläumszuwendungen; das wirkt bis heute und hat keine weitere Voraussetzung.
 * @nicht-modelliert 20002128/p130/t1: Übergang von Forderungen des Bundes mit dem Stichtag, vollzogen.
 * @nicht-modelliert 20002128/p131/t1/satz3: Wahrnehmung der Dienstgeberrechte durch die Bundesministerin oder den Bundesminister (Zuständigkeit).
 * @nicht-modelliert 20002128/p132/abs1/satz1: Unveränderte Rechtsstellung der Mitarbeiter in Ausbildung; diese Ausbildungsverhältnisse sind beendet.
@@ -156,13 +167,14 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 125 bis 134 (Just
 * @nicht-modelliert 20002128/p133/abs2: Verbot seit 2004, solche Rechtsverhältnisse abzuschließen; eine Funktion gäbe nur den Tag zurück.
 * @nicht-modelliert 20002128/p133/abs3: Weiteranwendung bis zum Ablauf; abgelaufen.
 * @nicht-modelliert 20002128/p134/abs1/satz1: Überleitung der Angestellten der Teilrechtsfähigkeit, vollzogen.
-* @nicht-modelliert 20002128/p134/abs1/satz2: Fortsetzung der Rechte und Pflichten, vollzogen.
+* @nicht-modelliert 20002128/p134/abs1/satz2: Die Universität setzt die Rechte und Pflichten seit 2004 fort, für fortbestehende
+  Verhältnisse bis heute; keine weitere Voraussetzung.
 * @nicht-modelliert 20002128/p134/abs1/satz3: Befristetes Verhältnis endet mit Zeitablauf; keine Voraussetzung.
 * @nicht-modelliert 20002128/p134/abs2/satz1: Überleitung zur Medizinischen Universität, vollzogen.
-* @nicht-modelliert 20002128/p134/abs2/satz2: Fortsetzung der Rechte, vollzogen.
+* @nicht-modelliert 20002128/p134/abs2/satz2: Wie Abs 1 Satz 2, für die Medizinische Universität.
 * @nicht-modelliert 20002128/p134/abs2/satz3: Ende mit Zeitablauf, keine Voraussetzung.
 * @nicht-modelliert 20002128/p134/abs3/satz1: Überleitung aus Interuniversitären Einrichtungen, vollzogen.
-* @nicht-modelliert 20002128/p134/abs3/satz2: Fortsetzung der Rechte, vollzogen.
+* @nicht-modelliert 20002128/p134/abs3/satz2: Wie Abs 1 Satz 2, für die Nachfolgeuniversität der Interuniversitären Einrichtung.
 * @nicht-modelliert 20002128/p134/abs3/satz3: Ende mit Zeitablauf, keine Voraussetzung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -214,7 +226,8 @@ inductive Uebertrittsfall where
 
 /-- § 125 Abs 8 und 9: Besteht Anspruch auf Aufnahme in ein Arbeitsverhältnis zur Universität, wenn der Austritt aus dem
     Bundesdienst am Tag `austritt` erklärt wird? Ja, wenn er innerhalb von drei Jahren ab dem Stichtag (Abs 8) oder ab der
-    Definitivstellung (Abs 9) erklärt wird; nach der Frist nein. Für Abs 8 war die Frist Anfang 2007 vorbei.
+    Definitivstellung (Abs 9) erklärt wird; nach der Frist nein. Wer am Stichtag provisorisch war, wird erst danach definitiv;
+    eine Definitivstellung bis zum Stichtag ergibt `offen`. Für Abs 8 war die Frist Anfang 2007 vorbei.
     * @key 20002128/p125/abs8
     * @key 20002128/p125/abs9 -/
 def uebernahmeanspruch (fall : Uebertrittsfall) (austritt : Datum) : Wertung :=
@@ -222,23 +235,8 @@ def uebernahmeanspruch (fall : Uebertrittsfall) (austritt : Datum) : Wertung :=
   | .definitivAmStichtag =>
       if austritt.lt stichtag then .offen else rechtzeitigMitOderOhneVerschiebung (stichtag.plusJahre 3) austritt
   | .provisorisch d =>
-      if austritt.lt d then .offen else rechtzeitigMitOderOhneVerschiebung (d.plusJahre 3) austritt
+      if d.le stichtag || austritt.lt d then .offen else rechtzeitigMitOderOhneVerschiebung (d.plusJahre 3) austritt
   | .andere => .offen
-
-/-- § 125 Abs 10 Satz 1: Zählt die Bundesdienstzeit für die zeitabhängigen Ansprüche? Ja beim Übertritt nach Abs 8 oder 9.
-    * @key 20002128/p125/abs10/satz1 -/
-def bundesdienstzeitAngerechnet (uebertrittNachAbs8Oder9 : Bool) : Wertung := if uebertrittNachAbs8Oder9 then .ja else .offen
-
-/-- § 125 Abs 10 Satz 2: Gehen die bis zum Austritt entstandenen Forderungen des Bundes auf die Universität über? Beim
-    Begründen des Arbeitsverhältnisses nach Abs 8 oder 9 ja.
-    * @key 20002128/p125/abs10/satz2 -/
-def forderungenDesBundesUebergegangen (uebertrittNachAbs8Oder9 arbeitsverhaeltnisBegruendet : Bool) : Wertung :=
-  if uebertrittNachAbs8Oder9 && arbeitsverhaeltnisBegruendet then .ja else .offen
-
-/-- § 125 Abs 11 Satz 1: Gebührt bei Übertritt in ein Arbeitsverhältnis zur Universität eine Abfertigung nach § 26 oder § 54
-    Gehaltsgesetz 1956? Nein.
-    * @key 20002128/p125/abs11/satz1 -/
-def abfertigungNachGehaltsgesetz (uebertrittAlsBeamtin : Bool) : Wertung := if uebertrittAlsBeamtin then .nein else .offen
 
 /-- § 125 Abs 11 Satz 2: Muss eine Abfertigung nach § 26 Abs 3 Gehaltsgesetz 1956 an die Universität erstattet werden? Ja,
     wenn die Beamtin oder der Beamte nach § 21 BDG 1979 in Verbindung mit § 26 Abs 3 ausgetreten ist, die Abfertigung erhalten
@@ -249,15 +247,15 @@ def abfertigungErstatten (ausgetretenNach26Abs3 erhalten : Bool) (ende aufnahme 
   if !(ausgetretenNach26Abs3 && erhalten) then .offen
   else if aufnahme.lt ende then .offen else rechtzeitigMitOderOhneVerschiebung (ende.plusMonate 6) aufnahme
 
-/-- § 125 Abs 12 Satz 2, 4 und 5: Der Deckungsbeitrag zum Pensionsaufwand beträgt 31,8 vH des Aufwands an Aktivbezügen, die
-    einbehaltenen Pensionsbeiträge sind anzurechnen. Ändert sich der Pensionsbeitrag der Bundesbeamten, ändert sich der
-    Prozentsatz im gleichen Ausmaß; dieses Ausmaß ist hier nicht nachgeführt (`none`). Ergebnis in Cent, auf ganze Cent
-    abgerundet (Lesart, die Rundung regelt der Text nicht).
-    * @key 20002128/p125/abs12/satz2
+/-- § 125 Abs 12 Satz 4 und 5: Was schuldet die Universität als Deckungsbeitrag zum Pensionsaufwand? Der Prozentsatz der
+    Aktivbezüge, abzüglich der einbehaltenen Pensionsbeiträge. Ausgangswert ist 31,8 vH (Satz 2); Änderungen des
+    Pensionsbeitrags nach § 22 Gehaltsgesetz 1956 ändern ihn im gleichen Ausmaß (Satz 5). Der Beitrag hat sich seit 2004
+    geändert (§ 22 Abs 1a, je nach Geburtsjahr); um wie viel sich der Prozentsatz damit geändert hat, ist nicht bestimmt, er
+    ist darum Eingabe in Hundertstel Prozent (3180 = 31,8 vH). Ergebnis in Cent, auf ganze Cent abgerundet (Lesart).
     * @key 20002128/p125/abs12/satz4
     * @key 20002128/p125/abs12/satz5 -/
-def deckungsbeitragCent (pensionsbeitragUnveraendert : Bool) (aktivbezuegeCent einbehaltenCent : Nat) : Option Nat :=
-  if pensionsbeitragUnveraendert then some (aktivbezuegeCent * 318 / 1000 - einbehaltenCent) else none
+def deckungsbeitragCent (prozentsatzHundertstel aktivbezuegeCent einbehaltenCent : Nat) : Nat :=
+  aktivbezuegeCent * prozentsatzHundertstel / 10000 - einbehaltenCent
 
 /-- § 125 Abs 15 Satz 2: Wird eine Freistellung unter Beibehaltung der Bezüge gewährt, gelten nur die den fortgezahlten Bezug
     übersteigenden Leistungen aus dem Arbeitsverhältnis als Entgelt. Ergebnis in Cent.
@@ -297,18 +295,31 @@ def kuendigungNach32Abs4 (v : Vertragsbedienstete) (tag : Datum) : Wertung :=
   if v.amVortagVertraglich && stichtag.le tag && rechtzeitigMitOderOhneVerschiebung (stichtag.plusJahre 2).vortag tag == .ja
   then .nein else .offen
 
+/-- Wer den Übertritt in den Kollektivvertrag erklärt. -/
+inductive Uebertretende where
+  /-- Arbeitnehmerin oder Arbeitnehmer nach § 126 Abs 1 bis 3 (übergeleitete Vertragsbedienstete; nach Abs 3 auch, wer
+      erst nach dem Inkrafttreten einer Interuniversitären Einrichtung zugeordnet wurde). -/
+  | abs1bis3
+  /-- Vertragsassistentin oder Vertragsassistent nach Abs 6 (Dienstverhältnis nach § 52a VBG), mit dem Tag der Verlängerung
+      auf unbestimmte Zeit nach § 52b VBG, wenn sie erfolgt ist. -/
+  | abs6 (verlaengerung : Option Datum)
+  /-- Alle anderen, etwa seit 2004 neu Eingestellte. -/
+  | andere
+
 /-- § 126 Abs 5 und 7: Kann die Bereitschaft zum Übertritt in den Kollektivvertrag am Tag `erklaert` erklärt werden?
     Innerhalb von drei Jahren ab dem Wirksamwerden des Kollektivvertrags (Eingabe), bei Vertragsassistentinnen und
-    Vertragsassistenten (Abs 7, `verlaengerung` gesetzt) frühestens nach der Verlängerung auf unbestimmte Zeit. Ohne Recht
-    danach `nein`.
+    Vertragsassistenten (Abs 7) frühestens nach der Verlängerung auf unbestimmte Zeit. Ist sie nicht erfolgt, `nein`; nach
+    der Frist `nein`. Für andere Personen sagen die Sätze nichts.
     * @key 20002128/p126/abs5/satz1
     * @key 20002128/p126/abs7/satz1 -/
-def uebertrittErklaerbar (kvWirksam erklaert : Datum) (abs7 : Bool) (verlaengerung : Option Datum) : Wertung :=
+def uebertrittErklaerbar (wer : Uebertretende) (kvWirksam erklaert : Datum) : Wertung :=
   if erklaert.lt kvWirksam then .offen
-  else if abs7 && (match verlaengerung with
-      | none => true
-      | some v => erklaert.lt v) then .nein
-  else rechtzeitigMitOderOhneVerschiebung (kvWirksam.plusJahre 3) erklaert
+  else match wer with
+    | .andere => .offen
+    | .abs1bis3 => rechtzeitigMitOderOhneVerschiebung (kvWirksam.plusJahre 3) erklaert
+    | .abs6 none => .nein
+    | .abs6 (some v) =>
+        if erklaert.lt v then .nein else rechtzeitigMitOderOhneVerschiebung (kvWirksam.plusJahre 3) erklaert
 
 /-- § 126 Abs 5 Satz 2 und Abs 7 Satz 2: Ab wann wird der Arbeitsvertrag angepasst? Mit dem auf die Erklärung folgenden
     Monatsersten.
@@ -318,10 +329,16 @@ def anpassungWirksamAb (erklaerung : Datum) : Datum :=
   if erklaerung.monat == 12 then ⟨erklaerung.jahr + 1, 1, 1⟩ else ⟨erklaerung.jahr, erklaerung.monat + 1, 1⟩
 
 /-- § 126 Abs 8: Gebührt aus Anlass des Ausscheidens aus dem Bundesdienst oder des Übertritts eine Abfertigung nach § 35
-    VBG? Nein. Die frühere Dienstzeit zählt für alle zeitabhängigen Rechte (Satz 2, nicht gerechnet).
+    VBG? Nein (Satz 1).
     * @key 20002128/p126/abs8 -/
 def abfertigungNach35Vbg (ueberleitungNachAbs1bis3OderUebertrittNachAbs5oder7 : Bool) : Wertung :=
   if ueberleitungNachAbs1bis3OderUebertrittNachAbs5oder7 then .nein else .offen
+
+/-- § 126 Abs 8 Satz 2: Zählt die im Bundesdienstverhältnis zurückgelegte Dienstzeit für die zeitabhängigen Rechte? Ja, beim
+    Ausscheiden nach Abs 1 bis 3 und beim Übertritt nach Abs 5 oder 7. Für andere sagt der Satz nichts.
+    * @key 20002128/p126/abs8 -/
+def bundesdienstzeitNachAbs8 (ausgeschiedenNachAbs1bis3 uebergetretenNachAbs5oder7 : Bool) : Wertung :=
+  if ausgeschiedenNachAbs1bis3 || uebergetretenNachAbs5oder7 then .ja else .offen
 
 /-! ## Haftung des Bundes und Dienstwohnungen -/
 
@@ -357,14 +374,14 @@ theorem uni_ueberleitung_beamte :
     uebernahmeanspruch (.provisorisch ⟨2008, 3, 3⟩) ⟨2011, 3, 3⟩ = .ja ∧
     uebernahmeanspruch (.provisorisch ⟨2008, 3, 3⟩) ⟨2011, 3, 4⟩ = .nein ∧
     uebernahmeanspruch (.provisorisch ⟨2008, 3, 3⟩) ⟨2008, 3, 2⟩ = .offen ∧ uebernahmeanspruch .andere ⟨2004, 1, 1⟩ = .offen ∧
-    bundesdienstzeitAngerechnet true = .ja ∧ bundesdienstzeitAngerechnet false = .offen ∧
-    forderungenDesBundesUebergegangen true true = .ja ∧ forderungenDesBundesUebergegangen true false = .offen ∧
-    forderungenDesBundesUebergegangen false true = .offen ∧ abfertigungNachGehaltsgesetz true = .nein ∧
-    abfertigungNachGehaltsgesetz false = .offen ∧ abfertigungErstatten true true ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
+    uebernahmeanspruch (.provisorisch ⟨2004, 1, 1⟩) ⟨2004, 2, 1⟩ = .offen ∧
+    uebernahmeanspruch (.provisorisch ⟨2003, 5, 1⟩) ⟨2004, 2, 1⟩ = .offen ∧
+    uebernahmeanspruch (.provisorisch ⟨2004, 1, 2⟩) ⟨2004, 2, 1⟩ = .ja ∧ abfertigungErstatten true true ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
     abfertigungErstatten true true ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧ abfertigungErstatten true true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
     abfertigungErstatten true false ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧ abfertigungErstatten false true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧
-    deckungsbeitragCent true 1000000 0 = some 318000 ∧ deckungsbeitragCent true 1000000 100000 = some 218000 ∧
-    deckungsbeitragCent true 1000001 0 = some 318000 ∧ deckungsbeitragCent false 1000000 0 = none ∧
+    deckungsbeitragCent 3180 1000000 0 = 318000 ∧ deckungsbeitragCent 3180 1000000 100000 = 218000 ∧
+    deckungsbeitragCent 3180 1000001 0 = 318000 ∧ deckungsbeitragCent 3000 1000000 0 = 300000 ∧
+    deckungsbeitragCent 3180 100 1000 = 0 ∧
     entgeltBeiFreistellungCent 500000 300000 = 200000 ∧ entgeltBeiFreistellungCent 300000 500000 = 0 := by decide +kernel
 
 /-- **Vertragsbedienstete, Haftung, Wohnung.** -/
@@ -376,11 +393,16 @@ theorem uni_ueberleitung_vertragsbedienstete :
     kuendigungNach32Abs4 ⟨true, true⟩ ⟨2004, 1, 1⟩ = .nein ∧ kuendigungNach32Abs4 ⟨true, true⟩ ⟨2005, 12, 30⟩ = .nein ∧
     kuendigungNach32Abs4 ⟨true, true⟩ ⟨2003, 12, 31⟩ = .offen ∧ kuendigungNach32Abs4 ⟨true, true⟩ ⟨2006, 1, 10⟩ = .offen ∧
     kuendigungNach32Abs4 ⟨false, true⟩ ⟨2004, 1, 1⟩ = .offen ∧
-    uebertrittErklaerbar ⟨2009, 10, 1⟩ ⟨2012, 10, 1⟩ false none = .ja ∧ uebertrittErklaerbar ⟨2009, 10, 1⟩ ⟨2012, 10, 3⟩ false none = .nein ∧
-    uebertrittErklaerbar ⟨2009, 10, 1⟩ ⟨2009, 9, 30⟩ false none = .offen ∧
-    uebertrittErklaerbar ⟨2009, 10, 1⟩ ⟨2010, 1, 5⟩ true none = .nein ∧
-    uebertrittErklaerbar ⟨2009, 10, 1⟩ ⟨2010, 1, 5⟩ true (some ⟨2010, 1, 6⟩) = .nein ∧
-    uebertrittErklaerbar ⟨2009, 10, 1⟩ ⟨2010, 1, 6⟩ true (some ⟨2010, 1, 6⟩) = .ja ∧
+    uebertrittErklaerbar .abs1bis3 ⟨2009, 10, 1⟩ ⟨2012, 10, 1⟩ = .ja ∧ uebertrittErklaerbar .abs1bis3 ⟨2009, 10, 1⟩ ⟨2012, 10, 3⟩ = .nein ∧
+    uebertrittErklaerbar .abs1bis3 ⟨2009, 10, 1⟩ ⟨2009, 9, 30⟩ = .offen ∧
+    uebertrittErklaerbar .andere ⟨2009, 10, 1⟩ ⟨2010, 1, 5⟩ = .offen ∧
+    uebertrittErklaerbar (.abs6 none) ⟨2009, 10, 1⟩ ⟨2010, 1, 5⟩ = .nein ∧
+    uebertrittErklaerbar (.abs6 (some ⟨2010, 1, 6⟩)) ⟨2009, 10, 1⟩ ⟨2010, 1, 5⟩ = .nein ∧
+    uebertrittErklaerbar (.abs6 (some ⟨2010, 1, 6⟩)) ⟨2009, 10, 1⟩ ⟨2010, 1, 6⟩ = .ja ∧
+    uebertrittErklaerbar (.abs6 (some ⟨2010, 1, 6⟩)) ⟨2009, 10, 1⟩ ⟨2012, 10, 3⟩ = .nein ∧
+    uebertrittErklaerbar (.abs6 (some ⟨2010, 1, 6⟩)) ⟨2009, 10, 1⟩ ⟨2012, 10, 1⟩ = .ja ∧
+    bundesdienstzeitNachAbs8 true false = .ja ∧ bundesdienstzeitNachAbs8 false true = .ja ∧
+    bundesdienstzeitNachAbs8 false false = .offen ∧
     anpassungWirksamAb ⟨2027, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧ anpassungWirksamAb ⟨2027, 12, 31⟩ = ⟨2028, 1, 1⟩ ∧
     abfertigungNach35Vbg true = .nein ∧ abfertigungNach35Vbg false = .offen ∧
     bundHaftet true .ja = .ja ∧ bundHaftet true .nein = .nein ∧ bundHaftet false .ja = .offen ∧

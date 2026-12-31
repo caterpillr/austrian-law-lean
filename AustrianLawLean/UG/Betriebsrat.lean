@@ -43,6 +43,14 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §135‘ und ‚UG 2002 §135‘),
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002128/p135/abs1: Das Arbeitsverfassungsgesetz gilt für die Universitäten; keine Voraussetzung im
+  Einzelfall.
+* @nicht-modelliert 20002128/p135/abs2: Die Universität gilt als Betrieb nach § 34 ArbVG; ohne weitere Voraussetzung.
+* @nicht-modelliert 20002128/p135/abs8/z2/satz1: Für die zugewiesenen Beamtinnen und Beamten hat der Betriebsrat zugleich die
+  Funktion des Dienststellenausschusses; keine weitere Voraussetzung.
+* @nicht-modelliert 20002128/p135/abs8/z2/satz2: Sie gehören außerdem weiter zum Zentralausschuss; keine weitere Voraussetzung.
+* @nicht-modelliert 20002128/p135/abs10/satz1: Die Vorsitzenden der beiden Betriebsräte dürfen bei Bedarf zu einer Konferenz
+  zusammentreten; eine Funktion gäbe nur die Eingabe zurück.
 * @nicht-modelliert 20002128/p135/abs3/satz3: Die Zahl der begünstigten Behinderten, ab der Behindertenvertrauenspersonen zu wählen sind, steht in § 22a Behinderteneinstellungsgesetz.
 * @nicht-modelliert 20002128/p135/abs4/satz1: Fortbestand der Dienststellenausschüsse bis zum Ende der 2004 laufenden Periode, abgelaufen.
 * @nicht-modelliert 20002128/p135/abs4/satz2: Betriebsratsfunktion bis dahin, abgelaufen.
@@ -56,7 +64,7 @@ Abgefragt am 31. Dezember 2026, Justiz (‚UG §135‘ und ‚UG 2002 §135‘),
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 135 UG: welcher Betriebsrat, wahlberechtigte Krankenanstaltsärzte, Dienststellenausschuss für Beamte, Konferenz der Vorsitzenden | `uni_betriebsrat_zuordnung`
+-- Modultabelle: § 135 UG: welcher Betriebsrat (auch für Krankenanstaltsärzte), keine Trennung nach Arbeitern und Angestellten | `uni_betriebsrat_zuordnung`
 
 set_option autoImplicit false
 
@@ -64,13 +72,6 @@ namespace AustrianLawLean.UG.Betriebsrat
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- § 135 Abs 1 und 2: Gilt das Arbeitsverfassungsgesetz, und zwar mit der Universität als Betrieb (§ 34 ArbVG)? Für die
-    Arbeitnehmerinnen und Arbeitnehmer der Universität ja.
-    * @key 20002128/p135/abs1
-    * @key 20002128/p135/abs2 -/
-def arbvgGiltUniversitaetAlsBetrieb (arbeitnehmerDerUniversitaet : Bool) : Wertung :=
-  if arbeitnehmerDerUniversitaet then .ja else .offen
 
 /-- Welcher Betriebsrat? -/
 inductive Organ where
@@ -93,23 +94,9 @@ def zustaendigerBetriebsrat (t : UG.Angehoerige.Taetigkeit) : Option Organ :=
     * @key 20002128/p135/abs8/z1 -/
 def arbeiterAngestelltenTrennung (universitaet : Bool) : Wertung := if universitaet then .nein else .offen
 
-/-- § 135 Abs 8 Z 2: Für die zugewiesenen Beamtinnen und Beamten hat der Betriebsrat zugleich die Funktion des
-    Dienststellenausschusses (§ 9 Bundes-Personalvertretungsgesetz); sie gehören außerdem weiter zum Zentralausschuss beim
-    Ministerium.
-    * @key 20002128/p135/abs8/z2/satz1
-    * @key 20002128/p135/abs8/z2/satz2 -/
-def personalvertretungDerBeamten (zurDienstleistungZugewiesen : Bool) : Wertung :=
-  if zurDienstleistungZugewiesen then .ja else .offen
-
-/-- § 135 Abs 10 Satz 1: Darf die oder der Vorsitzende bei Bedarf zu einer Konferenz der Vorsitzenden zusammentreten? Ja für
-    die Vorsitzenden der beiden Betriebsräte nach Abs 3.
-    * @key 20002128/p135/abs10/satz1 -/
-def konferenzZulaessig (vorsitzNachAbs3 bedarf : Bool) : Wertung := if vorsitzNachAbs3 && bedarf then .ja else .offen
-
 /-- **Wahl, Sonderfälle, Konferenz.** Die Vorsitzenden der Betriebsräte nach Abs 3 können auch Tagesordnungspunkte im
     Universitätsrat verlangen (§ 21 Abs 15, `UG.Universitaetsrat.betriebsratPunktVerlangbar`). -/
 theorem uni_betriebsrat_zuordnung :
-    arbvgGiltUniversitaetAlsBetrieb true = .ja ∧ arbvgGiltUniversitaetAlsBetrieb false = .offen ∧
     zustaendigerBetriebsrat .universitaetsprofessur = some .wissenschaftlich ∧
     zustaendigerBetriebsrat .dozentOderMitarbeiter = some .wissenschaftlich ∧
     zustaendigerBetriebsrat .arztInFacharztausbildung = some .wissenschaftlich ∧
@@ -117,9 +104,7 @@ theorem uni_betriebsrat_zuordnung :
     zustaendigerBetriebsrat .verwaltung = some .allgemein ∧ zustaendigerBetriebsrat .technik = some .allgemein ∧
     zustaendigerBetriebsrat .bibliothek = some .allgemein ∧ zustaendigerBetriebsrat .krankenpflege = some .allgemein ∧
     zustaendigerBetriebsrat .andere = none ∧ arbeiterAngestelltenTrennung true = .nein ∧
-    arbeiterAngestelltenTrennung false = .offen ∧ personalvertretungDerBeamten true = .ja ∧
-    personalvertretungDerBeamten false = .offen ∧ konferenzZulaessig true true = .ja ∧
-    konferenzZulaessig true false = .offen ∧ konferenzZulaessig false true = .offen ∧
+    arbeiterAngestelltenTrennung false = .offen ∧
     UG.Universitaetsrat.betriebsratPunktVerlangbar true true true = .ja := by decide
 
 end AustrianLawLean.UG.Betriebsrat

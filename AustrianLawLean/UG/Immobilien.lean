@@ -36,8 +36,8 @@ Zitate:
   * § 118a Abs 10 Satz 4: „Bei wesentlichen Änderungen der dem Immobilienprojekt zugrundeliegenden Voraussetzungen kann eine neuerliche Bewertung durch die Bundesministerin oder den Bundesminister erfolgen.“
 
 * **§ 3 Abs 1 Z 2 Universitäten-Immobilienverordnung:**
-  * Satz 4: „Fallen bei einem Immobilienprojekt sowohl Einmalkosten als auch laufende Mietkosten an, so ist jeweils das Verhältnis zwischen anfallenden Kosten und der jeweiligen Betragsgrenze zu ermitteln und in Prozenten auszudrücken.“
-  * Satz 5: „Liegt die Summe dieser beiden so ermittelten Prozentsätze über 100 vH, so ist die Betragsgrenze überschritten.“
+  * Satz 3: „Fallen bei einem Immobilienprojekt sowohl Einmalkosten als auch laufende Mietkosten an, so ist jeweils das Verhältnis zwischen anfallenden Kosten und der jeweiligen Betragsgrenze zu ermitteln und in Prozenten auszudrücken.“
+  * Satz 4: „Liegt die Summe dieser beiden so ermittelten Prozentsätze über 100 vH, so ist die Betragsgrenze überschritten.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -49,15 +49,15 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 117, 118 und 118a
 
 ## Spannungen
 
-### Beide Kostenarten unter der Grenze, zusammen darüber
+### Bundesmittel oder Gesamtkosten
 
-**Art:** Verwaltungspraxis
+**Art:** Verordnung enger als Gesetzeswortlaut
 
-**Wortlaut:** § 118a Abs 5 verlangt das Einvernehmen, wenn die „Einmalkosten die Betragsgrenze von 10 Millionen Euro (brutto) bzw. deren laufende Mietkosten 600 000 Euro (netto) pro Jahr übersteigen“.
+**Wortlaut:** § 118a Abs 5 spricht von „vom Bund teilweise oder zur Gänze zu finanzierende Immobilienprojekte, deren Einmalkosten die Betragsgrenze … übersteigen“. § 3 Abs 3 der Universitäten-Immobilienverordnung verlangt, dass das Projekt die Grenze „durch Mittelverwendungen des Bundes“ überschreitet. Zudem rechnet § 3 Abs 1 Z 2 die Einmal- und die Mietkosten zusammen, wo § 118a Abs 5 zwei Grenzen nennt.
 
-**Rechtsprechung:** Keine gefunden. Die Universitäten-Immobilienverordnung (§ 3 Abs 1 Z 2) rechnet die beiden Anteile zusammen und nimmt die Grenze schon bei mehr als 100 vH als überschritten an.
+**Rechtsprechung:** Keine gefunden. Ob die Verordnung gesetzwidrig ist, ist unsicher.
 
-**Modell:** `einvernehmenFinanzen` antwortet in diesem Fall offen.
+**Modell:** `einvernehmenFinanzen` rechnet die Summe nach der Verordnung, sagt `ja`, wenn die Mittel des Bundes darüber liegen, und `offen`, wenn nur die gesamten Kosten darüber liegen.
 
 ## Befunde
 
@@ -82,13 +82,12 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 117, 118 und 118a
 * @nicht-modelliert 20010147/p3/abs1/z4/s1/satz3: Geschäftsordnung, Befugnis ohne Voraussetzung.
 * @nicht-modelliert 20010147/p3/abs2: Finanzierungsarten; die Einordnung hängt vom Globalbudget ab und ist nicht modelliert.
 * @nicht-modelliert 20010147/p3/abs2/satz1: Einleitung der Aufzählung.
-* @nicht-modelliert 20010147/p3/abs2/z1/satz1: Vom Bund zu finanzierende Projekte: die Einordnung hängt vom Globalbudget ab; in `einvernehmenFinanzen` ist sie Eingabe.
+* @nicht-modelliert 20010147/p3/abs2/z1/satz1: Vom Bund zu finanzierende Projekte: die Einordnung hängt vom Globalbudget ab;
+  in `einvernehmenFinanzen` sind die über das Globalbudget hinausgehenden Mittel Eingabe.
 * @nicht-modelliert 20010147/p3/abs2/z1/satz2: Haushaltsrechtliche Zurechnung der Mittel.
 * @nicht-modelliert 20010147/p3/abs2/z2/satz1: Einleitung der Aufzählung.
 * @nicht-modelliert 20010147/p3/abs2/z2/lita: Eigenfinanzierte Projekte: Einordnung nach den Mitteln der Universität, nicht modelliert.
 * @nicht-modelliert 20010147/p3/abs2/z2/litb: Zur Gänze drittfinanzierte Projekte: Einordnung, nicht modelliert.
-* @nicht-modelliert 20010147/p3/abs3: Einvernehmensprojekte; Schwelle und Finanzierung rechnet `einvernehmenFinanzen` zu § 118a Abs 5, die weiteren Sätze sind unten vermerkt.
-* @nicht-modelliert 20010147/p3/abs3/satz1: Begriff des Einvernehmensprojekts („durch Mittelverwendungen des Bundes“); das Rechenergebnis liefert `einvernehmenFinanzen` zu § 118a Abs 5.
 * @nicht-modelliert 20010147/p3/abs3/satz2: Aufnahme in den Bauleitplan nach dem Einvernehmen (§ 6), Verfahrensfolge der Verordnung.
 * @nicht-modelliert 20010147/p3/abs3/satz3: Regelmäßige Abstimmung, ohne Frist.
 * @nicht-modelliert 20010147/p3/abs3/satz4: Verweis auf die §§ 4 bis 10 der Verordnung (Verfahren), nicht modelliert.
@@ -106,6 +105,10 @@ Abgefragt am 31. Dezember 2026, Justiz, VwGH und VfGH, zu §§ 117, 118 und 118a
 * @nicht-modelliert 20002128/p118a/abs10/satz2: Ermessen (‚kann … angeordnet werden‘).
 * @nicht-modelliert 20002128/p118a/abs10/satz3: ‚grundsätzlich‘ lässt Ausnahmen offen, die der Text nicht nennt.
 * @nicht-modelliert 20002128/p118a/abs10/satz4: Ermessen (‚kann eine neuerliche Bewertung … erfolgen‘).
+
+Das Verfahren nach den §§ 4 bis 12 der Universitäten-Immobilienverordnung (Projektkonzeption, Planungs- und Baufreigabe, Berichte,
+Erwerb) läuft zwischen Universität und Ministerium und ist nicht gerechnet; § 12 Abs 5 nimmt von den Änderungen ab 1. Jänner 2025
+die davor freigegebenen Projekte aus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -154,19 +157,30 @@ def istImmobilienprojekt (art : Vorhaben) (vonUniversitaetGenutzt vonUniOderFuer
 def reihungRechtzeitigAktualisiert (letzteReihung neueReihung : Datum) : Wertung :=
   if neueReihung.lt letzteReihung then .offen else Wertung.ofBool (neueReihung.le (letzteReihung.plusJahre 3))
 
-/-- § 118a Abs 5: Muss vor der Freigabe das Einvernehmen mit dem Finanzministerium hergestellt werden? Bei Projekten, die der
-    Bund ganz oder teilweise bezahlt, wenn die Einmalkosten 10 Millionen Euro (brutto) oder die laufenden Mietkosten 600 000
-    Euro (netto) pro Jahr übersteigen. Bezahlt der Bund nichts, verlangt Abs 5 nichts. Liegt jeder Wert für sich nicht darüber,
-    beide zusammen nach der Universitäten-Immobilienverordnung aber über 100 vH, `offen`.
+/-- Überschreiten Einmalkosten (in Cent) und jährliche Mietkosten (in Cent) die Betragsgrenze nach § 118a Abs 5 oder, zusammen,
+    nach § 3 Abs 1 Z 2 der Universitäten-Immobilienverordnung? Die beiden Anteile an 10 Millionen Euro und 600 000 Euro
+    werden addiert; mehr als 100 vH überschreitet (liegt ein Anteil allein darüber, ist auch die Summe darüber). -/
+def ueberBetragsgrenze (einmalCent mieteProJahrCent : Nat) : Bool :=
+  decide (6 * (10000000 * 100) < 6 * einmalCent + 100 * mieteProJahrCent)
+
+/-- § 118a Abs 5 mit § 3 Abs 1 Z 2 und Abs 3 der Universitäten-Immobilienverordnung: Muss vor der Freigabe das Einvernehmen
+    mit dem Finanzministerium hergestellt werden? ‚Vom Bund zu finanzieren‘ sind nur die zusätzlichen Mittel, die über das
+    Globalbudget hinausgehen (§ 3 Abs 2 Z 1); was aus dem Globalbudget bezahlt werden kann, gilt als eigenfinanziert.
+    Bezahlt der Bund in diesem Sinn nichts, `nein`. Überschreiten die Mittel des Bundes die Grenze (auch in der Summe),
+    `ja`. Überschreiten nur die gesamten Kosten die Grenze, `offen`: das Gesetz stellt auf ‚deren Einmalkosten‘ ab, die
+    Verordnung auf ‚Mittelverwendungen des Bundes‘. Sind auch die gesamten Kosten nicht darüber, `nein`. Mittel des Bundes
+    über den Gesamtkosten sind unmöglich (`offen`).
     * @key 20002128/p118a/abs5
     * @key 20010147/p3/abs1/z2/satz1
     * @key 20010147/p3/abs1/z2/satz2
     * @key 20010147/p3/abs1/z2/satz3
-    * @key 20010147/p3/abs1/z2/satz4 -/
-def einvernehmenFinanzen (bundFinanziert : Bool) (einmalkostenCent mieteProJahrCent : Nat) : Wertung :=
-  if !bundFinanziert then .nein
-  else if decide (10000000 * 100 < einmalkostenCent ∨ 600000 * 100 < mieteProJahrCent) then .ja
-  else if decide (6 * (10000000 * 100) < 6 * einmalkostenCent + 100 * mieteProJahrCent) then .offen
+    * @key 20010147/p3/abs1/z2/satz4
+    * @key 20010147/p3/abs3/satz1 -/
+def einvernehmenFinanzen (einmalGesamtCent mieteGesamtCent einmalBundCent mieteBundCent : Nat) : Wertung :=
+  if einmalGesamtCent < einmalBundCent ∨ mieteGesamtCent < mieteBundCent then .offen
+  else if einmalBundCent = 0 ∧ mieteBundCent = 0 then .nein
+  else if ueberBetragsgrenze einmalBundCent mieteBundCent then .ja
+  else if ueberBetragsgrenze einmalGesamtCent mieteGesamtCent then .offen
   else .nein
 
 /-- § 118a Abs 6 bis 8: Gehört ein Projekt in den gesamtösterreichischen Bauleitplan? Projekte von geringer wirtschaftlicher
@@ -206,11 +220,15 @@ theorem uni_immo_projekte :
     reihungRechtzeitigAktualisiert ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein ∧
     reihungRechtzeitigAktualisiert ⟨2024, 3, 1⟩ ⟨2024, 3, 1⟩ = .ja ∧
     reihungRechtzeitigAktualisiert ⟨2024, 3, 1⟩ ⟨2024, 2, 1⟩ = .offen ∧
-    einvernehmenFinanzen true 1000000000 0 = .nein ∧ einvernehmenFinanzen true 1000000001 0 = .ja ∧
-    einvernehmenFinanzen true 0 60000000 = .nein ∧ einvernehmenFinanzen true 0 60000001 = .ja ∧
-    einvernehmenFinanzen true 500000000 30000000 = .nein ∧ einvernehmenFinanzen true 500000001 30000000 = .offen ∧
-    einvernehmenFinanzen true 500000000 30000001 = .offen ∧ einvernehmenFinanzen true 1000000000 60000000 = .offen ∧
-    einvernehmenFinanzen false 2000000000 90000000 = .nein ∧
+    einvernehmenFinanzen 1000000000 0 1000000000 0 = .nein ∧ einvernehmenFinanzen 1000000001 0 1000000001 0 = .ja ∧
+    einvernehmenFinanzen 0 60000000 0 60000000 = .nein ∧ einvernehmenFinanzen 0 60000001 0 60000001 = .ja ∧
+    einvernehmenFinanzen 500000000 30000000 500000000 30000000 = .nein ∧
+    einvernehmenFinanzen 500000001 30000000 500000001 30000000 = .ja ∧
+    einvernehmenFinanzen 500000000 30000001 500000000 30000001 = .ja ∧
+    einvernehmenFinanzen 2000000000 0 100000000 0 = .offen ∧ einvernehmenFinanzen 1000000000 0 100000000 0 = .nein ∧
+    einvernehmenFinanzen 0 90000000 0 1000000 = .offen ∧ einvernehmenFinanzen 500000000 30000001 1 1 = .offen ∧
+    einvernehmenFinanzen 2000000000 90000000 0 0 = .nein ∧
+    einvernehmenFinanzen 100 0 101 0 = .offen ∧ einvernehmenFinanzen 0 100 0 101 = .offen ∧
     imGesamtbauleitplan true false false .nein = .ja ∧ imGesamtbauleitplan false true true .nein = .ja ∧
     imGesamtbauleitplan false true false .nein = .offen ∧ imGesamtbauleitplan false false true .nein = .offen ∧
     imGesamtbauleitplan true true true .ja = .nein ∧ imGesamtbauleitplan true true true .offen = .offen ∧
