@@ -1,0 +1,28 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000938",
+  "normen": [
+    {
+      "kurz": "Stmk KanalG 1988",
+      "gesetzesnummer": "20000938",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LST40014040",
+      "dateien": [
+        "AustrianLawLean/StmkKanalG/Anschluss.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk KanalG 1988",
+      "gesetzesnummer": "20000938",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40014043",
+      "dateien": [
+        "AustrianLawLean/StmkKanalG/Anschluss.lean"
+      ]
+    }
+  ]
+}

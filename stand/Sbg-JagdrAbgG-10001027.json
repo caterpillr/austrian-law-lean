@@ -1,0 +1,50 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001027",
+  "normen": [
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40011132",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40011235",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40006354",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB12012137",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    }
+  ]
+}

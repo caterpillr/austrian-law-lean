@@ -1,0 +1,39 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000340",
+  "normen": [
+    {
+      "kurz": "Vlbg AbgG",
+      "gesetzesnummer": "20000340",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40035762",
+      "dateien": [
+        "AustrianLawLean/VbgAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg AbgG",
+      "gesetzesnummer": "20000340",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40035763",
+      "dateien": [
+        "AustrianLawLean/VbgAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg AbgG",
+      "gesetzesnummer": "20000340",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40035764",
+      "dateien": [
+        "AustrianLawLean/VbgAbgG/Strafen.lean"
+      ]
+    }
+  ]
+}

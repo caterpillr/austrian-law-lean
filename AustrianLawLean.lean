@@ -2546,6 +2546,7 @@ import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
 import AustrianLawLean.Fragen.Abgabenhaftung
+import AustrianLawLean.Fragen.AbgabenKanalJagdVbg
 import AustrianLawLean.Fragen.Abgabenverfahren
 import AustrianLawLean.Fragen.Abschluss1
 import AustrianLawLean.Fragen.Abschluss2
@@ -6045,6 +6046,7 @@ import AustrianLawLean.SbgJagdG.Paechter
 import AustrianLawLean.SbgJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Verpachtung
 import AustrianLawLean.SbgJagdG.Wildschaden
+import AustrianLawLean.SbgJagdrAbgG.Abgabe
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
 import AustrianLawLean.SbgKBBG.Bewilligung
@@ -6639,6 +6641,7 @@ import AustrianLawLean.StmkJagdG.Strafen
 import AustrianLawLean.StmkJagdG.Verbote
 import AustrianLawLean.StmkJagdG.Vorkehrungen
 import AustrianLawLean.StmkJagdG.Wildschaden
+import AustrianLawLean.StmkKanalG.Anschluss
 import AustrianLawLean.StmkKBBG.Aufnahme
 import AustrianLawLean.StmkKBBG.Aufsicht
 import AustrianLawLean.StmkKBBG.Besuchspflicht
@@ -7697,6 +7700,7 @@ import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBauprodG.Strafen
