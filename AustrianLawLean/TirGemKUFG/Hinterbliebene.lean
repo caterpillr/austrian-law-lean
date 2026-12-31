@@ -9,7 +9,8 @@ Fassung: RIS, Gesamtfassung des Gemeindebeamten-Kranken- und Unfallfürsorgegese
 31. Dezember 2026; das Gesetz tritt am 1. Oktober 2026 in Kraft (§ 82 Abs 1 `LTI40055805`). Dokumentnummern: § 46 `LTI40055769`,
 § 47 `LTI40055770`, § 48 `LTI40055771`, § 49 `LTI40055772`, § 50 `LTI40055773`, § 51 `LTI40055774`.
 Für Ereignisse vor dem 1. Oktober 2026 gibt es keine Übergangsregel (§ 82 Abs 3 betrifft nur Verfahren nach dem alten § 87a); die
-Ergebnisse gelten hier nur für Todesfälle nach dem Inkrafttreten, sonst ist es eine Eingabe (siehe `## Geltungsbeginn`).
+Das Inkrafttreten prüft nur `witwenAnspruchNeu` (Eingabe); die übrigen Funktionen setzen einen Todesfall ab dem
+1. Oktober 2026 voraus (siehe `## Geltungsbeginn`).
 
 ## Geltungsbeginn
 
@@ -50,12 +51,14 @@ keine Treffer. Die Treffer betreffen die Versehrtenrente (siehe `Versehrtenrente
 
 * **Die Abfindung nach § 46 Abs 4 kennt nur den Satz des Absatzes 1 (`wiederverheiratungsAbfindung`):** Sie beträgt das 35fache der
   Rente mit 20 v. H., also das Siebenfache der Bemessungsgrundlage, auch wenn die Witwe nach Abs 2 eine Rente von 40 v. H. bezog. Der
-  Wortlaut verweist auf „Abs. 1“, nicht auf die Rente nach Abs 2; das ist der Wortlaut, keine Lesart.
-* **Der Satz von 40 v. H. ist eine Summe von Tatbeständen (`witwenSatz`):** Die Altersgrenze (60 für die Witwe, 65 für den Witwer) und die
+  Wortlaut verweist auf „Abs. 1“, nicht auf die Rente nach Abs 2; das ist der Wortlaut, keine Lesart. Ob die nach § 50 Abs 1
+  gekürzte Rente zu vervielfachen ist, ist offen; `wiederverheiratungsAbfindung` rechnet ungekürzt.
+* **Für den Satz von 40 v. H. genügt einer von zwei Tatbeständen (`witwenSatz`):** Die Altersgrenze (60 für die Witwe, 65 für den Witwer) und die
   Minderung von mindestens 50 v. H. über drei Monate sind Eingaben; ein `ja` in einer von beiden ergibt 40 v. H., beide `nein` 20 v. H.,
   sonst `offen`. Die Altersgrenze hängt am Geschlecht des Hinterbliebenen; der Aufrufer rechnet sie aus dem Geburtsdatum.
 * **Die Ehe nach dem Anspruch (§ 46 Abs 3) ist ein Ausschluss mit Ausnahme (`witwenAnspruch`; „geboren wurde“ gilt auch für ein verstorbenes Kind):** Sie schließt nur aus, wenn die Ehe erst
-  nach dem Entstehen des Anspruchs geschlossen wurde, der Tod im ersten Ehejahr eintrat und kein gemeinsames Kind geboren wurde. Jedes
+  nach dem Entstehen des Anspruchs geschlossen wurde, der Tod im ersten Ehejahr eintrat und nicht in der Ehe oder vor der
+  Eheschließung ein gemeinsames Kind geboren wurde. Jedes
   dieser Merkmale ist eine Eingabe; eine offene Eingabe ergibt `offen`.
 * **Die Höchstgrenze kürzt verhältnismäßig, der Elternanspruch bekommt nur den Rest (`elternRente`, `anteilGekuerzt`):** Die Summe der
   Renten nach §§ 46 bis 48 ist auf 80 v. H. begrenzt; § 49 ist nur der Rest bis 80 v. H., höchstens 20 v. H. Die verhältnismäßige Kürzung
@@ -69,11 +72,17 @@ keine Treffer. Die Treffer betreffen die Versehrtenrente (siehe `Versehrtenrente
 * § 52 (eingetragene Partner): der Text ordnet an, dass §§ 46 und 47 (ohne Abs 7 lit b) und § 51 sinngemäß auf eingetragene Partner anzuwenden sind. Das Modell rechnet die Partner nicht gesondert.
 * § 46 Abs 1 und § 48 Abs 1 (Tod durch Dienstunfall oder Berufskrankheit): die Modelle nehmen den Todesfall als Voraussetzung an, prüfen ihn aber nicht; er ist vom Aufrufer zu prüfen.
 * § 46 Abs 2 und § 49 (Bedürftigkeit, überwiegender Unterhalt, Rangfolge Eltern, Großeltern, Geschwister, Antrag nach § 47 Abs 2 sinngemäß): nicht modelliert.
-* § 51 (Witwenbeihilfe): nur der Betrag (Sechsfaches); die Voraussetzung ‚Schwerversehrter, Tod nicht durch Unfall‘ ist nicht geprüft.
+* § 51 (Witwenbeihilfe): nur der Betrag (Sechsfaches); die Voraussetzung ‚Schwerversehrter, Tod nicht durch Unfall‘ ist nicht geprüft, ebenso wenig der nach § 51 zweiter Satz
+  sinngemäß geltende Ausschluss des § 46 Abs 3.
+* § 26 (Erlöschen): Renten nach §§ 46 bis 48 erlöschen auch mit dem Verlust des Anspruchs auf Versorgungsbezüge nach dem
+  Pensionsgesetz 1965 (§ 26 Abs 1 lit c); befristete Renten und Renten nach § 49 haben eigene Erlöschensgründe.
+* § 29 Abs 2 (Neufestsetzung): bei geänderter Minderung nur ab 5 v. H. Änderung und nicht vor Ablauf eines Jahres nach der letzten
+  Festsetzung.
 * § 16 Abs 1 (Stadtgemeinde Innsbruck ausgenommen) und § 81 (Innsbruck): nicht modelliert.
 * § 31 (Verwirkung bei Freiheitsstrafe über ein Jahr; Hinterbliebene nach § 31 Abs 2): nicht modelliert.
 * § 48 Abs 1 (Kinder und Stiefkinder als Waisen, Dauer nach § 2 Abs 2): Angehörigeneigenschaft ist nicht Gegenstand dieses Moduls.
-* § 50 Abs 1 (verhältnismäßige Kürzung): nur der Prozentsatz wird gekürzt; die Cent-Beträge der einzelnen Renten berechnet `anteilGekuerzt`, ohne die Bedürftigkeit der Eltern.
+* § 50 Abs 1 (verhältnismäßige Kürzung der Renten nach §§ 46 bis 48): `anteilGekuerzt` rechnet den gekürzten Anteil einer
+  einzelnen Rente; wer mitzählt, ist Eingabe.
 
 ## Beispiele und Sätze
 

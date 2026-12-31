@@ -40,7 +40,7 @@ Abgefragt: `judikatur "GdBKUFG Tir 1998" --gericht Vwgh` (25 Treffer; das Gesetz
 alter Zählung) und `judikatur "GdBUFG Tir" --gericht Vwgh` (5 Treffer). Lvwg, Vfgh und Justiz: keine Treffer. Die Treffer betreffen
 das Vorgängergesetz; sie gelten für das neue Gesetz nur als Analogie.
 
-* **VwGH 28. 1. 2004, 2000/12/0221, ECLI:AT:VWGH:2004:2000120221.X01 »einen strengen Konnex zwischen einem (jedem) Dienstunfall und der genau aus diesem Dienstunfall resultierenden Minderung der Erwerbsfähigkeit«:** Rechtssatz zu § 44 Abs 1 und 5 und § 45 Abs 1 des Vorgängergesetzes; der Gesetzgeber wollte nach diesem Satz eine Zusammenrechnung mehrerer Dienstunfälle nicht. Auf das neue Gesetz nur als Analogie übertragbar; ob der Wortlaut des neuen § 39 und § 40 gleich ist, ist nicht gegen den alten Text geprüft.
+* **VwGH 28. 1. 2004, 2000/12/0221, ECLI:AT:VWGH:2004:2000120221.X01 »einen strengen Konnex zwischen einem (jedem) Dienstunfall und der genau aus diesem Dienstunfall resultierenden Minderung der Erwerbsfähigkeit«:** Rechtssatz zu § 44 Abs 1 und 5 und § 45 Abs 1 des Vorgängergesetzes (laut gespeichertem Text ein Hinweis auf den Stammrechtssatz 2000/12/0224 RS 1, nicht eigens gelesen); der Gesetzgeber wollte nach diesem Satz eine Zusammenrechnung mehrerer Dienstunfälle nicht. Auf das neue Gesetz nur als Analogie übertragbar; ob der Wortlaut des neuen § 39 und § 40 gleich ist, ist nicht gegen den alten Text geprüft.
 
 ## Befunde
 
@@ -53,11 +53,11 @@ das Vorgängergesetz; sie gelten für das neue Gesetz nur als Analogie.
   Betrag nicht ganz in Cent, ist das Ergebnis `none`; die Lesart „abrunden“ ist nicht gesetzt.
 * **Schwerversehrt ist die Minderung, nicht die Rente in Cent (`schwerversehrt`):** Da die Teilrente der Minderung in Hundertsteln
   folgt (§ 40 Abs 2), gilt § 41 Abs 1 als Minderung von mindestens 50 v. H. Das ist eine Lesart: ‚Versehrtenrente von mindestens 50 v. H.
-  der Vollrente“ wird mit der Minderung gleichgesetzt.
+  der Vollrente‘ wird mit der Minderung gleichgesetzt.
 * **Kinderzuschuss: die Obergrenze hat keine Folge im Text (`kinderzuschussGrenze`):** § 42 sagt nur, was nicht übersteigen darf,
   nicht, wie gekürzt wird. Die Lesarten „Rente ohne Zusatzrente“ und „Rente mit Zusatzrente“ gehen auseinander; `ja` nur, wenn beide
   innerhalb der Bemessungsgrundlage bleiben, sonst `offen`.
-* **Versehrtengeld tritt an die Stelle der Rente (`anspruch`, Eingabe `versehrtengeldStattRente`):** Nach § 44 Abs 1 ist ‚an Stelle der Versehrtenrente (§ 39) Versehrtengeld zu gewähren‘, wenn die Minderung am 90. Tag mindestens 20 v. H. beträgt und voraussichtlich nicht länger als ein Jahr dauert. Das Modell rechnet § 44 nicht; es nimmt die Aussage, ob Versehrtengeld gebührt, als Eingabe. Ja ergibt für die Rente `nein`, offen `offen`.
+* **Versehrtengeld tritt an die Stelle der Rente (`anspruch`, Eingabe `versehrtengeldStattRente`):** Nach § 44 Abs 1 ist „an Stelle der Versehrtenrente (§ 39) Versehrtengeld zu gewähren“, wenn die Minderung am 90. Tag mindestens 20 v. H. beträgt und voraussichtlich nicht länger als ein Jahr dauert. Das Modell rechnet § 44 nicht; es nimmt die Aussage, ob Versehrtengeld gebührt, als Eingabe. Ja ergibt für die Rente `nein`, offen `offen`.
 * **Voraussetzung der Zusatzrente:** § 41 Abs 1 verlangt einen zustehenden Rentenanspruch. `schwerversehrt`, `zusatzrente` und `kinderzuschussJeKind` prüfen ihn nicht; der Aufrufer muss ihn vorher prüfen.
 * **Stichtag 1. Oktober 2026 (`anspruchNeu`):** § 82 Abs 1 setzt das Gesetz mit 1. Oktober 2026 in Kraft. Eine Übergangsregel für Unfälle
   davor fehlt (§ 82 Abs 3 betrifft nur Verfahren nach dem alten § 87a). Das Modell gibt daher für Ereignisse vor dem Stichtag `offen` aus,
@@ -65,13 +65,13 @@ das Vorgängergesetz; sie gelten für das neue Gesetz nur als Analogie.
 
 ## Nicht modelliert
 
-* § 39 Abs 3 bis 5 (Beginn mit der Minderung, Abfindung der Rente bis 25 v. H., Wiederaufleben nach Verschlimmerung): Abfindung braucht nach § 39 Abs 4 die Zustimmung des Anspruchsberechtigten (ein Antrag ist dort nicht genannt); Verschlimmerung braucht eine zweite Minderung; beides nicht modelliert.
+* § 39 Abs 3 bis 6 (Beginn mit der Minderung, Abfindung der Rente bis 25 v. H., Fortbestand trotz Abfindung, Verschlimmerung): Abfindung braucht nach § 39 Abs 4 die Zustimmung des Anspruchsberechtigten (ein Antrag ist dort nicht genannt); Verschlimmerung braucht eine zweite Minderung; beides nicht modelliert.
 * § 40 Abs 1 (Bemessung am 90. Tag): nur als Eingabe der Minderung.
 * § 44 (Versehrtengeld, Tagesrate und Obergrenze des § 44 Abs 3): nicht modelliert; nur die Eingabe `versehrtengeldStattRente` des § 39.
 * § 31 (Verwirkung bei Freiheitsstrafe über ein Jahr) und § 25 (Ruhen): nicht modelliert.
 * § 16 Abs 1 (Stadtgemeinde Innsbruck ausgenommen, Sprengelärzte nur eingeschränkt) und § 81 (Innsbruck für Ereignisse vor dem 1. Oktober 2004): nicht modelliert.
 * § 2 (Angehörige), § 43 (Entziehung), § 27 (Auszahlung) und § 28 (Sonderzahlungen): anderes Modul oder nicht berechenbar aus den Eingaben dieses Moduls.
-* § 13 und § 24 (Fristen für Ansprüche): nicht modelliert, siehe Übergabe.
+* § 13 und § 24 (Fristen für Ansprüche): nicht modelliert.
 
 ## Beispiele und Sätze
 
