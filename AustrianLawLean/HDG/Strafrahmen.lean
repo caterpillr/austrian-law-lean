@@ -117,7 +117,8 @@ def geltungsbeginn : Datum := ⟨2021, 8, 1⟩
 /-- Lage des Soldaten, die über die Rahmen entscheidet:
     `grundwehr` = Grundwehrdienst oder Aufschubpräsenzdienst außerhalb eines Einsatzes (§ 46, §§ 47 und 48);
     `einsatz` = Pflichtverletzung während eines Einsatzes begangen und bei noch laufendem Einsatz entschieden (§§ 79, 82 Abs 3; Maßgaben
-    des § 80 Abs 2 für alle Soldaten); Ausbildungsdienst bis zum sechsten Monat zählt nach § 83 als `grundwehr`;
+    des § 80 Abs 2 für alle Soldaten); Ausbildungsdienst bis zum sechsten Monat zählt nach § 83 als `grundwehr` (für Pflichtverletzungen ab 1. Jänner 2027:
+    bis zum neunten Monat, und auch Zeitsoldaten zählen nach § 46 idF BGBl. I Nr. 127/2026 als `grundwehr`);
     `sonstige` = andere Soldaten (§ 51 ff), für die §§ 47 und 48 nichts regeln. -/
 inductive Lage where
   | grundwehr
