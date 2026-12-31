@@ -1,0 +1,57 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000646",
+  "indizes": [
+    "7050 Schischule",
+    "7051 Bergführer, Schiführer",
+    "7100 Gewerbeordnung",
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir BQAnpV",
+      "gesetzesnummer": "20000646",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40038764",
+      "hash": "sha256:2c03dad5b8db7c77f9c4aef3b093685cb1e8e17cae1a259c650457f66e4b53ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBQAnpV/Anpassung.lean"
+      ],
+      "notiz": "modelliert; Fassung seit RIS-Angabe (Fassung seit 18. 1. 2016 bzw. 25. 5. 2018 bzw. 20. 8. 2016), siehe Modulkopf"
+    },
+    {
+      "kurz": "Tir BQAnpV",
+      "gesetzesnummer": "20000646",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40038766",
+      "hash": "sha256:09bfa6a66701fb1d5413395736cc2c14a6e56e20ab25a8fc164d582683f00ebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBQAnpV/Anpassung.lean"
+      ],
+      "notiz": "modelliert; Fassung seit RIS-Angabe (Fassung seit 18. 1. 2016 bzw. 25. 5. 2018 bzw. 20. 8. 2016), siehe Modulkopf"
+    },
+    {
+      "kurz": "Tir BQAnpV",
+      "gesetzesnummer": "20000646",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40038767",
+      "hash": "sha256:2daba2704ca171725838bbce9c743f25e6301ec32ffab10ce5c5e9eb7413927c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirBQAnpV/Anpassung.lean"
+      ],
+      "notiz": "modelliert; Fassung seit RIS-Angabe (Fassung seit 18. 1. 2016 bzw. 25. 5. 2018 bzw. 20. 8. 2016), siehe Modulkopf"
+    }
+  ]
+}

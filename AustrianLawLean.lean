@@ -1420,6 +1420,7 @@ import AustrianLawLean.BgldCampG.Bewilligung
 import AustrianLawLean.BgldCampG.Mobilheimplatz
 import AustrianLawLean.BgldCampG.Strafen
 import AustrianLawLean.BgldCampG.Verfahren
+import AustrianLawLean.BgldEUBAG.Vorwarnung
 import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFischG.Karte
 import AustrianLawLean.BgldFLG.Abfindung
@@ -2785,6 +2786,7 @@ import AustrianLawLean.Fragen.Denkmalschutz
 import AustrianLawLean.Fragen.DiagrammWildschaden
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
 import AustrianLawLean.Fragen.DienstleistungBerufe
+import AustrianLawLean.Fragen.DienstleistungBerufe2
 import AustrianLawLean.Fragen.Dienstleistungsscheck
 import AustrianLawLean.Fragen.Dienstnehmerhaftung
 import AustrianLawLean.Fragen.Dienstrecht
@@ -7332,6 +7334,7 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBergwachtG.Befugnisse
 import AustrianLawLean.TirBergwachtG.Bestellung
+import AustrianLawLean.TirBQAnpV.Anpassung
 import AustrianLawLean.TirBSFG.Aufsicht
 import AustrianLawLean.TirBSFG.Aufsichtsorgane
 import AustrianLawLean.TirBSFG.Ausbildung
