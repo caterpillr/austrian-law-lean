@@ -12,6 +12,13 @@ Dokumentnummern je Paragraph: § 1 `LNO40007477`, § 2 `LNO40007478`, § 3 `LNO4
 § 6 `LNO40007482`, Anlage 1 `LNO40007483`. Das RIS nennt für diese Bestimmungen keine frühere Fassung. Die Tabelle der Anlage 1
 steht in `AustrianLawLean/NOeWBV1990/Tabelle.lean` (erzeugt aus dem RIS-Text).
 
+**Geltungsbereich:** Die Verordnung gilt nur für Altförderungen: Wohnbeihilfe wird Personen bewilligt, die in Förderungsobjekten nach § 44 Abs 3
+NÖ WFG (dem früheren Gesetz) wohnen (§ 1 Abs 1). Das NÖ Wohnungsförderungsgesetz 2005 (Gesetzesnummer `20000782`) hat dieses Gesetz
+ersetzt (§ 20); für Förderungsansuchen, die bis zum 31. Mai 2005 eingebracht wurden, und spätere Abänderungen solcher Ansuchen gelten die
+früheren Bestimmungen weiter (§ 19 Abs 1; Abs 2 nimmt unerledigte Ansuchen für Mehrfamilienhäuser und Wohnheime aus). Ob heute noch
+neue Jahresanträge auf Wohnbeihilfe gestellt werden können, sagt keine dieser Bestimmungen. Für Förderungen ab dem 1. Juni 2005 gilt das
+NÖ WFG 2005 mit seinen Richtlinien (§ 4 Abs 3 und 4, § 7; die Richtlinien sind nicht gelesen).
+
 Zitate (wörtlich in „…“, aus der Fassung oben):
 * **§ 1 Abs 3:** „Die Wohnbeihilfe wird nicht bewilligt, wenn der errechnete Beihilfenbetrag monatlich € 7,– oder weniger beträgt.“
 * **§ 1 Abs 4:** „die Differenz zwischen dem auf die angemessene Nutzfläche umgelegten anrechenbaren Aufwand und dem zumutbaren
@@ -39,6 +46,9 @@ Zitate (wörtlich in „…“, aus der Fassung oben):
   Fassung nicht hat.
 
 Annahmen:
+* **Eingaben zum Geltungsbereich:** `altfoerderung` (das Objekt ist eines nach § 44 Abs 3 NÖ WFG und unterliegt noch den früheren
+  Bestimmungen) und `antragsberechtigt` (§ 1 Abs 2: Eigentümerin oder Eigentümer eines Eigenheims oder einer Eigentumswohnung, sonst
+  Mieterin, Mieter oder nutzungsberechtigt). Fehlt eine, gibt es nach dieser Verordnung keine Beihilfe.
 * Beträge in Cent (`Nat`), Einkommen als monatliches Haushaltseinkommen im Sinn des § 3 Z 4 NÖ WFG (Eingabe, nicht gerechnet).
 * Der anrechenbare Aufwand nach § 2 Abs 1 und 2 (NÖ WFG, Wohnungsförderungsverordnung) ist Eingabe. Die Obergrenzen des § 2 Abs 2 stehen
   nicht in dieser Verordnung.
@@ -70,8 +80,8 @@ Keine.
 
 ## Nicht modelliert
 
-* § 1 Abs 1 und Abs 2 (Förderungsobjekte nach § 44 Abs 3 NÖ WFG, Antragsteller als Eigentümer, Mieter oder Nutzungsberechtigter): Eingaben,
-  nicht gerechnet.
+* Die Voraussetzungen hinter den Eingaben `altfoerderung` (welches Objekt unter § 44 Abs 3 des früheren NÖ WFG fällt) und
+  `antragsberechtigt` (§ 1 Abs 2) werden nicht selbst geprüft; der Wortlaut des § 44 Abs 3 NÖ WFG ist nicht gelesen.
 * § 1 Abs 2 Satz 2 (Mehrfamilienhaus, Gruppenwohnbau) und § 2 Abs 2 (Obergrenzen nach der NÖ Wohnungsförderungsverordnung 1990): nicht im Text
   dieser Verordnung.
 * § 2 Abs 4 (Höchstverzinsung; die Mindestlaufzeit steht in `tilgungsdauerJahre`), Abs 5 und 6 (zwei Wohnungen im Eigenheim): Berechnung des anrechenbaren Aufwands nach dem NÖ WFG.
@@ -176,12 +186,14 @@ example : umgelegt 50000 50 100 = some 25000 := by decide
 example : umgelegt 50000 50 40 = some 50000 := by decide
 example : umgelegt 50001 50 100 = none := by decide
 
-/-- Beihilfe in Cent nach § 1 Abs 4: umgelegter Aufwand minus zumutbarer Aufwand. Der Wert kann negativ sein, wenn der Aufwand unter dem zumutbaren liegt;
+/-- Beihilfe in Cent nach § 1 Abs 4: umgelegter Aufwand minus zumutbarer Aufwand. Ohne Altförderung (§ 1 Abs 1) oder Antragsberechtigung
+    (§ 1 Abs 2) ist nach dieser Verordnung nichts zu berechnen (`none`). Der Wert kann negativ sein, wenn der Aufwand unter dem zumutbaren liegt;
     das Modell kappt nicht (die Bewilligung verlangt mehr als 7 Euro, siehe `bewilligt`). Bei „*“ (gesamter Aufwand zumutbar) 0, bei „-“
     der ganze umgelegte Aufwand (Lesart). `none`, wenn eine Rechnung nicht ohne Rest geht, das Einkommen nicht in der Tabelle steht oder mehr nahestehende Personen angegeben
     sind, als neben der antragstellenden Person im Haushalt leben können (unmögliche Eingabe). -/
-def beihilfe (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung) : Option Int :=
-  if personen ≤ nahestehend then none else
+def beihilfe (altfoerderung antragsberechtigt : Bool) (aufwand einkommen personen nahestehend tatsaechlich : Nat)
+    (minderung : Minderung) : Option Int :=
+  if !(altfoerderung && antragsberechtigt) || personen ≤ nahestehend then none else
     match umgelegt aufwand (hoechstflaeche nahestehend) tatsaechlich, zumutbar einkommen personen minderung with
     | some u, some (.betrag z) => some ((u : Int) - z)
     | some _, some .gesamt => some 0
@@ -189,18 +201,15 @@ def beihilfe (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minder
     | _, _ => none
 
 /-- **Satz (Beihilfe höchstens der umgelegte Aufwand):** Die Beihilfe überschreitet den umgelegten Aufwand nie. -/
-theorem beihilfe_hoechstens_aufwand (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung)
+theorem beihilfe_hoechstens_aufwand (altf ab : Bool) (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung)
     (u : Nat) (hu : umgelegt aufwand (hoechstflaeche nahestehend) tatsaechlich = some u)
-    (b : Int) (hb : beihilfe aufwand einkommen personen nahestehend tatsaechlich minderung = some b) :
+    (b : Int) (hb : beihilfe altf ab aufwand einkommen personen nahestehend tatsaechlich minderung = some b) :
     b ≤ (u : Int) := by
   unfold beihilfe at hb
   rw [hu] at hb
-  by_cases hp : personen = 0
-  · simp [hp] at hb
-  · by_cases hn : personen ≤ nahestehend
-    · simp [hn] at hb
-    simp only [hn, ite_false] at hb
-    cases hz : zumutbar einkommen personen minderung with
+  split at hb
+  · cases hb
+  · cases hz : zumutbar einkommen personen minderung with
     | none => simp [hz] at hb
     | some z =>
       cases z with
@@ -208,15 +217,23 @@ theorem beihilfe_hoechstens_aufwand (aufwand einkommen personen nahestehend tats
       | gesamt => simp [hz] at hb; omega
       | keiner => simp [hz] at hb; omega
 
-/-- Ob die Beihilfe bewilligt wird: nicht bei 7 Euro oder weniger (§ 1 Abs 3). `none`, wenn die Beihilfe nicht berechnet werden kann. -/
-def bewilligt (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung) : Option Bool :=
-  (beihilfe aufwand einkommen personen nahestehend tatsaechlich minderung).map (fun b => decide (700 < b))
+/-- Ob die Beihilfe nach dieser Verordnung bewilligt wird: nur bei Altförderung und Antragsberechtigung (§ 1 Abs 1 und 2), und nicht bei
+    7 Euro oder weniger (§ 1 Abs 3). `none`, wenn die Beihilfe nicht berechnet werden kann. -/
+def bewilligt (altfoerderung antragsberechtigt : Bool) (aufwand einkommen personen nahestehend tatsaechlich : Nat)
+    (minderung : Minderung) : Option Bool :=
+  if !(altfoerderung && antragsberechtigt) then some false else
+    (beihilfe altfoerderung antragsberechtigt aufwand einkommen personen nahestehend tatsaechlich minderung).map (fun b => decide (700 < b))
 
-example : beihilfe 50000 43974 1 5 40 .keine = none := by decide
-example : bewilligt 50000 43974 1 0 40 .keine = some true := by decide
-example : bewilligt 50000 43974 1 0 40 .um30 = some true := by decide
-example : bewilligt 1140 43974 1 0 40 .keine = some false := by decide
-example : bewilligt 1141 43974 1 0 40 .keine = some true := by decide
+example : beihilfe true true 50000 43974 1 5 40 .keine = none := by decide
+example : beihilfe true true 50000 43974 1 1 40 .keine = none := by decide
+example : beihilfe false true 50000 43974 1 0 40 .keine = none := by decide
+example : beihilfe true false 50000 43974 1 0 40 .keine = none := by decide
+example : bewilligt true true 50000 43974 1 0 40 .keine = some true := by decide
+example : bewilligt false true 50000 43974 1 0 40 .keine = some false := by decide
+example : bewilligt true false 50000 43974 1 0 40 .keine = some false := by decide
+example : bewilligt true true 50000 43974 1 0 40 .um30 = some true := by decide
+example : bewilligt true true 1140 43974 1 0 40 .keine = some false := by decide
+example : bewilligt true true 1141 43974 1 0 40 .keine = some true := by decide
 
 /-- Eine Änderung der Beihilfe wirkt nur, wenn sie mehr als 20 Euro beträgt (§ 5). -/
 def aenderungWirksam (alt neu : Int) : Bool := 2000 < (alt - neu).natAbs
@@ -225,11 +242,15 @@ example : aenderungWirksam 10000 7999 = true := by decide
 example : aenderungWirksam 10000 8000 = false := by decide
 
 /-- Bewilligung für einen Stichtag (Tag der Entscheidung): die Fassung ab 1. Jänner 2015 im RIS; davor `none`. -/
-def bewilligtAm (stichtag : Datum) (aufwand einkommen personen nahestehend tatsaechlich : Nat) (minderung : Minderung) : Option Bool :=
-  if Datum.le ⟨2015, 1, 1⟩ stichtag then bewilligt aufwand einkommen personen nahestehend tatsaechlich minderung else none
+def bewilligtAm (stichtag : Datum) (altfoerderung antragsberechtigt : Bool) (aufwand einkommen personen nahestehend tatsaechlich : Nat)
+    (minderung : Minderung) : Option Bool :=
+  if Datum.le ⟨2015, 1, 1⟩ stichtag then
+    bewilligt altfoerderung antragsberechtigt aufwand einkommen personen nahestehend tatsaechlich minderung
+  else none
 
-example : bewilligtAm ⟨2014, 12, 31⟩ 50000 43974 1 0 40 .keine = none := by decide
-example : bewilligtAm ⟨2015, 1, 1⟩ 50000 43974 1 0 40 .keine = some true := by decide
+example : bewilligtAm ⟨2014, 12, 31⟩ true true 50000 43974 1 0 40 .keine = none := by decide
+example : bewilligtAm ⟨2015, 1, 1⟩ true true 50000 43974 1 0 40 .keine = some true := by decide
+example : bewilligtAm ⟨2015, 1, 1⟩ false true 50000 43974 1 0 40 .keine = some false := by decide
 
 /-- Die Bewilligung gilt höchstens ein Jahr (§ 4). Lesart: die Zeit endet vor dem Jahrestag des Beginns. -/
 def bewilligungsdauerZulaessig (von bis : Datum) : Bool := Datum.le von bis && Datum.lt bis (Datum.plusJahre von 1)

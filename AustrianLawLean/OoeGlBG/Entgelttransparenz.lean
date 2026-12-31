@@ -30,10 +30,11 @@ Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001159). Quellen (RIS, 
 * **Die Berichtspflicht hängt an der Zahl der Bediensteten, nicht an der Größe der Dienststelle.** Bei 250 und mehr Bediensteten
   jährlich, bei 150 bis 249 alle drei Jahre, jeweils ab dem 7. 6. 2027; bei 100 bis 149 erst ab dem 7. 6. 2031 und dann alle drei Jahre.
   Unter 100 Bediensteten entsteht keine Pflicht nach Abs 4 (`berichtFuer`).
-* **Abhilfe ist bei jedem ungerechtfertigten Unterschied geschuldet, die gemeinsame Entgeltbewertung erst ab 5 Prozent.** Nach dem
-  letzten Satz des § 8c Abs 4 ist bei nicht gerechtfertigten Unterschieden innerhalb angemessener Frist Abhilfe zu schaffen, ohne
-  Schwelle (`abhilfePflicht`). Die gemeinsame Entgeltbewertung nach Abs 5 verlangt zusätzlich mindestens 5 Prozent in einer Gruppe
-  und dass nicht binnen sechs Monaten korrigiert wird (`bewertungPflicht`).
+* **Abhilfe ohne Schwelle, gemeinsame Entgeltbewertung erst ab 5 Prozent.** Bei nicht gerechtfertigten Unterschieden ist innerhalb
+  angemessener Frist Abhilfe zu schaffen (§ 8c Abs 4 letzter Satz, `abhilfePflicht`); der Satz steht in Abs 4, dessen Berichtspflicht
+  bei 100 Bediensteten beginnt, daher bleibt die Pflicht darunter offen (Lesart). Die gemeinsame Entgeltbewertung nach Abs 5 setzt
+  eine Berichterstattung über das Entgelt, mindestens 5 Prozent in einer Gruppe und keine Korrektur binnen sechs Monaten voraus
+  (`bewertungPflicht`).
 * **Die Auskunft ist für Bedienstete binnen zwei Monaten zu erteilen.** Das ist die Höchstfrist des Abs 2, nicht eine Ausschlussfrist
   für die Bedienstete (`auskunftFrist`).
 
@@ -91,15 +92,20 @@ def auskunftFrist (antrag : Datum) : Datum := antrag.plusMonate 2
 /-- Die Schwelle von 5 Prozent in Hundertstel-Prozent: ab 500 erfüllt das Gefälle die Voraussetzung des § 8c Abs 5. -/
 def schwelleHundertstel : Nat := 500
 
-/-- Die Abhilfepflicht nach § 8c Abs 4 letzter Satz: bei jedem Unterschied, der nicht durch objektive, geschlechtsneutrale Kriterien
-gerechtfertigt ist, ohne Schwelle. -/
-def abhilfePflicht (gerechtfertigt : Wertung) : Wertung := Wertung.nicht gerechtfertigt
+/-- Die Abhilfepflicht nach § 8c Abs 4 letzter Satz: besteht ein Unterschied (`unterschied`), der nicht durch objektive,
+geschlechtsneutrale Kriterien gerechtfertigt ist, ohne Schwelle für die Höhe. Unter 100 Bediensteten bleibt sie `offen`
+(Lesart: der Satz steht in Abs 4, dessen Berichtspflicht dort beginnt), sofern sie nicht schon aus den Tatsachen entfällt. -/
+def abhilfePflicht (bedienstete : Nat) (unterschied gerechtfertigt : Wertung) : Wertung :=
+  match Wertung.und unterschied (Wertung.nicht gerechtfertigt) with
+  | .nein => .nein
+  | k => if bedienstete < 100 then .offen else k
 
-/-- Die Pflicht zur gemeinsamen Entgeltbewertung nach § 8c Abs 5: ein Gefälle ab 5 Prozent (`gefaelle` in Hundertstel-Prozent), das nicht durch objektive,
+/-- Die Pflicht zur gemeinsamen Entgeltbewertung nach § 8c Abs 5: nur wenn sich das Gefälle aus der Berichterstattung über das
+Entgelt ergibt (`berichtErstattet`), dazu ein Gefälle ab 5 Prozent (`gefaelle` in Hundertstel-Prozent), das nicht durch objektive,
 geschlechtsneutrale Kriterien gerechtfertigt ist (`gerechtfertigt`), und das nicht innerhalb von sechs Monaten ab der
 Berichterstattung korrigiert wird (`korrigiert`). Liegt das Gefälle unter der Schwelle, ist die Pflicht sicher nicht gegeben (`nein`). -/
-def bewertungPflicht (gefaelle : Nat) (gerechtfertigt korrigiert : Wertung) : Wertung :=
-  if gefaelle < schwelleHundertstel then .nein
+def bewertungPflicht (berichtErstattet : Bool) (gefaelle : Nat) (gerechtfertigt korrigiert : Wertung) : Wertung :=
+  if !berichtErstattet || gefaelle < schwelleHundertstel then .nein
   else Wertung.und (Wertung.nicht gerechtfertigt) (Wertung.nicht korrigiert)
 
 /-- Die Frist für die Korrektur: sechs Monate ab der Berichterstattung über das Entgelt (§ 8c Abs 5). -/
@@ -115,16 +121,22 @@ example : berichtFuer 149 = some (⟨2031, 6, 7⟩, .alleDreiJahre) := by decide
 example : berichtFuer 99 = none := by decide +kernel
 
 /-- Die Schwelle: 4,99 Prozent sind unter der Schwelle (`nein`), 5,00 Prozent ohne Rechtfertigung und ohne Korrektur (`ja`). -/
-example : bewertungPflicht 499 .nein .nein = .nein := rfl
-example : abhilfePflicht .nein = .ja := rfl
-example : bewertungPflicht 500 .nein .nein = .ja := rfl
+example : bewertungPflicht true 499 .nein .nein = .nein := rfl
+example : bewertungPflicht false 500 .nein .nein = .nein := rfl
+example : bewertungPflicht true 500 .nein .nein = .ja := rfl
+example : abhilfePflicht 100 .ja .nein = .ja := rfl
+example : abhilfePflicht 99 .ja .nein = .offen := rfl
+example : abhilfePflicht 100 .nein .nein = .nein := rfl
+example : abhilfePflicht 100 .ja .ja = .nein := rfl
+example : abhilfePflicht 50 .nein .offen = .nein := rfl
+example : abhilfePflicht 100 .offen .nein = .offen := rfl
 
 /-- Eine Rechtfertigung oder eine Korrektur innerhalb der Frist nimmt die Pflicht zur gemeinsamen Bewertung weg, auch bei 5 Prozent. -/
-example : bewertungPflicht 500 .ja .nein = .nein := rfl
-example : bewertungPflicht 500 .nein .ja = .nein := rfl
+example : bewertungPflicht true 500 .ja .nein = .nein := rfl
+example : bewertungPflicht true 500 .nein .ja = .nein := rfl
 
 /-- Offene Rechtfertigung: ohne Korrektur bleibt es `offen`, nicht `ja`. -/
-example : bewertungPflicht 500 .offen .nein = .offen := rfl
+example : bewertungPflicht true 500 .offen .nein = .offen := rfl
 
 /-- Auskunft am 31. 1. 2027: die Höchstfrist endet am 31. 3. 2027 (zwei Monate, Tag 31 bleibt erhalten). -/
 example : auskunftFrist ⟨2027, 1, 31⟩ = ⟨2027, 3, 31⟩ := by decide +kernel

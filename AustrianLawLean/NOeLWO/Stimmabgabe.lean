@@ -20,7 +20,7 @@ Zitate (wörtlich):
 * **§ 44 Abs 3 Z 2:** „nicht mehr als zehn Wahlunterlagen gegen Übernahmebestätigung ausgefolgt werden“
 * **§ 44 Abs 4:** „Duplikate für abhanden gekommene oder unbrauchbar gewordene Wahlkarten oder amtliche Stimmzettel dürfen nicht ausgestellt werden.“
 * **§ 44 Abs 6:** „Bis zum 29. Tag nach dem Wahltag“
-* **§ 50 Abs 4:** „mit einer Geldstrafe bis zu € 360,--, im Falle der Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu einer Woche bestraft“
+* **§ 50 Abs 4:** „mit einer Geldstrafe bis zu“ € 360, „im Falle der Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu einer Woche bestraft“
 * **§ 56 Abs 2:** „dass die Wahlkarte dort spätestens bis zum Wahltag, 6:30 Uhr, einlangt“ … „bis zum Schließen des Wahllokals jener Sprengelwahlbehörde, in deren Wählerverzeichnis der Wähler oder die Wählerin eingetragen ist, übermittelt werden.“
 * **§ 56 Abs 4:** „Die Stimmabgabe im Wege der Briefwahl ist nichtig, wenn“
 

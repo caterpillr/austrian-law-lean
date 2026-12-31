@@ -8,15 +8,14 @@ import AustrianLawLean.SlbgVolksbefragungsG.Verfahren
 Keine Rechtsauskunft. Siehe README.
 
 Beispielfragen an die Module `BgldVolksbegehrensG`, `BgldVolksbefragungsG` und `SlbgVolksbefragungsG`. Die Antworten gelten im Modell
-nach der Fassung vom 31. Dezember 2026 und unter den Annahmen der jeweiligen Dateiköpfe. Die Wiener und niederösterreichischen Gesetze
-dieses Themas sind noch nicht formalisiert.
+nach der Fassung vom 31. Dezember 2026 und unter den Annahmen der jeweiligen Dateiköpfe.
 -/
 
 namespace AustrianLawLean.Fragen.VolksrechteLaender2
 
 /-! ## Burgenland: Volksbegehren -/
 
-/-- **Frage:** Ich möchte in Burgenland ein Volksbegehren starten. Reichen 2 000 Unterschriften für den Antrag?
+/-- **Frage:** Sie möchten in Burgenland ein Volksbegehren starten. Reichen 2 000 Unterschriften für den Antrag?
     **Antwort:** Ja. Der Antrag muss von mindestens 2 000 wahlberechtigten Personen unterzeichnet sein (§ 3 Abs 2 Bgld. Volksbegehrensgesetz). -/
 theorem frage_bgld_volksbegehren_antrag :
     AustrianLawLean.BgldVolksbegehrensG.antragZahlReicht 2000 = true := by
@@ -40,8 +39,8 @@ theorem frage_bgld_volksbegehren_gemeinden :
 
 /-! ## Burgenland: Volksbefragung -/
 
-/-- **Frage:** Ich bin 16 Jahre alt, am 25. April 2027 findet in Burgenland eine Volksbefragung statt. Darf ich teilnehmen?
-    **Antwort:** Ja, wenn ich am Stichtag das Landtagswahlrecht habe. Ich habe das 16. Lebensjahr am Abstimmungstag vollendet, und der
+/-- **Frage:** Sie sind 16 Jahre alt, am 25. April 2027 findet in Burgenland eine Volksbefragung statt. Dürfen Sie teilnehmen?
+    **Antwort:** Ja, wenn Sie am Stichtag das Landtagswahlrecht haben. Sie haben das 16. Lebensjahr am Abstimmungstag vollendet, und der
     25. April 2027 ist ein Sonntag, also ein zulässiger Abstimmungstag (§ 8 Abs 1 und § 7 Abs 2 lit a Bgld. Volksbefragungsgesetz). -/
 theorem frage_bgld_volksbefragung_sechzehn :
     AustrianLawLean.BgldVolksbefragungsG.stimmberechtigt
@@ -49,7 +48,7 @@ theorem frage_bgld_volksbefragung_sechzehn :
     AustrianLawLean.BgldVolksbefragungsG.abstimmungstagZulaessig ⟨2027, 4, 25⟩ false false = true := by
   decide +kernel
 
-/-- **Frage:** Ich habe bei einer burgenländischen Volksbefragung bei einer Frage „ja“ und „nein“ angekreuzt. Wie wird meine Stimme gezählt?
+/-- **Frage:** Sie haben bei einer burgenländischen Volksbefragung bei einer Frage ‚ja‘ und ‚nein‘ angekreuzt. Wie wird Ihre Stimme gezählt?
     **Antwort:** Die Frage ist ungültig beantwortet und zählt für keine der beiden Antworten (§ 14 Abs 1 Z 4 Bgld. Volksbefragungsgesetz). -/
 theorem frage_bgld_volksbefragung_ja_nein :
     AustrianLawLean.BgldVolksbefragungsG.ergebnisEinerFrage true true = none := by

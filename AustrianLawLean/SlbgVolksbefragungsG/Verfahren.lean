@@ -50,7 +50,7 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 
 ## Rechtsprechung
 
-Suche im RIS nach dem Titel „Salzburger Volksbefragungsgesetz“ (VwGH, LVwG, VfGH): kein Treffer.
+Suche im RIS nach dem Titel ‚Salzburger Volksbefragungsgesetz‘ (VwGH, LVwG, VfGH): kein Treffer.
 
 ## Befunde
 

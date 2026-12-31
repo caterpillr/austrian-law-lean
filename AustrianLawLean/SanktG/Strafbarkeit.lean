@@ -7,8 +7,11 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Quelle: Sanktionengesetz 2024 (SanktG 2024), Gesetzesnummer 20012831, Gesamtfassung im RIS, Stand 2026-12-31.
 Fassung: §§ 16 bis 16h in der Fassung BGBl. I Nr. 109/2026. Dokumentnummern: § 16 NOR40283186, § 16a NOR40283188, § 16b NOR40283189, § 16e NOR40283192, § 16h NOR40283195. Nach § 23 Abs 4 treten sie mit dem Tag nach der Kundmachung in Kraft,
-also am 2026-12-24 (Fassungsstichtag `fassungsstichtag`). Für Taten davor gilt der frühere Text, der hier nicht modelliert ist:
-`inFassung` gibt dafür `none` zurück, das heißt ‚offen‘, nie ‚nein‘ (§ 19 Abs 2 und § 23 Abs 4).
+also am 2026-12-24 (Fassungsstichtag `fassungsstichtag`). Für Taten davor gibt `inFassung` `none` zurück, das heißt ‚offen‘,
+nie ‚nein‘ (§ 19 Abs 2 und § 23 Abs 4). Vom früheren Text ist nur der § 16 modelliert (`rahmenVorNovelle`, Dokumentnummer
+NOR40268351, gelesen): vorsätzliche Transaktionen oder Rechtsgeschäfte (Abs 1) und Dienstleistungen (Abs 2) in einem
+„100 000 Euro übersteigenden Wert“ entgegen einer österreichischen Verordnung, einem Bescheid oder unmittelbar anwendbaren
+EU-Sanktionen, sechs Monate bis fünf Jahre, sofern keine strengere Strafe vorgeht.
 
 Annahmen:
 * Die Straftaten sind vorsätzlich, außer § 16h. Nach § 7 Abs 1 StGB ist nur vorsätzliches Handeln strafbar, wenn das Gesetz nichts anderes bestimmt; die Fahrlässigkeit
@@ -97,10 +100,8 @@ structure Verstoss16 where
   /-- Verstoß gegen eine Verordnung nach § 2 Abs 1 Z 1, 2 oder Z 7 oder einen Bescheid (§ 4 Abs 1); Z 1 und 2 für Transaktionen (Abs 1), Z 7 für Dienstleistungen (Abs 2). -/
   vorliegend : Bool
   vorsaetzlich : Bool
-  /-- Wert der Transaktion oder der Dienstleistung in Cent. Pflichtfeld. -/
+  /-- Wert der Transaktion (Abs 1) oder der Dienstleistung (Abs 2) in Cent. Die Strafdrohung ist gleich. Pflichtfeld. -/
   wertCent : Nat
-  /-- Dienstleistung nach Abs 2 statt Transaktion nach Abs 1. Die Strafdrohung ist gleich. -/
-  dienstleistung : Bool
   anderesStrenger : Bool
   deriving DecidableEq, Repr
 
@@ -109,6 +110,17 @@ def Verstoss16.rahmen (v : Verstoss16) : Rahmen :=
   if !v.vorliegend || !v.vorsaetzlich then .nichtVonDieserNorm
   else if v.anderesStrenger then .verdraengt
   else if erreicht v.wertCent then .freiheitSechsMonateBisFuenfJahre
+  else .nichtVonDieserNorm
+
+/-! ### § 16 in der Fassung vor dem 24. Dezember 2026 -/
+
+/-- Strafrahmen des § 16 SanktG 2024 in der früheren Fassung (NOR40268351). `v.vorliegend` steht hier für den Verstoß gegen eine
+österreichische Verordnung, einen Bescheid oder unmittelbar anwendbare EU-Sanktionen; die Wertgrenze ist „übersteigend“, also
+streng. -/
+def rahmenVorNovelle (v : Verstoss16) : Rahmen :=
+  if !v.vorliegend || !v.vorsaetzlich then .nichtVonDieserNorm
+  else if v.anderesStrenger then .verdraengt
+  else if schwelleCent < v.wertCent then .freiheitSechsMonateBisFuenfJahre
   else .nichtVonDieserNorm
 
 /-! ### § 16a: Verstoß gegen unmittelbar anwendbare EU-Sanktionen -/
@@ -202,15 +214,22 @@ def GrobFahrlaessig.rahmen (g : GrobFahrlaessig) : Rahmen :=
 
 /-- Vorsätzliche Transaktion über 150 000 Euro gegen eine Verordnung. -/
 def beispielTransaktion : Verstoss16 :=
-  ⟨true, true, 15000000, false, false⟩
+  ⟨true, true, 15000000, false⟩
 
 /-- Berufsgeheimnisträger, der eine Meldung nicht erstattet, was er in dieser Eigenschaft erfahren hat. -/
 def beispielMeldung : Meldung16b :=
   ⟨true, true, true, true, false⟩
 
 example : beispielTransaktion.rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
+example : ({ beispielTransaktion with anderesStrenger := true } : Verstoss16).rahmen = .verdraengt := by decide
 example : ({ beispielTransaktion with wertCent := 9999999 } : Verstoss16).rahmen = .nichtVonDieserNorm := by decide
 example : ({ beispielTransaktion with wertCent := 10000000 } : Verstoss16).rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
+example : rahmenVorNovelle beispielTransaktion = .freiheitSechsMonateBisFuenfJahre := by decide
+example : rahmenVorNovelle { beispielTransaktion with wertCent := 10000000 } = .nichtVonDieserNorm := by decide
+example : rahmenVorNovelle { beispielTransaktion with wertCent := 10000001 } = .freiheitSechsMonateBisFuenfJahre := by decide
+example : rahmenVorNovelle { beispielTransaktion with anderesStrenger := true } = .verdraengt := by decide
+example : rahmenVorNovelle { beispielTransaktion with vorsaetzlich := false } = .nichtVonDieserNorm := by decide
+example : rahmenVorNovelle { beispielTransaktion with vorliegend := false } = .nichtVonDieserNorm := by decide
 example : beispielMeldung.rahmen = .nichtZuBestrafen := by decide
 example : ({ beispielMeldung with inEigenschaftBekannt := false } : Meldung16b).rahmen = .freiheitBisEinJahrOderGeld180 := by decide
 example : (Verstoss16a.mk true true 0 true false).rahmen = .freiheitSechsMonateBisFuenfJahre := by decide

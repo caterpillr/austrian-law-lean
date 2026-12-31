@@ -27,7 +27,7 @@ Lesarten (der Wortlaut entscheidet sie nicht):
 
 KMG § 10 Abs 2c: § 3 Abs 1, 1a, 5, § 4, § 5 Abs 1 bis 3 in der Fassung BGBl. I Nr. 72/2011 ab 2012-06-30; § 3 Abs 1 in der Fassung BGBl. I Nr. 161/2013 ab 2014-01-01 (§ 10 Abs 2e). Verbringungen vor 2014-01-01 sind nicht geprüft (`befreitNach2aAb`: `none`); für 2012-06-30 bis 2013-12-31 gibt es keinen eigenen Wert.
 
-Die Voraussetzungen der Bewilligung nach § 3 Abs 1 (Z 1 bis 6, Abs 1a) sind Ermessensleitlinien; sie stehen nur als `Wertung`-Eingabe `abs1` bei der Globalbewilligung, sonst nicht modelliert.
+Die Voraussetzungen der Bewilligung nach § 3 Abs 1 (Z 1 bis 6, Abs 1a) sind Ermessensleitlinien; sie stehen nur als `Wertung`-Eingabe `abs1` bei der Globalbewilligung, sonst nicht modelliert. Die Erteilung selbst ist Ermessen („kann“); `globalbewilligung` gibt deshalb nie `ja`.
 
 ## Rechtsprechung
 
@@ -126,11 +126,14 @@ structure Globalantrag where
 def Globalantrag.ausgeschlossen (a : Globalantrag) : Bool :=
   !(a.waffengewerbe && a.regelmaessigInnerhalbEU) || a.besondereGueter
 
-/-- Ergebnis einer Globalbewilligung. Schließen die Tatsachen sie aus, ist es `nein` (feststehend schlägt offen). Sonst
-gilt die Wertung `abs1` der Voraussetzungen des § 3 Abs 1 KMG. `ja` heißt nur: die Voraussetzungen sind bejaht und die Erteilung ist möglich;
-nach § 3 Abs 1 (Ermessen, VwGH 97/01/1156) bleibt die Entscheidung der Behörde eine Ermessensentscheidung, die das Modul nicht trifft. -/
+/-- Ob eine Globalbewilligung erteilt wird: `nein`, wenn die Tatsachen sie ausschließen (feststehend schlägt offen) oder die
+Voraussetzungen des § 3 Abs 1 KMG (Wertung `abs1`) verneint sind, sonst höchstens `offen`: § 3 Abs 5 sagt „kann erteilt werden“,
+und die Entscheidung ist Ermessen (§ 3 Abs 1, VwGH 97/01/1156). -/
 def globalbewilligung (a : Globalantrag) (abs1 : Wertung) : Wertung :=
-  if a.ausgeschlossen then .nein else abs1
+  if a.ausgeschlossen then .nein
+  else match abs1 with
+    | .nein => .nein
+    | _ => .offen
 
 /-- Ende der Gültigkeit einer Globalbewilligung, die am Tag `erteilt` beginnt und `n` Zeiträume von je drei Jahren umfasst
 (Erteilung und Verlängerungen, § 3 Abs 5 KMG). Lesart: der Jahrestag zählt mit. -/
@@ -164,6 +167,8 @@ example : befreitNach2a beispielEinfuhrEU false beispielOhne = false := by decid
 example : befreitNach5Abs3 ⟨.ausfuhr, true⟩ .reparatur beispielOhne = true := by decide
 example : befreitNach5Abs3 ⟨.ausfuhr, true⟩ .reparatur beispielMinen = false := by decide
 example : globalbewilligung beispielGlobal .offen = .offen := by decide
+example : globalbewilligung beispielGlobal .ja = .offen := by decide
+example : globalbewilligung beispielGlobal .nein = .nein := by decide
 example : globalbewilligung { beispielGlobal with besondereGueter := true } .ja = .nein := by decide
 example : globalEnde ⟨2027, 3, 15⟩ 1 = ⟨2030, 3, 15⟩ := by decide
 example : aufbewahrungBis 2026 = ⟨2031, 12, 31⟩ := by decide

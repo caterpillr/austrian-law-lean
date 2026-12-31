@@ -31,6 +31,11 @@ und 5 verweist auf das ABGB (drei Jahre), ohne den Beginn zu nennen.
   Fristen des Abs 1 bis 5; die Beschwerde in Angelegenheiten der Entgelttransparenz, wenn die Dienstgeberin oder der Dienstgeber
   unterrichtet wird, auch. Ein Ende der Hemmung ist nicht geregelt: Ist sie eingetreten, bleibt eine Handlung nach dem rechnerischen
   Ende `offen` (`rechtzeitigMitHemmung`), wenn die Hemmung nicht ausgeschlossen ist.
+* **Klage nach der Geltendmachung (§ 19 Abs 1 Satz 3).** Nach dem Einlangen der Aufforderung beim Dienstgeber kann binnen „weiterer
+  drei Monate“ geklagt werden, wenn binnen drei Monaten keine Äußerung zukommt oder der Anspruch in dieser Zeit abgelehnt wird. Lesart:
+  Die weiteren drei Monate beginnen mit der Ablehnung, spätestens mit dem Ablauf der drei Monate (`klageBeginn`). Gegenlesart: Sie
+  beginnen erst nach den vollen drei Monaten, das Ende liegt dann sechs Monate nach dem Einlangen. Zwischen beiden Enden ist das
+  Ergebnis `offen` (`rechtzeitigKlage`).
 * **Verjährung (§ 19 Abs 2, Abs 5).** Die dreijährige Frist des ABGB hat keinen Beginn im Gesetz; der Beginn ist eine Eingabe.
 
 ## Befunde
@@ -52,8 +57,7 @@ Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den L
 
 * Die Hemmung der Verjährung bei Urlaub und Arbeitsfreistellung (§ 8a Abs 8) ist als eigene Funktion nur mit dem Ende des Urlaubs gerechnet, nicht
   mit dem Verfahren.
-* Die weitere Klagefrist von drei Monaten nach einer ausgebliebenen oder ablehnenden Antwort des Dienstgebers (§ 19 Abs 1 Satz 3): Sie
-  ist hier nicht gerechnet; ihren Beginn nennt der Text nicht ausdrücklich. Die Hemmung des Abs 7 erfasst die Kommissionsfrist des § 24 Abs 4
+* Die Hemmung des Abs 7 erfasst die Kommissionsfrist des § 24 Abs 4
   nicht; die Funktion `rechtzeitigMitHemmung` ignoriert deshalb die Hemmung für `kommissionDreiMonate`.
 * Die drei Monate des § 19 Abs 4 Satz 2 für den Ersatzanspruch provisorischer Beamter (ab Kenntnis der Beendigung) sind nicht als
   eigene Funktion gerechnet; sie folgen dem Muster der Abs 1 und 3.
@@ -63,7 +67,7 @@ Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den L
 
 -/
 
--- Modultabelle: § 19 Abs 1 bis 5 und 7, § 8a Abs 8, § 24 Abs 4 bis 6 und 8 Oö. Gleichbehandlungsgesetz 2021 | `endeVon`, `rechtzeitigMitHemmung`, `hemmungUrlaubEnde`, `gutachtenFrist`
+-- Modultabelle: § 19 Abs 1 bis 5 und 7, § 8a Abs 8, § 24 Abs 4 bis 6 und 8 Oö. Gleichbehandlungsgesetz 2021 | `endeVon`, `rechtzeitigMitHemmung`, `rechtzeitigKlage`, `hemmungUrlaubEnde`, `gutachtenFrist`
 
 namespace AustrianLawLean.OoeGlBG.Fristen
 
@@ -124,6 +128,23 @@ def rechtzeitigMitHemmung (f : Frist) (beginn handlung : Datum) (hemmung : Wertu
   | _, _, .nein => b
   | _, _, _ => .offen
 
+/-- Beginn der weiteren drei Monate für die Klage (§ 19 Abs 1 Satz 3, Lesart): die Ablehnung, wenn sie vor dem Ablauf der drei Monate
+nach dem Einlangen der Aufforderung zukommt, sonst der Ablauf dieser drei Monate. -/
+def klageBeginn (einlangen : Datum) (ablehnung : Option Datum) : Datum :=
+  match ablehnung with
+  | some a => if Datum.lt a (einlangen.plusMonate 3) then a else einlangen.plusMonate 3
+  | none => einlangen.plusMonate 3
+
+/-- Rechtzeitigkeit der Klage nach der Geltendmachung beim Dienstgeber (§ 19 Abs 1 Satz 3): `ja` nach der früheren Lesart des Beginns,
+`nein` erst, wenn auch die Gegenlesart (sechs Monate ab dem Einlangen) verstrichen ist und keine Hemmung nach Abs 7 in Betracht
+kommt, sonst `offen`. -/
+def rechtzeitigKlage (einlangen : Datum) (ablehnung : Option Datum) (handlung : Datum) (hemmung : Wertung) : Wertung :=
+  if rechtzeitigAvgOderArt5 ((klageBeginn einlangen ablehnung).plusMonate 3) handlung == .ja then .ja
+  else
+    match rechtzeitigAvgOderArt5 (einlangen.plusMonate 6) handlung, hemmung with
+    | .nein, .nein => .nein
+    | _, _ => .offen
+
 /-- Beginn der Fassung des § 19 (LOO40027081, 19. 6. 2026). Vor diesem Tag gibt `endeAb` kein Ende an (`none`), vorsichtshalber auch für die
 Frist des § 24. -/
 def fassungAb19 : Datum := ⟨2026, 6, 19⟩
@@ -145,6 +166,21 @@ def gutachtenFrist (einlangen : Datum) : Datum := einlangen.plusMonate 6
 def nachkommenFrist (vorschlag : Datum) : Datum := vorschlag.plusMonate 2
 
 /-! ## Beispiele und Grenzfälle -/
+
+/-- Klage nach der Geltendmachung am 1. März 2027: ohne Äußerung beginnen die weiteren drei Monate am 1. Juni, bei Ablehnung am
+15. April schon dann; eine Ablehnung nach Ablauf der drei Monate verschiebt den Beginn nicht. -/
+example : klageBeginn ⟨2027, 3, 1⟩ none = ⟨2027, 6, 1⟩ := by decide +kernel
+example : klageBeginn ⟨2027, 3, 1⟩ (some ⟨2027, 4, 15⟩) = ⟨2027, 4, 15⟩ := by decide +kernel
+example : klageBeginn ⟨2027, 3, 1⟩ (some ⟨2027, 7, 1⟩) = ⟨2027, 6, 1⟩ := by decide +kernel
+example : klageBeginn ⟨2027, 3, 1⟩ (some ⟨2027, 5, 15⟩) = ⟨2027, 5, 15⟩ := by decide +kernel
+example : klageBeginn ⟨2027, 3, 1⟩ (some ⟨2027, 6, 15⟩) = ⟨2027, 6, 1⟩ := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ (some ⟨2027, 4, 15⟩) ⟨2027, 8, 15⟩ .nein = .offen := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ (some ⟨2027, 4, 15⟩) ⟨2027, 7, 15⟩ .nein = .ja := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ (some ⟨2027, 4, 15⟩) ⟨2027, 7, 16⟩ .nein = .offen := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ none ⟨2027, 9, 1⟩ .nein = .ja := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ none ⟨2027, 9, 2⟩ .nein = .nein := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ none ⟨2027, 9, 2⟩ .ja = .offen := by decide +kernel
+example : rechtzeitigKlage ⟨2027, 3, 1⟩ (some ⟨2027, 4, 15⟩) ⟨2027, 9, 2⟩ .offen = .offen := by decide +kernel
 
 /-- § 19 Abs 2: drei Jahre ab dem 1. 2. 2027. -/
 example : endeVon .diskriminierungDreiJahre ⟨2027, 2, 1⟩ = ⟨2030, 2, 1⟩ := by decide +kernel

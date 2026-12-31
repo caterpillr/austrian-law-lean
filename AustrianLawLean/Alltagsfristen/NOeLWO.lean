@@ -61,4 +61,13 @@ theorem nlwo_fristen_wahlkarte :
     AustrianLawLean.NOeLWO.Stimmabgabe.antragZulaessig ⟨2030, 3, 3⟩ ⟨2030, 2, 28⟩ 0 .schriftlich true true = some true := by
   decide +kernel
 
+/-- Briefwahlkarte, Wahltag 3. März 2030: bei der Gemeindewahlbehörde bis 6.30 Uhr (390 Minuten), bei der eigenen
+Sprengelwahlbehörde bis zum Wahlschluss (hier 12 Uhr, 720 Minuten). -/
+theorem nlwo_fristen_briefwahl :
+    AustrianLawLean.NOeLWO.Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 390 .gemeinde 720 = some true ∧
+    AustrianLawLean.NOeLWO.Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 391 .gemeinde 720 = some false ∧
+    AustrianLawLean.NOeLWO.Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 720 .eigenerSprengel 720 = some true ∧
+    AustrianLawLean.NOeLWO.Stimmabgabe.rechtzeitigEingelangt ⟨2030, 3, 3⟩ ⟨2030, 3, 3⟩ 721 .eigenerSprengel 720 = some false := by
+  decide +kernel
+
 end AustrianLawLean.Alltagsfristen.NOeLWO

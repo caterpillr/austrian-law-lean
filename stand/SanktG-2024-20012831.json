@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20012831",
+  "indizes": [
+    "12/05 Sonstiges Internationale Angelegenheiten"
+  ],
   "normen": [
     {
       "kurz": "SanktG 2024",
@@ -12,6 +15,10 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ],
+      "notiz": "Vorfassung bis 23. Dezember 2026, zum Vergleich",
+      "historisch": [
+        "NOR40268351"
       ]
     },
     {

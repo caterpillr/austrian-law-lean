@@ -1,6 +1,5 @@
 import AustrianLawLean.OoeGlBG.Fristen
 import AustrianLawLean.OoeGlBG.Entgelttransparenz
-import AustrianLawLean.OoeAntidiskrVerfV.Bestellung
 import AustrianLawLean.SbgGlBG.Entschaedigung
 import AustrianLawLean.SbgGlBG.Fristen
 import AustrianLawLean.StmkLGlBG.Entschaedigung
@@ -9,7 +8,7 @@ import AustrianLawLean.StmkLGlBG.Fristen
 /-!
 # Fragen: Gleichbehandlung im Landesdienst in Oberösterreich, Salzburg und der Steiermark
 
-Beispielfragen an `OoeGlBG.Fristen`, `OoeGlBG.Entgelttransparenz`, `OoeAntidiskrVerfV.Bestellung`, `SbgGlBG.Entschaedigung`,
+Beispielfragen an `OoeGlBG.Fristen`, `OoeGlBG.Entgelttransparenz`, `SbgGlBG.Entschaedigung`,
 `SbgGlBG.Fristen`, `StmkLGlBG.Entschaedigung` und `StmkLGlBG.Fristen`. Die Antworten gelten in den Fassungen vom 31. Dezember 2026 und
 unter den genannten Annahmen (Zählweise, Hemmung). Keine Rechtsauskunft. Siehe README.
 -/
@@ -21,7 +20,8 @@ open AustrianLawLean.Grundlagen
 /-- **Frage:** Sie arbeiten bei einer Gemeinde in Oberösterreich. Sie haben am 2. März 2027 schriftlich erfahren, dass Ihre Bewerbung um
 einen Posten wegen Ihres Alters abgelehnt wurde. Können Sie Ihre Ansprüche rechnerisch bis zum
 2. Juni 2027 beim Dienstgeber geltend machen?
-    **Antwort:** Ja. Die Frist beträgt drei Monate ab dem Tag nach der schriftlichen Kenntnis (§ 19 Abs 1 Oö. GlBG 2021). -/
+    **Antwort:** Ja. Die Frist beträgt drei Monate ab dem Tag nach der schriftlichen Kenntnis (§ 19 Abs 1 Oö. GlBG 2021). Danach
+    müssen Sie klagen: binnen weiterer drei Monate, wenn der Dienstgeber binnen drei Monaten nicht antwortet oder ablehnt. -/
 theorem frage_ooe_antrag_dienstgeber :
     AustrianLawLean.OoeGlBG.Fristen.endeVon .dienstgeberDreiMonate ⟨2027, 3, 2⟩ = ⟨2027, 6, 2⟩ := by
   decide +kernel
@@ -35,14 +35,6 @@ theorem frage_ooe_entgeltbericht :
       some (⟨2027, 6, 7⟩, .alleDreiJahre) := by
   decide +kernel
 
-/-- **Frage:** Die Leitung der Oberösterreichischen Antidiskriminierungsstelle scheidet am 15. Juni 2033 vorzeitig aus. Muss die Funktion in Oberösterreich bis zum
-13. Juli 2033 ausgeschrieben werden?
-    **Antwort:** Ja, innerhalb von vier Wochen (§ 1 Abs 1 Satz 3 der
-    Verordnung). Die Verordnung knüpft an eine verspätete Ausschreibung keine Folge; die Frist ist eine Ordnungsvorschrift. -/
-theorem frage_ooe_ausschreibung_ende :
-    AustrianLawLean.OoeAntidiskrVerfV.ausschreibungEnde ⟨2033, 6, 15⟩ = ⟨2033, 7, 13⟩ := by
-  decide +kernel
-
 /-- **Frage:** Sie bewerben sich bei einem Salzburger Landesdienstgeber um eine Stelle, die Sie bei diskriminierungsfreier Auswahl bekommen
 hätten. Ihr Monatsbezug wäre 3 000 Euro. Beträgt Ihr Ersatzanspruch mindestens 9 000 Euro?
     **Antwort:** Ja, mindestens drei Monatsbezüge. Dieser Betrag umfasst den Vermögensschaden und die Entschädigung zusammen
@@ -50,15 +42,6 @@ hätten. Ihr Monatsbezug wäre 3 000 Euro. Beträgt Ihr Ersatzanspruch mindesten
 theorem frage_sbg_bewerbung_mindestens :
     AustrianLawLean.SbgGlBG.Entschaedigung.bewerbungsersatz .haetteStelleErhalten 300000 =
       .mindestens 900000 := rfl
-
-/-- **Frage:** Sie sind vertraglich beim Land Salzburg angestellt und haben am 1. Jänner 2020 erfahren, dass Sie nicht beruflich
-aufsteigen. Konnten Sie rechnerisch bis zum 16. November 2020 klagen?
-    **Antwort:** Ja. Die Frist beträgt neun Monate (§ 20 Abs 1 Z 1 Sbg. GlBG); weil sie am 16. März 2020 noch lief,
-    hemmt die COVID-19-Regel des § 55 Abs 1 Z 2 sie um die 46 Tage bis zum 30. April 2020. Die Regel ist erst am 4. April 2020 in
-    Kraft getreten; dass sie nach ihrem Wortlaut auch die Zeit davor erfasst, ist eine Lesart. -/
-theorem frage_sbg_covid_frist :
-    AustrianLawLean.SbgGlBG.Fristen.fristEndeCovid ⟨2020, 1, 1⟩ AustrianLawLean.SbgGlBG.Fristen.neunMonate = ⟨2020, 11, 16⟩ := by
-  decide +kernel
 
 /-- **Frage:** Sie möchten in Salzburg wegen einer Diskriminierung beim beruflichen Aufstieg die Gleichbehandlungskommission anrufen. Sie
 haben am 1. Februar 2027 davon erfahren. Können Sie den Antrag rechnerisch bis zum 1. August 2027 stellen?

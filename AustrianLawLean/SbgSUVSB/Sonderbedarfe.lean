@@ -61,14 +61,15 @@ Keine.
 * Die Geburtsleistung von 62,5 % ergibt nur dann volle Cent, wenn der Richtsatz in Cent durch 8 teilbar ist
   (`geburtHoechstbetragJeKind`); der Text rundet nicht, sonst `none`.
 * Die Haftungsübernahme nach § 5 Abs 4 schließt die Obergrenze als feststehenden Ausschluss ein: Eine Miete über der Grenze
-  ergibt `nein`, auch wenn Kaution und Prognose offen sind (`miete_ueber_grenze_nein`). Anmietung, Bezug der Hilfen und Zusage sind
-  eigene Eingaben derselben Funktion.
+  ergibt `nein`, auch wenn Kaution und Prognose offen sind (`miete_ueber_grenze_nein`). Anmietung, Bezug der Hilfen, anderweitige Deckung und Zusage
+  sind eigene Eingaben derselben Funktion.
 
 ## Nicht modelliert
 
 * § 1 Abs 1 (Leistung als Träger von Privatrechten, kein Rechtsanspruch): Befund, kein Rechenwert.
 * § 1 Abs 3 (pfandrechtliche Sicherstellung im Grundbuch) und § 1 Abs 4 (nur auf Ansuchen): Voraussetzungen ohne Rechenwert.
-* § 1 Abs 2 Satz 1 (keine Leistung, soweit der Sonderbedarf durch Hilfen, Einkommen, Vermögen oder Dritte gedeckt werden kann): weder Eingabe noch gerechnet.
+* § 1 Abs 2 Satz 1 (keine Leistung, soweit der Sonderbedarf durch Hilfen, Einkommen, Vermögen oder Dritte gedeckt werden kann): als
+  Eingabe `nichtAnderweitigDeckbar` bei `haftungUebernehmbar` und `hausratMoeglich`; bei den übrigen Funktionen nicht.
 * § 3 und § 4 Abs 2: antragsberechtigt sind nur obsorgeberechtigte Personen; keine Eingabe.
 * § 6 Abs 1 (auch Möbel und unbedingt erforderliche Reparaturen) und § 6 Abs 4 (Leben nicht Hilfe suchende Personen im Haushalt, nur anteilig; die Anteilsrechnung regelt der Text nicht).
 * § 2 (nur Sachleistungen, einmalig oder wiederkehrend): Form, kein Betrag.
@@ -76,8 +77,8 @@ Keine.
 * § 5 Abs 4 Schlussteil (Abhängigmachung von der Schadloshaltung) und Abs 1 bis 3 als Ermessensleistung ohne Betrag außer dem
   Höchstbetrag des § 5 Abs 3. § 5 Abs 3 nennt „notwendige“ und „angemessene“ Übersiedlungskosten als Bedingungen: das Modell rechnet nur
   den Deckel (`uebersiedlungBetrag`), nicht die Bedingungen.
-* § 5 Abs 5 Angemessenheit der Provision und der „zwingend zu erwerbende“ Genossenschaftsanteil: nicht geprüft; `provisionMoeglich` gibt nur
-  die Notwendigkeit der Anmietung und die Voraussetzungen des Abs 4 wieder.
+* § 5 Abs 5 Angemessenheit der Provision und der „zwingend zu erwerbende“ Genossenschaftsanteil: nicht geprüft, sondern Eingabe von
+  `provisionMoeglich`.
 * § 4 Abs 2 (Schulmittel): Minderjährigkeit, Besuch einer Schule außer Berufsschule, einmal jährlich und der Höchstbetrag Richtsatz Z 3 sind
   nicht modelliert; `schulmittelAntragszeit` gibt nur das Zeitfenster.
 * § 1 Abs 1 (Hilfen für den Lebensunterhalt und Wohnbedarf nach dem SUG als Voraussetzung) gilt nur als Eingabe der Haftung.
@@ -174,48 +175,56 @@ def obergrenzeAm (antrag : Datum) (g : Gemeinde) (personen : Nat) : Option Nat :
 
 /-- Haftungsübernahme für die Kaution nach § 5 Abs 4. Voraussetzungen des Textes: Z 1 angemessene Kaution und Z 3 positive Prognose
     (Wertungen), Z 2 Miete im Rahmen der für den Antragstag maßgeblichen Tabelle (`obergrenzeAm`), dazu die Anmietung als notwendig
-    (§ 5 Abs 4 Eingang), der Bezug von Hilfen nach dem SUG (§ 1 Abs 1) und die Zusage (§ 5 Abs 2: ein Rechtsgeschäft vor der Zusage
+    (§ 5 Abs 4 Eingang), der Bezug von Hilfen nach dem SUG (§ 1 Abs 1), dass der Bedarf nicht anders gedeckt werden kann (§ 1 Abs 2
+    Satz 1: Hilfen, Einkommen, Vermögen, Leistungen Dritter) und die Zusage (§ 5 Abs 2: ein Rechtsgeschäft vor der Zusage
     schließt aus). `nein`, sobald Z 2 oder die Zusage es ausschließt; sonst `und` aller Wertungen. `none`: Antrag vor 2021 oder keine
     Person im Haushalt. -/
 def haftungUebernehmbar (antrag : Datum) (g : Gemeinde) (personen miete : Nat) (vorZusage : Bool)
-    (anmietungNotwendig hilfenBezug kautionAngemessen prognose : Wertung) : Option Wertung :=
+    (anmietungNotwendig hilfenBezug nichtAnderweitigDeckbar kautionAngemessen prognose : Wertung) : Option Wertung :=
   match obergrenzeAm antrag g personen with
   | none => none
   | some o =>
     if o < miete || vorZusage then some nein
-    else some (und (und anmietungNotwendig hilfenBezug) (und kautionAngemessen prognose))
+    else some (und (und anmietungNotwendig (und hilfenBezug nichtAnderweitigDeckbar)) (und kautionAngemessen prognose))
 
 /-- **Satz (Obergrenze schließt aus):** Ist die Miete über der maßgeblichen Grenze, ist die Haftung `nein`, egal wie Kaution und
     Prognose stehen. -/
-theorem miete_ueber_grenze_nein (antrag : Datum) (g : Gemeinde) (p miete o : Nat) (vz : Bool) (n b k pr : Wertung)
+theorem miete_ueber_grenze_nein (antrag : Datum) (g : Gemeinde) (p miete o : Nat) (vz : Bool) (n b d k pr : Wertung)
     (ho : obergrenzeAm antrag g p = some o) (hm : o < miete) :
-    haftungUebernehmbar antrag g p miete vz n b k pr = some nein := by
+    haftungUebernehmbar antrag g p miete vz n b d k pr = some nein := by
   unfold haftungUebernehmbar
   simp [ho, hm]
 
 /-- Vor dem 1. Jänner 2021 gibt das Modell keine Antwort (§ 8). -/
-theorem haftung_vor_2021_none (antrag : Datum) (g : Gemeinde) (p miete : Nat) (vz : Bool) (n b k pr : Wertung)
+theorem haftung_vor_2021_none (antrag : Datum) (g : Gemeinde) (p miete : Nat) (vz : Bool) (n b d k pr : Wertung)
     (hf : Datum.lt antrag ⟨2021, 1, 1⟩ = true) :
-    haftungUebernehmbar antrag g p miete vz n b k pr = none := by
+    haftungUebernehmbar antrag g p miete vz n b d k pr = none := by
   unfold haftungUebernehmbar obergrenzeAm
   simp [hf]
 
-example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja ja ja = some ja := by decide
-example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58501 false ja ja ja ja = some nein := by decide
-example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 true ja ja ja ja = some nein := by decide
-example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja nein ja ja = some nein := by decide
-example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja ja offen = some offen := by decide
-example : haftungUebernehmbar ⟨2020, 12, 31⟩ .stadtSalzburg 2 58500 false ja ja ja ja = none := by decide
-example : haftungUebernehmbar ⟨2022, 12, 31⟩ .tamsweg 1 40700 false ja ja ja ja = some ja := by decide
-example : haftungUebernehmbar ⟨2022, 12, 31⟩ .tamsweg 1 40701 false ja ja ja ja = some nein := by decide
-example : haftungUebernehmbar ⟨2023, 1, 1⟩ .tamsweg 1 44000 false ja ja ja offen = some offen := by decide
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja ja ja ja = some ja := by decide
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58501 false ja ja ja ja ja = some nein := by decide
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 true ja ja ja ja ja = some nein := by decide
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja nein ja ja ja = some nein := by decide
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja ja ja offen = some offen := by decide
+example : haftungUebernehmbar ⟨2020, 12, 31⟩ .stadtSalzburg 2 58500 false ja ja ja ja ja = none := by decide
+example : haftungUebernehmbar ⟨2022, 12, 31⟩ .tamsweg 1 40700 false ja ja ja ja ja = some ja := by decide
+example : haftungUebernehmbar ⟨2022, 12, 31⟩ .tamsweg 1 40701 false ja ja ja ja ja = some nein := by decide
+example : haftungUebernehmbar ⟨2023, 1, 1⟩ .tamsweg 1 44000 false ja ja ja ja offen = some offen := by decide
 
-/-- Vermittlungsprovision und Genossenschaftsanteile (§ 5 Abs 5): nur wenn die Anmietung notwendig ist und Abs 4 erfüllt ist. -/
-def provisionMoeglich (notwendig : Bool) (abs4 : Option Wertung) : Option Wertung :=
-  abs4.map (fun w => und (ofBool notwendig) w)
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja nein ja ja = some nein := by decide
+example : haftungUebernehmbar ⟨2026, 3, 1⟩ .stadtSalzburg 2 58500 false ja ja offen ja ja = some offen := by decide
 
-example : provisionMoeglich false (some ja) = some nein := by decide
-example : provisionMoeglich true (some offen) = some offen := by decide
+/-- Vermittlungsprovision und Genossenschaftsanteile (§ 5 Abs 5): „können“ nur gewährt werden, wenn die Provision angemessen (der Anteil
+    zwingend zu erwerben) ist, die Anmietung notwendig ist und Abs 4 erfüllt ist. `ja` heißt: möglich, nicht geschuldet. -/
+def provisionMoeglich (angemessenOderZwingend : Wertung) (notwendig : Bool) (abs4 : Option Wertung) : Option Wertung :=
+  abs4.map (fun w => und angemessenOderZwingend (und (ofBool notwendig) w))
+
+example : provisionMoeglich ja false (some ja) = some nein := by decide
+example : provisionMoeglich nein true (some ja) = some nein := by decide
+example : provisionMoeglich offen true (some ja) = some offen := by decide
+example : provisionMoeglich ja true (some offen) = some offen := by decide
+example : provisionMoeglich ja true (some ja) = some ja := by decide
 
 /-- Art des Sonderbedarfs, nach der § 1 Abs 2 die Heranziehung des Vermögens regelt. -/
 inductive Sonderbedarf where
@@ -337,15 +346,21 @@ def geraetUnerlaesslich (g : Geraet) (waschgelegenheitZumutbar : Bool) : Wertung
 theorem waschmaschine_gdw (z : Bool) : geraetUnerlaesslich .waschmaschine z = ja ↔ z = false := by
   cases z <;> decide
 
-/-- Hausratleistung (§ 6 Abs 1 mit Abs 3): ausgeschlossen vor der Zusage, sonst `und` aus Unerlässlichkeit
-    und Kostengünstigkeit (Wertung der Eingabe). -/
-def hausratLeistung (g : Geraet) (kostenguenstig : Wertung) (waschgelegenheitZumutbar vorZusage : Bool) : Wertung :=
-  if vorZusage then nein else und (geraetUnerlaesslich g waschgelegenheitZumutbar) kostenguenstig
+/-- Ob eine Hausratleistung möglich ist (§ 6 Abs 1 mit § 1 Abs 1 und 2): ausgeschlossen vor der Zusage (§ 5 Abs 2 gilt hier als
+    Eingabe `vorZusage`), sonst `und` aus Unerlässlichkeit, Kostengünstigkeit (Wertung der Eingabe), Bezug der Hilfen nach dem SUG und
+    dem Umstand, dass der Bedarf nicht anders gedeckt werden kann. `ja` heißt: die Leistung „kann“ gewährt werden, nicht: sie steht zu. -/
+def hausratMoeglich (g : Geraet) (kostenguenstig hilfenBezug nichtAnderweitigDeckbar : Wertung)
+    (waschgelegenheitZumutbar vorZusage : Bool) : Wertung :=
+  if vorZusage then nein
+  else und (und (geraetUnerlaesslich g waschgelegenheitZumutbar) kostenguenstig) (und hilfenBezug nichtAnderweitigDeckbar)
 
-example : hausratLeistung .kleingeraet ja false false = nein := by decide
-example : hausratLeistung .waschmaschine ja false false = ja := by decide
-example : hausratLeistung .waschmaschine ja true false = nein := by decide
-example : hausratLeistung .herd ja false true = nein := by decide
+example : hausratMoeglich .kleingeraet ja ja ja false false = nein := by decide
+example : hausratMoeglich .waschmaschine ja ja ja false false = ja := by decide
+example : hausratMoeglich .waschmaschine ja ja ja true false = nein := by decide
+example : hausratMoeglich .herd ja ja ja false true = nein := by decide
+example : hausratMoeglich .herd ja nein ja false false = nein := by decide
+example : hausratMoeglich .herd ja ja nein false false = nein := by decide
+example : hausratMoeglich .herd ja ja offen false false = offen := by decide
 
 /-- Beibehaltung von Wohnraum (§ 7): die abwendbare Gefährdung ist eine notwendige Bedingung („nur dann“). Fehlt sie, `nein`;
     liegt sie vor, sagt der Text nicht, dass geleistet wird, also `offen`. -/

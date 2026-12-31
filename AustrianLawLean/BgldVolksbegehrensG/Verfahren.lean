@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.BgldVolksabstG.Abstimmung
+import AustrianLawLean.Landesverfassung.Volksrechte
 
 /-!
 # Burgenländisches Volksbegehrensgesetz: Antrag, Gemeindeweg, Eintragung, Stichtag und Anfechtung
@@ -57,7 +58,7 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 
 ## Rechtsprechung
 
-Suche im RIS nach dem Titel „Burgenländisches Volksbegehrensgesetz“ (VwGH, LVwG, VfGH): kein Treffer. Es gibt deshalb keinen
+Suche im RIS nach dem Titel ‚Burgenländisches Volksbegehrensgesetz‘ (VwGH, LVwG, VfGH): kein Treffer. Es gibt deshalb keinen
 Rechtssatz, den dieses Modul auslegt. Alle Lesarten oben sind Lesarten des Modells, nicht des Gerichts.
 
 ## Befunde
@@ -109,9 +110,13 @@ def bestaetigungGueltig (erteilt antrag : Grundlagen.Datum) : Bool :=
   Grundlagen.Datum.le ⟨antrag.jahr - 1, 1, 1⟩ erteilt
 
 /-- § 1 Abs 3: zehn Gemeinden mit einstimmigen (Z 1) oder 18 Gemeinden mit übereinstimmenden Beschlüssen (Z 2).
-    Lesart: Die Einstimmigkeit verlangt nur Z 1; `uebereinstimmend` zählt die einstimmigen Beschlüsse mit. -/
+    Lesart: Die Einstimmigkeit verlangt nur Z 1; `uebereinstimmend` zählt die einstimmigen Beschlüsse mit. Die beiden Wege sind die
+    Gemeindewege der Landesverfassung (Art 30 Abs 1 Bgld. L-VG, Modul `Landesverfassung/Volksrechte`). -/
 def gemeindeWegErfuellt (einstimmig uebereinstimmend : Nat) : Bool :=
-  decide (10 ≤ einstimmig) || decide (18 ≤ uebereinstimmend)
+  let lage : AustrianLawLean.Landesverfassung.Volksrechte.Lage :=
+    { gemeinden := uebereinstimmend, gemeindenEinstimmig := einstimmig }
+  AustrianLawLean.Landesverfassung.Volksrechte.erreicht (.gemeinden 10 true) lage ||
+    AustrianLawLean.Landesverfassung.Volksrechte.erreicht (.gemeinden 18 false) lage
 
 /-- § 1 Abs 4 Satz 1: Die Beschlüsse müssen innerhalb von sechs Monaten beim Präsidenten des Landtages einlangen. Der Text nennt
     keinen Anfang der Frist; er ist deshalb eine Eingabe (`fristbeginn`). Ein freier letzter Tag verschiebt das Ende (§ 24). -/

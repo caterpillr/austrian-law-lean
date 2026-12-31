@@ -20,7 +20,7 @@ Zitate (wörtlich):
 * **§ 20 Abs 1:** „Innerhalb von zehn Tagen ab Beginn der Einsichtsfrist kann jeder oder jede Wahlberechtigte im Sinne des § 4 Abs. 1 NÖ Landwirtschaftskammergesetz“ … „einen Berichtigungsantrag einbringen“
 * **§ 20 Abs 2:** „Die Berichtigungsanträge müssen bei der Gemeindewahlbehörde noch vor Ablauf der Frist gemäß Abs. 1 einlangen.“
 * **§ 20 Abs 3:** „Alle Berichtigungsanträge, auch nur mangelhaft belegte, sind von den hierzu berufenen Stellen entgegenzunehmen und weiterzuleiten.“
-* **§ 20 Abs 4:** „ist mit einer Geldstrafe bis € 360,--, im Falle der Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu einer Woche, zu bestrafen“
+* **§ 20 Abs 4:** „ist mit einer Geldstrafe bis“ € 360, „im Falle der Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu einer Woche, zu bestrafen“
 * **§ 21 Abs 1:** „innerhalb von 24 Stunden nach Einlangen des Antrages zu verständigen. Den Betroffenen steht es frei, binnen vier Tagen nach Zustellung der Verständigung“
 * **§ 22 Abs 1:** „Über den Berichtigungsantrag hat binnen sieben Tagen nach Ablauf der Frist gemäß § 20 Abs. 1 die Gemeindewahlbehörde zu entscheiden.“
 * **§ 24 Abs 1:** „binnen drei Tagen nach Zustellung der Entscheidung schriftlich Beschwerde an das Landesverwaltungsgericht erheben“

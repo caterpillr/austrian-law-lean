@@ -55,7 +55,7 @@ Die Funktionen beurteilen Verfahren, die nach dem 31. Dezember 2026 beginnen. Fr
 
 ## Rechtsprechung
 
-Suche im RIS nach dem Titel „Burgenländisches Volksbefragungsgesetz“ (VwGH, LVwG, VfGH): kein Treffer. Es gibt deshalb keinen
+Suche im RIS nach dem Titel ‚Burgenländisches Volksbefragungsgesetz‘ (VwGH, LVwG, VfGH): kein Treffer. Es gibt deshalb keinen
 Rechtssatz, den dieses Modul auslegt.
 
 ## Befunde
