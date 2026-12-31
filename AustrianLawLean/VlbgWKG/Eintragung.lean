@@ -150,6 +150,11 @@ theorem stellungnahme_frist :
     stellungnahmeRechtzeitig ⟨2014, 5, 13⟩ ⟨2014, 5, 20⟩ = .offen ∧ stellungnahmeRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 4⟩ = .offen := by
   decide +kernel
 
+/-- Die zwei Wochen enden am Dienstag, 16. März 2027; die Fassung gilt ab 14. Mai 2014. -/
+theorem stellungnahme_grenze :
+    stellungnahmeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = .ja ∧ stellungnahmeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ = .nein ∧
+    stellungnahmeRechtzeitig ⟨2014, 5, 14⟩ ⟨2014, 5, 20⟩ = .ja := by decide +kernel
+
 /-- § 10 Abs 4: Gegen einen Bescheid nach § 10 Abs 2 ist eine Beschwerde an das Landesverwaltungsgericht nicht zulässig.
     Ausgewiesen: der Wortlaut selbst, keine Rechtsfrage.
 

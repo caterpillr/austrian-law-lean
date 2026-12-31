@@ -255,6 +255,13 @@ theorem stellungnahme_frist :
     stellungnahmeRechtzeitig ⟨2013, 6, 1⟩ ⟨2013, 6, 5⟩ = .offen := by
   decide +kernel
 
+/-- Die Fassung gilt ab 1. Jänner 2014. Endete die Frist am 20. März 2020, blieb die Hemmung ab 22. März ohne Wirkung
+    (`nein`); reichte sie in die Hemmung, ist ein verspäteter Tag `offen`. -/
+theorem stellungnahme_grenze :
+    stellungnahmeRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 10⟩ = .ja ∧ stellungnahmeRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 10⟩ = .offen ∧
+    stellungnahmeRechtzeitig ⟨2020, 3, 6⟩ ⟨2020, 4, 1⟩ = .nein ∧ stellungnahmeRechtzeitig ⟨2020, 3, 7⟩ ⟨2020, 4, 1⟩ = .offen := by
+  decide +kernel
+
 /-- Am 16. September 2026 ist die Beschwerde verspätet (`nein`). -/
 theorem beschwerde_nach_ende_nein : beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ = .nein := by decide +kernel
 

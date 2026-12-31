@@ -170,4 +170,10 @@ theorem antrag_spaet_spaeter :
     anfallTag ⟨2027, 1, 15⟩ ⟨2027, 6, 1⟩ = some ⟨2027, 6, 1⟩ ∧
     anfallTag ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = none := by decide +kernel
 
+/-- Nach der jeweiligen Frist ist es zu spät: ein Tag nach 36 bzw. 24 Monaten; am letzten Tag der 24 Monate noch rechtzeitig. -/
+theorem fristen_letzter_tag :
+    rechtzeitig .kostenNachEnde ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ .nein = .nein ∧
+    rechtzeitig .unfallNachEnde ⟨2027, 3, 1⟩ ⟨2029, 3, 2⟩ .nein = .nein ∧
+    rechtzeitig .nachTod ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ .nein = .ja := by decide +kernel
+
 end AustrianLawLean.TirGemKUFG.Fristen

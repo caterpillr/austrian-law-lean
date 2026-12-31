@@ -428,4 +428,29 @@ theorem wesentliche_auswirkungen :
     verfahren { hausdach with wesentlich := .offen } = .offen ∧
     verfahren { hausdach with wesentlich := .offen, hauptzweck := true } = .ordentlich := by decide +kernel
 
+/-- Die Grenzen der einzelnen Zweige: Agri-Anlage bis 5 000 m² frei (in der Sicherheitszone bis 100 m²), bis 10 000 m²
+    Anzeige; Speicherbau bis 1 000 kWh frei, bis 4 000 kWh Anzeige. -/
+theorem zweig_grenzen :
+    verfahren { hausdach with art := .solarFreiflaeche, flaecheQm := 5001, gruenland := true, agri := true, widmungskonform := true } = .anzeige ∧
+    verfahren { hausdach with art := .solarFreiflaeche, flaecheQm := 100, gruenland := true, agri := true, widmungskonform := true, sicherheitszone := true } = .frei ∧
+    verfahren { hausdach with art := .solarFreiflaeche, flaecheQm := 101, gruenland := true, agri := true, widmungskonform := true, sicherheitszone := true } = .anzeige ∧
+    verfahren { hausdach with art := .solarFreiflaeche, flaecheQm := 10001, gruenland := true, agri := true, schutzgebietE := true } = .vereinfacht ∧
+    verfahren { hausdach with art := .batterieImGebaeude, kwh := 1001, speicherbauMitAbstand := true } = .anzeige ∧
+    verfahren { hausdach with art := .batterieImGebaeude, kwh := 4001, speicherbauMitAbstand := true } = .vereinfacht := by decide +kernel
+
+/-- Die Zeilen der Spalten für sich: Die Anzeige am Gebäude braucht Denkmalschutz oder mehr als 100 m² in der
+    Sicherheitszone und keinen Hauptzweck Stromerzeugung; der Anhang gibt dem Hausdach die Freistellung. -/
+theorem spalten_gebaeude :
+    spalte2 hausdach = false ∧ spalte2 { hausdach with sicherheitszone := true, flaecheQm := 100 } = false ∧
+    spalte2 { hausdach with sicherheitszone := true, flaecheQm := 101 } = true ∧
+    spalte2 { hausdach with flaecheQm := 101 } = false ∧
+    spalte2 { hausdach with hauptzweck := true, sicherheitszone := false } = false ∧
+    anhang hausdach = .frei := by decide +kernel
+
+/-- Wesentliche Auswirkungen führen auch dann ins ordentliche Verfahren, wenn das andere Recht eine Anzeige oder ein
+    vereinfachtes Verfahren verlangt. -/
+theorem wesentlich_mit_anderem_verfahren :
+    verfahren { hausdach with wesentlich := .ja, sonstiges := .anzeigeverfahren } = .ordentlich ∧
+    verfahren { hausdach with wesentlich := .ja, sonstiges := .vereinfachtesVerfahren } = .ordentlich := by decide +kernel
+
 end AustrianLawLean.EABG.Verfahren

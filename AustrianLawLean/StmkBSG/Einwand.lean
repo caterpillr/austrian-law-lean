@@ -105,6 +105,10 @@ example : andereBestellen ⟨2026, 12, 31⟩ 6 3 = some .ja ∧ andereBestellen 
 example : andereBestellen ⟨1999, 12, 31⟩ 10 10 = none ∧ andereBestellen ⟨2000, 5, 1⟩ 3 1 = some .offen ∧ andereBestellen ⟨2026, 12, 31⟩ 3 4 = none := by
   decide
 
+/-- Vor dem 1. Mai 2000 keine Antwort; verlangen alle drei Bediensteten eine andere Person, ist eine zu bestellen. -/
+theorem andere_bestellen_grenzen :
+    andereBestellen ⟨2000, 4, 30⟩ 3 3 = none ∧ andereBestellen ⟨2000, 5, 1⟩ 3 3 = some .ja := by decide
+
 /-- § 9 Abs 1 und 2: Steht dieser Bestellung etwas aus diesen Sätzen entgegen? `nein`, wenn die Bestellung weder erforderlich noch
 notwendig ist (Abs 1 Satz 1), wenn eine Dienststellenpersonalvertretung besteht und nicht zustimmt (Abs 2 Satz 2) oder wenn die
 Hälfte fristgerecht Einwände erhoben hat (Abs 1 Satz 3, gegen diese Person). Sonst `offen`: die Sätze nennen notwendige
