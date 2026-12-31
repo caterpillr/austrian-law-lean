@@ -96,7 +96,7 @@ open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge)
 /-- Inkrafttreten von BGBl. I Nr. 111/1999. -/
 def novelle1999Ab : Datum := ⟨1999, 7, 23⟩
 
-/-- „Mit Beginn des `n`-ten auf die Kundmachung folgenden Monats“: erster Tag des Monats, `n` Monate nach dem der Kundmachung.
+/-- Mit Beginn des `n`-ten auf die Kundmachung folgenden Monats: erster Tag des Monats, `n` Monate nach dem der Kundmachung.
     @key 10002180/p81/abs6/satz1
     @key 10002180/p81/abs6/satz2
     @key 10002180/p81/abs6/satz3

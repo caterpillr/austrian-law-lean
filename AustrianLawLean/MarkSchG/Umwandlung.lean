@@ -4,7 +4,7 @@ import AustrianLawLean.MarkSchG.Durchsetzung
 /-!
 # Marke: Unionsmarken und internationale Registrierungen (§§ 69a bis 70a MSchG 1970)
 
-Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 69a (`NOR40209589`), § 69b (`NOR40209590`), § 69c (`NOR40208705`), § 69d (`NOR40209591`), § 69e (`NOR40209600`), § 70 (`NOR40194840`), § 70a (`NOR40194841`).
+Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 69a (`NOR40209589`), § 69b (`NOR40209590`), § 69c (`NOR40208705`), § 69d (`NOR40209591`), § 69e (`NOR40209600`), § 70 (`NOR40194840`), § 70a (`NOR40194841`), § 77c (`NOR40208707`).
 
 Zitate:
 * **§ 69a Abs 1 MSchG (Auszug):** „so kann, gestützt auf die Löschungstatbestände der §§ 30 bis 34 und 66 und 66a, die Ungültigkeit der Marke nachträglich festgestellt werden, sofern der Nichtigkeits- oder Verfallsanspruch zum Zeitpunkt des Verzichts oder Erlöschens hätte durchgesetzt werden können.“

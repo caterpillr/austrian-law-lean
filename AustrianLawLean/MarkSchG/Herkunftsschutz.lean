@@ -12,7 +12,7 @@ Zitate:
 * **§ 68f Abs 2 MSchG:** „Wird eine der im Abs. 1 genannten Handlungen schuldhaft vorgenommen, so stehen dem zur Verwendung der geschützten geographischen Angabe oder Ursprungsbezeichnung Berechtigten Ansprüche in Geld in sinngemäßer Anwendung des § 53 Abs. 2, 4 und 5 zu.“
 * **§ 68g Abs 1 Satz 1 MSchG:** „Mit Beziehung auf Ansprüche auf Unterlassung, Beseitigung, Schadenersatz und Herausgabe des Gewinns nach diesem Gesetz können einstweilige Verfügungen sowohl zur Sicherung des Anspruchs selbst als auch zur Sicherung von Beweismitteln erlassen werden.“
 * **§ 68h Abs 1 MSchG:** „Wer im geschäftlichen Verkehr ohne Rechtfertigung durch das Vorliegen einer gemeinschaftsrechtlich anerkannten Ausnahmebestimmung für die Führung einer geschützten geographischen Angabe oder Ursprungsbezeichnung eine solche Angabe oder Bezeichnung“ …, Z 2: „sich widerrechtlich aneignet, nachahmt oder auf die geschützte Bezeichnung anspielt, selbst wenn der wahre Ursprung des Erzeugnisses angegeben ist oder wenn die geschützte Bezeichnung in Übersetzung oder zusammen mit Ausdrücken wie „Art“, „Typ“, „Verfahren“, „Fasson“, „Nachahmung“ oder dergleichen verwendet wird“ …
-* **Art 26 Abs 1 lit b der Verordnung (EU) 2024/1143** nennt ebenfalls Anspielungen „selbst wenn der tatsächliche Ursprung … angegeben ist“ und Zusätze wie ‚Typ‘ oder ‚wie‘.
+* **Art 26 Abs 1 lit b der Verordnung (EU) 2024/1143** nennt ebenfalls Anspielungen, auch bei Angabe des tatsächlichen Ursprungs, und Zusätze wie ‚Typ‘ oder ‚wie‘.
 
 Quelle aller Zitate: RIS und CELLAR, CC BY 4.0.
 
