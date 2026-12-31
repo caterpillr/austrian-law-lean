@@ -1,0 +1,125 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000667",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/40 Landwirtschaftliches Organisations-, Ausbildungs- und Arbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40015645",
+      "hash": "sha256:317335833c5029b7c24b2f8b4b18723c4be87273c5e30feecb945c2d7fffbc6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015646",
+      "hash": "sha256:c23a3a7aaccf10785322f016e29bfcea38c88acf5b877d060cdb0812ccffdc40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40017654",
+      "hash": "sha256:fa82438a2fe46a7aed5d9a01ca8d9734451cd1c603fcfa91689ed5450a8d6751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ],
+      "historisch": [
+        "LWI40015649"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40015651",
+      "hash": "sha256:734ad935498028604a5f6f6bd938696de1b741c39cac32d56c6008346b4a94d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40015653",
+      "hash": "sha256:eaa42b3f2fb8986b8ca241227ee89738afea9c746ea3b3147141235138d70ce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40015658",
+      "hash": "sha256:488dc81c02bee1961cd104553e7bb289982924d17601505e783a82969e882248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017655",
+      "hash": "sha256:3d6f2fbdd308111dc0d3e06ee783b372642d43ef25ce9e5f0c6efe24ee43e4a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40015661",
+      "hash": "sha256:6dfc297f368025d09f0fed618b118e978ad5f88758e89a69b6d15d165f2e778a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    }
+  ]
+}
