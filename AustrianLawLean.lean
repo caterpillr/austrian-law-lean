@@ -1428,6 +1428,8 @@ import AustrianLawLean.BgldGBezG.Nebenansprueche
 import AustrianLawLean.BgldGBezG.Pension
 import AustrianLawLean.BgldGemVerbG.Organe
 import AustrianLawLean.BgldGlBG.Entschaedigung
+import AustrianLawLean.BgldGlBG.Foerderung
+import AustrianLawLean.BgldGlBG.Organe
 import AustrianLawLean.BgldGlBG.Verfahren
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
@@ -2944,6 +2946,7 @@ import AustrianLawLean.Fragen.GewerblichVerfahren
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
+import AustrianLawLean.Fragen.GleichbehandlungBgldKtn
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
 import AustrianLawLean.Fragen.GleichbehandlungSteiermark
 import AustrianLawLean.Fragen.GleichbehandlungVerfahren
@@ -5027,6 +5030,8 @@ import AustrianLawLean.KtnKHG.Entschaedigung
 import AustrianLawLean.KtnKHG.Notfallplaene
 import AustrianLawLean.KtnKHG.Strafen
 import AustrianLawLean.KtnLGlBG.Entschaedigung
+import AustrianLawLean.KtnLGlBG.Foerderung
+import AustrianLawLean.KtnLGlBG.Organe
 import AustrianLawLean.KtnLGlBG.Verfahren
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
