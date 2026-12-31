@@ -4,7 +4,7 @@ import AustrianLawLean.Draussen.Uebersicht
 /-!
 # Entscheidungsbaum ‚Darf ich den Baum im Garten fällen?‘
 
-Der Baum auf der Seite ‚Zelten und Bäume‘ ist ein Wert: Fragen mit ‚ja‘ und ‚nein‘ und Blätter mit einem Ergebnis. Aus dem Wert
+Der Baum auf der Seite ‚Bäume fällen‘ ist ein Wert: Fragen mit ‚ja‘ und ‚nein‘ und Blätter mit einem Ergebnis. Aus dem Wert
 entstehen die Auswertung (`auswerten`) und die Zeichnung (`diagramm`). Die Wiener Schwelle und die Regel für Ersatzbäume stammen
 aus `WrBaumSchG.Draussen` (`wien_wie_gesetz`). Kein Blatt sagt ‚ja, fällen‘: Ufer, Wald, Schutzgebiet, Nistzeit und
 Bebauungsvorschriften sind nicht geprüft.

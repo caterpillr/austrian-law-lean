@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Die Zellen der Seiten site/zelten-baeume.md und site/laerm-betteln.md gegen die Sätze des Moduls `Draussen/Uebersicht.lean`
+"""Die Zellen der Seiten site/zelten.md, site/baeume-faellen.md und site/laerm-betteln.md gegen die Sätze des Moduls `Draussen/Uebersicht.lean`
 (wie verboten, Auto, Erlaubnis, wer schützt, Ersatz, was beim Betteln verboten ist, Gemeindeverordnungen), die Wiener Schwelle
 gegen `WrBaumSchG/Draussen.lean` samt Bild, die RIS-Adressen aller Diagramme und je Zeile und Seitenrest gegen die hier
 festgehaltene Prüfsumme (samt Spaltenköpfen, Links und Zahlen). Die Prüfsummen ändert man nach neuem Lesen am RIS."""
@@ -10,11 +10,11 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SEITEN = {n: (ROOT / f"site/{n}.md").read_text(encoding="utf-8") for n in ("zelten-baeume", "laerm-betteln")}
+SEITEN = {n: (ROOT / f"site/{n}.md").read_text(encoding="utf-8") for n in ("zelten", "baeume-faellen", "laerm-betteln")}
 MODUL = (ROOT / "AustrianLawLean/Draussen/Uebersicht.lean").read_text(encoding="utf-8")
 
 LAENDER = ["Burgenland", "Kärnten", "Niederösterreich", "Oberösterreich", "Salzburg", "Steiermark", "Tirol", "Vorarlberg", "Wien"]
-KOEPFE = {"zelten-baeume": ["| Land | Zelt |", "| Land | Wann ein Baum"],
+KOEPFE = {"zelten": ["| Land | Zelt |"], "baeume-faellen": ["| Land | Wann ein Baum"],
           "laerm-betteln": ["| Land | Grundregel", "| Land | Still betteln"]}
 
 # SHA-256 (10 Stellen) je Zeile: Wald und neun Länder, dann drei Tabellen zu neun Ländern, in Seitenreihenfolge.
@@ -25,7 +25,7 @@ SOLL_ZEILEN: list[str] = [
     "2c90127ab9", "6dede3fba2", "142c499f0c", "96c7fbfa74", "1a21aeb760", "4fd8c11bbf", "2eea4ba04b", "8b13562152", "8754bdd1ca",
     "514c1f6448",
 ]
-SOLL_REST = {"zelten-baeume": "c558716b06", "laerm-betteln": "3739c9d13d"}
+SOLL_REST = {"zelten": "7faba6312d", "baeume-faellen": "82e43c9056", "laerm-betteln": "5327096df8"}
 
 fehler: list[str] = []
 
@@ -104,10 +104,10 @@ def zellen(zeile: str) -> list[str]:
 
 seiten = {n: tabellen(n) for n in SEITEN}
 for n, (tab, _) in seiten.items():
-    if len(tab) != 2:
-        fehler.append(f"{n}: {len(tab)} Tabellen statt 2")
+    if len(tab) != len(KOEPFE[n]):
+        fehler.append(f"{n}: {len(tab)} Tabellen statt {len(KOEPFE[n])}")
 if not fehler:
-    tab = seiten["zelten-baeume"][0] + seiten["laerm-betteln"][0]
+    tab = seiten["zelten"][0] + seiten["baeume-faellen"][0] + seiten["laerm-betteln"][0]
     if [zellen(z)[0] for z in tab[0]] != ["Wald (ganz Österreich)"] + LAENDER:
         fehler.append("Zelttabelle: Zeilen stimmen nicht")
     for i in (1, 2, 3):
@@ -179,9 +179,8 @@ for name, text in SEITEN.items():
     for p in re.findall(r"\((AustrianLawLean/[\w/]+\.lean)\)", text):
         if not (ROOT / p).is_file():
             fehler.append(f"{name}: {p} gibt es nicht")
-    andere = "laerm-betteln" if name == "zelten-baeume" else "zelten-baeume"
-    if f"({andere}.html)" not in text:
-        fehler.append(f"{name}: Verweis auf {andere}.html fehlt")
+if "(zelten.html)" not in SEITEN["laerm-betteln"]:
+    fehler.append("laerm-betteln: Verweis auf zelten.html fehlt")
 
 # Die persönliche Anzeige in der Burgenland-Zelle hängt an der Konstante des Moduls.
 anzeige = "def gemeindeKannAnzeigeVerlangen : Bool := true" in (ROOT / "AustrianLawLean/BgldLSG/Draussen.lean").read_text(encoding="utf-8")

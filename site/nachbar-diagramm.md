@@ -23,7 +23,7 @@
 
 * **Ein Baum ist umgestürzt oder ein Ast herabgefallen:** Wer den Baum hält, haftet bei mangelnder Sorgfalt (§ 1319b ABGB). Fotografieren, melden, beraten lassen.
 * **Lärm am Abend und am Sonntag:** Zusätzlich gelten Regeln von Land und Gemeinde, siehe [Lärm und Betteln](laerm-betteln.md).
-* **Fällen Ihres eigenen Baums:** Dafür gelten die Baumschutzregeln, siehe [Zelten und Bäume fällen](zelten-baeume.md).
+* **Fällen Ihres eigenen Baums:** Dafür gelten die Baumschutzregeln, siehe [Bäume fällen](baeume-faellen.md).
 
 ## Was bewiesen ist
 

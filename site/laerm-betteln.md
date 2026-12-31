@@ -1,7 +1,7 @@
 # Lärm und Betteln
 
 Dürfen Sie um diese Zeit Rasen mähen, und dürfen Sie auf der Straße um Geld bitten? Das regeln die neun Länder, jedes anders, und
-oft zusätzlich Ihre Gemeinde. Strafhöhen stehen hier nicht. Zelten und Bäume: [Zelten und Bäume fällen](zelten-baeume.html).
+oft zusätzlich Ihre Gemeinde. Strafhöhen stehen hier nicht. Draußen schlafen: [Zelten und Wohnmobil](zelten.html).
 
 <p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 

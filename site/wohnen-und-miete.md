@@ -29,6 +29,6 @@ Mieten, kaufen, bauen und mit Nachbarn auskommen: die wichtigsten Fragen und Üb
 
 ## Dazu passend
 
-- [Lärm und Betteln](laerm-betteln.html), [Hunde](hunde.html) und [Bäume fällen](zelten-baeume.html): die neun Länder nebeneinander
+- [Lärm und Betteln](laerm-betteln.html), [Hunde](hunde.html) und [Bäume fällen](baeume-faellen.html): die neun Länder nebeneinander
 - [Fristen](fristen.html) und [Was muss ich melden?](meldepflichten.html), etwa beim Umzug
 - Im Gesetz nachlesen: [MRG](gesetze/mrg.html), [WEG](gesetze/weg-2002.html), [HeizKG](gesetze/heizkg.html)
