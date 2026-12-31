@@ -142,7 +142,7 @@ theorem bis_20mw_nicht_jaehrlich (tag : Datum) (bundesrecht : Bool) (b : Nat) (h
   split
   · simp
   · have hn : ¬ b < 1000 := by omega
-    cases bundesrecht <;> simp [hn, Nat.not_lt.mpr h2]
+    cases bundesrecht <;> simp [hn]
 
 /-- Ein Kessel mit 300 kW ohne nicht standardisierten Brennstoff: Z 1 und Z 2, 3 regeln nichts (`nichtGeregelt`, kein „nein“).
 Mit solchem Brennstoff ist die Erstprüfung vorgeschrieben, als Prozesswärme (keine Kleinfeuerung) nicht geregelt. -/
