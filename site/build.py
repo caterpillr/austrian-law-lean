@@ -2324,6 +2324,7 @@ FRAGEN_GRUPPE = {
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "VergabeGebuehren": 5,  # AustrianLawLean/Fragen/VergabeGebuehren.lean (wie LandesVergaberechtsschutz)
     "VergabeNachpruefungLaender": 5,  # AustrianLawLean/Fragen/VergabeNachpruefungLaender.lean (wie LandesVergaberechtsschutz)
+    "VergabeRechtsfolgenLaender": 5,  # AustrianLawLean/Fragen/VergabeRechtsfolgenLaender.lean (wie VergabeNachpruefungLaender)
     "KtnSHGVerfahren": 2,  # AustrianLawLean/Fragen/KtnSHGVerfahren.lean (wie SozialhilfeKaernten)
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)

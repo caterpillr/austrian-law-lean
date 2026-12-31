@@ -143,7 +143,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+        "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean",
+        "AustrianLawLean/WienVergaberechtsschutz/Rechtsfolgen.lean"
       ]
     },
     {
@@ -158,6 +159,34 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/WienVergaberechtsschutz/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017144",
+      "hash": "sha256:813e7e79dac906794c95ad227ed204944c54c1cb0a7085d7337a9799fd4bccee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "WVRG 2020",
+      "gesetzesnummer": "20000606",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LWI40014275",
+      "hash": "sha256:1a623863ff4c80a297ce84835f6a6f3e27b65d3deedcdd5f8654ad3fe34c7f04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WienVergaberechtsschutz/Rechtsfolgen.lean"
       ]
     }
   ]

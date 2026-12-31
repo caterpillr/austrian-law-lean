@@ -3581,6 +3581,7 @@ import AustrianLawLean.Fragen.VerfahrenSozialversicherung
 import AustrianLawLean.Fragen.VergabeGebuehren
 import AustrianLawLean.Fragen.VergabeNachpruefung
 import AustrianLawLean.Fragen.VergabeNachpruefungLaender
+import AustrianLawLean.Fragen.VergabeRechtsfolgenLaender
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Verkehrsrecht
@@ -5175,6 +5176,7 @@ import AustrianLawLean.LandesVergabe.Gebuehren
 import AustrianLawLean.LandesVergabe.Nachpruefung
 import AustrianLawLean.LandesVergabe.Rechtsfolgen
 import AustrianLawLean.LandesVergabe.Verfuegung
+import AustrianLawLean.LandesVergabe.Vertragskern
 import AustrianLawLean.Landtag.Fristen
 import AustrianLawLean.Landtag.Mehrheit
 import AustrianLawLean.LBewG.Kern
@@ -5658,6 +5660,7 @@ import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NoeVergNG.Fristen
 import AustrianLawLean.NoeVergNG.Gebuehren
+import AustrianLawLean.NoeVergNG.Rechtsfolgen
 import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.NOeVKG.Teilzeit
 import AustrianLawLean.NOeWBV1990.Tabelle
@@ -5904,6 +5907,7 @@ import AustrianLawLean.OoeVaeKG.Adoption
 import AustrianLawLean.OoeVaeKG.Karenz
 import AustrianLawLean.OoeVaeKG.Teilzeit
 import AustrianLawLean.OoeVergaberechtsschutz.Fristen
+import AustrianLawLean.OoeVergaberechtsschutz.Rechtsfolgen
 import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.FoerderbarePerson
 import AustrianLawLean.OoeWBFG.Foerderungswerber
@@ -7429,6 +7433,7 @@ import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirVAG.Vollzug
 import AustrianLawLean.TirVergabenachpruefung.Fristen
+import AustrianLawLean.TirVergabenachpruefung.Rechtsfolgen
 import AustrianLawLean.TirWFG.Altfoerderungen
 import AustrianLawLean.TirWFG.Ansuchen
 import AustrianLawLean.TirWFG.Beihilfe
@@ -8381,6 +8386,7 @@ import AustrianLawLean.WHLKG.Pruefberechtigte
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WienVergaberechtsschutz.Fristen
+import AustrianLawLean.WienVergaberechtsschutz.Rechtsfolgen
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
