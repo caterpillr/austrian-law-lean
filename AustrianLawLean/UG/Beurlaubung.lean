@@ -15,11 +15,10 @@ Zitate:
   und 6 kann die Beurlaubung auch während des Semesters beantragt werden.“
 * **§ 67 Abs 3 Satz 3 UG:** „Die Teilnahme an Lehrveranstaltungen, die Ablegung von Prüfungen sowie die Einreichung
   und Beurteilung wissenschaftlicher sowie künstlerischer Arbeiten ist unzulässig.“
-* **§ 143 Abs 78 UG:** „§ 59a, § 59b und § 68 Abs. 1 Z 2a in der Fassung des Bundesgesetzes BGBl. I Nr. 93/2021
-  sind für jene Studierenden anzuwenden, die ab dem Wintersemester 2022/23 zu einem Bachelor- oder Diplomstudium
-  zugelassen werden.“
-* **§ 143 Abs 41 UG (Auszug):** „§ 66 in der Fassung des Bundesgesetzes BGBl. I Nr. 131/2015 tritt mit 1. Jänner
-  2016 in Kraft und mit Ablauf des 31. Dezember 2027 außer Kraft.“
+* **§ 143 Abs 78 UG (sinngemäß):** §§ 59a, 59b und 68 Abs 1 Z 2a in der Fassung BGBl. I Nr. 93/2021 gelten für
+  Studierende, die ab dem Wintersemester 2022/23 zu einem Bachelor- oder Diplomstudium zugelassen werden.
+* **§ 143 Abs 41 UG (sinngemäß):** § 66 in der Fassung BGBl. I Nr. 131/2015 tritt mit Ablauf des 31. Dezember 2027
+  außer Kraft.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
