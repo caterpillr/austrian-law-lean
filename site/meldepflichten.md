@@ -285,5 +285,10 @@ mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier
 | Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
 |---|---|---|---|---|
 
+## Bienen
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+
 Weitere Antworten: [Meldepflicht](fragen/besuch-hotel-und-anmeldung.html), [Geburt, Tod und Namen](fragen/personenstandsgesetz-2013.html),
 [Was Sie melden müssen](fragen/was-sie-melden-muessen.html).

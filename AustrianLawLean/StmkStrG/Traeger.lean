@@ -68,20 +68,20 @@ Bestimmungen nicht abgefragt. OGH, VfGH und LVwG nicht abgefragt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p14/abs1: Ausbaugrundsätze der Straßen (Ordnungsvorschrift ohne Rechtsfolge)
-* @nicht-modelliert 20000068/p14/abs3: Bedachtnahme auf Landschafts-, Orts- und Denkmalschutz und Einvernehmen mit den Fachstellen (ohne Maßstab)
-* @nicht-modelliert 20000068/p8/abs4/satz2: Zuführung zu anderen Zwecken oder Überlassung an Gemeinden im Verhandlungsweg (‚können‘)
-* @nicht-modelliert 20000068/p10/t1/satz2-3: Erklärung als selbständiges Straßenbauwerk oder Konkurrenzobjekt (‚können‘)
-* @nicht-modelliert 20000068/p35/t1/satz1: Vorschreibung von Vorschüssen und Anteilen (‚kann‘, Höhe nach Kostenvoranschlag)
-* @nicht-modelliert 20000068/p38/abs1: Festsetzung von Ausmaß und Umfang im Einvernehmen, ohne Maßstab
-* @nicht-modelliert 20000068/p39/abs1/satz3: vertragliche Beitragsleistung Dritter (‚kann vereinbart werden‘)
-* @nicht-modelliert 20000068/p39/abs2/satz1: Vorbehalt anderweitiger Verpflichtungen und Vereinbarungen
-* @nicht-modelliert 20000068/p10/t1/satz4: Novellenvermerk des RIS, kein Normtext
-* @nicht-modelliert 20000068/p35/t1/satz3: Novellenvermerk des RIS, kein Normtext
-* @nicht-modelliert 20000068/p39/abs2/satz4: Novellenvermerk des RIS, kein Normtext
-* @nicht-modelliert 20000068/p43/abs1: Aufrechterhaltung bestehender Übung und Vereinbarungen
-* @nicht-modelliert 20000068/p45/abs5: Eintreibung rückständiger Genossenschaftsbeiträge nach dem VVG (wie § 57 Abs 2)
-* @nicht-modelliert 20000068/p45/abs6: entfallen
+* @nicht-modelliert 20000068/p14@LST40000920/abs1: Ausbaugrundsätze der Straßen (Ordnungsvorschrift ohne Rechtsfolge)
+* @nicht-modelliert 20000068/p14@LST40000920/abs3: Bedachtnahme auf Landschafts-, Orts- und Denkmalschutz und Einvernehmen mit den Fachstellen (ohne Maßstab)
+* @nicht-modelliert 20000068/p8@LST40028093/abs4/satz2: Zuführung zu anderen Zwecken oder Überlassung an Gemeinden im Verhandlungsweg (‚können‘)
+* @nicht-modelliert 20000068/p10@LST40000916/t1/satz2-3: Erklärung als selbständiges Straßenbauwerk oder Konkurrenzobjekt (‚können‘)
+* @nicht-modelliert 20000068/p35@LST40000942/t1/satz1: Vorschreibung von Vorschüssen und Anteilen (‚kann‘, Höhe nach Kostenvoranschlag)
+* @nicht-modelliert 20000068/p38@LST40000945/abs1: Festsetzung von Ausmaß und Umfang im Einvernehmen, ohne Maßstab
+* @nicht-modelliert 20000068/p39@LST40000946/abs1/satz3: vertragliche Beitragsleistung Dritter (‚kann vereinbart werden‘)
+* @nicht-modelliert 20000068/p39@LST40000946/abs2/satz1: Vorbehalt anderweitiger Verpflichtungen und Vereinbarungen
+* @nicht-modelliert 20000068/p10@LST40000916/t1/satz4: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p35@LST40000942/t1/satz3: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p39@LST40000946/abs2/satz4: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p43@LST40000949/abs1: Aufrechterhaltung bestehender Übung und Vereinbarungen
+* @nicht-modelliert 20000068/p45@LST40020476/abs5: Eintreibung rückständiger Genossenschaftsbeiträge nach dem VVG (wie § 57 Abs 2)
+* @nicht-modelliert 20000068/p45@LST40020476/abs6: entfallen
 -/
 
 -- Modultabelle: §§ 8, 10 bis 12, 14 Abs 2, 35, 37 bis 39, 43, 45, 46, 57 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Erklärung, Verwaltung, Kosten und Pflichten je Straßengattung) | `landtag_gdw`, `militaer_lichtweite_grenze`
@@ -117,7 +117,7 @@ def giltAb2021 : Datum := ⟨2021, 7, 17⟩
 /-- **§ 14 Abs 2 Satz 1**: Muss vor dem Vorhaben das Einvernehmen mit der zuständigen Militärbehörde gepflegt werden? `ja` bei
     größeren Neuanlagen, Verlegungen oder Umbauten einer Straße und beim Neubau oder der Wiederherstellung einer Straßenbrücke mit
     mindestens 600 cm Lichtweite; sonst `offen`.
-    @key 20000068/p14/abs2/satz1 -/
+    @key 20000068/p14@LST40000920/abs2/satz1 -/
 def militaerEinvernehmen (groesseresStrassenvorhaben : Wertung) (brueckeNeubauOderWiederherstellung : Bool) (lichtweiteCm : Nat) :
     Wertung :=
   if brueckeNeubauOderWiederherstellung && decide (600 ≤ lichtweiteCm) then ja
@@ -127,7 +127,7 @@ def militaerEinvernehmen (groesseresStrassenvorhaben : Wertung) (brueckeNeubauOd
 
 /-- **§ 14 Abs 2 Satz 2**: Haben die Militärbehörden das Recht, den Einbau beständiger Sicherungsanlagen zu verlangen? Ausgewiesen:
     gibt nur den Satz wieder.
-    @key 20000068/p14/abs2/satz2 -/
+    @key 20000068/p14@LST40000920/abs2/satz2 -/
 def militaerDarfSicherungsanlagenVerlangen : Bool := true
 
 /-- Brücken: ab 600 cm Lichtweite ja, darunter allein nicht entschieden. -/
@@ -139,9 +139,9 @@ theorem militaer_lichtweite_grenze :
 example : militaerDarfSicherungsanlagenVerlangen = true := by decide
 
 /-- **§ 8 Abs 1 bis 3**: welches Organ über die Maßnahme beschließt.
-    @key 20000068/p8/abs1
-    @key 20000068/p8/abs2
-    @key 20000068/p8/abs3 -/
+    @key 20000068/p8@LST40028093/abs1
+    @key 20000068/p8@LST40028093/abs2
+    @key 20000068/p8@LST40028093/abs3 -/
 def beschliesst : Gattung → Massnahme → Organ
   | .gemeindestrasse, _ | .begleitstrasse, _ | .interessentenweg, _ => .gemeindeDurchVerordnung
   | .landesstrasse, .einreihung | .landesstrasse, .neuanlage | .landesstrasse, .auflassung =>
@@ -160,14 +160,14 @@ theorem landtag_gdw (g : Gattung) (m : Massnahme) :
 
 /-- **§ 8 Abs 4 Satz 1**: Ist die Straße aufzulassen? Für Landes-, Zufahrt-, Eisenbahn-Zufahrt- und Konkurrenzstraßen, sobald sie als solche
     entbehrlich geworden ist; für die anderen Gattungen sagt Abs 4 nichts (`none`).
-    @key 20000068/p8/abs4/satz1 -/
+    @key 20000068/p8@LST40028093/abs4/satz1 -/
 def aufzulassen (g : Gattung) (entbehrlich : Wertung) : Option Wertung :=
   match g with
   | .landesstrasse | .zufahrt | .eisenbahnZufahrt | .konkurrenz => some entbehrlich
   | .gemeindestrasse | .begleitstrasse | .interessentenweg => none
 
 /-- **§ 8 Abs 5**: Darf die Gemeindestraße aufgelassen werden? Nein, wenn der Zugang der Anlieger beeinträchtigt wird; sonst offen.
-    @key 20000068/p8/abs5 -/
+    @key 20000068/p8@LST40028093/abs5 -/
 def auflassungGemeindestrasseZulaessig (zugangBeeintraechtigt : Wertung) : Wertung := und (nicht zugangBeeintraechtigt) offen
 
 example : beschliesst .landesstrasse .auflassung = .landtagAufAntragDerLandesregierung := by decide
@@ -187,7 +187,7 @@ example : auflassungGemeindestrasseZulaessig nein = offen := by decide
 
 /-- **§ 10 Satz 1**: Ist ein Brücken- oder Straßenbauwerk Teil der Straße? Ja, wenn es in ihrem Zug liegt und nicht ein anderes
     Eigentumsverhältnis nachgewiesen ist; liegt es nicht in ihrem Zug, sagt der Satz nichts (`none`).
-    @key 20000068/p10/t1/satz1 -/
+    @key 20000068/p10@LST40000916/t1/satz1 -/
 def bauwerkTeilDerStrasse (liegtImZugDerStrasse anderesEigentumNachgewiesen : Bool) : Option Bool :=
   if liegtImZugDerStrasse then some (!anderesEigentumNachgewiesen) else none
 
@@ -198,8 +198,8 @@ inductive Verwaltung where
 
 /-- **§§ 11 und 12**: wer die Straße verwaltet (Zufahrtstraßen über § 37, siehe `## Lesarten`); `none` für Konkurrenzstraßen mit anderer
     Vereinbarung.
-    @key 20000068/p11
-    @key 20000068/p12 -/
+    @key 20000068/p11@LST40000917
+    @key 20000068/p12@LST40000918 -/
 def verwaltung : Gattung → (andereVereinbarung : Bool) → Option Verwaltung
   | .landesstrasse, _ | .eisenbahnZufahrt, _ => some .landesStrassenverwaltung
   | .konkurrenz, false => some .landesStrassenverwaltung
@@ -220,7 +220,7 @@ example : verwaltung .interessentenweg false = some .gemeinde := by decide
 
 /-- **§ 35 Satz 2**: Darf die Landesregierung den Rückstand im Verwaltungsweg einbringen? Nur, wenn er rückständig ist und die Mahnung
     erfolglos war.
-    @key 20000068/p35/t1/satz2 -/
+    @key 20000068/p35@LST40000942/t1/satz2 -/
 def verwaltungswegMoeglich (rueckstaendig mahnungErfolglos : Bool) : Bool := rueckstaendig && mahnungErfolglos
 
 /-- Woraus Kosten und Erhaltung folgen. -/
@@ -230,7 +230,7 @@ inductive Kostenregel where
 
 /-- **§ 37**: Kostentragung und Erhaltung richten sich bei Zufahrtstraßen nach Vertrag, bei Eisenbahn-Zufahrtstraßen nach §§ 33 Abs 2 und
     36; für die anderen Gattungen sagt § 37 nichts.
-    @key 20000068/p37 -/
+    @key 20000068/p37@LST40028094 -/
 def zufahrtKostenregel : Gattung → Option Kostenregel
   | .zufahrt => some .vertraglich
   | .eisenbahnZufahrt => some .gesetzlich
@@ -249,7 +249,7 @@ structure Ausbaukosten where
   erhaltungBisAbnahme : Nat
 
 /-- **§ 38 Abs 2**: die auf die Konkurrenz entfallenden Kosten; die ständigen Bezüge zählen nicht.
-    @key 20000068/p38/abs2 -/
+    @key 20000068/p38@LST40000945/abs2 -/
 def konkurrenzKosten (k : Ausbaukosten) : Nat := k.bau + k.projektierung + k.reise + k.personalSonstig + k.erhaltungBisAbnahme
 
 /-- Die ständigen Bezüge ändern die Kosten der Konkurrenz nicht. Ausgewiesen: folgt unmittelbar aus der Definition. -/
@@ -262,13 +262,13 @@ example (k : Ausbaukosten) : konkurrenzKosten { k with staendigeBezuege := 0 } =
   staendige_bezuege_unerheblich k 0
 
 /-- **§ 38 Abs 3 und 4**: Wer setzt fest bzw. führt durch: die Vereinbarung, mangels einer solchen die Landesregierung.
-    @key 20000068/p38/abs3/satz1
-    @nicht-modelliert 20000068/p38/abs3/satz2: Einvernehmen mit der Dienststelle des Bundes, soweit Leistungen des Bundes in Frage kommen
-    @key 20000068/p38/abs4 -/
+    @key 20000068/p38@LST40000945/abs3/satz1
+    @nicht-modelliert 20000068/p38@LST40000945/abs3/satz2: Einvernehmen mit der Dienststelle des Bundes, soweit Leistungen des Bundes in Frage kommen
+    @key 20000068/p38@LST40000945/abs4 -/
 def teilleistungenNach (vereinbarung : Bool) : String := if vereinbarung then "Vereinbarung" else "Landesregierung"
 
 /-- **§ 38 Abs 5**: Haben die Beitragsfaktoren Einsicht in Abrechnungen und Belege?
-    @key 20000068/p38/abs5 -/
+    @key 20000068/p38@LST40000945/abs5 -/
 def einsichtsrecht (beitragsfaktor : Bool) : Option Bool := if beitragsfaktor then some true else none
 
 example : verwaltungswegMoeglich true true = true := by decide
@@ -286,35 +286,35 @@ example : einsichtsrecht false = none := by decide
 
 /-- **§ 39 Abs 1 Satz 1 und 2**: Wer muss herstellen? Gemeindestraßen die Gemeinde, Begleitstraßen die Landesstraßenverwaltung; für die
     anderen Gattungen sagt § 39 nichts.
-    @key 20000068/p39/abs1/satz1
-    @key 20000068/p39/abs1/satz2 -/
+    @key 20000068/p39@LST40000946/abs1/satz1
+    @key 20000068/p39@LST40000946/abs1/satz2 -/
 def herstellungObliegt : Gattung → Option Verwaltung
   | .gemeindestrasse => some .gemeinde
   | .begleitstrasse => some .landesStrassenverwaltung
   | _ => none
 
 /-- **§ 39 Abs 1 Satz 1**: Wer muss erhalten? Die Gemeinde, auch bei Begleitstraßen (Satz 2 nennt nur die Herstellung).
-    @key 20000068/p39/abs1/satz1 -/
+    @key 20000068/p39@LST40000946/abs1/satz1 -/
 def erhaltungObliegt : Gattung → Option Verwaltung
   | .gemeindestrasse | .begleitstrasse => some .gemeinde
   | _ => none
 
 /-- **§ 39 Abs 2 Satz 2**: Muss die Gemeinde bis zur Entscheidung weiter erhalten? Ja, bei Streit oder wenn der Verpflichtete nicht
     leistet; sonst sagt Satz 2 nichts.
-    @key 20000068/p39/abs2/satz2 -/
+    @key 20000068/p39@LST40000946/abs2/satz2 -/
 def gemeindeErhaeltVorlaeufig (streit verpflichteterLeistetNicht : Bool) : Option Bool :=
   if streit || verpflichteterLeistetNicht then some true else none
 
 /-- **§ 39 Abs 2 Satz 3** mit **§ 23 Abs 3**: Über Streit entscheidet bei Gemeindestraßen die Bezirksverwaltungsbehörde; `none`, wenn die
     Verpflichtung auf einem privaten Rechtstitel beruht, der vor den ordentlichen Gerichten auszutragen ist.
-    @key 20000068/p39/abs2/satz3 -/
+    @key 20000068/p39@LST40000946/abs2/satz3 -/
 def streitbehoerde : Gattung → (privatrechtstitelVorGericht : Bool) → Option String
   | .gemeindestrasse, false | .begleitstrasse, false => some "Bezirksverwaltungsbehörde"
   | _, _ => none
 
 /-- **§ 43 Abs 2**: Ist eine bestehende Erhaltungsverpflichtung neu zu regeln oder aufzuheben? Auf Antrag eines Beteiligten, wenn sich die
     Verkehrsverhältnisse wesentlich geändert haben.
-    @key 20000068/p43/abs2 -/
+    @key 20000068/p43@LST40000949/abs2 -/
 def neuZuRegeln (antragBeteiligter : Bool) (wesentlichGeaendert : Wertung) : Wertung := und (ofBool antragBeteiligter) wesentlichGeaendert
 
 example : herstellungObliegt .begleitstrasse = some .landesStrassenverwaltung := by decide
@@ -345,12 +345,12 @@ structure Lastentraeger where
 
 /-- **§ 45 Abs 1**: Die Kosten tragen Eigentümer und Verkehrsinteressenten; die Gemeinde muss nach Maßgabe ihres Interesses beitragen.
     `none` vor dem 26. 11. 2016.
-    @key 20000068/p45/abs1 -/
+    @key 20000068/p45@LST40020476/abs1 -/
 def lastAm (tag : Datum) : Option Lastentraeger :=
   if Datum.lt tag giltAb45 then none else some ⟨true, true⟩
 
 /-- **§ 45 Abs 2**: Wer entscheidet über Ausmaß und Art der Beiträge? Auf Antrag oder von Amts wegen die Gemeinde; sonst `none`.
-    @key 20000068/p45/abs2 -/
+    @key 20000068/p45@LST40020476/abs2 -/
 def beitragsentscheidung (antrag vonAmtsWegen : Bool) : Option Verwaltung :=
   if antrag || vonAmtsWegen then some .gemeinde else none
 
@@ -360,7 +360,7 @@ example : beitragsentscheidung false false = none := by decide
 
 /-- **§ 45 Abs 1** (VwGH 2001/06/0097): Trägt eine Kostenschätzung einen Leistungsbescheid? Eine nicht näher begründete bloße Schätzung
     nicht; sonst sagt der Rechtssatz nichts (`none`).
-    @key 20000068/p45/abs1 -/
+    @key 20000068/p45@LST40020476/abs1 -/
 def schaetzungTraegtBescheid (bloszUnbegruendeteSchaetzung : Bool) : Option Bool :=
   if bloszUnbegruendeteSchaetzung then some false else none
 
@@ -369,7 +369,7 @@ example : schaetzungTraegtBescheid false = none := by decide
 
 /-- **§ 45 Abs 3**: Kann die Gemeinde durch Verordnung eine Wegegenossenschaft bilden? Nur wenn es zur Sicherstellung der Erhaltung
     erforderlich ist; dann Ermessen.
-    @key 20000068/p45/abs3 -/
+    @key 20000068/p45@LST40020476/abs3 -/
 def genossenschaftMoeglich (zurSicherstellungErforderlich : Wertung) : Wertung := und zurSicherstellungErforderlich offen
 
 /-- Die Punkte, die die Satzung einer Wegegenossenschaft nach § 45 Abs 4 regeln muss (lit a bis k, ohne lit j). -/
@@ -383,12 +383,12 @@ def alleSatzungspunkte : List Satzungspunkt :=
    .aufloesung]
 
 /-- **§ 45 Abs 4**: Enthält die Satzung alles, was sie enthalten muss?
-    @key 20000068/p45/abs4 -/
+    @key 20000068/p45@LST40020476/abs4 -/
 def satzungVollstaendig (geregelt : List Satzungspunkt) : Bool := alleSatzungspunkte.all geregelt.contains
 
 /-- **§ 46**: Kann die Gemeinde einem Weg die Eigenschaft als Interessentenweg durch Verordnung aberkennen? Ohne weggefallenes Bedürfnis
     nein, sonst Ermessen.
-    @key 20000068/p46 -/
+    @key 20000068/p46@LST40000951 -/
 def aberkennbar (beduerfnisWeggefallen : Wertung) : Wertung := und beduerfnisWeggefallen offen
 
 example : lastAm ⟨2016, 11, 25⟩ = none := by decide
@@ -411,12 +411,12 @@ structure Leistung where
   vollstreckbareEntscheidung : Bool
 
 /-- **§ 57 Abs 1**: Ist die Ersatzvornahme durchzuführen?
-    @key 20000068/p57/abs1 -/
+    @key 20000068/p57@LST40015419/abs1 -/
 def ersatzvornahme (l : Leistung) : Bool :=
   l.arbeitsOderNaturalleistung && l.nichtOrdnungsgemaessErfuellt && l.vollstreckbareEntscheidung
 
 /-- **§ 57 Abs 2**: Sind rückständige Geldbeträge nach dem VVG einzubringen?
-    @key 20000068/p57/abs2 -/
+    @key 20000068/p57@LST40015419/abs2 -/
 def geldNachVVG (rueckstaendig vollstreckbareEntscheidung : Bool) : Bool := rueckstaendig && vollstreckbareEntscheidung
 
 example : ersatzvornahme ⟨true, true, true⟩ = true := by decide

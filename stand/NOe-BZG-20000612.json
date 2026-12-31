@@ -1,0 +1,141 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000612",
+  "indizes": [
+    "63 Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40004723",
+      "hash": "sha256:2a0fa1adeb9ecde4ede0b26f54f6b5fac90f02cc5ff42b2c78dd89fbb6c79682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Abstand.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40004728",
+      "hash": "sha256:140122017efcc31e34ae4bbcd3fd5d640ed7df71a9a7b875614b1004f12907e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Abstand.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40082338",
+      "hash": "sha256:acb2e2e1af34b85c0db910c33e82d00ec51eaa054a2df13d608eed1706861ce3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40082340",
+      "historisch": [
+        "LNO40004729"
+      ],
+      "hash": "sha256:966b94bbd438feb43a1ceacb1ae2d4abcc0b2ac12c4727e7b5ac26ef53204a54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40004730",
+      "hash": "sha256:e00dc712b16e5119972438f682e45de5a1eef93d175b9e76b01dfb4ea4ebe883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Schutzgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40004731",
+      "hash": "sha256:767cf94745b2609d0f7a292d2fb84b106460b9969986fdb1090b09eec54d619a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Schutzgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40082344",
+      "historisch": [
+        "LNO40004733"
+      ],
+      "hash": "sha256:f020237cf59ad4b2ebb8da936a42201916e9cc71a020103aa1d225a72feeded4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40082346",
+      "hash": "sha256:1bc379fee76e0d3569467811b3cdb8298714484e3881dd917663816b4f3eae04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe BZG",
+      "gesetzesnummer": "20000612",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004722",
+      "hash": "sha256:22c1571051704613df1ad78d081a588a565b699558beb31ccf344c39a45b379a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeBZG/Wanderung.lean"
+      ]
+    }
+  ]
+}

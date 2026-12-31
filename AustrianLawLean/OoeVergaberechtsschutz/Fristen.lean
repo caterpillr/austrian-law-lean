@@ -76,7 +76,7 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 * § 3 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung).
 * § 8 Abs 3 und weitere Regeln zur einstweiligen Verfügung; § 12 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs
   Wochen, längstens sechs Monate; Zeiten vor VfGH und VwGH zählen nicht).
-* § 16 Abs 1 bis 8 (Voraussetzungen und Folgen, Geldbuße), § 16a, § 22 und § 23 (Gebühren; § 23 Abs 3 nennt drei Wochen für die
+* § 22 und § 23 (Gebühren; § 23 Abs 3 nennt drei Wochen für die
   Entscheidung über den Gebührenersatz).
 
 @nicht-modelliert p3/abs1: Interesse am Vertrag und Schaden werden nicht geprüft; in den Fristfunktionen steckt nur die zeitliche Grenze
@@ -92,14 +92,6 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 @nicht-modelliert p14/abs3: unrichtig oder nicht angegebener Auftraggeber
 @nicht-modelliert p14/abs4/satz2-3: Anmerkung des RIS zur Kundmachung, kein Normtext
 @nicht-modelliert p14/abs5: Vergebührung, nicht Gegenstand der Fristfunktionen
-@nicht-modelliert p16/abs1: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p16/abs2: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p16/abs3: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p16/abs4: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p16/abs5: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p16/abs6: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p16/abs7: Geldbuße mit Bemessung; nicht nachgebaut
-@nicht-modelliert p16/abs8: Geldbuße mit Bemessung; nicht nachgebaut
 @nicht-modelliert p21/t1/satz2: Bemessung nach § 19 VStG ist Ermessen
 @nicht-modelliert p21a/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
 @nicht-modelliert p21a/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist

@@ -67,7 +67,7 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur "Heizungsanlagen-Verordnung" -
 * Der Umfang der außerordentlichen Überprüfung.
 * § 29 Abs 1 und 2 (Bekanntgabe, Meldung an die Landesregierung) und die vom Prüforgan festgesetzte angemessene Frist des Abs 4 (Wertung).
 * § 30 Abs 1 (Brennstofflager) und die Stilllegung von Kleinfeuerungsanlagen bei Grenzwerten des 2. Abschnitts (Satz 2 zweiter Fall), Abs 4 (Entsorgungsauftrag).
-* §§ 31 und 33 (Prüfberechtigte, Qualitätssicherung), §§ 34 bis 37; die Grenzwerte der §§ 18 bis 20a; Strafen (nicht in dieser Verordnung).
+* §§ 31 und 33 (Prüfberechtigte, Qualitätssicherung), §§ 34 bis 37; die Grenzwerte der §§ 18 bis 20a (`SbgHeizV.Grenzwerte`); Strafen (nicht in dieser Verordnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/

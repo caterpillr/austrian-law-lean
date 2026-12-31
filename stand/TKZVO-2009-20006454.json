@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20006454",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TKZVO 2009",
+      "gesetzesnummer": "20006454",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40172539",
+      "hash": "sha256:2daef581206611557e85ff256e57b1359f75011327e8b11256443519b560050a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TKZVO/Imker.lean"
+      ]
+    },
+    {
+      "kurz": "TKZVO 2009",
+      "gesetzesnummer": "20006454",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40172540",
+      "hash": "sha256:c3b34cb238c812fdac70a9540acaf68894c01dba92d5397320fd1cde5c1bba57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TKZVO/Imker.lean"
+      ]
+    }
+  ]
+}
