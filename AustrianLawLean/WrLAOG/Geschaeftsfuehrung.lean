@@ -10,13 +10,13 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Wiener Landarbeitsrecht-Organisationsgesetz – Wr. LAOG (Gesetzesnummer 20000667), geltende Fassung am 31. Dezember 2026
 (Gesamttext im Zwischenspeicher des Projekts, Abruf 30. Dezember 2026, 21:27). Dokumentnummern der modellierten Paragraphen in der Gesetzesnummer
 20000667 (alle seit 11. 11. 2022 in Kraft, außer § 7, dessen Fassung seit 1. 9. 2025 gilt; siehe unten): § 3 (`LWI40015645`), § 4 (`LWI40015646`),
-§ 7 (`LWI40017654`), § 9 (`LWI40015651`), § 11 (`LWI40015653`), § 16 (`LWI40015658`). Die Vorfassung von § 7 vom 11. 11. 2022
+§ 7 (`LWI40017654`), § 9 (`LWI40015651`), § 11 (`LWI40015653`), § 16 (`LWI40015658`), § 19 (`LWI40015661`). Die Vorfassung von § 7 vom 11. 11. 2022
 bis 31. 8. 2025 (`LWI40015649`) hat in Abs 2 und 3 denselben Wortlaut; sie unterscheidet sich nur in Abs 7 („Geheimhaltung“).
 
 ## Geltungsbeginn
 
-* § 19 Abs 1: „Dieses Gesetz tritt mit Ablauf des Tages seiner Kundmachung in Kraft.“ Das RIS führt als Inkrafttretensdatum den 11. November 2022
-  (LGBl. Nr. 49/2022). Ab diesem Tag rechnet das Modul (`geltungsbeginn`); für frühere Tage gibt jede Wertung `offen` aus (`vorGeltung`). Das
+* § 19 Abs 1: „Dieses Gesetz tritt mit Ablauf des Tages seiner Kundmachung in Kraft.“ Das LGBl. für Wien Nr. 49/2022 wurde am 10. November 2022
+  kundgemacht; Inkrafttretensdatum im RIS ist der 11. November 2022. Ab diesem Tag rechnet das Modul (`geltungsbeginn`); für frühere Tage gibt jede Wertung `offen` aus (`vorGeltung`). Das
   frühere Recht (Wiener Landarbeitsordnung 1990) ist nicht modelliert.
 * § 19 Abs 3: Die beim Inkrafttreten bestellten Organe bleiben bis zur Neubestellung im Amt. Bestellungen prüft das Modul nicht.
 * § 19 Abs 5 und 6: Bis zu neuen Verordnungen gelten die Vierte Durchführungsverordnung zur Wiener Landarbeitsordnung (in Teilen) und die
@@ -79,8 +79,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Die Suche im RIS (Vwgh, Lvwg, Vfgh) nach dem Titel „Wiener Landarbeitsrecht-Organisationsgesetz – Wr. LAOG“ (30. Dezember 2026) ergab keinen
-Rechtssatz zu diesem Gesetz. Die Lesarten sind deshalb ohne Rechtsprechung getroffen.
+Die Suche im RIS nach der Norm ‚Wr. LAOG‘ (Vwgh, Vfgh, Lvwg, Justiz) und nach Stichworten zur Wiener Landarbeitsordnung 1990 (Vwgh, Lvwg)
+am 31. Dezember 2026 ergab keine Treffer. Die Lesarten sind deshalb ohne Rechtsprechung getroffen.
 
 ## Nicht modelliert
 
