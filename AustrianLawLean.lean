@@ -3213,6 +3213,7 @@ import AustrianLawLean.Fragen.StiftungenOoeVbg
 import AustrianLawLean.Fragen.StiftungUmwelthaftung
 import AustrianLawLean.Fragen.StmkGemVerbOG
 import AustrianLawLean.Fragen.StmkStrassenOeffentlich
+import AustrianLawLean.Fragen.StmkZusammenlegung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.StrafregisterAuskunft
 import AustrianLawLean.Fragen.Strafvollzug
@@ -6312,6 +6313,7 @@ import AustrianLawLean.StmkWFG.Kuendigung
 import AustrianLawLean.StmkWFG.Mietzins
 import AustrianLawLean.StmkWFG.Nutzung
 import AustrianLawLean.StmkWFG.Sanierung
+import AustrianLawLean.StmkZLG.Zusammenlegung
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
 import AustrianLawLean.StPO.AbstimmungWahrspruch
