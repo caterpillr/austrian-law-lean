@@ -4,7 +4,7 @@
 
 Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 6, 7 und 31 der Kärntner Bauordnung 1996). Stand 31. Dezember 2026.
 
-Solaranlagen: Ab 1. Jänner 2027 nennt die Bauordnung sie nicht mehr bei den Vorhaben, die nur gemeldet werden. Für diese Zeit sagt das Bild ‚Offen‘. Wer die Anlage schon 2026 gemeldet hat, braucht nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz keine zusätzliche Anzeige nach diesem Gesetz. Ob die Meldung auch nach der Bauordnung reicht, ist offen.
+Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist frei, Sie brauchen keine Mitteilung, Anzeige oder Bewilligung mehr, auch nicht in Schutzzone oder Ortsbildgebiet (Erneuerbaren-Ausbau-Beschleunigungsgesetz, § 13 Abs 4). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, von einem Gewerbebetrieb errichtet werden, sonst ist sie anzuzeigen. Wer schon 2026 gemeldet hat, braucht nichts Zusätzliches. Stromspeicher bis 20 kWh im Gebäude und leise Luftwärmepumpen (40 dB am Tag, 33 dB in der Nacht) sind ebenfalls frei.
 
 ## Gartenhaus
 

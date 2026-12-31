@@ -1650,6 +1650,7 @@ import AustrianLawLean.DSG.Grundrecht
 import AustrianLawLean.DSGVO.Betroffenenrechte
 import AustrianLawLean.DuengMG.Zulassung
 import AustrianLawLean.DVG.Dienstrechtsmandat
+import AustrianLawLean.EABG.Verfahren
 import AustrianLawLean.EAG.Ausschreibung
 import AustrianLawLean.EAG.Foerdermittel
 import AustrianLawLean.EAG.Gemeinschaft

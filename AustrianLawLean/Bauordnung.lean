@@ -25,7 +25,8 @@ oder die Abgrenzung ist ein unbestimmter Rechtsbegriff). `some .frei` heißt dag
 der Bauordnung weder Bewilligung noch Anzeige noch Mitteilung. Raumordnung, Naturschutz,
 Elektrizitätsrecht, Nachbarrechte und die inhaltlichen Bauvorschriften (Abstände, Höhen, Bebauungsplan)
 gelten auch bei „frei“ weiter. Kärnten: Der Vergleich rechnet die Rechtslage bis
-31. Dezember 2026; ab 2027 gilt für Photovoltaik `KBO.verfahrenAm` (LGBl. Nr. 96/2026). Schutzzonen und Ortsbild sind keine Rechenwerte, sondern der Parameter
+31. Dezember 2026; ab 2027 gilt für Photovoltaik `KBO.verfahrenAm` (LGBl. Nr. 96/2026), und über das Verfahren entscheidet das
+EABG (`EABG.Verfahren.verfahren`; die Dachanlage am Haus ist frei). Schutzzonen und Ortsbild sind keine Rechenwerte, sondern der Parameter
 `Lage.schutzzone`; wo ein Querschnitt sie nicht abbildet, ist die Antwort `none`.
 
 ## Befunde über alle neun Länder

@@ -1113,10 +1113,12 @@ theorem test_adbg_rueckkehr :
 theorem test_adbg_uebergang :
     ADBG.Uebergang.neuesRecht ⟨2026, 12, 31⟩ = false ∧ ADBG.Uebergang.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
 
-/-- Kärnten ab 2027 (LGBl. Nr. 96/2026): Photovoltaik nicht mehr mitteilungspflichtig, Ergebnis offen. -/
+/-- Kärnten ab 2027 (LGBl. Nr. 96/2026): Photovoltaik nicht mehr mitteilungspflichtig; die Dachanlage ist nach dem EABG
+    frei. -/
 theorem test_kbo_photovoltaik_2027 :
     KBO.verfahrenAm ⟨2026, 12, 31⟩ (.photovoltaik ⟨Grundlagen.Bauen.kilowatt 8, true, 0, true⟩) Grundlagen.Bauen.Lage.hausgarten ≠
-    KBO.verfahrenAm ⟨2027, 1, 1⟩ (.photovoltaik ⟨Grundlagen.Bauen.kilowatt 8, true, 0, true⟩) Grundlagen.Bauen.Lage.hausgarten := by
+    KBO.verfahrenAm ⟨2027, 1, 1⟩ (.photovoltaik ⟨Grundlagen.Bauen.kilowatt 8, true, 0, true⟩) Grundlagen.Bauen.Lage.hausgarten ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei := by
   decide +kernel
 
 /-- Kärnten ab 2027 (LGBl. Nr. 96/2026): das Notfallverfahren genügt beim Aufzug. -/
