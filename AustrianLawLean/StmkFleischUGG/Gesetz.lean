@@ -29,7 +29,8 @@ Fleischuntersuchungsgebühren und Fleischuntersuchungsgebührengesetz (VwGH, nur
 ## Geltungsbeginn
 
 Das Gesetz gilt seit dem 1. Jänner 2008 (§ 13 Abs 1). § 4 Abs 1 in der geltenden Fassung seit dem 1. Oktober 2022, § 5a in der
-geltenden Fassung seit dem 1. Jänner 2014. Abgabeverfahren über eine vor 2008 entstandene Gebührenpflicht laufen nach altem Recht (§ 12 Abs 2).
+geltenden Fassung seit dem 1. Jänner 2014. Die Hemmungen des Frühjahrs 2020 berühren die
+Fristfunktion `zahlungRechtzeitig` nicht: Sie antwortet erst für Zustellungen ab dem 1. Oktober 2022. Abgabeverfahren über eine vor 2008 entstandene Gebührenpflicht laufen nach altem Recht (§ 12 Abs 2).
 
 ## Befunde
 
@@ -137,7 +138,8 @@ Satz 2)? Ob der Samstag ein Werktag ist, bleibt offen: `ja` bis zum letzten Tag,
 def nachweisRechtzeitig (schlachtung nachweis : Datum) : Wertung :=
   let sonnFeier : Datum → Bool := fun d => decide (Datum.wochentag d = 6) || ARG.Feiertage.istFeiertag d
   let samstagSonnFeier : Datum → Bool := fun d => decide (Datum.wochentag d = 5) || sonnFeier d
-  if Datum.le nachweis (zurueck samstagSonnFeier 10 schlachtung) then .ja
+  if Datum.lt schlachtung ⟨2014, 1, 1⟩ then .offen
+  else if Datum.le nachweis (zurueck samstagSonnFeier 10 schlachtung) then .ja
   else if Datum.lt (zurueck sonnFeier 10 schlachtung) nachweis then .nein
   else .offen
 
