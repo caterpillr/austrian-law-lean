@@ -47,7 +47,7 @@ Einzelentscheidungen, nicht verwertet).
   § 64 Abs 4 UG: Die fachlich in Frage kommenden Fachhochschul-Master- und Diplomstudiengänge gehören zur ersten Gruppe der Studien, für die
   keine Gleichwertigkeit festzustellen ist. Das hängt am Zulassungsrecht der Universität und ist nicht modelliert.
 * **VwGH Ro 2025/10/0032** (16. 6. 2026) entscheidet zum UG (§ 90 Abs 2), dass auch nach rechtskräftiger Abweisung kein
-  weiteres Nostrifizierungsverfahren an einer anderen Universität stattfindet. § 6 Abs 7 FHG hat denselben Wortlaut
+  weiteres Nostrifizierungsverfahren an einer anderen Universität stattfindet. § 6 Abs 7 FHG hat insoweit denselben Wortlaut
   („gleichzeitig oder nach der Zurückziehung“), für das FHG ist das aber nicht entschieden. Eine Abweisung ist in
   `antragZulaessig` hier keine Eingabe.
 

@@ -32,8 +32,8 @@ Abs 76). Die Funktionen meinen die heutige Fassung.
   »ein weiteres Nostrifizierungsverfahren an einer anderen Universität« aus, auch nach rechtskräftiger Abweisung an der
   ersten Universität, obwohl Satz 2 nur die Gleichzeitigkeit und die Zurückziehung nennt. Über den Fall der
   Zurückweisung hat der Gerichtshof nicht entschieden (Rz 17 der Entscheidung); er bleibt hier offen. Entschieden ist
-  das zum UG; § 6 Abs 7 FHG hat denselben Wortlaut, ist aber nicht entschieden: `UG` sperrt nach Abweisung,
-  `FHG.Grade.antragZulaessig` nimmt die Abweisung nicht als Eingabe.
+  das zum UG; § 6 Abs 7 FHG hat insoweit denselben Wortlaut (dort „bei anderen Kollegien“), dazu ist es nicht
+  entschieden: `UG` sperrt nach Abweisung, `FHG.Grade.antragZulaessig` nimmt die Abweisung nicht als Eingabe.
 
 ## Befunde
 
@@ -46,10 +46,10 @@ Abs 76). Die Funktionen meinen die heutige Fassung.
 ## Annahmen
 
 * Ob die Nostrifizierung für Beruf oder Ausbildung zwingend ist und ob die Gleichwertigkeit gegeben ist, sind Wertungen.
-* `antragZulaessig` sagt `ja`, wenn die im Gesetz genannten Voraussetzungen vorliegen; die Satzung und eine schon
-  entschiedene Sache an derselben Universität sind nicht erfasst.
   Die Nostrifizierung selbst ist nach EU-Recht nicht immer der richtige Weg (Berufsanerkennung); das prüft das Modell
   nicht.
+* `antragZulaessig` sagt `ja`, wenn die im Gesetz genannten Voraussetzungen vorliegen; die Satzung und eine schon
+  entschiedene Sache an derselben Universität sind nicht erfasst.
 
 ## Nicht modelliert
 

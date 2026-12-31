@@ -162,8 +162,9 @@ def fruehjahr2020 (bekanntgabe : Datum) : Bool := Datum.le ⟨2020, 3, 2⟩ beka
 
 /-- § 79 Abs 1 Satz 3: rechtzeitig innerhalb der Frist ab Bekanntgabe der Beurteilung. `ablegung` ist der Prüfungstag;
     danach richtet sich die Fassung: ab dem Studienjahr 2022/23 vier Wochen (28. Tag), davor zwei Wochen (BVwG
-    W227 2297002-1). `antrag` ist der Tag, an dem der Antrag bei der Universität einlangt. Bis zum letzten Tag `ja`, bei Ende an einem freien Tag danach `offen`, dann `nein`. Vor dem
-    1. Oktober 2017, für die Frist in die Unterbrechung 2020 hinein und bei unmöglicher Reihenfolge `offen`.
+    W227 2297002-1). `antrag` ist der Tag, an dem der Antrag bei der Universität einlangt. Bis zum
+    letzten Tag `ja`, bei Ende an einem freien Tag danach `offen`, dann `nein`. Für Prüfungen vor dem 1. Oktober 2017,
+    für die Frist in die Unterbrechung 2020 hinein und bei unmöglicher Reihenfolge `offen`.
     * @key 20002128/p79/abs1/satz3 -/
 def antragFrist (ablegung bekanntgabe antrag : Datum) : Wertung :=
   if Datum.lt bekanntgabe ablegung || Datum.lt antrag bekanntgabe || Datum.lt ablegung fassungAbs1Alt then .offen
