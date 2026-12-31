@@ -444,12 +444,7 @@ inductive Meldender where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1 bis 3 MeldeG.
-    @key p7/abs1/satz1
-    @key p7/abs2/satz1
-    @key p7/abs2/satz2
-    @key p7/abs3/satz1
-    @key p7/abs3/satz2 -/
+/-- § 7 Abs 1 bis 3 MeldeG. -/
 def meldender : Meldeperson → Meldender
   | .volljaehrig => .selbst
   | .minderjaehrig true => .pflegeUndErziehung
