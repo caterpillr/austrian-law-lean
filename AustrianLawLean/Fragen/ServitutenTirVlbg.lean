@@ -35,21 +35,13 @@ theorem frage_tir_uvp_20ha :
     AustrianLawLean.TirWWSG.Verfahren.uvpPflichtig ⟨2026, 6, 1⟩ true 200000 = some false := by
   decide
 
-/-- **Frage:** Ihnen wurde in Vorarlberg am 2. März 2026 mitgeteilt, dass eine Trennung von Wald und Weide geplant ist, und Sie sind der
-Naturschutzanwalt. Können Sie noch am 13. April 2026 die Feststellung beantragen, ob eine Umweltverträglichkeitsprüfung nötig ist?
-    **Antwort:** Ja, die sechs Wochen ab Zustellung enden an diesem Tag (§ 43b Abs 2 Servituten-Ablösungsgesetz). -/
-theorem frage_vlbg_antrag :
-    AustrianLawLean.VlbgSAG.Verfahren.antragEnde ⟨2026, 3, 2⟩ = some ⟨2026, 4, 13⟩ := by
+/-- **Frage:** In einem Verfahren zur Ablösung eines Weiderechts in Vorarlberg ist kein Übereinkommen zustande gekommen, und der Plan
+ist seit dem 2. März 2026 im Internet veröffentlicht. Fällt Ihre Einwendung am 17. März 2026 noch in diese Veröffentlichung?
+    **Antwort:** Nein. Die Veröffentlichung dauert 14 Tage, also bis 16. März 2026. Ob eine spätere Einwendung noch berücksichtigt
+wird, sagt das Gesetz nicht. Nächster Schritt: Reichen Sie sie trotzdem sofort ein (§ 43 Abs 4 Servituten-Ablösungsgesetz). -/
+theorem frage_vlbg_einwendung :
+    AustrianLawLean.VlbgSAG.Verfahren.einwendungInVeroeffentlichung ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by
   decide +kernel
-
-/-- **Frage:** Ihre Standortgemeinde in Vorarlberg ist mit der Feststellung nicht einverstanden, dass keine Umweltverträglichkeitsprüfung
-nötig ist. Kann die Gemeinde dagegen nach diesem Gesetz Beschwerde erheben?
-    **Antwort:** Das ist offen: Das Gesetz nennt dafür nur den Naturschutzanwalt und anerkannte Umweltorganisationen als
-beschwerdeberechtigt. Ist die Gemeinde selbst Eigentümerin oder Nutzungsberechtigte der Liegenschaften, bleiben ihre Rechte als Partei
-davon unberührt (§ 43b Abs 3 und § 43g Abs 1 Servituten-Ablösungsgesetz). -/
-theorem frage_vlbg_gemeinde :
-    AustrianLawLean.VlbgSAG.Verfahren.beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde ⟨.ja, .ja, .ja, .ja⟩ = none := by
-  decide
 
 /-- **Frage:** Ein Verfahren zur Ablösung eines Weiderechts in Vorarlberg wurde am 1. September 2025 eingeleitet. Kann sich die Behörde
 mit ihrem Plan beliebig viel Zeit lassen?

@@ -36,6 +36,17 @@ siehe `AustrianLawLean.HEG.Ueberleitung`): die Funktionen mit Stichtag liefern d
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20009440/p1/abs1/satz3: Die Entschädigung selbst richtet sich nach dem ASVG; Art und Höhe der Leistung bleiben offen.
+* @nicht-modelliert 20009440/p1/abs4/satz2: Verweis auf die Bestimmungen für Wehrpflichtige; ob ein Wehrpflichtiger nach Abs 4 erfasst ist, bleibt offen.
+* @nicht-modelliert 20009440/p1/abs7/satz1: Ansprüche aus anderen Vorschriften bleiben; das Modell sagt zu ihnen nichts.
+* @nicht-modelliert 20009440/p1/abs7/satz4: Gerechnet in HEG.Entschaedigung (Rentenbeginn).
+* @nicht-modelliert 20009440/p1/abs7/satz5: Gesamtrenten nach § 210 ASVG: ob eine Gesamtrente zu bilden ist, bleibt offen.
+* @nicht-modelliert 20009440/p1/abs7/satz6: Stützungen nach § 210 Abs 3 ASVG: ob Arbeitsunfälle mitzählen, wird nicht gerechnet.
+* @nicht-modelliert 20009440/p1/abs9/satz1: Verweis ins ASVG; weitere Voraussetzungen und Leistungen bleiben offen.
+* @nicht-modelliert 20009440/p1/abs9/satz2: Beitragsrecht außerhalb des Modells.
+* @nicht-modelliert 20009440/p1/abs9/satz3: Regress der AUVA: betrifft Dritte, nicht den Anspruch.
+* @nicht-modelliert 20009440/p2/abs1: Zuständigkeit und Weisungen; kein Ergebnis für die betroffene Person.
+* @nicht-modelliert 20009440/p2/abs4/satz1: Belehrungspflicht der militärischen Dienststelle; unterbleibt sie, sagt der Text keine Folge.
 * § 1 Abs 1 Satz 2: die Kriterien des ASVG selbst. § 1 Abs 8 Satz 1 und § 1 Abs 9: Verweise ins ASVG, HGG 2001 und HVG.
 * § 2 Abs 1 (Entscheidungsträger ist die AUVA), § 2 Abs 2 letzter Halbsatz (Weiterleitung).
 
@@ -145,7 +156,37 @@ inductive Anlass where
 /-- Steht die Aufzählung für diesen Anlass und diese Person? `ja`: der Absatz erfasst ihn. `nein` nur, wo eine
     ausdrückliche Bedingung des Absatzes fehlt (Z 9: kein Zeitsoldat mit Krankenversicherung, Arztbesuch nicht vorher
     bekanntgegeben, keine Anordnung; Z 14: keine Aufsichtspflicht): dann erfasst diese Ziffer den Weg nicht. `offen`: die
-    Aufzählung schweigt (siehe Kopf). -/
+    Aufzählung schweigt (siehe Kopf).
+    @key 20009440/p1/abs1/satz1
+    @key 20009440/p1/abs2/satz1
+    @key 20009440/p1/abs2/z1
+    @key 20009440/p1/abs2/z2
+    @key 20009440/p1/abs2/z3
+    @key 20009440/p1/abs2/z4
+    @key 20009440/p1/abs2/z5
+    @key 20009440/p1/abs2/z6
+    @key 20009440/p1/abs2/z7
+    @key 20009440/p1/abs2/s1
+    @key 20009440/p1/abs3/satz1
+    @key 20009440/p1/abs3/z1
+    @key 20009440/p1/abs3/z2
+    @key 20009440/p1/abs3/z3
+    @key 20009440/p1/abs3/z4
+    @key 20009440/p1/abs3/z5
+    @key 20009440/p1/abs3/z6
+    @key 20009440/p1/abs3/z7
+    @key 20009440/p1/abs3/z8
+    @key 20009440/p1/abs3/z9/satz1
+    @key 20009440/p1/abs3/z9/lita
+    @key 20009440/p1/abs3/z9/litb
+    @key 20009440/p1/abs3/z10
+    @key 20009440/p1/abs3/z11
+    @key 20009440/p1/abs3/z12
+    @key 20009440/p1/abs3/z13
+    @key 20009440/p1/abs3/z14
+    @key 20009440/p1/abs3/z15
+    @key 20009440/p1/abs4/satz1
+    @key 20009440/p1/abs5 -/
 def erfasst (p : Person) : Anlass → Wertung
   | .dienst => .ja
   | .taetigkeit t =>
@@ -170,7 +211,8 @@ def erfasst (p : Person) : Anlass → Wertung
 /-- Ist die Gesundheitsschädigung als Dienstbeschädigung zu entschädigen? Der Anlass nach § 1 Abs 1 bis 5 und die
     Kriterien des ASVG (`kriterien`) müssen beide vorliegen. `nein` aus `erfasst` heißt: Diese Ziffer erfasst den Weg nicht;
     ein anderer Absatz oder das ASVG kann ihn erfassen, deshalb ist das Ergebnis dann `offen`. Ein Unfall vor dem 1. Juli
-    2016: `none` (HVG). -/
+    2016: `none` (HVG).
+    @key 20009440/p1/abs1/satz2 -/
 def anerkennung (tag : Datum) (p : Person) (a : Anlass) (kriterien : Wertung) : Option Wertung :=
   if tag.lt inkrafttreten then none
   else some <|
@@ -186,7 +228,9 @@ inductive Berechtigte where
   | hinterbliebene
   deriving DecidableEq, Repr
 
-/-- Ein Tod ohne Zusammenhang mit dem Ereignis ist in Abs 6 nicht geregelt: `none`. -/
+/-- Ein Tod ohne Zusammenhang mit dem Ereignis ist in Abs 6 nicht geregelt: `none`.
+    @key 20009440/p1/abs6/satz1
+    @key 20009440/p1/abs6/satz2 -/
 def berechtigt (tot todDurchEreignis verschollen : Bool) : Option Berechtigte :=
   if verschollen || (tot && todDurchEreignis) then some .hinterbliebene
   else if tot then none
@@ -201,14 +245,16 @@ inductive Geldleistung where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 7 Satz 2: Auf Integritätsabgeltung, Abfindung und Familien- oder Taggeld besteht kein Anspruch (`nein`). Für
-    andere Geldleistungen sagt dieser Satz nichts Eigenes: `offen`. -/
+    andere Geldleistungen sagt dieser Satz nichts Eigenes: `offen`.
+    @key 20009440/p1/abs7/satz2 -/
 def anspruchAsvgGeld : Geldleistung → Wertung
   | .integritaetsabgeltung => .nein
   | .abfindungVersehrtenrente => .nein
   | .familienOderTaggeld => .nein
   | .sonstige => .offen
 
-/-- § 1 Abs 7 Satz 3: Die Versehrtenrente ruht bei Anstaltspflege nicht. Ergebnis: ruht die Rente wegen Anstaltspflege? -/
+/-- § 1 Abs 7 Satz 3: Die Versehrtenrente ruht bei Anstaltspflege nicht. Ergebnis: ruht die Rente wegen Anstaltspflege?
+    @key 20009440/p1/abs7/satz3 -/
 def ruhtBeiAnstaltspflege (tagBeginn : Datum) : Option Bool :=
   if tagBeginn.lt inkrafttreten then none else some false
 
@@ -222,7 +268,8 @@ inductive Heilbehandlungstraeger where
 
 /-- § 1 Abs 8 Satz 1: Die Heilbehandlung erfolgt bei Bestehen einer Krankenversicherung in der gesetzlichen Krankenversicherung,
     außer es besteht ein Anspruch nach dem HGG 2001 oder die AUVA führt Unfallheilbehandlung, Rehabilitation und Kur durch. Ohne
-    Krankenversicherung sagt der Satz nichts. -/
+    Krankenversicherung sagt der Satz nichts.
+    @key 20009440/p1/abs8/satz1 -/
 def heilbehandlung (versichert hgg auva : Bool) : Heilbehandlungstraeger :=
   if !versichert then .nichtGeregelt
   else if hgg then .anspruchNachHeeresgebuehrengesetz
@@ -231,7 +278,8 @@ def heilbehandlung (versichert hgg auva : Bool) : Heilbehandlungstraeger :=
 
 /-- § 1 Abs 8 Satz 2: Kostenersatz des Bundes an den Krankenversicherungsträger „ab der 27. Woche der Anstaltspflege“:
     vor Tag 183 `nein`; ab Tag 183 `offen`, weil der Anspruch außerdem „im Sinne des § 13“ HVG gegeben sein muss, das nicht
-    modelliert ist. -/
+    modelliert ist.
+    @key 20009440/p1/abs8/satz2 -/
 def kostenersatzKrankenversicherung (pflegetag : Nat) : Wertung := if decide (183 ≤ pflegetag) then .offen else .nein
 
 /-- Wo die Anmeldung eingebracht wird (§ 2 Abs 2 und 4). -/
@@ -246,20 +294,24 @@ inductive Stelle where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 2: Der Anmeldung bei der AUVA wird auch durch Anmeldung bei den genannten Stellen oder durch Niederschrift
-    entsprochen; sie gilt als ursprünglich richtig eingebracht. Andere Stellen nennt der Satz nicht: `offen`. -/
+    entsprochen; sie gilt als ursprünglich richtig eingebracht. Andere Stellen nennt der Satz nicht: `offen`.
+    @key 20009440/p2/abs2/satz1
+    @key 20009440/p2/abs2/satz2 -/
 def anmeldungWirksam : Stelle → Wertung
   | .andere => .offen
   | _ => .ja
 
 /-- § 2 Abs 3: Das Militärkommando zeigt unverzüglich an, wenn ein Wehrpflichtiger im Präsenzdienst oder eine Frau im
     Ausbildungsdienst betroffen ist (`imDienst`), ein Militärarzt die Schädigung festgestellt hat und sie zumindest mit
-    Wahrscheinlichkeit ursächlich mit dem Dienst zusammenhängt. Für andere sagt der Satz nichts: `offen`. -/
+    Wahrscheinlichkeit ursächlich mit dem Dienst zusammenhängt. Für andere sagt der Satz nichts: `offen`.
+    @key 20009440/p2/abs3 -/
 def anzeigepflichtMilitaerkommando (imDienst vomMilitaerarztFestgestellt : Bool) (wahrscheinlichUrsaechlich : Wertung) :
     Wertung :=
   if !imDienst then .offen else if vomMilitaerarztFestgestellt then wahrscheinlichUrsaechlich else .nein
 
 /-- § 2 Abs 4 Satz 2: Eine Niederschrift ist aufzunehmen, wenn der Soldat nach der Belehrung Ansprüche geltend macht und der
-    Militärarzt eine zumindest wahrscheinlich ursächliche Schädigung festgestellt hat. -/
+    Militärarzt eine zumindest wahrscheinlich ursächliche Schädigung festgestellt hat.
+    @key 20009440/p2/abs4/satz2 -/
 def niederschriftPflicht (geltendGemacht vomMilitaerarztFestgestellt : Bool) (wahrscheinlichUrsaechlich : Wertung) : Wertung :=
   if geltendGemacht && vomMilitaerarztFestgestellt then wahrscheinlichUrsaechlich else .nein
 

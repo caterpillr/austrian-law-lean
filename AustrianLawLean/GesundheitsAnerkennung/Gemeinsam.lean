@@ -8,6 +8,36 @@ Gemeinsam für `MusThG.Anerkennung`, `SanG.Anerkennung`, `SanG.Nostrifikation`, 
 `MMHmG.Nostrifikation`. Die Gesetze wiederholen dieselben Regeln; jedes Modul nennt seine Fundstelle, seine Fassung und
 den Tag, ab dem sie gilt. Die Wortlaute stehen dort.
 
+Dazu kommt § 8 des Anerkennungs- und Bewertungsgesetzes (AuBG), der für Flüchtlinge neben diesen Gesetzen gilt
+(`mitAubg`).
+
+Fassung: RIS, geltende Fassung am 31. Dezember 2026. Anerkennungs- und Bewertungsgesetz (AuBG), Gesetzesnummer `20009588`.
+Dokumentnummern: § 8 (`NOR40244498`, seit 11. 6. 2022), § 14 (`NOR40230983`).
+
+Die frühere Fassung des § 8 (ab 12. 7. 2016, ohne Vertriebene) wurde am 31. Dezember 2026 gelesen.
+
+Zitate (am 31. Dezember 2026 gegen den RIS-Text gelesen):
+* **§ 8 (Vorbehalt):** „sofern in den Materiengesetzen keine spezielleren und für die Asyl- und subsidiär Schutzberechtigten sowie
+  Drittstaatsangehörigen, die aufgrund einer Verordnung gemäß § 62 Abs. 1 AsylG 2005 über ein vorübergehendes Aufenthaltsrecht für
+  Vertriebene verfügen, im Vergleich zu diesen Bestimmungen nicht nachteiligen Regelungen für diese Verfahren vorgesehen sind“.
+* **§ 8 (Ersatzverfahren):** „sind ihre Qualifikationen durch die zuständigen Behörden in geeigneter Weise zu ermitteln und in Form des
+  entsprechenden Abschlusses für das jeweilige Verfahren zu erledigen.“
+* **§ 14 Abs 3:** „Die Bestimmungen dieses Bundesgesetzes sind auf Verfahren zur Anerkennung und Bewertung die bei Inkrafttreten
+  dieses Bundesgesetzes anhängig waren, nicht anzuwenden.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Spannungen
+
+### Ersatzverfahren für Flüchtlinge im Unionsrecht
+* **Art:** Unionsrecht
+* **Wortlaut:** Seit 1. Juli 2026 gilt Art 30 der Verordnung (EU) 2024/1347 unmittelbar: Personen mit internationalem Schutz werden bei
+  der Anerkennung ausländischer Befähigungsnachweise wie Staatsangehörige behandelt, und die Behörden erleichtern ihnen den vollen
+  Zugang auch dann, wenn sie ihre Qualifikationen nicht nachweisen können.
+* **Rechtsprechung:** Keine nachgelesen.
+* **Modell:** Nur § 8 AuBG wird gerechnet; die Verordnung ist nicht modelliert. Sie erfasst international Schutzberechtigte, nicht
+  ausdrücklich Vertriebene.
+
 ## Lesarten
 
 * **Monate (Annahme).** Ein Monatszeitraum endet am Tag mit derselben Zahl im Zielmonat, fehlt er, am letzten Tag dieses
@@ -20,12 +50,23 @@ den Tag, ab dem sie gilt. Die Wortlaute stehen dort.
 
 ## Geltungsbeginn
 
-Die Bausteine haben keine eigene Fassung. Die Gesetzesmodule antworten für Anträge vor dem Beginn der modellierten
-Fassung mit `none` (`Berufsanerkennung.abFassung`).
+Die gemeinsamen Bausteine der Berufsgesetze haben keine eigene Fassung. Die Gesetzesmodule antworten für Anträge vor dem Beginn
+der modellierten Fassung mit `none` (`Berufsanerkennung.abFassung`). § 8 AuBG gilt für Anträge ab dem 12. 7. 2016
+(Kundmachung; § 14 Abs 3), für Vertriebene ab dem 11. 6. 2022.
 
 ## Nicht modelliert
 
 * Welche Ausbildungsinhalte wesentlich verschieden sind (Wertung, Eingabe).
+* § 8 AuBG: ob eine Regel des Berufsgesetzes ‚spezieller und nicht nachteilig‘ ist (das Modell nimmt nur an, dass ein dort schon
+  bejahtes Ergebnis stehen bleibt), welches Ersatzverfahren die Behörde wählt und ob es außer den Qualifikationen auch andere
+  Unterlagen ersetzt; darum `offen` statt `nein`.
+* Verordnung (EU) 2024/1347 Art 30 (siehe Spannungen).
+* @nicht-modelliert 20009588/p8/t1/satz2: Beispiele geeigneter Verfahren (Prüfungen, Stichproben, Arbeitsproben, Gutachten); welches
+  Verfahren kommt, bleibt offen.
+* @nicht-modelliert 20009588/p8/t1/satz3: Die Behörde wählt das Verfahren nach Ermessen; das Ergebnis ist nicht vorhersehbar.
+* @nicht-modelliert 20009588/p14/abs2: Inkrafttreten des Anerkennungsportals; ohne Folge für § 8.
+* @nicht-modelliert 20009588/p14/abs4: Inkrafttreten einer Datenschutzregel; ohne Folge für § 8.
+* @nicht-modelliert 20009588/p14/abs5: Inkrafttreten einer Datenschutzregel; ohne Folge für § 8.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,6 +133,40 @@ def einzustellen (aussetzungsantrag tag : Datum) (antrag : Option Datum) : Optio
     else some (fortsetzungRechtzeitig aussetzungsantrag (if Datum.lt tag a then tag else a)).nicht
   | none => some (fortsetzungRechtzeitig aussetzungsantrag tag).nicht
 
+/-! ## Flucht: § 8 Anerkennungs- und Bewertungsgesetz -/
+
+/-- Aufenthaltsrechtlicher Status für § 8 AuBG. -/
+inductive Schutz where
+  | asylberechtigt
+  | subsidiaer
+  /-- Drittstaatsangehörige mit vorübergehendem Aufenthaltsrecht für Vertriebene (Verordnung nach § 62 Abs 1 AsylG 2005). -/
+  | vertrieben
+  /-- Keiner dieser drei. -/
+  | keiner
+  deriving DecidableEq, Repr
+
+/-- Beginn des AuBG (BGBl. I Nr. 55/2016). -/
+def aubgBeginn : Datum := ⟨2016, 7, 12⟩
+
+/-- Ab diesem Tag zählen auch Vertriebene zum Personenkreis des § 8. -/
+def aubgVertriebeneBeginn : Datum := ⟨2022, 6, 11⟩
+
+/-- Gehört die Person bei einem Antrag am Tag `antrag` zum Personenkreis des § 8 AuBG?
+    @key 20009588/p14/abs1
+    @key 20009588/p14/abs3 -/
+def aubgPersonenkreis (antrag : Datum) : Schutz → Bool
+  | .asylberechtigt | .subsidiaer => Datum.le aubgBeginn antrag
+  | .vertrieben => Datum.le aubgVertriebeneBeginn antrag
+  | .keiner => false
+
+/-- § 8 AuBG neben der Regel des Berufsgesetzes: `materie` ist, ob die Unterlagen nach dem Berufsgesetz genügen.
+    `nichtBeibringbar`: Unterlagen können aus Gründen der Fluchtsituation, die die Person nicht zu vertreten hat, nicht vorgelegt
+    werden. Gehört die Person zum Personenkreis, wird aus einem `nein` höchstens `offen` (die Behörde ermittelt die Qualifikation);
+    ein `ja` bleibt.
+    @key 20009588/p8/t1/satz1 -/
+def mitAubg (antrag : Datum) (schutz : Schutz) (nichtBeibringbar materie : Wertung) : Wertung :=
+  if aubgPersonenkreis antrag schutz then Wertung.oder materie (Wertung.und nichtBeibringbar .offen) else materie
+
 /-! ## Nostrifikation -/
 
 /-- Der Reisepass ist vorzulegen, außer bei Personen, denen Asyl nach dem Asylgesetz 1997 gewährt wurde. `asylGewaehrt` ist
@@ -114,8 +189,8 @@ inductive Gleichwertigkeit where
   | offen
   deriving DecidableEq, Repr
 
-/-- Gleichwertigkeit nach Umfang und Inhalt; einschlägige Berufserfahrung ist zu berücksichtigen, „sofern diese fehlende
-    Inhalte abdeckt“. `erfahrungDecktAlles` heißt: Die Erfahrung deckt **alle** fehlenden Inhalte ab. Lesart: Damit ist auch der
+/-- Gleichwertigkeit nach Umfang und Inhalt; einschlägige Berufserfahrung ist zu berücksichtigen, ‚sofern diese fehlende
+    Inhalte abdeckt‘. `erfahrungDecktAlles` heißt: Die Erfahrung deckt **alle** fehlenden Inhalte ab. Lesart: Damit ist auch der
 Gesamtumfang erfüllt; der Text nennt die Erfahrung nur für fehlende Inhalte. -/
 def gleichwertigkeit (nachAusbildung erfahrungDecktAlles : Wertung) : Gleichwertigkeit :=
   match Wertung.oder nachAusbildung erfahrungDecktAlles with
@@ -175,6 +250,13 @@ theorem erfahrung_ersetzt_fehlende_inhalte (w : Wertung) : gleichwertigkeit w .j
 example : gleichwertigkeit .offen .ja = .gegeben := erfahrung_ersetzt_fehlende_inhalte .offen
 example : gleichwertigkeit .offen .offen = .offen ∨ gleichwertigkeit .offen .offen = gleichwertigkeit .ja .nein :=
   gleichwertigkeit_monoton (.offen, .offen) (.ja, .nein) ⟨Or.inl rfl, Or.inl rfl⟩
+
+example : aubgPersonenkreis ⟨2016, 7, 12⟩ .asylberechtigt = true ∧ aubgPersonenkreis ⟨2016, 7, 11⟩ .subsidiaer = false ∧
+    aubgPersonenkreis ⟨2022, 6, 11⟩ .vertrieben = true ∧ aubgPersonenkreis ⟨2022, 6, 10⟩ .vertrieben = false ∧
+    aubgPersonenkreis ⟨2027, 1, 4⟩ .keiner = false := by decide
+example : mitAubg ⟨2027, 1, 4⟩ .subsidiaer .ja .nein = .offen ∧ mitAubg ⟨2027, 1, 4⟩ .subsidiaer .offen .nein = .offen ∧
+    mitAubg ⟨2027, 1, 4⟩ .subsidiaer .nein .nein = .nein ∧ mitAubg ⟨2027, 1, 4⟩ .keiner .ja .nein = .nein ∧
+    mitAubg ⟨2027, 1, 4⟩ .asylberechtigt .ja .ja = .ja ∧ mitAubg ⟨2016, 7, 11⟩ .asylberechtigt .ja .nein = .nein := by decide
 
 /-- Ohne Asyl ist der Reisepass vorzulegen, mit Asyl nicht. -/
 example : reisepassNoetig .nein = .ja ∧ reisepassNoetig .ja = .nein ∧ reisepassNoetig .offen = .offen := by decide

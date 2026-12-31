@@ -64,6 +64,14 @@ nicht.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20009440/p3/abs2/satz2: Anpassungsfaktor nach § 108f ASVG steht nicht im Gesetz; für andere Jahre als 2016 gibt es `none`.
+* @nicht-modelliert 20009440/p18/abs3: Gerechnet in HEG.Ueberleitung.
+* @nicht-modelliert 20009440/p18/abs4/satz1: Berufskundliche Einschätzung; bei ihr gelten Abs 1 bis 3, gesondert zu prüfen.
+* @nicht-modelliert 20009440/p18/abs4/satz2: Wegfall der berufskundlichen Einschätzung; das Modell führt sie nicht.
+* @nicht-modelliert 20009440/p18/abs4/satz3: Keine Nachprüfungen; das Modell sieht keine vor.
+* @nicht-modelliert 20009440/p26/abs1: Gerechnet in HEG.Ueberleitung.
+* @nicht-modelliert 20009440/p37/t1/satz3: Wer die Anzeige unterlässt, haftet für den Schaden; die Höhe ist Tatfrage.
+* @nicht-modelliert 20009440/p37/t1/satz4: Auch Bezieher einer Pflege- oder Blindenzulage müssen Ruhensgründe anzeigen (etwa eine Heilbehandlung mit voller Verpflegung); Frist und Folge sind hier nicht gerechnet.
 * **§ 1 Abs 1 bis 6, Abs 7 Satz 1 bis 3 und Abs 8 (Anspruchsberechtigte, Dienstbeschädigung, Wege, Ausschlüsse,
   Heilbehandlung):** siehe `AustrianLawLean.HEG.Dienstbeschaedigung`. Hier gerechnet ist der Rentenbeginn nach § 1 Abs 7
   Satz 4 (`rentenbeginnMonat`). § 1 Abs 7 Satz 5 und 6 (Gesamtrenten, Stützungen) und Abs 9 (Verweise ins ASVG) fehlen.
@@ -119,12 +127,14 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def inkrafttreten : Datum := ⟨2016, 7, 1⟩
 
 /-- Mindestbemessungsgrundlage nach § 3 Abs 2 für das Kalenderjahr: 10 206,00 Euro (1 020 600 Cent) für 2016. Für andere Jahre
-    steht im Gesetz nur der Vervielfältigungsweg über den Anpassungsfaktor: `none`. -/
+    steht im Gesetz nur der Vervielfältigungsweg über den Anpassungsfaktor: `none`.
+    @key 20009440/p3/abs2/satz1 -/
 def mindestBemessung (jahr : Nat) : Option Nat :=
   if jahr = 2016 then some 1020600 else none
 
 /-- Rentenbemessung nach § 3 Abs 1 (in Cent): liegt die Bemessungsgrundlage unter der Mindestbemessungsgrundlage des Jahres des
-    Rentenanfalls, zählt die Mindestbemessungsgrundlage. Vor dem 1. Juli 2016 oder ohne Mindestbetrag: `none`. -/
+    Rentenanfalls, zählt die Mindestbemessungsgrundlage. Vor dem 1. Juli 2016 oder ohne Mindestbetrag: `none`.
+    @key 20009440/p3/abs1 -/
 def rentenBemessung (anfall : Datum) (grundlage : Nat) : Option Nat :=
   if anfall.lt inkrafttreten then none
   else match mindestBemessung anfall.jahr with
@@ -138,7 +148,8 @@ def monatNach (d : Datum) : Nat × Nat :=
 /-- Frühester Beginn der Versehrtenrente nach § 1 Abs 7 Satz 4 (als Jahr und Monat): der Kalendermonat nach der Schädigung, wenn der
     Antrag innerhalb von zwei Jahren nach der Schädigung gestellt ist („frühestens“, ein späterer Anfall ist nicht gerechnet); sonst der Kalendermonat nach der Antragstellung. `none`: Schädigung
     vor dem 1. Juli 2016 (§ 13, HVG), oder der Antrag liegt nach dem rechnerischen Ende der zwei Jahre, aber nicht nach dem nach
-    der Regel `r` verschobenen (Lesart, siehe Kopf). -/
+    der Regel `r` verschobenen (Lesart, siehe Kopf).
+    @key 20009440/p1/abs7/satz4 -/
 def rentenbeginnMonat (r : Regel) (kal : Fristkalender) (schaedigung antrag : Datum) : Option (Nat × Nat) :=
   let ende := schaedigung.plusJahre 2
   if schaedigung.lt inkrafttreten then none
@@ -160,7 +171,10 @@ inductive Neufeststellung where
 /-- § 18 Abs 1 bis 2: Ist die neue Rente samt Zusatzrente (`neu`) geringer als der aktuelle Betrag der übergeleiteten Versehrtenrente
     samt Schwerstbeschädigtenzulage (`aktuell`), bleibt die bisherige Leistung (`bisher`). Ist sie höher oder gleich hoch, gilt die
     neue. Bei Besserung (Abs 2), vor dem Inkrafttreten oder für eine Rente, die nicht nach § 15 übergeleitet ist: `nichtGeregelt`.
-    Alle Beträge in Cent. -/
+    Alle Beträge in Cent.
+    @key 20009440/p18/abs1/satz1
+    @key 20009440/p18/abs1/satz2
+    @key 20009440/p18/abs2 -/
 def neufeststellungRente (tag : Datum) (uebergeleitet : Bool) (bisher neu aktuell : Nat) (besserung : Bool) : Neufeststellung :=
   if tag.lt inkrafttreten || !uebergeleitet then .nichtGeregelt
   else if besserung then .nichtGeregelt
@@ -169,7 +183,8 @@ def neufeststellungRente (tag : Datum) (uebergeleitet : Bool) (bisher neu aktuel
 
 /-- § 26 Abs 2: Der Erhöhungsbetrag „ist einzustellen, sofern die Minderung der Erwerbsfähigkeit unter 50 vH sinkt“. Vorher
     mindestens 50 vH und jetzt unter 50 vH: „ja“. Jetzt mindestens 50 vH: „nein“, diese Vorschrift verlangt keine Einstellung.
-    War schon vorher unter 50 vH: „offen“ (Lesart, siehe Kopf). Prozent als ganze Zahlen. -/
+    War schon vorher unter 50 vH: „offen“ (Lesart, siehe Kopf). Prozent als ganze Zahlen.
+    @key 20009440/p26/abs2 -/
 def erhoehungVerlangtEinstellung (vorher jetzt : Nat) : Wertung :=
   if decide (50 ≤ jetzt) then .nein
   else if decide (50 ≤ vorher) then .ja
@@ -184,7 +199,9 @@ def anzeigeEnde (r : Regel) (kal : Fristkalender) (kenntnis : Datum) : Option En
 /-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Nach der ersten Meldung einer aus
     Altersgründen gewährten Pension (`nachErsterPensionsmeldung`, Satz 2) entfällt die Anzeigepflicht: dann `none`. Liegt die Frist ganz oder
     teilweise im Zeitraum vom 22. März bis 30. April 2020, ist es `offen` (Lesart, siehe Kopf), außer die Anzeige kommt ohnehin
-    spätestens am rechnerisch letzten Tag. -/
+    spätestens am rechnerisch letzten Tag.
+    @key 20009440/p37/t1/satz1
+    @key 20009440/p37/t1/satz2 -/
 def anzeigeRechtzeitig (r : Regel) (kal : Fristkalender) (nachErsterPensionsmeldung : Bool) (kenntnis anzeige : Datum) :
     Option Wertung :=
   if nachErsterPensionsmeldung then none else some <|

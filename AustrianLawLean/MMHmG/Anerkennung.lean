@@ -20,6 +20,8 @@ Nr. 8/2016). Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
 
+* **Flucht.** Für Asylberechtigte, subsidiär Schutzberechtigte und Vertriebene gilt neben diesem Gesetz § 8 AuBG
+  (`GesundheitsAnerkennung.mitAubg`): Können sie Unterlagen wegen der Flucht nicht vorlegen, ist die Unvollständigkeit nur `offen`.
 * **Gleichwertigkeit und Ausgleichsmaßnahme.** § 10 Abs 1 erteilt die Anerkennung, „sofern“ die Qualifikation gleichwertig
   ist; Abs 5 ist als Weg gelesen, der sie trotz wesentlicher Unterschiede ermöglicht. `wesentlichVerschieden` schließt die
   durch Berufserfahrung erworbenen Kenntnisse schon ein.
@@ -120,12 +122,22 @@ structure Unterlagen where
   keineUntersagung : Bool
   wohnsitzOderZustellungsbevollmaechtigter : Bool
 
+/-- § 10 Abs 9: Ändern sich während des Verfahrens Wohnsitz oder Zustellungsbevollmächtigter (`geaendert`), ist die Behörde umgehend zu
+    benachrichtigen. `true`: es ist zu melden.
+    @key 20002351/p10/abs9/s1/satz3 -/
+def aenderungMelden (antrag : Datum) (geaendert : Bool) : Option Bool :=
+  Berufsanerkennung.abFassung geltungsbeginn antrag geaendert
+
 /-- § 10 Abs 9: Alle sechs Nachweise sind vorgelegt.
-    @key 20002351/p10/abs9 -/
-def unterlagenVollstaendig (antrag : Datum) (u : Unterlagen) : Option Bool :=
+    Daneben gilt für Flüchtlinge § 8 AuBG (`GesundheitsAnerkennung.mitAubg`).
+    @key 20002351/p10/abs9
+ -/
+def unterlagenVollstaendig (antrag : Datum) (schutz : Schutz) (nichtBeibringbar : Wertung) (u : Unterlagen) :
+    Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn antrag
-    (u.staatsangehoerigkeit && u.qualifikation && u.gesundheit && u.vertrauenswuerdigkeit && u.keineUntersagung &&
-      u.wohnsitzOderZustellungsbevollmaechtigter)
+    (mitAubg antrag schutz nichtBeibringbar
+      (Wertung.ofBool (u.staatsangehoerigkeit && u.qualifikation && u.gesundheit && u.vertrauenswuerdigkeit && u.keineUntersagung &&
+        u.wohnsitzOderZustellungsbevollmaechtigter)))
 
 /-- § 10 Abs 9: Nachweise nach Z 3 und 4 sind bei der Vorlage nicht älter als drei Monate. -/
 def nachweiseFrisch (antrag gesundheit vertrauen vorlage : Datum) : Option Wertung :=
@@ -184,8 +196,12 @@ example : lehrgangZulaessigLang ⟨2027, 1, 4⟩ 36 = some true ∧ lehrgangZula
   decide
 example : lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .physiotherapeutischerDienst true false false true = some true ∧
     lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .qualifizierterArzt true true false true = some false := by decide
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ ⟨true, true, true, true, true, true⟩ = some true ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ ⟨true, true, true, true, true, false⟩ = some false := by decide
+example : aenderungMelden ⟨2027, 1, 4⟩ true = some true ∧ aenderungMelden ⟨2027, 1, 4⟩ false = some false ∧
+    aenderungMelden ⟨2016, 1, 17⟩ true = none := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein ⟨true, true, true, true, true, true⟩ = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .ja ⟨true, true, true, true, true, false⟩ = some .nein ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .subsidiaer .ja ⟨true, true, true, true, true, false⟩ = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .asylberechtigt .nein ⟨true, true, true, true, true, false⟩ = some .nein := by decide
 example : nachweiseFrisch ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ = some .ja := by decide +kernel
 example : empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some .ja ∧
     empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein := by decide +kernel

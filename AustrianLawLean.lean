@@ -514,6 +514,7 @@ import AustrianLawLean.Alltagsfristen.MarkSchG
 import AustrianLawLean.Alltagsfristen.MBFG
 import AustrianLawLean.Alltagsfristen.MMHmG
 import AustrianLawLean.Alltagsfristen.MRG
+import AustrianLawLean.Alltagsfristen.MusThG
 import AustrianLawLean.Alltagsfristen.NOeKAG
 import AustrianLawLean.Alltagsfristen.NOeKHG
 import AustrianLawLean.Alltagsfristen.NOeLAKWO
@@ -588,6 +589,7 @@ import AustrianLawLean.Alltagsfristen.VermG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgGrStBG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
+import AustrianLawLean.Alltagsfristen.VlbgSAG
 import AustrianLawLean.Alltagsfristen.VOEG
 import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.Alltagsfristen.WHLKG
@@ -5279,6 +5281,7 @@ import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GewO
 import AustrianLawLean.Meldepflichten.GSVG1
 import AustrianLawLean.Meldepflichten.GSVG7
+import AustrianLawLean.Meldepflichten.HEG
 import AustrianLawLean.Meldepflichten.HeizVSbg
 import AustrianLawLean.Meldepflichten.IPPC
 import AustrianLawLean.Meldepflichten.KBQAG

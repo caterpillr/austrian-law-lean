@@ -24,6 +24,8 @@ für am jeweiligen Beginn anhängige Verfahren wurde nicht gefunden.
 
 ## Lesarten
 
+* **Flucht.** Für Asylberechtigte, subsidiär Schutzberechtigte und Vertriebene gilt neben diesem Gesetz § 8 AuBG
+  (`GesundheitsAnerkennung.mitAubg`): Können sie Unterlagen wegen der Flucht nicht vorlegen, ist die Unvollständigkeit nur `offen`.
 * **Asyl.** Der Text nennt Asyl nach dem Asylgesetz 1997. `asylGewaehrt` ist eine Wertung; ob Asyl nach einem späteren
   Asylgesetz genügt, lässt das Modell offen.
 * **Berufserfahrung.** „sofern diese fehlende Inhalte abdeckt“ kann sich auf einzelne Inhalte beziehen; `erfahrungDecktAlles`
@@ -79,15 +81,17 @@ structure Unterlagen where
   abschlussurkunde : Bool
 
 /-- § 20 Abs 2 und 4: Sind die Nachweise vollständig? Der Reisepass entfällt bei gewährtem Asyl. Fehlt Z 3 oder 4, ist die
-    Verzichtsentscheidung (`verzicht`, § 20 Abs 5) maßgeblich.
+    Verzichtsentscheidung (`verzicht`, § 20 Abs 5) maßgeblich. Daneben gilt für Flüchtlinge § 8 AuBG
+    (`GesundheitsAnerkennung.mitAubg`).
     @key 20001744/p20/abs2
     @key 20001744/p20/abs4 -/
-def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Wertung) (u : Unterlagen)
+def unterlagenVollstaendig (antrag : Datum) (schutz : Schutz) (nichtBeibringbar asylGewaehrt : Wertung) (u : Unterlagen)
     (verzicht : Wertung) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn20 antrag
-    (Wertung.und (Wertung.und (Wertung.oder (Wertung.ofBool u.reisepass) (reisepassNoetig asylGewaehrt).nicht)
-        (Wertung.ofBool (u.wohnsitzOderBewerbung && u.abschlussurkunde)))
-      (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja else verzicht))
+    (mitAubg antrag schutz nichtBeibringbar
+      (Wertung.und (Wertung.und (Wertung.oder (Wertung.ofBool u.reisepass) (reisepassNoetig asylGewaehrt).nicht)
+          (Wertung.ofBool (u.wohnsitzOderBewerbung && u.abschlussurkunde)))
+        (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja else verzicht)))
 
 /-- § 20 Abs 5: Kann von den Nachweisen nach Abs 2 Z 3 und 4 abgesehen werden? Beide Voraussetzungen sind nötig; die
     Entscheidung selbst ist Ermessen.
@@ -130,11 +134,11 @@ theorem ohne_wohnsitz_und_bewerbung_nicht (antrag : Datum) (h : Datum.le geltung
     antragsberechtigt antrag false false a = some false := by
   simp [antragsberechtigt, Berufsanerkennung.abFassung, h]
 
-/-- Ohne Asyl kommt ohne Reisepass keine vollständige Unterlage zustande. -/
-theorem reisepass_ohne_asyl (antrag : Datum) (h : Datum.le geltungsbeginn20 antrag = true) (u : Unterlagen) (w : Wertung)
-    (hr : u.reisepass = false) : unterlagenVollstaendig antrag .nein u w = some .nein := by
-  cases w <;> simp [unterlagenVollstaendig, Berufsanerkennung.abFassung, h, reisepassNoetig, hr, Wertung.und, Wertung.oder,
-    Wertung.nicht, Wertung.ofBool]
+/-- Ohne Asyl und außerhalb des Personenkreises des § 8 AuBG kommt ohne Reisepass keine vollständige Unterlage zustande. -/
+theorem reisepass_ohne_asyl (antrag : Datum) (h : Datum.le geltungsbeginn20 antrag = true) (u : Unterlagen) (w f : Wertung)
+    (hr : u.reisepass = false) : unterlagenVollstaendig antrag .keiner f .nein u w = some .nein := by
+  cases w <;> simp [unterlagenVollstaendig, mitAubg, aubgPersonenkreis, Berufsanerkennung.abFassung, h, reisepassNoetig, hr,
+    Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
 
 example : antragsberechtigt ⟨2027, 1, 4⟩ true false true = some true ∧
     antragsberechtigt ⟨2027, 1, 4⟩ false true true = some true ∧
@@ -142,11 +146,13 @@ example : antragsberechtigt ⟨2027, 1, 4⟩ true false true = some true ∧
     antragsberechtigt ⟨2014, 4, 24⟩ true true true = none := by decide
 example : antragsberechtigt ⟨2027, 1, 4⟩ false false true = some false :=
   ohne_wohnsitz_und_bewerbung_nicht ⟨2027, 1, 4⟩ (by decide) true
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨false, true, true, true, true⟩ .nein = some .ja ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, false, true, true⟩ .offen = some .offen ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, false, true, true⟩ .nein = some .nein := by decide
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨false, true, true, true, true⟩ .ja = some .nein :=
-  reisepass_ohne_asyl ⟨2027, 1, 4⟩ (by decide) _ .ja rfl
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨false, true, true, true, true⟩ .nein = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .nein ⟨true, true, false, true, true⟩ .offen = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .nein ⟨true, true, false, true, true⟩ .nein = some .nein := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .ja .nein ⟨false, true, true, true, true⟩ .ja = some .nein :=
+  reisepass_ohne_asyl ⟨2027, 1, 4⟩ (by decide) _ .ja .ja rfl
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .subsidiaer .ja .nein ⟨true, true, true, true, false⟩ .nein = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .subsidiaer .nein .nein ⟨true, true, true, true, false⟩ .nein = some .nein := by decide
 example : unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .ja = some .offen ∧
     unterlagenVerzichtbar ⟨2027, 1, 4⟩ .nein .ja = some .nein := by decide
 example : ergebnis ⟨2027, 1, 4⟩ .ja .nein = some .gegeben ∧ ergebnis ⟨2027, 1, 4⟩ .nein .ja = some .gegeben ∧

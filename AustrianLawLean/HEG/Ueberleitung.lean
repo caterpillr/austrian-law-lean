@@ -1,5 +1,7 @@
 import AustrianLawLean.HEG.Entschaedigung
 import AustrianLawLean.Grundlagen.Vollendung
+import AustrianLawLean.KOVG.Ruhen
+import AustrianLawLean.KOVG.Krankenversicherung
 
 /-!
 # Heeresentschädigungsgesetz: Überleitung aus dem Heeresversorgungsgesetz, Dauerleistungen, Einkommensprüfung, Heilfürsorge
@@ -12,6 +14,9 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026, Gesetzesnummer 20009440, CC
 § 22 `NOR40178410`, § 23 `NOR40178411`, § 24 `NOR40178412`, § 25 `NOR40178413`, § 26 `NOR40178414`, § 28 `NOR40178416`,
 § 30 `NOR40178418`, § 38 `NOR40178426`, § 39 `NOR40178427`, § 43a `NOR40190441`; § 29 `NOR40210621` (seit 1. Jänner 2020,
 davor `NOR40178417`; geändert ist nur der Träger im letzten Satz).
+
+Verwiesen wird auf das Kriegsopferversorgungsgesetz 1957 (Gesetzesnummer 10008166): § 29 (`NOR40035573`) für das Ruhen der
+Pflege- und Blindenzulage (`KOVG.Ruhen`) und die Beiträge der freiwillig Versicherten (§ 74, `NOR40210399`, `KOVG.Krankenversicherung`).
 
 Zitate (Wortlaut des RIS):
 * **§ 14:** „geht die Verpflichtung zur Leistungsanweisung mit Beginn des dritten Kalendermonates nach der Entscheidung des
@@ -40,18 +45,51 @@ Die Überleitung setzt mit dem 1. Juli 2016 ein (§ 46 Abs 1). Bestehende Anspr�
 * **§§ 28 Abs 2, 30.** „ohne Anspruch aus der gesetzlichen Krankenversicherung zum 30. Juni 2016“ gilt für beide Gruppen (90 vH
   und Erhöhungsbetrag).
 * **§ 39.** „nach dem 1. Juli 2016“: der 1. Juli selbst ist mitgerechnet.
+* **§ 22 und § 252 ASVG.** § 15 Abs 1 HEG macht die übergeleitete Rente zur Waisenrente nach dem ASVG; § 252 Abs 2 Z 1 ASVG
+  (`NOR40264354`) kennt keinen Stichtag für das Studium. Nach den Materialien (ErlRV 900 BlgNR XXV. GP, zu § 22: ‚bei einem vor dem
+  30. Juni 2016 begonnenen Studium … wie bisher nach den Bestimmungen des HVG‘) wahrt § 22 die alte Regel für laufende Studien;
+  dass für spätere Studien gar keine Rente gebührt, sagt weder § 22 noch die Erläuterung sicher. Darum `offen`, soweit das
+  27. Lebensjahr nicht vollendet ist. Die Erläuterung nennt den 30. Juni, der Text „vor dem Inkrafttreten“ (1. Juli); gerechnet ist der
+  Text.
+* **§ 29 Satz 4.** Die Verordnung in der Kriegsopferversorgung für 2027 (BGBl. II Nr. 409/2026, ausgegeben am 30. 12. 2026) ist
+  noch nicht eingearbeitet: `beitragFreiwillig` gibt für 2027 `none`.
 * **§ 39 letzter Satz.** Ob der Ersatz für alle Leiden auch bei Beziehern ohne Anspruch aus der Krankenversicherung mit dem
   Ende einer Erwerbsunfähigkeit wegfällt, sagt der Text nicht sicher: `offen`.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20009440/p13/abs2/satz2: Gilt auch für sonstige Dauerleistungen und einkommensabhängige Leistungen; diese sind hier nicht gesondert gerechnet.
+* @nicht-modelliert 20009440/p18/abs1/satz1: Gerechnet in HEG.Entschaedigung.
+* @nicht-modelliert 20009440/p18/abs1/satz2: Gerechnet in HEG.Entschaedigung.
+* @nicht-modelliert 20009440/p18/abs2: Gerechnet in HEG.Entschaedigung.
+* @nicht-modelliert 20009440/p18/abs4/satz1: Berufskundliche Einschätzung; bei ihr gelten Abs 1 bis 3, gesondert zu prüfen.
+* @nicht-modelliert 20009440/p18/abs4/satz2: Wegfall der berufskundlichen Einschätzung nach Besserung; das Modell führt sie nicht.
+* @nicht-modelliert 20009440/p18/abs4/satz3: Keine berufskundlichen Nachprüfungen; das Modell sieht keine vor.
+* @nicht-modelliert 20009440/p22/t1/satz2: Familienzuschläge für studierende Kinder: die Regel für Waisen gilt sinngemäß, gesondert zu prüfen.
+* @nicht-modelliert 20009440/p23/abs1: Anpassung mit dem Faktor nach dem ASVG; der Betrag bleibt offen.
+* @nicht-modelliert 20009440/p23/abs3/satz2: Prüfmaßstab nach dem alten Recht; das HVG ist nicht modelliert.
+* @nicht-modelliert 20009440/p23/abs3/satz3: Mitwirkung des Bundesamts; kein Ergebnis für die betroffene Person.
+* @nicht-modelliert 20009440/p23/abs3/satz4: Keine weiteren Nachuntersuchungen; `neufeststellungZulaessig` prüft nur den Zeitpunkt des Termins, nicht die Zahl.
+* @nicht-modelliert 20009440/p23/abs3/satz5: Verweis auf § 56 HVG; Einstellung, Herabsetzung und Erhöhung nach Nachuntersuchung bleiben offen.
+* @nicht-modelliert 20009440/p23/abs5: § 16 gilt auch für sonstige Dauerleistungen; `bundesamtUmfang` ist nur für Renten beschrieben.
+* @nicht-modelliert 20009440/p25/abs1/satz1: Anpassung der einkommensabhängigen Leistungen; die Beträge bleiben Eingaben.
+* @nicht-modelliert 20009440/p25/abs1/satz2: Keine Neufeststellungen; das Modell berechnet keine.
+* @nicht-modelliert 20009440/p25/abs6: § 16 gilt auch hier; kein eigener Rechenschritt.
+* @nicht-modelliert 20009440/p28/abs1/satz2: Sonstige unentgeltliche Heilfürsorge nach dem HVG bleibt; ihr Umfang ist offen.
+* @nicht-modelliert 20009440/p28/abs3: Es gibt keine neuen Zuteilungen; wer noch keine hatte, bekommt keine.
+* @nicht-modelliert 20009440/p29/t1/satz5: Die AUVA behält die Beiträge von der Rente ein; die Auszahlung wird nicht gerechnet.
+* @nicht-modelliert 20009440/p29/t1/satz6: Kostenersatz des Bundes an die Gesundheitskasse; betrifft die versicherte Person nicht.
+* @nicht-modelliert 20009440/p38/t1/satz2: Anrechnung des Sterbevierteljahrs; das Bundesamt entscheidet, Betrag offen.
 * § 10, § 15, § 27, § 31 bis § 33, § 35, § 36, § 40 bis § 42: Wahrung der Ansprüche, Überleitung der Renten, Zuständigkeit für
   Altfälle und Verfahren des Übergangsrechts.
 * Rechtsfolgen, noch nicht modelliert: § 12 Abs 1, § 17, § 20, § 21, § 22 Satz 2 (Familienzuschlag), § 34, § 43.
 * § 13 Abs 2 Satz 2. § 18 Abs 4 (berufskundliche Einschätzung). § 23 Abs 1: die Anpassung selbst (Faktor nach dem ASVG),
-  § 23 Abs 3 Satz 4 (§ 56 Abs 3 Z 3 lit c HVG), § 23 Abs 4 und 5. § 25 Abs 1 (Anpassung, keine Neufeststellungen) und Abs 6.
+  § 23 Abs 3 Satz 4 (§ 56 Abs 3 Z 3 lit c HVG), § 23 Abs 5. § 25 Abs 1 (Anpassung, keine Neufeststellungen) und Abs 6.
   § 38 Satz 2 (Anrechnung des Sterbevierteljahres).
-* § 25 Abs 2: die Höhe der Richtsätze. § 29: der Beitrag der freiwillig Versicherten (Verordnung), die Meldepflicht.
+* § 25 Abs 2: die Höhe der Richtsätze.
+* § 23 Abs 4: Ob auch § 29 Abs 2 KOVG (Einstellung von Diätzuschuss, Kleiderpauschale und Zusatzrente) „sinngemäß“ gilt, sagt der
+  Text nicht; gerechnet sind Ruhen und Weiterzahlung der Zulage (§ 29 Abs 1 KOVG). Folge: Diese anderen Leistungen können
+  bei längerer Behandlung ebenfalls eingestellt werden.
 
 ## Rechtsprechung
 
@@ -63,7 +101,12 @@ durchsucht) am 31. Dezember 2026: keine legt eine hier modellierte Regel aus.
 
 ## Spannungen
 
-Keine Spannung festgestellt; nicht vollständig geprüft.
+### Waisenrente bei Studienbeginn ab dem 1. Juli 2016
+* **Art:** Auslegung
+* **Wortlaut:** § 22 gewährt die Waisenrente studierenden Waisen „nur dann“, wenn das Studium vor dem Inkrafttreten begonnen wurde; § 15
+  Abs 1 macht die übergeleitete Rente zur Waisenrente nach dem ASVG, dessen § 252 Abs 2 Z 1 keinen solchen Stichtag kennt.
+* **Rechtsprechung:** Keine gefunden.
+* **Modell:** `offen` bis zur Vollendung des 27. Lebensjahres (`waisenrenteStudium`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,7 +130,11 @@ inductive Behoerde where
     eingebrachter Antrag, der Leistungen vor diesem Tag, Wiederaufnahme, Wiedereinsetzung oder Abänderung und Aufhebung zu
     Sachverhalten aus der Zeit davor betrifft (`altsachverhalt`), bleibt bei den Behörden nach dem HVG. Sonst entscheidet die AUVA,
     „sofern in diesem Bundesgesetz nicht anders angeordnet ist“ (`andereAnordnung`, etwa §§ 13 Abs 2, 27, 38: dann `none`).
-    Anhängig und zugleich erst ab dem 1. Juli eingebracht ist unmöglich: `none`. -/
+    Anhängig und zugleich erst ab dem 1. Juli eingebracht ist unmöglich: `none`.
+    @key 20009440/p11/t1/satz1
+    @key 20009440/p11/t1/satz2
+    @key 20009440/p11/t1/satz3
+    @key 20009440/p11/t1/satz4 -/
 def zustaendig (anhaengigAm30Juni : Bool) (eingebracht : Datum) (altsachverhalt andereAnordnung : Bool) : Option Behoerde :=
   if anhaengigAm30Juni then if eingebracht.lt inkrafttreten then some .bundesamt else none
   else if eingebracht.lt inkrafttreten then none
@@ -103,7 +150,9 @@ inductive RentenantragHvg where
 
 /-- § 13: Antrag „erst nach dem 30. Juni 2016“. Ist zum Antragszeitpunkt die Frist des § 55 HVG noch offen, gilt Abs 2; sonst
     Abs 1. Bis 30. Juni 2016 eingebracht: `none` (nicht Gegenstand des § 13). Ob die Frist des § 55 HVG offen ist, ist eine
-    Eingabe (das HVG ist nicht modelliert). -/
+    Eingabe (das HVG ist nicht modelliert).
+    @key 20009440/p13/t1/satz1
+    @key 20009440/p13/abs2/satz1 -/
 def rentenantragHvg (antrag : Datum) (fristHvgOffen : Wertung) : Option (Option RentenantragHvg) :=
   if antrag.lt inkrafttreten then none
   else some <| match fristHvgOffen with
@@ -112,7 +161,8 @@ def rentenantragHvg (antrag : Datum) (fristHvgOffen : Wertung) : Option (Option 
     | .offen => none
 
 /-- § 14: Die Leistungsanweisung geht „mit Beginn des dritten Kalendermonates nach der Entscheidung“ auf die AUVA über:
-    erster Tag des Monats, der drei Monate nach dem Monat der Entscheidung liegt. Entscheidung vor dem Inkrafttreten: `none`. -/
+    erster Tag des Monats, der drei Monate nach dem Monat der Entscheidung liegt. Entscheidung vor dem Inkrafttreten: `none`.
+    @key 20009440/p14/t1 -/
 def leistungsanweisungAb (entscheidung : Datum) : Option Datum :=
   if entscheidung.lt inkrafttreten then none
   else
@@ -129,7 +179,9 @@ inductive Umfang where
   deriving DecidableEq, Repr
 
 /-- § 16 Abs 1: Ist die zuzuerkennende Rente mit Wirkung nach dem 31. Juli 2016 einzustellen, entscheidet das Bundesamt über den
-    ganzen Leistungszeitraum. Abs 2: Wäre sie ab dem 1. Juli 2016 zu mindern oder zu erhöhen, entscheidet es auch darüber. -/
+    ganzen Leistungszeitraum. Abs 2: Wäre sie ab dem 1. Juli 2016 zu mindern oder zu erhöhen, entscheidet es auch darüber.
+    @key 20009440/p16/abs1
+    @key 20009440/p16/abs2 -/
 def bundesamtUmfang (einstellungAb : Option Datum) (aenderungAb : Option Datum) : Umfang :=
   if (einstellungAb.map (fun d => Datum.lt ⟨2016, 7, 31⟩ d)).getD false then .ganzerZeitraum
   else if (aenderungAb.map (fun d => !d.lt inkrafttreten)).getD false then .auchAenderung
@@ -143,12 +195,14 @@ def fuenfzigVollendet (geburt : Datum) : Wertung :=
 
 /-- § 18 Abs 3: Ist die Herabsetzung der Minderung der Erwerbsfähigkeit unzulässig? Alter (siehe `fuenfzigVollendet`) und die
     Rentenbezugsdauer nach § 56 Abs 5 HVG (`bezugsdauerErfuellt`, das HVG ist nicht modelliert) müssen beide vorliegen. `nein`
-    heißt nur: Abs 3 sperrt nicht. -/
+    heißt nur: Abs 3 sperrt nicht.
+    @key 20009440/p18/abs3 -/
 def herabsetzungUnzulaessig (geburt : Datum) (bezugsdauerErfuellt : Wertung) : Wertung :=
   Wertung.und (fuenfzigVollendet geburt) bezugsdauerErfuellt
 
 /-- § 19: Bei Neufeststellung einer Rente mit einer Minderung von mindestens 70 vH ist über eine Zusatzrente nach § 205a
-    Abs 1 Z 2 ASVG zu entscheiden. Unter 70 vH verlangt diese Vorschrift nichts: `offen` (das ASVG kann anderes ergeben). -/
+    Abs 1 Z 2 ASVG zu entscheiden. Unter 70 vH verlangt diese Vorschrift nichts: `offen` (das ASVG kann anderes ergeben).
+    @key 20009440/p19/t1 -/
 def zusatzrentePruefen (mde : Nat) : Wertung := if decide (70 ≤ mde) then .ja else .offen
 
 /-- Ergebnis einer Schranke, die nur eine notwendige Bedingung nennt. -/
@@ -164,7 +218,10 @@ inductive Schranke where
     bis zur Vollendung des 27. Lebensjahres nur dann“, wenn sie ein ordentliches Studium (`ordentlichesStudium`), das vor dem
     1. Juli 2016 begonnen wurde, ernsthaft und zielstrebig betreiben. `tag` ist der Tag des Bezugs. § 22 steht im Übergangsrecht (Lesart: er
     gilt für übergeleitete Waisenrenten nach dem HVG, `uebergeleitet`; für andere ist es `offen`). Ohne eine solche Einrichtung oder
-    vor dem 18. Geburtstag (Lesart: dort gelten die Altersregeln des ASVG) ist es `offen`. -/
+    vor dem 18. Geburtstag (Lesart: dort gelten die Altersregeln des ASVG) ist es `offen`. Nach dem 27. Lebensjahr ist die Rente
+    ausgeschlossen. Fehlt darunter eine der Voraussetzungen (etwa Studienbeginn ab dem 1. Juli 2016), ist es `offen`, weil auch die
+    allgemeine Regel für Studierende in § 252 Abs 2 Z 1 ASVG (über § 15 Abs 1 HEG) in Betracht kommt (siehe Spannungen).
+    @key 20009440/p22/t1/satz1 -/
 def waisenrenteStudium (geburt tag : Datum) (uebergeleitet besuchtEinrichtung ordentlichesStudium : Bool) (studienbeginn : Datum)
     (ernsthaft : Wertung) : Option Schranke :=
   if tag.lt inkrafttreten then none
@@ -173,9 +230,7 @@ def waisenrenteStudium (geburt tag : Datum) (uebergeleitet besuchtEinrichtung or
     some <|
       if !uebergeleitet || !besuchtEinrichtung || tag.lt (AustrianLawLean.Grundlagen.Datum.geburtstag geburt 18) then .offen
       else if bis = .nein then .ausgeschlossen
-      else if !ordentlichesStudium || !studienbeginn.lt inkrafttreten then .ausgeschlossen
-      else if ernsthaft = .nein then .ausgeschlossen
-      else if decide (bis = .offen) || decide (ernsthaft = .offen) then .offen
+      else if !ordentlichesStudium || !studienbeginn.lt inkrafttreten || decide (bis = .offen) || decide (ernsthaft ≠ .ja) then .offen
       else .stehtNichtEntgegen
 
 /-- Die Gründe einer Neufeststellung von Dauerleistungen (§ 23 Abs 2 und 3). -/
@@ -187,7 +242,10 @@ inductive NeufeststellungsGrund where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 2 und 3: Neufeststellungen der sonstigen Dauerleistungen sind nicht mehr zulässig, auch nicht wegen geändertem
-    Gesundheitszustand; ausgenommen Nachuntersuchungen nach Abs 3 und der Wegfall der Voraussetzungen. -/
+    Gesundheitszustand; ausgenommen Nachuntersuchungen nach Abs 3 und der Wegfall der Voraussetzungen.
+    @key 20009440/p23/abs2/satz1
+    @key 20009440/p23/abs2/satz2
+    @key 20009440/p23/abs3/satz1 -/
 def neufeststellungZulaessig : NeufeststellungsGrund → Bool
   | .gesundheitsaenderung => false
   | .wegfallDerVoraussetzungen => true
@@ -218,7 +276,11 @@ inductive Dauerleistung where
 /-- § 24: Ist die Dauerleistung einzustellen? Abs 1 bei Wegfall der Rente (alle); bei Wegfall der Voraussetzungen der Leistung
     (§ 23 Abs 2 Satz 2); Abs 2 Familienzuschlag, Abs 3 Schwerstbeschädigtenzulage (Minderung sinkt unter 90 vH, oder Pflege- oder
     Blindenzulage fällt weg; war die Minderung schon vorher unter 90 vH: `offen` wie bei § 26 Abs 2), Abs 4 Diätzuschuss. Für die
-    übrigen Leistungen nennt § 24 keine eigene Regel: `offen` (etwa nach einer Nachuntersuchung, § 23 Abs 3). -/
+    übrigen Leistungen nennt § 24 keine eigene Regel: `offen` (etwa nach einer Nachuntersuchung, § 23 Abs 3).
+    @key 20009440/p24/abs1
+    @key 20009440/p24/abs2/satz1
+    @key 20009440/p24/abs3
+    @key 20009440/p24/abs4 -/
 def einstellen (l : Dauerleistung) (lage : Dauerleistungslage) (mdeVorher mdeJetzt : Nat) : Wertung :=
   if lage.renteWeggefallen || lage.voraussetzungenWeggefallen then .ja
   else match l with
@@ -230,7 +292,8 @@ def einstellen (l : Dauerleistung) (lage : Dauerleistungslage) (mdeVorher mdeJet
     | .diaetzuschuss => if lage.erhoehungOderZusatzrenteWeg then .ja else .nein
     | .sonstige => .offen
 
-/-- § 24 Abs 2 Satz 2: Bei Bezug eines Familienzuschlages für ein Kind ist kein Kinderzuschuss nach § 207 ASVG zu erbringen. -/
+/-- § 24 Abs 2 Satz 2: Bei Bezug eines Familienzuschlages für ein Kind ist kein Kinderzuschuss nach § 207 ASVG zu erbringen.
+    @key 20009440/p24/abs2/satz2 -/
 def kinderzuschussAusgeschlossen (familienzuschlagFuerKind : Bool) : Wertung :=
   if familienzuschlagFuerKind then .ja else .offen
 
@@ -253,7 +316,10 @@ inductive Einkommensleistung where
   | elternrente (gemeinsamerHaushalt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 2: Welcher Richtsatz ist maßgeblich? -/
+/-- § 25 Abs 2: Welcher Richtsatz ist maßgeblich?
+    @key 20009440/p25/abs2/strich1
+    @key 20009440/p25/abs2/strich2
+    @key 20009440/p25/abs2/strich3 -/
 def richtsatzFuer : Einkommensleistung → Richtsatz
   | .erhoehungsbetrag => .litAbb
   | .witwenzusatzrente => .litAbb
@@ -272,7 +338,8 @@ structure Monat where
 
 /-- Der Index des letzten Monats des ersten Zeitraums von sechs aufeinander folgenden Monaten, in denen das Einkommen über dem
     Richtsatz liegt; `anzahl` zählt die bisher ununterbrochenen Monate, `i` den laufenden Index. Ab dem ersten Monat mit
-    Regelpensionsalter oder Alterspension wird nicht mehr geprüft (Abs 5). -/
+    Regelpensionsalter oder Alterspension wird nicht mehr geprüft (Abs 5).
+    @key 20009440/p25/abs5 -/
 def sechsUeber : List Monat → Nat → Nat → Option Nat
   | [], _, _ => none
   | m :: r, anzahl, i =>
@@ -283,18 +350,25 @@ def sechsUeber : List Monat → Nat → Nat → Option Nat
 
 /-- § 25 Abs 2 und 4: Die Einstellung wird mit dem Beginn des auf den Ablauf des Sechsmonatszeitraums folgenden Kalendermonats
     wirksam. `monate` beginnen mit dem Monat `startIndex` (Monate seit Jahr 0: Jahr × 12 + Monat − 1). Ergebnis: Monatsindex, ab
-    dem die Einstellung wirkt; `none`: keine sechs Monate in Folge vor dem Pensionsalter. -/
+    dem die Einstellung wirkt; `none`: keine sechs Monate in Folge vor dem Pensionsalter.
+    @key 20009440/p25/abs2/satz1
+    @key 20009440/p25/abs2/s1
+    @key 20009440/p25/abs3/satz1
+    @key 20009440/p25/abs4 -/
 def einstellungAbMonat (monate : List Monat) (startIndex : Nat) : Option Nat :=
   (sechsUeber monate 0 0).map (fun i => startIndex + i + 1)
 
 /-- § 25 Abs 3 Satz 2: Bei der Zulage nach § 34 HVG gelten die Witwenrente und die übergeleitete Witwenzusatzrente als Einkommen.
     Die Summe ist je Monat mit der angepassten Einkommensgrenze (Feld `richtsatz` in `Monat`) zu vergleichen; das Ergebnis folgt
-    dann `einstellungAbMonat`. -/
+    dann `einstellungAbMonat`.
+    @key 20009440/p25/abs3/satz2 -/
 def einkommenWitwe (sonstiges witwenrente zusatzrente : Nat) : Nat := sonstiges + witwenrente + zusatzrente
 
 /-- § 26 Abs 1: Die einkommensabhängigen Leistungen sind bei Wegfall der Grundrentenleistung einzustellen. Abs 2 (Erhöhungsbetrag
     bei Minderung unter 50 vH) ist `Entschaedigung.erhoehungVerlangtEinstellung`; dessen `nein` sagt nur, dass § 26 Abs 2 nichts verlangt,
-    darum bleibt es hier `offen` (etwa Einstellung wegen des Einkommens nach § 25 Abs 2). -/
+    darum bleibt es hier `offen` (etwa Einstellung wegen des Einkommens nach § 25 Abs 2).
+    @key 20009440/p26/abs1
+    @key 20009440/p26/abs2 -/
 def einkommensleistungEinstellen (grundrenteWeg : Bool) (mdeVorher mdeJetzt : Nat) (l : Einkommensleistung) : Wertung :=
   if grundrenteWeg then .ja
   else match l with
@@ -318,7 +392,10 @@ structure Heilfuersorgelage where
   weggefallen : Bool
   deriving DecidableEq, Repr
 
-/-- §§ 28 Abs 2, 30: Besteht der Anspruch für alle Gesundheitsstörungen? -/
+/-- §§ 28 Abs 2, 30: Besteht der Anspruch für alle Gesundheitsstörungen?
+    @key 20009440/p28/abs2/satz2
+    @key 20009440/p30/t1/satz1
+    @key 20009440/p30/t1/satz3 -/
 def fuerAlleLeiden (l : Heilfuersorgelage) : Bool :=
   (l.mde90 || l.erhoehungsbetrag) && l.ohneKrankenversicherung30Juni && !l.weggefallen
 
@@ -330,7 +407,9 @@ inductive Kostentraeger where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1 und 2: Kostenbeteiligungen ab dem 1. Juli 2016 für am 30. Juni 2016 anerkannte Dienstbeschädigungen übernimmt die
-    AUVA; für akausale Störungen der in Abs 2 Genannten das Bundesamt. -/
+    AUVA; für akausale Störungen der in Abs 2 Genannten das Bundesamt.
+    @key 20009440/p28/abs1/satz1
+    @key 20009440/p28/abs2/satz1 -/
 def kostenbeteiligung (tag : Datum) (anerkanntBis30Juni kausal : Bool) (l : Heilfuersorgelage) : Option Kostentraeger :=
   if tag.lt inkrafttreten then none
   else some <|
@@ -339,32 +418,75 @@ def kostenbeteiligung (tag : Datum) (anerkanntBis30Juni kausal : Bool) (l : Heil
     else .nichtGeregelt
 
 /-- § 30: Orthopädische Versorgung als Hilfsmittelversorgung durch die AUVA: für alle Gesundheitsstörungen der in §§ 28 Abs 2
-    Genannten, sonst für die anerkannten Dienstbeschädigungen (`kausal`). Andere Fälle: `offen`. -/
+    Genannten, sonst für die anerkannten Dienstbeschädigungen (`kausal`). Andere Fälle: `offen`.
+    @key 20009440/p30/t1/satz2 -/
 def hilfsmittelAuva (tag : Datum) (kausal : Bool) (l : Heilfuersorgelage) : Option Wertung :=
   if tag.lt inkrafttreten then none
   else some (if fuerAlleLeiden l || kausal then .ja else .offen)
 
 /-- § 29 Satz 3: Der Versicherungsbeitrag der Pflichtversicherten in der Krankenversicherung für Hinterbliebene: 4 vH der
     Hinterbliebenenrente (Cent) je Monat. Nur für Pflichtversicherte nach § 47 HVG (`pflichtversichert`). Keine Rundungsregel:
-    nur ganze Cent, sonst `none`. -/
+    nur ganze Cent, sonst `none`.
+    @key 20009440/p29/t1/satz3 -/
 def beitragHinterbliebene (tag : Datum) (pflichtversichert : Bool) (rente : Nat) : Option Nat :=
   if tag.lt inkrafttreten || !pflichtversichert then none
   else if decide (rente * 4 % 100 = 0) then some (rente * 4 / 100) else none
 
 /-- § 29 Satz 1: Bestehende Zuteilungen gelten, solange kein Anspruch auf Leistungen der gesetzlichen Krankenversicherung
-    besteht. Ohne Zuteilung am 30. Juni 2016: nicht geregelt (`offen`). -/
+    besteht. Ohne Zuteilung am 30. Juni 2016: nicht geregelt (`offen`).
+    @key 20009440/p29/t1/satz1 -/
 def zuteilungGilt (zugeteilt30Juni gesetzlicheKv : Bool) : Wertung :=
   if !zugeteilt30Juni then .offen else if gesetzlicheKv then .nein else .ja
 
+/-- § 29 Satz 2: Eine gesetzliche Krankenversicherung ist der AUVA „umgehend“ zu melden. Der Satz steht bei den übergeleiteten
+    Zuteilungen (Satz 1): mit Zuteilung am 30. Juni 2016 `ja`, ohne sie `offen`; ohne gesetzliche Krankenversicherung ist nichts
+    zu melden. Wer melden muss, sagt der Text nicht.
+    @key 20009440/p29/t1/satz2 -/
+def kvMeldepflicht (tag : Datum) (zugeteilt30Juni gesetzlicheKv : Bool) : Option Wertung :=
+  if tag.lt inkrafttreten then none
+  else some (if !gesetzlicheKv then .nein else if zugeteilt30Juni then .ja else .offen)
+
+/-- § 29 Satz 4: Monatlicher Beitrag des Beschädigten für die freiwillig Versicherten (§ 48 HVG) in der Krankenversicherung für
+    Hinterbliebene, in Cent: der mit Verordnung in der Kriegsopferversorgung festgesetzte Betrag
+    (`KOVG.Krankenversicherung.beitragFreiwilligCent`; `haupt`: Haupt- oder Zusatzversicherte). `none`: vor dem 1. Juli 2016, für
+    andere Personen, oder für ein Jahr ohne Betrag im Modell.
+    @key 20009440/p29/t1/satz4 -/
+def beitragFreiwillig (tag : Datum) (freiwilligVersichert haupt : Bool) : Option Nat :=
+  if tag.lt inkrafttreten || !freiwilligVersichert then none
+  else AustrianLawLean.KOVG.Krankenversicherung.beitragFreiwilligCent tag haupt
+
+/-- § 23 Abs 4 (sinngemäß § 29 Abs 1 KOVG): Ruht die Pflege- oder Blindenzulage am Tag `tag`? `beginn` und `ende` (letzter Tag,
+    `none`: läuft) einer Heilbehandlung; sie zählt nur, wenn sie mit voller Verpflegung verbunden ist (`volleVerpflegung`).
+    Ruhen beginnt am Tag nach Beginn (`KOVG.Ruhen.ruht`). `none`: vor dem 1. Juli 2016.
+    @key 20009440/p23/abs4 -/
+def zulageRuht (tag beginn : Datum) (ende : Option Datum) (volleVerpflegung : Bool) : Option Bool :=
+  if tag.lt inkrafttreten then none
+  else some (volleVerpflegung && AustrianLawLean.KOVG.Ruhen.ruht beginn ende tag)
+
+/-- § 23 Abs 4 (sinngemäß § 29 Abs 1 Z 1 und 2 KOVG): Wird die ruhende Zulage auf Antrag weiter geleistet? `monat` ist der
+    wievielte angefangene Monat der Behandlung. -/
+def zulageWeiter (tag : Datum) (w : AustrianLawLean.KOVG.Ruhen.Weiterzahlung) (monat : Nat) : Option Wertung :=
+  if tag.lt inkrafttreten then none else some (AustrianLawLean.KOVG.Ruhen.weiter w monat)
+
+/-- § 39 Satz 3: Den Ersatz der Rezeptgebühren erbringt das Bundesamt für Soziales und Behindertenwesen, nicht die AUVA.
+    @key 20009440/p39/t1/satz3 -/
+def rezeptgebuehrErsatzStelle : Behoerde := .bundesamt
+
+example : rezeptgebuehrErsatzStelle = .bundesamt := rfl
+
 /-- § 38 Satz 1: Anträge auf Sterbegeld und Gebührnisse für das Sterbevierteljahr zu Sterbefällen vor dem 1. Juli 2016 entscheidet
-    das Bundesamt, auch wenn der Antrag nach dem Inkrafttreten gestellt ist. Spätere Sterbefälle sind nicht geregelt. -/
+    das Bundesamt, auch wenn der Antrag nach dem Inkrafttreten gestellt ist. Spätere Sterbefälle sind nicht geregelt.
+    @key 20009440/p38/t1/satz1 -/
 def sterbegeldZustaendig (todestag : Datum) : Option Behoerde :=
   if todestag.lt inkrafttreten then some .bundesamt else none
 
 /-- § 39: Bezieher eines Erhöhungsbetrages am 30. Juni 2016: Werden die Rezeptgebühren ersetzt? `kausal`: wegen der anerkannten
     Dienstbeschädigung angefallen (Satz 1); für alle Leiden bei Erwerbsunfähigen und Beziehern ohne Anspruch aus der
     Krankenversicherung (Satz 2). Ohne Erhöhungsbetrag (heute) entfällt die Leistungspflicht. Ist bei einem Bezieher ohne
-    Krankenversicherung eine frühere Erwerbsunfähigkeit weggefallen (`erwerbsunfaehigkeitWeggefallen`), ist es `offen`. -/
+    Krankenversicherung eine frühere Erwerbsunfähigkeit weggefallen (`erwerbsunfaehigkeitWeggefallen`), ist es `offen`.
+    @key 20009440/p39/t1/satz1
+    @key 20009440/p39/t1/satz2
+    @key 20009440/p39/t1/satz4 -/
 def rezeptgebuehrErsatz (tag : Datum) (erhoehungsbetrag30Juni erhoehungHeute kausal erwerbsunfaehig ohneKv
     erwerbsunfaehigkeitWeggefallen : Bool) : Option Wertung :=
   if tag.lt inkrafttreten then none
@@ -379,12 +501,16 @@ def rezeptgebuehrErsatz (tag : Datum) (erhoehungsbetrag30Juni erhoehungHeute kau
 /-- § 43a Abs 1 und 2: Nach dem Tod eines Schwerbeschädigten, der nicht mit der Dienstbeschädigung zusammenhängt, haben die
     Personen, für die am 30. Juni 2016 ein Familienzuschlag bezogen wurde, „unter den gesetzlich normierten Voraussetzungen“
     Anspruch auf Witwen(Witwer)- bzw. Waisenrente nach dem ASVG. Ohne Familienzuschlag oder bei Zusammenhang: `offen`
-    (andere Vorschriften können eine Rente geben). -/
+    (andere Vorschriften können eine Rente geben).
+    @key 20009440/p43a/abs1/satz1
+    @key 20009440/p43a/abs1/satz2
+    @key 20009440/p43a/abs2 -/
 def renteNach43a (familienzuschlag30Juni todMitDienstbeschaedigung : Bool) : Schranke :=
   if familienzuschlag30Juni && !todMitDienstbeschaedigung then .stehtNichtEntgegen else .offen
 
 /-- § 43a Abs 1 Satz 3: Eine bereits geleistete Witwen(Witwer)beihilfe ist auf die Witwen(Witwer)rente anzurechnen; die
-    Rente sinkt nicht unter null (Lesart); ob ein Rest auf spätere Monate angerechnet wird, ist nicht modelliert. Beträge in Cent. -/
+    Rente sinkt nicht unter null (Lesart); ob ein Rest auf spätere Monate angerechnet wird, ist nicht modelliert. Beträge in Cent.
+    @key 20009440/p43a/abs1/satz3 -/
 def nachAnrechnung (rente beihilfe : Nat) : Nat := rente - beihilfe
 
 /-! ## Sätze -/
@@ -435,16 +561,41 @@ theorem waise_nach_27 :
     waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 11⟩ true true true ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
     waisenrenteStudium ⟨1996, 2, 29⟩ ⟨2023, 2, 27⟩ true true true ⟨2015, 10, 1⟩ .ja = some .stehtNichtEntgegen ∧
     waisenrenteStudium ⟨1996, 2, 29⟩ ⟨2023, 3, 2⟩ true true true ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2016, 7, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2016, 7, 1⟩ .ja = some .offen ∧
     waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2016, 6, 30⟩ .ja = some .stehtNichtEntgegen ∧
     waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .offen = some .offen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .nein = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true false ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .nein = some .offen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true false ⟨2015, 10, 1⟩ .ja = some .offen ∧
     waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true false false ⟨2016, 10, 1⟩ .ja = some .offen ∧
     waisenrenteStudium ⟨2005, 3, 10⟩ ⟨2022, 1, 10⟩ true true true ⟨2021, 10, 1⟩ .ja = some .offen ∧
-    waisenrenteStudium ⟨2004, 3, 10⟩ ⟨2023, 3, 10⟩ true true true ⟨2021, 10, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨2004, 3, 10⟩ ⟨2023, 3, 10⟩ true true true ⟨2021, 10, 1⟩ .ja = some .offen ∧
     waisenrenteStudium ⟨2000, 3, 10⟩ ⟨2022, 1, 10⟩ false true true ⟨2016, 10, 1⟩ .ja = some .offen ∧
     waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2016, 6, 30⟩ true true true ⟨2015, 10, 1⟩ .ja = none := by
+  decide
+
+theorem heg_kv_grenze :
+    kvMeldepflicht ⟨2016, 7, 1⟩ true true = some .ja ∧ kvMeldepflicht ⟨2016, 7, 1⟩ false true = some .offen ∧
+    kvMeldepflicht ⟨2016, 7, 1⟩ true false = some .nein ∧ kvMeldepflicht ⟨2016, 6, 30⟩ true true = none ∧
+    beitragFreiwillig ⟨2026, 1, 1⟩ true true = some 6850 ∧ beitragFreiwillig ⟨2026, 1, 1⟩ true false = some 1290 ∧
+    beitragFreiwillig ⟨2026, 1, 1⟩ false true = none ∧ beitragFreiwillig ⟨2016, 6, 30⟩ true true = none ∧
+    beitragFreiwillig ⟨2027, 1, 1⟩ true true = none := by
+  decide
+
+theorem heg_zulage_grenze :
+    zulageRuht ⟨2026, 3, 11⟩ ⟨2026, 3, 10⟩ none true = some true ∧ zulageRuht ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ none true = some false ∧
+    zulageRuht ⟨2026, 3, 11⟩ ⟨2026, 3, 10⟩ none false = some false ∧
+    zulageRuht ⟨2026, 3, 21⟩ ⟨2026, 3, 10⟩ (some ⟨2026, 3, 20⟩) true = some false ∧
+    zulageRuht ⟨2016, 6, 30⟩ ⟨2016, 6, 1⟩ none true = none ∧
+    zulageWeiter ⟨2026, 3, 11⟩ ⟨true, true, .nein, .nein⟩ 3 = some .ja ∧
+    zulageWeiter ⟨2026, 3, 11⟩ ⟨false, true, .ja, .ja⟩ 1 = some .nein ∧
+    zulageWeiter ⟨2016, 6, 30⟩ ⟨true, true, .ja, .ja⟩ 1 = none := by
+  decide
+
+-- Der 18. Geburtstag und die beiden Vorfragen (übergeleitet, Einrichtung).
+example : waisenrenteStudium ⟨2004, 3, 10⟩ ⟨2022, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .ja = some .offen ∧
+    waisenrenteStudium ⟨2004, 3, 10⟩ ⟨2022, 3, 10⟩ true true true ⟨2015, 10, 1⟩ .ja = some .stehtNichtEntgegen ∧
+    waisenrenteStudium ⟨2000, 3, 10⟩ ⟨2022, 1, 10⟩ false true true ⟨2015, 10, 1⟩ .ja = some .offen ∧
+    waisenrenteStudium ⟨2000, 3, 10⟩ ⟨2022, 1, 10⟩ true false true ⟨2015, 10, 1⟩ .ja = some .offen := by
   decide
 
 theorem heg_zustaendigkeit_grenze :

@@ -72,6 +72,18 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 * Als Tag der Einleitung des Servitutsverfahrens gilt die Eingabe `eingeleitet`.
 * „mehr als 20 ha“: die Fläche steht in Quadratmetern (20 ha = 200.000 m²).
 
+## Spannungen
+
+### Feststellung „keine UVP“ und Unionsrecht
+* **Art:** Unionsrecht
+* **Wortlaut:** Gegen die Feststellung, dass keine Umweltverträglichkeitsprüfung durchzuführen ist, geben die zitierten Absätze Nachbarn und
+  anderen Einzelnen kein eigenes Recht.
+* **Rechtsprechung:** EuGH 16. April 2015, C-570/13, Gruber: Art 11 RL 2011/92/EU steht einer nationalen Regelung entgegen, nach der eine
+  solche Feststellung Nachbarn bindet, die zur betroffenen Öffentlichkeit gehören und die nationalen Kriterien (ausreichendes Interesse
+  oder Rechtsverletzung) erfüllen, aber von der Anfechtung ausgeschlossen sind; das Urteil erging auf Vorlage des VwGH.
+* **Modell:** Nicht entschieden; die Funktionen sagen nur, was die zitierten Absätze nennen, und nichts über ein Recht aus dem
+  Unionsrecht.
+
 ## Befunde
 
 * **Eine ausländische Umweltorganisation ohne Einwendungen wird nicht beteiligt, darf aber den Bescheid nach § 43f Abs 1 bekämpfen**
@@ -105,7 +117,6 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 /-- Beginn der modellierten Fassung der §§ 43a bis 43g (LGBl Nr 37/2025).
 @nicht-modelliert p43/abs2: Gesondertes Verfahren; Ermessen.
 @nicht-modelliert p43/abs3: Hauptverhandlung; Verfahrenshandlung.
-@nicht-modelliert p43/abs4: Veröffentlichung des Planes und Entscheidung nach Einwendungen (nicht eigens modelliert).
 @nicht-modelliert p43/abs5: Genehmigung von Übereinkommen; Wertungen.
 @nicht-modelliert p43/abs6: Haupturkunde; Verfahrenshandlung.
 @nicht-modelliert p43/abs7: Mitteilung und grundbücherliche Durchführung.
@@ -113,7 +124,6 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 @nicht-modelliert p26/abs2: Zielvorgabe („womöglich“); kein Maßstab in Zahlen.
 @nicht-modelliert p26/abs3: Außerordentliche Bezüge sind nach Menge und Zeit zu bestimmen; keine Zahl im Gesetz.
 @nicht-modelliert p43a/abs1: Aufgabe der Prüfung.
-@nicht-modelliert p43a/abs2/satz2: Änderungen oder Erweiterungen bei Erreichen der Schwelle (nicht eigens modelliert).
 @nicht-modelliert p43a/abs3: Einbettung und Schritte des Verfahrens.
 @nicht-modelliert p43b/abs1: Information der Behörden und der Gemeinde.
 @nicht-modelliert p43b/abs2/satz3-6: Feststellung von Amts wegen, Kriterien, Begründung.
@@ -185,6 +195,39 @@ def uvpPflichtig (stichtag : Datum) (rodungReineWeide : Bool) (flaecheQm : Nat) 
 /-- § 43a Abs 2: „mehr als 20 ha“: bei genau 20 ha noch nicht. @key p43a/abs2/satz1 -/
 theorem vlbg_uvp_schwelle : uvpPflichtig ⟨2026, 6, 1⟩ true 200000 = some false ∧ uvpPflichtig ⟨2026, 6, 1⟩ true 200001 = some true ∧
     uvpPflichtig ⟨2026, 6, 1⟩ false 1000000 = some false ∧ uvpPflichtig ⟨2025, 7, 15⟩ true 1000000 = none := by decide
+
+/-- § 43a Abs 2 Satz 2: Braucht eine Änderung oder Erweiterung eines erlassenen, durchgeführten oder in Durchführung befindlichen
+Trennungsbescheids eine Umweltverträglichkeitsprüfung? `flaecheQm`: zusammenhängende Rodungsfläche zur Schaffung reiner Weide der
+Änderung. Satz 2 verlangt, den Schwellenwert zu „erreichen“, Satz 1 „mehr als 20 ha“: bei genau 20 ha ist es `offen`.
+@key p43a/abs2/satz2 -/
+def aenderungUvpPflichtig (stichtag : Datum) (rodungReineWeide : Bool) (flaecheQm : Nat) : Option Wertung :=
+  if Datum.lt stichtag fassungBeginn then none
+  else some (if !rodungReineWeide then .nein else if 200000 < flaecheQm then .ja else if flaecheQm = 200000 then .offen else .nein)
+
+/-- § 43a Abs 2 Satz 2: Grenzfälle. -/
+theorem vlbg_aenderung_schwelle : aenderungUvpPflichtig ⟨2026, 6, 1⟩ true 199999 = some .nein ∧
+    aenderungUvpPflichtig ⟨2026, 6, 1⟩ true 200000 = some .offen ∧ aenderungUvpPflichtig ⟨2026, 6, 1⟩ true 200001 = some .ja ∧
+    aenderungUvpPflichtig ⟨2026, 6, 1⟩ false 1000000 = some .nein ∧ aenderungUvpPflichtig ⟨2025, 7, 15⟩ true 1000000 = none := by
+  decide
+
+example : aenderungUvpPflichtig ⟨2025, 7, 16⟩ true 200001 = some .ja := by decide
+
+/-- § 43 Abs 4: Liegt die Einwendung (`einwendung`) in der 14-tägigen Veröffentlichung des Planes, die am Tag `beginn` beginnt? `offen`
+an einem freien letzten Tag (ob er sich verschiebt, sagt der Text nicht). `nein` heißt nur: nach Ende der Veröffentlichung; eine
+Folge (etwa Ausschluss) nennt Abs 4 nicht. `none`: Beginn vor dem 16. Juli 2025 oder Einwendung vor Beginn.
+@key p43/abs4 -/
+def einwendungInVeroeffentlichung (beginn einwendung : Datum) : Option Wertung :=
+  if Datum.lt beginn fassungBeginn || Datum.lt einwendung beginn then none
+  else some (Fristende.rechtzeitigMitOderOhneVerschiebung (beginn.plusTage 14) einwendung)
+
+/-- § 43 Abs 4: Beginn am 2. März 2026: bis 16. März innerhalb, am 17. März danach; bei Beginn am 7. März ist der 21. März ein Samstag. -/
+theorem vlbg_einwendung_14_tage : einwendungInVeroeffentlichung ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧
+    einwendungInVeroeffentlichung ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    einwendungInVeroeffentlichung ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = some .offen ∧
+    einwendungInVeroeffentlichung ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+    einwendungInVeroeffentlichung ⟨2025, 7, 15⟩ ⟨2025, 7, 20⟩ = none ∧
+    einwendungInVeroeffentlichung ⟨2025, 7, 16⟩ ⟨2025, 7, 16⟩ = some .ja := by
+  decide +kernel
 
 /-- Fristen nach Wochen vor der Behörde, verschoben nach § 33 Abs 2 AVG; `none` vor dem 16. Juli 2025. -/
 def wochenEnde (wochen : Nat) (beginn : Datum) : Option Datum :=

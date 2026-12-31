@@ -22,6 +22,8 @@ Die Funktionen nehmen den Tag des Antrags (`antrag`) und antworten `none` vor de
 
 ## Lesarten
 
+* **Flucht.** Für Asylberechtigte, subsidiär Schutzberechtigte und Vertriebene gilt neben diesem Gesetz § 8 AuBG
+  (`GesundheitsAnerkennung.mitAubg`): Können sie Unterlagen wegen der Flucht nicht vorlegen, ist die Unvollständigkeit nur `offen`.
 * **Asyl.** Der Text nennt Asyl nach dem Asylgesetz 1997. `asylGewaehrt` ist eine Wertung; ob Asyl nach einem späteren
   Asylgesetz genügt, lässt das Modell offen.
 * **Zuständigkeit.** „dann“ und „schließlich“ geben eine Rangfolge: Der erste vorhandene Anknüpfungspunkt entscheidet. Ein
@@ -112,22 +114,22 @@ def ersatzpruefung (asylGewaehrt : Wertung) (urkundeUnmoeglich pruefungBestanden
     (`urkundeUnmoeglich`), tritt die bestandene kommissionelle Prüfung (§ 24 bzw. § 54) an ihre Stelle: bei gewährtem Asyl
     `ja`, sonst `offen` (Abs 5 Satz 2 steht beim Absatz über Flüchtlinge). Die Prüfung ist „der Nachweis der gleichwertigen
     Qualifikation“ und ersetzt darum auch Z 3; ob sie die Aufstellung nach Z 4 ersetzt, sagt der Text nicht (`offen`, soweit nicht
-    schon davon abgesehen wird).
+    schon davon abgesehen wird). Daneben gilt für Flüchtlinge § 8 AuBG (`GesundheitsAnerkennung.mitAubg`).
     @key 20002351/p12/abs2
     @key 20002351/p12/abs5
     @key 20002351/p42/abs2
     @key 20002351/p42/abs5 -/
-def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Wertung) (u : Unterlagen) (verzicht : Wertung)
+def unterlagenVollstaendig (antrag : Datum) (schutz : Schutz) (nichtBeibringbar asylGewaehrt : Wertung) (u : Unterlagen) (verzicht : Wertung)
     (urkundeUnmoeglich pruefungBestanden : Bool) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn12 antrag
-    (Wertung.und
+    (mitAubg antrag schutz nichtBeibringbar (Wertung.und
       (Wertung.und (Wertung.oder (Wertung.ofBool u.reisepass) (reisepassNoetig asylGewaehrt).nicht)
         (Wertung.und (Wertung.ofBool u.anknuepfung)
           (Wertung.oder (Wertung.ofBool u.abschlussurkunde)
             (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden))))
       (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja
        else if u.lehrveranstaltungen then Wertung.oder verzicht (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden)
-       else Wertung.oder verzicht (Wertung.und (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden) .offen)))
+       else Wertung.oder verzicht (Wertung.und (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden) .offen))))
 
 /-- § 12 Abs 4, § 42 Abs 4: Absehen von Z 3 und 4 ist möglich, wenn die Nichtbeibringbarkeit glaubhaft ist und die übrigen
     Urkunden reichen; Ermessen.
@@ -197,15 +199,18 @@ example : antragsberechtigt .medizinischerMasseur ⟨2027, 1, 4⟩ true true fal
     antragsberechtigt .heilmasseur ⟨2014, 4, 24⟩ true true true = none := by decide
 example : antragsberechtigt .lehraufgaben ⟨2027, 1, 4⟩ true true false = some false :=
   lehraufgaben_ohne_berechtigung ⟨2027, 1, 4⟩ (by decide) true true
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨false, true, true, true, true⟩ .nein false false = some .ja ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨false, true, true, true, true⟩ .ja false false = some .nein ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, false, true, true⟩ .offen false false = some .offen := by decide
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein true true = some .ja ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, true, true, false⟩ .nein true true = some .offen ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein true false = some .nein ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein false true = some .nein := by decide
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, false, true, false⟩ .nein true true = some .ja ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, false, false, false⟩ .nein true true = some .offen := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨false, true, true, true, true⟩ .nein false false = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .nein ⟨false, true, true, true, true⟩ .ja false false = some .nein ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .nein ⟨true, true, false, true, true⟩ .offen false false = some .offen := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨true, true, true, true, false⟩ .nein true true = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .nein ⟨true, true, true, true, false⟩ .nein true true = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨true, true, true, true, false⟩ .nein true false = some .nein ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨true, true, true, true, false⟩ .nein false true = some .nein := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨true, true, false, true, false⟩ .nein true true = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein .ja ⟨true, true, false, false, false⟩ .nein true true = some .offen := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .vertrieben .ja .nein ⟨true, true, true, true, false⟩ .nein false false = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .vertrieben .nein .nein ⟨true, true, true, true, false⟩ .nein false false = some .nein := by
+  decide
 example : unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .ja = some .offen ∧
     unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .nein = some .nein := by decide
 example : gutachtenPflicht ⟨2027, 1, 4⟩ true = some (some true) ∧ gutachtenPflicht ⟨2027, 1, 4⟩ false = some none := by
@@ -224,5 +229,8 @@ example : berechtigtNachBedingungen ⟨2027, 1, 4⟩ false = some .nein ∧
 
 example : zustaendigHeilmasseur (some 1) (some 2) (some 3) (some 4) (some 5) = some 1 ∧
     zustaendigMasseur (some 1) (some 4) = some 1 := hauptwohnsitz_bestimmt_zustaendigkeit 1 (some 2) (some 3) (some 4) (some 5)
+
+example : unterlagenVollstaendig ⟨2014, 4, 24⟩ .keiner .nein .nein ⟨true, true, true, true, true⟩ .nein false false = none := by
+  decide
 
 end AustrianLawLean.MMHmG.Nostrifikation

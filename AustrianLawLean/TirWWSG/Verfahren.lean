@@ -75,6 +75,27 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
   reiner Weide zählen.
 * § 48 Abs 10 nennt nur die dort angeführten Beschwerdeberechtigten; für die Eigentümer (Parteien nach Abs 1) sagt Abs 10 nichts.
 
+## Spannungen
+
+### §§ 38b und 38f verweisen auf Paragraphen, die es nicht gibt
+* **Art:** Verweisfehler
+* **Wortlaut:** § 38b Abs 1 nennt „§ 17a Abs. 2 lit. a bis d“, § 38f Abs 4 „§ 17b Abs. 4“ und „§ 17e“; das Gesetz hat keine §§ 17a bis
+  17e. Die Kundmachung LGBl Nr 41/2026 (Art II) enthält die Verweise ebenso, auch in § 48 Abs 4 Satz 2 und 3 („§ 17b Abs. 2“ und
+  „§ 17b Abs. 3“); in § 48 Abs 4 hat das RIS in der konsolidierten Fassung auf § 38b berichtigt.
+* **Rechtsprechung:** Keine gefunden.
+* **Modell:** Gerechnet sind die offenbar gemeinten Stellen (§ 38a Abs 2 lit a bis d, § 38b Abs 4, § 38e); siehe
+  `site/fehler/tir-wwsg-38b-38f-verweise-17a.md`.
+
+### Feststellung „keine UVP“ und Unionsrecht
+* **Art:** Unionsrecht
+* **Wortlaut:** Gegen die Feststellung, dass keine Umweltverträglichkeitsprüfung durchzuführen ist, geben die zitierten Absätze Nachbarn und
+  anderen Einzelnen kein eigenes Recht.
+* **Rechtsprechung:** EuGH 16. April 2015, C-570/13, Gruber: Art 11 RL 2011/92/EU steht einer nationalen Regelung entgegen, nach der eine
+  solche Feststellung Nachbarn bindet, die zur betroffenen Öffentlichkeit gehören und die nationalen Kriterien (ausreichendes Interesse
+  oder Rechtsverletzung) erfüllen, aber von der Anfechtung ausgeschlossen sind; das Urteil erging auf Vorlage des VwGH.
+* **Modell:** Nicht entschieden; die Funktionen sagen nur, was die zitierten Absätze nennen, und nichts über ein Recht aus dem
+  Unionsrecht.
+
 ## Befunde
 
 * **Eine ausländische Umweltorganisation ohne Einwendungen in der Veröffentlichungsfrist wird nicht beteiligt, darf aber Beschwerde
@@ -106,7 +127,6 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 /-- Beginn der modellierten Fassung (LGBl Nr 41/2026).
 @nicht-modelliert p38a/abs1: Schritte der Prüfung; kein Maßstab in Zahlen.
 @nicht-modelliert p38a/abs2: Aufgabe der Prüfung.
-@nicht-modelliert p38a/abs4: Änderungen oder Erweiterungen; folgen der Schwelle des Abs 3 (nicht eigens modelliert).
 @nicht-modelliert p38b/abs1: Information der Behörden, des Landesumweltanwalts und der Gemeinde; Verfahrenshandlung.
 @nicht-modelliert p38b/abs4: Begriff der mitwirkenden Behörden.
 @nicht-modelliert p38b/abs2/satz3-6: Feststellung von Amts wegen, Kriterien, Begründung.
@@ -159,6 +179,17 @@ theorem tir_uvp_monoton (t : Datum) (r : Bool) (a b : Nat) (h : a ≤ b) (ha : u
   · rename_i hn
     simp [hn] at ha ⊢; exact ⟨ha.1, by omega⟩
   · simp at ha
+
+/-- § 38a Abs 4: Braucht eine Änderung oder Erweiterung eines erlassenen, durchgeführten oder in Durchführung befindlichen
+Trennungsplans eine Umweltverträglichkeitsprüfung? Nur, wenn die Änderung den Schwellenwert des Abs 3 („mehr als 20 ha“) erfüllt.
+`eingeleitet`, `rodungReineWeide`, `flaecheQm` (Fläche der Änderung) wie bei `uvpPflichtig`. @key p38a/abs4 -/
+def aenderungUvpPflichtig (eingeleitet : Datum) (rodungReineWeide : Bool) (flaecheQm : Nat) : Option Bool :=
+  uvpPflichtig eingeleitet rodungReineWeide flaecheQm
+
+/-- § 38a Abs 4: Grenzfälle. -/
+theorem tir_aenderung_schwelle : aenderungUvpPflichtig ⟨2026, 6, 1⟩ true 200000 = some false ∧
+    aenderungUvpPflichtig ⟨2026, 6, 1⟩ true 200001 = some true ∧ aenderungUvpPflichtig ⟨2026, 6, 1⟩ false 1000000 = some false ∧
+    aenderungUvpPflichtig ⟨2026, 5, 22⟩ true 1000000 = none := by decide
 
 /-- § 38b Abs 2 Satz 1: Ende der sechs Wochen (42 Tage) ab Zustellung für den Antrag des Landesumweltanwalts, verschoben nach § 33
 Abs 2 AVG. `none` vor dem 23. Mai 2026 (eine Zustellung davor gehört zu einem älteren Verfahren; bei einem älteren Verfahren mit

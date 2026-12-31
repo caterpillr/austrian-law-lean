@@ -24,6 +24,8 @@ sind nicht modelliert. Eine Übergangsregel für bei Beginn anhängige Verfahren
 
 ## Lesarten
 
+* **Flucht.** Für Asylberechtigte, subsidiär Schutzberechtigte und Vertriebene gilt neben diesem Gesetz § 8 AuBG
+  (`GesundheitsAnerkennung.mitAubg`): Können sie Unterlagen wegen der Flucht nicht vorlegen, ist die Unvollständigkeit nur `offen`.
 * **Gleichwertigkeit und Ausgleichsmaßnahme.** Abs 1 erteilt die Anerkennung, „sofern“ die Qualifikation gleichwertig ist;
   Abs 5 knüpft sie bei wesentlichen Unterschieden an einen Lehrgang oder eine Prüfung. Gelesen wird Abs 5 als Weg, der
   die Anerkennung trotz wesentlicher Unterschiede ermöglicht; die Eingabe `wesentlichVerschieden` schließt die durch
@@ -93,12 +95,22 @@ structure Unterlagen where
   keineUntersagung : Bool
   wohnsitzOderZustellungsbevollmaechtigter : Bool
 
+/-- § 18 Abs 9: Ändern sich während des Verfahrens Wohnsitz oder Zustellungsbevollmächtigter (`geaendert`), ist die Behörde umgehend zu
+    benachrichtigen. `true`: es ist zu melden.
+    @key 20001744/p18/abs9/s1/satz3 -/
+def aenderungMelden (antrag : Datum) (geaendert : Bool) : Option Bool :=
+  Berufsanerkennung.abFassung geltungsbeginn18 antrag geaendert
+
 /-- § 18 Abs 9: Alle sechs Nachweise sind vorgelegt.
-    @key 20001744/p18/abs9 -/
-def unterlagenVollstaendig (antrag : Datum) (u : Unterlagen) : Option Bool :=
+    Daneben gilt für Flüchtlinge § 8 AuBG (`GesundheitsAnerkennung.mitAubg`).
+    @key 20001744/p18/abs9
+ -/
+def unterlagenVollstaendig (antrag : Datum) (schutz : Schutz) (nichtBeibringbar : Wertung) (u : Unterlagen) :
+    Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn18 antrag
-    (u.staatsangehoerigkeit && u.qualifikation && u.gesundheit && u.vertrauenswuerdigkeit && u.keineUntersagung &&
-      u.wohnsitzOderZustellungsbevollmaechtigter)
+    (mitAubg antrag schutz nichtBeibringbar
+      (Wertung.ofBool (u.staatsangehoerigkeit && u.qualifikation && u.gesundheit && u.vertrauenswuerdigkeit && u.keineUntersagung &&
+        u.wohnsitzOderZustellungsbevollmaechtigter)))
 
 /-- § 18 Abs 9: Die Nachweise zur Gesundheit (Z 3) und Vertrauenswürdigkeit (Z 4) sind bei der Vorlage nicht älter als drei
     Monate. -/
@@ -170,8 +182,12 @@ example : ausgang ⟨2027, 1, 4⟩ .ja = some .mitAusgleich ∧ ausgang ⟨2027,
 example : lehrgangZulaessigLang ⟨2027, 1, 4⟩ 36 = some true ∧ lehrgangZulaessigLang ⟨2027, 1, 4⟩ 37 = some false := by
   decide
 example : drittlanddiplom ⟨2027, 1, 4⟩ .ja 36 = some .ja ∧ drittlanddiplom ⟨2027, 1, 4⟩ .ja 35 = some .nein := by decide
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ ⟨true, true, true, true, true, true⟩ = some true ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ ⟨true, false, true, true, true, true⟩ = some false := by decide
+example : aenderungMelden ⟨2027, 1, 4⟩ true = some true ∧ aenderungMelden ⟨2027, 1, 4⟩ false = some false ∧
+    aenderungMelden ⟨2016, 1, 17⟩ true = none := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .nein ⟨true, true, true, true, true, true⟩ = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .keiner .ja ⟨true, false, true, true, true, true⟩ = some .nein ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .subsidiaer .ja ⟨true, false, true, true, true, true⟩ = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .asylberechtigt .nein ⟨true, false, true, true, true, true⟩ = some .nein := by decide
 example : empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some .ja ∧
     empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein := by decide +kernel
 example : entscheidungOffen ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
@@ -187,5 +203,9 @@ example : partiellerZugangZuGewaehren ⟨2027, 1, 4⟩ .ja .ja .ja .ja = some .j
     partiellerZugangZuGewaehren ⟨2021, 3, 24⟩ .ja .ja .ja .ja = none := by decide
 example : partiellPflichtenErfuellt ⟨2027, 1, 4⟩ true true false true = some false ∧
     partiellPflichtenErfuellt ⟨2027, 1, 4⟩ true false false true = some true := by decide
+
+-- Erster Tag der Fassung des § 18.
+example : aenderungMelden ⟨2016, 1, 18⟩ true = some true ∧
+    unterlagenVollstaendig ⟨2016, 1, 18⟩ .keiner .nein ⟨true, true, true, true, true, true⟩ = some .ja := by decide
 
 end AustrianLawLean.SanG.Anerkennung
