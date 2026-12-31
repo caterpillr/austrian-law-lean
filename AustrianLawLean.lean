@@ -5298,6 +5298,7 @@ import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
 import AustrianLawLean.Meldepflichten.KtnChG
 import AustrianLawLean.Meldepflichten.KtnSFG
 import AustrianLawLean.Meldepflichten.MusThG
+import AustrianLawLean.Meldepflichten.NOeBZG
 import AustrianLawLean.Meldepflichten.OoeBQAG
 import AustrianLawLean.Meldepflichten.OoeLuftEG
 import AustrianLawLean.Meldepflichten.OoeSFG
