@@ -327,4 +327,8 @@ theorem mehr_satzung_nie_frueher_erloschen (w w' n : Nat) (letzte einzig : Bool)
   simp only [nachNegativ, zulaessigeAntritte, zulaessigeWiederholungen] at h' ⊢ <;>
   simp at h' ⊢ <;> omega
 
+/-- Randbeispiel: Antrag am Tag der Beurteilung. -/
+example : praktikumAntragFrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.UG.Pruefungen

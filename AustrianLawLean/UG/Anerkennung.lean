@@ -320,4 +320,12 @@ example :
     anerkennungArbeit true false true false .ja = .nein ∧ anerkennungArbeit true true true false .nein = .nein := by
   decide
 
+/-- Randbeispiele: am ersten Tag der Fassung mit Konservatorium, an der Höchstgrenze der Kompetenzen und am Tag des
+    Einlangens. -/
+example :
+    anerkennungPruefung fassungKonservatorium true true false .andere .nein 5 0 0 = .nein ∧
+    anerkennungPruefung ⟨2027, 1, 1⟩ true true false .bhs .nein 10 0 60 = .offen ∧
+    entscheidungsfristAbgelaufen ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .nein := by
+  decide +kernel
+
 end AustrianLawLean.UG.Anerkennung

@@ -368,4 +368,12 @@ example :
     ergaenzungBestanden false true false = false ∧ ergaenzungBestanden false false true = false := by
   decide
 
+/-- Randbeispiele: Rundung, Note 0, und die Grenzen 1 und 4 der Italien-Formel. -/
+example :
+    hundertstel 1004 1000 = 100 ∧ gueltigeFachnote ⟨0, 5⟩ = false ∧
+    italienGesamtnote .bachelor [4] [] = some 400 ∧ italienGesamtnote .bachelor [0] [] = none ∧
+    italienGesamtnote .diplomOderMaster [1] [4] = some 250 ∧ italienGesamtnote .diplomOderMaster [1] [1] = some 100 ∧
+    italienGesamtnote .diplomOderMaster [1] [0] = none ∧ italienGesamtnote .diplomOderMaster [1] [5] = none := by
+  decide
+
 end AustrianLawLean.UG.Beurteilung

@@ -237,4 +237,8 @@ example :
     gradVerleihung true false false = false ∧ gradVerleihung false true true = false := by
   decide
 
+/-- Randbeispiel: am Tag des Einlangens ist die Frist nicht abgelaufen. -/
+example : entscheidungsfristAbgelaufen ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ = .nein := by
+  decide +kernel
+
 end AustrianLawLean.UG.Nostrifizierung

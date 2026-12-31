@@ -327,4 +327,8 @@ example :
     elektronischeEinsicht .multipleChoice = .nein ∧ elektronischeEinsicht .strukturiertMuendlich = .nein := by
   decide
 
+/-- Randbeispiel: Einsicht schon am Tag der Bekanntgabe. -/
+example : einsicht ⟨2027, 1, 12⟩ ⟨2027, 1, 12⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.UG.Pruefungsverfahren

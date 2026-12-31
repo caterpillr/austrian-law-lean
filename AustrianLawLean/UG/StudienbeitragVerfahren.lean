@@ -244,4 +244,8 @@ example :
     erlassLaengstensSemester .anderer = some 1 := by
   decide
 
+/-- Randbeispiel: 900 ECTS sind 30 Semester. -/
+example : vorgeseheneSemester (.bachelorOderMaster 900) = some 30 := by
+  decide
+
 end AustrianLawLean.UG.StudienbeitragVerfahren

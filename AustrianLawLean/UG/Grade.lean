@@ -386,4 +386,8 @@ example :
     eintragungVerlangbar .euOderEwr false = false ∧ eintragungVerlangbar .drittstaat true = false := by
   decide
 
+/-- Randbeispiel: Bescheid am Tag der Erfüllung. -/
+example : verleihungsfrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.UG.Grade
