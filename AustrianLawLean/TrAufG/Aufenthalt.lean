@@ -1,0 +1,184 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fassungsstichtag
+
+/-!
+# Truppenaufenthaltsgesetz: Truppen, Gestattung des Aufenthalts, Kriegsmaterial, Ausschluss anderer Bundesgesetze (§§ 1 bis 3)
+
+Keine Rechtsauskunft. Siehe README.
+
+Bund, Gesetzesnummer 20001369 (TrAufG). Modelliert ist der Wortlaut in Kraft seit 1. Jänner 2027 (Abruf 2026-12-31; Gesamttext im Thema
+`heer-2`). Die Stichtage (`stichtagPar…`) sind die Tage, ab denen der Wortlaut der aktuellen Dokumentnummer gilt; davor antwortet jede Funktion
+mit `offen`, weil die früheren Fassungen nicht gelesen sind.
+
+Dokumentnummern der aktuellen Fassungen: § 1 `NOR40018704` (seit 2001-07-01), § 2 `NOR40218252` (seit 2019-12-01), § 3 `NOR40155577`
+(seit 2013-08-07), § 4 `NOR40218253` (seit 2019-12-01), § 5a `NOR40203130` (seit 2018-05-25), § 7 `NOR40218254` (seit 2019-10-26), § 8 `NOR40218255`
+(seit 2019-12-01).
+
+## Modelliert
+
+* § 1 Abs 1 (Truppe: ausländische Streitkräfte und ihr Personal, im Dienst auf österreichischem Hoheitsgebiet): `istTruppe`.
+* § 2 Abs 1 und 2 (Ermächtigung des Bundesministers, Gestattung des Aufenthalts; Kriegsmaterial): `gestattenErgebnis`.
+* § 3 Abs 1 (Gesetze, die auf Aufenthalt und Material keine Anwendung finden, außer ein Übereinkommen nach § 4 sieht anderes vor): `ausgeschlossen`.
+
+## Nicht modelliert
+
+* § 2 Abs 3 (luftfahrtrechtliche Vorschriften): ein Vorbehalt bei der Gestattung ohne eigene Wirkung auf das Ergebnis.
+* § 2 Abs 4 (Aufforderung zu bestimmtem Verhalten) und § 2 Abs 5 (Zustimmung zum Tragen von Uniformen, gilt mit dem Gestatten als erteilt):
+  Nebenbestimmungen der Gestattung, keine Voraussetzung.
+* § 2 Abs 6 (Verständigung des Innenministers): eine Pflicht ohne Rechtsfolge für die Gestattung.
+* § 3 Abs 2 (Kraftfahrrecht und Lkw-Fahrverbot gelten für Truppe nur, soweit für Bundesheerfahrzeuge): dieselbe Tatsache wie für
+  Bundesheerfahrzeuge, kein eigenes Ergebnis.
+* § 4 (Stellung der Truppen; Übereinkommen BGBl. III Nr. 136/1998 und 135/1998 bleibt unberührt): Staatsvertrag. Die Ziffern 1 bis 18 nennen,
+  was ein Übereinkommen enthalten kann (Ausweis, Gesundheit, Strafgerichtsbarkeit, Disziplin, Haftung, Steuern, Zoll). Sie sind keine
+  unmittelbar geltenden Regeln für den Aufenthalt und fallen unter die Ausnahme für Staatsverträge; das Ergebnis der Ziffern 5 bis 7
+  (Waffen, Strafgerichtsbarkeit, Disziplin) bleibt als Eingabe für die Wertung in § 3 offen.
+* § 5 (diplomatischer Weg) und § 5a (Verarbeitung personenbezogener Daten): Verfahren und Befugnis ohne Rechtsfolge.
+* § 6 (Verweisungen auf die jeweils geltende Fassung) und § 8 (Vollziehung): keine eigene Rechtsfolge.
+* § 7 Abs 1 bis 4 (Inkrafttreten): die Stichtage stehen oben, die Übergangsbestimmungen sind nicht gerechnet.
+
+## Geltungsbeginn
+
+Jede Funktion mit einem Datum gibt `offen` vor dem Stichtag ihrer Vorschrift. Die Vorfassungen (2001, 2009, 2013, 2019) sind nicht gelesen.
+
+## Rechtsprechung
+
+Suche im RIS am 2027-01-01: „Truppenaufenthaltsgesetz“ ohne Rechtssatz (Justiz); der Index des Themas (Vwgh, Lvwg, Vfgh) findet unter dem Titel
+keinen Rechtssatz. Die Lesarten sind damit nicht durch Rechtsprechung bestätigt.
+
+## Befunde
+
+* Kriegsmaterial, dessen Herstellung, Entwicklung oder Einsatz nach österreichischem Recht unzulässig ist, schließt die Gestattung aus, auch wenn
+  die Gestattung sonst zulässig wäre (§ 2 Abs 2, `gestattenErgebnis`).
+* Die Ausnahme des § 3 Abs 1 Z 7 (Waffengesetz) und Z 8 (Kriegsmaterialgesetz) hängt an einem Übereinkommen: Sieht ein Übereinkommen nach § 4 Z 5
+  vor, dass diese Gesetze für mitgeführte Waffen und Kriegsmaterial gelten, gelten sie. Ohne ein solches Übereinkommen ist der Ausschluss
+  ein Ergebnis des Gesetzes selbst.
+
+## Lesarten
+
+* Die Zwecke des § 2 Abs 1 Z 1 bis 8 sind Beispiele („insbesondere“); sie sind keine Voraussetzung der Ermächtigung.
+* `ja` in `gestattenErgebnis` heißt nur, dass der Bundesminister gestatten darf (Befugnis); ob er gestattet, ist eine Verwaltungsentscheidung,
+  die das Modell nicht trifft.
+* Ein Gesetz, das § 3 Abs 1 nicht nennt, fällt nicht unter den Ausschluss: `offen`, weil der Text dazu schweigt.
+
+## Zitate
+
+* § 2 Abs 2 (Ausschnitt): „Der Aufenthalt von Truppen ist nicht zu gestatten, wenn diese Kriegsmaterial mit sich führen“.
+* § 3 Abs 1 (Ausschnitt): „finden auf den Aufenthalt von Truppen und auf das von diesen mitgeführte Material keine Anwendung“.
+* § 3 Abs 1 (Ausschnitt): „Soweit in Übereinkommen gemäß § 4 nicht anderes vorgesehen ist“.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 1 bis 3 TrAufG (Truppe, Gestattung und Kriegsmaterial, Ausschluss anderer Bundesgesetze) | `trauf_kriegsmaterial_nie_gestattet`, `trauf_abkommen_hebt_ausschluss_auf`, `trauf_nur_aufgezaehlte_gesetze`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.TrAufG
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (ofBool)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (seit)
+
+/-! ## Fassungsstichtage -/
+
+/-- § 1 (`NOR40018704`), Inkrafttreten des Gesetzes am 1. Juli 2001. -/
+def stichtagPar1 : Datum := ⟨2001, 7, 1⟩
+
+/-- § 2 und § 4 (`NOR40218252`, `NOR40218253`), seit 1. Dezember 2019. -/
+def stichtagPar2 : Datum := ⟨2019, 12, 1⟩
+
+/-- § 3 (`NOR40155577`), seit 7. August 2013. -/
+def stichtagPar3 : Datum := ⟨2013, 8, 7⟩
+
+/-! ## § 1: Truppe -/
+
+/-- § 1 Abs 1: Truppen sind Einheiten und Verbände ausländischer Land-, See- und Luftstreitkräfte sowie diesen angehörendes militärisches und ziviles
+    Personal, soweit es sich im Zusammenhang mit der Ausübung seines Dienstes auf österreichischem Hoheitsgebiet aufhält. Beide Eingaben sind
+    Tatsachen. -/
+def istTruppe (auslaendischeStreitkraft imDienstInOesterreich : Bool) (tag : Datum) : Wertung :=
+  seit stichtagPar1 tag (ofBool (auslaendischeStreitkraft && imDienstInOesterreich))
+
+/-! ## § 2 und § 3: Gestattung, Kriegsmaterial, Ausschluss anderer Gesetze -/
+
+/-- § 2 Abs 1 und 2: der Bundesminister für Landesverteidigung „ist ermächtigt“, den Aufenthalt von Truppen zu gestatten, „soweit nicht“
+    völkerrechtliche Verpflichtungen oder überwiegende außenpolitische Interessen entgegenstehen (`entgegen`, Wertung ohne Voreinstellung).
+    Nicht zu gestatten ist der Aufenthalt, wenn die Truppe Kriegsmaterial mit sich führt, dessen Entwicklung, Herstellung oder Einsatz nach
+    österreichischem Recht unzulässig ist (`kriegsmaterialUnzulaessig`, Wertung ohne Voreinstellung).
+    Ergebnis: das Kriegsmaterial schließt schon fest aus (`nein`); danach schließt eine feststehende entgegenstehende Verpflichtung aus;
+    sonst ist offen, was offen ist; sonst besteht die Befugnis (`ja`). -/
+def gestattenErgebnis (entgegen kriegsmaterialUnzulaessig : Wertung) (tag : Datum) : Wertung :=
+  seit stichtagPar2 tag (match kriegsmaterialUnzulaessig, entgegen with
+    | .ja, _ => .nein
+    | _, .ja => .nein
+    | .offen, _ => .offen
+    | _, .offen => .offen
+    | .nein, .nein => .ja)
+
+/-- Die Gesetze, die § 3 Abs 1 in Z 1 bis 8 nennt, und ein Gesetz, das er nicht nennt. -/
+inductive Gesetz where
+  /-- Z 1: Fremdenpolizeigesetz 2005. -/
+  | fpg
+  /-- Z 2: Grenzkontrollgesetz. -/
+  | grekog
+  /-- Z 3: Meldegesetz 1991. -/
+  | meldeG
+  /-- Z 4: Sprengmittelgesetz 2010. -/
+  | sprG
+  /-- Z 5: Pyrotechnikgesetz 2010. -/
+  | pyroTG
+  /-- Z 6: Außenwirtschaftsgesetz 2011. -/
+  | aussWG
+  /-- Z 7: Waffengesetz 1996 (Waffen, Munition, mitgeführte Waffen nach § 4 Z 5). -/
+  | waffG
+  /-- Z 8: Kriegsmaterialgesetz. -/
+  | kmg
+  /-- Ein Gesetz, das § 3 Abs 1 nicht nennt. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 1: auf den Aufenthalt von Truppen und das mitgeführte Material finden die genannten Gesetze „keine Anwendung“, „soweit in
+    Übereinkommen gemäß § 4 nicht anderes vorgesehen ist“. `uebereinkommenAnders` ist die Wertung, ob ein solches Übereinkommen für dieses
+    Gesetz etwas anderes vorsieht (ja: das Gesetz gilt; nein: es bleibt ausgeschlossen). Ein nicht genanntes Gesetz schweigt: `offen`, nie `nein`. -/
+def ausgeschlossen (g : Gesetz) (uebereinkommenAnders : Wertung) (tag : Datum) : Wertung :=
+  seit stichtagPar3 tag (match g with
+    | .anderes => .offen
+    | _ => match uebereinkommenAnders with
+      | .ja => .nein
+      | .nein => .ja
+      | .offen => .offen)
+
+/-! ## Beispiele und Sätze -/
+
+/-- Kriegsmaterial, dessen Herstellung nach österreichischem Recht unzulässig ist, schließt die Gestattung aus, wie auch immer die
+    völkerrechtliche Lage ist. -/
+theorem trauf_kriegsmaterial_nie_gestattet (e : Wertung) :
+    gestattenErgebnis e .ja ⟨2027, 1, 1⟩ = .nein := by
+  cases e <;> decide
+
+/-- Ein Übereinkommen, das für ein genanntes Gesetz etwas anderes vorsieht, hebt den Ausschluss auf. -/
+theorem trauf_abkommen_hebt_ausschluss_auf (g : Gesetz) (h : g ≠ .anderes) :
+    ausgeschlossen g .ja ⟨2027, 1, 1⟩ = .nein := by
+  cases g <;> first | exact absurd rfl h | decide
+
+/-- Ein Gesetz, das § 3 Abs 1 nicht nennt, ist nicht schon deshalb ausgeschlossen oder anwendbar: der Text schweigt. -/
+theorem trauf_nur_aufgezaehlte_gesetze (u : Wertung) :
+    ausgeschlossen .anderes u ⟨2027, 1, 1⟩ = .offen := by
+  cases u <;> decide
+
+-- Ohne ein Übereinkommen, das Waffen einbezieht, ist das Waffengesetz für die Truppe ausgeschlossen; mit einem solchen Übereinkommen gilt es.
+example : ausgeschlossen .waffG .nein ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : ausgeschlossen .waffG .ja ⟨2027, 1, 1⟩ = .nein := by decide
+
+-- Gestattung: die Befugnis besteht, wenn nichts entgegensteht und kein unzulässiges Kriegsmaterial mitgeführt wird.
+example : gestattenErgebnis .nein .nein ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : gestattenErgebnis .offen .nein ⟨2027, 1, 1⟩ = .offen := by decide
+
+example : istTruppe true true ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : istTruppe true false ⟨2027, 1, 1⟩ = .nein := by decide
+
+end AustrianLawLean.TrAufG
