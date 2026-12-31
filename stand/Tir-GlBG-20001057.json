@@ -97,7 +97,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean",
         "AustrianLawLean/TirGlBG/Entschaedigung.lean",
+        "AustrianLawLean/TirGlBG/Organe.lean",
         "AustrianLawLean/TirGlBG/Verfahren.lean"
       ],
       "historisch": [
@@ -157,7 +159,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean",
         "AustrianLawLean/TirGlBG/Entschaedigung.lean",
+        "AustrianLawLean/TirGlBG/Organe.lean",
         "AustrianLawLean/TirGlBG/Verfahren.lean"
       ],
       "notiz": "nur Inkrafttreten genannt"
@@ -173,6 +177,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean",
         "AustrianLawLean/TirGlBG/Verfahren.lean"
       ]
     },
@@ -264,6 +269,152 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Grundlagen/LandesWebzugang.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40056120",
+      "hash": "sha256:8429f33b6bc6b79c2d06902bda96b8299b585151863028f5690b45e5a5045659",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40056122",
+      "hash": "sha256:1f6c76a82d458ebc70a94f593fd106f7137df4a0383fbf1a71562d18d0224fda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40056123",
+      "hash": "sha256:bc16da3c60a8080ea0d98314c49be1379bb8f71dbfacbc3520c99409655a3cbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LTI40056158",
+      "hash": "sha256:4938515ff40b1906791abd7ec4e1fe3522cf683717354899a27845813a6fa4f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11d",
+      "dokumentnummer": "LTI40056161",
+      "hash": "sha256:c20ea26f9cf60d17927d5c79c74eb43f356c2618586fdc05685d5f34c987faed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11e",
+      "dokumentnummer": "LTI40056162",
+      "hash": "sha256:f5c08bf4b84ff20c1aeed38c14d2d3d1caff860de9e7536a6acf67d7d8f53e6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40056130",
+      "hash": "sha256:0db1113143a3c09572f92110e7f010147d7f0db23dfb76fd267f443da6dcb89d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Organe.lean"
+      ],
+      "historisch": [
+        "LTI40054478"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LTI40056142",
+      "hash": "sha256:35329a8694d5d9954c62359a3eea2206bffc2ee7e16d232e1d78f6a4ea124b19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Organe.lean"
+      ],
+      "historisch": [
+        "LTI40054497"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LTI40054503",
+      "hash": "sha256:42a3429fe24b805d9365422649f7bf1fa66aaf02e51eab07bc7e956345c5ca59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LTI40056146",
+      "hash": "sha256:692e00bbe90ee1df63eec60f2cdc14ae3b76d24ee5ce5fe59c61c200596d60e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Organe.lean"
       ]
     }
   ]
