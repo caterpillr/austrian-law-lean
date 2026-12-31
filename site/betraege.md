@@ -180,7 +180,7 @@ Verwaltungsvorschriften nichts anderes bestimmen. Bis Ende 2021 lag die Grenze f
 * **Jährlich per Verordnung:** die Steuerstufen und die meisten Absetzbeträge.
 * **Die Ausgleichszulagen-Richtsätze 2027** steigen nach einer eigenen Regel um 3,3 %.
 
-Den Kostenbeitrag im Spital regeln die Länder, zum Beispiel [Oberösterreich](AustrianLawLean/OoeKAG/Kostenbeitrag.lean). Für alle öffentlichen und gemeinnützigen Spitäler gibt der Bund den Ländern Grenzen vor, maßgeblich ist das Landesgesetz:
+Den Kostenbeitrag im Spital regeln die Länder. Die Zeilen für alle neun stehen unter ‚Arbeit und Versicherung‘; für Niederösterreich wurde kein Betrag gefunden, er steht in Ihrer Rechnung. Für alle öffentlichen und gemeinnützigen Spitäler gibt der Bund den Ländern Grenzen vor, maßgeblich ist das Landesgesetz. Das Bundesgesetz befreit zum Teil mehr Personen, als ein Land nennt:
 
 * **Kostenbeitrag:** höchstens für 28 Tage im Kalenderjahr ([§ 27a KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190593/NOR40190593.html), [Modell](AustrianLawLean/KAKuG/Kostenbeitrag.lean)).
 * **Begleitperson in der allgemeinen Klasse:** höchstens, was ihre Unterbringung kostet ([§ 27](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40060874/NOR40060874.html), [Modell](AustrianLawLean/KAKuG/Gebuehren.lean)).

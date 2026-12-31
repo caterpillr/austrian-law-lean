@@ -52,9 +52,9 @@ theorem frage_kindesmisshandlung_anzeige :
 
 open KAKuG.Kostenbeitrag in
 /-- **Frage:** Ich bin Erwachsene, sozialversichert und liege im Jahr 2026 10 Tage in einem Wiener Fondsspital in der allgemeinen Gebührenklasse. Muss ich dafür zahlen?
-    **Antwort:** Ja, ein Kostenbeitrag fällt an, im Modell 15,59 Euro je Verpflegstag (13,41 Kostenbeitrag, 1,45 Fondsbeitrag, 0,73 Entschädigungsbeitrag
-    nach § 46a Wr. KAG und der Kostenbeitragsverordnung für 2026), also 155,90 Euro für 10 Tage. Eingehoben werden höchstens 28 Tage im Kalenderjahr
-    (§ 46a Abs 1, 5 und 6 Wr. KAG; im Grundsatzgesetz § 27a KAKuG); Kinder unter 18 zahlen nichts. -/
+    **Antwort:** Ja, ohne Befreiung 15,59 Euro je Tag, also 155,90 Euro für 10 Tage (§ 46a Wr. KAG, Kostenbeitragsverordnung für 2026). Bei
+    geringem Einkommen ist der Kostenbeitrag ermäßigt. Bei Mutterschaft, Organspende, Kostenbeitrag nach Bundesrecht oder besonderer sozialer
+    Schutzbedürftigkeit entfällt er, wenn Sie das nachweisen oder Ihre Kasse es bekanntgibt. Sie zahlen für höchstens 28 Tage im Kalenderjahr. -/
 theorem frage_wien_kostenbeitrag :
     wienTagessatz wien erwachsene = 1559 ∧ betrag 1559 10 0 = 15590 := by
   decide
