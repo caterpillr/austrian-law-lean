@@ -105,8 +105,9 @@ Lesarten:
 
 ## Rechtsprechung
 
-Gelesen sind die folgenden Rechtssätze; die übrigen Treffer zu diesem Gesetz sind nicht ausgewertet, und die Wertungen bleiben
-Eingaben.
+Im Modell verwendet sind die folgenden Rechtssätze; die Wertungen bleiben Eingaben. Durchgesehen sind außerdem die Treffer beim VfGH (auf
+Ebene des Gesetzes, die drei ältesten Entscheidungen nicht), beim VwGH, beim BVwG und zu § 12 bei den ordentlichen Gerichten, die übrigen
+Treffer nicht. RS0087092 ist nur in der gekürzten Fassung der Trefferliste gelesen.
 
 * **RS0111531** (OGH 15. 12. 1998, 11 Os 139/98, ECLI:AT:OGH0002:1998:0110OS00139.98.1215.000): Dem Europäischen
   Auslieferungsübereinkommen ist ein dem § 22 ARHG entsprechendes Hindernis fremd. Geht ein Vertrag vor (§ 1), darf die Härteklausel

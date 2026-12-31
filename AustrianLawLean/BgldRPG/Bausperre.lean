@@ -109,8 +109,27 @@ def musterSperre : Sperre :=
 theorem erst_nach_kundmachungstag :
     wirksam musterSperre ⟨2027, 3, 2⟩ = some false ∧ wirksam musterSperre ⟨2027, 3, 3⟩ = some true := by decide +kernel
 
-/-- Zwei Jahre, mit Verlängerung drei Jahre, nicht länger. -/
-theorem bausperre_hoechstens_drei_jahre :
+/-- Für jede modellierte Bausperre: Ist sie an einem Tag wirksam, liegt er nicht nach dem Tag drei Jahre nach der Erlassung (§ 52 Abs 2). -/
+theorem bausperre_hoechstens_drei_jahre (s : Sperre) (tag : Datum) (h : wirksam s tag = some true) :
+    Datum.le tag (s.erlassen.plusJahre 3) = true := by
+  have ende : Datum.le (spaetestesEnde s) (s.erlassen.plusJahre 3) = true := by
+    unfold spaetestesEnde
+    split
+    · simp [Datum.le]
+    · have hj : (s.erlassen.plusJahre 2).jahr < (s.erlassen.plusJahre 3).jahr := by
+        simp only [Datum.plusJahre, Datum.plusMonate]
+        omega
+      simp [Datum.le, hj]
+  unfold wirksam at h
+  split at h
+  · simp at h
+  · simp only [Option.some.injEq, Bool.and_eq_true] at h
+    have h1 := h.1.2
+    simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h1 ende ⊢
+    omega
+
+/-- Beispiel: zwei Jahre, mit Verlängerung drei Jahre, jeweils der letzte Tag und der Tag danach. -/
+theorem bausperre_ende_beispiel :
     wirksam musterSperre ⟨2029, 3, 1⟩ = some true ∧ wirksam musterSperre ⟨2029, 3, 2⟩ = some false
       ∧ wirksam { musterSperre with verlaengert := true } ⟨2030, 3, 1⟩ = some true
       ∧ wirksam { musterSperre with verlaengert := true } ⟨2030, 3, 2⟩ = some false := by decide +kernel
