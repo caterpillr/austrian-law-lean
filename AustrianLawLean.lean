@@ -6756,7 +6756,10 @@ import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
 import AustrianLawLean.TirPatEG.Entschaedigung
+import AustrianLawLean.TirSBBAV.Abschluss
+import AustrianLawLean.TirSBBAV.Aufschulung
 import AustrianLawLean.TirSBBAV.Ausbildung
+import AustrianLawLean.TirSBBAV.Pruefungen
 import AustrianLawLean.TirSBBG.Zulassung
 import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
