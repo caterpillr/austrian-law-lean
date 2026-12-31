@@ -200,6 +200,21 @@
       "dateien": [
         "AustrianLawLean/KtnSSchV/Ausbildung.lean"
       ]
+    },
+    {
+      "kurz": "K-SSchV",
+      "gesetzesnummer": "20000696",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40018499",
+      "hash": "sha256:26eacf7eb8700e3b258694a3cf0dbd23adef0f9fc79c703e71d72bad6ad16ec5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean",
+        "AustrianLawLean/KtnSSchV/Befugnis.lean"
+      ]
     }
   ]
 }
