@@ -30,9 +30,9 @@ OGH nach Norm: nur zu § 12.
 
 Keine aus Rechtsprechung oder Materialien belegt.
 
-**Lesart zu § 9 Abs 5:** 60 Versicherungsmonate befreien nach dem Wortlaut von der Frist („jederzeit geltend machen“). Ob sie auch die
-Vorversicherung nach Abs 1 lit b ersetzen, sagt Abs 5 nicht; `pvBerechtigt` gibt dann offen aus. (`GSVG.Freiwillig.pvBerechtigt`
-behandelt die 60 Monate bei gleichem Wortlaut als Ersatz.)
+**Lesart zu § 9 Abs 5:** 60 Versicherungsmonate ersetzen die Vorversicherung nach Abs 1 lit b. Abs 5 sagt nur, dass das Recht
+„jederzeit“ geltend gemacht werden kann; Abs 8 nennt die 60 Monate aber selbst „Vorversicherungszeit gemäß Abs. 5“. Gleich gelesen
+wird § 12 GSVG. (In § 17 ASVG fehlt ein solcher Absatz; dort bleibt die Frage offen.)
 
 **Lesart zum Fristbeginn § 8 Abs 3:** Die Antragsfrist „beginnt mit dem auf den Tag … folgenden Tag“ und endet sechs Monate nach dem
 Ereignistag (Monatsfrist).
@@ -147,13 +147,11 @@ def endeRueckstand (zweiterRueckstandsmonat antrag : Datum) : Datum :=
 
 /-- § 9 Abs 1 und 2: ausgeschieden, zuletzt nach dem BSVG versichert, nicht pflichtversichert, keine eigene laufende Leistung; dazu
     zwölf Versicherungsmonate in 24 Monaten oder drei je Jahr in fünf Jahren, oder eine zuerkannte Leistung aus der Versicherung
-    (nicht Hinterbliebenenpension). Sind nur die 60 Monate des Abs 5 erfüllt, offen.
+    (nicht Hinterbliebenenpension), oder 60 Versicherungsmonate nach Abs 5 (Lesart, siehe Modulkopf). Gleiche Regel wie § 12
+    GSVG.
     @key p9/abs1/lita, p9/abs1/litb, p9/abs1/s1, p9/abs2/satz1 -/
-def pvBerechtigt (ausgeschieden zuletztBsvg pvPflicht eigeneLeistung : Bool) (v : GSVG.Freiwillig.PvVor) : Wertung :=
-  if !(ausgeschieden && zuletztBsvg && !pvPflicht && !eigeneLeistung) then .nein
-  else if decide (12 ≤ v.inLetzten24) || decide (3 ≤ v.kleinstesJahr) || v.hatteLeistung then .ja
-  else if decide (60 ≤ v.gesamt) then .offen
-  else .nein
+def pvBerechtigt (ausgeschieden zuletztBsvg pvPflicht eigeneLeistung : Bool) (v : GSVG.Freiwillig.PvVor) : Bool :=
+  GSVG.Freiwillig.pvBerechtigt ausgeschieden zuletztBsvg pvPflicht eigeneLeistung v
 
 /-- § 9 Abs 2 Satz 2 und § 10 Abs 1 Satz 2: bei Erfüllung in mehreren Pensionsversicherungen nur eine nach Wahl.
     @key p9/abs2/satz2, p10/abs1/satz2 -/
@@ -330,11 +328,11 @@ example : nachAblehnung true true ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ = .ja ∧ 
 example : endeRueckstand ⟨2026, 8, 1⟩ ⟨2026, 3, 10⟩ = ⟨2026, 8, 31⟩ ∧ endeRueckstand ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ = ⟨2026, 4, 30⟩ := by
   decide
 
-example : pvBerechtigt true true false false ⟨12, 0, false, 0⟩ = .ja ∧ pvBerechtigt true true false false ⟨11, 3, false, 0⟩ = .ja ∧
-    pvBerechtigt true true false false ⟨11, 2, true, 0⟩ = .ja ∧ pvBerechtigt true true false false ⟨11, 2, false, 59⟩ = .nein ∧
-    pvBerechtigt true true false false ⟨11, 2, false, 60⟩ = .offen ∧ pvBerechtigt false true false false ⟨12, 3, true, 60⟩ = .nein ∧
-    pvBerechtigt true false false false ⟨12, 3, true, 60⟩ = .nein ∧ pvBerechtigt true true true false ⟨12, 3, true, 60⟩ = .nein ∧
-    pvBerechtigt true true false true ⟨12, 3, true, 60⟩ = .nein := by decide
+example : pvBerechtigt true true false false ⟨12, 0, false, 0⟩ = true ∧ pvBerechtigt true true false false ⟨11, 3, false, 0⟩ = true ∧
+    pvBerechtigt true true false false ⟨11, 2, true, 0⟩ = true ∧ pvBerechtigt true true false false ⟨11, 2, false, 59⟩ = false ∧
+    pvBerechtigt true true false false ⟨11, 2, false, 60⟩ = true ∧ pvBerechtigt false true false false ⟨12, 3, true, 60⟩ = false ∧
+    pvBerechtigt true false false false ⟨12, 3, true, 60⟩ = false ∧ pvBerechtigt true true true false ⟨12, 3, true, 60⟩ = false ∧
+    pvBerechtigt true true false true ⟨12, 3, true, 60⟩ = false := by decide
 
 example : pvFrist ⟨2026, 3, 31⟩ ⟨2026, 9, 30⟩ 24 = .ja ∧ pvFrist ⟨2026, 3, 31⟩ ⟨2026, 10, 1⟩ 24 = .nein ∧
     pvFrist ⟨2026, 3, 31⟩ ⟨2029, 1, 1⟩ 60 = .ja := by decide +kernel
