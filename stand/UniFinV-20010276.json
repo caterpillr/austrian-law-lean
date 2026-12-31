@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20010276",
+  "indizes": [
+    "72/01 Hochschulorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "UniFinV",
+      "gesetzesnummer": "20010276",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264886",
+      "hash": "sha256:a5e518e5f0b8696b7b8ef98262242b45ec86a5eb2387b5512d2cd408bd04a586",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Finanzierung.lean"
+      ],
+      "notiz": "nur genannt (Indikatoren), nicht gerechnet"
+    }
+  ]
+}
