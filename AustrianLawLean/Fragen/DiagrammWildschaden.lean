@@ -27,7 +27,7 @@ Tiere), sagt der Kasten nie ‚kein Ersatz‘, sondern verweist auf die Tabellen
 ## Nicht modelliert
 
 * Die Höhe des Schadens, der Anteil im Burgenland, das Verfahren im Einzelnen, Schäden an Haus- und Nutztieren.
-* Die Ausnahmen je Land im Einzelnen (hier: Fragen nach geschontem Wild, ruhender Jagd und Schutz).
+* Die Ausnahmen je Land im Einzelnen (hier: Fragen nach der Tierart, ruhender Jagd und Schutz).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -58,15 +58,15 @@ structure Lage where
   ursache : Ursache := .wild
   /-- Eigene Vereinbarung mit der Jagd über Schäden. -/
   vertrag : Wertung := .offen
-  /-- Ganzjährig geschontes Wild. -/
-  geschont : Wertung := .offen
-  /-- Grund, auf dem die Jagd ruht. -/
+  /-- Das Tier steht laut Tabelle der Seite in diesem Land als ausgenommen oder ist dort kein Wild. -/
+  artAus : Wertung := .offen
+  /-- Grund, auf dem die Jagd ruht, in einem Land, das dort den Ersatz ausschließt oder auf das ABGB verweist. -/
   ruht : Wertung := .offen
   /-- Besonders geschützte Kultur ohne übliche Schutzvorkehrung. -/
   ohneSchutz : Wertung := .offen
 
 /-- Jede Frage mit ‚nein‘ beantwortet. -/
-def leer : Lage := { vertrag := .nein, geschont := .nein, ruht := .nein, ohneSchutz := .nein }
+def leer : Lage := { vertrag := .nein, artAus := .nein, ruht := .nein, ohneSchutz := .nein }
 
 inductive Blatt where
   | weiter
@@ -83,7 +83,7 @@ def m (n : Lean.Name) : String := docs `AustrianLawLean.Fragen.DiagrammWildschad
 /-- Bild 1: Wer war es? ‚Weiß nicht‘ geht den Weg des Wildschadens: Dort wird nichts verneint. -/
 def werBaum : Baum Lage Blatt :=
   .frage { id := "ursache", text := "Was hat den Schaden angerichtet?", zahl := 4
-           antwort := fun i => if i = 0 then "Wild\n(Reh, Hirsch,\nWildschwein, Hase …)" else if i = 1 then "Jäger oder\nJagdhunde" else if i = 2 then "Vieh oder\nHaustier" else "weiß nicht"
+           antwort := fun i => if i = 0 then "Wild\n(Reh, Hirsch,\nWildschwein, Hase …)" else if i = 1 then "Jäger oder\nJagdhunde bei\nder Jagd" else if i = 2 then "Vieh oder\nHaustier" else "weiß nicht"
            wert := fun l => match l.ursache with | .wild => 0 | .jagd => 1 | .tier => 2 | .unklar => 3
            nor := "LSB40030156", url := m `Ursache } fun i =>
     match i with
@@ -96,11 +96,11 @@ def werBaum : Baum Lage Blatt :=
 def wildBaum : Baum Lage Blatt :=
   .fragen2 "q-vertrag" "Haben Sie mit der Jagd eine eigene\nVereinbarung über Wildschäden?" Lage.vertrag "LBG40018993" (m `Lage.vertrag) .melden
     (.blatt .vertrag)
-    (.fragen2 "q-geschont" "War es ein Tier, das ganzjährig\ngeschont ist (etwa Wolf, Bär, Luchs,\nBiber, Otter)?" Lage.geschont "LSB40030156" (m `Lage.geschont) .melden
+    (.fragen2 "q-art" "Steht das Tier für Ihr Land in der Tabelle\nals ausgenommen, oder ist es dort kein Wild?" Lage.artAus "LSB40030156" (m `Lage.artAus) .melden
       (.blatt .meistNicht)
-      (.fragen2 "q-ruht" "Liegt der Grund dort, wo die Jagd\nruht (etwa Hausgarten, Friedhof,\ndicht eingezäunt)?" Lage.ruht "LBG40018993" (m `Lage.ruht) .melden
+      (.fragen2 "q-ruht" "Ruht dort die Jagd (Hausgarten, Friedhof,\ndicht eingezäunt), in Burgenland, Kärnten,\nNÖ, Salzburg, Steiermark oder Wien?" Lage.ruht "LBG40018993" (m `Lage.ruht) .melden
         (.blatt .meistNicht)
-        (.fragen2 "schutz" "Garten, Baumschule, Weingarten, junger\nEinzelbaum oder Sonderkultur, und\nohne die übliche Schutzvorkehrung?" Lage.ohneSchutz "LTI40037589" (m `Lage.ohneSchutz) .melden
+        (.fragen2 "schutz" "Garten, Baumschule, Weingarten, Allee,\njunger Einzelbaum oder Sonderkultur, und\nohne die übliche Schutzvorkehrung?" Lage.ohneSchutz "LTI40037589" (m `Lage.ohneSchutz) .melden
           (.blatt .meistNicht)
           (.blatt .zahlt))))
 
@@ -112,10 +112,10 @@ def gesamt (l : Lage) : Blatt :=
 
 def Blatt.kasten : Blatt → Kasten
   | .weiter => ⟨"weiter", "Weiter mit dem Bild\n‚Ausnahmen‘", .ende, "LSB40030156", m `Blatt⟩
-  | .vertrag => ⟨"vertrag", "Dann gilt Ihre Vereinbarung, Streit\nklärt das Gericht. Trotzdem sofort\nmelden.", .ende, "LBG40018993", m `Blatt⟩
+  | .vertrag => ⟨"vertrag", "Dann gilt Ihre Vereinbarung, meist\nentscheidet das Gericht. Trotzdem sofort\nmelden.", .ende, "LBG40018993", m `Blatt⟩
   | .tier => ⟨"tier", "Nicht nach dem Jagdgesetz. Meist haftet,\nwer das Tier hält (§ 1320 ABGB).", .ende, "NOR40216683", m `Blatt⟩
-  | .meistNicht => ⟨"meist-nicht", "Meist kein oder nur ein Teil Ersatz.\nSofort melden. Was je Land gilt, steht\nin der Tabelle.", .ende, "LBG40018993", m `Blatt⟩
-  | .zahlt => ⟨"zahlt", "Meist zahlt die Jagd. Sofort schriftlich\nmelden. Kürzeste Frist: 1 Woche.\nWald und Feld: Tabelle.", .ende, "LSB12008419", m `Blatt⟩
+  | .meistNicht => ⟨"meist-nicht", "Meist kein oder nur ein Teil Ersatz.\nSofort melden. In Salzburg kann bei\ngeschonten Tieren das Land zahlen.", .ende, "LBG40018993", m `Blatt⟩
+  | .zahlt => ⟨"zahlt", "Meist zahlt die Jagd. Sofort schriftlich\nmelden. Kürzeste Frist: 1 Woche\n(Salzburg, Feld). Sonst: Tabelle.", .ende, "LSB12008419", m `Blatt⟩
   | .jagdschaden => ⟨"jagdschaden", "Die Jagd haftet, außer Ihre eigene\nVereinbarung gilt. Sofort schriftlich\nmelden. Frist je Land: Tabelle.", .ende, "LBG40019000", m `Blatt⟩
   | .melden => ⟨"melden", "Offen: Sofort schriftlich bei der Jagd\nmelden. Frist je Land: Tabelle.", .ende, "LSB12008419", m `Blatt⟩
 
@@ -129,7 +129,7 @@ def wildDiagramm : Diagramm :=
 
 /-- **Satz:** Der Baum sagt ‚Meist zahlt die Jagd‘ nur, wenn keine der Ausnahmen bejaht ist. -/
 theorem wild_zahlt_ohne_ausnahme (l : Lage) (h : gesamt l = .zahlt) :
-    l.geschont = .nein ∧ l.ruht = .nein ∧ l.ohneSchutz = .nein := by
+    l.artAus = .nein ∧ l.ruht = .nein ∧ l.ohneSchutz = .nein := by
   obtain ⟨u, v, g, r, s⟩ := l
   revert h
   cases u <;> cases v <;> cases g <;> cases r <;> cases s <;> decide
@@ -156,8 +156,8 @@ theorem wild_fristen :
   decide +kernel
 
 theorem wild_jedes_blatt :
-    [({ leer with vertrag := .ja } : Lage), { leer with ursache := .tier }, { leer with geschont := .ja }, { leer with ruht := .ja }, { leer with ohneSchutz := .ja }, leer,
-      { leer with ursache := .jagd }, { leer with geschont := .offen }].map gesamt =
+    [({ leer with vertrag := .ja } : Lage), { leer with ursache := .tier }, { leer with artAus := .ja }, { leer with ruht := .ja }, { leer with ohneSchutz := .ja }, leer,
+      { leer with ursache := .jagd }, { leer with artAus := .offen }].map gesamt =
     [.vertrag, .tier, .meistNicht, .meistNicht, .meistNicht, .zahlt, .jagdschaden, .melden] := by
   decide +kernel
 
