@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20000871, geltende Fassung am 31. Dezember 2026.
-§ 1 (`LST40012462`), § 2 (`LST40012463`), § 3 (`LST40012464`), § 5 (`LST40012466`), § 6 (`LST40012468`) und § 7 (`LST40012469`), jeweils in der
+§ 1 (`LST40012462`), § 2 (`LST40012463`), § 3 (`LST40012464`), § 5 (`LST40012466`) und § 6 (`LST40012468`), jeweils in der
 Fassung seit 25. Juli 2008 (LGBl. Nr. 77/2008, § 7 Abs 2). Für § 2 gilt die frühere Fassung von 1998 bis 24. Juli 2008,
 nicht gelesen. § 5 Abs 2 ist in der Fassung seit 1. Jänner 2002 (LGBl. Nr. 58/2000).
 
