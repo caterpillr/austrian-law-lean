@@ -1,3 +1,4 @@
+import AustrianLawLean.EABG.Verfahren
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
@@ -167,5 +168,34 @@ theorem steiermark_carport_ohne_abstand_offen :
     Bauordnung.verfahren .steiermark (.carport (qm 40) 250)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
   decide
+
+open Grundlagen.Bauen in
+/-- **Frage:** Sie wollen 2027 in Kärnten eine Photovoltaikanlage auf das Dach Ihres Wohnhauses setzen. Genügt wie 2026 eine
+    Mitteilung an die Baubehörde?
+    **Antwort:** Nein, Sie brauchen gar nichts mehr: keine Mitteilung, Anzeige oder Bewilligung, auch nicht in Schutzzone oder
+    Ortsbildgebiet (§ 13 Abs 4 EABG, § 2 Abs 4 Kärntner Bauordnung). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer
+    Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage
+    muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, vom Fachbetrieb kommen, sonst ist sie anzuzeigen (§ 14 EABG).
+    Wer vor 2027 gemeldet hat, braucht nichts Zusätzliches (§ 63 EABG). -/
+theorem photovoltaik_kaernten_2027 :
+    KBO.verfahrenAm ⟨2026, 12, 31⟩ (.photovoltaik ⟨kilowatt 8, true, 0, true⟩) Lage.hausgarten = some .mitteilung ∧
+    KBO.verfahrenAm ⟨2027, 1, 1⟩ (.photovoltaik ⟨kilowatt 8, true, 0, true⟩) Lage.hausgarten = none ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with denkmalschutz := true } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with sicherheitszone := true, flaecheQm := 101 } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with vorgaben14 := .nein } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with bereitsErfasst := true, denkmalschutz := true } = .frei := by
+  decide +kernel
+
+/-- **Frage:** Sie wollen 2027 in Kärnten eine Luftwärmepumpe aufstellen. Brauchen Sie eine Mitteilung an die Baubehörde?
+    **Antwort:** Nein, wenn sie tagsüber höchstens 40 dB und nachts höchstens 33 dB an der Grundstücksgrenze und am geschützten
+    Fenster der Nachbarn verursacht (§ 13 Abs 4 und Anhang 1 Z 13 lit b EABG). Sie muss sicher sein, dem Stand der Technik
+    entsprechen und, wo nötig, vom Fachbetrieb errichtet werden, und darf keine erheblichen Folgen für Mensch oder Umwelt haben
+    können. Ist sie lauter, ist das offen: Fragen Sie vor dem Einbau das Bauamt. -/
+theorem waermepumpe_kaernten_2027 :
+    EABG.Verfahren.verfahren
+      { EABG.Verfahren.hausdach with art := .luftwaermepumpe, sonstiges := .ungeklaert } = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with art := .luftwaermepumpe, schallEingehalten := false, sonstiges := .ungeklaert } = .offen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Bauen

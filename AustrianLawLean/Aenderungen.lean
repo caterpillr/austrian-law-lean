@@ -81,6 +81,9 @@ import AustrianLawLean.IGL.Fahrverbot
 import AustrianLawLean.IGL2027.Massnahmen
 import AustrianLawLean.IGL2027.Grenzwerte
 import AustrianLawLean.IGL2027.Strafen
+import AustrianLawLean.KBO.Querschnitt
+import AustrianLawLean.KtnAG.Verfahren
+import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.StmkGVBG.Entgeltfortzahlung
 import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.TirPatEG.Entschaedigung
@@ -1109,6 +1112,22 @@ theorem test_adbg_rueckkehr :
 /-- ADBG 2027 § 28 Abs 2: Vorschriftswidrigkeit ab 2027 unerheblich. -/
 theorem test_adbg_uebergang :
     ADBG.Uebergang.neuesRecht ⟨2026, 12, 31⟩ = false ∧ ADBG.Uebergang.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
+
+/-- Kärnten ab 2027 (LGBl. Nr. 96/2026): Photovoltaik nicht mehr mitteilungspflichtig; die Dachanlage ist nach dem EABG
+    frei. -/
+theorem test_kbo_photovoltaik_2027 :
+    KBO.verfahrenAm ⟨2026, 12, 31⟩ (.photovoltaik ⟨Grundlagen.Bauen.kilowatt 8, true, 0, true⟩) Grundlagen.Bauen.Lage.hausgarten ≠
+    KBO.verfahrenAm ⟨2027, 1, 1⟩ (.photovoltaik ⟨Grundlagen.Bauen.kilowatt 8, true, 0, true⟩) Grundlagen.Bauen.Lage.hausgarten ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei := by
+  decide +kernel
+
+/-- Kärnten ab 2027 (LGBl. Nr. 96/2026): das Notfallverfahren genügt beim Aufzug. -/
+theorem test_kag_notfallverfahren :
+    KtnAG.Verfahren.inverkehrbringenErfuellt ⟨2026, 12, 31⟩ false true ≠
+    KtnAG.Verfahren.inverkehrbringenErfuellt ⟨2027, 1, 1⟩ false true := by decide +kernel
+
+/-- Kärnten ab 2027 (LGBl. Nr. 87/2026): neue Fischerkartenabgabe. -/
+theorem test_kfv_2027 : KtnFischG.jahresabgabeCent 2026 ≠ KtnFischG.jahresabgabeCent 2027 := by decide
 
 /-- Stmk LGBl. Nr. 126/2026: § 24 Abs 9 GVBG, ohne Kündigung kein Ende bei Ablauf am 30. Dezember 2026, ab einem Beginn am
 31. Dezember 2026 Ende mit dem Jahresablauf. -/

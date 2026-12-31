@@ -583,7 +583,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 THEMA_GESETZ = {
     1: "AUG KFFG StKBFG StGschEG AesthOpG EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG StVfG OTPG NAeG UVG VKG AussStrG GKTG NTG ErbStG AerzteG KAKuG StKAG OoeKAG SKAG TirKAG Krankenanstalten GuKG MMHmG MABG MusThG UbG HeimAufG AMG ApothekenG BSG GSG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG TKJHG StKJHG ADBG "
        "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG AIDSG CHlG GeschlKG TBG",
-    2: "KtnOG SbgLehrerPVWO NOeSBG SbgSBG TirBSFG BgldLBetrG KGrvG NOeGrvG OOeGrvG SbgGrvG StmkGrvG TirGrvG HSchG SBBG AMPFG AMSG SUG UeberbrG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
+    2: "StmkBSG KtnOG SbgLehrerPVWO NOeSBG SbgSBG TirBSFG BgldLBetrG KGrvG NOeGrvG OOeGrvG SbgGrvG StmkGrvG TirGrvG HSchG SBBG AMPFG AMSG SUG UeberbrG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
        "WrKGG WrJSchG OoeLVBG NOeLVBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
@@ -2044,6 +2044,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Marke": 5,  # AustrianLawLean/Fragen/Marke.lean (Markenschutz)
+    "Notifikation": 7,  # AustrianLawLean/Fragen/Notifikation.lean (Stillhaltefristen Burgenland, Steiermark)
     "VergabeNachpruefung": 5,  # AustrianLawLean/Fragen/VergabeNachpruefung.lean (NÖ Fristen, Gebühren)
     "FoerderungKaernten": 5,  # AustrianLawLean/Fragen/FoerderungKaernten.lean (K-WFG, K-LWG)
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
@@ -2051,6 +2052,8 @@ FRAGEN_GRUPPE = {
     "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Wien, Burgenland)
     "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
     "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
+    "Berufsjaeger": 2,  # AustrianLawLean/Fragen/Berufsjaeger.lean (K-BJPG Kärnten, Berufsjägergesetz Salzburg: Zulassung, Termin, Wiederholung)
+    "KjhVerordnungen": 2,  # AustrianLawLean/Fragen/KjhVerordnungen.lean (Bgld. KJHEV, Tir. KJHEV: Gruppen, Fristen, Platzzahl)
     "Luftreinhaltung": 6,  # AustrianLawLean/Fragen/Luftreinhaltung.lean (IG-L 2027: Tempolimit, Plan, Schadenersatz)
     "TirolRGV": 2,  # AustrianLawLean/Fragen/TirolRGV.lean (Reisegebühren Tirol: Dienstreise, Gebühren, Fristen)
     "KatastrophenplaeneTirol": 5,  # AustrianLawLean/Fragen/KatastrophenplaeneTirol.lean
@@ -2060,12 +2063,18 @@ FRAGEN_GRUPPE = {
     "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean
     "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
     "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
+    "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)
+    "NoeGemeindeabgaben": 5,  # AustrianLawLean/Fragen/NoeGemeindeabgaben.lean (NÖ Gemeinde-Verwaltungsabgaben 2027)
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
+    "Aufsichtsorgane": 3,  # AustrianLawLean/Fragen/Aufsichtsorgane.lean (Tiroler Bergwacht)
+    "Krankenanstaltengesetze": 2,  # AustrianLawLean/Fragen/Krankenanstaltengesetze.lean (K-KAO § 57, Spitalgesetz Vlbg § 85)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
+    "OoeEnergieeffizienz": 5,  # AustrianLawLean/Fragen/OoeEnergieeffizienz.lean (Oö. EEffG: öffentliche Einrichtungen)
     "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
     "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
+    "OoeRGV": 2,  # AustrianLawLean/Fragen/OoeRGV.lean (Oö. Landes-Reisegebührenvorschrift: Tagesgebühr, Zuteilung, Frist)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
     "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)
@@ -2108,6 +2117,7 @@ FRAGEN_GRUPPE = {
     "AsvgUnfall": 2,  # AustrianLawLean/Fragen/AsvgUnfall.lean (Retten ohne Versicherung, Alkohol, Unterbrechung, Kinderzuschuss)
     "AsvgNachtraege": 2,  # AustrianLawLean/Fragen/AsvgNachtraege.lean (ASVG-Übergangsartikel: späte Anträge)
     "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)
+    "AufsichtsorganeSbgStmk": 2,  # AustrianLawLean/Fragen/AufsichtsorganeSbgStmk.lean (Salzburg und Steiermark: Wacheorgane, Gewässeraufsicht)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
     "Krankenkasse": 2,  # AustrianLawLean/Fragen/Krankenkasse.lean (ASVG §§ 23 bis 31d)
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
@@ -2346,11 +2356,13 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
+    "TirGVBGDienst": 2,  # AustrianLawLean/Fragen/TirGVBGDienst.lean (Gemeinde-Vertragsbedienstete Tirol)
     "TirGVBGBesoldung": 2,  # AustrianLawLean/Fragen/TirGVBGBesoldung.lean
     "TirGVBGEntlohnungssystem": 2,  # AustrianLawLean/Fragen/TirGVBGEntlohnungssystem.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "OoeGemeindeMandat": 7,  # AustrianLawLean/Fragen/OoeGemeindeMandat.lean (Landesrecht: Gemeindeorgane)
+    "GemeindeOrganeOberoesterreich": 7,  # AustrianLawLean/Fragen/GemeindeOrganeOberoesterreich.lean (Landesrecht: Gemeindeorgane)
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7, "GemeindeHaushaltSbgTir": 7, "TirGemeindeVerband": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "GemeindeHaushaltsfuehrung": 7, "GemeindeAufsicht": 7,  # AustrianLawLean/Fragen/GemeindeAufsicht.lean (Landesrecht: Gemeindeaufsicht)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
@@ -2476,6 +2488,7 @@ FRAGEN_GRUPPE = {
     "Jagdschutz": 4,  # AustrianLawLean/Fragen/Jagdschutz.lean (Jagdschutz und Jagdstrafen Stmk, Tirol, Vbg)
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
     "JagdPachtWildschaden": 4,  # AustrianLawLean/Fragen/JagdPachtWildschaden.lean
+    "BerufsjaegerWildschaden": 4,  # AustrianLawLean/Fragen/BerufsjaegerWildschaden.lean
     "JagdAbschussSbgWienKtn": 4,  # AustrianLawLean/Fragen/JagdAbschussSbgWienKtn.lean
     "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
@@ -2507,6 +2520,7 @@ FRAGEN_GRUPPE = {
     "AmtshilfeDienstrecht": 6,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
     "FlurverfassungAbfindung": 2,  # AustrianLawLean/Fragen/FlurverfassungAbfindung.lean (Landesrecht: Abfindung in der Zusammenlegung)
+    "FlurverfassungSalzburg": 2,  # AustrianLawLean/Fragen/FlurverfassungSalzburg.lean (Landesrecht: Agrargemeinschaften in Salzburg)
     "FlurverfassungWirkungen": 2,  # AustrianLawLean/Fragen/FlurverfassungWirkungen.lean (Landesrecht: Flurverfassung, Wirkungen und Gemeinschaften)
     "CampingplatzBetrieb": 3,  # AustrianLawLean/Fragen/CampingplatzBetrieb.lean (wie die übrigen Campingplatzgesetze)
     "FlurbereinigungPlan": 2,  # AustrianLawLean/Fragen/FlurbereinigungPlan.lean (Landesrecht: Nachbewertung, Ausgleich, Flurbereinigung)

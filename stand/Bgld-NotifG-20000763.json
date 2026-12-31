@@ -1,0 +1,23 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000763",
+  "indizes": [
+    "0600 Informationsverfahren, Notifikation, Notifizierung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. NotifG",
+      "gesetzesnummer": "20000763",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40018752",
+      "hash": "sha256:265a4777f69a7f8aa7730688ea030fa83be94b495f35b07e4f1679cefe852709",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldNotifG/Stillhaltefrist.lean"
+      ]
+    }
+  ]
+}

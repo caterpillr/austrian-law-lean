@@ -4,7 +4,7 @@
 Fassung: RIS, geltende Fassung am 7. Dezember 2026. Allgemeines Verwaltungsverfahrensgesetz 1991 § 78 (`NOR40148235`,
 Gesetzesnummer 10005768); Bundesverwaltungsabgabenverordnung 1983 (Gesetzesnummer 10005545) § 1 (`NOR12060862`), § 2
 (`NOR40096060`), § 4 (`NOR12060865`), § 5 (`NOR12060866`) und Anlage 1, der Tarif (`NOR40166500`, gültig ab 6. Oktober 2006,
-BGBl. II Nr. 371/2006); Gebührengesetz 1957 § 14 (`NOR40278450`). Weder AVG § 78 noch die Verordnung hat eine
+BGBl. II Nr. 371/2006); Gebührengesetz 1957 § 14 (`NOR40282517`). Weder AVG § 78 noch die Verordnung hat eine
 kundgemachte künftige Fassung: Die Abfrage mit `--datum 2027-06-01` liefert dieselben Dokumente.
 
 Zitate:

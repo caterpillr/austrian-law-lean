@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Burgenland: Beschwerde gegen die Entscheidung der Gemeindewahlbehörde über Ihre Eintragung in die Landes- oder Gemeinde-Wählerevidenz | 2 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Die Entscheidung bleibt | [§ 7 Bgld. WEvG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016009/LBG40016009.html) · [Modell](AustrianLawLean/BgldWEG/Eintragung.lean) |

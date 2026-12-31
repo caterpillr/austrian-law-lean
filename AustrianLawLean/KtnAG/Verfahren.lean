@@ -8,6 +8,9 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Kärntner Landesrecht, K-AG (Gesetzesnummer 20000019), Fassung vom 28. Dezember 2026, CC BY 4.0: § 5 (`LKT40015689`, gültig ab 1. Juni 2021),
 § 6 (`LKT40009163`) und § 7 (`LKT40009164`, beide ab 1. Jänner 2014), § 9 (`LKT40006522`, ab 1. Juli 2011), § 15b (`LKT40015691`,
 ab 1. Juni 2021).
+Ab 1. Jänner 2027 ergänzt das Gesetz LGBl. Nr. 96/2026 (kundgemacht am 23. Dezember 2026, Art VII und VIII Abs 1; im
+Landesgesetzblatt gelesen am 31. Dezember 2026) in § 5 Abs 2 nach ‚der ASV 2015‘ und in Abs 3 nach ‚der MSV 2010‘ die Worte
+‚oder den bundesrechtlichen Bestimmungen des Notfallverfahrens für die Konformitätsbewertung und Konformitätsvermutung‘.
 
 Zitate (wörtlich):
 * **§ 6 Abs 1:** „Vor dem Einbau einer überwachungsbedürftigen Hebeanlage in ein Gebäude oder eine bauliche Anlage oder vor der Vornahme wesentlicher Änderungen im Rahmen eines Umbaus oder einer Modernisierung einer überwachungsbedürftigen Hebeanlage hat der Betreiber eine Vorprüfung durch einen Aufzugsprüfer durchführen zu lassen.“
@@ -37,6 +40,8 @@ Zitate (wörtlich):
 § 9 ab 1. Juli 2011 (das Modell rechnet ihn gemeinsam mit §§ 6 und 7 ab 1. Jänner 2014); die §§ 5 und 15b ab 1. Juni 2021. Vor dem jeweiligen Tag geben die Funktionen `offen` oder `none`.
 Rechtskräftige Bewilligungen für bestehende Anlagen bleiben nach Art II Abs 2 LGBl. Nr. 47/2011 unberührt; die Behörde hat dort
 Verbesserungen vorzuschreiben, soweit § 5 es verlangt (hier nicht modelliert).
+Der zweite Weg des § 5 Abs 2 und 3 (Notfallverfahren) zählt ab 1. Jänner 2027 (`inverkehrbringenErfuellt`); eine
+Übergangsbestimmung dazu enthält LGBl. Nr. 96/2026 nicht.
 
 ## Rechtsprechung
 
@@ -96,6 +101,33 @@ inductive Verordnung where
 def massgeblicheVerordnung (stichtag : Datum) (art : Art) : Option Verordnung :=
   if stichtag.lt fassung2021 then none
   else some (if art = .aufzug then .asv2015 else .msv2010)
+
+/-- Inkrafttreten der Ergänzung des § 5 Abs 2 und 3 um das Notfallverfahren (LGBl. Nr. 96/2026, Art VIII Abs 1). -/
+def fassung2027 : Datum := ⟨2027, 1, 1⟩
+
+/-- § 5 Abs 2 und 3: Ist die Voraussetzung über das Inverkehrbringen für Errichtung und Inbetriebnahme erfüllt?
+    `verordnungErfuellt`: die Anlage entspricht den Bestimmungen der Verordnung nach `massgeblicheVerordnung`;
+    `notfallErfuellt`: sie entspricht den bundesrechtlichen Bestimmungen des Notfallverfahrens (zählt ab 1. Jänner 2027).
+    Eine notwendige Bedingung („nur … wenn“): `some true` heißt nicht, dass die Anlage sonst zulässig ist.
+    `none` vor dem 1. Juni 2021. -/
+def inverkehrbringenErfuellt (stichtag : Datum) (verordnungErfuellt notfallErfuellt : Bool) : Option Bool :=
+  if stichtag.lt fassung2021 then none
+  else some (verordnungErfuellt || (!stichtag.lt fassung2027 && notfallErfuellt))
+
+/-- Am 31. Dezember 2026 genügt das Notfallverfahren allein nicht, ab 1. Jänner 2027 schon. -/
+theorem notfallverfahren_ab_2027 :
+    inverkehrbringenErfuellt ⟨2026, 12, 31⟩ false true = some false ∧
+    inverkehrbringenErfuellt ⟨2027, 1, 1⟩ false true = some true ∧
+    inverkehrbringenErfuellt ⟨2027, 1, 1⟩ false false = some false ∧
+    inverkehrbringenErfuellt ⟨2026, 12, 31⟩ true false = some true ∧
+    inverkehrbringenErfuellt ⟨2021, 5, 31⟩ true true = none := by decide +kernel
+
+/-- Wer der Verordnung entspricht, erfüllt die Voraussetzung an jedem Tag ab dem 1. Juni 2021. -/
+theorem verordnung_genuegt (d : Datum) (h : d.lt fassung2021 = false) (n : Bool) :
+    inverkehrbringenErfuellt d true n = some true := by
+  simp [inverkehrbringenErfuellt, h]
+
+example : inverkehrbringenErfuellt ⟨2030, 5, 5⟩ true false = some true := verordnung_genuegt _ (by decide) _
 
 /-! ## Wesentliche Änderung (§ 6 Abs 5 und 6) -/
 

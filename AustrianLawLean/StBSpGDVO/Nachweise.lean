@@ -54,7 +54,8 @@ gibt `nachweisAm` `none`. Übergangsbestimmungen gibt es nicht.
 
 * § 42 Abs 3 (Originale, Kopien, Beglaubigung, Übersetzungen): Form der Vorlage, keine Rechtsfolge außer dem Verlangen der Behörde.
 * § 43 (Bergwanderführer, gleich gefasst; nicht gesondert modelliert).
-* § 1 bis 41 außer den in `StBSpGDVO/Ausbildung.lean` modellierten §§ 7, 8 und 12 (Ausbildung, Prüfung, Lehrpläne, Anerkennung).
+* § 1 bis 41 (Ausbildung, Prüfung, Anerkennung): in `StBSpGDVO/Ausbildung.lean`, `Lehrgang.lean`, `Pruefung.lean`, `Eignungstest.lean` und
+  `Anerkennung.lean`; die Lehrstoffe bleiben offen (Katalog).
 * §§ 42 Abs 1 Z 2 bis 5 als Ausweis des Berufsrechts im Herkunftsland: die Inhalte dieser Nachweise sind Fachfragen (Befähigung,
   Berufspraxis), nur das Vorliegen wird geprüft.
 * § 44 Abs 1 (Verweise auf Landesrecht in der jeweils geltenden Fassung), § 45 (Inkrafttreten, nur als Geltungsbeginn).

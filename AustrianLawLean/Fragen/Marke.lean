@@ -107,7 +107,8 @@ open MarkSchG.UebertragungLizenz MarkSchG.Schutzdauer in
     Marke kann unabhängig vom Unternehmen ganz oder teilweise übertragen werden (§ 11 Abs 1 MSchG). Solange sie nicht umgeschrieben ist, kann
     der Käufer das Markenrecht vor dem Patentamt nicht geltend machen, und Zustellungen an Sie als Eingetragenen wirken gegen ihn (§ 11
     Abs 3). Führt der Übergang offensichtlich zu Täuschungen, wird nur mit eingeschränktem Warenverzeichnis oder gar nicht umgeschrieben.
-    Die Umschreibung kostet 88 Euro je Marke und 59 Euro Schriftengebühr je Antrag, für eine Marke zusammen 147 Euro. -/
+    Die Umschreibung kostet 88 Euro je Marke und 59 Euro Schriftengebühr je Antrag, für eine Marke zusammen 147 Euro;
+    im Gesetz stehen noch 85 Euro, das Patentamt verlangt aber den 2014 durch Verordnung erhöhten Betrag. -/
 theorem frage_marke_verkaufen :
     auswahlAusVerzeichnis [9, 35] [9, 35] = true ∧ auswahlAusVerzeichnis [9, 35] [9] = true ∧
     vorUmschreibung false = ⟨.nein, .ja⟩ ∧ umschreibung .ja false = .abweisen ∧ umschreibung .ja true = .mitEinschraenkung ∧

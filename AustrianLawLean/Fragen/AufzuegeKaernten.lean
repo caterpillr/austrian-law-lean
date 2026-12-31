@@ -60,4 +60,12 @@ theorem frage_htl_als_pruefer :
     15 000 Euro (§§ 9 Abs 1, 16 Abs 1 Kärntner Aufzugsgesetz). -/
 theorem frage_mangel_nicht_behoben : hoechststrafe ⟨2027, 1, 1⟩ .betreiber .p9abs1 = some 15000 := by decide
 
+/-- **Frage:** Sie wollen 2027 in Kärnten einen Aufzug einbauen, der den bundesrechtlichen Bestimmungen des Notfallverfahrens entspricht,
+    sonst aber nicht der Aufzüge-Sicherheitsverordnung. Scheitert der Einbau schon daran?
+    **Antwort:** Nein. Ab 1. Jänner 2027 genügt auch, dass der Aufzug den Bestimmungen des Notfallverfahrens entspricht; bis Ende
+    2026 reichte das nicht. Die übrigen Anforderungen und Prüfungen bleiben nötig (§ 5 Kärntner Aufzugsgesetz). -/
+theorem frage_notfallverfahren :
+    inverkehrbringenErfuellt ⟨2027, 1, 1⟩ false true = some true ∧
+    inverkehrbringenErfuellt ⟨2026, 12, 31⟩ false true = some false := by decide +kernel
+
 end AustrianLawLean.Fragen.AufzuegeKaernten
