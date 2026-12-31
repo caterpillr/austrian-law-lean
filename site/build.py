@@ -2267,6 +2267,7 @@ FRAGEN_GRUPPE = {
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Forstnachbarn": 8,  # AustrianLawLean/Fragen/Forstnachbarn.lean (ForstG §§ 14, 15, 17a, 80, 91, 92)
+    "ForstgVerfahren": 8,  # AustrianLawLean/Fragen/ForstgVerfahren.lean (ForstG §§ 5, 31, 41a, 53, 64, 70a)
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean

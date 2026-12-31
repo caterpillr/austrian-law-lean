@@ -2519,6 +2519,9 @@ import AustrianLawLean.ForstG.Betreten
 import AustrianLawLean.ForstG.Bewuchshoehe
 import AustrianLawLean.ForstG.Deckungsschutz
 import AustrianLawLean.ForstG.Faellung
+import AustrianLawLean.ForstG.Feststellung
+import AustrianLawLean.ForstG.Fristen
+import AustrianLawLean.ForstG.Genossenschaft
 import AustrianLawLean.ForstG.Rodung
 import AustrianLawLean.ForstG.Rodungsanmeldung
 import AustrianLawLean.ForstG.Strafen
@@ -2526,6 +2529,7 @@ import AustrianLawLean.ForstG.Teilung
 import AustrianLawLean.ForstG.Wald
 import AustrianLawLean.ForstG.WaldAllaussagen
 import AustrianLawLean.ForstG.Waldboden
+import AustrianLawLean.ForstG.Waldbrandkosten
 import AustrianLawLean.ForstG.Wiederbewaldung
 import AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 import AustrianLawLean.FPG.Abschiebung
@@ -2801,6 +2805,7 @@ import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.FoerdertransparenzFristen
 import AustrianLawLean.Fragen.FoerderungKaernten
 import AustrianLawLean.Fragen.Formvorschriften
+import AustrianLawLean.Fragen.ForstgVerfahren
 import AustrianLawLean.Fragen.Forstnachbarn
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
