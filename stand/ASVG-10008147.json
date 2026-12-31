@@ -1197,6 +1197,9 @@
         "AustrianLawLean/ASVG/Bescheid367.lean",
         "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
+      ],
+      "historisch": [
+        "NOR40125030"
       ]
     },
     {
@@ -5922,6 +5925,9 @@
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean",
         "AustrianLawLean/ASVG/Leistungsantrag361.lean"
+      ],
+      "historisch": [
+        "NOR40125028"
       ]
     },
     {
@@ -6406,6 +6412,9 @@
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Leistungsantrag361.lean"
+      ],
+      "historisch": [
+        "NOR40125029"
       ]
     },
     {
@@ -6458,6 +6467,9 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Unfallverfahren363.lean"
+      ],
+      "historisch": [
+        "NOR12093915"
       ]
     },
     {
