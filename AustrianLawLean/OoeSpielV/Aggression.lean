@@ -31,24 +31,24 @@ frühere Fassung gibt es im RIS nicht. `gegenstandAm` sagt für Stichtage vor de
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`): Keine Entscheidung zu § 1 der Verordnung gefunden.
-VwGH (Suchwort „aggressionsfördernde Spielapparate“) 0 Treffer; VfGH „Spielapparate“ nur ein Steiermark-Fall; Lvwg Oö (85 bzw.
-100 der 109 Treffer zu „Spielapparate“ gesichtet) und OGH (1 bzw. 3 Treffer) ohne Bezug zu § 1. Die übrigen 9 Lvwg-Treffer
-der Liste sind nicht gesichtet.
+Abgefragt am 31. Dezember 2026: Keine Entscheidung zu § 1 der Verordnung gefunden (VwGH, VfGH, OGH; beim Landesverwaltungsgericht
+Oberösterreich wurden nicht alle Treffer zum Suchwort ‚Spielapparate‘ gesichtet).
 
 ## Befunde
 
-* Ohne aktiven Spieleingriff erfasst § 1 das Programm nicht, auch bei Gewaltdarstellung (`ohne_eingriff_nein`). „Jedenfalls“ nennt nur einen hinreichenden Fall: Nicht erfasst heißt hier `offen`, nie „kein Gegenstand“ (`gegenstandAm`).
-* Die Zerstörung von Sachwerten allein genügt für Z 2, ebenso die Verletzung von Lebewesen allein für Z 1 (`zerstoerung_allein`, `verletzung_allein`).
+* Ohne aktiven Spieleingriff erfasst der Fall des § 1 das Programm nicht, auch bei Gewaltdarstellung (`ohne_eingriff_nein`). „Jedenfalls“
+  nennt nur einen hinreichenden Fall: Nicht erfasst heißt für die Eigenschaft als Gegenstand `offen`, nie „kein Gegenstand“
+  (`nicht_erfasst_offen`).
+* Z 1 und Z 2 sind alternativ (Eingriff und Verherrlichung bleiben nötig) (`zerstoerung_allein`, `verletzung_allein`).
 * Offen bleibt die Verherrlichung, und mit ihr das Ergebnis (`verherrlichung_offen`).
 
 ## Nicht modelliert
 
 * Welche Folge die Eigenschaft „Gegenstände, die Jugendliche in ihrer Entwicklung gefährden können“ hat, ergibt sich aus anderen Vorschriften (etwa dem Oö. Spielapparategesetz 1999, nicht Teil der Familie); das ist hier nicht gerechnet.
 * Die Spielapparate-Bewilligung der Oberösterreicher und ihre Pflichten (nicht in dieser Verordnung).
-* Lvwg Oö, OGH und die Frage, ob die Verordnung auf § 9 Abs 2 des Oö. Jugendschutzgesetzes 2001 zu Recht gestützt ist: nicht gerechnet.
+* Ob die Verordnung zu Recht auf § 9 Abs 2 des Oö. Jugendschutzgesetzes 2001 gestützt ist: nicht geprüft.
 -/
--- Modultabelle: § 1 Oö Verordnung 20000194 | `ohne_eingriff_nein`, `verletzung_allein`, `gegenstandAm_vor_2002`
+-- Modultabelle: § 1 Oö Verordnung 20000194 | `ohne_eingriff_nein`, `nicht_erfasst_offen`, `gegenstandAm_vor_2002`
 
 namespace AustrianLawLean.OoeSpielV.Aggression
 
@@ -94,7 +94,7 @@ def beispielKampf : Programm :=
 
 /-! ## Sätze -/
 
-/-- Ohne aktiven Spieleingriff ist ein Programm kein Gegenstand nach § 1, auch bei Gewaltdarstellung. -/
+/-- Ohne aktiven Spieleingriff ist ein Programm vom Fall des § 1 nicht erfasst, auch bei Gewaltdarstellung. -/
 theorem ohne_eingriff_nein (p : Programm) (h : p.aktiverEingriff = false) :
     aggressionsfoerdernd p = nein := by
   cases hg : p.gegenstand <;> simp [aggressionsfoerdernd, h, hg, ofBool, und]
@@ -116,6 +116,12 @@ example :
 /-- Vor dem 31. August 2002 ist es am Stichtag `offen`; ab dem Tag danach gilt die Antwort des Moduls. -/
 theorem gegenstandAm_vor_2002 : gegenstandAm ⟨2002, 8, 30⟩ beispielKampf = offen := by decide
 theorem gegenstandAm_ab_2002 : gegenstandAm ⟨2002, 8, 31⟩ beispielKampf = ja := by decide
+
+/-- Ein vom Fall des § 1 nicht erfasstes Programm ist damit nicht schon „kein Gegenstand“: `offen`. -/
+theorem nicht_erfasst_offen : gegenstandAm ⟨2026, 12, 31⟩ { beispielKampf with aktiverEingriff := false } = offen := by decide
+
+/-- Was weder Spielprogramm noch Gerät nach § 1 ist, erfasst § 1 nicht. Beispiel. -/
+example : aggressionsfoerdernd { beispielKampf with gegenstand := false } = nein := by decide
 
 /-- Eine offene Verherrlichung lässt das Ergebnis offen, es wird nicht zu „nicht gefährdend“. -/
 theorem verherrlichung_offen : aggressionsfoerdernd { beispielKampf with verherrlichung := offen } = offen := by

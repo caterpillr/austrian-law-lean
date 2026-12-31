@@ -29,12 +29,15 @@ gilt seit 1. Jänner 2002; bis 2013 hatte § 9 Abs 2 den Vorbehalt ‚sofern kei
   Pflicht nicht erfüllt wurde (lit b), ist eine Eingabe (`Wertung`); das Modul entscheidet es nicht.
 * **lit c** nennt „Geldspielapparat“ im Sinn des § 1 Abs 3: das Gerät wird über `Geldspielapparat.geldspielapparat` geprüft. Der Ort
   der Übergabe ist nach dem Wortlaut („auch wenn“) unerheblich und deshalb kein Feld.
-* **Versuch** (Abs 4): Der Versuch wird wie die Vollendung behandelt; ob ein Versuch vorliegt, ist Tatsache.
+* **Versuch** (Abs 4): Der Versuch wird wie die Vollendung behandelt. Für lit c ist er ein eigenes Feld (`versuchtUeberlassen`); bei lit a
+  und lit b fragen die Wertungen, ob die Tat begangen oder versucht wurde.
+* **Geltungsbereich und Ausnahmen**: Für lit c prüft das Modell § 1 Abs 5. Bei lit a und lit b setzt die Wertung voraus, dass der
+  Apparat unter das Gesetz (§ 1 Abs 5) und unter die verletzte Pflicht fällt; Apparate nach § 3 brauchen keine Bewilligung.
 * **Verfall** (Abs 3) steht im Ermessen („können“), es ist kein Ergebnis dieses Moduls und unabhängig von der Strafe.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`).
+Abgefragt am 31. Dezember 2026.
 * VwGH 2005/05/0376 (16. Mai 2006), Rechtssatz (Zusammenfassung): Beim Ausspruch des Verfalls nach § 9 Abs 3 ist der Behörde Ermessen
   eingeräumt, das im Sinn des Gesetzes zu üben ist. Das bestätigt, dass Verfall kein Ergebnis dieses Moduls ist.
 * VwGH 2009/02/0337 und 2009/02/0350 (24. Februar 2012): Parteistellung des Beschuldigten bei der Beschlagnahme von Geräten; nicht
@@ -45,7 +48,8 @@ Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`).
 * Die Übertretung nach lit c hängt am Gerät als Geldspielapparat, am Zweck der Aufstellung in Vorarlberg, nicht am Ort der Übergabe
   (`ueberlassung_uebertretung`, `ueberlassenStrafbar`). Ein Gerät, das nach § 1 Abs 5 nicht erfasst ist, ist auch nach lit c nicht strafbar.
 * Der Versuch ist strafbar (`vbg_straf_versuch_strafbar`): Eine nur versuchte Überlassung steht der Überlassung gleich (Lesart: Abs 4 erfasst den Versuch der Tat nach lit c).
-* Die Geldstrafe ist nach oben mit 3 000 Euro begrenzt, nach unten gibt es im Gesetz keine Untergrenze (`strafe_obergrenze`).
+* Die Geldstrafe ist nach oben mit 3 000 Euro begrenzt (`strafe_obergrenze`); § 9 nennt keine Untergrenze, allgemeine Regeln des VStG sind
+  nicht gerechnet.
   Für Taten vor 2014 ist die Strafe `offen` (`strafe_vor_2014`).
 
 ## Nicht modelliert
@@ -66,10 +70,10 @@ open AustrianLawLean.VbgSpielG.Geldspielapparat (Geraet geldspielapparat geltung
 
 /-- Tatsachen und Wertungen für die Übertretungen des § 9 Abs 1. -/
 structure Tatumstand where
-  /-- Ein Spielapparat wird entgegen dem Gesetz oder einer Anordnung aufgestellt oder betrieben (§ 9 Abs 1 lit a). Wertung. -/
+  /-- Ein Spielapparat wird entgegen dem Gesetz oder einer Anordnung aufgestellt oder betrieben (§ 9 Abs 1 lit a), oder dies wird versucht (Abs 4). Wertung. -/
   verstoss : Wertung
   /-- Eine Verpflichtung nach §§ 2 Abs 13, 5 oder 6 Abs 1 und 2 wird nicht erfüllt oder eine Überprüfung nach § 6 Abs 2 behindert
-  (§ 9 Abs 1 lit b). Wertung. -/
+  (§ 9 Abs 1 lit b), oder dies wird versucht (Abs 4). Wertung. -/
   pflichtVerletzt : Wertung
   /-- Das Gerät, das überlassen wird (§ 9 Abs 1 lit c). -/
   geraet : Geraet
@@ -77,13 +81,13 @@ structure Tatumstand where
   ueberlassen : Bool
   /-- Das Gerät ist zur Aufstellung oder zum Betrieb in Vorarlberg bestimmt (§ 9 Abs 1 lit c). Tatsache. -/
   zurAufstellungInVorarlberg : Bool
-  /-- Es liegt beim Versuch, nicht bei der Vollendung (§ 9 Abs 4). Tatsache. -/
-  versucht : Bool
+  /-- Die Überlassung nach lit c wurde versucht, aber nicht vollendet (§ 9 Abs 4). Tatsache. -/
+  versuchtUeberlassen : Bool
 
 /-- Die Überlassung nach lit c: ein Geldspielapparat im Geltungsbereich des § 1 Abs 5, überlassen (oder versucht, Abs 4) zur
 Aufstellung oder zum Betrieb in Vorarlberg. Der Ort der Übergabe ist unerheblich (Wortlaut „auch wenn“) und deshalb kein Feld. -/
 def ueberlassenStrafbar (t : Tatumstand) : Wertung :=
-  und (oder (ofBool t.ueberlassen) (ofBool t.versucht))
+  und (oder (ofBool t.ueberlassen) (ofBool t.versuchtUeberlassen))
     (und (ofBool t.zurAufstellungInVorarlberg) (und (geldspielapparat t.geraet) (geltung t.geraet)))
 
 /-- Eine Übertretung nach § 9 Abs 1 (lit a, b oder c). Ein feststehender Ausschluss ist `nein`; eine Wertung nur `offen`. -/
@@ -99,9 +103,9 @@ def fassungAb2014 : Datum := ⟨2014, 1, 1⟩
 
 /-- Ein Strafbetrag in Cent ist zulässig, wenn er den Höchstbetrag nicht übersteigt (§ 9 Abs 2, „bis zu“). Der Betrag ist seit 2002
 derselbe; für eine Tat vor dem 1. Jänner 2014 ist es `offen`, weil dort der Vorbehalt der gerichtlich strafbaren Handlung galt
-(Tatbestand nicht gerechnet). -/
+(Tatbestand nicht gerechnet). Ein Betrag von 0 ist keine Geldstrafe (`offen`). -/
 def strafeZulaessig (stichtag : Datum) (cent : Nat) : Wertung :=
-  if Datum.le fassungAb2014 stichtag then ofBool (decide (cent ≤ hoechststrafeCent)) else offen
+  if Datum.le fassungAb2014 stichtag && cent != 0 then ofBool (decide (cent ≤ hoechststrafeCent)) else offen
 
 /-! ## Beispiel
 
@@ -116,7 +120,7 @@ def beispielGeldGeraet : Geraet :=
 /-- Beispiel: die Überlassung eines Geldspielapparats zur Aufstellung in Vorarlberg. -/
 def beispielTat : Tatumstand :=
   { verstoss := nein, pflichtVerletzt := nein, geraet := beispielGeldGeraet, ueberlassen := true,
-    zurAufstellungInVorarlberg := true, versucht := false }
+    zurAufstellungInVorarlberg := true, versuchtUeberlassen := false }
 
 /-! ## Sätze -/
 
@@ -126,11 +130,11 @@ theorem ueberlassung_uebertretung : uebertretung beispielTat = ja := by decide
 /-- Der Versuch ist strafbar (§ 9 Abs 4): eine nur versuchte Überlassung eines Geldspielapparats zur Aufstellung in Vorarlberg
 ist eine Übertretung. -/
 theorem vbg_straf_versuch_strafbar :
-    uebertretung { beispielTat with ueberlassen := false, versucht := true } = ja := by decide
+    uebertretung { beispielTat with ueberlassen := false, versuchtUeberlassen := true } = ja := by decide
 
 /-- Ohne Versuch und ohne Überlassung ist es keine Übertretung nach lit c. -/
 theorem ohne_versuch_keine_tat :
-    uebertretung { beispielTat with ueberlassen := false, versucht := false } = nein := by decide
+    uebertretung { beispielTat with ueberlassen := false, versuchtUeberlassen := false } = nein := by decide
 
 /-- Ein Geldspielapparat, der nach § 1 Abs 5 nicht erfasst ist (Warenausspielung), ist auch nach lit c nicht strafbar. -/
 theorem warenausspielung_nicht_strafbar :
@@ -146,6 +150,10 @@ theorem strafe_obergrenze :
 
 /-- Für eine Tat vor dem 1. Jänner 2014 ist die Strafe `offen` (Vorbehalt ‚gerichtlich strafbare Handlung‘ bis 2013). -/
 theorem strafe_vor_2014 : strafeZulaessig ⟨2013, 12, 31⟩ 300000 = offen := by decide
+
+/-- Eine verletzte Pflicht (lit b) ist eine Übertretung; erster Tag der Fassung; ein Betrag von 0 ist keine Strafe. Beispiel. -/
+example : uebertretung { beispielTat with ueberlassen := false, pflichtVerletzt := ja } = ja ∧
+    strafeZulaessig ⟨2014, 1, 1⟩ 1 = ja ∧ strafeZulaessig ⟨2026, 3, 1⟩ 0 = offen := by decide
 
 /-- Eine offene Wertung bleibt eine offene Übertretung, sie wird nicht zu „straflos“. Beispiel. -/
 example : uebertretung { beispielTat with ueberlassen := false, verstoss := offen } = offen := by decide

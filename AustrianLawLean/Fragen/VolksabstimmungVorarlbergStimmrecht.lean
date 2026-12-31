@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- **Frage:** Sie sind Deutsche oder Deutscher ohne österreichische Staatsbürgerschaft mit Hauptwohnsitz in einer Vorarlberger Gemeinde. Dürfen Sie 2027 bei einer Volksabstimmung in der
 Gemeinde mitstimmen, und auch bei einer Volksabstimmung des Landes?
-**Antwort:** Ja bei der Gemeinde, nein beim Land, wenn Sie nicht auch die österreichische Staatsbürgerschaft haben. Bei Abstimmungen nach dem Gemeindegesetz zählen auch ausländische Unionsbürger, bei Abstimmungen
+**Antwort:** Ja bei der Gemeinde, nein beim Land. Bei Abstimmungen nach dem Gemeindegesetz zählen auch ausländische Unionsbürger, bei Abstimmungen
 nach der Landesverfassung nur Landesbürger und bestimmte ehemalige Landesbürger. Vorausgesetzt ist, dass Sie 16 Jahre alt und nicht vom Wahlrecht
 ausgeschlossen sind (§ 2 Abs 1 und 3 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_unionsbuerger :
@@ -43,8 +43,8 @@ theorem frage_volksabstimmungvorarlbergstimmrecht_alter :
       stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 7⟩ = some .ja ∧
       stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 5⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Sie schicken Ihre Stimmkarte für eine Volksabstimmung in Vorarlberg am 7. Februar 2027 per Post. Das Gemeindeamt erhält sie erst am
-Montag, 8. Februar. Wird Ihre Stimme gezählt?
+/-- **Frage:** In Vorarlberg wird am Sonntag, dem 7. Februar 2027, abgestimmt. Sie haben Ihre Stimmkarte per Post geschickt, das Gemeindeamt
+erhält sie aber erst am Montag, dem 8. Februar. Wird Ihre Stimme gezählt?
 **Antwort:** Nein, wenn die Abstimmung nicht wegen eines Hindernisses verlängert oder auf den nächsten Tag verschoben wurde (§ 53). Die Stimmkarte muss
 spätestens bis zum Schließen des letzten Abstimmungslokals der Gemeinde beim Gemeindeamt sein. Der Tag der
 Aufgabe bei der Post zählt nicht (§ 50 Abs 4 des Landes-Volksabstimmungsgesetzes). -/
@@ -69,7 +69,7 @@ theorem frage_zehn_gemeinden :
 
 /-- **Frage:** Sie haben sich in Vorarlberg 2027 absichtlich zweimal für dasselbe Volksbegehren eingetragen, und die Tat ist kein Delikt, für das die
 Gerichte zuständig sind. Ist das strafbar?
-**Antwort:** Ja, das ist eine Verwaltungsübertretung: Die Bezirkshauptmannschaft kann eine Geldstrafe bis zu 700 Euro verhängen. Auch der Versuch ist
+**Antwort:** Ja, das ist eine Verwaltungsübertretung: Die Bezirkshauptmannschaft bestraft das mit einer Geldstrafe bis zu 700 Euro. Auch der Versuch ist
 strafbar (§ 95 Abs 1, 2 und 4 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_doppelt_eingetragen :
     strafbar .mehrfachEintragungOderFaelschung ⟨2027, 1, 1⟩ .ja .ja .nein .nein false = some .ja ∧

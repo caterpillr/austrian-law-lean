@@ -41,15 +41,16 @@ nicht modelliert).
 
 ## Befunde
 
-* **Versuch:** Anders als sonst im Verwaltungsstrafrecht ist der Versuch ausdrücklich strafbar (`vbgvolksabstg_versuch_strafbar`).
+* **Versuch:** Anders als sonst im Verwaltungsstrafrecht ist der Versuch ausdrücklich strafbar (§ 95 Abs 4).
 
 ## Nicht modelliert
 
-Die Verbote selbst (§§ 44, 67, 80, 88), die Mitwirkung der Bundespolizei (§ 94), Verfolgungs- und Strafbarkeitsverjährung (§ 31 VStG, siehe
+Alter, Zurechnungsfähigkeit und Rechtfertigung (§§ 3 bis 6 VStG; `strafbar` setzt voraus, dass nichts davon die Strafbarkeit ausschließt),
+die Verbote selbst (§§ 44, 67, 80, 88), die Mitwirkung der Bundespolizei (§ 94), Verfolgungs- und Strafbarkeitsverjährung (§ 31 VStG, siehe
 `VStG.Verjaehrung`).
 -/
 
--- Modultabelle: § 95 Vbg LVolksabstG: Verwaltungsübertretungen, Geldstrafe bis 700 Euro, Verfall, Versuch | `vbgvolksabstg_versuch_strafbar`, `gerichtsdelikt_keine_uebertretung`
+-- Modultabelle: § 95 Vbg LVolksabstG: Verwaltungsübertretungen, Geldstrafe bis 700 Euro, Verfall, Versuch | `vorsatz_grenze`, `strafrahmen_und_verfall`
 
 namespace AustrianLawLean.VbgVolksabstG
 
@@ -96,12 +97,12 @@ def verfallMoeglich : Uebertretung → Bool
 /-- § 16 Abs 2 VStG: Da § 95 keine Ersatzfreiheitsstrafe festsetzt und keine Freiheitsstrafe androht, darf sie höchstens zwei Wochen betragen. -/
 def ersatzfreiheitHoechstTage : Nat := AustrianLawLean.VStG.Strafverfahren.ersatzfreiheitsstrafeHoechstTage none none
 
-/-- Der Versuch mit Vorsatz ist bei jeder lit strafbar. -/
+/-- Der Versuch mit Vorsatz ist bei jeder lit strafbar. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem vbgvolksabstg_versuch_strafbar (u : Uebertretung) :
     strafbar u ⟨2027, 1, 1⟩ .ja .ja .nein .nein true = some .ja := by
   cases u <;> decide
 
-/-- Bildet die Tat ein Gerichtsdelikt, ist sie nie als Verwaltungsübertretung strafbar, auch nicht mit Vorsatz. -/
+/-- Bildet die Tat ein Gerichtsdelikt, ist sie nie als Verwaltungsübertretung strafbar, auch nicht mit Vorsatz. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem gerichtsdelikt_keine_uebertretung (u : Uebertretung) (t v f : Wertung) (s : Bool) :
     strafbar u ⟨2027, 1, 1⟩ t v f .ja s = some .nein := by
   have h : mitFassung ⟨2014, 5, 14⟩ (⟨2027, 1, 1⟩ : Datum)
@@ -112,7 +113,7 @@ theorem gerichtsdelikt_keine_uebertretung (u : Uebertretung) (t v f : Wertung) (
   generalize (if u.verlangtVorsatz || s then v else Wertung.oder v f) = w
   cases t <;> cases w <;> rfl
 
-/-- Fahrlässigkeit genügt bei lit e bis h, nicht bei lit a bis d; der Versuch braucht Vorsatz. -/
+/-- Beispiele für das Vorsatzerfordernis (lit a, d, e und f), den Ausschluss bei gerichtlicher Zuständigkeit und die Fassungsgrenze. -/
 theorem vorsatz_grenze :
     strafbar .verbotszone ⟨2027, 1, 1⟩ .ja .nein .ja .nein false = some .ja ∧
       strafbar .anordnungWiderstand ⟨2027, 1, 1⟩ .ja .nein .ja .nein false = some .ja ∧
@@ -121,7 +122,7 @@ theorem vorsatz_grenze :
       strafbar .verbotszone ⟨2027, 1, 1⟩ .ja .nein .ja .nein true = some .nein ∧
       strafbar .verbotszone ⟨2014, 5, 13⟩ .ja .ja .ja .nein false = none := by decide
 
-/-- Geldstrafe 700 Euro, Ersatzfreiheitsstrafe höchstens 14 Tage, Verfall nur lit g und h. -/
+/-- Geldstrafe 700 Euro, Ersatzfreiheitsstrafe höchstens 14 Tage; Verfall bei lit g und h, zum Beispiel nicht bei lit e. -/
 theorem strafrahmen_und_verfall :
     hoechststrafeCent = 70000 ∧ ersatzfreiheitHoechstTage = 14 ∧
       verfallMoeglich .unbefugteStimmzettel = true ∧ verfallMoeglich .unbefugteZeichen = true ∧ verfallMoeglich .verbotszone = false := by

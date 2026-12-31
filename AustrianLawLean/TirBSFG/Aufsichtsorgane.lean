@@ -32,7 +32,8 @@ Zitate (wörtlich):
 
 ## Befunde
 
-* Beim Widerruf wegen sonstiger wichtiger Gründe ist das Aufsichtsorgan nicht Partei (`parteistellung_organ_nicht_bei_litd`).
+* Für den Widerruf wegen sonstiger wichtiger Gründe nennt § 25n Abs 3 nur den Verband als Partei; ob das Aufsichtsorgan dort nach
+  § 8 AVG Partei ist, bleibt offen.
 * Ein nachträglicher Wegfall der Prüfung ist nach dem Verweis kein Widerrufsgrund nach lit a (Lesart).
 
 ## Geltungsbeginn
@@ -73,7 +74,7 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert 10000261/p25n@LTI40046104/abs2/satz1: Einleitungssatz, die Fälle stehen bei den Literae
 -/
 
--- Modultabelle: §§ 25k bis 25n Tiroler Bergsportführergesetz (Kontrolle, Aufsichtsorgane) | `pruefung_kein_wegfallgrund`, `parteistellung_organ_nicht_bei_litd`
+-- Modultabelle: §§ 25k bis 25n Tiroler Bergsportführergesetz (Kontrolle, Aufsichtsorgane) | `erloschen_gruende`, `tirbsfg_bestellbar_beispiele`
 
 namespace AustrianLawLean.TirBSFG.Aufsichtsorgane
 
@@ -207,13 +208,14 @@ inductive Widerrufsfall where
 /-- Parteien im Widerrufsverfahren. -/
 structure Parteien where
   verband : Bool
-  organ : Bool
+  organ : Wertung
   deriving DecidableEq, Repr
 
-/-- § 25n Abs 3: Der Verband ist immer Partei, das Aufsichtsorgan nur in den Fällen der lit a bis c.
+/-- § 25n Abs 3: Der Verband ist immer Partei, das Aufsichtsorgan jedenfalls in den Fällen der lit a bis c. Für lit d nennt Abs 3
+das Organ nicht; ob es dort nach § 8 AVG Partei ist, sagt der Text nicht (`offen`).
 
 @key 10000261/p25n@LTI40046104/abs3 -/
-def parteien (f : Widerrufsfall) : Parteien := ⟨true, f != .litD⟩
+def parteien (f : Widerrufsfall) : Parteien := ⟨true, if f = .litD then .offen else .ja⟩
 
 /-- § 25n Abs 4 Satz 3: Der Verzicht wird mit dem Einlangen wirksam, sofern kein späterer Zeitpunkt angegeben ist.
 
@@ -260,15 +262,16 @@ theorem tirbsfg_widerruf_gruende :
     widerrufGeboten { musterLage with stichtag := ⟨2021, 7, 2⟩ } = none := by
   decide +kernel
 
-/-- Eine fehlende Prüfung ist beim Widerruf kein Feld: § 25n Abs 2 lit a nennt nur § 25l Abs 1 lit a und b. Wer alle anderen
-Gründe nicht erfüllt, bleibt bestellt, auch wenn die Prüfung für eine Bestellung gefehlt hätte. -/
+/-- Eine fehlende Prüfung ist beim Widerruf kein Feld: § 25n Abs 2 lit a nennt nur § 25l Abs 1 lit a und b. Die fehlende Prüfung
+hindert die Bestellung; unter den Widerrufsgründen nach lit a kommt sie nicht vor (lit d bleibt möglich). -/
 theorem pruefung_kein_wegfallgrund :
     bestellbar { musterBewerber with pruefung := false } = some .nein ∧ widerrufGeboten musterLage = some .nein := by
   decide +kernel
 
-/-- Beim Widerruf wegen sonstiger wichtiger Gründe (lit d) ist nur der Verband Partei, sonst auch das Organ. -/
-theorem parteistellung_organ_nicht_bei_litd (f : Widerrufsfall) :
-    (parteien f).verband = true ∧ ((parteien f).organ = false ↔ f = .litD) := by
+/-- Den Verband nennt Abs 3 immer als Partei, das Organ nur für lit a bis c; bei lit d bleibt seine Stellung offen.
+Ausgewiesen: folgt aus der Definition. -/
+theorem parteistellung_organ_bei_litd_offen (f : Widerrufsfall) :
+    (parteien f).verband = true ∧ ((parteien f).organ = .offen ↔ f = .litD) := by
   cases f <;> decide
 
 theorem tirbsfg_kontrolle_beispiele :

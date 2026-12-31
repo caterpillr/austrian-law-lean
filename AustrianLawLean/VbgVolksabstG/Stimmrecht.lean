@@ -52,16 +52,16 @@ früheren Fassungen sind nicht modelliert.
 ## Befunde
 
 * **Unionsbürger:** Ausländische Unionsbürger sind nur auf Gemeindeebene stimmberechtigt, nie bei Verfahren nach der Landesverfassung
-  (`unionsbuerger_nicht_land`).
+  (§ 2 Abs 1 und 3).
 * **Ehemalige Landesbürger:** Wer den Hauptwohnsitz ins Ausland verlegt hat, kann bis zu zehn Jahre danach bei Verfahren nach der Landesverfassung
-  stimmen, aber bei Verfahren nach dem Gemeindegesetz nicht (`ausland_nicht_gemeinde`).
+  stimmen, aber bei Verfahren nach dem Gemeindegesetz nicht (`stimmrecht_zehn_jahre`).
 
 ## Nicht modelliert
 
 Die Ausschlussgründe vom Wahlrecht (Eingabe `ausgeschlossen`), die Begriffe Landesbürger, Hauptwohnsitz und Wählerkartei (Eingaben).
 -/
 
--- Modultabelle: § 2 Vbg LVolksabstG: Stimm- und Antragsrecht bei Volksbegehren, Volksabstimmung und Volksbefragung | `unionsbuerger_nicht_land`, `ausland_nicht_gemeinde`
+-- Modultabelle: § 2 Vbg LVolksabstG: Stimm- und Antragsrecht bei Volksbegehren, Volksabstimmung und Volksbefragung | `stimmrecht_alter_grenze`, `stimmrecht_zehn_jahre`
 
 namespace AustrianLawLean.VbgVolksabstG
 
@@ -160,7 +160,7 @@ def musterAusland : Stimmperson :=
 def musterUnionsbuerger : Stimmperson :=
   ⟨⟨1990, 5, 1⟩, .nein, .ja, .nein, .ja, .nein, .nein, ⟨2000, 1, 1⟩, .nein, .ja⟩
 
-/-- Wer weder Landesbürger noch österreichische Staatsbürgerschaft hat, ist bei keinem Verfahren nach der Landesverfassung stimmberechtigt. -/
+/-- Wer weder Landesbürger noch österreichische Staatsbürgerschaft hat, ist bei keinem Verfahren nach der Landesverfassung stimmberechtigt. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem unionsbuerger_nicht_land (p : Stimmperson) (s t : Datum) (hs : AustrianLawLean.Grundlagen.Datum.le fassungStimmrecht s = true)
     (hl : p.landesbuerger = .nein) (hb : p.staatsbuerger = .nein) : stimmrechtLand p s t = some .nein := by
   unfold stimmrechtLand mitFassung landesbuergerStimmberechtigt ehemaligeStimmberechtigt
@@ -175,7 +175,7 @@ theorem unionsbuerger_nicht_land (p : Stimmperson) (s t : Datum) (hs : AustrianL
 example : stimmrechtGemeinde musterUnionsbuerger ⟨2027, 3, 1⟩ ⟨2027, 5, 2⟩ = some .ja ∧
     stimmrechtLand musterUnionsbuerger ⟨2027, 3, 1⟩ ⟨2027, 5, 2⟩ = some .nein := by decide +kernel
 
-/-- Ohne Hauptwohnsitz im Gebiet gibt es nach § 2 Abs 3 kein Stimmrecht auf Gemeindeebene, auch für ehemalige Landesbürger im Ausland. -/
+/-- Ohne Hauptwohnsitz im Gebiet gibt es nach § 2 Abs 3 kein Stimmrecht auf Gemeindeebene, auch für ehemalige Landesbürger im Ausland. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem ausland_nicht_gemeinde (p : Stimmperson) (s t : Datum) (hs : AustrianLawLean.Grundlagen.Datum.le fassungStimmrecht s = true)
     (h : p.hauptwohnsitzImGebiet = .nein) : stimmrechtGemeinde p s t = some .nein := by
   unfold stimmrechtGemeinde mitFassung

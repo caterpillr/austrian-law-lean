@@ -22,29 +22,29 @@ open AustrianLawLean.OoeSpielV.Aggression
 
 /-! ## Geldspielapparate in Vorarlberg -/
 
-/-- **Frage:** Ich stelle in Vorarlberg in meinem Lokal einen Spielautomaten auf, an dem man um Geld spielt. Auf das Gerät
-schreibe ich „Kein Gewinn“. Ist das erlaubt?
-**Antwort:** Nein. Ein Gerät, dessen Art eine Verwendung als Geldspielapparat erwarten lässt, bleibt einer, auch wenn die
-Hinweise einen Gewinn ausschließen (§ 1 Abs 3 letzter Satz des Spielapparategesetzes). Geldspielapparate sind nach § 4 verboten,
-soweit das Gesetz für das Gerät gilt (§ 1 Abs 5). -/
+/-- **Frage:** Ich stelle in Vorarlberg in meinem Lokal einen Spielautomaten auf, der seiner Bauart nach zum Spielen um Geld dient,
+und schreibe „Kein Gewinn“ darauf. Ist das erlaubt?
+**Antwort:** Nein. Ein Gerät, dessen Art eine Verwendung als Geldspielapparat erwarten lässt, gilt auch dann als solcher, wenn
+Hinweise einen Gewinn ausschließen, und Geldspielapparate sind verboten. Ausgenommen sind nur die Fälle, in denen das Gesetz wegen
+Bundesrecht oder für bestimmte Spiele nicht gilt (§§ 1 und 4 Vorarlberger Spielapparategesetz). -/
 theorem frage_kein_gewinn_hinweis :
-    verboten { beispielGeraet with vermoegenswert := true, bauartGeld := ja, hinweisGewinnAusgeschlossen := true } ⟨nein, nein⟩ = ja := by
+    verboten { beispielGeraet with bauartGeld := ja, hinweisGewinnAusgeschlossen := true } ⟨nein, nein⟩ = ja := by
   decide
 
 /-! ## Bewilligung in Vorarlberg -/
 
-/-- **Frage:** Wie lange darf in Vorarlberg eine Bewilligung für einen Spielapparat gelten?
-**Antwort:** Höchstens drei Jahre. Wird für denselben Spielapparat erneut eine Bewilligung erteilt, sind höchstens fünf Jahre
-zulässig (§ 2 Abs 4 des Spielapparategesetzes). Kürzer darf die Behörde immer befristen. -/
+/-- **Frage:** Darf in Vorarlberg eine Bewilligung für Ihren Spielapparat länger als drei Jahre gelten?
+**Antwort:** Ja, aber nur bei einer neuerlichen Bewilligung für denselben Apparat, und dann höchstens fünf Jahre. Die erste
+Bewilligung gilt höchstens drei Jahre (§ 2 Abs 4 Vorarlberger Spielapparategesetz). -/
 theorem frage_spielapparate_vbg_dauer :
-    befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = ja ∧ befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = nein ∧
-    befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ = ja ∧ befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ = nein := by
+    befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 2, 28⟩ = ja ∧ befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = nein ∧
+    befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 2, 28⟩ = ja ∧ befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ = nein := by
   decide
 
-/-- **Frage:** Wie viele Spielapparate darf ich in Vorarlberg aufstellen lassen?
-**Antwort:** Je Lokal höchstens drei Spielapparate. Außerdem dürfen einer Person Spielapparate an höchstens zwei Betriebsstätten
-bewilligt werden (§ 2 Abs 5 des Spielapparategesetzes). Nach der hier gewählten Lesart zählen die Betriebsstätten über alle
-Bewilligungen derselben Person. -/
+/-- **Frage:** Dürfen Sie in Vorarlberg in einem Lokal vier bewilligungspflichtige Spielapparate bewilligt bekommen?
+**Antwort:** Nein. Je Betriebsstätte sind höchstens drei zulässig, und einer Person dürfen Spielapparate an höchstens zwei
+Betriebsstätten bewilligt werden. Musikautomaten und bestimmte Sport- und Kindergeräte brauchen keine Bewilligung
+(§§ 2 und 3 Vorarlberger Spielapparategesetz). -/
 theorem frage_spielapparate_vbg_anzahl :
     hoechstensDreiJeBetriebsstaette ⟨2026, 1, 1⟩ 3 = ja ∧ hoechstensDreiJeBetriebsstaette ⟨2026, 1, 1⟩ 4 = nein ∧
       hoechstensZweiBetriebsstaetten ⟨2026, 1, 1⟩ 2 = ja ∧ hoechstensZweiBetriebsstaetten ⟨2026, 1, 1⟩ 3 = nein := by
@@ -52,34 +52,37 @@ theorem frage_spielapparate_vbg_anzahl :
 
 /-! ## Strafen in Vorarlberg -/
 
-/-- **Frage:** Wie hoch kann in Vorarlberg die Strafe sein, wenn ich einen Spielapparat ohne Bewilligung betreibe?
-**Antwort:** Bis zu 3.000 Euro, die Bezirkshauptmannschaft bestraft mit dieser Obergrenze (§ 9 Abs 2 des Spielapparategesetzes).
-Auch der Versuch ist strafbar (§ 9 Abs 4). Für Taten vor dem 1. Jänner 2014 ist die Antwort hier offen. -/
+/-- **Frage:** Kann die Strafe in Vorarlberg mehr als 3.000 Euro betragen, wenn Sie einen bewilligungspflichtigen Spielapparat ohne
+Bewilligung betreiben?
+**Antwort:** Nein. Die Bezirkshauptmannschaft kann nach diesem Gesetz höchstens 3.000 Euro Geldstrafe verhängen, und auch der
+Versuch ist strafbar. Der Apparat samt Geld kann zusätzlich für verfallen erklärt werden (§ 9 Vorarlberger
+Spielapparategesetz). -/
 theorem frage_spielapparate_vbg_strafe :
     strafeZulaessig ⟨2026, 3, 1⟩ 300000 = ja ∧ strafeZulaessig ⟨2026, 3, 1⟩ 300001 = nein ∧
-      uebertretung { beispielTat with ueberlassen := false, verstoss := ja } = ja := by
+      uebertretung { beispielTat with ueberlassen := false, verstoss := ja } = ja ∧
+      strafeZulaessig ⟨2013, 12, 31⟩ 300000 = offen ∧
+      uebertretung { beispielTat with ueberlassen := false, versuchtUeberlassen := true } = ja := by
   decide
 
 /-! ## Oberösterreich: aggressionsfördernde Spielprogramme -/
 
-/-- **Frage:** Gilt in Oberösterreich ein Spielprogramm, bei dem man Gegner durch gezielte Verletzung besiegt, als Gegenstand, der
-Jugendliche gefährden kann?
-**Antwort:** Das hängt davon ab, ob das Programm durch aktiven Spieleingriff einen Spielerfolg bringt, der durch gezielte
-Verletzung oder Tötung von Menschen, Tieren oder Fantasiewesen oder durch gezielte Zerstörung von Sachwerten erzielt wird, und ob auf
-dem Bildschirm kriminelle Handlungen von menschenverachtender Brutalität oder Gewaltdarstellungen verherrlicht werden (§ 1 der
-Verordnung über aggressionsfördernde Arten von Spielapparaten und -automaten). Sind alle diese Punkte erfüllt, gilt das Programm
-als solcher Gegenstand. Ist die Verherrlichung nicht festgestellt, ist die Frage offen. -/
+/-- **Frage:** Gilt in Oberösterreich jedes Spiel, in dem Sie Gegner gezielt verletzen, als jugendgefährdend?
+**Antwort:** Nein, nicht jedes. Die Verordnung erfasst es jedenfalls dann, wenn Sie durch aktiven Spieleingriff mit symbolischen
+Angriffen oder Verteidigungshandlungen einen Spielerfolg erzielen und am Bildschirm menschenverachtende Brutalität oder
+Gewaltdarstellungen verherrlicht werden. Ob das verherrlicht wird, ist im Einzelfall zu beurteilen (§ 1 der Oberösterreichischen
+Verordnung über aggressionsfördernde Spielapparate). -/
 theorem frage_oberoesterreich_verletzung :
     aggressionsfoerdernd beispielKampf = ja ∧ aggressionsfoerdernd { beispielKampf with verherrlichung := offen } = offen := by
   decide
 
-/-- **Frage:** Reicht es in Oberösterreich, wenn ein Spiel nur Gebäude zerstört, damit es als aggressionsfördernd gilt?
-**Antwort:** Ja, wenn der Spielerfolg durch die gezielte Zerstörung von Sachwerten durch symbolische Gewaltanwendung erzielt wird
-und die Verherrlichung feststeht (§ 1 Z 2 der Verordnung). Eine Verletzung von Menschen oder Tieren ist dafür nicht nötig. Ohne
-aktiven Spieleingriff erfasst die Verordnung das Programm nicht. -/
+/-- **Frage:** Reicht es in Oberösterreich, dass Sie in einem Spiel Gebäude zerstören, damit es als jugendgefährdend gilt?
+**Antwort:** Nein, allein reicht das nicht. Die Zerstörung muss durch symbolische Gewalt und aktiven Spieleingriff zum Spielerfolg
+führen, und am Bildschirm muss Brutalität oder Gewalt verherrlicht werden; eine Verletzung von Menschen oder Tieren ist dann nicht
+nötig (§ 1 der Oberösterreichischen Verordnung über aggressionsfördernde Spielapparate). -/
 theorem frage_oberoesterreich_zerstoerung :
     aggressionsfoerdernd { beispielKampf with erfolgVerletzungOderToetung := false, erfolgZerstoerungSachwerte := true } = ja ∧
-      aggressionsfoerdernd { beispielKampf with aktiverEingriff := false } = nein := by
+      aggressionsfoerdernd { beispielKampf with aktiverEingriff := false } = nein ∧
+    aggressionsfoerdernd { beispielKampf with erfolgVerletzungOderToetung := false, erfolgZerstoerungSachwerte := true, verherrlichung := offen } = offen := by
   decide
 
 end AustrianLawLean.Fragen.Spielapparate

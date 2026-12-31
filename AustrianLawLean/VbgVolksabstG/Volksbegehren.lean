@@ -54,12 +54,12 @@ Wortlaut (Auszug):
   gehandelt wurde.
 * **Reihenfolge.** Eine Handlung vor dem Ereignis, das die Frist auslöst, ist eine unmögliche Eingabe (`none`).
 * **Antrag an die Landeswahlbehörde (§ 20).** Jede fehlende Voraussetzung führt zur Abweisung; eine offene Wertung bleibt `offen`.
+  Ob vorher ein Verbesserungsauftrag nach § 13 Abs 3 AVG zu erteilen ist, ist hier nicht geprüft; `nein` meint den unverbesserten Antrag.
 
 ## Befunde
 
-* **Zehn Gemeinden:** Neun stattgebende Entscheidungen genügen nie, auch nicht innerhalb eines Tages (`zehnAntraegeBegehren_unter_zehn`).
-* **Angaben zum Antrag:** Fehlt die Angabe Gesetzgebung oder Verwaltung, ist der Antrag abzuweisen (§ 20 verlangt die Voraussetzungen des § 19;
-  `antragStattzugeben_nein_ohne_paragraph_19`).
+* **Zehn Gemeinden:** Neun stattgebende Entscheidungen genügen nie, auch nicht innerhalb eines Tages.
+* **Angaben zum Antrag:** § 20 verlangt die Voraussetzungen des § 19; fehlt eine, ist der unverbesserte Antrag abzuweisen.
 
 ## Nicht modelliert
 
@@ -67,14 +67,14 @@ Wortlaut (Auszug):
 * @nicht-modelliert 20000076/p14/abs3: Versiegelung und zweijährige Aufbewahrung; der Text nennt keinen Beginn der zwei Jahre.
 * @nicht-modelliert 20000076/p14/abs4: Einsicht des Bevollmächtigten und neuerliche Versiegelung (Vorgang ohne Frist und ohne Entscheidung).
 * @nicht-modelliert 20000076/p19/abs2/satz3: Befugnis, den Antrag zu begründen und als Anregung oder Entwurf zu stellen.
-* @nicht-modelliert 20000076/p21/abs2: Kundmachung der Entscheidung im Amtsblatt und Verständigung.
+* @nicht-modelliert 20000076/p21/abs2: Kundmachung der Entscheidung im Amtsblatt.
 * @nicht-modelliert 20000076/p23/abs1/satz2: Befugnis der Landesregierung zu einer Stellungnahme.
 * @nicht-modelliert 20000076/p20/t1/satz4: Zustellung des Bescheides an die Gemeinde.
 * @nicht-modelliert 20000076/p20/t1/satz5: Fassungsvermerk am Ende der Bestimmung, kein Normtext.
 
 -/
 
--- Modultabelle: §§ 14, 19 bis 23 Vbg LVolksabstG: ungültige Eintragungen, Volksbegehren von Gemeinden, Vorlage an Landesregierung und Landtag | `antragStattzugeben_nein_ohne_paragraph_19`, `zehnAntraegeBegehren_unter_zehn`
+-- Modultabelle: §§ 14, 19 bis 23 Vbg LVolksabstG: ungültige Eintragungen, Volksbegehren von Gemeinden, Vorlage an Landesregierung und Landtag | `zehnAntraegeBegehren_grenze`, `vorlage_und_behandlung_grenze`
 
 namespace AustrianLawLean.VbgVolksabstG
 
@@ -196,7 +196,7 @@ theorem vbgvolksabstg_weiterleitung_grenze :
     weiterleitungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧ weiterleitungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by
   decide +kernel
 
-/-- Ohne erfüllte Voraussetzungen des § 19 wird dem Antrag nie stattgegeben, auch wenn er zulässig ist und nicht widerspricht. -/
+/-- Ohne erfüllte Voraussetzungen des § 19 wird dem Antrag nie stattgegeben, auch wenn er zulässig ist und nicht widerspricht. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem antragStattzugeben_nein_ohne_paragraph_19 (s : Datum) (hs : Datum.le ⟨2019, 1, 1⟩ s = true) (z w : Wertung) :
     antragStattzugeben s z w .nein = some .nein := by
   unfold antragStattzugeben mitFassung
@@ -219,7 +219,7 @@ theorem antrag_ruecknahme_und_entscheidung :
       entscheidungGemeindeantrag ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein := by
   decide +kernel
 
-/-- § 21 Abs 1: Neun Gemeinden genügen nie. -/
+/-- § 21 Abs 1: Neun Gemeinden genügen nie. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem zehnAntraegeBegehren_unter_zehn (n : Nat) (hn : n < 10) (a b : Datum) (h : Datum.lt b a = false)
     (hf : Datum.le ⟨2014, 5, 14⟩ a = true) : zehnAntraegeBegehren n a b = some .nein := by
   unfold zehnAntraegeBegehren mitFassung

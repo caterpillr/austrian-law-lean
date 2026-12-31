@@ -56,7 +56,7 @@ Zitate (wörtlich):
 
 * Im Umlaufweg zählt Schweigen als Ablehnung, in der Sitzung zählt eine Enthaltung nicht: Derselbe Antrag kann verschieden
   ausgehen (`umlauf_schweigen_lehnt_ab`).
-* § 33 Abs 2 nennt die Enthebung für Rechnungsprüfer nicht (`rechnungspruefer_nicht_enthebbar`).
+* § 33 Abs 2 nennt die Enthebung für Rechnungsprüfer nicht; ob sie dennoch möglich ist, bleibt offen (`enthebung_rechnungspruefer_offen`).
 
 ## Geltungsbeginn
 
@@ -107,7 +107,7 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert 10000261/p26@LTI40046090/abs3/satz1: Einleitungssatz, die Fälle stehen bei den Literae
 -/
 
--- Modultabelle: §§ 26, 29 bis 33 Tiroler Bergsportführergesetz (Verbandsmitgliedschaft, Beschlüsse, Organe) | `umlauf_schweigen_lehnt_ab`, `rechnungspruefer_nicht_enthebbar`
+-- Modultabelle: §§ 26, 29 bis 33 Tiroler Bergsportführergesetz (Verbandsmitgliedschaft, Beschlüsse, Organe) | `umlauf_schweigen_lehnt_ab`, `enthebung_rechnungspruefer_offen`
 
 namespace AustrianLawLean.TirBSFG.Verband
 
@@ -406,8 +406,8 @@ theorem praesident_nur_bergfuehrer :
     rechnungsprueferWaehlbar none false = false ∧
     ersatzVollstaendig 17 17 = true ∧ ersatzVollstaendig 17 16 = false := by decide
 
-/-- Rechnungsprüfer haben als einzige keine Enthebung in der Liste der Endgründe; alle anderen Gründe wirken überall. -/
-theorem rechnungspruefer_nicht_enthebbar (o : Organ) (g : Endgrund) :
+/-- Nur für Rechnungsprüfer nennt die Liste der Endgründe die Enthebung nicht (`offen`); alle anderen Gründe wirken überall. -/
+theorem enthebung_rechnungspruefer_offen (o : Organ) (g : Endgrund) :
     amtEndet o g = .offen ↔ o = .rechnungspruefer ∧ g = .enthebung := by
   cases o <;> cases g <;> decide
 

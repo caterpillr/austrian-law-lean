@@ -34,23 +34,25 @@ Tages vor dem Geburtstag, nach VwGH 84/03/0354 am Geburtstag. Ergeben beide dass
 * **Zählung in Abs 5 Satz 2**: Die Betriebsstätten zählen über alle Bewilligungen derselben Person, auch in verschiedenen Gemeinden.
   Das ist eine Lesart des Wortes „niemandem“.
 * **Befristung**: drei Jahre ab dem Beginn, fünf Jahre bei Verlängerung für denselben Apparat; `Datum.plusJahre` zählt die Jahre.
-  Lesart: Der Beginntag zählt nicht mit, das Ende ist der Tag drei (fünf) Jahre nach dem Beginn; zählte der Beginntag mit, endete die Frist einen Tag früher. Eine Bewilligung darf kürzer sein (Abs 4 „längstens“).
+  Ob der Beginntag mitzählt, sagt der Text nicht: Ein Ende genau drei (fünf) Jahre nach dem Beginn ist deshalb `offen`, ein früheres
+  zulässig, ein späteres nicht. Ein Ende vor dem Beginn ist keine sinnvolle Eingabe (`offen`). Eine Bewilligung darf kürzer sein (Abs 4 „längstens“).
+* **§ 3**: Musikautomaten und die dort genannten Sport- und Kindergeräte brauchen keine Bewilligung nach § 2. `erteilbar`, die
+  Befristung und die Obergrenzen gelten nur für Apparate, die unter § 2 fallen; das ist vorausgesetzt und wird nicht geprüft.
 * **Geschäftsführer** (Abs 12): Bei juristischen Personen ist die Person nach Abs 2 der Geschäftsführer; das Modell nimmt die Eingaben
   so, wie sie für diese Person gelten.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`).
+Abgefragt am 31. Dezember 2026.
 * VwGH 2008/02/0359 (20. März 2009), Rechtssatz (Zusammenfassung): Wer eine Bewilligung nach dem Vorarlberger Gesetz versagt bekommt,
   ist nicht in seinen Rechten verletzt, wenn die Ausspielung nicht zu den vom Bundesmonopol ausgenommenen Glücksspielautomaten
-  gehört. Der Satz betrifft den Geltungsbereich und die Lesart zu § 1 Abs 5, nicht die Voraussetzungen des § 2 Abs 2 bis 5.
+  gehört. Die Entscheidung erging zum Glücksspielgesetz vor der Novelle BGBl. I Nr. 73/2010; der Satz betrifft den Geltungsbereich (dort zu elektronischen Lotterien) und die Lesart zu § 1 Abs 5, nicht die Voraussetzungen des § 2 Abs 2 bis 5.
 * Die Lesart zu Abs 2 Z 2 (Alter) stützt sich auf VwGH 95/08/0240 und 84/03/0354 (siehe `Grundlagen/Vollendung.lean`), nicht auf
   eine Entscheidung zum Spielapparategesetz.
 
 ## Befunde
 
-* Eine Bewilligung ist nur bei feststehendem Erfüllen aller Voraussetzungen möglich; ein feststehender Mangel ist „nein“, auch wenn eine
-  Wertung offen ist (`vbg_bew_feststehend_schlaegt_offen`).
+* Ein feststehender Mangel ist „nein“, auch wenn eine Wertung offen ist, zum Beispiel ohne Hauptwohnsitz (`vbg_bew_feststehend_schlaegt_offen`).
 * Wer weder österreichischer Staatsbürger noch gleichgestellt ist, bekommt die Bewilligung nur für die Gastgewerbe-Betriebsstätte
   (`nur_gastgewerbe_betriebsstaette`).
 * Die Höchstdauer ist drei Jahre, bei neuerlicher Bewilligung für denselben Apparat fünf; die Grenze ist scharf (`vbg_bew_befristung_drei_jahre`,
@@ -62,7 +64,8 @@ Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`).
 
 * § 2 Abs 6 bis 7 (Gutachten, Unterlagen, Stellungnahme der Standortgemeinde): Verfahren, keine Voraussetzung in den Eingaben.
 * § 2 Abs 6a (elektronische Register): Nachweisform.
-* § 2 Abs 8 (Plakette): Pflicht der Behörde, die Plakette betreffen die Plakette-Gesetze der Familie (`Aussehen` und `Beschaffenheit`), nicht gerechnet.
+* § 2 Abs 8 (Plakette): Pflicht der Behörde; Aussehen und Beschaffenheit der Plakette regelt eine eigene Verordnung (nicht gerechnet).
+* § 3 (Ausnahmen von § 2): nicht geprüft, siehe Lesarten.
 * § 2 Abs 9 bis 11 (Widerruf, Zurücklegung, Ruhen): Wertungen über wiederholte Missachtung, nicht als Ergebnis gerechnet.
 * § 2 Abs 12 (Genehmigung des Geschäftsführers und Verbot der Verpachtung) und Abs 13 (Wohnsitz bekannt): Pflichten, keine Bewilligungsvoraussetzung.
 * § 5 Abs 1 (Stellvertreter): der Stellvertreter muss die Voraussetzungen des § 2 Abs 2 erfüllen; das Modell prüft die Person des Antrags, nicht den Stellvertreter. Sinngemäß gilt nur § 2 Abs 6a.
@@ -132,10 +135,13 @@ def erteilbar (a : Antrag) : Wertung :=
   else offen
 
 /-- Die Bewilligung endet spätestens drei Jahre nach ihrem Beginn, bei neuerlicher Bewilligung für denselben Apparat fünf
-Jahre (§ 2 Abs 4, „längstens“). Lesart: Beginn ist der Tag der Erteilung; die Jahre zählt `Datum.plusJahre`. Vor dem 4. April
-2007 (Vorfassung ohne Verlängerungsregel) ist es `offen`. -/
+Jahre (§ 2 Abs 4, „längstens“). Die Jahre zählt `Datum.plusJahre`; genau am Jahrestag des Beginns ist das Ende `offen` (der Text
+sagt nicht, ob der Beginntag mitzählt). `offen` auch vor dem 4. April 2007 (Vorfassung ohne Verlängerungsregel) und für ein Ende
+vor dem Beginn. -/
 def befristungZulaessig (neuerlich : Bool) (beginn ende : Datum) : Wertung :=
-  if Datum.le fassungAb2007 beginn then ofBool (Datum.le ende (Datum.plusJahre beginn (if neuerlich then 5 else 3)))
+  let grenze := Datum.plusJahre beginn (if neuerlich then 5 else 3)
+  if Datum.le fassungAb2007 beginn && Datum.le beginn ende then
+    if Datum.lt ende grenze then ja else if Datum.le ende grenze then offen else nein
   else offen
 
 /-- Je Betriebsstätte nicht mehr als drei bewilligte Spielapparate (§ 2 Abs 5 Satz 1). Vor dem 4. April 2007 `offen`. -/
@@ -189,18 +195,32 @@ example : betriebsstaette antragGastgewerbe = ja := by
 am Geburtstag selbst nach der anderen Lesart: am 31. Dezember 2026 für eine am 1. Jänner 2009 Geborene ist es offen. -/
 example : achtzehnVollendet ⟨2009, 1, 1⟩ ⟨2026, 12, 31⟩ = offen := by decide
 
-/-- Vor dem 18. Geburtstag, auch am Tag vor dem Geburtstag, ist das Alter nicht vollendet: „nein“. Beispiel. -/
-example : achtzehnVollendet ⟨2009, 1, 1⟩ ⟨2026, 12, 30⟩ = nein := by decide
+/-- Am 30. Dezember ist das Alter noch nicht vollendet, am Geburtstag (1. Jänner) ist es vollendet. Beispiel. -/
+example : achtzehnVollendet ⟨2009, 1, 1⟩ ⟨2026, 12, 30⟩ = nein ∧ achtzehnVollendet ⟨2009, 1, 1⟩ ⟨2027, 1, 1⟩ = ja := by decide
 
-/-- Eine Bewilligung ab dem 1. März 2026 darf bis zum 1. März 2029 gelten, nicht bis zum 2. März 2029 (§ 2 Abs 4, drei Jahre). -/
+/-- Eine Bewilligung ab dem 1. März 2026 darf bis zum 28. Februar 2029 gelten, nicht bis zum 2. März 2029; der 1. März 2029 ist
+`offen` (§ 2 Abs 4, drei Jahre). -/
 theorem vbg_bew_befristung_drei_jahre :
-    befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = ja ∧ befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = nein := by
+    befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 2, 28⟩ = ja ∧ befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = offen ∧
+      befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = nein := by
   decide
 
-/-- Bei einer neuerlichen Bewilligung für denselben Apparat gilt fünf Jahre (§ 2 Abs 4): bis 1. März 2031, nicht 2. März 2031. -/
+/-- Bei einer neuerlichen Bewilligung für denselben Apparat gelten fünf Jahre (§ 2 Abs 4). -/
 theorem vbg_bew_befristung_erneut_fuenf_jahre :
-    befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ = ja ∧ befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ = nein := by
+    befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 2, 28⟩ = ja ∧ befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ = offen ∧
+      befristungZulaessig true ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ = nein := by
   decide
+
+/-- Erste Tage der Fassung, ein Ende vor dem Beginn und die Obergrenzen vor 2007. Beispiel. -/
+example : befristungZulaessig false ⟨2007, 4, 4⟩ ⟨2008, 1, 1⟩ = ja ∧ befristungZulaessig false ⟨2026, 3, 1⟩ ⟨2020, 1, 1⟩ = offen ∧
+    hoechstensDreiJeBetriebsstaette ⟨2007, 4, 3⟩ 1 = offen ∧ hoechstensZweiBetriebsstaetten ⟨2007, 4, 3⟩ 1 = offen := by decide
+
+/-- Offene Wertung bleibt offen; feststehende Mängel sind „nein“. Beispiel. -/
+example : erteilbar { beispielAntrag with person := { beispielPerson with verhalten := offen } } = offen ∧
+    erteilbar { beispielAntrag with oeffentlicheInteressen := nein } = nein ∧
+    erteilbar { beispielAntrag with festeBetriebsstaette := false } = nein ∧
+    persoenlich { beispielAntrag with person := { beispielPerson with staatsbuerger := false } } = nein ∧
+    erteilbar antragGastgewerbe = ja := by decide
 
 /-- Vor dem 4. April 2007 ist die Befristung am Beginn `offen`: die Vorfassung ist nicht gerechnet. -/
 theorem vbg_bew_befristung_vor_2007 : befristungZulaessig false ⟨2007, 4, 3⟩ ⟨2010, 4, 3⟩ = offen := by decide

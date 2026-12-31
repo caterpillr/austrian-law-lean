@@ -50,10 +50,12 @@ Zitate (wörtlich):
 3. **Eignungsprüfung**: ‚Ablegung‘ als Nachweis der Fertigkeiten wird als Ablegung mit Erfolg gelesen. Wurde sie ohne Erfolg
    abgelegt, ist das Ergebnis `offen`. Grund für `offen` statt ‚abgelehnt‘: Das Gesetz nennt die ‚Ablegung‘; dass erst die bestandene Prüfung zur Teilnahme
    berechtigt, steht in § 1 Abs 4 der Tiroler Bergsportführerverordnung (gelesen, nicht modelliert) für den Berg- und
-   Schiführer; für die anderen Lehrgänge ist das nicht gelesen.
+   Schiführer; § 17 Abs 1 und § 24i Abs 1 der Verordnung wenden ihn für Schluchtenführer und Sportkletterlehrer sinngemäß an.
 4. **Praktikum**: ‚Sechswöchig‘ sind 42, ‚zweiwöchig‘ 14 Kalendertage (Lesart; ob Unterbrechungen zählen, sagt der Text nicht).
    Beim Schluchtenführer muss zu jeder der zehn Touren ein Routentopo vorliegen (zehn Topos). Ob die 14 Tage und die zehn Touren
    sich überschneiden dürfen, ist nicht geregelt und hier nicht geprüft.
+   Beim Berg- und Schiführer verlangt § 10 Abs 1 die Tätigkeit als Anwärter; § 14 Abs 3 erlaubt Anwärtern manches ohne unmittelbare
+   Aufsicht. Ohne sie ist das Ergebnis deshalb `offen` (die Aufsicht im Praktikum regelt § 4 Abs 3 der Verordnung, nicht modelliert).
 5. **Verlängerung**: ‚Um höchstens ein Jahr‘ verlängert wird die durch Verordnung festgelegte Frist; das neue Ende liegt
    höchstens ein Jahr nach deren Ende, auch bei mehreren Bescheiden (Lesart).
 6. **Prüfungszulassung**: Der Text verlangt die **Teilnahme** am Lehrgang, nicht dessen erfolgreichen Abschluss (Lesart, nah am
@@ -178,7 +180,7 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert 10000261/p25i@LTI40046099/abs2/satz4: Ende und Widerruf der Bestellung wie in § 11 Abs 5
 -/
 
--- Modultabelle: §§ 10, 11, 18, 19, 23, 24, 25e bis 25i Tiroler Bergsportführergesetz (Lehrgänge, Prüfungen, Kommissionen) | `attest_nur_bergwander_entbehrlich`, `nachsicht_hilft_nur_dem_anwaerter`
+-- Modultabelle: §§ 10, 11, 18, 19, 23, 24, 25e bis 25i Tiroler Bergsportführergesetz (Lehrgänge, Prüfungen, Kommissionen) | `attest_grenze`, `lehrgang_achtzehn_grenze`
 
 namespace AustrianLawLean.TirBSFG.Ausbildung
 
@@ -308,6 +310,8 @@ inductive PraktikumStand where
   | keinesVorgeschrieben
   | erfuellt
   | nichtErfuellt
+  /-- Der Text lässt es offen (Berg- und Schiführer ohne unmittelbare Aufsicht). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- §§ 10 Abs 1, 23 Abs 1, 25g Abs 1: Ist das Praktikum erfüllt?
@@ -317,7 +321,8 @@ inductive PraktikumStand where
 @key 10000261/p25g@LTI40046097/abs1/satz5-6 -/
 def praktikum (k : Kurs) (p : Praktikum) : PraktikumStand :=
   match k with
-  | .bergUndSchifuehrer => if 42 ≤ p.tage && p.alsAnwaerter && p.unterAufsicht then .erfuellt else .nichtErfuellt
+  | .bergUndSchifuehrer =>
+    if 42 ≤ p.tage && p.alsAnwaerter then (if p.unterAufsicht then .erfuellt else .offen) else .nichtErfuellt
   | .schluchtenfuehrer =>
     if 10 ≤ p.touren && 10 ≤ p.topos && 14 ≤ p.tage && p.unterAufsicht then .erfuellt else .nichtErfuellt
   | .sportkletterlehrer => if 20 ≤ p.stunden && p.unterAufsicht then .erfuellt else .nichtErfuellt
@@ -460,7 +465,7 @@ example : lehrgang .bergUndSchifuehrer musterBewerber = .keinHindernis ∧ lehrg
     ∧ lehrgang .schluchtenfuehrer musterBewerber = .keinHindernis ∧ lehrgang .sportkletteranwaerter musterBewerber = .keinHindernis
     ∧ lehrgang .sportkletterlehrer musterBewerber = .keinHindernis := by decide +kernel
 
-/-- Ohne Attest fehlt der Nachweis in allen Wegen außer beim Bergwanderführer (§ 18 Abs 4). -/
+/-- Ohne Attest fehlt der Nachweis in allen Wegen außer beim Bergwanderführer (§ 18 Abs 4). Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem attest_nur_bergwander_entbehrlich (k : Kurs) :
     lehrgang k { musterBewerber with attest := none }
       = if k = .bergwanderfuehrer then .keinHindernis else .nachweisFehlt := by
@@ -511,7 +516,7 @@ theorem praktikum_grenzen :
     praktikum .bergUndSchifuehrer ⟨42, 0, 0, 0, true, true⟩ = .erfuellt ∧
     praktikum .bergUndSchifuehrer ⟨41, 0, 0, 0, true, true⟩ = .nichtErfuellt ∧
     praktikum .bergUndSchifuehrer ⟨42, 0, 0, 0, false, true⟩ = .nichtErfuellt ∧
-    praktikum .bergUndSchifuehrer ⟨42, 0, 0, 0, true, false⟩ = .nichtErfuellt ∧
+    praktikum .bergUndSchifuehrer ⟨42, 0, 0, 0, true, false⟩ = .offen ∧
     praktikum .schluchtenfuehrer ⟨14, 0, 10, 10, false, true⟩ = .erfuellt ∧
     praktikum .schluchtenfuehrer ⟨13, 0, 10, 10, false, true⟩ = .nichtErfuellt ∧
     praktikum .schluchtenfuehrer ⟨14, 0, 9, 10, false, true⟩ = .nichtErfuellt ∧
@@ -561,7 +566,7 @@ theorem pruefung_ohne_alles (k : Kurs) : pruefung k ⟨2026, 6, 1⟩ musterOhne 
 theorem pruefung_teilnahme (k : Kurs) : pruefung k ⟨2026, 6, 1⟩ { musterOhne with teilgenommen := true } = .keinHindernis := by
   cases k <;> decide +kernel
 
-/-- Eine Nachsicht hilft nur bei der Anwärterprüfung. -/
+/-- Eine Nachsicht hilft nur bei der Anwärterprüfung. Ausgewiesen: folgt im Wesentlichen aus der Definition. -/
 theorem nachsicht_hilft_nur_dem_anwaerter (k : Kurs) :
     pruefung k ⟨2026, 6, 1⟩ { musterOhne with nachsicht := true }
       = if k = .sportkletteranwaerter then .keinHindernis else .abgelehnt := by

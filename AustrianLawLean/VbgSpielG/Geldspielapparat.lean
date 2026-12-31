@@ -20,7 +20,8 @@ Zitate (wörtlich, gekürzt mit …):
 ## Geltungsbeginn
 
 Beantwortet wird die Fassung vom 31. Dezember 2026. Abs 3 und § 4 sind seit 7. Mai 1986 gleich geblieben (verglichen: 1986, 1994,
-1996, 2002, 2007, 2026). Für Stichtage davor sagt `verbotenAm` `offen`; die Stammfassung von 1981 ist nicht geprüft. Die
+1996, 2002, 2007, 2026). Für Stichtage davor sagt `verbotenAm` `offen`; die Stammfassung von 1981 ist nicht geprüft. Abs 5 unterscheidet sich in den Vorfassungen nur im Verweis für Warenausspielungen (‚Art. III der Glücksspielgesetznovelle 1976‘
+bis 31. Juli 1996, seither § 4 Abs 3 Glücksspielgesetz); die Eingabe `warenausspielung` meint den Begriff der jeweiligen Fassung. Die
 Funktion `geldspielapparat` nimmt kein Datum an: wer sie für einen Stichtag braucht, nimmt `verbotenAm`.
 
 ## Lesarten
@@ -35,25 +36,22 @@ Funktion `geldspielapparat` nimmt kein Datum an: wer sie für einen Stichtag bra
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`).
-* VwGH 2011/02/0127 (19. Juli 2011): Die Beschwerde wurde abgewiesen. Der VwGH hält es für zutreffend, dass Geräte, deren Ergebnis
-  zentralseitig auf einem Server entschieden wird, nach dem Glücksspielgesetz nicht als Glücksspielapparate gelten; daraus folgt, dass sie auch
-  nicht als Spielapparate oder Geldspielapparate im Sinn des Vorarlberger Gesetzes gelten. Das Modell rechnet die Bundesrechtsfrage
-  nicht, sie ist in `bundesrechtSchliesstAus` als Wertung eingegeben.
-* VwGH 2008/02/0359 (20. März 2009), Rechtssatz (Zusammenfassung, keine Wortwahl übernommen): Ausspielungen mittels Glücksspielautomaten
-  fallen nur in bestimmtem Umfang nach § 4 Abs 2 GSpG 1989 aus dem Bundesmonopol und damit in die Regelung des Landesgesetzgebers
-  (vgl. § 1 Abs 5); elektronische Lotterien fallen nicht darunter. Das stützt die Lesart zu `bundesVorbehalt` und `bundesrechtSchliesstAus`.
-* (Keine Spannung: Der Satz zu Satz 1 betrifft die Ausfolgung des Gewinns; die Entscheidung von 2011 betrifft den Ort der Entscheidung und den Geltungsbereich nach § 1 Abs 5.) Die Entscheidung von 2011
-  stellt auf die zentralseitige Entscheidung ab, die im Bundesrecht den Ausschlag gab. Ob das Landesrecht daraus eine Ausnahme macht,
-  ist nicht entschieden und im Modell offen (`bauartGeld` oder `bundesrechtSchliesstAus`).
+Abgefragt am 31. Dezember 2026.
+* VwGH 2008/02/0359 (20. März 2009): Apparate mit Multigame-Platine, bei denen die Entscheidung im Apparat selbst fällt und um
+  vermögenswerte Gewinne und Verluste gespielt wird, sind Geldspielapparate nach § 1 Abs 3; Aufstellung und Betrieb sind nach § 4
+  verboten. Die Ausführungen zum Bundesmonopol betreffen § 1 Abs 5.
+* VwGH 2011/02/0127 (19. Juli 2011): Wird das Spielergebnis zentralseitig auf einem ausgelagerten Server herbeigeführt, liegt kein
+  Glücksspielapparat oder -automat nach dem Glücksspielgesetz vor und wegen § 1 Abs 5 auch kein Spielapparat oder Geldspielapparat
+  nach dem Vorarlberger Gesetz; eine Bestrafung war unzulässig.
+* Beide Entscheidungen ergingen zum Glücksspielgesetz vor der Novelle BGBl. I Nr. 73/2010. Ob sie auf das heutige Bundesrecht
+  übertragbar sind, ist hier nicht geprüft. Das Modell liest keinen Standort der Entscheidung; die Abgrenzung zum Bundesrecht ist
+  über die Eingaben `bundesVorbehalt` und `bundesrechtSchliesstAus` zu erfassen.
 
 ## Befunde
 
-* Ein Gerät, das nach seiner Art zum Geldspiel dient, bleibt ein Geldspielapparat, auch wenn die Hinweise einen Gewinn ausschließen
-  (`hinweis_unerheblich`, `bauart_trotz_hinweis`).
-* Eine Verordnung nach Abs 4, die eine Bauart als nicht geldspielend feststellt, hebt nicht die Frage auf, ob um vermögenswerte Gewinne
-  gespielt wird (`verordnung_nichtAlsGeld_satz1_bleibt`).
-* Ein Geldspielapparat ist nach § 4 verboten, unabhängig davon, ob er nach § 2 bewilligt wäre (`geld_verboten`); § 4 nennt keinen Vorbehalt.
+* Ein Geldspielapparat im Geltungsbereich (§ 1 Abs 5) ist nach § 4 verboten, gleich welche Wirkung das Spiel hat (`geld_verboten`);
+  § 4 nennt keinen Vorbehalt.
+* Ein Kegelspiel oder Billard im Rahmen eines Gewerbes fällt aus dem Gesetz heraus, auch aus dem Verbot (`kegel_nicht_verboten`).
 
 ## Nicht modelliert
 
@@ -62,7 +60,7 @@ Abgefragt am 31. Dezember 2026 (Reader, `state/ris-web/spielapparate-vbg-ooe/`).
 * § 1 Abs 6 (Bodensee): Geltung über Hoheitsrechte auf dem See, keine Rechtsfolge am Gerät.
 * Die Verordnungen nach § 1 Abs 4 selbst sind nicht im Modul; der Stand ist eine Eingabe.
 -/
--- Modultabelle: § 1 Abs 2 bis 5, § 3 und § 4 Vlbg SpielapparateG | `verboten`, `hinweis_unerheblich`, `bauart_trotz_hinweis`
+-- Modultabelle: § 1 Abs 2 bis 5, § 3 und § 4 Vlbg SpielapparateG | `geld_verboten`, `kein_spielapparat_kein_geld`, `verbotenAm_vor_1986`
 
 namespace AustrianLawLean.VbgSpielG.Geldspielapparat
 
@@ -94,7 +92,7 @@ structure Geraet where
   verordnung : Verordnungsstand
   /-- Kegelbahn oder Billardspiel im Rahmen eines Gewerbes (§ 1 Abs 5 Satz 2). Tatsache. -/
   kegelOderBillard : Bool
-  /-- Warenausspielung im Sinn des § 4 Abs 3 Glücksspielgesetz (§ 1 Abs 5 Satz 2). Tatsache. -/
+  /-- Warenausspielung im Sinn der in § 1 Abs 5 Satz 2 jeweils verwiesenen Bestimmung (heute § 4 Abs 3 Glücksspielgesetz). Tatsache. -/
   warenausspielung : Bool
   /-- Die Ausspielung ist dem Bund vorbehalten (§ 1 Abs 5 Satz 1). Tatsache. -/
   bundesVorbehalt : Bool
@@ -140,8 +138,8 @@ def verboten (g : Geraet) (w : Wirkung) : Wertung :=
   und (geltung g) (oder (geldspielapparat g) (und (spielapparat g) (oder w.verrohend w.sittenVerletzend)))
 
 /-- Die Fassung seit 7. Mai 1986. § 1 Abs 3 und § 4 sind in den Fassungen 1986, 1994, 1996, 2002, 2007 und 2026 gleich
-(verglichen im Wortlaut; die Fassung 2026 hat in Abs 4 nur die Kundmachungspflicht gestrichen). Der Geltungsbereich
-(Abs 5) ist in den Vorfassungen nicht verglichen; für Stichtage vor 2026 gilt die Grenze daher nur für Abs 3 und § 4. -/
+(verglichen im Wortlaut; die Fassung 2026 hat in Abs 4 nur die Kundmachungspflicht gestrichen). Abs 5 hat bis 31. Juli 1996
+einen anderen Verweis für Warenausspielungen (siehe Dateikopf). -/
 def fassungAb1986 : Datum := ⟨1986, 5, 7⟩
 
 /-- Verboten am Stichtag. Vor dem 7. Mai 1986 gilt eine nicht geprüfte Vorfassung: dort ist es `offen`. -/
@@ -160,24 +158,24 @@ def beispielGeraet : Geraet :=
 
 /-! ## Sätze -/
 
-/-- Der Hinweis auf einen ausgeschlossenen Gewinn ändert das Ergebnis nicht (§ 1 Abs 3 letzter Satz, „selbst dann“). -/
+/-- Der Hinweis auf einen ausgeschlossenen Gewinn ändert das Ergebnis nicht (§ 1 Abs 3 letzter Satz, „selbst dann“). Ausgewiesen: folgt aus der Definition. -/
 theorem hinweis_unerheblich (g : Geraet) :
     geldspielapparat { g with hinweisGewinnAusgeschlossen := true } =
       geldspielapparat { g with hinweisGewinnAusgeschlossen := false } := rfl
 
-/-- Eine Bauart, die als Geldspielapparat zu erwarten ist, bleibt es trotz eines Hinweises auf Gewinnausschluss. -/
+/-- Eine Bauart, die als Geldspielapparat zu erwarten ist, bleibt es trotz eines Hinweises auf Gewinnausschluss. Ausgewiesen: folgt aus der Definition. -/
 theorem bauart_trotz_hinweis :
     geldspielapparat { beispielGeraet with bauartGeld := ja, hinweisGewinnAusgeschlossen := true } = ja := rfl
 
-/-- Eine Verordnung, die eine Bauart als nicht geldspielend feststellt, nimmt ihr nicht den Geldgewinn nach Satz 1. -/
+/-- Eine Verordnung, die eine Bauart als nicht geldspielend feststellt, nimmt ihr nicht den Geldgewinn nach Satz 1. Ausgewiesen: folgt aus der Definition. -/
 theorem verordnung_nichtAlsGeld_satz1_bleibt :
     geldspielapparat { beispielGeraet with vermoegenswert := true, bauartGeld := ja, verordnung := .nichtAlsGeld } = ja := rfl
 
-/-- Gegenbeispiel zum Satz davor: ohne Geldgewinn hebt die Verordnung die Bauart auf. -/
+/-- Gegenbeispiel zum Satz davor: ohne Geldgewinn hebt die Verordnung die Bauart auf. Ausgewiesen: folgt aus der Definition. -/
 theorem verordnung_nichtAlsGeld_nein :
     geldspielapparat { beispielGeraet with bauartGeld := ja, verordnung := .nichtAlsGeld } = nein := rfl
 
-/-- Eine Verordnung, die eine Bauart als Geldspielapparat feststellt, macht sie zum Geldspielapparat. -/
+/-- Eine Verordnung, die eine Bauart als Geldspielapparat feststellt, macht sie zum Geldspielapparat. Ausgewiesen: folgt aus der Definition. -/
 theorem verordnung_alsGeld :
     geldspielapparat { beispielGeraet with bauartGeld := nein, verordnung := .alsGeld } = ja := rfl
 
@@ -210,6 +208,16 @@ example : verboten beispielGeraet ⟨ja, nein⟩ = ja := rfl
 
 /-- Ist die Bauart offen, bleibt das Verbot offen; es wird nicht auf „erlaubt“ gerundet. Beispiel. -/
 example : verboten { beispielGeraet with bauartGeld := offen } ⟨nein, nein⟩ = offen := rfl
+
+/-- Bei einer dem Bund vorbehaltenen Ausspielung entscheidet, ob das Bundesrecht die Landesregelung ausschließt. Beispiel. -/
+example :
+    geltung { beispielGeraet with bundesVorbehalt := true, bundesrechtSchliesstAus := ja } = nein ∧
+      geltung { beispielGeraet with bundesVorbehalt := true, bundesrechtSchliesstAus := nein } = ja ∧
+      geltung { beispielGeraet with bundesVorbehalt := true } = offen := by decide
+
+/-- Verletzung des sittlichen Empfindens allein genügt; ohne Entgelt liegt kein Spielapparat vor. Beispiel. -/
+example : verboten beispielGeraet ⟨nein, ja⟩ = ja ∧ verboten { beispielGeraet with gegenEntgelt := false } ⟨ja, ja⟩ = nein := by
+  decide
 
 /-- Die Ausnahme des § 1 Abs 5 für Warenausspielungen nimmt das Gerät aus dem Gesetz. Beispiel. -/
 example : verboten { beispielGeraet with bauartGeld := ja, warenausspielung := true } ⟨nein, nein⟩ = nein := rfl
