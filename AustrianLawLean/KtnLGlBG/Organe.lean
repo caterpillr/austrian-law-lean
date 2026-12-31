@@ -262,7 +262,10 @@ example : funktionEndetKtn ⟨2027, 3, 1⟩ false .funktionsdauerAbgelaufen = so
 /-! ## Tätigkeitsberichte (§ 72) -/
 
 /-- Ist am `tag` der nächste Bericht überfällig, wenn der letzte am `letzter` erstattet wurde? Spätestens alle zwei Jahre;
-`offen` zwischen dem Jahrestag und dem verschobenen Ende. `none`: letzter Bericht vor dem 1. 1. 2022.
+`offen` zwischen dem Jahrestag und dem verschobenen Ende. `none`: letzter Bericht vor dem 1. 1. 2022. Für die
+Gleichbehandlungsbeauftragte der Landeskrankenanstalten gilt das sinngemäß (Abs 6; zusätzlich ist dem zuständigen Organ der
+KABEG zu berichten, was hier nicht abgebildet ist).
+@key 20000387/p72@LKT40015945/abs6
 @key 20000387/p72@LKT40015945/abs1
 @key 20000387/p72@LKT40015945/abs4 -/
 def berichtUeberfaelligKtn (letzter tag : Datum) : Option Wertung :=

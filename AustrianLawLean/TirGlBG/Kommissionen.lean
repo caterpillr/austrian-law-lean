@@ -68,6 +68,12 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 @nicht-modelliert 20001057/p77@LTI40056151/abs1: Bestellungsvoraussetzung „persönlich und fachlich geeignet“.
 @nicht-modelliert 20001057/p77@LTI40056151/abs2: Stellvertretung in gleicher Weise.
 @nicht-modelliert 20001057/p77@LTI40056151/abs6: Sach- und Geldmittel.
+@nicht-modelliert 20001057/p78@LTI40056152/abs1/satz1: Aufgabe ohne Frist oder Rechtsfolge.
+@nicht-modelliert 20001057/p78@LTI40056152/abs1/lita: Aufgabe ohne Frist oder Rechtsfolge.
+@nicht-modelliert 20001057/p78@LTI40056152/abs1/litb: Aufgabe ohne Frist oder Rechtsfolge.
+@nicht-modelliert 20001057/p78@LTI40056152/abs1/litc: Aufgabe ohne Frist oder Rechtsfolge.
+@nicht-modelliert 20001057/p78@LTI40056152/abs1/lite: Aufgabe ohne Frist oder Rechtsfolge.
+@nicht-modelliert 20001057/p78@LTI40056152/abs1/litf: Aufgabe ohne Frist oder Rechtsfolge.
 @nicht-modelliert 20001057/p78@LTI40056152/abs2: Zusammenarbeit mit anderen Stellen.
 @nicht-modelliert 20001057/p78@LTI40056152/abs3: Befugnis zu Maßnahmen ohne Frist.
 @nicht-modelliert 20001057/p78@LTI40056152/abs6: Weitere Berichtspflichten ohne eigene Rechtsfolge.
