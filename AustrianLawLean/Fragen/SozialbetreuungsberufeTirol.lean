@@ -9,7 +9,8 @@ import AustrianLawLean.TirSBBAV.Aufschulung
 Beispielfragen an die Module `TirSBBG.Zulassung` (Tiroler Sozialbetreuungsberufegesetz) und `TirSBBAV.Ausbildung`
 (Tiroler Sozialbetreuungsberufe-Ausbildungsverordnung). Fassung am 29. Dezember 2026, Stellen seit 24. Mai 2025 bzw.
 31. Mai 2025; für frühere Stichtage antworten `altersErfuellt` und `darfFuehren` mit `offen`. Die Antworten gelten für Tirol.
-Die Fragen zu Prüfungen und Aufschulung beziehen sich auf die Verordnung in der Fassung seit 23. Juli 2010.
+Die Fragen zu Prüfungen beziehen sich auf die geltende Verordnung (§§ 22, 23 in der Fassung seit 31. Mai 2025), die zur
+Aufschulung auf § 52 Tiroler SBBG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -53,7 +54,8 @@ theorem frage_tir_fach_ue :
     die Prüfung wiederholen?
     **Antwort:** Ja, einmal, frühestens nach zwei Wochen (§ 19 Abs 1 Tiroler Sozialbetreuungsberufe-Ausbildungsverordnung). -/
 theorem frage_tir_einzelpruefung_wiederholen :
-    TirSBBAV.pruefungWiederholbar true 0 = true ∧ TirSBBAV.pruefungWiederholbar true 1 = false := by decide
+    TirSBBAV.pruefungWiederholbar true 0 = true ∧ TirSBBAV.pruefungWiederholbar true 1 = false ∧
+      TirSBBAV.wiederholungNachZweiWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Sie haben in Tirol in Ihrer Sozialbetreuungs-Ausbildung 300 von 1 200 Theorieeinheiten krank versäumt. Müssen
     Sie den Lehrgang wiederholen?
@@ -84,11 +86,12 @@ theorem frage_tir_fachpruefung_wiederholung :
     Sperre nicht (§ 26 Abs 2 Tiroler
     Sozialbetreuungsberufe-Ausbildungsverordnung). -/
 theorem frage_tir_auszeichnung_nach_wiederholung :
-    TirSBBAV.stufeZulaessig .ausgezeichnet true false = false := by decide
+    TirSBBAV.stufeZulaessig .ausgezeichnet true false = false ∧ TirSBBAV.stufeZulaessig .gut true false = false ∧
+      TirSBBAV.stufeZulaessig .erfolg true false = true := by decide
 
 /-- **Frage:** Sie sind in Tirol Behindertenbetreuerin und machen den Aufschulungslehrgang zum Fach-Sozialbetreuer BB. Wird
     Ihre Berufstätigkeit auf die Praxis angerechnet?
-    **Antwort:** Ja, bis zu 200 Stunden von 360 (§ 52 Abs 1 lit b Tiroler Sozialbetreuungsberufegesetz). -/
+    **Antwort:** Ja, bis zu 200 Stunden von 360 (§ 52 Abs 1 lit b Tiroler Sozialbetreuungsberufegesetz), soweit die Anrechnung beantragt ist und das Ausbildungsziel gewährleistet bleibt. -/
 theorem frage_tir_aufschulung_anrechnung :
     TirSBBAV.praxisNachAnrechnung .bb 500 = some 160 ∧ TirSBBAV.praxisNachAnrechnung .bb 100 = some 260 := by decide
 

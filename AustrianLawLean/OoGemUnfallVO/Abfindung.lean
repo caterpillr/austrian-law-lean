@@ -58,7 +58,7 @@ Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz 
   Verordnung dort keine Zahl vorsieht oder ob die Kundmachung anders lautet, ist ohne das Landesgesetzblatt
   nicht zu entscheiden (offen).
 * Die Verordnung ist seit 1. Oktober 2009 nicht mehr der Maßstab des Gesetzes, obwohl das RIS sie weiter als geltend
-  führt (`abfindungCent_seit_2009`).
+  führt (§ 29 Abs 3 in der Fassung ab 1. Oktober 2009; das Modell rechnet danach keinen Betrag).
 * Die Faktoren nehmen mit dem Alter nicht zu (`spalte_alter_nicht_steigend`) und mit der Zeit nicht ab
   (`zeile_zeit_nicht_fallend`), für alle Zahlen, die der Text nennt.
 
@@ -75,7 +75,7 @@ Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz 
   als Anwendungsregel genannt und im Modell als Parameter `stichtag` geführt.
 -/
 
--- Modultabelle: §§ 1 bis 3 der Oö. Verordnung über die Abfindung von Versehrtenrenten (Gemeinden): Tabelle, Jahresausmaß, Stichtag | `zeile_zeit_nicht_fallend`, `spalte_alter_nicht_steigend`, `abfindungCent_seit_2009`
+-- Modultabelle: §§ 1 bis 3 der Oö. Verordnung über die Abfindung von Versehrtenrenten (Gemeinden): Tabelle, Jahresausmaß, Stichtag | `zeile_zeit_nicht_fallend`, `spalte_alter_nicht_steigend`
 
 namespace AustrianLawLean.OoGemUnfallVO
 

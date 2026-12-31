@@ -60,7 +60,7 @@ verlängertes Ende ist nicht gerechnet.
 § 1 (Gebührenpflicht), § 2 (Verwendung), § 3 (Gegenstand der Gebühren), § 4 (Höhe nach Verordnung, Indexanpassung nach Abs 3), § 5 (Zuschläge),
 § 6 (Gebührenschuldner; Abs 3 steht in `KrntFleischUG.Tarif.ueberpruefungsGebuehr`), § 7 (Vergütungen der Aufsichtsorgane), § 9
 (Ausgleichskasse), § 13 (Abrechnung der Abgabenbehörde mit der Ausgleichskasse), § 15 (Verweisungen, die Fassung von LMSVG und BAO)
-und die Verfolgungsverjährung (§ 31 VStG). Die Beträge stehen in der Verordnung (`KrntFleischUG.Tarif`).
+ferner § 8 Abs 1, § 11 Abs 2 (Frist für den Vorschuss) und Abs 3, § 12 Abs 1 Satz 1 und 2 und die Verfolgungsverjährung (§ 31 VStG). Die Beträge stehen in der Verordnung (`KrntFleischUG.Tarif`).
 
 -/
 
@@ -113,7 +113,7 @@ def hoechstensBis (untersuchung : Datum) : Datum :=
   Datum.plusMonate (uebermittlungsTag untersuchung) 6
 
 /-- Abrechnung und Überweisung aus der Ausgleichskasse (§ 8 Abs 3): bei rechtzeitiger Übermittlung `ja`; sonst nur innerhalb einer
-verlängerten Frist. Eine Verlängerung über sechs Monate hinaus deckt das Gesetz nicht: dort `offen`. -/
+verlängerten Frist. Liegt das bewilligte Ende an einem freien Tag, ist der nächste Werktag `offen`. Eine Verlängerung über sechs Monate hinaus deckt das Gesetz nicht: dort `offen`. -/
 def abrechnungAusKasse (untersuchung uebermittelt : Datum) (v : Verlaengerung) : Wertung :=
   let r := uebermittlungRechtzeitig untersuchung uebermittelt
   if r = .ja then .ja
@@ -123,7 +123,8 @@ def abrechnungAusKasse (untersuchung uebermittelt : Datum) (v : Verlaengerung) :
     | .beantragt =>
         if Datum.lt (fristendeBao108 (hoechstensBis untersuchung)) uebermittelt then r else .offen
     | .bewilligtBis ende =>
-        if Datum.lt ende uebermittelt then r
+        if Datum.lt ende uebermittelt then
+          if Datum.le uebermittelt (fristendeBao108 ende) then .offen else r
         else if Datum.le uebermittelt (hoechstensBis untersuchung) then .ja
         else .offen
 

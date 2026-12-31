@@ -176,11 +176,14 @@ def neubemessungBescheid (rechtsanspruch minderungOderEinstellung verlangtBinnen
 
 /-- **§ 26 Abs 3:** Rückwirkende Zuerkennung höchstens sechs Monate vor Antragstellung und nur, wenn im Interesse und zur
     Vermeidung sozialer Härten erforderlich. `tag` ist der Beginn der Rückwirkung; die sechs Monate werden wie in § 19 Abs 6
-    zurückgerechnet (am Monatsletzten mit offenem Rand).
+    zurückgerechnet (am Monatsletzten mit offenem Rand). Die sechs Monate stehen im Einschub „insbesondere in Form der
+    Kostenübernahme“: Für ältere Zeiten ist das Ergebnis `offen`, wenn die Zuerkennung erforderlich ist (Lesart).
     @key 20000218/p26/abs3 -/
 def rueckwirkungZulaessig (antrag tag : Datum) (erforderlich : Wertung) : Wertung :=
   if Datum.le antrag tag then .ja
-  else (Ersatz.innerhalbMonate antrag tag 6).und erforderlich
+  else match Ersatz.innerhalbMonate antrag tag 6 with
+    | .nein => Wertung.und erforderlich .offen
+    | w => w.und erforderlich
 
 /-- Ergebnis der Einstellung nach § 27. -/
 inductive Einstellung where
@@ -253,7 +256,8 @@ def rahmen : Tat → Rahmen
   | .einsichtVerweigert => ⟨800000, 6⟩
   | .anzeige | .auskunft | .erschlichen _ => ⟨80000, 1⟩
 
-/-- **§ 50 Abs 1 und 2:** Ist die Tat (vollendet oder versucht) eine Verwaltungsübertretung? Der Versuch ist strafbar. Bildet sie
+/-- **§ 50 Abs 1:** Ist die vollendete Tat eine Verwaltungsübertretung? Der Versuch ist strafbar (Abs 2), setzt aber Vorsatz
+    voraus (§ 8 Abs 1 VStG) und ist hier nicht gerechnet. Bildet sie
     den Tatbestand einer gerichtlich strafbaren Handlung, ist sie nach § 22 VStG nur dort strafbar, denn § 50 bestimmt nichts
     anderes (`gerichtlich`). Ohne Verschulden (mindestens Fahrlässigkeit, § 5 VStG, `verschulden`) keine Strafbarkeit. Für die Auskunftspflicht „gemäß § 22 Abs. 1“ ist das Ergebnis `offen`, weil § 22 Abs 1 keine solche
     Pflicht des Menschen mit Behinderung enthält. `none` vor dem 1. 1. 2014.
@@ -332,7 +336,7 @@ example : neubemessungBescheid true false false = false := by decide
 example : neubemessungBescheid true false true = true := by decide
 example : neubemessungBescheid false true true = false := by decide
 example : rueckwirkungZulaessig ⟨2027, 7, 1⟩ ⟨2027, 1, 1⟩ .ja = .ja := by decide
-example : rueckwirkungZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ .ja = .nein := by decide
+example : rueckwirkungZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ .ja = .offen := by decide
 example : rueckwirkungZulaessig ⟨2027, 7, 1⟩ ⟨2027, 5, 1⟩ .offen = .offen := by decide
 /-- Antrag am 28. 2. 2027 (Monatsletzter): Rückwirkung ab 29. 8. 2026 liegt im offenen Rand. -/
 example : rueckwirkungZulaessig ⟨2027, 2, 28⟩ ⟨2026, 8, 29⟩ .ja = .offen := by decide

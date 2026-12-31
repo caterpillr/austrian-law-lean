@@ -18,7 +18,7 @@ open AustrianLawLean.KrntVStR
 open AustrianLawLean.VlbgSportbeirat
 
 /-- **Frage:** Ist der Gemeinderat in Villach (Kärnten) bei der ersten Sitzung beschlussfähig, wenn 24 seiner 45 Mitglieder, darunter der Bürgermeister, anwesend sind?
-    **Antwort:** Ja. Der Bürgermeister zählt zu den Mitgliedern, und die erste Sitzung braucht mehr als die Hälfte der übrigen 44 Mitglieder dazu (§ 38 Abs 1 K-VStR 1998). Bei 23 Anwesenden ist sie nicht beschlussfähig, die zweite Sitzung aber schon (§ 38 Abs 2). -/
+    **Antwort:** Ja. Der Bürgermeister zählt zu den Mitgliedern, und die erste Sitzung braucht mehr als die Hälfte der übrigen 44 Mitglieder dazu (§ 38 Abs 1 K-VStR 1998). Bei 23 Anwesenden ist sie nicht beschlussfähig; erst eine eigens einberufene zweite Sitzung zu den unerledigten Punkten kommt mit weniger aus (§ 38 Abs 2). -/
 theorem frage_villach_beschlussfaehig_erste_sitzung :
     Sitzung.beschlussfaehigErsteW true 24 = .ja := by
   decide +kernel

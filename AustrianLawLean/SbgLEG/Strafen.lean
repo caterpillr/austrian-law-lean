@@ -52,9 +52,9 @@ Jede Bestimmung, die nicht gerechnet wird, steht hier mit Grund.
 
 § 73 Abs 1 Eingang (Subsidiarität: „Sofern die Tat nicht nach anderen Verwaltungsvorschriften mit strengerer Strafe bedroht
 ist“): Das Modell prüft nicht, ob ein anderes Gesetz strenger straft; das ist eine Tatfrage außerhalb des Moduls.
-§ 73 Abs 2 Ersatzfreiheitsstrafe bis sechs Wochen: keine Rechnung, Strafart nur als Hinweis.
+§ 73 Abs 2 Ersatzfreiheitsstrafe: nur die Höchstdauer (`ersatzHoechstTage`), nicht die Bemessung.
 § 73 Abs 4 (Dauerdelikte bei Z 2, 3, 10 und 14): Ende der Tat ist Tatsache, kein Strafrahmen.
-§ 73 Abs 1 Z 1 bis 1c, 2 bis 2d, 4 bis 9 und 10 bis 19: die Pflichten selbst sind nicht modelliert (Übertragungsnetze, Konzessionen,
+§ 73 Abs 1 Z 1 bis 1c, 2 bis 2d, 3, 4 bis 9 und 10 bis 19: die Pflichten selbst sind nicht modelliert (Übertragungsnetze, Konzessionen,
 Bilanzgruppen, Regelzonen, Bewilligungen); nur die Strafrahmen sind übernommen.
 Außerordentliche Strafmilderung (VStG § 20) und Unterschreiten der Mindeststrafe: nicht modelliert; die Rahmen gelten ohne sie.
 § 74 (Wiederherstellung des gesetzmäßigen Zustandes) und § 75 (Verwaltungsabgaben): keine Strafe, keine Rechnung.
@@ -65,6 +65,7 @@ Versuch: im Text nicht ausdrücklich erwähnt (Salzburg kennt keine Versuchsstra
 Großnetz-Zahl: die Zahl der angeschlossenen Kunden ist Eingabe (`istGrossNetz`), nicht berechnet.
 
 -/
+-- Modultabelle: § 73 Salzburger Landeselektrizitätsgesetz 1999: Strafrahmen nach Tatbestand und Netzgröße | `sbg_klein_hoechstens_30000`, `sbg_grossNetz_nie_milder`
 
 namespace AustrianLawLean.SbgLEG
 
@@ -81,8 +82,8 @@ inductive Tat where
   | z10 | z11 | z12 | z13 | z14 | z15 | z16 | z17 | z18 | z19
   deriving DecidableEq, Repr
 
-/-- Strafrahmen nach § 73 Abs 2 und 3 (Fassung ab 1. Jänner 2022). `kunden`: Zahl der angeschlossenen Kunden des
-Netzes, das die Tat betrifft. Abs 2: Obergrenze 30 000 €. Abs 3: 10 000 € Obergrenze für Z 3, 12, 13 und 15 bis 19;
+/-- Strafrahmen nach § 73 Abs 2 und 3 (Fassung ab 1. Jänner 2022). `kunden`: Zahl der Kunden, die am Netz des Unternehmens angeschlossen sind, das die
+Übertretung begeht (ohne eigenes Netz: 0). Abs 2: Obergrenze 30 000 €. Abs 3: 10 000 € Obergrenze für Z 3, 12, 13 und 15 bis 19;
 Mindeststrafe 10 000 € für Z 6a betreffend § 30 Abs 3 und für Z 6b bei Großnetzen (Lesart, siehe Kopf); 50 000 € bis 100 000 € für die übrigen
 genannten Ziffern bei Großnetzen. @key 20000005/p73/abs2 @key 20000005/p73/abs3 @nicht-modelliert 20000005/p73/abs4: Ende des strafbaren Tatbestands bei Z 2, 3, 10 und 14 ist eine Tatsache, kein Strafrahmen.
 -/
@@ -124,7 +125,31 @@ theorem sbg_grossNetz_nie_milder (t : Tat) (klein gross : Nat) (hk : klein < gro
   have h2 := istGrossNetz_wahr_ab gross hg
   cases t <;> simp [rahmen, h1, h2, euro]
 
+/-- Höchstdauer der Ersatzfreiheitsstrafe in Tagen (§ 73 Abs 2: „bis sechs Wochen“). Abs 2 nennt sie für die Taten, für
+die sich aus Abs 3 nichts anderes ergibt; nur dort gibt die Funktion 42, für die Fälle des Abs 3 `none` (Lesart: offen, ob sie
+auch dort gilt). -/
+def ersatzHoechstTage (t : Tat) (kunden : Nat) : Option Nat :=
+  if rahmen t kunden = ⟨0, euro 30000⟩ then some 42 else none
+
+example : ersatzHoechstTage .z1 0 = some 42 := by decide
+example : ersatzHoechstTage .z3 0 = none := by decide
+
+/-- Bei einem Großnetz liegt der Rahmen bei genau diesen Ziffern zwischen 50 000 € und 100 000 € (§ 73 Abs 3 Satz 3). -/
+theorem sbg_liste_grossNetz (t : Tat) :
+    rahmen t grossNetzSchwelle = ⟨euro 50000, euro 100000⟩ ↔
+      t ∈ [Tat.z1a, .z1b, .z1c, .z2, .z2a, .z2b, .z2c, .z2d, .z4, .z6, .z6c, .z6d, .z8, .z9] := by
+  cases t <;> decide
+
+/-- Höchstens 10 000 € gilt bei genau den Ziffern 3, 12, 13 und 15 bis 19 (§ 73 Abs 3 Satz 1). -/
+theorem sbg_liste_10000 (t : Tat) :
+    rahmen t grossNetzSchwelle = ⟨0, euro 10000⟩ ↔
+      t ∈ [Tat.z3, .z12, .z13, .z15, .z16, .z17, .z18, .z19] := by
+  cases t <;> decide
+
 /-! Beispiele: Grenzen auf beiden Seiten und jeder Strafrahmen erreicht. -/
+
+/-! Die Gegenlesart zu Abs 3 Satz 2 gäbe bei 99 999 Kunden für § 30 Abs 3 eine Mindeststrafe von 10 000 €; das Modell gibt 0. -/
+example : (rahmen .z6a30 99999).mindestCent = 0 ∧ (rahmen .z6a30 100000).mindestCent = euro 10000 := by decide
 
 example : rahmen .z2 99999 = ⟨0, euro 30000⟩ := by decide
 example : rahmen .z2 100000 = ⟨euro 50000, euro 100000⟩ := by decide

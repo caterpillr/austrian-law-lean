@@ -49,7 +49,7 @@ theorem krnt_saeue_wesentlich :
 
 /-! ## Überwachung und Besichtigung -/
 
-/-- **Frage:** Wir betreiben in Kärnten eine Anlage der höchsten Risikostufe. Darf zwischen zwei Besichtigungen durch die Behörde mehr als ein Jahr liegen? **Antwort:** Nein, bei der höchsten Risikostufe höchstens ein Jahr (§ 9 Abs 4 Ktn. IPPC-AnlG). -/
+/-- **Frage:** Wir betreiben in Kärnten eine Anlage der höchsten Risikostufe. Darf zwischen zwei Besichtigungen durch die Behörde mehr als ein Jahr liegen? **Antwort:** Nein, bei der höchsten Risikostufe höchstens ein Jahr (§ 9 Abs 4 Ktn. IPPC-AnlG). Gezeigt ist das am Beispiel von zwei Jahren. -/
 theorem krnt_hoechste_stufe_jaehrlich :
     KrntIPPC.Betreiberpflichten.abstandZulaessig .hoechste ⟨2025, 6, 2⟩ ⟨2027, 6, 2⟩ = some .nein := by
   decide
@@ -61,12 +61,12 @@ theorem bgld_bescheid_sieben_jahre :
 
 /-! ## Störfallbetriebe (Seveso) -/
 
-/-- **Frage:** Unser Betrieb im Burgenland geht am 1. Juli 2027 in Betrieb und fällt unter Seveso III. Reicht es, die Mitteilung im Mai 2027 zu schicken? **Antwort:** Nein, sie muss spätestens drei Monate vor der Inbetriebnahme bei der Behörde sein, hier am 1. April 2027 (§ 13 Abs 2 Bgld. IAG). -/
+/-- **Frage:** Unser Betrieb im Burgenland geht am 1. Juli 2027 in Betrieb und fällt unter Seveso III und unter das Bgld. IAG (nicht etwa unter die Gewerbeordnung). Reicht es, die Mitteilung im Mai 2027 zu schicken? **Antwort:** Nein, sie muss spätestens drei Monate vor der Inbetriebnahme bei der Behörde sein, hier am 1. April 2027 (§ 13 Abs 2 Bgld. IAG). -/
 theorem bgld_seveso_drei_monate :
     BgldIPPC.Seveso.vorInbetriebnahme ⟨2027, 7, 1⟩ ⟨2027, 5, 3⟩ = some .nein := by
   decide
 
-/-- **Frage:** Wir sind im Burgenland ein Seveso-Betrieb der unteren Klasse. Müssen wir einen Sicherheitsbericht erstellen? **Antwort:** Nein, den Sicherheitsbericht braucht nur die obere Klasse; die untere Klasse braucht ein Sicherheitskonzept (§ 14 Abs 1 und 4 Bgld. IAG). -/
+/-- **Frage:** Wir sind im Burgenland ein Seveso-Betrieb der unteren Klasse, der unter das Bgld. IAG fällt (nicht etwa unter die Gewerbeordnung). Müssen wir einen Sicherheitsbericht erstellen? **Antwort:** Nein, den Sicherheitsbericht braucht nur die obere Klasse; die untere Klasse braucht ein Sicherheitskonzept (§ 14 Abs 1 und 4 Bgld. IAG). -/
 theorem bgld_seveso_untere_kein_bericht :
     BgldIPPC.Seveso.verlangt ⟨2027, 1, 1⟩ .untere .sicherheitsbericht = some false := by
   decide

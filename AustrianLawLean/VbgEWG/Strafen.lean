@@ -30,7 +30,7 @@ Schwelle), die übrigen zu Abs 2.
 ## Geltungsbeginn
 
 Die Fassung ab 1. März 2024 folgt aus § 64e (LGBl Nr 16/2024, Inkrafttreten 1. März 2024). Die Strafrahmen der Fassung
-vom 3. April 2019  sind gleich; geändert hat sich nur Abs 1 lit p (die Verweisung auf § 45 nennt seit 2024 auch dessen Abs 11). `rahmenAm` gibt
+vom 3. April 2019 sind gleich; geändert hat sich nur Abs 1 lit p (die Verweisung auf § 45 nennt seit 2024 auch dessen Abs 11). `rahmenAm` gibt
 `none` für Taten vor dem 3. April 2019, weil die früheren Fassungen nicht verglichen sind.
 
 ## Rechtsprechung
@@ -51,7 +51,7 @@ Jede Bestimmung, die nicht gerechnet wird, steht hier mit Grund.
 
 § 62 Abs 1 (Eingang) Tatbestände a bis x: nur Strafrahmen. Die Pflichten selbst (Bewilligung, Netzzugang, Konzession,
 Bilanzgruppen, Regelzone) sind Tatsachen-Fragen, die das Modell nicht prüft.
-§ 62 Abs 5 (Versuch ist strafbar): kein Strafrahmen für den Versuch; Eingabe fehlt.
+§ 62 Abs 5 (Versuch ist strafbar): Die Abgrenzung des Versuchs (§ 8 VStG) ist Tatfrage und nicht gerechnet.
 Großnetz-Zahl: die Zahl der angeschlossenen Kunden ist Eingabe (`istGrossNetz`), nicht berechnet.
 § 1 bis § 61 und § 63 bis § 66: Ziele, Begriffe, Verfahren, Auskunft, Übergangs- und Schlussbestimmungen
 (§ 64a bis 64e betreffen frühere Novellen); ohne Strafrahmen in diesem Modul.
@@ -60,6 +60,7 @@ geregelt; das Modell prüft es nicht.
 Außerordentliche Strafmilderung (VStG § 20) und Unterschreiten der Mindeststrafe: nicht modelliert; die Rahmen gelten ohne sie.
 
 -/
+-- Modultabelle: § 62 Vorarlberger Elektrizitätswirtschaftsgesetz: Strafrahmen nach Buchstabe und Netzgröße | `vbg_klein_hoechstens_50000`, `vbg_grossNetz_nie_milder`
 
 namespace AustrianLawLean.VbgEWG
 
@@ -71,10 +72,11 @@ inductive Tat where
   | n | o | p | q | r | s | t | u | v | w | x
   deriving DecidableEq, Repr
 
-/-- Strafrahmen nach § 62 Abs 2 bis 4 (Fassung ab 1. März 2024). `kunden`: Zahl der angeschlossenen Kunden des Netzes.
+/-- Strafrahmen nach § 62 Abs 2 bis 4 (Fassung ab 1. März 2024). `kunden`: Zahl der Kunden, die am Netz des Unternehmens angeschlossen sind, das die Übertretung
+begeht (ohne eigenes Netz: 0).
 Abs 2: bis 10 000 € für a, b, d, e, f, m, o, t, u, w, x. Abs 3: 10 000 € bis 50 000 € für j und r. Abs 4 (Lesart, siehe
 Kopf): für c, g, h, i, k, l, n, p, q, s, v 10 000 € bis 50 000 €, bei Großnetzen 50 000 € bis 100 000 €. @key 20000617/p62/abs2 @key 20000617/p62/abs3 @key 20000617/p62/abs4
-@nicht-modelliert 20000617/p62/abs5: Der Versuch hat keinen eigenen Strafrahmen im Modell (Eingabe fehlt).
+@nicht-modelliert 20000617/p62/abs5: Der Versuch ist strafbar; ob eine Handlung Versuch ist, ist Tatfrage (§ 8 VStG) und nicht gerechnet.
 -/
 def rahmen (tat : Tat) (kunden : Nat) : Strafrahmen :=
   match tat with
@@ -83,8 +85,8 @@ def rahmen (tat : Tat) (kunden : Nat) : Strafrahmen :=
   | .c | .g | .h | .i | .k | .l | .n | .p | .q | .s | .v =>
       if istGrossNetz kunden then ⟨euro 50000, euro 100000⟩ else ⟨euro 10000, euro 50000⟩
 
-/-- Strafrahmen für eine Tat am Tag `stichtag` (Tag der Tat). `none` vor dem 3. April 2019: die Fassung Fassung 2019
-(3. April 2019 bis 29. Februar 2024) ist der älteste verglichene Stand, dessen Rahmen gleich ist; ältere Taten sind nicht gerechnet. -/
+/-- Strafrahmen für eine Tat am Tag `stichtag` (Tag der Tat). `none` vor dem 3. April 2019: die Fassung 2019
+(3. April 2019 bis 29. Februar 2024) ist der älteste verglichene Stand, dessen Rahmen gleich ist; ältere Taten sind nicht gerechnet. Vor dem 1. März 2024 erfasst lit p einen Verstoß gegen § 45 Abs 11 noch nicht. -/
 def rahmenAm (tat : Tat) (kunden : Nat) (stichtag : Datum) : Option Strafrahmen :=
   if inFassung { jahr := 2019, monat := 4, tag := 3 } stichtag then some (rahmen tat kunden) else none
 
@@ -112,6 +114,16 @@ theorem vbg_grossNetz_mindest_50000 (tat : Tat) (k : Nat) (hk : grossNetzSchwell
     (rahmen tat k).mindestCent = euro 50000 := by
   have h2 := istGrossNetz_wahr_ab k hk
   rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp [rahmen, h2]
+
+/-- Bis 10 000 € ohne Mindeststrafe (§ 62 Abs 2) sind genau diese Buchstaben. -/
+theorem vbg_liste_abs2 (tat : Tat) (k : Nat) :
+    rahmen tat k = ⟨0, euro 10000⟩ ↔ tat ∈ [Tat.a, .b, .d, .e, .f, .m, .o, .t, .u, .w, .x] := by
+  cases tat <;> simp [rahmen, euro] <;> split <;> simp
+
+/-- Ohne Schwelle 10 000 € bis 50 000 € (§ 62 Abs 3) bei genau j und r, gemessen an einem Großnetz. -/
+theorem vbg_liste_abs3 (tat : Tat) :
+    rahmen tat grossNetzSchwelle = ⟨euro 10000, euro 50000⟩ ↔ tat ∈ [Tat.j, .r] := by
+  cases tat <;> decide
 
 /-! Beispiele: Grenzen auf beiden Seiten und jeder Strafrahmen erreicht. -/
 

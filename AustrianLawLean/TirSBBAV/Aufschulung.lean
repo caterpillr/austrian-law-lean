@@ -42,6 +42,9 @@ Verordnung.
 
 Stellen ohne Modell:
 
+§ 33 Abs 1 verlangt die Praxis je zur Hälfte in ambulanten und stationären Behinderteneinrichtungen; § 32 Abs 3 lit b lässt
+auch die Altenarbeit zu. Das Modell entscheidet das nicht.
+
 @nicht-modelliert 20000433/p33@LTI40038756/abs1, 20000433/p33@LTI40038756/abs2: je zur Hälfte ambulant und stationär, Verweis auf §§ 17 und 18.
 @nicht-modelliert 20000433/p34@LTI40038757/abs1, 20000433/p34@LTI40038757/abs3: Niveau und sinngemäße Anwendung der Fachprüfung.
 
@@ -104,7 +107,8 @@ def aufschulungWiederholbar (bisherigeWiederholungen : Nat) : Bool := bisherigeW
 
 /-- Verbleibende Praxisstunden nach der verpflichtenden Anrechnung der Berufstätigkeit, höchstens 200 Stunden
     (§ 52 Abs 1 lit b und Abs 2 lit b). Für die Aufschulung aus der Pflegeassistenz nennt § 52 keine Anrechnung
-    (`none`; § 41 ist nicht modelliert).
+    (`none`; § 41 ist nicht modelliert). Annahme: `berufstaetigkeit` ist die anrechenbare Zeit; § 41 (Antrag, Ausbildungsziel
+    gewährleistet, Gleichwertigkeit), der sinngemäß gilt, ist vorab geprüft.
 
     @key 20000398/p52@LTI40052306/abs1, 20000398/p52@LTI40052306/abs2 -/
 def praxisNachAnrechnung (l : Aufschulung) (berufstaetigkeit : Nat) : Option Nat :=
@@ -163,7 +167,8 @@ def geeignetFachBB (v : Vorbildung) : Bool :=
   v.behindertenbetreuer && v.modulBasisversorgung && v.aufschulungBB
 
 /-- Wer statt der Aufschulung den Lehrgang Fach BB besucht, bekommt die Berufstätigkeit „bis zu einem Höchstausmaß von
-    200 Stunden“ angerechnet (§ 48 Abs 3 lit b).
+    200 Stunden“ angerechnet (§ 48 Abs 3 lit b; die Anrechnung der Ausbildung nach lit a ist nicht gerechnet). Annahme wie bei
+    `praxisNachAnrechnung`: die Zeit ist nach § 41 anrechenbar.
 
     @key 20000398/p48@LTI40052305/abs3 -/
 def anrechnungBeiLehrgang (berufstaetigkeit : Nat) : Nat := min berufstaetigkeit 200

@@ -30,8 +30,15 @@ Ergebnis `none`, denn das Gesetz regelt keine Rundung.
 * **Andere Vermögenswerte sind nur vorübergehend frei** (Abs 8 lit c): solange Leistungen nach § 8 nicht länger als sechs
   unmittelbar aufeinanderfolgende Monate bezogen werden; frühere Bezugszeiten ab zwei Monaten werden mitgezählt.
 
+## Rechtsprechung
+
+Abfrage nach dem Gesetzestitel (VwGH, LVwG, VfGH, Justiz) am 29. 12. 2026; zu den hier modellierten Bestimmungen keine
+Entscheidung übernommen. Eine Abfrage je Paragraph fehlt.
+
 ## Nicht modelliert
 
+* Der erste Fall der lit f Z 2: Beim Kostenbeitrag nach § 17 Abs 1 lit c zählen sämtliche Einkünfte aus Leistungen nach
+  diesem Gesetz nicht.
 * Ob eine Sache nach Abs 8 lit a (soziale Notlage, Hausrat, erforderliches Kraftfahrzeug) nicht verwertbar ist: eine Wertung.
 * Die Liste der Einkünfte, die nicht zählen, in § 6 Abs 4 lit a bis e und h bis l, der Kostenbeitrag nach § 17 (außer dem
   Freibetrag der lit f Z 2) und die Verordnung nach Abs 10. Nach Anlage 1 zählen Heizzuschüsse nach § 14 K-SHG 2021 nicht als
@@ -111,7 +118,8 @@ def freibetragNeueErwerbstaetigkeit (stichtag : Datum) (richtsatz : Nat) (e : Er
       | _ => anteil richtsatz 35
 
 /-- **§ 6 Abs 4 lit f Z 2, zweiter Fall:** die beiden Freibeträge für sonstige Erwerbstätigkeit, 60 vH des Richtsatzes und 20 vH
-    der sonstigen Einkünfte, nebeneinander. -/
+    der sonstigen Einkünfte, nebeneinander. Gilt nur für die Bemessung des Kostenbeitrages nach § 17 Abs 1 lit c; dort zählen
+    Einkünfte aus Leistungen nach diesem Gesetz gar nicht (nicht gerechnet). -/
 def freibetragSonstige (stichtag : Datum) (richtsatz einkuenfte : Nat) : Option (Nat × Nat) :=
   abFassung stichtag <|
     match anteil richtsatz 60, anteil einkuenfte 20 with

@@ -146,7 +146,8 @@ inductive Vorhaben where
 def erheblicheModernisierung (kosten neuKosten : Nat) : Bool := decide (neuKosten < 2 * kosten)
 
 /-- Braucht das Vorhaben eine Kosten-Nutzen-Analyse und die Energieeffizienz-Bewilligung? `nutzbareAbwaerme`: Es entsteht Abwärme mit nutzbarem
-Temperaturniveau (nur Z 1). Ob die Anlage zu Art 14 Abs 5 lit c oder d der Richtlinie 2012/27/EU gehört, setzt die Funktion voraus.
+Temperaturniveau (nur Z 1). Lesart: § 9c Abs 1 erfasst das Fernwärmenetz selbst, obwohl es keine Anlage des § 1 Abs 1 ist;
+den Geltungsbereich (`energieAbschnittGilt`) prüft die Funktion nicht. Ob die Anlage zu Art 14 Abs 5 lit c oder d der Richtlinie 2012/27/EU gehört, setzt die Funktion voraus.
 
     @key 20000115/p9c/abs1 -/
 def analyseNoetig (stichtag : Datum) (v : Vorhaben) (thermischKW : Nat) (nutzbareAbwaerme : Wertung) : Option Wertung :=

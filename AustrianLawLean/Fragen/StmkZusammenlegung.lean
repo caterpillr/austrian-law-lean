@@ -11,7 +11,7 @@ namespace AustrianLawLean.Fragen.StmkZusammenlegung
 
 open AustrianLawLean.StmkZLG.Zusammenlegung in
 /-- **Frage:** Ihre Zusammenlegungsgemeinschaft in der Steiermark hat neun Mitglieder. Zur Vollversammlung kommen vier,
-der Obmann ist dabei. Ist die Vollversammlung beschlussfähig?
+darunter der Obmann. Ist die Vollversammlung beschlussfähig?
     **Antwort:** Nein. Mindestens die Hälfte der Mitglieder muss anwesend sein, also fünf (§ 14 Abs 2). -/
 theorem frage_stmk_beschlussfaehig_vier : beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 4 true false false = .nein := by
   decide
@@ -25,7 +25,7 @@ theorem frage_stmk_enthaltung_abgelehnt : beschlussAngenommen ⟨2027, 1, 5⟩ 3
   decide
 
 open AustrianLawLean.StmkZLG.Zusammenlegung in
-/-- **Frage:** In der Steiermark ist Ihr Anspruch auf Abfindung nach der Berechnung 10 000 wert, Ihre Grundabfindung 10 500. Ist der
+/-- **Frage:** In der Steiermark ist Ihr Anspruch auf Abfindung nach der Berechnung (ohne Abzug für gemeinsame Anlagen) 10 000 wert, Ihre Grundabfindung 10 500. Ist der
 Unterschied zulässig?
     **Antwort:** Ja. Der Unterschied darf fünf vom Hundert des Anspruchs nicht übersteigen, hier sind es genau fünf
     vom Hundert (§ 27 Abs 7). Bei 10 501 wäre er nicht zulässig. -/
@@ -35,11 +35,11 @@ theorem frage_stmk_abfindung_fuenf_prozent :
 
 open AustrianLawLean.StmkZLG.Zusammenlegung in
 /-- **Frage:** In der Steiermark wurde Ihr Grundstück am 15. März 2027 übernommen. Am 16. Mai 2027 wollen Sie vom früheren Eigentümer einen
-Wertausgleich verlangen. Ist das noch rechtzeitig?
-    **Antwort:** Das ist offen. Die Frist von zwei Monaten endet am 15. Mai 2027, einem Samstag. Das Gesetz sagt nicht, ob
-    und auf welchen Tag sie dann verschoben wird; nach § 33 Abs 2 AVG wäre es Dienstag, der 18. Mai (§ 37 Abs 1). -/
+Wertausgleich verlangen. Ihr Grundstück hat dadurch dauernd an Wert verloren. Ist das noch rechtzeitig?
+    **Antwort:** Ja. Die Frist von zwei Monaten endet am 15. Mai 2027, einem Samstag, und verschiebt sich auf Dienstag, den
+    18. Mai, weil der Montag ein Feiertag ist (§ 37 Abs 1). Gibt es eine Neubewertung, entfällt der Ausgleich. -/
 theorem frage_stmk_wertausgleich_samstag :
-    wertausgleichBegehrbar ⟨2027, 3, 15⟩ ⟨2027, 5, 16⟩ true false = .offen := by
-  decide
+    wertausgleichBegehrbar ⟨2027, 3, 15⟩ ⟨2027, 5, 16⟩ true false = .ja := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.StmkZusammenlegung

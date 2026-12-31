@@ -52,6 +52,8 @@ Keine Entscheidung zu diesen Bestimmungen gefunden.
 ## Nicht modelliert
 
 * Antragsunterlagen (§ 4 Abs 2), Parteistellung und Öffentlichkeit (§ 5), grenzüberschreitendes Verfahren (§ 6), Bescheidinhalt (§ 7 Abs 2; die Überwachungsabstände der Z 4, Abs 2a und 5 stehen in `Betreiberpflichten`).
+* Wann eine Änderung wesentlich ist (§ 3 Abs 2 Z 5: erhebliche nachteilige Auswirkungen oder ein für sich erreichter
+  Schwellenwert) und die Anzeige der Auflassung (§ 12 Abs 2): nicht gerechnet; die Einordnung ist Eingabe.
 * Die Emissionsgrenzwerte des § 8 und die Sanierungsanordnungen (§ 9 Abs 7 bis 10).
 
 @nicht-modelliert 20000607/p4@LBG40016346/abs1, 20000607/p4@LBG40016346/abs2: Bewilligungspflicht und Antragsunterlagen.

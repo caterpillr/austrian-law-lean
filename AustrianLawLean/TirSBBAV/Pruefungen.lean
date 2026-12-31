@@ -48,6 +48,7 @@ Ausbildungsfristen gab, ist nicht geprüft).
 ## Nicht modelliert
 
 * § 10, § 11 (fachkompetente Personen, gemeinsamer Unterricht), § 12 Abs 1 bis 3 (Inhalt der Praxis): ohne Zahl.
+* § 33 Abs 3 Satz 2 des Gesetzes (die Lehrgangsleitung kann erfolgreich absolvierte Teile anrechnen): Ermessen, nicht gerechnet.
 * § 13 Abs 2 und 3 (Form und Protokoll der Einzelprüfung), § 15 Abs 3 und 4 (Aufzeichnungen, Grundlagen der Note).
 * § 33 Abs 4 des Gesetzes (Nachholen versäumter Praktikumszeiten, Verlängerung): kein Maß im Text.
 * Wer über das Vorliegen eines Grundes entscheidet (§ 9 Abs 3, § 20 Abs 4): Verfahren; die Entscheidung ist Eingabe.
@@ -150,8 +151,10 @@ def praktikumFruehestens (theorieBeginn praktikumsBeginn : Datum) : Wertung :=
 
     @key 20000433/p13@LTI40029164/abs1 -/
 def einzelpruefungZeitnah (abschluss pruefung : Datum) : Wertung :=
-  if !inKraft abschluss then .offen
+  if !inKraft abschluss || Datum.lt pruefung abschluss then .offen
   else if Datum.le pruefung (Datum.plusTage abschluss 28) then .ja else .offen
+
+example : einzelpruefungZeitnah ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ = .offen := by decide
 
 /-- Eine späte Einzelprüfung ist nie `nein`. -/
 theorem einzelpruefung_spaet_nicht_nein (a p : Datum) : einzelpruefungZeitnah a p ≠ .nein := by

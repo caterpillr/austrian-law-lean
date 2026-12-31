@@ -30,6 +30,11 @@ vorher `offen`, `verwirkungsRahmen` hat keinen Tag und gibt den geltenden Wortla
   Ausnahmefällen (Abs 4); bei verschenktem Vermögen oder
   nicht angetretenem Erbe höchstens 25 vH (Abs 5), bis der Wert abzüglich des Freibetrags erreicht ist, höchstens zehn Jahre.
 
+## Rechtsprechung
+
+Abfrage nach dem Gesetzestitel (VwGH, LVwG, VfGH, Justiz) am 29. 12. 2026; zu den hier modellierten Bestimmungen keine
+Entscheidung übernommen. Eine Abfrage je Paragraph fehlt.
+
 ## Nicht modelliert
 
 * Die Beschränkung „auf das für die unmittelbare Bedarfsdeckung unerlässliche Ausmaß“ (Abs 1) und der Schutz von Wohnbedarf und
@@ -123,7 +128,8 @@ structure Vermoegensaufgabe where
   sozialeHaerte : Wertung
 
 /-- Fällt die Handlung unter Abs 5? Immer nur, wenn die Notlage dadurch herbeigeführt, verstärkt oder verlängert wird. Vor Bezug
-    innerhalb der drei Jahre, genau drei Jahre davor `offen`, früher `nein`. -/
+    innerhalb der drei Jahre, genau drei Jahre davor `offen`, früher `nein`. Ein Bezugsende prüft die Funktion nicht: Nach dem
+    Ende des Bezugs wird die Notlage nicht mehr verstärkt oder verlängert (`notlageDadurch := .nein`). -/
 def erfasst (v : Vermoegensaufgabe) : Wertung :=
   v.notlageDadurch.und <|
     if Datum.le v.bezugsbeginn v.tag then .ja

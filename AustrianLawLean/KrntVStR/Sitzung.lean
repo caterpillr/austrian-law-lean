@@ -43,19 +43,20 @@ Keine.
 
 ## Befunde
 
-* Der Gemeinderat ist beim ersten Zusammentreten erst mit 24 Anwesenden beschlussfähig, weil der Bürgermeister als Mitglied
+* Der Gemeinderat ist in jeder ersten Sitzung erst mit 24 Anwesenden beschlussfähig (ohne andere Quoren des Stadtrechts), weil der Bürgermeister als Mitglied
   dazuzählt und mehr als die Hälfte der 44 übrigen Mitglieder hinzukommen muss. Bei der zweiten Sitzung genügen 23
   (`zweite_schon_bei_23`).
 * Ein Beschluss, der ohne Beschlussfähigkeit gefasst wird, hat nach dem Gesetz keine Wirkung; das Modell gibt dafür `unwirksam`
   aus und nicht `abgelehnt` (`beschluss`).
-* Der Vorlauf der Einberufung (§ 36 Abs 2) ist nach der Lesart in `vorlauf` für jede Sitzung zu prüfen.
 
 ## Annahmen
 
 * Der Bürgermeister (oder sein Stellvertreter, § 38 Abs 1) ist Mitglied des Gemeinderates. Der Vorsitz zählt zu den anwesenden
   Mitgliedern, die abstimmen (Lesart: kein Ausschluss vom Stimmrecht im Text genannt).
-* „Mehr als die Hälfte der sonstigen Mitglieder“ sind 44 von 45 Mitgliedern; die Mehrheit einer ungeraden Zahl ist die nächste
-  ganze Zahl oberhalb der Hälfte.
+* Die „sonstigen Mitglieder“ sind 44 der 45; mehr als die Hälfte davon sind mindestens 23.
+* `anwesend` zählt Befangene (§ 40) nicht mit; das ist vorab zu prüfen.
+* Abweichende Anwesenheits- und Mehrheitsquoren des Stadtrechts sind nicht gerechnet, etwa § 46 Abs 5 und § 90 Abs 3 (zwei
+  Drittel), § 68 Abs 1 (drei Viertel), §§ 18 Abs 2, 26 Abs 5, 37 Abs 1, 42 Abs 2, 91 Abs 3b und Wahlen (abgegebene Stimmen).
 * „Mindestens eine Woche“ sind 168 Stunden, „mindestens 24 Stunden“ sind 24 Stunden zwischen Zustellung und Sitzungsbeginn.
   Dazwischen entscheidet, ob die Sitzung dringend ist (Wertung, Eingabe).
 * Einfache Mehrheit der anwesenden Mitglieder: mehr als die Hälfte der Anwesenden stimmt zu (Lesart, die § 39 Abs 2 bestätigt,
@@ -68,9 +69,9 @@ Keine.
 * § 36 Abs 2 Zustellungsart (Ersatzzustellung, elektronische Übermittlung mit Zustimmung) und die Ersatzmitglieder-Einberufung.
 * § 37 (Öffentlichkeit, Ausschluss mit zwei Dritteln), § 40 (Befangenheit), § 41 bis 50 (Anträge, Fragestunde, Niederschrift).
 * § 38 Abs 2 Satz 1 (zweite Sitzung innerhalb von zwei Wochen anzuberaumen, unerledigte Tagesordnungspunkte) und Satz 3 (Hinweis in der Einberufung): nicht gerechnet, die Frist ist nicht geprüft.
-* § 36 Abs 1 und § 5 der Stadtrechte: Vorschlag der Tagesordnung und Angabe des Grundes beim Verlangen sind Eingaben, die das Modell nicht prüft (`einberufungVerlangt` prüft nur die Zahl der Verlangenden).
-* § 38 Abs 4 (Wahlen und Gelöbnis gelten wie Abs 1 und 2) – nur mit dem Hinweis, dass die Funktionen für Wahlen dieselben Zahlen haben.
-* § 39 Abs 3 Satz 1 (Beschluss unter Verletzung von Abs 1) ist durch den Ausgang `unwirksam` erfasst; die Folgen nach § 36 Abs 4 nicht.
+* § 36 Abs 1: Vorschlag der Tagesordnung und Angabe des Grundes beim Verlangen sind Eingaben, die das Modell nicht prüft (`einberufungVerlangt` prüft nur die Zahl der Verlangenden).
+* § 38 Abs 4: Abs 1 und 2 gelten auch für Wahlen und Gelöbnis; das Modell rechnet Wahlen nicht gesondert.
+* § 39 Abs 3 (Beschluss unter Verletzung von § 39 Abs 1) und die Folgen nach § 36 Abs 4 sind nicht gerechnet; `unwirksam` steht nur für die fehlende Beschlussfähigkeit (§ 38 Abs 3).
 * @nicht-modelliert 10000278/p36/abs2/satz2: Ersatzzustellung nach § 16 ZustG (Zustellart, nicht gerechnet).
 * @nicht-modelliert 10000278/p36/abs2/satz3: Übermittlung in anderer technischer Weise mit schriftlicher Zustimmung (Zustellart).
 * @nicht-modelliert 10000278/p36/abs2/satz4: mündliche oder telefonische Einberufung der Ersatzmitglieder in dringenden Fällen (Verfahren).
@@ -115,7 +116,8 @@ def beschlussfaehigErsteW (vorsitzDa : Bool) (anwesend : Nat) : Wertung :=
   pruefeZahl anwesend mitglieder
     (vorsitzDa && decide (1 ≤ anwesend) && mehrAlsHaelfteDerMitglieder (anwesend - 1) (mitglieder - 1))
 
-/-- Beschlussfähigkeit in der zweiten Sitzung nach § 38 Abs 2: mit dem Vorsitz mindestens die Hälfte der Mitglieder.
+/-- Beschlussfähigkeit in der zweiten Sitzung nach § 38 Abs 2: mit dem Vorsitz mindestens die Hälfte der Mitglieder. Setzt voraus, dass die zweite Sitzung nach § 38 Abs 2 einberufen ist: nur die unerledigten
+Punkte, innerhalb von zwei Wochen, mit Hinweis in der Einberufung; diese Bedingungen prüft die Funktion nicht.
     @key 10000278/p38/abs2/satz2 -/
 def beschlussfaehigZweiteW (vorsitzDa : Bool) (anwesend : Nat) : Wertung :=
   pruefeZahl anwesend mitglieder (vorsitzDa && mindestensHaelfte anwesend mitglieder)
@@ -144,13 +146,13 @@ def vorlauf (dringend : Wertung) (stunden : Nat) : Wertung :=
 def einberufungVorlauf (stichtag : Datum) (dringend : Wertung) (stunden : Nat) : Option Wertung :=
   seit beginn stichtag (vorlauf dringend stunden)
 
-/-- Ausgang einer Abstimmung (§ 39 Abs 1 und 2,: ohne Beschlussfähigkeit `unwirksam`, sonst die einfache Mehrheit der
+/-- Ausgang einer Abstimmung (§ 39 Abs 1 und 2): ohne Beschlussfähigkeit `unwirksam`, sonst die einfache Mehrheit der
 anwesenden Mitglieder mit Gleichstand als Ablehnung. `ja` sind die Zustimmenden, `anwesend` alle Anwesenden (auch Enthaltungen).
-Gilt nur, soweit das Stadtrecht nichts anderes bestimmt (§ 39 Abs 1 Satz 1): Zwei-Drittel-Fälle (§ 20 Abs 2, § 36 Abs 5) sind hier nicht gerechnet.
+Gilt nur, soweit das Stadtrecht nichts anderes bestimmt (§ 39 Abs 1 Satz 1): Andere Quoren (siehe Annahmen) sind hier nicht gerechnet. Mehr Anwesende als Mitglieder: `offen`.
     @key 10000278/p39/abs1 @key 10000278/p39/abs2 -/
 def beschluss (stichtag : Datum) (beschlussfaehig : Wertung) (ja anwesend : Nat) : Option Ausgang :=
   seit beginn stichtag
-    (match beschlussfaehig with
+    (if mitglieder < anwesend then .offen else match beschlussfaehig with
       | .ja =>
         match einfacheMehrheit ja anwesend with
         | .angenommen => .angenommen
@@ -178,6 +180,9 @@ example : beschluss ⟨2026, 12, 31⟩ .ja 3 4 = some .angenommen ∧ beschluss 
 /-- Beispiel: ohne Beschlussfähigkeit ist ein Beschluss unwirksam; ist sie nicht entschieden, bleibt er offen. -/
 example : beschluss ⟨2026, 12, 31⟩ .nein 40 45 = some .unwirksam ∧ beschluss ⟨2026, 12, 31⟩ .offen 40 45 = some .offen := by
   decide +kernel
+
+/-- Mehr Anwesende als Mitglieder sind unmöglich. -/
+example : beschluss ⟨2026, 12, 31⟩ .ja 40 60 = some .offen := by decide +kernel
 
 /-- Beispiel: vor dem 1. Jänner 2023 gibt es keine Antwort. -/
 example : beschluss ⟨2022, 12, 31⟩ .ja 3 4 = none ∧ beschlussfaehigErste ⟨2022, 12, 31⟩ true 24 = none := by

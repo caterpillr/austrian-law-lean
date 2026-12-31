@@ -144,34 +144,40 @@ vor dem Geltungsbeginn unterliegt einer früheren Fassung, die hier nicht gelese
 def seitEreignis {α : Type} (beginn stichtag ereignis : Datum) (x : α) : Option α :=
   if Datum.le beginn stichtag && Datum.le beginn ereignis then some x else none
 
-/-- Einberufung des neugewählten Gemeinderates „binnen vier Wochen nach der Wahl“ (§ 21 Abs 1,: rechtzeitig bis
-zum 28. Tag nach der Wahl (vorlaufend mit der Verschiebung nach `GemeindeOrdnung.Sitzungsfristen`).
+/-- Einberufung des neugewählten Gemeinderates „binnen vier Wochen nach der Wahl“ (§ 21 Abs 1 Satz 1): rechtzeitig bis
+zum 28. Tag nach der Wahl (Verschiebung des Fristendes nach `GemeindeOrdnung.Sitzungsfristen`).
     @key 10000278/p21/abs1/satz1 -/
 def einberufungNachWahl (stichtag wahl einberufung : Datum) : Option Wertung :=
   seitEreignis beginn21 stichtag wahl (binnenTagen wahl einberufung 28)
 
-/-- Zusammentritt „innerhalb von sechs Wochen nach der Wahl“ (§ 21 Abs 1,: erste Sitzung bis zum 42. Tag.
+/-- Zusammentritt „innerhalb von sechs Wochen nach der Wahl“ (§ 21 Abs 1 Satz 2): erste Sitzung bis zum 42. Tag. Lesart: Der Satz bindet die Einberufung so, dass der Gemeinderat innerhalb der sechs Wochen zusammentreten kann; die Funktion prüft den Sitzungstag.
     @key 10000278/p21/abs1/satz2 -/
 def zusammentrittNachWahl (stichtag wahl sitzung : Datum) : Option Wertung :=
   seitEreignis beginn21 stichtag wahl (binnenTagen wahl sitzung 42)
 
-/-- Nachwahl des Bürgermeisters durch den Gemeinderat „innerhalb von vier Wochen nach dem Enden des Amtes“ (§ 23 Abs 1,: bis zum 28. Tag nach dem Ende des Amtes. Gilt nur im Fall des § 22 Abs 3 (Amtsende nach Ablauf des fünften Jahres); im Fall des § 22 Abs 2 antwortet die Funktion nicht.
+/-- Nachwahl des Bürgermeisters durch den Gemeinderat „innerhalb von vier Wochen nach dem Enden des Amtes“ (§ 23 Abs 1): bis zum 28. Tag nach dem Ende des Amtes. Gilt nur im Fall des § 22 Abs 3 (`nachFuenftemJahr`: Amtsende nach Ablauf des fünften Jahres nach der Gemeinderatswahl); im Fall des § 22 Abs 2 antwortet die Funktion `none`.
     @key 10000278/p23/abs1 -/
-def nachwahlBuergermeister (stichtag endeAmt wahl : Datum) : Option Wertung :=
-  seitEreignis beginn23 stichtag endeAmt (binnenTagen endeAmt wahl 28)
+def nachwahlBuergermeister (stichtag endeAmt wahl : Datum) (nachFuenftemJahr : Bool) : Option Wertung :=
+  if nachFuenftemJahr then seitEreignis beginn23 stichtag endeAmt (binnenTagen endeAmt wahl 28) else none
 
-/-- Nachwahl von Vizebürgermeister und Stadtrat „binnen zwei Wochen“ (§ 25 Abs 8,: bis zum 14. Tag nach dem Ende
+example : nachwahlBuergermeister ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ false = none := by decide +kernel
+
+/-- Nachwahl von Vizebürgermeister und Stadtrat „binnen zwei Wochen“ (§ 25 Abs 8: bis zum 14. Tag nach dem Ende
 des Amtes.
     @key 10000278/p25/abs8/satz1 -/
 def nachwahlStadtsenat (stichtag endeAmt wahl : Datum) : Option Wertung :=
   seitEreignis beginn25 stichtag endeAmt (binnenTagen endeAmt wahl 14)
 
-/-- Auflösung des Gemeinderates vor Ablauf des Wahlabschnittes (§ 20 Abs 2,: „mindestens zwei Drittel der Stimmen
+/-- Auflösung des Gemeinderates vor Ablauf des Wahlabschnittes (§ 20 Abs 2: „mindestens zwei Drittel der Stimmen
 der in beschlußfähiger Anzahl Anwesenden“ (Lesart: zwei Drittel der anwesenden Mitglieder stimmen zu). Ohne Beschlussfähigkeit
 (`beschlussfaehig`, siehe `Sitzung`) kommt die Auflösung nicht zustande.
     @key 10000278/p20/abs2 -/
 def aufloesungW (beschlussfaehig : Wertung) (zustimmend anwesend : Nat) : Wertung :=
-  Wertung.und beschlussfaehig (pruefeZahl zustimmend anwesend (mindestensZweiDrittel zustimmend anwesend))
+  if mitglieder < anwesend then .offen
+  else Wertung.und beschlussfaehig (pruefeZahl zustimmend anwesend (mindestensZweiDrittel zustimmend anwesend))
+
+/-- Mehr Anwesende als Mitglieder sind unmöglich. -/
+example : aufloesungW .ja 40 60 = .offen := by decide +kernel
 
 /-- Auflösung mit Geltungsbeginn; davor `none`. -/
 def aufloesung (stichtag : Datum) (beschlussfaehig : Wertung) (zustimmend anwesend : Nat) : Option Wertung :=
@@ -180,6 +186,9 @@ def aufloesung (stichtag : Datum) (beschlussfaehig : Wertung) (zustimmend anwese
 /-- Die Auflösung nach § 20 Abs 2 braucht mehr als die Hälfte der Anwesenden: zwei Drittel sind mehr als die Hälfte. -/
 theorem aufloesung_ja_mehr_als_halbe (z a : Nat) (h : aufloesungW .ja z a = .ja) : 2 * z > a ∧ 0 < a := by
   unfold aufloesungW pruefeZahl mindestensZweiDrittel at h
+  by_cases h0 : mitglieder < a
+  · simp [h0] at h
+  simp only [h0, ↓reduceIte] at h
   by_cases h1 : a = 0 ∨ a < z
   · simp [h1, Wertung.und] at h
   · simp only [h1, ↓reduceIte] at h

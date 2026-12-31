@@ -37,7 +37,8 @@ Fristfunktion `zahlungRechtzeitig` nicht: Sie antwortet erst für Zustellungen a
 * **Die Gebühren steigen nur, wenn der Index um mehr als 2 % gestiegen ist, und dann gerundet auf volle 10 Cent (`angepasst`).**
   Kleine Beträge bleiben dadurch lange gleich: Ein Satz von 30 Cent bleibt bei jeder Erhöhung bis 16,66 % bei 30 Cent
   (`dreissig_cent_bleiben`). Die Verordnung darf Beträge auch neu festsetzen (§ 2 Abs 1); ob die Sätze 2026 aus dieser Regel
-  folgen, ist nicht geprüft.
+  folgen, ist nicht geprüft. Die Sätze 2026 für Rückstandsuntersuchungen in der Verordnung sind gegenüber 2025 gestiegen
+  (etwa 0,20 auf 0,30 Euro), obwohl `angepasst` bei 3,3 % nichts änderte: Sie folgen also nicht allein dieser Regel.
 * **Die Gebühr ist einen Monat nach der Zustellung des Bescheides fällig (`zahlungRechtzeitig`).** Das Ende rückt nach § 108 Abs 3 BAO
   auf den nächsten Werktag.
 * **Ein Vorschuss ist nur bei Betrieben nach § 64 Abs 4 LMSVG möglich; bei zwei offenen monatlichen Vorschreibungen darf die

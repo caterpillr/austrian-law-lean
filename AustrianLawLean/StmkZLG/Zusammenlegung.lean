@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Flurverfassung.Fassung
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Flurverfassung.Fristen
 
 -- Modultabelle: § 14 Abs 2 und 3, § 20 Abs 3, § 27 Abs 7 und 9, § 37 Abs 1 und 2 ZLG Stmk 1982 (Beschlüsse, Fristen, Abfindungsgrenze) | `stmk_beschlussfaehig_halbe_stunde`, `stmk_beschluss_nie_ja_bei_gleichstand`, `stmk_fuenf_grenze_nein`, `stmk_frist_samstag`
 
@@ -22,9 +22,8 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
   die Vorfassungen (1982, 1995, 2006) sind nicht verglichen.
 * Für § 20 und § 37 gilt die Stammfassung vom 28. Dezember 1982 (`fassung1982`); seit dem Inkrafttreten gibt es nach dem
   Abruf keine abweichende Vorfassung.
-* Die Verfahren des Frühjahrs 2020 (COVID-19-Aussetzung 22. März bis 30. April 2020) sind nicht gesondert im Stmk Gesetz
-  geregelt. Eine Frist, die diesen Zeitraum berührt, antwortet deshalb `offen` (`fruehjahr2020Beruehrt`), statt eine Antwort
-  zu geben, die die Aussetzung übergehen würde.
+* Frühjahr 2020: Berührt eine Frist die Zeit vom 22. März bis 30. April 2020 (geprüft am verschobenen Ende), rechnet der
+  Baustein `Flurverfassung.Fristen.mitCovid2020` beide Enden (ungehemmt und neu ab 1. Mai 2020); dazwischen `offen`.
 
 ## Lesarten
 
@@ -47,11 +46,13 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
   entfallen, auch eine spätere (Lesart).
 * **Zählweise der Fristen:** Der Tag der Übernahme oder der Rechtskraft zählt nicht mit. Zwei Monate sind `plusMonate`
   (Klemmregel: 31. Dezember plus zwei Monate ist 28. Februar, § 902 ABGB als Vorbild). Vier Wochen sind 28 Tage.
-* **Ende an einem Tag, der nicht Werktag ist:** Das Stmk Gesetz regelt die Verschiebung eines Fristendes nicht (im Volltext
-  kommt kein Wochenende und kein Feiertag vor). Das Modell rechnet deshalb beide Lesarten (mit § 33 Abs 2 AVG und Art 5
-  EuFrÜb, ohne Verschiebung) über `rechtzeitigMitOderOhneVerschiebung`: `ja` bis zum rechnerischen Ende, `nein` nach dem
-  verschobenen, dazwischen `offen`. Feiertage kommen aus dem Kalender des Bausteins `Grundlagen/Fristende`.
-* **Tag vor dem Ereignis:** Ein Antrag vor der Übernahme oder der Rechtskraft ist `offen` (das Ereignis ist noch nicht da).
+* **Ende an einem Tag, der nicht Werktag ist:** Das Stmk Gesetz sagt dazu nichts. Vor der Agrarbehörde gilt das AVG (§ 1
+  AgrVG 1950, `NOR40151826`), und § 51 Abs 2 ZLG weist ihr die Anträge nach § 37 zu; für die Beschwerde nach § 27 Abs 9 gilt
+  über § 17 VwGVG § 33 AVG. Das Ende rückt daher auf den nächsten Werktag (§ 33 Abs 2 AVG), gerechnet mit dem Baustein
+  `Flurverfassung.Fristen`, den auch die anderen Flurverfassungsgesetze nutzen. Für Fristen vor 2000 rechnet er nicht (`offen`).
+* **Antrag vor dem Ereignis:** Der Text nennt nur ein Ende („spätestens“, „binnen“); ein früherer Antrag ist nicht verspätet.
+* **Anwesende und Obmann:** `anwesend` zählt den Obmann mit; wie Miteigentümer zählen (§ 14 Abs 4), rechnet das Modell nicht,
+  `mitglieder` und `anwesend` sind schon so gezählt einzugeben (Annahme).
 * **§ 27 Abs 7, Bezugsgrößen:** Die Grenze „fünf v. H.“ bezieht sich auf den Wert nach lit a (`anspruchAbs6a`), die Differenz
   auf den nach Abs 6 errechneten Anspruch (`anspruchNachAbs6`), die beide Eingaben sind. Die Grenze ist eingeschlossen.
 
@@ -66,15 +67,13 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
   gesamten Altbestand« an. Die Grenze des § 27 Abs 7 wird im Modell für eine Partei gerechnet; die Gesamtbetrachtung des
   Rechtssatzes ist dafür der Hintergrund, nicht eine Modellregel.
 * Suche (Stand 31. Dezember 2026): `judikatur "ZLG Stmk 1982"` ergibt 57 VwGH-, 25 LVwG-, einen Justiz- und keinen VfGH-Treffer.
-  Gelesen sind nur die 14 Rechtssätze im Zwischenspeicher, die Normen des Modells nennen; die übrigen VwGH- und LVwG-Treffer
-  sind nicht gelesen. Die Suche nach den Fristen je Norm (§ 14 Abs 2 und 3, § 20 Abs 3, § 27 Abs 7 und 9, § 37) ist daher
-  unvollständig; das Ergebnis ist in dieser Hinsicht nicht abgeschlossen.
+  Gelesen ist nur ein Teil der Treffer; die Suche zu den modellierten Bestimmungen ist nicht abgeschlossen.
 
 ## Befunde
 
-* **Eine Frist, die an einem Samstag endet, bleibt bis zum verschobenen Ende `offen` (`stmk_frist_samstag`):** Die Übernahme am
-  15. März 2027 führt bei § 37 Abs 1 zum 15. Mai 2027, einem Samstag. Nach § 33 Abs 2 AVG rückte das Ende auf Dienstag, den
-  18. Mai 2027 (Pfingstmontag ist frei); ohne Verschiebung wäre es der 15. Mai. Vom 16. bis 17. Mai ist das Modell `offen`.
+* **Endet die Frist an einem Samstag, rückt das Ende (`stmk_frist_samstag`):** Die Übernahme am 15. März 2027 führt bei § 37
+  Abs 1 zum 15. Mai 2027, einem Samstag. Nach § 33 Abs 2 AVG ist der letzte Tag Dienstag, der 18. Mai 2027 (Pfingstmontag ist
+  frei).
 * **Der Wertausgleich entfällt mit einer Neubewertung (`wertausgleichBegehrbar`):** Wurde eine Neubewertung nach § 20 Abs 3
   vorgenommen, entfällt der Wertausgleich (§ 37 Abs 2), gleich wann (Lesart im Kopf). Ohne Wertminderung gibt es ihn nicht.
 * **Die Grenze der Abfindung ist fünf vom Hundert des Anspruchs, nicht der Grundabfindung (`fuenfVonHundert`):** Eine Partei
@@ -88,6 +87,7 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
 * § 14 Abs 1 (Einberufung auf Verlangen binnen zwei Wochen, Stattfinden binnen drei Wochen): Ordnungsfrist ohne genannte
   Rechtsfolge; nicht gerechnet.
 * § 14 Abs 2 dritter Satz (Ausschuss: Obmann und Hälfte der Mitglieder oder Ersatzmitglieder, ohne Halbstundenregel).
+* § 56 Abs 2 (Geldvergütung, Antrag binnen zwei Monaten nach der Übernahme).
 * § 14 Abs 4 bis 7 (Stimmrecht der Miteigentümer, Genehmigung von Verträgen durch die Agrarbehörde, Teilnahme der Gemeinden).
 * § 17, § 18, § 20 Abs 1, 2 und 4 (Bewertung und Bewertungsplan, Wert der Waldbestände).
 * § 21 bis § 26 (gemeinsame Maßnahmen und Anlagen, Umweltverträglichkeitsprüfung, Beiträge, Neuordnung, Sicherung).
@@ -108,6 +108,7 @@ namespace AustrianLawLean.StmkZLG.Zusammenlegung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Flurverfassung.Fassung (ausFassung)
+open AustrianLawLean.Flurverfassung.Fristen (antragRechtzeitig vierWochenRechtzeitig)
 
 /-- Zahl `JJJJMMTT` eines Datums, für die Fassungsprüfung. -/
 def zahl (d : Datum) : Nat := d.jahr * 10000 + d.monat * 100 + d.tag
@@ -117,18 +118,6 @@ def fassung2014 : Nat := 20140101
 
 /-- Stammfassung vom 28. Dezember 1982 (§ 20 und § 37). -/
 def fassung1982 : Nat := 19821228
-
-/-- Die Zeit der COVID-19-Aussetzung 22. März bis 30. April 2020 berührt den Zeitraum von `beginn` bis `ende`. -/
-def fruehjahr2020Beruehrt (beginn ende : Datum) : Bool :=
-  decide (zahl beginn ≤ 20200430 ∧ 20200322 ≤ zahl ende)
-
-/-- Frist, die mit dem rechnerischen Tag `ende` endet; `tag` ist der Tag der Handlung. Vor dem Ereignis (`beginn`) und in der
-COVID-Zeit ist das Ergebnis `offen`. Sonst entscheidet `rechtzeitigMitOderOhneVerschiebung`: `ja` bis zum rechnerischen Ende,
-`nein` nach dem verschobenen (Feiertage aus dem Kalender des Bausteins), dazwischen `offen` (Lesart im Dateikopf). -/
-def fristWahrung (beginn ende tag : Datum) : Wertung :=
-  if fruehjahr2020Beruehrt beginn ende then .offen
-  else if Datum.lt tag beginn then .offen
-  else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-! ## § 14: Vollversammlung und Beschluss -/
 
@@ -155,122 +144,132 @@ def beschlussAngenommen (stichtag : Datum) (ja nein enthaltung : Nat) : Wertung 
 /-! ## § 20 Abs 3 und § 37: Fristen von zwei Monaten nach der Übernahme -/
 
 /-- § 20 Abs 3 Satz 2: Anträge der Parteien auf Neubewertung sind spätestens zwei Monate nach der Übernahme der
-Grundabfindungen zu stellen. Die Frist läuft bis zum Tag gleicher Zahl zwei Monate später (`plusMonate`, Klemmregel).
-`uebernahme` ist die Übernahme, einschließlich der vorläufigen (VwGH 2002/07/0101). -/
+Grundabfindungen zu stellen (Ende nach § 33 Abs 2 AVG). `uebernahme` ist die Übernahme, einschließlich der vorläufigen
+(VwGH 2002/07/0101). -/
 def neubewertungsantragRechtzeitig (uebernahme tag : Datum) : Wertung :=
-  ausFassung fassung1982 (zahl tag) (fristWahrung uebernahme (Datum.plusMonate uebernahme 2) tag)
+  ausFassung fassung1982 (zahl tag) ((antragRechtzeitig uebernahme tag).getD .offen)
 
 /-- § 37 Abs 1 und 2: Der neue Eigentümer kann binnen zwei Monaten nach der Übernahme einen nachträglichen Wertausgleich
-begehren. Dieser entfällt, wenn eine Neubewertung (§ 20 Abs 3) vorgenommen wird (Abs 2). Lesart: „vorgenommen“ heißt
-vor dem Begehren; das ist `neubewertung`, eine Tatsache ohne Voreinstellung. -/
+begehren. Dieser entfällt, wenn eine Neubewertung (§ 20 Abs 3) vorgenommen wird (Abs 2). Lesart: Der Satz nennt keinen
+Zeitpunkt, `neubewertung` erfasst jede Neubewertung, auch eine spätere. -/
 def wertausgleichBegehrbar (uebernahme tag : Datum) (wertminderung neubewertung : Bool) : Wertung :=
   ausFassung fassung1982 (zahl tag)
     (if !wertminderung then .nein
      else if neubewertung then .nein
-     else fristWahrung uebernahme (Datum.plusMonate uebernahme 2) tag)
+     else (antragRechtzeitig uebernahme tag).getD .offen)
 
 /-! ## § 27: Grenze der Abfindung und Schadenbeschwerde -/
 
 /-- § 27 Abs 7 erster Satz: Der Unterschied zwischen dem nach Abs 6 errechneten Abfindungsanspruch und dem Wert der
 Grundabfindung darf nicht mehr als fünf v. H. des Wertes des gemäß Abs 6 lit a ermittelten Abfindungsanspruches betragen
-(`100 * Differenz ≤ 5 * anspruchAbs6a`, die Grenze ist eingeschlossen). Die Eingaben haben dieselbe Einheit (etwa Cent). -/
+(`100 * Differenz ≤ 5 * anspruchAbs6a`, die Grenze ist eingeschlossen). Die Eingaben haben dieselbe Einheit (etwa Cent).
+Da Abs 6 lit b den Wert nach lit a nur verringert, ist ein Anspruch nach Abs 6 über dem nach lit a eine unmögliche Eingabe
+(`offen`). -/
 def fuenfVonHundert (stichtag : Datum) (anspruchNachAbs6 anspruchAbs6a grundabfindung : Nat) : Wertung :=
   let diff := if anspruchNachAbs6 ≤ grundabfindung then grundabfindung - anspruchNachAbs6 else anspruchNachAbs6 - grundabfindung
-  ausFassung fassung2014 (zahl stichtag) (if decide (100 * diff ≤ 5 * anspruchAbs6a) then .ja else .nein)
+  ausFassung fassung2014 (zahl stichtag)
+    (if anspruchAbs6a < anspruchNachAbs6 then .offen else if decide (100 * diff ≤ 5 * anspruchAbs6a) then .ja else .nein)
 
 /-- § 27 Abs 9: War die Abfindung gesetzwidrig, kann die Partei den Schaden innerhalb von vier Wochen ab Eintritt der
 Rechtskraft des Zusammenlegungsplanes mit Beschwerde an das Landesverwaltungsgericht begehren. Lesart: der Tag der
-Rechtskraft zählt nicht mit (28 Tage). Ist die Gesetzwidrigkeit `nein`, ist das `nein`; `offen` bleibt `offen`, `und`. -/
+Rechtskraft zählt nicht mit (28 Tage, Ende nach § 33 Abs 2 AVG); die Fassung richtet sich nach dem Tag der Rechtskraft. Ist die Gesetzwidrigkeit `nein`, ist das `nein`; `offen` bleibt `offen`, `und`. -/
 def schadenBeschwerdeRechtzeitig (rechtskraft tag : Datum) (gesetzwidrig : Wertung) : Wertung :=
-  ausFassung fassung2014 (zahl tag)
-    (Wertung.und gesetzwidrig (fristWahrung rechtskraft (Datum.plusTage rechtskraft 28) tag))
+  ausFassung fassung2014 (zahl rechtskraft) (Wertung.und gesetzwidrig (vierWochenRechtzeitig rechtskraft tag))
 
 /-! ## Beispiele und Sätze -/
 
 /-- § 14 Abs 2: neun Mitglieder, fünf Anwesende und der Obmann genügen, vier nicht. -/
-theorem stmk_beschlussfaehig_fuenf : beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 5 true false false = .ja := by decide
+theorem stmk_beschlussfaehig_fuenf : beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 5 true false false = .ja := by decide +kernel
 
-theorem stmk_beschlussfaehig_vier : beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 4 true false false = .nein := by decide
+theorem stmk_beschlussfaehig_vier : beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 4 true false false = .nein := by decide +kernel
 
 /-- § 14 Abs 2, zweiter Satz: nach der halben Stunde mit Hinweis genügt der Obmann allein. -/
 theorem stmk_beschlussfaehig_halbe_stunde :
-    beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 1 true true true = .ja := by decide
+    beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 1 true true true = .ja := by decide +kernel
 
 /-- § 14 Abs 2, zweiter Satz ohne Obmann: auch nach der halben Stunde ist das `nein` (Lesart). -/
 theorem stmk_beschlussfaehig_ohne_obmann :
-    beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 5 false true true = .nein := by decide
+    beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 5 false true true = .nein := by decide +kernel
 
 /-- Mehr Anwesende als Mitglieder ist unmöglich: `offen`. -/
 theorem stmk_beschlussfaehig_unmoeglich :
-    beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 20 true false false = .offen := by decide
+    beschlussfaehigJetzt ⟨2027, 1, 5⟩ 9 20 true false false = .offen := by decide +kernel
 
 /-- § 14 Abs 3: drei Ja gegen zwei Nein ist angenommen; zwei gegen zwei ist abgelehnt (Gleichstand). -/
-theorem stmk_beschluss_beispiel : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 0 = .ja := by decide
+theorem stmk_beschluss_beispiel : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 0 = .ja := by decide +kernel
 
-theorem stmk_beschluss_gleich : beschlussAngenommen ⟨2027, 1, 5⟩ 2 2 0 = .nein := by decide
+theorem stmk_beschluss_gleich : beschlussAngenommen ⟨2027, 1, 5⟩ 2 2 0 = .nein := by decide +kernel
 
 /-- Lesart der Enthaltung: drei Ja, zwei Nein und eine Enthaltung sind abgelehnt; ohne die Enthaltung wäre es angenommen. -/
-theorem stmk_beschluss_enthaltung : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 1 = .nein := by decide
+theorem stmk_beschluss_enthaltung : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 1 = .nein := by decide +kernel
 
-theorem stmk_beschluss_enthaltung_ohne : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 0 = .ja := by decide
+theorem stmk_beschluss_enthaltung_ohne : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 0 = .ja := by decide +kernel
 
 /-- Vor dem 1. Jänner 2014 ist jede Aussage zu § 14 `offen` (Geltungsbeginn). -/
-theorem stmk_beschluss_vor_2014 : beschlussAngenommen ⟨2013, 12, 31⟩ 3 0 0 = .offen := by decide
+theorem stmk_beschluss_vor_2014 : beschlussAngenommen ⟨2013, 12, 31⟩ 3 0 0 = .offen := by decide +kernel
 
 /-- Allgemein: bei Gleichstand ist ein Antrag nie angenommen, für jede Zahl von Ja- und Nein-Stimmen und jede Zahl von
 Enthaltungen (am 5. Jänner 2027). -/
 theorem stmk_beschluss_nie_ja_bei_gleichstand (n e : Nat) : beschlussAngenommen ⟨2027, 1, 5⟩ n n e ≠ .ja := by
-  have hk : AustrianLawLean.Flurverfassung.Fassung.fassungGilt fassung2014 (zahl ⟨2027, 1, 5⟩) = true := by decide
+  have hk : AustrianLawLean.Flurverfassung.Fassung.fassungGilt fassung2014 (zahl ⟨2027, 1, 5⟩) = true := by decide +kernel
   have hn : ¬ (n + e < n) := by omega
   simp [beschlussAngenommen, ausFassung, hk, hn]
 
 /-- Zwei Monate nach der Übernahme am 4. Jänner 2027 (Montag) enden am 4. März 2027: am Tag selbst gewahrt. -/
 theorem stmk_neubewertung_beispiel :
-    neubewertungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = .ja := by decide
+    neubewertungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = .ja := by decide +kernel
 
 /-- Acht Tage nach dem Ende am 4. März 2027 ist die Frist versäumt: `nein`. -/
 theorem stmk_neubewertung_versaeumt :
-    neubewertungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 12⟩ = .nein := by decide
+    neubewertungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 12⟩ = .nein := by decide +kernel
 
-/-- Frist am Samstag: Die Übernahme am 15. März 2027 führt zum 15. Mai 2027 (Samstag). Der 16. Mai ist `offen`. -/
-theorem stmk_frist_samstag : wertausgleichBegehrbar ⟨2027, 3, 15⟩ ⟨2027, 5, 16⟩ true false = .offen := by decide
+/-- Frist am Samstag: Die Übernahme am 15. März 2027 führt zum 15. Mai 2027 (Samstag), verschoben auf den 18. Mai. -/
+theorem stmk_frist_samstag : wertausgleichBegehrbar ⟨2027, 3, 15⟩ ⟨2027, 5, 18⟩ true false = .ja ∧
+    wertausgleichBegehrbar ⟨2027, 3, 15⟩ ⟨2027, 5, 19⟩ true false = .nein := by decide +kernel
 
-/-- Eine Neubewertung vor dem Begehren nimmt den Wertausgleich: `nein`, auch innerhalb der Frist. -/
+example : neubewertungsantragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = .nein := by decide +kernel
+example : schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ .ja = .ja ∧
+    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ .ja = .nein := by decide +kernel
+/-- Rechtskraft vor 2014: Vorfassung, `offen`. -/
+example : schadenBeschwerdeRechtzeitig ⟨2013, 12, 20⟩ ⟨2014, 1, 7⟩ .ja = .offen := by decide +kernel
+
+/-- Eine Neubewertung nimmt den Wertausgleich: `nein`, auch innerhalb der Frist. -/
 theorem stmk_wertausgleich_neubewertung :
-    wertausgleichBegehrbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ true true = .nein := by decide
+    wertausgleichBegehrbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ true true = .nein := by decide +kernel
 
 theorem stmk_wertausgleich_frist_ja :
-    wertausgleichBegehrbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ true false = .ja := by decide
+    wertausgleichBegehrbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ true false = .ja := by decide +kernel
 
 /-- Ohne dauernde Wertminderung gibt es keinen Ausgleich, auch innerhalb der Frist. -/
 theorem stmk_wertausgleich_ohne_minderung :
-    wertausgleichBegehrbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ false false = .nein := by decide
+    wertausgleichBegehrbar ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ false false = .nein := by decide +kernel
 
 /-- § 27 Abs 7: genau fünf vom Hundert (500 bei 10 000) ist erlaubt, 501 nicht. -/
 theorem stmk_fuenf_grenze_ja :
-    fuenfVonHundert ⟨2027, 1, 5⟩ 10000 10000 10500 = .ja := by decide
+    fuenfVonHundert ⟨2027, 1, 5⟩ 10000 10000 10500 = .ja := by decide +kernel
 
 theorem stmk_fuenf_grenze_nein :
-    fuenfVonHundert ⟨2027, 1, 5⟩ 10000 10000 10501 = .nein := by decide
+    fuenfVonHundert ⟨2027, 1, 5⟩ 10000 10000 10501 = .nein := by decide +kernel
 
-/-- Die Grenze hängt am Anspruch nach lit a: bei 8 000 sind nur 400 zulässig, bei 20 000 sind es 1 000. -/
-theorem stmk_fuenf_bezug : fuenfVonHundert ⟨2027, 1, 5⟩ 10000 8000 10500 = .nein := by decide
+/-- Die Grenze hängt am Anspruch nach lit a: bei 8 000 sind nur 400 zulässig, bei 20 000 sind es 1 000; ein Anspruch nach Abs 6 über lit a ist `offen`. -/
+theorem stmk_fuenf_bezug : fuenfVonHundert ⟨2027, 1, 5⟩ 8000 8000 8401 = .nein := by decide +kernel
 
-theorem stmk_fuenf_bezug_gross : fuenfVonHundert ⟨2027, 1, 5⟩ 10000 20000 10500 = .ja := by decide
+theorem stmk_fuenf_bezug_gross : fuenfVonHundert ⟨2027, 1, 5⟩ 10000 20000 10500 = .ja ∧
+    fuenfVonHundert ⟨2027, 1, 5⟩ 10000 8000 10500 = .offen := by decide +kernel
 
 /-- § 27 Abs 9: ohne gesetzwidrige Abfindung gibt es die Beschwerde nicht (`nein`). Mit ihr läuft die Frist 28 Tage ab dem
-Tag der Rechtskraft; am 1. Februar 2027 endet sie, danach ist sie (ohne Verschiebung) `nein`. -/
+Tag der Rechtskraft; am 1. Februar 2027 endet sie. -/
 theorem stmk_schaden_nicht_gesetzwidrig :
-    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 20⟩ .nein = .nein := by decide
+    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 20⟩ .nein = .nein := by decide +kernel
 
 theorem stmk_schaden_frist_ja :
-    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 20⟩ .ja = .ja := by decide
+    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 20⟩ .ja = .ja := by decide +kernel
 
 theorem stmk_schaden_versaeumt :
-    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 12⟩ .ja = .nein := by decide
+    schadenBeschwerdeRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 12⟩ .ja = .nein := by decide +kernel
 
-/-- Die COVID-19-Aussetzung (22. März bis 30. April 2020) macht jede Frist, die sie berührt, `offen`. -/
+/-- Berührt eine Frist die COVID-19-Aussetzung 2020, ist der Tag nach dem ungehemmten Ende `offen`. -/
 theorem stmk_frist_fruehjahr_2020 :
-    neubewertungsantragRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 5, 2⟩ = .offen := by decide
+    neubewertungsantragRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 6, 2⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.StmkZLG.Zusammenlegung

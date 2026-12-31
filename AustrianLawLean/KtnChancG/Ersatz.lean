@@ -42,6 +42,11 @@ keine Frist, die in diese Zeit fällt.
 * **Kinder, Enkel und Großeltern zahlen aus gesetzlichem Unterhalt nichts** (Abs 3a lit d Z 1), Eltern nichts für die Zeit nach der
   Volljährigkeit (Z 2).
 
+## Rechtsprechung
+
+Abfrage nach dem Gesetzestitel (VwGH, LVwG, VfGH, Justiz) am 29. 12. 2026; zu den hier modellierten Bestimmungen keine
+Entscheidung übernommen. Eine Abfrage je Paragraph fehlt.
+
 ## Nicht modelliert
 
 * Die Kostenersatzansprüche, die nicht gesetzlicher Unterhalt sind, gegen „sonstige Personen“ (Abs 3): Umfang aus der jeweiligen
@@ -112,10 +117,12 @@ def ersatzBezieher (leistungSeit : Datum) (b : Bezug) (a : Anlass) (kosten36 hin
   else some (if erfasst b && anlassTraegt a then min kosten36 hinreichend else 0)
 
 /-- **§ 19 Abs 2 Satz 2:** Die Erben haften nur bis zum Wert des innerhalb der Frist erworbenen Vermögens und nur bis zur Höhe des
-    Nachlasses. `none`, wenn der Anspruch auf erst nachträglich Bekanntem beruht (lit c, d) und das Erworbene weniger wäre.
+    Nachlasses. Stationäre und teilstationäre Leistungen nach §§ 13, 13a sind vom Ersatz nach Abs 1 und 2 ausgenommen
+    (Abs 2a, `stationaer`): dann 0. `none`, wenn der Anspruch auf erst nachträglich Bekanntem beruht (lit c, d) und das Erworbene weniger wäre.
     @key 20000218/p19/abs2 -/
-def ersatzErben (nachtraeglichBekannt : Bool) (kosten erworben nachlass : Nat) : Option Nat :=
-  if nachtraeglichBekannt && decide (erworben < min kosten nachlass) then none
+def ersatzErben (stationaer nachtraeglichBekannt : Bool) (kosten erworben nachlass : Nat) : Option Nat :=
+  if stationaer then some 0
+  else if nachtraeglichBekannt && decide (erworben < min kosten nachlass) then none
   else some (min kosten (min erworben nachlass))
 
 /-- Wer ist nach Abs 3 aus gesetzlichem Unterhalt ersatzpflichtig? -/
@@ -207,15 +214,16 @@ inductive Anspruch where
   deriving DecidableEq, Repr
 
 /-- **§ 19a Abs 1:** Rechnerisch letzter Tag, an dem der Anspruch gestellt werden kann: 31. Dezember drei Jahre nach dem Jahr der
-    Leistung nach § 8; bei Schenkung oder Übertragung drei Jahre nach ihr (`schenkung`). `none` für lit d: § 19a nennt keine Frist;
+    Leistung nach § 8; für den Geschenknehmer bei Schenkung oder Übertragung drei Jahre nach ihr (`schenkung`; bei den
+    anderen Ansprüchen unbeachtlich). `none` für lit d: § 19a nennt keine Frist;
     `none` auch für Leistungsjahre vor 2023 und Schenkungen vor dem 1. 5. 2020 (nicht geprüft, Frühjahr 2020).
     @key 20000218/p19a/abs1 -/
 def fristEnde (a : Anspruch) (leistungsjahr : Nat) (schenkung : Option Datum) : Option Datum :=
   if leistungsjahr < 2023 then none
   else match a, schenkung with
     | .litd, _ => none
-    | _, some s => if Datum.lt s ⟨2020, 5, 1⟩ then none else some (Datum.plusJahre s 3)
-    | _, none => some ⟨leistungsjahr + 3, 12, 31⟩
+    | .geschenknehmer, some s => if Datum.lt s ⟨2020, 5, 1⟩ then none else some (Datum.plusJahre s 3)
+    | _, _ => some ⟨leistungsjahr + 3, 12, 31⟩
 
 /-- Kann der Anspruch am Tag `gestellt` noch gestellt werden? `none` für lit d. Fällt das rechnerische Ende auf einen freien Tag,
     ist bis zum nächsten Werktag `offen`. -/
@@ -240,8 +248,11 @@ def nothilfeHoehe (kosten traegerKosten : Nat) : Nat := min kosten traegerKosten
 /-! ## Sätze -/
 
 /-- Die Erben haften nie über den Nachlass hinaus. -/
-theorem erben_hoechstens_nachlass (b : Bool) (k e n x : Nat) (h : ersatzErben b k e n = some x) : x ≤ n ∧ x ≤ e := by
+theorem erben_hoechstens_nachlass (s b : Bool) (k e n x : Nat) (h : ersatzErben s b k e n = some x) : x ≤ n ∧ x ≤ e := by
   unfold ersatzErben at h
+  cases s
+  case true => simp at h; omega
+  simp only [Bool.false_eq_true, ↓reduceIte] at h
   split at h
   · cases h
   · injection h; omega
@@ -255,7 +266,7 @@ theorem erwerb_eigen_kein_ersatz (l ende erw : Datum) (b : Bezug) (k h : Nat) (h
 theorem litd_keine_frist (j : Nat) (s : Option Datum) : fristEnde .litd j s = none := by
   unfold fristEnde; split <;> cases s <;> rfl
 
-/-- Stationäre Leistungen sind vom Ersatz ausgenommen (Abs 2a). -/
+/-- Für stationäre Leistungen gibt es keinen Ersatz nach § 19 Abs 1 (Abs 2a; die Ansprüche nach Abs 3 und 7 bleiben). -/
 theorem stationaer_kein_ersatz (l : Datum) (a : Anlass) (k h : Nat) (hl : Datum.lt l fassung19 = false) :
     ersatzBezieher l .stationaer a k h = some 0 := by
   simp [ersatzBezieher, hl, erfasst]
@@ -269,9 +280,10 @@ example : ersatzBezieher ⟨2023, 4, 30⟩ .dauerleistung .vermoegenBekannt 1 1 
 /-- Ende der Leistung 31. 8. 2027: Erwerb am 31. 8. 2030 zählt, am 1. 9. 2030 nicht. -/
 example : anlassTraegt (.vermoegenErlangt false ⟨2027, 8, 31⟩ ⟨2030, 8, 31⟩) = true := by decide
 example : anlassTraegt (.vermoegenErlangt false ⟨2027, 8, 31⟩ ⟨2030, 9, 1⟩) = false := by decide
-example : ersatzErben false 900000 500000 300000 = some 300000 := by decide
-example : ersatzErben false 100000 500000 300000 = some 100000 := by decide
-example : ersatzErben true 900000 0 300000 = none := by decide
+example : ersatzErben false false 900000 500000 300000 = some 300000 := by decide
+example : ersatzErben false false 100000 500000 300000 = some 100000 := by decide
+example : ersatzErben false true 900000 0 300000 = none := by decide
+example : ersatzErben true false 900000 500000 300000 = some 0 := by decide
 
 example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, false⟩ = .ja := by decide
 example : unterhaltsErsatz ⟨.kindEnkelOderGrosselternteil, .nein, .nein, false, false⟩ = .nein := by decide
@@ -306,6 +318,7 @@ example : rechtzeitigGestellt .litb 2027 none ⟨2030, 12, 31⟩ = some .ja := b
 example : rechtzeitigGestellt .litb 2027 none ⟨2031, 1, 1⟩ = some .nein := by decide +kernel
 example : rechtzeitigGestellt .litd 2027 none ⟨2040, 1, 1⟩ = none := by decide
 example : fristEnde .litb 2022 none = none := by decide
+example : fristEnde .dritte 2027 (some ⟨2024, 1, 1⟩) = some ⟨2030, 12, 31⟩ := by decide
 example : fristEnde .geschenknehmer 2023 (some ⟨2020, 4, 30⟩) = none := by decide
 /-- Schenkung am 4. 5. 2027: die Frist endet drei Jahre danach (Samstag, 4. 5. 2030): bis Montag offen. -/
 example : rechtzeitigGestellt .geschenknehmer 2027 (some ⟨2027, 5, 4⟩) ⟨2030, 5, 6⟩ = some .offen := by decide +kernel

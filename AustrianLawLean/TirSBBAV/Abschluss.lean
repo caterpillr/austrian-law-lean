@@ -113,15 +113,19 @@ def klausurStunden : Nat := 5
 
     @key 20000433/p22@LTI40052313/abs5, 20000433/p23@LTI40052314/abs5 -/
 def ersteWiederholungRechtzeitig (muendlich wiederholung : Datum) : Wertung :=
-  if !inKraft muendlich then .offen
+  if !inKraft muendlich || Datum.lt wiederholung muendlich then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage muendlich 56) wiederholung
+
+example : ersteWiederholungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ = .offen := by decide
 
 /-- Zweite Wiederholung „innerhalb von vier Wochen nach der ersten Wiederholungsprüfung“.
 
     @key 20000433/p22@LTI40052313/abs5, 20000433/p23@LTI40052314/abs5 -/
 def zweiteWiederholungRechtzeitig (erste zweite : Datum) : Wertung :=
-  if !inKraft erste then .offen
+  if !inKraft erste || Datum.lt zweite erste then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage erste 28) zweite
+
+example : zweiteWiederholungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ = .offen := by decide
 
 /-- Die schriftliche Diplomprüfung ist „frühestens sechs Wochen“ vor dem Ende der Ausbildung abzulegen.
 
@@ -265,8 +269,10 @@ theorem abschnitt29_nach_wiederholung_nicht_entschieden :
 
     @key 20000433/p31@LTI40042690/abs4 -/
 def zeugnisRechtzeitig (abschluss uebergabe : Datum) : Wertung :=
-  if !inKraft abschluss then .offen
+  if !inKraft abschluss || Datum.lt uebergabe abschluss then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage abschluss 14) uebergabe
+
+example : zeugnisRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ = .offen := by decide
 
 /-- Ein Zeugnis gibt es nur über eine erfolgreich abgelegte Prüfung (§ 31 Abs 1).
 

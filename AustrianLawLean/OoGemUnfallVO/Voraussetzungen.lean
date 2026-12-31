@@ -65,8 +65,8 @@ Keine. Abfrage der Rechtssätze des VwGH zur Norm ‚Oö. Gemeinde-Unfallfürsor
 * Die Verordnung der Landesregierung über die Abfindung steht im RIS weiter als geltend, das Gesetz verweist seit
   1. Oktober 2009 aber nicht mehr auf sie: Die Verordnungsermächtigung (früher Abs 3) ist entfallen, und die
   Absätze 1 und 2, die die Verordnung nennt, regeln heute die Neufestsetzung der Rente
-  (`massstab_wechsel`).
-* Ein Zuwachs von genau 10 Prozentpunkten war nach den früheren Fassungen nicht wesentlich („mehr als 10 v.H.“), nach
+  (`LOO40004726`, `LOO40009783`).
+* Ein Zuwachs von genau 10 Prozentpunkten (Lesart) durch mehr als drei Monate war nach den früheren Fassungen nicht wesentlich („mehr als 10 v.H.“), nach
   der geltenden ist er es („mindestens 10%“) (`genau_zehn_punkte`).
 
 ## Nicht modelliert
@@ -82,7 +82,7 @@ Keine. Abfrage der Rechtssätze des VwGH zur Norm ‚Oö. Gemeinde-Unfallfürsor
 @nicht-modelliert 10000089/p29/abs2: Zeitabstand weiterer Neufestsetzungen, keine Abfindung.
 -/
 
--- Modultabelle: § 29 Abs 3 bis 6 Oö. Gemeinde-Unfallfürsorgegesetz und die früheren Fassungen: Voraussetzungen, Maßstab und Wirkung der Abfindung | `massstab_wechsel`, `genau_zehn_punkte`, `abfindbar_monoton`
+-- Modultabelle: § 29 Abs 3 bis 6 Oö. Gemeinde-Unfallfürsorgegesetz und die früheren Fassungen: Voraussetzungen, Maßstab und Wirkung der Abfindung | `genau_zehn_punkte`, `abfindbar_monoton`
 
 namespace AustrianLawLean.OoGemUnfallVO
 

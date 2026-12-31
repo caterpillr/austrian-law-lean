@@ -15,13 +15,16 @@ namespace AustrianLawLean.Fragen.ElektrizitaetLaender
 
 open AustrianLawLean.Elektrizitaet AustrianLawLean.SbgLEG AustrianLawLean.VbgEWG
 
-/-- Kann in Salzburg einem Netzbetreiber mit 20 000 Kunden, der einem anderen Netzbetreiber den Netzzugang verweigert,
-eine Strafe über 30 000 Euro drohen?
-Nein: Ohne Großnetz beträgt die Höchststrafe 30 000 Euro (§ 73 Abs 1 Z 6 und Abs 2). -/
+/-- Kann in Salzburg nach dem Elektrizitätsgesetz einem Netzbetreiber mit 20 000 Kunden, der einem anderen Netzbetreiber den
+Netzzugang verweigert, eine Strafe über 30 000 Euro drohen?
+Nein: Ohne Großnetz beträgt die Höchststrafe nach diesem Gesetz 30 000 Euro; eine strengere Strafe nach einer anderen
+Vorschrift ginge vor (§ 73 Abs 1 Z 6 und Abs 2). -/
 theorem frage_sbg_netzzugang_klein : rahmen .z6 20000 = ⟨0, euro 30000⟩ := by decide
 
-/-- Muss in Salzburg ein Netzbetreiber mit mindestens 100 000 Kunden, der den Netzzugang verweigert, mindestens 50 000 Euro zahlen?
-Ja: Bei Großnetzen liegt der Rahmen bei 50 000 bis 100 000 Euro (§ 73 Abs 1 Z 6, Abs 3 Satz 3). Eine Milderung nach VStG § 20 ist nicht berücksichtigt. -/
+/-- Beginnt in Salzburg der Strafrahmen bei 50 000 Euro, wenn ein Netzbetreiber mit mindestens 100 000 Kunden den Netzzugang
+verweigert?
+Ja: Bei Großnetzen liegt der Rahmen bei 50 000 bis 100 000 Euro; das Verwaltungsstrafgesetz erlaubt in besonderen Fällen
+eine Milderung darunter (§ 73 Abs 1 Z 6, Abs 3 Satz 3). -/
 theorem frage_sbg_netzzugang_gross : rahmen .z6 100000 = ⟨euro 50000, euro 100000⟩ := by decide
 
 /-- Gibt es in Salzburg für einen Netzbetreiber mit 20 000 Kunden, der den Netzzugang verweigert, eine Mindeststrafe?

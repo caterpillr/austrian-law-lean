@@ -146,7 +146,7 @@ def einberufungVerlangt (stichtag : Datum) (verlangende mitglieder : Nat) : Opti
 def einladungRechtzeitig (stichtag : Datum) (sitzung zustellung : Datum) : Option Wertung :=
   seit beginn4 stichtag (vorDemTagRueckwaerts sitzung zustellung 8)
 
-/-- Beispiel: 10 aktive Mitglieder, 2 Verlangende genügen nicht (ein Viertel von 10 ist 2,5); 3 genügen. -/
+/-- Beispiel: 10 Mitglieder des Beirats, 2 Verlangende genügen nicht (ein Viertel von 10 ist 2,5); 3 genügen. -/
 example : einberufungVerlangt ⟨2026, 12, 31⟩ 3 10 = some .ja ∧ einberufungVerlangt ⟨2026, 12, 31⟩ 2 10 = some .nein := by
   decide +kernel
 

@@ -48,7 +48,7 @@ Abs 6 und 7 keine Bezugseinheit: `offen`.
 
 Die Trichinenuntersuchung in der Summe je Schlachtung (§ 1 Abs 1 lit c, Abs 2 lit b: die Bezugseinheit ist nicht genannt; die
 Sätze stehen in `Posten`), Laborkosten und Kilometer nach § 2 Abs 3 und 4, § 4 Abs 3 und 4 (nochmalige Untersuchung, zwei
-Tierärzte), die zusätzliche Gebühr für den Zeitaufwand nach § 2 Abs 3 und § 7 (Inkrafttreten).
+Tierärzte), § 4 Abs 1 und 2, § 6 Abs 2 und 3 (kürzester Weg, einmal je Tag), die zusätzliche Gebühr für den Zeitaufwand nach § 2 Abs 3 und § 7 (Inkrafttreten).
 
 -/
 
@@ -237,11 +237,12 @@ structure Schlachtung where
   hausschlachtungNurFleisch : Bool
 
 /-- Basisgebühr je Schlachtung plus Gebühr je Tier (§ 1 Abs 1 lit a und b, Abs 2), ohne Trichinenuntersuchung. Bei verschiedenen
-Organen (§ 1 Abs 4) ist die Aufteilung nicht klar: `offen`. Die Hausschlachtung (§ 4 Abs 5) halbiert. -/
+Organen (§ 1 Abs 4) ist die Aufteilung nicht klar: `offen`. Bei Wildhuftieren (§ 1 Abs 1 lit d, Fleischuntersuchung, keine
+Schlachtung) sagt der Text nicht, ob die Basisgebühr anfällt: `offen`. Die Hausschlachtung (§ 4 Abs 5) halbiert. -/
 def schlachtungGebuehr (stichtag : Datum) (bundesTarif : Bool) (s : Schlachtung) : Ergebnis :=
   match jeTier stichtag bundesTarif s.tier s.jeStunde with
   | .betrag t =>
-      if s.anzahl = 0 || !s.gleichesOrgan then .offen
+      if s.anzahl = 0 || !s.gleichesOrgan || s.tier = .rehGamsMuffelDam || s.tier = .schwarzRotwild then .offen
       else
         let summe := gebuehr .basis + s.anzahl * t
         if !s.hausschlachtungNurFleisch then .betrag summe
@@ -336,6 +337,8 @@ example : schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.schwein, 1, 1, true, tru
     ∧ schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.schwein, 1, 25, true, true⟩ = .offen := by decide
 
 /-- Reh in der großen Schlachtstätte 6,70 statt 4,74 Euro. -/
+example : schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.rehGamsMuffelDam, 1, 1, true, false⟩ = .offen := by decide
+
 example : jeTier ⟨2026, 3, 1⟩ false .rehGamsMuffelDam 19 = .betrag 474
     ∧ jeTier ⟨2026, 3, 1⟩ false .rehGamsMuffelDam 20 = .betrag 670 := by decide
 
