@@ -27,8 +27,8 @@ theorem frage_kh_krnt_anmeldung_frist :
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ .offen = .ja := by decide +kernel
 
 /-- **Frage:** Ihr Schaden in Kärnten war am 1. Jänner 2026. Können Sie die Entschädigung am 27. Februar 2026 noch anmelden? **Antwort:**
-Nur, wenn Sie nicht in der Lage waren, Ihren Anspruch anzumelden (K-KHG § 8 Abs 5). Wenn Sie dazu in der Lage waren,
-nein. -/
+Nein, die acht Wochen sind vorbei. Anders ist es nur, wenn Sie nicht in der Lage waren, Ihren Anspruch anzumelden
+(K-KHG § 8 Abs 5). -/
 theorem frage_kh_krnt_anmeldung_nach_frist :
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .ja = .ja ∧
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .nein = .nein := by decide +kernel
@@ -44,9 +44,9 @@ theorem frage_kh_krnt_strafe_2020 :
 theorem frage_kh_krnt_auflage_41 :
     KtnKHG.Notfallplaene.auflageReicht ⟨2026, 1, 1⟩ ⟨2026, 2, 10⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Ist der Landes-Katastrophenhilfebeirat in Salzburg beschlussfähig, bei einer ordentlichen Sitzung von 14
-stimmberechtigten Mitgliedern nur sechs anwesend sind und die Einladung ordnungsgemäß war? **Antwort:** Nach dem ersten Satz nein: Es müssen mindestens die Hälfte, also sieben Mitglieder, da
-sein (§ 3 Abs 4 der Geschäftsordnung). Nach 30 Minuten kann die Sitzung trotzdem stattfinden, wenn die Mehrheit der Anwesenden auf Antrag des
+/-- **Frage:** Ist der Landes-Katastrophenhilfebeirat in Salzburg beschlussfähig, wenn bei einer ordentlichen Sitzung von 14
+stimmberechtigten Mitgliedern nur sechs anwesend sind und die Einladung ordnungsgemäß war? **Antwort:** Nein, zunächst nicht: Es muss
+mindestens die Hälfte da sein, also sieben Mitglieder (§ 3 Abs 4 der Geschäftsordnung). Nach 30 Minuten kann die Sitzung trotzdem stattfinden, wenn die Mehrheit der Anwesenden auf Antrag des
 Vorsitzes zustimmt. -/
 theorem frage_kh_sbg_beschlussfaehig :
     SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 14 6 = .nein ∧
@@ -64,7 +64,7 @@ theorem frage_kh_sbg_ladung :
 theorem frage_kh_stmk_zweimal_bronze :
     StmkKatMedaille.Verleihung.verleihbar .bronze [.bronze] = .nein := by decide +kernel
 
-/-- **Frage:** Wird in der Steiermark die Katastrophenhilfe-Medaille ausgeschlossen, wenn jemand rechtskräftig zu zwei Jahren unbedingter
+/-- **Frage:** Ist in der Steiermark die Verleihung der Katastrophenhilfe-Medaille ausgeschlossen, wenn jemand rechtskräftig zu zwei Jahren unbedingter
 Freiheitsstrafe wegen einer vorsätzlichen Tat verurteilt wurde, die von Amts wegen zu verfolgen ist? **Antwort:** Ja, solange die Verurteilung nicht getilgt ist, für Verleihungen ab dem
 4. Mai 2019 (§ 1 Abs 4). Bei Verleihungen davor gab es diese Vorschrift nicht: nein. -/
 theorem frage_kh_stmk_ausschluss :

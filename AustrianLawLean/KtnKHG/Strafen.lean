@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 31. Dezember 2026 (Gesetzesnummer 10000076). Der Wortlaut von § 9 Abs 2 ab 1. 1. 2014
-ist `LKT40009376`. Die früheren Fassungen von § 9 sind im Reader-Bericht (Abfrage vom 31. 12. 2026) gelesen; Abs 2 nennt darin 2.180 Euro.
+ist `LKT40009376`. Die früheren Fassungen von § 9 sind im RIS gelesen (abgefragt am 31. 12. 2026); Abs 2 nennt darin 2.180 Euro.
 
 Zitate (wörtlich):
 * **§ 9 Abs 2** (`LKT40009376`): „Verwaltungsübertretungen nach Abs. 1 sind von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 2.180 Euro zu bestrafen.“

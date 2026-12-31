@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Fassung des § 2a ab 15. 7. 2015 ist gelesen. Vor dem 15. 7. 2015 sagt jede Funktion `offen`, weil die frühere Fassung (vom 26. 1. 2013 bis 14. 7. 2015, nicht in der Übergabe) hier nicht gelesen ist. Anl. 1 Art II Abs 2 und 3 gilt für Betriebe, die am 1. 6. 2015 bestanden.
+Die Fassung des § 2a ab 15. 7. 2015 ist gelesen. Vor dem 15. 7. 2015 sagt jede Funktion `offen`, weil die frühere Fassung (vom 26. 1. 2013 bis 14. 7. 2015) hier nicht modelliert ist. Anl. 1 Art II Abs 2 und 3 gilt für Betriebe, die am 1. 6. 2015 bestanden.
 
 ## Rechtsprechung
 
