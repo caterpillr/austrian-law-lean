@@ -1,14 +1,16 @@
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.UG.Ausserordentliche
+import AustrianLawLean.UG.BehoerdenVerfahren
 
 /-!
 # Übersicht „Altersgrenzen“: Universitätsgesetz
 
-Zeilen der Seite `site/beitraege/altersgrenzen/UG.md`, gebunden an `UG.Ausserordentliche`.
+Zeilen der Seite `site/beitraege/altersgrenzen/UG.md`, gebunden an `UG.Ausserordentliche` und
+`UG.BehoerdenVerfahren`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Altersgrenzen: Vorbereitungslehrgang (§ 70 Abs 2 UG) | `ug_vorbereitungslehrgang_alter_zeile`
+-- Modultabelle: Übersichtsseite Altersgrenzen: Verfahrensfähigkeit ab 16 (§ 46 Abs 5 UG), Vorbereitungslehrgang (§ 70 Abs 2 UG) | `ug_verfahrensfaehig_alter_zeile`, `ug_vorbereitungslehrgang_alter_zeile`
 
 set_option autoImplicit false
 
@@ -18,17 +20,27 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Altersgrenzen.Uebersicht (Beginn Thema)
 
 inductive Zeile where
+  | verfahrensfaehig
   | vorbereitungslehrgang
   deriving DecidableEq, Repr
 
 def alter : Zeile → Nat
+  | .verfahrensfaehig => 16
   | .vorbereitungslehrgang => 20
 
 def beginn : Zeile → Beginn
+  | .verfahrensfaehig => .geburtstag
   | .vorbereitungslehrgang => .geburtstag
 
 def thema : Zeile → Thema
+  | .verfahrensfaehig => .schuleAusbildung
   | .vorbereitungslehrgang => .schuleAusbildung
+
+/-- § 46 Abs 5: mit 16 vollendeten Jahren ja, mit 15 sagt das UG nichts (`offen`). -/
+theorem ug_verfahrensfaehig_alter_zeile :
+    alter .verfahrensfaehig = 16 ∧
+    AustrianLawLean.UG.BehoerdenVerfahren.verfahrensfaehig ⟨2027, 3, 1⟩ true true (alter .verfahrensfaehig) = .ja ∧
+    AustrianLawLean.UG.BehoerdenVerfahren.verfahrensfaehig ⟨2027, 3, 1⟩ true true 15 = .offen := by decide
 
 /-- § 70 Abs 2: am 20. Geburtstag ist das Lebensjahr vollendet, am Tag davor nicht. Sieht eine Kunstuniversität
     wegen der Studieninhalte ein höheres Alter vor, ist es der 25. Geburtstag; ohne dieses Erfordernis bleibt es bei

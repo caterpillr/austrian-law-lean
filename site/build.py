@@ -2047,6 +2047,8 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
+    "UniversitaetPersonalUndStrafen": 2,  # AustrianLawLean/Fragen/UniversitaetPersonalUndStrafen.lean (§§ 46, 109, 110 UG)
+    "UniversitaetTitelUndBewerbung": 2,  # AustrianLawLean/Fragen/UniversitaetTitelUndBewerbung.lean (§§ 44, 103, 116, 116a UG)
     "PlaetzeUndBescheinigungen": 2,  # AustrianLawLean/Fragen/PlaetzeUndBescheinigungen.lean (§§ 69–71c UG)
     "PruefungenUndStudienabschluss": 2,  # AustrianLawLean/Fragen/PruefungenUndStudienabschluss.lean (§§ 72–92 UG)
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
@@ -2225,6 +2227,7 @@ FRAGEN_GRUPPE = {
     "GewerblichPensionLeistung": 2,  # AustrianLawLean/Fragen/GewerblichPensionLeistung.lean (GSVG §§ 130 bis 148a)
     "GewerblichAusgleichszulageReha": 2,  # AustrianLawLean/Fragen/GewerblichAusgleichszulageReha.lean (GSVG §§ 149 bis 171)
     "GewerblichSchadenUndWechsel": 2,  # AustrianLawLean/Fragen/GewerblichSchadenUndWechsel.lean (GSVG §§ 172 bis 192)
+    "GewerblichVerfahren": 2,  # AustrianLawLean/Fragen/GewerblichVerfahren.lean (GSVG §§ 194 bis 249)
     "Langzeitpension": 2,  # AustrianLawLean/Fragen/Langzeitpension.lean (ASVG §§ 607, 617)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
