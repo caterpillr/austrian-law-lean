@@ -27,16 +27,20 @@ Wer im Burgenland Grund erwirbt, braucht je nach Grund und Person eine Genehmigu
 | Wann | Ausnahme von | Was gilt |
 |---|---|---|
 | Ehegatten, eingetragene Partner, Lebensgefährten (seit 3 Jahren Haushalt), Eltern, Kinder und Verschwägerte in gerader Linie, Geschwister und ihre Partner, Wahl-, Stief- und Pflegekinder | Genehmigung, Erklärung und Ausländerregel | keine Genehmigung |
-| Onkel, Tanten, Neffen, Nichten | dasselbe | nur wenn jemand davon unmittelbar gesetzlicher Erbe ist |
-| Aufteilung nach Scheidung oder Trennung; Erwerb durch Miteigentümer | dasselbe | keine Genehmigung |
+| Onkel, Tanten, Neffen, Nichten (samt deren Ehegatten und eingetragenen Partnern) | dasselbe | nur wenn eine erwerbende Person unmittelbar gesetzliche Erbin ist |
+| Aufteilung nach Scheidung zwischen früheren Ehegatten oder eingetragenen Partnern, Trennung früherer Lebensgefährten (ohne Frist); Erwerb durch Miteigentümer | dasselbe | keine Genehmigung |
 | Öffentlicher Zweck (bestätigt), Liegenschaftsteilung | Genehmigung und Erklärung, nicht Ausländerregel | keine Genehmigung |
 | Agrarverfahren, Bergbau, bis 0,2 ha nur für Garten, bis 0,2 ha als Einheit mit gekauftem Baugrund | Genehmigung Land und Forst | keine Genehmigung |
-| Tourismusgebiet, Freizeitwohnsitz in den letzten 5 Jahren, soziale oder wirtschaftliche Gründe | Erklärung | keine Erklärung |
+| Baugebiet für Erholungs- oder Fremdenverkehrseinrichtungen, Freizeitwohnsitz in den letzten 5 Jahren | Erklärung | keine Erklärung |
+| Soziale, volkswirtschaftliche oder kulturelle Interessen sprechen dafür | Erklärung | die Behörde beurteilt das (im Bild nicht gefragt) |
 
 ## Was Sie wissen sollten
 
 * **Frist.** Antrag oder Erklärung binnen drei Monaten ab Vertrag (§§ 9, 28). Zu spät kostet bis 730 Euro (§ 32 Abs 2).
 * **Ohne Genehmigung.** Der Vertrag darf nicht durchgeführt und nicht eingetragen werden, Sie bleiben aber gebunden (§ 16). Wird sie versagt, ist der Vertrag rückwirkend unwirksam. Ebenso, wenn die Behörde davon erfährt und Sie nach ihrer Aufforderung vier Wochen verstreichen lassen.
+* **Frist vorbei?** Holen Sie Antrag oder Erklärung sofort nach. Fordert die Behörde Sie auf und Sie tun vier Wochen nichts, wird das Geschäft rückwirkend unwirksam (§ 16 Abs 2).
+* **Keine Pflicht hier heißt nicht frei nutzbar.** Die Widmung und das Baurecht gelten trotzdem, ebenso Regeln zu Freizeitwohnsitzen.
+* **Ausländische Gesellschaften, Vereine und Stiftungen** zählen mit (§ 2 Abs 7).
 * **Ausländer.** Gleichgestellt sind EU-, EWR-Bürger und Schweizer im Rahmen ihrer Freiheiten und Staatsvertragsfälle. Sonst braucht auch Baugrund die Genehmigung.
 * **Auch betroffen** sind Anteile an Firmen und Stiftungen mit Land- oder Forstgrund und Pfandrechte für Nutzer (§ 4 Abs 1 Z 5 bis 7).
 
@@ -46,4 +50,4 @@ Ob die Genehmigung erteilt wird. Welche Gemeinden Vorbehaltsgemeinden sind, steh
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/BglGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Pflicht für Land- und Forstgrund samt der Fünf-Hektar-Grenze für Pacht, Ausländerregel, Ausnahmen von der Erklärung und die Frist von drei Monaten. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/BglGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: die Pflicht für Land- und Forstgrund, Ausländerregel, Ausnahmen von der Erklärung und die Frist von drei Monaten. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

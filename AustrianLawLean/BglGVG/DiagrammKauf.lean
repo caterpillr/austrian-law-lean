@@ -66,32 +66,53 @@ def lv (n : Lean.Name) : String := docs `AustrianLawLean.BglGVG.Verfahren (`Aust
 
 /-- Weiche Ausländer und das, was danach kommt. -/
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie Ausländer, der nicht\ngleichgestellt ist? (Nein: Österreich,\nEU, EWR in Ausübung der Freiheiten,\nStaatsvertrag)" Lage.ausl "LBG40007704" (la `genehmigungNoetig) .offen
-    (.fragen2 "grundart" "Ist es land- oder forstwirtschaftlicher\nGrund oder Baugrund (auch ein bebautes\nWohngrundstück)?" (fun l => Wertung.oder l.lf l.bau) "LBG40007704" (la `genehmigungNoetig) .offen
-      (.fragen2 "verwandt" "Von nahen Angehörigen (Liste unter dem\nBild), nach Scheidung oder Trennung,\noder als Miteigentümer?" Lage.nahe "LBG40015597" (la `genehmigungsfrei12) .offen (.blatt .auslFamilie)
-        (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten,\nPartner oder Lebensgefährten, der\nÖsterreicher oder gleichgestellt ist?" Lage.gemeinsam "LBG40015597" (la `genehmigungsfrei12) .offen
-          (.blatt .weiter) (.blatt .auslGenehmigung)))
-      (.blatt .auslAnderes))
-    (.blatt .weiter)
+  frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU, EWR\nin Ausübung der Freiheiten,\nStaatsvertrag)" Lage.ausl "LBG40007704" (la `genehmigungNoetig)
+    (frageSicher "grundart" "Ist es land- oder forstwirtschaftlicher\nGrund oder Baugrund (auch ein bebautes\nWohngrundstück)?" (fun l => Wertung.oder l.lf l.bau) "LBG40007704" (la `genehmigungNoetig)
+      (frageAusnahme "verwandt" "Von nahen Angehörigen (Liste auf der\nSeite)?" Lage.nahe "LBG40015597" (la `genehmigungsfrei12)
+        (.blatt .auslFamilie)
+        (frageAusnahme "trennung" "Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?" Lage.trennung "LBG40015597" (la `genehmigungsfrei12)
+          (.blatt .auslFamilie)
+          (frageAusnahme "miteig" "Sind Sie schon Miteigentümerin oder\nMiteigentümer dieses Grundstücks?" Lage.miteigentum "LBG40015597" (la `genehmigungsfrei12)
+            (.blatt .auslFamilie)
+            (frageAusnahme "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten,\neingetr. Partner oder Lebensgefährten, der\nÖsterreicher oder gleichgestellt ist?" Lage.gemeinsam "LBG40015597" (la `genehmigungsfrei12)
+              (.blatt .weiter) (.blatt .auslGenehmigung)))))
+      (.blatt .auslAnderes) (.blatt .offen))
+    (.blatt .weiter) (.blatt .offen)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LBG40007697" (lg `Art) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Bekommen Sie insgesamt über 5 ha Land-\noder Forstgrund zur Nutzung, oder mieten\nSie einen Freizeitwohnsitz auf mehr als\ndrei Jahre?" Lage.miete "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen (.blatt .person) (.blatt .mieteFrei))
+    (frageSicher "miete" "Bekommen Sie insgesamt über 5 ha Land-\noder Forstgrund zur Nutzung, oder mieten\nSie einen Freizeitwohnsitz auf mehr als\ndrei Jahre?" Lage.miete "LBG40007697" (lg `genehmigungspflichtFestgestellt) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich?" Lage.lf "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "lfausn" "Gilt eine Ausnahme? Familie (Liste\nunter dem Bild), Scheidung, öffentlicher\nZweck (bestätigt), Agrarverfahren,\nLiegenschaftsteilung, Bergbau,\nMiteigentum, bis 0,2 ha Garten oder\nneben gekauftem Baugrund" Lage.sonst "LBG40016162" (lg `ausnahmeFestgestellt) .offen
-      (.blatt .lfFrei) (.blatt .lfGenehmigung))
-    (.blatt .bauweiter)
+  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich?" Lage.lf "LBG40007697" (lg `genehmigungspflichtFestgestellt)
+    (frageAusnahme "lffam" "Von nahen Angehörigen (Liste auf der\nSeite)?" Lage.lfFam "LBG40016162" (lg `ausnahmeFestgestellt)
+      (.blatt .lfFrei)
+      (frageAusnahme "lftrennung" "Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?" Lage.trennung "LBG40016162" (lg `ausnahmeFestgestellt)
+        (.blatt .lfFrei)
+        (frageAusnahme "lfmiteig" "Sind Sie schon Miteigentümerin oder\nMiteigentümer?" Lage.lfAnteil "LBG40016162" (lg `ausnahmeFestgestellt)
+          (.blatt .lfFrei)
+          (frageAusnahme "lfklein" "Bis 0,2 ha: nur für Garten geeignet, oder\nEinheit mit gekauftem Baugrund und viel\nweniger wert?" Lage.lfKlein "LBG40016162" (lg `ausnahmeFestgestellt)
+            (.blatt .lfFrei)
+            (frageAusnahme "lfsonst" "Öffentlicher Zweck (bestätigt),\nAgrarverfahren, Liegenschaftsteilung\n(§§ 13 bis 22 LiegTeilG) oder Bergbau?" Lage.lfSonst "LBG40016162" (lg `ausnahmeFestgestellt)
+              (.blatt .lfFrei) (.blatt .lfGenehmigung))))))
+    (.blatt .bauweiter) (.blatt .offen)
 
 def bauBaum : Baum Lage Blatt :=
-  .fragen2 "bau" "Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?" Lage.bau "LBG40007703" (lv `erklaerungEntfaellt) .offen
-      (.fragen2 "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LBG40007701" (lv `freizeitAnteilErfuellt) .offen
-        (.fragen2 "erklausn" "Ausnahme? Familie, Scheidung,\nMiteigentum, öffentlicher Zweck,\nLiegenschaftsteilung, Tourismusgebiet,\nFreizeitwohnsitz in den letzten 5 Jahren\noder sprechen Interessen dafür?" Lage.erkl "LBG40007703" (lv `erklaerungEntfaellt) .offen
-          (.blatt .erklFrei) (.blatt .erklaerung))
-        (.blatt .bauOhne))
-      (.blatt .ohne)
+  frageSicher "bau" "Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?" Lage.bau "LBG40007703" (lv `erklaerungEntfaellt)
+    (frageSicher "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LBG40007701" (lv `freizeitAnteilErfuellt)
+      (frageAusnahme "erklfam" "Von nahen Angehörigen (Liste auf der\nSeite)?" Lage.bauFam "LBG40007703" (lv `erklaerungEntfaellt)
+        (.blatt .erklFrei)
+        (frageAusnahme "erkltrennung" "Aufteilung nach Scheidung oder Trennung\nzwischen den früheren Partnern?" Lage.trennung "LBG40007703" (lv `erklaerungEntfaellt)
+          (.blatt .erklFrei)
+          (frageAusnahme "erklmiteig" "Sind Sie schon Miteigentümerin oder\nMiteigentümer?" Lage.bauAnteil "LBG40007703" (lv `erklaerungEntfaellt)
+            (.blatt .erklFrei)
+            (frageAusnahme "erklgebiet" "Baugebiet für Erholungs- oder Fremden-\nverkehrseinrichtungen, oder in den letzten\n5 Jahren als Freizeitwohnsitz genutzt?" Lage.bauKlein "LBG40007703" (lv `erklaerungEntfaellt)
+              (.blatt .erklFrei)
+              (frageAusnahme "erklsonst" "Öffentlicher Zweck (bestätigt) oder\nLiegenschaftsteilung (§§ 13 bis 22\nLiegTeilG)?" Lage.bauSonst "LBG40007703" (lv `erklaerungEntfaellt)
+                (.blatt .erklFrei) (.blatt .erklaerung))))))
+      (.blatt .bauOhne) (.blatt .offen))
+    (.blatt .ohne) (.blatt .offen)
 
 /-- Die Bilder zum Grund hintereinander. -/
 def grund (l : Lage) : Blatt :=
@@ -130,56 +151,56 @@ def Blatt.kasten : Blatt → Kasten
   | .ohne => ⟨"ohne", "Nach diesem Gesetz keine\nGenehmigung und keine Erklärung.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
   | .bauOhne => ⟨"bau-ohne", "Baugrund außerhalb einer\nVorbehaltsgemeinde: keine Genehmigung\nund keine Erklärung.", .ende, "LBG40007703", lv `erklaerungEntfaellt⟩
   | .erklFrei => ⟨"erkl-frei", "Keine Erklärung nötig. Bestätigung\nauf Antrag bei der\nGrundverkehrsbehörde.", .ende, "LBG40007703", lv `erklaerungEntfaellt⟩
-  | .erklaerung => ⟨"erkl", "Schriftliche Erklärung binnen\n3 Monaten ab Vertrag an die\nGrundverkehrsbehörde oder Gemeinde.\nVorher darf nicht eingetragen werden.", .ende, "LBG40007721", lv `binnenDreiMonaten⟩
-  | .offen => ⟨"offen", "Offen: Bringen Sie binnen 3 Monaten\nab Vertrag Antrag oder Erklärung bei der\nGrundverkehrsbehörde ein und lassen\nSie bestätigen, was gilt.", .ende, "LBG40007721", lv `binnenDreiMonaten⟩
+  | .erklaerung => ⟨"erkl", "Erklärung: kein Freizeitwohnsitz.\nBinnen 3 Monaten ab Vertrag an Behörde\noder Gemeinde, vorher kein Eintrag.\nBei öffentlichem Interesse kann die\nBehörde davon befreien.", .ende, "LBG40007721", lv `binnenDreiMonaten⟩
+  | .offen => ⟨"offen", "Offen: Antrag oder Erklärung binnen\n3 Monaten ab Vertrag einbringen und\nbestätigen lassen, was gilt. Frist vorbei?\nSofort nachholen.", .ende, "LBG40007721", lv `binnenDreiMonaten⟩
 
 def wasDiagramm : Diagramm :=
   zeichnen "Burgenland: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten wasBaum
 
 def personDiagramm : Diagramm :=
-  zeichnen "Burgenland: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten auslFrage
+  zeichnen "Burgenland: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten." Blatt.kasten auslFrage
 
 def lfDiagramm : Diagramm :=
-  zeichnen "Burgenland: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag." Blatt.kasten lfBaum
+  zeichnen "Burgenland: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten ab Vertrag." Blatt.kasten lfBaum
 
 def bauDiagramm : Diagramm :=
-  zeichnen "Burgenland: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag." Blatt.kasten bauBaum
+  zeichnen "Burgenland: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nErklärung binnen 3 Monaten ab Vertrag." Blatt.kasten bauBaum
 
 /-! ## Vergleich mit dem Modell -/
 
 open Genehmigung (Art Erwerb)
 
-/-- Der Erwerb zu den Antworten: Die Ausnahmen des § 5 stehen gesammelt im Feld `miteigentuemer`, eines von neun gleich wirkenden Feldern. -/
-def erwerb (art : Art) (lf ausn : Bool) (pachtM2 : Nat) : Erwerb :=
-  ⟨art, lf, pachtM2, false, false, false, false, false, false, ausn, false, false⟩
+/-- Der Erwerb zu den Antworten: je Ausnahmefrage ein Feld des § 5. -/
+def erwerb (art : Art) (lf fam trenn anteil klein sonst : Bool) (pachtM2 : Nat) : Erwerb :=
+  ⟨art, lf, pachtM2, fam, trenn, sonst, false, false, false, anteil, klein, false⟩
 
-/-- **Satz:** Im Land- und Forstbereich sagt das zweite Bild ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt; für Eigentum, Recht und Pacht über fünf Hektar. -/
-theorem bgl_land_wie_modell (lf ausn : Bool) :
-    let l : Lage := { leer with lf := .ofBool lf, sonst := .ofBool ausn }
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .eigentum lf ausn 0) = true) ∧
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .fruchtgenuss lf ausn 0) = true) ∧
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand lf ausn 50001) = true) := by
-  cases lf <;> cases ausn <;> decide
+/-- **Satz:** Im Land- und Forstbereich sagt das Bild ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt; für Eigentum, Recht und Pacht über fünf Hektar. -/
+theorem bgl_land_wie_modell (lf fam trenn anteil klein sonst : Bool) :
+    let l : Lage := { leer with lf := .ofBool lf, lfFam := .ofBool fam, trennung := .ofBool trenn, lfAnteil := .ofBool anteil, lfKlein := .ofBool klein, lfSonst := .ofBool sonst }
+    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .eigentum lf fam trenn anteil klein sonst 0) = true) ∧
+    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .fruchtgenuss lf fam trenn anteil klein sonst 0) = true) ∧
+    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand lf fam trenn anteil klein sonst 50001) = true) := by
+  cases lf <;> cases fam <;> cases trenn <;> cases anteil <;> cases klein <;> cases sonst <;> decide
 
 /-- **Satz:** Die Grenze der Pachtfrage: Erst über fünf Hektar verlangt das Modell die Genehmigung. -/
 theorem bgl_pacht_grenze :
-    Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand true false 50000) = false ∧
-    Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand true false 50001) = true := by
+    Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand true false false false false false 50000) = false ∧
+    Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand true false false false false false 50001) = true := by
   decide
 
 /-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig`. -/
-theorem bgl_ausl_wie_modell (grund nahe gem : Bool) :
-    let l : Lage := { leer with ausl := .ja, lf := .ofBool grund, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+theorem bgl_ausl_wie_modell (grund nahe trenn anteil gem : Bool) :
+    let l : Lage := { leer with ausl := .ja, lf := .ofBool grund, nahe := .ofBool nahe, trennung := .ofBool trenn, miteigentum := .ofBool anteil, gemeinsam := .ofBool gem }
     (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ ⟨.mensch false, false, .nein⟩ grund
-        ⟨if nahe then .nahe else .fremd, false, false, gem⟩ = some .ja) := by
-  cases grund <;> cases nahe <;> cases gem <;> decide +kernel
+        ⟨if nahe then .nahe else .fremd, trenn, anteil, gem⟩ = some .ja) := by
+  cases grund <;> cases nahe <;> cases trenn <;> cases anteil <;> cases gem <;> decide +kernel
 
-/-- **Satz:** Die Erklärungsfrage folgt `erklaerungEntfaellt`. -/
-theorem bgl_erkl_wie_modell (erkl : Bool) :
-    let l : Lage := { leer with bau := .ja, ort := .ja, erkl := .ofBool erkl }
-    (grund l = .erklaerung ↔ Verfahren.erklaerungEntfaellt ⟨erkl, false, false, .nein⟩ = .nein) := by
-  cases erkl <;> decide
+/-- **Satz:** Die Erklärungsfragen folgen `erklaerungEntfaellt`, wenn keine öffentlichen Interessen dafür sprechen (diese Wertung trifft die Behörde, der Baum fragt sie nicht). -/
+theorem bgl_erkl_wie_modell (fam trenn anteil gebiet sonst : Bool) :
+    let l : Lage := { leer with bau := .ja, ort := .ja, bauFam := .ofBool fam, trennung := .ofBool trenn, bauAnteil := .ofBool anteil, bauKlein := .ofBool gebiet, bauSonst := .ofBool sonst }
+    (grund l = .erklaerung ↔ Verfahren.erklaerungEntfaellt ⟨fam || trenn || anteil || sonst, gebiet, false, .nein⟩ = .nein) := by
+  cases fam <;> cases trenn <;> cases anteil <;> cases gebiet <;> cases sonst <;> decide
 
 /-- **Satz:** Die Frist des Kastens: drei Monate ab Vertrag. -/
 theorem bgl_frist :
@@ -196,7 +217,7 @@ theorem bgl_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesam
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem bgl_jedes_blatt :
     [({ leer with was := .erben } : Lage), { leer with was := .miete, miete := .nein }, { leer with ausl := .ja }, { leer with ausl := .ja, lf := .ja, nahe := .ja }, { leer with ausl := .ja, bau := .ja },
-      { leer with lf := .ja, sonst := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja }, { leer with bau := .ja, ort := .ja, erkl := .ja }, { leer with bau := .ja, ort := .ja }, { leer with was := .unklar }].map gesamt =
+      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja }, { leer with bau := .ja, ort := .ja, bauFam := .ja }, { leer with bau := .ja, ort := .ja }, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslAnderes, .auslFamilie, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .bauOhne, .erklFrei, .erklaerung, .offen] := by
   decide +kernel
 
