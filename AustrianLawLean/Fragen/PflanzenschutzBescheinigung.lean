@@ -38,17 +38,20 @@ theorem frage_wien_psm_ohne_lichtbild :
 /-- **Frage:** Sie haben Ihre Ausbildung vor mehr als sechs Jahren abgeschlossen und seither durchgehend im Fach gearbeitet.
     Bekommen Sie in Wien erstmals eine Ausbildungsbescheinigung?
     **Antwort:** Das ist offen. Die Behörde kann sie dann ausstellen, sie muss Ihre durchgehende einschlägige Tätigkeit seit dem
-    Abschluss bewerten. Legen Sie dazu Nachweise vor (§ 9e Abs 3 Wr. Pflanzenschutzmittelgesetz). -/
+    Abschluss bewerten; außerdem müssen Sie verlässlich sein. Legen Sie dazu Nachweise vor (§ 9e Abs 2 lit b Wr. Pflanzenschutzmittelgesetz). -/
 theorem frage_wien_psm_alte_ausbildung :
     ({ WrPSMG.Bescheinigung.musterErstantrag with antragstag := ⟨2027, 6, 1⟩, durchgehendTaetig := .ja } :
       WrPSMG.Bescheinigung.Erstantrag).stattgeben = some .offen := by decide +kernel
 
 /-- **Frage:** Sie haben in Wien im Jahr 2028 gespritzt und auf Papier mitgeschrieben. Reicht es, wenn Sie das am 31. Jänner 2029 in
     das elektronische Format übertragen?
-    **Antwort:** Ja. Für Anwendungen vor 2030 haben Sie bis zum 31. Jänner des Folgejahres Zeit. Bewahren Sie die Aufzeichnungen
-    danach zumindest drei Jahre auf (§ 5 Abs 2 Wr. Pflanzenschutzmittelgesetz). -/
+    **Antwort:** Das ist offen. Das Wiener Gesetz nennt den 31. Jänner, die EU-Verordnung verlangt, dass die Aufzeichnungen davor
+    elektronisch vorliegen. Übertragen Sie spätestens am 30. Jänner. Bewahren Sie die Aufzeichnungen zumindest drei Jahre auf; ob
+    die sieben Jahre für Geschäftsunterlagen auch für sie gelten, ist offen (§ 5 Abs 2 und § 10b Abs 3 Wr.
+    Pflanzenschutzmittelgesetz, Art 3 Abs 3 Durchführungsverordnung (EU) 2023/564). -/
 theorem frage_wien_psm_papier_2028 :
-    WrPSMG.Aufzeichnungen.umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 31⟩ = .ja := by decide +kernel
+    WrPSMG.Aufzeichnungen.umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 31⟩ = .offen ∧
+    WrPSMG.Aufzeichnungen.umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 30⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Aufsichtsorgane haben am 1. Juni 2027 in Ihrem Wiener Betrieb Pflanzenschutzmittel vorläufig beschlagnahmt. Bis
     30. Juni ist kein Bescheid gekommen. Sind die Mittel noch beschlagnahmt?

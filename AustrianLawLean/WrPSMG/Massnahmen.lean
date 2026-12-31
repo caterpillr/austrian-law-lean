@@ -39,8 +39,8 @@ Gesetz als Fundstelle.
 
 * **Vier Wochen:** Ende am 28. Tag nach der Durchführung; fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
 * **§ 10e Abs 1 Z 2 (Wortlautfrage ohne Rechtssatz):** Nach dem Wortlaut wird für verfallen erklärt, wenn Wert oder Folgen „in
-  keinem Verhältnis“ zu Tat oder Vorwurf stehen. Das Modell folgt dem Wortlaut. Näher läge, dass dann vom Verfall abzusehen wäre;
-  so steht es aber nicht da.
+  keinem Verhältnis“ zu Tat oder Vorwurf stehen. Die Gegenlesart, dass dann vom Verfall abzusehen ist, liegt nahe, steht aber nicht
+  da. Bei einem (möglichen) Missverhältnis antwortet das Modell darum `offen`.
 * **§ 17 VStG:** Ob dessen Voraussetzungen vorliegen, ist eine Eingabe.
 
 ## Befunde
@@ -92,8 +92,8 @@ def kostentraeger (angeordnet : Bool) : Option Kostentraeger := if angeordnet th
 def vorlaeufigZuBeschlagnahmen (angeordnet : Bool) (nichtFristgerecht : Wertung) : Wertung :=
   if angeordnet then nichtFristgerecht else .nein
 
-/-- **Ist die vorläufige Beschlagnahme am Tag `t` noch in Kraft?** (§ 10d Abs 2) `bescheid` ist der Tag, an dem der Magistrat die
-    Beschlagnahme mit Bescheid angeordnet hat. Mit rechtzeitigem Bescheid gilt von da an der Bescheid (`ja`).
+/-- **Ist die vorläufige Beschlagnahme am Tag `t` noch in Kraft?** (§ 10d Abs 2) `bescheid` ist der Tag der Erlassung des
+    Bescheids (Zustellung oder mündliche Verkündung, nicht das Datum der Unterschrift). Mit rechtzeitigem Bescheid gilt von da an der Bescheid (`ja`).
 
 @key p10d/abs2 -/
 def beschlagnahmeInKraft (durchfuehrung : Datum) (bescheid : Option Datum) (t : Datum) : Wertung :=
@@ -103,12 +103,14 @@ def beschlagnahmeInKraft (durchfuehrung : Datum) (bescheid : Option Datum) (t : 
     | none => frist t
     | some b => if Datum.le b t then frist b else frist t
 
-/-- **Verfall** (§ 10e Abs 1): Z 1, keine Gewähr für die Einhaltung nach der Freigabe, oder Z 2, Missverhältnis; jeweils nach
-    Maßgabe des § 17 VStG.
+/-- **Verfall** (§ 10e Abs 1) nach Maßgabe des § 17 VStG: Ohne Missverhältnis (Z 2) entscheidet die fehlende Gewähr für die
+    Einhaltung (Z 1). Mit Missverhältnis gehen Wortlaut (Verfall) und Gegenlesart (kein Verfall) auseinander: `offen`.
 
 @key p10e/abs1 -/
 def verfallen (vstg17 einhaltungGewaehrleistet missverhaeltnis : Wertung) : Wertung :=
-  und vstg17 (oder einhaltungGewaehrleistet.nicht missverhaeltnis)
+  und vstg17 (match missverhaeltnis with
+    | .nein => einhaltungGewaehrleistet.nicht
+    | _ => .offen)
 
 /-- Kommt kein Bescheid und ist die Frist auch mit Verschiebung vorbei, ist die vorläufige Beschlagnahme erloschen. -/
 theorem beschlagnahme_ohne_bescheid_erloschen (d t : Datum) (hd : Datum.lt d ⟨2014, 1, 1⟩ = false)
@@ -136,7 +138,7 @@ example : anzeigeZuErstatten .nein .ja = .ja ∧ anzeigeZuErstatten .nein .nein 
     kostentraeger false = none ∧ vorlaeufigZuBeschlagnahmen true .ja = .ja ∧
     vorlaeufigZuBeschlagnahmen false .ja = .nein := by decide
 
-example : verfallen .ja .nein .nein = .ja ∧ verfallen .ja .ja .ja = .ja ∧ verfallen .ja .ja .nein = .nein ∧
-    verfallen .nein .nein .ja = .nein ∧ verfallen .ja .offen .nein = .offen := by decide
+example : verfallen .ja .nein .nein = .ja ∧ verfallen .ja .ja .ja = .offen ∧ verfallen .ja .ja .nein = .nein ∧
+    verfallen .nein .nein .ja = .nein ∧ verfallen .ja .nein .offen = .offen ∧ verfallen .ja .offen .nein = .offen := by decide
 
 end AustrianLawLean.WrPSMG.Massnahmen

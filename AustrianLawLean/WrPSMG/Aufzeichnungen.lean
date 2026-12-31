@@ -10,6 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Wien, Wiener Pflanzenschutzmittelgesetz (Gesetzesnummer `20000418`), § 5 in der Fassung `LWI40018439`
 (LGBl. Nr. 44/2026, seit 10. November 2026); davor `LWI40017157` (14. Dezember 2024 bis 9. November 2026, Inhalt und
 drei Jahre im selben Wortlaut, ohne die Sätze zur Umwandlung).
+§ 10b Abs 1 Z 3 und Abs 3 (`LWI40007430`) wirken auf die Aufbewahrung.
 
 Zitate (wörtlich):
 * **§ 5 Abs 2:** „Wer Pflanzenschutzmittel, die für die berufliche Verwenderin und den beruflichen Verwender zugelassen sind (§ 3
@@ -23,9 +24,24 @@ Zitate (wörtlich):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Spannungen
+
+### Wien nennt „bis zum 31. Jänner“, die EU-Verordnung verlangt die Umwandlung davor
+**Art:** Unionsrecht
+
+**Wortlaut:** § 5 Abs 2 Wr. PSMG: „so sind sie spätestens bis zum 31. Jänner des auf das Jahr der Verwendung des
+Pflanzenschutzmittels folgenden Jahres in ein solches Format umzuwandeln.“ (LWI40018439)
+
+**Unionsrecht:** Art 3 Abs 3 der Durchführungsverordnung (EU) 2023/564 lässt längere Fristen als 30 Tage nur zu, wenn alle
+Aufzeichnungen ‚vor dem 31. Januar des auf das Jahr der Verwendung des Pflanzenschutzmittels folgenden Jahres‘ elektronisch
+vorliegen (CELEX 32023R0564).
+
+**Modell:** bis 30. Jänner `ja`, am 31. Jänner `offen` (`umgewandeltRechtzeitig`, Beispiel zur Anwendung 2028).
+
 ## Geltungsbeginn
 
-Die Aufbewahrung wird für Anwendungen ab dem 14. Dezember 2024 beantwortet, davor `offen`. Die Sätze zur Umwandlung gelten seit
+Die Aufbewahrung wird für Anwendungen ab dem 14. Dezember 2024 beantwortet, davor `offen`. Eine Eintragung vor der Anwendung
+ist keine Aufzeichnung über sie; beide Funktionen geben dann `offen`. Die Sätze zur Umwandlung gelten seit
 dem 10. November 2026: Was vor dem 1. Jänner 2027 eingetragen wurde, ist nach ihnen nicht umzuwandeln; für eine Anwendung vor dem
 10. November 2026, die erst 2027 oder später eingetragen wird, ist die Frist `offen`.
 
@@ -37,12 +53,14 @@ Gesetz als Fundstelle.
 
 ## Lesarten
 
-* **Drei Jahre:** Das Gesetz nennt keinen Beginn. Bis zum dritten Jahrestag der Anwendung ist sicher aufzubewahren, bis zum dritten
-  Jahrestag der Eintragung `offen`, danach nicht.
-* **„spätestens bis zum 31. Jänner“:** Der 31. Jänner zählt noch. Fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
-  Die Steiermark und Salzburg lassen nur bis zum 30. Jänner Zeit.
-* **Ab 2030:** Für nicht direkt elektronisch erstellte Aufzeichnungen nennt § 5 Abs 2 keine Frist; `offen`. Die Anforderungen der
-  Durchführungsverordnung (EU) 2023/564 selbst sind nicht modelliert.
+* **Drei oder sieben Jahre:** § 5 Abs 2 verlangt zumindest drei Jahre und nennt keinen Beginn. Bis zum dritten Jahrestag der
+  Anwendung ist sicher aufzubewahren. § 10b Abs 3 verlangt für die Unterlagen nach § 10b Abs 1 Z 3 („wie beispielsweise
+  Geschäftsaufzeichnungen, Lieferscheine, Rechnungen und Werbematerialien“) sieben Jahre; ob die Aufzeichnungen nach § 5 Abs 2
+  darunter fallen, sagt das Gesetz nicht. Darum bis zum siebten Jahrestag der Eintragung `offen`, danach nicht.
+* **31. Jänner:** siehe Spannungen. Fällt er auf einen freien Tag, bleibt auch der nächste Werktag `offen`. Salzburg und die
+  Steiermark nennen den 30. Jänner als letzten Tag.
+* **Ab 2030:** § 5 Abs 2 nennt keine Frist; es gelten die 30 Tage des Art 3 Abs 2 der Durchführungsverordnung (EU) 2023/564. Fällt
+  der 30. Tag auf einen freien Tag, ist der nächste Werktag `offen`.
 * **„geführt wurden“:** von der Umwandlung frei ist, was vor dem 1. Jänner 2027 eingetragen wurde.
 
 ## Befunde
@@ -107,21 +125,25 @@ def Eintrag.vollstaendig (e : Eintrag) : Bool :=
   e.handelsname && e.registernummer && e.schadfaktor && e.flaechenbezeichnung && e.kulturpflanze && e.datum && e.verwendername &&
     (if e.flaechenbezogeneMengeVorgesehen then e.aufwandmenge && e.flaechengroesse else e.konzentration)
 
-/-- **Muss am Tag `t` noch aufbewahrt werden?** Zumindest drei Jahre; `eingetragen` ist der Tag der Eintragung. -/
+/-- **Muss am Tag `t` noch aufbewahrt werden?** Zumindest drei Jahre (§ 5 Abs 2); ob die sieben Jahre des § 10b Abs 3 gelten, ist
+    offen. `eingetragen` ist der Tag der Eintragung. -/
 def aufzubewahren (anwendung eingetragen t : Datum) : Wertung :=
-  if Datum.lt anwendung fruehereFassungAb then .offen
+  if Datum.lt anwendung fruehereFassungAb || Datum.lt eingetragen anwendung then .offen
   else if Datum.le t (anwendung.plusJahre 3) then .ja
-  else if Datum.le t (eingetragen.plusJahre 3) then .offen
+  else if Datum.le t (eingetragen.plusJahre 7) then .offen
   else .nein
 
 /-- **Ist die Pflicht zur Umwandlung in das elektronische Format am Tag `t` noch nicht verletzt?** -/
 def umgewandeltRechtzeitig (direktElektronisch : Bool) (anwendung eingetragen t : Datum) : Wertung :=
-  if Datum.lt eingetragen ⟨2027, 1, 1⟩ then .ja
+  if Datum.lt eingetragen anwendung then .offen
+  else if Datum.lt eingetragen ⟨2027, 1, 1⟩ then .ja
   else if direktElektronisch then .ja
   else if Datum.lt anwendung geltungsbeginn then .offen
   else if anwendung.jahr < 2027 then .offen
-  else if 2030 ≤ anwendung.jahr then .offen
-  else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨anwendung.jahr + 1, 1, 31⟩ t
+  else if 2030 ≤ anwendung.jahr then Fristende.rechtzeitigMitOderOhneVerschiebung (anwendung.plusTage 30) t
+  else
+    let landesfrist := Fristende.rechtzeitigMitOderOhneVerschiebung ⟨anwendung.jahr + 1, 1, 31⟩ t
+    if landesfrist = .ja ∧ Datum.lt ⟨anwendung.jahr + 1, 1, 30⟩ t then .offen else landesfrist
 
 /-- Sieht die Zulassung keine Menge je Fläche vor, ändert die Angabe der Flächengröße nichts. -/
 theorem wien_konzentration_ohne_flaechengroesse (e : Eintrag) (h : e.flaechenbezogeneMengeVorgesehen = false) (g : Bool) :
@@ -148,18 +170,25 @@ example : aufzeichnungspflichtig true false true = true ∧ aufzeichnungspflicht
 /-- Anwendung am 1. Dezember 2026, Eintrag am 3. Dezember: drei Jahre. -/
 example : aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 1⟩ = .ja ∧
     aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 3⟩ = .offen ∧
-    aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2029, 12, 4⟩ = .nein ∧
+    aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2033, 12, 3⟩ = .offen ∧
+    aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ ⟨2033, 12, 4⟩ = .nein ∧
+    aufzubewahren ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ ⟨2027, 1, 1⟩ = .offen ∧
     aufzubewahren ⟨2024, 12, 13⟩ ⟨2024, 12, 13⟩ ⟨2027, 1, 1⟩ = .offen ∧
     aufzubewahren ⟨2024, 12, 14⟩ ⟨2024, 12, 14⟩ ⟨2027, 12, 14⟩ = .ja := by decide +kernel
 
-/-- Anwendung 2028, auf Papier: der 31. Jänner 2029 (Mittwoch) zählt noch. -/
-example : umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 31⟩ = .ja ∧
+/-- Anwendung 2028, auf Papier: bis 30. Jänner 2029 `ja`, am 31. `offen`, danach `nein`. -/
+example : umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 30⟩ = .ja ∧
+    umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 1, 31⟩ = .offen ∧
     umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 2, 1⟩ = .nein ∧
     umgewandeltRechtzeitig true ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ ⟨2029, 2, 1⟩ = .ja ∧
     umgewandeltRechtzeitig false ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ ⟨2030, 1, 1⟩ = .ja ∧
     umgewandeltRechtzeitig false ⟨2026, 12, 31⟩ ⟨2027, 1, 2⟩ ⟨2030, 1, 1⟩ = .offen ∧
-    umgewandeltRechtzeitig false ⟨2030, 5, 2⟩ ⟨2030, 5, 2⟩ ⟨2030, 5, 3⟩ = .offen ∧
     umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 10⟩ = .ja ∧
-    umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2027, 1, 2⟩ ⟨2028, 2, 1⟩ = .offen := by decide +kernel
+    umgewandeltRechtzeitig false ⟨2026, 11, 9⟩ ⟨2027, 1, 2⟩ ⟨2028, 2, 1⟩ = .offen ∧
+    umgewandeltRechtzeitig false ⟨2028, 5, 2⟩ ⟨2026, 5, 2⟩ ⟨2029, 3, 1⟩ = .offen := by decide +kernel
+
+/-- Ab 2030 zählen 30 Tage: Anwendung am Freitag, 1. März 2030. -/
+example : umgewandeltRechtzeitig false ⟨2030, 3, 1⟩ ⟨2030, 3, 1⟩ ⟨2030, 3, 29⟩ = .ja ∧
+    umgewandeltRechtzeitig false ⟨2030, 3, 1⟩ ⟨2030, 3, 1⟩ ⟨2030, 4, 2⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.WrPSMG.Aufzeichnungen

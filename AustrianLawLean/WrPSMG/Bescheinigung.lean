@@ -34,7 +34,10 @@ Zitate (wörtlich, geltende Fassung):
   Weiterbildungskurses nachgewiesen wird, wobei der nachgewiesene Weiterbildungskurs innerhalb der letzten zwei Jahre vor Ablauf
   der sechsjährigen Gültigkeitsdauer der Ausbildungsbescheinigung absolviert worden sein muss, sowie die Verlässlichkeit
   (Abs. 3) weiterhin gegeben ist.“
-* **§ 9e Abs 8:** „Zeitlich und sachlich gültige Ausbildungsbescheinigungen anderer österreichischen Bundesländer“
+* **§ 9e Abs 8:** „Zeitlich und sachlich gültige Ausbildungsbescheinigungen anderer österreichischen Bundesländer, welche für
+  berufliche Verwender, nach den im jeweiligen Bundesland im Zeitpunkt der Erlassung des § 9e Abs. 8 des gegenständlichen Gesetzes,
+  in Ausführung des Art. 5 der Richtlinie 2009/128/EG geltenden landesrechtlichen Bestimmungen ausgegeben wurden, gelten den Wiener
+  Ausbildungsbescheinigungen als gleichwertig“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -61,7 +64,12 @@ Gesetz als Fundstelle. Die Lesarten unten sind durch keine Entscheidung belegt.
   (`StmkPSMG.Bescheinigung.verlaesslich`, hier mitverwendet); der fünfte Jahrestag ist `offen`.
 * **Sechs Jahre (§ 9e Abs 2 lit b):** vom Antragstag zurückgerechnet, ohne Verschiebung (bloßer Zeitablauf; Gegenlesart: der
   vorangehende Werktag des zurückgerechneten Tages). Der sechste Jahrestag ist noch „nicht länger“.
-* **„innerhalb der letzten zwei Jahre vor Ablauf“:** Der Kurs genau zwei Jahre vor dem Ablauftag ist `offen`.
+* **„innerhalb der letzten zwei Jahre vor Ablauf“:** Der Kurs genau zwei Jahre vor dem Ablauftag ist `offen`, ebenso ein Kurs
+  zwischen Antrag und Ablauf.
+* **29. Februar:** Beim Zurückrechnen wird er auf den 28. Februar gesetzt; bei einem Antrag am 29. Februar gilt ein Abschluss am
+  28. Februar sechs Jahre davor noch als nicht älter.
+* **Anderes Bundesland (§ 9e Abs 8):** Maßgeblich ist das Landesrecht bei Erlassung des Abs 8 (statischer Bezug nach dem
+  Wortlaut); ob eine Bescheinigung danach ausgegeben ist, ist eine Eingabe.
 
 ## Befunde
 
@@ -82,7 +90,7 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert p9e/abs1: Antrag (Verfahren).
 * @nicht-modelliert p9e/abs4: Beilagen zum Antrag.
 * @nicht-modelliert p9e/abs6: Schriftform beim weiteren Verlängern.
-* @nicht-modelliert p9e/abs9: Untersagung im Einzelnen; `Gleichwertig.ersetzt` nimmt sie als Eingabe.
+* @nicht-modelliert p9e/abs9: Untersagung im Einzelnen; `ersetztWiener` nimmt sie als Eingabe.
 * @nicht-modelliert p9b/abs2: Anerkennung anderer Ausbildungen mit Bescheid (Verfahren); der anerkannte Nachweis ist Eingabe (`Nachweis.anerkannt`).
 * @nicht-modelliert p9b/abs3: Verordnungsermächtigung zur Gleichwertigkeit.
 * @nicht-modelliert p9c/abs3: Verweis auf § 9b Abs 2 und 3 (dieselbe Anerkennung für Fortbildungen; Verfahren).
@@ -192,11 +200,12 @@ structure Verlaengerung where
   kurs : Option Datum
   vorgeschichte : Vorgeschichte
 
-/-- Der Kurs als Voraussetzung. Ein Kurs nach dem Antragstag ist noch nicht nachgewiesen. -/
+/-- Der Kurs als Voraussetzung. Abs 5 verlangt nicht ausdrücklich, dass er vor dem Antrag liegt; ein Kurs danach, aber im
+    Zeitfenster, kann im Verfahren nachgewiesen werden oder nicht (`offen`). -/
 def Verlaengerung.kursErfuellt (v : Verlaengerung) : Wertung :=
   match v.kurs with
   | none => .nein
-  | some k => if Datum.lt v.antragstag k then .nein else kursImFenster k v.ablauf
+  | some k => if Datum.lt v.antragstag k then und (kursImFenster k v.ablauf) .offen else kursImFenster k v.ablauf
 
 /-- Ob die Behörde zu verlängern hat. Ab 14. Dezember 2024: Kurs und Verlässlichkeit; davor (ab 12. August 2015) nennt Abs 5 nur
     den Kurs, ohne Verlässlichkeit bleibt es wegen Abs 7 `offen`. Ein Antrag nach Ablauf ist `offen`, weil Abs 5 keine Frist nennt.
@@ -221,11 +230,13 @@ def entziehung (v : Vorgeschichte) (stichtag : Datum) : Wertung := nicht (verlae
 
 /-! ## Bescheinigungen anderer Länder und Mitführen (§ 4 Abs 3 und 4, § 9e Abs 8) -/
 
-/-- Ob eine Bescheinigung eines anderen österreichischen Bundeslandes die Wiener ersetzt: gültig und nicht vom Magistrat
-    untersagt. Ausländische Bescheinigungen nennt Abs 8 nicht.
+/-- Ob eine Bescheinigung eines anderen österreichischen Bundeslandes die Wiener ersetzt: gültig, nicht vom Magistrat untersagt
+    und nach dem Landesrecht ausgegeben, das bei Erlassung des § 9e Abs 8 galt (`nachDamaligemRecht`). Ausländische
+    Bescheinigungen nennt Abs 8 nicht.
 
 @key p9e/abs8 -/
-def ersetztWiener (anderesBundesland gueltig untersagt : Bool) : Bool := anderesBundesland && gueltig && !untersagt
+def ersetztWiener (anderesBundesland gueltig untersagt : Bool) (nachDamaligemRecht : Wertung) : Wertung :=
+  und (ofBool (anderesBundesland && gueltig && !untersagt)) nachDamaligemRecht
 
 /-- Was beim Verwenden mitgeführt wird. -/
 structure Mitfuehren where
@@ -275,8 +286,9 @@ example : ({ musterVerlaengerung with kurs := some ⟨2025, 6, 30⟩ } : Verlaen
 example : ({ musterVerlaengerung with antragstag := ⟨2027, 6, 30⟩ } : Verlaengerung).ergebnis = some .ja ∧
     ({ musterVerlaengerung with antragstag := ⟨2027, 7, 1⟩ } : Verlaengerung).ergebnis = some .offen := by decide +kernel
 
-/-- Ein Kurs nach dem Antragstag zählt nicht. -/
-example : ({ musterVerlaengerung with kurs := some ⟨2027, 6, 1⟩ } : Verlaengerung).ergebnis = some .nein := by decide +kernel
+/-- Ein Kurs nach dem Antragstag, aber vor dem Ablauf: `offen`; nach dem Ablauf: `nein`. -/
+example : ({ musterVerlaengerung with kurs := some ⟨2027, 6, 1⟩ } : Verlaengerung).ergebnis = some .offen ∧
+    ({ musterVerlaengerung with kurs := some ⟨2027, 7, 1⟩ } : Verlaengerung).ergebnis = some .nein := by decide +kernel
 
 /-- Zwei Verwaltungsstrafen: Ein Antrag ab dem 14. Dezember 2024 scheitert, einer davor ist `offen`. -/
 theorem verlaengerung_alt_ohne_verlaesslichkeit :
@@ -322,7 +334,8 @@ example : entziehung ⟨[⟨2025, 2, 1⟩], []⟩ ⟨2027, 1, 4⟩ = .ja ∧ ent
 example : (⟨true, true, false⟩ : Mitfuehren).verstoesse = [.lichtbild1000] ∧
     (⟨true, false, false⟩ : Mitfuehren).verstoesse = [.bescheinigung1000, .lichtbild1000] ∧
     (⟨true, true, true⟩ : Mitfuehren).verstoesse = [] ∧
-    ersetztWiener true true false = true ∧ ersetztWiener false true false = false ∧
-    ersetztWiener true false false = false ∧ ersetztWiener true true true = false := by decide
+    ersetztWiener true true false .ja = .ja ∧ ersetztWiener false true false .ja = .nein ∧
+    ersetztWiener true false false .ja = .nein ∧ ersetztWiener true true true .ja = .nein ∧
+    ersetztWiener true true false .nein = .nein ∧ ersetztWiener true true false .offen = .offen := by decide
 
 end AustrianLawLean.WrPSMG.Bescheinigung

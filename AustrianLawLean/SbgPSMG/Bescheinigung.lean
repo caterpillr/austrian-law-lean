@@ -53,6 +53,10 @@ diesem Gesetz als Fundstelle.
 * **Fünf Jahre (§ 6 Abs 6):** vom Antragstag zurück, gerechnet wie in `StmkPSMG.Bescheinigung.verlaesslich`; der fünfte Jahrestag ist
   `offen`. Maßgeblich ist der Tag der Verurteilung bzw. Bestrafung; der Aufrufer gibt nur rechtskräftige an.
 * **„vor Ablauf ihrer Gültigkeit“:** Der letzte Gültigkeitstag zählt noch (Abs 10 Z 1: ungültig erst „mit Ablauf des Tages“).
+  Ein Ansuchen danach ist höchstens `offen`: nur soweit das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb auf einen Werktag rückt oder
+  im Frühjahr 2020 verlängert war (`Grundlagen.GrundverkehrFrist.antragsfrist`; das Ansuchen ist eine befristete Handlung, anders
+  als die Rückrechnung von zwei und fünf Jahren). Gegenlesart: Die Gültigkeit endet nach Abs 10 und nichts rückt.
+* **29. Februar:** Beim Zurückrechnen wird er auf den 28. Februar gesetzt (siehe `WrPSMG.Bescheinigung`).
 
 ## Befunde
 
@@ -64,7 +68,7 @@ diesem Gesetz als Fundstelle.
 
 * **§ 6 Abs 5 Z 1 bis 4:** welche Aus- und Fortbildungen zählen; der Abschlusstag einer zählenden ist Eingabe.
 * **§ 6 Abs 7:** Beilagen und Erklärung.
-* **§ 6 Abs 12 letzter Satz:** Untersagung bei Bescheinigungen anderer Länder.
+* **§ 6 Abs 12 letzter Satz:** die Voraussetzungen der Untersagung bei Bescheinigungen anderer Länder; die Untersagung ist Eingabe.
 * **§ 29 Abs 1, 3 und 4:** Übergang 2013 bis 2015.
 
 Zuordnung der übrigen Stellen:
@@ -126,7 +130,9 @@ def Antrag.ausstellen (a : Antrag) : Option Wertung :=
 @key p6/abs8 -/
 def Antrag.verlaengern (a : Antrag) (ausgestellt ablauf : Datum) : Option Wertung :=
   if Datum.lt a.antragstag geltungsbeginn then none
-  else some (und (GrundverkehrFrist.antragsfrist ausgestellt ablauf a.antragstag) (und a.geeignet a.zuverlaessig))
+  else
+    let frist := GrundverkehrFrist.antragsfrist ausgestellt ablauf a.antragstag
+    some (und (if Datum.lt ablauf a.antragstag then und frist .offen else frist) (und a.geeignet a.zuverlaessig))
 
 /-- **Gültig am Tag `t`** (§ 6 Abs 10): bis zum Ende des Ablauftags, wenn sie nicht beschädigt oder unkenntlich ist.
 
@@ -134,12 +140,13 @@ def Antrag.verlaengern (a : Antrag) (ausgestellt ablauf : Datum) : Option Wertun
 def gueltigAm (ablauf t : Datum) (beschaedigt : Bool) : Bool := Datum.le t ablauf && !beschaedigt
 
 /-- Ob eine Bescheinigung beim Verwenden reicht (§ 6 Abs 9 und 12): gültig; die Salzburger nur mit Lichtbildausweis, eine aus
-    einem anderen Bundesland braucht ihn, wenn sie selbst kein Lichtbild hat.
+    einem anderen Bundesland braucht ihn, wenn sie selbst kein Lichtbild hat, und reicht nicht, wenn die Behörde die Befugnisse mit
+    Bescheid untersagt hat (`untersagt`).
 
 @key p6/abs9
 @key p6/abs12 -/
-def reicht (salzburger ohneLichtbild gueltig ausweisDabei : Bool) : Bool :=
-  gueltig && (ausweisDabei || (!salzburger && !ohneLichtbild))
+def reicht (salzburger ohneLichtbild gueltig ausweisDabei untersagt : Bool) : Bool :=
+  gueltig && (salzburger || !untersagt) && (ausweisDabei || (!salzburger && !ohneLichtbild))
 
 /-- Ob die Bescheinigung für ungültig zu erklären ist (§ 6 Abs 11): Die Voraussetzungen liegen nicht mehr vor oder lagen schon
     anfangs nicht vor.
@@ -157,6 +164,7 @@ theorem sbg_verlaengerung_ohne_fortbildung_nein (a : Antrag) (g h : Datum) (hf :
   unfold Antrag.verlaengern Antrag.geeignet
   simp only [hg, hf, halt]
   cases (GrundverkehrFrist.antragsfrist g h a.antragstag) <;>
+    cases (Datum.lt h a.antragstag) <;>
     cases (if Datum.lt a.antragstag a.ausbildung then true else false) <;>
     cases a.zuverlaessig <;> simp [und, oder]
 
@@ -174,6 +182,11 @@ example : ({ musterAntrag with ausbildung := ⟨2025, 3, 1⟩, fortbildung := no
     ({ musterAntrag with fortbildung := none } : Antrag).verlaengern ⟨2021, 4, 1⟩ ⟨2027, 3, 31⟩ = some .nein := by
   decide +kernel
 
+/-- Ablauf am Samstag, 27. Februar 2027: am Montag, 1. März, `offen`, am Dienstag `nein`. -/
+example : musterAntrag.verlaengern ⟨2021, 2, 1⟩ ⟨2027, 2, 27⟩ = some .offen ∧
+    ({ musterAntrag with antragstag := ⟨2027, 3, 2⟩, ausbildung := ⟨2027, 1, 4⟩ } : Antrag).verlaengern
+      ⟨2021, 2, 1⟩ ⟨2027, 2, 27⟩ = some .nein := by decide +kernel
+
 /-- Verlängern nach Ablauf: nein; am Ablauftag: ja. -/
 example : musterAntrag.verlaengern ⟨2021, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     musterAntrag.verlaengern ⟨2021, 2, 1⟩ ⟨2027, 2, 25⟩ = some .nein := by decide +kernel
@@ -190,8 +203,10 @@ example : gueltigAm ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ false = true ∧ gueltig
     gueltigAm ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ true = false := by decide
 
 /-- Die Salzburger Bescheinigung gilt nur mit Ausweis; eine aus einem anderen Land mit Lichtbild auch ohne. -/
-example : reicht true false true false = false ∧ reicht true false true true = true ∧ reicht false false true false = true ∧
-    reicht false true true false = false ∧ reicht false true true true = true ∧ reicht true false false true = false := by decide
+example : reicht true false true false false = false ∧ reicht true false true true false = true ∧
+    reicht false false true false false = true ∧ reicht false true true false false = false ∧
+    reicht false true true true false = true ∧ reicht true false false true false = false ∧
+    reicht false false true true true = false := by decide
 
 example : fuerUngueltigZuErklaeren .ja .nein = .ja ∧ fuerUngueltigZuErklaeren .ja .ja = .nein ∧
     fuerUngueltigZuErklaeren .offen .ja = .offen := by decide
