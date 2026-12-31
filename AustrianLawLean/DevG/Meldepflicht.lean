@@ -85,13 +85,17 @@ def hoechststrafeEuro : Nat := 5000
     @key 20011407/p4 -/
 def befreit (bedienstetMitDienstortImAusland oesterreicher : Bool) : Bool := bedienstetMitDienstortImAusland && oesterreicher
 
-/-- § 19 Abs 1 bis 3 und § 20: Meldepflichtig ist der Inländer. Grenze 100 000 Euro (in Cent) je Geschäftsfall; bei Miete und Pacht
+/-- § 19 Abs 1 bis 3 und § 20: Meldepflichtig ist der Inländer bei einem Geschäft mit einem Ausländer oder dem Ausland
+    (`mitAusland`); ein Kauf zwischen zwei Inländern ist es nicht, auch wenn die Liegenschaft im Ausland liegt. Wickelt ein
+    inländischer Notar eine Erbschaft an Ausländer oder den Verkauf einer inländischen Liegenschaft zwischen zwei Ausländern ab,
+    meldet er; das rechnet die Funktion nicht. Grenze 100 000 Euro (in Cent) je Geschäftsfall; bei Miete und Pacht
     die Summe der Meldeperiode. Schenkungen und Erbschaften von Liegenschaften zählen mit dem Verkehrswert (§ 18 Abs 3).
     @key 20011407/p19/abs1
     @key 20011407/p19/abs2
     @key 20011407/p19/abs3
     @key 20011407/p20 -/
-def liegenschaftMeldepflichtig (inlaender : Bool) (betragCent : Nat) : Bool := inlaender && decide (10000000 ≤ betragCent)
+def liegenschaftMeldepflichtig (inlaender mitAusland : Bool) (betragCent : Nat) : Bool :=
+  inlaender && mitAusland && decide (10000000 ≤ betragCent)
 
 /-- § 9: Direktinvestitionen ab 500 000 Euro je Geschäftsfall; eine Auflösung oder vollständige Veräußerung immer.
     @key 20011407/p9 -/
@@ -114,8 +118,9 @@ def wertpapiereMeldepflichtig (inlaender : Bool) (summeCent : Nat) : Bool := inl
 /-- **Satz (Grenzen):** Genau an der Grenze ist zu melden, einen Cent darunter nicht; die Auflösung einer Direktinvestition
 immer. -/
 theorem zabil_grenzen :
-    liegenschaftMeldepflichtig true 10000000 = true ∧ liegenschaftMeldepflichtig true 9999999 = false ∧
-      liegenschaftMeldepflichtig false 10000000 = false ∧ direktinvestitionMeldepflichtig true false 50000000 = true ∧
+    liegenschaftMeldepflichtig true true 10000000 = true ∧ liegenschaftMeldepflichtig true true 9999999 = false ∧
+      liegenschaftMeldepflichtig true false 10000000 = false ∧
+      liegenschaftMeldepflichtig false true 10000000 = false ∧ direktinvestitionMeldepflichtig true false 50000000 = true ∧
       direktinvestitionMeldepflichtig true false 49999999 = false ∧ direktinvestitionMeldepflichtig true true 0 = true ∧
       direktinvestitionMeldepflichtig false true 0 = false ∧ sonstigeMeldepflichtig true false 1000000000 0 = true ∧
       sonstigeMeldepflichtig true false 999999999 999999999 = false ∧ sonstigeMeldepflichtig true false 0 1000000000 = true ∧

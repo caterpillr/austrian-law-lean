@@ -1,0 +1,4 @@
+{"modul": "AustrianLawLean/Alltagsfristen/GSVG1.lean",
+ "ab_wann": {"zustellung": "Zustellung der Verständigung über das Ende der Versicherung",
+             "ausscheidenPension": "Ausscheiden aus der Pflichtversicherung"},
+ "zeilen": [{"summe": "81baec0b34", "id": "gsvgKvWeiter"}, {"summe": "6a7e3db15d", "id": "gsvgPvWeiter"}]}

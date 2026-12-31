@@ -23,7 +23,7 @@ Grundlage sind § 364 Abs 2 und § 364a ABGB. Stand 30. Dezember 2026.
 
 ## Nicht im Baum
 
-Polizei und Gemeindeverordnungen (siehe [Lärm und Betteln](laerm-betteln.md)), Mietzinsminderung, Schadenersatz, das Verfahren vor Gericht.
+Polizei und Gemeindeverordnungen (siehe [Lärm](laerm.md)), Mietzinsminderung, Schadenersatz, das Verfahren vor Gericht.
 
 ## Was bewiesen ist
 

@@ -63,6 +63,19 @@
       "kurz": "PAG",
       "gesetzesnummer": "20003819",
       "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40092104",
+      "hash": "sha256:9a5bd2e241f1bf27c488980f81a0b12b5f19b057198ae8cf29b908576e03491e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Herkunftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
       "nummer": "28",
       "dokumentnummer": "NOR40209614",
       "hash": "sha256:688c29c16f37579219801ae53329f6107601e90774ddf169e06215292a5b053c",

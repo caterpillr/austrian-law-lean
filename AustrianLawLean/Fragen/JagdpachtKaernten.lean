@@ -25,7 +25,7 @@ theorem ktn_pacht_drei_jahre_jagdkarte :
 open KtnJG.Pacht in
 /-- **Frage:** Dürfen in einem 300 ha großen Kärntner Revier ohne überwiegenden Bestand an Rot- oder Gamswild sechs Jäger
     ständig jagen?
-    **Antwort:** Ja: je angefangene volle 50 ha eine Person. Ein für dieses Jagdgebiet bestelltes und angelobtes Jagdschutzorgan zählt
+    **Antwort:** Ja: je 50 ha eine Person. Ein für dieses Jagdgebiet bestelltes und angelobtes Jagdschutzorgan zählt
     nicht dazu (§ 19 Kärntner Jagdgesetz 2000). Prüfen Sie zuerst, ob Rot- oder Gamswild überwiegt; dann sind 100 ha je
     Person nötig. -/
 theorem ktn_jaegerzahl_dreihundert_hektar :

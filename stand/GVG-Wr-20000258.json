@@ -1,0 +1,119 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000258",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40004842",
+      "ohne_normtext": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40004836",
+      "hash": "sha256:2b365735e1395852793b5246e4fa0ba86d3f522f2d402d50ca61da27fa0575ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40004837",
+      "hash": "sha256:06beba29e4fce65452b6a3df9586c5d5501a4827e4b05ac645376fad12cfb649",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40004838",
+      "hash": "sha256:e15108ff22afc8b11c4710720a9c4e17609089ff126872dcfe5f84686d09774e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40012870",
+      "hash": "sha256:892e6698ef5061dd94b4ddb09d8cd500c1b1da6cd311d97c8fd71130a5f10952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LWI40004839"
+      ]
+    },
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40004840",
+      "hash": "sha256:c0c14a840bd4770275f910dd7c8847b08779cb3c7e432de291e25affe565e938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "GVG Wr",
+      "gesetzesnummer": "20000258",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40004841",
+      "hash": "sha256:2790f1dcaf77b7a8b2e79c2d8480c20c9783cf4122013ebef0be0a9b9b224f9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GVG Wr §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrGrvG/Gesetz.lean"
+      ]
+    }
+  ]
+}

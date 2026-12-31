@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Neue Selbständige (ohne Gewerbeschein): bis zu diesen Einkünften im Jahr nicht pflichtversichert, außer Sie erklären, darüber zu liegen | 6 613,20 € | unverändert | [§ 2 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264392/NOR40264392.html), [§ 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40210875/NOR40210875.html) · [Modell](AustrianLawLean/GSVG/Beitragsgrundlage.lean) |

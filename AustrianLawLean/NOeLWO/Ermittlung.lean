@@ -28,7 +28,7 @@ nehmen den Wahltag und geben vor dem 24. Oktober 2019 `none` (das Modell kennt d
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Rechtssätze; Norm „Landwirtschaftskammer-Wahlordnung“ und „Landwirtschaftskammer“ bei Vfgh, Vwgh, Justiz
+Abgefragt im RIS (Rechtssätze; Norm ‚Landwirtschaftskammer-Wahlordnung‘ und „Landwirtschaftskammer“ bei Vfgh, Vwgh, Justiz
 und Lvwg, Suchwort „Wahlzahl“ bei Vfgh und Vwgh): keine Entscheidung, die die Wahlzahl, die Mandatsverteilung oder die
 Sperrklausel dieser Ordnung auslegt. Die beiden Lvwg-Treffer (LVwG-W-11/001-2015, § 25) betreffen das Wählerverzeichnis
 und sind hier nicht modelliert. Die Modelle dieser Datei sind der Gesetzeswortlaut.

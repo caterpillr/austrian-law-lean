@@ -1,0 +1,39 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000044",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "GVV Stmk",
+      "gesetzesnummer": "20000044",
+      "land": "Steiermark",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "LST40033875",
+      "hash": "sha256:c997ce9998d552b5886fa6d2948b9a3b55d13667d35ed79e4c092bb0e61e665d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ],
+      "notiz": "nur gelesen und zitiert (Spannungen)"
+    },
+    {
+      "kurz": "GVV Stmk",
+      "gesetzesnummer": "20000044",
+      "land": "Steiermark",
+      "art": "Art.",
+      "nummer": "17",
+      "dokumentnummer": "LST40033876",
+      "hash": "sha256:5b8706cd39bfa708a96506d5a85027ee505afa06756c0f36bf008a00e1f3b531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ],
+      "notiz": "nur gelesen und zitiert (Spannungen)"
+    }
+  ]
+}

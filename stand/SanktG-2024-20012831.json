@@ -1,0 +1,116 @@
+{
+  "gesetzesnummer": "20012831",
+  "indizes": [
+    "12/05 Sonstiges Internationale Angelegenheiten"
+  ],
+  "normen": [
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40283186",
+      "hash": "sha256:ae12e2d0ee97f46393a79147096b7f9a623c4ca0f773333a99bb1759cb3284fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ],
+      "notiz": "Vorfassung bis 23. Dezember 2026, zum Vergleich",
+      "historisch": [
+        "NOR40268351"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40283188",
+      "hash": "sha256:d96769095f01d06622628526ca44d572f713859f7808b07ad673097127d6c314",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "NOR40283189",
+      "hash": "sha256:e5fb52672fa5718c79d60fbc0b5aa27300ceb740631d2a3679f404b091cb0f5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16e",
+      "dokumentnummer": "NOR40283192",
+      "hash": "sha256:f6f7faf032232dca9e2b2acaf6fe497b868896f60427fed9ea1ac24f94628d43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16g",
+      "dokumentnummer": "NOR40283194",
+      "hash": "sha256:2a8fc98c7902479e07ef0101ce2857a924d30a64a1a83d27f2bab35a8c5cf212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "16h",
+      "dokumentnummer": "NOR40283195",
+      "hash": "sha256:8a76dd5fa957ae85eda2f808bd4a34b169e65193f3cab9885a8a34c4d123e900",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Strafbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40268368",
+      "hash": "sha256:4ba7ae00abc84a8a6ea0e2065bafe1197461543f90f1385639c762b2f92211be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Verwaltungsstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "SanktG 2024",
+      "gesetzesnummer": "20012831",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40268369",
+      "hash": "sha256:7908a71631a741fa263b7c9786d4edacee152e214603f936a15b8dab43e24e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanktG/Verwaltungsstrafen.lean"
+      ]
+    }
+  ]
+}

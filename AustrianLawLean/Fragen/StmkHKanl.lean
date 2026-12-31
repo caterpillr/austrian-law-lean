@@ -65,7 +65,7 @@ theorem frage_mangelfrist_fuenf_jahre :
       mangelfristHoechstWochen false false = some 8 := by
   decide
 
-/-- **Frage:** Meine neue Heizung in der Steiermark ging am 1. März 2027 in Betrieb. Bis wann muss die erste Überprüfung sein?
+/-- **Frage:** Ihr neuer Heizkessel für Gas, Öl oder Holz in der Steiermark ging am 1. März 2027 in Betrieb. Bis wann muss die erste Überprüfung sein?
     **Antwort:** Bis 29. März 2027, vier Wochen nach der Inbetriebnahme (§ 20 Abs 1 StHKanlG 2021). Am 30. März ist nicht sicher,
     ob Sie noch rechtzeitig sind, ab dem 31. März ist es zu spät. Fehlt die Überprüfung, erinnert Sie die Überwachungsstelle
     schriftlich. Legen Sie ihr den Nachweis nicht binnen acht Wochen vor, ordnet die Behörde die Überprüfung auf Ihre Kosten an

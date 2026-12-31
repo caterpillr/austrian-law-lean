@@ -55,12 +55,12 @@ theorem frage_invkg_zusammenrechnung :
     mindestanteilErreicht true ⟨0, [400], [⟨600, false, 0, .ja, .nein, .nein, .nein⟩], false⟩ = .ja := by
   decide
 
-/-- **Frage:** Sie leben in Österreich und haben im März 2027 eine Wohnung in Italien um 150 000 Euro gekauft. Müssen Sie das
-melden?
+/-- **Frage:** Sie leben in Österreich und haben im März 2027 von einer Italienerin in Rom deren Wohnung dort um 150 000 Euro
+gekauft. Müssen Sie das melden?
     **Antwort:** Ja. Ab 100 000 Euro melden Sie den Kauf an die Oesterreichische Nationalbank, bis 15. April 2027. Sonst droht
 eine Geldstrafe bis 5 000 Euro (Meldeverordnung ZABIL 1/2022 §§ 19 bis 21, § 10 Devisengesetz 2004). -/
 theorem frage_zabil_liegenschaft :
-    liegenschaftMeldepflichtig true 15000000 = true ∧ meldetermin 2027 3 = some ⟨2027, 4, 15⟩ ∧
+    liegenschaftMeldepflichtig true true 15000000 = true ∧ meldetermin 2027 3 = some ⟨2027, 4, 15⟩ ∧
       hoechststrafeEuro = 5000 := by decide +kernel
 
 /-- **Frage:** Sie leben in Österreich und halten Wertpapiere um 6 Millionen Euro bei einer Bank in der Schweiz. Müssen Sie das

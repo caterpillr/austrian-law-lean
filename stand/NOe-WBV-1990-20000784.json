@@ -1,0 +1,102 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000784",
+  "normen": [
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40007477",
+      "hash": "sha256:bf63282d2c36ead6c57fa8255c281c5cfcd15ba21399275d28b03dccedede8fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40007478",
+      "hash": "sha256:2bd1aa76784ed6f28c58281bbf04198acd922c37bd985225c3d8cf99df5df1a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40007479",
+      "hash": "sha256:a7977ef036c07de227d5a1d72ae9d7eee9d4ff337c7f6ac5b3100ecd6ce3a846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40007480",
+      "hash": "sha256:69801475eabab8a68710be59940b609d8fcf098364124d21f1afbcb6654d0abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40007481",
+      "hash": "sha256:3f145be85b17deca3558dcddcf04ba416cc7bb6d44106a224067d4648e77861c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40007482",
+      "hash": "sha256:879ddec81f7ae4348a7187e6639e7fb9e1db778dc178031bedf2e6f9af30045b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ-WBV 1990",
+      "gesetzesnummer": "20000784",
+      "land": "Niederösterreich",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40007483",
+      "dateien": [
+        "AustrianLawLean/NOeWBV1990/Wohnbeihilfe.lean",
+        "AustrianLawLean/NOeWBV1990/Tabelle.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "gesetzesnummer": "20011618",
+  "normen": [
+    {
+      "kurz": "SFBG",
+      "gesetzesnummer": "20011618",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40236637",
+      "hash": "sha256:a81bbfdc67fff86796400ca39b64650c7fd900a0114f0c0957fcb3c7678a8f4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SFBG/Mindestanteile.lean"
+      ]
+    },
+    {
+      "kurz": "SFBG",
+      "gesetzesnummer": "20011618",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40275240",
+      "hash": "sha256:9b67b16c2702b94c5f0d2c1dbdc8b49a885c5f90c2349212ec5ec350a6e7e420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SFBG/Mindestanteile.lean"
+      ],
+      "historisch": [
+        "NOR40236638"
+      ]
+    },
+    {
+      "kurz": "SFBG",
+      "gesetzesnummer": "20011618",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40275241",
+      "hash": "sha256:7924be593e02ec5de6bb436baa20390ef6d79795c2460d10d120be70c1bfb469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SFBG/Mindestanteile.lean"
+      ],
+      "historisch": [
+        "NOR40236639"
+      ]
+    },
+    {
+      "kurz": "SFBG",
+      "gesetzesnummer": "20011618",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40275242",
+      "hash": "sha256:966b30806b95be08b7419749e79279be0eed2d172f3c7b384db04c3a1a16bfa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SFBG/Bussgeld.lean"
+      ],
+      "historisch": [
+        "NOR40236640"
+      ]
+    },
+    {
+      "kurz": "SFBG",
+      "gesetzesnummer": "20011618",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40236641",
+      "hash": "sha256:0d62babc4f83ea5be45db2544bd09c4a24f0cbec3f5c6c75fb577715a9c6ef4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SFBG/Bussgeld.lean"
+      ]
+    }
+  ]
+}

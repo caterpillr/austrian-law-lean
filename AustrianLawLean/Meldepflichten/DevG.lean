@@ -15,8 +15,8 @@ namespace AustrianLawLean.Meldepflichten.DevG
 
 /-- Liegenschaftsgeschäfte mit dem Ausland: Meldung ab 100 000 Euro bis zum 15. des Folgemonats. -/
 theorem zabil_liegenschaft_melden :
-    AustrianLawLean.DevG.Meldepflicht.liegenschaftMeldepflichtig true 10000000 = true ∧
-    AustrianLawLean.DevG.Meldepflicht.liegenschaftMeldepflichtig true 9999999 = false ∧
+    AustrianLawLean.DevG.Meldepflicht.liegenschaftMeldepflichtig true true 10000000 = true ∧
+    AustrianLawLean.DevG.Meldepflicht.liegenschaftMeldepflichtig true true 9999999 = false ∧
     AustrianLawLean.DevG.Meldepflicht.meldetermin 2027 3 = some ⟨2027, 4, 15⟩ := by decide +kernel
 
 /-- Wertpapiere außerhalb inländischer Depots: Meldung je Quartal ab 5 Millionen Euro, bis zum 15. des Folgemonats. -/

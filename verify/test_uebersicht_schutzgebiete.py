@@ -220,7 +220,7 @@ WORT_VERBOT = {'aufenthaltEingriff': 'Aufenthalt und Eingriffe verboten',
 SOLL_TREFFER = 423
 
 SOLL_ZEILEN = ["f20bbca38fb7", "5413e097d66d", "650b8819ea86", "5350f7b0c7d6", "a55ac3a095ac", "6cc5a9855975", "7a1d47671232", "911a4304f13f", "1dc02d7616bf", "e6023656cc93", "1dec34e448db", "e7cfdb4b28c3", "8cd4497fd308", "ca36d7854355", "3a869cc5b342", "f9dfb0195472", "638451c52c2f", "9fb27c42b473", "9daa8da4623d", "37fd948c74ba", "7d681dd07a7f", "a3f1c75fec6e", "e8bd84fb933c", "6e3dfc17a472", "eb7add621464", "65e6bd7d316c"]
-SOLL_REST = "6f0e9a610189"
+SOLL_REST = "1a4ed325478c"
 SOLL_DATEN = "c9d8c3df6865"
 SOLL_ANZAHL = {"Burgenland": 9, "Kärnten": 43, "Niederösterreich": 76, "Oberösterreich": 120, "Salzburg": 28,
                "Steiermark": 130, "Tirol": 19, "Vorarlberg": 24, "Wien": 1}
