@@ -56,10 +56,14 @@ der dritten, kleineren Versicherung, nennt der Satz sie nach dem Wortlaut, obwoh
 **Annahmen:** (1) Die Monate der letzten 15 Jahre sind schon nach Abs 4 lit b ohne Doppelzählung angegeben, mit den Monaten
 des Pensionsbezugs nach lit a. (2) Ob ein Unfall nach dem Übertritt eintrat, ist Eingabe.
 
+## Lesarten
+
+* § 129 Abs 7 Satz 2 (Fälle des § 132 Abs 3): Die Zugehörigkeit wird nach den Abs 1 bis 5 neu festgestellt
+  (`zustaendigBeiWeiterem`). Gegenlesart: Der Satz verweist auf eine eigene, nicht geregelte Feststellung.
+
 ## Nicht modelliert
 
 @nicht-modelliert p129/abs4/lita: Monate eines früheren Pensionsanspruchs zählen als Ersatz- oder Beitragsmonate der zahlenden Versicherung, die Monatszahlen der Eingabe enthalten sie
-@nicht-modelliert p129/abs7/satz2: Vorbehalt für die Zugehörigkeit in den Fällen des § 132 Abs 3, der hier nicht gelesen ist
 @nicht-modelliert p129/abs8/z2/satz1: Beiträge zur Höherversicherung nach ASVG und BSVG zählen als solche nach § 141 Abs 1, der nicht Teil dieses Pakets ist
 @nicht-modelliert p129/abs8/z2/satz2: Anmerkung des RIS zur aufgehobenen Z 3, kein Normtext
 @nicht-modelliert p129/abs8/z1/satz3: neutrale Zeiten der anderen Gesetze gelten als neutrale Zeiten des GSVG; ob eine Zeit neutral ist, entscheiden die anderen Gesetze
@@ -192,6 +196,15 @@ def zustaendig (laufendePensionBei : Option PV) (knappschaft245Abs7 : Bool) (abs
         | none => some .asvg)
     else abs5.orElse (fun _ => zugehoerigkeit m letzter)
 
+/-- § 129 Abs 7 Satz 2: In den Fällen des § 132 Abs 3 (Erwerbsunfähigkeitspension nach Rehabilitation eines Pensionsbeziehers) ist
+die Zugehörigkeit neu festzustellen. Lesart: nach den Abs 1 bis 5, der Vorrang der bisherigen Zugehörigkeit (Satz 1) gilt
+nicht. Gegenlesart: »nicht berührt« verweist auf eine eigene, hier nicht geregelte Feststellung. `fallAbs3`: ein Fall des
+§ 132 Abs 3 (`GSVG.PvErwerbsunfaehigkeit.anspruchNachReha`).
+    @key p129/abs7/satz2 -/
+def zustaendigBeiWeiterem (fallAbs3 : Bool) (laufendePensionBei : Option PV) (knappschaft245Abs7 : Bool) (abs5 : Option PV)
+    (m : Monate) (letzter : Option PV) : Option PV :=
+  zustaendig (if fallAbs3 then none else laufendePensionBei) knappschaft245Abs7 abs5 m letzter
+
 /-- § 129 Abs 6: Zugehörigkeit für Rehabilitation und Gesundheitsvorsorge. `zuletzt`: die Versicherungen, bei denen die Person
 zuletzt versichert war (bei mehreren gilt die Reihenfolge ASVG, GSVG, BSVG des Abs 4 lit b); `pensionBei`: die Versicherung der
 Pension. Wer beides ist, gilt als versichert.
@@ -297,6 +310,10 @@ theorem gsvg_rangfolge :
     rang129 .pflichtErwerb .bsvg < rang129 .ersatzWirksam .asvg ∧ rang129 .ersatzWirksam .bsvg < rang129 .freiwillig .asvg ∧
     rang129 .freiwillig .bsvg < rang129 .erziehung .asvg ∧ rang129 .erziehung .bsvg < rang129 .ersatzUnwirksam .asvg ∧
     rang129 .ersatzUnwirksam .gsvg = 13 := by decide
+
+theorem gsvg_zugehoerigkeit_nach_reha :
+    zustaendigBeiWeiterem false (some .asvg) false none ⟨10, 100, 0⟩ none = some .asvg ∧
+    zustaendigBeiWeiterem true (some .asvg) false none ⟨10, 100, 0⟩ none = some .gsvg := by decide
 
 theorem monate_zusammen :
     monateBeimGsvgTraeger .gsvg ⟨100, 80, 6⟩ = some 186 ∧ monateBeimGsvgTraeger .asvg ⟨100, 80, 6⟩ = none ∧
