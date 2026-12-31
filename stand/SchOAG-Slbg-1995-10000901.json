@@ -79,6 +79,226 @@
         "AustrianLawLean/SbgSchOAG/Schulsachaufwand.lean"
       ],
       "notiz": "Wohnsitzwechsel nach Aufnahme, Abs 1; Abs 2 (aliquot) nicht modelliert; Fassung seit 1. 9. 2017"
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40022820",
+      "hash": "sha256:d23b7c95019c4db4a1da1421f8f5c63e357f19a3700ab9762b9b8eea6e59f481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Ganztag.lean"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40024055",
+      "hash": "sha256:002dfc9a2e31769c95cb405bc036489449b9e578831ea3fbbbe80e2c30f22245",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Ganztag.lean"
+      ],
+      "historisch": [
+        "LSB40021400"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40025993",
+      "hash": "sha256:d845e82eeea059250078da91b899e2cf8492251dae7104da6de01a1d2c6e75da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Ganztag.lean"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40021404",
+      "hash": "sha256:e4ea4a245aba57d259fe311db2831b8c0fa5b441324d31baa05304f1892a54ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Ganztag.lean"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40021397",
+      "hash": "sha256:208451dfd7d346dfda2b04df286daf89d6de87e38aafdce9d5a1c51b6c57ef17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Errichtung.lean"
+      ],
+      "historisch": [
+        "LSB40007967"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28c",
+      "dokumentnummer": "LSB40021410",
+      "hash": "sha256:17277a57dc4b86ad45b514dc685d73c7ac8216b1820fd6f64149ca16ee4e5ca0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LSB40022830",
+      "hash": "sha256:ecd21f77f214d3682c0c6b3a296b1658fffabf13df920b8deeccdd0aed693a94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Errichtung.lean"
+      ],
+      "historisch": [
+        "LSB40021420",
+        "LSB40014925"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40027878",
+      "hash": "sha256:eea4a2b6ffb0cd24b789ae4f11a2b798c76359e6969b6296849f3d0dc5ec82b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ],
+      "historisch": [
+        "LSB40027877"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40021416",
+      "hash": "sha256:a2d1bd2bbfad0d24366780ff0534e70f7958babde1a0afbff7b4589caaa1b05f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ],
+      "historisch": [
+        "LSB12010121"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40022828",
+      "hash": "sha256:cb30b6a3283eb5bd82e32a194c1224a35b41c2934d70bb874978f655337055de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ],
+      "historisch": [
+        "LSB40020906"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40021417",
+      "hash": "sha256:11fd205c683a706187a6886803123d7a3b251de8d7a876c2fc46ba0c87b33f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ],
+      "historisch": [
+        "LSB40017563"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40022829",
+      "hash": "sha256:f1f4517badc515a5a4b88f1e8f540209414374ca5c75cb763b2e622a83d566f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ],
+      "historisch": [
+        "LSB40020907"
+      ]
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40015665",
+      "hash": "sha256:11eecef2df68069feb3781465721d532837a623da5f5672d6c23a67b09753713",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ],
+      "historisch": [
+        "LSB12010126"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SchOAG Slbg 1995 §1",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sachaufwand.lean"
+      ]
     }
   ]
 }

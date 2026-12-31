@@ -61,18 +61,15 @@ Fundstelle. Der Begriff „Waldfläche“ nach dem Forstgesetz 1975 ist hier ein
 
 ## Nicht modelliert
 
-* **§ 4 Abs 3 und 4** (Mitführen und Vorweisen, Lichtbildausweis): nicht hier; die Strafe für das Fehlen des
-  Lichtbildausweises steht in `WrPSMG.Strafen` (Z 2 lit d).
-* **Die Ausbildung selbst** (§ 9b bis § 9e): nicht modelliert; der Besitz der Bescheinigung ist Eingabe.
+* **§ 4 Abs 3 und 4, § 9b bis § 9e** (Mitführen, Ausbildung, Bescheinigung): siehe `WrPSMG.Bescheinigung`; hier bleibt der Besitz
+  der Bescheinigung Eingabe.
 * **§ 12 Abs 3** (Übergang, siehe Lesarten).
 * **§ 6a Abs 1 und 4** (guter Pflanzenschutzpraxis, Vorsorgeprinzip, Integrierter Pflanzenschutz): nicht modelliert.
 * **Feststellung durch den Magistrat** (§ 6a Abs 3, „Im Zweifel … mit Bescheid“): ein Verfahren, nicht modelliert.
-* **Aufzeichnungen** (§ 5 Abs 2): in der Strafe als Z 2 lit a benannt, nicht hier.
+* **Aufzeichnungen** (§ 5 Abs 2): siehe `WrPSMG.Aufzeichnungen`.
 
 Zuordnung der übrigen Stellen:
 
-* @nicht-modelliert p4/abs3: In diesem Paket nicht aufgenommen: Mitführen und Vorweisen der Bescheinigung und des Lichtbildausweises.
-* @nicht-modelliert p4/abs4: In diesem Paket nicht aufgenommen: Mitführen und Vorweisen der Bescheinigung und des Lichtbildausweises.
 * @nicht-modelliert p6a/abs1: In diesem Paket nicht aufgenommen: allgemeine Grundsätze der sachgerechten Verwendung und des integrierten Pflanzenschutzes (Wertungen ohne Zahl).
 * @nicht-modelliert p6a/abs4: In diesem Paket nicht aufgenommen: allgemeine Grundsätze der sachgerechten Verwendung und des integrierten Pflanzenschutzes (Wertungen ohne Zahl).
 
