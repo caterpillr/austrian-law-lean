@@ -26,7 +26,8 @@ wird mit dem auf die Antragstellung folgenden Monatsersten wirksam.“
 **§ 30b GVBG (LST40030908, in Kraft seit 16. Juni 2023).** Abs 1 Z 4 lit a: Begleitung beim stationären Aufenthalt, „sofern das
 Kind das zehnte Lebensjahr noch nicht vollendet hat“. Abs 2: nahe Angehörige sind Ehegattin oder Ehegatte, Verwandte in gerader
 Linie, „Geschwister, Stief-, Wahl- und Pflegekinder sowie die Person“ in Lebensgemeinschaft; „Als Kinder im Sinne des Abs. 1
-Z 1 und 2 sind Personen zu verstehen, die das 18. Lebensjahr noch nicht vollendet haben.“ Abs 3: je Kalenderjahr höchstens das
+Z 1 und 2 sind Personen zu verstehen, die das 18. Lebensjahr noch nicht vollendet haben.“ (seit 31. Dezember 2026 „Z 1 und 3“,
+LGBl. Nr. 126/2026, Art 3 Z 2, § 43 Abs 25: Die Altersgrenze gilt dann auch für die Betreuung nach Z 3.) Abs 3: je Kalenderjahr höchstens das
 „Ausmaß der auf eine Woche entfallenden dienstplanmäßigen Dienstzeit“. Abs 4: darüber hinaus eine weitere Woche, wenn der
 Anspruch nach Abs 1 „verbraucht“ ist, für das erkrankte Kind, „das das zwölfte Lebensjahr noch nicht überschritten hat“, oder
 für das behinderte Kind mit erhöhter Familienbeihilfe. Abs 5: Bei Änderung der Wochendienstzeit ist Verbrauchtes umzurechnen;
@@ -216,11 +217,16 @@ structure Fall where
   /-- Die Pflege oder Betreuung ist notwendig; für Z 3 samt dem Ausfall der Betreuungsperson aus den dort genannten Gründen. -/
   notwendig : Wertung
 
+/-- Erster Tag, an dem Abs 2 die Altersgrenze auch auf Abs 1 Z 3 bezieht (LGBl. Nr. 126/2026). -/
+def kinderZ3Ab : Datum := ⟨2026, 12, 31⟩
+
 /-- § 30b Abs 1, 2, 8 und 8a: Ob der Grund eine Pflegefreistellung trägt (noch ohne Höchstausmaß). Fehlt der gemeinsame
 Haushalt, trägt nur die Pflege eines eigenen erkrankten Kindes (Abs 8), eines Elternteils oder der Partnerin oder des Partners
 (Abs 8a), bei einer bloß verunglückten Person ohne Haushalt `offen`; Z 2 verlangt den Haushalt, Z 3 nennt ihn nicht. Z 3 und 4
 gelten nur für die dort genannten Kinder (`kindImSinnDerZ3`). Als Kind im Sinn des Abs 1 Z 1 gilt nur, wer unter 18 ist
-(Abs 2); ein erwachsenes Kind ist als Verwandter in gerader Linie Angehöriger. Für Kinder der eingetragenen Partnerin oder
+(Abs 2), seit 31. Dezember 2026 auch im Sinn der
+Z 3 (LGBl. Nr. 126/2026; davor nannte Abs 2 die Z 2, die keine Kinder nennt, und Z 3 blieb ohne Altersgrenze); ein erwachsenes
+Kind ist als Verwandter in gerader Linie Angehöriger. Für Kinder der eingetragenen Partnerin oder
 des eingetragenen Partners (Abs 9, im Rahmen der Abs 1 bis 6, also ohne Abs 8) wird `naherAngehoeriger` gesetzt, nicht
 `eigenesKind`. `none` vor dem 16. Juni 2023.
 
@@ -238,7 +244,7 @@ def grundTraegt (stichtag : Datum) (f : Fall) : Option Wertung :=
         else if (f.eigenesKind && f.alter < 18) || f.elternOderPartner then (if f.krank then .ja else .offen)
         else .nein
     | .pflegeSonstige => Wertung.ofBool f.haushalt
-    | .betreuungsausfall => Wertung.ofBool f.kindImSinnDerZ3
+    | .betreuungsausfall => Wertung.ofBool (f.kindImSinnDerZ3 && (Datum.lt stichtag kinderZ3Ab || f.alter < 18))
     | .begleitung => Wertung.ofBool (f.kindImSinnDerZ3 && f.alter < 10)
     | .begleitungBehindert => Wertung.ofBool f.kindImSinnDerZ3))
 
@@ -476,6 +482,14 @@ theorem stmk_pflegefreistellung_grund :
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .begleitung, alter := 9 } = some .ja ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .begleitung, alter := 10 } = some .nein ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .begleitungBehindert, alter := 30 } = some .ja := by
+  decide +kernel
+
+/-- Beide Seiten (§ 30b Abs 2 und Abs 1 Z 3): Ein 17-jähriges Kind trägt die Betreuung am 1. Jänner 2027, ein 18-jähriges nur bis
+30. Dezember 2026. -/
+theorem stmk_betreuung_alter_grenze :
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .betreuungsausfall, alter := 17 } = some .ja ∧
+    grundTraegt ⟨2026, 12, 31⟩ { beispielFall with grund := .betreuungsausfall, alter := 18 } = some .nein ∧
+    grundTraegt ⟨2026, 12, 30⟩ { beispielFall with grund := .betreuungsausfall, alter := 18 } = some .ja := by
   decide +kernel
 
 /-- Die zweite Woche nach Abs 4 kommt erst nach der ersten: Ohne Grund des Abs 4 Z 2 endet der Anspruch nach einer

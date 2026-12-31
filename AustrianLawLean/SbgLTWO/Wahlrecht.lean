@@ -36,6 +36,14 @@ dieser Ordnung auslegt. Die Modelle dieser Datei sind der Gesetzeswortlaut.
 * **Wahlalter am Wahltag selbst (`sbg_wahlalter_am_wahltag`, `sbg_wahlalter_gegenlesart`):** Nach der Lesart des Modells ist
   das 16. Lebensjahr am Geburtstag vollendet, nach der Gegenlesart erst mit dessen Ablauf.
 
+## Fassung ab 1. Jänner 2027 (LGBl. Nr. 142/2026)
+
+§ 37 Abs 1 nennt ab 2027 die drei Fälle des Ausschlusses in einem Satz (bisher Abs 1 Satz 2 und Abs 2): `AustrianLawLean.LTWO.schliesstAus`
+rechnet unverändert. Abs 2 Satz 2 ordnet neu den Ausschluss mit dem Widerruf der bedingten Nachsicht an
+(`ausschlussNachWiderrufEingetreten`); `waehlbar` berücksichtigt diesen Ausschluss nicht, er ist daneben zu prüfen. § 20 ist nicht geändert. Die Wahlbezirke heißen nun Stimmbezirke und Wahlkreise. Der konsolidierte RIS-Text von § 37 (`LSB40027533`) enthielt am 31. Dezember 2026 die neue Fassung noch nicht; zitiert ist die
+Kundmachung. Nicht
+gerechnet: die übrigen Änderungen (Wahlkarte, Briefwahl, Wählerverzeichnis, §§ 91a und 91b).
+
 ## Annahmen (Lesarten)
 
 (1) Das Wahlalter wird nach der Lesart des Beginns des Geburtstags beurteilt (`Datum.vollendetAmAnfang`, § 903 ABGB); die
@@ -232,5 +240,31 @@ theorem sbg_ausschluss_endet_vor_wahl_offen :
 theorem sbg_wahlalter_entscheidung :
     wahlberechtigt mustPerson ⟨2016, 5, 31⟩ = false ∧ wahlberechtigt mustPerson ⟨2016, 6, 1⟩ = true ∧
       waehlbar mustPerson ⟨2018, 5, 31⟩ = .nein ∧ waehlbar mustPerson ⟨2018, 6, 1⟩ = .ja := by decide
+
+/-! ## Widerruf der bedingten Nachsicht (§ 37 Abs 2 Satz 2, ab 1. Jänner 2027) -/
+
+/-- § 37 Abs 2 Satz 2 in der Fassung LGBl. Nr. 142/2026: ‚Wird die bedingte Nachsicht widerrufen, so tritt mit dem Tag der
+Rechtskraft dieses Beschlusses der Ausschluss von der Wählbarkeit ein.‘ Ist durch den Widerruf am Tag `tag` der Ausschluss
+eingetreten? Ob er später wieder endet (§ 37 Abs 1), rechnet die Funktion nicht. Sie antwortet `ja` nur für Strafen über
+sechs Monaten; bei kürzeren ist offen, ob der Satz sie meint (Lesart: die Grenzen des Abs 1 für unbedingte Strafen).
+Beschlüsse, die vor 2027 rechtskräftig wurden: `offen`. Sind die Rechtsfolgen nach anderen Gesetzen ausgeschlossen, erloschen
+oder nachgesehen (Abs 2 Satz 1, `rechtsfolgenEntfallen`), schließt auch der Widerruf nicht aus. `none` für Tage vor 2027. -/
+def ausschlussNachWiderrufEingetreten (tag rechtskraftWiderruf : Datum) (v : Verurteilung)
+    (rechtsfolgenEntfallen : Bool) : Option Wertung :=
+  if Datum.lt tag ⟨2027, 1, 1⟩ then none
+  else some (
+    if rechtsfolgenEntfallen || v.nachsicht = .unbedingt then .nein
+    else if Datum.lt tag rechtskraftWiderruf then .nein
+    else if Datum.lt rechtskraftWiderruf ⟨2027, 1, 1⟩ then .offen
+    else if v.dauer.uebersteigt 6 then .ja else .offen)
+
+theorem sbg_widerruf_grenze :
+    ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ (strafe .bedingt 8) false = some .ja ∧
+    ausschlussNachWiderrufEingetreten ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ (strafe .bedingt 8) false = some .nein ∧
+    ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ (strafe .bedingt 6) false = some .offen ∧
+    ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2026, 12, 31⟩ (strafe .bedingt 8) false = some .offen ∧
+    ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ (strafe .unbedingt 8) false = some .nein ∧
+    ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ (strafe .bedingt 8) true = some .nein ∧
+    ausschlussNachWiderrufEingetreten ⟨2026, 12, 31⟩ ⟨2026, 12, 1⟩ (strafe .bedingt 8) false = none := by decide
 
 end AustrianLawLean.SbgLTWO

@@ -60,8 +60,8 @@ theorem frage_vertragsbediensteteooezeit_aufnahme :
 
 /-- **Frage:** Sie haben beim Land Oberösterreich Bescheide über eine Firma erlassen und wollen gleich danach dort arbeiten. Ist das
 erlaubt?
-**Antwort:** Das kommt darauf an. Sechs Monate nach dem Ende Ihres Dienstes ist es verboten, wenn alles zusammentrifft: Ihre Bescheide der
-letzten zwölf Monate hatten Einfluss auf die Stellung der Firma, die Tätigkeit kann das Vertrauen in Ihre frühere Arbeit beeinträchtigen,
+**Antwort:** Das kommt darauf an. Sechs Monate nach dem Ende Ihres Dienstes ist es verboten, wenn alles zusammentrifft: Ihre Entscheidungen
+der letzten zwölf Monate hatten Einfluss auf die Stellung der Firma, die Tätigkeit kann das Vertrauen in Ihre frühere Arbeit beeinträchtigen,
 die Firma unterliegt keiner Kontrolle durch einen Rechnungshof, und keine Ausnahme greift. Ausnahmen sind: Das Verbot erschwert Ihr
 Fortkommen unbillig, Ihr letztes Monatsentgelt liegt nicht über 17 Dreißigsteln der Höchstbeitragsgrundlage, der Dienstgeber hat Ihnen
 einen Grund zum vorzeitigen Austritt gegeben oder aus bestimmten Gründen gekündigt, oder Ihr befristetes Dienstverhältnis ist ausgelaufen.

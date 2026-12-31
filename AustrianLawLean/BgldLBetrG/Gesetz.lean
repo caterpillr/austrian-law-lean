@@ -69,8 +69,13 @@ Beide Entscheidungen betreffen frühere Fassungen; zu den modellierten Regeln de
 
 ## Geltungsbeginn
 
+Die Fassung gilt bis 31. Dezember 2026; ab dem 1. Jänner 2027 gilt LGBl. Nr. 104/2026, siehe `BgldLBetrG.Grundversorgung2027`. Für
+Kostenersatz, Rückerstattung, Kürzung und Entzug bei Leistungen, die vor 2027 gewährt wurden, gilt nach dessen § 22 Abs 3 weiter diese
+Fassung; die Funktionen hier sind dann mit einem Tag bis 31. Dezember 2026 auszuwerten (`anwendbaresRecht` dort). Ab 2027 antworten sie
+`offen` bzw. `none`.
+
 Jede Funktion hat einen Stichtag: § 2 und § 3 seit 1. September 2025 (§ 2 allein seit 21. Dezember 2024), § 4 seit 3. Oktober 2023,
-§ 5, § 5a und § 11a seit 21. Dezember 2024, § 11 seit 5. Dezember 2015. Vor dem Stichtag antwortet das Modell `offen` oder `none`.
+§ 5, § 5a und § 11a seit 21. Dezember 2024, § 11 seit 5. Dezember 2015. Vor dem Stichtag und ab dem 1. Jänner 2027 antwortet das Modell `offen` oder `none`.
 Die früheren Fassungen (ab 1. September 2006) sind nicht verglichen.
 
 ## Befunde
@@ -185,6 +190,12 @@ def regelVermutungGegen (f : Fall) : Wertung :=
 def ausschlussFeststeht (f : Fall) : Bool :=
   f.euStaat || f.betreuungAnders || f.zugewiesenAnders || (f.ohneZuweisung && !f.vertriebenenVO)
 
+/-- Ab dem 1. Jänner 2027 gilt das Gesetz in der Fassung des LGBl. Nr. 104/2026 (`BgldLBetrG.Grundversorgung2027`). -/
+def ende : Datum := ⟨2027, 1, 1⟩
+
+/-- Liegt der Stichtag außerhalb der modellierten Fassung, die seit `seit` und bis 31. Dezember 2026 gilt? -/
+def ausserhalb (stichtag seit : Datum) : Bool := Datum.lt stichtag seit || Datum.le ende stichtag
+
 /-- Seit diesem Tag gilt § 3 in der modellierten Fassung (LBG40028466); § 2 gilt seit 21. Dezember 2024 (LBG40027540). -/
 def stand2und3 : Datum := ⟨2025, 9, 1⟩
 
@@ -205,7 +216,7 @@ def stand11 : Datum := ⟨2015, 12, 5⟩
     Abs 1 nennt die Gruppen. Bei Z 3 schließt die festgestellte schuldhafte Nichtabschiebbarkeit aus (§ 2 Abs 5 Z 4). Sonst
     entscheidet die Hilfsbedürftigkeit; nach § 5a Abs 2 und 4 höchstens `offen`. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
-  if Datum.lt stichtag stand2und3 then offen
+  if ausserhalb stichtag stand2und3 then offen
   else if ausschlussFeststeht f || f.angehalten || f.ausgereist || !f.imBurgenland
       || !schutzgrundFeststehend f.schutz then nein
   else if f.schutz = .nichtAbschiebbar then
@@ -217,7 +228,7 @@ def heute : Datum := ⟨2026, 12, 28⟩
 
 /-- **Satz (Ausschluss geht vor):** Ein EU-Staatsangehöriger hat seit `stand2und3` keinen Anspruch, auch wenn er alle anderen
     Voraussetzungen erfüllt und sicher hilfsbedürftig ist. -/
-theorem ausschluss_geht_vor (stichtag : Datum) (ht : Datum.lt stichtag stand2und3 = false) (f : Fall) (h : f.euStaat = true) :
+theorem ausschluss_geht_vor (stichtag : Datum) (ht : ausserhalb stichtag stand2und3 = false) (f : Fall) (h : f.euStaat = true) :
     anspruch stichtag f = nein := by
   simp [anspruch, ausschlussFeststeht, ht, h]
 
@@ -252,12 +263,12 @@ example : anspruch heute { beispielAsylwerber with schutz := .nichtAbschiebbar, 
 
 /-- **Satz (Ruhen):** Während der Anhaltung ist der Anspruch seit `stand2und3` `nein`, auch bei sicherer Hilfsbedürftigkeit
     (§ 2 Abs 2). Es ist ein Ruhen, nicht das Ende des Anspruchs; das Modell sagt nur über den jeweiligen Zeitpunkt. -/
-theorem ruhen_nie_anspruch (stichtag : Datum) (ht : Datum.lt stichtag stand2und3 = false) (f : Fall) (h : f.angehalten = true) :
+theorem ruhen_nie_anspruch (stichtag : Datum) (ht : ausserhalb stichtag stand2und3 = false) (f : Fall) (h : f.angehalten = true) :
     anspruch stichtag f = nein := by
   simp [anspruch, ht, h]
 
 /-- **Satz (Auslandsaufenthalt):** Während der Ausreise ist der Anspruch ebenfalls `nein` (§ 2 Abs 3). -/
-theorem ausreise_nie_anspruch (stichtag : Datum) (ht : Datum.lt stichtag stand2und3 = false) (f : Fall) (h : f.ausgereist = true) :
+theorem ausreise_nie_anspruch (stichtag : Datum) (ht : ausserhalb stichtag stand2und3 = false) (f : Fall) (h : f.ausgereist = true) :
     anspruch stichtag f = nein := by
   simp [anspruch, ht, h]
 
@@ -274,7 +285,7 @@ example : anspruch heute { beispielAsylwerber with schutz := .asylberechtigt 4 }
     aufhalten (Wertung). `ja` heißt nur, dass der Grund vorliegt; Parteiengehör, Verhältnismäßigkeit und Notversorgung
     (Abs 1 und 5) sind nicht geprüft. Vor `stand5a` offen. -/
 def abwesenheitBefugnis (stichtag : Datum) (tage : Nat) (nichtRegelmaessig : Wertung) : Wertung :=
-  if Datum.lt stichtag stand5a then offen else oder (ofBool (decide (tage > 3))) nichtRegelmaessig
+  if ausserhalb stichtag stand5a then offen else oder (ofBool (decide (tage > 3))) nichtRegelmaessig
 
 /-- **Satz (mehr als drei Tage):** Bei regelmäßigem Aufenthalt genügen drei Tage nicht, vier schon; der zweite Fall gilt unabhängig von den Tagen. -/
 theorem mehr_als_drei_tage : abwesenheitBefugnis heute 3 nein = nein ∧ abwesenheitBefugnis heute 4 nein = ja ∧
@@ -286,7 +297,7 @@ theorem mehr_als_drei_tage : abwesenheitBefugnis heute 3 nein = nein ∧ abwesen
     die medizinische Notversorgung wahrt. `ja` heißt: Diese Pflicht besteht. `nein` wegen `abs5Gewahrt` betrifft nur die geplante
     Art der Einstellung; eine Einstellung, die Abs 5 wahrt, bleibt nach Abs 6 Pflicht. -/
 def einstellungPflicht (stichtag : Datum) (asylwerber : Bool) (verweigerungen : Nat) (abs5Gewahrt : Wertung) : Wertung :=
-  if Datum.lt stichtag stand5a then offen else und (ofBool (asylwerber && decide (verweigerungen ≥ 2))) abs5Gewahrt
+  if ausserhalb stichtag stand5a then offen else und (ofBool (asylwerber && decide (verweigerungen ≥ 2))) abs5Gewahrt
 
 /-- **Satz (Zweimal):** Eine einmalige Verweigerung verpflichtet noch nicht, die zweite schon, und nur bei Asylwerbern. -/
 theorem zweimal_ist_einstellung : einstellungPflicht heute true 1 ja = nein ∧ einstellungPflicht heute true 2 ja = ja ∧
@@ -297,7 +308,7 @@ example : einstellungPflicht ⟨2024, 12, 20⟩ true 2 ja = offen := by decide
 
 /-- § 4 Abs 1 Z 3 (Lesart: die Ausnahme „bei individueller Unterbringung“ gilt für beide Gruppen): Taschengeld wird gewährt. -/
 def taschengeld (stichtag : Datum) (organisiert unbegleitet individuell : Bool) : Wertung :=
-  if Datum.lt stichtag stand4 then offen else ofBool ((organisiert || unbegleitet) && !individuell)
+  if ausserhalb stichtag stand4 then offen else ofBool ((organisiert || unbegleitet) && !individuell)
 
 /-- Beispiel: Organisiertes Quartier ja, unbegleiteter Minderjähriger in individueller Unterbringung nein; vor dem
     3. Oktober 2023 offen. -/
@@ -309,7 +320,7 @@ example : taschengeld heute true false false = ja ∧ taschengeld heute false tr
     nicht. Das Bekleidungsgeld kann zusätzlich einbehalten werden. Vorausgesetzt ist eine Rückerstattungsschuld nach § 5 Abs 1; mehr als
     sie darf nicht einbehalten werden (hier nicht gerechnet). -/
 def einbehaltHoechstens (stichtag : Datum) (taschengeldAnspruch : Bool) (laufendCent : Nat) : Option Nat :=
-  if Datum.lt stichtag stand5 || taschengeldAnspruch then none else some (laufendCent * 20 / 100)
+  if ausserhalb stichtag stand5 || taschengeldAnspruch then none else some (laufendCent * 20 / 100)
 
 /-- **Satz (20 Prozent als Obergrenze):** Der Höchstbetrag überschreitet nie ein Fünftel der laufenden Leistung. -/
 theorem einbehalt_hoechstens_20_prozent (stichtag : Datum) (t : Bool) (x b : Nat) (h : einbehaltHoechstens stichtag t x = some b) :
@@ -319,6 +330,10 @@ theorem einbehalt_hoechstens_20_prozent (stichtag : Datum) (t : Bool) (x b : Nat
   · exact absurd h (by simp)
   · injection h with h; omega
 
+/-- Seit dem 1. Jänner 2027 antwortet diese Fassung nicht mehr. -/
+example : anspruch ⟨2026, 12, 31⟩ beispielAsylwerber = ja ∧ anspruch ⟨2027, 1, 1⟩ beispielAsylwerber = offen ∧
+    abwesenheitBefugnis ⟨2027, 1, 1⟩ 4 nein = offen ∧ einbehaltHoechstens ⟨2027, 1, 1⟩ false 1000 = none := by decide
+
 /-- Beispiel an der Grenze: 1 000 Cent ergeben 200 Cent, 1 004 Cent ebenfalls; mit Taschengeldanspruch gilt die Grenze nicht. -/
 example : einbehaltHoechstens heute false 1000 = some 200 ∧ einbehaltHoechstens heute false 1004 = some 200 ∧
     einbehaltHoechstens heute true 1000 = none ∧ einbehaltHoechstens ⟨2024, 12, 20⟩ false 1000 = none := by decide
@@ -327,7 +342,7 @@ example : einbehaltHoechstens heute false 1000 = some 200 ∧ einbehaltHoechsten
     Grundversorgung hinausgehende Maßnahme beantragt und nicht gewährt wird; bei antragsgemäßer Bewilligung nur auf Verlangen.
     Für die übrigen Fälle (etwa die ganze Ablehnung) sagt die Bestimmung nichts: `offen`. -/
 def bescheidPflicht (stichtag : Datum) (einschraenkungOderEntzug zusatzNichtGewaehrt antragsgemaess verlangt : Bool) : Wertung :=
-  if Datum.lt stichtag stand11 then offen
+  if ausserhalb stichtag stand11 then offen
   else if einschraenkungOderEntzug || zusatzNichtGewaehrt then ja
   else if antragsgemaess then ofBool verlangt
   else offen
@@ -342,7 +357,7 @@ example : bescheidPflicht heute false false true false = nein ∧ bescheidPflich
     vorgesehener Vertretung. -/
 def rechtsvertretungVoraussetzungen (stichtag : Datum) (schutz : Schutzgrund) (gegenBescheid mittellos : Bool)
     (aussichtslos : Wertung) (vorgesehen : Bool) : Wertung :=
-  if Datum.lt stichtag stand5 then offen
+  if ausserhalb stichtag stand5 then offen
   else und (ofBool (decide (schutz = .asylverfahren) && gegenBescheid && mittellos))
     (und (nicht aussichtslos) (ofBool vorgesehen))
 

@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000521",
+  "indizes": [
+    "31 Landeshaushalt und Finanzausgleich"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SpvG-DV 2021",
+      "gesetzesnummer": "20000521",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40017592",
+      "hash": "sha256:cd1b38f7f56954305df7afdf0a308f962e8157e74f66a92ce18bf37ef34faf85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG-DV 2021",
+      "gesetzesnummer": "20000521",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40017594",
+      "hash": "sha256:6b4b11ab241c0895ce8d77438f4facbcd7738b8a87ca7cf7e82490f83cf74c7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    }
+  ]
+}

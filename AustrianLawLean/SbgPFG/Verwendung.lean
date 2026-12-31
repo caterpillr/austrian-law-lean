@@ -8,6 +8,9 @@ Fassung: RIS, Landesrecht Salzburg, Salzburger Parteienförderungsgesetz (Gesetz
 25. Dezember 2026. Dokumentnummern: § 4 (`LSB40030175`, bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40030177`), § 5 (`LSB40027340`),
 § 6 (`LSB40017480`), § 7 (`LSB40014325`), § 12 (`LSB12004780`), § 13 (`LSB12004781`), § 14 (`LSB40014328`), § 16 (`LSB40032182`, seit 23. Dezember 2026).
 
+LGBl. Nr. 141/2026 (22. Dezember 2026) fügt § 16 Abs 11 an (§ 4 Abs 4 und § 10 Abs 2 zweiter Satz für 2027 und 2028 nicht
+anzuwenden); das ist in der gelesenen Fassung `LSB40032182` enthalten und in `wertsicherungAnwendbar` berücksichtigt.
+
 Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 4 Abs 2a (Auszug):** „hat auf Grund dessen nur jene politische Partei Anspruch auf den Sockelbetrag, der es am längsten angehört.“
 * **§ 4 Abs 4 (Auszug, Fassung `LSB40030177`):** „Die Indexsteigerungen sind jeweils auf eine Dezimalstelle genau der Berechnung

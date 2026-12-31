@@ -1,0 +1,18 @@
+digraph "Bild 5: Aufhebung beantragen" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Aufhebung beantragen"; labelloc=t; fontname="Helvetica";
+  "stim" [label="Wie haben Sie beim Beschluss\ngestimmt?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.antragsberechtigtP29", tooltip="Wie haben Sie beim Beschluss gestimmt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#dbe9f7"];
+  "verst" [label="Wurden Sie vorher verständigt,\ndass und worüber\nbeschlossen wird?", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.fristMonateP29", tooltip="Wurden Sie vorher verständigt, dass und worüber beschlossen wird?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#f2f2f2"];
+  "jastim" [label="Aufheben lassen können nur\nÜberstimmte. Wer dafür\nwar, kann es nicht. Fehler:\nBild 3 (1 Monat).", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.antragsberechtigtP29", tooltip="Aufheben lassen können nur Überstimmte. Wer dafür war, kann es nicht. Fehler: Bild 3 (1 Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "auf3" [label="Aufhebung beantragen binnen\n3 Monaten ab Anschlag beim\nBezirksgericht, gegen alle\nübrigen. Die Frist ist\nzwingend: Danach ist dieser\nWeg zu.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.aufhebungsantragRechtzeitig", tooltip="Aufhebung beantragen binnen 3 Monaten ab Anschlag beim Bezirksgericht, gegen alle übrigen. Die Frist ist zwingend: Danach ist dieser Weg zu.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "auf6" [label="Aufhebung beantragen binnen\n6 Monaten ab Anschlag beim\nBezirksgericht, gegen alle\nübrigen. Danach ist dieser\nWeg zu.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.aufhebungsantragRechtzeitig", tooltip="Aufhebung beantragen binnen 6 Monaten ab Anschlag beim Bezirksgericht, gegen alle übrigen. Danach ist dieser Weg zu.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "aufu" [label="Sofort beantragen, möglichst\nbinnen 3 Monaten ab Anschlag.\nWurden Sie nicht verständigt,\nsind es 6 Monate. Danach\nist dieser Weg zu.", URL="docs/AustrianLawLean/WEG/Minderheit.html#AustrianLawLean.WEG.Minderheit.fristMonateP29", tooltip="Sofort beantragen, möglichst binnen 3 Monaten ab Anschlag. Wurden Sie nicht verständigt, sind es 6 Monate. Danach ist dieser Weg zu.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240617/NOR40240617.html", fillcolor="#d0d0d0", peripheries=2];
+  "stim" -> "jastim" [label="dafür"];
+  "stim" -> "verst" [label="dagegen"];
+  "verst" -> "auf3" [label="ja"];
+  "verst" -> "auf6" [label="nein"];
+  "verst" -> "aufu" [label="unklar"];
+  "stim" -> "verst" [label="gar nicht\noder unsicher"];
+}
