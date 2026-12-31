@@ -1330,6 +1330,7 @@ import AustrianLawLean.Betraege.SERG2027
 import AustrianLawLean.Betraege.SKAG
 import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.StKAG
+import AustrianLawLean.Betraege.StmkGrvGDVO
 import AustrianLawLean.Betraege.TirKAG
 import AustrianLawLean.Betraege.TirLWSchG
 import AustrianLawLean.Betraege.TirolRGV

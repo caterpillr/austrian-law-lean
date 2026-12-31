@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000258",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
   "normen": [
     {
       "kurz": "GVG Wr",

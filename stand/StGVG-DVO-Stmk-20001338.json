@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001338",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
   "normen": [
     {
       "kurz": "StGVG-DVO Stmk",

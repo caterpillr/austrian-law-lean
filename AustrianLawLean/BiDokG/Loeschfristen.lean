@@ -2,12 +2,17 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Bildungsdokumentationsgesetz 2020: Löschfristen für Schüler- und Studierendendaten (§ 4 Abs 7 und 8, § 10 Abs 11)
+# Bildungsdokumentationsgesetz 2020: Löschfristen für Schüler- und Studierendendaten (§ 4 Abs 7 und 8, § 6 Abs 2, § 10 Abs 11)
 
 Fassung: RIS, Bildungsdokumentationsgesetz 2020 (BiDokG 2020, Gesetzesnummer 20011451, BGBl. I Nr. 25/2020), geltende Fassung am
-31. Dezember 2026. Dokumentnummern: § 4 `NOR40269769` und § 10 `NOR40269775` (seit 1. September 2025). Die Fassungen davor
-(§ 4 seit 23. Juli 2024 und 8. Jänner 2021, § 10 seit 8. Jänner 2021) sind nicht verglichen: Eine Frage zu Daten, deren Abgang oder
-letzte Meldung vor dem 1. September 2025 liegt, bekommt keine Frist.
+31. Dezember 2026. Dokumentnummern: § 4 (`NOR40269769`), § 6 (`NOR40269771`) und § 10 (`NOR40269775`), alle seit 1. September 2025.
+
+Vorfassungen, gelesen und Absatz für Absatz verglichen: § 4 in den Fassungen seit 8. Jänner 2021 (`NOR40230940`) und seit 23. Juli 2024
+(`NOR40264679`): Abs 7 und 8 sind wortgleich. § 10 seit 8. Jänner 2021 (`NOR40230947`): die Speicherregel stand dort in Abs 10, mit zehn
+Jahren, 99 Jahren „gerechnet ab dem Zeitpunkt der Beendigung des Studiums“ und dem Verweis auf § 4 Abs. 7 erster Satz (Zwecke und
+Merkmale sind kürzer aufgezählt, die Zahlen dieselben). Deshalb rechnet das Modul diese Fristen ab dem 8. Jänner 2021. § 6 Abs 2 in der
+Fassung seit 23. Juli 2024 (`NOR40264682`) ist wortgleich mit der geltenden; die Fassung davor (`NOR40230943`, seit 8. Jänner 2021)
+kennt weder die Aufbewahrungsdauern noch das Löschen auf Antrag.
 
 Die Fristen werden als Kalendertage gerechnet, nicht als ganze Jahre: Das Datum des Abgangs plus eine Zahl von Jahren mit der
 Klemmregel aus `Grundlagen/Datum.lean` (29. Februar wird zum 28. Februar). Ob eine Frist an einem freien Tag verschoben wird, sagt der
@@ -30,6 +35,13 @@ Zitate (wörtlich):
   Studierenden … 99 Jahre – gerechnet ab dem Zeitpunkt der Beendigung des Studiums – zu speichern.“
 * **§ 10 Abs 11 letzter Satz BiDokG 2020:** „§ 4 Abs. 7 erster Satz ist anzuwenden.“ Die Löschung der Sozialversicherungsnummern und
   Ersatzkennzeichen spätestens zwei Jahre nach dem Abgang gilt also auch im Datenverbund der Universitäten und Hochschulen.
+
+* **§ 6 Abs 2 Satz 2 und 3 BiDokG 2020:** „Der Name, das Geburtsdatum, die E-Mailadresse sowie das bereichsspezifische
+  Personenkennzeichen (BF) sind nach dem letzten Schulbesuch sieben Schuljahre, Daten der abschließenden Prüfungen, der
+  Externistenprüfungen, die abschließenden Prüfungen entsprechen sowie der Berufsreifeprüfungen nach Ablegung der letzten Teilprüfung
+  drei Jahre und weitere Personenstammdaten sowie Bildungsdaten ein Schuljahr lang im Datenverbund aufzubewahren. Wenn eine Person nach
+  Ablauf eines Jahres nach dem Ende ihres Schulbesuches die Löschung der sie betreffenden Daten beantragt, so sind diese Daten im
+  Datenverbund zu löschen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -54,10 +66,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   das Datum nach § 18 Abs 2 Z 1 lit o, die Information, ob ein sonderpädagogischer Förderbedarf festgestellt wurde (eigene Funktion
   `personenbezugStatistikLitO`).
 
+* **Löschung auf Antrag (§ 6 Abs 2 Satz 3).** „nach Ablauf eines Jahres nach dem Ende ihres Schulbesuches“: Am gleich bezeichneten
+  Tag ein Jahr danach gibt das Modul `offen` (ob er noch zum Jahr gehört, sagt der Wortlaut nicht), davor `nein` (nach diesem Satz
+  besteht der Anspruch nicht; andere Rechte, etwa nach der DSGVO, sind nicht geprüft), danach `ja`. Der Satz betrifft nur den
+  Datenverbund der Schulen (nicht die Evidenzen der Schule und nicht die Hochschulen).
+
 ## Geltungsbeginn
 
-Die Fassungen von § 4 und § 10 gelten seit 1. September 2025 (Dokumentnummern oben). Für einen Abgang, eine letzte Datenmeldung oder ein
-Studienende vor diesem Tag rechnet das Modul keine Frist (`none`; `loeschungUeberfaellig` ist dann `.offen`).
+Die Fristen nach § 4 Abs 7 und 8 und § 10 Abs 11 rechnet das Modul ab einem Abgang, einer letzten Datenmeldung oder einem Studienende
+ab dem 8. Jänner 2021 (früher: `none`; `loeschungUeberfaellig` ist dann `.offen`). Das Löschen auf Antrag nach § 6 Abs 2 rechnet es für
+Anträge ab dem 23. Juli 2024, davor `offen` (die frühere Fassung kennt dieses Recht nicht; andere Rechte sind nicht geprüft).
 
 ## Nicht modelliert
 
@@ -67,6 +85,9 @@ Studienende vor diesem Tag rechnet das Modul keine Frist (`none`; `loeschungUebe
 * § 4 Abs 1 bis 6 und Abs 7 Satz 2 Z 1 und 2 im Einzelnen: Datenarten (Anlagen 1 und 2) und Zugriffsrechte (§ 4 Abs 4 bis 6).
 * § 10 Abs 1 bis 10: Datenverbund, Zweck und Zugriff; Speicherfristen der Semester sind mit der Zahl acht Semester nur als Satzteil
   erwähnt, ohne Rechnung in Tagen (Semesterzählung ist nicht im Gesetz festgelegt).
+* § 5a Abs 4 (die wöchentlichen Abgleichdatensätze sind mit Ende des Schuljahres zu löschen) und § 6a Abs 3 Z 2 (Datensätze nicht
+  erziehungsberechtigter Eltern sind unverzüglich zu löschen): interne Arbeitsdaten der Behörden, nicht gerechnet. § 6 Abs 1, 3 und 4: Zwecke,
+  Abfragerechte und Verordnungsermächtigung des Datenverbunds der Schulen.
 * § 18 und § 19 (Bundesstatistik, Bildungsstandregister) und § 20: Speicherung durch die Statistik Austria (nur § 4 Abs 8 ist gerechnet).
 
 ## Rechtsprechung
@@ -86,17 +107,17 @@ Ergebnis: Kein Rechtsprechungssatz zu den modellierten Fristen. Die Zitate best�
 Keine Rechtsauskunft. Siehe README.
 
 -/
--- Modultabelle: § 4 Abs 7 und 8, § 10 Abs 11 BiDokG 2020 (Löschfristen für Schüler- und Studierendendaten) | `loeschfristSvNummer`, `loeschfristSchulleitungZ1`, `loeschfristSchulleitungZ2`, `personenbezugStatistik`, `personenbezugStatistikLitO`, `zustelladresseSpeicherende`, `studiumMerkmaleSpeicherende`, `loeschungUeberfaellig`
+-- Modultabelle: § 4 Abs 7 und 8, § 6 Abs 2, § 10 Abs 11 BiDokG 2020 (Löschfristen für Schüler- und Studierendendaten) | `loeschfristSvNummer`, `loeschfristSchulleitungZ1`, `loeschfristSchulleitungZ2`, `personenbezugStatistik`, `personenbezugStatistikLitO`, `datenverbundAufbewahrung`, `loeschungAufAntrag`, `zustelladresseSpeicherende`, `studiumMerkmaleSpeicherende`, `loeschungUeberfaellig`
 
 namespace AustrianLawLean.BiDokG.Loeschfristen
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Das Datum, ab dem die Fassung von § 4 und § 10 gilt (1. September 2025). -/
-def fassungsDatum : Datum := ⟨2025, 9, 1⟩
+/-- Das Datum, ab dem die Fristen von § 4 Abs 7 und 8 und § 10 Abs 11 unverändert gelten (8. Jänner 2021, siehe Kopf). -/
+def fassungsDatum : Datum := ⟨2021, 1, 8⟩
 
-/-- Ungeklärte Eingaben: vor der Fassung (nicht verglichen). -/
+/-- Ungeklärte Eingaben: vor der Fassung. -/
 def ungeklaert (d : Datum) : Bool := Datum.lt d fassungsDatum
 
 /-- § 4 Abs 7 Satz 1 BiDokG 2020: das Löschdatum der Sozialversicherungsnummer, zwei Jahre nach dem Abgang (`none` vor der Fassung).
@@ -107,17 +128,23 @@ def ungeklaert (d : Datum) : Bool := Datum.lt d fassungsDatum
     @nicht-modelliert 20011451/p4/abs3: Verordnung über technische und organisatorische Maßnahmen, keine Frist
     @nicht-modelliert 20011451/p4/abs4: Abfrageberechtigungen für Verarbeitung und Zweck, keine Frist
     @nicht-modelliert 20011451/p4/abs5: Maßnahmen gegen unbefugte Abfragen (Z 1 bis 7), keine Frist
-    @nicht-modelliert 20011451/p4/abs6: Entzug der Abfrageberechtigung, keine Frist -/
+    @nicht-modelliert 20011451/p4/abs6: Entzug der Abfrageberechtigung, keine Frist
+    @nicht-modelliert 20011451/p4/abs7/s1/satz2: Verweis auf Fristen anderer schul- und hochschulrechtlicher Bestimmungen
+    @nicht-modelliert 20011451/p4/abs7/s1/satz3: Bundesarchivgesetz bleibt unberührt, kein Fristwert -/
 def loeschfristSvNummer (abgang : Datum) : Option Datum :=
   if ungeklaert abgang then none else some (abgang.plusJahre 2)
 
 /-- § 4 Abs 7 Satz 2 Z 1 BiDokG 2020: die genannten Daten der Schulleitung, zwei Jahre nach dem Abgang (Schlussteil, Lesart oben).
-    @key 20011451/p4/abs7/satz2 -/
+    @key 20011451/p4/abs7/satz2
+    @key 20011451/p4/abs7/z1
+    @key 20011451/p4/abs7/s1/satz1 -/
 def loeschfristSchulleitungZ1 (abgang : Datum) : Option Datum :=
   if ungeklaert abgang then none else some (abgang.plusJahre 2)
 
 /-- § 4 Abs 7 Satz 2 Z 2 BiDokG 2020: die Daten der Anlage 2 Z 6, 7 und 8, 60 Jahre nach dem Abgang (Schlussteil, Lesart oben).
-    @key 20011451/p4/abs7/satz2 -/
+    @key 20011451/p4/abs7/satz2
+    @key 20011451/p4/abs7/z2
+    @key 20011451/p4/abs7/s1/satz1 -/
 def loeschfristSchulleitungZ2 (abgang : Datum) : Option Datum :=
   if ungeklaert abgang then none else some (abgang.plusJahre 60)
 
@@ -130,6 +157,42 @@ def personenbezugStatistik (letzteMeldung : Datum) : Option Datum :=
     @key 20011451/p4/abs8/satz2 -/
 def personenbezugStatistikLitO (letzteMeldung : Datum) : Option Datum :=
   if ungeklaert letzteMeldung then none else some (letzteMeldung.plusJahre 20)
+
+/-- Die drei Gruppen von Daten im Datenverbund der Schulen (§ 6 Abs 2 Satz 2). -/
+inductive DatenverbundArt where
+  /-- Name, Geburtsdatum, E-Mailadresse und bereichsspezifisches Personenkennzeichen (BF). -/
+  | stammdaten
+  /-- Daten der abschließenden Prüfungen, der entsprechenden Externistenprüfungen und der Berufsreifeprüfungen. -/
+  | pruefungsdaten
+  /-- Weitere Personenstammdaten und Bildungsdaten. -/
+  | uebrige
+  deriving DecidableEq
+
+/-- § 6 Abs 2 Satz 2: Wie lange sind die Daten im Datenverbund aufzubewahren? Die Zahl: sieben Schuljahre nach dem letzten
+    Schulbesuch (Stammdaten), drei Jahre nach Ablegung der letzten Teilprüfung (Prüfungsdaten), ein Schuljahr (übrige). Die Einheit
+    (Schuljahre oder Jahre) folgt dem Wortlaut. Eine Aufbewahrungsdauer, keine Löschfrist.
+    @key 20011451/p6/abs2/satz2
+    @nicht-modelliert 20011451/p6/abs1: Zwecke des Datenverbunds der Schulen
+    @nicht-modelliert 20011451/p6/abs2/satz1: Inhalt des Datenverbunds
+    @nicht-modelliert 20011451/p6/abs3: Abfrageberechtigungen
+    @nicht-modelliert 20011451/p6/abs4: Verordnung zu Verfahren und Formaten -/
+def datenverbundAufbewahrung : DatenverbundArt → Nat
+  | .stammdaten => 7
+  | .pruefungsdaten => 3
+  | .uebrige => 1
+
+/-- Ab diesem Tag kennt § 6 Abs 2 das Löschen auf Antrag (Fassung seit 23. Juli 2024). -/
+def antragsrechtSeit : Datum := ⟨2024, 7, 23⟩
+
+/-- § 6 Abs 2 Satz 3: Sind die Daten im Datenverbund der Schulen auf den Antrag am Tag `antrag` zu löschen, wenn der Schulbesuch am
+    Tag `schulende` endete? `ja`, wenn der Antrag nach dem Tag ein Jahr danach gestellt wird; `offen` an diesem Tag; davor `nein`.
+    Vor dem 23. Juli 2024 und für einen Antrag vor dem Schulende `offen`.
+    @key 20011451/p6/abs2/satz3 -/
+def loeschungAufAntrag (schulende antrag : Datum) : Wertung :=
+  if Datum.lt antrag antragsrechtSeit || Datum.lt antrag schulende then .offen
+  else if Datum.lt (schulende.plusJahre 1) antrag then .ja
+  else if antrag = schulende.plusJahre 1 then .offen
+  else .nein
 
 /-- § 10 Abs 11 BiDokG 2020: Anschrift am Heimatort und Zustelladresse sind „zehn Jahre“ zu speichern. Der Beginn ist eine Eingabe; ob der
     Einschub ‚ab der Beendigung des Studiums‘ auch hier gilt, ist offen (Kopf). Eine Speicherpflicht, keine Löschfrist.
@@ -168,22 +231,43 @@ def loeschungUeberfaellig (frist : Option Datum) (heute : Datum) : Wertung :=
 example : loeschfristSvNummer ⟨2026, 6, 30⟩ = some ⟨2028, 6, 30⟩ := by decide
 example : loeschfristSchulleitungZ2 ⟨2026, 6, 30⟩ = some ⟨2086, 6, 30⟩ := by decide
 
+-- Löschen auf Antrag (§ 6 Abs 2): Schulende am 4. Juli 2025; am 3. Juli 2026 noch nicht, am Jahrestag offen, ab dem 5. Juli 2026 ja.
+example : loeschungAufAntrag ⟨2025, 7, 4⟩ ⟨2026, 7, 3⟩ = .nein := by decide
+example : loeschungAufAntrag ⟨2025, 7, 4⟩ ⟨2026, 7, 4⟩ = .offen := by decide
+example : loeschungAufAntrag ⟨2025, 7, 4⟩ ⟨2026, 7, 5⟩ = .ja := by decide
+-- Grenze des Rechts: 23. Juli 2024.
+example : loeschungAufAntrag ⟨2022, 7, 1⟩ ⟨2024, 7, 22⟩ = .offen := by decide
+example : loeschungAufAntrag ⟨2022, 7, 1⟩ ⟨2024, 7, 23⟩ = .ja := by decide
+-- Antrag am Tag des Schulendes: noch kein Jahr; davor kein Schulende, also offen.
+example : loeschungAufAntrag ⟨2026, 7, 3⟩ ⟨2026, 7, 3⟩ = .nein := by decide
+example : loeschungAufAntrag ⟨2026, 7, 3⟩ ⟨2026, 7, 2⟩ = .offen := by decide
+
+example : datenverbundAufbewahrung .stammdaten = 7 ∧ datenverbundAufbewahrung .pruefungsdaten = 3 ∧
+    datenverbundAufbewahrung .uebrige = 1 := by decide
+
 -- Schaltjahr: Abgang am 29. Februar 2028, zwei Jahre danach gibt es keinen 29. Februar 2030; die Frist endet am 28. Februar 2030.
 example : loeschfristSvNummer ⟨2028, 2, 29⟩ = some ⟨2030, 2, 28⟩ := by decide
 
--- Die Ausnahme (20 Jahre) ist kürzer als die Regel (60 Jahre); beide ab derselben letzten Meldung (nach der Fassung).
+-- Die Ausnahme (20 Jahre) ist kürzer als die Regel (60 Jahre); beide ab derselben letzten Meldung (ab 8. Jänner 2021).
 example : personenbezugStatistikLitO ⟨2025, 10, 1⟩ = some ⟨2045, 10, 1⟩ := by decide
 example : personenbezugStatistik ⟨2025, 10, 1⟩ = some ⟨2085, 10, 1⟩ := by decide
 
--- Eingabe vor der Fassung (1. September 2025): keine Frist gerechnet, sondern `none` (nicht verglichen).
-example : loeschfristSvNummer ⟨2025, 8, 31⟩ = none := by decide
-example : loeschfristSvNummer ⟨2025, 9, 1⟩ = some ⟨2027, 9, 1⟩ := by decide
+-- Vor dem 8. Jänner 2021 wird keine Frist gerechnet, sondern `none`; ab dem Tag schon. Abgang im Juni 2024: Löschung bis Juni 2026.
+example : loeschfristSvNummer ⟨2021, 1, 7⟩ = none := by decide
+example : loeschfristSvNummer ⟨2021, 1, 8⟩ = some ⟨2023, 1, 8⟩ := by decide
+example : loeschfristSvNummer ⟨2024, 6, 28⟩ = some ⟨2026, 6, 28⟩ := by decide
 
 -- Überfälligkeit: am Fristtag noch nicht überfällig, am Tag danach schon.
 example : loeschungUeberfaellig (loeschfristSvNummer ⟨2026, 6, 30⟩) ⟨2028, 6, 30⟩ = .nein := by decide
 example : loeschungUeberfaellig (loeschfristSvNummer ⟨2026, 6, 30⟩) ⟨2028, 7, 1⟩ = .ja := by decide
 
 -- Nicht-Leerheit der Überfälligkeit: `offen`, wenn keine Frist gerechnet werden kann.
-example : loeschungUeberfaellig (loeschfristSvNummer ⟨2025, 8, 31⟩) ⟨2028, 7, 1⟩ = .offen := by decide
+example : loeschungUeberfaellig (loeschfristSvNummer ⟨2021, 1, 7⟩) ⟨2028, 7, 1⟩ = .offen := by decide
+
+-- § 4 Abs 7 Z 1: Daten der Schulleitung zwei Jahre nach dem Abgang.
+example : loeschfristSchulleitungZ1 ⟨2026, 6, 30⟩ = some ⟨2028, 6, 30⟩ := by decide
+-- § 10 Abs 11: zehn Jahre für Anschrift und Zustelladresse, 99 Jahre für die Merkmale der Studierenden.
+example : zustelladresseSpeicherende ⟨2026, 6, 30⟩ = some ⟨2036, 6, 30⟩ := by decide
+example : studiumMerkmaleSpeicherende ⟨2026, 6, 30⟩ = some ⟨2125, 6, 30⟩ := by decide
 
 end AustrianLawLean.BiDokG.Loeschfristen

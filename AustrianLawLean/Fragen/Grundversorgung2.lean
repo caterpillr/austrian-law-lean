@@ -5,8 +5,8 @@ import AustrianLawLean.SbgFluechtUnterkG.Gesetz
 /-!
 # Fragen: Grundversorgung in Wien, der Steiermark und Salzburg
 
-Beispielfragen an `WrGrvG.Gesetz`, `StmkGrvGDVO.Verordnung` und `SbgFluechtUnterkG.Gesetz`. Die Antworten gelten im Modell
-(Fassung am 31. Dezember 2026; Beträge in Cent). Keine Rechtsauskunft. Siehe README.
+Beispielfragen an `WrGrvG.Gesetz`, `StmkGrvGDVO.Verordnung` und `SbgFluechtUnterkG.Gesetz` (Fassung am 31. Dezember 2026;
+Beträge in Cent). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Grundversorgung2
@@ -14,95 +14,108 @@ namespace AustrianLawLean.Fragen.Grundversorgung2
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Sie haben am 31. Oktober 2026 in Österreich Asyl nach dem Asylgesetz 1997 bekommen (Annahme). Zählen Sie in Wien
-am 27. Februar 2027 noch zu den Schutzbedürftigen, denen Grundversorgung gewährt werden kann? **Antwort:** Ja. Die ersten vier
-Monate nach der Asylgewährung laufen noch. Für Leistungen müssen Sie außerdem hilfsbedürftig sein und den Ortsbezug zu Wien haben
-(Wiener Grundversorgungsgesetz, § 1 Abs 2 und 3, § 2 Abs 1). -/
-theorem frage_wien_asyl_27_februar :
-    AustrianLawLean.WrGrvG.Gesetz.schutzbeduerftig (.asylberechtigt ⟨2026, 10, 31⟩ ja) ⟨2027, 2, 27⟩ = ja := by
+/-! ## Wien -/
+
+/-- **Frage:** Sie wurden am 31. Oktober 2026 in Österreich als Asylberechtigte anerkannt. Zählen Sie in Wien am 15. Dezember 2026
+als Asylberechtigte zu den Schutzbedürftigen? **Antwort:** Das ist offen. Das Wiener Gesetz nennt Asyl nach dem Asylgesetz 1997;
+es sagt nicht, ob eine Anerkennung nach heutigem Recht gleichsteht. Nach den ersten vier Monaten zählt diese Gruppe nicht mehr, und
+auch davor brauchen Sie Hilfsbedürftigkeit und den Bezug zu Wien. Fragen Sie bei der Grundversorgung in Wien nach
+(§ 1 Abs 2 und 3, § 2 Abs 1 Wiener Grundversorgungsgesetz). -/
+theorem frage_wien_asyl_heute :
+    AustrianLawLean.WrGrvG.Gesetz.schutzbeduerftig (.asylberechtigt ⟨2026, 10, 31⟩ offen) ⟨2026, 12, 15⟩ = offen ∧
+    AustrianLawLean.WrGrvG.Gesetz.schutzbeduerftig (.asylberechtigt ⟨2026, 10, 31⟩ offen) ⟨2027, 3, 1⟩ = nein := by
   decide
 
-/-- **Frage:** Sie haben am 31. Oktober 2026 in Österreich Asyl nach dem Asylgesetz 1997 bekommen (Annahme). Zählen Sie in Wien
-am 28. Februar 2027 noch als Asylberechtigte zu den Schutzbedürftigen? **Antwort:** Das ist offen. Der Wortlaut „während der ersten
-vier Monate“ lässt offen, ob der Tag, an dem die vier Monate enden, noch dazugehört (Wiener Grundversorgungsgesetz, § 1 Abs 3 Z 5). -/
-theorem frage_wien_asyl_28_februar :
-    AustrianLawLean.WrGrvG.Gesetz.schutzbeduerftig (.asylberechtigt ⟨2026, 10, 31⟩ ja) ⟨2027, 2, 28⟩ = offen := by
+/-- **Frage:** Sie wurden aus der Ukraine vertrieben und haben in Österreich das vorübergehende Aufenthaltsrecht für Vertriebene.
+Zählen Sie in Wien zu den Schutzbedürftigen? **Antwort:** Das ist offen. Das Wiener Gesetz nennt die Verordnung für Vertriebene
+aus der Ukraine nicht; es zählt nur Aufenthaltsrechte nach älteren Gesetzen auf. Ihr Aufenthaltsrecht besteht derzeit bis 4. März 2028
+und erlischt, wenn Sie Österreich nicht nur kurz verlassen. Fragen Sie bei der Grundversorgung in Wien nach (§ 1 Abs 3 Z 3 Wiener
+Grundversorgungsgesetz; Vertriebenen-Verordnung § 4). -/
+theorem frage_wien_ukraine :
+    AustrianLawLean.WrGrvG.Gesetz.schutzbeduerftig (.aufenthaltsrecht offen) ⟨2026, 12, 31⟩ = offen := by
   decide
 
 /-- **Frage:** Sie haben Ihren Hauptwohnsitz in Niederösterreich, halten sich aber auch in Wien auf. Kann Wien Ihnen Grundversorgung
-gewähren? **Antwort:** Nein. Der Ortsbezug zu Wien hängt am Hauptwohnsitz; nur ohne Hauptwohnsitz zählt der Aufenthalt in Wien
-(Wiener Grundversorgungsgesetz, § 2 Abs 1). -/
+gewähren? **Antwort:** Nein. Wer einen Hauptwohnsitz hat, muss ihn in Wien haben; nur ohne Hauptwohnsitz zählt der Aufenthalt in
+Wien (§ 2 Abs 1 Wiener Grundversorgungsgesetz). -/
 theorem frage_wien_hauptwohnsitz_niederoesterreich :
     AustrianLawLean.WrGrvG.Gesetz.ortsbezug .hauptwohnsitzAnderswo = nein := by
   decide
 
-/-- **Frage:** Sie sitzen in Wien in Haft. Ruht Ihre Grundversorgung während der Haft? **Antwort:** Ja, für die Dauer der
-Anhaltung ruht die Unterstützung (Wiener Grundversorgungsgesetz, § 1 Abs 4). -/
+/-- **Frage:** Sie werden in Wien angehalten, etwa in Haft. Ruht Ihre Grundversorgung in dieser Zeit? **Antwort:** Ja. Die
+Unterstützung ruht für die Dauer der Anhaltung; danach fällt dieser Grund weg (§ 1 Abs 4 Wiener Grundversorgungsgesetz). -/
 theorem frage_wien_haft_ruht :
     AustrianLawLean.WrGrvG.Gesetz.ruhtWegAnhaltung true = ja := by
   decide
 
-/-- **Frage:** Sie sind 13 Jahre alt, allein eingereist, und leben in der Steiermark. Dürfen Sie in einem Wohnheim untergebracht
-werden? **Antwort:** Nein. Unter 14 Jahren kommen nur Pflegepersonen oder sozialpädagogische Einrichtungen in Betracht
-(Stmk. StGVG-DVO, § 1a Abs 1). -/
+/-- **Frage:** Sie bekommen in Wien Grundversorgung und wohnen privat in einer individuellen Unterkunft. Gehört ein monatliches
+Taschengeld dazu? **Antwort:** Nein. Taschengeld ist für Personen in organisierten Unterkünften und für unbegleitete Minderjährige
+vorgesehen, nicht bei individueller Unterbringung (§ 3 Abs 1 Z 3 Wiener Grundversorgungsgesetz). -/
+theorem frage_wien_taschengeld_privat :
+    AustrianLawLean.WrGrvG.Gesetz.taschengeldUmfasst false false true = nein ∧
+    AustrianLawLean.WrGrvG.Gesetz.taschengeldUmfasst false true true = nein := by
+  decide
+
+/-! ## Steiermark -/
+
+/-- **Frage:** Sie sind 13 Jahre alt, ohne Eltern in die Steiermark gekommen und in der Grundversorgung. Darf man Sie in einem
+Wohnheim unterbringen? **Antwort:** Nein. Unter 14 Jahren kommen nur geeignete Pflegepersonen oder sozialpädagogische
+Einrichtungen der Kinder- und Jugendhilfe in Betracht (§ 1a Abs 1 Stmk. StGVG-DVO). -/
 theorem frage_stmk_unter_14_wohnheim :
     AustrianLawLean.StmkGrvGDVO.Verordnung.unterbringungPasst true
       (AustrianLawLean.StmkGrvGDVO.Verordnung.unter14 ⟨2010, 6, 15⟩ ⟨2024, 1, 1⟩) nein .wohnheim = nein := by
   decide
 
-/-- **Frage:** Sie sind am 15. Juni 2024 14 Jahre alt geworden, allein eingereist, ohne besondere Bedürfnisse, und leben in der
-Steiermark. Dürfen Sie bei einer Pflegeperson untergebracht werden? **Antwort:** Nein. Ab 14 Jahren sind die Formen des § 1a Abs 2
-vorgesehen, und die Pflegeperson gehört nicht dazu (Stmk. StGVG-DVO, § 1a Abs 2). -/
-theorem frage_stmk_14_pflegeperson :
-    AustrianLawLean.StmkGrvGDVO.Verordnung.unterbringungPasst true
-      (AustrianLawLean.StmkGrvGDVO.Verordnung.unter14 ⟨2010, 6, 15⟩ ⟨2024, 6, 15⟩) nein .pflegeOderSozialpaed = nein := by
-  decide
-
-/-- **Frage:** Wie viel Taschengeld pro Monat darf eine Person in der Grundversorgung in der Steiermark bekommen?
-**Antwort:** Höchstens 40 Euro im Monat (Stmk. StGVG-DVO, § 1 Z 4). Das Modell gibt diesen Betrag nur für Tage ab dem
-1. November 2022 aus; davor ist der Stand nicht geprüft (`none`). -/
+/-- **Frage:** Darf eine Person in der Grundversorgung in der Steiermark mehr als 40 Euro Taschengeld im Monat bekommen?
+**Antwort:** Nein. 40 Euro je Person und Monat sind der Höchstsatz für das in Geld ausbezahlte Taschengeld; er gilt seit dem
+1. November 2022 (§ 1 Z 4 Stmk. StGVG-DVO). -/
 theorem frage_stmk_taschengeld :
     AustrianLawLean.StmkGrvGDVO.Verordnung.hoechstsatz ⟨2026, 12, 31⟩
       AustrianLawLean.StmkGrvGDVO.Verordnung.Leistung.taschengeld = some 4000 := by
   decide
 
-/-- **Frage:** Sie wohnen mit Ihrer Familie in der Steiermark in einer individuellen Unterkunft. Ist die Unterstützung für die
-Miete bei 330 Euro im Monat für die ganze Familie gedeckelt? **Antwort:** Ja. Der Höchstsatz gilt für die Familie insgesamt, nicht
-je Person, und ist doppelt so hoch wie für eine Einzelperson (Stmk. StGVG-DVO, § 1 Z 3). -/
+/-- **Frage:** Sie wohnen mit Ihrer Familie in der Steiermark in einer individuellen Unterkunft. Ist das Geld für die Miete bei
+330 Euro im Monat für die ganze Familie begrenzt? **Antwort:** Ja. Der Höchstsatz von 330 Euro gilt für die Familie ab zwei Personen
+insgesamt, nicht je Person; eine Einzelperson bekommt höchstens 165 Euro (§ 1 Z 3 Stmk. StGVG-DVO). -/
 theorem frage_stmk_miete_familie :
     AustrianLawLean.StmkGrvGDVO.Verordnung.betrag .mieteFamilie = 33000 ∧
     AustrianLawLean.StmkGrvGDVO.Verordnung.betrag .mieteFamilie =
       2 * AustrianLawLean.StmkGrvGDVO.Verordnung.betrag .mieteEinzelperson := by
   decide
 
+/-- **Frage:** Sie wollen in der Steiermark eine Angehörige in einer Grundversorgungs-Unterkunft besuchen. Sie kommen durch den
+vorgesehenen Eingang, haben die Verwandtschaft vorher glaubhaft gemacht, wollen wirklich nur besuchen und wurden nicht weggewiesen.
+Dürfen Sie hinein? **Antwort:** Ja. Ein solcher Besuch ist ein berechtigtes Interesse; er darf nicht bloß vorgeschoben sein, um dort
+vorwiegend anderes zu tun oder zu wohnen (§ 3 Abs 2 und 3 Z 5 Stmk. StGVG-DVO). -/
+theorem frage_stmk_besuch_angehoerige :
+    AustrianLawLean.StmkGrvGDVO.Verordnung.befugt ⟨2026, 12, 31⟩ true false (.familienangehoeriger true ja) = ja := by
+  decide
+
 /-- **Frage:** Gegen Sie wurde als Familienangehöriger eines Bewohners einer Grundversorgungs-Unterkunft in der Steiermark eine
-Wegweisung ausgesprochen. Dürfen Sie die Unterkunft durch den vorgesehenen Eingang wieder betreten? **Antwort:** Nein. Nach der
-Wegweisung dürfen Sie die Unterkunft nicht mehr betreten (Stmk. StGVG-DVO, § 3 Abs 3 Z 5). -/
+Wegweisung ausgesprochen. Dürfen Sie die Unterkunft wieder betreten? **Antwort:** Nein. Nach der Wegweisung dürfen Sie die
+Unterkunft nicht mehr betreten, auch nicht durch den vorgesehenen Eingang (§ 3 Abs 3 Z 5 Stmk. StGVG-DVO). -/
 theorem frage_stmk_weggewiesener_angehoeriger :
-    AustrianLawLean.StmkGrvGDVO.Verordnung.befugt ⟨2026, 12, 31⟩ true true (.familienangehoeriger true) = nein := by
+    AustrianLawLean.StmkGrvGDVO.Verordnung.befugt ⟨2026, 12, 31⟩ true true (.familienangehoeriger true ja) = nein := by
+  decide
+
+/-! ## Salzburg -/
+
+/-- **Frage:** Sie vermieten in Salzburg ein bestehendes Haus mit Wohnräumen als Flüchtlingsunterkunft, die das Land beauftragt
+hat. Brauchen Sie für diese Verwendung eine Baubewilligung nach § 2 Abs 1 Z 5 des Baupolizeigesetzes? **Antwort:** Nein. Solange
+das Flüchtlingsunterkünftegesetz 2022 gilt, also bis 28. Februar 2029, ist diese Verwendung davon befreit; andere Genehmigungen
+prüft diese Regel nicht (§§ 3 Abs 1, 4 Salzburger Flüchtlingsunterkünftegesetz 2022). -/
+theorem frage_sbg_bestandsbau :
+    AustrianLawLean.SbgFluechtUnterkG.Gesetz.bestandBaubewilligungFrei ⟨2027, 1, 1⟩ true true true = ja := by
   decide
 
 /-- **Frage:** Sie stellen in Salzburg am 15. März 2026 im Bauland einen Wohncontainer für eine Flüchtlingsunterkunft des Landes
-auf und bauen ihn am 15. März 2028 wieder ab. Sind Sie bis dahin von der Baubewilligung befreit? **Antwort:** Ja. Die Befreiung
-gilt für eine Aufstellung von höchstens zwei Jahren (Salzburger Flüchtlingsunterkünftegesetz 2022, § 3 Abs 2). -/
+auf und bauen ihn spätestens am 15. März 2028 wieder ab. Sind Sie bis dahin von der Baubewilligung befreit? **Antwort:** Ja. Die
+Befreiung gilt, wenn die Aufstellung höchstens zwei Jahre dauert, auch von der Bauplatzerklärung. Planen Sie länger, gilt sie nicht,
+dann richtet sich alles nach dem Baurecht (§ 3 Abs 2 Salzburger Flüchtlingsunterkünftegesetz 2022). -/
 theorem frage_sbg_container_zwei_jahre :
     AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja ∧
-    AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2028, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja := by
-  decide
-
-/-- **Frage:** Sie stellen in Salzburg am 15. März 2026 im Bauland einen Wohncontainer für eine Flüchtlingsunterkunft des Landes
-auf und wollen ihn fünf Jahre stehen lassen. Sind Sie nach dieser Regel von der Baubewilligung befreit? **Antwort:** Nein. Die
-Befreiung gilt nur für höchstens zwei Jahre; was sonst gilt, richtet sich nach dem Baurecht (Salzburger
-Flüchtlingsunterkünftegesetz 2022, § 3 Abs 2). -/
-theorem frage_sbg_container_nach_zwei_jahren :
+    AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2028, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja ∧
     AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2027, 1, 1⟩ ⟨2026, 3, 15⟩ ⟨2031, 3, 15⟩ true true = nein := by
-  decide
-
-/-- **Frage:** Gilt das Salzburger Flüchtlingsunterkünftegesetz 2022 am 1. März 2029 noch? **Antwort:** Nein. Es gilt zuletzt am
-28. Februar 2029 (§ 4). -/
-theorem frage_sbg_ende :
-    AustrianLawLean.SbgFluechtUnterkG.Gesetz.gilt ⟨2029, 2, 28⟩ = ja ∧
-    AustrianLawLean.SbgFluechtUnterkG.Gesetz.gilt ⟨2029, 3, 1⟩ = nein := by
   decide
 
 end AustrianLawLean.Fragen.Grundversorgung2

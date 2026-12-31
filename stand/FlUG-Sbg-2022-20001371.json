@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001371",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "FlUG Sbg 2022",

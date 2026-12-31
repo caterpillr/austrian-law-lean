@@ -171,6 +171,9 @@ def festsetzungsantragRechtzeitig (r : Regel) (zustellung einbringung : Datum) :
 /-- § 29 Abs 1 Z 3 VermG: Die Dauer des Richtigstellungsverfahrens „welche mindestens sechs Wochen zu betragen hat“, gemessen in Tagen.
     Das ist der Inhalt einer Verordnung, keine Frist einer Partei; `tage` ist die Dauer, die die Verordnung nennt.
     @key 10011400/p29/abs1/z3
+    @nicht-modelliert 10011400/p29/abs1/satz1: Einleitung zum Inhalt der Verordnung
+    @nicht-modelliert 10011400/p29/abs1/z1: Bezeichnung der Katastralgemeinde, Inhalt der Verordnung ohne Rechtsfolge für Betroffene
+    @nicht-modelliert 10011400/p29/abs1/z2: Ort der Einsicht, Inhalt der Verordnung ohne eigene Zahl
     @nicht-modelliert 10011400/p29/abs2: Kundmachung im Amtsblatt, Inkrafttreten am Tag nach der Verlautbarung, keine Frist
     @nicht-modelliert 10011400/p29/abs3: Verständigung der Gemeinde und der Kammern vom Inkrafttreten, keine Frist
     @nicht-modelliert 10011400/p29/abs4: Eintragungen nur noch im Entwurf ab dem Beginn des Richtigstellungsverfahrens, keine Frist -/
@@ -181,6 +184,12 @@ def richtigstellungDauerOk (tage : Nat) : Bool := decide (42 ≤ tage)
     Bezugstag ist die Ausfertigung, Lesart). Vorausgesetzt ist, dass es kein Plan nach § 37 Abs 2 (nur durch neue Flureinteilung
     untergegangene Grundstücke) ist. Vor dem 31. März 2017 (Fassung) `offen`.
     @key 10011400/p37/abs1/z2
+    @nicht-modelliert 10011400/p37/abs1/satz1: Einleitung zum Inhalt der Pläne
+    @nicht-modelliert 10011400/p37/abs1/z1: Datum der Vermessung und Ausfertigung, Angabe im Plan; die Zeitspanne wird aus beiden gerechnet
+    @nicht-modelliert 10011400/p37/abs1/z3: Art der Kennzeichnung der Grenzen, Planangabe ohne Frist
+    @nicht-modelliert 10011400/p37/abs1/z4: Gegenüberstellung des Katasterstandes, Planangabe
+    @nicht-modelliert 10011400/p37/abs1/z5: vermessungstechnische Angaben, Planangabe
+    @nicht-modelliert 10011400/p37/abs1/z6: elektronische Signatur, Formerfordernis
     @nicht-modelliert 10011400/p37/abs2: Pläne nur mit Grundstücken einer neuen Flureinteilung: keine Frist, nur Angaben entfallen
     @nicht-modelliert 10011400/p37/abs3: Verordnungsermächtigung für Angaben, Formate und Protokoll -/
 def naturstandErklaerungNoetig (vermessung ausfertigung : Datum) : Wertung :=
@@ -214,6 +223,7 @@ def bescheinigungRechtzeitig (erteilt einlangen : Datum) : Wertung :=
 /-- § 39 Abs 3 Z 2 VermG: Ist die Erklärung nach § 37 Abs 1 Z 2, datiert am Tag `erklaerung`, zum Zeitpunkt des Einlangens am Tag `einlangen`
     nicht älter als drei Monate? Vor dem 1. November 2016 (Fassung) `offen`.
     @key 10011400/p39/abs3/z2
+    @nicht-modelliert 10011400/p39/abs3/satz1: Einleitung; die Bescheinigung ist zu erteilen, wenn Z 1 bis 3 erfüllt sind (Z 2 gerechnet)
     @nicht-modelliert 10011400/p39/abs3/z1: Übereinstimmung des Plans mit § 37 und der Verordnung, Prüfung des Vermessungsamts
     @nicht-modelliert 10011400/p39/abs3/z3: Aufbau auf dem Kataster und Durchführbarkeit, Prüfung des Vermessungsamts -/
 def erklaerungAktuell (erklaerung einlangen : Datum) : Wertung :=

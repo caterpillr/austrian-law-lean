@@ -8,7 +8,8 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesetzesnummer 20001338 („Stmk. Grundversorgungsgesetz-Durchführungsverordnung – StGVG-DVO“), Dokumentnummer
-LST40020462 (§ 0), geltende Fassung am 31. Dezember 2026 (Textstand des RIS vom 30. Dezember 2026). Die Verordnung ist die
+LST40020462 (§ 0), geltende Fassung am 31. Dezember 2026 (Textstand des RIS vom 30. Dezember 2026). Nach § 1 sind es die „Kostenhöchstsätze der Leistungen, die in Geld ausbezahlt werden“;
+die Beträge dieses Moduls betreffen also nur Geldleistungen, nicht Sach- oder andere Leistungen. Die Verordnung ist die
 Durchführung des Steiermärkischen Grundversorgungsgesetzes (StGVG); dessen § 9 Abs 3 und § 2 Z 11 sind hier nur als Verweis
 wiedergegeben, nicht gelesen.
 
@@ -30,6 +31,17 @@ Stand der Beträge: Die Anmerkung nennt als letzte Änderung von § 1 die Fassun
 Tage ab dem 1. November 2022 aus und sonst `none` (siehe `hoechstsatz`). Für die Zeit davor ist der Wortlaut der früheren Fassungen
 nicht gelesen.
 
+## Spannungen
+
+### Die Grundversorgungsvereinbarung nennt seit 2025 höhere Sätze für die Verrechnung
+**Art:** Novelle. **Wortlaut:** Art 9 der Grundversorgungsvereinbarung in der Fassung LGBl. Nr. 1/2025 (`LST40033875`, in Kraft seit
+1. Jänner 2025) nennt Kostenhöchstsätze für die Erfüllung der Aufgaben: Sonderunterbringung Pflegebedürftiger 112 € je Person und Tag
+(§ 1 Z 6 StGVG-DVO: 2.480 € je Monat), Sonderbetreuung in organisierten Unterkünften 35 € je Tag (§ 1 Z 7 lit ca: 18 €),
+unbegleitete Minderjährige 112 € bzw. 130 € je Tag (§ 1 Z 7: 39 € bis 95 €). Nach Art 17 (`LST40033876`) können diese Sätze
+rückwirkend ab 1. Jänner 2024 verrechnet werden. **Rechtsprechung:** keine gesucht. **Modell:** Die Vereinbarung regelt die Verrechnung
+zwischen Bund und Ländern; was eine betreute Person in der Steiermark bekommt, richtet sich nach der StGVG-DVO, deren Beträge das
+Modell rechnet. Die anderen Sätze sind nicht gerechnet.
+
 ## Geltungsbeginn
 
 Die Verordnung gilt seit 10. September 2016 (§ 5). § 1 hat die Fassungen 2017, 2020 und 2022; die Beträge gelten im Modell nur ab
@@ -37,7 +49,8 @@ dem 1. November 2022 (`betragStand`, `hoechstsatz`), davor `none`. § 3 und § 4
 gibt `befugt` `offen`. Die Fassungen vor diesen Tagen sind nicht gelesen.
 
 Nicht modelliert: die Einheit des Zusatzpakets (§ 1 Z 7 lit ca) ist im Text nicht ausdrücklich genannt; das Modell liest sie als
-Betrag pro Person und Tag (Lesart);
+Betrag pro Person und Tag (Lesart); § 3 Abs 1 und Abs 2 erster Satz werden über `befugt` nur zum Teil gerechnet (das
+berechtigte Interesse ist mit „insbesondere“ nicht abschließend);
 § 1 Z 10 gilt nur für die Gesamtheit der Unterrichtseinheiten (Obergrenze 200, Betrag je Einheit: nur der Betrag ist modelliert);
 § 2 (Eignung nach StGVG § 9 Abs 3 und Anlage 1, Feststellung durch die Behörde); § 4 (Hausordnung, Anlage 2, eine Pflicht zur
 Meldung von Verstößen); § 1a Abs 2 Satz 2 wird nur als Wertung ‚besondere Bedürfnisse‘ geführt, nicht nach Diagnosen.
@@ -94,7 +107,20 @@ inductive Leistung where
   | bekleidung
   deriving DecidableEq
 
-/-- Der Höchstsatz in Cent nach § 1 (Fassung LGBl. Nr. 71/2022). -/
+/-- Der Höchstsatz in Cent nach § 1 (Fassung LGBl. Nr. 71/2022), nur für Leistungen, die in Geld ausbezahlt werden.
+    @key 20001338/p1/t1/satz1
+    @key 20001338/p1/z1
+    @key 20001338/p1/z2
+    @key 20001338/p1/z3
+    @key 20001338/p1/z4
+    @key 20001338/p1/z5
+    @key 20001338/p1/z6
+    @key 20001338/p1/z7
+    @key 20001338/p1/z8
+    @key 20001338/p1/z9
+    @key 20001338/p1/z10
+    @key 20001338/p1/z11/satz1
+    @nicht-modelliert 20001338/p1/z11/satz2: redaktionelle Anmerkung zu den Fassungen -/
 def betrag : Leistung → Nat
   | .unterbringungMitVerpflegung => 2500
   | .unterbringungOhneVerpflegung => 1600
@@ -116,8 +142,11 @@ def betrag : Leistung → Nat
   | .deutschkurs => 363
   | .bekleidung => 15000
 
-/-- Der Höchstsatz am Tag `t`: `none` vor dem 1. November 2022 (dann ist der Wortlaut der früheren Fassungen nicht gelesen),
-    sonst der Betrag in Cent. -/
+/-- Der Höchstsatz am Tag `t` (nur für in Geld ausbezahlte Leistungen): `none` vor dem 1. November 2022 (dann ist der Wortlaut der früheren Fassungen nicht gelesen),
+    sonst der Betrag in Cent.
+    @key 20001338/p6/abs3
+    @nicht-modelliert 20001338/p6/abs1: Inkrafttreten der Fassung 58/2017, älterer Stand der Beträge
+    @nicht-modelliert 20001338/p6/abs2: Inkrafttreten der Fassung 128/2020, älterer Stand der Beträge -/
 def hoechstsatz (t : Datum) (l : Leistung) : Option Nat :=
   if Datum.lt t betragStand then none else some (betrag l)
 
@@ -151,7 +180,11 @@ def regulaer : Unterbringung → Bool
     akute Abhängigkeit, selbst- oder fremdgefährdendes Verhalten, schwere StGB-Vergehen). Bei `besonders = ja` ist eine
     Pflegeperson oder sozialpädagogische Einrichtung nur dann eine „andere“ Einrichtung, wenn sie geeignet ist: `offen`. 
     Unter 14 Jahren ist für eine andere Einrichtung bei (möglichen) besonderen Bedürfnissen `offen`: § 1a Abs 2 Satz 2 nennt
-    selbst kein Alter. -/
+    selbst kein Alter.
+    @key 20001338/p1a/abs1
+    @key 20001338/p1a/abs2/satz1
+    @key 20001338/p1a/abs2/satz2
+    @nicht-modelliert 20001338/p1a/abs2/satz3: redaktionelle Anmerkung zur Fassung -/
 def unterbringungPasst (unbegleitet unter14 : Bool) (besonders : Wertung) (art : Unterbringung) : Wertung :=
   if !unbegleitet then offen
   else if unter14 then
@@ -177,9 +210,10 @@ inductive Zweck where
   | parteienvertreter
   /-- Z 4: als Bevollmächtigter eines betreuten Leistungsberechtigten. -/
   | bevollmaechtigter
-  /-- Z 5: als Familienangehöriger. `glaubhaft`: die Angehörigkeit ist vor dem Betreten glaubhaft gemacht. Ob der Besuch nur
-      vorgeschoben ist, bleibt offen. -/
-  | familienangehoeriger (glaubhaft : Bool)
+  /-- Z 5: als Familienangehöriger. `glaubhaft`: die Angehörigkeit ist vor dem Betreten glaubhaft gemacht (Tatsache).
+      `nichtVorgeschoben`: die Wertung, ob der Besuch nicht nur vorgeschoben ist, um dort vorwiegend etwas anderes zu tun oder
+      Unterkunft zu nehmen. -/
+  | familienangehoeriger (glaubhaft : Bool) (nichtVorgeschoben : Wertung)
   /-- Z 6: auf Grund einer ausdrücklichen Erlaubnis der Leitung der Unterkunft. -/
   | erlaubnis
   /-- Ein anderer Grund: die Aufzählung des Abs 3 ist mit „insbesondere“ nicht abschließend. -/
@@ -191,14 +225,23 @@ inductive Zweck where
 /-- § 3 Abs 2 und 3: Ist das Betreten und der Aufenthalt befugt? `eingang`: die Tatsache, dass die Unterkunft durch einen dafür
     vorgesehenen Eingang betreten wird. `weggewiesen`: gegen die Person als Familienangehörigen wurde eine Wegweisung
     ausgesprochen (Z 5 letzter Satz: „darf dieser die organisierte Unterkunft nicht mehr betreten“); Lesart: Das gilt dann auch
-    bei einem anderen Zweck. Gilt seit 1. Juli 2026 (§ 6 Abs 4); davor `offen`, weil die frühere Fassung nicht gelesen ist. -/
+    bei einem anderen Zweck. Ist der Besuch eines Familienangehörigen nur vorgeschoben, gibt das Modell `offen`: Die Aufzählung des
+    Abs 3 ist nicht abschließend. Gilt seit 1. Juli 2026 (§ 6 Abs 4); davor `offen`, weil die frühere Fassung nicht gelesen ist.
+    @key 20001338/p3/abs2
+    @key 20001338/p3/abs3
+    @key 20001338/p6/abs4/satz1
+    @nicht-modelliert 20001338/p3/abs1: allgemeines Verbot des unbefugten Betretens, gerechnet über Abs 2 und 3
+    @nicht-modelliert 20001338/p6/abs4/satz2: redaktionelle Anmerkung zu den Fassungen -/
 def befugt (t : Datum) (eingang weggewiesen : Bool) (z : Zweck) : Wertung :=
   if Datum.lt t ⟨2026, 7, 1⟩ then offen
   else if z = .behoerdeOderUnhcr then ja
   else if !eingang || weggewiesen then nein
   else match z with
     | .sonstig => offen
-    | .familienangehoeriger glaubhaft => if !glaubhaft then nein else offen
+    | .familienangehoeriger glaubhaft nichtVorgeschoben =>
+      if !glaubhaft then nein else match nichtVorgeschoben with
+        | ja => ja
+        | _ => offen
     | _ => ja
 
 /-! Sätze und Beispiele -/
@@ -215,6 +258,15 @@ theorem organe_niemals_unbefugt (t : Datum) (eingang weggewiesen : Bool) (h : Da
 example : befugt ⟨2026, 12, 31⟩ false false .arbeitsstelle = nein := by decide
 
 example : befugt ⟨2026, 12, 31⟩ false false .behoerdeOderUnhcr = ja := by decide
+
+/-- Beispiel (§ 3 Abs 3 Z 5): Angehörigkeit glaubhaft und Besuch echt: befugt. Nicht glaubhaft: unbefugt. Ist unklar, ob der Besuch
+    nur vorgeschoben ist, oder ist er es, bleibt es offen. -/
+example : befugt ⟨2026, 12, 31⟩ true false (.familienangehoeriger true ja) = ja ∧
+    befugt ⟨2026, 12, 31⟩ true false (.familienangehoeriger false ja) = nein ∧
+    befugt ⟨2026, 12, 31⟩ true false (.familienangehoeriger true offen) = offen ∧
+    befugt ⟨2026, 12, 31⟩ true false (.familienangehoeriger true nein) = offen ∧
+    befugt ⟨2026, 12, 31⟩ true true (.familienangehoeriger true ja) = nein :=
+  ⟨by decide, by decide, by decide, by decide, by decide⟩
 
 /-- Beispiel: die Aufzählung ist nicht abschließend; ein sonstiger Grund bleibt offen. -/
 example : befugt ⟨2026, 12, 31⟩ true false .sonstig = offen := by decide
@@ -249,5 +301,34 @@ example : unterbringungPasst false false nein .wohnheim = offen := by decide
 
 /-- Beispiel: 16 Jahre, akute Sucht: eine sozialpädagogische Einrichtung ist nur bei Eignung zulässig (`offen`). -/
 example : unterbringungPasst true false ja .pflegeOderSozialpaed = offen := by decide
+
+/-- Beispiel (§ 1 Z 1 bis 11): die Höchstsätze in Cent, in der Reihenfolge des Textes. -/
+example : ([.unterbringungMitVerpflegung, .unterbringungOhneVerpflegung, .verpflegungErwachsene, .verpflegungMinderjaehrige,
+    .verpflegungUnbegleitete, .mieteEinzelperson, .mieteFamilie, .taschengeld, .ueberbrueckung, .sonderunterbringung,
+    .minderjaehrigBetreutesWohnen, .minderjaehrigWohnheim, .minderjaehrigWohngruppe, .minderjaehrigMobil,
+    .zusatzpaketSonderbetreuung, .schulbedarf, .freizeit, .deutschkurs, .bekleidung] : List Leistung).map betrag =
+    [2500, 1600, 26000, 14500, 26000, 16500, 33000, 4000, 37000, 248000, 3900, 6200, 9500, 7700, 1800, 20000, 1000, 363,
+      15000] := by decide
+
+/-- Beispiel: Der Stand gilt schon am 1. November 2022 selbst. -/
+example : hoechstsatz ⟨2022, 11, 1⟩ .taschengeld = some 4000 := by decide
+
+/-- Beispiel (§ 1a Abs 2): ab 14 Jahren ohne besondere Bedürfnisse passen die vier Formen des ersten Satzes, eine andere
+    Einrichtung nicht. -/
+example : ([.betreutesWohnen, .sonstigeUnterkunft, .wohnheim, .wohngruppe, .andereEinrichtung] : List Unterbringung).map
+    (unterbringungPasst true false nein) = [ja, ja, ja, ja, nein] := by decide
+
+/-- Beispiel (§ 1a Abs 2 Satz 2): mit besonderen Bedürfnissen nur eine andere geeignete Einrichtung; unklar bleibt `offen`. -/
+example : unterbringungPasst true false ja .andereEinrichtung = ja ∧ unterbringungPasst true false ja .wohnheim = nein ∧
+    unterbringungPasst true false offen .wohnheim = offen := by decide
+
+/-- Beispiel: unter 14 Jahren ist eine andere Einrichtung nur bei (möglichen) besonderen Bedürfnissen offen. -/
+example : unterbringungPasst true true ja .andereEinrichtung = offen ∧
+    unterbringungPasst true true offen .andereEinrichtung = offen ∧
+    unterbringungPasst true true nein .andereEinrichtung = nein ∧
+    unterbringungPasst true true ja .betreutesWohnen = nein := by decide
+
+/-- Beispiel (§ 3 Abs 3 Z 1): Wer zur Arbeit durch den vorgesehenen Eingang kommt, ist befugt. -/
+example : befugt ⟨2026, 12, 31⟩ true false .arbeitsstelle = ja := by decide
 
 end AustrianLawLean.StmkGrvGDVO.Verordnung
