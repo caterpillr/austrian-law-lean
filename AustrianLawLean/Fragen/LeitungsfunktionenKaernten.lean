@@ -44,8 +44,9 @@ theorem frage_ktn_vier_wochen :
     bewerbungsfristLeitungMindestens ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some false ∧
     AustrianLawLean.KtnOG.Objektivierung.bewerbungsfristMindestens ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true := by decide +kernel
 
-/-- **Frage:** Sie haben Ihre Lehre beim Land Kärnten abgeschlossen, in die Sie über ein Auswahlverfahren gekommen sind. Können Sie sich
-ohne neues Auswahlverfahren um eine Stelle bewerben?
+/-- **Frage:** Sie haben nach Ihrer Lehre beim Land Kärnten, in die Sie über ein Auswahlverfahren gekommen sind, die
+Lehrabschlussprüfung bestanden. Können Sie sich ohne neues Auswahlverfahren um eine Stelle beim Land (außerhalb der
+Krankenanstalten-Gesellschaft KABEG) bewerben?
 **Antwort:** Ja, in Kärnten, wenn Sie sich während der Weiterverwendungszeit oder binnen sechs Monaten danach bewerben. Ein Präsenz-,
 Ausbildungs- oder Zivildienst hält die Frist an. Das gilt nicht für Stellen, die ohnehin ohne Ausschreibung besetzt werden (§ 6 Abs 1b
 und 1c K-OG). -/

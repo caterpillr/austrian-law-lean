@@ -43,7 +43,7 @@ b), § 21 Abs 2 ab 1. 7. 2025, § 23 ab 1. 1. 2026 (vorher ‚medizinisch-techni
 steht erst seit 1. 1. 2024 im Gesetz. Funktionen ohne Datum (Organlisten, Befristungsdauer, Zahl der Gutachter, Berichtspflicht) geben
 die geltende Fassung wieder.
 
-Übergang (§ 39): Verfahren nach dem 3. Abschnitt, die am 1. 1. 2026 anhängig waren, laufen nach altem Recht weiter (Artikel VIII
+Übergang (§ 39): Verfahren nach dem 3. Abschnitt, die am 1. 1. 2026 anhängig waren, laufen nach altem Recht weiter (Art X Abs 5
 LGBl Nr 65/2025). Für die KABEG gilt die Novelle LGBl Nr 26/2025 nicht, wenn am 1. 7. 2025 schon ausgeschrieben war.
 
 ## Wortlaut
@@ -152,7 +152,7 @@ def wechselOhneVerfahren (aufnahme : Ausnahme6) (zielAusgenommen pruefung : Bool
   else some (und (ofBool ((aufnahme == .sekretariat || aufnahme == .klubs) && pruefung)) (und erfolgreich
     (if fruehereZeiten && siebenJahre beginn tag != ja then offen else siebenJahre beginn tag)))
 
-/-- Nach einer Aufnahme als Ferialpraktikant gibt es die Befreiung nie. -/
+/-- Außer nach lit b oder c gibt es die Befreiung beim Wechsel auf eine nicht ausgenommene Planstelle nicht (ab 2022). -/
 theorem wechsel_nur_sekretariat_und_klubs (a : Ausnahme6) (h : (a == .sekretariat || a == .klubs) = false) (p : Bool) (e : Wertung)
     (b t : Datum) (ht : inFassung t = true) (f : Bool) : wechselOhneVerfahren a false p e b t f = some nein := by
   simp [wechselOhneVerfahren, ht, h, ofBool, und]
@@ -175,7 +175,8 @@ example : wechselOhneVerfahren .ferialpraktikant false true .ja ⟨2015, 3, 1⟩
 /-- Fristende mit Hemmung: `monate` nach `ende`, verlängert um die gehemmten Kalendertage. -/
 def fristEndeMitHemmung (ende : Datum) (monate gehemmt : Nat) : Datum := Datum.plusTage (Datum.plusMonate ende monate) gehemmt
 
-/-- § 6 Abs 1b und 1c: Bewirbt sich ein ehemaliger Lehrling ohne Objektivierungsverfahren? `lehreUeberVerfahren`: Aufnahme in das
+/-- § 6 Abs 1b und 1c: Bewirbt sich ein ehemaliger Lehrling um eine Planstelle des Landes außerhalb der KABEG ohne
+    Objektivierungsverfahren? (Für die KABEG gilt § 21 Abs 2 mit einem Jahr: `absolventOhneVerfahren`.) `lehreUeberVerfahren`: Aufnahme in das
     Lehrverhältnis durch ein Verfahren; `abschluss`: Lehrabschlussprüfung bestanden; `beginn` und `ende`: erster und letzter Tag der
     Weiterverwendungszeit; `dienst`: Tage des Präsenz-, Ausbildungs- oder Zivildienstes im Lauf der Frist. Vor `beginn` ist die
     Bewerbung weder „während“ noch „binnen sechs Monaten nach Ablauf“ (`nein`). `zielAusgenommen`: die Planstelle ist selbst nach § 4
@@ -634,7 +635,8 @@ example : ueberpruefungsFolge .nein ⟨2027, 1, 1⟩ = some .abberufung ∧ uebe
     bei der Überprüfung der Betrauung und in einem fortgesetzten Verfahren außer Betracht. Sonst sagt der Rechtssatz nichts (`offen`). -/
 def erfahrungBeruecksichtigbar (durchAusuebungDerFunktion : Bool) : Wertung := if durchAusuebungDerFunktion then nein else offen
 
-/-- **Rechtsprechungssatz** (ECLI:AT:VWGH:2009:AW2009120013.A02): Die Erfahrung aus dem Amtsantritt zählt nicht. -/
+/-- **Rechtsprechungssatz** (ECLI:AT:VWGH:2009:AW2009120013.A02): Erfahrung aus der zwischenzeitigen Ausübung der Funktion bleibt
+    außer Betracht (entfaltet die Definition). -/
 theorem amtsantritt_erfahrung_zaehlt_nicht : erfahrungBeruecksichtigbar true = nein ∧ erfahrungBeruecksichtigbar false = offen := by
   decide
 
@@ -657,6 +659,7 @@ example : kabegAusnahmeGilt .ams = true ∧ kabegAusnahmeGilt .sekretariat = fal
     durch die verfügbaren Personen nicht gedeckten Bedarf (Mangelberuf, `bedarf`) ja; sonst gilt Abs 2 (`nein`). `beruf`: die
     Ausbildung liegt im Pflegebereich oder bei den gehobenen medizinisch-therapeutisch-diagnostischen Berufen. `none` vor dem
     1. 1. 2026.
+    Nur nach § 23 Abs 4: `nein` schließt eine Befreiung nach § 21 Abs 2 oder § 23 Abs 3 nicht aus.
     @key 10000149/p23/abs4 -/
 def mangelberufOhneVerfahren (beruf : Bool) (bedarf : Wertung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ then none else some (und (ofBool beruf) bedarf)
@@ -665,6 +668,7 @@ def mangelberufOhneVerfahren (beruf : Bool) (bedarf : Wertung) (stichtag : Datum
     Allgemeinmedizin in einer KABEG-Anstalt; `eignung`: ergibt sich aus den Nachweisen; `landesbediensteter`; `dienstende`: letzter Tag
     des früheren Dienstverhältnisses zum Land, für Personen, die nicht Landesbedienstete sind (ohne früheres Dienstverhältnis
     `offen`: der Satz sagt dazu nichts). `none` vor dem 1. 1. 2026.
+    Nur nach § 23 Abs 5: `nein` schließt nicht aus, dass eine Ausschreibung nach § 23 Abs 3 (mit § 4 Abs 3 bis 6) unterbleibt.
     @key 10000149/p23/abs5 -/
 def facharztStelleOhneAusschreibung (ausbildung : Bool) (eignung : Wertung) (landesbediensteter : Bool) (dienstende : Option Datum)
     (tag : Datum) : Option Wertung :=
@@ -676,6 +680,8 @@ def facharztStelleOhneAusschreibung (ausbildung : Bool) (eignung : Wertung) (lan
     some (und (ofBool ausbildung) (und eignung abstand))
 
 /-- § 23 Abs 6: Ist von der Ausschreibung einer Facharztplanstelle abzusehen? Bei einem verordneten Mangel in der Fachrichtung.
+    Nur nach § 23 Abs 6: `some false` schließt nicht aus, dass eine Ausschreibung nach § 23 Abs 3 (mit § 4 Abs 3 bis 6) oder
+    Abs 5 unterbleibt.
     @key 10000149/p23/abs6 -/
 def facharztAusschreibungUnterbleibt (mangelVerordnet : Bool) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ then none else some mangelVerordnet
