@@ -1,0 +1,2 @@
+## Familie
+| Salzburg, Sozialunterstützung: höchstzulässiger Wohnungsaufwand in der Stadt Salzburg je Monat bei vollständig ausgestatteter Wohnung (eine Person; zwei Personen); Ausnahme nach dem Tod oder der Heimaufnahme des Partners | 660 €; 780 € | unverändert | [§ 1 SUV-Wohnen](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026980/LSB40026980.html) · [Modell](AustrianLawLean/SbgSUVW/Wohnen.lean) |

@@ -11,7 +11,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.Sozialunterstuetzung2
 
-open SbgSUVW VbgSKZG
+open AustrianLawLean.SbgSUVW.Wohnen AustrianLawLean.VbgSKZG.Zuschuss
 
 /-- **Frage:** Ich lebe allein in einer vollständig ausgestatteten Wohnung in der Stadt Salzburg und zahle 800 Euro Miete. Erkennt das Land mehr als 660 Euro als Wohnbedarf an, wenn ich keine Wohnbeihilfe bekomme?
     **Antwort:** Nein. Für eine Person in der Stadt Salzburg sind höchstens 660 Euro anrechenbar (§ 1 Abs 2 Sozialunterstützungsverordnung-Wohnen Salzburg). Das gilt für Bedarfsmonate ab Jänner 2023. Eine Ausnahme gibt es nach dem Tod oder der Heimunterbringung des Partners, wenn ein Wohnungswechsel unzumutbar ist (§ 4 Abs 2); das prüft das Modell nicht. -/

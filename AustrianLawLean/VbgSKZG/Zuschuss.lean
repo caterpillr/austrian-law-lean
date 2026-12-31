@@ -73,7 +73,7 @@ open AustrianLawLean.Grundlagen (Datum)
 
 -- Modultabelle: §§ 3, 4, 8 Abs 3 L-SKZG (Vorarlberg) | `beispiel_zuschuss_250_kwh`, `grenzen_des_zeitraums`
 
-namespace VbgSKZG
+namespace AustrianLawLean.VbgSKZG.Zuschuss
 
 abbrev W := AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -191,4 +191,4 @@ theorem geltung_bis_ende_2026 :
       geltungAm ⟨2023, 3, 31⟩ = .nein ∧ geltungAm ⟨2023, 4, 1⟩ = .ja := by
   decide
 
-end VbgSKZG
+end AustrianLawLean.VbgSKZG.Zuschuss

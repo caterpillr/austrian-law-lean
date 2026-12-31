@@ -74,7 +74,7 @@ Keine Rechtsauskunft. Siehe README.
 
 open AustrianLawLean.Grundlagen (Datum)
 
-namespace SbgSUVW
+namespace AustrianLawLean.SbgSUVW.Wohnen
 
 /-- Politische Bezirke der Spalten der Tabelle in § 1 Abs 2 (in dieser Reihenfolge). -/
 inductive Bezirk where
@@ -268,4 +268,4 @@ theorem beispiel_mehraufwand :
       mehraufwandAusgeschlossenFestgestellt false true true = false := by
   decide
 
-end SbgSUVW
+end AustrianLawLean.SbgSUVW.Wohnen

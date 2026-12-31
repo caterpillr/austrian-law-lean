@@ -1304,6 +1304,7 @@
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
 | [`Betraege/RPflG.lean`](AustrianLawLean/Betraege/RPflG.lean) | Übersichtsseite Beträge: Wertgrenzen der Richterzuständigkeit (§§ 18, 19 RPflG) | `zeileVerlassenschaft`, `zeileVermoegen` |
+| [`Betraege/SbgSUVW.lean`](AustrianLawLean/Betraege/SbgSUVW.lean) | Übersichtsseite Beträge: Salzburg, höchstzulässiger Wohnungsaufwand (§ 1 Abs 2 SUV-Wohnen) | `zeileWohnungsaufwandStadtSalzburg` |
 | [`Betraege/SERG2027.lean`](AustrianLawLean/Betraege/SERG2027.lean) | Übersichtsseite Beträge: höchste Geldstrafe bei Wald- und Weiderechten in Salzburg (§ 62 S.ERG 2027) | `zeileWeidestrafe` |
 | [`Betraege/SKAG.lean`](AustrianLawLean/Betraege/SKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital in Salzburg (§ 62 SKAG) | `zeileSpitalSbg`, `zeileSpitalSbgVerringert` |
 | [`Betraege/StEG.lean`](AustrianLawLean/Betraege/StEG.lean) | Übersichtsseite Beträge: Haftentschädigung je Tag nach § 5 Abs 2 StEG | `zeileHafttag` |
