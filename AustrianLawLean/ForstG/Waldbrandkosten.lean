@@ -258,10 +258,10 @@ theorem abwehr_eigen_nein (e v : Wertung) : schadloshaltung e .ja v = .nein := b
 theorem verschulden_nein (e a : Wertung) : schadloshaltung e a .ja = .nein := by
   cases e <;> cases a <;> rfl
 
-/-- Ab dem ersten Werktag nach dem Ende der sechs Monate ist der Antrag jedenfalls verspätet, der Anspruch verloren. -/
+/-- Beispiel: Ende der Bekämpfung am 12. Juli 2026, Antrag am 12. Jänner 2027 rechtzeitig, am 13. nicht. -/
 theorem antrag_nach_frist_nein :
     antragRechtzeitig ⟨2026, 7, 10⟩ ⟨2026, 7, 12⟩ ⟨2027, 1, 12⟩ = some .ja ∧
-      antragRechtzeitig ⟨2026, 7, 10⟩ ⟨2026, 7, 12⟩ ⟨2027, 1, 13⟩ = some .nein := by decide +kernel +kernel
+      antragRechtzeitig ⟨2026, 7, 10⟩ ⟨2026, 7, 12⟩ ⟨2027, 1, 13⟩ = some .nein := by decide +kernel
 
 /-- Endet die Sechsmonatsfrist an einem Sonntag (14. Februar 2027), ist der Montag noch rechtzeitig und der Dienstag zu spät. -/
 theorem antrag_ende_sonntag :

@@ -39,3 +39,15 @@ Die Ergebnisse zu den Funden 1 bis 3 sind mit `lake env lean` ausgewertet.
 Die Rechtsprechung wurde nicht neu abgefragt; nachgelesen ist nur der Rechtssatz Ra 2023/10/0438 (L03) und Stellen aus
 Ra 2024/10/0119, 89/10/0219, 94/10/0069 und 2011/10/0047 auf den gespeicherten Seiten. Frühere Fassungen, die Texte der
 COVID-19-Gesetze, § 903 ABGB, das EuFrÜb und das AVG wurden nicht nachgelesen.
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| 1 | `feststellung`: `keinWald`, wenn beide Ausgänge der Rodungsfrage dazu führen; Beispiel. |
+| 2 | Annahme (Bescheid gilt) im Docstring von `auszahlungRechtzeitig`; Abs 4 Satz 3 und Abs 8 Satz 2 als nicht modelliert markiert. |
+| 3 | Docstring von `anteil` nennt den Vorteil des Waldeigentümers. |
+| 4 | Docstring auf das Beispiel zurückgenommen. |
+| 5 | Kommentar berichtigt. |
+| 6 | Im Kopf vermerkt, dass § 57 nicht im Stand steht. |
+| 7, 8 | Fragen eingeschränkt. |

@@ -140,8 +140,12 @@ def feststellung (antrag : Datum) (f : Flaeche) : Option Bescheid :=
     | .ja, _, _ => .keinWald
     | .nein, .ja, _ => .wald
     | .nein, _, .ja => .wald
-    | .nein, .nein, .nein => if f.neubewaldung = .nein then .keinWald else .offen
+    | _, .nein, .nein => if f.neubewaldung = .nein then .keinWald else .offen
     | _, _, _ => .offen)
+
+/- Ohne Wald im Zeitraum, ohne Neubewaldung und Auflage: kein Wald, gleich wie die offene Rodungsfrage ausgeht. -/
+example : feststellung ⟨2026, 6, 1⟩ { waldImZeitraum := .nein, dauerndeRodung := .offen, neubewaldung := .nein, auflageMissachtet := .nein } =
+    some .keinWald := by decide +kernel
 
 /-! ## Anmeldepflichtige Forststraße (§ 64) -/
 

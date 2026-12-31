@@ -17,12 +17,12 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ForstG.Feststellung AustrianLawLean.ForstG.Waldbrandkosten AustrianLawLean.ForstG.Fristen
   AustrianLawLean.ForstG.Genossenschaft
 
-/-- **Frage:** Auf meinem Grundstück in Österreich stand bis vor sieben Jahren Wald, gerodet wurde er ohne Bewilligung. Ist es rechtlich noch Wald? **Antwort:** Ja, war die Fläche beim Antrag oder in den zehn Jahren davor Wald, stellt die Behörde sie als Wald fest; anders ist es nur bei bewilligter oder angemeldeter dauernder Rodung ohne Neubewaldung (§ 5 Abs 2 ForstG). -/
+/-- **Frage:** Auf meinem Grundstück in Österreich stand bis vor sieben Jahren Wald, gerodet wurde er ohne Bewilligung und ohne Anmeldung. Ist es rechtlich noch Wald? **Antwort:** Ja, war die Fläche beim Antrag oder in den zehn Jahren davor Wald, stellt die Behörde sie als Wald fest; anders ist es nur bei bewilligter oder angemeldeter dauernder Rodung ohne Neubewaldung (§ 5 Abs 2 ForstG). -/
 theorem frage_noch_wald :
     feststellung ⟨2026, 6, 1⟩ { waldImZeitraum := .ja, dauerndeRodung := .nein, neubewaldung := .nein } = some .wald := by
   decide +kernel
 
-/-- **Frage:** Ich will in Österreich eine Forststraße bauen, die keine Bewilligung braucht, habe sie vollständig angemeldet und seit über sechs Wochen nichts gehört. Darf ich bauen? **Antwort:** Ja, sie gilt als genehmigt, wenn die Behörde die Frist nicht wegen der Witterung verlängert hat; die anderen Regeln des Forstgesetzes müssen Sie trotzdem einhalten (§ 64 Abs 2 ForstG). -/
+/-- **Frage:** Ich will in Österreich eine Forststraße bauen, die keine Bewilligung braucht, habe sie vollständig angemeldet und seit über sechs Wochen nichts gehört. Darf ich bauen? **Antwort:** Ja, nach dem Forstgesetz gilt sie als genehmigt, wenn die Behörde die Frist nicht wegen der Witterung verlängert hat; die anderen Regeln des Forstgesetzes müssen Sie trotzdem einhalten (§ 64 Abs 2 ForstG). -/
 theorem frage_forststrasse : stand beispielAnmeldung ⟨2026, 4, 14⟩ = some .genehmigt := by decide +kernel
 
 /-- **Frage:** Unsere Feuerwehr in Österreich hat einen Waldbrand gelöscht, die Löscharbeiten endeten am 12. Juli 2026. Können wir die Kosten noch am 1. Februar 2027 beim Bund geltend machen? **Antwort:** Nein, der Antrag muss binnen sechs Monaten nach dem Ende der Löscharbeiten gestellt werden, sonst geht der Anspruch verloren (§ 41a Abs 9 ForstG). -/

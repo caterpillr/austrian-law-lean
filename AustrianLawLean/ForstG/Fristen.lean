@@ -59,7 +59,7 @@ keiner zu den Fristen), OGH 0; zu § 55 weder beim VwGH noch beim OGH ein Treffe
 
 ## Nicht modelliert
 
-Die Höhe der Entschädigung (§ 31 Abs 4 Satz 1, §§ 4 bis 9 EisbEG), Abs 5, 7, 7a, 9 bis 11; die Haftungsvoraussetzungen des § 53 Abs 1 bis
+Die Höhe der Entschädigung (§ 31 Abs 4 Satz 1, §§ 4 bis 9 EisbEG), Abs 5, 7, 7a, 9 bis 11; § 57 ist ohne eigene Dokumentnummer erfasst (nicht im Stand); die Haftungsvoraussetzungen des § 53 Abs 1 bis
 4, die Verursachungsvermutung (§ 54), das Verhältnis zum ABGB (§ 56) und die Zuständigkeit (§ 57). Für Bergbauanlagen gelten die §§ 53
 bis 56 nicht (§ 57 Abs 3); das Modell verlangt dafür die Eingabe `bergbauanlage`.
 
@@ -128,14 +128,19 @@ def abloesung (verlangt bleibend nutzungDauerndAusgeschlossen : Wertung) : Wertu
   Wertung.und verlangt (Wertung.und bleibend nutzungDauerndAusgeschlossen)
 
 /-- § 31 Abs 6: Anteil eines Begünstigten an der Entschädigung nach dem Verhältnis seines Vorteils (Cent). `none`, wenn sich der Anteil
-    nicht in ganzen Cent ausgeht (keine Rundungsregel) oder kein Vorteil bewertet ist.
+    nicht in ganzen Cent ausgeht (keine Rundungsregel) oder kein Vorteil bewertet ist. `summeVorteile` zählt auch den Vorteil des
+    Waldeigentümers selbst mit (Abs 6 Satz 2).
     @key 10010371/p31/abs6 -/
 def anteil (entschaedigungCent vorteil summeVorteile : Nat) : Option Nat :=
   if summeVorteile = 0 ∨ summeVorteile < vorteil then none
   else if (entschaedigungCent * vorteil) % summeVorteile = 0 then some (entschaedigungCent * vorteil / summeVorteile) else none
 
 /-- § 31 Abs 4 Satz 2: Ist die Auszahlung am Tag `zahlung` rechtzeitig (Gesamtbetrag oder erste Rente)? `none` vor dem 1. Juni 2002.
-    @key 10010371/p31/abs4/satz2 -/
+    Vorausgesetzt ist, dass der Bescheid gilt: Ein Antrag an das Bezirksgericht setzt ihn außer Kraft (Abs 8 Satz 2), dann gibt es
+    diese Zahlungsfrist nicht.
+    @key 10010371/p31/abs4/satz2
+    @nicht-modelliert 10010371/p31/abs4/satz3: Vorauszahlung auf Verlangen, ohne Höhe und Frist
+    @nicht-modelliert 10010371/p31/abs8/satz2: Außerkrafttreten des Bescheids durch den Antrag, als Annahme bei der Auszahlung -/
 def auszahlungRechtzeitig (rechtskraft zahlung : Datum) : Option Wertung :=
   if Datum.lt rechtskraft inKraft then none else some (rechtzeitig (Datum.plusMonate rechtskraft 2) zahlung)
 
@@ -267,7 +272,7 @@ example : auszahlungRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = some .ja �
     auszahlungRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 12⟩ = some .nein := by decide +kernel
 example : antragGerichtRechtzeitig ⟨2026, 3, 10⟩ ⟨2027, 3, 10⟩ = some .ja ∧
     antragGerichtRechtzeitig ⟨2026, 3, 10⟩ ⟨2027, 3, 11⟩ = some .nein := by decide +kernel
-/-- Rechtskraft am 1. März 2020: Die Hemmung vom 22. März bis 30. April verlängert das Jahr. -/
+/-- Rechtskraft am 1. Oktober 2019: Die Hemmung vom 22. März bis 30. April verlängert das Jahr. -/
 example : antragGerichtRechtzeitig ⟨2019, 10, 1⟩ ⟨2020, 11, 10⟩ = some .ja ∧
     antragGerichtRechtzeitig ⟨2019, 10, 1⟩ ⟨2020, 11, 11⟩ = some .nein := by decide +kernel
 example : antragGerichtRechtzeitig ⟨2002, 5, 31⟩ ⟨2002, 7, 1⟩ = none := by decide +kernel
