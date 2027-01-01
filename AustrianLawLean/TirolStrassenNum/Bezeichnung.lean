@@ -1,0 +1,98 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Verkehrsflächenbezeichnung: Namen, Verordnungen, Straßentafeln
+
+Keine Rechtsauskunft. Siehe README.
+
+Gesetz: Gesetz über die Bezeichnung von Verkehrsflächen und die Nummerierung von Gebäuden in Tirol (Gesetzesnummer 20000171,
+RIS, Landesrecht Tirol), Fassung in Kraft am 1. Jänner 2027 (Zwischenspeicher, Abruf 31. Dezember 2026). Dokumentnummern:
+Fassung: § 1 (`LTI40004879`), § 2 (`LTI40004880`), § 3 (`LTI40004881`). § 3 Abs 2 ist seit dem 1. Februar 1992 unverändert (Fassung vom 1. Juni 2018 bestätigt).
+
+Zitate (wörtlich, gekürzt):
+* **§ 1 Abs 2:** „Namen lebender Personen dürfen nur mit deren Zustimmung zur Bezeichnung von Verkehrsflächen verwendet werden.“
+* **§ 1 Abs 3:** „Verordnungen über die Bezeichnung von Verkehrsflächen dürfen nur geändert werden, wenn wichtige Gründe hiefür vorliegen.“
+* **§ 3 Abs 2:** „mindestens vier Wochen vorher anzuzeigen“ (Anzeige des Arbeitsbeginns durch den Straßenverwalter).
+
+Annahmen (Lesarten, im Modell ausdrücklich):
+* **§ 1 Abs 2 (Zustimmung):** Die Tatsache, ob der Name einer lebenden Person entnommen ist, ist eine Eingabe. Ist der Name keiner
+  lebenden Person entnommen, steht diese Vorschrift der Verwendung nicht entgegen; das Ergebnis `ja` heißt dann nur ‚nicht ausgeschlossen durch § 1 Abs 2‘.
+* **§ 1 Abs 3 (wichtige Gründe):** Die Wertung ‚wichtige Gründe liegen vor‘ ist eine Eingabe. Fehlen sie, ist die Änderung `nein`. Liegen sie
+  vor, ist die Änderung nicht schon zulässig, denn die Vorschrift nennt keine weitere Voraussetzung: `offen`.
+* **§ 3 Abs 2 (Vorlauf):** „mindestens vier Wochen“ sind hier 28 Tage (Lesart: der Tag der Anzeige zählt nicht mit, der Arbeitsbeginn
+  zählt als Tag der Frist). Der Vorlauf ist eine Mindestfrist und kein Fristende, daher keine Verschiebung.
+* **§ 3 Abs 2 (Folgen):** Der Text nennt keine Folge einer verspäteten Anzeige. Das Modell sagt deshalb nur, ob die Frist gewahrt ist.
+
+## Nicht modelliert
+
+* § 1 Abs 1 (Verordnung der Gemeinde über die Namen): Ermessen der Gemeinde („können“), zugleich eine Pflicht zur Benennung „soweit erforderlich“;
+  der Text enthält beides nebeneinander, das Modell lässt die Entscheidung der Gemeinde offen.
+* § 2 (Anbringung und Gestaltung von Straßentafeln, Verordnung nach Abs 4): Gestaltung, Ermessen und die Duldungspflicht ohne Entschädigung.
+* § 3 Abs 1 und 3 (Austausch und Wiederanbringung): Schadenersatz und Verweis auf § 2 Abs 3.
+* § 6 (Erneuerung und Entfernung von Nummernschildern) und § 7 (Verständigungspflicht): Pflichten ohne Frist und ohne Rechtsfolge.
+* § 8 (eigener Wirkungsbereich) und § 11 (Datenschutz): keine Rechnung.
+
+## Geltungsbeginn
+
+Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027; § 1 Abs 3 und § 3 Abs 2 sind seit 1992 unverändert.
+Die Gemeinde-Verordnungen nach § 1 gelten nach § 10 als nach diesem Gesetz erlassen, wenn sie vor dem 1. Februar 1992 bestanden.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.TirolStrassenNum
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- § 1 Abs 2: Der Name einer lebenden Person darf nur mit ihrer Zustimmung verwendet werden. `lebendeNamensgeber` ist die Tatsache,
+    ob der Name einer lebenden Person entnommen ist; ist das nicht der Fall, steht § 1 Abs 2 nicht entgegen (`ja`). -/
+def namensverwendungNichtAusgeschlossen (lebendeNamensgeber : Bool) (zustimmung : Wertung) : Wertung :=
+  if lebendeNamensgeber then zustimmung else .ja
+
+/-- § 1 Abs 3: Eine Verordnung nach § 1 darf nur geändert werden, wenn wichtige Gründe vorliegen. Notwendige Bedingung:
+    fehlen die Gründe (`nein`), ist die Änderung `nein`; liegen sie vor (`ja`) oder sind sie offen, ist die Änderung nicht schon
+    zulässig, weil der Text keine weitere Voraussetzung nennt: `offen`. -/
+def aenderungVerordnungAusgeschlossen (wichtigeGruende : Wertung) : Wertung :=
+  match wichtigeGruende with
+  | .nein => .nein
+  | _ => .offen
+
+/-- Der Vorlauf des § 3 Abs 2 (`mindestens vier Wochen vorher`), in Tagen. -/
+def vorlaufTage : Nat := 28
+
+/-- § 3 Abs 2 Satz 1: Die Anzeige ist rechtzeitig (`ja`), wenn der angegebene Arbeitsbeginn mindestens 28 Tage nach dem Tag der Anzeige liegt,
+    sonst `nein`. `stichtag` ist der Tag, an dem die Regel gelten soll: vor dem 1. Februar 1992 gilt das Gesetz nicht, dort ist das Ergebnis
+    `offen`. Vor dem 1. Jänner 2000 zählt der Kalender des Modells nicht (`Datum.toTag` zählt ab 2000): auch dort `offen`.
+    Überschneidet der Zeitraum von der Anzeige bis zum Arbeitsbeginn den Zeitraum 22. März bis 30. April 2020, kann der Vorlauf nach den
+    COVID-19-Regeln gehemmt sein (nicht geprüft): `offen`. -/
+def anzeigeFrist (stichtag anzeige arbeitsbeginn : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨1992, 2, 1⟩ || Datum.lt anzeige ⟨2000, 1, 1⟩ || Datum.lt arbeitsbeginn ⟨2000, 1, 1⟩ then .offen
+  else if Datum.le anzeige ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ arbeitsbeginn then .offen
+  else if anzeige.toTag + vorlaufTage ≤ arbeitsbeginn.toTag then .ja
+  else .nein
+
+/-- Mit `aenderungVerordnungAusgeschlossen` ist eine Änderung ohne wichtige Gründe nicht zulässig. -/
+example : aenderungVerordnungAusgeschlossen .nein = .nein := rfl
+
+/-- Vorhandene wichtige Gründe machen die Änderung nicht schon zulässig: das Ergebnis ist offen. -/
+example : aenderungVerordnungAusgeschlossen .ja = .offen := rfl
+
+/-- Eine Änderung ist nie schon `ja`: die Vorschrift ist nur eine notwendige Bedingung. -/
+theorem aenderung_nie_ja (w : Wertung) : aenderungVerordnungAusgeschlossen w ≠ .ja := by
+  cases w <;> simp [aenderungVerordnungAusgeschlossen]
+
+/-- Die Anzeige am 1. März 2027 für einen Arbeitsbeginn am 29. März 2027 (28 Tage später) ist rechtzeitig. -/
+example : anzeigeFrist ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja := by decide
+
+/-- Einen Tag weniger reicht nicht: am 28. März 2027 liegen nur 27 Tage zwischen Anzeige und Arbeitsbeginn. -/
+example : anzeigeFrist ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 28⟩ = .nein := by decide
+
+/-- Ein Zeitraum, der die COVID-19-Regeln von 2020 berührt, ist `offen`, auch wenn die Tage sonst reichen. -/
+example : anzeigeFrist ⟨2020, 1, 1⟩ ⟨2020, 4, 1⟩ ⟨2020, 5, 20⟩ = .offen := by decide
+
+/-- Vor 1992 ist nichts gelesen: `offen`, nicht `nein`. -/
+example : anzeigeFrist ⟨1990, 1, 1⟩ ⟨1990, 3, 1⟩ ⟨1990, 3, 29⟩ = .offen := by decide
+
+end AustrianLawLean.TirolStrassenNum
