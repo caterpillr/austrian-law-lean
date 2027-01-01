@@ -59,7 +59,7 @@ Nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 19 bis 29 BDG (Universitäten, Pädagogische Hochschulen, Lehrpersonen, Schulqualitätsmanagement, Fachinspektion) | `bdg_anlage_universitaet_beispiele`, `bdg_anlage_ph_beispiele`, `bdg_anlage_lehrer_beispiele`, `bdg_anlage_sqm_beispiele`
+-- Modultabelle: Anlage 1 Z 19 bis 29 BDG (Universitäten, Pädagogische Hochschulen, Lehrpersonen, Schulqualitätsmanagement, Fachinspektion) | `bdg_anlage_universitaet_beispiele`, `bdg_anlage_ph_beispiele`, `bdg_anlage_lehrer_beispiele`, `bdg_anlage_sqm_beispiele`, `bdg_anlage_lehrdienst_wortlaut`
 
 namespace AustrianLawLean.BDG.Anlage1LehrDienst
 
@@ -325,5 +325,110 @@ theorem bdg_anlage_sqm_beispiele :
     wert (p [.bachelor, .mehrjaehrigeUnterrichtstaetigkeit] []) (fi1 false) = .ja ∧
     wert (p [.hochschulbildung] []) (fi1 false) = .nein ∧
     wert (p [.lehrpersonErfordernisse] []) (fi2 false) = .ja ∧ wert (p [.lehrpersonErfordernisse] []) (fi2 true) = .nein := by decide
+
+/-- Die Sonderfälle, über die die Anlage unterscheidet (für die Wortlaut-Tabelle). -/
+private def alle : List Sonder :=
+  [.allgemein, .apotheker false, .apotheker true, .arzt false, .arzt true, .seelsorger false, .seelsorger true,
+    .finanzprokuratur 0, .finanzprokuratur 1, .finanzprokuratur 2, .finanzprokuratur 3, .verkehrsleiter 0,
+    .verkehrsleiter 1, .verkehrsleiter 2, .verkehrsleiter 3, .verkehrsleiter 4, .verkehrsleiter 5, .verkehrsleiter
+    6, .verkehrsleiter 7, .verkehrsleiter 8, .dienstklasse 0, .dienstklasse 1, .dienstklasse 2, .dienstklasse 3,
+    .dienstklasse 4, .dienstklasse 5, .dienstklasse 6, .dienstklasse 7, .dienstklasse 8, .auswaertigerDienst,
+    .rechtskundig, .arbeitsmarktverwaltung, .arbeitsinspektion, .graveur, .kellereiinspektor, .landwirtschaft,
+    .rechnungsdienst, .reitschule, .sozialerBetreuungsdienst, .staatsdruckerei, .verkehrsArbeitsinspektion,
+    .veterinaer, .medizinischTechnisch, .ptaDienst, .ptaTechnik, .badebetrieb, .militaerLuftfahrt,
+    .ehemaligerExekutivdienst, .gebaeudeaufsichtLeiter, .kraftfahrerPraesidentschaft, .kraftfahrerBezuegeG,
+    .schifffahrtsaufsicht, .spezialarbeiter, .spezialarbeiterSchifffahrt, .strassenmeister, .technischerDienst,
+    .verhandlungsschriftfuehrer, .geraetekommandant, .kapitaenWasserbau, .leitenderFacharbeiterWasserbau,
+    .wirtschaftsdienst, .gebaeudeaufsicht, .berufskraftfahrer, .facharbeiter, .leitenderFacharbeiter,
+    .munitionsfacharbeiter, .facharbeiterSchifffahrt, .spezialarbeiterWasserbau, .hilfsdienstHoehererArt,
+    .kraftwagenlenker, .militaerhundefuehrer, .spezialfahrzeug, .strassenwaerter, .taucher, .kurierPraesidentschaft,
+    .hoehereMilitaerischeFuehrung, .intendanzdienst, .militaerfachlicherDienst, .musikoffizier,
+    .sanitaetsunteroffizier, .garageWerkmeister, .unteroffiziersfunktion, .funktionsgruppe12,
+    .allgemeinerVerwaltungsdienst, .sondervertragGrenzdienst, .dienststufeUeberGrundstufe, .kunstfach, .facharzt,
+    .religion, .lebendeFremdsprache, .keinLehramtVorgesehen, .wirtschaftspaedagogik, .haushaltsoekonomie,
+    .allgemeinbildend, .sozialfach, .pflegeSonderausbildung, .musikfach, .bildnerisch, .kindergartenPraxis, .sport,
+    .fachpraktisch, .landForstFachunterricht, .pflichtschulPraxisschule, .bundessportakademie, .landForstPraktisch,
+    .werkerziehung, .pt2Gehoben, .mitLehrberuf, .fernmeldebauOderPostautowerkstaette, .oberin, .staendigeVertretung,
+    .lehrhebamme, .kinderpflege, .psychiatrisch, .sanitaetshilfsdienst, .pflegehilfe]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
+/-- Wortlaut-Tabelle: alle Wege jeder Verwendung, Ziffer für Ziffer. Eine Verwendung, die hier fehlt, ist offen. -/
+theorem bdg_anlage_lehrdienst_wortlaut :
+    alle.filterMap (fun s => (univProf s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m .lehrbefugnis, .m .paedagogischeEignung, .m .fuehrungEinrichtung, .m
+        .internationaleForschung, .m .ausseruniPraxisOderNichtMoeglich], [.m .hochschulbildung, .m
+        .lehrbefugnisGleichwertig, .m .paedagogischeEignung, .m .fuehrungEinrichtung, .m .internationaleForschung, .m
+        .ausseruniPraxisOderNichtMoeglich]]), (.kunstfach, [[.m .hochschulbildung, .m .kuenstlerischeLeistung, .m
+        .paedagogischeEignung, .m .fuehrungEinrichtung, .m .internationaleForschung, .m
+        .ausseruniPraxisOderNichtMoeglich], [.m .kuenstlerischeEignung, .m .kuenstlerischeLeistung, .m
+        .paedagogischeEignung, .m .fuehrungEinrichtung, .m .internationaleForschung, .m
+        .ausseruniPraxisOderNichtMoeglich]])] ∧
+    alle.filterMap (fun s => (univDoz s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m .lehrbefugnis]])] ∧
+    alle.filterMap (fun s => (univAss s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung], [.m .bachelor]]), (.kunstfach, [[.m .hochschulbildung], [.m .bachelor],
+        [.m .kuenstlerischeEignung]])] ∧
+    alle.filterMap (fun s => (univLehrer s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .lehramtDiplom]]), (.kunstfach, [[.m .lehramtDiplom], [.m .kuenstlerischeLeistung]]),
+        (.religion, [[.m .lehramtDiplom, .m .kirchlicheBefaehigung], [.m .anderesStudiumFachgebiet, .m
+        .kirchlicheBefaehigung]]), (.lebendeFremdsprache, [[.m .lehramtDiplom], [.m .anderesStudiumFachgebiet, .zeit
+        .berufspraxis 48, .m .paedagogischeEignung]]), (.keinLehramtVorgesehen, [[.m .lehramtDiplom], [.m
+        .anderesStudiumFachgebiet, .zeit .lehrpraxis 48]])] ∧
+    alle.filterMap (fun s => (ph1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m .lehrbefugnis], [.m .doktorat, .zeit .hochschullehrperson 48, .m
+        .wissenschaftlichePublikationen]])] ∧
+    alle.filterMap (fun s => (ph2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .eignung, .m .wissenschaftlichePublikationen], [.m .bachelor, .m
+        .didaktikLehrgang60, .eignung, .m .wissenschaftlichePublikationen]])] ∧
+    alle.filterMap (fun s => (ph3 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .bachelorEducation], [.m .akademiediplom]])] ∧
+    alle.filterMap (fun s => (l1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .lehramtZweiFaecher]]), (.religion, [[.m .anderesStudiumFachgebiet], [.m
+        .lehramtZweiFaecher]]), (.keinLehramtVorgesehen, [[.m .lehramtZweiFaecher], [.m .keinLehramtOderMintHtl, .m
+        .hochschulbildung, .zeit .berufsOderLehrpraxis 48]]), (.wirtschaftspaedagogik, [[.m .lehramtZweiFaecher, .m
+        .wirtschaftspaedagogikPraxis], [.m .wirtschaftspaedagogikPraxis, .offen]]), (.haushaltsoekonomie, [[.m
+        .lehramtZweiFaecher, .zeit .berufspraxis 12]]), (.allgemeinbildend, [[.m .lehramtZweiFaecher, .m
+        .unterrichtspraktikum], [.m .lehramtZweiFaecher, .offen]])] ∧
+    alle.filterMap (fun s => (l2a2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .bachelorEducation], [.m .akademiediplom]]), (.religion, [[.m .matura, .m
+        .lehrbefaehigungVergleichbar], [.m .theologieStudium]]), (.haushaltsoekonomie, [[.m .bachelorEducation, .zeit
+        .berufspraxis 12], [.m .akademiediplom, .zeit .berufspraxis 12]]), (.sozialfach, [[.m .bachelorEducation], [.m
+        .akademiediplom], [.m .bachelor, .zeit .berufspraxis 48]]), (.musikfach, [[.m .matura, .m
+        .musikLehrbefaehigung], [.m .matura, .m .bachelorMusik], [.m .matura, .m .masterMusik]]), (.bildnerisch, [[.m
+        .matura, .m .kunststudium]])] ∧
+    alle.filterMap (fun s => (l2a1 s).map (fun e => (s, e))) =
+      [(.sozialfach, [[.m .sozialakademie, .zeit .berufspraxis 24]]), (.pflegeSonderausbildung, [[.m
+        .pflegeSonderausbildung, .zeit .berufspraxis 24]]), (.musikfach, [[.m .matura, .m .bachelorMusik], [.m
+        .bachelorMusik, .m .musikLehrbefaehigung], [.m .masterMusik]]), (.bildnerisch, [[.m .kunststudium]]),
+        (.kindergartenPraxis, [[.m .kindergartenReife, .m .zusatzpruefungDidaktik, .zeit .berufsOderLehrpraxis 48]])] ∧
+    alle.filterMap (fun s => (l2b1 s).map (fun e => (s, e))) =
+      [(.religion, [[.m .matura]]), (.sozialfach, [[.m .sozialfachAusbildung, .zeit .sechsjahreBerufspraxis 72]]),
+        (.musikfach, [[.m .masterMusik], [.m .bachelorMusik], [.m .musikLehrbefaehigung]]), (.bildnerisch, [[.zeit
+        .sechsjahreBerufspraxis 72], [.m .erzieherReife, .zeit .berufsOderLehrpraxis 24]]), (.sport, [[.m
+        .leibeserzieherPruefung], [.m .sportlehrer]]), (.fachpraktisch, [[.m .matura, .zeit .sechsjahreBerufspraxis
+        72]]), (.landForstFachunterricht, [[.m .lehrberufLandForst, .zeit .sechsjahreBerufspraxis 72]])] ∧
+    alle.filterMap (fun s => (l3 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .befaehigungLehrerEinschlaegig]]), (.religion, [[.m .kirchlicheBefaehigung]]),
+        (.bundessportakademie, [[.m .befaehigungLehrerEinschlaegig], [.m .einschlaegigeAusbildung, .zeit .berufspraxis
+        48]]), (.landForstPraktisch, [[.m .befaehigungLehrerEinschlaegig], [.m .mittlereSchule, .zeit .berufspraxis
+        36]]), (.werkerziehung, [[.m .befaehigungLehrerEinschlaegig], [.m .einschlaegigeAusbildung, .zeit
+        .berufsOderLehrpraxis 48]])] ∧
+    lehrerausbildung = [[.m .lehramtZweiFaecher], [.m .bachelorEducation], [.m .akademiediplom], [.m .ldgAnlageZ1Oder2]] ∧
+    minderheiten true = [[.m .minderheitenErfordernisse]] ∧
+    minderheiten false = [[]] ∧
+    sqm true = [[.m .lehramtZweiFaecher, .zeit .lehrpraxis 60, .m .minderheitenErfordernisse], [.m .bachelorEducation,
+        .zeit .lehrpraxis 60, .m .minderheitenErfordernisse], [.m .akademiediplom, .zeit .lehrpraxis 60, .m
+        .minderheitenErfordernisse], [.m .ldgAnlageZ1Oder2, .zeit .lehrpraxis 60, .m .minderheitenErfordernisse]] ∧
+    sqm false = [[.m .lehramtZweiFaecher, .zeit .lehrpraxis 60], [.m .bachelorEducation, .zeit .lehrpraxis 60], [.m
+        .akademiediplom, .zeit .lehrpraxis 60], [.m .ldgAnlageZ1Oder2, .zeit .lehrpraxis 60]] ∧
+    fi1 true = [[.m .hochschulbildung, .m .mehrjaehrigeUnterrichtstaetigkeit, .m .minderheitenErfordernisse], [.m
+        .bachelor, .m .mehrjaehrigeUnterrichtstaetigkeit, .m .minderheitenErfordernisse]] ∧
+    fi1 false = [[.m .hochschulbildung, .m .mehrjaehrigeUnterrichtstaetigkeit], [.m .bachelor, .m
+        .mehrjaehrigeUnterrichtstaetigkeit]] ∧
+    fi2 true = [[.m .lehrpersonErfordernisse, .m .minderheitenErfordernisse]] ∧
+    fi2 false = [[.m .lehrpersonErfordernisse]] := by
+  repeat' apply And.intro
+  all_goals rfl
 
 end AustrianLawLean.BDG.Anlage1LehrDienst

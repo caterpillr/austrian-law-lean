@@ -66,7 +66,7 @@ Prüfung eine Person abgelegt hat, ist hier keine Eingabe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 30 bis 54 und Anlage 2 BDG (Post und Fernmelde, Krankenpflege, alte Gruppen) mit der Gesamtübersicht | `bdg_anlage_pt_beispiele`, `bdg_anlage_k_beispiele`, `bdg_anlage_alt_beispiele`, `bdg_anlage_definitiv_alt_beispiele`, `bdg_anlage_gesamt_beispiele`
+-- Modultabelle: Anlage 1 Z 30 bis 54 und Anlage 2 BDG (Post und Fernmelde, Krankenpflege, alte Gruppen) mit der Gesamtübersicht | `bdg_anlage_pt_beispiele`, `bdg_anlage_k_beispiele`, `bdg_anlage_alt_beispiele`, `bdg_anlage_definitiv_alt_beispiele`, `bdg_anlage_gesamt_beispiele`, `bdg_anlage_uebrige_wortlaut`
 
 namespace AustrianLawLean.BDG.Anlage1Uebrige
 
@@ -479,5 +479,242 @@ theorem bdg_anlage_gesamt_beispiele :
     besondere .fi2 .allgemein (p [.lehrpersonErfordernisse] []) = .ja ∧ besondere .k2 .allgemein (p [] []) = .nein ∧
     besondere .h2 (.dienstklasse 5) (p [] []) = .ja ∧ besondere .pt9 .allgemein (p [] []) = .offen ∧
     besondere .a1 .sport (p [] []) = .offen := by decide
+
+/-- Die Sonderfälle, über die die Anlage unterscheidet (für die Wortlaut-Tabelle). -/
+private def alle : List Sonder :=
+  [.allgemein, .apotheker false, .apotheker true, .arzt false, .arzt true, .seelsorger false, .seelsorger true,
+    .finanzprokuratur 0, .finanzprokuratur 1, .finanzprokuratur 2, .finanzprokuratur 3, .verkehrsleiter 0,
+    .verkehrsleiter 1, .verkehrsleiter 2, .verkehrsleiter 3, .verkehrsleiter 4, .verkehrsleiter 5, .verkehrsleiter
+    6, .verkehrsleiter 7, .verkehrsleiter 8, .dienstklasse 0, .dienstklasse 1, .dienstklasse 2, .dienstklasse 3,
+    .dienstklasse 4, .dienstklasse 5, .dienstklasse 6, .dienstklasse 7, .dienstklasse 8, .auswaertigerDienst,
+    .rechtskundig, .arbeitsmarktverwaltung, .arbeitsinspektion, .graveur, .kellereiinspektor, .landwirtschaft,
+    .rechnungsdienst, .reitschule, .sozialerBetreuungsdienst, .staatsdruckerei, .verkehrsArbeitsinspektion,
+    .veterinaer, .medizinischTechnisch, .ptaDienst, .ptaTechnik, .badebetrieb, .militaerLuftfahrt,
+    .ehemaligerExekutivdienst, .gebaeudeaufsichtLeiter, .kraftfahrerPraesidentschaft, .kraftfahrerBezuegeG,
+    .schifffahrtsaufsicht, .spezialarbeiter, .spezialarbeiterSchifffahrt, .strassenmeister, .technischerDienst,
+    .verhandlungsschriftfuehrer, .geraetekommandant, .kapitaenWasserbau, .leitenderFacharbeiterWasserbau,
+    .wirtschaftsdienst, .gebaeudeaufsicht, .berufskraftfahrer, .facharbeiter, .leitenderFacharbeiter,
+    .munitionsfacharbeiter, .facharbeiterSchifffahrt, .spezialarbeiterWasserbau, .hilfsdienstHoehererArt,
+    .kraftwagenlenker, .militaerhundefuehrer, .spezialfahrzeug, .strassenwaerter, .taucher, .kurierPraesidentschaft,
+    .hoehereMilitaerischeFuehrung, .intendanzdienst, .militaerfachlicherDienst, .musikoffizier,
+    .sanitaetsunteroffizier, .garageWerkmeister, .unteroffiziersfunktion, .funktionsgruppe12,
+    .allgemeinerVerwaltungsdienst, .sondervertragGrenzdienst, .dienststufeUeberGrundstufe, .kunstfach, .facharzt,
+    .religion, .lebendeFremdsprache, .keinLehramtVorgesehen, .wirtschaftspaedagogik, .haushaltsoekonomie,
+    .allgemeinbildend, .sozialfach, .pflegeSonderausbildung, .musikfach, .bildnerisch, .kindergartenPraxis, .sport,
+    .fachpraktisch, .landForstFachunterricht, .pflichtschulPraxisschule, .bundessportakademie, .landForstPraktisch,
+    .werkerziehung, .pt2Gehoben, .mitLehrberuf, .fernmeldebauOderPostautowerkstaette, .oberin, .staendigeVertretung,
+    .lehrhebamme, .kinderpflege, .psychiatrisch, .sanitaetshilfsdienst, .pflegehilfe]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
+/-- Wortlaut-Tabelle: alle Wege jeder Verwendung, Ziffer für Ziffer. Eine Verwendung, die hier fehlt, ist offen. -/
+theorem bdg_anlage_uebrige_wortlaut :
+    alle.filterMap (fun s => (pt1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m (.grundausbildung .i)], [.m .bachelor, .m (.grundausbildung .i)], [.m
+        .aufstiegskurs, .offen, .m (.grundausbildung .i)], [.zeit .pt2oder3 96, .m (.grundausbildung .i)]])] ∧
+    alle.filterMap (fun s => (pt2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung], [.m .bachelor], [.m .aufstiegskurs, .offen]]), (.pt2Gehoben, [[.m
+        .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.zeit .pt3oder4Post 96, .m
+        (.grundausbildung .ii)]])] ∧
+    alle.filterMap (fun s => (pt3 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.zeit .pt4 60, .m
+        (.grundausbildung .ii)]])] ∧
+    alle.filterMap (fun s => (pt4 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.zeit .pt5bis6 72,
+        .m (.grundausbildung .ii)], [.zeit .pt5bis6 36, .zeit .pt3oder4Post 6, .m (.grundausbildung .ii), .offen]])] ∧
+    alle.filterMap (fun s => (pt5 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hauptschulabschluss], [.m .eignungspruefungPost], [.zeit .pt6bis9 72, .m (.grundausbildung
+        .iii)]]), (.mitLehrberuf, [[.m .hauptschulabschluss, .m .berufsausbildungEinschlaegig], [.m
+        .eignungspruefungPost, .m .berufsausbildungEinschlaegig], [.zeit .pt6bis9 72, .m (.grundausbildung .iii), .m
+        .berufsausbildungEinschlaegig]])] ∧
+    alle.filterMap (fun s => (pt6 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hauptschulabschluss], [.m .eignungspruefungPost], [.m (.grundausbildung .iii)]]),
+        (.mitLehrberuf, [[.m .hauptschulabschluss, .m .berufsausbildungEinschlaegig], [.m .eignungspruefungPost, .m
+        .berufsausbildungEinschlaegig], [.m (.grundausbildung .iii), .m .berufsausbildungEinschlaegig]])] ∧
+    alle.filterMap (fun s => (pt7 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .lehrberufErlernt, .m .verwendungImLehrberuf]]), (.fernmeldebauOderPostautowerkstaette, [[.m
+        .lehrberufErlernt, .m .verwendungImLehrberuf], [.zeit .pt8 180, .m .befaehigungsnachweisPost]])] ∧
+    alle.filterMap (fun s => (pt8 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .pflichtschule], [.m .aufnahmepruefung], [.zeit .pt9 24, .m (.grundausbildung .iv)],
+        [.eignung]])] ∧
+    alle.filterMap (fun s => (pt9 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.eignung]])] ∧
+    alle.filterMap (fun s => (k1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .mtdBerechtigung, .m .mtdSonderausbildung]])] ∧
+    alle.filterMap (fun s => (k2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .mtdBerechtigung]])] ∧
+    alle.filterMap (fun s => (k3 s).map (fun e => (s, e))) =
+      [(.oberin, [[.m .gukgBerechtigung, .m .gukgWeiterbildung]]), (.staendigeVertretung, [[.m .gukgBerechtigung]]),
+        (.lehrhebamme, [[.m .hebammenBerechtigung]])] ∧
+    alle.filterMap (fun s => (k4 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .gukgBerechtigung]]), (.kinderpflege, [[.m .kinderpflegeBerechtigung]]), (.psychiatrisch,
+        [[.m .psychiatrieBerechtigung]])] ∧
+    alle.filterMap (fun s => (k5 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .mtfBerechtigung]])] ∧
+    alle.filterMap (fun s => (k6 s).map (fun e => (s, e))) =
+      [(.sanitaetshilfsdienst, [[.m .sanitaetshilfeBerechtigung]]), (.pflegehilfe, [[.m .pflegehilfeBerechtigung]])] ∧
+    alle.filterMap (fun s => (allgA s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung], [.m .bachelor]]), (.apotheker false, [[.m .hochschulbildung, .m
+        .apothekerpruefung], [.m .bachelor, .m .apothekerpruefung]]), (.apotheker true, [[.m .hochschulbildung, .m
+        .apothekerpruefung, .m .apothekenleitung], [.m .bachelor, .m .apothekerpruefung, .m .apothekenleitung]]),
+        (.arzt false, [[.m .hochschulbildung, .m .aerzteberechtigung], [.m .bachelor, .m .aerzteberechtigung]]),
+        (.arzt true, [[.m .hochschulbildung, .m .aerzteberechtigung], [.m .bachelor, .m .aerzteberechtigung]]),
+        (.seelsorger false, [[.m .hochschulbildung, .m .seelsorgeErmaechtigung], [.m .bachelor, .m
+        .seelsorgeErmaechtigung]]), (.seelsorger true, [[.m .hochschulbildung, .m .seelsorgeErmaechtigung], [.m
+        .bachelor, .m .seelsorgeErmaechtigung]]), (.finanzprokuratur 0, [[.m .hochschulbildung, .zeit .rechtsberuflich
+        5], [.m .bachelor, .zeit .rechtsberuflich 5]]), (.finanzprokuratur 1, [[.m .hochschulbildung, .zeit
+        .rechtsberuflich 5], [.m .bachelor, .zeit .rechtsberuflich 5]]), (.finanzprokuratur 2, [[.m .hochschulbildung,
+        .zeit .rechtsberuflich 5], [.m .bachelor, .zeit .rechtsberuflich 5]]), (.finanzprokuratur 3, [[.m
+        .hochschulbildung, .zeit .rechtsberuflich 5], [.m .bachelor, .zeit .rechtsberuflich 5]]),
+        (.auswaertigerDienst, [[.m .hochschulbildung], [.m .bachelor, .m .diplomatischeAkademie]])] ∧
+    alle.filterMap (fun s => (allgB s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter
+        0, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter 1, [[.m
+        .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter 2, [[.m .matura],
+        [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter 3, [[.m .matura], [.m
+        .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter 4, [[.m .matura], [.m
+        .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter 5, [[.m .matura], [.m
+        .lehrabschluss, .m .fachakademie, .m .studienberechtigung]]), (.verkehrsleiter 6, [[.m .matura, .m
+        .leiterLehrgang], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .leiterLehrgang]]),
+        (.verkehrsleiter 7, [[.m .matura, .m .leiterLehrgang], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .m .leiterLehrgang]]), (.verkehrsleiter 8, [[.m .matura], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung]]), (.arbeitsmarktverwaltung, [[.m .matura], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung], [.zeit .amvFachdienst 72, .zeit .amvProbeGehoben 36]]),
+        (.arbeitsinspektion, [[.m .matura, .zeit .praxisBetrieb 24], [.m .matura, .m .htl], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung, .zeit .praxisBetrieb 24], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .m .htl], [.zeit .arbeitsinspektion 96, .m (.grundausbildung .b)]]), (.graveur, [[.m
+        .graveurkunst, .zeit .hauptmuenzamt 96]]), (.kellereiinspektor, [[.m .matura, .zeit .praxis 60], [.m
+        .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .zeit .praxis 60]]), (.landwirtschaft, [[.m
+        .matura, .zeit .praxis 24], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .zeit .praxis
+        24]]), (.reitschule, [[.m .hoheSchule, .zeit .reitschuleDienst 96]]), (.sozialerBetreuungsdienst, [[.m
+        .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.m .sozialeLehranstalt]]),
+        (.staatsdruckerei, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.zeit
+        .staatsdruckereiFachdienst 72], [.m .technischeFachschule, .zeit .staatsdruckereiFachdienst 48]]),
+        (.verkehrsArbeitsinspektion, [[.m .matura, .zeit .praxisBetrieb 24], [.m .matura, .m .htl, .zeit
+        .praxisNachHtl 24], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .zeit .praxisBetrieb 24],
+        [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .htl, .zeit .praxisNachHtl 24], [.zeit
+        .verkehrsInspektion 96, .m (.grundausbildung .b)]]), (.veterinaer, [[.m .matura, .m .veterinaerLehrgang], [.m
+        .matura, .m .mtdBerechtigung], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m
+        .veterinaerLehrgang], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .mtdBerechtigung]]),
+        (.medizinischTechnisch, [[.m .matura, .m .mtdBerechtigung], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .m .mtdBerechtigung]]), (.ptaDienst, [[.m .matura], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung], [.zeit .bundesdienst 96, .zeit .ptaBereich 72, .zeit .definitivC
+        24]]), (.ptaTechnik, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.zeit
+        .bundesdienst 96, .zeit .ptaBereich 72, .zeit .definitivC 24]])] ∧
+    alle.filterMap (fun s => (c3 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung,
+        .m (.grundausbildung .c)]]), (.arbeitsmarktverwaltung, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.zeit .lehreNachVerwendung 48, .zeit
+        .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung .c)]]), (.badebetrieb, [[.zeit
+        .mittlererDienst 48, .m .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m .sportlehrer]]),
+        (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c)], [.m .luftfahrtBefaehigung]]), (.ehemaligerExekutivdienst, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung
+        .c)], [.m .ausgeschiedenNurGesundheit, .zeit .mittlererDienst 72, .m (.grundausbildung .wachebeamte), .m
+        .fachdienstArbeitsplatz]]), (.gebaeudeaufsichtLeiter, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c),
+        .m .lehrberufEinschlaegig], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
+        .lehrberufEinschlaegig]]), (.schifffahrtsaufsicht, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
+        .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m
+        .ukwSprechfunkzeugnis]]), (.strassenmeister, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
+        .fachschuleBauMaschinen, .m .lenkerberechtigung], [.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
+        .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau
+        48, .m .lenkerberechtigung]]), (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit .mittlererDienst
+        .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]]), (.verhandlungsschriftfuehrer, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m
+        .stenotypiepruefung]]), (.geraetekommandant, [[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m
+        (.grundausbildung .c)], [.zeit .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m
+        .geraetekommandantVerwendung, .m (.grundausbildung .c)]]), (.kapitaenWasserbau, [[.m .motorschiffBerechtigung,
+        .m .kapitaenVerwendung, .m (.grundausbildung .c)]]), (.wirtschaftsdienst, [[.zeit .mittlererDienst 48, .m
+        (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit
+        .mittlererDienst .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]])] ∧
+    alle.filterMap (fun s => (allgC s).map (fun e => (s, e))) =
+      [(.allgemein, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung,
+        .m (.grundausbildung .c)]]), (.arbeitsmarktverwaltung, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.zeit .lehreNachVerwendung 48, .zeit
+        .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung .c)]]), (.medizinischTechnisch, [[.m
+        .mtfBerechtigung, .m (.grundausbildung .c)], [.m .gukgBerechtigung, .m (.grundausbildung .c)]]), (.ptaDienst,
+        [[.zeit .ptaBereich 48, .zeit .einschlaegigProbeFachdienst 24], [.zeit .mittlererPta 24, .zeit
+        .einschlaegigProbeFachdienst 12]]), (.ptaTechnik, [[.m .lehrberufEinschlaegig], [.zeit .technischerDienst 48,
+        .zeit .einschlaegigProbeFachdienst 12], [.zeit .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]]),
+        (.badebetrieb, [[.zeit .mittlererDienst 48, .m .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m
+        .sportlehrer]]), (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .luftfahrtBefaehigung]]),
+        (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c)], [.m .ausgeschiedenNurGesundheit, .zeit .mittlererDienst 72, .m
+        (.grundausbildung .wachebeamte), .m .fachdienstArbeitsplatz]]), (.gebaeudeaufsichtLeiter, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufEinschlaegig], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c), .m .lehrberufEinschlaegig]]), (.schifffahrtsaufsicht, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m
+        .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
+        .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis]]), (.strassenmeister,
+        [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung],
+        [.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m
+        .lenkerberechtigung], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
+        .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung]]),
+        (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m
+        (.grundausbildung .c)]]), (.verhandlungsschriftfuehrer, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c),
+        .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung]]), (.geraetekommandant,
+        [[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m (.grundausbildung .c)], [.zeit
+        .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m .geraetekommandantVerwendung, .m (.grundausbildung
+        .c)]]), (.kapitaenWasserbau, [[.m .motorschiffBerechtigung, .m .kapitaenVerwendung, .m (.grundausbildung
+        .c)]]), (.wirtschaftsdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m
+        (.grundausbildung .c)]]), (.garageWerkmeister, [[.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit
+        .mittlererPta 24], [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit .ptaBereich 48], [.m
+        .lehrberufEinschlaegig, .m .lenkerberechtigung, .m (.grundausbildung .d), .zeit .ptaBereich 24]]),
+        (.unteroffiziersfunktion, [[.zeit .unteroffizier 48, .m (.grundausbildung .c)], [.zeitMit .unteroffizier
+        .mittlereLehranstalt 24 48, .m .htl, .m (.grundausbildung .c)]]), (.lehrhebamme, [[.m .hebammenBerechtigung,
+        .zeit .berufspraxis 48, .m (.grundausbildung .c)]])] ∧
+    alle.filterMap (fun s => (allgD s).map (fun e => (s, e))) =
+      [(.allgemein, [[.eignung]]), (.ptaDienst, [[.eignung, .zeit .ptaBereich 48, .zeit .ptaProbe 12, .m
+        (.grundausbildung .d)]]), (.ptaTechnik, [[.m .lehrberufEinschlaegig, .m (.grundausbildung .d)], [.zeit
+        .ptaBereich 48, .zeit .ptaProbe 12, .m (.grundausbildung .d)]]), (.gebaeudeaufsicht, [[.eignung, .m
+        .lehrberufEinschlaegig]]), (.hilfsdienstHoehererArt, [[.eignung, .zeit .hilfsdienstGebietskoerperschaft 48, .m
+        (.grundausbildung .d)]]), (.kraftwagenlenker, [[.m .lehrberufEinschlaegig, .eignung, .m .lenkerberechtigung,
+        .m (.grundausbildung .d)], [.zeit .ptaProbe 12, .eignung, .m .lenkerberechtigung, .m (.grundausbildung .d)]]),
+        (.unteroffiziersfunktion, [[.eignung, .zeit .unteroffizier 48, .m (.grundausbildung .d)], [.eignung, .zeit
+        .unteroffizier 48, .m (.grundausbildung .h3)]]), (.sanitaetshilfsdienst, [[.eignung, .m .mtfBerechtigung],
+        [.eignung, .m .gukgBerechtigung]])] ∧
+    alle.filterMap (fun s => (allgE s).map (fun e => (s, e))) =
+      [(.allgemein, [[.eignung]])] ∧
+    alle.filterMap (fun s => (p1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf]]), (.militaerLuftfahrt, [[.m .luftfahrtBefaehigung]]),
+        (.kraftfahrerPraesidentschaft, [[.m .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend,
+        .m .sicherheitsEignung]]), (.kraftfahrerBezuegeG, [[.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m
+        .sicherheitsAusbildung]]), (.spezialarbeiter, [[.m .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .keineMeisterpruefungVorgesehen]]), (.spezialarbeiterSchifffahrt, [[.m .lehrberufErlernt, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .schiffsfuehrerPatentA, .m .funkZeugnis]])] ∧
+    alle.filterMap (fun s => (p2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .lehrberufErlernt, .zeit .lehrberufVerwendung 120], [.m .facharbeiterAufstieg, .zeit
+        .lehrberufVerwendung 120]]), (.militaerLuftfahrt, [[.m .luftfahrtBefaehigung]]), (.berufskraftfahrer, [[.m
+        .fuehrerscheinC, .m .lehrberufBerufskraftfahrer, .zeit .berufskraftfahrer 120]]), (.leitenderFacharbeiter,
+        [[.eignung, .m .verwendungImLehrberuf, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.eignung,
+        .m .verwendungImLehrberuf, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]]),
+        (.munitionsfacharbeiter, [[.eignung, .m .munitionsLehrgang, .m .facharbeiterAufstieg, .m
+        .verwendungImLehrberuf]])] ∧
+    alle.filterMap (fun s => (p3 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .lehrberufErlernt, .m .verwendungImLehrberuf], [.m .facharbeiterAufstieg, .m
+        .verwendungImLehrberuf]]), (.berufskraftfahrer, [[.m .fuehrerscheinC, .m .lehrberufBerufskraftfahrer]]),
+        (.kraftwagenlenker, [[.eignung, .m .kraftfahrerUeberwiegend, .m .lenkerberechtigung]]),
+        (.militaerhundefuehrer, [[.eignung, .m (.grundausbildung .p3), .m .militaerhundeVerwendung]]),
+        (.spezialfahrzeug, [[.eignung, .m .spezialfahrzeugBerechtigung]]), (.strassenwaerter, [[.eignung, .m
+        (.grundausbildung .a5), .m .strassenwaerterVerwendung]]), (.taucher, [[.eignung, .m .sprengberechtigung, .m
+        .unterwasserSprengen, .m .taucherVerwendung]])] ∧
+    alle.filterMap (fun s => (p4 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .anlernFaehigkeit, .m .dauerndeVerwendung]])] ∧
+    alle.filterMap (fun s => (p5 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.eignung]])] := by
+  repeat' apply And.intro
+  all_goals rfl
 
 end AustrianLawLean.BDG.Anlage1Uebrige

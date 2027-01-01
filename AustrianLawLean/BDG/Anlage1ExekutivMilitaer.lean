@@ -54,7 +54,7 @@ Nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 8 bis 17c, 55 bis 59 BDG (Exekutiv-, Militär- und Wachdienst) | `bdg_anlage_exekutive_beispiele`, `bdg_anlage_militaer_beispiele`, `bdg_anlage_definitiv_militaer_beispiele`, `bdg_anlage_wache_beispiele`
+-- Modultabelle: Anlage 1 Z 8 bis 17c, 55 bis 59 BDG (Exekutiv-, Militär- und Wachdienst) | `bdg_anlage_exekutive_beispiele`, `bdg_anlage_militaer_beispiele`, `bdg_anlage_definitiv_militaer_beispiele`, `bdg_anlage_wache_beispiele`, `bdg_anlage_exekutivmilitaer_wortlaut`
 
 namespace AustrianLawLean.BDG.Anlage1ExekutivMilitaer
 
@@ -332,5 +332,183 @@ theorem bdg_anlage_wache_beispiele :
     pruefe (w2 .dienststufeUeberGrundstufe) (p [.grundausbildung .kriminalbeamte] []) = .ja ∧ pruefe (w2 .sport) (p [] []) = .offen ∧
     wert (p [] [(.exekutivPraktisch, 36)]) zulassungDienstfuehrend = .ja ∧
     wert (p [] [(.exekutivPraktisch, 35)]) zulassungDienstfuehrend = .nein := by decide
+
+/-- Die Sonderfälle, über die die Anlage unterscheidet (für die Wortlaut-Tabelle). -/
+private def alle : List Sonder :=
+  [.allgemein, .apotheker false, .apotheker true, .arzt false, .arzt true, .seelsorger false, .seelsorger true,
+    .finanzprokuratur 0, .finanzprokuratur 1, .finanzprokuratur 2, .finanzprokuratur 3, .verkehrsleiter 0,
+    .verkehrsleiter 1, .verkehrsleiter 2, .verkehrsleiter 3, .verkehrsleiter 4, .verkehrsleiter 5, .verkehrsleiter
+    6, .verkehrsleiter 7, .verkehrsleiter 8, .dienstklasse 0, .dienstklasse 1, .dienstklasse 2, .dienstklasse 3,
+    .dienstklasse 4, .dienstklasse 5, .dienstklasse 6, .dienstklasse 7, .dienstklasse 8, .auswaertigerDienst,
+    .rechtskundig, .arbeitsmarktverwaltung, .arbeitsinspektion, .graveur, .kellereiinspektor, .landwirtschaft,
+    .rechnungsdienst, .reitschule, .sozialerBetreuungsdienst, .staatsdruckerei, .verkehrsArbeitsinspektion,
+    .veterinaer, .medizinischTechnisch, .ptaDienst, .ptaTechnik, .badebetrieb, .militaerLuftfahrt,
+    .ehemaligerExekutivdienst, .gebaeudeaufsichtLeiter, .kraftfahrerPraesidentschaft, .kraftfahrerBezuegeG,
+    .schifffahrtsaufsicht, .spezialarbeiter, .spezialarbeiterSchifffahrt, .strassenmeister, .technischerDienst,
+    .verhandlungsschriftfuehrer, .geraetekommandant, .kapitaenWasserbau, .leitenderFacharbeiterWasserbau,
+    .wirtschaftsdienst, .gebaeudeaufsicht, .berufskraftfahrer, .facharbeiter, .leitenderFacharbeiter,
+    .munitionsfacharbeiter, .facharbeiterSchifffahrt, .spezialarbeiterWasserbau, .hilfsdienstHoehererArt,
+    .kraftwagenlenker, .militaerhundefuehrer, .spezialfahrzeug, .strassenwaerter, .taucher, .kurierPraesidentschaft,
+    .hoehereMilitaerischeFuehrung, .intendanzdienst, .militaerfachlicherDienst, .musikoffizier,
+    .sanitaetsunteroffizier, .garageWerkmeister, .unteroffiziersfunktion, .funktionsgruppe12,
+    .allgemeinerVerwaltungsdienst, .sondervertragGrenzdienst, .dienststufeUeberGrundstufe, .kunstfach, .facharzt,
+    .religion, .lebendeFremdsprache, .keinLehramtVorgesehen, .wirtschaftspaedagogik, .haushaltsoekonomie,
+    .allgemeinbildend, .sozialfach, .pflegeSonderausbildung, .musikfach, .bildnerisch, .kindergartenPraxis, .sport,
+    .fachpraktisch, .landForstFachunterricht, .pflichtschulPraxisschule, .bundessportakademie, .landForstPraktisch,
+    .werkerziehung, .pt2Gehoben, .mitLehrberuf, .fernmeldebauOderPostautowerkstaette, .oberin, .staendigeVertretung,
+    .lehrhebamme, .kinderpflege, .psychiatrisch, .sanitaetshilfsdienst, .pflegehilfe]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
+/-- Wortlaut-Tabelle: alle Wege jeder Verwendung, Ziffer für Ziffer. Eine Verwendung, die hier fehlt, ist offen. -/
+theorem bdg_anlage_exekutivmilitaer_wortlaut :
+    alle.filterMap (fun s => (e1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m (.grundausbildung .e2a), .m (.grundausbildung .e1), .m .matura, .zeit .praktischE2a 12], [.m
+        (.grundausbildung .e2a), .m (.grundausbildung .e1), .m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .zeit .praktischE2a 12]]), (.funktionsgruppe12, [[.m (.grundausbildung .e2a), .m
+        (.grundausbildung .e1), .m .matura, .zeit .praktischE2a 12, .m .fuehrungskraefteTraining], [.m
+        (.grundausbildung .e2a), .m (.grundausbildung .e1), .m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .zeit .praktischE2a 12, .m .fuehrungskraefteTraining]]), (.allgemeinerVerwaltungsdienst,
+        [[.m .hochschulbildung, .m (.grundausbildung .a1), .m (.grundausbildung .exekutiv), .zeit .aussendienst 24],
+        [.m .hochschulbildung, .m (.grundausbildung .a1), .m (.grundausbildung .exekutiv), .zeit .einsatzFuehrung 96],
+        [.m .bachelor, .m (.grundausbildung .a1), .m (.grundausbildung .exekutiv), .zeit .aussendienst 24], [.m
+        .bachelor, .m (.grundausbildung .a1), .m (.grundausbildung .exekutiv), .zeit .einsatzFuehrung 96], [.m
+        .aufstiegskurs, .offen, .m (.grundausbildung .a1), .m (.grundausbildung .exekutiv), .zeit .aussendienst 24],
+        [.m .aufstiegskurs, .offen, .m (.grundausbildung .a1), .m (.grundausbildung .exekutiv), .zeit .einsatzFuehrung
+        96]])] ∧
+    alle.filterMap (fun s => (militaer1 .berufsmilitaerMBO2 0 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m .praesenzdienst], [.m .bachelor, .m .praesenzdienst]]), (.apotheker
+        false, [[.m .hochschulbildung, .m .praesenzdienst, .m .apothekerpruefung], [.m .bachelor, .m .praesenzdienst,
+        .m .apothekerpruefung]]), (.apotheker true, [[.m .hochschulbildung, .m .praesenzdienst, .m
+        .apothekerpruefung], [.m .bachelor, .m .praesenzdienst, .m .apothekerpruefung]]), (.arzt false, [[.m
+        .hochschulbildung, .m .praesenzdienst, .m .aerzteberechtigung], [.m .bachelor, .m .praesenzdienst, .m
+        .aerzteberechtigung]]), (.arzt true, [[.m .hochschulbildung, .m .praesenzdienst, .m .aerzteberechtigung], [.m
+        .bachelor, .m .praesenzdienst, .m .aerzteberechtigung]]), (.seelsorger false, [[.m .hochschulbildung, .m
+        .seelsorgeErmaechtigung], [.m .bachelor, .m .seelsorgeErmaechtigung]]), (.seelsorger true, [[.m
+        .hochschulbildung, .m .seelsorgeErmaechtigung], [.m .bachelor, .m .seelsorgeErmaechtigung]]),
+        (.hoehereMilitaerischeFuehrung, [[.m .fhMilitaerischeFuehrung, .zeit .berufsmilitaerMBO2 96, .m
+        .praesenzdienst]]), (.intendanzdienst, [[.zeit .berufsmilitaerMBO2 24, .m .rechtOderWirtschaftsstudium, .m
+        .praesenzdienst]]), (.militaerfachlicherDienst, [[.m .hochschulbildung, .m .praesenzdienst, .zeit
+        .berufsmilitaerMBO2 24], [.m .bachelor, .m .praesenzdienst, .zeit .berufsmilitaerMBO2 24]])] ∧
+    alle.filterMap (fun s => (mbo1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m .praesenzdienst], [.m .bachelor, .m .praesenzdienst]]), (.apotheker
+        false, [[.m .hochschulbildung, .m .praesenzdienst, .m .apothekerpruefung], [.m .bachelor, .m .praesenzdienst,
+        .m .apothekerpruefung]]), (.apotheker true, [[.m .hochschulbildung, .m .praesenzdienst, .m
+        .apothekerpruefung], [.m .bachelor, .m .praesenzdienst, .m .apothekerpruefung]]), (.arzt false, [[.m
+        .hochschulbildung, .m .praesenzdienst, .m .aerzteberechtigung], [.m .bachelor, .m .praesenzdienst, .m
+        .aerzteberechtigung]]), (.arzt true, [[.m .hochschulbildung, .m .praesenzdienst, .m .aerzteberechtigung], [.m
+        .bachelor, .m .praesenzdienst, .m .aerzteberechtigung]]), (.seelsorger false, [[.m .hochschulbildung, .m
+        .seelsorgeErmaechtigung], [.m .bachelor, .m .seelsorgeErmaechtigung]]), (.seelsorger true, [[.m
+        .hochschulbildung, .m .seelsorgeErmaechtigung], [.m .bachelor, .m .seelsorgeErmaechtigung]]),
+        (.hoehereMilitaerischeFuehrung, [[.m .fhMilitaerischeFuehrung, .zeit .berufsmilitaerMBO2 96, .m
+        .praesenzdienst]]), (.intendanzdienst, [[.zeit .berufsmilitaerMBO2 24, .m .rechtOderWirtschaftsstudium, .m
+        .praesenzdienst]]), (.militaerfachlicherDienst, [[.m .hochschulbildung, .m .praesenzdienst, .zeit
+        .berufsmilitaerMBO2 24], [.m .bachelor, .m .praesenzdienst, .zeit .berufsmilitaerMBO2 24]])] ∧
+    alle.filterMap (fun s => (h1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .hochschulbildung, .m .praesenzdienst], [.m .bachelor, .m .praesenzdienst]]), (.apotheker
+        false, [[.m .hochschulbildung, .m .praesenzdienst, .m .apothekerpruefung], [.m .bachelor, .m .praesenzdienst,
+        .m .apothekerpruefung]]), (.apotheker true, [[.m .hochschulbildung, .m .praesenzdienst, .m
+        .apothekerpruefung], [.m .bachelor, .m .praesenzdienst, .m .apothekerpruefung]]), (.arzt false, [[.m
+        .hochschulbildung, .m .praesenzdienst, .m .aerzteberechtigung], [.m .bachelor, .m .praesenzdienst, .m
+        .aerzteberechtigung]]), (.arzt true, [[.m .hochschulbildung, .m .praesenzdienst, .m .aerzteberechtigung], [.m
+        .bachelor, .m .praesenzdienst, .m .aerzteberechtigung]]), (.seelsorger false, [[.m .hochschulbildung, .m
+        .seelsorgeErmaechtigung], [.m .bachelor, .m .seelsorgeErmaechtigung]]), (.seelsorger true, [[.m
+        .hochschulbildung, .m .seelsorgeErmaechtigung], [.m .bachelor, .m .seelsorgeErmaechtigung]]),
+        (.hoehereMilitaerischeFuehrung, [[.m .fhMilitaerischeFuehrung, .zeit .berufsoffizierH2 132, .m
+        .praesenzdienst]]), (.intendanzdienst, [[.zeit .berufsoffizierH2 60, .m .rechtOderWirtschaftsstudium, .m
+        .praesenzdienst]]), (.militaerfachlicherDienst, [[.m .hochschulbildung, .m .praesenzdienst, .zeit
+        .berufsoffizierH2 60], [.m .bachelor, .m .praesenzdienst, .zeit .berufsoffizierH2 60]])] ∧
+    alle.filterMap (fun s => (mbo2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .matura, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang],
+        [.m .matura, .m .truppenoffiziersAuswahl, .m .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m
+        .matura, .offen, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .matura, .offen, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m
+        .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .truppenoffiziersAuswahl, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .offen, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung, .offen, .m .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang],
+        [.m .studienberechtigung, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang],
+        [.m .studienberechtigung, .m .truppenoffiziersAuswahl, .m .truppenoffizierAltBegonnen, .m
+        .truppenoffizierslehrgang], [.m .studienberechtigung, .offen, .m .fhBachelorMilitaer, .m
+        .truppenoffizierslehrgang], [.m .studienberechtigung, .offen, .m .truppenoffizierAltBegonnen, .m
+        .truppenoffizierslehrgang], [.m .zulassungOhneMatura, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m
+        .truppenoffizierslehrgang], [.m .zulassungOhneMatura, .m .truppenoffiziersAuswahl, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .zulassungOhneMatura, .offen, .m
+        .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .zulassungOhneMatura, .offen, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang]]), (.musikoffizier, [[.m .musikstudium, .m
+        (.grundausbildung .musikoffizier)]])] ∧
+    alle.filterMap (fun s => (mbuo s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .praesenzdienst, .m (.grundausbildung .mbuo), .zeit .ausbildungsdienstUeberschuss 18], [.m
+        .kioEinheit, .m (.grundausbildung .mbuo), .zeit .ausbildungsdienstUeberschuss 18]]), (.sanitaetsunteroffizier,
+        [[.m .praesenzdienst, .m (.grundausbildung .mbuo), .zeit .ausbildungsdienstUeberschuss 18, .m
+        .gukgBerechtigung, .m .sanitaetsArbeitsplatz], [.m .kioEinheit, .m (.grundausbildung .mbuo), .zeit
+        .ausbildungsdienstUeberschuss 18, .m .gukgBerechtigung, .m .sanitaetsArbeitsplatz]])] ∧
+    alle.filterMap (fun s => (mzo3 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .matura, .m .milizoffizierAusbildung, .m .leutnant], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .m .milizoffizierAusbildung, .m .leutnant]]), (.musikoffizier, [[.m .musikstudium, .m
+        .milizoffizierAusbildung, .m .leutnant]])] ∧
+    alle.filterMap (fun s => (mzuo s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .praesenzdienst, .m (.grundausbildung .mbuo)], [.m .praesenzdienst, .m (.grundausbildung
+        .milizunteroffizier)], [.m .kioEinheit, .m (.grundausbildung .mbuo)], [.m .kioEinheit, .m (.grundausbildung
+        .milizunteroffizier)]])] ∧
+    alle.filterMap (fun s => (mzch s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m .praesenzdienst], [.m .kioEinheit], [.m .leistungssportBehindert]])] ∧
+    alle.filterMap (fun s => (h2 s).map (fun e => (s, e))) =
+      [(.dienstklasse 0, [[]]), (.dienstklasse 1, [[]]), (.dienstklasse 2, [[]]), (.dienstklasse 3, [[]]),
+        (.dienstklasse 4, [[]]), (.dienstklasse 5, [[]]), (.dienstklasse 6, [[.m .stabsoffizierAusbildung]]),
+        (.dienstklasse 7, [[.m .stabsoffizierAusbildung]]), (.dienstklasse 8, [[.m .stabsoffizierAusbildung]]),
+        (.musikoffizier, [[.m .musikstudium]])] ∧
+    alle.filterMap (fun s => (w1 s).map (fun e => (s, e))) =
+      [(.allgemein, [[.m (.grundausbildung .w2), .m (.grundausbildung .w1)]])] ∧
+    alle.filterMap (fun s => (w2 s).map (fun e => (s, e))) =
+      [(.allgemein, [[]]), (.dienststufeUeberGrundstufe, [[.m (.grundausbildung .dienstfuehrende)], [.m
+        (.grundausbildung .kriminalbeamte)]])] ∧
+    (alle.map (fun s => (s, zulassungE2a s))).filter (fun x => x.2 != zulassungE2a .allgemein) =
+      [(.sondervertragGrenzdienst, [[.zeit .praktischE2b 36], [.zeit .gesamtdienstzeit 60, .zeit .exekutivPraktisch
+        45]])] ∧
+    zulassungE2a .allgemein = [[.zeit .praktischE2b 36]] ∧
+    (alle.map (fun s => (s, e2aMit s))).filter (fun x => x.2 != e2aMit .allgemein) =
+      [(.sondervertragGrenzdienst, [[.m (.grundausbildung .exekutiv), .m (.grundausbildung .e2a), .zeit .praktischE2b
+        36], [.m (.grundausbildung .exekutiv), .m (.grundausbildung .e2a), .zeit .gesamtdienstzeit 60, .zeit
+        .exekutivPraktisch 45]])] ∧
+    e2aMit .allgemein = [[.m (.grundausbildung .exekutiv), .m (.grundausbildung .e2a), .zeit .praktischE2b 36]] ∧
+    (alle.map (fun s => (s, definitivMilitaer .mbo1 s))).filter (fun x => x.2 != definitivMilitaer .mbo1 .allgemein) =
+      [(.seelsorger false, [[.zeit .bundesdienst 24]]), (.seelsorger true, [[.zeit .bundesdienst 24]]),
+        (.hoehereMilitaerischeFuehrung, [[]])] ∧
+    definitivMilitaer .mbo1 .allgemein = [[.m (.grundausbildung .mbo1)]] ∧
+    (alle.map (fun s => (s, definitivMilitaer .h1 s))).filter (fun x => x.2 != definitivMilitaer .h1 .allgemein) =
+      [(.seelsorger false, [[.zeit .bundesdienst 24]]), (.seelsorger true, [[.zeit .bundesdienst 24]]),
+        (.hoehereMilitaerischeFuehrung, [[]])] ∧
+    definitivMilitaer .h1 .allgemein = [[.m (.grundausbildung .h1)]] ∧
+    zulassungE1 = [[.m .matura, .zeit .praktischE2a 12], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung,
+        .zeit .praktischE2a 12]] ∧
+    e2c true = [[.m .aufnahmepruefung, .m .kasernierungVerpflichtung]] ∧
+    e2c false = [[.m .aufnahmepruefung]] ∧
+    e2b true = [[.m .aufnahmepruefung, .m .kasernierungVerpflichtung, .m (.grundausbildung .exekutiv)]] ∧
+    e2b false = [[.m .aufnahmepruefung, .m (.grundausbildung .exekutiv)]] ∧
+    definitivE2b = [[.zeit .praktischE2b 12], [.zeit .vbExekutiv 36]] ∧
+    mbo2Grund = [[.m .matura, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m
+        .matura, .m .truppenoffiziersAuswahl, .m .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m
+        .matura, .offen, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .matura, .offen, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang],
+        [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .truppenoffiziersAuswahl, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung, .offen, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung, .offen, .m .truppenoffizierAltBegonnen, .m
+        .truppenoffizierslehrgang], [.m .studienberechtigung, .m .truppenoffiziersAuswahl, .m .fhBachelorMilitaer,
+        .m .truppenoffizierslehrgang], [.m .studienberechtigung, .m .truppenoffiziersAuswahl, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .studienberechtigung, .offen, .m
+        .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .studienberechtigung, .offen, .m
+        .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m .zulassungOhneMatura, .m
+        .truppenoffiziersAuswahl, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m .zulassungOhneMatura,
+        .m .truppenoffiziersAuswahl, .m .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang], [.m
+        .zulassungOhneMatura, .offen, .m .fhBachelorMilitaer, .m .truppenoffizierslehrgang], [.m
+        .zulassungOhneMatura, .offen, .m .truppenoffizierAltBegonnen, .m .truppenoffizierslehrgang]] ∧
+    h2Musik 60 = [[.m .musikstudium]] ∧
+    zulassungDienstfuehrend = [[.zeit .exekutivPraktisch 36]] := by
+  repeat' apply And.intro
+  all_goals rfl
 
 end AustrianLawLean.BDG.Anlage1ExekutivMilitaer
