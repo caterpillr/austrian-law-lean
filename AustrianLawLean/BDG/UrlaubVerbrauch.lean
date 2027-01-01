@@ -292,13 +292,16 @@ example : nichtAngerechnet musterKrankheit = some 32 ∧ nichtAngerechnet { must
     nichtAngerechnet { musterKrankheit with unverzueglichGemeldet := .offen } = none := by decide
 
 /-- § 71 Abs 6: Dasselbe bei notwendiger Pflege eines Angehörigen nach § 76 Abs 1 Z 1 und Abs 4 während des Urlaubs, mit dem Nachweis des
-    Pflegebedarfs statt der Erkrankung des Beamten. Vorsatz und Erwerbstätigkeit (Abs 1 und 4) spielen keine Rolle, weil Abs 6 nur die Abs 1
-    bis 3 nennt; Vorsatz beim Angehörigen ist keine Eigenschaft des Beamten (Lesart).
+    Pflegebedarfs statt der Erkrankung des Beamten. Die Erwerbstätigkeit (Abs 4) spielt keine Rolle, weil Abs 6 nur die Abs 1 bis 3 nennt. Wie
+    sich Vorsatz oder grobe Fahrlässigkeit (Abs 1) auf den Pflegefall übertragen, sagt Abs 6 nicht: dann `none` (offen).
     @key p71/abs6 -/
 def nichtAngerechnetPflege (k : Krankheit) : Option Nat :=
-  nichtAngerechnet { k with vorsatzOderGrob := .nein, erwerbstaetigkeitUrsache := .nein }
+  let ohneVorsatz := nichtAngerechnet { k with vorsatzOderGrob := .nein, erwerbstaetigkeitUrsache := .nein }
+  if k.vorsatzOderGrob = .nein then ohneVorsatz else if ohneVorsatz = some 0 then some 0 else none
 
-example : nichtAngerechnetPflege { musterKrankheit with vorsatzOderGrob := .ja, erwerbstaetigkeitUrsache := .ja } = some 32 ∧
+example : nichtAngerechnetPflege { musterKrankheit with erwerbstaetigkeitUrsache := .ja } = some 32 ∧
+    nichtAngerechnetPflege { musterKrankheit with vorsatzOderGrob := .ja } = none ∧
+    nichtAngerechnetPflege { musterKrankheit with vorsatzOderGrob := .ja, dauerTage := 2 } = some 0 ∧
     nichtAngerechnetPflege { musterKrankheit with dauerTage := 2 } = some 0 := by decide
 
 /-! ## Zusatzurlaub bei Behinderung (§ 72) -/

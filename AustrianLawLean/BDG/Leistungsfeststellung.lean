@@ -32,12 +32,12 @@ Zu §§ 81 bis 86 und 88 bis 90 nicht abgefragt.
 ## Annahmen und Lesarten
 
 * § 81 Abs 1 Z 3: Der Abstand der Ermahnungen wird nach Monaten mit Klemmregel gerechnet; beide Grenzen gehören dazu.
-* § 85 Abs 1, § 86 Abs 2, § 87 Abs 3 und 4: Fristen für Handlungen gegenüber der Behörde rücken nach § 33 Abs 2 AVG (§ 1 DVG); § 87 Abs 1 und 5
+* § 85 Abs 1, § 86 Abs 1 und 2, § 87 Abs 3 und 4: Fristen für Handlungen gegenüber der Behörde rücken nach § 33 Abs 2 AVG (§ 1 DVG); § 87 Abs 1 und 5
   (Fristen der Behörde) werden nicht verschoben, ihre Überschreitung berechnet § 87 Abs 4 vom rechnerischen Ende.
 
 ## Nicht modelliert
 
-* Der Arbeitserfolg selbst, die nähere Merkmale nach § 81 Abs 2 (Verordnungen der Bundesministerien, nicht gelesen) und die Wertung, ob ein
+* Der Arbeitserfolg selbst, die näheren Merkmale nach § 81 Abs 2 (Verordnungen der Bundesministerien, nicht gelesen) und die Wertung, ob ein
   Bericht zutrifft.
 
 Keine Rechtsauskunft. Siehe README.
@@ -183,15 +183,19 @@ def stellungnahmeBis (beginn : Datum) : Datum := Fristende.fristendeAvg33 (Datum
 example : berichtZ2Bis ⟨2027, 7, 30⟩ = ⟨2027, 8, 30⟩ ∧ stellungnahmeBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ ∧
     stellungnahmeBis ⟨2027, 2, 27⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
 
-/-- § 86 Abs 1: Antrag des Beamten auf Feststellung „erheblich überschritten“ im Jänner über das Vorjahr, wenn er dieser Meinung ist und sie nach
+/-- § 86 Abs 1: Antrag des Beamten auf Feststellung „erheblich überschritten“ im Jänner über das Vorjahr (Ende am 31. Jänner,
+    verschoben nach § 33 Abs 2 AVG), wenn er dieser Meinung ist und sie nach
     § 83 nicht ausgeschlossen ist.
     @key p86/abs1 -/
 def antrag86Zulaessig (meintUeberschritten nach83Ausgeschlossen : Bool) (antrag : Datum) (jahrBeurteilt : Nat) : Bool :=
-  meintUeberschritten && !nach83Ausgeschlossen && decide (antrag.jahr = jahrBeurteilt + 1) && decide (antrag.monat = 1)
+  meintUeberschritten && !nach83Ausgeschlossen && Datum.le ⟨jahrBeurteilt + 1, 1, 1⟩ antrag
+    && Datum.le antrag (Fristende.fristendeAvg33 ⟨jahrBeurteilt + 1, 1, 31⟩)
 
-example : antrag86Zulaessig true false ⟨2028, 1, 31⟩ 2027 = true ∧ antrag86Zulaessig true false ⟨2028, 2, 1⟩ 2027 = false ∧
+example : antrag86Zulaessig true false ⟨2029, 1, 31⟩ 2028 = true ∧ antrag86Zulaessig true false ⟨2027, 12, 31⟩ 2027 = false ∧
+    antrag86Zulaessig true false ⟨2027, 2, 1⟩ 2026 = true ∧ antrag86Zulaessig true false ⟨2027, 2, 2⟩ 2026 = false ∧
+    antrag86Zulaessig true false ⟨2028, 1, 1⟩ 2027 = true ∧ antrag86Zulaessig true false ⟨2028, 1, 31⟩ 2027 = true ∧ antrag86Zulaessig true false ⟨2028, 2, 1⟩ 2027 = false ∧
     antrag86Zulaessig true false ⟨2027, 1, 5⟩ 2027 = false ∧ antrag86Zulaessig false false ⟨2028, 1, 2⟩ 2027 = false ∧
-    antrag86Zulaessig true true ⟨2028, 1, 2⟩ 2027 = false := by decide
+    antrag86Zulaessig true true ⟨2028, 1, 2⟩ 2027 = false := by decide +kernel
 
 /-- § 90: Bericht vor der Definitivstellung, ob der provisorische Beamte den zu erwartenden Arbeitserfolg aufweist.
     @key p90/t1 -/

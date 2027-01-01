@@ -11,7 +11,7 @@ RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 
 Personenkreis: Beamtinnen und Beamte des Bundes (nicht Vertragsbedienstete, Landes- und Gemeindebeamte, Richterinnen und Richter). § 1a wendet
 § 76 Abs 2 sinngemäß auf eingetragene Partnerinnen und Partner an; § 78d Abs 1 verweist auf § 76 Abs 2.
 
-Ergänzend gelesen ist § 1a (Fassung vom 1. Jänner 2027; er gehört zu Paket 1 und steht noch nicht im Stand).
+Ergänzend gelesen ist § 1a (Fassung vom 1. Jänner 2027, `NOR40154470`).
 
 Zitate:
 * **§ 76 Abs 3 BDG:** „Die Pflegefreistellung nach Abs. 1 darf im Kalenderjahr das Ausmaß der regelmäßigen Wochendienstzeit des Beamten … nicht

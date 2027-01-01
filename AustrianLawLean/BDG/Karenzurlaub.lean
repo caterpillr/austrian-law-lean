@@ -12,7 +12,7 @@ RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 
 Personenkreis: Beamtinnen und Beamte des Bundes (nicht Vertragsbedienstete, Landes- und Gemeindebeamte, Richterinnen und Richter). § 1a wendet
 § 75 Abs 4 Z 1 lit c sinngemäß auf eingetragene Partnerinnen und Partner an.
 
-Ergänzend gelesen ist § 1a (Fassung vom 1. Jänner 2027; er gehört zu Paket 1 und steht noch nicht im Stand).
+Ergänzend gelesen ist § 1a (Fassung vom 1. Jänner 2027, `NOR40154470`).
 
 Zitate:
 * **§ 74 Abs 4 BDG:** „Die Gesamtdauer der für ein Kalenderjahr gewährten Sonderurlaube darf das Ausmaß der auf zwölf Wochen entfallenden
@@ -37,6 +37,8 @@ Zu §§ 74 bis 75c nicht abgefragt.
   Monats, in dem der letzte Tag der 120 Monate liegt.
 * § 75b Abs 1: „Mehr als sechs Monate“ wird in Monaten gerechnet, frühere Zeiten der letzten zwölf Monate zählen mit.
 * § 75c Abs 1 Z 1 und Abs 2 Z 3: „Bis zur Vollendung des 40. Lebensjahres“ ist der Vortag des 40. Geburtstags (Gegenlesart: der Geburtstag).
+* § 75d Abs 1 und 2: Wer mit der Mutter lebt, fällt unter Abs 1 (Fenster bis zum Ende ihres Beschäftigungsverbotes). Abs 2 („Einem Beamten, der
+  mit seinem Partner …“) ist nach der männlichen Form, von der Abs 1 abweicht, auf Männerpaare bezogen.
 * § 75d Abs 2: „Bis zur Vollendung des dritten Lebensmonats“ ist der Vortag des Tages drei Monate nach der Geburt.
 * § 75c Abs 4: Die Meldefrist von zwei Wochen ist eine Handlungsfrist gegenüber der Behörde und rückt nach § 33 Abs 2 AVG (§ 1 DVG).
   § 75c Abs 3 und § 75d Abs 4 sind Rückwärtsfristen und rücken nicht.
@@ -420,14 +422,16 @@ def fruehkarenzGeburtMutter (ansuchen beziehung haushalt : Bool) (geburt verbotE
   if ansuchen && beziehung && haushalt && Datum.le geburt von_ && Datum.le bis verbotEnde && decide (tage ≤ hoechstTage) then .anspruch
   else .ausgeschlossen
 
-/-- § 75d Abs 2: Partner, auch beim Kind des Partners; bis zur Vollendung des dritten Lebensmonats.
+/-- § 75d Abs 2: Beamter, der mit seinem Partner (nicht mit der Mutter; dann gilt Abs 1) in Ehe, eingetragener Partnerschaft oder
+    Lebensgemeinschaft lebt (`beziehung`), eigenes Kind oder Kind des Partners; `haushalt`: gemeinsam mit Partner und Kind; bis zur Vollendung
+    des dritten Lebensmonats.
     @key p75d/abs2 -/
 def fruehkarenzGeburtPartner (ansuchen beziehung haushalt : Bool) (geburt von_ bis : Datum) (tage : Nat) : Gewaehrung :=
   if ansuchen && beziehung && haushalt && Datum.le geburt von_ && Datum.le bis (Datum.vortag (Datum.plusMonate geburt 3))
       && decide (tage ≤ hoechstTage) then .anspruch
   else .ausgeschlossen
 
-/-- Befund: Für den Partner endet das Fenster mit Ablauf des dritten Lebensmonats; mehr als 31 Tage gibt es nicht. -/
+/-- Befund: Für den Beamten, der mit seinem Partner lebt (Abs 2), endet das Fenster mit Ablauf des dritten Lebensmonats; mehr als 31 Tage gibt es nicht. -/
 theorem bdg_fruehkarenz_partner_bis_drei_monate :
     fruehkarenzGeburtPartner true true true ⟨2027, 1, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ 31 = .anspruch ∧
     fruehkarenzGeburtPartner true true true ⟨2027, 1, 10⟩ ⟨2027, 3, 11⟩ ⟨2027, 4, 10⟩ 31 = .ausgeschlossen ∧

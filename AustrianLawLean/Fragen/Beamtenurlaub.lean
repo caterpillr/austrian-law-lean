@@ -30,18 +30,18 @@ theorem frage_beamten_urlaub_verfall : UrlaubVerbrauch.verfallen 2027 .nein .ja 
 theorem frage_zweite_pflegewoche :
     Freistellung.reststunden 40 40 (Freistellung.zweiteWocheKind true true 8 false) = 40 := by decide
 
-/-- **Frage:** Unser Kind wurde am 10. Jänner 2027 geboren. Ich bin Bundesbeamter in Österreich, lebe mit der Mutter in Lebensgemeinschaft und im gemeinsamen Haushalt mit ihr und dem Kind. Kann ich vom 11. März bis 10. April 2027 Frühkarenz nehmen?
-    **Antwort:** Nein, nicht nach der Partnerregel: Sie reicht nur bis zum 9. April 2027, dem Ende des dritten Lebensmonats, auch wenn der Zeitraum 31 Tage lang ist (§ 75d Abs 2 BDG). Ein Zeitraum ab 10. März bis 9. April ginge. -/
+/-- **Frage:** Unser Kind wurde am 10. Jänner 2027 geboren. Ich bin Bundesbeamter in Österreich und lebe mit der Mutter und dem Kind im gemeinsamen Haushalt. Das Beschäftigungsverbot der Mutter endet am 7. März 2027. Kann ich vom 11. März bis 10. April 2027 Frühkarenz nehmen?
+    **Antwort:** Nein. Wer mit der Mutter lebt, kann die Frühkarenz nur bis zum Ende ihres Beschäftigungsverbotes nehmen, höchstens 31 Tage, also hier etwa vom 5. Februar bis 7. März 2027 (§ 75d Abs 1 BDG). Bis zur Vollendung des dritten Lebensmonats reicht das Fenster nur für Beamte, die mit einem Partner statt mit der Mutter leben (§ 75d Abs 2 BDG). -/
 theorem frage_fruehkarenz_partner :
-    Karenzurlaub.fruehkarenzGeburtPartner true true true ⟨2027, 1, 10⟩ ⟨2027, 3, 11⟩ ⟨2027, 4, 10⟩ 31 = .ausgeschlossen ∧
-    Karenzurlaub.fruehkarenzGeburtPartner true true true ⟨2027, 1, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ 31 = .anspruch := by decide +kernel
+    Karenzurlaub.fruehkarenzGeburtMutter true true true ⟨2027, 1, 10⟩ ⟨2027, 3, 7⟩ ⟨2027, 3, 11⟩ ⟨2027, 4, 10⟩ 31 = .ausgeschlossen ∧
+    Karenzurlaub.fruehkarenzGeburtMutter true true true ⟨2027, 1, 10⟩ ⟨2027, 3, 7⟩ ⟨2027, 2, 5⟩ ⟨2027, 3, 7⟩ 31 = .anspruch := by decide +kernel
 
 /-- **Frage:** Ich bin seit vier Jahren im Bundesdienst in Österreich und möchte ein Sabbatical von sechs Monaten beantragen. Geht das schon?
     **Antwort:** Nein. Das Gesetz verlangt mindestens fünf Jahre im Bundesdienst (§ 78e Abs 1 BDG). Ab dann kann die Dienstbehörde es bewilligen, wenn keine wichtigen dienstlichen Gründe entgegenstehen; ein Recht darauf gibt es nicht. -/
 theorem frage_sabbatical_vier_jahre : Freistellung.sabbatical true 6 3 4 .nein = .ausgeschlossen := by decide
 
 /-- **Frage:** Meine Dienstbehörde in Österreich hat mir am 1. März 2027 die Mitteilung über das Ergebnis meiner Leistungsfeststellung zugestellt. Bis wann muss ich die Leistungsfeststellungskommission anrufen, wenn ich nicht einverstanden bin?
-    **Antwort:** Bis 15. März 2027, binnen zwei Wochen nach Zustellung der Mitteilung (§ 87 Abs 3 BDG). Ruft weder Sie noch die Dienstbehörde an, gilt das mitgeteilte Ergebnis als Leistungsfeststellung. -/
+    **Antwort:** Bis 15. März 2027, binnen zwei Wochen nach Zustellung der Mitteilung (§ 87 Abs 3 BDG). Rufen weder Sie noch die Dienstbehörde die Kommission an, gilt das mitgeteilte Ergebnis als Leistungsfeststellung. -/
 theorem frage_kommission_frist : Leistungsfeststellung.antragKommissionBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
 
 end AustrianLawLean.Fragen.Beamtenurlaub

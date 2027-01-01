@@ -36,6 +36,7 @@ Zu §§ 78b, 78c, 79c bis 80 nicht abgefragt.
 
 ## Nicht modelliert
 
+* Die möglichst gleichmäßige Festlegung im Voraus (§ 78a Abs 5) ist nicht gerechnet.
 * Ob Mandatsausübung eine Freistellung erfordert, dienstliche Gründe wichtig sind oder eine Nutzung missbräuchlich ist, ist Wertung.
 * § 79d verweist auf eine Verordnung der Bundesregierung (Nutzungsgrundsätze); sie wurde nicht gelesen.
 
@@ -76,22 +77,27 @@ theorem bdg_freie_zeit_buergermeister : freieZeitHoechstens .buergermeister = 18
     freieZeitHoechstens .gemeinderatOderBezirksvertretung = 90 := by decide
 
 /-- § 78a Abs 1 bis 3: Anspruch auf Dienstfreistellung. Erforderlich sind Ersatz oder beantragte Kürzung; Dienstplanerleichterungen und freie Zeit
-    reichen nicht aus (`reichenAus` gleich nein); ausgeschlossen bei herabgesetzter Wochendienstzeit oder Teilzeit nach MSchG oder VKG.
-    @key p78a/abs2/satz1 @key p78a/abs2/z1 @key p78a/abs2/s1/satz1 @key p78a/abs2/s1/satz2 @key p78a/abs3/satz1 @key p78a/abs3/z1 @key p78a/abs3/z2 -/
-def dienstfreistellungMandat (ansuchen ersatz kuerzung herabgesetzt teilzeitMSchGVKG : Bool) (reichenAus : Wertung) : Gewaehrung :=
+    reichen nicht aus (`reichenAus` gleich nein); ausgeschlossen bei herabgesetzter Wochendienstzeit oder Teilzeit nach MSchG oder VKG und wenn die
+    Freistellung den Dienstbetrieb erheblich beeinträchtigt (Abs 5).
+    @key p78a/abs5 @key p78a/abs2/satz1 @key p78a/abs2/z1 @key p78a/abs2/s1/satz1 @key p78a/abs2/s1/satz2 @key p78a/abs3/satz1 @key p78a/abs3/z1 @key p78a/abs3/z2 -/
+def dienstfreistellungMandat (ansuchen ersatz kuerzung herabgesetzt teilzeitMSchGVKG : Bool) (reichenAus beeintraechtigtBetrieb : Wertung) :
+    Gewaehrung :=
   if !ansuchen || !ersatzOderKuerzung ersatz kuerzung || herabgesetzt || teilzeitMSchGVKG then .ausgeschlossen
-  else match reichenAus with
+  else match reichenAus.oder beeintraechtigtBetrieb with
     | .nein => .anspruch
     | .ja => .ausgeschlossen
     | .offen => .offen
 
-example : dienstfreistellungMandat true true false false false .nein = .anspruch ∧ dienstfreistellungMandat true false true false false .nein = .anspruch ∧
-    dienstfreistellungMandat true false false false false .nein = .ausgeschlossen ∧ dienstfreistellungMandat false true false false false .nein = .ausgeschlossen ∧
-    dienstfreistellungMandat true true false true false .nein = .ausgeschlossen ∧ dienstfreistellungMandat true true false false true .nein = .ausgeschlossen ∧
-    dienstfreistellungMandat true true false false false .ja = .ausgeschlossen ∧ dienstfreistellungMandat true true false false false .offen = .offen := by
+example : dienstfreistellungMandat true true false false false .nein .nein = .anspruch ∧ dienstfreistellungMandat true false true false false .nein .nein = .anspruch ∧
+    dienstfreistellungMandat true false false false false .nein .nein = .ausgeschlossen ∧ dienstfreistellungMandat false true false false false .nein .nein = .ausgeschlossen ∧
+    dienstfreistellungMandat true true false true false .nein .nein = .ausgeschlossen ∧ dienstfreistellungMandat true true false false true .nein .nein = .ausgeschlossen ∧
+    dienstfreistellungMandat true true false false false .ja .nein = .ausgeschlossen ∧ dienstfreistellungMandat true true false false false .offen .nein = .offen ∧
+    dienstfreistellungMandat true true false false false .nein .ja = .ausgeschlossen ∧
+    dienstfreistellungMandat true true false false false .nein .offen = .offen := by
   decide
 
-/-- § 78a Abs 4: Höchstausmaß der Dienstfreistellung in vollen Stunden: die halbe regelmäßige Wochendienstzeit, verkürzt um die freie Zeit.
+/-- § 78a Abs 4: Höchstausmaß der Dienstfreistellung in vollen Stunden: die halbe regelmäßige Wochendienstzeit, verkürzt um die auf
+    die Woche entfallenden Stunden freier Zeit nach Abs 2 Z 2.
     @key p78a/abs4/satz1 @key p78a/abs4/satz2 @key p78a/abs4/satz3 -/
 def dienstfreistellungHoechstens (wochenstunden freieZeitStunden : Nat) : Nat := wochenstunden / 2 - freieZeitStunden
 
@@ -318,7 +324,6 @@ example : kreisZulaessig 5 4 false = true := by decide
 
 /-! ## Nicht gerechnet
 
-@nicht-modelliert p78a/abs5: Keine erhebliche Beeinträchtigung und möglichst gleichmäßige Festlegung im Voraus; Ermessensvorgabe ohne Rechtsfolge
 @nicht-modelliert p78b/s1/satz2: Anrechnung als ruhegenussfähige Bundesdienstzeit; Rechtsfolge nach PG 1965
 @nicht-modelliert p78b/s1/satz3: Verweis auf § 75a Abs 1 (Zeit zählt nicht für dienstaltersabhängige Rechte)
 @nicht-modelliert p78c/abs3/satz2: Verweis auf §§ 50c und 50d Abs 1 und 2 für die teilweise Freistellung

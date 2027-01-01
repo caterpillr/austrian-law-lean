@@ -65,7 +65,7 @@ Abgefragt: `ris.py judikatur "BDG 1979 §65" --gericht Vwgh --text` (20 Treffer,
   Eine Rechnung in Monaten wäre denkbar. **Issue-Kandidat.**
 * Das Dienstverhältnis im Eintrittsjahr wird mit Beginn und Ende im selben Kalenderjahr gerechnet; „ununterbrochen sechs Monate“ heißt: das Ende liegt
   nicht vor dem Tag, der dem Ablauf von sechs Monaten ab Beginn entspricht (`Datum.plusMonate` mit Klemmregel).
-* Beschäftigungsausmaß in Prozent der Vollzeit (§ 66 Abs 1), einheitlich über das Jahr; die Durchschnittsbildung nach Abs 2 bei Wechsel des Ausmaßes ist nicht modelliert.
+* Beschäftigungsausmaß in Prozent der Vollzeit (§ 66 Abs 1), einheitlich über das Jahr; bei Wechsel des Ausmaßes liefert `ausmassDurchschnitt` das Gesamtausmaß nach Abs 2.
 * „Soweit er noch nicht verbraucht worden ist“ (Abs 3): Das Modell liefert das verkürzte Gesamtausmaß, nicht den Rest.
 
 ## Nicht modelliert
