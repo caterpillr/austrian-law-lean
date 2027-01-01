@@ -74,3 +74,7 @@ Ergebnis gefunden. `site/umfang.json` ist an die neuen Gesetzeslisten angepasst.
 Nicht am Wortlaut nachgelesen: die übrigen BAO-Paragrafen, IESG, KommStG, AlkStG, TabStG, FHG, ORFBeitrG und WKG (nur der Diff gelesen).
 
 Keine Rechtsauskunft.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `c33c78490` (gemeinsam mit PR #1502, PR #1499, PR #1495): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
