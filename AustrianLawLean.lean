@@ -3652,6 +3652,7 @@ import AustrianLawLean.Fragen.SbgGSG
 import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
 import AustrianLawLean.Fragen.SbgLehrerPVWO
+import AustrianLawLean.Fragen.SbgMBGAbfertigung
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.SbgVertragsbediensteteDienst
 import AustrianLawLean.Fragen.Schadenersatz
@@ -6673,8 +6674,10 @@ import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
 import AustrianLawLean.SbgLVBG.Zulagen
 import AustrianLawLean.SbgLWSchG.Berufsschulpflicht
+import AustrianLawLean.SbgMBG.Abfertigung
 import AustrianLawLean.SbgMBG.Kuendigung
 import AustrianLawLean.SbgMBG.Urlaub
+import AustrianLawLean.SbgMBG.Zuwendungen
 import AustrianLawLean.SbgNSchG.Baeume
 import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz

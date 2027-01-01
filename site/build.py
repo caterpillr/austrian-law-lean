@@ -2084,6 +2084,7 @@ FRAGEN_GRUPPE = {
     "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
     "VolksrechteLaender2": 7,  # AustrianLawLean/Fragen/VolksrechteLaender2.lean (Burgenland, Salzburg)
     "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)
+    "SbgMBGAbfertigung": 2,  # AustrianLawLean/Fragen/SbgMBGAbfertigung.lean (Salzburg MBG)
     "Kammerdisziplin": 2,  # AustrianLawLean/Fragen/Kammerdisziplin.lean (TÄKG, ApoKG)
     "SachverstaendigenTarife": 7,  # AustrianLawLean/Fragen/SachverstaendigenTarife.lean (§§ 43–51 GebAG)
     "Auslieferung": 6,  # AustrianLawLean/Fragen/Auslieferung.lean (INVÜG)
