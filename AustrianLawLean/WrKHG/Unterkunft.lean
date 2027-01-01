@@ -28,14 +28,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- und Krisenmanagementgesetz‘ bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz: kein Treffer
-(bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
+Abfragen am 1. Jänner 2027 beim RIS bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz nach dem Titel des Gesetzes und nach
+der Normbezeichnung ‚W-KKG‘: kein Treffer (bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
 * **Zwei Arten der Inanspruchnahme enden verschieden (`besteht`)**: mit Bescheid spätestens sechs Monate nach Ende der
-  Einsatzmaßnahmen, ohne Verfahren (Gefahr im Verzug) schon mit deren Ende. Die Behörde kann früher aufheben; `ja` heißt nur, dass
-  die Höchstdauer nicht überschritten ist.
+  Einsatzmaßnahmen, ohne Verfahren (Gefahr im Verzug) schon mit deren Ende. `ja` heißt nur, dass die Höchstdauer nicht
+  überschritten ist.
 * **Die Löschfrist wurde 2018 von 30 auf zehn Jahre verkürzt (`loeschfristJahre`)**: Übergangsrecht dazu nennt das Gesetz nicht.
   Lesart: Für Daten, die noch gespeichert sind, gilt die Frist der Fassung, die am Prüftag gilt.
 * **Für Empfänger der Daten von Betroffenen nur drei Jahre**: Die Behörde selbst hat auch für diese Daten die längere Frist.
@@ -44,7 +44,8 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- 
 
 * Das Ende der sechs Monate ist ein bloßer Zeitablauf, er rückt an freien Tagen nicht. Am letzten Tag der Einsatzmaßnahmen ist
   die Inanspruchnahme ohne Bescheid `offen`.
-* Die sechs Wochen Anschlag laufen 42 Tage ab dem Tag des Anschlags; ab dem 43. Tag ist das Abnehmen zulässig.
+* Sechs Wochen Anschlag: Zählt man den Tag des Anschlags mit, ist der 43. Tag frei; nach der Wochenrechnung (§ 32 Abs 2 AVG)
+  läuft die Frist erst mit diesem Tag ab. Am 43. Tag ist das Abnehmen daher `offen`, ab dem 44. Tag zulässig.
 * Fällt das Ende der Löschfrist auf einen freien Tag, ist bis zum folgenden Werktag `offen`, ob die Löschung schon überfällig ist.
 * ‚Insoweit andere gesetzliche Verpflichtungen dem nicht entgegenstehen‘ wird als eine Wertung für den ganzen Datensatz
   geführt.
@@ -56,7 +57,7 @@ bzw. `none`.
 
 ## Nicht modelliert
 
-* § 20 Abs 1 Satz 3 (Zumutbarkeit der Beschränkung) fließt nur als Eingabe ein; Abs 5 bis 7, falls vorhanden, nicht.
+* § 20 Abs 1 Satz 3 (Zumutbarkeit der Beschränkung) fließt nur als Eingabe ein; § 20 hat keine weiteren Absätze als 1 bis 4.
 * § 20 Abs 2 (Anbringen einer Ausfertigung im Bereich der Baulichkeit).
 * § 22 Entschädigung: siehe `WrKHG.Entschaedigung`. § 25 Abs 1 Z 11 (Strafe, wenn die Räume nicht zur Verfügung gestellt
   werden): siehe `WrKHG.Strafen`.
@@ -80,11 +81,6 @@ def stichtag : Datum := ⟨2014, 1, 1⟩
 
 /-- Seit diesem Tag gilt die Zehnjahresfrist. -/
 def stichtagZehn : Datum := ⟨2018, 12, 1⟩
-
-/-- Wer soll untergebracht werden. -/
-inductive Zweck where
-  | betroffene
-  | einsatzkraefte
 
 /-- Darf die Behörde die Unterkunft in Anspruch nehmen? `keineAndereMoeglichkeit`: Betroffene können nicht anders untergebracht
 werden bzw. es stehen den Einsatzkräften keine geeigneten Liegenschaften der Gemeinde zur Verfügung; `geeignet`, `notwendig`
@@ -123,7 +119,8 @@ def besteht (art : Art) (beendigung : Option Datum) (tag : Datum) : Wertung :=
 @key 20000075/p20@LWI40001626/abs2 -/
 def anschlagAbnehmbar (anschlag heute : Datum) : Wertung :=
   if Datum.lt anschlag stichtag then .offen
-  else if Datum.le (anschlag.plusTage 42) heute then .ja else .nein
+  else if Datum.le (anschlag.plusTage 43) heute then .ja
+  else if Datum.le (anschlag.plusTage 42) heute then .offen else .nein
 
 /-- Welche Daten: die der Betroffenen und Angehörigen (lit a) oder andere (lit b bis d). -/
 inductive Daten where
@@ -166,8 +163,8 @@ theorem zulaessig_ohne_form (t : Datum) (a g n z : Wertung) (h : Datum.lt t stic
   unfold zulaessig
   cases a <;> cases g <;> cases n <;> cases z <;> simp [h, Wertung.und]
 
-/-- Ohne Bescheid endet die Inanspruchnahme früher als mit Bescheid: An jedem Tag, an dem sie ohne Bescheid noch besteht, besteht
-sie auch mit Bescheid (bei gleichem Ende der Einsatzmaßnahmen, Beispiel vom 1. März 2027). -/
+/-- Beispiel zum Ende der Einsatzmaßnahmen am 1. März 2027: ohne Bescheid endet die Inanspruchnahme mit diesem Tag, mit Bescheid
+sechs Monate später. -/
 theorem besteht_beispiel :
     besteht .gefahrImVerzug (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja ∧
     besteht .gefahrImVerzug (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .offen ∧
@@ -202,7 +199,9 @@ example : besteht .mitBescheid (some ⟨2027, 8, 31⟩) ⟨2028, 3, 1⟩ = .nein
 
 example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .nein := by decide +kernel
 
-example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .ja := by decide +kernel
+example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .offen := by decide +kernel
+
+example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 13⟩ = .ja := by decide +kernel
 
 -- Ereignisbeginn 1. März 2027: Empfänger von Daten der Betroffenen bis 1. März 2030 (Freitag).
 example : loeschungUeberfaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ .betroffene .empfaenger .nein = .nein := by decide +kernel

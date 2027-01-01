@@ -28,8 +28,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastrophenschutzgesetz‘ bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz: kein Treffer
-(bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
+Abfragen am 1. Jänner 2027 beim RIS bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz. Unter dem Titel des Gesetzes: kein
+Treffer. Unter der Normbezeichnung ‚KatastrophenschutzG Stmk 1999‘: eine Entscheidung eines Landesverwaltungsgerichts (Text und
+Rechtssätze) zu § 7 Abs 3, keine zu §§ 8 bis 8b; bei VwGH, VfGH und Justiz in den Rechtssätzen nichts. Das Modul stützt sich auf keine Entscheidung.
 
 ## Lesarten
 
@@ -37,12 +38,13 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastro
   `LandesNotfallplan`). Auf einen späteren Tag rückt sie nie; zwischen dem vorangehenden Werktag und einem freien Stichtag ist
   das Ergebnis `offen`, ebenso zwischen dem gleich bezifferten Tag und dem Monatsletzten, wenn die Inbetriebnahme auf einen
   Monatsletzten fällt.
+* **Absehen bei Abfalleinrichtungen (`planNoetig`)**: Die Entscheidung stützt sich auf den Sicherheitsbericht, den das Gesetz
+  für Betriebe der oberen Klasse vorsieht. Ob sie sinngemäß auch bei einer Abfalleinrichtung befreit, ist `offen`.
 
 ## Befunde
 
-* **Worauf die zwei Jahre zählen (`planRechtzeitig`)**: § 8 Abs 1 zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘. Abs 4 nennt
-  den spätesten Tag für die Informationen (drei Monate vor der Inbetriebnahme), nicht ihre Lieferung. Beide Lesarten werden
-  gerechnet; weichen sie ab, ist das Ergebnis `offen`.
+* **§ 8b Abs 4 verlangt den schriftlichen Bescheid (`planNoetig`)**: § 8 Abs 9 nennt nur den Bescheid, § 8b Abs 4 ‚mittels
+  schriftlichen Bescheides‘. Bei einem nur mündlich verkündeten Bescheid ist das Ergebnis `offen`.
 * **§ 8b wiederholt Fristen mit altem Verweis**: § 8b (seit 2006) verlangt ebenfalls sechs Wochen Auflage und eine Überprüfung
   mindestens alle drei Jahre, verweist aber auf die Richtlinie 96/82/EG, die § 20a nur noch als aufgehoben nennt. Die Zahlen
   stimmen mit § 8 überein, deshalb führt das Modell sie nicht zweimal.
@@ -54,8 +56,11 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastro
 ## Nicht modelliert
 
 * § 8 Abs 2 (Ziele), Abs 3 (Beteiligung), Abs 5 (Inhalt), Abs 8 (Anwendung im Ernstfall), Abs 10 (Verordnung).
-* § 8b Abs 1 und 5 (Beteiligung, Anhörung, Verordnung).
+* § 8b Abs 1 und 5 (Beteiligung, Anhörung, Verordnung); Abs 2 und 3 wiederholen § 8.
 * Strafe für fehlende Mitwirkung nach §§ 8 und 8a (§ 18 Abs 1 Z 1): siehe `StmkKSG.Strafen`.
+* Die Zweijahresfrist für den Plan (§ 8 Abs 1): Sie zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘, der der letzte oder der
+  tatsächliche Liefertag sein kann.
+* Die Mitteilungs- und Übermittlungspflichten bei Auflage und Absehen.
 * Der Seveso-Begriff des Betriebes (Richtlinie 2012/18/EU) und die Kategorie A sind Eingaben.
 -/
 
@@ -65,10 +70,11 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastro
 @nicht-modelliert 20000308/p8@LST40021080/abs5: Inhalt des Plans
 @nicht-modelliert 20000308/p8@LST40021080/abs8: Anwendung im Ernstfall, keine Frist
 @nicht-modelliert 20000308/p8@LST40021080/abs10: Verordnungsermächtigung
-@nicht-modelliert 20000308/p8b@LST40004943: Beteiligung und Anhörung; Auflage und Überprüfung stimmen mit § 8 überein
+@nicht-modelliert 20000308/p8b@LST40004943/abs1-3: Beteiligung und Anhörung; Auflage und Überprüfung stimmen mit § 8 überein
+@nicht-modelliert 20000308/p8b@LST40004943/abs5: Verordnungsermächtigung
 -/
 
--- Modultabelle: §§ 8, 8a Steiermärkisches Katastrophenschutzgesetz | `planNoetig`, `planRechtzeitig`, `nachbarInformieren`
+-- Modultabelle: §§ 8, 8a Steiermärkisches Katastrophenschutzgesetz | `planNoetig`, `nachbarInformieren`
 
 namespace AustrianLawLean.StmkKSG.Notfallplaene
 
@@ -81,13 +87,17 @@ def stichtag : Datum := ⟨2017, 7, 7⟩
 
 /-- Muss die Bezirksverwaltungsbehörde einen externen Notfallplan erstellen? `abfallA` zählt nur, wenn § 8 nicht anzuwenden ist
 (§ 8a Abs 1). Für die Abfalleinrichtung gilt § 8 sinngemäß (§ 8a Abs 2); eine Entscheidung nach Abs 9 stützt sich auf den
-Sicherheitsbericht, den es dort nicht ebenso gibt: `offen`.
+Sicherheitsbericht, den es dort nicht ebenso gibt: `offen`. `schriftlich`: Der Bescheid ist schriftlich ergangen (§ 8b Abs 4).
 
 @key 20000308/p8@LST40021080/abs1
 @key 20000308/p8@LST40021080/abs9
-@key 20000308/p8a@LST40021081 -/
-def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
-  if obereKlasse then LandesNotfallplan.planNoetig absehen
+@key 20000308/p8a@LST40021081
+@key 20000308/p8b@LST40004943/abs4 -/
+def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) (schriftlich : Bool) : Wertung :=
+  if obereKlasse then
+    match absehen with
+    | .entschieden true b => if schriftlich then LandesNotfallplan.planNoetig (.entschieden true b) else .offen
+    | a => LandesNotfallplan.planNoetig a
   else if abfallA then
     match absehen with
     | .keines => .ja
@@ -95,11 +105,8 @@ def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
     | .entschieden true _ => .offen
   else .nein
 
-/-- § 8 Abs 1: Ist der Plan zwei Jahre nach dem Zeitpunkt des Abs 4 rechtzeitig? -/
-def planRechtzeitig (inbetriebnahme geliefert erstellt : Datum) : Wertung :=
-  LandesNotfallplan.planRechtzeitigNachZeitpunkt stichtag inbetriebnahme geliefert erstellt
-
-/-- § 8 Abs 4: Sind die Informationen drei Monate vor der Inbetriebnahme oder Änderung geliefert?
+/-- § 8 Abs 4: Sind die Informationen drei Monate vor der Inbetriebnahme oder vor einer Änderung, die das Verzeichnis
+gefährlicher Stoffe ändert, geliefert?
 
 @key 20000308/p8@LST40021080/abs4 -/
 def informationenRechtzeitig (inbetriebnahme geliefert : Datum) : Wertung :=
@@ -128,22 +135,20 @@ def nachbarInformieren (absehen : Absehen) (naheGrenze : Wertung) : Wertung :=
 /-! ## Sätze und Beispiele -/
 
 /-- Ohne Bescheid bleibt der Plan nötig, auch wenn die Behörde anders entschieden hat. -/
-theorem planNoetig_ohne_bescheid (b : Wertung) : planNoetig true false (.entschieden false b) = .ja := by
+theorem planNoetig_ohne_bescheid (b : Wertung) (s : Bool) : planNoetig true false (.entschieden false b) s = .ja := by
   simp [planNoetig, LandesNotfallplan.planNoetig]
 
-example : planNoetig true false (.entschieden false .ja) = .ja := planNoetig_ohne_bescheid .ja
+example : planNoetig true false (.entschieden false .ja) true = .ja := planNoetig_ohne_bescheid .ja true
 
-example : planNoetig true false (.entschieden true .ja) = .nein := by decide
+example : planNoetig true false (.entschieden true .ja) true = .nein := by decide
 
-example : planNoetig false true .keines = .ja := by decide
+example : planNoetig true false (.entschieden true .ja) false = .offen := by decide
 
-example : planNoetig false true (.entschieden true .ja) = .offen := by decide
+example : planNoetig false true .keines true = .ja := by decide
 
-example : planNoetig false false .keines = .nein := by decide
+example : planNoetig false true (.entschieden true .ja) true = .offen := by decide
 
-example : planRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ ⟨2029, 3, 15⟩ = .ja := by decide +kernel
-
-example : planRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 1, 15⟩ ⟨2029, 6, 1⟩ = .nein := by decide +kernel
+example : planNoetig false false .keines true = .nein := by decide
 
 -- Der letzte Tag wird zurückgerechnet.
 example : LandesNotfallplan.informationenLetzterTag ⟨2027, 5, 31⟩ = DatumZurueck.monateZurueck ⟨2027, 5, 31⟩ 3 := rfl

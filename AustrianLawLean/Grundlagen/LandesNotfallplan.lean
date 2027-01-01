@@ -25,7 +25,7 @@ Keine Rechtsauskunft. Siehe README.
 * **Alle drei Jahre (`ueberpruefungInFrist`)**: Höchstabstand seit der letzten Überprüfung; `ja` heißt nur, dass dieser Abstand
   eingehalten ist. Eine wesentliche Änderung des Betriebes verpflichtet unabhängig davon (`ueberpruefungFaellig`).
 -/
--- Modultabelle: Gemeinsame Fristen der externen Notfallpläne (Wien, Steiermark, Niederösterreich) | `planRechtzeitig_monoton_beispiel`, `auflageReicht_grenze`
+-- Modultabelle: Gemeinsame Fristen der externen Notfallpläne (Wien, Steiermark, Niederösterreich) | `planRechtzeitig_grenze_beispiel`, `auflageReicht_grenze`
 
 namespace AustrianLawLean.Grundlagen.LandesNotfallplan
 
@@ -53,21 +53,13 @@ def informationenLetzterTagSpaet (inbetriebnahme : Datum) : Datum :=
 
 /-- Sind die Informationen „spätestens drei Monate vor der Inbetriebnahme“ am Tag `geliefert` rechtzeitig? `ja` bis zum
 vorangehenden Werktag des frühesten Stichtags, `nein` nach dem spätesten Stichtag (eine zurückgerechnete Frist rückt nie
-auf einen späteren Tag), sonst `offen`. Vor `ab` `offen`. -/
+auf einen späteren Tag), sonst `offen`. Vor `ab`, auch wenn der Stichtag selbst vor `ab` liegt, `offen`. -/
 def informationenRechtzeitig (ab inbetriebnahme geliefert : Datum) : Wertung :=
-  if Datum.lt geliefert ab then .offen
+  if Datum.lt geliefert ab || Datum.lt (informationenLetzterTag inbetriebnahme) ab then .offen
   else
     let frueh := vorangehenderTagAvg (argKalender .offen) (informationenLetzterTag inbetriebnahme).toTag
     let spaet := (informationenLetzterTagSpaet inbetriebnahme).toTag
     if geliefert.toTag ≤ frueh then .ja else if spaet < geliefert.toTag then .nein else .offen
-
-/-- Plan spätestens zwei Jahre „nach dem im Abs. 4 genannten Zeitpunkt“: Lesart A zählt ab dem letzten Tag für die
-Informationen (drei Monate vor der Inbetriebnahme), Lesart B ab der tatsächlichen Lieferung. Stimmen beide überein, gilt die
-Antwort, sonst `offen`. -/
-def planRechtzeitigNachZeitpunkt (ab inbetriebnahme geliefert erstellt : Datum) : Wertung :=
-  let a := planRechtzeitig ab (informationenLetzterTag inbetriebnahme) erstellt
-  let b := planRechtzeitig ab geliefert erstellt
-  if a == b then a else .offen
 
 /-- Liegt der Entwurf mindestens sechs Wochen auf? `erster` und `letzter` sind die Tage der Auflage. Vor `ab` oder bei
 verkehrter Reihenfolge `offen`. -/
@@ -76,9 +68,12 @@ def auflageReicht (ab erster letzter : Datum) : Wertung :=
   else if Datum.le (erster.plusTage 41) letzter then .ja else .nein
 
 /-- Liegt `heute` noch im Höchstabstand von drei Jahren seit der Überprüfung `letzte`? Vor `ab` oder bei `heute` vor `letzte`
-`offen`. -/
+`offen`. Lag die letzte Überprüfung vor `ab`, ist das Ergebnis `nein`, sobald seit `ab` mehr als drei Jahre ohne
+Überprüfung vergangen sind, sonst `offen`. -/
 def ueberpruefungInFrist (ab letzte heute : Datum) : Wertung :=
-  if Datum.lt letzte ab || Datum.lt heute letzte then .offen
+  if Datum.lt heute letzte then .offen
+  else if Datum.lt letzte ab then
+    if GrundverkehrFrist.behoerdenfrist ab (ab.plusJahre 3) heute == .nein then .nein else .offen
   else GrundverkehrFrist.behoerdenfrist letzte (letzte.plusJahre 3) heute
 
 /-- Ist eine Überprüfung jetzt geboten? Bei einer wesentlichen Änderung des Betriebes seit der letzten Überprüfung oder nach
@@ -106,7 +101,7 @@ def planNoetig : Absehen → Wertung
 
 /-- Beispiel mit Freitag als letztem Tag: Der Plan ist am 1. März 2030 rechtzeitig, am Samstag und am Montag `offen`, am
 Dienstag nicht mehr. -/
-theorem planRechtzeitig_monoton_beispiel :
+theorem planRechtzeitig_grenze_beispiel :
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 1⟩ ⟨2030, 3, 1⟩ = .ja ∧
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .ja ∧
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 4⟩ = .offen ∧
@@ -126,6 +121,9 @@ theorem vorFassung_offen :
     ueberpruefungInFrist ⟨2017, 7, 7⟩ ⟨2017, 7, 6⟩ ⟨2018, 1, 1⟩ = .offen ∧
     informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2018, 1, 1⟩ ⟨2017, 7, 6⟩ = .offen := by
   decide +kernel
+
+-- Stichtag 1. Juli 2017, vor der Fassung: keine Antwort, obwohl erst nach ihm geliefert wurde.
+example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2017, 10, 1⟩ ⟨2017, 7, 7⟩ = .offen := by decide +kernel
 
 -- Inbetriebnahme Dienstag 15. Juni 2027: Stichtag Montag 15. März 2027.
 example : informationenLetzterTag ⟨2027, 6, 15⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
@@ -150,14 +148,8 @@ example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3
 
 example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3, 14⟩ = .nein := by decide +kernel
 
--- Beide Lesarten: Lieferung genau am Stichtag (dann gleich), Lieferung früher (dann offen zwischen beiden Enden).
-example : planRechtzeitigNachZeitpunkt ⟨2017, 7, 7⟩ ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ ⟨2029, 3, 15⟩ = .ja := by decide +kernel
-
-example : planRechtzeitigNachZeitpunkt ⟨2017, 7, 7⟩ ⟨2027, 6, 15⟩ ⟨2027, 1, 15⟩ ⟨2029, 2, 15⟩ = .offen := by decide +kernel
-
-example : planRechtzeitigNachZeitpunkt ⟨2017, 7, 7⟩ ⟨2027, 6, 15⟩ ⟨2027, 1, 15⟩ ⟨2029, 6, 1⟩ = .nein := by decide +kernel
-
-example : planRechtzeitigNachZeitpunkt ⟨2017, 7, 7⟩ ⟨2027, 6, 15⟩ ⟨2027, 1, 15⟩ ⟨2029, 1, 10⟩ = .ja := by decide +kernel
+-- Letzte Überprüfung vor der Fassung: 2027 ist sie jedenfalls überfällig.
+example : ueberpruefungFaellig ⟨2016, 9, 2⟩ ⟨2016, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja := by decide +kernel
 
 -- Überprüfung: drei Jahre nach dem 1. März 2027 ist der 1. März 2030 (Freitag).
 example : ueberpruefungInFrist ⟨2017, 7, 7⟩ ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ = .ja := by decide +kernel
