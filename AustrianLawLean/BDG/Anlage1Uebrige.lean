@@ -33,13 +33,6 @@ Nicht abgefragt.
 
 ## Spannungen
 
-### Die Anlage verweist auf die aufgehobene Z 1.13
-* **Art:** Wortlaut
-* **Wortlaut:** Z 30.3 lit b und Z 31.1 verlangen „die Erfüllung der Ernennungserfordernisse der Z 1.13“ (bei Z 31.1 als
-  Alternative zu Z 1.12); Z 1.13 ist durch BGBl. I Nr. 65/2015 aufgehoben.
-* **Rechtsprechung:** keine abgefragt.
-* **Modell:** Der Weg über Z 1.13 ist offen.
-
 ### Z 39, 40 und 46.2 verweisen auf das MTD-Gesetz von 1992
 * **Art:** Wortlaut
 * **Wortlaut:** Berufsberechtigung und Sonderausbildung „nach dem MTD-Gesetz“.
@@ -83,14 +76,15 @@ open AustrianLawLean.BDG.Anlage1Verwaltung (hochschule matura lehrberuf a1 a2Mit
 
 /-! ## Post und Fernmelde (Z 30 bis 38) -/
 
-/-- Z 30.3: PT 1 und PF 1. Der Weg über die aufgehobene Z 1.13 ist offen. -/
+/-- Z 30.3: PT 1 und PF 1. Die aufgehobene Z 1.13 gilt nach § 284 Abs 85 letzter Satz für Absolventen des
+    Aufstiegskurses weiter; ihren Inhalt liest das Modell nicht, mit Aufstiegskurs ist der Weg offen, ohne ausgeschlossen. -/
 def pt1 : Sonder → Option Erfordernis
-  | .allgemein => some (zusaetzlich (hochschule ++ [[.offen]] ++ [[.zeit .pt2oder3 96]]) (weg [.grundausbildung .i]))
+  | .allgemein => some (zusaetzlich (hochschule ++ [[.m .aufstiegskurs, .offen]] ++ [[.zeit .pt2oder3 96]]) (weg [.grundausbildung .i]))
   | _ => none
 
 /-- Z 31.1 (Hochschulbildung) und 31.4 mit 31.6 (gehobene Verwendung: Matura oder acht Jahre und Grundausbildung II). -/
 def pt2 : Sonder → Option Erfordernis
-  | .allgemein => some (hochschule ++ [[.offen]])
+  | .allgemein => some (hochschule ++ [[.m .aufstiegskurs, .offen]])
   | .pt2Gehoben => some (matura ++ [[.zeit .pt3oder4Post 96, .m (.grundausbildung .ii)]])
   | _ => none
 
@@ -158,8 +152,8 @@ theorem bdg_anlage_pt_beispiele :
     let i : Merkmal := .grundausbildung .i
     let ii : Merkmal := .grundausbildung .ii
     pruefe (pt1 .allgemein) (p [.hochschulbildung, i] []) = .ja ∧ pruefe (pt1 .allgemein) (p [.hochschulbildung] []) = .nein ∧
-    pruefe (pt1 .allgemein) (p [i] []) = .offen ∧ pruefe (pt1 .allgemein) (p [i] [(.pt2oder3, 96)]) = .ja ∧
-    pruefe (pt1 .allgemein) (p [i] [(.pt2oder3, 95)]) = .offen ∧ pruefe (pt2 .allgemein) (p [] []) = .offen ∧
+    pruefe (pt1 .allgemein) (p [i] []) = .nein ∧ pruefe (pt1 .allgemein) (p [.aufstiegskurs, i] []) = .offen ∧ pruefe (pt1 .allgemein) (p [i] [(.pt2oder3, 96)]) = .ja ∧
+    pruefe (pt1 .allgemein) (p [i] [(.pt2oder3, 95)]) = .nein ∧ pruefe (pt2 .allgemein) (p [] []) = .nein ∧ pruefe (pt2 .allgemein) (p [.aufstiegskurs] []) = .offen ∧
     pruefe (pt2 .pt2Gehoben) (p [.matura] []) = .ja ∧ pruefe (pt2 .pt2Gehoben) (p [ii] [(.pt3oder4Post, 95)]) = .nein ∧
     pruefe (pt2 .pt2Gehoben) (p [ii] [(.pt3oder4Post, 96)]) = .ja ∧
     pruefe (pt3 .allgemein) (p [ii] [(.pt4, 60)]) = .ja ∧ pruefe (pt3 .allgemein) (p [ii] [(.pt4, 59)]) = .nein ∧

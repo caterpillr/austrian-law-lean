@@ -119,6 +119,7 @@ inductive GA
 
 /-- Nachweise, die eine Person hat (Angaben des Aufrufers; was nicht angegeben ist, fehlt). -/
 inductive Merkmal
+  | aufstiegskurs
   | hochschulbildung | bachelor | diplomatischeAkademie | apothekerpruefung | apothekenleitung | aerzteberechtigung
   | rechtsanwaltspruefung | seelsorgeErmaechtigung | rechtsstudium
   /-- Reife- und Diplomprüfung, Reifeprüfung, Berufsreifeprüfung, Diplom einer Akademie für Sozialarbeit oder ein

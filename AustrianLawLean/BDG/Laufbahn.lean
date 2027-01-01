@@ -57,7 +57,7 @@ ausgewiesen (dazwischen offen). Das 60. Lebensjahr gilt am 60. Geburtstag als vo
 
 ## Nicht modelliert
 
-@nicht-modelliert p12/abs1: die Definitivstellungserfordernisse stehen in der Anlage 1 (Paket 8)
+@nicht-modelliert p12/abs1: die Definitivstellungserfordernisse stehen in der Anlage 1 (`AustrianLawLean.BDG.Anlage1Uebrige`, `definitivTabelle`); hier sind sie Eingabe
 @nicht-modelliert p12/abs4: die Anrechnung im Fall des Ausschlusses steht im Ermessen der Dienstbehörde; das Modell sagt nichts über ihr Ausmaß
 @nicht-modelliert p12/abs5/satz1: die Anmerkung des RIS zur Aufhebung des Abs 6 hat keinen Normtext
 @nicht-modelliert p16/abs1/satz2: dass kein Ansuchen nötig ist, ändert keine Funktion; das Modell fragt nicht danach

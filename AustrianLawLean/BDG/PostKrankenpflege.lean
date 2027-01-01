@@ -45,7 +45,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §N" --gericht Vwgh --text` für §§ 229
 
 ## Nicht modelliert
 
-* Die Verordnung nach § 229 Abs 3 (Zuordnung der Organisationseinheiten, nicht gelesen) und die Anlage 1.
+* Die Verordnung nach § 229 Abs 3 (Zuordnung der Organisationseinheiten, nicht gelesen) und die Anlage 1
+  (`AustrianLawLean.BDG.Anlage1Uebrige`).
 * Die Zulassung zu den Berufen nach GuKG, MTD-Gesetz und Hebammengesetz (Eingabe).
 
 Mutationsprüfung (`tools/mutiere.py`): 210 gültige Mutanten, alle getötet.

@@ -118,7 +118,8 @@ Das ist eine Lesart ohne Rechtsprechungsfund.
 
 ## Nicht modelliert
 
-* Besondere Ernennungserfordernisse und Definitivstellungserfordernisse der Anlage 1 (§§ 4 Abs 2, 12), der
+* Besondere Ernennungserfordernisse und Definitivstellungserfordernisse der Anlage 1 (§§ 4 Abs 2, 12; dafür
+  `AustrianLawLean.BDG.Anlage1Schema` und folgende), der
   Inhalt von § 42a, die Auswahl unter mehreren Bewerbern (§ 4 Abs 3) und die Ausschreibung.
 * Ob die persönliche und fachliche Eignung vorliegt (Wertung, Parameter `eignung`) und was „gleichwertige“
   Verwendung (§ 10 Abs 3 Z 1) ist.
@@ -129,7 +130,7 @@ Das ist eine Lesart ohne Rechtsprechungsfund.
   nicht gehemmt ist.
 
 @nicht-modelliert p4/abs1a/satz2: wie weit geringere Deutschkenntnisse genügen, richtet sich nach der Verwendung; es geht in die Eingabe Eignung ein
-@nicht-modelliert p4/abs2: die besonderen Erfordernisse stehen im Besonderen Teil und in der Anlage 1 (Paket 8); ohne sie ist die Liste kein vollständiger Befund zur Ernennbarkeit
+@nicht-modelliert p4/abs2: die besonderen Erfordernisse stehen im Besonderen Teil und in der Anlage 1 (Module `AustrianLawLean.BDG.Anlage1Schema` und folgende); ohne sie ist die Liste kein vollständiger Befund zur Ernennbarkeit
 @nicht-modelliert p4/abs3: wer unter mehreren geeigneten Bewerbern am besten geeignet ist, entscheidet die Dienstbehörde; das Modell sagt nichts über die Auswahl
 @nicht-modelliert p10/abs2/satz1: Form der Kündigung (Bescheid); ob ohne Bescheid eine wirksame Kündigung vorliegt, prüft das Modell nicht
 @nicht-modelliert p11/abs1/s1: die Feststellung mit Bescheid ist Verfahren; das Modell sagt nichts über den Zeitpunkt des Bescheides

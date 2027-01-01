@@ -29,8 +29,8 @@ Nicht abgefragt.
 ## Spannungen
 
 **Wortlautfragen**
-* Z 8.18 lit a verweist auf „Z 1.12 oder 1.13“, Z 1.13 ist aber aufgehoben (BGBl. I Nr. 65/2015); das Modell rechnet nur
-  Z 1.12 (samt Z 1.12a).
+* Z 8.18 lit a verweist auf „Z 1.12 oder 1.13“. Z 1.13 ist aufgehoben (BGBl. I Nr. 65/2015), gilt aber nach § 284 Abs 85
+  letzter Satz für Absolventen des Aufstiegskurses weiter; mit Aufstiegskurs ist dieser Weg im Modell offen.
 * Z 13.13 Abs 1 verbindet lit a bis d mit „und“, obwohl lit a auch die Matura genügen lässt und lit b die
   Unteroffiziersausbildung verlangt. Liegt lit b nicht vor und alles andere schon, ist das Ergebnis offen.
 * Z 8.17 verlangt für die Funktionsgruppe 12 „neben der Erfüllung der Voraussetzungen nach Z 8.16“ das Führungskräftetraining
@@ -72,7 +72,8 @@ def e1 : Sonder → Option Erfordernis
   | .allgemein => some (zusaetzlich (weg [.grundausbildung .e2a, .grundausbildung .e1]) zulassungE1)
   | .funktionsgruppe12 => some (zusaetzlich (zusaetzlich (weg [.grundausbildung .e2a, .grundausbildung .e1]) zulassungE1)
       (weg [.fuehrungskraefteTraining]))
-  | .allgemeinerVerwaltungsdienst => some (zusaetzlich (zusaetzlich hochschule (weg [.grundausbildung .a1, .grundausbildung .exekutiv]))
+  | .allgemeinerVerwaltungsdienst => some (zusaetzlich (zusaetzlich (hochschule ++ [[.m .aufstiegskurs, .offen]])
+      (weg [.grundausbildung .a1, .grundausbildung .exekutiv]))
       [[.zeit .aussendienst 24], [.zeit .einsatzFuehrung 96]])
   | _ => none
 
