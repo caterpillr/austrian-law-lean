@@ -12,8 +12,9 @@ Fassung: § 4 (`LNO40002057`) und § 10 (`LNO40002064`).
 ## Geltungsbereich
 
 Das Gesetz gilt nach § 1 für die Mitglieder der Gemeinderäte und die Ortsvorsteher. Für Bürgermeister regelt Abschnitt VI
-(§§ 21 bis 25) die Zeit nach dem 30. Juni 1998: Wer erstmals danach betraut wird oder die Option nach § 23 nicht erklärt,
-fällt unter das NÖ Landes- und Gemeindebezügegesetz 1997 (§ 25 Abs 1). Für Bürgermeister mit zehn Amtsjahren und für
+(§§ 21 bis 25) die Zeit nach dem 30. Juni 1998: Wer erstmals danach betraut wird, oder an diesem Tag mit weniger als zehn
+Jahren im Amt war und die Option nach § 23 nicht erklärt, fällt unter das NÖ Landes- und Gemeindebezügegesetz 1997
+(§ 25 Abs 1). Für Bürgermeister mit zehn Amtsjahren und für
 Optierende bleiben Pensionsbeitrag und Pension auch danach an den Bezügen zu messen, auf die sie „nach diesem Gesetz“ Anspruch
 hätten (§ 22 Abs 4, § 24 Abs 1). § 4 ist für diese Altfälle daher nicht bloß historisch. Ob die Regeln für die anderen
 Mandatare (§§ 5 bis 8a) nach 1998 noch gelten, ergibt sich aus diesem Gesetzestext nicht und ist hier nicht festgestellt.
@@ -27,7 +28,7 @@ ein Monat verhindert ist.“
 
 ## Annahmen
 
-* **Einheiten:** Prozentsätze in ganzen Prozent (`prozent`), die Stufen nach § 4 Abs 2 in ganzen Prozent des Bezugsgehaltes
+* **Einheiten:** Prozentsätze in ganzen Prozent (`prozent`; Zwischenwerte wie 37,5 sind nicht darstellbar), die Stufen nach § 4 Abs 2 in ganzen Prozent des Bezugsgehaltes
   (Gehaltsstufe 7 der Dienstklasse VII der DPL 1972, Markierung „Schlussteil“ im Textabzug). Geld in Cent; das Bezugsgehalt und
   der Amtsbezug sind Eingaben.
 * **Gemeinde ohne eigenes Statut (§ 1):** Die Funktionen gelten für die Gemeinden ohne eigenes Statut. Für Städte mit eigenem
@@ -50,7 +51,7 @@ sind nicht modelliert; die Funktionen rechnen den Text, den der Gesamttext zum 1
 ## Befunde
 
 * Festsetzung: Ein Gemeinderat, der den Amtsbezug innerhalb der Stufe nach § 4 Abs 2 festsetzt, bleibt im Rahmen
-  (`festsetzbar`, ausgewiesen: der Satz entfaltet die Definition). Eine Höhe über 125 v.H. ist in keiner Stufe zulässig
+  (`festsetzbar`; so ist die Funktion definiert, kein eigener Satz). Eine Höhe über 125 v.H. ist in keiner Stufe zulässig
   (`festsetzbar_ueber_125`).
 * Sonderzahlung: Ohne Rundung ist sie nur bei einem Amtsbezug mit gerader Centzahl bestimmt (`sonderzahlung_gerade`,
   `sonderzahlung_ungerade`). Das ist ein Befund über die Rechenregel, nicht über die Höhe.

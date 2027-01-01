@@ -33,6 +33,9 @@ Bürgermeister nach dem 30. Juni 1974 aus dem Amt ausgeschieden ist.“
   Anfall an. Ob für sehr alte Fälle eine frühere Fassung ein anderes Alter kannte, ist nicht festgestellt.
 * **§ 27 neben § 22 Abs 3 (Lesart):** § 22 Abs 3 Z 2 nennt Abschnitt VII nicht. § 27 ändert aber selbst § 12 Abs 1 für Anfälle
   ab 2005, die nur Altfälle und Optierende treffen können, und wird deshalb auf sie angewendet.
+* **§ 27 Abs 2:** Er erklärt Abs 8 der 21. Übergangsbestimmungen zur GBDO-Novelle 2001 für sinngemäß anwendbar. Dessen Text
+  steht nicht in diesem Gesetz und ist nicht gelesen; Ausnahmen daraus vom Mindestalter sind nicht berücksichtigt.
+* **Städte mit eigenem Statut:** §§ 14c, 16 Abs 2 und 27 gelten nach §§ 1 und 28 Abs 2 auch für sie sinngemäß.
 * **Bruchteile (§ 12 Abs 1 Schlussteil):** Für § 12 Abs 1 und für § 11 Abs 1 (über dessen Verweis auf § 12 Abs 1 letzter Satz)
   gilt die Rundung ‚ab sechs Monaten volles Jahr‘ wörtlich. Für die Steigerung in § 13 Abs 3 („für jedes weitere Jahr“)
   wendet `pensionsProzent` dieselbe Zählung an; das ist eine **Lesart**. Die Zählung nach vollen Jahren steht als
@@ -48,13 +51,13 @@ Bürgermeister nach dem 30. Juni 1974 aus dem Amt ausgeschieden ist.“
 
 * Die Schwelle der zehn Amtsjahre liegt bei 114 Monaten: 9 Jahre und 6 Monate zählen als zehn (`amtsjahre_zehn_genau_ab_114`).
 * Für Anfälle bis Juni 2005 tritt der 720. Lebensmonat an die Stelle des 738., danach steigt die Grenze in Schritten bis zum
-  736. (April bis Juni 2007) und gilt ab Juli 2007 mit 738 (`mindestAlter_monoton`).
+  736. (April bis Juni 2007) und gilt ab Juli 2007 mit 738 (Beispiele; die Grenze sinkt nie: `mindestAlter_monoton`).
 * Wer bis zum 30. Juni 1974 ausgeschieden ist, hat nach § 19 keinen Anspruch (`beginnNachAlter_vor_1974`).
 * Die Pension ist nie höher als 80 v.H. der Bemessungsgrundlage (`pension_hoechstens_80`).
 * Beispiel: Nach 126 Monaten Amtszeit ergeben die Rundung und die Lesart 53 v.H., die Zählung nach vollen Jahren 50 v.H.
 * Die Waisenpension beträgt 24 v.H. für eine Halbwaise und 36 v.H. für eine Vollwaise der Bürgermeisterpension.
-* Unter der Höchstbeitragsgrundlage kommt kein Zuschlag dazu, bis zum Zweifachen 11,7 Prozentpunkte, darüber 20 und 25 v.H.
-  (`beitragLeistung_unter_hbg`).
+* Beim Beitrag auf laufende Leistungen gilt bis zur Höchstbeitragsgrundlage der Grundsatz (`beitragLeistung_unter_hbg`),
+  darüber bis zum Zweifachen der um 11,7 Punkte erhöhte Satz, dann 20 v.H. und ab dem Dreifachen 25 v.H. (Beispiele).
 
 ## Geltungsbeginn
 
@@ -80,6 +83,7 @@ nennt (30. Juni 1974, 30. Juni 1998, Anfallsmonate bis Juni 2007), sind Eingaben
   (Auszahlungsweise).
 * § 13 Abs 3 Satz 2 (Kürzung um 1/320 je Monat bei Ausscheiden wegen Unfähigkeit, höchstens 72/320).
 * § 14, § 14a (Höhe der Hinterbliebenen- und Witwenpension, Verweise auf die GBDO); § 15 (Ruhen und Erlöschen).
+* § 16 Abs 2 für die Sonderzahlungen.
 * § 16 Abs 1, § 17 Abs 1 Satz 2 (Beitrag aus der Entschädigung der Vertretungsperson), § 17a, § 18, § 20 Abs 1 bis 4, § 26, § 26a,
   § 27 Abs 2, § 28 (Städte mit eigenem Statut), § 29.
 -/
@@ -104,7 +108,7 @@ example : amtsjahre 113 = 9 ∧ amtsjahre 114 = 10 ∧ amtsjahre 119 = 10 ∧ am
   decide
 
 /-- Mindestalter in Lebensmonaten für einen Anfall im Monat `monat` des Jahres `jahr` (§ 27 Abs 1 an der Stelle der 738 in
-    § 12 Abs 1 Z 1 und 2). Die Tabelle ist in Jahren und Vierteljahren, die Zeile „bis einschließlich Juni 2005“ erfasst
+    § 12 Abs 1 Z 1 und 2, ohne eine Ausnahme nach § 27 Abs 2). Die Tabelle ist in Jahren und Vierteljahren, die Zeile „bis einschließlich Juni 2005“ erfasst
     jeden früheren Anfall (Lesart, siehe Kopf). -/
 def mindestAlter (jahr monat : Nat) : Nat :=
   if jahr < 2005 ∨ (jahr = 2005 ∧ monat ≤ 6) then 720
@@ -172,7 +176,8 @@ example : beginnNachAlter ⟨1974, 7, 1⟩ 900 = .monatNachAusscheiden ∧
   decide
 
 /-- Prozentsatz der Bürgermeisterpension (§ 13 Abs 3 Satz 1): 50 v.H. nach zehn Jahren, je weiterem Jahr 3 v.H., höchstens
-    80 v.H. `none` unter zehn Jahren. Die Zählung der weiteren Jahre ist eine Lesart (Kopf). -/
+    80 v.H. `none` unter zehn Jahren. Die Zählung der weiteren Jahre ist eine Lesart (Kopf). Nicht für Optierende: für sie
+    gilt § 24 Abs 3 (`Option.optionsTausendstelProzent`). -/
 def pensionsProzent (monate : Nat) : Option Nat :=
   if amtsjahre monate < 10 then none else some (min 80 (50 + 3 * (amtsjahre monate - 10)))
 
@@ -233,14 +238,15 @@ def beitrag (amtsbezugUndSonderzahlungenCent : Nat) : Geld :=
 example : beitrag 1000000 = .cent 117500 ∧ beitrag 1000001 = .rundungOffen := by
   decide
 
-/-- Zähler des Beitrags auf eine wiederkehrende Leistung (§ 16 Abs 2), in Tausendstel-Cent: bis zur Höchstbeitragsgrundlage
+/-- Zähler des Beitrags auf eine monatliche wiederkehrende Leistung (§ 16 Abs 2; die Sonderzahlungen folgen den Teilen der
+    Monatsleistung und sind nicht gerechnet), in Tausendstel-Cent: bis zur Höchstbeitragsgrundlage
     `hbg` der Grundsatz, darüber bis zum Zweifachen der Grundsatz zuzüglich 11,7 Prozentpunkte, bis zum Dreifachen 20 v.H.,
     darüber 25 v.H. `grundsatz` in Zehntelprozent. -/
 def beitragLeistungZaehler (grundsatz hbg leistung : Nat) : Nat :=
   min leistung hbg * grundsatz + (min leistung (2 * hbg) - hbg) * (grundsatz + 117) +
     (min leistung (3 * hbg) - 2 * hbg) * 200 + (leistung - 3 * hbg) * 250
 
-/-- Beitrag in Cent auf eine wiederkehrende Leistung nach Abschnitt III (§ 16 Abs 2), `rundungOffen`, wenn er nicht aufgeht. -/
+/-- Beitrag in Cent auf eine monatliche Leistung nach Abschnitt III (§ 16 Abs 2), `rundungOffen`, wenn er nicht aufgeht. -/
 def beitragLeistung (grundsatz hbg leistung : Nat) : Geld :=
   if beitragLeistungZaehler grundsatz hbg leistung % 1000 = 0 then .cent (beitragLeistungZaehler grundsatz hbg leistung / 1000)
   else .rundungOffen

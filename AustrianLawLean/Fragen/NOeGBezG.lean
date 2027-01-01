@@ -33,16 +33,16 @@ theorem frage_noe_gbezg_pension :
     erklärt, dass für Sie weiter das alte Gesetz gelten soll. Bleiben Sie darin, und kommt es auf die Jahre nach 1998 bei der
     Höhe der Pension an?
     **Antwort:** Ja, Sie bleiben darin und brauchen insgesamt zehn Amtsjahre. Für die Höhe zählen nur die Monate bis Juni 1998:
-    Aus 60 Monaten ergeben sich 24,96 Prozent des letzten Amtsbezugs (§§ 23, 24 NÖ Gemeinde-Bezügegesetz). -/
+    Aus genau 60 Monaten ergeben sich 24,96 Prozent des letzten Amtsbezugs (§§ 23, 24 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_option :
     stellung false true 60 (some ⟨1998, 12, 1⟩) = some .optiert ∧
-      beginn .optiert 60 113 ⟨2008, 1, 31⟩ 738 = some .keiner ∧ optionsPromille 60 = 24960 := by
+      beginn .optiert 60 113 ⟨2008, 1, 31⟩ 738 = some .keiner ∧ optionsTausendstelProzent 60 = 24960 := by
   decide
 
-/-- **Frage:** Sie waren am 30. Juni 1998 weniger als zehn Jahre Bürgermeister in Niederösterreich und haben nichts erklärt.
-    Gilt für Sie noch das alte NÖ Gemeinde-Bezügegesetz?
+/-- **Frage:** Sie waren am 30. Juni 1998 Bürgermeister in Niederösterreich, noch keine zehn Jahre, und haben nichts erklärt.
+    Gilt für die Zeit danach noch das alte NÖ Gemeinde-Bezügegesetz?
     **Antwort:** Nein. An seine Stelle tritt das NÖ Landes- und Gemeindebezügegesetz 1997, ebenso für alle, die erst nach dem
-    30. Juni 1998 erstmals Bürgermeister wurden (§ 25 Abs 1 NÖ Gemeinde-Bezügegesetz). -/
+    30. Juni 1998 erstmals Bürgermeister wurden (§§ 21, 25 Abs 1 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_neues_recht :
     stellung false true 60 none = some .gesetz1997 ∧ stellung true false 0 none = some .gesetz1997 := by
   decide
@@ -50,7 +50,7 @@ theorem frage_noe_gbezg_neues_recht :
 /-- **Frage:** Sie sind nach fünf Amtsjahren als Bürgermeister in Niederösterreich vor dem 1. Juli 1998 und nach dem 30. Juni
     1974 ausgeschieden und hatten keinen Pensionsanspruch. Steht Ihnen eine Abfindung zu?
     **Antwort:** Ja, das Vierfache des monatlichen Amtsbezugs, dazu ein Anteil der Sonderzahlungen; ein Rest ab sechs Monaten
-    zählt als ganzes Jahr (§§ 11 Abs 1, 19 NÖ Gemeinde-Bezügegesetz). -/
+    zählt als ganzes Jahr. Das folgt dem heutigen Wortlaut (§§ 11 Abs 1, 19 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_abfindung :
     abfindung ⟨1997, 3, 31⟩ 60 = some 4 ∧ abfindung ⟨1997, 3, 31⟩ 54 = some 4 ∧ abfindung ⟨1997, 3, 31⟩ 53 = none := by
   decide
@@ -60,7 +60,7 @@ theorem frage_noe_gbezg_abfindung :
     **Antwort:** Nein. Wer vor dem 9. März 1991 gestorben ist, hinterlässt keine Hinterbliebenenpension (§ 20 Abs 5 NÖ
     Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_hinterbliebene :
-    hinterbliebeneNachTod ⟨1990, 5, 1⟩ .altfall true = .nein := by
+    hinterbliebeneNachTod ⟨1985, 5, 1⟩ ⟨1990, 5, 1⟩ .altfall true = .nein := by
   decide
 
 end AustrianLawLean.Fragen.NOeGBezG
