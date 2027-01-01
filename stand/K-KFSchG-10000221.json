@@ -1,0 +1,207 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000221",
+  "indizes": [
+    "77 Feldschutz und Forstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12004267",
+      "hash": "sha256:be7a2bf8b852a9b4f4d1ad7ca03679ba448506c8b5376f9bf6c51ffdcad27bc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40009385",
+      "hash": "sha256:6388717bdd7ca74e7417b6e551995e10ebc5c9f9bb49aaab84a9ca166fd6cd28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ],
+      "notiz": "Fassung 1. 7. 1997 bis 31. 12. 2013 nicht gelesen",
+      "historisch": [
+        "LKT12004268"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40009386",
+      "hash": "sha256:6085447b53ca7ec51364a385fc409ec40617988783bfd9db467bff1735e2e82c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ],
+      "notiz": "Fassung 1. 7. 1997 bis 31. 12. 2013 nicht gelesen",
+      "historisch": [
+        "LKT12004269"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12004270",
+      "hash": "sha256:c14d3b7ff6657dfcc8b2de5a9b2e8b74cb66f3bff9231312b19a47762040a856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12004271",
+      "hash": "sha256:62c5944596f81c18f265f83250f9f68d85029cf5e94c8dafe341dde000d881dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT12004272",
+      "hash": "sha256:855cbec2bda86f874ecf879eb17391fc028a648ea95b77bfe5bdb4f8061a4d3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT12004273",
+      "hash": "sha256:d87548fa7b02f3f16aa569a40df2a4d6fa80d96fbe2fe4809040f240b008415a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40009387",
+      "hash": "sha256:ed1039e28c4ef29cf88ae0da76783719916da6dfe0d4513d24f6497aeb1a3847",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ],
+      "notiz": "Fassung 1. 7. 1997 bis 31. 12. 2013 nicht gelesen",
+      "historisch": [
+        "LKT12004274"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40009388",
+      "ohne_normtext": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ],
+      "notiz": "Fassung 1. 7. 1997 bis 31. 12. 2013 nicht gelesen",
+      "historisch": [
+        "LKT12004275"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40009389",
+      "hash": "sha256:f580e95f32d7e59fbad99d0903420ce0ccd2f7be409e367fa85d856fb763d7ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ],
+      "notiz": "Fassung 1. 7. 1997 bis 31. 12. 2013 nicht gelesen",
+      "historisch": [
+        "LKT12004276"
+      ]
+    },
+    {
+      "kurz": "K-KFSchG",
+      "gesetzesnummer": "10000221",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT12004277",
+      "hash": "sha256:4c06369cfca9b9b7f23c2ccd7aa2c9902c188c458db51a778480f291db5e919b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-KFSchG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-KFSchG §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-KFSchG §10",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KrntKFSchG/Genehmigung.lean"
+      ]
+    }
+  ]
+}

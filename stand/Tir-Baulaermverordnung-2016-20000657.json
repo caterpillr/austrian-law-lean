@@ -1,0 +1,104 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000657",
+  "indizes": [
+    "8070 Baulärm"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40039207",
+      "hash": "sha256:55c6c884d0d10f80edd9f4bdca150710fb1c581f046faa16cc237359c3209f28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40039208",
+      "hash": "sha256:0f1e55018df294c15b619d4e4deaef15084e030fa73e19a79f8f5cabac69932e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40039209",
+      "hash": "sha256:54c13c5246e80798db14abe34a428da9eff64c0efbddc45a123d685fda0add61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40039210",
+      "hash": "sha256:386a80309c7759fdfeaccec86015648885050f562ed1d5131d0badbf288ca389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40039211",
+      "hash": "sha256:fb84a1b200cbbbdb5fb9aa2264930da31651803943670fb3f03b2e7b0b8df978",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40039212",
+      "hash": "sha256:b3be963aa212cd43ca16465ac67660eb459d8ed1828ce8b62ac985bc5217fc84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Baulärmverordnung 2016",
+      "gesetzesnummer": "20000657",
+      "land": "Tirol",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LTI40039213",
+      "dateien": [
+        "AustrianLawLean/TirBLV/Bauzeiten.lean"
+      ]
+    }
+  ]
+}

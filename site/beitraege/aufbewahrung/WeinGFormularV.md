@@ -1,0 +1,2 @@
+## Unternehmen, Vermietung, Vereine
+| Formblätter für Weintransporte (Begleitpapier, Transportbescheinigung), auch nicht verwendete und unbrauchbare | mindestens 7 Jahre aufheben | Ende des Jahres, in dem das Blatt ausgegeben oder weitergeleitet wurde | Pflicht | [§ 4 Abs 8 Weingesetz-Formularverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40135563/NOR40135563.html) · [Modell](AustrianLawLean/WeinGFormularV/Formblaetter.lean) |

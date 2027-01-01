@@ -1,0 +1,65 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000497",
+  "indizes": [
+    "0004 Amt der LRegierung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir DLG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000497",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40043275",
+      "hash": "sha256:b05f2313488636207f490372f523e1606ae6f309ff14a69c69548f1a8c606a91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir DLG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000497",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40032658",
+      "hash": "sha256:7b933254d4f8f7008403cd4ece0dd4dd3958e3c7e9699d628dbd59a332720223",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir DLG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000497",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40032661",
+      "hash": "sha256:1fbc0c15aef1b47172be1384573ebe5b2a713338b7a30102d9aa5037fc8119f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir DLG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000497",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40032665",
+      "hash": "sha256:7c9adff9cc7436d7436d91536de1cd71272e67075463ddd7845d72e5e2801f05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirDLG/Dienstleistung.lean"
+      ]
+    }
+  ]
+}

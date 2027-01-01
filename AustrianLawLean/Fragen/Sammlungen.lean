@@ -130,11 +130,12 @@ theorem frage_vbg_mindestalter :
 
 /-- **Frage:** Darf ich ohne Bewilligung auf meiner Website um Spenden auf mein Konto bitten?
     **Antwort:** Offen, das hängt vom Land ab. In Kärnten (§ 2 lit d K-SG) und Wien (§ 1 Abs 3) sagt es der Text: ein Aufruf im
-    Internet braucht keine Bewilligung. Die Gesetze der Steiermark, Tirols und Vorarlbergs nennen Versand, Presse oder Rundfunk,
+    Internet braucht keine Bewilligung. In Oberösterreich ist ein Aufruf auf Ihrer Website keine Sammlung, weil nur das Sammeln von Haus
+    zu Haus oder von Person zu Person erfasst ist. Die Gesetze der Steiermark, Tirols und Vorarlbergs nennen Versand, Presse oder Rundfunk,
     aber kein Internet, Salzburg erfasst jede schriftliche Aufforderung und nennt das Internet nicht: dort lässt das Modell die
     Frage offen. -/
 theorem frage_netzaufruf : netzaufrufBewilligungsfrei .kaernten = some .ja ∧ netzaufrufBewilligungsfrei .wien = some .ja ∧
-    netzaufrufBewilligungsfrei .steiermark = some .offen ∧ netzaufrufBewilligungsfrei .salzburg = some .offen ∧
+    netzaufrufBewilligungsfrei .oberoesterreich = some .ja ∧ netzaufrufBewilligungsfrei .steiermark = some .offen ∧ netzaufrufBewilligungsfrei .salzburg = some .offen ∧
     netzaufrufBewilligungsfrei .tirol = some .offen ∧ netzaufrufBewilligungsfrei .vorarlberg = some .offen := by
   decide
 

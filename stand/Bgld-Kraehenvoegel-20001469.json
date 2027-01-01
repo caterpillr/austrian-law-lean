@@ -1,0 +1,149 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001469",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026731",
+      "hash": "sha256:21df4fc24d0eeb1dd4f9d892043abaef9d53726f3bc5070c4b4304ab21815169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40026732",
+      "hash": "sha256:0c18715c16d651f5bad33a65025f585dc11514e34378b629eaa1fae81080eba1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40026733",
+      "hash": "sha256:b5d178c424563a0e2d8a24f085649c91357bbb2460ac6231ef4e3d960c9dd973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40026734",
+      "hash": "sha256:b3a92d46b6a30665b50ab703856c7ed06f0e2a78ff4a018717c46e6c38abb162",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40026736",
+      "hash": "sha256:a1fea392605912f34b0e7751cd781a117fad41e89ac6e21b48f3342c92989dfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40026737",
+      "hash": "sha256:1d24288eecdaea955132fea14254470db978d30e565ca9427bdee3a69f9fb398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40026739",
+      "hash": "sha256:aef5457676e4480eae15f3dd2d484ba4bb7e5084e2f66854d1c722d06e2f4109",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40026730",
+      "hash": "sha256:a540a8d9c49c5afd72788bc5355c92636298c8b08c793c9b166cc478ac02f8d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40026735",
+      "hash": "sha256:80f002b8fa6161e03a11edfe2ebe8de2f840b5534a75e2955e2dab4d7e6948e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Krähenvögel",
+      "gesetzesnummer": "20001469",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40026738",
+      "hash": "sha256:a71d672d7d60aa4e5c31105a73aa908018d5528ebef22fb273dec197a644b48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldKraehenG/Erlegung.lean"
+      ]
+    }
+  ]
+}

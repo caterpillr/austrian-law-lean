@@ -1,0 +1,2 @@
+## Weinbau
+| Sie führen einen Weinbau- oder Weinbetrieb, der unter die Weingesetz-Formularverordnung fällt. | Gemeinde, in der die Betriebsstätte liegt, oder über die Weindatenbank | Pflicht: das Stammdatenerhebungsblatt jedes Jahr mit Stichtag 30. November aktualisieren und bis 15. Dezember abgeben, auch ohne Änderungen. | Der Betrieb | [§ 9 Weingesetz-Formularverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40135568/NOR40135568.html) · [Modell](AustrianLawLean/WeinGFormularV/Formblaetter.lean) |

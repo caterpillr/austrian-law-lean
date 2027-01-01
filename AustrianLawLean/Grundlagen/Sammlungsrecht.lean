@@ -20,7 +20,8 @@ Dieses Modul enthält keine Gesetzeszitate; die Fundstellen stehen im Kopf der s
   Feiertag, Karfreitag oder 24. Dezember, ist zwischen ihm und dem letzten nicht freien Tag davor offen
   (`Fristfunktion.rueckwaertsBehoerde`, § 33 Abs 2 AVG spiegelbildlich als Lesart, Issue #1312). Ist der Beginn ein Monatsletzter, ist auch offen, ob bis zum Monatsletzten des Zielmonats
   gezählt werden darf (Gegenlesart ‚Monatsletzter zu Monatsletzter‘).
-* **Aufruf im Netz:** Kärnten und Wien sagen es im Text, die anderen nicht.
+* **Aufruf im Netz:** Kärnten und Wien sagen es im Text. In Oberösterreich folgt es aus dem Begriff: nur Haus- und Straßensammlungen mit
+  persönlicher Aufforderung sind Sammlungen (`OoeSammlG.Sammlung`, § 1 Abs 1). Die anderen sagen es nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,6 +89,8 @@ theorem monatsfristRueckwaerts_beispiele :
   decide
 
 /-- Ist ein Spendenaufruf im Internet (mit Kontonummer) von der Bewilligung ausgenommen? Kärnten und Wien: ja nach dem Text.
+    Oberösterreich: ja, weil ein solcher Aufruf keine Sammlung nach § 1 Abs 1 Oö. Sammlungsgesetz ist (persönliche Aufforderung im Umhergehen
+    von Haus zu Haus oder an allgemein zugänglichen Orten von Person zu Person).
     Steiermark, Salzburg, Tirol und Vorarlberg nennen Versand, Presse oder Rundfunk, aber kein Internet: offen. `none` für Länder
     ohne Modul. -/
 def netzaufrufBewilligungsfrei : Bundesland → Option Wertung
@@ -99,7 +102,7 @@ def netzaufrufBewilligungsfrei : Bundesland → Option Wertung
   | .vorarlberg => some .offen
   | .burgenland => none
   | .niederoesterreich => none
-  | .oberoesterreich => none
+  | .oberoesterreich => some .ja
 
 /-- Grenzfälle: am Tag des Geltungsbeginns gibt es eine Antwort, am Vortag nicht; eine verneinte Voraussetzung versagt. -/
 theorem sammlungsrecht_stichtag_und_ausgang :
@@ -112,12 +115,13 @@ theorem sammlungsrecht_stichtag_und_ausgang :
     Erteilungsausgang.aus .voraussetzungenErfuellt .offen = .offen := by
   decide
 
-/-- Nur Kärnten und Wien regeln den Aufruf im Netz im Wortlaut; in vier Ländern ist er offen. -/
+/-- Kärnten und Wien regeln den Aufruf im Netz im Wortlaut, in Oberösterreich fällt er nicht unter den Begriff; in vier Ländern ist er offen. -/
 theorem sammlung_netzaufruf_je_land :
     netzaufrufBewilligungsfrei .kaernten = some .ja ∧ netzaufrufBewilligungsfrei .wien = some .ja ∧
     netzaufrufBewilligungsfrei .steiermark = some .offen ∧ netzaufrufBewilligungsfrei .salzburg = some .offen ∧
     netzaufrufBewilligungsfrei .tirol = some .offen ∧ netzaufrufBewilligungsfrei .vorarlberg = some .offen ∧
-    netzaufrufBewilligungsfrei .burgenland = none := by
+    netzaufrufBewilligungsfrei .oberoesterreich = some .ja ∧
+    netzaufrufBewilligungsfrei .burgenland = none ∧ netzaufrufBewilligungsfrei .niederoesterreich = none := by
   decide
 
 end AustrianLawLean.Grundlagen.Sammlungsrecht
