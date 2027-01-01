@@ -38,11 +38,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit der Kundmachung Anfang 2020 (§ 18 Abs 1; das RIS führt die Fassung ab 8. Jänner 2020). Die Funktionen mit Datum
-geben für frühere Tage `none`. § 4 Abs 7 ist ab der Fassung vom 1. September 2021 gerechnet, § 14 Abs 2 gilt ab 1. Jänner 2022
+geben für frühere Ereignisse `none` oder `offen`. § 4 Abs 7 ist ab der Fassung vom 1. September 2021 gerechnet, § 14 Abs 2 gilt ab 1. Jänner 2022
 (§ 18 Abs 2). § 8 Abs 1 (neu seit 1. Jänner 2026, § 18 Abs 5) ist nicht modelliert.
 
 Frühjahr 2020: Die Unterbrechung von Fristen in Verfahren (22. März bis 30. April 2020) ist nicht gerechnet; die Funktionen mit Fristen
-aus einer Anzeige geben für Anzeigen, deren sechs Wochen in diese Zeit reichen, `offen`.
+aus einer Anzeige geben für Anzeigen, deren sechs Wochen in diese Zeit reichen, `offen` (`beginnErlaubt`; die zurückgerechnete `anzeigeFruehGenug` nicht).
 
 ## Rechtsprechung
 
@@ -66,10 +66,22 @@ Lesarten hier.
   zurückschiebt, ist offen.
 * **Genehmigungen (§ 14 Abs 5 und 6):** „je nicht in Anspruch genommenem Hektar“ ist nur für ganze Hektar gerechnet.
 
+## Spannungen
+
+### Krankheit und nicht genutzte Pflanzgenehmigungen
+**Art:** Unionsrecht
+
+**Wortlaut:** § 14 Abs 7: „Abs. 5 und 6 kommen im Fall höherer Gewalt nicht zur Anwendung, wobei Krankheit des Genehmigungsinhabers keinen
+Fall höherer Gewalt darstellt.“ (LNO40045427). Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013 in der Fassung der Verordnung (EU) 2026/471
+(CELEX 32026R0471) erlaubt der Behörde, auf begründeten Antrag bei höherer Gewalt nach Art 3 Abs 1 der Verordnung (EU) 2021/2116
+(darunter länger andauernde Berufsunfähigkeit) von Sanktionen abzusehen, und schließt sie für viele Genehmigungen ganz aus.
+
+**Modell:** `nichtInanspruchnahmeStrafbar` folgt dem Unionsrecht und gibt bei Krankheit `offen`.
+
 ## Befunde
 
-* **Krankheit ist keine höhere Gewalt (`krankheit_befreit_nicht`):** Wer seine Genehmigung wegen eigener Krankheit nicht nutzt, bleibt nach
-  § 14 Abs 5 bis 7 strafbar; bei anderer höherer Gewalt nicht.
+* **Krankheit ist keine höhere Gewalt (`krankheit_befreit_nicht`):** Für Genehmigungen, die vor dem 18. März 2026 endeten, befreit die
+  eigene Krankheit nach § 14 Abs 7 nicht. Später ist wegen des Unionsrechts offen, ob die Behörde absieht.
 * **Alte Weingärten außerhalb der Flur (`alte_bepflanzung_bleibt`):** Bepflanzung bis 27. Jänner 2015 bleibt für ihre Dauer und ihr Ausmaß
   vom Verbot des § 3 Abs 2 ausgenommen (§ 17 Abs 1).
 
@@ -190,7 +202,7 @@ def anzeigeFruehGenug (anzeige beginn : Datum) : Option Wertung :=
   else some ((Fristende.Fristfunktion.rueckwaertsBehoerde.ende Fristende.argKalender (beginn.toTag - 42)).rechtzeitig anzeige.toTag)
 
 /-- § 9 Abs 3 und § 10 Abs 5: Darf am Tag `t` begonnen werden? Ja, wenn die Behörde formlos zugestimmt hat (`zugestimmt`) oder die sechs
-Wochen ohne untersagenden Bescheid vorbei sind. `untersagt`: Tag eines untersagenden Bescheids binnen der sechs Wochen (`none` = keiner).
+Wochen ohne untersagenden Bescheid vorbei sind. `untersagtBinnenSechsWochen`: ein untersagender Bescheid binnen der sechs Wochen.
 Für eine Auspflanzung braucht es zusätzlich die Genehmigung (§ 9 Abs 1 Satz 4, § 10 Abs 3), die die Funktion nicht prüft. `none` bei
 Anzeige vor dem Inkrafttreten. @key 20001272/p9@LNO40045416/abs3 @key 20001272/p10@LNO40045417/abs5 -/
 def beginnErlaubt (anzeige t : Datum) (zugestimmt untersagtBinnenSechsWochen : Bool) : Option Wertung :=
@@ -200,11 +212,12 @@ def beginnErlaubt (anzeige t : Datum) (zugestimmt untersagtBinnenSechsWochen : B
   else if beruehrtFruehjahr2020 anzeige then some offen
   else some (nicht (Fristende.rechtzeitigAvgOderArt5 (anzeige.plusTage 42) t))
 
-/-- § 10 Abs 8: Ist die Rodung nach negativem Versuchsergebnis versäumt (zwei Monate nach Abschluss des Versuches)? `none` bei Abschluss
-vor dem Inkrafttreten. @key 20001272/p10@LNO40045417/abs8 -/
-def versuchsRodungVersaeumt (abschluss t : Datum) (gerodet : Bool) : Option Wertung :=
+/-- § 10 Abs 8: Ist die Rodung versäumt? Nur bei negativem Versuchsergebnis (`negativ`), zwei Monate nach Abschluss des Versuches.
+`none` bei Abschluss vor dem Inkrafttreten. @key 20001272/p10@LNO40045417/abs8 -/
+def versuchsRodungVersaeumt (abschluss t : Datum) (negativ : Wertung) (gerodet : Bool) : Option Wertung :=
   if Datum.lt abschluss inkrafttreten then none
-  else some (und (ofBool (!gerodet)) (nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (abschluss.plusMonate 2) t)))
+  else some (und (und negativ (ofBool (!gerodet)))
+    (nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (abschluss.plusMonate 2) t)))
 
 /-- § 11 Abs 5: Die im Auftrag gesetzte Frist darf vier Monate nicht übersteigen. @key 20001272/p11@LNO40045418/abs5 -/
 def auftragsFristZulaessig (auftrag fristEnde : Datum) : Bool :=
@@ -260,25 +273,26 @@ inductive Hindernis where
   /-- Anderes Ereignis; ob es höhere Gewalt ist, ist eine Wertung. -/
   | anderes (hoehereGewalt : Wertung)
 
-/-- Art der Genehmigung: Neuauspflanzung (Abs 5) oder Wiederbepflanzung bzw. umgewandeltes Recht (Abs 6). -/
-inductive Genehmigungsart where
-  | neuauspflanzung
-  | wiederbepflanzung
-deriving DecidableEq
-
-/-- § 14 Abs 5 bis 7: Ist die Nichtnutzung einer Genehmigung eine Verwaltungsübertretung? `befristungAbgelaufen`: die Gültigkeitsdauer ist
-vorbei. @key 20001272/p14@LNO40045427/abs5 @key 20001272/p14@LNO40045427/abs6 @key 20001272/p14@LNO40045427/abs7 -/
-def nichtInanspruchnahmeStrafbar (befristungAbgelaufen : Bool) (genehmigtM2 inAnspruchM2 : Nat) (h : Hindernis) : Wertung :=
-  und (ofBool (befristungAbgelaufen && unterAchtzig genehmigtM2 inAnspruchM2))
+/-- § 14 Abs 5 bis 7: Ist die Nichtnutzung einer Genehmigung eine Verwaltungsübertretung? `befristungAbgelaufen`: die Gültigkeitsdauer
+(bis `ablauf`) ist vorbei. Das Unionsrecht schließt die Sanktion in den Fällen von `unionsrechtOhneSanktion` aus (Verordnung (EU)
+2026/471). Bei Krankheit: nach § 14 Abs 7 keine höhere Gewalt; für Genehmigungen, die nicht vor dem 18. März 2026 endeten, kann die
+Behörde auf Antrag wegen länger andauernder Berufsunfähigkeit von der Sanktion absehen (Art 62 Abs 3 mit Art 3 Abs 1 der Verordnung
+(EU) 2021/2116), daher `offen`. @key 20001272/p14@LNO40045427/abs5 @key 20001272/p14@LNO40045427/abs6
+@key 20001272/p14@LNO40045427/abs7 -/
+def nichtInanspruchnahmeStrafbar (art : Genehmigungsart) (erteilt ablauf : Datum) (mitgeteilt : Option Datum)
+    (befristungAbgelaufen : Bool) (genehmigtM2 inAnspruchM2 : Nat) (h : Hindernis) : Wertung :=
+  und (ofBool (befristungAbgelaufen && unterAchtzig genehmigtM2 inAnspruchM2 &&
+      !unionsrechtOhneSanktion art erteilt ablauf mitgeteilt))
     (match h with
       | .keines => ja
-      | .krankheitDesInhabers => ja
+      | .krankheitDesInhabers => if Datum.le unionsAenderungAb ablauf then offen else ja
       | .anderes w => nicht w)
 
 /-- § 14 Abs 5 und 6: Höchstbetrag in Euro je ganzem ungenutztem Hektar. @key 20001272/p14@LNO40045427/abs5 -/
 def hoechststrafeJeHektarEuro : Genehmigungsart → Nat
   | .neuauspflanzung => 500
   | .wiederbepflanzung => 250
+  | .umgewandelt => 250
 
 /-! ## Beispiele -/
 
@@ -311,9 +325,10 @@ example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ false false = some ja
 example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ true false = some ja := rfl
 example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ true true = some nein := rfl
 example : beginnErlaubt ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ false false = some offen := by decide +kernel
-example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ false = some ja := by decide +kernel
-example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 3⟩ false = some nein := by decide +kernel
-example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ true = some nein := by decide +kernel
+example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ ja false = some ja := by decide +kernel
+example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 3⟩ ja false = some nein := by decide +kernel
+example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ ja true = some nein := by decide +kernel
+example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ nein false = some nein := by decide +kernel
 example : auftragsFristZulaessig ⟨2027, 1, 12⟩ ⟨2027, 5, 12⟩ = true := rfl
 example : auftragsFristZulaessig ⟨2027, 1, 12⟩ ⟨2027, 5, 13⟩ = false := rfl
 example : strafeDuldungEuro = (1000, 5000) := rfl
@@ -331,26 +346,32 @@ example : rodungsRahmenCent ⟨2027, 1, 12⟩ ⟨2028, 5, 13⟩ = some (200, 250
 /-- Auftrag am 10. März 2027: Die vier Monate enden am Samstag, 10. Juli; am Sonntag ist offen, ob sie vorbei sind. -/
 example : rodungsRahmenCent ⟨2027, 3, 10⟩ ⟨2027, 7, 11⟩ = none := by decide +kernel
 example : rodungsRahmenCent ⟨2019, 3, 10⟩ ⟨2027, 7, 11⟩ = none := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 7999 .keines = ja := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 8000 .keines = nein := rfl
-example : nichtInanspruchnahmeStrafbar false 10000 0 .keines = nein := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 0 (.anderes ja) = nein := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 0 (.anderes offen) = offen := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 7999 .keines = ja := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 8000 .keines = nein := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none false 10000 0 .keines = nein := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 0 (.anderes ja) = nein := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 0 (.anderes offen) = offen := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2022, 3, 1⟩ ⟨2025, 7, 31⟩ none true 10000 0 .krankheitDesInhabers = ja := rfl
+example : nichtInanspruchnahmeStrafbar .wiederbepflanzung ⟨2023, 5, 1⟩ ⟨2026, 7, 31⟩ none true 10000 0 .keines = nein := rfl
 example : hoechststrafeJeHektarEuro .neuauspflanzung = 500 := rfl
 example : hoechststrafeJeHektarEuro .wiederbepflanzung = 250 := rfl
 
 /-! ## Befunde -/
 
-/-- § 14 Abs 7: Krankheit des Inhabers befreit nicht, anders als andere höhere Gewalt. -/
-theorem krankheit_befreit_nicht (a : Bool) (g i : Nat) :
-    nichtInanspruchnahmeStrafbar a g i .krankheitDesInhabers = nichtInanspruchnahmeStrafbar a g i .keines ∧
-      nichtInanspruchnahmeStrafbar a g i (.anderes ja) = nein := by
-  refine ⟨rfl, ?_⟩
-  unfold nichtInanspruchnahmeStrafbar
-  cases a && unterAchtzig g i <;> rfl
+/-- § 14 Abs 7: Für Genehmigungen, die vor dem 18. März 2026 endeten, befreit die Krankheit des Inhabers nicht, anders als höhere
+Gewalt. -/
+theorem krankheit_befreit_nicht (art : Genehmigungsart) (e abl : Datum) (m : Option Datum) (a : Bool) (g i : Nat)
+    (h : Datum.le unionsAenderungAb abl = false) :
+    nichtInanspruchnahmeStrafbar art e abl m a g i .krankheitDesInhabers =
+        nichtInanspruchnahmeStrafbar art e abl m a g i .keines ∧
+      nichtInanspruchnahmeStrafbar art e abl m a g i (.anderes ja) = nein := by
+  constructor
+  · simp [nichtInanspruchnahmeStrafbar, h]
+  · unfold nichtInanspruchnahmeStrafbar
+    cases a && unterAchtzig g i && !unionsrechtOhneSanktion art e abl m <;> rfl
 
-example : nichtInanspruchnahmeStrafbar true 10000 0 .krankheitDesInhabers = ja := by
-  rw [(krankheit_befreit_nicht true 10000 0).1]; rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2022, 3, 1⟩ ⟨2025, 7, 31⟩ none true 10000 0 (.anderes ja) = nein :=
+  (krankheit_befreit_nicht _ _ _ _ _ _ _ rfl).2
 
 /-- § 17 Abs 1: Eine bis 27. Jänner 2015 erfolgte Bepflanzung im alten Umfang steht auch außerhalb der Flur nicht entgegen. -/
 theorem alte_bepflanzung_bleibt (b : Bepflanzung) (t : Datum) (ht : Datum.lt t inkrafttreten = false)

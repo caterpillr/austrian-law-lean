@@ -58,6 +58,35 @@ def ueberEinProzent (antragM2 bepflanztM2 : Nat) : Bool :=
 def unterAchtzig (genehmigtM2 inAnspruchM2 : Nat) : Bool :=
   decide (inAnspruchM2 * 100 < 80 * genehmigtM2)
 
+/-- Erster Tag der Neufassung des Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013 durch die Verordnung (EU) 2026/471. -/
+def unionsAenderungAb : Datum := ⟨2026, 3, 18⟩
+
+/-- Art der Genehmigung: Neuauspflanzung (Art 64), Wiederbepflanzung (Art 66) oder umgewandeltes Pflanzungsrecht (Art 68). -/
+inductive Genehmigungsart where
+  | neuauspflanzung
+  | wiederbepflanzung
+  | umgewandelt
+deriving DecidableEq
+
+/-- Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013 in der Fassung der Verordnung (EU) 2026/471: Schließt das Unionsrecht die
+Verwaltungssanktion für eine nicht genutzte Genehmigung aus? Nur für Genehmigungen, deren Gültigkeit nicht vor dem 18. März 2026
+endete (`ablauf`): Wiederbepflanzungen immer; Neuauspflanzungen und umgewandelte Rechte, wenn vor dem 1. Jänner 2025 erteilt und der
+Behörde vor dem Tag des Ablaufs, spätestens am 31. Dezember 2026, mitgeteilt wurde, dass sie nicht genutzt werden (`mitgeteilt`). -/
+def unionsrechtOhneSanktion (art : Genehmigungsart) (erteilt ablauf : Datum) (mitgeteilt : Option Datum) : Bool :=
+  Datum.le unionsAenderungAb ablauf &&
+    (decide (art = .wiederbepflanzung) ||
+      (Datum.lt erteilt ⟨2025, 1, 1⟩ &&
+        match mitgeteilt with
+        | none => false
+        | some m => Datum.lt m ablauf && Datum.le m ⟨2026, 12, 31⟩))
+
+example : unionsrechtOhneSanktion .wiederbepflanzung ⟨2023, 5, 1⟩ ⟨2026, 7, 31⟩ none = true := rfl
+example : unionsrechtOhneSanktion .wiederbepflanzung ⟨2022, 5, 1⟩ ⟨2025, 7, 31⟩ none = false := rfl
+example : unionsrechtOhneSanktion .neuauspflanzung ⟨2024, 12, 31⟩ ⟨2027, 7, 31⟩ (some ⟨2026, 12, 31⟩) = true := rfl
+example : unionsrechtOhneSanktion .neuauspflanzung ⟨2024, 12, 31⟩ ⟨2027, 7, 31⟩ (some ⟨2027, 1, 1⟩) = false := rfl
+example : unionsrechtOhneSanktion .neuauspflanzung ⟨2025, 1, 1⟩ ⟨2028, 7, 31⟩ (some ⟨2026, 6, 1⟩) = false := rfl
+example : unionsrechtOhneSanktion .umgewandelt ⟨2024, 5, 1⟩ ⟨2027, 7, 31⟩ none = false := rfl
+
 /-- Eine Fläche, die nur für den Haushalt erzeugt und deshalb nicht zum Inverkehrbringen bewirtschaftet wird (`hw`) und
 geringfügig ist, ist keine Weingartenfläche. Ohne `hw` ließen die Eingaben beides zu. -/
 theorem geringfuegig_keine_weingartenflaeche (f : Flaeche) (hw : f.nurHaushalt = true → f.inverkehr = false)

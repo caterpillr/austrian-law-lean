@@ -48,14 +48,14 @@ Lesarten des Modells.
 
 ## Lesarten
 
-* **Jahrestag (§ 4 Abs 1):** Das Intervall endet am Jahrestag des Prüftags. Die Gegenlesart (der Tag davor ist der letzte) würde
-  nur diesen einen Tag anders behandeln; das Modell zeigt ihn nicht gesondert, sondern nennt ihn hier.
+* **Jahrestag (§ 4 Abs 1):** Das Intervall endet am Jahrestag des Prüftags. Nach der Gegenlesart (der Tag davor ist der letzte) läge bei
+  einer Prüfung an einem Monatsersten auch der Monat der Plakette und damit ihr Ablauf früher.
 * **Vier Monate (§ 4 Abs 2):** Die Grenze zählt mit `monateZurueck` (gleicher Tag des Monats, am Monatsende der letzte Tag),
   beide Grenzen gehören dazu. Die Grenztage sind eine Lesart.
 * **„Mit Ablauf“ (§ 6 Abs 6 Z 1):** Die Plakette gilt bis einschließlich des letzten Tages des Zielmonats.
 * **Kauf vor nicht mehr als fünf Jahren (§ 2 Abs 2 Z 3):** Der Jahrestag des Kaufs zählt noch.
-* **Übergang (§ 13 Abs 3):** Gilt die Bestätigung der Werkstätte nicht, fällt die Überprüfung unter keine Regel dieses Modells
-  (`none`: der Übergang greift nicht, nicht „ungültig“).
+* **Übergang (§ 13 Abs 3):** `uebergangsPruefung` gibt nach dem 31. März 2017 `none` (der Übergang greift nicht) und bis dahin den Befund
+  über die Bestätigung der Werkstätte.
 
 **Annahme:** Das Gerät ist in der Verwendung eines beruflichen Verwenders (§ 2 Abs 1), die Plakette ist eine nach § 6 Abs 5 angebrachte,
 die Prüfung ist eine der autorisierten Werkstätte. Wer prüft oder ob die Werkstätte autorisiert ist, wird nicht gerechnet.
@@ -154,8 +154,8 @@ def imVierMonatsFenster (laufendesEnde pruefTag : Datum) : Bool :=
   Datum.le (monateZurueck laufendesEnde 4) pruefTag && Datum.le pruefTag laufendesEnde
 
 /-- Beginn des nächsten Intervalls nach der Prüfung am `pruefTag`. Im Fenster des § 4 Abs 2 beginnt es mit dem Ende des
-laufenden Intervalls; sonst (auch bei einer verspäteten Prüfung nach dem Ende) mit dem Prüftag (§ 4 Abs 1 und § 13 Abs 3
-Satz 4). @key 20001054/p4@LSB40018992/abs1 @key 20001054/p4@LSB40018992/abs2 -/
+laufenden Intervalls; sonst (auch bei einer verspäteten Prüfung nach dem Ende) mit dem Prüftag (§ 4 Abs 1). Annahme: positives
+Prüfergebnis und keine nach § 4 Abs 3 angeordnete Prüfung (dort beginnt das neue Intervall immer mit dem Prüftag). @key 20001054/p4@LSB40018992/abs1 @key 20001054/p4@LSB40018992/abs2 -/
 def naechsterBeginn (laufendesEnde pruefTag : Datum) : Datum :=
   if imVierMonatsFenster laufendesEnde pruefTag then laufendesEnde else pruefTag
 
@@ -197,6 +197,8 @@ structure Einsatz where
   pflichtig : Bool
   /-- § 2 Abs 2 Z 1: die Prüfplakette nach § 6, falls am Gerät. -/
   plakette : Option Plakette
+  /-- § 7 Abs 3 mit § 4 Abs 3: Der Einsatz ist nach einer angeordneten Nachprüfung verboten. -/
+  verbotNachNachpruefung : Bool
   /-- § 2 Abs 2 Z 2: gleichwertige Bescheinigung nach § 7, falls vorhanden: Ende ihres Prüfzeitraums. -/
   gleichwertigEnde : Option Datum
   /-- Befund über Gültigkeit nach den eigenen Vorschriften und Unversehrtheit der Bescheinigung (§ 7 Abs 1). -/
@@ -212,6 +214,7 @@ offen); `nein`: der Einsatz ist nach § 2 Abs 2 nicht zulässig; `offen`: eine T
 def einsatzWertung (e : Einsatz) (t : Datum) : Option Wertung :=
   if Datum.lt t einsatzpflichtAb then none
   else if !e.imAnwendungsbereich || !e.pflichtig then some ja
+  else if e.verbotNachNachpruefung then some nein
   else
     let z1 : Wertung := match e.plakette with
       | none => nein
@@ -242,7 +245,7 @@ Jede Funktion mit mehreren Ausgängen hat ein Beispiel für jeden Ausgang. -/
 
 /-- Ein Gerät ohne Plakette, ohne Bescheinigung, nicht neu: nicht zulässig nach § 2 Abs 2. -/
 def beispielOhnePlakette : Einsatz :=
-  { imAnwendungsbereich := true, pflichtig := true, plakette := none, gleichwertigEnde := none, gleichwertigGueltig := nein,
+  { imAnwendungsbereich := true, pflichtig := true, plakette := none, verbotNachNachpruefung := false, gleichwertigEnde := none, gleichwertigGueltig := nein,
     neuKauf := none, kaufbeleg := nein }
 
 /-- Ein neues Gerät, gekauft am 1. Jänner 2022, Beleg vorhanden: der Einsatz am Jahrestag (2027) ist noch durch Kauf gedeckt. -/
@@ -275,6 +278,7 @@ example : gleichwertigWirkt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ja = nein := rfl
 example : gleichwertigWirkt ⟨2027, 3, 1⟩ ⟨2027, 1, 1⟩ offen = offen := rfl
 example : naechstesEnde ⟨2023, 6, 15⟩ ⟨2023, 3, 1⟩ = ⟨2026, 6, 15⟩ := rfl
 example : naechstesEnde ⟨2023, 6, 15⟩ ⟨2023, 7, 1⟩ = ⟨2026, 7, 1⟩ := rfl
+example : einsatzWertung { beispielNeu with verbotNachNachpruefung := true } ⟨2027, 1, 1⟩ = some nein := rfl
 example : uebergangsPruefung ⟨2017, 3, 31⟩ ja = some ja := rfl
 example : uebergangsPruefung ⟨2017, 4, 1⟩ ja = none := rfl
 example : intervallEnde ⟨2017, 2, 10⟩ = ⟨2020, 2, 10⟩ := rfl

@@ -44,9 +44,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Funktionen mit Datum rechnen erst ab dem 15. Dezember 2020 (§ 16 Abs 1): `antragZeit` ab dem Antragsjahr 2021, `versuchsMeldung`,
-`versuchsRodung` und `rodungsStrafbar` geben für frühere Ereignisse `none` (dort galt das Kärntner Weinbaugesetz 2005, nicht
-modelliert). Die Frist im Frühjahr 2020 (COVID) spielt keine Rolle, weil das Gesetz damals noch nicht galt. Die Meldestrafe des § 14 Abs 1 Z 1 gilt erst ab dem 1. Jänner 2021
-(§ 16 Abs 2); davor gibt `meldeStrafeGiltAm` `false`: Der Tatbestand gilt dort nicht, das ist keine Aussage über die Strafbarkeit
+`versuchsRodungVersaeumt` und `rodungsStrafbar` geben für frühere Ereignisse `none` (dort galt das Kärntner Weinbaugesetz 2005, nicht
+modelliert). Die Frist im Frühjahr 2020 (COVID) spielt keine Rolle, weil das Gesetz damals noch nicht galt. Die Meldestrafe des § 14 Abs 1 Z 1 gilt für die Katastermeldungen
+nach § 11 Abs 2 oder 3 erst ab dem 1. Jänner 2021 (§ 16 Abs 2), für die Meldung nach § 7 Abs 4 ab dem 15. Dezember 2020; davor gibt
+`meldeStrafeGiltAm` `false`: Der Tatbestand gilt dort nicht, das ist keine Aussage über die Strafbarkeit
 nach dem Kärntner Weinbaugesetz 2005.
 
 ## Rechtsprechung
@@ -66,11 +67,24 @@ Fundstelle. Die Lesarten unten sind Lesarten des Modells.
   wird nur für ganze Hektar gerechnet; wie Bruchteile zählen, sagt das Gesetz nicht.
 * **Vier Monate (§ 14 Abs 4 Z 1):** „nicht binnen vier Monaten … nicht vollständig umsetzt“ enthält ein doppeltes „nicht“. Das Modell liest
   die Bestimmung wie ihren Sinn: strafbar ist, wer nach vier Monaten nicht vollständig gerodet hat.
-* **Erhöhung (§ 14 Abs 4 Z 2):** Die zweite Stufe setzt nach den Worten der ersten Stufe im ersten Jahr und der zweiten nach einem Jahr
-  ein. Ob die erste Stufe schon mit dem Ende der Vier-Monats-Frist gilt oder erst am Ende des Jahres, ist offen. Gerechnet ist deshalb nur
-  der Grundbetrag der Z 1 als Untergrenze (`rodungsStrafeMindestensCent`).
+* **Erhöhung (§ 14 Abs 4 Z 2):** Z 2 nennt 1,2 Euro, wenn die Rodung im ersten Jahr nach Ablauf der Frist nicht vollständig erfolgt, und
+  2 Euro, wenn sie nach Ablauf eines Jahres nicht vollständig erfolgt. Ob die erste Erhöhung schon mit dem Ende der Vier-Monats-Frist gilt
+  oder erst am Ende des Jahres, ist offen. Gerechnet ist deshalb nur der Grundbetrag der Z 1 als Untergrenze
+  (`rodungsStrafeMindestensCent`).
 
 **Annahme:** Die Fläche liegt in Kärnten; die Landesregierung ist die Behörde (§ 9).
+
+## Spannungen
+
+### Keine Strafe mehr für viele nicht genutzte Pflanzgenehmigungen
+**Art:** Unionsrecht
+
+**Wortlaut:** § 14 Abs 2 bestraft, wer eine Genehmigung „nicht innerhalb ihrer Befristungsdauer zu mindestens 80 vH der genehmigten Fläche
+in Anspruch nimmt“ (LKT40015119). Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013 in der Fassung der Verordnung (EU) 2026/471 (CELEX
+32026R0471) schließt Verwaltungssanktionen für Wiederbepflanzungen aus, die am 18. März 2026 gültig waren oder danach erteilt wurden,
+und unter Bedingungen für vor 2025 erteilte Genehmigungen zur Neuauspflanzung.
+
+**Modell:** `nichtInanspruchnahmeStrafbar` folgt dem Unionsrecht (`unionsrechtOhneSanktion`).
 
 ## Befunde
 
@@ -134,7 +148,7 @@ Fundstelle. Die Lesarten unten sind Lesarten des Modells.
 @nicht-modelliert 20000379/p11@LKT40015116/abs4: Bildung der Schläge nach Rebsorte und Auspflanzungsjahr (Unterteilung unter 500 m2)
 @nicht-modelliert 20000379/p12@LKT40015117: Datenverarbeitung, Übermittlung, AMA als Auftragsverarbeiter
 @nicht-modelliert 20000379/p13@LKT40015118: Rodungsauftrag bei unerlaubter Pflanzung; die Frist des Auftrags ist Eingabe des Modells
-@nicht-modelliert 20000379/p14@LKT40015119/abs1/z1: Meldepflicht nach § 7 Abs 4 oder § 11 Abs 2 oder 3 (Tatbestand, Strafbarkeit ab 1. 1. 2021)
+@nicht-modelliert 20000379/p14@LKT40015119/abs1/z1: Meldepflicht nach § 7 Abs 4 oder § 11 Abs 2 oder 3 (Tatbestand; Geltungsbeginn in `meldeStrafeGiltAm`)
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z2: wissentlich falsche Meldung (Vorsatz als Tatsache)
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z3: Nichterfüllung von Bedingungen nach § 7 Abs 3
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z4: Verweigerung der Befugnisse nach § 10 Abs 1
@@ -187,10 +201,13 @@ setzt zusätzlich voraus, dass die Antragsteller schon eine Weingartenfläche ha
 def prioritaetsKriteriumGilt (antragM2 bepflanztM2 : Nat) : Bool := ueberEinProzent antragM2 bepflanztM2
 
 /-- § 14 Abs 2: Ist die Nichtnutzung einer Genehmigung eine Verwaltungsübertretung? Nötig sind: die Befristungsdauer ist abgelaufen,
-weniger als 80 vH sind in Anspruch genommen und keine höhere Gewalt. Ob das strenger in einer anderen Strafnorm steht (Abs 5), prüft
-die Funktion nicht. @key 20000379/p14@LKT40015119/abs2 -/
-def nichtInanspruchnahmeStrafbar (befristungAbgelaufen : Bool) (genehmigtM2 inAnspruchM2 : Nat) (hoehereGewalt : Wertung) : Wertung :=
-  und (ofBool (befristungAbgelaufen && unterAchtzig genehmigtM2 inAnspruchM2)) (nicht hoehereGewalt)
+weniger als 80 vH sind in Anspruch genommen, keine höhere Gewalt, und das Unionsrecht schließt die Sanktion nicht aus
+(`unionsrechtOhneSanktion`, Verordnung (EU) 2026/471). Ob das strenger in einer anderen Strafnorm steht (Abs 5), prüft die
+Funktion nicht. @key 20000379/p14@LKT40015119/abs2 -/
+def nichtInanspruchnahmeStrafbar (art : Genehmigungsart) (erteilt ablauf : Datum) (mitgeteilt : Option Datum)
+    (befristungAbgelaufen : Bool) (genehmigtM2 inAnspruchM2 : Nat) (hoehereGewalt : Wertung) : Wertung :=
+  und (ofBool (befristungAbgelaufen && unterAchtzig genehmigtM2 inAnspruchM2 &&
+    !unionsrechtOhneSanktion art erteilt ablauf mitgeteilt)) (nicht hoehereGewalt)
 
 /-- § 14 Abs 2: Höchstbetrag der Geldstrafe in Cent bei `ungenutztHa` ganzen Hektar (250 Euro je Hektar). Bruchteile nicht gerechnet.
 @key 20000379/p14@LKT40015119/abs2 -/
@@ -225,10 +242,11 @@ def rodungsStrafbar (gesetzteFrist t : Datum) (vollstaendig : Wertung) : Option 
 erhöhen (1,2 oder 2 Euro); darunter fällt er nach keiner Lesart. @key 20000379/p14@LKT40015119/abs4/z1 -/
 def rodungsStrafeMindestensCent (flaecheM2 : Nat) : Nat := 60 * flaecheM2
 
-/-- § 16 Abs 2: Die Meldestrafe nach § 14 Abs 1 Z 1 iVm § 11 Abs 2 oder 3 gilt ab dem 1. Jänner 2021.
+/-- § 14 Abs 1 Z 1 und § 16 Abs 2: Steht der Tatbestand der versäumten Meldung am Tag `t` schon in Kraft? Für Meldungen nach § 11 Abs 2
+oder 3 (`katasterMeldung`) ab dem 1. Jänner 2021, für die Meldung nach § 7 Abs 4 ab dem Inkrafttreten des Gesetzes.
 @key 20000379/p16@LKT40015121/abs2 -/
-def meldeStrafeGiltAm (t : Datum) : Bool :=
-  Datum.le ⟨2021, 1, 1⟩ t
+def meldeStrafeGiltAm (katasterMeldung : Bool) (t : Datum) : Bool :=
+  Datum.le (if katasterMeldung then ⟨2021, 1, 1⟩ else inkrafttreten) t
 
 /-! ## Beispiele und Sätze -/
 
@@ -243,11 +261,13 @@ example : antragZeit 2027 ⟨2027, 1, 14⟩ = some nein := rfl
 example : antragZeit 2027 ⟨2027, 1, 15⟩ = some ja := rfl
 example : prioritaetsKriteriumGilt 100 10000 = false := rfl
 example : prioritaetsKriteriumGilt 101 10000 = true := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 7999 nein = ja := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 8000 nein = nein := rfl
-example : nichtInanspruchnahmeStrafbar false 10000 0 nein = nein := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 0 ja = nein := rfl
-example : nichtInanspruchnahmeStrafbar true 10000 0 offen = offen := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 7999 nein = ja := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 8000 nein = nein := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none false 10000 0 nein = nein := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 0 ja = nein := rfl
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 0 offen = offen := rfl
+example : nichtInanspruchnahmeStrafbar .wiederbepflanzung ⟨2023, 5, 1⟩ ⟨2026, 7, 31⟩ none true 10000 0 nein = nein := rfl
+example : nichtInanspruchnahmeStrafbar .wiederbepflanzung ⟨2022, 5, 1⟩ ⟨2025, 7, 31⟩ none true 10000 0 nein = ja := rfl
 example : hoechststrafeAchtzigProzentCent 2 = 50000 := rfl
 example : strafrahmenAuspflanzungCent 100 = (1500, 3500) := rfl
 example : versuchsMeldung ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = some ja := by decide +kernel
@@ -268,18 +288,22 @@ example : rodungsStrafbar ⟨2027, 3, 12⟩ ⟨2027, 7, 13⟩ offen = some offen
 example : rodungsStrafbar ⟨2027, 3, 10⟩ ⟨2027, 7, 11⟩ nein = some offen := by decide +kernel
 example : rodungsStrafbar ⟨2020, 12, 14⟩ ⟨2021, 7, 11⟩ nein = none := rfl
 example : rodungsStrafeMindestensCent 1000 = 60000 := rfl
-example : meldeStrafeGiltAm ⟨2020, 12, 31⟩ = false := rfl
-example : meldeStrafeGiltAm ⟨2021, 1, 1⟩ = true := rfl
+example : meldeStrafeGiltAm true ⟨2020, 12, 31⟩ = false := rfl
+example : meldeStrafeGiltAm true ⟨2021, 1, 1⟩ = true := rfl
+example : meldeStrafeGiltAm false ⟨2020, 12, 31⟩ = true := rfl
+example : meldeStrafeGiltAm false ⟨2020, 12, 14⟩ = false := rfl
 
 /-! ## Befunde -/
 
 /-- Höhere Gewalt nimmt die Strafbarkeit der nicht genutzten Genehmigung weg, wie weit die Nutzung auch zurückbleibt
 (§ 14 Abs 2). -/
-theorem hoehere_gewalt_befreit (a : Bool) (g i : Nat) : nichtInanspruchnahmeStrafbar a g i ja = nein := by
+theorem hoehere_gewalt_befreit (art : Genehmigungsart) (e abl : Datum) (m : Option Datum) (a : Bool) (g i : Nat) :
+    nichtInanspruchnahmeStrafbar art e abl m a g i ja = nein := by
   unfold nichtInanspruchnahmeStrafbar
-  cases a && unterAchtzig g i <;> rfl
+  cases a && unterAchtzig g i && !unionsrechtOhneSanktion art e abl m <;> rfl
 
-example : nichtInanspruchnahmeStrafbar true 20000 100 ja = nein := hoehere_gewalt_befreit true 20000 100
+example : nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 20000 100 ja = nein :=
+  hoehere_gewalt_befreit _ _ _ _ _ _ _
 
 /-- Eine Fläche unter 500 m2 nur für den Haushalt fällt aus dem Weinbaukataster (§ 11 Abs 5), die mit 500 m2 nicht. -/
 theorem geringfuegig_nicht_im_kataster :

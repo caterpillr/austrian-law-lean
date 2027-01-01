@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Alle Funktionen mit Datum geben für frühere Tage als den 4. Juli 2024 `none` (`inkrafttreten`). Was davor galt (§ 5 Bgld. PSG 2019 und § 83
+`vertreibungErlaubt`, `abschussErlaubt`, `meldungRechtzeitig`, `netzGeeignet` und `beitrag` geben für frühere Tage als den 4. Juli 2024 `none` (`inkrafttreten`). Was davor galt (§ 5 Bgld. PSG 2019 und § 83
 Bgld. JagdG 2017, § 18 Abs 2), ist nicht modelliert.
 
 ## Rechtsprechung
@@ -137,7 +137,7 @@ def gemeindenJaeger : List String :=
    "Schützen am Gebirge", "Siegendorf", "Sigleß", "Strem", "Tadten", "Tobaj", "Trausdorf an der Wulka", "Wallern im Burgenland",
    "Weiden am See", "Winden am See", "Zemendorf-Stöttera"]
 
-/-- § 3 Abs 1 Z 3: Gemeinden der Vertreibung durch Weingartenhüter. Anders als Z 2 mit Jennersdorf und Wulkaprodersdorf, ohne Tobaj. -/
+/-- § 3 Abs 1 Z 3: Gemeinden der Vertreibung durch Weingartenhüter. Anders als Z 2 mit Jennersdorf und Wulkaprodersdorf, ohne Eisenstadt und Tobaj. -/
 def gemeindenHueter : List String :=
   ["Andau", "Antau", "Apetlon", "Breitenbrunn am Neusiedler See", "Bruckneudorf-Kaisersteinbruch", "Deutschkreutz", "Donnerskirchen",
    "Eberau", "Edelstal", "Eltendorf", "Frauenkirchen", "Gerersdorf-Sulz", "Gols", "Großhöflein", "Großwarasdorf", "Güssing",
@@ -204,7 +204,7 @@ def imVertreibungsZeitraum (t : Datum) : Bool :=
 
 /-- §§ 3 bis 5: Steht das Gesetz der gemeinsamen Maßnahme am Tag `t` nicht entgegen? `ja`: die Gemeinde steht in der Liste der Methode, die
 Bedingungen der Buchstaben, der Zeitraum und § 5 Abs 2 sind erfüllt; `none` vor dem 4. Juli 2024. Andere nach § 3 Abs 2 genehmigte
-Maßnahmen sind nicht erfasst. @key 20001468/p3@LBG40026713/abs1 @key 20001468/p5@LBG40026715/abs2 -/
+Maßnahmen sind nicht erfasst. Annahme: Die Gemeinde führt die Maßnahme durch oder lässt sie durchführen (§ 5 Abs 1). @key 20001468/p3@LBG40026713/abs1 @key 20001468/p5@LBG40026715/abs2 -/
 def vertreibungErlaubt (v : Vertreibung) (t : Datum) : Option Wertung :=
   if Datum.lt t inkrafttreten then none
   else some (und (und (ofBool ((gemeinden v.methode).contains v.gemeinde && imVertreibungsZeitraum t)) (methodenBedingung v))
@@ -249,6 +249,8 @@ structure Abschuss where
   hoechstzahl : Nat
   /-- § 11 Abs 2: gehört zum Kreis der Berechtigten, von der Gemeinde herangezogen. -/
   berechtigt : Bool
+  /-- § 11 Abs 1 Satz 1: Brut- und Aufzuchtzeit der Stare. -/
+  brutUndAufzuchtzeit : Wertung
   /-- § 11 Abs 3 Z 1: Reifegrad erreicht. -/
   reif : Wertung
   /-- § 9 und § 11 Abs 3 Z 2: andere Maßnahmen zeigen keine ausreichende Wirkung. -/
@@ -262,14 +264,14 @@ def kontingentFrei (bisher hoechstzahl : Nat) : Bool := decide (bisher < min hoe
 def imAbschussZeitraum (t : Datum) : Bool :=
   Datum.le ⟨t.jahr, 7, 15⟩ t && Datum.le t ⟨t.jahr, 11, 15⟩
 
-/-- §§ 9 bis 11: Steht das Gesetz dem Abschuss eines Stars am Tag `t` nicht entgegen? `none` vor dem 4. Juli 2024. Ob die Brutzeit außerhalb
-des Zeitraums liegt, regelt § 11 Abs 1 nicht gesondert. @key 20001468/p10@LBG40026720/abs1 @key 20001468/p10@LBG40026720/abs3
+/-- §§ 9 bis 11: Steht das Gesetz dem Abschuss eines Stars am Tag `t` nicht entgegen? `none` vor dem 4. Juli 2024. Das Verbot während der
+Brut- und Aufzuchtzeit (§ 11 Abs 1 Satz 1) ist eine Eingabe, weil das Gesetz diese Zeit nicht nach Tagen bestimmt. @key 20001468/p10@LBG40026720/abs1 @key 20001468/p10@LBG40026720/abs3
 @key 20001468/p11@LBG40026721/abs3 -/
 def abschussErlaubt (a : Abschuss) (t : Datum) : Option Wertung :=
   if Datum.lt t inkrafttreten then none
   else some (und (und (ofBool (gemeindenAbschuss.contains a.gemeinde && waffeZulaessig a.waffe && a.beiTageslicht &&
       kontingentFrei a.bisher a.hoechstzahl && imAbschussZeitraum t && a.berechtigt)) a.selektivErforderlich)
-    (und a.reif a.andereWirkungslos))
+    (und (nicht a.brutUndAufzuchtzeit) (und a.reif a.andereWirkungslos)))
 
 /-- § 13 Abs 1: Wurden die Abschusszahlen innerhalb von zwei Wochen nach dem Ende des angeordneten Abschusszeitraums gemeldet?
 `none` für Zeiträume, die vor dem Inkrafttreten enden. @key 20001468/p13@LBG40026723/abs1 -/
@@ -362,7 +364,7 @@ def musterVertreibung : Vertreibung :=
 /-- Abschuss in Rust mit Jagdwaffe, ohne Kontingentverbrauch. -/
 def musterAbschuss : Abschuss :=
   { gemeinde := "Rust", selektivErforderlich := ja, waffe := ⟨true, false, 5⟩, beiTageslicht := true, bisher := 0, hoechstzahl := 500,
-    berechtigt := true, reif := ja, andereWirkungslos := ja }
+    berechtigt := true, brutUndAufzuchtzeit := nein, reif := ja, andereWirkungslos := ja }
 
 example : vertreibungErlaubt musterVertreibung ⟨2027, 8, 1⟩ = some ja := by decide +kernel
 example : vertreibungErlaubt musterVertreibung ⟨2027, 7, 9⟩ = some nein := by decide +kernel
@@ -442,7 +444,7 @@ theorem alte_netze_ende_2026 :
     netzGeeignet true (.rechteck 40 40) true ⟨2026, 3, 1⟩ = some true ∧
       netzGeeignet true (.rechteck 40 40) true ⟨2026, 3, 2⟩ = some false := ⟨rfl, rfl⟩
 
-/-- Ein Abschuss ist bei erfülltem Kontingent von 500 nie erlaubt, auch wenn alle anderen Voraussetzungen vorliegen. -/
+/-- Ab 500 eingetragenen Abschüssen ist das Kontingent nicht mehr frei, welche Höchstzahl auch angegeben ist. -/
 theorem volles_kontingent_sperrt (b h : Nat) (hb : 500 ≤ b) : kontingentFrei b h = false := by
   unfold kontingentFrei
   simp only [decide_eq_false_iff_not]
