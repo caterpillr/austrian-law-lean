@@ -4,11 +4,9 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 /-!
 # Beamten-Kranken- und Unfallversicherung: Beitragsgrundlage, Beitragssätze und Aufteilung (§§ 19, 20, 21, 22 B-KUVG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
-§ 19 (`NOR40243377`), § 20 (`NOR40269486`), § 21 (`NOR40174441`), § 22 (`NOR40211873`). Eine kundgemachte künftige Fassung dieser
-Paragraphen gibt es nicht (Fassungen vom 2. Jänner 2027 und 1. Jänner 2030 abgefragt). Die Höchstbeitragsgrundlage und der Betrag der Selbstversicherung stehen für 2027
-noch nicht in den Anmerkungen zum Gesetz und bleiben Parameter (seit BGBl. II Nr. 386/2026 ist die tägliche
-Höchstbeitragsgrundlage 247 Euro).
+Fassung: Gesetzesnummer `10008215`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
+§ 19 (`NOR40243377`), § 20 (`NOR40269486`), § 21 (`NOR40174441`), § 22 (`NOR40211873`). Die Höchstbeitragsgrundlage 2027 (7 410 Euro je Monat) und der Betrag der Selbstversicherung 2027 (24,74 Euro) stehen in
+der Kundmachung BGBl. II Nr. 386/2026 (§§ 7 und 8); die Anmerkungen zum Gesetzestext führen sie noch nicht.
 
 Zitate:
 * **§ 19 Abs 1 Z 1:** „für die in § 1 Abs. 1 Z. 1 bis 5 und 14 lit. a genannten Versicherten a) das Gehalt oder der sonstige monatliche Bezug, b) die Haushaltszulage sowie Kinderzulage und Kinderzuschuss,
@@ -46,27 +44,26 @@ Abgefragt: `ris.py judikatur` zu `"B-KUVG §19"`, `"§20"`, `"§20b"`, `"§21"` 
 * **Das Runden der Teile kann einen Cent kosten (`gerundete_teile_nahe_gesamt`):** Weil § 22 Abs 6 jeden Teil auf Cent rundet, weicht die Summe der gerundeten Teile vom gerundeten Gesamtbeitrag um höchstens einen Cent ab.
 * **Oberhalb der Höchstbeitragsgrundlage ändert mehr Bezug nichts (`ueber_hoechstgrundlage_gleich`):** Beitrag und Anteile hängen nur vom gekappten Bezug ab. Bei 30 Tagen ist die Grenze für 2026 6 930 Euro (`hoechstgrundlage_2026`).
 * **Sonderzahlungen werden bis zum Doppelten der Jänner-Höchstbeitragsgrundlage berücksichtigt (`sonderzahlung_gedeckelt`).**
-* **Der Betrag der Selbstversicherung 2026 folgt aus 2025 und der Aufwertungszahl (`selbstversicherung_2026_nachgerechnet`).**
+* **Der Betrag der Selbstversicherung 2026 folgt aus 2025 und der Aufwertungszahl (`selbstversicherung_2026_nachgerechnet`), der Betrag 2027 aus 2026 (`bkuvg_selbstversicherung_2027_nachgerechnet`).**
 
 Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `beitrag_monoton`, `ueber_hoechstgrundlage_gleich`, `gerundete_teile_nahe_gesamt` und die Beispiele.
 
 **Annahmen und Lesarten:**
 * Rundung auf Cent: Das Modell rundet kaufmännisch (halbe Cent nach oben). Der Wortlaut des § 22 Abs 6 sagt nur „auf Cent zu runden“ (Lesart). Der Gesamtbeitrag (nicht gesetzlich gerundet) wird in `beitrag` ebenso gerundet.
-* Die Höchstbeitragsgrundlage je Kalendertag ist ein Parameter (23 100 Cent für 2026 aus `ASVG.Beitragsgrundlage.hbgTag2026`); das Modell prüft, dass 30 Tage 6 930 Euro ergeben (Anmerkung zu § 19).
+* Die Höchstbeitragsgrundlage je Kalendertag ist ein Parameter (23 100 Cent für 2026, 24 700 Cent für 2027 aus `ASVG.Beitragsgrundlage.hbgTag2027`); das Modell prüft, dass 30 Tage 6 930 Euro ergeben (Anmerkung zu § 19).
 * Der Beitrag auf Sonderzahlungen rechnet mit demselben Satz auf die bis zum Doppelten der Jänner-Höchstbeitragsgrundlage gedeckelte Summe aller im Kalenderjahr fälligen Sonderzahlungen (§ 21 Abs 1).
 * Für die Beitragsgrundlage nimmt das Modell den Bezug (Cent je Beitragszeitraum) als gegeben; welche Bezugsbestandteile dazugehören (§ 19 Abs 1), ist Eingabe.
 
 ## Nicht modelliert
 
-* Beitragsgrundlagen der anderen Gruppen (§ 19 Abs 1 Z 2 bis 8), Abs 2 bis 5 (Karenzurlaub, Kürzung der Bezüge: letzte Beitragsgrundlage mit Anpassung um den Referenzbetrag), Abs 7 (Mehrfachversicherung), Abs 8.
-* Zusatzbeitrag der Pensionsbezieher nach § 20 Abs 2a (1,25 %), Beitrag der Selbstversicherten für andere Gruppen, Pauschalbeitrag nach § 20d, Beiträge in der Unfallversicherung (§§ 25, 26: Dienstgeberbeiträge, Satzung).
-* Aufteilung nach § 22 Abs 2 (Karenzurlaub), Abs 4 (Kürzung der Bezüge: Dienstgeber trägt den Unterschiedsbetrag), Einzahlung und Abzug (§§ 23, 24), Beitragsgrundlagenmeldung.
+* In diesem Modul nicht: die Beitragsgrundlagen der anderen Gruppen und die übrigen Fälle der §§ 19 bis 22 und 23 bis 24b (Karenzurlaub, Kürzung, Mehrfachversicherung, Zusatzbeitrag, Einzahlung): siehe `BKUVG.BeitraegeKrankenversicherung`.
+* Beiträge der Unfallversicherung: siehe `BKUVG.Unfallbeitraege`.
 * Das Zusammentreffen des Waisenversorgungsgenusses mit den Beitragsarten der Abs 1a bis 1c (der Wortlaut nennt es nur in Abs 1).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 20, 21, 22 B-KUVG (Beitragsgrundlage, Höchstbeitragsgrundlage 2026, Beitragssätze, Aufteilung, Sonderzahlungen, Selbstversicherung) | `hoechstgrundlage_2026`, `anteile_summe_gleich_gesamtsatz`, `gerundete_teile_nahe_gesamt`, `waise_dienstgeber_traegt_alles`, `beitrag_monoton`, `sonderzahlung_gedeckelt`, `selbstversicherung_2026_nachgerechnet`
+-- Modultabelle: §§ 19, 20, 21, 22 B-KUVG (Beitragsgrundlage, Höchstbeitragsgrundlage 2026, Beitragssätze, Aufteilung, Sonderzahlungen, Selbstversicherung) | `hoechstgrundlage_2026`, `anteile_summe_gleich_gesamtsatz`, `gerundete_teile_nahe_gesamt`, `waise_dienstgeber_traegt_alles`, `beitrag_monoton`, `sonderzahlung_gedeckelt`, `selbstversicherung_2026_nachgerechnet`, `bkuvg_selbstversicherung_2027_nachgerechnet`
 
 namespace AustrianLawLean.BKUVG.Beitraege
 
@@ -146,7 +143,8 @@ structure Anteile where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1, 1a bis 1c, 6: Aufteilung der Beitragslast mit Rundung jedes Teils auf Cent. Ist die Beitragsgrundlage ein Waisenversorgungsgenuss
-    (`waise`), trägt der Dienstgeber den Beitrag der Art `allgemein` allein (§ 22 Abs 1 zweiter Halbsatz). -/
+    (`waise`), trägt der Dienstgeber den Beitrag der Art `allgemein` allein (§ 22 Abs 1 zweiter Halbsatz).
+    @key p22/abs1 @key p22/abs1a @key p22/abs1b @key p22/abs1c @key p22/abs6 -/
 def anteile (a : Beitragsart) (waise : Bool) (bgl : Nat) : Anteile :=
   if waise && a == .allgemein then
     { versicherter := 0, dienstgeber := beitrag .allgemein bgl }
@@ -217,6 +215,22 @@ theorem selbstversicherung_2026_nachgerechnet :
     selbstversicherungFolgejahr selbstversicherung2025 ASVG.Pflichtversicherung.aufwertungszahl2026 = selbstversicherung2026 := by
   decide
 
+/-- § 19 Abs 6 mit § 7 der Kundmachung BGBl. II Nr. 386/2026: Höchstbeitragsgrundlage je Monat 2027 in Cent: 7 410,00 Euro. -/
+def hoechstgrundlageMonat2027 : Nat := 741000
+
+/-- § 20 Abs 3 mit § 8 Z 1 der Kundmachung BGBl. II Nr. 386/2026: Selbstversicherungsbeitrag 2027 in Cent (24,74 Euro). -/
+def selbstversicherung2027 : Nat := 2474
+
+/-- Die kundgemachten 7 410 Euro sind 30 Tage zu 247 Euro. -/
+theorem bkuvg_hoechstgrundlage_2027 :
+    ASVG.Beitragsgrundlage.hbgTag2027 * beitragszeitraumTage = hoechstgrundlageMonat2027 := by
+  decide
+
+/-- Der Betrag 2027 folgt aus dem Betrag 2026 und der Aufwertungszahl 2027 (1,046). -/
+theorem bkuvg_selbstversicherung_2027_nachgerechnet :
+    selbstversicherungFolgejahr selbstversicherung2026 ASVG.Beitragsgrundlage.aufwertungszahl2027 = selbstversicherung2027 := by
+  decide
+
 /-! ## Beispiele -/
 
 /-- Nicht-Leerheit: Ein Beamter mit 4 000 Euro Monatsbezug (400 000 Cent, unter der Höchstbeitragsgrundlage) zahlt 7,635 %: 30 540 Cent, davon trägt er
@@ -254,5 +268,8 @@ theorem beispiel_sonderzahlung :
 theorem beispiel_ruhegenuss :
     beitrag .allgemein 300000 = 22905 ∧ zusatzbeitragRuhebezug 300000 = 5700 := by
   decide
+
+/-- Der Zusatzbeitrag von 1,9 % auf den Cent, an einem großen Betrag. -/
+theorem bkuvg_zusatzbeitrag_satz : zusatzbeitragRuhebezug 1000000000000 = 19000000000 := by decide
 
 end AustrianLawLean.BKUVG.Beitraege
