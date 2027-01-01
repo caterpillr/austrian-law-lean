@@ -2,6 +2,10 @@ import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.BKUVG.FreiwilligeVersicherung
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Leistungen
+import AustrianLawLean.BKUVG.Angehoerige
+import AustrianLawLean.BKUVG.Kostenerstattung
+import AustrianLawLean.BKUVG.Auszahlung
+import AustrianLawLean.BKUVG.Ruhen
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Pension
@@ -9,7 +13,7 @@ import AustrianLawLean.NVG.Pension
 /-!
 # Fragen: Sozialversicherung der Beamten und der Notare
 
-Beispielfragen an die Module von AP 156 (Beamten-Kranken- und Unfallversicherungsgesetz, B-KUVG; Notarversorgungsgesetz, NVG 2020). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026 (der Abschnitt über Versicherung und Weiterversicherung: 1. Jänner 2027).
+Beispielfragen an die Module von AP 156 (Beamten-Kranken- und Unfallversicherungsgesetz, B-KUVG; Notarversorgungsgesetz, NVG 2020). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026 (die Abschnitte zu §§ 31 bis 61 B-KUVG und zu Versicherung und Weiterversicherung: 1. Jänner 2027).
 Die Eurobeträge des NVG sind die Werte des Gesetzestextes von 2020; die jährlichen Anpassungsfaktoren stehen nicht im RIS und fehlen deshalb. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -27,12 +31,12 @@ theorem frage_beitrag_4000 :
   decide
 
 open BKUVG.Leistungen in
-/-- **Frage:** Ich habe am 10. Jänner 2024 eine Wahlarztrechnung bezahlt. Kann ich die Kostenerstattung noch am 11. Juli 2027 beantragen?
-    **Antwort:** Nein, der Anspruch auf Kostenerstattung ist bei sonstigem Verlust binnen 42 Monaten nach Inanspruchnahme der Leistung geltend zu machen (§ 43 Abs 2 B-KUVG); das Ende nach dem Modell (Lesart der Monatsrechnung) ist der 10. Juli 2027,
-    am 11. Juli ist der Anspruch verfallen. Ein Anspruch auf eine Sachleistung ist dagegen binnen zwei Jahren geltend zu machen (Abs 1). Wurde die Versicherungspflicht erst nachträglich festgestellt, verfällt der Anspruch frühestens zwei Jahre nach Rechtskraft dieser Feststellung. -/
+/-- **Frage:** Ich habe am 10. Jänner 2024 eine Wahlarztrechnung bezahlt. Kann ich die Kostenerstattung noch am 13. Juli 2027 beantragen?
+    **Antwort:** Nein, der Anspruch auf Kostenerstattung ist bei sonstigem Verlust binnen 42 Monaten nach Inanspruchnahme der Leistung geltend zu machen (§ 43 Abs 2 B-KUVG); die Frist endet rechnerisch am Samstag, dem 10. Juli 2027;
+    ob sie sich auf den Montag verschiebt, ist offen, am Dienstag ist der Anspruch jedenfalls verfallen. Ein Anspruch auf eine Sachleistung ist dagegen binnen zwei Jahren geltend zu machen (Abs 1). Wurde die Versicherungspflicht erst nachträglich festgestellt, verfällt der Anspruch frühestens zwei Jahre nach Rechtskraft dieser Feststellung. -/
 theorem frage_kostenerstattung_42_monate :
-    rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 10⟩ = true ∧ rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 11⟩ = false := by
-  decide
+    rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 12⟩ = .offen ∧ rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 13⟩ = .nein := by
+  decide +kernel
 
 open BKUVG.Versehrtenrente in
 /-- **Frage:** Ich bin nach einem Dienstunfall auch nach drei Monaten noch um 40 v. H. in der Erwerbsfähigkeit gemindert, meine Bemessungsgrundlage beträgt 3 000 Euro. Bekomme ich auch eine Zusatzrente und einen Kinderzuschuss für meine zwei Kinder?
@@ -88,5 +92,47 @@ open BKUVG.FreiwilligeVersicherung AustrianLawLean.Grundlagen.Wertung.Wertung in
 theorem frage_weiterversicherung_grundlage :
     weiterGrundlage 2027 none ja = some 741000 ∧ weiterGrundlage 2027 (some 50000) ja = some 113400 ∧
     weiterGrundlage 2027 (some 300000) nein = some 741000 := by decide
+
+/-! ## B-KUVG: Angehörige, Wahlarzt und Rückforderung -/
+
+open BKUVG.Angehoerige in
+/-- **Frage:** Mein Kind studiert in Österreich, ich bin Bundesbeamtin. Bleibt es bis zum 27. Geburtstag bei der BVAEB mitversichert?
+    **Antwort:** Ja, wenn die Ausbildung seine Arbeitskraft überwiegend beansprucht und es nicht selbst krankenversichert ist. Mit 27 endet das. An bestimmten Hochschulen braucht es zusätzlich Familienbeihilfe oder ein ernsthaftes, zielstrebiges Studium. Wer im Ausland arbeitet, gilt nicht als Angehöriger. -/
+theorem frage_bkuvg_kind_studium_mitversichert :
+    anspruch { verhaeltnis := .kind, alter := 26, ausbildungAnerkannt := true, ausbildungImAusland := false, abs9Ausschluss := .nein, auslandsErwerbAbs10 := .nein } = .angehoeriger ∧
+    anspruch { verhaeltnis := .kind, alter := 27, ausbildungAnerkannt := true, ausbildungImAusland := false, abs9Ausschluss := .nein, auslandsErwerbAbs10 := .nein } = .keinAngehoeriger .altersgrenze := by
+  decide
+
+open BKUVG.Angehoerige in
+/-- **Frage:** Mein Sohn studiert im Ausland und lebt dort. Ist er in Österreich bei der BVAEB noch mitversichert?
+    **Antwort:** Ja, im Rahmen der Altersgrenzen bleibt er Angehöriger, wenn die Ausbildung seine Arbeitskraft überwiegend beansprucht und er nicht selbst krankenversichert ist. Das gilt längstens bis 27. Ohne Ausbildung hilft der Auslandsaufenthalt nicht. -/
+theorem frage_bkuvg_kind_studium_ausland :
+    anspruch { verhaeltnis := .kind, alter := 22, aufenthaltInland := false, ausbildungAnerkannt := true, ausbildungImAusland := true, abs9Ausschluss := .nein, auslandsErwerbAbs10 := .nein } = .angehoeriger ∧
+    anspruch { verhaeltnis := .kind, alter := 22, aufenthaltInland := false, ausbildungImAusland := false, abs9Ausschluss := .nein, auslandsErwerbAbs10 := .nein } = .keinAngehoeriger .aufenthaltAusland := by
+  decide
+
+open BKUVG.Kostenerstattung in
+/-- **Frage:** Ich gehe in Österreich zum Wahlarzt. Wie viel ersetzt mir die BVAEB?
+    **Antwort:** So viel, wie sie einem Vertragsarzt gezahlt hätte, ohne Behandlungsbeitrag. Waren Sie im selben Versicherungsfall schon bei einem Vertragspartner, gibt es nichts. Bei Kosten unter dem Vertragstarif ist die Höhe offen. Der Arzt muss als Wahlarzt tätig sein dürfen. -/
+theorem frage_bkuvg_wahlarzt :
+    kostenersatz true false true 12000 10000 2000 = .betrag 8000 ∧ kostenersatz true true true 12000 10000 2000 = .ausgeschlossen ∧
+    kostenersatz true false true 9000 10000 0 = .offen := by
+  decide
+
+open BKUVG.Auszahlung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Die österreichische BVAEB hat mir vor Jahren zu viel bezahlt. Kann sie das noch zurückfordern?
+    **Antwort:** Das hängt davon ab, wann sie es erfahren hat und warum gezahlt wurde. Drei Jahre ab Kenntnis verjährt das Recht, im Streit nur auf Ihre Einwendung. Zurückgefordert wird nur bei falschen Angaben, verschwiegenen Tatsachen, verletzter Meldepflicht, wenn Sie den Fehler erkennen mussten, oder bei nachträglich festgestellter Weiterzahlung Ihrer Bezüge. -/
+theorem frage_bkuvg_rueckforderung :
+    rueckforderung .geld { bewusstUnwahr := nein, bewusstVerschwiegen := nein, meldevorschriftVerletzt := ja, musstErkennen := nein } nein nein ⟨2027, 3, 1⟩ ⟨2030, 3, 5⟩ = nein ∧
+    rueckforderung .geld { bewusstUnwahr := nein, bewusstVerschwiegen := nein, meldevorschriftVerletzt := nein, musstErkennen := nein } nein nein ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = nein := by
+  decide +kernel
+
+open BKUVG.Ruhen AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Ich bekomme eine Versehrtenrente von der österreichischen BVAEB und ziehe ins Ausland. Wird sie eingestellt?
+    **Antwort:** Nein, Versehrtenrenten und Hinterbliebenenrenten ruhen beim Auslandsaufenthalt nicht. Andere Geldleistungen ruhen, außer ein Abkommen oder die Zustimmung der BVAEB sieht anderes vor. Bei einer vorläufigen Versehrtenrente ist das offen. -/
+theorem frage_bkuvg_versehrtenrente_ausland :
+    auslandRuht .versehrtenrente true false nein nein nein nein = nein ∧ auslandRuht .geld true false nein nein nein nein = ja ∧
+    auslandRuht .vorlaeufigeRente true false nein nein nein nein = offen := by
+  decide
 
 end AustrianLawLean.Fragen.Beamtenversicherung
