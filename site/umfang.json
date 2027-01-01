@@ -1,4 +1,4 @@
-{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 159075, "Land": 110506}, "erwartet": {"Bund": 159075, "Land": 110502},"gesetze":[
+{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 159079, "Land": 110506}, "erwartet": {"Bund": 159079, "Land": 110502},"gesetze":[
 {"kreis":"Bund","gesetzesnummer":"10001622","titel":"Allgemeines bürgerliches Gesetzbuch","typ":"BG","dokumente":1380},
 {"kreis":"Bund","gesetzesnummer":"10008147","titel":"Allgemeines Sozialversicherungsgesetz","typ":"BG","dokumente":1122},
 {"kreis":"Bund","gesetzesnummer":"10001702","titel":"Unternehmensgesetzbuch","typ":"BG","dokumente":774},
@@ -6274,7 +6274,7 @@
 {"kreis":"Bund","gesetzesnummer":"20010572","titel":"Arzneimittel, die nicht in Verkehr gebracht werden dürfen","typ":"V","dokumente":11},
 {"kreis":"Bund","gesetzesnummer":"20010577","titel":"Zusammenarbeit im Bereich der grenzüberschreitenden Sicherung des Luftraums gegen nichtmilit. Bedroh","typ":"Vertrag – Schweiz","dokumente":11},
 {"kreis":"Bund","gesetzesnummer":"20010642","titel":"Luftfahrt – Abkommen über die Internationale Zivilluftfahrt – P14","typ":"Vertrag – Multilateral","dokumente":11},
-{"kreis":"Bund","gesetzesnummer":"20010649","titel":"Sozialhilfe-Grundsatzgesetz","typ":"BG","dokumente":11},
+{"kreis":"Bund","gesetzesnummer":"20010649","titel":"Sozialhilfe-Grundsatzgesetz","typ":"BG","dokumente":15},
 {"kreis":"Bund","gesetzesnummer":"20010693","titel":"Entrichtung von Abgaben im Wege des SEPA-Lastschriftverfahrens","typ":"V","dokumente":11},
 {"kreis":"Bund","gesetzesnummer":"20010727","titel":"Web-Zugänglichkeits-Gesetz","typ":"BG","dokumente":11},
 {"kreis":"Bund","gesetzesnummer":"20010751","titel":"Abkommen über die Zusammenarbeit in den Bereichen der Bildung, der Wissenschaft und der Kultur (Ukra","typ":"Vertrag – Ukraine","dokumente":11},
