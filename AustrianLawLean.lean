@@ -453,6 +453,7 @@ import AustrianLawLean.Alltagsfristen.AVRAG
 import AustrianLawLean.Alltagsfristen.AZHG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.BauprodG
+import AustrianLawLean.Alltagsfristen.BDG1
 import AustrianLawLean.Alltagsfristen.BDG2
 import AustrianLawLean.Alltagsfristen.BDG3
 import AustrianLawLean.Alltagsfristen.BEinstG
@@ -645,6 +646,7 @@ import AustrianLawLean.Altersgrenzen.ASVG16
 import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
+import AustrianLawLean.Altersgrenzen.BDG1
 import AustrianLawLean.Altersgrenzen.BDG3
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
@@ -1386,13 +1388,17 @@ import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.BBPG.Witwen
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
+import AustrianLawLean.BDG.Dienstverhaeltnis
 import AustrianLawLean.BDG.Dienstzeit
 import AustrianLawLean.BDG.Disziplinar
 import AustrianLawLean.BDG.Ernennung
 import AustrianLawLean.BDG.Freistellung
+import AustrianLawLean.BDG.Grundausbildung
 import AustrianLawLean.BDG.Karenzurlaub
+import AustrianLawLean.BDG.Laufbahn
 import AustrianLawLean.BDG.Leistungsfeststellung
 import AustrianLawLean.BDG.Mandat
+import AustrianLawLean.BDG.Mandatsfreistellung
 import AustrianLawLean.BDG.Meldungen
 import AustrianLawLean.BDG.Nebenpflichten
 import AustrianLawLean.BDG.Ruhestand
@@ -1401,6 +1407,7 @@ import AustrianLawLean.BDG.Teilzeit
 import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.UrlaubVerbrauch
 import AustrianLawLean.BDG.Verwendung
+import AustrianLawLean.BDG.Weiterbildung
 import AustrianLawLean.BDG.Zuteilung
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
@@ -2908,6 +2915,7 @@ import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtendienstzeit
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
+import AustrianLawLean.Fragen.BeamtenLaufbahn
 import AustrianLawLean.Fragen.BeamtenUebergang
 import AustrianLawLean.Fragen.Beamtenurlaub
 import AustrianLawLean.Fragen.Beamtenversicherung
