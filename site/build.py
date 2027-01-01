@@ -2049,6 +2049,7 @@ FRAGEN_GRUPPE = {
     "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
     "UmwelthaftungAnlagen": 5,  # AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean
     "PatientenLaender": 2,  # AustrianLawLean/Fragen/PatientenLaender.lean
+    "GeodatenLaender": 2,  # AustrianLawLean/Fragen/GeodatenLaender.lean
     "VbgPflegeheimG": 2,  # AustrianLawLean/Fragen/VbgPflegeheimG.lean
     "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
     "UniversitaetOrganeUndForschung": 2,  # AustrianLawLean/Fragen/UniversitaetOrganeUndForschung.lean (§§ 23, 25, 26, 35a, 35b, 40 UG)

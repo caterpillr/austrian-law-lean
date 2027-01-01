@@ -3014,6 +3014,7 @@ import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.GentechnikVorsorge
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.Fragen.GenVerschG
+import AustrianLawLean.Fragen.GeodatenLaender
 import AustrianLawLean.Fragen.Gerichte
 import AustrianLawLean.Fragen.Gerichtsstand
 import AustrianLawLean.Fragen.GerichtsstandBesonders
@@ -4026,6 +4027,7 @@ import AustrianLawLean.GenSpaltG.Spaltung
 import AustrianLawLean.GentechnikVorsorge.Fristen
 import AustrianLawLean.GenVerschG.Austritt
 import AustrianLawLean.GenVerschG.Beschluss
+import AustrianLawLean.GeoDIG.Gemeinsam
 import AustrianLawLean.Gerichte.Diagramm
 import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.GesAusG.Abfindung
@@ -5941,6 +5943,8 @@ import AustrianLawLean.OoeFwG.Funktionen
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGemVerbG.Organe
+import AustrianLawLean.OoeGeoDIG.Entgelt
+import AustrianLawLean.OoeGeoDIG.Zugang
 import AustrianLawLean.OoeGlBG.Entgelttransparenz
 import AustrianLawLean.OoeGlBG.Entschaedigung
 import AustrianLawLean.OoeGlBG.Fristen
@@ -7513,6 +7517,8 @@ import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGemKUFG.Fristen
 import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
+import AustrianLawLean.TirGeoDIG.Entgelt
+import AustrianLawLean.TirGeoDIG.Zugang
 import AustrianLawLean.TirGlBG.Entgelttransparenz
 import AustrianLawLean.TirGlBG.Entschaedigung
 import AustrianLawLean.TirGlBG.Kommissionen
@@ -8383,6 +8389,8 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgGeoDIG.Entgelt
+import AustrianLawLean.VlbgGeoDIG.Zugang
 import AustrianLawLean.VlbgGrStBG.Befreiung
 import AustrianLawLean.VlbgLRH.Berichte
 import AustrianLawLean.VlbgLSG.Landessymbole
