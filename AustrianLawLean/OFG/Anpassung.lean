@@ -30,7 +30,7 @@ Zitate:
 
 § 19 Abs 8 Z 2 OFG setzt § 11a Abs 3 erster Satz (Eurobeträge, Rundung) mit 1. Jänner 2002 in Kraft. § 11a in der
 modellierten Fassung gilt seit 1. Jänner 2005 (§ 19 Abs 9: Abs 5). Die Faktoren stehen für 2009 (§ 17g), 2018 bis 2022
-(§§ 17l bis 17p) im Gesetz und für 2023 bis 2026 in der Anmerkung des RIS zu § 17p (Verordnungen BGBl. II Nr. 419/2022,
+(§§ 17l bis 17p) im Gesetz, für 2027 in der Verordnung BGBl. II Nr. 409/2026 (Art. II § 1: 1,034) und für 2023 bis 2026 in der Anmerkung des RIS zu § 17p (Verordnungen BGBl. II Nr. 419/2022,
 402/2023, 364/2024 und 247/2025). Für die anderen Jahre setzt eine Verordnung nach § 11a Abs 1 den Faktor fest; `faktorGesetz`
 gibt dort `none`.
 
@@ -44,8 +44,8 @@ Anrechnung von Einkommen (`ECLI:AT:VWGH:2000:1998090098.X03`, `…X04`), nicht z
 * **Rundung auf volle 10 Cent, nie mehr als 5 Cent daneben (`anpassen_vielfaches_von_zehn`, `anpassen_abstand`):** Die Rechnung
   ist zudem monoton (`anpassen_mono`).
 * **Die Beträge folgen der Regel (`sterbegeld_reihe`, `sterbegeld_deckel_reihe`, `fonds_reihe`):** Das volle Sterbegeld, der
-  Deckel und der Fondsbetrag des § 6 Z 5 sind von 2002 bis 2026 in jedem Jahr aus dem Vorjahr mit einem einheitlichen Faktor
-  nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung. Die übrigen Faktoren setzen die
+  Deckel und der Fondsbetrag des § 6 Z 5 sind von 2002 bis 2027 in jedem Jahr aus dem Vorjahr mit einem einheitlichen Faktor
+  nachgerechnet; 2009 und 2018 bis 2027 ist es der Faktor des Gesetzes, der Anmerkung oder der Verordnung. Die übrigen Faktoren setzen die
   Verordnungen nach § 11a Abs 1 fest; gelesen ist die für 2005 (BGBl. II Nr. 504/2004: 1,015), die anderen sind aus den Beträgen
   erschlossen und nicht an den Verordnungen geprüft.
 * **Zwei Zahlen der RIS-Anmerkungen sind falsch:** Für das volle Sterbegeld 2005 nennt die Anmerkung zu § 12a 1 003,90 €,
@@ -105,7 +105,8 @@ theorem anpassen_mono {a b f g : Nat} (h : a ≤ b) (k : f ≤ g) : anpassen a f
 
 example : anpassen 100000 1000 ≤ anpassen 100000 1010 := anpassen_mono (Nat.le_refl _) (by decide)
 
-/-- Die Faktoren in Tausendstel, die das OFG selbst (§§ 17g, 17l bis 17p) oder die Anmerkung zu § 17p nennt.
+/-- Die Faktoren in Tausendstel, die das OFG selbst (§§ 17g, 17l bis 17p), die Anmerkung zu § 17p oder, für 2027, die
+Verordnung BGBl. II Nr. 409/2026 (Art. II § 1) nennt.
 @key 10008113/p17g
 @key 10008113/p17l
 @key 10008113/p17m
@@ -123,9 +124,10 @@ def faktorGesetz : Nat → Option Nat
   | 2024 => some 1097
   | 2025 => some 1046
   | 2026 => some 1027
+  | 2027 => some 1034
   | _ => none
 
-/-- Faktoren 2002 bis 2026, die die Beträge der RIS-Anmerkungen nachrechnen. Die Verordnungen nach § 11a Abs 1 setzen sie fest
+/-- Faktoren 2002 bis 2027, die die Beträge der RIS-Anmerkungen nachrechnen. Die Verordnungen nach § 11a Abs 1 setzen sie fest
 (für 2005 gelesen: BGBl. II Nr. 504/2004, 1,015); die übrigen für 2002 bis 2008 und 2010 bis 2017 sind aus den Beträgen
 **erschlossen** und nicht an den Verordnungen geprüft. Sie dienen nur der Prüfung der Reihen. -/
 def faktorRechnerisch : Nat → Option Nat
@@ -161,6 +163,12 @@ example : unterhaltsrenteNeu 133770 1058 (some 7977) = 141750 ∧ unterhaltsrent
 /-- Die Anmerkungen zu § 11 Abs 5 (lit a) folgen 2026 dem Faktor. -/
 theorem unterhaltsrente_2026_nach_faktor : unterhaltsrenteNeu 162650 1027 none = 167040 := by decide
 
+/-- Die Verordnung BGBl. II Nr. 409/2026 folgt mit dem Faktor 1,034 bei der Unterhaltsrente (lit a bis c) und den Zulagen
+nach § 11 Abs 2 und 10 der Regel des § 11a Abs 3. -/
+theorem ofg_werte_2027_nach_faktor :
+    unterhaltsrenteNeu 167040 1034 none = 172720 ∧ unterhaltsrenteNeu 153960 1034 none = 159190 ∧
+    unterhaltsrenteNeu 231130 1034 none = 238990 ∧ anpassen 7290 1034 = 7540 ∧ anpassen 40920 1034 = 42310 := by decide
+
 /-- **2023 nicht nach dem Faktor:** lit a 2022 133 770 Cent; mal 1,058 wären es 141 530, die Anmerkung nennt 141 750. -/
 theorem unterhaltsrente_2023_besondere_erhoehung :
     anpassen 133770 1058 = 141530 ∧ unterhaltsrenteNeu 133770 1058 (some 7980) = 141750 ∧ (141750 : Nat) ≠ 141530 := by decide
@@ -177,6 +185,7 @@ def fondsJahr : Nat → Option Nat
   | 2018 => some 86699050 | 2019 => some 88953230 | 2020 => some 92155550 | 2021 => some 95380990
   | 2022 => some 98242420 | 2023 => some 103940480 | 2024 => some 114022710 | 2025 => some 119267750
   | 2026 => some 122487980
+  | 2027 => some 126652570
   | _ => none
 
 /-- Stimmt der Betrag von `jahr` mit dem angepassten Betrag des Vorjahres? `none`, wenn ein Wert fehlt.
@@ -194,14 +203,14 @@ def sterbegeldVoll (jahr : Nat) : Option Nat :=
 def sterbegeldDeckel (jahr : Nat) : Option Nat :=
   if jahr = 2001 then some 38575 else (Rentenfuersorge.sterbegeldJahr jahr).map (·.2)
 
-/-- Der Deckel folgt der Regel in jedem Jahr von 2002 bis 2026. -/
-theorem sterbegeld_deckel_reihe : ∀ j ∈ (List.range 25).map (· + 2002), folgtRegel sterbegeldDeckel j = some true := by
+/-- Der Deckel folgt der Regel in jedem Jahr von 2002 bis 2027. -/
+theorem sterbegeld_deckel_reihe : ∀ j ∈ (List.range 26).map (· + 2002), folgtRegel sterbegeldDeckel j = some true := by
   decide
 
-/-- Das volle Sterbegeld folgt der Regel in jedem Jahr von 2002 bis 2026. -/
-theorem sterbegeld_reihe : ∀ j ∈ (List.range 25).map (· + 2002), folgtRegel sterbegeldVoll j = some true := by decide
+/-- Das volle Sterbegeld folgt der Regel in jedem Jahr von 2002 bis 2027. -/
+theorem sterbegeld_reihe : ∀ j ∈ (List.range 26).map (· + 2002), folgtRegel sterbegeldVoll j = some true := by decide
 
-/-- Der Fondsbetrag folgt der Regel in jedem Jahr von 2002 bis 2026. @key 10008113/p6/z5/satz1 -/
-theorem fonds_reihe : ∀ j ∈ (List.range 25).map (· + 2002), folgtRegel fondsJahr j = some true := by decide
+/-- Der Fondsbetrag folgt der Regel in jedem Jahr von 2002 bis 2027. @key 10008113/p6/z5/satz1 -/
+theorem fonds_reihe : ∀ j ∈ (List.range 26).map (· + 2002), folgtRegel fondsJahr j = some true := by decide
 
 end AustrianLawLean.OFG.Anpassung

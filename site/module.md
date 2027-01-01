@@ -1408,6 +1408,7 @@
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
 | [`Betraege/KKAO.lean`](AustrianLawLean/Betraege/KKAO.lean) | Übersichtsseite Beträge: Aufenthaltskostenbeitrag im Spital in Kärnten (§ 57 K-KAO) | `zeileSpitalKaernten` |
 | [`Betraege/KoGeV.lean`](AustrianLawLean/Betraege/KoGeV.lean) | Übersichtsseite Beträge: ausgefallene Schlachtung im Großbetrieb (§§ 2 und 5 LMSVG-KoGeV) | `zeileAbsageSchlachtung` |
+| [`Betraege/KOVG.lean`](AustrianLawLean/Betraege/KOVG.lean) | Übersichtsseite Beträge: Grundrente, Pflegezulage und Witwengrundrente der Kriegsopferversorgung (§§ 11, 18, 35 KOVG) | `zeileGrundrente`, `zeilePflegezulage`, `zeileWitwenGrundrente` |
 | [`Betraege/KtnChG.lean`](AustrianLawLean/Betraege/KtnChG.lean) | Übersichtsseite Beträge: Ersparnis-Freibetrag nach § 6 Abs 8 lit b K-ChG | `ktn_chg_ersparnis_freibetrag` |
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
 | [`Betraege/LWAG.lean`](AustrianLawLean/Betraege/LWAG.lean) | Übersichtsseite Beträge: 300 € je Kind und Einkommensgrenzen (§ 3c LWA-G), Schulstartpaket (§ 3b LWA-G) | `zeileLwagZuwendung`, `zeileLwagGrenzen`, `zeileLwagSchulstartpaket` |
@@ -3828,9 +3829,9 @@
 | [`KOVG/Leistungsbetrag.lean`](AustrianLawLean/KOVG/Leistungsbetrag.lean) | §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege` |
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
 | [`KOVG/Orthopaedie.lean`](AustrianLawLean/KOVG/Orthopaedie.lean) | §§ 32, 49 KOVG, orthopädische Versorgung und Reisekosten | `kovg_fahrtklasse_monoton`, `kovg_reisekosten_grenzen` |
-| [`KOVG/Pflegezulage.lean`](AustrianLawLean/KOVG/Pflegezulage.lean) | §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025` |
+| [`KOVG/Pflegezulage.lean`](AustrianLawLean/KOVG/Pflegezulage.lean) | §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025`, `angaben_2027_aus_2026` |
 | [`KOVG/Rehabilitation.lean`](AustrianLawLean/KOVG/Rehabilitation.lean) | §§ 8, 21, 22, 22a, 22b KOVG, Ausbildung, Versicherung und Zuschüsse | `kovg_jugend_mindestens`, `kovg_zuschuss_ohne_voraussetzung` |
-| [`KOVG/Rente.lean`](AustrianLawLean/KOVG/Rente.lean) | §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat` |
+| [`KOVG/Rente.lean`](AustrianLawLean/KOVG/Rente.lean) | §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat`, `kovg_grundrenten_verordnung_2027` |
 | [`KOVG/RenteAllaussagen.lean`](AustrianLawLean/KOVG/RenteAllaussagen.lean) | § 11 Abs 1 und 2 KOVG | `satz_mono`, `voraussetzungenAbs2_iff` |
 | [`KOVG/Ruhen.lean`](AustrianLawLean/KOVG/Ruhen.lean) | § 29 KOVG, Ruhen während der Heilbehandlung | `kovg_einstellung_vierter_monat`, `kovg_weiterzahlung_drei_monate` |
 | [`KOVG/Schwerstbeschaedigt.lean`](AustrianLawLean/KOVG/Schwerstbeschaedigt.lean) | § 11a KOVG, VwGH 99/09/0122 | `summe_125_offen`, `eine_kleine_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger` |

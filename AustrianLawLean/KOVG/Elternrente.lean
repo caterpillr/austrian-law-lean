@@ -18,7 +18,11 @@ Zitate:
 
 ## Geltungsbeginn
 
-Gerechnet werden die Beträge für 2026 (`none` für andere Jahre). Die Regeln der §§ 44 und 45 gelten in ihren genannten
+Gerechnet werden die Beträge für 2026 und 2027 (`none` für andere Jahre). Die Werte
+2027 stammen aus der Verordnung BGBl. II Nr. 409/2026 (kundgemacht am
+30. Dezember 2026, in Kraft seit 1. Jänner 2027); in den am 1. Jänner 2027 abgerufenen konsolidierten Paragraphen des RIS
+(Stichprobe §§ 11, 18, 35, 46 KOVG, § 11 OFG) fehlen sie noch, die Dokumentnummern bleiben.
+Die Mindestbeträge des § 46 Abs 5 nennt die Verordnung nicht; sie bleiben 5,09 € und 10,17 €. Die Regeln der §§ 44 und 45 gelten in ihren genannten
 Fassungen, § 46 seit 1. 1. 2005 (§ 115 Abs 9); für frühere Ansprüche ist nichts gerechnet.
 
 ## Rechtsprechung
@@ -33,7 +37,8 @@ Fassungen, § 46 seit 1. 1. 2005 (§ 115 Abs 9); für frühere Ansprüche ist ni
 * **Die Elternrente nach § 46 Abs 1 wird ab der Einkommensgrenze nicht gezahlt, knapp darunter in Höhe des Mindestbetrags
   (`kovg_mindestbetrag_grenze`); ohne jedes Einkommen tritt der Richtsatz nach dem ASVG an ihre Stelle (`ohne_einkommen`).**
 
-**Annahmen:** (1) Die Beträge sind die der Anmerkungen des RIS für 2026; für andere Jahre `none`. (2) ‚insoweit zu zahlen,
+**Annahmen:** (1) Die Beträge sind die der Anmerkungen des RIS für 2026 und der Verordnung BGBl. II Nr. 409/2026 für 2027; für
+andere Jahre `none`. (2) ‚insoweit zu zahlen,
 als das Einkommen den Betrag nicht erreicht‘ wird als `min(Rente, Grenze minus Einkommen)` gelesen; die Erhöhung nach Abs 3
 als Differenz zum Schwellenbetrag. (3) Der Mindestbetrag setzt voraus, dass die Grenze noch nicht erreicht ist (gestützt
 auf § 52 Abs 2 Satz 4). Gerundet wird nach § 67 (der Mindestbetrag 5,09 € wird so zu 5,10 €). Beträge nur bei der
@@ -96,7 +101,7 @@ theorem arbeitsfaehigkeit_entfaellt :
     pruefungEntfaellt ⟨1971, 5, 15⟩ ⟨2026, 5, 14⟩ false = false ∧ pruefungEntfaellt ⟨1971, 5, 15⟩ ⟨2026, 5, 15⟩ false = true ∧
     pruefungEntfaellt ⟨1971, 5, 15⟩ ⟨2026, 5, 15⟩ true = false := by decide
 
-/-- § 46 KOVG: die Beträge 2026 in Cent (`paar`: Elternpaarrente; `erhoeht`: zwei oder mehr Kinder oder das einzige Kind durch
+/-- § 46 KOVG: die Beträge eines Jahres in Cent (`paar`: Elternpaarrente; `erhoeht`: zwei oder mehr Kinder oder das einzige Kind durch
 eine Dienstbeschädigung verloren). -/
 structure Betraege where
   rente : Nat
@@ -105,15 +110,21 @@ structure Betraege where
   mindest : Nat
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 1 bis 3 und 5 KOVG mit den Anmerkungen 1 bis 10. `none` für andere Jahre als 2026.
+/-- § 46 Abs 1 bis 3 und 5 KOVG mit den Anmerkungen 1 bis 10. 2027 nach BGBl. II Nr. 409/2026, Art. I § 2 Z 10 bis 12
+(die Mindestbeträge nennt sie nicht). `none` für andere Jahre als 2026 und 2027.
 @key 10008166/p46/abs1 -/
 def betraege (stichtag : Datum) (paar erhoeht : Bool) : Option Betraege :=
-  if stichtag.jahr ≠ 2026 then none
-  else some (match paar, erhoeht with
+  if stichtag.jahr = 2026 then some (match paar, erhoeht with
     | false, false => ⟨22570, 103170, 37200, 509⟩
     | false, true => ⟨27080, 105920, 37200, 509⟩
     | true, false => ⟨41410, 123100, 52020, 1017⟩
     | true, true => ⟨49660, 128470, 52020, 1017⟩)
+  else if stichtag.jahr = 2027 then some (match paar, erhoeht with
+    | false, false => ⟨23340, 106680, 38460, 509⟩
+    | false, true => ⟨28000, 109520, 38460, 509⟩
+    | true, false => ⟨42820, 127290, 53790, 1017⟩
+    | true, true => ⟨51350, 132840, 53790, 1017⟩)
+  else none
 
 /-- § 46 Abs 2 und 5: die bemessene Elternrente nach Abs 1 in Cent. -/
 def grundbetrag (b : Betraege) (einkommen : Nat) : Nat :=
@@ -124,7 +135,7 @@ def zuschlag (b : Betraege) (einkommen : Nat) : Nat := b.schwelle - einkommen
 
 /-- § 45 Abs 2 und § 46: die monatliche Elternrente in Cent bei der Erstfestsetzung. `arbeitsunfaehig`: nicht arbeitsfähig oder
 die Prüfung entfällt (`pruefungEntfaellt`). Ohne jedes Einkommen (`einkommen = 0`) tritt der Richtsatz an die Stelle von
-Abs 1 und 3 (Abs 4). `some 0`: nicht bedürftig oder arbeitsfähig. `none` für andere Jahre als 2026 und außer bei der
+Abs 1 und 3 (Abs 4). `some 0`: nicht bedürftig oder arbeitsfähig. `none` für andere Jahre als 2026 und 2027 und außer bei der
 Erstfestsetzung. Fällt später eine Voraussetzung weg, wird bis zum Monatsende gezahlt (§ 52 Abs 3,
 `KOVG.Leistungsbeginn.gezahltNachWegfall`).
 @key 10008166/p46/abs2
@@ -147,7 +158,23 @@ theorem beispiele_2026 :
     renteCent ⟨2026, 1, 1⟩ true false false true 130000 20000 = some 39770 ∧
     renteCent ⟨2026, 1, 1⟩ true false false false 130000 20000 = some 0 ∧
     renteCent ⟨2026, 1, 1⟩ false false false true 130000 20000 = none ∧
-    renteCent ⟨2027, 1, 1⟩ true false false true 130000 20000 = none := by decide
+    renteCent ⟨2028, 1, 1⟩ true false false true 130000 20000 = none := by decide
+
+/-- § 46 nach der Verordnung BGBl. II Nr. 409/2026: alle vier Spalten der Beträge 2027; am 31. Dezember 2026 gelten noch
+die alten. -/
+theorem kovg_elternrente_betraege_2027 :
+    betraege ⟨2026, 12, 31⟩ false false = some ⟨22570, 103170, 37200, 509⟩ ∧
+    betraege ⟨2027, 1, 1⟩ false false = some ⟨23340, 106680, 38460, 509⟩ ∧
+    betraege ⟨2027, 1, 1⟩ false true = some ⟨28000, 109520, 38460, 509⟩ ∧
+    betraege ⟨2027, 1, 1⟩ true false = some ⟨42820, 127290, 53790, 1017⟩ ∧
+    betraege ⟨2027, 12, 31⟩ true true = some ⟨51350, 132840, 53790, 1017⟩ ∧
+    betraege ⟨2028, 1, 1⟩ false false = none := by decide
+
+/-- § 46 Abs 2 und § 67 im Jahr 2027: knapp unter der Grenze von 1 066,80 € der gerundete Mindestbetrag, ab der Grenze
+nichts. -/
+theorem kovg_mindestbetrag_grenze_2027 :
+    renteCent ⟨2027, 1, 1⟩ true false false true 130000 106679 = some 510 ∧
+    renteCent ⟨2027, 1, 1⟩ true false false true 130000 106680 = some 0 := by decide
 
 /-- § 46 Abs 2, 5 und § 67: knapp unter der Grenze (1 031,70 €) der gerundete Mindestbetrag 5,10 €, ab der Grenze nichts. -/
 theorem kovg_mindestbetrag_grenze :
@@ -162,5 +189,11 @@ theorem ohne_einkommen (paar erhoeht : Bool) (r : Nat) :
 
 /-- Zu `ohne_einkommen`. -/
 example : renteCent ⟨2026, 1, 1⟩ true false false true 130000 0 = some 130000 := ohne_einkommen _ _ _
+
+/-- § 46: die übrigen Spalten der Beträge 2026. -/
+theorem kovg_elternrente_betraege_2026 :
+    betraege ⟨2026, 1, 1⟩ false true = some ⟨27080, 105920, 37200, 509⟩ ∧
+    betraege ⟨2026, 1, 1⟩ true false = some ⟨41410, 123100, 52020, 1017⟩ ∧
+    betraege ⟨2026, 1, 1⟩ true true = some ⟨49660, 128470, 52020, 1017⟩ := by decide
 
 end AustrianLawLean.KOVG.Elternrente

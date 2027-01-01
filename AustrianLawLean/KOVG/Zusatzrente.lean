@@ -17,7 +17,8 @@ einkommensabhängigen Renten (§ 113j Abs 1 Z 3) und für Beschädigte mit schon
 Antrag auf Zusatzrente oder Familienzulage (Z 5); auf Antrag gelten die Bestimmungen daher für Erstanträge (Z 6) und für
 den Diätzuschuss (Z 5). Ob eine Entscheidung von Amts wegen nach § 12 Abs 3 noch ergeht, ist offen und nicht modelliert.
 Die Funktion `zusatzrenteCent` gibt für einen Antrag, den § 113j ausschließt, `none`. Beträge nur 2025
-und 2026 (Anmerkungen des RIS zu §§ 12 und 14).
+bis 2027 (Anmerkungen des RIS zu §§ 12 und 14; 2027 die Verordnung BGBl. II Nr. 409/2026 (kundgemacht am 30. Dezember 2026, in Kraft seit 1. Jänner 2027),
+die in die konsolidierten Paragraphen noch nicht eingearbeitet ist).
 
 Zitate:
 * **§ 12 Abs 1 KOVG:** „Schwerbeschädigte, die das 18. Lebensjahr vollendet haben, erhalten zur Sicherung ihrer
@@ -105,7 +106,8 @@ open AustrianLawLean.KOVG.Pflegezulage
 
 /-- § 12 Abs 2 Satz 2 KOVG mit den Anmerkungen des RIS: Erhöhung der Einkommensgrenze je Familienzulage in Cent. -/
 def erhoehungJeZulageCent (stichtag : Datum) : Option Nat :=
-  if stichtag.jahr = 2025 then some 6040 else if stichtag.jahr = 2026 then some 6200 else none
+  if stichtag.jahr = 2025 then some 6040 else if stichtag.jahr = 2026 then some 6200
+  else if stichtag.jahr = 2027 then some 6410 else none
 
 /-- § 13 Abs 2 und 3 KOVG: monatliches Einkommen in Cent. `eigenesJahr` ist das Jahreseinkommen ohne Grundrente und
 Schwerstbeschädigtenzulage, `ehegatte` das monatliche Einkommen des im gemeinsamen Haushalt lebenden Ehegatten ohne
@@ -166,7 +168,7 @@ example : (26200 : Nat) ≤ 36200 :=
 @key 10008166/p16/abs1 -/
 def familienzulageCent (stichtag : Datum) : Option Nat := (erhoehungJeZulageCent stichtag).map (2 * ·)
 
-/-- § 16 Abs 1: 124,00 € im Jahr 2026, 120,80 € 2025, sonst unbekannt. -/
+/-- § 16 Abs 1: 124,00 € im Jahr 2026, 120,80 € 2025; 2024 unbekannt (2027: `kovg_familienzulage_2027`). -/
 theorem familienzulage_2026 :
     familienzulageCent ⟨2026, 1, 1⟩ = some 12400 ∧ familienzulageCent ⟨2025, 1, 1⟩ = some 12080 ∧
     familienzulageCent ⟨2024, 1, 1⟩ = none := by
@@ -272,6 +274,8 @@ def diaetBetragCent (stichtag : Datum) (gruppe : Nat) : Option Nat :=
     if gruppe = 1 then some 4770 else if gruppe = 2 then some 9550 else if gruppe = 3 then some 14320 else none
   else if stichtag.jahr = 2026 then
     if gruppe = 1 then some 4900 else if gruppe = 2 then some 9810 else if gruppe = 3 then some 14710 else none
+  else if stichtag.jahr = 2027 then
+    if gruppe = 1 then some 5070 else if gruppe = 2 then some 10140 else if gruppe = 3 then some 15210 else none
   else none
 
 /-- § 14 Abs 1 KOVG: die Betragsgruppe der Erkrankung; `none`, wenn § 14 dafür keinen Betrag nennt. Die Minderung bei der
@@ -300,6 +304,21 @@ theorem diaet_stufen :
     diaetCent ⟨2026, 1, 1⟩ true true .nierenMitDialyse = some 14710 ∧
     diaetCent ⟨2026, 1, 1⟩ true false .nierenMitDialyse = none ∧ diaetCent ⟨2026, 1, 1⟩ false true .nierenMitDialyse = none := by decide
 
+/-- § 14 Abs 1 und § 16 Abs 1 nach der Verordnung BGBl. II Nr. 409/2026: Diätzuschuss und Erhöhung je Familienzulage am
+Jahreswechsel; 2028 nicht bekannt. -/
+theorem kovg_zusatzbetraege_2027 :
+    diaetCent ⟨2026, 12, 31⟩ true true .nierenMitDialyse = some 14710 ∧
+    diaetCent ⟨2027, 1, 1⟩ true true .nierenMitDialyse = some 15210 ∧
+    diaetCent ⟨2027, 1, 1⟩ true true (.zuckerkrankheit 40) = some 5070 ∧
+    diaetCent ⟨2027, 12, 31⟩ true true (.zuckerkrankheit 45) = some 10140 ∧
+    diaetCent ⟨2028, 1, 1⟩ true true .nierenMitDialyse = none ∧
+    erhoehungJeZulageCent ⟨2026, 12, 31⟩ = some 6200 ∧ erhoehungJeZulageCent ⟨2027, 1, 1⟩ = some 6410 ∧
+    erhoehungJeZulageCent ⟨2028, 1, 1⟩ = none := by decide
+
+/-- § 16 Abs 1 im Jahr 2027: 128,20 €. -/
+theorem kovg_familienzulage_2027 :
+    familienzulageCent ⟨2027, 1, 1⟩ = some 12820 ∧ familienzulageCent ⟨2028, 1, 1⟩ = none := by decide
+
 /-- § 14 Abs 2 KOVG: Bei Ansprüchen aus mehreren Versorgungsleistungen gebührt der Zuschuss nur zu einer: nicht die Summe.
 Welche, sagt das Gesetz nicht; das Modell gibt die Zahl der Auszahlungen.
 @key 10008166/p14/abs2 -/
@@ -307,5 +326,9 @@ def diaetAuszahlungen (ansprueche : Nat) : Nat := min ansprueche 1
 
 /-- § 14 Abs 2: zwei Ansprüche, eine Auszahlung. -/
 theorem diaet_nur_einmal : diaetAuszahlungen 2 = 1 ∧ diaetAuszahlungen 0 = 0 := by decide
+
+/-- § 14 Abs 1: die drei Gruppen 2025 (BGBl. II Nr. 364/2024). -/
+theorem kovg_diaet_2025 :
+    [1, 2, 3, 4].map (diaetBetragCent ⟨2025, 12, 31⟩) = [some 4770, some 9550, some 14320, none] := by decide
 
 end AustrianLawLean.KOVG.Zusatzrente

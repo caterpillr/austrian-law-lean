@@ -12,7 +12,10 @@ Nr. 152/1957, Gesetzesnummer `10008166`: § 18 (`NOR40019698`), § 19 (`NOR12094
 ## Geltungsbeginn
 
 Die Beträge ab 1. 1. 2026 stehen in den Anmerkungen des RIS zu §§ 18, 20 und 20a (BGBl. II Nr. 247/2025), die für 2025
-ebendort (BGBl. II Nr. 364/2024). Das Modell gibt Beträge nur für 2025 und 2026 und sonst `none`. Die Beträge gelten für
+ebendort (BGBl. II Nr. 364/2024).
+Die Werte 2027 stammen aus der Verordnung BGBl. II Nr. 409/2026 (kundgemacht am 30. Dezember 2026, in Kraft seit 1. Jänner
+2027); in den am 1. Jänner 2027 abgerufenen konsolidierten Paragraphen des RIS
+(Stichprobe §§ 11, 18, 35, 46 KOVG, § 11 OFG) fehlen sie noch, die Dokumentnummern bleiben. Das Modell gibt Beträge nur für 2025 bis 2027 und sonst `none`. Die Beträge gelten für
 eine Zuerkennung oder Neubemessung (§ 113j Abs 1 Z 5, 6 und 8); wer die Zulage schon vor dem 1. 2. 2017 bezog, erhält sie
 als Teil des Leistungsbetrags (`KOVG/Leistungsbetrag.lean`).
 
@@ -35,6 +38,10 @@ Zitate:
 * **§ 63 Abs 3 KOVG:** „Die vervielfachten Beträge sind auf Beträge von vollen 10 Cent zu runden; hiebei sind Beträge
   unter 5 Cent zu vernachlässigen und Beträge von 5 Cent an auf 10 Cent zu ergänzen.“
 
+* **Art. I § 2 der Verordnung BGBl. II Nr. 409/2026:** ‚Die Beträge, die für das Kalenderjahr 2027 an die Stelle der im
+  Kriegsopferversorgungsgesetz 1957 genannten Beträge treten, werden unter Zugrundelegung der im BGBl. II Nr. 247/2025
+  angeführten Beträge wie folgt festgestellt‘
+
 ## Rechtsprechung
 
 VwGH 95/09/0120 (ECLI:AT:VWGH:1997:1995090120.X01, ebenso 81/09/0133): § 18 Abs 3 ist eine Spezialnorm; »Bei Vorliegen der
@@ -47,6 +54,8 @@ Treffer), 25. 12. 2026; die übrigen betreffen die Einstufung im Einzelfall, kei
 * **Die Beträge 2026 sind die Beträge 2025 mal 1,027, auf 10 Cent gerundet (`angaben_2026_aus_2025`):** Alle zehn hier
   geführten Werte (Pflegezulage I bis V, Blindenführzulage, drei Pauschbeträge, Familienzulagenbetrag in
   `KOVG/Zusatzrente.lean`) sind mit § 63 Abs 3 nachrechenbar. Der Faktor 1,027 steht in der Anmerkung zu § 113q.
+* **Die Beträge 2027 sind die Beträge 2026 mal 1,034, auf 10 Cent gerundet (`angaben_2027_aus_2026`):** Der Faktor steht
+  in Art. I § 1 der Verordnung BGBl. II Nr. 409/2026.
 * **Dauerndes Krankenlager hebt die Stufe mindestens auf III (`krankenlager_mindestens_III`).**
 * **Die aufgezählten Gliedmaßenverluste brauchen keine geprüfte Hilflosigkeit (`gliedmassen_ohne_hilflosigkeit`,
   VwGH 95/09/0120).**
@@ -82,7 +91,7 @@ der zustehenden Stufe (III, IV oder V), „um ein Drittel des Betrages der Pfleg
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025`
+-- Modultabelle: §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025`, `angaben_2027_aus_2026`
 
 namespace AustrianLawLean.KOVG.Pflegezulage
 
@@ -196,11 +205,13 @@ theorem blinden_stufen :
 
 /-! ## Beträge -/
 
-/-- § 18 Abs 4 KOVG mit den Anmerkungen des RIS: Pflegezulage je Stufe in Cent. Nur 2025 und 2026.
+/-- § 18 Abs 4 KOVG mit den Anmerkungen des RIS: Pflegezulage je Stufe in Cent. Nur 2025 bis 2027 (2027: BGBl. II Nr. 409/2026,
+Art. I § 2 Z 6).
 @key 10008166/p18/abs4 -/
 def pflegezulageCent (stichtag : Datum) (s : Stufe) : Option Nat :=
   if stichtag.jahr = 2025 then some (match s with | .I => 100310 | .II => 150370 | .III => 200560 | .IV => 250760 | .V => 300830)
   else if stichtag.jahr = 2026 then some (match s with | .I => 103020 | .II => 154430 | .III => 205980 | .IV => 257530 | .V => 308950)
+  else if stichtag.jahr = 2027 then some (match s with | .I => 106520 | .II => 159680 | .III => 212980 | .IV => 266290 | .V => 319450)
   else none
 
 /-- § 18 Abs 5 KOVG: erhöhte Stufe V der Pflegezulage in Dritteln von Cent (Betrag plus ein Drittel; das Gesetz sagt
@@ -210,7 +221,7 @@ def erhoehteStufeVDrittelcent (stichtag : Datum) : Option Nat := (pflegezulageCe
 
 /-- § 19 Abs 5 Satz 2 KOVG: Blindenzulage für Blinde (Abs 2), die infolge einer Dienstbeschädigung beide Hände verloren
 haben, in Dritteln von Cent: der Betrag der zustehenden Stufe `s` plus ein Drittel des Betrags der Stufe V. `none` für
-praktisch Blinde, für die Stufen I und II (kein Blinder hat sie) und außerhalb von 2025 und 2026.
+praktisch Blinde, für die Stufen I und II (kein Blinder hat sie) und außerhalb von 2025 bis 2027.
 @key 10008166/p19/abs5 -/
 def erhoehteBlindenzulageDrittelcent (stichtag : Datum) (sehen : Sehvermoegen) (s : Stufe) : Option Nat :=
   match sehen with
@@ -234,13 +245,14 @@ theorem erhoehte_blindenzulage :
     erhoehteBlindenzulageDrittelcent ⟨2026, 1, 1⟩ .praktischBlind .III = none ∧
     erhoehteBlindenzulageDrittelcent ⟨2024, 1, 1⟩ .blind .IV = none := by decide
 
-/-- § 20 KOVG: Blindenführzulage in Cent (nur Blinde im Sinn des § 19 Abs 2). `none`: nicht 2025 oder 2026, oder
+/-- § 20 KOVG: Blindenführzulage in Cent (nur Blinde im Sinn des § 19 Abs 2). `none`: nicht 2025 bis 2027, oder
 praktisch blind (kein Anspruch nach § 20, hier nicht als 0 geführt).
 @key 10008166/p20 -/
 def blindenfuehrzulageCent (stichtag : Datum) (s : Sehvermoegen) : Option Nat :=
   match s with
   | .praktischBlind => none
-  | .blind => if stichtag.jahr = 2025 then some 22390 else if stichtag.jahr = 2026 then some 22990 else none
+  | .blind => if stichtag.jahr = 2025 then some 22390 else if stichtag.jahr = 2026 then some 22990
+    else if stichtag.jahr = 2027 then some 23770 else none
 
 /-- § 20: nur Blinde. -/
 theorem fuehrzulage_nur_blinde :
@@ -253,6 +265,8 @@ def pauschbetragCent (stichtag : Datum) (ziffer : Nat) : Option Nat :=
     if ziffer = 1 then some 3380 else if ziffer = 2 then some 5380 else if ziffer = 3 then some 8990 else none
   else if stichtag.jahr = 2026 then
     if ziffer = 1 then some 3470 else if ziffer = 2 then some 5530 else if ziffer = 3 then some 9230 else none
+  else if stichtag.jahr = 2027 then
+    if ziffer = 1 then some 3590 else if ziffer = 2 then some 5720 else if ziffer = 3 then some 9540 else none
   else none
 
 /-- § 20a Abs 2 KOVG: Treffen mehrere Ziffern zu, werden ihre Beträge nebeneinander gewährt (`z1`, `z2`, `z3`: die
@@ -287,5 +301,33 @@ theorem angaben_2026_aus_2025 :
       pflegezulageCent ⟨2026, 1, 1⟩ s = (pflegezulageCent ⟨2025, 1, 1⟩ s).map (anpassen · 1027)) ∧
     anpassen 22390 1027 = 22990 ∧ anpassen 3380 1027 = 3470 ∧ anpassen 5380 1027 = 5530 ∧
     anpassen 8990 1027 = 9230 ∧ anpassen 6040 1027 = 6200 := by decide
+
+/-- Die Beträge der Verordnung BGBl. II Nr. 409/2026 für 2027 entsprechen den Beträgen 2026 mit dem Faktor 1,034 und der
+Rundung des § 63 Abs 3. -/
+theorem angaben_2027_aus_2026 :
+    (∀ s ∈ [Stufe.I, .II, .III, .IV, .V],
+      pflegezulageCent ⟨2027, 1, 1⟩ s = (pflegezulageCent ⟨2026, 1, 1⟩ s).map (anpassen · 1034)) ∧
+    (∀ z ∈ [1, 2, 3], pauschbetragCent ⟨2027, 1, 1⟩ z = (pauschbetragCent ⟨2026, 1, 1⟩ z).map (anpassen · 1034)) ∧
+    blindenfuehrzulageCent ⟨2027, 1, 1⟩ .blind = some (anpassen 22990 1034) ∧ anpassen 6200 1034 = 6410 := by decide
+
+/-- Der Jahreswechsel: am 31. Dezember 2026 gelten die Beträge 2026, am 1. Jänner 2027 die neuen; 2028 sind sie nicht
+bekannt. -/
+theorem kovg_zulagen_jahreswechsel_2027 :
+    pflegezulageCent ⟨2026, 12, 31⟩ .I = some 103020 ∧ pflegezulageCent ⟨2027, 1, 1⟩ .I = some 106520 ∧
+    pflegezulageCent ⟨2027, 12, 31⟩ .V = some 319450 ∧ pflegezulageCent ⟨2028, 1, 1⟩ .V = none ∧
+    blindenfuehrzulageCent ⟨2026, 12, 31⟩ .blind = some 22990 ∧ blindenfuehrzulageCent ⟨2027, 1, 1⟩ .blind = some 23770 ∧
+    blindenfuehrzulageCent ⟨2028, 1, 1⟩ .blind = none ∧
+    pauschaleCent ⟨2026, 12, 31⟩ true true true = some 18230 ∧ pauschaleCent ⟨2027, 1, 1⟩ true true true = some 18850 ∧
+    pauschaleCent ⟨2027, 1, 1⟩ true false false = some 3590 ∧ pauschaleCent ⟨2027, 1, 1⟩ false true false = some 5720 ∧
+    pauschaleCent ⟨2027, 1, 1⟩ false false true = some 9540 ∧ pauschaleCent ⟨2028, 1, 1⟩ true true true = none ∧
+    erhoehteStufeVDrittelcent ⟨2027, 1, 1⟩ = some (4 * 319450) ∧
+    erhoehteBlindenzulageDrittelcent ⟨2027, 1, 1⟩ .blind .III = some (3 * 212980 + 319450) := by decide
+
+/-- Die Beträge 2025 im Einzelnen (Anmerkungen des RIS, BGBl. II Nr. 364/2024). -/
+theorem kovg_zulagen_2025 :
+    [Stufe.I, .II, .III, .IV, .V].map (pflegezulageCent ⟨2025, 1, 1⟩) =
+      [some 100310, some 150370, some 200560, some 250760, some 300830] ∧
+    blindenfuehrzulageCent ⟨2025, 12, 31⟩ .blind = some 22390 ∧
+    [1, 2, 3].map (pauschbetragCent ⟨2025, 12, 31⟩) = [some 3380, some 5380, some 8990] := by decide
 
 end AustrianLawLean.KOVG.Pflegezulage
