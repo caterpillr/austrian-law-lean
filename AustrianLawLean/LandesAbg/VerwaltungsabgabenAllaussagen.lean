@@ -61,7 +61,7 @@ kein Rechtssatz zu den Landes-Verwaltungsabgabengesetzen). Die Sätze dieses Mod
 ## Nicht modelliert
 
 * Alles, was in `LandesAbg/Verwaltungsabgaben.lean` unter „Nicht modelliert“ steht, dazu die Prüfung, ob ein Zusammenhang mit der Verleihung oder dem Nachweis besteht (Eingabe über `Gegenstand`).
-* Eine Aussage über die Tarifposten des Besonderen Teils, Sonderhöchstbeträge und die Valorisierung für 2027 (Wert nicht gelesen).
+* Eine Aussage über die Tarifposten des Besonderen Teils, Sonderhöchstbeträge und die Beträge der einzelnen Jahre.
 
 Keine Rechtsauskunft. Siehe README.
 -/

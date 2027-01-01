@@ -4,13 +4,14 @@ import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 /-!
 # Landes- und Gemeindeverwaltungsabgaben der neun Länder (Landesrecht, Rahmen und allgemeine Tarifposten)
 
-Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit
+Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, die Tarifbeträge 2027 für Burgenland, Niederösterreich und Vorarlberg am 1. Jänner 2027, CC BY 4.0 (Abruf mit
 `ris.py gesetz ... --land ... --datum 2026-12-07`; Kundmachungen im Landesgesetzblatt über die Landesgesetzblatt-Suche des RIS,
 Anwendung `LgblAuth`, ohne Dokumentnummer; die Anlagen mehrerer Tarife stehen im RIS nur als PDF-Anhang und wurden daraus gelesen).
 Die Fassung ab 1. Jänner 2027 (Abruf mit `--datum 2027-01-01`) ist bei allen gelesenen Gesetzen und Verordnungen gleich;
 **die Beträge ändern sich durch Kundmachungen und Verordnungen außerhalb des konsolidierten Textes**: Niederösterreich
-(Valorisierung zu Jahresbeginn nach § 2 Abs 5, Beträge für 2027 nicht gefunden), Burgenland (Valorisierung nach § 3 Abs 4 bis 7 in der
-Fassung LGBl. Nr. 77/2026, ab 2027, kein Betrag gefunden), Steiermark (Landes-Verwaltungsabgabenverordnung 2026, LGBl. Nr. 99/2026, in Kraft
+(Valorisierung zu Jahresbeginn nach § 2 Abs 5; Landestarif 2027 LGBl. Nr. 65/2026, Gemeindetarif 2027 LGBl. Nr. 71/2026),
+Burgenland (Anlage 1 beider Verordnungen ab 1. Jänner 2027 neu, LGBl. Nr. 100/2026 und 101/2026; Höchstbetrag 2027 nicht
+gefunden), Vorarlberg (Tarif ab 1. Jänner 2027, LGBl. Nr. 55/2026), Steiermark (Landes-Verwaltungsabgabenverordnung 2026, LGBl. Nr. 99/2026, in Kraft
 seit 1. 12. 2026, im konsolidierten RIS noch nicht eingearbeitet; Gemeinde-Verwaltungsabgaben-Verordnung 2026, LGBl. Nr. 92/2026, seit 1. 11. 2026),
 Kärnten (Höchstbetragsverordnung 2025, LGBl. Nr. 75/2025, seit 1. 1. 2026), Wien (Verordnung LGBl. Nr. 15/2026, Tarif seit 1. 9. 2026).
 
@@ -95,12 +96,13 @@ nicht festgestellt.
 
 * **Kärnten: Tarifposten über dem Grundbetrag des Gesetzes.** Das Gesetz erlaubt höchstens 872 Euro im Einzelfall (§ 1 Abs 3), aber der Landestarif verlangt für die Verleihung der Staatsbürgerschaft ohne Rechtsanspruch 946,00 Euro, und der Gemeindetarif
   nennt als Höchstabgabe je Bauantrag 968,20 Euro. Das ist nur wegen der **Höchstbetragsverordnung 2025 (LGBl. Nr. 75/2025: 1.567 Euro seit 1. 1. 2026)** zulässig; wer nur den Gesetzestext liest, hielte beide Posten für gesetzwidrig (`ktn_posten_ueber_grundbetrag`).
-* **Niederösterreich: Gesetz 1.000 Euro, geltend 1.417 Euro.** Der Höchstbetrag und alle Tarifposten ändern sich zu Jahresbeginn automatisch nach dem Verbraucherpreisindex (§ 2 Abs 5, Kundmachung im Landesgesetzblatt, 2026: 11,20 Euro nach 10,90 Euro im Jahr 2025, Höchstbetrag 1.417 Euro nach 1.371 Euro);
-  der Betrag für 2027 steht nicht im gelesenen Landesrecht (`noe_ab_2027_nicht_gelesen`).
+* **Niederösterreich: Gesetz 1.000 Euro, geltend 1.417 Euro (2027: 1.462 Euro).** Der Höchstbetrag und alle Tarifposten ändern sich zu Jahresbeginn automatisch nach dem Verbraucherpreisindex (§ 2 Abs 5, Kundmachung im Landesgesetzblatt, 2026: 11,20 Euro nach 10,90 Euro im Jahr 2025, Höchstbetrag 1.417 Euro nach 1.371 Euro).
+  2027 sind es für die Berechtigung 11,60 Euro, für die Bescheinigung beim Land 2,95 Euro und bei der Gemeinde 4,30 Euro (`verwaltungsabgaben_2027`).
 * **Steiermark: drei Werte.** Das konsolidierte RIS zeigt für die Landesverwaltungsabgabe 13,50 Euro (Verordnung 2016), die Kundmachung LGBl. Nr. 99/2026 setzt ab 1. 12. 2026 18,00 Euro fest; der Höchstbetrag des Gesetzes beträgt 1.826 Euro. Die Gemeindeverwaltungsabgabe beträgt 18 Euro seit 1. 11. 2026 (`stmk_drei_werte`).
   Die erste Inflationsanpassung hat den Vergleichsstichtag 31. 12. 2026 und tritt frühestens am 1. 7. 2027 in Kraft; am 1. 1. 2027 gelten die Beträge unverändert.
-* **Burgenland: Valorisierung erst ab 2027.** Das Gesetz sieht seit der Kundmachung LGBl. Nr. 77/2026 (17. 11. 2026) eine jährliche Anpassung „mit Februar“ ab 2027 vor; die kundgemachten Beträge gelten „ab dem der Kundmachung folgenden Kalenderjahr“.
-  Ob der Betrag am 1. 1. 2027 ein anderer ist, lässt der Wortlaut offen: das Modell antwortet für 2027 `geltenderWertNichtGelesen`. Die Anlage 1 beider Verordnungen ist ab 1. Jänner 2027 neu (LGBl. Nr. 100/2026 für das Land, `LBG40029958`; LGBl. Nr. 101/2026 für die Gemeinden, `LBG40029960`, ausgegeben am 28. Dezember 2026); die Anlagen liegen nur als PDF vor und wurden nicht gelesen. Bis 31. Dezember 2026 haben Landes- und Gemeindetarif verschiedene Beträge (8,90 und 9,70 Euro, `bgld_zwei_tarife`).
+* **Burgenland: neue Tarife ab 2027.** Die Anlage 1 beider Verordnungen ist ab 1. Jänner 2027 neu (LGBl. Nr. 100/2026 für das Land, `LBG40029958`; LGBl. Nr. 101/2026 für die Gemeinden, `LBG40029960`, ausgegeben am 28. Dezember 2026): Berechtigung 13,00 Euro, Bescheinigung 7,00 Euro, bei Land und Gemeinde gleich (`verwaltungsabgaben_2027`). Bis 31. Dezember 2026 haben Landes- und Gemeindetarif verschiedene Beträge (8,90 und 9,70 Euro, `bgld_zwei_tarife`).
+  Das Gesetz sieht seit der Kundmachung LGBl. Nr. 77/2026 (17. 11. 2026) eine jährliche Anpassung des Höchstbetrags „mit Februar“ ab 2027 vor; ob der Höchstbetrag am 1. 1. 2027 ein anderer ist, lässt der Wortlaut offen: das Modell antwortet dafür `geltenderWertNichtGelesen`.
+* **Vorarlberg: neuer Tarif ab 2027.** LGBl. Nr. 55/2026 (ausgegeben am 18. Dezember 2026): Berechtigung 10,20 Euro, Bescheinigung 4,20 Euro (2026: 9,80 und 4,10 Euro).
 * **Salzburg: kein Höchstbetrag im Gesetz.** Das Gesetz ermächtigt die Landesregierung zum Tarif mit festen Beträgen und lässt nur „allenfalls den Betrag, der in diesem Fall für den einzelnen abgabepflichtigen Tatbestand nicht überschritten werden darf“, im Tarif festlegen (§ 3 Abs 1 Z 2 lit b);
   eine gesetzliche Obergrenze gibt es nicht (`sbg_kein_hoechstbetrag`). Die Tarifpost für Bescheide im Privatinteresse beträgt 46 Euro, für Bescheinigungen 24 Euro (die Tarifposten 1 und 2 der Anlage; so seit der Valorisierung 2024, LGBl. Nr. 89/2023).
   **Die Beträge sind wertgesichert:** Nach § 3 Abs 6 verändern sich die Tarifbeträge mit Wirkung ab 1. Jänner eines Jahres, wenn der Verbraucherpreisindex 2005 (Juni des Vorjahres) gegenüber dem Basisjahr um mehr als 5 % gestiegen ist; die neuen Beträge sind im Landesgesetzblatt kundzumachen. Eine Kundmachung für 1. 1. 2027 wurde bis 7. 12. 2026 nicht gefunden; ob die Schwelle erreicht ist, wurde nicht gerechnet. Das Modell antwortet für 2027 daher `geltenderWertNichtGelesen`, nicht „unverändert“.
@@ -131,7 +133,7 @@ nicht festgestellt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Landes- und Gemeindeverwaltungsabgaben der neun Länder: Höchstbetrag im Einzelfall (Grundbetrag des Gesetzes und geltender Wert getrennt: Kärnten 872 und 1.567 Euro, Niederösterreich 1.000 und 1.417 Euro, Salzburg ohne Höchstbetrag), zwei allgemeine Tarifposten je Ebene und Land (Wien, Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark mit Kundmachungen 2026, Tirol, Vorarlberg), Befreiung bei Geburt (vier Reichweiten in fünf Ländern), Zusammentreffen mehrerer Ansätze (Burgenland höchster Satz, Salzburg nebeneinander); VfGH V77/86 | `hoechstbetrag_grund_und_geltend`, `ktn_posten_ueber_grundbetrag`, `noe_ab_2027_nicht_gelesen`, `stmk_drei_werte`, `sbg_kein_hoechstbetrag`, `bgld_zwei_tarife`, `ein_tarif`, `tarifposten_im_rahmen`, `geburt_reichweiten`, `geburt_frist`, `geburt_freier_letzter_tag`, `geburt_schalttag`, `geburt_nicht_gefunden`, `bgld_hoechster_satz`, `sbg_nebeneinander`
+-- Modultabelle: Landes- und Gemeindeverwaltungsabgaben der neun Länder: Höchstbetrag im Einzelfall (Grundbetrag des Gesetzes und geltender Wert getrennt: Kärnten 872 und 1.567 Euro, Niederösterreich 1.000 und 1.417 Euro (2027 1.462 Euro), Salzburg ohne Höchstbetrag), zwei allgemeine Tarifposten je Ebene und Land (Wien, Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark mit Kundmachungen 2026, Tirol, Vorarlberg), Befreiung bei Geburt (vier Reichweiten in fünf Ländern), Zusammentreffen mehrerer Ansätze (Burgenland höchster Satz, Salzburg nebeneinander); VfGH V77/86 | `hoechstbetrag_grund_und_geltend`, `ktn_posten_ueber_grundbetrag`, `verwaltungsabgaben_2027`, `stmk_drei_werte`, `sbg_kein_hoechstbetrag`, `bgld_zwei_tarife`, `ein_tarif`, `tarifposten_im_rahmen`, `geburt_reichweiten`, `geburt_frist`, `geburt_freier_letzter_tag`, `geburt_schalttag`, `geburt_nicht_gefunden`, `bgld_hoechster_satz`, `sbg_nebeneinander`
 
 namespace AustrianLawLean.LandesAbg.Verwaltungsabgaben
 
@@ -174,19 +176,20 @@ def hoechstbetrag (l : Land) (f : Fassung) (s : Stufe) : Wert :=
   | .kaernten, .geltend, _ => .cent 156700
   | .niederoesterreich, .grundbetrag, _ => .cent 100000
   | .niederoesterreich, .geltend, .stichtag2026 => .cent 141700
-  | .niederoesterreich, .geltend, .ab2027 => .geltenderWertNichtGelesen
+  | .niederoesterreich, .geltend, .ab2027 => .cent 146200
   | .oberoesterreich, _, _ => .cent 120000
   | .salzburg, _, _ => .nichtGeregelt
   | .steiermark, _, _ => .cent 182600
   | .tirol, _, _ => .cent 110000
   | .vorarlberg, _, _ => .cent 109000
 
-/-- Der Betrag einer allgemeinen Tarifpost in Cent (geltend am Stichtag, nach Kundmachung). -/
+/-- Der Betrag einer allgemeinen Tarifpost in Cent (2026 am Stichtag, ab 2027 nach der Kundmachung für 2027). -/
 def tarifbetrag (l : Land) (e : Ebene) (f : Fassung) (t : Tarifpost) : Wert :=
   match l, e, f, t with
   | .wien, _, _, .berechtigung => .cent 1100
   | .wien, _, _, .bescheinigung => .cent 500
-  | .burgenland, _, .ab2027, _ => .geltenderWertNichtGelesen
+  | .burgenland, _, .ab2027, .berechtigung => .cent 1300
+  | .burgenland, _, .ab2027, .bescheinigung => .cent 700
   | .burgenland, .land, .stichtag2026, .berechtigung => .cent 890
   | .burgenland, .land, .stichtag2026, .bescheinigung => .cent 440
   | .burgenland, .gemeinde, .stichtag2026, .berechtigung => .cent 970
@@ -195,7 +198,9 @@ def tarifbetrag (l : Land) (e : Ebene) (f : Fassung) (t : Tarifpost) : Wert :=
   | .kaernten, .land, _, .bescheinigung => .cent 700
   | .kaernten, .gemeinde, _, .berechtigung => .cent 680
   | .kaernten, .gemeinde, _, .bescheinigung => .cent 400
-  | .niederoesterreich, _, .ab2027, _ => .geltenderWertNichtGelesen
+  | .niederoesterreich, _, .ab2027, .berechtigung => .cent 1160
+  | .niederoesterreich, .land, .ab2027, .bescheinigung => .cent 295
+  | .niederoesterreich, .gemeinde, .ab2027, .bescheinigung => .cent 430
   | .niederoesterreich, .land, .stichtag2026, .berechtigung => .cent 1120
   | .niederoesterreich, .land, .stichtag2026, .bescheinigung => .cent 285
   | .niederoesterreich, .gemeinde, .stichtag2026, .berechtigung => .cent 1120
@@ -211,8 +216,10 @@ def tarifbetrag (l : Land) (e : Ebene) (f : Fassung) (t : Tarifpost) : Wert :=
   | .steiermark, _, _, .bescheinigung => .cent 800
   | .tirol, _, _, .berechtigung => .cent 1800
   | .tirol, _, _, .bescheinigung => .cent 600
-  | .vorarlberg, _, _, .berechtigung => .cent 980
-  | .vorarlberg, _, _, .bescheinigung => .cent 410
+  | .vorarlberg, _, .stichtag2026, .berechtigung => .cent 980
+  | .vorarlberg, _, .stichtag2026, .bescheinigung => .cent 410
+  | .vorarlberg, _, .ab2027, .berechtigung => .cent 1020
+  | .vorarlberg, _, .ab2027, .bescheinigung => .cent 420
 
 /-- Die konsolidierte Fassung der steirischen Landes-Verwaltungsabgabenverordnung 2016 im RIS (bis 30. 11. 2026): Tarifposten 1 und 3 in Cent. -/
 def stmkLandesTarifBisNovember2026 : Nat × Nat := (1350, 620)
@@ -350,11 +357,18 @@ theorem ktn_posten_ueber_grundbetrag :
     (87200 < 94600 ∧ 94600 ≤ 156700) ∧ (87200 < 96820 ∧ 96820 ≤ 156700) ∧
     hoechstbetrag .kaernten .stichtag2026 .geltend = .cent 156700 := by decide
 
-/-- Niederösterreich und Burgenland: der Betrag für 2027 steht nicht im gelesenen Landesrecht. -/
-theorem noe_ab_2027_nicht_gelesen :
-    hoechstbetrag .niederoesterreich .ab2027 .geltend = .geltenderWertNichtGelesen ∧
-    tarifbetrag .niederoesterreich .land .ab2027 .berechtigung = .geltenderWertNichtGelesen ∧
-    tarifbetrag .burgenland .gemeinde .ab2027 .berechtigung = .geltenderWertNichtGelesen ∧
+/-- Die Tarifbeträge 2027 für Niederösterreich (LGBl. Nr. 65 und 71/2026), Burgenland (LGBl. Nr. 100 und 101/2026) und
+Vorarlberg (LGBl. Nr. 55/2026) und der NÖ Höchstbetrag 2027. Der burgenländische Höchstbetrag 2027 bleibt offen. -/
+theorem verwaltungsabgaben_2027 :
+    hoechstbetrag .niederoesterreich .ab2027 .geltend = .cent 146200 ∧
+    tarifbetrag .niederoesterreich .land .ab2027 .berechtigung = .cent 1160 ∧
+    tarifbetrag .niederoesterreich .land .ab2027 .bescheinigung = .cent 295 ∧
+    tarifbetrag .niederoesterreich .gemeinde .ab2027 .bescheinigung = .cent 430 ∧
+    tarifbetrag .burgenland .land .ab2027 .berechtigung = .cent 1300 ∧
+    tarifbetrag .burgenland .gemeinde .ab2027 .bescheinigung = .cent 700 ∧
+    tarifbetrag .vorarlberg .land .stichtag2026 .berechtigung = .cent 980 ∧
+    tarifbetrag .vorarlberg .land .ab2027 .berechtigung = .cent 1020 ∧
+    tarifbetrag .vorarlberg .gemeinde .ab2027 .bescheinigung = .cent 420 ∧
     hoechstbetrag .burgenland .ab2027 .geltend = .geltenderWertNichtGelesen ∧
     hoechstbetrag .burgenland .ab2027 .grundbetrag = .cent 300000 := by decide
 

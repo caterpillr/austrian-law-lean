@@ -3484,7 +3484,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029784/LBG40029784.html"
    }
   ],
-  "satz": "Höchstbetrag im Einzelfall 3.000 Euro (§ 3 Abs 1), jährlich valorisiert (Abs 4; ab 2027 mit Februar, ein Betrag für 2027 wurde nicht gefunden); Tarif 2026 Landesverwaltung: Berechtigung oder Bewilligung 8,90 Euro, Bescheinigung 4,40 Euro; Gemeindeverwaltung 9,70 und 4,80 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "satz": "Höchstbetrag im Einzelfall 3.000 Euro (§ 3 Abs 1), jährlich valorisiert (Abs 4; ab 2027 mit Februar, ein Höchstbetrag für 2027 wurde nicht gefunden); Tarif 2027 (LGBl. Nr. 100 und 101/2026): Berechtigung 13,00 Euro, Bescheinigung 7,00 Euro für Land und Gemeinde; Tarif 2026 Landesverwaltung: Berechtigung oder Bewilligung 8,90 Euro, Bescheinigung 4,40 Euro; Gemeindeverwaltung 9,70 und 4,80 Euro – Stand RIS und Landesgesetzblatt 1. 1. 2027",
   "module": [
    "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
   ],
@@ -4264,11 +4264,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40084068/LNO40084068.html"
    }
   ],
-  "satz": "Höchstbetrag im Einzelfall im Gesetz 1.000 Euro (§ 2 Abs 1), 2026 nach jährlicher Valorisierung (Abs 5) 1.417 Euro; Tarif 2026 Landesverwaltung: Berechtigung 11,20 Euro, Bescheinigung 2,85 Euro; Gemeindeverwaltung 11,20 und 4,15 Euro; die Beträge für 2027 wurden nicht gefunden – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "satz": "Höchstbetrag im Einzelfall im Gesetz 1.000 Euro (§ 2 Abs 1), nach jährlicher Valorisierung (Abs 5) 2027 1.462 Euro (2026 1.417 Euro); Tarif 2027 Landesverwaltung (LGBl. Nr. 65/2026): Berechtigung 11,60 Euro, Bescheinigung 2,95 Euro; Gemeindeverwaltung (LGBl. Nr. 71/2026) 11,60 und 4,30 Euro – Stand RIS und Landesgesetzblatt 1. 1. 2027",
   "module": [
    "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
   ],
-  "satzname": "noe_ab_2027_nicht_gelesen",
+  "satzname": "verwaltungsabgaben_2027",
   "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
   "quelle": "NÖ L-GVAG § 1 (RIS LNO40004112); NÖ L-GVAG § 2 (RIS LNO40063399); NÖ Landes-Verwaltungsabgabentarif 2026 Tarif (RIS LNO40084068)"
  },
@@ -6170,7 +6170,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041020/LVB40041020.html"
    }
   ],
-  "satz": "Höchstbetrag im Einzelfall 1.090 Euro (§ 2; Grundverkehr und Baupolizei 3.600 Euro, UVP 5.400 Euro); ein Tarif für Land und Gemeinde: Berechtigung 9,80 Euro, Bescheinigung 4,10 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "satz": "Höchstbetrag im Einzelfall 1.090 Euro (§ 2; Grundverkehr und Baupolizei 3.600 Euro, UVP 5.400 Euro); ein Tarif für Land und Gemeinde: Berechtigung 10,20 Euro, Bescheinigung 4,20 Euro ab 1. 1. 2027 (LGBl. Nr. 55/2026; 2026 9,80 und 4,10 Euro) – Stand RIS und Landesgesetzblatt 1. 1. 2027",
   "module": [
    "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
   ],

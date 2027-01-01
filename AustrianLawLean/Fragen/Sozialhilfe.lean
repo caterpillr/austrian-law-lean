@@ -105,16 +105,16 @@ theorem frage_lwag_300_euro_schulkind :
 
 open WMG.Mindeststandards WMG.Anrechnung in
 /-- **Frage:** Ich bin 30, lebe allein in Wien, habe weder Einkommen noch Vermögen und erfülle alle
-    Voraussetzungen. Wie viel Wiener Mindestsicherung bekomme ich 2026 im Monat?
-    **Antwort:** Ja, Sie haben Anspruch auf den Mindeststandard von 1 229,89 Euro im Monat; darin steckt ein
-    Grundbetrag für das Wohnen von 307,47 Euro (WMG-VO 2026). -/
+    Voraussetzungen. Wie viel Wiener Mindestsicherung bekomme ich 2027 im Monat?
+    **Antwort:** Ja, Sie haben Anspruch auf den Mindeststandard von 1 270,48 Euro im Monat; darin steckt ein
+    Grundbetrag für das Wohnen von 317,62 Euro (WMG-VO 2027). -/
 theorem frage_wien_alleinstehend :
-    vo2026 .alleinstehend = 122989 ∧ grundbetrag2026 .alleinstehend = 30747 ∧
-    anspruch {} (vo2026 .alleinstehend) 0 1 0 = .monatlich 122989 := by
+    vo2027 .alleinstehend = 127048 ∧ grundbetrag2027 .alleinstehend = 31762 ∧
+    anspruch {} (vo2027 .alleinstehend) 0 1 0 = .monatlich 127048 := by
   decide
 
 open WMG.Mindeststandards WMG.Anrechnung in
-/-- **Frage:** Ich bin alleinstehend in Wien und habe 8 000 Euro auf dem Sparbuch. Bekomme ich Wiener
+/-- **Frage:** Ich bin 2026 alleinstehend in Wien und habe 8 000 Euro auf dem Sparbuch. Bekomme ich Wiener
     Mindestsicherung?
     **Antwort:** Nein, nicht sofort: Der Vermögensfreibetrag beträgt 7 379,34 Euro (das Sechsfache des
     Mindeststandards, WMG-VO 2026); die übersteigenden 620,66 Euro sind vorrangig einzusetzen (§ 12 WMG). Wie
