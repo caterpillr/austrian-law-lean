@@ -1,0 +1,2 @@
+## Versicherung
+| Als Bäuerin (BSVG) die Schwangerschaft der SVS melden (spätestens am Beginn des dritten Monats vor dem Termin) | 3 Monate | rückwärts vom errechneten Geburtstermin | nicht sicher, früher handeln | Das Gesetz nennt an dieser Stelle keine Folge | [§ 98 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283210/NOR40283210.html) · [Modell](AustrianLawLean/BSVG/KvMutterschaft.lean) |

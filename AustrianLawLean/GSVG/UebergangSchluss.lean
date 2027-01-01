@@ -73,9 +73,13 @@ Treffer. VwGH, VfGH und BVwG nicht abgefragt, Entscheidungstexte nicht durchsuch
 
 `tools/mutiere.py`, 31. Dezember 2026. Gleichwertig: die um 1 erhöhte Rundungskonstante in `uebernahme27g` (kein Rest 4999).
 `gsvg_383_anpassung` und `ersteAnpassungGestaffelt383` reichen den Import weiter und haben keinen eigenen Mutanten.
+1. Jänner 2027, `nachentrichtung27g`: gleichwertig ist die um 1 gesenkte Jahresgrenze 2024 (für 2023 gibt es keine Übernahme,
+das Ergebnis bleibt `none`).
 
 ## Nicht modelliert
 
+@nicht-modelliert p27g/abs2/satz3-4: Zuständigkeit, Teilbeträge und Stichproben nach den Richtlinien; Verwaltungsvorschrift, die Teilbeträge ändern den Betrag nicht
+@nicht-modelliert p27g/abs3: Bevorschussung durch den Bund an den Pensionsversicherungsträger, ohne Folge für Versicherte
 @nicht-modelliert p373/abs1: Inkrafttreten der Organisationsreform mit 1. Jänner 2020
 @nicht-modelliert p373/abs2: Außerkrafttreten der alten Organisationsabschnitte und von § 127b Abs 3 und § 250 mit Ende 2019; die Module rechnen die neue Fassung
 @nicht-modelliert p374: Inkrafttreten des § 160 Abs 1 Z 1a
@@ -234,7 +238,9 @@ def abs9AufAltePension (g : Geschlecht) (geburtVersicherte : Datum) (p : Pension
     alle zusammen. `versichertenAnteil` ist der auf die versicherte Person entfallende Teil aller dieser Beiträge. Nur für die
     Beitragsjahre 2024 und 2025, auch wenn die Pflicht erst später festgestellt wird; ab 2026 null. Vor 2024 `none`.
     @key p411/abs3/satz1
-    @key p411/abs3/satz2 -/
+    @key p411/abs3/satz2
+    @key p27g/abs1
+    @key p27g/abs2/satz1 -/
 def uebernahme27g (jahr : Nat) (eigenePension abMonatserstenNachRegelalter pflichtversicherteTaetigkeit : Bool)
     (versichertenAnteil geringfuegig : Nat) : Option Nat :=
   if jahr < 2024 then none
@@ -242,7 +248,33 @@ def uebernahme27g (jahr : Nat) (eigenePension abMonatserstenNachRegelalter pflic
     some (min versichertenAnteil ((2 * geringfuegig * 1025 + 5000) / 10000))
   else some 0
 
+/-- § 27g Abs 2 Satz 2 (mit § 411 Abs 3): Was die versicherte Person bei mehreren gleichzeitigen Erwerbstätigkeiten nachzuentrichten
+    hat, weil die Begrenzung Beitragsteile ungedeckt lässt und sie auch sonst nicht entrichtet wurden (`entrichtet`). `none`, wenn
+    es die Begrenzung für diesen Fall nicht gibt: nur eine Tätigkeit, vor 2024, ab 2026 oder ohne die Voraussetzungen des Abs 1.
+    @key p27g/abs2/satz2 -/
+def nachentrichtung27g (jahr : Nat) (mehrereTaetigkeiten eigenePension abMonatserstenNachRegelalter
+    pflichtversicherteTaetigkeit : Bool) (versichertenAnteil geringfuegig entrichtet : Nat) : Option Nat :=
+  if mehrereTaetigkeiten ∧ 2024 ≤ jahr ∧ jahr ≤ 2025 ∧ eigenePension ∧ abMonatserstenNachRegelalter ∧
+      pflichtversicherteTaetigkeit then
+    (uebernahme27g jahr eigenePension abMonatserstenNachRegelalter pflichtversicherteTaetigkeit versichertenAnteil
+      geringfuegig).map (fun u => versichertenAnteil - u - entrichtet)
+  else none
+
 /-! ## Sätze -/
+
+/-- Nachzuentrichten ist, was weder der Bund übernimmt noch entrichtet wurde; ohne Begrenzungsfall gibt es keine Nachentrichtung
+    nach dieser Stelle. -/
+theorem gsvg_27g_nachentrichtung :
+    nachentrichtung27g 2025 true true true true 30000 50000 0 = some 19750 ∧
+    nachentrichtung27g 2024 true true true true 30000 50000 5000 = some 14750 ∧
+    nachentrichtung27g 2025 true true true true 5000 50000 0 = some 0 ∧
+    nachentrichtung27g 2025 true true true true 30000 50000 30000 = some 0 ∧
+    nachentrichtung27g 2025 false true true true 30000 50000 0 = none ∧
+    nachentrichtung27g 2023 true true true true 30000 50000 0 = none ∧
+    nachentrichtung27g 2026 true true true true 30000 50000 0 = none ∧
+    nachentrichtung27g 2025 true false true true 30000 50000 0 = none ∧
+    nachentrichtung27g 2025 true true false true 30000 50000 0 = none ∧
+    nachentrichtung27g 2025 true true true false 30000 50000 0 = none := by decide +kernel
 
 /-- Die Grenze ist der Tag des Entrichtens; gemeinsam mit Beiträgen ab 2019 entrichtete Beiträge folgen dem neuen Recht. -/
 theorem gsvg_373_altes_recht :

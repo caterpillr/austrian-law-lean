@@ -1,3 +1,4 @@
+import AustrianLawLean.ASVG.Verwirkung88
 import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
@@ -43,8 +44,13 @@ je 0. Die übrigen Paragrafen, Justiz, VfGH und BVwG nicht abgefragt.
 Hälfte und 90 Prozent des Richtsatzes. Rechtsprechung: 2009/08/0102 (X02) stellt § 71 über das Exekutionsrecht, eine Aufrechnung
 in den pfändungsfreien Teil ist zulässig. Modell: `aufrechnungsbetrag` rechnet nur die Grenzen des § 71, nicht die der EO.
 
-**Lesart zu § 57 Abs 4:** Kann kein Strafurteil gefällt werden, entfällt das Erfordernis; ob die Tat vorliegt, ist dann selbst
-zu beurteilen und im Modell eine Eingabe.
+**Lesart zu § 57 Abs 4:** Kann kein Strafurteil gefällt werden, entfällt nur das Urteil, nicht die Schwelle „mehr als
+einjährig“: Vorsatz, Veranlassung und die Frage, ob die Strafe ein Jahr überstiegen hätte, sind dann selbst zu beurteilen
+(`ASVG.Verwirkung88.Urteil.unmoeglich`). Dass eine im Zustand der Zurechnungsunfähigkeit begangene Tat nicht verwirkt, ist zum
+wortgleichen § 88 Abs 1 Z 2 ASVG entschieden (OGH RS0134528); für das GSVG ist das eine Übertragung.
+
+**Lesart zu § 71 Abs 1 Z 1:** Ob fällige Beiträge wie im ASVG (§ 103, RS0118869) auch unbestritten oder rechtskräftig
+festgestellt sein müssen, ist zum GSVG nicht geprüft; `aufrechnungsbetrag` verlangt nur, was der Wortlaut nennt.
 
 **Lesart zu § 68 Abs 1 lit b:** Ob der Tag des Wegfalls zu den Tagen „bis zum Eintritt des Wegfallgrundes“ zählt, sagt der
 Wortlaut nicht; die Tage sind eine Eingabe.
@@ -271,17 +277,18 @@ theorem verschollen_beispiele :
 /-! ## § 57: Verwirkung -/
 
 /-- § 57 Abs 1 und 4: Kein Anspruch auf die Geldleistungen nach § 85 Abs 2 lit a und aus der Pensionsversicherung für diesen
-    Versicherungsfall bei vorsätzlicher Selbstbeschädigung (nur Versicherte) oder vorsätzlicher Straftat mit rechtskräftiger
-    Verurteilung zu mehr als einem Jahr (Monate über zwölf). Ist kein Urteil möglich (Tod, Abwesenheit), entfällt das Erfordernis
-    des Urteils und die Tat ist selbst zu beurteilen (`tatFeststeht`).
+    Versicherungsfall bei vorsätzlicher Selbstbeschädigung (nur Versicherte) oder wenn eine vorsätzliche gerichtlich strafbare
+    Handlung den Versicherungsfall veranlasst hat und zu mehr als einem Jahr Freiheitsstrafe rechtskräftig verurteilt wurde. Ist
+    kein Urteil möglich (Tod, Abwesenheit, anderer Grund in der Person), entfällt nur das Urteil: `.unmoeglich` sagt, ob die
+    Strafe ein Jahr überstiegen hätte. Zurechnungsunfähigkeit schließt die Verwirkung aus (Übertragung von RS0134528).
     @key p57/abs1/satz1
     @key p57/abs1/z1
     @key p57/abs1/z2
     @key p57/abs4 -/
-def verwirkt (versicherter selbstbeschaedigungVorsaetzlich : Wertung) (verurteiltMonate : Nat) (urteilUnmoeglich tatFeststeht :
-    Wertung) : Wertung :=
+def verwirkt (versicherter selbstbeschaedigungVorsaetzlich vorsatzTat veranlasst zurechnungsunfaehig : Wertung)
+    (urteil : ASVG.Verwirkung88.Urteil) : Wertung :=
   oder (und versicherter selbstbeschaedigungVorsaetzlich)
-    (oder (ofBool (decide (12 < verurteiltMonate))) (und urteilUnmoeglich tatFeststeht))
+    (ASVG.Verwirkung88.straftatVerwirkt vorsatzTat veranlasst zurechnungsunfaehig urteil)
 
 /-- § 57 Abs 3 Satz 1: Trotz Verwirkung bekommen bedürftige, im Inland wohnende Angehörige, deren Unterhalt vorwiegend vom
     Versicherten bestritten wurde und deren Beteiligung nicht festgestellt ist, die Hinterbliebenenpensionen, wenn auch die
@@ -292,9 +299,14 @@ def hinterbliebenenPensionTrotzVerwirkung (inland beduerftig vorwiegendVomVersic
   alle [inland, beduerftig, vorwiegendVomVersicherten, nicht beteiligungFestgestellt, uebrigeVoraussetzungen]
 
 theorem verwirkung_beispiele :
-    verwirkt ja ja 0 nein nein = ja ∧ verwirkt nein ja 0 nein nein = nein ∧ verwirkt nein nein 13 nein nein = ja ∧
-    verwirkt nein nein 12 nein nein = nein ∧ verwirkt nein nein 0 ja ja = ja ∧ verwirkt nein nein 0 ja nein = nein ∧
-    verwirkt nein nein 0 nein ja = nein ∧ hinterbliebenenPensionTrotzVerwirkung ja ja ja nein ja = ja ∧
+    verwirkt ja ja nein nein nein .keines = ja ∧ verwirkt nein ja nein nein nein .keines = nein ∧
+    verwirkt ja nein nein nein nein .keines = nein ∧
+    verwirkt nein nein ja ja nein (.rechtskraeftig 13) = ja ∧ verwirkt nein nein ja ja nein (.rechtskraeftig 12) = nein ∧
+    verwirkt nein nein nein ja nein (.rechtskraeftig 13) = nein ∧ verwirkt nein nein ja nein nein (.rechtskraeftig 13) = nein ∧
+    verwirkt nein nein ja ja ja (.rechtskraeftig 13) = nein ∧ verwirkt nein nein ja ja offen (.rechtskraeftig 13) = offen ∧
+    verwirkt nein nein ja ja nein (.unmoeglich ja) = ja ∧ verwirkt nein nein ja ja nein (.unmoeglich nein) = nein ∧
+    verwirkt nein nein ja ja nein (.unmoeglich offen) = offen ∧ verwirkt nein nein ja ja nein .keines = nein ∧
+    hinterbliebenenPensionTrotzVerwirkung ja ja ja nein ja = ja ∧
     hinterbliebenenPensionTrotzVerwirkung ja ja ja ja ja = nein ∧ hinterbliebenenPensionTrotzVerwirkung nein ja ja nein ja = nein ∧
     hinterbliebenenPensionTrotzVerwirkung ja ja offen nein ja = offen := by decide
 
@@ -415,10 +427,11 @@ def ruhtWegenKrankengeld (anteilsOderAlterspension : Bool) (pension hoeherversic
   if anteilsOderAlterspension then 0
   else Nat.min (pension - hoeherversicherung - kinderzuschuss) (krankengeld - ruhendeUnfallrente)
 
-/-- § 61a Satz 2: Das Ruhen gilt auch, wenn die Pension während der Verwirkung oder Versagung des Krankengelds anfällt oder wieder
-    auflebt; also als bestünde der Krankengeldanspruch.
+/-- § 61a Satz 2: Bei verwirktem oder versagtem Krankengeld gilt das Ruhen nur, wenn die Pension während dieser Zeit anfällt
+    oder wieder auflebt; dann wie bei bezogenem Krankengeld. Eine schon laufende Pension ruht deswegen nicht.
     @key p61a/t1/satz2 -/
-def krankengeldGiltAlsBezogen (bezogen verwirktOderVersagt : Bool) : Bool := bezogen || verwirktOderVersagt
+def krankengeldGiltAlsBezogen (bezogen verwirktOderVersagt faelltDabeiAnOderLebtAuf : Bool) : Bool :=
+  bezogen || (verwirktOderVersagt && faelltDabeiAnOderLebtAuf)
 
 /-- § 63: Das Ruhen wirkt ab dem Tag des Ruhensgrunds; mit dem Tag des Wegfalls ist die Pension wieder zu gewähren.
     @key p63/t1/satz1
@@ -453,8 +466,9 @@ theorem gsvg_zusammentreffen_beispiele :
     jahresausgleich 500 300 = 200 ∧ jahresausgleich 300 500 = -200 ∧
     ruhtWegenKrankengeld true 100 0 0 50 0 = 0 ∧ ruhtWegenKrankengeld false 1000 100 200 900 0 = 700 ∧
     ruhtWegenKrankengeld false 1000 100 200 500 0 = 500 ∧ ruhtWegenKrankengeld false 1000 0 0 500 200 = 300 ∧
-    ruhtWegenKrankengeld false 1000 0 0 100 200 = 0 ∧ krankengeldGiltAlsBezogen false true = true ∧
-    krankengeldGiltAlsBezogen true false = true ∧ krankengeldGiltAlsBezogen false false = false ∧
+    ruhtWegenKrankengeld false 1000 0 0 100 200 = 0 ∧ krankengeldGiltAlsBezogen false true true = true ∧
+    krankengeldGiltAlsBezogen false true false = false ∧ krankengeldGiltAlsBezogen false false true = false ∧
+    krankengeldGiltAlsBezogen true false false = true ∧
     ruhtAm ⟨2026, 3, 5⟩ (some ⟨2026, 4, 5⟩) ⟨2026, 3, 5⟩ = true ∧ ruhtAm ⟨2026, 3, 5⟩ (some ⟨2026, 4, 5⟩) ⟨2026, 4, 5⟩ = false ∧
     ruhtAm ⟨2026, 3, 5⟩ (some ⟨2026, 4, 5⟩) ⟨2026, 3, 4⟩ = false ∧ ruhtAm ⟨2026, 3, 5⟩ none ⟨2030, 1, 1⟩ = true ∧
     erhoehungAb false ⟨2026, 1, 1⟩ ⟨2026, 8, 1⟩ = ⟨2026, 8, 1⟩ ∧ erhoehungAb true ⟨2026, 1, 1⟩ ⟨2026, 8, 1⟩ = ⟨2026, 5, 1⟩ ∧
@@ -470,16 +484,17 @@ theorem gsvg_erhoehung_grenzen :
 
 /-! ## §§ 65, 67 und 68: Übertragung, Entziehung, Erlöschen -/
 
-/-- § 65: Geldleistungsansprüche kann man übertragen oder verpfänden zur Deckung von Vorschüssen oder gesetzlichem Unterhalt;
-    sonst nur mit Zustimmung des Trägers, der sie nur im Interesse des Berechtigten oder seiner Angehörigen geben darf. Andere
-    Ansprüche und Anwartschaften gar nicht.
+/-- § 65: Geldleistungsansprüche kann man übertragen oder verpfänden zur Deckung von Vorschüssen oder gesetzlichem Unterhalt
+    (Unterhalt in den Grenzen des § 291b EO, hier nicht gerechnet). Sonst kann man sie mit Zustimmung des Trägers, der sie nur im
+    Interesse des Berechtigten oder seiner nahen Angehörigen geben darf, nur übertragen, nicht verpfänden. Andere Ansprüche und
+    Anwartschaften gar nicht.
     @key p65/abs1/satz1
     @key p65/abs1/z1
     @key p65/abs1/z2
     @key p65/abs2
     @key p65/abs3 -/
-def uebertragbar (geldleistung deckungVorschussOderUnterhalt zustimmung imInteresse : Wertung) : Wertung :=
-  und geldleistung (oder deckungVorschussOderUnterhalt (und zustimmung imInteresse))
+def uebertragbar (geldleistung deckungVorschussOderUnterhalt zustimmung imInteresse : Wertung) (verpfaendung : Bool) : Wertung :=
+  und geldleistung (oder deckungVorschussOderUnterhalt (und (ofBool (!verpfaendung)) (und zustimmung imInteresse)))
 
 /-- § 67 Abs 1 und 2: Eine laufende Leistung ist zu entziehen, wenn die Voraussetzungen fehlen und sie nicht ohnehin erlischt
     (§ 68); auf Zeit kann sie entzogen werden, wenn sich der Berechtigte nach Hinweis einer Nachuntersuchung entzieht.
@@ -526,8 +541,9 @@ def herstellen (geldleistungBescheid irrtumOderVersehen zumNachteil : Wertung) :
   alle [geldleistungBescheid, irrtumOderVersehen, zumNachteil]
 
 theorem gsvg_entziehung_beispiele :
-    uebertragbar ja ja nein nein = ja ∧ uebertragbar ja nein ja ja = ja ∧ uebertragbar ja nein ja nein = nein ∧
-    uebertragbar nein ja ja ja = nein ∧ entziehen true false = true ∧ entziehen true true = false ∧ entziehen false false = false ∧
+    uebertragbar ja ja nein nein false = ja ∧ uebertragbar ja ja nein nein true = ja ∧ uebertragbar ja nein ja ja false = ja ∧
+    uebertragbar ja nein ja ja true = nein ∧ uebertragbar ja nein ja nein false = nein ∧ uebertragbar ja nein nein ja false = nein ∧
+    uebertragbar nein ja ja ja false = nein ∧ entziehen true false = true ∧ entziehen true true = false ∧ entziehen false false = false ∧
     entziehungAufZeit ja = offen ∧ entziehungAufZeit nein = nein ∧
     entziehungBis true ⟨2026, 1, 10⟩ ⟨2026, 1, 1⟩ = ⟨2026, 2, 28⟩ ∧ entziehungBis false ⟨2026, 1, 10⟩ ⟨2026, 4, 3⟩ = ⟨2026, 4, 30⟩ ∧
     anteilImWegfallmonat 3000 15 = 1500 ∧ anteilImWegfallmonat 3000 31 = 3000 ∧
@@ -605,27 +621,39 @@ def begrenzt : Gegenforderung → Bool
   | .beitraege | .unrechtsleistung | .kostenanteil => true
   | .vorschuss | .unterschiedsbetrag => false
 
-/-- § 71 Abs 2 und 3: Der aufrechenbare Betrag aus der Geldleistung: die Forderung, höchstens die Leistung; bei begrenzten Arten
-    höchstens die Hälfte und nur so viel, dass das Gesamteinkommen (Leistung plus übriges Netto und Beträge nach § 151) 90 Prozent
-    des Richtsatzes behält. Beim Tod des Berechtigten ist eine fällige, nicht ausgezahlte Pensionsleistung voll aufrechenbar.
+/-- § 71 Abs 1 bis 3: Der aufrechenbare Betrag aus der Geldleistung. Beiträge (Z 1) nur, wenn sie fällig sind und das Recht auf
+    Einforderung nicht verjährt ist; Rückforderungen (Z 2) nur, wenn das Recht auf Rückforderung nicht verjährt ist (`faellig` und
+    `verjaehrt` zählen bei den anderen Arten nicht). Sonst: die Forderung, höchstens die Leistung; bei Z 1, 2 und 4 höchstens die
+    Hälfte und nur so viel, dass das Gesamteinkommen (Leistung plus übriges Netto und Beträge nach § 151) 90 Prozent des
+    Richtsatzes behält. Ist beim Tod des Berechtigten eine fällige Pensionsleistung nicht ausgezahlt, fallen diese Grenzen weg
+    (Z 3 und 5 hatten nie welche).
     @key p71/abs2/satz1
     @key p71/abs2/satz2
     @key p71/abs3/satz1 -/
-def aufrechnungsbetrag (art : Gegenforderung) (forderung leistung uebriges richtsatz : Nat) (nachTodPension : Bool) : Nat :=
-  if nachTodPension || !begrenzt art then Nat.min forderung leistung
+def aufrechnungsbetrag (art : Gegenforderung) (faellig verjaehrt : Bool) (forderung leistung uebriges richtsatz : Nat)
+    (nachTodPension : Bool) : Nat :=
+  if (art == .beitraege && (!faellig || verjaehrt)) || (art == .unrechtsleistung && verjaehrt) then 0
+  else if nachTodPension || !begrenzt art then Nat.min forderung leistung
   else Nat.min (Nat.min forderung (leistung / 2)) (leistung + uebriges - richtsatz * 90 / 100)
 
 theorem gsvg_aufrechnung_beispiele :
-    aufrechnungsbetrag .beitraege 1000 200000 0 100000 false = 1000 ∧
-    aufrechnungsbetrag .beitraege 999999 200000 0 100000 false = 100000 ∧
-    aufrechnungsbetrag .beitraege 999999 100000 0 100000 false = 10000 ∧
-    aufrechnungsbetrag .beitraege 999999 80000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .beitraege 999999 100000 50000 100000 false = 50000 ∧
-    aufrechnungsbetrag .vorschuss 999999 80000 0 100000 false = 80000 ∧
-    aufrechnungsbetrag .unterschiedsbetrag 5 80000 0 100000 false = 5 ∧
-    aufrechnungsbetrag .kostenanteil 999999 80000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .unrechtsleistung 999999 80000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .beitraege 999999 80000 0 100000 true = 80000 := by decide
+    aufrechnungsbetrag .beitraege true false 1000 200000 0 100000 false = 1000 ∧
+    aufrechnungsbetrag .beitraege false false 1000 200000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .beitraege true true 1000 200000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .unrechtsleistung false false 1000 200000 0 100000 false = 1000 ∧
+    aufrechnungsbetrag .unrechtsleistung true true 1000 200000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .vorschuss false true 1000 200000 0 100000 false = 1000 ∧
+    aufrechnungsbetrag .kostenanteil false true 1000 200000 0 100000 false = 1000 ∧
+    aufrechnungsbetrag .beitraege true false 999999 200000 0 100000 false = 100000 ∧
+    aufrechnungsbetrag .beitraege true false 999999 100000 0 100000 false = 10000 ∧
+    aufrechnungsbetrag .beitraege true false 999999 80000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .beitraege true false 999999 100000 50000 100000 false = 50000 ∧
+    aufrechnungsbetrag .vorschuss true false 999999 80000 0 100000 false = 80000 ∧
+    aufrechnungsbetrag .unterschiedsbetrag true false 5 80000 0 100000 false = 5 ∧
+    aufrechnungsbetrag .kostenanteil true false 999999 80000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .unrechtsleistung true false 999999 80000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .beitraege true false 999999 80000 0 100000 true = 80000 ∧
+    aufrechnungsbetrag .beitraege true true 999999 80000 0 100000 true = 0 := by decide
 
 /-! ## §§ 72, 73 und 75: Auszahlung -/
 
