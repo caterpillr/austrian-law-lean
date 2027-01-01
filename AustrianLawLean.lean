@@ -1601,6 +1601,7 @@ import AustrianLawLean.BgldStrG.Verlauf
 import AustrianLawLean.BgldUHG.Anwendung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
+import AustrianLawLean.BgldVertragsschablonenV.Schablonen
 import AustrianLawLean.BgldVolksabstG.Abstimmung
 import AustrianLawLean.BgldVolksbefragungsG.Verfahren
 import AustrianLawLean.BgldVolksbegehrensG.Verfahren
@@ -3584,6 +3585,7 @@ import AustrianLawLean.Fragen.StatistikGeodaten1
 import AustrianLawLean.Fragen.StatistikRegister
 import AustrianLawLean.Fragen.StatistikRegisterBund
 import AustrianLawLean.Fragen.StBSpGDVO
+import AustrianLawLean.Fragen.StellenbesetzungLaender
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
 import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
@@ -5037,6 +5039,7 @@ import AustrianLawLean.KrntSpAG.Salon
 import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntSpAG.Strafen
+import AustrianLawLean.KrntStBesG.Vertraege
 import AustrianLawLean.KrntTBWG.Bewilligung
 import AustrianLawLean.KrntTBWG.Strafen
 import AustrianLawLean.KrntTBWG.Terminals
@@ -6058,6 +6061,7 @@ import AustrianLawLean.OoeSHG.Rueckerstattung
 import AustrianLawLean.OoeSHG.Traegerersatz
 import AustrianLawLean.OoeSHG.Verjaehrung
 import AustrianLawLean.OoeSpielV.Aggression
+import AustrianLawLean.OoeStBesG.Vertraege
 import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
@@ -6418,6 +6422,7 @@ import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOBG.Verfahren
+import AustrianLawLean.SbgObjV.Auswahl
 import AustrianLawLean.SbgOeffnV.Ergaenzung
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPatEG.Entschaedigung
@@ -6706,6 +6711,7 @@ import AustrianLawLean.SprengmG.Besitz
 import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.StAGDV.Aufbewahrung
 import AustrianLawLean.StartWG.Kern
+import AustrianLawLean.StBesG.Geltungsbereich
 import AustrianLawLean.StbG.DiagrammVerleihung
 import AustrianLawLean.StbG.DiagrammVerlust
 import AustrianLawLean.StbG.Erwerb

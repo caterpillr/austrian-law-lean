@@ -1,0 +1,79 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000068",
+  "indizes": [
+    "49 Sonstiges (Finanzrecht, Vergabewesen, Wohnbauförderung)"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. StBesG 2000",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40000553",
+      "hash": "sha256:ac8c58e240fa23db3b73594ace6f749d517e963cd93c588bb5189c2c3e6fb4dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeStBesG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StBesG 2000",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40000554",
+      "hash": "sha256:df745d8220f7bda7916d0c9c150b963b0240e316d149dede1286728dc87e680a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeStBesG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StBesG 2000",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40000555",
+      "hash": "sha256:a5af0e34e078fba10c576b6c3aaf6a6e8f4dea64b992117a514a6bd7a812c4a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeStBesG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StBesG 2000",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40000556",
+      "hash": "sha256:71b678b8feb5b15be905c2de4b1b0eecb68d3785e33a463e2bdcbbaa9af564ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeStBesG/Vertraege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StBesG 2000",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40000557",
+      "hash": "sha256:f11ecef4eba0feff80d0cb0b8aa16374142459ab77023833e7c4ced20c67cb9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeStBesG/Vertraege.lean"
+      ]
+    }
+  ]
+}

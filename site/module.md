@@ -1577,6 +1577,7 @@
 | [`BgldUHG/Anwendung.lean`](AustrianLawLean/BgldUHG/Anwendung.lean) | §§ 14 und 16 Bgld. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `BgldUHG.Anwendung.bgld_vor_inkrafttreten_keine_strafe` |
 | [`BgldVergRSG/Gebuehren.lean`](AustrianLawLean/BgldVergRSG/Gebuehren.lean) | §§ 21 bis 23 Bgld. VergRSG: Gebühr, Rückerstattung der Hälfte, Ersatz, Mutwillensstrafe | `bgld_rueckzug_nach_klaglosstellung` |
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
+| [`BgldVertragsschablonenV/Schablonen.lean`](AustrianLawLean/BgldVertragsschablonenV/Schablonen.lean) | §§ 3 und 4 der Burgenländischen Vertragsschablonen | `abfertigung_bmsvg`, `befristung_le_60` |
 | [`BgldVolksabstG/Abstimmung.lean`](AustrianLawLean/BgldVolksabstG/Abstimmung.lean) | §§ 1, 4, 6, 7 Abs 1 bis 3, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze_bgld_abst` |
 | [`BgldVolksbefragungsG/Verfahren.lean`](AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean) | §§ 1, 4, 7 bis 10, 14, 19, 22 Burgenländisches Volksbefragungsgesetz | `beispiel_abstimmungstag_wahltag`, `beispiel_einspruch_eine_woche_bgld_vbef` |
 | [`BgldVolksbegehrensG/Verfahren.lean`](AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean) | §§ 1, 3, 4, 7, 10, 11, 13 bis 15, 21, 24 Burgenländisches Volksbegehrensgesetz | `beispiel_acht_wochen_grenze`, `beispiel_bestaetigung_jahreswechsel` |
@@ -3815,6 +3816,7 @@
 | [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer` |
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
 | [`KrntSpAG/Strafen.lean`](AustrianLawLean/KrntSpAG/Strafen.lean) | §§ 34, 34a und 34c K-SGAG: Strafrahmen, Geldwäsche, Verjährung | `krnt_geldwaesche_rahmen_nutzen`, `krnt_strafrahmen_hoechst` |
+| [`KrntStBesG/Vertraege.lean`](AustrianLawLean/KrntStBesG/Vertraege.lean) | §§ 1 bis 4 K-StBesG | `hoechstbezug_monoton`, `befristung_ohne_gesetz_le` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
 | [`KrntTBWG/Terminals.lean`](AustrianLawLean/KrntTBWG/Terminals.lean) | §§ 9a Abs 5, 12g K-TBWG (Genehmigungsfiktion, Verjährung) | `fiktion_nur_vollstaendig` |
@@ -4816,6 +4818,7 @@
 | [`OoeSHG/Traegerersatz.lean`](AustrianLawLean/OoeSHG/Traegerersatz.lean) | §§ 40–44 Oö. SHG 1998 (Kostentragung und Kostenersatz zwischen regionalen Trägern) | `verspaetete_anzeige`, `schweigen_ist_anerkennung`, `neutrale_zeit_wels`, `umlage_geht_auf` |
 | [`OoeSHG/Verjaehrung.lean`](AustrianLawLean/OoeSHG/Verjaehrung.lean) | § 51 Oö. SHG 1998 (Verjährung der Ersatzansprüche) | `ooe_verjaehrung_jahresende`, `unterbrechung_offen` |
 | [`OoeSpielV/Aggression.lean`](AustrianLawLean/OoeSpielV/Aggression.lean) | § 1 Oö Verordnung 20000194 | `ohne_eingriff_nein`, `nicht_erfasst_offen`, `gegenstandAm_vor_2002`, `erfasst_unter_achtzehn_verboten` |
+| [`OoeStBesG/Vertraege.lean`](AustrianLawLean/OoeStBesG/Vertraege.lean) | §§ 2, 4, 5 Oö. Stellenbesetzungsgesetz 2000 | `beispiel_schablone_sitz_minderheit` |
 | [`OoeStrG/Anrainer.lean`](AustrianLawLean/OoeStrG/Anrainer.lean) | §§ 19, 20 Oö. Straßengesetz 1991 (Pflanzabstände neben Straßen, Wald an Landesverkehrsflächen, Anschlüsse an Landesstraßen) | `zustimmung_heilt_beeintraechtigung_nicht`, `ausserorts_anderer_weg` |
 | [`OoeStrG/Bauabstand.lean`](AustrianLawLean/OoeStrG/Bauabstand.lean) | §§ 2, 8, 18, 40a Oö. StrG 1991, VwGH 99/05/0137, 97/05/0340 | `zone_grenze`, `zone_grenze_40a`, `zustimmung_je_merkmal`, `ein_merkmal_entscheidet`, `vwgh_lesart_unterschied`, `pruefe_monoton_exakt`, `anrainer_landesstrasse_ausserorts` |
 | [`OoeStrG/Bauwerksverfahren.lean`](AustrianLawLean/OoeStrG/Bauwerksverfahren.lean) | § 18 Oö. Straßengesetz 1991 (Behörde nach sechs Wochen, Beseitigung, Bestandsschutz) | `neuerrichtung_ohne_bestandsschutz`, `bestand_schuetzt` |
@@ -5169,6 +5172,7 @@
 | [`SbgOBG/Ensembleschutz.lean`](AustrianLawLean/SbgOBG/Ensembleschutz.lean) | §§ 30, 31, 32, 33, 34 Salzburger Ortsbildschutzgesetz 1999 | `erhaltungsgebot_schlaegt_bezeichnung`, `bauteil_keine_einsturzausnahme` |
 | [`SbgOBG/Strafen.lean`](AustrianLawLean/SbgOBG/Strafen.lean) | § 37 Salzburger Ortsbildschutzgesetz 1999 | `solange_nicht_beseitigt_nie_verjaehrt` |
 | [`SbgOBG/Verfahren.lean`](AustrianLawLean/SbgOBG/Verfahren.lean) | §§ 3, 7 bis 10, 12, 16 Salzburger Ortsbildschutzgesetz 1999 | `duldender_eigentuemer_haftet`, `anlage_stoerung_allein_genuegt_nicht` |
+| [`SbgObjV/Auswahl.lean`](AustrianLawLean/SbgObjV/Auswahl.lean) | Salzburger Objektivierungsverordnung 2017 §§ 2 bis 4, 6, 7 | `endauswahl_punkte_vor`, `gesamt_le_hoechstpunkte` |
 | [`SbgOeffnV/Ergaenzung.lean`](AustrianLawLean/SbgOeffnV/Ergaenzung.lean) | § 2 Abs 4, § 4 Abs 2 bis 4, §§ 10 und 12 Salzburger Öffnungszeitenverordnung 2008 | `sbg_voller_rahmen_nein`, `messeaehnlich_lesarten` |
 | [`SbgOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean) | §§ 2 bis 9 Salzburger Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `sbg_verordnung_nie_nein` |
 | [`SbgPatEG/Entschaedigung.lean`](AustrianLawLean/SbgPatEG/Entschaedigung.lean) | §§ 2, 3, 11, 13 Abs 3 Salzburger PatientInnenentschädigungsgesetz (Entschädigung, Sperre, Frist mit Hemmung, Schadenstag, Fristen des Fonds) | `verfahren_schadet_nie` |
@@ -5456,6 +5460,7 @@
 | [`StabAbgG/Abgabe.lean`](AustrianLawLean/StabAbgG/Abgabe.lean) | §§ 1 bis 6, 9 StabAbgG (Bemessung, Tarif 2025 bis 2029 und ab 2030, Begrenzung, Mindestbeitrag, Sonderzahlung 2025 bis 2029, Fassung ab 1. 1. 2027), VwGH Ro 2025/13/0009, Ro 2023/13/0016, Ro 2024/13/0019, VfGH G64/2025 | `unter_300_mio_nichts`, `staffel_monoton`, `beide_grenzen_zusammen`, `verlust_nur_mindestbeitrag`, `fassung_2030_nie_teurer`, `fonds_nicht_abziehbar`, `sonderzahlung_ohne_begrenzung`, `sonderzahlung_laeuft_aus` |
 | [`StAGDV/Aufbewahrung.lean`](AustrianLawLean/StAGDV/Aufbewahrung.lean) | Art. 1 § 27 und § 28 StAG-DV (Aufbewahrungsfristen der Staatsanwaltschaften: 30 Jahre, vorzeitig nach 10 oder 6 Jahren; dauernd aufzubewahrende Unterlagen) | `beispiel_abs1`, `beispiel_abs3`, `beispiel_ausnahme`, `beispiel_fassung_aufbewahrung` |
 | [`StartWG/Kern.lean`](AustrianLawLean/StartWG/Kern.lean) | § 5 Abs 4 und § 13 Abs 2 StartWG | `kuendigung_grenzen`, `gebuehr_grenze` |
+| [`StBesG/Geltungsbereich.lean`](AustrianLawLean/StBesG/Geltungsbereich.lean) | Stellenbesetzungsgesetze Steiermark (§§ 1, 2) und Burgenland (§ 1) | `bgld_geltung_nur_gemeinsam` |
 | [`StbG/DiagrammVerleihung.lean`](AustrianLawLean/StbG/DiagrammVerleihung.lean) | §§ 7, 10, 10a, 11a, 12, 13, 15, 16, 17, 57, 58c, 59 StbG als Entscheidungsbaum | `dauer_wie_modell`, `ausschluesse_wie_modell`, `antrag_wie_modell` |
 | [`StbG/DiagrammVerlust.lean`](AustrianLawLean/StbG/DiagrammVerlust.lean) | §§ 27 bis 30, 32 StbG als Entscheidungsbaum | `eigener_erwerb_wie_modell`, `erstreckung_wie_modell`, `vorher_wie_modell` |
 | [`StbG/Erwerb.lean`](AustrianLawLean/StbG/Erwerb.lean) | §§ 7, 10 Abs 4, 10a, 12 Abs 1 Z 2, 13, 16, 17, 57, 58c, 64a Abs 35 StbG | `falschbehandlung_frist`, `ausschluss58c_bei_wissen` |

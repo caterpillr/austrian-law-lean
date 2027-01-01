@@ -1,0 +1,79 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000538",
+  "indizes": [
+    "2250 Stellenbesetzung, landesnahe Unternehmen"
+  ],
+  "normen": [
+    {
+      "kurz": "StBesG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000538",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40008758",
+      "hash": "sha256:7692a232551afd00fa6f58119c8beb554f7754302a059664d86f20703882cc80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "StBesG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000538",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40008759",
+      "hash": "sha256:8bf8fab535390bfb1ff72ba1cfd3be840febde1c579d4f17bfcc9719e805df9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "StBesG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000538",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40008760",
+      "hash": "sha256:7dc3b0b94b19007bd70d5210f4fe12bfa33cca0d3d6ded81f6a5004a587d8ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "StBesG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000538",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LST40035258",
+      "hash": "sha256:152dc4bdcef14356d456fc567fe224b337e6c9d36c546257d47c4166911cb870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "StBesG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000538",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40008761",
+      "hash": "sha256:d897cd452200dd6cb3ff782ba0774391c7c18aa81c7be5c5d1c809f18a99271f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    }
+  ]
+}
