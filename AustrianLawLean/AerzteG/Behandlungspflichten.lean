@@ -137,9 +137,11 @@ def wieStudierendeBehandelt (studentOderNostrifikation : Bool) : Wertung :=
   if studentOderNostrifikation then .ja else .offen
 
 /-- @key 10011138/p49/abs3/satz3
-    § 49 Abs 3 Satz 3: Die ärztliche Aufsicht entfällt, wenn die Regelungen des Gesundheitsberufs keine vorsehen; die
-    Übertragung selbst steht in `AerzteG.Berufspflichten.uebertragung`. -/
-def aufsichtEntfaellt (berufsregelVerlangtAufsicht : Bool) : Bool := !berufsregelVerlangtAufsicht
+    § 49 Abs 3 Satz 3: Bei übertragenen Tätigkeiten entfällt die ärztliche Aufsicht, wenn die Regelungen des
+    Gesundheitsberufs keine vorsehen; ohne Übertragung sagt die Stelle nichts (offen). Die Übertragung selbst steht in
+    `AerzteG.Berufspflichten.uebertragung`. -/
+def aufsichtEntfaellt (uebertragenAnGesundheitsberuf berufsregelVerlangtAufsicht : Bool) : Wertung :=
+  if uebertragenAnGesundheitsberuf then Wertung.ofBool (!berufsregelVerlangtAufsicht) else .offen
 
 /-! ## Sterbende (§ 49a) und Rücktritt (§ 50) -/
 
@@ -202,7 +204,8 @@ example :
     informationVorLeistungNoetig true = .ja ∧ informationVorLeistungNoetig false = .offen ∧
     turnusVertretungZulaessig true = .ja ∧ turnusVertretungZulaessig false = .nein ∧
     wieStudierendeBehandelt true = .ja ∧ wieStudierendeBehandelt false = .offen ∧
-    aufsichtEntfaellt false = true ∧ aufsichtEntfaellt true = false ∧
+    aufsichtEntfaellt true false = .ja ∧ aufsichtEntfaellt true true = .nein ∧
+    aufsichtEntfaellt false false = .offen ∧
     uebernimmtBehandlung true false false true = .ja ∧ uebernimmtBehandlung true false false false = .nein ∧
     uebernimmtBehandlung true true false true = .offen ∧ uebernimmtBehandlung false false false true = .offen := by
   decide +kernel

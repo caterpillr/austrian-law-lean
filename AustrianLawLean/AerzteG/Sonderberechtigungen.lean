@@ -61,6 +61,8 @@ die in beiden Lesarten passt, ist zulässig, eine, die in keiner passt, unzuläs
 
 ## Nicht modelliert
 
+* Die Fristenunterbrechung 2020 (COVID-19-Begleitgesetze) ist bei `anmeldung36aRechtzeitig` nicht berücksichtigt; sie betrifft nur Fristen des Jahres 2020.
+
 Die Nostrifizierungswirkung und der Umfang der Lehrbefugnis (§ 34 Satz 1 bis 3), die Eignung der Krankenanstalten und
 die Disziplinarordnung.
 

@@ -80,8 +80,10 @@ def berufsmaessigUntersagt (uebertragenNach50a berufsmaessig : Bool) : Wertung :
   if uebertragenNach50a && berufsmaessig then .ja else .offen
 
 /-- @key 10011138/p50a/abs3
-    § 50a Abs 3: In Einrichtungen nach § 3a Abs 3 GuKG gelten § 50b Abs 5 bis 7. -/
-def formNach50bAbs5bis7 (inEinrichtungNach3aAbs3 : Bool) : Bool := inEinrichtungNach3aAbs3
+    § 50a Abs 3: Für Übertragungen nach Abs 1 in Einrichtungen nach § 3a Abs 3 GuKG gelten § 50b Abs 5 bis 7; sonst sagt
+    die Stelle nichts. -/
+def formNach50bAbs5bis7 (uebertragenNach50a inEinrichtungNach3aAbs3 : Bool) : Wertung :=
+  if uebertragenNach50a && inEinrichtungNach3aAbs3 then .ja else .offen
 
 /-- Die Tätigkeit nach § 50b Abs 2. -/
 inductive Taetigkeit where
@@ -185,7 +187,8 @@ theorem aerzteg_keine_berufsmaessige_ausuebung :
   decide
 
 example :
-    vorbereitet ⟨true, true, true⟩ = true ∧ formNach50bAbs5bis7 true = true ∧ formNach50bAbs5bis7 false = false ∧
+    vorbereitet ⟨true, true, true⟩ = true ∧ formNach50bAbs5bis7 true true = .ja ∧ formNach50bAbs5bis7 true false = .offen ∧
+    formNach50bAbs5bis7 false true = .offen ∧
     taetigkeitUebertragbar .arzneimittel = .ja ∧ taetigkeitUebertragbar .verband = .ja ∧
     taetigkeitUebertragbar .subkutan = .ja ∧ taetigkeitUebertragbar .blutzucker = .ja ∧
     taetigkeitUebertragbar .waermeLicht = .ja ∧ taetigkeitUebertragbar (.weitere .nein) = .nein ∧

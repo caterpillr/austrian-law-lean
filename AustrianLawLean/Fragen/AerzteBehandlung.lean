@@ -25,14 +25,14 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Werbung und Zuweisung -/
 
-/-- **Frage:** Ein Arzt wirbt mit einer Behauptung über seine Behandlung, die nicht stimmt. Darf er das?
+/-- **Frage:** In Österreich: Ein Arzt wirbt mit einer Behauptung über seine Behandlung, die nicht stimmt. Darf er das?
     **Antwort:** Nein. Unwahre, unsachliche oder das Ansehen des Standes schädigende Informationen sind verboten (§ 53 Abs 1). Das gilt auch für
     Gruppenpraxen und andere Personen (Abs 3). Näheres über Art und Form darf die Ärztekammer festlegen (Abs 4). -/
 theorem frage_aerzteg_werbung :
     Ordinationspflichten.informationVerboten .nein .ja .nein = .ja := by
   decide
 
-/-- **Frage:** Darf eine Ärztin Geld dafür verlangen, dass sie Sie an eine bestimmte Praxis oder ein Labor weiterschickt?
+/-- **Frage:** In Österreich: Darf eine Ärztin Geld dafür verlangen, dass sie Sie an eine bestimmte Praxis oder ein Labor weiterschickt?
     **Antwort:** Nein. Für die Zuweisung von Kranken darf sie weder für sich noch für andere eine Vergütung nehmen oder versprechen lassen
     (§ 53 Abs 2). Ein solches Geschäft ist nichtig, und was darauf gezahlt wurde, kann zurückgefordert werden. -/
 theorem frage_aerzteg_zuweisungsverguetung :
@@ -42,7 +42,7 @@ theorem frage_aerzteg_zuweisungsverguetung :
 
 /-! ## Schweigepflicht, Hilfspersonen, Angehörige -/
 
-/-- **Frage:** Ihr Arbeitgeber ruft die Ärztin an und will wissen, woran Sie leiden. Sie haben nichts erlaubt, und keine gesetzliche
+/-- **Frage:** In Österreich: Ihr Arbeitgeber ruft die Ärztin an und will wissen, woran Sie leiden. Sie haben nichts erlaubt, und keine gesetzliche
 Ausnahme greift. Darf sie es sagen?
     **Antwort:** Nein. Die Verschwiegenheit gilt (§ 54 Abs 1). Soll die Ärztin Auskunft geben, müssen Sie sie davon entbinden (Abs 2 Z 3).
     Gesetzliche Meldepflichten und die anderen Ausnahmen des Abs 2 gehen auch ohne Ihre Erlaubnis. -/
@@ -50,15 +50,16 @@ theorem frage_aerzteg_schweigepflicht :
     Verschwiegenheit.offenbarung Verschwiegenheit.keinGrund = .verschwiegenheitGilt := by
   decide
 
-/-- **Frage:** Die Hilfskraft einer Ordination soll ohne Aufsicht der Ärztin eine Leistung für sie erbringen. Geht das?
+/-- **Frage:** In Österreich: Die Hilfskraft einer Ordination soll ohne Aufsicht der Ärztin eine Leistung für sie erbringen. Geht das?
     **Antwort:** Nein. Hilfspersonen dürfen nur nach genauen Anordnungen und unter ständiger Aufsicht mithelfen (§ 49 Abs 2).
     Anders ist es, wenn die Ärztin eine Tätigkeit an Angehörige eines Gesundheitsberufs überträgt: Die Aufsicht entfällt dann, wenn
     dessen Regeln keine verlangen (§ 49 Abs 3). -/
 theorem frage_aerzteg_hilfsperson :
-    Behandlungspflichten.ausfuehrungZulaessig (.hilfsperson true false) = false := by
+    Behandlungspflichten.ausfuehrungZulaessig (.hilfsperson true false) = false ∧
+    Behandlungspflichten.aufsichtEntfaellt true false = .ja := by
   decide
 
-/-- **Frage:** Sie leben zu Hause. Darf Ihre Hausärztin Ihrer Tochter zeigen, wie sie Ihnen Insulin spritzt, und ihr das übertragen?
+/-- **Frage:** In Österreich: Sie leben zu Hause. Darf Ihre Hausärztin Ihrer Tochter zeigen, wie sie Ihnen Insulin spritzt, und ihr das übertragen?
     **Antwort:** Ja. Sie muss Ihre Tochter vorher anleiten, sich von ihren Fähigkeiten überzeugen und gesondert darauf hinweisen, dass sie ablehnen kann
     (§ 50a Abs 1). Berufsmäßig darf die Tochter die Tätigkeit nicht ausüben (Abs 2). In einem Heim oder einer anderen Einrichtung geht
     es grundsätzlich nicht. Bitten Sie die Ärztin um die Anleitung. -/
@@ -68,14 +69,14 @@ theorem frage_aerzteg_angehoerige_insulin :
 
 /-! ## Behandlung beenden -/
 
-/-- **Frage:** Darf Ihr Hausarzt die Behandlung beenden?
+/-- **Frage:** In Österreich: Darf Ihr Hausarzt die Behandlung beenden?
     **Antwort:** Ja. Er muss den Rücktritt Ihnen oder den Pflegenden rechtzeitig mitteilen, wenn nötig auch Ihrer Aufenthaltsgemeinde
     (§ 50 Abs 1). Bei drohender Lebensgefahr darf er die Erste Hilfe nicht verweigern (§ 48). Suchen Sie gleich eine andere Praxis. -/
 theorem frage_aerzteg_ruecktritt :
     Behandlungspflichten.ruecktrittOrdnungsgemaess true false false .ja = .ja := by
   decide
 
-/-- **Frage:** Ihre Ärztin hat auf ihre Berufsberechtigung verzichtet. Darf sie Sie als Bekannten noch behandeln?
+/-- **Frage:** In Österreich: Ihre Ärztin hat auf ihre Berufsberechtigung verzichtet. Darf sie Sie als Bekannten noch behandeln?
     **Antwort:** Nein. Nach dem Verzicht darf sie nur noch sich selbst, Partner und Familie behandeln, sonstige Verwandte nur bei gemeinsamem
     Haushalt (§ 59 Abs 7). Wechseln Sie zu einer anderen Praxis und lassen Sie sich eine Kopie Ihrer Unterlagen geben. -/
 theorem frage_aerzteg_verzicht_weiterbehandlung :
@@ -84,14 +85,14 @@ theorem frage_aerzteg_verzicht_weiterbehandlung :
 
 /-! ## Unterlagen -/
 
-/-- **Frage:** Ihre Behandlung endete am 1. Jänner 2027. Darf die Ärztin Ihre Unterlagen am 1. Jänner 2032 vernichten?
+/-- **Frage:** In Österreich: Ihre Behandlung endete am 1. Jänner 2027. Darf die Ärztin Ihre Unterlagen am 1. Jänner 2032 vernichten?
     **Antwort:** Nein. Die Dokumentation ist mindestens zehn Jahre aufzubewahren (§ 51 Abs 3). Andere Vorschriften können länger verlangen.
     Wollen Sie eine Kopie, verlangen Sie sie: Die erste ist gratis (§ 51 Abs 1). -/
 theorem frage_aerzteg_aufbewahrung_fuenf_jahre :
     Dokumentation.vernichtungZulaessig ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = false := by
   decide +kernel
 
-/-- **Frage:** Eine neue Ärztin übernimmt die Praxis samt Ihren Unterlagen. Darf sie diese ohne Ihre Einwilligung für Ihre
+/-- **Frage:** In Österreich: Eine neue Ärztin übernimmt die Praxis samt Ihren Unterlagen. Darf sie diese ohne Ihre Einwilligung für Ihre
 Behandlung verwenden?
     **Antwort:** Nein. Die Nachfolgerin übernimmt die Dokumentation und bewahrt sie auf, verwenden darf sie sie nur mit Ihrer Einwilligung
     (§ 51 Abs 4). Wollen Sie, dass sie darauf zurückgreift, sagen Sie ihr das ausdrücklich. -/
@@ -99,7 +100,7 @@ theorem frage_aerzteg_nachfolger_verwendung :
     Aufzeichnungen.nachfolgerDarfVerwenden false = .nein := by
   decide
 
-/-- **Frage:** Die Praxis Ihrer Ärztin schließt ohne Nachfolge. Bleiben Ihre Unterlagen bei ihr?
+/-- **Frage:** In Österreich: Die Praxis Ihrer Ärztin schließt ohne Nachfolge. Bleiben Ihre Unterlagen bei ihr?
     **Antwort:** Ja. Sie muss sie für die restliche Aufbewahrungszeit selbst aufbewahren (§ 51 Abs 4). Stirbt sie, ohne dass jemand nachfolgt,
     übergeben die Erben sie an das Amt der Landesregierung oder eine von ihm benannte Stelle (§ 51 Abs 5). Sie können eine erste Kopie
     gratis verlangen (§ 51 Abs 1). -/
@@ -110,14 +111,14 @@ theorem frage_aerzteg_praxisschluss :
 
 /-! ## Haftpflichtversicherung -/
 
-/-- **Frage:** Sie wollen wissen, bei wem Ihr Arzt haftpflichtversichert ist, und fragen ihn. Muss er Auskunft geben?
+/-- **Frage:** In Österreich: Sie wollen wissen, bei wem Ihr Arzt haftpflichtversichert ist, und fragen ihn. Muss er Auskunft geben?
     **Antwort:** Ja. Er muss Ihnen oder Ihrem gesetzlichen Vertreter Auskunft über die Versicherung geben, insbesondere den Versicherer nennen
     (§ 52d Abs 7). Wenn nötig, gibt auch die Ärztekammer Auskunft. Fragen Sie schriftlich, dann haben Sie einen Nachweis. -/
 theorem frage_aerzteg_versicherung_auskunft :
     Haftpflicht.auskunftGeschuldet true true = .ja := by
   decide
 
-/-- **Frage:** Ihnen steht nach einem Behandlungsfehler Schadenersatz zu. Können Sie ihn auch beim Haftpflichtversicherer der Ärztin
+/-- **Frage:** In Österreich: Ihnen steht nach einem Behandlungsfehler Schadenersatz zu. Können Sie ihn auch beim Haftpflichtversicherer der Ärztin
 verlangen?
     **Antwort:** Ja, im Rahmen des Versicherungsvertrags; Versicherer und Ärztin haften gemeinsam (§ 52d Abs 6). Fragen Sie nach dem Versicherer
     (§ 52d Abs 7). Eine schriftliche Bitte um Vermittlung an die Patientenanwaltschaft oder eine ärztliche Schlichtungsstelle hemmt die

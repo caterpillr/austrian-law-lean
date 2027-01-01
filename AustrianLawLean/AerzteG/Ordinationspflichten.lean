@@ -117,8 +117,9 @@ def behebungAufzutragen (entsprichtNichtHygiene : Bool) : Wertung := if entspric
 
 /-- @key 10011138/p56/abs3
     § 56 Abs 3: Bringen Mißstände eine Gefahr für Leben und Gesundheit (Wertung), verfügt die
-    Bezirksverwaltungsbehörde die Sperre bis zur Behebung. -/
-def sperreGeboten (missstaendeMitGefahr : Wertung) : Wertung := missstaendeMitGefahr
+    Bezirksverwaltungsbehörde die Sperre bis zur Behebung; ist behoben, verlangt die Stelle keine Sperre mehr. -/
+def sperreGeboten (missstaendeMitGefahr : Wertung) (behoben : Bool) : Wertung :=
+  if behoben then .nein else missstaendeMitGefahr
 
 /-! ## Notfallarzneimittel (§ 57) -/
 
@@ -144,7 +145,8 @@ theorem aerzteg_zuweisungsprovision_nichtig :
 
 /-- Bei Gefahr für Leben oder Gesundheit ist die Ordination zu sperren. -/
 theorem aerzteg_sperre_bei_gefahr :
-    sperreGeboten .ja = .ja ∧ sperreGeboten .nein = .nein ∧ sperreGeboten .offen = .offen := by
+    sperreGeboten .ja false = .ja ∧ sperreGeboten .nein false = .nein ∧ sperreGeboten .offen false = .offen ∧
+    sperreGeboten .ja true = .nein := by
   decide
 
 example :
