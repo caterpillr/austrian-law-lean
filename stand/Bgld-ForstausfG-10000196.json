@@ -1,0 +1,79 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000196",
+  "indizes": [
+    "6850 Forst, Wald"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld ForstausfG",
+      "gesetzesnummer": "10000196",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40027097",
+      "hash": "sha256:4e495e7eaa11f13610ec6e7d973e57ba8dd8fa8e5d3f134a79ddd132e273c3ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldForstAusfG/Waldteilung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld ForstausfG",
+      "gesetzesnummer": "10000196",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40027098",
+      "hash": "sha256:47dd202ea9f7fa1d779349e11c00c6516327aa3da0acf297888ea5056e2c0d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldForstAusfG/Waldteilung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld ForstausfG",
+      "gesetzesnummer": "10000196",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40027103",
+      "hash": "sha256:83e36f5a233e651376188d149ecf016f578428cade088b8ec38c90d86a73a1a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldForstAusfG/Windschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld ForstausfG",
+      "gesetzesnummer": "10000196",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG12003102",
+      "hash": "sha256:1e22a76af1214deb55640cb260b99f85665af13e56108ffec741fea46214acb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldForstAusfG/Windschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld ForstausfG",
+      "gesetzesnummer": "10000196",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40027112",
+      "hash": "sha256:416f134f49178fa2b93e9edd6fe4204a7e73efcb9638aead9a4251d72f2c1f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldForstAusfG/Strafe.lean"
+      ]
+    }
+  ]
+}

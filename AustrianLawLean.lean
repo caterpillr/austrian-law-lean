@@ -1484,6 +1484,9 @@ import AustrianLawLean.BgldFLG.Flurbereinigung
 import AustrianLawLean.BgldFLG.Plan
 import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
+import AustrianLawLean.BgldForstAusfG.Strafe
+import AustrianLawLean.BgldForstAusfG.Waldteilung
+import AustrianLawLean.BgldForstAusfG.Windschutz
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGBedG.Dienstverhaeltnis
@@ -3783,6 +3786,7 @@ import AustrianLawLean.Fragen.WahlkammernRest
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
 import AustrianLawLean.Fragen.WaldWeide
+import AustrianLawLean.Fragen.WaldWeideBgldKrnt
 import AustrianLawLean.Fragen.WaldWeideSbgStmk
 import AustrianLawLean.Fragen.WasserAnschluss
 import AustrianLawLean.Fragen.WasserPlanungUndHochwasserkarten
