@@ -1,0 +1,3 @@
+## Neu, noch nicht eingeordnet
+- **Konzert filmen ist auch für sich privat nicht frei.** Die Ausnahme für die private Kopie von Darbietungen erfasst Sendungen, abrufbare Darbietungen und Wiedergaben von Ton- oder Bildträgern, nicht den Auftritt selbst (§ 71 Abs 1 UrhG). Ohne Einwilligung bleibt das Aufnehmen den Künstlern und dem Veranstalter vorbehalten (§§ 68, 72).
+- **Nach fünfzig Jahren dürfen Musikerinnen ihr Label loswerden.** Bietet der Hersteller die Aufnahme nicht ausreichend zum Kauf oder nicht zum Abruf an, kann die Person, die ihm ausschließliche Rechte eingeräumt hat, den Vertrag lösen; wirksam wird das erst, wenn er nicht binnen eines Jahres beides nachholt (§ 76 Abs 7 UrhG).

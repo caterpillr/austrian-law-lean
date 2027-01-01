@@ -1,0 +1,65 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001601",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg Bezüge-VO 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001601",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40030636",
+      "hash": "sha256:ff3c62af897e46eccc27d39b2fd39af26a65bddcb854d9c5bd5c9a2ed1c764a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg Bezüge-VO 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001601",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40030639",
+      "hash": "sha256:4c19289765981a87a5f34e8d8aa3255608fd99abbcfc2bac9ec063cab729532f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg Bezüge-VO 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001601",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40030640",
+      "hash": "sha256:095256f87f3ff146b9781d54fcf5cdad8f81e3ce3ec47cf698b6bd95f3133469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg Bezüge-VO 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001601",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40030637",
+      "hash": "sha256:80e32a003faf2a2b66d0134fbf7a06ea1562fc17f377678e0aed71e4dac498d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    }
+  ]
+}
