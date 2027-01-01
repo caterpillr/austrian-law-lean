@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20000131, Gesamttext in Kraft am 1. Jänner 2027
 (Abruf über den Zwischenspeicher `.ris-cache/GF_LrNO_20000131_2027-01-01.html`).
-Fassung (Dokumentnummern): § 4 `LNO40002057` und § 10 `LNO40002064`, nach dem RIS-Index seit 1. Jänner 2015.
+Fassung: § 4 (`LNO40002057`) und § 10 (`LNO40002064`).
 
 ## Geltungsbereich
 
