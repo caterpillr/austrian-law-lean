@@ -522,13 +522,16 @@
       "art": "§",
       "nummer": "40",
       "dokumentnummer": "NOR40170191",
+      "hash": "sha256:56dfc6a39d2e7b0382bebd4cfa47e151cdafa42b92031b18f1366070c5e0641a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
       ],
+      "notiz": "Fassung bis 31.05.2027; ab 01.06.2027 NOR40170211, es fallen nur Abs. 2a, 3a und 4a weg (verglichen am 28.12.2026)",
       "bekannt": [
         "NOR40170211"
-      ],
-      "notiz": "Fassung bis 31.05.2027; ab 01.06.2027 NOR40170211, es fallen nur Abs. 2a, 3a und 4a weg (verglichen am 28.12.2026)"
+      ]
     },
     {
       "kurz": "ASchG",
