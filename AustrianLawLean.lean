@@ -1536,6 +1536,7 @@ import AustrianLawLean.BgldFLG.Flurbereinigung
 import AustrianLawLean.BgldFLG.Plan
 import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
+import AustrianLawLean.BgldFTG.Fristen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGBedG.Dienstverhaeltnis
@@ -3097,6 +3098,7 @@ import AustrianLawLean.Fragen.FlurverfassungSalzburg
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.FoerdertransparenzFristen
+import AustrianLawLean.Fragen.FoerdertransparenzRest
 import AustrianLawLean.Fragen.FoerderungKaernten
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.ForstgVerfahren
@@ -7740,6 +7742,7 @@ import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.DiagrammTilgung
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAbgG.Strafen
+import AustrianLawLean.TirAFG.Fristen
 import AustrianLawLean.TirArchivG.Schutzfrist
 import AustrianLawLean.TirAufzHG.Betrieb
 import AustrianLawLean.TirAufzHG.Pruefung

@@ -2146,6 +2146,7 @@ FRAGEN_GRUPPE = {
     "AntiDopingVerfahren": 1,  # AustrianLawLean/Fragen/AntiDopingVerfahren.lean (ADBG 2021: Verfahren, Ausnahmegenehmigung, Pflichten)
     "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "FoerdertransparenzFristen": 5,  # AustrianLawLean/Fragen/FoerdertransparenzFristen.lean (Förderungen: Meldefristen und Löschung in NÖ und Wien)
+    "FoerdertransparenzRest": 5,  # AustrianLawLean/Fragen/FoerdertransparenzRest.lean (Förderungen: Landesrecht Burgenland und Tirol)
     "Grundversorgung2": 7,  # AustrianLawLean/Fragen/Grundversorgung2.lean (Grundversorgung in Wien, der Steiermark und Salzburg)
     "StatistikRegisterBund": 7,  # AustrianLawLean/Fragen/StatistikRegisterBund.lean (Schadloshaltung, Straferkenntnis, Löschfristen)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
