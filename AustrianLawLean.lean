@@ -456,6 +456,7 @@ import AustrianLawLean.Alltagsfristen.BgldGrStBG
 import AustrianLawLean.Alltagsfristen.BgldHKG
 import AustrianLawLean.Alltagsfristen.BgldJagdG
 import AustrianLawLean.Alltagsfristen.BgldKJHEV
+import AustrianLawLean.Alltagsfristen.BgldMindestabstaende
 import AustrianLawLean.Alltagsfristen.BgldRPG
 import AustrianLawLean.Alltagsfristen.BgldRPGPlanung
 import AustrianLawLean.Alltagsfristen.BgldWEG
@@ -506,6 +507,7 @@ import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntFleischUG
 import AustrianLawLean.Alltagsfristen.KrntGTG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
+import AustrianLawLean.Alltagsfristen.KrntKFSchG
 import AustrianLawLean.Alltagsfristen.KrntKJHKV
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KrntSpAG
@@ -5445,6 +5447,7 @@ import AustrianLawLean.Meldepflichten.NOeBZG
 import AustrianLawLean.Meldepflichten.OoeBQAG
 import AustrianLawLean.Meldepflichten.OoeBZG
 import AustrianLawLean.Meldepflichten.OoeLuftEG
+import AustrianLawLean.Meldepflichten.OoeSammlG
 import AustrianLawLean.Meldepflichten.OoeSFG
 import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SbgFischG
@@ -5462,6 +5465,7 @@ import AustrianLawLean.Meldepflichten.StmkBZG
 import AustrianLawLean.Meldepflichten.TirBSFG
 import AustrianLawLean.Meldepflichten.TirKJHEV
 import AustrianLawLean.Meldepflichten.TirKKMG
+import AustrianLawLean.Meldepflichten.TirPVG
 import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.TKZVO
 import AustrianLawLean.Meldepflichten.Uebersicht

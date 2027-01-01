@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/TirPVG.lean", "zeilen": [], "text": [{"summe": "71fee73aa6", "satz": "tir_privatzimmer_anzeigen"}], "saetze": {"tir_privatzimmer_anzeigen": "TirPVG.Vermietung.anzeigePflicht .ja true false = .ja ∧ TirPVG.Vermietung.anzeigePflicht .ja false true = .ja ∧ TirPVG.Vermietung.anzeigePflicht .ja false false = .nein"}}

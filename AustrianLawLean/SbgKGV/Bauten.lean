@@ -41,6 +41,8 @@ Die Verordnung gilt für Bauten, die ab dem 1. März 2011 errichtet oder geände
   der Aufrufer angibt. Ist sie nicht gegeben, gilt die Verordnung nicht; das ist `none` (nicht geregelt) und nicht `false`.
 * **Notwendigkeit (Eingabe):** Ob der Bau für die Nutzung notwendig ist, zeigt die Art des Baus (`Art`); andere Bauten sind nach § 1
   nicht zulässig.
+* **Nur notwendige Bedingung:** § 1 sagt „sind nur zulässig“. `stehtNichtEntgegen` gibt `true`, wenn diese Verordnung nicht entgegensteht; ob
+  eine Bewilligung oder Anzeige nach dem Baupolizeigesetz nötig ist und was der Pachtvertrag sagt, ist nicht geprüft.
 * **Standfläche und Veranda in Quadratzentimetern:** Die Grenzen 14 m² und 10 m² sind in cm² (140 000 und 100 000) gerechnet. Die
   Standfläche ohne Veranda ist die Eingabe `standflaecheCm2`. Den Abzug der Veranda nennt nur Z 3; beim Gewächshaus (Z 4) ignoriert das
   Modell `verandaCm2` (Lesart: ein Gewächshaus hat keine Veranda, eine angebaute Fläche zählt der Anwender zur Standfläche).
@@ -49,13 +51,15 @@ Die Verordnung gilt für Bauten, die ab dem 1. März 2011 errichtet oder geände
 
 ## Nicht modelliert
 
-* § 2 Abs 2 (aushängbare Fenster an der Veranda): Befugnis ohne Verbot, ohne Einfluss auf das Ergebnis.
+@nicht-modelliert 20000704/p2/abs2: Befugnis zu aushängbaren Fenstern an der Veranda; ohne Einfluss auf ein Verbot.
+@nicht-modelliert 20000704/p3/abs2: Außerkrafttreten der Vorgängerverordnung von 2004; deren Inhalt ist nicht gelesen.
+
 * Baurecht und Naturschutz außerhalb dieser Verordnung (Baubewilligung, Abstände, andere Landesgesetze).
 * § 36 Abs 1 Z 2 ROG 2009 (Ausweisung im Flächenwidmungsplan): Eingabe, nicht geprüft.
 
 ## Befunde
 
-* **Ein Bau mit mehr als einem Geschoß oder mit Heizung ist nie zulässig (`geschosse_heizung_verbot`):** Das gilt für beide Arten nach § 1
+* **Einem Bau mit mehr als einem Geschoß oder mit Heizung steht die Verordnung immer entgegen (`geschosse_heizung_verbot`):** Das gilt für beide Arten nach § 1
   und für die Änderung.
 * **Die Holzbauweise wird nur bei Aufenthaltsbauten verlangt (`holzbau_nur_aufenthalt`, `holzbau_bei_gewaechshaus_ohne_wirkung`):** Ein Gewächshaus braucht keine Holzbauweise; die
   Grenze der Standfläche von 10 m² gilt aber für Gewächshäuser (§ 2 Abs 1 Z 4).
@@ -93,7 +97,14 @@ structure Bau where
   verandaCm2 : Nat
 
 /-- **§ 2 Abs 1 (Verbote):** `true`, wenn ein Verbot des § 2 Abs 1 greift. Für `andere` greift es immer (§ 1: nur zulässig sind die
-    Bauten nach Z 1 und Z 2). -/
+    Bauten nach Z 1 und Z 2).
+
+    @key 20000704/p2/abs1/satz1
+    @key 20000704/p2/abs1/z1
+    @key 20000704/p2/abs1/z2
+    @key 20000704/p2/abs1/z3
+    @key 20000704/p2/abs1/z4
+    @key 20000704/p2/abs1/s1 -/
 def verbotGreift (b : Bau) : Bool :=
   decide (1 < b.geschosse) || b.beheizt ||
     (match b.art with
@@ -101,35 +112,42 @@ def verbotGreift (b : Bau) : Bool :=
      | .gewaechshaus => decide (100000 < b.standflaecheCm2)
      | .andere => true)
 
-/-- **§ 1 und § 2 Abs 1 (zulässig):** `true`, wenn der Bau nach § 1 zulässig ist und kein Verbot des § 2 Abs 1 greift. -/
-def zulaessig (b : Bau) : Bool :=
+/-- **§ 1 und § 2 Abs 1:** `true`, wenn diese Verordnung dem Bau nicht entgegensteht: er ist von einer Art des § 1 und kein Verbot des § 2 Abs 1
+    greift. § 1 sagt „nur zulässig“; `true` ist deshalb keine Zulässigkeit (Baurecht und Pachtvertrag sind nicht geprüft).
+
+    @key 20000704/p1/t1/satz1
+    @key 20000704/p1/z1
+    @key 20000704/p1/z2 -/
+def stehtNichtEntgegen (b : Bau) : Bool :=
   b.art != .andere && !verbotGreift b
 
-/-- **Anwendung der Verordnung (Ergebnis):** `none`, wenn die Grundfläche kein Kleingartengebiet ist oder der Bau vor dem 1. März 2011
-    errichtet oder geändert wurde (`stichtag`); sonst `some (zulaessig b)`. -/
+/-- **Anwendung der Verordnung (Ergebnis):** `some true` heißt nur ‚diese Verordnung steht nicht entgegen‘; `none`, wenn die Grundfläche kein Kleingartengebiet ist oder der Bau vor dem 1. März 2011
+    errichtet oder geändert wurde (`stichtag`); sonst `some (stehtNichtEntgegen b)`.
+
+    @key 20000704/p3/abs1 -/
 def ergebnis (inKleingarten : Bool) (stichtag : Datum) (b : Bau) : Option Bool :=
   if !inKleingarten then none
   else if Datum.lt stichtag ⟨2011, 3, 1⟩ then none
-  else some (zulaessig b)
+  else some (stehtNichtEntgegen b)
 
 /-! ## Sätze -/
 
-/-- **Mehrgeschoßig oder beheizt ist nie zulässig (§ 2 Abs 1 Z 1 und 2):** Gleich welche Art und Maße, ein Bau mit mehr als einem Geschoß
-    oder mit Heizung ist nicht zulässig. Der Satz gilt auch für die Änderung eines Baus. -/
-theorem geschosse_heizung_verbot (b : Bau) (h : 1 < b.geschosse ∨ b.beheizt = true) : zulaessig b = false := by
+/-- **Mehrgeschoßig oder beheizt ist immer verboten (§ 2 Abs 1 Z 1 und 2):** Gleich welche Art und Maße, die Verordnung steht einem Bau mit mehr als einem Geschoß
+    oder mit Heizung entgegen. Der Satz gilt auch für die Änderung eines Baus. -/
+theorem geschosse_heizung_verbot (b : Bau) (h : 1 < b.geschosse ∨ b.beheizt = true) : stehtNichtEntgegen b = false := by
   have h' : (decide (1 < b.geschosse) || b.beheizt) = true := by
     rcases h with h1 | h2
     · simp [decide_eq_true h1]
     · simp [h2]
-  unfold zulaessig verbotGreift
+  unfold stehtNichtEntgegen verbotGreift
   rw [h']
   simp
 
-/-- **Holzbau nur bei Aufenthaltsbauten (§ 2 Abs 1 Z 3 lit a):** Ein Aufenthaltsbau aus anderer Bauweise, sonst gleich, ist unzulässig;
+/-- **Holzbau nur bei Aufenthaltsbauten (§ 2 Abs 1 Z 3 lit a):** Einem Aufenthaltsbau aus anderer Bauweise, sonst gleich, steht die Verordnung entgegen;
     ein Gewächshaus wird wegen der Holzbauweise nicht geprüft. -/
 theorem holzbau_nur_aufenthalt (b : Bau) (h : b.art = .aufenthalt) (hk : b.holzbau = false) :
-    zulaessig b = false := by
-  unfold zulaessig verbotGreift
+    stehtNichtEntgegen b = false := by
+  unfold stehtNichtEntgegen verbotGreift
   simp [h, hk]
 
 /-- **Vor 2011 keine Antwort (§ 3 Abs 1):** Für eine Errichtung am 28. Februar 2011 gibt es keine Antwort aus dieser Verordnung. -/
@@ -145,8 +163,8 @@ theorem kleingarten_ausserhalb_nicht_geregelt (b : Bau) (d : Datum) : ergebnis f
 /-- **Holzbau ist für Gewächshäuser ohne Wirkung (§ 2 Abs 1 Z 3 lit a):** Die Holzbauweise nennt nur Aufenthaltsbauten; für ein
     Gewächshaus ändert ein anderer Wert von `holzbau` das Ergebnis nicht. -/
 theorem holzbau_bei_gewaechshaus_ohne_wirkung (b : Bau) (h : b.art = .gewaechshaus) :
-    zulaessig b = zulaessig { b with holzbau := !b.holzbau } := by
-  unfold zulaessig verbotGreift
+    stehtNichtEntgegen b = stehtNichtEntgegen { b with holzbau := !b.holzbau } := by
+  unfold stehtNichtEntgegen verbotGreift
   simp [h]
 
 /-! ## Beispiele
@@ -158,25 +176,28 @@ def beispielAufenthalt : Bau :=
   { art := .aufenthalt, geschosse := 1, beheizt := false, holzbau := true,
     standflaecheCm2 := 140000, verandaCm2 := 100000 }
 
-example : zulaessig beispielAufenthalt = true := by decide
+example : stehtNichtEntgegen beispielAufenthalt = true := by decide
 
-/-- Dieselbe Hütte mit 14,0001 m² Standfläche ist nicht zulässig. -/
-example : zulaessig { beispielAufenthalt with standflaecheCm2 := 140001 } = false := by decide
+/-- Derselben Hütte mit 14,0001 m² Standfläche steht die Verordnung entgegen. -/
+example : stehtNichtEntgegen { beispielAufenthalt with standflaecheCm2 := 140001 } = false := by decide
 
 /-- Eine Veranda von 10,0001 m² verbietet die Hütte. -/
-example : zulaessig { beispielAufenthalt with verandaCm2 := 100001 } = false := by decide
+example : stehtNichtEntgegen { beispielAufenthalt with verandaCm2 := 100001 } = false := by decide
 
 /-- Ein Gewächshaus mit 10 m² (Grenze) und mit 10,0001 m² (darüber). -/
 def beispielGewaechshaus : Bau := { art := .gewaechshaus, geschosse := 1, beheizt := false, holzbau := false, standflaecheCm2 := 100000, verandaCm2 := 0 }
 
-example : zulaessig beispielGewaechshaus = true := by decide
+example : stehtNichtEntgegen beispielGewaechshaus = true := by decide
 
-example : zulaessig { beispielGewaechshaus with standflaecheCm2 := 100001 } = false := by decide
+example : stehtNichtEntgegen { beispielGewaechshaus with standflaecheCm2 := 100001 } = false := by decide
 
-/-- Eine Garage ist kein Bau nach § 1 und damit nicht zulässig, auch wenn sie klein ist. -/
-example : zulaessig { beispielGewaechshaus with art := .andere } = false := by decide
+/-- Eine Garage ist kein Bau nach § 1; die Verordnung steht ihr entgegen, auch wenn sie klein ist. -/
+example : stehtNichtEntgegen { beispielGewaechshaus with art := .andere } = false := by decide
 
 /-- Die Antwort `none` tritt vor dem Stichtag und außerhalb des Kleingartengebiets ein, `some` danach. -/
 example : ergebnis true ⟨2011, 3, 1⟩ beispielAufenthalt = some true := by decide
+
+/-- Andere Bauten als die genannten sind vom Verbot erfasst. -/
+theorem andere_art_verboten : verbotGreift { beispielAufenthalt with art := .andere } = true := by decide
 
 end AustrianLawLean.SbgKGV.Bauten

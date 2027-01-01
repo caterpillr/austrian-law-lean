@@ -11,11 +11,6 @@ namespace AustrianLawLean.Fragen.KrntGTG
 
 open AustrianLawLean.KrntGTG
 
-/-- **Frage:** Ich möchte in Kärnten ein Grundstück teilen, und die Teilung geschieht im Zuge eines Enteignungsverfahrens zugunsten des Landes.
-    Brauche ich dafür eine Genehmigung der Gemeinde nach dem Kärntner Grundstücksteilungsgesetz?
-    **Antwort:** Nein. Nach § 1 Abs 2 lit a unterliegt diese Teilung nicht diesem Gesetz. -/
-theorem gtg_frage_enteignung_ohne_genehmigung : brauchtGenehmigung .enteignung = false := rfl
-
 /-- **Frage:** Die Gemeinde in Kärnten möchte meine Teilung ablehnen, weil ein Bebauungsplan einen Mindestabstand vorschreibt, den das Gebäude auf
     meinem Grundstück schon seit Jahren unterschreitet, und dieser Widerspruch besteht allein in dieser Verringerung. Darf sie das deshalb ablehnen?
     **Antwort:** Nein, wegen dieses Widerspruchs allein nicht. Das ist die Ausnahme in § 2 Z 2 (Annahme des Beispiels: Die Verringerung

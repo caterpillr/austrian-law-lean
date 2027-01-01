@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Burgenland: Mindestabstände zu fremden Grundstücken (Pflanzung, Weinstock, Zaun, Auftrag)
@@ -37,16 +38,10 @@ Der Wortlaut hat in § 7 »zu betrafen« (so im RIS; gelesen, nicht geändert).
 
 ## Rechtsprechung
 
-* VwGH 14. 12. 1995, 93/07/0128, ECLI:AT:VWGH:1995:1993070128.X02: Unter das ‚Errichten‘ des § 5 Abs 1 fällt sowohl die
-  Neuerrichtung als auch die Wiedererrichtung eines Zaunes. Im Modell gibt es keinen Unterschied (`zaun` fragt nach dem Abstand, nicht nach der Art).
-* VwGH 14. 12. 1995, 93/07/0128, ECLI:AT:VWGH:1995:1993070128.X05: § 5 Abs 1 sieht keine Interessenabwägung vor; bei Vorliegen der
-  Voraussetzungen und Unterschreitung des Abstands wirkt § 8. Das Modell hat deshalb keine Interessen-Eingabe für den Zaun.
-* VwGH 14. 12. 1995, 93/07/0128, ECLI:AT:VWGH:1995:1993070128.X04: Ein seit langem bestehender Zaun, der näher als der Abstand
-  an der Grenze steht, erwirbt durch Zeitablauf kein Recht (keine Ersitzung). Das Modell kennt kein Alter des Zaunes (§ 9 erstreckt
-  nur §§ 2, 3 und 8 auf alte Weingartenkulturen, nicht § 5 auf alte Zäune).
-* VwGH 18. 1. 1991, 90/18/0183, ECLI:AT:VWGH:1991:1990180183.X02 (und VwGH 22. 12. 2005, 2003/07/0120): Der Nachbar hat keinen
-  Rechtsanspruch auf einen Auftrag nach § 8 Abs 1. Das Modell kennt keine Parteistellung des Nachbarn; `auftrag` beantwortet nur,
-  ob der Auftrag rechtlich möglich ist.
+* VwGH 18. 1. 1991, 90/18/0183, ECLI:AT:VWGH:1991:1990180183.X02 (am RIS-Text gelesen): Weder § 8 Abs 1 noch eine andere Stelle des Gesetzes
+  räumt dem Nachbarn einen Rechtsanspruch auf einen Auftrag ein, auch nicht auf Beiziehung im Verfahren. Das Modell kennt keine Parteistellung
+  des Nachbarn; `auftrag` beantwortet nur, ob der Auftrag rechtlich möglich ist.
+* Nicht gelesen und deshalb nicht als Beleg zitiert: VwGH 93/07/0128 (Zaun) und 2003/07/0120.
 
 ## Befunde
 
@@ -62,45 +57,29 @@ Der Wortlaut hat in § 7 »zu betrafen« (so im RIS; gelesen, nicht geändert).
 * Steht die Landwirtschaft des Nachbargrundstücks nicht mit `ja` fest, weist `pflanzung` nie ‚zulässig‘ aus (`nicht_geregelt_nie_erlaubt`).
 * Der Auftrag nach § 8 hängt an einer Jahresfrist. Am Jahrestag der Beendigung (1. Juni 2027) ist die Kenntnis noch rechtzeitig,
   am folgenden Tag nicht mehr (`frist_jahrestag`, `frist_nach`), sofern kein freier Tag das Ende verschiebt.
+* Wer am Tattag das 14. Lebensjahr noch nicht vollendet hat, begeht keine Übertretung (§ 4 Abs 1 VStG, tagesgenau nach VwGH 84/03/0354,
+  `strafbar_grenze`).
 * Die Strafe nach § 7 (bis 1.090 Euro) gilt seit 1. 1. 2002; für frühere Tage ist die Höhe nicht gelesen (`bgld_strafrahmen_vorher`).
 
 ## Nicht modelliert
 
-* § 4 (Messung des Abstands: Mitte des Stammes, nächstgelegene Triebe, Mitte des Stockes): die Eingabe ist der so gemessene Abstand.
-* § 2 Abs 3 (Fahrwegabstände für Weinstöcke): dieselbe Funktion `weinAbstandReicht` mit der Eingabe des Abstands zum Fahrweg.
+@nicht-modelliert 10000221/p2@LBG12003380/abs1/satz3: gleicher Abstand bei Umwandlung und Nachpflanzung; `weinAbstandReicht` rechnet den Abstand, der Anlass ist nicht Eingabe, die Folge ist dieselbe.
+@nicht-modelliert 10000221/p2@LBG12003380/abs2: Begriff der Umwandlung; ändert die Abstandsregel nicht.
+@nicht-modelliert 10000221/p4@LBG12003382: Messweise (Mitte des Stammes, Triebe, Mitte des Stockes); Eingabe ist der so gemessene Abstand.
+
 * § 3 Abs 2: die Bewilligung nach Antrag ist als Verknüpfung der drei Eingaben modelliert, nicht die Verfahrensschritte.
-* § 7 lit a bis c (Verwaltungsübertretung): nur der Strafrahmen; Verjährung nach VStG nicht gelesen.
-* § 8 Abs 1 (Auftrag mit „angemessener Frist“): die Frist des Auftrags steht im Bescheid, keine Rechenregel.
-* § 8 Abs 1 Nutzungsberechtigter (privatrechtlich befugt): keine eigene Eingabe; der Auftrag wird hier nur dem Eigentümer zugeordnet.
-* § 0 (Kopf) und § 9 Weingartenkulturen vor Inkrafttreten: `altAnlage` gibt nur an, ob die alte Anlage unter §§ 2, 3, 8 fällt.
+* § 7: Verjährung nach dem VStG ist nicht gelesen.
+* § 8 Abs 1 (Auftrag mit „angemessener Frist“): die Frist des Auftrags steht im Bescheid, keine Rechenregel. Der Nutzungsberechtigte
+  (privatrechtlich befugt) ist keine eigene Eingabe; der Auftrag wird hier nur dem Eigentümer zugeordnet.
+* **Daneben gilt das ABGB:** § 364 Abs 3 (Entzug von Licht oder Luft durch Bäume eines Nachbarn, soweit er das ortsübliche Maß übersteigt und
+  unzumutbar beeinträchtigt; Landesgesetze zum Schutz von oder vor Pflanzen bleiben unberührt), § 421 (Eigentum am Baum nach dem Stamm) und § 422
+  (Überhang und eindringende Wurzeln entfernen, fachgerecht und schonend); siehe `ABGB.Nachbarrecht`.
 
 ## Geltungsbeginn
 
 Die geltende Fassung der Paragraphen gilt seit 9. März 1989 (RIS-Fassungsdatum `fassungBeginn`); der gelesene Text hat keine
 eigene Inkrafttretensregel. Die Fassung von § 7 gilt seit 1. Jänner 2002 (Euro-Betrag). Für Tage davor antwortet `strafrahmenCent`
 mit `none`, und die Pflanzung-Funktionen sind für die Fassung ab 1989 gedacht.
-
-## Stellen
-
-Die Zuordnung der Absätze steht hier als Text; `tools/stellen.py` findet Landesgesetze mit gleicher Gesetzesnummer
-(10000221 in Burgenland und Kärnten) nicht, deshalb keine Tags.
-
-Modelliert: 10000221/p1/abs1
-Modelliert: 10000221/p1/abs2
-Modelliert: 10000221/p2/abs1
-Nicht modelliert, 10000221/p2/abs2: die Umwandlung ist eine Tatfrage; gerechnet wird nur die Reihe.
-Modelliert: 10000221/p2/abs3
-Modelliert: 10000221/p3/abs1
-Modelliert: 10000221/p3/abs2
-Nicht modelliert, 10000221/p4: Messweise; Eingabe ist der gemessene Abstand.
-Modelliert: 10000221/p5/abs1
-Modelliert: 10000221/p5/abs2
-Modelliert: 10000221/p6/abs1
-Modelliert: 10000221/p6/abs2
-Modelliert: 10000221/p7
-Modelliert: 10000221/p8/abs1
-Modelliert: 10000221/p8/abs2
-Modelliert: 10000221/p9
 
 -/
 
@@ -114,7 +93,9 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- Beginn der geltenden Fassung laut RIS: 9. März 1989. -/
 def fassungBeginn : Datum := ⟨1989, 3, 9⟩
 
-/-- Strafrahmen des § 7 in Cent: bis zu 1.090 Euro, seit 1. Jänner 2002; für den Stichtag davor `none`. -/
+/-- Strafrahmen des § 7 in Cent: bis zu 1.090 Euro, seit 1. Jänner 2002; für den Stichtag davor `none`.
+
+    @key 10000221/p7@LBG40002141/s1 -/
 def strafrahmenCent (stichtag : Datum) : Option Nat :=
   if Datum.le ⟨2002, 1, 1⟩ stichtag then some 109000 else none
 
@@ -183,7 +164,9 @@ def abstandFrei : Gehoelz → Ergebnis
   | .sonstige h =>
     if h ≤ 200 then .cm 100 else if h ≤ 300 then .cm 150 else if h ≤ 500 then .cm 250 else .cm 300
 
-/-- Mindestabstand nach § 1 Abs 1 (Spalier und Spindel gehen vor, Lesart). -/
+/-- Mindestabstand nach § 1 Abs 1 (Spalier und Spindel gehen vor, Lesart).
+
+    @key 10000221/p1@LBG12003379/abs1 -/
 def abstandCm : Erziehung → Gehoelz → Ergebnis
   | .spalier, g => if istObst g then .cm 100 else abstandFrei g
   | .freistehend, g => abstandFrei g
@@ -214,7 +197,11 @@ def pflanzungAm (stichtag : Datum) (landw : Wertung) (e : Erziehung) (g : Gehoel
   if Datum.le fassungBeginn stichtag then some (pflanzung landw e g istCm) else none
 
 /-- § 2 Abs 1 zweiter Satz: Weinstöcke. Bei einem Reihenabstand von mehr als 200 cm genügt die halbe Reihenentfernung zur Grenze,
-    sonst 100 cm. Ohne Bedingung der Landwirtschaft (§ 2 Abs 1 nennt keine). -/
+    sonst 100 cm. Ohne Bedingung der Landwirtschaft (§ 2 Abs 1 nennt keine).
+
+    @key 10000221/p2@LBG12003380/abs1/satz1
+    @key 10000221/p2@LBG12003380/abs1/satz2
+    @key 10000221/p2@LBG12003380/abs3 -/
 def weinAbstandReicht (reihenCm abstandCm : Nat) : Bool :=
   if 200 < reihenCm then decide (reihenCm ≤ 2 * abstandCm) else decide (100 ≤ abstandCm)
 
@@ -225,7 +212,11 @@ def bewilligungMoeglich (antrag beeintraechtigungAusgeschlossen zustimmung : Wer
 
 /-- § 3 Abs 1 und 2 (ebenso sinngemäß für Zäune nach § 5 Abs 1): Gleicher Eigentümer oder eine Bewilligung lassen einen zu geringen
     Abstand zu. Liegt der Abstand schon ein (`zulaessig`), braucht es keinen Grund. Lesart: „sinngemäß“ in § 5 Abs 1 übernimmt beide
-    Ausnahmen. -/
+    Ausnahmen.
+
+    @key 10000221/p3@LBG12003381/abs1
+    @key 10000221/p3@LBG12003381/abs2
+    @key 10000221/p5@LBG12003383/abs1/satz2 -/
 def mitAusnahme (gleicherEigentuemer bewilligt : Wertung) (grund : Pflanzung) : Pflanzung :=
   match grund with
   | .zulaessig => .zulaessig
@@ -237,16 +228,23 @@ def mitAusnahme (gleicherEigentuemer bewilligt : Wertung) (grund : Pflanzung) : 
     else .offen
 
 /-- § 5 Abs 1: Zaun in einer Grünfläche neben einem landwirtschaftlich gewidmeten Grundstück, mindestens 50 cm vom Nachbarn.
-    `gruen` und `landw` sind Eingaben; nur beide `ja` machen die Regel anwendbar. -/
+    `gruen` und `landw` sind Eingaben; nur beide `ja` machen die Regel anwendbar.
+
+    @key 10000221/p5@LBG12003383/abs1/satz1 -/
 def zaun (gruen landw : Wertung) (istCm : Nat) : Pflanzung :=
   unter (und gruen landw) (if 50 ≤ istCm then .zulaessig else .unzulaessig)
 
-/-- § 5 Abs 2: Zaun entlang eines Fahrweges, mindestens 3 m von der Fahrwegmitte. -/
+/-- § 5 Abs 2: Zaun entlang eines Fahrweges, mindestens 3 m von der Fahrwegmitte.
+
+    @key 10000221/p5@LBG12003383/abs2 -/
 def zaunFahrweg (gruen landw entlangFahrweg : Wertung) (vonMitteCm : Nat) : Pflanzung :=
   unter (und (und gruen landw) entlangFahrweg) (if 300 ≤ vonMitteCm then .zulaessig else .unzulaessig)
 
 /-- § 1 Abs 2: Abstand zur Grenze eines Fahrweges in einer Grünfläche. Spalier und Spindel an Obst: 1,5 m; an anderen
-    Gehölzen `offen` (siehe Annahmen). -/
+    Gehölzen `offen` (siehe Annahmen).
+
+    @key 10000221/p1@LBG12003379/abs2/satz1
+    @key 10000221/p1@LBG12003379/abs2/satz2 -/
 def fahrwegAbstand : Erziehung → Gehoelz → Ergebnis
   | .spalier, g => if istObst g then .cm 150 else .offen
   | .freistehend, g => abstandCm .freistehend g
@@ -256,7 +254,10 @@ def fahrwegPflanzung (gruen : Wertung) (e : Erziehung) (g : Gehoelz) (istCm : Na
   unter gruen (grenzPruefung (fahrwegAbstand e g) istCm)
 
 /-- § 6 Abs 1 und 2: Ausnahmen für Schutzpflanzungen (Böschung, Verkehrsanlage), längs von Forstflächen und Grenzbäume. Gilt nur
-    für Pflanzungen nach §§ 1 und 2, nicht für Zäune nach § 5. -/
+    für Pflanzungen nach §§ 1 und 2, nicht für Zäune nach § 5.
+
+    @key 10000221/p6@LBG12003384/abs1
+    @key 10000221/p6@LBG12003384/abs2 -/
 def ausgenommen (schutz forstflaeche grenzbaum : Wertung) : Wertung :=
   oder schutz (oder forstflaeche grenzbaum)
 
@@ -272,7 +273,12 @@ def anwendung (ausnahme : Wertung) (p : Pflanzung) : Pflanzung :=
 
 /-- Wann eine Pflanzung oder ein Zaun ein Verstoß ist (§ 7 lit a bis c, § 8 Abs 1 Voraussetzung). `nichtGeregelt` ist
     nicht ‚kein Verstoß‘, sondern offen: Ob daneben anderes Recht den Fall erfasst, prüft das Modell nicht (vorsichtige Lesart; bei
-    einer Ausnahme nach § 6 sagt der Text dagegen selbst, dass das Gesetz nicht gilt, dort `nein`). -/
+    einer Ausnahme nach § 6 sagt der Text dagegen selbst, dass das Gesetz nicht gilt, dort `nein`).
+
+    @key 10000221/p7@LBG40002141/t1/satz1
+    @key 10000221/p7@LBG40002141/lita
+    @key 10000221/p7@LBG40002141/litb
+    @key 10000221/p7@LBG40002141/litc -/
 def verstoss (p : Pflanzung) : Wertung :=
   match p with
   | .unzulaessig => ja
@@ -280,8 +286,15 @@ def verstoss (p : Pflanzung) : Wertung :=
   | .nichtGeregelt => offen
   | .offen => offen
 
+/-- § 7 mit § 4 Abs 1 VStG (Übertretung): ein Verstoß (`verstoss`, Ergebnis von `verstossNachAusnahme`) ist strafbar, wenn die Person am Tattag
+    das 14. Lebensjahr vollendet hatte (`geburt`, tagesgenau). -/
+def strafbar (geburt tat : Datum) (verstoss : Wertung) : Wertung :=
+  und (ofBool (Datum.vollendetNachAblauf geburt tat 14)) verstoss
+
 /-- § 8 Abs 2: der Auftrag ist nicht mehr zu erteilen, wenn die Behörde nicht innerhalb eines Jahres ab Beendigung Kenntnis erhält.
-    Rechnerisches Ende: der Jahrestag; Verschiebung eines freien Endes und Frühjahr 2020 nach `behoerdenfrist` (offen dazwischen). -/
+    Rechnerisches Ende: der Jahrestag; Verschiebung eines freien Endes und Frühjahr 2020 nach `behoerdenfrist` (offen dazwischen).
+
+    @key 10000221/p8@LBG12003386/abs2 -/
 def kenntnisInFrist (beendigung kenntnis : Datum) : Wertung :=
   GrundverkehrFrist.behoerdenfrist beendigung (Datum.plusJahre beendigung 1) kenntnis
 
@@ -296,11 +309,15 @@ def verstossNachAusnahme (ausnahme : Wertung) (p : Pflanzung) : Wertung :=
     | nein => nein
     | _ => offen
 
-/-- § 8 Abs 1 und 2: der Auftrag ist möglich, wenn ein Verstoß vorliegt und die Behörde rechtzeitig Kenntnis hatte. -/
+/-- § 8 Abs 1 und 2: der Auftrag ist möglich, wenn ein Verstoß vorliegt und die Behörde rechtzeitig Kenntnis hatte.
+
+    @key 10000221/p8@LBG12003386/abs1 -/
 def auftrag (ausnahme : Wertung) (p : Pflanzung) (beendigung kenntnis : Datum) : Wertung :=
   und (verstossNachAusnahme ausnahme p) (kenntnisInFrist beendigung kenntnis)
 
-/-- § 9: Weingartenkulturen vor Inkrafttreten fallen unter §§ 2, 3 und 8. -/
+/-- § 9: Weingartenkulturen vor Inkrafttreten fallen unter §§ 2, 3 und 8.
+
+    @key 10000221/p9@LBG12003387/t1 -/
 def altAnlage (ausgepflanzt : Datum) : Bool :=
   Datum.lt ausgepflanzt fassungBeginn
 
@@ -358,6 +375,12 @@ theorem ausnahme_offen : mitAusnahme offen nein .unzulaessig = .offen := by deci
 theorem frist_innerhalb : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 5, 31⟩ = ja := by decide
 theorem frist_jahrestag : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ = ja := by decide
 theorem frist_nach : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 6, 2⟩ = nein := by decide
+
+/-- Strafbar erst ab dem Tag nach dem 14. Geburtstag; ohne Verstoß nie. -/
+theorem strafbar_grenze :
+    strafbar ⟨2013, 3, 10⟩ ⟨2027, 3, 10⟩ ja = nein ∧ strafbar ⟨2013, 3, 10⟩ ⟨2027, 3, 11⟩ ja = ja ∧
+    strafbar ⟨2000, 1, 1⟩ ⟨2027, 3, 11⟩ nein = nein ∧ strafbar ⟨2000, 1, 1⟩ ⟨2027, 3, 11⟩ offen = offen := by
+  decide
 
 theorem bgld_strafrahmen_vorher : strafrahmenCent ⟨2001, 12, 31⟩ = none := by decide
 theorem bgld_strafrahmen_nachher : strafrahmenCent ⟨2002, 1, 1⟩ = some 109000 := by decide

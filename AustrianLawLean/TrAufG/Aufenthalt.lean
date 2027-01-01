@@ -21,9 +21,14 @@ Dokumentnummern der aktuellen Fassungen: § 1 `NOR40018704` (seit 2001-07-01), �
 * § 3 Abs 1 (Gesetze, die auf Aufenthalt und Material keine Anwendung finden, außer ein Übereinkommen nach § 4 sieht anderes vor): `ausgeschlossen`.
 * § 3 Abs 2 (kraftfahrrechtliche Zulassungsvorschriften und Lkw-Fahrverbot nur, soweit sie für Bundesheerfahrzeuge gelten):
   `zulassungOderLkwFahrverbotAnwendbar`.
-* § 1 Abs 2 (Aufenthalt als Grenzübertritt, Verweilen und Verlassen) ist nicht modelliert.
+* § 1 Abs 2 (Aufenthalt umfasst Überqueren der Grenze, vorübergehenden Aufenthalt und Verlassen): `aufenthaltUmfasst`.
 
 ## Nicht modelliert
+
+@nicht-modelliert 20001369/p2/abs3: Vorbehalt zugunsten des Luftfahrtrechts; ohne eigene Wirkung auf die Gestattung.
+@nicht-modelliert 20001369/p2/abs4: „kann“ eine Aufforderung verbunden werden; Nebenbestimmung, keine Voraussetzung.
+@nicht-modelliert 20001369/p2/abs5: Zustimmung zu Uniformen gilt mit der Gestattung als erteilt; keine Voraussetzung.
+@nicht-modelliert 20001369/p2/abs6: Verständigung des Innenministers; keine Folge für die Gestattung.
 
 * § 2 Abs 3 (luftfahrtrechtliche Vorschriften): ein Vorbehalt bei der Gestattung ohne eigene Wirkung auf das Ergebnis.
 * § 2 Abs 4 (Aufforderung zu bestimmtem Verhalten) und § 2 Abs 5 (Zustimmung zum Tragen von Uniformen, gilt mit dem Gestatten als erteilt):
@@ -97,9 +102,42 @@ def stichtagPar3 : Datum := ⟨2013, 8, 7⟩
 
 /-- § 1 Abs 1: Truppen sind Einheiten und Verbände ausländischer Land-, See- und Luftstreitkräfte sowie diesen angehörendes militärisches und ziviles
     Personal, soweit es sich im Zusammenhang mit der Ausübung seines Dienstes auf österreichischem Hoheitsgebiet aufhält. Beide Eingaben sind
-    Tatsachen. -/
+    Tatsachen.
+
+    @key 20001369/p1/abs1 -/
 def istTruppe (auslaendischeStreitkraft imDienstInOesterreich : Bool) (tag : Datum) : Wertung :=
   seit stichtagPar1 tag (ofBool (auslaendischeStreitkraft && imDienstInOesterreich))
+
+/-- Was mit der Truppe an der Grenze geschieht. -/
+inductive Vorgang where
+  /-- Überqueren der Grenze zu österreichischem Hoheitsgebiet. -/
+  | ueberqueren
+  /-- Vorübergehender Aufenthalt. -/
+  | voruebergehenderAufenthalt
+  /-- Verlassen von österreichischem Hoheitsgebiet. -/
+  | verlassen
+  /-- Ein Vorgang, den § 1 Abs 2 nicht nennt (etwa eine dauerhafte Stationierung). -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 1 Abs 2: „Der Aufenthalt umfasst das Überqueren der Grenze zu, den vorübergehenden Aufenthalt in und das Verlassen von österreichischem
+    Hoheitsgebiet.“ Für einen dort nicht genannten Vorgang sagt der Text nichts: `offen`.
+
+    @key 20001369/p1/abs2 -/
+def aufenthaltUmfasst (v : Vorgang) (tag : Datum) : Wertung :=
+  seit stichtagPar1 tag (match v with
+    | .anderer => .offen
+    | _ => .ja)
+
+example : aufenthaltUmfasst .ueberqueren ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : aufenthaltUmfasst .voruebergehenderAufenthalt ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : aufenthaltUmfasst .verlassen ⟨2027, 1, 1⟩ = .ja := by decide
+
+example : aufenthaltUmfasst .anderer ⟨2027, 1, 1⟩ = .offen := by decide
+
+example : aufenthaltUmfasst .ueberqueren ⟨2001, 6, 30⟩ = .offen := by decide
 
 /-! ## § 2 und § 3: Gestattung, Kriegsmaterial, Ausschluss anderer Gesetze -/
 
@@ -112,7 +150,10 @@ def istTruppe (auslaendischeStreitkraft imDienstInOesterreich : Bool) (tag : Dat
     Nicht zu gestatten ist der Aufenthalt, wenn die Truppe Kriegsmaterial mit sich führt, dessen Entwicklung, Herstellung oder Einsatz nach
     österreichischem Recht unzulässig ist (`kriegsmaterialUnzulaessig`, Wertung ohne Voreinstellung).
     Ergebnis: das Kriegsmaterial schließt schon fest aus (`nein`); danach schließt eine feststehende entgegenstehende Verpflichtung aus;
-    sonst ist offen, was offen ist; sonst besteht die Befugnis (`ja`). -/
+    sonst ist offen, was offen ist; sonst besteht die Befugnis (`ja`).
+
+    @key 20001369/p2/abs1
+    @key 20001369/p2/abs2 -/
 def gestattenErgebnis (entgegen kriegsmaterialUnzulaessig einvernehmen : Wertung) (tag : Datum) : Wertung :=
   seit stichtagPar2 tag (match kriegsmaterialUnzulaessig, entgegen, einvernehmen with
     | .ja, _, _ => .nein
@@ -147,7 +188,9 @@ inductive Gesetz where
 
 /-- § 3 Abs 1: auf den Aufenthalt von Truppen und das mitgeführte Material finden die genannten Gesetze „keine Anwendung“, „soweit in
     Übereinkommen gemäß § 4 nicht anderes vorgesehen ist“. `uebereinkommenAnders` ist die Wertung, ob ein solches Übereinkommen für dieses
-    Gesetz etwas anderes vorsieht (ja: das Gesetz gilt; nein: es bleibt ausgeschlossen). Ein nicht genanntes Gesetz schweigt: `offen`, nie `nein`. -/
+    Gesetz etwas anderes vorsieht (ja: das Gesetz gilt; nein: es bleibt ausgeschlossen). Ein nicht genanntes Gesetz schweigt: `offen`, nie `nein`.
+
+    @key 20001369/p3/abs1 -/
 def ausgeschlossen (g : Gesetz) (uebereinkommenAnders : Wertung) (tag : Datum) : Wertung :=
   seit stichtagPar3 tag (match g with
     | .anderes => .offen
@@ -157,7 +200,9 @@ def ausgeschlossen (g : Gesetz) (uebereinkommenAnders : Wertung) (tag : Datum) :
       | .offen => .offen)
 
 /-- § 3 Abs 2: kraftfahrrechtliche Zulassungsvorschriften und das Lkw-Fahrverbot gelten für Truppen „nur insoweit“, als sie auch für Fahrzeuge
-    des Bundesheeres gelten. Eingabe: die Tatsache, dass die Vorschrift für Bundesheerfahrzeuge gilt. -/
+    des Bundesheeres gelten. Eingabe: die Tatsache, dass die Vorschrift für Bundesheerfahrzeuge gilt.
+
+    @key 20001369/p3/abs2 -/
 def zulassungOderLkwFahrverbotAnwendbar (auchFuerBundesheer : Bool) (tag : Datum) : Wertung :=
   seit stichtagPar3 tag (ofBool auchFuerBundesheer)
 
@@ -196,5 +241,10 @@ example : zulassungOderLkwFahrverbotAnwendbar false ⟨2027, 1, 1⟩ = .nein := 
 example : istTruppe true true ⟨2027, 1, 1⟩ = .ja := by decide
 
 example : istTruppe true false ⟨2027, 1, 1⟩ = .nein := by decide
+
+/-- Seit 2001 gerechnet: eine Überquerung 2010 fällt darunter, 2000 ist offen. -/
+theorem trauf_aufenthalt_seit_2001 :
+    aufenthaltUmfasst .ueberqueren ⟨2010, 1, 1⟩ = .ja ∧ aufenthaltUmfasst .ueberqueren ⟨2000, 1, 1⟩ = .offen := by
+  decide
 
 end AustrianLawLean.TrAufG

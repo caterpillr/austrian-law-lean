@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Kärnten: Kärntner Kulturflächenschutzgesetz (K-KFSchG): Genehmigung der Kulturumwandlung, Auflage, Sperrfrist, Strafe
@@ -49,12 +50,7 @@ Die Fassung des § 2 und des § 10 (und der §§ 3, 8, 9) vor dem 1. Jänner 201
   die Widmung als Bauland-Dorfgebiet allein sagt noch nichts (`kulturflaecheNach`, `beispiel_dorfgebiet`).
 * VwGH 26. 1. 2006, 2005/07/0114, ECLI:AT:VWGH:2006:2005070114.X02, X04 und X07: der Unterschied zwischen „Grundfläche“ und
   „Kulturfläche“ ist nicht entschieden (Lesart oben).
-* LVwG Kärnten 5. 5. 2014, KLVwG-1111-1112/4/2014, ECLI:AT:LVWGKA:2014:KLVwG.1111.1112.4.2014: wer eine Christbaumkultur ohne die vorgeschriebene
-  Genehmigung anlegt (0,2 ha), begeht die Verwaltungsübertretung nach § 10 Abs 1 lit a; die Meldung bei der Landwirtschaftskammer
-  im Förderantrag ersetzt die Genehmigung nicht. Das Modell hat deshalb keine Meldung als Ersatz für `genehmigungFehlt`.
-* VwGH 24. 4. 2003, 2002/07/0164, ECLI:AT:VWGH:2003:2002070164.X01 (und VwGH 6. 11. 2003, 2002/07/0129, ECLI:AT:VWGH:2003:2002070129.X02):
-  eine Aufforstung unter dem Gesetz LGBl 1930/32 blieb rechtswidrig und konnte nach dem Außerkrafttreten beseitigt werden (§ 11 Abs 2 bis 4
-  ist nur der Übergang; nicht im Modell).
+* Nicht gelesen und deshalb nicht als Beleg zitiert: VwGH 2002/07/0164 und 2002/07/0129 sowie LVwG Kärnten KLVwG-1111-1112/4/2014.
 
 ## Befunde
 
@@ -68,54 +64,44 @@ Die Fassung des § 2 und des § 10 (und der §§ 3, 8, 9) vor dem 1. Jänner 201
   gesperrt (`sperre_offen_2020`, `sperre_nach`). Bei Naturverjüngung sperren fünf Zehntel Überschirmung unabhängig von den Jahren
   (`ueberschirmung_sperrt`).
 * Die Strafe bis 2.200 Euro gilt seit 1. 1. 2014; für frühere Tage ist die Höhe nicht gelesen (`krnt_strafrahmen_vorher`).
-* § 10 Abs 3: Eine Ersatzfreiheitsstrafe ist bei Uneinbringlichkeit ausgeschlossen (nicht gerechnet, Befund).
+* Wird die Genehmigung nicht rechtzeitig eingeholt, hat die Behörde den Streifen mit Bescheid vorzuschreiben, solange § 7 nicht sperrt
+  (`vorschreibungPflicht`, `vorschreibung_pflicht`).
+* § 10 Abs 3: Für den Fall der Uneinbringlichkeit darf seit 1. 1. 2014 keine Ersatzfreiheitsstrafe festgesetzt werden
+  (`ersatzfreiheitsstrafeErlaubt`). Wer am Tattag noch nicht 14 ist, ist nicht strafbar (§ 4 Abs 1 VStG, `strafbar`).
 
 ## Nicht modelliert
 
-* § 1 (Ziel): Zweckbestimmung, keine Rechtsfolge.
-* § 3 lit a (Almen nach § 6b Abs 3 K-LWG): Eingabe `alm`; die Mindestflächen des K-LWG sind im Modul `KrntLWG.Alm` gerechnet.
-* § 4 Abs 1, 3 (Antragsteller, Inhalt des Antrags): Verfahrensrecht, keine Frist und kein Betrag.
-* § 5 Abs 2 (Messung von der Stammmitte und den Trieben): die Eingabe ist der gemessene Abstand.
-* § 5 Abs 4 (Mitteilung an das Vermessungsamt): Verwaltungsaufgabe.
-* § 6 (amtswegige Vorschreibung und Frist): die Frist steht im Bescheid, keine Rechenregel; die Vorschreibung ist nur über `zulaessigNach7` gesperrt.
-* § 8 (Parteien nach AVG): keine Rechnung; Parteistellung ist Verfahrensrecht.
-* § 9 („entfällt“).
-* § 10 Abs 1 lit b und c (Auflage, Vorschreibung nicht erfüllt): als Eingaben von `verwaltungsuebertretung`, nicht eigene Tatbestände.
-* § 11 (Inkrafttreten, Übergang vom Gesetz LGBl 1930/32): Fassung ab 1. 7. 1997 laut RIS; Übergangsverfahren sind abgeschlossen oder nicht Gegenstand.
+@nicht-modelliert 10000221/p1@LKT12004267/t1: Ziel des Gesetzes; Zweckbestimmung ohne Rechtsfolge.
+@nicht-modelliert 10000221/p4@LKT12004270/t1/satz1: Überschrift.
+@nicht-modelliert 10000221/p4@LKT12004270/abs1: Antragsteller; Verfahrensrecht ohne Frist und Betrag.
+@nicht-modelliert 10000221/p4@LKT12004270/abs3/satz1: Inhalt des Antrags; Verfahrensrecht.
+@nicht-modelliert 10000221/p4@LKT12004270/abs3/lita: Inhalt des Antrags; Verfahrensrecht.
+@nicht-modelliert 10000221/p4@LKT12004270/abs3/litb: Inhalt des Antrags; Verfahrensrecht.
+@nicht-modelliert 10000221/p4@LKT12004270/abs3/litc: Inhalt des Antrags; Verfahrensrecht.
+@nicht-modelliert 10000221/p4@LKT12004270/abs3/litd: Inhalt des Antrags; Verfahrensrecht.
+@nicht-modelliert 10000221/p5@LKT12004271/t1/satz1: Überschrift.
+@nicht-modelliert 10000221/p5@LKT12004271/abs2: Messweise; Eingabe ist der gemessene Abstand.
+@nicht-modelliert 10000221/p5@LKT12004271/abs4: Mitteilung der Behörde an das Vermessungsamt; Verwaltungsaufgabe.
+@nicht-modelliert 10000221/p8@LKT40009387/t1: Parteistellung nach AVG (Eigentümer und Nutzungsberechtigte beider Flächen); Verfahrensrecht.
+@nicht-modelliert 10000221/p11/t1/satz1: Überschrift.
+@nicht-modelliert 10000221/p11/abs1: Inkrafttreten; Fassung nach RIS (`gesetzBeginn`).
+@nicht-modelliert 10000221/p11/abs2: Außerkrafttreten des Gesetzes LGBl 1930/32.
+@nicht-modelliert 10000221/p11/abs3: Übergang anhängiger Verfahren von 1997.
+@nicht-modelliert 10000221/p11/abs4: Einstellung damals anhängiger Strafverfahren.
+
+* § 6: die Frist für den bescheidmäßigen Zustand steht im Bescheid, keine Rechenregel.
+* § 9 hat keinen Wortlaut („entfällt“).
+* § 10 Abs 1 lit b und c (Auflage, Vorschreibung nicht erfüllt) sind Eingaben von `verwaltungsuebertretung`.
 
 ## Geltungsbeginn
 
 Die §§ 1, 4 bis 7 und 11 gelten in der geltenden Fassung seit 1. Juli 1997; die §§ 2, 3, 8, 9 und 10 seit 1. Jänner 2014. Für Tage vor
 dem 1. Jänner 2014 gibt `genehmigungspflichtAm` und `strafrahmenCent` `none`; vor dem 1. Juli 1997 gilt das Gesetz nicht (§ 11 Abs 1 und 2).
 
-## Stellen
-
-Die Zuordnung der Absätze steht hier als Text; `tools/stellen.py` findet Landesgesetze mit gleicher Gesetzesnummer
-(10000221 in Burgenland und Kärnten) nicht, deshalb keine Tags.
-
-Nicht modelliert, 10000221/p1: Ziel des Gesetzes; Zweckbestimmung ohne Rechtsfolge.
-Modelliert: 10000221/p2/abs1-4
-Modelliert: 10000221/p3
-Nicht modelliert, 10000221/p4/abs1: Antragsteller; Verfahrensrecht.
-Modelliert: 10000221/p4/abs2
-Nicht modelliert, 10000221/p4/abs3: Antragsinhalt; Verfahrensrecht ohne Frist.
-Modelliert: 10000221/p5/abs1
-Nicht modelliert, 10000221/p5/abs2: Messweise; Eingabe ist der gemessene Abstand.
-Modelliert: 10000221/p5/abs3
-Nicht modelliert, 10000221/p5/abs4: Mitteilung an das Vermessungsamt.
-Nicht modelliert, 10000221/p6: die Vorschreibung ist nur über die Sperre des § 7 gerechnet.
-Modelliert: 10000221/p7
-Nicht modelliert, 10000221/p8: Parteistellung nach AVG; Verfahrensrecht.
-Nicht modelliert, 10000221/p9: entfällt.
-Modelliert: 10000221/p10/abs1
-Modelliert: 10000221/p10/abs2
-Nicht modelliert, 10000221/p10/abs3: Ersatzfreiheitsstrafe nur im Befund
-Nicht modelliert, 10000221/p11: Inkrafttreten und Übergang; Fassung nach RIS.
-
 -/
 
 namespace AustrianLawLean.KrntKFSchG
--- Modultabelle: §§ 2 bis 5, 7 und 10 Kärntner Kulturflächenschutzgesetz (Gesetzesnummer 10000221) | `streifen_30`, `natur_99`, `sperre_jahrestag`, `krnt_strafrahmen_nachher`
+-- Modultabelle: §§ 2 bis 7 und 10 Kärntner Kulturflächenschutzgesetz (Gesetzesnummer 10000221) | `streifen_30`, `natur_99`, `sperre_jahrestag`, `vorschreibung_pflicht`, `krnt_strafrahmen_nachher`
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
@@ -127,7 +113,9 @@ def gesetzBeginn : Datum := ⟨1997, 7, 1⟩
 /-- Beginn der Fassung von § 2, § 3, § 8, § 9 und § 10: 1. Jänner 2014. -/
 def fassung2014 : Datum := ⟨2014, 1, 1⟩
 
-/-- Strafrahmen des § 10 Abs 2 in Cent: 2.200 Euro, seit 1. Jänner 2014; für einen Stichtag davor `none`. -/
+/-- Strafrahmen des § 10 Abs 2 in Cent: 2.200 Euro, seit 1. Jänner 2014; für einen Stichtag davor `none`.
+
+    @key 10000221/p10/abs2 -/
 def strafrahmenCent (stichtag : Datum) : Option Nat :=
   if Datum.le fassung2014 stichtag then some 220000 else none
 
@@ -138,31 +126,46 @@ inductive Umwandlung where
   | christbaumkultur
   | fruchtplantage
   | kurzumtrieb (umtriebsJahre : Nat)
+  | forstsamenplantage
   | baumreihe (windschutz : Wertung)
   | naturverjuengung
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2: Kulturumwandlung. Eine Baumreihe ist keine, wenn sie Windschutzanlage im Sinn des Forstgesetzes ist (Wertung). -/
+/-- § 2 Abs 2: Kulturumwandlung. Eine Baumreihe ist keine, wenn sie Windschutzanlage im Sinn des Forstgesetzes ist (Wertung).
+
+    @key 10000221/p2@LKT40009385/abs2/satz1
+    @key 10000221/p2@LKT40009385/abs2/lita
+    @key 10000221/p2@LKT40009385/abs2/litb
+    @key 10000221/p2@LKT40009385/abs2/litc -/
 def kulturumwandlung : Umwandlung → Wertung
   | .aufforstung => ja
   | .forstgarten => ja
+  | .forstsamenplantage => ja
   | .christbaumkultur => ja
   | .fruchtplantage => ja
   | .kurzumtrieb j => if j ≤ 30 then ja else offen
   | .baumreihe w => nicht w
   | .naturverjuengung => ja
 
-/-- Ein Punkt liegt im 30 m breiten Streifen, wenn sein Abstand von der gemeinsamen Grenze höchstens 30 m beträgt (Lesart: geschlossen). -/
+/-- Ein Punkt liegt im 30 m breiten Streifen, wenn sein Abstand höchstens 30 m beträgt (Lesart: geschlossen). Gemessen wird bei
+    angrenzenden Grundstücken von der gemeinsamen Grenze (§ 2 Abs 1), bei Trennung durch Verkehrsfläche oder Gewässer von der Grenze der
+    landwirtschaftlichen Kulturfläche, die Breite der Straße oder des Gewässers zählt also mit (§ 2 Abs 4).
+
+    @key 10000221/p2@LKT40009385/abs4 -/
 def imStreifen (abstandCm : Nat) : Bool := decide (abstandCm ≤ 3000)
 
-/-- § 2 Abs 3 und 4: landwirtschaftliche Kulturfläche, wenn die Widmung oder die tatsächliche landwirtschaftliche Nutzung zutrifft. -/
+/-- § 2 Abs 3 und 4: landwirtschaftliche Kulturfläche, wenn die Widmung oder die tatsächliche landwirtschaftliche Nutzung zutrifft.
+
+    @key 10000221/p2@LKT40009385/abs3 -/
 def kulturflaecheNach (widmung tatsaechlichGenutzt : Wertung) : Wertung :=
   oder widmung tatsaechlichGenutzt
 
 /-- § 2 Abs 1 und 4: Genehmigungspflicht. Die eigene Fläche ist landwirtschaftlich, das angrenzende (oder nur durch Verkehrsfläche oder
     Gewässer getrennte) Nachbargrundstück ist eine Kulturfläche,
     die einem anderen Eigentümer oder Nutzungsberechtigten gehört (`anderer`), die Umwandlung liegt im Streifen, sie ist eine
-    Kulturumwandlung und es liegt keine Ausnahme nach § 3 vor (Alm oder Wald). -/
+    Kulturumwandlung und es liegt keine Ausnahme nach § 3 vor (Alm oder Wald).
+
+    @key 10000221/p2@LKT40009385/abs1 -/
 def genehmigungspflicht (eigeneFlaecheLandw nachbarKulturflaeche anderer : Wertung) (abstandCm : Nat) (u : Umwandlung)
     (ausgenommen : Wertung) : Wertung :=
   und (und (und (und eigeneFlaecheLandw nachbarKulturflaeche) anderer) (ofBool (imStreifen abstandCm)))
@@ -174,12 +177,20 @@ def genehmigungspflichtAm (stichtag : Datum) (eigeneFlaecheLandw nachbarKulturfl
   if Datum.le fassung2014 stichtag then some (genehmigungspflicht eigeneFlaecheLandw nachbarKulturflaeche anderer abstandCm u ausgenommen)
   else none
 
-/-- § 3 lit a und b: Almen nach § 6b Abs 3 K-LWG und Wald im Sinn des Forstgesetzes sind ausgenommen. -/
+/-- § 3 lit a und b: Almen nach § 6b Abs 3 K-LWG und Wald im Sinn des Forstgesetzes sind ausgenommen.
+
+    @key 10000221/p3@LKT40009386/t1/satz1
+    @key 10000221/p3@LKT40009386/lita
+    @key 10000221/p3@LKT40009386/litb -/
 def ausgenommenFlaeche (alm wald : Wertung) : Wertung :=
   oder alm wald
 
 /-- § 4 Abs 2: die Genehmigung ist rechtzeitig, bei Naturverjüngung vor einer Durchschnittshöhe von einem Meter (100 cm). Bei
-    Aufforstung, Saat und den übrigen Kulturen vor dem Beginn (Eingabe). -/
+    Aufforstung, Saat und den übrigen Kulturen vor dem Beginn (Eingabe).
+
+    @key 10000221/p4@LKT12004270/abs2/satz1
+    @key 10000221/p4@LKT12004270/abs2/lita
+    @key 10000221/p4@LKT12004270/abs2/litb -/
 def rechtzeitig (u : Umwandlung) (vorBeginn : Wertung) (hoeheCm : Nat) : Wertung :=
   match u with
   | .naturverjuengung => ofBool (decide (hoeheCm < 100))
@@ -194,7 +205,10 @@ def genehmigungMitAuflage (nachteile auflageMoeglich : Wertung) : Wertung :=
   und nachteile auflageMoeglich
 
 /-- § 5 Abs 1: Genehmigung ohne Auflage, wenn keine wesentlichen Bewirtschaftungsnachteile zu erwarten sind; mit Auflage (ein im Allgemeinen fünf Meter breiter Streifen,
-    3 bis 30 m), wenn sie durch Auflagen ausgeglichen werden können. Kann nichts ausgeglichen werden, sagt der Text nichts: offen. -/
+    3 bis 30 m), wenn sie durch Auflagen ausgeglichen werden können. Kann nichts ausgeglichen werden, sagt der Text nichts: offen.
+
+    @key 10000221/p5@LKT12004271/abs1/satz1
+    @key 10000221/p5@LKT12004271/abs1/satz2 -/
 def genehmigung (nachteile auflageMoeglich : Wertung) : Wertung :=
   match nachteile with
   | nein => ja
@@ -203,14 +217,18 @@ def genehmigung (nachteile auflageMoeglich : Wertung) : Wertung :=
     | _ => offen
   | offen => offen
 
-/-- § 5 Abs 1 Satz 2: der Streifen von Holzgewächsen ist von 3 m bis 30 m festzusetzen (Grenzen eingeschlossen). -/
+/-- § 5 Abs 1 Satz 2: der Streifen von Holzgewächsen ist von 3 m bis 30 m festzusetzen (Grenzen eingeschlossen).
+
+    @key 10000221/p5@LKT12004271/abs1/satz3 -/
 def zulaessigerStreifenM (m : Nat) : Bool := decide (3 ≤ m ∧ m ≤ 30)
 
 /-- § 5 Abs 1 Satz 2: der Standardstreifen beträgt fünf Meter. -/
 def standardStreifenM : Nat := 5
 
 /-- § 5 Abs 3: die Breite der trennenden Verkehrsfläche oder des Gewässers wird auf den Abstand angerechnet (Lesart); was
-    freizuhalten bleibt, ist nicht negativ. -/
+    freizuhalten bleibt, ist nicht negativ.
+
+    @key 10000221/p5@LKT12004271/abs3 -/
 def restStreifenM (abstandM breiteM : Nat) : Nat :=
   abstandM - breiteM
 
@@ -218,18 +236,57 @@ def restStreifenM (abstandM breiteM : Nat) : Nat :=
     zehn Jahren ab Anlegung gesperrt; bei Naturverjüngung (lit c) nach einer Überschirmung von fünf Zehnteln, nicht nach Jahren. Rechnerisch endet die Frist am Jahrestag;
     die Verschiebung eines freien Endes und die Hemmung vom 22. März bis 30. April 2020 (COVID-19-VwBG) rechnet
     `GrundverkehrFrist.behoerdenfrist`, weil es eine Frist der Behörde ist. Ergebnis: `ja` = durch § 7 nicht gesperrt, `nein` = gesperrt,
-    `offen` dazwischen. -/
+    `offen` dazwischen.
+
+    @key 10000221/p7@LKT12004273/t1 -/
 def zulaessigNach7 (u : Umwandlung) (beginn tag : Datum) (ueberschirmt : Wertung) : Wertung :=
   match u with
   | .naturverjuengung => nicht ueberschirmt
   | _ => GrundverkehrFrist.behoerdenfrist beginn (Datum.plusJahre beginn 10) tag
 
 /-- § 10 Abs 1: Verwaltungsübertretung, wenn die Genehmigung nicht rechtzeitig eingeholt wurde, eine Auflage nicht erfüllt
-    oder eine Vorschreibung nicht befolgt wurde. -/
+    oder eine Vorschreibung nicht befolgt wurde.
+
+    @key 10000221/p10/abs1/satz1
+    @key 10000221/p10/abs1/lita
+    @key 10000221/p10/abs1/litb
+    @key 10000221/p10/abs1/litc -/
 def verwaltungsuebertretung (genehmigungFehlt auflageNichtErfuellt vorschreibungNichtErfuellt : Wertung) : Wertung :=
   oder genehmigungFehlt (oder auflageNichtErfuellt vorschreibungNichtErfuellt)
 
+/-- § 6: die Behörde hat den Streifen mit Bescheid vorzuschreiben, wenn die Genehmigung nötig war (`pflichtig`), nicht rechtzeitig
+    eingeholt wurde (`istRechtzeitig`) und § 7 die Vorschreibung nicht sperrt (`offenNach7`, Ergebnis von `zulaessigNach7`).
+
+    @key 10000221/p6@LKT12004272/t1 -/
+def vorschreibungPflicht (pflichtig istRechtzeitig offenNach7 : Wertung) : Wertung :=
+  und (und pflichtig (nicht istRechtzeitig)) offenNach7
+
+/-- § 10 mit § 4 Abs 1 VStG: strafbar nur, wer am Tattag das 14. Lebensjahr vollendet hat (`geburt`, tagesgenau). -/
+def strafbar (geburt tat : Datum) (uebertretung : Wertung) : Wertung :=
+  und (ofBool (Datum.vollendetNachAblauf geburt tat 14)) uebertretung
+
+/-- § 10 Abs 3: keine Ersatzfreiheitsstrafe bei Uneinbringlichkeit (seit 1. Jänner 2014); für einen Tag davor `none`.
+
+    @key 10000221/p10/abs3 -/
+def ersatzfreiheitsstrafeErlaubt (tat : Datum) : Option Bool :=
+  if Datum.le fassung2014 tat then some false else none
+
 /-! ## Sätze -/
+
+/-- Fehlt die rechtzeitige Genehmigung und sperrt § 7 nicht, ist vorzuschreiben; ist gesperrt, nicht. -/
+theorem vorschreibung_pflicht :
+    vorschreibungPflicht ja nein ja = ja ∧ vorschreibungPflicht ja ja ja = nein ∧ vorschreibungPflicht nein nein ja = nein ∧
+    vorschreibungPflicht ja nein nein = nein ∧ vorschreibungPflicht ja nein offen = offen := by decide
+
+/-- Strafbar erst ab dem Tag nach dem 14. Geburtstag. -/
+theorem strafbar_grenze :
+    strafbar ⟨2013, 3, 10⟩ ⟨2027, 3, 10⟩ ja = nein ∧ strafbar ⟨2013, 3, 10⟩ ⟨2027, 3, 11⟩ ja = ja ∧
+    strafbar ⟨2000, 1, 1⟩ ⟨2027, 3, 11⟩ nein = nein := by decide
+
+theorem ersatzfreiheitsstrafe_grenze :
+    ersatzfreiheitsstrafeErlaubt ⟨2013, 12, 31⟩ = none ∧ ersatzfreiheitsstrafeErlaubt ⟨2014, 1, 1⟩ = some false := by decide
+
+theorem samenplantage_umwandlung : kulturumwandlung .forstsamenplantage = ja := by decide
 
 /-- Bestehen wesentliche Nachteile und ist kein Ausgleich durch Auflagen möglich, sagt § 5 Abs 1 nichts: das Ergebnis ist offen,
     nicht nein (Schweigen des Textes ist kein Nein). -/
@@ -275,5 +332,12 @@ example : ausgenommenFlaeche ja nein = ja := by decide
 example : ausgenommenFlaeche nein nein = nein := by decide
 example : genehmigungspflichtAm ⟨2013, 12, 31⟩ ja ja ja 1000 .aufforstung nein = none := by decide
 example : genehmigungspflichtAm ⟨2027, 1, 1⟩ ja ja ja 1000 .aufforstung nein = some ja := by decide
+
+/-- Alle Arten des § 2 Abs 2; eine Windschutzanlage ist keine Baumreihe im Sinn des Gesetzes. -/
+theorem umwandlung_arten :
+    kulturumwandlung .aufforstung = ja ∧ kulturumwandlung .forstgarten = ja ∧ kulturumwandlung .christbaumkultur = ja ∧
+    kulturumwandlung .fruchtplantage = ja ∧ kulturumwandlung .naturverjuengung = ja ∧
+    kulturumwandlung (.baumreihe nein) = ja ∧ kulturumwandlung (.baumreihe ja) = nein := by
+  decide
 
 end AustrianLawLean.KrntKFSchG

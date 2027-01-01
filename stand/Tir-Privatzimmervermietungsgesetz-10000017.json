@@ -95,6 +95,20 @@
         "LTI12000334",
         "LTI40039692"
       ]
+    },
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40046108",
+      "hash": "sha256:4d98a8d9f2bae7f1cf8394207262320e7e66f3bd5bf6510af197808ac6d81e3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ]
     }
   ]
 }

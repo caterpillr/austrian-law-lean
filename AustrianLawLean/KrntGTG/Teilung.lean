@@ -71,10 +71,8 @@ auch für ältere Daten nach dem geltenden Wortlaut: Wer einen älteren Fall beu
 
 ## Rechtsprechung
 
-Abfrage am Zwischenspeicher: `GrundstücksteilungG Krnt 1985`, Vwgh 15 Treffer, Lvwg 8, Vfgh 3, Justiz 0. Zu § 2 wurde
-LVwG Kärnten 14. Dezember 2021, KLVwG-1335/8/2021 (ECLI:AT:LVWGKA:2021:KLVwG.1335.8.2021) gelesen: Abgewiesen wurde
-wegen des Widerspruchs zum Bebauungsplan (Straßenbreite, § 2 Z 2); Z 3 lit b wird dort nur wiedergegeben. Keine Rechtssatzaussage. Die übrigen Treffer zu § 3 sind nicht gelesen. § 3a
-und § 1 Abs 6 sind nicht je Paragraph abgefragt.
+Nicht gelesen und deshalb nicht als Beleg zitiert. Eine Abfrage zu diesem Gesetz ergab Treffer bei VwGH, LVwG und VfGH (darunter
+LVwG Kärnten KLVwG-1335/8/2021); keiner ist ausgewertet.
 
 ## Befunde
 
@@ -84,10 +82,26 @@ und § 1 Abs 6 sind nicht je Paragraph abgefragt.
 
 ## Nicht modelliert
 
-Nicht modelliert: § 1 Abs 3 (Antragsberechtigte, siehe oben), § 1 Abs 4 (Form des Antrags, Plan nach § 39 Abs 2 VermG,
-Bestätigung des Planverfassers), § 1 Abs 5 (§ 13 Abs 3 AVG bei fehlenden Belegen), § 3 Abs 1 (Auflage ist eine
-Ermessensentscheidung), § 3 Abs 2 im Einzelfall (Straßenanlage), § 3a Abs 2 (Zuständigkeit für Streit, Gerichte), § 3a Abs 3
-(Teilverwendung: Frist ab Fertigstellung), § 5 (eigener Wirkungsbereich), § 6 (Verweise: LiegTeilG und VermG, nur im Text genannt).
+@nicht-modelliert 10000102/p1/abs3: Antragsberechtigte; betrifft die Zulässigkeit des Antrags, nicht die Genehmigung.
+@nicht-modelliert 10000102/p1/abs4/satz1: Form und Inhalt des Antrags; Verfahrensrecht.
+@nicht-modelliert 10000102/p1/abs4/satz2: Bestätigung des Planverfassers; Verfahrensrecht.
+@nicht-modelliert 10000102/p1/abs5: fehlende Belege nach § 13 Abs 3 AVG; Verfahrensrecht.
+@nicht-modelliert 10000102/p2@LKT40015871/z4/litc: weggefallener Buchstabe.
+@nicht-modelliert 10000102/p3@LKT12000980/t1/satz1: Überschrift.
+@nicht-modelliert 10000102/p3@LKT12000980/abs1/satz1: Auflage der Grundabtretung ist eine Ermessensentscheidung der Gemeinde.
+@nicht-modelliert 10000102/p3@LKT12000980/abs1/satz2: Übereignung unentgeltlich und möglichst lastenfrei; Inhalt der Übereignung ohne eigene Rechnung.
+@nicht-modelliert 10000102/p3a/abs1/satz3: Pflicht der Gemeinde zur Rückübereignung auf ihre Kosten; Folge des Anspruchs aus Satz 1.
+@nicht-modelliert 10000102/p3a/abs1/satz4: Zustand der Rückstellung; Tatfrage.
+@nicht-modelliert 10000102/p3a/abs1/satz5: Geldersatz ohne Bemessungsregel.
+@nicht-modelliert 10000102/p3a/abs1/satz6: Grundbuch; Aufgabe der Gemeinde.
+@nicht-modelliert 10000102/p3a/abs2/satz1: Zuständigkeit der Gemeinde für Streit.
+@nicht-modelliert 10000102/p3a/abs2/satz2: Zuständigkeit der Gerichte für vermögensrechtliche Ansprüche.
+@nicht-modelliert 10000102/p3a/abs3: Teilverwendung: die Frist beginnt mit Fertigstellung; die Folge ist, dass `rueckuebereignungW` bei Beginn vor dem Ablauf `offen` liefert.
+@nicht-modelliert 10000102/p6/t1/satz1: Verweisungsregel.
+@nicht-modelliert 10000102/p6/lita: Fassung des LiegTeilG.
+@nicht-modelliert 10000102/p6/litb: Fassung des VermG.
+
+* § 5 (eigener Wirkungsbereich der Gemeinde) ist eine Zuständigkeitsregel.
 
 -/
 -- Modultabelle: §§ 1 bis 4 Kärntner Grundstücksteilungsgesetz (Genehmigungspflicht, Versagung, Grundabtretung, Erlöschen, Rückübereignung) | `gtg_beispiel_zwanzig_prozent`, `gtg_z4_allein_versagt`
@@ -123,12 +137,20 @@ inductive Ausnahme where
   | waldflaeche
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 2: „Den Bestimmungen dieses Gesetzes unterliegen nicht Teilungen …“. Liegt eine der Ausnahmen vor, gilt das Gesetz nicht. -/
+/-- § 1 Abs 2: „Den Bestimmungen dieses Gesetzes unterliegen nicht Teilungen …“. Liegt eine der Ausnahmen vor, gilt das Gesetz nicht.
+
+    @key 10000102/p1/abs2/satz1
+    @key 10000102/p1/abs2/lita
+    @key 10000102/p1/abs2/litb
+    @key 10000102/p1/abs2/litc
+    @key 10000102/p1/abs2/litd -/
 def unterliegtGesetz : Ausnahme → Bool
   | .keine => true
   | _ => false
 
-/-- Ausgewiesen: Ein Fall unter einer Ausnahme braucht keine Genehmigung nach diesem Gesetz (dieselbe Funktion wie `unterliegtGesetz`). -/
+/-- Ausgewiesen: Ein Fall unter einer Ausnahme braucht keine Genehmigung nach diesem Gesetz (dieselbe Funktion wie `unterliegtGesetz`).
+
+    @key 10000102/p1/abs1 -/
 def brauchtGenehmigung (a : Ausnahme) : Bool := unterliegtGesetz a
 
 theorem gtg_keine_ausnahme_unterliegt : unterliegtGesetz .keine = true := rfl
@@ -167,7 +189,9 @@ der Zeitpunkt des Erlöschens `offen`. -/
 def erloeschenBescheinigungW (bescheinigt : Bool) : Wertung :=
   if bescheinigt then .nein else .offen
 
-/-- § 1 Abs 6: Die Genehmigung tritt außer Kraft, wenn einer der beiden Fälle eintritt. -/
+/-- § 1 Abs 6: Die Genehmigung tritt außer Kraft, wenn einer der beiden Fälle eintritt.
+
+    @key 10000102/p1/abs6 -/
 def erloschenW (rechtskraft heute : Datum) (durchgefuehrtAm : Option Datum) (bescheinigt : Bool) : Wertung :=
   oder (erloeschenGrundbuchW rechtskraft heute durchgefuehrtAm) (erloeschenBescheinigungW bescheinigt)
 
@@ -208,22 +232,38 @@ structure Versagungsfakten where
   /-- § 2 Z 5: Die Umsetzung konkreter Planungsabsichten wird wesentlich erschwert oder ihre Wirkungen beeinträchtigt (Wertung). -/
   planungGestoert : Wertung
 
-/-- § 2 Z 1. -/
+/-- § 2 Z 1.
+
+    @key 10000102/p2@LKT40015871/t1/satz1
+    @key 10000102/p2@LKT40015871/z1 -/
 def z1 (f : Versagungsfakten) : Wertung := f.widmungswidrig
 
-/-- § 2 Z 2: Widerspruch zum Bebauungsplan, ausgenommen der Fall, dass er allein in der Verringerung von Mindestabständen im Bestand besteht. -/
+/-- § 2 Z 2: Widerspruch zum Bebauungsplan, ausgenommen der Fall, dass er allein in der Verringerung von Mindestabständen im Bestand besteht.
+
+    @key 10000102/p2@LKT40015871/z2 -/
 def z2 (f : Versagungsfakten) : Wertung :=
   und f.bebauungsplanWiderspruch (nicht (ofBool f.nurAbstandImBestand))
 
-/-- § 2 Z 3: nur bei Bauland. Die Buchstaben a bis c sind als alternativ gelesen (Lesart, siehe Kopf). -/
+/-- § 2 Z 3: nur bei Bauland. Die Buchstaben a bis c sind als alternativ gelesen (Lesart, siehe Kopf).
+
+    @key 10000102/p2@LKT40015871/z3/satz1
+    @key 10000102/p2@LKT40015871/z3/lita
+    @key 10000102/p2@LKT40015871/z3/litb
+    @key 10000102/p2@LKT40015871/z3/litc -/
 def z3 (f : Versagungsfakten) : Wertung :=
   und (ofBool f.bauland)
     (oder f.erschliessungUnbedacht (oder f.hindernisUnbehebbar (ofBool f.keinBebauungsplan)))
 
-/-- § 2 Z 4. -/
+/-- § 2 Z 4.
+
+    @key 10000102/p2@LKT40015871/z4/satz1
+    @key 10000102/p2@LKT40015871/z4/lita
+    @key 10000102/p2@LKT40015871/z4/litb -/
 def z4 (f : Versagungsfakten) : Wertung := f.oeffentlicheInteressen
 
-/-- § 2 Z 5: nur während einer befristeten Bausperre und wenn die Planung wesentlich gestört würde. -/
+/-- § 2 Z 5: nur während einer befristeten Bausperre und wenn die Planung wesentlich gestört würde.
+
+    @key 10000102/p2@LKT40015871/z5 -/
 def z5 (f : Versagungsfakten) : Wertung :=
   und (ofBool f.bausperre) f.planungGestoert
 
@@ -310,10 +350,18 @@ structure Flaechen where
   /-- Abs 6 und Abs 8: ganze Breite der Straße im Bereich des zu teilenden Grundstückes. -/
   ganzeBreite : Nat
 
-/-- § 3 Abs 3: Ausmaß „bis zu höchstens 20 v. H. des zu teilenden Grundstückes“, ganzzahlig: `5 · a ≤ g`. -/
+/-- § 3 Abs 3: Ausmaß „bis zu höchstens 20 v. H. des zu teilenden Grundstückes“, ganzzahlig: `5 · a ≤ g`.
+
+    @key 10000102/p3@LKT12000980/abs3 -/
 def imRahmen (f : Flaechen) (a : Nat) : Bool := decide (5 * a ≤ f.grundstueck)
 
-/-- § 3 Abs 4 bis 8: die Obergrenze je Lage, ganzzahlig und ohne Rundung. -/
+/-- § 3 Abs 4 bis 8: die Obergrenze je Lage, ganzzahlig und ohne Rundung.
+
+    @key 10000102/p3@LKT12000980/abs4
+    @key 10000102/p3@LKT12000980/abs5
+    @key 10000102/p3@LKT12000980/abs6
+    @key 10000102/p3@LKT12000980/abs7
+    @key 10000102/p3@LKT12000980/abs8 -/
 def lageGrenze : Lage → Flaechen → Nat → Bool
   | .neuMitVorteil, f, a => decide (a ≤ f.bisAchse)
   | .verbreiterungMitVorteil, f, a => decide (2 * a ≤ f.verbreiterung)
@@ -323,7 +371,13 @@ def lageGrenze : Lage → Flaechen → Nat → Bool
 
 /-- § 3 Abs 2 (Voraussetzungen): Die Grundabtretung setzt voraus, dass eine verkehrsgerechte Aufschließung nicht gegeben erscheint
 (Wertung `aufschliessungFehlt`); für neue Straßen zusätzlich, dass sie im Flächenwidmungsplan, Bebauungsplan oder nach § 11
-K-StrG 1991 als öffentliche Straßen festgelegt sind (Tatsache `festgelegt`, eine Eingabe, die die drei Fälle zusammenfasst). -/
+K-StrG 1991 als öffentliche Straßen festgelegt sind (Tatsache `festgelegt`, eine Eingabe, die die drei Fälle zusammenfasst).
+
+    @key 10000102/p3@LKT12000980/abs2/satz1
+    @key 10000102/p3@LKT12000980/abs2/satz2
+    @key 10000102/p3@LKT12000980/abs2/lita
+    @key 10000102/p3@LKT12000980/abs2/litb
+    @key 10000102/p3@LKT12000980/abs2/litc -/
 def abs2W (l : Lage) (festgelegt : Bool) (aufschliessungFehlt : Wertung) : Wertung :=
   und aufschliessungFehlt (ofBool (!l.neu || festgelegt))
 
@@ -366,7 +420,9 @@ theorem gtg_beispiel_abtretung_achse :
 /-! ## § 3a: Rückübereignung -/
 
 /-- Ende der Durchführungsfrist (§ 3a Abs 1 erster Satz): fünf Jahre nach Rechtskraft, verlängerbar um höchstens fünf Jahre durch
-Bescheid. Die Verlängerung ist eine Eingabe in Jahren; über fünf Jahre hinaus wirkt sie nicht. -/
+Bescheid. Die Verlängerung ist eine Eingabe in Jahren; über fünf Jahre hinaus wirkt sie nicht.
+
+    @key 10000102/p3a/abs1/satz2 -/
 def durchfuehrungsEnde (rechtskraft : Datum) (verlaengerung : Nat) : Datum :=
   rechtskraft.plusJahre (5 + min verlaengerung 5)
 
@@ -376,7 +432,9 @@ def rueckuebereignungsEnde (rechtskraft : Datum) (verlaengerung : Nat) : Datum :
 
 /-- § 3a Abs 1: Der Anspruch besteht, wenn bis zum Ablauf der Durchführungsfrist nicht begonnen wurde (`begonnenVorAblauf = false`),
 und `heute` liegt nach dem Ablauf und binnen fünf Jahren danach. Beginn vor dem Ablauf: `offen`, weil Abs 3 (Teilverwendung) nicht
-modelliert ist. -/
+modelliert ist.
+
+    @key 10000102/p3a/abs1/satz1 -/
 def rueckuebereignungW (begonnenVorAblauf : Bool) (rechtskraft heute : Datum) (verlaengerung : Nat) : Wertung :=
   if begonnenVorAblauf then .offen
   else
@@ -424,7 +482,9 @@ example : erteilbar gtg_muster_keinGrund = .ja := by decide
 
 /-- § 4: „Die grundbücherliche Einverleibung einer Teilung ist nur zulässig, wenn die Teilung genehmigt wurde.“ Die Genehmigung ist
 notwendige Bedingung. Ohne Genehmigung und mit Genehmigungspflicht: `nein`. Ist die Genehmigung nicht nötig (§ 1 Abs 2), regelt § 4
-den Fall nicht: `offen`. -/
+den Fall nicht: `offen`.
+
+    @key 10000102/p4/t1 -/
 def einverleibungW (genehmigt : Bool) (a : Ausnahme) : Wertung :=
   if genehmigt then .offen
   else if brauchtGenehmigung a then .nein
