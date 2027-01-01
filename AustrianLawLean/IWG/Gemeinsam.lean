@@ -45,7 +45,8 @@ Nicht modelliert (gemeinsam):
 
 * Kulturbestände: Die Fristen des § 13 Abs 2 (Überprüfung, zwei Monate) gelten nach Wien § 13 Abs 2 letzter Satz und Tirol § 13 Abs 5 Satz 1
   nicht für die Digitalisierung von Kulturbeständen. Die Funktionen gelten dafür nicht; der Aufrufer muss das ausschließen.
-* Altbestand: Wien § 13 Abs 5 und Tirol § 13 Abs 7 nehmen Vereinbarungen mit den Ausnahmen des Abs 2 und 3 aus. Das Modell prüft die Ausnahmen nicht.
+* Altbestand: Wien § 13 Abs 5 nimmt Vereinbarungen aus, die unter die Ausnahmen des Abs 2 und 3 fallen. Tirol § 13 Abs 7 verweist dafür
+  auf ‚Abs. 2 zweiter Satz‘ und ‚Abs. 4‘; Abs 2 hat dort aber nur einen Satz. Das Modell prüft die Ausnahmen nicht.
 * Entgeltausnahmen: Wien § 8 Abs 4 (Stellen mit Einnahmeauftrag, Bibliotheken) und Tirol § 7 Abs 2 sind Eingaben der Aufrufer;
   Forschungsdaten sind unentgeltlich (Wien § 8 Abs 1, Tirol § 1 Abs 4) und werden nicht gerechnet.
 * Grenzkosten: die Kostenliste (Erfassung, Erstellung, Reproduktion, Verbreitung, Speicherung, Anonymisierung, Schutz vertraulicher

@@ -57,6 +57,7 @@ Fassung ab 1. September 2025 (siehe Kopf). Vor diesem Tag gibt `lage` und `sperr
 
 ## Nicht modelliert
 
+* Abweichende gesetzliche Schutzfristen (§ 9 Abs 1: ‚soweit nicht gesetzlich anderes bestimmt ist‘) prüfen die Funktionen nicht.
 * § 1 bis § 4 (Geltungsbereich, Zweck, Begriffe, archivierungspflichtige Stellen): kein Datum, das hier zu rechnen wäre. Die Funktionen prüfen
   den Anwendungsbereich nicht (etwa § 1 Abs 2 lit d: Landtagsklubs); der Aufrufer muss ihn kennen.
 * § 5 Abs 2 und § 6 Abs 3 (Funktionsunterlagen, auf die § 9 Abs 4 verweist): nur die Eingabe `ausscheiden` ist modelliert; die Zuordnung

@@ -16,7 +16,7 @@ Fassung: § 1 (`LBG12007124`), § 2 (`LBG12007125`), § 3 (`LBG12007126`), § 4 
 
 Die Beteiligungen sind Eingaben in einer gemeinsamen Einheit (etwa Cent Nennkapital); die Summe der anderen Gebietskörperschaften
 bildet der Aufrufer. Der Gesamtjahresbezug (Steiermark) und die Obergrenze nach dem Steiermärkischen Landes-Bezügegesetz
-(LGBl. Nr. 72/1997) sind Eingaben; das Gesetz steht nicht in der Familie.
+(LGBl. Nr. 72/1997) sind Eingaben; das Bezügegesetz ist hier nicht modelliert.
 
 @nicht-modelliert 20000538/p2@LST40008759/abs2: Grundgehalt nicht über branchenübliche Grundgehälter, branchenübliche variable Bezüge: Wertung nach Markt, nicht gerechnet.
 @nicht-modelliert 20000538/p2@LST40008759/abs3: Pensionsregelung nach § 13 des Steiermärkischen Landes-Bezügegesetzes.

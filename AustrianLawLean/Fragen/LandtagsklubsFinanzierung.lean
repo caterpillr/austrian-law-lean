@@ -39,12 +39,14 @@ theorem frage_bgld_neuberechnung :
 
 /-! ## Niederösterreich -/
 
-/-- **Frage:** Sind Sie mit drei Abgeordneten derselben Partei im Niederösterreichischen Landtag: Können Sie einen
-Landtagsklub bilden?
+/-- **Frage:** Ihre Partei hat drei Abgeordnete im Niederösterreichischen Landtag und kein Mitglied der Landesregierung. Können die
+drei einen Landtagsklub bilden?
     **Antwort:** Nein. Ein Klub entsteht erst, wenn mehr als drei Abgeordnete derselben Partei angehören; mit vier
-    Abgeordneten ist es so weit (§ 1 Abs 1 NÖ LKFG). -/
+    Abgeordneten ist es so weit (§ 1 Abs 1 NÖ LKFG). Ob ein Regierungsmitglied der Partei mitzählt, sagt der Text nicht; mit einem
+    solchen wäre die Antwort offen. -/
 theorem frage_noe_drei_nein :
-    NOeLKFG.klubBildet 3 = false := by
+    NOeLKFG.klubBildetMitRegierung 3 0 = .nein ∧ NOeLKFG.klubBildetMitRegierung 4 0 = .ja ∧
+      NOeLKFG.klubBildetMitRegierung 3 1 = .offen := by
   decide
 
 /-- **Frage:** Der neugewählte Niederösterreichische Landtag tagt erstmals am 15. Jänner 2027. Ab wann bekommt ein
@@ -73,8 +75,8 @@ theorem frage_ooe_antrag :
     OoeLKFG.antragsfrist 2027 = ⟨2026, 12, 31⟩ := by
   decide
 
-/-- **Frage:** Bekommt Ihr Klub in Oberösterreich einen Aufschlag von 3 %, wenn 3 von 7 Klubmitgliedern Frauen sind?
-    **Antwort:** Ja. Mehr als 40 % der Klubmitglieder sind Frauen; 3 von 7 sind 42,9 % (§ 2 Abs 3 Oö LKFG). Bei genau
+/-- **Frage:** Bekommt Ihr Klub in Oberösterreich einen Aufschlag von 3 %, wenn 3 der 7 Landtagsabgeordneten des Klubs Frauen sind?
+    **Antwort:** Ja. Mehr als 40 % der Abgeordneten des Klubs sind Frauen; 3 von 7 sind 42,9 % (§ 2 Abs 3 Oö LKFG). Bei genau
     2 von 5 (40 %) gibt es keinen Aufschlag. -/
 theorem frage_ooe_zuschlag :
     OoeLKFG.frauenanteilUeber40 3 7 = true ∧ OoeLKFG.frauenanteilUeber40 2 5 = false := by

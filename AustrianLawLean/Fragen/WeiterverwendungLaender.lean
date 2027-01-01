@@ -18,10 +18,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Wien: Ersuchen um Weiterverwendung -/
 
 open AustrianLawLean.WienWIWG in
-/-- **Frage:** Ich habe am Dienstag, 1. Dezember 2026, bei der Stadt Wien um die Weiterverwendung eines Dokuments gebeten. Bis wann
+/-- **Frage:** Mein Ersuchen um Weiterverwendung eines Dokuments ist am Dienstag, 1. Dezember 2026, bei der Stadt Wien eingelangt. Bis wann
     muss die Stadt antworten?
     **Antwort:** Bis Dienstag, 29. Dezember 2026. Die Stadt hat vier Wochen, wenn nicht eine Zugangsregelung eine eigene Frist
-    vorsieht (§ 6 Abs 3 WIWG 2022). Das Ende ist ein fester Tag, weil § 18 Abs 2 die Regeln des AVG zur Fristberechnung
+    vorsieht (§ 6 Abs 3 WIWG 2022); ein umfangreiches und komplexes Ersuchen kann länger dauern (§ 6 Abs 5), und nach einer
+    verlangten Präzisierung beginnt die Frist neu (§ 6 Abs 2). Das Ende ist ein fester Tag, weil § 18 Abs 2 die Regeln des AVG zur Fristberechnung
     anordnet. -/
 theorem frage_wiwg_antwort_bis_29_dezember :
     bearbeitungsEnde kalender2026 (tagNr 2026 12 1) none = tagNr 2026 12 29 := by
@@ -48,7 +49,7 @@ theorem frage_wiwg_verlaengerung :
 /-! ## Wien: Rechtsschutz -/
 
 open AustrianLawLean.WienWIWG in
-/-- **Frage:** Die Stadt Wien hat meinen Antrag am Dienstag, 1. Dezember 2026, abgelehnt. Bis wann kann ich einen Bescheid verlangen?
+/-- **Frage:** Die Stadt Wien hat meinen Antrag abgelehnt; die Mitteilung ist mir am Dienstag, 1. Dezember 2026, zugegangen. Bis wann kann ich einen Bescheid verlangen?
     **Antwort:** Bis Dienstag, 29. Dezember 2026, bei der Behörde eingelangt oder spätestens an diesem Tag der Post übergeben. Danach ist der Antrag zu spät
     (§ 15 Abs 1 WIWG 2022; § 33 Abs 3 AVG mit § 18 Abs 2). -/
 theorem frage_wiwg_ablehnung_antrag :
@@ -60,7 +61,7 @@ theorem frage_wiwg_ablehnung_antrag :
 /-! ## Tirol: Ersuchen und Erledigung -/
 
 open AustrianLawLean.TirIWG in
-/-- **Frage:** Ich habe in Tirol am Dienstag, 1. Dezember 2026, einen Antrag auf Weiterverwendung gestellt. Bis wann muss die Behörde
+/-- **Frage:** Mein Antrag auf Weiterverwendung ist am Dienstag, 1. Dezember 2026, bei einer öffentlichen Stelle in Tirol eingelangt. Bis wann muss die Behörde
     erledigen?
     **Antwort:** Bis Dienstag, 29. Dezember 2026; bei umfangreichen und komplexen Anträgen kann sie die Frist auf acht Wochen
     verlängern (§ 5 Abs 5 IWG 2021). -/

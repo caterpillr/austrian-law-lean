@@ -15,7 +15,7 @@ dort 45 %); § 7 `LSB40024505` (1. 12. 2020 bis 30. 9. 2025), `LSB40020262` und 
 
 Fassung: § 1 (`LSB40019835`), § 2 (`LSB40019836`), § 3 (`LSB40029941`), § 4 (`LSB40020261`), § 5 (`LSB40029942`), § 6 (`LSB40019840`), § 7 (`LSB40029943`), § 8 (`LSB40029944`). Gesetzesnummer `20001100`.
 
-Abkürzung: S.OG = Salzburger Objektivierungsgesetz (nicht in der Familie; die Einordnung einer Stelle nach dessen § 3 Abs 3 und 4 ist Eingabe).
+Abkürzung: S.OG = Salzburger Objektivierungsgesetz (hier nicht modelliert; die Einordnung einer Stelle nach dessen § 3 Abs 3 und 4 ist Eingabe).
 
 @nicht-modelliert 20001100/p1@LSB40019835: Anforderungsprofil: die Bestandteile sind Angaben der Ausschreibung, keine Rechenregel.
 @nicht-modelliert 20001100/p2@LSB40019836/abs2: Interne Ausschreibung durch Job-Börse, Intranet und Verständigung der SALK-Geschäftsführung; Verfahrensangaben.
@@ -82,7 +82,7 @@ def neuesRecht (stichtag : Datum) : Wertung :=
   if Datum.le ⟨2025, 10, 1⟩ stichtag then ja else offen
 
 /-- Einordnung einer Führungsfunktion für § 3 Abs 4 (Eingabe). `fuehrungskraft`: Führungskräfte nach § 3 Abs 3 Z 1 bis 3 S.OG;
-`uebrige`: alle übrigen Führungsfunktionen. Die Einordnung nach dem S.OG steht nicht in der Familie. -/
+`uebrige`: alle übrigen Führungsfunktionen. Die Einordnung nach dem S.OG ist hier nicht modelliert. -/
 inductive Funktionsart where
   | fuehrungskraft
   | uebrige
@@ -128,7 +128,7 @@ def hoechstpunkte : Funktionsart → Nat
   | .fuehrungskraft => 90
   | .uebrige => 120
 
-/-- Jede zulässige Bewertung bleibt unter der Höchstpunktezahl ihrer Funktionsart.
+/-- Jede zulässige Bewertung übersteigt die Höchstpunktezahl ihrer Funktionsart nicht.
 @key 20001100/p3@LSB40029941/abs4/z1 -/
 theorem gesamt_le_hoechstpunkte (f : Funktionsart) (b : Bewertung) (h : punkteZulaessig f b = true) :
     b.gesamt ≤ hoechstpunkte f := by
@@ -194,7 +194,7 @@ def endbewertungZulaessig (e : Endbewertung) : Bool := e.fachlich ≤ 50 && e.pe
 /-- Gesamtpunkte der Endbewertung. -/
 def Endbewertung.gesamt (e : Endbewertung) : Nat := e.fachlich + e.persoenlich
 
-/-- Die Gesamtpunkte einer zulässigen Endbewertung bleiben unter 100.
+/-- Die Gesamtpunkte einer zulässigen Endbewertung übersteigen 100 nicht.
 @key 20001100/p7@LSB40029943/abs1 -/
 theorem endbewertung_gesamt_le (e : Endbewertung) (h : endbewertungZulaessig e = true) : e.gesamt ≤ 100 := by
   rcases e with ⟨fa, pe⟩
@@ -214,16 +214,15 @@ theorem beispiel_anteil_grenze : anteilUnterHaelfte 1 3 = true ∧ anteilUnterHa
 (`gleich`); `a` ist eine Frau, `b` ein Mann; der Anteil liegt unter 50 % (`unter50`; bei § 4 Abs 2 der Frauenanteil bei den
 Führungskräften in der Dienststelle, bei § 7 Abs 3 Z 1 in der Modellfunktion oder Gruppe); das Gutachten der
 Gleichbehandlungskommission liegt vor (`gutachten`), sonst `offen`. Überwiegen die Kriterien zugunsten des Bewerbers (`ausnahme = ja`),
-ist es `nein`; ist die Ausnahme unentschieden, `offen`. Vor dem 1. 12. 2017 eingeleitet: `offen` (45 %, ältere Fassung).
+ist es `nein`, auch ohne Gutachten (ein Vorzug scheidet dann aus); ist die Ausnahme unentschieden, `offen`. Vor dem 1. 12. 2017 eingeleitet: `offen` (45 %, ältere Fassung).
 @key 20001100/p4@LSB40020261/abs2
 @key 20001100/p7@LSB40029943/abs3/z1 -/
 def frauenVorzug (stichtag : Datum) (gleich aFrau bFrau unter50 gutachten : Bool) (ausnahme : Wertung) : Wertung :=
   if !Datum.le ⟨2017, 12, 1⟩ stichtag then offen
   else if !(gleich && aFrau && !bFrau && unter50) then nein
-  else if !gutachten then offen
   else match ausnahme with
     | ja => nein
-    | nein => ja
+    | nein => if gutachten then ja else offen
     | offen => offen
 
 /-- **Beispiel:** Gleiche Bewertung, eine Frau gegen einen Mann bei unter 50 %, Gutachten vorhanden, keine Ausnahme: vorzureihen. -/
@@ -234,6 +233,7 @@ theorem beispiel_frauenvorzug_ja : frauenVorzug ⟨2026, 3, 2⟩ true true false
 vor dem 1. 12. 2017 offen. -/
 theorem beispiel_frauenvorzug_grenzen :
     frauenVorzug ⟨2026, 3, 2⟩ true true false true false nein = offen ∧
+      frauenVorzug ⟨2026, 3, 2⟩ true true false true false ja = nein ∧
       frauenVorzug ⟨2026, 3, 2⟩ true true false true true ja = nein ∧
       frauenVorzug ⟨2026, 3, 2⟩ true false false true true nein = nein ∧
       frauenVorzug ⟨2026, 3, 2⟩ false true false true true nein = nein ∧

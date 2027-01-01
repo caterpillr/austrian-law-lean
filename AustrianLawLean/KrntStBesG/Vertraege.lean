@@ -13,7 +13,7 @@ Die frühere Fassung von § 1 (`LKT40012235`) gleicht der geltenden in Abs 1 bis
 Fassung: § 1 (`LKT40020669`), § 2 (`LKT40012236`), § 3 (`LKT40012237`), § 4 (`LKT40012238`). Gesetzesnummer `20000316`.
 
 Die Gesetzesbegriffe „Leitungsorgan“, „Rechnungshofkontrolle“ und „Gebietskörperschaft“ sind Tatsachen-Eingaben; die Beträge
-(Gesamtjahresbezug, Obergrenze nach dem K-BG 1997, LGBl. Nr. 130/1997) stehen nicht in der Familie und sind Eingaben.
+(Gesamtjahresbezug, Obergrenze nach dem K-BG 1997, LGBl. Nr. 130/1997) sind hier nicht modelliert und daher Eingaben.
 
 @nicht-modelliert 20000316/p1@LKT40020669/abs2: Unternehmungen weiterer Stufen (Art. 127 Abs. 3 B-VG): je Stufe gesondert; Eingabe je Stufe.
 @nicht-modelliert 20000316/p1@LKT40020669/abs4/s1: Schlussteil zu Besitzstand: Berechnung der Differenz und der Zulagen (Beträge; nicht gerechnet).

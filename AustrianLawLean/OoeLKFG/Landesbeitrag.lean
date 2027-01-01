@@ -31,7 +31,8 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * In den Jahren 2026 und 2027 findet keine Anpassung des Gesamtbetrags statt (§ 2 Abs 4 Satz 1 in der Fassung LGBl. Nr. 122/2026).
   Der Vorjahresbetrag bleibt, was immer der Index zeigt; erst 2028 beginnt die Anpassung wieder vom Betrag 2027 aus
   (`gesamtbetragCent?`).
-* Der Zuschlag von 3 % gilt nur, wenn mehr als 40 % der Klubmitglieder Frauen sind; genau 40 % genügen nicht (§ 2 Abs 3).
+* Der Zuschlag von 3 % gilt nur, wenn mehr als 40 % der Landtagsabgeordneten des Klubs Frauen sind; genau 40 % genügen nicht (§ 2 Abs 3).
+  Gezählt werden dort nur die Mitglieder des Landtags, für die Aufteilung nach § 2 Abs 2 alle Mitglieder des Klubs.
 * Die Neuberechnung nach einer Landtagswahl gilt vom Monatsersten nach der Veränderung an (§ 3 Abs 2).
 
 ## Annahmen
@@ -58,7 +59,7 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * **§ 5 Abs 1** (Aufzeichnungen, Prüfung durch Wirtschaftsprüfer, Veröffentlichung in der Amtlichen Linzer Zeitung):
   Pflichten ohne Betrag; nur die Veröffentlichungsfrist ist gerechnet.
 * **§ 3 Abs 1** (Mitteilung der Höhe, Überprüfung binnen zwei Wochen, Entscheidung der Landtagspräsidentin oder des
-  Landtagspräsidenten): die Frist von zwei Wochen ist computable, doch der Rahmen ihrer Verschiebung ist im Gesetz nicht
+  Landtagspräsidenten): die Frist von zwei Wochen ließe sich rechnen, doch der Rahmen ihrer Verschiebung ist im Gesetz nicht
   genannt (AVG oder Landesrecht offen); deshalb nicht gerechnet.
 * **§ 4 Abs 2** (aliquoter Teil des Restbetrags am Ende einer Gesetzgebungsperiode): der Bruch ist nicht eindeutig
   (Monate oder Tage, Bezugsgröße des Restbetrags); nicht gerechnet.
@@ -125,13 +126,14 @@ example : gesamtbetragCent? 2028 121090000 110 100 = some 133199000 := by decide
 /-- Beispiel: Ein Index, der nicht aufgeht, gibt `none` (Rundung nicht geregelt). -/
 example : gesamtbetragCent? 2028 121090001 101 100 = none := by decide
 
-/-- Mehr als 40 % der Klubmitglieder sind Frauen (§ 2 Abs 3): `2 * mitglieder < 5 * frauen`, also Frauen über 2/5. -/
-def frauenanteilUeber40 (frauen mitglieder : Nat) : Bool := 2 * mitglieder < 5 * frauen
+/-- Mehr als 40 % der Mitglieder des Landtags, die dem Klub angehören, sind Frauen (§ 2 Abs 3): `2 * abgeordnete < 5 * frauen`,
+also Frauen über 2/5. Klubmitglieder ohne Sitz im Landtag zählen in beiden Zahlen nicht. -/
+def frauenanteilUeber40 (frauen abgeordnete : Nat) : Bool := 2 * abgeordnete < 5 * frauen
 
 /-- Beispiel: Genau zwei von fünf Frauen sind 40 % und reichen nicht. -/
 example : frauenanteilUeber40 2 5 = false := by decide
 
-/-- Beispiel: Drei von sieben Mitgliedern sind über 40 % (42,9 %). -/
+/-- Beispiel: Drei von sieben Abgeordneten sind über 40 % (42,9 %). -/
 example : frauenanteilUeber40 3 7 = true := by decide
 
 /-- Der Zuschlag von 3 % auf einen Betrag in Cent (§ 2 Abs 3). Geht er nicht in Cent auf, `none`. -/
@@ -141,29 +143,34 @@ def zuschlagCent? (betrag : Nat) : Option Nat :=
 /-- Beispiel: 100,00 Euro (10.000 Cent) mit Zuschlag: 103,00 Euro (10.300 Cent). -/
 example : zuschlagCent? 10000 = some 10300 := by decide
 
-/-- Der Landesbeitrag eines Klubs in Cent (§ 2 Abs 2 und 3): der Klubanteil, und wenn mehr als 40 % der Klubmitglieder
-Frauen sind, mit dem Zuschlag. `none`, wenn eine Rundung nötig wäre. -/
-def landesbeitragCent? (gesamt mitglieder summe frauen : Nat) : Option Nat :=
-  if frauen ≤ mitglieder then
+/-- Der Landesbeitrag eines Klubs in Cent (§ 2 Abs 2 und 3): der Klubanteil, und wenn mehr als 40 % der Landtagsabgeordneten
+des Klubs Frauen sind, mit dem Zuschlag. `mitglieder` sind alle Mitglieder des Klubs (Abs 2), `abgeordnete` die Mitglieder des Landtags
+darunter und `frauen` die Frauen unter diesen (Abs 3). `none`, wenn eine Rundung nötig wäre oder die Zahlen unmöglich sind. -/
+def landesbeitragCent? (gesamt mitglieder summe abgeordnete frauen : Nat) : Option Nat :=
+  if frauen ≤ abgeordnete ∧ abgeordnete ≤ mitglieder then
     match anteilCent? gesamt mitglieder summe with
     | none => none
-    | some a => if frauenanteilUeber40 frauen mitglieder then zuschlagCent? a else some a
+    | some a => if frauenanteilUeber40 frauen abgeordnete then zuschlagCent? a else some a
   else none
 
 /-- Ohne den Frauenanteil über 40 % ist der Landesbeitrag der Klubanteil, sonst nichts dazu (bei möglichen Eingaben). -/
-theorem ohne_zuschlag (g m s f : Nat) (h : frauenanteilUeber40 f m = false) (hf : f ≤ m) :
-    landesbeitragCent? g m s f = anteilCent? g m s := by
+theorem ohne_zuschlag (g m s l f : Nat) (h : frauenanteilUeber40 f l = false) (hf : f ≤ l) (hl : l ≤ m) :
+    landesbeitragCent? g m s l f = anteilCent? g m s := by
   unfold landesbeitragCent?
-  simp only [hf, ↓reduceIte]
+  simp only [hf, hl, and_self, ↓reduceIte]
   cases anteilCent? g m s with
   | none => rfl
   | some a => simp [h]
 
 /-- Beispiel: Ein Klub mit 5 von 20 Mitgliedern, davon 1 Frau (20 %), bekommt den Klubanteil ohne Zuschlag. -/
-example : landesbeitragCent? 12000000 5 20 1 = some 3000000 := by decide
+example : landesbeitragCent? 12000000 5 20 5 1 = some 3000000 := by decide
 
 /-- Beispiel: Ein Klub mit 5 von 20 Mitgliedern, davon 3 Frauen (60 %), bekommt den Klubanteil mit 3 % Zuschlag. -/
-example : landesbeitragCent? 12000000 5 20 3 = some 3090000 := by decide
+example : landesbeitragCent? 12000000 5 20 5 3 = some 3090000 := by decide
+
+/-- Beispiel: 2 Frauen unter 4 Abgeordneten (50 %) genügen, auch wenn der Klub mit einem Regierungsmitglied 5 Mitglieder hat
+(2 von 5 wären nur 40 %). -/
+example : landesbeitragCent? 12000000 5 20 4 2 = some 3090000 := by decide
 
 /-- Die Halbjahresrate in Cent (§ 4 Abs 1): zwei gleiche Raten; geht der Betrag nicht in zwei gleiche Cent-Teile auf, `none`.
 Gilt für Jahre ohne Ende einer Gesetzgebungsperiode; die Aufteilung nach § 4 Abs 2 ist nicht gerechnet. -/

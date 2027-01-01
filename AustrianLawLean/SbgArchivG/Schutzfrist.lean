@@ -62,6 +62,7 @@ Fassung ab 1. September 2025 (siehe Kopf). Vor diesem Tag gibt `lage` `nichtGere
 
 ## Nicht modelliert
 
+* Abweichende gesetzliche Schutzfristen (§ 4 Abs 1: ‚soweit nicht gesetzlich anderes bestimmt ist‘) prüfen die Funktionen nicht.
 * § 1 und § 2 (Geltungsbereich, Begriffe): keine Frist. Den Anwendungsbereich (etwa § 1 Abs 2) und abweichende Depositalverträge prüfen die Funktionen nicht. § 3 Abs 2 (Archivgut von öffentlichem Interesse: zehn Jahre) und Abs 3 (Gemeinden: 30 Jahre) sind nicht modelliert; `angebotSpaetestens` gilt nur für Abs 1. § 3 Abs 4 bis 8 (Übernahme, Niederschrift, Deposita, Archivwürdigkeit): keine Frist.
 * § 5 (Benutzung, Informationsfreiheitsgesetz vor Ablauf der Schutzfrist, Benutzungsordnung, Entgelte): Wertungen und Verfahren.
 * § 6 und § 6a (Erhaltung, digitales Archivgut), § 7 bis § 9 (Landesarchiv, Gemeindearchive, Behörden): keine Frist.

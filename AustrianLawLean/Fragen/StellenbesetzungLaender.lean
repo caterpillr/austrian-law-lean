@@ -31,7 +31,7 @@ theorem frage_sbg_vorauswahl :
     SbgObjV.Auswahl.vorauswahlAusscheiden ⟨2027, 2, 1⟩ [90, 80, 70, 60] 60 = ja := by
   decide
 
-/-- **Frage:** Sie sind eine Frau und bewerben sich beim Land Salzburg um eine Führungsfunktion. Ein Mann hat gleich viele Punkte, in der Dienststelle ist ein
+/-- **Frage:** Sie sind eine Frau und bewerben sich beim Land Salzburg um eine Führungsfunktion. Ein Mann und Sie haben gleich viele Punkte, mehr als alle anderen; in der Dienststelle ist ein
 Drittel der Führungskräfte weiblich, das Gutachten der Gleichbehandlungskommission liegt vor, und nichts spricht überwiegend für ihn.
 Werden Sie vorgezogen?
     **Antwort:** Ja. Bis die Hälfte der Führungskräfte Frauen sind, ist bei gleicher Bestqualifikation die Frau vorzuziehen (§ 4 Abs 2
@@ -94,8 +94,8 @@ theorem frage_bgld_geltung :
     StBesG.Geltungsbereich.bgldGeltung ⟨2027, 2, 1⟩ true 30 30 40 = ja := by
   decide
 
-/-- **Frage:** Sie führen ein Unternehmen des Burgenlandes und werden aus einem wichtigen Grund ohne Verschulden abberufen. Die
-Kündigung kommt am 1. Juli 2027 an. Kann diese Kündigung Ihren Vertrag schon mit Jahresende beenden?
+/-- **Frage:** Sie führen ein Unternehmen des Burgenlandes und werden aus einem wichtigen Grund ohne Verschulden abberufen. Ihr Vertrag
+enthält die Kündigungsklausel der Vertragsschablone, und die Kündigung kommt am 1. Juli 2027 an. Kann diese Kündigung Ihren Vertrag schon mit Jahresende beenden?
     **Antwort:** Nein. Die Frist beträgt ein halbes Jahr zum Ende eines Kalendervierteljahres, sie wirkt frühestens zum
 31. März 2028 (§ 3 Z 1 Vertragsschablonen). -/
 theorem frage_bgld_kuendigung :

@@ -35,3 +35,13 @@ Klasse 1 (verdrehte Ungleichung/Rundung): 0. Klasse 2: 6. Klasse 3: 3. Klasse 4:
 | 3.6, 4.6, 4.7 | Docstring bzw. Frage berichtigt. |
 | 4.1 | Formel berichtigt. |
 | 4.2 bis 4.5, 4.8 bis 4.10 | nicht geändert: vorsichtige Antworten (offen) bzw. unmögliche Eingaben ohne Bezug zum Gesetzestext; als offene Punkte genannt. |
+
+## Nachtrag: letzte Durchsicht gegen die Gesetzestexte
+
+| Stelle | Fund | Was geschah |
+| --- | --- | --- |
+| Befundseite, Archive | Klasse 2: Der Befund sagte, ein Landesverwaltungsgericht halte § 15 Abs 2 Vorarlberger Archivgesetz für verfassungswidrig. Das war das Vorbringen der Beschwerde; LVwG-383-1/2025-R12 hält die Regel für gerechtfertigt (6.3). | berichtigt; Schutzfristen je Land getrennt beschrieben. |
+| `OoeLKFG.landesbeitragCent?` | Klasse 2: § 2 Abs 3 zählt den Frauenanteil nur unter den Mitgliedern des Landtags im Klub, das Modell zählte alle Klubmitglieder. Gegenbeispiel: 2 Frauen unter 4 Abgeordneten, 5 Klubmitglieder. | eigene Eingabe `abgeordnete`, Gegenbeispiel im Modul. |
+| `SbgObjV.frauenVorzug` (4.4) | Überwiegen die Kriterien für den Bewerber, scheidet der Vorzug auch ohne Gutachten aus. | `nein` statt `offen`. |
+| Fragen | Fehlende Tatsachen: Zugang der Ablehnung und Einlangen (Wien, Tirol), Regierungsmitglied (NÖ), höchste Punktezahl (Salzburg), Klausel im Vertrag (Burgenland). | ergänzt. |
+| `IWG.Gemeinsam` | Tirol § 13 Abs 7 verweist auf andere Absätze als Wien § 13 Abs 5. | berichtigt. |
