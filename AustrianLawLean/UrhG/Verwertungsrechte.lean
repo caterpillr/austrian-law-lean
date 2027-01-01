@@ -27,7 +27,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Ergänzend gelesen
 ## Rechtsprechung
 
 `ris.py judikatur "UrhG §14" --gericht Justiz` (19 Rechtssätze, zehn geladen), § 15 (32), § 16 (30), § 16a (2). 4 Ob 61/16y und 4 Ob 115/09d im Volltext
-gelesen, die übrigen als Rechtssatz.
+gelesen, dazu 4 Ob 319/99m (Volltext) und Art 1 bis 3 der Richtlinie 2006/115/EG; die übrigen als Rechtssatz.
 
 * **4 Ob 61/16y** (**RS0130680**): Verbreiten setzt, im Einklang mit dem Unionsrecht, einen Eigentumsübergang voraus; die ältere weite Auslegung (Verleihen,
   Vermieten als Inverkehrbringen, RS0076899) ist nicht aufrechtzuerhalten. § 16a ist kein eigenes Verwertungsrecht, sondern regelt die Erschöpfung.
@@ -39,15 +39,21 @@ gelesen, die übrigen als Rechtssatz.
 * **RS0117412** (4 Ob 235/02s): § 16a gilt auch für Werkstücke, deren Verbreitungsrecht vor dem 1. Jänner 1994 erschöpft war.
 * **EuGH C-263/18** (Tom Kabinet): Das Überlassen eines E-Books zur dauerhaften Nutzung durch Herunterladen an die Öffentlichkeit ist öffentliche Wiedergabe,
   kein Verbreiten; Erschöpfung tritt nicht ein. Über Software sagt das Urteil nichts (Computerprogramme: § 40d, anderes Paket); andere Dateien sind hier offen.
+* **EuGH C-174/15** (Vereniging Openbare Bibliotheken): „Verleihen“ der Richtlinie erfasst auch die Leihe einer digitalen Kopie eines Buches (eine Kopie je Nutzer,
+  befristet). Ob § 16a Abs 2 in Österreich auch für E-Books gilt, sagt keine gelesene österreichische Quelle: `erschoepft .eBookDownload` verneint die Erschöpfung
+  beim dauerhaften Herunterladen; für die befristete Leihe einer digitalen Kopie ist hier nichts gerechnet.
 
 ## Spannungen
 
-### § 16a Abs 1 und der Verbreitungsbegriff
+### Was beim Vermieten schützt
 **Art:** Höchstgericht.
 **Wortlaut:** § 16a Abs 1 nimmt das Vermieten von der Erschöpfung aus und setzt damit voraus, dass das Vermieten unter das Verbreitungsrecht fallen kann.
-**Rechtsprechung:** 4 Ob 61/16y verlangt für das Verbreiten eine Eigentumsübertragung, die beim Vermieten fehlt; § 16a regle kein eigenes Recht.
-**Modell:** `weitergabe` sagt für das Vermieten nur, dass die Erschöpfung nicht hilft; `verbreitungVorbehalten` verneint die bloße Gebrauchsüberlassung nach
-4 Ob 61/16y. Welches Recht den Vermieter bindet, ist offen.
+**Rechtsprechung:** 4 Ob 61/16y verlangt für das Verbreiten eine Eigentumsübertragung und sagt (Punkt 1.11, zu nachgebauten Möbeln der angewandten Kunst, als
+zweiten Grund neben deren Ausnahme in § 16a Abs 4), § 16a regle kein eigenständiges Verwertungsrecht. 4 Ob 319/99m (bei der Ausstellungsvergütung, also nebenbei)
+nennt § 16a dagegen ‚ein Ausschließungsrecht für das Vermieten von Werkstücken‘. Art 1 und 3 der Richtlinie 2006/115/EG verlangen ein ausschließliches
+Vermietrecht des Urhebers; Art 3 Abs 2 nimmt Bauwerke und Werke der angewandten Kunst aus.
+**Modell:** `verbreitungVorbehalten` verneint nur die bloße Benützung an Ort und Stelle; für das Vermieten ist es `offen`, `weitergabe` sagt nur, dass die
+Erschöpfung nicht hilft.
 
 ## Annahmen
 
@@ -65,7 +71,7 @@ gelesen, die übrigen als Rechtssatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14–16a UrhG, OGH RS0130680, RS0113877, EuGH C-263/18 | `urhg_gebrauchtes_buch_darf_weiterverkauft`, `urhg_ebook_keine_erschoepfung`, `urhg_vermieten_nicht_erschoepft`, `urhg_vervielfaeltigung_unabhaengig_von_menge`
+-- Modultabelle: §§ 14–16a UrhG, OGH RS0130680, RS0113877, 4 Ob 319/99m, EuGH C-263/18, C-174/15 | `urhg_gebrauchtes_buch_darf_weiterverkauft`, `urhg_ebook_keine_erschoepfung`, `urhg_vermieten_nicht_erschoepft`, `urhg_vervielfaeltigung_drei_formen_gleich`
 
 namespace AustrianLawLean.UrhG.Verwertungsrechte
 
@@ -122,8 +128,8 @@ def vervielfaeltigungVorbehalten (geschuetzt schutzLaeuft : Wertung) (f : Festle
   | .kopie | .festhaltenDarbietung | .mechanischerTontraeger => und geschuetzt schutzLaeuft
   | .ausfuehrungNachPlan => und geschuetzt (und schutzLaeuft planBildendeKunst)
 
-/-- Menge, Verfahren und Dauer sind keine Eingaben: jede der drei Festlegungen ergibt dasselbe, und der Plan zählt nur beim Ausführen. -/
-theorem urhg_vervielfaeltigung_unabhaengig_von_menge (g s p q : Wertung) :
+/-- Kopie, Festhalten und mechanischer Tonträger ergeben dasselbe; der Plan zählt nur beim Ausführen. -/
+theorem urhg_vervielfaeltigung_drei_formen_gleich (g s p q : Wertung) :
     vervielfaeltigungVorbehalten g s .kopie p = vervielfaeltigungVorbehalten g s .festhaltenDarbietung q ∧
     vervielfaeltigungVorbehalten g s .kopie p = vervielfaeltigungVorbehalten g s .mechanischerTontraeger q := ⟨rfl, rfl⟩
 
@@ -138,32 +144,46 @@ theorem urhg_vervielfaeltigung_beispiele :
 inductive Weg where
   | feilhalten
   | eigentumsuebertragung
-  /-- Überlassen ohne Eigentum (etwa zur Benützung). -/
-  | gebrauchsueberlassung
+  /-- Bloße Benützung an Ort und Stelle (etwa aufgestellte Möbel in einer Lobby). -/
+  | benuetzungAnOrtUndStelle
+  /-- Zeitlich begrenzte Gebrauchsüberlassung zu Erwerbszwecken (§ 16a Abs 3). -/
+  | vermieten
+  /-- Private Leihe ohne Erwerbszweck und ohne öffentliche Einrichtung. -/
+  | privateLeihe
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1: Fällt die Weitergabe eines Werkstücks unter das Verbreitungsrecht? `oeffentlich`: zur Allgemeinheit (RS0105340). Bloße Gebrauchsüberlassung
-    ist kein Verbreiten (RS0130680).
+/-- § 16 Abs 1, 3 und 4: Fällt die Weitergabe eines Werkstücks unter das Verbreitungsrecht? `oeffentlich`: zur Allgemeinheit (RS0105340). `erschoepftesStueck`:
+    Ergebnis von `erschoepft` (gilt nicht für das Vermieten, § 16a Abs 1); `zugehoer`: Ergebnis von `zubehoerAusgenommen`. Benützung an Ort und Stelle und private
+    Leihe sind kein Verbreiten (4 Ob 61/16y). Für das Vermieten ist die Grundlage ungeklärt (Spannungen): `offen`.
     @key 10001848/p16/abs1/satz1
     @key 10001848/p16/abs1/satz2 -/
-def verbreitungVorbehalten (geschuetzt schutzLaeuft oeffentlich : Wertung) (w : Weg) : Wertung :=
+def verbreitungVorbehalten (geschuetzt schutzLaeuft oeffentlich erschoepftesStueck zugehoer : Wertung) (w : Weg) : Wertung :=
   match w with
-  | .feilhalten | .eigentumsuebertragung => und geschuetzt (und schutzLaeuft oeffentlich)
-  | .gebrauchsueberlassung => nein
+  | .feilhalten | .eigentumsuebertragung => und geschuetzt (und schutzLaeuft (und oeffentlich (und (nicht erschoepftesStueck) (nicht zugehoer))))
+  | .benuetzungAnOrtUndStelle | .privateLeihe => nein
+  | .vermieten => und geschuetzt (und schutzLaeuft (und (nicht zugehoer) offen))
 
 theorem urhg_verbreitung_beispiele :
-    verbreitungVorbehalten ja ja ja .feilhalten = ja ∧ verbreitungVorbehalten ja ja ja .eigentumsuebertragung = ja ∧ verbreitungVorbehalten ja ja ja .gebrauchsueberlassung = nein ∧
-    verbreitungVorbehalten ja ja nein .feilhalten = nein ∧ verbreitungVorbehalten ja nein ja .feilhalten = nein ∧ verbreitungVorbehalten nein ja ja .feilhalten = nein ∧
-    verbreitungVorbehalten ja offen ja .feilhalten = offen := by decide
+    verbreitungVorbehalten ja ja ja nein nein .feilhalten = ja ∧ verbreitungVorbehalten ja ja ja nein nein .eigentumsuebertragung = ja ∧
+    verbreitungVorbehalten ja ja ja ja nein .eigentumsuebertragung = nein ∧ verbreitungVorbehalten ja ja ja nein ja .feilhalten = nein ∧
+    verbreitungVorbehalten ja ja ja offen nein .feilhalten = offen ∧ verbreitungVorbehalten ja ja ja nein nein .benuetzungAnOrtUndStelle = nein ∧
+    verbreitungVorbehalten ja ja ja nein nein .privateLeihe = nein ∧ verbreitungVorbehalten ja ja ja nein nein .vermieten = offen ∧
+    verbreitungVorbehalten ja ja ja ja nein .vermieten = offen ∧ verbreitungVorbehalten ja ja ja nein ja .vermieten = nein ∧
+    verbreitungVorbehalten nein ja ja nein nein .vermieten = nein ∧ verbreitungVorbehalten ja nein ja nein nein .vermieten = nein ∧
+    verbreitungVorbehalten ja ja nein nein nein .feilhalten = nein ∧ verbreitungVorbehalten ja nein ja nein nein .feilhalten = nein ∧
+    verbreitungVorbehalten nein ja ja nein nein .feilhalten = nein ∧ verbreitungVorbehalten ja offen ja nein nein .feilhalten = offen := by decide
 
-/-- § 16 Abs 2: Solange das Werk nicht veröffentlicht ist, umfasst das Verbreitungsrecht auch Anschlagen, Auflegen, Aushängen, Ausstellen und Ähnliches mit
-    Werkstücken. Ob nach der Veröffentlichung etwas anderes gilt, sagt diese Regel nicht: `nein` heißt nur, dass Abs 2 nicht greift.
+/-- § 16 Abs 2: Solange das Werk nicht veröffentlicht ist, umfasst das Verbreitungsrecht auch, es durch öffentliches Anschlagen, Auflegen, Aushängen, Ausstellen
+    oder eine ähnliche Verwendung von Werkstücken (`ausstellungshandlung`) der Öffentlichkeit zugänglich zu machen (`oeffentlich`). Ob nach der Veröffentlichung
+    etwas anderes gilt, sagt diese Regel nicht: `nein` heißt nur, dass Abs 2 nicht greift.
     @key 10001848/p16/abs2 -/
-def ausstellenVorbehalten (geschuetzt schutzLaeuft veroeffentlicht : Wertung) : Wertung := und geschuetzt (und schutzLaeuft (nicht veroeffentlicht))
+def ausstellenVorbehalten (geschuetzt schutzLaeuft veroeffentlicht ausstellungshandlung oeffentlich : Wertung) : Wertung :=
+  und geschuetzt (und schutzLaeuft (und (nicht veroeffentlicht) (und ausstellungshandlung oeffentlich)))
 
 theorem urhg_ausstellen_beispiele :
-    ausstellenVorbehalten ja ja nein = ja ∧ ausstellenVorbehalten ja ja ja = nein ∧ ausstellenVorbehalten ja ja offen = offen ∧ ausstellenVorbehalten ja nein nein = nein ∧
-    ausstellenVorbehalten nein ja nein = nein := by decide
+    ausstellenVorbehalten ja ja nein ja ja = ja ∧ ausstellenVorbehalten ja ja ja ja ja = nein ∧ ausstellenVorbehalten ja ja offen ja ja = offen ∧
+    ausstellenVorbehalten ja nein nein ja ja = nein ∧ ausstellenVorbehalten nein ja nein ja ja = nein ∧ ausstellenVorbehalten ja ja nein nein ja = nein ∧
+    ausstellenVorbehalten ja ja nein ja nein = nein := by decide
 
 /-- Wo die Eigentumsübertragung geschehen ist. -/
 inductive Ort where
@@ -207,22 +227,24 @@ theorem urhg_zubehoer_beispiele : zubehoerAusgenommen ja ja = ja ∧ zubehoerAus
 
 /-! ## § 16a: Vermieten und Verleihen -/
 
-/-- Art der Überlassung auf Zeit (§ 16a Abs 3). -/
+/-- Art der Überlassung (§ 16a Abs 3). -/
 inductive Ueberlassung where
   | vermieten
   | verleihen
-  /-- Weder noch, etwa die private Leihe an Freunde. -/
-  | keines
+  /-- Befristet, ohne Erwerbszweck und ohne öffentliche Einrichtung: private Leihe. -/
+  | privateLeihe
+  /-- Nicht zeitlich begrenzt (etwa Verkauf oder Schenkung). -/
+  | dauerhaft
   deriving DecidableEq, Repr
 
 /-- § 16a Abs 3: Vermieten dient Erwerbszwecken, Verleihen nicht und geschieht durch eine der Öffentlichkeit zugängliche Einrichtung; beides zeitlich begrenzt.
     @key 10001848/p16a/abs3 -/
 def ueberlassungsart (zeitlichBegrenzt erwerbszwecke oeffentlicheEinrichtung : Bool) : Ueberlassung :=
-  if !zeitlichBegrenzt then .keines else if erwerbszwecke then .vermieten else if oeffentlicheEinrichtung then .verleihen else .keines
+  if !zeitlichBegrenzt then .dauerhaft else if erwerbszwecke then .vermieten else if oeffentlicheEinrichtung then .verleihen else .privateLeihe
 
 theorem urhg_ueberlassungsart_beispiele :
     ueberlassungsart true true true = .vermieten ∧ ueberlassungsart true true false = .vermieten ∧ ueberlassungsart true false true = .verleihen ∧
-    ueberlassungsart true false false = .keines ∧ ueberlassungsart false true true = .keines := by decide
+    ueberlassungsart true false false = .privateLeihe ∧ ueberlassungsart false true true = .dauerhaft := by decide
 
 /-- Wozu oder was überlassen wird (§ 16a Abs 4). -/
 inductive Ausnahme where
@@ -233,7 +255,7 @@ inductive Ausnahme where
   | angewandteKunst
   deriving DecidableEq, Repr
 
-/-- Was § 16a für die Weitergabe eines erschöpften Werkstücks ergibt. -/
+/-- Was § 16a für die Weitergabe eines Werkstücks ergibt. -/
 inductive Weitergabe where
   /-- Die Erschöpfung gilt: ohne Erlaubnis und ohne Vergütung nach diesen Bestimmungen. -/
   | durchErschoepfungFrei
@@ -241,6 +263,8 @@ inductive Weitergabe where
   | freiGegenVerguetung
   /-- Die Erschöpfung hilft nicht. -/
   | erschoepfungHilftNicht
+  /-- Private Leihe: kein Verbreiten (4 Ob 61/16y), das Verbreitungsrecht ist nicht berührt. -/
+  | keinVerbreiten
   | offen
   deriving DecidableEq, Repr
 
@@ -250,22 +274,27 @@ inductive Weitergabe where
     @key 10001848/p16a/abs4/z1
     @key 10001848/p16a/abs4/z2 -/
 def weitergabe (a : Ueberlassung) (x : Ausnahme) (erschoepfungDesStuecks : Wertung) : Weitergabe :=
-  match erschoepfungDesStuecks with
-  | .nein => .erschoepfungHilftNicht
-  | e =>
-    match a, x with
-    | .vermieten, .keine => .erschoepfungHilftNicht
-    | .verleihen, .keine => if e = ja then .freiGegenVerguetung else .offen
-    | _, _ => if e = ja then .durchErschoepfungFrei else .offen
+  match a with
+  | .privateLeihe => .keinVerbreiten
+  | _ =>
+    match erschoepfungDesStuecks with
+    | .nein => .erschoepfungHilftNicht
+    | e =>
+      match a, x with
+      | .vermieten, .keine => .erschoepfungHilftNicht
+      | .verleihen, .keine => if e = ja then .freiGegenVerguetung else .offen
+      | _, _ => if e = ja then .durchErschoepfungFrei else .offen
 
 theorem urhg_vermieten_nicht_erschoepft (e : Wertung) : weitergabe .vermieten .keine e = .erschoepfungHilftNicht := by
   cases e <;> rfl
 
+theorem urhg_private_leihe_kein_verbreiten (x : Ausnahme) (e : Wertung) : weitergabe .privateLeihe x e = .keinVerbreiten := rfl
+
 theorem urhg_weitergabe_beispiele :
-    weitergabe .verleihen .keine ja = .freiGegenVerguetung ∧ weitergabe .keines .keine ja = .durchErschoepfungFrei ∧
+    weitergabe .verleihen .keine ja = .freiGegenVerguetung ∧ weitergabe .dauerhaft .keine ja = .durchErschoepfungFrei ∧
     weitergabe .vermieten .sendungOderVortrag ja = .durchErschoepfungFrei ∧ weitergabe .verleihen .angewandteKunst ja = .durchErschoepfungFrei ∧
-    weitergabe .verleihen .keine offen = .offen ∧ weitergabe .keines .keine offen = .offen ∧ weitergabe .verleihen .keine nein = .erschoepfungHilftNicht ∧
-    weitergabe .keines .keine nein = .erschoepfungHilftNicht := by decide
+    weitergabe .verleihen .keine offen = .offen ∧ weitergabe .dauerhaft .keine offen = .offen ∧ weitergabe .verleihen .keine nein = .erschoepfungHilftNicht ∧
+    weitergabe .dauerhaft .keine nein = .erschoepfungHilftNicht ∧ weitergabe .vermieten .angewandteKunst nein = .erschoepfungHilftNicht := by decide
 
 /-- § 16a Abs 2 Satz 2: Wer kann den Verleihvergütungsanspruch geltend machen? -/
 inductive Geltendmacher where

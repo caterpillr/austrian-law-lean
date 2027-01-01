@@ -106,8 +106,8 @@ theorem grossvater_foto :
     Schutzdauer.geschuetzt 2026 1972 Schutzdauer.dauerLichtbild = false ∧
     Schutzdauer.endeNachTod 1990 = 2060 ∧
     Schutzdauer.geschuetzt 2026 1990 Schutzdauer.dauerWerk = true ∧
-    Werk.pruefe { gebiet := .bildendeKuenste, eigentuemlich := .ja } = .werk ∧
-    Werk.pruefe { gebiet := .bildendeKuenste, eigentuemlich := .nein } = .keinWerkNichtEigentuemlich := by
+    Werk.pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := .ja, eigentuemlich := .ja } = .werk ∧
+    Werk.pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := .ja, eigentuemlich := .nein } = .keinWerkNichtEigentuemlich := by
   decide
 
 /-- Teil 2: Das Zitat aus dem Wanderführer (veröffentlicht, Auseinandersetzung, Umfang gerechtfertigt)

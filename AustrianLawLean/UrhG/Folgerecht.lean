@@ -6,7 +6,12 @@ import AustrianLawLean.UrhG.Urheber
 /-!
 # Urheberrecht: Folgerechtsvergütung beim Weiterverkauf von Kunst (§ 16b UrhG)
 
-Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 16b (`NOR40115802`). In Kraft seit 14. Jänner 2010.
+Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 16b (`NOR40115802`, seit 14. Jänner 2010).
+
+Historisch: § 16b (`NOR40074742`), in Kraft vom 1. Jänner 2006 bis 13. Jänner 2010 (Mindestverkaufspreis 3.000 Euro, sonst wie heute); § 60 (`NOR40074748`) mit dem
+damaligen Abs 2.
+
+Ergänzend gelesen: Urheberrechtsgesetz-Novelle 2005 (BGBl. I Nr. 22/2006), Art I Z 7, Art III Abs 2 und Art IV Abs 1; Urheberrechtsgesetz-Novelle 2009 (BGBl. I Nr. 2/2010).
 
 Zitate:
 * **§ 16b Abs 1 UrhG:** „4% von den ersten 50.000 EUR, 3% von den weiteren 150.000 EUR, 1% von den weiteren 150.000 EUR, 0,5% von den weiteren 150.000 EUR, 0,25% von
@@ -24,20 +29,31 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 `ris.py judikatur "UrhG §16b" --gericht Justiz`: fünf Rechtssätze, vier davon zur Ausstellungsvergütung in der alten Fassung und einer (RS0118904) zur
-Aufhebung des damaligen § 16b durch die Novelle 2000. Zum heutigen Folgerecht ist unter der Norm nichts verzeichnet.
+Aufhebung des damaligen § 16b durch die Novelle 2000. Zum heutigen Folgerecht ist unter der Norm nichts verzeichnet; auch die Volltextsuche (Justiz) nach ‚Folgerecht
+Kunstwerk Weiterveräußerung‘ fand nichts.
+
+## Geltung
+
+* Das Folgerecht des § 16b gibt es für Weiterveräußerungen ab dem 1. Jänner 2006 (BGBl. I Nr. 22/2006, Art III Abs 1). Nach Art IV Abs 1 gilt es auch für früher
+  geschaffene Werke. Für frühere Weiterveräußerungen folgt aus § 16b kein Anspruch.
+* Vom 1. Jänner 2006 bis zum 31. Dezember 2011 endete das Folgerecht „mit dem Tod des Urhebers“, bei mehreren Urhebern mit dem Tod des letztlebenden
+  Miturhebers (§ 60 Abs 2; Außerkrafttreten zuerst mit 31. Dezember 2009, durch BGBl. I Nr. 2/2010 auf 31. Dezember 2011 verschoben). Eine Weiterveräußerung in
+  dieser Zeit nach dem Tod brachte den Erben nichts.
+* Mindestverkaufspreis: 3.000 Euro bis 13. Jänner 2010, seither 2.500 Euro.
 
 ## Annahmen
 
 * Beträge in Cent; die Vergütung wird in Zehntausendstel Cent gerechnet. Ob und wie auf volle Cent gerundet wird, sagt das Gesetz nicht: `verguetung` gibt dann
   die Spanne vom abgerundeten zum aufgerundeten Cent.
 * Der Verkaufspreis ist der ohne Steuern (Abs 1).
-* Für Verkäufe vor dem 14. Jänner 2010 ist die Antwort offen (Vorfassung nicht gelesen).
+* Das Werk ist eines, dessen Urheber oder Rechtsnachfolger in Österreich Schutz genießt; bei ausländischen Urhebern hängt er nach §§ 94 ff von Erscheinungsort,
+  Staatsvertrag oder Gegenseitigkeit ab (nicht gerechnet).
 * Abs 4: „vor weniger als drei Jahren“ gerechnet ab dem Tag des Erwerbs; am dritten Jahrestag sind es nicht mehr weniger als drei Jahre.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16b UrhG | `urhg_hoechstbetrag_ab_zwei_millionen`, `urhg_unter_2500_kein_anspruch`, `urhg_junger_erwerb_ausnahme`
+-- Modultabelle: § 16b UrhG, § 60 Abs 2 in der Fassung 2006 bis 2011 | `urhg_hoechstbetrag_ab_zwei_millionen`, `urhg_unter_2500_kein_anspruch`, `urhg_folgerecht_tod_vor_2012`, `urhg_auskunft_bei_anspruch`
 
 namespace AustrianLawLean.UrhG.Folgerecht
 
@@ -50,8 +66,14 @@ open AustrianLawLean.UrhG.Geldansprueche (Betrag)
 /-- Höchstbetrag in Zehntausendstel Cent (12.500 Euro). -/
 def hoechstbetrag : Nat := 12500 * 100 * 10000
 
-/-- § 16b Abs 2 Satz 1: Mindestverkaufspreis in Cent (2.500 Euro). -/
+/-- § 16b Abs 2 Satz 1: Mindestverkaufspreis in Cent (2.500 Euro), seit 14. Jänner 2010. -/
 def mindestpreisCent : Nat := 250000
+
+/-- Mindestverkaufspreis in Cent nach der Fassung 2006 bis 13. Jänner 2010 (3.000 Euro). -/
+def mindestpreisAltCent : Nat := 300000
+
+/-- Der am Verkaufstag geltende Mindestverkaufspreis. -/
+def mindestpreisAm (tag : Datum) : Nat := if tag.toTag < (Datum.mk 2010 1 14).toTag then mindestpreisAltCent else mindestpreisCent
 
 /-- § 16b Abs 1: die Staffel in Zehntausendstel Cent, gedeckelt. Stufen in Cent: 50.000, dann je 150.000 Euro weiter.
     @key 10001848/p16b/abs1 -/
@@ -72,11 +94,15 @@ theorem urhg_hoechstbetrag_ab_zwei_millionen :
 /-- Der Verkauf. `erwerbVomUrheber`: Tag, an dem der Verkäufer das Werk vom Urheber erworben hat (`none`: nicht vom Urheber erworben). -/
 structure Verkauf where
   preisCent : Nat
+  /-- § 16b Abs 1: Werk der bildenden Künste (nicht etwa ein Noten- oder Romanmanuskript). -/
+  werkDerBildendenKunst : Wertung
   /-- Original im Sinn des Abs 3 (`original`). -/
   original : Wertung
   /-- Weiterveräußerung nach der ersten Veräußerung durch den Urheber. -/
   nachErsterVeraeusserungDurchUrheber : Wertung
   schutzLaeuft : Wertung
+  /-- War am Verkaufstag der Urheber, bei mehreren der letztlebende Miturheber, schon gestorben? Wirkt nur bei Verkäufen von 2006 bis 2011. -/
+  letzterUrheberVerstorben : Wertung
   kunstmarktBeteiligt : Wertung
   tag : Datum
   erwerbVomUrheber : Option Datum
@@ -93,16 +119,21 @@ theorem urhg_junger_erwerb_ausnahme :
     ausnahmeJungerErwerb ⟨2027, 3, 1⟩ (some ⟨2024, 3, 1⟩) 500000 = false ∧ ausnahmeJungerErwerb ⟨2027, 2, 28⟩ (some ⟨2024, 3, 1⟩) 500000 = true ∧
     ausnahmeJungerErwerb ⟨2027, 3, 1⟩ none 500000 = false := by decide +kernel
 
-/-- § 16b Abs 1, 2 Satz 1 und 4: Besteht der Anspruch? Fehlt der Mindestpreis oder die Beteiligung des Kunstmarkts oder greift Abs 4, ist er ausgeschlossen.
+/-- § 16b Abs 1, 2 Satz 1 und 4, § 60 Abs 2 (Fassung 2006 bis 2011): Besteht der Anspruch? Vor 2006 folgt aus § 16b keiner. Fehlt der Mindestpreis oder die
+    Beteiligung des Kunstmarkts, greift Abs 4 oder war der (letzte) Urheber bei einem Verkauf bis 2011 schon gestorben, ist er ausgeschlossen.
     @key 10001848/p16b/abs2/satz1 -/
 def anspruch (v : Verkauf) : Anspruchsfolge :=
-  if v.tag.toTag < (Datum.mk 2010 1 14).toTag then .offen
-  else if v.preisCent < mindestpreisCent then .ausgeschlossen
+  if v.tag.toTag < (Datum.mk 2006 1 1).toTag then .nichtAusDieser
+  else if v.preisCent < mindestpreisAm v.tag then .ausgeschlossen
   else if ausnahmeJungerErwerb v.tag v.erwerbVomUrheber v.preisCent then .ausgeschlossen
   else
-    match v.kunstmarktBeteiligt with
-    | .nein => .ausgeschlossen
-    | m => folgtWenn (und v.original (und v.nachErsterVeraeusserungDurchUrheber (und v.schutzLaeuft m)))
+    let endetMitTod := decide (v.tag.toTag ≤ (Datum.mk 2011 12 31).toTag)
+    if endetMitTod && v.letzterUrheberVerstorben == .ja then .ausgeschlossen
+    else
+      match v.kunstmarktBeteiligt with
+      | .nein => .ausgeschlossen
+      | m => folgtWenn (und v.werkDerBildendenKunst (und v.original (und v.nachErsterVeraeusserungDurchUrheber (und v.schutzLaeuft
+          (und m (if endetMitTod then nicht v.letzterUrheberVerstorben else ja))))))
 
 /-- Die Vergütung in Cent. -/
 def verguetung (v : Verkauf) : Betrag :=
@@ -115,7 +146,7 @@ def verguetung (v : Verkauf) : Betrag :=
 
 /-- Ein Bild, Verkauf in einer Galerie, Werk geschützt. -/
 def galerieverkauf (preisCent : Nat) : Verkauf :=
-  ⟨preisCent, ja, ja, ja, ja, ⟨2027, 2, 1⟩, none⟩
+  ⟨preisCent, ja, ja, ja, ja, nein, ja, ⟨2027, 2, 1⟩, none⟩
 
 theorem urhg_unter_2500_kein_anspruch :
     anspruch (galerieverkauf 249999) = .ausgeschlossen ∧ anspruch (galerieverkauf 250000) = .besteht ∧ verguetung (galerieverkauf 249999) = .nichtAusDieser := by
@@ -131,7 +162,20 @@ theorem urhg_folgerecht_verguetung_beispiele :
     anspruch { galerieverkauf 300000 with schutzLaeuft := nein } = .nichtAusDieser ∧
     verguetung { galerieverkauf 300000 with original := offen } = .offen ∧
     anspruch { galerieverkauf 300000 with erwerbVomUrheber := some ⟨2026, 1, 1⟩ } = .ausgeschlossen ∧
-    anspruch { galerieverkauf 300000 with tag := ⟨2010, 1, 13⟩ } = .offen ∧ anspruch { galerieverkauf 300000 with tag := ⟨2010, 1, 14⟩ } = .besteht := by
+    anspruch { galerieverkauf 300000 with werkDerBildendenKunst := nein } = .nichtAusDieser ∧
+    anspruch { galerieverkauf 300000 with werkDerBildendenKunst := offen } = .offen := by
+  decide +kernel
+
+/-- Vorfassung und Tod: Grenzen am 31. Dezember 2005, 13. und 14. Jänner 2010, 31. Dezember 2011. -/
+theorem urhg_folgerecht_tod_vor_2012 :
+    anspruch { galerieverkauf 300000 with tag := ⟨2005, 12, 31⟩ } = .nichtAusDieser ∧ anspruch { galerieverkauf 300000 with tag := ⟨2006, 1, 1⟩ } = .besteht ∧
+    anspruch { galerieverkauf 299999 with tag := ⟨2006, 1, 1⟩ } = .ausgeschlossen ∧ anspruch { galerieverkauf 299999 with tag := ⟨2010, 1, 13⟩ } = .ausgeschlossen ∧
+    anspruch { galerieverkauf 250000 with tag := ⟨2010, 1, 14⟩ } = .besteht ∧ anspruch { galerieverkauf 250000 with tag := ⟨2010, 1, 13⟩ } = .ausgeschlossen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2006, 1, 1⟩ } = .ausgeschlossen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2011, 12, 31⟩ } = .ausgeschlossen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2012, 1, 1⟩ } = .besteht ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := offen, tag := ⟨2011, 12, 31⟩ } = .offen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := offen, tag := ⟨2012, 1, 1⟩ } = .besteht := by
   decide +kernel
 
 /-- § 16b Abs 3: Als Original gilt das selbst geschaffene Werkstück (Z 1), das Stück einer begrenzten, autorisierten Auflage (Z 2) oder ein sonst als Original
@@ -146,11 +190,19 @@ def original (selbstGeschaffen begrenzteAutorisierteAuflage sonstAlsOriginalAnge
 theorem urhg_original_beispiele :
     original ja nein nein = ja ∧ original nein ja nein = ja ∧ original nein nein ja = ja ∧ original nein nein nein = nein ∧ original nein offen nein = offen := by decide
 
-/-- § 16b Abs 2 Satz 1 zweiter Halbsatz: Der beteiligte Vertreter des Kunstmarkts haftet als Bürge und Zahler, soweit er nicht selbst zahlungspflichtig ist.
+/-- § 16b Abs 2 Satz 1 zweiter Halbsatz: Der beteiligte Vertreter des Kunstmarkts haftet als Bürge und Zahler, soweit er nicht selbst zahlungspflichtig ist. Ohne
+    Anspruch (`anspruch`) keine Haftung.
     @key 10001848/p16b/abs2/satz1 -/
-def haftetAlsBuerge (vertreterBeteiligt selbstZahlungspflichtig : Wertung) : Wertung := und vertreterBeteiligt (nicht selbstZahlungspflichtig)
+def haftetAlsBuerge (a : Anspruchsfolge) (vertreterBeteiligt selbstZahlungspflichtig : Wertung) : Wertung :=
+  match a with
+  | .besteht => und vertreterBeteiligt (nicht selbstZahlungspflichtig)
+  | .offen => und offen (und vertreterBeteiligt (nicht selbstZahlungspflichtig))
+  | .ausgeschlossen | .nichtAusDieser => nein
 
-theorem urhg_buergschaft_beispiele : haftetAlsBuerge ja nein = ja ∧ haftetAlsBuerge ja ja = nein ∧ haftetAlsBuerge nein nein = nein := by decide
+theorem urhg_buergschaft_beispiele :
+    haftetAlsBuerge .besteht ja nein = ja ∧ haftetAlsBuerge .besteht ja ja = nein ∧ haftetAlsBuerge .besteht nein nein = nein ∧
+    haftetAlsBuerge .offen ja nein = offen ∧ haftetAlsBuerge .offen ja ja = nein ∧ haftetAlsBuerge .ausgeschlossen ja nein = nein ∧
+    haftetAlsBuerge .nichtAusDieser ja nein = nein := by decide
 
 /-- § 16b Abs 2 Satz 2: Kann auf den Anspruch verzichtet werden? Für den Verzicht im Nachhinein sagt die Norm nichts.
     @key 10001848/p16b/abs2/satz2 -/
@@ -158,11 +210,18 @@ def verzichtWirksam (imVoraus : Bool) : Wertung := if imVoraus then nein else of
 
 theorem urhg_kein_verzicht_im_voraus : verzichtWirksam true = nein ∧ verzichtWirksam false = offen := by decide
 
+/-- Ein Übergang von Todes wegen (§ 23 Abs 1). -/
+inductive Todesfall where
+  | erbfolge
+  /-- Sondernachfolger in Erfüllung einer auf den Todesfall getroffenen Anordnung. -/
+  | sondernachfolgeVonTodesWegen
+  deriving DecidableEq, Repr
+
 /-- Wie der Anspruch weitergehen soll. -/
 inductive Weitergabe where
   | geltendmachungDurchVerwertungsgesellschaft
   | veraeusserung
-  | todesfall (u : Urheber.Uebergang)
+  | todesfall (t : Todesfall)
   deriving DecidableEq, Repr
 
 /-- § 16b Abs 2 Satz 3 und 4: Über Verwertungsgesellschaften geltend zu machen; im Übrigen unveräußerlich; § 23 Abs 1 (Vererbung) sinngemäß.
@@ -171,17 +230,26 @@ inductive Weitergabe where
 def uebertragbar : Weitergabe → Wertung
   | .geltendmachungDurchVerwertungsgesellschaft => ja
   | .veraeusserung => nein
-  | .todesfall .erbfolge => ja
-  | .todesfall .sondernachfolgeVonTodesWegen => ja
-  | .todesfall _ => nein
+  | .todesfall _ => ja
 
 theorem urhg_uebertragbar_beispiele :
     uebertragbar .geltendmachungDurchVerwertungsgesellschaft = ja ∧ uebertragbar .veraeusserung = nein ∧ uebertragbar (.todesfall .erbfolge) = ja ∧
-    uebertragbar (.todesfall .sondernachfolgeVonTodesWegen) = ja ∧ uebertragbar (.todesfall .unterLebenden) = nein := by decide
+    uebertragbar (.todesfall .sondernachfolgeVonTodesWegen) = ja := by decide
 
-/-- Wer den Anspruch hat, ist auch zur Auskunft nach § 87b Abs 4 berechtigt (`AustrianLawLean.UrhG.Auskunft.folgerechtAuskunft`), wenn ein Vertreter des Kunstmarkts
-    beteiligt war und rechtzeitig verlangt wird. -/
-theorem urhg_auskunft_bei_anspruch :
-    anspruch (galerieverkauf 300000) = .besteht ∧ Auskunft.folgerechtAuskunft ja ja ja = .besteht := by decide +kernel
+/-- § 87b Abs 4: Berechtigt ist, wem der Folgerechtsanspruch zusteht. -/
+def auskunftBerechtigt : Anspruchsfolge → Wertung
+  | .besteht => ja
+  | .ausgeschlossen | .nichtAusDieser => nein
+  | .offen => offen
+
+/-- Besteht der Anspruch, ist ein Vertreter des Kunstmarkts beteiligt und wird rechtzeitig verlangt, besteht auch die Auskunft nach § 87b Abs 4. -/
+theorem urhg_auskunft_bei_anspruch (v : Verkauf) (h : anspruch v = .besteht) (hm : v.kunstmarktBeteiligt = ja) :
+    Auskunft.folgerechtAuskunft v.kunstmarktBeteiligt (auskunftBerechtigt (anspruch v)) ja = .besteht := by
+  rw [h, hm]; rfl
+
+theorem urhg_auskunft_ohne_anspruch_beispiel :
+    Auskunft.folgerechtAuskunft ja (auskunftBerechtigt (anspruch (galerieverkauf 249999))) ja = .nichtAusDieser ∧
+    anspruch (galerieverkauf 300000) = .besteht ∧ auskunftBerechtigt .offen = offen ∧ auskunftBerechtigt .ausgeschlossen = nein ∧ auskunftBerechtigt .nichtAusDieser = nein := by
+  decide +kernel
 
 end AustrianLawLean.UrhG.Folgerecht

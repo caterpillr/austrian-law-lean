@@ -42,9 +42,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* Die Beteiligungsanteile der Miturheber und Vereinbarungen zwischen ihnen (RS0076425); Gesellschaft bürgerlichen Rechts bei Werkverbindungen (RS0131703).
-* @nicht-modelliert 10001848/p13/t1/satz2: Klagerecht des Herausgebers oder Verlegers im eigenen Namen; die Person bestimmt `verwaltungsvollmacht` (Satz 1), der
-  Klagsanspruch selbst richtet sich nach §§ 81 ff.
+* Die Beteiligungsanteile der Miturheber und Vereinbarungen zwischen ihnen (RS0076425).
+* Inhalt und Vertretung der Gesellschaft bürgerlichen Rechts bei Werkverbindungen (RS0131703; 4 Ob 64/17s Punkt 1.4).
 
 ## Annahmen
 
@@ -66,14 +65,66 @@ open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn ausgeschlosse
     @key 10001848/p11/abs1 -/
 def miturheber (bewusstZusammengeschaffen untrennbareEinheit : Wertung) : Wertung := und bewusstZusammengeschaffen untrennbareEinheit
 
-/-- § 11 Abs 3: Die bloße Verbindung von Werken verschiedener Art begründet keine Miturheberschaft; sonst gilt Abs 1.
+/-- Ergebnis des Zusammenwirkens mehrerer. -/
+inductive Zusammenwirken where
+  /-- Das Urheberrecht steht allen gemeinschaftlich zu (§ 11 Abs 1). -/
+  | miturheberschaft
+  /-- Selbständige Werke sind nur verbunden: jeder ist Urheber seines Teils (Teilurheberschaft, 4 Ob 64/17s Punkt 1.4). -/
+  | teilurheberschaft
+  /-- Weder das eine noch das andere nach § 11. -/
+  | weder
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 1 und 3: Bilden die Beiträge eine untrennbare Einheit und wurde bewusst zusammengearbeitet, besteht Miturheberschaft, auch wenn die Beiträge
+    verschiedener Art sind (die Verbindung „an sich“ begründet sie nicht, schließt sie aber nicht aus). Sind selbständige Werke nur verbunden, entsteht keine
+    Miturheberschaft.
     @key 10001848/p11/abs3 -/
-def miturheberBeiWerken (verbindungVerschiedenerArt : Bool) (bewusstZusammengeschaffen untrennbareEinheit : Wertung) : Wertung :=
-  if verbindungVerschiedenerArt then nein else miturheber bewusstZusammengeschaffen untrennbareEinheit
+def zusammenwirken (bewusstZusammengeschaffen untrennbareEinheit werkeVerbunden : Wertung) : Zusammenwirken :=
+  match untrennbareEinheit with
+  | .ja =>
+    match bewusstZusammengeschaffen with
+    | .ja => .miturheberschaft
+    | .nein => .weder
+    | .offen => .offen
+  | .nein =>
+    match werkeVerbunden with
+    | .ja => .teilurheberschaft
+    | .nein => .weder
+    | .offen => .offen
+  | .offen => .offen
 
 theorem urhg_miturheber_beispiele :
     miturheber ja ja = ja ∧ miturheber nein ja = nein ∧ miturheber ja nein = nein ∧ miturheber ja offen = offen ∧
-    miturheberBeiWerken true ja ja = nein ∧ miturheberBeiWerken false ja ja = ja ∧ miturheberBeiWerken false ja nein = nein := by decide
+    zusammenwirken ja ja ja = .miturheberschaft ∧ zusammenwirken nein ja ja = .weder ∧ zusammenwirken offen ja ja = .offen ∧
+    zusammenwirken ja nein ja = .teilurheberschaft ∧ zusammenwirken nein nein ja = .teilurheberschaft ∧ zusammenwirken ja nein nein = .weder ∧
+    zusammenwirken ja nein offen = .offen ∧ zusammenwirken ja offen ja = .offen := by decide
+
+/-- Wozu die Erlaubnis gesucht wird. -/
+inductive Gegenstand where
+  /-- Das verbundene oder gemeinsame Ganze (etwa Text und Musik eines Liedes). -/
+  | ganzes
+  /-- Nur der eigene Beitrag. -/
+  | eigenerTeil
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 2 Satz 2 und Abs 3: Braucht ein Beteiligter zum Verwerten die Erlaubnis der anderen? Bei Miturheberschaft immer. Bei bloß verbundenen Werken für das
+    Ganze ja (der fremde Teil ist ein fremdes Werk); für den eigenen Teil nur, wenn etwas anderes vereinbart ist (`vereinbarungDagegen`). Was die
+    Gesellschaft bürgerlichen Rechts der Beteiligten (4 Ob 64/17s Punkt 1.4) dazu verlangt, ist nicht gerechnet und steckt in `vereinbarungDagegen`.
+    Bei `weder` und `offen` sagt die Regel nichts. -/
+def erlaubnisDerAnderenNoetig (z : Zusammenwirken) (g : Gegenstand) (vereinbarungDagegen : Wertung) : Wertung :=
+  match z, g with
+  | .miturheberschaft, _ => ja
+  | .teilurheberschaft, .ganzes => ja
+  | .teilurheberschaft, .eigenerTeil => vereinbarungDagegen
+  | _, _ => offen
+
+theorem urhg_verbundene_werke_beispiele (v : Wertung) :
+    erlaubnisDerAnderenNoetig (zusammenwirken ja nein ja) .ganzes v = ja ∧
+    erlaubnisDerAnderenNoetig (zusammenwirken ja nein ja) .eigenerTeil v = v ∧
+    erlaubnisDerAnderenNoetig (zusammenwirken ja ja ja) .eigenerTeil v = ja ∧
+    erlaubnisDerAnderenNoetig .weder .ganzes v = offen ∧ erlaubnisDerAnderenNoetig .offen .ganzes v = offen := by
+  cases v <;> decide
 
 /-- Was ein Miturheber tun will. -/
 inductive Handlung where
@@ -105,7 +156,7 @@ theorem urhg_klage_einwilligung_beispiele :
     klageAufEinwilligung ja ja nein ja = .nichtAusDieser ∧ klageAufEinwilligung ja ja ja nein = .nichtAusDieser ∧ klageAufEinwilligung ja ja ja offen = .offen := by decide
 
 /-- § 11 Abs 2 Satz 4: Sind die Gerichte für den ersten Wiener Gemeindebezirk zuständig? Nur, wenn der Beklagte im Inland keinen allgemeinen Gerichtsstand hat;
-    sonst gilt die allgemeine Regel.
+    sonst gilt die allgemeine Regel. `nein` heißt nur: nicht nach dieser Regel.
     @key 10001848/p11/abs2/satz4 -/
 def gerichteInnereStadt (inlaendischerAllgemeinerGerichtsstand : Wertung) : Wertung := nicht inlaendischerAllgemeinerGerichtsstand
 
@@ -134,6 +185,19 @@ def verwaltungsvollmacht (erschienen urheberNachP12Bezeichnet herausgeberAngegeb
 theorem urhg_verwaltung_beispiele :
     verwaltungsvollmacht ja nein ja = .herausgeber ∧ verwaltungsvollmacht ja nein nein = .verleger ∧ verwaltungsvollmacht ja ja ja = .keinerNachDieserNorm ∧
     verwaltungsvollmacht nein nein ja = .keinerNachDieserNorm ∧ verwaltungsvollmacht ja offen ja = .offen ∧ verwaltungsvollmacht ja nein offen = .offen := by decide
+
+/-- § 13 Satz 2: Wer Bevollmächtigter nach Satz 1 ist, darf Verletzungen im eigenen Namen gerichtlich verfolgen. `keinerNachDieserNorm`: aus § 13 folgt kein
+    Klagerecht.
+    @key 10001848/p13/t1/satz2 -/
+def klageImEigenenNamen : Bevollmaechtigter → Anspruchsfolge
+  | .herausgeber => .besteht
+  | .verleger => .besteht
+  | .keinerNachDieserNorm => .nichtAusDieser
+  | .offen => .offen
+
+theorem urhg_klage_eigener_name_beispiele :
+    klageImEigenenNamen .herausgeber = .besteht ∧ klageImEigenenNamen .verleger = .besteht ∧ klageImEigenenNamen .keinerNachDieserNorm = .nichtAusDieser ∧
+    klageImEigenenNamen .offen = .offen := by decide
 
 /-- Was der Urheber vom Besitzer eines Werkstücks will. -/
 inductive Besitzerpflicht where

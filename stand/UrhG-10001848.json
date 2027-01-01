@@ -104,7 +104,11 @@
       "dateien": [
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/UrhG/Folgerecht.lean",
         "AustrianLawLean/UrhG/Schutzdauer.lean"
+      ],
+      "historisch": [
+        "NOR40074748"
       ]
     },
     {
@@ -1560,6 +1564,9 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UrhG/Folgerecht.lean"
+      ],
+      "historisch": [
+        "NOR40074742"
       ]
     }
   ],

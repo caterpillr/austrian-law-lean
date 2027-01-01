@@ -47,8 +47,9 @@ die übrigen als Rechtssatz.
 ## Wortlautfragen
 
 **§ 9 Abs 2, „innerhalb eines Zeitraumes von 30 Tagen“:**
-* Der Zeitraum kann die beiden Tage mitzählen (Abstand höchstens 29 Tage) oder als Abstand von höchstens 30 Tagen gelesen werden; Rechtsprechung ist keine
-  verzeichnet. `zaehltNachAbs2` bejaht bis 29 Tage Abstand, ist bei genau 30 Tagen offen und verneint ab 31.
+* Art 3 Abs 4 der Berner Übereinkunft (Pariser Fassung, BGBl. Nr. 319/1982, im RIS gelesen) sagt für die gleichzeitige Veröffentlichung ‚innerhalb von dreißig Tagen
+  seit der ersten Veröffentlichung‘: Ein Abstand von genau 30 Tagen liegt darin. `zaehltNachAbs2` liest § 9 Abs 2 ebenso (Lesart; Rechtsprechung ist keine
+  verzeichnet) und bejaht bis 30 Tage Abstand, verneint ab 31.
 
 ## Annahmen
 
@@ -58,6 +59,8 @@ die übrigen als Rechtssatz.
 
 * Wann ein Beitrag Teil eines Sammelwerks ist; welche Rechte an Beiträgen bestehen (§ 38 ff, anderes Paket). Zu Landkarten: Ob ein nicht zur Verbreitung bestimmtes
   Kartenwerk ein amtliches Werk nach Abs 1 ist, hängt vom amtlichen Gebrauch ab (`freiesWerk`).
+* § 6 zweiter Halbsatz: Die Rechte an den aufgenommenen Beiträgen bleiben neben dem Recht am Sammelwerk bestehen; daraus folgt keine eigene Rechtsfolge. Wer nur
+  einen Beitrag übernimmt, braucht nicht schon deshalb die Erlaubnis des Sammelwerksherstellers (RS0076563: dessen Eigentümlichkeit liegt in Auswahl und Anordnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -83,20 +86,22 @@ inductive Einordnung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 5: `benutztWerk`, `selbstaendigNeu` (Abs 2), `eigentuemlicheBearbeitung` (Abs 1).
+/-- § 5: `benutztWerk`, `selbstaendigNeu` (Abs 2), `eigentuemlicheBearbeitung` (Abs 1). Ist offen, ob ein Werk benutzt wurde, kommt auch „keine Benutzung“ in
+    Betracht: `offen`.
     @key 10001848/p5/abs1
     @key 10001848/p5/abs2 -/
 def einordnen (benutztWerk selbstaendigNeu eigentuemlicheBearbeitung : Wertung) : Einordnung :=
   match benutztWerk, selbstaendigNeu, eigentuemlicheBearbeitung with
   | .nein, _, _ => .keineBenutzung
-  | _, .ja, _ => .selbstaendigesWerk
+  | .offen, _, _ => .offen
+  | .ja, .ja, _ => .selbstaendigesWerk
   | .ja, .nein, .ja => .bearbeitungGeschuetzt
   | .ja, .nein, .nein => .bearbeitungOhneEigenschutz
   | _, _, _ => .offen
 
 theorem urhg_einordnen_beispiele :
     einordnen ja nein ja = .bearbeitungGeschuetzt ∧ einordnen ja nein nein = .bearbeitungOhneEigenschutz ∧ einordnen ja ja nein = .selbstaendigesWerk ∧
-    einordnen offen ja offen = .selbstaendigesWerk ∧ einordnen nein ja ja = .keineBenutzung ∧ einordnen ja offen ja = .offen ∧
+    einordnen offen ja offen = .offen ∧ einordnen nein ja ja = .keineBenutzung ∧ einordnen ja offen ja = .offen ∧
     einordnen ja nein offen = .offen ∧ einordnen offen nein ja = .offen := by decide
 
 /-- § 6: Sammelwerk ist eine Sammlung von Beiträgen, die durch die Zusammenstellung ein einheitliches Ganzes und eine eigentümliche Schöpfung ist.
@@ -104,13 +109,8 @@ theorem urhg_einordnen_beispiele :
 def sammelwerk (einheitlichesGanzes eigentuemlicheZusammenstellung : Wertung) : Wertung :=
   und einheitlichesGanzes eigentuemlicheZusammenstellung
 
-/-- § 6 zweiter Halbsatz: Berührt die Nutzung der Sammlung ein Urheberrecht (am Sammelwerk oder an einem aufgenommenen Beitrag)? `nein` heißt nur: nicht nach § 6.
-    @key 10001848/p6/t1 -/
-def beruehrtUrheberrecht (sammelwerkGeschuetzt beitragGeschuetzt : Wertung) : Wertung := oder sammelwerkGeschuetzt beitragGeschuetzt
-
 theorem urhg_sammelwerk_beispiele :
-    sammelwerk ja ja = ja ∧ sammelwerk ja nein = nein ∧ sammelwerk nein ja = nein ∧ sammelwerk offen ja = offen ∧
-    beruehrtUrheberrecht nein ja = ja ∧ beruehrtUrheberrecht ja nein = ja ∧ beruehrtUrheberrecht nein nein = nein ∧ beruehrtUrheberrecht nein offen = offen := by decide
+    sammelwerk ja ja = ja ∧ sammelwerk ja nein = nein ∧ sammelwerk nein ja = nein ∧ sammelwerk offen ja = offen := by decide
 
 /-- Was vorliegt, wenn nach § 7 gefragt wird. -/
 inductive Amtsgegenstand where
@@ -169,11 +169,11 @@ theorem urhg_veroeffentlicht_beispiele :
     @key 10001848/p9/abs2 -/
 def zaehltNachAbs2 (inland ausland : Datum) : Wertung :=
   let abstand := (inland.toTag - ausland.toTag) + (ausland.toTag - inland.toTag)
-  if abstand ≤ 29 then ja else if abstand = 30 then offen else nein
+  if abstand ≤ 30 then ja else nein
 
 theorem urhg_dreissig_tage :
-    zaehltNachAbs2 ⟨2027, 1, 30⟩ ⟨2027, 1, 1⟩ = ja ∧ zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 1, 30⟩ = ja ∧ zaehltNachAbs2 ⟨2027, 1, 31⟩ ⟨2027, 1, 1⟩ = offen ∧
-    zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ = offen ∧ zaehltNachAbs2 ⟨2027, 2, 1⟩ ⟨2027, 1, 1⟩ = nein ∧ zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = nein ∧
+    zaehltNachAbs2 ⟨2027, 1, 30⟩ ⟨2027, 1, 1⟩ = ja ∧ zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 1, 30⟩ = ja ∧ zaehltNachAbs2 ⟨2027, 1, 31⟩ ⟨2027, 1, 1⟩ = ja ∧
+    zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ = ja ∧ zaehltNachAbs2 ⟨2027, 2, 1⟩ ⟨2027, 1, 1⟩ = nein ∧ zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = nein ∧
     zaehltNachAbs2 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = ja := by decide +kernel
 
 end AustrianLawLean.UrhG.FreieWerke

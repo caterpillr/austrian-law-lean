@@ -25,7 +25,7 @@ Zitate:
 * **§ 17b Abs 1 Satz 2 UrhG:** „Die Rundfunksendung über Satellit findet daher vorbehaltlich des Abs. 2 nur in dem Staat statt, in dem diese Eingabe vorgenommen
   wird.“
 
-Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die RIS-Konsolidierung zeigt § 17 Abs 2 ohne Absatzgliederung im Text des Abs 1; der Schlüssel dafür ist `abs1/satz2`.
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die RIS-Konsolidierung zeigt § 17 Abs 2 im Text des Abs 1, obwohl BGBl. Nr. 321/1980 ihn als eigenen Absatz neu fasste (`site/ris-abweichungen/`); der Schlüssel dafür ist `abs1/satz2`.
 
 ## Rechtsprechung
 
@@ -66,17 +66,21 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ja nein offen)
 open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge ausgeschlossenWenn)
 
-/-- § 17 Abs 1: Fällt das Senden durch Rundfunk oder auf ähnliche Art unter das Senderecht?
+/-- § 17 Abs 1: Fällt die Nutzung unter das Senderecht? `gesendet`: Das Werk wird durch Rundfunk oder auf ähnliche Art gesendet.
     @key 10001848/p17/abs1/satz1 -/
-def sendungVorbehalten (geschuetzt schutzLaeuft : Wertung) : Wertung := und geschuetzt schutzLaeuft
+def sendungVorbehalten (geschuetzt schutzLaeuft gesendet : Wertung) : Wertung := und geschuetzt (und schutzLaeuft gesendet)
 
-/-- § 17 Abs 2: Wahrnehmbarmachen über Leitungen für die Öffentlichkeit im Inland steht einer Rundfunksendung gleich (Stelle im In- oder Ausland).
+/-- § 17 Abs 2: Wahrnehmbarmachen für die Öffentlichkeit im Inland, ähnlich wie durch Rundfunk, aber über Leitungen, steht einer Rundfunksendung gleich (Stelle im
+    In- oder Ausland). Der Abruf zu Zeiten der eigenen Wahl ist nicht ähnlich wie Rundfunk; er fällt unter § 18a.
     @key 10001848/p17/abs1/satz2 -/
-def leitungssendungGleichgestellt (ueberLeitungen oeffentlichkeitImInland : Wertung) : Wertung := und ueberLeitungen oeffentlichkeitImInland
+def leitungssendungGleichgestellt (ueberLeitungen aehnlichWieRundfunk oeffentlichkeitImInland : Wertung) : Wertung :=
+  und ueberLeitungen (und aehnlichWieRundfunk oeffentlichkeitImInland)
 
 theorem urhg_senderecht_beispiele :
-    sendungVorbehalten ja ja = ja ∧ sendungVorbehalten ja nein = nein ∧ sendungVorbehalten nein ja = nein ∧ sendungVorbehalten offen ja = offen ∧
-    leitungssendungGleichgestellt ja ja = ja ∧ leitungssendungGleichgestellt ja nein = nein ∧ leitungssendungGleichgestellt nein ja = nein := by decide
+    sendungVorbehalten ja ja ja = ja ∧ sendungVorbehalten ja nein ja = nein ∧ sendungVorbehalten nein ja ja = nein ∧ sendungVorbehalten offen ja ja = offen ∧
+    sendungVorbehalten ja ja nein = nein ∧
+    leitungssendungGleichgestellt ja ja ja = ja ∧ leitungssendungGleichgestellt ja ja nein = nein ∧ leitungssendungGleichgestellt nein ja ja = nein ∧
+    leitungssendungGleichgestellt ja nein ja = nein := by decide
 
 /-- Über welche Anlage übermittelt wird (für die Zeit vor 2022). -/
 inductive Anlage where

@@ -37,28 +37,33 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 `ris.py judikatur "UrhG §1" --gericht Justiz` (100 Rechtssätze, die ersten zehn geladen; ebenso §§ 2 bis 4, 10, 12):
-* **RS0076367:** »Auf dem Gebiet der bildenden Kunst muss die schöpferische Gestaltung begrifflich mit
-  einem gewissen Maß an Originalität verbunden sein; hier ist eine entsprechende Werkhöhe
-  erforderlich, also eine Gestalt gewordene Idee, die den Stempel der persönlichen Eigenart ihres
-  Schöpfers trägt oder sich zumindest durch eine persönliche Note von anderen Erzeugnissen ähnlicher
-  Art abhebt.« Das Modell hat dafür den Parameter `eigentuemlich`; die Schwelle selbst legt es nicht
-  fest.
+* **RS0115496** (4 Ob 140/01v): »Für die Beurteilung, ob eine eigentümliche geistige Schöpfung vorliegt, ist nach ständiger Rechtsprechung allein die individuelle Eigenart maßgebend. Eine Leistung ist individuell eigenartig, wenn sie sich vom Alltäglichen, Landläufigen, üblicherweise Hervorgebrachten abhebt.« Das ist der Maßstab für die Wertung `eigentuemlich`; die
+  Schwelle selbst legt das Modul nicht fest.
+* **RS0076367:** »Auf dem Gebiet der bildenden Kunst muss die schöpferische Gestaltung begrifflich mit einem gewissen Maß an Originalität verbunden sein; hier ist eine entsprechende Werkhöhe erforderlich, also eine Gestalt gewordene Idee, die den Stempel der persönlichen Eigenart ihres Schöpfers trägt oder sich zumindest durch eine persönliche Note von anderen Erzeugnissen ähnlicher Art abhebt.« (siehe Spannungen).
 * **RS0076587:** Die konkrete Ausgestaltung eines menschlichen Erzeugnisses, aus der sich erst sein
   Werkcharakter ergibt, hat als Tatfrage zu behaupten und zu beweisen (bescheinigen), wer für ein
   bestimmtes Erzeugnis urheberrechtlichen Schutz in Anspruch nimmt. (Anwendung im Modell: Wer Schutz
   beansprucht, muss die Eigentümlichkeit belegen.)
-* **RS0115496:** Für die eigentümliche Schöpfung ist nach ständiger Rechtsprechung allein die individuelle Eigenart maßgebend. **RS0115740:** Ein Foto ist ein
-  Lichtbildwerk, wenn es eigene geistige Schöpfung ist, ohne besonderes Maß an Originalität. Beides steuert die Wertung `eigentuemlich`, rechnet sie aber nicht.
+* **RS0115740** (4 Ob 179/01d): Ein Foto ist ein Lichtbildwerk, wenn es eigene geistige Schöpfung ist, ohne dass es eines besonderen Maßes an Originalität bedarf.
+* **4 Ob 105/11m**, Punkt 1 (Volltext): Nur ein Erzeugnis menschlichen Geistes kann geschützt sein; werden Werke ohne das Eingreifen eines gestaltenden Menschen nur vom Computer geschaffen, liegt kein urheberrechtlich schützbares Werk vor. Dient die Maschine dem Menschen als Werkzeug, schließt das ein Werk nicht aus. `pruefe` rechnet das mit der Eingabe `gestaltenderMensch`; wie viel Gestalten genügt, bleibt Wertung.
 * **RS0076658** (4 Ob 127/91 u. a.): »Da § 1 Abs 1 UrhG eine "eigentümliche geistige Schöpfung" voraussetzt und juristische Personen keine das Urheberrecht begründende geistige Tätigkeit entfalten können, kommt als Urheber immer nur eine physische Person in Betracht;«
-  `kannOriginaerUrheberSein` übernimmt das. Dass auch eine Maschine nicht Urheber ist, folgt aus „nur eine physische Person“; wer bei Einsatz von KI Urheber ist
-  und ob das Erzeugnis überhaupt ein Werk ist, ist nicht entschieden (keine Entscheidung gelesen).
+  `kannOriginaerUrheberSein` übernimmt das. Dass auch eine Maschine nicht Urheberin ist, folgt aus „nur eine physische Person“.
 * **RS0076747** (4 Ob 92/94): Die Vermutung des § 12 setzt ein Werk voraus und gilt nur für die Urheberschaft, nicht für die Schutzfähigkeit (Annahme in `vermutung`).
 * **RS0129243** (Sportübertragung als Filmwerk) und **RS0119149** (Computerspiel als Filmwerk) stützen `filmwerk`, ohne dort eine Schwelle festzulegen.
 
+## Spannungen
+
+### Werkhöhe bei Werken der bildenden Künste
+**Art:** Unionsrecht.
+**Wortlaut:** § 1 Abs 1 verlangt eine eigentümliche geistige Schöpfung, ohne eine Stufe je Werkart.
+**Rechtsprechung:** RS0076367 verlangt für die bildenden Künste eine Werkhöhe. Der EuGH C-683/17 (Cofemel, Tenor) steht einer nationalen Vorschrift entgegen, nach der
+Modelle (dort Bekleidung) geschützt sind, weil sie über den Gebrauchszweck hinaus einen ästhetisch markanten Effekt hervorrufen.
+**Modell:** `eigentuemlich` ist eine Eingabe; ob RS0076367 neben dem Unionsbegriff ein zusätzliches Erfordernis bedeutet, entscheidet es nicht.
+
 ## Befunde
 
-* **Eigentümlichkeit entscheidet (`werk_gdw`):** Ein Erzeugnis ist genau dann ein Werk, wenn es auf einem der vier Gebiete liegt und die eigentümliche
-  geistige Schöpfung bejaht wird. Ist sie offen, ist auch das Ergebnis offen.
+* **Eigentümlichkeit und Mensch entscheiden (`werk_gdw`):** Ein Erzeugnis ist genau dann ein Werk, wenn es auf einem der vier Gebiete liegt, ein Mensch
+  gestaltet hat und die eigentümliche geistige Schöpfung bejaht wird. Ist eines davon offen und keines verneint, ist auch das Ergebnis offen.
 * **Nicht „kein Schutz“, sondern „kein Werkschutz“ (`Werkschutz`):** Ein Foto ohne Eigentümlichkeit ist
   kein Werk, aber meist ein Lichtbild nach § 74 UrhG; das Modell trennt die Ergebnisse
   `keinWerkNichtEigentuemlich` und `keinWerkAnderesGebiet`.
@@ -68,14 +73,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * Wann ein Erzeugnis eigentümlich ist (Wertung), Computerprogramme und Datenbankwerke (§§ 40a ff, anderes Paket), Werke zweiter Hand (§ 5, Modul
-  `AustrianLawLean.UrhG.FreieWerke`). Wer bei Einsatz von Software „schafft“ (§ 10 Abs 1), regelt der Wortlaut nicht.
+  `AustrianLawLean.UrhG.FreieWerke`). Wie viel eigenes Gestalten beim Einsatz von Software oder KI genügt (Wertung).
 * @nicht-modelliert 10001848/p2/t1/satz1: Einleitungssatz zur Aufzählung; die Nummern stehen in `istLiteraturwerk` und `darstellungswerk`.
 * @nicht-modelliert 10001848/p1/abs2: Schutz „als Ganzes und in seinen Teilen“; ob ein Teil selbst eigentümlich ist, ist die Wertung zum Teil (RS0076512).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1–4, 10, 12 UrhG, OGH RS0076367, RS0076587, RS0076658 | `werk_gdw`, `nicht_eigentuemlich_kein_werk`, `urhg_maschine_und_firma_nicht_urheber`, `vermutung_widerlegbar`
+-- Modultabelle: §§ 1–4, 10, 12 UrhG, OGH RS0115496, RS0076587, RS0076658, 4 Ob 105/11m, EuGH C-683/17 | `werk_gdw`, `nicht_eigentuemlich_kein_werk`, `urhg_maschine_und_firma_nicht_urheber`, `vermutung_widerlegbar`
 
 namespace AustrianLawLean.UrhG.Werk
 
@@ -91,10 +96,11 @@ inductive Gebiet where
   | anderes
   deriving DecidableEq, Repr
 
-/-- Ein menschliches Erzeugnis. `eigentuemlich` ist der unbestimmte Rechtsbegriff „eigentümliche
-    geistige Schöpfung“ (§ 1 Abs 1). -/
+/-- Ein Erzeugnis. `gestaltenderMensch`: Hat ein Mensch gestaltend eingegriffen (4 Ob 105/11m Punkt 1; eine Maschine als Werkzeug schadet nicht)? `eigentuemlich`
+    ist der unbestimmte Rechtsbegriff „eigentümliche geistige Schöpfung“ (§ 1 Abs 1). -/
 structure Erzeugnis where
   gebiet : Gebiet
+  gestaltenderMensch : Wertung
   eigentuemlich : Wertung
   deriving DecidableEq, Repr
 
@@ -105,9 +111,11 @@ inductive Werkschutz where
   | werk
   /-- Auf einem Gebiet des § 1 Abs 1, aber nicht eigentümlich. -/
   | keinWerkNichtEigentuemlich
+  /-- Ohne gestaltenden Menschen geschaffen (4 Ob 105/11m Punkt 1). -/
+  | keinWerkOhneGestaltendenMenschen
   /-- Kein Gebiet des § 1 Abs 1. -/
   | keinWerkAnderesGebiet
-  /-- Die Eigentümlichkeit ist nicht entschieden. -/
+  /-- Das menschliche Gestalten oder die Eigentümlichkeit ist nicht entschieden. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -117,10 +125,11 @@ def pruefe (e : Erzeugnis) : Werkschutz :=
   match e.gebiet with
   | .anderes => .keinWerkAnderesGebiet
   | _ =>
-    match e.eigentuemlich with
-    | .ja => .werk
-    | .nein => .keinWerkNichtEigentuemlich
-    | .offen => .offen
+    match e.gestaltenderMensch, e.eigentuemlich with
+    | .nein, _ => .keinWerkOhneGestaltendenMenschen
+    | _, .nein => .keinWerkNichtEigentuemlich
+    | .ja, .ja => .werk
+    | _, _ => .offen
 
 /-- Ist es ein Werk nach § 1 Abs 1? -/
 def istWerk (e : Erzeugnis) : Wertung :=
@@ -129,29 +138,36 @@ def istWerk (e : Erzeugnis) : Wertung :=
   | .offen => offen
   | _ => nein
 
-/-- Ein Werk ist es genau dann, wenn ein Gebiet des § 1 Abs 1 vorliegt und die Eigentümlichkeit
-    bejaht wird. -/
+/-- Ein Werk ist es genau dann, wenn ein Gebiet des § 1 Abs 1 vorliegt, ein Mensch gestaltet hat und die Eigentümlichkeit bejaht wird. -/
 theorem werk_gdw (e : Erzeugnis) :
-    pruefe e = .werk ↔ e.gebiet ≠ .anderes ∧ e.eigentuemlich = ja := by
+    pruefe e = .werk ↔ e.gebiet ≠ .anderes ∧ e.gestaltenderMensch = ja ∧ e.eigentuemlich = ja := by
   cases e with
-  | mk g b => cases g <;> cases b <;> simp [pruefe]
+  | mk g m b => cases g <;> cases m <;> cases b <;> simp [pruefe]
 
 /-- Ohne Eigentümlichkeit nie ein Werk, gleich auf welchem Gebiet. -/
-theorem nicht_eigentuemlich_kein_werk (g : Gebiet) :
-    istWerk { gebiet := g, eigentuemlich := nein } = nein := by
-  cases g <;> rfl
+theorem nicht_eigentuemlich_kein_werk (g : Gebiet) (m : Wertung) :
+    istWerk { gebiet := g, gestaltenderMensch := m, eigentuemlich := nein } = nein := by
+  cases g <;> cases m <;> rfl
+
+/-- 4 Ob 105/11m Punkt 1: Ohne gestaltenden Menschen nie ein Werk, gleich auf welchem Gebiet und wie eigenartig das Erzeugnis wirkt. -/
+theorem urhg_ohne_menschen_kein_werk (g : Gebiet) (b : Wertung) :
+    istWerk { gebiet := g, gestaltenderMensch := nein, eigentuemlich := b } = nein := by
+  cases g <;> cases b <;> rfl
 
 /-- Nicht-Leerheit: jeder Ausgang kommt vor. Ein Roman (Literatur, eigentümlich) ist ein Werk; ein
     Foto einer Speisekarte ohne Eigentümlichkeit auf dem Gebiet der bildenden Künste nicht; ein
     Algorithmus als bloße Idee liegt auf keinem Gebiet. -/
 theorem urhg_werk_beispiele :
-    pruefe { gebiet := .literatur, eigentuemlich := ja } = .werk ∧
-    pruefe { gebiet := .bildendeKuenste, eigentuemlich := nein } = .keinWerkNichtEigentuemlich ∧
-    pruefe { gebiet := .anderes, eigentuemlich := ja } = .keinWerkAnderesGebiet ∧
-    pruefe { gebiet := .tonkunst, eigentuemlich := offen } = .offen ∧
-    istWerk { gebiet := .filmkunst, eigentuemlich := ja } = ja ∧
-    istWerk { gebiet := .literatur, eigentuemlich := offen } = offen ∧
-    istWerk { gebiet := .anderes, eigentuemlich := offen } = nein := by
+    pruefe { gebiet := .literatur, gestaltenderMensch := ja, eigentuemlich := ja } = .werk ∧
+    pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := ja, eigentuemlich := nein } = .keinWerkNichtEigentuemlich ∧
+    pruefe { gebiet := .anderes, gestaltenderMensch := ja, eigentuemlich := ja } = .keinWerkAnderesGebiet ∧
+    pruefe { gebiet := .literatur, gestaltenderMensch := nein, eigentuemlich := ja } = .keinWerkOhneGestaltendenMenschen ∧
+    pruefe { gebiet := .literatur, gestaltenderMensch := offen, eigentuemlich := nein } = .keinWerkNichtEigentuemlich ∧
+    pruefe { gebiet := .literatur, gestaltenderMensch := offen, eigentuemlich := ja } = .offen ∧
+    pruefe { gebiet := .tonkunst, gestaltenderMensch := ja, eigentuemlich := offen } = .offen ∧
+    istWerk { gebiet := .filmkunst, gestaltenderMensch := ja, eigentuemlich := ja } = ja ∧
+    istWerk { gebiet := .literatur, gestaltenderMensch := ja, eigentuemlich := offen } = offen ∧
+    istWerk { gebiet := .anderes, gestaltenderMensch := ja, eigentuemlich := offen } = nein := by
   decide
 
 /-- Werkarten der §§ 2 bis 4 UrhG. -/
@@ -191,18 +207,19 @@ def istLiteraturwerk : Werkart → Bool
   | .sprachwerk | .buehnenwerk | .wissenschaftlicheDarstellung => true
   | _ => false
 
-/-- § 2 Z 3: Eine wissenschaftliche oder belehrende bildliche Darstellung ist Literaturwerk, soweit sie nicht zu den Werken der bildenden Künste zählt.
+/-- § 2 Z 3 mit § 1 Abs 1: Eine wissenschaftliche oder belehrende bildliche Darstellung ist Literaturwerk, wenn sie ein Werk ist (`werk`: § 1 Abs 1, `istWerk`) und
+    nicht zu den Werken der bildenden Künste zählt.
     @key 10001848/p2/z3 -/
-def darstellungswerk (wissenschaftlichOderBelehrendBildlich bildendeKunst : Wertung) : Wertung :=
-  und wissenschaftlichOderBelehrendBildlich (nicht bildendeKunst)
+def darstellungswerk (wissenschaftlichOderBelehrendBildlich bildendeKunst werk : Wertung) : Wertung :=
+  und wissenschaftlichOderBelehrendBildlich (und (nicht bildendeKunst) werk)
 
-/-- § 3 Abs 2: Lichtbildwerke sind durch Photographie oder ein ähnliches Verfahren hergestellte Werke (`werk`: Eigentümlichkeit, § 1).
+/-- § 3 Abs 2: Lichtbildwerke sind durch Photographie oder ein ähnliches Verfahren hergestellte Werke (`werk`: § 1 Abs 1, `istWerk`).
     @key 10001848/p3/abs2 -/
 def istLichtbildwerk (photographischesVerfahren werk : Wertung) : Wertung := und photographischesVerfahren werk
 
-/-- § 4: Filmwerke sind Laufbildwerke, die Vorgänge für das Gesicht (und Gehör) darstellen, ohne Rücksicht auf das Verfahren; `eigentuemlich`: § 1 Abs 1.
+/-- § 4: Filmwerke sind Laufbildwerke, die Vorgänge für das Gesicht (und Gehör) darstellen, ohne Rücksicht auf das Verfahren; `werk`: § 1 Abs 1 (`istWerk`).
     @key 10001848/p4/t1 -/
-def istFilmwerk (bewegteBildfolge eigentuemlich : Wertung) : Wertung := und bewegteBildfolge eigentuemlich
+def istFilmwerk (bewegteBildfolge werk : Wertung) : Wertung := und bewegteBildfolge werk
 
 /-- Wer als Schöpfer in Betracht kommt. -/
 inductive Schoepfer where
@@ -229,7 +246,8 @@ theorem urhg_werkart_beispiele :
     gebietVon .angewandteKunst = .bildendeKuenste ∧ gebietVon .bildendesWerk = .bildendeKuenste ∧ gebietVon .filmwerk = .filmkunst ∧
     istLiteraturwerk .sprachwerk = true ∧ istLiteraturwerk .buehnenwerk = true ∧ istLiteraturwerk .wissenschaftlicheDarstellung = true ∧
     istLiteraturwerk .tonwerk = false ∧ istLiteraturwerk .filmwerk = false ∧
-    darstellungswerk ja nein = ja ∧ darstellungswerk ja ja = nein ∧ darstellungswerk nein nein = nein ∧ darstellungswerk ja offen = offen ∧
+    darstellungswerk ja nein ja = ja ∧ darstellungswerk ja ja ja = nein ∧ darstellungswerk nein nein ja = nein ∧ darstellungswerk ja offen ja = offen ∧ darstellungswerk ja nein nein = nein ∧
+    darstellungswerk ja nein offen = offen ∧
     istLichtbildwerk ja ja = ja ∧ istLichtbildwerk ja nein = nein ∧ istLichtbildwerk nein ja = nein ∧
     istFilmwerk ja ja = ja ∧ istFilmwerk ja offen = offen ∧ istFilmwerk nein ja = nein := by decide
 

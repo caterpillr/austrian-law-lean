@@ -29,14 +29,21 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 `ris.py judikatur "UrhG §18" --gericht Justiz` (38 Rechtssätze, zehn geladen), § 18a (7), §§ 18b, 18c (keine). 4 Ob 105/11m und 4 Ob 61/16y im Volltext
-gelesen, die übrigen als Rechtssatz.
+gelesen, OLG Wien 5 R 50/26y (16. Juni 2026) in den tragenden Absätzen; die übrigen als Rechtssatz. Dazu die Urteile des EuGH C-466/12 (Svensson), C-160/15
+(GS Media), C-161/17 (Renckhoff, Tenor) und C-392/19 (VG Bild-Kunst).
 
 * **RS0077202** (4 Ob 315/71), **RS0077576** (4 Ob 390/78), **RS0077597** (4 Ob 326/79): Öffentlich ist eine Aufführung, die nicht von vornherein auf einen in sich
   geschlossenen Kreis abgestimmt ist; in Grenzfällen entscheiden Teilnehmerzahl, persönliche Beziehungen und Zweck, auch wirtschaftliche Ziele (Wertung
   `oeffentlich`).
 * **4 Ob 105/11m** (**RS0127295**): Wer auf rechtmäßig ins Internet gestellte Inhalte verlinkt, ohne technische Schutzmaßnahmen gegen unkontrollierten öffentlichen
-  Zugang zu umgehen, greift nicht in § 18a ein. Für rechtswidrig eingestellte Inhalte, umgangene Sperren, Einbetten und Framing sagt diese Entscheidung nichts;
-  Rechtsprechung des EuGH dazu ist nicht gelesen.
+  Zugang zu umgehen, greift nicht in § 18a ein.
+* **EuGH C-466/12** (Svensson): Links auf frei zugängliche Werke sind keine öffentliche Wiedergabe; erlaubt ein Link, Beschränkungen zu umgehen, ist es eine.
+* **EuGH C-392/19** (VG Bild-Kunst): Einbetten mit Framing-Technik von Werken, die mit Erlaubnis frei zugänglich sind, ist eine öffentliche Wiedergabe, wenn es
+  Schutzmaßnahmen gegen Framing umgeht; ohne solche Maßnahmen erreicht es kein neues Publikum.
+* **EuGH C-160/15** (GS Media): Bei Werken, die ohne Erlaubnis frei zugänglich sind, kommt es darauf an, ob die Person wusste oder wissen musste, dass die
+  Veröffentlichung unerlaubt ist; bei Gewinnabsicht wird das widerlegbar vermutet. OLG Wien 5 R 50/26y wendet das auf einen verlinkten und gerahmten Film an.
+* **EuGH C-161/17** (Renckhoff): Ein Foto, das mit Zustimmung ohne Sperre auf einer anderen Website steht, auf die eigene Website zu stellen, ist eine neue
+  öffentliche Wiedergabe.
 * **RS0121495** (4 Ob 178/06i): Wer unbefugt Werke in einen Internetauftritt zum Abruf eingliedert, verstößt gegen § 18a.
 * **4 Ob 61/16y**: Das Recht nach § 18a ist nicht auf Werkarten beschränkt.
 
@@ -62,7 +69,7 @@ dem 7. Juni 2023 anzuwenden (§ 116 Abs 15).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18–18c UrhG, OGH RS0127295, RS0077202 | `urhg_radio_im_lokal`, `urhg_link_auf_rechtmaessig_eingestelltes`, `urhg_enzyklopaedie_keine_plattform`
+-- Modultabelle: §§ 18–18c UrhG, OGH RS0127295, RS0077202, EuGH C-160/15, C-392/19 | `urhg_radio_im_lokal`, `urhg_link_auf_rechtmaessig_eingestelltes`, `urhg_enzyklopaedie_keine_plattform`
 
 namespace AustrianLawLean.UrhG.Wiedergabe
 
@@ -167,13 +174,26 @@ theorem urhg_zurverfuegungstellung_beispiele :
     zurverfuegungstellungVorbehalten ja ja ja ja = ja ∧ zurverfuegungstellungVorbehalten nein ja ja ja = nein ∧ zurverfuegungstellungVorbehalten ja nein ja ja = nein ∧
     zurverfuegungstellungVorbehalten ja ja nein ja = nein ∧ zurverfuegungstellungVorbehalten ja ja ja nein = nein ∧ zurverfuegungstellungVorbehalten ja ja ja offen = offen := by decide
 
-/-- RS0127295: Greift ein Link in das Recht nach § 18a ein? `nein` nur für rechtmäßig eingestellte Inhalte ohne Umgehung von Schutzmaßnahmen; sonst offen. -/
-def linkGreiftEin (rechtmaessigEingestellt schutzmassnahmenUmgangen : Wertung) : Wertung :=
-  if rechtmaessigEingestellt = ja ∧ schutzmassnahmenUmgangen = nein then nein else offen
+/-- RS0127295 mit EuGH C-466/12, C-160/15 und C-392/19: Greift ein Link oder ein Einbetten (Framing) in das Recht nach § 18a ein? `mitErlaubnisFreiZugaenglich`:
+    der verlinkte Inhalt steht mit Erlaubnis frei im Internet; `umgehtSchutzmassnahmen`: Umgehung einer Maßnahme gegen den Zugang oder gegen das Framing;
+    `kannteOderMussteKennen`: die Person wusste oder musste wissen, dass der Inhalt ohne Erlaubnis dort steht (erwiesen); `gewinnabsicht`, `vermutungWiderlegt`:
+    bei Gewinnabsicht wird die Kenntnis vermutet, bis die Vermutung widerlegt ist. -/
+def linkGreiftEin (mitErlaubnisFreiZugaenglich umgehtSchutzmassnahmen kannteOderMussteKennen gewinnabsicht vermutungWiderlegt : Wertung) : Wertung :=
+  oder umgehtSchutzmassnahmen (und (nicht mitErlaubnisFreiZugaenglich) (oder kannteOderMussteKennen (und gewinnabsicht (nicht vermutungWiderlegt))))
 
-theorem urhg_link_auf_rechtmaessig_eingestelltes : linkGreiftEin ja nein = nein := rfl
+/-- Link oder Framing ohne Umgehung auf mit Erlaubnis frei Zugängliches: kein Eingriff. -/
+theorem urhg_link_auf_rechtmaessig_eingestelltes (k g w : Wertung) : linkGreiftEin ja nein k g w = nein := by
+  cases k <;> cases g <;> cases w <;> rfl
 
-theorem urhg_link_beispiele : linkGreiftEin ja ja = offen ∧ linkGreiftEin nein nein = offen ∧ linkGreiftEin offen nein = offen ∧ linkGreiftEin ja offen = offen := by decide
+/-- Wer eine Sperre umgeht, greift ein, auch wenn der Inhalt mit Erlaubnis eingestellt ist. -/
+theorem urhg_link_mit_umgehung (m k g w : Wertung) : linkGreiftEin m ja k g w = ja := by
+  cases m <;> cases k <;> cases g <;> cases w <;> rfl
+
+theorem urhg_link_beispiele :
+    linkGreiftEin nein nein ja nein nein = ja ∧ linkGreiftEin nein nein nein nein nein = nein ∧ linkGreiftEin nein nein nein ja nein = ja ∧
+    linkGreiftEin nein nein nein ja ja = nein ∧ linkGreiftEin nein nein ja ja ja = ja ∧ linkGreiftEin nein nein offen nein nein = offen ∧
+    linkGreiftEin nein nein nein offen nein = offen ∧ linkGreiftEin offen nein ja nein nein = offen ∧ linkGreiftEin offen nein nein nein nein = nein ∧
+    linkGreiftEin ja offen nein nein nein = offen ∧ linkGreiftEin nein offen ja nein nein = ja := by decide
 
 /-! ## § 18b: Ergänzende Online-Dienste -/
 

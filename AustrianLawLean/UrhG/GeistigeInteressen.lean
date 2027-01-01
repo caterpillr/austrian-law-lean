@@ -25,8 +25,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 `ris.py judikatur "UrhG §19" --gericht Justiz` (3 Rechtssätze), § 20 (8), § 21 (19, zehn geladen); als Rechtssätze gelesen.
 
-* **RS0116163** (4 Ob 293/01v): »Das Recht auf Namensnennung ist verzichtbar.« Branchenübliches Verschweigen des Namens macht noch keinen Verzicht. **RS0116597**
-  (4 Ob 164/02z): Ob eine Vereinbarung über die Bezeichnung einseitig geändert werden kann, ist eine Interessenabwägung. **RS0126095**: keine förmliche Erklärung
+* **RS0116163** (4 Ob 293/01v, Volltext): »Das Recht auf Namensnennung ist verzichtbar.« Branchenübliches Verschweigen des Namens macht noch keinen Verzicht.
+* **RS0116597** (4 Ob 164/02z, Volltext): Ob und wie bezeichnet wird, kann vereinbart werden, auch als Verzicht. Ob der Urheber eine solche Vereinbarung
+  einseitig ändern kann, entscheidet eine Interessenabwägung; im Anlassfall durfte ein Komponist die Zustimmung zur Nennung widerrufen, weil er sich mit dem
+  Werk nicht mehr identifizieren konnte (Wertung `aenderungNachAbwaegung`).
+* **RS0126095**: keine förmliche Erklärung
   nötig, auch nach Veröffentlichung möglich, soweit nicht gegenüber Dritten wirksam verzichtet wurde.
 * **RS0077644** (4 Ob 101/93): Wer unbefugt benützt, darf gar nichts ändern, außer das Gesetz lässt es zu; Satz 2 gilt für ihn nicht.
 * **RS0126129** (4 Ob 49/10z): Der Umfang des Änderungsrechts folgt aus einer Interessenabwägung (Art und Intensität des Eingriffs, Gestaltungshöhe, Gebrauchszweck).
@@ -99,17 +102,18 @@ theorem urhg_verzicht_auf_urheberschaft_unwirksam : verzichtWirksam .anerkennung
 
 theorem urhg_verzicht_beispiele : verzichtWirksam .namensnennung = ja ∧ verzichtWirksam .aenderungsverbot = offen := by decide
 
-/-- § 20 Abs 1: Muss so bezeichnet werden, wie der Urheber bestimmt? Hat er verzichtet oder etwas anderes vereinbart, ist eine spätere Änderung eine Interessenabwägung
-    (RS0116597): offen.
+/-- § 20 Abs 1: Muss so bezeichnet werden, wie der Urheber bestimmt? `wirksamVerzichtet`: wirksamer Verzicht auf die Nennung (RS0116163). `vereinbartAnders`: eine
+    Vereinbarung über die Bezeichnung, auch über einen Verzicht; sie bindet, außer die Interessenabwägung lässt die einseitige Änderung zu
+    (`aenderungNachAbwaegung`, RS0116597).
     @key 10001848/p20/abs1 -/
-def bezeichnungVerlangbar (urheberBestimmtNennung verzichtetOderAndersVereinbart : Wertung) : Wertung :=
-  match verzichtetOderAndersVereinbart with
-  | .nein => urheberBestimmtNennung
-  | _ => offen
+def bezeichnungVerlangbar (urheberBestimmtNennung wirksamVerzichtet vereinbartAnders aenderungNachAbwaegung : Wertung) : Wertung :=
+  und urheberBestimmtNennung (oder (nicht (oder wirksamVerzichtet vereinbartAnders)) (und vereinbartAnders aenderungNachAbwaegung))
 
 theorem urhg_bezeichnung_beispiele :
-    bezeichnungVerlangbar ja nein = ja ∧ bezeichnungVerlangbar nein nein = nein ∧ bezeichnungVerlangbar offen nein = offen ∧ bezeichnungVerlangbar ja ja = offen ∧
-    bezeichnungVerlangbar ja offen = offen := by decide
+    bezeichnungVerlangbar ja nein nein nein = ja ∧ bezeichnungVerlangbar nein nein nein ja = nein ∧ bezeichnungVerlangbar offen nein nein ja = offen ∧
+    bezeichnungVerlangbar ja ja nein ja = nein ∧ bezeichnungVerlangbar ja nein ja nein = nein ∧ bezeichnungVerlangbar ja nein ja ja = ja ∧
+    bezeichnungVerlangbar ja ja ja ja = ja ∧ bezeichnungVerlangbar ja ja ja nein = nein ∧ bezeichnungVerlangbar ja nein ja offen = offen ∧
+    bezeichnungVerlangbar ja offen nein nein = offen ∧ bezeichnungVerlangbar ja nein offen nein = offen := by decide
 
 /-- § 20 Abs 2: Ist die Bezeichnung einer Bearbeitung verboten? `ausgeschlossen`: sie darf so nicht angebracht werden.
     @key 10001848/p20/abs2 -/

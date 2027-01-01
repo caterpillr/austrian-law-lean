@@ -18,39 +18,49 @@ open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge)
 /-! ## Werk und Urheber -/
 
 open UrhG.Werk in
-/-- **Frage:** Ist mein Text oder mein Logo in Österreich automatisch urheberrechtlich geschützt?
-    **Antwort:** Nur, wenn es eine eigentümliche geistige Schöpfung ist, also etwas Eigenes, das sich vom Alltäglichen abhebt (§ 1 Abs 1 UrhG). Ob Ihr Text oder Logo diese Eigenart hat, ist eine Frage des Einzelfalls. Ohne Werk kann trotzdem ein anderes Schutzrecht bestehen, etwa an einem Foto. -/
+/-- **Frage:** Muss ich meinen Text oder mein Logo in Österreich anmelden oder mit © versehen, damit er oder es geschützt ist?
+    **Antwort:** Nein. Urheber ist, wer das Werk geschaffen hat (§ 10 Abs 1 UrhG); eine Anmeldung oder einen Vermerk verlangt das Gesetz dafür nicht. Geschützt ist aber nur eine eigentümliche geistige Schöpfung, also etwas Eigenes, das sich vom Alltäglichen abhebt (§ 1 Abs 1 UrhG, RS0115496); ob Ihr Text oder Logo das ist, ist eine Frage des Einzelfalls. Bei Fotos braucht es dafür kein besonderes Maß an Originalität (RS0115740). -/
 theorem urhg_text_oder_logo :
-    pruefe { gebiet := .literatur, eigentuemlich := ja } = .werk ∧ pruefe { gebiet := .bildendeKuenste, eigentuemlich := offen } = .offen ∧
-    pruefe { gebiet := .bildendeKuenste, eigentuemlich := nein } = .keinWerkNichtEigentuemlich := by decide
+    pruefe { gebiet := .literatur, gestaltenderMensch := ja, eigentuemlich := ja } = .werk ∧
+    pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := ja, eigentuemlich := offen } = .offen ∧
+    pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := ja, eigentuemlich := nein } = .keinWerkNichtEigentuemlich := by decide
 
 open UrhG.Werk in
 /-- **Frage:** Ein Programm mit künstlicher Intelligenz hat für mich in Österreich ein Bild erzeugt. Ist die KI die Urheberin?
-    **Antwort:** Nein. Urheberin kann nach der Rechtsprechung nur eine physische Person sein (§ 10 Abs 1 UrhG, RS0076658). Ob Sie als Urheberin gelten und ob das Bild überhaupt ein geschütztes Werk ist, hängt davon ab, was Sie selbst schöpferisch beigetragen haben; dazu ist hier nichts entschieden. -/
+    **Antwort:** Nein. Urheberin kann nach der Rechtsprechung nur eine physische Person sein (§ 10 Abs 1 UrhG, RS0076658). Ist das Bild ohne Eingreifen eines gestaltenden Menschen entstanden, ist es nach dem Obersten Gerichtshof gar kein geschütztes Werk (4 Ob 105/11m). Haben Sie es selbst gestaltet und die KI nur als Werkzeug benützt, kann es ein Werk sein; wie viel eigenes Gestalten genügt, hängt vom Einzelfall ab. -/
 theorem urhg_ki_ist_nicht_urheber :
-    kannOriginaerUrheberSein .maschine = false ∧ kannOriginaerUrheberSein .mensch = true := by decide
+    kannOriginaerUrheberSein .maschine = false ∧ kannOriginaerUrheberSein .mensch = true ∧
+    pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := nein, eigentuemlich := ja } = .keinWerkOhneGestaltendenMenschen ∧
+    pruefe { gebiet := .bildendeKuenste, gestaltenderMensch := offen, eigentuemlich := ja } = .offen := by decide
 
 open UrhG.FreieWerke in
 /-- **Frage:** Darf ich Gesetze und Gerichtsurteile in Österreich kopieren und ins Internet stellen?
-    **Antwort:** Ja, an Gesetzen, Verordnungen, amtlichen Erlässen, Bekanntmachungen und Entscheidungen besteht kein urheberrechtlicher Schutz (§ 7 Abs 1 UrhG). Vorsicht bei Beiwerk wie Kommentaren oder Datenbanken: dafür können eigene Rechte bestehen. Landkarten des Bundesamts für Eich- und Vermessungswesen, die zur Verbreitung bestimmt sind, sind nicht frei. -/
+    **Antwort:** Ja, an Gesetzen, Verordnungen, amtlichen Erlässen, Bekanntmachungen und Entscheidungen besteht kein urheberrechtlicher Schutz (§ 7 Abs 1 UrhG). Vorsicht bei Beiwerk wie Kommentaren oder Datenbanken: dafür können eigene Rechte bestehen. Nennt eine Entscheidung Personen, kann außerdem der Datenschutz entgegenstehen. Landkarten des Bundesamts für Eich- und Vermessungswesen, die zur Verbreitung bestimmt sind, sind nicht frei. -/
 theorem urhg_gesetze_kopieren :
     freiesWerk .normOderEntscheidung = ja ∧ freiesWerk (.bevLandkarte ja ja ja) = nein := by decide
 
 open UrhG.Urheber in
 /-- **Frage:** Wir haben in Österreich zu zweit ein Lied geschrieben. Darf ich es allein veröffentlichen?
-    **Antwort:** Nein, wenn das Lied ein geschütztes Werk ist und Ihre Beiträge eine untrennbare Einheit bilden: Zur Verwertung braucht es das Einverständnis aller Miturheber (§ 11 Abs 2 UrhG). Verletzungen des Rechts dürfen Sie dagegen allein verfolgen. Verweigert die andere Person ohne ausreichenden Grund, können Sie auf Erteilung klagen. Sind Text und Musik nur verbunden und für sich verwertbar, ist das keine Miturheberschaft (§ 11 Abs 3 UrhG). -/
+    **Antwort:** Nein, das ganze Lied nicht ohne die andere Person, wenn Text und Musik geschützte Werke sind: Haben Sie den Text und die andere Person die Musik geschrieben, ist die Musik deren Werk (§ 11 Abs 3 UrhG, 4 Ob 64/17s). Ihren eigenen Teil dürfen Sie grundsätzlich allein veröffentlichen, soweit zwischen Ihnen nichts anderes gilt. Bilden Ihre Beiträge dagegen eine untrennbare Einheit, braucht jede Verwertung das Einverständnis aller Miturheber (§ 11 Abs 2 UrhG). Verweigert ein Miturheber ohne ausreichenden Grund, können Sie auf Erteilung klagen. -/
 theorem urhg_lied_zu_zweit :
-    darfMiturheber .verwerten ja nein = nein ∧ darfMiturheber .verletzungVerfolgen ja nein = ja ∧ klageAufEinwilligung ja ja ja ja = .besteht ∧
-    miturheberBeiWerken true ja ja = nein := by decide
+    erlaubnisDerAnderenNoetig (zusammenwirken ja nein ja) .ganzes nein = ja ∧
+    erlaubnisDerAnderenNoetig (zusammenwirken ja nein ja) .eigenerTeil nein = nein ∧
+    zusammenwirken ja ja ja = .miturheberschaft ∧ darfMiturheber .verwerten ja nein = nein ∧ klageAufEinwilligung ja ja ja ja = .besteht := by decide
+
+open UrhG.Urheber UrhG.Werk in
+/-- **Frage:** Jemand hat gegen Bezahlung oder als meine Arbeitnehmerin in Österreich ein Werk für mich geschaffen. Gehört das Urheberrecht mir?
+    **Antwort:** Nein. Urheber ist, wer das Werk geschaffen hat (§ 10 Abs 1 UrhG), und das Urheberrecht lässt sich unter Lebenden nicht übertragen (§ 23 Abs 3 UrhG). Ob Sie das Werk nutzen dürfen, ist eine eigene Frage der Vereinbarung. Für Computerprogramme im Dienstverhältnis gibt es eine eigene Regel zugunsten des Dienstgebers (§ 40b UrhG). -/
+theorem urhg_werk_fuer_mich :
+    kannOriginaerUrheberSein .juristischePerson = false ∧ kannOriginaerUrheberSein .mensch = true ∧ uebergang .unterLebenden = .keinUebergang := by decide
 
 /-! ## Persönlichkeitsrechte und Übertragung -/
 
 open UrhG.GeistigeInteressen in
 /-- **Frage:** Kann ich in Österreich darauf bestehen, dass mein Name bei meinem Foto steht?
-    **Antwort:** Ja, wenn Ihr Foto ein geschütztes Werk ist: Sie bestimmen, ob und mit welcher Bezeichnung das Werk versehen wird (§ 20 Abs 1 UrhG). Auf die Nennung können Sie aber verzichten, auch durch Vereinbarung, und danach kommt es auf eine Abwägung an (RS0116163, RS0116597). Auf das Recht, die Urheberschaft für sich zu beanspruchen, kann man nicht wirksam verzichten. Bei einem einfachen Lichtbild ohne Werkcharakter gelten eigene Regeln (§ 74 UrhG). -/
+    **Antwort:** Ja, wenn Ihr Foto ein geschütztes Werk ist und Sie weder wirksam verzichtet noch etwas anderes vereinbart haben (§ 20 Abs 1 UrhG). Auf die Nennung kann man verzichten, auch durch Vereinbarung (RS0116163). Ob Sie eine Vereinbarung einseitig ändern können, entscheidet eine Interessenabwägung (RS0116597). Bei einem einfachen Lichtbild ohne Werkcharakter gelten eigene Regeln (§ 74 UrhG). -/
 theorem urhg_name_beim_foto :
-    bezeichnungVerlangbar ja nein = ja ∧ bezeichnungVerlangbar ja ja = offen ∧ verzichtWirksam .anerkennungDerUrheberschaft = nein ∧
-    verzichtWirksam .namensnennung = ja := by decide
+    bezeichnungVerlangbar ja nein nein nein = ja ∧ bezeichnungVerlangbar ja ja nein nein = nein ∧ bezeichnungVerlangbar ja nein ja offen = offen ∧
+    verzichtWirksam .anerkennungDerUrheberschaft = nein ∧ verzichtWirksam .namensnennung = ja := by decide
 
 open UrhG.Urheber in
 /-- **Frage:** Kann ich mein Urheberrecht an einem Werk in Österreich verkaufen?
@@ -60,8 +70,9 @@ theorem urhg_urheberrecht_verkaufen :
 
 open UrhG.GeistigeInteressen in
 /-- **Frage:** Ich habe in Österreich ein Bild gekauft und will daran etwas verändern, bevor ich es im Lokal aufhänge. Darf ich das?
-    **Antwort:** Offen. Ist das Bild noch geschützt, gilt bei Urstücken der bildenden Kunst das Änderungsverbot auch ohne öffentliche Nutzung (§ 21 Abs 2 UrhG), und ändern darf man nur mit Einwilligung der Künstlerin, wenn das Gesetz es zulässt oder, als Nutzungsberechtigter, wenn es sich nach den Gebräuchen nicht untersagen lässt. Ob der Kauf allein dazu berechtigt, entscheidet der Einzelfall. -/
+    **Antwort:** Nein, grundsätzlich nicht, wenn das Bild ein noch geschütztes Urstück ist: Das Änderungsverbot gilt dann auch ohne öffentliche Nutzung, und der Kauf allein berechtigt nicht zu Änderungen (§ 21 Abs 1 und 2 UrhG). Anders ist es, wenn die Künstlerin einwilligt oder das Gesetz die Änderung zulässt. Ob die Kunst- oder Meinungsfreiheit eine Änderung deckt, ist eine Abwägung (RS0132625). -/
 theorem urhg_bild_veraendern :
-    aenderungsverbotGilt nein nein ja = ja ∧ aenderungZulaessig nein nein nein nein nein offen = nein ∧ aenderungZulaessig ja nein nein nein offen nein = offen := by decide
+    aenderungsverbotGilt nein nein ja = ja ∧ aenderungZulaessig nein nein nein nein nein nein = nein ∧ aenderungZulaessig nein nein ja nein nein nein = ja ∧
+    aenderungZulaessig nein ja nein nein nein nein = ja := by decide
 
 end AustrianLawLean.Fragen.UrheberrechtWerkUndUrheber
