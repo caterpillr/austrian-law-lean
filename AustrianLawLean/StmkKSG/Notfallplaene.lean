@@ -145,6 +145,9 @@ example : planRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ ⟨2029, 3, 15⟩ 
 
 example : planRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 1, 15⟩ ⟨2029, 6, 1⟩ = .nein := by decide +kernel
 
+-- Der letzte Tag wird zurückgerechnet.
+example : LandesNotfallplan.informationenLetzterTag ⟨2027, 5, 31⟩ = DatumZurueck.monateZurueck ⟨2027, 5, 31⟩ 3 := rfl
+
 example : informationenRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ = .ja := by decide +kernel
 
 example : informationenRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
