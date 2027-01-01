@@ -13,7 +13,8 @@ Gesamttext in der Fassung vom 2. Jänner 2027.
 
 Die Paragraphen, die dieses Modul nutzt, sind in der Fassung seit dem 16. Juli 2014 gelesen: § 10 (`LVB40007047`, Fassung LGBl. Nr.
 37/2014) und § 13 (`LVB40007049`, Fassung LGBl. Nr. 37/2014). Die frühere Fassung (2001 bis 15. Juli 2014) ist nicht gelesen. Für
-Daten vor dem 16. Juli 2014 gibt das Modell keine Antwort (`gelesenAb`): `none`, nie „kein Anspruch“.
+Daten vor dem 16. Juli 2014 gibt das Modell keine Antwort (`gelesenAb`): `none`, nie „kein Anspruch“. Die Bagatellgrenze rechnet mit
+den Beiträgen der TGF-VO, die seit 1. Jänner 2023 gelten (`TGFVO.geltungAb`); für Beitragsjahre davor antwortet sie ebenfalls nicht.
 
 Modelliert sind:
 
@@ -22,7 +23,8 @@ Modelliert sind:
 * § 13 Abs 1 (die sechs Voraussetzungen der Entschädigung, jede als Wertung);
 * § 13 Abs 4 lit a und b (75 v. H. des Tierwertes abzüglich Fleischwert, um 30 v. H. niedriger bei erhöhtem Risiko) und der
   Schlussteil „Bei Vorliegen der Voraussetzungen für die Gewährung von Entschädigungen aus Landes-, Bundes- oder EU-Mitteln
-  verringert sich insofern …“.
+  verringert sich insofern …“;
+* § 13 Abs 2 mit den Verordnungen nach TGF-VO § 5 und § 6 (Vorbehalt als Eingabe `verordnungGreift`).
 
 ## Nicht modelliert
 
@@ -36,15 +38,14 @@ Mit Begründung:
 @nicht-modelliert 20000544/p4: Zusammensetzung des Kuratoriums; Organisation.
 @nicht-modelliert 20000544/p5: Tiergesundheitsbeirat und seine Anhörungspflichten; Organisation.
 @nicht-modelliert 20000544/p6: Vorsitz und Vertretung nach außen; Organisation.
-@nicht-modelliert 20000544/p7: Geschäftsführung und Geschäftsordnung (TGF-VO §§ 7 bis 11); Organisation.
+@nicht-modelliert 20000544/p7: Geschäftsführung und Geschäftsordnung (TGF-VO §§ 7 bis 10); Organisation.
 @nicht-modelliert 20000544/p8: Aufsicht der Landesregierung über Gebarung, Fondsstrategie und Rechnungsabschluss; keine Rechtsfolge für Beitrag oder Entschädigung.
 @nicht-modelliert 20000544/p9: Mittel des Fonds und Zweckbindung der Beiträge (§ 9 Abs 3) sowie Zuweisung nicht verbrauchter Einnahmen (§ 9 Abs 4); keine Zahl und keine Frist.
 @nicht-modelliert 20000544/p10/abs1: Beitragspflicht der Tierhalter; die Beitragshöhe und die Zählung stehen in TGF-VO §§ 2 und 3 (`TGFVO.beitragFuer`).
 @nicht-modelliert 20000544/p10/abs2: Erhebung der Tierzahl durch die Landesregierung; Verfahren, Eingabe.
 @nicht-modelliert 20000544/p10/abs3: Verordnungsermächtigung für die Beitragshöhe; umgesetzt in TGF-VO § 3, nicht hier.
-@nicht-modelliert 20000544/p11: Vorschreibung der Beiträge, Bescheid, Rückstandsausweis und Aufrechnung (§ 1438 ABGB); Verfahrensrecht, eigene Fragen.
-@nicht-modelliert 20000544/p12: Übernahme der Kosten von Maßnahmen für die Gesundheit der Tiere; Ermessen („kann“), und der Ausschluss wegen Tierschutzstrafe (§ 12 Abs 2 letzter Satz) ist eine Tatsache, die hier nicht als Eingabe steht.
-@nicht-modelliert 20000544/p13/abs2: Verordnung über Ausschlüsse bei verweigerter Gesundheitsmaßnahme; die Verordnung ist nicht gelesen, daher gibt es dafür keine Eingabe.
+@nicht-modelliert 20000544/p11: Vorschreibung der Beiträge, Bescheid, Rückstandsausweis und Aufrechnung (§ 1438 ABGB); Verfahrensrecht. Die Zwei-Wochen-Frist mit der Anerkenntnisfiktion (§ 11 Abs 1 letzter Satz) ist eine Frist, die das Modell nicht rechnet: offen.
+@nicht-modelliert 20000544/p12: Übernahme der Kosten von Maßnahmen für die Gesundheit der Tiere; Ermessen („kann“). Der Ausschluss wegen einer Tierschutzstrafe (§ 12 Abs 2 letzter Satz) ist eine Tatsache, die das Modell nicht als Eingabe hat.
 @nicht-modelliert 20000544/p13/abs3: Verordnung über das Mindestalter und das Gewicht (TGF-VO § 4, `TGFVO.entschaedigungsAltGenug`).
 @nicht-modelliert 20000544/p13/abs5: Rechtsanspruch auf Entschädigungen im Ausmaß des Abs 4; eine Folgerung aus Abs 1 und 4, nicht eigene Rechtsfolge.
 @nicht-modelliert 20000544/p14: Antrag bei der Bezirkshauptmannschaft und Bescheid; Voraussetzung lit f des § 13 Abs 1 ist Eingabe.
@@ -57,28 +58,33 @@ Mit Begründung:
 
 ## Lesarten
 
-* **Fleischwert.** „abzüglich eines allfälligen Fleischwertes“: ohne Fleischwert ist er 0. Übersteigt er den Tierwert, sagt
-  der Text nichts: `none`.
-* **„soweit die vorhandenen Mittel des Tiergesundheitsfonds ausreichen“** (§ 13 Abs 4): Die Höhe wird nur berechnet, wenn die Mittel reichen (Eingabe).
-  Reichen sie nicht, ist die Höhe offen (`none`), nicht null.
-* **Schlussteil** (§ 13 Abs 4, „zu allen Punkten davor“): Liegen Voraussetzungen für Landes-, Bundes- oder EU-Mittel vor, ist die
+* **Klammerung (§ 13 Abs 4 lit a).** „in der Höhe von 75 v.H. des geschätzten Tierwertes abzüglich eines allfälligen Fleischwertes“
+  gelesen als 3/4 · Tierwert − Fleischwert: der Abzug trifft den Betrag nach dem Prozentsatz. Die Gegenlesart 3/4 · (Tierwert − Fleischwert)
+  ist nicht gewählt; bei 1 000 und 200 Euro ergäbe sie 600 statt 550 Euro.
+* **Fleischwert.** „abzüglich eines allfälligen Fleischwertes“: ohne Fleischwert ist er 0. Ist 3/4 des Tierwertes kleiner als der
+  Fleischwert, sagt der Text nichts: `none`.
+* **„soweit die vorhandenen Mittel des Tiergesundheitsfonds ausreichen“** (§ 13 Abs 4): Die Höhe wird nur berechnet, wenn die Mittel reichen
+  (Eingabe). Reichen sie nicht, ist die Höhe offen (`none`), nicht null.
+* **Schlussteil** (§ 13 Abs 4, ‚zu allen Punkten davor‘): Liegen Voraussetzungen für Landes-, Bundes- oder EU-Mittel vor, ist die
   Verringerung um einen Betrag, den das Modell nicht kennt. Dann `none`.
+* **Verordnungsvorbehalt** (§ 13 Abs 2): Nach TGF-VO § 5 und § 6 kann eine Entschädigung ausgeschlossen oder anders bemessen sein. Das Modell
+  nimmt das als Eingabe `verordnungGreift` auf; ist sie `true`, ist die Höhe `none`.
 * **Keine Rundung:** Der Text rundet nicht. Die Höhe ist ein exakter Bruch (`Rat`), nie eine gerundete Cent-Zahl.
+
 ## Rechtsprechung
 
 Keine. Die Suche im RIS nach „Tiergesundheitsfondsgesetz“ (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu diesem Gesetz (Abruf
-1. Jänner 2027). Die Sätze dieses Moduls stützen sich auf den Wortlaut und die Lesarten unten.
+1. Jänner 2027). Die Sätze dieses Moduls stützen sich auf den Wortlaut und die Lesarten oben.
 
 ## Befunde
 
 * **Bagatellgrenze (§ 10 Abs 4):** Die Pflicht entfällt bei einer Summe bis fünf Euro einschließlich; fünf Euro und ein Cent lösen sie aus.
   Die Summe ist Eingabe, weil die Zahl der beitragspflichtigen Tiere eines Halters nach § 2 TGF-VO erhoben wird.
-* **Die 30 v. H. (§ 13 Abs 4 lit b) als Lesart:** Gelesen als 30 v. H. der Entschädigung nach lit a (also 70 % davon, bei 75 % des
-  Tierwertes 52,5 % des Tierwertes abzüglich Fleischwert). Die Gegenlesart (30 Prozentpunkte weniger, 45 %) ist nicht gewählt.
-* **Schlussteil (§ 13 Abs 4):** Liegen Voraussetzungen für Landes-, Bundes- oder EU-Mittel vor, ist die Höhe nicht berechnet (`none`).
-  Die Verringerung ist ein Betrag, den das Modell nicht kennt.
+* **Die 30 v. H. (§ 13 Abs 4 lit b) als Lesart:** Gelesen als 30 v. H. der Entschädigung nach lit a, also 70 % davon. Die Gegenlesart
+  (30 Prozentpunkte weniger des Tierwertes) ist nicht gewählt.
 * **Die Voraussetzungen des § 13 Abs 1** sind Wertungen, weil etwa die Rechtswidrigkeit (lit d) und die Unverzüglichkeit (lit c) nach den
-  Umständen zu beurteilen sind; das Modell fasst sie nur zusammen (`voraussetzungenAbs1`), beurteilt sie nicht.
+  Umständen zu beurteilen sind; das Modell fasst sie nur zusammen (`voraussetzungenAbs1`), beurteilt sie nicht. „Notwendig“: Sie
+  sind Voraussetzungen, nicht hinreichend; Mindestalter, Gesundheitsprogramm und Mittel kommen hinzu.
 -/
 -- Modultabelle: Tiergesundheitsfondsgesetz § 10 Abs 4 (Bagatellgrenze), § 13 Abs 1 und 4 (Entschädigung) | `entfaelltBagatell`, `entschaedigung`
 
@@ -98,33 +104,36 @@ def beitragssummeCent (tiere : List (Tierart × Nat)) : Nat :=
 def bagatellgrenzeCent : Nat := 500
 
 /-- @key 20000544/p10/abs4
-§ 10 Abs 4: Entfällt die Beitragspflicht im Beitragsjahr? `true` heißt: die Summe überschreitet fünf Euro nicht, die
-Beitragspflicht entfällt. `false` heißt: die Summe ist größer als fünf Euro, die Pflicht bleibt. Vor `gelesenAb` gibt es keine
-Antwort (`none`). -/
+§ 10 Abs 4: Entfällt die Beitragspflicht im Beitragsjahr? `some true` heißt: die Summe überschreitet fünf Euro nicht, die
+Beitragspflicht entfällt. `some false` heißt: die Summe ist größer als fünf Euro, die Pflicht bleibt. Vor `gelesenAb` und vor dem
+Geltungsbeginn der TGF-VO (`geltungAb`) gibt es keine Antwort (`none`). -/
 def entfaelltBagatell (beitragsjahr : Datum) (summeCent : Nat) : Option Bool :=
-  if Datum.le gelesenAb beitragsjahr then some (decide (summeCent ≤ bagatellgrenzeCent)) else none
+  if Datum.le gelesenAb beitragsjahr && Datum.le geltungAb beitragsjahr then some (decide (summeCent ≤ bagatellgrenzeCent)) else none
 
 /-- @key 20000544/p13/abs1
 § 13 Abs 1 lit a bis f: Eine Entschädigung setzt alle sechs Voraussetzungen voraus: a) Verlust aufgrund einer Tierkrankheit oder einer
-behördlichen Maßnahme; b) zuletzt Haltung in einem Vorarlberger landwirtschaftlichen Betrieb; c) unverzügliche Meldung an den
-Amtstierarzt; d) kein rechtswidriges Verhalten des Tierhalters (Glaubhaftmachung auf Verlangen); e) Gesundheitserhebung nicht verweigert;
-f) Antrag (§ 14). Jede ist eine Wertung: `ja` nur, wenn sie feststeht; `offen` bleibt offen. Die Verknüpfung ist „und“: eine `nein`
-macht alles `nein`, sonst ist es `offen`, solange eine Voraussetzung offen ist. -/
+behördlichen Maßnahme, die in einem Gesundheitsprogramm festgelegt ist oder auf Gesetz beruht; b) zuletzt Haltung in einem Vorarlberger
+landwirtschaftlichen Betrieb; c) unverzügliche Meldung an den Amtstierarzt; d) kein rechtswidriges Verhalten des Tierhalters
+(Glaubhaftmachung auf Verlangen); e) Gesundheitserhebung nicht verweigert; f) Antrag (§ 14). Jede ist eine Wertung: `ja` nur, wenn sie
+feststeht; `offen` bleibt offen. Die Verknüpfung ist „und“: eine `nein` macht alles `nein`, sonst ist es `offen`, solange eine
+Voraussetzung offen ist. Ein `ja` ist nur die Aussage über Abs 1, nicht über den Anspruch. -/
 def voraussetzungenAbs1 (a b c d e f : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.und a (Wertung.Wertung.und b (Wertung.Wertung.und c (Wertung.Wertung.und d (Wertung.Wertung.und e f))))
 
-/-- @key 20000544/p13/abs4
+/-- @key 20000544/p13/abs2
+@key 20000544/p13/abs4
 § 13 Abs 4 lit a und b: die Entschädigung in Cent als Bruch, zum Datum `stichtag` (vor `gelesenAb` `none`).
-* lit a: 3/4 (75 v. H.) des geschätzten Tierwertes, abzüglich des Fleischwertes (0, wenn keiner ist).
+* lit a: 3/4 (75 v. H.) des geschätzten Tierwertes, abzüglich des Fleischwertes (0, wenn keiner ist); Lesart siehe Kopf.
 * lit b: bei einem erhöhten Risiko aus der Gesundheitsdokumentation um 30 v. H. niedriger, also 7/10 von lit a.
-Eingaben: `tierwert`, `fleischwert` (Cent, als Bruch), `erhoehtesRisiko`, `mittelReichen` (die vorhandenen Mittel des Fonds
-reichen aus) und `andereMittel` (Voraussetzungen für Landes-, Bundes- oder EU-Mittel liegen vor, Schlussteil). `none`: die Höhe
-ist offen (Mittel reichen nicht, andere Mittel, oder der Fleischwert übersteigt den Tierwert). -/
-def entschaedigung (stichtag : Datum) (tierwert fleischwert : Rat) (erhoehtesRisiko mittelReichen andereMittel : Bool) :
+Eingaben: `tierwert`, `fleischwert` (Cent, als Bruch), `erhoehtesRisiko` (für die eingetretene Krankheit), `mittelReichen` (die
+vorhandenen Mittel des Fonds reichen aus), `andereMittel` (Voraussetzungen für Landes-, Bundes- oder EU-Mittel liegen vor, Schlussteil)
+und `verordnungGreift` (eine Regel der TGF-VO nach § 13 Abs 2, etwa § 5 oder § 6, greift). `none`: die Höhe ist offen. Die
+Voraussetzungen des Abs 1 und das Mindestalter (§ 13 Abs 3) sind nicht in dieser Funktion; der Aufrufer prüft sie vorher. -/
+def entschaedigung (stichtag : Datum) (tierwert fleischwert : Rat) (erhoehtesRisiko mittelReichen andereMittel verordnungGreift : Bool) :
     Option Rat :=
-  if !(Datum.le gelesenAb stichtag) || andereMittel || !mittelReichen || tierwert < fleischwert then none
+  if !(Datum.le gelesenAb stichtag) || andereMittel || verordnungGreift || !mittelReichen || (3 / 4) * tierwert < fleischwert then none
   else
-    let grund : Rat := (3 / 4) * (tierwert - fleischwert)
+    let grund : Rat := (3 / 4) * tierwert - fleischwert
     some (if erhoehtesRisiko then (7 / 10) * grund else grund)
 
 /-! ## Beispiele und Sätze -/
@@ -138,40 +147,46 @@ example : entfaelltBagatell ⟨2027, 4, 1⟩ (beitragssummeCent [(.schaf, 10)]) 
 example : beitragssummeCent [(.rind, 2), (.ziege, 3)] = 600 ∧
     entfaelltBagatell ⟨2027, 4, 1⟩ 600 = some false := by decide
 
-/-- Vor der gelesenen Fassung (16. Juli 2014) gibt es keine Antwort, auch nicht für eine kleine Summe. -/
-example : entfaelltBagatell ⟨2014, 7, 15⟩ 100 = none := by decide
+/-- Vor der gelesenen Fassung (16. Juli 2014) gibt es keine Antwort, auch nicht für eine kleine Summe; ebenso für Beitragsjahre
+vor dem Geltungsbeginn der TGF-VO 2023 (hier 2020). -/
+example : entfaelltBagatell ⟨2014, 7, 15⟩ 100 = none ∧ entfaelltBagatell ⟨2020, 4, 1⟩ 100 = none := by decide
 
-/-- Satz zur Entschädigungshöhe: Ohne erhöhtes Risiko, mit ausreichenden Mitteln und ohne andere Mittel ist die Höhe 3/4 des
-Tierwertes abzüglich des Fleischwertes. Beispiel: Tierwert 1 000 Euro, Fleischwert 200 Euro ergibt 3/4 von 800 Euro, also 600 Euro.
-Die Bruchrechnung wird nicht ausgewertet (`Rat` lässt sich mit `decide` nicht prüfen), der Satz steht als Formel. -/
-theorem entschaedigung_grund (tw fw : Rat) (h : fw ≤ tw) :
-    entschaedigung ⟨2026, 1, 1⟩ tw fw false true false = some ((3 / 4) * (tw - fw)) := by
+/-- Satz zur Entschädigungshöhe: Ohne erhöhtes Risiko, mit ausreichenden Mitteln und ohne andere Mittel oder Verordnungsregel ist die
+Höhe 3/4 des Tierwertes abzüglich des Fleischwertes. Beispiel: Tierwert 1 000 Euro, Fleischwert 200 Euro ergibt 750 − 200 = 550 Euro.
+Der Satz gilt für den Stichtag 1. Jänner 2026 bewiesen (die Bruchrechnung wird nicht ausgewertet, `Rat` lässt sich mit `decide` nicht
+prüfen). -/
+theorem entschaedigung_grund (tw fw : Rat) (h : fw ≤ (3 / 4) * tw) :
+    entschaedigung ⟨2026, 1, 1⟩ tw fw false true false false = some ((3 / 4) * tw - fw) := by
   have hz : Datum.le gelesenAb ⟨2026, 1, 1⟩ = true := by decide
-  have hnicht : ¬ (tw < fw) := by
+  have hnicht : ¬ ((3 / 4) * tw < fw) := by
     intro hlt
     exact absurd h (Rat.not_le.mpr hlt)
   unfold entschaedigung
   simp [hz, hnicht]
 
 /-- Satz: Ein erhöhtes Risiko verringert die Entschädigung genau um 30 v. H. gegenüber lit a, wenn beides berechnet werden kann
-und keine anderen Mittel vorliegen. -/
-theorem risiko_verringert_um_drei_zehntel (tw fw : Rat) (h : fw ≤ tw) :
-    entschaedigung ⟨2026, 1, 1⟩ tw fw true true false =
-      (entschaedigung ⟨2026, 1, 1⟩ tw fw false true false).map (fun x => (7 / 10) * x) := by
+und keine anderen Mittel oder Verordnungsregeln vorliegen (bewiesen für den Stichtag 1. Jänner 2026). -/
+theorem risiko_verringert_um_drei_zehntel (tw fw : Rat) (h : fw ≤ (3 / 4) * tw) :
+    entschaedigung ⟨2026, 1, 1⟩ tw fw true true false false =
+      (entschaedigung ⟨2026, 1, 1⟩ tw fw false true false false).map (fun x => (7 / 10) * x) := by
   have hz : Datum.le gelesenAb ⟨2026, 1, 1⟩ = true := by decide
-  have hnicht : ¬ (tw < fw) := by
+  have hnicht : ¬ ((3 / 4) * tw < fw) := by
     intro hlt
     exact absurd h (Rat.not_le.mpr hlt)
   unfold entschaedigung
   simp [hz, hnicht]
 
-/-- Satz: Liegen Voraussetzungen für andere Mittel vor, gibt es keine Höhe, egal was sonst gilt (Schlussteil des § 13 Abs 4). -/
-theorem andere_mittel_offen (tw fw : Rat) (d : Datum) (r m : Bool) : entschaedigung d tw fw r m true = none := by
+/-- Satz: Liegen Voraussetzungen für andere Mittel vor oder greift eine Verordnungsregel, gibt es keine Höhe, egal was sonst gilt. -/
+theorem andere_mittel_offen (d : Datum) (tw fw : Rat) (r m v : Bool) : entschaedigung d tw fw r m true v = none := by
   unfold entschaedigung
   simp
 
+/-- Beispiel: Greift eine Regel der TGF-VO, etwa eine Paratuberkulose-Regel oder die Verweigerung nach § 5, bleibt die Höhe offen. -/
+example : entschaedigung ⟨2026, 1, 1⟩ 1000 200 false true false true = none := by
+  rfl
+
 /-- Nicht-Leerheit der Voraussetzungen: Eine `nein` unter den Voraussetzungen des § 13 Abs 1 macht die Entschädigung unmöglich,
-auch wenn alles andere offen ist. -/
+auch wenn die übrigen Voraussetzungen offen sind. -/
 example : voraussetzungenAbs1 .ja .ja .ja .nein .offen .offen = .nein := by decide
 
 end AustrianLawLean.TGFG

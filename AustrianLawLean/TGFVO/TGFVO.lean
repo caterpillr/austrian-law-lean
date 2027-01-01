@@ -6,18 +6,15 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20001721, in Kraft seit dem 1. Jänner 2023 (§ 12 Abs 1). Gelesen
-wurden der Gesamttext in der Fassung vom 2. Jänner 2027 sowie § 3 (`LVB40043176`), § 4 (`LVB40043177`) und § 6
-(`LVB40043179`), alle seit 1. 1. 2023. Die Tiergesundheitsfonds-Verordnung 2002 (ABl. Nr. 8/2002) ist nach § 12 Abs 2
-außer Kraft und nicht modelliert; für Daten vor dem 1. Jänner 2023 gibt das Modell keine Antwort (`geltungAb`).
+Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20001721, in Kraft seit dem 1. Jänner 2023 (§ 12 Abs 1). Gelesen wurden der
+Gesamttext in der Fassung vom 2. Jänner 2027 sowie § 3 (`LVB40043176`), § 4 (`LVB40043177`) und § 6 (`LVB40043179`).
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit dem 1. Jänner 2023 (§ 12 Abs 1). Die Fassungen der §§ 3, 4 und 6 sind seit diesem Tag unverändert (RIS:
-Fassungsliste ohne frühere Fassung dieser Paragraphen). Ältere Beträge der Verordnung von 2002 sind nicht gelesen.
-
-Modellierte Sätze mit Datum: `beitragFuer`, `entschaedigungsAltGenug`, `piRinderZusatzCent` (jeweils mit dem Datum des Tieres und des
-Stichtages oder Verlustes als Eingabe).
+Die Verordnung gilt seit dem 1. Jänner 2023 (§ 12 Abs 1). Die Verordnung von 2002 (ABl. Nr. 8/2002) ist nach § 12 Abs 2 außer Kraft
+und nicht modelliert. Die Funktionen `beitragFuer`, `entschaedigungsAltGenug` und `piRinderZusatzCent` antworten für Daten vor
+`geltungAb` nicht (`none` bzw. `false`); die Fassungen der §§ 3, 4 und 6 sind seit diesem Tag ohne frühere Fassung dieser Paragraphen
+im RIS.
 
 Modelliert sind die Sätze, die über einen Betrag, ein Alter oder einen Anteil entscheiden:
 
@@ -26,8 +23,8 @@ Modelliert sind die Sätze, die über einen Betrag, ein Alter oder einen Anteil 
 * § 6 Abs 1 (Zusatzentschädigung für persistent infizierte Rinder bis zu acht Monaten),
 * § 6 Abs 3 und 4 (Paratuberkulose: Anteil am geschätzten Tierwert).
 
-Die Stichtage des § 2 (Beitragspflichtige Tiere, Stichtag 1. April) stehen als Funktion `beitragsStichtag`; die Zählung der Tiere
-(§ 2 Abs 1, Tierlisten) ist Eingabe.
+Der Stichtag des § 2 Abs 2 (1. April) steht als Funktion `beitragsStichtag`; der Aufrufer gibt den Stichtag an. Die Zählung der
+Tiere (§ 2 Abs 1, Tierlisten) ist Eingabe.
 
 ## Nicht modelliert
 
@@ -35,8 +32,8 @@ Mit Begründung:
 
 @nicht-modelliert 20001721/p1: Katalog der Tierkrankheiten je Tierart; seine Rechtsfolge liegt in § 2 Abs 2 lit b TGFG, ohne eigenen Betrag.
 @nicht-modelliert 20001721/p2/abs1: Zählung der Tiere (Kennzeichnungssysteme, Mehrfachantrag-Tierlisten) ist Eingabe, kein Rechtssatz mit Zahl oder Frist.
-@nicht-modelliert 20001721/p5: Verweigerung der Gesundheitsmaßnahmen als Tatsache; die Voraussetzung selbst steht im TGFG (§ 13 Abs 1 lit e).
-@nicht-modelliert 20001721/p6/abs2: Notschlachtung: Entschädigung in Höhe des entgangenen Schlachterlöses, höchstens 75 % des Tierwertes; der Schlachterlös ist Eingabe, die Grenze noch nicht ausgerechnet.
+@nicht-modelliert 20001721/p5: Verweigerung der Gesundheitsmaßnahmen als Tatsache; ihre Folge (keine Entschädigung nach § 5) ist im TGFG als Eingabe `verordnungGreift` der Entschädigung erfasst.
+@nicht-modelliert 20001721/p6/abs2: Notschlachtung: Entschädigung in Höhe des entgangenen Schlachterlöses, höchstens 75 % des Tierwertes; der Schlachterlös steht nicht im Gesetz, und die Höchstgrenze ist noch nicht als Satz gebaut.
 @nicht-modelliert 20001721/p7: Einberufung, Antragsrecht, Fristen der Sitzungen des Kuratoriums; keine Rechtsfolge für Beitrag oder Entschädigung.
 @nicht-modelliert 20001721/p8: Videokonferenz und Umlaufbeschluss; Organisation.
 @nicht-modelliert 20001721/p9: Niederschrift; Organisation.
@@ -46,9 +43,9 @@ Mit Begründung:
 
 Verwandte Verordnungen des Landes, die nicht gelesen sind und Entschädigungen bei Tuberkulose ändern könnten: die
 Tuberkulose-Reihenuntersuchungsverordnung (Landesrecht, Gesetzesnummer 20000392), die Verordnung des Landeshauptmannes über die
-Bekämpfung der Tuberkulose der Rinder (20000584) und die Verordnung über die periodische Untersuchung von Rindern (20000582). Für
-Verluste wegen Tuberkulose antwortet dieses Modul deshalb nicht; die Aussagen zu Tierverlusten gelten nur, soweit diese Verordnungen
-nicht eingreifen (`nicht gelesen`, Abschnitt „Nicht modelliert“).
+Bekämpfung der Tuberkulose der Rinder (20000584) und die Verordnung über die periodische Untersuchung von Rindern (20000582). Die
+Funktionen unterscheiden nicht nach Krankheit; die Aussagen zu Tierverlusten gelten für Tuberkulose deshalb nur, soweit diese
+Verordnungen nicht eingreifen (nicht gelesen).
 
 ## Lesarten
 
@@ -59,21 +56,23 @@ nicht eingreifen (`nicht gelesen`, Abschnitt „Nicht modelliert“).
   Monate alt wird, gehört noch dazu. Die Gegenlesart (schon mit Vollendung des achten Monats nicht mehr „bis zu“) ist nicht gewählt.
 * **Schweigen.** Sagt die Verordnung für ein Tier (Alter, Fall) nichts, ist das Ergebnis `none` („nicht geregelt“), nie 0 oder
   „kein Anspruch“.
+
 ## Rechtsprechung
 
-Keine. Die Suche im RIS nach dem Titel „Tiergesundheitsfonds-Verordnung“ (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu dieser Verordnung (Abruf 1. Jänner 2027, Fundstelle im Index der Flotte). Die Sätze dieses Moduls stützen sich auf den Wortlaut.
+Keine. Die Suche im RIS nach dem Titel „Tiergesundheitsfonds-Verordnung“ (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu dieser Verordnung
+(Abruf 1. Jänner 2027). Die Sätze dieses Moduls stützen sich auf den Wortlaut.
 
 ## Befunde
 
 * **Lücke bei Schweinen und Geflügel (offen, kein Betrag).** § 2 Abs 1 des Tiergesundheitsfondsgesetzes erfasst Schweine und Geflügel
-  als Tiere, § 10 Abs 3 dieses Gesetzes verlangt Beiträge je Tierart, und § 10 Abs 1 verpflichtet die Halter zu
-  Beiträgen für „ihre Tiere“. § 3 der Verordnung nennt aber nur Rinder, Einhufer, Schafe und Ziegen. Ob für Schweine und Geflügel
-  kein Beitrag anfällt, sagt der Text nicht; das Modell nennt dafür keinen Wert.
+  als Tiere, § 10 Abs 3 dieses Gesetzes verlangt die Beitragshöhe je Tierart, und § 10 Abs 1 verpflichtet die Halter zu Beiträgen für
+  ihre Tiere. § 3 der Verordnung nennt aber nur Rinder, Einhufer, Schafe und Ziegen. Ob für Schweine und Geflügel kein Beitrag anfällt,
+  sagt der Text nicht; das Modell nennt dafür keinen Wert.
 * **Rinder unter einem halben Jahr:** Der Beitrag ist für sie nicht genannt (`none`); die Verordnung sagt nicht, dass sie beitragsfrei sind.
 * **Ungleiche Altersgrenzen:** Schafe und Ziegen sind ab drei Monaten entschädigungsfähig (§ 4), zahlen aber erst ab einem Jahr Beitrag
-  (§ 3). Eine Zahl für die Entschädigung ergibt sich daraus nicht; es ist ein Unterschied der Regelungen, kein Widerspruch.
-* **Paratuberkulose:** Abs 3 und Abs 4 treffen verschiedene Tatsachen (das Tier selbst, der Bestand). Die Vorrangregel „bleibt unberührt“
-  ist als „Abs 3 geht vor“ gelesen. Der Dreijahreszeitraum ist Tatsache und Eingabe des Aufrufers, nicht im Modell gerechnet.
+  (§ 3). Das ist ein Unterschied der Regelungen, kein Widerspruch.
+* **Paratuberkulose:** Abs 3 und Abs 4 treffen verschiedene Tatsachen (das Tier selbst, der Bestand). Die Vorrangregel „bleiben davon
+  unberührt“ ist als „Abs 3 geht vor“ gelesen. Der Dreijahreszeitraum ist Tatsache und Eingabe des Aufrufers.
 -/
 -- Modultabelle: TGF-VO §§ 3, 4, 6 Abs 1, 3, 4 (Beitrag, Mindestalter, Sonderbeträge, Paratuberkulose) | `beitragFuer`, `paratuberkuloseAnteil`
 
@@ -113,53 +112,53 @@ def entschaedigungsAlterMonate : Tierart → Nat
   | .schaf => 3
   | .ziege => 3
 
+/-- Inkrafttreten der Verordnung (§ 12 Abs 1): Ab diesem Tag gelten die gelesenen Fassungen; davor antwortet das Modell nicht.
+@key 20001721/p12/abs1 -/
+def geltungAb : Datum := ⟨2023, 1, 1⟩
+
 /-- Hat das Tier, das am `geb` geboren ist, am `stichtag` mindestens `n` vollendete Monate? Ab dem Tag, an dem `Datum.plusMonate`
 den Tag ergibt, gilt die Grenze als erreicht (Lesart, siehe Kopf). -/
 def mindestalterMonate (geb stichtag : Datum) (n : Nat) : Bool :=
   Datum.le (Datum.plusMonate geb n) stichtag
-
-/-- Inkrafttreten der Verordnung (§ 12 Abs 1): Ab diesem Tag gelten die gelesenen Fassungen; vorher keine Antwort des Modells.
-@key 20001721/p12/abs1 -/
-def geltungAb : Datum := ⟨2023, 1, 1⟩
 
 /-- § 2 Abs 2: Stichtag für die Zählung der beitragspflichtigen Tiere ist jeweils der 1. April des Beitragsjahres.
 @key 20001721/p2/abs2 -/
 def beitragsStichtag (jahr : Nat) : Datum := ⟨jahr, 4, 1⟩
 
 /-- @key 20001721/p3
-§ 3 mit § 2 Abs 2: der Beitrag eines Tieres am Stichtag, wenn es das Mindestalter des § 3 erreicht hat. Ist es jünger, nennt
-die Verordnung keinen Betrag: das Ergebnis ist `none` (nicht geregelt, nicht „kein Beitrag“). Für Schweine und Geflügel gibt
-es keinen Betrag, deshalb ist die Funktion auf die vier Tierarten beschränkt. -/
+§ 3 mit § 2 Abs 2: der Beitrag eines Tieres am Stichtag, den der Aufrufer angibt (nach § 2 Abs 2 der 1. April, `beitragsStichtag`),
+wenn das Tier das Mindestalter des § 3 erreicht hat. Ist es jünger, nennt die Verordnung keinen Betrag: das Ergebnis ist `none`
+(nicht geregelt, nicht „kein Beitrag“). Für Schweine und Geflügel gibt es keinen Betrag, deshalb ist die Funktion auf die vier
+Tierarten beschränkt. Vor `geltungAb` ist das Ergebnis `none`. -/
 def beitragFuer (t : Tierart) (geb stichtag : Datum) : Option Nat :=
-  if mindestalterMonate geb stichtag (beitragsAlterMonate t) then some (beitragCent t) else none
+  if Datum.le geltungAb stichtag && mindestalterMonate geb stichtag (beitragsAlterMonate t) then some (beitragCent t) else none
 
 /-- @key 20001721/p4
-§ 4: Ist ein Tier, das am `geb` geboren ist, am Tag des Verlustes `verlust` alt genug für eine Entschädigung? -/
+§ 4: Ist ein Tier, das am `geb` geboren ist, am Tag des Verlustes `verlust` alt genug für eine Entschädigung? Vor `geltungAb`
+ist das Ergebnis `false`, weil die Verordnung dann noch nicht gilt; danach prüft die Funktion das Alter. -/
 def entschaedigungsAltGenug (t : Tierart) (geb verlust : Datum) : Bool :=
-  mindestalterMonate geb verlust (entschaedigungsAlterMonate t)
+  Datum.le geltungAb verlust && mindestalterMonate geb verlust (entschaedigungsAlterMonate t)
 
 /-- @key 20001721/p6/abs1
 § 6 Abs 1: Zusatzentschädigung von 100 Euro (10 000 Cent) für persistent infizierte Rinder (PI-Rinder) bis zu acht Monaten,
 die im Rahmen der BVD/MD-Untersuchungen festgestellt und nach der BVD-Verordnung ausgemerzt werden. Die Zusatzentschädigung
 kommt zu den Entschädigungen aus Bundesmitteln hinzu. `none`: Abs 1 erfasst den Fall nicht (keine Aussage über die übrige
-Entschädigung). Die Eingaben `piFestgestellt` und `ausgemerzt` sind Tatsachen. -/
+Entschädigung). Die Eingaben `piFestgestellt` und `ausgemerzt` sind Tatsachen. Ob das Mindestalter des § 4 (drei Monate) daneben
+gilt, nennt die Verordnung nicht; das Modell setzt es nicht voraus (Gegenlesart: offen). -/
 def piRinderZusatzCent (geb feststellung : Datum) (piFestgestellt ausgemerzt : Bool) : Option Nat :=
-  if piFestgestellt && ausgemerzt && Datum.le feststellung (Datum.plusMonate geb 8) then some 10000 else none
-
-/-- Liegt `d` innerhalb von drei Jahren vor `anzeichen` (einschließlich des Tages der Feststellung)? Gemessen mit `Datum.plusJahre`
-(Lesart: „innerhalb von drei Jahren vor der Feststellung“ zählt vom Tag des Zugangs an bis drei Jahre danach). -/
-def innerhalbDreiJahreVor (zugang anzeichen : Datum) : Bool :=
-  Datum.le zugang anzeichen && Datum.le anzeichen (Datum.plusJahre zugang 3)
+  if Datum.le geltungAb feststellung && piFestgestellt && ausgemerzt && Datum.le feststellung (Datum.plusMonate geb 8) then some 10000 else none
 
 /-- @key 20001721/p6/abs3
 @key 20001721/p6/abs4
 § 6 Abs 3 und 4: Anteil am geschätzten Tierwert bei Verlust wegen Paratuberkulose von Rindern, Schafen oder Ziegen.
 * Abs 3: Das Tier selbst ist innerhalb von drei Jahren vor den ersten klinischen Anzeichen aus einem Bestand zugegangen, der
   nicht dem Überwachungsprogramm (Paratuberkulose-Verordnung) unterliegt: `some 0`.
-* Abs 4: Der Bestand wurde in diesen drei Jahren durch solche Zugänge ergänzt: `some (1/2)` (50 %). Abs 3 „bleibt davon
+* Abs 4: Der Bestand wurde in diesen drei Jahren durch solche Zugänge ergänzt: `some (1/2)` (50 %). Abs 3 „bleiben davon
   unberührt“: Der Zugang des Tieres selbst geht vor.
 * Sonst sagt § 6 nichts: `none` (dann gilt die allgemeine Entschädigung des § 13 Abs 4 TGFG).
-Die Eingaben sind Tatsachen, die der Aufrufer nach `innerhalbDreiJahreVor` bestimmt. -/
+Die Eingaben sind Tatsachen, die der Aufrufer bestimmt (Zeitraum von drei Jahren vor den Anzeichen). Die Funktion gilt nur für
+Rinder, Schafe und Ziegen; für Einhufer nennt die Verordnung keine Paratuberkulose-Regel, und der Aufrufer darf sie dort nicht
+verwenden. -/
 def paratuberkuloseAnteil (tierZugangInnerhalb bestandErgaenztInnerhalb : Bool) : Option Rat :=
   if tierZugangInnerhalb then some 0
   else if bestandErgaenztInnerhalb then some (1 / 2)
@@ -171,17 +170,21 @@ def paratuberkuloseAnteil (tierZugangInnerhalb bestandErgaenztInnerhalb : Bool) 
 beträgt 1,80 Euro (180 Cent). -/
 example : beitragFuer .rind ⟨2020, 1, 1⟩ (beitragsStichtag 2026) = some 180 := by decide
 
-/-- Grenzfall „ab einem halben Jahr“: Am 1. Juli ist ein am 1. Jänner geborenes Rind genau sechs Monate alt und beitragspflichtig,
-am 30. Juni noch nicht. -/
+/-- Grenzfall „ab einem halben Jahr“: Am 1. Juli ist ein am 1. Jänner geborenes Rind genau sechs Monate alt, am 30. Juni noch nicht
+(der Stichtag ist hier frei gewählt, nicht der 1. April). -/
 example : beitragFuer .rind ⟨2026, 1, 1⟩ ⟨2026, 7, 1⟩ = some 180 ∧
     beitragFuer .rind ⟨2026, 1, 1⟩ ⟨2026, 6, 30⟩ = none := by decide
 
+/-- Vor `geltungAb` gibt es keine Antwort, auch nicht für ein älteres Rind (Verordnung von 2002 nicht modelliert). -/
+example : beitragFuer .rind ⟨2010, 1, 1⟩ ⟨2020, 4, 1⟩ = none := by decide
+
 /-- Nicht-Leerheit der Sätze über die Entschädigung: Ein Schaflamm, das am 1. Jänner 2026 geboren ist, ist am 1. April 2026
-für eine Entschädigung alt genug (drei Monate), zahlt aber am Stichtag noch keinen Beitrag (zwölf Monate). -/
+für eine Entschädigung alt genug (drei Monate); für den Beitrag (zwölf Monate) nennt die Verordnung am Stichtag keinen Betrag
+(`none`, nicht geregelt). -/
 example : entschaedigungsAltGenug .schaf ⟨2026, 1, 1⟩ ⟨2026, 4, 1⟩ = true ∧
     beitragFuer .schaf ⟨2026, 1, 1⟩ (beitragsStichtag 2026) = none := by decide
 
-/-- Einhufer: Entschädigung erst ab einem Jahr (§ 4 lit b); am 31. Dezember vor dem ersten Geburtstag nicht, am Geburtstag ja. -/
+/-- Einhufer: Entschädigung erst ab einem Jahr (§ 4 lit b); am 31. Mai 2026, einen Tag vor dem ersten Geburtstag, nicht, am 1. Juni 2026 ja. -/
 example : entschaedigungsAltGenug .einhufer ⟨2025, 6, 1⟩ ⟨2026, 5, 31⟩ = false ∧
     entschaedigungsAltGenug .einhufer ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ = true := by decide
 
@@ -197,7 +200,7 @@ example : paratuberkuloseAnteil true true = some 0 ∧ paratuberkuloseAnteil fal
   refine ⟨rfl, rfl, rfl⟩
 
 /-- Der Zugang des Tieres geht vor: Ist die Abs-3-Tatsache erfüllt, gibt das Ergebnis 0 unabhängig davon, ob der Bestand
-ergänzt wurde (Satz zur Vorrangregel des Abs 4 „Die Bestimmungen des Abs. 3 bleiben davon unberührt“). -/
+ergänzt wurde (Satz zur Vorrangregel des Abs 4: „bleiben davon unberührt“). -/
 theorem tierZugang_geht_vor (b : Bool) : paratuberkuloseAnteil true b = some 0 := by
   cases b <;> rfl
 
