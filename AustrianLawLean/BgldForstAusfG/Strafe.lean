@@ -34,6 +34,7 @@ Nicht abgefragt.
 
 * Die Strafbemessung im Einzelfall (§§ 19 ff VStG): nicht Teil dieses Gesetzes; Obergrenze nur als Rahmen.
 * Die Fassungen vor dem 1. Jänner 2014: nicht gelesen.
+* § 11 (Voraussetzungen der Auflassung, darunter die Rodungsbewilligung): nur der Straftatbestand ist abgebildet.
 * § 23 Abs 1 lit a Z 3: wer nach § 15 zu helfen hat und wer davon ausgenommen ist (§ 15 Abs 2). Die Eingabe `waldbrandHilfe` setzt
   voraus, dass die Pflicht für diese Person besteht.
 

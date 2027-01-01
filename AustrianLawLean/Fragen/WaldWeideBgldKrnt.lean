@@ -35,7 +35,7 @@ theorem frage_bgld_mindestgroesse :
   decide
 
 /-- **Frage:** Sie haben im Burgenland eine Windschutzanlage, die 25 Meter breit ist. Dürfen Sie sie auf einmal schlägern?
-    **Antwort:** Nein. Ab mehr als 20 Metern Breite müssen Sie in Etappen schlägern, und der zweite Teil kommt erst dran, wenn die Aufforstung des ersten 3 Meter hoch ist (§ 9 Burgenländisches Forstausführungsgesetz). -/
+    **Antwort:** Nein. Bei mehr als 20 Metern Breite müssen Sie in Etappen schlägern, und der zweite Teil kommt erst dran, wenn die Aufforstung des ersten 3 Meter hoch ist (§ 9 Burgenländisches Forstausführungsgesetz). -/
 theorem frage_bgld_windschutz_etappen :
     AustrianLawLean.BgldForstAusfG.Windschutz.etappenPflicht 25 = true ∧ AustrianLawLean.BgldForstAusfG.Windschutz.hoeheErreicht 299 = false := by
   decide
@@ -47,7 +47,8 @@ theorem frage_bgld_anmeldung_spaet :
   decide +kernel
 
 /-- **Frage:** Sie wollen im Burgenland eine Windschutzanlage auflassen, obwohl dafür keine Rodungsbewilligung erteilt wurde. Dürfen Sie das?
-    **Antwort:** Nein. Das ist eine Verwaltungsübertretung mit einer Geldstrafe bis zu 4 360 Euro, wenn die Tat nicht ohnehin gerichtlich strafbar ist (§§ 11 und 23 Burgenländisches Forstausführungsgesetz). -/
+    **Antwort:** Nein. Das ist eine Verwaltungsübertretung mit einer Geldstrafe bis zu 4 360 Euro, wenn die Tat nicht ohnehin gerichtlich strafbar ist (§§ 11 und 23 Burgenländisches Forstausführungsgesetz). Das Nein
+    folgt aus dem Text des § 11; der Satz zeigt nur den Strafrahmen. -/
 theorem frage_bgld_auflassung_strafe :
     AustrianLawLean.BgldForstAusfG.Strafe.einordnen .auflassung false = .verwaltungsuebertretung 436000 := by
   decide

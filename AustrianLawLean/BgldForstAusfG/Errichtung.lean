@@ -36,6 +36,7 @@ der Justiz (Abruf 1. Jänner 2027, 0 Treffer). Zu § 5 nicht nach der Norm gesuc
 
 * § 3 Abs 1 Satz 1 und Abs 2 (Bewilligungspflicht, Abgrenzung des Gebiets im Antrag), § 4 (Projekt).
 * § 5 Abs 1 Kundmachung und Verhandlung, Abs 2 Satz 2 (Übermittlung durch den Bürgermeister).
+* §§ 6 bis 8 (Voraussetzungen der Bewilligung, Beginn erst nach Rechtskraft, Übergang des Nutzungsrechts).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,7 +77,8 @@ def antragsberechtigung (stichtag : Datum) (agrarischeOperation : Bool) (grund :
   else some .nichtBerechtigt
 
 /-- § 5 Abs 2: ist eine schriftliche Stellungnahme, die am Tag `eingang` einlangt, innerhalb der Auflegungsfrist? Vor dem Beginn der
-    Auflage: `offen`.
+    Auflage: `offen`. Gilt nur für Anlagen außerhalb agrarischer Operationen (§ 3 Abs 1 Satz 2 schließt für gemeinsame
+    Anlagen im Zuge agrarischer Operationen den ganzen Abschnitt aus); die Funktion fragt nicht danach.
     @key p5/abs1/satz2
     @key p5/abs2/satz1
     @nicht-modelliert p3/abs1/satz1: die Bewilligungspflicht selbst; keine Zahl und keine Frist.

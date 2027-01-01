@@ -21,8 +21,7 @@ Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer `10000196`, Gesamttext in K
   Rückwärtsfrist gegenüber der Behörde. Fällt der 42. Tag vor dem Beginn auf einen freien Tag (§ 33 Abs 2 AVG), ordnet der Text keine
   Verschiebung an: zwischen dem vorangehenden Werktag und diesem Tag ist die Antwort `offen`, nie rückt er nach vorne.
 * § 9 Abs 5 wird nur für Anmeldungen ab dem 29. Oktober 2024 beantwortet (frühere Fassung nicht gelesen). Die Hemmung im Frühjahr
-  2020 (COVID-19-VwBG) kommt damit nicht vor; § 10 ist eine Pflicht des materiellen Rechts, deren Ende immer der 31. Dezember ist.
-* § 10 „innerhalb des der Fällung folgenden Kalenderjahres“: rechnerisches Ende ist der 31. Dezember des Folgejahres. Ob er auf den
+  2020 (COVID-19-VwBG) kommt damit nicht vor; * § 10 „innerhalb des der Fällung folgenden Kalenderjahres“: rechnerisches Ende ist der 31. Dezember des Folgejahres. Ob er auf den
   nächsten Werktag rückt, sagt der Text nicht: bis zum 31. Dezember `ja`, nach dem nach § 33 Abs 2 AVG verschobenen Tag `nein`,
   dazwischen `offen`. § 10 gilt unverändert seit 17. September 1987; Fällungen vor 1988 beantwortet das Modell nicht.
 * § 9 Abs 4 (bei mehreren Windschutzanlagen nur „jede zweite“) ist nicht modelliert: bei ungerader Zahl lässt der Wortlaut offen,
@@ -37,8 +36,8 @@ der Justiz (Abruf 1. Jänner 2027, 0 Treffer). Nach § 10 nicht eigens gesucht.
 
 * Eine Windschutzanlage von 21 m Breite ist in Etappen zu schlägern; bei 20 m gilt das nicht (`etappe_grenze`).
 * Der zweite Teil darf erst geschlägert werden, wenn der erste Teil 3 m hoch ist; bei 299 cm noch nicht (`zweiter_teil_grenze`).
-* Die Anmeldung der Fällung ist spätestens 42 Tage vor dem Beginn einzubringen; fällt dieser Tag auf ein Wochenende, ist die Zeit
-  nach dem Freitag davor bis zum Sonntag `offen` (`anmeldung_sonntag`).
+* Die Anmeldung der Fällung ist spätestens 42 Tage vor dem Beginn einzubringen; fällt dieser Tag auf einen freien Tag, ist die Zeit
+  nach dem vorangehenden Werktag bis zum 42. Tag `offen` (`anmeldung_sonntag`).
 * Fällt der 31. Dezember auf einen Sonntag, ist offen, ob die Wiederbewaldung noch am nächsten Werktag rechtzeitig ist
   (`wiederbewaldung_wochenende`).
 
@@ -69,8 +68,8 @@ def etappenPflicht (breiteM : Nat) : Bool := decide (20 < breiteM)
 def hoeheErreicht (hoeheCm : Nat) : Bool := decide (300 ≤ hoeheCm)
 
 /-- § 9 Abs 5: die Anmeldung ist rechtzeitig, wenn sie spätestens 42 Tage vor dem geplanten Beginn einlangt. `none`, wenn Anmeldung oder
-    Beginn älter sind als die gelesene Fassung. Ist eine mit der Post geschickte Anmeldung verspätet eingelangt, ist sie `offen`
-    (§ 33 Abs 3 AVG, Postlauf; der Tag der Aufgabe ist nicht Eingabe) (damit auch keine Tage vor 2000, für die `Datum.toTag` nicht zählt).
+    Beginn älter sind als die gelesene Fassung (damit auch keine Tage vor 2000, für die `Datum.toTag` nicht zählt). Ist eine mit der Post geschickte Anmeldung verspätet eingelangt, ist sie `offen`
+    (§ 33 Abs 3 AVG, Postlauf; der Tag der Aufgabe ist nicht Eingabe).
     @key p9/abs5 -/
 def anmeldungRechtzeitig (anmeldung beginn : Datum) (perPost : Bool) : Option Wertung :=
   if Datum.le fassungAb anmeldung && Datum.le fassungAb beginn then
