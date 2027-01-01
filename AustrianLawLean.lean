@@ -3046,6 +3046,7 @@ import AustrianLawLean.Fragen.HeizungSalzburg
 import AustrianLawLean.Fragen.HeizungSalzburgGrenzwerte
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
+import AustrianLawLean.Fragen.HinweisgeberLaender2
 import AustrianLawLean.Fragen.HoefeErbe
 import AustrianLawLean.Fragen.HoefeNotwege
 import AustrianLawLean.Fragen.Hunde
@@ -5663,6 +5664,7 @@ import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
 import AustrianLawLean.NOeHHG.Nachweise
 import AustrianLawLean.NoeHKG.Heilvorkommen
+import AustrianLawLean.NOeHSchG.Hinweisgeber
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.NOeJagdG.Grund
 import AustrianLawLean.NOeJagdG.Jagdkarte
@@ -8079,6 +8081,7 @@ import AustrianLawLean.VbgFwG.Pflichten
 import AustrianLawLean.VbgFwG.Reinigung
 import AustrianLawLean.VbgFwG.Strafen
 import AustrianLawLean.VbgGWG.Wahlrecht
+import AustrianLawLean.VbgHSchG.Hinweisgeber
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Grund
 import AustrianLawLean.VbgJagdG.Jagdgebiet

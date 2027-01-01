@@ -2200,6 +2200,7 @@ FRAGEN_GRUPPE = {
     "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
     "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
     "HinweisgeberLaender": 2,  # AustrianLawLean/Fragen/HinweisgeberLaender.lean (K-HSchG, Oö. und Stmk. Hinweisgeberschutz)
+    "HinweisgeberLaender2": 2,  # AustrianLawLean/Fragen/HinweisgeberLaender2.lean (NÖ und Vlbg. Hinweisgeberschutz)
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
     "HaftungBesondereGesetze": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetze.lean (OrgHG, RHPG, LuftEG)
     "HaftungBesondereGesetzeRest": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetzeRest.lean (AtomHG, HEG)
