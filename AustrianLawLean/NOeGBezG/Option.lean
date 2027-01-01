@@ -37,6 +37,12 @@ ist, gebührt keine Hinterbliebenenpension.“
   Juni 1998 zählt und deshalb stets unter 50 v.H. liegt (`optionsPromille_unter_50`).
 * Bei 60 Monaten sind das 24,96 v.H. und ein Beitragssatz von 5,88 v.H. (kaufmännisch gerundet).
 
+## Geltungsbeginn
+
+Nicht festgestellt (das RIS nennt nur den Erfassungsstichtag 1. Jänner 2015). Gelesen sind die Übergangsbestimmungen §§ 20
+bis 29: §§ 22 bis 25 gelten nach § 21 für Zeiträume nach dem Ablauf des 30. Juni 1998; diesen Tag und die übrigen Tage,
+die der Text nennt (9. März 1991, 31. Dezember 1998), führen die Funktionen als Daten.
+
 ## Rechtsprechung
 
 * VwGH 2010/12/0176 vom 20. Oktober 2014, ECLI:AT:VWGH:2014:2010120176.X01 (zum GdBezügeG NÖ 1975): Nach § 23 optierende
