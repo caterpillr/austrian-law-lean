@@ -18,7 +18,7 @@ Keine Rechtsauskunft. Siehe README.
   Landesgesetz nicht an: dazwischen `offen`, ebenso im Frühjahr 2020 (COVID-19-VwBG § 2).
 * **Drei Monate vor der Inbetriebnahme (`informationenRechtzeitig`)**: zurückgerechnete Frist. Ist die Inbetriebnahme am letzten
   Tag eines Monats, ist zwischen dem gleich bezifferten Tag und dem Monatsletzten des Zielmonats `offen`. Fällt der letzte Tag auf
-  einen freien Tag, ist zwischen dem vorangehenden und dem folgenden Werktag `offen`. Die COVID-Unterbrechung von
+  einen freien Tag, ist zwischen dem vorangehenden Werktag und diesem Tag `offen`; auf einen späteren Tag rückt die Frist nie. Die COVID-Unterbrechung von
   Verfahrensfristen ist auf diese Pflicht des Betreibers nicht angewandt (Lesart: keine Frist in einem anhängigen Verfahren).
 * **Sechs Wochen Auflage (`auflageReicht`)**: 42 Tage, erster und letzter Tag mitgezählt. Ob ein Auflagetag mit Amtsstunden
   gemeint ist, sagt der Text nicht.
@@ -31,7 +31,7 @@ namespace AustrianLawLean.Grundlagen.LandesNotfallplan
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender werktagAvg vorangehenderTagAvg)
+open AustrianLawLean.Grundlagen.Fristende (argKalender vorangehenderTagAvg)
 
 /-- Ist der Plan am Tag `erstellt` rechtzeitig, wenn die Informationen am Tag `info` übermittelt wurden? Höchstens zwei Jahre.
 Vor `ab` (Übermittlung vor der Fassung) `offen`, ebenso wenn `erstellt` vor `info` liegt. -/
@@ -52,12 +52,13 @@ def informationenLetzterTagSpaet (inbetriebnahme : Datum) : Datum :=
   else d
 
 /-- Sind die Informationen „spätestens drei Monate vor der Inbetriebnahme“ am Tag `geliefert` rechtzeitig? `ja` bis zum
-vorangehenden Werktag des frühesten Stichtags, `nein` nach dem folgenden Werktag des spätesten, sonst `offen`. Vor `ab` `offen`. -/
+vorangehenden Werktag des frühesten Stichtags, `nein` nach dem spätesten Stichtag (eine zurückgerechnete Frist rückt nie
+auf einen späteren Tag), sonst `offen`. Vor `ab` `offen`. -/
 def informationenRechtzeitig (ab inbetriebnahme geliefert : Datum) : Wertung :=
   if Datum.lt geliefert ab then .offen
   else
     let frueh := vorangehenderTagAvg (argKalender .offen) (informationenLetzterTag inbetriebnahme).toTag
-    let spaet := werktagAvg (informationenLetzterTagSpaet inbetriebnahme).toTag
+    let spaet := (informationenLetzterTagSpaet inbetriebnahme).toTag
     if geliefert.toTag ≤ frueh then .ja else if spaet < geliefert.toTag then .nein else .offen
 
 /-- Plan spätestens zwei Jahre „nach dem im Abs. 4 genannten Zeitpunkt“: Lesart A zählt ab dem letzten Tag für die
@@ -142,12 +143,12 @@ example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 30⟩ ⟨2027, 3
 
 example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 30⟩ ⟨2027, 4, 1⟩ = .nein := by decide +kernel
 
--- Stichtag Samstag 13. März 2027 (Inbetriebnahme 13. Juni): bis Freitag ja, Samstag bis Montag offen.
+-- Stichtag Samstag 13. März 2027 (Inbetriebnahme 13. Juni): bis Freitag ja, Samstag offen, ab Sonntag nein.
 example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3, 12⟩ = .ja := by decide +kernel
 
-example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3, 15⟩ = .offen := by decide +kernel
+example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3, 13⟩ = .offen := by decide +kernel
 
-example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
+example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2027, 6, 13⟩ ⟨2027, 3, 14⟩ = .nein := by decide +kernel
 
 -- Beide Lesarten: Lieferung genau am Stichtag (dann gleich), Lieferung früher (dann offen zwischen beiden Enden).
 example : planRechtzeitigNachZeitpunkt ⟨2017, 7, 7⟩ ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ ⟨2029, 3, 15⟩ = .ja := by decide +kernel

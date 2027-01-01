@@ -56,12 +56,12 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- 
 
 /-! ## Stellen ohne Modell
 
-@nicht-modelliert 20000075/p9/abs2: Beteiligung und Anhörung, keine Frist
-@nicht-modelliert 20000075/p9/abs3: Frist, welche die Behörde setzt
-@nicht-modelliert 20000075/p9/abs4: Ziele und Inhalt
-@nicht-modelliert 20000075/p9a/abs2-5: Beteiligung, Informationen ohne festen Tag, Ziele
-@nicht-modelliert 20000075/p10/abs1: Auftrag der Behörde und Inhalt des internen Plans
-@nicht-modelliert 20000075/p10/abs3: Übermittlung ohne Frist
+@nicht-modelliert 20000075/p9@LWI40010451/abs2: Beteiligung und Anhörung, keine Frist
+@nicht-modelliert 20000075/p9@LWI40010451/abs3: Frist, welche die Behörde setzt
+@nicht-modelliert 20000075/p9@LWI40010451/abs4: Ziele und Inhalt
+@nicht-modelliert 20000075/p9a@LWI40001615/abs2-5: Beteiligung, Informationen ohne festen Tag, Ziele
+@nicht-modelliert 20000075/p10@LWI40010452/abs1: Auftrag der Behörde und Inhalt des internen Plans
+@nicht-modelliert 20000075/p10@LWI40010452/abs3: Übermittlung ohne Frist
 -/
 
 -- Modultabelle: §§ 9, 9a, 10 Wiener Katastrophenhilfe- und Krisenmanagementgesetz | `planNoetig`, `planRechtzeitig`, `internStrafrahmen`
@@ -81,9 +81,9 @@ def stichtagZweiJahre : Datum := ⟨2015, 6, 1⟩
 /-- Muss ein externer Notfallplan erstellt werden? `obereKlasse`: Betrieb nach Art 12 der Richtlinie 2012/18/EU;
 `abfallA`: Abfallentsorgungseinrichtung der Kategorie A (§ 9a Abs 1). Weder noch: `nein` nach diesen Bestimmungen.
 
-@key 20000075/p9/abs1
-@key 20000075/p9/abs7
-@key 20000075/p9a/abs1 -/
+@key 20000075/p9@LWI40010451/abs1
+@key 20000075/p9@LWI40010451/abs7
+@key 20000075/p9a@LWI40001615/abs1 -/
 def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
   if abfallA then .ja
   else if obereKlasse then LandesNotfallplan.planNoetig absehen
@@ -91,27 +91,27 @@ def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
 
 /-- § 9 Abs 3a: Ist der Plan zwei Jahre nach Erhalt der Informationen rechtzeitig?
 
-@key 20000075/p9/abs3a -/
+@key 20000075/p9@LWI40010451/abs3a -/
 def planRechtzeitig (info erstellt : Datum) : Wertung :=
   LandesNotfallplan.planRechtzeitig stichtagZweiJahre info erstellt
 
 /-- § 9 Abs 5 (auch für § 9a Abs 6): sechs Wochen Auflage.
 
-@key 20000075/p9/abs5 -/
+@key 20000075/p9@LWI40010451/abs5 -/
 def auflageReicht (erster letzter : Datum) : Wertung :=
   LandesNotfallplan.auflageReicht stichtag erster letzter
 
 /-- § 9 Abs 6 (auch für § 9a Abs 6): Muss der externe Plan jetzt überprüft werden?
 
-@key 20000075/p9/abs6
-@key 20000075/p9a/abs6 -/
+@key 20000075/p9@LWI40010451/abs6
+@key 20000075/p9a@LWI40001615/abs6 -/
 def ueberpruefungFaellig (letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
   LandesNotfallplan.ueberpruefungFaellig stichtag letzte heute wesentlicheAenderung
 
 /-- § 10 Abs 2: Muss der Betreiber den internen Plan jetzt überprüft haben? `auftrag`: Die Behörde hat nach § 10 Abs 1 einen
 internen Plan aufgetragen; ohne Auftrag `nein`.
 
-@key 20000075/p10/abs2 -/
+@key 20000075/p10@LWI40010452/abs2 -/
 def internUeberpruefungFaellig (auftrag : Bool) (letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
   if auftrag then LandesNotfallplan.ueberpruefungFaellig stichtag letzte heute wesentlicheAenderung else .nein
 

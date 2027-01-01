@@ -50,11 +50,11 @@ Beide Bestimmungen seit 2. September 2016 (RIS); davor `offen`.
 
 /-! ## Stellen ohne Modell
 
-@nicht-modelliert 20001126/p8/abs2-3: Ziele und Beteiligung
-@nicht-modelliert 20001126/p8/abs5: Inhalt des Plans
-@nicht-modelliert 20001126/p8/abs7: Einsicht in den fertigen Plan ohne Dauer
-@nicht-modelliert 20001126/p8/abs9: Anwendung im Ernstfall
-@nicht-modelliert 20001126/p8/abs11: Verordnungsermächtigung
+@nicht-modelliert 20001126/p8@LNO40020740/abs2-3: Ziele und Beteiligung
+@nicht-modelliert 20001126/p8@LNO40020740/abs5: Inhalt des Plans
+@nicht-modelliert 20001126/p8@LNO40020740/abs7: Einsicht in den fertigen Plan ohne Dauer
+@nicht-modelliert 20001126/p8@LNO40020740/abs9: Anwendung im Ernstfall
+@nicht-modelliert 20001126/p8@LNO40020740/abs11: Verordnungsermächtigung
 -/
 
 -- Modultabelle: §§ 8, 9 NÖ Katastrophenhilfegesetz 2016 | `planNoetig`, `planRechtzeitig`, `informationenRechtzeitig`
@@ -72,9 +72,9 @@ def stichtag : Datum := ⟨2016, 9, 2⟩
 Bei Abfalleinrichtungen stützt sich eine Entscheidung nach § 8 Abs 10 auf einen Sicherheitsbericht, den es dort nicht ebenso gibt:
 `offen`.
 
-@key 20001126/p8/abs1
-@key 20001126/p8/abs10
-@key 20001126/p9 -/
+@key 20001126/p8@LNO40020740/abs1
+@key 20001126/p8@LNO40020740/abs10
+@key 20001126/p9@LNO40020741 -/
 def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
   if obereKlasse then LandesNotfallplan.planNoetig absehen
   else if abfallA then
@@ -90,19 +90,19 @@ def planRechtzeitig (inbetriebnahme geliefert erstellt : Datum) : Wertung :=
 
 /-- § 8 Abs 4: Informationen drei Monate vor Inbetriebnahme oder Änderung.
 
-@key 20001126/p8/abs4 -/
+@key 20001126/p8@LNO40020740/abs4 -/
 def informationenRechtzeitig (inbetriebnahme geliefert : Datum) : Wertung :=
   LandesNotfallplan.informationenRechtzeitig stichtag inbetriebnahme geliefert
 
 /-- § 8 Abs 6: sechs Wochen Auflage des Entwurfs.
 
-@key 20001126/p8/abs6 -/
+@key 20001126/p8@LNO40020740/abs6 -/
 def auflageReicht (erster letzter : Datum) : Wertung :=
   LandesNotfallplan.auflageReicht stichtag erster letzter
 
 /-- § 8 Abs 8: Muss der Plan jetzt überprüft werden?
 
-@key 20001126/p8/abs8 -/
+@key 20001126/p8@LNO40020740/abs8 -/
 def ueberpruefungFaellig (letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
   LandesNotfallplan.ueberpruefungFaellig stichtag letzte heute wesentlicheAenderung
 
