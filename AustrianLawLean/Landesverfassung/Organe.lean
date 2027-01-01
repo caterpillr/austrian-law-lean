@@ -7,12 +7,15 @@ Fassung: RIS, Landesrecht in der geltenden Fassung am 9. Dezember 2026, CC BY 4.
 `NOR40180899`, Art 108 B-VG `NOR40045817`; Burgenland Art 10 `LBG40022582`, Art 51 `LBG40016841`, Art 53 `LBG40016832`;
 Kärnten Art 8 `LKT12003978`, Art 46 `LKT40016063`, Art 49 `LKT40011483`; Niederösterreich Art 8 `LNO40060635`, Art 34
 `LNO40025598`, Art 35 `LNO40000266`; Oberösterreich Art 16 `LOO40013592`, Art 42 `LOO40013495`, Art 43 `LOO12008810`;
-Salzburg Art 13 `LSB12014064`, Art 34 `LSB40029495`, Art 35 `LSB40019530`; Steiermark Art 10 `LST40020242`, Art 36
+Salzburg Art 13 `LSB40032351` (ab 1. Jänner 2027; bis dahin `LSB12014064`), Art 34 `LSB40029495`, Art 35 `LSB40019530`; Steiermark Art 10 `LST40020242`, Art 36
 `LST40022044`, Art 37 `LST40022045`; Tirol Art 16 `LTI40025275`, Art 44 `LTI40047249`, Art 45 `LTI40025304`; Vorarlberg
 Art 15 `LVB40000050`, Art 41 `LVB40000023`; Wien § 10 `LWI40005604`, § 34 `LWI40005628`, § 113 `LWI40005749`, § 114
 `LWI40005750`, § 132 `LWI40005781`.
 
-LGBl. Nr. 142/2026 ändert Art 13 Abs 2 und 3 L-VG (Wahlkreise) ab 1. Jänner 2027; Abs 1 (36 Mitglieder) bleibt.
+LGBl. Nr. 142/2026 ändert Art 13 Abs 2 und 3 L-VG (Wahlkreise) ab 1. Jänner 2027; Abs 1 (36 Mitglieder) ist wortgleich
+(`LSB40032351`). Die Wahlkreise selbst und die Zahl der Unterstützungserklärungen rechnet `SbgLTWO.Wahlvorschlag`. Dass die
+neue Fassung die Verteilung der Mandate auf die Wahlbezirke nach der Bürgerzahl (bisher Abs 2 Satz 3) nicht mehr nennt,
+ändert hier nichts: die Zahl je Wahlkreis ist dort Eingabe.
 
 ## Bundesrecht
 
@@ -121,7 +124,7 @@ def landtagsmitglieder : Land → Zelle Nat
   | .kaernten => zelle (some 36) "Art 8 K-LVG" "LKT12003978" 1997 1 1
   | .niederoesterreich => zelle (some 56) "Art 8 Abs 1 NÖ LV 1979" "LNO40060635" 2022 6 1
   | .oberoesterreich => zelle (some 56) "Art 16 Abs 1 Oö. L-VG" "LOO40013592" 2013 3 30
-  | .salzburg => zelle (some 36) "Art 13 Abs 1 Sbg. L-VG 1999" "LSB12014064" 1999 4 27
+  | .salzburg => zelle (some 36) "Art 13 Abs 1 Sbg. L-VG 1999" "LSB40032351" 1999 4 27
   | .steiermark => zelle (some 48) "Art 10 Abs 1 Stmk. L-VG 2010" "LST40020242" 2016 8 19
   | .tirol => zelle (some 36) "Art 16 Abs 1 Tiroler Landesordnung 1989" "LTI40025275" 1989 3 1
   | .vorarlberg => zelle (some 36) "Art 15 Abs 2 Vlbg. LV" "LVB40000050" 2008 5 21

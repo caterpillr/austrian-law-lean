@@ -1,13 +1,17 @@
-{"kurz": "SH-GG", "gesetzesnummer": "20010649", "titel": "Sozialhilfe-Grundsatzgesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 11,"eintraege":[
+{"kurz": "SH-GG", "gesetzesnummer": "20010649", "titel": "Sozialhilfe-Grundsatzgesetz", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 15,"eintraege":[
 ["§ 0","NOR40260606","Norm","",[]],
-["§ 1","NOR40214600","Paragraph","Ziele",[]],
-["§ 2","NOR40214601","Paragraph","Bedarfsbereiche",[]],
-["§ 3","NOR40214602","Paragraph","Allgemeine Grundsätze",[]],
-["§ 4","NOR40214603","Paragraph","Ausschluss von der Bezugsberechtigung",[]],
-["§ 5","NOR40269821","Paragraph","Monatliche Leistungen der Sozialhilfe",[]],
-["§ 6","NOR40244679","Paragraph","Zusatzleistungen zur Vermeidung besonderer Härtefälle",[]],
-["§ 7","NOR40269822","Paragraph","Berücksichtigung von Leistungen Dritter und eigenen Mitteln",[]],
-["§ 8","NOR40214607","Paragraph","Datenverarbeitung und Statistik",[]],
-["§ 9","NOR40214608","Paragraph","Wirksames Kontrollsystem und Sanktionen",[]],
-["§ 10","NOR40269823","Paragraph","Schluss- und Übergangsbestimmungen",[]]
+["§ 1","NOR40282940","Paragraph","Ziele",[]],
+["§ 2","NOR40282941","Paragraph","Bedarfsbereiche",[]],
+["§ 3","NOR40282942","Paragraph","Allgemeine Grundsätze",[]],
+["§ 4","NOR40282943","Paragraph","Bezugsberechtigung",[]],
+["§ 5","NOR40282944","Paragraph","Monatliche Leistungen der Sozialhilfe",[]],
+["§ 5a","NOR40282950","Paragraph","Grundleistung – Integration",[]],
+["§ 5b","NOR40282951","Paragraph","Integrationszuschläge",[]],
+["§ 5c","NOR40282952","Paragraph","Höhe der Integrationszuschläge",[]],
+["§ 6","NOR40282945","Paragraph","Zusatzleistungen zur Vermeidung besonderer Härtefälle",[]],
+["§ 6a","NOR40282953","Paragraph","Einsatz der Arbeitskraft",[]],
+["§ 7","NOR40282946","Paragraph","Berücksichtigung von Leistungen Dritter und eigenen Mitteln",[]],
+["§ 8","NOR40282947","Paragraph","Datenverarbeitung und Statistik",[]],
+["§ 9","NOR40282948","Paragraph","Wirksames Kontrollsystem und Sanktionen",[]],
+["§ 10","NOR40282949","Paragraph","Schluss- und Übergangsbestimmungen",[]]
 ]}

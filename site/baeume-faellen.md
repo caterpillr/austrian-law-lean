@@ -11,7 +11,7 @@ Abgaben stehen hier nicht. Äste und Wurzeln über der Grundgrenze: [Nachbars Ba
 <b>Auch ohne eigenen Baumschutz kann eine Bewilligung nötig sein.</b> Prüfen Sie vor dem Fällen:
 Ufer (Vorarlberg: 50 m an Seen, 10 m an Flüssen und Bächen in bebauten Bereichen, [§ 24](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006432/LVB40006432.html); Oberösterreich: Gehölze im
 Grünland, [§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027011/LOO40027011.html); Tirol: Auwald und Gehölzgruppen außerhalb eingefriedeter Grundstücke, [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053216/LTI40053216.html),
-[§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021024/LTI40021024.html)), Wald (Forstgesetz), Schutzgebiete, Brutzeit und Artenschutz (in Tirol etwa [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053227/LTI40053227.html)),
+[§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021024/LTI40021024.html)), Wald (Forstgesetz), Schutzgebiete, Brutzeit und Artenschutz (in Tirol etwa [§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056617/LTI40056617.html)),
 Baubescheid und Bebauungsplan, Miet- oder Nachbarschaftsrecht.
 </div>
 

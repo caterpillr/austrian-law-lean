@@ -1,0 +1,3 @@
+## Selbständige und kleine Betriebe
+| Kunstschaffende: ab diesem Verkaufspreis gibt es beim Weiterverkauf eines Originals über Galerie, Auktionshaus oder Kunsthandel eine Folgerechtsvergütung | 2 500 € | unverändert | [§ 16b UrhG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40115802/NOR40115802.html) · [Modell](AustrianLawLean/UrhG/Folgerecht.lean) |
+| Kunstschaffende: höchstens so viel Folgerechtsvergütung je Weiterverkauf | 12 500 € | unverändert | [§ 16b UrhG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40115802/NOR40115802.html) · [Modell](AustrianLawLean/UrhG/Folgerecht.lean) |
