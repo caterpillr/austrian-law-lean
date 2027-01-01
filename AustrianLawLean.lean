@@ -453,6 +453,7 @@ import AustrianLawLean.Alltagsfristen.AVRAG
 import AustrianLawLean.Alltagsfristen.AZHG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.BauprodG
+import AustrianLawLean.Alltagsfristen.BDG3
 import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
@@ -643,6 +644,7 @@ import AustrianLawLean.Altersgrenzen.ASVG16
 import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
+import AustrianLawLean.Altersgrenzen.BDG3
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.BKUVG2
@@ -1386,8 +1388,13 @@ import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstzeit
 import AustrianLawLean.BDG.Disziplinar
 import AustrianLawLean.BDG.Ernennung
+import AustrianLawLean.BDG.Freistellung
+import AustrianLawLean.BDG.Karenzurlaub
+import AustrianLawLean.BDG.Leistungsfeststellung
+import AustrianLawLean.BDG.Mandat
 import AustrianLawLean.BDG.Ruhestand
 import AustrianLawLean.BDG.Urlaub
+import AustrianLawLean.BDG.UrlaubVerbrauch
 import AustrianLawLean.BDG.Verwendung
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
@@ -2895,6 +2902,7 @@ import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
 import AustrianLawLean.Fragen.BeamtenUebergang
+import AustrianLawLean.Fragen.Beamtenurlaub
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
@@ -5607,6 +5615,7 @@ import AustrianLawLean.MeldeG.DiagrammMeldepflicht
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
+import AustrianLawLean.Meldepflichten.BDG3
 import AustrianLawLean.Meldepflichten.BgldBZG
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG

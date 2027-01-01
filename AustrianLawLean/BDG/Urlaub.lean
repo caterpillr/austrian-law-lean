@@ -3,8 +3,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Bundesbeamte: Erholungsurlaub, Ausmaß und Änderung (§§ 64, 65, 66 BDG 1979)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
-§ 64 (`NOR40030922`), § 65 (`NOR40145314`), § 66 (`NOR40265551`). Alle drei lauten in der Fassung vom 2. Jänner 2027 gleich;
+Fassung: Gesetzesnummer `10008470`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979).
+Personenkreis: Beamtinnen und Beamte des Bundes (nicht Vertragsbedienstete, Landes- und Gemeindebeamte, Richterinnen und Richter).
+§ 64 (`NOR40030922`), § 65 (`NOR40145314`), § 66 (`NOR40265551`). Alle drei lauten zum 1. Jänner 2029 gleich;
 eine kundgemachte künftige Fassung gibt es nicht. Die Gehaltsfolgen (Urlaubsersatzleistung, GehG 1956) werden nicht
 modelliert (AP 133).
 
@@ -69,10 +70,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §65" --gericht Vwgh --text` (20 Treffer,
 
 ## Nicht modelliert
 
-* Verfall des Urlaubs (§ 69), Urlaubsverbrauch und Verfall im Einzelnen, Erkrankung während des Urlaubs, Sonderurlaub (§ 74), Pflegefreistellung,
-  Ausmaß nach § 72 (Beamte im Schuldienst), verlängerter Dienstplan (§ 65 Abs 4).
-* Die Mittelung des Beschäftigungsausmaßes über das Kalenderjahr bei Änderungen (§ 66 Abs 2: `prozent` ist das schon gemittelte Ausmaß), der
-  Beginn der Aliquotierung (Abs 3 Satz 2: ab Verfügung oder Antritt; `abzugstage` sind schon so gezählt), die Unterscheidung der Zeiten nach Abs 3 Z 1
+* Verfall, Festlegung, Erkrankung und Zusatzurlaub (§§ 67 bis 73, 77) stehen in `BDG.UrlaubVerbrauch`.
+* Der Beginn der Aliquotierung (Abs 3 Satz 2: ab Verfügung oder Antritt; `abzugstage` sind schon so gezählt), die Unterscheidung der Zeiten nach Abs 3 Z 1
   bis 3 und das Zusammentreffen beider Kürzungen (Abs 1 und Abs 3 nacheinander: die Reihenfolge der Rundung ist offen, **Issue-Kandidat**).
 * Beim Eintrittsjahr (§ 65 Abs 3) setzt `eintrittsjahrAusmassNachAusbildung` voraus, dass das Ausbildungsverhältnis dem Dienstverhältnis unmittelbar
   voranging; `ende` ist das Ende des Eintrittsjahres und `verbraucht` höchstens das errechnete Ausmaß (sonst gibt die Natürlichsubtraktion 0).
@@ -89,12 +88,14 @@ open AustrianLawLean.Grundlagen
 
 /-! ## Grundausmaß (§ 65 Abs 1 BDG) -/
 
-/-- Das Kalenderjahr, ab dem das erhöhte Ausmaß von 240 Stunden gilt: Jahr des 43. Geburtstags, wenn er vor dem 1. Juli liegt
+/-- @key p65/abs1/satz2 @key p65/abs1/satz3
+    Das Kalenderjahr, ab dem das erhöhte Ausmaß von 240 Stunden gilt: Jahr des 43. Geburtstags, wenn er vor dem 1. Juli liegt
     (Geburtsmonat Jänner bis Juni), sonst das Folgejahr. -/
 def erhoehtAbJahr (geburt : Datum) : Nat :=
   if geburt.monat ≤ 6 then geburt.jahr + 43 else geburt.jahr + 44
 
-/-- § 65 Abs 1 BDG: Ausmaß in Stunden für das Kalenderjahr `jahr`. -/
+/-- § 65 Abs 1 BDG: Ausmaß in Stunden für das Kalenderjahr `jahr`.
+    @key p64 @key p65/abs1/satz1 -/
 def grundausmass (geburt : Datum) (jahr : Nat) : Nat :=
   if erhoehtAbJahr geburt ≤ jahr then 240 else 200
 
@@ -148,13 +149,15 @@ def begonneneMonate (beginn ende : Datum) : Nat := (ende.jahr * 12 + ende.monat 
 def sechsMonateGedauert (beginn ende : Datum) : Bool :=
   Datum.le (Datum.vortag (Datum.plusMonate beginn 6)) ende
 
-/-- § 65 Abs 2 BDG: Urlaubsausmaß im Eintrittsjahr, bei gegebenem vollem Jahresausmaß `voll` (in Stunden). -/
+/-- § 65 Abs 2 BDG: Urlaubsausmaß im Eintrittsjahr, bei gegebenem vollem Jahresausmaß `voll` (in Stunden).
+    @key p65/abs2/satz1 @key p65/abs2/satz2 @key p65/abs2/satz3 -/
 def eintrittsjahrAusmass (voll : Nat) (beginn ende : Datum) : Nat :=
   if sechsMonateGedauert beginn ende then voll
   else aufrunden (voll * begonneneMonate beginn ende) 12
 
 /-- § 65 Abs 3 BDG: Folgte das Dienstverhältnis unmittelbar auf ein Ausbildungs- oder Lehrverhältnis zum Bund, gilt dessen Beginn als Beginn;
-    der dort verbrauchte Urlaub (`verbraucht`, Stunden) wird abgezogen. -/
+    der dort verbrauchte Urlaub (`verbraucht`, Stunden) wird abgezogen.
+    @key p65/abs3/satz1 @key p65/abs3/satz2 -/
 def eintrittsjahrAusmassNachAusbildung (voll : Nat) (ausbildungsbeginn ende : Datum) (verbraucht : Nat) : Nat :=
   eintrittsjahrAusmass voll ausbildungsbeginn ende - verbraucht
 
@@ -179,10 +182,12 @@ example :
 
 /-! ## Beschäftigungsausmaß und Aliquotierung (§ 66 BDG) -/
 
-/-- § 66 Abs 1 und 4 BDG: Urlaubsausmaß bei Beschäftigungsausmaß `prozent` (100 = Vollzeit), aufgerundet auf ganze Stunden. -/
+/-- § 66 Abs 1 und 4 BDG: Urlaubsausmaß bei Beschäftigungsausmaß `prozent` (100 = Vollzeit), aufgerundet auf ganze Stunden.
+    @key p66/abs4 -/
 def ausmassBeiBeschaeftigung (voll prozent : Nat) : Nat := aufrunden (voll * prozent) 100
 
-/-- § 66 Abs 3 und 4 BDG: Urlaubsausmaß im um `abzugstage` verkürzten Kalenderjahr mit `jahrestage` Tagen (365 oder 366), aufgerundet. -/
+/-- § 66 Abs 3 und 4 BDG: Urlaubsausmaß im um `abzugstage` verkürzten Kalenderjahr mit `jahrestage` Tagen (365 oder 366), aufgerundet.
+    @key p66/abs3/s1/satz1 -/
 def aliquotiert (ausmass jahrestage abzugstage : Nat) : Nat :=
   aufrunden (ausmass * (jahrestage - abzugstage)) jahrestage
 
@@ -216,7 +221,8 @@ example :
 /-! ## Verbrauch (§ 65 Abs 5 BDG) -/
 
 /-- § 65 Abs 5 Satz 2 BDG: Verbrauchte Urlaubsstunden sind die Summe der Stunden, die der Beamte in diesem Zeitraum nach dem
-    Dienstplan zu leisten hätte (ein Eintrag je Kalendertag; dienstfreie Tage haben 0). -/
+    Dienstplan zu leisten hätte (ein Eintrag je Kalendertag; dienstfreie Tage haben 0).
+    @key p65/abs5/satz2 -/
 def verbrauchteStunden (dienstplanStundenJeTag : List Nat) : Nat := dienstplanStundenJeTag.sum
 
 /-- Befund: Dienstfreie Tage im Urlaubszeitraum verbrauchen keine Urlaubsstunden. -/
@@ -228,5 +234,66 @@ example :
     -- eine Woche von Montag bis Sonntag mit 8 Stunden an fünf Tagen
     verbrauchteStunden [8, 8, 8, 8, 8, 0, 0] = 40 := by
   decide
+
+/-! ## Gründe der Änderung (§ 66 Abs 1 bis 3) -/
+
+/-- § 66 Abs 1 Z 1 bis 3: Das Ausmaß ändert sich nur bei herabgesetzter Wochendienstzeit, Teilzeit nach MSchG oder VKG oder
+    Dienstfreistellung nach § 17 Abs 1, § 78a oder § 78c Abs 3; sonst bleibt es.
+    @key p66/abs1/satz1 @key p66/abs1/z1 @key p66/abs1/z2 @key p66/abs1/z3 -/
+def ausmassNachAbs1 (voll prozent : Nat) (herabgesetzt teilzeitMSchGVKG dienstfreistellung : Bool) : Nat :=
+  if herabgesetzt || teilzeitMSchGVKG || dienstfreistellung then ausmassBeiBeschaeftigung voll prozent else voll
+
+example : ausmassNachAbs1 200 50 true false false = 100 ∧ ausmassNachAbs1 200 50 false true false = 100 ∧
+    ausmassNachAbs1 200 50 false false true = 100 ∧ ausmassNachAbs1 200 50 false false false = 200 := by decide
+
+/-- § 66 Abs 2 Satz 1: Neuberechnung bei Änderung des Beschäftigungsausmaßes nach dem über das Kalenderjahr gemessenen Durchschnitt
+    (je Abschnitt Tage und Prozent), auf ganze Stunden aufgerundet. Ohne Tage bleibt das Ausmaß null.
+    @key p66/abs2/satz1 -/
+def ausmassDurchschnitt (voll : Nat) (abschnitte : List (Nat × Nat)) : Nat :=
+  let tage := (abschnitte.map (·.1)).sum
+  aufrunden (voll * (abschnitte.map fun a => a.1 * a.2).sum) (100 * tage)
+
+example : ausmassDurchschnitt 200 [(181, 100), (184, 50)] = 150 ∧ ausmassDurchschnitt 240 [(365, 100)] = 240 ∧
+    ausmassDurchschnitt 200 [(100, 100), (265, 50)] = 128 := by decide +kernel
+
+/-- § 66 Abs 3 Z 1 bis 3: Die abzuziehenden Tage (Karenzurlaub und genannte Außerdienststellungen und Dienstfreistellungen, Karenz nach MSchG
+    oder VKG, ungerechtfertigte Abwesenheit).
+    @key p66/abs3/satz1 @key p66/abs3/z1 @key p66/abs3/z2 @key p66/abs3/z3 -/
+def abzugTageNachAbs3 (karenzurlaubOderFreistellung karenzMSchGVKG ungerechtfertigt : Nat) : Nat :=
+  karenzurlaubOderFreistellung + karenzMSchGVKG + ungerechtfertigt
+
+example : aliquotiert 200 365 (abzugTageNachAbs3 31 30 12) = 160 := by decide
+
+/-- § 65 Abs 4: Erhöhung bei verlängertem Dienstplan (`wochenstunden` über 40) entsprechend dem Verhältnis. Ohne ganzzahliges Ergebnis sagt
+    der Text nichts zur Rundung (`none`).
+    @key p65/abs4 -/
+def ausmassVerlaengerterDienstplan (voll wochenstunden : Nat) : Option Nat :=
+  if wochenstunden ≤ 40 then some voll
+  else if voll * wochenstunden % 40 = 0 then some (voll * wochenstunden / 40) else none
+
+example : ausmassVerlaengerterDienstplan 200 48 = some 240 ∧ ausmassVerlaengerterDienstplan 200 40 = some 200 ∧
+    ausmassVerlaengerterDienstplan 200 41 = some 205 ∧ ausmassVerlaengerterDienstplan 200 43 = some 215 ∧
+    ausmassVerlaengerterDienstplan 201 41 = none := by decide
+
+/-- § 65 Abs 5 Satz 1 und 3: Der Verbrauch ist tageweise; stundenweise darf ein Rest (aus Abs 2 oder § 66) nur, wenn er nicht tageweise
+    verbraucht werden kann, also kleiner als eine Tagesdienstzeit ist.
+    @key p65/abs5/satz1 @key p65/abs5/satz3 -/
+def stundenweiserVerbrauch (rest tagesstunden : Nat) (restAusAliquot : Bool) : Bool :=
+  restAusAliquot && decide (0 < rest) && decide (rest < tagesstunden)
+
+example : stundenweiserVerbrauch 5 8 true = true ∧ stundenweiserVerbrauch 8 8 true = false ∧ stundenweiserVerbrauch 0 8 true = false ∧
+    stundenweiserVerbrauch 5 8 false = false := by decide
+
+example : stundenweiserVerbrauch 1 8 true = true := by decide
+
+-- Mutation (tools/mutiere.py): Gleichwertig und daher nicht abgefangen sind das Vertauschen der Faktoren in `ausmassNachAbs1` (Produkt) und die
+-- Grenze 40 in `ausmassVerlaengerterDienstplan` (bei genau 40 Stunden liefern beide Zweige das volle Ausmaß). `dienstfreie_tage_verbrauchen_nichts`
+-- ist ein Satz über die Summe, `verbrauchteStunden` die Summe selbst; dafür gibt es keinen gültigen Mutanten.
+
+/-! ## Nicht gerechnet
+
+@nicht-modelliert p66/abs2/satz2: Ansprüche aus früheren Kalenderjahren bleiben unberührt; die Neuberechnung betrifft nur das laufende Jahr
+@nicht-modelliert p66/abs3/s1/satz2: Ab Verfügung (Z 1) oder Antritt (Z 2) läuft die Kürzung; die Abzugstage werden von dort an gezählt
+-/
 
 end AustrianLawLean.BDG.Urlaub

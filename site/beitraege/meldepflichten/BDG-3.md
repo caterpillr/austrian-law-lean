@@ -1,0 +1,3 @@
+## Arbeit und Krankheit
+| Sie sind Bundesbeamtin oder Bundesbeamter in Pflegekarenz und eine Voraussetzung fällt weg. | Dienstbehörde | Pflicht: binnen zwei Wochen. | Beamtin oder Beamter | [§ 75c Abs 4 BDG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40159595/NOR40159595.html) · [Modell](AustrianLawLean/BDG/Karenzurlaub.lean) |
+| Sie sind Bundesbeamtin oder Bundesbeamter mit Maßnahme zur Sterbebegleitung oder Betreuung eines schwerst erkrankten Kindes und der Grund fällt weg. | Dienstbehörde | Pflicht: binnen zwei Wochen. | Beamtin oder Beamter | [§ 78d Abs 5 BDG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206327/NOR40206327.html) · [Modell](AustrianLawLean/BDG/Freistellung.lean) |
