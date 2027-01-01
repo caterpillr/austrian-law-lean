@@ -22,8 +22,8 @@ Zitate:
 ## Rechtsprechung
 
 OGH (Rechtssätze): zu §§ 41, 42, 44 unter „ÄrzteG §N“ nichts; zu § 43 nur zur Bettenabteilung (RS0120826, 4Ob54/06d:
-»Unter dem Begriff „Krankenabteilung" ist die bettenführende Organisationseinheit „Abteilung" einer Krankenanstalt zu
-verstehen, die sanitätsbehördlich bewilligt und in der Anstaltsordnung angeführt ist.«).
+Krankenabteilung ist die bettenführende, sanitätsbehördlich bewilligte und in der Anstaltsordnung angeführte
+Organisationseinheit einer Krankenanstalt).
 
 ## Annahmen
 

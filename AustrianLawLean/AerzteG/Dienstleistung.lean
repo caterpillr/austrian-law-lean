@@ -11,8 +11,7 @@ gelesen.
 
 Zitate:
 * **§ 37 Abs 1** (Auszug): Die Dienstleistung liegt vor, „wenn die ärztliche Tätigkeit vorübergehend und gelegentlich
-  erfolgt, was im Einzelfall, insbesondere anhand der Dauer, der Häufigkeit, der regelmäßigen Wiederkehr und der
-  Kontinuität der Tätigkeit, zu beurteilen ist.“
+  erfolgt“; das ist im Einzelfall nach Dauer, Häufigkeit, Wiederkehr und Kontinuität zu beurteilen.
 * **§ 37 Abs 3** (Auszug): „Vor der erstmaligen Erbringung einer Dienstleistung, die einen vorübergehenden Aufenthalt in
   Österreich erfordert“ ist schriftlich Meldung zu erstatten.
 * **§ 37 Abs 4:** „Die Meldung gemäß Abs. 3 ist einmal jährlich, gerechnet ab dem Datum des Eingangs der Meldung bei
