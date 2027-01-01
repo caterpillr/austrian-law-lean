@@ -16,8 +16,8 @@ open AustrianLawLean.Grundlagen
 
 /-! ## Wann ein Unfall ein Dienstunfall ist -/
 
-/-- **Frage:** Sie sind Beamtin in Österreich und verunglücken auf dem Weg, Ihr Kind in den Kindergarten zu bringen, wofür Sie die Aufsichtspflicht haben. Ist das ein Dienstunfall?
-    **Antwort:** Ja, der Weg, um das Kind zu bringen oder abzuholen, ist geschützt (§ 90 Abs 2 Z 9 B-KUVG). Voraussetzung ist die Aufsichtspflicht. Ob der Weg mit dem Weg zum Dienst zusammenhängt, ist im Einzelfall zu prüfen. -/
+/-- **Frage:** Sie sind Beamtin in Österreich und bringen auf dem Weg zum Dienst Ihr Kind in den Kindergarten. Dabei verunglücken Sie. Ist das ein Dienstunfall?
+    **Antwort:** Ja, wenn Sie für das Kind die Aufsichtspflicht haben (§ 90 Abs 2 Z 9 B-KUVG). Geschützt ist nur der Weg zum oder vom Dienst, auf dem Sie das Kind bringen oder abholen, nicht ein eigener Weg an einem freien Tag. -/
 theorem frage_beamte_kindergartenweg : beurteilung { kinderweg := true, aufsichtspflicht := true } = .dienstunfall .kinderwegAbs2Z9 := by decide
 
 /-- **Frage:** Sie arbeiten in Österreich im Bundesdienst und stürzen auf dem Weg zum Arzt, den Sie dem Dienstgeber nicht angekündigt haben. Ist das ein Dienstunfall?

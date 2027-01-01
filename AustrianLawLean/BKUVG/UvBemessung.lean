@@ -160,7 +160,7 @@ theorem bkuvg_93a_ausbildung :
 /-! ## Neufeststellung (§ 94) -/
 
 /-- § 94 Abs 1: Wesentliche Änderung der Verhältnisse (für die nach diesem Gesetz Unfallversicherten); die Merkmale wie in `ASVG.Rentenaenderung183.wesentlich`: mindestens
-    10 v. H. während mehr als drei Monaten, oder Anspruch beziehungsweise Schwerversehrtheit entstehen oder wegfallen. Für die Z 25 bis 37 `offen`.
+    10 v. H., oder Anspruch beziehungsweise Schwerversehrtheit entstehen oder wegfallen; die Dauer von mehr als drei Monaten gilt in allen drei Fällen (OGH RS0084203 zum gleichen Wortlaut des § 183 ASVG). Für die Z 25 bis 37 `offen`.
     @key p94/abs1/satz1 @key p94/abs1/satz2 -/
 def wesentlich (nr : Nr) (stichtag : Datum) (a : ASVG.Rentenaenderung183.Aenderung) : Wertung :=
   UvAllgemein.fuerDiesesGesetz nr (ASVG.Rentenaenderung183.wesentlich stichtag a)

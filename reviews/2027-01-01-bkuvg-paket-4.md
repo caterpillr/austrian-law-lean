@@ -104,3 +104,14 @@ Zweiter Lauf nach den Ergänzungen über `UvAllgemein`, `UvBemessung`, `Versehrt
 ## Paketplan
 
 Paket 5: §§ 118 bis 159g. Paket 6: §§ 160 bis 298.
+
+## Endkontrolle
+
+Alle neuen Funktionen gegen den Normtext der §§ 87 bis 117b gelesen, dazu die mitbenutzten Funktionen des ASVG zu §§ 183, 204, 209 und 215. Berichtigt:
+
+* Kinderweg (§ 90 Abs 2 Z 9): Geschützt ist nur ein Weg „zur oder von der Dienststätte“ mit diesem Zweck. Eingabe, Frage und Befund sagten das nicht.
+* `Dienstunfall.beurteilung`: Bei Telearbeit im weiteren Sinn führt eine nicht geringfügige private Unterbrechung jetzt wie sonst zu `offen`.
+* `UvBemessung.wesentlich`: Beschreibung an die Funktion angeglichen (mehr als drei Monate in allen drei Fällen, OGH RS0084203).
+* Die laufenden Nummern der früheren Anlage 1 ASVG am Text der Fassung `NOR40146969` bestätigt; die Fassung steht jetzt in `stand/`.
+
+Mutation von `beurteilung`: 24 gültige Mutanten, alle getötet. Nicht nachgelesen: die Rechtssätze und die Materialien.

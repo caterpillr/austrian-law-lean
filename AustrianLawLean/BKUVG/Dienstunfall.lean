@@ -126,7 +126,7 @@ structure Unfall where
   geldinstitut : Bool := false
   /-- Weg in einer Fahrgemeinschaft von Dienststättenangehörigen oder Versicherten, die auf einem Weg der Z 1 sind (§ 90 Abs 2 Z 8). -/
   fahrgemeinschaft : Bool := false
-  /-- Weg zum Bringen oder Abholen eines Kindes zu Betreuung oder Schule (§ 90 Abs 2 Z 9). -/
+  /-- Weg zur oder von der Dienststätte mit dem Zweck, ein Kind zu Betreuung oder Schule zu bringen oder von dort abzuholen (§ 90 Abs 2 Z 9). Ein Weg, der nicht zur oder von der Dienststätte führt, zählt nicht. -/
   kinderweg : Bool := false
   /-- Für das Kind besteht eine Aufsichtspflicht. -/
   aufsichtspflicht : Bool := false
@@ -137,7 +137,10 @@ structure Unfall where
     der Entfernung ein (Z 1 zweiter Halbsatz). Bei Telearbeit im engeren Sinn (Homeoffice) gilt die Örtlichkeit für Z 1 bis 3 und 5 bis 9 als Dienststätte.
     @key p90/abs1 @key p90/abs1a/satz1 @key p90/abs1b/satz2 @key p90/abs2/satz1 @key p90/abs2/z1 @key p90/abs2/z2 @key p90/abs2/z3 @key p90/abs2/z4 @key p90/abs2/z5 @key p90/abs2/z6 @key p90/abs2/z7 @key p90/abs2/z8 @key p90/abs2/z9 @key p90/abs3 -/
 def beurteilung (u : Unfall) : Beurteilung :=
-  if u.telearbeitWeitererSinn then (if u.zusammenhang then .dienstunfall .telearbeitAbs1a else .keinDienstunfall)
+  if u.telearbeitWeitererSinn then
+    (if !u.zusammenhang then .keinDienstunfall
+     else if u.eigenwirtschaftlichUnterbrochen && !u.geringfuegigMitInneremZusammenhang then .offen
+     else .dienstunfall .telearbeitAbs1a)
   else if u.inWohnung then
     (if u.handlungstendenzDienstlich then .dienstunfall .wohnungDienstlich
      else if u.beduerfnisZ6 then .dienstunfall .beduerfnisAbs2Z6 else .keinDienstunfall)
@@ -201,6 +204,8 @@ theorem bkuvg_90_wege :
     beurteilung { inWohnung := true, beduerfnisZ6 := true } = .dienstunfall .beduerfnisAbs2Z6 ∧
     beurteilung { telearbeitWeitererSinn := true, zusammenhang := true } = .dienstunfall .telearbeitAbs1a ∧
     beurteilung { telearbeitWeitererSinn := true, wegZurOderVonDienststaette := true } = .keinDienstunfall ∧
+    beurteilung { telearbeitWeitererSinn := true, zusammenhang := true, eigenwirtschaftlichUnterbrochen := true } = .offen ∧
+    beurteilung { telearbeitWeitererSinn := true, zusammenhang := true, eigenwirtschaftlichUnterbrochen := true, geringfuegigMitInneremZusammenhang := true } = .dienstunfall .telearbeitAbs1a ∧
     telearbeitsortEngerenSinn .eigeneWohnung false = true ∧ telearbeitsortEngerenSinn .coworking false = false ∧
     telearbeitsortEngerenSinn .coworking true = true ∧ telearbeitsortEngerenSinn .wohnungAngehoeriger true = true ∧
     telearbeitsortEngerenSinn .sonstiger true = false := by decide

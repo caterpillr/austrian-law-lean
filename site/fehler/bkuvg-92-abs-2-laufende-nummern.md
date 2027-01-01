@@ -1,7 +1,7 @@
 ---
 titel: B-KUVG § 92 Abs 2 verweist auf laufende Nummern der Anlage 1 ASVG, die es nicht mehr gibt
 bestimmung: § 92 Abs 2 Beamten-Kranken- und Unfallversicherungsgesetz
-art: Verweis ohne Wirkung
+art: Verweis ins Leere
 issue: keines
 modul: AustrianLawLean/BKUVG/UvAllgemein.lean
 kurz: § 92 Abs 2 nimmt Krankheiten „unter den laufenden Nummern 25, 29, 30 und 34 bis 36“ der Anlage 1 zum ASVG aus; die Anlage 1 ist seit 1. März 2024 in Kapitel gegliedert und hat diese Nummern nicht mehr.
