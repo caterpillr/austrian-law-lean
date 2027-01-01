@@ -18,8 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.TAeKG.Mitgliedschaft in
 /-- **Frage:** Sie sind Tierärztin in Österreich, stehen in der Tierärzteliste, haben Ihre Anstellung verloren und sich als
     arbeitssuchend gemeldet. Bleiben Sie Mitglied der Tierärztekammer, und müssen Sie auf Antrag keine Kammerumlage zahlen?
-    **Antwort:** Ja. Wenn Sie Ihren Berufssitz oder Dienstort weiter im Bereich der Kammer haben, bleiben Sie Pflichtmitglied und
-    sind auf Antrag für diese Zeit von der Umlage zu befreien (§ 9 Abs 2 und § 35 Abs 2 TÄKG). -/
+    **Antwort:** Ja. Waren Sie Pflichtmitglied und stehen Sie weiter in der Tierärzteliste, bleiben Sie Pflichtmitglied und sind auf
+    Antrag für diese Zeit von der Umlage zu befreien (§ 9 Abs 2 und § 35 Abs 2 TÄKG). -/
 theorem frage_tk_arbeitssuchend :
     ordentlich { musterPerson with ausuebt := false, arbeitssuchend := true } = true ∧
     umlagebefreit ⟨2027, 1, 4⟩ { musterPerson with ausuebt := false, arbeitssuchend := true } true = some true := by
@@ -34,21 +34,22 @@ theorem frage_tk_erklaerung : letzterTag ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = �
 
 open AustrianLawLean.TAeKG.Fonds in
 /-- **Frage:** Sie sind Tierarzt in Österreich, Mitglied im Versorgungsfonds der Tierärztekammer und vorübergehend
-    erwerbsunfähig, aber nur 29 Tage lang. Bekommen Sie dafür eine Unterstützung?
+    erwerbsunfähig, aber nur 29 Tage lang und ohne Kuraufenthalt. Bekommen Sie dafür eine Unterstützung?
     **Antwort:** Nein. Gezählt wird nur ein Zeitraum von mindestens 30 Tagen, bei einem bewilligten Kuraufenthalt 28 Tage
     (§ 53 Abs 3 TÄKG). -/
 theorem frage_tk_29_tage : beruecksichtigteTage 29 0 false = 0 ∧ beruecksichtigteTage 30 0 false = 30 := by decide
 
 open AustrianLawLean.TAeKG.Fonds in
-/-- **Frage:** Sie haben in Österreich als Tierärztin 12 Monatsbeiträge in den Versorgungsfonds der Tierärztekammer gezahlt. Steht
-    Ihnen dafür im Alter eine anteilige Altersunterstützung oder eine Abfindung zu?
+/-- **Frage:** Sie haben in Österreich als Tierärztin 12 Monatsbeiträge in den Versorgungsfonds der Tierärztekammer gezahlt. Sie haben
+    nichts nachgezahlt. Steht Ihnen dafür im Alter eine anteilige Altersunterstützung oder eine Abfindung zu?
     **Antwort:** Nein. Unter 13 Beitragsmonaten gibt es weder das eine noch das andere (§ 50 Abs 7 TÄKG). -/
-theorem frage_tk_zwoelf_monate : altersleistung 53000 12 360 = some .kein := by decide
+theorem frage_tk_zwoelf_monate : altersleistung 53000 12 360 false = some .kein := by decide
 
 open AustrianLawLean.TAeKG.Fonds in
-/-- **Frage:** Sie sind in Österreich geboren am 1. Jänner 1964 und als Tierärztin Mitglied des Versorgungsfonds. Bekommen Sie die
-    Altersunterstützung schon ab dem 61. Geburtstag am 1. Jänner 2025?
-    **Antwort:** Ja. Für Frauen, die 1964 geboren sind, gilt statt 65 Jahren das 61. Lebensjahr (§ 50 Abs 2 TÄKG). -/
+/-- **Frage:** Sie sind in Österreich geboren am 1. Jänner 1964 und als Tierärztin Mitglied des Versorgungsfonds. Ist für Sie
+    schon am 1. Jänner 2025 das Alter für die Altersunterstützung erreicht?
+    **Antwort:** Ja. Für Frauen, die 1964 geboren sind, gilt statt 65 Jahren das 61. Lebensjahr; ab wann gezahlt wird, hängt von
+    Ihrem Antrag ab (§ 50 Abs 2 und § 45 Abs 7 TÄKG). -/
 theorem frage_tk_jahrgang_1964 :
     altersanspruch ⟨2025, 1, 1⟩ true ⟨1964, 1, 1⟩ false = some true ∧
     altersanspruch ⟨2024, 12, 31⟩ true ⟨1964, 1, 1⟩ false = some false := by decide +kernel
@@ -57,7 +58,7 @@ open AustrianLawLean.TAeKG.Fonds in
 /-- **Frage:** Sie sind in Österreich in einer unverschuldeten Notlage und Mitglied der Tierärztekammer. Haben Sie Anspruch auf
     Geld aus dem Notstandsfonds?
     **Antwort:** Nein. Der Fonds kann helfen, ein Rechtsanspruch besteht aber nicht (§ 58 Abs 1 TÄKG). -/
-theorem frage_tk_notstand : notstand .ja .nein = .kannGewaehrtWerden :=
+theorem frage_tk_notstand : notstand true .ja .nein = .kannGewaehrtWerden :=
   notstand_nie_anspruch _ _ (Or.inl rfl)
 
 open AustrianLawLean.TAeKG.Strafen in
@@ -74,7 +75,7 @@ open AustrianLawLean.TAeKG.Strafen in
     **Antwort:** Ja. Die Kosten der Verteidigung trägt in allen Fällen die beschuldigte Person, die übrigen Verfahrenskosten die
     Kammer (§ 80 Abs 3 und 4 TÄKG). -/
 theorem frage_tk_anwaltskosten :
-    verfahrenskosten ⟨2027, 1, 4⟩ .freispruch false = some .kammer ∧ verteidigerkosten .freispruch = .beschuldigte :=
-  freispruch_verteidiger _
+    verfahrenskosten ⟨2027, 1, 4⟩ false .freispruch false = some .kammer ∧ verteidigerkosten .freispruch = .beschuldigte :=
+  freispruch_verteidiger _ (by decide +kernel)
 
 end AustrianLawLean.Fragen.Tieraerztekammer

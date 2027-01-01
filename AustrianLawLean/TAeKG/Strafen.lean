@@ -27,7 +27,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 64 gilt seit 15. August 2012; für Disziplinarsachen mit Verweisungsbeschluss vor diesem Tag gelten die Straf- und
 Verfahrensbestimmungen des Tierärztegesetzes BGBl. Nr. 16/1975 (§ 84 Abs 3, Eingabe `verweisungVorher`, dann `none`, `geltendesRecht`). § 63 in
 dieser Fassung gilt seit 1. Jänner 2014, § 80 seit 1. Jänner 2024 (früher nannte Abs 3 die Aufhebung durch ein
-Verwaltungsgericht nicht), § 82 seit 1. September 2025 (früher „Verschwiegenheitspflicht“, gleiche Höchststrafe).
+Verwaltungsgericht nicht), § 82 seit 1. September 2025 (früher „Verschwiegenheitspflicht“, gleiche Höchststrafe). `massnahmeFrist` gibt vor 2014 `none`, auch wo die alte Fassung dieselbe
+Zweiwochenfrist kannte (nur die geltende Fassung ist modelliert). `massnahmeEndet`, `hoechststrafe` und die übrigen undatierten
+Funktionen setzen die geltende Fassung und ein Verfahren ohne Verweisungsbeschluss vor dem 15. August 2012 (§ 84 Abs 3) voraus.
 
 ## Rechtsprechung
 
@@ -41,7 +43,8 @@ Abfragen wie in `AustrianLawLean.TAeKG.Mitgliedschaft` (1. Jänner 2027): keine 
 * **Bedingte Nachsicht nicht für den Verweis:** Nur Geldstrafe, befristete Untersagung und Streichung können bedingt verhängt
   werden (`bedingt_nie_verweis`).
 * **Beschwerde gegen die einstweilige Maßnahme:** Beschließt die Disziplinarkommission binnen zwei Wochen weder Erhebungen noch
-  die Einleitung, tritt der Beschluss außer Kraft (`massnahmeFaellt`).
+  die Einleitung, tritt der Beschluss außer Kraft; sind die Erhebungen schon eingeleitet, zählt nur der Einleitungsbeschluss
+  (`massnahmeFaellt`).
 
 ## Annahmen (Lesarten)
 
@@ -131,7 +134,8 @@ theorem bedingt_nie_verweis (a g : Wertung) (v : Bool) (p : Nat) : bedingtZulaes
 def verlaengerungZulaessig (neueGesamtmonate : Nat) : Bool := decide (neueGesamtmonate ≤ 60)
 
 /-- § 64 Abs 5: Ohne Widerruf gilt die Strafe mit Ablauf der Bewährungsfrist als nachgesehen (also ab dem Tag danach); Zeiten
-    ohne Berufsausübung (`ausgeschlosseneTage`) werden nicht eingerechnet.
+    ohne Berufsausübung (`ausgeschlosseneTage`) werden nicht eingerechnet. `widerrufen` ist der Stand am Tag `heute`; ob ein
+    Widerruf noch nach Fristende möglich ist, sagt der Text nicht.
 @key 20007942/p64/abs5
 @nicht-modelliert 20007942/p64/abs3: Nur eine Strafe für mehrere Vergehen (außer Abs 6) und Bemessung.
 @nicht-modelliert 20007942/p64/abs6: Veröffentlichung des Erkenntnisses. -/
@@ -148,11 +152,11 @@ def nachgesehen (widerrufen : Bool) (beginn heute : Datum) (ausgeschlosseneTage 
 def geltendesRecht {α : Type} (stichtag : Datum) (verweisungVorher : Bool) (ergebnis : α) : Option α :=
   if Datum.le ⟨2012, 8, 15⟩ stichtag && !verweisungVorher then some ergebnis else none
 
-/-- § 64 Abs 1 Z 2 und Abs 7 am Tag `stichtag` (mit Übergang). -/
+/-- § 64 Abs 1 Z 2 (Grenze der Geldstrafe) am Tag `stichtag` (mit Übergang). -/
 def geldstrafeZulaessigAm (stichtag : Datum) (verweisungVorher : Bool) (betrag umlage : Nat) : Option Bool :=
   geltendesRecht stichtag verweisungVorher (geldstrafeZulaessig betrag umlage)
 
-/-- § 64 Abs 7 am Tag `stichtag` (mit Übergang). -/
+/-- § 64 Abs 7 (Dauer der Untersagung) am Tag `stichtag` (mit Übergang). -/
 def untersagungsdauerZulaessigAm (stichtag : Datum) (verweisungVorher : Bool) (monate : Nat) : Option Bool :=
   geltendesRecht stichtag verweisungVorher (untersagungsdauerZulaessig monate)
 
@@ -179,19 +183,32 @@ def massnahmeFrist (einlangen : Datum) : Option Datum :=
   else if Datum.le einlangen ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then none
   else some ende
 
-/-- § 63 Abs 6: Der angefochtene Beschluss tritt außer Kraft, wenn bis zum Fristende weder Erhebungen noch die Einleitung
-    beschlossen sind; vor Ablauf `offen`. `beschlossen` ist der Tag des Beschlusses. -/
-def massnahmeFaellt (einlangen : Datum) (beschlossen : Option Datum) (heute : Datum) : Option Wertung :=
+/-- § 63 Abs 6: Der angefochtene Beschluss tritt außer Kraft, wenn die Disziplinarkommission nicht binnen der Frist Erhebungen
+    beschließt oder, sind die Erhebungen bereits eingeleitet (`bereitsEingeleitet`), den Einleitungsbeschluss (§ 75 Abs 3) fasst;
+    vor Ablauf `offen`. `erhebungen` und `einleitung` sind die Tage der Beschlüsse. -/
+def massnahmeFaellt (einlangen : Datum) (bereitsEingeleitet : Bool) (erhebungen einleitung : Option Datum) (heute : Datum) :
+    Option Wertung :=
   (massnahmeFrist einlangen).map (fun ende =>
-    match beschlossen with
-    | some b => if Datum.le b ende then .nein else .ja
-    | none => if Datum.lt ende heute then .ja else .offen)
+    let innerhalb (t : Option Datum) : Bool := match t with
+      | some b => Datum.le b ende
+      | none => false
+    if innerhalb einleitung || (!bereitsEingeleitet && innerhalb erhebungen) then .nein
+    else if Datum.lt ende heute then .ja else .offen)
 
-/-- § 63 Abs 3: Die Maßnahme tritt mit der rechtskräftigen Beendigung des Verfahrens jedenfalls außer Kraft; vorher ist sie
-    aufzuheben, wenn die Voraussetzungen nicht mehr vorliegen.
+/-- Stand der einstweiligen Maßnahme nach § 63 Abs 3. -/
+inductive MassnahmeStand where
+  | ausserKraft | aufzuheben | bleibt | offen
+  deriving DecidableEq, Repr
+
+/-- § 63 Abs 3: Mit der rechtskräftigen Beendigung des Verfahrens tritt die Maßnahme jedenfalls außer Kraft; vorher ist sie
+    aufzuheben, wenn die Voraussetzungen nicht oder nicht mehr vorliegen oder sich die Umstände wesentlich geändert haben.
 @key 20007942/p63/abs3 -/
-def massnahmeEndet (rechtskraeftigBeendet : Bool) (voraussetzungenWeg : Wertung) : Wertung :=
-  if rechtskraeftigBeendet then .ja else voraussetzungenWeg
+def massnahmeEndet (rechtskraeftigBeendet : Bool) (voraussetzungenFehlen umstaendeGeaendert : Wertung) : MassnahmeStand :=
+  if rechtskraeftigBeendet then .ausserKraft
+  else match Wertung.oder voraussetzungenFehlen umstaendeGeaendert with
+    | .ja => .aufzuheben
+    | .nein => .bleibt
+    | .offen => .offen
 
 /-! ## Kosten (§ 80) -/
 
@@ -206,15 +223,16 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- § 80 Abs 1 und 3: Bei Schuldspruch trägt die beschuldigte Person die Kosten, außer sie sind uneinbringlich; bei Freispruch,
-    Aufhebung durch ein Landesverwaltungsgericht oder Höchstgericht und bei Uneinbringlichkeit die Kammer. `none`, wenn die
-    Entscheidung vor dem 1. Jänner 2024 fiel und aufgehoben wurde (alte Fassung nannte das nicht).
+    Aufhebung durch ein Landesverwaltungsgericht oder Höchstgericht und bei Uneinbringlichkeit die Kammer. `none` bei einer
+    Entscheidung vor dem 15. August 2012 oder mit Verweisungsbeschluss davor (§ 84 Abs 3) und bei einer Aufhebung vor dem
+    1. Jänner 2024 (die alte Fassung nannte sie nicht).
 @key 20007942/p80/abs1
 @key 20007942/p80/abs3
 @nicht-modelliert 20007942/p80/abs2: Pauschalbetrag nach freiem Ermessen.
 @nicht-modelliert 20007942/p80/abs5: Erhebungskosten im Pauschalbetrag.
 @nicht-modelliert 20007942/p80/abs6: Zufluss der Geldstrafen und Einbringung nach dem VVG. -/
-def verfahrenskosten (tag : Datum) (a : Ausgang) (uneinbringlich : Bool) : Option Kostentraeger :=
-  if a = .aufgehoben && Datum.lt tag ⟨2024, 1, 1⟩ then none
+def verfahrenskosten (tag : Datum) (verweisungVorher : Bool) (a : Ausgang) (uneinbringlich : Bool) : Option Kostentraeger :=
+  if Datum.lt tag ⟨2012, 8, 15⟩ || verweisungVorher || (a = .aufgehoben && Datum.lt tag ⟨2024, 1, 1⟩) then none
   else if uneinbringlich then some .kammer
   else match a with
     | .schuldspruch => some .beschuldigte
@@ -225,23 +243,24 @@ def verfahrenskosten (tag : Datum) (a : Ausgang) (uneinbringlich : Bool) : Optio
 def verteidigerkosten (_a : Ausgang) : Kostentraeger := .beschuldigte
 
 /-- Auch bei Freispruch trägt die beschuldigte Person ihre Verteidigerkosten (Abs 4), die Verfahrenskosten nicht (Abs 3). -/
-theorem freispruch_verteidiger (tag : Datum) :
-    verfahrenskosten tag .freispruch false = some .kammer ∧ verteidigerkosten .freispruch = .beschuldigte := by
+theorem freispruch_verteidiger (tag : Datum) (h : Datum.lt tag ⟨2012, 8, 15⟩ = false) :
+    verfahrenskosten tag false .freispruch false = some .kammer ∧ verteidigerkosten .freispruch = .beschuldigte := by
   constructor
-  · simp [verfahrenskosten]
+  · simp [verfahrenskosten, h]
   · rfl
 
 /-! ## Verwaltungsstrafe (§ 82) -/
 
-/-- § 82 Abs 1 und 2: Höchststrafe in Cent für die Verletzung der Geheimhaltungspflicht (§§ 7, 81), auch für den Versuch; `none`,
-    wenn die Tat in die Zuständigkeit der Gerichte fällt (dann keine Verwaltungsübertretung) oder offen ist, ob sie das tut.
+/-- § 82 Abs 1 und 2: Höchststrafe in Cent für die Verletzung der Geheimhaltungspflicht (§§ 7, 81), auch für den Versuch; 0, wenn
+    die Tat in die Zuständigkeit der Gerichte fällt (keine Verwaltungsübertretung); `none`, wenn offen ist, ob sie das tut.
 @key 20007942/p82/abs1
 @key 20007942/p82/abs2 -/
 def hoechststrafe (verletzt versucht : Bool) (gerichtlichStrafbar : Wertung) : Option Nat :=
   if !(verletzt || versucht) then some 0
   else match gerichtlichStrafbar with
     | .nein => some 250000
-    | _ => none
+    | .ja => some 0
+    | .offen => none
 
 /-! ## Beispiele -/
 
@@ -280,22 +299,28 @@ example : massnahmeFrist ⟨2027, 3, 1⟩ = some ⟨2027, 3, 15⟩ := by decide 
 example : massnahmeFrist ⟨2027, 3, 20⟩ = some ⟨2027, 4, 5⟩ := by decide +kernel
 example : massnahmeFrist ⟨2013, 12, 31⟩ = none := by decide +kernel
 example : massnahmeFrist ⟨2020, 3, 10⟩ = none := by decide +kernel
-example : massnahmeFaellt ⟨2027, 3, 1⟩ (some ⟨2027, 3, 15⟩) ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
-example : massnahmeFaellt ⟨2027, 3, 1⟩ (some ⟨2027, 3, 16⟩) ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
-example : massnahmeFaellt ⟨2027, 3, 1⟩ none ⟨2027, 3, 15⟩ = some .offen := by decide +kernel
-example : massnahmeFaellt ⟨2027, 3, 1⟩ none ⟨2027, 3, 16⟩ = some .ja := by decide +kernel
-example : massnahmeEndet true .nein = .ja := by decide
-example : massnahmeEndet false .offen = .offen := by decide
-example : verfahrenskosten ⟨2027, 1, 5⟩ .schuldspruch false = some .beschuldigte := by decide +kernel
-example : verfahrenskosten ⟨2027, 1, 5⟩ .schuldspruch true = some .kammer := by decide +kernel
-example : verfahrenskosten ⟨2027, 1, 5⟩ .aufgehoben false = some .kammer := by decide +kernel
-example : verfahrenskosten ⟨2023, 12, 31⟩ .aufgehoben false = none := by decide +kernel
-example : verfahrenskosten ⟨2024, 1, 1⟩ .aufgehoben false = some .kammer := by decide +kernel
-example : verfahrenskosten ⟨2023, 1, 1⟩ .freispruch false = some .kammer := by decide +kernel
+example : massnahmeFaellt ⟨2027, 3, 1⟩ false (some ⟨2027, 3, 15⟩) none ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
+example : massnahmeFaellt ⟨2027, 3, 1⟩ true (some ⟨2027, 3, 2⟩) none ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
+example : massnahmeFaellt ⟨2027, 3, 1⟩ true none (some ⟨2027, 3, 15⟩) ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
+example : massnahmeFaellt ⟨2027, 3, 1⟩ false (some ⟨2027, 3, 16⟩) none ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
+example : massnahmeFaellt ⟨2027, 3, 1⟩ false none none ⟨2027, 3, 15⟩ = some .offen := by decide +kernel
+example : massnahmeFaellt ⟨2027, 3, 1⟩ false none none ⟨2027, 3, 16⟩ = some .ja := by decide +kernel
+example : massnahmeEndet true .nein .nein = .ausserKraft := by decide
+example : massnahmeEndet false .nein .ja = .aufzuheben := by decide
+example : massnahmeEndet false .nein .nein = .bleibt := by decide
+example : massnahmeEndet false .offen .nein = .offen := by decide
+example : verfahrenskosten ⟨2027, 1, 5⟩ false .schuldspruch false = some .beschuldigte := by decide +kernel
+example : verfahrenskosten ⟨2027, 1, 5⟩ false .schuldspruch true = some .kammer := by decide +kernel
+example : verfahrenskosten ⟨2027, 1, 5⟩ false .aufgehoben false = some .kammer := by decide +kernel
+example : verfahrenskosten ⟨2023, 12, 31⟩ false .aufgehoben false = none := by decide +kernel
+example : verfahrenskosten ⟨2024, 1, 1⟩ false .aufgehoben false = some .kammer := by decide +kernel
+example : verfahrenskosten ⟨2023, 1, 1⟩ false .freispruch false = some .kammer := by decide +kernel
+example : verfahrenskosten ⟨2012, 8, 14⟩ false .freispruch false = none := by decide +kernel
+example : verfahrenskosten ⟨2013, 1, 1⟩ true .freispruch false = none := by decide +kernel
 example : verteidigerkosten .schuldspruch = .beschuldigte := by decide
 example : hoechststrafe true false .nein = some 250000 := by decide
 example : hoechststrafe false true .nein = some 250000 := by decide
-example : hoechststrafe true false .ja = none := by decide
+example : hoechststrafe true false .ja = some 0 := by decide
 example : hoechststrafe true false .offen = none := by decide
 example : hoechststrafe false false .nein = some 0 := by decide
 

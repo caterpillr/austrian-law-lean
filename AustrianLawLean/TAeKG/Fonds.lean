@@ -38,10 +38,11 @@ Das TÄKG gilt seit 15. August 2012; für Verfahren, die damals anhängig waren,
 
 Abfragen am 1. Jänner 2027 im RIS: `judikatur "TÄKG"` (Vwgh) 0 Treffer; `judikatur "TierärztekammerG"` (Vwgh) 6,
 `judikatur "TierärztekammerG 2012"` (Vwgh) 1, (Lvwg) 12 Treffer. Die Treffer zu den Fondsregeln sind:
-* **LVwG NÖ, LVwG-AV-565/001-2020** (8. April 2022, ECLI:AT:LVWGNI:2022:LVwG.AV.565.001.2020): Aufrechnung von Beiträgen mit
+* **LVwG NÖ, LVwG-AV-565/001-2020** (Erkenntnis vom 8. März 2022, Rechtssätze im RIS teils mit 8. April 2022 datiert, ECLI:AT:LVWGNI:2022:LVwG.AV.565.001.2020;
+  Revision zugelassen, ob sie erhoben wurde, ist nicht nachgeprüft): Aufrechnung von Beiträgen mit
   der Altersunterstützung (§ 45 Abs 4) im Schuldenregulierungsverfahren.
 * **LVwG NÖ, LVwG-AV-1464/001-2019** (20. Juli 2021, ECLI:AT:LVWGNI:2021:LVwG.AV.1464.001.2019): auf Leistungen aus dem
-  Notstandsfonds (§ 58) besteht kein Rechtsanspruch.
+  Notstandsfonds (§ 58) besteht kein Rechtsanspruch (Revision zugelassen, ob sie erhoben wurde, ist nicht nachgeprüft).
 * LVwG NÖ, LVwG-AV-522/001-2018 (6. September 2018) betrifft die Anfechtbarkeit der Begründung eines Bescheides und wird nicht
   verwendet.
 Der OGH-Beschluss, den das LVwG zitiert, ist nicht gelesen.
@@ -67,9 +68,12 @@ Der OGH-Beschluss, den das LVwG zitiert, ist nicht gelesen.
 Zweijahresfristen des § 46 Abs 3 bis 5 enden am gleichnamigen Tag; fällt er auf einen freien Tag, ist bis zum nächsten Werktag
 `offen`. Wann die Fristen des § 46 Abs 4 und 5 beginnen, nennt der Text nicht; der Beginn ist eine Eingabe. (3) „Entsprechend“
 in § 50 Abs 7 ist linear (Beitragsmonate durch Mindestbeitragsmonate), auf den Gesamtbetrag gerechnet und aufgerundet.
-(4) Die 5 vH Erhöhung je Nachzahlungsjahr: Lesart A jedes nachgezahlte Jahr 105 %, Lesart B das Jahr k (von hinten) 100 + 5 k %.
+(4) Die 5 vH Erhöhung je Nachzahlungsjahr: Lesart A jedes nachgezahlte Jahr 105 %, Lesart B das Jahr k (von hinten) 100 + 5 k %,
+Lesart C die Summe zu 100 + 5 n % (Beträge in Cent, die Lesarten rechnen in Hundertstel-Cent).
 (5) § 52 Abs 1: eine Ehe nach dem 65. Geburtstag der verstorbenen Person ist eine Ehe nach Erreichung des 65. Lebensjahres; am
-Geburtstag selbst `offen`. (6) Bei den Sterbefällen und Beiträgen sind Geldbeträge in Cent; nicht aufgehende Hälften sind `none`. (7) Frühjahr 2020: Welche
+Geburtstag selbst `offen`. (8) `leistungsbeginn`: „mit dem auf … folgenden Monatsersten“ führt auch bei Umständen an einem
+Monatsersten auf den nächsten; beim Alter am Monatsersten (Lebensjahr schon am Vortag vollendet) kann das einen Monat zu spät
+sein. `fruehesterEintritt` lässt den vergleichbaren Fall offen. (6) Bei den Sterbefällen und Beiträgen sind Geldbeträge in Cent; nicht aufgehende Hälften sind `none`. (7) Frühjahr 2020: Welche
 COVID-19-Regel eine Frist gehemmt oder unterbrochen hat, ist nicht geprüft; statt `nein` steht dort `offen` (`monatsfrist`).
 
 ## Nicht modelliert
@@ -106,7 +110,8 @@ def monatsfrist (anfang tag : Datum) (monate : Nat) : Wertung :=
   | w => w
 
 /-- § 45 Abs 3 Satz 2: Auf Antrag zu befreien sind Fondsmitglieder mit befristet entzogener Befugnis und stellenlos gewordene,
-    als arbeitssuchend gemeldete Pflichtmitglieder.
+    als arbeitssuchend gemeldete Pflichtmitglieder. Leistungsbezieher des Versorgungsfonds sind ohne Antrag beitragsfrei (§ 49
+    Abs 2, `ausschluss`).
 @key 20007942/p45/abs3
 @nicht-modelliert 20007942/p45/abs1: Beitragspflicht und Anspruch nach Satzung und Beitragsordnung.
 @nicht-modelliert 20007942/p45/abs2: Meldung beitragsrelevanter Daten und Höchstbeitrag nach der Satzung.
@@ -118,20 +123,20 @@ def beitragsbefreit (antrag befristetEntzogen arbeitssuchendesPflichtmitglied : 
 /-- § 45 Abs 6: Verzugszinsen bis zu 10 vH der geschuldeten Beiträge (Beträge in Cent). -/
 def verzugszinsenZulaessig (zinsen beitraege : Nat) : Bool := decide (10 * zinsen ≤ beitraege)
 
-/-- § 45 Abs 4: Auszahlung nach Aufrechnung der ausständigen Beiträge. `insolvenz`: ein Schuldenregulierungsverfahren ist
-    anhängig; `aufrechenbar`: ob sich Beitragsrückstand und Leistung damals aufrechenbar gegenüberstanden (LVwG NÖ). `none`, wenn
-    das offen ist.
+/-- § 45 Abs 4: Auszahlung nach Aufrechnung der ausständigen Beiträge. `insolvenzforderung`: der Rückstand war Forderung in einem
+    Schuldenregulierungsverfahren (auch in einem schon beendeten); `aufrechenbar`: ob sich Beitragsrückstand und Leistung bis zur
+    Annahme des Zahlungsplans aufrechenbar gegenüberstanden (LVwG NÖ). `none`, wenn das offen ist.
 @key 20007942/p45/abs4 -/
-def auszahlung (leistung rueckstand : Nat) (insolvenz : Bool) (aufrechenbar : Wertung) : Option Nat :=
-  if !insolvenz then some (leistung - rueckstand)
+def auszahlung (leistung rueckstand : Nat) (insolvenzforderung : Bool) (aufrechenbar : Wertung) : Option Nat :=
+  if !insolvenzforderung then some (leistung - rueckstand)
   else match aufrechenbar with
     | .ja => some (leistung - rueckstand)
     | .nein => some leistung
     | .offen => none
 
-/-- **Rechtsprechungssatz** (LVwG NÖ, LVwG-AV-565/001-2020, ECLI:AT:LVWGNI:2022:LVwG.AV.565.001.2020): Standen sich
-    Beitragsrückstand und Altersunterstützung im Schuldenregulierungsverfahren nicht aufrechenbar gegenüber, wird nicht
-    aufgerechnet, auch wenn ein Rückstand besteht. -/
+/-- **Rechtsprechungssatz** (LVwG NÖ, LVwG-AV-565/001-2020, ECLI:AT:LVWGNI:2022:LVwG.AV.565.001.2020; Revision zugelassen):
+    Standen sich der Beitragsrückstand eines Schuldenregulierungsverfahrens und die Altersunterstützung nicht aufrechenbar
+    gegenüber, wird nicht aufgerechnet, auch wenn der Rückstand besteht. -/
 theorem aufrechnung_insolvenz_nein (leistung rueckstand : Nat) :
     auszahlung leistung rueckstand true .nein = some leistung := rfl
 
@@ -149,13 +154,14 @@ def leistungsbeginn (umstaende antrag : Datum) : Option Datum :=
   | .nein => some (monatsersterNach antrag)
   | .offen => none
 
-/-- § 46 Abs 2: Ausschluss aus dem Fonds, wenn das Mitglied trotz Mahnung schuldhaft im Rückstand bleibt; nicht bei
-    Leistungsbezug (§ 49 Abs 2: Leistungsbezieher sind beitragsfrei).
+/-- § 46 Abs 2: Ausschluss aus dem betreffenden Fonds, wenn das Mitglied trotz Mahnung schuldhaft im Rückstand bleibt, außer
+    § 49 Abs 2 ist anzuwenden: Bezieher einer Leistung des Versorgungsfonds sind für diese Zeit beitragsfrei
+    (`beziehtVersorgungsleistung` betrifft nur den Versorgungsfonds und die Bezugszeit).
 @key 20007942/p46/abs2
 @key 20007942/p49/abs2
 @nicht-modelliert 20007942/p46/abs1: Vorschreibung durch Rückstandsausweis (Exekutionstitel). -/
-def ausschluss (gemahnt rueckstand bezieht : Bool) (schuldhaft : Wertung) : Wertung :=
-  if gemahnt && rueckstand && !bezieht then schuldhaft else .nein
+def ausschluss (gemahnt rueckstand beziehtVersorgungsleistung : Bool) (schuldhaft : Wertung) : Wertung :=
+  if gemahnt && rueckstand && !beziehtVersorgungsleistung then schuldhaft else .nein
 
 /-- § 46 Abs 3: Zu Unrecht eingezahlte Beiträge sind nur innerhalb von zwei Jahren ab Bekanntwerden zurückzufordern.
 @key 20007942/p46/abs3 -/
@@ -163,13 +169,14 @@ def beitragsrueckforderung (bekannt gefordert : Datum) : Wertung :=
   monatsfrist bekannt gefordert 24
 
 /-- § 46 Abs 4: Ansprüche auf Fondsleistungen verjähren innerhalb von zwei Jahren ab `beginn`; bei triftigen Gründen kann das
-    Kuratorium Ausnahmen bewilligen. Nach Fristende: `nein`, wenn Gründe ausscheiden, sonst `offen`.
+    Kuratorium Ausnahmen bewilligen, im Übrigen gilt bürgerliches Recht (`gehemmtOderUnterbrochen`: Hemmung oder Unterbrechung
+    nach dem ABGB, als Wertung). Nach Fristende: `nein`, wenn beides ausscheidet, sonst `offen`.
 @key 20007942/p46/abs4 -/
-def leistungDurchsetzbar (beginn geltend : Datum) (triftigeGruende : Wertung) : Wertung :=
+def leistungDurchsetzbar (beginn geltend : Datum) (triftigeGruende gehemmtOderUnterbrochen : Wertung) : Wertung :=
   match monatsfrist beginn geltend 24 with
   | .ja => .ja
   | .offen => .offen
-  | .nein => if triftigeGruende = .nein then .nein else .offen
+  | .nein => if triftigeGruende = .nein ∧ gehemmtOderUnterbrochen = .nein then .nein else .offen
 
 /-- § 46 Abs 5: Zu Unrecht erbrachte Fondsleistungen können nur innerhalb von zwei Jahren ab `beginn` zurückgefordert werden.
 @key 20007942/p46/abs5 -/
@@ -193,7 +200,7 @@ structure Fondsperson where
   ruhegenuss : Bool
   gleichwertigesVersorgungswerk : Bool
 
-/-- § 47 Abs 1 und 2: Pflichtzugehörigkeit zum Versorgungsfonds.
+/-- § 47 Abs 1 und 2: Pflichtzugehörigkeit zum Versorgungsfonds, ohne die Befreiung auf Antrag nach Abs 3 (`befreiungVersorgung`).
 @key 20007942/p47/abs1
 @key 20007942/p47/abs2 -/
 def versorgungspflicht (p : Fondsperson) : Bool :=
@@ -201,7 +208,7 @@ def versorgungspflicht (p : Fondsperson) : Bool :=
     && !p.gleichwertigesVersorgungswerk
 
 /-- § 47 Abs 3: Auf Antrag zu befreien: nur im Arbeitsverhältnis und monatlich brutto weniger als der Richtsatz des § 293 Abs 1
-    lit a sublit bb ASVG (`richtsatz`, Cent; der Wert ist Eingabe).
+    lit a sublit bb ASVG (`richtsatz`, Cent; der Wert ist Eingabe; der Richtsatz zählt 14-mal im Jahr, `brutto` ist der Monatsbezug).
 @key 20007942/p47/abs3
 @nicht-modelliert 20007942/p47/abs4: Freiwilliger Beitritt gegen Nachzahlung; Höhe nach Satzung. -/
 def befreiungVersorgung (antrag nurArbeitsverhaeltnis : Bool) (brutto richtsatz : Nat) : Bool :=
@@ -210,9 +217,10 @@ def befreiungVersorgung (antrag nurArbeitsverhaeltnis : Bool) (brutto richtsatz 
 /-! ## Beitragsmonate und Nachzahlung (§ 49) -/
 
 /-- § 49 Abs 3: frühestmöglicher Eintrittszeitpunkt: der Monatserste nach dem 35. Geburtstag; bei Geburtstag am Monatsersten
-    `none` (der Tag selbst oder der nächste). -/
-def fruehesterEintritt (geburt : Datum) : Option Datum :=
-  if geburt.tag = 1 then none else some (monatsersterNach (geburt.plusJahre 35))
+    `none` (das Lebensjahr ist schon am Vortag um 24 Uhr erreicht, der Erste kann der folgende sein) und wenn schon vorher eine
+    Beitragspflicht bestand (dann gilt diese Regel nicht). -/
+def fruehesterEintritt (geburt : Datum) (bisherKeineBeitragspflicht : Bool) : Option Datum :=
+  if !bisherKeineBeitragspflicht || geburt.tag = 1 then none else some (monatsersterNach (geburt.plusJahre 35))
 
 /-- § 49 Abs 3 letzter Satz: nach Erreichung des 55. Lebensjahres keine Nachzahlung; am Geburtstag selbst `offen`.
 @key 20007942/p49/abs3
@@ -221,22 +229,27 @@ def nachzahlungZulaessig (geburt eintritt : Datum) : Wertung :=
   if Datum.lt eintritt (geburt.plusJahre 55) then .ja
   else if Datum.lt (geburt.plusJahre 55) eintritt then .nein else .offen
 
-/-- Lesart A der 5 vH: jedes nachgezahlte Jahr zu 105 % (Beträge in Cent, ältestes zuerst). -/
+/-- Lesart A der 5 vH: jedes nachgezahlte Jahr zu 105 % (Eingaben in Cent, ältestes zuerst; das Ergebnis aller drei Lesarten in Hundertstel-Cent). -/
 def nachzahlungA (jahre : List Nat) : Nat := (jahre.map (fun b => 105 * b)).sum
 
 /-- Lesart B: das k-te Jahr vor dem Eintritt zu 100 + 5 k %. -/
 def nachzahlungB (jahre : List Nat) : Nat :=
   (jahre.reverse.zipIdx.map (fun p => (100 + 5 * (p.2 + 1)) * p.1)).sum
 
+/-- Lesart C: die ganze Summe zu 100 + 5 n %, n die Zahl der Nachzahlungsjahre. -/
+def nachzahlungC (jahre : List Nat) : Nat := (100 + 5 * jahre.length) * jahre.sum
+
 /-- § 49 Abs 3 Satz 2 (auch § 56 Abs 3): die Nachzahlung in Cent; `none`, wenn die Lesarten auseinandergehen oder nicht ganze
     Cent ergeben. -/
 def nachzahlung (jahre : List Nat) : Option Nat :=
-  if nachzahlungA jahre = nachzahlungB jahre ∧ nachzahlungA jahre % 100 = 0 then some (nachzahlungA jahre / 100) else none
+  if nachzahlungA jahre = nachzahlungB jahre ∧ (jahre = [] ∨ nachzahlungA jahre = nachzahlungC jahre)
+      ∧ nachzahlungA jahre % 100 = 0 then some (nachzahlungA jahre / 100) else none
 
 /-- Bei zwei Jahren zu je 1000 Euro gehen die Lesarten auseinander; bei einem Jahr sind sie gleich. -/
 theorem nachzahlung_lesarten :
     nachzahlung [100000] = some 105000 ∧ nachzahlung [100000, 100000] = none ∧
-    nachzahlungA [100000, 100000] = 21000000 ∧ nachzahlungB [100000, 100000] = 21500000 := by decide +kernel
+    nachzahlungA [100000, 100000] = 21000000 ∧ nachzahlungB [100000, 100000] = 21500000 ∧
+    nachzahlungC [100000, 100000] = 22000000 := by decide +kernel
 
 /-- § 49 Abs 4: Die Mindestbeitragsmonate der Satzung müssen zwischen 360 und 420 liegen.
 @key 20007942/p49/abs4 -/
@@ -271,16 +284,25 @@ def regelalter (stichtag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus : 
     | none => some 68
   else some (tab.getD 65)
 
-/-- § 50 Abs 1 und 2: ob am Tag `tag` das maßgebliche Lebensjahr vollendet ist. -/
+/-- § 50 Abs 1 und 2: ob am Tag `stichtag` das maßgebliche Lebensjahr vollendet ist. Nur das Alter; dass nach einer vorzeitigen
+    Unterstützung nicht mehr erhöht wird (§ 50 Abs 3 Satz 3), ist damit nicht verknüpft. -/
 def altersanspruch (stichtag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus : Bool) : Option Bool :=
   (regelalter stichtag weiblich geburt uebtAus).map (fun a => Datum.le (geburt.plusJahre a) stichtag)
 
-/-- § 50 Abs 3 Satz 1: vorzeitige Altersunterstützung: Pension aus einer gesetzlichen Pensionsversicherung und 55 (Frauen) bzw.
-    60 Jahre (Männer) vollendet, das Regelalter noch nicht.
+/-- § 50 Abs 3 Satz 1: vorzeitige Altersunterstützung: Pension aus einer gesetzlichen Pensionsversicherung, gewährt nach
+    Vollendung des 55. (Frauen) bzw. 60. Lebensjahres (Männer), Regelalter am Tag `stichtag` noch nicht erreicht. Ist die
+    Pension schon vorher gewährt worden, `none` (Lesart offen); ohne Pension `nein`.
 @key 20007942/p50/abs3 -/
-def vorzeitigBerechtigt (tag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus pension : Bool) : Option Bool :=
-  (altersanspruch tag weiblich geburt uebtAus).map (fun regulaer =>
-    pension && !regulaer && Datum.le (geburt.plusJahre (if weiblich then 55 else 60)) tag)
+def vorzeitigBerechtigt (stichtag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus : Bool) (pensionGewaehrtAm : Option Datum) :
+    Option Bool :=
+  (altersanspruch stichtag weiblich geburt uebtAus).bind (fun regulaer =>
+    let grenze := geburt.plusJahre (if weiblich then 55 else 60)
+    match pensionGewaehrtAm with
+    | none => some false
+    | some p =>
+      if regulaer || !Datum.le grenze stichtag then some false
+      else if !Datum.le grenze p then none
+      else some (Datum.le p stichtag))
 
 /-- § 50 Abs 3 Satz 2 und 3: die vorzeitige Altersunterstützung ist die Hälfte der regulären (Cent); sie wird nicht erhöht.
     `none` bei ungeradem Betrag. -/
@@ -305,14 +327,15 @@ inductive Altersleistung where
   deriving DecidableEq, Repr
 
 /-- § 50 Abs 7: die Altersunterstützung bei `monate` Beitragsmonaten und `mindest` Mindestbeitragsmonaten; `voll` ist die volle
-    Altersunterstützung (Cent). `none`, wenn die Mindestmonate außerhalb von § 49 Abs 4 liegen.
+    Altersunterstützung (Cent). `nachgezahlt`: die Beiträge für die Zeit zwischen frühestmöglichem und tatsächlichem Eintritt sind
+    nachgezahlt (§ 49 Abs 3: die Mindestmonate „oder“ Nachzahlung). `none`, wenn die Mindestmonate außerhalb von § 49 Abs 4 liegen.
 @key 20007942/p50/abs7
 @nicht-modelliert 20007942/p50/abs6: Zusatzleistung durch die Delegiertenversammlung.
 @nicht-modelliert 20007942/p50/abs8: Staffelung durch die Satzung. -/
-def altersleistung (voll monate mindest : Nat) : Option Altersleistung :=
+def altersleistung (voll monate mindest : Nat) (nachgezahlt : Bool) : Option Altersleistung :=
   if !mindestmonateZulaessig mindest then none
+  else if nachgezahlt || mindest ≤ monate then some (.voll voll)
   else if monate < 13 then some .kein
-  else if mindest ≤ monate then some (.voll voll)
   else if monate < 120 then some (.anteiligOderAbfindung (anteilig voll monate mindest))
   else some (.anteilig (anteilig voll monate mindest))
 
@@ -400,20 +423,21 @@ def waise (minderjaehrig selbsterhaltungsfaehig familienbeihilfe : Bool) : Wertu
   else if familienbeihilfe then .offen else .nein
 
 /-- § 52 Abs 4 und 5: Gesamtbetrag in Prozent der Altersunterstützung für Witwe oder Witwer und `halbwaisen` Halbwaisen. Bei
-    gemeinsamem Haushalt nie mehr als 100 %, außer das Kuratorium erhöht (`erhoehung`) bei mehr als drei unversorgten
-    minderjährigen Kindern bis 150 %; `none`, wenn mehr als drei Kinder und der Antrag noch offen ist.
+    gemeinsamem Haushalt höchstens 100 %, außer das Kuratorium kann bei mehr als drei unversorgten minderjährigen Kindern
+    (`unversorgteMinderjaehrige`) auf Antrag „bis zum eineinhalbfachen“ erhöhen: ist erhöht (`.ja`) oder der Antrag offen, ist der
+    Betrag nach dem Ermessen des Kuratoriums nicht bestimmt (`none`).
 @key 20007942/p52/abs4
 @key 20007942/p52/abs5
 @nicht-modelliert 20007942/p52/abs6: Rechnung von der Altersunterstützung, die mit 65 gebührt hätte. -/
-def witwePlusHalbwaisen (halbwaisen : Nat) (gemeinsamerHaushalt : Bool) (erhoehung : Wertung) : Option Nat :=
+def witwePlusHalbwaisen (halbwaisen unversorgteMinderjaehrige : Nat) (gemeinsamerHaushalt : Bool) (erhoehung : Wertung) :
+    Option Nat :=
   let summe := 60 + 15 * halbwaisen
   if !gemeinsamerHaushalt then some summe
   else if summe ≤ 100 then some summe
-  else if halbwaisen ≤ 3 then some 100
+  else if unversorgteMinderjaehrige ≤ 3 then some 100
   else match erhoehung with
-    | .ja => some (min summe 150)
     | .nein => some 100
-    | .offen => none
+    | _ => none
 
 /-- § 52 Abs 4 Z 2 und 3: Vollwaisen 30 vH, Halbwaisen 15 vH. -/
 def waisenProzent (vollwaise : Bool) : Nat := if vollwaise then 30 else 15
@@ -475,30 +499,36 @@ inductive Notstand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 1: bei unverschuldeter Notlage oder begründetem Härtefall kann unterstützt werden; ein Ergebnis `Anspruch` gibt es
-    nicht.
+/-- § 58 Abs 1: Fondsmitgliedern und ihren Hinterbliebenen (`berechtigtenKreis`) kann bei unverschuldeter Notlage oder
+    begründetem Härtefall geholfen werden, nach den Richtlinien der Satzung und unter Berücksichtigung der Verhältnisse; ein
+    Ergebnis `Anspruch` gibt es nicht.
 @key 20007942/p58/abs1 -/
-def notstand (unverschuldeteNotlage haertefall : Wertung) : Notstand :=
+def notstand (berechtigtenKreis : Bool) (unverschuldeteNotlage haertefall : Wertung) : Notstand :=
+  if !berechtigtenKreis then .nichtVorgesehen else
   match Wertung.oder unverschuldeteNotlage haertefall with
   | .ja => .kannGewaehrtWerden
   | .nein => .nichtVorgesehen
   | .offen => .offen
 
-/-- **Rechtsprechungssatz** (LVwG NÖ, LVwG-AV-1464/001-2019, ECLI:AT:LVWGNI:2021:LVwG.AV.1464.001.2019): Auf Leistungen aus dem
-    Notstandsfonds besteht kein Rechtsanspruch. Im Modell gibt es keinen Ausgang `Anspruch`; auch die feststehende Notlage führt
-    nur zu `kannGewaehrtWerden`. -/
-theorem notstand_nie_anspruch (u h : Wertung) (hu : u = .ja ∨ h = .ja) : notstand u h = .kannGewaehrtWerden := by
+/-- **Rechtsprechungssatz** (LVwG NÖ, LVwG-AV-1464/001-2019, ECLI:AT:LVWGNI:2021:LVwG.AV.1464.001.2019; Revision zugelassen): Auf
+    Leistungen aus dem Notstandsfonds besteht kein Rechtsanspruch. Im Modell gibt es keinen Ausgang `Anspruch`; auch die
+    feststehende Notlage führt nur zu `kannGewaehrtWerden`. -/
+theorem notstand_nie_anspruch (u h : Wertung) (hu : u = .ja ∨ h = .ja) : notstand true u h = .kannGewaehrtWerden := by
   cases u <;> cases h <;> simp_all [notstand, Wertung.oder]
 
 /-- § 58 Abs 2: Legt die Landesstellenpräsidentin den Antrag nicht binnen drei Monaten vor, kann er beim Kuratorium unmittelbar
-    gestellt werden. `ja` nach dem Fristende, `nein` davor, am freien Tag dazwischen `offen`.
+    gestellt werden. `vorgelegtAm` ist der Tag der Vorlage: rechtzeitige Vorlage `nein`; eine verspätete Vorlage `offen` (der Text
+    sagt nicht, ob das Recht erlischt); sonst `ja` nach dem Fristende, `nein` davor.
 @key 20007942/p58/abs2 -/
-def unmittelbarBeimKuratorium (einbringung : Datum) (vorgelegt : Bool) (tag : Datum) : Wertung :=
-  if vorgelegt then .nein else
-  match monatsfrist einbringung tag 3 with
-  | .ja => .nein
-  | .nein => .ja
-  | .offen => .offen
+def unmittelbarBeimKuratorium (einbringung : Datum) (vorgelegtAm : Option Datum) (tag : Datum) : Wertung :=
+  match vorgelegtAm with
+  | some v => (match monatsfrist einbringung v 3 with
+      | .ja => .nein
+      | _ => .offen)
+  | none => match monatsfrist einbringung tag 3 with
+    | .ja => .nein
+    | .nein => .ja
+    | .offen => .offen
 
 /-- § 59 Abs 2: Beginnt oder endet die Fondsmitgliedschaft im Jahr, ist der ganze Jahresbeitrag (Cent) zu entrichten.
 @key 20007942/p59/abs2
@@ -547,10 +577,11 @@ example : beitragsrueckforderung ⟨2019, 3, 1⟩ ⟨2022, 6, 1⟩ = .nein := by
 /-- Beispiel: 28. Februar 2027 ist ein Sonntag: am 1. März offen, am 2. März nein. -/
 example : beitragsrueckforderung ⟨2025, 2, 28⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 example : beitragsrueckforderung ⟨2025, 2, 28⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
-example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .ja := by decide +kernel
-example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .nein := by decide +kernel
-example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = .offen := by decide +kernel
-example : leistungDurchsetzbar ⟨2025, 2, 28⟩ ⟨2027, 3, 1⟩ .nein = .offen := by decide +kernel
+example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .nein .nein = .ja := by decide +kernel
+example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .nein .nein = .nein := by decide +kernel
+example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .ja .nein = .offen := by decide +kernel
+example : leistungDurchsetzbar ⟨2025, 2, 28⟩ ⟨2027, 3, 1⟩ .nein .nein = .offen := by decide +kernel
+example : leistungDurchsetzbar ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .nein .offen = .offen := by decide +kernel
 example : leistungsrueckforderung ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 example : leistungsrueckforderung ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
 example : nachAustritt ⟨2027, 5, 31⟩ ⟨2027, 5, 31⟩ = .ja := by decide +kernel
@@ -571,8 +602,9 @@ example : befreiungVersorgung true true 99999 100000 = true := by decide
 example : befreiungVersorgung true true 100000 100000 = false := by decide
 example : befreiungVersorgung false true 1 100000 = false := by decide
 example : befreiungVersorgung true false 1 100000 = false := by decide
-example : fruehesterEintritt ⟨1990, 3, 15⟩ = some ⟨2025, 4, 1⟩ := by decide +kernel
-example : fruehesterEintritt ⟨1990, 3, 1⟩ = none := by decide +kernel
+example : fruehesterEintritt ⟨1990, 3, 15⟩ true = some ⟨2025, 4, 1⟩ := by decide +kernel
+example : fruehesterEintritt ⟨1990, 3, 1⟩ true = none := by decide +kernel
+example : fruehesterEintritt ⟨1990, 3, 15⟩ false = none := by decide +kernel
 example : nachzahlungZulaessig ⟨1970, 5, 20⟩ ⟨2025, 5, 19⟩ = .ja := by decide +kernel
 example : nachzahlungZulaessig ⟨1970, 5, 20⟩ ⟨2025, 5, 20⟩ = .offen := by decide +kernel
 example : nachzahlungZulaessig ⟨1970, 5, 20⟩ ⟨2025, 5, 21⟩ = .nein := by decide +kernel
@@ -605,11 +637,12 @@ example : regelalter ⟨2021, 6, 1⟩ false ⟨1955, 1, 1⟩ true = some 65 := b
 example : regelalter ⟨2021, 5, 31⟩ false ⟨1955, 1, 1⟩ false = some 65 := by decide +kernel
 example : regelalter ⟨2020, 1, 1⟩ true ⟨1955, 1, 1⟩ true = none := by decide +kernel
 example : regelalter ⟨2012, 8, 14⟩ false ⟨1945, 1, 1⟩ false = none := by decide +kernel
-example : vorzeitigBerechtigt ⟨2027, 1, 1⟩ false ⟨1967, 1, 1⟩ true true = some true := by decide +kernel
-example : vorzeitigBerechtigt ⟨2026, 12, 31⟩ false ⟨1967, 1, 1⟩ true true = some false := by decide +kernel
-example : vorzeitigBerechtigt ⟨2027, 1, 1⟩ false ⟨1967, 1, 1⟩ true false = some false := by decide +kernel
-example : vorzeitigBerechtigt ⟨2032, 1, 1⟩ false ⟨1967, 1, 1⟩ true true = some false := by decide +kernel
-example : vorzeitigBerechtigt ⟨2023, 1, 1⟩ true ⟨1968, 1, 1⟩ true true = some true := by decide +kernel
+example : vorzeitigBerechtigt ⟨2027, 1, 1⟩ false ⟨1967, 1, 1⟩ true (some ⟨2027, 1, 1⟩) = some true := by decide +kernel
+example : vorzeitigBerechtigt ⟨2026, 12, 31⟩ false ⟨1967, 1, 1⟩ true (some ⟨2026, 1, 1⟩) = some false := by decide +kernel
+example : vorzeitigBerechtigt ⟨2027, 1, 1⟩ false ⟨1967, 1, 1⟩ true none = some false := by decide +kernel
+example : vorzeitigBerechtigt ⟨2032, 1, 1⟩ false ⟨1967, 1, 1⟩ true (some ⟨2027, 1, 1⟩) = some false := by decide +kernel
+example : vorzeitigBerechtigt ⟨2023, 1, 1⟩ true ⟨1968, 1, 1⟩ true (some ⟨2023, 1, 1⟩) = some true := by decide +kernel
+example : vorzeitigBerechtigt ⟨2027, 1, 1⟩ false ⟨1967, 1, 1⟩ true (some ⟨2026, 1, 1⟩) = none := by decide +kernel
 example : vorzeitigBetrag 100000 = some 50000 := by decide
 example : vorzeitigBetrag 100001 = none := by decide
 example : grundleistungJahr = 742000 := by decide
@@ -617,13 +650,14 @@ example : grundleistungJahr = 742000 := by decide
 /-- Beispiel: 530 Euro, 200 von 360 Monaten: 294,44… Euro, aufgerundet 295 Euro. -/
 example : anteilig 53000 200 360 = 29500 := by decide
 example : anteilig 53000 180 360 = 26500 := by decide
-example : altersleistung 53000 12 360 = some .kein := by decide
-example : altersleistung 53000 13 360 = some (.anteiligOderAbfindung 2000) := by decide
-example : altersleistung 53000 119 360 = some (.anteiligOderAbfindung 17600) := by decide
-example : altersleistung 53000 120 360 = some (.anteilig 17700) := by decide
-example : altersleistung 53000 360 360 = some (.voll 53000) := by decide
-example : altersleistung 53000 500 420 = some (.voll 53000) := by decide
-example : altersleistung 53000 100 359 = none := by decide
+example : altersleistung 53000 12 360 false = some .kein := by decide
+example : altersleistung 53000 13 360 false = some (.anteiligOderAbfindung 2000) := by decide
+example : altersleistung 53000 119 360 false = some (.anteiligOderAbfindung 17600) := by decide
+example : altersleistung 53000 120 360 false = some (.anteilig 17700) := by decide
+example : altersleistung 53000 360 360 false = some (.voll 53000) := by decide
+example : altersleistung 53000 500 420 false = some (.voll 53000) := by decide
+example : altersleistung 53000 100 359 false = none := by decide
+example : altersleistung 53000 200 360 true = some (.voll 53000) := by decide
 example : 53000 * 200 ≤ anteilig 53000 200 360 * 360 ∧ anteilig 53000 200 360 * 360 < 53000 * 200 + 100 * 360 :=
   anteilig_aufgerundet 53000 200 360 (by decide)
 example : anteilig 53000 100 360 ≤ anteilig 53000 200 360 := taekg_anteilig_mono 53000 100 200 360 (by decide)
@@ -661,13 +695,13 @@ example : waise true false false = .ja := by decide
 example : waise true true true = .nein := by decide
 example : waise false false true = .offen := by decide
 example : waise false false false = .nein := by decide
-example : witwePlusHalbwaisen 2 true .nein = some 90 := by decide
-example : witwePlusHalbwaisen 3 true .nein = some 100 := by decide
-example : witwePlusHalbwaisen 3 false .nein = some 105 := by decide
-example : witwePlusHalbwaisen 4 true .nein = some 100 := by decide
-example : witwePlusHalbwaisen 4 true .ja = some 120 := by decide
-example : witwePlusHalbwaisen 7 true .ja = some 150 := by decide
-example : witwePlusHalbwaisen 4 true .offen = none := by decide
+example : witwePlusHalbwaisen 2 2 true .nein = some 90 := by decide
+example : witwePlusHalbwaisen 3 3 true .nein = some 100 := by decide
+example : witwePlusHalbwaisen 3 3 false .nein = some 105 := by decide
+example : witwePlusHalbwaisen 4 4 true .nein = some 100 := by decide
+example : witwePlusHalbwaisen 4 4 true .ja = none := by decide
+example : witwePlusHalbwaisen 4 3 true .ja = some 100 := by decide
+example : witwePlusHalbwaisen 4 4 true .offen = none := by decide
 example : waisenProzent true = 30 := by decide
 example : waisenProzent false = 15 := by decide
 
@@ -694,14 +728,16 @@ example : nachzahlungSterbekasse ⟨1990, 5, 20⟩ ⟨2025, 5, 21⟩ = .ja := by
 example : nachzahlungSterbekasse ⟨1990, 5, 20⟩ ⟨2025, 5, 19⟩ = .nein := by decide +kernel
 example : nachzahlungSterbekasse ⟨1990, 5, 20⟩ ⟨2025, 5, 20⟩ = .offen := by decide +kernel
 
-example : notstand .ja .nein = .kannGewaehrtWerden := by decide
-example : notstand .nein .nein = .nichtVorgesehen := by decide
-example : notstand .offen .nein = .offen := by decide
+example : notstand true .ja .nein = .kannGewaehrtWerden := by decide
+example : notstand true .nein .nein = .nichtVorgesehen := by decide
+example : notstand true .offen .nein = .offen := by decide
+example : notstand false .ja .ja = .nichtVorgesehen := by decide
 /-- Beispiel zum Rechtsprechungssatz: feststehende unverschuldete Notlage, kein Anspruch. -/
-example : notstand .ja .offen = .kannGewaehrtWerden := notstand_nie_anspruch _ _ (Or.inl rfl)
-example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ false ⟨2027, 6, 1⟩ = .nein := by decide +kernel
-example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ false ⟨2027, 6, 2⟩ = .ja := by decide +kernel
-example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ true ⟨2027, 6, 2⟩ = .nein := by decide +kernel
+example : notstand true .ja .offen = .kannGewaehrtWerden := notstand_nie_anspruch _ _ (Or.inl rfl)
+example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ none ⟨2027, 6, 1⟩ = .nein := by decide +kernel
+example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ none ⟨2027, 6, 2⟩ = .ja := by decide +kernel
+example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ (some ⟨2027, 5, 31⟩) ⟨2027, 6, 2⟩ = .nein := by decide +kernel
+example : unmittelbarBeimKuratorium ⟨2027, 3, 1⟩ (some ⟨2027, 7, 1⟩) ⟨2027, 7, 2⟩ = .offen := by decide +kernel
 example : notstandsbeitrag 12000 true = 12000 := by decide
 example : notstandsbeitrag 12000 false = 0 := by decide
 
