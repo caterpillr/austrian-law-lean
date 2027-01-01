@@ -1,4 +1,4 @@
-{"land": "Burgenland", "kurz": "Bgld. NG 1990", "gesetzesnummer": "10000254", "titel": "Burgenländisches Naturschutz- und Landschaftspflegegesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 136,"eintraege":[
+{"land": "Burgenland", "kurz": "Bgld. NG 1990", "gesetzesnummer": "10000254", "titel": "Burgenländisches Naturschutz- und Landschaftspflegegesetz", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 136,"eintraege":[
 ["§ 0","LBG40028931","Norm","",[]],
 ["§ 1","LBG40027853","Paragraph","Zielsetzungen",[["g1","I. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LBG12003949","Paragraph","Aufgaben",[]],
@@ -14,7 +14,7 @@
 ["§ 10","LBG40004546","Paragraph","Ausgleich ökologischer Nachteile",[]],
 ["§ 11","LBG40022999","Paragraph","Verbot der Verunstaltung der freien Landschaft",[["g1","III. Abschnitt"],["g2","Verbote zum Schutz des Erholungsraumes"]]],
 ["§ 11a","LBG40017816","Paragraph","Bewilligung von Werbeeinrichtungen",[]],
-["§ 12","LBG12006146","Paragraph","Campieren und Abstellen von Wohnwagen und Wohnmobilen",[]],
+["§ 12","LBG40029906","Paragraph","Campieren und Abstellen von Wohnwagen und Wohnmobilen",[]],
 ["§ 13","LBG40009903","Paragraph","Sonderbestimmungen für den Neusiedler See",[["g1","IV. Abschnitt"],["g2","Schutz von Pflanzen und Tieren"]]],
 ["§ 14","LBG12006148","Paragraph","Allgemeine Schutzbestimmungen",[]],
 ["§ 15","LBG40023000","Paragraph","Rote Liste",[]],
@@ -105,11 +105,11 @@
 ["§ 76","LBG40023020","Paragraph","Mitwirkung bei der Vollziehung",[["g1","XV. Abschnitt"],["g2","Schlußbestimmungen"]]],
 ["§ 76a","LBG40027873","Paragraph","Berichtspflicht",[]],
 ["§ 77","LBG40004590","Paragraph","Eigener Wirkungsbereich der Gemeinde",[]],
-["§ 78","LBG40021614","Paragraph","Strafbestimmungen",[]],
+["§ 78","LBG40029907","Paragraph","Strafbestimmungen",[]],
 ["§ 78a","LBG40023021","Paragraph","",[]],
 ["§ 79","LBG12003996","Paragraph","Mitwirkung der Naturschutzbehörde",[]],
 ["§ 79a","LBG40001577","Paragraph","Verweis auf landesgesetzliche Vorschriften",[]],
-["§ 80","LBG40028938","Paragraph","Inkrafttreten, Außerkrafttreten",[]],
+["§ 80","LBG40029908","Paragraph","Inkrafttreten, Außerkrafttreten",[]],
 ["§ 81","LBG40027875","Paragraph","Übergangsbestimmungen",[]],
 ["§ 81a","LBG40023024","Paragraph","",[]],
 ["§ 82","LBG40017813","Paragraph","",[]],

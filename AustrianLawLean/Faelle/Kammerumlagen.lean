@@ -64,7 +64,7 @@ theorem gasthaus_ku2 :
     ku2 2026 655000 false hoechstKu2Land = 1899 ∧
     ku2 2026 280000 true hoechstKu2Land = 0 ∧ ku2 2027 280000 true hoechstKu2Land = 0 ∧
     ku2 2028 280000 true hoechstKu2Land = 812 ∧
-    ku2Grundlage 2026 655000 false = FLAG.Dienstgeberbeitrag.grundlage 655000 := by
+    ku2Grundlage 2026 655000 false = FLAG.Dienstgeberbeitrag.grundlage 2026 655000 := by
   decide
 
 /-- Teil 3: Arbeiterkammerumlage im Monat bei 0,5 Prozent: Koch 16,00, Servicekraft 12,00, Küchenhilfe 14,00 Euro, Lehrling nichts; zusammen 42,00 Euro; Vergütung der Träger 0,63 Euro, an die Kammer 41,37 Euro. -/

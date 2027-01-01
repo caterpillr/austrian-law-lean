@@ -1,9 +1,9 @@
-{"land": "Oberösterreich", "kurz": "Oö. GVG 1994", "gesetzesnummer": "10000413", "titel": "Oö. Grundverkehrsgesetz 1994", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 39,"eintraege":[
+{"land": "Oberösterreich", "kurz": "Oö. GVG 1994", "gesetzesnummer": "10000413", "titel": "Oö. Grundverkehrsgesetz 1994", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 39,"eintraege":[
 ["§ 0","LOO11000415","Norm","",[]],
 ["§ 1","LOO40018975","Paragraph","Zielsetzung, Geltungsbereich",[["g1","1. HAUPTSTÜCK"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LOO40022310","Paragraph","Begriffsbestimmungen",[]],
 ["§ 3","LOO40003916","Paragraph","",[["g1","2. HAUPTSTÜCK"],["g1","I. ABSCHNITT"],["g2","Rechtserwerb an land- oder forstwirtschaftlichen Grundstücken"]]],
-["§ 4","LOO40018977","Paragraph","Genehmigungsbedürftigkeit",[]],
+["§ 4","LOO40027112","Paragraph","Genehmigungsbedürftigkeit",[]],
 ["§ 5","LOO40025106","Paragraph","Erwerb durch Nicht-Selbstbewirtschafter",[]],
 ["§ 6","LOO40018979","Paragraph","Vorbehaltsgebiete",[["g1","II. ABSCHNITT"],["g2","Rechtserwerb an Baugrundstücken"]]],
 ["§ 7","LOO40003919","Paragraph","Freizeitwohnsitze im Vorbehaltsgebiet",[]],
@@ -26,9 +26,9 @@
 ["§ 24","LOO12005650","Paragraph","Feststellungsklage",[["g1","III. ABSCHNITT"],["g2","Umgehungshandlung"]]],
 ["§ 25","LOO40018989","Paragraph","Behörden",[["g1","5. HAUPTSTÜCK"],["g1","I. ABSCHNITT"],["g2","Vollziehung, Administrationsbestimmungen"]]],
 ["§ 26","LOO40014441","Paragraph","Zusammensetzung der Grundverkehrskommissionen",[]],
-["§ 27","LOO40014442","Paragraph","Bestellungsvoraussetzungen",[]],
+["§ 27","LOO40027113","Paragraph","Bestellungsvoraussetzungen",[]],
 ["§ 28","LOO40014443","Paragraph","Amtsdauer; Amtsenthebung",[]],
-["§ 29","LOO40003938","Paragraph","Entschädigung, Reise(Fahrt)auslagen",[]],
+["§ 29","LOO40027114","Paragraph","",[]],
 ["§ 30","LOO40003939","Paragraph","Örtliche Zuständigkeit",[]],
 ["§ 31","LOO40025109","Paragraph","Verfahrensbestimmungen",[]],
 ["§ 31a","LOO40025110","Paragraph","Automationsunterstützte Datenverarbeitung",[]],

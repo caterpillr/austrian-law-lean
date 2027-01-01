@@ -3,8 +3,11 @@ import AustrianLawLean.GmbHG.GesellschafterGeschaeftsfuehrer
 /-!
 # Kommunalsteuer (§§ 1, 2, 5, 6, 9, 11 KommStG 1993)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. KommStG 1993 § 1 (`NOR12052697`), § 2
-(`NOR40105890`), § 5 (`NOR40259170`), § 6 (`NOR40062126`), § 9 (`NOR40025065`), § 11 (`NOR40178486`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027. KommStG 1993 § 1 (`NOR12052697`), § 2
+(`NOR40105890`), § 5 (`NOR40259170`), § 6 (`NOR40062126`), § 9 (`NOR40282828`, BGBl. I Nr. 140/2026; nach
+§ 16 Abs 22, `NOR40282829`, seit 1. Jänner 2027), § 11
+(`NOR40178486`). Lohnzahlungsmonate bis Dezember 2026 rechnet das Modell mit der Vorfassung des § 9 (`NOR40025065`,
+mit Freibetrag).
 
 Zitate:
 * **§ 1 KommStG:** „Der Kommunalsteuer unterliegen die Arbeitslöhne, die jeweils in einem Kalendermonat
@@ -22,7 +25,8 @@ Zitate:
   und an freie Dienstnehmer im Sinne des § 4 Abs. 4 ASVG,“
 * **§ 6 Satz 1 KommStG:** „Steuerschuldner ist der Unternehmer, in dessen Unternehmen die Dienstnehmer
   beschäftigt werden.“
-* **§ 9 KommStG:** „Die Steuer beträgt 3% der Bemessungsgrundlage. Übersteigt bei einem Unternehmen die
+* **§ 9 KommStG:** „Die Steuer beträgt 3% der Bemessungsgrundlage.“
+* **§ 9 Satz 2 KommStG in der Vorfassung bis 31. Dezember 2026** (`NOR40025065`): „Übersteigt bei einem Unternehmen die
   Bemessungsgrundlage im Kalendermonat nicht 1 460 Euro, wird von ihr 1 095 Euro abgezogen.“
 * **§ 11 Abs 1 Satz 1 und Abs 2 Satz 1 KommStG:** „Die Steuerschuld entsteht mit Ablauf des
   Kalendermonates, in dem Lohnzahlungen gewährt, Gestellungsentgelte gezahlt (§ 2 lit. b) oder
@@ -53,16 +57,17 @@ Abfrage: `ris.py judikatur "KommStG 1993 §9" --gericht Vwgh` (3 Treffer).
   (`bezug_gesellschafterin_in_bemessung`). Voraussetzung ist, dass ihre Beschäftigung
   sonst alle Merkmale eines Dienstverhältnisses erfüllt (§ 22 Z 2 EStG; im Modell vorausgesetzt). Das schließt eine offene Frage in
   `GmbHG.GesellschafterGeschaeftsfuehrer` (dort „Nicht modelliert“).
-* **Der Freibetrag ist eine Freigrenze mit Sprung (`sprung_bei_1460`):** Bei 1 460 Euro Lohn im Monat
-  beträgt die Steuer 10,95 Euro, bei 1 460,01 Euro 43,80 Euro. Die Steuer wächst trotzdem mit der
-  Bemessungsgrundlage (`steuer_monoton`), sie ist nie höher als 3 % (`steuer_hoechstens_3_prozent`),
-  und bis 1 095 Euro ist sie null (`bis_1095_steuerfrei`).
+* **Bis 2026 war der Freibetrag eine Freigrenze mit Sprung (`sprung_bei_1460`):** Bei 1 460 Euro Lohn im Monat
+  betrug die Steuer 10,95 Euro, bei 1 460,01 Euro 43,80 Euro, und bis 1 095 Euro war sie null
+  (`bis_1095_steuerfrei`). Die Steuer wächst mit der Bemessungsgrundlage (`steuer_monoton`) und ist nie höher als
+  3 % (`steuer_hoechstens_3_prozent`). Ab 2027 sind es immer 3 % (`ab_2027_ohne_freibetrag`): Bei 1 095 Euro
+  Löhnen sind 2027 32,85 Euro fällig, die 2026 nicht zu zahlen waren.
 * **Beispiel (`beispiel_4000`):** Bei 4 000 Euro Monatsbezug sind es 120 Euro Kommunalsteuer.
 
 **Annahmen:** Die Bemessungsgrundlage (Summe der Arbeitslöhne eines Kalendermonats einer Gemeinde,
 nach den Ausnahmen des § 5 Abs 2) ist die Eingabe. Beträge in Cent, die Steuer wird auf volle Cent
-abgerundet. Alle Dienstnehmer eines Unternehmens in der Gemeinde zusammen (die Freigrenze gilt je
-Unternehmen und Kalendermonat).
+abgerundet. Alle Dienstnehmer eines Unternehmens in der Gemeinde zusammen (die Freigrenze bis 2026 gilt je
+Unternehmen und Kalendermonat). Das Jahr `jahr` ist das Kalenderjahr des Kalendermonats.
 
 ## Nicht modelliert
 
@@ -76,7 +81,7 @@ Unternehmen und Kalendermonat).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460`
+-- Modultabelle: §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `ab_2027_ohne_freibetrag`, `sprung_bei_1460`
 
 namespace AustrianLawLean.KommStG.Kommunalsteuer
 
@@ -111,10 +116,10 @@ def istDienstnehmer : Person → Bool
 /-- § 5 Abs 1: Zur Bemessungsgrundlage gehören die Arbeitslöhne der Dienstnehmer; ein Betrag in Cent. -/
 def bemessung (p : Person) (lohn : Nat) : Nat := if istDienstnehmer p then lohn else 0
 
-/-- § 9 Satz 1 und 2: Die Steuer in Cent für eine Bemessungsgrundlage `b` (Cent) eines
-    Kalendermonats: 3 %; liegt `b` bei höchstens 1 460 Euro, werden 1 095 Euro abgezogen. -/
-def steuer (b : Nat) : Nat :=
-  if b ≤ 146000 then (b - 109500) * 3 / 100 else b * 3 / 100
+/-- § 9: Die Steuer in Cent für eine Bemessungsgrundlage `b` (Cent) eines Kalendermonats des Jahres `jahr`:
+    3 %. Bis 2026 (Vorfassung, Satz 2) werden 1 095 Euro abgezogen, wenn `b` höchstens 1 460 Euro ist. -/
+def steuer (jahr b : Nat) : Nat :=
+  if jahr < 2027 then (if b ≤ 146000 then (b - 109500) * 3 / 100 else b * 3 / 100) else b * 3 / 100
 
 /-! ## Sätze -/
 
@@ -137,34 +142,47 @@ theorem bezug_gesellschafterin_in_bemessung (anteil lohn : Nat) (h : 2500 < ante
     bemessung (.beteiligt anteil) lohn = lohn := by
   simp [bemessung, wesentlich_beteiligte_ist_dienstnehmerin anteil h]
 
-/-- Bis 1 095 Euro Bemessungsgrundlage ist die Steuer null. -/
-theorem bis_1095_steuerfrei (b : Nat) (h : b ≤ 109500) : steuer b = 0 := by
+/-- Bis 2026: Bis 1 095 Euro Bemessungsgrundlage ist die Steuer null. -/
+theorem bis_1095_steuerfrei (jahr b : Nat) (hj : jahr < 2027) (h : b ≤ 109500) : steuer jahr b = 0 := by
   have h1 : b ≤ 146000 := by omega
   have h2 : b - 109500 = 0 := by omega
-  simp [steuer, h1, h2]
+  simp [steuer, hj, h1, h2]
+
+/-- Ab 2027 sind es 3 % der Bemessungsgrundlage, ohne Abzug. -/
+theorem ab_2027_ohne_freibetrag (jahr b : Nat) (h : 2027 ≤ jahr) : steuer jahr b = b * 3 / 100 := by
+  simp [steuer, show ¬ jahr < 2027 by omega]
 
 /-- Die Steuer ist nie höher als 3 % der Bemessungsgrundlage. -/
-theorem steuer_hoechstens_3_prozent (b : Nat) : steuer b ≤ b * 3 / 100 := by
+theorem steuer_hoechstens_3_prozent (jahr b : Nat) : steuer jahr b ≤ b * 3 / 100 := by
   unfold steuer
   split
-  · exact Nat.div_le_div_right (Nat.mul_le_mul_right 3 (Nat.sub_le b 109500))
+  · split
+    · exact Nat.div_le_div_right (Nat.mul_le_mul_right 3 (Nat.sub_le b 109500))
+    · exact Nat.le_refl _
   · exact Nat.le_refl _
 
-/-- Mehr Bemessungsgrundlage, nie weniger Steuer: Trotz des Sprungs an der Grenze von 1 460 Euro. -/
-theorem steuer_monoton {a b : Nat} (h : a ≤ b) : steuer a ≤ steuer b := by
+/-- Mehr Bemessungsgrundlage, nie weniger Steuer: auch trotz des Sprungs bis 2026 an der Grenze von 1 460 Euro. -/
+theorem steuer_monoton (jahr : Nat) {a b : Nat} (h : a ≤ b) : steuer jahr a ≤ steuer jahr b := by
   unfold steuer
-  split <;> split <;> omega
+  split
+  · split <;> split <;> omega
+  · exact Nat.div_le_div_right (Nat.mul_le_mul_right 3 h)
 
-/-- Der Sprung: Bei 1 460,00 Euro sind es 10,95 Euro, bei 1 460,01 Euro schon 43,80 Euro. -/
-theorem sprung_bei_1460 : steuer 146000 = 1095 ∧ steuer 146001 = 4380 := by decide
+/-- Der Sprung bis 2026: Bei 1 460,00 Euro sind es 10,95 Euro, bei 1 460,01 Euro schon 43,80 Euro; 2027 sind es bei
+    beiden Beträgen 43,80 Euro. -/
+theorem sprung_bei_1460 : steuer 2026 146000 = 1095 ∧ steuer 2026 146001 = 4380 ∧ steuer 2027 146000 = 4380 ∧
+    steuer 2027 146001 = 4380 := by decide
+
+/-- Jahreswechsel bei 1 095 Euro: 2026 nichts, 2027 32,85 Euro. -/
+theorem jahreswechsel_2027 : steuer 2026 109500 = 0 ∧ steuer 2027 109500 = 3285 := by decide
 
 /-- 4 000 Euro Monatsbezug: 120 Euro Kommunalsteuer. -/
-theorem beispiel_4000 : steuer 400000 = 12000 := by decide
+theorem beispiel_4000 : steuer 2026 400000 = 12000 ∧ steuer 2027 400000 = 12000 := by decide
 
 /-- Die Gesellschafterin mit 50 % und 4 000 Euro Gehalt: 120 Euro; ein Werkunternehmer: nichts;
     eine Gesellschafterin mit 20 %, die nicht im Dienstverhältnis steht: nichts. -/
-example : steuer (bemessung (.beteiligt 5000) 400000) = 12000 ∧
-    steuer (bemessung .werkunternehmer 400000) = 0 ∧
+example : steuer 2027 (bemessung (.beteiligt 5000) 400000) = 12000 ∧
+    steuer 2027 (bemessung .werkunternehmer 400000) = 0 ∧
     bemessung (.beteiligt 2000) 400000 = 0 ∧ bemessung .dienstverhaeltnis 400000 = 400000 := by decide
 
 example : istDienstnehmer .freierDienstnehmer = true ∧ istDienstnehmer (.beteiligt 2500) = false ∧

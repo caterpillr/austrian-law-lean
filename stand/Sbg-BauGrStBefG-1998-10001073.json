@@ -15,7 +15,8 @@
       "ohne_normtext": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -29,7 +30,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -43,7 +45,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -57,7 +60,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -71,7 +75,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -85,7 +90,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -99,7 +105,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg BauGrStBefG 1998",
@@ -113,7 +120,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SlbgBautenGrStBG/Befreiung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

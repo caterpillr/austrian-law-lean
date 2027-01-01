@@ -40,16 +40,19 @@
       "gesetzesnummer": "20000125",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LWI40016422",
+      "dokumentnummer": "LWI40018012",
+      "hash": "sha256:086acca8782128ac4a193cf1fc96690e472b51308de48cfd59c66192bbd5a56a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "land": "Wien",
       "dateien": [
         "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
         "AustrianLawLean/HAG/Hundeabgabe.lean"
       ],
-      "bekannt": [
-        "LWI40018012"
-      ],
-      "notiz": "Fassung bis 31.12.2026; ab 1.1.2027 LWI40018012 (120/160 Euro, Doppeltes für Hundeführscheinhunde) im Dateikopf zitiert"
+      "notiz": "Seit 1. 1. 2027 gilt LWI40018012 (vorher LWI40016422). Notiz davor: Fassung bis 31.12.2026; ab 1.1.2027 LWI40018012 (120/160 Euro, Doppeltes für Hundeführscheinhunde) im Dateikopf zitiert",
+      "historisch": [
+        "LWI40016422"
+      ]
     },
     {
       "kurz": "HAG",

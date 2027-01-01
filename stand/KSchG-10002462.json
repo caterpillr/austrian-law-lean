@@ -371,10 +371,10 @@
       "dateien": [
         "AustrianLawLean/KSchG/Informationspflichten.lean"
       ],
-      "bekannt": [
+      "notiz": "NOR12041201 ist die Vorfassung „Vertragsabschlüsse im Fernabsatz“ (Fassung vom 2014-01-01, im Modul als Vorfassung zitiert)",
+      "historisch": [
         "NOR12041201"
-      ],
-      "notiz": "NOR12041201 ist die Vorfassung „Vertragsabschlüsse im Fernabsatz“ (Fassung vom 2014-01-01, im Modul als Vorfassung zitiert)"
+      ]
     },
     {
       "kurz": "KSchG",
@@ -401,11 +401,11 @@
       "dateien": [
         "AustrianLawLean/KSchG/Gewinnzusagen.lean"
       ],
-      "bekannt": [
+      "notiz": "NOR12041203 (alt § 5c, Informationen im Fernabsatz) und NOR12041210 (alt § 5j, wortgleich mit dem heutigen § 5c) sind Vorfassungen, im Modul als solche zitiert",
+      "historisch": [
         "NOR12041203",
         "NOR12041210"
-      ],
-      "notiz": "NOR12041203 (alt § 5c, Informationen im Fernabsatz) und NOR12041210 (alt § 5j, wortgleich mit dem heutigen § 5c) sind Vorfassungen, im Modul als solche zitiert"
+      ]
     },
     {
       "kurz": "KSchG",
@@ -420,10 +420,12 @@
         "AustrianLawLean/KSchG/Reparaturinformation.lean"
       ],
       "bekannt": [
-        "NOR12041204",
         "NOR40279537"
       ],
-      "notiz": "NOR12041204 (alt § 5d, Bestätigung im Fernabsatz) ist eine Vorfassung; NOR40279537 ist Anhang I (Muster des Formulars) des Gesetzes, nicht modelliert"
+      "notiz": "NOR12041204 (alt § 5d, Bestätigung im Fernabsatz) ist eine Vorfassung; NOR40279537 ist Anhang I (Muster des Formulars) des Gesetzes, nicht modelliert",
+      "historisch": [
+        "NOR12041204"
+      ]
     },
     {
       "kurz": "KSchG",

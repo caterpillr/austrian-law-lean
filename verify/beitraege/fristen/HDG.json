@@ -1,1 +1,1 @@
-{"modul": "AustrianLawLean/Alltagsfristen/HDG.lean", "ab_wann": {"zustellung": "Zustellung (nur mündlich: Verkündung)"}, "zeilen": [{"summe": "a3853fc361", "id": "einspruch"}, {"summe": "737a92e2c9", "id": "beschwerde"}, {"summe": "a954d7b06e", "id": "ueberpruefung"}]}
+{"modul": "AustrianLawLean/Alltagsfristen/HDG.lean", "ab_wann": {"zustellung": "Zustellung (nur mündlich: Verkündung)"}, "zeilen": [{"summe": "a3853fc361", "id": "einspruch"}, {"summe": "d1160ccefe", "id": "beschwerde"}, {"summe": "a954d7b06e", "id": "ueberpruefung"}]}

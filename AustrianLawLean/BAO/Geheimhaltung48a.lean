@@ -28,7 +28,7 @@ Zitate:
   Sozialversicherungsgesetzes – ASVG, BGBl. Nr. 189/1955, fallen könnten, im Wege des Austausches von Nachrichten für Zwecke der Durchführung des
   Versicherungs-, Melde- und Beitragswesens der Österreichischen Gesundheitskasse mitzuteilen.“
 * **§ 48d:** „Für Landes- und Gemeindeabgaben gilt § 48c Abs. 1 und 5 bis 8 nicht.“ (bis 31. 12. 2026)
-* **§ 48d BAO ab 2027** (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 3): statt „Abs. 1 und 5 bis 8“ nennt der Satz „Abs. 1 und 6 bis 8“; § 48c Abs 5 gilt dann auch für Landes- und Gemeindeabgaben.
+* **§ 48d BAO ab 2027** (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, `NOR40282792`, seit 1. Jänner 2027; Art 13 Z 3): „Für Landes- und Gemeindeabgaben gilt § 48c Abs. 1 und 6 bis 8 nicht.“ § 48c Abs 5 gilt dann auch für Landes- und Gemeindeabgaben.
 * **§ 48c Abs 7 Z 1 BAO ab 2027** (Art 13 Z 2): Die Voraussetzung zur Übermittlung des vbPK-ZU wird neu gefasst, lit c entfällt; Abs 7 ist in diesem Modul nicht gerechnet.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -340,7 +340,7 @@ inductive Uebermittlung where
 
 /-- § 48c Abs 6: Erlaubt (bei Z 3: verlangt) die Bestimmung diese Übermittlung? `none`: ihre Voraussetzungen liegen nicht vor, andere
     Grundlagen sind nicht geprüft. § 48d schließt Abs 6 für Landes- und Gemeindeabgaben aus.
-    @key p48c/abs6, p48c/abs6/satz1, p48c/abs6/satz2, p48c/abs6/lita, p48c/abs6/litb, p48c/abs6/litc, p48c/abs6/litd,
+    @key p48c/abs6, p48c/abs6/satz1, p48c/abs6/satz2, p48c/abs6/lita, p48c/abs6/litb, p48c/abs6/litd,
     @key p48c/abs6/s1/satz1, p48c/abs6/s1/satz2, p48c/abs6/z2, p48c/abs6/z3/satz1, p48c/abs6/z3/satz2 -/
 def uebermittlungNachAbs6 (landesabgabe : Bool) (u : Uebermittlung) : Option Bool :=
   if landesabgabe then none
@@ -405,7 +405,8 @@ theorem bao_ifg_und_rechtsetzung :
     verarbeitungNachAbs10 false true = none := by decide
 
 /-- § 48c Abs 11 (ab 1. Jänner 2027): Daten des Bundesamts für Eich- und Vermessungswesen zum Einheitswert dürfen auch zur
-    Abgabenerhebung verarbeitet werden. `none`: diese Befugnis gibt es am Tag noch nicht. -/
+    Abgabenerhebung verarbeitet werden. `none`: diese Befugnis gibt es am Tag noch nicht.
+    @key p48c/abs11 -/
 def einheitswertDatenWeiterverarbeiten (tag : Datum) : Option Bool :=
   if Datum.lt tag ⟨2027, 1, 1⟩ then none else some true
 

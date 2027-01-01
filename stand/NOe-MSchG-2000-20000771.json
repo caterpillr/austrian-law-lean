@@ -90,16 +90,16 @@
       "land": "Niederösterreich",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "LNO40007251",
-      "hash": "sha256:b59336e390bfe91f66e4899df60c2e69ebbd3bda99c313a7888cda6eeee25426",
+      "dokumentnummer": "LNO40070542",
+      "hash": "sha256:ce9fa2fc60d7d1b77d18f043636b63d3fa376254423cb08541e5e3a8e95332d9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/NOeMSchG/Foerderung.lean",
         "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
       ],
-      "bekannt": [
-        "LNO40070542"
+      "historisch": [
+        "LNO40007251"
       ]
     },
     {
@@ -108,16 +108,16 @@
       "land": "Niederösterreich",
       "art": "§",
       "nummer": "13",
-      "dokumentnummer": "LNO40007252",
-      "hash": "sha256:dd2a1624cab85b01992e0c3737ee33f1d6ef43500eb712513286e9112e5c6f4b",
+      "dokumentnummer": "LNO40070543",
+      "hash": "sha256:8b3fee092101b21cf1d6c7721e572c4037110c62c93c092c67b4a62d7d088f3a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/NOeMSchG/Foerderung.lean",
         "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
       ],
-      "bekannt": [
-        "LNO40070543"
+      "historisch": [
+        "LNO40007252"
       ]
     },
     {

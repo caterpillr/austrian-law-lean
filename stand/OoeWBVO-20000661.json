@@ -11,20 +11,18 @@
       "land": "Oberösterreich",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "LOO40024265",
-      "hash": "sha256:eef1a3648215945caf09d64f6d694d6874a631727d7749e93a4878fb467ade51",
+      "dokumentnummer": "LOO40027153",
+      "hash": "sha256:2f65569db48c5ecf3b631eb7859bc70072d497bc371edfb9c1bda6ec7783b9c9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/OoeWBVO/Beihilfe.lean"
       ],
       "historisch": [
         "LOO40019513",
         "LOO40018077",
-        "LOO40016853"
-      ],
-      "bekannt": [
-        "LOO40027153"
+        "LOO40016853",
+        "LOO40024265"
       ]
     },
     {
@@ -33,20 +31,18 @@
       "land": "Oberösterreich",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LOO40024502",
-      "hash": "sha256:7b57cf4ec5904e7cd35ce0644d38e766856626acbd015993211f9dd9aaf8cd9b",
+      "dokumentnummer": "LOO40027154",
+      "hash": "sha256:7e5482fb41bce93271f350c95419608debbdf34209941cf150dfe0f8a2e817ec",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/OoeWBVO/Beihilfe.lean"
       ],
       "historisch": [
         "LOO40020568",
         "LOO40019514",
-        "LOO40018078"
-      ],
-      "bekannt": [
-        "LOO40027154"
+        "LOO40018078",
+        "LOO40024502"
       ]
     },
     {
@@ -55,20 +51,18 @@
       "land": "Oberösterreich",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "LOO40026448",
-      "hash": "sha256:84a6a94cdd0cd498fd4a3a2c627532b5f002c64edb12e4803b76f4be044c2575",
+      "dokumentnummer": "LOO40027155",
+      "hash": "sha256:8322524fe29ad31cd210cfbd2b0d8302d8d69d141222c538715f8898cb41b264",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/OoeWBVO/Beihilfe.lean"
       ],
       "historisch": [
         "LOO40025578",
         "LOO40024503",
-        "LOO40023795"
-      ],
-      "bekannt": [
-        "LOO40027155"
+        "LOO40023795",
+        "LOO40026448"
       ]
     }
   ]

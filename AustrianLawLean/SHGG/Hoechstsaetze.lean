@@ -1,6 +1,9 @@
 /-!
 # Höchstsätze der Sozialhilfe (§ 5 Sozialhilfe-Grundsatzgesetz)
 
+**Stand 1. Jänner 2027:** BGBl. I Nr. 148/2026 hat das Sozialhilfe-Grundsatzgesetz neu gefasst (die Länder haben zwölf Monate für ihre
+Ausführungsgesetze). Das Modul rechnet die Fassung davor; die neue Fassung ist nicht nachgezogen.
+
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Sozialhilfe-Grundsatzgesetz (Gesetzesnummer
 20010649) § 5 (`NOR40269821`).
 

@@ -4,9 +4,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Erstattung an Sozialhilfeträger, Verpfändung, Auskunftspflichten, Gebührenfreiheit (§§ 67 bis 70 AlVG)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (Gesetzesnummer `10008407`): Art. 6 § 67 (`NOR12109077`), Art. 6 § 68 (`NOR40069447`), Art. 6 § 69 (`NOR40210718`), Art. 6 § 70 (`NOR40174010`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (Gesetzesnummer `10008407`): Art. 6 § 67 (`NOR12109077`), Art. 6 § 68 (`NOR40069447`), Art. 6 § 69 (`NOR40210718`), Art. 6 § 70 (`NOR40280225`).
 
-Zum 1. Jänner 2027 (BGBl. I Nr. 62/2026, `NOR40280225`, § 79 Abs 193) kommt § 70 Abs 3 dazu: „Die Befreiung von Gebühren,
+Seit 1. Jänner 2027 (BGBl. I Nr. 62/2026, § 79 Abs 193) gibt es § 70 Abs 3: „Die Befreiung von Gebühren,
 Verwaltungsabgaben und Barauslagen gilt auch im Beschwerdeverfahren vor dem Bundesverwaltungsgericht.“ Abs 1 und 2 sind
 gleich.
 
@@ -54,7 +54,7 @@ Der VfGH wurde nicht abgefragt.
 ### Anwendung der §§ 76 bis 78 AVG im Verfahren nach dem AlVG
 **Art:** Gerichte
 
-**Wortlaut:** § 70 Abs 2 AlVG: „Die §§ 76, 77 und 78 des Allgemeinen Verwaltungsverfahrensgesetzes 1991 – AVG, BGBl. Nr. 51/1991, und die auf Grund dieser Bestimmungen erlassenen Verordnungen sind im Verfahren nach diesem Bundesgesetz nicht anzuwenden.“ (NOR40174010)
+**Wortlaut:** § 70 Abs 2 AlVG: „Die §§ 76, 77 und 78 des Allgemeinen Verwaltungsverfahrensgesetzes 1991 – AVG, BGBl. Nr. 51/1991, und die auf Grund dieser Bestimmungen erlassenen Verordnungen sind im Verfahren nach diesem Bundesgesetz nicht anzuwenden.“ (NOR40280225)
 
 **Rechtsprechung:** VwGH 96/08/0093, 15. 11. 2000 (ECLI:AT:VWGH:2000:1996080093.X01): § 70 Abs 2 sei mit der EGVG-Novelle 1959 in das AlVG gekommen; mit dem AMS-BegleitG 1994 sei Art II Abs 2 Z 41 EGVG geändert worden, so dass das AVG insgesamt auf das behördliche Verfahren der Geschäftsstellen anzuwenden sei. Es bereite »gedankliche Schwierigkeiten«, die Bezugnahme auf „Verwaltungsvorschriften“ in § 76 Abs 1 AVG auf eine Vorschrift zu beziehen, deren Regelungsinhalt sich darin erschöpft, § 76 AVG insgesamt für unanwendbar zu erklären.
 
@@ -280,7 +280,8 @@ theorem gebuehren_beispiele :
   decide
 
 /-- § 70 Abs 3 (ab 1. Jänner 2027): Die Befreiung von Gebühren, Verwaltungsabgaben und Barauslagen gilt auch im
-    Beschwerdeverfahren vor dem Bundesverwaltungsgericht. Vorher sagt § 70 dazu nichts (`offen`). -/
+    Beschwerdeverfahren vor dem Bundesverwaltungsgericht. Vorher sagt § 70 dazu nichts (`offen`).
+    @key art6p70/abs3 -/
 def befreiungImBeschwerdeverfahrenBVwG (tag : Grundlagen.Datum) : Wertung := if Grundlagen.Datum.le ⟨2027, 1, 1⟩ tag then .ja else .offen
 
 /-- **Satz (Beispiele, beidseitig):** Ab 1. Jänner 2027 befreit, am Tag davor offen. -/

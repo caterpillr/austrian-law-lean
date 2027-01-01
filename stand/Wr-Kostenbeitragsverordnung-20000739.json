@@ -20,7 +20,8 @@
         "AustrianLawLean/WrKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Beträge 13,41 und 9,90 Euro (LGBl. Nr. 71/2025)",
-      "land": "Wien"
+      "land": "Wien",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Wr. Kostenbeitragsverordnung",
@@ -36,7 +37,8 @@
         "AustrianLawLean/WrKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Beträge: Fassung ab 1. Jänner 2026",
-      "land": "Wien"
+      "land": "Wien",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

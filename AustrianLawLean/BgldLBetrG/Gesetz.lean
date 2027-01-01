@@ -4,6 +4,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Burgenländisches Landesbetreuungsgesetz: Zielgruppe, Anspruch, Einschränkung, Kostenersatz
 
+**Stand 1. Jänner 2027:** Das Bgld. LBetreuG ist in den §§ 2, 5a, 11 und 11a geändert (§§ 5a und 11a liefern im RIS keinen
+Text). Die Änderungen sind nicht nachgezogen.
+
 Fassung: RIS, Gesetzesnummer 20000587, Dokumentnummer des Gesetzes LBG30000616, geltende Fassung am 28. Dezember 2026
 (zuletzt geändert durch LGBl. Nr. 58/2025). CC BY 4.0.
 

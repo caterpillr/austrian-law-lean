@@ -18,7 +18,8 @@
         "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ],
       "notiz": "Verordnung, gültig bis 31.12.2026; Aufwertungszahl 1,073 und Höchstbeitragsgrundlage 231 Euro; die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -31,7 +32,8 @@
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ],
       "notiz": "Verordnung, gültig bis 31.12.2026; Pflegegeldbeträge 2026; die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -45,7 +47,8 @@
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
       ],
       "notiz": "Verordnung, gültig bis 31.12.2026; feste Beträge § 2 Z 35 bis 41 (§§ 181, 181b ASVG); die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -57,7 +60,8 @@
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "Beträge nach dem GSVG 2026; Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -69,7 +73,8 @@
         "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "Hundertsätze zur Ermittlung des Versicherungswerts 2026 (BSVG); Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -81,7 +86,8 @@
         "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "feste Beträge des BSVG 2026; Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

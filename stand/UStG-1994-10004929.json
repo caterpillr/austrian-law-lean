@@ -66,16 +66,16 @@
       "gesetzesnummer": "10004929",
       "art": "Art",
       "nummer": "3",
-      "dokumentnummer": "NOR40273706",
-      "hash": "sha256:786e2a3870716e4a5df6e64663f9625fc882d01fee4cfae69c6b6c486c33b084",
+      "dokumentnummer": "NOR40282582",
+      "hash": "sha256:da029d3f629565723216afc9ca3cff01b4a92c36ca8a1e8a90a7337515af9abe",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-20",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
       ],
-      "bekannt": [
-        "NOR40282582"
+      "historisch": [
+        "NOR40273706"
       ]
     },
     {

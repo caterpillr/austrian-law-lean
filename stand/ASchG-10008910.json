@@ -81,7 +81,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASchG/Arbeitgeberpflichten.lean"
+        "AustrianLawLean/ASchG/Arbeitgeberpflichten.lean",
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
       ]
     },
     {
@@ -199,7 +200,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean"
+        "AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean",
+        "AustrianLawLean/ASchG/Laerm.lean"
       ]
     },
     {
@@ -427,6 +429,465 @@
       "kurz": "ASchG",
       "gesetzesnummer": "10008910",
       "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12108930",
+      "hash": "sha256:80454645aaa08d171ba1079fb2f49dcbb8069f34ac00759ddd9507cdd08e3f6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12108931",
+      "hash": "sha256:e3bd738d8012937a51192d198377189fbd0a25b6931189291a18281087e9ab98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40026127",
+      "hash": "sha256:750986c5828930fea8c53fcf9dc2ea127e19eef8f1ec35d93bf323a6df54092c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12108933",
+      "hash": "sha256:d8fa32ed150059fa2a7c361120ed8da60978b4c9d9039a72302567dba3896660",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40026128",
+      "hash": "sha256:beb37f4041d06b0316c46f7bfdd4af9d16af29b1dfef826c036c6924a7e245f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12108935",
+      "hash": "sha256:fd174a89a30ba7f893828c4992fc47774dd127defbc736d69067e2a423666517",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40144398",
+      "hash": "sha256:6cb4f2ff32d331dd4c3c47212676f65bde6cdaf3de72bf575a572227514abd07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40170191",
+      "hash": "sha256:56dfc6a39d2e7b0382bebd4cfa47e151cdafa42b92031b18f1366070c5e0641a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ],
+      "notiz": "Fassung bis 31.05.2027; ab 01.06.2027 NOR40170211, es fallen nur Abs. 2a, 3a und 4a weg (verglichen am 28.12.2026)",
+      "bekannt": [
+        "NOR40170211"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40170192",
+      "hash": "sha256:b5280f0aff1bc60a7d2b2767527829b1faf8dc015663d8673aa3c41f222038bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40170193",
+      "hash": "sha256:357e6d14dc151926c3b74cb39436329a3d4f9aec40ce510d3b30aacc91673bb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40170194",
+      "hash": "sha256:67ba27161e428690844e546447f40d93ff3ee2b5a29f7c98feff1835cc7e26e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40170195",
+      "hash": "sha256:e4704816ccd4a2ec9856178a162653c75c62439a784fff68677d027fc591cee9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12108942",
+      "hash": "sha256:48e30b0cce210f2d8173b20a6488fc6f89be014e0149e465fcf249a89a3d6abc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40170533",
+      "hash": "sha256:d4610855ef7e6baf54a49a461c68ddb96e8e4974a3250be41e473a13e854a0ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40170196",
+      "hash": "sha256:c60d77097bf33a9db6ff17c21df560819d86c785743576ffdd459552831e0fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40144399",
+      "hash": "sha256:155672a9e08aa5600e413097fe1b2e4fb0145d71f5a300495440d63bf67c221c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12108946",
+      "hash": "sha256:94cff711d172b429d1ef1e1c013abd29f68bb48c041ad8803213e4eb9b0f284a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12108947",
+      "hash": "sha256:ff18b3309b57ca4260306d4d90ea4028e176da2e3d415e1d5b2e594fae706d61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12108948",
+      "hash": "sha256:2af4cf52e179a39e3193e96a08b99694187b5e8a84fb2c9b93923e7e99efe693",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40144426",
+      "hash": "sha256:1e95d22f2b6db76130f8556e232d52f9ae8821f635173a3e1deac2c74d3a3750",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "NOR40196067",
+      "hash": "sha256:a51156c18224f39073cd939f7be9dcfff2f4375525627da26eefccdcd3325370",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40149486",
+      "hash": "sha256:8ad3c183dfeb705552ef386be0658470cbee1e5d9760a82f829a87cc33de9b47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12108951",
+      "hash": "sha256:d1b70836bf39d17463a1cb42e4e4c0a710c101280eccf4108d7679d8a3f8c1bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12108952",
+      "hash": "sha256:045074f4db14d88696ac40d81955b3c9de555ca231b8c44a461fa946a5060772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40196057",
+      "hash": "sha256:1449ce779b673162cf920ef1cbdd77bdddaa04a90ff4c2c8a77d301311dcccf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40210308",
+      "hash": "sha256:0d00f3b8be3da812fe4b9f148539bd2c75b24d873279caf8795ab7d69ca6a26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40149487",
+      "hash": "sha256:8ccf151a67d07ba0b5be78db1829dc7860e031a1baa196f2f305ef03fb1d0990",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40144400",
+      "hash": "sha256:95962a8da093a21528404da32a39e3d7e2166ef513910398548d93b1987e775b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40170197",
+      "hash": "sha256:0bf1f4e6fcd60d3ab6e8925d66d7b9212ccc94ac37cb5fe997048ae56d47b380",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12113627",
+      "hash": "sha256:9617f2abdcdc96be493e99570f6175d5b802a4cf0495916a20049c3bb2dd9da3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40196058",
+      "hash": "sha256:d07beac122df0ea56bac33075cc8f5fdf0b499c76ea8472476a2aade0611be27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40139199",
+      "hash": "sha256:26ce06fc01cac39fda27d912689b6d518682f2b7d73b14107cd86545c7d20e47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12108961",
+      "hash": "sha256:136c6333afaf8786dfe0bbf45572338f64ce66ad7df33234b9a1203f40047c24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Lasten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12108962",
+      "hash": "sha256:5ecfab2f2996eb5c12f0763d2b7846e0b91572d109f6117c0954b7e361f6e075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12108963",
+      "hash": "sha256:4238ffea055596e6fcfc393f514c7ae658190f5f80122f005c96442811d5dc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
       "nummer": "67",
       "dokumentnummer": "NOR40144429",
       "hash": "sha256:4cfd7fda1e03cfdb3dcec60a0584df2928fe5a7907bcbb403d6e2e7296f35555",
@@ -455,6 +916,58 @@
       "kurz": "ASchG",
       "gesetzesnummer": "10008910",
       "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40170198",
+      "hash": "sha256:a1a0dd56a99379f2930958f7974daf273e6861991d122e2fd7d2d8b31861ecd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12108967",
+      "hash": "sha256:f522f5a389c546580db5cd1d1c8d207b2271e5c9b48b5829eaf54be208095022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12108968",
+      "hash": "sha256:36130acc55d11a78c4105579b3c113b33fc80d8787cc2d102e9895bc2ba3f3d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40145557",
+      "hash": "sha256:625450639799610add8e5b717136dca5f24d61cfe7f76c27002de4232dbe9e3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
       "nummer": "73",
       "dokumentnummer": "NOR40079667",
       "hash": "sha256:d400b8ccf968a887a02cd774b5ad1e4f187ab751998c2de91f32aa5a08dbf77d",
@@ -463,6 +976,58 @@
       "dateien": [
         "AustrianLawLean/ASchG/Praeventivdienste.lean",
         "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40144402",
+      "hash": "sha256:6be8c0c969eb264c2ee29c7fd10226cc6783dd51c99370f853cf42cca2cec8e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40145555",
+      "hash": "sha256:89e3ecafb328e8de4bfb22a755dcb3db0df0802fb9dc882531762596358d0a1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR12108973",
+      "hash": "sha256:c087ef9cf4c2ff816847c48cc6cdee63e35ef32c9a809552eb647c8122e21ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40196059",
+      "hash": "sha256:49e7242d53e7c128d943528cef1f0f4a0c4db610cb0ef76d3daf5c6520ba8fc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
       ]
     },
     {
@@ -483,14 +1048,93 @@
       "kurz": "ASchG",
       "gesetzesnummer": "10008910",
       "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40079668",
+      "hash": "sha256:bbbd69061d399915cbecf5b991a959a8acc9482b44516c30726bf78edc9d2fc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
       "nummer": "78a",
       "dokumentnummer": "NOR40245747",
       "hash": "sha256:0b6d9a235b4bb2102869c9f9c8367b252cebb0f2131c524ffd13f3f36b31c4de",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean",
         "AustrianLawLean/ASchG/Praeventivdienste.lean",
         "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "78b",
+      "dokumentnummer": "NOR12116698",
+      "hash": "sha256:930c4f51037fbb7a6fb1081770e76248710faee2660fd5cb9a1bba64e495d89c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40144432",
+      "hash": "sha256:9dc931062d5cfdcb40d404cf03f2d5f3870c5803df06edc632def761842622e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40145556",
+      "hash": "sha256:b99884d7d88904aadde74da645b3cadd0f9a58eaccaba6cce512615f71d2c749",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40026472",
+      "hash": "sha256:99c1f835348f99d457f83046d5c5389b91f78bcbdfe07266fd228676f4f66337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40196062",
+      "hash": "sha256:563d8f2b432f6b36295ff7846ec1ff996c119ca21def241e1428c51a6f9629a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
       ]
     },
     {
@@ -511,6 +1155,605 @@
       "kurz": "ASchG",
       "gesetzesnummer": "10008910",
       "art": "§",
+      "nummer": "82b",
+      "dokumentnummer": "NOR40026475",
+      "hash": "sha256:34731f79bd905a277208ea01ac44eb70b385e563058cfbbdf9ac6f763d4f4b14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "82c",
+      "dokumentnummer": "NOR40245749",
+      "hash": "sha256:0f3281be85f89e257571a6f3beccf231b690650dc80caaa94597a286d339cdd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40026476",
+      "hash": "sha256:9a1f2560f3c1566f909103ef460d5384eaabd902e9102d6433fe58551cc71167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40144434",
+      "hash": "sha256:e78f8459a031ddd01bd65b300d240d3cb54cea6e07427c18dee343a509f40f2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean",
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12108982",
+      "hash": "sha256:3a3dfe2df57795d65033448222e4deefe6b87b2a98c61e63a9ae7aca1f09bea3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40144435",
+      "hash": "sha256:ad5fd7f39bd67174df9464497c864917cef26029788ace8182722fca54ce6644",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12108984",
+      "hash": "sha256:48a42342f1d8ce3ae4afad94f5c0207374ac79f6736ecb35f6a9db3d90ea1d8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40166428",
+      "hash": "sha256:20849318c9d8af12f7fa7702baf39cf446a1bc9525488ab28661807cd57f231a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "88a",
+      "dokumentnummer": "NOR40026479",
+      "hash": "sha256:8f07a2b7cf8e6eef1a828170278649664242da3d30cffeb9affbdad634929ea8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40210310",
+      "hash": "sha256:dfe16f1cec2ef9191360b5fb8ba574f63c649efb5b7bdf284d2f67284792c6f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40144404",
+      "hash": "sha256:40283f1b6e528c26acfc065fa7b82c2aaeb04c3a09b64236014d166a01ed0c20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40210311",
+      "hash": "sha256:8aa5bf10be2e85d44327e58c59541683c1d6b8cc164d2a5c64ba5a3f9014b3dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12113635",
+      "hash": "sha256:bbfc7592fbae60e62f6335c414c36c9eeb40a24ece5ba90549e51e68cce1e418",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40144446",
+      "hash": "sha256:ee06b29c4cb6bd86b5e418436ecb00707e21e99c35b59619fb31178559d86506",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40144447",
+      "hash": "sha256:c8f886100bc456ab5a9f4c40ba51671685cb05c081e0175ad005ab4a43b58483",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40026484",
+      "hash": "sha256:207070950cdaefadfa0de4945f112fb5eec2a7e6255c49035a2c16db05a1d529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40149488",
+      "hash": "sha256:144e1d8856fc71130e8b07b206d889b1c2278d4b0d39e12c37ec0037ea5584a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "96a",
+      "dokumentnummer": "NOR40137992",
+      "hash": "sha256:e1e62c01e61c4d3efa50d2f78ddbd0ee2a14c32b5153ad94274f8579d4e3555e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40185952",
+      "hash": "sha256:00532cb8c3c761c9edf0d1ac098797ff563c8c2a1eb8d0d8e31b26ec88b77b2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40026487",
+      "hash": "sha256:133ab2978e88bed0a80b3764a18f738baf1c70fdc3bad350939d8d3c0c179f67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40196063",
+      "hash": "sha256:742441aec23aa6998bd76e588c7cc2a55f0bb0e77a02173595664ced280663d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR12108997",
+      "hash": "sha256:0d5a2b2b8d978fbb1c2426854cdae675bf396c9020bd6721c610c22d5825aefd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40144407",
+      "hash": "sha256:a713e939d43f1f658d1520175fab6c799c5e96e1d12f8a56c39742a4800d92d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "101a",
+      "dokumentnummer": "NOR40262246",
+      "hash": "sha256:4359c09183f853d7eb5136fdd25c8f5f30ebfc84fa5995c8d77a1f23890f0b26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40262255",
+      "hash": "sha256:798d1388556713267be1745bd5c57a702ccc8cbb9f93b32fbcd5757c7968e739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40170199",
+      "hash": "sha256:9f8c2891af5d6afc2854e2fcc2635e2d28cba77f5009e9a3bce7e99c6c959ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40170200",
+      "hash": "sha256:09d74eeef62fc4fb17a3c832c3aa8426f3c17bdf00f042ce375933faa954d415",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40170201",
+      "hash": "sha256:5a081baa663940d7ea2d02266479cd95ef4f2b0eeb74dd3849522a143a816a80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40170202",
+      "hash": "sha256:475c95db2ac1af81f700ab73ab067edef50e97a74e092c75d93e8166c76ba0dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40170203",
+      "hash": "sha256:92d0043c935ba8873be520a106d18123f43ac25371b9dd42361aba3d0059fcd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40079662",
+      "hash": "sha256:4d6d20935283cb751867b1312b7c0a901e4dd0884124936d7dcfc34fceeccb46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40196064",
+      "hash": "sha256:4f724c0b8bb185689f77afbdb21b6305b26604fe9e283293208f3de29324664f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40144454",
+      "hash": "sha256:87e664607f326fd20c0728dbdd553a19ce258d8ddb9f1b62c145df924e3c41f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40170205",
+      "hash": "sha256:3effb2c84033e1ef83ca17d92196b47f7a5aaa18ba4d847278f96e53d9acce5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40026515",
+      "hash": "sha256:af9109b146d68ed75c1ae5096427395ad11bc4635a02ce77e5fd9de7069737b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40170206",
+      "hash": "sha256:08a744f153646317f30d943bff65e8b330edf00f14137dd923bd170b8e2bc0fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40144456",
+      "hash": "sha256:d6f399dc769b57dedf6f9fe77de7b783df8080f7d85658164d9b65b18b3fbca9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40170207",
+      "hash": "sha256:b204a2ca46aebf43ac67e491527bf7002fd4df4db0e23f7e4385d8ee44a84e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40149490",
+      "hash": "sha256:d00da6e275b7b6f47cf87bc04e51bd9bd24879e4eeff9525579733c82962fe41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40144459",
+      "hash": "sha256:99f408ef57d2fcfde1893b26297b242dbc0c129b0d871c90ea60d070e597937d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40144460",
+      "hash": "sha256:c42cff2e23d3137c958ec5b9cef40e58f437453532200f08181ce8a338b55a9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40192255",
+      "hash": "sha256:3cdde5c74911303a2ba8a5f2c19b5be28ebb4bb7e59d9778634195edd387960c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40170209",
+      "hash": "sha256:d182941da113b2e2076215b297ce4213e9f5b42db2a290bd296136f6c8f0f98b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40144461",
+      "hash": "sha256:a2035ceac661e72ca8a0052bcd28c1424e4fe5bea3ec853ee3bb5cb71f634e65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "127a",
+      "dokumentnummer": "NOR40137993",
+      "hash": "sha256:f9ae92e90c40c16a26a06a2938bb67ff297fd98389d5238559dea3559c2a70f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12109025",
+      "hash": "sha256:d469d3686c68ac6edec15179ec59cd45e33910a0b6a97f3c3d60d93b04b1bf26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
       "nummer": "130",
       "dokumentnummer": "NOR40196065",
       "hash": "sha256:b347fb506ef2fa5c58145d061a873a4ff667ba8d830565cbe18722867964a06b",
@@ -523,6 +1766,32 @@
         "AustrianLawLean/Faelle/Planungsbuero.lean"
       ],
       "notiz": "Abs 1 (Z 5, 6, 7, 12, 25, 27, 27c), Abs 2 und Abs 4 zitiert; Rahmen modelliert"
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40262245",
+      "hash": "sha256:5178c85ee19d5beb64f3e961c5e218fefea188202b10189e6455b392f80be8d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40144462",
+      "hash": "sha256:83cfa51e5b2b02dd33f5a94de6009862e0cb008f9662c0a270078468950b81ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1241,6 +2510,870 @@
     },
     {
       "gesichtet": [],
+      "norm": "ASchG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §34",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §35",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §37",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §39",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §40",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §41",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §42",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §43",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §45",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §47",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §48",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §49",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §50",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §51",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gesundheitsuntersuchungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §52",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §52a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §52a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §52a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §53",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §53",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §53",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §54",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §55",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §55",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §56",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §56",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §57",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §57",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §58",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §58",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §59",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §59",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/UntersuchungKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §60",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §60",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §60",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §61",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsplaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §62",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §63",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §63",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §64",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Lasten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Lasten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §64",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Lasten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §65",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Laerm.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §66",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §66",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §66",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §67",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §67",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "ASchG §68",
       "gericht": "Vwgh",
       "dateien": [
@@ -1249,10 +3382,1538 @@
     },
     {
       "gesichtet": [],
+      "norm": "ASchG §68",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §68",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §69",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §69",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §70",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §70",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §71",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §71",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §71",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §72",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §72",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §72",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Schutzausruestung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §74",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §74",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §75",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §75",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §75",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §76",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §76",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §77",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §78b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Betreuungswahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §80",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §80",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §80",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §81",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §81",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §82c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivfachkraefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §83",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §83",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §83",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §84",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §85",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §85",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §85",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §86",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §86",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §86",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §87",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §87",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §87",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §88",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §88",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §88",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §88a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §88a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §88a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §89",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §89",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §89",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §90",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §91",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §91",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §91",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivzentren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §92",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §92",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §93",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §94",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §94",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §94",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §95",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §96",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §96",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §96",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §96a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §96a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §96a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §97",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §97",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §97",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §98",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Meldungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §99",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §99",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §100",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §100",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §100",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §101",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §101",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §101",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §101a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §101a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §101a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsschutzausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §102",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §102",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §102",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §106",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §106",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §106",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §107",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §107",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §107",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §108",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §108",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §108",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §109",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §109",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §109",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §110",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §110",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §110",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §111",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §111",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §111",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §112",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §112",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §112",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §113",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §113",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §113",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §114",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §114",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §114",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §115",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §115",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §116",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §116",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §116",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §117",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §117",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §117",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstaettenbewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §118",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §118",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §119",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §119",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §122",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §122",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §122",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §124",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §124",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §124",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §125",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §125",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §125",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §126",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §126",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §126",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §127",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §127",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §127",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §127a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §127a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §127a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §128",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §128",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §128",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "ASchG §130",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ASchG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §131",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §131",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §131",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §132",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §132",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §132",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Uebergangsrecht.lean"
       ]
     }
   ]

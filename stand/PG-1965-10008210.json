@@ -116,14 +116,17 @@
       "gesetzesnummer": "10008210",
       "art": "§",
       "nummer": "13a",
-      "dokumentnummer": "NOR40163046",
+      "dokumentnummer": "NOR40279740",
+      "hash": "sha256:6475f659755351b2713e2ff6d38ac98ea477cbd747b44ba73789913febc693af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/PG1965/Ruhegenuss.lean",
         "AustrianLawLean/Faelle/Beamtengehalt.lean"
       ],
-      "notiz": "Pensionssicherungsbeitrag; Abs 2c in der Fassung ab 1. 1. 2027 anders",
-      "bekannt": [
-        "NOR40279740"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279740 (vorher NOR40163046). Notiz davor: Pensionssicherungsbeitrag; Abs 2c in der Fassung ab 1. 1. 2027 anders",
+      "historisch": [
+        "NOR40163046"
       ]
     },
     {

@@ -6,8 +6,7 @@ import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit
 `ris.py gesetz ... --land ... --datum 2026-12-07`; die Kundmachungen im Landesgesetzblatt über die Landesgesetzblatt-Suche des RIS). Die Fassung ab
 1. Jänner 2027 (Abruf mit `--datum 2027-01-01`) ist bei allen gelesenen Gesetzen gleich (gleiche Dokumente, gleiche Inkrafttretensdaten);
-**Änderungen der Beträge liegen in Kundmachungen und Verordnungen**: Niederösterreich ab 1. 1. 2027 (Verordnung LGBl. Nr. 62/2026, im konsolidierten
-Landesrecht des RIS noch nicht eingearbeitet), Oberösterreich ab 1. 1. 2027 (Kundmachung LGBl. Nr. 54/2026),
+**Änderungen der Beträge liegen in Kundmachungen und Verordnungen**: Niederösterreich ab 1. 1. 2027 (Verordnung LGBl. Nr. 62/2026, inzwischen in `LNO40088779` eingearbeitet), Oberösterreich ab 1. 1. 2027 (Kundmachung LGBl. Nr. 54/2026),
 Tirol ab 1. 1. 2027 (Verordnung LGBl. Nr. 106/2026, kundgemacht am 22. 12. 2026, gelesen in der Landesgesetzblatt-Suche des RIS am 24. 12. 2026;
 die Verordnung für 2026, LGBl. Nr. 84/2025, tritt mit Ablauf des 31. 12. 2026 außer Kraft).
 
@@ -61,7 +60,7 @@ Zitate (Wortlaut RIS):
   `bgld_grund_und_geltend`. Das bestehende Verzeichnis nannte nur den geltenden Wert.
 * **Niederösterreich: Hebesätze 0,246 und 0,067 Euro nach der Landschaftsabgabeverordnung 2024 (bis 31. 12. 2026), ab 1. 1. 2027 0,262 und 0,071 Euro; im Gesetz stehen 0,18 und 0,05 Euro.** Das Gesetz nennt 0,18 und 0,05 Euro (§ 6 Abs 2); das
   bisherige Verzeichnis führte sie als geltenden Satz. Die Verordnung (gilt für ab 1. 1. 2024 gewonnene Rohstoffe, § 2) hebt sie an; die Verordnung LGBl. Nr. 62/2026 (Artikel 4, Landesgesetzblatt vom 4. 12. 2026) ersetzt „0,246“ durch „0,262“
-  und „0,067“ durch „0,071“ ab 1. 1. 2027 (`noe_geltend_hoeher`). Das konsolidierte Landesrecht des RIS zeigt am 1. 1. 2027 noch 0,246 und 0,067; maßgeblich ist die Kundmachung. Z 1 und Z 2 haben denselben Satz, Z 3 und Z 4 ebenfalls.
+  und „0,067“ durch „0,071“ ab 1. 1. 2027 (`noe_geltend_hoeher`). Das konsolidierte Landesrecht des RIS zeigt die neuen Beträge inzwischen in § 1 der Verordnung (`LNO40088779`). Z 1 und Z 2 haben denselben Satz, Z 3 und Z 4 ebenfalls.
 * **Oberösterreich: drei Werte.** Gesetz 15,95 Cent je Tonne, geltend 2026 nach Kundmachung LGBl. Nr. 36/2025 (so die RIS-Anmerkung zu § 5) 20,74 Cent, ab 1. 1. 2027 nach Kundmachung LGBl. Nr. 54/2026 21,46 Cent
   (`ooe_drei_werte`). Die RIS-Anmerkung zu § 5 nennt den Wert 2027 noch nicht.
 * **Salzburg: 14,6 Cent im Gesetz, 23,40 Cent nach der Verordnung LGBl. Nr. 86/2024.** Torf je m³: 29,1 und 46,80 Cent. Die Verordnung nennt keine Befristung.

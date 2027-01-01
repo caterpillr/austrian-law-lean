@@ -66,8 +66,8 @@ Todesfall; Abs 3 ab 2027 neu), Art. 2 (Übergangsrecht für andere Jahre).
 
 Stellen ohne Modell:
 
-@nicht-modelliert 20000661/p2/abs3/satz2, 20000661/p2/abs3/satz3, 20000661/p2/abs3a/satz3, 20000661/p2/abs3a/satz4: Anmerkungen zu Änderungen.
-@nicht-modelliert 20000661/p2/abs3a/satz2: Begriff der Neuvermietung: als Eingabe `neuvermietung` geführt.
+@nicht-modelliert 20000661/p2/abs3/satz3, 20000661/p2/abs3/satz4: Anmerkungen zu Änderungen.
+@nicht-modelliert 20000661/p2/abs3/satz2: Begriff der Neuvermietung: als Eingabe `neuvermietung` geführt.
 @nicht-modelliert 20000661/p2/abs4: Zuerkennung höchstens ein Jahr, frühester Beginn und rückwirkend höchstens drei Monate: noch nicht gerechnet.
 @nicht-modelliert 20000661/p3/abs2: Entfallen.
 @nicht-modelliert 20000661/p3/abs4: Nachweis des Mietverhältnisses: Unterlagen zum Antrag, ohne Wirkung auf die Höhe.
@@ -216,7 +216,7 @@ def mindestCent : Nat := 700
 /-- § 2 Abs 2 und 3 und § 4 Abs 5: aus dem Betrag vor Begrenzung wird die Leistung: höchstens der Höchstbetrag (falls es einen
     gibt), bei halber Beihilfe die Hälfte davon, und nichts, wenn er unter 7 Euro liegt.
 
-    @key 20000661/p2/abs2, 20000661/p2/abs3/satz1, 20000661/p4/abs5/satz2 -/
+    @key 20000661/p2/abs2, 20000661/p4/abs5/satz2 -/
 def ausBetrag (hoechst : Option Rat) (halb : Bool) (roh : Rat) : HoehenAusgang :=
   let begrenzt : Rat := match hoechst with
     | some m => if roh ≤ m then roh else m
@@ -240,7 +240,7 @@ def unmoeglich (h : Haushalt) (w : Wohnung) : Bool :=
     Angaben), dann das Mindesteinkommen, dann der Ausschluss bei Neuvermietung (feststehend, vor der Untergrenze), dann Höhe
     (Aufwand minus zumutbarer Aufwand) und die Grenzen.
 
-    @key 20000661/p2/abs1, 20000661/p2/abs3a/satz1 -/
+    @key 20000661/p2/abs1, 20000661/p2/abs3/satz1 -/
 def hoehe (stichtag : Grundlagen.Datum) (untergrenze : Grundlagen.Wertung.Wertung) (h : Haushalt) (w : Wohnung) : HoehenAusgang :=
   match werte stichtag with
   | none => .nichtGeregelt

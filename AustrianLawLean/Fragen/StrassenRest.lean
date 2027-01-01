@@ -79,23 +79,24 @@ theorem frage_vbg_stacheldraht :
 /-! ## Salzburg -/
 
 open AustrianLawLean.SbgStrG.Bauabstand in
-/-- **Frage:** In Salzburg möchte ich eine Garage 10 m vom Fahrbahnrand einer Landesstraße außerhalb eines Ortes bauen. Brauche ich die
-    Zustimmung der Landesstraßenverwaltung?
-    **Antwort:** Ja, die Garage liegt innerhalb der 12 m ab dem Fahrbahnrand (§ 25 Abs 2), und die Stelle liegt außerhalb der geschlossenen
-    Ortschaft (§ 1 Abs 3; angenommen, keine Ortsumfahrung). Ohne Zustimmung darf nicht gebaut werden; ob die Landesstraßenverwaltung
-    versagen müsste, hängt an den Interessen des Straßenbaues und der Sicherheit (hier angenommen: es steht fest, dass kein Widerspruch besteht).
-    Weg: Zustimmung bei der Landesstraßenverwaltung einholen; § 25 nennt für Ablehnung oder Schweigen keinen weiteren Weg. Stand: RIS am
-    23. 12. 2026. -/
-theorem frage_sbg_garage_zehn_meter :
-    pruefe ⟨true, 1000, false, false, nein, false⟩ nein = .zustimmungNoetig := by
+/-- **Frage:** In Salzburg möchte ich eine Garage 8 m neben dem Straßengraben einer Landesstraße außerhalb eines Ortes bauen. Geht das?
+    **Antwort:** Nur mit Ausnahme: Bis 10 m ab dem äußeren Rand des Straßengrabens gilt ein Bauverbot (§ 25 Abs 1 und 4 in der
+    Fassung seit 23. Dezember 2026). Das Land hat auf Antrag zuzustimmen, soweit Straßenbau und Verkehr nicht beeinträchtigt werden
+    (hier angenommen: nicht). Kommt binnen sechs Wochen keine Zustimmung, entscheidet auf Antrag die Straßenrechtsbehörde. Näher als
+    5 m darf ein Gebäude nicht stehen. Stand: RIS am 1. 1. 2027. -/
+theorem frage_sbg_garage_acht_meter :
+    pruefeNeu ⟨true, 800, false, false, nein, false, true⟩ nein = .ausnahmeZuErteilen ∧
+      pruefeNeu ⟨true, 400, false, false, nein, false, true⟩ nein = .gebaeudeUnter5m := by
   decide
 
 open AustrianLawLean.SbgStrG.Bauabstand in
-/-- **Frage:** Mein Weidezaun steht 3 m vom Fahrbahnrand einer Landesstraße außerhalb eines Ortes. Brauche ich die Zustimmung?
-    **Antwort:** Nein, ein in der üblichen Weise gestalteter Weidezaun ist ausgenommen (§ 25 Abs 2 Satz 2). Ob der Zaun üblich gestaltet ist,
-    gibt der Aufrufer an (hier angenommen: ja). Stand: RIS am 23. 12. 2026. -/
+/-- **Frage:** Ich stelle in Salzburg für den Sommer einen Weidezaun 3 m neben dem Straßengraben einer Landesstraße außerhalb eines
+    Ortes auf. Brauche ich eine Ausnahme?
+    **Antwort:** Nein, temporär errichtete und in der üblichen Weise gestaltete Weidezäune sind vom Bauverbot ausgenommen (§ 25
+    Abs 1 Satz 2 in der Fassung seit 23. Dezember 2026). Ob der Zaun temporär und üblich ist, ist hier angenommen. Stand: RIS am
+    1. 1. 2027. -/
 theorem frage_sbg_weidezaun :
-    pruefe ⟨true, 300, false, false, ja, false⟩ ja = .weidezaunAusgenommen := by
+    pruefeNeu ⟨true, 300, false, false, ja, false, false⟩ ja = .weidezaunAusgenommen := by
   decide
 
 /-! ## Burgenland -/

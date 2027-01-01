@@ -97,14 +97,17 @@
       "gesetzesnummer": "10004877",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40273494",
-      "hash": "sha256:c44fb18f28018792b6ac7eb75cc97db6c8c4674507b92a1744518cb206312907",
+      "dokumentnummer": "NOR40282551",
+      "hash": "sha256:b6db244994bc7416e20e6dd76ecf845d49164ff17b643cbcf5d97ed668ff351f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TabStG/Steuerschuld.lean"
       ],
-      "notiz": "Steuererstattung oder Steuervergütung, Antragsfrist"
+      "notiz": "Steuererstattung oder Steuervergütung, Antragsfrist",
+      "historisch": [
+        "NOR40273494"
+      ]
     },
     {
       "kurz": "TabStG 2022",
@@ -125,14 +128,17 @@
       "gesetzesnummer": "10004877",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "NOR40273476",
-      "hash": "sha256:6c9406f913bd972b4a6f049535dce9b7bb76a2d5070c0bbb81e836b379944e94",
+      "dokumentnummer": "NOR40282552",
+      "hash": "sha256:c54a424b6fb79d548c61f413107180e9cdb0648395cfe3ef5f5d0c26e6310852",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TabStG/Steuerschuld.lean"
       ],
-      "notiz": "Steuerschuld: Tatbestände und Zeitpunkte"
+      "notiz": "Steuerschuld: Tatbestände und Zeitpunkte",
+      "historisch": [
+        "NOR40273476"
+      ]
     },
     {
       "kurz": "TabStG 2022",
@@ -195,14 +201,17 @@
       "gesetzesnummer": "10004877",
       "art": "§",
       "nummer": "43",
-      "dokumentnummer": "NOR40273486",
-      "hash": "sha256:7e50eb24dfbd2505f824eae1d56fc3bdfb0d047d440807bda9bea22ec5936d74",
+      "dokumentnummer": "NOR40282556",
+      "hash": "sha256:e0eadb5a530bec48c41cc340659c9f82ac5488a08ff55d14c9e0741d5eb3efed",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TabStG/Steuer.lean"
       ],
-      "notiz": "Inkrafttreten und Anwendung (Abs 10)"
+      "notiz": "Inkrafttreten und Anwendung (Abs 10)",
+      "historisch": [
+        "NOR40273486"
+      ]
     }
   ],
   "judikatur": [

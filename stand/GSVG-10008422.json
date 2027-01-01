@@ -82,29 +82,35 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "27",
-      "dokumentnummer": "NOR40218736",
+      "dokumentnummer": "NOR40281004",
+      "hash": "sha256:d2d0a5badf254bea54446f3b24058a2599c7911a98238b971b41c5a2baf35504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/Beitrag.lean"
       ],
-      "bekannt": [
-        "NOR40281004"
-      ],
-      "notiz": "Beitragssätze; bis 31.12.2026"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40281004 (vorher NOR40218736). Notiz davor: Beitragssätze; bis 31.12.2026",
+      "historisch": [
+        "NOR40218736"
+      ]
     },
     {
       "kurz": "GSVG",
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "27f",
-      "dokumentnummer": "NOR40244697",
+      "dokumentnummer": "NOR40280102",
+      "hash": "sha256:1a10dccbab7297eec3700d6946c0bdc111295578fa004fa2154612141f88c49c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/Beitrag.lean"
       ],
-      "bekannt": [
-        "NOR40280102"
-      ],
-      "notiz": "Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027); Abgleich 9. 12. 2026: § 27f tritt mit Ablauf des 31. 12. 2027 außer Kraft, beide Fassungen (2026, ab 2027 NOR40280102) im Modul",
-      "befristet": "2027-12-31"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40280102 (vorher NOR40244697). Notiz davor: Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027); Abgleich 9. 12. 2026: § 27f tritt mit Ablauf des 31. 12. 2027 außer Kraft, beide Fassungen (2026, ab 2027 NOR40280102) im Modul",
+      "befristet": "2027-12-31",
+      "historisch": [
+        "NOR40244697"
+      ]
     },
     {
       "kurz": "GSVG",
@@ -909,12 +915,15 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "82",
-      "dokumentnummer": "NOR40178460",
-      "hash": "sha256:b06a0420ad3a7ebdb113a5c0667b156d78c90e508240f72e1c04b02779aa13da",
+      "dokumentnummer": "NOR40283216",
+      "hash": "sha256:d1bb28cb1227962b199e8abffb30be9296b38127c305acfe9a37949cc260940d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ],
+      "historisch": [
+        "NOR40178460"
       ]
     },
     {
@@ -987,12 +996,15 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "102",
-      "dokumentnummer": "NOR40264398",
-      "hash": "sha256:222a8b978b44e5e96508b23b1607ec9a5e0a874ca314ac366ae5f960983eecbe",
+      "dokumentnummer": "NOR40283217",
+      "hash": "sha256:1799456ac5f2439873829fe7f97f0372b29c27700e2af13ec79806ea4d66c091",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
+      ],
+      "historisch": [
+        "NOR40264398"
       ]
     },
     {
@@ -1000,12 +1012,15 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "102a",
-      "dokumentnummer": "NOR40241507",
-      "hash": "sha256:b9717dd150417ced68ecd16aad469c4fec79dcf4e3d6dd3844e3d946e230a33b",
+      "dokumentnummer": "NOR40283218",
+      "hash": "sha256:a6a716d5d14af3361580604ec56f22c05533c1d86e17dc725bf84ef31cb3456e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
+      ],
+      "historisch": [
+        "NOR40241507"
       ]
     },
     {
@@ -1403,12 +1418,15 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "76",
-      "dokumentnummer": "NOR40120889",
-      "hash": "sha256:1b4888ba17471109a749aa937f1bfe1cdd15e37883d122b24d242d5f050003aa",
+      "dokumentnummer": "NOR40283215",
+      "hash": "sha256:9b84c9d072d2f7bbfd22bcffdf3f4455b3c771c4279160498372de17f104d093",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40120889"
       ]
     },
     {
@@ -2263,7 +2281,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/GSVG/PvAlterspension.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "GSVG",
@@ -6571,10 +6590,12 @@
       "art": "§",
       "nummer": "102c",
       "dokumentnummer": "NOR40283220",
+      "hash": "sha256:4f34ba8894c837518db8991a23f26a3143d92b7735909c1428a750087fbce255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
-      ],
-      "gilt_ab": "2027-01-01"
+      ]
     }
   ],
   "judikatur": [
