@@ -29,6 +29,9 @@
       "hash": "sha256:561470bf4b3efb5703adab98db7447b423bf3e86967b2e3ddc34644d5fec22a7",
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
+      "historisch": [
+        "LTI40029232"
+      ],
       "dateien": [
         "AustrianLawLean/TirKulturFG/Foerderung.lean"
       ]
