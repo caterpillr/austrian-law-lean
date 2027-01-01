@@ -9,8 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg (Verordnung), Gesetzesnummer 20000210, Gesamttext in Kraft am 1. Jänner 2027 (Abruf
 31. Dezember 2026, Zwischenspeicher `.ris-cache/GF_LrSbg_20000210_2027-01-01.html`). Dokumentnummern: § 1 `LSB40004239`, § 2 `LSB40004240`,
-§ 3 `LSB40018657` (Abs 2 seit 1. Juli 2016; die Fassung 1. 11. 2002 bis 30. 6. 2016 `LSB40004241` ist nicht gelesen), § 4 `LSB40004242`,
-§ 5 `LSB40004243`, § 6 `LSB40018775` (seit 1. September 2016; davor `LSB40004244`, nicht gelesen), § 7 `LSB40004245`, § 8 `LSB40004246`,
+§ 3 `LSB40018657` (Abs 2 seit 1. Juli 2016; die ältere Fassung bis 30. 6. 2016 ist nicht gelesen), § 4 `LSB40004242`,
+§ 5 `LSB40004243`, § 6 `LSB40018775` (seit 1. September 2016; die ältere Fassung ist nicht gelesen), § 7 `LSB40004245`, § 8 `LSB40004246`,
 § 9 `LSB40004247`, § 10 `LSB40004248`, § 11 `LSB40018776`. Die Verordnung gilt seit 1. November 2002 (§ 8).
 
 ## Annahmen (Lesarten)
