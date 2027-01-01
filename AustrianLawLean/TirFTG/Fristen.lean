@@ -183,12 +183,12 @@ def imZweijahreszeitraum (frueh spaet : Datum) : Wertung :=
 
 /-- Werden zwei Auszahlungen zusammengerechnet (§ 3 Abs 1 lit c)? `gleichartig` ist die Eingabe „gleichartige Förderungen … mit dem gleichen
     Förderungsgegenstand“ an dieselbe Person (Empfänger, Personengemeinschaft); ohne sie nein. Die Zählung ab der früheren Zahlung ist eine Lesart. Die Reihenfolge der beiden Tage spielt keine Rolle.
+    `offen`, wenn § 3 auf eine der beiden Auszahlungen nicht sicher anzuwenden ist (§ 18 Abs 4).
 
 @key 20000530/p3@LTI40047720/abs1/satz3 -/
 def zusammenzaehlen (gleichartig altzusage : Wertung) (a b : Datum) : Wertung :=
-  Wertung.und gleichartig
-    (if a.toTag ≤ b.toTag then Wertung.und (paragraf3Anwendbar a altzusage) (imZweijahreszeitraum a b)
-     else Wertung.und (paragraf3Anwendbar b altzusage) (imZweijahreszeitraum b a))
+  if paragraf3Anwendbar a altzusage ≠ .ja ∨ paragraf3Anwendbar b altzusage ≠ .ja then .offen
+  else Wertung.und gleichartig (if a.toTag ≤ b.toTag then imZweijahreszeitraum a b else imZweijahreszeitraum b a)
 
 /-- Nicht zu veröffentlichen (§ 3 Abs 3 lit a bis c): ein Ausschluss, wenn einer der drei Gründe vorliegt.
 
@@ -197,12 +197,13 @@ def veroeffentlichungAusgeschlossen (besondereDaten beruflichesFortkommen gering
   Wertung.oder besondereDaten (Wertung.oder beruflichesFortkommen (Wertung.oder geringesEinkommen integritaet))
 
 /-- Die Veröffentlichung nach § 3 Abs 2: nur, wenn kein Ausschluss nach § 3 Abs 3 vorliegt und kein Hinderungsgrund nach § 1 Abs 2 (Datenschutz,
-    Geheimhaltung; Eingabe `hinderungsgrund`).
+    Geheimhaltung; Eingabe `hinderungsgrund`). `offen`, wenn § 3 nicht sicher anzuwenden ist (§ 18 Abs 4).
 
 @key 20000530/p3@LTI40047720/abs2
 @key 20000530/p1@LTI40052611/abs2 -/
 def veroeffentlichungPflicht (auszahlung : Datum) (altzusage ausgeschlossen hinderungsgrund : Wertung) : Wertung :=
-  Wertung.und (paragraf3Anwendbar auszahlung altzusage) (Wertung.und (Wertung.nicht ausgeschlossen) (Wertung.nicht hinderungsgrund))
+  if paragraf3Anwendbar auszahlung altzusage ≠ .ja then .offen
+  else Wertung.und (Wertung.nicht ausgeschlossen) (Wertung.nicht hinderungsgrund)
 
 /-- Zugänglichkeit: zwei Jahre ab der Veröffentlichung (§ 3 Abs 4 Satz 1). `ja` vor dem Jahrestag, `offen` am Jahrestag (bzw. im Bereich des
     verschobenen Endes), `nein` nach dem spätesten Ende und vor der Veröffentlichung; `offen`, wenn § 3 nach § 18 Abs 4 nicht
@@ -279,6 +280,8 @@ example : zusammenzaehlen .ja .nein ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein :=
 example : zusammenzaehlen .nein .nein ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .nein := by decide +kernel
 example : zusammenzaehlen .ja .nein ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = .offen := by decide +kernel
 example : zusammenzaehlen .ja .nein ⟨2022, 1, 2⟩ ⟨2022, 6, 1⟩ = .ja := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2021, 6, 1⟩ ⟨2026, 6, 1⟩ = .offen ∧ zusammenzaehlen .nein .nein ⟨2026, 6, 1⟩ ⟨2021, 6, 1⟩ = .offen := by
+  decide +kernel
 example : zusammenzaehlen .ja .nein ⟨1999, 6, 1⟩ ⟨2000, 6, 1⟩ = .offen := by decide +kernel
 example : paragraf3Anwendbar ⟨2022, 1, 1⟩ .nein = .offen ∧ paragraf3Anwendbar ⟨2022, 1, 2⟩ .nein = .ja ∧
     paragraf3Anwendbar ⟨2026, 1, 2⟩ .ja = .offen ∧ paragraf3Anwendbar ⟨2026, 1, 2⟩ .offen = .offen := by decide +kernel
@@ -288,6 +291,8 @@ example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .nein .nein = .ja := b
 example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .ja .nein = .nein := by decide +kernel
 example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .nein .ja = .nein := by decide +kernel
 example : veroeffentlichungPflicht ⟨2021, 3, 2⟩ .nein .nein .nein = .offen := by decide +kernel
+example : veroeffentlichungPflicht ⟨2021, 3, 2⟩ .nein .ja .nein = .offen := by decide +kernel
+example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .ja .ja .nein = .offen := by decide +kernel
 example : veroeffentlichungAusgeschlossen .ja .nein .nein .nein = .ja := by decide +kernel
 example : veroeffentlichungAusgeschlossen .nein .ja .nein .nein = .ja := by decide +kernel
 example : veroeffentlichungAusgeschlossen .nein .nein .ja .nein = .ja := by decide +kernel
