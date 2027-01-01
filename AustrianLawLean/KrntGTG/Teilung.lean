@@ -62,6 +62,10 @@ Annahmen (Lesarten, im Modell ausdrücklich):
 
 Die Regeln gelten für Teilungen nach der geltenden Fassung. Frühere Fassungen von § 1 (LKT12000978, bis 31. Dezember 2013),
 § 2 (LKT40011709, 2017 bis 2021; LKT12000979, 2010 bis 2017) und § 3a (LKT12001273, bis 2013) sind nicht gelesen.
+Übergangsrecht im Kopf des RIS-Textes, nicht gerechnet: Für Verfahren, die beim Inkrafttreten der Novelle LGBl Nr 66/2010 anhängig waren, und
+für damals noch nicht im Geschäftsregister gespeicherte Pläne gelten §§ 1 und 4 in der älteren Fassung; für Anträge auf Rückübereignung, die
+am 1. November 1997 anhängig waren oder binnen sechs Monaten nach der Kundmachung des Gesetzes LGBl Nr 93/1997 anhängig wurden, gelten die Fristen
+des § 3a Abs 1 und 3 nicht.
 `fassungW` liefert für einen Stichtag vor dem 1. Jänner 2022 `offen`. Die übrigen Funktionen prüfen den Stichtag nicht und rechnen
 auch für ältere Daten nach dem geltenden Wortlaut: Wer einen älteren Fall beurteilt, muss zuerst `fassungW` fragen.
 

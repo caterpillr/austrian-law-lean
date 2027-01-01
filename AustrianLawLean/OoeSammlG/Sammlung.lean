@@ -34,7 +34,7 @@ Die Auslegung der Erfordernisse steht damit allein im Wortlaut; das Modell setzt
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit dem Ablauf des Tages seiner Kundmachung (§ 8 Abs 1), das Modell für die Fassung ab 1. Jänner 2027. Die Fassung der Bestimmungen
+Das Gesetz gilt seit dem Ablauf des Tages seiner Kundmachung (§ 8 Abs 1), das Modell rechnet nach der am 1. Jänner 2027 geltenden Fassung. Die Fassung der Bestimmungen
 wechselte am 1. Jänner 2002 (Euro), am 1. Jänner 2014 (Wegfall der Subsidiaritätsklausel in § 6 Abs 1) und am 29. Juni 2021
 (§ 2 neu gefasst). `hoechststrafeEuro` gibt für Taten vor dem 1. Jänner 2002 `none` aus, weil die Strafe dann in Schilling
 galt. `subsidiaritaetFrei` nimmt für Taten vor dem 1. Jänner 2014 die Subsidiaritätsklausel der Fassung 2002 bis 2013 ernst.

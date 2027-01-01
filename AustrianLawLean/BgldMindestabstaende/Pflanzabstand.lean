@@ -20,8 +20,10 @@ Der Wortlaut hat in § 7 »zu betrafen« (so im RIS; gelesen, nicht geändert).
   Sämlingsbirnen zwei Werte nennen; das ist ein Befund, keine Entscheidung des Modells.
 * „Spaliere und Spindeln aller Obstarten“ (1 m) geht den Unterlagen-Zeilen vor (Lesart): ein Spalier an Obst ist 1 m, auch wenn
   die Unterlage eine andere Zeile hätte. Nüsse zählen zum Obst (Lesart). Für sonstige Gehölze gilt die Zeile ‚sonstige‘ auch als Spalier.
-* Die Landwirtschaft des Nachbargrundstücks (Widmung oder tatsächliche Verwendung, § 1 Abs 1) ist Wertungseingabe ohne
+* Die Landwirtschaft des Nachbargrundstücks (nach Beschaffenheit oder Art der tatsächlichen Verwendung, § 1 Abs 1) ist Wertungseingabe ohne
   Voreinstellung. Ist sie `nein`, regelt dieses Gesetz den Fall nicht; das ist ‚nicht geregelt‘ und nie ‚erlaubt‘.
+* Spaliere am Fahrweg (§ 1 Abs 2 zweiter Satz): Der Satz nennt „Spalieren und Spindeln“ ohne den Zusatz „aller Obstarten“. Ob die
+  1,5 m auch für Spaliere gelten, die kein Obst tragen, sagt der Text nicht; `fahrwegAbstand` gibt dort `offen`.
 * Wuchshöhen in Zentimetern; „bis 2 m“ heißt höchstens 200 cm (Grenze eingeschlossen), „über 5 m“ heißt mehr als 500 cm.
 * Der Weinstock-Satz (§ 2 Abs 1 zweiter Satz) gilt, wenn der durchschnittliche Reihenabstand mehr als 200 cm beträgt, und
   verlangt dann mindestens die halbe Reihenentfernung zur Grenze, gemessen von der Randreihe (Lesart der Randreihe als Messpunkt).
@@ -67,7 +69,7 @@ Der Wortlaut hat in § 7 »zu betrafen« (so im RIS; gelesen, nicht geändert).
 * § 4 (Messung des Abstands: Mitte des Stammes, nächstgelegene Triebe, Mitte des Stockes): die Eingabe ist der so gemessene Abstand.
 * § 2 Abs 3 (Fahrwegabstände für Weinstöcke): dieselbe Funktion `weinAbstandReicht` mit der Eingabe des Abstands zum Fahrweg.
 * § 3 Abs 2: die Bewilligung nach Antrag ist als Verknüpfung der drei Eingaben modelliert, nicht die Verfahrensschritte.
-* § 7 Abs 1 Z a bis c (Verwaltungsübertretung): nur der Strafrahmen; Verjährung nach VStG nicht gelesen.
+* § 7 lit a bis c (Verwaltungsübertretung): nur der Strafrahmen; Verjährung nach VStG nicht gelesen.
 * § 8 Abs 1 (Auftrag mit „angemessener Frist“): die Frist des Auftrags steht im Bescheid, keine Rechenregel.
 * § 8 Abs 1 Nutzungsberechtigter (privatrechtlich befugt): keine eigene Eingabe; der Auftrag wird hier nur dem Eigentümer zugeordnet.
 * § 0 (Kopf) und § 9 Weingartenkulturen vor Inkrafttreten: `altAnlage` gibt nur an, ob die alte Anlage unter §§ 2, 3, 8 fällt.
@@ -201,7 +203,8 @@ def grenzPruefung : Ergebnis → Nat → Pflanzung
   | .offen, _ => .offen
 
 /-- § 1 Abs 1: Pflanzung an der Grenze zu einem landwirtschaftlich genutzten Nachbargrundstück. `landw` ist die Eingabe,
-    ob das Nachbargrundstück der landwirtschaftlichen Nutzung gewidmet ist oder so verwendet wird. -/
+    ob das Nachbargrundstück nach seiner Beschaffenheit oder der Art seiner tatsächlichen Verwendung der landwirtschaftlichen Nutzung
+    gewidmet ist. -/
 def pflanzung (landw : Wertung) (e : Erziehung) (g : Gehoelz) (istCm : Nat) : Pflanzung :=
   unter landw (grenzPruefung (abstandCm e g) istCm)
 
@@ -242,9 +245,10 @@ def zaun (gruen landw : Wertung) (istCm : Nat) : Pflanzung :=
 def zaunFahrweg (gruen landw entlangFahrweg : Wertung) (vonMitteCm : Nat) : Pflanzung :=
   unter (und (und gruen landw) entlangFahrweg) (if 300 ≤ vonMitteCm then .zulaessig else .unzulaessig)
 
-/-- § 1 Abs 2: Abstand zur Grenze eines Fahrweges in einer Grünfläche. Spalier und Spindel an Obst: 1,5 m. -/
+/-- § 1 Abs 2: Abstand zur Grenze eines Fahrweges in einer Grünfläche. Spalier und Spindel an Obst: 1,5 m; an anderen
+    Gehölzen `offen` (siehe Annahmen). -/
 def fahrwegAbstand : Erziehung → Gehoelz → Ergebnis
-  | .spalier, g => if istObst g then .cm 150 else abstandCm .freistehend g
+  | .spalier, g => if istObst g then .cm 150 else .offen
   | .freistehend, g => abstandCm .freistehend g
 
 /-- § 1 Abs 2: Pflanzung in einer Grünfläche am Fahrweg. -/
@@ -266,7 +270,7 @@ def anwendung (ausnahme : Wertung) (p : Pflanzung) : Pflanzung :=
     | .nichtGeregelt => .nichtGeregelt
     | _ => .offen
 
-/-- Wann eine Pflanzung oder ein Zaun ein Verstoß ist (§ 7 Abs 1 lit a bis c, § 8 Abs 1 Voraussetzung). `nichtGeregelt` ist
+/-- Wann eine Pflanzung oder ein Zaun ein Verstoß ist (§ 7 lit a bis c, § 8 Abs 1 Voraussetzung). `nichtGeregelt` ist
     nicht ‚kein Verstoß‘, sondern offen: Ob daneben anderes Recht den Fall erfasst, prüft das Modell nicht (vorsichtige Lesart; bei
     einer Ausnahme nach § 6 sagt der Text dagegen selbst, dass das Gesetz nicht gilt, dort `nein`). -/
 def verstoss (p : Pflanzung) : Wertung :=
@@ -365,6 +369,9 @@ example : bewilligungMoeglich ja ja ja = ja := by decide
 example : bewilligungMoeglich ja nein ja = nein := by decide
 example : fahrwegPflanzung ja .spalier (.apfel .stark) 150 = .zulaessig := by decide
 example : fahrwegPflanzung ja .spalier (.apfel .stark) 149 = .unzulaessig := by decide
+
+-- Ein Spalier ohne Obst am Fahrweg: Ob 1 m oder 1,5 m gilt, ist offen.
+example : fahrwegPflanzung ja .spalier (.sonstige 200) 120 = .offen := by decide
 example : ausgenommen nein nein ja = ja := by decide
 example : ausgenommen nein nein nein = nein := by decide
 example : anwendung ja .unzulaessig = .nichtGeregelt := by decide

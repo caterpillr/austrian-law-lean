@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Keine Rechtsauskunft. Siehe README.
 
-Bund, Gesetzesnummer 20001749 (SperrG 2002). Modelliert ist der am 1. Jänner 2027 geltende Wortlaut (Abruf 2026-12-31; Gesamttext). Die Fassungsstichtage (`stichtagPar…`) sind die Tage, ab denen der Wortlaut der aktuellen Dokumentnummer gilt. Davor antwortet
+Bund, Gesetzesnummer 20001749 (SperrGG 2002). Modelliert ist der am 1. Jänner 2027 geltende Wortlaut (Abruf 2026-12-31; Gesamttext). Die Fassungsstichtage (`stichtagPar…`) sind die Tage, ab denen der Wortlaut der aktuellen Dokumentnummer gilt. Davor antwortet
 jede Funktion mit `offen`, weil die früheren Fassungen nicht gelesen sind (`Fassungsstichtag.seit`).
 
 Dokumentnummern der aktuellen Fassungen: § 1 `NOR40218222` (seit 2019-12-01), § 2 `NOR40218223` (seit 2019-12-01), § 3 `NOR40155553`
@@ -69,7 +69,7 @@ Suche im RIS am 2027-01-01 (Rechtssätze): „Sperrgebiet“ ohne Treffer (Justi
 * Die Listen der Ausnahmen in § 3 Abs 2 und § 4 Abs 2 sind abschließend, weil sie als Ausnahmen vom Verbot formuliert sind (Abs 2: „Das Verbot nach Abs. 1 gilt nicht“).
 * Zustimmung und Widerruf einer Gestattung sind Tatsachen zum geprüften Tag; ein Beginn der Gestattung ist nicht modelliert.
 * Die Erklärung nach § 1 Abs 1 setzt voraus, dass das Gebiet dem Bundesheer zur Verfügung steht (Tatsache, Eingabe `verfuegbar`).
-* Das Truppenstatut der Partnerschaft für den Frieden (BGBl. III Nr. 136/1998) gilt nach § 4 des Truppenaufenthaltsgesetzes unberührt; das SperrG kennt keinen Vorbehalt dafür. Die Eingaben dieses Moduls sind davon unabhängig.
+* Das Truppenstatut der Partnerschaft für den Frieden (BGBl. III Nr. 136/1998) gilt nach § 4 des Truppenaufenthaltsgesetzes unberührt; das SperrGG kennt keinen Vorbehalt dafür. Die Eingaben dieses Moduls sind davon unabhängig.
 * „Bis“ bei der Befristung und beim Zeitraum des § 1 Abs 2 zählt den letzten Tag mit.
 * § 2 Abs 2: die Verordnung gilt als kundgemacht mit Ablauf des Tages des Anschlags; sie wirkt ab dem folgenden Tag.
 * § 2 Abs 1 (sechs Monate): der Anschlag läuft bis vor dem gleichen Tag des sechsten Monats danach; für den Monatsschluss gilt die Klemmregel
@@ -89,7 +89,7 @@ Suche im RIS am 2027-01-01 (Rechtssätze): „Sperrgebiet“ ohne Treffer (Justi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 6a SperrG 2002 (Erklärung, Zeitraum, Anschlag, Betreten, Fotografieren, Strafrahmen, Verfall, Zuständigkeit) | `sperrg_rechnungshof_betreten_ja_fotografieren_nein`, `sperrg_strafart_nebeneinander_nur_erschwerend`
+-- Modultabelle: §§ 1 bis 6a SperrGG 2002 (Erklärung, Zeitraum, Anschlag, Betreten, Fotografieren, Strafrahmen, Verfall, Zuständigkeit) | `sperrg_rechnungshof_betreten_ja_fotografieren_nein`, `sperrg_strafart_nebeneinander_nur_erschwerend`
 
 set_option autoImplicit false
 
