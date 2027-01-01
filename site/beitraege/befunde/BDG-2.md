@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Bundesbeamte: Bei der 90-Tage-Grenze der Dienstzuteilung zählen Entsendungen des Verteidigungsressorts mit.** Ohne schriftliche Zustimmung sind Dienstzuteilungen und medizinisch begründete Entsendungen zu Kooperationspartnern nach § 39b Abs 1 BDG zusammen auf 90 Tage im Kalenderjahr begrenzt. Länger geht es nur bei den Ausnahmen des § 39 Abs 3 und 4; für Bereiche mit turnusmäßiger Versetzung gilt die Grenze nicht.
+- **Bundesbeamte: Die Angehörigenregel endet beim dritten Grad der Seitenlinie.** Cousinen und Cousins fallen nicht unter das Verbot, Angehörige in einem Weisungs- oder Kontrollverhältnis zu verwenden (§ 42 BDG).
+- **Bundesbeamte: Die Wiedereingliederungsteilzeit schließt Mehrdienst ausnahmslos aus.** Während der Wiedereingliederungsteilzeit darf keine Mehrdienstleistung angeordnet werden (§ 50f Abs 4 BDG).
