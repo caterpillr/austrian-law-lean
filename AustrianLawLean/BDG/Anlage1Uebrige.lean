@@ -264,18 +264,19 @@ def c3 : Sonder → Option Erfordernis
 
 /-- Z 47.2 bis 47.7: die eigenen Verwendungen der Gruppe C. -/
 def allgC : Sonder → Option Erfordernis
-  | .ptaTechnik => some (weg [.lehrberufEinschlaegig] ++ [[.zeit .technischerDienst 48, .zeit .einschlaegigProbeFachdienst 12],
-      [.zeit .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]])
+  | .ptaTechnik => some (weg [.lehrberufEinschlaegig] ++ zusaetzlich (weg [.lehrberufNichtWesentlich])
+      [[.zeit .technischerDienst 48, .zeit .einschlaegigProbeFachdienst 12],
+       [.zeit .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]])
   | .garageWerkmeister => some [[.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit .mittlererPta 24],
-      [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit .ptaBereich 48],
-      [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .m (.grundausbildung .d), .zeit .ptaBereich 24]]
+      [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit .ptaHandwerk 48],
+      [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .m (.grundausbildung .d), .zeit .ptaHandwerk 24]]
   | .medizinischTechnisch => some (zusaetzlich (weg [.mtfBerechtigung] ++ weg [.gukgBerechtigung])
       (weg [.grundausbildung .c]))
   | .lehrhebamme => some [[.m .hebammenBerechtigung, .zeit .berufspraxis 48, .m (.grundausbildung .c)]]
   | .ptaDienst => some [[.zeit .ptaBereich 48, .zeit .einschlaegigProbeFachdienst 24],
       [.zeit .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]]
   | .unteroffiziersfunktion => some [[.zeit .unteroffizier 48, .m (.grundausbildung .c)],
-      [.zeitMit .unteroffizier .mittlereLehranstalt 24 48, .m .htl, .m (.grundausbildung .c)]]
+      [.zeitMit .unteroffizier .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m (.grundausbildung .c)]]
   | s => c3 s
 
 /-- Z 48.1 bis 48.10. -/
@@ -287,7 +288,7 @@ def allgD : Sonder → Option Erfordernis
       [[.eignung, .m .lenkerberechtigung, .m (.grundausbildung .d)]])
   | .ptaDienst => some [[.eignung, .zeit .ptaBereich 48, .zeit .ptaProbe 12, .m (.grundausbildung .d)]]
   | .ptaTechnik => some (zusaetzlich [[.m .lehrberufEinschlaegig], [.zeit .ptaBereich 48, .zeit .ptaProbe 12]]
-      (weg [.grundausbildung .d]))
+      [[.eignung, .m (.grundausbildung .d)]])
   | .sanitaetshilfsdienst => some [[.eignung, .m .mtfBerechtigung], [.eignung, .m .gukgBerechtigung]]
   | .unteroffiziersfunktion => some (zusaetzlich [[.eignung, .zeit .unteroffizier 48]]
       (weg [.grundausbildung .d] ++ weg [.grundausbildung .h3]))
@@ -361,10 +362,11 @@ theorem bdg_anlage_alt_beispiele :
     pruefe (allgC .allgemein) (p [.grundausbildung .c] [(.mittlererDienst, 48)]) = .ja ∧
     pruefe (allgC .allgemein) (p [.grundausbildung .a3] [(.mittlererDienst, 48)]) = .nein ∧
     pruefe (allgC .rechnungsdienst) (p [] []) = .offen ∧
-    pruefe (allgC .ptaTechnik) (p [] [(.mittlererPta, 24), (.einschlaegigProbeFachdienst, 12)]) = .ja ∧
+    pruefe (allgC .ptaTechnik) (p [.lehrberufNichtWesentlich] [(.mittlererPta, 24), (.einschlaegigProbeFachdienst, 12)]) = .ja ∧
+    pruefe (allgC .ptaTechnik) (p [] [(.mittlererPta, 24), (.einschlaegigProbeFachdienst, 12)]) = .nein ∧
     pruefe (allgC .ptaDienst) (p [] [(.ptaBereich, 48), (.einschlaegigProbeFachdienst, 23)]) = .nein ∧
     pruefe (allgC .garageWerkmeister) (p [.lehrberufEinschlaegig, .lenkerberechtigung] [(.mittlererPta, 24)]) = .ja ∧
-    pruefe (allgC .garageWerkmeister) (p [.lehrberufEinschlaegig, .lenkerberechtigung] [(.ptaBereich, 47)]) = .nein ∧
+    pruefe (allgC .garageWerkmeister) (p [.lehrberufEinschlaegig, .lenkerberechtigung] [(.ptaHandwerk, 47)]) = .nein ∧
     pruefe (allgC .medizinischTechnisch) (p [.gukgBerechtigung, .grundausbildung .c] []) = .ja ∧
     pruefe (allgC .medizinischTechnisch) (p [.gukgBerechtigung] []) = .nein ∧
     pruefe (allgC .lehrhebamme) (p [.hebammenBerechtigung] [(.berufspraxis, 47)]) = .nein ∧
@@ -375,7 +377,7 @@ theorem bdg_anlage_alt_beispiele :
     pruefe (allgD .hilfsdienstHoehererArt) (p [.grundausbildung .d] [(.hilfsdienstGebietskoerperschaft, 48)]) = .offen ∧
     pruefe (allgD .kraftwagenlenker) (p [.lenkerberechtigung, .grundausbildung .d] [(.ptaProbe, 12)]) = .offen ∧
     pruefe (allgD .ptaDienst) (p [.grundausbildung .d] [(.ptaBereich, 47), (.ptaProbe, 12)]) = .nein ∧
-    pruefe (allgD .ptaTechnik) (p [.grundausbildung .d] [(.ptaBereich, 48), (.ptaProbe, 12)]) = .ja ∧
+    pruefe (allgD .ptaTechnik) (p [.grundausbildung .d] [(.ptaBereich, 48), (.ptaProbe, 12)]) = .offen ∧
     pruefe (allgD .sanitaetshilfsdienst) (p [.mtfBerechtigung] []) = .offen ∧
     pruefe (allgD .unteroffiziersfunktion) (p [] [(.unteroffizier, 48)]) = .nein ∧ pruefe (allgD .sport) (p [] []) = .offen ∧
     pruefe (allgE .allgemein) (p [] []) = .offen ∧ pruefe (allgE .sport) (p [] []) = .offen ∧
@@ -639,50 +641,51 @@ theorem bdg_anlage_uebrige_wortlaut :
         .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung .c)]]), (.medizinischTechnisch, [[.m
         .mtfBerechtigung, .m (.grundausbildung .c)], [.m .gukgBerechtigung, .m (.grundausbildung .c)]]), (.ptaDienst,
         [[.zeit .ptaBereich 48, .zeit .einschlaegigProbeFachdienst 24], [.zeit .mittlererPta 24, .zeit
-        .einschlaegigProbeFachdienst 12]]), (.ptaTechnik, [[.m .lehrberufEinschlaegig], [.zeit .technischerDienst 48,
-        .zeit .einschlaegigProbeFachdienst 12], [.zeit .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]]),
-        (.badebetrieb, [[.zeit .mittlererDienst 48, .m .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m
-        .sportlehrer]]), (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .luftfahrtBefaehigung]]),
-        (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c)], [.m .ausgeschiedenNurGesundheit, .zeit .mittlererDienst 72, .m
-        (.grundausbildung .wachebeamte), .m .fachdienstArbeitsplatz]]), (.gebaeudeaufsichtLeiter, [[.zeit
-        .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufEinschlaegig], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c), .m .lehrberufEinschlaegig]]), (.schifffahrtsaufsicht, [[.zeit
-        .mittlererDienst 48, .m (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m
-        .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
-        .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis]]), (.strassenmeister,
-        [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung],
-        [.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m
-        .lenkerberechtigung], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
-        .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m .lehrabschluss, .m .meisterpruefung, .m
-        (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung]]),
-        (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m
-        (.grundausbildung .c)]]), (.verhandlungsschriftfuehrer, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c),
-        .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .lehrabschluss, .m .meisterpruefung, .m
-        (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung]]), (.geraetekommandant,
-        [[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m (.grundausbildung .c)], [.zeit
-        .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m .geraetekommandantVerwendung, .m (.grundausbildung
-        .c)]]), (.kapitaenWasserbau, [[.m .motorschiffBerechtigung, .m .kapitaenVerwendung, .m (.grundausbildung
-        .c)]]), (.wirtschaftsdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m
-        (.grundausbildung .c)]]), (.garageWerkmeister, [[.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit
-        .mittlererPta 24], [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit .ptaBereich 48], [.m
-        .lehrberufEinschlaegig, .m .lenkerberechtigung, .m (.grundausbildung .d), .zeit .ptaBereich 24]]),
-        (.unteroffiziersfunktion, [[.zeit .unteroffizier 48, .m (.grundausbildung .c)], [.zeitMit .unteroffizier
-        .mittlereLehranstalt 24 48, .m .htl, .m (.grundausbildung .c)]]), (.lehrhebamme, [[.m .hebammenBerechtigung,
-        .zeit .berufspraxis 48, .m (.grundausbildung .c)]])] ∧
+        .einschlaegigProbeFachdienst 12]]), (.ptaTechnik, [[.m .lehrberufEinschlaegig], [.m .lehrberufNichtWesentlich,
+        .zeit .technischerDienst 48, .zeit .einschlaegigProbeFachdienst 12], [.m .lehrberufNichtWesentlich, .zeit
+        .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]]), (.badebetrieb, [[.zeit .mittlererDienst 48, .m
+        .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m .sportlehrer]]), (.militaerLuftfahrt, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung
+        .c)], [.m .luftfahrtBefaehigung]]), (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m
+        (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m
+        .ausgeschiedenNurGesundheit, .zeit .mittlererDienst 72, .m (.grundausbildung .wachebeamte), .m
+        .fachdienstArbeitsplatz]]), (.gebaeudeaufsichtLeiter, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c),
+        .m .lehrberufEinschlaegig], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
+        .lehrberufEinschlaegig]]), (.schifffahrtsaufsicht, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
+        .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m
+        .ukwSprechfunkzeugnis]]), (.strassenmeister, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
+        .fachschuleBauMaschinen, .m .lenkerberechtigung], [.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
+        .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau
+        48, .m .lenkerberechtigung]]), (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit .mittlererDienst
+        .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]]), (.verhandlungsschriftfuehrer, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m
+        .stenotypiepruefung]]), (.geraetekommandant, [[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m
+        (.grundausbildung .c)], [.zeit .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m
+        .geraetekommandantVerwendung, .m (.grundausbildung .c)]]), (.kapitaenWasserbau, [[.m .motorschiffBerechtigung,
+        .m .kapitaenVerwendung, .m (.grundausbildung .c)]]), (.wirtschaftsdienst, [[.zeit .mittlererDienst 48, .m
+        (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.zeitMit
+        .mittlererDienst .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]]), (.garageWerkmeister, [[.m
+        .lehrberufEinschlaegig, .m .lenkerberechtigung, .zeit .mittlererPta 24], [.m .lehrberufEinschlaegig, .m
+        .lenkerberechtigung, .zeit .ptaHandwerk 48], [.m .lehrberufEinschlaegig, .m .lenkerberechtigung, .m
+        (.grundausbildung .d), .zeit .ptaHandwerk 24]]), (.unteroffiziersfunktion, [[.zeit .unteroffizier 48, .m
+        (.grundausbildung .c)], [.zeitMit .unteroffizier .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m
+        (.grundausbildung .c)]]), (.lehrhebamme, [[.m .hebammenBerechtigung, .zeit .berufspraxis 48, .m
+        (.grundausbildung .c)]])] ∧
     alle.filterMap (fun s => (allgD s).map (fun e => (s, e))) =
       [(.allgemein, [[.eignung]]), (.ptaDienst, [[.eignung, .zeit .ptaBereich 48, .zeit .ptaProbe 12, .m
-        (.grundausbildung .d)]]), (.ptaTechnik, [[.m .lehrberufEinschlaegig, .m (.grundausbildung .d)], [.zeit
-        .ptaBereich 48, .zeit .ptaProbe 12, .m (.grundausbildung .d)]]), (.gebaeudeaufsicht, [[.eignung, .m
-        .lehrberufEinschlaegig]]), (.hilfsdienstHoehererArt, [[.eignung, .zeit .hilfsdienstGebietskoerperschaft 48, .m
-        (.grundausbildung .d)]]), (.kraftwagenlenker, [[.m .lehrberufEinschlaegig, .eignung, .m .lenkerberechtigung,
-        .m (.grundausbildung .d)], [.zeit .ptaProbe 12, .eignung, .m .lenkerberechtigung, .m (.grundausbildung .d)]]),
-        (.unteroffiziersfunktion, [[.eignung, .zeit .unteroffizier 48, .m (.grundausbildung .d)], [.eignung, .zeit
-        .unteroffizier 48, .m (.grundausbildung .h3)]]), (.sanitaetshilfsdienst, [[.eignung, .m .mtfBerechtigung],
-        [.eignung, .m .gukgBerechtigung]])] ∧
+        (.grundausbildung .d)]]), (.ptaTechnik, [[.m .lehrberufEinschlaegig, .eignung, .m (.grundausbildung .d)],
+        [.zeit .ptaBereich 48, .zeit .ptaProbe 12, .eignung, .m (.grundausbildung .d)]]), (.gebaeudeaufsicht,
+        [[.eignung, .m .lehrberufEinschlaegig]]), (.hilfsdienstHoehererArt, [[.eignung, .zeit
+        .hilfsdienstGebietskoerperschaft 48, .m (.grundausbildung .d)]]), (.kraftwagenlenker, [[.m
+        .lehrberufEinschlaegig, .eignung, .m .lenkerberechtigung, .m (.grundausbildung .d)], [.zeit .ptaProbe 12,
+        .eignung, .m .lenkerberechtigung, .m (.grundausbildung .d)]]), (.unteroffiziersfunktion, [[.eignung, .zeit
+        .unteroffizier 48, .m (.grundausbildung .d)], [.eignung, .zeit .unteroffizier 48, .m (.grundausbildung
+        .h3)]]), (.sanitaetshilfsdienst, [[.eignung, .m .mtfBerechtigung], [.eignung, .m .gukgBerechtigung]])] ∧
     alle.filterMap (fun s => (allgE s).map (fun e => (s, e))) =
       [(.allgemein, [[.eignung]])] ∧
     alle.filterMap (fun s => (p1 s).map (fun e => (s, e))) =

@@ -120,6 +120,10 @@ inductive GA
 /-- Nachweise, die eine Person hat (Angaben des Aufrufers; was nicht angegeben ist, fehlt). -/
 inductive Merkmal
   | aufstiegskurs
+  /-- Die Erlernung eines einschlägigen Lehrberufes ist für die Verwendung nicht von wesentlicher Bedeutung (Z 47.2 Abs 2). -/
+  | lehrberufNichtWesentlich
+  /-- Technische Verwendung (Z 47.7 Abs 2). -/
+  | technischeVerwendung
   | hochschulbildung | bachelor | diplomatischeAkademie | apothekerpruefung | apothekenleitung | aerzteberechtigung
   | rechtsanwaltspruefung | seelsorgeErmaechtigung | rechtsstudium
   /-- Reife- und Diplomprüfung, Reifeprüfung, Berufsreifeprüfung, Diplom einer Akademie für Sozialarbeit oder ein
@@ -163,7 +167,7 @@ inductive Merkmal
 /-- Zeiten, die die Anlage verlangt, in Monaten (die Auslandsübungen der Z 12.19 in Tagen). -/
 inductive Zeitart
   | rechtsberuflich | praxisBetrieb | praxisNachHtl | hauptmuenzamt | praxis | reitschuleDienst | staatsdruckereiFachdienst
-  | amvFachdienst | amvProbeGehoben | bundesdienst | ptaBereich | definitivC | arbeitsinspektion | verkehrsInspektion
+  | amvFachdienst | amvProbeGehoben | bundesdienst | ptaBereich | ptaHandwerk | definitivC | arbeitsinspektion | verkehrsInspektion
   | mittlererDienst | mittlereLehranstalt | lehreNachVerwendung | bundVerwendung | strassenbau | wasserbauVerwendung
   | berufskraftfahrer | hilfsdienstGebietskoerperschaft | verhandlungsschriftfuehrer | praktischE2a | praktischE2b
   | gesamtdienstzeit | exekutivPraktisch | aussendienst | einsatzFuehrung | berufsmilitaerMBO2 | berufsoffizierH2
