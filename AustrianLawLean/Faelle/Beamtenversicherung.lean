@@ -38,7 +38,7 @@ Cornelius ist Notar. Seine Beitragsgrundlage in der Notarversorgung beträgt in 
 * **Dienstunfall (Teil 2):** Ein Unfall in den eigenen Wohnräumen ist ein Dienstunfall, wenn die objektivierte Handlungstendenz ausschließlich dienstlich war (OGH RS0133633, im Modell `wohnung_handlungstendenz`); beim privaten Mittagessen ist es keiner (`sturz_im_homeoffice`).
 * **Rente (Teil 3):** 60 v. H. gelten als Schwerversehrtheit (ab 50 v. H.): Teilrente 1 200 Euro (60 v. H. der Vollrente von 2 000 Euro), Zusatzrente 240 Euro (20 % für unter 70 v. H.) und Kinderzuschuss je Kind 76,31 Euro (Lesart: Obergrenze je Kind; die 10 % von 1 440 Euro wären 144 Euro, 10 % von 1 440 Euro wären 144 Euro),
   zusammen 15 262 Cent für zwei Kinder (`rente_anton`). Die Rente liegt über 25 v. H. der Vollrente: Eine Abfindung ist nur auf Antrag und bei gewährleisteter wirtschaftlicher Sicherung möglich, die Zustimmung allein genügt nicht (`abfindung_anton`).
-* **Frist (Teil 4):** Die 42 Monate nach der Inanspruchnahme enden nach der Lesart der Monatsrechnung mit dem 10. Juli 2030; am 11. Juli 2030 ist der Anspruch verfallen (`kostenerstattung_frist`).
+* **Frist (Teil 4):** Die 42 Monate nach der Inanspruchnahme enden nach der Lesart der Monatsrechnung mit dem 10. Juli 2030; am 11. Juli 2030 (Donnerstag) ist der Anspruch verfallen (`kostenerstattung_frist`).
 * **Hinterbliebene (Teil 5):** Die Witwenrente beträgt mit 62 Jahren 40 v. H. der Bemessungsgrundlage (1 200 Euro), die Waisenrente je Kind 20 v. H. (600 Euro); zusammen 2 400 Euro, genau das Höchstausmaß von 80 v. H. (2 400 Euro), daher keine Kürzung. Ein Witwer hätte mit 62 Jahren noch keine
   erhöhte Rente (`hinterbliebene_anna`). Der Teilersatz der Bestattungskosten beträgt 3 000 Euro und geht an Anna, einen Überschuss gibt es nicht (`bestattung_anna`).
 * **Notarbeitrag (Teil 6):** Der Mindestbeitrag von 297,43 Euro erhöht sich bei 14 % für vier volle Prozentpunkte über 10 % um 4 mal 29,73 Euro auf 416,35 Euro; die 14 % von 1 000 Euro wären nur 140 Euro (`notarbeitrag`).
@@ -92,8 +92,8 @@ theorem abfindung_anton :
 open BKUVG.Leistungen in
 /-- Teil 4: Die Frist für die Kostenerstattung endet nach 42 Monaten (Lesart der Monatsrechnung). -/
 theorem kostenerstattung_frist :
-    rechtzeitig .kostenerstattung ⟨2027, 1, 10⟩ none ⟨2030, 7, 10⟩ = true ∧ rechtzeitig .kostenerstattung ⟨2027, 1, 10⟩ none ⟨2030, 7, 11⟩ = false := by
-  decide
+    rechtzeitig .kostenerstattung ⟨2027, 1, 10⟩ none ⟨2030, 7, 10⟩ = .ja ∧ rechtzeitig .kostenerstattung ⟨2027, 1, 10⟩ none ⟨2030, 7, 11⟩ = .nein := by
+  decide +kernel
 
 open BKUVG.Hinterbliebenenrente in
 /-- Teil 5: Hinterbliebenenrenten, wenn der Sturz zum Tod geführt hätte: Anna (62) 40 v. H., zwei Kinder je 20 v. H., zusammen genau im Höchstausmaß von 80 v. H.; ein 62-jähriger Witwer erhielte 20 v. H. -/
