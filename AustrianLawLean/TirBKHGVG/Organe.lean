@@ -38,7 +38,8 @@ Keine belegte Spannung.
 ## Befunde
 
 * **Einstimmigkeit ist strenger als die einfache Mehrheit (`einstimmig_ist_mehrheit`):** Wer bei Übertragung der Anstaltsträgerschaft einstimmig beschließt, erfüllt auch die einfache Mehrheit der anwesenden Mitglieder. Das Gegenteil gilt nicht: Fünf Anwesende mit vier Ja-Stimmen genügen der Mehrheit, nicht der Einstimmigkeit (`beispiel_mehrheit_nicht_einstimmig`).
-* **Die Wahl zählt andere Stimmen als der Beschluss (`wahl_zaehlt_anders`):** Der Beschluss stellt auf die anwesenden Mitglieder, die Wahl eines einzigen Vorschlags auf die gültig abgegebenen Stimmen (§ 7 Abs 5). Sechs Anwesende mit drei Ja-Stimmen erreichen im ersten Wahlgang keine Mehrheit, und dieselben drei Stimmen wählen bei vier gültigen Stimmen.
+* **Die Wahl zählt andere Stimmen als der Beschluss (`wahl_zaehlt_anders`):** Der Beschluss stellt auf die anwesenden Mitglieder, die Wahl eines einzigen Vorschlags auf die gültig abgegebenen Stimmen (§ 7 Abs 5). Sechs Anwesende mit drei Ja-Stimmen erreichen bei der ersten Abstimmung keine Mehrheit, und dieselben drei Stimmen wählen bei vier gültigen Stimmen (Lesart: gültig
+  abgegebene Stimmen).
 * **Ein Gleichstand ist ein eigener Ausgang (`beschlussErgebnis`):** Gleich viele Ja- und Nein-Stimmen führen nicht zu „abgelehnt“, sondern zur Wiederholung nach § 13 lit a Z 7.
 
 ## Annahmen
@@ -49,10 +50,12 @@ Keine belegte Spannung.
 * Lesart zu § 3 Abs 7 Satz 2: „Einstimmigkeit“ heißt, dass alle anwesenden Mitglieder zustimmen. Ob Abwesende mitzählen, sagt der Text nicht; die strengere Lesart (alle Mitglieder) steht als `einstimmigAlle`.
 * Lesart zu § 4 Abs 1 lit b und c: Der „Durchschnitt“ der drei Jahresanteile (im zweiten, dritten und vierten Finanzjahr vor dem Finanzjahr der Bestellung) ist das ungewichtete Mittel. Die Anteile gibt man als Promille-Ganzzahl ein; wie genau sie gerundet wurden, prüft das Modell nicht.
 * § 7 Abs 5 „abgegebene Stimmen“ rechnet das Modell als gültig abgegebene Stimmen.
+* Ob die Unterschriften der Vorgeschlagenen beim Fünftel der Mitglieder (§ 5 Abs 4) mitzählen, sagt der Text nicht; das Modell
+  nimmt die Zahl der Unterschriften als Eingabe.
 
 ## Geltungsbeginn
 
-Die Funktionen beschreiben die Fassung seit 29. Dezember 2023. Für Vorgänge vor diesem Tag gibt es hier keine Aussage; die frühere Fassung der §§ 3, 4, 5, 6, 7 und 12a ist nicht gerechnet.
+Die Funktionen beschreiben die Fassung seit 29. Dezember 2023. Für Vorgänge vor diesem Tag gibt es hier keine Aussage; die frühere Fassung der §§ 3 bis 7, 10 und 12a ist nicht gerechnet.
 
 ## Nicht modelliert
 
@@ -136,7 +139,8 @@ structure Sitzung where
   vertreterNachSiebenAnwesend : Bool
   deriving Repr
 
-/-- Beschlussfähigkeit der Versammlung (§ 3 Abs 6 Satz 1) und des Ausschusses (§ 4 Abs 7): alle eingeladen, der Obmann oder ein Stellvertreter und mehr als die Hälfte der Mitglieder anwesend.
+/-- Beschlussfähigkeit der Versammlung (§ 3 Abs 6 Satz 1), außer der konstituierenden Sitzung (§ 3 Abs 3, dort gibt es noch keinen
+    Obmann; nicht gerechnet): alle eingeladen, der Obmann oder ein Stellvertreter und mehr als die Hälfte der Mitglieder anwesend.
     @key 20000095/p3/abs6 -/
 def beschlussfaehig (s : Sitzung) : Bool :=
   s.alleEingeladen && s.obmannOderStellvertreterAnwesend && decide (s.mitglieder < 2 * s.anwesend)
@@ -161,7 +165,8 @@ inductive BeschlussAusgang where
   | gleichstand
   deriving DecidableEq, Repr
 
-/-- Beschlussergebnis aus Ja-Stimmen, Nein-Stimmen und Anwesenden. Gleichstand nur, wenn Ja und Nein gleich sind und die Mehrheit der Anwesenden nicht erreicht ist. -/
+/-- Beschlussergebnis aus Ja-Stimmen, Nein-Stimmen und Anwesenden, nur für Beschlüsse mit einfacher Mehrheit; die Beschlüsse nach
+    § 3 Abs 2 lit f und g brauchen Einstimmigkeit (`einstimmigAnwesende`). Gleichstand nur, wenn Ja und Nein gleich sind und die Mehrheit der Anwesenden nicht erreicht ist. -/
 def beschlussErgebnis (ja nein anwesend : Nat) : BeschlussAusgang :=
   if decide (anwesend < 2 * ja) then .angenommen
   else if decide (ja = nein) then .gleichstand
@@ -185,7 +190,8 @@ def weitereAusschussmitglieder (n : Nat) : Bool := decide (6 ≤ n) && decide (n
     @key 20000095/p4/abs1/litc -/
 def zwanzigProzent (p2 p3 p4 : Nat) : Bool := decide (600 ≤ p2 + p3 + p4)
 
-/-- Bürgermeister im Ausschuss (§ 4 Abs 1 lit b): Gemeinde mit der Krankenanstalt oder eine Gemeinde mit 20 Prozent.
+/-- Bürgermeister im Ausschuss (§ 4 Abs 1 lit b): eine Gemeinde, in der die Krankenanstalt oder eine Abteilung oder ein
+    Ambulatorium der Krankenanstalt gelegen ist (`inAnstaltsgemeinde`), oder eine Gemeinde mit 20 Prozent.
     @key 20000095/p4/abs1/litb -/
 def buergermeisterImAusschuss (inAnstaltsgemeinde tragt20 : Bool) : Bool :=
   inAnstaltsgemeinde || tragt20

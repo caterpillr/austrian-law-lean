@@ -25,13 +25,15 @@ theorem frage_bkh_einstimmigkeit :
   decide
 
 /-- **Frage:** In Tirol: für die Wahl von drei Mitgliedern des Ausschusses in einer Versammlung mit elf Mitgliedern reichen zwei Unterschriften unter dem Wahlvorschlag?
-    **Antwort:** Nein. Ein Fünftel von elf Mitgliedern sind mehr als zwei, also braucht der Vorschlag mindestens drei Unterschriften (§ 5 Abs 4). -/
+    **Antwort:** Nein. Ein Fünftel von elf Mitgliedern sind mehr als zwei, also braucht der Vorschlag mindestens drei Unterschriften von Mitgliedern. Das allein genügt nicht: Er muss sechs Namen
+    enthalten, und alle Vorgeschlagenen müssen unterschreiben (§ 5 Abs 4). -/
 theorem frage_bkh_wahlvorschlag :
     wahlvorschlagAnforderung 3 6 2 11 true = false ∧ wahlvorschlagAnforderung 3 6 3 11 true = true := by
   decide
 
 /-- **Frage:** Gibt es in Tirol bei der Wahl des Obmannes nur einen Vorschlag, und erhält er sechs von zehn gültigen Stimmen: ist die Person gewählt?
-    **Antwort:** Ja. Erhält der einzige Vorschlag die Mehrheit der gültig abgegebenen Stimmen, ist die Person gewählt (§ 7 Abs 5). Bei fünf von zehn wird die Wahl wiederholt; werden dann auf Aufforderung des Vorsitzenden neue Wahlvorschläge eingereicht, ist dieser Fall hier nicht gerechnet. -/
+    **Antwort:** Ja. Erhält der einzige Vorschlag die Mehrheit der gültig abgegebenen Stimmen, ist die Person gewählt (§ 7 Abs 5). Bei fünf von zehn wird die Wahl wiederholt, sofern keine neuen Wahlvorschläge auf Aufforderung des Vorsitzenden eingereicht
+    werden; dieser zweite Fall ist hier nicht gerechnet. -/
 theorem frage_bkh_obmann_wahl :
     einzelvorschlag 6 10 false = .gewaehlt ∧ einzelvorschlag 5 10 false = .wiederholen := by
   decide

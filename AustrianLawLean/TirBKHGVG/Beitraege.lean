@@ -24,7 +24,7 @@ Keine belegte Spannung.
 ## Befunde
 
 * **Ein Beitrag, der nicht genau aufgeht, bleibt ohne Betrag (`beitragAnteil`):** Das Gesetz nennt keine Rundungsregel. Die Funktion gibt deshalb nur einen Betrag aus, wenn der Anteil ohne Rest aufgeht; sonst steht dort „kein Betrag“.
-* **Die Obergrenze der Aufwandsentschädigung ist ganze Cent, nicht ein Bruchteil (`hoechstbetrag_iff_doppelt`):** Bei einem Gehalt von 300,01 Euro liegt die Grenze bei 150,00 Euro; 150,01 Euro sind nicht mehr zulässig.
+* **Die Obergrenze der Aufwandsentschädigung ist ganze Cent, nicht ein Bruchteil (`hoechstbetrag_iff_doppelt`):** Bei einem Gehalt von 300,01 Euro liegt die Grenze bei 150,00 Euro; 150,01 Euro überschreiten die Grenze.
 
 ## Annahmen
 
@@ -69,18 +69,18 @@ def beitragAnteil (gesamt finanzkraft summe : Nat) (vereinbarungAbweichend : Boo
     @key 20000095/p18/abs2/satz1 -/
 def obergrenzeAufwandsentschaedigung (gehaltCent : Nat) : Nat := gehaltCent / 2
 
-/-- Zulässig, wenn der Betrag die Obergrenze nicht übersteigt (§ 18 Abs 2 Satz 1). -/
+/-- Der monatliche Betrag übersteigt den Höchstbetrag nicht (§ 18 Abs 2 Satz 1). Die Angemessenheit prüft das nicht. -/
 def hoechstbetragEingehalten (betragCent gehaltCent : Nat) : Bool :=
   decide (betragCent ≤ obergrenzeAufwandsentschaedigung gehaltCent)
 
-/-- Die Obergrenze in ganzen Cent: ein Betrag ist genau dann zulässig, wenn seine Verdoppelung das Gehalt nicht übersteigt. -/
+/-- Die Obergrenze in ganzen Cent: ein Betrag hält sie genau dann ein, wenn seine Verdoppelung das Gehalt nicht übersteigt. -/
 theorem hoechstbetrag_iff_doppelt (b g : Nat) :
     hoechstbetragEingehalten b g = true ↔ 2 * b ≤ g := by
   unfold hoechstbetragEingehalten obergrenzeAufwandsentschaedigung
   simp only [decide_eq_true_eq]
   omega
 
-/-- Zulässigkeit zu einem Stichtag (§ 18 in der Fassung seit 29. Dezember 2023): vor diesem Tag `none` (offen), sonst wie `hoechstbetragEingehalten`. -/
+/-- Einhaltung des Höchstbetrags zu einem Stichtag (§ 18 in der Fassung seit 29. Dezember 2023): vor diesem Tag `none` (offen), sonst wie `hoechstbetragEingehalten`. -/
 def hoechstbetragEingehaltenAm (stichtag : Datum) (betragCent gehaltCent : Nat) : Option Bool :=
   if Datum.le ⟨2023, 12, 29⟩ stichtag then some (hoechstbetragEingehalten betragCent gehaltCent) else none
 
