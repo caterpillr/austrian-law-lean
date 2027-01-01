@@ -2126,6 +2126,7 @@ FRAGEN_GRUPPE = {
     "VolksrechteSteiermarkLand": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkLand.lean
     "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean
     "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
+    "GemeindearztLSR": 7,  # AustrianLawLean/Fragen/GemeindearztLSR.lean
     "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
     "LandtagAnfragen": 7,  # AustrianLawLean/Fragen/LandtagAnfragen.lean (Anfragen in drei Landtagen)
     "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)

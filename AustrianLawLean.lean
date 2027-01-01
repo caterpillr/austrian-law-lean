@@ -1619,6 +1619,7 @@ import AustrianLawLean.BgldGO.Sitzung
 import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGrStBG.Befreiung
+import AustrianLawLean.BgldGSG.Gesetz
 import AustrianLawLean.BgldGtVG.Vorsorge
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
@@ -3195,6 +3196,7 @@ import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
+import AustrianLawLean.Fragen.GemeindearztLSR
 import AustrianLawLean.Fragen.GemeindeAufsicht
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
 import AustrianLawLean.Fragen.GemeindebedienstetenBgld
@@ -7355,6 +7357,7 @@ import AustrianLawLean.StmkGPVG.Wahlordnung
 import AustrianLawLean.StmkGPVG.Wahlverfahren
 import AustrianLawLean.StmkGrvG.Gesetz
 import AustrianLawLean.StmkGrvGDVO.Verordnung
+import AustrianLawLean.StmkGSDG.Gesetz
 import AustrianLawLean.StmkGVBG.Aufloesung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.StmkGVBG.Befreiung
@@ -7943,6 +7946,7 @@ import AustrianLawLean.TirGO.Vorstand
 import AustrianLawLean.TirGrStBG.Befreiung
 import AustrianLawLean.TirGrvG.Gesetz
 import AustrianLawLean.TirGSDG.Bestattung
+import AustrianLawLean.TirGSDGDV.Durchfuehrung
 import AustrianLawLean.TirGVBG.Anfall
 import AustrianLawLean.TirGVBG.Arbeitszeit
 import AustrianLawLean.TirGVBG.Ausscheiden
@@ -8010,6 +8014,7 @@ import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
 import AustrianLawLean.TirLPG.Hundehaltung
+import AustrianLawLean.TirLSRGO.Geschaeftsordnung
 import AustrianLawLean.TirLTWO.Wahlrecht
 import AustrianLawLean.TirLVwG.Ruhestand
 import AustrianLawLean.TirLWSchG.Berufsschulpflicht

@@ -1594,6 +1594,7 @@
 | [`BgldGO/Volksrechte.lean`](AustrianLawLean/BgldGO/Volksrechte.lean) | §§ 52 bis 54, 56 Bgld GemO | `quorum_vierzig` |
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
 | [`BgldGrStBG/Befreiung.lean`](AustrianLawLean/BgldGrStBG/Befreiung.lean) | §§ 1 bis 5, § 7 Bgld. GStBefG 1995 (Burgenland) | `befreitImJahr`, `hundertsatz`, `wirksamImJahr` |
+| [`BgldGSG/Gesetz.lean`](AustrianLawLean/BgldGSG/Gesetz.lean) | §§ 1 bis 6 Burgenländisches Gemeindesanitätsgesetz 2013 | `pflichtenAbs3Erfuellt`, `geeigneterGemeindearzt`, `paragraphen1bis3GeltenFuerGemeinde` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
 | [`BgldHKG/Laerm.lean`](AustrianLawLean/BgldHKG/Laerm.lean) | § 35a Bgld. HKG, § 39a Abs 2 Bgld. HK-VO 2019 (Lärm von Wärmepumpe und Klimaanlage) | `sanierungsfrist_warmwasser`, `altpumpe_keine_stilllegung`, `ohne_nachweis_keine_toleranz`, `laerm_zehn_prozent_grenze` |
@@ -6028,6 +6029,7 @@
 | [`StmkGPVG/Wahlverfahren.lean`](AustrianLawLean/StmkGPVG/Wahlverfahren.lean) | §§ 27 bis 29, 32, 34, 36 Gemeinde-Personalvertretungsgesetz 1994, Steiermark (Wählerlisten, Kundmachung, Annahme, Anfechtung) | `stmkgpvg_arbeitstage_samstag`, `stmkgpvg_anfechtung_voraussetzungen` |
 | [`StmkGrvG/Gesetz.lean`](AustrianLawLean/StmkGrvG/Gesetz.lean) | § 2 Z 2 und Z 4, § 3 Abs 1 und 2, § 7 Abs 1 bis 3, § 8, § 11 Abs 2, § 14 Abs 1, § 15 StGVG | `ausschluss_geht_vor`, `abwesenheit_24_stunden`, `zweimal_einstellung`, `verjaehrung_fuenf_jahre`, `anzeige_drei_werktage` |
 | [`StmkGrvGDVO/Verordnung.lean`](AustrianLawLean/StmkGrvGDVO/Verordnung.lean) | §§ 1, 1a, 3 Stmk. StGVG-DVO (Höchstsätze, Unterbringung Minderjähriger, Betreten von Unterkünften) | `organe_niemals_unbefugt` |
+| [`StmkGSDG/Gesetz.lean`](AustrianLawLean/StmkGSDG/Gesetz.lean) | §§ 1, 3, 6, 7 Steiermärkisches Gemeindesanitätsdienstgesetz | `vertragVollstaendig`, `kostenersatz`, `volkszaehlungAnwendbar` |
 | [`StmkGVBG/Aufloesung.lean`](AustrianLawLean/StmkGVBG/Aufloesung.lean) | §§ 8 Abs 4, 30, 33, 35 Abs 2, 36 Abs 3, 37 GVBG (Steiermark) | `stmk_entlassung_dreistufig`, `stmk_staatsbuergerschaft` |
 | [`StmkGVBG/Aufnahme.lean`](AustrianLawLean/StmkGVBG/Aufnahme.lean) | §§ 2 bis 4a, 7, 9b, 15 GVBG (Steiermark) | `minderjaehrige_nur_mit_nachsicht`, `verurteilung_verbrechen_schliesst_aus`, `keine_dritte_wiederholung` |
 | [`StmkGVBG/Befreiung.lean`](AustrianLawLean/StmkGVBG/Befreiung.lean) | §§ 25, 34 GVBG (Steiermark) | `ohne_kostentraeger_nein` |
@@ -6604,6 +6606,7 @@
 | [`TirGrStBG/Befreiung.lean`](AustrianLawLean/TirGrStBG/Befreiung.lean) | §§ 1 bis 5 Tiroler Grundsteuerbefreiungsgesetz 1987 | `tirgrstbg_wohnung_zwanzig_jahre`, `tirgrstbg_antrag_frist`, `tirgrstbg_anzeige_frist` |
 | [`TirGrvG/Gesetz.lean`](AustrianLawLean/TirGrvG/Gesetz.lean) | § 2 Abs 2, 3, 5 bis 10, § 4 lit a bis e, § 10 Abs 1, § 12 Abs 1, § 21 Abs 2, § 21a Abs 3 Tiroler GVG | `ausschluss_geht_vor`, `verjaehrung_drei_jahre` |
 | [`TirGSDG/Bestattung.lean`](AustrianLawLean/TirGSDG/Bestattung.lean) | §§ 32, 33 Abs 5, 41a Tiroler Gemeindesanitätsdienstgesetz (Beisetzung, Urne außerhalb des Friedhofs) | `beerdigung_in_der_regel`, `sechste_urne_braucht_ausnahme` |
+| [`TirGSDGDV/Durchfuehrung.lean`](AustrianLawLean/TirGSDGDV/Durchfuehrung.lean) | §§ 1 bis 4, 6 Durchführungsverordnung zum Gemeindesanitätsdienstgesetz (Tirol) | `grabtiefeGenuegt`, `wiederbelegung`, `sargRegel`, `exhumierungNichtausgeschlossen` |
 | [`TirGVBG/Anfall.lean`](AustrianLawLean/TirGVBG/Anfall.lean) | §§ 49a, 49b, 50 bis 52, 67 G-VBG 2012 Tirol: Anfall, Auszahlung, Ruhen | `ausgleich_nie_ueber_grundlage`, `ruht_grenztag_offen` |
 | [`TirGVBG/Arbeitszeit.lean`](AustrianLawLean/TirGVBG/Arbeitszeit.lean) | §§ 22 Abs 2, 23, 24, 25, 26, 27 Abs 1 bis 3, 28 Abs 1 und 4 G-VBG 2012 (Tirol) | `ausgleich_haelt_zwei_wochen`, `tagesdienstzeit_ueber13_braucht_grund` |
 | [`TirGVBG/Ausscheiden.lean`](AustrianLawLean/TirGVBG/Ausscheiden.lean) | §§ 69 Abs 1 und 2, 96 Abs 4, 97, 97a G-VBG 2012 (Tirol) | `ersatz_faellt`, `verbot_nur_ueber_schwelle`, `verjaehrung_bis_ende` |
@@ -6669,6 +6672,7 @@
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |
 | [`TirLPG/Draussen.lean`](AustrianLawLean/TirLPG/Draussen.lean) | Lärm (§§ 1, 2) und Betteln (§ 10) im Tir. LPolG | `tir_stilles_betteln` |
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
+| [`TirLSRGO/Geschaeftsordnung.lean`](AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean) | §§ 2, 4, 5 Geschäftsordnung des Landessanitätsrates Tirol | `beschlussfaehig`, `beschluss`, `umlaufGueltig` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
 | [`TirLVwG/Ruhestand.lean`](AustrianLawLean/TirLVwG/Ruhestand.lean) | § 31, § 6 Abs 2 lit b Tiroler LVwGG | `ruhestandTirol`, `tir_ende_monatsletzter` |
 | [`TirLWSchG/Berufsschulpflicht.lean`](AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean) | §§ 12 bis 14, 16 und 128 Tiroler Landwirtschaftliches Schulgesetz 2012 (Berufsschulpflicht, Befreiung, Strafen) | `vorher_besucht_nicht_pflichtig`, `gleichwertig_geboten` |
