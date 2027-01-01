@@ -52,8 +52,8 @@ theorem frage_vbg_rueckmeldung :
   decide +kernel
 
 open AustrianLawLean.VbgHSchG.Hinweisgeber in
-/-- **Frage:** Sie haben in Vorarlberg am Montag, 2. März 2026, von einer Benachteiligung wegen Ihrer Meldung erfahren. Können Sie am Donnerstag, 3. September 2026, noch Schadenersatz verlangen?
-    **Antwort:** Nein. Der Anspruch muss spätestens sechs Monate ab Kenntnis geltend gemacht werden (§ 17 HSchG Vorarlberg). Am Mittwoch, 2. September 2026, wäre es noch rechtzeitig gewesen. -/
+/-- **Frage:** Sie haben in Vorarlberg am Montag, 2. März 2026, davon erfahren, dass Ihre Gemeinde Sie in einer Landesangelegenheit wegen Ihrer Meldung benachteiligt hat. Können Sie am Donnerstag, 3. September 2026, noch Schadenersatz nach dem Vorarlberger Hinweisgeberschutzgesetz verlangen?
+    **Antwort:** Nein, nach § 17 nicht mehr. Der Anspruch muss spätestens sechs Monate ab Kenntnis geltend gemacht werden (§ 17 HSchG Vorarlberg). Am Mittwoch, 2. September 2026, wäre es noch rechtzeitig gewesen. -/
 theorem frage_vbg_anspruch :
     (anspruchEnde ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .ja ∧
     (anspruchEnde ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 9, 3⟩ : Datum).toTag) = some .nein := by

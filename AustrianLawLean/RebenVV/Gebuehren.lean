@@ -23,8 +23,8 @@ Zitate (wörtlich):
 Lesarten (nicht im Gesetz entschieden):
 * **Angefangene halbe Stunde:** Jede begonnene halbe Stunde zählt voll; Dauer in Minuten als Eingabe, die 0 Minuten ergeben keine
   Zeitgebühr (Annahme).
-* **Ausfuhr ohne Vorführung:** § 6 Abs 2 gilt nur, wenn die Sendung vorgeführt wird. Ob dann § 6 Abs 1 gilt, ist nicht geregelt;
-  das Modell gibt deshalb `none` aus. Dass die Regel des Abs 1 dann *nicht* gilt, ist Lesart: der Wortlaut des Abs 1 ist allgemein gehalten.
+* **Ausfuhr ohne Vorführung:** § 6 Abs 2 gilt nur, wenn die Sendung vorgeführt wird. Nach dem allgemeinen Wortlaut liegt § 6 Abs 1
+  nahe; als Gegenlesart kommt Abs 6 (Abrechnung nach Aufwand) in Betracht. Das ist nicht entschieden, das Modell gibt deshalb `none` aus.
 * **Beitrag zur Förderung der Pflanzengesundheit (§ 6 Abs 9, 0,8 Cent je Rebe):** nicht modelliert, weil das Gesetz keine Rundung
   dafür nennt.
 
@@ -46,6 +46,7 @@ Abgefragt im RIS (Vwgh) zu „Rebenverkehrsverordnung“: keine Entscheidung. Ke
 * **Eine halbe Stunde mehr kann die Gebühr um 16 Punkte (15,68 Euro vor Rundung) erhöhen:** 30 Minuten ergeben eine halbe Stunde,
   31 Minuten zwei (`halbeStunden_grenze`).
 
+
 ## Nicht modelliert
 
 * § 6 Abs 5 (Reisekosten), Abs 6 (sonstige Untersuchungen nach Aufwand), Abs 8 (Gebührenanteile von 80 % und 20 %) und Abs 9
@@ -59,11 +60,12 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 10010987/p6/abs9: Beitrag zur Förderung der Pflanzengesundheit: keine Rundungsregel im Gesetz.
 * @nicht-modelliert 10010987/p7: Geltungsregel der Fassungen: nur als Geltungsbeginn von `gebuehrCentAm` berücksichtigt.
 * Fassungen vor dem 1. Jänner 2002.
-* § 2 (Anerkennung, Fristen 15. September und 15. November): nicht Gegenstand dieses Moduls.
+* §§ 1 bis 5 und Anlagen 1 bis 7 (Anerkennung, Anforderungen an das Vermehrungsgut, Fristen 15. September und 15. November in § 2),
+  darunter die Aufbewahrung der Begleitdokumente für mindestens 18 Monate (Anlage 7). Anlage 3 liegt nur als PDF vor und ist nicht gelesen.
 
 -/
 
--- Modultabelle: § 6 Abs 1 bis 4 und 7 Rebenverkehrsverordnung (Grundgebühr 64 Punkte, 16 je halbe Stunde, 0,98 Euro je Punkt, Rundung auf 10 Cent) | `rundeZehnCent_abweichung`, `punkteUntersuchung_eq`, `punkteAusfuhr_ohne_vorfuehrung`
+-- Modultabelle: § 6 Abs 1 bis 4 und 7 Rebenverkehrsverordnung (Grundgebühr 64 Punkte, 16 je halbe Stunde, 0,98 Euro je Punkt, Rundung auf 10 Cent) | `rundeZehnCent_vielfach`, `rundeZehnCent_abweichung`
 
 namespace AustrianLawLean.RebenVV.Gebuehren
 
@@ -146,9 +148,8 @@ theorem punkteAusfuhr_pauschale (m : Nat) :
 /-- Beispiel (Grundgebühr, Nicht-Leerheit): Eine Untersuchung ohne Zeitaufwand kostet 64 Punkte, 62,72 Euro, gerundet 62,70 Euro. -/
 example : gebuehrCent (punkteUntersuchung 0) = 6270 := by decide
 
-/-- Beispiel (Grenze der halben Stunde): 30 Minuten ergeben eine halbe Stunde, 31 Minuten zwei. Ein Punkt weniger bei 30 Minuten wäre ein
-    falscher Betrag. -/
-example : halbeStunden 30 = 1 ∧ halbeStunden 31 = 2 ∧ halbeStunden 0 = 0 := by decide
+/-- **Satz (Grenze der halben Stunde):** 30 Minuten ergeben eine halbe Stunde, 31 Minuten zwei, 0 Minuten keine (Annahme). -/
+theorem halbeStunden_grenze : halbeStunden 30 = 1 ∧ halbeStunden 31 = 2 ∧ halbeStunden 0 = 0 := by decide
 
 /-- Beispiel (Rundungsgrenze): 4 Cent fallen ab, 5 Cent steigen auf; 9998 Cent werden 10000. -/
 example : rundeZehnCent 4 = 0 ∧ rundeZehnCent 5 = 10 ∧ rundeZehnCent 9998 = 10000 := by decide

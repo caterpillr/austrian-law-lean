@@ -19,7 +19,8 @@ welches Gesetz welche Regel nennt, sagen die Fachmodule.
 ## Geltungsbeginn
 
 Die verwendeten Fassungen gelten spätestens seit 1. Jänner 2020 (Fundstellen in den Fachmodulen). Für Ereignisse vor dem 1. Jänner 2021
-gibt das Modell kein Ergebnis aus (`stichtag`): ältere Fassungen und die Fristenhemmung im Frühjahr 2020 sind nicht gerechnet.
+gibt es keine Fristenrechnung (`stichtag`): ältere Fassungen und die Fristenhemmung im Frühjahr 2020 sind nicht gerechnet. Dass ohne
+Vorsehung der Verwaltungsvorschriften keine Genehmigung kraft Gesetzes eintritt (`fingiert`), prüft keine Tage.
 
 ## Lesarten
 
@@ -36,17 +37,18 @@ gibt das Modell kein Ergebnis aus (`stichtag`): ältere Fassungen und die Friste
 
 ## Befunde
 
-* Vor Ablauf von fünfzehn Kalendertagen ist die Wartefrist nie gewahrt, unter keiner Lesart des Werktags (`wartefrist_mindestens_15_tage`).
-* Eine Verlängerung der Entscheidungsfrist, deren Dauer das Gesetz nicht bestimmt, macht eine sonst verspätete Entscheidung `offen`
-  (`verlaengerung_nie_nein`).
+* Ohne Dringlichkeit, und wenn kein anderer Unionsrechtsakt die Zusammenarbeit regelt, ist die Wartefrist vor Ablauf von fünfzehn
+  Kalendertagen nie gewahrt, unter keiner Lesart des Werktags (`wartefrist_mindestens_15_tage`).
+* Eine Verlängerung der Entscheidungsfrist hat im Gesetz keine bestimmte Dauer; eine sonst verspätete Entscheidung ist dann `offen`.
 
 ## Nicht modelliert
 
-* Die Dauer einer Verlängerung („einmal angemessen“).
+* Die Dauer einer Verlängerung („einmal angemessen“). Eine Verlängerung als `ja` ist eine wirksame: begründet und den Parteien vor
+  Fristablauf mitgeteilt.
 * Fristenhemmung im Frühjahr 2020 (vor dem Stichtag).
 -/
 
--- Modultabelle: Fristen der Landesdienstleistungsgesetze: Werktage, drei Monate, vier Wochen (Bgld, Slbg, Stmk, Tir) | `wartefrist_mindestens_15_tage`, `verlaengerung_nie_nein`
+-- Modultabelle: Fristen der Landesdienstleistungsgesetze: Werktage, drei Monate, vier Wochen (Bgld, Slbg, Stmk, Tir) | `wartefrist_mindestens_15_tage`
 
 namespace AustrianLawLean.LandesDLG.Fristen
 
@@ -120,6 +122,7 @@ def entscheidung (dritter vorgesehen andereFrist verlaengert : Wertung) (einlang
   | .nein, _ => none
   | _, .ja => none
   | .ja, .nein => some r
+  | .offen, .nein => some (if r == .ja then .ja else .offen)
   | _, _ => some .offen
 
 /-- Gilt die Genehmigung kraft Gesetzes? Nur wenn die Verwaltungsvorschriften das vorsehen und die Entscheidung nicht rechtzeitig war.
@@ -139,12 +142,15 @@ def begehren (zustellung e : Datum) : Option Wertung :=
   some (Wertung.ofBool (Datum.le e (fristendeAvg33 (Datum.plusTage zustellung 28))))
 
 /-- Steht die Wartefrist einer Maßnahme am Tag `m` nicht entgegen (fünfzehn Werktage nach der Absendung `absendung`, in dringenden Fällen
-abweichend)? Ein `ja` sagt nichts über die übrigen Voraussetzungen der Maßnahme (Ersuchen, Antwort, Mitteilung). -/
-def wartefrist (dringend : Wertung) (absendung m : Datum) : Option Wertung :=
+abweichend)? Der Abschnitt gilt nicht, soweit in Umsetzung anderer Unionsrechtsakte eine Verwaltungszusammenarbeit vorgesehen ist
+(`andereZusammenarbeit`: `ja` ergibt `none`, `offen` ergibt `offen`). Ein `ja` sagt nichts über die übrigen Voraussetzungen der Maßnahme
+(Ersuchen, Antwort, Mitteilung). -/
+def wartefrist (andereZusammenarbeit dringend : Wertung) (absendung m : Datum) : Option Wertung :=
   if Datum.lt absendung stichtag || Datum.lt m absendung then none else
+  if andereZusammenarbeit == .ja then none else
   let r := kombiniere (Wertung.ofBool (decide (kterWerktag true 15 absendung.toTag ≤ m.toTag)))
     (Wertung.ofBool (decide (kterWerktag false 15 absendung.toTag ≤ m.toTag)))
-  some (match dringend, r with
+  some (if andereZusammenarbeit == .offen then .offen else match dringend, r with
     | .ja, _ => .ja
     | .nein, r => r
     | .offen, .ja => .ja
@@ -178,9 +184,9 @@ theorem kterWerktag_ge (s : Bool) (t : Nat) : ∀ k, t + k ≤ kterWerktag s k t
     show t + (k + 1) ≤ naechsterWerktag s 14 (kterWerktag s k t)
     omega
 
-/-- Ohne Dringlichkeit ist die Wartefrist vor dem fünfzehnten Kalendertag nach der Absendung nie gewahrt. -/
+/-- Ohne Dringlichkeit und ohne anderen Unionsrechtsakt ist die Wartefrist vor dem fünfzehnten Kalendertag nach der Absendung nie gewahrt. -/
 theorem wartefrist_mindestens_15_tage (a m : Datum) (h1 : Datum.lt a stichtag = false) (h2 : Datum.lt m a = false)
-    (h : m.toTag < a.toTag + 15) : wartefrist .nein a m = some .nein := by
+    (h : m.toTag < a.toTag + 15) : wartefrist .nein .nein a m = some .nein := by
   have ht := kterWerktag_ge true a.toTag 15
   have hf := kterWerktag_ge false a.toTag 15
   unfold wartefrist
@@ -192,24 +198,25 @@ theorem wartefrist_mindestens_15_tage (a m : Datum) (h1 : Datum.lt a stichtag = 
   have nf : ¬ y ≤ k := by omega
   simp [h1, h2, nt, nf, Wertung.ofBool, kombiniere]
 
-/-- Mit möglicher Verlängerung ist eine sonst nicht rechtzeitige Entscheidung `offen`, nie `nein`. -/
+/-- Ausgewiesen (entfaltet die Definition): Mit möglicher Verlängerung ist eine sonst nicht rechtzeitige Entscheidung `offen`, nie `nein`. -/
 theorem verlaengerung_nie_nein (r : Wertung) (h : r ≠ .ja) : verlaengerungWirkt .ja r = .offen := by
   cases r <;> simp_all [verlaengerungWirkt]
 
-/-- Wo die Vorschriften keine Genehmigung kraft Gesetzes vorsehen, setzt dieses Gesetz auch keine Dreimonatsfrist. -/
+/-- Ausgewiesen (entfaltet die Definition): Wo die Vorschriften keine Genehmigung kraft Gesetzes vorsehen, setzt dieses Gesetz auch keine Dreimonatsfrist. -/
 theorem ohne_vorsehung_keine_frist (d a v : Wertung) (x y e : Datum) : entscheidung d .nein a v x y e = none := by
   simp only [entscheidung]
   split <;> rfl
 
 /-- Beispiel: Der fünfzehnte Werktag nach Montag, 1. 2. 2027: ohne Samstag Montag, 22. 2., mit Samstag Donnerstag, 18. 2. -/
 example : werktagNach false ⟨2027, 2, 1⟩ 15 = ⟨2027, 2, 22⟩ ∧ werktagNach true ⟨2027, 2, 1⟩ 15 = ⟨2027, 2, 18⟩ ∧
-    wartefrist .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 17⟩ = some .nein ∧ wartefrist .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 18⟩ = some .offen ∧
-    wartefrist .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ = some .ja ∧ wartefrist .ja ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ = some .ja ∧
-    wartefrist .offen ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ = some .offen ∧ wartefrist .nein ⟨2020, 2, 1⟩ ⟨2020, 3, 2⟩ = none := by
+    wartefrist .nein .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 17⟩ = some .nein ∧ wartefrist .nein .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 18⟩ = some .offen ∧
+    wartefrist .nein .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ = some .ja ∧ wartefrist .nein .ja ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ = some .ja ∧
+    wartefrist .nein .offen ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ = some .offen ∧ wartefrist .nein .nein ⟨2020, 2, 1⟩ ⟨2020, 3, 2⟩ = none ∧
+    wartefrist .ja .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ = none ∧ wartefrist .offen .nein ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ = some .offen := by
   decide +kernel
 
 /-- Beispiel zu `wartefrist_mindestens_15_tage`: Absendung 1. 3. 2027, Maßnahme am 15. 3. 2027. -/
-example : wartefrist .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .nein :=
+example : wartefrist .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .nein :=
   wartefrist_mindestens_15_tage _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 /-- Beispiel zu `verlaengerung_nie_nein` und `ohne_vorsehung_keine_frist`. -/
@@ -222,7 +229,7 @@ example : verlaengerungWirkt .ja .nein = .offen ∧
 example : entscheidung .nein .ja .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 5⟩ = some .ja ∧
     entscheidung .nein .ja .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 7⟩ = some .offen ∧
     entscheidung .nein .ja .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 8⟩ = some .nein ∧
-    entscheidung .nein .offen .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 5⟩ = some .offen ∧
+    entscheidung .nein .offen .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 8⟩ = some .offen ∧
     entscheidung .nein .ja .ja .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 5⟩ = none ∧
     entscheidung .nein .ja .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 4⟩ = none := by
   decide +kernel
@@ -238,6 +245,9 @@ bis Donnerstag, 27. 12. -/
 example : begehren ⟨2029, 11, 24⟩ ⟨2029, 12, 27⟩ = some .ja ∧ begehren ⟨2029, 11, 24⟩ ⟨2029, 12, 28⟩ = some .nein ∧
     begehren ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none := by
   decide +kernel
+
+/-- Beispiel: Ein Bescheid am Antragstag ist auch bei offener Vorsehung rechtzeitig, eine Genehmigung kraft Gesetzes tritt nicht ein. -/
+example : entscheidung .nein .offen .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ = some .ja := by decide +kernel
 
 /-- Beispiel: Aus einer rechtzeitigen Entscheidung folgt keine Genehmigung kraft Gesetzes, aus einer verspäteten nur mit Vorsehung. -/
 example : fingiert .ja (some .ja) = some .nein ∧ fingiert .ja (some .nein) = some .ja ∧ fingiert .nein none = some .nein ∧

@@ -27,11 +27,12 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   nur Personen, Personen und Güter oder nur Güter betrifft, ist für die Erfassung nicht entscheidend: Güteraufzüge (Z 4, Z 5) sind ebenfalls
   Hebezeuge nach Z 1, auch wenn der Lastträger nicht betretbar ist. Lesart, weil Z 4 und Z 5 den Aufzug nach Z 1 voraussetzen.
 * **§ 2 Z 3 (Geschwindigkeit):** Die Fahrgeschwindigkeit wird in mm/s eingegeben (0,15 m/s = 150 mm/s); „nicht überschreitet“ heißt höchstens 150.
-* **§ 5 Abs 3 (Inbetriebnahme):** Der Satz nennt beides („Ausstellung des Prüfzeugnisses und Aufnahme einer Abschrift“). Sind beide
-  Ereignisse vor der Inbetriebnahme eingetreten, ist sie nicht verboten (`nein`); sind beide nicht eingetreten, ist sie verboten (`ja`);
-  bei einem von beiden ist der Wortlaut offen (`offen`). Die Gegenlesart (schon ein fehlendes Ereignis verbietet) ist als Lesart genannt.
-* **§ 8 Abs 3 (Sperre):** Die vier Gründe des Aufzählungssatzes sind eigenständig (`sperreAnzuordnen`). Der Satz davor (Mängelbehebung
-  nicht oder nicht fristgerecht) ist nicht als Vorbedingung modelliert. Die Sperre bei „Gefahr in Verzug“ (Schlussteil) ist nicht modelliert.
+* **§ 5 Abs 3 (Inbetriebnahme):** Unzulässig ist die Inbetriebnahme „vor Ausstellung des Prüfzeugnisses und Aufnahme einer
+  Abschrift“. Die Abschrift kann erst nach der Ausstellung aufgenommen werden; vor ihrer Aufnahme liegt die Inbetriebnahme daher auch dann,
+  wenn das Zeugnis schon ausgestellt ist. Das Verbot fällt erst weg, wenn beides geschehen ist.
+* **§ 8 Abs 3 (Sperre):** Die Gründe des Aufzählungssatzes sind eigenständig (`sperreAnzuordnen`); Z 4 hat zwei Fälle (Prüfung nicht
+  durchgeführt, erforderliche Maßnahmen nicht gesetzt). Der Satz davor (Mängelbehebung nicht oder nicht fristgerecht) ist ein eigener Satz
+  und keine Vorbedingung. Die Sperre bei „Gefahr in Verzug“ (Schlussteil) ist nicht modelliert.
 * **§ 13 Abs 2 (Strafrahmen):** „bis zu 25.000 €“ ist eine Obergrenze in Cent (2 500 000). Die Ersatzfreiheitsstrafe („bis sechs Wochen“) ist
   nicht berechnet; das Modell prüft nur den Geldbetrag.
 
@@ -48,7 +49,6 @@ Annahmen (Lesarten, im Modell ausdrücklich):
 * Zuständigkeit (§ 12 eigener Wirkungsbereich der Gemeinde): keine Rechnung.
 * § 2 Z 2 (Hebeanlage als Oberbegriff) und Z 4 bis 12 (Güteraufzug, Kleingüteraufzug, Treppenschrägaufzug, Fahrtreppe, Fahrsteig,
   Hubtisch): nicht modelliert; Z 4 und Z 5 sind über Z 1 erfasst (Lesart), Z 6 bis 9 gehören nicht zum Aufzug nach Z 1.
-* § 8 Abs 3 Z 4, zweiter Fall („Maßnahmen … nicht oder nicht fristgerecht gesetzt“) im Fall des § 10: nicht modelliert.
 * § 2 Z 1 lit a bis c (Beförderung nur Personen, Personen und Güter, nur Güter mit betretbarem Lastträger): nicht unterschieden.
 
 ## Rechtsprechung
@@ -111,60 +111,68 @@ def gilt (ausnahmen : List Ausnahme) : Bool :=
 def istAufzug (starreFuehrung zwischenEbenen : Bool) (neigungZehntelGrad : Nat) : Bool :=
   starreFuehrung && zwischenEbenen && decide (150 < neigungZehntelGrad)
 
-/-- § 2 Z 3: Eine Hebeeinrichtung für Personen ist ein Aufzug nach Z 1, dessen Fahrgeschwindigkeit 0,15 m/s (150 mm/s) nicht überschreitet. -/
-def istHebeeinrichtung (aufzug : Bool) (geschwindigkeitMmS : Nat) : Bool :=
-  aufzug && decide (geschwindigkeitMmS ≤ 150)
+/-- § 2 Z 3: Eine Hebeeinrichtung für Personen ist ein Hebezeug, auf das die Voraussetzungen der Z 1 zutreffen und dessen
+    Fahrgeschwindigkeit 0,15 m/s (150 mm/s) nicht überschreitet. `personenbefoerderung`: das Hebezeug ist für Personen bestimmt. -/
+def istHebeeinrichtung (aufzug personenbefoerderung : Bool) (geschwindigkeitMmS : Nat) : Bool :=
+  aufzug && personenbefoerderung && decide (geschwindigkeitMmS ≤ 150)
 
 /-- Ein Aufzug mit 15,1° Neigung ist erfasst, einer mit 15,0° nicht. -/
 example : istAufzug true true 151 = true := by decide
 example : istAufzug true true 150 = false := by decide
 
-/-- Eine Anlage mit 0,15 m/s ist eine Hebeeinrichtung für Personen, eine mit 0,16 m/s nicht. -/
-example : istHebeeinrichtung true 150 = true := by decide
-example : istHebeeinrichtung true 151 = false := by decide
-example : istHebeeinrichtung true 160 = false := by decide
+/-- Eine Anlage für Personen mit 0,15 m/s ist eine Hebeeinrichtung, eine mit 0,16 m/s nicht; ein reiner Güteraufzug nie. -/
+example : istHebeeinrichtung true true 150 = true := by decide
+example : istHebeeinrichtung true true 151 = false := by decide
+example : istHebeeinrichtung true false 100 = false := by decide
 
-/-- Wer schneller fährt, fällt aus der Hebeeinrichtung heraus, nicht hinein: die Geschwindigkeitsgrenze ist monoton. -/
-theorem hebeeinrichtung_geschwindigkeit_mono (a : Bool) (g g' : Nat) (hg : g ≤ g')
-    (h : istHebeeinrichtung a g' = true) : istHebeeinrichtung a g = true := by
+/-- Die Geschwindigkeitsgrenze ist monoton: was bei einer höheren Geschwindigkeit erfasst ist, ist es auch bei einer niedrigeren. -/
+theorem hebeeinrichtung_geschwindigkeit_mono (a p : Bool) (g g' : Nat) (hg : g ≤ g')
+    (h : istHebeeinrichtung a p g' = true) : istHebeeinrichtung a p g = true := by
   unfold istHebeeinrichtung at *
   simp only [Bool.and_eq_true, decide_eq_true_eq] at *
   exact ⟨h.1, by omega⟩
 
-/-- § 5 Abs 3: Die Inbetriebnahme vor Ausstellung des Prüfzeugnisses und Aufnahme der Abschrift ist unzulässig. `zeugnis` und
-    `abschrift` sagen, ob das jeweilige Ereignis vor der Inbetriebnahme eingetreten ist. Sind beide eingetreten, ist sie nicht verboten
-    (`nein`); sind beide nicht eingetreten, ist sie verboten (`ja`); bei einem von beiden liegt der Wortlaut nicht fest (`offen`).
-    Lesart: ein Verbot nur vor beiden Ereignissen; die Gegenlesart (schon ein fehlendes Ereignis genügt) ergäbe bei einem von beiden `ja`. -/
-def inbetriebnahmeVerboten (zeugnis abschrift : Bool) : Wertung :=
-  match zeugnis, abschrift with
-  | true, true => .nein
-  | false, false => .ja
-  | _, _ => .offen
+/-- Die Voraussetzungen des Satzes sind erfüllbar. -/
+example : istHebeeinrichtung true true 100 = true :=
+  hebeeinrichtung_geschwindigkeit_mono true true 100 150 (by decide) (by decide)
 
-example : inbetriebnahmeVerboten true true = .nein := rfl
-example : inbetriebnahmeVerboten false false = .ja := rfl
-example : inbetriebnahmeVerboten true false = .offen := rfl
+/-- § 5 Abs 3: Die Inbetriebnahme vor Ausstellung des Prüfzeugnisses und Aufnahme der Abschrift ist unzulässig. `zeugnis` und
+    `abschrift` sagen, ob das jeweilige Ereignis vor der Inbetriebnahme eingetreten ist. `false` heißt nur, dass diese Bestimmung nicht
+    entgegensteht. -/
+def inbetriebnahmeVerboten (zeugnis abschrift : Bool) : Bool :=
+  !(zeugnis && abschrift)
+
+example : inbetriebnahmeVerboten true true = false := rfl
+example : inbetriebnahmeVerboten false false = true := rfl
+/-- Zeugnis ausgestellt, Abschrift noch nicht im Hebeanlagenbuch: verboten. -/
+example : inbetriebnahmeVerboten true false = true := rfl
 
 /-- § 8 Abs 3 Satz 2: Die Behörde ordnet die Sperre mit Bescheid an, wenn (1) die Anlage vor der Abnahmeprüfung betrieben wird, (2) sie
     nicht nach § 7 Abs 1 überprüft worden ist, (3) die Betriebssicherheit nicht gegeben ist oder (4) im Fall des § 10 die
-    sicherheitstechnische Prüfung fehlt. Jeder der vier Gründe genügt (Lesart des Aufzählungssatzes). Die Vorbedingung des Satzes davor
-    (Mängelbehebung nicht oder nicht fristgerecht) ist nicht Teil der Funktion; Z 4 betrifft nur die sicherheitstechnische Prüfung. -/
-def sperreAnzuordnen (vorAbnahme nichtUeberprueft nichtBetriebssicher sicherheitspruefungFehlt : Bool) : Bool :=
-  vorAbnahme || nichtUeberprueft || nichtBetriebssicher || sicherheitspruefungFehlt
+    sicherheitstechnische Prüfung nicht oder nicht fristgerecht durchgeführt wird oder die erforderlichen Maßnahmen nicht oder nicht
+    fristgerecht gesetzt werden. Jeder Grund genügt. -/
+def sperreAnzuordnen (vorAbnahme nichtUeberprueft nichtBetriebssicher sicherheitspruefungFehlt massnahmenFehlen : Bool) : Bool :=
+  vorAbnahme || nichtUeberprueft || nichtBetriebssicher || sicherheitspruefungFehlt || massnahmenFehlen
 
 /-- Ein Betrieb vor der Abnahmeprüfung führt zur Sperre. -/
-example : sperreAnzuordnen true false false false = true := rfl
+example : sperreAnzuordnen true false false false false = true := rfl
 
-/-- Ohne einen der vier Gründe gibt es keine Sperre nach § 8 Abs 3. -/
-example : sperreAnzuordnen false false false false = false := rfl
+/-- Die Prüfung nach § 10 ist gemacht, die Maßnahmen fehlen: Sperre (Z 4, zweiter Fall). -/
+example : sperreAnzuordnen false false false false true = true := rfl
 
-/-- § 13 Abs 1 Z 1: Eine neu errichtete oder wesentlich geänderte Anlage ohne Prüfzeugnis in Betrieb zu nehmen ist eine Verwaltungsübertretung. -/
-def ohnePruefzeugnisStrafbar (neuOderWesentlichGeaendert zeugnisFehlt inBetriebGenommen : Bool) : Bool :=
-  neuOderWesentlichGeaendert && zeugnisFehlt && inBetriebGenommen
+/-- Ohne einen der Gründe gibt es keine Sperre nach § 8 Abs 3 Satz 2. -/
+example : sperreAnzuordnen false false false false false = false := rfl
 
-/-- Eine neu errichtete Anlage ohne Prüfzeugnis in Betrieb: strafbar; ohne Neuerrichtung nicht (§ 13 Abs 1 Z 1). -/
-example : ohnePruefzeugnisStrafbar true true true = true := rfl
-example : ohnePruefzeugnisStrafbar false true true = false := rfl
+/-- § 13 Abs 1 Z 1: Wer als Betreiber eine neu errichtete oder wesentlich geänderte Anlage ohne Prüfzeugnis in Betrieb nimmt, begeht eine
+    Verwaltungsübertretung. -/
+def ohnePruefzeugnisStrafbar (betreiber neuOderWesentlichGeaendert zeugnisFehlt inBetriebGenommen : Bool) : Bool :=
+  betreiber && neuOderWesentlichGeaendert && zeugnisFehlt && inBetriebGenommen
+
+/-- Der Betreiber nimmt eine neu errichtete Anlage ohne Prüfzeugnis in Betrieb: strafbar; ohne Neuerrichtung oder für eine andere Person
+    nicht nach § 13 Abs 1 Z 1. -/
+example : ohnePruefzeugnisStrafbar true true true true = true := rfl
+example : ohnePruefzeugnisStrafbar true false true true = false := rfl
+example : ohnePruefzeugnisStrafbar false true true true = false := rfl
 
 /-- § 13 Abs 2: Geldstrafe bis zu 25.000 €, in Cent. -/
 def strafObergrenzeCent : Nat := 2500000

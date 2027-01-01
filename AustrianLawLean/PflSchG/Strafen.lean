@@ -19,7 +19,7 @@ Zählweise: Beträge in Cent (Euro × 100). Datum nach `Grundlagen.Datum`.
 Lesarten (nicht im Gesetz entschieden):
 * **Wiederholungsfall:** Das Gesetz sagt nicht, wann ein Wiederholungsfall vorliegt. Die Eingabe `wiederholung` ist daher eine Wertung;
   solange sie `offen` ist, gibt das Modell keinen Höchstbetrag aus.
-* **Maßgeblicher Tag:** Das Modell nimmt den Tag der Tat. Ob § 1 VStG 1991 diesen Zeitpunkt vorschreibt, ist hier nicht nachgelesen.
+* **Maßgeblicher Tag:** Das Modell nimmt den Tag der Tat. Nach § 1 Abs 2 VStG 1991 zählt das Recht der Tatzeit, außer das spätere ist für den Täter günstiger; die Beträge des § 14 sind seit dem Inkrafttreten unverändert.
 * **Versuch:** Der Satz „Der Versuch ist strafbar“ wird nur genannt, nicht als Höchstbetrag modelliert.
 
 ## Geltungsbeginn
@@ -45,6 +45,9 @@ beim Vwgh: keine Entscheidung. Es gibt also keinen Rechtssatz, der § 14 auslegt
 * Die Strafbemessung nach VStG 1991 (§§ 19 ff), die Verfolgungsverjährung (§ 31 VStG) und der Verfall (§ 14 Abs 2) und die
   Beschlagnahme (§ 14 Abs 3).
 * Die Fassung vor dem 14. Dezember 2019 (Pflanzenschutzgesetz 2011).
+* Die Verstöße gegen die unmittelbar anwendbaren Unionsvorschriften (§ 14 Abs 1 Z 1) als Tatbestände.
+* Die Subsidiarität gegenüber gerichtlich strafbaren Taten (§ 22 Abs 1 VStG 1991) und die Tilgung früherer Verwaltungsstrafen
+  (§ 55 VStG 1991), die für die Eingabe `wiederholung` Bedeutung haben kann.
 
 Zuordnung der übrigen Stellen:
 

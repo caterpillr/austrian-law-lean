@@ -13,7 +13,7 @@ Keine Rechtsauskunft. Siehe README.
 * **§ 16 Abs 3 und 4:** „frühestens fünfzehn Werktage nach Absendung“; in dringenden Fällen abweichend.
 
 Fassungen (Wortlaut in Kraft am 1. 1. 2027): § 2 LBG40020067 (seit 25. 5. 2018), § 8 LBG40012906 und § 16 LBG40012914 (seit
-28. 12. 2011). Rechenregeln und Lesarten: `LandesDLG.Fristen`.
+28. 12. 2011), § 12 LBG40012910. Rechenregeln und Lesarten: `LandesDLG.Fristen`.
 
 ## Geltungsbeginn
 
@@ -26,11 +26,15 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
 
 ## Befunde
 
-* Ein Antrag über den einheitlichen Ansprechpartner lässt der Behörde mehr Zeit als derselbe Antrag bei ihr selbst
-  (`ansprechpartner_verlaengert_bis_zum_dritten_werktag`).
+* Ein Antrag über den einheitlichen Ansprechpartner kann der Behörde mehr Zeit lassen als derselbe Antrag bei ihr selbst, zum Beispiel
+  beim Antrag am 1. 3. 2027 (`ansprechpartner_verlaengert_bis_zum_dritten_werktag`).
+
+**Wortlaut des § 16:** Abs 2, 3 und 4 verweisen um einen Absatz versetzt (Abs 2 auf „Abs. 2“ statt auf Abs 1, Abs 3 auf die „in Abs. 3
+genannte“ Mitteilung statt auf die des Abs 2, Abs 4 auf „Abs. 2 bis 4“). Das Modell liest die gemeinten Absätze.
 
 ## Nicht modelliert
 
+* Die Schriftform des Antrags (§ 8 Abs 3) wird vorausgesetzt.
 * Der Anwendungsbereich (§ 1, Dienstleistung im Sinne der Richtlinie) wird vorausgesetzt, nicht geprüft.
 * § 1, § 2 Abs 1 bis 3, 5 und 6, §§ 3 bis 7 und 9 bis 15: Anbringen, Informations- und Kooperationspflichten ohne Frist in Tagen.
 * § 8 Abs 5 (§§ 68 bis 70 AVG sinngemäß), § 16 Abs 1, 2 und 5, § 17 (Vorwarnung „unverzüglich“), §§ 18 bis 20.
@@ -44,7 +48,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.LandesDLG
 
-/-- § 2 Abs 4 Satz 3 und § 8 Abs 2 und 3: Ist der Bescheid am Tag `e` rechtzeitig? Bei einem Anbringen über den einheitlichen
+/-- § 2 Abs 4 Satz 3 und § 8 Abs 2 und 3: Ist der Bescheid am Tag `e` rechtzeitig (schriftlicher Antrag vorausgesetzt; `verlaengert = ja` heißt
+wirksam verlängert)? Bei einem Anbringen über den einheitlichen
 Ansprechpartner (`ansprechpartner`) beginnt die Frist erst mit dem dritten Werktag. -/
 def entscheidungRechtzeitig (ansprechpartner : Bool) (vorgesehen andereFrist verlaengert : Wertung) (einlangen mangelfrei e : Datum) :
     Option Wertung :=
@@ -55,11 +60,14 @@ def genehmigungFingiert (ansprechpartner : Bool) (vorgesehen andereFrist verlaen
     Option Wertung :=
   Fristen.fingiert vorgesehen (entscheidungRechtzeitig ansprechpartner vorgesehen andereFrist verlaengert einlangen mangelfrei e)
 
-/-- § 8 Abs 4 Satz 3: Bescheid innerhalb von vier Wochen nach Zustellung der Bestätigung begehrt? -/
+/-- § 8 Abs 4 Satz 3: Bescheid innerhalb von vier Wochen nach Zustellung der Bestätigung begehrt? Vorausgesetzt ist, dass die
+Verwaltungsvorschriften nichts anderes bestimmen. -/
 def begehrenRechtzeitig (zustellung e : Datum) : Option Wertung := Fristen.begehren zustellung e
 
-/-- § 16 Abs 3 und 4: Steht die Wartefrist der Maßnahme am Tag `m` nicht entgegen? -/
-def wartefristGewahrt (dringend : Wertung) (absendung m : Datum) : Option Wertung := Fristen.wartefrist dringend absendung m
+/-- § 16 Abs 3 und 4: § 12: nicht bei einer anderen Verwaltungszusammenarbeit nach Unionsrecht. Steht die Wartefrist der Maßnahme am Tag `m`
+nicht entgegen? -/
+def wartefristGewahrt (andereZusammenarbeit dringend : Wertung) (absendung m : Datum) : Option Wertung :=
+  Fristen.wartefrist andereZusammenarbeit dringend absendung m
 
 /-- Mit Ansprechpartner zählt ein Bescheid drei Monate nach dem dritten Werktag noch als rechtzeitig, ohne ihn nicht mehr: Antrag am
 Montag, 1. 3. 2027, Bescheid am Freitag, 4. 6. 2027. -/
@@ -74,7 +82,8 @@ example : entscheidungRechtzeitig false .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027
     entscheidungRechtzeitig false .nein .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = none ∧
     genehmigungFingiert false .nein .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .nein ∧
     begehrenRechtzeitig ⟨2027, 1, 2⟩ ⟨2027, 2, 1⟩ = some .ja ∧ begehrenRechtzeitig ⟨2027, 1, 2⟩ ⟨2027, 2, 2⟩ = some .nein ∧
-    wartefristGewahrt .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja := by
+    wartefristGewahrt .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧
+    wartefristGewahrt .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.BgldLDLG

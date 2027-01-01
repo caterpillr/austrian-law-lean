@@ -13,9 +13,12 @@ Zwischenspeicher `.ris-cache/GF_LrBgld_20001469_2027-01-01.html`). Dokumentnumme
 
 ## Annahmen (Lesarten)
 
-* § 2 Abs 3 („dem Jahr zuzuordnen, in dem die Erlegungen erfolgt sind“): die Höchstzahl gilt je Kalenderjahr der Erlegung,
-  also getrennt für 1. August bis 31. Dezember und für 1. Jänner bis 15. März (Lesart). Die Gegenlesart (eine Höchstzahl je
-  Jagdjahr vom 1. August bis 15. März des Folgejahres) wird hier nicht gerechnet; die Zählung ist deshalb als Eingabe zu führen.
+* § 2 Abs 1 bis 3: Gezählt werden jedenfalls alle seit dem 1. August des laufenden Zeitraums erlegten Stücke; Abs 1 und 2 erlauben
+  in der Zeit bis 15. März „insgesamt maximal“ die Höchstzahl, der Jahreswechsel beginnt die Zählung nicht neu. Was Abs 3 mit
+  „dem Jahr zuzuordnen, in dem die Erlegungen erfolgt sind“ darüber hinaus anordnet (etwa eine Zählung je Kalenderjahr), bleibt
+  offen und wird nicht gerechnet.
+* § 8 Abs 2 nennt die Höchstzahl „gemäß § 2 Abs. 1 und 2“; dass der Rahmen auch bei einer nach § 7 herabgesetzten Zahl gilt, ist
+  eine Lesart.
 * § 3 Abs 3: Eine Ausnahme für Lebendfallen (kleiner Elsterfang, nordische Krähenfalle) setzt einen Bescheid voraus. Andere
   Fallen sind ausnahmslos verboten (Lesart: „grundsätzlich verboten“ hat keine weitere Ausnahme im Wortlaut).
 * § 8 Abs 1 und Abs 2 treffen dieselbe Handlung, wenn eine Erlegung bei erfüllter Höchstzahl ohne Eintrag geschieht. Der Text
@@ -33,10 +36,10 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz ge
 * Sind 3 500 Aaskrähen erlegt, ist die nächste Erlegung unzulässig; bei 3 499 ist die 3 500. noch zulässig
   (`erlegung_3499`, `erlegung_3500`). Für Elstern gilt 500 (`elster_500`). Eine Verordnung nach § 7 setzt die Grenze herab, und
   die Erlegungsprüfung liest die herabgesetzte Grenze (`verordnung_senkt`).
-* Ist das Kontingent einmal erfüllt, bleibt jede weitere Erlegung desselben Kalenderjahres unzulässig (`kontingent_erfuellt_bleibt`).
+* Ist das Kontingent einmal erfüllt, bleibt jede weitere Erlegung desselben Zeitraums unzulässig (`kontingent_erfuellt_bleibt`).
 * Eine Lebendfalle ohne Bescheid ist nicht zulässig; mit Bescheid ist sie es nur für die beiden genannten Fallenarten
   (`falle_ohne_bescheid`, `falle_andere`).
-* Strafrahmen: Verstoß gegen § 5 Abs 1 oder 2 bis 1 100 Euro (`strafe_abs1`), bei erfüllter Höchstzahl 360 bis 3 600 Euro
+* Strafrahmen: Verstoß gegen § 5 Abs 1 oder 2 bis 1 100 Euro (`strafe_abs1_maximum`), bei erfüllter Höchstzahl 360 bis 3 600 Euro
   (`strafe_abs2`); der Text setzt keine Untergrenze für den Verstoß nach Abs 1.
 * Die Höchstzahl kann die Landesregierung nur herabsetzen (§ 7), nie erhöhen (`hoechstzahlAktuell_le`).
 
@@ -46,7 +49,7 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz ge
 * § 3 Abs 3 Satz 2 bis 4 und Abs 4, 5 (Bescheidinhalt, Kundmachung auf dem Informationssystem, sechs Wochen Bereitstellung,
   zwei Wochen Zustellfiktion, Rechtsmittel der Umweltorganisationen): Verfahrens- und Fristenrecht, nicht gerechnet.
 * § 4 Abs 2 (Bestimmungen des § 60 und § 95 Abs 1, 2 Bgld. JagdG 2017): nicht gelesen; die Jagdausübungsberechtigung ist Eingabe.
-* § 5 Abs 1 (unverzügliche Eintragung in die Abschussliste): Verwaltungspflicht ohne Frist; Eingabe `eingetragen`.
+* § 5 Abs 1 (unverzügliche Eintragung in die Abschussliste): Verwaltungspflicht ohne Frist; nicht gerechnet. Die eingetragene Zahl ist Eingabe `erlegtBisher`.
 * § 6 (Monitoring, Schadenserkundung, Evaluierung alle sechs Jahre): Aufgaben der Landesregierung ohne Rechtsfolge für Jäger.
 * § 7 (Verordnung zur Herabsetzung oder Einstellung): als Eingabe der Höchstzahl (`hoechstzahlAktuell`); den Inhalt der Verordnung
   gibt es nicht im Modell.
@@ -104,8 +107,9 @@ def hoechstzahlAktuell (art : Art) (verordnung : Option Nat) : Nat :=
   | none => hoechstzahl art
   | some z => min z (hoechstzahl art)
 
-/-- § 5 Abs 2: Vor jeder beabsichtigten Erlegung muss das Kontingent noch nicht erfüllt sein. Die Zahl ist die im
-    Kalenderjahr der Erlegung bisher eingetragene Anzahl (Lesart zu § 2 Abs 3). -/
+/-- § 5 Abs 2: Vor jeder beabsichtigten Erlegung muss das Kontingent noch nicht erfüllt sein. Die Zahl ist die seit dem
+    1. August des laufenden Zeitraums eingetragene Anzahl (§ 2 Abs 1 und 2). `true` heißt nur: die Höchstzahl ist noch nicht
+    erfüllt. -/
 def erlegungZulaessig (art : Art) (verordnung : Option Nat) (erlegtBisher : Nat) : Bool :=
   decide (erlegtBisher < hoechstzahlAktuell art verordnung)
 

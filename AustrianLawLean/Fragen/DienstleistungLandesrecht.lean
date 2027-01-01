@@ -39,13 +39,13 @@ theorem frage_bgld_fiktion :
 /-- **Frage.** Sie bieten in Salzburg eine Dienstleistung an, für die es keinen reglementierten Beruf gibt, und stellen Ihren Antrag beim
 einheitlichen Ansprechpartner. Beginnt die Entscheidungsfrist der Behörde erst mit dem dritten Werktag?
 
-**Antwort.** Das ist offen. Das Gesetz gilt zwar für alle Dienstleistungen, nennt den Abschnitt mit dieser Regel aber eigens für
-reglementierte Berufe, ohne zu sagen, ob er sonst gilt. (§§ 1 und 3 Salzburger Allgemeines Landesdienstleistungsgesetz) -/
-theorem frage_slbg_beginn : SbgLDLG.dritterWerktag true false = .offen := by
+**Antwort.** Ja. Das Gesetz gilt für alle landesgesetzlich geregelten Dienstleistungen im Anwendungsbereich der Dienstleistungsrichtlinie.
+(§§ 1 und 3 Salzburger Allgemeines Landesdienstleistungsgesetz) -/
+theorem frage_slbg_beginn : SbgLDLG.dritterWerktag true = .ja := by
   decide
 
 /-- **Frage.** In Salzburg wurde Ihnen am 26. Februar 2027 die Bestätigung zugestellt, dass Ihre Genehmigung durch Fristablauf erteilt
-ist. Können Sie noch am 30. März 2027 einen Bescheid darüber verlangen?
+ist. Die Vorschriften für Ihr Verfahren bestimmen nichts anderes. Können Sie noch am 30. März 2027 einen Bescheid darüber verlangen?
 
 **Antwort.** Ja. Die vier Wochen endeten am Karfreitag und laufen deshalb bis zum Dienstag nach Ostern, dem 30. März. (§ 10 Abs 4
 Salzburger Allgemeines Landesdienstleistungsgesetz) -/
@@ -61,11 +61,12 @@ theorem frage_stmk_beginn : StmkDLG.fristLaeuft true ⟨2027, 3, 5⟩ ⟨2027, 3
   decide +kernel
 
 /-- **Frage.** Eine steirische Behörde hat einem anderen Staat am 1. März 2027 mitgeteilt, dass sie gegen Sie als Dienstleister aus
-diesem Staat vorgehen will. Die Vorschriften sehen dieses Verfahren vor, und die Sache ist nicht dringend. Darf sie schon am 8. März
+diesem Staat vorgehen will. Die Vorschriften sehen dieses Verfahren vor, kein anderer Unionsrechtsakt regelt die Zusammenarbeit, und die Sache ist nicht
+dringend. Darf sie schon am 8. März
 handeln?
 
-**Antwort.** Nein. Sie muss mindestens fünfzehn Werktage nach dem Absenden warten. (§ 18 Steiermärkisches Dienstleistungsgesetz) -/
-theorem frage_stmk_massnahme : StmkDLG.wartefristGewahrt .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .nein := by
+**Antwort.** Nein. Sie muss mindestens fünfzehn Werktage nach dem Absenden warten. (§§ 13 und 18 Steiermärkisches Dienstleistungsgesetz) -/
+theorem frage_stmk_massnahme : StmkDLG.wartefristGewahrt .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage.** Sie haben in Tirol am 1. März 2027 einen vollständigen Antrag eingebracht. Die Vorschriften sehen eine Genehmigung durch

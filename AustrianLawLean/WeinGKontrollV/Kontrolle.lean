@@ -24,10 +24,13 @@ Lesarten (nicht im Gesetz entschieden):
 * **Rundung:** Der Text sagt nichts zur Rundung des Brennwerts. Das Modell rundet nicht; der Wert ist exakt.
 * **Fassungen:** Die Fassung bis 16. September 2024 enthält nach dem Zwischenspeicher keinen Brennwert. Für Stichtage davor gibt `brennwertAm` `none` aus.
 * **COVID-19 (2020):** Ein Einspruch ist ein Schritt in einem Verfahren vor dem Bundesminister. Eine Frist, die in die Hemmung
-  vom 22. März bis 30. April 2020 (COVID-19-VwBG) reicht und der Eingang auf oder nach dem 22. März 2020 liegt, ist `offen`, weil die Hemmung nicht geprüft ist. Ein Eingang davor ist rechtzeitig, wenn er vor dem Fristende liegt.
+  vom 22. März bis 30. April 2020 (COVID-19-VwBG) reicht, ist für einen Eingang ab dem 22. März 2020 bis 100 Tage nach dem
+  rechnerischen Ende `offen`, weil die Hemmung nicht geprüft ist. Ein Eingang vor dem 22. März 2020 ist rechtzeitig, wenn er vor dem
+  Fristende liegt.
 * **Zählweise der Frist (§ 5 Abs 4):** Die Frist endet am Tag des zweiten Monats, der dem Erscheinungstag entspricht. Ob der
   Tag des Erscheinens mitzählt, sagt der Text nicht (Lesart: er zählt nicht mit). Fällt das Ende auf einen Samstag, Sonntag
   oder gesetzlichen Feiertag, ist das Ergebnis `offen` (Verschiebung nicht geregelt, siehe `WeinGFormularV.Formblaetter`).
+* **Eingang vor dem Erscheinen:** Die Frist läuft „ab dem Erscheinungsdatum“; für einen früheren Eingang ist das Ergebnis `offen`.
 
 ## Geltungsbeginn
 
@@ -36,13 +39,14 @@ nur für Stichtage ab 17. September 2024 aus.
 
 ## Rechtsprechung
 
-Der Reader hat das Stammgesetz abgefragt (WeinG 1985 und WeinG 1961, INDEX vom 31. 12. 2026: Vwgh, Vfgh, Justiz, Lvwg), nicht die Verordnung. Die Treffer betreffen Paragraphen des Weingesetzes. Zu den §§ 1 Abs 5, 6 und § 5 Abs 4 dieser Verordnung gibt es keine Abfrage und keinen Rechtssatz.
+Eine Abfrage zum Weingesetz 2009 beim Verwaltungsgerichtshof (1. Jänner 2027) ergab sechs Rechtssatz-Treffer; diese Verordnung ist
+in der Trefferliste nicht genannt. Zu § 1 Abs 5 und 6 und § 5 Abs 4 dieser Verordnung ist kein Rechtssatz bekannt.
 
 ## Befunde
 
 * **Der Brennwert ist für Prädikatswein im Text nicht berechenbar.** § 1 Abs 5 gilt für DAC, Qualitätswein und Kabinettswein;
   Prädikatswein nennt Abs 5 nicht. Abs 6 verlangt für Prädikatswein den Brennwert auf der
-  Basis des Glyceringehalts, gibt aber keine Formel an. Das Modell gibt dafür `none` aus (`brennwert_praedikat_ohne_formel`).
+  Basis des Glyceringehalts, gibt aber keine Formel an. Das Modell gibt dafür `none` aus (`brennwert_praedikat_ohne_formel`, ausgewiesen: entfaltet die Definition).
 * **Die Einspruchsfrist ist eine Frist mit Werktagsrand.** Eingang nach dem Fristende, aber vor dem nächsten Werktag, ist `offen`.
 * **Die übrigen Voraussetzungen des Einspruchs** (im Bundesgebiet ansässig, berechtigtes Interesse, ausreichend begründete
   Erklärung) sind nicht als Ergebnis modelliert; die Frist allein entscheidet hier nicht über die Zulässigkeit.
@@ -56,6 +60,9 @@ Der Reader hat das Stammgesetz abgefragt (WeinG 1985 und WeinG 1961, INDEX vom 3
   und Sturm, Parameterlisten).
 * § 5 Abs 1 bis 3 und 5 (Schutzantrag, Prüfung durch den Bundesminister, Veröffentlichung), und die Voraussetzungen des Einspruchs
   nach § 5 Abs 4 (siehe Befunde).
+* Das Unionsrecht, auf das die Verordnung verweist: Die Verordnung (EG) Nr. 607/2009 ist durch Art. 60 der Delegierten Verordnung
+  (EU) 2019/33 aufgehoben, die Verordnung (EG) Nr. 1234/2007 (von § 5 über ihre Änderung genannt) durch Art. 230 der Verordnung
+  (EU) Nr. 1308/2013 (mit Ausnahmen; CELLAR, abgerufen 1. Jänner 2027). Was an ihre Stelle getreten ist, ist nicht geprüft.
 * Die Fassung des § 1 vor dem 17. September 2024 und die Fassung des § 4 vor demselben Tag.
 
 Zuordnung der übrigen Stellen:
@@ -123,24 +130,26 @@ theorem brennwert_praedikat_ohne_formel (stichtag : Datum) (alkohol zucker saeur
   unfold brennwertAm
   constructor <;> split <;> rfl
 
-/-- Beispiel (Qualitätswein ab 17. September 2024): 10 g/l Alkohol, 2 g/l Gesamtzucker, 6 g/l Säure und 20 g/l Extrakt ergeben
-    486 kJ je Liter, also 48,6 kJ je 100 ml und 11,6154 kcal je 100 ml. -/
-example : brennwertAm ⟨2025, 1, 1⟩ .qualitaetswein 10 2 6 20 = some (58077 / 5000) := by
+/-- Beispiel (Qualitätswein ab 17. September 2024): 100 g/l Alkohol, 2 g/l Gesamtzucker, 6 g/l Säure und 20 g/l Extrakt ergeben
+    3096 kJ je Liter, also 309,6 kJ je 100 ml und 73,9944 kcal je 100 ml. -/
+example : brennwertAm ⟨2025, 1, 1⟩ .qualitaetswein 100 2 6 20 = some (92493 / 1250) := by
   decide +kernel
 
 /-- Beispiel (Stichtag): dieselbe Kabinettswein-Rechnung ist am 16. September 2024 noch `none`, am 17. September 2024 ein Wert. -/
-example : brennwertAm ⟨2024, 9, 16⟩ .kabinettswein 10 2 6 20 = none ∧
-    (brennwertAm ⟨2024, 9, 17⟩ .kabinettswein 10 2 6 20).isSome = true := by
+example : brennwertAm ⟨2024, 9, 16⟩ .kabinettswein 100 2 6 20 = none ∧
+    (brennwertAm ⟨2024, 9, 17⟩ .kabinettswein 100 2 6 20).isSome = true := by
   decide +kernel
 
 /-- Frist für den Einspruch gegen einen Schutzantrag: zwei Monate ab dem Erscheinungstag (§ 5 Abs 4). -/
 def einspruchFrist (erscheinen : Datum) : Datum := Datum.plusMonate erscheinen 2
 
 /-- @key 20006757/p5/abs4
-    Ausgang des Einspruchs: `rechtzeitig` bis zum Fristende, `offen` am Werktagsrand, sonst `verspaetet`. Bei einem Eingang vor
-    dem Fassungsbeginn 30. April 2010 `offen`. -/
+    Ausgang des Einspruchs: `rechtzeitig` bis zum Fristende, `offen` am Werktagsrand, sonst `verspaetet`. `offen` auch bei
+    Eingang vor dem Erscheinen, vor dem Fassungsbeginn 30. April 2010 und bei einer 2020 berührten Frist. -/
 def einspruchAusgang (erscheinen eingang : Datum) : Ausgang :=
-  if Datum.le ⟨2020, 3, 22⟩ eingang && Datum.le erscheinen ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (einspruchFrist erscheinen) then .offen
+  if Datum.lt eingang erscheinen then .offen
+  else if Datum.le ⟨2020, 3, 22⟩ eingang && Datum.le erscheinen ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (einspruchFrist erscheinen)
+      && Datum.le eingang (Datum.plusTage (einspruchFrist erscheinen) 100) then .offen
   else fristAusgangAb fassungBeginn (einspruchFrist erscheinen) eingang
 
 /-- Beispiel (§ 5 Abs 4): Erscheinen am 1. März 2027. Das Fristende ist der 1. Mai 2027, ein Samstag, und der nächste Werktag der

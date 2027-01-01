@@ -20,7 +20,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 open AustrianLawLean.BgldKraehenG in
 /-- **Frage:** Sie sind Jagdausübungsberechtigter im Burgenland und möchten am 16. März eine Aaskrähe erlegen. Dürfen Sie das?
-**Antwort:** Nein. Der Eingriffszeitraum endet am 15. März (§ 2 Abs 1 Burgenländisches Krähenvögelgesetz 2024). -/
+**Antwort:** Nein, nicht nach diesem Gesetz: Es erlaubt die Erlegung nur vom 1. August bis 15. März (§ 2 Abs 1
+Burgenländisches Krähenvögelgesetz 2024). Das übrige Jagd- und Artenschutzrecht ist nicht geprüft. -/
 theorem frage_bgld_kraehen_16_maerz :
     imEingriffszeitraum ⟨2027, 3, 16⟩ = false := by decide
 
@@ -33,10 +34,11 @@ theorem frage_bgld_kraehen_falle_ohne_bescheid :
 /-! ## Kärnten: Alm- und Weideschutz-Gesetz -/
 
 open AustrianLawLean.KrntAWSG in
-/-- **Frage:** Sie haben am 1. Juni auf Ihrer Alm in Kärnten einen Riss durch einen Wolf festgestellt. Dürfen Sie den Wolf am
-15. Juni entnehmen, wenn Sie Jagdkarte und Jagdausübungsrecht haben? **Antwort:** Ja, wenn die übrigen Voraussetzungen des
-§ 5 Abs 1 Z 2 K-AWSG erfüllt sind (Wolf im Umkreis, Verständigung der Landesregierung, keine Bekanntmachung). Die Frist von vier
-Wochen ist eingehalten. -/
+/-- **Frage:** Sie haben am 1. Juni auf Ihrer Alm in Kärnten, in einem Almschutzgebiet oder auf einer Weide, einen Riss durch einen
+Wolf festgestellt. Dürfen Sie den Wolf am 15. Juni entnehmen, wenn Sie Jagdkarte und Jagdausübungsrecht haben? **Antwort:** Ja,
+wenn auch die übrigen Voraussetzungen erfüllt sind: weidgerechter Abschuss mit einer Schusswaffe, der Wolf hält sich in der
+Umgebung auf, kein offensichtlicher Grund spricht dagegen, dass er der Schadwolf ist, die Landesregierung ist verständigt, es gibt
+keine Bekanntmachung und keine Verordnung, die die Entnahme beendet (§ 5 Abs 1 Z 2, § 7 Abs 2 K-AWSG). -/
 theorem frage_krnt_awsg_entnahme_frist :
     innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = ja := by decide
 
@@ -57,15 +59,16 @@ theorem frage_sbg_klaerschlamm_dezember :
 
 open AustrianLawLean.SbgKlaerschlamm in
 /-- **Frage:** Sie bekommen im Juli Qualitätsklärschlammkompost der Klasse A direkt vom Hersteller für Ihr Ackerland in Salzburg.
-Die Höchstmengen halten Sie ein, das Feld dient nicht der Nahrungsmittelproduktion, und die Sperre von vier Jahren ist abgelaufen.
-Dürfen Sie das ausbringen? **Antwort:** Ja (§ 5 Abs 1 Klärschlamm-Bodenschutzverordnung), wenn alle diese Angaben stimmen. -/
+Die Höchstmengen halten Sie ein, auf dem Feld werden weder jetzt noch in den folgenden vier Jahren Nahrungsmittel erzeugt, der
+Ort fällt unter kein Verbot des § 4 Z 3, und keine andere Vorschrift verbietet es. Dürfen Sie das ausbringen? **Antwort:** Ja
+(§ 5 Abs 1 Klärschlamm-Bodenschutzverordnung), wenn alle diese Angaben stimmen. -/
 theorem frage_sbg_klaerschlamm_juli :
     kompostErlaubt ⟨2026, 7, 1⟩ nein nein (zulaessigLandwirtschaft ja ja ja nein nein) = ja := by decide
 
 open AustrianLawLean.SbgKlaerschlamm in
 /-- **Frage:** Sie möchten rohen Klärschlamm, nicht Kompost, auf einen Acker in Salzburg aufbringen. Ist das verboten?
-**Antwort:** Ja. Klärschlamm und Klärschlammmischungen dürfen auf Böden nicht verwendet werden (§ 3 Abs 1); die Ausnahmen des § 3 Abs 2
-betreffen nur Klärgruben und Hausabwasser des eigenen landwirtschaftlichen Betriebes sowie Einzelobjekte in Extremlagen. -/
+**Antwort:** Ja, außer eine Ausnahme des § 3 Abs 2 trifft zu. Klärschlamm und Klärschlammmischungen dürfen auf Böden nicht
+verwendet werden (§ 3 Abs 1); die Ausnahmen betreffen nur Klärgruben und Hausabwasser des eigenen landwirtschaftlichen Betriebes sowie Einzelobjekte in Extremlagen. -/
 theorem frage_sbg_klaerschlamm_roh_verboten :
     klaerschlammVerboten nein nein = ja := by decide
 

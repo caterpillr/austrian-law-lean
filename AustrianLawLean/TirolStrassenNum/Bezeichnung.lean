@@ -34,7 +34,7 @@ Keine Treffer in den RIS-Suchen vom 1. Jänner 2027 (Lvwg, Vwgh, Vfgh; Titel und
   der Text enthält beides nebeneinander, das Modell lässt die Entscheidung der Gemeinde offen.
 * § 2 (Anbringung und Gestaltung von Straßentafeln, Verordnung nach Abs 4): Gestaltung, Ermessen und die Duldungspflicht ohne Entschädigung.
 * § 3 Abs 1 und 3 (Austausch und Wiederanbringung): Schadenersatz und Verweis auf § 2 Abs 3.
-* § 6 (Erneuerung und Entfernung von Nummernschildern; Abs 3 gibt dem Eigentümer ein Entfernungsrecht mit unverzüglicher Anzeigepflicht, nicht modelliert) und § 7 (Verständigungspflicht): Pflichten ohne Frist und ohne Rechtsfolge.
+* § 6 (Erneuerung und Entfernung von Nummernschildern; Abs 3 gibt dem Eigentümer ein Entfernungsrecht mit unverzüglicher Anzeigepflicht, nicht modelliert) und § 7 (Verständigungspflicht): Pflichten ohne Frist, keine Rechnung.
 * § 8 (eigener Wirkungsbereich) und § 11 (Datenschutz): keine Rechnung.
 
 ## Geltungsbeginn

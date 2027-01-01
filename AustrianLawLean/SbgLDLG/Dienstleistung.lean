@@ -13,8 +13,14 @@ Keine Rechtsauskunft. Siehe README.
   Bestätigung“ einen Bescheid begehren.
 * **§ 17 Abs 3 und 4:** „frühestens 15 Werktage nach Absendung“; in dringenden Fällen abweichend.
 
+**§ 1 Abs 1 und 2:** Abs 1 erfasst alle landesgesetzlich geregelten Dienstleistungen im Anwendungsbereich der Richtlinie 2006/123/EG,
+also samt § 3 Abs 4; Abs 2 (seit 1. 7. 2017) erweitert den 2. Abschnitt und die §§ 9 und 12 auf weitere Personen. Vor 2017 bestand § 1 nur
+aus dem heutigen Abs 1, und § 3 Abs 4 enthielt den Werktagssatz schon. Materialien: RV 269 BlgLT, 15. GP,
+5. Session, Zu Art XVIII, Zu Z 1: ‚Der sachliche und persönliche Geltungsbereich wird bei den landesgesetzlich reglementierten Berufen
+gemäß den Vorgaben der Richtlinie 2013/55/EU auf die Verfahren und die Informationspflicht des einheitlichen Ansprechpartners ausgedehnt.‘
+
 Fassungen (Wortlaut in Kraft am 1. 1. 2027): § 1 LSB40019500 (seit 1. 7. 2017), § 3 LSB40021726 (seit 23. 11. 2018), § 10 LSB40013017
-und § 17 LSB40013024 (seit 16. 11. 2011). Rechenregeln und Lesarten: `LandesDLG.Fristen`.
+§ 13 LSB40013020 und § 17 LSB40013024 (seit 16. 11. 2011). Rechenregeln und Lesarten: `LandesDLG.Fristen`.
 
 ## Geltungsbeginn
 
@@ -27,20 +33,20 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
 
 ## Befunde
 
-* Wer keinen landesgesetzlich reglementierten Beruf ausüben will, kann aus dem Wortlaut nicht sicher sagen, ob die Entscheidungsfrist bei
-  einem Antrag über den Ansprechpartner erst mit dem dritten Werktag beginnt (`ausserhalb_abs2_offen`).
-
-**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 1 Abs 2 kann den 2. Abschnitt erweitern (auf die
-Berufsanerkennung) oder auf sie beschränken; das Modell lässt beides offen.
+* Ein Antrag über den einheitlichen Ansprechpartner lässt die Entscheidungsfrist erst mit dem dritten Werktag beginnen, auch wenn es um
+  keinen reglementierten Beruf geht (`ansprechpartner_dritter_werktag`).
+* Die Genehmigung kraft Gesetzes und die Wartefrist des § 17 erstreckt § 1 Abs 2 nicht.
 
 ## Nicht modelliert
 
-* Der Anwendungsbereich (§ 1, Dienstleistung im Sinne der Richtlinie) wird vorausgesetzt, nicht geprüft.
+* Der Anwendungsbereich wird nicht geprüft: Vorausgesetzt ist eine Dienstleistung nach § 1 Abs 1. Für nur nach § 1 Abs 2 Erfasste
+  gelten § 10 und § 17 nicht.
+* Die Schriftform des Antrags (§ 10 Abs 3) wird vorausgesetzt.
 * § 2, § 3 Abs 1 bis 3, 5 und 6, §§ 4 bis 9 und 11 bis 16: Anbringen, Informations- und Kooperationspflichten ohne Frist in Tagen.
 * § 10 Abs 5 (§§ 68 bis 70 AVG sinngemäß), § 17 Abs 1, 2 und 5, §§ 18 bis 21.
 -/
 
--- Modultabelle: § 1 Abs 2, § 3 Abs 4, § 10, § 17 Abs 3 und 4 Salzburger Allgemeines Landesdienstleistungsgesetz | `ausserhalb_abs2_offen`
+-- Modultabelle: § 1 Abs 2, § 3 Abs 4, § 10, § 17 Abs 3 und 4 Salzburger Allgemeines Landesdienstleistungsgesetz | `ansprechpartner_dritter_werktag`
 
 namespace AustrianLawLean.SbgLDLG
 
@@ -48,40 +54,41 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.LandesDLG
 
-/-- § 1 Abs 2 und § 3 Abs 4: Gilt der Beginn mit dem dritten Werktag? Ohne Ansprechpartner `nein`. Mit ihm `ja` im Fall des § 1 Abs 2
-(`reglementiert`: landesgesetzlich reglementierter Beruf und die dort genannten Personen). Sonst `offen`: § 1 Abs 2 sagt nicht „nur“,
-und § 1 Abs 1 erfasst auch andere Dienstleistungen (Lesart). -/
-def dritterWerktag (ansprechpartner reglementiert : Bool) : Wertung :=
-  if !ansprechpartner then .nein else if reglementiert then .ja else .offen
+/-- § 1 Abs 1 und § 3 Abs 4: Gilt der Beginn mit dem dritten Werktag? Mit Ansprechpartner `ja`, sonst `nein`. -/
+def dritterWerktag (ansprechpartner : Bool) : Wertung := Wertung.ofBool ansprechpartner
 
-/-- § 10 Abs 2 und 3: Ist der Bescheid am Tag `e` rechtzeitig? -/
-def entscheidungRechtzeitig (ansprechpartner reglementiert : Bool) (vorgesehen andereFrist verlaengert : Wertung)
+/-- § 10 Abs 2 und 3: Ist der Bescheid am Tag `e` rechtzeitig? Vorausgesetzt ist ein schriftlicher
+Antrag zu einer Dienstleistung nach § 1 Abs 1; `verlaengert = ja` heißt wirksam verlängert. -/
+def entscheidungRechtzeitig (ansprechpartner : Bool) (vorgesehen andereFrist verlaengert : Wertung)
     (einlangen mangelfrei e : Datum) : Option Wertung :=
-  Fristen.entscheidung (dritterWerktag ansprechpartner reglementiert) vorgesehen andereFrist verlaengert einlangen mangelfrei e
+  Fristen.entscheidung (dritterWerktag ansprechpartner) vorgesehen andereFrist verlaengert einlangen mangelfrei e
 
-/-- § 10 Abs 1: Gilt die Genehmigung kraft Gesetzes, wenn der Bescheid am Tag `e` erlassen wurde? -/
-def genehmigungFingiert (ansprechpartner reglementiert : Bool) (vorgesehen andereFrist verlaengert : Wertung)
+/-- § 10 Abs 1: Gilt die Genehmigung kraft Gesetzes, wenn der Bescheid am Tag `e` erlassen wurde? Nur für § 1 Abs 1 (`entscheidungRechtzeitig`). -/
+def genehmigungFingiert (ansprechpartner : Bool) (vorgesehen andereFrist verlaengert : Wertung)
     (einlangen mangelfrei e : Datum) : Option Wertung :=
   Fristen.fingiert vorgesehen
-    (entscheidungRechtzeitig ansprechpartner reglementiert vorgesehen andereFrist verlaengert einlangen mangelfrei e)
+    (entscheidungRechtzeitig ansprechpartner vorgesehen andereFrist verlaengert einlangen mangelfrei e)
 
-/-- § 10 Abs 4 Satz 3: Bescheid innerhalb von vier Wochen nach Zustellung der Bestätigung begehrt? -/
+/-- § 10 Abs 4 Satz 3: Bescheid innerhalb von vier Wochen nach Zustellung der Bestätigung begehrt? Vorausgesetzt ist, dass die
+Verwaltungsvorschriften nichts anderes bestimmen. -/
 def begehrenRechtzeitig (zustellung e : Datum) : Option Wertung := Fristen.begehren zustellung e
 
-/-- § 17 Abs 3 und 4: Steht die Wartefrist der Maßnahme am Tag `m` nicht entgegen? -/
-def wartefristGewahrt (dringend : Wertung) (absendung m : Datum) : Option Wertung := Fristen.wartefrist dringend absendung m
+/-- §§ 13 und 17 Abs 3 und 4: Steht die Wartefrist der Maßnahme am Tag `m` nicht entgegen? -/
+def wartefristGewahrt (andereZusammenarbeit dringend : Wertung) (absendung m : Datum) : Option Wertung :=
+  Fristen.wartefrist andereZusammenarbeit dringend absendung m
 
-/-- Außerhalb des Falls des § 1 Abs 2 bleibt ein Bescheid, der nur mit dem späteren Beginn rechtzeitig wäre, `offen`: Antrag am Montag,
-1. 3. 2027, Bescheid am Freitag, 4. 6. 2027. -/
-theorem ausserhalb_abs2_offen :
-    entscheidungRechtzeitig true false .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 4⟩ = some .offen ∧
-    entscheidungRechtzeitig true true .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 4⟩ = some .ja := by
+/-- Mit Ansprechpartner zählt ein Bescheid drei Monate nach dem dritten Werktag noch als rechtzeitig, ohne ihn nicht mehr: Antrag am
+Montag, 1. 3. 2027, Bescheid am Freitag, 4. 6. 2027. -/
+theorem ansprechpartner_dritter_werktag :
+    entscheidungRechtzeitig true .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 4⟩ = some .ja ∧
+    entscheidungRechtzeitig false .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 4⟩ = some .nein := by
   decide +kernel
 
 /-- Beispiel: Die gemeinsamen Fristen an Salzburger Fällen. -/
-example : genehmigungFingiert false true .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .ja ∧
+example : genehmigungFingiert false .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .ja ∧
     begehrenRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = some .ja ∧ begehrenRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 31⟩ = some .nein ∧
-    wartefristGewahrt .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ = some .nein ∧ dritterWerktag false true = .nein := by
+    wartefristGewahrt .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ = some .nein ∧
+    wartefristGewahrt .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = none ∧ dritterWerktag false = .nein := by
   decide +kernel
 
 end AustrianLawLean.SbgLDLG

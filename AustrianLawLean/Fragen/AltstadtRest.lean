@@ -27,11 +27,11 @@ example : nummerPflicht false .ja = .ja := rfl
 
 example : nummerPflicht true .ja = .nein := rfl
 
-/-- **Frage:** Bin ich als Eigentümer einer Wohnung in Tirol verpflichtet, die Kennzeichnung meiner Wohnung innerhalb eines Monats der Gemeinde mitzuteilen?
-    **Antwort:** Ja, binnen einem Monat ab der Kenntlichmachung (§ 4 Abs 8). Wer den Beginn setzt, sagt das Gesetz nicht ausdrücklich; das Modell nimmt die Kenntlichmachung als Eingabe. Fällt das Ende auf einen Samstag, Sonntag
-    oder Feiertag, sagt das Gesetz nichts; dann ist es offen. Im Beispiel: Kenntlichmachung am 15. April 2027, Mitteilung am 14. Mai 2027 ist
-    rechtzeitig. -/
-example : mitteilungRechtzeitigWerktag ⟨2027, 4, 15⟩ ⟨2027, 5, 14⟩ = .ja := by decide
+/-- **Frage:** Sie haben in Tirol Ihre Wohnung mit der Bezeichnung versehen, die die Gemeinde durch Verordnung vorschreibt. Müssen Sie das
+    der Gemeinde melden?
+    **Antwort:** Ja, binnen einem Monat, nachdem Sie die Bezeichnung angebracht haben. Wer am 15. April 2027 damit fertig ist, hat wegen
+    Wochenende und Pfingsten bis 18. Mai 2027 Zeit (§ 4 Abs 7 und 8). -/
+example : mitteilungRechtzeitig ⟨2027, 4, 15⟩ ⟨2027, 5, 18⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Der Straßenverwalter will in Tirol eine Straße bauen und die Straßentafeln entfernen. Er teilt der Gemeinde den Arbeitsbeginn
     am 1. März 2027 mit, Baubeginn ist der 15. März 2027. Reicht das?
@@ -40,9 +40,9 @@ example : anzeigeFrist ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ne
 
 /-! ## Tirol: Strafen -/
 
-/-- **Frage:** Ich habe in Tirol ein Straßenschild von einem Haus abgeschraubt. Kann ich dafür bestraft werden?
-    **Antwort:** Ja. Wer Straßentafeln oder Nummernschilder unbefugt entfernt, begeht eine Verwaltungsübertretung (§ 9 Abs 1 lit a), mit
-    einer Geldstrafe bis zu 720 Euro. -/
+/-- **Frage:** Sie haben in Tirol ein Straßenschild von einem Haus abgeschraubt, ohne dazu befugt zu sein. Können Sie dafür bestraft
+    werden?
+    **Antwort:** Ja, mit bis zu 720 Euro. Befugt ist der Hauseigentümer nur in besonderen Fällen, etwa bei Bauarbeiten (§§ 3, 6 und 9). -/
 example : strafbar false .nein ⟨2027, 1, 15⟩ .straßentafelOderNummernschild = .ja := by decide
 
 /-! ## Salzburg: Hebeanlagen -/
@@ -56,17 +56,16 @@ example : istAufzug true true 900 = true := by decide
     **Antwort:** Nein. Baustellenaufzüge sind nach § 1 Abs 1 Z 2 vom Gesetz ausgenommen. -/
 example : gilt [Ausnahme.baustellenaufzug] = false := rfl
 
-/-- **Frage:** Darf ich in Salzburg einen neu eingebauten Lift in Betrieb nehmen, bevor das Prüfzeugnis ausgestellt und in das
-    Hebeanlagenbuch eingetragen ist? (Das Modell liest beides als Voraussetzung: „Nein“ bei keinem der beiden Ereignisse.)
-    **Antwort:** Nein. Die Inbetriebnahme vor Ausstellung des Prüfzeugnisses und Aufnahme der Abschrift ist unzulässig (§ 5 Abs 3). Ist nur
-    eines von beidem erledigt, ist es offen, weil der Wortlaut beides nennt. -/
-example : inbetriebnahmeVerboten false false = .ja := rfl
+/-- **Frage:** Sie haben in Salzburg einen neuen Lift eingebaut, das Prüfzeugnis ist ausgestellt, aber noch keine Abschrift im
+    Hebeanlagenbuch. Dürfen Sie den Lift in Betrieb nehmen?
+    **Antwort:** Nein. Die Inbetriebnahme ist erst zulässig, wenn das Prüfzeugnis ausgestellt und eine Abschrift in das Buch aufgenommen
+    ist (§ 5 Abs 3). -/
+example : inbetriebnahmeVerboten true false = true := rfl
 
-example : inbetriebnahmeVerboten true false = .offen := rfl
-
-/-- **Frage:** Ich baue in Salzburg einen neuen Lift ein und nehme ihn ohne Prüfzeugnis in Betrieb. Wie hoch kann die Geldstrafe sein?
-    **Antwort:** Bis zu 25.000 Euro (§ 13 Abs 1 Z 1 und Abs 2); die Ersatzfreiheitsstrafe bis sechs Wochen ist im Modell nicht berechnet.
-    Für einen Lift, den ich nicht neu errichtet oder wesentlich geändert habe, gilt Z 1 nicht. -/
-example : SalzburgHebeanlagen.strafeZulaessig 2500000 = true := by decide
+/-- **Frage:** Sie betreiben in Salzburg einen neu eingebauten Lift und nehmen ihn ohne Prüfzeugnis in Betrieb. Wie hoch kann die
+    Geldstrafe sein?
+    **Antwort:** Bis zu 25.000 Euro; ist die Strafe uneinbringlich, droht Ersatzfreiheitsstrafe bis sechs Wochen (§ 13 Abs 1 Z 1 und
+    Abs 2). -/
+example : ohnePruefzeugnisStrafbar true true true true = true ∧ SalzburgHebeanlagen.strafeZulaessig 2500000 = true := by decide
 
 end AustrianLawLean.Fragen.AltstadtRest

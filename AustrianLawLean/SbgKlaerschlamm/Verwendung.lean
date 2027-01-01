@@ -15,9 +15,9 @@ Fassung: RIS, Landesrecht Salzburg (Verordnung), Gesetzesnummer 20000210, Gesamt
 
 ## Annahmen (Lesarten)
 
-* § 3 Abs 2 (‚Dieses Verbot gilt nicht‘, Schlussteil zu allen Unterpunkten dieses Punkts): der Schlussteil (Emissionsverordnung für kommunales
-  Abwasser, BGBl. Nr. 869/1993, kommt zur Anwendung) gilt für beide Punkte, also auch für die Klärgrubeninhalte der Z 1. Die RIS-Fassung
-  nennt vor dem Schlussteil eine Zahl („die 3.“), deren Bezug der Text nicht erklärt; das Modell folgt der Markierung des RIS.
+* § 3 Abs 2: Die RIS-Gliederung markiert den Text ab „Emissionsverordnung“ als Schlussteil. Gelesen wird er als Ende der Z 2: „die 3.
+  Emissionsverordnung für kommunales Abwasser“, BGBl. Nr. 869/1993, ist ihr Titel; die Voraussetzung gilt nur für die
+  Einzelobjekte in Extremlagen.
 * § 4 Z 3 lit. i (‚jedenfalls aber innerhalb eines 5 m breiten Streifens‘, gemessen von der Mittelwasseranschlagslinie; dazu die Kronentraufe bei Begleitgehölz): die Eingabe `abstandCm` ist der für die Grenze maßgebliche Abstand; die Grenze „innerhalb eines 5 m breiten Streifens“ schließt den Rand ein (Lesart).
 * § 5 Abs 1 Z 1 (Schlussteil: „in den auf die Verwendung … folgenden vier Jahren“): die Sperre trifft die Nahrungsnutzung nach einer
   Kompostverwendung, nicht die Kompostverwendung selbst (`vierJahresSperre`, Aufruf für eine Nahrungsnutzung). Ob der Jahrestag noch in den
@@ -40,10 +40,11 @@ Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz 
   mit Wartungsbedarf innerhalb von 1 m (`graben_100`), stehende Gewässer innerhalb von 10 m auch ohne Ufer (`stehend_1000`).
   Ab einer Wasserfläche von mehr als 50 ha gilt zusätzlich das 10-jährliche Hochwassergebiet (`stehend_gross_hochwasser`), bis
   50 ha das Ufer und Begleitgehölz (`stehend_klein_ufer`).
-* Qualitätsklärschlammkompost darf auf landwirtschaftlichen Böden nur, wenn die Böden nicht für Nahrung dienen und die Sperre von vier
-  Jahren nach einer früheren Verwendung abgelaufen ist (`vier_jahre_mitte`, `vier_jahre_danach`, `vier_jahre_jahrestag_offen`).
+* Qualitätsklärschlammkompost darf auf landwirtschaftlichen Böden nur verwendet werden, wenn sie nicht der Erzeugung von
+  Nahrungsmitteln dienen; nach einer Verwendung ist die Nahrungsnutzung in den folgenden vier Jahren ausgeschlossen
+  (`kompost_nahrung_nein`, `vier_jahre_mitte`, `vier_jahre_danach`, `vier_jahre_jahrestag_offen`).
 * Die Meldepflicht der Betreiber von Abwasseranlagen mit mehr als 30 kg BSB5 pro Tag endet am 31. März des Folgejahres
-  (`meldefrist_31_maerz`, `meldefrist_1_april`; für Eingänge vor dem 1. September 2016 gibt `meldungAm` `none`). Der Text nennt keine Rechtsfolge für eine verspätete Meldung; das Modell sagt nur,
+  (`meldefrist_31_maerz`, `meldefrist_1_april`; für Fristtage vor dem 1. September 2016 gibt `meldungAm` `none`). Der Text nennt keine Rechtsfolge für eine verspätete Meldung; das Modell sagt nur,
   ob sie rechtzeitig war. Für 2019 fiel das Fristende in die Frühjahrszeit 2020: eine spätere Meldung ist `offen` (`meldung_2020_offen`).
 * Die Meldung der Kompost-Hersteller innerhalb von drei Monaten nach dem Jahresende ist am 31. März fällig (`kompost_meldefrist`).
 
@@ -68,7 +69,7 @@ Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz 
 Die Verordnung gilt seit dem 1. November 2002 (§ 8). § 3 Abs 2 gilt in der Fassung der Verordnung LGBl. Nr. 55/2016 seit 1. Juli
 2016 (§ 11 Abs 1), § 6 Abs 2 in der Fassung LGBl. Nr. 74/2016 seit 1. September 2016 (§ 11 Abs 2). Für Tage davor ist die
 Ausnahme des § 3 Abs 2 `ausnahme1Am` `none`; die Meldefrist des § 6 Abs 2 gilt vor dem 1. September 2016 in der älteren Fassung,
-die hier nicht gelesen ist (`meldefrist` ist deshalb nur für Jahre ab 2016 als Fassung gesichert).
+die hier nicht gelesen ist (`meldungAm` gibt für Fristtage davor `none`; `meldefristJahr` rechnet nur das Datum).
 
 ## Stellen
 
@@ -107,9 +108,9 @@ def lagerungReicht (seit stichtag : Datum) : Bool :=
 
 /-- § 3 Abs 2 Z 1: Klärgrubeninhalte oder Klärschlämme aus häuslichen Abwässern des eigenen landwirtschaftlichen Betriebes,
     mit landwirtschaftlichen Abwässern vermischt und mindestens drei Monate gelagert, wenn die Voraussetzungen der Anlage 1 zum
-    Salzburger Bautechnikgesetz 2015 Z 1 bis 3 und 6 vorliegen. Der Schlussteil (Emissionsverordnung) gilt auch hier (Lesart). -/
-def ausnahmeHausabwasser (eigenerBetrieb mischung lagerung bautechnik emissionsVO : Wertung) : Wertung :=
-  und eigenerBetrieb (und mischung (und lagerung (und bautechnik emissionsVO)))
+    Salzburger Bautechnikgesetz 2015 Z 1 bis 3 und 6 vorliegen. -/
+def ausnahmeHausabwasser (eigenerBetrieb mischung lagerung bautechnik : Wertung) : Wertung :=
+  und eigenerBetrieb (und mischung (und lagerung bautechnik))
 
 /-- § 3 Abs 2 Z 2: Klärschlämme aus Abwasserreinigungsanlagen für Einzelobjekte in Extremlagen, bei denen die Emissionsverordnung
     für kommunales Abwasser zur Anwendung kommt. -/
@@ -176,7 +177,8 @@ def ortsVerbot : Ort → Wertung
 /-- § 5 Abs 1 Z 1 (Schlussteil): Eine Nahrungsnutzung des Bodens ist vier Jahre nach einer Verwendung von
     Qualitätsklärschlammkompost nicht zulässig. Aufruf: `letzte` ist der Tag der Kompostverwendung, `heute` der Tag der Nahrungsnutzung.
     `nein` bis zum Tag vor dem vierten Jahrestag; am Tag der Verwendung selbst und am Jahrestag `offen` (Lesart: ob der Jahrestag
-    noch zählt, ist nicht entschieden); danach `ja`. -/
+    noch zählt, ist nicht entschieden); danach `ja`. Auch für `heute` vor `letzte` ist das Ergebnis `offen`. `ja` heißt: nicht mehr
+    gesperrt. -/
 def vierJahresSperre (letzte heute : Datum) : Wertung :=
   if Datum.le heute letzte then offen
   else if Datum.lt heute (Datum.plusJahre letzte 4) then nein
@@ -223,10 +225,10 @@ def rechtzeitig (jahr : Nat) (eingang : Datum) : Wertung :=
 def kompostMeldefrist (jahr : Nat) : Datum := Datum.plusMonate ⟨jahr, 12, 31⟩ 3
 
 /-- § 6 Abs 2 in der geltenden Fassung (LGBl. Nr. 74/2016, § 11 Abs 2): ab dem 1. September 2016. Maßgeblich ist die Fassung zum
-    Fristtag (Lesart: die Pflicht entsteht mit dem Fristtag, nicht mit dem Eingang); für einen Fristtag davor `none`. -/
+    Fristtag (Lesart: die Pflicht entsteht mit dem Fristtag, nicht mit dem Eingang). -/
 def fassungAbs2Register : Datum := ⟨2016, 9, 1⟩
 
-/-- Rechtzeitigkeit der Meldung nach § 6 Abs 2 in der geltenden Fassung; für einen Eingang vor dem 1. September 2016 `none`. -/
+/-- Rechtzeitigkeit der Meldung nach § 6 Abs 2 in der geltenden Fassung; für einen Fristtag vor dem 1. September 2016 `none`. -/
 def meldungAm (jahr : Nat) (eingang : Datum) : Option Wertung :=
   if Datum.le fassungAbs2Register (meldefristJahr jahr) then some (rechtzeitig jahr eingang) else none
 
@@ -237,12 +239,8 @@ def kompostRechtzeitig (jahr : Nat) (eingang : Datum) : Wertung :=
 /-- § 3 Abs 1: Klärschlamm und Klärschlammmischungen dürfen auf Böden nicht verwendet werden. -/
 theorem klaerschlamm_ohne_ausnahme_verboten : klaerschlammVerboten nein nein = ja := by decide
 
-/-- Das Verbot entfällt bei der Hausabwasser-Ausnahme mit allen Voraussetzungen, auch mit dem Schlussteil (Lesart). -/
-theorem ausnahme_hausabwasser : klaerschlammVerboten (ausnahmeHausabwasser ja ja ja ja ja) nein = nein := by decide
-
-/-- Ohne den Schlussteil (Emissionsverordnung) ist die Hausabwasser-Ausnahme nicht erfüllt. -/
-theorem ausnahme_hausabwasser_ohne_schlussteil :
-    ausnahmeHausabwasser ja ja ja ja nein = nein := rfl
+/-- Das Verbot entfällt bei der Hausabwasser-Ausnahme mit allen vier Voraussetzungen der Z 1. -/
+theorem ausnahme_hausabwasser : klaerschlammVerboten (ausnahmeHausabwasser ja ja ja ja) nein = nein := by decide
 
 /-- Die Ausnahme für die Fassung vor dem 1. Juli 2016 ist nicht gelesen. -/
 theorem ausnahme1_vor_2016 : ausnahme1Am ⟨2016, 6, 30⟩ ja = none := by decide
@@ -309,7 +307,7 @@ theorem kompost_nahrung_nein : zulaessigLandwirtschaft ja ja ja ja nein = nein :
 /-- Vier Jahre nach einer Kompostverwendung ist eine Nahrungsnutzung am 1. Jänner des Folgejahres nicht zulässig. -/
 theorem nahrung_nach_kompost_nein : vierJahresSperre ⟨2026, 6, 1⟩ ⟨2027, 1, 1⟩ = nein := by decide
 
-/-- Im Jahr des Kompostes ist keine Nahrungsnutzung mit dem Schlussteil zu erwarten. -/
+/-- Fließendes Gewässer mit Begleitgehölz: im Bereich der Kronentraufe auch in 8 m Abstand verboten (§ 4 Z 3 lit. i). -/
 theorem fliessend_gehoelz_traufe : ortsVerbot (.fliessendGehoelz ja 800) = ja := by decide
 
 /-- Ohne Angabe, ob der Boden für Nahrung dient, bleibt es offen. -/

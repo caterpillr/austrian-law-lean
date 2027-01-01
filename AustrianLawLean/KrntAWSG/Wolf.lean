@@ -38,7 +38,7 @@ Hinweis, dass die Anwendung auf Fälle nach dem 15. Mai 2024 noch nicht durch Ge
 * In einem Almschutzgebiet ist die fehlende andere Lösung vermutet, solange ihr Vorhandensein nicht nachgewiesen ist
   (`verstaendigung_vermutung`); außerhalb bleibt die Frage `offen`, wenn niemand sie klärt (`ausserhalb_offen`).
 * Bekanntmachung auf der Homepage nach § 6 Abs 3 hebt die Erlaubnis des § 5 Abs 1 Z 2 auf; ein Aktenvermerk genügt für die
-  Verständigung, der Empfang ist unerheblich (§ 6 Abs 7 Satz 3, `verstaendigung_aktenvermerk`).
+  Verständigung, der Empfang ist unerheblich (§ 6 Abs 7 Satz 3, `verstaendigung_empfang_unerheblich`).
 * Die Vergrämung mit einer Schusswaffe (Warnschuss) ist nur Inhabern einer gültigen Jagdkarte erlaubt; Signale darf jede Person
   setzen (`vergraemung_schuss_ohne_jagdkarte`, `vergraemung_signal`).
 * Das Gesetz gilt nicht vor dem 15. Mai 2024 (`gilt_14_mai_2024`, `gilt_15_mai_2024`).
@@ -71,7 +71,7 @@ Das Gesetz gilt seit dem 15. Mai 2024 (§ 10 Abs 1). Verordnungen nach § 3 muss
 ## Stellen
 
 Die Zuordnung der Absätze steht hier als Text. Keine Stellen-Tags, weil die Gesetzesnummer 20000931 im Gesamtstand nicht als
-einzige Landes-Norm dieser Nummer erfasst ist (siehe Abschnitt „Annahmen“ des Krähen-Moduls zur Zuordnung).
+einzige Landes-Norm dieser Nummer erfasst ist (Gesetzesnummern sind je Land vergeben).
 Modelliert: § 4 Abs 1, 2; § 5 Abs 1, 2; § 6 Abs 2, 3, 7; § 7 Abs 2; § 8 Abs 4; § 10 Abs 1.
 Nicht modelliert: § 1, § 2, § 3, § 4 Abs 3, § 5 Abs 3 bis 5, § 6 Abs 1 (nur Form der Verständigung), § 6 Abs 4, 5, § 7 Abs 1, 3, § 8 Abs 1 bis 3, 5, 6, § 9, § 10 Abs 2, 3.
 
@@ -115,7 +115,8 @@ def keineAndereLoesung (almschutzgebiet : Bool) (vorhanden : Wertung) : Wertung 
   else nicht vorhanden
 
 /-- § 5 Abs 2: Umgebung des Schadensereignisses: das Jagdgebiet des Ereignisses oder ein Jagdgebiet, das zumindest teilweise
-    im Radius von zehn Kilometern liegt. Lesart: „innerhalb“ schließt die Grenze ein. Die Entfernung ist in Metern. -/
+    im Radius von zehn Kilometern liegt. Lesart: „innerhalb“ schließt die Grenze ein. Die Entfernung ist der kürzeste Abstand des
+    Jagdgebiets (nicht des Wolfs) vom Ort des Schadensereignisses in Metern. -/
 def inUmgebung (imEigenenJagdgebiet : Bool) (entfernungM : Nat) : Bool :=
   imEigenenJagdgebiet || decide (entfernungM ≤ 10000)
 
@@ -142,8 +143,9 @@ def verstaendigungZulaessig (wolfVerursacht almschutzgebiet : Bool) (andereLoesu
 def bekanntmachungLiegtVor (veroeffentlicht keinWeitererSchadwolf neueUmstaende : Wertung) : Wertung :=
   und veroeffentlicht (oder keinWeitererSchadwolf neueUmstaende)
 
-/-- § 6 Abs 7 Satz 3: Eine Verständigung gilt mit dem Aktenvermerk als bewirkt; der Empfang ist unerheblich, daher kein Parameter. -/
-def verstaendigt (aktenvermerk : Wertung) : Wertung := aktenvermerk
+/-- § 6 Abs 7 Satz 3: Eine Verständigung gilt mit dem Aktenvermerk als bewirkt, „ungeachtet dessen, ob sie alle
+    Jagdausübungsberechtigten und Jagdschutzorgane erhalten haben“. -/
+def verstaendigt (aktenvermerk : Wertung) (_alleErhalten : Bool) : Wertung := aktenvermerk
 
 /-- § 4 Abs 1: Vergrämungsmittel. Die Signale darf jede Person setzen; Schreckschuss oder Warnschuss mit der Schusswaffe nur
     Inhabern einer gültigen Jagdkarte (§ 36 Abs 1 K-JG). -/
@@ -163,9 +165,6 @@ def vergraemungErlaubt (ortPassend menschenGefaehrdet : Wertung) : Mittel → We
 /-- § 8 Abs 4: Der entnommene Wolf ist binnen 24 Stunden ab der Meldung der Landesregierung zur Verfügung zu halten.
     Die Eingabe ist die Zahl der Stunden seit der Meldung (Lesart: die Grenze ist eingeschlossen). -/
 def vorhaltungRechtzeitig (stundenSeitMeldung : Nat) : Bool := decide (stundenSeitMeldung ≤ 24)
-
-/-- § 10 Abs 1: Gilt das Gesetz? -/
-def gesetzGilt (stichtag : Datum) : Bool := gilt stichtag
 
 /-! ## Sätze -/
 
@@ -214,8 +213,8 @@ theorem vermutung_widerlegt : keineAndereLoesung true ja = nein := rfl
 /-- Außerhalb eines Almschutzgebiets trägt die Behörde die Last: fehlt der Nachweis, bleibt es `offen`. -/
 theorem ausserhalb_offen : keineAndereLoesung false offen = offen := rfl
 
-/-- Ein Aktenvermerk genügt für die Verständigung. -/
-theorem verstaendigung_aktenvermerk : verstaendigt ja = ja := rfl
+/-- Ob alle die Verständigung erhalten haben, ändert nichts (§ 6 Abs 7 Satz 3). -/
+theorem verstaendigung_empfang_unerheblich (a : Wertung) : verstaendigt a true = verstaendigt a false := rfl
 
 /-- Eine Bekanntmachung, die nicht veröffentlicht ist, hebt die Erlaubnis nicht auf, auch wenn ihr Grund feststeht. -/
 theorem unveroeffentlicht_keine_aufhebung : bekanntmachungLiegtVor nein ja nein = nein := rfl

@@ -32,9 +32,11 @@ juristische Personen mit weniger als 250 Arbeitnehmern erst ab 18. Dezember 2023
 
 ## Rechtsprechung
 
-Abgefragt am 1. Jänner 2027 im RIS mit dem Titel des Gesetzes und dem Wort „Hinweisgeber“: Justiz (Rechtssätze und Entscheidungstexte),
-Vwgh und Lvwg (Entscheidungstexte), Vfgh (Entscheidungstexte): keine Treffer. Der Titel „Hinweisgeberschutzgesetz“ in Vwgh, Lvwg und Vfgh
-ergab ebenfalls nichts. Eine Suche nach einzelnen Paragraphen ist damit nicht erfolgt; die Eingrenzung steht als Lücke im Stand.
+Suchwortabfragen im RIS am 1. Jänner 2027 (Justiz, Vwgh, Vfgh, Lvwg; Rechtssätze und Entscheidungstexte). „Hinweisgeber“ ergibt Treffer, darunter
+Justiz Rechtssätze 1 (RS0133423, zur StPO) und Entscheidungstexte 12, Vwgh Entscheidungstexte 7, Vfgh Entscheidungstexte 1, Lvwg 3.
+„Hinweisgeberschutzgesetz“ ergibt Justiz Entscheidungstexte 1 (OLG Graz 7 Ra 39/25x) und Lvwg 1 (LVwG NÖ LVwG-AV-1193/002-2025, Normen: VVG § 4).
+Gesichtet wurden nur Gericht, Zahl, Datum und angeführte Normen, nicht die Volltexte; keiner dieser Treffer führt dort das Gesetz dieses Moduls
+an. Eine Suche nach einzelnen Paragraphen ist nicht erfolgt. Auf keine Entscheidung stützt sich das Modul.
 
 ## Befunde
 
@@ -102,11 +104,12 @@ Dienstbehörde), § 19 (Datenschutz), § 20 (Eigener Wirkungsbereich).
 @nicht-modelliert 20001698/p18/abs2: Beamte, Dienstbehörde
 @nicht-modelliert 20001698/p19: Verarbeitung personenbezogener Daten
 @nicht-modelliert 20001698/p20: Eigener Wirkungsbereich der Gemeinde
+@nicht-modelliert 20001698/p21/abs1: Tatbestände der Verwaltungsübertretung, nur als Eingabe `vollendet`
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 7, 8, 13, 16, 17, 18, 21, 22 Vorarlberger HSchG | `vbg_intern_rueckmeldung`, `vbg_extern_bestaetigung`, `vbg_anspruch_beispiel`
+-- Modultabelle: §§ 1, 3, 4, 7, 8, 12, 13, 16, 17, 18, 21, 22 Vorarlberger HSchG | `vbg_intern_rueckmeldung`, `vbg_extern_bestaetigung`, `vbg_anspruch_beispiel`
 
 namespace AustrianLawLean.VbgHSchG.Hinweisgeber
 
@@ -183,7 +186,7 @@ theorem vbg_pflicht_grenzen :
 structure Meldung where
   /-- Tag des Eingangs. -/
   einlangen : Datum
-  /-- Anonyme Meldungen: die Fristen sagen dafür nichts (`none`). -/
+  /-- Anonyme Meldungen: § 1 Abs 7 lässt das Gesetz für sie nur für den Schutz nach dem 4. Abschnitt gelten; die Fristen der §§ 7, 8 und 13 gelten dann nicht (`none`). -/
   anonym : Bool
   /-- Tag der Bestätigung des Eingangs, falls erfolgt. -/
   bestaetigt : Option Datum
@@ -237,6 +240,14 @@ theorem vbg_intern_bestaetigung :
     (interneBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some .nein ∧
     interneBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ true .nein = none := by decide +kernel
 
+/-- Feiertag: Eingang Mittwoch, 25. Februar 2026. Die drei Monate enden rechnerisch am Pfingstmontag, 25. Mai. Am 25. Mai ist die Rückmeldung
+    rechtzeitig, am 26. Mai bleibt es `offen` (Verschiebung ist Lesart), am 27. Mai ist es zu spät. -/
+theorem vbg_intern_rueckmeldung_feiertag :
+    (interneRueckmeldungEnde ⟨⟨2026, 2, 25⟩, false, none⟩).map (fun e => e.rechtzeitig (⟨2026, 5, 25⟩ : Datum).toTag) = some .ja ∧
+    (interneRueckmeldungEnde ⟨⟨2026, 2, 25⟩, false, none⟩).map (fun e => e.rechtzeitig (⟨2026, 5, 26⟩ : Datum).toTag) = some .offen ∧
+    (interneRueckmeldungEnde ⟨⟨2026, 2, 25⟩, false, none⟩).map (fun e => e.rechtzeitig (⟨2026, 5, 27⟩ : Datum).toTag) = some .nein := by
+  decide +kernel
+
 /-! ## Externe Meldestelle (§ 9, § 12, § 13) -/
 
 /-- § 12 Abs 1 iVm § 7 Abs 7: Ob die externe Stelle den Eingang bestätigen muss, sagt der Text nur über die Formel „unter sinngemäßer Anwendung“. Die Wertung
@@ -278,10 +289,12 @@ theorem vbg_extern_bestaetigung :
 /-- § 3 Abs 1 und § 1 Abs 7: Schutz hat, wer im beruflichen Zusammenhang informiert ist (`beruflich`), zum Zeitpunkt der Meldung hinreichenden Grund
     zur Annahme hat, dass die Informationen wahr sind (`wahrAnzunehmen`), und der Verstoß in den Geltungsbereich fällt (`geltungAnzunehmen`).
     Bei anonymen Meldungen gilt das Gesetz nur, wenn die Identität ohne Zutun bekannt wird: fehlt das, ist es `nein`.
+    `identitaetOhneZutunBekannt` ist nur wahr, wenn die Identität ohne Zutun der Person bekannt wurde. Die Ausnahmen des § 1 Abs 6 prüft die
+    Funktion nicht.
     @key 20001698/p1/abs7
     @key 20001698/p3/abs1 -/
-def schutzberechtigt (beruflich wahrAnzunehmen geltungAnzunehmen : Wertung) (anonym identitaetBekannt : Bool) : Wertung :=
-  if anonym && !identitaetBekannt then .nein
+def schutzberechtigt (beruflich wahrAnzunehmen geltungAnzunehmen : Wertung) (anonym identitaetOhneZutunBekannt : Bool) : Wertung :=
+  if anonym && !identitaetOhneZutunBekannt then .nein
   else Wertung.und beruflich (Wertung.und wahrAnzunehmen geltungAnzunehmen)
 
 /-- Alle drei Voraussetzungen tragen den Schutz; eine fehlende verneint ihn; anonym ohne bekannte Identität gibt es keinen Schutz. -/
@@ -294,13 +307,21 @@ theorem vbg_schutz :
 
 /-! ## Benachteiligung, Vermutung und Schadenersatz (§ 16 bis § 18) -/
 
-/-- § 16 Abs 1: Wer zulässigerweise vom Melderecht Gebrauch gemacht hat, darf durch Organe des Landes, der Gemeinden, der Gemeindeverbände und sonstiger
+/-- § 16 Abs 1: Wer im Geltungsbereich dieses Gesetzes oder gleichartiger Vorschriften in Umsetzung der Richtlinie (EU) 2019/1937 zulässigerweise
+    vom Melderecht oder vom Offenlegungsrecht Gebrauch gemacht hat, darf durch Organe des Landes, der Gemeinden, der Gemeindeverbände und sonstiger
     landesgesetzlich eingerichteter juristischer Personen nicht benachteiligt werden, in Angelegenheiten der Landesgesetzgebung und als Reaktion auf
     die Meldung. `zulaessig` ist die Wertung der Zulässigkeit (§ 3), `organ` ob der Verpflichtete zu diesen Organen gehört, `landesangelegenheit` ob
-    die Sache in der Landesgesetzgebung liegt, `alsReaktion` ob die Maßnahme als Reaktion erfolgt. Alle Voraussetzungen müssen gelten, die Benachteiligung muss also als Reaktion auf die Meldung erfolgen.
+    die Sache in der Landesgesetzgebung liegt, `alsReaktion` ob die Maßnahme als Reaktion erfolgt. Alle Voraussetzungen müssen gelten, die Benachteiligung muss also als Reaktion auf die Meldung oder Offenlegung
+    erfolgen. `nein` heißt nur: nicht nach § 16 untersagt; andere Verbote bleiben unberührt.
     @key 20001698/p16/abs1 -/
 def benachteiligungUntersagt (zulaessig organ landesangelegenheit alsReaktion : Wertung) : Wertung :=
   Wertung.und zulaessig (Wertung.und organ (Wertung.und landesangelegenheit alsReaktion))
+
+/-- Alle vier Voraussetzungen zusammen tragen das Verbot; fehlt eine, ist die Benachteiligung nicht nach § 16 untersagt. -/
+theorem vbg_benachteiligung :
+    benachteiligungUntersagt .ja .ja .ja .ja = .ja ∧ benachteiligungUntersagt .nein .ja .ja .ja = .nein ∧
+    benachteiligungUntersagt .ja .nein .ja .ja = .nein ∧ benachteiligungUntersagt .ja .ja .nein .ja = .nein ∧
+    benachteiligungUntersagt .ja .ja .ja .nein = .nein ∧ benachteiligungUntersagt .ja .ja .ja .offen = .offen := by decide +kernel
 
 /-- § 16 Abs 4: In einem Verfahren, in dem die benachteiligte Person die Benachteiligung als Reaktion auf eine Meldung geltend macht, wird vermutet,
     dass sie eine Repressalie war. Die Person, der die Maßnahme zuzurechnen ist, muss beweisen, dass hinreichende Gründe sie rechtfertigten.
@@ -343,8 +364,7 @@ theorem vbg_vermutung :
 /-! ## Strafen (§ 21) -/
 
 /-- § 21 Abs 1 und 2: Eine Übertretung begeht, wer einen der Tatbestände des Abs 1 erfüllt (`vollendet`); der Versuch ist strafbar (`versucht`).
-    `ja`, wenn der Versuch strafbar ist, auch ohne Vollendung.
-    @key 20001698/p21/abs1
+    `vollendet`: die Tat ist vollendet; `versucht`: ein Versuch liegt vor. Welche Handlung einen Tatbestand erfüllt, ist nicht modelliert.
     @key 20001698/p21/abs2 -/
 def strafbar (vollendet versucht : Wertung) : Wertung :=
   Wertung.oder vollendet versucht

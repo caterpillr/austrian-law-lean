@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.FristendeWerktag
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tiroler Gebäudenummerierung: Nummern, Wohnungsbezeichnung, Beitrag, Strafen
@@ -11,8 +11,9 @@ Gesetz: Tiroler Gesetz über die Bezeichnung von Verkehrsflächen und die Nummer
 RIS, Landesrecht Tirol), Fassung in Kraft am 1. Jänner 2027. Dokumentnummern der hier modellierten Stellen:
 Fassung: § 4 (`LTI40049604`), § 5 (`LTI40049605`), § 9 (`LTI40049606`), seit 17. November 2023. Früher: § 4 `LTI40046980` (31. Dezember 2021 bis
 16. November 2023) und `LTI40043285` (1. Jänner 2020 bis 30. Dezember 2021, ohne Abs 7 und 8); § 9 `LTI40046984` (31. Dezember 2021 bis
-16. November 2023) und `LTI40039733` (1. Mai 2017 bis 30. Dezember 2021, ohne lit b und c). Die Fassung von § 4 Abs 7 und 8 von 2021 bis 2023 ist
-nicht im Wortlaut geprüft; § 9 verweist in der Fassung 2022 darauf.
+16. November 2023) und `LTI40039733` (1. Mai 2017 bis 30. Dezember 2021, ohne lit b und c). In der Fassung 2021 bis 2023 (`LTI40046980`) erfassten § 4 Abs 7 und 8 nur
+Wohnungen, und Abs 8 hatte keinen zweiten Satz; „sonstige Nutzungseinheiten“ und die Aufforderung der Gemeinde (§ 9 Abs 1 lit c, zweiter
+Teil) gibt es erst seit 17. November 2023.
 
 Zitate (wörtlich, gekürzt):
 * **§ 4 Abs 1:** „Nebengebäude, wie Garagen, Gartenhäuser und dergleichen, sowie sonstige Gebäude, deren Bezeichnung auf Grund ihres
@@ -28,16 +29,20 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   Wertung des Aufrufers (`bezeichnungErforderlich`). Die Ausnahme für Nebengebäude ist eine Tatsache (`nebengebaeude`).
 * **§ 4 Abs 3 (Seiten):** Das Modell zählt die Gebäude einer Seite in der Reihenfolge, die die Eingabe `k` angibt (von 1 an).
   Das Zählen nach der Lage und die Plätze (eigene Reihe nach Lage) sind nicht modelliert.
-* **§ 4 Abs 8 (Mitteilungsfrist):** Der Tag der Kenntlichmachung zählt nicht mit; das rechnerische Ende ist der Tag des Folgemonats
-  mit derselben Zahl (Klemmregel aus `Datum.plusMonate`). Der Text sagt nicht, ob eine Frist, die auf einen Samstag, Sonntag oder Feiertag
-  fällt, verschoben wird. Das Modell nimmt die Verschiebung als Parameter (`verschiebung`) und zeigt die Werktagsregel des § 33 Abs 2 AVG
-  als eine Lesart (`mitteilungRechtzeitigWerktag`). Zwischen dem rechnerischen Ende und dem verschobenen Tag ist das Ergebnis `offen`.
+* **§ 4 Abs 8 (Mitteilungsfrist):** Die Pflicht besteht nur, wenn die Gemeinde die Bezeichnung durch Verordnung nach Abs 7 vorgeschrieben
+  hat; die Kenntlichmachung nimmt der Eigentümer vor (Abs 7). Der Tag der Kenntlichmachung zählt nicht mit; das rechnerische Ende ist der Tag
+  des Folgemonats mit derselben Zahl (Klemmregel aus `Datum.plusMonate`). Das Landesgesetz sagt nichts zu freien Tagen. Art 5 EuFrÜb
+  verlängert gesetzliche Fristen des Verwaltungsrechts, vor deren Ablauf eine Handlung vorzunehmen ist, auf den nächsten Werktag
+  (Art 1 Abs 1); ob daneben oder statt dessen § 33 Abs 2 AVG gilt, ist offen. Beide Regeln verschieben; wo sie auseinandergehen
+  (24. Dezember, Karfreitag), ist das Ergebnis `offen` (`Grundlagen.Fristende.rechtzeitigAvgOderArt5`).
 * **§ 9 Abs 1 lit b und c (Stichtag):** Beide Tatbestände gibt es erst seit 31. Dezember 2021 (Fassung `LTI40046984`). Die Pflicht
   nach lit c beruht auf der Kenntlichmachung und der Frist des § 4 Abs 8; ob die Frist versäumt ist, ist eine Eingabe (`versaeumt`).
 * **§ 9 (Fassungen vor 1. Mai 2017):** Nicht gelesen; das Ergebnis ist dort `offen`, nicht `nein`.
 
 ## Nicht modelliert
 
+* § 4 Abs 1 Satz 3 (jeder Gebäudeteil mit selbständigem Eingang erhält eine Nummer).
+* § 9 Abs 1 lit b: ob der in der Verordnung bestimmte Zeitpunkt der Kenntlichmachung verstrichen ist (`strafbar` setzt das voraus).
 * § 4 Abs 2 (Reihenfolge nach der Errichtung) und Abs 4 (anderes System durch Verordnung): Verwaltungsermessen, keine Rechnung.
 * § 4 Abs 5 (Buchstabenzusatz), Abs 6 (Umnummerierung), Abs 7 (Verordnung über die Bezeichnung von Wohnungen): Ermessen oder Verordnungsinhalt.
 * § 5 Abs 1 bis 4 (Anbringung der Nummernschilder, Mitteilung, Duldung): ohne Frist; § 2 Abs 3 gilt sinngemäß.
@@ -53,7 +58,7 @@ Keine Treffer in den RIS-Suchen vom 1. Jänner 2027 (Lvwg, Vwgh; Stichworte Haus
 
 ## Geltungsbeginn
 
-Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027. Die Nummernreihen nach § 4 Abs 3 sind in den Fassungen 2020 und 2024 gleich,
+Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027. Die Nummernreihen nach § 4 Abs 3 sind in den Fassungen 2020 und 2023 gleich,
 die Wohnungsregeln nach § 4 Abs 7 und 8 seit 31. Dezember 2021, die Strafobergrenze von 720 Euro seit 1. Mai 2017.
 
 Keine Rechtsauskunft. Siehe README.
@@ -84,8 +89,10 @@ def seitenNummer : Seite → Nat → Nat
   | .ungerade, k => 2 * k - 1
   | .gerade, k => 2 * k
 
+/-- Bloße Entfaltung der Definition (ausgewiesen). -/
 theorem seitenNummer_ungerade (k : Nat) : seitenNummer .ungerade k = 2 * k - 1 := rfl
 
+/-- Bloße Entfaltung der Definition (ausgewiesen). -/
 theorem seitenNummer_gerade (k : Nat) : seitenNummer .gerade k = 2 * k := rfl
 
 /-- Eine ungerade Nummer ist ungerade (für jeden Platz von 1 an). -/
@@ -123,42 +130,31 @@ def fassungAb2017 : Datum := ⟨2017, 5, 1⟩
     § 4 Abs 8 gibt es seit diesem Tag ebenfalls; vorher wird ihre Frist nicht berechnet. -/
 def wohnungsStichtag : Datum := ⟨2021, 12, 31⟩
 
-/-- Das rechnerische Ende der Mitteilungsfrist des § 4 Abs 8: ein Monat nach der Kenntlichmachung (Tag nicht mitgezählt,
-    Klemmregel aus `Datum.plusMonate`). Das Ende ist ein einzelner Tag, wenn die Verschiebung ihn nicht ändert, sonst ein Ende
-    zwischen zwei Tagen. `verschiebung` ist der Rahmen der Verschiebung auf den nächsten Werktag (ein Parameter). -/
-def mitteilungsEnde (verschiebung : Nat → Nat) (kenntlich : Datum) : Ende :=
-  Ende.aus ((kenntlich.plusMonate 1).toTag) (verschiebung ((kenntlich.plusMonate 1).toTag))
+/-- Das Ende der Mitteilungsfrist des § 4 Abs 8: ein Monat nach der Kenntlichmachung (Tag nicht mitgezählt, Klemmregel aus
+    `Datum.plusMonate`), auf den nächsten Werktag verschoben nach Art 5 EuFrÜb bzw. § 33 Abs 2 AVG. Wo beide auseinandergehen, ist es ein
+    Ende zwischen zwei Tagen. -/
+def mitteilungsEnde (kenntlich : Datum) : Ende :=
+  endeAvgOderArt5 (kenntlich.plusMonate 1)
 
-/-- § 4 Abs 8 Satz 1: Die Mitteilung ist rechtzeitig (`ja`), wenn sie am rechnerischen Tag oder davor kommt; nach dem verschobenen
-    Tag ist sie verspätet (`nein`); dazwischen (Verschiebung strittig) ist das Ergebnis `offen`. Vor 31. Dezember 2021 (keine Pflicht) und
-    für Tage vor 2000 (`Datum.toTag` zählt ab 2000) ist das Ergebnis `offen`. -/
-def mitteilungRechtzeitig (verschiebung : Nat → Nat) (kenntlich mitteilung : Datum) : Wertung :=
+/-- § 4 Abs 8 Satz 1: Die Mitteilung ist rechtzeitig (`ja`), wenn sie bis zum Ende nach beiden Verschiebungsregeln kommt, verspätet
+    (`nein`) danach nach beiden, sonst `offen`. Vor 31. Dezember 2021 (keine Pflicht) und für Tage vor 2000 (`Datum.toTag` zählt ab 2000)
+    ist das Ergebnis `offen`. `kenntlich` ist der Tag, an dem der Eigentümer die Bezeichnung angebracht hat. -/
+def mitteilungRechtzeitig (kenntlich mitteilung : Datum) : Wertung :=
   if Datum.lt kenntlich wohnungsStichtag || Datum.lt mitteilung ⟨2000, 1, 1⟩ then .offen
-  else match mitteilungsEnde verschiebung kenntlich with
-    | .am e => if mitteilung.toTag ≤ e then .ja else .nein
-    | .offen f s =>
-        if mitteilung.toTag ≤ f then .ja
-        else if mitteilung.toTag ≤ s then .offen
-        else .nein
+  else rechtzeitigAvgOderArt5 (kenntlich.plusMonate 1) mitteilung
 
-/-- Die Lesart mit der Werktagsregel des § 33 Abs 2 AVG (eine Lesart: das Landesgesetz sagt nicht, ob und wie es verschiebt). -/
-def mitteilungRechtzeitigWerktag (kenntlich mitteilung : Datum) : Wertung :=
-  mitteilungRechtzeitig werktagAvg kenntlich mitteilung
+/-- Kenntlichmachung am 15. April 2027: der rechnerische Tag ist Samstag, 15. Mai 2027; über Sonntag und Pfingstmontag verschiebt sich das
+    Ende auf Dienstag, 18. Mai. -/
+example : mitteilungRechtzeitig ⟨2027, 4, 15⟩ ⟨2027, 5, 18⟩ = .ja := by decide +kernel
+example : mitteilungRechtzeitig ⟨2027, 4, 15⟩ ⟨2027, 5, 19⟩ = .nein := by decide +kernel
 
-/-- Lesart AVG: Kenntlichmachung am Donnerstag, 15. April 2027; der rechnerische Tag ist Samstag, 15. Mai 2027, und die Verschiebung
-    geht über Sonntag und den Pfingstmontag (17. Mai 2027) auf Dienstag, 18. Mai. -/
-example : mitteilungRechtzeitigWerktag ⟨2027, 4, 15⟩ ⟨2027, 5, 14⟩ = .ja := by decide
+/-- Ende am 24. Dezember 2027: § 33 Abs 2 AVG verschiebt auf den 27., Art 5 EuFrÜb nicht. Dazwischen ist es offen. -/
+example : mitteilungRechtzeitig ⟨2027, 11, 24⟩ ⟨2027, 12, 24⟩ = .ja := by decide +kernel
+example : mitteilungRechtzeitig ⟨2027, 11, 24⟩ ⟨2027, 12, 27⟩ = .offen := by decide +kernel
+example : mitteilungRechtzeitig ⟨2027, 11, 24⟩ ⟨2027, 12, 28⟩ = .nein := by decide +kernel
 
-/-- Am Sonntag, 16. Mai 2027, und am Dienstag, 18. Mai 2027, ist die Mitteilung offen: Pfingstmontag (17. Mai) verschiebt auf den 18. Mai,
-    die Lesart ohne Verschiebung wäre dagegen `nein`. -/
-example : mitteilungRechtzeitigWerktag ⟨2027, 4, 15⟩ ⟨2027, 5, 16⟩ = .offen := by decide
-
-example : mitteilungRechtzeitigWerktag ⟨2027, 4, 15⟩ ⟨2027, 5, 18⟩ = .offen := by decide
-
-/-- Am 19. Mai 2027 ist die Mitteilung in jeder Lesart verspätet. -/
-example : mitteilungRechtzeitigWerktag ⟨2027, 4, 15⟩ ⟨2027, 5, 19⟩ = .nein := by decide
-
-/-- § 5 Abs 5: Der Beitrag für Herstellung und Anbringung eines Nummernschildes ist höchstens kostendeckend (Beträge in Cent). -/
+/-- § 5 Abs 5: Der Beitrag für Herstellung und Anbringung eines Nummernschildes ist höchstens kostendeckend (Beträge in Cent). Ein
+    Beitrag setzt eine Verordnung der Gemeinde voraus (nicht geprüft). -/
 def beitragHoechstens (kostenCent beitragCent : Nat) : Bool :=
   decide (beitragCent ≤ kostenCent)
 
@@ -169,14 +165,16 @@ example : beitragHoechstens 12000 12001 = false := by decide
     lit b: Kenntlichmachung der Wohnung trotz Verordnung nach § 4 Abs 7 unterlassen; lit c: Mitteilung nach § 4 Abs 8 nicht
     rechtzeitig. -/
 inductive Tat where
-  /-- § 9 Abs 1 lit a. -/
+  /-- § 9 Abs 1 lit a: beschädigt, unbefugt entfernt oder verstellt (dass das Entfernen unbefugt war, setzt der Aufrufer voraus; § 3
+      Abs 2 und § 6 Abs 3 geben Befugnisse). -/
   | straßentafelOderNummernschild
   /-- § 9 Abs 1 lit b. -/
   | wohnungNichtKenntlich
   /-- § 9 Abs 1 lit c. -/
   | mitteilungNicht
 
-/-- § 9 Abs 1: Ist der Tatbestand der Tat zum Tatzeitpunkt erfüllt? `verordnung`: die Verordnung nach § 4 Abs 7 ist erlassen (Tatsache).
+/-- § 9 Abs 1: Ist der Tatbestand der Tat zum Tatzeitpunkt erfüllt? `verordnung`: die Verordnung nach § 4 Abs 7 ist erlassen (Tatsache;
+    ohne sie gibt es weder die Pflicht zur Kenntlichmachung noch die zur Mitteilung).
     `versaeumt`: die Mitteilungsfrist des § 4 Abs 8 ist versäumt (Wertung des Aufrufers). Vor 1. Mai 2017 ist das `offen`. -/
 def strafbar (verordnung : Bool) (versaeumt : Wertung) (tatzeit : Datum) (tat : Tat) : Wertung :=
   if !Datum.le fassungAb2017 tatzeit then .offen
@@ -185,7 +183,7 @@ def strafbar (verordnung : Bool) (versaeumt : Wertung) (tatzeit : Datum) (tat : 
     | .wohnungNichtKenntlich =>
         if verordnung && Datum.le wohnungsStichtag tatzeit then .ja else .nein
     | .mitteilungNicht =>
-        if Datum.lt tatzeit wohnungsStichtag then .nein else versaeumt
+        if Datum.lt tatzeit wohnungsStichtag || !verordnung then .nein else versaeumt
 
 /-- § 9 Abs 1: „mit einer Geldstrafe bis zu 720,- Euro“, Obergrenze in Cent (seit 1. Mai 2017 unverändert). -/
 def strafObergrenzeCent : Nat := 72000
@@ -209,7 +207,10 @@ example : strafbar false .nein ⟨2023, 6, 1⟩ .wohnungNichtKenntlich = .nein :
 example : strafbar true .nein ⟨2023, 6, 1⟩ .wohnungNichtKenntlich = .ja := by decide
 
 /-- Lit c nach dem Stichtag: die Versäumnis der Frist ist die Eingabe; ist sie offen, ist es offen. -/
-example : strafbar false .offen ⟨2023, 6, 1⟩ .mitteilungNicht = .offen := by decide
+example : strafbar true .offen ⟨2023, 6, 1⟩ .mitteilungNicht = .offen := by decide
+
+/-- Lit c ohne Verordnung nach § 4 Abs 7: nicht strafbar. -/
+example : strafbar false .ja ⟨2023, 6, 1⟩ .mitteilungNicht = .nein := by decide
 
 /-- Vor 1. Mai 2017 ist nichts gelesen: `offen`, nicht `nein`. -/
 example : strafbar true .nein ⟨2010, 6, 1⟩ .wohnungNichtKenntlich = .offen := by decide

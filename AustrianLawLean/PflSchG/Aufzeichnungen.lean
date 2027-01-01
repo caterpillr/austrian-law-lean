@@ -37,9 +37,13 @@ keinen Rechtssatz zu § 7 Abs 3 Z 2.
 * **Am Jahrestag selbst ist das Ergebnis `.offen`:** ob der Jahrestag noch zur Frist gehört, regelt das Gesetz nicht.
 * **Eine Aufbewahrung über den Jahrestag hinaus steht der Pflicht nicht entgegen (`.ja`).** Das ist nur eine notwendige
   Bedingung: ob die Unterlagen vollständig sind (Z 2 lit a bis c) und ob die Pflicht insgesamt erfüllt ist, sagt das Modell nicht.
+  `.ja` heißt nur, dass § 7 Abs 3 Z 2 nicht entgegensteht. Für die Rückverfolgbarkeits-Aufzeichnungen nach Art 69 Abs 1 bis 3 der
+  Verordnung (EU) 2016/2031 verlangt Art 69 Abs 4 unmittelbar mindestens drei Jahre ab Lieferung bzw. Auslieferung.
 
 ## Nicht modelliert
 
+* Art 69 der Verordnung (EU) 2016/2031 (Rückverfolgbarkeit): Aufbewahrung der dort genannten Aufzeichnungen mindestens drei Jahre
+  (Abs 4; Abweichungen durch Durchführungsrechtsakte nach Abs 5 nicht geprüft).
 * Die Pflichten des § 7 Abs 1 und 2 (Meldung atypischer Schädlingsauftreten) und Abs 3 Z 1 und Z 3 bis Z 7 (Plan, Kontakt,
   Lokalaugenschein, Zugang, Mitteilung von Rechtsformänderungen, Zusammenarbeit).
 * Die Strafbarkeit einer Verletzung (§ 14 Abs 1, siehe `PflSchG.Strafen`).
