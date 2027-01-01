@@ -2047,6 +2047,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
+    "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean
     "UrheberrechtWerkUndUrheber": 7,  # AustrianLawLean/Fragen/UrheberrechtWerkUndUrheber.lean
     "UrheberrechtVerwerten": 7,  # AustrianLawLean/Fragen/UrheberrechtVerwerten.lean
     "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
