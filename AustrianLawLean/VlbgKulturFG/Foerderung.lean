@@ -162,11 +162,11 @@ def beschluss (ja nein : Nat) (stichtag : Datum) : Wertung.Wertung :=
   else if nein < ja then .ja
   else .nein
 
-/-- § 10 Abs 4: Einberufung auf Verlangen von zwei Dritteln der Mitglieder (Lesart: mindestens zwei Drittel). `none` vor dem Stichtag.
+/-- § 10 Abs 4: Einberufung auf Verlangen von zwei Dritteln der Mitglieder (Lesart: mindestens zwei Drittel) unter Angabe des Grundes (`grundAngegeben`). `none` vor dem Stichtag.
     @key p10@LVB40042275/abs4 -/
-def einberufungVerlangt (stichtag : Datum) (verlangt mitglieder : Nat) : Option Bool :=
+def einberufungVerlangt (stichtag : Datum) (grundAngegeben : Bool) (verlangt mitglieder : Nat) : Option Bool :=
   if Datum.lt stichtag gilt_ab_beirat then none
-  else some (decide (2 * mitglieder ≤ 3 * verlangt))
+  else some (grundAngegeben && decide (2 * mitglieder ≤ 3 * verlangt))
 
 /-- § 8 Abs 5 mit § 13 Abs 5: darf ein Mitglied einer Kunstkommission nach `neuePerioden` Funktionsperioden noch einmal bestellt werden?
     `altePerioden`: Funktionsperioden nach dem bisherigen Gesetz. Ohne solche Perioden höchstens zwei Perioden insgesamt; mit mindestens
@@ -222,9 +222,10 @@ example : beschluss 2 2 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : beschluss 2 3 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : beschluss 3 2 ⟨2021, 12, 31⟩ = .offen := by decide +kernel
 
-example : einberufungVerlangt ⟨2026, 12, 30⟩ 6 9 = some true := by decide +kernel
-example : einberufungVerlangt ⟨2026, 12, 30⟩ 5 9 = some false := by decide +kernel
-example : einberufungVerlangt ⟨2021, 12, 31⟩ 9 9 = none := by decide +kernel
+example : einberufungVerlangt ⟨2026, 12, 30⟩ true 6 9 = some true := by decide +kernel
+example : einberufungVerlangt ⟨2026, 12, 30⟩ true 5 9 = some false := by decide +kernel
+example : einberufungVerlangt ⟨2026, 12, 30⟩ false 6 9 = some false := by decide +kernel
+example : einberufungVerlangt ⟨2021, 12, 31⟩ true 9 9 = none := by decide +kernel
 
 example : bestellungZulaessig ⟨2026, 12, 30⟩ 0 0 = some true := by decide +kernel
 example : bestellungZulaessig ⟨2026, 12, 30⟩ 0 1 = some true := by decide +kernel

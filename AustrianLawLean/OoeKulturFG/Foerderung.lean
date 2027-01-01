@@ -72,12 +72,12 @@ Vor dem Stichtag gibt die Funktion `none` bzw. `offen`.
 
 * Die Kunst am Bau ist bei Landesvorhaben ein Mindestbetrag von 1,5 % der Bausumme im gewählten Zeitraum von fünf Jahren
   (`kunstAnteilErreicht`; Beispiel 2 Mio Euro Bausumme: 30.000 Euro).
-  Darunter erfüllt das Vorhaben die Vorschrift nicht; eine Folge nennt das Gesetz nicht.
+  Die Summe zählt, nicht ein einzelnes Vorhaben; unterschreitet die Summe den Satz, nennt das Gesetz keine Folge.
 * Der Architektenwettbewerb ist über 5,5 Millionen Euro Pflicht, aber nicht bei reinen nicht öffentlichen Zweckbauten; die
   Landesregierung kann im besonders begründeten Einzelfall absehen (`wettbewerbPflicht`; genau 5,5 Millionen Euro sind nicht „über“).
 * Für Gemeinden greift § 4a nur, wenn Landesbeiträge und Bedarfszuweisungen mehr als die Hälfte der Bausumme ausmachen; genau die
   Hälfte reicht nicht (`abs4Anwendbar`).
-* Ein Mitglied des Landeskulturbeirates wird höchstens zweimal bestellt: die Erstbestellung und eine Wiederbestellung (`wiederbestellungZulaessig`).
+* Ein Mitglied des Landeskulturbeirates wird höchstens zweimal bestellt: die Erstbestellung und eine Wiederbestellung, ohne Rücksicht auf Pausen (Lesart; `wiederbestellungZulaessig`).
 * Eine Ablehnung einer Geldförderung nach § 4 Z 11 ist nach dem Gesetz nicht anfechtbar (`ablehnungImGesetzAnfechtbar`); ob die
   Verfassung dennoch einen Rechtsbehelf gibt, ist nicht geprüft.
 -/
@@ -153,7 +153,7 @@ def kunstAnteilErreicht (aufwendungenCent : Nat) (bausummenCent : List Nat) (sti
 
 /-- § 9 Abs 2: Wiederbestellung nur einmal für die unmittelbar folgende Funktionsperiode. `perioden` ist die Zahl der bisherigen
     Funktionsperioden eines Mitglieds (Erstbestellung zählt als eine). Eine weitere Bestellung ist zulässig, solange weniger als zwei
-    Perioden hinter dem Mitglied liegen. `none` vor dem Stichtag 2011-08-05.
+    Perioden hinter dem Mitglied liegen. Lesart: `perioden` zählt alle Perioden, auch wenn Pausen dazwischen liegen; „unmittelbar folgende“ ist dazu nicht eindeutig. `none` vor dem Stichtag 2011-08-05.
     @key p9/abs2
     @nicht-modelliert p9/abs1: Ausschreibung und Einladung: Verfahren
     @nicht-modelliert p9/abs3: Zustimmung und Kundmachung der Bestellung: Verfahren

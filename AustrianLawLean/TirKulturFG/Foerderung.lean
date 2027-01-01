@@ -125,11 +125,11 @@ def beschluss (ja anwesend : Nat) (goAbweichend : Bool) (stichtag : Datum) : Opt
   else if 2 * ja > anwesend then some .ja
   else some .nein
 
-/-- § 12 Abs 5: Umlaufbeschluss. Wer nicht binnen der Frist abstimmt, zählt als Ablehnung. `ja` von `empfaenger` angeschriebenen
+/-- § 12 Abs 5: Umlaufbeschluss; `dringend`: der Umlauf ist nur in dringenden Fällen zulässig (Satz 1), sonst `false` (Folge der Unzulässigkeit nennt das Gesetz nicht). Wer nicht binnen der Frist abstimmt, zählt als Ablehnung. `ja` von `empfaenger` angeschriebenen
     Mitgliedern (ohne Vorsitz): Beschluss, wenn mehr als die Hälfte mit Ja stimmt.
     @key p12/abs5 -/
-def umlaufBeschlossenFestgestellt (ja empfaenger : Nat) : Bool :=
-  decide (ja ≤ empfaenger) && decide (empfaenger < 2 * ja)
+def umlaufBeschlossenFestgestellt (dringend : Bool) (ja empfaenger : Nat) : Bool :=
+  dringend && decide (ja ≤ empfaenger) && decide (empfaenger < 2 * ja)
 
 /-- Angaben zu einer Immunitätszusage nach § 14b (Fassung seit 2025-09-01). Jede Tatsache ist eine Eingabe; die Wertungen haben
     die Voreinstellung `offen` nicht, sondern werden beim Aufruf gesetzt. -/
@@ -235,10 +235,10 @@ example : beschluss 4 6 true ⟨2026, 12, 30⟩ = some .offen := by decide +kern
 example : beschluss 7 6 false ⟨2026, 12, 30⟩ = none := by decide +kernel
 example : beschluss 4 6 false ⟨2023, 12, 31⟩ = some .offen := by decide +kernel
 
-example : umlaufBeschlossenFestgestellt 6 10 = true := by decide +kernel
-example : umlaufBeschlossenFestgestellt 5 10 = false := by decide +kernel
-example : umlaufBeschlossenFestgestellt 4 9 = false := by decide +kernel
-example : umlaufBeschlossenFestgestellt 5 9 = true := by decide +kernel
+example : umlaufBeschlossenFestgestellt true 6 10 = true := by decide +kernel
+example : umlaufBeschlossenFestgestellt true 5 10 = false := by decide +kernel
+example : umlaufBeschlossenFestgestellt true 4 9 = false := by decide +kernel
+example : umlaufBeschlossenFestgestellt true 5 9 = true := by decide +kernel
 
 /-- **Satz (Vor dem Stichtag der Immunitätszusage gilt nichts):** Liegt der Tag der Zusage vor dem Stichtag 2025-09-01, ist die
     Befugnis `offen`, gleich welche Eingaben sonst gelten. -/
