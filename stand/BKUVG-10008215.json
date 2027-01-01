@@ -1699,6 +1699,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean",
         "AustrianLawLean/BKUVG/Sonderrecht.lean"
       ]
     },
@@ -1712,7 +1713,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/BKUVG/KvMutterschaft.lean"
+        "AustrianLawLean/BKUVG/KvMutterschaft.lean",
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
       ]
     },
     {
@@ -1725,7 +1727,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/BKUVG/KvBehandlung.lean"
+        "AustrianLawLean/BKUVG/KvBehandlung.lean",
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
       ]
     },
     {
@@ -1738,6 +1741,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean",
         "AustrianLawLean/BKUVG/Sonderrecht.lean"
       ]
     },
@@ -1751,7 +1755,2079 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean",
         "AustrianLawLean/BKUVG/Sonderrecht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR12095668",
+      "hash": "sha256:d75beba4b544fed5563c726e30e811f1b7aaa69ef123591b2fbf803188c37e64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR12095675",
+      "hash": "sha256:e0fcca68d5b4ffba97017872beab540197e207beeb3730fd2bf4875ad818df57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean",
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR12116113",
+      "hash": "sha256:82eff3b57bf6c2c1cf6bb1f94a1ea0abf982cb49db42958ae607463c86a54f5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean",
+        "AustrianLawLean/BKUVG/UebergangRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR12116123",
+      "hash": "sha256:216d5a89aa622c6e8d52f19dbab88f407f70e516708f867a6d56b032d43b5a7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40146684",
+      "hash": "sha256:dffaafec7f2f3cabeaa04325276ae6db21ea8f8ff59902a41219618aa22b41dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40146685",
+      "hash": "sha256:52c829d294d5290ab91538769b12d255d8d96689e65225bd643502aa725b21ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161175",
+      "hash": "sha256:c2db56cf144cacd2f8f1aaa93b137d32c4bd616e7c921f1634fffa698755ece5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161177",
+      "hash": "sha256:b11eb7591bccac96b483c17849b192fa1ae5e0b61a005395975bcf87308c9ef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161180",
+      "hash": "sha256:d2edce44b88867af10ebc489b8de9294c517cf720f791868284cbf2d6630b1fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161182",
+      "hash": "sha256:df5aee6e55cbae09a73ec6b76f93449377f55da9e14c9e357c09f0cdaf51476e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161185",
+      "hash": "sha256:12b3099f8be563176ace8328f6ff6afa80561f01041ecd267c3ef595f87b2222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161189",
+      "hash": "sha256:8d6204b94e8884b95191b61ef157f793d632e1620316ebd39cf2e32f3ef7c488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/NachtraeglicheAnerkennung.lean",
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR12095662",
+      "hash": "sha256:e6ee88318147eff935734e5480d4d455c2c7dc631f970d7a71422cd0735811a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR12095663",
+      "hash": "sha256:25f2c022e0a8b88a936071e2f8446d1b5ff76fe1a9d0197ea2d68933b017d6c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR12095664",
+      "hash": "sha256:13662b60c8a07c20b96f082af94ef57d4a6ed940a02eb011dcda473a6df982ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR12095665",
+      "hash": "sha256:619cfef6000c87a36fc58900183f2bbbcaf52893acfe25aefa43e2f4bd7f64c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR12095666",
+      "hash": "sha256:a6649ba9fbad6d38581c22000021c75d74e34c8557b5843982a009ae31fa1a4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR12095667",
+      "hash": "sha256:5505778894200e47517667efb5e75d048cf3f8aed3783b70e50387b802f6b431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR12095669",
+      "hash": "sha256:508967069970f26abc92d64ab808faae4b120a126be47c976337278df06fbef7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR12095670",
+      "hash": "sha256:bdd2eae30355c515127e2778a07e83d147b6614330c3ca4378be863ddcb41914",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR12095671",
+      "hash": "sha256:b21d78e1b4b4f11f9c84214913c14a34c0661f7a5d1429eafc67e152e76a8d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR12095672",
+      "hash": "sha256:5d9f491b65913aee9852eaf40bd6b2fb05b111b28b4292a82ae201e4ac337e1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "170a",
+      "dokumentnummer": "NOR12095673",
+      "hash": "sha256:22966885213c691cf993ebd0b98f071468d4e2ee6c6c0582d17747c08ec53f68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40023308",
+      "hash": "sha256:c681b230330cda0ec4d5e6df2f5fa1ec2967b617cbe5d8b927233ce5bf21f2c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "171a",
+      "dokumentnummer": "NOR40151917",
+      "hash": "sha256:fe7b89ac436ab9aeb2eb7a816f972066d9772aeabba5c3401daf1ac241c52157",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAlt.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR12116114",
+      "hash": "sha256:2dd4213bde0374c419c2cf8792098ac4c8b99c269865aecde04375482f9bfaf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40027234",
+      "hash": "sha256:6c5e468870841b884b520c76376af5dd39e9ba9f68dbb7627cbbe59911997176",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40088228",
+      "hash": "sha256:1f2f85481636d3e184535575ada09fef7c7aaa2b6773405e591fc37ec658e661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR40110478",
+      "hash": "sha256:0a8d90a47ce9a828363daf14dcd1ff6c958fecae406b70089a9750ad6322436f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161184",
+      "hash": "sha256:e7387d7f0929b5ac617fb0a2ee4d0e3675bc3b50256383e935450f6acb434c21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean",
+        "AustrianLawLean/BKUVG/UebergangRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161186",
+      "hash": "sha256:328127cb03446f20449c0e39044cdc2130f9c3cdb73fbec66bbdf1c0978ef877",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161191",
+      "hash": "sha256:248a4b90b9f8333e848ff0951bea8ce2201be8882cc4b878f21273b27ebc3ae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161195",
+      "hash": "sha256:984892bcc6339d0a61eabf536ed9d06e5d6849859c694c16d171d8a95b6510eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangAngehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40043433",
+      "hash": "sha256:999cce3b8c4c041cbeb105ec47dbcdeed8c95b859172cb52e38acb14504ef0c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR12116121",
+      "hash": "sha256:de439a5ce56780f83817d88684de0e5455a33439261707590f01430d78af32c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40034095",
+      "hash": "sha256:a9eb4a651d13bef0db92f5c9dc106c9a4eea84280f8f5563039e6bd741e452ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UebergangRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "168a",
+      "dokumentnummer": "NOR40211642",
+      "hash": "sha256:cb1d6d4ad18cc0b27d5727014458b4f4c5ed32f46e60aed7158e0492c0aeac67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "168b",
+      "dokumentnummer": "NOR40211643",
+      "hash": "sha256:470463ff55d24a529236b960e6939f88a807ab1d2f6845596d49e59228afb8f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "168c",
+      "dokumentnummer": "NOR40261484",
+      "hash": "sha256:38fe759aa6869fbe1b4826c5bbd462b4275a1536e27bed526307d8e6d05dc329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "168d",
+      "dokumentnummer": "NOR40211645",
+      "hash": "sha256:132cb9737fb9d297ea207015a48e839b9733508a0175eb5de91fbca03a1fa5d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR12116115",
+      "hash": "sha256:fc8c29cb8c65708c4a49627c78cb7ecb66416d2fd1913c85cc555b8525334deb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR12116117",
+      "hash": "sha256:7711d23840cb22523090900c1507c3f26d870dccab0d1d7a1eb508fd30c561ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR12116118",
+      "hash": "sha256:482029216d3b6ff54e3f2fea62bd5b89a5021a4ff6cf30d2e1f3f323c1994b9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR12116119",
+      "hash": "sha256:4e011c6c64dfd5828f466d8523238ee6413983b0fdae4478683ff7eb38c7eafc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR12116120",
+      "hash": "sha256:627f6bbb9584b93635b0c30f00787cd2f0999d8e98ce78b2fa28cd61e81fe299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR12116124",
+      "hash": "sha256:9f231cc34995f4794947f84a96d9880d7164df59c1af2cc93927cc639e02b393",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40016217",
+      "hash": "sha256:832974edbebf7e0dbe29655787e55c3548cf626377fd69cec9c867e89ff35be2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR12116126",
+      "hash": "sha256:5c22672241a4c9fe3b80f43d84bcff982edffdf7305e798f8f74fecfcc7c86d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR12116127",
+      "hash": "sha256:5c4d61ffefc8225840c6bbbb43e034da3782e6b8c59b1b69aa8321e52e7cbeaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR12116129",
+      "hash": "sha256:61fb4a1abb854ccc1c5211f0702ec4b4935d13ce12121ff4b399452718bab060",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR12116099",
+      "hash": "sha256:549a3a8c39ccc9ec9e0fe9563afc9f17964dfb88571c7586d02fc7a61a3226f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR12117813",
+      "hash": "sha256:d8a9726528c697899660b85a5eb0ff71dc78e143cb1e78bf40a2d5a27031a76b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40023309",
+      "hash": "sha256:490536a7999da426ef8fb0f223865276e8c19190ae857ee76e4bf125c6c2c86c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40027235",
+      "hash": "sha256:28bfd90e599d49e5dbd108b89fb22f289c4dc7f178c449c66e4099cd11f89824",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40062254",
+      "hash": "sha256:cbba3a46afde2de09118d0810b453c9a556b00080c8ab7ae59a21017817b2b53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40016207",
+      "hash": "sha256:c526bbf6afc68074c9a91266a9e32aad3c14485bca110ef35c6214e5fce4d8b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40017986",
+      "hash": "sha256:a5158ea1504f7c2b99603957396ab442d49591f1f21122f546efb1adeb541bf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40016208",
+      "hash": "sha256:6a92e8ac763b0e972b17caebaadfe3fe6f1f39b132b00c16eff3e262ec35c2ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40062268",
+      "hash": "sha256:62f2c4af217183410469a43f50c993afafd373f48a3899501ab18082deeb4e82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "198a",
+      "dokumentnummer": "NOR40021539",
+      "hash": "sha256:f9185e6d0e8d169ab7734549b0d9b97c784db6a155ec0faad0bfb32bff8d5f8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40021345",
+      "hash": "sha256:ae9e0b18827f5e7d3f80abceb1fa8eb20a53f773da38e23beb78b42ec3df85de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40027237",
+      "hash": "sha256:9b1bdbfebed21a63c69b60471ac9ddd48b6cab642407542151b03bd076415fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40023310",
+      "hash": "sha256:f05b1c30602b8b1abb49296f2e1f8a411866b81a1163e598faa276549f8d5e88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40062257",
+      "hash": "sha256:b49bc9021daafeaa1d3f8f4cd468d62d8d06334f3917f09adef3e6f82134d1fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40034096",
+      "hash": "sha256:1315457eabba76e5b0d83f472f6a5425c1de2206d44f38a7e278875c2e57ff55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "206",
+      "dokumentnummer": "NOR40037338",
+      "hash": "sha256:2ffcb90f5e98f1f49c8c9ee9f0f2f30abce0efc0aba9597c49491cdb5594011b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "206a",
+      "dokumentnummer": "NOR40050225",
+      "hash": "sha256:fa5435485eccfcaa21eb61fabadc39c20f157c022b6d6737884624d5028359a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40043435",
+      "hash": "sha256:0f42a1dc9a0d452d367baa21f15f31fea6decb69f6af981e33422d672746e422",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR40050226",
+      "hash": "sha256:07166f48f8634732b104391fa74acf29f690445c60d5421d81784e4abf75a3c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR40050227",
+      "hash": "sha256:9e097cd62fc56cc1139e97aa8771977e385be77554ef7119d1331acc2ba731b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40062258",
+      "hash": "sha256:1894b6a26f2e95fcb90ddf9d6c97f4a4df86f79f6edc359ee7d3c82761698efa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40094925",
+      "hash": "sha256:05647551da1636976bad0440a143c9e9d09ce4c810e67f5aaa8438f3051dedd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40094926",
+      "hash": "sha256:2c1995add5719c4e44d06bdfd1bde50010094b4ed23c6a8e6bddbc3ffa9ccc1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40066237",
+      "hash": "sha256:a69964335ee66a6a2b53b9b0a08e76ee8854fded55f59be64995734b43cfc4b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "214",
+      "dokumentnummer": "NOR40071330",
+      "hash": "sha256:e400ee8148020f28aae473dbf163bba2427d6a6e16d970f97df2ca2c7cb86c2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR40080842",
+      "hash": "sha256:c17a1f06784e650eec7e0f64df34b36c379ca7255b5c939a9196252328093d3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR40088227",
+      "hash": "sha256:f7672a7f6022b13b0580bb1e5ba8f0fbbdfa255334ddc69f005fe90cb1bc14ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "NOR40150984",
+      "hash": "sha256:57b428adcdea46483d6a3ceca4ded22ff0c400819d4a4351bb51cc1019c33589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "219",
+      "dokumentnummer": "NOR40102085",
+      "hash": "sha256:537e8dd2765f84a2f0b91d6d70494e928bff44863b1b791116e4ee7ad590dc6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR40110468",
+      "hash": "sha256:910882eacfaa064019e3f5e8fff2ab1857ebda177ae4afc3f153618c4de2e63c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40106827",
+      "hash": "sha256:22a0f35538785bb776d59d8169547bfac6af5b96f5a51c39e7e2463c6346fc9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40114680",
+      "hash": "sha256:23881bba58f8064e694cf71600108175362044c19e31dea78945fea2ec546e8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "223",
+      "dokumentnummer": "NOR40114686",
+      "hash": "sha256:5e223bb36649cfc993178e2e7064399793606f73c0dc8d50f6b7c2b97c08ab2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40123310",
+      "hash": "sha256:8977a6dc51668b4f17943fca442754ed5afeed45778c25d82a415199158defb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40120579",
+      "hash": "sha256:b3dddd8179a2e1b1998501f8e08dc3ba0d3e52e65657e88300e70ba93e52ebee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40123313",
+      "hash": "sha256:5fd0105cb7344eae8dc305fe92082d4a51fdf0d6ebcdbd178deeba90a3a6eae6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40125168",
+      "hash": "sha256:cfdf5d234d309cdb6303cb10925f9d21358e63ccad39a1c2312530e8f7b26662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40134488",
+      "hash": "sha256:0172709c74ee0afe8195097e11765be7045fc81167ae3ac4f622b5a252b7252d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40161889",
+      "hash": "sha256:d87bc9a41ebe71813d6b458008b0a5bf302fe0d35e33fc96684d8f03cb3725b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40146689",
+      "hash": "sha256:1d955eb740c9352b44ed74e57971d1685ec10849f1d537ec34712a7fabc16028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "233",
+      "dokumentnummer": "NOR40151918",
+      "hash": "sha256:fd2e1fbaa6c9e2c35e1c35cfc9b5cb15b9ff2c6548bafa75b709a05701e6afbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "234",
+      "dokumentnummer": "NOR40153354",
+      "hash": "sha256:bdbd6efbb9b7456f3a366664a84318f60622498495b50777f3b19ceda1df0e9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR40150985",
+      "hash": "sha256:315d093dae88dc021ead580e820248a62bcdaf0a58f6db8ab9517ef6b73190d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "236",
+      "dokumentnummer": "NOR40151017",
+      "hash": "sha256:e98922a6f5c57a451e21f5847076773ca04c01eb969c3e13a2bdc1e71390c2a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "237",
+      "dokumentnummer": "NOR40154148",
+      "hash": "sha256:3888d61b96acbfe098ccf95e1a57f933c85395fcd4409b71e58be90e8995d037",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR40167916",
+      "hash": "sha256:f44626f99f3df230dad0ed370385e8449f7c74419cff56972d607187533aaf26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR40161896",
+      "hash": "sha256:5ba6905f985b89b858d864421ac25c82633ac71aee5daf4ac67c4b280be3be3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR40167917",
+      "hash": "sha256:f3b30d19c0f3c81a6da9ada4d5193301fa20f62a6805b33c61aff5bf5dc2b931",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR40178559",
+      "hash": "sha256:a86073eb7c074a61eaf00644e83849a2e28629df24b7309672616f134f6916e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "242",
+      "dokumentnummer": "NOR40174446",
+      "hash": "sha256:a01048eb574056a49977a64fe23182a5a0c5b76f2f00f191a4c4f39cb505a243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40174447",
+      "hash": "sha256:1f5e56b2f1c56dfd18f0b0528fd6bda3e560ae4f4d47c513d3f3a35ef8d1bd12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40176681",
+      "hash": "sha256:bb4d301019a675959e460d8dd7c3e7131966c74e3d78e86c2aeebdd46e7b88bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40178560",
+      "hash": "sha256:f3e33a18700c44660972a7b86c526bb06eb34af372b6e2fae7dee714500e1019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR40178561",
+      "hash": "sha256:7b2d456a28d648949230f4f322d19cdee7baeb4cc2e244c57b02c62b259b30e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR40182404",
+      "hash": "sha256:953c3670008faac7c4c5210acb36d65ff969f7011053955d6f2dd49c706aa4b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40190430",
+      "hash": "sha256:c08deec9901bb9c239cb8aef740955708f3f8f667c2413aabf86c26ba0026849",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40190432",
+      "hash": "sha256:e735d8b824f74918755ab42cf5472d2cf5856c49b07c84cd3eab1ee6e0b9b33a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40196080",
+      "hash": "sha256:db15c670507210c70edad11dac92c422a50401990d815be5fdeac60af018cf02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40196081",
+      "hash": "sha256:a7cf3806769fa28ca92883199bd8fe0a69a19459951302a2c6c3b24ddd214b39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40206263",
+      "hash": "sha256:04f27a64cc65ed5aab699bb9d61f754bc4239158074914c9b749c9d90509b243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR40206257",
+      "hash": "sha256:cd7e6310a2cf82e3637bde5d616767783975dc90351d5b00709024b7f6fb46f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40206264",
+      "hash": "sha256:98882f4bb433c23288f766a9de3e3aabd24fe456103f9091edf9b9487e3c6f73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "255",
+      "dokumentnummer": "NOR40276459",
+      "hash": "sha256:73c1483f934589c7f102f8be668bc086e7113ed0aaa84ab5c178603ea6538319",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR40211649",
+      "hash": "sha256:866f302486da9b4b2009ede6e64d0d58c8f6078acf4206a58a92892d7df796f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40233135",
+      "hash": "sha256:78f1b445ceefd7a47ed5f54a572c94cd8f6176cc6410c54cd62ee9cfc0f690c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40223612",
+      "hash": "sha256:3865ea173f71b0fb93e35a4f343630e773ae5b13b5a55c5ecdf672424bfa1334",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40226700",
+      "hash": "sha256:44fcfaf54678b885e3e12f7835b3f1702d0fd679e047c2c350266686e0b2e207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "263",
+      "dokumentnummer": "NOR40269491",
+      "hash": "sha256:676e4a563751ff6efc0265bbeeef9faa059954b561b6856499065d0ed4688306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40230088",
+      "hash": "sha256:fd78d7e7e4a8ffbaa88ca8290c69363b15fa6958faac02d933c237d4611fa1a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR40241559",
+      "hash": "sha256:31119c74f6015e22b295207aacf33ae2626999e36d02a3030ca0c0e270494cca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40232065",
+      "hash": "sha256:0cd6c2163e80d55217359540bda1096b4ab44742f6aef1c10a793f25ede01752",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "267",
+      "dokumentnummer": "NOR40233137",
+      "hash": "sha256:d7eec42c8057c22eda324aad6abd5b676a8555886771ff5e3ae88e6a261f9d4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "268",
+      "dokumentnummer": "NOR40233453",
+      "hash": "sha256:0b3aa89996f02279edfa7352fda14186d92e112840800777dab6d39afa89200e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "269",
+      "dokumentnummer": "NOR40234369",
+      "hash": "sha256:590298a2f5989a15252847111dbb37d5959ae4d1660059b334138cf125ee6e05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "270",
+      "dokumentnummer": "NOR40235440",
+      "hash": "sha256:67e12bb049408e5b3cc6014c51379386df64e2b1f905878f73ca04b80966b953",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR40238069",
+      "hash": "sha256:24fe6d78fb88146a5ac9683194eee60bdf29c7cbf1c5021f329092e9da4d9507",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "272",
+      "dokumentnummer": "NOR40239426",
+      "hash": "sha256:2fd512679e55d780bfc96d5a455f360929257e885daa8d8869d6efdb11ee6c51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "274",
+      "dokumentnummer": "NOR40242803",
+      "hash": "sha256:a4e0b13f8070f543a9322af80969fa9e080911207c903a221a7f3fcad4a663bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR40242811",
+      "hash": "sha256:78031de55def74d66c71a674d0e0fa96c3ceffd190e10dc2e78d0c4af53a2804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR40243383",
+      "hash": "sha256:31951029c57e16e179ba5dc853a3c2a8bf52744d836dad2adeae33ffa20727c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40249286",
+      "hash": "sha256:50054830009ef1294f533da5dae621f84254c568b67220540b9446f4cfe746bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40249287",
+      "hash": "sha256:602148a682e73232364671006fd3b89f0caa7453cfdd16ef43379d14bde576d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40249288",
+      "hash": "sha256:5bbd8ba287f4b06524b72d574d1fc98b409f9fcc45ae0734d42f4e1f4f9abcf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40247785",
+      "hash": "sha256:a54ce0258e882fbd506b35253a4889b48272a9eb230af2cd395d61c67f2a4669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40269489",
+      "hash": "sha256:6257c76dcbe1e53e72426554c05db09c1575597bfa95e4329d6ce8cc2bd6b4d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40257495",
+      "hash": "sha256:883db92a08edea65eeb22593b3d71ce619132a6baa28aae762e47e4f5dedd38d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "286",
+      "dokumentnummer": "NOR40260649",
+      "hash": "sha256:2cc98e9916a5243c0e5d0d120c26756f1457f74bf593191425922c0263b72682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "287",
+      "dokumentnummer": "NOR40261485",
+      "hash": "sha256:fdbde59600371feb4ff52a8899ca98319d3c41253f399e0ecadd2743fb4bb85d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "288",
+      "dokumentnummer": "NOR40262639",
+      "hash": "sha256:3525a114c74faa158bc7bf3e47076f8402aa22858e1bba028c5747475f34026d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "290",
+      "dokumentnummer": "NOR40264458",
+      "hash": "sha256:1ae3d9258a91ca893118e75c6506d804356a8169f8f64c846cfdc9a1f9142bbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "291",
+      "dokumentnummer": "NOR40264460",
+      "hash": "sha256:e3203bff5384d6d3bdaee46dac488307d8dab150213efa26e181b7797f0f3c25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR40271036",
+      "hash": "sha256:aec0f3152cc80aea941b26afd6b1e4da00b68f2965af21b103a40a62300ea24c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "295",
+      "dokumentnummer": "NOR40275102",
+      "hash": "sha256:a3a900ee0fcffa422865fcbc7f74f01f30e7a4deebc2caa1f3f75ad1ff69fb47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "296",
+      "dokumentnummer": "NOR40276460",
+      "hash": "sha256:c34e695f951f7f32645d0dbc2916f85f764da0c43ac34bec56ed93708c10a750",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "297",
+      "dokumentnummer": "NOR40276461",
+      "hash": "sha256:ae03736ba4e93c3439707c1a843d7d3ee8a0a4ecb20fc77c5d79d0b4bbafdf71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161169",
+      "hash": "sha256:72726d8ca7c318c3dfa4dca97ed6557b9a99136c580d9d25bfef8540d43dfc71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161171",
+      "hash": "sha256:675307f99712670e1b22d726131829e81f48126eb7aa7a3578b79a765c090e00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161172",
+      "hash": "sha256:c75621a7bf3fef17a1fb41ba6161afd48fd775b49b51ee5a40161f66e8c7a316",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161174",
+      "hash": "sha256:1c6a6677d283d854357a772faeb9370c1f7cfe25a9ffc7a818de5c3ea2b9f7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161187",
+      "hash": "sha256:03f70563953b291397ecb11802075253ad3b3f793f5f662c19c810f14854044a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161178",
+      "hash": "sha256:ede767574b666752f60139b15a22b067bcfe506868740984fbdaaa747a68da31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161181",
+      "hash": "sha256:662b7d9351330a5ec1a00eaca62fecfa05e36ca1173f5e9537d7e4f62ddf4073",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161183",
+      "hash": "sha256:8c6ef682eb8f12f803b22f66262e0cc15443b28ce732c022f0f8813c42c39f87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161190",
+      "hash": "sha256:47b5e4705c5d8fad7eff8a1de6da29ecff94115b1bca551b60c8d70165dee7c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161188",
+      "hash": "sha256:163a11ad7a71f746cff13ef794ffa826caaa9c885c046cbf1ed9225c0f6c8dd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12161167",
+      "hash": "sha256:63dbc4a5257d17ae614ecd06ef499b5e4a0b4a543574fda7d3d923b7b1cd0ee3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR12161193",
+      "hash": "sha256:3276e347e9817c1d4e5678a50349ae48a843ffad86b7073732c32d3548491451",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "34",
+      "dokumentnummer": "NOR12161196",
+      "hash": "sha256:f3bf6f4edadc705595470a75973e7326b4cddd960adb6c7160af1597a0328a70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40114681",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schlussbestimmungen.lean"
       ]
     }
   ],
