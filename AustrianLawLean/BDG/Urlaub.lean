@@ -5,6 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: Gesetzesnummer `10008470`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979).
 Personenkreis: Beamtinnen und Beamte des Bundes (nicht Vertragsbedienstete, Landes- und Gemeindebeamte, Richterinnen und Richter).
+Abweichend geregelt und nicht hier gerechnet: Urlaub an Universitäten und Pädagogischen Hochschulen (§§ 167, 172c, 198, 200l; siehe
+`BDG.UniversitaetsLehrer` und `BDG.Hochschullehrpersonen`).
 § 64 (`NOR40030922`), § 65 (`NOR40145314`), § 66 (`NOR40265551`). Alle drei lauten zum 1. Jänner 2029 gleich;
 eine kundgemachte künftige Fassung gibt es nicht. Die Gehaltsfolgen (Urlaubsersatzleistung, GehG 1956) werden nicht
 modelliert (AP 133).

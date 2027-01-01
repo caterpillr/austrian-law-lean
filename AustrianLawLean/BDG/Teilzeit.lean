@@ -12,6 +12,7 @@ Die Voraussetzungen der Pflegeteilzeit stehen in § 75c BDG (anderes Paket, hier
 
 Geltung: Text, wie er am 1. Jänner 2027 gilt (§ 50c und § 50g seit 1. Jänner 2026). Personenkreis: Beamtinnen und Beamte des Bundes;
 für Vertragsbedienstete, Landes- und Gemeindebeamte und Richterinnen und Richter gilt diese Regel nicht.
+Ausnahme von § 50c Abs 3 für den Exekutivdienst mit Nebenbeschäftigung (§ 145e): `BDG.ExekutivMilitaer`, nicht hier gerechnet.
 
 Zitate:
 * **§ 50a Abs 2 BDG:** „Das Ausmaß der Herabsetzung ist so festzulegen, daß die verbleibende regelmäßige Wochendienstzeit ein
