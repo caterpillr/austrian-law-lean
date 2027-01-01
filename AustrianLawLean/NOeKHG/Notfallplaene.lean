@@ -26,8 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚NÖ Katastrophenhilfegesetz‘ bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz: kein Treffer
-(bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
+Abfragen am 1. Jänner 2027 beim RIS bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz nach dem Titel des Gesetzes und nach
+der Normbezeichnung ‚KHG NÖ 2016‘: kein Treffer (bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
 
 ## Lesarten
 
@@ -35,11 +35,11 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚NÖ Katastrophenhilfegeset
   `LandesNotfallplan`). Auf einen späteren Tag rückt sie nie; zwischen dem vorangehenden Werktag und einem freien Stichtag ist
   das Ergebnis `offen`, ebenso zwischen dem gleich bezifferten Tag und dem Monatsletzten, wenn die Inbetriebnahme auf einen
   Monatsletzten fällt.
+* **Absehen bei Abfalleinrichtungen (`planNoetig`)**: Die Entscheidung stützt sich auf den Sicherheitsbericht, den das Gesetz
+  für Betriebe der oberen Klasse vorsieht. Ob sie sinngemäß auch bei einer Abfalleinrichtung befreit, ist `offen`.
 
 ## Befunde
 
-* **Worauf die zwei Jahre zählen (`planRechtzeitig`)**: wie in der Steiermark zählt § 8 Abs 1 ‚nach dem im Abs. 4 genannten
-  Zeitpunkt‘; beide Lesarten werden gerechnet, bei Abweichung `offen`.
 * **Auflage auch des fertigen Plans**: § 8 Abs 7 verlangt, den fertigen Plan während der Amtsstunden zur Einsicht aufzulegen;
   eine Dauer nennt er nicht, deshalb rechnet das Modell dazu nichts.
 
@@ -52,6 +52,9 @@ Beide Bestimmungen seit 2. September 2016 (RIS); davor `offen`.
 * § 8 Abs 2, 3, 5, 7, 9, 11 (Ziele, Beteiligung, Inhalt, Einsicht ohne Dauer, Anwendung, Verordnung).
 * Strafe für die Betreiberin bei versäumter Lieferung (§ 22 Abs 1 Z 1): siehe `NOeKHG.Strafen`.
 * § 9 Abs 2: die sinngemäße Geltung des § 8 Abs 2 bis 11 ist nur für die Entscheidung nach Abs 10 berücksichtigt.
+* Die Zweijahresfrist für den Plan (§ 8 Abs 1): Sie zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘, der der letzte oder der
+  tatsächliche Liefertag sein kann.
+* Die Mitteilungs- und Übermittlungspflichten bei Auflage und Absehen.
 * Der Seveso-Begriff des Betriebes und die Kategorie A sind Eingaben.
 -/
 
@@ -64,7 +67,7 @@ Beide Bestimmungen seit 2. September 2016 (RIS); davor `offen`.
 @nicht-modelliert 20001126/p8@LNO40020740/abs11: Verordnungsermächtigung
 -/
 
--- Modultabelle: §§ 8, 9 NÖ Katastrophenhilfegesetz 2016 | `planNoetig`, `planRechtzeitig`, `informationenRechtzeitig`
+-- Modultabelle: §§ 8, 9 NÖ Katastrophenhilfegesetz 2016 | `planNoetig`, `informationenRechtzeitig`
 
 namespace AustrianLawLean.NOeKHG.Notfallplaene
 
@@ -91,11 +94,8 @@ def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
     | .entschieden true _ => .offen
   else .nein
 
-/-- § 8 Abs 1: Ist der Plan zwei Jahre nach dem Zeitpunkt des Abs 4 rechtzeitig? -/
-def planRechtzeitig (inbetriebnahme geliefert erstellt : Datum) : Wertung :=
-  LandesNotfallplan.planRechtzeitigNachZeitpunkt stichtag inbetriebnahme geliefert erstellt
-
-/-- § 8 Abs 4: Informationen drei Monate vor Inbetriebnahme oder Änderung.
+/-- § 8 Abs 4: Informationen drei Monate vor der Inbetriebnahme oder vor einer Änderung, die das Verzeichnis
+gefährlicher Stoffe ändert.
 
 @key 20001126/p8@LNO40020740/abs4 -/
 def informationenRechtzeitig (inbetriebnahme geliefert : Datum) : Wertung :=
@@ -115,7 +115,7 @@ def ueberpruefungFaellig (letzte heute : Datum) (wesentlicheAenderung : Wertung)
 
 /-! ## Sätze und Beispiele -/
 
-/-- Eine begründete Entscheidung mit Bescheid befreit nur den Betrieb der oberen Klasse, nicht die Abfalleinrichtung. -/
+/-- Eine begründete Entscheidung mit Bescheid befreit den Betrieb der oberen Klasse; bei der Abfalleinrichtung ist das offen. -/
 theorem planNoetig_bescheid :
     planNoetig true false (.entschieden true .ja) = .nein ∧ planNoetig false true (.entschieden true .ja) = .offen := by
   decide
@@ -128,10 +128,6 @@ example : planNoetig false true .keines = .ja := by decide
 
 example : planNoetig false false .keines = .nein := by decide
 
-example : planRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ ⟨2029, 3, 15⟩ = .ja := by decide +kernel
-
-example : planRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ ⟨2029, 3, 16⟩ = .nein := by decide +kernel
-
 -- Der letzte Tag wird zurückgerechnet.
 example : LandesNotfallplan.informationenLetzterTag ⟨2027, 5, 31⟩ = DatumZurueck.monateZurueck ⟨2027, 5, 31⟩ 3 := rfl
 
@@ -142,6 +138,9 @@ example : informationenRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 3, 30⟩ = .ja := 
 example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = .nein := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ .nein = .nein := by decide +kernel
+
+-- § 25 Abs 4: alte Pläne gelten als Pläne nach § 8; ohne Überprüfung seit 2016 ist sie fällig.
+example : ueberpruefungFaellig ⟨2016, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2016, 9, 1⟩ ⟨2019, 1, 1⟩ .nein = .offen := by decide +kernel
 

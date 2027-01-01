@@ -44,16 +44,6 @@ theorem frage_wien_loeschung :
     WrKHG.Unterkunft.loeschungUeberfaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ .betroffene .behoerde .nein = .nein := by
   decide +kernel
 
-/-- **Frage:** Ihr Betrieb in Wien hat einen behördlich aufgetragenen internen Notfallplan, den Sie seit mehr als drei Jahren nicht
-    geprüft haben. Droht eine Geldstrafe?
-    **Antwort:** Ja. Wer den Plan nicht mindestens alle drei Jahre oder bei wesentlichen Änderungen prüft, begeht eine
-    Verwaltungsübertretung mit einer Geldstrafe bis 10 000 Euro (§ 10 Abs 2 und § 25 Wiener Katastrophenhilfe- und
-    Krisenmanagementgesetz). -/
-theorem frage_wien_intern :
-    WrKHG.Notfallplaene.internUeberpruefungFaellig true ⟨2027, 3, 1⟩ ⟨2030, 6, 1⟩ .nein = .ja ∧
-    WrKHG.Notfallplaene.internStrafrahmen ⟨2030, 6, 1⟩ = some 10000 := by
-  decide +kernel
-
 /-- **Frage:** In der Steiermark soll Ihr neuer Seveso-Betrieb der oberen Klasse am 15. Juni 2027 in Betrieb gehen. Reicht es,
     der Bezirksverwaltungsbehörde die Informationen am 16. März 2027 zu liefern?
     **Antwort:** Nein. Die Informationen für den externen Notfallplan sind spätestens drei Monate vor der Inbetriebnahme zu liefern,
@@ -68,15 +58,15 @@ theorem frage_stmk_informationen :
     **Antwort:** Ja. Von dem Plan kann nur mit begründetem Bescheid abgesehen werden (§ 8 Abs 9 Steiermärkisches
     Katastrophenschutzgesetz). -/
 theorem frage_stmk_ohne_bescheid :
-    StmkKSG.Notfallplaene.planNoetig true false (.entschieden false .ja) = .ja := by
+    StmkKSG.Notfallplaene.planNoetig true false (.entschieden false .ja) true = .ja := by
   decide
 
-/-- **Frage:** In Niederösterreich liegt der Entwurf eines externen Notfallplans vom 1. Jänner bis 11. Februar 2027 auf. Ist die
+/-- **Frage:** In Niederösterreich liegt der Entwurf eines externen Notfallplans vom 7. Jänner bis 17. Februar 2027 auf. Ist die
     Auflagedauer lang genug?
-    **Antwort:** Ja. Der Entwurf ist sechs Wochen lang während der Amtsstunden aufzulegen, das sind vom 1. Jänner bis 11. Februar
-    genau 42 Tage (§ 8 Abs 6 NÖ Katastrophenhilfegesetz 2016). -/
+    **Antwort:** Ja, nach Kalendertagen gerechnet: Das sind mit dem ersten und dem letzten Tag genau 42 Tage, also sechs Wochen
+    (§ 8 Abs 6 NÖ Katastrophenhilfegesetz 2016). Einsehen kann man den Entwurf während der Amtsstunden. -/
 theorem frage_noe_auflage :
-    NOeKHG.Notfallplaene.auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .ja := by
+    NOeKHG.Notfallplaene.auflageReicht ⟨2027, 1, 7⟩ ⟨2027, 2, 17⟩ = .ja := by
   decide +kernel
 
 /-- **Frage:** In Niederösterreich wurde der externe Notfallplan eines Betriebs zuletzt am 1. März 2027 geprüft. Seitdem gab es

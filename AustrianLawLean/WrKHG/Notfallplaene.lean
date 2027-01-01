@@ -1,14 +1,13 @@
 import AustrianLawLean.Grundlagen.LandesNotfallplan
-import AustrianLawLean.WrKHG.Strafen
 
 /-!
-# Wiener Katastrophenhilfe- und Krisenmanagementgesetz: externe und interne Notfallpläne (§§ 9, 9a, 10)
+# Wiener Katastrophenhilfe- und Krisenmanagementgesetz: externe und interne Notfallpläne (§§ 9, 9a)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Wien, geltende Fassung am 30. Dezember 2026 (Gesetzesnummer 20000075). Dokumentnummern: § 9
-`LWI40010451` (seit 1. Juni 2015), § 9a `LWI40001615`, § 10 `LWI40010452` (seit 1. Juni 2015). Gelesen auch die Fassungen
-`LWI40001614` (§ 9) und `LWI40001616` (§ 10) vom 1. Jänner 2014 bis 31. Mai 2015.
+`LWI40010451` (seit 1. Juni 2015), § 9a `LWI40001615`. Gelesen auch die Fassung
+`LWI40001614` (§ 9) vom 1. Jänner 2014 bis 31. Mai 2015.
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 9 Abs 3a** (`LWI40010451`): „Die Behörde hat innerhalb von zwei Jahren nach Erhalt der erforderlichen Informationen vom
@@ -21,15 +20,13 @@ Zitate (wörtlich, gekürzt mit […]):
   Entscheidung ist zu begründen.“
 * **§ 9a Abs 6** (`LWI40001615`): „Externe Notfallpläne sind in sinngemäßer Anwendung des § 9 Abs. 5 und 6 zur öffentlichen
   Einsichtnahme aufzulegen, zu überprüfen, zu erproben und erforderlichenfalls zu überarbeiten.“
-* **§ 10 Abs 2** (`LWI40010452`): „Die Betreiber haben interne Notfallpläne mindestens alle drei Jahre sowie bei wesentlichen
-  Änderungen des Betriebes zu überprüfen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- und Krisenmanagementgesetz‘ bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz: kein Treffer
-(bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
+Abfragen am 1. Jänner 2027 beim RIS bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz nach dem Titel des Gesetzes und nach
+der Normbezeichnung ‚W-KKG‘: kein Treffer (bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
@@ -38,19 +35,18 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- 
   solche Entscheidung; eine dennoch ergangene ändert nichts.
 * **Zwei Jahre erst seit 1. Juni 2015 (`planRechtzeitig`)**: Die Fassung bis 31. Mai 2015 nennt keine Frist für die Behörde. Vor
   dem 1. Juni 2015 ist das Ergebnis `offen`.
-* **Interne Pläne: dreijährige Überprüfung und Strafe (`internStrafrahmen`)**: Die Verletzung von § 10 Abs 2 ist nach § 25
-  Abs 1 Z 4 eine Verwaltungsübertretung mit Geldstrafe bis 10.000 Euro (`Strafen`).
 
 ## Geltungsbeginn
 
-§ 9 Abs 5 und 6 und § 10 Abs 2 stehen seit 1. Jänner 2014 in gleichem Sinn; § 9 Abs 3a seit 1. Juni 2015. Frühere Tage:
+§ 9 Abs 5 und 6 stehen seit 1. Jänner 2014 in gleichem Sinn; § 9 Abs 3a seit 1. Juni 2015. Frühere Tage:
 `offen`. § 28 (Inkrafttreten des Gesetzes am Tag nach der Kundmachung) nennt keinen Tag.
 
 ## Nicht modelliert
 
 * § 9 Abs 2 (Beteiligung des Betreibers, Anhörung), Abs 3 (Frist, welche die Behörde setzt) und Abs 4 (Ziele und Inhalt).
 * § 9a Abs 3 (Informationen mit dem Genehmigungsantrag oder innerhalb einer gesetzten Frist), Abs 4 und 5.
-* § 10 Abs 1 (Inhalt, Auftrag der Behörde) und Abs 3 (Übermittlung, ohne Frist).
+* § 10 (interne Notfallpläne der Betreiber) und die Strafe dazu (§ 25 Abs 1 Z 4).
+* Die Zweijahresfrist des § 9 Abs 3a gilt nur für Betriebe der oberen Klasse; § 9a verweist nicht auf sie.
 * Der Seveso-Begriff des Betriebes (Richtlinie 2012/18/EU) ist eine Eingabe.
 -/
 
@@ -60,11 +56,9 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- 
 @nicht-modelliert 20000075/p9@LWI40010451/abs3: Frist, welche die Behörde setzt
 @nicht-modelliert 20000075/p9@LWI40010451/abs4: Ziele und Inhalt
 @nicht-modelliert 20000075/p9a@LWI40001615/abs2-5: Beteiligung, Informationen ohne festen Tag, Ziele
-@nicht-modelliert 20000075/p10@LWI40010452/abs1: Auftrag der Behörde und Inhalt des internen Plans
-@nicht-modelliert 20000075/p10@LWI40010452/abs3: Übermittlung ohne Frist
 -/
 
--- Modultabelle: §§ 9, 9a, 10 Wiener Katastrophenhilfe- und Krisenmanagementgesetz | `planNoetig`, `planRechtzeitig`, `internStrafrahmen`
+-- Modultabelle: §§ 9, 9a Wiener Katastrophenhilfe- und Krisenmanagementgesetz | `planNoetig`, `planRechtzeitig`, `ueberpruefungFaellig`
 
 namespace AustrianLawLean.WrKHG.Notfallplaene
 
@@ -72,7 +66,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.LandesNotfallplan (Absehen)
 
-/-- Seit diesem Tag gelten § 9 Abs 5 und 6 und § 10 Abs 2 (erste Fassung im RIS). -/
+/-- Seit diesem Tag gelten § 9 Abs 5 und 6 (erste Fassung im RIS). -/
 def stichtag : Datum := ⟨2014, 1, 1⟩
 
 /-- Seit diesem Tag gilt die Zweijahresfrist des § 9 Abs 3a. -/
@@ -80,20 +74,25 @@ def stichtagZweiJahre : Datum := ⟨2015, 6, 1⟩
 
 /-- Muss ein externer Notfallplan erstellt werden? `obereKlasse`: Betrieb nach Art 12 der Richtlinie 2012/18/EU;
 `abfallA`: Abfallentsorgungseinrichtung der Kategorie A (§ 9a Abs 1). Weder noch: `nein` nach diesen Bestimmungen.
+Eine Form verlangt § 9 Abs 7 nicht, nur die Begründung; die Angabe zur Form in `Absehen` zählt in Wien nicht.
 
 @key 20000075/p9@LWI40010451/abs1
 @key 20000075/p9@LWI40010451/abs7
 @key 20000075/p9a@LWI40001615/abs1 -/
 def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
   if abfallA then .ja
-  else if obereKlasse then LandesNotfallplan.planNoetig absehen
+  else if obereKlasse then
+    match absehen with
+    | .keines => .ja
+    | .entschieden _ b => LandesNotfallplan.planNoetig (.entschieden true b)
   else .nein
 
-/-- § 9 Abs 3a: Ist der Plan zwei Jahre nach Erhalt der Informationen rechtzeitig?
+/-- § 9 Abs 3a: Ist der Plan für einen Betrieb der oberen Klasse zwei Jahre nach Erhalt der Informationen rechtzeitig? Für andere
+Anlagen (auch § 9a) nennt der Text diese Frist nicht: `offen`.
 
 @key 20000075/p9@LWI40010451/abs3a -/
-def planRechtzeitig (info erstellt : Datum) : Wertung :=
-  LandesNotfallplan.planRechtzeitig stichtagZweiJahre info erstellt
+def planRechtzeitig (obereKlasse : Bool) (info erstellt : Datum) : Wertung :=
+  if obereKlasse then LandesNotfallplan.planRechtzeitig stichtagZweiJahre info erstellt else .offen
 
 /-- § 9 Abs 5 (auch für § 9a Abs 6): sechs Wochen Auflage.
 
@@ -107,18 +106,6 @@ def auflageReicht (erster letzter : Datum) : Wertung :=
 @key 20000075/p9a@LWI40001615/abs6 -/
 def ueberpruefungFaellig (letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
   LandesNotfallplan.ueberpruefungFaellig stichtag letzte heute wesentlicheAenderung
-
-/-- § 10 Abs 2: Muss der Betreiber den internen Plan jetzt überprüft haben? `auftrag`: Die Behörde hat nach § 10 Abs 1 einen
-internen Plan aufgetragen; ohne Auftrag `nein`.
-
-@key 20000075/p10@LWI40010452/abs2 -/
-def internUeberpruefungFaellig (auftrag : Bool) (letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
-  if auftrag then LandesNotfallplan.ueberpruefungFaellig stichtag letzte heute wesentlicheAenderung else .nein
-
-/-- Höchstbetrag der Geldstrafe für eine versäumte Überprüfung des internen Plans (§ 25 Abs 1 Z 4, Abs 2), in Euro; `none`,
-wenn die Fassung des § 25 zum Tattag nicht gelesen ist. -/
-def internStrafrahmen (tatTag : Datum) : Option Nat :=
-  Strafen.hoechstbetrag tatTag .pflichtverletzung
 
 /-! ## Sätze und Beispiele -/
 
@@ -134,11 +121,15 @@ theorem planNoetig_abfall (o : Bool) (a : Absehen) : planNoetig o true a = .ja :
 
 example : planNoetig true true (.entschieden true .ja) = .ja := planNoetig_abfall true _
 
-example : planRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
+example : planRechtzeitig true ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
 
-example : planRechtzeitig ⟨2024, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by decide +kernel
+example : planRechtzeitig true ⟨2024, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by decide +kernel
 
-example : planRechtzeitig ⟨2015, 5, 31⟩ ⟨2016, 1, 1⟩ = .offen := by decide +kernel
+example : planRechtzeitig true ⟨2015, 5, 31⟩ ⟨2016, 1, 1⟩ = .offen := by decide +kernel
+
+example : planRechtzeitig false ⟨2024, 3, 2⟩ ⟨2030, 1, 1⟩ = .offen := by decide +kernel
+
+example : planNoetig true false (.entschieden false .ja) = .nein := by decide
 
 example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .ja := by decide +kernel
 
@@ -147,13 +138,5 @@ example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = .nein := by decide 
 example : ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ .nein = .ja := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ .nein = .nein := by decide +kernel
-
-example : internUeberpruefungFaellig false ⟨2027, 3, 1⟩ ⟨2031, 1, 1⟩ .ja = .nein := by decide +kernel
-
-example : internUeberpruefungFaellig true ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ .ja = .ja := by decide +kernel
-
-example : internStrafrahmen ⟨2027, 1, 1⟩ = some 10000 := by decide
-
-example : internStrafrahmen ⟨2020, 12, 31⟩ = none := by decide
 
 end AustrianLawLean.WrKHG.Notfallplaene
