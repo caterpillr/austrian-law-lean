@@ -3251,6 +3251,7 @@ import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kuenstler
 import AustrianLawLean.Fragen.Kultur
+import AustrianLawLean.Fragen.KulturFoerderung
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.KunstRG
 import AustrianLawLean.Fragen.Kurabgabe
@@ -5988,6 +5989,7 @@ import AustrianLawLean.OoeKAG.Patient
 import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
+import AustrianLawLean.OoeKulturFG.Foerderung
 import AustrianLawLean.OoeKWO.Wahlrecht
 import AustrianLawLean.OoeLBG.Anlagen
 import AustrianLawLean.OoeLBG.Fristen
@@ -7584,6 +7586,7 @@ import AustrianLawLean.TirKKMG.Notfallplaene
 import AustrianLawLean.TirKKMG.Strafen
 import AustrianLawLean.TirKKMG.Stufen
 import AustrianLawLean.TirKKMG.Verguetung
+import AustrianLawLean.TirKulturFG.Foerderung
 import AustrianLawLean.TirLDHG.Daten
 import AustrianLawLean.TirLDHG.Gleichbehandlung
 import AustrianLawLean.TirLDHG.Kommissionen
@@ -8384,6 +8387,7 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
 import AustrianLawLean.VlbgGrStBG.Befreiung
+import AustrianLawLean.VlbgKulturFG.Foerderung
 import AustrianLawLean.VlbgLRH.Berichte
 import AustrianLawLean.VlbgLSG.Landessymbole
 import AustrianLawLean.VlbgLVB.Empfehlungen
