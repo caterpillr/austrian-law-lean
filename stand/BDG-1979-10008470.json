@@ -28,6 +28,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BDG/Anlage1Schema.lean",
         "AustrianLawLean/BDG/Ernennung.lean"
       ],
       "notiz": "Abs 1: allgemeine Ernennungserfordernisse"
@@ -4798,6 +4799,586 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BDG/DisziplinarVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40185521",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Schema.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047499",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/01",
+      "dokumentnummer": "NOR40274230",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/02",
+      "dokumentnummer": "NOR40265582",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/03",
+      "dokumentnummer": "NOR40265583",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/04",
+      "dokumentnummer": "NOR40250423",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/05",
+      "dokumentnummer": "NOR40265584",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/06",
+      "dokumentnummer": "NOR40066701",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/07",
+      "dokumentnummer": "NOR40066702",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/08",
+      "dokumentnummer": "NOR40265585",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/09",
+      "dokumentnummer": "NOR40250426",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/10",
+      "dokumentnummer": "NOR40133761",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/11",
+      "dokumentnummer": "NOR40133762",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/12",
+      "dokumentnummer": "NOR40274231",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/13",
+      "dokumentnummer": "NOR40270947",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/14",
+      "dokumentnummer": "NOR40250429",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/16",
+      "dokumentnummer": "NOR40171945",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/17",
+      "dokumentnummer": "NOR40230127",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/55",
+      "dokumentnummer": "NOR40103622",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/56",
+      "dokumentnummer": "NOR40185530",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/58",
+      "dokumentnummer": "NOR40047498",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/59",
+      "dokumentnummer": "NOR40185531",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/19",
+      "dokumentnummer": "NOR40047492",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/20",
+      "dokumentnummer": "NOR40047493",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/21",
+      "dokumentnummer": "NOR40060990",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/22",
+      "dokumentnummer": "NOR40246022",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/23",
+      "dokumentnummer": "NOR40250430",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/24",
+      "dokumentnummer": "NOR40250431",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/25",
+      "dokumentnummer": "NOR40206418",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/26",
+      "dokumentnummer": "NOR40265587",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/27",
+      "dokumentnummer": "NOR40206420",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/28",
+      "dokumentnummer": "NOR40212036",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/29",
+      "dokumentnummer": "NOR40212037",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/30",
+      "dokumentnummer": "NOR40230134",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/31",
+      "dokumentnummer": "NOR40230135",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/32",
+      "dokumentnummer": "NOR40230136",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/33",
+      "dokumentnummer": "NOR40230137",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/34",
+      "dokumentnummer": "NOR40230138",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/35",
+      "dokumentnummer": "NOR40230139",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/36",
+      "dokumentnummer": "NOR40047497",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/37",
+      "dokumentnummer": "NOR40171947",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/38",
+      "dokumentnummer": "NOR40034503",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/39",
+      "dokumentnummer": "NOR12114534",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/40",
+      "dokumentnummer": "NOR12114535",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/41",
+      "dokumentnummer": "NOR12114536",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/42",
+      "dokumentnummer": "NOR12114537",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/43",
+      "dokumentnummer": "NOR12114538",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/44",
+      "dokumentnummer": "NOR12114539",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/45",
+      "dokumentnummer": "NOR40114946",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/46",
+      "dokumentnummer": "NOR40230140",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/47",
+      "dokumentnummer": "NOR40265588",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/48",
+      "dokumentnummer": "NOR40265589",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/49",
+      "dokumentnummer": "NOR12107984",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/50",
+      "dokumentnummer": "NOR40171948",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/51",
+      "dokumentnummer": "NOR40171949",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/52",
+      "dokumentnummer": "NOR40093493",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/53",
+      "dokumentnummer": "NOR12107988",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "Anl.",
+      "nummer": "1/54",
+      "dokumentnummer": "NOR12107989",
+      "dateien": [
+        "AustrianLawLean/BDG/Anlage1Uebrige.lean"
       ]
     }
   ],

@@ -1389,6 +1389,11 @@ import AustrianLawLean.BBPG.Hinterbliebene
 import AustrianLawLean.BBPG.Ruhegenuss
 import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.BBPG.Witwen
+import AustrianLawLean.BDG.Anlage1ExekutivMilitaer
+import AustrianLawLean.BDG.Anlage1LehrDienst
+import AustrianLawLean.BDG.Anlage1Schema
+import AustrianLawLean.BDG.Anlage1Uebrige
+import AustrianLawLean.BDG.Anlage1Verwaltung
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstverhaeltnis
@@ -2931,6 +2936,7 @@ import AustrianLawLean.Fragen.BausparkassenAufsicht
 import AustrianLawLean.Fragen.BautechnikOoe
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtendienstzeit
+import AustrianLawLean.Fragen.BeamtenErnennung
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
 import AustrianLawLean.Fragen.BeamtenLaufbahn

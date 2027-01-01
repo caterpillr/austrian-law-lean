@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Bundesbeamte: gemeinsames Schema der besonderen Ernennungs- und Definitivstellungserfordernisse (§ 4 Abs 2, Anlage 1 BDG 1979)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979),
-Gesetzesnummer `10008470`: Anl 1 (`NOR40185521`). Die Gliederung der Anlage 1 (Dokumente 1/01 bis 1/59) steht in den Modulen,
+Gesetzesnummer `10008470`: Anl 1 (`NOR40185521`), § 4 (`NOR40185488`). Die Gliederung der Anlage 1 (Dokumente 1/01 bis 1/59) steht in den Modulen,
 die dieses Schema füllen.
 
 Personenkreis: Beamtinnen und Beamte des Bundes. Vertragsbedienstete, Landes- und Gemeindebeamte und Richterinnen und Richter
