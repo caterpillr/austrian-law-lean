@@ -564,6 +564,7 @@ import AustrianLawLean.Alltagsfristen.SbgLVBG
 import AustrianLawLean.Alltagsfristen.SbgMBG
 import AustrianLawLean.Alltagsfristen.SbgSchOAG
 import AustrianLawLean.Alltagsfristen.SbgSUVSB
+import AustrianLawLean.Alltagsfristen.SbgTirArchivG
 import AustrianLawLean.Alltagsfristen.SbgUUIG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.SERG2027
@@ -598,6 +599,7 @@ import AustrianLawLean.Alltagsfristen.TirStrG
 import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.TirWWSG
+import AustrianLawLean.Alltagsfristen.TIWG
 import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
@@ -616,6 +618,7 @@ import AustrianLawLean.Alltagsfristen.VOEG
 import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.Alltagsfristen.WHLKG
 import AustrianLawLean.Alltagsfristen.WildschadenLaender
+import AustrianLawLean.Alltagsfristen.WIWG
 import AustrianLawLean.Alltagsfristen.WrKHG
 import AustrianLawLean.Alltagsfristen.WVRG
 import AustrianLawLean.Alltagsfristen.ZPO
@@ -6501,6 +6504,7 @@ import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOBG.Verfahren
+import AustrianLawLean.SbgObjG.Bewerbungsfrist
 import AustrianLawLean.SbgObjV.Auswahl
 import AustrianLawLean.SbgOeffnV.Ergaenzung
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
@@ -8447,6 +8451,8 @@ import AustrianLawLean.VersVG.Verjaehrung
 import AustrianLawLean.VersVG.Versicherungsschein
 import AustrianLawLean.VersVG.Versicherungswert
 import AustrianLawLean.VersVG.Vertreter
+import AustrianLawLean.Vertragsschablonen.Entgelt
+import AustrianLawLean.Vertragsschablonen.Schema
 import AustrianLawLean.VfGG.Amtspflichten
 import AustrianLawLean.VfGG.AnklageErhebungVfGH
 import AustrianLawLean.VfGG.AnklageVerhandlungVfGH

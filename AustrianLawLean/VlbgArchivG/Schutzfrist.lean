@@ -32,6 +32,12 @@ Lesarten:
 
 RIS-Suche nach dem Gesetz (Vwgh, Lvwg, Vfgh; 31. Dezember 2026): zu § 15 Abs 2 die unter „Spannungen“ genannte Entscheidung des LVwG; Rechtssätze sind nicht eingebunden.
 
+LVwG Vorarlberg, LVwG-488-4/2026-R16, ECLI:AT:LVWGVO:2026:LVwG.488.4.2026.R16, 4. Mai 2026: Elektronische Akten eines ausgeschiedenen
+Mitglieds der Landesregierung, die das Landesarchiv aus technischen Gründen nicht übernommen hat, die nicht elektronisch gesichert waren
+und beim Nachfolger blieben, unterliegen nicht der Übergangsregel des § 15 Abs 2; der Zugang ist nach dem Informationsfreiheitsgesetz zu
+beurteilen. Eine „Übernahmefiktion“ kennt das Archivgesetz nicht. Der Bescheid wurde aufgehoben und zurückverwiesen. `zugriffFunktionaer` mit
+`uebergabeVor` setzt deshalb eine tatsächliche Übergabe voraus.
+
 ## Geltungsbeginn
 
 Fassung nach LGBl. Nr. 44/2025, in Kraft seit 5. September 2025. Vor diesem Tag gibt `zugriffFunktionaer` `nichtGeregelt`, und
@@ -59,6 +65,25 @@ Keine belegt. Vor dem Landesverwaltungsgericht Vorarlberg (LVwG-383-1/2025-R12, 
 * § 11 (Betroffenenrechte): Wertung.
 * § 15 Abs 1 (anhängige Zugangsersuchen): Verfahren, nicht hier.
 * § 15 Abs 3 (private Übergabe vor der Novelle, alte Gründe der Zugangsverweigerung nach § 11 Abs 2): nicht modelliert; offen.
+
+## Stellen
+
+@key 20000872/p6@LVB40045211/abs1/satz1
+@key 20000872/p6@LVB40045211/abs1/satz2
+@nicht-modelliert 20000872/p6@LVB40045211/abs1/satz3: Gesetzlich anderes: die Funktionen prüfen das nicht und rechnen die Frist des Gesetzes.
+@nicht-modelliert 20000872/p6@LVB40045211/abs1/satz4: Verweis auf Abs 2: keine Frist.
+@nicht-modelliert 20000872/p6@LVB40045211/abs2/satz1: Unverzügliches Anbieten nach dem Ausscheiden: keine Zahl; keine Funktion rechnet diese Pflicht.
+@key 20000872/p6@LVB40045211/abs2/satz2
+@nicht-modelliert 20000872/p6@LVB40045211/abs3-8: Personenbezogene Daten, Form, Übernahme, Protokoll: keine Frist.
+@nicht-modelliert 20000872/p10@LVB40045215/abs1: Zugang mit Abwägung: Wertung.
+@key 20000872/p10@LVB40045215/abs2/satz1
+@key 20000872/p10@LVB40045215/abs2/satz2
+@nicht-modelliert 20000872/p10@LVB40045215/abs3-6: Ausnahmebewilligung, Verfahren, Benützungsordnung: keine Frist.
+@nicht-modelliert 20000872/p15@LVB40045217/abs1: Anhängige Ersuchen: Verfahren, ohne Frist.
+@key 20000872/p15@LVB40045217/abs2/satz1-2
+@nicht-modelliert 20000872/p15@LVB40045217/abs2/satz3-4: Zugang während der Schutzfrist nach der alten Fassung: nicht gelesen; `zugriffFunktionaer` gibt dafür `nichtGeregelt`.
+@nicht-modelliert 20000872/p15@LVB40045217/abs3: Private Übergabe vor der Novelle: keine Funktion rechnet sie; die Frage bleibt offen.
+
 -/
 
 -- Modultabelle: § 6 Abs 1 und 2 Vorarlberger Archivgesetz (Angebot 20 Jahre, Kalenderjahr), § 10 Abs 2 (Zugang zu Funktionärsarchivgut, 20 Jahre nach Ausscheiden), § 15 Abs 2 (Übergangsregel) | `vlbg_zugriff_vor_fassung`, `vlbg_zugriff_uebergabe_vor`

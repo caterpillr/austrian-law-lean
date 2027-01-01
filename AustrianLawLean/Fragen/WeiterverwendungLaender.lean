@@ -5,8 +5,8 @@ import AustrianLawLean.TirIWG.Verfahren
 /-!
 # Fragen: Weiterverwendung von Informationen der Länder Wien und Tirol
 
-Beispielfragen an `WienWIWG/Ersuchen.lean`, `WienWIWG/Rechtsschutz.lean` und `TirIWG/Verfahren.lean`. Jede Antwort nennt den
-Paragraphen. Keine Rechtsauskunft. Siehe README.
+Fragen zu den Fristen beim Ersuchen um Weiterverwendung (Wiener Informationsweiterverwendungsgesetz 2022, Tiroler
+Informationsweiterverwendungsgesetz 2021), Fassung am 1. Jänner 2027. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.WeiterverwendungLaender
@@ -15,73 +15,58 @@ open AustrianLawLean.AVG.Fristen (kalender2026 tagNr)
 open AustrianLawLean.Grundlagen.Fristende (Ende)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-! ## Wien: Ersuchen um Weiterverwendung -/
-
 open AustrianLawLean.WienWIWG in
-/-- **Frage:** Mein Ersuchen um Weiterverwendung eines Dokuments ist am Dienstag, 1. Dezember 2026, bei der Stadt Wien eingelangt. Bis wann
-    muss die Stadt antworten?
-    **Antwort:** Bis Dienstag, 29. Dezember 2026. Die Stadt hat vier Wochen, wenn nicht eine Zugangsregelung eine eigene Frist
-    vorsieht (§ 6 Abs 3 WIWG 2022); ein umfangreiches und komplexes Ersuchen kann länger dauern (§ 6 Abs 5), und nach einer
-    verlangten Präzisierung beginnt die Frist neu (§ 6 Abs 2). Das Ende ist ein fester Tag, weil § 18 Abs 2 die Regeln des AVG zur Fristberechnung
-    anordnet. -/
+/-- **Frage:** Ihr Ersuchen um Weiterverwendung eines Dokuments ist am Dienstag, 1. Dezember 2026, bei der Stadt Wien eingelangt. Bis wann
+    muss die Stadt antworten, wenn keine Zugangsregelung eine eigene Frist vorsieht?
+    **Antwort:** Bis Dienstag, 29. Dezember 2026 (vier Wochen, § 6 Abs 3 WIWG 2022). Fällt das Ende auf einen Samstag, Sonntag oder
+    Feiertag, gilt der nächste Werktag (§ 18 Abs 2 mit § 33 Abs 2 AVG). Fordert die Stadt Sie auf, Ihr Ersuchen zu präzisieren, und tun
+    Sie das rechtzeitig, beginnt die Frist mit dem Einlangen neu; sonst gilt Ihr Ersuchen als nicht eingebracht (§ 6 Abs 2). -/
 theorem frage_wiwg_antwort_bis_29_dezember :
     bearbeitungsEnde kalender2026 (tagNr 2026 12 1) none = tagNr 2026 12 29 := by
   decide
 
 open AustrianLawLean.WienWIWG in
-/-- **Frage:** Mein Antrag ist am Sonntag, 6. Dezember 2026, bei der Stadt Wien eingelangt. Bis wann muss sie antworten?
-    **Antwort:** Bis Montag, 4. Jänner 2027. Die vier Wochen enden am Sonntag, 3. Jänner 2027; weil dieser Tag frei ist, gilt der
-    nächste Werktag (§ 6 Abs 3 WIWG 2022 mit § 18 Abs 2 und § 33 Abs 2 AVG). -/
-theorem frage_wiwg_wochenende :
-    bearbeitungsEnde kalender2026 (tagNr 2026 12 6) none = tagNr 2027 1 4 := by
-  decide
-
-open AustrianLawLean.WienWIWG in
-/-- **Frage:** Mein Antrag in Wien ist umfangreich und komplex. Kann die Stadt die Frist verlängern, und bis wann?
-    **Antwort:** Ja, wenn sie mich bis Dienstag, 22. Dezember 2026, über die Verlängerung informiert (drei Wochen). Dann gilt die Frist
-    von acht Wochen, also bis Dienstag, 26. Jänner 2027 (§ 6 Abs 5 WIWG 2022). Was bei einer späteren Mitteilung, etwa am 23. Dezember, gilt,
-    sagt das Gesetz nicht; das ist offen. Ob die Stadt verlängert, ist ihre Befugnis („kann“); das Modell rechnet nur den Fall der Verlängerung. -/
+/-- **Frage:** Ihr Ersuchen um Weiterverwendung ist am 1. Dezember 2026 bei der Stadt Wien eingelangt. Darf die Stadt die vier Wochen
+    verlängern, und bis wann?
+    **Antwort:** Ja, aber nur, wenn das Ersuchen umfangreich und komplex ist. Dann sind es acht Wochen, also bis Dienstag, 26. Jänner 2027,
+    und die Stadt muss Sie spätestens drei Wochen nach dem Einlangen, also bis Dienstag, 22. Dezember 2026, darüber verständigen (§ 6 Abs 5
+    WIWG 2022). Kommt die Verständigung später, sagt das Gesetz nicht, was dann gilt. Ist Ihr Ersuchen nicht umfangreich und komplex, bleibt
+    es bei vier Wochen. Ob es so ist, kann strittig sein. -/
 theorem frage_wiwg_verlaengerung :
-    verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none = some (tagNr 2027 1 26) ∧
-    verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 23) none = none := by
+    verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none Wertung.ja = some (tagNr 2027 1 26) ∧
+    verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 23) none Wertung.ja = none ∧
+    verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none Wertung.nein = some (tagNr 2026 12 29) ∧
+    verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none Wertung.offen = none := by
   decide
 
-/-! ## Wien: Rechtsschutz -/
-
 open AustrianLawLean.WienWIWG in
-/-- **Frage:** Die Stadt Wien hat meinen Antrag abgelehnt; die Mitteilung ist mir am Dienstag, 1. Dezember 2026, zugegangen. Bis wann kann ich einen Bescheid verlangen?
-    **Antwort:** Bis Dienstag, 29. Dezember 2026, bei der Behörde eingelangt oder spätestens an diesem Tag der Post übergeben. Danach ist der Antrag zu spät
-    (§ 15 Abs 1 WIWG 2022; § 33 Abs 3 AVG mit § 18 Abs 2). -/
+/-- **Frage:** Die Stadt Wien hat Ihr Ersuchen um Weiterverwendung abgelehnt; die Mitteilung ist Ihnen am Dienstag, 1. Dezember 2026,
+    zugegangen. Bis wann können Sie einen Bescheid beantragen?
+    **Antwort:** Bis Dienstag, 29. Dezember 2026 (vier Wochen): Ihr Antrag muss bis dahin bei der Behörde einlangen oder spätestens an diesem
+    Tag der Post übergeben werden. Danach ist er zu spät (§ 15 Abs 1 WIWG 2022; § 33 Abs 3 AVG mit § 18 Abs 2). -/
 theorem frage_wiwg_ablehnung_antrag :
     antragFrist kalender2026 (tagNr 2026 12 1) = tagNr 2026 12 29 ∧
     antragRechtzeitig (tagNr 2026 12 29) (tagNr 2026 12 29) = true ∧
     antragRechtzeitig (tagNr 2026 12 29) (tagNr 2026 12 30) = false := by
   decide
 
-/-! ## Tirol: Ersuchen und Erledigung -/
-
 open AustrianLawLean.TirIWG in
-/-- **Frage:** Mein Antrag auf Weiterverwendung ist am Dienstag, 1. Dezember 2026, bei einer öffentlichen Stelle in Tirol eingelangt. Bis wann muss die Behörde
-    erledigen?
-    **Antwort:** Bis Dienstag, 29. Dezember 2026; bei umfangreichen und komplexen Anträgen kann sie die Frist auf acht Wochen
-    verlängern (§ 5 Abs 5 IWG 2021). -/
+/-- **Frage:** Ihr Antrag auf Weiterverwendung ist am Dienstag, 1. Dezember 2026, bei einer öffentlichen Stelle in Tirol eingelangt. Bis wann
+    muss sie ihn erledigen?
+    **Antwort:** Bis Dienstag, 29. Dezember 2026 (vier Wochen). Kann die Frist wegen des Umfangs oder der Komplexität nicht eingehalten
+    werden, sind es acht Wochen; darüber muss man Sie binnen drei Wochen mit Gründen verständigen (§ 5 Abs 5 IWG 2021). Trägt man Ihnen auf,
+    den Antrag zu präzisieren, und tun Sie das rechtzeitig und vollständig, beginnt die Frist neu; sonst gilt Ihr Antrag als nicht
+    eingebracht (§ 5 Abs 2). Endet die Frist an einem Wochenende oder Feiertag, sagt das Gesetz nicht, ob der nächste Werktag gilt. -/
 theorem frage_iwg_tirol_antwort_bis_29_dezember :
-    bearbeitungsFrist kalender2026 (tagNr 2026 12 1) = Ende.am (tagNr 2026 12 29) := by
+    bearbeitungsFrist kalender2026 (tagNr 2026 12 1) = Ende.am (tagNr 2026 12 29) ∧
+    bearbeitungsFristVerlaengert kalender2026 (tagNr 2026 12 1) Wertung.ja = some (Ende.am (tagNr 2027 1 26)) := by
   decide
 
 open AustrianLawLean.TirIWG in
-/-- **Frage:** Mein Antrag in Tirol ist am Sonntag, 6. Dezember 2026, eingelangt. Bis wann muss die Behörde erledigen?
-    **Antwort:** Das ist offen. Die vier Wochen enden am Sonntag, 3. Jänner 2027. Ob der Montag, 4. Jänner 2027, als Ende gilt, sagt
-    das Tiroler Gesetz nicht (§ 5 Abs 5 IWG 2021); das Modell rechnet beide Tage. -/
-theorem frage_iwg_tirol_wochenende_offen :
-    bearbeitungsFrist kalender2026 (tagNr 2026 12 6) = Ende.offen (tagNr 2027 1 3) (tagNr 2027 1 4) := by
-  decide
-
-open AustrianLawLean.TirIWG in
-/-- **Frage:** Die Behörde in Tirol hat meinen Antrag abgelehnt; die Mitteilung habe ich am Dienstag, 1. Dezember 2026, bekommen. Bis
-    wann kann ich verlangen, dass ein Bescheid erlassen wird?
-    **Antwort:** Bis Dienstag, 15. Dezember 2026, wenn die Behörde die Mitteilung am 1. Dezember zugestellt hat (§ 14 Abs 4 IWG 2021:
-    zwei Wochen nach Zustellung). Das Verlangen muss schriftlich eingebracht und begründet werden. -/
+/-- **Frage:** Die Behörde in Tirol hat Ihren Antrag auf Weiterverwendung abgelehnt; die Mitteilung ist Ihnen am Dienstag, 1. Dezember 2026,
+    zugestellt worden. Bis wann können Sie einen Bescheid verlangen?
+    **Antwort:** Bis Dienstag, 15. Dezember 2026 (zwei Wochen ab der Zustellung). Sie müssen das schriftlich verlangen und begründen
+    (§ 14 Abs 4 IWG 2021). -/
 theorem frage_iwg_tirol_verlangen :
     verlangenFrist kalender2026 (tagNr 2026 12 1) = Ende.am (tagNr 2026 12 15) := by
   decide

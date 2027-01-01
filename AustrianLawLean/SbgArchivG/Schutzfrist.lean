@@ -58,6 +58,9 @@ Fassung ab 1. September 2025 (siehe Kopf). Vor diesem Tag gibt `lage` `nichtGere
 * Personenbezogene Unterlagen mit besonderen Kategorien bleiben bis zum Tod gesperrt, mindestens aber 20 Jahre. Ohne feststellbaren
   Todestag läuft die Regel 100 Jahre nach der Geburt (`beispielBesonders`). Eine Einwilligung zu Lebzeiten hebt die Todesregel
   auf (`sbg_archiv_einwilligung_hebt_todesregel`).
+* Der Ablauf der Schutzfrist allein sagt noch nichts über die Einsicht: sie kann nach § 5 Abs 4 eingeschränkt oder versagt werden. Die
+  Funktionen rechnen nur die Schutzfrist.
+* Ist der Geburtstag unbekannt und steht kein Todestag fest, sagt § 4 Abs 3 nichts zum Ende der Sperre (`tagNachTod`).
 * Eine lebende Person sperrt personenbezogenes Archivgut mit besonderen Kategorien, ohne Einwilligung und nicht vorab öffentlich (`sbg_archiv_lebend_gesperrt`).
 
 ## Nicht modelliert
@@ -68,6 +71,32 @@ Fassung ab 1. September 2025 (siehe Kopf). Vor diesem Tag gibt `lage` `nichtGere
 * § 6 und § 6a (Erhaltung, digitales Archivgut), § 7 bis § 9 (Landesarchiv, Gemeindearchive, Behörden): keine Frist.
 * § 10 (Verweisungen), § 11 (Inkrafttreten 2008), § 12 (Inkrafttreten der Novellen): keine Frist außer dem Geltungsbeginn, der aus § 12 Abs 3 stammt.
 * § 4 Abs 4 Satz 2 (versiegelte Aufbewahrung): keine Frist.
+
+## Stellen
+
+@key 20000576/p3@LSB40029501/abs1/satz1
+@key 20000576/p3@LSB40029501/abs1/satz2
+@key 20000576/p3@LSB40029501/abs1/satz3
+@nicht-modelliert 20000576/p3@LSB40029501/abs1/satz4: Übergabe der archivwürdigen Unterlagen: ohne Frist.
+@nicht-modelliert 20000576/p3@LSB40029501/abs1/satz5: Auch Unterlagen mit personenbezogenen Daten: ohne Frist.
+@nicht-modelliert 20000576/p3@LSB40029501/abs1/satz6: Ordnung und Findmittel: keine Frist.
+@nicht-modelliert 20000576/p3@LSB40029501/abs1/satz7: Übergabeformat: keine Frist.
+@nicht-modelliert 20000576/p3@LSB40029501/abs1/satz8: Verfügung des Landesarchivs: keine Frist.
+@nicht-modelliert 20000576/p3@LSB40029501/abs2: Archivgut von öffentlichem Interesse mit Frist von zehn Jahren; `angebotSpaetestens` rechnet diese Frist nicht, sie gilt nur für Abs 1.
+@nicht-modelliert 20000576/p3@LSB40029501/abs3: Gemeinden: Frist von 30 Jahren; `angebotSpaetestens` rechnet diese Frist nicht.
+@nicht-modelliert 20000576/p3@LSB40029501/abs4: Unternehmungen: sinngemäß wie Abs 2; nicht gerechnet.
+@nicht-modelliert 20000576/p3@LSB40029501/abs5: Beurteilung der Archivwürdigkeit: Wertung.
+@nicht-modelliert 20000576/p3@LSB40029501/abs6: Unterlagen der Funktionsträger: der Beginn der Schutzfrist steht in § 4 Abs 4.
+@nicht-modelliert 20000576/p3@LSB40029501/abs7: Niederschrift: keine Frist.
+@nicht-modelliert 20000576/p3@LSB40029501/abs8: Deposita: keine Frist.
+@key 20000576/p4@LSB40029502/abs1
+@nicht-modelliert 20000576/p4@LSB40029502/abs2: Beginn der Schutzfrist ist die Eingabe `letzteBearbeitung`; die Funktionen leiten ihn nicht aus Schriftstücken ab.
+@key 20000576/p4@LSB40029502/abs3/satz1
+@key 20000576/p4@LSB40029502/abs3/satz2
+@key 20000576/p4@LSB40029502/abs4/satz1
+@nicht-modelliert 20000576/p4@LSB40029502/abs4/satz2: Versiegelte Aufbewahrung: keine Frist.
+@nicht-modelliert 20000576/p4@LSB40029502/abs4/satz3: Sichere Datenspeicherung: keine Frist.
+
 -/
 
 -- Modultabelle: § 4 Abs 1 bis 4 Salzburger Archivgesetz (Schutzfrist 20 Jahre, Beginn, besondere Kategorien, Funktionsunterlagen), § 3 Abs 1 (Angebot 30 und 10 Jahre) | `sbg_archiv_lebend_gesperrt`, `sbg_archiv_einwilligung_hebt_todesregel`
@@ -97,23 +126,32 @@ structure Unterlagen where
   besonders : Bool
   /-- Hat die betroffene Person einer Einsichtnahme schon zu Lebzeiten ausdrücklich zugestimmt (§ 4 Abs 3 Satz 1)? -/
   einwilligung : Bool
-  /-- Geburtstag der betroffenen Person. -/
-  geburt : Datum
+  /-- Geburtstag der betroffenen Person; `none`, wenn er unbekannt ist. Tatsache, ohne Voreinstellung. -/
+  geburt : Option Datum
   /-- Todesangabe der betroffenen Person. -/
   tod : Tod
+
+/-- Der Tag der Freigabe nach der Regel über den Tod. Bei bekanntem Geburtstag wie `Landesarchive.nachTod`. Ist der Geburtstag
+    unbekannt, zählt nur ein bekannter Todestag. Für den Fall, dass weder Todestag noch Geburtstag feststehen, nennt das Gesetz
+    keine Regel: `none`, die Lage bleibt dann nach den 20 Jahren offen. -/
+def tagNachTod (geburt : Option Datum) (tod : Tod) : Option Datum :=
+  match geburt, tod with
+  | some g, t => nachTod nachGeburtJahre g t
+  | none, .bekannt d => some d
+  | none, _ => none
 
 /-- Lage eines Archivguts am Stichtag nach § 4 Abs 1 bis 3. Vor `gilt_ab` `nichtGeregelt`. -/
 def lage (u : Unterlagen) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if u.vorUebergabeOeffentlich then
     (if u.besonders && !u.einwilligung then
-      (if beiLebend u.tod (personenLage (jahrestag u.letzteBearbeitung schutzfristJahre) (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+      (if beiLebend u.tod (personenLage (jahrestag u.letzteBearbeitung schutzfristJahre) (tagNachTod u.geburt u.tod) stichtag)
           = .abgelaufen then .abgelaufen else .offen)
     else .keineSchutzfrist)
   else
     let allgemein := jahrestag u.letzteBearbeitung schutzfristJahre
     if u.besonders && !u.einwilligung then
-      beiLebend u.tod (personenLage allgemein (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+      beiLebend u.tod (personenLage allgemein (tagNachTod u.geburt u.tod) stichtag)
     else an allgemein stichtag
 
 /-- Lage von Unterlagen, die nach § 4 Abs 4 mit dem Ausscheiden aus der Funktion beginnen (Lesart: 20 Jahre ab dem Ausscheiden,
@@ -122,13 +160,13 @@ def sperrfristFunktion (u : Unterlagen) (ausscheiden stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if u.vorUebergabeOeffentlich then
     (if u.besonders && !u.einwilligung then
-      (if beiLebend u.tod (personenLage (jahrestag ausscheiden schutzfristJahre) (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+      (if beiLebend u.tod (personenLage (jahrestag ausscheiden schutzfristJahre) (tagNachTod u.geburt u.tod) stichtag)
           = .abgelaufen then .abgelaufen else .offen)
     else .keineSchutzfrist)
   else
     let allgemein := jahrestag ausscheiden schutzfristJahre
     if u.besonders && !u.einwilligung then
-      beiLebend u.tod (personenLage allgemein (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+      beiLebend u.tod (personenLage allgemein (tagNachTod u.geburt u.tod) stichtag)
     else an allgemein stichtag
 
 /-- Spätester Tag der Angebotspflicht nach § 3 Abs 1 (Obergrenze; die Organisationsvorschrift kann kürzer sein). Beginn ist der
@@ -155,7 +193,7 @@ theorem sbg_archiv_einwilligung_hebt_todesregel (u : Unterlagen) (s : Datum) (h1
 /-- Ein Beispiel-Stück: Akte, letzte Bearbeitung am 1. Januar 2026, keine besonderen Kategorien. -/
 def beispielAkte : Unterlagen :=
   { vorUebergabeOeffentlich := false, letzteBearbeitung := ⟨2026, 1, 1⟩, besonders := false, einwilligung := false,
-    geburt := ⟨1950, 1, 1⟩, tod := .offen }
+    geburt := some ⟨1950, 1, 1⟩, tod := .offen }
 
 /-- Dasselbe Stück mit besonderen Kategorien personenbezogener Daten und bekanntem Todestag 2010. -/
 def beispielBesonders : Unterlagen :=
@@ -168,6 +206,10 @@ example : lage beispielAkte ⟨2025, 8, 31⟩ = .nichtGeregelt := by decide
 example : lage { beispielAkte with vorUebergabeOeffentlich := true } ⟨2026, 1, 1⟩ = .keineSchutzfrist := by decide
 example : lage beispielBesonders ⟨2026, 1, 1⟩ = .laeuft ⟨2046, 1, 1⟩ := by decide
 example : lage { beispielBesonders with tod := .nichtFeststellbar } ⟨2026, 1, 1⟩ = .laeuft ⟨2050, 1, 1⟩ := by decide
+-- Geburtstag unbekannt: ein bekannter Todestag zählt; ohne Todestag sagt der Text nichts, nach den 20 Jahren steht `offen`
+example : lage { beispielBesonders with geburt := none } ⟨2046, 1, 2⟩ = .abgelaufen := by decide
+example : lage { beispielBesonders with geburt := none, tod := .nichtFeststellbar } ⟨2026, 1, 1⟩ = .laeuft ⟨2046, 1, 1⟩ := by decide
+example : lage { beispielBesonders with geburt := none, tod := .nichtFeststellbar } ⟨2100, 1, 1⟩ = .offen := by decide
 example : lage { beispielBesonders with tod := .lebt } ⟨2026, 1, 1⟩ = .gesperrtBisTod := by decide
 example : lage { beispielBesonders with tod := .offen } ⟨2046, 1, 1⟩ = .offen := by decide
 example : lage { beispielBesonders with einwilligung := true } ⟨2046, 1, 2⟩ = .abgelaufen := by decide
@@ -178,5 +220,19 @@ example : angebotSpaetestens ⟨2026, 1, 1⟩ false false = some ⟨2056, 1, 1�
 example : angebotSpaetestens ⟨2026, 1, 1⟩ true false = some ⟨2036, 1, 1⟩ := by decide
 example : angebotSpaetestens ⟨2026, 1, 1⟩ true true = none := by decide
 example : angebotSpaetestens ⟨2025, 8, 31⟩ false false = none := by decide
+
+-- Grenzen: erster Tag der Fassung
+example : lage beispielAkte ⟨2025, 9, 1⟩ = .laeuft ⟨2046, 1, 1⟩ := by decide
+example : sperrfristFunktion beispielAkte ⟨2010, 6, 1⟩ ⟨2025, 9, 1⟩ = .laeuft ⟨2030, 6, 1⟩ := by decide
+-- vor der Übergabe öffentlich: ohne besondere Daten oder mit Einwilligung keine Schutzfrist; mit besonderen Daten offen bis zum Ablauf
+example : lage { beispielBesonders with vorUebergabeOeffentlich := true } ⟨2026, 1, 1⟩ = .offen := by decide
+example : lage { beispielBesonders with vorUebergabeOeffentlich := true } ⟨2050, 1, 1⟩ = .abgelaufen := by decide
+example : lage { beispielBesonders with vorUebergabeOeffentlich := true, einwilligung := true } ⟨2026, 1, 1⟩ = .keineSchutzfrist := by decide
+example : sperrfristFunktion { beispielBesonders with vorUebergabeOeffentlich := true } ⟨2010, 6, 1⟩ ⟨2026, 1, 1⟩ = .offen := by decide
+example : sperrfristFunktion { beispielBesonders with vorUebergabeOeffentlich := true } ⟨2010, 6, 1⟩ ⟨2031, 1, 1⟩ = .abgelaufen := by decide
+example : sperrfristFunktion { beispielBesonders with vorUebergabeOeffentlich := true, einwilligung := true } ⟨2010, 6, 1⟩ ⟨2026, 1, 1⟩ = .keineSchutzfrist := by decide
+example : sperrfristFunktion { beispielAkte with vorUebergabeOeffentlich := true } ⟨2010, 6, 1⟩ ⟨2026, 1, 1⟩ = .keineSchutzfrist := by decide
+example : angebotSpaetestens ⟨2025, 9, 1⟩ false false = some ⟨2055, 9, 1⟩ := by decide
+example : sperrfristFunktion { beispielAkte with tod := .lebt } ⟨2010, 6, 1⟩ ⟨2031, 1, 1⟩ = .abgelaufen := by decide
 
 end AustrianLawLean.SbgArchivG

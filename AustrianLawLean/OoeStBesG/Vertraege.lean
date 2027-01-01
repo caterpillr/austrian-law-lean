@@ -40,7 +40,8 @@ Tag formuliert.
 
 ## Rechtsprechung
 
-Die Suche nach „Oö. Stellenbesetzungsgesetz“ (Vwgh, Lvwg, Vfgh; RIS, Stand 31. 12. 2026) ergab keinen Rechtssatz.
+Die Suche nach dem Titel des Oö. Stellenbesetzungsgesetzes (Vwgh, Lvwg, Vfgh; RIS, Stand 31. 12. 2026) ergab keinen Rechtssatz. Eine Suche in den Entscheidungstexten der Justiz
+am 1. 1. 2027 ergab keinen Treffer.
 
 ## Befunde
 

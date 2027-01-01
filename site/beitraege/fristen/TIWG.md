@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Tirol: nach einer Ablehnung oder einem Vertragsangebot zu Ihrem Antrag auf Weiterverwendung von Dokumenten schriftlich und begründet einen Bescheid verlangen | 2 Wochen | Zustellung | nicht sicher, früher handeln | Das Verlangen ist verspätet | [§ 14 IWG 2021](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037758/LTI40037758.html) · [Modell](AustrianLawLean/TirIWG/Verfahren.lean) |

@@ -49,6 +49,19 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
   vergangene Jahre; das Modell rechnet die Fassung am 1. Jänner 2027; `zahlungstermineAm`
   nennt Termine ab 2013, weil § 3 seither gleich ist.
 
+## Stellen
+
+@nicht-modelliert 20000915/p1: Zweck der Unterstützung: keine Rechtsfolge in der Berechnung.
+@nicht-modelliert 20000915/p2/abs1: Gesamtbetrag nach Gehaltsbändern: Eingabe `gesamtCent`, das Gesetz nennt keine Zahl.
+@key 20000915/p2/abs2
+@key 20000915/p2/abs3
+@nicht-modelliert 20000915/p3/abs1/satz1: Gewährung aus Landesmitteln: keine Frist.
+@key 20000915/p3/abs1/satz2
+@nicht-modelliert 20000915/p3/abs2/satz1: Neuberechnung selbst: nur der Stichtag (Satz 2) ist gerechnet.
+@key 20000915/p3/abs2/satz2
+@key 20000915/p4/abs1
+@nicht-modelliert 20000915/p4/abs2-3: Übergangsrecht für 2020 und 2025; gerechnet ist die Fassung am 1. Jänner 2027.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 2, 3, 4 Bgld LKFG | `zaehlend_plus_regierung`, `teilbetrag_exakt`, `zahlungstermineAm`

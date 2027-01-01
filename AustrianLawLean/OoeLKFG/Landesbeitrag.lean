@@ -13,8 +13,8 @@ Gesetzesnummer `10000338`; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. De
 ## Geltungsbeginn
 
 § 2 gilt in dieser Fassung ab 1. Jänner 2026. **Änderung zum 1. Jänner 2027:** Das Landesgesetz LGBl. Nr. 122/2026
-(kundgemacht 31. Dezember 2026, Artikel VIII) ersetzt in § 2 Abs 4 Satz 1 die Worte „für das Jahr 2026“ durch „für die Jahre
-2026 und 2027“. Das RIS führt diese Änderung im Abruf vom 31. Dezember 2026 noch nicht; das Modell rechnet sie aus der
+(kundgemacht 31. Dezember 2026, Artikel VIII) ersetzt in § 2 Abs 4 Satz 1 die Worte für das Jahr 2026 durch die Worte für die Jahre
+2026 und 2027. Das RIS führt diese Änderung im Abruf vom 31. Dezember 2026 noch nicht; das Modell rechnet sie aus der
 Kundmachung im Landesgesetzblatt und übernimmt sie ab 1. Jänner 2027. Die RIS-Dokumentnummer von § 2 ist die
 Fassung bis dahin. Der Grundbetrag 2018 (§ 2 Abs 1 Satz 1) ist der Ausgang; die
 Anpassung seither ist nach Indexzahlen zu rechnen, die das Gesetz nicht nennt. Das Modell nimmt sie als Eingabe.
@@ -66,6 +66,30 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * **§ 4 Abs 1 Satz 2** (früherer Abruf von Beiträgen aus der zweiten Rate auf begründetes Ersuchen): Ermessen, keine Pflicht.
 * **§ 5 Abs 2** (Nachfrist, Wirtschaftsprüfer, Veröffentlichung des Ergebnisses): Ermessen und angemessene Frist, nicht gerechnet.
 * **§ 6** (Vollziehung durch die Landtagsdirektion): Zuständigkeit ohne Rechtsfolge in der Berechnung.
+
+## Stellen
+
+@nicht-modelliert 10000338/p1/abs1: Anspruch auf Beiträge: wird nicht geprüft.
+@nicht-modelliert 10000338/p1/abs2: Verwendungszweck: keine Rechtsfolge in der Berechnung.
+@key 10000338/p1/abs3
+@nicht-modelliert 10000338/p2/abs1/satz1: Grundbetrag 2018: Ausgangswert, die Funktionen nehmen den Vorjahresbetrag als Eingabe.
+@key 10000338/p2/abs1/satz2
+@nicht-modelliert 10000338/p2/abs1/satz3-4: Anmerkung ohne Regelung.
+@key 10000338/p2/abs2
+@key 10000338/p2/abs3/satz1
+@nicht-modelliert 10000338/p2/abs3/satz2-3: Anmerkung ohne Regelung.
+@key 10000338/p2/abs4/satz1
+@nicht-modelliert 10000338/p2/abs4/satz2-3: Anmerkung ohne Regelung.
+@nicht-modelliert 10000338/p3/abs1: Mitteilung der Höhe und Überprüfung auf Antrag binnen zwei Wochen ab Zustellung: keine Funktion rechnet diese Frist; wer sie braucht, muss sie selbst berechnen.
+@nicht-modelliert 10000338/p3/abs2/satz1: Neuberechnung selbst: nur der Stichtag (Satz 2) ist gerechnet.
+@key 10000338/p3/abs2/satz2
+@key 10000338/p4/abs1/satz1
+@nicht-modelliert 10000338/p4/abs1/satz2: Früherer Abruf auf Ersuchen: Ermessen.
+@nicht-modelliert 10000338/p4/abs2: Aliquoter Restbetrag am Ende einer Gesetzgebungsperiode: Bruch nicht eindeutig; keine Funktion rechnet ihn.
+@nicht-modelliert 10000338/p4/abs3: Rücklage: Befugnis ohne Rechenschritt.
+@nicht-modelliert 10000338/p5/abs1/satz1-2: Aufzeichnungen und Prüfung durch Wirtschaftsprüfer: keine Frist.
+@key 10000338/p5/abs1/satz3
+@nicht-modelliert 10000338/p5/abs2: Nachfrist und Ersatzprüfung: Ermessen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

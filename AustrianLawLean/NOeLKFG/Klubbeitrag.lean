@@ -60,6 +60,20 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
   `klubAnteilCent?` ist deshalb nur eine Untergrenze.
 * **§ 5 Satz 2** (Außerkrafttreten des Gesetzes von 1972): Übergangsrecht für vor 1975.
 
+## Stellen
+
+@key 20000017/p1/abs1
+@key 20000017/p1/abs2
+@nicht-modelliert 20000017/p2/abs1/satz1: Anspruch auf den Beitrag zur Erfüllung der Aufgaben: wird nicht geprüft.
+@nicht-modelliert 20000017/p2/abs1/satz2: Befugnis, Parteien heranzuziehen: keine Rechtsfolge in der Berechnung.
+@key 20000017/p2/abs2/satz1-2
+@key 20000017/p2/abs3
+@key 20000017/p2/abs4/satz1-2
+@key 20000017/p3/abs1-2
+@nicht-modelliert 20000017/p3/abs3: Neuberechnung der Teilbeträge: keine Funktion rechnet sie.
+@nicht-modelliert 20000017/p4: Erhöhung nach dem Gehalt der Dienstklasse VII: die Gehälter stehen nicht im Gesetz; die Beträge sind nur Untergrenzen.
+@nicht-modelliert 20000017/p5: Inkrafttreten 1975 und Außerkrafttreten von 1972: `klubBildetAm` rechnet erst ab der Fassung 2015.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubBildetAm`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`

@@ -155,10 +155,11 @@ theorem beispiel_management61 :
 darüber, ist offen, ob ‚die drei besten Ergebnisse‘ Personen oder Punktezahlen meint. `nein`: höchstens zwei liegen darüber und höchstens drei sind mindestens so gut (sie
 selbst eingerechnet), sie gehört sicher zu den drei besten. `offen`: Gleichstand an der Grenze zum vierten Platz. Der Text sagt
 „können“: die Kommission darf, muss aber nicht ausscheiden. Das Ergebnis gilt für die Befugnis, nicht für die Pflicht.
-`ergebnisse` enthält das Ergebnis der Person selbst. Vor dem 1. 10. 2025 eingeleitet: `offen` (andere Fassung).
+`ergebnisse` enthält das Ergebnis der Person selbst; steht `p` nicht in der Liste, ist es `offen` (die Eingabe ist
+unvollständig oder falsch). Vor dem 1. 10. 2025 eingeleitet: `offen` (andere Fassung).
 @key 20001100/p3@LSB40029941/abs2 -/
 def vorauswahlAusscheiden (stichtag : Datum) (ergebnisse : List Nat) (p : Nat) : Wertung :=
-  if !Datum.le ⟨2025, 10, 1⟩ stichtag then offen
+  if !Datum.le ⟨2025, 10, 1⟩ stichtag || !ergebnisse.contains p then offen
   else if 3 ≤ (ergebnisse.filter (fun x => decide (p < x))).eraseDups.length then ja
   else if (ergebnisse.filter (fun x => decide (p ≤ x))).length ≤ 3 then nein
   else offen
@@ -179,6 +180,10 @@ theorem beispiel_vorauswahl_alt :
 /-- **Beispiel:** Bei zwei Bewerbungen mit 70 Punkten auf Platz drei und vier ist die Grenze offen. -/
 theorem beispiel_vorauswahl_gleichstand :
     vorauswahlAusscheiden ⟨2026, 3, 2⟩ [90, 80, 70, 70] 70 = offen := by
+  decide
+
+/-- **Beispiel:** Ein Ergebnis, das nicht in der Liste steht, wird nicht beurteilt. -/
+theorem sbgobjv_vorauswahl_fremd : vorauswahlAusscheiden ⟨2026, 3, 2⟩ [90, 80, 70] 60 = offen := by
   decide
 
 /-- Endbewertung (§ 7 Abs 1): fachliche und persönliche Kriterien, je höchstens 50 Punkte, gleich gewichtet. -/
@@ -301,21 +306,24 @@ def mitFrauenvorzug (gutachten : Bool) (ausnahme : Wertung) (frauIst mannIst and
 
 /-- Endauswahl (§ 7 Abs 1 und Abs 3): die höhere Gesamtbewertung geht vor; bei Gleichstand nacheinander Z 1 (Frauen, wenn unter 50 % in
 der Modellfunktion oder Gruppe), Z 2 (arbeitslos) und Z 3 (alleinige Familienerhalter, Kinder). `ausnahme`: Die Kriterien überwiegen
-zugunsten des Mannes. Vor dem 1. 10. 2025 eingeleitet: `offen`.
+zugunsten des Mannes. Vor dem 1. 10. 2025 eingeleitet: `offen`. Hat eine der beiden Bewertungen mehr als 50 fachliche
+oder persönliche Punkte (§ 7 Abs 1 Satz 3), gibt es keine Reihung (`none`).
 @key 20001100/p7@LSB40029943/abs1
 @key 20001100/p7@LSB40029943/abs3 -/
-def endauswahl (stichtag : Datum) (x y : Person) (unter50 gutachten : Bool) (ausnahme : Wertung) : Rang :=
-  if !Datum.le ⟨2025, 10, 1⟩ stichtag then .offen
-  else if y.punkte.gesamt < x.punkte.gesamt then .a
-  else if x.punkte.gesamt < y.punkte.gesamt then .b
-  else if x.frau && !y.frau && unter50 then mitFrauenvorzug gutachten ausnahme .a .b (reihungZ2Z3 x y)
-  else if y.frau && !x.frau && unter50 then mitFrauenvorzug gutachten ausnahme .b .a (reihungZ2Z3 x y)
-  else reihungZ2Z3 x y
+def endauswahl (stichtag : Datum) (x y : Person) (unter50 gutachten : Bool) (ausnahme : Wertung) : Option Rang :=
+  if !(endbewertungZulaessig x.punkte && endbewertungZulaessig y.punkte) then none
+  else if !Datum.le ⟨2025, 10, 1⟩ stichtag then some .offen
+  else if y.punkte.gesamt < x.punkte.gesamt then some .a
+  else if x.punkte.gesamt < y.punkte.gesamt then some .b
+  else if x.frau && !y.frau && unter50 then some (mitFrauenvorzug gutachten ausnahme .a .b (reihungZ2Z3 x y))
+  else if y.frau && !x.frau && unter50 then some (mitFrauenvorzug gutachten ausnahme .b .a (reihungZ2Z3 x y))
+  else some (reihungZ2Z3 x y)
 
 /-- Die höhere Gesamtbewertung geht jedem Merkmal des § 7 Abs 3 vor. -/
 theorem endauswahl_punkte_vor (d : Datum) (x y : Person) (u g : Bool) (w : Wertung) (hd : Datum.le ⟨2025, 10, 1⟩ d = true)
-    (h : y.punkte.gesamt < x.punkte.gesamt) : endauswahl d x y u g w = .a := by
-  simp [endauswahl, hd, h]
+    (hx : endbewertungZulaessig x.punkte = true) (hy : endbewertungZulaessig y.punkte = true)
+    (h : y.punkte.gesamt < x.punkte.gesamt) : endauswahl d x y u g w = some .a := by
+  simp [endauswahl, hd, hx, hy, h]
 
 /-- **Beispieldaten:** eine beschäftigte Frau und ein arbeitsloser Mann mit je 80 Punkten. -/
 def musterFrau : Person := ⟨⟨40, 40⟩, true, false, true, false, 0⟩
@@ -327,19 +335,21 @@ example : reihungZ2Z3 musterMannArbeitslos ⟨⟨40, 40⟩, false, false, false,
 
 /-- **Beispiel:** Bei Gleichstand geht mit Frauenvorzug die Frau vor, ohne ihn (Anteil mindestens 50 %) der arbeitslose Mann. -/
 theorem beispiel_endauswahl_z1 :
-    endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true true nein = .a ∧
-      endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos false true nein = .b ∧
-      endauswahl ⟨2026, 3, 2⟩ musterMannArbeitslos musterFrau true true nein = .b := by
+    endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true true nein = some .a ∧
+      endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos false true nein = some .b ∧
+      endauswahl ⟨2026, 3, 2⟩ musterMannArbeitslos musterFrau true true nein = some .b := by
   decide
 
 /-- **Beispiel:** Überwiegt die Ausnahme und ist der Mann arbeitslos, liegt er nach beiden Lesarten vorne; ohne Gutachten offen. -/
 theorem beispiel_endauswahl_ausnahme :
-    endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true true ja = .b ∧
-      endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true false nein = .offen ∧
-      endauswahl ⟨2026, 3, 2⟩ musterFrau { musterMannArbeitslos with arbeitslos := false } true true ja = .offen ∧
+    endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true true ja = some .b ∧
+      endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true false nein = some .offen ∧
+      endauswahl ⟨2026, 3, 2⟩ musterFrau { musterMannArbeitslos with arbeitslos := false } true true ja = some .offen ∧
       endauswahl ⟨2026, 3, 2⟩ { musterFrau with arbeitslos := true, beschaeftigt := false } { musterMannArbeitslos with arbeitslos := false } true true offen
-        = .offen ∧
-      endauswahl ⟨2025, 9, 30⟩ musterFrau musterMannArbeitslos true true nein = .offen := by
+        = some .offen ∧
+      endauswahl ⟨2025, 9, 30⟩ musterFrau musterMannArbeitslos true true nein = some .offen ∧
+      endauswahl ⟨2026, 3, 2⟩ { musterFrau with punkte := ⟨60, 40⟩ } musterMannArbeitslos true true nein = none ∧
+      endauswahl ⟨2026, 3, 2⟩ musterFrau { musterMannArbeitslos with punkte := ⟨40, 51⟩ } true true nein = none := by
   decide
 
 /-- **Beispiel:** Zwei alleinige Familienerhalter: drei Kinder gehen zweien vor, gleich viele trennen nicht. -/
@@ -348,37 +358,51 @@ theorem beispiel_reihung_kinder :
       reihungZ2Z3 ⟨⟨40, 40⟩, false, false, false, true, 2⟩ ⟨⟨40, 40⟩, false, false, false, true, 2⟩ = .gleichrang := by
   decide
 
-/-- Interne und externe Ausschreibung (§ 2 Abs 1). Bei einer Führungsfunktion nach § 3 Abs 4 S.OG (`abs4`) darf extern erst ausgeschrieben
-werden, wenn die interne Ausschreibung nicht erfolgreich war (`intern = nein`); sind vorher Gründe da, dass sie nicht genug geeignete Bewerber
-bringt (`gleichzeitigGruende`), darf gleichzeitig ausgeschrieben werden. Ist die interne Ausschreibung erfolgreich, ist die externe nicht
-zulässig (`nein`). Bei Funktionen nach § 3 Abs 3 S.OG sind beide gleichzeitig: `ja`.
-@key 20001100/p2@LSB40019836/abs1 -/
-def externAusschreibenZulaessig (stichtag : Datum) (abs4 : Bool) (intern : Wertung) (gleichzeitigGruende : Bool) : Wertung :=
-  if !Datum.le ⟨2017, 9, 1⟩ stichtag then offen
-  else if !abs4 then ja
-  else if gleichzeitigGruende then ja
-  else match intern with
-    | ja => nein
-    | nein => ja
-    | offen => offen
+/-- Art der Führungsfunktion nach dem S.OG: § 3 Abs 3 (öffentliche Ausschreibung), § 3 Abs 4 (sonstige Führungskräfte) oder
+keine der beiden. -/
+inductive AusschreibungsFunktion where
+  | abs3
+  | abs4
+  | sonstige
+  deriving DecidableEq, Repr
 
-/-- **Beispiel:** Erfolglose interne Ausschreibung, danach extern: zulässig; erfolgreiche interne: extern nicht zulässig. -/
-theorem beispiel_extern :
-    externAusschreibenZulaessig ⟨2026, 3, 2⟩ true nein false = ja ∧
-      externAusschreibenZulaessig ⟨2026, 3, 2⟩ true ja false = nein ∧
-      externAusschreibenZulaessig ⟨2017, 8, 31⟩ true ja false = offen := by
+/-- Darf (auch) öffentlich ausgeschrieben werden? § 2 Abs 1. Abs 3: gleichzeitig mit der internen Ausschreibung, `ja`. Abs 4:
+sind schon vorher Gründe da, dass die interne Ausschreibung nicht genug geeignete Bewerbungen bringt (`gleichzeitigGruende`),
+`ja`; war die interne Ausschreibung nicht erfolgreich (`intern = nein`), `ja`. War sie erfolgreich oder ist das offen, `offen`:
+der Text sagt ‚grundsätzlich‘, er nennt weitere Fälle nicht abschließend. Andere Stellen regelt § 2 nicht: `offen`.
+@key 20001100/p2@LSB40019836/abs1 -/
+def externAusschreibenZulaessig (stichtag : Datum) (art : AusschreibungsFunktion) (intern : Wertung)
+    (gleichzeitigGruende : Bool) : Wertung :=
+  if !Datum.le ⟨2017, 9, 1⟩ stichtag then offen
+  else match art with
+    | .sonstige => offen
+    | .abs3 => ja
+    | .abs4 => if gleichzeitigGruende then ja else match intern with
+      | nein => ja
+      | _ => offen
+
+/-- **Beispiel:** Erfolglose interne Ausschreibung, danach extern: zulässig; erfolgreiche interne: offen. -/
+theorem sbgobjv_beispiel_extern :
+    externAusschreibenZulaessig ⟨2026, 3, 2⟩ .abs4 nein false = ja ∧
+      externAusschreibenZulaessig ⟨2026, 3, 2⟩ .abs4 ja false = offen ∧
+      externAusschreibenZulaessig ⟨2026, 3, 2⟩ .abs4 offen false = offen ∧
+      externAusschreibenZulaessig ⟨2026, 3, 2⟩ .abs4 ja true = ja ∧
+      externAusschreibenZulaessig ⟨2026, 3, 2⟩ .abs3 ja false = ja ∧
+      externAusschreibenZulaessig ⟨2026, 3, 2⟩ .sonstige nein true = offen ∧
+      externAusschreibenZulaessig ⟨2017, 8, 31⟩ .abs4 nein false = offen := by
   decide
 
 /-- Interne Bewerbung (§ 2 Abs 3): offen allen Landesbediensteten, die das Anforderungsprofil erfüllen (gleich in welchem Bereich
-des Landesdienstes die Stelle liegt). Lesart (Umkehrschluss): Andere
-Personen sind in der internen Ausschreibung nicht zugelassen.
+des Landesdienstes die Stelle liegt): `ja`. Wer nicht im Landesdienst ist oder das Profil nicht erfüllt: Dazu sagt die
+Verordnung nichts (kein „nur“), `offen`. Ob das Profil erfüllt ist, ist eine Wertung.
 @key 20001100/p2@LSB40019836/abs3 -/
-def internBewerbenZulaessig (landesbediensteter profilErfuellt : Bool) : Bool :=
-  landesbediensteter && profilErfuellt
+def internBewerbenZulaessig (landesbediensteter : Bool) (profilErfuellt : Wertung) : Wertung :=
+  if landesbediensteter && profilErfuellt == ja then ja else offen
 
-/-- **Beispiel:** Eine Landesbedienstete mit Profil bewirbt sich intern; eine Person außerhalb des Landesdienstes nicht. -/
-theorem beispiel_intern_bewerben :
-    internBewerbenZulaessig true true = true ∧ internBewerbenZulaessig false true = false := by
+/-- **Beispiel:** Eine Landesbedienstete mit Profil kann sich intern bewerben; für andere ist es offen. -/
+theorem sbgobjv_beispiel_intern_bewerben :
+    internBewerbenZulaessig true ja = ja ∧ internBewerbenZulaessig false ja = offen ∧
+      internBewerbenZulaessig true nein = offen ∧ internBewerbenZulaessig true offen = offen := by
   decide
 
 /-- Maximalentfernung zwischen Dienstort und Wohnort (§ 6). Nur bei Arbeitsplätzen mit regelmäßigen Rufbereitschaften im Winterdienst
@@ -399,6 +423,38 @@ theorem beispiel_maximalentfernung :
 /-- Verfahrensbeginn vor dem 1. 10. 2025 (§ 8 Abs 5): Datum-Beispiel für die Grenze. -/
 theorem beispiel_neuesRecht_grenze :
     neuesRecht ⟨2025, 9, 30⟩ = offen ∧ neuesRecht ⟨2025, 10, 1⟩ = ja := by
+  decide
+
+/-- **Beispiel:** Die Höchstzahlen selbst sind zulässig. -/
+theorem sbgobjv_hoechstzahlen :
+    punkteZulaessig .uebrige ⟨60, 20, 20, 20⟩ = true ∧ hoechstpunkte .fuehrungskraft = 90 ∧ hoechstpunkte .uebrige = 120 ∧
+      endbewertungZulaessig ⟨50, 50⟩ = true ∧ (⟨30, 20⟩ : Endbewertung).gesamt = 50 := by
+  decide
+
+/-- **Beispiel:** Erster Tag des Frauenvorzugs, offene Ausnahme, erste Tage der Ausschreibungs- und Entfernungsregel. -/
+theorem sbgobjv_erste_tage :
+    frauenVorzug ⟨2017, 12, 1⟩ true true false true true nein = ja ∧ frauenVorzug ⟨2026, 3, 2⟩ true true false true true offen = offen ∧
+      externAusschreibenZulaessig ⟨2017, 9, 1⟩ .abs3 ja false = ja ∧ maximalentfernungMoeglich ⟨2017, 9, 1⟩ true 15000 = ja ∧
+      maximalentfernungMoeglich ⟨2017, 8, 31⟩ true 15000 = offen := by
+  decide
+
+/-- **Beispiel:** Arbeitslos gegen beschäftigt, alleinige Familienerhalter und Kinderzahl in beide Richtungen. -/
+theorem sbgobjv_vorrang_faelle :
+    vorrangArbeitslos true false false true = some true ∧ vorrangArbeitslos false true true false = some false ∧
+      vorrangArbeitslos false true false true = none ∧ vorrangArbeitslos true false true true = none ∧
+      vorrangFamilie true false 0 0 = some true ∧ vorrangFamilie false true 0 0 = some false ∧
+      vorrangFamilie true true 3 1 = some true ∧ vorrangFamilie false false 3 1 = none ∧
+      reihungZ2Z3 musterMannArbeitslos musterFrau = .a ∧
+      reihungZ2Z3 ⟨⟨40, 40⟩, false, false, false, true, 1⟩ ⟨⟨40, 40⟩, false, false, false, false, 0⟩ = .a := by
+  decide
+
+/-- **Beispiel:** Höhere Punkte der zweiten Person; zwei Männer ohne Gutachten; Ausnahme zugunsten des arbeitslosen Mannes. -/
+theorem sbgobjv_endauswahl_faelle :
+    endauswahl ⟨2026, 3, 2⟩ musterFrau { musterMannArbeitslos with punkte := ⟨40, 41⟩ } true true nein = some .b ∧
+      endauswahl ⟨2026, 3, 2⟩ musterMannArbeitslos musterMannArbeitslos true false nein = some .gleichrang ∧
+      endauswahl ⟨2026, 3, 2⟩ musterMannArbeitslos musterFrau true true ja = some .a ∧
+      endauswahl ⟨2026, 3, 2⟩ { musterMannArbeitslos with arbeitslos := false } musterFrau true true ja = some .offen ∧
+      endauswahl ⟨2026, 3, 2⟩ musterFrau musterFrau true false nein = some .gleichrang := by
   decide
 
 end AustrianLawLean.SbgObjV.Auswahl

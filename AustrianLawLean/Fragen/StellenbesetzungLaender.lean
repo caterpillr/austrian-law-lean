@@ -1,118 +1,85 @@
 import AustrianLawLean.SbgObjV.Auswahl
-import AustrianLawLean.KrntStBesG.Vertraege
-import AustrianLawLean.OoeStBesG.Vertraege
-import AustrianLawLean.StBesG.Geltungsbereich
-import AustrianLawLean.BgldVertragsschablonenV.Schablonen
+import AustrianLawLean.SbgObjG.Bewerbungsfrist
+import AustrianLawLean.Vertragsschablonen.Entgelt
 
 /-!
 # Fragen: Auswahl und Verträge bei Leitungsfunktionen in den Ländern
 
-Beispielfragen zu Salzburg (Objektivierungsverordnung 2017), Kärnten, Oberösterreich, Steiermark und Burgenland
-(Stellenbesetzungsgesetze und Burgenländische Vertragsschablonen). Die Antworten gelten für Verfahren und Verträge im Jahr 2027.
-Keine Rechtsauskunft. Siehe README.
+Fragen zu Salzburg (Objektivierungsgesetz und -verordnung 2017) und zu den Vertragsschablonen in Kärnten, Oberösterreich, Steiermark
+und Burgenland. Die Antworten gelten für Verfahren und Verträge im Jahr 2027. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.StellenbesetzungLaender
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Sie bewerben sich beim Land Salzburg um eine Stelle als Führungskraft nach § 3 Abs 3 Z 1 bis 3 des Salzburger Objektivierungsgesetzes. Kann die Kommission Ihnen für
-Ihre fachlichen Voraussetzungen 31 Punkte geben?
-    **Antwort:** Nein. Bei diesen Führungskräften sind dafür höchstens 30 Punkte möglich (§ 3 Abs 4 Z 1 Objektivierungsverordnung 2017). -/
-theorem frage_sbg_fachpunkte :
-    SbgObjV.Auswahl.punkteZulaessigAm ⟨2027, 2, 1⟩ .fuehrungskraft ⟨31, 0, 0, 0⟩ = some false := by
-  decide
+/-- **Frage:** Eine Führungsfunktion beim Land Salzburg wird nur in einem Medium ausgeschrieben, die Anzeige erscheint am Montag,
+    1. März 2027. Genügt eine Bewerbungsfrist bis 12. März 2027?
+    **Antwort:** Nein. Die Frist muss mindestens zwei Wochen ab dem Erscheinen betragen, frühestens also bis 15. März 2027. Erscheint die
+    Anzeige in mehreren Medien, zählt die zuletzt veröffentlichte (§ 3 Abs 7 Salzburger Objektivierungsgesetz 2017). -/
+theorem frage_sbg_bewerbungsfrist :
+    SbgObjG.bewerbungsfristGenuegt [⟨2027, 3, 1⟩] ⟨2027, 3, 12⟩ = nein ∧
+    SbgObjG.bewerbungsfristGenuegt [⟨2027, 3, 1⟩] ⟨2027, 3, 15⟩ = ja := by
+  decide +kernel
 
-/-- **Frage:** Bei einer Führungsposition im Land Salzburg haben Sie in der Vorauswahl 60 Punkte, drei andere haben 90, 80 und 70. Darf
-die Kommission Sie aus dem Verfahren nehmen?
-    **Antwort:** Ja. Wer nicht zu den drei besten gehört, kann ausgeschieden werden, muss es aber nicht (§ 3 Abs 2
-Objektivierungsverordnung 2017). -/
+/-- **Frage:** Bei der Vorauswahl für eine Führungsfunktion im Land Salzburg haben Sie 60 Punkte, drei andere 90, 80 und 70. Darf die
+    Kommission Sie aus dem Verfahren nehmen?
+    **Antwort:** Ja. Wer nicht zu den drei Besten gehört, kann ausgeschieden werden, muss es aber nicht (§ 3 Abs 2 Objektivierungsverordnung
+    2017). -/
 theorem frage_sbg_vorauswahl :
     SbgObjV.Auswahl.vorauswahlAusscheiden ⟨2027, 2, 1⟩ [90, 80, 70, 60] 60 = ja := by
   decide
 
-/-- **Frage:** Sie sind eine Frau und bewerben sich beim Land Salzburg um eine Führungsfunktion. Ein Mann und Sie haben gleich viele Punkte, mehr als alle anderen; in der Dienststelle ist ein
-Drittel der Führungskräfte weiblich, das Gutachten der Gleichbehandlungskommission liegt vor, und nichts spricht überwiegend für ihn.
-Werden Sie vorgezogen?
+/-- **Frage:** Sie sind eine Frau und bewerben sich beim Land Salzburg um eine Führungsfunktion. Ein Mann und Sie haben gleich viele
+    Punkte, mehr als alle anderen; ein Drittel der Führungskräfte in der Dienststelle ist weiblich, das Gutachten der
+    Gleichbehandlungskommission liegt vor, und nichts spricht überwiegend für ihn. Werden Sie vorgezogen?
     **Antwort:** Ja. Bis die Hälfte der Führungskräfte Frauen sind, ist bei gleicher Bestqualifikation die Frau vorzuziehen (§ 4 Abs 2
-Objektivierungsverordnung 2017). -/
+    Objektivierungsverordnung 2017). -/
 theorem frage_sbg_frauenvorzug :
     SbgObjV.Auswahl.frauenVorzug ⟨2027, 2, 1⟩ true true false (SbgObjV.Auswahl.anteilUnterHaelfte 1 3) true nein = ja := by
   decide
 
-/-- **Frage:** Sie werden in Kärnten Geschäftsführerin einer Landesgesellschaft, und kein Gesetz nennt eine Dauer für diese Funktion.
-Darf die Vertragsschablone eine Befristung auf sieben Jahre vorsehen?
-    **Antwort:** Nein. Ohne eigene gesetzliche Frist sind höchstens fünf Jahre zu vereinbaren (§ 2 Abs 4 K-StBesG). -/
-theorem frage_krnt_befristung :
-    KrntStBesG.Vertraege.befristungZulaessig ⟨2027, 2, 1⟩ none 84 = nein := by
-  decide
-
-/-- **Frage:** Sie leiten eine Kärntner Anstalt des Landes. Reicht es für die Obergrenze, wenn Ihr Jahresbezug ohne Erfolgsprämie unter
-dem Höchstbezug liegt, mit der Prämie aber darüber?
-    **Antwort:** Nein. Bezug und erfolgsabhängige Leistungen dürfen bei solchen Anstalten zusammen den höchsten Jahresbezug nach dem
-Kärntner Bezügegesetz nicht übersteigen (§ 2 Abs 3 K-StBesG). -/
+/-- **Frage:** Sie leiten eine Anstalt des Landes Kärnten mit 25 Vollzeitstellen und 5 Millionen Euro Umsatz. Angenommen, der
+    Gesamtjahresbezug des Landeshauptmanns wäre 200 000 Euro: Darf Ihr Vertrag 150 000 Euro Jahresbezug ohne Prämie vorsehen?
+    **Antwort:** Nein. Bei dieser Größe sind höchstens 100 000 Euro möglich, die Hälfte des Bezugs des Landeshauptmanns. Dazu kommt: Bezug
+    und Erfolgsprämien dürfen zusammen nie über dessen Bezug liegen, und die Prämien höchstens zwei Monatsgehälter betragen. Sachleistungen
+    zählen zum Bezug. Für eine Gesellschaft, die überwiegend im Wettbewerb steht und nicht überwiegend aus Budgetmitteln finanziert wird, gibt es keine Obergrenze,
+    wohl aber höchstens 70 % des Bezugs als Prämien (§ 3 Abs 3 Z 4 Kärntner Vertragsschablonenverordnung). -/
 theorem frage_krnt_hoechstbezug :
-    KrntStBesG.Vertraege.hoechstbezugGewahrt ⟨2027, 2, 1⟩ (KrntStBesG.Vertraege.hoechstbezugGilt true offen offen)
-      20000000 3000000 (some 22000000) = nein := by
+    Vertragsschablonen.Entgelt.krntEntgeltGewahrt ⟨2027, 2, 1⟩ true offen offen 25 500000000 15000000 0 (some 20000000) = nein ∧
+    Vertragsschablonen.Entgelt.krntEntgeltGewahrt ⟨2027, 2, 1⟩ true offen offen 25 500000000 10000000 0 (some 20000000) = ja := by
   decide
 
-/-- **Frage:** In Oberösterreich halten zwei Gemeinden je die Hälfte an einem Unternehmen und einigen sich nicht, welche Regeln für
-den Vertrag der Geschäftsführung gelten. Das Unternehmen sitzt in keiner der beiden. Zählen die Regeln der größeren Gemeinde?
-    **Antwort:** Ja. Dann sind die Regeln der Gemeinde mit mehr Einwohnern heranzuziehen (§ 4 Abs 3 Oö. Stellenbesetzungsgesetz 2000). -/
-theorem frage_ooe_schablone :
-    OoeStBesG.Vertraege.massgeblicheSchablone ⟨2027, 2, 1⟩ ⟨50, false, 9000⟩ [⟨50, false, 1000⟩, ⟨50, false, 9000⟩] none = ja := by
+/-- **Frage:** Darf Ihr Vertrag als Geschäftsführerin eines Landesunternehmens in Kärnten, Oberösterreich, der Steiermark oder dem Burgenland
+    40 Werktage Urlaub im Jahr vorsehen?
+    **Antwort:** Nein. Höchstens 36 Werktage, vorausgesetzt, die Vorgaben des jeweiligen Landes gelten für Ihr Unternehmen. Nicht genommener
+    Urlaub verfällt nach dem Vertrag zwei Jahre nach Ende des Jahres, in dem er entstanden ist (Kärnten § 3 Abs 3 Z 12, Oberösterreich und
+    Steiermark § 2 Abs 3 Z 12, Burgenland § 3 Z 12 der jeweiligen Vertragsschablonen). -/
+theorem frage_laender_urlaub :
+    Vertragsschablonen.Schema.urlaubGewahrt .kaernten ⟨2027, 2, 1⟩ 40 = nein ∧
+    Vertragsschablonen.Schema.urlaubGewahrt .oberoesterreich ⟨2027, 2, 1⟩ 40 = nein ∧
+    Vertragsschablonen.Schema.urlaubGewahrt .steiermark ⟨2027, 2, 1⟩ 40 = nein ∧
+    Vertragsschablonen.Schema.urlaubGewahrt .burgenland ⟨2027, 2, 1⟩ 40 = nein := by
   decide
 
-/-- **Frage:** An einem oberösterreichischen Landesunternehmen mit Sitz in Salzburg sind Oberösterreich und Salzburg gleich hoch beteiligt. Darf die
-Landesregierung statt ihrer Vertragsschablonen andere Rahmenbedingungen festlegen, die denselben Grundsätzen entsprechen?
-    **Antwort:** Ja. Das ist bei gleich hoher Beteiligung eines anderen Bundeslandes und Sitz außerhalb Oberösterreichs möglich, wenn es
-um eine Landesunternehmung geht (§ 4 Abs 2 Oö. Stellenbesetzungsgesetz 2000). -/
-theorem frage_ooe_andere_rahmen :
-    OoeStBesG.Vertraege.andereRahmenZulaessig ⟨2027, 2, 1⟩ true true true ja = ja := by
+/-- **Frage:** Ihr Vertrag als Leiterin eines Landesunternehmens in Kärnten, Oberösterreich, der Steiermark oder dem Burgenland, geschlossen
+    2026, enthält die vorgesehene Kündigungsklausel. Die Kündigung aus einem wichtigen Grund ohne Ihr Verschulden kommt am 1. Juli 2027 an. Kann
+    sie den Vertrag schon mit Jahresende beenden?
+    **Antwort:** Nein. Die Kündigungsfrist ist ein halbes Jahr zum Ende eines Kalendervierteljahres, frühestens also zum 31. März 2028 (Kärnten § 3 Abs 3 Z 1, Oberösterreich und Steiermark § 2 Abs 3 Z 1, Burgenland § 3 Z 1 der jeweiligen
+    Vertragsschablonen). -/
+theorem frage_laender_kuendigung :
+    Vertragsschablonen.Schema.kuendigungsEnde? .kaernten ⟨2026, 3, 2⟩ ⟨2027, 7, 1⟩ = some ⟨2028, 3, 31⟩ ∧
+    Vertragsschablonen.Schema.kuendigungsEnde? .oberoesterreich ⟨2026, 3, 2⟩ ⟨2027, 7, 1⟩ = some ⟨2028, 3, 31⟩ ∧
+    Vertragsschablonen.Schema.kuendigungsEnde? .steiermark ⟨2026, 3, 2⟩ ⟨2027, 7, 1⟩ = some ⟨2028, 3, 31⟩ ∧
+    Vertragsschablonen.Schema.kuendigungsEnde? .burgenland ⟨2026, 3, 2⟩ ⟨2027, 7, 1⟩ = some ⟨2028, 3, 31⟩ := by
   decide
 
-/-- **Frage:** Das Land Steiermark und andere Gebietskörperschaften halten je die Hälfte an einem Unternehmen in der Steiermark. Gelten
-für den Vertrag der Geschäftsführung die steirischen Vorgaben zur Stellenbesetzung?
-    **Antwort:** Nein. Der Anteil des Landes muss größer sein als der aller anderen Gebietskörperschaften zusammen (§ 1 Steiermärkisches
-Stellenbesetzungsgesetz). -/
-theorem frage_stmk_geltung :
-    StBesG.Geltungsbereich.stmkGeltung ⟨2027, 2, 1⟩ true 50 50 = nein := by
-  decide
-
-/-- **Frage:** In der Steiermark liegt Ihr Grundgehalt samt Erfolgsanteil über dem höchsten Jahresbezug nach dem Landes-Bezügegesetz.
-Darf die Vertragsschablone das vorsehen?
-    **Antwort:** Nein. Das gesamte Jahresentgelt darf diesen Bezug nicht übersteigen (§ 2 Abs 2 Steiermärkisches
-Stellenbesetzungsgesetz). -/
+/-- **Frage:** In der Steiermark liegt Ihr Grundgehalt samt Erfolgsanteil über dem höchsten Jahresbezug nach dem Steiermärkischen
+    Landes-Bezügegesetz. Darf Ihr Vertrag als Leiterin eines Landesunternehmens das vorsehen?
+    **Antwort:** Nein. Das gesamte Jahresentgelt darf diesen Bezug nicht übersteigen (§ 2 Abs 3 Z 4 Steiermärkische
+    Vertragsschablonenverordnung). -/
 theorem frage_stellenbesetzunglaender_stmk_entgelt :
-    StBesG.Geltungsbereich.stmkHoechstbezugGewahrt ⟨2027, 2, 1⟩ 30000000 (some 25000000) = nein := by
-  decide
-
-/-- **Frage:** Im Burgenland halten das Land 30 %, die Gemeinden 30 % und andere Gebietskörperschaften 40 % an einem vom
-Rechnungshof geprüften Unternehmen. Gilt das Burgenländische Stellenbesetzungsgesetz?
-    **Antwort:** Ja. Land und Gemeinden halten zusammen mehr als die anderen (§ 1 Burgenländisches Stellenbesetzungsgesetz). -/
-theorem frage_bgld_geltung :
-    StBesG.Geltungsbereich.bgldGeltung ⟨2027, 2, 1⟩ true 30 30 40 = ja := by
-  decide
-
-/-- **Frage:** Sie führen ein Unternehmen des Burgenlandes und werden aus einem wichtigen Grund ohne Verschulden abberufen. Ihr Vertrag
-enthält die Kündigungsklausel der Vertragsschablone, und die Kündigung kommt am 1. Juli 2027 an. Kann diese Kündigung Ihren Vertrag schon mit Jahresende beenden?
-    **Antwort:** Nein. Die Frist beträgt ein halbes Jahr zum Ende eines Kalendervierteljahres, sie wirkt frühestens zum
-31. März 2028 (§ 3 Z 1 Vertragsschablonen). -/
-theorem frage_bgld_kuendigung :
-    BgldVertragsschablonenV.Schablonen.kuendigungsEnde ⟨2027, 7, 1⟩ = ⟨2028, 3, 31⟩ := by
-  decide
-
-/-- **Frage:** Darf Ihr Vertrag als Geschäftsführerin eines burgenländischen Landesunternehmens 40 Werktage Urlaub im Jahr vorsehen?
-    **Antwort:** Nein. Vereinbart werden dürfen höchstens 36 Werktage (§ 3 Z 12 Vertragsschablonen). -/
-theorem frage_bgld_urlaub :
-    BgldVertragsschablonenV.Schablonen.urlaubGewahrt ⟨2027, 2, 1⟩ 40 = nein := by
-  decide
-
-/-- **Frage:** Sie fallen mit Ihrem Vertrag als Vorstand eines burgenländischen Landesunternehmens unter die betriebliche
-Mitarbeitervorsorge. Darf zusätzlich eine Abfertigung vereinbart werden?
-    **Antwort:** Nein. Dann ist eine Vereinbarung über eine Abfertigung unzulässig (§ 3 Z 14 lit c Vertragsschablonen). -/
-theorem frage_bgld_abfertigung :
-    BgldVertragsschablonenV.Schablonen.abfertigungGewahrt ⟨2027, 2, 1⟩ true false 100 100 = nein := by
+    Vertragsschablonen.Entgelt.stmkEntgeltGewahrt ⟨2027, 2, 1⟩ 30000000 (some 25000000) = nein := by
   decide
 
 end AustrianLawLean.Fragen.StellenbesetzungLaender

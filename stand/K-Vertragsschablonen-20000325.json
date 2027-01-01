@@ -1,0 +1,92 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000325",
+  "indizes": [
+    "21 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "K Vertragsschablonen",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000325",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT40012318",
+      "ohne_normtext": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "K Vertragsschablonen",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000325",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40012313",
+      "hash": "sha256:95de66715ed41eeeaccb890b132e1dd75de9b51d22fabbb4cf809e9c32bd8db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "K Vertragsschablonen",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000325",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40012314",
+      "hash": "sha256:d4731aa43827fc1448a5e74d9cd57c155171d37320cca60496e2350e17e88301",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "K Vertragsschablonen",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000325",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40015511",
+      "hash": "sha256:d1c9afb3d21147d83b1e27adcc12e4182e52d883da54c1c2f1b1a0c71fa9e0b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean",
+        "AustrianLawLean/Vertragsschablonen/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "K Vertragsschablonen",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000325",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40012316",
+      "hash": "sha256:e73d0e7e7eab093fc1bdf3b541cab97f55228b3444b4f89c4cc881e976e36ad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "K Vertragsschablonen",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000325",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40012317",
+      "hash": "sha256:3035176bb5c15a804de5b8a706201e08fdaf65ccdc649362ea0204590c28deda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    }
+  ]
+}

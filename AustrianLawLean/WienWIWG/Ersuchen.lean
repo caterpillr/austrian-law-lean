@@ -1,5 +1,6 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.IWG.Gemeinsam
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wiener Informationsweiterverwendungsgesetz 2022 (WIWG 2022): Ersuchen, Bearbeitungsfrist, Formate
@@ -40,7 +41,8 @@ RIS-Suche am 31. Dezember 2026 nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): k
   das auch für dieses Gesetz anordnet. Anders als im Steiermärkischen Gesetz ist das Ende hier deshalb ein fester Tag.
 * Eine Zugangsregelung mit einer eigenen Frist („die für die Bearbeitung von Anträgen … nach den geltenden Zugangsregelungen einzuhalten
   ist“) geht vor den vier Wochen. Das Modell nimmt sie als festen Tag (`vorrang`) an; ihre eigene Berechnung liegt außerhalb.
-* Die Verlängerung nach Abs 5 ist eine Befugnis („kann“). Das Modell rechnet sie nur, wenn die Verständigung rechtzeitig war.
+* Die Verlängerung nach Abs 5 ist eine Befugnis („kann“). Sie setzt ein umfangreiches und komplexes Ersuchen voraus; das Modell
+  rechnet sie nur, wenn das feststeht und die Verständigung rechtzeitig war.
 
 ## Annahmen
 
@@ -63,7 +65,6 @@ RIS-Suche am 31. Dezember 2026 nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): k
 
 @key 20000660/p6/abs2/satz1
 @nicht-modelliert 20000660/p6/abs1: Schriftform und Einbringungsstelle; ohne Frist.
-@nicht-modelliert 20000660/p6/abs2/satz2-3: Neubeginn der Frist nach fristgerechter Präzisierung und Folge „nicht eingebracht“; nicht gerechnet.
 @key 20000660/p6/abs3
 @nicht-modelliert 20000660/p6/abs4: Verweis auf die Rechteinhaber; Pflicht ohne Frist.
 @key 20000660/p6/abs5
@@ -87,6 +88,7 @@ namespace AustrianLawLean.WienWIWG
 
 open AustrianLawLean.AVG.Fristen (Tag Datum Kalender tagNr fristEndeWochen fristEndeTage plusMonate rechtzeitigOhnePostlauf
   rechtzeitigMitPostlauf)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Das Gesetz ist seit dem 9. Juli 2022 in Kraft (§ 23 Abs 1). -/
 def inKraft : Tag := tagNr 2022 7 9
@@ -102,21 +104,37 @@ def bearbeitungsEnde (k : Kalender) (einlangen : Tag) (vorrang : Option Tag) : T
 def bearbeitungsEndeAb (stichtag : Tag) (k : Kalender) (einlangen : Tag) (vorrang : Option Tag) : Option Tag :=
   if stichtag ≤ einlangen then some (bearbeitungsEnde k einlangen vorrang) else none
 
-/-- § 6 Abs 5 Sätze 1 und 2: Die Frist verlängert sich um vier Wochen (acht Wochen ab Einlangen), wenn die Verständigung spätestens
-    drei Wochen nach Einlangen erfolgt. Für eine spätere Verständigung nennt der Text keine Folge; das Modell gibt `none` (nicht
-    geregelt). Ist das Vier-Wochen-Ende nach § 33 Abs 2 AVG verschoben, ist offen, ob die Verlängerung ab dem verschobenen Ende zählt
-    (`none`). Ob sie genutzt wird, ist
-    eine Befugnis („kann“) der Behörde. Ob das Ersuchen „umfangreich und komplex“ ist, prüft das Modell nicht; die Funktion rechnet die
-    Verlängerung, wenn die Behörde sie wählt. Bei einer Zugangsregelung mit eigener Frist (`vorrang`) rechnet das Modell die Verlängerung
-    nicht (`none`, offen). -/
-def verlaengerteBearbeitungsEnde (k : Kalender) (einlangen verstaendigung : Tag) (vorrang : Option Tag) : Option Tag :=
-  if vorrang.isSome then none
-  else if fristEndeWochen k einlangen 4 ≠ einlangen + 28 then none
-  else if rechtzeitigOhnePostlauf (fristEndeWochen k einlangen 3) verstaendigung then some (fristEndeWochen k einlangen 8) else none
+/-- § 6 Abs 5 Sätze 1 und 2: Bei „umfangreichen und komplexen Ersuchen“ (`umfangreichUndKomplex`) kann die Frist um vier Wochen
+    verlängert werden (acht Wochen ab Einlangen), wenn die Verständigung spätestens drei Wochen nach Einlangen erfolgt. Ist das
+    Merkmal erfüllt nicht (`nein`), bleibt es bei der Frist des Abs 3 (samt `vorrang`); ist es `offen`, sagt die Funktion nichts
+    (`none`). Für eine spätere Verständigung nennt der Text keine Folge: `none`. Ist das Vier-Wochen-Ende nach § 33 Abs 2 AVG
+    verschoben, ist offen, ob die Verlängerung ab dem verschobenen Ende zählt (`none`). Ob verlängert wird, ist eine Befugnis
+    („kann“) der Behörde; gerechnet ist der Fall, dass sie es tut. Bei einer Zugangsregelung mit eigener Frist (`vorrang`) ist die
+    Verlängerung nicht gerechnet (`none`). -/
+def verlaengerteBearbeitungsEnde (k : Kalender) (einlangen verstaendigung : Tag) (vorrang : Option Tag)
+    (umfangreichUndKomplex : Wertung) : Option Tag :=
+  match umfangreichUndKomplex with
+  | .offen => none
+  | .nein => some (bearbeitungsEnde k einlangen vorrang)
+  | .ja =>
+    if vorrang.isSome then none
+    else if fristEndeWochen k einlangen 4 ≠ einlangen + 28 then none
+    else if rechtzeitigOhnePostlauf (fristEndeWochen k einlangen 3) verstaendigung then some (fristEndeWochen k einlangen 8) else none
 
 /-- § 6 Abs 2 Satz 1 (Zeitraum für die Präzisierung, in Tagen): Ende der Frist ab der Aufforderung `aufforderung`. Die Frist ist
     nach § 32 AVG in Tagen gerechnet, danach § 33 Abs 2 AVG. -/
 def praezisierungsEnde (k : Kalender) (aufforderung : Tag) (tage : Nat) : Tag := fristEndeTage k aufforderung tage
+
+/-- § 6 Abs 2 Satz 2 und 3: Wird die Aufforderung zur Präzisierung fristgerecht erfüllt (`erfuellt`), beginnt die Frist des
+    Abs 3 mit dem Einlangen (`einlangen`) neu, sonst gilt das Ersuchen als nicht eingebracht. Die Aufforderung vom `aufforderung`
+    setzt eine Frist von `tage` Tagen; rechtzeitig ist das verbesserte Ersuchen, wenn es bis zum Fristende eingelangt oder der Post
+    übergeben ist (`uebergabe`; § 18 Abs 2 mit § 33 Abs 3 AVG).
+@key 20000660/p6/abs2/satz2
+@key 20000660/p6/abs2/satz3 -/
+def praezisiertesErsuchen (k : Kalender) (aufforderung : Tag) (tage : Nat) (uebergabe einlangen : Tag) (erfuellt : Wertung) :
+    IWG.Praezisierung :=
+  IWG.praezisierung (IWG.praezisierungFristZulaessig tage)
+    (if rechtzeitigMitPostlauf (praezisierungsEnde k aufforderung tage) uebergabe then .ja else .nein) erfuellt einlangen
 
 /-- § 7 Abs 6 Satz 1: Bei einer Änderung des Datenmodells ist „mindestens zwei Monate“ vor dem Umstellungstermin zu informieren. -/
 def umstellungAngekuendigt (ankuendigung umstellung : Datum) : Bool := IWG.mindestensMonateVorher 2 ankuendigung umstellung
@@ -170,9 +188,29 @@ example :
 /-- Beispiel Verlängerung: Einlangen am 1. Dezember 2026. Die Verständigung am 22. Dezember ist rechtzeitig (drei Wochen), dann gilt
     das Ende nach acht Wochen, Dienstag, 26. Jänner 2027. Am 23. Dezember ist sie zu spät. -/
 example :
-    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none
+    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none .ja
       = some (tagNr 2027 1 26) ∧
-    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 23) none = none := by
+    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 23) none .ja = none ∧
+    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none .offen = none ∧
+    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none .nein
+      = some (tagNr 2026 12 29) ∧
+    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22)
+      (some (tagNr 2027 1 15)) .ja = none ∧
+    verlaengerteBearbeitungsEnde AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22)
+      (some (tagNr 2027 1 15)) .nein = some (tagNr 2027 1 15) := by
+  decide
+
+/-- Beispiel Präzisierung: Aufforderung am 1. Dezember 2026 mit 14 Tagen (Ende 15. Dezember). Übergabe an die Post am 15. und
+    Einlangen am 17. Dezember mit erfüllter Aufforderung: Die Frist beginnt mit dem 17. neu; Übergabe am 16.: nicht eingebracht. -/
+example :
+    praezisiertesErsuchen AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) 14 (tagNr 2026 12 15) (tagNr 2026 12 17) .ja
+      = .neuBeginn (tagNr 2026 12 17) ∧
+    praezisiertesErsuchen AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) 14 (tagNr 2026 12 16) (tagNr 2026 12 17) .ja
+      = .nichtEingebracht ∧
+    praezisiertesErsuchen AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) 14 (tagNr 2026 12 15) (tagNr 2026 12 17) .nein
+      = .nichtEingebracht ∧
+    praezisiertesErsuchen AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) 15 (tagNr 2026 12 15) (tagNr 2026 12 17) .ja
+      = .offen := by
   decide
 
 /-- Beispiel Zwei-Monats-Grenze bei der Umstellung: am 31. Dezember 2026 angekündigt, Umstellung am 28. Februar 2027 (Monatsende
@@ -183,5 +221,9 @@ example :
 
 example : parallelbetriebZulaessig ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = true ∧ parallelbetriebZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = false := by
   decide
+
+-- Einstellung genau drei Monate vorher
+example : einstellungAngekuendigt ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = true := by decide
+example : einstellungAngekuendigt ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = false := by decide
 
 end AustrianLawLean.WienWIWG

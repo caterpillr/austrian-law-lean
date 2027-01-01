@@ -37,8 +37,8 @@ antworten davor `offen` (frühere Regelungen nicht gelesen).
 
 ## Rechtsprechung
 
-Die Suche nach „Steiermärkisches Stellenbesetzungsgesetz“ und „Burgenländisches Stellenbesetzungsgesetz“ (Vwgh, Lvwg, Vfgh; RIS, Stand
-31. 12. 2026) ergab keinen Rechtssatz.
+Die Suche nach den Titeln der Stellenbesetzungsgesetze der Steiermark und des Burgenlandes (Vwgh, Lvwg, Vfgh; RIS, Stand
+31. 12. 2026) ergab keinen Rechtssatz. Eine Suche in den Entscheidungstexten der Justiz am 1. 1. 2027 ergab zu beiden keinen Treffer.
 
 ## Befunde
 
