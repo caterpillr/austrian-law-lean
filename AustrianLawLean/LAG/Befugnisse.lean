@@ -24,7 +24,7 @@ RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 334 
 
 Gleich (Wortlaut): § 334 Z 1, 2 und 4 mit § 89, § 335 mit § 90, § 336 Abs 1 und 2 mit § 91 Abs 1 und 2, § 337 mit § 92, § 338 Abs 1, 2 und 4 mit § 92a Abs 1, 2 und 4, § 339 mit § 92b, § 340 mit § 93.
 Abweichend: § 334 Z 3 nennt die betriebliche Altersversorgung nicht (§ 89 Z 3 ArbVG nennt sie); § 336 hat keine Pflicht zum Pensionskassenbericht (§ 91 Abs 3 ArbVG);
-§ 338 Abs 3 kennt die Ausnahme für den Arbeitsschutzausschuss nicht (§ 92a Abs 3 ArbVG) und lässt die Land- und Forstwirtschaftsinspektion statt des Arbeitsinspektorats beiziehen.
+§ 338 Abs 3 kennt die Ausnahme für den Arbeitsschutzausschuss nicht (§ 92a Abs 3 ArbVG) und lässt die Land- und Forstwirtschaftsinspektion statt des Arbeitsinspektorats beiziehen; § 92a Abs 5 ArbVG hat im LAG keine Entsprechung.
 
 ## Nicht modelliert
 
@@ -109,7 +109,8 @@ def lag_offeneDatenPflichten (mitgeteilt verlangtUeberpruefung ermoeglicht : Boo
 def lag_einsichtEinzeldaten (unbeschraenktesEinsichtsrecht : Wertung) (zugestimmt : Bool) : Wertung :=
   ArbVG.Informationsrechte91.einsichtEinzeldaten unbeschraenktesEinsichtsrecht zugestimmt
 
-/-- § 337 Abs 1 Satz 1: Bis wann ist die nächste Beratung abzuhalten? Vierteljährlich, auf Verlangen monatlich; an einem freien Tag ist die Verschiebung offen.
+/-- § 337 Abs 1 Satz 1: Bis wann ist die nächste Beratung abzuhalten? Vierteljährlich, auf Verlangen monatlich, gerechnet ab der letzten Beratung (Lesart); ein
+    Wochenende oder Feiertag als letzter Tag verschiebt auf den nächsten Werktag, am Karfreitag ist das offen.
     @key 20011524/p337/abs1/satz1 -/
 def lag_beratungRechtzeitig (monatlichVerlangt : Bool) (letzte naechste : Datum) : Wertung :=
   Betriebsuebergang.abBis letzte (letzte.plusMonate (if monatlichVerlangt then 1 else 3)) naechste
@@ -125,10 +126,10 @@ def lag_beratungsunterlagen (verlangt : Bool) (zurBeratungErforderlich : Wertung
 def lag_vertreterErsuchen (betriebsaenderung aehnlichWichtig erheblicheAuswirkung : Wertung) : Wertung :=
   ArbVG.Informationsrechte91.vertreterErsuchen betriebsaenderung aehnlichWichtig erheblicheAuswirkung
 
-/-- § 338 Abs 1 Satz 1 und 2: Anhörung und Beratung in Angelegenheiten der Sicherheit und Gesundheit, rechtzeitig.
+/-- § 338 Abs 1 Satz 1 und 2: Ist die Pflicht in Angelegenheiten der Sicherheit und Gesundheit erfüllt? Der Betriebsrat ist rechtzeitig anzuhören, und mit ihm ist zu beraten.
     @key 20011524/p338/abs1/satz1
     @key 20011524/p338/abs1/satz2 -/
-def lag_arbeitsschutzAnhoeren (angelegenheit : Wertung) (rechtzeitig : Wertung) : Wertung := angelegenheit.und rechtzeitig
+def lag_arbeitsschutzAnhoeren (angehoert beraten : Bool) (rechtzeitig : Wertung) : Wertung := (Wertung.ofBool (angehoert && beraten)).und rechtzeitig
 
 /-- § 338 Abs 3 Satz 1 und 3: Ist die Bestellung rechtsunwirksam? Nur Sicherheitsfachkraft und Arbeitsmedizin ohne Beratung mit dem Betriebsrat; vor dem 1. Juli 2022 `offen`.
     @key 20011524/p338/abs3/satz1
@@ -174,7 +175,8 @@ theorem lag_befugnisse_beratung :
     lag_beratungRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ lag_beratungRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
     lag_beratungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ lag_beratungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
     lag_beratungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧ lag_beratungsunterlagen false .ja = .nein ∧
-    lag_vertreterErsuchen .ja .nein .ja = .ja ∧ lag_arbeitsschutzAnhoeren .ja .nein = .nein ∧
+    lag_vertreterErsuchen .ja .nein .ja = .ja ∧ lag_arbeitsschutzAnhoeren true true .nein = .nein ∧
+    lag_arbeitsschutzAnhoeren true true .ja = .ja ∧ lag_arbeitsschutzAnhoeren true false .ja = .nein ∧ lag_arbeitsschutzAnhoeren false true .ja = .nein ∧
     lag_bestellungUnwirksam .sicherheitsfachkraft true false ⟨2022, 7, 1⟩ = .ja ∧
     lag_bestellungUnwirksam .sicherheitsfachkraft true false ⟨2022, 6, 30⟩ = .offen ∧
     lag_bestellungUnwirksam .ersteHilfeBrandschutz true false ⟨2027, 1, 1⟩ = .nein ∧

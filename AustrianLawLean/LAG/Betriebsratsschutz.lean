@@ -17,13 +17,11 @@ Zitate:
 
 RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 367 bis 369. VwGH und VfGH nicht abgefragt.
 
-## Spannungen
-
-* **Art:** Wortlaut. **Wortlaut:** § 367 Abs 4 Z 2 beginnt den Schutz der Wahlwerberinnen und Wahlwerber, sobald die Absicht „offenkundig“ wird, ohne ein Maß dafür. **Modell:** der Tag ist Eingabe.
-
 ## Annahmen
 
-* Die drei Monate sind eine Schutzdauer, keine Frist für eine Handlung: sie werden kalendermäßig ohne Verschiebung an freien Tagen berechnet; am letzten Tag ist der Schutz `offen`.
+* Die drei Monate sind eine Schutzdauer, keine Frist für eine Handlung: sie werden kalendermäßig ohne Verschiebung an freien Tagen berechnet; am letzten Tag besteht der Schutz noch (§§ 902 und 903 ABGB).
+* Der Tag, an dem die Absicht zu kandidieren offenkundig wird (§ 367 Abs 4 Z 2), ist Eingabe; das Gesetz nennt kein Maß dafür.
+* § 367 Abs 4 Z 1 schützt Ersatzmitglieder, die mindestens zwei Wochen ununterbrochen „vertreten haben“. Vor dem Ende der zwei Wochen ist das Ergebnis `offen`, wenn die Vertretung weiter läuft oder später zwei Wochen erreicht.
 
 ## Vergleich mit dem ArbVG
 
@@ -51,36 +49,40 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ArbVG.Betriebsratsschutz (Zustimmung120 Wirkung120 BrEntlassungsgrund GerichtsVoraussetzung Kuendigung121 Entlassung122)
 
-/-- Liegt `tag` im Schutz bis zum letzten Tag `ende`? Am letzten Tag `offen`. -/
-def lag_bisEnde (beginn ende tag : Datum) : Wertung :=
-  if Datum.lt tag beginn then .nein else if Datum.lt tag ende then .ja else if Datum.le tag ende then .offen else .nein
+/-- Liegt `tag` im Schutz vom ersten Tag `beginn` bis zum letzten Tag `ende`, beide eingeschlossen? -/
+def lag_bisEnde (beginn ende tag : Datum) : Bool := Datum.le beginn tag && Datum.le tag ende
 
 /-- § 367 Abs 3: Besteht der Schutz eines Mitglieds am Tag `tag`? `erloschen`: Tag des Erlöschens der Mitgliedschaft; bei dauernder Einstellung des Betriebes endet er mit Ablauf der Tätigkeitsdauer.
     @key 20011524/p367/abs3 -/
-def lag_mitgliedSchutz (annahme : Datum) (erloschen : Option Datum) (dauerndEingestellt : Bool) (ablaufDauer tag : Datum) : Wertung :=
-  if Datum.lt tag annahme then .nein
-  else if dauerndEingestellt then lag_bisEnde annahme ablaufDauer tag
+def lag_mitgliedSchutz (annahme : Datum) (erloschen : Option Datum) (dauerndEingestellt : Bool) (ablaufDauer tag : Datum) : Bool :=
+  if dauerndEingestellt then lag_bisEnde annahme ablaufDauer tag
   else match erloschen with
-    | none => .ja
+    | none => Datum.le annahme tag
     | some e => lag_bisEnde annahme (e.plusMonate 3) tag
 
-/-- § 367 Abs 4 Z 1: Besteht der Schutz eines Ersatzmitglieds? Mindestens zwei Wochen ununterbrochene Vertretung, Inhaberin in Kenntnis gesetzt, dann drei Monate nach deren Ende.
+/-- § 367 Abs 4 Z 1: Besteht der Schutz eines Ersatzmitglieds? Nach mindestens zwei Wochen ununterbrochener Vertretung, bis drei Monate nach deren Ende, wenn die
+    Betriebsinhaberin von Beginn und Ende ohne unnötigen Aufschub in Kenntnis gesetzt wurde (`informiert`). `vertretungsEnde`: letzter Tag der ununterbrochenen Vertretung, `none`, solange sie läuft.
     @key 20011524/p367/abs4/satz1
     @key 20011524/p367/abs4/z1 -/
-def lag_ersatzSchutz (vertretungsBeginn vertretungsEnde tag : Datum) (ununterbrochenTage : Nat) (informiert : Wertung) : Wertung :=
-  if ununterbrochenTage < 14 then .nein
-  else informiert.und (lag_bisEnde vertretungsBeginn (vertretungsEnde.plusMonate 3) tag)
+def lag_ersatzSchutz (vertretungsBeginn : Datum) (vertretungsEnde : Option Datum) (informiert : Wertung) (tag : Datum) : Wertung :=
+  let vierzehnterTag := vertretungsBeginn.plusTage 13
+  if Datum.lt tag vertretungsBeginn then .nein
+  else match vertretungsEnde with
+    | none => informiert.und (if Datum.le tag vierzehnterTag then .offen else .ja)
+    | some e =>
+      if Datum.lt e vierzehnterTag then .nein
+      else informiert.und (if Datum.le tag vierzehnterTag then .offen else .ofBool (Datum.le tag (e.plusMonate 3)))
 
 /-- § 367 Abs 4 Z 2: Von wann bis wann sind Wahlvorstand und Wahlwerber geschützt?
     @key 20011524/p367/abs4/z2/satz1
     @key 20011524/p367/abs4/z2/satz2
     @key 20011524/p367/abs4/z2/satz3 -/
-def lag_wahlSchutz (p : ArbVG.Betriebsratsmandat115.Wahlperson) (einreichungsEnde anfechtungsEnde tag : Datum) : Wertung :=
+def lag_wahlSchutz (p : ArbVG.Betriebsratsmandat115.Wahlperson) (einreichungsEnde anfechtungsEnde tag : Datum) : Bool :=
   lag_bisEnde (ArbVG.Betriebsratsmandat115.wahlschutzBeginn p) (ArbVG.Betriebsratsmandat115.wahlschutzEnde p einreichungsEnde anfechtungsEnde) tag
 
 /-- § 367 Abs 4 Z 3: Schutz der Mitglieder, die die Geschäfte nach § 303 Abs 2 weiterführen: drei Monate nach Ende dieser Tätigkeit.
     @key 20011524/p367/abs4/z3 -/
-def lag_weiterfuehrungSchutz (beginnWeiterfuehrung endeWeiterfuehrung tag : Datum) : Wertung :=
+def lag_weiterfuehrungSchutz (beginnWeiterfuehrung endeWeiterfuehrung tag : Datum) : Bool :=
   lag_bisEnde beginnWeiterfuehrung (endeWeiterfuehrung.plusMonate 3) tag
 
 /-- § 367 Abs 1 Satz 1: Wirkung der Kündigung eines geschützten Mitglieds.
@@ -113,32 +115,34 @@ def lag_entlassungZustimmbar (e : Entlassung122) : GerichtsVoraussetzung := ArbV
 
 /-! ## Sätze -/
 
-/-- Erster Tag des Schutzes, Tag davor und der dritte Monat nach der Vertretung. -/
-theorem lag_brSchutz_raender :
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none false ⟨2032, 1, 9⟩ ⟨2027, 1, 10⟩ = .ja ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 3, 1⟩ 14 .ja = .ja ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 2, 28⟩ 14 .ja = .nein ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 6, 1⟩ 14 .ja = .ja := by decide +kernel
+/-- Ersatzmitglied: Vertretung ab 1. März 2027. Am 14. März sind zwei Wochen voll, ab 15. März steht der Schutz fest; endet die Vertretung an diesem Tag, dauert er bis 14. Juni. -/
+theorem lag_ersatzSchutz_grenzen :
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ none .ja ⟨2027, 2, 28⟩ = .nein ∧ lag_ersatzSchutz ⟨2027, 3, 1⟩ none .ja ⟨2027, 3, 1⟩ = .offen ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ none .ja ⟨2027, 3, 14⟩ = .offen ∧ lag_ersatzSchutz ⟨2027, 3, 1⟩ none .ja ⟨2027, 3, 15⟩ = .ja ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ none .nein ⟨2027, 3, 15⟩ = .nein ∧ lag_ersatzSchutz ⟨2027, 3, 1⟩ none .offen ⟨2027, 3, 15⟩ = .offen ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ (some ⟨2027, 3, 13⟩) .ja ⟨2027, 3, 20⟩ = .nein ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ (some ⟨2027, 3, 14⟩) .ja ⟨2027, 3, 14⟩ = .offen ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ (some ⟨2027, 3, 14⟩) .ja ⟨2027, 3, 15⟩ = .ja ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ (some ⟨2027, 3, 14⟩) .ja ⟨2027, 6, 14⟩ = .ja ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ (some ⟨2027, 3, 14⟩) .ja ⟨2027, 6, 15⟩ = .nein ∧
+    lag_ersatzSchutz ⟨2027, 3, 1⟩ (some ⟨2027, 3, 14⟩) .nein ⟨2027, 3, 20⟩ = .nein := by decide +kernel
 
-
-/-- Schutz bis drei Monate nach dem Erlöschen, Ersatzmitglied ab zwei Wochen Vertretung. -/
+/-- Mitglieder bis drei Monate nach dem Erlöschen, bei dauernder Einstellung bis zum Ablauf der Tätigkeitsdauer; Wahl und Weiterführung. -/
 theorem lag_brSchutz_dauer :
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none false ⟨2032, 1, 9⟩ ⟨2029, 1, 1⟩ = .ja ∧
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none false ⟨2032, 1, 9⟩ ⟨2027, 1, 9⟩ = .nein ∧
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 9⟩ = .ja ∧
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 10⟩ = .offen ∧
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 11⟩ = .nein ∧
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) true ⟨2032, 1, 9⟩ ⟨2030, 1, 1⟩ = .ja ∧
-    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none true ⟨2032, 1, 9⟩ ⟨2032, 1, 10⟩ = .nein ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 3, 20⟩ 14 .ja = .ja ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 3, 20⟩ 13 .ja = .nein ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 3, 20⟩ 14 .nein = .nein ∧
-    lag_ersatzSchutz ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 6, 15⟩ 14 .ja = .nein ∧
-    lag_wahlSchutz ⟨false, false, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 4, 1⟩ = .nein ∧
-    lag_wahlSchutz ⟨false, true, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 4, 1⟩ = .ja ∧
-    lag_wahlSchutz ⟨true, false, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 3, 3⟩ = .ja ∧
-    lag_weiterfuehrungSchutz ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 4, 30⟩ = .ja ∧
-    lag_weiterfuehrungSchutz ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 2⟩ = .nein := by decide +kernel
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none false ⟨2032, 1, 9⟩ ⟨2027, 1, 9⟩ = false ∧
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none false ⟨2032, 1, 9⟩ ⟨2027, 1, 10⟩ = true ∧
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2027, 1, 9⟩ = false ∧
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 10⟩ = true ∧
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 11⟩ = false ∧
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) true ⟨2032, 1, 9⟩ ⟨2032, 1, 9⟩ = true ∧
+    lag_mitgliedSchutz ⟨2027, 1, 10⟩ none true ⟨2032, 1, 9⟩ ⟨2032, 1, 10⟩ = false ∧
+    lag_wahlSchutz ⟨false, false, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 3, 20⟩ = true ∧
+    lag_wahlSchutz ⟨false, false, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 3, 21⟩ = false ∧
+    lag_wahlSchutz ⟨false, true, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 3, 9⟩ = false ∧
+    lag_wahlSchutz ⟨false, true, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 5, 20⟩ = true ∧
+    lag_wahlSchutz ⟨true, false, ⟨2027, 3, 2⟩, ⟨2027, 3, 10⟩⟩ ⟨2027, 3, 20⟩ ⟨2027, 5, 20⟩ ⟨2027, 3, 2⟩ = true ∧
+    lag_weiterfuehrungSchutz ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 1⟩ = true ∧
+    lag_weiterfuehrungSchutz ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 2⟩ = false := by decide +kernel
 
 /-- Ohne Zustimmung unwirksam; nachträglich nur bei Straftat und Tätlichkeit; Gründe taxativ, Mandatsklausel und Zumutbarkeit. -/
 theorem lag_brSchutz_gruende :

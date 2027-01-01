@@ -59,7 +59,7 @@ def lag_ausschussEinberufungZulaessig (e : Einberufung) (zweiWochenOhneEinigung 
 def lag_ausschussAnwesenheit (anwesendA mitgliederA anwesendB mitgliederB : Nat) : Bool :=
   ArbVG.Zentralorgane76.arbvgAusschussAnwesenheit anwesendA mitgliederA anwesendB mitgliederB
 
-/-- § 321 Abs 3 Satz 1 und Abs 4: Wer führt bis zur Wahl den Vorsitz? `none` bei gleicher Gruppenstärke.
+/-- § 321 Abs 3 Satz 1: Wer führt bis zur Wahl den Vorsitz? `none` bei gleicher Gruppenstärke.
     @key 20011524/p321/abs3/satz1 -/
 def lag_vorlaeufigerVorsitz (arbeiter angestellte : Nat) : Option String := ArbVG.Zentralorgane76.arbvgVorlaeufigerVorsitz arbeiter angestellte
 

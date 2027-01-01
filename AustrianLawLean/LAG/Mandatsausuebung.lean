@@ -27,7 +27,7 @@ RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 362 
 ## Annahmen
 
 * Vertauschte Argumente bei Oder und Summe ändern kein Ergebnis (Mutationsprüfung).
-* Die Ankündigungsfrist von vier Wochen (§ 365 Abs 4) ist eine Rückwärtsfrist: sie ist gewahrt, wenn zwischen Ankündigung und Beginn mindestens 28 Tage liegen; die Tage 28 und 29 vor Beginn an freien Tagen sind nicht eigens behandelt (`offen` an Wochenenden).
+* Die Ankündigungsfrist von vier Wochen (§ 365 Abs 4) ist eine Rückwärtsfrist: Sie ist gewahrt, wenn die Ankündigung spätestens am 28. Tag vor Beginn zugeht. Eine Verschiebung nach hinten, wenn dieser Tag frei ist, nimmt das Modell nicht an, weil sie die vier Wochen verkürzen würde.
 
 ## Vergleich mit dem ArbVG
 
@@ -78,7 +78,7 @@ def lag_verschwiegenheit (wer : Mandatstraeger) (k : Kenntnis) : Wertung := ArbV
 def lag_freizeitGeschuldet (erforderlich : Wertung) (bildungsfreistellungFuerSelbeZeit : Bool) : Wertung :=
   if bildungsfreistellungFuerSelbeZeit then .offen else erforderlich
 
-/-- § 364 Abs 1 und 2: Wie viele Mitglieder sind auf Antrag freizustellen?
+/-- § 364 Abs 1 und 2: Wie viele Mitglieder sind auf Antrag freizustellen? Bei getrennten Betriebsräten ist `arbeitnehmer` die Zahl der jeweiligen Gruppe.
     @key 20011524/p364/abs1
     @key 20011524/p364/abs2 -/
 def lag_freistellungen (arbeitnehmer : Nat) (antrag : Bool) : Nat := ArbVG.Betriebsratsmandat115.freistellungAufAntrag arbeitnehmer antrag
@@ -88,9 +88,11 @@ def lag_freistellungen (arbeitnehmer : Nat) (antrag : Bool) : Nat := ArbVG.Betri
 def lag_zbrFreistellung (belegschaften : List Belegschaft117) (antrag : Bool) : Bool :=
   ArbVG.Betriebsratsmandat115.zentralbetriebsratFreistellung belegschaften antrag
 
-/-- § 364 Abs 4: Bleibt die Freistellung trotz gesunkener Zahl nach einer Verselbständigung bis zum Ablauf der Tätigkeitsdauer?
+/-- § 364 Abs 4: Bleibt die Freistellung trotz gesunkener Zahl aufrecht? Nur wenn die Zahl im Zuge einer rechtlichen Verselbständigung (§ 306) gesunken ist, bis zum Ablauf
+    der Tätigkeitsdauer des Betriebsrates. `nein` heißt: nicht nach Abs 4.
     @key 20011524/p364/abs4 -/
-def lag_freistellungBleibt (ablaufTaetigkeitsdauer heute : Datum) : Wertung := .ofBool (heute.le ablaufTaetigkeitsdauer)
+def lag_freistellungBleibt (durchVerselbstaendigung : Bool) (ablaufTaetigkeitsdauer heute : Datum) : Bool :=
+  durchVerselbstaendigung && heute.le ablaufTaetigkeitsdauer
 
 /-- § 365 Abs 1: Höchstausmaß in Arbeitstagen je Funktionsperiode.
     @key 20011524/p365/abs1/satz1 -/
@@ -110,9 +112,7 @@ def lag_hoechstArbeitstageAusnahme (besondereAusbildung : Wertung) (arbeitstageP
 
 /-- § 365 Abs 4 Satz 1: Rechtzeitig angekündigt? Mindestens vier Wochen vor Beginn.
     @key 20011524/p365/abs4/satz1 -/
-def lag_ankuendigungRechtzeitig (ankuendigung beginn : Datum) : Wertung :=
-  if (ankuendigung.plusTage 28).le beginn then .ja
-  else if (ankuendigung.plusTage 26).le beginn then .offen else .nein
+def lag_ankuendigungRechtzeitig (ankuendigung beginn : Datum) : Bool := (ankuendigung.plusTage 28).le beginn
 
 /-- § 365 Abs 5 und 6: Anspruch nach § 365; nach § 366 in der Periode keiner; Nachrückende nur den Rest, mindestens anteilig bei Betriebsänderung.
     @key 20011524/p365/abs5
@@ -147,19 +147,20 @@ theorem lag_freistellung_grenzen :
     lag_verschwiegenheit .betriebsratsmitglied ⟨true, .nein, .ja, true, .nein⟩ = .ja ∧
     lag_verschwiegenheit .betriebsratsmitglied ⟨true, .ja, .nein, false, .ja⟩ = .nein ∧
     lag_freizeitGeschuldet .ja false = .ja ∧ lag_freizeitGeschuldet .nein false = .nein ∧ lag_freizeitGeschuldet .ja true = .offen ∧
-    lag_freistellungen 150 true = 0 ∧ lag_freistellungen 151 true = 1 ∧ lag_freistellungen 701 true = 2 ∧ lag_freistellungen 3001 true = 3 ∧
+    lag_freistellungen 150 true = 0 ∧ lag_freistellungen 151 true = 1 ∧ lag_freistellungen 700 true = 1 ∧ lag_freistellungen 701 true = 2 ∧
+    lag_freistellungen 3000 true = 2 ∧ lag_freistellungen 3001 true = 3 ∧
     lag_freistellungen 6000 true = 4 ∧ lag_freistellungen 151 false = 0 ∧
     lag_zbrFreistellung [.gemeinsam 150, .gemeinsam 150, .gemeinsam 150] true = true ∧
     lag_zbrFreistellung [.gemeinsam 150, .gemeinsam 150, .gemeinsam 100] true = false ∧
-    lag_freistellungBleibt ⟨2030, 1, 1⟩ ⟨2030, 1, 1⟩ = .ja ∧ lag_freistellungBleibt ⟨2030, 1, 1⟩ ⟨2030, 1, 2⟩ = .nein := by decide +kernel
+    lag_freistellungBleibt true ⟨2030, 1, 1⟩ ⟨2030, 1, 1⟩ = true ∧ lag_freistellungBleibt true ⟨2030, 1, 1⟩ ⟨2030, 1, 2⟩ = false ∧
+    lag_freistellungBleibt false ⟨2030, 1, 1⟩ ⟨2029, 1, 1⟩ = false := by decide +kernel
 
 /-- Bildungsfreistellung: drei Wochen und drei Tage, fünf Wochen in Ausnahmefällen, 20er- und 200er-Schwelle. -/
 theorem lag_bildungsfreistellung_grenzen :
     lag_hoechstArbeitstage 5 = 18 ∧ lag_freistellungBezahlt 20 = true ∧ lag_freistellungBezahlt 19 = false ∧
     lag_hoechstArbeitstageAusnahme .ja 5 = some 25 ∧ lag_hoechstArbeitstageAusnahme .nein 5 = some 18 ∧
     lag_hoechstArbeitstageAusnahme .offen 5 = none ∧
-    lag_ankuendigungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 7, 5⟩ = .ja ∧ lag_ankuendigungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 7, 4⟩ = .offen ∧
-    lag_ankuendigungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 7, 3⟩ = .offen ∧ lag_ankuendigungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 7, 2⟩ = .nein ∧
+    lag_ankuendigungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 7, 5⟩ = true ∧ lag_ankuendigungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 7, 4⟩ = false ∧
     lag_nachrueckerAnspruch true 18 0 false 0 10 = some (0, 1) ∧ lag_nachrueckerAnspruch false 18 10 false 5 10 = some (8, 1) ∧
     lag_nachrueckerAnspruch false 18 18 true 5 10 = some (90, 10) ∧
     lag_erweiterteFreistellung 201 none true 365 = true ∧ lag_erweiterteFreistellung 200 none true 365 = false ∧

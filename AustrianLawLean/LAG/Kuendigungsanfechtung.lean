@@ -18,15 +18,13 @@ Zitate:
 
 Zum Kündigungsvorverfahren nach dem Landarbeitsgesetz 1984 (§ 210) hat der OGH die zu § 105 ArbVG ergangene Rechtsprechung herangezogen und einen sachlichen und zeitlichen Zusammenhang zwischen Verständigung und Kündigung verlangt; rund zwölf Wochen Abstand genügten im entschiedenen Fall nicht
 (OGH 8 ObA 26/07t, 11. Oktober 2007, ECLI:AT:OGH0002:2007:008OBA00026.07T.1011.000; Volltext gelesen). Der Zusammenhang ist hier nicht gerechnet.
+Zum wortgleichen § 105 Abs 4 ArbVG: Nach einem Widerspruch geht das Anfechtungsrecht nur über, wenn der Betriebsrat zur Anfechtung aufgefordert wurde, auch wenn er dem Verlangen nicht entsprochen hätte
+(OGH RS0133000, ECLI:AT:OGH0002:2020:RS0133000; wiedergegeben in `ArbVG.Kuendigungsverfahren`). Das Modell übernimmt das für § 354 Abs 6 Satz 3. Zum LAG selbst gibt es dazu keine gefundene Entscheidung.
 RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 354 bis 356; Volltextsuche zum Vorläuferrecht mit ‚Landarbeitsordnung‘ und ‚Landarbeitsgesetz‘. VwGH und VfGH nicht abgefragt.
-
-## Spannungen
-
-* **Art:** Wortlaut. **Wortlaut:** § 354 Abs 6 Satz 3 gibt der Arbeitnehmerin die eigene Anfechtung nach Widerspruch, wenn der Betriebsrat ihrem Verlangen nicht nachkommt. Ohne Verlangen nennt der Text keinen Weg. **Modell:** `offen`.
 
 ## Annahmen
 
-* Die acht Tage zur Stellungnahme und die Anfechtungsfristen sind Fristen für Handlungen: am freien letzten Tag ist die Verschiebung offen (Europäisches Fristenübereinkommen).
+* Die acht Tage zur Stellungnahme und die Anfechtungsfristen sind Fristen für Handlungen: Ein Wochenende oder Feiertag als letzter Tag verschiebt auf den nächsten Werktag, am Karfreitag ist das offen (Europäisches Fristenübereinkommen). Die drei Arbeitstage des § 355 Abs 1 verschieben sich nicht; sie zählen nach dem Kalender des Betriebs.
 * § 356 Abs 2 nennt keinen Beginn der vier Wochen; das Modell rechnet ab Zugang der Kündigung.
 * Ohne Verständigung läuft die Frist nicht, die Kündigung ist damit ‚vor Ablauf dieser Frist‘ ausgesprochen.
 
@@ -34,7 +32,7 @@ RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 354 
 
 Gleich (Wortlaut): § 354 Abs 2, Abs 3 Z 2, Abs 5 und Abs 8 bis 10 mit § 105 Abs 2, Abs 3 Z 2, Abs 3c und Abs 5 bis 7; Abs 6 Satz 3 bis 6 mit § 105 Abs 4; § 355 mit § 106; § 356 Abs 1 mit § 107.
 Abweichend: acht Tage statt einer Woche zur Stellungnahme (§ 105 Abs 1); zwei Wochen statt einer für die Anfechtung durch den Betriebsrat (§ 105 Abs 4); die gesetzliche Interessenvertretung zählt in Z 1 lit b mit; kein Grund ‚Sprecher‘ (§ 105 Abs 3 Z 1 lit j);
-keine Nachtschwerarbeit (§ 105 Abs 3a); für bei der Einstellung 50-Jährige gilt der Altersschutz erst ab zwei Jahren statt gar nicht (§ 105 Abs 3b); § 356 Abs 2 hat im ArbVG keine Entsprechung.
+keine Nachtschwerarbeit (§ 105 Abs 3a); für bei der Einstellung 50-Jährige gilt der Altersschutz erst ab zwei Jahren (§ 105 Abs 3b ArbVG: bei Einstellung ab 1. Juli 2017 gar nicht, davor ebenfalls ab zwei Jahren); § 356 Abs 2 hat im ArbVG keine Entsprechung.
 
 ## Nicht modelliert
 
@@ -110,7 +108,8 @@ def lag_sechsMonate (beginn kuendigung : Datum) : Wertung :=
   if Datum.le (beginn.plusMonate 6) kuendigung then .ja
   else if Datum.le (beginn.plusMonate 6) kuendigung.folgetag then .offen else .nein
 
-/-- § 354 Abs 4 Satz 1: Zählt der Umstand in der Person? Hat er seine Ursache im höheren Alter einer langjährig Beschäftigten, nur bei erheblichem Nachteil.
+/-- § 354 Abs 4 Satz 1: Zählt der Umstand in der Person? Hat er seine Ursache im höheren Alter einer langjährig Beschäftigten, nur bei erheblichem Nachteil. Ob Satz 3 (Einstellung ab 50) auch hier gilt,
+    spielt kaum eine Rolle, weil die Beschäftigung ohnehin langjährig sein muss.
     @key 20011524/p354/abs4/satz1 -/
 def lag_personGrund (personRechtfertigt aelter langjaehrig ursacheAlter erheblichNachteilig : Wertung) : Wertung :=
   personRechtfertigt.und (((aelter.und langjaehrig).und ursacheAlter).nicht.oder erheblichNachteilig)
@@ -121,15 +120,15 @@ def lag_personGrund (personRechtfertigt aelter langjaehrig ursacheAlter erheblic
 def lag_altersschutz (aelter : Wertung) (bei50Eingestellt : Bool) (vollendeteJahre : Nat) : Wertung :=
   if bei50Eingestellt && decide (vollendeteJahre < 2) then .nein else aelter
 
-/-- § 354 Abs 3 Z 2 und Abs 5: Ist die Kündigung sozial ungerechtfertigt? Sechs Monate, Beeinträchtigung wesentlicher Interessen, und entweder keine Rechtfertigung in Person oder Betrieb,
-    oder Widerspruch des Betriebsrates bei betrieblichen Gründen und größere Härte im Vergleich sozialer Gesichtspunkte.
+/-- § 354 Abs 3 Z 2 und Abs 5: Ist die Kündigung sozial ungerechtfertigt? Sechs Monate, Beeinträchtigung wesentlicher Interessen, und keine Rechtfertigung. Umstände in der Person rechtfertigen
+    immer; betriebliche Gründe nicht, wenn der Betriebsrat widersprochen hat und der Vergleich sozialer Gesichtspunkte eine größere Härte ergibt.
     @key 20011524/p354/abs3/z2/satz2
     @key 20011524/p354/abs3/z2/lita
     @key 20011524/p354/abs3/z2/litb
     @key 20011524/p354/abs3/z2/s1
     @key 20011524/p354/abs5 -/
 def lag_sozialwidrig (sechsMonate beeintraechtigt personGrund betriebsGrund widersprochen groessereHaerte : Wertung) : Wertung :=
-  (sechsMonate.und beeintraechtigt).und ((personGrund.oder betriebsGrund).nicht.oder (betriebsGrund.und (widersprochen.und groessereHaerte)))
+  (sechsMonate.und beeintraechtigt).und (personGrund.nicht.und (betriebsGrund.und (widersprochen.und groessereHaerte).nicht).nicht)
 
 /-- § 354 Abs 3 und 9: Kann die Kündigung angefochten werden? Die Zustimmung des Betriebsrates schließt nur Z 2 aus.
     @key 20011524/p354/abs9 -/
@@ -148,14 +147,15 @@ def lag_brFristEnden (verstaendigung : Datum) : Datum × Datum :=
   let e := Regel.zivilrecht.ende (argKalender .offen) (verstaendigung.plusTage 14).toTag
   (Datum.ofTag e.frueh, Datum.ofTag e.spaet)
 
-/-- § 354 Abs 6 Satz 3 bis 6: Klagt die Arbeitnehmerin rechtzeitig selbst?
+/-- § 354 Abs 6 Satz 3 bis 6: Klagt die Arbeitnehmerin rechtzeitig selbst? Nach einem Widerspruch nur, wenn sie die Anfechtung vom Betriebsrat verlangt hat und er nicht klagt
+    (OGH RS0133000 zum ArbVG).
     @key 20011524/p354/abs6/satz3
     @key 20011524/p354/abs6/satz4
     @key 20011524/p354/abs6/satz6 -/
 def lag_anfechtungArbeitnehmer (br : BrStellung) (verlangt betriebsratKlagt : Bool) (verstaendigungVomAusspruch zugang klage : Datum) : Wertung :=
   match br with
   | .widerspruch =>
-    if !verlangt || betriebsratKlagt then .offen
+    if !verlangt || betriebsratKlagt then .nein
     else
       let (f, s) := lag_brFristEnden verstaendigungVomAusspruch
       let a := Betriebsuebergang.abBis f (f.plusTage 14) klage
@@ -163,18 +163,19 @@ def lag_anfechtungArbeitnehmer (br : BrStellung) (verlangt betriebsratKlagt : Bo
       if a = b then a else .offen
   | .zustimmung | .keineStellungnahme => Betriebsuebergang.abBis zugang (zugang.plusTage 14) klage
 
-/-- § 354 Abs 6 Satz 5: Wirkt die Klagsrücknahme des Betriebsrats am Tag `heute`? Ohne Zustimmung erst, wenn die Verständigte nicht binnen 14 Tagen eintritt.
+/-- § 354 Abs 6 Satz 5: Wirkt die Klagsrücknahme des Betriebsrats am Tag `heute`? Ohne Zustimmung erst, wenn die Verständigte nicht binnen 14 Tagen eintritt;
+    bis dahin nicht. Ein späterer Eintritt als `heute` zählt noch nicht.
     @key 20011524/p354/abs6/satz5 -/
 def lag_klagsruecknahmeWirkt (zugestimmt : Bool) (verstaendigt : Datum) (eingetreten : Option Datum) (heute : Datum) : Wertung :=
   if zugestimmt then .ja
   else match eingetreten with
-    | some t => if Datum.le t heute then (Elternkarenz.bisZum (verstaendigt.plusTage 14) t).nicht else .offen
-    | none => (Betriebsuebergang.abBis verstaendigt (verstaendigt.plusTage 14) heute).nicht
+    | some t => (Elternkarenz.bisZum (verstaendigt.plusTage 14) (if Datum.le t heute then t else heute)).nicht
+    | none => (Elternkarenz.bisZum (verstaendigt.plusTage 14) heute).nicht
 
-/-- § 355 Abs 1: Wurde die Entlassung binnen drei Arbeitstagen nach der Verständigung beraten?
+/-- § 355 Abs 1: Wurde die Entlassung binnen drei Arbeitstagen nach der Verständigung beraten? Vor der Verständigung `offen`.
     @key 20011524/p355/abs1 -/
 def lag_entlassungBeratungRechtzeitig (istArbeitstag : Datum → Bool) (verstaendigt beraten : Datum) : Wertung :=
-  Betriebsuebergang.abBis verstaendigt (PersonelleMitwirkung.lag_arbeitstagNach istArbeitstag verstaendigt 3) beraten
+  if Datum.lt beraten verstaendigt then .offen else .ofBool (Datum.le beraten (PersonelleMitwirkung.lag_arbeitstagNach istArbeitstag verstaendigt 3))
 
 /-- § 355 Abs 2: Ist die Entlassung anfechtbar? Ein Grund des § 354 Abs 3, und kein Entlassungsgrund; Z 2 nicht nach Zustimmung.
     @key 20011524/p355/abs2/satz1
@@ -234,7 +235,9 @@ theorem lag_anfechtungsgruende :
     lag_personGrund .ja .ja .ja .ja .nein = .nein ∧ lag_personGrund .ja .ja .ja .ja .ja = .ja ∧ lag_personGrund .ja .nein .ja .ja .nein = .ja ∧
     lag_altersschutz .ja true 1 = .nein ∧ lag_altersschutz .ja true 2 = .ja ∧ lag_altersschutz .ja false 0 = .ja ∧
     lag_sozialwidrig .ja .ja .nein .nein .nein .nein = .ja ∧ lag_sozialwidrig .ja .ja .nein .ja .nein .ja = .nein ∧
-    lag_sozialwidrig .ja .ja .nein .ja .ja .ja = .ja ∧ lag_sozialwidrig .nein .ja .nein .nein .nein .nein = .nein ∧
+    lag_sozialwidrig .ja .ja .nein .ja .ja .ja = .ja ∧ lag_sozialwidrig .ja .ja .ja .ja .ja .ja = .nein ∧
+    lag_sozialwidrig .ja .ja .nein .ja .ja .nein = .nein ∧ lag_sozialwidrig .ja .ja .ja .nein .nein .nein = .nein ∧
+    lag_sozialwidrig .nein .ja .nein .nein .nein .nein = .nein ∧
     lag_anfechtbar .nein .ja true = .nein ∧ lag_anfechtbar .ja .nein true = .ja ∧ lag_anfechtbar .nein .ja false = .ja ∧
     lag_entlassungAnfechtbar .ja .nein .ja false = .nein ∧ lag_entlassungAnfechtbar .ja .nein .nein true = .ja ∧
     lag_entlassungAnfechtbar .nein .ja .nein true = .nein := by decide +kernel
@@ -250,8 +253,8 @@ theorem lag_anfechtungsfristen :
     lag_anfechtungArbeitnehmer .widerspruch true false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 7, 7⟩ = .nein ∧
     lag_anfechtungArbeitnehmer .widerspruch true false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 28⟩ = .ja ∧
     lag_anfechtungArbeitnehmer .widerspruch true false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 20⟩ = .offen ∧
-    lag_anfechtungArbeitnehmer .widerspruch false false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 8⟩ = .offen ∧
-    lag_anfechtungArbeitnehmer .widerspruch true true ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 28⟩ = .offen ∧
+    lag_anfechtungArbeitnehmer .widerspruch false false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 28⟩ = .nein ∧
+    lag_anfechtungArbeitnehmer .widerspruch true true ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 28⟩ = .nein ∧
     lag_anfechtungArbeitnehmer .keineStellungnahme false false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = .ja ∧
     lag_anfechtungArbeitnehmer .zustimmung false false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = .nein ∧
     lag_anfechtungOhneBetriebsrat ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = .ja ∧ lag_anfechtungOhneBetriebsrat ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = .nein ∧
@@ -259,15 +262,20 @@ theorem lag_anfechtungsfristen :
     lag_anfechtungOhneErrichtungspflicht .ja ⟨2027, 6, 7⟩ ⟨2027, 7, 6⟩ = .nein ∧
     lag_anfechtungOhneErrichtungspflicht .nein ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = .nein := by decide +kernel
 
-/-- Rücknahme ohne Zustimmung und Beratung nach Entlassung (drei Arbeitstage; Verständigung Freitag, 11. Juni 2027). -/
+/-- Rücknahme ohne Zustimmung und Beratung nach Entlassung (drei Arbeitstage; Verständigung Freitag, 11. Juni 2027; bei Samstagsarbeit endet die Frist auch an einem Samstag). -/
 theorem lag_ruecknahme_und_beratung :
     lag_klagsruecknahmeWirkt true ⟨2027, 6, 7⟩ none ⟨2027, 6, 8⟩ = .ja ∧
     lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ none ⟨2027, 6, 21⟩ = .nein ∧
     lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ none ⟨2027, 6, 22⟩ = .ja ∧
     lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ (some ⟨2027, 6, 16⟩) ⟨2027, 6, 26⟩ = .nein ∧
     lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ (some ⟨2027, 6, 23⟩) ⟨2027, 6, 26⟩ = .ja ∧
-    lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ (some ⟨2027, 6, 16⟩) ⟨2027, 6, 11⟩ = .offen ∧
+    lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ (some ⟨2027, 6, 16⟩) ⟨2027, 6, 11⟩ = .nein ∧
+    lag_klagsruecknahmeWirkt false ⟨2027, 6, 7⟩ (some ⟨2027, 6, 30⟩) ⟨2027, 6, 22⟩ = .ja ∧
     lag_entlassungBeratungRechtzeitig PersonelleMitwirkung.lag_montagBisFreitag ⟨2027, 6, 11⟩ ⟨2027, 6, 16⟩ = .ja ∧
-    lag_entlassungBeratungRechtzeitig PersonelleMitwirkung.lag_montagBisFreitag ⟨2027, 6, 11⟩ ⟨2027, 6, 17⟩ = .nein := by decide +kernel
+    lag_entlassungBeratungRechtzeitig PersonelleMitwirkung.lag_montagBisFreitag ⟨2027, 6, 11⟩ ⟨2027, 6, 17⟩ = .nein ∧
+    lag_entlassungBeratungRechtzeitig PersonelleMitwirkung.lag_montagBisFreitag ⟨2027, 6, 11⟩ ⟨2027, 6, 10⟩ = .offen ∧
+    lag_entlassungBeratungRechtzeitig PersonelleMitwirkung.lag_montagBisFreitag ⟨2027, 6, 11⟩ ⟨2027, 6, 11⟩ = .ja ∧
+    lag_entlassungBeratungRechtzeitig (fun d => d.wochentag < 6) ⟨2027, 6, 9⟩ ⟨2027, 6, 12⟩ = .ja ∧
+    lag_entlassungBeratungRechtzeitig (fun d => d.wochentag < 6) ⟨2027, 6, 9⟩ ⟨2027, 6, 14⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.LAG.Kuendigungsanfechtung

@@ -28,12 +28,12 @@ RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 346 
 
 ## Annahmen
 
-* Arbeitstage nach § 353 werden als Eingabe `istArbeitstag` angegeben (Vorbild § 106 ArbVG); das Gesetz sagt nicht, welcher Betriebskalender zählt. Die Fristen des § 353 Abs 2 laufen ab dem Ende der zwei Arbeitstage; am freien letzten Tag ist die Verschiebung offen.
+* Arbeitstage nach § 353 werden als Eingabe `istArbeitstag` angegeben (Vorbild § 106 ArbVG); das Gesetz sagt nicht, welcher Betriebskalender zählt. Die Fristen des § 353 Abs 2 laufen nach Ablauf der zwei Arbeitstage; für eine Erklärung an deren letztem Tag oder davor ist das Ergebnis `offen`. Fällt das Ende auf ein Wochenende oder einen Feiertag, verschiebt es sich auf den nächsten Werktag, am Karfreitag ist das offen.
 
 ## Vergleich mit dem ArbVG
 
 Gleich (Wortlaut): § 346 mit § 98, § 347 Abs 1 bis 5 mit § 99, § 349 mit § 101, § 352 mit § 104, § 353 mit § 104a.
-Abweichend: § 348 Abs 2 verlangt für Akkord-, Stück- und Gedinglöhne ohne Kollektivvertrag nur Mitwirkung, nicht Zustimmung (§ 100 ArbVG kennt den Absatz nicht); § 350 „Diese“ statt „sie“ (§ 102 ArbVG);
+Abweichend: § 348 Abs 2 verlangt für Akkord-, Stück- und Gedinglöhne, die durch Kollektivvertrag nicht vereinbart werden können, nur Mitwirkung, nicht Zustimmung (§ 100 ArbVG kennt den Absatz nicht); § 350 „Diese“ statt „sie“ (§ 102 ArbVG);
 § 351 nennt Dienst- und Werkwohnungen, § 103 ArbVG nur Werkwohnungen.
 
 ## Nicht modelliert
@@ -95,7 +95,7 @@ inductive Mitwirkungsform where
   | mitwirkung
   deriving DecidableEq, Repr
 
-/-- § 348 Abs 2: Akkord-, Stück- und Gedinglöhne ohne Kollektivvertrag und ohne Einigung: unter Mitwirkung festzusetzen.
+/-- § 348 Abs 2: Akkord-, Stück- und Gedinglöhne im Einzelfall, die durch Kollektivvertrag nicht vereinbart werden können, ohne Einigung: unter Mitwirkung festzusetzen.
     @key 20011524/p348/abs2 -/
 def lag_akkordEinzelfall (kvKannVereinbaren einigungMitArbeitnehmer : Bool) : Mitwirkungsform :=
   if !kvKannVereinbaren && !einigungMitArbeitnehmer then .mitwirkung else .keine
@@ -130,10 +130,14 @@ def lag_disziplinar (vorgesehen eingerichteteStelle zustimmungBr : Bool) (sonstR
     @key 20011524/p351/t1 -/
 def lag_wohnungPflichten (vergabeBeabsichtigt verlangt : Bool) : Bool × Bool := ArbVG.SozialeMitwirkung94.werkwohnungPflichten vergabeBeabsichtigt verlangt
 
-/-- § 352 Abs 1 und 2: Beförderung: Anhebung der Verwendung mit Höherreihung oder Entgelterhöhung.
-    @key 20011524/p352/abs1/satz1
+/-- § 352 Abs 2: Beförderung: Anhebung der Verwendung mit Höherreihung oder Entgelterhöhung.
     @key 20011524/p352/abs2 -/
 def lag_befoerderung (anhebung hoeherreihung entgelterhoehung : Bool) : Bool := anhebung && (hoeherreihung || entgelterhoehung)
+
+/-- § 352 Abs 1 Satz 1: Sind die Pflichten vor der Beförderung erfüllt? Ehestmöglich mitteilen, auf Verlangen beraten.
+    @key 20011524/p352/abs1/satz1 -/
+def lag_befoerderungPflichtErfuellt (befoerderung mitgeteilt : Bool) (ehestmoeglich : Wertung) (verlangt beraten : Bool) : Wertung :=
+  if !befoerderung then .ja else (Wertung.ofBool (mitgeteilt && (!verlangt || beraten))).und ehestmoeglich
 
 /-- Der `n`-te Arbeitstag nach `ab` (je Schritt höchstens 366 Kalendertage gesucht; eine andere Grenze ändert bei jedem Betriebskalender mit einem Arbeitstag im Jahr nichts). -/
 def lag_arbeitstagNach (istArbeitstag : Datum → Bool) (ab : Datum) : Nat → Datum
@@ -146,15 +150,15 @@ def lag_arbeitstagNach (istArbeitstag : Datum → Bool) (ab : Datum) : Nat → D
 def lag_einvernehmlichGesperrt (istArbeitstag : Datum → Bool) (betriebsratBesteht verlangtNachweislich : Bool) (verlangen tag : Datum) : Bool :=
   betriebsratBesteht && verlangtNachweislich && Datum.le verlangen tag && Datum.le tag (lag_arbeitstagNach istArbeitstag verlangen 2)
 
-/-- § 353 Abs 2 Satz 1: Schriftlich binnen einer Woche nach Ablauf der Frist?
+/-- § 353 Abs 2 Satz 1: Schriftlich binnen einer Woche nach Ablauf der Frist? `sperrEnde`: letzter Tag der zwei Arbeitstage.
     @key 20011524/p353/abs2/satz1 -/
 def lag_unwirksamkeitSchriftlichRechtzeitig (sperrEnde geltendGemacht : Datum) : Wertung :=
-  Betriebsuebergang.abBis sperrEnde (sperrEnde.plusTage 7) geltendGemacht
+  Betriebsuebergang.abBis sperrEnde.folgetag (sperrEnde.plusTage 7) geltendGemacht
 
 /-- § 353 Abs 2 Satz 2: Klage binnen drei Monaten nach Ablauf der Frist?
     @key 20011524/p353/abs2/satz2 -/
 def lag_unwirksamkeitKlageRechtzeitig (sperrEnde klage : Datum) : Wertung :=
-  Betriebsuebergang.abBis sperrEnde (sperrEnde.plusMonate 3) klage
+  Betriebsuebergang.abBis sperrEnde.folgetag (sperrEnde.plusMonate 3) klage
 
 /-- Montag bis Freitag als Beispiel für den Betriebskalender. -/
 def lag_montagBisFreitag (d : Datum) : Bool := d.wochentag < 5
@@ -185,7 +189,10 @@ theorem lag_personal_faelle :
     lag_disziplinar false true true .ja = .nein ∧ lag_disziplinar true false true .ja = .ja ∧ lag_disziplinar true true false .ja = .ja ∧
     lag_disziplinar true false false .ja = .offen ∧ lag_disziplinar true false false .nein = .nein ∧
     lag_wohnungPflichten true false = (true, false) ∧ lag_befoerderung true false true = true ∧
-    lag_befoerderung true false false = false ∧ lag_befoerderung false true true = false := by decide
+    lag_befoerderung true false false = false ∧ lag_befoerderung false true true = false ∧
+    lag_befoerderungPflichtErfuellt true true .ja false false = .ja ∧ lag_befoerderungPflichtErfuellt true true .ja true false = .nein ∧
+    lag_befoerderungPflichtErfuellt true true .offen true true = .offen ∧ lag_befoerderungPflichtErfuellt true false .ja false false = .nein ∧
+    lag_befoerderungPflichtErfuellt false false .nein false false = .ja := by decide
 
 /-- Sperre von zwei Arbeitstagen; schriftlich eine Woche, Klage drei Monate nach Ablauf. Verlangen am Freitag, 5. März 2027. -/
 theorem lag_einvernehmlich_grenzen :
@@ -196,9 +203,9 @@ theorem lag_einvernehmlich_grenzen :
     lag_einvernehmlichGesperrt lag_montagBisFreitag false true ⟨2027, 3, 5⟩ ⟨2027, 3, 8⟩ = false ∧
     lag_unwirksamkeitSchriftlichRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 16⟩ = .ja ∧
     lag_unwirksamkeitSchriftlichRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 17⟩ = .nein ∧
-    lag_unwirksamkeitSchriftlichRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 8⟩ = .offen ∧
+    lag_unwirksamkeitSchriftlichRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 9⟩ = .offen ∧ lag_unwirksamkeitSchriftlichRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 10⟩ = .ja ∧
     lag_unwirksamkeitKlageRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 6, 9⟩ = .ja ∧
     lag_unwirksamkeitKlageRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 6, 10⟩ = .nein ∧
-    lag_unwirksamkeitKlageRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 8⟩ = .offen := by decide +kernel
+    lag_unwirksamkeitKlageRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 9⟩ = .offen ∧ lag_unwirksamkeitKlageRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 10⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.LAG.PersonelleMitwirkung

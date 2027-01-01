@@ -21,7 +21,7 @@ RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 325 
 ## Vergleich mit dem ArbVG
 
 Gleich (Wortlaut): § 325 mit § 80 Abs 1, § 326 mit § 81 Abs 1, 2 und 4, § 327 Abs 2 bis 5 mit § 82 Abs 2 bis 5, § 329 mit § 84, § 330 Abs 2 und 3 mit § 85 Abs 2 und 3, § 331 mit § 86, § 333 mit § 88.
-Abweichend: Höchstsatz der Umlage 25 Prozent statt zehn (§ 85 Abs 1 ArbVG; 30 Prozent nach § 134a Abs 3 ArbVG in Betrieben der Gebietskörperschaften); keine Konzernvertretung unter den Zwecken; das Verbot geschäftsführender Ausschüsse (§ 83 Satz 2 ArbVG) fehlt; § 332 verweist nur auf § 319 Abs 2, 4 und 8, nicht auf Regeln wie § 74 Abs 5, 6 und 12 ArbVG.
+Abweichend: Höchstsatz der Umlage 25 Prozent statt zehn (§ 85 Abs 1 ArbVG; 30 Prozent nach § 134a Abs 3 ArbVG in Betrieben der Gebietskörperschaften); keine Konzernvertretung unter den Zwecken; das Verbot geschäftsführender Ausschüsse (§ 83 Satz 2 ArbVG) fehlt; § 332 verweist auf § 319 Abs 2, 4 und 8; § 87 ArbVG verweist auf § 74 Abs 2, 4 bis 6 und 12, denen im LAG § 319 Abs 2, 4 bis 6 und 11 entsprechen.
 
 ## Nicht modelliert
 
@@ -153,10 +153,11 @@ def lag_zbrZweckZulaessig (z : ZbrZweck) : Bool :=
     @key 20011524/p330/abs2/satz2 -/
 def lag_zbrUmlageBeschluss (antragZbrOderBr versammlungBeschliesst : Bool) : Bool := antragZbrOderBr && versammlungBeschliesst
 
-/-- § 330 Abs 3: Wie viel behält der Fonds des Betriebs, wie viel geht an den Zentralbetriebsratsfonds? `none`, wenn die Zentralbetriebsratsumlage über der einbehaltenen liegt.
+/-- § 330 Abs 3: Wie viel behält der Fonds des Betriebs, wie viel geht an den Zentralbetriebsratsfonds? Ergebnis: (Zentralbetriebsratsfonds, Betriebsratsfonds); `none`, wenn die Zentralbetriebsratsumlage
+    die 25 Prozent des Abs 1 übersteigt.
     @key 20011524/p330/abs3 -/
 def lag_zbrAbfuehrung (einbehaltenCent zbrUmlageCent : Nat) : Option (Nat × Nat) :=
-  if einbehaltenCent < zbrUmlageCent then none else some (zbrUmlageCent, einbehaltenCent - zbrUmlageCent)
+  if lag_zbrUmlageZulaessig einbehaltenCent zbrUmlageCent then some (zbrUmlageCent, einbehaltenCent - zbrUmlageCent) else none
 
 /-- § 331 Satz 1: Ist der Fonds entstanden (Eingänge aus der Umlage oder gewidmetes Vermögen)?
     @key 20011524/p331/t1/satz1 -/
@@ -202,7 +203,7 @@ theorem lag_zbrUmlage_grenzen :
     ArbVG.ZentralbetriebsratGeschaeft83.zbrUmlageZulaessig false 1000 250 = false ∧
     lag_zbrZweckZulaessig .wohlfahrtseinrichtung = true ∧ lag_zbrZweckZulaessig .geschaeftsfuehrungKonzern = false ∧
     lag_zbrZweckZulaessig .geschaeftsfuehrungZbr = true ∧ lag_zbrUmlageBeschluss true false = false ∧
-    lag_zbrUmlageBeschluss true true = true ∧ lag_zbrAbfuehrung 100 25 = some (25, 75) ∧ lag_zbrAbfuehrung 25 25 = some (25, 0) ∧
+    lag_zbrUmlageBeschluss true true = true ∧ lag_zbrAbfuehrung 100 25 = some (25, 75) ∧ lag_zbrAbfuehrung 100 26 = none ∧
     lag_zbrAbfuehrung 24 25 = none ∧ lag_zbrFondsEntstanden 0 = false ∧ lag_zbrFondsEntstanden 1 = true ∧
     lag_zbrFondsAufzuloesen true .ja = .ja ∧ lag_zbrFondsAufzuloesen true .offen = .offen ∧ lag_zbrFondsAufzuloesen false .ja = .nein := by decide
 

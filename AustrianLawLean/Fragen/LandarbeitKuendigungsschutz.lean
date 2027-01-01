@@ -16,7 +16,7 @@ open AustrianLawLean.LAG
 /-! ## Kündigung -/
 
 /-- **Frage:** Mein Arbeitgeber in Österreich, ein Gutsbetrieb mit Betriebsrat, hat den Betriebsrat am 7. Juni 2027 über meine Kündigung verständigt und sie schon am 10. Juni ausgesprochen. Der Betriebsrat hatte noch nichts gesagt. Ist die Kündigung unwirksam?
-    **Antwort:** Ja. Der Betriebsrat hat acht Tage zur Stellungnahme, und eine vor Ablauf ausgesprochene Kündigung ist rechtsunwirksam, solange keine Stellungnahme vorliegt (§ 354 Abs 1 und 2 LAG). In Betrieben außerhalb der Land- und Forstwirtschaft ist die Frist eine Woche. -/
+    **Antwort:** Ja. Der Betriebsrat hat acht Tage zur Stellungnahme. Eine vor Ablauf ausgesprochene Kündigung ist rechtsunwirksam, solange keine Stellungnahme vorliegt (§ 354 Abs 1 und 2 LAG). In Betrieben außerhalb der Land- und Forstwirtschaft ist die Frist eine Woche. -/
 theorem frage_kuendigung_vor_acht_tagen :
     Kuendigungsanfechtung.lag_vorverfahrenUnwirksam true (some ⟨2027, 6, 7⟩) false ⟨2027, 6, 10⟩ = .ja := by decide +kernel
 
@@ -26,7 +26,7 @@ theorem frage_anfechtung_ohne_stellungnahme :
     Kuendigungsanfechtung.lag_anfechtungArbeitnehmer .keineStellungnahme false false ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** In unserem kleinen Bauernhof in Österreich ist kein Betriebsrat zu wählen. Ich wurde offensichtlich deshalb gekündigt, weil ich mich in der gesetzlichen Interessenvertretung engagiere. Die Kündigung kam am 7. Juni 2027 an. Reicht eine Klage am 5. Juli?
+/-- **Frage:** Auf unserem kleinen Bauernhof in Österreich ist kein Betriebsrat zu wählen. Ich wurde offensichtlich deshalb gekündigt, weil ich mich in der gesetzlichen Interessenvertretung engagiere. Die Kündigung kam am 7. Juni 2027 an. Reicht eine Klage am 5. Juli?
     **Antwort:** Ja. Wo keine Betriebsräte zu bestellen sind, haben Sie für eine offensichtlich wegen dieser Tätigkeit erfolgte Kündigung vier Wochen Zeit (§ 356 Abs 2 LAG). Im Arbeitsverfassungsgesetz für andere Betriebe gibt es diese Regel nicht. -/
 theorem frage_anfechtung_ohne_betriebsrat :
     Kuendigungsanfechtung.lag_anfechtungOhneErrichtungspflicht .ja ⟨2027, 6, 7⟩ ⟨2027, 7, 5⟩ = .ja := by decide +kernel
@@ -47,6 +47,6 @@ theorem frage_einvernehmlich_sperre :
 /-- **Frage:** Ich war Betriebsrätin eines Forstbetriebs in Österreich und bin am 10. März 2028 aus dem Betriebsrat ausgeschieden, der Betrieb läuft weiter. Bin ich Anfang Juni 2028 noch besonders geschützt?
     **Antwort:** Ja. Der Schutz endet erst drei Monate nach dem Erlöschen Ihrer Mitgliedschaft (§ 367 Abs 3 LAG). Bis dahin braucht eine Kündigung grundsätzlich die vorherige Zustimmung des Gerichts. -/
 theorem frage_br_schutz_nachlaufend :
-    Betriebsratsschutz.lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 5⟩ = .ja := by decide +kernel
+    Betriebsratsschutz.lag_mitgliedSchutz ⟨2027, 1, 10⟩ (some ⟨2028, 3, 10⟩) false ⟨2032, 1, 9⟩ ⟨2028, 6, 5⟩ = true := by decide +kernel
 
 end AustrianLawLean.Fragen.LandarbeitKuendigungsschutz

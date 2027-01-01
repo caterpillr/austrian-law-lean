@@ -16,6 +16,10 @@ Zitate:
 
 RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 341 bis 345. VwGH und VfGH nicht abgefragt.
 
+## Spannungen
+
+* **Art:** Wortlaut. **Wortlaut:** § 343 Abs 1 Z 4 verlangt die Zustimmung zu Akkord-, Stück- und Gedinglöhnen nur, „insoweit eine Regelung durch Kollektivvertrag oder Satzung nicht besteht“; Z 5 nennt „Akkord-, Stück- und Gedinglöhne sowie Durchschnittsverdienste“ ohne diesen Vorbehalt. **Modell:** Besteht eine Regelung durch Kollektivvertrag oder Satzung, ist das Ergebnis für diese Löhne `offen`.
+
 ## Annahmen
 
 Die vier Wochen der Anfechtung einer Auflösung (§§ 341 Abs 8, 342 Abs 3) werden ab dem Tag der Auflösung gerechnet; der Text nennt den Beginn nicht ausdrücklich.
@@ -24,7 +28,7 @@ Die vier Wochen der Anfechtung einer Auflösung (§§ 341 Abs 8, 342 Abs 3) werd
 
 Gleich (Wortlaut): § 341 mit § 94, § 342 mit § 95, § 343 Abs 1 Z 1 bis 3 und Abs 2 mit § 96, § 344 mit § 96a, § 345 Abs 2 mit § 97 Abs 2.
 Abweichend: § 343 Abs 1 Z 4 nimmt Heimarbeitsentgelte nicht aus und Z 5 (Akkord-, Stück- und Gedinglöhne, Durchschnittsverdienste) fehlt im ArbVG; § 345 Abs 1 hat eigene Ziffern
-(Dienstwohnungen statt Werkwohnungen, keine Pensionskassen- und Kollektivversicherungs-Ziffern, Rahmenbedingungen der Abfertigung nach §§ 86 bis 95); die Grenze für Wohnungsrichtlinien ist 35 statt 50 Beschäftigte; keine Regel zu Nachtschwerarbeit.
+(Werk- und Dienstwohnungen, im ArbVG nur Werkwohnungen; Z 6 verweist auf § 358 Abs 1 Z 1 bis 7, § 97 Abs 1 Z 4 ArbVG auf § 109 Abs 1 Z 1 bis 6; keine Pensionskassen- und Kollektivversicherungs-Ziffern, Rahmenbedingungen der Abfertigung nach §§ 86 bis 95); die Grenze für Wohnungsrichtlinien ist 35 statt 50 Beschäftigte; keine Regel zu Nachtschwerarbeit.
 
 ## Nicht modelliert
 
@@ -86,11 +90,12 @@ inductive Massnahme343 where
   | disziplinarordnung
   | personalfragebogen (nurPersonUndFachlich : Bool)
   | kontrolle (beruehrtMenschenwuerde : Wertung)
-  | akkord (kvOderSatzungRegelt : Bool)
-  | akkordloehneUndDurchschnitt
+  /-- Leistungsentgelte der Z 4. `akkordStueckGeding`: Akkord-, Stück- oder Gedinglohn (auch in Z 5 genannt), sonst akkordähnliche Prämien und Entgelte. -/
+  | leistungsentgelt (akkordStueckGeding kvOderSatzungRegelt : Bool)
+  | durchschnittsverdienste
   deriving DecidableEq, Repr
 
-/-- § 343 Abs 1: Bedarf die Maßnahme zu ihrer Rechtswirksamkeit der Zustimmung des Betriebsrates?
+/-- § 343 Abs 1: Bedarf die Maßnahme zu ihrer Rechtswirksamkeit der Zustimmung des Betriebsrates? Zu Z 4 und 5 siehe „Spannungen“.
     @key 20011524/p343/abs1/satz1
     @key 20011524/p343/abs1/z1
     @key 20011524/p343/abs1/z2
@@ -102,8 +107,8 @@ def lag_zustimmungErforderlich (m : Massnahme343) : Wertung :=
   | .disziplinarordnung => .ja
   | .personalfragebogen nur => .ofBool (!nur)
   | .kontrolle w => w
-  | .akkord kv => .ofBool (!kv)
-  | .akkordloehneUndDurchschnitt => .ja
+  | .leistungsentgelt akkord kv => if !kv then .ja else if akkord then .offen else .nein
+  | .durchschnittsverdienste => .ja
 
 /-- § 343 Abs 2: Darf die Betriebsvereinbarung jederzeit ohne Frist schriftlich gekündigt werden? Nur ohne Vorschrift über die Geltungsdauer.
     @key 20011524/p343/abs2/satz1
@@ -133,8 +138,8 @@ def lag_schlichtungErsetzt (auchNach343Zustimmungspflichtig : Bool) : Wertung :=
   if auchNach343Zustimmungspflichtig then .nein else .ja
 
 /-- § 345 Abs 1 bis 3: Gegenstände, mit denen die Schlichtungsstelle bei fehlender Einigung entscheiden kann (Z 1 bis 8), und Betriebsgrößen.
-    `tag` entscheidet über Z 29 und die Größenregel.
-    Die Konstruktoren stehen in der Reihenfolge der Ziffern 1 bis 29.
+    Die Konstruktoren stehen in der Reihenfolge der Ziffern 1 bis 29. Bedingungen im Text einzelner Ziffern gelten als erfüllt, etwa bei Z 6 die wesentlichen Nachteile
+    (`LAG.Wirtschaftsmitwirkung.lag_sozialplanMoeglich`) und bei Z 18, dass Prämien nicht nur für Einzelne gelten und nicht unter § 343 Abs 1 Z 4 fallen.
     @key 20011524/p345/abs1/z1
     @key 20011524/p345/abs1/z2
     @key 20011524/p345/abs1/z3
@@ -211,10 +216,11 @@ def lag_bvErzwingbar : Gegenstand → Bool
   | .ordnung | .bvKasse | .ueberlassung | .arbeitszeit | .abrechnung | .betriebsaenderung | .teilnahmeVerwaltung | .betriebseinrichtungen => true
   | _ => false
 
-/-- § 345 Abs 2: Entscheidet die Schlichtungsstelle auf Antrag? Nur Z 1 bis 8, ohne Einigung und ohne Regelung durch Kollektivvertrag oder Satzung.
+/-- § 345 Abs 2 und 3: Entscheidet die Schlichtungsstelle auf Antrag? Nur Z 1 bis 8, ohne Einigung und ohne Regelung durch Kollektivvertrag oder Satzung, und Z 6 nicht in Betrieben
+    unter 20 Beschäftigten.
     @key 20011524/p345/abs2 -/
-def lag_bvSchlichtungsfaehig (g : Gegenstand) (einigung antrag kvOderSatzungRegelt : Bool) : Bool :=
-  lag_bvErzwingbar g && !einigung && antrag && !kvOderSatzungRegelt
+def lag_bvSchlichtungsfaehig (g : Gegenstand) (beschaeftigte : Nat) (tag : Datum) (einigung antrag kvOderSatzungRegelt : Bool) : Wertung :=
+  (Wertung.ofBool (lag_bvErzwingbar g && !einigung && antrag && !kvOderSatzungRegelt)).und (lag_bvGegenstand g beschaeftigte tag)
 
 /-! ## Sätze -/
 
@@ -223,12 +229,13 @@ theorem lag_aufloesung_raender :
     lag_aufloesungAnfechtungRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 7, 6⟩ = .ja ∧
     lag_aufloesungAnfechtungRechtzeitig ⟨2027, 6, 8⟩ ⟨2027, 7, 7⟩ = .nein := by decide +kernel
 
-/-- Zustimmungspflichtige Maßnahmen: anders als nach dem ArbVG auch Akkordlöhne und Durchschnittsverdienste. -/
+/-- Zustimmungspflichtige Maßnahmen: anders als nach dem ArbVG auch Durchschnittsverdienste; Akkordlöhne mit Regelung im Kollektivvertrag sind offen. -/
 theorem lag_zustimmung_faelle :
     lag_zustimmungErforderlich .disziplinarordnung = .ja ∧ lag_zustimmungErforderlich (.personalfragebogen true) = .nein ∧
     lag_zustimmungErforderlich (.personalfragebogen false) = .ja ∧ lag_zustimmungErforderlich (.kontrolle .offen) = .offen ∧
-    lag_zustimmungErforderlich (.akkord true) = .nein ∧ lag_zustimmungErforderlich (.akkord false) = .ja ∧
-    lag_zustimmungErforderlich .akkordloehneUndDurchschnitt = .ja ∧
+    lag_zustimmungErforderlich (.leistungsentgelt true true) = .offen ∧ lag_zustimmungErforderlich (.leistungsentgelt true false) = .ja ∧
+    lag_zustimmungErforderlich (.leistungsentgelt false true) = .nein ∧ lag_zustimmungErforderlich (.leistungsentgelt false false) = .ja ∧
+    lag_zustimmungErforderlich .durchschnittsverdienste = .ja ∧
     lag_zustimmungsBvKuendbar false true = true ∧ lag_zustimmungsBvKuendbar true true = false ∧ lag_zustimmungsBvKuendbar false false = false ∧
     lag_zustimmungErsetzbarErforderlich (.personalDaten false false) = .ja ∧ lag_zustimmungErsetzbarErforderlich (.personalDaten true false) = .nein ∧
     lag_zustimmungErsetzbarErforderlich (.personalDaten false true) = .nein ∧ lag_zustimmungErsetzbarErforderlich (.beurteilungssystem .ja) = .ja ∧
@@ -243,10 +250,12 @@ theorem lag_bvSchlichtung_grenzen :
     lag_bvGegenstand .dienstwohnungen 36 ⟨2024, 7, 19⟩ = .offen ∧ lag_bvGegenstand .dienstwohnungen 36 ⟨2024, 7, 20⟩ = .ja ∧
     lag_bvGegenstand .telearbeit 5 ⟨2024, 12, 31⟩ = .offen ∧ lag_bvGegenstand .telearbeit 5 ⟨2025, 1, 1⟩ = .ja ∧
     lag_bvGegenstand .ordnung 5 ⟨2027, 1, 1⟩ = .ja ∧
-    lag_bvSchlichtungsfaehig .betriebseinrichtungen false true false = true ∧
-    lag_bvSchlichtungsfaehig .dienstwohnungen false true false = false ∧
-    lag_bvSchlichtungsfaehig .arbeitszeit true true false = false ∧ lag_bvSchlichtungsfaehig .arbeitszeit false false false = false ∧
-    lag_bvSchlichtungsfaehig .arbeitszeit false true true = false ∧ lag_bvErzwingbar .telearbeit = false ∧ lag_bvErzwingbar .ordnung = true := by decide
+    lag_bvSchlichtungsfaehig .betriebseinrichtungen 5 ⟨2027, 1, 1⟩ false true false = .ja ∧
+    lag_bvSchlichtungsfaehig .dienstwohnungen 36 ⟨2027, 1, 1⟩ false true false = .nein ∧
+    lag_bvSchlichtungsfaehig .betriebsaenderung 19 ⟨2027, 1, 1⟩ false true false = .nein ∧
+    lag_bvSchlichtungsfaehig .betriebsaenderung 20 ⟨2027, 1, 1⟩ false true false = .ja ∧
+    lag_bvSchlichtungsfaehig .arbeitszeit 50 ⟨2027, 1, 1⟩ true true false = .nein ∧ lag_bvSchlichtungsfaehig .arbeitszeit 50 ⟨2027, 1, 1⟩ false false false = .nein ∧
+    lag_bvSchlichtungsfaehig .arbeitszeit 50 ⟨2027, 1, 1⟩ false true true = .nein ∧ lag_bvErzwingbar .telearbeit = false ∧ lag_bvErzwingbar .ordnung = true := by decide
 
 /-- Anfechtung der Auflösung: vier Wochen; ohne Betriebsvereinbarung genügt bei Schulungseinrichtungen die Ungerechtfertigtheit. -/
 theorem lag_aufloesung_faelle :

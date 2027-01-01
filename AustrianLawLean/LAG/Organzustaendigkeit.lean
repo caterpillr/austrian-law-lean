@@ -15,12 +15,9 @@ Zitate:
 
 RIS Justiz, „LAG §N“, abgerufen am 2027-01-01: keine Treffer für §§ 360 und 361. VwGH und VfGH nicht abgefragt.
 
-## Spannungen
-
-* **Art:** Wortlaut. **Wortlaut:** § 360 Abs 4 Z 2 spricht vom Zentralbetriebsrat, „soweit sie nicht nur die Interessen der Arbeitnehmerschaft eines Betriebes berühren“; Abs 4 Z 1 (Aufsichtsrat) kennt die Einschränkung nicht. **Modell:** wörtlich je Ziffer.
-
 ## Annahmen
 
+* Zum Widerruf einer Übertragung schweigt § 361, anders als § 114 Abs 1 Satz 2 ArbVG; die Frage ist nicht entschieden und hier nicht gerechnet.
 * Ist ein Zentralbetriebsrat zu errichten und die Befugnis ihm zugewiesen, geht er dem Betriebsausschuss vor.
 
 ## Vergleich mit dem ArbVG
@@ -38,9 +35,6 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 360 und 361 LAG (Zuständigkeit von Betriebsrat, Betriebsausschuss, Zentralbetriebsrat, Übertragung) | `lag_zustaendigkeit_faelle`, `lag_uebertragung_wirksam`
 
 namespace AustrianLawLean.LAG.Organzustaendigkeit
-
-open AustrianLawLean.Grundlagen
-open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Befugnisse nach § 360. -/
 inductive Befugnis where
@@ -60,14 +54,21 @@ inductive Befugnis where
   | andere
   deriving DecidableEq, Repr
 
-/-- Lage im Betrieb und Unternehmen. -/
+/-- Lage im Betrieb und Unternehmen, bezogen auf die einzelne Angelegenheit. -/
 structure Lage where
+  /-- Ein Betriebsausschuss ist errichtet; bei einem gemeinsamen Betriebsrat `false`. -/
   betriebsausschuss : Bool
+  /-- Im Unternehmen ist ein Zentralbetriebsrat zu errichten. -/
   zbrZuErrichten : Bool
+  /-- Die Angelegenheit berührt nicht nur die Interessen der Arbeitnehmerschaft eines Betriebes. -/
   mehrAlsEinBetrieb : Bool
+  /-- Die Interessen aller im Betriebsausschuss vertretenen Gruppen sind betroffen. -/
   alleGruppen : Bool
+  /-- Ausschließlich die Interessen einer dort nicht vertretenen Gruppe sind betroffen. -/
   nurFremdeGruppe : Bool
+  /-- Der Geltungsbereich der Betriebsvereinbarung erfasst alle dort vertretenen Gruppen. -/
   betriebsvereinbarungAlleGruppen : Bool
+  /-- Für die geplante oder in Bau befindliche Betriebsstätte ist noch kein Betriebsrat zuständig. -/
   betriebsstaetteOhneBetriebsrat : Bool
 
 /-- § 360 Abs 4: Ist der Zentralbetriebsrat zuständig? Nur wenn er zu errichten ist.
@@ -92,7 +93,7 @@ def lag_zbrZustaendig (b : Befugnis) (l : Lage) : Bool :=
     | .intervention335 | .information336 | .beratung337 | .arbeitsschutz338 | .einrichtungen341_342 | .wirtschaft357 | .betriebsaenderung358 => l.mehrAlsEinBetrieb
     | _ => false
 
-/-- § 360 Abs 2: Ist der Betriebsausschuss (oder, Abs 3, der gemeinsame Betriebsrat) zuständig? Nicht für Angelegenheiten nur einer dort nicht vertretenen Gruppe.
+/-- § 360 Abs 2: Ist der Betriebsausschuss zuständig? Nicht für Angelegenheiten nur einer dort nicht vertretenen Gruppe.
     @key 20011524/p360/abs2/z1
     @key 20011524/p360/abs2/z2
     @key 20011524/p360/abs2/z3
@@ -105,8 +106,7 @@ def lag_zbrZustaendig (b : Befugnis) (l : Lage) : Bool :=
     @key 20011524/p360/abs2/z5/lite
     @key 20011524/p360/abs2/z6
     @key 20011524/p360/abs2/z7
-    @key 20011524/p360/abs2/s1
-    @key 20011524/p360/abs3 -/
+    @key 20011524/p360/abs2/s1 -/
 def lag_baZustaendig (b : Befugnis) (l : Lage) : Bool :=
   l.betriebsausschuss && !l.nurFremdeGruppe &&
     match b with
@@ -122,8 +122,10 @@ inductive Organ where
   | zentralbetriebsrat
   deriving DecidableEq, Repr
 
-/-- § 360 Abs 1 bis 4: Wer übt die Befugnis aus? Zentralbetriebsrat vor Betriebsausschuss vor Betriebsrat.
-    @key 20011524/p360/abs1 -/
+/-- § 360 Abs 1 bis 4: Wer übt die Befugnis aus? Zentralbetriebsrat vor Betriebsausschuss vor Betriebsrat. Ein gemeinsamer Betriebsrat
+    übt auch die Befugnisse des Betriebsausschusses aus; das Ergebnis ist dann `betriebsrat`.
+    @key 20011524/p360/abs1
+    @key 20011524/p360/abs3 -/
 def lag_zustaendig (b : Befugnis) (l : Lage) : Organ :=
   if lag_zbrZustaendig b l then .zentralbetriebsrat else if lag_baZustaendig b l then .betriebsausschuss else .betriebsrat
 
@@ -132,9 +134,6 @@ def lag_zustaendig (b : Befugnis) (l : Lage) : Organ :=
     @key 20011524/p361/abs2 -/
 def lag_uebertragungWirksam (empfaengerStimmtZu inhaberVerstaendigt : Bool) : Bool :=
   ArbVG.Organzustaendigkeit113.uebertragungWirksam ⟨empfaengerStimmtZu, inhaberVerstaendigt⟩
-
-/-- § 361: Widerruf der Übertragung: das Gesetz schweigt, anders als § 114 Abs 1 Satz 2 ArbVG. -/
-def lag_widerrufZulaessig : Wertung := .offen
 
 /-! ## Sätze -/
 
@@ -154,9 +153,8 @@ theorem lag_zustaendigkeit_faelle :
     lag_zustaendig .andere ⟨true, true, true, true, false, true, true⟩ = .betriebsrat ∧
     lag_zustaendig .entsendungEuropa ⟨false, false, false, true, false, true, false⟩ = .betriebsrat := by decide +kernel
 
-/-- Übertragung erst mit Zustimmung und Verständigung; Widerruf offen. -/
+/-- Übertragung erst mit Zustimmung und Verständigung. -/
 theorem lag_uebertragung_wirksam :
-    lag_uebertragungWirksam true true = true ∧ lag_uebertragungWirksam true false = false ∧ lag_uebertragungWirksam false true = false ∧
-    lag_widerrufZulaessig = .offen := by decide
+    lag_uebertragungWirksam true true = true ∧ lag_uebertragungWirksam true false = false ∧ lag_uebertragungWirksam false true = false := by decide
 
 end AustrianLawLean.LAG.Organzustaendigkeit
