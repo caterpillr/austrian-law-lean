@@ -1,13 +1,16 @@
+import AustrianLawLean.AerzteG.Aerzteliste
 import AustrianLawLean.AerzteG.Ausbildungsverfahren
+import AustrianLawLean.AerzteG.Verschwiegenheit
 
 /-!
-# Meldung der ärztlichen Ausbildung durch Lehrpraxen für die Übersicht
+# Meldepflichten nach dem Ärztegesetz 1998 für die Übersicht
 
-Die Zeile der Seite „Meldepflichten“ zu § 13a Abs 3 Ärztegesetz 1998 (`NOR40260689`). Abgerufen am 1. Jänner 2027.
+Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`) und § 54 Abs 4 bis 6 (`NOR40217871`)
+Ärztegesetz 1998. Abgerufen am 1. Jänner 2027.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Meldepflichten: Meldung der Ausbildung binnen einem Monat (§ 13a Abs 3 ÄrzteG) | `aerzte_meldung_ausbildung`
+-- Modultabelle: Übersichtsseite Meldepflichten: Meldung der Ausbildung binnen einem Monat (§ 13a Abs 3 ÄrzteG), Änderungen binnen einer Woche (§ 29), Anzeige bei Verdacht (§ 54) | `aerzte_meldung_ausbildung`, `aerzteg_zeile_aenderungen`, `aerzteg_zeile_anzeige`
 
 set_option autoImplicit false
 
@@ -20,5 +23,20 @@ theorem aerzte_meldung_ausbildung :
     meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ = .ja ∧
     meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ = .nein := by
   decide +kernel
+
+/-- Namensänderung am 10. März 2027: Am 17. März ist die Meldung rechtzeitig, am 18. März nicht mehr. -/
+theorem aerzteg_zeile_aenderungen :
+    AustrianLawLean.AerzteG.Aerzteliste.meldepflichtig .namensaenderung = true ∧
+    AustrianLawLean.AerzteG.Aerzteliste.meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ = .ja ∧
+    AustrianLawLean.AerzteG.Aerzteliste.meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 18⟩ = .nein := by
+  decide +kernel
+
+/-- Ohne jede Ausnahme besteht beim Verdacht einer Kindesmisshandlung die Anzeigepflicht, ohne Verdacht nicht. -/
+theorem aerzteg_zeile_anzeige :
+    AustrianLawLean.AerzteG.Verschwiegenheit.anzeige
+      (AustrianLawLean.AerzteG.Verschwiegenheit.ohneAusnahme (some .kinderJugendliche)) = .pflicht ∧
+    AustrianLawLean.AerzteG.Verschwiegenheit.anzeige
+      (AustrianLawLean.AerzteG.Verschwiegenheit.ohneAusnahme none) = .keinVerdacht := by
+  decide
 
 end AustrianLawLean.Meldepflichten.AerzteG
