@@ -58,16 +58,9 @@ Verträge vor dem 13. Juni 2014 rechnet das Modul nicht (`none`).
 
 ## Nicht modelliert
 
-* Bestellungen mit mehreren Waren oder Teilsendungen (§ 11 Abs 2 Z 2 lit b bis d: der Tag des maßgeblichen Besitzes ist die Eingabe),
-  die Rücktrittsfunktion (§ 13a, `FAGG.OnlineRuecktritt`), die Folgen (§§ 14 bis 16).
+* Die Rücktrittsfunktion (§ 13a, `FAGG.OnlineRuecktritt`), die Folgen (§§ 14 bis 16).
 
-@nicht-modelliert 20008847/p11/abs2/z2/litb: Mehrere getrennt gelieferte Waren einer Bestellung; die Funktion nimmt den Tag des maßgeblichen Besitzes als Eingabe.
-@nicht-modelliert 20008847/p11/abs2/z2/litc: Teilsendungen; die Funktion nimmt den Tag des maßgeblichen Besitzes als Eingabe.
-@nicht-modelliert 20008847/p11/abs2/z2/litd: Regelmäßige Warenlieferungen; die Funktion nimmt den Tag des maßgeblichen Besitzes als Eingabe.
-@nicht-modelliert 20008847/p13/abs1/satz1: Form der Erklärung.
-@nicht-modelliert 20008847/p13/abs1/satz2: Muster-Widerrufsformular.
-@nicht-modelliert 20008847/p13/abs2/satz1: Rücktrittsformular auf der Website.
-@nicht-modelliert 20008847/p13/abs2/satz2: Bestätigung des Unternehmers.
+Form der Erklärung, Muster-Widerrufsformular und Rücktritt über die Website (§ 13 Abs 1 Satz 1 und 2, Abs 2) stehen in `FAGG.Formgebote`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -99,6 +92,45 @@ inductive Gegenstand where
 def beginn (vertrag : Datum) : Gegenstand → Option Datum
   | .dienstleistung | .versorgungOderDigital => some vertrag
   | .ware b => b
+
+/-- § 11 Abs 2 Z 2: Wie die Ware geliefert wird. Die Tage sind die des Besitzerwerbs durch den Verbraucher oder einen benannten Dritten, der nicht Beförderer ist (`none`: noch nicht erhalten). -/
+inductive Lieferung where
+  /-- lit a: eine Ware. -/
+  | einzeln (besitz : Option Datum)
+  /-- lit b: mehrere Waren einer einheitlichen Bestellung, getrennt geliefert. -/
+  | getrennteWaren (besitz : List (Option Datum))
+  /-- lit c: eine Ware in mehreren Teilsendungen. -/
+  | teilsendungen (besitz : List (Option Datum))
+  /-- lit d: regelmäßige Lieferung über einen Zeitraum; es zählt die zuerst gelieferte. -/
+  | regelmaessig (ersteWare : Option Datum)
+  deriving DecidableEq, Repr
+
+/-- Der letzte der Besitztage; `none`, wenn die Liste leer ist oder eine Lieferung noch fehlt. -/
+def letzter : List (Option Datum) → Option Datum
+  | [] => none
+  | [d] => d
+  | d :: rest =>
+    match d, letzter rest with
+    | some a, some b => some (if a.toTag ≤ b.toTag then b else a)
+    | _, _ => none
+
+/-- § 11 Abs 2 Z 2 lit a bis d: Der Besitztag, mit dem die Frist beginnt.
+    * @key 20008847/p11/abs2/z2/litb
+    * @key 20008847/p11/abs2/z2/litc
+    * @key 20008847/p11/abs2/z2/litd -/
+def besitzTag : Lieferung → Option Datum
+  | .einzeln d => d
+  | .getrennteWaren l | .teilsendungen l => letzter l
+  | .regelmaessig d => d
+
+/-- § 11 Abs 2 Z 2: Bei getrennten Waren und Teilsendungen zählt die letzte, beim Liefer-Abo die erste; fehlt eine Lieferung, läuft noch keine Frist. -/
+theorem fagg_besitz_je_lieferart :
+    besitzTag (.einzeln (some ⟨2027, 3, 1⟩)) = some ⟨2027, 3, 1⟩ ∧
+    besitzTag (.getrennteWaren [some ⟨2027, 3, 1⟩, some ⟨2027, 3, 9⟩, some ⟨2027, 3, 4⟩]) = some ⟨2027, 3, 9⟩ ∧
+    besitzTag (.teilsendungen [some ⟨2027, 3, 9⟩, some ⟨2027, 3, 1⟩]) = some ⟨2027, 3, 9⟩ ∧
+    besitzTag (.teilsendungen [some ⟨2027, 3, 9⟩, none]) = none ∧ besitzTag (.getrennteWaren [none, some ⟨2027, 3, 1⟩]) = none ∧
+    besitzTag (.getrennteWaren []) = none ∧ besitzTag (.regelmaessig (some ⟨2027, 3, 1⟩)) = some ⟨2027, 3, 1⟩ ∧ besitzTag (.regelmaessig none) = none := by
+  decide
 
 /-- § 12: Wann hat der Verbraucher die Belehrung über das Rücktrittsrecht erhalten? -/
 inductive Information where
@@ -192,5 +224,7 @@ theorem vor_inkrafttreten_nicht_gerechnet :
     fristende argKalender ⟨2014, 6, 12⟩ .dienstleistung .rechtzeitig = none ∧
     rechtzeitig argKalender ⟨2014, 6, 12⟩ .dienstleistung .rechtzeitig ⟨2014, 6, 13⟩ = none ∧
     (fristende argKalender ⟨2014, 6, 13⟩ .versorgungOderDigital .rechtzeitig).isSome = true := by decide +kernel
+
+/-! Mutationsprüfung (`tools/mutiere.py`, 1. Jänner 2027): neu geprüft wurden `letzter` und `besitzTag`. Der Überlebende in `letzter` (`≤` zu `<`) ist gleichwertig: Bei gleichem Tag sind gültige Daten gleich. Die Überlebenden in `endeAb` betreffen Bestand und sind hier nicht bearbeitet. -/
 
 end AustrianLawLean.FAGG.Ruecktrittsfrist
