@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000147",
+  "indizes": [
+    "0060 Volksabstimmung, Volksbefragung, Volksbegehren"
+  ],
   "normen": [
     {
       "kurz": "Bgld VolksbegehrensG",

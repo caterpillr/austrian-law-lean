@@ -1,0 +1,2 @@
+## 18 Jahre
+| 18 | Arbeit | Regelfall für die Aufnahme als Vertragsbedienstete des Landes Salzburg; in den Entlohnungsgruppen e, d, p 5 und p 4 ab 15 oder nach der Schulpflicht, sonst nur in begründeten Ausnahmen (Rechtslage bis 30. Juni 2027) | am Geburtstag | [§ 8 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024164/LSB40024164.html) · [Modell](AustrianLawLean/SbgLVBG/Aufnahme.lean) |

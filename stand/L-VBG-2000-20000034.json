@@ -235,7 +235,8 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean",
-        "AustrianLawLean/SbgLVBG/Entgelt.lean"
+        "AustrianLawLean/SbgLVBG/Entgelt.lean",
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
       ]
     },
     {
@@ -477,6 +478,216 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/SbgLVBG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40024164",
+      "hash": "sha256:8f8b3a4e7edaa90916752c8bc371552b04cc7182c1a2f0710d7af5fffc8eda91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40027286",
+      "hash": "sha256:c233f4fd47543d10fca09bc8bd99b1b77b6621e96c7c99965d1a29a658eeb893",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LSB40025062",
+      "hash": "sha256:85a4e12d86daac06a88b57ddf26b7ea539e265528ae91e4c7467540bf48c5408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40026042",
+      "hash": "sha256:231781c8354ba1bf1f347190f0a26771f44aa253af4b82330cd92df9f65ae82c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "LSB40026044",
+      "hash": "sha256:8b020c2c35e5427ceecc44f3788a2152511f210e1d766bedc41628695a2b81b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "LSB40026045",
+      "hash": "sha256:4a9eab6ed30ef49d86ee8cef3d870ba95efbe61900f2ee96d23c1f983a421fd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LSB40029710",
+      "hash": "sha256:2cbbeb8a3d1a7efeb128ee9eb3404527d6ea1813c2ac4f0c49963cd706d23665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40027116",
+      "hash": "sha256:a495dffaa943c6cf79cf1f60323f2d25c408812b22db9019c504a0cfcb061119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "21b",
+      "dokumentnummer": "LSB40020219",
+      "hash": "sha256:401628b57b674410c6a1ebe3e91699ae8c34066a2af5c21ebcc6f025241c3ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "LSB40017243",
+      "hash": "sha256:4ed3531444034ede4998061307f97eb2a635d838607f339509295afda4c52fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "21e",
+      "dokumentnummer": "LSB40020221",
+      "hash": "sha256:3d0e8c7e7cfc88791be3c8ac3f6576dcd2d50fc1b13040d864e987dbb3650035",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LSB40024177",
+      "hash": "sha256:f98fbdca2f64ece37f5a02719c653d5db9025d637f36fec135f56f2eda5c2302",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "56a",
+      "dokumentnummer": "LSB40017877",
+      "hash": "sha256:ac087dd7343f47bb17656065c5053da731d7730046707e46ea8d87c252b00340",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "70b",
+      "dokumentnummer": "LSB40027963",
+      "hash": "sha256:cdbb2f659ab5ea1e09fe82cd2ef0134b159f0437255eeb517568f1f5dfa4802a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "LSB40014863",
+      "hash": "sha256:915c4b09d8ac68e3beea49138a3002fba4368c43f7d1975916beb6cecf48017f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
       ]
     }
   ]

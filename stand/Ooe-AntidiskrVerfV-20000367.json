@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000367",
+  "indizes": [
+    "09 Sonstiges (Verfassung, Organisationsrecht, Wahlen)"
+  ],
   "normen": [
     {
       "kurz": "Oö. AntidiskrVerfV",
