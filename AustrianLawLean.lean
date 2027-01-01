@@ -646,6 +646,7 @@ import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BDG3
+import AustrianLawLean.Altersgrenzen.BDG5
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.BKUVG2
@@ -1389,7 +1390,9 @@ import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstzeit
 import AustrianLawLean.BDG.Disziplinar
 import AustrianLawLean.BDG.Ernennung
+import AustrianLawLean.BDG.ExekutivMilitaer
 import AustrianLawLean.BDG.Freistellung
+import AustrianLawLean.BDG.Hochschullehrpersonen
 import AustrianLawLean.BDG.Karenzurlaub
 import AustrianLawLean.BDG.Leistungsfeststellung
 import AustrianLawLean.BDG.Mandat
@@ -1398,8 +1401,11 @@ import AustrianLawLean.BDG.Nebenpflichten
 import AustrianLawLean.BDG.Ruhestand
 import AustrianLawLean.BDG.Ruhezeit
 import AustrianLawLean.BDG.Teilzeit
+import AustrianLawLean.BDG.UniversitaetsAssistenten
+import AustrianLawLean.BDG.UniversitaetsLehrer
 import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.UrlaubVerbrauch
+import AustrianLawLean.BDG.Verwaltungsdienst
 import AustrianLawLean.BDG.Verwendung
 import AustrianLawLean.BDG.Zuteilung
 import AustrianLawLean.Befunde.Register
@@ -3240,6 +3246,7 @@ import AustrianLawLean.Fragen.HeizungSalzburgGrenzwerte
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
 import AustrianLawLean.Fragen.HinweisgeberLaender2
+import AustrianLawLean.Fragen.Hochschuldienstrecht
 import AustrianLawLean.Fragen.HoefeErbe
 import AustrianLawLean.Fragen.HoefeNotwege
 import AustrianLawLean.Fragen.Hunde
