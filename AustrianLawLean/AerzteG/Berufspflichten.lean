@@ -65,11 +65,9 @@ jeweiligen Berufsgesetzen.
 ## Nicht modelliert
 
 * Das Fortbildungsprogramm der Ärztekammer und der Umfang der nachzuweisenden Fortbildung (Verordnung), die
-  Folgen unterlassener Meldung (Disziplinarrecht), die Evaluierung der Qualität (Abs 2a, 2b), die
-  Telemedizin (Abs 2), die Pflichten zur e-card, ELGA und zum eImpfpass (Abs 7, 8), die Nostrifikanden
-  (Abs 6).
-* Die Haftung für die Anordnung im Einzelfall (ABGB, Schadenersatz); die Vertretung von Ärzten durch
-  Turnusärzte bei der Ausbildung (Abs 4 Satz 2).
+  Folgen unterlassener Meldung (Disziplinarrecht).
+* Die Haftung für die Anordnung im Einzelfall (ABGB, Schadenersatz).
+* Persönliche Ausübung, Evaluierung, e-card, Vertretung durch Turnusärzte, Nostrifikanden: `AerzteG.Behandlungspflichten`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,7 +90,8 @@ inductive Uebertragung where
   | zulaessigOhneAufsicht
   deriving DecidableEq, Repr
 
-/-- § 49 Abs 3: Eine ärztliche Tätigkeit kann im Einzelfall übertragen werden, „sofern diese vom
+/-- @key 10011138/p49/abs3/satz1
+    § 49 Abs 3: Eine ärztliche Tätigkeit kann im Einzelfall übertragen werden, „sofern diese vom
     Tätigkeitsbereich des entsprechenden Gesundheitsberufes umfasst sind“; die ärztliche Aufsicht entfällt,
     „sofern die Regelungen der entsprechenden Gesundheitsberufe […] keine ärztliche Aufsicht vorsehen“. Die
     Verantwortung für die Anordnung trägt in allen Fällen die Ärztin oder der Arzt (im Ergebnistyp nicht
@@ -157,7 +156,8 @@ inductive Studierende where
   | nichtErlaubt
   deriving DecidableEq, Repr
 
-/-- § 49 Abs 4 und 5: Studierende der Medizin dürfen die Tätigkeiten des Katalogs vornehmen, wenn sie
+/-- @key 10011138/p49/abs4/satz1, 10011138/p49/abs5/satz1, 10011138/p49/abs5/z1-5
+    § 49 Abs 4 und 5: Studierende der Medizin dürfen die Tätigkeiten des Katalogs vornehmen, wenn sie
     vertrauenswürdig und gesundheitlich geeignet sind, und nur unter Anleitung und Aufsicht. -/
 def student (vertrauenswuerdigUndGeeignet : Bool) (t : Taetigkeit) : Studierende :=
   if vertrauenswuerdigUndGeeignet && t.imKatalog then .nurUnterAnleitungUndAufsicht else .nichtErlaubt
@@ -184,7 +184,8 @@ example :
 
 /-! ## Fortbildung (Abs 2c) -/
 
-/-- § 49 Abs 2c: Die Fortbildung ist „spätestens bis zum Ablauf von drei Monaten nach dem jeweiligen
+/-- @key 10011138/p49/abs2c/satz2
+    § 49 Abs 2c: Die Fortbildung ist „spätestens bis zum Ablauf von drei Monaten nach dem jeweiligen
     Fortbildungszeitraum (Sammelzeitraum)“ zu melden: Die Meldung ist rechtzeitig, wenn sie spätestens am Tag
     drei Monate nach dem Ende des Sammelzeitraums erfolgt (Lesart, siehe Annahmen). -/
 def meldungRechtzeitig (ende meldung : Datum) : Bool :=

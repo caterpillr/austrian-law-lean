@@ -155,6 +155,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/AerzteG/LaienUebertragung.lean",
         "AustrianLawLean/GewO/Personenbetreuung159.lean"
       ]
     },
@@ -703,6 +704,58 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AerzteG/Berufsbezeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "47a",
+      "dokumentnummer": "NOR40279708",
+      "hash": "sha256:d1ab5d7c7cbedd6fc16b3384e0d150d8fa778ba05311647a433f67640a1720ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufssitz.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "NOR40211905",
+      "hash": "sha256:978319ef20273a9bee53f62e3cd1e88f58fcee76ea56de37eb1ebacef404944c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Zusammenarbeit.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "52b",
+      "dokumentnummer": "NOR40258973",
+      "hash": "sha256:5287d3fa51e3802970b4512e4dbefbec4b61f87e044de5c20c2b42ec40512772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Zusammenarbeit.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "52c",
+      "dokumentnummer": "NOR40279711",
+      "hash": "sha256:23b8e698345e4bf71f6406cca8ab0708102c61f26baf25d3a1bfab56a261e61e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Zusammenarbeit.lean"
       ]
     }
   ],
