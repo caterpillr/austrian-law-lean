@@ -7,14 +7,15 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Salzburger Objektivierungsgesetz 2017, Gesetzesnummer `20001096`, § 3 (`LSB40032313`), gültig von
-1. 1. 2027 bis 30. 6. 2027 (Abruf 1. Jänner 2027). Frühere und spätere Fassungen sind nicht gelesen.
+1. 1. 2027 bis 30. 6. 2027 (Abruf 1. Jänner 2027). Die Fassung ab 1. 7. 2027 (`LSB40031329`) ändert Abs 7 nicht. Frühere
+Fassungen sind nicht gelesen.
 
 § 3 Abs 7: „Die Bewerbungsfrist darf nicht weniger als zwei Wochen ab Erscheinen der Ausschreibung betragen. Erfolgt die Ausschreibung in
 mehreren Publikationsmedien, beträgt die Frist zwei Wochen ab Erscheinen der zuletzt veröffentlichten Ausschreibung.“
 
 ## Geltungsbeginn
 
-Ausschreibungen, die zwischen 1. 1. 2027 und 30. 6. 2027 erschienen sind; außerhalb davon `offen`.
+Ausschreibungen, die ab dem 1. 1. 2027 erschienen sind; davor `offen`.
 
 ## Rechtsprechung
 
@@ -46,11 +47,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Beginn und Ende der Fassung. -/
+/-- Beginn der Fassung. -/
 def giltAb : Datum := ⟨2027, 1, 1⟩
-
-/-- Letzter Tag der gelesenen Fassung. -/
-def giltBis : Datum := ⟨2027, 6, 30⟩
 
 /-- Die zuletzt veröffentlichte Ausschreibung: der späteste Tag; `none` ohne Erscheinen. -/
 def zuletztErschienen : List Datum → Option Datum
@@ -72,7 +70,7 @@ letzten Erscheinen: ein späteres Ende ist `offen`. Außerhalb der Fassung und o
 def bewerbungsfristGenuegt (erschienen : List Datum) (ende : Datum) : Wertung :=
   match zuletztErschienen erschienen, fruehestesEnde erschienen with
   | some letztes, some min =>
-    if Datum.lt letztes giltAb || Datum.lt giltBis letztes then offen
+    if Datum.lt letztes giltAb then offen
     else if Datum.lt ende min then nein
     else if 1 < erschienen.length && Datum.lt min ende then offen
     else ja
@@ -89,10 +87,10 @@ theorem sbgobjg_bewerbungsfrist_beispiel :
       bewerbungsfristGenuegt [] ⟨2027, 3, 20⟩ = offen := by
   decide +kernel
 
-/-- **Beispiel:** Die Fassung gilt für Ausschreibungen vom 1. 1. bis 30. 6. 2027. -/
+/-- **Beispiel:** Die Fassung gilt für Ausschreibungen ab dem 1. 1. 2027; Abs 7 bleibt mit 1. 7. 2027 gleich. -/
 theorem sbgobjg_bewerbungsfrist_fassung :
     bewerbungsfristGenuegt [⟨2026, 12, 31⟩] ⟨2027, 1, 20⟩ = offen ∧ bewerbungsfristGenuegt [⟨2027, 1, 1⟩] ⟨2027, 1, 15⟩ = ja ∧
-      bewerbungsfristGenuegt [⟨2027, 6, 30⟩] ⟨2027, 7, 14⟩ = ja ∧ bewerbungsfristGenuegt [⟨2027, 7, 1⟩] ⟨2027, 7, 15⟩ = offen := by
+      bewerbungsfristGenuegt [⟨2027, 6, 30⟩] ⟨2027, 7, 14⟩ = ja ∧ bewerbungsfristGenuegt [⟨2027, 7, 1⟩] ⟨2027, 7, 15⟩ = ja := by
   decide +kernel
 
 end AustrianLawLean.SbgObjG

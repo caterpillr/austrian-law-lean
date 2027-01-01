@@ -33,6 +33,11 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Übergangsregeln und Ausblick
+
+* BGBl. I Nr. 88/2026 (ab 1. Jänner 2028, § 73 Abs 43) fügt § 3 die Z 6 bis 9 an (neue
+  Begriffsbestimmungen); die Z 1 bis 5 ändert es nicht.
+
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026. OGH (Justiz), Normsuchen § 2, § 4, § 5, § 8: 0 Treffer; § 3: 1

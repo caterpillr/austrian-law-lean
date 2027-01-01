@@ -83,7 +83,10 @@
         "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean",
         "AustrianLawLean/BMSVG/Uebertritt47.lean"
       ],
-      "notiz": "Abs 2 (eingefrorene Altabfertigung)"
+      "notiz": "Abs 2 (eingefrorene Altabfertigung)",
+      "bekannt": [
+        "NOR40280919"
+      ]
     },
     {
       "kurz": "BMSVG",
@@ -141,6 +144,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/GeltungBegriffe2.lean"
+      ],
+      "bekannt": [
+        "NOR40280895"
       ]
     },
     {
@@ -311,6 +317,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ],
+      "bekannt": [
+        "NOR40280897"
       ]
     },
     {
@@ -324,6 +333,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ],
+      "bekannt": [
+        "NOR40280898"
       ]
     },
     {
@@ -350,6 +362,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ],
+      "bekannt": [
+        "NOR40280899"
       ]
     },
     {
@@ -467,6 +482,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40281040"
       ]
     },
     {
@@ -480,6 +498,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280902"
       ]
     },
     {
@@ -493,6 +514,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280903"
       ]
     },
     {
@@ -506,6 +530,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280904"
       ]
     },
     {
@@ -519,6 +546,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280905"
       ]
     },
     {
@@ -532,6 +562,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280911"
       ]
     },
     {
@@ -545,6 +578,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280912"
       ]
     },
     {
@@ -558,6 +594,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280914"
       ]
     },
     {
@@ -585,6 +624,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280915"
       ]
     },
     {
@@ -598,6 +640,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
+      ],
+      "bekannt": [
+        "NOR40280916"
       ]
     },
     {
@@ -611,6 +656,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "bekannt": [
+        "NOR40280906"
       ]
     },
     {
@@ -637,6 +685,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "bekannt": [
+        "NOR40280907"
       ]
     },
     {
@@ -650,6 +701,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "bekannt": [
+        "NOR40280908"
       ]
     },
     {
@@ -663,6 +717,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "bekannt": [
+        "NOR40280909"
       ]
     },
     {
@@ -676,6 +733,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "bekannt": [
+        "NOR40280910"
       ]
     },
     {
@@ -689,6 +749,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "bekannt": [
+        "NOR40280913"
       ]
     },
     {
@@ -702,6 +765,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Uebertritt47.lean"
+      ],
+      "bekannt": [
+        "NOR40280917"
       ]
     },
     {
@@ -715,6 +781,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Uebertritt47.lean"
+      ],
+      "bekannt": [
+        "NOR40280918"
       ]
     },
     {
@@ -767,6 +836,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ],
+      "bekannt": [
+        "NOR40280920"
       ]
     },
     {
@@ -871,6 +943,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ],
+      "bekannt": [
+        "NOR40280921"
       ]
     },
     {

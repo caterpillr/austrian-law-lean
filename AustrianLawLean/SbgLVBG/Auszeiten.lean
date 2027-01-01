@@ -55,7 +55,7 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
 * § 41a Abs 3, 4 und 6 (Antrag, Verbrauch, Widerruf; die Kürzung des Entgelts nach § 50 Abs 8 steht in `SbgLVBG.Entgelt`).
 -/
 
--- Modultabelle: §§ 40, 41a, 41b L-VBG 2000 (Kur, Rahmenzeit, Familienhospiz) | `freistellung_erst_nach_dienstzeit`, `hospiz_hoechstdauer`
+-- Modultabelle: §§ 40, 41a, 41b L-VBG 2000 (Kur, Rahmenzeit, Familienhospiz) | `freistellung_erst_nach_dienstzeit`, `hospiz_hoechstdauer`, `sbglvbg_hemmung_bis_juni_2027`
 
 namespace AustrianLawLean.SbgLVBG.Auszeiten
 
@@ -117,9 +117,10 @@ def laengerAlsEinMonat (erster letzter : Datum) : Wertung :=
   if Datum.lt letzter t then .nein
   else if t.tag < erster.tag ∧ letzter = t then .offen else .ja
 
-/-- § 41a Abs 5: Hemmt die Abwesenheit den Ablauf der Rahmenzeit? -/
+/-- § 41a Abs 5: Hemmt die Abwesenheit den Ablauf der Rahmenzeit? Reicht sie über den 30. 6. 2027 hinaus, `offen`. -/
 def hemmt (grund : Abwesenheit) (erster letzter : Datum) : Wertung :=
-  if grund = .sonstige then .nein else laengerAlsEinMonat erster letzter
+  if Datum.lt ⟨2027, 6, 30⟩ letzter then .offen
+  else if grund = .sonstige then .nein else laengerAlsEinMonat erster letzter
 
 /-- § 41a Abs 7: Urlaubsausmaß in einem Jahr mit `freiMonate` Freistellung, in Stunden: nur der Anteil der Dienstleistungszeit.
 `none` bei mehr als zwölf Monaten. -/
@@ -218,5 +219,10 @@ theorem hospiz_hoechstdauer :
     hospizZuGewaehren ⟨2026, 3, 1⟩ false true false .krankesKind 3 0 false = some false ∧
     hospizZuGewaehren ⟨2027, 7, 1⟩ true true false .krankesKind 3 0 false = none := by
   decide +kernel
+
+/-- Reicht die Abwesenheit über den 30. Juni 2027, ist die Hemmung offen. -/
+theorem sbglvbg_hemmung_bis_juni_2027 :
+    hemmt .unentschuldigt ⟨2027, 5, 1⟩ ⟨2027, 6, 30⟩ = .ja ∧ hemmt .unentschuldigt ⟨2027, 5, 1⟩ ⟨2027, 7, 1⟩ = .offen ∧
+    hemmt .sonstige ⟨2027, 5, 1⟩ ⟨2027, 7, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgLVBG.Auszeiten

@@ -31,6 +31,9 @@ Gesucht am 29. Dezember 2026 in den Rechtssätzen der Justiz zur Norm ‚G-VBG T
 Die Beträge gelten seit 1. Juli 2026. Für frühere Monate galten andere Beträge; die Funktionen geben dort `none`. Die
 Beträge wurden bisher fast jedes Jahr geändert. Eine Kundmachung der Beträge ab 2027 steht nicht im RIS (abgefragt am
 29. Dezember 2026, Fassung zum 2. Jänner 2027 gleichlautend): Ab 1. Jänner 2027 geben die Funktionen ebenfalls `none`.
+Nachgesehen am 1. Jänner 2027: Tiroler LGBl. bis Nr. 113/2026, seit 1. Juni 2026 nur LGBl. Nr. 66/2026 (Dienstrechts-Novelle
+2026, Beträge ab 1. Juli 2026) zum G-VBG; das RIS zeigt am 1. Jänner 2027 dieselben Tabellen. Eine Kundmachung von
+Beträgen für 2027 gibt es nicht; ob eine rückwirkende folgt, ist offen, daher bleibt es bei `none`.
 
 ## Befunde
 
