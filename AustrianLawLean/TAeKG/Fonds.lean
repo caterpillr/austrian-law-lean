@@ -23,7 +23,7 @@ Zitate (wörtlich, Auszug):
 * § 50 Abs 7: „Hat ein Mitglied weniger als 13 Beitragsmonate geleistet, so besteht kein Anspruch auf Kapitalabfindung oder
   aliquote Altersunterstützung.“
 * § 52 Abs 4: „60 vH der Altersunterstützung des bzw. der Verstorbenen“
-* § 55 Abs 1: „Das Sterbegeld beträgt mindestens 11.000,-- Euro“
+* § 55 Abs 1: „Das Sterbegeld beträgt mindestens 11.000“ (Euro)
 * § 56 Abs 1: „sechs Euro für jeden im Halbjahr eingetretenen Sterbefall“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
