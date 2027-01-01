@@ -113,7 +113,7 @@ theorem frage_bkuvg_kind_studium_ausland :
 
 open BKUVG.Kostenerstattung in
 /-- **Frage:** Ich gehe in Österreich zum Wahlarzt. Wie viel ersetzt mir die BVAEB?
-    **Antwort:** So viel, wie sie einem Vertragsarzt gezahlt hätte, ohne Behandlungsbeitrag, nicht mehr als Ihre Kosten. Waren Sie im selben Versicherungsfall schon bei einem Vertragspartner, gibt es nichts. Bei Kosten unter dem Vertragstarif ist die Höhe offen. Der Arzt muss als Wahlarzt tätig sein dürfen. -/
+    **Antwort:** So viel, wie sie einem Vertragsarzt gezahlt hätte, ohne Behandlungsbeitrag. Waren Sie im selben Versicherungsfall schon bei einem Vertragspartner, gibt es nichts. Bei Kosten unter dem Vertragstarif ist die Höhe offen. Der Arzt muss als Wahlarzt tätig sein dürfen. -/
 theorem frage_bkuvg_wahlarzt :
     kostenersatz true false true 12000 10000 2000 = .betrag 8000 ∧ kostenersatz true true true 12000 10000 2000 = .ausgeschlossen ∧
     kostenersatz true false true 9000 10000 0 = .offen := by
