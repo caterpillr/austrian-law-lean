@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Kärnten: eine ausnahmsweise genehmigte Waldteilung grundbücherlich durchführen (samt Bescheinigung des Vermessungsamtes) | 3 Jahre | Eintritt der Rechtskraft | nicht sicher, früher handeln | Die Genehmigung tritt außer Kraft | [§ 2 Abs 5 K-LFG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019936/LKT40019936.html) · [Modell](AustrianLawLean/KrntLFG/Teilung.lean) |

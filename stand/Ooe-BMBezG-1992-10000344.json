@@ -1,0 +1,149 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000344",
+  "indizes": [
+    "11 Dienst- und Personalvertretungsrecht der Gemeindebediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO12008719",
+      "hash": "sha256:e3dbf18125ea9579f22240efd3a43b769e011fb25a36fb1ff1a1c72d4fb20163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO12008721",
+      "hash": "sha256:db49575f3ea6ceafc6f9830d52915c0c62ef158b1a4b972a64c0afdf44048368",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO12008723",
+      "hash": "sha256:c7c9a1bcdaca6fbc28488aa6fdd74e8c4de4ea708257ce153ecf95423b07fa56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO12008729",
+      "hash": "sha256:9a0bcadd277b415a004ded5f61351d8053a2337a4f30eb84fad04ce8a14f083f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO12008730",
+      "hash": "sha256:84ea150ef615fd5f2b090bba630ed24047f1a582d73ad2e472d78799298b4bb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO12008731",
+      "hash": "sha256:4cb2142470773c0bb9850f72f64c00a08c113665c0fdeb482ab612999bcb2bb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40004966",
+      "hash": "sha256:c60573243ad19529569c44da2d034ef3f01ae42c5f68ada4ab5d0de068005c59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40016175",
+      "hash": "sha256:3d7df809e24a11e21b13ec56df0bb6ae159508672553082a205dbdef0d15a408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO12008736",
+      "hash": "sha256:129c781dff2502563934d3d4b0f599607d887c5cb50a0f93112b3a5d7563f0af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO12008746",
+      "hash": "sha256:204aafbc00fe21e412c66d7200db239f66039f9af4fb0b02bb8cf77f31de0740",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Pension.lean"
+      ]
+    }
+  ]
+}
