@@ -1,0 +1,15 @@
+{
+ "modul": "AustrianLawLean/Meldepflichten/KtnGrStBG.lean",
+ "zeilen": [
+  {
+   "summe": "8228f7e738",
+   "id": "ktnBekanntgabe",
+   "satz": "ktngrstbg_bekanntgabe_ein_monat",
+   "im_satz": "meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja",
+   "im_text": "binnen eines Monats"
+  }
+ ],
+ "saetze": {
+  "ktngrstbg_bekanntgabe_ein_monat": "AustrianLawLean.KtnGrStBG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ AustrianLawLean.KtnGrStBG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein"
+ }
+}

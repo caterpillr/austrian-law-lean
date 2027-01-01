@@ -639,6 +639,8 @@ Vorbild sind die öffentlichen Korrekturlisten von `lean-canadian-law` und `lean
 * **1.1.2027, `GSVG/Leistungsrecht.lean` `krankengeldGiltAlsBezogen`:** alt: verwirktes oder versagtes Krankengeld galt stets als bezogen; neu: nur, wenn die Pension dabei anfällt oder wieder auflebt; Quelle: § 61a Satz 2 GSVG, NOR40275045.
 * **1.1.2027, `GSVG/Leistungsrecht.lean` `uebertragbar`:** alt: mit Zustimmung war auch die Verpfändung möglich; neu: mit Zustimmung nur die Übertragung; Quelle: § 65 Abs 1 und 2 GSVG, NOR12098542.
 * **1.1.2027, `GSVG/Leistungsrecht.lean` `aufrechnungsbetrag`:** alt: Fälligkeit und Verjährung wurden nicht geprüft; neu: nicht fällige oder verjährte Beiträge und verjährte Rückforderungen sind nicht aufrechenbar; Quelle: § 71 Abs 1 Z 1 und 2 GSVG, NOR40049999.
+| 1. 1. 2027 | `ASVG.Ueberweisungsbetrag308.erstattungAnVersicherte` (neu; § 308 Abs 3 und 3a ASVG; Modellfehler) | Für Fälle des Abs 1a lieferte nur `erstattungsPflicht` eine Antwort, und die war für beide Beitragsarten „ja“. | Bei Abs 1a gehen die Beiträge zur Höherversicherung an den Dienstgeber (nein für die Versicherten); für nachgekaufte Zeiten offen. | § 308 Abs 3 und 3a ASVG (`NOR40180382`); `reviews/2027-01-01-reste-1.md` |
+| 1. 1. 2027 | `GSVG.Leistungsrecht.aufrechnungsbetrag` (§ 71 Abs 1 Z 1 GSVG; neue Eingabe) | Fällige, nicht verjährte Beiträge wurden auch aufgerechnet, wenn die Schuld strittig und nicht festgestellt war. | Dann ist der Betrag offen (Analogie zu OGH RS0118869, der § 103 ASVG und § 67 BSVG nennt). | OGH RS0118869; `reviews/2027-01-01-reste-1.md` |
 
 ## Geprüfte Hinweise, die kein Modellfehler waren (Abgrenzung)
 

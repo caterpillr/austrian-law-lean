@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Ihr in Tirol von der Grundsteuer befreites Objekt ändert sich so, dass die Befreiung wegfallen kann. | Gemeindeamt | Pflicht: binnen sechs Monaten anzeigen; sonst erlischt die Befreiung mit Beginn des Jahres nach der Änderung. | Steuerschuldner | [§ 5 Tir GrStBefrG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12002751/LTI12002751.html) · [Modell](AustrianLawLean/TirGrStBG/Befreiung.lean) |

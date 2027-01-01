@@ -2,7 +2,7 @@
  "modul": "AustrianLawLean/Meldepflichten/SlbgBautenGrStBG.lean",
  "zeilen": [
   {
-   "summe": "ab7688bbcf",
+   "summe": "ca6b5de8ac",
    "id": "sbgZweck",
    "satz": "sbg_zweckaenderung_vier_wochen",
    "im_satz": "zweckAenderungAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = .ja",

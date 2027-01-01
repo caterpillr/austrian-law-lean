@@ -35,6 +35,8 @@ Zitate:
   * § 17 Abs 2a Satz 1: „Der Anwartschaftsberechtigte kann, auch wenn die Voraussetzungen des § 14 Abs. 2 für eine Verfügung über die Abfertigung nicht vorliegen, sowie nach einer Verfügung im Sinne des Abs. 1 Z 2 (abweichend von Abs. 2) eine Verfügung über die gesamte Abfertigung in der jeweiligen BV-Kasse im Sinne des Abs. 1 Z 3 verlangen, wenn die Abfertigungsanwartschaft seit der Beendigung des Arbeitsverhältnisses mindestens drei Jahre beitragsfrei gestellt ist.“
   * § 17 Abs 2a Satz 2: „Die Verfügung kann frühestens nach dem Ablauf der Dreijahresfrist vorgenommen werden.“
   * § 17 Abs 3: „Die BV-Kasse hat nach dem Ablauf von drei Monaten ab dem Zeitpunkt der Verständigung nach § 27 Abs. 4 über die Inanspruchnahme einer Eigenpension aus der gesetzlichen Pensionsversicherung oder gleichartigen Rechtsvorschriften der Mitgliedstaaten des Europäischen Wirtschaftsraumes durch den Anwartschaftsberechtigten die Abfertigung als Kapitalbetrag zum Ende des Folgemonats (Fälligkeit der Abfertigung) auszuzahlen, sofern der Anwartschaftsberechtigte nicht vorher über die Abfertigung verfügt hat.“
+* **§ 17 BMSVG ab 1. Jänner 2028** (`NOR40280896`):
+  * § 17 Abs 1 Z 4 lit a: „an ein Versicherungsunternehmen, bei dem der Arbeitnehmer bereits Versicherter im Rahmen einer betrieblichen Kollektivversicherung (§ 93 des Versicherungsaufsichtsgesetzes 2016 – VAG 2016, BGBl. I Nr. 34/2015) ist oder an ein Versicherungsunternehmen seiner Wahl als Einmalprämie für eine vom Anwartschaftsberechtigten im Verfügungszeitpunkt bereits nachweislich abgeschlossene Pensionszusatzversicherung (§ 108b des Einkommensteuergesetzes 1988 – EStG 1988, BGBl. Nr. 400) oder als Einmalprämie in eine im Verfügungszeitpunkt bereits nachweislich abgeschlossene Lebensversicherung oder“
 * **§ 24 BMSVG** (`NOR40263086`):
   * § 24 Abs 1 Satz 1: „In den Fällen des § 14 Abs. 5 und § 17 Abs. 1 Z 1, 3 und 4, Abs. 2a sowie Abs. 3 beträgt der Mindestanspruch des Anwartschaftsberechtigten gegenüber der BV-Kasse“
   * § 24 Abs 1 Z 1: „die Summe der dieser BV-Kasse zugeflossenen Abfertigungsbeiträge zuzüglich“
@@ -53,6 +55,11 @@ auch `BMSVG.Abfertigung`.
   gelesen).
 * § 73 Abs 13: § 14 Abs 5 in der Fassung BGBl. I Nr. 135/2009 ab 1. Jänner 2010; für einen
   früheren Todestag geben die Funktionen zum Todesfall `offen`.
+
+* § 73 Abs 43 (BGBl. I Nr. 88/2026): Ab 1. Jänner 2028 nennt § 17 Abs 1 Z 4 lit a zusätzlich die
+  Einmalprämie in eine schon abgeschlossene Lebensversicherung (`NOR40280896`); `zielZulaessig`
+  rechnet nach dem Tag der Verfügung. Der neue § 17 Abs 4 (Standardprodukt) steht in
+  `PKG.Standardprodukt`.
 
 ## Rechtsprechung
 
@@ -118,7 +125,7 @@ fällt dabei aus der Garantie (Lesart, `mindestNachWechselCent`). Für freie Die
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14 bis 17, 24 Abs 1 BMSVG | `bmsvg_faelligkeit_beispiel`, `bmsvg_garantie_nur_bei_ausscheiden`, `bmsvg_verfahren_verlaengert`, `bmsvg_wechsel_lesarten`, `bmsvg_stichtage_offen`
+-- Modultabelle: §§ 14 bis 17, 24 Abs 1 BMSVG | `bmsvg_faelligkeit_beispiel`, `bmsvg_garantie_nur_bei_ausscheiden`, `bmsvg_verfahren_verlaengert`, `bmsvg_wechsel_lesarten`, `bmsvg_stichtage_offen`, `bmsvg_lebensversicherung_ab_2028`
 
 namespace AustrianLawLean.BMSVG.AuszahlungFaellig15
 
@@ -237,24 +244,34 @@ def aufschubWirksam (a : Anlass) (monate : Nat) (erstmals : Bool) (einlangen aus
     @key p16/abs2/satz4 -/
 def ergebniszuweisungNachAufschub (faellig : Datum) (monate : Nat) : Datum := monatsEndeNach faellig monate
 
-/-- § 17 Abs 1 Z 4: die zulässigen Empfänger der Überweisung. -/
+/-- § 17 Abs 1 Z 4: die Empfänger der Überweisung. Die Lebensversicherung (jede, die nicht schon
+    Pensionszusatzversicherung nach § 108b EStG ist) steht erst in der Fassung ab 1. Jänner 2028 darin. -/
 inductive Ziel where
   | kollektivversicherung
   | pensionszusatzversicherung
+  | lebensversicherung
   | pensionskasse
   | zusatzpensionAsvg
   deriving DecidableEq, Repr
 
+/-- Beginn der Neufassung des § 17 Abs 1 Z 4 lit a (§ 73 Abs 43, BGBl. I Nr. 88/2026). -/
+def lebensversicherungAb : Datum := ⟨2028, 1, 1⟩
+
 /-- § 17 Abs 1 Z 4 lit a und b: Bestehende Kollektivversicherung, Pensionskasse oder
     Zusatzpensionsversicherung nur, wenn man dort schon versichert oder berechtigt ist; die
-    Pensionszusatzversicherung muss nachweislich abgeschlossen sein.
+    Pensionszusatzversicherung muss nachweislich abgeschlossen sein (ab 2028: „im Verfügungszeitpunkt
+    bereits“). Die Einmalprämie in eine andere Lebensversicherung kann erst ab 2028 verlangt werden,
+    auch nur bei schon abgeschlossener. Maßgeblich ist nach Lesart der Tag der Verfügung
+    (§ 73 Abs 43 hat keine Übergangsregel). `abgeschlossen` meint den Stand an diesem Tag.
     @key p17/abs1/z4/satz1
     @key p17/abs1/z4/lita
     @key p17/abs1/z4/litb
     @key p17/abs1/z4/s1 -/
-def zielZulaessig (z : Ziel) (dortSchonBerechtigtOderVersichert abgeschlossen : Bool) : Wertung :=
+def zielZulaessig (verfuegungAm : Datum) (z : Ziel) (dortSchonBerechtigtOderVersichert abgeschlossen : Bool) :
+    Wertung :=
   match z with
   | .pensionszusatzversicherung => Wertung.ofBool abgeschlossen
+  | .lebensversicherung => Wertung.ofBool (abgeschlossen && !verfuegungAm.lt lebensversicherungAb)
   | _ => Wertung.ofBool dortSchonBerechtigtOderVersichert
 
 /-- § 17 Abs 1 Satz 1 und Z 1 bis 3, § 14 Abs 2 und 4a: die Verfügungen, gerechnet im Grundmodul
@@ -504,7 +521,8 @@ example :
     setztZaehlungNeu .nachDreiJahren = .nein ∧ setztZaehlungNeu .pension = .offen ∧
     setztZaehlungNeu .tod = .offen ∧
     beitragsmonate [⟨24, false, 0⟩, ⟨10, true, 0⟩, ⟨11, false, 1⟩] = 36 ∧
-    zielZulaessig .pensionskasse false false = .nein ∧ zielZulaessig .pensionszusatzversicherung false true = .ja ∧
+    zielZulaessig ⟨2027, 1, 1⟩ .pensionskasse false false = .nein ∧
+    zielZulaessig ⟨2027, 1, 1⟩ .pensionszusatzversicherung false true = .ja ∧
     verfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 3,
                    pensionsfall := .nachPensionBegruendet }
       = [.auszahlung, .ueberweisungAnVersicherungOderPensionskasse] ∧
@@ -537,6 +555,18 @@ example :
     anspruchRechtzeitig argKalender ⟨2009, 3, 16⟩ ⟨2009, 4, 1⟩ true = .offen ∧
     todAuszahlungBis argKalender [] ⟨2026, 3, 16⟩ = some ⟨2026, 7, 7⟩ := by
   decide +kernel
+
+/-- Bis 31. Dezember 2027 kann die Abfertigung nicht als Einmalprämie in eine (andere) Lebensversicherung
+    überwiesen werden, ab 1. Jänner 2028 in eine schon abgeschlossene; ohne Abschluss nie. -/
+theorem bmsvg_lebensversicherung_ab_2028 :
+    zielZulaessig ⟨2027, 12, 31⟩ .lebensversicherung false true = .nein ∧
+    zielZulaessig ⟨2028, 1, 1⟩ .lebensversicherung false true = .ja ∧
+    zielZulaessig ⟨2028, 1, 1⟩ .lebensversicherung true false = .nein := by decide
+
+example :
+    zielZulaessig ⟨2028, 1, 1⟩ .kollektivversicherung true false = .ja ∧
+    zielZulaessig ⟨2028, 1, 1⟩ .pensionszusatzversicherung true false = .nein ∧
+    zielZulaessig ⟨2027, 12, 31⟩ .zusatzpensionAsvg true false = .ja := by decide
 
 /-! ### Grenzfälle -/
 

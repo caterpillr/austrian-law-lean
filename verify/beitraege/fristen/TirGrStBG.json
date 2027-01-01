@@ -1,0 +1,12 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/TirGrStBG.lean",
+ "ab_wann": {
+  "zustellung": "Zustellung der letzten Entscheidung über Einheitswert und Messbetrag"
+ },
+ "zeilen": [
+  {
+   "summe": "4aa01872e4",
+   "id": "grundsteuerAntrag"
+  }
+ ]
+}

@@ -51,6 +51,14 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Übergangsregeln und Ausblick
+
+* BGBl. I Nr. 88/2026 (ab 1. Jänner 2028, § 73 Abs 43) fasst § 18 Abs 1 und § 19 Abs 1 und 2 neu
+  (Vorsorgekassengeschäft nur mehr von Aktiengesellschaften; Gesellschaften mit beschränkter
+  Haftung, die es bis Ende 2027 betreiben, dürfen es weiter: neuer § 19 Abs 4), ändert § 21 Abs 5
+  und fügt § 21 Abs 6 und 7 an. Die Funktionen dieses Moduls haben kein Datum und rechnen das
+  Recht bis 31. Dezember 2027; ab 2028 sagen sie nichts.
+
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026. OGH (Justiz), Normsuchen `BMSVG §18` bis `§23`: je 0 Treffer;

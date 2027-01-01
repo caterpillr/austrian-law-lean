@@ -9,13 +9,16 @@ Sonstiges führt das RIS mit einem Staat? Schema und Instanzen stehen in
 `site/laendervertraege.json`, denselben Daten wie die Seite „Steuern und Zoll mit anderen Ländern“). Die Liste gibt
 Titel und Fundstellen wieder, nicht den Inhalt der Verträge.
 
-Fassung: Verzeichnis der Vorschriften vom 9. Dezember 2026, Fundstellen und Hinweise abgerufen am 27. Dezember 2026.
+Fassung: Verzeichnis der Vorschriften vom 9. Dezember 2026, Fundstellen und Hinweise abgerufen am 27. Dezember 2026, die befristete
+Suspendierung (Belarus) am 1. Jänner 2027 nachgezogen.
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* Das RIS führt zwei dieser Abkommen als teilweise suspendiert: Russland (BGBl. III Nr. 200/2023) und Belarus
-  (BGBl. III Nr. 100/2024, Art. 10, 11 und 13 bis 31. Dezember 2026) (`steuer_suspendiert`).
+* Teilweise suspendiert ist am 1. Jänner 2027 nur mehr das Abkommen mit Russland (BGBl. III Nr. 200/2023)
+  (`steuer_suspendiert`). Beim Abkommen mit Belarus war die Suspendierung der Art. 10, 11 und 13 nach BGBl. III
+  Nr. 100/2024 bis 31. Dezember 2026 befristet; eine Kundmachung über eine neue Suspendierung wurde im BGBl bis
+  1. Jänner 2027 nicht gefunden.
 * Mit Deutschland steht nur ein auf Todesfälle von Jänner bis Juli 2008 beschränktes Erbschaftssteuerabkommen
   in der Liste (`steuer_erbschaft_deutschland`).
 
@@ -54,8 +57,8 @@ theorem steuer_eintraege_eindeutig : (vertraege.map fun v => (v.gesetzesnummer, 
 /-- Mit jedem Nachbarstaat führt die Liste einen Vertrag über Einkommen und Vermögen. -/
 theorem steuer_nachbarn_einkommen : ∀ s ∈ nachbarstaaten, hat s .einkommen = true := by decide
 
-/-- Teilweise suspendiert führt das RIS genau die Abkommen mit Belarus und Russland. -/
-theorem steuer_suspendiert : (vertraege.filter (·.suspendiert)).map (·.staat) = [.belarus, .russland] := by decide
+/-- Als suspendiert geführt ist am 1. Jänner 2027 nur das Abkommen mit Russland; die Befristung für Belarus ist abgelaufen. -/
+theorem steuer_suspendiert : (vertraege.filter (·.suspendiert)).map (·.staat) = [.russland] := by decide
 
 /-- Mit Deutschland gibt es einen Erbschaftssteuer-Eintrag, aber nur für einen früheren Zeitraum. -/
 theorem steuer_erbschaft_deutschland :

@@ -110,7 +110,7 @@ Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH;
   solche Verordnung für das Land (nur eine für die Gemeinden); das ist kein Beleg, dass es keine gibt.
 -/
 
--- Modultabelle: §§ 12, 12b, 12c, 16a, 21 L-VBG 2000 (Ausbildung, Prüfer, Telearbeit, Krankenmeldung) | `sbgDp_telearbeit_ohne_datensicherheit`, `sbgDp_hoechstbetraege`, `sbgDp_saeumnis`
+-- Modultabelle: §§ 12, 12b, 12c, 16a, 21 L-VBG 2000 (Ausbildung, Prüfer, Telearbeit, Krankenmeldung) | `sbgDp_telearbeit_ohne_datensicherheit`, `sbgDp_hoechstbetraege`, `sbgDp_saeumnis`, `sbglvbg_frist_abgelaufen_bis_juni_2027`
 
 namespace AustrianLawLean.SbgLVBG.Dienstpflichten
 
@@ -137,9 +137,9 @@ def abschlussEnde (stichtag vertragAb dienstantritt : Datum) : Option Ende :=
   else some (monatsfrist dienstantritt 36)
 
 /-- § 12 Abs 4 Satz 2: Ist die Frist am `stichtag` abgelaufen, ohne dass zwingende Gründe entgegenstehen? Ob die Ausbildung
-abgeschlossen ist, fragt die Funktion nicht; `offen`, wenn zwingende Gründe offen sind. -/
+abgeschlossen ist, fragt die Funktion nicht; `offen`, wenn zwingende Gründe offen sind, und für Tage nach dem 30. 6. 2027. -/
 def fristAbgelaufen (stichtag : Datum) (ende : Ende) (zwingendeGruende : Wertung) : Wertung :=
-  if stichtag.jahr < 2000 then .offen
+  if stichtag.jahr < 2000 || Datum.lt ⟨2027, 6, 30⟩ stichtag then .offen
   else if Datum.toTag stichtag ≤ ende.spaet then
     if Datum.toTag stichtag ≤ ende.frueh then .nein else .offen
   else match zwingendeGruende with
@@ -412,5 +412,17 @@ example : bezuegeBeiSaeumnis ⟨2027, 2, 1⟩ true .nein = some .nein := (sbgDp_
 
 example : vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ true 300000 10000 = some true :=
   sbgDp_hoechstbetraege_monoton _ true 255090 300000 10000 (by decide) (by decide +kernel)
+
+/-- Ob eine Ausbildungsfrist abgelaufen ist, wird ab 1. Juli 2027 nicht mehr beantwortet. -/
+theorem sbglvbg_frist_abgelaufen_bis_juni_2027 :
+    fristAbgelaufen ⟨2027, 6, 30⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .ja ∧
+    fristAbgelaufen ⟨2027, 7, 1⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .offen := by decide +kernel
+
+/-- Ränder: vor 2000 offen, ab 2000 gerechnet; zwischen frühem und spätem Fristende offen. -/
+example :
+    fristAbgelaufen ⟨1999, 12, 31⟩ (.am (Datum.toTag ⟨1999, 1, 4⟩)) .nein = .offen ∧
+    fristAbgelaufen ⟨2000, 1, 1⟩ (.am (Datum.toTag ⟨1999, 1, 4⟩)) .nein = .ja ∧
+    fristAbgelaufen ⟨2027, 1, 5⟩ (.offen (Datum.toTag ⟨2027, 1, 4⟩) (Datum.toTag ⟨2027, 1, 5⟩)) .nein = .offen := by
+  decide +kernel
 
 end AustrianLawLean.SbgLVBG.Dienstpflichten

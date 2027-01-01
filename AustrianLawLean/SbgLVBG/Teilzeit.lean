@@ -65,7 +65,7 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
 * Der Eintritt des Beschäftigungsverbots, der Karenz oder des Präsenzdienstes selbst (Tatsachen).
 -/
 
--- Modultabelle: §§ 22a, 22b L-VBG 2000 (Bildungsteilzeit, Wiedereingliederungsteilzeit) | `bildungsteilzeit_grenzen`, `wiedereingliederung_grenzen`, `antritt_grenze`
+-- Modultabelle: §§ 22a, 22b L-VBG 2000 (Bildungsteilzeit, Wiedereingliederungsteilzeit) | `bildungsteilzeit_grenzen`, `wiedereingliederung_grenzen`, `antritt_grenze`, `sbglvbg_teilzeit_bis_juni_2027`
 
 namespace AustrianLawLean.SbgLVBG.Teilzeit
 
@@ -100,9 +100,10 @@ structure Bildungsantrag where
 def noetigeDienstMonate (salk : Bool) : Nat := if salk then 6 else 36
 
 /-- § 22a Abs 2 Satz 2: Darf eine neuerliche Bildungsteilzeit am Tag `vereinbarung` vereinbart werden, wenn die letzte am
-`letzterAntritt` angetreten wurde? Am vierten Jahrestag offen. -/
+`letzterAntritt` angetreten wurde? Am vierten Jahrestag offen, nach dem 30. 6. 2027 ebenfalls. -/
 def neuerlicheBildungsteilzeit (letzterAntritt vereinbarung : Datum) : Wertung :=
-  if Datum.lt vereinbarung (Datum.plusJahre letzterAntritt 4) then .nein
+  if Datum.lt ⟨2027, 6, 30⟩ vereinbarung then .offen
+  else if Datum.lt vereinbarung (Datum.plusJahre letzterAntritt 4) then .nein
   else if vereinbarung = Datum.plusJahre letzterAntritt 4 then .offen else .ja
 
 /-- § 22a Abs 1 und 2: Steht die Bestimmung einer Vereinbarung nicht entgegen? Ein Anspruch auf die Teilzeit folgt daraus nicht
@@ -159,9 +160,10 @@ structure Wiedereingliederung where
   vereinbartAm : Datum
 
 /-- § 22b Abs 3 letzter Satz: neuerliche Vereinbarung frühestens 18 Monate nach dem Ende der letzten; am Tag nach 18 Monaten
-sicher, am 18-Monats-Tag selbst offen. -/
+sicher, am 18-Monats-Tag selbst offen, nach dem 30. 6. 2027 ebenfalls. -/
 def neuerlicheWiedereingliederung (endeLetzte vereinbarung : Datum) : Wertung :=
-  if Datum.lt vereinbarung (Datum.plusMonate endeLetzte 18) then .nein
+  if Datum.lt ⟨2027, 6, 30⟩ vereinbarung then .offen
+  else if Datum.lt vereinbarung (Datum.plusMonate endeLetzte 18) then .nein
   else if vereinbarung = Datum.plusMonate endeLetzte 18 then .offen else .ja
 
 /-- § 22b Abs 1 bis 3: alle Voraussetzungen außer den dienstlichen Interessen. -/
@@ -185,9 +187,10 @@ def wiedereingliederungVereinbar (stichtag : Datum) (w : Wiedereingliederung) : 
       else .ja
 
 /-- § 22b Abs 5 Satz 1: Ist der Antritt am `antritt` rechtzeitig? Ob ein freier letzter Tag verschiebt, ist offen. Frühestens am Tag nach der Zustellung der Bewilligung des
-Wiedereingliederungsgeldes, spätestens einen Monat nach dem Ende des Anlassfalles. -/
+Wiedereingliederungsgeldes, spätestens einen Monat nach dem Ende des Anlassfalles. Antritt nach dem 30. 6. 2027: `offen`. -/
 def antrittRechtzeitig (zustellung endeAnlassfall antritt : Datum) : Wertung :=
-  if Datum.le antritt zustellung then .nein
+  if Datum.lt ⟨2027, 6, 30⟩ antritt then .offen
+  else if Datum.le antritt zustellung then .nein
   else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate endeAnlassfall 1) antritt
 
 /-- § 22b Abs 5 Satz 2: einmalige Verlängerung um einen bis drei Monate, wenn die Zweckmäßigkeit fortbesteht. -/
@@ -195,9 +198,10 @@ def verlaengerungZulaessig (monate bisherigeVerlaengerungen : Nat) (zweckmaessig
   zweckmaessig && decide (bisherigeVerlaengerungen = 0) && decide (1 ≤ monate) && decide (monate ≤ 3)
 
 /-- § 22b Abs 5 Sätze 3 und 4: frühester Tag der Rückkehr zur ursprünglichen Wochendienstzeit; `none`, solange die
-arbeitsmedizinische Zweckmäßigkeit fortbesteht (dann gibt der Satz kein Verlangen). -/
+arbeitsmedizinische Zweckmäßigkeit fortbesteht (dann gibt der Satz kein Verlangen) und bei Bekanntgabe nach dem 30. 6. 2027. -/
 def rueckkehrFruehestens (nichtMehrZweckmaessig : Bool) (bekanntgabe : Datum) : Option Datum :=
-  if nichtMehrZweckmaessig then some (Datum.plusTage bekanntgabe 21) else none
+  if Datum.lt ⟨2027, 6, 30⟩ bekanntgabe then none
+  else if nichtMehrZweckmaessig then some (Datum.plusTage bekanntgabe 21) else none
 
 /-- § 22b Abs 5 letzter Satz: Ende nach Entziehung des Wiedereingliederungsgeldes, am folgenden Tag. -/
 def endeNachEntziehung (entziehung : Datum) : Datum := Datum.folgetag entziehung
@@ -295,6 +299,17 @@ theorem neuerliche_wiedereingliederung :
     neuerlicheWiedereingliederung ⟨2025, 2, 28⟩ ⟨2026, 8, 27⟩ = .nein ∧
     neuerlicheWiedereingliederung ⟨2025, 2, 28⟩ ⟨2026, 8, 28⟩ = .offen ∧
     neuerlicheWiedereingliederung ⟨2025, 2, 28⟩ ⟨2026, 8, 29⟩ = .ja := by
+  decide +kernel
+
+/-- Ab 1. Juli 2027 geben auch die Wiederholungs-, Antritts- und Rückkehrfragen keine Antwort. -/
+theorem sbglvbg_teilzeit_bis_juni_2027 :
+    neuerlicheBildungsteilzeit ⟨2022, 3, 1⟩ ⟨2027, 6, 30⟩ = .ja ∧
+    neuerlicheBildungsteilzeit ⟨2022, 3, 1⟩ ⟨2027, 7, 1⟩ = .offen ∧
+    neuerlicheWiedereingliederung ⟨2025, 2, 28⟩ ⟨2027, 6, 30⟩ = .ja ∧
+    neuerlicheWiedereingliederung ⟨2025, 2, 28⟩ ⟨2027, 7, 1⟩ = .offen ∧
+    antrittRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 30⟩ = .ja ∧
+    antrittRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ = .offen ∧
+    rueckkehrFruehestens true ⟨2027, 6, 30⟩ = some ⟨2027, 7, 21⟩ ∧ rueckkehrFruehestens true ⟨2027, 7, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.SbgLVBG.Teilzeit

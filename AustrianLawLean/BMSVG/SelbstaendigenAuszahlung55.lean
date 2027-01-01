@@ -159,7 +159,8 @@ def verfuegungZulaessig (v : Verfuegung) (anspruchBesteht : Wertung) (wiederTaet
     | .ueberweisung =>
       match ziel with
       | .pensionszusatzversicherung | .pensionskasse =>
-        AuszahlungFaellig15.zielZulaessig ziel dortBerechtigt abgeschlossen
+        -- Der Tag zählt in `zielZulaessig` nur für die Lebensversicherung, die § 58 nicht nennt.
+        AuszahlungFaellig15.zielZulaessig AuszahlungFaellig15.lebensversicherungAb ziel dortBerechtigt abgeschlossen
       | _ => .nein
 
 /-- § 55 Abs 3 Satz 2: Die Angehörigen können nur die Auszahlung verlangen.

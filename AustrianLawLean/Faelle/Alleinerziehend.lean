@@ -120,7 +120,8 @@ theorem selma_keine_wohnbeihilfe :
     Mindesthaushaltseinkommen von 1 613,50 Euro ist erreicht, das Höchsthaushaltseinkommen von 2 346,34 Euro
     nicht überschritten; angerechnet werden nur 60 mal 8,67 Euro gleich 520,20 Euro; zumutbar sind 135,35 Euro.
     Die Wohnbeihilfe beträgt 384,85 Euro (Annahme: Richtwert von 2023, 6,67 Euro, und Betriebskostenanteil zwei Euro;
-    seit 1. April 2026 ist der Richtwert 6,74 Euro, das ist hier nicht nachgerechnet). -/
+    ob seit 1. April 2026 der verlautbarte Wert 6,74 Euro gilt, ist wegen des statischen Verweises in § 17 Abs 2 WWBG offen
+    und hier nicht nachgerechnet). -/
 theorem tamara_wohnbeihilfe :
     mindestPromille { minderjaehrige := 1 } = 1270 ∧
     (mindeststandardAm antragstag .alleinstehend).map (fun ms =>

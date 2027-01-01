@@ -1,0 +1,12 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/KtnGrStBG.lean",
+ "ab_wann": {
+  "eintrittEreignis": "Einlangen der Vollendungsmeldung samt Bestätigungen"
+ },
+ "zeilen": [
+  {
+   "summe": "9c8a7d50d1",
+   "id": "grundsteuerAntrag"
+  }
+ ]
+}

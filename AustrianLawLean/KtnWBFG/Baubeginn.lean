@@ -55,6 +55,9 @@ Tage ist das Ergebnis `none`.
   soweit erforderlich, möglicherweise auch von den §§ 43 und 44. Die Antworten gelten ohne eine solche Abweichung; für eine
   Förderung aus einem solchen Programm rechnet `baubeginnMitProgramm` im Zeitraum 27. Juni 2024 bis 31. Dezember 2026 (und
   danach bei früherer Zusicherung) `offen` statt ‚verboten‘. § 2a tritt mit Ablauf des 31. Dezember 2026 außer Kraft (Art. II Abs 2 LGBl Nr 46/2024); zu früheren Zusicherungen § 50 Abs 16.
+  Nachgesehen am 1. Jänner 2027 (Kärntner LGBl. bis Nr. 97/2026, Volltextsuchen nach ‚Wohnbauförderungsgesetz‘ und
+  ‚46/2024‘): keine Verlängerung. Der RIS-Wortlaut vom 1. Jänner 2027 zeigt den Paragraphen noch; maßgeblich
+  ist die Außerkrafttretensanordnung.
 * **Antrag vor 2023, Baubeginn ab 2023:** Die Funktion richtet sich nach dem Tag des Baubeginns (**Lesart**). Gegenlesart: Die mit dem
   Antrag nach dem früheren Abs 6 entstandene Befugnis zum Beginn bleibt. Eine Übergangsregel dazu ist im RIS-Wortlaut nicht zu sehen.
 * **§ 44a Abs 2** (betraute Dritte) und **§ 50 Abs 9 Satz 2** (das am 1. Jänner 2018 geltende Wohnbauprogramm gilt als Programm nach

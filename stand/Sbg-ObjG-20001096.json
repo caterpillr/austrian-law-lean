@@ -16,7 +16,96 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean",
         "AustrianLawLean/SbgObjG/Bewerbungsfrist.lean"
+      ],
+      "notiz": "LSB40031329 (ab 2027-07-01, LGBl. 68/2026) in SbgObjG.Auswahlrecht mitgerechnet",
+      "bekannt": [
+        "LSB40031329"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40032314",
+      "hash": "sha256:10ffdabdb882335e9d3a66e6ce717cc2c9948579611cdda6f39fb904562a9cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40025081",
+      "hash": "sha256:636791e1caf0fd09707db9a2fd3ea96f791ef55beab17cc8d72f99a0c6925fd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40029331",
+      "hash": "sha256:efe494bcd2508c5fc9b8f0f47778de25a6f345ae9238b7ec0b99240326d90fe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40029330",
+      "hash": "sha256:8a96b6a6bdac6cca812dc8a73f7ad6733b34751ed2fec4e34379cdf22c71f1eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40029717",
+      "hash": "sha256:40677e53a25ee2fe7dc665d2dfec5c50e759939e9ec694ddf06ba7995d88a265",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40029335",
+      "hash": "sha256:c67347fc9ed78432a410b2c204fd350c12228567e28342e343078d771389cc9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
       ]
     }
   ]

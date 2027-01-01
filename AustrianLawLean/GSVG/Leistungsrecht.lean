@@ -40,6 +40,16 @@ je 0. Die übrigen Paragrafen, Justiz, VfGH und BVwG nicht abgefragt.
 
 ## Spannungen
 
+### Aufrechnung nur bei festgestellter Beitragsschuld
+
+**Art:** Analogie
+**Wortlaut:** § 71 Abs 1 Z 1 verlangt fällige Beiträge, deren Einforderung nicht verjährt ist.
+**Rechtsprechung:** OGH RS0118869 (`ECLI:AT:OGH0002:2004:RS0118869`): »Über die Aufrechnung von geschuldeten Beiträgen auf die
+vom Versicherungsträger zu erbringenden Leistungen kann nur dann entschieden werden, wenn die Beitragsschuld entweder
+unbestritten ist oder rechtskräftig festgestellt wurde.« Als Normen nennt er § 103 ASVG und § 67 BSVG, nicht § 71 GSVG.
+**Modell:** `aufrechnungsbetrag` führt das als eigene Eingabe; bei einer weder unbestrittenen noch festgestellten Schuld ist der
+Betrag offen (Übertragung auf das GSVG).
+
 **§ 71 Abs 2 und Exekutionsordnung:** Art: Konkurrenz zweier Regelungen. Wortlaut: § 71 Abs 2 begrenzt die Aufrechnung mit der
 Hälfte und 90 Prozent des Richtsatzes. Rechtsprechung: 2009/08/0102 (X02) stellt § 71 über das Exekutionsrecht, eine Aufrechnung
 in den pfändungsfreien Teil ist zulässig. Modell: `aufrechnungsbetrag` rechnet nur die Grenzen des § 71, nicht die der EO.
@@ -48,9 +58,6 @@ in den pfändungsfreien Teil ist zulässig. Modell: `aufrechnungsbetrag` rechnet
 einjährig“: Vorsatz, Veranlassung und die Frage, ob die Strafe ein Jahr überstiegen hätte, sind dann selbst zu beurteilen
 (`ASVG.Verwirkung88.Urteil.unmoeglich`). Dass eine im Zustand der Zurechnungsunfähigkeit begangene Tat nicht verwirkt, ist zum
 wortgleichen § 88 Abs 1 Z 2 ASVG entschieden (OGH RS0134528); für das GSVG ist das eine Übertragung.
-
-**Lesart zu § 71 Abs 1 Z 1:** Ob fällige Beiträge wie im ASVG (§ 103, RS0118869) auch unbestritten oder rechtskräftig
-festgestellt sein müssen, ist zum GSVG nicht geprüft; `aufrechnungsbetrag` verlangt nur, was der Wortlaut nennt.
 
 **Lesart zu § 68 Abs 1 lit b:** Ob der Tag des Wegfalls zu den Tagen „bis zum Eintritt des Wegfallgrundes“ zählt, sagt der
 Wortlaut nicht; die Tage sind eine Eingabe.
@@ -623,37 +630,42 @@ def begrenzt : Gegenforderung → Bool
 
 /-- § 71 Abs 1 bis 3: Der aufrechenbare Betrag aus der Geldleistung. Beiträge (Z 1) nur, wenn sie fällig sind und das Recht auf
     Einforderung nicht verjährt ist; Rückforderungen (Z 2) nur, wenn das Recht auf Rückforderung nicht verjährt ist (`faellig` und
-    `verjaehrt` zählen bei den anderen Arten nicht). Sonst: die Forderung, höchstens die Leistung; bei Z 1, 2 und 4 höchstens die
+    `verjaehrt` zählen bei den anderen Arten nicht). Ist die Beitragsschuld weder unbestritten noch rechtskräftig festgestellt
+    (`unbestrittenOderFestgestellt`, Analogie zu OGH RS0118869), bleibt der Betrag offen (`none`). Sonst: die Forderung, höchstens die Leistung; bei Z 1, 2 und 4 höchstens die
     Hälfte und nur so viel, dass das Gesamteinkommen (Leistung plus übriges Netto und Beträge nach § 151) 90 Prozent des
     Richtsatzes behält. Ist beim Tod des Berechtigten eine fällige Pensionsleistung nicht ausgezahlt, fallen diese Grenzen weg
     (Z 3 und 5 hatten nie welche).
     @key p71/abs2/satz1
     @key p71/abs2/satz2
     @key p71/abs3/satz1 -/
-def aufrechnungsbetrag (art : Gegenforderung) (faellig verjaehrt : Bool) (forderung leistung uebriges richtsatz : Nat)
-    (nachTodPension : Bool) : Nat :=
-  if (art == .beitraege && (!faellig || verjaehrt)) || (art == .unrechtsleistung && verjaehrt) then 0
-  else if nachTodPension || !begrenzt art then Nat.min forderung leistung
-  else Nat.min (Nat.min forderung (leistung / 2)) (leistung + uebriges - richtsatz * 90 / 100)
+def aufrechnungsbetrag (art : Gegenforderung) (faellig verjaehrt unbestrittenOderFestgestellt : Bool)
+    (forderung leistung uebriges richtsatz : Nat) (nachTodPension : Bool) : Option Nat :=
+  if (art == .beitraege && (!faellig || verjaehrt)) || (art == .unrechtsleistung && verjaehrt) then some 0
+  else if art == .beitraege && !unbestrittenOderFestgestellt then none
+  else if nachTodPension || !begrenzt art then some (Nat.min forderung leistung)
+  else some (Nat.min (Nat.min forderung (leistung / 2)) (leistung + uebriges - richtsatz * 90 / 100))
 
 theorem gsvg_aufrechnung_beispiele :
-    aufrechnungsbetrag .beitraege true false 1000 200000 0 100000 false = 1000 ∧
-    aufrechnungsbetrag .beitraege false false 1000 200000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .beitraege true true 1000 200000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .unrechtsleistung false false 1000 200000 0 100000 false = 1000 ∧
-    aufrechnungsbetrag .unrechtsleistung true true 1000 200000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .vorschuss false true 1000 200000 0 100000 false = 1000 ∧
-    aufrechnungsbetrag .kostenanteil false true 1000 200000 0 100000 false = 1000 ∧
-    aufrechnungsbetrag .beitraege true false 999999 200000 0 100000 false = 100000 ∧
-    aufrechnungsbetrag .beitraege true false 999999 100000 0 100000 false = 10000 ∧
-    aufrechnungsbetrag .beitraege true false 999999 80000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .beitraege true false 999999 100000 50000 100000 false = 50000 ∧
-    aufrechnungsbetrag .vorschuss true false 999999 80000 0 100000 false = 80000 ∧
-    aufrechnungsbetrag .unterschiedsbetrag true false 5 80000 0 100000 false = 5 ∧
-    aufrechnungsbetrag .kostenanteil true false 999999 80000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .unrechtsleistung true false 999999 80000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .beitraege true false 999999 80000 0 100000 true = 80000 ∧
-    aufrechnungsbetrag .beitraege true true 999999 80000 0 100000 true = 0 := by decide
+    aufrechnungsbetrag .beitraege true false true 1000 200000 0 100000 false = some 1000 ∧
+    aufrechnungsbetrag .beitraege false false true 1000 200000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .beitraege true true true 1000 200000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .unrechtsleistung false false true 1000 200000 0 100000 false = some 1000 ∧
+    aufrechnungsbetrag .unrechtsleistung true true true 1000 200000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .vorschuss false true true 1000 200000 0 100000 false = some 1000 ∧
+    aufrechnungsbetrag .kostenanteil false true true 1000 200000 0 100000 false = some 1000 ∧
+    aufrechnungsbetrag .beitraege true false true 999999 200000 0 100000 false = some 100000 ∧
+    aufrechnungsbetrag .beitraege true false true 999999 100000 0 100000 false = some 10000 ∧
+    aufrechnungsbetrag .beitraege true false true 999999 80000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .beitraege true false true 999999 100000 50000 100000 false = some 50000 ∧
+    aufrechnungsbetrag .vorschuss true false true 999999 80000 0 100000 false = some 80000 ∧
+    aufrechnungsbetrag .unterschiedsbetrag true false true 5 80000 0 100000 false = some 5 ∧
+    aufrechnungsbetrag .kostenanteil true false true 999999 80000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .unrechtsleistung true false true 999999 80000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .beitraege true false true 999999 80000 0 100000 true = some 80000 ∧
+    aufrechnungsbetrag .beitraege true true true 999999 80000 0 100000 true = some 0 ∧
+    aufrechnungsbetrag .beitraege true false false 1000 200000 0 100000 false = none ∧
+    aufrechnungsbetrag .beitraege false false false 1000 200000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .unrechtsleistung true false false 1000 200000 0 100000 false = some 1000 := by decide
 
 /-! ## §§ 72, 73 und 75: Auszahlung -/
 
@@ -783,7 +795,8 @@ def forderungGegenErben (bezugsberechtigt leistungNach77Bezogen : Wertung) : Wer
 
 /-- *§ 76 Abs 1 Satz 3* (BGBl. I Nr. 147/2026): Der Zuschuss nach *§ 102c* kann ohne Rücksicht auf die Wirksamkeit der Anzeige
     für das Ende der Versicherung zurückgefordert werden, wenn für den Zeitraum rückwirkend ein Ruhen nach § 4 Abs 1 Z 1
-    angezeigt wird; für Versicherungsfälle der Mutterschaft ab 1. Mai 2027. -/
+    angezeigt wird; für Versicherungsfälle der Mutterschaft ab 1. Mai 2027.
+    @key p76/abs1/satz3 -/
 def zuschussRueckforderbar (mutterschaftsfall : Datum) (rueckwirkendesRuhen : Wertung) : Wertung :=
   und (ofBool (decide ((⟨2027, 5, 1⟩ : Datum).le mutterschaftsfall))) rueckwirkendesRuhen
 

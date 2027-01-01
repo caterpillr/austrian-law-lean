@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000100",
+  "indizes": [
+    "3721 Grundsteuerbefreiung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir GrStBefrG 1987",
+      "gesetzesnummer": "10000100",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40051377",
+      "hash": "sha256:ab9b3438c1059891099c1ec0ee7126d02567499d8cae901f677d328d85a2a452",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GrStBefrG 1987",
+      "gesetzesnummer": "10000100",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40051378",
+      "hash": "sha256:d5a3d7a6107abd6fc6437faac9ea46323d7efa1c749fa33b9501371f1f838ca6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GrStBefrG 1987",
+      "gesetzesnummer": "10000100",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI12002749",
+      "hash": "sha256:6485bed11f95dcb7d2b1f6cfc28d5ddef4c3c690fd5cb9eb46778ba8fd580d76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GrStBefrG 1987",
+      "gesetzesnummer": "10000100",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40035350",
+      "hash": "sha256:4245461be6529fe3b8c44bea94804ea68b3a73c4109676fcad8017045a5e4a13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GrStBefrG 1987",
+      "gesetzesnummer": "10000100",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI12002751",
+      "hash": "sha256:57ef06a7a95471ada5a2e2c70c873f9eeaca90fcff38d26ace0ec9ae00d09a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGrStBG/Befreiung.lean"
+      ]
+    }
+  ]
+}

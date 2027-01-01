@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Sie nutzen eine in Kärnten befreite Wohnung nicht mehr zum Wohnen. | Bürgermeisterin oder Bürgermeister | Pflicht: binnen eines Monats bekannt geben; die Befreiung erlischt mit Beginn des Jahres der Änderung. | Eigentümerin oder Eigentümer | [§ 4 K-GSBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000475/LKT12000475.html) · [Modell](AustrianLawLean/KtnGrStBG/Befreiung.lean) |
