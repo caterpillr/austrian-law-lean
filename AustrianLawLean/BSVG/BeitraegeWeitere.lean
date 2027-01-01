@@ -21,6 +21,7 @@ Zitate:
 * **§ 24f Abs 1 Z 2 BSVG:** „deren Beitragsgrundlage in der Krankenversicherung am 15. Jänner des laufenden Kalenderjahres
   2 900,00 Euro nicht übersteigt.“
 * **§ 26 Abs 1 BSVG:** „ein Betrag von 6% einzubehalten“; Abs 2: „387% der gemäß Abs. 1 einbehaltenen Beträge“.
+* **§ 419 Abs 6 BSVG** (`NOR40280825`): „an die Stelle des Prozentsatzes von 387 der Prozentsatz von 357 tritt.“
 * **§ 29 Abs 2 BSVG:** „spätestens am 31. Dezember des Jahres einzuzahlen, für das sie gelten.“
 * **§ 30 Abs 2 Satz 3 BSVG:** „Diese Vermutung gilt bis zu dem Ersten des Kalendermonates, in dem der Eigentümer nachweist, daß
   der ihm gehörige Betrieb (die ihm gehörige Fläche) durch eine andere Person (andere Personen) bewirtschaftet wird (werden).“
@@ -327,9 +328,15 @@ def einbehaltBp (p : Pensionist) : Nat :=
 def pensionsBasis (pension kinderzuschuss bonus ausgleichszulage : Nat) : Nat :=
   GSVG.BeitraegeWeitere.pensionsBasis pension kinderzuschuss bonus ausgleichszulage
 
-/-- § 26 Abs 2: Der Träger überweist 387 % der einbehaltenen Beträge an die Krankenversicherung, in Hundertstel Cent.
-    @key p26/abs2 -/
-def ueberweisungMal100 (einbehalte : Nat) : Nat := einbehalte * 387
+/-- § 26 Abs 2 mit § 419 Abs 6: Der Träger überweist 387 % der einbehaltenen Beträge an die Krankenversicherung, in den
+    Kalenderjahren 2027 bis 2031 statt dessen 357 %, in Hundertstel Cent; `none` vor 2016 (damals galten andere Sätze nach
+    § 329 Abs 4). Für 2026 bis 2030 mindert § 417 den Betrag zusätzlich (`BSVG.UebergangNovellen.kuerzung417`).
+    @key p26/abs2
+    @key p419/abs6 -/
+def ueberweisungMal100 (jahr einbehalte : Nat) : Option Nat :=
+  if jahr < 2016 then none
+  else if 2027 ≤ jahr ∧ jahr ≤ 2031 then some (einbehalte * 357)
+  else some (einbehalte * 387)
 
 /-- § 26a Abs 1 Satz 2: Der Krankenversicherungsbeitrag einer ausländischen Rente ist zu deren gesetzlichem Auszahltag
     fällig; er ist vom Geltungsbereich der Verordnungen oder eines Abkommens und dem Leistungsanspruch abhängig
@@ -593,7 +600,14 @@ theorem gutschrift_stufen :
 theorem pensionist_sechs_prozent :
     einbehaltBp ⟨false, true, false, false⟩ = 600 ∧ einbehaltBp ⟨false, false, true, false⟩ = 600 ∧
     einbehaltBp ⟨false, false, false, false⟩ = 0 ∧ einbehaltBp ⟨true, true, false, false⟩ = 0 ∧
-    einbehaltBp ⟨false, true, false, true⟩ = 0 ∧ pensionsBasis 100 20 3 4 = 127 ∧ ueberweisungMal100 1000 = 387000 := by
+    einbehaltBp ⟨false, true, false, true⟩ = 0 ∧ pensionsBasis 100 20 3 4 = 127 ∧ ueberweisungMal100 2026 1000 = some 387000 := by
+  decide
+
+/-- § 419 Abs 6: 357 % statt 387 % von 2027 bis 2031. -/
+theorem ueberweisung_2027_bis_2031 :
+    ueberweisungMal100 2015 1000 = none ∧ ueberweisungMal100 2016 1000 = some 387000 ∧
+    ueberweisungMal100 2026 1000 = some 387000 ∧ ueberweisungMal100 2027 1000 = some 357000 ∧
+    ueberweisungMal100 2031 1000 = some 357000 ∧ ueberweisungMal100 2032 1000 = some 387000 := by
   decide
 
 /-- Befund: Die Vermutung zu Lasten des Eigentümers endet mit dem Ersten des Monats, in dem er den Nachweis erbringt. -/

@@ -1772,6 +1772,11 @@
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |
 | [`BSVG/TraegerBeziehungen.lean`](AustrianLawLean/BSVG/TraegerBeziehungen.lean) | §§ 163a, 169a bis 171 BSVG (Vertrauensperson, Ersatz zwischen Kranken- und Unfallversicherung, Fristen, Verwaltungshilfe) | `bsvg_traeger_wochen`, `bsvg_traeger_fristen` |
 | [`BSVG/Uebergang1979.lean`](AustrianLawLean/BSVG/Uebergang1979.lean) | §§ 220 bis 242 BSVG, OGH RS0119105 | `bsvg_ausscheiden`, `bsvg_vereinbarung_unwirksam` |
+| [`BSVG/UebergangAlterspension.lean`](AustrianLawLean/BSVG/UebergangAlterspension.lean) | §§ 247, 270, 287, 295, 308, 329, 372, 377, 401 BSVG | `bsvg_schwerarbeit_braucht_betrieb`, `bsvg_377_bonus`, `bsvg_wahlrecht_stichtag` |
+| [`BSVG/UebergangLeistung.lean`](AustrianLawLean/BSVG/UebergangLeistung.lean) | §§ 247, 293, 295, 300, 303, 340, 368 BSVG | `bsvg_340_antrag`, `bsvg_300_faktor`, `bsvg_uv_stichtage` |
+| [`BSVG/UebergangNovellen.lean`](AustrianLawLean/BSVG/UebergangNovellen.lean) | §§ 378, 406, 413, 417, 419, 419a BSVG | `bsvg_419a_gutschrift`, `bsvg_378_frist` |
+| [`BSVG/UebergangSchluss.lean`](AustrianLawLean/BSVG/UebergangSchluss.lean) | §§ 243 bis 425 BSVG (Verzeichnis) | – |
+| [`BSVG/UebergangVersicherung.lean`](AustrianLawLean/BSVG/UebergangVersicherung.lean) | §§ 244, 247, 262, 263, 277, 279, 294, 307, 337, 338, 363, 366, 400 BSVG | `bsvg_337_schwelle`, `bsvg_400_widerruf`, `bsvg_294_grenze` |
 | [`BSVG/UvBehandlung.lean`](AustrianLawLean/BSVG/UvBehandlung.lean) | §§ 148o bis 149c BSVG, OGH RS0153188, RS0131107 | `bsvg_uv_heilbehandlung_subsidiaer`, `bsvg_uv_uebergangsgeld` |
 | [`BSVG/UvGeld.lean`](AustrianLawLean/BSVG/UvGeld.lean) | §§ 149g, 149h, 149m BSVG, OGH RS0118067, RS0118068 | `bsvg_uv_vg_einmal`, `bsvg_uv_vg_tagsatz` |
 | [`BSVG/UvRente.lean`](AustrianLawLean/BSVG/UvRente.lean) | §§ 148f bis 149l BSVG, OGH RS0088972 | `bsvg_uv_anfall`, `bsvg_uv_vollrente`, `bsvg_uv_wegfall` |
