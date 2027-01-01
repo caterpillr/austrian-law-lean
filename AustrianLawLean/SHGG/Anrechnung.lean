@@ -1,6 +1,9 @@
 /-!
 # Anrechnung von Einkommen und Vermögen (§§ 3, 7 Sozialhilfe-Grundsatzgesetz)
 
+**Stand 1. Jänner 2027:** BGBl. I Nr. 148/2026 hat das Sozialhilfe-Grundsatzgesetz neu gefasst (die Länder haben zwölf Monate für ihre
+Ausführungsgesetze). Das Modul rechnet die Fassung davor; die neue Fassung ist nicht nachgezogen.
+
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Sozialhilfe-Grundsatzgesetz (Gesetzesnummer
 20010649) § 3 (`NOR40214602`), § 7 (`NOR40269822`).
 

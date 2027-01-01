@@ -11,13 +11,16 @@
       "land": "Salzburg",
       "art": "§",
       "nummer": "25",
-      "dokumentnummer": "LSB40002340",
-      "hash": "sha256:5ef405bd518077f8230463739324d5f745966f761df68affe2572bd094383e17",
+      "dokumentnummer": "LSB40032330",
+      "hash": "sha256:fe70002698988d3029fa13fedaa5467f21e9b047d373633f1877617de425dc81",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgStrG/Bauabstand.lean",
         "AustrianLawLean/Fragen/StrassenRest.lean"
+      ],
+      "historisch": [
+        "LSB40002340"
       ]
     },
     {
