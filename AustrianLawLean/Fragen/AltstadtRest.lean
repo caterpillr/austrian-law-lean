@@ -22,13 +22,13 @@ open AustrianLawLean.SalzburgHebeanlagen
 
 /-- **Frage:** Muss meine Gemeinde in Tirol mein Wohnhaus mit einer Nummer bezeichnen, und die Garage nebenan auch?
     **Antwort:** Ja beim Wohnhaus, Nein bei der Garage. Die Gemeinde muss Gebäude nummerieren; Garagen und Gartenhäuser nicht (Tiroler Gesetz,
-    § 4 Abs 1 Satz 3). -/
+    § 4 Abs 1 Satz 4). -/
 example : nummerPflicht false .ja = .ja := rfl
 
 example : nummerPflicht true .ja = .nein := rfl
 
-/-- **Frage:** Bin ich als Eigentümer einer Wohnung in Tirol verpflichtet, die Kennzeichnung meiner Wohnung innerhalb eines Monats zu melden?
-    **Antwort:** Ja, binnen einem Monat ab der Kenntlichmachung durch die Gemeinde (§ 4 Abs 8). Fällt das Ende auf einen Samstag, Sonntag
+/-- **Frage:** Bin ich als Eigentümer einer Wohnung in Tirol verpflichtet, die Kennzeichnung meiner Wohnung innerhalb eines Monats der Gemeinde mitzuteilen?
+    **Antwort:** Ja, binnen einem Monat ab der Kenntlichmachung (§ 4 Abs 8). Wer den Beginn setzt, sagt das Gesetz nicht ausdrücklich; das Modell nimmt die Kenntlichmachung als Eingabe. Fällt das Ende auf einen Samstag, Sonntag
     oder Feiertag, sagt das Gesetz nichts; dann ist es offen. Im Beispiel: Kenntlichmachung am 15. April 2027, Mitteilung am 14. Mai 2027 ist
     rechtzeitig. -/
 example : mitteilungRechtzeitigWerktag ⟨2027, 4, 15⟩ ⟨2027, 5, 14⟩ = .ja := by decide
@@ -57,16 +57,16 @@ example : istAufzug true true 900 = true := by decide
 example : gilt [Ausnahme.baustellenaufzug] = false := rfl
 
 /-- **Frage:** Darf ich in Salzburg einen neu eingebauten Lift in Betrieb nehmen, bevor das Prüfzeugnis ausgestellt und in das
-    Hebeanlagenbuch eingetragen ist?
+    Hebeanlagenbuch eingetragen ist? (Das Modell liest beides als Voraussetzung: „Nein“ bei keinem der beiden Ereignisse.)
     **Antwort:** Nein. Die Inbetriebnahme vor Ausstellung des Prüfzeugnisses und Aufnahme der Abschrift ist unzulässig (§ 5 Abs 3). Ist nur
     eines von beidem erledigt, ist es offen, weil der Wortlaut beides nennt. -/
-example : inbetriebnahmeZulaessig false false = .nein := rfl
+example : inbetriebnahmeVerboten false false = .ja := rfl
 
-example : inbetriebnahmeZulaessig true false = .offen := rfl
+example : inbetriebnahmeVerboten true false = .offen := rfl
 
-/-- **Frage:** Wie hoch kann in Salzburg die Geldstrafe sein, wenn ich einen Lift ohne Prüfzeugnis betreibe?
-    **Antwort:** Bis zu 25.000 Euro, mit einer Ersatzfreiheitsstrafe bis sechs Wochen, wenn die Strafe nicht eingebracht werden kann
-    (§ 13 Abs 1 Z 1 und Abs 2). -/
+/-- **Frage:** Ich baue in Salzburg einen neuen Lift ein und nehme ihn ohne Prüfzeugnis in Betrieb. Wie hoch kann die Geldstrafe sein?
+    **Antwort:** Bis zu 25.000 Euro (§ 13 Abs 1 Z 1 und Abs 2); die Ersatzfreiheitsstrafe bis sechs Wochen ist im Modell nicht berechnet.
+    Für einen Lift, den ich nicht neu errichtet oder wesentlich geändert habe, gilt Z 1 nicht. -/
 example : SalzburgHebeanlagen.strafeZulaessig 2500000 = true := by decide
 
 end AustrianLawLean.Fragen.AltstadtRest

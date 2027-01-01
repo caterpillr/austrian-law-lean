@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Gesetz: Gesetz über die Bezeichnung von Verkehrsflächen und die Nummerierung von Gebäuden in Tirol (Gesetzesnummer 20000171,
 RIS, Landesrecht Tirol), Fassung in Kraft am 1. Jänner 2027 (Zwischenspeicher, Abruf 31. Dezember 2026). Dokumentnummern:
-Fassung: § 1 (`LTI40004879`), § 2 (`LTI40004880`), § 3 (`LTI40004881`). § 3 Abs 2 ist seit dem 1. Februar 1992 unverändert (Fassung vom 1. Juni 2018 bestätigt).
+Fassung: § 1 (`LTI40004879`), § 2 (`LTI40004880`), § 3 (`LTI40004881`). § 3 Abs 2 hat in der Fassung vom 1. Juni 2018 denselben Wortlaut wie heute; ältere Fassungen sind nicht gelesen.
 
 Zitate (wörtlich, gekürzt):
 * **§ 1 Abs 2:** „Namen lebender Personen dürfen nur mit deren Zustimmung zur Bezeichnung von Verkehrsflächen verwendet werden.“
@@ -22,21 +22,25 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   vor, ist die Änderung nicht schon zulässig, denn die Vorschrift nennt keine weitere Voraussetzung: `offen`.
 * **§ 3 Abs 2 (Vorlauf):** „mindestens vier Wochen“ sind hier 28 Tage (Lesart: der Tag der Anzeige zählt nicht mit, der Arbeitsbeginn
   zählt als Tag der Frist). Der Vorlauf ist eine Mindestfrist und kein Fristende, daher keine Verschiebung.
-* **§ 3 Abs 2 (Folgen):** Der Text nennt keine Folge einer verspäteten Anzeige. Das Modell sagt deshalb nur, ob die Frist gewahrt ist.
+* **§ 3 Abs 2 (Folgen):** Der Text nennt keine Folge einer verspäteten Anzeige. Das Modell sagt deshalb nur, ob die Frist gewahrt ist. Das Entfernungsrecht des Straßenverwalters, wenn die Gemeinde nicht rechtzeitig zustimmt, ist nicht modelliert; auch die Anzeige selbst (Inhalt, Zahl der Tafeln) wird nicht geprüft.
+
+## Rechtsprechung
+
+Keine Treffer in den RIS-Suchen vom 1. Jänner 2027 (Lvwg, Vwgh, Vfgh; Titel und Stichworte). Es ist kein Rechtssatz zugeschrieben.
 
 ## Nicht modelliert
 
-* § 1 Abs 1 (Verordnung der Gemeinde über die Namen): Ermessen der Gemeinde („können“), zugleich eine Pflicht zur Benennung „soweit erforderlich“;
+* § 1 Abs 1 (Verordnung der Gemeinde über die Namen): Ermessen der Gemeinde („können“), zugleich eine Pflicht zur Benennung, soweit ‚erforderlich‘ ist;
   der Text enthält beides nebeneinander, das Modell lässt die Entscheidung der Gemeinde offen.
 * § 2 (Anbringung und Gestaltung von Straßentafeln, Verordnung nach Abs 4): Gestaltung, Ermessen und die Duldungspflicht ohne Entschädigung.
 * § 3 Abs 1 und 3 (Austausch und Wiederanbringung): Schadenersatz und Verweis auf § 2 Abs 3.
-* § 6 (Erneuerung und Entfernung von Nummernschildern) und § 7 (Verständigungspflicht): Pflichten ohne Frist und ohne Rechtsfolge.
+* § 6 (Erneuerung und Entfernung von Nummernschildern; Abs 3 gibt dem Eigentümer ein Entfernungsrecht mit unverzüglicher Anzeigepflicht, nicht modelliert) und § 7 (Verständigungspflicht): Pflichten ohne Frist und ohne Rechtsfolge.
 * § 8 (eigener Wirkungsbereich) und § 11 (Datenschutz): keine Rechnung.
 
 ## Geltungsbeginn
 
 Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027; § 1 Abs 3 und § 3 Abs 2 sind seit 1992 unverändert.
-Die Gemeinde-Verordnungen nach § 1 gelten nach § 10 als nach diesem Gesetz erlassen, wenn sie vor dem 1. Februar 1992 bestanden.
+Bezeichnungen und Nummern, die am 1. Februar 1992 bestanden, gelten nach § 10 als nach diesem Gesetz vorgenommen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -52,9 +56,9 @@ def namensverwendungNichtAusgeschlossen (lebendeNamensgeber : Bool) (zustimmung 
   if lebendeNamensgeber then zustimmung else .ja
 
 /-- § 1 Abs 3: Eine Verordnung nach § 1 darf nur geändert werden, wenn wichtige Gründe vorliegen. Notwendige Bedingung:
-    fehlen die Gründe (`nein`), ist die Änderung `nein`; liegen sie vor (`ja`) oder sind sie offen, ist die Änderung nicht schon
+    fehlen die Gründe (`nein`), ist die Änderung nicht zulässig (`nein`); liegen sie vor (`ja`) oder sind sie offen, ist die Änderung nicht schon
     zulässig, weil der Text keine weitere Voraussetzung nennt: `offen`. -/
-def aenderungVerordnungAusgeschlossen (wichtigeGruende : Wertung) : Wertung :=
+def aenderungZulaessig (wichtigeGruende : Wertung) : Wertung :=
   match wichtigeGruende with
   | .nein => .nein
   | _ => .offen
@@ -73,15 +77,20 @@ def anzeigeFrist (stichtag anzeige arbeitsbeginn : Datum) : Wertung :=
   else if anzeige.toTag + vorlaufTage ≤ arbeitsbeginn.toTag then .ja
   else .nein
 
-/-- Mit `aenderungVerordnungAusgeschlossen` ist eine Änderung ohne wichtige Gründe nicht zulässig. -/
-example : aenderungVerordnungAusgeschlossen .nein = .nein := rfl
+/-- Eine namensgebende Person ohne Zustimmung: `nein`; für eine nicht lebende Person steht § 1 Abs 2 nicht entgegen (`ja`). -/
+example : namensverwendungNichtAusgeschlossen true .nein = .nein := rfl
+
+example : namensverwendungNichtAusgeschlossen false .nein = .ja := rfl
+
+/-- Mit `aenderungZulaessig` ist eine Änderung ohne wichtige Gründe nicht zulässig. -/
+example : aenderungZulaessig .nein = .nein := rfl
 
 /-- Vorhandene wichtige Gründe machen die Änderung nicht schon zulässig: das Ergebnis ist offen. -/
-example : aenderungVerordnungAusgeschlossen .ja = .offen := rfl
+example : aenderungZulaessig .ja = .offen := rfl
 
 /-- Eine Änderung ist nie schon `ja`: die Vorschrift ist nur eine notwendige Bedingung. -/
-theorem aenderung_nie_ja (w : Wertung) : aenderungVerordnungAusgeschlossen w ≠ .ja := by
-  cases w <;> simp [aenderungVerordnungAusgeschlossen]
+theorem aenderung_nie_sicher (w : Wertung) : aenderungZulaessig w ≠ .ja := by
+  cases w <;> simp [aenderungZulaessig]
 
 /-- Die Anzeige am 1. März 2027 für einen Arbeitsbeginn am 29. März 2027 (28 Tage später) ist rechtzeitig. -/
 example : anzeigeFrist ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja := by decide
