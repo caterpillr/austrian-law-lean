@@ -58,8 +58,9 @@ Voraussetzungen des Abs 1.
 
 ## Nicht modelliert
 
-* Die Richtsatzverordnung und die Einschätzung selbst; die Höhe in Euro (der Grundrentenbetrag steht in der jährlichen
-  Verordnung nach § 63 Abs 4, hier Hundertsätze).
+* Die Richtsatzverordnung und die Einschätzung selbst; die Höhe in Euro (hier nur Hundertsätze; die Beträge je Hundertsatz
+  nennt die jährliche Verordnung, 2027 BGBl. II Nr. 409/2026 Art. I § 3 Abs 2, der Grundrentenbetrag steht in
+  `KOVG/Rente.lean`).
 
 @nicht-modelliert 10008166/p11a/abs3: Einschätzung je Gliedmaße oder Organsystem als Einheit (Richtsatzverordnung § 3); Eingabe.
 

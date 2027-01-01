@@ -51,8 +51,8 @@ Die Überleitung setzt mit dem 1. Juli 2016 ein (§ 46 Abs 1). Bestehende Anspr�
   dass für spätere Studien gar keine Rente gebührt, sagt weder § 22 noch die Erläuterung sicher. Darum `offen`, soweit das
   27. Lebensjahr nicht vollendet ist. Die Erläuterung nennt den 30. Juni, der Text „vor dem Inkrafttreten“ (1. Juli); gerechnet ist der
   Text.
-* **§ 29 Satz 4.** Die Verordnung in der Kriegsopferversorgung für 2027 (BGBl. II Nr. 409/2026, ausgegeben am 30. 12. 2026) ist
-  noch nicht eingearbeitet: `beitragFreiwillig` gibt für 2027 `none`.
+* **§ 29 Satz 4.** Die Beiträge 2027 (70,80 € und 13,30 €) stehen in der Verordnung in der Kriegsopferversorgung
+  (BGBl. II Nr. 409/2026, ausgegeben am 30. 12. 2026); für 2028 gibt `beitragFreiwillig` `none`.
 * **§ 39 letzter Satz.** Ob der Ersatz für alle Leiden auch bei Beziehern ohne Anspruch aus der Krankenversicherung mit dem
   Ende einer Erwerbsunfähigkeit wegfällt, sagt der Text nicht sicher: `offen`.
 
@@ -578,7 +578,8 @@ theorem heg_kv_grenze :
     kvMeldepflicht ⟨2016, 7, 1⟩ true false = some .nein ∧ kvMeldepflicht ⟨2016, 6, 30⟩ true true = none ∧
     beitragFreiwillig ⟨2026, 1, 1⟩ true true = some 6850 ∧ beitragFreiwillig ⟨2026, 1, 1⟩ true false = some 1290 ∧
     beitragFreiwillig ⟨2026, 1, 1⟩ false true = none ∧ beitragFreiwillig ⟨2016, 6, 30⟩ true true = none ∧
-    beitragFreiwillig ⟨2027, 1, 1⟩ true true = none := by
+    beitragFreiwillig ⟨2026, 12, 31⟩ true true = some 6850 ∧ beitragFreiwillig ⟨2027, 1, 1⟩ true true = some 7080 ∧
+    beitragFreiwillig ⟨2027, 1, 1⟩ true false = some 1330 ∧ beitragFreiwillig ⟨2028, 1, 1⟩ true true = none := by
   decide
 
 theorem heg_zulage_grenze :
