@@ -23,22 +23,27 @@ inductive Zeile where
   | sabbaticalAntrag
   /-- Frühkarenz melden (§ 79c Abs 4). -/
   | fruehkarenzMelden
+  /-- Karenzurlaub zur Pflege eines behinderten Kindes über drei Monate (§ 79a Abs 5). -/
+  | pflegeKarenzAntrag
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .urlaubVerbrauchen => .jahre 1
   | .sabbaticalAntrag => .monate 3
   | .fruehkarenzMelden => .wochen 4
+  | .pflegeKarenzAntrag => .monate 2
 
 def beginn : Zeile → Beginn
   | .urlaubVerbrauchen => .urlaubsjahrEnde
   | .sabbaticalAntrag => .rueckwaertsGewollterBeginn
   | .fruehkarenzMelden => .rueckwaertsGewollterBeginn
+  | .pflegeKarenzAntrag => .rueckwaertsGewollterBeginn
 
 def frei : Zeile → Frei
   | .urlaubVerbrauchen => .offen
   | .sabbaticalAntrag => .offen
   | .fruehkarenzMelden => .offen
+  | .pflegeKarenzAntrag => .offen
 
 /-- Urlaub 2026: am 31. Dezember 2027 noch nicht verfallen, am 1. Jänner 2028 verfallen (mit Hinwirken der Vorgesetzten). -/
 theorem ktn_urlaub_ein_jahr :
@@ -61,5 +66,11 @@ theorem ktn_fruehkarenz_vier_wochen :
     AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 3⟩ ⟨2027, 7, 1⟩ false = some .ja ∧
     AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 4⟩ ⟨2027, 7, 1⟩ false = some .nein ∧
     AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ true = some .ja := by decide +kernel
+
+/-- Beginn am 1. Juni 2027, vier Monate Karenzurlaub: Antrag am 1. April rechtzeitig, am 2. April nicht. -/
+theorem ktn_pflegekarenz_zwei_monate :
+    dauer .pflegeKarenzAntrag = .monate 2 ∧
+    AustrianLawLean.KtnDRG.Freistellungen.antragPflegeKindRechtzeitig 4 0 ⟨2027, 4, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧
+    AustrianLawLean.KtnDRG.Freistellungen.antragPflegeKindRechtzeitig 4 0 ⟨2027, 4, 2⟩ ⟨2027, 6, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.KtnDRG

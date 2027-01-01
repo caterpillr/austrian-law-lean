@@ -1,12 +1,11 @@
-import AustrianLawLean.NOeKHG.Notfallplaene
 import AustrianLawLean.StmkKSG.Notfallplaene
 import AustrianLawLean.WrKHG.Notfallplaene
 import AustrianLawLean.WrKHG.Unterkunft
 
 /-!
-# Fragen: Notfallpläne in Wien, der Steiermark und Niederösterreich, Unterkünfte und Daten in Wien
+# Fragen: Notfallpläne in Wien und der Steiermark, Unterkünfte und Daten in Wien
 
-Beispielfragen an die Module `WrKHG.Notfallplaene`, `StmkKSG.Notfallplaene`, `NOeKHG.Notfallplaene` und `WrKHG.Unterkunft`.
+Beispielfragen an die Module `WrKHG.Notfallplaene`, `StmkKSG.Notfallplaene` und `WrKHG.Unterkunft`.
 Lesarten stehen in den Köpfen der Module.
 
 Keine Rechtsauskunft. Siehe README.
@@ -60,22 +59,5 @@ theorem frage_stmk_informationen :
 theorem frage_stmk_ohne_bescheid :
     StmkKSG.Notfallplaene.planNoetig true false (.entschieden false .ja) true = .ja := by
   decide
-
-/-- **Frage:** In Niederösterreich liegt der Entwurf eines externen Notfallplans vom 7. Jänner bis 18. Februar 2027 auf. Ist die
-    Auflagedauer lang genug?
-    **Antwort:** Ja. Das sind mit dem ersten und dem letzten Tag 43 Tage, also auch dann sechs Wochen, wenn man wochenweise zählt
-    (§ 8 Abs 6 NÖ Katastrophenhilfegesetz 2016). Einsehen kann man den Entwurf während der Amtsstunden. -/
-theorem frage_noe_auflage :
-    NOeKHG.Notfallplaene.auflageReicht ⟨2027, 1, 7⟩ ⟨2027, 2, 18⟩ = .ja := by
-  decide +kernel
-
-/-- **Frage:** In Niederösterreich wurde der externe Notfallplan eines Betriebs zuletzt am 1. März 2027 geprüft. Seitdem gab es
-    keine wesentliche Änderung. Muss er am 2. März 2030 schon wieder geprüft worden sein?
-    **Antwort:** Ja. Externe Notfallpläne sind regelmäßig alle drei Jahre zu überprüfen, der 1. März 2030 war der letzte Tag
-    dieses Abstands (§ 8 Abs 8 NÖ Katastrophenhilfegesetz 2016). -/
-theorem frage_noe_ueberpruefung :
-    NOeKHG.Notfallplaene.ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ .nein = .ja ∧
-    NOeKHG.Notfallplaene.ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ .nein = .nein := by
-  decide +kernel
 
 end AustrianLawLean.Fragen.NotfallplaeneLaender

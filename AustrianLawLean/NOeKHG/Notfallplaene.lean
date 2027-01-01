@@ -31,6 +31,8 @@ der Normbezeichnung ‚KHG NÖ 2016‘: kein Treffer (bei VwGH, VfGH und Justiz 
 
 ## Lesarten
 
+* **Zwei Jahre (§ 8 Abs 1, `planRechtzeitig`)**: Der ‚im Abs. 4 genannte Zeitpunkt‘ kann der Tag der Lieferung oder der letzte
+  Liefertag sein; beide werden gerechnet.
 * **Informationen drei Monate vorher (`informationenRechtzeitig`)**: zurückgerechnete Frist (`DatumZurueck.monateZurueck` in
   `LandesNotfallplan`). Auf einen späteren Tag rückt sie nie; zwischen dem vorangehenden Werktag und einem freien Stichtag ist
   das Ergebnis `offen`, ebenso zwischen dem gleich bezifferten Tag und dem Monatsletzten, wenn die Inbetriebnahme auf einen
@@ -53,8 +55,6 @@ beurteilt nur die geltende Fassung.
 * § 8 Abs 2, 3, 5, 7, 9, 11 (Ziele, Beteiligung, Inhalt, Einsicht ohne Dauer, Anwendung, Verordnung).
 * Strafe für die Betreiberin bei versäumter Lieferung (§ 22 Abs 1 Z 1): siehe `NOeKHG.Strafen`.
 * § 9 Abs 2: die sinngemäße Geltung des § 8 Abs 2 bis 11 ist nur für die Entscheidung nach Abs 10 berücksichtigt.
-* Die Zweijahresfrist für den Plan (§ 8 Abs 1): Sie zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘, der der letzte oder der
-  tatsächliche Liefertag sein kann.
 * Die Mitteilungs- und Übermittlungspflichten bei Auflage und Absehen.
 * Der Seveso-Begriff des Betriebes und die Kategorie A sind Eingaben.
 -/
@@ -81,7 +81,7 @@ def stichtag : Datum := ⟨2016, 9, 2⟩
 
 /-- Muss die Bezirksverwaltungsbehörde einen externen Notfallplan erstellen? `abfallA` zählt nur, wenn § 8 nicht anzuwenden ist.
 Bei Abfalleinrichtungen stützt sich eine Entscheidung nach § 8 Abs 10 auf einen Sicherheitsbericht, den es dort nicht ebenso gibt:
-`offen`. Die Zweijahresfrist im selben Absatz 1 ist nicht modelliert (siehe ‚Nicht modelliert‘).
+`offen`.
 
 @key 20001126/p8@LNO40020740/abs1
 @key 20001126/p8@LNO40020740/abs10
@@ -94,6 +94,13 @@ def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
     | .entschieden false _ => .ja
     | .entschieden true _ => .offen
   else .nein
+
+/-- § 8 Abs 1: Ist der externe Plan am Tag `erstellt` rechtzeitig (zwei Jahre nach dem Zeitpunkt des Abs 4)? Beide Lesarten
+des Zeitpunkts (Liefertag, letzter Liefertag) müssen übereinstimmen, sonst `offen`.
+
+@key 20001126/p8@LNO40020740/abs1 -/
+def planRechtzeitig (inbetriebnahme geliefert erstellt : Datum) : Wertung :=
+  LandesNotfallplan.planRechtzeitigNachAbs4 stichtag inbetriebnahme geliefert erstellt
 
 /-- § 8 Abs 4: Informationen drei Monate vor der Inbetriebnahme oder vor einer Änderung, die das Verzeichnis
 gefährlicher Stoffe ändert.
@@ -140,9 +147,18 @@ example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = .nein := by decide 
 
 example : ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ .nein = .nein := by decide +kernel
 
+-- Abstand von drei Jahren: am 1. März 2030 noch nicht, am 2. März 2030 fällig.
+example : ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ .nein = .nein ∧
+    ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ .nein = .ja := by decide +kernel
+
+example : auflageReicht ⟨2027, 1, 7⟩ ⟨2027, 2, 18⟩ = .ja := by decide +kernel
+
 -- § 25 Abs 4: alte Pläne gelten als Pläne nach § 8; ohne Überprüfung seit 2016 ist sie fällig.
 example : ueberpruefungFaellig ⟨2016, 1, 1⟩ ⟨2027, 1, 1⟩ .nein = .ja := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2016, 9, 1⟩ ⟨2019, 1, 1⟩ .nein = .offen := by decide +kernel
+
+example : planRechtzeitig ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 2, 1⟩ = .ja ∧ planRechtzeitig ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 2, 15⟩ = .offen
+    ∧ planRechtzeitig ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 3, 5⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.NOeKHG.Notfallplaene

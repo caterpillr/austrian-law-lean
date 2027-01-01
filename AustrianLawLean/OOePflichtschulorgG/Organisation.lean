@@ -45,6 +45,30 @@ Unter den gelesenen Rechtssätzen zum Gesetz (Stand 30. Dezember 2026) keiner zu
   Abs 4, § 25 Abs 1 und 4, die Errichtung und Leitung der Cluster (§ 27b Abs 1, 5, 6).
 -/
 
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert 10000353/p3b@LOO40026886/abs1: Einrichtungspflicht und Zuständigkeit der Schulleitung; Folge: gerechnet wird nur,
+was ab welcher Zahl einzurichten ist (Abs 2 und 3).
+@nicht-modelliert 10000353/p3b@LOO40026886/abs4/satz2: Abweichen von Zahlen und Stunden; Folge: das Modell sagt nur, dass eine
+Abweichung möglich ist (`abweichungMoeglich`).
+@nicht-modelliert 10000353/p3b@LOO40026886/abs4/satz3: Räumliche Gegebenheiten sind zu berücksichtigen; ohne Maß.
+@nicht-modelliert 10000353/p3b@LOO40026886/abs4/satz4-6: Novellenvermerke des RIS, kein Normtext.
+@nicht-modelliert 10000353/p3c@LOO40019118/t1: Einrichtung der Kurse und sinngemäße Geltung des § 3b; Folge: für Berufsschulen
+wird nur die Höchstzahl der Wochenstunden gerechnet.
+@nicht-modelliert 10000353/p3c@LOO40019118/z1: Kurse auch für ordentliche Schülerinnen und Schüler („können“).
+@nicht-modelliert 10000353/p3c@LOO40019118/s1: Novellenvermerk des RIS, kein Normtext.
+@nicht-modelliert 10000353/p25@LOO40019160/abs1: Führung nach Lehrberufen, ohne Zahl.
+@nicht-modelliert 10000353/p25@LOO40019160/abs2/satz1: Einleitung der drei Organisationsformen (gleiches Unterrichtsausmaß).
+@nicht-modelliert 10000353/p25@LOO40019160/abs2/z3: Saisonmäßige Form ohne Zahl; Folge: keine Funktion prüft sie.
+@nicht-modelliert 10000353/p25@LOO40019160/abs3/satz2-3: Novellenvermerk des RIS, kein Normtext.
+@nicht-modelliert 10000353/p25@LOO40019160/abs4: Entscheidung der Bildungsdirektion über die Form; ohne Rechenwert.
+@nicht-modelliert 10000353/p27b@LOO40019176/abs1: Möglichkeit des Clusters und Zuständigkeit der Bildungsdirektion; Folge: die
+Funktionen sagen nur, ob Größe und Voraussetzungen passen.
+@nicht-modelliert 10000353/p27b@LOO40019176/abs2/satz3-4: Sonderschulen „nach Möglichkeit“, Verbund oder Campus; ohne Zahl.
+@nicht-modelliert 10000353/p27b@LOO40019176/abs5: Bestellung der Clusterleitung.
+@nicht-modelliert 10000353/p27b@LOO40019176/abs6: Organisationsplan und Personaleinsatz der Leitung (Verweis auf § 26c LDG).
+-/
+
 -- Modultabelle: §§ 3b, 3c, 25, 27b Oö. POG 1992: Deutschförderung, Berufsschulen, Pflichtschulcluster | `foerderung`
 
 namespace AustrianLawLean.OOePflichtschulorgG.Organisation
@@ -78,7 +102,12 @@ deriving DecidableEq, Repr
 
 /-- § 3b Abs 2 bis 4 (allgemeinbildende Pflichtschulen). `kinder` sind die Kinder derselben Feststellung (acht je Maßnahme).
     `konzeptAngewiesen`: Ein Sprachförderkonzept liegt vor und wird auf Anweisung der Schulleitung in Absprache mit den
-    Lehrpersonen umgesetzt (Abs 4). -/
+    Lehrpersonen umgesetzt (Abs 4).
+    @key 10000353/p3b@LOO40026886/abs2
+    @key 10000353/p3b@LOO40026886/abs3/satz1
+    @key 10000353/p3b@LOO40026886/abs3/satz3
+    @key 10000353/p3b@LOO40026886/abs3/satz4
+    @key 10000353/p3b@LOO40026886/abs4/satz1 -/
 def foerderung (stichtag : Datum) (f : Feststellung) (kinder : Nat) (konzeptAngewiesen : Bool) : Option Foerderung :=
   if Datum.lt stichtag foerderungGiltAb then none
   else some <|
@@ -92,34 +121,52 @@ def foerderung (stichtag : Datum) (f : Feststellung) (kinder : Nat) (konzeptAnge
       | .klasse => .integrativ (some 6)
       | .kurs => .integrativ none
 
-/-- § 3c Z 2: Ist das Wochenstundenausmaß eines Kurses an einer Berufsschule zulässig? -/
+/-- § 3c Z 2: Ist das Wochenstundenausmaß eines Kurses an einer Berufsschule zulässig?
+    @key 10000353/p3c@LOO40019118/z2 -/
 def berufsschulkursAusmassEingehalten (stunden : Nat) : Bool := decide (stunden ≤ 4)
 
-/-- § 3b Abs 3: Dauert ein Kurs zulässig lange (Unterrichtsjahre)? -/
+/-- § 3b Abs 3: Dauert ein Kurs zulässig lange (Unterrichtsjahre)?
+    @key 10000353/p3b@LOO40026886/abs3/satz2 -/
 def kursDauerZulaessig (unterrichtsjahre : Nat) : Bool := decide (1 ≤ unterrichtsjahre ∧ unterrichtsjahre ≤ 2)
 
-/-- § 25 Abs 2 Z 1: Reichen die Schultage je Woche bei ganzjähriger Führung? -/
+/-- § 25 Abs 2 Z 1: Reichen die Schultage je Woche bei ganzjähriger Führung?
+    @key 10000353/p25@LOO40019160/abs2/z1 -/
 def ganzjaehrigErfuellt (volleTage halbeTage : Nat) : Bool := decide (1 ≤ volleTage ∨ 2 ≤ halbeTage)
 
 /-- § 25 Abs 2 Z 2: Reicht die Lehrgangsdauer in Wochen? Wird die Zeit eines halben Lehrjahrs auf frühere Schulstufen
-    aufgeteilt, sagt der Text keine Mindestdauer für diese halbe Stufe (`none`). -/
+    aufgeteilt, sagt der Text keine Mindestdauer für diese halbe Stufe (`none`).
+    @key 10000353/p25@LOO40019160/abs2/z2 -/
 def lehrgangWochenErfuellt (halbesJahr aufgeteilt : Bool) (wochen : Nat) : Option Bool :=
   if halbesJahr then
     if aufgeteilt then none else some (decide (4 ≤ wochen))
   else some (decide (8 ≤ wochen))
 
-/-- § 25 Abs 3: Bleibt eine Unterbrechung innerhalb der Grenze (höchstens ein Zehntel weniger Stunden)? -/
+/-- § 25 Abs 3: Bleibt eine Unterbrechung innerhalb der Grenze (höchstens ein Zehntel weniger Stunden)?
+    @key 10000353/p25@LOO40019160/abs3/satz1 -/
 def stundenGrenzeEingehalten (stichtag : Datum) (lehrplan gehalten : Nat) : Option Bool :=
   if Datum.lt stichtag berufsschuleGiltAb then none
   else some (decide (9 * lehrplan ≤ 10 * gehalten))
 
-/-- § 27b Abs 2: Größe des Pflichtschulclusters. -/
+/-- § 27b Abs 2: Größe des Pflichtschulclusters.
+    @key 10000353/p27b@LOO40019176/abs2/satz1
+    @key 10000353/p27b@LOO40019176/abs2/satz2 -/
 def clusterGroesse (stichtag : Datum) (v : Pflichtschulcluster.Vorhaben) : Option Wertung :=
   if Datum.lt stichtag clusterGiltAb then none else Pflichtschulcluster.groesseErfuellt v
 
-/-- § 27b Abs 3: jedenfalls anzustreben. -/
+/-- § 27b Abs 3: jedenfalls anzustreben.
+    @key 10000353/p27b@LOO40019176/abs3 -/
 def clusterAnzustreben (stichtag : Datum) (l : Pflichtschulcluster.Lage) : Option Wertung :=
   if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.anzustreben l)
+
+/-- § 27b Abs 2 Satz 5: Ist für den Cluster die Zustimmung der Zentralausschüsse nötig?
+    @key 10000353/p27b@LOO40019176/abs2/satz5 -/
+def ooeClusterZustimmungNoetig (stichtag : Datum) (schulen schueler : Nat) : Option Bool :=
+  if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.zentralausschussZustimmungNoetig schulen schueler)
+
+/-- § 27b Abs 4: Sind die Voraussetzungen eines Clusters ohne Abs 3 erfüllt (Konferenzen, Erhalter, Organisationsplan)?
+    @key 10000353/p27b@LOO40019176/abs4 -/
+def ooeClusterAbs4 (stichtag : Datum) (l : Pflichtschulcluster.Lage) : Option Wertung :=
+  if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.abs4Erfuellt l)
 
 /-- Ab acht Kindern derselben Feststellung wird ohne Abweichung die Klasse oder der Kurs eingerichtet. Ausgewiesen: folgt
     unmittelbar aus der Definition. -/
@@ -146,9 +193,18 @@ example : lehrgangWochenErfuellt false false 8 = some true ∧ lehrgangWochenErf
 example : stundenGrenzeEingehalten ⟨2027, 1, 1⟩ 360 324 = some true ∧
     stundenGrenzeEingehalten ⟨2027, 1, 1⟩ 360 323 = some false ∧
     stundenGrenzeEingehalten ⟨2018, 12, 31⟩ 360 360 = none := by decide
+example : ooeClusterZustimmungNoetig ⟨2027, 1, 1⟩ 4 500 = some true ∧ ooeClusterZustimmungNoetig ⟨2027, 1, 1⟩ 3 500 = some false
+    ∧ ooeClusterZustimmungNoetig ⟨2018, 8, 31⟩ 4 500 = none := by decide
+example : ooeClusterAbs4 ⟨2027, 1, 1⟩ ⟨9000, 400, .nein, false, .ja, .ja, .ja⟩ = some .ja
+    ∧ ooeClusterAbs4 ⟨2027, 1, 1⟩ ⟨9000, 400, .nein, false, .ja, .nein, .ja⟩ = some .nein
+    ∧ ooeClusterAbs4 ⟨2018, 8, 31⟩ ⟨9000, 400, .nein, false, .ja, .ja, .ja⟩ = none := by decide
 example : clusterGroesse ⟨2027, 1, 1⟩ ⟨4, 600, .offen, .offen⟩ = some .ja ∧
     clusterGroesse ⟨2018, 8, 31⟩ ⟨4, 600, .offen, .offen⟩ = none ∧
     clusterAnzustreben ⟨2027, 1, 1⟩ ⟨4000, 60, .ja, false, .offen, .offen, .offen⟩ = some .ja ∧
     clusterAnzustreben ⟨2018, 8, 31⟩ ⟨4000, 60, .ja, false, .offen, .offen, .offen⟩ = none := by decide
+
+-- Der Schulcluster gilt ab 1. September 2018.
+example : ooeClusterZustimmungNoetig ⟨2018, 9, 1⟩ 2 300 ≠ none ∧ ooeClusterZustimmungNoetig ⟨2019, 1, 1⟩ 2 300 ≠ none
+    ∧ ooeClusterAbs4 ⟨2018, 9, 1⟩ ⟨3, 50, .ja, false, .ja, .ja, .ja⟩ ≠ none := by decide +kernel
 
 end AustrianLawLean.OOePflichtschulorgG.Organisation

@@ -633,6 +633,7 @@
 | [`Altersgrenzen/GSVG1.lean`](AustrianLawLean/Altersgrenzen/GSVG1.lean) | Übersichtsseite Altersgrenzen: Kleinunternehmer-Ausnahme ab 57 (§ 4 Abs 1 Z 7 GSVG) | `gsvg_kleinunternehmer_ab_57` |
 | [`Altersgrenzen/GSVG3.lean`](AustrianLawLean/Altersgrenzen/GSVG3.lean) | Übersichtsseite Altersgrenzen: Mitversicherung in der Ausbildung bei Selbständigen bis 27 (§ 83 Abs 4 GSVG) | `gsvg_mitversicherung_ausbildung_27` |
 | [`Altersgrenzen/KrntSpAG.lean`](AustrianLawLean/Altersgrenzen/KrntSpAG.lean) | Übersichtsseite Altersgrenzen: Automatensalon in Kärnten ab 18 (§ 14 K-SGAG) | `krnt_automatensalon_ab_18` |
+| [`Altersgrenzen/KtnDRG.lean`](AustrianLawLean/Altersgrenzen/KtnDRG.lean) | Übersichtsseite Altersgrenzen: Kärnten, Pflegefreistellung bis zum 12. Geburtstag (§ 80 K-DRG) | `ktn_drg_pflege_bis_12` |
 | [`Altersgrenzen/KtnJG.lean`](AustrianLawLean/Altersgrenzen/KtnJG.lean) | Übersichtsseite Altersgrenzen: Kärnten, Jagdpacht ab 21 (§ 18 K-JG) | `ktnjg_pacht_ab_21` |
 | [`Altersgrenzen/NOeSportG.lean`](AustrianLawLean/Altersgrenzen/NOeSportG.lean) | Übersichtsseite Altersgrenzen: NÖ Sportgesetz (§§ 15, 26, 26b, 26c) | `noe_sport_helm_alter`, `noe_sport_schilehrer_alter`, `noe_sport_schischule_alter`, `noe_sport_radhelm_alter` |
 | [`Altersgrenzen/OoeBeamteG.lean`](AustrianLawLean/Altersgrenzen/OoeBeamteG.lean) | Übersichtsseite Altersgrenzen: Teilzeit fürs Kind bis zum 8. Geburtstag (§ 67 Abs 2 Oö. LBG) | `oolbg_teilzeit_bis_8` |
@@ -3925,7 +3926,7 @@
 | [`KtnCPG/Strafen.lean`](AustrianLawLean/KtnCPG/Strafen.lean) | §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `gericht_geht_vor_ktncpg`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg` |
 | [`KtnCPG/Verfahren.lean`](AustrianLawLean/KtnCPG/Verfahren.lean) | §§ 2, 3, 6 bis 11 K-CPG, VwGH 89/04/0230 | `standort_steilhang`, `bewilligung_nie_ja`, `frist_feiertag`, `verlaengerung_dritte`, `betrieb_nach_fristablauf` |
 | [`KtnDRG/Erholungsurlaub.lean`](AustrianLawLean/KtnDRG/Erholungsurlaub.lean) | §§ 69 bis 77 K-DRG (Erholungsurlaub der Kärntner Landesbeamten) | `jahresausmass_grenzen`, `krank_ab_viertem_tag`, `verfall_frueheste`, `behinderung_monoton` |
-| [`KtnDRG/Freistellungen.lean`](AustrianLawLean/KtnDRG/Freistellungen.lean) | §§ 79, 79a, 79b, 79c, 80, 82 K-DRG (Karenz- und Freistellungsrechte der Kärntner Landesbeamten) | `hospiz_gesamt`, `fruehkarenz_seit_2025`, `sabbatical_fruehestens` |
+| [`KtnDRG/Freistellungen.lean`](AustrianLawLean/KtnDRG/Freistellungen.lean) | §§ 79, 79a, 79b, 79c, 80, 82 K-DRG (Karenz- und Freistellungsrechte der Kärntner Landesbeamten) | `hospiz_gesamt`, `fruehkarenz_seit_2025`, `ktn_sabbatical_fruehestens` |
 | [`KtnFischG/Bewirtschaftung.lean`](AustrianLawLean/KtnFischG/Bewirtschaftung.lean) | K-FG §§ 21 bis 23, 35, 45, 46, 52, 63 und K-RMBV 2026 (Besatz, Fangverbote, Revierbeitrag, Strafrahmen) | `mindestbeitrag_2026`, `uebertretung46_verspaetet` |
 | [`KtnFischG/Eignung.lean`](AustrianLawLean/KtnFischG/Eignung.lean) | K-FG §§ 25, 26, 29, 30, 63, K-FV 2024 und K-FV 2027 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `keinesfallsVerlaesslich_litB`, `gastGueltigKtn_letzter_tag` |
 | [`KtnFischG/Fischkarte.lean`](AustrianLawLean/KtnFischG/Fischkarte.lean) | K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt` |
@@ -4233,6 +4234,7 @@
 | [`Meldepflichten/KrntWegfreiheitG.lean`](AustrianLawLean/Meldepflichten/KrntWegfreiheitG.lean) | Übersichtsseite Meldepflichten: Kärnten, Sperre für die Treibjagd drei Wochen vorher anzeigen (§ 2 Abs 2) | `krnt_treibjagdsperre_drei_wochen` |
 | [`Meldepflichten/KtnBiWG.lean`](AustrianLawLean/Meldepflichten/KtnBiWG.lean) | Übersichtsseite Meldepflichten: Wanderbienenstand in Kärnten anzeigen (§ 8 Abs 1 Kärntner Bienenwirtschaftsgesetz) | `ktn_biwg_wanderung_anzeigen` |
 | [`Meldepflichten/KtnChG.lean`](AustrianLawLean/Meldepflichten/KtnChG.lean) | Übersichtsseite Meldepflichten: Änderungsanzeige in der Kärntner Chancengleichheit (§ 29 Abs 1) | `ktn_chg_aenderung_melden` |
+| [`Meldepflichten/KtnDRG.lean`](AustrianLawLean/Meldepflichten/KtnDRG.lean) | Übersichtsseite Meldepflichten: Kärntner Landesbeamte, Krankheit im Urlaub (§ 76 K-DRG) | `ktn_drg_krank_im_urlaub_melden` |
 | [`Meldepflichten/KtnSFG.lean`](AustrianLawLean/Meldepflichten/KtnSFG.lean) | Übersichtsseite Meldepflichten: Organwechsel bei Stiftungen in Kärnten (§ 10 Abs 4) | `ktn_stiftung_organwechsel` |
 | [`Meldepflichten/MusThG.lean`](AustrianLawLean/Meldepflichten/MusThG.lean) | Übersichtsseite Meldepflichten: Musiktherapie (§§ 24, 32 MusThG) | `musth_aenderung_zeile`, `musth_anzeige_zeile` |
 | [`Meldepflichten/NOeBZG.lean`](AustrianLawLean/Meldepflichten/NOeBZG.lean) | Übersichtsseite Meldepflichten: Wanderbienenstand in Niederösterreich melden | `noebzg_wanderstand_melden` |
@@ -4829,7 +4831,7 @@
 | [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `ooe_nicht_erklaert`, `ooe_erklaert` |
 | [`OOePflichtschulorgG/Erhaltungsbeitraege.lean`](AustrianLawLean/OOePflichtschulorgG/Erhaltungsbeitraege.lean) | §§ 51, 52 Oö. POG 1992: Kopfquote, Zahlungsaufforderung, Einspruch, Vorauszahlungen | `vier_vorauszahlungen_ergeben_jahr`, `alle_schueler_alles` |
 | [`OOePflichtschulorgG/Organisation.lean`](AustrianLawLean/OOePflichtschulorgG/Organisation.lean) | §§ 3b, 3c, 25, 27b Oö. POG 1992: Deutschförderung, Berufsschulen, Pflichtschulcluster | `foerderung` |
-| [`OOePflichtschulorgG/Sprengelfremd.lean`](AustrianLawLean/OOePflichtschulorgG/Sprengelfremd.lean) | § 47 Oö. POG 1992: sprengelfremder Schulbesuch, Antragsfrist, Versagungsgründe, Entscheidungsfrist | `vorteile_ueberwiegen_kein_ermessen` |
+| [`OOePflichtschulorgG/Sprengelfremd.lean`](AustrianLawLean/OOePflichtschulorgG/Sprengelfremd.lean) | § 47 Oö. POG 1992: sprengelfremder Schulbesuch, Antragsfrist, Versagungsgründe, Entscheidungsfrist | `ooe_bewilligung_ausnahmen`, `vorteile_ueberwiegen_kein_ermessen` |
 | [`OOePflichtschulorgG/Tagesbetreuung.lean`](AustrianLawLean/OOePflichtschulorgG/Tagesbetreuung.lean) | §§ 3a Abs 4 bis 6, 37 Abs 1 und 3 Oö. Pflichtschulorganisationsgesetz 1992 (ganztägige Schulform) | `pflichtBeginn`, `abs5Befugt`, `einstellenPflicht`, `antragPflicht`, `bewilligungZuErteilen` |
 | [`OoePolStG/Strafrahmen.lean`](AustrianLawLean/OoePolStG/Strafrahmen.lean) | § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501` |
 | [`OoePolStG/Tatbestaende.lean`](AustrianLawLean/OoePolStG/Tatbestaende.lean) | §§ 1, 1a, 2 Abs 2, 3 Oö. PolStG: Anstand, Bettelei, Organisieren, Wegweisung, Lärm | `organisieren_hoeher`, `laerm_braucht_alle_drei` |

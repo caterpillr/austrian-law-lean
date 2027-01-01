@@ -46,6 +46,14 @@ Unter den gelesenen Rechtssätzen zum Gesetz (Stand 30. Dezember 2026) keiner zu
   (§ 1 Abs 2).
 -/
 
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert 20000173/p53/abs1: Grundsatz der Widmung für Schulzwecke; Folge: die Ausnahmen der Abs 2 bis 6 sind gerechnet.
+@nicht-modelliert 20000173/p53/abs3: Verordnung der Bildungsdirektion; nur ob eine Nutzung erfasst ist, ist Eingabe.
+@nicht-modelliert 20000173/p53/abs4: Beiträge für die Benützung ohne Höhe; Folge: keine Zahl.
+@nicht-modelliert 20000173/p53/abs6/satz2: Novellenvermerk des RIS, kein Normtext.
+-/
+
 -- Modultabelle: § 53 StPEG 2004: Mitverwendung von Schulräumen und Ersatzunterbringung | `privatschule_nie`
 
 namespace AustrianLawLean.StmkPflSchErhG.Schulliegenschaften
@@ -84,7 +92,8 @@ inductive Ergebnis where
   | offen
 deriving DecidableEq, Repr
 
-/-- Abs 2: Währt die Mitverwendung längstens drei Monate? -/
+/-- Abs 2: Währt die Mitverwendung längstens drei Monate?
+    @key 20000173/p53/abs2/satz1 -/
 def hoechstensDreiMonate (erster letzter : Datum) : Wertung :=
   let g := Datum.plusMonate erster 3
   if Datum.lt letzter g then .ja else if Datum.lt g letzter then .nein else .offen
@@ -92,7 +101,11 @@ def hoechstensDreiMonate (erster letzter : Datum) : Wertung :=
 /-- Abs 2 und 3: Ist die Mitverwendung zulässig? Bis drei Monate entscheidet der Schulerhalter im Einvernehmen mit der
     Schulleitung, wenn die Schulzwecke nicht beeinträchtigt sind; eine Bewilligung ersetzt das nicht. Länger braucht es die
     Bewilligung der Bildungsdirektion; ob dann auch Einvernehmen und Unschädlichkeit nötig sind, sagt der Text nicht (`offen`,
-    wenn eines davon fehlt). -/
+    wenn eines davon fehlt).
+    @key 20000173/p53/abs2/satz1
+    @key 20000173/p53/abs2/satz2
+    @key 20000173/p53/abs2/satz3
+    @key 20000173/p53/abs2/satz4 -/
 def mitverwendung (stichtag : Datum) (m : Mitverwendung) : Option Ergebnis :=
   if Datum.lt stichtag giltAb ∨ Datum.lt m.letzter m.erster then none
   else some <|
@@ -112,13 +125,29 @@ def mitverwendung (stichtag : Datum) (m : Mitverwendung) : Option Ergebnis :=
       | .offen =>
         if m.bewilligungBildungsdirektion && decide (kurzErfuellt = .ja) then .zulaessig else .offen
 
-/-- Abs 2 und 5: Kommt eine Aufhebung der Widmung (mit Bewilligung der Bildungsdirektion) in Betracht? Zum Betrieb einer
-    überwiegend nach dem Lehrplan einer allgemein bildenden Pflichtschule geführten Privatschule ist sie unzulässig. Von Amts wegen darf die Bildungsdirektion
-    nur anordnen, wenn die Räume nicht mehr geeignet sind (`entbehrlich := .nein`). -/
-def widmungAufhebbar (fuerPflichtschulPrivatschule : Bool) (entbehrlich nichtGeeignet : Wertung) : Wertung :=
-  if fuerPflichtschulPrivatschule then .nein else entbehrlich.oder nichtGeeignet
+/-- Wer die Widmung aufhebt. -/
+inductive Aufhebung where
+  /-- Der gesetzliche Schulerhalter, mit Bewilligung der Bildungsdirektion (Abs 5 Satz 1). -/
+  | erhalter (bewilligung : Bool)
+  /-- Die Bildungsdirektion von Amts wegen (Abs 5 Satz 2). -/
+  | vonAmtsWegen
+deriving DecidableEq, Repr
 
-/-- Abs 6: Ist die Auslagerung des Unterrichts zulässig? `tage` zählt ab dem ersten Tag; `geeignet` betrifft die anderen Gebäude. -/
+/-- Abs 2 und 5: Kann die Widmung für Schulzwecke aufgehoben werden? Zum Betrieb einer überwiegend nach dem Lehrplan einer
+    allgemein bildenden Pflichtschule geführten Privatschule nie. Der Schulerhalter braucht die Bewilligung der
+    Bildungsdirektion und die Räume müssen entbehrlich oder nicht mehr geeignet sein; von Amts wegen kommt nur die fehlende
+    Eignung in Betracht. `ja` heißt, dass aufgehoben werden kann, nicht dass es muss.
+    @key 20000173/p53/abs2/satz4
+    @key 20000173/p53/abs5 -/
+def widmungAufhebbar (fuerPflichtschulPrivatschule : Bool) (weg : Aufhebung) (entbehrlich nichtGeeignet : Wertung) : Wertung :=
+  if fuerPflichtschulPrivatschule then .nein
+  else match weg with
+    | .erhalter true => entbehrlich.oder nichtGeeignet
+    | .erhalter false => .nein
+    | .vonAmtsWegen => nichtGeeignet
+
+/-- Abs 6: Ist die Auslagerung des Unterrichts zulässig? `tage` zählt ab dem ersten Tag; `geeignet` betrifft die anderen Gebäude.
+    @key 20000173/p53/abs6/satz1 -/
 def auslagerung (stichtag : Datum) (tage : Nat) (unbenutzbar geeignet keineGefaehrdung zumutbar : Wertung) : Option Wertung :=
   if Datum.lt stichtag giltAb then none
   else some (if 28 < tage then .nein else ((unbenutzbar.und geeignet).und keineGefaehrdung).und zumutbar)
@@ -157,8 +186,11 @@ example : mitverwendung ⟨2027, 1, 1⟩ musterMitverwendung = some .zulaessig �
     mitverwendung ⟨2027, 1, 1⟩ { musterMitverwendung with katastrophe := true } = some .nichtGeregelt ∧
     mitverwendung ⟨2018, 8, 31⟩ musterMitverwendung = none ∧
     mitverwendung ⟨2027, 1, 1⟩ { musterMitverwendung with letzter := ⟨2027, 2, 28⟩ } = none := by decide
-example : widmungAufhebbar false .ja .nein = .ja ∧ widmungAufhebbar false .nein .ja = .ja ∧
-    widmungAufhebbar false .nein .nein = .nein ∧ widmungAufhebbar true .ja .ja = .nein := by decide
+example : widmungAufhebbar false (.erhalter true) .ja .nein = .ja ∧ widmungAufhebbar false (.erhalter true) .nein .ja = .ja ∧
+    widmungAufhebbar false (.erhalter true) .nein .nein = .nein ∧ widmungAufhebbar false (.erhalter false) .ja .ja = .nein ∧
+    widmungAufhebbar false .vonAmtsWegen .ja .nein = .nein ∧ widmungAufhebbar false .vonAmtsWegen .nein .ja = .ja ∧
+    widmungAufhebbar false .vonAmtsWegen .nein .offen = .offen ∧
+    widmungAufhebbar true (.erhalter true) .ja .ja = .nein := by decide
 -- Kurz, ohne Einvernehmen: auch eine Bewilligung hilft nicht. Lang mit Bewilligung ohne Einvernehmen: offen.
 example : mitverwendung ⟨2027, 1, 1⟩ { musterMitverwendung with
       einvernehmenSchulleitung := false, beeintraechtigtNicht := .nein, bewilligungBildungsdirektion := true }

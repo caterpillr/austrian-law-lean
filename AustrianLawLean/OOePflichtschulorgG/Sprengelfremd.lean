@@ -18,6 +18,12 @@ Bildungsdirektion zu beantragenden Bewilligung zulässig“ sein; Abs 2 lässt s
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
+* **Bewilligung nötig (`bewilligungNoetig`).** Abs 1 nennt drei Ausnahmen: öffentliche Berufsschule, gültige Einigung der
+  Gemeinden, Anwendung der Abs 2 und 3. Dazu kommen Abs 8 (Kinder aus anderen Bundesländern und vom Schulbesuch
+  Ausgeschlossene: Abs 1 bis 6 gelten nicht). Wo Abs 2 anzuwenden ist und die Zustimmungen fehlen, entscheidet nach Abs 3 die
+  Bildungsdirektion über Antrag; das zählt als Bewilligung (Abs 4 nennt ‚die Bewilligung nach Abs. 1 bzw. 3‘). Ob eine zwar
+  erteilte, aber nicht bis zwei Monate vor dem Beginn mitgeteilte Zustimmung die Bildungsdirektion zuständig macht, sagt
+  Abs 3 für den Antrag, nicht für die Bewilligungsfreiheit; das Modell folgt Abs 2.
 * **Rückwärtsfrist.** Für den Antrag zählt das Modell nach `Fristfunktion.rueckwaertsBehoerde`: Ist der Tag zwei Monate vor dem
   Beginn ein Samstag, Sonntag oder Feiertag, ist die Antwort zwischen dem vorangehenden Werktag und diesem Tag `offen`; der
   nächste Werktag ist keine Lesart. Beginnt der Schulbesuch am letzten Tag eines Monats, ist auch zwischen gleicher Tageszahl
@@ -55,8 +61,8 @@ die Übergangsbestimmungen früherer Novellen die alte Rechtslage an; vor dem 1.
 
 ## Nicht modelliert
 
-* Abs 2 Satz 2: Abs 4 Z 2 und 3 und Abs 5 Z 1 binden die Schulleitungen bei ihrer Zustimmung; `bewilligungsfrei` nimmt die
-  Zustimmung als Tatsache.
+* Abs 2 Satz 2: Abs 4 Z 2 und 3 und Abs 5 Z 1 binden die Schulleitungen bei ihrer Zustimmung; `bewilligungsfreiNachAbs2` nimmt
+  die Zustimmung als Tatsache.
 * Praxisschulen sind vom Gesetz ausgenommen (§ 1 Abs 2).
 
 * Abs 3b (Informationspflicht des Schulerhalters ohne Zahl), die Anhörung der Bildungsdirektion in Abs 7, das Verfahren.
@@ -64,7 +70,13 @@ die Übergangsbestimmungen früherer Novellen die alte Rechtslage an; vor dem 1.
 * Der Gastschulbeitrag (§ 53 Abs 3 und 5).
 -/
 
--- Modultabelle: § 47 Oö. POG 1992: sprengelfremder Schulbesuch, Antragsfrist, Versagungsgründe, Entscheidungsfrist | `vorteile_ueberwiegen_kein_ermessen`
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert 10000353/p47@LOO40019167/abs3b: Aufnahmeantrag beim Schulerhalter und dessen Information „so rechtzeitig“:
+keine Frist in Zahlen; Folge: die Module sagen nicht, ob der Schulerhalter rechtzeitig informiert hat.
+-/
+
+-- Modultabelle: § 47 Oö. POG 1992: sprengelfremder Schulbesuch, Antragsfrist, Versagungsgründe, Entscheidungsfrist | `ooe_bewilligung_ausnahmen`, `vorteile_ueberwiegen_kein_ermessen`
 
 namespace AustrianLawLean.OOePflichtschulorgG.Sprengelfremd
 
@@ -83,7 +95,8 @@ def monateVor (d : Datum) (n : Nat) : Datum × Datum :=
   (frueh, if d.tag = Datum.tageImMonat d.jahr d.monat then ⟨j, m, Datum.tageImMonat j m⟩ else frueh)
 
 /-- Abs 1 (Antrag) und Abs 3 Satz 1 (Mitteilung der Schulleitung): Liegt der Tag `tag` zwei Monate vor dem Beginn oder früher?
-    Für den Antrag nach Abs 3 selbst nennt der Text keine Frist. -/
+    Für den Antrag nach Abs 3 selbst nennt der Text keine Frist.
+    @key 10000353/p47@LOO40019167/abs3 -/
 def antragRechtzeitig (stichtag beginn tag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAb ∨ beginn.jahr < 2019 ∨ tag.jahr < 2000 then none
   else
@@ -97,17 +110,47 @@ def antragRechtzeitig (stichtag beginn tag : Datum) : Option Wertung :=
       else if GrundverkehrFrist.beruehrt2020 f s then .offen
       else .nein
 
-/-- Die Voraussetzungen des Abs 2 (Besuch ohne Bewilligung). -/
+/-- Abs 7 und 8: Fälle, in denen die Zustimmung des Schulerhalters nötig ist und Abs 1 bis 6 nicht so gelten. -/
+inductive Sonderfall where
+  | berufsschule
+  | anderesBundesland
+  | ausgeschlossen
+  | keiner
+deriving DecidableEq, Repr
+
+/-- Die Voraussetzungen des Abs 2 (Besuch ohne Bewilligung). `gleicheGemeindeOhneUeberschreitung` ist zugleich, ob die
+    Abs 2 und 3 anzuwenden sind. -/
 structure Abs2 where
   gleicheGemeindeOhneUeberschreitung : Bool
   schriftlichesGesuch : Bool
   aufnehmendeLeitungStimmtZu : Bool
   zustaendigeLeitungStimmtZu : Bool
 
-/-- Abs 2: Braucht es keine behördliche Bewilligung? -/
-def bewilligungsfrei (a : Abs2) : Bool :=
+/-- Abs 2: Ist der Besuch nach dieser Regel ohne Bewilligung möglich (Gesuch bei der aufnehmenden Schule, beide
+    Schulleitungen stimmen zu, beide Schulen in derselben Gemeinde, Sprengel nicht darüber hinaus)? `false` sagt nur, dass
+    Abs 2 nicht hilft, nicht dass eine Bewilligung nötig ist (siehe `bewilligungNoetig`).
+    @key 10000353/p47@LOO40019167/abs2 -/
+def bewilligungsfreiNachAbs2 (a : Abs2) : Bool :=
   a.gleicheGemeindeOhneUeberschreitung && a.schriftlichesGesuch && a.aufnehmendeLeitungStimmtZu &&
     a.zustaendigeLeitungStimmtZu
+
+/-- Die Tatsachen zu den Ausnahmen von der Bewilligungspflicht. `einigung` ist das Ergebnis von `einigungGueltig`, wenn
+    eine Einigung versucht wurde, sonst `.nein`. -/
+structure Lage47 where
+  sonderfall : Sonderfall
+  einigung : Wertung
+  abs2 : Abs2
+
+/-- § 47 Abs 1 bis 3 und 8: Braucht es für den sprengelfremden Besuch eine Bewilligung der Bildungsdirektion? Nein bei
+    öffentlichen Berufsschulen, Kindern aus anderen Bundesländern, vom Schulbesuch Ausgeschlossenen, gültiger Einigung oder
+    wenn Abs 2 greift. Ist die Einigung noch nicht beurteilt, `offen`; sonst ja (nach Abs 1 oder nach Abs 3). Das Ergebnis
+    `nein` heißt nicht, dass der Besuch ohne jede Zustimmung möglich ist (Abs 7 und 8, `erhalterZustimmungNoetig`).
+    @key 10000353/p47@LOO40019167/abs1
+    @key 10000353/p47@LOO40019167/abs8 -/
+def bewilligungNoetig (l : Lage47) : Wertung :=
+  if l.sonderfall ≠ .keiner ∨ l.einigung = .ja ∨ bewilligungsfreiNachAbs2 l.abs2 = true then .nein
+  else if l.einigung = .offen then .offen
+  else .ja
 
 /-- Die Tatsachen und Wertungen des Abs 4 und 5. -/
 structure Gruende where
@@ -133,14 +176,16 @@ inductive Entscheidung where
   | offen
 deriving DecidableEq, Repr
 
-/-- Abs 4 Z 1 bis 3. -/
+/-- Abs 4 Z 1 bis 3.
+    @key 10000353/p47@LOO40019167/abs4 -/
 def abs4 (g : Gruende) : Wertung :=
   let z1 := if g.erhalterVerweigert then g.sonderfoerderAusnahme.nicht else .nein
   let z3 := if g.mitSchuljahresbeginn then .nein
     else (g.beruecksichtigungswuerdig.oder g.vorschulstufeNaechstgelegen).nicht
   (z1.oder g.mindestzahlUnterschritten).oder z3
 
-/-- Abs 5 Z 1 und 2. -/
+/-- Abs 5 Z 1 und 2.
+    @key 10000353/p47@LOO40019167/abs5 -/
 def abs5 (g : Gruende) : Wertung := g.klassenteilung.oder g.vorteileUeberwiegen.nicht
 
 /-- Abs 4 und 5: Was folgt für die Bewilligung? Steht Abs 4 fest, geht er vor; steht fest, dass Abs 5 nicht greift,
@@ -154,7 +199,8 @@ def entscheidung (g : Gruende) : Entscheidung :=
   | .nein, .offen => .offen
 
 /-- Abs 6: Der Tag, an dem die Entscheidungsfrist zu laufen beginnt: nicht früher als drei Monate vor dem Schulbesuch.
-    Die frühere der beiden Lesarten von ‚drei Monate vor‘ bei Beginn am Monatsletzten (siehe `entscheidungsfristLaeuft`). -/
+    Die frühere der beiden Lesarten von ‚drei Monate vor‘ bei Beginn am Monatsletzten (siehe `entscheidungsfristLaeuft`).
+    @key 10000353/p47@LOO40019167/abs6 -/
 def entscheidungsfristBeginn (beginn antrag : Datum) : Datum :=
   GrundverkehrFrist.spaeter antrag (monateVor beginn 3).1
 
@@ -168,24 +214,18 @@ def entscheidungsfristLaeuft (stichtag beginn antrag tag : Datum) : Option Wertu
     let spaet := lauf (GrundverkehrFrist.spaeter antrag (monateVor beginn 3).2)
     some (if frueh = spaet then frueh else .offen)
 
-/-- Abs 7 und 8: Fälle, in denen die Zustimmung des Schulerhalters nötig ist und Abs 1 bis 6 nicht so gelten. -/
-inductive Sonderfall where
-  | berufsschule
-  | anderesBundesland
-  | ausgeschlossen
-  | keiner
-deriving DecidableEq, Repr
-
 /-- Abs 7 und 8: Ist die Zustimmung des Erhalters der aufnehmenden Schule eine eigene Voraussetzung nach diesen Absätzen?
     Für vom Schulbesuch Ausgeschlossene sagt der Text das nicht (`none`). Im gewöhnlichen Fall (`keiner`) ebenfalls `none`:
-    Dort ist die Bewilligung nach § 47 Abs 4 Z 1 zu versagen, wenn der Erhalter die Aufnahme verweigert (siehe `abs4`). -/
+    Dort ist die Bewilligung nach § 47 Abs 4 Z 1 zu versagen, wenn der Erhalter die Aufnahme verweigert (siehe `abs4`).
+    @key 10000353/p47@LOO40019167/abs7 -/
 def erhalterZustimmungNoetig : Sonderfall → Option Bool
   | .berufsschule => some true
   | .anderesBundesland => some true
   | .ausgeschlossen => none
   | .keiner => none
 
-/-- Abs 3a: Ist eine Einigung über den sprengelfremden Besuch gültig? -/
+/-- Abs 3a: Ist eine Einigung über den sprengelfremden Besuch gültig?
+    @key 10000353/p47@LOO40019167/abs3a -/
 def einigungGueltig (keinHinderungsgrund : Wertung) (gastbeitragGeregelt leitungenGehoert : Bool) : Wertung :=
   if gastbeitragGeregelt && leitungenGehoert then keinHinderungsgrund else .nein
 
@@ -240,8 +280,25 @@ example : entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 6,
     entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 6, 15⟩ ⟨2027, 8, 16⟩ = some .offen ∧
     entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 6, 15⟩ ⟨2027, 8, 17⟩ = some .nein ∧
     entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = some .nein := by decide +kernel
-example : bewilligungsfrei ⟨true, true, true, true⟩ = true ∧ bewilligungsfrei ⟨true, true, true, false⟩ = false ∧
-    bewilligungsfrei ⟨false, true, true, true⟩ = false := by decide
+example : bewilligungsfreiNachAbs2 ⟨true, true, true, true⟩ = true ∧ bewilligungsfreiNachAbs2 ⟨true, true, true, false⟩ = false ∧
+    bewilligungsfreiNachAbs2 ⟨false, true, true, true⟩ = false ∧ bewilligungsfreiNachAbs2 ⟨true, false, true, true⟩ = false ∧
+    bewilligungsfreiNachAbs2 ⟨true, true, false, true⟩ = false := by decide
+
+/-- Eine Lage ohne jede Ausnahme: Wohnort und Schule in verschiedenen Gemeinden, keine Einigung, keine Berufsschule. -/
+def muster47 : Lage47 := { sonderfall := .keiner, einigung := .nein, abs2 := ⟨false, false, false, false⟩ }
+
+/-- Ohne Ausnahme braucht es die Bewilligung; jede der Ausnahmen des Abs 1 und 8 lässt sie entfallen, eine noch nicht
+    beurteilte Einigung macht es offen. -/
+theorem ooe_bewilligung_ausnahmen :
+    bewilligungNoetig muster47 = .ja
+    ∧ bewilligungNoetig { muster47 with sonderfall := .berufsschule } = .nein
+    ∧ bewilligungNoetig { muster47 with sonderfall := .anderesBundesland } = .nein
+    ∧ bewilligungNoetig { muster47 with sonderfall := .ausgeschlossen } = .nein
+    ∧ bewilligungNoetig { muster47 with einigung := einigungGueltig .ja true true } = .nein
+    ∧ bewilligungNoetig { muster47 with einigung := einigungGueltig .ja false true } = .ja
+    ∧ bewilligungNoetig { muster47 with einigung := einigungGueltig .offen true true } = .offen
+    ∧ bewilligungNoetig { muster47 with abs2 := ⟨true, true, true, true⟩ } = .nein
+    ∧ bewilligungNoetig { muster47 with abs2 := ⟨true, true, true, false⟩ } = .ja := by decide
 example : erhalterZustimmungNoetig .berufsschule = some true ∧ erhalterZustimmungNoetig .keiner = none ∧
     erhalterZustimmungNoetig .ausgeschlossen = none := by decide
 example : einigungGueltig .ja true true = .ja ∧ einigungGueltig .ja false true = .nein ∧

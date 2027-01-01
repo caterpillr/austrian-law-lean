@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Kärntner Dienstrechtsgesetz 1994: Karenzurlaub, Hospiz, Frühkarenz, Pflegefreistellung, Sabbatical (§§ 79 bis 82)
 
-Gesetzesnummer 20000360, Fassung: RIS, geltende Fassung am 31. Dezember 2026. § 79 (LKT40018559, ab 1. Jänner 2024), § 79a
+Gesetzesnummer 20000360, Fassung: RIS, geltende Fassung am 1. Jänner 2027. § 79 (LKT40018559, ab 1. Jänner 2024), § 79a
 (LKT40013464), § 79b (LKT40013465), § 79c (LKT40020606, ab 1. Dezember 2025), § 80 (LKT40020607, ab 1. Dezember 2025),
 § 82 (LKT40018560, ab 1. Jänner 2024). Gelesen wurden die früheren Fassungen LKT40014609 und LKT40013463 (§ 79),
 LKT40015358 und LKT40013466 (§ 79c), LKT40017415 und LKT40013468 (§ 80). Zu § 82 führt das RIS eine frühere Fassung
@@ -24,7 +24,9 @@ für § 79 Abs 1c den 1. Dezember 2023, weshalb Urlaube mit früherem Beginn, de
 Wochen, bis 30. November 2025 nur nach Abs 1 höchstens 31 Tage und nach Abs 2 und 3 vier Wochen, seit 1. Dezember 2025
 überall 31 Tage; Abs 2a (Beamtinnen mit Partnerin) gibt es seit dann. Ob Abs 1 vorher schon die Partnerin der Mutter
 erfasste (§ 1a: personenbezogene Ausdrücke meinen alle Geschlechter), ist offen. Bei der Pflegefreistellung brauchte man bis
-27. Dezember 2022 für einen nahen Angehörigen den gemeinsamen Haushalt. § 82 ist nur in der Fassung ab 2024 modelliert.
+27. Dezember 2022 für einen nahen Angehörigen den gemeinsamen Haushalt. § 82 ist nur in der Fassung ab 2024 modelliert. Die
+Übergangsregel zum Sabbatical für die Gruppe nach § 15b (Anlage 11 Abs 5, LGBl mit Inkrafttreten am 1. Jänner 2026) ist ab
+2026 gerechnet; frühere Fassungen dieser Regel sind nicht gelesen.
 
 ## Quellen
 
@@ -111,6 +113,8 @@ nicht geprüft.
 @nicht-modelliert 20000360/p79a/abs6: Vorzeitige Beendigung ist Ermessen.
 @nicht-modelliert 20000360/p79a/abs7: Anrechnung für zeitabhängige Rechte nach den dort genannten Paragraphen.
 @nicht-modelliert 20000360/p79a/abs8: Ende der Berücksichtigung als ruhegenussfähige Dienstzeit.
+@nicht-modelliert 20000360/p79b/abs1/s1/satz4: Für die Herabsetzung der Wochendienstzeit gelten die §§ 53, 54 und 55 Abs 1
+(Verfahren und Folgen der Herabsetzung); diese sind nicht gelesen. `hospizGesamt` sagt daher nur, ob die Dauer passt.
 @nicht-modelliert 20000360/p79b/abs2: Glaubhaftmachung.
 @nicht-modelliert 20000360/p79b/abs3: Entscheidungsfrist in Arbeitstagen, ohne Kalender des Landes.
 @nicht-modelliert 20000360/p79b/abs5: Bezüge nach § 147.
@@ -129,12 +133,12 @@ nicht Eingabe.
 @nicht-modelliert 20000360/p82/abs1/z1: Wichtige dienstliche Interessen sind eine Wertung der Behörde.
 @nicht-modelliert 20000360/p82/abs2/satz2-5: Inhalt des Antrags, Vereinbarung und Vertretung; ohne Rechenwert.
 @nicht-modelliert 20000360/p82/abs3/satz2-3: Ungeteilter Verbrauch und keine Heranziehung zum Dienst.
-@nicht-modelliert 20000360/p82/abs4: Dienst im gewöhnlichen Beschäftigungsausmaß. Nicht modelliert ist auch die Übergangsregel
-für vor dem 31. März 1966 Geborene, die nach § 15b ausscheiden.
+@nicht-modelliert 20000360/p82/abs4: Dienst im gewöhnlichen Beschäftigungsausmaß während der Dienstleistungszeit; ohne
+Rechenwert.
 @nicht-modelliert 20000360/p82/abs5: Widerruf ist Ermessen.
 -/
 
--- Modultabelle: §§ 79, 79a, 79b, 79c, 80, 82 K-DRG (Karenz- und Freistellungsrechte der Kärntner Landesbeamten) | `hospiz_gesamt`, `fruehkarenz_seit_2025`, `sabbatical_fruehestens`
+-- Modultabelle: §§ 79, 79a, 79b, 79c, 80, 82 K-DRG (Karenz- und Freistellungsrechte der Kärntner Landesbeamten) | `hospiz_gesamt`, `fruehkarenz_seit_2025`, `ktn_sabbatical_fruehestens`
 
 namespace AustrianLawLean.KtnDRG.Freistellungen
 
@@ -181,12 +185,13 @@ def frueher (a b : Datum) : Datum := if Datum.le a b then a else b
     Schulpflicht, nach Elternschutzrecht oder kraft Gesetzes (Abs 1d). `zehnJahre`: Tag, an dem mit den früheren
     Karenzurlauben zehn Jahre erreicht sind. `oeffentlicheArbeit`: bezahlte Tätigkeit bei einem anderen Dienstgeber im
     öffentlichen Interesse (Abs 1c letzter Satz, ab 2024). `pflegeBehindertesKind`: Urlaub nach § 79a Abs 1 Z 1, für den
-    die zehn Jahre nicht gelten (§ 79a Abs 2); dann nennt das Ergebnis nur die Grenze aus dem Alter des Beamten, nicht das
-    Ende mit dem 40. Geburtstag des Kindes (`anspruchKind`). `beginn`: Beginn des Urlaubs.
+    die zehn Jahre nicht gelten (§ 79a Abs 2); dann gilt die frühere der Grenzen aus dem 64. Lebensjahr des Beamten und dem
+    40. Geburtstag des Kindes (§ 79a Abs 1 Z 1, `geburtKind`; am Geburtstag selbst endet das 40. Lebensjahr spätestens).
+    Ohne bekannten Geburtstag des Kindes (`none`) ist das Ende offen. `beginn`: Beginn des Urlaubs.
     @key 20000360/p79/abs1c
     @key 20000360/p79/abs1d
     @key 20000360/p79a/abs2/satz1 -/
-def karenzEnde (beginn geburt zehnJahre : Datum) (ausgenommen pflegeBehindertesKind : Bool)
+def karenzEnde (beginn geburt zehnJahre : Datum) (ausgenommen pflegeBehindertesKind : Bool) (geburtKind : Option Datum)
     (oeffentlicheArbeit : Wertung) : Hoechstende :=
   if beginn.jahr < 2020 then .offen
   else if ausgenommen then .keineHoechstdauer
@@ -194,7 +199,10 @@ def karenzEnde (beginn geburt zehnJahre : Datum) (ausgenommen pflegeBehindertesK
   else
     let alter : Datum := ⟨geburt.jahr + 64, 12, 31⟩
     let beide := Hoechstende.spaetestens (frueher (monatsende zehnJahre) alter)
-    if pflegeBehindertesKind then .spaetestens alter
+    if pflegeBehindertesKind then
+      match geburtKind with
+      | none => .offen
+      | some k => .spaetestens (frueher (Datum.geburtstag k 40) alter)
     else if beginn.jahr < 2024 then
       if oeffentlicheArbeit = .nein ∨ Datum.lt (monatsende zehnJahre) ⟨2023, 12, 1⟩ ∨
           Datum.le alter (monatsende zehnJahre) then beide
@@ -235,40 +243,43 @@ def gaenzlichBeansprucht (stufe : Schulstufe) (staendigeHilfe vomSchulbesuchBefr
   | .waehrendSchulpflicht => vomSchulbesuchBefreit || staendigeHilfe
   | .nachSchulpflicht => dauerndBettlaegerig || staendigeHilfe
 
-/-- Anspruch auf Karenzurlaub zur Pflege eines behinderten Kindes (§ 79a Abs 1 Z 1): gemeinsamer Haushalt, erhöhte
-    Familienbeihilfe, gänzliche Beanspruchung, bis zum 40. Geburtstag. Der Haushalt besteht bei Heilbehandlung weiter.
+/-- Anspruch auf Karenzurlaub zur Pflege eines behinderten Kindes (§ 79a Abs 1 Z 1): Der Beamte widmet sich der Pflege
+    (`widmetSichDerPflege`), gemeinsamer Haushalt, erhöhte Familienbeihilfe, gänzliche Beanspruchung, bis zum 40.
+    Geburtstag. Den Antrag setzt die Funktion voraus. Der Haushalt besteht bei Heilbehandlung weiter.
     Am 40. Geburtstag offen. Vor 2020 offen.
     @key 20000360/p79a/abs1/satz1
     @key 20000360/p79a/abs1/z1
     @key 20000360/p79a/abs1/s1 -/
-def anspruchKind (haushalt erhoehteBeihilfe beansprucht : Bool) (geburt tag : Datum) : Wertung :=
+def anspruchKind (widmetSichDerPflege haushalt erhoehteBeihilfe beansprucht : Bool) (geburt tag : Datum) : Wertung :=
   if tag.jahr < 2020 then .offen
-  else if !(haushalt && erhoehteBeihilfe && beansprucht) then .nein
+  else if !(widmetSichDerPflege && haushalt && erhoehteBeihilfe && beansprucht) then .nein
   else if Datum.lt tag (Datum.geburtstag geburt 40) then .ja
   else if tag = Datum.geburtstag geburt 40 then .offen
   else .nein
 
-/-- Anspruch bei Pflege eines Angehörigen (§ 79a Abs 1 Z 2 und 3). Die Person muss in § 79b Abs 1 genannt sein
+/-- Anspruch bei Pflege eines Angehörigen (§ 79a Abs 1 Z 2 und 3). Der Beamte muss sich der Pflege widmen
+    (`widmetSichDerPflege`); den Antrag setzt die Funktion voraus. Die Person muss in § 79b Abs 1 genannt sein
     (`angehoeriger`). Z 2: Pflegegeld ab Stufe 3 und Pflege unter gänzlicher Beanspruchung in häuslicher Umgebung
     (`ganzZuhause`). Z 3: demenziell erkrankt oder minderjährig mit Pflegegeld ab Stufe 1.
     @key 20000360/p79a/abs1/z2
     @key 20000360/p79a/abs1/z3 -/
 def anspruchAngehoerige (stichtag : Datum) (pflegestufe : Nat)
-    (dementOderMinderjaehrig angehoeriger ganzZuhause : Bool) : Option Bool :=
+    (widmetSichDerPflege dementOderMinderjaehrig angehoeriger ganzZuhause : Bool) : Option Bool :=
   ab stichtag erfasst
-    (angehoeriger && ((decide (3 ≤ pflegestufe) && ganzZuhause) ||
+    (widmetSichDerPflege && angehoeriger && ((decide (3 ≤ pflegestufe) && ganzZuhause) ||
       (dementOderMinderjaehrig && decide (1 ≤ pflegestufe))))
 
-/-- Dauer der Pflegekarenz nach Abs 1 Z 2 und 3: mindestens ein, höchstens drei Monate (§ 79a Abs 2).
+/-- Hält die Dauer der Pflegekarenz nach Abs 1 Z 2 und 3 die Grenzen ein: mindestens ein, höchstens drei Monate
+    (§ 79a Abs 2)? Über den Anspruch sagt das nichts (`anspruchAngehoerige`).
     @key 20000360/p79a/abs2/satz1
     @key 20000360/p79a/abs2/satz2 -/
 def pflegekarenzDauer (stichtag : Datum) (monate tage : Nat) : Option Bool :=
   ab stichtag erfasst (decide (1 ≤ monate) && bisMonate monate tage 3)
 
-/-- Ist eine weitere Pflegekarenz für denselben Angehörigen zulässig (§ 79a Abs 2 letzter Satz)? Einmal grundsätzlich, ein
-    zweites Mal nur nach Erhöhung um mindestens eine Pflegegeldstufe.
+/-- Steht die Einmaligkeit einer Pflegekarenz für denselben Angehörigen nicht entgegen (§ 79a Abs 2 letzter Satz)? Einmal
+    grundsätzlich, ein zweites Mal nur nach Erhöhung um mindestens eine Pflegegeldstufe. Über den Anspruch sagt das nichts.
     @key 20000360/p79a/abs2/satz3 -/
-def pflegekarenzZulaessig (stichtag : Datum) (bisherige : Nat) (erhoehungSeitherUmStufe : Bool) : Option Bool :=
+def pflegekarenzNichtVerbraucht (stichtag : Datum) (bisherige : Nat) (erhoehungSeitherUmStufe : Bool) : Option Bool :=
   ab stichtag erfasst (bisherige == 0 || (bisherige == 1 && erhoehungSeitherUmStufe))
 
 /-- Ist eine Handlung am `tag` spätestens bis `letzter` noch rechtzeitig? Nach dem letzten Tag, aber bis zum nächsten
@@ -314,7 +325,7 @@ def gesamtHoechst : Anlass → Nat
   | .sterbebegleitung => 6
   | .schwerkrankesKind => 9
 
-/-- Ist die erste Gewährung so lange zulässig?
+/-- Passt die Dauer der ersten Gewährung? Nur die Dauer, nicht die übrigen Voraussetzungen.
     @key 20000360/p79b/abs1/satz1
     @key 20000360/p79b/abs1/z1
     @key 20000360/p79b/abs1/z2
@@ -324,12 +335,17 @@ def gesamtHoechst : Anlass → Nat
 def hospizErst (stichtag : Datum) (a : Anlass) (monate tage : Nat) : Option Bool :=
   ab stichtag erfasst (bisMonate monate tage (erstHoechst a))
 
-/-- Ist die Gesamtdauer mit Verlängerung zulässig?
+/-- Passt die Gesamtdauer mit Verlängerung? Nur die Dauer, nicht die übrigen Voraussetzungen.
     @key 20000360/p79b/abs1/s1/satz5
-    @key 20000360/p79b/abs1/s1/satz3-4
     @key 20000360/p79b/abs4/satz1 -/
 def hospizGesamt (stichtag : Datum) (a : Anlass) (monate tage : Nat) : Option Bool :=
   ab stichtag erfasst (bisMonate monate tage (gesamtHoechst a))
+
+/-- Dienstplanerleichterungen dürfen den Dienstbetrieb nicht erheblich beeinträchtigen (§ 79b Abs 1 Schlussteil Satz 3).
+    Gibt `ja`, wenn keine erhebliche Beeinträchtigung vorliegt, `nein`, wenn sie vorliegt; ist das noch nicht beurteilt,
+    `offen`.
+    @key 20000360/p79b/abs1/s1/satz3 -/
+def ktnHospizErleichterungZulaessig (erheblicheBeeintraechtigung : Wertung) : Wertung := Wertung.nicht erheblicheBeeintraechtigung
 
 /-- Nach voller Ausschöpfung: eine weitere Verlängerung für ein schwersterkranktes Kind (§ 79b Abs 4 letzter Satz): höchstens
     zweimal, je höchstens neun Monate, und nur anlässlich einer weiteren medizinisch notwendigen Therapie.
@@ -445,9 +461,18 @@ def begleitungAlter (geburt tag : Datum) : Wertung :=
   else if tag = Datum.geburtstag geburt 12 then .offen
   else .nein
 
-/-- Restanspruch der ersten Woche in Stunden (§ 80 Abs 2): eine Wochendienstzeit je Kalenderjahr. Bei Teilzeit ist
-    `wochenstunden` die verminderte Zeit.
-    @key 20000360/p80/abs2 -/
+/-- Darf die Pflegefreistellung in dieser Dauer in Minuten genommen werden (§ 80 Abs 2 Satz 1 und 2)? Volle Stunden sind
+    stundenweise möglich. Bei Schicht-, Wechsel- oder unregelmäßigem Dienst gehen nur volle Stunden; sonst ist ein
+    Bruchteil einer Stunde offen, weil ein ganzer Diensttag (‚tageweise‘) auch einen Bruchteil enthalten kann.
+    @key 20000360/p80/abs2/satz1
+    @key 20000360/p80/abs2/satz2 -/
+def ktnPflegefreiDauerZulaessig (schichtdienst : Bool) (minuten : Nat) : Wertung :=
+  if minuten % 60 = 0 then .ja else if schichtdienst then .nein else .offen
+
+/-- Restanspruch der ersten Woche in Stunden (§ 80 Abs 2 Satz 3 und 4): eine Wochendienstzeit je Kalenderjahr. Bei Teilzeit
+    ist `wochenstunden` die verminderte Zeit.
+    @key 20000360/p80/abs2/satz3
+    @key 20000360/p80/abs2/satz4 -/
 def restStunden (stichtag : Datum) (wochenstunden verbraucht : Nat) : Option Nat :=
   ab stichtag erfasst (wochenstunden - verbraucht)
 
@@ -463,29 +488,38 @@ def alterZweiteWoche (geburt tag : Datum) : Wertung :=
   else if Datum.lt tag (Datum.geburtstag geburt 13) then .offen
   else .nein
 
-/-- Anspruch auf eine zweite Woche Pflegefreistellung (§ 80 Abs 2a und 6): erste Woche verbraucht, erneut wegen der Pflege eines
-    erkrankten Kindes verhindert, Kind im gemeinsamen Haushalt oder eigenes, Wahl- oder Pflegekind, Alter wie oben.
+/-- Anspruch auf eine zweite Woche Pflegefreistellung (§ 80 Abs 2a und 6): erste Woche verbraucht, wegen der notwendigen
+    Pflege (`notwendigePflege`) eines erkrankten Kindes (`erkranktesKind`, auch Wahl-, Pflege- oder Stiefkind oder Kind des
+    Partners) neuerlich an der Dienstleistung verhindert (`neuerlichVerhindert`), Kind im gemeinsamen Haushalt oder eigenes,
+    Wahl- oder Pflegekind, Alter wie oben.
     @key 20000360/p80/abs2a -/
-def zweiteWoche (tag geburt : Datum) (ersteVerbraucht kind haushalt eigenesWahlPflegekind : Bool) : Wertung :=
+def zweiteWoche (tag geburt : Datum)
+    (ersteVerbraucht erkranktesKind notwendigePflege neuerlichVerhindert haushalt eigenesWahlPflegekind : Bool) : Wertung :=
   if tag.jahr < 2020 then .offen
-  else if !(ersteVerbraucht && kind && (haushalt || eigenesWahlPflegekind)) then .nein
+  else if !(ersteVerbraucht && erkranktesKind && notwendigePflege && neuerlichVerhindert &&
+      (haushalt || eigenesWahlPflegekind)) then .nein
   else alterZweiteWoche geburt tag
 
 /-! ## Sabbatical (§ 82)
 
 `ruhestandsUebergang`: Beamte, die durch Erklärung nach § 15b ausscheiden und vor dem 31. März 1966 geboren sind, haben nach
-der Übergangsbestimmung eine Rahmenzeit von einem Jahr und sechs Monate frei, angetreten nach sechs Monaten. Für Dauer,
-Rahmenzeit und Beginn der Freistellung gibt es für sie hier keine Antwort (`none`). Sind sie vor dem 1. September 1965
-geboren, genügt der Antrag einen Monat vor der Rahmenzeit (`einMonatUebergang` in `sabbaticalAntrag`). -/
+der Übergangsbestimmung (Anlage 11 Abs 5) eine Rahmenzeit von einem Jahr und sechs Monate frei, angetreten nach einer
+sechsmonatigen Dienstleistungszeit. Die Regel rechnet das Modul ab 2026 (Inkrafttreten der Novelle). Sind sie vor dem
+1. September 1965 geboren, genügt der Antrag einen Monat vor der Rahmenzeit (`einMonatUebergang` in `sabbaticalAntrag`). -/
 
-/-- Dauer der Freistellung: sechs bis zwölf Monate (§ 82 Abs 1).
+/-- Beginn der Übergangsregel nach Anlage 11 Abs 5. -/
+def uebergangFassung : Datum := ⟨2026, 1, 1⟩
+
+/-- Dauer der Freistellung: sechs bis zwölf Monate (§ 82 Abs 1), in der Übergangsgruppe genau sechs.
     @key 20000360/p82/abs1/satz1 -/
 def sabbaticalDauer (stichtag : Datum) (ruhestandsUebergang : Bool) (monate tage : Nat) : Option Bool :=
-  if ruhestandsUebergang then none else ab stichtag sabbaticalFassung (decide (6 ≤ monate) && bisMonate monate tage 12)
+  if ruhestandsUebergang then ab stichtag uebergangFassung (decide (monate = 6 ∧ tage = 0))
+  else ab stichtag sabbaticalFassung (decide (6 ≤ monate) && bisMonate monate tage 12)
 
-/-- Rahmenzeit: zwei bis fünf volle Jahre (§ 82 Abs 1). -/
+/-- Rahmenzeit: zwei bis fünf volle Jahre (§ 82 Abs 1), in der Übergangsgruppe ein Jahr. -/
 def rahmenzeit (stichtag : Datum) (ruhestandsUebergang : Bool) (jahre : Nat) : Option Bool :=
-  if ruhestandsUebergang then none else ab stichtag sabbaticalFassung (decide (2 ≤ jahre ∧ jahre ≤ 5))
+  if ruhestandsUebergang then ab stichtag uebergangFassung (decide (jahre = 1))
+  else ab stichtag sabbaticalFassung (decide (2 ≤ jahre ∧ jahre ≤ 5))
 
 /-- Drei Jahre ununterbrochen im Dienstverhältnis (§ 82 Abs 1 Z 2)? Sind sie beim Antrag voll, ja; erst beim Beginn der
     Rahmenzeit voll, offen (der Text nennt den Zeitpunkt nicht). Vor 2024 offen.
@@ -501,16 +535,21 @@ def dienstzeitErfuellt (eintritt antrag beginn : Datum) : Wertung :=
     (Übergangsbestimmung zu § 82, Anlage 11).
     @key 20000360/p82/abs2/satz1 -/
 def sabbaticalAntrag (antrag beginn : Datum) (einMonatUebergang : Bool) : Wertung :=
-  if Datum.lt antrag sabbaticalFassung then .offen else monateVorher antrag beginn (if einMonatUebergang then 1 else 3)
+  if Datum.lt antrag (if einMonatUebergang then uebergangFassung else sabbaticalFassung) then .offen
+  else monateVorher antrag beginn (if einMonatUebergang then 1 else 3)
 
 /-- Wartezeit vor der Freistellung in Jahren Dienstleistung (§ 82 Abs 3): ein Jahr bei zwei oder drei, zwei bei vier oder
     fünf Jahren Rahmenzeit. Nur für zulässige Rahmenzeiten (zwei bis fünf Jahre) und nicht für die Übergangsgruppe.
     @key 20000360/p82/abs3/satz1 -/
 def wartejahre (jahre : Nat) : Nat := if jahre ≤ 3 then 1 else 2
 
-/-- Frühester Beginn der Freistellung; `none` für die Übergangsgruppe und für eine unzulässige Rahmenzeit. -/
+/-- Frühester Beginn der Freistellung: nach den Wartejahren, in der Übergangsgruppe nach sechs Monaten; `none` bei
+    unzulässiger Rahmenzeit und vor der modellierten Fassung. -/
 def freistellungAb (rahmenBeginn : Datum) (ruhestandsUebergang : Bool) (jahre : Nat) : Option Datum :=
-  if ruhestandsUebergang || jahre < 2 || 5 < jahre then none else ab rahmenBeginn sabbaticalFassung (Datum.plusJahre rahmenBeginn (wartejahre jahre))
+  if ruhestandsUebergang then
+    if jahre ≠ 1 then none else ab rahmenBeginn uebergangFassung (Datum.plusMonate rahmenBeginn 6)
+  else if jahre < 2 || 5 < jahre then none
+  else ab rahmenBeginn sabbaticalFassung (Datum.plusJahre rahmenBeginn (wartejahre jahre))
 
 /-- Die Gründe, aus denen ein Sabbatical endet (§ 82 Abs 6). -/
 inductive EndeGrund where
@@ -549,11 +588,12 @@ theorem fruehkarenz_seit_2025 (f : Frueh) (d : Datum) (hj : 2020 ≤ d.jahr) (h 
   unfold fruehHoechstTage
   rw [ite_eq_right (by omega), ite_eq_left h]
 
-/-- Wo es eine Antwort gibt, ist die Rahmenzeit zwei bis fünf Jahre lang und die Freistellung beginnt frühestens nach den
-    Wartejahren, also ein oder zwei Jahre nach Beginn der Rahmenzeit. -/
-theorem sabbatical_fruehestens (rb d : Datum) (u : Bool) (jahre : Nat) (h : freistellungAb rb u jahre = some d) :
+/-- Wo es außerhalb der Übergangsgruppe eine Antwort gibt, beginnt die Freistellung frühestens nach den Wartejahren,
+    also ein oder zwei Jahre nach Beginn der Rahmenzeit. -/
+theorem ktn_sabbatical_fruehestens (rb d : Datum) (jahre : Nat) (h : freistellungAb rb false jahre = some d) :
     d = Datum.plusJahre rb (wartejahre jahre) ∧ 1 ≤ wartejahre jahre ∧ wartejahre jahre ≤ 2 := by
   unfold freistellungAb at h
+  simp only [Bool.false_eq_true, ite_false] at h
   split at h
   · cases h
   · unfold ab at h
@@ -563,7 +603,7 @@ theorem sabbatical_fruehestens (rb d : Datum) (u : Bool) (jahre : Nat) (h : frei
       unfold wartejahre; split <;> omega
 
 example : (⟨2029, 1, 1⟩ : Datum) = Datum.plusJahre ⟨2027, 1, 1⟩ (wartejahre 4) ∧ 1 ≤ wartejahre 4 ∧ wartejahre 4 ≤ 2 :=
-  sabbatical_fruehestens ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ false 4 (by decide)
+  ktn_sabbatical_fruehestens ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ 4 (by decide)
 example : freistellungAb ⟨2027, 1, 1⟩ false 1 = none ∧ freistellungAb ⟨2027, 1, 1⟩ false 6 = none := by decide
 example : sabbaticalAntrag ⟨2027, 5, 3⟩ ⟨2027, 7, 1⟩ true = .ja := by decide +kernel
 example : hospizGesamt ⟨2027, 1, 5⟩ .sterbebegleitung 3 0 = some true := hospiz_gesamt _ _ _ _ (by decide)
@@ -574,18 +614,20 @@ example : karenzurlaubNichtAusgeschlossen ⟨2027, 1, 5⟩ true .nein .nein = so
 example : karenzurlaubNichtAusgeschlossen ⟨2027, 1, 5⟩ true .ja .offen = some .offen := by decide
 example : karenzurlaubNichtAusgeschlossen ⟨2027, 1, 5⟩ false .ja .ja = some .nein := by decide
 
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false .nein = .spaetestens ⟨2036, 2, 29⟩ := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2045, 2, 10⟩ false false .nein = .spaetestens ⟨2039, 12, 31⟩ := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false .ja = .spaetestens ⟨2039, 12, 31⟩ := by decide
-example : karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false .ja = .offen := by decide
-example : karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false .nein = .spaetestens ⟨2036, 2, 29⟩ := by decide
-example : karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2023, 11, 10⟩ false false .ja = .spaetestens ⟨2023, 11, 30⟩ := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2030, 5, 10⟩ false true .nein = .spaetestens ⟨2039, 12, 31⟩ := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false .offen = .offen := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2045, 2, 10⟩ false false .offen = .spaetestens ⟨2039, 12, 31⟩ := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ true false .nein = .keineHoechstdauer := by decide
-example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 1, 1⟩ ⟨2036, 2, 10⟩ false false .nein = .offen := by decide
-example : karenzEnde ⟨2019, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false .nein = .offen := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .nein = .spaetestens ⟨2036, 2, 29⟩ := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2045, 2, 10⟩ false false none .nein = .spaetestens ⟨2039, 12, 31⟩ := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .ja = .spaetestens ⟨2039, 12, 31⟩ := by decide
+example : karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .ja = .offen := by decide
+example : karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .nein = .spaetestens ⟨2036, 2, 29⟩ := by decide
+example : karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2023, 11, 10⟩ false false none .ja = .spaetestens ⟨2023, 11, 30⟩ := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2030, 5, 10⟩ false true (some ⟨2005, 3, 4⟩) .nein = .spaetestens ⟨2039, 12, 31⟩ := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2030, 5, 10⟩ false true (some ⟨1995, 3, 4⟩) .nein = .spaetestens ⟨2035, 3, 4⟩ := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2030, 5, 10⟩ false true none .nein = .offen := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .offen = .offen := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2045, 2, 10⟩ false false none .offen = .spaetestens ⟨2039, 12, 31⟩ := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ true false none .nein = .keineHoechstdauer := by decide
+example : karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 1, 1⟩ ⟨2036, 2, 10⟩ false false none .nein = .offen := by decide
+example : karenzEnde ⟨2019, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .nein = .offen := by decide
 
 example : anrechenbareMonate ⟨2027, 1, 5⟩ 0 24 true = some 24 ∧ anrechenbareMonate ⟨2027, 1, 5⟩ 24 24 true = some 12 ∧ anrechenbareMonate ⟨2027, 1, 5⟩ 40 5 true = some 0
     ∧ anrechenbareMonate ⟨2027, 1, 5⟩ 0 24 false = some 0 := by decide
@@ -597,19 +639,23 @@ example : gaenzlichBeansprucht .waehrendSchulpflicht false true false = true
     ∧ gaenzlichBeansprucht .vorSchulpflicht false true false = false
     ∧ gaenzlichBeansprucht .nachSchulpflicht false false true = true := by decide
 
-example : anspruchKind true true true ⟨1990, 5, 20⟩ ⟨2030, 5, 19⟩ = .ja := by decide
-example : anspruchKind true true true ⟨1990, 5, 20⟩ ⟨2030, 5, 20⟩ = .offen := by decide
-example : anspruchKind true true true ⟨1990, 5, 20⟩ ⟨2030, 5, 21⟩ = .nein := by decide
-example : anspruchKind false true true ⟨2015, 5, 20⟩ ⟨2027, 1, 1⟩ = .nein := by decide
+example : anspruchKind true true true true ⟨1990, 5, 20⟩ ⟨2030, 5, 19⟩ = .ja := by decide
+example : anspruchKind true true true true ⟨1990, 5, 20⟩ ⟨2030, 5, 20⟩ = .offen := by decide
+example : anspruchKind true true true true ⟨1990, 5, 20⟩ ⟨2030, 5, 21⟩ = .nein := by decide
+example : anspruchKind true false true true ⟨2015, 5, 20⟩ ⟨2027, 1, 1⟩ = .nein := by decide
+example : anspruchKind false true true true ⟨2015, 5, 20⟩ ⟨2027, 1, 1⟩ = .nein := by decide
 
-example : anspruchAngehoerige ⟨2027, 1, 5⟩ 3 false true true = some true ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 2 false true true = some false ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 1 true true true = some true
-    ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 0 true true true = some false := by decide
+example : anspruchAngehoerige ⟨2027, 1, 5⟩ 3 true false true true = some true
+    ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 2 true false true true = some false
+    ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 1 true true true true = some true
+    ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 0 true true true true = some false
+    ∧ anspruchAngehoerige ⟨2027, 1, 5⟩ 3 false false true true = some false := by decide
 
 example : pflegekarenzDauer ⟨2027, 1, 5⟩ 1 0 = some true ∧ pflegekarenzDauer ⟨2027, 1, 5⟩ 0 29 = some false ∧ pflegekarenzDauer ⟨2027, 1, 5⟩ 3 0 = some true
     ∧ pflegekarenzDauer ⟨2027, 1, 5⟩ 3 1 = some false := by decide
 
-example : pflegekarenzZulaessig ⟨2027, 1, 5⟩ 0 false = some true ∧ pflegekarenzZulaessig ⟨2027, 1, 5⟩ 1 false = some false ∧ pflegekarenzZulaessig ⟨2027, 1, 5⟩ 1 true = some true
-    ∧ pflegekarenzZulaessig ⟨2027, 1, 5⟩ 2 true = some false := by decide
+example : pflegekarenzNichtVerbraucht ⟨2027, 1, 5⟩ 0 false = some true ∧ pflegekarenzNichtVerbraucht ⟨2027, 1, 5⟩ 1 false = some false ∧ pflegekarenzNichtVerbraucht ⟨2027, 1, 5⟩ 1 true = some true
+    ∧ pflegekarenzNichtVerbraucht ⟨2027, 1, 5⟩ 2 true = some false := by decide
 
 example : antragPflegeKindRechtzeitig 3 0 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .ja := by decide +kernel
 example : antragPflegeKindRechtzeitig 4 0 ⟨2027, 4, 1⟩ ⟨2027, 6, 1⟩ = .ja := by decide +kernel
@@ -670,13 +716,20 @@ example : begleitungAlter ⟨2016, 4, 1⟩ ⟨2028, 3, 31⟩ = .ja ∧ begleitun
 example : restStunden ⟨2027, 1, 5⟩ 40 24 = some 16 ∧ restStunden ⟨2027, 1, 5⟩ 40 50 = some 0 := by decide
 example : umgerechnet ⟨2027, 1, 5⟩ 10 40 25 = some 7 ∧ umgerechnet ⟨2027, 1, 5⟩ 10 40 40 = some 10 ∧ umgerechnet ⟨2027, 1, 5⟩ 5 0 40 = none := by decide
 
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true true false = .ja := by decide
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true false true false = .nein := by decide
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2015, 5, 1⟩ true true true false = .offen := by decide
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2014, 5, 1⟩ true true true false = .nein := by decide
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ false true true false = .nein := by decide
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true false true = .ja := by decide
-example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true false false = .nein := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true true true true false = .ja := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true false true true true false = .nein := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true false true true false = .nein := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true true false true false = .nein := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2015, 5, 1⟩ true true true true true false = .offen := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2014, 5, 1⟩ true true true true true false = .nein := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ false true true true true false = .nein := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true true true false true = .ja := by decide
+example : zweiteWoche ⟨2027, 5, 1⟩ ⟨2020, 5, 5⟩ true true true true false false = .nein := by decide
+
+example : ktnPflegefreiDauerZulaessig true 120 = .ja ∧ ktnPflegefreiDauerZulaessig true 90 = .nein
+    ∧ ktnPflegefreiDauerZulaessig false 90 = .offen ∧ ktnPflegefreiDauerZulaessig false 60 = .ja := by decide
+example : ktnHospizErleichterungZulaessig .nein = .ja ∧ ktnHospizErleichterungZulaessig .ja = .nein
+    ∧ ktnHospizErleichterungZulaessig .offen = .offen := by decide
 
 example : sabbaticalDauer ⟨2027, 1, 5⟩ false 6 0 = some true ∧ sabbaticalDauer ⟨2027, 1, 5⟩ false 5 30 = some false ∧ sabbaticalDauer ⟨2027, 1, 5⟩ false 12 0 = some true
     ∧ sabbaticalDauer ⟨2027, 1, 5⟩ false 12 1 = some false ∧ rahmenzeit ⟨2027, 1, 5⟩ false 2 = some true ∧ rahmenzeit ⟨2027, 1, 5⟩ false 5 = some true ∧ rahmenzeit ⟨2027, 1, 5⟩ false 1 = some false
@@ -690,6 +743,15 @@ example : dienstzeitErfuellt ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 
 example : sabbaticalAntrag ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ false = .ja ∧ sabbaticalAntrag ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ false = .nein := by
   decide +kernel
 
+/-- Übergangsgruppe: ein Jahr Rahmenzeit, sechs Monate frei, Antritt nach sechs Monaten; vor 2026 keine Antwort. -/
+theorem ktn_sabbatical_uebergang :
+    sabbaticalDauer ⟨2027, 1, 5⟩ true 6 0 = some true ∧ sabbaticalDauer ⟨2027, 1, 5⟩ true 6 1 = some false
+    ∧ sabbaticalDauer ⟨2027, 1, 5⟩ true 12 0 = some false ∧ rahmenzeit ⟨2027, 1, 5⟩ true 1 = some true
+    ∧ rahmenzeit ⟨2027, 1, 5⟩ true 2 = some false ∧ freistellungAb ⟨2027, 1, 1⟩ true 1 = some ⟨2027, 7, 1⟩
+    ∧ freistellungAb ⟨2027, 1, 1⟩ true 2 = none ∧ sabbaticalDauer ⟨2025, 12, 31⟩ true 6 0 = none
+    ∧ rahmenzeit ⟨2025, 12, 31⟩ true 1 = none ∧ freistellungAb ⟨2025, 12, 31⟩ true 1 = none
+    ∧ sabbaticalAntrag ⟨2025, 12, 31⟩ ⟨2026, 7, 1⟩ true = .offen := by decide +kernel
+
 example : wartejahre 2 = 1 ∧ wartejahre 3 = 1 ∧ wartejahre 4 = 2 ∧ wartejahre 5 = 2 := by decide
 example : freistellungAb ⟨2027, 9, 1⟩ false 4 = some ⟨2029, 9, 1⟩ := by decide +kernel
 
@@ -702,5 +764,27 @@ example : sabbaticalDauer ⟨2023, 12, 31⟩ false 6 0 = none ∧ rahmenzeit ⟨
     ∧ abberufung ⟨2019, 12, 31⟩ 7 0 .nein = none ∧ freistellungAb ⟨2023, 9, 1⟩ false 4 = none
     ∧ sabbaticalAntrag ⟨2023, 3, 1⟩ ⟨2024, 6, 1⟩ false = .offen ∧ rueckkehrAb ⟨2019, 2, 20⟩ = none
     ∧ meldungRechtzeitig ⟨1999, 3, 1⟩ ⟨2027, 3, 29⟩ false = none := by decide
+
+-- Karenzurlaub: die Grenzen der Jahre 2020 und 2024 und der Gleichstand von Alter und zehn Jahren.
+example : karenzEnde ⟨2020, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .nein = .spaetestens ⟨2036, 2, 29⟩
+    ∧ karenzEnde ⟨2024, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2036, 2, 10⟩ false false none .ja = .spaetestens ⟨2039, 12, 31⟩
+    ∧ karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2024, 5, 10⟩ false false none .ja = .offen
+    ∧ karenzEnde ⟨2023, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2039, 12, 5⟩ false false none .ja = .spaetestens ⟨2039, 12, 31⟩
+    ∧ karenzEnde ⟨2027, 1, 1⟩ ⟨1975, 6, 1⟩ ⟨2039, 12, 5⟩ false false none .offen = .spaetestens ⟨2039, 12, 31⟩ := by
+  decide +kernel
+example : anspruchKind true true true true ⟨2000, 6, 1⟩ ⟨2020, 1, 1⟩ = .ja
+    ∧ anspruchKind true true true true ⟨2000, 6, 1⟩ ⟨2019, 12, 31⟩ = .offen := by decide +kernel
+example : zweiteWoche ⟨2020, 1, 1⟩ ⟨2015, 6, 1⟩ true true true true true false = .ja
+    ∧ zweiteWoche ⟨2019, 12, 31⟩ ⟨2015, 6, 1⟩ true true true true true false = .offen := by decide +kernel
+-- Fassungen ab 2020 gelten schon vor dem Beginn der modellierten Fassung des § 82.
+example : anspruchAngehoerige ⟨2020, 1, 1⟩ 3 true false true true = some true
+    ∧ pflegekarenzNichtVerbraucht ⟨2020, 1, 1⟩ 0 false = some true ∧ restStunden ⟨2020, 1, 1⟩ 40 8 = some 32 := by decide +kernel
+-- Sabbatical: Beginn der beiden Fassungen, die Monatsfrist und die Grenzen der Rahmenzeit.
+example : sabbaticalDauer ⟨2026, 1, 1⟩ true 6 0 = some true ∧ sabbaticalDauer ⟨2024, 1, 1⟩ false 6 0 = some true
+    ∧ rahmenzeit ⟨2024, 1, 1⟩ false 2 = some true := by decide +kernel
+example : sabbaticalAntrag ⟨2024, 1, 1⟩ ⟨2024, 7, 1⟩ false = .ja ∧ sabbaticalAntrag ⟨2025, 1, 1⟩ ⟨2025, 7, 1⟩ false = .ja
+    ∧ sabbaticalAntrag ⟨2027, 6, 20⟩ ⟨2027, 7, 1⟩ true = .nein := by decide +kernel
+example : freistellungAb ⟨2027, 1, 1⟩ false 2 = some ⟨2028, 1, 1⟩ ∧ freistellungAb ⟨2027, 1, 1⟩ false 5 = some ⟨2029, 1, 1⟩
+    ∧ freistellungAb ⟨2024, 1, 1⟩ false 2 = some ⟨2025, 1, 1⟩ := by decide +kernel
 
 end AustrianLawLean.KtnDRG.Freistellungen

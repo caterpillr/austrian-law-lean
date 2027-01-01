@@ -13,14 +13,14 @@ namespace AustrianLawLean.Fragen.PersonalvertretungLand
 open AustrianLawLean.StmkLPVG.Freistellung AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Müssen in der Steiermark bei einer Landesverwaltung mit 5 001 Bediensteten auf Antrag der Landespersonalvertretung vier Mitglieder zur Gänze vom Dienst freigestellt werden?
-    **Antwort:** Ja. Bis 5 000 Bedienstete sind es drei, und für jede weitere angefangene Tausenderzahl kommt ein Mitglied hinzu. So ist der Wortlaut hier gelesen; eine Gerichtsentscheidung dazu wurde nicht gefunden (§ 22 Abs 3 LPVG 1999). -/
+    **Antwort:** Ja. Bis 5 000 Bedienstete sind es drei, und für jede weitere angefangene Tausenderzahl kommt ein Mitglied hinzu (§ 22 Abs 3 LPVG 1999). -/
 theorem frage_stmklpvg_vier_ab_5001 : landesFreigestellt 5001 = 4 := by
   decide
 
-/-- **Frage:** Bekommt in der Steiermark bei 5 000 Bediensteten und einem Antrag die Fraktion mit 10 Mandaten zwei der drei Freistellungen, die mit 5 Mandaten eine?
-    **Antwort:** Ja. Beide Fraktionen bekommen zunächst eine Freistellung; die dritte geht nach dem d'Hondtschen Verfahren an die größere Fraktion (§ 22 Abs 4 und 5 LPVG 1999). -/
-theorem frage_stmklpvg_zwei_drei :
-    freistellungen ⟨2027, 1, 1⟩ 5000 .ja [10, 5] = some [2, 1] := by
+/-- **Frage:** Werden in der Steiermark Mitglieder der Landespersonalvertretung auch ohne Antrag zur Gänze vom Dienst freigestellt?
+    **Antwort:** Nein. Das Gesetz stellt nur auf Antrag der Landespersonalvertretung frei (§ 22 Abs 3 LPVG 1999). -/
+theorem frage_stmklpvg_ohne_antrag :
+    freistellungen ⟨2027, 1, 1⟩ 5000 .nein [10, 5] = some [0, 0] := by
   decide
 
 /-- **Frage:** Ist in der Steiermark bei zwei Fraktionen mit je 8 Mandaten und 5 000 Bediensteten die Verteilung der dritten Freistellung entschieden?

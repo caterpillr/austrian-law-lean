@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10009231",
+  "indizes": [
+    "70/03 Schulerhaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "PflSchErh-GG",
+      "gesetzesnummer": "10009231",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40196865",
+      "hash": "sha256:f9ad8545934f0fbad97376014973e4904d2baf261055d2013f4def37a1dae837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Pflichtschulcluster.lean"
+      ]
+    }
+  ]
+}

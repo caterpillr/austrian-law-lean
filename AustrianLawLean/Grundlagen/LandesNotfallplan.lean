@@ -54,6 +54,18 @@ def informationenLetzterTagSpaet (inbetriebnahme : Datum) : Datum :=
     ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
   else d
 
+/-- § 8 Abs 1 (Steiermark, Niederösterreich): Ist der Plan am Tag `erstellt` rechtzeitig, „spätestens innerhalb von zwei Jahren
+nach dem im Abs. 4 genannten Zeitpunkt“? Was dieser Zeitpunkt ist, sagt der Text nicht: der Tag der Lieferung (`geliefert`) oder
+der letzte Liefertag drei Monate vor der Inbetriebnahme (bei Monatsletzten auch dessen späte Lesart). `ja`, wenn alle Lesarten ja
+sagen, `nein`, wenn alle nein sagen, sonst `offen`. -/
+def planRechtzeitigNachAbs4 (ab inbetriebnahme geliefert erstellt : Datum) : Wertung :=
+  let a := planRechtzeitig ab geliefert erstellt
+  let b := planRechtzeitig ab (informationenLetzterTag inbetriebnahme) erstellt
+  let c := planRechtzeitig ab (informationenLetzterTagSpaet inbetriebnahme) erstellt
+  if a = .ja ∧ b = .ja ∧ c = .ja then .ja
+  else if a = .nein ∧ b = .nein ∧ c = .nein then .nein
+  else .offen
+
 /-- Sind die Informationen „spätestens drei Monate vor der Inbetriebnahme“ am Tag `geliefert` rechtzeitig? `ja` bis zum
 vorangehenden Werktag des frühesten Stichtags, `nein` nach dem spätesten Stichtag (eine zurückgerechnete Frist rückt nie
 auf einen späteren Tag), sonst `offen`. Vor `ab`, auch wenn der Stichtag selbst vor `ab` liegt, `offen`. -/
@@ -130,6 +142,16 @@ theorem vorFassung_offen :
     ueberpruefungFaellig ⟨2017, 7, 7⟩ ⟨2010, 1, 1⟩ ⟨2012, 1, 1⟩ .ja = .offen := by
   decide +kernel
 
+/-- Zwei Jahre nach Lieferung oder nach dem letzten Liefertag: Inbetriebnahme 1. Juni 2028 (letzter Liefertag 1. März 2028),
+Lieferung 1. Februar 2028. Am 1. Februar 2030 sind beide Lesarten erfüllt, dazwischen ist es offen, nach dem 1. März 2030 zu
+spät. -/
+theorem stmk_noe_plan_rechtzeitig_abs4 :
+    planRechtzeitigNachAbs4 ⟨2017, 7, 7⟩ ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 2, 1⟩ = .ja ∧
+    planRechtzeitigNachAbs4 ⟨2017, 7, 7⟩ ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 2, 15⟩ = .offen ∧
+    planRechtzeitigNachAbs4 ⟨2017, 7, 7⟩ ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 3, 5⟩ = .nein ∧
+    planRechtzeitigNachAbs4 ⟨2017, 7, 7⟩ ⟨2028, 6, 1⟩ ⟨2017, 7, 6⟩ ⟨2018, 1, 1⟩ = .offen := by
+  decide +kernel
+
 -- Stichtag 1. Juli 2017, vor der Fassung: keine Antwort, obwohl erst nach ihm geliefert wurde.
 example : informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2017, 10, 1⟩ ⟨2017, 7, 7⟩ = .offen := by decide +kernel
 
@@ -183,5 +205,10 @@ example : planNoetig (.entschieden true .ja) = .nein := (planNoetig_nein_gdw _).
 example : planNoetig (.entschieden false .ja) = .ja := by decide
 
 example : planNoetig (.entschieden true .nein) = .offen := by decide
+
+-- Inbetriebnahme am Monatsletzten (30. November 2027): letzter Liefertag 30. oder 31. August. Der 31. August 2029 wahrt nur
+-- die späte Lesart, ob nach später oder nach früher Lieferung gerechnet wird.
+example : planRechtzeitigNachAbs4 ⟨2017, 7, 7⟩ ⟨2027, 11, 30⟩ ⟨2027, 8, 31⟩ ⟨2029, 8, 31⟩ = .offen
+    ∧ planRechtzeitigNachAbs4 ⟨2017, 7, 7⟩ ⟨2027, 11, 30⟩ ⟨2027, 3, 1⟩ ⟨2029, 8, 31⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.Grundlagen.LandesNotfallplan

@@ -47,6 +47,35 @@ Unter den gelesenen Rechtssätzen zum Gesetz (Stand 30. Dezember 2026) keiner zu
   ausgenommen (§ 1 Abs 2).
 -/
 
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert 20000173/p10a/abs1: Möglichkeit des Clusters, Bezeichnung, Zuständigkeit und Mitwirkung der Erhalter; Folge: die
+Funktionen sagen nur, ob Größe und Voraussetzungen passen.
+@nicht-modelliert 20000173/p10a/abs2/satz3-4: Sonderschulen „nach Möglichkeit“, Verbund oder Campus; ohne Zahl.
+@nicht-modelliert 20000173/p10a/abs5: Bestellung der Leitung und Bezeichnung Schulleiter.
+@nicht-modelliert 20000173/p10a/abs6: Organisationsplan und Personaleinsatz der Leitung.
+@nicht-modelliert 20000173/p10a/abs7: Bestellung von Unterstützungspersonal, Novellenvermerk.
+@nicht-modelliert 20000173/p33/abs1/z1-5: Arten der Kosten mit „insbesondere“; Folge: ob eine Auszahlung dazugehört, ist
+vorausgesetzt.
+@nicht-modelliert 20000173/p33/abs2/satz3: Novellenvermerk des RIS, kein Normtext.
+@nicht-modelliert 20000173/p37a/t1/satz2: Nachweis des Aufwands bis Ende des Unterrichtsjahres; eine Folge nennt der Text nicht.
+@nicht-modelliert 20000173/p37a/t1/satz3: Auszahlung bis Ende des Kalenderjahres; Behördenfrist ohne Folge.
+@nicht-modelliert 20000173/p37a/t1/satz4: Novellenvermerk des RIS, kein Normtext.
+@nicht-modelliert 20000173/p46/abs1/litc: Vertreter der Kirchen und Religionsgesellschaften; ohne Zahl je Schule.
+@nicht-modelliert 20000173/p46/abs2/litb: Direktorin und entsendete Lehrperson; ohne Rechenwert.
+@nicht-modelliert 20000173/p46/abs2/litc: Kirchenvertreter; ohne Rechenwert.
+@nicht-modelliert 20000173/p46/abs3/litb: Direktor und Lehrervertreter; ohne Rechenwert.
+@nicht-modelliert 20000173/p46/abs3/litc: Kirchenvertreter; ohne Rechenwert.
+@nicht-modelliert 20000173/p46/abs4/litc: Kirchenvertreter; ohne Rechenwert.
+@nicht-modelliert 20000173/p46/abs5: Ausschuss der Polytechnischen Schulen, sinngemäß nach Abs 2; Folge: keine eigene Zahl.
+@nicht-modelliert 20000173/p46/abs6: Wahlrecht nach der Gemeindewahlordnung.
+@nicht-modelliert 20000173/p46/abs7: Entsendung durch den Gemeinderat nach Stimmen; Folge: die Verteilung ist nicht gerechnet.
+@nicht-modelliert 20000173/p46/abs8: Einberufung und Wahl der Funktionäre.
+@nicht-modelliert 20000173/p46/abs9/satz1: Funktionsdauer wie die der Gemeinderäte.
+@nicht-modelliert 20000173/p46/abs10: Ehrenamt.
+@nicht-modelliert 20000173/p46/abs11: Ersatzmitglieder; Novellenvermerk.
+-/
+
 -- Modultabelle: §§ 10a, 33, 37a, 46 StPEG 2004: Cluster, Zweckzuschuss, Schulinfrastruktur, Schulausschüsse | `zuschuss_in_grenzen`, `ab100_hoechstbetrag`
 
 namespace AustrianLawLean.StmkPflSchErhG.Cluster
@@ -60,21 +89,35 @@ def bauvorhabenGiltAb : Datum := ⟨2023, 10, 5⟩
 def zuschussGiltAb : Datum := ⟨2018, 9, 1⟩
 def ausschussGiltAb : Datum := ⟨2020, 9, 1⟩
 
-/-- § 10a Abs 2: Größe des Schulclusters. -/
+/-- § 10a Abs 2: Größe des Schulclusters.
+    @key 20000173/p10a/abs2/satz1
+    @key 20000173/p10a/abs2/satz2 -/
 def clusterGroesse (stichtag : Datum) (v : Pflichtschulcluster.Vorhaben) : Option Wertung :=
   if Datum.lt stichtag clusterGiltAb then none else Pflichtschulcluster.groesseErfuellt v
 
-/-- § 10a Abs 3: jedenfalls anzustreben. -/
+/-- § 10a Abs 3: jedenfalls anzustreben.
+    @key 20000173/p10a/abs3 -/
 def clusterAnzustreben (stichtag : Datum) (l : Pflichtschulcluster.Lage) : Option Wertung :=
   if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.anzustreben l)
 
-/-- § 37a: Zweckzuschuss einer Gruppe in Cent. `none`, wenn die Gruppe keine Schüler-Tage hat. -/
+/-- § 37a: Betrag je Schülerin oder Schüler und Öffnungstag in Cent. -/
+def zuschussJeSchuelertag : Nat := 3000
+
+/-- § 37a: Mindestbetrag je Gruppe in Cent. -/
+def zuschussMindest : Nat := 60000
+
+/-- § 37a: Höchstbetrag je Gruppe in Cent. -/
+def zuschussHoechst : Nat := 300000
+
+/-- § 37a: Zweckzuschuss einer Gruppe in Cent. `none`, wenn die Gruppe keine Schüler-Tage hat.
+    @key 20000173/p37a/t1/satz1 -/
 def zuschussCent (stichtag : Datum) (schueler oeffnungstage : Nat) : Option Nat :=
   if Datum.lt stichtag zuschussGiltAb ∨ schueler = 0 ∨ oeffnungstage = 0 then none
-  else some (max 60000 (min 300000 (3000 * schueler * oeffnungstage)))
+  else some (max zuschussMindest (min zuschussHoechst (zuschussJeSchuelertag * schueler * oeffnungstage)))
 
 /-- § 33 Abs 1: Sind Auszahlungen (Cent) solche eines Schulinfrastrukturvorhabens, gemessen an den Sachanlagen (Cent)
-    des zweitvorangegangenen Haushaltsjahres? Vorausgesetzt ist, dass die Auszahlung ein Schulinfrastrukturvorhaben betrifft. -/
+    des zweitvorangegangenen Haushaltsjahres? Vorausgesetzt ist, dass die Auszahlung ein Schulinfrastrukturvorhaben betrifft.
+    @key 20000173/p33/abs1/satz1 -/
 def infrastrukturSchwelle (stichtag : Datum) (auszahlung sachanlagen : Nat) : Option Wertung :=
   if Datum.lt stichtag bauvorhabenGiltAb then none
   else some <|
@@ -82,10 +125,15 @@ def infrastrukturSchwelle (stichtag : Datum) (auszahlung sachanlagen : Nat) : Op
     let fix := decide (40000000 < auszahlung)
     if proz && fix then .ja else if proz || fix then .offen else .nein
 
-/-- § 33 Abs 2: Gehören Zinsen und Nebenaufwendungen eines Darlehens der Schulsitzgemeinde zu den Schulerhaltungskosten?
-    Nur soweit das Darlehen auch für Gemeinden nach § 29 Abs 1 aufgenommen wurde. -/
-def zinsenAlsSchulerhaltungskosten (zinsenCent anteilAndereGemeindenCent : Nat) : Option Nat :=
-  if zinsenCent < anteilAndereGemeindenCent then none else some anteilAndereGemeindenCent
+/-- § 33 Abs 2: Welcher Teil der Zinsen und Nebenaufwendungen (Cent) eines Darlehens der Schulsitzgemeinde gehört zu den
+    Schulerhaltungskosten? Nur soweit das Darlehen auch für Gemeinden nach § 29 Abs 1 aufgenommen wurde: der Anteil
+    `fuerAndereCent` am Darlehen `darlehenCent`. Das Gesetz ordnet keine Rundung an: Geht es nicht auf, `none`; ebenso bei
+    unmöglichen Beträgen.
+    @key 20000173/p33/abs2/satz1
+    @key 20000173/p33/abs2/satz2 -/
+def zinsenAlsSchulerhaltungskosten (zinsenCent darlehenCent fuerAndereCent : Nat) : Option Nat :=
+  if darlehenCent = 0 ∨ darlehenCent < fuerAndereCent ∨ zinsenCent * fuerAndereCent % darlehenCent ≠ 0 then none
+  else some (zinsenCent * fuerAndereCent / darlehenCent)
 
 /-- § 46 Abs 1 bis 4: die Art des Schulausschusses. -/
 inductive Ausschuss where
@@ -96,33 +144,54 @@ inductive Ausschuss where
 deriving DecidableEq, Repr
 
 /-- § 46 Abs 1 bis 4 lit a: Zahl der Gemeindevertreter und wie viele davon Eltern sein sollen. Für den gemeinsamen Ausschuss
-    der Stadt Graz gilt § 47 Abs 1 lit f: neun Mitglieder, ohne Elternzahl. -/
+    der Stadt Graz gilt § 47 Abs 1 lit f: neun Mitglieder, ohne Elternzahl.
+    @key 20000173/p46/abs1/satz1
+    @key 20000173/p46/abs2/satz1
+    @key 20000173/p46/abs3/satz1
+    @key 20000173/p46/abs4/satz1
+    @key 20000173/p46/abs1/lita
+    @key 20000173/p46/abs2/lita
+    @key 20000173/p46/abs3/lita
+    @key 20000173/p46/abs4/lita -/
 def gemeindeVertreter (graz : Bool) : Ausschuss → Nat × Option Nat
   | .volksschule => (5, some 3)
   | .mittelschule => (7, some 4)
   | .sonderschule => (5, some 3)
   | .gemeinsam => if graz then (9, none) else (7, some 4)
 
-/-- § 46 Abs 1 lit b: Kommt ein Volksschullehrer hinzu? Bei mehr als fünf Klassen oder mehreren Volksschulen. -/
+/-- § 46 Abs 1 lit b: Kommt ein Volksschullehrer hinzu? Bei mehr als fünf Klassen oder mehreren Volksschulen.
+    @key 20000173/p46/abs1/litb -/
 def zusaetzlicheLehrkraft (stichtag : Datum) (klassen schulen : Nat) : Option Bool :=
   if Datum.lt stichtag ausschussGiltAb then none else some (decide (5 < klassen ∨ 1 < schulen))
 
 /-- § 46 Abs 4 lit b: Ist die Zahl der Leiterinnen und Leiter im gemeinsamen Ausschuss zulässig? `kategorien` ist die Zahl
-    der betroffenen Schulkategorien, `vertreten` die der vertretenen. -/
+    der betroffenen Schulkategorien, `vertreten` die der vertretenen.
+    @key 20000173/p46/abs4/litb -/
 def leiterZahlEingehalten (graz : Bool) (leiter kategorien vertreten : Nat) : Option Bool :=
   if graz then none else some (decide (leiter ≤ 5 ∧ vertreten = kategorien))
 
-/-- § 46 Abs 9: Ist der Beschluss auf vorzeitige Selbstauflösung gültig? `none` bei unmöglichen Zahlen. -/
+/-- § 46 Abs 9: Ist der Beschluss auf vorzeitige Selbstauflösung gültig? `none` bei unmöglichen Zahlen.
+    @key 20000173/p46/abs9/satz2 -/
 def aufloesungsbeschluss (stichtag : Datum) (mitglieder anwesend abgegeben ja : Nat) : Option Bool :=
   if Datum.lt stichtag ausschussGiltAb ∨ mitglieder < anwesend ∨ anwesend < abgegeben ∨ abgegeben < ja then none
   else some (decide (mitglieder < 2 * anwesend ∧ 0 < abgegeben ∧ 2 * abgegeben ≤ 3 * ja))
+
+/-- § 10a Abs 2 Satz 5: Ist für den Cluster die Zustimmung der Zentralausschüsse nötig?
+    @key 20000173/p10a/abs2/satz5 -/
+def stmkClusterZustimmungNoetig (stichtag : Datum) (schulen schueler : Nat) : Option Bool :=
+  if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.zentralausschussZustimmungNoetig schulen schueler)
+
+/-- § 10a Abs 4: Sind die Voraussetzungen eines Clusters ohne Abs 3 erfüllt (Konferenzen, Erhalter, Organisationsplan)?
+    @key 20000173/p10a/abs4 -/
+def stmkClusterAbs4 (stichtag : Datum) (l : Pflichtschulcluster.Lage) : Option Wertung :=
+  if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.abs4Erfuellt l)
 
 /-- Der Zuschuss liegt immer zwischen 600 und 3000 Euro. -/
 theorem zuschuss_in_grenzen (s : Datum) (a b c : Nat) (h : zuschussCent s a b = some c) : 60000 ≤ c ∧ c ≤ 300000 := by
   unfold zuschussCent at h
   split at h
   · cases h
-  · cases h; omega
+  · cases h; simp only [zuschussMindest, zuschussHoechst]; omega
 
 /-- Ab 100 Schüler-Tagen ist der Höchstbetrag erreicht. -/
 theorem ab100_hoechstbetrag (s : Datum) (a b : Nat) (hs : Datum.lt s zuschussGiltAb = false) (h : 100 ≤ a * b) :
@@ -131,6 +200,7 @@ theorem ab100_hoechstbetrag (s : Datum) (a b : Nat) (hs : Datum.lt s zuschussGil
   have hb : b ≠ 0 := by intro h0; simp [h0] at h
   unfold zuschussCent
   rw [ite_eq_right (by simp [hs, ha, hb]), Nat.mul_assoc]
+  simp only [zuschussMindest, zuschussHoechst, zuschussJeSchuelertag]
   congr 1
   omega
 
@@ -146,8 +216,11 @@ example : infrastrukturSchwelle ⟨2027, 1, 1⟩ 40000001 1000000000 = some .ja 
     infrastrukturSchwelle ⟨2027, 1, 1⟩ 15000000 1000000000 = some .nein ∧
     infrastrukturSchwelle ⟨2027, 1, 1⟩ 40000000 2666666667 = some .nein ∧
     infrastrukturSchwelle ⟨2023, 10, 4⟩ 50000000 1 = none := by decide
-example : zinsenAlsSchulerhaltungskosten 10000 0 = some 0 ∧ zinsenAlsSchulerhaltungskosten 10000 4000 = some 4000 ∧
-    zinsenAlsSchulerhaltungskosten 10000 10001 = none := by decide
+example : zinsenAlsSchulerhaltungskosten 10000 100000 0 = some 0 ∧
+    zinsenAlsSchulerhaltungskosten 10000 100000 40000 = some 4000 ∧
+    zinsenAlsSchulerhaltungskosten 10000 100000 100000 = some 10000 ∧
+    zinsenAlsSchulerhaltungskosten 10000 30000 10000 = none ∧
+    zinsenAlsSchulerhaltungskosten 10000 100000 100001 = none ∧ zinsenAlsSchulerhaltungskosten 10000 0 0 = none := by decide
 example : gemeindeVertreter false .volksschule = (5, some 3) ∧ gemeindeVertreter false .mittelschule = (7, some 4) ∧
     gemeindeVertreter false .sonderschule = (5, some 3) ∧ gemeindeVertreter false .gemeinsam = (7, some 4) ∧
     gemeindeVertreter true .gemeinsam = (9, none) := by decide
@@ -158,9 +231,18 @@ example : leiterZahlEingehalten false 5 3 3 = some true ∧ leiterZahlEingehalte
 example : aufloesungsbeschluss ⟨2027, 1, 1⟩ 10 6 6 4 = some true ∧ aufloesungsbeschluss ⟨2027, 1, 1⟩ 10 5 5 5 = some false ∧
     aufloesungsbeschluss ⟨2027, 1, 1⟩ 10 6 6 3 = some false ∧ aufloesungsbeschluss ⟨2027, 1, 1⟩ 10 11 6 4 = none ∧
     aufloesungsbeschluss ⟨2027, 1, 1⟩ 10 6 0 0 = some false := by decide
+example : stmkClusterZustimmungNoetig ⟨2027, 1, 1⟩ 3 1301 = some true ∧ stmkClusterZustimmungNoetig ⟨2027, 1, 1⟩ 3 1300 = some false
+    ∧ stmkClusterZustimmungNoetig ⟨2023, 10, 4⟩ 4 500 = none := by decide
+example : stmkClusterAbs4 ⟨2027, 1, 1⟩ ⟨9000, 400, .nein, false, .ja, .ja, .ja⟩ = some .ja
+    ∧ stmkClusterAbs4 ⟨2027, 1, 1⟩ ⟨9000, 400, .nein, false, .nein, .ja, .ja⟩ = some .nein
+    ∧ stmkClusterAbs4 ⟨2023, 10, 4⟩ ⟨9000, 400, .nein, false, .ja, .ja, .ja⟩ = none := by decide
 example : clusterGroesse ⟨2027, 1, 1⟩ ⟨8, 2500, .offen, .offen⟩ = some .ja ∧
     clusterGroesse ⟨2023, 10, 4⟩ ⟨8, 2500, .offen, .offen⟩ = none ∧
     clusterAnzustreben ⟨2027, 1, 1⟩ ⟨6000, 60, .ja, false, .offen, .offen, .offen⟩ = some .nein ∧
     clusterAnzustreben ⟨2023, 10, 4⟩ ⟨6000, 60, .ja, false, .offen, .offen, .offen⟩ = none := by decide
+
+example : zinsenAlsSchulerhaltungskosten 1000 100 50 = some 500 := by decide +kernel
+example : stmkClusterZustimmungNoetig ⟨2023, 10, 5⟩ 2 300 ≠ none
+    ∧ stmkClusterAbs4 ⟨2023, 10, 5⟩ ⟨3, 50, .ja, false, .ja, .ja, .ja⟩ ≠ none := by decide +kernel
 
 end AustrianLawLean.StmkPflSchErhG.Cluster

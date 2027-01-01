@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 § 27b Oö. Pflichtschulorganisationsgesetz 1992 (Abs 2 bis 4) und § 10a Steiermärkisches Pflichtschulerhaltungsgesetz 2004
-(Abs 2 bis 4) nennen dieselben Zahlen und Voraussetzungen. Dieses Modul rechnet die Regel einmal; die Fassungen und der
+(Abs 2 bis 4) nennen dieselben Zahlen und Voraussetzungen. Beide gehen auf die gemeinsame Quelle § 5a
+Pflichtschulerhaltungs-Grundsatzgesetz (`NOR40196865`) zurück. Dieses Modul rechnet die Regel einmal; die Fassungen und der
 Stichtag stehen in den Landesmodulen.
 
 ## Lesarten (nicht im Wortlaut entschieden)

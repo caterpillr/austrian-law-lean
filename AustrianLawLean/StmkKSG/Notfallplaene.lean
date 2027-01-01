@@ -34,6 +34,8 @@ Rechtssätze) zu § 7 Abs 3, keine zu §§ 8 bis 8b; bei VwGH, VfGH und Justiz i
 
 ## Lesarten
 
+* **Zwei Jahre (§ 8 Abs 1, `planRechtzeitig`)**: Der ‚im Abs. 4 genannte Zeitpunkt‘ kann der Tag der Lieferung oder der letzte
+  Liefertag sein; beide werden gerechnet.
 * **Informationen drei Monate vorher (`informationenRechtzeitig`)**: zurückgerechnete Frist (`DatumZurueck.monateZurueck` in
   `LandesNotfallplan`). Auf einen späteren Tag rückt sie nie; zwischen dem vorangehenden Werktag und einem freien Stichtag ist
   das Ergebnis `offen`, ebenso zwischen dem gleich bezifferten Tag und dem Monatsletzten, wenn die Inbetriebnahme auf einen
@@ -59,8 +61,6 @@ und `nachbarInformieren` haben kein Datum und beurteilen nur die geltende Fassun
 * § 8 Abs 2 (Ziele), Abs 3 (Beteiligung), Abs 5 (Inhalt), Abs 8 (Anwendung im Ernstfall), Abs 10 (Verordnung).
 * § 8b Abs 1 und 5 (Beteiligung, Anhörung, Verordnung); Abs 2 und 3 wiederholen § 8.
 * Strafe für fehlende Mitwirkung nach §§ 8 und 8a (§ 18 Abs 1 Z 1): siehe `StmkKSG.Strafen`.
-* Die Zweijahresfrist für den Plan (§ 8 Abs 1): Sie zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘, der der letzte oder der
-  tatsächliche Liefertag sein kann.
 * Die Mitteilungs- und Übermittlungspflichten bei Auflage und Absehen, ausgenommen die Information an ein Nachbarland oder
   einen Nachbarstaat beim Absehen (`nachbarInformieren`).
 * Der Seveso-Begriff des Betriebes (Richtlinie 2012/18/EU) und die Kategorie A sind Eingaben.
@@ -90,7 +90,6 @@ def stichtag : Datum := ⟨2017, 7, 7⟩
 /-- Muss die Bezirksverwaltungsbehörde einen externen Notfallplan erstellen? `abfallA` zählt nur, wenn § 8 nicht anzuwenden ist
 (§ 8a Abs 1). Für die Abfalleinrichtung gilt § 8 sinngemäß (§ 8a Abs 2); eine Entscheidung nach Abs 9 stützt sich auf den
 Sicherheitsbericht, den es dort nicht ebenso gibt: `offen`. `schriftlich`: Der Bescheid ist schriftlich ergangen (§ 8b Abs 4).
-Die Zweijahresfrist im selben Absatz 1 ist nicht modelliert (siehe ‚Nicht modelliert‘).
 
 @key 20000308/p8@LST40021080/abs1
 @key 20000308/p8@LST40021080/abs9
@@ -107,6 +106,13 @@ def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) (schriftlich : B
     | .entschieden false _ => .ja
     | .entschieden true _ => .offen
   else .nein
+
+/-- § 8 Abs 1: Ist der externe Plan am Tag `erstellt` rechtzeitig (zwei Jahre nach dem Zeitpunkt des Abs 4)? Beide Lesarten
+des Zeitpunkts (Liefertag, letzter Liefertag) müssen übereinstimmen, sonst `offen`.
+
+@key 20000308/p8@LST40021080/abs1 -/
+def planRechtzeitig (inbetriebnahme geliefert erstellt : Datum) : Wertung :=
+  LandesNotfallplan.planRechtzeitigNachAbs4 stichtag inbetriebnahme geliefert erstellt
 
 /-- § 8 Abs 4: Sind die Informationen drei Monate vor der Inbetriebnahme oder vor einer Änderung, die das Verzeichnis
 gefährlicher Stoffe ändert, geliefert?
@@ -171,5 +177,8 @@ example : nachbarInformieren (.entschieden true .ja) .ja = .ja := by decide
 example : nachbarInformieren .keines .ja = .nein := by decide
 
 example : nachbarInformieren (.entschieden false .ja) .ja = .nein := by decide
+
+example : planRechtzeitig ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 2, 1⟩ = .ja ∧ planRechtzeitig ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 2, 15⟩ = .offen
+    ∧ planRechtzeitig ⟨2028, 6, 1⟩ ⟨2028, 2, 1⟩ ⟨2030, 3, 5⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.StmkKSG.Notfallplaene
