@@ -54,11 +54,22 @@ namespace AustrianLawLean.LAG.Unterweisung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 195 Abs 1 Satz 2 und § 197 Abs 7: In welcher Sprache ist zu informieren und zu unterweisen? Wer Deutsch ausreichend kann, auf Deutsch oder verständlich; sonst in der Muttersprache oder sonst verständlich.
+/-- In welcher Sprache oder Form informiert und unterwiesen wird. -/
+inductive Sprachform where
+  | deutsch
+  | muttersprache
+  /-- Eine andere Form, die diese Person versteht. -/
+  | sonstVerstaendlich
+  | unverstaendlich
+  deriving DecidableEq, Repr
+
+/-- § 195 Abs 1 Satz 2 und § 197 Abs 7: Genügt die Sprache der Information und Unterweisung? Deutsch nur, wenn die Person es ausreichend kann; Muttersprache oder eine andere verständliche Form immer. Ob der Inhalt genügt, ist damit nicht gesagt.
     @key 20011524/p195/abs1/satz2
     @key 20011524/p197/abs7/satz2 -/
-def spracheGenuegt (deutschAusreichend muttersprachlichOderVerstaendlich : Bool) : Wertung :=
-  if deutschAusreichend then .offen else .ofBool muttersprachlichOderVerstaendlich
+def spracheGenuegt (deutschAusreichend : Bool) : Sprachform → Bool
+  | .deutsch => deutschAusreichend
+  | .muttersprache | .sonstVerstaendlich => true
+  | .unverstaendlich => false
 
 /-- § 195 Abs 5 Satz 1: Darf die Information der Einzelnen entfallen? Wenn Sicherheitsvertrauenspersonen bestellt oder ein Betriebsrat errichtet sind, diese informiert wurden und das zur Gefahrenverhütung ausreicht.
     @key 20011524/p195/abs5/satz1 -/
@@ -90,11 +101,11 @@ def unterweisungNoetig (a : Anlass) (nuetzlich : Wertung) : Wertung :=
   | .unfallOderBeinaheunfall => nuetzlich
   | .anderes => .offen
 
-/-- § 197 Abs 3: Genügt die Unterweisung Jugendlicher? Vor der Arbeitsaufnahme; in den Fällen des § 181 Abs 8 auch die gesetzliche Vertretung.
+/-- § 197 Abs 3: Genügt die Unterweisung Jugendlicher? Vor der Arbeitsaufnahme und über Gefahren, Maßnahmen, Einrichtungen und deren Benützung (`inhaltVollstaendig`); in den Fällen des § 181 Abs 8 auch die gesetzliche Vertretung.
     @key 20011524/p197/abs3/satz1
     @key 20011524/p197/abs3/satz2 -/
-def jugendUnterweisungGenuegt (vorArbeitsaufnahme fall181Abs8 vertretungUnterwiesen : Bool) : Bool :=
-  vorArbeitsaufnahme && (!fall181Abs8 || vertretungUnterwiesen)
+def jugendUnterweisungGenuegt (vorArbeitsaufnahme fall181Abs8 vertretungUnterwiesen : Bool) (inhaltVollstaendig : Wertung) : Wertung :=
+  .und (.ofBool (vorArbeitsaufnahme && (!fall181Abs8 || vertretungUnterwiesen))) inhaltVollstaendig
 
 /-- § 198 Abs 3: Schutzeinrichtung entfernen oder abschalten ist erlaubt, soweit aus arbeitstechnischen Gründen unbedingt notwendig (wie § 15 Abs 3 ASchG, `ASchG.Arbeitnehmerpflichten.verstoss`).
     @key 20011524/p198/abs3/satz1 -/
@@ -153,9 +164,11 @@ theorem lag_unterweisung_beispiele :
     unterweisungNoetig .arbeitsmittel .nein = .ja ∧ unterweisungNoetig .neueArbeitsstoffe .nein = .ja ∧
     unterweisungNoetig .verfahren .nein = .ja ∧ unterweisungNoetig .unfallOderBeinaheunfall .nein = .nein ∧
     unterweisungNoetig .unfallOderBeinaheunfall .ja = .ja ∧ unterweisungNoetig .anderes .ja = .offen ∧
-    jugendUnterweisungGenuegt true false false = true ∧ jugendUnterweisungGenuegt true true false = false ∧
-    jugendUnterweisungGenuegt true true true = true ∧ jugendUnterweisungGenuegt false false true = false ∧
-    spracheGenuegt false true = .ja ∧ spracheGenuegt false false = .nein ∧ spracheGenuegt true false = .offen ∧
+    jugendUnterweisungGenuegt true false false .ja = .ja ∧ jugendUnterweisungGenuegt true true false .ja = .nein ∧
+    jugendUnterweisungGenuegt true true true .ja = .ja ∧ jugendUnterweisungGenuegt false false true .ja = .nein ∧
+    jugendUnterweisungGenuegt true false false .offen = .offen ∧
+    spracheGenuegt true .deutsch = true ∧ spracheGenuegt false .deutsch = false ∧ spracheGenuegt false .muttersprache = true ∧
+    spracheGenuegt false .sonstVerstaendlich = true ∧ spracheGenuegt true .unverstaendlich = false ∧
     einzelinformationEntfaellt true true .ja = .ja ∧ einzelinformationEntfaellt true false .ja = .nein ∧
     einzelinformationEntfaellt false true .ja = .nein ∧ einzelinformationEntfaellt true true .offen = .offen ∧
     unfallZuMelden true false = true ∧ unfallZuMelden true true = false ∧ unfallZuMelden false false = false ∧

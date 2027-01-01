@@ -20,11 +20,11 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 
 ## Spannungen
 
-Keine eigene.
+* **Art:** Lücke. **Wortlaut:** § 192 Abs 4 lässt „Die Pflichten nach Abs. 1 bis 3“ entfallen; Abs 3 Satz 1 ist ein Verbot („darf nur erfolgen, wenn“). **Modell:** Fehlt bei kurzer gleichartiger Überlassung die vorgeschriebene Untersuchung, offen; bei Nichteignung bleibt das Verbot.
 
 ## Vergleich mit anderen Gesetzen
 
-§ 187 Abs 7 hat dieselben sieben Anlässe wie § 4 Abs 5 ASchG (`ASchG.Gefahrenermittlung.Anlass`). § 192 Abs 3 rechnet wie § 9 Abs 5 ASchG (`ASchG.MehrereArbeitgeber.ueberlassungErlaubt`). **Abweichend:** § 192 Abs 4 lässt die Informationspflichten bei kurzer gleichartiger Überlassung entfallen; § 9 ASchG hat diesen Absatz nicht.
+§ 187 Abs 7 hat dieselben sieben Anlässe wie § 4 Abs 5 ASchG (`ASchG.Gefahrenermittlung.Anlass`). § 192 Abs 3 rechnet wie § 9 Abs 5 ASchG (`ASchG.MehrereArbeitgeber.ueberlassungErlaubt`). **Abweichend:** § 192 Abs 4 lässt die Pflichten nach Abs 1 bis 3 bei kurzer gleichartiger Überlassung entfallen; § 9 ASchG hat diesen Absatz nicht.
 
 ## Nicht modelliert
 
@@ -87,7 +87,7 @@ def teile (frauenAmArbeitsplatz jugendlicheBeschaeftigt : Bool) : List Teil :=
     @key 20011524/p187/abs3/z9 -/
 def druckluft (ueberdruckMillibar : Nat) : Bool := 100 < ueberdruckMillibar
 
-/-- § 187 Abs 6 und 7: Ist zu überprüfen und anzupassen? Bei jedem der sieben Anlässe (gleich wie § 4 Abs 5 ASchG) ja; ohne genannten Anlass nur „erforderlichenfalls“, also offen.
+/-- § 187 Abs 6 und 7: Ist zu überprüfen (und, wo nötig, anzupassen)? Bei jedem der sieben Anlässe (gleich wie § 4 Abs 5 ASchG) ja; ohne genannten Anlass nur „erforderlichenfalls“, also offen.
     @key 20011524/p187/abs6
     @key 20011524/p187/abs7 -/
 def ueberpruefungNoetig (anlass : Option ASchG.Gefahrenermittlung.Anlass) : Wertung :=
@@ -100,10 +100,10 @@ def ueberpruefungNoetig (anlass : Option ASchG.Gefahrenermittlung.Anlass) : Wert
 def dokumenteGenuegen (schriftlich arbeitsplatzbezogen : Bool) (bezugErforderlich : Wertung) : Wertung :=
   .und (.ofBool schriftlich) (.oder (.ofBool arbeitsplatzbezogen) (.nicht bezugErforderlich))
 
-/-- § 189 Abs 2: Darf jemand in einen Bereich mit erheblichen oder spezifischen Gefahren? Nur mit ausreichenden Anweisungen.
+/-- § 189 Abs 2: Darf jemand in einen Bereich mit erheblichen oder spezifischen Gefahren? Ohne ausreichende Anweisungen nein; sonst steht Abs 2 nicht entgegen, erlaubt es aber auch nicht (offen).
     @key 20011524/p189/abs2 -/
 def zugangZuGefahrenbereich (erheblicheGefahr vorherAusreichendAngewiesen : Bool) : Wertung :=
-  if !erheblicheGefahr then .offen else .ofBool vorherAusreichendAngewiesen
+  if erheblicheGefahr && !vorherAusreichendAngewiesen then .nein else .offen
 
 /-- § 189 Abs 3 Satz 1: Darf jemand mit einer Arbeit nicht beschäftigt werden, weil die gesundheitliche Verfassung sie besonders gefährlich macht? Nur wenn dem Betrieb die Verfassung bekannt ist; sonst sagt der Satz nichts.
     @key 20011524/p189/abs3/satz1
@@ -116,14 +116,15 @@ def beschaeftigungVerbotenWegenVerfassung (verfassungBekannt : Bool) (besondereG
     @key 20011524/p191/abs4 -/
 def koordinationsPflicht (beschaeftigteMehrererArbeitgeber ueberlassung : Bool) : Bool := beschaeftigteMehrererArbeitgeber && !ueberlassung
 
-/-- § 192 Abs 3: Darf zu einer Tätigkeit mit vorgeschriebenen Untersuchungen überlassen werden? Nur untersucht und ohne Nichteignung (Rechnung wie § 9 Abs 5 ASchG, wo statt der Nichteignung eine Feststellung nach § 54 ASchG zählt).
+/-- § 192 Abs 3 und 4: Verbietet Abs 3 die Überlassung zu einer Tätigkeit mit vorgeschriebenen Untersuchungen? Ja ohne Untersuchung oder bei Nichteignung. `kurzeGleicheUeberlassung`: die Voraussetzungen des Abs 4 (`ueberlassungsPflichtenDuerfenEntfallen`); dann ist das Fehlen der Untersuchung offen, die Nichteignung nicht (§ 240 Abs 12). Grundrechnung wie § 9 Abs 5 ASchG, wo statt der Nichteignung eine Feststellung nach § 54 ASchG zählt.
     @key 20011524/p192/abs3/satz1 -/
-def ueberlassungZuUntersuchungsTaetigkeit (untersuchungVorgeschrieben untersucht ungeeignet : Bool) : Bool :=
-  ASchG.MehrereArbeitgeber.ueberlassungErlaubt untersuchungVorgeschrieben untersucht ungeeignet
+def ueberlassungNachAbs3Verboten (untersuchungVorgeschrieben untersucht ungeeignet : Bool) (kurzeGleicheUeberlassung : Wertung) : Wertung :=
+  if ASchG.MehrereArbeitgeber.ueberlassungErlaubt untersuchungVorgeschrieben untersucht ungeeignet then .nein
+  else if ungeeignet || kurzeGleicheUeberlassung = .nein then .ja else .offen
 
-/-- § 192 Abs 4: Dürfen die Informationspflichten der Überlassung entfallen? Gleiche Tätigkeit wie im Überlasserbetrieb, keine unterschiedlichen Gefahren, höchstens eine Woche (7 Tage). § 9 ASchG hat keine solche Ausnahme.
+/-- § 192 Abs 4: Dürfen die Pflichten nach Abs 1 bis 3 (Informationen, Unterlagen, Vergewisserung) entfallen? Gleiche Tätigkeit wie im Überlasserbetrieb, keine unterschiedlichen Gefahren, höchstens eine Woche (7 Tage). § 9 ASchG hat keine solche Ausnahme.
     @key 20011524/p192/abs4 -/
-def ueberlassungsInfosDuerfenEntfallen (gleicheTaetigkeit : Bool) (unterschiedlicheGefahren : Wertung) (tage : Nat) : Wertung :=
+def ueberlassungsPflichtenDuerfenEntfallen (gleicheTaetigkeit : Bool) (unterschiedlicheGefahren : Wertung) (tage : Nat) : Wertung :=
   .und (.ofBool (gleicheTaetigkeit && tage ≤ 7)) (.nicht unterschiedlicheGefahren)
 
 /-! ## Sätze -/
@@ -135,9 +136,9 @@ theorem lag_evaluierung_teile :
 
 /-- Befund (§ 192 Abs 4): Eine Woche genügt, der achte Tag nicht; andere Gefahren schließen aus, unklare lassen es offen. -/
 theorem lag_ueberlassung_eine_woche :
-    ueberlassungsInfosDuerfenEntfallen true .nein 7 = .ja ∧ ueberlassungsInfosDuerfenEntfallen true .nein 8 = .nein ∧
-    ueberlassungsInfosDuerfenEntfallen false .nein 1 = .nein ∧ ueberlassungsInfosDuerfenEntfallen true .ja 1 = .nein ∧
-    ueberlassungsInfosDuerfenEntfallen true .offen 1 = .offen := by decide
+    ueberlassungsPflichtenDuerfenEntfallen true .nein 7 = .ja ∧ ueberlassungsPflichtenDuerfenEntfallen true .nein 8 = .nein ∧
+    ueberlassungsPflichtenDuerfenEntfallen false .nein 1 = .nein ∧ ueberlassungsPflichtenDuerfenEntfallen true .ja 1 = .nein ∧
+    ueberlassungsPflichtenDuerfenEntfallen true .offen 1 = .offen := by decide
 
 /-- Befund: Weitere Ausgänge der §§ 185 bis 192. -/
 theorem lag_gefahrenverhuetung_beispiele :
@@ -146,10 +147,11 @@ theorem lag_gefahrenverhuetung_beispiele :
     druckluft 100 = false ∧ druckluft 101 = true ∧
     ueberpruefungNoetig (some .unfall) = .ja ∧ ueberpruefungNoetig none = .offen ∧
     dokumenteGenuegen true false .nein = .ja ∧ dokumenteGenuegen true false .ja = .nein ∧ dokumenteGenuegen false true .nein = .nein ∧
-    zugangZuGefahrenbereich true false = .nein ∧ zugangZuGefahrenbereich true true = .ja ∧ zugangZuGefahrenbereich false false = .offen ∧
+    zugangZuGefahrenbereich true false = .nein ∧ zugangZuGefahrenbereich true true = .offen ∧ zugangZuGefahrenbereich false false = .offen ∧
     beschaeftigungVerbotenWegenVerfassung true .ja = .ja ∧ beschaeftigungVerbotenWegenVerfassung false .ja = .offen ∧
     koordinationsPflicht true false = true ∧ koordinationsPflicht true true = false ∧ koordinationsPflicht false false = false ∧
-    ueberlassungZuUntersuchungsTaetigkeit true true false = true ∧ ueberlassungZuUntersuchungsTaetigkeit true false false = false ∧
-    ueberlassungZuUntersuchungsTaetigkeit true true true = false := by decide
+    ueberlassungNachAbs3Verboten true true false .nein = .nein ∧ ueberlassungNachAbs3Verboten true false false .nein = .ja ∧
+    ueberlassungNachAbs3Verboten true false false .ja = .offen ∧ ueberlassungNachAbs3Verboten true false false .offen = .offen ∧
+    ueberlassungNachAbs3Verboten true true true .ja = .ja ∧ ueberlassungNachAbs3Verboten false false false .nein = .nein := by decide
 
 end AustrianLawLean.LAG.Gefahrenverhuetung

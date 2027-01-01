@@ -48,10 +48,10 @@ namespace AustrianLawLean.LAG.Arbeitsmittel
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 217 Abs 5 Z 1: Darf jemand ein gefährliches Arbeitsmittel benutzen? Nur, wer eigens dazu beauftragt ist; für andere Arbeitsmittel sagt Z 1 nichts.
+/-- § 217 Abs 5 Z 1: Darf jemand ein gefährliches Arbeitsmittel benutzen? Ohne eigenen Auftrag nein. Mit Auftrag steht Z 1 nicht entgegen, andere Vorschriften (Unterweisung, Zustand) bleiben: offen.
     @key 20011524/p217/abs5/satz1
     @key 20011524/p217/abs5/z1 -/
-def gefaehrlichesMittelBenutzen (gefaehrlich beauftragt : Bool) : Wertung := if gefaehrlich then .ofBool beauftragt else .offen
+def gefaehrlichesMittelBenutzen (gefaehrlich beauftragt : Bool) : Wertung := if gefaehrlich && !beauftragt then .nein else .offen
 
 /-- § 217 Abs 5 Z 2: Wer darf instandsetzen, umbauen, reinigen und warten? Nur eigens befugte und speziell unterwiesene Personen.
     @key 20011524/p217/abs5/z2 -/
@@ -70,10 +70,10 @@ def trotzZustandBenutzbar (beschaedigungSicherheitsrelevant schutzFunktioniert :
     @key 20011524/p219/abs2 -/
 def veraenderteBenutzung (gefahrenanalyse massnahmenGetroffen : Bool) : Bool := gefahrenanalyse && massnahmenGetroffen
 
-/-- § 219 Abs 4: Vom Hersteller nicht vorgesehene Kombination: verträglich, analysiert und auf den Bereich der Analyse beschränkt. Für vorgesehene Kombinationen sagt Abs 4 nichts.
+/-- § 219 Abs 4: Vom Hersteller nicht vorgesehene Kombination: verträglich, analysiert und auf den Bereich der Analyse beschränkt, samt den nötigen zusätzlichen Maßnahmen (`beschraenkt`). Fehlt etwas: nein. Sonst steht Abs 4 nicht entgegen: offen.
     @key 20011524/p219/abs4 -/
 def kombinierteBenutzung (herstellerVorgesehen vertraeglich analysiert beschraenkt : Bool) : Wertung :=
-  if herstellerVorgesehen then .offen else .ofBool (vertraeglich && analysiert && beschraenkt)
+  if !herstellerVorgesehen && !(vertraeglich && analysiert && beschraenkt) then .nein else .offen
 
 /-- § 219 Abs 5: Ist ein außer Betrieb genommenes Arbeitsmittel in Ordnung? Entweder mit den Schutzvorrichtungen versehen oder demontiert, unzugänglich oder funktionsunfähig.
     @key 20011524/p219/abs5/satz1
@@ -95,12 +95,12 @@ theorem lag_pruefmaengel :
 
 /-- Befund: Beauftragung, Wartung, Zustand, Veränderung und Kombination. -/
 theorem lag_arbeitsmittel_beispiele :
-    gefaehrlichesMittelBenutzen true false = .nein ∧ gefaehrlichesMittelBenutzen true true = .ja ∧ gefaehrlichesMittelBenutzen false false = .offen ∧
+    gefaehrlichesMittelBenutzen true false = .nein ∧ gefaehrlichesMittelBenutzen true true = .offen ∧ gefaehrlichesMittelBenutzen false false = .offen ∧
     instandsetzenDurch true false = false ∧ instandsetzenDurch false true = false ∧ instandsetzenDurch true true = true ∧
     vermutungAusKennzeichnung true false = true ∧ vermutungAusKennzeichnung true true = false ∧ vermutungAusKennzeichnung false false = false ∧
     trotzZustandBenutzbar false true = true ∧ trotzZustandBenutzbar true true = false ∧ trotzZustandBenutzbar false false = false ∧
     veraenderteBenutzung true true = true ∧ veraenderteBenutzung true false = false ∧ veraenderteBenutzung false true = false ∧
-    kombinierteBenutzung false true true true = .ja ∧ kombinierteBenutzung false false true true = .nein ∧ kombinierteBenutzung false true false true = .nein ∧
+    kombinierteBenutzung false true true true = .offen ∧ kombinierteBenutzung false false true true = .nein ∧ kombinierteBenutzung false true false true = .nein ∧
     kombinierteBenutzung false true true false = .nein ∧ kombinierteBenutzung true false false false = .offen ∧
     ausserBetriebOk true false = true ∧ ausserBetriebOk false true = true ∧ ausserBetriebOk false false = false := by decide
 

@@ -23,7 +23,7 @@ Keine eigene.
 
 ## Vergleich mit anderen Gesetzen
 
-§§ 242 bis 255 folgen §§ 73 bis 84 ASchG. Gleich: Wege der Bestellung (`ASchG.Praeventivdienste.wegZulaessig`), 1,2 und 1,5 Stunden (`stundenNachAbs2`), 40 und 35 % (`anteileErfuellt`), 5 % (`neuberechnungNoetig`), zwei Stunden je Teil, Abstände der Begehungen. **Abweichend:** Saisonbetriebe 60 statt 30 Tage; kein 53-Personen-Zuschlag für Lehrlinge; kein Nachtarbeitszuschlag; kein Arbeitsschutzausschuss; Selbstwahrnehmung zählt je Arbeitsstätte statt insgesamt; Fachdienst seit 1. Juli 2022.
+§§ 242 bis 255 folgen §§ 73 bis 84 ASchG. Gleich: Wege der Bestellung (`ASchG.Praeventivdienste.wegZulaessig`), 1,2 und 1,5 Stunden (`stundenNachAbs2`), 40 und 35 % (`anteileErfuellt`), 5 % (`neuberechnungNoetig`), zwei Stunden je Teil, Abstände der Begehungen. **Abweichend:** Saisonbetriebe 60 statt 30 Tage; kein 53-Personen-Zuschlag für Lehrlinge; kein Nachtarbeitszuschlag; kein Arbeitsschutzausschuss in §§ 185 bis 255; Selbstwahrnehmung zählt je Arbeitsstätte statt insgesamt.
 
 ## Nicht modelliert
 
@@ -53,7 +53,7 @@ Keine eigene.
 * `@nicht-modelliert 20011524/p250: Sonstige Fachleute`
 * `@nicht-modelliert 20011524/p250a/abs2: Liste der Gesundheitsberufe, Eingabe `gesundheitsberuf``
 * `@nicht-modelliert 20011524/p250a/abs3/satz2: Höchstausmaß der Z 6 und 8 darf nicht überschritten werden, von den Höchstgrenzen dort erfasst`
-* `@nicht-modelliert 20011524/p250a/abs4-8: Leitung, Zusammenarbeit, Anerkennung von Ausbildungen`
+* `@nicht-modelliert 20011524/p250a/abs4-8: Leitung, Zusammenarbeit, Lehrgänge 2017 bis 2021 und Anerkennung ausländischer Ausbildungen (Eingabe `andererWeg`)`
 * `@nicht-modelliert 20011524/p251: Zusammenarbeit und gemeinsame Besichtigungen`
 * `@nicht-modelliert 20011524/p252: Meldung von Mängeln`
 * `@nicht-modelliert 20011524/p253: Abberufung und Beanstandung`
@@ -109,12 +109,14 @@ def untersuchungEinrechenbar (praeventionszeitMinuten aufgewendet : Nat) : Nat :
 def fachdienstEinrechenbar (tag : Datum) (praeventionszeitMinuten aufgewendet : Nat) : Option Nat :=
   if Datum.lt tag ⟨2022, 7, 1⟩ then none else some (min aufgewendet (praeventionszeitMinuten * 30 / 100))
 
-/-- § 250a Abs 1: Darf jemand als arbeitsmedizinischer Fachdienst beschäftigt werden? Ausbildung und mindestens zwei Jahre Erfahrung in einem Gesundheitsberuf, dazu mindestens 208 Stunden Ausbildung an einer Akademie für Arbeitsmedizin. Vor dem 1. Juli 2022 offen.
+/-- § 250a Abs 1: Darf jemand als arbeitsmedizinischer Fachdienst beschäftigt werden? Ausbildung und mindestens zwei Jahre Erfahrung in einem Gesundheitsberuf, dazu mindestens 208 Stunden Ausbildung an einer Akademie für Arbeitsmedizin. `andererWeg`: Lehrgang der Jahre 2017 bis 2021 (Abs 6) oder anerkannte ausländische Ausbildung (Abs 7 und 8); dann offen statt nein. Vor dem 1. Juli 2022 offen.
     @key 20011524/p250a/abs1/satz1
     @key 20011524/p250a/abs1/z1
     @key 20011524/p250a/abs1/z2 -/
-def fachdienstBeschaeftigbar (tag : Datum) (gesundheitsberuf : Bool) (erfahrungJahre ausbildungStunden : Nat) : Wertung :=
-  if Datum.lt tag ⟨2022, 7, 1⟩ then .offen else .ofBool (gesundheitsberuf && 2 ≤ erfahrungJahre && 208 ≤ ausbildungStunden)
+def fachdienstBeschaeftigbar (tag : Datum) (gesundheitsberuf : Bool) (erfahrungJahre ausbildungStunden : Nat) (andererWeg : Bool) : Wertung :=
+  if Datum.lt tag ⟨2022, 7, 1⟩ then .offen
+  else if gesundheitsberuf && 2 ≤ erfahrungJahre && 208 ≤ ausbildungStunden then .ja
+  else if andererWeg then .offen else .nein
 
 /-- Die Arbeitsstätte für die Betreuung durch Begehungen (§ 245 Abs 2 und 3). -/
 structure Staette where
@@ -161,12 +163,12 @@ def selbstWahrnehmen (arbeitnehmerInDerStaette : Nat) (fachkenntnisse grundkennt
 def praeventionszentrumMoeglich (s : Staette) (beschaeftigteInsgesamt : Nat) (fachkundigesPersonal : Bool) : Bool :=
   bisZu50 s && decide (beschaeftigteInsgesamt ≤ 250) && !fachkundigesPersonal
 
-/-- § 246 Abs 5 Satz 3: Letzter Tag, an dem das Zentrum die Inspektion von einer Ablehnung verständigt haben muss: binnen zwei Wochen.
+/-- § 246 Abs 5 Satz 3: Letzter Tag, an dem das Zentrum die Inspektion von einer Ablehnung verständigt haben muss: binnen zwei Wochen. Fällt der Tag auf ein Wochenende, ist eine Verlängerung nicht gerechnet.
     @key 20011524/p246/abs5/satz3 -/
 def ablehnungMeldenBis (ablehnung : Datum) : Datum := ablehnung.plusTage 14
 
 -- Gleichwertiger Mutant: Die Zahl der Nachtarbeiter (hier 0) geht in `stundenNachAbs2` nicht ein.
-/-- § 254 Abs 2: Präventionszeit in Stunden: 1,2 je Büro- und 1,5 je sonstigem Arbeitsplatz (Beschäftigte in Hundertsteln, Teilzeit anteilig), kaufmännisch gerundet. Anders als § 82a Abs 3 ASchG erhöht Nachtarbeit nichts.
+/-- § 254 Abs 2: Präventionszeit in Stunden: 1,2 je Büro- und 1,5 je sonstigem Arbeitsplatz (Beschäftigte in Hundertsteln, Teilzeit anteilig), kaufmännisch gerundet. Anders als § 82a Abs 3 ASchG erhöht Nachtarbeit nichts. Maßgeblich erst in Arbeitsstätten über 50; bis 50 gelten die Begehungen (§ 254 Abs 1 mit § 245, `bisZu50`).
     @key 20011524/p254/abs2/satz1
     @key 20011524/p254/abs2/z1
     @key 20011524/p254/abs2/z2
@@ -202,10 +204,10 @@ theorem lag_begehungsabstand :
     begehungsintervall ⟨10, none, true⟩ = some 3 ∧ begehungsintervall ⟨11, none, true⟩ = some 1 ∧
     begehungsintervall ⟨50, none, false⟩ = some 1 ∧ begehungsintervall ⟨51, none, false⟩ = none := by decide
 
-/-- Befund (§ 254 gegen § 82a Abs 3 ASchG): Zehn Vollzeitkräfte im Stall: 15 Stunden; Nachtarbeit ändert nur im ASchG. -/
+/-- Befund (§ 254 gegen § 82a Abs 3 ASchG): 60 Vollzeitkräfte an sonstigen Arbeitsplätzen: 90 Stunden; Nachtarbeit ändert nur im ASchG etwas (dort in Zehntelstunden: 910 bei zwei Personen mit genug Nächten). -/
 theorem lag_praeventionszeit_ohne_nacht :
-    praeventionszeitStunden 0 1000 = 15 ∧ praeventionszeitStunden 1000 0 = 12 ∧
-    ASchG.Praeventivdienste.praeventionszeit ⟨0, 1000, 2⟩ = 160 ∧ neuberechnungNoetig 100 106 = true ∧ neuberechnungNoetig 100 105 = false ∧ neuberechnungNoetig 1000 1051 = true ∧ neuberechnungNoetig 1051 1000 = false ∧
+    praeventionszeitStunden 0 6000 = 90 ∧ praeventionszeitStunden 6000 0 = 72 ∧
+    ASchG.Praeventivdienste.praeventionszeit ⟨0, 6000, 2⟩ = 910 ∧ neuberechnungNoetig 100 106 = true ∧ neuberechnungNoetig 100 105 = false ∧ neuberechnungNoetig 1000 1051 = true ∧ neuberechnungNoetig 1051 1000 = false ∧
     anteileErfuellt 150 60 53 37 = true ∧ anteileErfuellt 150 59 53 38 = false ∧ aufteilungOk [20, 30] = true ∧ aufteilungOk [19] = false := by decide
 
 /-- Befund: Selbst wahrnehmen, Präventionszentrum, Einrechnung, Fachdienst. -/
@@ -222,9 +224,10 @@ theorem lag_praevention_beispiele :
 /-- Befund: Fachdienst und Ablehnung mit Datum. -/
 theorem lag_fachdienst_ab_2022 :
     fachdienstEinrechenbar ⟨2022, 6, 30⟩ 1000 500 = none ∧ fachdienstEinrechenbar ⟨2022, 7, 1⟩ 1000 500 = some 300 ∧
-    fachdienstBeschaeftigbar ⟨2022, 6, 30⟩ true 5 300 = .offen ∧ fachdienstBeschaeftigbar ⟨2022, 7, 1⟩ true 2 208 = .ja ∧
-    fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ true 1 208 = .nein ∧ fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ true 2 207 = .nein ∧
-    fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ false 9 999 = .nein ∧ ablehnungMeldenBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ ∧
+    fachdienstBeschaeftigbar ⟨2022, 6, 30⟩ true 5 300 false = .offen ∧ fachdienstBeschaeftigbar ⟨2022, 7, 1⟩ true 2 208 false = .ja ∧
+    fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ true 1 208 false = .nein ∧ fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ true 2 207 false = .nein ∧
+    fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ false 9 999 false = .nein ∧
+    fachdienstBeschaeftigbar ⟨2027, 1, 1⟩ true 2 0 true = .offen ∧ ablehnungMeldenBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ ∧
     erstbegehungBueroOk ⟨2022, 6, 30⟩ true true true = .offen ∧ erstbegehungBueroOk ⟨2022, 7, 1⟩ true true true = .ja ∧
     erstbegehungBueroOk ⟨2027, 1, 1⟩ true true false = .nein ∧ erstbegehungBueroOk ⟨2027, 1, 1⟩ false true false = .offen ∧
     erstbegehungBueroOk ⟨2027, 1, 1⟩ true false false = .offen := by decide +kernel

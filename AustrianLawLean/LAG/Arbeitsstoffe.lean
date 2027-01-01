@@ -19,11 +19,11 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 
 ## Spannungen
 
-* **Art:** Redaktionsfehler. **Wortlaut:** § 230 Abs 1: „krebserzeugende (Gefahrenklasse 3.5 – Keimzellmutagenität)“; § 47 Abs 1 ASchG: „krebserzeugende (Gefahrenklasse 3.6 – Karzinogenität), erbgutverändernde (Gefahrenklasse 3.5 – Keimzellmutagenität)“. Offensichtlich ist eine Zeile ausgefallen. **Modell:** krebserzeugend ja, erbgutverändernd offen.
+* **Art:** Redaktionsfehler. **Wortlaut:** § 230 Abs 1: „krebserzeugende (Gefahrenklasse 3.5 – Keimzellmutagenität)“; § 47 Abs 1 ASchG: „krebserzeugende (Gefahrenklasse 3.6 – Karzinogenität), erbgutverändernde (Gefahrenklasse 3.5 – Keimzellmutagenität)“. Vermutlich sind die Worte dazwischen ausgefallen; schon das Bundesgesetzblatt (BGBl. I Nr. 78/2021) hat die Lücke (`site/fehler/lag-230-abs-1-erbgutveraendernde.md`). **Modell:** krebserzeugend ja, erbgutverändernd offen.
 
 ## Vergleich mit anderen Gesetzen
 
-§§ 224, 225 und 230 bauen wie §§ 41, 42 und 47 ASchG; `ASchG.ArbeitsstoffeErsetzen` rechnet Kauf, Ermittlung, Ersatz, Meldefrist und Untersagung. **Abweichend:** § 225 Abs 5 und 6 fragen bei biologischen Stoffen nicht nach der Beabsichtigung; § 230 Abs 1 LAG nennt erbgutverändernde Stoffe nicht, § 47 Abs 1 ASchG schon.
+§§ 224, 225 und 230 bauen wie §§ 41, 42 und 47 ASchG; `ASchG.ArbeitsstoffeErsetzen` rechnet Kauf, Ermittlung, Ersatz, Meldefrist und Untersagung. § 225 Abs 5 und 6 entsprechen § 42 Abs 5 und 6 ASchG; ob eine Verwendung ohne Absicht zu melden ist, sagt das Gesetz nicht ausdrücklich (im ASchG-Modul aus der Verordnung), hier ebenso offen. **Abweichend:** § 230 Abs 1 LAG nennt erbgutverändernde Stoffe nicht, § 47 Abs 1 ASchG schon.
 
 ## Nicht modelliert
 
@@ -93,14 +93,13 @@ def verboten (s : Stoffart) (gleichwertigerErsatz aufwandVertretbar : Wertung) :
   | .krebsverdacht => if Wertung.und gleichwertigerErsatz aufwandVertretbar = gleichwertigerErsatz then gleichwertigerErsatz else .offen
   | _ => ASchG.ArbeitsstoffeErsetzen.verbotenWegenErsatz s gleichwertigerErsatz aufwandVertretbar
 
-/-- § 225 Abs 5 und 6: Welche Meldung an die Land- und Forstwirtschaftsinspektion ist vor der Verwendung nötig? Biologische Stoffe der Gruppen 2 bis 4: beim ersten Mal 30 Tage vorher; später nur nach wesentlicher Änderung (`neuMelden`). Krebserzeugende, erbgutverändernde, fortpflanzungsgefährdende: vor dem Beginn.
+/-- § 225 Abs 5 und 6: Welche Meldung an die Land- und Forstwirtschaftsinspektion ist vor der Verwendung nötig? Biologische Stoffe der Gruppen 2 bis 4: beim ersten Mal 30 Tage vorher, wenn die Verwendung beabsichtigt ist; kommt der Stoff bei der Arbeit nur vor (etwa Keime im Stall), offen, wie im ASchG. Später nur nach wesentlicher Änderung (offen). Krebserzeugende, erbgutverändernde, fortpflanzungsgefährdende: vor dem Beginn. Andere gefährliche Stoffe: Eine Verordnung kann die Meldung verlangen (§ 231 Abs 2), offen.
     @key 20011524/p225/abs5
     @key 20011524/p225/abs6/satz1 -/
-def meldung (s : Stoffart) (erstmals : Bool) : Meldung :=
+def meldung (s : Stoffart) (beabsichtigt erstmals : Bool) : Meldung :=
   match s with
-  | .krebsverdacht => .offen
-  | .andererGefaehrlicher => .keine
-  | .biologisch g => if g == .eins then .keine else if erstmals then .dreissigTageVorher else .offen
+  | .krebsverdacht | .andererGefaehrlicher => .offen
+  | .biologisch g => if g == .eins then .keine else if erstmals && beabsichtigt then .dreissigTageVorher else .offen
   | _ => if erstmals then .vorBeginn else .offen
 
 /-- § 225 Abs 6 Satz 1: Letzter Tag der Meldung biologischer Stoffe, wenn die Arbeit an diesem Tag beginnt (30 Tage vorher, wie § 42 Abs 6 ASchG). Wochenende: nicht geregelt, früher melden.
@@ -121,7 +120,7 @@ def untersagen (s : Stoffart) (verlangt begruendet antrag : Bool) : Bool := ASch
 def geschlossenesSystemNoetig (s : Stoffart) (moeglich : Wertung) : Wertung :=
   if ASchG.ArbeitsstoffeErsetzen.streng s then .oder moeglich .offen else .offen
 
-/-- § 227 Abs 5 mit Abs 2: Darf ein gefährlicher Stoff verwendet werden? Gekennzeichnet; ohne Kennzeichnung nur, wenn Art oder Vorgang ihr entgegenstehen und anders ausreichend informiert und unterwiesen wird.
+/-- § 227 Abs 5 mit Abs 2: Ist die Kennzeichnung für die Verwendung eines gefährlichen Stoffs in Ordnung? Andere Verbote, etwa § 225, bleiben. Gekennzeichnet; ohne Kennzeichnung nur, wenn Art oder Vorgang ihr entgegenstehen und anders ausreichend informiert und unterwiesen wird.
     @key 20011524/p227/abs2/satz1
     @key 20011524/p227/abs2/satz2
     @key 20011524/p227/abs5 -/
@@ -165,9 +164,10 @@ theorem lag_gefaehrlich :
 
 /-- Befund (§ 225 Abs 5, 6): Erstmals verwendete biologische Stoffe 30 Tage vorher; 30 Tage nach dem 1. März ist der 30. Jänner. -/
 theorem lag_meldung_dreissig_tage :
-    meldung (.biologisch .zwei) true = .dreissigTageVorher ∧ meldung (.biologisch .zwei) false = .offen ∧
-    meldung (.biologisch .eins) true = .keine ∧ meldung .erbgutveraendernd true = .vorBeginn ∧
-    meldung .erbgutveraendernd false = .offen ∧ meldung .andererGefaehrlicher true = .keine ∧ meldung .krebsverdacht true = .offen ∧
+    meldung (.biologisch .zwei) true true = .dreissigTageVorher ∧ meldung (.biologisch .zwei) true false = .offen ∧
+    meldung (.biologisch .zwei) false true = .offen ∧
+    meldung (.biologisch .eins) true true = .keine ∧ meldung .erbgutveraendernd true true = .vorBeginn ∧
+    meldung .erbgutveraendernd true false = .offen ∧ meldung .andererGefaehrlicher true true = .offen ∧ meldung .krebsverdacht true true = .offen ∧
     meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ ∧ alsZulaessigAnnehmen ⟨2027, 1, 30⟩ ⟨2027, 3, 1⟩ false = true ∧
     alsZulaessigAnnehmen ⟨2027, 1, 30⟩ ⟨2027, 2, 28⟩ false = false ∧ alsZulaessigAnnehmen ⟨2027, 1, 30⟩ ⟨2027, 3, 1⟩ true = false := by decide +kernel
 

@@ -19,6 +19,7 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 ## Spannungen
 
 * **Art:** Lücke. **Wortlaut:** § 212 Abs 4 zählt Z 1 und Z 2 ohne Bindewort auf. **Modell:** beide erfüllt ja, keine nein, genau eine offen.
+* **Art:** Widerspruch. **Wortlaut:** § 210 Abs 3 Satz 5 verlangt eine in Erster Hilfe ausgebildete Person „In jeder exponiert gelegenen und besonders gefährdeten Arbeitsstätte oder auswärtigen Arbeitsstelle“; § 202 Abs 2 nimmt auswärtige Arbeitsstellen von § 210 Abs 2 bis 5 aus. **Modell:** in der Arbeitsstätte ja, auswärts offen.
 
 ## Vergleich mit anderen Gesetzen
 
@@ -97,14 +98,17 @@ inductive Regel where
 def gilt (ort : Ort) (r : Regel) : Bool :=
   ort != .feldWaldOderAuswaerts || r == .ersteHilfeGrundsatz || r == .wohnen
 
-/-- § 208 Abs 2: Wer darf motorisch angetriebene Fahrzeuge lenken? Nur mit nachgewiesener Eignung und Ausbildung.
+/-- § 208 Abs 2: Verbietet der Absatz, jemanden ein motorisch angetriebenes Fahrzeug lenken zu lassen? In der Arbeitsstätte ja, solange Eignung und Ausbildung nicht beide nachgewiesen sind. Auf Feld und Wald ist der Absatz nicht anzuwenden (§ 202 Abs 2); andere Vorschriften, etwa über den Führerschein, sind nicht gerechnet.
     @key 20011524/p208/abs2 -/
-def darfFahrzeugLenken (eignungNachgewiesen ausbildungNachgewiesen : Bool) : Bool := eignungNachgewiesen && ausbildungNachgewiesen
+def lenkenNach208Verboten (ort : Ort) (eignungNachgewiesen ausbildungNachgewiesen : Bool) : Bool :=
+  gilt ort .einrichtungUndBau && !(eignungNachgewiesen && ausbildungNachgewiesen)
 
-/-- § 210 Abs 3 Satz 5: Muss eine in Erster Hilfe ausgebildete Person tätig sein? Ja in jeder exponiert gelegenen und besonders gefährdeten Stätte; sonst richtet sich die Zahl nach Anwesenden und Gefahr (offen).
+/-- § 210 Abs 3 Satz 5: Muss eine in Erster Hilfe ausgebildete Person tätig sein? Ja in jeder exponiert gelegenen und besonders gefährdeten Arbeitsstätte; auswärts offen (siehe Spannungen); sonst richtet sich die Zahl nach Anwesenden und Gefahr (offen).
     @key 20011524/p210/abs3/satz5 -/
-def ausgebildeterErsthelferNoetig (exponiertGelegen besondersGefaehrdet : Bool) : Wertung :=
-  if exponiertGelegen && besondersGefaehrdet then .ja else .offen
+def ausgebildeterErsthelferNoetig (ort : Ort) (exponiertGelegen besondersGefaehrdet : Bool) : Wertung :=
+  if gilt ort .ersteHilfeAusstattung && exponiertGelegen && besondersGefaehrdet then .ja else .offen
+
+/-! Die folgenden Funktionen zu §§ 211 und 212 gelten für Arbeitsstätten in Gebäuden und am Betriebsgelände, nicht für Feld, Wald und auswärtige Stellen (`gilt`, § 202 Abs 2). -/
 
 /-- § 211 Abs 5 Satz 1: Müssen Wasch- und Umkleideräume vorhanden sein? Bei regelmäßig mehr als zwölf Beschäftigten ja.
     @key 20011524/p211/abs5/satz1 -/
@@ -115,7 +119,7 @@ def waschraeumeNoetig (regelmaessigBeschaeftigt : Nat) : Wertung := if 12 < rege
 def umkleideraumNoetig (besondereKleidung hygieneGesundheitSitte : Bool) (regelmaessigBeschaeftigt : Nat) : Wertung :=
   if besondereKleidung || hygieneGesundheitSitte || 12 < regelmaessigBeschaeftigt then .ja else .offen
 
-/-- § 211 Abs 2 Satz 2 und Abs 5 Satz 2: Getrennte Toiletten, Waschgelegenheiten und Umkleideräume bei mindestens fünf Arbeitnehmerinnen und fünf Arbeitnehmern; sonst genügt die getrennte Nutzung.
+/-- § 211 Abs 2 Satz 2 und Abs 5 Satz 2: Getrennte Toiletten, Waschgelegenheiten und Umkleideräume bei mindestens fünf Arbeitnehmerinnen und fünf Arbeitnehmern; sonst genügt bei Waschgelegenheiten und Umkleideräumen die getrennte Nutzung, für Toiletten sagt Abs 2 nichts.
     @key 20011524/p211/abs2/satz2
     @key 20011524/p211/abs5/satz2 -/
 def getrennteEinrichtungen (arbeitnehmerinnen arbeitnehmer : Nat) : Bool := 5 ≤ arbeitnehmerinnen && 5 ≤ arbeitnehmer
@@ -182,7 +186,7 @@ theorem lag_feld_und_wald :
     gilt .feldWaldOderAuswaerts .ersteHilfeGrundsatz = true ∧ gilt .feldWaldOderAuswaerts .wohnen = true ∧
     gilt .gebaeude .sanitaerSozial = true ∧ gilt .imFreienAmBetriebsgelaende .rauchen = true := by decide
 
-/-- Befund (§ 211 gegen § 27 ASchG): Schutzkleidung allein verlangt in der Landwirtschaft einen Umkleideraum, auch bei einer Person; das ASchG verlangt ihn nur ab mehr als zwölf. -/
+/-- Befund (§ 211 gegen § 27 ASchG): Schutzkleidung allein verlangt in der Landwirtschaft einen Umkleideraum, auch bei einer Person; das ASchG verlangt ihn wegen der Kleidung nur ab mehr als zwölf. -/
 theorem lag_umkleide_ab_einer :
     umkleideraumNoetig true false 1 = .ja ∧ umkleideraumNoetig false false 12 = .offen ∧ umkleideraumNoetig false false 13 = .ja ∧
     umkleideraumNoetig false true 1 = .ja ∧ waschraeumeNoetig 12 = .offen ∧ waschraeumeNoetig 13 = .ja := by decide
@@ -205,8 +209,10 @@ theorem lag_unterkunft_beispiele :
     wohnraumNach213 true false = true ∧ wohnraumNach213 true true = false ∧ wohnraumNach213 false false = false ∧
     kvAbweichungMoeglich true .kleiderkaesten211Abs3 = .ja ∧ kvAbweichungMoeglich true .einrichtung214Abs2 = .ja ∧
     kvAbweichungMoeglich true .andere = .offen ∧ kvAbweichungMoeglich false .einrichtung214Abs2 = .offen ∧
-    darfFahrzeugLenken true false = false ∧ darfFahrzeugLenken false true = false ∧ darfFahrzeugLenken true true = true ∧
-    ausgebildeterErsthelferNoetig true true = .ja ∧ ausgebildeterErsthelferNoetig true false = .offen ∧
+    lenkenNach208Verboten .gebaeude true false = true ∧ lenkenNach208Verboten .imFreienAmBetriebsgelaende false true = true ∧
+    lenkenNach208Verboten .gebaeude true true = false ∧ lenkenNach208Verboten .feldWaldOderAuswaerts false false = false ∧
+    ausgebildeterErsthelferNoetig .gebaeude true true = .ja ∧ ausgebildeterErsthelferNoetig .gebaeude true false = .offen ∧
+    ausgebildeterErsthelferNoetig .gebaeude false true = .offen ∧ ausgebildeterErsthelferNoetig .feldWaldOderAuswaerts true true = .offen ∧
     rauchenVerboten .gebaeude .zigarette 1 .nein = .ja ∧ rauchenVerboten .feldWaldOderAuswaerts .zigarette 1 .nein = .offen ∧
     raucherraumOk .anderer true .ja .ja .nein = .ja := by decide
 

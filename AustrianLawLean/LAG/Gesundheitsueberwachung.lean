@@ -69,7 +69,7 @@ def untersuchungPflicht : Taetigkeit → Wertung
   | .berufskrankheitMitProphylaxe | .atemschutz | .hitze | .laerm => .ja
   | .andere => .offen
 
-/-- § 240 Abs 1 und 12 Satz 2 und 3: Darf jemand mit der Tätigkeit beschäftigt werden? Nur mit Eignungsuntersuchung vor der Aufnahme, bei Fortdauer mit den Folgeuntersuchungen und ohne festgestellte Nichteignung, solange eine Folgeuntersuchung sie nicht aufhebt.
+/-- § 240 Abs 1 und 12 Satz 2 und 3: Ist bei einer Tätigkeit nach Abs 1 oder 2 die Beschäftigung nach diesen Absätzen zulässig? Nur mit Eignungsuntersuchung vor der Aufnahme, bei Fortdauer mit den Folgeuntersuchungen und ohne festgestellte Nichteignung, solange eine Folgeuntersuchung sie nicht aufhebt.
     @key 20011524/p240/abs12/satz2
     @key 20011524/p240/abs12/satz3 -/
 def beschaeftigungZulaessig (eignungVorAufnahme fortdauer folgeuntersuchungenRegelmaessig nichteignungFestgestellt eignungSpaeterWiederFestgestellt : Bool) : Bool :=
@@ -87,11 +87,11 @@ inductive Kostentraeger where
 def zahlt (untersuchungNachAbs3 aufKostenEinesVersicherungstraegers : Bool) : Kostentraeger :=
   if untersuchungNachAbs3 && aufKostenEinesVersicherungstraegers then .versicherungstraeger else .betrieb
 
-/-- § 240 Abs 4 Satz 3 und 4: Hat der Betrieb gegen die Unfallversicherung Anspruch auf Kostenersatz? Bei Gefahr einer Berufskrankheit; auch für die Eignungsuntersuchung unmittelbar vor einer versicherungspflichtigen Tätigkeit.
+/-- § 240 Abs 4 Satz 3 und 4: Hat der Betrieb gegen die Unfallversicherung Anspruch auf Kostenersatz? Nur bei Gefahr einer Berufskrankheit. Dann für schon Beschäftigte und auch für die Eignungsuntersuchung unmittelbar vor Aufnahme einer Tätigkeit, die die Versicherungspflicht erst auslöst.
     @key 20011524/p240/abs4/satz3
     @key 20011524/p240/abs4/satz4 -/
-def kostenersatzUV (berufskrankheitsGefahr eignungVorPflichtausloesenderTaetigkeit : Bool) : Bool :=
-  berufskrankheitsGefahr || eignungVorPflichtausloesenderTaetigkeit
+def kostenersatzUV (berufskrankheitsGefahr schonBeschaeftigt unmittelbarVorAufnahme : Bool) : Bool :=
+  berufskrankheitsGefahr && (schonBeschaeftigt || unmittelbarVorAufnahme)
 
 /-- § 240 Abs 20 Satz 4 und 5: Bis wann bewahrt die Inspektion den elektronischen Befund auf, bevor sie ihn löscht: zehn Jahre ab Übermittlung, gelöscht mit Ablauf dieses Kalenderjahres. Im Einzelfall kann verlängert werden.
     @key 20011524/p240/abs20/satz4 -/
@@ -113,7 +113,8 @@ theorem lag_nichteignung_verbot :
 /-- Befund: Kosten und Ersatz. -/
 theorem lag_untersuchungskosten :
     zahlt false false = .betrieb ∧ zahlt false true = .betrieb ∧ zahlt true false = .betrieb ∧ zahlt true true = .versicherungstraeger ∧
-    kostenersatzUV true false = true ∧ kostenersatzUV false true = true ∧ kostenersatzUV false false = false ∧
+    kostenersatzUV true true false = true ∧ kostenersatzUV true false true = true ∧ kostenersatzUV true false false = false ∧
+    kostenersatzUV false true true = false ∧
     befundLoeschung ⟨2027, 3, 1⟩ = ⟨2037, 12, 31⟩ := by decide
 
 end AustrianLawLean.LAG.Gesundheitsueberwachung

@@ -23,7 +23,7 @@ Keine eigene.
 
 ## Vergleich mit anderen Gesetzen
 
-**Abweichend von § 10 ASchG:** Schwelle „dauernd mindestens zehn“ statt „regelmäßig mehr als 10“; bei mehr als 50 zwei Personen (ASchG: gesonderte Bestellung je Arbeitsstätte); vier Wochen, ein Drittel und vier Jahre sind gleich (`mindestensEinDrittel` aus dem ASchG). § 194 Abs 5 kennt keinen Arbeitsschutzausschuss (nicht gerechnet).
+**Abweichend von § 10 ASchG:** Schwelle „dauernd mindestens zehn“ statt „regelmäßig mehr als 10“; die Zahl zwei ab mehr als 50 steht im Gesetz selbst (§ 10 ASchG nennt keine Zahl; die Verordnung dazu ist nicht verglichen); vier Wochen, ein Drittel und vier Jahre sind gleich (`mindestensEinDrittel` aus dem ASchG). § 194 Abs 5 kennt keinen Arbeitsschutzausschuss (nicht gerechnet).
 
 ## Nicht modelliert
 
@@ -58,7 +58,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     @key 20011524/p193/abs1/satz2 -/
 def mindestzahl (dauerndBeschaeftigt : Nat) : Nat := if 50 < dauerndBeschaeftigt then 2 else if 10 ≤ dauerndBeschaeftigt then 1 else 0
 
-/-- § 193 Abs 2 und 3: Ist die Bestellung wirksam? Mit Betriebsrat braucht sie dessen Zustimmung; ohne Betriebsrat sind alle zu informieren, und ein Drittel (`einwendende`) kann binnen vier Wochen schriftlich widersprechen. Bestellbar ist nur, wer die persönlichen und fachlichen Voraussetzungen erfüllt.
+/-- § 193 Abs 2 und 3: Ist die Bestellung wirksam? Mit Betriebsrat braucht sie dessen Zustimmung; ohne Betriebsrat sind alle zu informieren, und ein Drittel (`einwendende`) kann binnen vier Wochen schriftlich widersprechen. `einwendende`: wer binnen vier Wochen schriftlich Einwände erhoben hat. Bestellbar sind nur Arbeitnehmerinnen und Arbeitnehmer, und nur, wer die persönlichen und fachlichen Voraussetzungen erfüllt.
     @key 20011524/p193/abs2/satz1
     @key 20011524/p193/abs2/satz3
     @key 20011524/p193/abs2/satz4
@@ -67,7 +67,7 @@ def bestellungWirksam (betriebsrat betriebsratStimmtZu alleSchriftlichInformiert
   voraussetzungenErfuellt &&
   (if betriebsrat then betriebsratStimmtZu else alleSchriftlichInformiert && !ASchG.Sicherheitsvertrauenspersonen.mindestensEinDrittel beschaeftigte einwendende)
 
-/-- § 193 Abs 2 Satz 1: Bis wann läuft eine Bestellung auf vier Jahre? Vor dem Tag der Bestellung ist nichts gerechnet. Der genaue letzte Tag bei Jahresfristen ist nicht geregelt; der vierte Jahrestag bleibt offen.
+/-- § 193 Abs 2 Satz 1: Läuft eine Bestellung auf vier Jahre noch (ohne vorzeitige Abberufung)? Vor dem Tag der Bestellung ist nichts gerechnet. Der genaue letzte Tag bei Jahresfristen ist nicht geregelt; der vierte Jahrestag bleibt offen.
     @key 20011524/p193/abs2/satz1 -/
 def bestellungLaeuft (bestellt tag : Datum) : Wertung :=
   if Datum.lt tag bestellt then .offen

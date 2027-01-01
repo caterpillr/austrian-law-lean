@@ -22,7 +22,7 @@ open AustrianLawLean.LAG
 /-- **Frage:** Ich soll auf einem Betrieb in Österreich ganz allein in einem abgelegenen Waldstück Bäume aufarbeiten. Niemand schaut nach mir. Darf der Betrieb das verlangen?
     **Antwort:** Nein. An abgelegenen und an besonders unfallgefährlichen Arbeitsplätzen darf jemand nur allein arbeiten, wenn eine wirksame Überwachung sichergestellt ist (§ 232 Abs 5 LAG). -/
 theorem frage_allein_im_wald :
-    Arbeitsvorgaenge.alleinarbeitErlaubt false true false = .nein ∧ Arbeitsvorgaenge.alleinarbeitErlaubt false true true = .ja := by decide
+    Arbeitsvorgaenge.alleinarbeitErlaubt false true false = .nein := by decide
 
 /-- **Frage:** Wir arbeiten in Österreich den ganzen Tag auf Feldern außerhalb des Hofs. Muss der Betrieb dort nach dem Landarbeitsgesetz Toiletten und Aufenthaltsräume wie am Hof bereitstellen?
     **Antwort:** Nein. Auf Felder, Wälder und sonstige Flächen außerhalb der verbauten Fläche sind die Regeln über Sanitär- und Aufenthaltsräume nicht anzuwenden (§ 202 Abs 2 LAG). Der Grundsatz der Ersten Hilfe gilt auch dort. -/
@@ -78,14 +78,14 @@ theorem frage_ernte_begehungen :
     Praeventivdienste.bisZu50 ⟨90, some (40, 45), false⟩ = true ∧
       AustrianLawLean.ASchG.Praeventivdienste.bisZu50 { regelmaessig := 90, wechselnd := some (40, 45) } = false := by decide
 
-/-- **Frage:** Zwei unserer Beschäftigten in Österreich arbeiten viel in der Nacht. Bekommen wir dafür nach dem Landarbeitsgesetz mehr Präventionszeit vorgeschrieben?
-    **Antwort:** Nein. Das Landarbeitsgesetz rechnet die Präventionszeit nach Köpfen an Büro- und sonstigen Arbeitsplätzen, ohne Zuschlag für Nachtarbeit (§ 254 Abs 2 LAG). Für andere Betriebe gibt es diesen Zuschlag. -/
+/-- **Frage:** In unserer Arbeitsstätte in Österreich sind 60 Vollzeitkräfte beschäftigt, keine davon im Büro. Zwei arbeiten viel in der Nacht. Bekommen wir dafür nach dem Landarbeitsgesetz mehr Präventionszeit vorgeschrieben?
+    **Antwort:** Nein. Das Landarbeitsgesetz rechnet die Präventionszeit nach Köpfen an Büro- und sonstigen Arbeitsplätzen, ohne Zuschlag für Nachtarbeit (§ 254 Abs 2 LAG). Hier sind es 90 Stunden im Jahr. Für andere Betriebe gibt es einen Zuschlag ab 50 Nächten im Jahr. -/
 theorem frage_nachtarbeit_praeventionszeit :
-    Praeventivdienste.praeventionszeitStunden 0 1000 = 15 ∧ AustrianLawLean.ASchG.Praeventivdienste.praeventionszeit ⟨0, 1000, 2⟩ = 160 := by decide
+    Praeventivdienste.praeventionszeitStunden 0 6000 = 90 ∧ AustrianLawLean.ASchG.Praeventivdienste.praeventionszeit ⟨0, 6000, 2⟩ = 910 := by decide
 
 /-- **Frage:** Unsere Leiharbeitskraft hilft in Österreich fünf Tage bei derselben Arbeit, die sie auch beim Überlasser macht, ohne andere Gefahren. Dürfen die besonderen Informationen zur Überlassung entfallen?
     **Antwort:** Ja. Bei gleicher Tätigkeit, ohne unterschiedliche Gefahren und höchstens einer Woche können die Pflichten nach § 192 Abs 1 bis 3 entfallen (§ 192 Abs 4 LAG). Für andere Betriebe nennt § 9 ASchG diese Ausnahme nicht. -/
 theorem frage_kurze_ueberlassung :
-    Gefahrenverhuetung.ueberlassungsInfosDuerfenEntfallen true .nein 5 = .ja ∧ Gefahrenverhuetung.ueberlassungsInfosDuerfenEntfallen true .nein 8 = .nein := by decide
+    Gefahrenverhuetung.ueberlassungsPflichtenDuerfenEntfallen true .nein 5 = .ja ∧ Gefahrenverhuetung.ueberlassungsPflichtenDuerfenEntfallen true .nein 8 = .nein := by decide
 
 end AustrianLawLean.Fragen.LandarbeitSicherheit
