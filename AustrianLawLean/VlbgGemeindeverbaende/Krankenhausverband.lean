@@ -62,9 +62,9 @@ Keine belegte Spannung.
   Prozent der Einwohner, wäre ihr Anteil negativ; der Text sagt dazu nichts.
 * **Die Zu- und Abschläge heben sich auf (`vlbgZaehlerSumme`):** Au gewinnt vier Punkte, vier Gemeinden verlieren je einen; die Anteile
   ergeben zusammen wieder hundert Prozent, bei allen Einwohnerzahlen.
-* **Au hat nicht die Mehrheit der Sitze, kann aber allein beschließen (`vlbgAuKeineSitzmehrheit`, `vlbgAuDreiVonFuenf`):** Au stellt fünf
-  von zwölf Mitgliedern. Beschlussfähig ist der Ausschuss schon mit fünf Anwesenden aus drei Gemeinden, und es zählt die Mehrheit der
-  Anwesenden: Drei aus Au und zwei andere, und die drei entscheiden.
+* **Au hat nicht die Mehrheit der Sitze, aber drei Stimmen aus Au können genügen (`vlbgAuKeineSitzmehrheit`, `vlbgAuDreiVonFuenf`):** Au
+  stellt fünf von zwölf Mitgliedern. Sind alle ordnungsgemäß einberufen und außer drei aus Au zwei aus zwei verschiedenen anderen
+  Gemeinden anwesend, ist der Ausschuss beschlussfähig, und drei Ja-Stimmen sind die Mehrheit.
 * **Wertgrenze in Schilling (`vergabeVerwaltungsausschuss`):** Der Text nennt 500.000 S. Bezugnahmen auf Schilling sind seit der
   Euro-Umstellung als Euro-Beträge zu lesen (Art. 14 der Verordnung (EG) Nr. 974/98), zum Umrechnungskurs 13,7603 (Art. 1 der
   Verordnung (EG) Nr. 2866/98, englische Fassung in CELLAR, Abruf 1. Jänner 2027), das sind rund
@@ -188,7 +188,8 @@ def aufwandVerbandsInsassen (stichtag : Datum) (aufwandCent tageVerband tageSons
 def verpflegungsBeitrag (stichtag : Datum) (aufwandCent : Nat) (tage : Gemeinde → Nat) (g : Gemeinde) : Option Nat :=
   if Datum.lt stichtag ⟨1990, 12, 20⟩ then none else verhaeltnisAnteil aufwandCent (tage g) (summe tage)
 
-/-- Vorschuss je Vierteljahr (§ 3 Abs 5): auf Verlangen ein Sechstel der zu erwartenden Beiträge; ohne Verlangen nichts. `none` vor
+/-- Vorschuss je Vierteljahr (§ 3 Abs 5): auf Verlangen ein Sechstel der zu erwartenden Beiträge; ohne Verlangen nichts. Lesart: je Vorschuss
+    ein Sechstel der Beiträge eines Jahres (Gegenlesart: ein Sechstel des auf das Vierteljahr entfallenden Teils). `none` vor
     1990-12-20 oder wenn das Sechstel keine ganzen Cent sind.
     @key 20000827/p3/abs5 -/
 def vorschussCent (stichtag : Datum) (verlangt : Bool) (jahresbeitragCent : Nat) : Option Nat :=
@@ -218,11 +219,12 @@ def ausschussBeschlussfaehig (stichtag : Datum) (alleEinberufen : Bool) (anwesen
         ∨ s .schoppernau < anwesende .schoppernau ∨ s .schroecken < anwesende .schroecken ∨ s .warth < anwesende .warth then none
     else some (alleEinberufen && decide (5 ≤ summe anwesende) && decide (3 ≤ gemeindenAnwesend anwesende))
 
-/-- Einfache Mehrheit der anwesenden Mitglieder, im Ausschuss (§ 7 Abs 2 Satz 2) wie im Vorstand (§ 9 Abs 3 Satz 2);
-    `none` bei mehr Ja-Stimmen als Anwesenden.
+/-- Ist die einfache Mehrheit der anwesenden Mitglieder erreicht, im Ausschuss (§ 7 Abs 2 Satz 2) wie im Vorstand (§ 9 Abs 3
+    Satz 2)? Nur die Mehrheit; die Beschlussfähigkeit prüfen `ausschussBeschlussfaehig` und `vorstandBeschlussfaehig`. `none` bei
+    mehr Ja-Stimmen als Anwesenden.
     @key 20000827/p7/abs2/satz2
     @key 20000827/p9/abs3/satz2 -/
-def beschlussGefasst (anwesend ja : Nat) : Option Bool :=
+def mehrheitErreicht (anwesend ja : Nat) : Option Bool :=
   if anwesend < ja then none else some (mehrheitAnwesende anwesend ja)
 
 /-- Zusammensetzung des Verwaltungsvorstandes samt Obmann (§ 9 Abs 1): zwei aus Au, einer aus Schoppernau, einer aus den übrigen.
@@ -231,26 +233,31 @@ def vorstandZusammensetzungZulaessig (stichtag : Datum) (au schoppernau uebrige 
   if Datum.lt stichtag ⟨1985, 10, 12⟩ then none else some (decide (au = 2 ∧ schoppernau = 1 ∧ uebrige = 1))
 
 /-- Beschlussfähigkeit des Verwaltungsvorstandes (§ 9 Abs 3 Satz 1): alle einberufen, drei Mitglieder aus mindestens zwei Gemeinden
-    anwesend. `none` vor 1985-10-12 und bei unmöglichen Zahlen (mehr als vier Anwesende oder mehr als drei Gemeinden).
+    anwesend. `none` vor 1985-10-12 und bei unmöglichen Zahlen (mehr als vier Anwesende, mehr als drei Gemeinden oder mehr als zwei
+    aus derselben Gemeinde; zwei aus einer Gemeinde gibt es nach § 9 Abs 1 nur bei Au).
     @key 20000827/p9/abs3/satz1 -/
 def vorstandBeschlussfaehig (stichtag : Datum) (alleEinberufen : Bool) (anwesend gemeinden : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨1985, 10, 12⟩ then none
-  else if 4 < anwesend ∨ 3 < gemeinden ∨ anwesend < gemeinden ∨ (0 < anwesend ∧ gemeinden = 0) then none
+  else if 4 < anwesend ∨ 3 < gemeinden ∨ anwesend < gemeinden ∨ (0 < anwesend ∧ gemeinden = 0) ∨ gemeinden + 1 < anwesend then none
   else some (alleEinberufen && decide (3 ≤ anwesend) && decide (2 ≤ gemeinden))
 
 /-- Ergebnis zur Vergabe nach § 8 lit h. -/
 inductive VergabeKH where
   | ausschuss
+  | nichtAusschuss
   | offen
   | nichtModelliert
   deriving DecidableEq, Repr
 
 /-- Über 500.000 S entscheidet der Verwaltungsausschuss (§ 8 lit h), in Euro 500.000 / 13,7603 = 36.336,417…; ab 36.336,43 Euro steht das
-    auch bei Rundung auf Cent fest. Darunter und bei 36.336,42 Euro `offen`. Vor 2002 (Schilling) `nichtModelliert`.
+    auch bei Rundung auf Cent fest. Bis 36.336,41 Euro ist der Ausschuss nach lit h nicht zuständig (`nichtAusschuss`), bei 36.336,42 Euro
+    `offen` (Rundung). Vor 2002 (Schilling) `nichtModelliert`.
     @key 20000827/p8/lith -/
 def vergabeVerwaltungsausschuss (stichtag : Datum) (wertCent : Nat) : VergabeKH :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then .nichtModelliert
-  else if 3633642 < wertCent then .ausschuss else .offen
+  else if 3633642 < wertCent then .ausschuss
+  else if wertCent < 3633642 then .nichtAusschuss
+  else .offen
 
 /-- Darf der Obmann anstelle des Ausschusses oder Vorstandes handeln (§ 11 Abs 2)? Nur in dringenden Fällen und nie beim Voranschlag
     oder Rechnungsabschluss.
@@ -281,7 +288,7 @@ theorem vlbgAuKeineSitzmehrheit :
 theorem vlbgAuDreiVonFuenf :
     ausschussBeschlussfaehig ⟨2027, 1, 1⟩ true
         (fun | .au => 3 | .schoppernau => 1 | .warth => 1 | _ => 0) = some true
-      ∧ beschlussGefasst 5 3 = some true := by decide
+      ∧ mehrheitErreicht 5 3 = some true := by decide
 
 /-- Vier Vorschüsse sind zwei Drittel des Jahresbeitrags. -/
 theorem vlbgVorschuss_zwei_drittel (st : Datum) (b v : Nat) (h : vorschussCent st true b = some v) : 3 * (4 * v) = 2 * b := by
@@ -311,16 +318,19 @@ example : verpflegungsBeitrag ⟨2027, 1, 1⟩ 60000 (fun | .au => 2 | .warth =>
 example : ausschussBeschlussfaehig ⟨2027, 1, 1⟩ true (fun | .au => 4 | .warth => 1 | _ => 0) = some false := by decide
 example : ausschussBeschlussfaehig ⟨2027, 1, 1⟩ true (fun | .au => 2 | .schoppernau => 1 | .warth => 1 | _ => 0) = some false := by decide
 example : ausschussBeschlussfaehig ⟨1980, 1, 1⟩ true (fun | .au => 4 | .warth => 1 | .schroecken => 1 | _ => 0) = none := by decide
-example : beschlussGefasst 4 2 = some false := by decide
-example : beschlussGefasst 2 3 = none := by decide
+example : mehrheitErreicht 4 2 = some false := by decide
+example : mehrheitErreicht 2 3 = none := by decide
 example : vorstandZusammensetzungZulaessig ⟨2027, 1, 1⟩ 2 1 1 = some true := by decide
 example : vorstandZusammensetzungZulaessig ⟨2027, 1, 1⟩ 1 2 1 = some false := by decide
-example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 3 1 = some false := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 2 1 = some false := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 3 1 = none := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 4 2 = none := by decide
 example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 3 2 = some true := by decide
 example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 2 2 = some false := by decide
 example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 5 3 = none := by decide
 example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 3633643 = .ausschuss := by decide
 example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 3633642 = .offen := by decide
+example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 3633641 = .nichtAusschuss := by decide
 example : vergabeVerwaltungsausschuss ⟨2001, 12, 31⟩ 4000000 = .nichtModelliert := by decide
 example : obmannEilbefugnis .ja false = .ja := by decide
 example : obmannEilbefugnis .ja true = .nein := by decide

@@ -50,6 +50,8 @@ Keine belegte Spannung.
   Lesarten und gibt `none`, wenn sie auseinandergehen.
 * 725 Euro: § 8 Abs 3 lit e („bis zu“) nennt den Obmann, § 7 Abs 2 lit e („zwischen“) den Vorstand. Das Modell gibt den Obmann, weil der
   Vorstand nur zuständig ist, soweit eine Aufgabe nicht ausdrücklich einem anderen Organ vorbehalten ist (Lesart).
+* Über 14.530 Euro ohne Schulbezug: § 7 Abs 2 lit e endet bei 14.530 Euro, § 6 Abs 6 lit e erfasst nur die Schule. Das Modell gibt
+  nach dem Auffangsatz des § 7 Abs 2 den Vorstand (Lesart).
 * § 9 Abs 1 nennt auch die Gemeindevertretung von Viktorsberg, obwohl Viktorsberg dem Verband nicht angehört; das Modell folgt dem Text.
 
 ## Befunde
@@ -58,13 +60,13 @@ Keine belegte Spannung.
   neun anwesend und stimmen die fünf aus Sulz zu und die vier aus Röthis dagegen, ist der Beschluss gefasst.
 * **Vergaben (`vergabeZustaendigkeit`):** Bis einschließlich 725 Euro der Obmann, darüber bis einschließlich 14.530 Euro der Vorstand,
   darüber der Verwaltungsausschuss bei Planung, Erweiterung, Einrichtung und Erhaltung der Schule, sonst der Vorstand. In dringenden
-  Fällen darf das nachgeordnete Organ handeln (`darfVergeben`).
+  Fällen darf der Vorstand für den Ausschuss und der Obmann für den Vorstand handeln (`darfVergeben`).
 
 ## Annahmen
 
 * Der Aufteilungsschlüssel in § 2 Abs 1 steht im RIS-Text als Tabelle, in der die Werte hinter „Gemeinde Sulz“ stehen. Das Modell liest Sulz 53,24 v.H. und Röthis 46,76 v.H.; der Text ist an dieser Stelle verzerrt, die Reihenfolge ist die des Satzes.
-* Beträge in Cent (72 500 Cent für 725 Euro, 1 453 000 Cent für 14.530 Euro), ganzzahlig. Betriebs- und Investitionsaufwand sind der
-  durch eigene Einnahmen nicht gedeckte Teil; die Einwohnerzahlen sind der Durchschnitt nach § 2 Abs 2 (Eingabe).
+* Beträge in Cent (72 500 Cent für 725 Euro, 1 453 000 Cent für 14.530 Euro), ganzzahlig. Der Aufwand in § 2 Abs 1, § 3 und § 4 Abs 1 ist
+  der durch eigene Einnahmen nicht gedeckte Teil; den Bauschbetrag bemisst § 4 Abs 2 nach dem ganzen Betriebsaufwand der Schule; die Einwohnerzahlen sind der Durchschnitt nach § 2 Abs 2 (Eingabe).
 * Einladungsfristen in Tagen: zwei Wochen sind 14 Tage, acht Tage sind 8. Verschiebungen wegen eines Wochenendes rechnet das Modell nicht.
 * Die Verhältnisanteile (§ 2 Abs 2, § 3, § 4 Abs 2) gehen nur auf, wenn sie ohne Rest sind. Das Gesetz nennt keine Rundung.
 
@@ -111,6 +113,9 @@ Investitionen nach dem 1. Jänner 1980.
 * @nicht-modelliert 20000780/p9/abs2: Jährliche Prüfung und Bericht; Verfahren.
 * @nicht-modelliert 20000780/p10: Räume stellt Sulz; Verwaltungsjahr gleich dem Rechnungsjahr.
 * @nicht-modelliert 20000780/p11: Beiziehung von Sachverständigen.
+
+Von § 6 Abs 4 ist nur die Zustellfrist der Einladung (Satz 3) abgebildet, von § 7 Abs 6 nicht die Einberufung auf Verlangen zweier
+Vorstandsmitglieder.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -206,10 +211,13 @@ def ausschussEinladungGewahrt (tageVorDerSitzung : Nat) : Bool := einladungFrist
 def ausschussBeschlussfaehig (alleEingeladen : Bool) (anwesend : Nat) : Option Bool :=
   if ausschussGroesse < anwesend then none else some (alleEingeladen && halbeAnwesend ausschussGroesse anwesend)
 
-/-- Beschluss des Verwaltungsausschusses (§ 6 Abs 5 Satz 2); `none` auch, wenn die zwei Lesarten auseinandergehen.
+/-- Beschluss des Verwaltungsausschusses (§ 6 Abs 5), ordnungsgemäße Einladung vorausgesetzt: ohne die Hälfte der Mitglieder kein
+    Beschluss (`some false`); `none` auch, wenn die zwei Lesarten auseinandergehen.
     @key 20000780/p6/abs5/satz2 -/
 def ausschussStimmen (anwesend ja nein : Nat) : Option Bool :=
-  if ausschussGroesse < anwesend then none else beschlussStimmenmehrheit anwesend ja nein
+  if ausschussGroesse < anwesend then none
+  else if !halbeAnwesend ausschussGroesse anwesend then some false
+  else beschlussStimmenmehrheit anwesend ja nein
 
 /-- Einladung zum Vorstand (§ 7 Abs 6): mindestens acht Tage vor der Sitzung, und die Sitzung binnen zwei Wochen nach der Einladung.
     @key 20000780/p7/abs6 -/
@@ -221,10 +229,12 @@ def vorstandEinladungGewahrt (tageVorDerSitzung : Nat) : Bool :=
 def vorstandBeschlussfaehig (anwesend : Nat) : Option Bool :=
   if 4 < anwesend then none else some (zweiDrittelAnwesend 4 anwesend)
 
-/-- Beschluss des Vorstandes (§ 7 Abs 7 Satz 2).
+/-- Beschluss des Vorstandes (§ 7 Abs 7): ohne zwei Drittel der Mitglieder kein Beschluss (`some false`).
     @key 20000780/p7/abs7/satz2 -/
 def vorstandStimmen (anwesend ja nein : Nat) : Option Bool :=
-  if 4 < anwesend then none else beschlussStimmenmehrheit anwesend ja nein
+  if 4 < anwesend then none
+  else if !zweiDrittelAnwesend 4 anwesend then some false
+  else beschlussStimmenmehrheit anwesend ja nein
 
 /-- Organ, das eine Vergabe entscheidet. -/
 inductive Vergabeorgan where
@@ -341,6 +351,8 @@ example : ausschussBeschlussfaehig true 5 = some true := by decide
 example : ausschussBeschlussfaehig false 9 = some false := by decide
 example : ausschussBeschlussfaehig true 10 = none := by decide
 example : ausschussStimmen 6 3 1 = none := by decide
+example : ausschussStimmen 1 1 0 = some false := by decide
+example : vorstandStimmen 1 1 0 = some false := by decide
 example : vorstandEinladungGewahrt 7 = false := by decide
 example : vorstandEinladungGewahrt 8 = true := by decide
 example : vorstandEinladungGewahrt 14 = true := by decide

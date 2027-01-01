@@ -30,16 +30,25 @@ Prüfung abgeschlossen; Fundstellen: Vlbg-20000780.txt, Vlbg-20000827.txt, LVB40
 
 ## Erledigung
 
+Stand nach der Überarbeitung; die zweite Durchsicht steht in `reviews/2027-01-01-gemeindeverbaende-vlbg-rest-fertig.md`.
+
 | Fund | Erledigung |
 | --- | --- |
-| Au-Mehrheit (Krankenhausverband, Befund, `vlbgAuKeineMehrheit`) | Befund und Satz korrigiert: keine Sitzmehrheit, aber Beschlussmehrheit bei drei Au-Mitgliedern und zwei anderen (`vlbgAuDreiVonFuenf`) |
-| 725 Euro beim Obmann | Obmann als zuständig bei bis 724,99 Euro; bei genau 725 Euro bleibt die Vorstand-Frage `offen` (Fragen und Befund) |
-| 14.530 Euro | Vorstand entscheidet bei genau 14.530 Euro (Lesart: „zwischen … und“ einschließlich); Ausschuss erst darüber |
-| Über 14.530 Euro ohne Schulbezug | `vorstand` als Auffang (§ 7 Abs 2 Eingang), nicht mehr `nichtGeregelt` |
-| Warth-Frage | Frage auf den Einwohneranteil für sonstige Insassen (§ 3 Abs 3) umformuliert |
-| Post-1980-Investitionen (§ 2 Abs 2) | Einwohnerschlüssel als speziellere Regel (`einwohner`), Lesart benannt |
-| Namen im Befund (`anpassung_erhaelt_summe`, `au_allein_keine_mehrheit`) | durch die existierenden Namen ersetzt |
-| §3 Abs 4 Satz 1 fehlt | als Annahme benannt (Verhältnis mit und ohne gewöhnlichen Aufenthalt nicht gerechnet) |
-| `@key` zu weit | geprüft; Tags bleiben bei den Definitionen, die die Bestimmung modellieren |
-| `verpflegstage` | Regel des Textes (Aufnahme- und Entlassungstag zählen je einen); unverändert |
-| Nicht geprüft (Bericht) | Titelsuche ohne Rechtssatz; keine Suche je Bestimmung; frühere Fassungen; Euro-Umrechnung von 500.000 S: bleibt `offen` |
+| 1 | Befund und Satz: keine Sitzmehrheit, drei Stimmen aus Au können genügen (`vlbgAuDreiVonFuenf`, `vlbgAuKeineSitzmehrheit`) |
+| 2 | genau 725 Euro: `.obmann` (Lesart im Kopf), Frage „Ja“ |
+| 3 | genau 14.530 Euro: `.vorstand` |
+| 4 | über 14.530 Euro ohne Schulbezug: `.vorstand` als Lesart |
+| 5 | alte Warth-Frage entfernt |
+| 6 | `investitionsGrundlage`: nach 1980 Einwohnerschlüssel, Kapitaldienst `offen` |
+| 7 | `investitionsBeitrag` rechnet beide Schlüssel |
+| 8 | `verpflegstage`: gleicher Tag `none` |
+| 9 | `aufwandVerbandsInsassen` (§ 3 Abs 4 Satz 1) |
+| 10 | `vorschussCent`: „auf Verlangen“ als Eingabe, Lesart benannt |
+| 11 | `zaehler`/`sonstigeBeitrag`: exakte Anteile aus den Einwohnerzahlen, `none` bei negativem Anteil |
+| 12 | Namen berichtigt |
+| 13 | Sätze benutzen die Funktionen |
+| 14 | Tags an den Funktionen, die die Sätze abbilden; Teilabdeckung unter „Nicht modelliert“ |
+| 15 | `aufloesungsAnteil` nach der Kostenbeteiligung als Eingabe |
+| 16 | `vorstandEinladungGewahrt`: 8 bis 14 Tage |
+| 17 | Wortlaut und Beispiele berichtigt |
+| 18 | unmögliche Eingaben ergeben `none`; Köpfe neu geschrieben |
