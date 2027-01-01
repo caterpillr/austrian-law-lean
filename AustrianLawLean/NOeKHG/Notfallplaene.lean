@@ -43,6 +43,7 @@ Beide Bestimmungen seit 2. September 2016 (RIS); davor `offen`.
 ## Nicht modelliert
 
 * § 8 Abs 2, 3, 5, 7, 9, 11 (Ziele, Beteiligung, Inhalt, Einsicht ohne Dauer, Anwendung, Verordnung).
+* Strafe für die Betreiberin bei versäumter Lieferung (§ 22 Abs 1 Z 1): siehe `NOeKHG.Strafen`.
 * § 9 Abs 2: die sinngemäße Geltung des § 8 Abs 2 bis 11 ist nur für die Entscheidung nach Abs 10 berücksichtigt.
 * Der Seveso-Begriff des Betriebes und die Kategorie A sind Eingaben.
 -/
