@@ -1516,6 +1516,7 @@ import AustrianLawLean.BgldLBG.Strafen
 import AustrianLawLean.BgldLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Ueberfuehrung
 import AustrianLawLean.BgldLDHG.Kommissionen
+import AustrianLawLean.BgldLDLG.Dienstleistung
 import AustrianLawLean.BgldLSG.Draussen
 import AustrianLawLean.BgldLSG.Hundehaltung
 import AustrianLawLean.BgldLTWO.Mandate
@@ -2803,6 +2804,7 @@ import AustrianLawLean.Fragen.Denkmalschutz
 import AustrianLawLean.Fragen.DiagrammWildschaden
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
 import AustrianLawLean.Fragen.DienstleistungBerufe
+import AustrianLawLean.Fragen.DienstleistungLandesrecht
 import AustrianLawLean.Fragen.Dienstleistungsscheck
 import AustrianLawLean.Fragen.Dienstnehmerhaftung
 import AustrianLawLean.Fragen.Dienstrecht
@@ -5232,6 +5234,7 @@ import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.LandesabgabenStrafen.Rahmen
 import AustrianLawLean.Landesarchive.Schutzfrist
+import AustrianLawLean.LandesDLG.Fristen
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
 import AustrianLawLean.Landespolizeistrafrecht.Tatbestaende
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
@@ -6312,6 +6315,7 @@ import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
 import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.SbgLBG.Ueberfuehrung
+import AustrianLawLean.SbgLDLG.Dienstleistung
 import AustrianLawLean.SbgLEG.Strafen
 import AustrianLawLean.SbgLehrerPVWO.Wahl
 import AustrianLawLean.SbgLSG.Draussen
@@ -6842,6 +6846,7 @@ import AustrianLawLean.StmkBZG.Bienenstand
 import AustrianLawLean.StmkBZG.Strafen
 import AustrianLawLean.StmkBZG.Wanderung
 import AustrianLawLean.StmkBZG.Zucht
+import AustrianLawLean.StmkDLG.Dienstleistung
 import AustrianLawLean.StmkDWG.Entgelt
 import AustrianLawLean.StmkDWG.Verfahren
 import AustrianLawLean.StmkEhrenzG.Ehrenzeichen
@@ -7411,6 +7416,7 @@ import AustrianLawLean.TirCampG.Betrieb
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
+import AustrianLawLean.TirDLG.Dienstleistung
 import AustrianLawLean.TirEUBAG.Anerkennung
 import AustrianLawLean.TirEUBAG.Berufsausweis
 import AustrianLawLean.TirEUBAG.Fristen

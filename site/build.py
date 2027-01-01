@@ -2188,6 +2188,7 @@ FRAGEN_GRUPPE = {
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "SozialversicherungSchein": 2,  # AustrianLawLean/Fragen/SozialversicherungSchein.lean (ASVG §§ 539, 539a, 575 Abs 11)
     "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
+    "DienstleistungLandesrecht": 7,  # AustrianLawLean/Fragen/DienstleistungLandesrecht.lean (Fristen der Landesdienstleistungsgesetze)
     "BerufsanerkennungVoraussetzungen": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungen.lean (Tir. EU-BAG, Vbg. LDBG: Anerkennung, Berufsausweis)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
     "Heer1": 2,  # AustrianLawLean/Fragen/Heer1.lean (HDG 2014 §§ 3, 47, 48; MBFG 2004 §§ 6, 13a)

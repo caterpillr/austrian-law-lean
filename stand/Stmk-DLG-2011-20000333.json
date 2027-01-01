@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000333",
+  "indizes": [
+    "4070 Verwaltungsverfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk DLG 2011",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000333",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40022725",
+      "hash": "sha256:dd003ba45f0cf0aa2d83ca5f83b07c435552963a913ec35ee868fe56228263ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk DLG 2011",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000333",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40005663",
+      "hash": "sha256:ab06bffa286ee0c2cfab1bd7778ae75be42f0396bbc628aee9c84de664cca6c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkDLG/Dienstleistung.lean"
+      ]
+    }
+  ]
+}

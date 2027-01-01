@@ -1,0 +1,65 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000764",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg LDLG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000764",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40021726",
+      "hash": "sha256:03481f5656e12e70f47ed8e6088bdf5ba7bc385ab379b217cf2264ee482cada3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LDLG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000764",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40013017",
+      "hash": "sha256:bb5d83990ec97e22cb40cf391f30c1daed9b2b49788b21f7b37e83eaabe8a6de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LDLG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000764",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40013024",
+      "hash": "sha256:c319bd099da59785febebcd2ecb115e7e84222d0144936c3eed7a2034e8e5264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLDLG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LDLG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000764",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40019500",
+      "hash": "sha256:2511773e575e120be39f1ad7e44929693af100cf39d74ed9757b3fec1bc8eef9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLDLG/Dienstleistung.lean"
+      ]
+    }
+  ]
+}
