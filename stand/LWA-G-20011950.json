@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "20011950",
+  "indizes": [
+    "67 Versorgungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LWA-G",
+      "gesetzesnummer": "20011950",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40282969",
+      "hash": "sha256:3ed0c95756a291d2095786aff104c04b8b0736c71df7722aa7128fa6b721342b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LWAG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "LWA-G",
+      "gesetzesnummer": "20011950",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "NOR40282970",
+      "hash": "sha256:cd05f40afc5a3d79ac0a3078ee0b7581a7efaf76b599eadd3a951aac07dd72ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LWAG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "LWA-G",
+      "gesetzesnummer": "20011950",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "NOR40282975",
+      "hash": "sha256:fa7c00292e69f341c5ca472a4903e629eff0ddb79cb6d479531063b74a6c006a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LWAG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "LWA-G",
+      "gesetzesnummer": "20011950",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40282971",
+      "hash": "sha256:2db30039c2ddb119ba04755f0c5dadd2b4f4dd27980d446c70182fa35cd65aa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LWAG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "LWA-G",
+      "gesetzesnummer": "20011950",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40282972",
+      "hash": "sha256:97eded8c0b2a41f504eb0952a93a33b7d9bcaaf1fc376fe86d1d72cdc404c6ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LWAG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "LWA-G",
+      "gesetzesnummer": "20011950",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40282973",
+      "hash": "sha256:f07dc2ee3ace1187c908c5fa8754adb735d2f624dd33b999286c2662d0828db6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LWAG/Zuwendungen.lean"
+      ]
+    }
+  ]
+}

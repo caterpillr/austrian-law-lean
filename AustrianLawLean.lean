@@ -635,6 +635,7 @@ import AustrianLawLean.Altersgrenzen.GSVG1
 import AustrianLawLean.Altersgrenzen.GSVG3
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.KtnJG
+import AustrianLawLean.Altersgrenzen.LWAG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
 import AustrianLawLean.Altersgrenzen.OoeJSchG
@@ -1416,6 +1417,7 @@ import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnChG
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
+import AustrianLawLean.Betraege.LWAG
 import AustrianLawLean.Betraege.MarkSchG
 import AustrianLawLean.Betraege.MusThG
 import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
@@ -5399,6 +5401,7 @@ import AustrianLawLean.LPachtG.Kern
 import AustrianLawLean.LTWO.Ausschluss
 import AustrianLawLean.LTWO.Mandate
 import AustrianLawLean.LuftEG.Entschaedigung
+import AustrianLawLean.LWAG.Zuwendungen
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
 import AustrianLawLean.LWKammer.Wahlzahl
@@ -6627,8 +6630,11 @@ import AustrianLawLean.SeilbG.Strafen
 import AustrianLawLean.SFBG.Bussgeld
 import AustrianLawLean.SFBG.Mindestanteile
 import AustrianLawLean.SHGG.Anrechnung
+import AustrianLawLean.SHGG.Bezug2027
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
+import AustrianLawLean.SHGG.Pflichten2027
+import AustrianLawLean.SHGG.Saetze2027
 import AustrianLawLean.SJG.Aufenthalt
 import AustrianLawLean.SJG.Querschnitt
 import AustrianLawLean.SKAG.Aufsicht

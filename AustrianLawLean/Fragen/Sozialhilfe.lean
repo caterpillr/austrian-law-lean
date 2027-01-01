@@ -1,4 +1,7 @@
-import AustrianLawLean.SHGG.Bezugsberechtigung
+import AustrianLawLean.SHGG.Bezug2027
+import AustrianLawLean.SHGG.Saetze2027
+import AustrianLawLean.SHGG.Pflichten2027
+import AustrianLawLean.LWAG.Zuwendungen
 import AustrianLawLean.SHGG.Hoechstsaetze
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.Anrechnung
@@ -14,27 +17,88 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.Sozialhilfe
 
-/-! ## Wer bekommt Sozialhilfe? -/
+/-! ## Neue Regeln ab 2027: Was ändert sich? -/
 
-open SHGG.Bezugsberechtigung in
-/-- **Frage:** Ich bin aus Serbien, lebe seit vier Jahren mit einer „Niederlassungsbewilligung“ dauerhaft in
-    Österreich und brauche Geld zum Leben. Habe ich nach dem Sozialhilfe-Grundsatzgesetz Anspruch?
-    **Antwort:** Nein, dauerhaft niedergelassene Fremde bekommen Sozialhilfe erst nach fünf Jahren
-    rechtmäßigem Aufenthalt (§ 4 Abs 1 SHG-G); nach fünf Jahren wären Sie berechtigt. Vorher nur, wenn
-    das Unions- oder Völkerrecht die Gleichstellung zwingend verlangt und das im Einzelfall festgestellt
-    wurde. -/
+open SHGG.Bezug2027 in
+/-- **Frage:** Ich beziehe in Österreich Sozialhilfe. Seit 30. Dezember 2026 gibt es ein neues Bundesgesetz.
+    Ändert sich ab 1. Jänner 2027 mein Geld?
+    **Antwort:** Nein, vorerst nicht: Das Gesetz gibt nur den Ländern Grundsätze vor, und diese haben zwölf Monate für ihr eigenes Gesetz.
+    Bis dahin gilt das bisherige Recht Ihres Landes. Danach bleiben laufende Bescheide höchstens noch zwölf Monate bestehen. Fragen Sie
+    bei Ihrer Sozialbehörde, ob Ihr Land sein Gesetz schon erlassen hat. -/
+theorem frage_shgg_aendert_sich_ab_2027 :
+    massgeblich { ausfuehrungsgesetz := none, antrag := ⟨2026, 11, 1⟩, zuerkannt := true } ⟨2027, 1, 1⟩
+      = .bisherigesLandesrecht ∧
+    massgeblich { ausfuehrungsgesetz := some ⟨2027, 7, 1⟩, antrag := ⟨2026, 11, 1⟩, zuerkannt := true } ⟨2028, 7, 2⟩
+      = .neuesAusfuehrungsgesetz := by
+  decide +kernel
+
+open SHGG.Bezug2027 in
+/-- **Frage:** Ich komme aus Serbien, habe eine Niederlassungsbewilligung und lebe seit vier Jahren rechtmäßig in Österreich. Bekomme
+    ich Sozialhilfe, sobald es fünf Jahre sind?
+    **Antwort:** Das ist offen, die fünf Jahre allein genügen nicht. Nach fünf Jahren dauerhaftem, rechtmäßigem Aufenthalt gehören dauerhaft niedergelassene Fremde zum Kreis der
+    Berechtigten, vorher nur, wenn EU- oder Völkerrecht es zwingend verlangt und das im Einzelfall festgestellt wurde. Das sagt der neue
+    Grundsatz seit 30. Dezember 2026 wie schon der alte. Es braucht außerdem eine soziale Notlage und die übrigen Voraussetzungen des
+    Landesgesetzes. Erkundigen Sie sich bei der Sozialbehörde Ihres Landes. -/
 theorem frage_vier_jahre_niedergelassen :
-    pruefen { status := .fremder true 4 false } = .nichtBerechtigt ∧
-    pruefen { status := .fremder true 5 false } = .berechtigt := by
+    personenkreis { muster with status := .fremder true 48 false } = .nichtImKreis ∧
+    personenkreis { muster with status := .fremder true 60 false } = .imPersonenkreis := by
   decide
 
-open SHGG.Bezugsberechtigung in
-/-- **Frage:** Ich habe in Österreich einen Asylantrag gestellt, das Verfahren läuft noch. Kann ich Sozialhilfe
+open SHGG.Bezug2027 in
+/-- **Frage:** Ich habe in Österreich Antrag auf internationalen Schutz gestellt, das Verfahren läuft noch. Kann ich Sozialhilfe
     beantragen?
-    **Antwort:** Nein, Asylwerber sind von der Sozialhilfe auszuschließen (§ 4 Abs 2 Z 2 SHG-G). Für sie gilt
-    die Grundversorgung, die hier nicht modelliert ist. -/
+    **Antwort:** Nein, wer den Antrag gestellt hat, ist nach dem Grundsatzgesetz auszuschließen (§ 4 Abs 3 Z 2). Das galt schon vorher
+    so für Asylwerber. Für Sie gibt es die Grundversorgung. -/
 theorem frage_asylwerber :
-    pruefen { status := .asylwerber } = .ausgeschlossen := by
+    personenkreis { muster with status := .antragstellerSchutz } = .ausgeschlossen := by
+  decide
+
+open SHGG.Saetze2027 WMG.Mindeststandards in
+/-- **Frage:** Ich habe ein Kind in Wien und beziehe Mindestsicherung. Wie viel soll ein Kind künftig bringen?
+    **Antwort:** Nach dem neuen Grundsatz höchstens 25 Prozent des Richtsatzes je Kind für die ersten vier, bei einem Kind genau
+    25 Prozent. Wien zahlt heute 27 Prozent, und das bleibt so, bis Wien sein Gesetz geändert hat (Frist zwölf Monate ab
+    30. Dezember 2026). Danach wird Wien nicht mehr als 25 Prozent vorsehen dürfen. Prüfen Sie Ihren nächsten Bescheid. -/
+theorem frage_shgg_kinder_wien :
+    hoechstKinder 1 = 2500 ∧ mindestKinder 1 = 2500 ∧ Konstellation.minderjaehrig.promille * 10 = 2700 ∧
+    hoechstKinder 5 = 11200 := by
+  decide
+
+open SHGG.Saetze2027 in
+/-- **Frage:** Ich bin Österreicherin, lebe in Österreich, bin 30 Jahre alt, arbeitsfähig und habe in meinem Leben erst 25 Wochen
+    vollversichert gearbeitet. Bekomme ich künftig weniger Sozialhilfe?
+    **Antwort:** Nach dem neuen Grundsatz ja: Ihr Land soll Ihnen nur die Grundleistung von 82,6 statt 100 Prozent des Richtsatzes
+    geben. Mit 26 Wochen, oder wenn Sie gerade vollversichert arbeiten, gilt das nicht, ebenso wenn Sie vom Arbeitseinsatz ausgenommen
+    sind. Eine Maßnahme des AMS von mindestens drei Monaten mit halber Arbeitszeit bringt den Rest dazu. Heute ändert sich noch nichts,
+    bis Ihr Land sein Gesetz erlassen hat. -/
+theorem frage_shgg_oesterreicherin_wenig_gearbeitet :
+    bemessung .nein false (erwerbsIntegriert false 25 30) = .grundOhneIntegrationspflicht ∧
+    bemessung .nein false (erwerbsIntegriert false 26 30) = .allgemein ∧
+    bemessung .ja false (erwerbsIntegriert false 25 30) = .allgemein ∧
+    grundOhne .allein + zuschlagErwerb .allein = 10000 := by
+  decide
+
+open SHGG.Pflichten2027 in
+/-- **Frage:** Ich beziehe in Österreich Sozialhilfe und bekomme vom AMS eine Stelle angeboten. Muss ich sie annehmen?
+    **Antwort:** Nach dem Grundsatz ja, wenn sie für Sie zumutbar ist und Sie nicht ausgenommen sind; etwa bei Regelpensionsalter,
+    Pflege naher Angehöriger, Invalidität, einer Ausbildung oder einem Kind unter zwei Jahren ohne Betreuungsplatz. Bei schuldhafter
+    Weigerung soll die Leistung um mindestens 25 Prozent gekürzt werden. Für Sie gilt derzeit das Gesetz Ihres Landes. Fragen Sie vor
+    einer Ablehnung bei der Sozialbehörde oder einer Beratungsstelle nach. -/
+theorem frage_shgg_stelle_annehmen :
+    bereitschaftGeschuldet keineGruende = .ja ∧
+    bereitschaftGeschuldet { keineGruende with kindUnterZwei := true, keineBetreuungsmoeglichkeit := .ja } = .nein ∧
+    mindestkuerzung true true = some 25 := by
+  decide
+
+open LWAG.Zuwendungen in
+/-- **Frage:** Wir leben in Österreich. Gibt es ab 2027 für mein Schulkind 300 Euro vom Bund?
+    **Antwort:** Ja, möglich für Kinder von 6 bis 17 mit Familienbeihilfe, wenn Ihr Einkommen unter den Grenzen liegt oder Sie etwa
+    Ausgleichszulage oder Schülerbeihilfe beziehen; einen Rechtsanspruch gibt es nicht. Leben Sie in einem Haushalt mit Sozialhilfe,
+    gibt es stattdessen das Schulstartpaket von 300 Euro. Es sind Sachleistungen, beantragen kann ein Elternteil oder das Kind ab 14.
+    Informieren Sie sich beim Sozialministeriumservice. -/
+theorem frage_lwag_300_euro_schulkind :
+    betrag3c = 30000 ∧ schulstartpaketCent = 30000 ∧
+    pruefen3c muster = .voraussetzungenErfuellt ∧
+    pruefen3c { muster with erfuellt3b := true } = .keineZuwendung := by
   decide
 
 /-! ## Mindestsicherung in Wien -/
@@ -131,12 +195,13 @@ theorem frage_wohnbeihilfe_neben_mindestsicherung :
 /-! ## Höchstgrenze für Haushalte -/
 
 open SHGG.Hoechstsaetze in
-/-- **Frage:** Drei Erwachsene wohnen in einer Haushaltsgemeinschaft und beziehen Sozialhilfe. Darf das Land
+/-- **Frage:** Drei Erwachsene wohnen in Österreich in einer Haushaltsgemeinschaft und beziehen Sozialhilfe. Darf das Land
     ihnen zusammen mehr als 175 Prozent des Netto-Ausgleichszulagenrichtsatzes für Alleinstehende
     auszahlen?
-    **Antwort:** Nein, die Summe der Geldleistungen an die Volljährigen einer Haushaltsgemeinschaft ist mit
-    175 Prozent begrenzt (§ 5 Abs 4 SHG-G); die Einzelsätze (70, 70 und 45 Prozent) ergäben 185 Prozent und
-    werden anteilig gekürzt. -/
+    **Antwort:** Grundsätzlich nein, die Geldleistungen an die Volljährigen einer Haushaltsgemeinschaft sind mit 175 Prozent begrenzt
+    (heute § 5 Abs 5 SH-GG); die Sätze von 70, 70 und 45 Prozent ergäben 185 Prozent und werden anteilig gekürzt. Ausgenommen von der
+    Kürzung sind bis zu 20 Prozent je Person und Leistungen an Menschen mit Behinderung oder Befreite. Für Sie gilt derzeit das
+    Gesetz Ihres Landes. -/
 theorem frage_drei_erwachsene_deckel :
     promilleErwachsene 3 = 1850 ∧ gedeckelt 100000 (hoechstsatz 100000 3 false 0 0) = 175000 := by
   decide

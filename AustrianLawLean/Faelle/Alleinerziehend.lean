@@ -40,6 +40,12 @@ Drei Ebenen greifen ineinander: das Sozialhilfe-Grundsatzgesetz des Bundes (Rahm
   sind 1 620,66 Euro über dem Schonvermögen (`daniel_vermoegen`). Aylin bekommt nach Landesrecht gar nichts,
   obwohl das Grundsatzgesetz Kernleistungen zuließe (`aylin_ausgeschlossen`).
 
+## Stand 1. Jänner 2027
+
+Der Fall rechnet das geltende Landesrecht. Seit 30. Dezember 2026 gibt es neue Grundsätze (`SHGG.Saetze2027`): Für Kinder sind
+höchstens 25 % vorgesehen (Wien zahlt 27 %), für Alleinerziehende verpflichtende Zuschläge. Die Länder haben dafür zwölf Monate; bis
+dahin ändert sich für Selma und Jonas nichts.
+
 ## Verwendete Normen
 
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
