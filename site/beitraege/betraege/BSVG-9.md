@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Bäuerinnen und Bauern (BSVG): Familiengeld bei Kur oder Gesundheitsvorsorge der Pensionsversicherung, ein Angehöriger zählt mit Einkommen bis höchstens | 708,74 € je Monat | 741,34 € je Monat | [§ 162 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40022096/NOR40022096.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/BSVG/PvGesundheitsvorsorge.lean) |

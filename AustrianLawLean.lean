@@ -1408,6 +1408,7 @@ import AustrianLawLean.Betraege.BSVG5
 import AustrianLawLean.Betraege.BSVG6
 import AustrianLawLean.Betraege.BSVG7
 import AustrianLawLean.Betraege.BSVG8
+import AustrianLawLean.Betraege.BSVG9
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1426,6 +1427,7 @@ import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KKAO
 import AustrianLawLean.Betraege.KoGeV
+import AustrianLawLean.Betraege.KOVG
 import AustrianLawLean.Betraege.KtnChG
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
@@ -1763,6 +1765,7 @@ import AustrianLawLean.BSVG.Beitragsgrundlage
 import AustrianLawLean.BSVG.Einheitswert
 import AustrianLawLean.BSVG.Eintreibung
 import AustrianLawLean.BSVG.Entziehung
+import AustrianLawLean.BSVG.Ersatz
 import AustrianLawLean.BSVG.Faelligkeit
 import AustrianLawLean.BSVG.Freiwillig
 import AustrianLawLean.BSVG.Grundlage
@@ -1780,13 +1783,17 @@ import AustrianLawLean.BSVG.PvAusgleichszulageVerfahren
 import AustrianLawLean.BSVG.PvBemessung
 import AustrianLawLean.BSVG.PvErstattung
 import AustrianLawLean.BSVG.PvErwerbsunfaehigkeit
+import AustrianLawLean.BSVG.PvGesundheitsvorsorge
 import AustrianLawLean.BSVG.PvHinterbliebene
 import AustrianLawLean.BSVG.PvHinterbliebenenAusmass
 import AustrianLawLean.BSVG.PvKinder
+import AustrianLawLean.BSVG.PvRehabilitation
+import AustrianLawLean.BSVG.PvUeberweisung
 import AustrianLawLean.BSVG.PvWanderversicherung
 import AustrianLawLean.BSVG.PvWartezeit
 import AustrianLawLean.BSVG.PvZeiten
 import AustrianLawLean.BSVG.Ruhen
+import AustrianLawLean.BSVG.TraegerBeziehungen
 import AustrianLawLean.BSVG.UvBehandlung
 import AustrianLawLean.BSVG.UvGeld
 import AustrianLawLean.BSVG.UvRente
@@ -2812,6 +2819,7 @@ import AustrianLawLean.Fragen.Bauernkrankenversicherung
 import AustrianLawLean.Fragen.Bauernleistungen
 import AustrianLawLean.Fragen.Bauernpensionsleistungen
 import AustrianLawLean.Fragen.Bauernpensionszeiten
+import AustrianLawLean.Fragen.Bauernrehabilitation
 import AustrianLawLean.Fragen.Bauernrueckstaende
 import AustrianLawLean.Fragen.Bauernunfallversicherung
 import AustrianLawLean.Fragen.Bauernversicherung

@@ -98,14 +98,14 @@ Z 5 Satz 1); ob die Voraussetzungen des § 18 vorliegen, ist damit nicht gesagt.
 theorem frage_pflege_noch : antragMoeglich .pflegeOderBlindenzulage true ⟨2026, 12, 25⟩ = true := by decide
 
 open AustrianLawLean.KOVG.Pflegezulage in
-/-- **Frage:** Mir fehlen beide Oberarme (Exartikulation). Die Verluste stammen von der
+/-- **Frage:** Ich lebe in Österreich. Mir fehlen beide Oberarme (Exartikulation). Die Verluste stammen von der
 Dienstbeschädigung, ein weiteres Leiden gibt es nicht. Muss für die Pflegezulage noch geprüft werden, ob ich hilflos
-bin, und wie hoch ist sie 2026 bei neuer Zuerkennung?
+bin, und wie hoch ist sie 2027 bei neuer Zuerkennung?
 **Antwort:** Nein. Die Aufzählung des § 18 Abs 3 gilt ohne Rücksicht auf die Auswirkungen auf die Hilflosigkeit (VwGH
-95/09/0120): Stufe IV, 2 575,30 € monatlich (BGBl. II Nr. 247/2025). -/
+95/09/0120): Stufe IV, in Österreich 2027 monatlich 2 662,90 €. -/
 theorem frage_pflege_drei :
-    AustrianLawLean.KOVG.Pflegezulage.pflegeGliedmassen ⟨2026, 1, 1⟩ 3 false = some .IV ∧
-    pflegezulageCent ⟨2026, 1, 1⟩ .IV = some 257530 := by decide
+    AustrianLawLean.KOVG.Pflegezulage.pflegeGliedmassen ⟨2027, 1, 1⟩ 3 false = some .IV ∧
+    pflegezulageCent ⟨2027, 1, 1⟩ .IV = some 266290 := by decide
 
 open AustrianLawLean.KOVG.Schwerstbeschaedigt in
 /-- **Frage:** Ich beantrage erstmals Leistungen, bin erwerbsunfähig und beziehe weder Pflege- noch Blindenzulage; meine

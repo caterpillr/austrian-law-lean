@@ -6,8 +6,10 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung am 14. Dezember 2026. Kriegsopferversorgungsgesetz 1957 (KOVG), BGBl. Nr. 152/1957,
 Gesetzesnummer 10008166: § 10 (`NOR12094293`, seit 12. 7. 1957), § 11 (`NOR40094969`, seit 1. 1. 2008).
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Beträge in § 11 (412,93 €, 16,93 €)
-sind hier nicht modelliert; das Modell rechnet nur mit den Hundertsätzen und dem Datum.
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Vom Betrag des § 11 Abs 1 (412,93 € im Gesetz)
+sind die geltenden Werte 2026 (783,80 €, Verordnung BGBl. II Nr. 247/2025) und 2027 (810,40 €, Verordnung
+BGBl. II Nr. 409/2026, Art. I § 2 Z 1) geführt; die Erhöhungsbeträge nach Abs 2 und 3 sind nicht modelliert. In der am
+1. Jänner 2027 abgerufenen Fassung des RIS fehlen die Werte 2027 noch.
 
 Zitate:
 * **§ 10 KOVG:** „Die Beschädigtenrente wird als Grundrente und als Zusatzrente geleistet.“
@@ -22,6 +24,10 @@ Zitate:
 * **§ 11 Abs 2 KOVG:** „Die Grundrente nach Abs. 1 ist vom Ersten des Monates an, der im Falle von männlichen
   Schwerbeschädigten auf die Vollendung des 60., im Falle von weiblichen Schwerbeschädigten auf die Vollendung des 55.
   Lebensjahres folgt, um 16,93 € (Anm. 1) zu erhöhen.“
+
+* **Art. I § 3 Abs 1 der Verordnung BGBl. II Nr. 409/2026:** ‚Die gemäß § 11 Abs. 1 des Kriegsopferversorgungsgesetzes 1957
+  aus den Hundertsätzen des Betrages der Grundrente für erwerbsunfähige Schwerbeschädigte errechneten und gerundeten
+  Grundrentenbeträge werden wie folgt festgestellt‘
 
 ## Geltungsbeginn
 
@@ -51,8 +57,9 @@ Einschätzung der Minderung, die § 11 voraussetzt, steht in `KOVG/Minderung.lea
   60 wird, erfüllt die Voraussetzungen des Abs 2 erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
   der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Voraussetzungen ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
 
-**Annahmen:** (1) Die Grundrente ist der Betrag für erwerbsunfähige Schwerbeschädigte mal dem Hundertsatz; die Beträge
-sind nicht modelliert. (2) Die übrigen Leistungen und § 11 Abs 3 stehen in anderen Modulen.
+**Annahmen:** (1) Die Grundrente ist der Betrag für erwerbsunfähige Schwerbeschädigte mal dem Hundertsatz, auf volle
+10 Cent gerundet (§ 63 Abs 3); die Rechnung trifft alle Beträge der Verordnungen für 2026 und 2027
+(`kovg_grundrenten_verordnung_2027`). (2) Die übrigen Leistungen und § 11 Abs 3 stehen in anderen Modulen.
 (3) Lesart: Das Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet (Konvention des Repositoriums,
 `Grundlagen/Lebensalter.lean`, VwGH 95/08/0240). Nur der Monat der Vollendung zählt; er ist der Monat des Geburtstags, außer
 bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_des_monats`). Eine Sonderregel für den
@@ -60,7 +67,9 @@ bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_de
 
 ## Nicht modelliert
 
-* Die Beträge in € (§ 11 Abs 1 Satz 1 und Abs 2, „Anm. 1“ mit den Betragsanpassungen nach BGBl. II).
+@nicht-modelliert 10008166/p10/t1: Einleitungssatz über die zwei Rentenarten; die Zusatzrente steht in `KOVG/Zusatzrente.lean`.
+
+* Die Erhöhungsbeträge nach § 11 Abs 2 und 3 in Euro (2027: 33,20 € und die Tabelle der Verordnung).
 * Zusatzrente, Zulagen und Familienzulagen: `KOVG/Zusatzrente.lean`, `KOVG/Pflegezulage.lean`,
   `KOVG/Schwerstbeschaedigt.lean`.
 * Die Beträge der Erhöhung nach § 11 Abs 3; die Altersstufe steht in `KOVG/Leistungsbetrag.lean`.
@@ -68,7 +77,7 @@ bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_de
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat`
+-- Modultabelle: §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat`, `kovg_grundrenten_verordnung_2027`
 
 namespace AustrianLawLean.KOVG.Rente
 
@@ -92,6 +101,30 @@ Mitumfassung für die Grundrente aus); danach die Stufe nach `Minderung.mitumfas
 def grundrentenProzent (m : Nat) : Option Nat :=
   if m < 20 then none
   else (AustrianLawLean.KOVG.Minderung.mitumfasst m).bind prozentVon
+
+/-- § 11 Abs 1 KOVG: Grundrente für erwerbsunfähige Schwerbeschädigte in Cent (2026: BGBl. II Nr. 247/2025, 2027:
+BGBl. II Nr. 409/2026). `none` für andere Jahre. -/
+def erwerbsunfaehigCent (stichtag : Datum) : Option Nat :=
+  if stichtag.jahr = 2026 then some 78380 else if stichtag.jahr = 2027 then some 81040 else none
+
+/-- § 11 Abs 1 KOVG mit § 63 Abs 3: Grundrente in Cent für den Rohwert `m` der Minderung: Hundertsatz des Betrags für
+Erwerbsunfähige, auf volle 10 Cent gerundet. `none` unter 20 vH, über 100 vH und außerhalb von 2026 und 2027.
+@key 10008166/p11/abs1 -/
+def grundrenteCent (stichtag : Datum) (m : Nat) : Option Nat :=
+  (grundrentenProzent m).bind fun p => (erwerbsunfaehigCent stichtag).map fun g => (g * p + 500) / 1000 * 10
+
+/-- § 11 Abs 1: Die gerechneten Beträge sind die in Art. I § 3 Abs 1 der Verordnungen BGBl. II Nr. 247/2025 (2026) und
+409/2026 (2027) genannten; für 90 und 100 vH der Betrag selbst. Am Jahreswechsel wechselt der Betrag, 2028 ist er nicht
+bekannt. -/
+theorem kovg_grundrenten_verordnung_2027 :
+    [20, 30, 40, 50, 60, 70, 80, 90, 100].map (grundrenteCent ⟨2027, 1, 1⟩) =
+      [some 8100, some 16210, some 24310, some 32420, some 40520, some 48620, some 64830, some 81040, some 81040] ∧
+    [20, 30, 40, 50, 60, 70, 80, 90].map (grundrenteCent ⟨2026, 12, 31⟩) =
+      [some 7840, some 15680, some 23510, some 31350, some 39190, some 47030, some 62700, some 78380] ∧
+    grundrenteCent ⟨2027, 1, 1⟩ 19 = none ∧ grundrenteCent ⟨2028, 1, 1⟩ 100 = none ∧
+    grundrenteCent ⟨2025, 12, 31⟩ 100 = none ∧
+    grundrenteCent ⟨2027, 1, 1⟩ 25 = some 16210 ∧ erwerbsunfaehigCent ⟨2027, 1, 1⟩ = some 81040 ∧
+    erwerbsunfaehigCent ⟨2026, 1, 1⟩ = some 78380 := by decide
 
 /-- Die Stufen, für die § 11 Abs 1 einen Hundertsatz nennt (20 bis 100 vH). -/
 def stufen : List Nat := [20, 30, 40, 50, 60, 70, 80, 90, 100]

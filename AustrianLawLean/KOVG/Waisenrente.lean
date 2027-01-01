@@ -153,18 +153,25 @@ theorem ehe_ohne_unterhalt :
 /-! ## Höhe (§ 42) -/
 
 /-- § 42 Abs 1 KOVG mit den Anmerkungen des RIS: Waisenrente in Cent bei der Erstfestsetzung; `none` für andere Jahre als 2025
-und 2026 und, seit § 113j gilt, außer bei der Erstfestsetzung.
+bis 2027 (2027: BGBl. II Nr. 409/2026, Art. I § 2 Z 9) und, seit § 113j gilt, außer bei der Erstfestsetzung.
 @key 10008166/p42/abs1 -/
 def renteCent (stichtag : Datum) (erstfestsetzung doppelwaise : Bool) : Option Nat :=
   if !erstfestsetzung && Datum.le zeitpunkt stichtag then none
   else if stichtag.jahr = 2025 then some (if doppelwaise then 27470 else 13800)
   else if stichtag.jahr = 2026 then some (if doppelwaise then 28210 else 14170)
+  else if stichtag.jahr = 2027 then some (if doppelwaise then 29170 else 14650)
   else none
 
 /-- § 42 Abs 1: 141,70 € und 282,10 € im Jahr 2026. -/
 theorem beitraege_2026 :
     renteCent ⟨2026, 1, 1⟩ true false = some 14170 ∧ renteCent ⟨2026, 1, 1⟩ true true = some 28210 ∧
-    renteCent ⟨2026, 1, 1⟩ false false = none ∧ renteCent ⟨2027, 1, 1⟩ true false = none := by decide
+    renteCent ⟨2026, 1, 1⟩ false false = none ∧ renteCent ⟨2028, 1, 1⟩ true false = none := by decide
+
+/-- § 42 Abs 1 nach der Verordnung BGBl. II Nr. 409/2026: Am 31. Dezember 2026 gelten die Beträge 2026, ab 1. Jänner 2027
+146,50 € und 291,70 €. -/
+theorem kovg_waisenrente_jahreswechsel_2027 :
+    renteCent ⟨2026, 12, 31⟩ true false = some 14170 ∧ renteCent ⟨2027, 1, 1⟩ true false = some 14650 ∧
+    renteCent ⟨2027, 1, 1⟩ true true = some 29170 ∧ renteCent ⟨2027, 1, 1⟩ false true = none := by decide
 
 /-- § 42 Abs 2 KOVG (ausgewiesen, die Funktion ist nur `min`): Bei mehreren Ansprüchen gebührt nur eine Waisenrente.
 @key 10008166/p42/abs2 -/
@@ -195,5 +202,9 @@ theorem kovg_erhoehung_beispiele :
     erhoehungCent ⟨2026, 1, 1⟩ true false true 130000 50000 = some 51400 ∧
     erhoehungCent ⟨2026, 1, 1⟩ true true true 130000 101400 = some 0 ∧
     erhoehungCent ⟨2026, 1, 1⟩ false true false 130000 0 = none := by decide
+
+/-- § 42 Abs 1: die Beträge 2025. -/
+theorem kovg_waisenrente_2025 :
+    renteCent ⟨2025, 12, 31⟩ true false = some 13800 ∧ renteCent ⟨2025, 12, 31⟩ true true = some 27470 := by decide
 
 end AustrianLawLean.KOVG.Waisenrente

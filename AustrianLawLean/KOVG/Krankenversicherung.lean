@@ -37,7 +37,7 @@ Abfragen beim VwGH und OGH am 26. 12. 2026: `KOVG §74` (1 Treffer beim VwGH), `
 ## Befunde
 
 * **Ein einziger Beitrag je Haushalt bei Pflichtversicherten (`haushalt_ein_beitrag`).**
-* **Die Beiträge der freiwilligen Versicherung stehen nur in den Anmerkungen des RIS (2020 bis 2026).**
+* **Die Beiträge der freiwilligen Versicherung stehen in den Anmerkungen des RIS (2020 bis 2026) und in der Verordnung BGBl. II Nr. 409/2026 (2027).**
 
 **Annahmen:** (0) `andersVersichert` meint die Versicherung bei einem Träger der gesetzlichen Krankenversicherung (§ 70, § 71 Abs 2);
 eine Krankenfürsorgeeinrichtung ist damit nicht geprüft.
@@ -182,20 +182,26 @@ theorem haushalt_ein_beitrag :
     beitragPflichtTausendstelCent ⟨2019, 12, 31⟩ 100000 true true = none := by decide
 
 /-- § 74 Abs 2 KOVG mit den Anmerkungen des RIS: Monatsbeitrag in Cent, den der Beschädigte in der freiwilligen
-Versicherung für den Hauptversicherten (`haupt`) oder einen Zusatzversicherten entrichtet. 2020 bis 2026, sonst `none`.
+Versicherung für den Hauptversicherten (`haupt`) oder einen Zusatzversicherten entrichtet. 2020 bis 2027 (2027:
+BGBl. II Nr. 409/2026, Art. I § 2 Z 14), sonst `none`.
 @key 10008166/p74/abs2 -/
 def beitragFreiwilligCent (stichtag : Datum) (haupt : Bool) : Option Nat :=
   let w : Option (Nat × Nat) := match stichtag.jahr with
     | 2020 => some (5160, 970) | 2021 => some (5340, 1000) | 2022 => some (5500, 1030)
     | 2023 => some (5820, 1090) | 2024 => some (6380, 1200) | 2025 => some (6670, 1260)
-    | 2026 => some (6850, 1290) | _ => none
+    | 2026 => some (6850, 1290) | 2027 => some (7080, 1330) | _ => none
   w.map fun (h, z) => if haupt then h else z
 
 /-- § 74 Abs 2: die Werte 2025 und 2026 und die Grenzen des Zeitraums. -/
 theorem freiwillig_werte :
     beitragFreiwilligCent ⟨2026, 1, 1⟩ true = some 6850 ∧ beitragFreiwilligCent ⟨2026, 1, 1⟩ false = some 1290 ∧
     beitragFreiwilligCent ⟨2025, 6, 1⟩ true = some 6670 ∧ beitragFreiwilligCent ⟨2020, 1, 1⟩ false = some 970 ∧
-    beitragFreiwilligCent ⟨2019, 12, 31⟩ true = none ∧ beitragFreiwilligCent ⟨2027, 1, 1⟩ true = none := by decide
+    beitragFreiwilligCent ⟨2019, 12, 31⟩ true = none ∧ beitragFreiwilligCent ⟨2028, 1, 1⟩ true = none := by decide
+
+/-- § 74 Abs 2 am Jahreswechsel: 2027 gelten 70,80 € und 13,30 € (BGBl. II Nr. 409/2026). -/
+theorem kovg_freiwillig_2027 :
+    beitragFreiwilligCent ⟨2026, 12, 31⟩ true = some 6850 ∧ beitragFreiwilligCent ⟨2027, 1, 1⟩ true = some 7080 ∧
+    beitragFreiwilligCent ⟨2027, 1, 1⟩ false = some 1330 := by decide
 
 /-- Ein Mitglied eines gemeinsamen Haushalts für § 74 Abs 3. `alterTage`: das Alter in Tagen. -/
 structure Mitglied where
@@ -281,5 +287,11 @@ theorem termine_zwei : teilbetragTermine 2026 = [⟨2026, 4, 1⟩, ⟨2026, 10, 
 
 /-! Grenztage und Randwerte -/
 example : beitragPflichtTausendstelCent ⟨2020, 1, 1⟩ 100 false true = some 3900 := by decide +kernel
+
+/-- § 74 Abs 2: die Beiträge 2020 bis 2025 (Anmerkungen des RIS). -/
+theorem kovg_freiwillig_frueher :
+    [2020, 2021, 2022, 2023, 2024, 2025].map (fun j => (beitragFreiwilligCent ⟨j, 1, 1⟩ true, beitragFreiwilligCent ⟨j, 1, 1⟩ false)) =
+      [(some 5160, some 970), (some 5340, some 1000), (some 5500, some 1030), (some 5820, some 1090),
+       (some 6380, some 1200), (some 6670, some 1260)] := by decide
 
 end AustrianLawLean.KOVG.Krankenversicherung

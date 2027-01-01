@@ -45,7 +45,7 @@ und § 11 Abs 6 OFG und wird hier nicht verwendet. Die Kausalität der Gesundhei
 Anerkennungsbescheid selbst ist nicht modelliert. (2) Lesart: „zu seinen Gunsten vermutet“ heißt, dass die Vermutung nur
 angewendet wird, wenn sie den Hundertsatz erhöht. Der Wortlaut lässt auch die Lesart zu, die Vermutung ersetze den
 festgestellten Wert stets; das Modell folgt ihr nicht, weil es dem Opfer schaden könnte. (3) Die Grundrente nach
-`KOVG.Rente.grundrentenProzent` ist der Hundertsatz der Opferrente; die Beträge in € sind nicht modelliert.
+`KOVG.Rente.grundrentenProzent` ist der Hundertsatz der Opferrente; die Beträge in € (2026 und 2027) rechnet `KOVG.Rente.grundrenteCent`, hier sind sie nicht eingesetzt.
 
 ## Nicht modelliert
 
