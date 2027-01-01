@@ -16,8 +16,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* **OGH RS0130338** (1Ob161/15k): »Ohne eine (wirksame) Übertragung sind Personenbetreuern alle ärztlichen Tätigkeiten
-  iSd § 2 Abs 2 ÄrzteG verboten.«
+* **OGH RS0130338** (9Ob48/15x): »Die im ÄrzteG 1998 geregelte Übertragung einzelner ärztlicher Tätigkeiten im Einzelfall an
+  Laien (§ 50a) lässt familien- und pflegschaftsrechtlich gebotene Maßnahmen ausdrücklich unberührt.«
 
 ## Annahmen
 

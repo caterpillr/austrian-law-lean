@@ -21,8 +21,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* **OGH RS0133608** (1Ob218/20z, 7Ob95/21w, zur künstlichen Befruchtung): Den Arzt trifft auch nach § 49 ÄrzteG eine
-  Wahrnehmungspflicht gegenüber den Angaben Dritter, aber nur, wenn ihm Bedenken kommen mussten. Nicht modelliert.
+* **OGH RS0133608** (2Ob49/21a, 2Ob57/23f): »Der Patient hat aus dem Behandlungsvertrag ein Recht auf Behandlung nach den
+  anerkannten Methoden der medizinischen Wissenschaft.« Nicht modelliert (Vertragsrecht).
 
 ## Annahmen
 

@@ -686,32 +686,6 @@
       "kurz": "ÄrzteG 1998",
       "gesetzesnummer": "10011138",
       "art": "§",
-      "nummer": "37",
-      "dokumentnummer": "NOR40203549",
-      "hash": "sha256:b22143b813ae8f355076f441ea58dc1fd1931200e9576927d21284baa1834c87",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-01",
-      "dateien": [
-        "AustrianLawLean/AerzteG/Dienstleistung.lean"
-      ]
-    },
-    {
-      "kurz": "ÄrzteG 1998",
-      "gesetzesnummer": "10011138",
-      "art": "§",
-      "nummer": "262",
-      "dokumentnummer": "NOR40279722",
-      "hash": "sha256:d959e2ef6bdd6811a1ecb119ac571d85573221da2f415e5bb3ec910fbdc294d9",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-01",
-      "dateien": [
-        "AustrianLawLean/AerzteG/Berufsbezeichnungen.lean"
-      ]
-    },
-    {
-      "kurz": "ÄrzteG 1998",
-      "gesetzesnummer": "10011138",
-      "art": "§",
       "nummer": "47a",
       "dokumentnummer": "NOR40279708",
       "hash": "sha256:d1ab5d7c7cbedd6fc16b3384e0d150d8fa778ba05311647a433f67640a1720ac",
@@ -1213,6 +1187,32 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AerzteG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40243888",
+      "hash": "sha256:b22143b813ae8f355076f441ea58dc1fd1931200e9576927d21284baa1834c87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40279720",
+      "hash": "sha256:d959e2ef6bdd6811a1ecb119ac571d85573221da2f415e5bb3ec910fbdc294d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsbezeichnungen.lean"
       ]
     }
   ],

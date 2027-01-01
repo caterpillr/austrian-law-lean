@@ -17,12 +17,10 @@ Zitate:
 
 ## Rechtsprechung
 
-* **OGH RS0111593** (4Ob305/98z): »Das Verbot der "Wanderpraxis" […] geht dahin, dass ein Arzt seinen Beruf freiberuflich
-  nur ausüben kann, wenn er über einen Berufssitz verfügt und von diesem seinen Patientenkreis betreut. […] Dem Arzt ist
-  es dabei unbenommen, Patienten […] auch in seiner Zweitordination […] zu behandeln. Für eine Anwendbarkeit des Verbots
-  der Wanderpraxis bleibt in diesem Fall von vornherein kein Raum.«
-* **OGH RS0131108** (4Ob184/16p): »Der sorglose Umgang eines Arztes mit geschützten Gesundheitsdaten seiner Patienten
-  ist ein wichtiger Grund für die Auflösung eines Bestandvertrags über die Mitbenutzung einer Arztordination.«
+* **OGH RS0131108** (10ObS109/16a, 10ObS21/24x, 10ObS54/24z): »Der Kostenersatzanspruch für die Leistung eines Wahlarztes
+  ist auch daran gebunden, dass dieser nach dem ÄrzteG zulässigerweise als Wahlarzt tätig sein kann.« (Zu § 45 Abs 4; die
+  Kostenerstattung ist nicht Gegenstand dieses Moduls.) Zum Begriff der Wanderpraxis selbst ist kein Rechtssatz
+  eingearbeitet.
 
 ## Annahmen
 

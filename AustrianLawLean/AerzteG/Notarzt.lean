@@ -16,7 +16,7 @@ Zitate:
 * **§ 40 Abs 8:** „Wird innerhalb von 36 Monaten ab Abschluss der notärztlichen Qualifikation oder Besuch der letzten
   notärztlichen Fortbildungsveranstaltung keine anerkannte praktische und theoretische Fortbildungsveranstaltung im
   Ausmaß von zumindest 16 Einheiten besucht, ist die Abschlussprüfung gemäß Abs. 2 Z 4 zu wiederholen.“
-* **§ 40a Abs 1** (Auszug): „ein von der Österreichischen Ärztekammer anerkannten Weiterbildungslehrgang […] im
+* **§ 40a Abs 1** (Auszug): „einen von der Österreichischen Ärztekammer anerkannten Weiterbildungslehrgang […] im
   Gesamtausmaß von zumindest 60 Unterrichtseinheiten“; Voraussetzung ist „eine zumindest dreijährige Tätigkeit als
   Notärztin/Notarzt“.
 

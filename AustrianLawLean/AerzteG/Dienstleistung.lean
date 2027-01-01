@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Ärztegesetz 1998: Vorübergehende Dienstleistung (§ 37)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 37 (`NOR40203549`). Die Bestimmung setzt Art 5 bis 9 der Richtlinie 2005/36/EG um; die Richtlinie wurde hier nicht
+§ 37 (`NOR40243888`). Die Bestimmung setzt Art 5 bis 9 der Richtlinie 2005/36/EG um; die Richtlinie wurde hier nicht
 gelesen.
 
 Zitate:
@@ -33,7 +33,7 @@ Bericht.
 * „Vorübergehend und gelegentlich“ ist Wertung.
 * Die Fristen „innerhalb eines Monats“ und „zwei Monate“ enden mit dem Tag gleicher Zahl; auf freien Tagen ist der
   Folgewerktag offen.
-* „Einmal jährlich, gerechnet ab Eingang“: Die Erneuerung ist bis zum Tag ein Jahr nach dem Eingang rechtzeitig.
+* Zur jährlichen Erneuerung: Die Erneuerung ist bis zum Tag ein Jahr nach dem Eingang rechtzeitig.
 
 ## Nicht modelliert
 
