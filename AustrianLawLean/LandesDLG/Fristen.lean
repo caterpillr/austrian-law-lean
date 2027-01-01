@@ -29,6 +29,9 @@ gibt das Modell kein Ergebnis aus (`stichtag`): ältere Fassungen und die Friste
 * **Monate und Wochen (Anwendung).** Das Verfahren führt eine Verwaltungsbehörde; gerechnet wird nach § 32 Abs 2 AVG. Für den Antrag der
   Partei (vier Wochen) gilt die Verschiebung nach § 33 Abs 2 AVG (`fristendeAvg33`). Für die Entscheidungsfrist der Behörde ist offen, ob
   ein freier letzter Tag sie verlängert: zwischen dem rechnerischen und dem verschobenen Ende lautet das Ergebnis `offen`.
+* **Dritter Werktag nach einer Verbesserung.** Wird der Antrag erst später mängelfrei, ist offen, ob auch die Verbesserung eine
+  „Einbringung“ ist, nach der wieder bis zum dritten Werktag gewartet wird; wo das das Ergebnis ändert, ist es `offen`.
+* **Tag der Entscheidung.** `e` ist der Tag, an dem der Bescheid erlassen, also zugestellt oder verkündet wird, nicht sein Datum.
 * **Dritter Werktag als Beginn.** Die Dreimonatsfrist endet an dem Tag, der nach seiner Zahl dem Tag des Beginns entspricht.
 
 ## Befunde
@@ -91,9 +94,11 @@ def beginnFrist (samstagZaehlt dritter : Bool) (einlangen mangelfrei : Datum) : 
 def dreiMonate (samstagZaehlt dritter : Bool) (einlangen mangelfrei e : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate (beginnFrist samstagZaehlt dritter einlangen mangelfrei) 3) e
 
-/-- Dreimonatsfrist unter beiden Lesarten des Samstags und, wenn offen ist, ob der dritte Werktag gilt (`dritter`), unter beiden Anfängen. -/
+/-- Dreimonatsfrist unter beiden Lesarten des Samstags, mit dem dritten Werktag sowohl nach dem ersten Einlangen als auch nach dem
+mängelfreien Einlangen (Dateikopf) und, wenn offen ist, ob der dritte Werktag gilt (`dritter`), unter beiden Anfängen. -/
 def dreiMonateLesarten (dritter : Wertung) (einlangen mangelfrei e : Datum) : Wertung :=
-  let f (d : Bool) := kombiniere (dreiMonate true d einlangen mangelfrei e) (dreiMonate false d einlangen mangelfrei e)
+  let g (s d : Bool) := kombiniere (dreiMonate s d einlangen mangelfrei e) (dreiMonate s d mangelfrei mangelfrei e)
+  let f (d : Bool) := kombiniere (g true d) (g false d)
   match dritter with
   | .ja => f true
   | .nein => f false
@@ -220,6 +225,12 @@ example : entscheidung .nein .ja .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ �
     entscheidung .nein .offen .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 5⟩ = some .offen ∧
     entscheidung .nein .ja .ja .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 6, 5⟩ = none ∧
     entscheidung .nein .ja .nein .nein ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 4⟩ = none := by
+  decide +kernel
+
+/-- Beispiel: Antrag am 1. 3. 2027, mängelfrei erst am 1. 4. Mit dem dritten Werktag ist ein Bescheid am 5. 7. `offen` (je nachdem, ob
+nach der Verbesserung wieder drei Werktage abzuwarten sind), ohne ihn `nein`. -/
+example : entscheidung .ja .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 7, 5⟩ = some .offen ∧
+    entscheidung .nein .ja .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 7, 5⟩ = some .nein := by
   decide +kernel
 
 /-- Beispiel: Vier Wochen ab 24. 11. 2029 enden rechnerisch am Samstag, 22. 12.; der 24. 12. ist nach § 33 Abs 2 AVG frei, die Frist läuft

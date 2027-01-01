@@ -30,6 +30,7 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
 
 ## Nicht modelliert
 
+* Der Anwendungsbereich (§ 1, Dienstleistung im Sinne der Richtlinie) wird vorausgesetzt, nicht geprüft.
 * §§ 1 und 2, § 3 Abs 1 bis 3, 5 und 6, §§ 4 bis 9 und 11 bis 16: Informations- und Kooperationspflichten ohne Frist in Tagen.
 * § 10 Abs 5 und 6, § 17 Abs 1, 2 und 5, die §§ ab § 18.
 -/
