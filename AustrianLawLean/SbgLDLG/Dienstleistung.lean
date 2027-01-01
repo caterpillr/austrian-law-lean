@@ -49,17 +49,17 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
 
 * @nicht-modelliert 20000764/p1@LSB40019500/abs1: Anwendungsbereich: vorausgesetzt, nicht geprüft.
 * @nicht-modelliert 20000764/p1@LSB40019500/abs2: Erweiterter Personenkreis: für ihn gelten § 10 und § 17 nicht; das Modell fragt nicht danach.
-* @nicht-modelliert 20000764/p3/abs1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
-* @nicht-modelliert 20000764/p3/abs2: Verweis auf das AVG für Anbringen; Folgen für Form und Postlauf rechnet das Modell nicht.
-* @nicht-modelliert 20000764/p3/abs3/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
-* @nicht-modelliert 20000764/p3/abs3/z1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
-* @nicht-modelliert 20000764/p3/abs3/z2: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
-* @nicht-modelliert 20000764/p3/abs3/s1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
-* @nicht-modelliert 20000764/p3/abs4/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
-* @nicht-modelliert 20000764/p3/abs4/satz2: Hinweispflicht der Behörde; ihre Verletzung ändert kein Ergebnis hier.
-* @key 20000764/p3/abs4/satz3
-* @nicht-modelliert 20000764/p3/abs5: Andere Anbringen: Weiterleitung auf Gefahr der Person; ihre Frist wird dafür nicht gerechnet.
-* @nicht-modelliert 20000764/p3/abs6: Datenschutzrechtliche Rolle des Ansprechpartners.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs2: Verweis auf das AVG für Anbringen; Folgen für Form und Postlauf rechnet das Modell nicht.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs3/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs3/z1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs3/z2: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs3/s1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs4/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs4/satz2: Hinweispflicht der Behörde; ihre Verletzung ändert kein Ergebnis hier.
+* @key 20000764/p3@LSB40021726/abs4/satz3
+* @nicht-modelliert 20000764/p3@LSB40021726/abs5: Andere Anbringen: Weiterleitung auf Gefahr der Person; ihre Frist wird dafür nicht gerechnet.
+* @nicht-modelliert 20000764/p3@LSB40021726/abs6: Datenschutzrechtliche Rolle des Ansprechpartners.
 * @key 20000764/p10/abs1
 * @key 20000764/p10/abs2/satz1
 * @key 20000764/p10/abs2/satz2
