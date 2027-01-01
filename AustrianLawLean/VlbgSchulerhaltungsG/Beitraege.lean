@@ -28,7 +28,7 @@ Investitionsaufwand die Fassung vom 31. Dezember 1997 an; `investitionsanteil` g
   rechtsgültig ist, ist eine Wertung.
 * **§ 21 gilt nur** für Schulen, die von Gemeinden oder Gemeindeverbänden erhalten werden (Abs 1). Für Schulen des Landes
   (Berufsschulen, Landes-Sonderschulen, § 2 Abs 2 lit b) rechnet das Modell keinen Anteil (`none`).
-* **§ 20 Abs 5 bis 7 und § 22 gelten sinngemäß für Schülerheime** (§ 32 Abs 2); § 21 gilt dort nicht. Für Schülerheime rechnet
+* **§§ 20 und 22 gelten sinngemäß für Schülerheime** (§ 32 Abs 2); § 21 gilt dort nicht. Für Schülerheime rechnet
   das Modell nichts.
 * **Stichtag (§ 21 Abs 2 letzter Satz):** Die Schülerzahl am 1. Februar „des Abrechnungsjahres“ ist Eingabe; Lesart: gemeint ist
   das Kalenderjahr, für das abgerechnet wird.
@@ -53,8 +53,9 @@ Investitionsaufwand die Fassung vom 31. Dezember 1997 an; `investitionsanteil` g
 
 ## Befunde
 
-* Nach dem Rechtssatz des LVwG genügt eine jahrelange Zahlungspraxis ohne ausdrückliche Zustimmung nicht
-  (`konkludente_zustimmung_genuegt_nicht`).
+* Nach dem Rechtssatz des LVwG ersetzt eine jahrelange Praxis der Behörde, nicht ausdrücklich zuzustimmen, die Zustimmung
+  nicht (`konkludente_zustimmung_genuegt_nicht`); dass die Gemeinde früher einmal gezahlt hatte, änderte nach der Begründung
+  nichts.
 * Gibt es eine rechtsgültige schriftliche Vereinbarung, rechnet §§ 21 und 22 nicht; eine mündliche ändert nichts (§ 20 Abs 6, 7).
 
 ## Nicht modelliert
@@ -146,7 +147,8 @@ structure Lage where
   deriving DecidableEq, Repr
 
 /-- @key p20/abs5 — § 20 Abs 5 für das Abrechnungsjahr `jahr` (vor 2019 `offen`). lit a: im Sprengel, nicht Schulerhalter und
-    nicht verbandsangehörig bei einer Verbandsschule. lit b: außerhalb des Sprengels, Schulbesuch nach Z 1 oder 2. -/
+    nicht verbandsangehörig bei einer Verbandsschule. lit b: außerhalb des Sprengels, Schulbesuch nach Z 1 oder 2. Vorausgesetzt ist
+    eine Schule in Vorarlberg (§ 20 Abs 8). -/
 def beitragspflichtig (jahr : Nat) (l : Lage) : Wertung :=
   if l.istSchulerhalter then .nein
   else if jahr < 2019 then .offen
@@ -220,16 +222,20 @@ def kopfquote (betrag : Nat) (a : Abrechnung) : Option Anteil :=
 def betriebsanteil (betriebsaufwand : Nat) (a : Abrechnung) : Option Anteil := kopfquote betriebsaufwand a
 
 /-- @key p21/abs3 — Fällt im Abrechnungsjahr `jahr` eine Jahresrate des im Jahr `entstehung` entstandenen Aufwandes an?
-    „in den ersten 15 Jahren nach Entstehung“; Entstehungsjahr und fünfzehntes Jahr danach sind offen (siehe Kopf). -/
+    „in den ersten 15 Jahren nach Entstehung“; Entstehungsjahr und fünfzehntes Jahr danach sind offen (siehe Kopf), ebenso
+    alles für Aufwand vor 1998 (§ 36 Abs 1: alte Fassung, nicht gelesen). -/
 def rateFaellt (entstehung jahr : Nat) : Wertung :=
-  if jahr < entstehung || entstehung + 15 < jahr then .nein
+  if entstehung < 1998 then .offen
+  else if jahr < entstehung || entstehung + 15 < jahr then .nein
   else if jahr = entstehung || jahr = entstehung + 15 then .offen
   else .ja
 
 /-- @key p21/abs3 — Anteil an der Jahresrate: zwei Drittel des Investitionsaufwandes (netto) in 15 Raten (Nenner 45), nach der
-    Kopfquote des Abs 2. `none` für Aufwand vor 1998 (§ 36 Abs 1) und für die offenen Randjahre. -/
+    Kopfquote des Abs 2. `none` für Aufwand vor 1998 (§ 36 Abs 1), vor 2019, für Schulen des Landes, bei maßgebender oder offener
+    Vereinbarung (§ 20 Abs 7) und für die offenen Randjahre. -/
 def investitionsanteil (investitionsaufwand entstehung : Nat) (a : Abrechnung) : Option Anteil :=
   if entstehung < 1998 then none
+  else if a.jahr < 2019 || a.erhalter == .land || nachGesetz a.vereinbarung != .ja then none
   else match rateFaellt entstehung a.jahr with
     | .offen => none
     | .nein => some ⟨0, 1⟩
@@ -238,7 +244,7 @@ def investitionsanteil (investitionsaufwand entstehung : Nat) (a : Abrechnung) :
 
 /-! ## Sätze -/
 
-/-- Eine bloß konkludente Zustimmung trägt in keinem Jahr. -/
+/-- Eine bloß konkludente Zustimmung trägt in keinem Jahr (Rechtssatz des LVwG, ECLI:AT:LVWGVO:2020:LVwG.339.1.2020.R9). -/
 theorem konkludente_zustimmung_genuegt_nicht (jahr : Nat) : zustimmungGenuegt jahr .konkludent = .nein := rfl
 
 /-- Ein Schulerhalter ist nie beitragspflichtig gegenüber seiner eigenen Schule. -/
@@ -250,11 +256,12 @@ theorem schulerhalter_zahlt_keinen_beitrag (jahr : Nat) (s v : Bool) (f : Spreng
 theorem muendliche_vereinbarung_ohne_wirkung : nachGesetz .muendlich = nachGesetz .keine := rfl
 
 /-- Nach dem fünfzehnten Jahr fällt keine Rate mehr an, für jedes Entstehungsjahr. -/
-theorem keine_rate_nach_fuenfzehn_jahren (entstehung jahr : Nat) (h : entstehung + 15 < jahr) :
+theorem keine_rate_nach_fuenfzehn_jahren (entstehung jahr : Nat) (h0 : 1998 ≤ entstehung) (h : entstehung + 15 < jahr) :
     rateFaellt entstehung jahr = .nein := by
-  simp [rateFaellt, h]
+  have : ¬ entstehung < 1998 := by omega
+  simp [rateFaellt, h, this]
 
-example : rateFaellt 2010 2026 = .nein := keine_rate_nach_fuenfzehn_jahren 2010 2026 (by decide)
+example : rateFaellt 2010 2026 = .nein := keine_rate_nach_fuenfzehn_jahren 2010 2026 (by decide) (by decide)
 
 /-! ## Beispiele -/
 
@@ -288,6 +295,8 @@ example : rateFaellt 2010 2026 = .nein := by decide
 /-- Aufwand 30 000 Euro, entstanden 2015: zwei Drittel durch 15, davon ein Viertel. -/
 example : investitionsanteil 3000000 2015 muster = some ⟨600000000, 18000⟩ := by decide
 example : investitionsanteil 3000000 2010 muster = some ⟨0, 1⟩ := by decide
+example : investitionsanteil 3000000 2010 { muster with vereinbarung := .schriftlich .ja } = none := by decide
+example : investitionsanteil 3000000 2010 { muster with erhalter := .land } = none := by decide
 example : investitionsanteil 3000000 2011 muster = none := by decide
 example : investitionsanteil 3000000 1997 muster = none := by decide
 example : investitionsanteil 3000000 2015 { muster with pflicht := .nein } = some ⟨0, 1⟩ := by decide
