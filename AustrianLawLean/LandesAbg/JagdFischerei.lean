@@ -69,7 +69,7 @@ Zitate (Wortlaut RIS):
 * **Niederösterreich, § 63 Abs 1 NÖ JG 1974 (`LNO40085773`):** „deren Höhe durch Verordnung der Landesregierung unter Berücksichtigung der Verbraucherpreise ausgehend von einer Abgabenhöhe von € 13,08 zum 1. Jänner 1980 festgesetzt wird“;
   NÖ Jagdverordnung § 43 (`LNO40070400`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2024 € 37,90.“;
   davor (`LNO40058526`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2022 € 35,40.“;
-  Verordnung LGBl. Nr. 62/2026, Artikel 2 Z 31 (Landesgesetzblatt-Suche, `LGBLA_NI_20261204_62`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2027 € 40,40.“
+  Verordnung LGBl. Nr. 62/2026, Artikel 2 Z 31 (Landesgesetzblatt-Suche, `LGBLA_NI_20261204_62`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2027 € 40,40.“ (jetzt im konsolidierten Landesrecht, § 43, `LNO40088703`)
 * **Niederösterreich, § 15 Abs 1 NÖ FischG 2001 (`LNO40010860`):** „Besitzer von Fischereidokumenten (ausgenommen Fischergastkarten)“ sind zur Fischerkartenabgabe
   verpflichtet; Fischergastkarten sind davon ausgenommen (über eine Verwaltungsabgabe für die Ausstellung sagt das nichts).
 * **Steiermark, § 9 Abs 4 Stmk. FischG 2000 (`LST40035343`):** „Fischergastkarten als Block zu 20 Stück ohne Angabe des Namens des Fischergastes gegen Entrichtung einer Abgabe von 24 Euro auszufolgen“;

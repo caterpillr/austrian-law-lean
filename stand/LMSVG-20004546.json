@@ -97,18 +97,19 @@
       "gesetzesnummer": "20004546",
       "art": "§",
       "nummer": "62",
-      "dokumentnummer": "NOR40259018",
+      "dokumentnummer": "NOR40279512",
+      "hash": "sha256:3d10782b22f0730698e3143768f545b5386ed853ffdda0c8bfa1f925cf6d0996",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean",
         "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
-      "bekannt": [
-        "NOR40279512"
-      ],
       "historisch": [
         "NOR40192360",
         "NOR40176712",
-        "NOR40122315"
+        "NOR40122315",
+        "NOR40259018"
       ]
     },
     {
@@ -116,17 +117,18 @@
       "gesetzesnummer": "20004546",
       "art": "§",
       "nummer": "64",
-      "dokumentnummer": "NOR40240883",
+      "dokumentnummer": "NOR40279513",
+      "hash": "sha256:935be81e0acf8a161c8018eab969845c87e5974d44ef7b88618df4fc02b7049d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean",
         "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
-      "bekannt": [
-        "NOR40279513"
-      ],
       "historisch": [
         "NOR40176714",
-        "NOR40163938"
+        "NOR40163938",
+        "NOR40240883"
       ]
     },
     {
@@ -134,18 +136,19 @@
       "gesetzesnummer": "20004546",
       "art": "§",
       "nummer": "66",
-      "dokumentnummer": "NOR40259019",
+      "dokumentnummer": "NOR40279499",
+      "hash": "sha256:dc06cac85b518fc04f0754ccac0fc5cdb81a4d09bab07caedaa5d0afefab9c92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean",
         "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
-      "bekannt": [
-        "NOR40279499"
-      ],
       "historisch": [
         "NOR40240884",
         "NOR40176715",
-        "NOR40122319"
+        "NOR40122319",
+        "NOR40259019"
       ]
     },
     {

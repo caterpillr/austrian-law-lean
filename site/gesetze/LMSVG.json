@@ -1,4 +1,4 @@
-{"kurz": "LMSVG", "gesetzesnummer": "20004546", "titel": "Lebensmittelsicherheits- und Verbraucherschutzgesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 109,"eintraege":[
+{"kurz": "LMSVG", "gesetzesnummer": "20004546", "titel": "Lebensmittelsicherheits- und Verbraucherschutzgesetz", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 109,"eintraege":[
 ["§ 0","NOR40256780","Norm","",[]],
 ["§ 1","NOR40074094","Paragraph","Geltungsbereich",[["g1","1. Hauptstück"],["g2","Grundsätze und Anforderungen an Lebensmittel, Wasser für den menschlichen Gebrauch, Gebrauchsgegenstände und kosmetische Mittel"],["g1min","1. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","NOR40163911","Paragraph","Zielbestimmung",[]],
@@ -62,11 +62,11 @@
 ["§ 58","NOR40259017","Paragraph","Rückstände bei lebenden Tieren, tierischen Primärerzeugnissen und Fleisch",[]],
 ["§ 60","NOR40163935","Paragraph","Entsorgung von nicht zum menschlichen Genuss geeignetem Material",[]],
 ["§ 61","NOR40279511","Paragraph","Amtliche Kontrollen",[["g1","6. Abschnitt"],["g2","Gebühren"]]],
-["§ 62","NOR40259018","Paragraph","Rückstandshöchstgehalte",[]],
+["§ 62","NOR40279512","Paragraph","Rückstandshöchstgehalte",[]],
 ["§ 63","NOR40240882","Paragraph","Ausfuhrberechtigung",[]],
-["§ 64","NOR40240883","Paragraph","Schlachttier- und Fleischuntersuchung",[]],
+["§ 64","NOR40279513","Paragraph","Schlachttier- und Fleischuntersuchung",[]],
 ["§ 65","NOR40122318","Paragraph","Aufgaben der Agentur",[["g1","3. Hauptstück"],["g2","Untersuchungs- und Sachverständigentätigkeit"],["g1min","1. Abschnitt"],["g2","Agentur, Untersuchungsanstalten der Länder und Lebensmittelgutachter"]]],
-["§ 66","NOR40259019","Paragraph","Gebührentarif",[]],
+["§ 66","NOR40279499","Paragraph","Gebührentarif",[]],
 ["§ 67","NOR40106207","Paragraph","Auskunftspflicht",[]],
 ["§ 68","NOR40240885","Paragraph","Untersuchungen",[]],
 ["§ 69","NOR40240886","Paragraph","Mitteilungspflicht",[]],

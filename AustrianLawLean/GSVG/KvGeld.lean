@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 # GSVG: Mutterschaft, Reisekosten, Service-Entgelt, Unterstützungsleistung und Krankengeld (§§ 102 bis 107)
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008422`. GSVG § 102 (`NOR40264398`),
-§ 102a (`NOR40241507`), § 102b (`NOR40241508`), § 102d (`NOR40210905`), § 103 (`NOR12098585`), § 104 (`NOR40080787`),
-§ 104a (`NOR40211377`), § 104b (`NOR40146871`), § 105 (`NOR40146866`), § 106 (`NOR40190636`), § 107 (`NOR40146868`).
+§ 102a (`NOR40241507`), § 102b (`NOR40241508`), § 102c (`NOR40283220`), § 102d (`NOR40210905`), § 103 (`NOR12098585`), § 104 (`NOR40080787`),
+§ 104a (`NOR40211377`), § 104b (`NOR40146871`), § 105 (`NOR40146866`), § 106 (`NOR40190636`), § 107 (`NOR40146868`). § 102c gilt seit 1. Jänner 2027.
 
 **BGBl. I Nr. 147/2026** (§ 430 GSVG) ändert *§§ 76 Abs 1, 82 Abs 7, 102 Abs 5, 102a Abs 3 und 5* und fügt *§ 102c* ein. Die
 Änderungen treten am 1. Jänner 2027 in Kraft; §§ 76 Abs 1, 102a Abs 3, 102a Abs 5 dritter und vierter Satz und 102c gelten für
@@ -69,13 +69,13 @@ abgerundet. (3) Fristenden an freien Tagen sind offen (`Grundlagen.MaterielleFri
 
 ## Nicht modelliert
 
+@nicht-modelliert p102c/abs4: Anweisung mit der letzten monatlichen Auszahlung des Wochengelds; Folge ist, dass der Zuschuss nicht gesondert früher kommt
 @nicht-modelliert p102/abs1: Begriffsbestimmung des Versicherungsfalls der Mutterschaft (Zeitraum Schwangerschaft, Entbindung, Folgen)
 @nicht-modelliert p102/abs2: Ärztlicher Beistand und Hebammenbeistand als Pflichtleistung in sinngemäßer Anwendung des § 91; dass dafür kein Kostenanteil anfällt, rechnet GSVG.KvAnspruch.befreit (lit a)
 @nicht-modelliert p102/abs3: Heilmittel und Heilbehelfe sinngemäß nach §§ 92 und 93
 @nicht-modelliert p102a/abs2/satz1: Betriebshilfe nach Maßgabe verfügbarer Personen; die Leistungsart hängt von der Verfügbarkeit beim Träger ab
 @nicht-modelliert p102a/abs2/satz2: Umfang der Arbeit des Betriebshelfers auf unaufschiebbare Betriebsarbeit; kein Anspruchsbetrag
 @nicht-modelliert p102a/abs1/satz2: Berechnung der Achtwochenfrist auf Grund eines ärztlichen Zeugnisses; die Daten sind Eingaben
-@nicht-modelliert p102a/abs5/satz5: Auszahlung eines Teilbetrags nur mit Bestätigung des Einsatzes einer Hilfe; Verfahrensvoraussetzung der Auszahlung neben Abs 3
 @nicht-modelliert p102d/t1: Beitrag des Familienlastenausgleichsfonds (70 Prozent) zu den Aufwendungen nach § 102a; Finanzierung, ändert keinen Anspruch
 @nicht-modelliert p103/abs1: Grundsatz, dass Reise- und Transportkosten zu übernehmen sind; die Voraussetzungen rechnen die Funktionen zu Abs 2 bis 5
 @nicht-modelliert p103/abs2/s1/satz2: Maßstab für die Höhe (billigstes öffentliches Verkehrsmittel), Höhe in der Satzung, nicht berechnet
@@ -89,7 +89,6 @@ abgerundet. (3) Fristenden an freien Tagen sind offen (`Grundlagen.MaterielleFri
 @nicht-modelliert p106/abs6/satz2: Vorgabe an die Satzung, das Beitragsaufkommen nicht zu übersteigen
 @nicht-modelliert p106/abs6/satz3: Anmerkung des RIS zu früheren Kundmachungen
 @nicht-modelliert p102a/abs6/satz2: Anmerkung des RIS
-@nicht-modelliert p102a/abs8/satz2: Anmerkung des RIS zu den Kundmachungen
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -246,7 +245,11 @@ def unterstuetzungNebenWochengeld (unterstuetzungstage wochengeldtage : Nat) : N
 
 /-- Der Zuschuss nach *§ 102c* (Fälle ab 1. Mai 2027): 550 € für Bezieherinnen von Wochengeld, die mindestens in den letzten 40
     Wochen vor der voraussichtlichen Entbindung und während des ganzen Wochengeldbezugs durchgehend nach GSVG oder FSVG
-    kranken- und pensionsversichert sind, ohne rückwirkende Unterbrechung oder Beendigung; ab 2028 angepasst (dann `none`). -/
+    kranken- und pensionsversichert sind, ohne rückwirkende Unterbrechung oder Beendigung; ab 2028 angepasst (dann `none`).
+    @key 10008422/p102c/abs1
+    @key 10008422/p102c/abs2
+    @key 10008422/p102c/abs3/satz1
+    @key 10008422/p102c/abs3/satz2 -/
 def betriebszuschuss (mutterschaftsfall : Datum) (bezugsjahr : Nat) (wochengeldBezogen durchgehendVersichert
     rueckwirkendUnterbrochen : Wertung) : Option Nat :=
   if mutterschaftsfall.lt ⟨2027, 5, 1⟩ then some 0

@@ -227,16 +227,16 @@
       "gesetzesnummer": "20001011",
       "art": "§",
       "nummer": "25",
-      "dokumentnummer": "LTI40052138",
-      "hash": "sha256:de1b8133fb73290b1ec2dc671a6dad29b5f29bf4fc19c8d814f47275509ce76f",
+      "dokumentnummer": "LTI40056622",
+      "hash": "sha256:74e7d4c23f29d39a0f829af9275c1d70a91b3b20f604dc428ac020af248988c0",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-30",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TirKKMG/Lagebild.lean"
       ],
-      "notiz": "LTI40056622 gilt ab 1. 1. 2027 (nur lit e: Verweis auf das Elektrizitätswirtschaftsgesetz)",
-      "bekannt": [
-        "LTI40056622"
+      "notiz": "Seit 1. 1. 2027 gilt LTI40056622 (vorher LTI40052138). Notiz davor: LTI40056622 gilt ab 1. 1. 2027 (nur lit e: Verweis auf das Elektrizitätswirtschaftsgesetz)",
+      "historisch": [
+        "LTI40052138"
       ]
     },
     {

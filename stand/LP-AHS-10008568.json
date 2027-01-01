@@ -96,7 +96,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/Lehrplaene/AHS.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-08-31"
     },
     {
       "kurz": "LP-AHS",

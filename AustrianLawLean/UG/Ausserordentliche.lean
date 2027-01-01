@@ -37,8 +37,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 übrigen beschreiben die Fassung vom 31. Dezember 2026. Nach § 143 Abs 96 UG ist die Zulassung zu einem
 Universitätslehrgang gemäß § 70 Abs 1 Z 3 letzter Satz in der Fassung 2021 längstens bis 30. September 2024
 zulässig; `masterLehrgangZulassung` antwortet deshalb bis 30. September 2024 offen. Für Lehrgänge, die nach
-dem Recht davor eingerichtet oder begonnen wurden (§ 143 Abs 87 bis 89 und 96), gelten die alten Regeln; diese
-Fälle sind nicht modelliert.
+dem Recht davor eingerichtet oder begonnen wurden (§ 143 Abs 87 bis 89 und 96), gelten die alten Regeln; die
+Fristen dafür rechnet `UG.Uebergangsfristen`.
 
 ## Rechtsprechung
 

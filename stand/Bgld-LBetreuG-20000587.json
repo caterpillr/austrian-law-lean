@@ -25,7 +25,7 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LBG40028466",
+      "dokumentnummer": "LBG40029968",
       "hash": "sha256:380a302594f09122342a05f746b79d08de311359eb084a823c378afc7c28759a",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
@@ -33,8 +33,8 @@
         "AustrianLawLean/BgldLBetrG/Gesetz.lean",
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
-      "bekannt": [
-        "LBG40029968"
+      "historisch": [
+        "LBG40028466"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "LBG40025829",
+      "dokumentnummer": "LBG40029969",
       "hash": "sha256:5fbd696b51becb5db8ccb7e23c680ea785f29280e50a85203bd3cee97b9dbfbb",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
@@ -51,8 +51,8 @@
         "AustrianLawLean/BgldLBetrG/Gesetz.lean",
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
-      "bekannt": [
-        "LBG40029969"
+      "historisch": [
+        "LBG40025829"
       ]
     },
     {
@@ -61,7 +61,7 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "LBG40027542",
+      "dokumentnummer": "LBG40029970",
       "hash": "sha256:2faa1e93ce1b92cf14171467e9b8ad01ca1192a91c747dba981ecbebb5b2982c",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
@@ -69,8 +69,8 @@
         "AustrianLawLean/BgldLBetrG/Gesetz.lean",
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
-      "bekannt": [
-        "LBG40029970"
+      "historisch": [
+        "LBG40027542"
       ]
     },
     {
@@ -134,6 +134,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LBG40029972",
+      "hash": "sha256:5189708b93ea7e1390f8957a1b9cafe8e20966e6aa109a1cbc4510f9485246f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -147,6 +150,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "LBG40029973",
+      "hash": "sha256:2ffbc2d9474467dc8e798d05d81d65093e0fc60232657b4d404ab87f194d6f93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -160,6 +166,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LBG40029974",
+      "hash": "sha256:196011228b19ba685902fa261176260d4b9706f4d34e312c0645a4146d831ab4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -173,6 +182,9 @@
       "art": "§",
       "nummer": "10b",
       "dokumentnummer": "LBG40029982",
+      "hash": "sha256:21a2c05e77baaec8fd9c20ccfa81a63c1fcf53cf9184d2bed715c2443cc6fcde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -186,6 +198,9 @@
       "art": "§",
       "nummer": "13",
       "dokumentnummer": "LBG40029980",
+      "hash": "sha256:471e3852d0dd831a9ad65c5d84bc0cef5d66ded62f25cdabd0117c7ef723f5dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -199,6 +214,9 @@
       "art": "§",
       "nummer": "14",
       "dokumentnummer": "LBG40029983",
+      "hash": "sha256:ee891d4288235cec1a4d91f30a99d1060603af2f069a1df2a6831da90afbfbb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -212,6 +230,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "LBG40029984",
+      "hash": "sha256:039618b37cdfc697bae313112428a49d92fc5ea5578351342994a05b0021f213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -225,6 +246,9 @@
       "art": "§",
       "nummer": "16",
       "dokumentnummer": "LBG40029985",
+      "hash": "sha256:400cab999e548048e46befb6b1a11999307c2e0929f53c504c9e057eea6ec7e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -238,6 +262,9 @@
       "art": "§",
       "nummer": "17",
       "dokumentnummer": "LBG40029986",
+      "hash": "sha256:222b5acb1961679219fe579392b99de61842f36b90651bc78aa26c7ca1d5545a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -251,6 +278,9 @@
       "art": "§",
       "nummer": "18",
       "dokumentnummer": "LBG40029987",
+      "hash": "sha256:d6821899c1cd7637af34405a6a9c513828ad9314e84cab8f3ed1e35b8aba9f29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -264,6 +294,9 @@
       "art": "§",
       "nummer": "22",
       "dokumentnummer": "LBG40029991",
+      "hash": "sha256:ed905d4321d1ca0da6fe57824ebc466bf1071b52fccd55d849b6d60f2fe59ce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -277,6 +310,9 @@
       "art": "§",
       "nummer": "23",
       "dokumentnummer": "LBG40029992",
+      "hash": "sha256:488b1a01f92a27bd67793e61fad9a8313335aa9253c951ce17d27b734ade7a44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean"
       ],
@@ -290,6 +326,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "LBG40029979",
+      "hash": "sha256:47bbcf5f0858a0c9bc31fc51465385000d6130b40390ecefbab2983c4c7e2e60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldLBetrG/Grundversorgungsverordnung.lean"
       ],

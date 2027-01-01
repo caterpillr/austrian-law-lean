@@ -13,7 +13,7 @@ Fassung: RIS 20.12.2026, BAO § 131 (NOR40274681), § 131b (NOR40186000), § 132
 § 6 BarUV (Auszug): „Betriebe sind hinsichtlich ihrer Umsätze,“ … „von der Registrierkassenpflicht nach § 131b BAO ausgenommen.“ Dazwischen stehen die Voraussetzungen: keine Gegenleistung durch Bezahlung mit Bargeld unmittelbar an den Leistungserbringer und im Wege einer Online-Plattform abgeschlossene Vereinbarungen.
 
 Weitere Rechtsgrundlagen (nur die genannten Absätze, keine Vollabdeckung dieser Paragraphen):
-* BAO § 323 (NOR40279883, Abs 45 Satz 3 seit BGBl. I Nr. 129/2026, Art 13 Z 23 lit a: 1. Jänner 2029 statt 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht) (nur im Text zitiert, ohne Stellenschlüssel: die Übergangsparagraphen § 323 BAO und § 28 UStG haben je mehrere hundert Sätze)
+* BAO § 323 (NOR40282812, Abs 45 Satz 3 seit BGBl. I Nr. 129/2026, Art 13 Z 23 lit a: 1. Jänner 2029 statt 1. Jänner 2027; `NOR40282812`) (nur im Text zitiert, ohne Stellenschlüssel: die Übergangsparagraphen § 323 BAO und § 28 UStG haben je mehrere hundert Sätze)
 * UGB § 190 (NOR40279622): Abs 4 (Veränderungen, siehe `UGB.BuchfuehrungInventar`)
 * UStG 1994 § 18 (NOR40263529): Abs 10 bis 12, § 28 (NOR40279898): Abs 47 Z 1 (ebenfalls nur im Text zitiert)
 

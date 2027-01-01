@@ -217,15 +217,15 @@
       "gesetzesnummer": "10004873",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40219073",
-      "hash": "sha256:0ee960665a292000b75d56d977dfd39f7fd6d3a19b38ac90c3dc2fc9d03d9022",
+      "dokumentnummer": "NOR40282575",
+      "hash": "sha256:8a4250c90baa3ea9a84a6736dbe02ca99f1f92b3d981b0a0a08a2b37fcda89a5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UStG/Lieferung.lean"
       ],
-      "bekannt": [
-        "NOR40282575"
+      "historisch": [
+        "NOR40219073"
       ]
     },
     {
@@ -248,16 +248,16 @@
       "gesetzesnummer": "10004873",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40189963",
-      "hash": "sha256:f128ab07ff834b516c8d6f93e91ae5aa8dde5a0dd22a6f6fc56a5ac9fb64c57c",
+      "dokumentnummer": "NOR40282577",
+      "hash": "sha256:a090984b32f2625b66f8fd9e11528ecc9a7a6215bf52d8e7766f5865cfb071df",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UStG/Ausfuhr.lean",
         "AustrianLawLean/UStG/Handelsfaelle.lean"
       ],
-      "bekannt": [
-        "NOR40282577"
+      "historisch": [
+        "NOR40189963"
       ]
     },
     {
@@ -400,10 +400,10 @@
       "gesetzesnummer": "10004873",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "NOR40265464",
-      "hash": "sha256:f0302b870ec763240db0370e5ee78c9426f9e5d32f1e0a4899ec8d0da74e39b8",
+      "dokumentnummer": "NOR40273701",
+      "hash": "sha256:e093217bd3ffee8fbc5f6e7a35e08e5708b25f7b52572750e5256642e3279cac",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Fragen/VeranlagungAllaussagen.lean",
@@ -412,8 +412,8 @@
         "AustrianLawLean/UStG/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
       ],
-      "bekannt": [
-        "NOR40273701"
+      "historisch": [
+        "NOR40265464"
       ]
     },
     {
@@ -447,19 +447,19 @@
       "gesetzesnummer": "10004873",
       "art": "§",
       "nummer": "26",
-      "dokumentnummer": "NOR40254355",
-      "hash": "sha256:5131294a663f23cdac755624f8be6db1efede4a734988f494fed353a279e551f",
+      "dokumentnummer": "NOR40279897",
+      "hash": "sha256:1c1f6575c589a48dde10712ea1a39d77cc136311307696a76427b0018954b045",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/EinfuhrVerfahren.lean"
       ],
-      "bekannt": [
-        "NOR40279897"
-      ],
-      "notiz": "Sondervorschriften für die Einfuhrumsatzsteuer; ab 1.1.2027 Abs 3 Z 2 um den Bescheid wegen Verdachts eines Finanzvergehens ergänzt; Hash von Hand über den Text des Einzeldokuments NOR40254355 (geltende Fassung bis 31.12.2026, norm-text-v1), weil die bekannte neuere Fassung den Hash über die Gesamtfassung ausschließt"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279897 (vorher NOR40254355). Notiz davor: Sondervorschriften für die Einfuhrumsatzsteuer; ab 1.1.2027 Abs 3 Z 2 um den Bescheid wegen Verdachts eines Finanzvergehens ergänzt; Hash von Hand über den Text des Einzeldokuments NOR40254355 (geltende Fassung bis 31.12.2026, norm-text-v1), weil die bekannte neuere Fassung den Hash über die Gesamtfassung ausschließt",
+      "historisch": [
+        "NOR40254355"
+      ]
     },
     {
       "kurz": "UStG 1994",
@@ -532,16 +532,16 @@
       "gesetzesnummer": "10004873",
       "art": "§",
       "nummer": "25b",
-      "dokumentnummer": "NOR40246176",
-      "hash": "sha256:0845bf01f99651a654381e85c86bd2fe931b66a6b87ae0cdc5aebb7965f29dd9",
+      "dokumentnummer": "NOR40282578",
+      "hash": "sha256:f22ff95f4ab829946289de26388689661fb9ec016d6623f36944d3408dc819e4",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UStG/Sonderregelungen.lean",
         "AustrianLawLean/UStG/SonderregelungenAllaussagen.lean"
       ],
-      "bekannt": [
-        "NOR40282578"
+      "historisch": [
+        "NOR40246176"
       ]
     },
     {

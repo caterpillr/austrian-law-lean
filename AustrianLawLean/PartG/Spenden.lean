@@ -50,7 +50,7 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
   BVwG wurde nicht abgefragt.
 * Abs 8 (Weiterleitung an mildtätige Zwecke im Folgejahr), Abs 9 (Parteien ohne Rechenschaftspflicht); Abs 7 Satz 3 (für Parteien ohne Rechenschaftspflicht gilt die sanktionsbefreiende Wirkung der unaufgeforderten Weiterleitung bis 30. September des Folgejahres).
 * § 2 Z 5b lit j: Der Verfassungsgerichtshof hat sie mit Erkenntnis vom 6. Oktober 2026 (G 136/2025-26) aufgehoben (Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026; Spruch Z 3: die aufgehobenen Bestimmungen sind nicht mehr anzuwenden); der RIS-Text vom 7. 12. 2026
-  enthält lit j noch. Das Modell nimmt Mitgliedsbeiträge, Sponsoring usw. als Eingabe (`Spende` ist eine echte Spende), lit j berührt es nicht.
+  enthielt lit j noch; seit BGBl. I Nr. 136/2026 ist sie auch im Text als aufgehoben vermerkt. Das Modell nimmt Mitgliedsbeiträge, Sponsoring usw. als Eingabe (`Spende` ist eine echte Spende), lit j berührt es nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

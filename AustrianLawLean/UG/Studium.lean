@@ -1,3 +1,6 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Studium an der Universität: ECTS, Mindeststudienleistung, StEOP, Erlöschen (§§ 54, 59a, 61, 66, 68 UG)
 
@@ -118,6 +121,10 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 54, 59a, 61, 66, 68 UG | `erlischt_monoton`, `beurlaubung_verschiebt_nicht`, `anerkennung_ausserhalb_zaehlt_nicht`, `mindeststudienleistung_loescht`
 
 namespace AustrianLawLean.UG.Studium
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Datum und Semesterart -/
 
@@ -330,22 +337,27 @@ example :
 
 /-! ## Studieneingangs- und Orientierungsphase (§ 66) -/
 
-/-- § 66 Abs 1 Satz 2: Die StEOP umfasst mindestens 8 und höchstens 20 ECTS.
+/-- § 66 Abs 1 Satz 2: Die StEOP umfasst mindestens 8 und höchstens 20 ECTS. Für Tage ab 2028 `offen`
+    (§ 143 Abs 41: § 66 tritt mit Ablauf des 31. Dezember 2027 außer Kraft).
     * @key 20002128/p66/abs1/satz2 -/
-def steopUmfangZulaessig (ects : Nat) : Bool := decide (8 ≤ ects ∧ ects ≤ 20)
+def steopUmfangZulaessig (tag : Datum) (ects : Nat) : Wertung :=
+  if Datum.le ⟨2028, 1, 1⟩ tag then .offen else Wertung.ofBool (decide (8 ≤ ects ∧ ects ≤ 20))
 
 /-- § 66 Abs 3: Weiterführende Lehrveranstaltungen bis 22 ECTS dürfen vor der vollständigen
     StEOP absolviert werden, wenn das Curriculum das festlegt (anerkannte Leistungen zählen darin
-    nicht mit). -/
-def weiterfuehrendVorSteopZulaessig (curriculumErlaubt : Bool) (ects : Nat) : Bool :=
-  curriculumErlaubt && decide (ects ≤ 22)
+    nicht mit). Für Tage ab 2028 `offen` (§ 143 Abs 41).
+    * @key 20002128/p66/abs3 -/
+def weiterfuehrendVorSteopZulaessig (tag : Datum) (curriculumErlaubt : Bool) (ects : Nat) : Wertung :=
+  if Datum.le ⟨2028, 1, 1⟩ tag then .offen else Wertung.ofBool (curriculumErlaubt && decide (ects ≤ 22))
 
 example :
-    steopUmfangZulaessig 7 = false ∧ steopUmfangZulaessig 8 = true ∧
-    steopUmfangZulaessig 20 = true ∧ steopUmfangZulaessig 21 = false ∧
-    weiterfuehrendVorSteopZulaessig true 22 = true ∧
-    weiterfuehrendVorSteopZulaessig true 23 = false ∧
-    weiterfuehrendVorSteopZulaessig false 0 = false := by
+    steopUmfangZulaessig ⟨2027, 12, 31⟩ 7 = .nein ∧ steopUmfangZulaessig ⟨2027, 12, 31⟩ 8 = .ja ∧
+    steopUmfangZulaessig ⟨2027, 12, 31⟩ 20 = .ja ∧ steopUmfangZulaessig ⟨2027, 12, 31⟩ 21 = .nein ∧
+    steopUmfangZulaessig ⟨2028, 1, 1⟩ 8 = .offen ∧
+    weiterfuehrendVorSteopZulaessig ⟨2027, 12, 31⟩ true 22 = .ja ∧
+    weiterfuehrendVorSteopZulaessig ⟨2027, 12, 31⟩ true 23 = .nein ∧
+    weiterfuehrendVorSteopZulaessig ⟨2027, 12, 31⟩ false 0 = .nein ∧
+    weiterfuehrendVorSteopZulaessig ⟨2028, 1, 1⟩ true 0 = .offen := by
   decide
 
 /-! ## Erlöschen der Zulassung (§ 68) -/

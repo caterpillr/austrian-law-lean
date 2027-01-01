@@ -23,14 +23,17 @@
       "gesetzesnummer": "10009266",
       "art": "§",
       "nummer": "24",
-      "dokumentnummer": "NOR40273748",
-      "hash": "sha256:0b9972e94a056347b42f2f94d3b640923fa70d3904756b198751fa76882e0ec8",
+      "dokumentnummer": "NOR40277616",
+      "hash": "sha256:368290de6b395849350b2afe83255bba8fca60a495f08289186f153e3ca28f6a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
-      "notiz": "nur Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €); nicht gesondert modelliert, nur der Tatbestand des SchUG"
+      "notiz": "nur Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €); nicht gesondert modelliert, nur der Tatbestand des SchUG",
+      "historisch": [
+        "NOR40273748"
+      ]
     }
   ]
 }

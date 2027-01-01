@@ -1,0 +1,27 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001056",
+  "indizes": [
+    "4100 Niederlassung, Aufenthalt"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld EU-BAG",
+      "gesetzesnummer": "20001056",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40020038",
+      "hash": "sha256:01af61ac1d51986296779f47a00d436462a661e489adab43917789704c6e8fda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldEUBAG/Vorwarnung.lean"
+      ],
+      "notiz": "modelliert; Fassung seit RIS-Angabe (Fassung seit 18. 1. 2016 bzw. 25. 5. 2018 bzw. 20. 8. 2016), siehe Modulkopf",
+      "historisch": [
+        "LBG40017671"
+      ]
+    }
+  ]
+}

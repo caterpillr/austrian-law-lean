@@ -9,7 +9,7 @@ import AustrianLawLean.WerbeAbgG.Abgabe
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, BierStG 2022 § 3 (NOR40240562), VersStG 1953 § 8 (NOR40218888), WerbeAbgG 2000 § 4 (NOR40218376), DiStG 2020 § 3 (NOR40218642), § 5 (NOR40224234), BAO § 108 (NOR12043881), § 204 (NOR40246305), § 210 (NOR40013957).
+Fassung: RIS 20.12.2026, BierStG 2022 § 3 (NOR40240562), VersStG 1953 § 8 (NOR40218888; Wechsel der Fassung nach § 12 NOR40282716), WerbeAbgG 2000 § 4 (NOR40218376), DiStG 2020 § 3 (NOR40218642), § 5 (NOR40224234), BAO § 108 (NOR12043881), § 204 (NOR40246305), § 210 (NOR40013957).
 
 § 3 Abs 7 Satz 2 BierStG: „Der Antrag auf Erstattung ist nur für volle Kalenderjahre zulässig und bei sonstigem Verlust des Anspruchs bis zum Ablauf des Kalenderjahres, das dem Kalenderjahr folgt, in dem die Steuerschuld entstanden ist, zu stellen.“
 
@@ -36,7 +36,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 ## Befunde
 
 * **Lesart** (`Versicherungstermin.voraus`) — VersStG § 8 Abs 1a und BAO § 204 Abs 2. Die Rundung der Sondervorauszahlung ist Eingabe: kaufmännisch gerundet ergibt 1 206 Cent 101 Cent, abgeschnitten wie in `VersStG.Steuerschuld.sondervorauszahlung` 100 Cent. Welche Rundung gilt, entscheidet das Modell nicht.
-* **Annahme** (`Versicherungstermin.voraus`) — Das Modell rechnet nur die Fassung bis 2026 (Abs 1a); ab 1. Jänner 2027 steht die Sondervorauszahlung in § 8 Abs 3 mit anderem Wortlaut (`andereFassung`). Dass Abs 1a ab 2012 besteht, wurde an den RIS-Fassungen von 2012, 2020 und 2024 geprüft; der Wortlaut dazwischen wurde nicht Wort für Wort verglichen. Der Fiskalvertreter wird wie der Bevollmächtigte behandelt.
+* **Annahme** (`Versicherungstermin.voraus`) — Das Modell rechnet nur die Fassung bis 2027 (Abs 1a); ab 1. Jänner 2028 steht die Sondervorauszahlung in § 8 Abs 3 mit anderem Wortlaut (`andereFassung`). Dass Abs 1a ab 2012 besteht, wurde an den RIS-Fassungen von 2012, 2020 und 2024 geprüft; der Wortlaut dazwischen wurde nicht Wort für Wort verglichen. Der Fiskalvertreter wird wie der Bevollmächtigte behandelt.
 * **Annahme** (`Biererstattung.antragsende`) — BAO §§ 108 und 210. Der 31. Dezember als letzter Antragstag verschiebt sich nach § 108 Abs 3 BAO, wenn er auf einen Samstag, Sonntag oder Feiertag fällt. Dass diese Regel für die Verlustfrist ‚bei sonstigem Verlust‘ gilt, ist hier angenommen und nicht durch Rechtsprechung belegt.
 * **Annahme** (`Biererstattung.differenz`) — Fehlende Unterlagen (§ 3 Abs 8 Satz 2) sind ein Mangel, der nach § 85 Abs 2 BAO behebbar sein kann; das Modul meldet den Mangel, entscheidet aber nicht über die Ablehnung. Die Verlustfrist ist dagegen nicht behebbar.
 * **Annahme** (`Werbungstermine.zahlung`) — Die Entgelte sind den Monaten schon zugeordnet. Das Modul schließt nicht auf die Nachholung früherer Monate, wenn die Grenze erst im laufenden Monat erreicht wird. Die Fassungen des § 4 WerbeAbgG und des § 5 DiStG gelten ab 2020 (`ersteFassung`); davor ist das Ergebnis `andereFassung`.
@@ -70,6 +70,9 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 @nicht-modelliert 10004874/p3/abs5/satz2: Die Unschädlichkeit der Lizenzherstellung entscheidet `BierStG.Steuer.kleineUnabhaengigeBrauerei`.
 @nicht-modelliert 10004874/p3/abs6: Die Zusammenrechnung abhängiger Brauereien ist Eingabe (Gesamtjahreserzeugung der Brauerei).
 @nicht-modelliert 10004874/p3/abs9: Die Verordnungsermächtigung ist keine Rechenregel.
+@nicht-modelliert 10003834/p12/abs1: Inkrafttreten und Übergang, kein Gegenstand dieses Moduls (Wechsel der Fassung der §§ 7 bis 9: Abs 3 Z 36).
+@nicht-modelliert 10003834/p12/abs2: Inkrafttreten und Übergang, kein Gegenstand dieses Moduls.
+@nicht-modelliert 10003834/p12/abs4: Inkrafttreten und Übergang, kein Gegenstand dieses Moduls.
 @nicht-modelliert 10003834/p8/abs1/satz1: Die monatliche Selbstberechnung ist ein eigener Anmeldungszeitraum; dieses Modul rechnet nur die Sondervorauszahlung.
 @nicht-modelliert 10003834/p8/abs1/satz2: Der wahrscheinliche Prämienverlauf betrifft die monatliche Selbstberechnung.
 @nicht-modelliert 10003834/p8/abs1/satz3: Die Ein-Prozent-Grenze für den Säumniszuschlag liegt in `VersStG.Steuerschuld` (Abweichungsregel).
@@ -318,8 +321,8 @@ inductive Sonder where
 /-- Das erste Jahr, für das das Modell § 8 Abs 1a geprüft hat (siehe „Befunde“). -/
 def ersteGepruefteFassung : Nat := 2012
 
-/-- Ab diesem Jahr steht die Sondervorauszahlung in § 8 Abs 3 mit anderem Wortlaut (Fassung ab 1. Jänner 2027). -/
-def neueFassungAb : Nat := 2027
+/-- Ab diesem Jahr steht die Sondervorauszahlung in § 8 Abs 3 mit anderem Wortlaut (Fassung ab 1. Jänner 2028; § 12 Abs 3 Z 36 in der Fassung BGBl. I Nr. 129/2026). -/
+def neueFassungAb : Nat := 2028
 
 /-- Ein Zwölftel einer Summe in Cent, auf volle Cent gebracht. Kaufmännisch: ab einem halben Cent wird aufgerundet.
     @key 10003940/p204/abs1/satz2 -/
@@ -379,7 +382,7 @@ theorem rundungsspannung :
   decide
 
 /-- Hat der Versicherer die Steuer für November rechtzeitig berechnet und in der Höhe entrichtet, entfällt die Sondervorauszahlung
-    (§ 8 Abs 1a Satz 3). Das gilt in der Fassung bis 2026 für alle außer dem Versicherungsnehmer, gleich was sonst eingegeben ist. -/
+    (§ 8 Abs 1a Satz 3). Das gilt in der Fassung bis 2027 für alle außer dem Versicherungsnehmer, gleich was sonst eingegeben ist. -/
 theorem entfall_bei_novemberzahlung (r : Rundung) (j : Nat) (rolle : Rolle) (ms : List (Int × Nat))
     (hr : (rolle == .versicherungsnehmer) = false) (h1 : ersteGepruefteFassung ≤ j) (h2 : j < neueFassungAb) :
     voraus r j rolle ms true true = .entfaellt := by
@@ -418,7 +421,8 @@ example : probe .kaufmaennisch 105 = .betragCent 100 ∧ probe .kaufmaennisch 10
     voraus .kaufmaennisch 2026 .bevollmaechtigter [] true true = .entfaellt ∧
     voraus .kaufmaennisch 2026 .versicherer [] true false = .unvollstaendig ∧
     voraus .kaufmaennisch 2026 .versicherer [] false true = .unvollstaendig ∧
-    voraus .kaufmaennisch 2027 .versicherer [] true true = .andereFassung ∧
+    voraus .kaufmaennisch 2027 .versicherer [] true true = .entfaellt ∧
+    voraus .kaufmaennisch 2028 .versicherer [] true true = .andereFassung ∧
     voraus .kaufmaennisch 2011 .versicherer [] true true = .andereFassung ∧
     voraus .kaufmaennisch 2012 .fiskalvertreter [] true true = .entfaellt := by
   decide +kernel

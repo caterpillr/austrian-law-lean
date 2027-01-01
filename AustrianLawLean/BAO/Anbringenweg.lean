@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wie ein Anbringen zur Abgabenbehörde gelangt (§§ 85 und 86a BAO, Telekopie-Verordnung)
 
-Fassung: RIS, geltende Fassung vom 26. Dezember 2026 und Fassung ab 1. Jänner 2027, CC BY 4.0, Bundesabgabenordnung (Gesetzesnummer `10003940`): § 85 (`NOR40104644` bis 31. 12. 2026, `NOR40274628` ab 1. 1. 2027), § 86a (`NOR40254846` bis 31. 12. 2026, `NOR40274630` ab 1. 1. 2027); Telekopie-Verordnung, BGBl. Nr. 494/1991 (Gesetzesnummer `10004690`): § 1 (`NOR40230722`), § 2 (`NOR40036302`); FinanzOnline-Verordnung 2027 (Gesetzesnummer `20013296`, in Kraft 1. 1. 2027).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027 und Vorfassungen bis 31. Dezember 2026, CC BY 4.0, Bundesabgabenordnung (Gesetzesnummer `10003940`): § 85 (`NOR40274628`; Vorfassung `NOR40104644`), § 86a (`NOR40274630`; Vorfassung `NOR40254846`); Telekopie-Verordnung, BGBl. Nr. 494/1991 (Gesetzesnummer `10004690`): § 1 (`NOR40230722`), § 2 (`NOR40036302`); FinanzOnline-Verordnung 2027 (Gesetzesnummer `20013296`, in Kraft 1. 1. 2027).
 
 Zitate:
 * **§ 85 Abs 1 BAO** (bis 31. 12. 2026): „Anbringen zur Geltendmachung von Rechten oder zur Erfüllung von Verpflichtungen (insbesondere Erklärungen, Anträge, Beantwortungen von Bedenkenvorhalten, Rechtsmittel) sind vorbehaltlich der Bestimmungen des Abs. 3 schriftlich einzureichen (Eingaben).“
@@ -40,14 +40,8 @@ Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: §§ 85, 86a BAO (Fassung bis 2026 und ab 2027), §§ 1, 2 Telekopie-Verordnung, VwGH Ra 2015/15/0007 | `email_keine_eingabe`, `telefax_nach_art_und_jahr`
 
-/-! @nicht-modelliert 10003940/p85/abs2: Mängelbehebung (bis 2026).
-    @nicht-modelliert 10003940/p85/abs3: mündliche Anbringen.
-    @nicht-modelliert 10003940/p85/abs4: Vollmacht (bis 2026).
-    @nicht-modelliert 10003940/p85/abs5: Übersetzungen.
-    @nicht-modelliert 10003940/p86a/abs1/satz2: Übermittlungsstellen.
-    @nicht-modelliert 10003940/p86a/abs1/satz3: Unterschrift bei zugelassenen Wegen; gerechnet in `BAO.Anbringen83a.istMangel`.
-    @nicht-modelliert 10003940/p86a/abs1/satz4: unterschriebene Bestätigung; gerechnet in `BAO.Anbringen83a.bestaetigungsStand`.
-    @nicht-modelliert 10003940/p86a/abs2: Verordnungsermächtigung.
+/-! @nicht-modelliert 10003940/p86a/abs1: Verordnungsermächtigung (Daten, Wege, Aufbewahrung, Übermittlungsstellen, Ausschluss aus FinanzOnline).
+    @nicht-modelliert 10003940/p86a/abs2: Verordnungsermächtigung (spezifizierte Funktion und Folgen ihrer Missachtung).
     @nicht-modelliert 10003940/p86a/abs3: Online-Identifikation. -/
 
 namespace AustrianLawLean.BAO.Anbringenweg
@@ -84,8 +78,9 @@ def neueFassungAb : Datum := ⟨2027, 1, 1⟩
 /-- §§ 85, 86a BAO mit den Verordnungen: Ist es eine Eingabe? Post und persönliche Abgabe und FinanzOnline immer (die
     Unterschrift vorausgesetzt), E-Mail nie, Telefax bis 2026 außer bei den Ausnahmen des § 2 Telekopie-Verordnung,
     ab 2027 offen (siehe Lesart).
-    @key 10003940/p85/abs1
-    @key 10003940/p86a/abs1/satz1
+    @key 10003940/p85/abs1/satz1
+    @key 10003940/p85/abs2/satz1
+    @key 10003940/p85/abs2/satz2
     @key 10004690/p1/t1 -/
 def istEingabe (w : Weg) (art : Anbringenart) (tag : Datum) : Wertung :=
   match w with

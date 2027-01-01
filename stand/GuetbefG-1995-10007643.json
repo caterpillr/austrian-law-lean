@@ -63,15 +63,16 @@
       "gesetzesnummer": "10007643",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40278984",
-      "hash": "sha256:ed83acb2db0fccf0bad40bd5734c6efe466cbd838f642e2fe9f5671c54ed023f",
+      "dokumentnummer": "NOR40282591",
+      "hash": "sha256:6cd8bfdb612d18fdabf5457a76e660543b8b45aa212c01ff7e8423ccb58cd39b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],
       "historisch": [
-        "NOR40022563"
+        "NOR40022563",
+        "NOR40278984"
       ],
       "notiz": "NOR40022563: Fassung ab 11. 8. 2001 (alle fünf Jahre)"
     },
@@ -134,14 +135,17 @@
       "gesetzesnummer": "10007643",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40270542",
-      "hash": "sha256:df5a2f55b0ec9ff5d02b71badbea06d41375c10becf9f70862397f3539f0ece2",
+      "dokumentnummer": "NOR40282592",
+      "hash": "sha256:fe433f2249520f9a29a49cc302e91b40719bb6978efeae7895be02aea3fb9217",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],
-      "notiz": "Abs 8 (Inkrafttreten der Novelle 2025)"
+      "notiz": "Abs 8 (Inkrafttreten der Novelle 2025)",
+      "historisch": [
+        "NOR40270542"
+      ]
     }
   ]
 }

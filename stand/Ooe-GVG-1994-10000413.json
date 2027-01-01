@@ -46,19 +46,19 @@
       "gesetzesnummer": "10000413",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "LOO40018977",
-      "hash": "sha256:83d70580e096e920a8d02b1eeb26a97b69f0077ffc1073d3c8167b1b690b3233",
+      "dokumentnummer": "LOO40027112",
+      "hash": "sha256:505365962db824e88d0893144e3f91ad094b028a4deec73c0d6492b7d269da89",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/OoeGVG/Ausnahmen.lean",
         "AustrianLawLean/OoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/OoeGVG/Erwerber.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
-      "notiz": "Abs 1 lit a bis e, Abs 2, 5, 6 (Untersagung)",
-      "bekannt": [
-        "LOO40027112"
+      "notiz": "Seit 1. 1. 2027 gilt LOO40027112 (vorher LOO40018977). Notiz davor: Abs 1 lit a bis e, Abs 2, 5, 6 (Untersagung)",
+      "historisch": [
+        "LOO40018977"
       ]
     },
     {

@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Kopf des Einkommensteuergesetzes 1988 (§ 0 EStG 1988)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Einkommensteuergesetz 1988 (EStG 1988, BGBl. Nr. 400/1988,
-Gesetzesnummer `10004570`): § 0 (`NOR40265446`, Kopfdokument des Gesetzes).
+Gesetzesnummer `10004570`): § 0 (`NOR40265446`, Kopfdokument des Gesetzes, bis
+31. Dezember 2026; der Kopf ab 2027, `NOR40280831`, liefert im RIS keinen Text und ist nicht gelesen).
 
 Zitate:
 * **§ 0 EStG 1988 (Kopfdokument), Titel:** „Bundesgesetz vom 7. Juli 1988 über die Besteuerung des Einkommens natürlicher

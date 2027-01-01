@@ -19,7 +19,8 @@
       ],
       "land": "Salzburg",
       "befristet": "2026-12-31",
-      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027."
+      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027.",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Sbg. ZWAG-Höchstbeträge 2025",
@@ -35,7 +36,8 @@
       ],
       "land": "Salzburg",
       "befristet": "2026-12-31",
-      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027."
+      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027.",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

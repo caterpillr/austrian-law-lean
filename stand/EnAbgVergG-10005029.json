@@ -23,15 +23,18 @@
       "gesetzesnummer": "10005029",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40243167",
-      "hash": "sha256:700b21b5461f1558367de955bb0361529bc3fbac28ea0a3f9fbf78f40ec4a89c",
+      "dokumentnummer": "NOR40282529",
+      "hash": "sha256:a6f055f89f53e0e80afefe57f0912acac95283dc6b83339409a217b367cee3da",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EnAbgVergG/Verguetung.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
-      "notiz": "Vergütungsbetrag; niedrigerer Betrag, Selbstbehalt 400 Euro; Produktionsbetrieb"
+      "notiz": "Vergütungsbetrag; niedrigerer Betrag, Selbstbehalt 400 Euro; Produktionsbetrieb",
+      "historisch": [
+        "NOR40243167"
+      ]
     },
     {
       "kurz": "EnAbgVergG",
@@ -52,14 +55,17 @@
       "gesetzesnummer": "10005029",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40243168",
-      "hash": "sha256:4001d7cf14c371191ec8a445aa6bce390b9eb60bb5902a0dd375e36656682370",
+      "dokumentnummer": "NOR40282530",
+      "hash": "sha256:09809cadca732654b0f17ee6f393831dcb01a2878e514a0dd6f023c21c62d78a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EnAbgVergG/Verguetung.lean"
       ],
-      "notiz": "In-Kraft-Treten; Abs 7 (Dienstleister ab 2011), Abs 9"
+      "notiz": "In-Kraft-Treten; Abs 7 (Dienstleister ab 2011), Abs 9",
+      "historisch": [
+        "NOR40243168"
+      ]
     }
   ],
   "judikatur": [

@@ -3,6 +3,9 @@ import AustrianLawLean.GebG.Reisedokumente
 /-!
 # Konsulargebühren (KGG 1992 und Konsulargebührentarif)
 
+**Stand 1. Jänner 2027:** Die Anlage 1 hat ab 1. Jänner 2027 neue Tarifposten. Das Modul rechnet nur die hier zitierten
+Posten; die neuen sind nicht modelliert.
+
 Fassung: RIS, geltende Fassung am 7. Dezember 2026. Konsulargebührengesetz 1992 (Gesetzesnummer 10001162): § 1
 (`NOR40269416`), § 2 (`NOR40269450`), § 3 (`NOR12013765`), § 4 (`NOR12013766`), § 7 (`NOR40269418`), § 10 (`NOR12013772`), § 11
 (`NOR12013773`) und die Anlage zu § 1, der Konsulargebührentarif (`NOR40273611`, gültig ab 1. Jänner 2026, zuletzt geändert durch

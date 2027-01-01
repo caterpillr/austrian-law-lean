@@ -7,19 +7,21 @@ import AustrianLawLean.UG.Pruefungsverfahren
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.StudienbeitragVerfahren
 import AustrianLawLean.UG.Pruefungen
+import AustrianLawLean.UG.Uebergangsfristen
 
 /-!
-# Fristen aus dem Universitätsgesetz 2002 für die Übersicht (§§ 61, 62, 65b, 77, 79, 84, 92 UG)
+# Fristen aus dem Universitätsgesetz 2002 für die Übersicht (§§ 61, 62, 65b, 77, 79, 84, 92, 143 UG)
 
 Die Zeilen der Fristen-Seite zur Einsicht in Aufnahmeverfahren, zur Aufhebung einer Prüfung und zur Einsicht in
 Beurteilungsunterlagen, die Stichtage zum Studienbeitrag und der Hinweis zu den festen Stichtagen der
-Zulassung, Fortsetzung, Mindeststudienleistung und Beurlaubung. Gerechnet wird in `UG.Universitaetsreife.einsichtRechtzeitig` und in `UG.Zulassung`; die
+Zulassung, Fortsetzung, Mindeststudienleistung und Beurlaubung; dazu der Abschluss alter Universitätslehrgänge (§ 143 Abs 88
+und 96). Gerechnet wird in `UG.Universitaetsreife.einsichtRechtzeitig` und in `UG.Zulassung`; die
 Zulassungsfrist gilt im Modell ab dem Studienjahr 2025/26, die Mindeststudienleistung für Zulassungen ab dem
 Wintersemester 2022/23.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Einsicht in Aufnahmeverfahren, Prüfungen, Zulassung, Meldung und Studienbeitrag an der Universität | `ug_einsicht_drei_monate`, `ug_universitaet_stichtage`, `ug_pruefung_vier_wochen`, `ug_studienbeitrag_stichtage`, `ug_praktikum_zwei_wochen`
+-- Modultabelle: Übersichtsseite Fristen: Einsicht in Aufnahmeverfahren, Prüfungen, Zulassung, Meldung und Studienbeitrag an der Universität | `ug_einsicht_drei_monate`, `ug_universitaet_stichtage`, `ug_pruefung_vier_wochen`, `ug_studienbeitrag_stichtage`, `ug_praktikum_zwei_wochen`, `ug_lehrgang_abschluss`
 
 namespace AustrianLawLean.Alltagsfristen.UG
 
@@ -108,6 +110,17 @@ theorem ug_universitaet_stichtage :
     AustrianLawLean.UG.Beurlaubung.mindeststand true 2022 4 0 true = .ausgenommen ∧
     AustrianLawLean.UG.Beurlaubung.antragRechtzeitig argKalender .dienst 2028 .winter ⟨2028, 9, 30⟩ .nein = .ja ∧
     AustrianLawLean.UG.Beurlaubung.antragRechtzeitig argKalender .dienst 2028 .winter ⟨2028, 10, 3⟩ .nein = .nein := by
+  decide +kernel
+
+open AustrianLawLean.UG.Uebergangsfristen in
+/-- Alte Universitätslehrgänge mit zwei Semestern Studienzeit: Zulassung bis 30. September 2023 (Abs 88), Abschluss bis
+    30. September 2026; Zulassung bis 30. September 2024 (Abs 96), Abschluss bis 30. September 2027. -/
+theorem ug_lehrgang_abschluss :
+    abschlussRechtzeitig .abs88 ⟨2023, 9, 30⟩ 12 none ⟨2026, 9, 30⟩ = .ja ∧
+    abschlussRechtzeitig .abs88 ⟨2023, 9, 30⟩ 12 none ⟨2026, 10, 2⟩ = .nein ∧
+    abschlussRechtzeitig .abs96 ⟨2024, 9, 30⟩ 12 none ⟨2027, 9, 30⟩ = .ja ∧
+    abschlussRechtzeitig .abs96 ⟨2024, 9, 30⟩ 12 none ⟨2027, 10, 2⟩ = .nein ∧
+    (zulassungsende .abs88).folgetag = ⟨2023, 10, 1⟩ ∧ (zulassungsende .abs96).folgetag = ⟨2024, 10, 1⟩ := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.UG

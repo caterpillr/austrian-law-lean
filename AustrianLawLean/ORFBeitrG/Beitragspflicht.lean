@@ -96,9 +96,10 @@ Abfrage: `ris.py judikatur "ORF-Beitrags-Gesetz 2024 §3" --gericht Vwgh` (7 Tre
   Arbeitslöhnen kosten bis 31. 12. 2027 sieben Beiträge im Monat (Summe 3,2 Millionen, Stufe 3), ab 1. 1.
   2028 zwei (je Gemeinde einer); umgekehrt zahlt ein Unternehmer mit 60 Kleinstbetriebsstätten in 60 Gemeinden ab
   2028 sechzig Beiträge statt einem, wegen der Deckelung aber höchstens 100 (`deckel_100`).
-* **Kommunalsteuer-Freibetrag zählt (`kein_beitrag_unter_freibetrag`):** Bleibt jeder Monat unter dem
+* **Kommunalsteuer-Freibetrag zählte (`kein_beitrag_unter_freibetrag`, Vorjahre bis 2026):** Blieb jeder Monat unter dem
   Freibetrag des § 9 KommStG (Arbeitslöhne bis 1 095 Euro im Monat), musste keine Kommunalsteuer entrichtet
-  werden, und § 4 greift nicht.
+  werden, und § 4 greift nicht. Ab 2027 gibt es den Freibetrag nicht mehr: Wer 2027 Arbeitslöhne zahlt, muss
+  Kommunalsteuer entrichten und fällt ab dem Beitragsjahr 2028 unter § 4.
 * **Beginn am Ersten des Folgemonats (`anmeldemonat_frei`):** Im Monat der Anmeldung des Hauptwohnsitzes ist
   noch nichts zu zahlen; im Monat der Abmeldung noch voll.
 
@@ -293,11 +294,15 @@ def betriebMonat (f : Fassung) (loehne : List Nat) (befreit : Bool) : Nat :=
 
 /-- § 4 Abs 1: Musste der Unternehmer im Vorjahr Kommunalsteuer entrichten? Eingabe: die
     Bemessungsgrundlagen der zwölf Kalendermonate **des Unternehmens** (alle Betriebsstätten zusammen) in
-    Cent; § 9 Satz 2 KommStG gibt den Abzug „bei einem Unternehmen“, nicht je Betriebsstätte. Steuer fällt an,
+    Cent, `jahr` das Kalenderjahr dieser Monate (das Vorjahr des Beitragsjahres). § 9 Satz 2 KommStG (Vorfassung bis
+    2026) gab den Abzug „bei einem Unternehmen“, nicht je Betriebsstätte; ab 2027 gibt es ihn nicht mehr. Steuer fällt an,
     wenn in mindestens einem Monat die Kommunalsteuer nach § 9 KommStG größer als null ist. Die Aufteilung
     des Abzugs auf mehrere Gemeinden (§ 10 KommStG) ist nicht modelliert. -/
-def musstKommunalsteuerEntrichten (monate : List Nat) : Bool :=
-  monate.any fun b => decide (0 < KommStG.Kommunalsteuer.steuer b)
+def musstKommunalsteuerEntrichten (jahr : Nat) (monate : List Nat) : Bool :=
+  monate.any fun b => decide (0 < KommStG.Kommunalsteuer.steuer jahr b)
+
+/-- Schon ein Cent Steuer genügt (3 % von 34 Cent, gerundet). -/
+example : musstKommunalsteuerEntrichten 2027 [34] = true ∧ musstKommunalsteuerEntrichten 2027 [16] = false := by decide
 
 /-- Befund: Die Staffelung wächst mit der Bemessungsgrundlage nie ab (§ 4 Abs 3). -/
 theorem staffelung_monoton {a b : Nat} (h : a ≤ b) : staffelung a ≤ staffelung b := by
@@ -334,20 +339,22 @@ theorem fassungen_unterschiedlich :
     beitraege .jeGemeinde (List.replicate 150 1000000) false = 100 := by
   decide
 
-/-- Befund: Bleibt jede Monatsgrundlage unter dem Freibetrag von 1 095 Euro (`steuer b = 0` bis
-    1 095 Euro), musste keine Kommunalsteuer entrichtet werden, und § 4 greift nicht. -/
-theorem kein_beitrag_unter_freibetrag (monate : List Nat) (h : ∀ b ∈ monate, b ≤ 109500) :
-    musstKommunalsteuerEntrichten monate = false := by
+/-- Befund (Vorjahre bis 2026): Bleibt jede Monatsgrundlage unter dem Freibetrag von 1 095 Euro (`steuer jahr b = 0`
+    bis 1 095 Euro), musste keine Kommunalsteuer entrichtet werden, und § 4 greift nicht. -/
+theorem kein_beitrag_unter_freibetrag (jahr : Nat) (hj : jahr < 2027) (monate : List Nat) (h : ∀ b ∈ monate, b ≤ 109500) :
+    musstKommunalsteuerEntrichten jahr monate = false := by
   unfold musstKommunalsteuerEntrichten
   rw [List.any_eq_false]
   intro b hb
-  have := KommStG.Kommunalsteuer.bis_1095_steuerfrei b (h b hb)
+  have := KommStG.Kommunalsteuer.bis_1095_steuerfrei jahr b hj (h b hb)
   simp [this]
 
-/-- Beispiel: Ein Monat mit 3 000 Euro Arbeitslöhnen führt zu Kommunalsteuer, und damit ist § 4 anwendbar. -/
+/-- Beispiel: Ein Monat mit 3 000 Euro Arbeitslöhnen führt zu Kommunalsteuer, und damit ist § 4 anwendbar. Ab 2027
+    reichen schon 1 000 Euro Arbeitslöhne. -/
 theorem beispiel_kommunalsteuer :
-    musstKommunalsteuerEntrichten [100000, 300000] = true ∧
-    musstKommunalsteuerEntrichten [100000, 109500] = false := by
+    musstKommunalsteuerEntrichten 2026 [100000, 300000] = true ∧
+    musstKommunalsteuerEntrichten 2026 [100000, 109500] = false ∧
+    musstKommunalsteuerEntrichten 2027 [100000] = true ∧ musstKommunalsteuerEntrichten 2027 [0] = false := by
   decide
 
 /-- § 8 Abs 2 bis 4: Für das Beitragsjahr `j` ist zu zahlen, wenn Kommunalsteuer erstmals im Jahr `erst`

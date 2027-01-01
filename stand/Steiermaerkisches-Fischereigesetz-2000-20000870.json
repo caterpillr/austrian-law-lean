@@ -11,6 +11,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LST40036621",
+      "hash": "sha256:c372f8d0299e33b6a250a47cafb09c4fc1604e094f6d342a3c2fe219b6f4c5a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean",
         "AustrianLawLean/StmkFischG/Fischerkarte.lean"
@@ -23,10 +26,7 @@
         "LST40016583",
         "LST40012405"
       ],
-      "notiz": "§ 9 Stmk. FischG 2000 seit 1. 9. 2026 LST40036621 (40,50 Euro, LGBl. Nr. 84/2026), nach § 30 Abs 9 erstmals für das Kalenderjahr 2027; das Modell trennt (stmk_fischerkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen.",
-      "bekannt": [
-        "LST40035343"
-      ]
+      "notiz": "§ 9 Stmk. FischG 2000 seit 1. 9. 2026 LST40036621 (40,50 Euro, LGBl. Nr. 84/2026), nach § 30 Abs 9 erstmals für das Kalenderjahr 2027; das Modell trennt (stmk_fischerkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen."
     },
     {
       "kurz": "Steiermärkisches Fischereigesetz 2000",

@@ -4,9 +4,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Versicherungsunterlagen und Mitwirkung anderer Stellen (§§ 457 bis 459i ASVG)
 
-Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 457 (`NOR40211188`), § 458 (`NOR40211189`), § 459 (`NOR40211190`), § 459a (`NOR40190955`), § 459b (`NOR40190956`), § 459c (`NOR40121062`), § 459d (`NOR40211191`), § 459e (`NOR40211192`), § 459f (`NOR40114535`), § 459g (`NOR40211193`), § 459h (`NOR40190826`), § 459i (`NOR40167647`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 457 (`NOR40211188`), § 458 (`NOR40211189`), § 459 (`NOR40211190`), § 459a (`NOR40190955`), § 459b (`NOR40190956`), § 459c (`NOR40121062`), § 459d (`NOR40211191`), § 459e (`NOR40211192`), § 459f (`NOR40279635`), § 459g (`NOR40211193`), § 459h (`NOR40190826`), § 459i (`NOR40167647`).
 
-Kundgemachte künftige Fassung von § 459f ab 1. Jänner 2027 (BGBl. I Nr. 62/2026, RIS-Dokument NOR40279635): neuer Abs 2.
+§ 459f gilt seit 1. Jänner 2027 mit dem neuen Abs 2 (BGBl. I Nr. 62/2026).
 
 Zitate:
 * **§ 458 Satz 1 ASVG:** „Die Behörden der Arbeitslosenversicherung sowie der Kriegsopferversorgung sind verpflichtet, den Trägern der Sozialversicherung und dem Dachverband alle Tatsachen aus ihrem Geschäftsbereich bekanntzugeben, die für die Pensionsansprüche aus der Pensionsversicherung von Bedeutung sind.“
@@ -38,6 +38,7 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p459f/abs2/z1-3: Datenfelder der Meldung (Namen, Geburtsdatum, Versicherungsnummer, Datum und Staat der Behandlung); ob gemeldet wird, rechnet Satz 1.
 * @nicht-modelliert 10008147/p457/abs2: Inhalt der Aufzeichnungen.
 * @nicht-modelliert 10008147/p459/t1: Verordnungsermächtigung.
 * @nicht-modelliert 10008147/p459a/abs3: Verfahren der Übermittlung durch Verordnung.
@@ -186,12 +187,12 @@ def direkteDatenVerwendbar (schonFuerAndereZweckeVerarbeitbar : Bool) (personenb
 
 /-- § 459f Abs 1: Fremdenpolizei, Niederlassungs- und Aufenthaltsbehörden geben der Pensionsversicherung auf Anfrage Auskunft, soweit die Information
     vorliegt und für ihre Entscheidung relevant war.
-    @key 10008147/p459f/t1 -/
+    @key 10008147/p459f/abs1 -/
 def aufenthaltsAuskunft (anfrage liegtVor warRelevant : Bool) : Bool := anfrage && liegtVor && warRelevant
 
 /-- § 459f Abs 2 (ab 1. Jänner 2027): Meldet der Krankenversicherungsträger im Jänner? Für Bezieher einer Ausgleichszulage mit Krankenbehandlungen im Ausland
-    in mindestens zwei Quartalen der vier Vorjahre; vor 2027 nicht geregelt (`none`). Die Fassung (NOR40279635) ist kundgemacht, ihre Stellen stehen erst ab
-    2027 in der Stellenliste. -/
+    in mindestens zwei Quartalen der vier Vorjahre; vor 2027 nicht geregelt (`none`).
+    @key 10008147/p459f/abs2/satz1 -/
 def auslandsbehandlungMelden (meldejahr : Nat) (ausgleichszulage : Bool) (quartaleMitAuslandsbehandlung : Nat) : Option Bool :=
   if meldejahr < 2027 then none else some (ausgleichszulage && decide (2 ≤ quartaleMitAuslandsbehandlung))
 

@@ -371,7 +371,23 @@ def aufteilungZulaessig2026 (nurEinBerechtigter : Bool) (a b : Aufteilung) : Boo
     - Bei zwei Berechtigten und Kind unter 4 Jahren oder mit erhöhter Familienbeihilfe (bei Z 2 auch
       anderes haushaltszugehöriges Kind unter 4): 100 % / 0 % oder 50 % / 50 % (Z 2 lit a, Z 3 lit a).
     - Sonst bei zwei Berechtigten: nur noch **75 % / 25 %** oder **50 % / 50 %** (Z 2 lit b,
-      Z 3 lit b). -/
+      Z 3 lit b).
+    @key 10004570/p33/abs3a/z2/satz1
+    @key 10004570/p33/abs3a/z2/lita/satz1
+    @key 10004570/p33/abs3a/z2/lita/strich1
+    @key 10004570/p33/abs3a/z2/lita/strich2
+    @key 10004570/p33/abs3a/z2/lita/s1
+    @key 10004570/p33/abs3a/z2/litb/satz1
+    @key 10004570/p33/abs3a/z2/litb/strich1
+    @key 10004570/p33/abs3a/z2/litb/strich2
+    @key 10004570/p33/abs3a/z2/litc
+    @key 10004570/p33/abs3a/z3/lita/satz1
+    @key 10004570/p33/abs3a/z3/lita/strich1
+    @key 10004570/p33/abs3a/z3/lita/strich2
+    @key 10004570/p33/abs3a/z3/lita/s1
+    @key 10004570/p33/abs3a/z3/litb/satz1
+    @key 10004570/p33/abs3a/z3/litb/strich1
+    @key 10004570/p33/abs3a/z3/litb/strich2 -/
 def aufteilungZulaessig2027 (nurEinBerechtigter kindUnter4OderErhoehteFB : Bool)
     (a b : Aufteilung) : Bool :=
   if nurEinBerechtigter then

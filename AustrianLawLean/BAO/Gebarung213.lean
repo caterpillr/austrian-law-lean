@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS 26.12.2026, BAO (Gesetzesnummer `10003940`) § 213 (`NOR40145075`), § 213a (`NOR40104674`), § 214 (`NOR40218706`), § 215 (`NOR40224290`), § 216 (`NOR40062330`),
 § 217a (`NOR40104677`), § 218 (`NOR40246310`). CC BY 4.0.
 
-**§ 215a BAO** (neu, BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 15a): *§ 324 Abs. 3 und 4 ASVG, § 121 Abs. 3 und 4 B-KUVG, § 173 Abs. 3 und 4 BSVG und § 185 Abs. 3 und 4 GSVG, sind weder auf Gutschriften aufgrund einer Abgabenfestsetzung noch auf Guthaben gemäß § 215 anzuwenden.* Abs 2 und 3 (Abruf des Gutschrifts- oder Nachforderungsbetrags durch das Land als Träger der Sozialhilfe) sind erst anzuwenden, wenn die technischen und organisatorischen Voraussetzungen kundgemacht sind (§ 323 Abs 93 Z 3).
+**§ 215a BAO** (neu, BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, `NOR40282815`, seit 1. Jänner 2027; Art 13 Z 15a): „§ 324 Abs. 3 und 4 ASVG, § 121 Abs. 3 und 4 B-KUVG, § 173 Abs. 3 und 4 BSVG und § 185 Abs. 3 und 4 GSVG, sind weder auf Gutschriften aufgrund einer Abgabenfestsetzung noch auf Guthaben gemäß § 215 anzuwenden.“ Abs 2 und 3 (Abruf des Gutschrifts- oder Nachforderungsbetrags durch das Land als Träger der Sozialhilfe) sind erst anzuwenden, wenn die technischen und organisatorischen Voraussetzungen kundgemacht sind (§ 323 Abs 93 Z 3).
 
 **§ 214 Abs 1 Satz 1:** „In den Fällen einer zusammengefaßten Verbuchung der Gebarung sind Zahlungen und sonstige Gutschriften, soweit im
 folgenden nicht anderes bestimmt ist, auf die dem Fälligkeitstag nach ältesten verbuchten Abgabenschuldigkeiten zu verrechnen; an die

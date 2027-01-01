@@ -38,16 +38,19 @@
       "gesetzesnummer": "10000813",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40119934",
+      "dokumentnummer": "NOR40279872",
+      "hash": "sha256:eaf05ccc24a8eb69a4b75e7281251e41ba1ddd64795f8c2893e4d94c21852e96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASGG/Wohnsitzausland7.lean",
         "AustrianLawLean/ASGG/Zustaendigkeit.lean",
         "AustrianLawLean/DHG/Arbeitsgericht.lean",
         "site/gerichte.md"
       ],
-      "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit, Abs 2 bis 4 in ASGG/Wohnsitzausland7 modelliert, beide Fassungen (Abgleich 28. 12. 2026)",
-      "bekannt": [
-        "NOR40279872"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279872 (vorher NOR40119934). Notiz davor: geltende Fassung NOR40119934 (ab 1. 8. 2010), ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit, Abs 2 bis 4 in ASGG/Wohnsitzausland7 modelliert, beide Fassungen (Abgleich 28. 12. 2026)",
+      "historisch": [
+        "NOR40119934"
       ]
     },
     {

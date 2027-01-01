@@ -241,11 +241,6 @@ theorem stvo_organstrafe_andere :
   decide
 
 /-- § 100 Abs 5c, § 103 Abs 30 Satz 2: Fester Betrag der Anonymverfügung in Euro bei gemessener Überschreitung der 130 km/h auf der Autobahn ohne besonders gefährliche Verhältnisse. `none`: Abs 5c legt keinen Betrag fest; es bleibt bei § 49a VStG.
-    * @key p100/abs5c/satz1
-    * @key p100/abs5c/z1
-    * @key p100/abs5c/z2
-    * @key p100/abs5c/z3
-    * @key p100/abs5c/s1
     * @key p103/abs30/satz2 -/
 def anonymBetrag (tag : Datum) (zuSchnell : Nat) : Option Nat :=
   if !tag.le ⟨2026, 12, 31⟩ || zuSchnell = 0 || 30 < zuSchnell then none

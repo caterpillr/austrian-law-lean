@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20001732",
+  "indizes": [
+    "81 Elektrizität"
+  ],
   "normen": [
     {
       "kurz": "L-SKZG Vbg",
@@ -14,7 +17,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -28,7 +32,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -42,7 +47,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -56,7 +62,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -70,7 +77,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -84,7 +92,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -98,7 +107,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "L-SKZG Vbg",
@@ -112,7 +122,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/VbgSKZG/Zuschuss.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

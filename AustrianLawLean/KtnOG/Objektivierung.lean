@@ -17,9 +17,6 @@ Dokumentnummern: § 2 `LKT12002201` (1. 11. 1992), § 4 `LKT40018541` (1. 1. 202
 @nicht-modelliert 10000149/p5/abs4: Staatsbürgerschaft als Voraussetzung.
 @nicht-modelliert 10000149/p6/abs4/satz2: Wer das Bewerbergespräch führt und was es beurteilt.
 @nicht-modelliert 10000149/p6/abs1: Grundsatz des objektivierten Verfahrens.
-@nicht-modelliert 10000149/p6/abs1a: Weiterbeschäftigung von Mitarbeitern ohne Ausschreibung; nicht gerechnet.
-@nicht-modelliert 10000149/p6/abs1b: Weiterbeschäftigung; nicht gerechnet.
-@nicht-modelliert 10000149/p6/abs1c: Fristhemmung zu Abs 1b.
 @nicht-modelliert 10000149/p6/abs2: Anforderungsprofil.
 @nicht-modelliert 10000149/p6/abs3/satz3: Mitteilung an die Bewerber.
 @nicht-modelliert 10000149/p6/abs3/satz4: Keine Parteistellung.
@@ -134,7 +131,9 @@ Die Suche nach der Norm kann Entscheidungen übersehen, die den Paragraphen nur 
   Stelle Gereihten) ist nur über den Ausschluss in Abs 2 gerechnet.
 * **„Mindestens 3“ bei Noten (`ueberpruefungBegehrbar`):** § 10 Abs 3 lässt offen, ob der Zahlenwert ab 3,00 oder mindestens die
   Note 3 gemeint ist. Sicher `ja` ist nur der Durchschnitt 3,00; andere Werte sind innerhalb der Frist `offen`.
-* **Verfahrensschritte:** Ob das Verfahren die Verordnung nach § 6 Abs 5 eingehalten hat, ist keine Eingabe dieses Moduls.
+* **Verfahrensschritte:** Ob das Verfahren die Verordnung nach § 6 Abs 5 eingehalten hat, ist keine Eingabe dieses Moduls. Die Kärntner
+  Objektivierungsverordnung (Gesetzesnummer 20000044, gelesen in der Fassung am 1. Jänner 2027) regelt den Ablauf der Verfahren und
+  setzt keine Frist, die eines der Ergebnisse hier ändert.
 
 ## Nicht modelliert
 
@@ -143,13 +142,14 @@ Die Suche nach der Norm kann Entscheidungen übersehen, die den Paragraphen nur 
 * § 4 Abs 1 (Pflicht zur Ausschreibung vor jeder Begründung) als Rechtsfolge: nur die Befugnis des Abs 3 und die Ausnahmen des Abs 6 sind gerechnet.
 * § 4 Abs 6, die übrigen Voraussetzungen der lit: als Eingabe `tatbestand` vorausgesetzt (etwa die besondere Eignung des Arbeitsplatzes bei f).
 * § 5 Abs 1 (Inhalt der Ausschreibung).
-* § 6 Abs 1a bis 1c (Wechsel ohne neues Verfahren nach sieben Jahren, Lehrverhältnis, Hemmung durch Präsenz- oder Zivildienst): rechenbar, nicht modelliert.
+* § 6 Abs 1a bis 1c: in `KtnOG.Leitungsfunktionen`.
 * § 6 Abs 2, 5 und 6 (Anforderungsprofil, Verfahrensschritte nach der Verordnung); § 6 Abs 4 Satz 2 (Gutachter beim Bewerbergespräch).
 * § 7 (Gutachter), § 9 (begleitende Kontrolle), § 10 Abs 4, 5, 6 Satz 2, 7 und 8 (Gang und Folgen der Überprüfung).
 * § 8 Abs 1 bis 3: Bewertung durch die Gutachter und Verordnung nach Abs 2.
 * § 10 Abs 3 Eingaben „nicht in Betracht kommt“ und „Information begehrt“: als Tatsachen in `ueberpruefungBegehrbar`, nicht aus dem Verfahren abgeleitet.
 * § 11 Abs 3 (Entscheidung gegen die Empfehlung, Quartalsbericht an den Landtag).
-* § 12 bis § 24 (Leitungsfunktionen, KABEG), § 38 und § 39 (Übergangs- und Schlussbestimmungen der Novellen, außer den im Geltungsbeginn genannten).
+* §§ 12 bis 23 (Leitungsfunktionen, KABEG): in `KtnOG.Leitungsfunktionen`. § 24, § 38 und § 39 (Übergangs- und Schlussbestimmungen der
+  Novellen, außer den im Geltungsbeginn genannten).
 
 -/
 

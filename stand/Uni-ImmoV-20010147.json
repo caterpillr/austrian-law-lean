@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20010147",
+  "indizes": [
+    "72/01 Hochschulorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "Uni-ImmoV",
+      "gesetzesnummer": "20010147",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40200410",
+      "hash": "sha256:ffdf38cabd8bde853f57b952bf193e1fa4e69256df8a50e073bb265fcae15d36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Immobilien.lean"
+      ]
+    }
+  ]
+}

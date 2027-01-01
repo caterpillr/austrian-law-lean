@@ -151,7 +151,8 @@ def behandlungGegenueberPatientenUniZugerechnet (mitwirkungImKlinischenBereich :
 
 /-- § 29 Abs 5 Satz 2: Die Vereinbarung muss festlegen, dass ärztlich oder zahnärztlich verwendete Universitätsangehörige
     (ohne Facharztausbildung) im Klinischen Bereich in 26 Wochen mindestens 30 vH der Normalarbeitszeit für Lehre und Forschung
-    verwenden, bezogen auf alle Einheiten zusammen. Stunden zusammen. Es ist kein Anspruch der einzelnen Person.
+    verwenden, bezogen auf alle Einheiten zusammen. Es ist kein Anspruch der einzelnen Person. Die Regel in der Fassung BGBl. I
+    Nr. 81/2009 gilt nur für Vereinbarungen, die nach ihrem Inkrafttreten abgeschlossen wurden (§ 143 Abs 25).
     * @key 20002128/p29/abs5/satz2 -/
 def forschungsanteilGewahrt (forschungLehreStunden normalStunden : Nat) : Wertung :=
   if normalStunden = 0 then .offen else ofBool (decide (30 * normalStunden ≤ 100 * forschungLehreStunden))

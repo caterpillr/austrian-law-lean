@@ -26,21 +26,19 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40283079",
-      "hash": "sha256:2a9d7604f19e90b3668b44cdcf3db30e3b1990519699ad7b94d2140734a7e9b0",
+      "dokumentnummer": "NOR40283084",
+      "hash": "sha256:fb0e7917f94c2007513ccc40806ec0dfab785e22ed6d551d3db84d96729f3ad8",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-30",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Herkunftsnachweis.lean",
         "AustrianLawLean/EAG/Marktpraemie.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Begriffsbestimmungen (Gemeinschaft, Herkunftsnachweis, Marktprämie-Begriffe)",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283084 (vorher NOR40283079). Notiz davor: Begriffsbestimmungen (Gemeinschaft, Herkunftsnachweis, Marktprämie-Begriffe)",
       "historisch": [
-        "NOR40242352"
-      ],
-      "bekannt": [
-        "NOR40283084"
+        "NOR40242352",
+        "NOR40283079"
       ]
     },
     {
@@ -62,16 +60,16 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "10",
-      "dokumentnummer": "NOR40249496",
-      "hash": "sha256:8b2213e63e62a93eb52c6340c59a0161393450e2908d4720c6709e013e671d77",
+      "dokumentnummer": "NOR40283089",
+      "hash": "sha256:57b3a9f23155f1b269580bc0557ff411a6f2fff82c088bf95bd05d92b1e30bf1",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Allgemeine Förderungsvoraussetzungen (Technologien, Grenzen)",
-      "bekannt": [
-        "NOR40283089"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283089 (vorher NOR40249496). Notiz davor: Allgemeine Förderungsvoraussetzungen (Technologien, Grenzen)",
+      "historisch": [
+        "NOR40249496"
       ]
     },
     {
@@ -97,16 +95,16 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40242316",
-      "hash": "sha256:f1143358c0b5932e9b84c9ae46588c5c96768ed07632d74c86a3b670371b8721",
+      "dokumentnummer": "NOR40283090",
+      "hash": "sha256:077cf57fa2cdbc7ed9a2af3360c1ef1a7c5b5275c869a19a19f4cd281b28431b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Referenzmarktpreis",
-      "bekannt": [
-        "NOR40283090"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283090 (vorher NOR40242316). Notiz davor: Referenzmarktpreis",
+      "historisch": [
+        "NOR40242316"
       ]
     },
     {
@@ -114,16 +112,16 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "13",
-      "dokumentnummer": "NOR40236665",
-      "hash": "sha256:f1f7ec8f169805fe7643c69606615d724480c0ddf8fb8d7bf07b2fb88035ef94",
+      "dokumentnummer": "NOR40283091",
+      "hash": "sha256:57d2bf9370018ba15511785d02682e000ff982c4ae18b0e60d6f3d2a0c1e02e5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Referenzmarktwert",
-      "bekannt": [
-        "NOR40283091"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283091 (vorher NOR40236665). Notiz davor: Referenzmarktwert",
+      "historisch": [
+        "NOR40236665"
       ]
     },
     {
@@ -131,16 +129,16 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "14",
-      "dokumentnummer": "NOR40242317",
-      "hash": "sha256:d02dfa341897a6799c40c28840827889a0d6a508b57af5755076810bb89513b8",
+      "dokumentnummer": "NOR40283092",
+      "hash": "sha256:a4813c34c096d3bf1b6d8aafa70c2373c508abe2d1d2cf64b51dffbbc708ac1b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Auszahlung der Marktprämie",
-      "bekannt": [
-        "NOR40283092"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283092 (vorher NOR40242317). Notiz davor: Auszahlung der Marktprämie",
+      "historisch": [
+        "NOR40242317"
       ]
     },
     {
@@ -232,16 +230,16 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "56",
-      "dokumentnummer": "NOR40259284",
-      "hash": "sha256:cb9dc95e57086c36e9c9ca703d157a2d303442f4bf6707cc8a6a2a9f4be9aa4e",
+      "dokumentnummer": "NOR40283114",
+      "hash": "sha256:714a769e48ca3a08d6f5861607e6ef986dc9638f9ff3ad7f0a2333f5c77f9ae6",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Investitionszuschuss.lean"
       ],
-      "notiz": "Investitionszuschüsse für Photovoltaikanlagen und Stromspeicher; in Kraft seit 2024-01-01",
-      "bekannt": [
-        "NOR40283114"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283114 (vorher NOR40259284). Notiz davor: Investitionszuschüsse für Photovoltaikanlagen und Stromspeicher; in Kraft seit 2024-01-01",
+      "historisch": [
+        "NOR40259284"
       ]
     },
     {
@@ -249,17 +247,17 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "72",
-      "dokumentnummer": "NOR40259306",
-      "hash": "sha256:7fbec4bc8b11019a0e4da5b9779b39c99b3439023a05dcdf47088cf2361c2f68",
+      "dokumentnummer": "NOR40283131",
+      "hash": "sha256:1c1291a69d2ad83aa7298770accc25d2fa847ce04eb7e5cdb8b6b16d586f529e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Foerdermittel.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Kostenbefreiung für einkommensschwache Haushalte; in Kraft seit 2026-01-01",
-      "bekannt": [
-        "NOR40283131"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283131 (vorher NOR40259306). Notiz davor: Kostenbefreiung für einkommensschwache Haushalte; in Kraft seit 2026-01-01",
+      "historisch": [
+        "NOR40259306"
       ]
     },
     {
@@ -282,17 +280,17 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "73",
-      "dokumentnummer": "NOR40259295",
-      "hash": "sha256:908205ae4053b970eef9927583b8a432df3919d2363ba00a26c7bf3d4af62bdc",
+      "dokumentnummer": "NOR40283132",
+      "hash": "sha256:4248c9745b45258acc1d27b530ace510c96cd0d234e8b2e69397ee76dac0ed4e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Foerdermittel.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Erneuerbaren-Förderpauschale (Berechnungsbasis, Teiljahr, Rückvergütung); in Kraft seit 2024-01-01",
-      "bekannt": [
-        "NOR40283132"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283132 (vorher NOR40259295). Notiz davor: Erneuerbaren-Förderpauschale (Berechnungsbasis, Teiljahr, Rückvergütung); in Kraft seit 2024-01-01",
+      "historisch": [
+        "NOR40259295"
       ]
     },
     {
@@ -300,17 +298,17 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "80",
-      "dokumentnummer": "NOR40236734",
-      "hash": "sha256:11510bd4b08cad09727ebfcc5bbc78c921c22823eca1a5dd6eb507c9a29638c2",
+      "dokumentnummer": "NOR40283138",
+      "hash": "sha256:f97435e0b59fc9651aa2a833a4d3ac3bdd14cc7fd1ac3cd13a70ed418196acdc",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Gemeinschaft.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Förderungen für Gemeinschaften (Hälfte der erzeugten Menge)",
-      "bekannt": [
-        "NOR40283138"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283138 (vorher NOR40236734). Notiz davor: Förderungen für Gemeinschaften (Hälfte der erzeugten Menge)",
+      "historisch": [
+        "NOR40236734"
       ]
     },
     {
@@ -318,17 +316,17 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "82",
-      "dokumentnummer": "NOR40249534",
-      "hash": "sha256:91f861e0a82eba0d9a75d3ffcd127bcefbb09adefe95e801d6080402448806d6",
+      "dokumentnummer": "NOR40283140",
+      "hash": "sha256:0f41b933ccfe23d589351a9cffccec498f6d14a97579a25057a02da28809060c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Herkunftsnachweis.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Eigenversorgung, Registrierung, Grenze 0,8 kW",
-      "bekannt": [
-        "NOR40283140"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283140 (vorher NOR40249534). Notiz davor: Eigenversorgung, Registrierung, Grenze 0,8 kW",
+      "historisch": [
+        "NOR40249534"
       ]
     },
     {
@@ -336,17 +334,17 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "83",
-      "dokumentnummer": "NOR40236737",
-      "hash": "sha256:737808698a2bbeaa70f34a061c10af1865fee283c0b2e5617d6b8fda6ec9aa35",
+      "dokumentnummer": "NOR40283141",
+      "hash": "sha256:45ffaf338aeac8f829955f2cd4700ab5da895d8529c1fb511ba3172db6f38d56",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Herkunftsnachweis.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Herkunftsnachweise: Stückelung, Gültigkeit zwölf Monate",
-      "bekannt": [
-        "NOR40283141"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40283141 (vorher NOR40236737). Notiz davor: Herkunftsnachweise: Stückelung, Gültigkeit zwölf Monate",
+      "historisch": [
+        "NOR40236737"
       ]
     },
     {
@@ -370,6 +368,9 @@
       "art": "§",
       "nummer": "56a",
       "dokumentnummer": "NOR40283150",
+      "hash": "sha256:72307b7fbbef9e3960cc9bd6c82d619414b9cefe7485dbdb33561b93cd5078a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EAG/Investitionszuschuss.lean"
       ],

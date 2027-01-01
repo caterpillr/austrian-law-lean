@@ -1,4 +1,4 @@
-{"kurz": "StVO 1960", "gesetzesnummer": "10011336", "titel": "Straßenverkehrsordnung 1960", "stand": "2026-12-17", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 151,"eintraege":[
+{"kurz": "StVO 1960", "gesetzesnummer": "10011336", "titel": "Straßenverkehrsordnung 1960", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 151,"eintraege":[
 ["§ 0","NOR40214076","Norm","",[]],
 ["§ 1","NOR12146590","Paragraph","§ 1. Geltungsbereich.",[["g1","I. ABSCHNITT."],["g2","Allgemeines."]]],
 ["§ 2","NOR40276985","Paragraph","§ 2. Begriffsbestimmungen.",[]],
@@ -136,7 +136,7 @@
 ["§ 99b","NOR40253988","Paragraph","Beschlagnahme",[]],
 ["§ 99c","NOR40253989","Paragraph","Verfall",[]],
 ["§ 99d","NOR40253990","Paragraph","Herausgabe von beschlagnahmten Fahrzeugen",[]],
-["§ 100","NOR40261458","Paragraph","§ 100. Besondere Vorschriften für das Strafverfahren.",[]],
+["§ 100","NOR40280100","Paragraph","§ 100. Besondere Vorschriften für das Strafverfahren.",[]],
 ["§ 101","NOR40147702","Paragraph","§ 101. Verkehrsunterricht.",[]],
 ["§ 102","NOR12146705","Paragraph","§ 102. Abgrenzung zu anderen Rechtsvorschriften.",[]],
 ["§ 102a","NOR12155449","Paragraph","Verweisungen",[]],

@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind als Vertragsbedienstete des Landes Salzburg krank (Rechtslage bis 30. Juni 2027). | Vorgesetzte | Pflicht: sofort melden; bei mehr als drei Arbeitstagen Abwesenheit eine ärztliche Bescheinigung vorlegen (auch früher, wenn sie verlangt wird). Sonst keine Bezüge für die Säumnis, außer bei unabwendbaren Hindernissen. | Vertragsbedienstete | [§ 21 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40027116/LSB40027116.html) · [Modell](AustrianLawLean/SbgLVBG/Dienstpflichten.lean) |

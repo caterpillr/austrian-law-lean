@@ -11,20 +11,18 @@
       "land": "Kärnten",
       "art": "§",
       "nummer": "10",
-      "dokumentnummer": "LKT40020077",
+      "dokumentnummer": "LKT40020078",
+      "hash": "sha256:c585eb07a925703a401726322a88934d9280f8bb95c62a337260940b133d2ea3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KKBBG/Gruppen.lean",
         "AustrianLawLean/KKBBG/GruppenAusnahmen.lean"
       ],
-      "notiz": "Fassung 01.01.2025 bis 31.12.2026; Nachfolgefassung ab 01.01.2027 mit gleichem Staffel-Wortlaut in lit a, c, d (RIS-Abruf des Readers); Dokumentnummer der Fassung ab 01.01.2027: LKT40020078 (RIS-Website, 16.12.2026)",
-      "hash": "sha256:8cecb5e31d5a88ce7cfc547bf2ea7ddd836edb71303e95944580a5237bec2f24",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
-      "bekannt": [
-        "LKT40020078"
-      ],
+      "notiz": "Seit 1. 1. 2027 gilt LKT40020078 (vorher LKT40020077). Notiz davor: Fassung 01.01.2025 bis 31.12.2026; Nachfolgefassung ab 01.01.2027 mit gleichem Staffel-Wortlaut in lit a, c, d (RIS-Abruf des Readers); Dokumentnummer der Fassung ab 01.01.2027: LKT40020078 (RIS-Website, 16.12.2026)",
       "historisch": [
-        "LKT40017872"
+        "LKT40017872",
+        "LKT40020077"
       ]
     },
     {
