@@ -18,6 +18,198 @@
       "dateien": [
         "AustrianLawLean/KtnLVwG/Bezuege.lean"
       ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LKT40020605",
+      "hash": "sha256:8028a97506abd63e2aa098f8372a69b2cc3e5716be28d7102bd3f5b88e499830",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Urlaub.lean"
+      ],
+      "historisch": [
+        "LKT40013453",
+        "LKT40018558"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LKT40013454",
+      "hash": "sha256:99d3640b7173e116aa3caa6ee4268c6286f44fcdac6ff32463fae7ab1176b004",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LKT40013455",
+      "hash": "sha256:ec1935c65428f718dd8d0405545b283cee196c44c551065d738356390c8dab16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LKT40017414",
+      "hash": "sha256:5813440d6a794403c75317bf83b71b77b2926c939073fb42075cc5a681f30b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Verbrauch.lean"
+      ],
+      "historisch": [
+        "LKT40013456",
+        "LKT40014608"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LKT40015355",
+      "hash": "sha256:e78355ef106995ad4fcf1c0f2322ad2fd88942bbe9481462cbdb410c43ce9351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Verbrauch.lean"
+      ],
+      "historisch": [
+        "LKT40013457"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LKT40015359",
+      "hash": "sha256:70d97b881acf5ea5201c74541478d6522a7647962ef56b87bd5621362cff767d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Verbrauch.lean"
+      ],
+      "historisch": [
+        "LKT40013460"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LKT40015357",
+      "hash": "sha256:d9fef2e1f506af0f5d1f94c191460144a467344cfc603941d803d5d6b7b0faab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Urlaub.lean"
+      ],
+      "historisch": [
+        "LKT40013461"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LKT40020607",
+      "hash": "sha256:15cc6fee2820fc6ba264024cbc43066dd651549a244ffc5efb6f1fe0993cec5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Pflegefreistellung.lean"
+      ],
+      "historisch": [
+        "LKT40013468",
+        "LKT40017415"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LKT40018560",
+      "hash": "sha256:99bdb9c2d0ed93a3db30761c0bb9459b68b6b8ddc729dc5bdac9900a07ef48c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Sabbatical.lean"
+      ],
+      "historisch": [
+        "LKT40013470"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "147a",
+      "dokumentnummer": "LKT40020610",
+      "hash": "sha256:cd3977acc34c11e221b3ea39afaa5175212c194504cc1af748df0d40a8f4dddd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Sabbatical.lean"
+      ],
+      "historisch": [
+        "LKT40018547"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "170a",
+      "dokumentnummer": "LKT40015366",
+      "hash": "sha256:42ac637287918bce24a5d7cde10a7457a14b1751f263808d0edd6654e54c7d2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "Anl.",
+      "nummer": "11",
+      "dokumentnummer": "LKT40021134",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Sabbatical.lean"
+      ]
     }
   ]
 }

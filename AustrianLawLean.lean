@@ -3208,6 +3208,7 @@ import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
 import AustrianLawLean.Fragen.KtnGemeindeorgane
 import AustrianLawLean.Fragen.KtnHeimAufsicht
+import AustrianLawLean.Fragen.KtnLandesdienstUrlaub
 import AustrianLawLean.Fragen.KtnSHGPersonenkreis
 import AustrianLawLean.Fragen.KtnSHGVerfahren
 import AustrianLawLean.Fragen.KtnStrassenErhaltung
@@ -5090,6 +5091,10 @@ import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnCPG.Strafen
 import AustrianLawLean.KtnCPG.Verfahren
+import AustrianLawLean.KtnDRG.Pflegefreistellung
+import AustrianLawLean.KtnDRG.Sabbatical
+import AustrianLawLean.KtnDRG.Urlaub
+import AustrianLawLean.KtnDRG.Verbrauch
 import AustrianLawLean.KtnFischG.Bewirtschaftung
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte

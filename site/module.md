@@ -3874,6 +3874,10 @@
 | [`KtnCPG/Bewilligung.lean`](AustrianLawLean/KtnCPG/Bewilligung.lean) | §§ 1 Abs 1, 10, 14 Abs 1, 15 Abs 1 K-CPG, VwGH 2011/06/0159 | `bewilligung_grenze`, `bewilligung_monoton`, `dauer_grenzen`, `dauer_hoechstens_sechs`, `strafe_grenze` |
 | [`KtnCPG/Strafen.lean`](AustrianLawLean/KtnCPG/Strafen.lean) | §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `gericht_geht_vor_ktncpg`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg` |
 | [`KtnCPG/Verfahren.lean`](AustrianLawLean/KtnCPG/Verfahren.lean) | §§ 2, 3, 6 bis 11 K-CPG, VwGH 89/04/0230 | `standort_steilhang`, `bewilligung_nie_ja`, `frist_feiertag`, `verlaengerung_dritte`, `betrieb_nach_fristablauf` |
+| [`KtnDRG/Pflegefreistellung.lean`](AustrianLawLean/KtnDRG/Pflegefreistellung.lean) | § 80 K-DRG 1994: Pflegefreistellung | `anspruchStunden_hoechstens` |
+| [`KtnDRG/Sabbatical.lean`](AustrianLawLean/KtnDRG/Sabbatical.lean) | §§ 82, 147a K-DRG 1994: Sabbatical | `dauer_ausserhalb_nie`, `bezugsanteil_hoechstens` |
+| [`KtnDRG/Urlaub.lean`](AustrianLawLean/KtnDRG/Urlaub.lean) | §§ 70 bis 72, 77 K-DRG 1994: Urlaubsausmaß | `zwoelftel_voll`, `gesamt_hoechstens` |
+| [`KtnDRG/Verbrauch.lean`](AustrianLawLean/KtnDRG/Verbrauch.lean) | §§ 73, 74, 76, 170a K-DRG 1994: Verfall, Krankheit, Ersatzleistung | `verfall_ohne_karenz`, `ersatzStunden_hoechstens` |
 | [`KtnFischG/Bewirtschaftung.lean`](AustrianLawLean/KtnFischG/Bewirtschaftung.lean) | K-FG §§ 21 bis 23, 35, 45, 46, 52, 63 und K-RMBV 2026 (Besatz, Fangverbote, Revierbeitrag, Strafrahmen) | `mindestbeitrag_2026`, `uebertretung46_verspaetet` |
 | [`KtnFischG/Eignung.lean`](AustrianLawLean/KtnFischG/Eignung.lean) | K-FG §§ 25, 26, 29, 30, 63, K-FV 2024 und K-FV 2027 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `keinesfallsVerlaesslich_litB`, `gastGueltigKtn_letzter_tag` |
 | [`KtnFischG/Fischkarte.lean`](AustrianLawLean/KtnFischG/Fischkarte.lean) | K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt` |
