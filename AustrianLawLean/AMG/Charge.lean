@@ -27,7 +27,7 @@ Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` u
 
 ## Annahmen
 
-* **60, 14 und 30 Tage:** Fristen nach §§ 32, 33 AVG. Ob die 14 Tage erst nach einem verschobenen Ende der 60 Tage beginnen, ist offen.
+* **60, 14 und 30 Tage:** Fristen nach §§ 32, 33 AVG. Ob die 14 Tage erst nach einem verschobenen Ende der 60 Tage beginnen, ist offen. Die Veröffentlichungsfristen des § 27 rechnet das Modell ebenso.
 
 ## Nicht modelliert
 
@@ -82,7 +82,7 @@ structure Mittel where
   primaerimmunisierungRisikogruppe : Bool
   /-- Z 2 lit c. -/
   oeffentlichesImpfprogramm : Bool
-  /-- Z 2 lit d: neu zugelassen, neuartige Technik oder für den Hersteller neu. -/
+  /-- Z 2 lit d: neu zugelassen, neuartige Technik oder für den Hersteller neu, und der vom Bundesamt festgelegte Übergangszeitraum (oder die Zahl der Chargen) läuft noch. -/
   neu : Bool
 
 /-- § 26 Abs 1: Unterliegt das Mittel der Chargenfreigabe?
@@ -135,13 +135,20 @@ def abgabeNachCharge (m : Mittel) (a : Ausnahme) (bestaetigt : Bool) : Wertung :
     * @key p26/abs2/satz2 -/
 def instituteEntscheidungBis (k : Kalender) (einreichung : Datum) : Tag := verschiebe k maxVerschiebung (einreichung.toTag + 60)
 
-/-- § 26 Abs 2 Satz 4: Ist ein Antrag auf Entscheidung durch das Bundesamt am Tag `antrag` rechtzeitig, wenn bis dahin keine positive Stellungnahme kam? Vor Ablauf der 60 Tage ist er nicht möglich, danach binnen 14 Tagen.
+/-- Was das Prüfinstitut bis zum Antrag entschieden hat. -/
+inductive Stellungnahme where
+  | positiv
+  | negativ
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 26 Abs 2 Satz 4: Ist ein Antrag auf Entscheidung durch das Bundesamt am Tag `antrag` rechtzeitig, wenn bis dahin keine positive Stellungnahme kam? Binnen 14 Tagen nach Ablauf der 60 Tage. Vorher nicht; hat das Institut schon negativ entschieden, sagt der Satz nicht, ob der Ablauf abzuwarten ist (`offen`).
     * @key p26/abs2/satz4 -/
-def bundesamtAntragRechtzeitig (k : Kalender) (einreichung antrag : Datum) (positiveStellungnahme : Bool) : Wertung :=
+def bundesamtAntragRechtzeitig (k : Kalender) (einreichung antrag : Datum) (s : Stellungnahme) : Wertung :=
   let roh := einreichung.toTag + 60
   let ende60 := verschiebe k maxVerschiebung roh
-  if positiveStellungnahme then .nein
-  else if antrag.toTag ≤ roh then .nein
+  if s = .positiv then .nein
+  else if antrag.toTag ≤ roh then (if s = .negativ then .offen else .nein)
   else if antrag.toTag ≤ ende60 then .offen
   else if antrag.toTag ≤ verschiebe k maxVerschiebung (roh + 14) then .ja
   else if antrag.toTag ≤ verschiebe k maxVerschiebung (ende60 + 14) then .offen
@@ -219,17 +226,18 @@ theorem amg_unterliegt_beispiele :
 /-- **Antrag beim Bundesamt:** Einreichung am 4. Jänner 2027, die 60 Tage enden am 5. März (Freitag): Bis dahin kein Antrag, dann 14 Tage bis 19. März. -/
 theorem amg_charge_antrag_fenster :
     instituteEntscheidungBis kalender2026 ⟨2027, 1, 4⟩ = tagNr 2027 3 5 ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ false = .nein ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 6⟩ false = .ja ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 19⟩ false = .ja ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 20⟩ false = .nein ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 10⟩ true = .nein ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ .keine = .nein ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ .negativ = .offen ∧ bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 8⟩ .negativ = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 6⟩ .keine = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 19⟩ .keine = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 20⟩ .keine = .nein ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 4⟩ ⟨2027, 3, 10⟩ .positiv = .nein ∧
     instituteEntscheidungBis kalender2026 ⟨2027, 1, 5⟩ = tagNr 2027 3 8 ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 7⟩ false = .offen ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 6⟩ false = .nein ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ false = .ja ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 22⟩ false = .ja ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 23⟩ false = .nein := by
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 7⟩ .keine = .offen ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 6⟩ .keine = .nein ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ .keine = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 22⟩ .keine = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 1, 5⟩ ⟨2027, 3, 23⟩ .keine = .nein := by
   decide
 
 /-- Entscheidung des Bundesamts, Einfuhranalyse und Veröffentlichungsfristen. -/
@@ -244,10 +252,10 @@ theorem amg_charge_weitere_beispiele :
 
 /-- Fällt der sechzigste Tag auf den Nationalfeiertag (26. Oktober 2027), liegen die Grenzen einen Tag auseinander: Antrag am 27. Oktober offen, bis 9. November rechtzeitig, am 10. November offen, danach nicht mehr. -/
 theorem amg_charge_antrag_feiertag :
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 10, 27⟩ false = .offen ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 9⟩ false = .ja ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 10⟩ false = .offen ∧
-    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 11⟩ false = .nein := by
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 10, 27⟩ .keine = .offen ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 9⟩ .keine = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 10⟩ .keine = .offen ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 11⟩ .keine = .nein := by
   decide +kernel
 
 end AustrianLawLean.AMG.Charge

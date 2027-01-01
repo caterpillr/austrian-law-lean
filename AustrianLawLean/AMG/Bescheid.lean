@@ -27,9 +27,16 @@ Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` u
 * **Rechtsprechung:** keine gefunden.
 * **Modell:** Der Grund ist eine Eingabe; welche Verordnung gemeint ist, entscheidet das Modell nicht.
 
+### § 19 Abs 1 Z 16 und § 18a Abs 1
+
+* **Art:** Wortlaut.
+* **Wortlaut:** Nach § 19 Abs 1 Z 16 ist der Antrag abzulehnen, wenn sich ein gleich lautender Antrag „auf eine bereits in einer anderen Vertragspartei … zugelassene Arzneispezialität bezieht“; nach § 18a Abs 1 hat das Bundesamt in diesem Fall „das in Titel III Kapitel 4 … angeführte Verfahren anzuwenden“.
+* **Rechtsprechung:** keine gefunden.
+* **Modell:** Wird der Antrag im Verfahren nach § 18a geführt, trägt Z 16 die Ablehnung nicht sicher (`offen`); außerhalb führt Z 16 zur Ablehnung.
+
 ## Annahmen
 
-* **Abs 3 und die Gründe:** Der Nachweis der unvollständigen Daten nimmt die Unvollständigkeit der Unterlagen und den fehlenden Wirksamkeitsnachweis weg; ob er auch die Unbedenklichkeit (Z 3) überwindet, ist `offen`. Alle übrigen Gründe bleiben (Lesart).
+* **Abs 3 und die Gründe:** Der Nachweis nimmt fehlende Daten über Sicherheit oder Wirksamkeit und den fehlenden Wirksamkeitsnachweis (Z 8) weg. Ob er auch Zweifel an der Unbedenklichkeit (Z 3 und 4) oder ungeeignete klinische Daten (Z 15) überwindet, ist `offen`. Alle übrigen Gründe bleiben, auch andere Lücken im Antrag (Lesart).
 * **§ 19 Abs 2:** Die Gründe des Abs 1 gelten für den Parallelimport sinngemäß; das Modell nimmt sie als eine Eingabe.
 
 ## Nicht modelliert
@@ -106,8 +113,10 @@ structure Gruende where
   nichtBerechtigt : Wertung
   /-- Z 2 erster Teil: unrichtige Angaben im Antrag oder in den Unterlagen. -/
   unrichtig : Wertung
-  /-- Z 2 übriger Teil: Unterlagen unvollständig oder für die Beurteilung nicht zureichend. -/
-  unvollstaendig : Wertung
+  /-- Z 2 übriger Teil, soweit Daten über Sicherheit oder Wirksamkeit fehlen oder nicht zureichen. -/
+  datenUnvollstaendig : Wertung
+  /-- Z 2 übriger Teil, soweit anderes fehlt (Antrag, Qualität, Formalien). -/
+  sonstUnvollstaendig : Wertung
   /-- Z 3: nicht gesichert, dass keine unvertretbare schädliche Wirkung besteht. -/
   schaedlich : Wertung
   /-- Z 4: Stoffe, deren Unbedenklichkeit nicht gesichert ist. -/
@@ -132,37 +141,57 @@ structure Gruende where
   klinischeDaten : Wertung
   /-- Z 16: gleich lautender Antrag oder Zulassung in einem anderen EWR-Staat. -/
   parallelerAntrag : Wertung
+  /-- Der Antrag wird im Verfahren nach § 18a geführt (Spannung im Kopf). -/
+  imVerfahrenNach18a : Bool
 
 /-- Kein Grund liegt vor. -/
-def keinGrund : Gruende := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
+def keinGrund : Gruende := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, false⟩
 
-/-- Die Gründe außer den Datenlücken (Z 2 unvollständig, Z 8) und Z 3. -/
+/-- Z 16 mit § 18a Abs 1: Trägt der parallele Antrag oder die Zulassung im EWR die Ablehnung? -/
+def parallelerGrund (g : Gruende) : Wertung :=
+  if g.imVerfahrenNach18a then (if g.parallelerAntrag == .nein then .nein else .offen) else g.parallelerAntrag
+
+/-- Die Gründe, die der Nachweis nach Abs 3 nicht berührt. -/
 def uebrigeGruende (g : Gruende) : Wertung :=
-  oder g.nichtBerechtigt (oder g.unrichtig (oder g.bedenklicheStoffe (oder g.qualitaet (oder g.verordnungP5 (oder g.irrefuehrend
-    (oder g.unzweckmaessig (oder g.packungenBedenklich (oder g.entwuerfeMangelhaft (oder g.nichtklinisch (oder g.klinischeDaten g.parallelerAntrag))))))))))
+  oder g.nichtBerechtigt (oder g.unrichtig (oder g.sonstUnvollstaendig (oder g.qualitaet (oder g.verordnungP5 (oder g.irrefuehrend
+    (oder g.unzweckmaessig (oder g.packungenBedenklich (oder g.entwuerfeMangelhaft (oder g.nichtklinisch (parallelerGrund g))))))))))
+
+/-- Die Gründe, bei denen offen ist, ob der Nachweis nach Abs 3 sie überwindet (Z 3, 4 und 15). -/
+def sicherheitsgruende (g : Gruende) : Wertung := oder g.schaedlich (oder g.bedenklicheStoffe g.klinischeDaten)
 
 /-- § 19 Abs 1 und 3: Muss der Antrag auf Zulassung abgelehnt werden? `datenNachweis`: der Antragsteller weist nach, dass er aus den Gründen des Anhangs I der Richtlinie 2001/83/EG keine vollständigen Daten vorlegen kann.
     * @key p19/abs1/satz1
     * @key p19/abs1/z1-16
     * @key p19/abs3/satz1 -/
 def ablehnen (g : Gruende) (datenNachweis : Wertung) : Wertung :=
-  let daten := oder g.unvollstaendig g.wirksamkeitNichtNachgewiesen
+  let daten := oder g.datenUnvollstaendig g.wirksamkeitNichtNachgewiesen
   oder (uebrigeGruende g)
     (match datenNachweis with
-     | .nein => oder daten g.schaedlich
-     | .ja => if g.schaedlich == .nein then .nein else .offen
-     | .offen => if oder daten g.schaedlich == .nein then .nein else .offen)
+     | .nein => oder daten (sicherheitsgruende g)
+     | .ja => if sicherheitsgruende g == .nein then .nein else .offen
+     | .offen => if oder daten (sicherheitsgruende g) == .nein then .nein else .offen)
 
 /-- § 19 Abs 2: Muss ein Antrag auf Genehmigung für den Parallelimport abgelehnt werden? Zu den Gründen des Abs 1 (sinngemäß) treten: Wirkstoffe nach Art und Menge, Hilfsstoffe mit Auswirkung auf Wirksamkeit, Qualität und Unbedenklichkeit, andere therapeutisch relevante Unterschiede, übrige Voraussetzungen des § 10c.
     * @key p19/abs2 -/
 def parallelimportAblehnen (gruendeNachAbs1 wirkstoffeWeichenAb hilfsstoffeMitAuswirkung sonstigeRelevant p10cNichtErfuellt : Wertung) : Wertung :=
   oder gruendeNachAbs1 (oder wirkstoffeWeichenAb (oder hilfsstoffeMitAuswirkung (oder sonstigeRelevant p10cNichtErfuellt)))
 
-/-- § 19 Abs 3 Satz 2 und 3: Wird die Zulassung trotz unvollständiger Daten erteilt, so nur mit Auflagen und jährlicher Evaluierung, solange die Daten fehlen.
+/-- Was eine Zulassung nach § 19 Abs 3 mit sich bringt. -/
+inductive FolgeAbs3 where
+  /-- Bedingungen oder Auflagen zu Sicherheit, Meldung von Zwischenfällen und Maßnahmen (Satz 2). -/
+  | auflagen
+  /-- Jährliche Evaluierung der Zulassungsvoraussetzungen (Satz 3). -/
+  | jaehrlicheEvaluierung
+  /-- Jährliche Vorlage aller aktualisierten Daten durch den Inhaber (Satz 4). -/
+  | jaehrlicheDaten
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 3 Satz 2 bis 4: Wird die Zulassung trotz unvollständiger Daten erteilt, so nur mit Auflagen, und mit jährlicher Evaluierung und Datenvorlage, solange die Daten fehlen.
     * @key p19/abs3/satz2
     * @key p19/abs3/satz3
     * @key p19/abs3/satz4 -/
-def jaehrlicheEvaluierung (zugelassenNachAbs3 datenVollstaendig : Bool) : Bool := zugelassenNachAbs3 && !datenVollstaendig
+def folgenAbs3 (zugelassenNachAbs3 datenVollstaendig : Bool) : List FolgeAbs3 :=
+  if !zugelassenNachAbs3 then [] else if datenVollstaendig then [.auflagen] else [.auflagen, .jaehrlicheEvaluierung, .jaehrlicheDaten]
 
 /-! ## § 19a: Nachträgliche Auflagen und Studien -/
 
@@ -197,21 +226,23 @@ def pracBefassen (betroffeneSpezialitaeten : Nat) : Bool := decide (2 ≤ betrof
 /-- **Ein Mangel genügt:** Jeder Grund des § 19 Abs 1 führt ohne Datennachweis zur Ablehnung; ohne Grund keine. -/
 theorem amg_ablehnung_bei_mangel :
     ablehnen keinGrund .nein = .nein ∧ ablehnen { keinGrund with nichtBerechtigt := .ja } .nein = .ja ∧ ablehnen { keinGrund with unrichtig := .ja } .nein = .ja ∧
-    ablehnen { keinGrund with unvollstaendig := .ja } .nein = .ja ∧ ablehnen { keinGrund with schaedlich := .ja } .nein = .ja ∧
+    ablehnen { keinGrund with datenUnvollstaendig := .ja } .nein = .ja ∧ ablehnen { keinGrund with sonstUnvollstaendig := .ja } .nein = .ja ∧ ablehnen { keinGrund with schaedlich := .ja } .nein = .ja ∧
     ablehnen { keinGrund with bedenklicheStoffe := .ja } .nein = .ja ∧ ablehnen { keinGrund with qualitaet := .ja } .nein = .ja ∧
     ablehnen { keinGrund with verordnungP5 := .ja } .nein = .ja ∧ ablehnen { keinGrund with irrefuehrend := .ja } .nein = .ja ∧
     ablehnen { keinGrund with wirksamkeitNichtNachgewiesen := .ja } .nein = .ja ∧ ablehnen { keinGrund with unzweckmaessig := .ja } .nein = .ja ∧
     ablehnen { keinGrund with packungenBedenklich := .ja } .nein = .ja ∧ ablehnen { keinGrund with entwuerfeMangelhaft := .ja } .nein = .ja ∧
     ablehnen { keinGrund with nichtklinisch := .ja } .nein = .ja ∧ ablehnen { keinGrund with klinischeDaten := .ja } .nein = .ja ∧
-    ablehnen { keinGrund with parallelerAntrag := .ja } .nein = .ja := by
+    ablehnen { keinGrund with parallelerAntrag := .ja } .nein = .ja ∧ ablehnen { keinGrund with parallelerAntrag := .ja, imVerfahrenNach18a := true } .nein = .offen ∧
+    ablehnen { keinGrund with imVerfahrenNach18a := true } .nein = .nein := by
   decide
 
 /-- **Datenlücken mit Nachweis:** Kann der Antragsteller nachweisen, dass er keine vollständigen Daten haben kann, ist die Unvollständigkeit kein Ablehnungsgrund; andere Mängel bleiben, bei Bedenken zur Unbedenklichkeit ist es offen. -/
 theorem amg_unvollstaendige_daten_kein_ablehnungsgrund :
-    ablehnen { keinGrund with unvollstaendig := .ja, wirksamkeitNichtNachgewiesen := .ja } .ja = .nein ∧
-    ablehnen { keinGrund with unvollstaendig := .ja, qualitaet := .ja } .ja = .ja ∧
+    ablehnen { keinGrund with datenUnvollstaendig := .ja, wirksamkeitNichtNachgewiesen := .ja } .ja = .nein ∧
+    ablehnen { keinGrund with datenUnvollstaendig := .ja, qualitaet := .ja } .ja = .ja ∧ ablehnen { keinGrund with sonstUnvollstaendig := .ja } .ja = .ja ∧
+    ablehnen { keinGrund with bedenklicheStoffe := .ja } .ja = .offen ∧ ablehnen { keinGrund with klinischeDaten := .ja } .ja = .offen ∧
     ablehnen { keinGrund with schaedlich := .ja } .ja = .offen ∧ ablehnen { keinGrund with schaedlich := .offen } .ja = .offen ∧
-    ablehnen { keinGrund with unvollstaendig := .ja } .offen = .offen ∧ ablehnen keinGrund .offen = .nein ∧
+    ablehnen { keinGrund with datenUnvollstaendig := .ja } .offen = .offen ∧ ablehnen { keinGrund with schaedlich := .ja } .offen = .offen ∧ ablehnen keinGrund .offen = .nein ∧
     ablehnen keinGrund .ja = .nein := by
   decide
 
@@ -226,7 +257,7 @@ theorem amg_auflagen_und_verfahren_beispiele :
     parallelimportAblehnen .nein .nein .nein .nein .nein = .nein ∧ parallelimportAblehnen .ja .nein .nein .nein .nein = .ja ∧
     parallelimportAblehnen .nein .ja .nein .nein .nein = .ja ∧ parallelimportAblehnen .nein .nein .ja .nein .nein = .ja ∧
     parallelimportAblehnen .nein .nein .nein .ja .nein = .ja ∧ parallelimportAblehnen .nein .nein .nein .nein .ja = .ja ∧
-    jaehrlicheEvaluierung true false = true ∧ jaehrlicheEvaluierung true true = false ∧ jaehrlicheEvaluierung false false = false ∧
+    folgenAbs3 true false = [.auflagen, .jaehrlicheEvaluierung, .jaehrlicheDaten] ∧ folgenAbs3 true true = [.auflagen] ∧ folgenAbs3 false false = [] ∧
     nachtraeglicheAuflage true = .offen ∧ nachtraeglicheAuflage false = .nein ∧
     studieVorzuschreiben .unbedenklichkeit .ja .nein = .ja ∧ studieVorzuschreiben .wirksamkeit .ja .nein = .nein ∧
     studieVorzuschreiben .unbedenklichkeit .nein .ja = .nein ∧ studieVorzuschreiben .wirksamkeit .nein .ja = .ja ∧

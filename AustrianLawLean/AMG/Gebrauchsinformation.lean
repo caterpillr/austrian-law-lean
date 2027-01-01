@@ -96,13 +96,32 @@ def beilagePflicht : Art → Wertung
   | .homoeopathisch => .ja
   | .traditionellPflanzlich => .offen
 
-/-- Ob eine Handelspackung nach §§ 16, 16a in Verkehr gebracht werden darf: `nein` heißt, sie darf es wegen der Beilage nicht, `offen` heißt, die Beilage steht nicht entgegen oder die Lage ist nicht geregelt; andere Voraussetzungen prüft dieses Modul nicht.
-    `beilage`: Es liegt eine Beilage nach dem Stand der Zusammenfassung der Produkteigenschaften bei; `deutsch`: sie ist deutsch; `spracheErlassen`: das Bundesamt hat nach § 16 Abs 6 Satz 2 von der deutschen Sprache abgesehen (Ermessen, das das Modell nicht prüft; gilt nicht für homöopathische, weil § 16a keine Befreiung von der Sprache kennt).
-    * @key p16/abs6/satz2 -/
-def verkehrNachBeilage (art : Art) (beilage deutsch : Bool) (spracheErlassen : Bool) : Wertung :=
-  if beilagePflicht art = .ja && !(beilage && (deutsch || (spracheErlassen && art ≠ .homoeopathisch))) then .nein else .offen
+/-- Eine dem Inhaber erteilte Befreiung (Ermessen, das das Modell nicht prüft). -/
+inductive Befreiung where
+  | keine
+  /-- § 16 Abs 6 Satz 2: Das Bundesamt hat von der deutschen Sprache abgesehen. -/
+  | sprache16
+  /-- § 16a Abs 3 oder Verordnung nach Abs 4: Ausnahme von der deutschen Sprache der Beilage einer homöopathischen Arzneispezialität. -/
+  | sprache16a
+  /-- § 16a Abs 3 oder Verordnung nach Abs 4: Ausnahme von der Beilage selbst (ein Erfordernis nach Abs 1). -/
+  | beilage16a
+  deriving DecidableEq, Repr
 
-/-- § 16a Abs 3: Kann das Bundesamt auf Antrag eine Ausnahme von einem Erfordernis der Beilage homöopathischer Arzneispezialitäten gewähren? ‚kann‘: höchstens `offen`.
+/-- Ist von der deutschen Sprache abgesehen? § 16 Abs 6 gilt für die Beilage nach § 16, § 16a Abs 3 und 4 für jene nach § 16a. -/
+def spracheErlassen (art : Art) (b : Befreiung) : Bool := if art = .homoeopathisch then b = .sprache16a else b = .sprache16
+
+/-- Ist die Beilage selbst erlassen? Nur bei homöopathischen: § 16a Abs 3 und 4 erfassen jedes Erfordernis nach Abs 1 und 2, § 16 Abs 6 nur bestimmte Angaben und die Sprache. -/
+def beilageErlassen (art : Art) (b : Befreiung) : Bool := art = .homoeopathisch && b = .beilage16a
+
+/-- Ob eine Handelspackung nach §§ 16, 16a in Verkehr gebracht werden darf: `nein` heißt, sie darf es wegen der Beilage nicht, `offen` heißt, die Beilage steht nicht entgegen oder die Lage ist nicht geregelt; andere Voraussetzungen prüft dieses Modul nicht.
+    `beilage`: Es liegt eine Beilage nach dem Stand der Zusammenfassung der Produkteigenschaften bei; `deutsch`: sie ist deutsch; `b`: eine erteilte Befreiung.
+    * @key p16/abs6/satz2 -/
+def verkehrNachBeilage (art : Art) (beilage deutsch : Bool) (b : Befreiung) : Wertung :=
+  if beilagePflicht art = .ja && !(beilage || beilageErlassen art b) then .nein
+  else if beilagePflicht art = .ja && beilage && !(deutsch || spracheErlassen art b) then .nein
+  else .offen
+
+/-- § 16a Abs 3: Kann das Bundesamt auf Antrag eine Ausnahme von einem Erfordernis nach Abs 1 und 2 (Beilage, deutsche Sprache, einzelne Angaben) gewähren? ‚kann‘: höchstens `offen`.
     * @key p16a/abs3 -/
 def ausnahmeHomoeopathisch (zweckmaessig vereinbar : Wertung) (antrag : Bool) : Wertung :=
   if antrag then (if und zweckmaessig vereinbar == .nein then .nein else .offen) else .nein
@@ -156,13 +175,22 @@ def zielgruppenPflicht (zugelassenAm : Datum) : Wertung := if Datum.lt zugelasse
 
 /-- **Ohne Beilage nicht in Verkehr:** Zugelassene, apothekeneigene und homöopathische Arzneispezialitäten dürfen ohne deutsche Beilage nicht in Verkehr gebracht werden; für traditionelle pflanzliche ist es offen. -/
 theorem amg_ohne_beilage_nicht_verkehrsfaehig :
-    verkehrNachBeilage .zugelassen false false false = .nein ∧ verkehrNachBeilage .apothekeneigen true false false = .nein ∧
-    verkehrNachBeilage .homoeopathisch true false true = .nein ∧ verkehrNachBeilage .zugelassen true false true = .offen ∧
-    verkehrNachBeilage .apothekeneigen true true false = .offen ∧ verkehrNachBeilage .homoeopathisch true true false = .offen ∧
-    verkehrNachBeilage .traditionellPflanzlich false false false = .offen ∧
+    verkehrNachBeilage .zugelassen false false .keine = .nein ∧ verkehrNachBeilage .apothekeneigen true false .keine = .nein ∧
+    verkehrNachBeilage .homoeopathisch true false .keine = .nein ∧ verkehrNachBeilage .zugelassen true false .sprache16 = .offen ∧
+    verkehrNachBeilage .apothekeneigen true true .keine = .offen ∧ verkehrNachBeilage .homoeopathisch true true .keine = .offen ∧
+    verkehrNachBeilage .traditionellPflanzlich false false .keine = .offen ∧ verkehrNachBeilage .traditionellPflanzlich true false .keine = .offen ∧
+    verkehrNachBeilage .zugelassen false false .sprache16 = .nein ∧
     ausnahmeHomoeopathisch .ja .ja true = .offen ∧ ausnahmeHomoeopathisch .nein .ja true = .nein ∧ ausnahmeHomoeopathisch .ja .ja false = .nein ∧
     absehenMoeglich true .nein .nein = .nein ∧ absehenMoeglich true .ja .nein = .offen ∧ absehenMoeglich true .nein .ja = .offen ∧
     absehenMoeglich false .ja .ja = .nein := by
+  decide
+
+/-- **Homöopathische Arzneispezialitäten:** Das Bundesamt kann auch die Beilage selbst oder die deutsche Sprache erlassen (§ 16a Abs 3); die Befreiung des § 16 Abs 6 gilt dort nicht, und umgekehrt. -/
+theorem amg_homoeopathisch_beilage_erlassbar :
+    verkehrNachBeilage .homoeopathisch false false .beilage16a = .offen ∧ verkehrNachBeilage .homoeopathisch false false .keine = .nein ∧
+    verkehrNachBeilage .homoeopathisch true false .sprache16a = .offen ∧ verkehrNachBeilage .homoeopathisch true false .sprache16 = .nein ∧
+    verkehrNachBeilage .homoeopathisch false false .sprache16a = .nein ∧
+    verkehrNachBeilage .zugelassen false false .beilage16a = .nein ∧ verkehrNachBeilage .zugelassen true false .sprache16a = .nein := by
   decide
 
 /-- **Formate:** Auf Ersuchen einer Patientenorganisation muss die Beilage in geeigneten Formaten vorliegen; alte Zulassungen hatten dafür bis 1. Jänner 2011 Zeit. -/

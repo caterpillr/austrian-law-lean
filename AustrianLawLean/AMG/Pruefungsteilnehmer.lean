@@ -6,12 +6,12 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 39 (`NOR40241763`), § 40 (`NOR40241764`), § 41 (`NOR40241765`), § 42 (`NOR40241766`), § 46 (`NOR40241770`). § 95 Abs 15 als Übergangsregel.
 
-Ergänzend gelesen, Verordnung (EU) Nr. 536/2014 (CELLAR, 1. Jänner 2027): Art 28 Abs 3 (Abbruch ‚jederzeit durch Widerruf … ohne dass ihm daraus ein Nachteil entsteht und ohne dass er dies in irgendeiner Weise begründen müsste‘), Art 31 Abs 1 (nicht einwilligungsfähige Teilnehmer) und Art 32 Abs 1 (Minderjährige). Diese Verordnung wird hier nur so weit gerechnet, wie das AMG auf ihr aufbaut; ihre übrigen Voraussetzungen prüft das Modell nicht.
+Ergänzend gelesen, Verordnung (EU) Nr. 536/2014 (CELLAR, 1. Jänner 2027): Art 28 Abs 1 (Einwilligung der Person oder ihres gesetzlichen Vertreters), Art 35 (Einwilligung in Notfällen nachträglich), Art 28 Abs 3 (Abbruch ‚jederzeit durch Widerruf … ohne dass ihm daraus ein Nachteil entsteht und ohne dass er dies in irgendeiner Weise begründen müsste‘), Art 31 Abs 1 (nicht einwilligungsfähige Teilnehmer) und Art 32 Abs 1 (Minderjährige). Diese Verordnung wird hier nur so weit gerechnet, wie das AMG auf ihr aufbaut; ihre übrigen Voraussetzungen prüft das Modell nicht.
 
 * **Minderjährige:** Wer entscheidungsfähig ist, muss selbst eingewilligt haben, „zusätzlich zu den in Art. 32 … genannten Anforderungen“ (§ 39 Abs 1).
 * **Verbote:** Keine Prüfung an Personen im Präsenzdienst (§ 39 Abs 3) und an Angehaltenen oder Untergebrachten (Abs 4).
 * **Versicherung:** Der Sponsor muss eine Personenschadenversicherung ohne Rücksicht auf Verschulden abschließen (§ 40 Abs 1). Eine Summe nennt das Gesetz nicht, nur einen angemessenen Umfang.
-* **Daten:** Die Einwilligung in die Datenverarbeitung ist schriftlich und ausdrücklich; das Recht auf Löschung und auf Datenübertragung ist ausgeschlossen (§ 41).
+* **Daten:** Vor der Einwilligung in die Datenverarbeitung ist schriftlich und ausdrücklich aufzuklären; das Recht auf Löschung und auf Datenübertragung ist ausgeschlossen (§ 41).
 * **Kosten:** „Dem Prüfungsteilnehmer dürfen durch die Teilnahme an einer klinischen Prüfung jedenfalls keine Kosten erwachsen.“ (§ 46 Abs 3).
 * **Seit wann:** In der Fassung BGBl. I Nr. 8/2022 seit 31. Jänner 2022; zum Übergang `AMG.Pruefungsgenehmigung.neuesPruefungsrecht`.
 
@@ -76,15 +76,17 @@ structure Person where
   dienst : Dienst
   /-- Auf gerichtliche oder behördliche Anordnung angehalten oder nach dem Unterbringungsgesetz untergebracht. -/
   angehaltenOderUntergebracht : Bool
+  /-- Die Voraussetzungen des Art 35 Abs 1 der Verordnung liegen vor (plötzlicher Notfall, weder die Person noch der Vertreter kann rechtzeitig einwilligen). -/
+  notfallArt35 : Bool
 
-/-- § 39 Abs 1, 3 und 4 mit Art 32 Abs 1 lit a der Verordnung: Darf die Prüfung an dieser Person durchgeführt werden? `nein`: Ein Verbot oder eine fehlende Einwilligung steht entgegen. `offen`: Diese Absätze stehen nicht entgegen, die Verordnung hat weitere Voraussetzungen. Nie `ja`.
+/-- § 39 Abs 1, 3 und 4 mit Art 28 Abs 1 lit c, Art 31 Abs 1 lit a, Art 32 Abs 1 lit a und Art 35 der Verordnung: Darf die Prüfung an dieser Person durchgeführt werden? `nein`: Ein Verbot oder eine fehlende Einwilligung steht entgegen. Wer entscheidungsfähig ist, muss selbst einwilligen; bei Minderjährigen und nicht Entscheidungsfähigen auch der gesetzliche Vertreter, außer im Notfall nach Art 35, in dem die Einwilligung nachgeholt wird. `offen`: Diese Absätze stehen nicht entgegen, die Verordnung hat weitere Voraussetzungen. Nie `ja`.
     * @key p39/abs1
     * @key p39/abs3
     * @key p39/abs4 -/
 def teilnahmeZulaessig (p : Person) : Wertung :=
   if p.dienst = .praesenzdienst || p.angehaltenOderUntergebracht then .nein
-  else if p.minderjaehrig && !p.vertreterEingewilligt then .nein
-  else if p.minderjaehrig && p.entscheidungsfaehig && !p.selbstEingewilligt then .nein
+  else if p.entscheidungsfaehig && !p.selbstEingewilligt then .nein
+  else if (p.minderjaehrig || !p.entscheidungsfaehig) && !p.vertreterEingewilligt && !p.notfallArt35 then .nein
   else .offen
 
 /-- § 39 Abs 2: Darf eine Prüfung nach Art 31 Abs 1 lit g Ziffer ii (Nutzen nur für die Gruppe) an der nicht entscheidungsfähigen Person durchgeführt werden? Nicht, wenn Anhaltspunkte bestehen, dass sie vor Verlust der Entscheidungsfähigkeit abgelehnt hat.
@@ -102,13 +104,13 @@ inductive Wer where
   | vertreter
   deriving DecidableEq, Repr
 
-/-- Art 28 Abs 3 Verordnung (EU) Nr. 536/2014 (unmittelbar geltendes Unionsrecht, kein Satz des AMG): Kann die Teilnahme durch Widerruf der Einwilligung beendet werden? Die Person selbst, wenn sie einwilligungsfähig ist; sonst der gesetzliche Vertreter. Für den Wunsch einer nicht einwilligungsfähigen Person ist es `offen` (Art 31 Abs 1 lit c: der Prüfer beachtet ihn, wenn sie sich eine Meinung bilden kann). -/
-def widerrufMoeglich (wer : Wer) (einwilligungsfaehig : Bool) : Wertung :=
+/-- Art 28 Abs 3 Verordnung (EU) Nr. 536/2014 (unmittelbar geltendes Unionsrecht, kein Satz des AMG): Kann die Teilnahme durch Widerruf der Einwilligung beendet werden? Die Person selbst, wenn sie einwilligungsfähig ist; sonst der gesetzliche Vertreter. Bei Minderjährigen kann es auch der Vertreter, weil seine Einwilligung stets Voraussetzung ist (Art 32 Abs 1 lit a), und der entscheidungsfähige Minderjährige, weil ohne seine nicht geprüft werden darf (§ 39 Abs 1; Lesart). Für den Wunsch einer nicht einwilligungsfähigen Person ist es `offen` (Art 31 Abs 1 lit c: der Prüfer beachtet ihn, wenn sie sich eine Meinung bilden kann). -/
+def widerrufMoeglich (wer : Wer) (minderjaehrig einwilligungsfaehig : Bool) : Wertung :=
   match wer, einwilligungsfaehig with
   | .teilnehmer, true => .ja
   | .teilnehmer, false => .offen
   | .vertreter, false => .ja
-  | .vertreter, true => .nein
+  | .vertreter, true => ofBool minderjaehrig
 
 /-! ## § 40: Versicherung -/
 
@@ -226,10 +228,10 @@ def kostenuebernahmeMoeglich (inOesterreichZugelassen dringendNutzen information
 /-! ## Sätze -/
 
 /-- Eine volljährige, entscheidungsfähige Person, die zugestimmt hat. -/
-def erwachsen : Person := ⟨false, true, true, false, .keiner, false⟩
+def erwachsen : Person := ⟨false, true, true, false, .keiner, false, false⟩
 
 /-- Ein entscheidungsfähiges Kind mit beiden Einwilligungen. -/
-def kind : Person := ⟨true, true, true, true, .keiner, false⟩
+def kind : Person := ⟨true, true, true, true, .keiner, false, false⟩
 
 /-- **Verbote:** Im Präsenzdienst und in Haft oder Unterbringung ist die Prüfung verboten; für Zivildienstleistende sagt das Gesetz nichts. -/
 theorem amg_pruefung_verboten_bei_praesenzdienst_und_haft :
@@ -239,9 +241,15 @@ theorem amg_pruefung_verboten_bei_praesenzdienst_und_haft :
     teilnahmeZulaessig kind = .offen ∧ teilnahmeZulaessig { kind with selbstEingewilligt := false } = .nein ∧
     teilnahmeZulaessig { kind with vertreterEingewilligt := false } = .nein ∧
     teilnahmeZulaessig { kind with entscheidungsfaehig := false, selbstEingewilligt := false } = .offen ∧
+    teilnahmeZulaessig { erwachsen with selbstEingewilligt := false } = .nein ∧ teilnahmeZulaessig { erwachsen with selbstEingewilligt := false, vertreterEingewilligt := true } = .nein ∧
+    teilnahmeZulaessig { erwachsen with entscheidungsfaehig := false, selbstEingewilligt := false } = .nein ∧
+    teilnahmeZulaessig { erwachsen with entscheidungsfaehig := false, selbstEingewilligt := false, vertreterEingewilligt := true } = .offen ∧
+    teilnahmeZulaessig { erwachsen with entscheidungsfaehig := false, selbstEingewilligt := false, notfallArt35 := true } = .offen ∧
+    teilnahmeZulaessig { erwachsen with selbstEingewilligt := false, notfallArt35 := true } = .nein ∧
     gruppennutzenZulaessig true = .nein ∧ gruppennutzenZulaessig false = .offen ∧
     weiterversorgen true .ja = .ja ∧ weiterversorgen true .nein = .nein ∧ weiterversorgen false .ja = .nein ∧
-    widerrufMoeglich .teilnehmer true = .ja ∧ widerrufMoeglich .teilnehmer false = .offen ∧ widerrufMoeglich .vertreter false = .ja ∧ widerrufMoeglich .vertreter true = .nein := by
+    widerrufMoeglich .teilnehmer false true = .ja ∧ widerrufMoeglich .teilnehmer true true = .ja ∧ widerrufMoeglich .teilnehmer false false = .offen ∧ widerrufMoeglich .vertreter false false = .ja ∧
+    widerrufMoeglich .vertreter false true = .nein ∧ widerrufMoeglich .vertreter true true = .ja := by
   decide
 
 /-- Muster einer ordnungsgemäßen Versicherung. -/

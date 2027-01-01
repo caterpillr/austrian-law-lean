@@ -15,13 +15,13 @@ open AustrianLawLean.AMG AustrianLawLean.AMG.Pruefungsteilnehmer AustrianLawLean
 
 /-! ## Teilnahme an einer klinischen Prüfung -/
 
-/-- **Frage:** Mein 15-jähriger Sohn versteht, worum es bei der Studie in Österreich geht. Darf ich für ihn allein einwilligen? **Antwort:** Nein, wer entscheidungsfähig ist, muss auch selbst einwilligen, zusätzlich zur Einwilligung des gesetzlichen Vertreters (§ 39 Abs 1 AMG). Lassen Sie sich und Ihr Kind vom Prüfer aufklären und geben Sie beide die Einwilligung; in die Verarbeitung der Daten willigt man außerdem schriftlich und ausdrücklich ein (§ 41 Abs 1). Für weitere Fragen muss der Sponsor eine Kontaktstelle zur Verfügung stellen (§ 42). -/
+/-- **Frage:** Mein 15-jähriger Sohn versteht, worum es bei der Studie in Österreich geht. Darf ich für ihn allein einwilligen? **Antwort:** Nein, wer entscheidungsfähig ist, muss auch selbst einwilligen, zusätzlich zur Einwilligung des gesetzlichen Vertreters (§ 39 Abs 1 AMG). Lassen Sie sich und Ihr Kind vom Prüfer aufklären, auch schriftlich über die Verarbeitung der Daten, in die man eigens einwilligt (§ 41 Abs 1). Fragen Sie, ob das Bundesamt für Sicherheit im Gesundheitswesen die Prüfung genehmigt hat; ohne Genehmigung darf sie nicht beginnen (§ 31 Abs 1). Für weitere Fragen muss der Sponsor eine Kontaktstelle zur Verfügung stellen (§ 42). -/
 theorem amg_frage_kind_studie :
     teilnahmeZulaessig { kind with selbstEingewilligt := false } = .nein ∧ teilnahmeZulaessig kind = .offen := by
   decide
 
-/-- **Frage:** Ich habe in Österreich einer klinischen Studie zugestimmt und will jetzt aussteigen. Darf ich das ohne Begründung? **Antwort:** Ja, Sie können die Einwilligung jederzeit widerrufen, ohne Nachteil und ohne Gründe (Art 28 Abs 3 Verordnung (EU) Nr. 536/2014). Sagen Sie es dem Prüfer. Ihre bis dahin erhobenen Daten bleiben verwendbar (§ 41 Abs 2 AMG). -/
-theorem amg_frage_aussteigen : widerrufMoeglich .teilnehmer true = .ja ∧ widerrufWirktZurueck true = .nein := by
+/-- **Frage:** Ich habe in Österreich einer klinischen Studie zugestimmt und will jetzt aussteigen. Darf ich das ohne Begründung? **Antwort:** Ja, Sie können die Einwilligung jederzeit widerrufen, ohne Nachteil und ohne Gründe (Art 28 Abs 3 Verordnung (EU) Nr. 536/2014). Sagen Sie es dem Prüfer und besprechen Sie, wie Ihre Behandlung weitergeht. Ihre bis dahin erhobenen Daten bleiben verwendbar (§ 41 Abs 2 AMG). -/
+theorem amg_frage_aussteigen : widerrufMoeglich .teilnehmer false true = .ja ∧ widerrufWirktZurueck true = .nein := by
   decide
 
 /-- **Frage:** Ich bin aus einer Studie in Österreich ausgestiegen. Muss man meine Studiendaten löschen? **Antwort:** Nein, das Recht auf Löschung und das Recht auf Datenübertragung sind hier ausgeschlossen (§ 41 Abs 2 AMG). Darüber hätte man Sie vor Ihrer Einwilligung aufklären müssen. Für Auskunft und andere Datenschutzrechte wenden Sie sich an den Prüfer oder die Kontaktstelle (§ 42). -/
@@ -32,7 +32,7 @@ theorem amg_frage_daten_loeschen : rechtAusgeschlossen .loeschung = .ja ∧ rech
 theorem amg_frage_versicherung : versicherungDeckungspflicht ⟨true, .ja, false⟩ = .ja ∧ versicherungDeckungspflicht ⟨true, .ja, true⟩ = .nein := by
   decide
 
-/-- **Frage:** Ich leiste gerade meinen Grundwehrdienst und möchte an einer klinischen Prüfung in Österreich teilnehmen. Geht das? **Antwort:** Nein, an Personen im Präsenzdienst darf keine klinische Prüfung durchgeführt werden (§ 39 Abs 3 AMG). Wenden Sie sich nach dem Dienst an das Studienzentrum. Für den Zivildienst sagt das Gesetz nichts. -/
+/-- **Frage:** Ich leiste gerade meinen Grundwehrdienst und möchte an einer klinischen Prüfung in Österreich teilnehmen. Geht das? **Antwort:** Nein, an Personen im Präsenzdienst darf keine klinische Prüfung durchgeführt werden (§ 39 Abs 3 AMG). Wenden Sie sich nach dem Dienst an das Studienzentrum. Nehmen Sie schon teil und beginnt erst dann Ihr Dienst, endet die Prüfung für Sie; schadet sofortiges Absetzen, muss der Sponsor das Mittel weiter bereitstellen (§ 39 Abs 5). Für den Zivildienst sagt das Gesetz nichts. -/
 theorem amg_frage_grundwehrdienst :
     teilnahmeZulaessig { erwachsen with dienst := .praesenzdienst } = .nein ∧ teilnahmeZulaessig { erwachsen with dienst := .zivildienst } = .offen := by
   decide
@@ -51,10 +51,10 @@ theorem amg_frage_alte_packungen :
   decide
 
 open AMG.Gebrauchsinformation in
-/-- **Frage:** Ich bin blind. Muss mir der Hersteller den Beipackzettel eines 2020 in Österreich zugelassenen Medikaments in einem lesbaren Format geben, wenn ich selbst darum bitte? **Antwort:** Das ist offen, der Text nennt das Ersuchen einer Patientenorganisation, nicht das einer einzelnen Person (§ 16c Abs 1 AMG). Bitten Sie eine Patientenorganisation für Blinde, beim Zulassungsinhaber darum zu ersuchen; dann muss er das Format bereitstellen. Name und Stärke stehen bei zugelassenen Mitteln jedenfalls in Braille-Schrift auf der Außenverpackung, außer bei radioaktiven (§ 17 Abs 4 und 6). -/
+/-- **Frage:** Ich bin blind. Muss mir der Hersteller den Beipackzettel eines 2020 in Österreich zugelassenen Medikaments in einem lesbaren Format geben, wenn ich selbst darum bitte? **Antwort:** Das ist offen, der Text nennt das Ersuchen einer Patientenorganisation, nicht das einer einzelnen Person (§ 16c Abs 1 AMG). Bitten Sie eine Patientenorganisation für Blinde, beim Zulassungsinhaber darum zu ersuchen; dann muss er das Format bereitstellen. Die genehmigte Gebrauchsinformation veröffentlicht das Bundesamt für Sicherheit im Gesundheitswesen auch in seinem Internetportal (§ 27 Abs 5). Name und Stärke stehen bei zugelassenen Mitteln in Braille-Schrift auf der Außenverpackung, außer bei radioaktiven (§ 17 Abs 4 und 6). -/
 theorem amg_frage_beipackzettel_blind :
     formatPflicht .einzelperson ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = .offen ∧ formatPflicht .patientenorganisation ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
-    Kennzeichnung.brailleNoetig .zugelassen false = .ja ∧ Kennzeichnung.brailleNoetig .zugelassen true = .nein := by
+    Kennzeichnung.brailleNoetig .zugelassen true false = .ja ∧ Kennzeichnung.brailleNoetig .zugelassen true true = .nein := by
   decide
 
 end AustrianLawLean.Fragen.KlinischePruefung

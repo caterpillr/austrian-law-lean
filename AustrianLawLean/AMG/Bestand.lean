@@ -17,6 +17,22 @@ Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` u
 * **VwGH 2009/10/0136, 13. 5. 2011:** Für die Aufhebung zählen ursprüngliche und nachträgliche Versagungsgründe; maßgeblich ist die Sachlage bei Bescheiderlassung. Ein Antragsverfahren darf Anlass sein, die Aufhebung von Amts wegen zu prüfen. Die Gründe gehen als `versagungsgrundBekannt` ein.
 * **VwGH 99/10/0054, 3. 9. 2001:** »bekannt werden« knüpft an den Zeitpunkt der Zulassung an, nicht an einen späteren Änderungsbescheid.
 
+## Spannungen
+
+### § 23 Abs 3 Z 1 nennt Versagungsgründe des § 10c Abs 3
+
+* **Art:** Wortlaut.
+* **Wortlaut:** Die Genehmigung für den Parallelimport ist aufzuheben, wenn „ein Versagungsgrund gemäß § 10c Abs. 3 vorlag“. § 10c Abs 3 zählt auf, was der Antrag zu enthalten hat; die Gründe für die Ablehnung stehen in § 19 Abs 2.
+* **Rechtsprechung:** keine gefunden.
+* **Modell:** Gemeint sind die Gründe des § 19 Abs 2 (Lesart, sonst hätte der Satz keinen Gegenstand).
+
+### § 23 Abs 7 nennt für homöopathische „Z 1 und 2“
+
+* **Art:** Wortlaut.
+* **Wortlaut:** „Wenn ein Aufhebungsgrund gemäß Abs. 4 Z 1 und 2, Abs. 5 Z 1 oder 2 oder Abs. 6 Z 1 oder 2 vorliegt …“.
+* **Rechtsprechung:** keine gefunden.
+* **Modell:** „ein Aufhebungsgrund“: Einer genügt auch dort (Lesart).
+
 ## Annahmen
 
 * **Vier Monate (§ 21 Abs 2):** Rückwärtsfrist vom Tag der Einstellung; fällt ihr letzter Tag auf einen freien Tag, ist eine Meldung bis zum nächsten Werktag `offen`.
@@ -53,7 +69,7 @@ open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
 /-! ## § 21: Einstellung des Inverkehrbringens -/
 
-/-- § 21 Abs 2 und 3: Ist die Meldung der beabsichtigten Einstellung rechtzeitig? `besondereUmstaende`: dann greift die Viermonatsfrist nicht, und ein späterer Zeitpunkt ist `offen`. `nurAusfuhr`: Zulassung für Zwecke des § 9a Abs 5, Abs 1 und 2 gelten nicht.
+/-- § 21 Abs 2 und 3: Ist die Meldung der beabsichtigten Einstellung rechtzeitig? `besondereUmstaende`: dann greift die Viermonatsfrist nicht, und ein späterer Zeitpunkt ist `offen`. `nurAusfuhr`: Zulassung für Zwecke des § 9a Abs 5, Abs 1 und 2 gelten nicht. Die Pflicht trifft Inhaber einer Zulassung oder einer Registrierung traditioneller pflanzlicher oder apothekeneigener Arzneispezialitäten; homöopathische Registrierungen und Genehmigungen für den Parallelimport nennt § 21 nicht.
     * @key p21/abs2/satz1
     * @key p21/abs2/satz2
     * @key p21/abs3 -/
@@ -81,7 +97,7 @@ inductive Titel where
 
 /-- Sachverhalt für § 23. -/
 structure Aufhebungsfall where
-  /-- Z 1 erster Teil: ein Versagungs- oder Ablehnungsgrund lag bei der Entscheidung vor oder ist eingetreten. -/
+  /-- Z 1 erster Teil: ein Versagungs- oder Ablehnungsgrund lag bei der Entscheidung vor oder ist eingetreten (beim Parallelimport nach § 19 Abs 2, siehe Spannung). -/
   versagungsgrundBekannt : Wertung
   /-- Z 1 zweiter Teil: nachträgliche Auflagen reichen zum Gesundheitsschutz nicht aus (nicht bei Parallelimport). -/
   auflagenReichenNicht : Wertung
@@ -92,7 +108,12 @@ structure Aufhebungsfall where
   /-- Z 3: Verzicht des Inhabers. -/
   verzicht : Bool
 
-/-- § 23 Abs 1, 3 bis 6: Muss aufgehoben werden?
+/-- § 23 Abs 1, 4, 5 und 6, je Z 1 und 2: Liegt ein Aufhebungsgrund vor, der nicht im Verzicht besteht? Beim Parallelimport (Abs 3) genügen Versagungsgrund oder verletzte Auflage allein. -/
+def aufhebungsgrund (t : Titel) (f : Aufhebungsfall) : Wertung :=
+  if t = .parallelimport then oder f.versagungsgrundBekannt f.auflagenVerletzt
+  else oder (und f.versagungsgrundBekannt f.auflagenReichenNicht) (und f.auflagenVerletzt f.aufhebungGeboten)
+
+/-- § 23 Abs 1, 3 bis 6: Muss aufgehoben werden? Kann der Grund möglicherweise in angemessener Zeit beseitigt werden, darf das Bundesamt statt dessen das Ruhen verfügen (Abs 2 und 7), das Ergebnis ist dann `offen`; nicht beim Parallelimport und nicht beim Verzicht.
     * @key p23/abs1/satz1
     * @key p23/abs1/z1-3
     * @key p23/abs3/satz1
@@ -103,20 +124,16 @@ structure Aufhebungsfall where
     * @key p23/abs5/z1-3
     * @key p23/abs6/satz1
     * @key p23/abs6/z1-3 -/
-def aufheben (t : Titel) (f : Aufhebungsfall) : Wertung :=
-  oder (ofBool f.verzicht) (match t with
-    | .parallelimport => oder f.versagungsgrundBekannt f.auflagenVerletzt
-    | _ => oder (und f.versagungsgrundBekannt f.auflagenReichenNicht) (und f.auflagenVerletzt f.aufhebungGeboten))
+def aufheben (t : Titel) (f : Aufhebungsfall) (beseitigbarInAngemessenerZeit : Wertung) : Wertung :=
+  if f.verzicht then .ja
+  else if t = .parallelimport || beseitigbarInAngemessenerZeit == .nein then aufhebungsgrund t f
+  else if aufhebungsgrund t f == .nein then .nein else .offen
 
 /-- § 23 Abs 2 und 7: Kann statt dessen das Ruhen verfügt werden? Nur, wenn ein Grund der Z 1 oder 2 vorliegt und möglicherweise in angemessener Zeit beseitigt werden kann; ‚kann‘ bleibt `offen`. Für den Parallelimport sieht § 23 kein Ruhen vor.
     * @key p23/abs2
     * @key p23/abs7 -/
 def ruhenMoeglich (t : Titel) (f : Aufhebungsfall) (beseitigbarInAngemessenerZeit : Wertung) : Wertung :=
-  match t with
-  | .parallelimport => .nein
-  | _ =>
-    let grund := oder (und f.versagungsgrundBekannt f.auflagenReichenNicht) (und f.auflagenVerletzt f.aufhebungGeboten)
-    if und grund beseitigbarInAngemessenerZeit == .nein then .nein else .offen
+  if t = .parallelimport || und (aufhebungsgrund t f) beseitigbarInAngemessenerZeit == .nein then .nein else .offen
 
 /-! ## § 24: Änderungen -/
 
@@ -139,7 +156,6 @@ inductive Erfordernis where
   | genehmigung
   | zustimmung
   | meldung
-  | neuregistrierung
   /-- Das Modell entscheidet nicht (nationale Zulassung: Verordnung (EG) Nr. 1234/2008). -/
   | offen
   deriving DecidableEq, Repr
@@ -205,10 +221,10 @@ def rezeptaenderungGenehmigung (rezeptpflichtGeaendert freistellungDurchAusserkr
     * @key p24/abs8/satz1 -/
 def rezeptdatenMitteilen (massgebendeDatenGeaendert : Bool) : Wertung := ofBool massgebendeDatenGeaendert
 
-/-- § 24 Abs 9: Steht die Jahressperre einer Rezeptfreistellung für einen anderen Zulassungsinhaber mit demselben Wirkstoff entgegen? `bescheid`: Rechtskraft der Freistellung, die auf signifikanten Versuchen beruht. Der Jahrestag zählt noch zur Sperre.
+/-- § 24 Abs 9: Steht die Jahressperre einer Rezeptfreistellung für einen anderen Zulassungsinhaber mit demselben Wirkstoff entgegen? `aufDiesenDaten`: Die Freistellung soll sich auf die Daten der ersten stützen; auf eigene Daten gestützt sperrt Abs 9 nicht. `bescheid`: Rechtskraft der Freistellung, die auf signifikanten Versuchen beruht. Der Jahrestag zählt noch zur Sperre.
     * @key p24/abs9 -/
-def freistellungGesperrt (signifikanteVersuche gleicherWirkstoff andererInhaber : Bool) (bescheid heute : Datum) : Bool :=
-  signifikanteVersuche && gleicherWirkstoff && andererInhaber && Datum.le bescheid heute && Datum.le heute (Datum.plusJahre bescheid 1)
+def freistellungGesperrt (signifikanteVersuche aufDiesenDaten gleicherWirkstoff andererInhaber : Bool) (bescheid heute : Datum) : Bool :=
+  signifikanteVersuche && aufDiesenDaten && gleicherWirkstoff && andererInhaber && Datum.le bescheid heute && Datum.le heute (Datum.plusJahre bescheid 1)
 
 /-! ## § 24a: Versagung und Auflagen -/
 
@@ -265,8 +281,8 @@ def nichtsVor : Aufhebungsfall := ⟨.nein, .nein, .nein, .nein, false⟩
 
 /-- **Parallelimport ohne Ruhen:** Dort genügt ein Versagungsgrund oder eine verletzte Auflage zur Aufhebung, und ein Ruhen sieht das Gesetz nicht vor. -/
 theorem amg_parallelimport_kein_ruhen :
-    aufheben .parallelimport { nichtsVor with versagungsgrundBekannt := .ja } = .ja ∧
-    aufheben .zulassung { nichtsVor with versagungsgrundBekannt := .ja } = .nein ∧
+    aufheben .parallelimport { nichtsVor with versagungsgrundBekannt := .ja } .ja = .ja ∧ aufheben .parallelimport { nichtsVor with auflagenVerletzt := .ja } .nein = .ja ∧
+    aufheben .zulassung { nichtsVor with versagungsgrundBekannt := .ja } .nein = .nein ∧
     ruhenMoeglich .parallelimport { nichtsVor with versagungsgrundBekannt := .ja, auflagenReichenNicht := .ja } .ja = .nein ∧
     ruhenMoeglich .zulassung { nichtsVor with versagungsgrundBekannt := .ja, auflagenReichenNicht := .ja } .ja = .offen ∧
     ruhenMoeglich .zulassung { nichtsVor with auflagenVerletzt := .ja, aufhebungGeboten := .ja } .ja = .offen ∧
@@ -321,23 +337,26 @@ theorem amg_zustimmung_durch_schweigen :
     zustimmungFingiert kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 9, 6⟩ none true = .nein ∧ zustimmungFingiert kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 9, 7⟩ none true = .ja ∧
     zustimmungFingiert kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 9, 7⟩ none false = .offen ∧ zustimmungFingiert kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 9, 7⟩ (some ⟨2027, 9, 6⟩) true = .nein ∧
     zustimmungFingiert kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 9, 8⟩ (some ⟨2027, 9, 7⟩) true = .ja ∧ zustimmungFingiert kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 9, 8⟩ (some ⟨2027, 9, 7⟩) false = .offen ∧
-    freistellungGesperrt true true true ⟨2026, 3, 6⟩ ⟨2027, 3, 6⟩ = true ∧ freistellungGesperrt true true true ⟨2026, 3, 6⟩ ⟨2027, 3, 7⟩ = false ∧
-    freistellungGesperrt true true true ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ = false ∧ freistellungGesperrt false true true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false ∧
-    freistellungGesperrt true false true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false ∧ freistellungGesperrt true true false ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false := by
+    freistellungGesperrt true true true true ⟨2026, 3, 6⟩ ⟨2027, 3, 6⟩ = true ∧ freistellungGesperrt true true true true ⟨2026, 3, 6⟩ ⟨2027, 3, 7⟩ = false ∧
+    freistellungGesperrt true true true true ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ = false ∧ freistellungGesperrt false true true true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false ∧
+    freistellungGesperrt true true false true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false ∧ freistellungGesperrt true true true false ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false := by
   decide
 
 /-- **Grenzfälle:** Eine verletzte Auflage allein hebt nicht auf, ein Versagungsgrund allein auch nicht (Ausnahme Parallelimport); ein Widerspruch am verschobenen letzten Tag und die Jahressperre am Tag der Rechtskraft. -/
 theorem amg_bestand_grenzfaelle :
-    aufheben .zulassung nichtsVor = .nein ∧ aufheben .parallelimport nichtsVor = .nein ∧
-    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja } = .nein ∧
-    aufheben .zulassung { nichtsVor with versagungsgrundBekannt := .ja, auflagenReichenNicht := .ja } = .ja ∧
-    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja, aufhebungGeboten := .ja } = .ja ∧
+    aufheben .zulassung nichtsVor .nein = .nein ∧ aufheben .zulassung nichtsVor .ja = .nein ∧ aufheben .parallelimport nichtsVor .nein = .nein ∧
+    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja } .nein = .nein ∧
+    aufheben .zulassung { nichtsVor with versagungsgrundBekannt := .ja, auflagenReichenNicht := .ja } .nein = .ja ∧
+    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja, aufhebungGeboten := .ja } .nein = .ja ∧
+    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja, aufhebungGeboten := .ja } .ja = .offen ∧
+    aufheben .homoeopathisch { nichtsVor with auflagenVerletzt := .ja, aufhebungGeboten := .ja } .offen = .offen ∧
+    aufheben .zulassung { nichtsVor with verzicht := true } .ja = .ja ∧
     ruhenMoeglich .zulassung { nichtsVor with versagungsgrundBekannt := .ja } .ja = .nein ∧
     ruhenMoeglich .zulassung { nichtsVor with auflagenReichenNicht := .ja } .ja = .nein ∧
     ruhenMoeglich .zulassung { nichtsVor with auflagenVerletzt := .ja } .ja = .nein ∧
     ruhenMoeglich .zulassung { nichtsVor with aufhebungGeboten := .ja } .ja = .nein ∧
     zustimmungFingiert kalender2026 ⟨2027, 3, 5⟩ ⟨2027, 9, 8⟩ (some ⟨2027, 9, 6⟩) true = .offen ∧
-    freistellungGesperrt true true true ⟨2026, 3, 6⟩ ⟨2026, 3, 6⟩ = true := by
+    freistellungGesperrt true true true true ⟨2026, 3, 6⟩ ⟨2026, 3, 6⟩ = true ∧ freistellungGesperrt true false true true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false := by
   decide +kernel
 
 end AustrianLawLean.AMG.Bestand

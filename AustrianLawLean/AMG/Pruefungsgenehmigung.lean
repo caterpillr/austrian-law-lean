@@ -30,7 +30,7 @@ Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` u
 
 ## Annahmen
 
-* **Übergang (§ 94j Abs 2 und 3):** Der 31. Jänner 2025, drei Jahre bzw. 36 Monate nach dem Inkrafttreten, ist der Grenztag, an dem das Ergebnis `offen` ist.
+* **Übergang (§ 94j Abs 2 und 3):** Der 31. Jänner 2025, drei Jahre bzw. 36 Monate nach dem Inkrafttreten, ist der Grenztag, an dem das Ergebnis `offen` ist; ebenso der 31. Jänner 2023 für den Antrag („innerhalb von 12 Monaten“).
 * **Besetzung (§ 32 Abs 6):** Ob eine Person zwei Rollen besetzen darf, sagt der Text nicht; das Modell fragt je Rolle.
 
 ## Nicht modelliert
@@ -101,19 +101,19 @@ open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
 /-! ## Welches Recht (§ 94j) -/
 
-/-- § 94j Abs 1 bis 3: Gilt für die Prüfung, deren Antrag am `antrag` eingebracht wurde, am Tag `tag` der III. Abschnitt in der Fassung BGBl. I Nr. 8/2022? Vor dem 31. Jänner 2022 nein; nach dem 31. Jänner 2025 ja; dazwischen kann für Anträge vor dem 31. Jänner 2023 auch das alte Recht weitergelten (`offen`).
+/-- § 94j Abs 1 bis 3: Gilt für die Prüfung, deren Antrag am `antrag` eingebracht wurde, am Tag `tag` der III. Abschnitt in der Fassung BGBl. I Nr. 8/2022? Vor dem 31. Jänner 2022 nein; nach dem 31. Jänner 2025 ja; dazwischen kann für Anträge bis zum 31. Jänner 2023 auch das alte Recht weitergelten (`offen`).
     * @key p94j/abs1
     * @key p94j/abs2
     * @key p94j/abs3 -/
 def neuesPruefungsrecht (antrag tag : Datum) : Wertung :=
   if Datum.lt tag ⟨2022, 1, 31⟩ then .nein
   else if Datum.lt ⟨2025, 1, 31⟩ tag then .ja
-  else if Datum.le ⟨2023, 1, 31⟩ antrag then .ja
+  else if Datum.lt ⟨2023, 1, 31⟩ antrag then .ja
   else .offen
 
 /-! ## § 31: Genehmigung und Sprache -/
 
-/-- § 31 Abs 1 und 6: Darf mit der klinischen Prüfung begonnen werden, was Genehmigung und Gentechnik betrifft? `nein`: nicht genehmigt oder eine Bedingung zur Gentechnik-Genehmigung ist noch nicht erfüllt; `offen`: Dieser Paragraph steht nicht entgegen, die Anforderungen an die Teilnehmer prüft `AMG.Pruefungsteilnehmer`.
+/-- § 31 Abs 1 und 6: Darf mit der klinischen Prüfung begonnen werden, was Genehmigung und Gentechnik betrifft? `nein`: nicht genehmigt oder eine Bedingung zur Gentechnik-Genehmigung ist noch nicht erfüllt; `offen`: Dieser Paragraph steht nicht entgegen; ob § 74 Gentechnikgesetz ohne solche Bedingung den Beginn hindert, rechnet das Modell nicht, die Anforderungen an die Teilnehmer prüft `AMG.Pruefungsteilnehmer`.
     * @key p31/abs1
     * @key p31/abs6/satz2 -/
 def beginnMoeglich (genehmigt gtgBedingung gtgGenehmigt : Bool) : Wertung :=
@@ -250,7 +250,7 @@ theorem amg_besetzung_ethikkommission :
 theorem amg_uebergang_pruefungsrecht :
     neuesPruefungsrecht ⟨2021, 1, 1⟩ ⟨2022, 1, 30⟩ = .nein ∧ neuesPruefungsrecht ⟨2021, 1, 1⟩ ⟨2022, 1, 31⟩ = .offen ∧
     neuesPruefungsrecht ⟨2023, 1, 30⟩ ⟨2025, 1, 31⟩ = .offen ∧ neuesPruefungsrecht ⟨2021, 1, 1⟩ ⟨2025, 2, 1⟩ = .ja ∧
-    neuesPruefungsrecht ⟨2023, 1, 31⟩ ⟨2023, 2, 1⟩ = .ja ∧ neuesPruefungsrecht ⟨2022, 6, 1⟩ ⟨2027, 1, 1⟩ = .ja := by
+    neuesPruefungsrecht ⟨2023, 1, 31⟩ ⟨2023, 2, 2⟩ = .offen ∧ neuesPruefungsrecht ⟨2023, 2, 1⟩ ⟨2023, 2, 2⟩ = .ja ∧ neuesPruefungsrecht ⟨2022, 6, 1⟩ ⟨2027, 1, 1⟩ = .ja := by
   decide
 
 /-- Beginn, Sprache und Ethikkommission. -/

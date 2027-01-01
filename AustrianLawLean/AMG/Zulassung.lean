@@ -367,10 +367,10 @@ def spaetesterAntrag (rechtskraft : Datum) : Datum := monateVor (gueltigBis rech
 def antragImFenster (rechtskraft antrag : Datum) : Bool :=
   Datum.le (fruehesterAntrag rechtskraft) antrag && Datum.le antrag (spaetesterAntrag rechtskraft)
 
-/-- § 20 Abs 2 mit Abs 3: Ist der Verlängerungsantrag rechtzeitig? `zeitraumGeaendert`: Das Bundesamt hat auf Antrag einer Änderung des Zeitraums zugestimmt; dann gilt der vereinbarte Zeitraum, den das Modell nicht kennt (`offen`). Fällt der späteste Tag auf einen freien Tag, ist ein Antrag bis zum nächsten Werktag `offen` (ob die Rückwärtsfrist verschoben wird, sagt das Gesetz nicht).
+/-- § 20 Abs 2 mit Abs 3: Ist der Verlängerungsantrag rechtzeitig? `zeitraumGeaendert`: Das Bundesamt hat auf Antrag einer Änderung des Zeitraums zugestimmt; dann gilt der vereinbarte Zeitraum, den das Modell nicht kennt (`offen`). Fällt der späteste Tag auf einen freien Tag, ist ein Antrag bis zum nächsten Werktag `offen` (ob die Rückwärtsfrist verschoben wird, sagt das Gesetz nicht). Für Zulassungen, die bis 21. April 2013 endeten, galt eine andere Fassung (§ 94h Abs 6: `offen`).
     * @key p20/abs3 -/
 def verlaengerungsantragRechtzeitig (k : Kalender) (rechtskraft antrag : Datum) (zeitraumGeaendert : Bool) : Wertung :=
-  if zeitraumGeaendert then .offen
+  if zeitraumGeaendert || Datum.le (gueltigBis rechtskraft) ⟨2013, 4, 21⟩ then .offen
   else if Datum.lt antrag (fruehesterAntrag rechtskraft) then .nein
   else if Datum.le antrag (spaetesterAntrag rechtskraft) then .ja
   else if antrag.toTag ≤ verschiebe k maxVerschiebung (spaetesterAntrag rechtskraft).toTag then .offen
@@ -434,7 +434,8 @@ theorem amg_verlaengerungsantrag_freies_ende :
     verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 9⟩ false = .nein ∧
     verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2026, 12, 6⟩ false = .ja ∧
     verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2026, 12, 5⟩ false = .nein ∧
-    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 4⟩ true = .offen := by
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 4⟩ true = .offen ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2008, 4, 21⟩ ⟨2012, 5, 2⟩ false = .offen ∧ verlaengerungsantragRechtzeitig kalender2026 ⟨2008, 4, 22⟩ ⟨2012, 5, 2⟩ false = .ja := by
   decide
 
 /-- Beispiel: Fehlt der Tag im Zielmonat, gilt der letzte Tag des Monats: Rechtskraft am 29. Februar 2024; das Ende der Fünfjahresfrist ist der 28. Februar 2029, neun Monate davor der 28. Mai 2028. -/
