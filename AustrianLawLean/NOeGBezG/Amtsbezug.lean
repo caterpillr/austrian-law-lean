@@ -7,8 +7,15 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20000131, Gesamttext in Kraft am 1. Jänner 2027
 (Abruf über den Zwischenspeicher `.ris-cache/GF_LrNO_20000131_2027-01-01.html`).
-Fassung (Dokumentnummern): § 4 `LNO40002057` und § 10 `LNO40002064`, beide seit 1. Jänner 2015.
-Frühere Fassungen sind **nicht modelliert**; die Funktionen kennen kein Datum.
+Fassung (Dokumentnummern): § 4 `LNO40002057` und § 10 `LNO40002064`, nach dem RIS-Index seit 1. Jänner 2015.
+
+## Geltungsbereich
+
+Dieses Gesetz gilt nach § 22 Abs 3 Z 1 und § 25 Abs 1 nur für Bürgermeister, die schon vor dem 1. Juli 1998 im Amt waren
+(Altfälle, § 22) und deren Optionsfall nicht auf das NÖ Landes- und Gemeindebezügegesetz 1997 übergeht, und nur für
+Zeiträume bis 30. Juni 1998. Für Zeiträume danach und für Bürgermeister, die erstmals nach dem 30. Juni 1998 betraut werden,
+gilt das NÖ Landes- und Gemeindebezügegesetz 1997 (§ 25 Abs 1 Z 2; Dokumentnummern nicht in diesem Modul). Die Funktionen
+hier prüfen diese Zugehörigkeit nicht; sie rechnen den Text des Gesetzes für den Zeitraum, den der Aufrufer angibt.
 
 Wörtlich (§ 4 Abs 1): „Dem Bürgermeister gebührt ein monatlicher Amtsbezug sowie für jedes Kalendervierteljahr eine Sonderzahlung
 in der Höhe von 50 v.H. des Amtsbezuges, der ihm für den Monat der Auszahlung zusteht.“
@@ -16,18 +23,13 @@ in der Höhe von 50 v.H. des Amtsbezuges, der ihm für den Monat der Auszahlung 
 Wörtlich (§ 10 Abs 2): „Der Amtsbezug des Bürgermeisters wird auf 80 v.H. verkürzt, wenn dieser an der Amtsausübung länger als
 ein Monat verhindert ist.“
 
-## Geltungsbeginn
-
-Die Fassung gilt nach dem RIS seit 1. Jänner 2015 (Dokumentnummern oben). Der Gesamttext endet mit § 29; ein eigener Satz zum Inkrafttreten steht darin nicht. Frühere Fassungen sind nicht modelliert. Für Festsetzungen vor 2015 gibt `festsetzbarStichtag` `none` aus.
-
 ## Annahmen
 
 * **Einheiten:** Prozentsätze in ganzen Prozent (`prozent`), die Stufen nach § 4 Abs 2 in ganzen Prozent des Bezugsgehaltes
-  (Gehaltsstufe 7 der Dienstklasse VII der DPL 1972, ‚[Schlussteil zu allen Punkten davor]‘). Geld in Cent; das Bezugsgehalt und
+  (Gehaltsstufe 7 der Dienstklasse VII der DPL 1972, Markierung „Schlussteil“ im Textabzug). Geld in Cent; das Bezugsgehalt und
   der Amtsbezug sind Eingaben.
 * **Gemeinde ohne eigenes Statut (§ 1):** Die Funktionen gelten für die Gemeinden ohne eigenes Statut. Für Städte mit eigenem
-  Statut gelten nach § 28 die Regeln der Stadtrechte (Pension, Ruhebezug), die nicht modelliert sind; die Amtsbezüge des § 4
-  sind dort nicht geprüft.
+  Statut gelten nach § 28 die Regeln der Stadtrechte, die nicht modelliert sind.
 * **Einwohnerzahl (§ 4 Abs 2 und 4):** eine Eingabe, die dem endgültigen Ergebnis der letzten Volkszählung entspricht. Die
   Stufen sind inklusiv (bis zu 1.000 Einwohner sind 1.000 Einwohner eingeschlossen).
 * **Rundung:** Weder § 4 Abs 1 noch § 10 Abs 2 regelt eine Rundung. Geht der Betrag nicht ohne Rest in Cent auf, ist das
@@ -35,8 +37,12 @@ Die Fassung gilt nach dem RIS seit 1. Jänner 2015 (Dokumentnummern oben). Der G
 * **„länger als ein Monat“ (§ 10 Abs 2):** die Zählweise (Kalendermonat, 30 Tage) ist nicht geregelt. Die Eingabe ist deshalb eine
   Wertung (`Wertung`), Voreinstellung `offen`.
 * **Sonderzahlung nach einer Verkürzung (Lesart):** Der Wortlaut des § 4 Abs 1 stellt auf den Amtsbezug ab, „der ihm für den
-  Monat der Auszahlung zusteht“. Gilt § 10 Abs 2, ist dieser der verkürzte Amtsbezug. Die Sonderzahlung berechnet `sonderzahlungQuartal`
-  aus der Eingabe, die der Aufrufer dafür vorsieht; er setzt den verkürzten Betrag ein.
+  Monat der Auszahlung zusteht“. Gilt § 10 Abs 2, ist dieser der verkürzte Amtsbezug. Der Aufrufer setzt den verkürzten Betrag ein.
+
+## Geltungsbeginn
+
+Die Fassung gilt nach dem RIS-Index seit 1. Jänner 2015. Der Gesamttext endet mit § 29; ein eigener Satz zum Inkrafttreten
+steht darin nicht. Frühere Fassungen sind nicht modelliert. Für Festsetzungen vor 2015 gibt `festsetzbarStichtag` `none` aus.
 
 ## Befunde
 
@@ -58,7 +64,6 @@ Die Fassung gilt nach dem RIS seit 1. Jänner 2015 (Dokumentnummern oben). Der G
 * § 4 Abs 3 (Ermessen innerhalb der Stufe: Arbeitsbelastung, Einwohnerzahl): Ermessen, nicht prüfbar.
 * § 4 Abs 4 (Neuberechnung ab dem Monatsersten nach der Verlautbarung): ein Datum, das der Aufrufer liefert.
 * § 10 Abs 1 (Ruhen der Entschädigung bei Nichtausübung) und Abs 3 (Vertretung): betreffen die Vertretungsperson.
-
 -/
 
 -- Modultabelle: §§ 4 Abs 1 und 2, 10 Abs 2 NÖ GBezG | `festsetzbar_ueber_125`, `sonderzahlung_gerade`, `nachVerhinderung`
