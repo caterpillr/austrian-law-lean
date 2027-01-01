@@ -6,7 +6,7 @@ import AustrianLawLean.FLAG.Dienstgeberbeitrag
 Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Wirtschaftskammergesetz 1998 (WKG 1998, BGBl. I Nr. 103/1998), § 122 (`NOR40193339`);
 die Paragraphenfassungen zum 1. Jänner 2027 und zum 1. Jänner 2028 lauten im RIS gleich (verglichen mit `ris.py ... --datum`). Die frühere Fassung
 (Stand 31. Dezember 2018, `NOR40152463`) hatte die Umlage der Landeskammern in Abs 7 und die der Bundeskammer in Abs 8; heute stehen sie in Abs 8 und 9.
-Dazu § 41 FLAG 1967 (`NOR40279689`, siehe `FLAG.Dienstgeberbeitrag`), der Beitragsgrundlage der Umlage 2.
+Dazu § 41 FLAG 1967 (seit 1. Jänner 2027 `NOR40283073`, bis 2026 `NOR40279689`, siehe `FLAG.Dienstgeberbeitrag`), der Beitragsgrundlage der Umlage 2.
 Die **Hebesätze und Schwellenwerte, die das Erweiterte Präsidium der Bundeskammer beschließt, stehen nicht im RIS** (Beschlüsse der Kammer, kein
 Rechtsvorschriften-Dokument im RIS); das Modell hat dafür Parameter und prüft sie nur gegen die gesetzlichen Höchstgrenzen. **Keine Vollständigkeitsbehauptung.**
 
@@ -44,7 +44,7 @@ Zitate:
   der Landeskammer festzusetzen; er darf 0,29 vH der Beitragsgrundlage nicht übersteigen.“
 * **§ 122 Abs 9 WKG (Umlage 2 der Bundeskammer):** „Die Bundeskammer kann zur Bedeckung ihrer Aufwendungen eine Umlage nach Abs. 7 festlegen. Abs. 8 ist mit der
   Maßgabe anzuwenden, dass die Umlage 0,15 vH der dort angeführten Beitragsgrundlage nicht übersteigen darf.“ (Der Verweis „Abs. 7“ steht so im Wortlaut; gemeint ist die Umlage nach Abs 8, siehe Spannungen.)
-* **§ 41 Abs 4 letzter Satz FLAG:** „Übersteigt die Beitragsgrundlage in einem Kalendermonat nicht den Betrag von 1 460 €, so verringert sie sich um 1 095 €.“
+* **§ 41 Abs 4 letzter Satz FLAG, Vorfassung bis 31. Dezember 2026:** „Übersteigt die Beitragsgrundlage in einem Kalendermonat nicht den Betrag von 1 460 €, so verringert sie sich um 1 095 €.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -80,11 +80,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Mitglied 95,6 Prozent des flachen Betrags (`staffel_beispiel`, erfundene Schwellen). Die Schwellen messen die Bemessungsgrundlage (die Vorsteuern), nicht den Umsatz; die Erhebungsgrenze von 150 000 Euro misst den Umsatz.
 * **Erhebungsgrenze 150 000 Euro Umsatz (`unter_grenze_nichts`, `ueber_grenze_voll`):** Bis 150 000 Euro Jahresumsatz wird die Umlage 1 nicht erhoben, bei einem Cent mehr voll
   (Sprung, kein Einschleifen).
-* **Die Umlage 2 folgt dem Dienstgeberbeitrag (`ku2_grundlage_wie_db`):** Gleiche Grundlage samt Freigrenze (bis 1 460 Euro im Monat verringert um 1 095 Euro) und bis Ende 2027
+* **Die Umlage 2 folgt dem Dienstgeberbeitrag (`ku2_grundlage_wie_db`):** Gleiche Grundlage, bis 2026 samt Freigrenze (bis 1 460 Euro im Monat verringert um 1 095 Euro), bis Ende 2027
   samt der Ausnahme für Personen ab dem 60. Lebensjahr; mit dem Außerkrafttreten von § 41 Abs 4 lit f FLAG am 1. Jänner 2028 fällt die Ausnahme auch für die Umlage 2 weg
   (`ku2_ab_2028_ohne_alterausnahme`).
 * **Höchstgrenzen der Umlage 2 (`ku2_hoechst_land`, `ku2_hoechst_bund`, Definitionssätze, ausgewiesen):** höchstens 0,29 vH (Landeskammer) und 0,15 vH (Bundeskammer) der Beitragsgrundlage; beide zusammen höchstens 0,44 vH,
-  neben dem Dienstgeberbeitrag von 3,7 vH (2026).
+  neben dem Dienstgeberbeitrag von 3,7 vH (2026) und 3,615 vH (2027).
 
 **Annahmen:** (1) Beträge in Cent; Hundertsätze in Hunderttausendsteln (0,13 vH sind 130, 0,19 vH sind 190, 0,29 vH sind 290). (2) Die Beträge werden auf Cent abgerundet; der Normtext regelt die
 Rundung nicht. (3) Lesart: „der um 5 vH verminderte Teil des Hundertsatzes“ ist das 0,95fache des Hundertsatzes (relative Minderung), „um 12 vH vermindert“ das 0,88fache; eine Minderung um
@@ -200,10 +200,10 @@ def teilung (auf : Nat) (sz : Saetze) : Nat × Nat :=
 
 /-! ## Umlage 2: Zuschlag zum Dienstgeberbeitrag -/
 
-/-- Bemessungsgrundlage der Umlage 2 für einen Lohnmonat (§ 122 Abs 8, § 41 FLAG): die Beitragsgrundlage des Dienstgeberbeitrags, einschließlich der Freigrenze und
+/-- Bemessungsgrundlage der Umlage 2 für einen Lohnmonat (§ 122 Abs 8, § 41 FLAG): die Beitragsgrundlage des Dienstgeberbeitrags, einschließlich der Freigrenze (bis 2026) und
     (bis 2027) der Ausnahme für Personen ab dem 60. Lebensjahr. -/
 def ku2Grundlage (jahr lohn : Nat) (alterBefreit : Bool) : Nat :=
-  if alterBefreit && decide (jahr < 2028) then 0 else FLAG.Dienstgeberbeitrag.grundlage lohn
+  if alterBefreit && decide (jahr < 2028) then 0 else FLAG.Dienstgeberbeitrag.grundlage jahr lohn
 
 /-- Die Umlage 2 in Cent für einen Lohnmonat mit dem Satz `satz` (Hunderttausendstel), abgerundet. -/
 def ku2 (jahr lohn : Nat) (alterBefreit : Bool) (satz : Nat) : Nat :=
@@ -339,7 +339,7 @@ theorem teilung_summe (auf : Nat) (sz : Saetze) : (teilung auf sz).1 + (teilung 
     Beitragsgrundlage mal dem Beitragssatz; die Beitragsgrundlage ist die der Umlage 2. -/
 theorem ku2_grundlage_wie_db (jahr lohn : Nat) (b : Bool) (f : Option Bool) (s : Nat)
     (hs : FLAG.Dienstgeberbeitrag.satz jahr f = some s) :
-    FLAG.Dienstgeberbeitrag.beitrag jahr lohn b f = some (ku2Grundlage jahr lohn b * s / 1000) := by
+    FLAG.Dienstgeberbeitrag.beitrag jahr lohn b f = some (ku2Grundlage jahr lohn b * s / 100000) := by
   unfold FLAG.Dienstgeberbeitrag.beitrag ku2Grundlage
   by_cases h : (b && decide (jahr < 2028)) = true <;> simp [h, hs]
 
@@ -349,7 +349,7 @@ theorem ku2_bis_2027_alter (jahr lohn : Nat) (h : jahr < 2028) : ku2Grundlage ja
 
 /-- Ab 2028 ist die Ausnahme für Personen ab dem 60. Lebensjahr aufgehoben: Die Umlage 2 fällt auch für sie an (Grundlage wie für jeden anderen; Definitionssatz, ausgewiesen: entfaltet `ku2Grundlage`, der Gehalt liegt in FLAG § 41 und § 55 Abs 72 Z 2 FLAG). -/
 theorem ku2_ab_2028_ohne_alterausnahme (jahr lohn : Nat) (b : Bool) (h : 2028 ≤ jahr) :
-    ku2Grundlage jahr lohn b = FLAG.Dienstgeberbeitrag.grundlage lohn := by
+    ku2Grundlage jahr lohn b = FLAG.Dienstgeberbeitrag.grundlage jahr lohn := by
   have : ¬ jahr < 2028 := by omega
   simp [ku2Grundlage, this]
 
@@ -367,19 +367,22 @@ theorem ku2_hoechst_bund (jahr lohn : Nat) (b : Bool) {satz : Nat} (h : ku2BundG
   have h' : satz ≤ hoechstKu2Bund := by simpa [ku2BundGueltig] using h
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h')
 
-/-- Die Grundlage wächst mit dem Lohn (die Freigrenze von 1 460 Euro springt nach oben, nie nach unten). -/
+/-- Die Grundlage wächst mit dem Lohn (die Freigrenze von 1 460 Euro bis 2026 springt nach oben, nie nach unten). -/
 theorem ku2_grundlage_monoton (jahr : Nat) (b : Bool) {a c : Nat} (h : a ≤ c) :
     ku2Grundlage jahr a b ≤ ku2Grundlage jahr c b := by
   unfold ku2Grundlage FLAG.Dienstgeberbeitrag.grundlage
   split
   · exact Nat.zero_le _
-  · split <;> split <;> omega
+  · split
+    · split <;> split <;> omega
+    · exact h
 
 /-- Beispiel (Höchstsätze angenommen): bei 4 000 Euro Monatslohn 2026 sind 0,29 vH 11,60 Euro und 0,15 vH 6,00 Euro; bei 1 400 Euro Lohn wirkt die Freigrenze
-    (Grundlage 305 Euro), bei 1 500 Euro nicht; wer 2027 über 60 ist, zahlt nichts, 2028 aber doch. -/
+    (Grundlage 305 Euro), bei 1 500 Euro nicht, 2027 ist sie weg; wer 2027 über 60 ist, zahlt nichts, 2028 aber doch. -/
 theorem ku2_beispiele :
     ku2 2026 400000 false hoechstKu2Land = 1160 ∧ ku2 2026 400000 false hoechstKu2Bund = 600 ∧
     ku2Grundlage 2026 140000 false = 30500 ∧ ku2Grundlage 2026 150000 false = 150000 ∧
+    ku2Grundlage 2027 140000 false = 140000 ∧
     ku2 2027 400000 true hoechstKu2Land = 0 ∧ ku2 2028 400000 true hoechstKu2Land = 1160 := by
   decide
 

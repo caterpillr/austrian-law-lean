@@ -63,10 +63,10 @@
       "gesetzesnummer": "10001702",
       "art": "§",
       "nummer": "189",
-      "dokumentnummer": "NOR40275554",
-      "hash": "sha256:fdb36d1a358e20ae593c45c00586023b730759032e2cd21a3550038d80ba722f",
+      "dokumentnummer": "NOR40283046",
+      "hash": "sha256:bea921cf3a770f3c1f435a051461a38293b0351997f9fd653d2ca5fcab3f7dbc",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Betraege/UGB.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
@@ -74,10 +74,8 @@
         "AustrianLawLean/UGB/Rechnungslegung.lean"
       ],
       "historisch": [
-        "NOR40114059"
-      ],
-      "bekannt": [
-        "NOR40283046"
+        "NOR40114059",
+        "NOR40275554"
       ]
     },
     {
@@ -1981,15 +1979,15 @@
       "gesetzesnummer": "10001702",
       "art": "§",
       "nummer": "198",
-      "dokumentnummer": "NOR40258759",
-      "hash": "sha256:951caa5dba9d7650c9ca52f288f605e714dd6f85259d64af3f931bed74338244",
+      "dokumentnummer": "NOR40275557",
+      "hash": "sha256:50273a0afdb9de22d52684267b0be3a9bd631f928eb641c32f212786331595ad",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
       ],
-      "bekannt": [
-        "NOR40275557"
+      "historisch": [
+        "NOR40258759"
       ]
     },
     {
@@ -2131,15 +2129,15 @@
       "gesetzesnummer": "10001702",
       "art": "§",
       "nummer": "211",
-      "dokumentnummer": "NOR40214163",
-      "hash": "sha256:9404666dc7781b6ad68b023b6ac284bba6a4c13a01ed75508406e9ceef1a1503",
+      "dokumentnummer": "NOR40275558",
+      "hash": "sha256:73e70ed7986f4084d8f5b978e09d9d5927025b6c99b680047742fd4f1aa51035",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UGB/PassivpostenWertansaetze.lean"
       ],
-      "bekannt": [
-        "NOR40275558"
+      "historisch": [
+        "NOR40214163"
       ]
     },
     {

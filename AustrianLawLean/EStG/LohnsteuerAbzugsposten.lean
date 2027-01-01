@@ -4,9 +4,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Abzüge vom Arbeitslohn vor dem Lohnsteuertarif und Nettolohnvereinbarung (§§ 62 und 62a EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 62 (`NOR40274893`), § 62a (`NOR40190138`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 62 (`NOR40280836`; Vorfassung `NOR40274893`), § 62a (`NOR40190138`).
 
-Ab 1. Jänner 2027 gilt § 62 in der Fassung `NOR40280836` (RIS, abgerufen am 15. Dezember 2026 mit Stichtag 1. Jänner 2027): Der
+Seit 1. Jänner 2027 gilt § 62 in der Fassung `NOR40280836` (RIS, abgerufen am 15. Dezember 2026 mit Stichtag 1. Jänner 2027): Der
 Text bis Z 11 ist gleich, dazu kommt als Z 12 „ein gemäß § 105a zustehender Aktivitätsfreibetrag, wenn der Steuerpflichtige erklärt, dass die
 Voraussetzungen vorliegen und entsprechende Nachweise vorlegt“; Z 12 steht in `Aktivitaetsfreibetrag.lohnabzugCent`, die Rechenkette der Z 1 bis 11 bleibt gleich.
 

@@ -123,15 +123,15 @@
       "art": "§",
       "nummer": "50",
       "dokumentnummer": "LST40015417",
-      "bekannt": [
-        "LST40000955"
-      ],
       "hash": "sha256:0a63ebeac17b35cb7b0b608a87fa0d2a346a32116bdc4baf13a5a4950bd5ae01",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/StmkStrG/Enteignung.lean",
         "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ],
+      "historisch": [
+        "LST40000955"
       ]
     },
     {

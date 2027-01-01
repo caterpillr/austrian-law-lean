@@ -61,6 +61,7 @@ Zum Rechtsverhältnis siehe OGH 4 Ob 93/19h in der Lesart oben.
 * @nicht-modelliert p11/abs1/satz6: Pflicht zur nachvollziehbaren Dokumentation, ohne genannte Rechtsfolge.
 
 * @nicht-modelliert p11/abs5: Anwendung des Abs 1 auch auf Studiengänge nach § 2 Abs 2a, ohne eigene Regel.
+* @nicht-modelliert p11/abs1a: sinngemäße Anwendung von § 71b Abs 7 Z 5 UG, Verweis auf ein anderes Gesetz; nach § 27 Abs 26 erst ab dem Wintersemester 2027/28.
 * @nicht-modelliert p13a/t1: Allgemeine Pflicht zur ordnungsgemäßen Durchführung, ohne Maß.
 * @nicht-modelliert p13a/z2: Maßnahmen zur eigenständigen Leistung „vorzusehen“, ohne genannte Rechtsfolge.
 

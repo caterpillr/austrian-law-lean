@@ -821,7 +821,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Aufnahmeverfahren.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "UG",
@@ -834,7 +835,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Aufnahmeverfahren.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "UG",
@@ -847,7 +849,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Aufnahmeverfahren.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "UG",
@@ -873,7 +876,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Numerusclausus.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "UG",

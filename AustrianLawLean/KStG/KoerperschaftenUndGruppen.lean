@@ -49,6 +49,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 @nicht-modelliert 20012474/p84/abs3: Betrifft die Erhebung der SES nach §§ 12 und 13, nicht die Umsatzprobe.
 @nicht-modelliert 20012474/p84/abs4: Betrifft später geänderte Bestimmungen (§§ 2, 36 …), nicht die Umsatzprobe.
 @nicht-modelliert 20012474/p84/abs5: Betrifft später geänderte Bestimmungen (§§ 1 Abs 1, 73 …), nicht die Umsatzprobe.
+@nicht-modelliert 20012474/p84/abs6-12: Anwendungsbeginn der Änderungen durch BGBl. I Nr. 129/2026, betrifft nicht die Umsatzprobe.
 
 ## Befunde
 

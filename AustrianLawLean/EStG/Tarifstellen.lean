@@ -6,7 +6,7 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Tarif, Absetzbeträge und Inflationsanpassung: Stellen von § 33 und § 33a EStG 1988
 
-Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40282717`), § 33a (`NOR40247560`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40282789`), § 33a (`NOR40247560`).
 Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 33 `NOR40279893`.
 
 § 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7 und 8) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
@@ -163,11 +163,10 @@ Keine neuen belegten Spannungen. Die Spannung zum Kindermehrbetrag (Wortlaut geg
 * @nicht-modelliert p33/abs1a/satz2: Aufzählung weiterer inflationsangepasster Beträge in anderen Paragraphen (§ 1 Abs 4, § 34 Abs 4, § 35 Abs 1, § 42, § 99 Abs 2 Z 2, § 102 Abs 3, § 67 Abs 1, § 41 Abs 4, § 77 Abs 4): jeder Betrag gehört zu seinem Paragraphen; die in diesem Teil des Gesetzes stehenden finden sich in `EStG.Belastung`, `EStG.Veranlagung` und `EStG.Sonderzahlungen`, die übrigen sind nicht modelliert.
 * @nicht-modelliert p33/abs3/z1/satz3: Verweis auf § 26 des Familienlastenausgleichsgesetzes 1967 (Rückforderung zu Unrecht bezogener Kinderabsetzbeträge): Rückforderungsverfahren, keine Rechenregel hier.
 * @nicht-modelliert p33/abs3/z2/satz4: Pflicht des Bundesministers für Finanzen, den Betrag bis 15. November jeden Jahres zu ermitteln und mit Verordnung kundzumachen: Organisationsvorschrift; der Betrag selbst ist ein Parameter von `kinderabsetzbetragJahrCent`.
-* @nicht-modelliert p33/abs3a/z3/litd: Verfahrensfolge nach der Rechtskraft (rückwirkendes Ereignis nach § 295a der Bundesabgabenordnung): Verfahrensrecht, nicht in diesem Modul.
-* @nicht-modelliert p33/abs3a/z3/lite: Zurückziehen des Antrags bis fünf Jahre nach Rechtskraft und rückwirkendes Ereignis nach § 295a BAO: Verfahrensrecht.
-* @nicht-modelliert p33/abs3a/z4/satz3: Anmerkung: Aufhebung der Z 5 durch Art. 2 Z 4, BGBl. I Nr. 135/2022; keine Regel.
-* @nicht-modelliert p33/abs3a/z6: Angabe der Sozialversicherungsnummer oder der Kennnummer der Europäischen Krankenversicherungskarte jedes Kindes in der Steuererklärung: Formvorschrift.
-* @nicht-modelliert p33/abs3a/z7: Pflicht des Bundesministers für Finanzen, die technischen Voraussetzungen im Rahmen der Veranlagung bereitzustellen: Organisationsvorschrift.
+* @nicht-modelliert p33/abs3a/z5: Verfahrensfolge nach der Rechtskraft (rückwirkendes Ereignis nach § 295a der Bundesabgabenordnung): Verfahrensrecht, nicht in diesem Modul.
+* @nicht-modelliert p33/abs3a/z6: Zurückziehen des Antrags bis fünf Jahre nach Rechtskraft und rückwirkendes Ereignis nach § 295a BAO: Verfahrensrecht.
+* @nicht-modelliert p33/abs3a/z8: Angabe der Sozialversicherungsnummer oder der Kennnummer der Europäischen Krankenversicherungskarte jedes Kindes in der Steuererklärung: Formvorschrift.
+* @nicht-modelliert p33/abs3a/z9: Pflicht des Bundesministers für Finanzen, die technischen Voraussetzungen im Rahmen der Veranlagung bereitzustellen: Organisationsvorschrift.
 * @nicht-modelliert p33/abs4/z1/s1/satz2: Der Begriff „Alleinverdienende“ ist nur teilweise modelliert: `Absetzbetraege.avabAnspruch` prüft Kind, Dauer der Partnerschaft und Partnereinkünfte, nicht aber die unbeschränkte Steuerpflicht des Partners und dessen dauerndes Getrenntleben (beides keine Eingaben).
 * @nicht-modelliert p33/abs4/z1/s1/satz3: Ausnahme für Steuerpflichtige im Sinn des § 1 Abs 4 (unbeschränkte Steuerpflicht des Partners nicht erforderlich): im Modell ist die unbeschränkte Steuerpflicht des Partners keine Eingabe, die Ausnahme hat daher keinen Anwendungsfall.
 * @nicht-modelliert p33/abs4/z1/s1/satz5: Zusammenrechnung der steuerfreien Einkünfte des Partners (§ 3 Abs 1 Z 4 lit a, Z 10, 11, 32, zwischenstaatliche Vereinbarungen): Die Eingabe `partnerEinkuenfteEuro` ist bereits der nach Satz 5 und 6 gebildete Betrag.
@@ -288,7 +287,7 @@ theorem kab_valorisiert_dezimalstelle (v z n : Nat) :
     18. Lebensjahr vollendet, 166,68 Euro monatlich, danach 58,34 Euro; die Aufteilung auf zwei
     Berechtigte (jeweils die Hälfte oder alles bei einem, 2026) und die Kürzung bei Überantragung
     stehen in `Absetzbetraege`. Hier: die Beträge in Cent und die zulässigen Aufteilungen.
-    @key p33/abs3a/satz1, p33/abs3a/z1, p33/abs3a/z3/satz1, p33/abs3a/z3/lita, p33/abs3a/z3/litb/satz1, p33/abs3a/z3/litb/strich1, p33/abs3a/z3/litb/strich2, p33/abs3a/z3/litb/s1, p33/abs3a/z3/litc/satz1, p33/abs3a/z3/litc/satz2 -/
+    @key p33/abs3a/satz1, p33/abs3a/z1/satz1, p33/abs3a/z1/lita, p33/abs3a/z1/litb, p33/abs3a/z3/satz1, p33/abs3a/z3/s1, p33/abs3a/z4/satz1, p33/abs3a/z4/satz2 -/
 theorem abs3a_betraege_und_aufteilung :
     fbpMonatCent false = 16668 ∧ fbpMonatCent true = 5834 ∧ fbpJahrCent false = 200016 ∧
     aufteilungZulaessig2026 false .ganz .null = true ∧ aufteilungZulaessig2026 false .halb .halb = true ∧
@@ -298,13 +297,13 @@ theorem abs3a_betraege_und_aufteilung :
     fbpUnterhaltsverpflichteterViertelCent 0 false .ganz = 0 := by
   decide
 
-/-- Abs 3a Z 4 Satz 1 und 2: (Ehe-)Partner ist, wer mit dem Familienbeihilfenberechtigten verheiratet ist,
+/-- Abs 3a Z 7 (bis 2026 Z 4) Satz 1 und 2: (Ehe-)Partner ist, wer mit dem Familienbeihilfenberechtigten verheiratet ist,
     eine eingetragene Partnerschaft begründet hat oder für mehr als sechs Monate im Kalenderjahr in
     einer Lebensgemeinschaft lebt. Die Frist von sechs Monaten gilt nicht, wenn dem nicht die
     Familienbeihilfe beziehenden Partner in den restlichen Monaten, in denen die
     Lebensgemeinschaft nicht besteht, der Unterhaltsabsetzbetrag für das Kind zusteht (Lesart: es muss
     dann überhaupt eine Lebensgemeinschaft in mindestens einem Monat bestanden haben).
-    @key p33/abs3a/z4/satz1, p33/abs3a/z4/satz2 -/
+    @key p33/abs3a/z7/satz1, p33/abs3a/z7/satz2 -/
 def istPartnerFuerFbp (verheiratetOderEingetragen : Bool) (monateLebensgemeinschaft : Nat)
     (unterhaltsabsetzbetragInRestmonaten : Bool) : Bool :=
   verheiratetOderEingetragen || 6 < monateLebensgemeinschaft ||

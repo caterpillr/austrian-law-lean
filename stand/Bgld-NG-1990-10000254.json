@@ -67,17 +67,17 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "LBG12006146",
-      "hash": "sha256:66c6240a653765a0758a77552c93d580ae53aa238fd8ae5109cdd97f432ac520",
+      "dokumentnummer": "LBG40029906",
+      "hash": "sha256:13f2edc67ac40de78a5da93197f032c3238da4b970ff25bf7bcdfd595c6e5abb",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-25",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldNG/Draussen.lean"
       ],
-      "bekannt": [
-        "LBG40029906"
-      ],
-      "notiz": "LBG40029906: Fassung ab 1.1.2027 (zusätzlich angezeigte, nicht untersagte Wohnmobilstell- und Mikrocampingplätze)."
+      "notiz": "Seit 1. 1. 2027 gilt LBG40029906 (vorher LBG12006146). Notiz davor: LBG40029906: Fassung ab 1.1.2027 (zusätzlich angezeigte, nicht untersagte Wohnmobilstell- und Mikrocampingplätze).",
+      "historisch": [
+        "LBG12006146"
+      ]
     },
     {
       "kurz": "Bgld. NG 1990",

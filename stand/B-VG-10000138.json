@@ -560,16 +560,19 @@
       "gesetzesnummer": "10000138",
       "art": "Art",
       "nummer": "151",
-      "dokumentnummer": "NOR40277967",
-      "hash": "sha256:b87728cca5442f4832de39c0fa2bcf9992427e3d959418d2a13dacb7126a656b",
+      "dokumentnummer": "NOR40283229",
+      "hash": "sha256:b978af5d55a6f770e0187284881f6678bec0878610afeff0ba38d4e0fd1fd85b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BKJHG/Mitteilung.lean",
         "AustrianLawLean/LAG/Arbeitszeit.lean",
         "AustrianLawLean/LAG/Ruhezeit.lean"
       ],
-      "notiz": "Art 151 Abs 63 Z 4 (BGBl. I Nr. 14/2019): Landesgesetze in Angelegenheiten des bisherigen Art 12 werden Bundesgesetze für das Land; Issue #180"
+      "notiz": "Art 151 Abs 63 Z 4 (BGBl. I Nr. 14/2019): Landesgesetze in Angelegenheiten des bisherigen Art 12 werden Bundesgesetze für das Land; Issue #180",
+      "historisch": [
+        "NOR40277967"
+      ]
     },
     {
       "kurz": "B-VG",
@@ -1935,13 +1938,13 @@
       "gesetzesnummer": "10000138",
       "art": "Art.",
       "nummer": "121",
-      "dokumentnummer": "NOR40260256",
-      "hash": "sha256:42ebbddb9571281a0793c9f2be22c6ba05366e214f97fc3b703720de70a03d59",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "dokumentnummer": "NOR40283228",
       "dateien": [
         "AustrianLawLean/BVG/Rechnungshof.lean",
         "AustrianLawLean/Gruppen/Rechnungsabschluesse.lean"
+      ],
+      "historisch": [
+        "NOR40260256"
       ]
     },
     {

@@ -11,16 +11,16 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "LBG40019958",
-      "hash": "sha256:d24e078e7dcf31d24f3cfa8d87dc55cd6196cf47f1119b49a9a9a48aae2acd9d",
+      "dokumentnummer": "LBG40029880",
+      "hash": "sha256:f29fad284c279a5e123ceb4ab0d2a6d8927808a5a29fbf216cf6eb4a85ae1002",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
-      "bekannt": [
-        "LBG40029880"
-      ],
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Anzeige.lean",
         "AustrianLawLean/BgldCampG/Begriff.lean"
+      ],
+      "historisch": [
+        "LBG40019958"
       ]
     },
     {
@@ -29,15 +29,13 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "8",
-      "dokumentnummer": "LBG40015415",
-      "hash": "sha256:0cbe8b16360a98ca861b4ae264b1de63d9efc450a9319c8ca92c2dbac38ec159",
+      "dokumentnummer": "LBG40029887",
+      "hash": "sha256:e16d5d4b07239f432a0a9c6b247d3593b4a24883000e0c8533476ef7a7e555f9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
-      "bekannt": [
-        "LBG40029887"
-      ],
+      "hash_stand": "2027-01-01",
       "historisch": [
-        "LBG40003958"
+        "LBG40003958",
+        "LBG40015415"
       ],
       "dateien": [
         "AustrianLawLean/BgldCampG/Bewilligung.lean",
@@ -50,16 +48,16 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "20",
-      "dokumentnummer": "LBG40019960",
-      "hash": "sha256:15746edf84d7553ec6c2a5187dcd11a8325aee5f86128c1ba4481bebb5427988",
+      "dokumentnummer": "LBG40029898",
+      "hash": "sha256:31eb7734be8be7ba70637038564e36c11001a2d4c88f97612d09de28d75b0a86",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
-      "bekannt": [
-        "LBG40029898"
-      ],
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Anzeige.lean",
         "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LBG40019960"
       ]
     },
     {
@@ -98,15 +96,13 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "29",
-      "dokumentnummer": "LBG40019966",
-      "hash": "sha256:affe06bd35f797bea5825da35a757abba0c0c629c4e3c75c5b36f4c719050664",
+      "dokumentnummer": "LBG40029901",
+      "hash": "sha256:3bef4062e739f47e787f83ff71a52842758d77864aad5df698c9bd51de150c01",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
-      "bekannt": [
-        "LBG40029901"
-      ],
+      "hash_stand": "2027-01-01",
       "historisch": [
-        "LBG40009481"
+        "LBG40009481",
+        "LBG40019966"
       ],
       "dateien": [
         "AustrianLawLean/BgldCampG/Bewilligung.lean",
@@ -119,16 +115,16 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "31",
-      "dokumentnummer": "LBG40019967",
-      "hash": "sha256:fd2ffa40a1912e4f5d38a0912cebe7988a7ca51d8082be5d6e1983108083b913",
+      "dokumentnummer": "LBG40029903",
+      "hash": "sha256:6aee6fb50a1972a1c7a076a36753c998bb4f1c3112d02b5559a0db95e622bc90",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
-      "bekannt": [
-        "LBG40029903"
-      ],
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Anzeige.lean",
         "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LBG40019967"
       ]
     },
     {
@@ -136,17 +132,17 @@
       "gesetzesnummer": "10000156",
       "art": "§",
       "nummer": "18",
-      "dokumentnummer": "LBG40009480",
-      "hash": "sha256:e043470e895f2d090ef36a743571dac52f02af091060d579e3d87575921e2773",
+      "dokumentnummer": "LBG40029897",
+      "hash": "sha256:a710ad05c581e428a7f91df77555e270412ff86f8e934c47b96f211dc00c6c37",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Betrieb.lean",
         "AustrianLawLean/BgldNG/Draussen.lean"
       ],
       "land": "Burgenland",
-      "bekannt": [
-        "LBG40029897"
+      "historisch": [
+        "LBG40009480"
       ]
     },
     {
@@ -155,16 +151,16 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "LBG40003952",
-      "hash": "sha256:71efce10cce53c4ab89e22a8689ad1f6370bb6d0ca52961f72af0c4b0bf75f7c",
+      "dokumentnummer": "LBG40029881",
+      "hash": "sha256:a114c5f665a9cc00a4d604750ab9a7b3ca97c4b289ae7f50f205ee4bd992dcaf",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean",
         "AustrianLawLean/BgldCampG/Anzeige.lean"
       ],
-      "bekannt": [
-        "LBG40029881"
+      "historisch": [
+        "LBG40003952"
       ]
     },
     {
@@ -174,6 +170,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LBG40029882",
+      "hash": "sha256:d2569fc6b899378ad75a4f5986ad029d8044c1519af3a66295c5bdf2859287ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Anzeige.lean",
         "AustrianLawLean/BgldCampG/Strafen.lean"
@@ -187,6 +186,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LBG40029883",
+      "hash": "sha256:545e737ac8d697a30acc7b9fb793b7dc2b93e5da6f6fc64daf7fba8f12b30966",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Anzeige.lean",
         "AustrianLawLean/BgldCampG/Strafen.lean"
@@ -199,15 +201,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "LBG40003956",
-      "hash": "sha256:8a8332e60a679344bbb25158c33993fd6edecfaef0cd05f95d18ec9c42d4aace",
+      "dokumentnummer": "LBG40029885",
+      "hash": "sha256:0bba84fced975217b5606a76303d13d753a3aa16edae55cd8f12d4d25d806895",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029885"
+      "historisch": [
+        "LBG40003956"
       ]
     },
     {
@@ -216,15 +218,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "LBG40015414",
-      "hash": "sha256:24a7e8114a0fed4b699dd4dbbf3ffa2cf7d3c6bb42c024950cf233f456b3db43",
+      "dokumentnummer": "LBG40029886",
+      "hash": "sha256:4fb4c58cdbb6481d3b8bbdd9c34e4717c911acd789f234529100a3ca2428761c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029886"
+      "historisch": [
+        "LBG40015414"
       ]
     },
     {
@@ -233,15 +235,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "LBG40015416",
-      "hash": "sha256:bcc18f734a855a3b2fe3dd630f3a5250fa17646c68b342b85da3c1382e935003",
+      "dokumentnummer": "LBG40029888",
+      "hash": "sha256:98bcacc412abbe89400bbe3ae331e4f3024879cd5de5d62b048eed985ad816a6",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029888"
+      "historisch": [
+        "LBG40015416"
       ]
     },
     {
@@ -250,15 +252,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "10",
-      "dokumentnummer": "LBG40015417",
-      "hash": "sha256:48d543c6e86f6a00f4b2944ff9cf7635dcb2b7b862af4494cbac790cca977c8d",
+      "dokumentnummer": "LBG40029889",
+      "hash": "sha256:5de6d6518ecf158c61c2bab6090f8882769a2745598d4e46a738000288bb350e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029889"
+      "historisch": [
+        "LBG40015417"
       ]
     },
     {
@@ -267,15 +269,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "11",
-      "dokumentnummer": "LBG40019959",
-      "hash": "sha256:706c6edc82304902a101d5c144c6a28a47f6328ff0a2279dd98d214751e60e02",
+      "dokumentnummer": "LBG40029890",
+      "hash": "sha256:2eacc459b89034302756f2d7ee6beb3ec4410ed16b82226c08304694f33ff84f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029890"
+      "historisch": [
+        "LBG40019959"
       ]
     },
     {
@@ -284,15 +286,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "LBG40003962",
-      "hash": "sha256:801c7cbd57fbcb97624d871e8fd26df30625054e590b7ae4cf9877209fc30062",
+      "dokumentnummer": "LBG40029891",
+      "hash": "sha256:65a128a52fa2f7479ee2d446ab45b41fa657e5ff84685107d2057121002277fb",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029891"
+      "historisch": [
+        "LBG40003962"
       ]
     },
     {
@@ -301,15 +303,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "13",
-      "dokumentnummer": "LBG40003963",
-      "hash": "sha256:0df0e05edfdb304041498d78488fad51dc4cf75f4bc7f3f8130a848d7e703d8c",
+      "dokumentnummer": "LBG40029892",
+      "hash": "sha256:5a036438db104f4d45c4fea87d71b3cdd54fee1d47bc6dbc2b83e4decfe7bbb5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Betrieb.lean"
       ],
-      "bekannt": [
-        "LBG40029892"
+      "historisch": [
+        "LBG40003963"
       ]
     },
     {
@@ -318,15 +320,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "14",
-      "dokumentnummer": "LBG12002696",
-      "hash": "sha256:dad4ffc32baed3b577ef7b9834498aecc3790c3c0be2b98193f2ca5b21915e6c",
+      "dokumentnummer": "LBG40029893",
+      "hash": "sha256:cbc379efd34e264abad132399fcaca07386e99c5b009b381ff059789984f632e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Betrieb.lean"
       ],
-      "bekannt": [
-        "LBG40029893"
+      "historisch": [
+        "LBG12002696"
       ]
     },
     {
@@ -335,15 +337,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "16",
-      "dokumentnummer": "LBG40003965",
-      "hash": "sha256:a4ce8a4331c55312ec8153b22b7fe9525a84073111104e212b4d2c8b85119455",
+      "dokumentnummer": "LBG40029895",
+      "hash": "sha256:9f1c2bffb2f909c5725563d818357ae297718f9d236843bd98b5fca7cca1460e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029895"
+      "historisch": [
+        "LBG40003965"
       ]
     },
     {
@@ -352,15 +354,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "17",
-      "dokumentnummer": "LBG12002699",
-      "hash": "sha256:b701c4fae68b8885d9a406bf16ea0e5c19facf207a40986a35d0c5f64a291954",
+      "dokumentnummer": "LBG40029896",
+      "hash": "sha256:2d2a7daf4f0c250aab095276c318593bd0ca39af6808697b964733d4c2874831",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Verfahren.lean"
       ],
-      "bekannt": [
-        "LBG40029896"
+      "historisch": [
+        "LBG12002699"
       ]
     },
     {
@@ -369,15 +371,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "LBG40019961",
-      "hash": "sha256:c7d98b27ec909c929510898ed6c3b5fbe2c8db8ed4fab68ff0ba1737d32a6347",
+      "dokumentnummer": "LBG40029899",
+      "hash": "sha256:ab24c31f2dba1c8bebe86acf78c86ccbb9ffa462bc214de07867eb53188dd389",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Mobilheimplatz.lean"
       ],
-      "bekannt": [
-        "LBG40029899"
+      "historisch": [
+        "LBG40019961"
       ]
     },
     {
@@ -400,15 +402,15 @@
       "land": "Burgenland",
       "art": "§",
       "nummer": "26",
-      "dokumentnummer": "LBG40003973",
-      "hash": "sha256:97a1608b8cf688c0146d514a8885f0ac2a5043238c0d93097c6ba79329b15360",
+      "dokumentnummer": "LBG40029900",
+      "hash": "sha256:0c2df26fa6d19bdac079f5e79f69320e83db70fda0d64b0a61d6d61251c860cb",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldCampG/Mobilheimplatz.lean"
       ],
-      "bekannt": [
-        "LBG40029900"
+      "historisch": [
+        "LBG40003973"
       ]
     },
     {

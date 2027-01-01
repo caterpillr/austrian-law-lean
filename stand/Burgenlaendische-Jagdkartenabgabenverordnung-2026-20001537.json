@@ -19,7 +19,8 @@
       ],
       "land": "Burgenland",
       "befristet": "2026-12-31",
-      "notiz": "Jagdkartenabgabenverordnung 2026, LGBl. Nr. 84/2025; Folge: Verordnung 2027 (Gesetzesnummer 20001601, LBG40029786, LGBl. Nr. 78/2026, Jagdkarte 79,90 Euro); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027)."
+      "notiz": "Jagdkartenabgabenverordnung 2026, LGBl. Nr. 84/2025; Folge: Verordnung 2027 (Gesetzesnummer 20001601, LBG40029786, LGBl. Nr. 78/2026, Jagdkarte 79,90 Euro); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027).",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Burgenländische Jagdkartenabgabenverordnung 2026",
@@ -35,7 +36,8 @@
       ],
       "land": "Burgenland",
       "befristet": "2026-12-31",
-      "notiz": "Jagdkartenabgabenverordnung 2026 (Jagdjahr 2026); Folge: Verordnung 2027 (Gesetzesnummer 20001601, LBG40029787); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027)."
+      "notiz": "Jagdkartenabgabenverordnung 2026 (Jagdjahr 2026); Folge: Verordnung 2027 (Gesetzesnummer 20001601, LBG40029787); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027).",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

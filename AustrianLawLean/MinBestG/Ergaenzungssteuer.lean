@@ -1,10 +1,11 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # Mindeststeuer: Anwendungsbereich, Effektivsteuersatz, Ergänzungssteuerbetrag und Substanzfreibetrag (MinBestG)
 
 Fassung: RIS, geltende Fassung vom 8. Dezember 2026 (Stichtag des Pakets 7. Dezember 2026), CC BY 4.0.
 Mindestbesteuerungsgesetz (MinBestG, Gesetzesnummer 20012474; nicht das Mineralölsteuergesetz, dessen Kürzel im Repo `MinStG`
 ist) § 2 (`NOR40273514`), § 3 (`NOR40258635`), § 6 (`NOR40258638`), § 46 (`NOR40258678`), § 47 (`NOR40258679`), § 48
-(`NOR40258680`), § 50 (`NOR40258682`), § 76 (`NOR40273529`), § 77 (`NOR40258709`), § 84 (`NOR40273532`); Bundesabgabenordnung
+(`NOR40258680`), § 50 (`NOR40258682`), § 76 (`NOR40282495`), § 77 (`NOR40282496`, bis zur Änderung durch BGBl. I Nr. 129/2026 `NOR40258709`), § 84 (`NOR40282498`); Bundesabgabenordnung
 § 204 (`NOR40246305`). Eine künftige Fassung ist nicht kundgemacht: Die Gesetzesliste mit `--datum 2027-01-01` und
 `--datum 2030-01-01` ist mit der heutigen Liste gleich (jede Bestimmung hat dieselbe Dokumentnummer).
 
@@ -60,8 +61,9 @@ Zitate:
   oder, 3. wenn keine in Österreich gelegene Geschäftseinheit im Sinne der Z 1 beauftragt wurde und es keine oberste in Österreich
   gelegene Geschäftseinheit im Sinne der Z 2 gibt, die wirtschaftlich bedeutendste in Österreich gelegene Geschäftseinheit.“
 * **§ 76 Abs 7 MinBestG:** „Jede in Österreich gelegene Geschäftseinheit haftet für die Mindeststeuer.“
-* **§ 77 Abs 1 MinBestG (Auszug):** „Die Mindeststeuer wird am 31. Dezember des auf den Voranmeldungszeitraum (§ 76 Abs. 1)
-  zweitfolgenden Kalenderjahres fällig;“
+* **§ 77 Abs 1 MinBestG (Auszug, Fassung BGBl. I Nr. 129/2026):** „Die Mindeststeuer wird am 15. Dezember des auf den Voranmeldungszeitraum
+  (§ 76 Abs. 1) zweitfolgenden Kalenderjahres fällig;“ Nach § 84 erstmals auf Voranmeldungszeiträume ab 2026 anzuwenden; davor galt der
+  31. Dezember.
 * **§ 84 Abs 2 MinBestG:** „Die Bestimmungen dieses Bundesgesetzes sind auf Geschäftsjahre anzuwenden, die ab dem 31. Dezember 2023
   beginnen.“
 
@@ -262,9 +264,13 @@ def mitDeMinimis (antrag : Bool) (jahre : List DeMinimisJahr) (g : Gebiet) : Erg
 /-- § 76 Abs 1: Der Abgabenanspruch entsteht mit Ablauf des Kalenderjahres, in dem das Geschäftsjahr endet. -/
 def entstehungsjahr (endeJahr : Nat) : Nat := endeJahr
 
-/-- § 77 Abs 1: Fällig am 31. Dezember des zweitfolgenden Kalenderjahres nach dem Voranmeldungszeitraum (dem Kalenderjahr, in dem
-    das Geschäftsjahr endet). -/
+/-- § 77 Abs 1: Fällig im zweitfolgenden Kalenderjahr nach dem Voranmeldungszeitraum (dem Kalenderjahr, in dem das Geschäftsjahr
+    endet). -/
 def faelligJahr (endeJahr : Nat) : Nat := endeJahr + 2
+
+/-- § 77 Abs 1 mit § 84: der Fälligkeitstag: für Voranmeldungszeiträume ab 2026 der 15. Dezember (BGBl. I Nr. 129/2026), davor der
+    31. Dezember des zweitfolgenden Kalenderjahres. -/
+def faelligTag (endeJahr : Nat) : Grundlagen.Datum := ⟨faelligJahr endeJahr, 12, if 2026 ≤ endeJahr then 15 else 31⟩
 
 /-- § 76 Abs 2: Wer die Mindeststeuer als Abgabepflichtiger schuldet. -/
 inductive Abgabepflichtiger where
@@ -331,9 +337,10 @@ example :
     mitDeMinimis false [⟨900000000, 90000000⟩] beispiel = .betrag 400000000 := by
   decide
 
-/-- Fälligkeit und Abgabepflichtiger: Ein Geschäftsjahr, das 2025 endet, ist am 31. Dezember 2027 fällig. -/
+/-- Fälligkeit und Abgabepflichtiger: Ein Geschäftsjahr, das 2025 endet, ist am 31. Dezember 2027 fällig, eines, das 2026 endet, am
+    15. Dezember 2028. -/
 example :
-    faelligJahr 2025 = 2027 ∧ entstehungsjahr 2025 = 2025 ∧
+    faelligJahr 2025 = 2027 ∧ faelligTag 2025 = ⟨2027, 12, 31⟩ ∧ faelligTag 2026 = ⟨2028, 12, 15⟩ ∧ entstehungsjahr 2025 = 2025 ∧
     abgabepflichtiger true true = .beauftragte ∧ abgabepflichtiger false true = .oberste ∧
     abgabepflichtiger false false = .bedeutendste := by
   decide

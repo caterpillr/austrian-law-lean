@@ -9,14 +9,17 @@
       "gesetzesnummer": "10000785",
       "art": "§",
       "nummer": "31",
-      "dokumentnummer": "NOR40277103",
+      "dokumentnummer": "NOR40279759",
+      "hash": "sha256:09c4d14e0a15db0b8b18ff86b029706444b12c71b82d9435331e5f95e76f3dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
       ],
-      "bekannt": [
-        "NOR40279759"
-      ],
-      "notiz": "nur Abs 19 Z 2 zitiert; ab 1.1.2027 NOR40279759 (Abs 19 Z 1: 780 statt 710 Mio. Euro, Z 2 unverändert 15,3 Euro)"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279759 (vorher NOR40277103). Notiz davor: nur Abs 19 Z 2 zitiert; ab 1.1.2027 NOR40279759 (Abs 19 Z 1: 780 statt 710 Mio. Euro, Z 2 unverändert 15,3 Euro)",
+      "historisch": [
+        "NOR40277103"
+      ]
     }
   ]
 }

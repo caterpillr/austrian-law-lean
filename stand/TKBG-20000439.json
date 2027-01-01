@@ -301,19 +301,17 @@
       "gesetzesnummer": "20000439",
       "art": "§",
       "nummer": "38a",
-      "dokumentnummer": "LTI40047747",
-      "hash": "sha256:8bd290029dd2c23dedeb968eec5ccf07fd34eb132ab5c7c45c41010057e2437b",
+      "dokumentnummer": "LTI40053193",
+      "hash": "sha256:b2a8cfd9893f528add9e33132b3bd76e9a00824e8440b390f9fe5aa286a106d3",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "land": "Tirol",
       "dateien": [
         "AustrianLawLean/TKBG/Foerderung.lean"
       ],
-      "bekannt": [
-        "LTI40053193"
-      ],
       "historisch": [
-        "LTI40046687"
+        "LTI40046687",
+        "LTI40047747"
       ]
     },
     {

@@ -97,9 +97,11 @@ inductive Jahr where
   | j2027
   deriving DecidableEq, Repr
 
-/-- Dienstgeberbeitrag (§ 41 Abs 4 letzter Satz FLAG): die Lohnsumme eines Monats, bis zu der abgezogen wird, und der Abzug, in Cent. -/
+/-- Dienstgeberbeitrag (§ 41 Abs 4 letzter Satz FLAG der Vorfassung): die Lohnsumme eines Monats, bis zu der abgezogen wird, und der
+    Abzug, in Cent. 2027 ist der Abzug abgeschafft (die leere Liste steht hier für „entfällt“, nicht für „nicht kundgemacht“). -/
 def dienstgeberFreibetrag : Jahr → List Nat
-  | _ => [146000, 146000 - FLAG.Dienstgeberbeitrag.grundlage 146000]
+  | .j2026 => [146000, 146000 - FLAG.Dienstgeberbeitrag.grundlage 2026 146000]
+  | .j2027 => []
 
 /-- Schadenersatz bei unterbliebener Information über eine Stelle mit mehr Stunden (§ 19d Abs 2b AZG), in Cent. -/
 def teilzeitStellen : Jahr → List Nat
@@ -499,7 +501,7 @@ theorem zeileWochengeldSelbstversichert : wochengeldSelbstversichert .j2026 = [1
 theorem zeileSelbstversicherung : selbstversicherung .j2026 = [8349] ∧ selbstversicherung .j2027 = [8733] := by decide
 theorem zeileServiceEntgelt : serviceEntgelt .j2026 = [2685] ∧ serviceEntgelt .j2027 = [2810] := by decide
 theorem zeileZuverdienstSchutzfrist : zuverdienstSchutzfrist .j2026 = [70874] ∧ zuverdienstSchutzfrist .j2027 = [74134] := by decide
-theorem zeileDienstgeberFreibetrag : dienstgeberFreibetrag .j2026 = [146000, 109500] ∧ dienstgeberFreibetrag .j2027 = [146000, 109500] := by decide
+theorem zeileDienstgeberFreibetrag : dienstgeberFreibetrag .j2026 = [146000, 109500] ∧ dienstgeberFreibetrag .j2027 = [] := by decide
 theorem zeileTeilzeitStellen : teilzeitStellen .j2026 = [10000] ∧ teilzeitStellen .j2027 = [10000] := by decide
 theorem zeileFamilienbeihilfe : familienbeihilfe .j2026 = [13840, 14800, 17180, 20040] ∧ familienbeihilfe .j2027 = [13840, 14800, 17180, 20040] := by decide
 theorem zeileKinderabsetzbetrag : kinderabsetzbetrag .j2026 = [7090] ∧ kinderabsetzbetrag .j2027 = [7090] := by decide

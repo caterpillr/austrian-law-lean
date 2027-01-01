@@ -66,14 +66,17 @@
       "gesetzesnummer": "10007795",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40216004",
-      "hash": "sha256:d922b91800f1a519cc3855279cf746a8b5a717bcc80f8d9ebc3ee7c7b60cb364",
+      "dokumentnummer": "NOR40282638",
+      "hash": "sha256:ad05352631f23b94a8cd7c97f3e8e149d5a24dbaa9b09b4bc744e3abdf4fd57c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GelverkG/Berufszugang.lean"
       ],
-      "notiz": "Staatsangehörigkeit und Sitz, Entziehung, Gesellschaftereintritt"
+      "notiz": "Staatsangehörigkeit und Sitz, Entziehung, Gesellschaftereintritt",
+      "historisch": [
+        "NOR40216004"
+      ]
     },
     {
       "kurz": "GelverkG",
@@ -291,14 +294,17 @@
       "gesetzesnummer": "10007795",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "NOR40270587",
-      "hash": "sha256:e5d556bf3c6565fe12985b78499bbaf5af52df8c13022c18c83555519bb92473",
+      "dokumentnummer": "NOR40282639",
+      "hash": "sha256:1631041e5548fb3ca0732e351ea3335518d2edaa95cde26950096f5c8e1b6495",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GelverkG/Konzession.lean"
       ],
-      "notiz": "Inkrafttreten (Abs 8: 1. Jänner 2021)"
+      "notiz": "Inkrafttreten (Abs 8: 1. Jänner 2021)",
+      "historisch": [
+        "NOR40270587"
+      ]
     }
   ],
   "judikatur": [

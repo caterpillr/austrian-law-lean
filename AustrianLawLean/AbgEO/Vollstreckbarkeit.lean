@@ -12,13 +12,13 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Bundesabgabenord
 
 Eine Abfrage der AbgEO mit `--datum 2027-06-01` liefert dieselbe Liste von Bestimmungen und
 Dokumentnummern wie die Abfrage vom 10. Dezember 2026; `ris.py aenderungen` meldet keine kundgemachte Änderung der AbgEO
-ab 2027. **Künftige Fassung der BAO:** Für § 227 BAO gibt es ab 1. Jänner 2027 eine neue Dokumentnummer (`NOR40274686`,
+ab 2027. **Fassung der BAO seit 2027:** Für § 227 BAO gilt seit 1. Jänner 2027 eine neue Dokumentnummer (`NOR40282805`,
 Fassung bis 31. Dezember 2026: `NOR40246311`). BGBl. I Nr. 97/2025 (Art. 13 Z 21 und 22) hatte in § 227 Abs 4 lit a und § 228
 den Verweis „§ 98 Abs. 2“ durch „§ 99 Abs. 3“ ersetzt; das ging auf die Zustellung bei der Vorsteuererstattung. BGBl. I Nr. 129/2026
-(Art 13 Z 16 und 17, § 323 Abs 93 BAO) ersetzt diesen Verweis noch vor dem Inkrafttreten durch „§ 99 Abs. 4 bzw. § 99b“; die
-RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht. Abs 2 (Mahnfrist, Zustellungsvermutung), den dieses Modul rechnet,
+(Art 13 Z 16 und 17, § 323 Abs 93 BAO) ersetzt diesen Verweis noch vor dem Inkrafttreten durch „§ 99 Abs. 4 bzw. § 99b“
+(seit 1. Jänner 2027: § 227 `NOR40282805`, § 228 `NOR40282806`). Abs 2 (Mahnfrist, Zustellungsvermutung), den dieses Modul rechnet,
 ist unverändert. Den Verweis bildet das Modul in beiden Fassungen ab (`verweisLitA`). Ebenso ersetzt Art 13 Z 18 in § 230 Abs 3
-den Verweis auf „§ 212 Abs. 2 zweiter Satz“ durch „dritter Satz“. Die Abfrage mit `--datum 2028-01-01` liefert für § 227 weiter `NOR40274686`. Für § 229 und § 230 BAO (und
+den Verweis auf „§ 212 Abs. 2 zweiter Satz“ durch „dritter Satz“. Die kundgemachte Zwischenfassung `NOR40274686` galt nie. Für § 229 und § 230 BAO (und
 § 108 BAO) gibt es keine künftige Fassung.
 
 Die AbgEO regelt, wie die Abgabenbehörde fällige Abgaben zwangsweise einbringt. Dieses Modul zeigt die Weichen davor:

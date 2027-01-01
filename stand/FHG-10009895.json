@@ -60,14 +60,17 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40278446",
-      "hash": "sha256:cdfd8b695ff1f54e90e75112210b6cb93767c7d762c03c5b5ce6609bb5bc468e",
+      "dokumentnummer": "NOR40282394",
+      "hash": "sha256:13d5f1b51b4461b1770f1552cd936fa6bfd52a30b9dbc9e728c675f5d04072de",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Anerkennung.lean"
       ],
-      "notiz": "Abs 1 und 3"
+      "notiz": "Abs 1 und 3",
+      "historisch": [
+        "NOR40278446"
+      ]
     },
     {
       "kurz": "FHG",
@@ -172,15 +175,16 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "19",
-      "dokumentnummer": "NOR40225394",
-      "hash": "sha256:12591a6ddde38a9aeefe82a6bea7569e6e6ebe857f4aa01885f3c7f30e3c1a23",
+      "dokumentnummer": "NOR40282395",
+      "hash": "sha256:49e8d81e5ede687535b79ece93b634fed0c7a281e2cb55eeefd8e74431244aab",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-25",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Abschluss.lean"
       ],
       "historisch": [
-        "NOR40129983"
+        "NOR40129983",
+        "NOR40225394"
       ]
     },
     {
@@ -244,15 +248,16 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40225383",
-      "hash": "sha256:1ca907113844f17ed26d4d5087f8b2a0a0f4b29db47297530e2662eaff048d16",
+      "dokumentnummer": "NOR40282392",
+      "hash": "sha256:b8170f8447a5284f85f918711a5a64197565125ceeb1ec64a37f9917701206a7",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Grade.lean"
       ],
       "historisch": [
-        "NOR40129967"
+        "NOR40129967",
+        "NOR40225383"
       ]
     },
     {
@@ -325,15 +330,16 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "11",
-      "dokumentnummer": "NOR40225388",
-      "hash": "sha256:4ddeb4ecf94d8c8a03c10fcbf2513c3632c1c855416aa94ea7083cfc90c109bb",
+      "dokumentnummer": "NOR40282393",
+      "hash": "sha256:86a6554da1173dec19ceb9520663d312a269ee7b6439200903120496b6399763",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Aufnahme.lean"
       ],
       "historisch": [
-        "NOR40129975"
+        "NOR40129975",
+        "NOR40225388"
       ]
     },
     {
@@ -357,14 +363,17 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "27",
-      "dokumentnummer": "NOR40278449",
-      "hash": "sha256:d0f34d8847c57d71746a4d7157f4869d34db0b29508abd76f5d5d53e0586d7b0",
+      "dokumentnummer": "NOR40282397",
+      "hash": "sha256:1195cae931d68ccd61e58a54d72445a6a955ae96e5fed23449ca5c00c445be84",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Akkreditierung.lean",
         "AustrianLawLean/FHG/Hochschullehrgang.lean",
         "AustrianLawLean/FHG/Kollegium.lean"
+      ],
+      "historisch": [
+        "NOR40278449"
       ]
     }
   ]

@@ -3,6 +3,9 @@ import AustrianLawLean.VStG.Strafverfahren
 /-!
 # Abfallwirtschaftsgesetz 2002: Verwaltungsstrafen und ihr Rahmen (§ 79 AWG 2002)
 
+**Stand 1. Jänner 2027:** § 79 hat ab 1. Jänner 2027 neue Tatbestände zur EU-Abfallverbringungsverordnung (`stand/`). Sie sind
+hier nicht modelliert.
+
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Abfallwirtschaftsgesetz 2002 (AWG 2002, Gesetzesnummer 20002086) § 79 (`NOR40253087`, ab 23. 6. 2023). Die Bestimmung lautet in der Fassung vom 1. Jänner 2031
 (Abfrage mit `--datum 2031-01-01`) gleich; eine kundgemachte künftige Fassung gibt es nicht. Die Beträge stehen im Wortlaut der Bestimmung und sind hier in Cent angegeben.
 

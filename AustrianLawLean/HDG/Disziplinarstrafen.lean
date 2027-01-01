@@ -400,8 +400,7 @@ inductive Zusatzfolge where
     im Einsatz bei Pflichtverletzungen ab 2027 nennt § 80 keine Folge, und ob § 54 Abs 3 daneben gilt, ist `offen`.
     @key 20008766/p54/abs2
     @key 20008766/p54/abs3
-    @key 20008766/p80/abs2/z2
-    @key 20008766/p83/abs3 -/
+    @key 20008766/p80/abs2/z2 Vorfassung, im geltenden Text ohne Stelle. -/
 def zusatzfolge (einsatz : Bool) (tatAm : Datum) : Dienstart → Zusatzfolge
   | .beamter => if einsatz then .entlassungUndKeineAbfertigung else .aufloesungUndErloeschenDerAnsprueche
   | .vertragsbediensteter => .aufloesungUndErloeschenDerAnsprueche

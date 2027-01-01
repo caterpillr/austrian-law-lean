@@ -37,14 +37,17 @@
       "gesetzesnummer": "20007050",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40268870",
+      "dokumentnummer": "NOR40279858",
+      "hash": "sha256:7fa05c04647cfeb1bf517980c9664e0a0d1d869118613ced68adfbd129ed67de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StabAbgG/Abgabe.lean"
       ],
-      "bekannt": [
-        "NOR40279858"
-      ],
-      "notiz": "Tarif; Fassung bis 31. 12. 2026"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279858 (vorher NOR40268870). Notiz davor: Tarif; Fassung bis 31. 12. 2026",
+      "historisch": [
+        "NOR40268870"
+      ]
     },
     {
       "kurz": "StabAbgG",
@@ -65,14 +68,17 @@
       "gesetzesnummer": "20007050",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40268872",
+      "dokumentnummer": "NOR40279860",
+      "hash": "sha256:3667338d18ec989b3574e5f79a652bc2e4a31df67fd0fc1d76b23841102fc272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StabAbgG/Abgabe.lean"
       ],
-      "bekannt": [
-        "NOR40279860"
-      ],
-      "notiz": "Sonderzahlung; Fassung bis 31. 12. 2026"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279860 (vorher NOR40268872). Notiz davor: Sonderzahlung; Fassung bis 31. 12. 2026",
+      "historisch": [
+        "NOR40268872"
+      ]
     },
     {
       "kurz": "StabAbgG",

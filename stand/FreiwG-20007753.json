@@ -49,43 +49,39 @@
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40254763",
-      "hash": "sha256:84d306ef6e9f2e388b0562a07f11b94aa4a48fdba298010a14724d48c4822b94",
+      "dokumentnummer": "NOR40282475",
+      "hash": "sha256:7805fbf89bd30a3c61b9a1ec882acd6369799b94a435f1f8b56f09bed8a41e68",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Sozialjahr.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
       ],
       "historisch": [
-        "NOR40235896"
+        "NOR40235896",
+        "NOR40254763"
       ],
-      "notiz": "NOR40235896: Fassung bis 31.8.2023 (besondere Eignung ab 16, ohne Erwerbssperre), Vergleich in FreiwG/Sozialjahr.lean",
-      "bekannt": [
-        "NOR40282475"
-      ]
+      "notiz": "Seit 1. 1. 2027 gilt NOR40282475 (vorher NOR40254763). Notiz davor: NOR40235896: Fassung bis 31.8.2023 (besondere Eignung ab 16, ohne Erwerbssperre), Vergleich in FreiwG/Sozialjahr.lean"
     },
     {
       "kurz": "FreiwG",
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "8",
-      "dokumentnummer": "NOR40254764",
-      "hash": "sha256:0aff5ec8a37476148bf444dcedbe2befabc18057ca0e8dc439375a68b98ea0ed",
+      "dokumentnummer": "NOR40282476",
+      "hash": "sha256:047cc9ea1d94f1f51b879701897562074b46f85929f78f1838b858dc3a45ef25",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Dienste.lean",
         "AustrianLawLean/FreiwG/Traeger.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
       ],
       "historisch": [
-        "NOR40137439"
+        "NOR40137439",
+        "NOR40254764"
       ],
-      "notiz": "NOR40137439: Fassung bis 31.8.2023 (Taschengeld mindestens 50 %), Vergleich in FreiwG/Dienste.lean",
-      "bekannt": [
-        "NOR40282476"
-      ]
+      "notiz": "Seit 1. 1. 2027 gilt NOR40282476 (vorher NOR40254764). Notiz davor: NOR40137439: Fassung bis 31.8.2023 (Taschengeld mindestens 50 %), Vergleich in FreiwG/Dienste.lean"
     },
     {
       "kurz": "FreiwG",
@@ -177,19 +173,17 @@
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "NOR40254775",
-      "hash": "sha256:740fe1b27fdb696c8dd954e58d3aafe2884c7b09ad00732048960f31c12d4d3b",
+      "dokumentnummer": "NOR40282478",
+      "hash": "sha256:cb169f3e08d6015f7525d33fead9c74030891a8a0e2fb46c2d98c3ae325164c8",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Organisation.lean",
         "AustrianLawLean/FreiwG/Traeger.lean"
       ],
       "historisch": [
-        "NOR40137452"
-      ],
-      "bekannt": [
-        "NOR40282478"
+        "NOR40137452",
+        "NOR40254775"
       ]
     },
     {
@@ -240,10 +234,10 @@
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "27",
-      "dokumentnummer": "NOR40254799",
-      "hash": "sha256:2a1a9b6979759fe693d11034c1076c01da507a1309315002cf454252f24fad4b",
+      "dokumentnummer": "NOR40282479",
+      "hash": "sha256:8c050a2a98d207e8cd9865a05242abfdff21cb29fdff0d77c290c7a669665815",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Dienste.lean",
         "AustrianLawLean/FreiwG/Traeger.lean",
@@ -252,12 +246,10 @@
       ],
       "historisch": [
         "NOR40137458",
-        "NOR40222456"
+        "NOR40222456",
+        "NOR40254799"
       ],
-      "notiz": "NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean",
-      "bekannt": [
-        "NOR40282479"
-      ]
+      "notiz": "Seit 1. 1. 2027 gilt NOR40282479 (vorher NOR40254799). Notiz davor: NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean"
     },
     {
       "kurz": "FreiwG",
@@ -342,10 +334,10 @@
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "27a",
-      "dokumentnummer": "NOR40254800",
-      "hash": "sha256:9fe6ad42ece7cdf4050f46a9fa4921a9651e61ddeb2c9c98582785c0df9cb90f",
+      "dokumentnummer": "NOR40282480",
+      "hash": "sha256:64fba1eec1a27a200f0f390472a864ab6999122f1b788da9a3d9ddb29e9f2aae",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-25",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Organisation.lean"
       ],
@@ -353,10 +345,8 @@
         "NOR40176582",
         "NOR40198301",
         "NOR40222457",
-        "NOR40254780"
-      ],
-      "bekannt": [
-        "NOR40282480"
+        "NOR40254780",
+        "NOR40254800"
       ]
     },
     {
@@ -483,18 +473,16 @@
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "39",
-      "dokumentnummer": "NOR40254789",
-      "hash": "sha256:b7367712e5ab0b1a3809db69d0cdd8004cbb7e858f77da2add75afaf9c7f4268",
+      "dokumentnummer": "NOR40282481",
+      "hash": "sha256:8adbd0460f50ce06923374534fa23a9d6171a2edaeac0e9aa5262cdd16cfb651",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-25",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Fonds.lean"
       ],
       "historisch": [
-        "NOR40137470"
-      ],
-      "bekannt": [
-        "NOR40282481"
+        "NOR40137470",
+        "NOR40254789"
       ]
     },
     {
@@ -521,6 +509,9 @@
       "art": "§",
       "nummer": "7a",
       "dokumentnummer": "NOR40282536",
+      "hash": "sha256:dbf3377fc9bf01588dd9644524b1b296ba17e9940fd0d3bdf7b4088adcda8989",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "gilt_ab": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FreiwG/Sozialjahr.lean"

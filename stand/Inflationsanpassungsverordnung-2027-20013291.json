@@ -20,7 +20,8 @@
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
         "AustrianLawLean/EStG/Veranlagung.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-28"
     }
   ]
 }

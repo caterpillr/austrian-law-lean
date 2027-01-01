@@ -52,14 +52,17 @@
       "gesetzesnummer": "10000127",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LTI12003412",
-      "hash": "sha256:e0c3be0c51b11e18378ae758985f7c26a481db070861fb1a86f1cee3babb270c",
+      "dokumentnummer": "LTI40056701",
+      "hash": "sha256:9005e3f809b9249fae0058398fc7ad3919ce0048c86b300f46da6727ec4e4408",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
       ],
-      "land": "Tirol"
+      "land": "Tirol",
+      "historisch": [
+        "LTI12003412"
+      ]
     },
     {
       "kurz": "Tir. NPG Hohe Tauern",
