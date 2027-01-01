@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "10010987",
+  "indizes": [
+    "80/04 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "RebenVV",
+      "gesetzesnummer": "10010987",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40036195",
+      "hash": "sha256:5d65bd51d46a68e2520e4fc793e7500c00e5cb87ca0a91490928ce5e7e9943d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/RebenVV/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "RebenVV",
+      "gesetzesnummer": "10010987",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40225704",
+      "hash": "sha256:19a7b555195b61aba9b5d04addf0be64c3e9e511d4dc5e5c149f736edb79e4ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/RebenVV/Gebuehren.lean"
+      ]
+    }
+  ]
+}

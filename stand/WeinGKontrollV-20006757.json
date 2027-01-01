@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20006757",
+  "indizes": [
+    "80/03 Weinrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WeinGKontrollV",
+      "gesetzesnummer": "20006757",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40265223",
+      "hash": "sha256:40024427974f55f1e5a45ddc03ef57196e7d55d5c123b308dd2ef8d18d64abd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGKontrollV/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGKontrollV",
+      "gesetzesnummer": "20006757",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40117421",
+      "hash": "sha256:3202fefb231e96ba6c38820c7e923db9c4b19881cfb6b9ca2e3e0175c7b7f30d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGKontrollV/Kontrolle.lean"
+      ]
+    }
+  ]
+}

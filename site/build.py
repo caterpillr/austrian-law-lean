@@ -2050,6 +2050,11 @@ FRAGEN_GRUPPE = {
     "UmwelthaftungAnlagen": 5,  # AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean
     "PatientenLaender": 2,  # AustrianLawLean/Fragen/PatientenLaender.lean
     "VbgPflegeheimG": 2,  # AustrianLawLean/Fragen/VbgPflegeheimG.lean
+    "AltstadtRest": 3,  # AustrianLawLean/Fragen/AltstadtRest.lean (Tirol §§ 3, 4, 9 VerkBezG; Salzburg §§ 2, 5, 8, 13 HebeanlG)
+    "DienstleistungLandesrecht": 7,  # AustrianLawLean/Fragen/DienstleistungLandesrecht.lean (Fristen der Landesdienstleistungsgesetze)
+    "Saatgut": 2,  # AustrianLawLean/Fragen/Saatgut.lean (PflSchG 2018 §§ 7, 14, 19; RebenVV §§ 6, 7)
+    "HinweisgeberLaender2": 2,  # AustrianLawLean/Fragen/HinweisgeberLaender2.lean (NÖ und Vlbg. Hinweisgeberschutz)
+    "WeinVerordnungen": 5,  # AustrianLawLean/Fragen/WeinVerordnungen.lean (Formblätter, Begleitpapier, Fristen, Brennwert, Einspruch)
     "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
     "UniversitaetOrganeUndForschung": 2,  # AustrianLawLean/Fragen/UniversitaetOrganeUndForschung.lean (§§ 23, 25, 26, 35a, 35b, 40 UG)
     "UniversitaetPersonalUndStrafen": 2,  # AustrianLawLean/Fragen/UniversitaetPersonalUndStrafen.lean (§§ 46, 109, 110 UG)
