@@ -45,7 +45,8 @@ der Normbezeichnung ‚KHG NÖ 2016‘: kein Treffer (bei VwGH, VfGH und Justiz 
 
 ## Geltungsbeginn
 
-Beide Bestimmungen seit 2. September 2016 (RIS); davor `offen`.
+Beide Bestimmungen seit 2. September 2016 (RIS); die Fristfunktionen antworten davor `offen`. `planNoetig` hat kein Datum und
+beurteilt nur die geltende Fassung.
 
 ## Nicht modelliert
 
@@ -80,7 +81,7 @@ def stichtag : Datum := ⟨2016, 9, 2⟩
 
 /-- Muss die Bezirksverwaltungsbehörde einen externen Notfallplan erstellen? `abfallA` zählt nur, wenn § 8 nicht anzuwenden ist.
 Bei Abfalleinrichtungen stützt sich eine Entscheidung nach § 8 Abs 10 auf einen Sicherheitsbericht, den es dort nicht ebenso gibt:
-`offen`.
+`offen`. Die Zweijahresfrist im selben Absatz 1 ist nicht modelliert (siehe ‚Nicht modelliert‘).
 
 @key 20001126/p8@LNO40020740/abs1
 @key 20001126/p8@LNO40020740/abs10

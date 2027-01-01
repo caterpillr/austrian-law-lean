@@ -12,8 +12,8 @@ Fassung: § 47 (`LOO40019167`), Gesetzesnummer `10000353`.
 Wortlaut aus dem RIS (Landesrecht Oberösterreich), Fassung `LOO40019167`, in Kraft seit 1. Jänner 2019, Stand der Abfrage
 30. Dezember 2026. Frühere Fassungen sind nicht modelliert: Die Funktionen mit einem Stichtag geben davor `none`.
 
-§ 47 Abs 1 verlangt die Bewilligung, die „spätestens zwei Monate vor dem beabsichtigten sprengelfremden Schulbesuch bei der
-Bildungsdirektion zu beantragenden Bewilligung“ ist; Abs 2 lässt sie innerhalb einer Gemeinde entfallen; Abs 4 sagt, wann sie
+§ 47 Abs 1 lässt den Besuch „nur auf Grund einer spätestens zwei Monate vor dem beabsichtigten sprengelfremden Schulbesuch bei der
+Bildungsdirektion zu beantragenden Bewilligung zulässig“ sein; Abs 2 lässt sie innerhalb einer Gemeinde entfallen; Abs 4 sagt, wann sie
 „zu versagen“ ist, Abs 5, wann sie „versagt werden“ kann; Abs 6 gibt der Behörde zwei Monate.
 
 ## Lesarten (nicht im Wortlaut entschieden)
@@ -26,6 +26,8 @@ Bildungsdirektion zu beantragenden Bewilligung“ ist; Abs 2 lässt sie innerhal
 * **Abs 6.** Die zwei Monate zählen nach § 32 Abs 2 AVG vom späteren Tag aus Antragstag und drei Monaten vor dem
   Schulbesuch. Ob ein Ende an einem freien Tag auch für die Frist der Behörde rückt (§ 33 Abs 2 AVG), lässt das Modell offen
   (`GrundverkehrFrist.behoerdenfrist`).
+* **Abs 6 am Monatsletzten.** Beginnt der Schulbesuch am letzten Tag eines Monats, werden beide Tage ‚drei Monate vor‘ gerechnet
+  (gleiche Tageszahl und Monatsende); gehen die Ergebnisse auseinander, ist die Antwort `offen`.
 * **Abs 5 Z 2 bei überwiegenden Vorteilen.** Überwiegen die Vorteile, ist Z 2 kein Versagungsgrund (VwGH 92/10/0362,
   übernommen in 2002/10/0149).
 
@@ -45,7 +47,7 @@ die Übergangsbestimmungen früherer Novellen die alte Rechtslage an; vor dem 1.
 ## Befunde
 
 * **Wer einen Versagungsgrund nach Abs 4 erfüllt, bekommt keine Bewilligung**, auch wenn die Vorteile überwiegen
-  (`abs4_geht_vor`).
+  (`abs4_geht_vor`, ausgewiesen: folgt unmittelbar aus der Definition).
 * **Ein Schulwechsel mitten im Schuljahr** wird nur bei berücksichtigungswürdigen Umständen oder zum Besuch der nächstgelegenen
   Vorschulstufe nicht nach Z 3 versagt.
 * **Für Berufsschulen und für Schülerinnen und Schüler aus anderen Bundesländern gilt Abs 1 bis 6 nicht so:** Es braucht die
@@ -62,7 +64,7 @@ die Übergangsbestimmungen früherer Novellen die alte Rechtslage an; vor dem 1.
 * Der Gastschulbeitrag (§ 53 Abs 3 und 5).
 -/
 
--- Modultabelle: § 47 Oö. POG 1992: sprengelfremder Schulbesuch, Antragsfrist, Versagungsgründe, Entscheidungsfrist | `abs4_geht_vor`, `vorteile_ueberwiegen_kein_ermessen`
+-- Modultabelle: § 47 Oö. POG 1992: sprengelfremder Schulbesuch, Antragsfrist, Versagungsgründe, Entscheidungsfrist | `vorteile_ueberwiegen_kein_ermessen`
 
 namespace AustrianLawLean.OOePflichtschulorgG.Sprengelfremd
 
@@ -151,7 +153,8 @@ def entscheidung (g : Gruende) : Entscheidung :=
   | .nein, .nein => .keinGrund
   | .nein, .offen => .offen
 
-/-- Abs 6: Der Tag, an dem die Entscheidungsfrist zu laufen beginnt: nicht früher als drei Monate vor dem Schulbesuch. -/
+/-- Abs 6: Der Tag, an dem die Entscheidungsfrist zu laufen beginnt: nicht früher als drei Monate vor dem Schulbesuch.
+    Die frühere der beiden Lesarten von ‚drei Monate vor‘ bei Beginn am Monatsletzten (siehe `entscheidungsfristLaeuft`). -/
 def entscheidungsfristBeginn (beginn antrag : Datum) : Datum :=
   GrundverkehrFrist.spaeter antrag (monateVor beginn 3).1
 
@@ -159,9 +162,11 @@ def entscheidungsfristBeginn (beginn antrag : Datum) : Datum :=
 def entscheidungsfristLaeuft (stichtag beginn antrag tag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAb ∨ beginn.jahr < 2019 ∨ antrag.jahr < 2000 ∨ tag.jahr < 2000 then none
   else
-    let b := entscheidungsfristBeginn beginn antrag
-    if Datum.lt tag b then some .nein else
-    some (GrundverkehrFrist.behoerdenfrist b (Datum.plusMonate b 2) tag)
+    let lauf := fun b : Datum =>
+      if Datum.lt tag b then Wertung.nein else GrundverkehrFrist.behoerdenfrist b (Datum.plusMonate b 2) tag
+    let frueh := lauf (entscheidungsfristBeginn beginn antrag)
+    let spaet := lauf (GrundverkehrFrist.spaeter antrag (monateVor beginn 3).2)
+    some (if frueh = spaet then frueh else .offen)
 
 /-- Abs 7 und 8: Fälle, in denen die Zustimmung des Schulerhalters nötig ist und Abs 1 bis 6 nicht so gelten. -/
 inductive Sonderfall where
@@ -171,19 +176,20 @@ inductive Sonderfall where
   | keiner
 deriving DecidableEq, Repr
 
-/-- Abs 7 und 8: Ist die Zustimmung des Erhalters der aufnehmenden Schule Voraussetzung? Für vom Schulbesuch Ausgeschlossene
-    sagt der Text das nicht (`none`). -/
+/-- Abs 7 und 8: Ist die Zustimmung des Erhalters der aufnehmenden Schule eine eigene Voraussetzung nach diesen Absätzen?
+    Für vom Schulbesuch Ausgeschlossene sagt der Text das nicht (`none`). Im gewöhnlichen Fall (`keiner`) ebenfalls `none`:
+    Dort ist die Bewilligung nach § 47 Abs 4 Z 1 zu versagen, wenn der Erhalter die Aufnahme verweigert (siehe `abs4`). -/
 def erhalterZustimmungNoetig : Sonderfall → Option Bool
   | .berufsschule => some true
   | .anderesBundesland => some true
   | .ausgeschlossen => none
-  | .keiner => some false
+  | .keiner => none
 
 /-- Abs 3a: Ist eine Einigung über den sprengelfremden Besuch gültig? -/
 def einigungGueltig (keinHinderungsgrund : Wertung) (gastbeitragGeregelt leitungenGehoert : Bool) : Wertung :=
   if gastbeitragGeregelt && leitungenGehoert then keinHinderungsgrund else .nein
 
-/-- Ein feststehender Grund nach Abs 4 geht den Wertungen des Abs 5 vor. -/
+/-- Ein feststehender Grund nach Abs 4 geht den Wertungen des Abs 5 vor. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem abs4_geht_vor (g : Gruende) (h : abs4 g = .ja) : entscheidung g = .zuVersagen := by
   unfold entscheidung; rw [h]
 
@@ -225,6 +231,10 @@ example : antragRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 9, 4⟩ ⟨2027, 7, 2⟩ =
 example : antragRechtzeitig ⟨2018, 12, 31⟩ ⟨2019, 9, 2⟩ ⟨2019, 6, 1⟩ = none := by decide +kernel
 example : entscheidungsfristBeginn ⟨2027, 9, 6⟩ ⟨2027, 3, 1⟩ = ⟨2027, 6, 6⟩ ∧
     entscheidungsfristBeginn ⟨2027, 9, 6⟩ ⟨2027, 6, 15⟩ = ⟨2027, 6, 15⟩ := by decide +kernel
+-- Beginn am Monatsletzten (30. Juni 2027): ‚drei Monate vor‘ ist der 30. oder der 31. März; am 30. März gehen die Lesarten auseinander.
+example : entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+    entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some .nein ∧
+    entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ = some .ja := by decide +kernel
 -- Beginn 15. Juni 2027, zwei Monate: der 15. August 2027 ist ein Sonntag und Feiertag; ob das Ende auf den 16. rückt, ist offen.
 example : entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 6, 15⟩ ⟨2027, 8, 15⟩ = some .ja ∧
     entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 6, 15⟩ ⟨2027, 8, 16⟩ = some .offen ∧
@@ -232,7 +242,7 @@ example : entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 6,
     entscheidungsfristLaeuft ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = some .nein := by decide +kernel
 example : bewilligungsfrei ⟨true, true, true, true⟩ = true ∧ bewilligungsfrei ⟨true, true, true, false⟩ = false ∧
     bewilligungsfrei ⟨false, true, true, true⟩ = false := by decide
-example : erhalterZustimmungNoetig .berufsschule = some true ∧ erhalterZustimmungNoetig .keiner = some false ∧
+example : erhalterZustimmungNoetig .berufsschule = some true ∧ erhalterZustimmungNoetig .keiner = none ∧
     erhalterZustimmungNoetig .ausgeschlossen = none := by decide
 example : einigungGueltig .ja true true = .ja ∧ einigungGueltig .ja false true = .nein ∧
     einigungGueltig .ja true false = .nein ∧ einigungGueltig .offen true true = .offen := by decide

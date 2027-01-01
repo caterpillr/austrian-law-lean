@@ -51,7 +51,8 @@ Rechtssätze) zu § 7 Abs 3, keine zu §§ 8 bis 8b; bei VwGH, VfGH und Justiz i
 
 ## Geltungsbeginn
 
-§ 8 und § 8a in der gelesenen Fassung seit 7. Juli 2017 (§ 21 Abs 6); davor `offen`.
+§ 8 und § 8a in der gelesenen Fassung seit 7. Juli 2017 (§ 21 Abs 6); die Fristfunktionen antworten davor `offen`. `planNoetig`
+und `nachbarInformieren` haben kein Datum und beurteilen nur die geltende Fassung.
 
 ## Nicht modelliert
 
@@ -60,7 +61,8 @@ Rechtssätze) zu § 7 Abs 3, keine zu §§ 8 bis 8b; bei VwGH, VfGH und Justiz i
 * Strafe für fehlende Mitwirkung nach §§ 8 und 8a (§ 18 Abs 1 Z 1): siehe `StmkKSG.Strafen`.
 * Die Zweijahresfrist für den Plan (§ 8 Abs 1): Sie zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘, der der letzte oder der
   tatsächliche Liefertag sein kann.
-* Die Mitteilungs- und Übermittlungspflichten bei Auflage und Absehen.
+* Die Mitteilungs- und Übermittlungspflichten bei Auflage und Absehen, ausgenommen die Information an ein Nachbarland oder
+  einen Nachbarstaat beim Absehen (`nachbarInformieren`).
 * Der Seveso-Begriff des Betriebes (Richtlinie 2012/18/EU) und die Kategorie A sind Eingaben.
 -/
 
@@ -88,6 +90,7 @@ def stichtag : Datum := ⟨2017, 7, 7⟩
 /-- Muss die Bezirksverwaltungsbehörde einen externen Notfallplan erstellen? `abfallA` zählt nur, wenn § 8 nicht anzuwenden ist
 (§ 8a Abs 1). Für die Abfalleinrichtung gilt § 8 sinngemäß (§ 8a Abs 2); eine Entscheidung nach Abs 9 stützt sich auf den
 Sicherheitsbericht, den es dort nicht ebenso gibt: `offen`. `schriftlich`: Der Bescheid ist schriftlich ergangen (§ 8b Abs 4).
+Die Zweijahresfrist im selben Absatz 1 ist nicht modelliert (siehe ‚Nicht modelliert‘).
 
 @key 20000308/p8@LST40021080/abs1
 @key 20000308/p8@LST40021080/abs9
@@ -159,7 +162,7 @@ example : informationenRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 16⟩ = .nein :
 
 example : informationenRechtzeitig ⟨2017, 10, 1⟩ ⟨2017, 7, 6⟩ = .offen := by decide +kernel
 
-example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .ja := by decide +kernel
+example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .ja := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ .nein = .ja := by decide +kernel
 

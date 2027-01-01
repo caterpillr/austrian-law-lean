@@ -16,7 +16,7 @@ Beiträge zwei Wochen nach Zustellung fällig; Abs 4 sieht vierteljährliche Vor
 ## Lesarten (nicht im Wortlaut entschieden)
 
 * **Keine Rundung.** Geht ein Betrag nicht in ganzen Cent auf, ist er `none`.
-* **Stichtag der Kopfquote.** Das Modell rechnet die Kopfquote nicht als eigenen Cent-Betrag, sondern den Anteil der Gemeinde
+* **Rundung der Anteile.** Das Modell rechnet die Kopfquote nicht als eigenen Cent-Betrag, sondern den Anteil der Gemeinde
   (Netto mal deren Schülerzahl durch die Gesamtzahl); nur dieser muss aufgehen.
 * **Freie Tage und Frühjahr 2020.** Das Ende des 1. Juni und der Einspruchsfrist rechnet `GrundverkehrFrist.antragsfrist`: Fällt
   es auf einen freien Tag, kann es rücken; im Frühjahr 2020 ist eine Verspätung `offen`.
@@ -36,7 +36,7 @@ Stichtag `none`. Die Vorfassungen (§ 51 ab 2019, ab 2014 und älter) sind nicht
 ## Befunde
 
 * **Wer die Zahlungsaufforderung erst nach Ablauf des Vorauszahlungsjahres vorlegt, kann keine höhere Kopfquote ansetzen** als die
-  der Vorauszahlung (`verspaetet_nie_hoeher`).
+  der Vorauszahlung (`verspaetet_nie_hoeher`, ausgewiesen: entfaltet nur die Definition).
 * **Für Berufsschulen heben oberösterreichische Gemeinden nur die Hälfte ein** (§ 52 Abs 1).
 
 ## Nicht modelliert
@@ -45,13 +45,15 @@ Stichtag `none`. Die Vorfassungen (§ 51 ab 2019, ab 2014 und älter) sind nicht
 * § 52 Abs 2 Z 2, 4 und 5 (Zählweise nach Betriebsstätte und Lehrgängen) und Abs 3 (Bau- und Einrichtungsbeiträge).
 * § 64 Abs 1 (neue Schulen: Schätzung im ersten Jahr, Ausgleich der Differenz im nächsten).
 * Wer beitragspflichtig ist (§ 51 Abs 1) und der Stichtag 15. Oktober für die Schülerzahlen: Die Zahlen sind Eingaben.
+* § 52 Abs 2 Z 3 (bei nicht internatsmäßig geführten Berufsschulen zählt der 1. Dezember statt des 15. Oktober) und die
+  Zurechnung der Schülerinnen und Schüler zur Wohnsitzgemeinde der Eltern (§ 51 Abs 2).
 * Der Postlauf beim Einspruch: `tag` ist der Tag, an dem er erhoben ist.
 * § 54 Abs 2 (Gebietskörperschaften anderer Länder zahlen nach diesem Gesetz, an das Land nur das Bundesland; die Hälfte nach
   § 52 Abs 1 gilt nur für oberösterreichische Gemeinden), § 35 Abs 2 (sinngemäß für Schülerheime). Praxisschulen sind vom Gesetz
   ausgenommen (§ 1 Abs 2).
 -/
 
--- Modultabelle: §§ 51, 52 Oö. POG 1992: Kopfquote, Zahlungsaufforderung, Einspruch, Vorauszahlungen | `verspaetet_nie_hoeher`, `vier_vorauszahlungen_ergeben_jahr`
+-- Modultabelle: §§ 51, 52 Oö. POG 1992: Kopfquote, Zahlungsaufforderung, Einspruch, Vorauszahlungen | `vier_vorauszahlungen_ergeben_jahr`, `alle_schueler_alles`
 
 namespace AustrianLawLean.OOePflichtschulorgG.Erhaltungsbeitraege
 
@@ -116,7 +118,8 @@ def vorauszahlung (jahresbeitrag : Nat) : Option Nat :=
     Zahlungsaufforderung kommt erst nach Ablauf des Jahres der Vorauszahlungen. -/
 def kopfquoteHoechst (neu voraus : Nat) (verspaetet : Bool) : Nat := if verspaetet then min neu voraus else neu
 
-/-- Eine verspätete Nachverrechnung setzt nie eine höhere Kopfquote an als die Vorauszahlung. -/
+/-- Eine verspätete Nachverrechnung setzt nie eine höhere Kopfquote an als die Vorauszahlung. Ausgewiesen: entfaltet nur die
+    Definition. -/
 theorem verspaetet_nie_hoeher (neu voraus : Nat) : kopfquoteHoechst neu voraus true ≤ voraus := by
   simp [kopfquoteHoechst, Nat.min_le_right]
 

@@ -22,7 +22,9 @@ Das RIS führt Landesrecht erst ab 2020 historisch; frühere Jahre sind hier nic
   Fassungen. Anders gerechnet wird seit 2026 nur das Dienstalter (§ 70 Abs 6); es ist hier eine Eingabe.
 * Kürzung nach § 70 Abs 3: ab 2024. § 82 (Sabbatical) steht erst seit 1. Dezember 2023 in der Aufzählung; für 2023 wäre
   zu teilen, das ist nicht modelliert.
-* Verfall (§ 74): ab dem Urlaubsjahr 2020. Für ältere Urlaubsjahre gelten die Sonderregeln zur COVID-19-Krise (§ 306 Abs 12).
+* Verfall (§ 74): ab dem Urlaubsjahr 2020. Ältere Urlaubsjahre sind nicht
+  modelliert. Für Urlaub, der bis 31. Dezember 2019 nicht verbraucht werden konnte, gibt es eine Sonderregel zur COVID-19-Krise
+  (Anlage 11, Art. XXVII Abs 12, LGBl Nr 29/2020 iVm 117/2020).
 * Krankheit im Urlaub (§ 76) und Behinderung (§ 77): ab 2022, dem ersten vollen Kalenderjahr der gelesenen Fassungen.
 
 ## Quellen
@@ -77,7 +79,8 @@ auf Erhöhung des Urlaubsausmaßes um 48 Stunden.“
 ## Befunde
 
 * Wer im Urlaub vier Tage krank ist, bekommt alle vier Tage zurück, nicht nur den vierten, wenn er nicht vorsätzlich oder
-  grob fahrlässig krank wurde, gemeldet und nachgewiesen hat und keine Erwerbstätigkeit die Krankheit verursacht hat; bei
+  grob fahrlässig krank wurde, gemeldet und nachgewiesen hat und keine dem Erholungszweck widersprechende Erwerbstätigkeit die
+  Krankheit verursacht hat; bei
   drei Tagen bekommt er nichts zurück.
 * Das höhere Urlaubsausmaß von 264 Stunden zählt schon im laufenden Jahr, wenn die 28 Dienstjahre bis 30. September voll werden.
 
@@ -94,7 +97,7 @@ rechnet das Dienstalter nicht und stützt sich auf keine Entscheidung.
 @nicht-modelliert 20000360/p70/abs6: Das Dienstalter (Vorrückung, Überstellung, Studienzeiten) ist eine Eingabe; seine Berechnung steht in §§ 143 bis 146.
 @nicht-modelliert 20000360/p70/abs7: Welche Stunden der Dienstplan enthält, ist eine Tatsache.
 @nicht-modelliert 20000360/p71/abs1/z2: Welche Freistellungen, Außerdienststellungen und Teilzeiten das Beschäftigungsausmaß ändern, ist in der Eingabe `anteilig` enthalten.
-@nicht-modelliert 20000360/p71/abs1/z3: Der verlängerte Dienstplan ist in der Eingabe `anteilig` enthalten.
+@nicht-modelliert 20000360/p71/abs1/z3: Die Erhöhung bei verlängertem Dienstplan wird nicht gerechnet (`anteilig` gibt über dem vollen Ausmaß `none`).
 @nicht-modelliert 20000360/p71/abs2: Das durchschnittliche Beschäftigungsausmaß des Jahres ist die Eingabe von `anteilig`.
 @nicht-modelliert 20000360/p72/abs2: Verbrauch eines Guthabens aus dem Vertragsdienstverhältnis und sein Verfall nach dessen Recht.
 @nicht-modelliert 20000360/p73/abs1: Festlegung des Zeitpunkts mit Rücksicht auf dienstliche und persönliche Interessen, ungeteilte Hälfte: kein Rechenwert.
@@ -164,12 +167,13 @@ def anteilig (ausmass teil voll : Nat) : Option Nat :=
 def nachVertragsdienst (vollesAusmass schonVerbraucht : Nat) : Nat := vollesAusmass - schonVerbraucht
 
 /-- Darf in den ersten zwölf Monaten des Dienstverhältnisses oder im Jahr seines Endes so viel verbraucht werden
-    (§ 73 Abs 2)? `monate` sind die begonnenen Monate. Nach § 72 Abs 1 gilt die Grenze im ersten Kalenderjahr nicht für
+    (§ 73 Abs 2)? `monate` sind die begonnenen Monate, höchstens zwölf (sonst `none`). Nach § 72 Abs 1 gilt die Grenze im ersten Kalenderjahr nicht für
     Beamte, die unmittelbar vorher Vertragsbedienstete des Landes waren.
     @key 20000360/p73/abs2 -/
 def verbrauchGrenzeEingehalten (ausmass monate verbrauch : Nat)
-    (vorherVertragsbediensteter erstesKalenderjahr : Bool) : Bool :=
-  (vorherVertragsbediensteter && erstesKalenderjahr) || decide (verbrauch * 12 ≤ ausmass * monate)
+    (vorherVertragsbediensteter erstesKalenderjahr : Bool) : Option Bool :=
+  if 12 < monate then none
+  else some ((vorherVertragsbediensteter && erstesKalenderjahr) || decide (verbrauch * 12 ≤ ausmass * monate))
 
 /-! ## Verfall -/
 
@@ -251,6 +255,9 @@ theorem dienstklasse_immer_hoch (jahr : Nat) (d : Datum) (h : 2020 ≤ jahr) : j
 theorem stichtag_september :
     jahresausmass 2027 ⟨2027, 9, 30⟩ false = some 264 ∧ jahresausmass 2027 ⟨2027, 10, 1⟩ false = some 224 := by decide
 
+example : jahresausmass 2027 ⟨2030, 1, 1⟩ false = some 224 ∨ jahresausmass 2027 ⟨2030, 1, 1⟩ false = some 264 :=
+  jahresausmass_grenzen 2027 ⟨2030, 1, 1⟩ false (by decide)
+example : jahresausmass 2027 ⟨2040, 1, 1⟩ true = some 264 := dienstklasse_immer_hoch 2027 ⟨2040, 1, 1⟩ (by decide)
 example : jahresausmass 2019 ⟨2000, 1, 1⟩ false = none := by decide
 
 example : begonneneMonate 224 12 = some 224 := by decide
@@ -278,11 +285,13 @@ example : nachVertragsdienst 224 80 = 144 := by decide
 /-- Bis zur Grenze des § 73 Abs 2 ja, eine Stunde darüber nein; für frühere Vertragsbedienstete gilt sie nur im
     ersten Kalenderjahr nicht. -/
 theorem verbrauch_grenze :
-    verbrauchGrenzeEingehalten 224 6 112 false false = true ∧ verbrauchGrenzeEingehalten 224 6 113 false true = false
-      ∧ verbrauchGrenzeEingehalten 224 6 113 true true = true
-      ∧ verbrauchGrenzeEingehalten 224 6 113 true false = false := by decide
+    verbrauchGrenzeEingehalten 224 6 112 false false = some true ∧ verbrauchGrenzeEingehalten 224 6 113 false true = some false
+      ∧ verbrauchGrenzeEingehalten 224 6 113 true true = some true
+      ∧ verbrauchGrenzeEingehalten 224 6 113 true false = some false
+      ∧ verbrauchGrenzeEingehalten 224 24 448 false false = none := by decide
 
-/-- Der Urlaub eines Jahres verfällt frühestens mit Ende des Folgejahres: An jedem Tag bis dahin ist er nicht verfallen. -/
+/-- Ohne Verschiebungsgrund (`verbrauchNichtMoeglich = false`) und ohne Karenz ist der Urlaub eines Jahres an keinem Tag bis
+    zum Ende des Folgejahres verfallen. -/
 theorem verfall_frueheste (u : Nat) (h : 2020 ≤ u) (w : Wertung) (s : Datum)
     (hs : Datum.le s ⟨u + 1, 12, 31⟩ = true) : verfallen u false 0 w s = .nein := by
   unfold verfallen verfallEnde
@@ -291,6 +300,7 @@ theorem verfall_frueheste (u : Nat) (h : 2020 ≤ u) (w : Wertung) (s : Datum)
     Datum.ofTag_toTag ⟨u + 1, 12, 31⟩ (by simp [Datum.gueltig, Datum.tageImMonat]) (by simp; omega)
   simp [e, hs]
 
+example : verfallen 2026 false 0 .ja ⟨2027, 6, 1⟩ = .nein := verfall_frueheste 2026 (by decide) .ja _ (by decide)
 example : verfallen 2026 false 0 .ja ⟨2027, 12, 31⟩ = .nein := by decide +kernel
 example : verfallen 2026 false 0 .ja ⟨2028, 1, 1⟩ = .ja := by decide +kernel
 /-- Ohne Hinwirken des Vorgesetzten verfällt nichts, auch Jahre später. -/
@@ -308,9 +318,14 @@ example : verfallEnde 2019 false 0 = none := by decide
 example : verfallen 2019 false 0 .ja ⟨2027, 1, 1⟩ = .offen := by decide
 example : verfallen 2026 false 0 .offen ⟨2028, 1, 1⟩ = .offen := by decide +kernel
 
-/-- Krankheit im Urlaub: drei Kalendertage bringen nichts zurück, ab vier Tagen alle Dienstplanstunden. -/
-theorem krank_ab_viertem_tag :
-    gutschrift 2027 3 24 .nein .ja .nein = some 0 ∧ gutschrift 2027 4 32 .nein .ja .nein = some 32 := by decide
+/-- Krankheit im Urlaub 2027 ohne Verschulden, mit erfüllten Pflichten und ohne schädliche Erwerbstätigkeit: bis drei
+    Kalendertage kommt nichts zurück, ab vier Tagen alle Dienstplanstunden. -/
+theorem krank_ab_viertem_tag (tage stunden : Nat) :
+    gutschrift 2027 tage stunden .nein .ja .nein = some (if tage ≤ 3 then 0 else stunden) := by
+  unfold gutschrift
+  by_cases h : tage ≤ 3 <;> simp [h]
+
+example : gutschrift 2027 3 24 .nein .ja .nein = some 0 ∧ gutschrift 2027 4 32 .nein .ja .nein = some 32 := by decide
 
 example : gutschrift 2027 10 60 .ja .ja .nein = some 0 := by decide
 example : gutschrift 2027 10 60 .nein .nein .nein = some 0 := by decide
@@ -331,6 +346,7 @@ theorem behinderung_monoton (j : Nat) (v b : Bool) (m n : Nat) (h : m ≤ n) (a 
     cases v <;> cases b <;> simp at ha hc <;> subst ha <;> subst hc <;> (try omega) <;>
       (repeat' split) <;> omega
 
+example : (16 : Nat) ≤ 32 := behinderung_monoton 2027 true false 39 40 (by decide) 16 32 (by decide) (by decide)
 example : behinderungStunden 2027 true 39 false = some 16 := by decide
 example : behinderungStunden 2027 true 40 false = some 32 := by decide
 example : behinderungStunden 2027 true 49 false = some 32 := by decide

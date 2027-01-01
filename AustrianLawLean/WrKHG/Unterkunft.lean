@@ -45,7 +45,8 @@ der Normbezeichnung ‚W-KKG‘: kein Treffer (bei VwGH, VfGH und Justiz nur in 
 * Das Ende der sechs Monate ist ein bloßer Zeitablauf, er rückt an freien Tagen nicht. Am letzten Tag der Einsatzmaßnahmen ist
   die Inanspruchnahme ohne Bescheid `offen`.
 * Sechs Wochen Anschlag: Zählt man den Tag des Anschlags mit, ist der 43. Tag frei; nach der Wochenrechnung (§ 32 Abs 2 AVG)
-  läuft die Frist erst mit diesem Tag ab. Am 43. Tag ist das Abnehmen daher `offen`, ab dem 44. Tag zulässig.
+  läuft die Frist erst mit diesem Tag ab. Am 43. Tag ist das Abnehmen daher `offen`. Fällt dieser Tag auf einen freien Tag, kann
+  die Frist auf den folgenden Werktag rücken (§ 33 Abs 2 AVG): bis dahin `offen`. Danach ist das Abnehmen zulässig.
 * Fällt das Ende der Löschfrist auf einen freien Tag, ist bis zum folgenden Werktag `offen`, ob die Löschung schon überfällig ist.
 * ‚Insoweit andere gesetzliche Verpflichtungen dem nicht entgegenstehen‘ wird als eine Wertung für den ganzen Datensatz
   geführt.
@@ -119,8 +120,8 @@ def besteht (art : Art) (beendigung : Option Datum) (tag : Datum) : Wertung :=
 @key 20000075/p20@LWI40001626/abs2 -/
 def anschlagAbnehmbar (anschlag heute : Datum) : Wertung :=
   if Datum.lt anschlag stichtag then .offen
-  else if Datum.le (anschlag.plusTage 43) heute then .ja
-  else if Datum.le (anschlag.plusTage 42) heute then .offen else .nein
+  else if Datum.lt heute (anschlag.plusTage 42) then .nein
+  else if Datum.le heute (GrundverkehrFrist.spaetestesEnde (anschlag.plusTage 42)) then .offen else .ja
 
 /-- Welche Daten: die der Betroffenen und Angehörigen (lit a) oder andere (lit b bis d). -/
 inductive Daten where
@@ -202,6 +203,11 @@ example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .nein := by dec
 example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .offen := by decide +kernel
 
 example : anschlagAbnehmbar ⟨2027, 1, 1⟩ ⟨2027, 2, 13⟩ = .ja := by decide +kernel
+
+-- Anschlag Samstag 2. Jänner 2027: Der 43. Tag ist Samstag, der 13. Februar; bis Montag, 15. Februar, offen.
+example : anschlagAbnehmbar ⟨2027, 1, 2⟩ ⟨2027, 2, 15⟩ = .offen := by decide +kernel
+
+example : anschlagAbnehmbar ⟨2027, 1, 2⟩ ⟨2027, 2, 16⟩ = .ja := by decide +kernel
 
 -- Ereignisbeginn 1. März 2027: Empfänger von Daten der Betroffenen bis 1. März 2030 (Freitag).
 example : loeschungUeberfaellig ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ .betroffene .empfaenger .nein = .nein := by decide +kernel

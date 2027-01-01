@@ -46,16 +46,20 @@ theorem ktn_urlaub_ein_jahr :
     AustrianLawLean.KtnDRG.Erholungsurlaub.verfallen 2026 false 0 .ja ⟨2027, 12, 31⟩ = .nein ∧
     AustrianLawLean.KtnDRG.Erholungsurlaub.verfallen 2026 false 0 .ja ⟨2028, 1, 1⟩ = .ja := by decide +kernel
 
-/-- Rahmenzeit ab 1. Juli 2027: Antrag am 1. April 2027 rechtzeitig, am 2. April nicht (ein Donnerstag, ein Freitag). -/
+/-- Rahmenzeit ab 1. Juli 2027: Antrag am 1. April 2027 rechtzeitig, am 2. April nicht (ein Donnerstag, ein Freitag); in der
+    Übergangsgruppe genügt ein Monat. -/
 theorem ktn_sabbatical_drei_monate :
     dauer .sabbaticalAntrag = .monate 3 ∧
-    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
-    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 4, 2⟩ ⟨2027, 7, 1⟩ = .nein := by decide +kernel
+    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ false = .ja ∧
+    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 4, 2⟩ ⟨2027, 7, 1⟩ false = .nein ∧
+    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 5, 3⟩ ⟨2027, 7, 1⟩ true = .ja := by decide +kernel
 
-/-- Antritt am 1. Juli 2027: Meldung am 3. Juni rechtzeitig, am 4. Juni nicht. -/
+/-- Antritt am 1. Juli 2027: Meldung am 3. Juni rechtzeitig, am 4. Juni nicht; bei Annahme eines Kindes am 1. Juli genügt die
+    Meldung an diesem Tag. -/
 theorem ktn_fruehkarenz_vier_wochen :
     dauer .fruehkarenzMelden = .wochen 4 ∧
     AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 3⟩ ⟨2027, 7, 1⟩ false = some .ja ∧
-    AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 4⟩ ⟨2027, 7, 1⟩ false = some .nein := by decide +kernel
+    AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 4⟩ ⟨2027, 7, 1⟩ false = some .nein ∧
+    AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ true = some .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.KtnDRG

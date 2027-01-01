@@ -33,7 +33,7 @@ Unter den gelesenen Rechtssätzen zum Gesetz (Stand 30. Dezember 2026) keiner zu
 ## Befunde
 
 * **Ab acht Kindern derselben Feststellung wird eingerichtet**, außer ein Sprachförderkonzept weicht ab
-  (`ab_acht_eingerichtet`).
+  (`ab_acht_eingerichtet`, ausgewiesen: folgt unmittelbar aus der Definition).
 
 ## Nicht modelliert
 
@@ -45,7 +45,7 @@ Unter den gelesenen Rechtssätzen zum Gesetz (Stand 30. Dezember 2026) keiner zu
   Abs 4, § 25 Abs 1 und 4, die Errichtung und Leitung der Cluster (§ 27b Abs 1, 5, 6).
 -/
 
--- Modultabelle: §§ 3b, 3c, 25, 27b Oö. POG 1992: Deutschförderung, Berufsschulen, Pflichtschulcluster | `ab_acht_eingerichtet`
+-- Modultabelle: §§ 3b, 3c, 25, 27b Oö. POG 1992: Deutschförderung, Berufsschulen, Pflichtschulcluster | `foerderung`
 
 namespace AustrianLawLean.OOePflichtschulorgG.Organisation
 
@@ -121,7 +121,8 @@ def clusterGroesse (stichtag : Datum) (v : Pflichtschulcluster.Vorhaben) : Optio
 def clusterAnzustreben (stichtag : Datum) (l : Pflichtschulcluster.Lage) : Option Wertung :=
   if Datum.lt stichtag clusterGiltAb then none else some (Pflichtschulcluster.anzustreben l)
 
-/-- Ab acht Kindern derselben Feststellung wird ohne Abweichung die Klasse oder der Kurs eingerichtet. -/
+/-- Ab acht Kindern derselben Feststellung wird ohne Abweichung die Klasse oder der Kurs eingerichtet. Ausgewiesen: folgt
+    unmittelbar aus der Definition. -/
 theorem ab_acht_eingerichtet (f : Feststellung) (n : Nat) (h : 8 ≤ n) (s : Datum)
     (hs : Datum.lt s foerderungGiltAb = false) :
     foerderung s f n false = some (match f with | .klasse => .deutschfoerderklasse | .kurs => .deutschfoerderkurs) := by

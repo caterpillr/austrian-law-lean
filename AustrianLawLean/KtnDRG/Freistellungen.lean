@@ -17,8 +17,8 @@ Das Gesetz gilt für Beamte des Landes Kärnten, nicht für Vertragsbedienstete 
 
 ## Geltungsbeginn
 
-Landesrecht ist im RIS erst ab 2020 historisch erfasst. Jede Funktion mit Datum gibt für frühere Tage `none` oder
-`offen`. § 79 Abs 1c letzter Satz steht im RIS ab 1. Jänner 2024; die Inkrafttretensbestimmung nennt
+Landesrecht ist im RIS erst ab 2020 historisch erfasst. Die Funktionen zu Anträgen, Ansprüchen und Ausmaßen geben für frühere Tage `none` oder
+`offen`; die reinen Altersrechnungen (`kindUnterZwei`, `imDrittenMonat`, `begleitungAlter`, `alterZweiteWoche`) nicht. § 79 Abs 1c letzter Satz steht im RIS ab 1. Jänner 2024; die Inkrafttretensbestimmung nennt
 für § 79 Abs 1c den 1. Dezember 2023, weshalb Urlaube mit früherem Beginn, deren zehn Jahre erst danach enden, bei Arbeit im
 öffentlichen Interesse offen sind. Die Frühkarenz dauert nach der Fassung bis 28. Februar 2021 höchstens vier
 Wochen, bis 30. November 2025 nur nach Abs 1 höchstens 31 Tage und nach Abs 2 und 3 vier Wochen, seit 1. Dezember 2025
@@ -82,7 +82,8 @@ Zurücklegung einer zweijährigen Dienstleistungszeit“. Abs 6: „sobald fests
 ## Befunde
 
 * Schwiegereltern sind keine nahen Angehörigen im Sinn des § 80 Abs 1: Pflegefreistellung für sie braucht den gemeinsamen
-  Haushalt. Familienhospizfreistellung (§ 79b Abs 1) gibt es für sie ausdrücklich ohne Haushalt.
+  Haushalt. § 79b Abs 1 nennt sie dagegen ausdrücklich für die Familienhospizfreistellung (im Modell ist der Personenkreis
+  dort keine Eingabe).
 * Für Beamtinnen mit Partnerin steht die Frühkarenz ausdrücklich erst seit 1. Dezember 2025 im Gesetz (Abs 2a).
 * Seit 2024 endet ein Karenzurlaub für eine bezahlte Tätigkeit im öffentlichen Interesse nicht mehr nach zehn Jahren, sondern
   nur mit dem 64. Lebensjahr. Die zehn Jahre gelten auch nicht bei der Pflege eines behinderten Kindes (§ 79a Abs 2).
@@ -93,6 +94,9 @@ Gesucht am 1. Jänner 2027 im RIS: Rechtssätze von VwGH und LVwG zu K-DRG §§ 
 Entscheidungstexte des VwGH zu ‚K-DRG‘ mit ‚Pflegefreistellung‘ (0 Treffer). Keine Entscheidung wird verwendet.
 
 ## Nicht modelliert
+
+§§ 78 und 81 sind nicht modelliert. Von § 79c Abs 1 wird der Zeitraum (bis zum Ende des Beschäftigungsverbots der Mutter)
+nicht geprüft.
 
 @nicht-modelliert 20000360/p79/abs1a/satz2: Beendigung des Urlaubs, wenn währenddessen eine solche Tätigkeit aufgenommen wird.
 @nicht-modelliert 20000360/p79/abs1b: Beurlaubung kraft Gesetzes für die Mitgliedschaft in einem zwischenstaatlichen Organ, ohne Rechenwert.
@@ -152,7 +156,7 @@ def sabbaticalFassung : Datum := ⟨2024, 1, 1⟩
 /-! ## Karenzurlaub (§ 79) -/
 
 /-- Steht der Gewährung eines Karenzurlaubs nichts Gesetzliches entgegen (§ 79 Abs 1 und 1a)? Ein Anspruch folgt daraus
-    nicht, der Urlaub ‚kann‘ gewährt werden.
+    nicht, der Urlaub ‚kann‘ gewährt werden. Die Höchstdauer (Abs 1c, siehe `karenzEnde`) ist hier nicht geprüft.
     @key 20000360/p79/abs1
     @key 20000360/p79/abs1a/satz1 -/
 def karenzurlaubNichtAusgeschlossen (stichtag : Datum) (entgeltlichAnderswo : Bool)
@@ -177,7 +181,8 @@ def frueher (a b : Datum) : Datum := if Datum.le a b then a else b
     Schulpflicht, nach Elternschutzrecht oder kraft Gesetzes (Abs 1d). `zehnJahre`: Tag, an dem mit den früheren
     Karenzurlauben zehn Jahre erreicht sind. `oeffentlicheArbeit`: bezahlte Tätigkeit bei einem anderen Dienstgeber im
     öffentlichen Interesse (Abs 1c letzter Satz, ab 2024). `pflegeBehindertesKind`: Urlaub nach § 79a Abs 1 Z 1, für den
-    die zehn Jahre nicht gelten (§ 79a Abs 2). `beginn`: Beginn des Urlaubs.
+    die zehn Jahre nicht gelten (§ 79a Abs 2); dann nennt das Ergebnis nur die Grenze aus dem Alter des Beamten, nicht das
+    Ende mit dem 40. Geburtstag des Kindes (`anspruchKind`). `beginn`: Beginn des Urlaubs.
     @key 20000360/p79/abs1c
     @key 20000360/p79/abs1d
     @key 20000360/p79a/abs2/satz1 -/
@@ -282,10 +287,12 @@ def monateVorher (antrag beginn : Datum) (monate : Nat) : Wertung :=
       Datum.le (Datum.plusMonate antrag monate) beginn then .offen
   else spaetestensBis antrag (DatumZurueck.monateZurueck beginn monate)
 
-/-- Antrag rechtzeitig (§ 79a Abs 5): nur bei mehr als drei Monaten Karenzurlaub nach Abs 1 Z 1 nötig. -/
+/-- Antrag rechtzeitig (§ 79a Abs 5): eine Frist gilt nur bei mehr als drei Monaten Karenzurlaub nach Abs 1 Z 1. Ohne diese
+    Frist ist ein Antrag bis zum Beginn rechtzeitig, ein späterer offen. -/
 def antragPflegeKindRechtzeitig (monate tage : Nat) (antrag beginn : Datum) : Wertung :=
   if Datum.lt antrag erfasst then .offen
-  else if bisMonate monate tage 3 then .ja else monateVorher antrag beginn 2
+  else if bisMonate monate tage 3 then (if Datum.le antrag beginn then .ja else .offen)
+  else monateVorher antrag beginn 2
 
 /-! ## Familienhospizfreistellung (§ 79b) -/
 
@@ -379,7 +386,8 @@ def kindUnterZwei (geburt annahme : Datum) : Wertung :=
   else if annahme = Datum.geburtstag geburt 2 then .offen
   else .nein
 
-/-- Rechtzeitige Meldung (§ 79c Abs 4): vier Wochen vor dem Antritt, bei Annahme spätestens am Tag der Annahme.
+/-- Rechtzeitige Meldung (§ 79c Abs 4): vier Wochen vor dem Antritt, bei Annahme spätestens am Tag der Annahme (dann ist
+    `antritt` der Tag der Annahme).
     @key 20000360/p79c/abs4 -/
 def meldungRechtzeitig (meldung antritt : Datum) (beiAnnahme : Bool) : Option Wertung :=
   ab meldung erfasst
@@ -466,7 +474,9 @@ def zweiteWoche (tag geburt : Datum) (ersteVerbraucht kind haushalt eigenesWahlP
 /-! ## Sabbatical (§ 82)
 
 `ruhestandsUebergang`: Beamte, die durch Erklärung nach § 15b ausscheiden und vor dem 31. März 1966 geboren sind, haben nach
-der Übergangsbestimmung eine Rahmenzeit von einem Jahr und sechs Monate frei. Für sie gibt es hier keine Antwort (`none`). -/
+der Übergangsbestimmung eine Rahmenzeit von einem Jahr und sechs Monate frei, angetreten nach sechs Monaten. Für Dauer,
+Rahmenzeit und Beginn der Freistellung gibt es für sie hier keine Antwort (`none`). Sind sie vor dem 1. September 1965
+geboren, genügt der Antrag einen Monat vor der Rahmenzeit (`einMonatUebergang` in `sabbaticalAntrag`). -/
 
 /-- Dauer der Freistellung: sechs bis zwölf Monate (§ 82 Abs 1).
     @key 20000360/p82/abs1/satz1 -/
@@ -486,19 +496,21 @@ def dienstzeitErfuellt (eintritt antrag beginn : Datum) : Wertung :=
   else if Datum.le (Datum.plusJahre eintritt 3) beginn then .offen
   else .nein
 
-/-- Antrag rechtzeitig: spätestens drei Monate vor Beginn der Rahmenzeit (§ 82 Abs 2).
+/-- Antrag rechtzeitig: spätestens drei Monate vor Beginn der Rahmenzeit (§ 82 Abs 2). `einMonatUebergang`: Der Beamte
+    scheidet durch Erklärung nach § 15b aus und ist vor dem 1. September 1965 geboren; dann genügt ein Monat
+    (Übergangsbestimmung zu § 82, Anlage 11).
     @key 20000360/p82/abs2/satz1 -/
-def sabbaticalAntrag (antrag beginn : Datum) : Wertung :=
-  if Datum.lt antrag sabbaticalFassung then .offen else monateVorher antrag beginn 3
+def sabbaticalAntrag (antrag beginn : Datum) (einMonatUebergang : Bool) : Wertung :=
+  if Datum.lt antrag sabbaticalFassung then .offen else monateVorher antrag beginn (if einMonatUebergang then 1 else 3)
 
 /-- Wartezeit vor der Freistellung in Jahren Dienstleistung (§ 82 Abs 3): ein Jahr bei zwei oder drei, zwei bei vier oder
-    fünf Jahren Rahmenzeit.
+    fünf Jahren Rahmenzeit. Nur für zulässige Rahmenzeiten (zwei bis fünf Jahre) und nicht für die Übergangsgruppe.
     @key 20000360/p82/abs3/satz1 -/
 def wartejahre (jahre : Nat) : Nat := if jahre ≤ 3 then 1 else 2
 
-/-- Frühester Beginn der Freistellung. -/
+/-- Frühester Beginn der Freistellung; `none` für die Übergangsgruppe und für eine unzulässige Rahmenzeit. -/
 def freistellungAb (rahmenBeginn : Datum) (ruhestandsUebergang : Bool) (jahre : Nat) : Option Datum :=
-  if ruhestandsUebergang then none else ab rahmenBeginn sabbaticalFassung (Datum.plusJahre rahmenBeginn (wartejahre jahre))
+  if ruhestandsUebergang || jahre < 2 || 5 < jahre then none else ab rahmenBeginn sabbaticalFassung (Datum.plusJahre rahmenBeginn (wartejahre jahre))
 
 /-- Die Gründe, aus denen ein Sabbatical endet (§ 82 Abs 6). -/
 inductive EndeGrund where
@@ -537,9 +549,25 @@ theorem fruehkarenz_seit_2025 (f : Frueh) (d : Datum) (hj : 2020 ≤ d.jahr) (h 
   unfold fruehHoechstTage
   rw [ite_eq_right (by omega), ite_eq_left h]
 
-/-- Die Freistellung beginnt frühestens ein Jahr nach Beginn der Rahmenzeit. -/
-theorem sabbatical_fruehestens (jahre : Nat) : 1 ≤ wartejahre jahre ∧ wartejahre jahre ≤ 2 := by
-  unfold wartejahre; split <;> omega
+/-- Wo es eine Antwort gibt, ist die Rahmenzeit zwei bis fünf Jahre lang und die Freistellung beginnt frühestens nach den
+    Wartejahren, also ein oder zwei Jahre nach Beginn der Rahmenzeit. -/
+theorem sabbatical_fruehestens (rb d : Datum) (u : Bool) (jahre : Nat) (h : freistellungAb rb u jahre = some d) :
+    d = Datum.plusJahre rb (wartejahre jahre) ∧ 1 ≤ wartejahre jahre ∧ wartejahre jahre ≤ 2 := by
+  unfold freistellungAb at h
+  split at h
+  · cases h
+  · unfold ab at h
+    split at h
+    · cases h
+    · refine ⟨(Option.some.inj h).symm, ?_⟩
+      unfold wartejahre; split <;> omega
+
+example : (⟨2029, 1, 1⟩ : Datum) = Datum.plusJahre ⟨2027, 1, 1⟩ (wartejahre 4) ∧ 1 ≤ wartejahre 4 ∧ wartejahre 4 ≤ 2 :=
+  sabbatical_fruehestens ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ false 4 (by decide)
+example : freistellungAb ⟨2027, 1, 1⟩ false 1 = none ∧ freistellungAb ⟨2027, 1, 1⟩ false 6 = none := by decide
+example : sabbaticalAntrag ⟨2027, 5, 3⟩ ⟨2027, 7, 1⟩ true = .ja := by decide +kernel
+example : hospizGesamt ⟨2027, 1, 5⟩ .sterbebegleitung 3 0 = some true := hospiz_gesamt _ _ _ _ (by decide)
+example : fruehHoechstTage .annahme ⟨2027, 1, 5⟩ = some 31 := fruehkarenz_seit_2025 _ _ (by decide) (by decide)
 
 example : karenzurlaubNichtAusgeschlossen ⟨2027, 1, 5⟩ false .nein .nein = some .ja := by decide
 example : karenzurlaubNichtAusgeschlossen ⟨2027, 1, 5⟩ true .nein .nein = some .nein := by decide
@@ -659,7 +687,7 @@ example : dienstzeitErfuellt ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 
     ∧ dienstzeitErfuellt ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ = .nein
     ∧ dienstzeitErfuellt ⟨2010, 3, 1⟩ ⟨2023, 1, 1⟩ ⟨2023, 6, 1⟩ = .offen := by decide
 
-example : sabbaticalAntrag ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ sabbaticalAntrag ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ = .nein := by
+example : sabbaticalAntrag ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ false = .ja ∧ sabbaticalAntrag ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ false = .nein := by
   decide +kernel
 
 example : wartejahre 2 = 1 ∧ wartejahre 3 = 1 ∧ wartejahre 4 = 2 ∧ wartejahre 5 = 2 := by decide
@@ -672,7 +700,7 @@ example : sabbaticalEndet ⟨2027, 1, 5⟩ .fruehkarenz .ja = some .nein ∧ sab
 example : sabbaticalDauer ⟨2023, 12, 31⟩ false 6 0 = none ∧ rahmenzeit ⟨2023, 12, 31⟩ false 3 = none
     ∧ sabbaticalEndet ⟨2023, 12, 31⟩ .suspendierung .ja = none ∧ hospizErst ⟨2019, 12, 31⟩ .sterbebegleitung 1 0 = none
     ∧ abberufung ⟨2019, 12, 31⟩ 7 0 .nein = none ∧ freistellungAb ⟨2023, 9, 1⟩ false 4 = none
-    ∧ sabbaticalAntrag ⟨2023, 3, 1⟩ ⟨2024, 6, 1⟩ = .offen ∧ rueckkehrAb ⟨2019, 2, 20⟩ = none
+    ∧ sabbaticalAntrag ⟨2023, 3, 1⟩ ⟨2024, 6, 1⟩ false = .offen ∧ rueckkehrAb ⟨2019, 2, 20⟩ = none
     ∧ meldungRechtzeitig ⟨1999, 3, 1⟩ ⟨2027, 3, 29⟩ false = none := by decide
 
 end AustrianLawLean.KtnDRG.Freistellungen

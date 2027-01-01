@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.LandesNotfallplan
 
 /-!
-# Wiener Katastrophenhilfe- und Krisenmanagementgesetz: externe und interne Notfallpläne (§§ 9, 9a)
+# Wiener Katastrophenhilfe- und Krisenmanagementgesetz: externe Notfallpläne (§§ 9, 9a)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -38,8 +38,8 @@ der Normbezeichnung ‚W-KKG‘: kein Treffer (bei VwGH, VfGH und Justiz nur in 
 
 ## Geltungsbeginn
 
-§ 9 Abs 5 und 6 stehen seit 1. Jänner 2014 in gleichem Sinn; § 9 Abs 3a seit 1. Juni 2015. Frühere Tage:
-`offen`. § 28 (Inkrafttreten des Gesetzes am Tag nach der Kundmachung) nennt keinen Tag.
+§ 9 Abs 5 und 6 stehen seit 1. Jänner 2014 in gleichem Sinn; § 9 Abs 3a seit 1. Juni 2015. Die Fristfunktionen antworten für
+frühere Tage `offen`; `planNoetig` hat kein Datum. § 28 (Inkrafttreten des Gesetzes am Tag nach der Kundmachung) nennt keinen Tag.
 
 ## Nicht modelliert
 
@@ -109,13 +109,13 @@ def ueberpruefungFaellig (letzte heute : Datum) (wesentlicheAenderung : Wertung)
 
 /-! ## Sätze und Beispiele -/
 
-/-- Ein Betrieb der oberen Klasse braucht den Plan, außer die Behörde hat begründet davon abgesehen. -/
+/-- Vier Fälle: obere Klasse ohne Entscheidung, mit begründeter und mit offen begründeter Entscheidung; ein anderer Betrieb. -/
 theorem planNoetig_obereKlasse :
     planNoetig true false .keines = .ja ∧ planNoetig true false (.entschieden true .ja) = .nein ∧
     planNoetig true false (.entschieden true .offen) = .offen ∧ planNoetig false false .keines = .nein := by
   decide
 
-/-- Bei Abfallentsorgungseinrichtungen der Kategorie A ändert eine Entscheidung nichts. -/
+/-- Bei Abfallentsorgungseinrichtungen der Kategorie A ändert eine Entscheidung nichts (ausgewiesen: entfaltet die Definition). -/
 theorem planNoetig_abfall (o : Bool) (a : Absehen) : planNoetig o true a = .ja := by
   simp [planNoetig]
 
@@ -131,7 +131,7 @@ example : planRechtzeitig false ⟨2024, 3, 2⟩ ⟨2030, 1, 1⟩ = .offen := by
 
 example : planNoetig true false (.entschieden false .ja) = .nein := by decide
 
-example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .ja := by decide +kernel
+example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .ja := by decide +kernel
 
 example : auflageReicht ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = .nein := by decide +kernel
 

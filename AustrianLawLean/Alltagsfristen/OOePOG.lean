@@ -31,6 +31,8 @@ def beginn : Zeile → Beginn
   | .sprengelfremdAntrag => .rueckwaertsGewollterBeginn
   | .beitraegeEinspruch => .zustellung
 
+/-- `offen`: Keine der beiden Bestimmungen sagt selbst, ob ein Fristende an einem freien Tag rückt; das Modell rechnet eine
+    Spanne zwischen den in Betracht kommenden Regeln. -/
 def frei : Zeile → Frei
   | .sprengelfremdAntrag => .offen
   | .beitraegeEinspruch => .offen

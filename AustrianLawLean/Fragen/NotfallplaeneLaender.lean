@@ -61,12 +61,12 @@ theorem frage_stmk_ohne_bescheid :
     StmkKSG.Notfallplaene.planNoetig true false (.entschieden false .ja) true = .ja := by
   decide
 
-/-- **Frage:** In Niederösterreich liegt der Entwurf eines externen Notfallplans vom 7. Jänner bis 17. Februar 2027 auf. Ist die
+/-- **Frage:** In Niederösterreich liegt der Entwurf eines externen Notfallplans vom 7. Jänner bis 18. Februar 2027 auf. Ist die
     Auflagedauer lang genug?
-    **Antwort:** Ja, nach Kalendertagen gerechnet: Das sind mit dem ersten und dem letzten Tag genau 42 Tage, also sechs Wochen
+    **Antwort:** Ja. Das sind mit dem ersten und dem letzten Tag 43 Tage, also auch dann sechs Wochen, wenn man wochenweise zählt
     (§ 8 Abs 6 NÖ Katastrophenhilfegesetz 2016). Einsehen kann man den Entwurf während der Amtsstunden. -/
 theorem frage_noe_auflage :
-    NOeKHG.Notfallplaene.auflageReicht ⟨2027, 1, 7⟩ ⟨2027, 2, 17⟩ = .ja := by
+    NOeKHG.Notfallplaene.auflageReicht ⟨2027, 1, 7⟩ ⟨2027, 2, 18⟩ = .ja := by
   decide +kernel
 
 /-- **Frage:** In Niederösterreich wurde der externe Notfallplan eines Betriebs zuletzt am 1. März 2027 geprüft. Seitdem gab es

@@ -22,9 +22,9 @@ Unter den gelesenen Rechtssätzen zu beiden Gesetzen (Stand 30. Dezember 2026) k
 
 ## Befunde
 
-* **Acht Schulen sind das Höchste, auch bei kleinen Schulen** (`neun_schulen_nie`).
+* **Acht Schulen sind das Höchste, auch bei kleinen Schulen** (`neun_schulen_nie`, ausgewiesen: folgt unmittelbar aus der Definition).
 * **Unter 200 Schülerinnen und Schülern geht es nur, wenn die geografische Lage keinen größeren Cluster zulässt und Ausstattung
-  und Personaleinsatz gewährleistet sind** (Beispiele bei `groesseErfuellt`).
+  und Personaleinsatz gewährleistet sind** (`pflichtschulcluster_unter200`).
 
 ## Nicht modelliert
 
@@ -32,7 +32,7 @@ Unter den gelesenen Rechtssätzen zu beiden Gesetzen (Stand 30. Dezember 2026) k
   Bestellung der Leitung und des Organisationsplans (jeweils Abs 5 ff) und die Errichtung durch die Bildungsdirektion.
 -/
 
--- Modultabelle: Pflichtschulcluster: § 27b Oö. POG 1992 und § 10a StPEG 2004, Größe, anzustrebende und sonstige Cluster | `neun_schulen_nie`, `pflichtschulcluster_ab200`
+-- Modultabelle: Pflichtschulcluster: § 27b Oö. POG 1992 und § 10a StPEG 2004, Größe, anzustrebende und sonstige Cluster | `pflichtschulcluster_ab200`, `pflichtschulcluster_unter200`
 
 namespace AustrianLawLean.Grundlagen.Pflichtschulcluster
 
@@ -79,7 +79,7 @@ def anzustreben (l : Lage) : Wertung :=
 def abs4Erfuellt (l : Lage) : Wertung :=
   (l.konferenzenStimmenZu.und l.erhalterStimmenZu).und l.organisationsplanZweckmaessig
 
-/-- Mehr als acht Schulen sind nie vereinbar. -/
+/-- Mehr als acht Schulen sind nie vereinbar. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem neun_schulen_nie (v : Vorhaben) (h : 8 < v.schulen) : groesseErfuellt v = some .nein := by
   unfold groesseErfuellt
   rw [ite_eq_right (by omega), ite_eq_left (Or.inl h)]
@@ -90,6 +90,15 @@ theorem pflichtschulcluster_ab200 (v : Vorhaben) (h2 : 2 ≤ v.schulen) (h8 : v.
   unfold groesseErfuellt
   rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left hu]
 
+/-- Unter 200 Schülerinnen und Schülern passt die Größe genau dann, wenn beide Voraussetzungen der Ausnahme feststehen. -/
+theorem pflichtschulcluster_unter200 (v : Vorhaben) (h2 : 2 ≤ v.schulen) (h8 : v.schulen ≤ 8) (hu : v.schueler < 200) :
+    groesseErfuellt v = some .ja ↔ v.lageZwingt = .ja ∧ v.gewaehrleistet = .ja := by
+  unfold groesseErfuellt
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
+  cases v.lageZwingt <;> cases v.gewaehrleistet <;> decide
+
+example : groesseErfuellt ⟨2, 199, .ja, .ja⟩ = some .ja :=
+  (pflichtschulcluster_unter200 _ (by decide) (by decide) (by decide)).2 ⟨rfl, rfl⟩
 example : groesseErfuellt ⟨9, 900, .ja, .ja⟩ = some .nein := neun_schulen_nie _ (by decide)
 example : groesseErfuellt ⟨3, 200, .nein, .nein⟩ = some .ja :=
   pflichtschulcluster_ab200 _ (by decide) (by decide) (by decide) (by decide)

@@ -26,7 +26,7 @@ theorem frage_ooe_antrag_zu_spaet :
     Sprengelfremd.antragRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 9, 6⟩ ⟨2027, 7, 7⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage (Oberösterreich):** Ihr Kind, das in Oberösterreich zur Schule geht, soll eine Volksschule außerhalb Ihres Sprengels
+/-- **Frage (Oberösterreich):** Ihr Kind, das in Oberösterreich wohnt, soll eine Volksschule außerhalb Ihres Sprengels
 besuchen, und in der eigentlich zuständigen Schule würde dadurch die Mindestzahl für eine Klasse unterschritten. Bekommen Sie
 die Bewilligung der Bildungsdirektion?
     **Antwort:** Nein. Dann muss sie versagt werden, auch wenn die Vorteile für Ihr Kind überwiegen (§ 47 Abs 4 Z 2 des Oö.
@@ -56,8 +56,8 @@ theorem frage_ooe_einspruch :
 Landes für diese Gruppe mehr als 3.000 Euro betragen?
     **Antwort:** Nein. Je Gruppe sind es mindestens 600 und höchstens 3.000 Euro (§ 37a des Steiermärkischen
     Pflichtschulerhaltungsgesetzes 2004). -/
-theorem frage_stmk_zuschuss (a b c : Nat) (h : Cluster.zuschussCent ⟨2027, 1, 1⟩ a b = some c) : c ≤ 300000 :=
-  (Cluster.zuschuss_in_grenzen _ a b c h).2
+theorem frage_stmk_zuschuss (a b c : Nat) (h : Cluster.zuschussCent ⟨2027, 1, 1⟩ a b = some c) : 60000 ≤ c ∧ c ≤ 300000 :=
+  Cluster.zuschuss_in_grenzen _ a b c h
 
 /-- **Frage (Steiermark):** Eine Privatschule, die überwiegend nach dem Lehrplan einer allgemein bildenden Pflichtschule unterrichtet, möchte Räume
 einer öffentlichen Volksschule mitbenützen. Darf der Schulerhalter das zulassen, wenn die Bildungsdirektion zustimmt?
@@ -67,12 +67,12 @@ theorem frage_stmk_privatschule :
     Schulliegenschaften.mitverwendung ⟨2027, 1, 1⟩ Schulliegenschaften.beispielPrivatschule = some .unzulaessig := by
   decide
 
-/-- **Frage (Steiermark):** Das Schulgebäude Ihres Kindes ist nicht benutzbar. Darf der Schulerhalter den Unterricht fünf Wochen
-lang in ein anderes, geeignetes Gebäude verlegen, ohne dass etwas anderes geregelt wird?
+/-- **Frage (Steiermark):** Das Schulgebäude Ihres Kindes ist nicht benutzbar. Darf der Schulerhalter den Unterricht deshalb fünf
+Wochen lang in ein anderes, geeignetes Gebäude verlegen?
     **Antwort:** Nein. Die Verlegung ist auf höchstens vier Wochen begrenzt (§ 53 Abs 6 des Steiermärkischen
     Pflichtschulerhaltungsgesetzes 2004). -/
 theorem frage_stmk_auslagerung :
-    Schulliegenschaften.auslagerung ⟨2027, 1, 1⟩ 35 .ja .ja .ja = some .nein := by
+    Schulliegenschaften.auslagerung ⟨2027, 1, 1⟩ 35 .ja .ja .ja .ja = some .nein := by
   decide
 
 /-- **Frage (Steiermark):** Darf ein Schulcluster aus öffentlichen Pflichtschulen neun Pflichtschulen umfassen?

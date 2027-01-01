@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Gemeinsamer Baustein für die Notfallplan-Regeln der Katastrophenhilfegesetze von Wien, Steiermark und Niederösterreich
 (`WrKHG.Notfallplaene`, `StmkKSG.Notfallplaene`, `NOeKHG.Notfallplaene`). Er enthält keine Gesetzeszitate; welche Bestimmung
-eine Frist anordnet und seit wann, sagt jeweils das Landesmodul. Alle Funktionen nehmen den Geltungsbeginn `ab` der Fassung und
-antworten davor `offen`.
+eine Frist anordnet und seit wann, sagt jeweils das Landesmodul. Die Fristfunktionen nehmen den Geltungsbeginn `ab` der Fassung
+und antworten davor `offen`; `planNoetig` hat kein Datum und beurteilt nur die geltende Fassung.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -20,10 +20,13 @@ Keine Rechtsauskunft. Siehe README.
   Tag eines Monats, ist zwischen dem gleich bezifferten Tag und dem Monatsletzten des Zielmonats `offen`. Fällt der letzte Tag auf
   einen freien Tag, ist zwischen dem vorangehenden Werktag und diesem Tag `offen`; auf einen späteren Tag rückt die Frist nie. Die COVID-Unterbrechung von
   Verfahrensfristen ist auf diese Pflicht des Betreibers nicht angewandt (Lesart: keine Frist in einem anhängigen Verfahren).
-* **Sechs Wochen Auflage (`auflageReicht`)**: 42 Tage, erster und letzter Tag mitgezählt. Ob ein Auflagetag mit Amtsstunden
-  gemeint ist, sagt der Text nicht.
+* **Sechs Wochen Auflage (`auflageReicht`)**: Der Text sagt nicht, wie gezählt wird. Zählt man den ersten Tag mit, genügen 42
+  Tage; nach der Wochenrechnung (§ 32 Abs 2 AVG) erst 43. Genau 42 Tage sind daher `offen`, ab 43 `ja`. Ob ein Auflagetag mit
+  Amtsstunden gemeint ist, sagt der Text ebenfalls nicht.
 * **Alle drei Jahre (`ueberpruefungInFrist`)**: Höchstabstand seit der letzten Überprüfung; `ja` heißt nur, dass dieser Abstand
-  eingehalten ist. Eine wesentliche Änderung des Betriebes verpflichtet unabhängig davon (`ueberpruefungFaellig`).
+  eingehalten ist. Eine wesentliche Änderung des Betriebes verpflichtet unabhängig davon (`ueberpruefungFaellig`). Ob ein Ende an
+  einem freien Tag rückt, ordnet das Gesetz nicht an: bis zum folgenden Werktag `offen`, ebenso bei Fristen, die das Frühjahr 2020
+  berühren.
 -/
 -- Modultabelle: Gemeinsame Fristen der externen Notfallpläne (Wien, Steiermark, Niederösterreich) | `planRechtzeitig_grenze_beispiel`, `auflageReicht_grenze`
 
@@ -61,11 +64,12 @@ def informationenRechtzeitig (ab inbetriebnahme geliefert : Datum) : Wertung :=
     let spaet := (informationenLetzterTagSpaet inbetriebnahme).toTag
     if geliefert.toTag ≤ frueh then .ja else if spaet < geliefert.toTag then .nein else .offen
 
-/-- Liegt der Entwurf mindestens sechs Wochen auf? `erster` und `letzter` sind die Tage der Auflage. Vor `ab` oder bei
-verkehrter Reihenfolge `offen`. -/
+/-- Liegt der Entwurf mindestens sechs Wochen auf? `erster` und `letzter` sind die Tage der Auflage. `ja` ab 43 Tagen, bei genau
+42 Tagen `offen` (Zählweise), vor `ab` oder bei verkehrter Reihenfolge `offen`. -/
 def auflageReicht (ab erster letzter : Datum) : Wertung :=
   if Datum.lt erster ab || Datum.lt letzter erster then .offen
-  else if Datum.le (erster.plusTage 41) letzter then .ja else .nein
+  else if Datum.le (erster.plusTage 42) letzter then .ja
+  else if Datum.le (erster.plusTage 41) letzter then .offen else .nein
 
 /-- Liegt `heute` noch im Höchstabstand von drei Jahren seit der Überprüfung `letzte`? Vor `ab` oder bei `heute` vor `letzte`
 `offen`. Lag die letzte Überprüfung vor `ab`, ist das Ergebnis `nein`, sobald seit `ab` mehr als drei Jahre ohne
@@ -77,9 +81,10 @@ def ueberpruefungInFrist (ab letzte heute : Datum) : Wertung :=
   else GrundverkehrFrist.behoerdenfrist letzte (letzte.plusJahre 3) heute
 
 /-- Ist eine Überprüfung jetzt geboten? Bei einer wesentlichen Änderung des Betriebes seit der letzten Überprüfung oder nach
-Ablauf des Höchstabstands. `nein` nur, wenn beides feststeht. -/
+Ablauf des Höchstabstands. `nein` nur, wenn beides feststeht; vor `ab` `offen`. -/
 def ueberpruefungFaellig (ab letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
-  (ueberpruefungInFrist ab letzte heute).nicht.oder wesentlicheAenderung
+  if Datum.lt heute ab then .offen
+  else (ueberpruefungInFrist ab letzte heute).nicht.oder wesentlicheAenderung
 
 /-- Eine Entscheidung der Behörde, dass kein externer Notfallplan nötig ist. -/
 inductive Absehen where
@@ -99,27 +104,30 @@ def planNoetig : Absehen → Wertung
 
 /-! ## Sätze und Beispiele -/
 
-/-- Beispiel mit Freitag als letztem Tag: Der Plan ist am 1. März 2030 rechtzeitig, am Samstag und am Montag `offen`, am
-Dienstag nicht mehr. -/
+/-- Ende an einem Freitag (1. März 2030): rechtzeitig am Freitag, nicht mehr am Samstag. Ende an einem Samstag (2. März 2030):
+rechtzeitig am Samstag, am Montag `offen`, am Dienstag nicht mehr. -/
 theorem planRechtzeitig_grenze_beispiel :
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 1⟩ ⟨2030, 3, 1⟩ = .ja ∧
+    planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 1⟩ ⟨2030, 3, 2⟩ = .nein ∧
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .ja ∧
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 4⟩ = .offen ∧
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 5⟩ = .nein := by
   decide +kernel
 
-/-- Genau 42 Tage genügen, 41 nicht. -/
+/-- 43 Tage genügen, 42 sind wegen der Zählweise offen, 41 genügen nicht. -/
 theorem auflageReicht_grenze :
-    auflageReicht ⟨2017, 7, 7⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .ja ∧
+    auflageReicht ⟨2017, 7, 7⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .ja ∧
+    auflageReicht ⟨2017, 7, 7⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .offen ∧
     auflageReicht ⟨2017, 7, 7⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = .nein := by
   decide +kernel
 
-/-- Vor der Fassung antwortet keine der Fristfunktionen mit `ja` oder `nein`. -/
+/-- Beispiele vor der Fassung: Die Fristfunktionen antworten weder mit `ja` noch mit `nein`. -/
 theorem vorFassung_offen :
     planRechtzeitig ⟨2017, 7, 7⟩ ⟨2017, 7, 6⟩ ⟨2018, 1, 1⟩ = .offen ∧
     auflageReicht ⟨2017, 7, 7⟩ ⟨2017, 7, 6⟩ ⟨2017, 9, 1⟩ = .offen ∧
     ueberpruefungInFrist ⟨2017, 7, 7⟩ ⟨2017, 7, 6⟩ ⟨2018, 1, 1⟩ = .offen ∧
-    informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2018, 1, 1⟩ ⟨2017, 7, 6⟩ = .offen := by
+    informationenRechtzeitig ⟨2017, 7, 7⟩ ⟨2018, 1, 1⟩ ⟨2017, 7, 6⟩ = .offen ∧
+    ueberpruefungFaellig ⟨2017, 7, 7⟩ ⟨2010, 1, 1⟩ ⟨2012, 1, 1⟩ .ja = .offen := by
   decide +kernel
 
 -- Stichtag 1. Juli 2017, vor der Fassung: keine Antwort, obwohl erst nach ihm geliefert wurde.
@@ -169,6 +177,8 @@ theorem planNoetig_nein_gdw (a : Absehen) : planNoetig a = .nein ↔ a = .entsch
   cases a with
   | keines => simp [planNoetig]
   | entschieden f b => cases f <;> cases b <;> simp [planNoetig]
+
+example : planNoetig (.entschieden true .ja) = .nein := (planNoetig_nein_gdw _).mpr rfl
 
 example : planNoetig (.entschieden false .ja) = .ja := by decide
 

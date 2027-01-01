@@ -18,7 +18,8 @@ open AustrianLawLean.KtnDRG
 
 /-- **Frage:** Sie sind Landesbeamtin in Kärnten und waren im Urlaub vier Kalendertage krank. Bekommen Sie alle vier Tage
     zurück? **Antwort:** Ja, wenn Sie nicht vorsätzlich oder grob fahrlässig krank wurden, die Meldung und den Nachweis
-    erbracht haben und keine Nebenarbeit die Krankheit verursacht hat. Es zählen die Stunden, die Sie laut Dienstplan an diesen
+    erbracht haben und keine Nebenarbeit, die dem Erholungszweck widerspricht, die
+    Krankheit verursacht hat. Es zählen die Stunden, die Sie laut Dienstplan an diesen
     Tagen gearbeitet hätten, bei drei Tagen dagegen nichts (§ 76 Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_krank_im_urlaub :
     Erholungsurlaub.gutschrift 2027 4 32 .nein .ja .nein = some 32
@@ -29,11 +30,10 @@ theorem frage_ktn_krank_im_urlaub :
     **Antwort:** Nein. Der Verfall tritt nicht ein, wenn weder Vorgesetzte noch Dienstbehörde rechtzeitig, unmissverständlich
     und nachweislich auf den Verbrauch hingewirkt haben (§ 74 Abs 2 Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_urlaub_ohne_hinweis :
-    Erholungsurlaub.verfallen 2026 false 0 .nein ⟨2028, 1, 1⟩ ≠ .ja :=
-  Erholungsurlaub.ohne_hinwirken_kein_verfall _ _ _ _
+    Erholungsurlaub.verfallen 2026 false 0 .nein ⟨2028, 1, 1⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Sie sind Landesbeamtin in Kärnten. Bis wann müssen Sie den Urlaub aus dem Jahr 2026 verbraucht haben?
-    **Antwort:** Bis zum 31. Dezember 2027, wenn Sie darauf hingewiesen wurden und nichts Besonderes vorliegt. Ein Jahr mehr
+/-- **Frage:** Sie sind Landesbeamtin in Kärnten. Müssen Sie den Urlaub aus dem Jahr 2026 bis zum 31. Dezember 2027
+    verbraucht haben? **Antwort:** Ja, wenn Sie darauf hingewiesen wurden und nichts Besonderes vorliegt. Ein Jahr mehr
     gibt es etwa bei Krankheit oder aus dienstlichen Gründen, und eine Elternkarenz schiebt den Tag hinaus (§ 74 Kärntner
     Dienstrechtsgesetz). -/
 theorem frage_ktn_urlaub_frist :
@@ -53,11 +53,14 @@ theorem frage_ktn_schwiegermutter :
     frühere Geburten ist es offen (§ 79c Abs 2a Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_fruehkarenz_partnerin :
     Freistellungen.fruehHoechstTage .mitPartnerin ⟨2027, 3, 10⟩ = some 31
-      ∧ Freistellungen.fruehHoechstTage .mitPartnerin ⟨2025, 11, 30⟩ = none := by decide
+      ∧ Freistellungen.imDrittenMonat ⟨2027, 3, 10⟩ ⟨2027, 6, 9⟩ = .ja
+      ∧ Freistellungen.fruehHoechstTage .mitPartnerin ⟨2025, 11, 30⟩ = none := by decide +kernel
 
 /-- **Frage:** Sie wollen in Kärnten als Landesbeamter ein Sabbatical mit vier Jahren Rahmenzeit. Dürfen Sie die freie Zeit
     gleich am Anfang nehmen? **Antwort:** Nein. Bei vier oder fünf Jahren Rahmenzeit müssen Sie zuerst zwei Jahre Dienst
     geleistet haben, bei zwei oder drei Jahren eines (§ 82 Abs 3 Kärntner Dienstrechtsgesetz). -/
-theorem frage_ktn_sabbatical_beginn : Freistellungen.wartejahre 4 = 2 ∧ Freistellungen.wartejahre 2 = 1 := by decide
+theorem frage_ktn_sabbatical_beginn :
+    Freistellungen.freistellungAb ⟨2027, 1, 1⟩ false 4 = some ⟨2029, 1, 1⟩
+      ∧ Freistellungen.freistellungAb ⟨2027, 1, 1⟩ false 2 = some ⟨2028, 1, 1⟩ := by decide +kernel
 
 end AustrianLawLean.Fragen.KtnDienstrechtUrlaub

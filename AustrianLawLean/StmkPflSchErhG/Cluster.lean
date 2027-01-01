@@ -39,7 +39,7 @@ Unter den gelesenen Rechtssätzen zum Gesetz (Stand 30. Dezember 2026) keiner zu
 ## Nicht modelliert
 
 * § 10a Abs 1 (Zuständigkeit) und Abs 5 bis 7 (Leitung und Personal), § 33 Abs 1 Z 1 bis 5 (Aufzählung der Kostenarten mit
-  ‚insbesondere‘), § 46 Abs 6 bis 8 und 11 (Wahlrecht, Entsendung, Einberufung, Ersatzmitglieder).
+  ‚insbesondere‘), § 46 Abs 5 (Ausschuss der Polytechnischen Schulen), Abs 6 bis 8 und 11 (Wahlrecht, Entsendung, Einberufung, Ersatzmitglieder).
 * § 37a Satz 2 und 3: Der Aufwand ist mit dem Antrag bis spätestens Ende des Unterrichtsjahres nachzuweisen, ausgezahlt wird
   bis Ende des laufenden Kalenderjahres; eine Folge der Verspätung nennt der Text nicht. `zuschussCent` setzt den Antrag eines
   Schulerhalters einer öffentlichen allgemein bildenden Pflichtschule voraus.
@@ -74,7 +74,7 @@ def zuschussCent (stichtag : Datum) (schueler oeffnungstage : Nat) : Option Nat 
   else some (max 60000 (min 300000 (3000 * schueler * oeffnungstage)))
 
 /-- § 33 Abs 1: Sind Auszahlungen (Cent) solche eines Schulinfrastrukturvorhabens, gemessen an den Sachanlagen (Cent)
-    des zweitvorangegangenen Haushaltsjahres? -/
+    des zweitvorangegangenen Haushaltsjahres? Vorausgesetzt ist, dass die Auszahlung ein Schulinfrastrukturvorhaben betrifft. -/
 def infrastrukturSchwelle (stichtag : Datum) (auszahlung sachanlagen : Nat) : Option Wertung :=
   if Datum.lt stichtag bauvorhabenGiltAb then none
   else some <|

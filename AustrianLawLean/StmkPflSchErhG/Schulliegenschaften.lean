@@ -10,7 +10,7 @@ Fassung: § 53 (`LST40022929`), Gesetzesnummer `20000173`. Zu den Tagen siehe �
 
 § 53 Abs 2: Der Schulerhalter darf die Räume im Einvernehmen mit der Schulleitung „einer längstens drei Monate währenden
 Mitverwendung für schulfremde Zwecke zuführen, wenn dadurch die Verwendung für Schulzwecke nicht beeinträchtigt wird“; länger
-braucht es die Bewilligung der Bildungsdirektion; eine überwiegend nach Pflichtschullehrplan geführte Privatschule ist
+braucht es die Bewilligung der Bildungsdirektion; eine überwiegend nach dem Lehrplan einer allgemein bildenden Pflichtschule geführte Privatschule ist
 ausgeschlossen. Abs 6: Bei Unbenutzbarkeit höchstens vier Wochen in andere Gebäude.
 
 ## Lesarten (nicht im Wortlaut entschieden)
@@ -113,17 +113,17 @@ def mitverwendung (stichtag : Datum) (m : Mitverwendung) : Option Ergebnis :=
         if m.bewilligungBildungsdirektion && decide (kurzErfuellt = .ja) then .zulaessig else .offen
 
 /-- Abs 2 und 5: Kommt eine Aufhebung der Widmung (mit Bewilligung der Bildungsdirektion) in Betracht? Zum Betrieb einer
-    überwiegend nach Pflichtschullehrplan geführten Privatschule ist sie unzulässig. Von Amts wegen darf die Bildungsdirektion
+    überwiegend nach dem Lehrplan einer allgemein bildenden Pflichtschule geführten Privatschule ist sie unzulässig. Von Amts wegen darf die Bildungsdirektion
     nur anordnen, wenn die Räume nicht mehr geeignet sind (`entbehrlich := .nein`). -/
 def widmungAufhebbar (fuerPflichtschulPrivatschule : Bool) (entbehrlich nichtGeeignet : Wertung) : Wertung :=
   if fuerPflichtschulPrivatschule then .nein else entbehrlich.oder nichtGeeignet
 
-/-- Abs 6: Ist die Auslagerung des Unterrichts zulässig? `tage` zählt ab dem ersten Tag. -/
-def auslagerung (stichtag : Datum) (tage : Nat) (unbenutzbar keineGefaehrdung zumutbar : Wertung) : Option Wertung :=
+/-- Abs 6: Ist die Auslagerung des Unterrichts zulässig? `tage` zählt ab dem ersten Tag; `geeignet` betrifft die anderen Gebäude. -/
+def auslagerung (stichtag : Datum) (tage : Nat) (unbenutzbar geeignet keineGefaehrdung zumutbar : Wertung) : Option Wertung :=
   if Datum.lt stichtag giltAb then none
-  else some (if 28 < tage then .nein else (unbenutzbar.und keineGefaehrdung).und zumutbar)
+  else some (if 28 < tage then .nein else ((unbenutzbar.und geeignet).und keineGefaehrdung).und zumutbar)
 
-/-- Eine überwiegend nach Pflichtschullehrplan geführte Privatschule ist nie zulässig, auch mit Bewilligung. -/
+/-- Eine überwiegend nach dem Lehrplan einer allgemein bildenden Pflichtschule geführte Privatschule ist nie zulässig, auch mit Bewilligung. -/
 theorem privatschule_nie (s : Datum) (m : Mitverwendung) (hz : m.zweck = .pflichtschulPrivatschule) :
     mitverwendung s m ≠ some .zulaessig := by
   unfold mitverwendung
@@ -137,7 +137,7 @@ def musterMitverwendung : Mitverwendung :=
     beeintraechtigtNicht := .ja, bewilligungBildungsdirektion := false,
     durchVerordnungZugelassen := false }
 
-/-- Eine Privatschule nach Pflichtschullehrplan mit Bewilligung. -/
+/-- Eine Privatschule nach dem Lehrplan einer allgemein bildenden Pflichtschule mit Bewilligung. -/
 def beispielPrivatschule : Mitverwendung :=
   { musterMitverwendung with
     zweck := Zweck.pflichtschulPrivatschule
@@ -169,8 +169,9 @@ example : mitverwendung ⟨2027, 1, 1⟩ { musterMitverwendung with
       letzter := ⟨2027, 6, 1⟩, bewilligungBildungsdirektion := true } = some .zulaessig ∧
     mitverwendung ⟨2027, 1, 1⟩ { musterMitverwendung with
       einvernehmenSchulleitung := false, durchVerordnungZugelassen := true } = some .zulaessig := by decide
-example : auslagerung ⟨2027, 1, 1⟩ 28 .ja .ja .ja = some .ja ∧ auslagerung ⟨2027, 1, 1⟩ 29 .ja .ja .ja = some .nein ∧
-    auslagerung ⟨2027, 1, 1⟩ 7 .ja .nein .ja = some .nein ∧ auslagerung ⟨2027, 1, 1⟩ 7 .ja .ja .offen = some .offen ∧
-    auslagerung ⟨2018, 8, 31⟩ 7 .ja .ja .ja = none := by decide
+example : auslagerung ⟨2027, 1, 1⟩ 28 .ja .ja .ja .ja = some .ja ∧ auslagerung ⟨2027, 1, 1⟩ 29 .ja .ja .ja .ja = some .nein ∧
+    auslagerung ⟨2027, 1, 1⟩ 7 .ja .nein .ja .ja = some .nein ∧ auslagerung ⟨2027, 1, 1⟩ 7 .ja .ja .nein .ja = some .nein ∧
+    auslagerung ⟨2027, 1, 1⟩ 7 .ja .ja .ja .offen = some .offen ∧
+    auslagerung ⟨2018, 8, 31⟩ 7 .ja .ja .ja .ja = none := by decide
 
 end AustrianLawLean.StmkPflSchErhG.Schulliegenschaften
