@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Berufshaftpflichtversicherung (§ 52d)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 52d.
+§ 52d (`NOR40205091`).
 
 Zitate:
 * **§ 52d Abs 1 ÄrzteG:** „Eine freiberufliche ärztliche Tätigkeit darf erst nach Abschluss und Nachweis einer

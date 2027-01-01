@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Ordinationsgemeinschaft und Gruppenpraxis (§§ 52 bis 52c)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 52, § 52a (`NOR40211905`), § 52b (`NOR40258973`), § 52c (`NOR40279711`). Der Gruppenpraxis-Einzelvertrag mit der
+§ 52 (`NOR40080325`), § 52a (`NOR40211905`), § 52b (`NOR40258973`), § 52c (`NOR40279711`). Der Gruppenpraxis-Einzelvertrag mit der
 Österreichischen Gesundheitskasse steht im ASVG und ist hier nicht Gegenstand.
 
 Zitate:

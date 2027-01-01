@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Amtsärzte, Demonstrationen, Berufsbezeichnungen (§§ 41 bis 44, 262)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 41, § 42, § 43, § 44; § 262 (`NOR40279722`), die Bezeichnung „Fachärztin für Allgemeinmedizin und Familienmedizin“. § 41
+§ 41 (`NOR40279707`), § 42 (`NOR40022857`), § 43 (`NOR40258967`), § 44 (`NOR40243890`); § 262 (`NOR40279722`), die Bezeichnung „Fachärztin für Allgemeinmedizin und Familienmedizin“. § 41
 Abs 8 gilt in der Fassung des BGBl. I Nr. 65/2026 seit dem Tag nach der Kundmachung (§ 254c Abs 2), § 262 Abs 1, 2, 4
 bis 6 seit 1. Jänner 2025 (§ 263 Abs 2), Abs 3 seit 1. Juni 2026 (§ 263 Abs 3).
 

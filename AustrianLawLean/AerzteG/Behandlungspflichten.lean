@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Ärztegesetz 1998: Behandlungspflichten, Qualität, e-card, Sterbende, Rücktritt (§§ 49 bis 50)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 49 (`NOR40279709`, in Kraft seit 30. Juli 2026), § 49a, § 50. Die Übertragung an Gesundheitsberufe, die
+§ 49 (`NOR40279709`, in Kraft seit 30. Juli 2026), § 49a (`NOR40211904`), § 50 (`NOR12142688`). Die Übertragung an Gesundheitsberufe, die
 Studierenden (§ 49 Abs 3 bis 5) und die Meldefrist stehen in `AerzteG.Berufspflichten`.
 
 Zitate:

@@ -8,7 +8,7 @@ import AustrianLawLean.AerzteG.Berufsberechtigung
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
 § 23 (aufgehoben), § 24 (`NOR40260697`), § 25 (`NOR40071962`), § 26 (`NOR40260698`), § 27
-(`NOR40279703`), § 27a (`NOR40279704`), § 27b (`NOR40279705`), § 29, § 30. § 27 Abs 1, § 27a Abs 2 und § 27b Abs 2
+(`NOR40279703`), § 27a (`NOR40279704`), § 27b (`NOR40279705`), § 29 (`NOR40225251`), § 30 (`NOR40179651`). § 27 Abs 1, § 27a Abs 2 und § 27b Abs 2
 in der Fassung des BGBl. I Nr. 65/2026 gelten seit dem Tag nach der Kundmachung (§ 254c Abs 2).
 
 Zitate:
@@ -162,7 +162,7 @@ def oeffentlich : Listendatum → Wertung
   | .uebrigeBerufsausuebungsHinweise => .offen
   | .geburtsdatum | .staatsangehoerigkeit | .hauptwohnsitz | .weitereTaetigkeiten45 | .gruppenpraxen => .nein
 
-/-- @key 10011138/p27/abs1/z1-18
+/-- @key 10011138/p27/abs1/z1-18, 10011138/p27/abs1/z12a
     @key 10011138/p27/abs13
     § 27 Abs 13: Die Dienstgeber geben mit den Meldungen zur Sozialversicherung die Daten der Z 2 bis 6, 8 und 10
     bekannt. -/

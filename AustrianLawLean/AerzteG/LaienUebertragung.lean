@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Übertragung ärztlicher Tätigkeiten an Angehörige und Betreuungskräfte (§§ 50a, 50b)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 50a, § 50b (`NOR40254183`).
+§ 50a (`NOR40185104`), § 50b (`NOR40254183`).
 
 Zitate:
 * **§ 50a Abs 2 ÄrzteG:** „Eine berufsmäßige Ausübung der nach Abs. 1 übertragenen ärztlichen Tätigkeiten, auch im

@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Berufssitz, Dienstort, Wohnsitz, Anstellung in Ordinationen (§§ 45 bis 47a)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 45, § 46, § 47, § 47a (`NOR40279708`).
+§ 45 (`NOR40258968`), § 46 (`NOR12142684`), § 47 (`NOR40258969`), § 47a (`NOR40279708`).
 
 Zitate:
 * **§ 45 Abs 3 ÄrzteG** (Auszug): „Der Arzt für Allgemeinmedizin, approbierte Arzt oder Facharzt darf nur zwei

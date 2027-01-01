@@ -363,12 +363,14 @@ import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Berufssitz
 import AustrianLawLean.AerzteG.Dienstleistung
 import AustrianLawLean.AerzteG.Dokumentation
+import AustrianLawLean.AerzteG.Erloeschen
 import AustrianLawLean.AerzteG.Facharztausbildung
 import AustrianLawLean.AerzteG.Haftpflicht
 import AustrianLawLean.AerzteG.Heilbehandlung
 import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
+import AustrianLawLean.AerzteG.Ordinationspflichten
 import AustrianLawLean.AerzteG.Sonderberechtigungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit

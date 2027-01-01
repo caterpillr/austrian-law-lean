@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Arbeitsmedizin und Notarzt (§§ 38 bis 40b)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 38, § 39, § 40, § 40a, § 40b.
+§ 38 (`NOR40250633`), § 39 (`NOR40114441`), § 40 (`NOR40211900`), § 40a (`NOR40211901`), § 40b (`NOR40211902`).
 
 Zitate:
 * **§ 40 Abs 2** (Auszug): „haben im Rahmen einer zumindest 33monatigen ärztlichen Berufsausübung als notärztliche

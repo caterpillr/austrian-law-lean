@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Ärztegesetz 1998: Umfang der Berechtigung, Sonderfach und Sonderberechtigungen (§§ 31, 34 bis 36b)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 31, § 34, § 35, § 36, § 36a, § 36b; ergänzend § 254c Abs 1 (`NOR40279723`). § 31 Abs 1 bis 3
+§ 31 (`NOR40279706`), § 34 (`NOR40165455`), § 35 (`NOR40225252`), § 36 (`NOR40250631`), § 36a (`NOR40106867`), § 36b (`NOR40253679`); ergänzend § 254c Abs 1 (`NOR40279723`). § 31 Abs 1 bis 3
 in der Fassung des BGBl. I Nr. 65/2026 gilt rückwirkend seit dem 1. Juni 2026; die Fassung davor ist nicht gelesen.
 
 Zitate:
