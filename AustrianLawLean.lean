@@ -471,6 +471,7 @@ import AustrianLawLean.Alltagsfristen.BSVG3
 import AustrianLawLean.Alltagsfristen.BSVG4
 import AustrianLawLean.Alltagsfristen.BSVG5
 import AustrianLawLean.Alltagsfristen.BSVG6
+import AustrianLawLean.Alltagsfristen.BSVG7
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -1404,6 +1405,7 @@ import AustrianLawLean.Betraege.BSVG2
 import AustrianLawLean.Betraege.BSVG4
 import AustrianLawLean.Betraege.BSVG5
 import AustrianLawLean.Betraege.BSVG6
+import AustrianLawLean.Betraege.BSVG7
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1770,6 +1772,9 @@ import AustrianLawLean.BSVG.KvZahnReha
 import AustrianLawLean.BSVG.Meldung
 import AustrianLawLean.BSVG.Pflicht
 import AustrianLawLean.BSVG.PvAlterspension
+import AustrianLawLean.BSVG.PvAusgleichszulage
+import AustrianLawLean.BSVG.PvAusgleichszulageBetrieb
+import AustrianLawLean.BSVG.PvAusgleichszulageVerfahren
 import AustrianLawLean.BSVG.PvBemessung
 import AustrianLawLean.BSVG.PvErstattung
 import AustrianLawLean.BSVG.PvErwerbsunfaehigkeit
@@ -2794,6 +2799,7 @@ import AustrianLawLean.Fragen.BauAbstaendeAufzug
 import AustrianLawLean.Fragen.Bauen
 import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.Fragen.BauenZaunPv
+import AustrianLawLean.Fragen.Bauernausgleichszulage
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Bauernkrankenversicherung
 import AustrianLawLean.Fragen.Bauernleistungen
@@ -3731,6 +3737,7 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.UrheberrechtAusnahmen
 import AustrianLawLean.Fragen.UrheberrechtDurchsetzung
+import AustrianLawLean.Fragen.UrheberrechtVertraege
 import AustrianLawLean.Fragen.UrheberrechtVerwerten
 import AustrianLawLean.Fragen.UrheberrechtWerkUndUrheber
 import AustrianLawLean.Fragen.Urlaub
@@ -5489,6 +5496,7 @@ import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.BgldKJHEV
 import AustrianLawLean.Meldepflichten.BgldLBetrG
 import AustrianLawLean.Meldepflichten.BSVG1
+import AustrianLawLean.Meldepflichten.BSVG7
 import AustrianLawLean.Meldepflichten.DevG
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
@@ -8136,21 +8144,28 @@ import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.URG.Verfahren
 import AustrianLawLean.URG.Wirkungen
 import AustrianLawLean.UrhG.Auskunft
+import AustrianLawLean.UrhG.Auslegungsregeln
 import AustrianLawLean.UrhG.BarrierefreiUndDataMining
 import AustrianLawLean.UrhG.Bildnis
 import AustrianLawLean.UrhG.BildUndKunst
 import AustrianLawLean.UrhG.Briefschutz
+import AustrianLawLean.UrhG.Computerprogramme
 import AustrianLawLean.UrhG.Darbietungen
 import AustrianLawLean.UrhG.DarbietungenFrei
 import AustrianLawLean.UrhG.Datenbank
+import AustrianLawLean.UrhG.Datenbankwerke
 import AustrianLawLean.UrhG.Durchsetzung
+import AustrianLawLean.UrhG.FaireVerguetung
+import AustrianLawLean.UrhG.Filmwerke
 import AustrianLawLean.UrhG.Folgerecht
 import AustrianLawLean.UrhG.FreieWerke
 import AustrianLawLean.UrhG.GeistigeInteressen
 import AustrianLawLean.UrhG.Geldansprueche
 import AustrianLawLean.UrhG.Lichtbild
+import AustrianLawLean.UrhG.Lizenzen
 import AustrianLawLean.UrhG.NachrichtenUndTitel
 import AustrianLawLean.UrhG.Nutzung
+import AustrianLawLean.UrhG.PauschalUndInsolvenz
 import AustrianLawLean.UrhG.Plattformen
 import AustrianLawLean.UrhG.Presseveroeffentlichung
 import AustrianLawLean.UrhG.Quellenangabe
@@ -8170,6 +8185,7 @@ import AustrianLawLean.UrhG.VeranstalterUndSendung
 import AustrianLawLean.UrhG.Vervielfaeltigung
 import AustrianLawLean.UrhG.Verwertungsrechte
 import AustrianLawLean.UrhG.Werk
+import AustrianLawLean.UrhG.Werknutzungsrechte
 import AustrianLawLean.UrhG.Wiedergabe
 import AustrianLawLean.UrlG.Anspruch
 import AustrianLawLean.UrlG.Antritt2

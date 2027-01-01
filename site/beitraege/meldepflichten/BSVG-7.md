@@ -1,0 +1,2 @@
+## Änderungen bei Leistungen
+| Sie beziehen als Bäuerin oder Bauer (BSVG) eine Ausgleichszulage, und Einkommen oder Richtsatz ändern sich. | Versicherungsträger | Pflicht: binnen zwei Wochen, bei Erwerbseinkommen (nicht bei Waisenpension) binnen sieben Tagen. | wer die Zulage bekommt | [§ 146 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40114666/NOR40114666.html) · [§ 18 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043366/NOR40043366.html) · [Modell](AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean) |

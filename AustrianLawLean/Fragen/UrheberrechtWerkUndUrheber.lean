@@ -49,7 +49,7 @@ theorem urhg_lied_zu_zweit :
 
 open UrhG.Urheber UrhG.Werk in
 /-- **Frage:** Jemand hat gegen Bezahlung oder als meine Arbeitnehmerin in Österreich ein Werk für mich geschaffen. Gehört das Urheberrecht mir?
-    **Antwort:** Nein. Urheber ist, wer das Werk geschaffen hat (§ 10 Abs 1 UrhG), und das Urheberrecht lässt sich unter Lebenden nicht übertragen (§ 23 Abs 3 UrhG). Ob Sie das Werk nutzen dürfen, ist eine eigene Frage der Vereinbarung. Eigene Regeln gibt es für Computerprogramme im Dienstverhältnis zugunsten des Dienstgebers (§ 40b UrhG) und für die Mitwirkung an Filmen zugunsten des Filmherstellers (§ 38 UrhG). -/
+    **Antwort:** Nein. Urheber ist, wer das Werk geschaffen hat (§ 10 Abs 1 UrhG), und das Urheberrecht lässt sich unter Lebenden nicht übertragen (§ 23 Abs 3 UrhG). Ob Sie das Werk nutzen dürfen, ist eine eigene Frage der Vereinbarung. Eigene Regeln gibt es für Computerprogramme und Datenbankwerke im Dienstverhältnis zugunsten des Dienstgebers (§§ 40b, 40f Abs 3 UrhG) und für die Mitwirkung an Filmen zugunsten des Filmherstellers (§ 38 UrhG). -/
 theorem urhg_werk_fuer_mich :
     kannOriginaerUrheberSein .juristischePerson = false ∧ kannOriginaerUrheberSein .mensch = true ∧ uebergang .unterLebenden = .keinUebergang := by decide
 

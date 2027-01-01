@@ -2320,6 +2320,124 @@
       "dateien": [
         "AustrianLawLean/BSVG/PvWanderversicherung.lean"
       ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40270632",
+      "hash": "sha256:d0c9fa6b1e89fbe0f38722f72b484d154e9d717e880ab38a2d7cd104a8136aaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulage.lean",
+        "AustrianLawLean/BSVG/PvAusgleichszulageBetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40270633",
+      "hash": "sha256:494f2382bf525546552acc75c66b4dec19fbcd044d97ffdc28cee60a1647c3ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40270634",
+      "hash": "sha256:19a4f3c09f6e4475ad6bc16fee30642520bd73a4644ba2acd96edb954fa96e41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulage.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40006194",
+      "hash": "sha256:803e1b0c852122f537e295b0d84ebddf23daf5356e4be3c5ac7752831e68c35b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40270635",
+      "hash": "sha256:388b9b8c2ae01bd82f67a2d7ee94a31242383a5ad764194da2d15c26c6177b05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40006196",
+      "hash": "sha256:3ff8008d3b33972d0394c6096749cae407abc1b0a825e445c25924b66b9df250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40114666",
+      "hash": "sha256:ff361510fb5c3362db7baa5d243aa0dd850148e9c3a92a5724fd01db976edcbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40006198",
+      "hash": "sha256:bfa558303815f04adc53210fef6518117971d3c95ec4f9a33b5b7753275cdb10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "147a",
+      "dokumentnummer": "NOR40270636",
+      "hash": "sha256:aca32b9925a69085e3266b323080b2aeb87bfc21effba0c7ad1eec1c0025898f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
+      ]
     }
   ],
   "judikatur": [
