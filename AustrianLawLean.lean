@@ -1797,6 +1797,11 @@ import AustrianLawLean.BSVG.PvZeiten
 import AustrianLawLean.BSVG.Ruhen
 import AustrianLawLean.BSVG.TraegerBeziehungen
 import AustrianLawLean.BSVG.Uebergang1979
+import AustrianLawLean.BSVG.UebergangAlterspension
+import AustrianLawLean.BSVG.UebergangLeistung
+import AustrianLawLean.BSVG.UebergangNovellen
+import AustrianLawLean.BSVG.UebergangSchluss
+import AustrianLawLean.BSVG.UebergangVersicherung
 import AustrianLawLean.BSVG.UvBehandlung
 import AustrianLawLean.BSVG.UvGeld
 import AustrianLawLean.BSVG.UvRente
@@ -2825,6 +2830,7 @@ import AustrianLawLean.Fragen.Bauernpensionsleistungen
 import AustrianLawLean.Fragen.Bauernpensionszeiten
 import AustrianLawLean.Fragen.Bauernrehabilitation
 import AustrianLawLean.Fragen.Bauernrueckstaende
+import AustrianLawLean.Fragen.Bauernuebergang
 import AustrianLawLean.Fragen.Bauernunfallversicherung
 import AustrianLawLean.Fragen.Bauernverfahren
 import AustrianLawLean.Fragen.Bauernversicherung

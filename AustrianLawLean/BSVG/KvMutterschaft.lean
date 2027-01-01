@@ -188,7 +188,8 @@ theorem bsvg_wochengeld_betrag :
 
 /-- § 98 Abs 5 Satz 3 (ab Versicherungsfällen ab 1. Mai 2027): monatlich im Nachhinein; davor in bis zu drei
     Teilbeträgen.
-    @key p98/abs5/satz3 -/
+    @key p98/abs5/satz3
+    @key p425/abs2 -/
 def auszahlung (mutterschaftsfall : Datum) : GSVG.KvGeld.Auszahlung := GSVG.KvGeld.auszahlung mutterschaftsfall
 
 /-- § 98 Abs 5 Satz 4: Außer in den Fällen des Abs 4 setzt die Auszahlung die Bestätigung des Einsatzes einer Hilfe voraus.
