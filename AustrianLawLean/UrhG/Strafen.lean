@@ -139,7 +139,8 @@ def Tat.ausnahme (t : Tat) : Wertung := eigengebrauch t.nutzung t.zumEigenenGebr
 
 /-- § 91 Abs 1 Satz 1 und 2 mit § 7 StGB: Strafbar? Eingriffe in das Recht an Presseveröffentlichungen vor dem 1. April 2022 sind nicht strafbar (§ 116 Abs 18 Satz 2),
     für Handlungen vor dem 1. Juli 2003 offen.
-    @key 10001848/p91/abs1/satz1 -/
+    @key 10001848/p91/abs1/satz1
+    * @key 10001848/p116/abs18/satz2 -/
 def Tat.strafbar (t : Tat) : Wertung :=
   if !t.art.erfasst then nein
   else if t.art = .verwertungsrecht .presseveroeffentlichung && t.tag.lt ⟨2022, 4, 1⟩ then nein

@@ -79,7 +79,9 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ja nein offen)
 open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn ausgeschlossenWenn)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
-/-- Am 1. Jänner 2022 sind die §§ 24a, 24b und 24c in Kraft getreten (§ 116 Abs 13 und 16). -/
+/-- Am 1. Jänner 2022 sind die §§ 24a, 24b und 24c in Kraft getreten (§ 116 Abs 13 und 16).
+    * @key 10001848/p116/abs13/satz1
+    * @key 10001848/p116/abs16/satz1 -/
 def ab2022 (tag : Datum) : Bool := decide ((Datum.mk 2022 1 1).toTag ≤ tag.toTag)
 
 /-! ## Bewilligung und Werknutzungsrecht (§ 24 Abs 2, RS0077654) -/

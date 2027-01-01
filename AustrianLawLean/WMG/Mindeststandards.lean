@@ -1,9 +1,13 @@
-/-!
-# Wiener Mindestsicherung: Mindeststandards (§§ 4, 8 WMG, WMG-VO 2026)
+import AustrianLawLean.Grundlagen.Datum
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wiener Mindestsicherungsgesetz (WMG,
+/-!
+# Wiener Mindestsicherung: Mindeststandards (§§ 4, 8 WMG, WMG-VO 2026 und 2027)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, für die WMG-VO 2027 am 1. Jänner 2027, CC BY 4.0. Wiener Mindestsicherungsgesetz (WMG,
 Gesetzesnummer 20000246) § 4 (`LWI40012397`), § 8 (`LWI40017903`); Verordnung „Mindestsicherung in Wien
-(WMG-VO 2026)“ (Gesetzesnummer 20000740) Art. 1 § 1 (`LWI40017914`). Wien führt das Sozialhilfe-Grundsatzgesetz
+(WMG-VO 2026)“ (Gesetzesnummer 20000740) Art. 1 § 1 (`LWI40017914`); WMG-VO 2027 (LGBl. für Wien Nr. 54/2026,
+ausgegeben am 10. Dezember 2026; Gesetzesnummer 20000764) Art. 1 § 1 (`LWI40018500`) und § 4 (`LWI40018503`); WMG-VO 2026
+Art. 1 § 4 (`LWI40017917`); WMG § 17 (`LWI40012400`). Wien führt das Sozialhilfe-Grundsatzgesetz
 im Wiener Mindestsicherungsgesetz aus.
 
 Zitate:
@@ -49,8 +53,21 @@ Zitate:
   volljährige Personen, denen ein Behindertenpass gemäß § 40 Abs. 1 und 2 Bundesbehindertengesetz – BBG,
   BGBl. Nr. 283/1990 in der Fassung BGBl. I Nr. 50/2025, ausgestellt wurde, beträgt EUR 221,38.“
 
+* **WMG-VO 2027 Art. 1 § 1 Abs 1:** „Für volljährige Personen ab dem vollendeten 25. Lebensjahr, die alleine
+  in der Wohnung leben, beträgt der Mindeststandard EUR 1.270,48. Dieser enthält einen Grundbetrag zur
+  Deckung des Wohnbedarfs in der Höhe von EUR 317,62.“
+
+* **§ 17 Abs 3 Satz 1 und 2 WMG:** „Während eines Aufenthaltes in einer Krankenanstalt, einem Wohn- oder
+  Pflegeheim oder einer Therapieeinrichtung ist zur Deckung kleinerer persönlicher Bedürfnisse darüber hinaus ein
+  angemessener Betrag (Taschengeld) vom Ruhen ausgeschlossen, soweit diese Bedürfnisse nicht anderweitig abgedeckt
+  sind. Dieser Betrag ist durch Verordnung der Landesregierung festzusetzen.“
+* **WMG-VO 2026 Art. 1 § 4:** „Das Taschengeld gemäß § 17 Abs. 3 WMG beträgt EUR 184,48.“
+* **WMG-VO 2027 Art. 1 § 4:** „Das Taschengeld gemäß § 17 Abs. 3 WMG beträgt EUR 190,57.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die übrigen Beträge der WMG-VO
-2026 (Abs 2 bis 4, 6 bis 11) stehen im Modell in `vo2026`, der Wortlaut ist dort nicht wiederholt.
+2026 (Abs 2 bis 4, 6 bis 11) stehen im Modell in `vo2026`, die der WMG-VO 2027 in `vo2027`; der Wortlaut ist
+dort nicht wiederholt. Die Verordnungen sind auf Sachverhalte des jeweiligen Kalenderjahres anzuwenden; die
+Funktionen mit Tag (`mindeststandardAm`, `grundbetragAm`, `behindertenzuschlagAm`, `taschengeldAm`) geben für andere Jahre `none`.
 
 ## Rechtsprechung
 
@@ -77,23 +94,29 @@ festgelegten Höchstsätze zu überschreiten«. Die heutigen Z 2a und Z 5 enthal
   mindestens fünf Euro; sie sinkt nie, wenn das Einkommen steigt (`leistung_antiton`). Das gilt ohne Mietbeihilfe; mit ihr
   kann das Ergebnis im Fenster unter fünf Euro offen sein (`WMG.Gesamtleistung.offen_gdw`).
 
+* **2027 (`vo2027_stimmt_mit_prozentsaetzen`, `grundbetrag2027_ist_ein_viertel`):** Auch die Beträge der WMG-VO
+  2027 folgen den Prozentsätzen vom Wert nach Z 1 (1 270,48 Euro).
+
 **Annahmen:** (1) Die Konstellation der Person (Alter, Bedarfsgemeinschaft, Ausbildung) ist Parameter; die
-Zuordnung nach § 7 Abs 2 WMG wird nicht geprüft. (2) Die Beträge stammen aus der WMG-VO 2026 (gilt ab
-1. Jänner 2026); eine spätere Verordnung gibt es im RIS am 4. Dezember 2026 nicht.
+Zuordnung nach § 7 Abs 2 WMG wird nicht geprüft. (2) Die Beträge stammen aus der WMG-VO 2026 und der
+WMG-VO 2027. Mietbeihilfenobergrenzen und Vermögensfreibetrag beider Jahre stehen in `WMG.Mietbeihilfe` und
+`WMG.Anrechnung`.
 
 ## Nicht modelliert
 
 * Zurechnung zur Bedarfsgemeinschaft (§ 7 Abs 2), Sonderzahlungen im April und Oktober (§ 8 Abs 4),
   Mindeststandard bei stationärer Betreuung, Mindeststandards außerhalb des Abs 2 Z 1 bis 7 (etwa Z 1 lit b
-  bis d im Einzelnen), die Kürzungen bei Pflichtverletzung (§ 14), das Taschengeld (§ 17 Abs 3 mit WMG-VO
-  Art. 1 § 4).
+  bis d im Einzelnen), die Kürzungen bei Pflichtverletzung (§ 14), die Voraussetzungen des Taschengelds (§ 17 Abs 3:
+  Ruhen, Aufenthalt in Anstalt, Heim oder Einrichtung, anderweitige Deckung); hier steht nur der Betrag.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 8 WMG, WMG-VO 2026 (Mindeststandards Wien) | `vo2026_stimmt_mit_prozentsaetzen`, `grundbetrag_ist_ein_viertel`, `unter_fuenf_euro_nichts`
+-- Modultabelle: §§ 4, 8 WMG, WMG-VO 2026 und 2027 (Mindeststandards Wien) | `vo2026_stimmt_mit_prozentsaetzen`, `grundbetrag_ist_ein_viertel`, `unter_fuenf_euro_nichts`, `mindeststandard_jahreswechsel_2027`
 
 namespace AustrianLawLean.WMG.Mindeststandards
+
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Konstellationen des § 8 Abs 2 WMG, soweit sie das Modell unterscheidet. -/
 inductive Konstellation where
@@ -166,6 +189,116 @@ def wertZ1 : Nat := 122989
 
 /-- Kaufmännisch gerundeter Promilleanteil (halbe Cent aufwärts). -/
 def rund (basis promille : Nat) : Nat := (basis * promille + 500) / 1000
+
+/-- WMG-VO 2027 Art. 1 § 1: Mindeststandard je Monat in Cent (Abs 1, 5, 6, 7, 8, 9, 10, 11, 12). -/
+def vo2027 : Konstellation → Nat
+  | .alleinstehend => 127048
+  | .paar => 88934
+  | .wohngemeinschaft => 88934
+  | .paarDauerhaft => 95286
+  | .unter25AlleinAusbildung => 127048
+  | .unter25AlleinOhne => 95286
+  | .unter25GemeinschaftAusbildung => 95286
+  | .unter25GemeinschaftOhne => 63524
+  | .minderjaehrig => 34303
+
+/-- WMG-VO 2027 Art. 1 § 1: Grundbetrag zur Deckung des Wohnbedarfs in Cent. -/
+def grundbetrag2027 : Konstellation → Nat
+  | .alleinstehend => 31762
+  | .paar => 22234
+  | .wohngemeinschaft => 22234
+  | .paarDauerhaft => 23822
+  | .unter25AlleinAusbildung => 31762
+  | .unter25AlleinOhne => 23822
+  | .unter25GemeinschaftAusbildung => 23822
+  | .unter25GemeinschaftOhne => 15881
+  | .minderjaehrig => 8576
+
+/-- WMG-VO 2027 Art. 1 § 1 Abs 13: Zuschlag für Behindertenpass in Cent. -/
+def behindertenzuschlag2027 : Nat := 22869
+
+/-- Der Wert nach § 8 Abs 2 Z 1 WMG 2027 in Cent (WMG-VO 2027 Art. 1 § 1 Abs 1). -/
+def wertZ1_2027 : Nat := 127048
+
+/-- Mindeststandard je Monat in Cent am Tag `am`: 2026 nach der WMG-VO 2026, 2027 nach der WMG-VO 2027, sonst
+    `none` (nicht „null Euro“). -/
+def mindeststandardAm (am : Datum) (k : Konstellation) : Option Nat :=
+  if am.jahr = 2026 then some (vo2026 k)
+  else if am.jahr = 2027 then some (vo2027 k)
+  else none
+
+/-- Grundbetrag zur Deckung des Wohnbedarfs in Cent am Tag `am`; außerhalb 2026 und 2027 `none`. -/
+def grundbetragAm (am : Datum) (k : Konstellation) : Option Nat :=
+  if am.jahr = 2026 then some (grundbetrag2026 k)
+  else if am.jahr = 2027 then some (grundbetrag2027 k)
+  else none
+
+/-- Zuschlag für den Behindertenpass in Cent am Tag `am`; außerhalb 2026 und 2027 `none`. -/
+def behindertenzuschlagAm (am : Datum) : Option Nat :=
+  if am.jahr = 2026 then some behindertenzuschlag2026
+  else if am.jahr = 2027 then some behindertenzuschlag2027
+  else none
+
+/-- WMG-VO 2026 Art. 1 § 4: Taschengeld nach § 17 Abs 3 WMG in Cent. -/
+def taschengeld2026 : Nat := 18448
+
+/-- WMG-VO 2027 Art. 1 § 4: Taschengeld nach § 17 Abs 3 WMG in Cent. -/
+def taschengeld2027 : Nat := 19057
+
+/-- Betrag des Taschengelds in Cent am Tag `am` (2026 und 2027), sonst `none`. Ob es zusteht (§ 17 Abs 3), ist nicht
+    geprüft. -/
+def taschengeldAm (am : Datum) : Option Nat :=
+  if am.jahr = 2026 then some taschengeld2026
+  else if am.jahr = 2027 then some taschengeld2027
+  else none
+
+/-- Summe der Mindeststandards der Personen `l` am Tag `am` in Cent, ohne Zuschläge; außerhalb 2026 und 2027 `none`. -/
+def mindeststandardSummeAm (am : Datum) (l : List Konstellation) : Option Nat :=
+  l.foldr (fun k s => (mindeststandardAm am k).bind (fun x => s.map (x + ·))) (some 0)
+
+/-- Summe der Grundbeträge der Personen `l` am Tag `am` in Cent; außerhalb 2026 und 2027 `none`. -/
+def grundbetragSummeAm (am : Datum) (l : List Konstellation) : Option Nat :=
+  l.foldr (fun k s => (grundbetragAm am k).bind (fun x => s.map (x + ·))) (some 0)
+
+/-- Beispiele: Taschengeld 184,48 Euro bis Silvester 2026, 190,57 Euro ab Neujahr 2027; die Summen für eine
+    alleinerziehende Person mit einem Kind. -/
+theorem mindeststandard_taschengeld_und_summen :
+    taschengeldAm ⟨2026, 12, 31⟩ = some 18448 ∧ taschengeldAm ⟨2027, 1, 1⟩ = some 19057 ∧
+    taschengeldAm ⟨2025, 12, 31⟩ = none ∧ taschengeldAm ⟨2028, 1, 1⟩ = none ∧
+    mindeststandardSummeAm ⟨2026, 12, 31⟩ [.alleinstehend, .minderjaehrig] = some 156196 ∧
+    mindeststandardSummeAm ⟨2027, 1, 1⟩ [.alleinstehend, .minderjaehrig] = some 161351 ∧
+    mindeststandardSummeAm ⟨2028, 1, 1⟩ [.paar] = none ∧ mindeststandardSummeAm ⟨2027, 1, 1⟩ [] = some 0 ∧
+    grundbetragSummeAm ⟨2026, 12, 31⟩ [.alleinstehend, .minderjaehrig] = some 39049 ∧
+    grundbetragSummeAm ⟨2027, 1, 1⟩ [.alleinstehend, .minderjaehrig] = some 40338 ∧
+    grundbetragSummeAm ⟨2025, 12, 31⟩ [.paar] = none := by
+  decide
+
+/-- Befund: Mit dem 1. Jänner 2027 gelten die Beträge der WMG-VO 2027; vor 2026 und ab 2028 ist nichts kundgemacht
+    oder hier nicht erfasst. -/
+theorem mindeststandard_jahreswechsel_2027 :
+    mindeststandardAm ⟨2026, 12, 31⟩ .alleinstehend = some 122989 ∧
+    mindeststandardAm ⟨2027, 1, 1⟩ .alleinstehend = some 127048 ∧
+    mindeststandardAm ⟨2027, 12, 31⟩ .minderjaehrig = some 34303 ∧
+    mindeststandardAm ⟨2025, 12, 31⟩ .alleinstehend = none ∧
+    mindeststandardAm ⟨2028, 1, 1⟩ .alleinstehend = none ∧
+    grundbetragAm ⟨2026, 12, 31⟩ .paar = some 21523 ∧ grundbetragAm ⟨2027, 1, 1⟩ .paar = some 22234 ∧
+    grundbetragAm ⟨2028, 1, 1⟩ .paar = none ∧
+    behindertenzuschlagAm ⟨2026, 12, 31⟩ = some 22138 ∧ behindertenzuschlagAm ⟨2027, 1, 1⟩ = some 22869 ∧
+    behindertenzuschlagAm ⟨2028, 1, 1⟩ = none := by
+  decide
+
+/-- Befund: Die Beträge der WMG-VO 2027 entsprechen den Prozentsätzen des § 8 Abs 2 WMG vom Wert nach Z 1,
+    kaufmännisch auf ganze Cent gerundet. -/
+theorem vo2027_stimmt_mit_prozentsaetzen :
+    Konstellation.alle.all (fun k => vo2027 k == rund wertZ1_2027 k.promille) = true := by
+  decide +kernel
+
+/-- Befund: Auch 2027 ist der Grundbetrag 25 % des Mindeststandards und der Zuschlag für den Behindertenpass 18 %
+    vom Wert nach Z 1. -/
+theorem grundbetrag2027_ist_ein_viertel :
+    Konstellation.alle.all (fun k => grundbetrag2027 k == rund (vo2027 k) 250) = true ∧
+    behindertenzuschlag2027 = rund wertZ1_2027 180 := by
+  decide +kernel
 
 /-- § 4 Abs 2 WMG: Monatsleistung in Cent bei Mindeststandard `ms` und anzurechnendem Einkommen `e`: der
     Unterschied, wenn er mindestens fünf Euro beträgt, sonst nichts. -/

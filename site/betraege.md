@@ -4,7 +4,7 @@ Was 2026 gilt und was 2027 kommt: die Euro-Beträge, die man im Alltag nachschl�
 
 Alle Werte für 2027 sind kundgemacht, außer wo etwas anderes steht. „unverändert“ heißt: Es gilt der Wert von 2026.
 
-<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 1. Jänner 2027. Verbindlich ist nur der kundgemachte Text.</p>
 
 ## Arbeit und Versicherung
 
@@ -24,10 +24,10 @@ Alle Werte für 2027 sind kundgemacht, außer wo etwas anderes steht. „unverä
 | Kriegsopferversorgung: höchstens mögliche Zuschüsse ohne Rechtsanspruch (Führerschein, wenn öffentliche Verkehrsmittel unzumutbar sind; Wohnung bei Rollstuhlgebrauch; Gründung einer selbständigen Arbeit) | 508,71 €, 10 900,93 € und 7 267,28 € | unverändert | [§ 22b KOVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019702/NOR40019702.html), [§ 22a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019701/NOR40019701.html) · [Modell](AustrianLawLean/KOVG/Rehabilitation.lean) |
 | Essensgutschein vom Arbeitgeber, beitragsfrei bis (Gaststätte; dann Lebensmittel) | 8 € und 2 € je Arbeitstag | unverändert | [§ 49 Abs 3 Z 12 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279632/NOR40279632.html) · [Modell](AustrianLawLean/ASVG/Entgelt49.lean) |
 | Betriebsfeier, Sachgeschenke dabei und Sachgeschenke zum Jubiläum, beitragsfrei bis | 365 €, 186 € und 186 € im Jahr | unverändert | [§ 49 Abs 3 Z 17 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279632/NOR40279632.html) · [Modell](AustrianLawLean/ASVG/Entgelt49.lean) |
-| Grundwehrdienst: im Monat ohne Prämien, wenn Sie bis 31. Dezember 2026 erstmals für tauglich befunden wurden | 625,57 € | noch nicht kundgemacht | [§ 3 HGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282412/NOR40282412.html), [§ 5](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249193/NOR40249193.html), [BGBl. II 220/2026](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280188/NOR40280188.html) · [Modell](AustrianLawLean/HGG/Bezuege.lean) |
+| Grundwehrdienst: im Monat ohne Prämien, wenn Sie bis 31. Dezember 2026 erstmals für tauglich befunden wurden (Beträge 2027 gelten bis Juli) | 625,57 € | unverändert | [§ 3 HGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282412/NOR40282412.html), [§ 5](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249193/NOR40249193.html), [BGBl. II 220/2026](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280188/NOR40280188.html) · [Modell](AustrianLawLean/HGG/Bezuege.lean) |
 
 Rezeptgebühren zahlen Sie höchstens bis 2 % (2027: 1,875 %) Ihres Jahresnettoeinkommens ohne Sonderzahlungen ([§ 809](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269470/NOR40269470.html)). Manche zahlen kein Service-Entgelt.
-Grundwehrdienst: Wer ab 1. Jänner 2027 erstmals für tauglich befunden wird, bekommt als Monatsgeld und Grundvergütung 28,4 % statt 17,76 % des Referenzbetrags ([§ 61 Abs 21 HGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282421/NOR40282421.html)).
+Grundwehrdienst: Wer ab 1. Jänner 2027 erstmals für tauglich befunden wird, bekommt als Monatsgeld und Grundvergütung 28,4 % statt 17,76 % des Referenzbetrags, das sind bis Juli 2027 1 000,35 € ([§ 61 Abs 21 HGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282421/NOR40282421.html)).
 Geringfügig: Wer mit einem Job darüber liegt, ist voll versichert. Liegen erst mehrere Jobs zusammen darüber, sind Sie auch kranken- und pensionsversichert und müssen selbst Beiträge zahlen ([§ 471f](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172563/NOR40172563.html)). Lehrlinge sind nie geringfügig beschäftigt.
 Die Grenze von 6 930 € bzw. 7 410 € gilt für einen vollen Monat. Urlaubs- und Weihnachtsgeld haben eine eigene Obergrenze und sind trotzdem beitragspflichtig ([§ 54](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40174282/NOR40174282.html)).
 

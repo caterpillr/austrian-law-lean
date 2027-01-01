@@ -167,9 +167,8 @@ nicht gelesen. (4) Gerundet wird kaufmännisch auf ganze Cent (`rund`); weder WM
 
 ## Nicht modelliert
 
-* Gliederung vor 2017 (WMG-VO 2016, `20000503`) und Jahre nach 2026: Die WMG-VO 2027 ist am 9. Dezember 2026 im RIS nicht
-  kundgemacht (Titelsuche, Gesetzesliste „Mindestsicherung in Wien“ mit Fassung vom 2. Jänner 2027: nur die Verordnungen 2016 bis
-  2026); nichts hochgerechnet.
+* Gliederung vor 2017 (WMG-VO 2016, `20000503`) und Jahre nach 2027. Für 2027 geben `wert` und `richtsatz` die
+  Beträge (`Mindeststandards.vo2027`, ASVG-Richtsatz 2027), die Vergleiche zwischen den Jahren reichen bis 2026.
 * Wortlaut der Absätze 2 und 4 bis 11 je Jahr; die Grundbeträge zur Deckung des Wohnbedarfs, die Geringfügigkeitsgrenze (bis
   2020), der Zuschlag für den Behindertenpass (ab 2021), die Mietbeihilfenobergrenzen (§ 2) und die weiteren Paragraphen der
   Verordnungen; die Teilung des Absatzes 1 und 2 nach Pensionsalter und langer Arbeitsunfähigkeit (Grundbetrag lit b).
@@ -334,11 +333,12 @@ def satz17 : Nat → Option Satz17
 
 /-- Mindeststandard einer Konstellation im Jahr `jahr` in Cent je Monat (Stand Dezember); `none`, wenn die Gliederung
     der Verordnung die Zeile nicht kennt oder für das Jahr keine Verordnung modelliert ist (nicht „null Euro“). 2026
-    ist `Mindeststandards.vo2026`. Für 2018 bis 2025 ist die Wohngemeinschaft die Zeile der Alleinstehenden (§ 8 Abs 2 Z 1 lit a WMG: Alleinstehende sind
+    ist `Mindeststandards.vo2026`, 2027 `Mindeststandards.vo2027`. Für 2018 bis 2025 ist die Wohngemeinschaft die Zeile der Alleinstehenden (§ 8 Abs 2 Z 1 lit a WMG: Alleinstehende sind
     Volljährige „in einer Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 1“, und diese umfasst die Wohngemeinschaft; die
     Verordnungen nennen die Wohngemeinschaft nicht). 2017 steht sie in Abs 1 der Verordnung. -/
 def wert (jahr : Nat) (k : Konstellation) : Option Nat :=
   if jahr = 2026 then some (vo2026 k)
+  else if jahr = 2027 then some (vo2027 k)
   else if 2018 ≤ jahr ∧ jahr ≤ 2025 ∧ k = .wohngemeinschaft then (satz18 jahr).map (·.alleinstehend)
   else match satz17 jahr with
     | some s => s.zeile k
@@ -359,7 +359,8 @@ def jahrespaare : List (Nat × Nat) :=
 example :
     wert 2019 .alleinstehend = some 88547 ∧ wert 2019 .paar = some 66410 ∧ wert 2019 .minderjaehrig = some 23908 ∧
     wert 2026 .alleinstehend = some 122989 ∧ wert 2026 .paar = some 86092 ∧ wert 2026 .minderjaehrig = some 33207 ∧
-    wert 2017 .unter25AlleinAusbildung = none := by
+    wert 2017 .unter25AlleinAusbildung = none ∧ wert 2027 .alleinstehend = some 127048 ∧
+    wert 2028 .alleinstehend = none := by
   decide
 
 /-- Befund (ausgewiesen): Für 2026 liefert `wert` genau die Beträge der WMG-VO 2026 aus `Mindeststandards.vo2026`. -/
@@ -397,7 +398,7 @@ def promilleReihe (f : Nat → Option Nat) : List (Option Nat) :=
 /-- Der Ausgleichszulagenrichtsatz nach § 293 Abs 1 lit a sublit bb ASVG (Pensionsberechtigte aus eigener
     Pensionsversicherung, nicht im gemeinsamen Haushalt) in Cent je Monat, aus den Anmerkungen des RIS: 889,84 (2017),
     909,42, 933,06, 966,65, 1 000,48, 1 030,49 (2022), 1 110,26 (2023, im Text der Fassung ab 1. Jänner 2023), 1 217,96,
-    1 273,99 und 1 308,39 Euro (2026); `none` für andere Jahre. -/
+    1 273,99 und 1 308,39 Euro (2026) sowie 1 351,57 Euro (2027, BGBl. II Nr. 386/2026); `none` für andere Jahre. -/
 def richtsatz : Nat → Option Nat
   | 2017 => some 88984
   | 2018 => some 90942
@@ -409,7 +410,11 @@ def richtsatz : Nat → Option Nat
   | 2024 => some 121796
   | 2025 => some 127399
   | 2026 => some 130839
+  | 2027 => some 135157
   | _ => none
+
+/-- Der Richtsatz 2027 gegenüber dem Jahr danach, für das keiner kundgemacht ist. -/
+example : richtsatz 2027 = some 135157 ∧ richtsatz 2028 = none := by decide
 
 /-- Die Alleinstehenden-Zeile als Betragsreihe. -/
 def alleinstehend (j : Nat) : Option Nat := wert j .alleinstehend

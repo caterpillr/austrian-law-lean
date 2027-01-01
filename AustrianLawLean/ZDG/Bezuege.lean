@@ -56,8 +56,10 @@ einer Verordnung in Kraft, die noch nicht ergangen ist (Eingabe `verlaengerungAb
 (die Fassung davor, `NOR40014282`, lautet dort gleich, ihr Quartiergeld ist nicht modelliert). §§ 31 und 34b in dieser Fassung seit 1. Jänner 2023, § 34
 seit 19. Juli 2024, § 76b Abs 8 (Funktion ab Dienstende 2011). Die Funktionen mit Stichtag geben für frühere Zeitpunkte `none` oder
 `offen`; die reinen Rechenschritte (Dreißigstel, Runden, Kostenträger) haben keinen Stichtag. Die Beträge der Pauschalvergütung stammen aus der Anmerkung zu § 25a mit den Verordnungen BGBl. II
-Nr. 513/2022, 436/2023, 418/2024 und 112/2026 (ab 1. Juli 2026); für 2027 ist im RIS am 25. Dezember 2026 keine Kundmachung genannt,
-das Modell gibt dafür `none`. Für die 22,71 vH nach einer Verlängerung gibt es noch keine Beträge.
+Nr. 513/2022, 436/2023, 418/2024 und 112/2026 (ab 1. Juli 2026). Für 2027 gibt es keine neue Verordnung zu § 25a (Stand RIS
+1. Jänner 2027); der Referenzbetrag bleibt bis 31. Juli 2027 bei 3 522,35 Euro (BGBl. II Nr. 402/2026), und § 25a nennt für 2027
+weiter 17,76 vH. Das Modell führt die Beträge der Verordnung BGBl. II Nr. 112/2026 deshalb bis 31. Juli 2027 fort (Lesart:
+sie ist unbefristet). Ab 1. August 2027 (neuer Referenzbetrag 3 564,79 Euro) gibt es `none`. Für die 22,71 vH nach einer Verlängerung gibt es noch keine Beträge.
 
 ## Rechtsprechung
 
@@ -159,14 +161,14 @@ structure Tabelle where
   zuschlag21 : Nat
   deriving DecidableEq, Repr
 
-/-- Beträge der Anmerkung zu § 25a (BGBl. II Nr. 513/2022, 436/2023, 418/2024, 112/2026). Vor 2023 und ab 2027 `none`.
+/-- Beträge der Anmerkung zu § 25a (BGBl. II Nr. 513/2022, 436/2023, 418/2024, 112/2026, dieser bis 31. Juli 2027 fortgeführt). Vor 2023 und ab dem 1. August 2027 `none`.
     @key 10005603/p26/abs1 -/
 def tabelle (am : Datum) : Option Tabelle :=
   if Datum.lt am ⟨2023, 1, 1⟩ then none
   else if Datum.lt am ⟨2024, 1, 1⟩ then some ⟨53610, 179890, 166580⟩
   else if Datum.lt am ⟨2025, 1, 1⟩ then some ⟨58510, 196350, 181830⟩
   else if Datum.lt am ⟨2026, 7, 1⟩ then some ⟨60560, 203230, 188190⟩
-  else if Datum.lt am ⟨2027, 1, 1⟩ then some ⟨62560, 209940, 194400⟩
+  else if Datum.lt am ⟨2027, 8, 1⟩ then some ⟨62560, 209940, 194400⟩
   else none
 
 /-- § 25a Abs 1 und 2: monatliche Pauschalvergütung (Grundvergütung und Zuschlag) in Cent.
@@ -416,7 +418,7 @@ example : einstellung ⟨2026, 1, 31⟩ ⟨2026, 2, 27⟩ false = .keine ∧ ein
 /-! ## § 32: Auszahlung und Übergenuss -/
 
 /-- § 32 Abs 2 und 8: Die Pauschalvergütung für den Monat ist bis zum Ersten des folgenden Monats auszuzahlen (**Lesart**: »jeden
-    Folgenmonats« ist der Monat nach dem Bezugsmonat). Nach § 54 Abs 1 HGG 2001 (über § 32 Abs 2 Satz 2) wird ein Auszahlungstag, der auf
+    Folgenmonats« ist der Monat nach dem Bezugsmonat). Nach § 54 Abs 1 HGG 2001 (`NOR40262484`, über § 32 Abs 2 Satz 2) wird ein Auszahlungstag, der auf
     Samstag, Sonntag oder gesetzlichen Feiertag fällt, auf den vorangehenden Werktag vorgezogen. Ob der Satz „Dies gilt nicht für Beträge,
     die unbar ausgezahlt werden“ auch diese Regel oder nur die für Dienstfreistellungen ausnimmt, ist offen: Das Ergebnis nennt den
     vorgezogenen und den unverschobenen Tag. Für Bezugsmonate bis Juli 2024 `none` (damals bis zum 15.), ebenso im Einsatz nach § 21 Abs 1
@@ -513,10 +515,11 @@ theorem tabelle_konsistent :
         betragAus e.1 (anteilZuschlag .einsatz21) = e.2.zuschlag21 := by
   decide
 
-/-- Vor dem 1. Juli 2026 605,60 Euro Grundvergütung, ab dann 625,60 Euro; davor und danach unbekannt. -/
+/-- Vor dem 1. Juli 2026 605,60 Euro Grundvergütung, ab dann 625,60 Euro bis Ende Juli 2027; davor und danach unbekannt. -/
 theorem grundverguetung_stichtage :
     pauschalverguetung .ordentlich ⟨2026, 6, 30⟩ = some 60560 ∧ pauschalverguetung .ordentlich ⟨2026, 7, 1⟩ = some 62560 ∧
-      pauschalverguetung .ordentlich ⟨2022, 12, 31⟩ = none ∧ pauschalverguetung .ordentlich ⟨2027, 1, 1⟩ = none ∧
+      pauschalverguetung .ordentlich ⟨2022, 12, 31⟩ = none ∧ pauschalverguetung .ordentlich ⟨2027, 1, 1⟩ = some 62560 ∧
+      pauschalverguetung .ordentlich ⟨2027, 7, 31⟩ = some 62560 ∧ pauschalverguetung .ordentlich ⟨2027, 8, 1⟩ = none ∧
       pauschalverguetung .einsatz21 ⟨2026, 7, 1⟩ = some 256960 := by
   decide
 
