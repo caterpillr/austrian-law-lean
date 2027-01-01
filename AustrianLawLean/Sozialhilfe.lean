@@ -90,7 +90,7 @@ Dateiköpfe der Module.
 
 Burgenland, Kärnten, Niederösterreich, Salzburg, Steiermark, Tirol und Vorarlberg. Alles, was die
 Moduldateien als nicht modelliert nennen (Haushaltsgemeinschaft, Wohnkosten, Sanktionen, Verfahren). Die
-Basiswerte der Länder (Wien: WMG-VO 2026; Oberösterreich: Netto-Ausgleichszulagen-Richtsatz) sind
+Basiswerte der Länder (Wien: WMG-VO des jeweiligen Jahres, die Beispiele rechnen mit 2026; Oberösterreich: Netto-Ausgleichszulagen-Richtsatz) sind
 Parameter; ob sie gleich sind, wird hier nicht behauptet.
 
 Keine Rechtsauskunft. Siehe README.

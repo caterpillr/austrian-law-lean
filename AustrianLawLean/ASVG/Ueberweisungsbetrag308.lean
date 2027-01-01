@@ -30,12 +30,19 @@ VwGH und VfGH nicht abgefragt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **Erstattung bei Abs 1a:** Abs 3 setzt einen Überweisungsbetrag nach Abs 1 voraus. Abs 3a wendet nur Abs 3 Z 1 auf Abs 1a an
+  (Beiträge zur Höherversicherung an den Dienstgeber). Ob Beiträge für nachgekaufte Zeiten (Z 2) im Fall des Abs 1a an die
+  Versicherten gehen, sagt der Text nicht; das Modell lässt es offen (wie bei § 172 GSVG und § 164 BSVG). Suche in den
+  Entscheidungstexten nach ‚308 Abs 1a‘ am 1. Jänner 2027: Justiz, VwGH und VfGH 0 Treffer, BVwG 18 Treffer, davon keiner
+  gelesen.
 * **Höhe bei Abs 1a:** Abs 1a sagt, für welche Monate zu leisten ist, nennt aber keinen eigenen Hundertsatz; das Modell rechnet nur,
   ob Abs 1a gilt.
 
 ## Befunde
 
 * **Überweisung (`asvg_ueberweisung_satz`):** Je angerechnetem Beitragsmonat 22,8 %, je Ersatzmonat 3,25 % der Berechnungsgrundlage.
+* **Nach 2004 mit ASVG-Dienstrecht (`asvg_erstattung_bei_abs1a`):** Beiträge zur Höherversicherung gehen an den Dienstgeber,
+  für nachgekaufte Zeiten ist die Erstattung offen.
 * **Ansprüche erlöschen (`asvg_monate_erloschen`):** Für überwiesene oder erstattete Monate erlöschen die Pensionsansprüche.
 * **Wirkung nach dem Ausscheiden (`asvg_leistungswirksam_61_monate`):** Überwiesene Monate zählen in der Regel erst ab dem 61. Monat.
 
@@ -69,7 +76,7 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p314a/t1: Aufgehoben (BGBl. Nr. 411/1996).
 -/
 
--- Modultabelle: §§ 308 bis 314a ASVG | `asvg_ueberweisung_satz`, `asvg_monate_erloschen`, `asvg_leistungswirksam_61_monate`
+-- Modultabelle: §§ 308 bis 314a ASVG | `asvg_ueberweisung_satz`, `asvg_erstattung_bei_abs1a`, `asvg_monate_erloschen`, `asvg_leistungswirksam_61_monate`
 
 set_option autoImplicit false
 
@@ -118,7 +125,8 @@ inductive Ueberweisungsstand where
   deriving DecidableEq, Repr
 
 /-- § 308 Abs 3 und Schlussteil Satz 1: Erstattung der Beiträge zur Höherversicherung und für nachgekaufte Zeiten auf Antrag,
-    wenn ein Überweisungsbetrag zu leisten ist, und auch dann, wenn keiner zu leisten ist, weil nichts angerechnet wird.
+    wenn ein Überweisungsbetrag nach Abs 1 zu leisten ist, und auch dann, wenn keiner zu leisten ist, weil nichts angerechnet
+    wird. Fälle des Abs 1a beantwortet erstattungAnVersicherte.
     @key 10008147/p308/abs3/satz1
     @key 10008147/p308/abs3/s1/satz1 -/
 def erstattungsPflicht (antrag : Bool) (stand : Ueberweisungsstand) : Wertung :=
@@ -126,6 +134,39 @@ def erstattungsPflicht (antrag : Bool) (stand : Ueberweisungsstand) : Wertung :=
   else match stand with
     | .andererGrund => offen
     | _ => ja
+
+/-- Beitragsarten des § 308 Abs 3. -/
+inductive Erstattungsbeitrag where
+  /-- Höherversicherung (Z 1). -/
+  | hoeherversicherung
+  /-- Nachgekaufte Zeiten nach § 227 Abs 3 ASVG, § 116 GSVG oder § 107 BSVG (Z 2). -/
+  | nachkauf
+  deriving DecidableEq, Repr
+
+/-- § 308 Abs 3 und 3a: Erhält die oder der Versicherte den Beitrag (nur Art und Bedingung, nicht die Zeit vor dem Stichtag)?
+    Ohne Fall des Abs 1a wie Abs 3. Im Fall des Abs 1a gehen die Beiträge zur Höherversicherung nach Abs 3a an den Dienstgeber,
+    nicht an die Versicherten. Für nachgekaufte Zeiten nennt Abs 3 nur den Überweisungsbetrag nach Abs 1, Abs 3a nur Z 1: offen.
+    Steht nicht fest, ob Abs 1a gilt, ist die Antwort nur ohne Antrag sicher nein.
+    @key 10008147/p308/abs3/satz1
+    @key 10008147/p308/abs3a -/
+def erstattungAnVersicherte (nachAbs1a : Wertung) (art : Erstattungsbeitrag) (antrag : Bool) (stand : Ueberweisungsstand) :
+    Wertung :=
+  match nachAbs1a with
+  | .nein => erstattungsPflicht antrag stand
+  | .ja => match art with
+    | .hoeherversicherung => .nein
+    | .nachkauf => if antrag then .offen else .nein
+  | .offen => if antrag then .offen else .nein
+
+theorem asvg_erstattung_bei_abs1a :
+    erstattungAnVersicherte ja .hoeherversicherung true .zuLeisten = nein ∧
+    erstattungAnVersicherte ja .nachkauf true .zuLeisten = offen ∧
+    erstattungAnVersicherte ja .nachkauf false .zuLeisten = nein ∧
+    erstattungAnVersicherte nein .nachkauf true .zuLeisten = ja ∧
+    erstattungAnVersicherte nein .hoeherversicherung true .nichtsAngerechnet = ja ∧
+    erstattungAnVersicherte nein .nachkauf false .zuLeisten = nein ∧
+    erstattungAnVersicherte offen .hoeherversicherung true .zuLeisten = offen ∧
+    erstattungAnVersicherte offen .nachkauf false .zuLeisten = nein := by decide
 
 /-- § 308 Abs 3 Z 1 und 2: Erstattungsbetrag: die Beiträge (Cent), je aufgewertet mit dem Faktor ihres Entrichtungsjahres
     (in Tausendsteln); Ergebnis in Tausendsteln eines Cents.

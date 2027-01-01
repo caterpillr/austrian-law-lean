@@ -113,7 +113,7 @@ open GSVG.Leistungsrecht in
 /-- **Frage:** Ich schulde der SVS in Österreich alte Beiträge, deren Einforderung verjährt ist. Zieht sie die von meiner Pension ab?
     **Antwort:** Nein. Aufrechnen darf sie nur fällige Beiträge, soweit das Recht auf Einforderung nicht verjährt ist (§ 71 GSVG). -/
 theorem frage_gsvg_alte_beitraege :
-    aufrechnungsbetrag .beitraege true true 1000 200000 0 100000 false = 0 ∧
-    aufrechnungsbetrag .beitraege true false 1000 200000 0 100000 false = 1000 := by decide
+    aufrechnungsbetrag .beitraege true true true 1000 200000 0 100000 false = some 0 ∧
+    aufrechnungsbetrag .beitraege true false true 1000 200000 0 100000 false = some 1000 := by decide
 
 end AustrianLawLean.Fragen.GewerblichKrank

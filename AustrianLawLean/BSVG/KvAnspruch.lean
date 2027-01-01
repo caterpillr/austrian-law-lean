@@ -450,7 +450,8 @@ theorem bsvg_satzungsperson :
 
 /-- § 78 Abs 8 mit § 318 Abs 3: Erwerbstätigkeit im Ausland (die im Inland versicherungspflichtig wäre) oder Pension daraus,
     ebenso bei einer internationalen Organisation, schließt aus; `bestand2009` und `unveraendert` wie im GSVG.
-    @key p78/abs8 -/
+    @key p78/abs8
+    @key p318/abs3 -/
 def auslandsausschluss (bestand2009 : Bool) (unveraendert erwerbAusland pensionAusland organisationBeschaeftigung
     organisationPension : Wertung) : Wertung :=
   GSVG.KvAnspruch.auslandsausschluss bestand2009 unveraendert erwerbAusland pensionAusland organisationBeschaeftigung

@@ -1,0 +1,2 @@
+## Wohnen
+| Kärnten: Grundsteuerbefreiung für neu geschaffenen Wohnraum beantragen (Eigentümerinnen und Eigentümer) | 6 Monate | Einlangen der Vollendungsmeldung samt Bestätigungen | nicht sicher, früher handeln | Bei späterem Antrag beginnt die Befreiung erst im Folgejahr des Antrags und endet zum selben Zeitpunkt | [§ 5 K-GSBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009100/LKT40009100.html) · [Modell](AustrianLawLean/KtnGrStBG/Befreiung.lean) |

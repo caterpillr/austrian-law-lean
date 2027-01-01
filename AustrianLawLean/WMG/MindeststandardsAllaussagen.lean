@@ -24,6 +24,9 @@ für Alleinstehende (Z 1 lit a), für Personen in einer Bedarfsgemeinschaft 70 v
   (`vo2026_hoechstens_wert_z1`); je höher der Promillesatz, desto nie weniger Euro (`vo2026_monoton_im_promillesatz`). Zwei Beträge zu 70 vH sind für jede Basis 140 vH bis auf einen Cent (`zweimal_siebzig_prozent`); für die Beträge der Verordnung 2026 heißt das: ein Paar erhält zusammen 140 % des Werts
   nach Z 1 (`paar_zusammen_140_prozent`, nur diese Konstanten).
 
+Die Sätze mit `vo2026` gelten für die Beträge 2026; die Beträge 2027 prüft `Mindeststandards.vo2027_stimmt_mit_prozentsaetzen`.
+Die Sätze für alle Mindeststandards gelten für jedes Jahr.
+
 ## Rechtsprechung
 
 Keine eigene. Abfragen und Ergebnis stehen im Kopf von `WMG/Mindeststandards.lean`. Die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung in Cent),

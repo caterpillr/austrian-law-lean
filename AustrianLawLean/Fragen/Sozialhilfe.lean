@@ -110,76 +110,77 @@ open WMG.Mindeststandards WMG.Anrechnung in
     Grundbetrag für das Wohnen von 317,62 Euro (WMG-VO 2027). -/
 theorem frage_wien_alleinstehend :
     vo2027 .alleinstehend = 127048 ∧ grundbetrag2027 .alleinstehend = 31762 ∧
-    anspruch {} (vo2027 .alleinstehend) 0 1 0 = .monatlich 127048 := by
+    anspruch vermoegensfreibetrag2027 {} (vo2027 .alleinstehend) 0 1 0 = .monatlich 127048 := by
   decide
 
 open WMG.Mindeststandards WMG.Anrechnung in
-/-- **Frage:** Ich bin 2026 alleinstehend in Wien und habe 8 000 Euro auf dem Sparbuch. Bekomme ich Wiener
+/-- **Frage:** Ich bin 2027 alleinstehend in Wien und habe 8 000 Euro auf dem Sparbuch. Bekomme ich Wiener
     Mindestsicherung?
-    **Antwort:** Nein, nicht sofort: Der Vermögensfreibetrag beträgt 7 379,34 Euro (das Sechsfache des
-    Mindeststandards, WMG-VO 2026); die übersteigenden 620,66 Euro sind vorrangig einzusetzen (§ 12 WMG). Wie
-    die Anrechnung im Einzelnen läuft, sagt das Modell nicht. -/
+    **Antwort:** Nein, nicht sofort: Der Vermögensfreibetrag beträgt 7 622,88 Euro (das Sechsfache des
+    Mindeststandards, WMG-VO 2027); die übersteigenden 377,12 Euro sind vorrangig einzusetzen (§ 12 WMG). -/
 theorem frage_wien_ersparnisse :
-    anspruch {} (vo2026 .alleinstehend) 0 1 800000 = .vermoegenUeberFreibetrag 62066 := by
+    anspruch vermoegensfreibetrag2027 {} (vo2027 .alleinstehend) 0 1 800000 = .vermoegenUeberFreibetrag 37712 := by
   decide
 
 open WMG.Mindeststandards WMG.Gesamtleistung in
-/-- **Frage:** Ich lebe allein in Wien und bekomme 2026 Mindestsicherung. Mein angerechnetes Einkommen liegt 4,99 Euro unter
-    dem Mindeststandard von 1 229,89 Euro, Mietbeihilfe steht mir keine zu. Bekomme ich die 4,99 Euro?
-    **Antwort:** Nein, ein Anspruch besteht erst ab einem errechneten Mindestbetrag von fünf Euro im Monat (§ 4 Abs 2 WMG); liegt
-    das Einkommen genau fünf Euro unter dem Mindeststandard, gibt es die fünf Euro. Im Modell sind Einkommen und Leistung
-    zusammen der Mindeststandard, solange Leistung fließt; an der Schwelle kostet ein Cent mehr Einkommen 4,99 Euro. -/
+/-- **Frage:** Ich lebe allein in Wien und bekomme 2027 Mindestsicherung. Mein angerechnetes Einkommen liegt 4,99 Euro unter
+    dem Mindeststandard von 1 270,48 Euro, Mietbeihilfe steht mir keine zu. Bekomme ich die 4,99 Euro?
+    **Antwort:** Nein, ein Anspruch besteht erst ab einem errechneten Mindestbetrag von fünf Euro im Monat (§ 4 Abs 2 WMG). Liegt
+    Ihr Einkommen genau fünf Euro unter dem Mindeststandard, bekommen Sie die fünf Euro. An dieser Schwelle kostet ein Cent
+    mehr Einkommen 4,99 Euro. -/
 theorem frage_wien_unter_fuenf_euro :
-    ergebnis (vo2026 .alleinstehend) 122490 0 .offen = .keineLeistung ∧
-    ergebnis (vo2026 .alleinstehend) 122489 0 .offen = .leistung 500 0 := by
+    ergebnis (vo2027 .alleinstehend) 126549 0 .offen = .keineLeistung ∧
+    ergebnis (vo2027 .alleinstehend) 126548 0 .offen = .leistung 500 0 := by
   decide
 
 open WMG.Mindeststandards WMG.Gesamtleistung in
-/-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen ist 1 224,89 Euro im Monat, meine Restmiete 700 Euro. Ich
-    bekomme 5,00 Euro Mindestsicherung und 360,31 Euro Mietbeihilfe. Verliere ich die Mietbeihilfe, wenn mein Einkommen um fünf
-    Euro auf 1 229,89 Euro steigt?
-    **Antwort:** Ja, im Modell: Die Mietbeihilfe ist die Obergrenze von 667,78 Euro minus der Grundbetrag von 307,47 Euro. Mit
-    1 229,89 Euro erreicht das Einkommen den Mindeststandard 2026; es gibt keine Leistung nach § 8 Abs 1 WMG und damit nach dem
-    Wortlaut des § 9 Abs 2 WMG (`LWI40017912`: „Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“)
-    auch keine Mietbeihilfe. Das Landesverwaltungsgericht Wien hat am 3. April 2026 so für ein Einkommen über dem
+/-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen ist 1 265,48 Euro im Monat, meine Restmiete 700 Euro. Ich
+    bekomme 2027 5,00 Euro Mindestsicherung und 360,47 Euro Mietbeihilfe. Verliere ich die Mietbeihilfe, wenn mein Einkommen um
+    fünf Euro auf 1 270,48 Euro steigt?
+    **Antwort:** Ja, nach dem Wortlaut: Die Mietbeihilfe ist die Obergrenze von 678,09 Euro minus der Grundbetrag von 317,62
+    Euro. Mit 1 270,48 Euro erreicht Ihr Einkommen den Mindeststandard 2027; es gibt keine Leistung nach § 8 Abs 1 WMG und damit
+    nach § 9 Abs 2 WMG (`LWI40017912`: „Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1
+    erhalten.“) auch keine Mietbeihilfe. Das Landesverwaltungsgericht Wien hat am 3. April 2026 so für ein Einkommen über dem
     Mindeststandard entschieden (VGW-141/086/2746/2026); für ein Einkommen genau in Höhe des Mindeststandards, wie hier, ist das
     keine Entscheidung, und ein Höchstgericht hat es nicht entschieden; es folgt aus dem Wortlaut und wird von § 4 Abs 1 WWBG
     („erreicht oder übersteigt“) mit den Erläuterungen dazu gestützt: Wer ein Einkommen genau in Höhe des Mindeststandards
     hat, soll statt der Mietbeihilfe Wohnbeihilfe beziehen. Dafür kommt Wohnbeihilfe in Frage (§ 4 Abs 1 WWBG; ob
     sie zusteht, hängt vom Haushaltseinkommen nach § 7 WWBG ab, das anders definiert ist als das angerechnete Einkommen). Zusammen mit dem
-    Einkommen sind das 1 229,89 statt 1 590,20 Euro. -/
+    Einkommen sind das 1 270,48 statt 1 630,95 Euro. -/
 theorem frage_wien_mietbeihilfe_weg :
-    WMG.Mietbeihilfe.mietbeihilfe true 70000 1 1 (grundbetrag2026 .alleinstehend)
-      (WMG.Mietbeihilfe.obergrenze .alleinstehend) = 36031 ∧
-    ergebnis (vo2026 .alleinstehend) 122489 36031 .offen = .leistung 500 36031 ∧
-    ergebnis (vo2026 .alleinstehend) 122989 36031 .offen = .keineLeistung := by
+    WMG.Mietbeihilfe.mietbeihilfeAm ⟨2027, 1, 1⟩ true 70000 1 .alleinstehend [.alleinstehend] = some 36047 ∧
+    ergebnis (vo2027 .alleinstehend) 126548 36047 .offen = .leistung 500 36047 ∧
+    ergebnis (vo2027 .alleinstehend) 127048 36047 .offen = .keineLeistung := by
   decide
 
 open WMG.Mindeststandards WMG.Gesamtleistung in
-/-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen liegt 3,89 Euro unter dem Mindeststandard 2026, meine
-    Mietbeihilfe würde 292,53 Euro betragen. Bekomme ich die 3,89 Euro und die Mietbeihilfe?
-    **Antwort:** Offen. § 4 Abs 2 WMG (`LWI40012397`) lässt den Anspruch ab einem errechneten Mindestbetrag von fünf Euro „einschließlich
-    Mietbeihilfe“ entstehen; zählt die Summe, gibt es 296,42 Euro. Verlangt man, dass schon die Leistung nach § 8 Abs 1 allein
-    fünf Euro erreicht, damit eine Mietbeihilfe nach § 9 Abs 2 zusteht, gibt es nichts. Eine Entscheidung dazu ist nicht
-    gefunden. -/
+/-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen liegt 3,89 Euro unter dem Mindeststandard 2027, meine
+    Mietbeihilfe würde 282,38 Euro betragen. Bekomme ich die 3,89 Euro und die Mietbeihilfe?
+    **Antwort:** Das ist offen. § 4 Abs 2 WMG (`LWI40012397`) lässt den Anspruch ab einem errechneten Mindestbetrag von fünf Euro
+    „einschließlich Mietbeihilfe“ entstehen; zählt die Summe, gibt es 286,27 Euro. Verlangt man, dass schon die Leistung nach § 8
+    Abs 1 allein fünf Euro erreicht, damit eine Mietbeihilfe nach § 9 Abs 2 zusteht, gibt es nichts. Eine Entscheidung dazu ist
+    nicht gefunden. -/
 theorem frage_wien_mietbeihilfe_offen :
-    ergebnis (vo2026 .alleinstehend) 122600 29253 .offen = .offen ∧
-    (ergebnis (vo2026 .alleinstehend) 122600 29253 .ja).betrag = some 29642 ∧
-    (ergebnis (vo2026 .alleinstehend) 122600 29253 .nein).betrag = some 0 := by
+    WMG.Mietbeihilfe.mietbeihilfeAm ⟨2027, 1, 1⟩ true 60000 1 .alleinstehend [.alleinstehend] = some 28238 ∧
+    ergebnis (vo2027 .alleinstehend) 126659 28238 .offen = .offen ∧
+    (ergebnis (vo2027 .alleinstehend) 126659 28238 .ja).betrag = some 28627 ∧
+    (ergebnis (vo2027 .alleinstehend) 126659 28238 .nein).betrag = some 0 := by
   decide
 
 /-! ## Wohnbeihilfe in Wien -/
 
 open WWBG.Wohnbeihilfe in
 /-- **Frage:** Ich lebe allein in einer 50 Quadratmeter großen Wiener Mietwohnung (Hauptmietzins samt
-    Betriebskosten und Steuer 650 Euro) und habe 1 500 Euro netto im Monat. Bekomme ich Wohnbeihilfe?
-    **Antwort:** Ja, im Modell 166,57 Euro monatlich: anrechenbar sind höchstens 60 Quadratmeter mal 8,67 Euro
-    (Richtwert 6,67 Euro plus zwei Euro, Stand der Annahme) gleich 520,20 Euro, zumutbar sind 353,63 Euro
-    (§§ 6, 7 WWBG). Der Richtwert 6,67 Euro galt bis 31. März 2026; seit 1. April 2026 ist er 6,74 Euro (Verlautbarung
-    der Statistik Austria). Der Betrag der Wohnbeihilfe ist damit nicht neu gerechnet. -/
+    Betriebskosten und Steuer 650 Euro) und habe 2027 1 500 Euro netto im Monat. Bekomme ich Wohnbeihilfe?
+    **Antwort:** Ja. Mit dem Richtwert von 6,67 Euro gerechnet sind es 194,41 Euro im Monat. Ob stattdessen der seit 1. April
+    2026 verlautbarte Wert von 6,74 Euro gilt, ist offen, weil das Wiener Gesetz auf das Richtwertgesetz in der Fassung vom
+    1. Jänner 2025 verweist. Mit 6,74 Euro wären es rund 199 bis 200 Euro (§§ 6, 7 und 17 Wiener Wohnbeihilfegesetz). -/
 theorem frage_wohnbeihilfe_allein :
-    wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } 122989 667 200 150000 false
-      = .beihilfe 16657 := by
+    (WMG.Mindeststandards.mindeststandardAm ⟨2027, 1, 1⟩ .alleinstehend).map (fun ms =>
+      (wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 667 200 150000 false,
+       wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 674 200 150000 false,
+       wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 674 202 150000 false)) =
+      some (.beihilfe 19441, .beihilfe 19861, .beihilfe 19981) := by
   decide +kernel
 
 open WWBG.Wohnbeihilfe in
@@ -189,7 +190,7 @@ open WWBG.Wohnbeihilfe in
     deckt den Wohnbedarf ab. -/
 theorem frage_wohnbeihilfe_neben_mindestsicherung :
     wohnbeihilfe { keinHeimKeinMindestsicherungsbezug := false } {} { aufwand := 65000, flaeche := 50 }
-      122989 667 200 150000 false = .nichtAnspruchsberechtigt := by
+      127048 667 200 150000 false = .nichtAnspruchsberechtigt := by
   decide +kernel
 
 /-! ## Höchstgrenze für Haushalte -/
