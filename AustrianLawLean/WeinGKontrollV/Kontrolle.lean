@@ -22,7 +22,7 @@ Lesarten (nicht im Gesetz entschieden):
 * **Formel für Abs 5:** Der Zuckergehalt ist der Gesamtzucker (Glucose und Fructose); der zuckersäurefreie Extrakt ist der
   Extrakt aus Abs 4 Z 1 lit. f (zuckerfreier Extrakt). Die Eingaben sind g/l, exakt gerechnet.
 * **Rundung:** Der Text sagt nichts zur Rundung des Brennwerts. Das Modell rundet nicht; der Wert ist exakt.
-* **Fassungen:** Die Fassung bis 16. September 2024 (`NOR40117417`) enthält nach dem Zwischenspeicher keinen Brennwert. Für Stichtage davor gibt `brennwertAm` `none` aus.
+* **Fassungen:** Die Fassung bis 16. September 2024 enthält nach dem Zwischenspeicher keinen Brennwert. Für Stichtage davor gibt `brennwertAm` `none` aus.
 * **COVID-19 (2020):** Ein Einspruch ist ein Schritt in einem Verfahren vor dem Bundesminister. Eine Frist, die in die Hemmung
   vom 22. März bis 30. April 2020 (COVID-19-VwBG) reicht und der Eingang auf oder nach dem 22. März 2020 liegt, ist `offen`, weil die Hemmung nicht geprüft ist. Ein Eingang davor ist rechtzeitig, wenn er vor dem Fristende liegt.
 * **Zählweise der Frist (§ 5 Abs 4):** Die Frist endet am Tag des zweiten Monats, der dem Erscheinungstag entspricht. Ob der
