@@ -17,7 +17,7 @@ Zitate (RIS, Landesrecht; Wortlaut in Kraft am 1. Jänner 2027):
 * Wien, WIWG 2022 (Gesetzesnummer 20000660), § 13 Abs 2 Satz 4 (`LWI40015367`): „spätestens zwei Monate“ vor dem Inkrafttreten.
 * Wien, § 14 Abs 2 (`LWI40015368`): „für einen Zeitraum von höchstens zwei Jahren ab Inkrafttreten des Durchführungsrechtsakts“.
 * Tirol, IWG 2021 (Gesetzesnummer 20000612), § 13 Abs 2 (`LTI40046129`): „mindestens jedoch alle drei Jahre“.
-* Tirol, § 15 Abs 3 (`LTI40046134`): „für einen Zeitraum von höchstens zwei Jahren ab dem Inkrafttreten des Durchführungsrechtsakts“.
+* Tirol, § 15 Abs 3 (`LTI40046134`): „für einen Zeitraum von höchstens zwei Jahren ab dem Inkrafttreten des Durchführungsrechtsaktes“.
 
 Zählweise: Zinssatz in Hundertstel-Prozent (2,25 % ist 225). Geld in Cent. Zwei Monate und drei Jahre nach dem
 Kalender (`AVG.Fristen.plusMonate`, `plusJahre`); ein Tag am Monatsende wird auf den letzten Tag des Zielmonats gesetzt
@@ -75,7 +75,7 @@ Nicht modelliert (gemeinsam):
 @nicht-modelliert 20000660/p8/abs2: Unentgeltlich, außer bei Ermächtigung; Regel ohne Zahl.
 @nicht-modelliert 20000660/p8/abs4: Ausnahmen vom Entgelt (Abs 4 Z 1 und 2); Zuordnung der Stellen im Modell, kein Betrag.
 @nicht-modelliert 20000660/p8/abs5: Liste der Stellen mit Einnahmeauftrag; keine Rechtsfolge mit Zahl.
-@nicht-modelliert 20000660/p13/abs4/satz2-4: Überprüfung „mindestens alle drei Jahre“ für rechtliche oder praktische Vereinbarungen ohne Ausschließlichkeit (Satz 2), Kündigungsrecht (Satz 3), Transparenz (Satz 4); Satz 2 gilt mit `ueberpruefungRechtzeitig`.
+@nicht-modelliert 20000660/p13/abs4/satz2-4: Überprüfung „mindestens jedoch alle drei Jahre“ für rechtliche oder praktische Vereinbarungen ohne Ausschließlichkeit (Satz 2), Kündigungsrecht (Satz 3), Transparenz (Satz 4); Satz 2 gilt mit `ueberpruefungRechtzeitig`.
 @nicht-modelliert 20000660/p13/abs3/satz2-4: Überprüfung ab dem elften Jahr, alle sieben Jahre; ohne Zahl im Modell, Zusatz zur Kulturdauer.
 @nicht-modelliert 20000660/p13/abs3/satz5-6: unentgeltliche Kopie der digitalisierten Kulturbestände an die öffentliche Stelle und deren Weiterverwendung am Ende der Ausschließlichkeit; Pflichten ohne Zahl.
 
