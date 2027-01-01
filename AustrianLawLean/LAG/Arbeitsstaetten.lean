@@ -103,6 +103,7 @@ def gilt (ort : Ort) (r : Regel) : Bool :=
 def lenkenNach208Verboten (ort : Ort) (eignungNachgewiesen ausbildungNachgewiesen : Bool) : Bool :=
   gilt ort .einrichtungUndBau && !(eignungNachgewiesen && ausbildungNachgewiesen)
 
+-- Gleichwertiger Mutant: `.ersteHilfeAusstattung` gegen `.sanitaerSozial`; `gilt` behandelt beide an jedem Ort gleich.
 /-- § 210 Abs 3 Satz 5: Muss eine in Erster Hilfe ausgebildete Person tätig sein? Ja in jeder exponiert gelegenen und besonders gefährdeten Arbeitsstätte; auswärts offen (siehe Spannungen); sonst richtet sich die Zahl nach Anwesenden und Gefahr (offen).
     @key 20011524/p210/abs3/satz5 -/
 def ausgebildeterErsthelferNoetig (ort : Ort) (exponiertGelegen besondersGefaehrdet : Bool) : Wertung :=
