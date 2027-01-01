@@ -418,6 +418,10 @@ def nachDauer (jahr : Nat) (l : Freibetragslesart) (cent a b : Nat) : Option Zer
       else cent * x
     some ⟨teil a, teil b, a + b⟩
 
+/-- Je Gemeinde bis 2026: Der Anteil über der Grenze bleibt ganz, der mittlere um den Freibetrag gekürzt. -/
+example : nachDauer 2026 .jeGemeinde 130000 7 1 = some ⟨34000, 0, 8⟩
+    ∧ nachDauer 2026 .jeGemeinde 300000 1 3 = some ⟨0, 900000, 4⟩ := by decide
+
 /-- Am Unternehmen abgezogen und zerlegt: Die beiden Anteile ergeben zusammen die Grundlage des Unternehmens nach dem Freibetrag
     (mal Nenner). -/
 theorem zerlegung_summe_gleich_unternehmen (jahr cent a b : Nat) (z : Zerlegung)

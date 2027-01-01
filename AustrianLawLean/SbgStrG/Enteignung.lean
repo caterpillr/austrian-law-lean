@@ -4,7 +4,7 @@ import AustrianLawLean.NOeStrG.Enteignung
 # Salzburger Landesstraßengesetz 1972: Entschädigung, Rückübereignung und Vorarbeiten (§§ 13, 15, 15a, 16)
 
 Fassung: RIS, Landesrecht Salzburg, Stichtag 24. Dezember 2026 (CC BY 4.0), Gesetzesnummer 10000206. § 13 `LSB12002275`, § 15
-`LSB40004253` (gültig ab 18. 10. 2002), § 15a `LSB40002895` (ab 1. 10. 2001), § 16 `LSB12002278`, § 47 `LSB40029695`.
+`LSB40004253` (gültig ab 18. 10. 2002), § 15a `LSB40002895` (ab 1. 10. 2001), § 16 `LSB12002278`, § 47 `LSB40032332` (Abs 3 gleich geblieben).
 Zitate (RIS):
 * **§ 13 Abs 1:** „Ist dieser Grundstückrest nicht mehr zweckmäßig nutzbar, so ist auf Verlangen des Eigentümers das ganze Grundstück einzulösen.“
 * **§ 15 Abs 1 lit c:** „jeder der beiden Teile kann, wenn er sich durch die Entscheidung über die Festsetzung der Entschädigungssumme benachteiligt hält, innerhalb von drei Monaten nach Zustellung des Enteignungsbescheides die Festsetzung des Betrages der Entschädigung bei jenem Bezirksgericht begehren“. „Der Antrag auf gerichtliche Entscheidung kann nur mit Zustimmung des Antragsgegners zurückgezogen werden.“

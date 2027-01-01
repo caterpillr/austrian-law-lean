@@ -301,6 +301,9 @@ def betriebMonat (f : Fassung) (loehne : List Nat) (befreit : Bool) : Nat :=
 def musstKommunalsteuerEntrichten (jahr : Nat) (monate : List Nat) : Bool :=
   monate.any fun b => decide (0 < KommStG.Kommunalsteuer.steuer jahr b)
 
+/-- Schon ein Cent Steuer genügt (3 % von 34 Cent, gerundet). -/
+example : musstKommunalsteuerEntrichten 2027 [34] = true ∧ musstKommunalsteuerEntrichten 2027 [16] = false := by decide
+
 /-- Befund: Die Staffelung wächst mit der Bemessungsgrundlage nie ab (§ 4 Abs 3). -/
 theorem staffelung_monoton {a b : Nat} (h : a ≤ b) : staffelung a ≤ staffelung b := by
   unfold staffelung

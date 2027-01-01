@@ -156,6 +156,13 @@ def beitragCent (jahr : Nat) (ds : List Dienstnehmer) (neugruendung : Wertung) :
 
 /-! ## Sätze -/
 
+/-- Grenzen des Monatsbeitrags: Rundung auf Cent (abgerundet), offene Neugründung nur bei Beitrag null ohne Bedeutung, erstes
+    gerechnetes Jahr 2025. -/
+example : beitragCent 2027 [⟨[(.lohn, 100000000)], false, false, false⟩] .nein = some 3615000
+    ∧ beitragCent 2027 [⟨[(.lohn, 27)], false, false, false⟩] .offen = some 0
+    ∧ beitragCent 2027 [⟨[(.lohn, 28)], false, false, false⟩] .offen = none
+    ∧ beitragCent 2025 [] .nein = some 0 ∧ beitragCent 2024 [] .nein = none := by decide
+
 /-- Die Grundlage setzt sich aus den Anteilen der Dienstnehmer zusammen: Wer eine Gruppe in zwei teilt, erhält vor dem Runden
     dieselbe Summe. -/
 theorem anteile_append (jahr : Nat) (a b : List Dienstnehmer) :

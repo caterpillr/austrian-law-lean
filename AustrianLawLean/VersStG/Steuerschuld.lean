@@ -170,7 +170,7 @@ def vnErklaerungFaelligkeit (f : Fassung) (zahlung : Datum) : Datum :=
       ⟨d.jahr, d.monat, 15⟩
   | .ab2028 => ⟨zahlung.jahr + 1, 4, 30⟩
 
-/-- Befund: Die Frist des Versicherungsnehmers: Zahlung am 20. Oktober 2026: bis 2027 am 15. November 2026, ab 2028 am 30. April 2027; bei Zahlung am 3. Dezember 2026 nach der Fassung bis 2027 am 15. Jänner 2027 (die Fassung ab 2028 gäbe den 30. April 2027). -/
+/-- Befund: Die Frist des Versicherungsnehmers: Zahlung am 20. Oktober 2026: bis 2027 am 15. November 2026, nach der Fassung ab 2028 wäre es der 30. April 2027; bei Zahlung am 3. Dezember 2026 nach der Fassung bis 2027 am 15. Jänner 2027 (die Fassung ab 2028 gäbe den 30. April 2027). -/
 theorem vn_erklaerung_frist :
     vnErklaerungFaelligkeit .bis2027 ⟨2026, 10, 20⟩ = ⟨2026, 11, 15⟩ ∧
     vnErklaerungFaelligkeit .ab2028 ⟨2026, 10, 20⟩ = ⟨2027, 4, 30⟩ ∧
@@ -192,6 +192,10 @@ theorem abweichung_unbeachtlich :
     abweichungUnbeachtlich .ab2028 10500 10000 = true ∧ abweichungUnbeachtlich .ab2028 10600 10000 = false ∧
     abweichungUnbeachtlich .bis2027 10100 10000 = true ∧ abweichungUnbeachtlich .bis2027 10101 10000 = false := by
   decide
+
+/-- Grenze von 5 Prozent, auch nach unten (die berichtigte Steuer liegt unter der angemeldeten). -/
+example : abweichungUnbeachtlich .ab2028 10501 10000 = false ∧ abweichungUnbeachtlich .ab2028 9500 10000 = true
+    ∧ abweichungUnbeachtlich .ab2028 9499 10000 = false := by decide
 
 /-- Befund: Ab 2028 gilt die Schwelle für kleine Abweichungen großzügiger als bis 2027: was bis 2027 unbeachtlich ist, ist es (bei gleichem Bezug) auch ab 2028. -/
 theorem abweichung_2028_grosszuegiger (a b : Nat) (h : abweichungUnbeachtlich .bis2027 a b = true) :

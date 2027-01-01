@@ -150,6 +150,9 @@ def beitrag (jahr lohn : Nat) (alterBefreit : Bool) (festgelegt : Option Bool) :
 
 /-! ## Sätze -/
 
+/-- Rundung auf Cent bei großer Lohnsumme. -/
+example : beitrag 2027 100000000 false none = some 3615000 := by decide
+
 /-- Der allgemeine Beitragssatz (Abs 5) steigt nie von einem Jahr zum nächsten, ausgenommen von 2029 auf 2030:
     Sonst bleibt er gleich oder sinkt. -/
 theorem satz_sinkt (jahr : Nat) (h : jahr ≠ 2029) : satzAbs5Pcm (jahr + 1) ≤ satzAbs5Pcm jahr := by
