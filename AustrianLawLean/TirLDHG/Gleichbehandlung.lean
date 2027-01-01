@@ -8,6 +8,9 @@ import AustrianLawLean.TirLDHG.Stellvertretung
 
 Keine Rechtsauskunft. Siehe README.
 
+**Daneben:** Neben dem Schlichtungsverfahren gelten die Fristen des Bundes-Gleichbehandlungsrechts für die Ansprüche selbst, auf das die
+dienstrechtlichen Vorschriften Bezug nehmen (§ 22 Abs 1). Sie sind hier weder gelesen noch gerechnet.
+
 Fassung: RIS, Lehrer-Diensthoheitsgesetz 2014, Tiroler (Gesetzesnummer 20000562), geltende Fassung am 30. Dezember 2026 (Text aus dem
 Zwischenspeicher des Projekts). § 20 `LTI40049889` (seit 1. 1. 2024), § 21 `LTI40056164` (seit 12. 11. 2026), § 22 `LTI40054387` (seit
 1. 6. 2026), § 23 `LTI40054388`, § 27 `LTI40054392`, § 28 `LTI40054393` (alle seit 1. 6. 2026).
@@ -74,7 +77,7 @@ Rechtssätze zu dessen §§ 2 und 10. Unter diesen Suchen keine Rechtsprechung z
   Videokonferenz).**
 * **§ 21 Abs 1, 2, 4, 6 (Bestellung aus dem Dreiervorschlag, Aufgaben, Vertretung, Kontaktpersonen nach Bundesrecht).**
 * **§ 22 Abs 1, 3 (Zuständigkeit, Schlichtungsgespräch) und der Verweis auf § 8 Zustellgesetz in Abs 4.** Die Fristen dort folgen §§ 32, 33 AVG.
-* **§§ 24 bis 26 (Rechtsstellung, Verschwiegenheit, Befangenheit, Weisungsfreiheit):** Pflichten und Rechte ohne eigene Zahl oder Frist.
+* **§§ 24 bis 26 (Rechtsstellung, Verschwiegenheit, Befangenheit, Weisungsfreiheit):** eigenes Modul `TirLDHG.Rechtsstellung`.
 -/
 
 -- Modultabelle: §§ 20, 21, 22, 23, 27, 28 Lehrer-Diensthoheitsgesetz 2014 (Tirol): Gleichbehandlungskommission, Beschluss, Schlichtung, Ruhen und Ende | `enthaltung_wie_nein`, `beschlussGleichbehandlung_kommt_auf_vorsitz`
@@ -89,7 +92,11 @@ def geltungsbeginn20neu : Datum := ⟨2024, 1, 1⟩
 
 /-- § 20 Abs 9 Satz 1: Ist die Gleichbehandlungskommission bei `anwesendStimmberechtigt` Stimmberechtigten beschlussfähig? Vor dem 1. Jänner
     2015 und bei mehr als vier `none`.
-    @key 20000562/p20@LTI40049889/abs9/satz1 -/
+    @key 20000562/p20@LTI40049889/abs9/satz1
+    @key 20000562/p20@LTI40049889/abs3/satz1
+    @key 20000562/p20@LTI40049889/abs3/litb
+    @key 20000562/p20@LTI40049889/abs3/litc
+    @key 20000562/p20@LTI40049889/abs3/litd -/
 def beschlussfaehigGleichbehandlung (am : Datum) (anwesendStimmberechtigt : Nat) : Option Bool :=
   if Datum.lt am geltungsbeginnGesetz then none
   else if 4 < anwesendStimmberechtigt then none
@@ -342,7 +349,8 @@ structure EndeGbk where
   ausDemPersonalstand : Bool
 
 /-- § 28 Abs 2: Endet die Funktion? Lit a bis d für alle, lit e nur für Kontaktpersonen.
-    @key 20000562/p28@LTI40054393/abs2 -/
+    @key 20000562/p28@LTI40054393/abs2
+    @key 20000562/p27@LTI40054392/abs1/satz2 -/
 def endetGbk (f : Funktion) (t : EndeGbk) : Bool :=
   t.neuBestelltNachAblauf || t.disziplinarstrafeRechtskraeftig || t.ausDemDienststand || t.verzicht
     || (f == .kontaktperson && t.ausDemPersonalstand)
@@ -374,7 +382,10 @@ example : nachbestellungFuerRest ⟨2026, 5, 3⟩ ⟨2029, 3, 1⟩ = true ∧ na
 @nicht-modelliert 20000562/p21@LTI40056164/abs6: Kontaktpersonen nach Bundesdienstrecht.
 @nicht-modelliert 20000562/p22@LTI40054387/abs1: Ersetzung des Schlichtungsverfahrens des Sozialministeriumservice.
 @nicht-modelliert 20000562/p22@LTI40054387/abs3: Schlichtungsgespräch und Teilnahme einer namhaft gemachten Person.
+@nicht-modelliert 20000562/p22@LTI40054387/abs4/satz2: Für eine geänderte Abgabestelle gilt § 8 ZustG (Verweis auf Zustellrecht ohne eigene Folge hier).
+@nicht-modelliert 20000562/p27@LTI40054392/abs1/satz3: Wiederbestellungen sind zulässig; Erlaubnis ohne Bedingung.
 @nicht-modelliert 20000562/p27@LTI40054392/abs2: Funktionsdauer der Kontaktpersonen nach Bundesrecht.
+@nicht-modelliert 20000562/p28@LTI40054393/abs3/satz2: Für die Nachbestellung gelten die Bestimmungen über die Bestellung des jeweiligen Organs sinngemäß; Verweis ohne eigene Folge.
 -/
 
 end AustrianLawLean.TirLDHG

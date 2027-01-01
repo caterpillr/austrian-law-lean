@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.VStG.Jugendliche58
 
 /-!
 # Steiermark, Einforstungs-Landesgesetz 1983: Bestand, Rückübertragung, UVP bei Trennung von Wald und Weide, Strafen
@@ -38,7 +39,8 @@ Löschung im Grundbuch: »Die Aufzählungen der bewilligungspflichtigen Änderun
 
 ## Annahmen
 
-* § 2 Abs 2 und 3: Die Genehmigung darf erst erteilt werden, wenn das Recht bestimmt ist; das Modell führt beides als Eingaben.
+* § 2 Abs 2 und 3: Die Genehmigung darf erst erteilt werden, wenn das Recht bestimmt ist; das Modell führt beides als Eingaben. Beide Sätze
+  nennen nur notwendige Bedingungen (‚nur‘, ‚darf erst‘): auch wenn alle vorliegen, ist die Antwort `offen` (Genehmigung ist Sache der Behörde).
 * § 3 Abs 2: „Mehr als 50 Jahren“ wird vom Tag der Verbücherung an vorwärts gerechnet: ausgenommen ist eine Verbücherung, auf die der Antrag erst
   nach dem fünfzigsten Jahrestag folgt (Lesart; am Jahrestag selbst ist nichts ausgenommen).
 * § 24a Abs 2: Die Fläche ist die zusammenhängende Rodungsfläche in Quadratmetern (1 ha = 10 000 m²).
@@ -89,18 +91,21 @@ theorem stmkeinfg_verjaehrung_nie (s : Datum) (a b : Nat) (hs : Datum.le modellB
 
 example : verjaehrtDurchNichtausuebung ⟨2026, 1, 1⟩ 30 = some .nein := (stmkeinfg_verjaehrung_nie _ 30 1 (by decide)).1
 
-/-- § 2 Abs 2 und 3: Neubegründung durch Rechtsgeschäft nur bei Vereinbarkeit mit der Landeskultur und Genehmigung; diese darf erst bei
-eindeutiger Festlegung von Gegenstand und Umfang erteilt werden. `ja`: die drei Voraussetzungen liegen vor.
+/-- § 2 Abs 2 und 3: Neubegründung durch Rechtsgeschäft kann „nur“ bei Vereinbarkeit mit der Landeskultur und Genehmigung erfolgen; diese darf erst
+bei eindeutiger Festlegung von Gegenstand und Umfang erteilt werden. Das sind notwendige Bedingungen: `nein`, wenn eine fehlt, sonst `offen`,
+nie `ja`.
     @key p2@LST40013588/abs2
     @key p2@LST40013588/abs3 -/
 def neubegruendungMoeglich (stichtag : Datum) (vereinbar genehmigt bestimmt : Wertung) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then
     if vereinbar = .nein ∨ genehmigt = .nein ∨ bestimmt = .nein then some .nein
-    else if vereinbar = .ja ∧ genehmigt = .ja ∧ bestimmt = .ja then some .ja else some .offen
+    else some .offen
   else none
 
-example : neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .nein .ja = some .nein
-    ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .offen = some .offen := by decide
+example : neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .ja = some .offen ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .nein .ja = some .nein
+    ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .nein .ja .ja = some .nein ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .nein = some .nein
+    ∧ neubegruendungMoeglich ⟨2026, 1, 1⟩ .ja .ja .offen = some .offen ∧ neubegruendungMoeglich ⟨1983, 1, 22⟩ .nein .ja .ja = some .nein
+    ∧ neubegruendungMoeglich ⟨1983, 1, 21⟩ .ja .ja .ja = none := by decide
 
 /-- § 2 Abs 1 Satz 1: Nutzungsrechte können nicht ersessen werden, wie lange sie auch ausgeübt wurden.
     @key p2@LST40013588/abs1/satz1 -/
@@ -150,6 +155,9 @@ example : rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ (some ⟨1976, 3, 1�
 example : rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ (some ⟨1976, 3, 2⟩) .ja .ja .ja = some .ja
     ∧ rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ none .ja .ja .nein = some .nein
     ∧ rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ none .ja .ja .offen = some .offen
+    ∧ rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ none .nein .ja .ja = some .nein
+    ∧ rueckuebertragungVoraussetzungen ⟨2026, 3, 2⟩ none .ja .nein .ja = some .nein
+    ∧ rueckuebertragungVoraussetzungen ⟨2007, 9, 1⟩ none .ja .ja .ja = some .ja
     ∧ rueckuebertragungVoraussetzungen ⟨2007, 8, 31⟩ none .ja .ja .ja = none := by decide +kernel
 
 /-! ## Umweltverträglichkeitsprüfung bei Trennung von Wald und Weide (§§ 24a, 24b, 68 Abs 3) -/
@@ -185,6 +193,7 @@ theorem uvp_bis_20ha_nein (s : Datum) (r : Bool) (w g a : Wertung) (q : Nat) (hq
 example : uvpErforderlich ⟨2026, 1, 1⟩ false .ja .ja .nein 200000 = some .nein := uvp_bis_20ha_nein _ _ _ _ _ _ (by decide) (by decide)
 example : uvpErforderlich ⟨2026, 1, 1⟩ false .ja .ja .nein 200001 = some .ja ∧ uvpErforderlich ⟨2026, 1, 1⟩ false .ja .nein .ja 250000 = some .ja
     ∧ uvpErforderlich ⟨2026, 1, 1⟩ false .ja .nein .nein 250000 = some .nein ∧ uvpErforderlich ⟨2026, 1, 1⟩ true .ja .ja .nein 300000 = some .nein
+    ∧ uvpErforderlich ⟨2026, 1, 1⟩ false .nein .ja .nein 300000 = some .nein ∧ uvpErforderlich ⟨2006, 12, 2⟩ false .offen .ja .nein 300000 = some .offen
     ∧ uvpErforderlich ⟨2006, 12, 1⟩ false .ja .ja .nein 300000 = none := by decide
 
 /-- § 24a Abs 4 Satz 2: Der Umweltanwalt kann innerhalb von sechs Wochen ab Zustellung die Feststellung beantragen (Frist samt Frühjahr 2020).
@@ -242,7 +251,8 @@ theorem organisation_ohne_einwendung_nein (s : Datum) (w : Wertung) (hs : Datum.
 
 example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .nein .ja = some .nein := organisation_ohne_einwendung_nein _ _ (by decide)
 example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ organisationKannGeltendMachen ⟨2026, 1, 1⟩ .nein .ja .ja = some .nein
-    ∧ organisationKannGeltendMachen ⟨2026, 1, 1⟩ .offen .ja .ja = some .offen := by decide
+    ∧ organisationKannGeltendMachen ⟨2026, 1, 1⟩ .offen .ja .ja = some .offen
+    ∧ organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .ja .nein = some .nein ∧ organisationKannGeltendMachen ⟨2014, 1, 1⟩ .ja .ja .ja = some .ja := by decide
 
 /-! ## Strafen (§ 67) -/
 
@@ -250,23 +260,34 @@ example : organisationKannGeltendMachen ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja 
 def hoechststrafeEuro : Nat := 2200
 
 /-- § 67: Ist eine Geldstrafe in Euro `betrag` im Rahmen? Ohne Tatbestand (lit a oder b) keine Strafe. Mindestens 7 Euro
-(§ 13 VStG, `NOR40024044`; Organstrafverfügungen ausgenommen und hier nicht gemeint). `tattag` vor dem 1. Jänner 2014: `none`.
+(§ 13 VStG, `NOR40024044`; Organstrafverfügungen ausgenommen und hier nicht gemeint). Wer zur Tatzeit unmündig ist (unter 14), ist nach
+§ 4 Abs 1 VStG nicht strafbar (`alter`, `VStG.Jugendliche58.Stufe`). `tattag` vor dem 1. Jänner 2014: `none`.
     @key p67@LST40015485 -/
-def geldstrafeImRahmen (tattag : Datum) (zuwiderhandlung vermessungszeichen : Wertung) (betrag : Nat) : Option Wertung :=
+def geldstrafeImRahmen (tattag : Datum) (alter : AustrianLawLean.VStG.Jugendliche58.Stufe) (zuwiderhandlung vermessungszeichen : Wertung)
+    (betrag : Nat) : Option Wertung :=
   if Datum.le modellBeginnVerfahren tattag then
-    if (zuwiderhandlung = .nein ∧ vermessungszeichen = .nein) ∨ hoechststrafeEuro < betrag ∨ betrag < 7 then some .nein
+    if alter = .unmuendig then some .nein
+    else if (zuwiderhandlung = .nein ∧ vermessungszeichen = .nein) ∨ hoechststrafeEuro < betrag ∨ betrag < 7 then some .nein
     else if zuwiderhandlung = .ja ∨ vermessungszeichen = .ja then some .ja else some .offen
   else none
 
 /-- Ausgewiesen (entfaltet die Definition). -/
-theorem strafe_nie_ueber_rahmen (t : Datum) (z v : Wertung) (b : Nat) (h : 2200 < b) (ht : Datum.le modellBeginnVerfahren t = true) :
-    geldstrafeImRahmen t z v b = some .nein := by
+theorem strafe_nie_ueber_rahmen (t : Datum) (a : AustrianLawLean.VStG.Jugendliche58.Stufe) (z v : Wertung) (b : Nat) (h : 2200 < b)
+    (ht : Datum.le modellBeginnVerfahren t = true) : geldstrafeImRahmen t a z v b = some .nein := by
   unfold geldstrafeImRahmen
-  simp [ht, hoechststrafeEuro, h]
+  cases a <;> simp [ht, hoechststrafeEuro, h]
 
-example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .ja .nein 2201 = some .nein := strafe_nie_ueber_rahmen _ _ _ _ (by decide) (by decide)
-example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .nein .ja 2200 = some .ja ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .nein .nein 100 = some .nein
-    ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .ja .nein 6 = some .nein ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .ja .nein 7 = some .ja := by decide
+/-- Unter 14 ist keine Geldstrafe im Rahmen, gleich was sonst feststeht. -/
+theorem stmkeinfg_unmuendig_nie_strafbar (t : Datum) (z v : Wertung) (b : Nat) (ht : Datum.le modellBeginnVerfahren t = true) :
+    geldstrafeImRahmen t .unmuendig z v b = some .nein := by
+  unfold geldstrafeImRahmen
+  simp [ht]
+
+example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .erwachsen .ja .nein 2201 = some .nein := strafe_nie_ueber_rahmen _ _ _ _ _ (by decide) (by decide)
+example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .unmuendig .ja .ja 100 = some .nein := stmkeinfg_unmuendig_nie_strafbar _ _ _ _ (by decide)
+example : geldstrafeImRahmen ⟨2026, 1, 1⟩ .erwachsen .nein .ja 2200 = some .ja ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .unter16 .nein .nein 100 = some .nein
+    ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .ab16 .ja .nein 6 = some .nein ∧ geldstrafeImRahmen ⟨2026, 1, 1⟩ .erwachsen .ja .nein 7 = some .ja
+    ∧ geldstrafeImRahmen ⟨2014, 1, 1⟩ .erwachsen .offen .nein 100 = some .offen ∧ geldstrafeImRahmen ⟨2013, 12, 31⟩ .erwachsen .ja .nein 100 = none := by decide
 
 /-- Ersatzfreiheitsstrafe: § 67 nennt keine; nach § 16 Abs 2 VStG höchstens zwei Wochen. -/
 def ersatzfreiheitHoechstTage : Nat := AustrianLawLean.VStG.Strafverfahren.ersatzfreiheitsstrafeHoechstTage none none

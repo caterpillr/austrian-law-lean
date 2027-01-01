@@ -353,6 +353,48 @@
       "historisch": [
         "LTI40036427"
       ]
+    },
+    {
+      "kurz": "Tir-LDHG-2014",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40054389",
+      "hash": "sha256:00cf89988cb14245ad46d374195d8d453868dcfe0820bfe9e9766ce2c981e883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Rechtsstellung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir-LDHG-2014",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40054390",
+      "hash": "sha256:845e1855f49d2e8fc3eaa74cee2bbf89a98594a4ccf9f2b2fb40293d513efd0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Rechtsstellung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir-LDHG-2014",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40054391",
+      "hash": "sha256:5802ee70be2c5f6cc01defbc70ab887ae0ae90fa304971b9cd102b4d4196f676",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Rechtsstellung.lean"
+      ],
+      "land": "Tirol"
     }
   ]
 }

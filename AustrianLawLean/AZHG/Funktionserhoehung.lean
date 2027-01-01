@@ -78,6 +78,7 @@ inductive Stabsfunktion where
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 3 in Werteinheiten.
+@key 10001585/p9/abs3/satz1
 @key 10001585/p9/abs3/z1
 @key 10001585/p9/abs3/z2
 @key 10001585/p9/abs3/z3
@@ -97,6 +98,7 @@ inductive Kontingent where
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 6: ausschließlich Vorgesetzte eines Kontingents.
+@key 10001585/p9/abs6/satz1
 @key 10001585/p9/abs6/z1
 @key 10001585/p9/abs6/z2
 @key 10001585/p9/abs6/z3
@@ -108,6 +110,7 @@ def kontingentWE : Kontingent → Nat
   | .zug => 6
 
 /-- § 9 Abs 5: Beobachtertätigkeit bei einer eigenständigen Mission (`true`: Sektorkommandant).
+@key 10001585/p9/abs5/satz1
 @key 10001585/p9/abs5/z1
 @key 10001585/p9/abs5/z2 -/
 def beobachterWE (sektor : Bool) : Nat := if sektor then 4 else 2

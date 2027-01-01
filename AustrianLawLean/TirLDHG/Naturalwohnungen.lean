@@ -52,6 +52,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Die Räumungsfrist liegt zwischen einem und zwölf Monaten** (`naturalwohnung_raeumungsfrist_grenzen`), drei Monate sind die Regel ohne besonderen Grund.
+* **Mit dem Ende des Dienstverhältnisses erlischt der Anspruch auf eine Naturalwohnung** (`naturalwohnungsanspruch`, § 33 Abs 9).
 * **Die Zuweisung begründet keinen Bestandvertrag**; das Mietrechtsgesetz spielt nur über den Verweis in Abs 4 lit b eine Rolle.
 
 ## Rechtsprechung
@@ -223,12 +224,26 @@ def bewilligungMoeglich (p : Antragsperson) (dringendBenoetigt : Wertung) : Wert
 example : bewilligungMoeglich (.hinterbliebene false) .nein = .nein ∧ bewilligungMoeglich .sonstige .nein = .nein ∧
     bewilligungMoeglich .ruhestand .ja = .nein ∧ bewilligungMoeglich (.hinterbliebene true) .nein = .offen := by decide
 
+/-- § 33 Abs 9: „Im Fall der Auflösung des Dienstverhältnisses erlischt der Anspruch auf eine Naturalwohnung.“ `nein`, wenn das
+    Dienstverhältnis aufgelöst ist; sonst `offen` (ob ein Anspruch besteht, folgt aus anderen Regeln, etwa der Zuweisung und der
+    Entziehung). Vor dem 1. Jänner 2015 `offen`.
+    @key 20000562/p33@LTI40054394/abs9 -/
+def naturalwohnungsanspruch (am : Datum) (dienstverhaeltnisAufgeloest : Wertung) : Wertung :=
+  if Datum.lt am geltungsbeginnGesetz then .offen
+  else match dienstverhaeltnisAufgeloest with
+    | .ja => .nein
+    | _ => .offen
+
+/-- Mit der Auflösung ist der Anspruch weg, vorher folgt aus Abs 9 allein nichts. -/
+theorem naturalwohnung_erlischt_mit_dienstende :
+    naturalwohnungsanspruch ⟨2015, 1, 1⟩ .ja = .nein ∧ naturalwohnungsanspruch ⟨2026, 6, 1⟩ .nein = .offen ∧
+      naturalwohnungsanspruch ⟨2026, 6, 1⟩ .offen = .offen ∧ naturalwohnungsanspruch ⟨2014, 12, 31⟩ .ja = .offen := by decide
+
 /-! Stellen ohne eigenes Modell:
 
 @nicht-modelliert 20000562/p33@LTI40054394/abs1: Zuweisung ist Ermessen, die Auswahl nach familiären und sozialen Verhältnissen; kein Bestandsverhältnis.
 @nicht-modelliert 20000562/p33@LTI40054394/abs2: Zuweisung und Entziehung mit Bescheid.
 @nicht-modelliert 20000562/p33@LTI40054394/abs8/satz2: Widerruf, wenn die Wohnung nun dringend benötigt wird; die Voraussetzung steht in `bewilligungMoeglich`.
-@nicht-modelliert 20000562/p33@LTI40054394/abs9: Erlöschen mit der Auflösung des Dienstverhältnisses; die Regel hat keine Voraussetzung außer der Auflösung selbst.
 @nicht-modelliert 20000562/p33@LTI40054394/abs8/satz3: Verweis auf die Abs 1 bis 7 für die Benützungsbewilligung.
 -/
 

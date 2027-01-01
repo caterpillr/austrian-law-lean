@@ -34,12 +34,6 @@ theorem frage_tir_vorschlag_versaeumt :
 
 /-! ## Gleichbehandlung -/
 
-/-- **Frage:** In der Tiroler Gleichbehandlungskommission für Landeslehrer stimmen bei einer Abstimmung zwei Mitglieder mit Ja, eines mit Nein
-    und eines enthält sich. Kommt es auf die Stimme der Vorsitzenden an? **Antwort:** Ja. Eine Enthaltung gilt als Ablehnung, damit steht es zwei
-    zu zwei, und dann entscheidet die Stimme des Vorsitzes (§ 20 Abs 9 Tiroler LDHG 2014). -/
-theorem frage_tir_enthaltung_vorsitz :
-    beschlussGleichbehandlung ⟨2026, 3, 1⟩ 2 1 1 true = some true ∧ beschlussGleichbehandlung ⟨2026, 3, 1⟩ 2 1 1 false = some false := by decide
-
 /-- **Frage:** Ich habe in Tirol am 15. Mai 2024 eine Disziplinarstrafe erhalten. Kann ich am 1. März 2027 Kontaktperson für Gleichbehandlung
     werden? **Antwort:** Nein. Wer innerhalb der letzten drei Jahre eine Disziplinarstrafe bekommen hat, darf diese Funktion nicht übernehmen
     (§ 23 Tiroler LDHG 2014). -/
@@ -54,12 +48,6 @@ theorem frage_tir_kontaktperson_strafe :
 theorem frage_tir_svp_verhindert :
     endetSvp ⟨false, false, false, false, false, false, 63⟩ = true := by decide
 
-/-- **Frage:** Kann in Tirol eine Volksschule und eine Berufsschule zusammen eine gemeinsame Sicherheitsvertrauensperson bekommen?
-    **Antwort:** Nein. Eine gemeinsame Person gibt es nur für mehrere Pflichtschulen oder für mehrere Berufsschulen, jeweils für sich
-    (§ 30 Abs 1 Tiroler LDHG 2014). -/
-theorem frage_tir_svp_gemischt :
-    gemeinsamePerson [.volksschule, .berufsschule] .ja .ja = .nein := by decide
-
 /-! ## Naturalwohnung -/
 
 /-- **Frage:** Mir wurde in Tirol die Naturalwohnung als Landeslehrer entzogen, mit Wirkung vom 1. Juni 2026. Muss ich bis 1. September 2026
@@ -69,11 +57,18 @@ theorem frage_tir_wohnung_raeumen :
   decide +kernel
 
 /-- **Frage:** Ich habe als Tiroler Landeslehrer keine andere Wohnung gefunden. Kann die Räumungsfrist für meine Naturalwohnung auf achtzehn
-    Monate verlängert werden? **Antwort:** Nein. Verlängert werden kann höchstens bis zu einem Jahr, und nur, wenn Sie glaubhaft machen, dass Sie
-    keine andere Wohnmöglichkeit bekommen haben (§ 33 Abs 6 Tiroler LDHG 2014). -/
+    Monate verlängert werden? **Antwort:** Nein. Wenn Sie glaubhaft machen, dass Sie keine andere Wohnmöglichkeit bekommen haben, sind
+    bis zu zwölf Monate möglich; dreizehn bis fünfzehn Monate sind offen, weil das Gesetz auch eine Verlängerung um ein Jahr meinen
+    kann. Beantragen Sie die Verlängerung vor Ablauf der Frist und legen Sie Ihre Wohnungssuche dar (§ 33 Abs 6 Tiroler LDHG 2014). -/
 theorem frage_tir_wohnung_verlaengern :
-    raeumungsfristZulaessig 18 .nein .ja = .nein := by decide
+    raeumungsfristZulaessig 18 .nein .ja = .nein ∧ raeumungsfristZulaessig 12 .nein .ja = .ja ∧
+      raeumungsfristZulaessig 13 .nein .ja = .offen := by decide
 
+/-- **Frage:** Mein Dienstverhältnis als Tiroler Landeslehrer ist aufgelöst worden. Habe ich noch Anspruch auf meine Naturalwohnung?
+    **Antwort:** Nein. Mit der Auflösung des Dienstverhältnisses erlischt der Anspruch auf eine Naturalwohnung (§ 33 Abs 9 Tiroler
+    LDHG 2014). Klären Sie mit der Dienstbehörde rasch, bis wann Sie ausziehen müssen. -/
+theorem frage_tir_wohnung_dienstende :
+    naturalwohnungsanspruch ⟨2027, 1, 1⟩ .ja = .nein := by decide
 /-! ## Daten -/
 
 /-- **Frage:** Ich bin Lehrerin in Tirol. Darf die Bildungsdirektion meine Wohnadresse an eine Ausbildungseinrichtung weitergeben, wenn ich als

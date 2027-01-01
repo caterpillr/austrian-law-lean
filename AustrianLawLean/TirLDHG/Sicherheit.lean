@@ -215,6 +215,7 @@ example : endetSvp ⟨false, false, false, false, false, false, 56⟩ = false �
 @nicht-modelliert 20000562/p29@LTI40036454/abs5: Verbleib im Amt und Wiederbestellung.
 @nicht-modelliert 20000562/p29@LTI40036454/abs6/satz3: Pflicht zur Neubestellung nach Abs 3 oder 4.
 @nicht-modelliert 20000562/p29@LTI40036454/abs7: Kanzleigeschäfte.
+@nicht-modelliert 20000562/p30@LTI40041352/abs1/satz1: Pflicht zur Bestellung je Schule; die Ausnahme steht in `gemeinsamePerson`.
 @nicht-modelliert 20000562/p30@LTI40041352/abs4/satz1: Pflicht zur Nachbestellung in den Fällen des Abs 3.
 -/
 

@@ -90,7 +90,7 @@ Paragraphen. Entscheidungen unter anderer Bezeichnung können fehlen.
 * **§ 15 Abs 4 (Ersatzbestellung bei vorzeitigem Ende):** Die Ersatzbestellung ist nicht gerechnet. **§ 15 Abs 3 (Abberufung aus wichtigem Grund):** Abberufung nach Abs 3 ist eine Wertung der
   Pflichtverletzung und bleibt offen.
 * **§ 16 (Weisungsfreiheit, Aufsicht), § 17 Abs 1, 2, 6 (Einberufung, Videokonferenz, Kanzlei):** Verfahrensregeln ohne Rechtsfolge im Modell.
-* **§§ 20 bis 33:** eigene Module (`TirLDHG.Gleichbehandlung`, `TirLDHG.Sicherheit`, `TirLDHG.Naturalwohnungen`); §§ 24 bis 26 sind nirgends modelliert.
+* **§§ 20 bis 33:** eigene Module (`TirLDHG.Gleichbehandlung`, `TirLDHG.Sicherheit`, `TirLDHG.Naturalwohnungen`); §§ 24 bis 26 in `TirLDHG.Rechtsstellung`.
 -/
 
 -- Modultabelle: §§ 13, 14, 15, 17 Lehrer-Diensthoheitsgesetz 2014 (Tirol) | `beschlussfaehig_nie_ja`

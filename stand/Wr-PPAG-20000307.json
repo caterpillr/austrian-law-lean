@@ -75,6 +75,20 @@
         "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
       ],
       "land": "Wien"
+    },
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "LWI40005592",
+      "hash": "sha256:808205f9b003fffa68663ce3dbcdce5eecaa9b7a747bc56b6def50be55b650c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
     }
   ]
 }

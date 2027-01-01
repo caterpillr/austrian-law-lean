@@ -83,29 +83,37 @@ def erlischtDurchVereinigungTir (stichtag : Datum) (_jahreVereint : Nat) : Optio
 example : nutzungsrechtErsitzbarTir ⟨2026, 1, 1⟩ .nein = some .nein ∧ nutzungsrechtErsitzbarTir ⟨2026, 1, 1⟩ .ja = some .offen
     ∧ erlischtDurchVereinigungTir ⟨2026, 1, 1⟩ 20 = some .nein := by decide
 
-/-- § 2 Abs 4: Aufhebung nur durch Entscheidung der zuständigen Behörde oder durch ein von ihr genehmigtes Rechtsgeschäft. `ja` heißt:
-der Weg ist vorhanden (das Ob der Aufhebung entscheidet das Gesetz an anderer Stelle).
+/-- § 2 Abs 4: Aufhebung „nur“ durch Entscheidung der zuständigen Behörde oder durch ein von ihr genehmigtes Rechtsgeschäft „nach Maßgabe der
+Bestimmungen dieses Gesetzes“. Notwendige Bedingung: `nein`, wenn keiner der beiden Wege vorliegt, sonst `offen`, nie `ja` (die Maßgabe des
+Gesetzes ist nicht geprüft).
     @key p2/abs4 -/
 def aufhebungsweg (stichtag : Datum) (entscheidung genehmigtesRechtsgeschaeft : Wertung) : Option Wertung :=
-  if Datum.le modellBeginnBestand stichtag then some (AustrianLawLean.Grundlagen.Wertung.Wertung.oder entscheidung genehmigtesRechtsgeschaeft) else none
+  if Datum.le modellBeginnBestand stichtag then
+    some (if entscheidung = .nein ∧ genehmigtesRechtsgeschaeft = .nein then .nein else .offen)
+  else none
 
 /-- Ausgewiesen (entfaltet die Definition). -/
 theorem aufhebung_ohne_behoerde_nein (s : Datum) (hs : Datum.le modellBeginnBestand s = true) :
     aufhebungsweg s .nein .nein = some .nein := by
   unfold aufhebungsweg
-  simp [hs, AustrianLawLean.Grundlagen.Wertung.Wertung.oder]
+  simp [hs]
 
 example : aufhebungsweg ⟨2026, 1, 1⟩ .nein .nein = some .nein := aufhebung_ohne_behoerde_nein _ (by decide)
+example : aufhebungsweg ⟨2026, 1, 1⟩ .ja .nein = some .offen ∧ aufhebungsweg ⟨2026, 1, 1⟩ .nein .ja = some .offen
+    ∧ aufhebungsweg ⟨2001, 7, 20⟩ .offen .nein = some .offen ∧ aufhebungsweg ⟨2001, 7, 19⟩ .nein .nein = none := by decide
 
-/-- § 2 Abs 5: Neubegründung nur bei eindeutigem Gegenstand und Umfang und Erklärung der Vereinbarkeit samt Genehmigung.
+/-- § 2 Abs 5: Neubegründung „nur dann“ bei eindeutigem Gegenstand und Umfang und Erklärung der Vereinbarkeit samt Genehmigung. Notwendige
+Bedingungen: `nein`, wenn eine fehlt, sonst `offen`, nie `ja`.
     @key p2/abs5 -/
 def neubegruendungMoeglichTir (stichtag : Datum) (eindeutig vereinbarErklaert genehmigt : Wertung) : Option Wertung :=
   if Datum.le modellBeginnBestand stichtag then
     if eindeutig = .nein ∨ vereinbarErklaert = .nein ∨ genehmigt = .nein then some .nein
-    else if eindeutig = .ja ∧ vereinbarErklaert = .ja ∧ genehmigt = .ja then some .ja else some .offen
+    else some .offen
   else none
 
-example : neubegruendungMoeglichTir ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ neubegruendungMoeglichTir ⟨2026, 1, 1⟩ .ja .ja .nein = some .nein := by
+example : neubegruendungMoeglichTir ⟨2026, 1, 1⟩ .ja .ja .ja = some .offen ∧ neubegruendungMoeglichTir ⟨2026, 1, 1⟩ .ja .ja .nein = some .nein
+    ∧ neubegruendungMoeglichTir ⟨2026, 1, 1⟩ .nein .ja .ja = some .nein ∧ neubegruendungMoeglichTir ⟨2026, 1, 1⟩ .ja .nein .ja = some .nein
+    ∧ neubegruendungMoeglichTir ⟨2001, 7, 19⟩ .ja .ja .ja = none ∧ neubegruendungMoeglichTir ⟨2001, 7, 20⟩ .ja .ja .ja = some .offen := by
   decide
 
 /-! ## Teilung (§ 3) -/

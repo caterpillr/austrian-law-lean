@@ -15,31 +15,32 @@ namespace AustrianLawLean.Fragen.EinforstungElementarholz
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Ihr Wirtschaftsgebäude mit Holzbezugsrecht in der Steiermark ist am 3. Juni 2026 abgebrannt. Sie haben es wieder aufgebaut und
-erst danach Ihr Recht gemeldet. Bekommen Sie dafür noch Elementarholz?
-    **Antwort:** Nein. War das Gebäude vor der ordnungsgemäßen Anzeige wiederhergestellt, erlischt Ihr Anspruch für diesen Fall (§ 46 Abs 1
+erst danach der Agrarbehörde und dem Verpflichteten gemeldet. Bekommen Sie dafür noch Elementarholz?
+    **Antwort:** Nein. War das Gebäude vor der ordnungsgemäßen Anzeige an die Agrarbehörde und den Verpflichteten wiederhergestellt, erlischt Ihr Anspruch für diesen Fall (§ 46 Abs 1
     lit a Steiermärkisches Einforstungs-Landesgesetz 1983). Ob anderes Holz in Frage kommt, hängt von Ihrer Regulierungsurkunde ab. -/
 theorem frage_stmk_erst_gebaut :
-    AustrianLawLean.StmkEinfG.Elementarholz.erloschen46 .heimgut ⟨2026, 6, 3⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 8, 3⟩) (some ⟨2026, 7, 1⟩)
+    AustrianLawLean.StmkEinfG.Elementarholz.erloschen46 .heimgut ⟨2026, 6, 3⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 8, 3⟩) (some ⟨2026, 8, 3⟩) (some ⟨2026, 7, 1⟩)
       ⟨2026, 9, 1⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Ihr Hof in der Steiermark ist am 3. Juni 2026 abgebrannt, Sie haben ihn noch nicht wieder aufgebaut und melden erst am 2. Juli
-2026. Ist Ihr Holzanspruch damit verloren?
+2026 der Agrarbehörde und dem Verpflichteten. Ist Ihr Holzanspruch damit verloren?
     **Antwort:** Offen. Die Vierwochenfrist war am 1. Juli 2026 abgelaufen. Erlöschen lässt § 46 Abs 1 den Anspruch aber nur beim Wiederaufbau
     vor der Anzeige oder wenn Sie ihn bis Ende 2027 nicht erheben; was die versäumten vier Wochen allein bewirken, sagt das Gesetz nicht (§§ 45
-    Abs 1 und 46 Abs 1 Steiermärkisches Einforstungs-Landesgesetz 1983). Melden Sie sofort, geben Sie die Holzmenge an und bauen Sie nicht vor der Meldung wieder auf. -/
+    Abs 1 und 46 Abs 1 Steiermärkisches Einforstungs-Landesgesetz 1983). Melden Sie sofort beiden, der Agrarbehörde und dem Verpflichteten, geben Sie die geschätzte Holzmenge an und bauen Sie nicht vor der Meldung wieder auf. -/
 theorem frage_stmk_vier_wochen :
-    AustrianLawLean.StmkEinfG.Elementarholz.meldungRechtzeitig .heimgut ⟨2026, 6, 3⟩ ⟨2026, 6, 3⟩ ⟨2026, 7, 2⟩ = some .nein ∧
-    AustrianLawLean.StmkEinfG.Elementarholz.erloschen46 .heimgut ⟨2026, 6, 3⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 7, 2⟩) none ⟨2026, 7, 2⟩
+    AustrianLawLean.StmkEinfG.Elementarholz.meldungRechtzeitig .heimgut ⟨2026, 6, 3⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 7, 2⟩) (some ⟨2026, 7, 2⟩) = some .nein ∧
+    AustrianLawLean.StmkEinfG.Elementarholz.erloschen46 .heimgut ⟨2026, 6, 3⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 7, 2⟩) (some ⟨2026, 7, 2⟩) none ⟨2026, 7, 2⟩
       = some .nein := by
   decide +kernel
 
 /-- **Frage:** Ihre abgelegene Hütte mit Holzbezugsrecht in der Steiermark wurde bei einem Sturm beschädigt, Sie haben erst am 1. September 2026 davon
-erfahren. Reicht es, wenn Sie bis Ende September melden?
-    **Antwort:** Nein. Bei anderen Bauten als denen des Heimgutes laufen die vier Wochen ab Ihrer Kenntnis; melden Sie spätestens am
+erfahren. Reicht es, wenn Sie bis Ende September der Agrarbehörde und dem
+Verpflichteten melden?
+    **Antwort:** Nein. Bei anderen Bauten als denen des Heimgutes laufen die vier Wochen ab Ihrer Kenntnis; melden Sie beiden spätestens am
     29. September 2026, der 30. ist schon zu spät (§ 45 Abs 1 Steiermärkisches Einforstungs-Landesgesetz 1983). -/
 theorem frage_stmk_huette :
-    AustrianLawLean.StmkEinfG.Elementarholz.meldungRechtzeitig .andere ⟨2026, 6, 3⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = some .ja ∧
-    AustrianLawLean.StmkEinfG.Elementarholz.meldungRechtzeitig .andere ⟨2026, 6, 3⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ = some .nein := by
+    AustrianLawLean.StmkEinfG.Elementarholz.meldungRechtzeitig .andere ⟨2026, 6, 3⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 9, 29⟩) (some ⟨2026, 9, 29⟩) = some .ja ∧
+    AustrianLawLean.StmkEinfG.Elementarholz.meldungRechtzeitig .andere ⟨2026, 6, 3⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 9, 30⟩) (some ⟨2026, 9, 30⟩) = some .nein := by
   decide +kernel
 
 /-- **Frage:** Sie haben in der Steiermark Ihr Holzrecht jahrzehntelang nicht genutzt. Ist es deshalb verjährt?

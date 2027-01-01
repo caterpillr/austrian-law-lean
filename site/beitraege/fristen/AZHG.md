@@ -1,0 +1,2 @@
+## Arbeit
+| Soldatinnen und Soldaten im Auslandseinsatz: Leistungen nach dem Auslandszulagen- und -hilfeleistungsgesetz geltend machen | 3 Jahre | Entstehen des Anspruchs | nicht sicher, früher handeln | Der Anspruch ist verjährt, außer die Verjährung wurde gehemmt oder unterbrochen | [§ 31a AZHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172086/NOR40172086.html) · [Modell](AustrianLawLean/AZHG/Bereitschaft.lean) |

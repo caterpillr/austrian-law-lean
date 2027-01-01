@@ -95,6 +95,8 @@ theorem abtrennung_zu_gross (s : Datum) (q : Nat) (a b : Wertung) (h : 2000 < q)
 example : abtrennungOhneGenehmigung ⟨2026, 1, 1⟩ 2001 .ja .ja = some .nein := abtrennung_zu_gross _ _ _ _ (by decide) (by decide)
 example : abtrennungOhneGenehmigung ⟨2026, 1, 1⟩ 2000 .ja .ja = some .offen
     ∧ abtrennungOhneGenehmigung ⟨2026, 1, 1⟩ 2000 .nein .ja = some .nein
+    ∧ abtrennungOhneGenehmigung ⟨2026, 1, 1⟩ 2000 .ja .nein = some .nein
+    ∧ abtrennungOhneGenehmigung ⟨2008, 8, 28⟩ 100 .ja .ja = some .offen
     ∧ abtrennungOhneGenehmigung ⟨2008, 8, 27⟩ 100 .ja .ja = none := by decide
 
 /-- Art der Vereinbarung. § 5 Abs 1 nennt Übertragung und Löschung als Beispiele rechtlicher Veränderungen; den Verzicht zählt der VwGH dazu. -/

@@ -2,16 +2,19 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Kärntner Patienten- und Pflegeanwaltschaftsgesetz: Zuständigkeit, Ausnahmen der Pflegeanwaltschaft, Amtsende mit 65 (§ 1, § 4 Abs 2, § 5 Abs 4 lit c, § 6 Abs 1 Z 2)
+# Kärntner Patienten- und Pflegeanwaltschaftsgesetz: Zuständigkeit, Ausnahmen der Pflegeanwaltschaft, Amtsende mit 65, Kosten (§ 1, § 4 Abs 2, § 5 Abs 4 lit c, § 6 Abs 1 Z 2, § 8)
 
 Keine Rechtsauskunft. Siehe README.
 
 Gesetzesnummer 10000127 (Kärnten). Wortlaut: RIS, Fassung in Kraft am 1. Jänner 2027 (Abruf 31. Dezember 2026, Stand im Nachtabruf).
 
-**Fassungen.** § 1 (`LKT40020478`) und § 4 (`LKT40020479`) gelten in dieser Fassung seit 1. September 2025; die frühere
+Fassung: Gesetzesnummer `10000127`: § 1 (`LKT40020478`), § 2b (`LKT40009841`), § 4 (`LKT40020479`), § 5 (`LKT40009843`), § 6 (`LKT40017364`),
+§ 8 (`LKT40009846`).
+
+**Fassungen.** § 1 und § 4 gelten in dieser Fassung seit 1. September 2025; die frühere
 Fassung (bis 31. August 2025) ist nicht gelesen. Vor dem 1. September 2025 antworten die Funktionen
-deshalb `offen`. § 5 (`LKT40009843`) gilt seit 1. Mai 2014; die Fassung 2009 bis 2014 ist nicht verglichen, der
-Stichtag 1. Mai 2014 ist die Grenze der Antwort. § 6 Abs 1 Z 2 (`LKT40017364`) gilt seit 1. Jänner 2023; hier wirkt der Stichtag des
+deshalb `offen`. § 5 gilt seit 1. Mai 2014 (ebenso § 8 in der gelesenen Fassung); die Fassung 2009 bis 2014 ist nicht verglichen, der
+Stichtag 1. Mai 2014 ist die Grenze der Antwort. § 6 Abs 1 Z 2 gilt seit 1. Jänner 2023; hier wirkt der Stichtag des
 Gesetzes nicht, die Beschwerdefunktion nimmt den Stichtag von § 4 (1. September 2025), weil sie dessen Ausnahmen verwendet.
 
 **Zählweise.** Die Bestellung der Pflegeanwaltschaft endet nach § 5 Abs 4 lit c „mit Ablauf jenes Jahres“, in dem die Person das
@@ -24,15 +27,16 @@ Geburtsdatum, Art der Stelle) sind Eingaben und müssen angegeben werden. Die We
 
 ## Rechtsprechung
 
-Suche nach dem Titel „Kärntner Patienten- und Pflegeanwaltschaftsgesetz“ im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz (Stand 31. Dezember 2026).
+Suche nach dem Titel ‚Kärntner Patienten- und Pflegeanwaltschaftsgesetz‘ im RIS (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz (Stand 31. Dezember 2026).
 
 ## Geltungsbeginn
 
 Die Funktionen mit Datum nehmen den Tag des Vorgangs (`d`) und antworten vor dem Stichtag `offen`: 1. September 2025 für § 1 und § 4,
-1. Mai 2014 für § 5.
+1. Mai 2014 für § 5 und § 8.
 
 ## Befunde
 
+* **Die Anwaltschaften sind kostenlos** (`kostenlos`): § 8 Abs 1 nimmt die Inanspruchnahme beider Anwaltschaften aus den Kosten aus, Abs 2 von den Landesverwaltungsabgaben.
 * **Die Pflegeanwaltschaft ist nicht für alle pflegebedürftigen Personen da** (`pflegeanwaltZustaendig`): Wer in einer Krankenanstalt
   nach § 1 Abs 1 oder 2 KAO 1999 gepflegt wird, fällt sicher heraus, ebenso Menschen mit Behinderung nach dem Chancengleichheitsgesetz
   und die Pflege nach dem Jugendwohlfahrtsgesetz. Die Patientenanwaltschaft nimmt dagegen die Beschwerden über dieselben Krankenanstalten
@@ -45,25 +49,15 @@ Die Funktionen mit Datum nehmen den Tag des Vorgangs (`d`) und antworten vor dem
 
 ## Nicht modelliert
 
-* § 1 Abs 2, § 2b Abs 1 Z 2 und Z 4 bis 7: weitere Zuständigkeiten und Aufgaben der Patientenanwaltschaft.
 * § 5 Abs 4 lit a, b und d: andere Gründe für das Ende der Bestellung.
 * § 6 Abs 2 bis 7: Befugnisse und Pflichten der Pflegeanwaltschaft.
-
-* § 1 Abs 3 bis 7, § 2, § 2a, § 2b Abs 2 bis 8, § 3, § 4 Abs 3 bis 7: Weisungsfreiheit, Geheimhaltung, Aufgaben der Patientenanwaltschaft,
-  Betretungs- und Einsichtsrechte, Sprechstunden, anonyme Inanspruchnahme (Organisation oder Befugnis ohne Rechenregel).
-* § 2 Abs 1 bis 3: Bestellung der Patientenanwaltschaft (Ausschreibung, Objektivierung); kein Fristenrecht.
-* § 2a: Abberufung der Patientenanwaltschaft (Wertung aus der fachlichen Eignung).
-* § 2b Abs 1 Z 3: Mitwirkung bei Härtefällen nach dem Kärntner Gesundheitsfondsgesetz (eigenes Gesetz).
-* § 5 Abs 1 bis 3 und 5: Dauer, Wiederbestellung, Ausschreibung, Qualifikation, Abberufung; keine Rechenregel. Die Dauer von fünf Jahren
-  beginnt nicht mit einem Tag, den das Gesetz nennt.
-* § 6 Abs 1 Z 1, 3 bis 6: Beratung, Vermittlung, Begutachtung, Stellungnahmen (keine Frist).
-* § 7: Tätigkeitsbericht bei Bedarf, mindestens aber alle zwei Jahre, ohne festen Tag.
-* § 8: Kostenfreiheit und Abgabenfreiheit (Feststellung ohne Rechenregel).
-* § 9: Verweisungen auf Bundesgesetze in der angegebenen Fassung (keine Rechenregel).
+* § 2, § 2a, § 3: Bestellung und Abberufung der Patientenanwaltschaft.
+* § 7: Tätigkeitsbericht, ohne festen Tag; § 9: Verweisungen auf Bundesgesetze.
+* Die übrigen Sätze der §§ 1, 2b, 4, 5, 6 und 8 stehen mit Grund unter den Definitionen.
 
 -/
 
--- Modultabelle: §§ 1, 4 Abs 2, 5 Abs 4 lit c, 6 Abs 1 Z 2 Kärntner Patienten- und Pflegeanwaltschaftsgesetz (Zuständigkeit, Ausnahmen, Amtsende mit 65, Beschwerden) | `pflegeanwalt_ausnahme_schliesst_aus`, `altersende_erst_nach_jahr`
+-- Modultabelle: §§ 1, 4 Abs 2, 5 Abs 4 lit c, 6 Abs 1 Z 2, 8 Kärntner Patienten- und Pflegeanwaltschaftsgesetz (Zuständigkeit, Ausnahmen, Amtsende mit 65, Beschwerden, Kostenfreiheit) | `pflegeanwalt_ausnahme_schliesst_aus`, `altersende_erst_nach_jahr`
 
 namespace AustrianLawLean.KrntPPAG.Anwaltschaft
 
@@ -91,7 +85,9 @@ inductive Stelle where
 
 /-- Zuständigkeit der Patientenanwaltschaft nach § 1 Abs 1 (Beschwerden nach § 2b Abs 1 Z 1 bei Krankenanstalten und bei Ärzten
 und Zahnärzten der Kammern für Kärnten). `ja` für die genannten Stellen, `offen` für die übrigen (der Text sagt dazu nichts).
-Vor dem Stichtag `offen`. Der Tag `d` ist der Tag des Vorgangs. Stelle: § 1 Abs 1. -/
+Vor dem Stichtag `offen`. Der Tag `d` ist der Tag des Vorgangs. Stelle: § 1 Abs 1.
+    @key 10000127/p1@LKT40020478/abs1
+    @key 10000127/p2b@LKT40009841/abs1/z1 -/
 def patientenZustaendig (d : Datum) (s : Stelle) : Wertung :=
   if Datum.lt d fassungStichtagPatient then .offen
   else match s with
@@ -104,7 +100,9 @@ def patientenZustaendig (d : Datum) (s : Stelle) : Wertung :=
 eine der drei Ausnahmen. Die Ausnahmen sind (1) die Pflege von Personen in Einrichtungen nach § 1 Abs 1 und 2 KAO 1999
 (`inKrankenanstalt`), (2) Menschen mit Behinderung nach § 2 Abs 1 und 2 des Kärntner Chancengleichheitsgesetzes (`behinderung`),
 (3) die Pflege nach dem Kärntner Jugendwohlfahrtsgesetz (`jugendwohlfahrt`). Alle vier Tatsachen sind Eingaben.
-`nein`, wenn eine Ausnahme sicher gilt; `offen`, wenn sie unklar ist. Vor dem Stichtag `offen`. Stelle: § 4 Abs 1 und 2. -/
+`nein`, wenn eine Ausnahme sicher gilt; `offen`, wenn sie unklar ist. Vor dem Stichtag `offen`. Stelle: § 4 Abs 1 und 2.
+    @key 10000127/p4@LKT40020479/abs1
+    @key 10000127/p4@LKT40020479/abs2 -/
 def pflegeanwaltZustaendig (d : Datum) (pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt : Wertung) : Wertung :=
   if Datum.lt d fassungStichtagPatient then .offen
   else Wertung.und pflegebeduerftig
@@ -112,7 +110,8 @@ def pflegeanwaltZustaendig (d : Datum) (pflegebeduerftig inKrankenanstalt behind
 
 /-- Beschwerden über die Pflege nach § 6 Abs 1 Z 2: „in Angelegenheiten der Pflege“ (`pflegeangelegenheit`). Die genannten Stellen
 (Heime, mobile Dienste, Personenbetreuung) sind Beispiele („insbesondere“) und daher keine Eingabe; es gilt derselbe Personenkreis
-wie in § 4 Abs 2. Stelle: § 6 Abs 1 Z 2 und § 4 Abs 2. -/
+wie in § 4 Abs 2. Stelle: § 6 Abs 1 Z 2 und § 4 Abs 2.
+    @key 10000127/p6@LKT40017364/abs1/z2 -/
 def pflegeBeschwerdeZustaendig (d : Datum) (pflegeangelegenheit pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt : Wertung) :
     Wertung :=
   Wertung.und pflegeangelegenheit (pflegeanwaltZustaendig d pflegebeduerftig inKrankenanstalt behinderung jugendwohlfahrt)
@@ -126,11 +125,40 @@ def vollendungAmVortagStrittig (geburt : Datum) : Bool :=
 ist sie nicht mehr im Amt: `ja`. `nein` bedeutet nur ‚nicht durch das Alter beendet‘. Vor dem Stichtag `offen`. Bei Geburt am
 1. Jänner ist offen, ob das Lebensjahr am Ende des Vortags oder am Anfang des Geburtstags vollendet ist (Lesart; das Jahr des
 Ablaufs wechselt dann), daher `offen` im Jahr `geburt.jahr + 65`, in dem die beiden Lesarten auseinandergehen (`Grundlagen/Lebensalter`, Kopf; Vollendung am Vortag und Geburtstag).
-Stelle: § 5 Abs 4 lit c. -/
+Stelle: § 5 Abs 4 lit c.
+    @key 10000127/p5@LKT40009843/abs4/litc -/
 def pflegeanwaltAltersEnde (d geburt : Datum) : Wertung :=
   if Datum.lt d fassungStichtagPflegeanwalt then .offen
   else if vollendungAmVortagStrittig geburt && d.jahr == geburt.jahr + 65 then .offen
   else if geburt.jahr + 66 ≤ d.jahr then .ja else .nein
+
+/-- § 8 Abs 1 Satz 1 und Abs 2: Die Inanspruchnahme der Patientenanwaltschaft und der Pflegeanwaltschaft ist kostenlos und von den
+Landesverwaltungsabgaben befreit. Vor dem 1. Mai 2014 (Fassung nicht gelesen) `offen`.
+    @key 10000127/p8@LKT40009846/abs1/satz1
+    @key 10000127/p8@LKT40009846/abs2 -/
+def kostenlos (d : Datum) : Wertung :=
+  if Datum.lt d fassungStichtagPflegeanwalt then .offen else .ja
+
+/-- **Beispiel (Kosten):** Seit 1. Mai 2014 kostenlos, davor ungelesen (`offen`). -/
+theorem beispiel_kostenlos : kostenlos ⟨2014, 5, 1⟩ = .ja ∧ kostenlos ⟨2026, 12, 29⟩ = .ja ∧ kostenlos ⟨2014, 4, 30⟩ = .offen := by
+  decide +kernel
+
+/-- **Beispiel (weitere Ausnahmen):** Behinderung nach dem Chancengleichheitsgesetz und Jugendwohlfahrt schließen jede für sich aus; ohne
+Pflegebedürftigkeit gibt es keine Zuständigkeit. Am 1. September 2025 gilt die Fassung, am Vortag noch nicht. -/
+theorem beispiel_pflege_weitere_ausnahmen :
+    pflegeanwaltZustaendig ⟨2025, 9, 1⟩ .ja .nein .ja .nein = .nein ∧
+      pflegeanwaltZustaendig ⟨2025, 9, 1⟩ .ja .nein .nein .ja = .nein ∧
+      pflegeanwaltZustaendig ⟨2025, 9, 1⟩ .nein .nein .nein .nein = .nein ∧
+      pflegeanwaltZustaendig ⟨2025, 9, 1⟩ .ja .nein .nein .nein = .ja ∧
+      pflegeanwaltZustaendig ⟨2025, 8, 31⟩ .ja .nein .nein .nein = .offen ∧
+      patientenZustaendig ⟨2025, 9, 1⟩ .zahnarzt = .ja ∧
+      patientenZustaendig ⟨2025, 8, 31⟩ .zahnarzt = .offen := by
+  decide +kernel
+
+/-- **Beispiel (Grenze des § 5):** Die Altersregel gilt ab 1. Mai 2014; am Vortag ist die Antwort `offen`. -/
+theorem beispiel_altersende_stichtag :
+    pflegeanwaltAltersEnde ⟨2014, 5, 1⟩ ⟨1940, 6, 1⟩ = .ja ∧ pflegeanwaltAltersEnde ⟨2014, 4, 30⟩ ⟨1940, 6, 1⟩ = .offen := by
+  decide +kernel
 
 /-- **Beispiel (Jahresende):** Wer am 10. März 1961 geboren ist, vollendet das 65. Lebensjahr im Jahr 2026. Am 31. Dezember 2026 ist
 er noch im Amt (`nein`), am 1. Jänner 2027 nicht mehr (`ja`). -/
@@ -192,5 +220,32 @@ theorem beispiel_pflege_beschwerde :
     pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .ja .ja .nein .nein .nein = .ja ∧
       pflegeBeschwerdeZustaendig ⟨2026, 12, 29⟩ .nein .ja .nein .nein .nein = .nein := by
   decide +kernel
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 10000127/p1@LKT40020478/abs2: Beratung und Information der Patientinnen und Patienten, Grenze die Verschwiegenheit; Pflicht der Stelle ohne eigene Rechnung.
+@nicht-modelliert 10000127/p1@LKT40020478/abs3: Weisungsfreiheit; Organisationsregel.
+@nicht-modelliert 10000127/p1@LKT40020478/abs4-5: Unterrichtungsrecht der Landesregierung und Fachaufsicht der Bediensteten; Organisation.
+@nicht-modelliert 10000127/p1@LKT40020478/abs6: Personal und Räume; Pflicht des Landes.
+@nicht-modelliert 10000127/p1@LKT40020478/abs7: Geheimhaltung der Stelle; Pflicht der Bediensteten, für Betroffene ohne eigene Frist.
+@nicht-modelliert 10000127/p2b@LKT40009841/abs1/satz1: Einleitung der Aufgabenliste.
+@nicht-modelliert 10000127/p2b@LKT40009841/abs1/z2-7: Vermittlung, Härtefälle, Begutachtung, Information, Stellungnahmen und Patientenverfügungen; Aufgaben ohne eigene Rechnung.
+@nicht-modelliert 10000127/p2b@LKT40009841/abs2: Auskunfts- und Einsichtspflichten der Landes- und Gemeindeorgane; für Betroffene ohne eigene Folge.
+@nicht-modelliert 10000127/p2b@LKT40009841/abs3-5: Einladung zur Stellungnahme und Zusammenarbeit; Verfahren ohne Frist.
+@nicht-modelliert 10000127/p2b@LKT40009841/abs6-8: Betreten von Räumen, Sprechstunden und anonyme Inanspruchnahme; Befugnisse ohne Bedingung.
+@nicht-modelliert 10000127/p4@LKT40020479/abs3-7: Weisungsfreiheit, Aufsicht, Ausstattung und Geheimhaltung wie bei der Patientenanwaltschaft.
+@nicht-modelliert 10000127/p5@LKT40009843/abs1-3: Bestellung auf fünf Jahre, Wiederbestellung, Befähigung und Ausschreibung; die Dauer hat keinen im Gesetz genannten Beginn.
+@nicht-modelliert 10000127/p5@LKT40009843/abs4/satz1: Einleitung der Aufzählung der Endigungsgründe.
+@nicht-modelliert 10000127/p5@LKT40009843/abs4/lita: Ablauf der Bestellungsdauer; der Beginn ist keine Eingabe des Gesetzes.
+@nicht-modelliert 10000127/p5@LKT40009843/abs4/litb: Ende mit der Abberufung; folgt aus Abs 5.
+@nicht-modelliert 10000127/p5@LKT40009843/abs4/litd: Verzicht und Tod; Ende ohne Bedingung.
+@nicht-modelliert 10000127/p5@LKT40009843/abs5: Abberufung mit Bescheid bei Wegfall der Eignung oder grober Pflichtverletzung; Wertung der Landesregierung.
+@nicht-modelliert 10000127/p6@LKT40017364/abs1/satz1: Einleitung der Aufgabenliste.
+@nicht-modelliert 10000127/p6@LKT40017364/abs1/z1: Beratung; Aufgabe ohne eigene Rechnung.
+@nicht-modelliert 10000127/p6@LKT40017364/abs1/z3-6: Vermittlung, Information, Begutachtung, Stellungnahmen; Aufgaben ohne Frist.
+@nicht-modelliert 10000127/p6@LKT40017364/abs2-4: Unterstützungs-, Einsichts- und Einladungspflichten; Verfahren ohne Frist.
+@nicht-modelliert 10000127/p6@LKT40017364/abs5-7: Betreten von Heimen, Einsicht nur mit Zustimmung, Sprechstunden und anonyme Inanspruchnahme; Befugnisse der Stelle.
+@nicht-modelliert 10000127/p8@LKT40009846/abs1/satz2: Den Aufwand trägt das Land; Kostenverteilung ohne Folge für Betroffene.
+-/
 
 end AustrianLawLean.KrntPPAG.Anwaltschaft

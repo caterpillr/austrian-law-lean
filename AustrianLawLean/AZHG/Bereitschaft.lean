@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.HGG.Verjaehrung
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -66,6 +67,8 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
 * **Ab sechs Monaten Einsatz insgesamt entfällt die Rückerstattung** (`sechs_monate_nichts`), ebenso wenn der militärische Bedarf wegfällt oder
   der Zeitraum abläuft (`ohne_bedarf_oder_zeitablauf_nichts`).
 * **Die Rückerstattung der Prämien verjährt nicht** (VwGH Ro 2020/12/0003), die eines Übergenusses nach drei Jahren.
+* **Raten und Stundung** kommen für die Rückzahlung in Betracht (§ 29 Abs 3 mit § 55 HGG 2001, Ermessen); ob bei Härte ganz abgesehen werden
+  kann, ist für die Prämien offen, weil § 55 Abs 3 Satz 2 Übergenüsse nennt (`praemien_absehen_nie_sicher`).
 
 ## Spannungen
 
@@ -81,8 +84,8 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
   Teilnahme an Einsätzen von mindestens sechs Monaten.
 * § 34 Abs 1: Für vor dem 1. Jänner 2012 Entsandte gilt bis zum Ende ihrer Entsendung das bisherige Recht (berührt § 29 Abs 5).
 * § 25 Abs 2 Satz 3 (Eignung und Bedarf bei der Annahme) und Abs 5 (Bescheid über das Ende).
-* § 26 (Pflichten) und § 29 Abs 3 (Hereinbringung nach § 55 HGG 2001; dort sind Raten, Stundung und bei besonderer Härte ein
-  Absehen vorgesehen, die Sätze nennen aber Übergenüsse; ob das auch für Prämien gilt, ist offen). Die Beträge sind brutto einzugeben (VwGH 2013/12/0072, ECLI:AT:VWGH:2013:2013120072.X03).
+* § 26 (Pflichten). Die Beträge sind brutto einzugeben (VwGH 2013/12/0072, ECLI:AT:VWGH:2013:2013120072.X03). Vollzug der Hereinbringung
+  (Abzug, Vollstreckung nach dem VVG) und die Höhe von Raten.
 * Die Fassungen vor dem 1. Dezember 2003 und die Zeit vor § 31a (`nichtModelliert` bzw. `none`).
 * Die Bemessung der Prämien selbst (§§ 27, 28: `AZHG.Auslandszulage`); hier sind die bezogenen Beträge Eingaben.
 
@@ -213,7 +216,6 @@ def ausgenommen (ende : Datum) : Ende → Bool
 @key 10001585/p29/abs1/s1
 @key 10001585/p29/abs1/z1
 @key 10001585/p29/abs1/z2
-@nicht-modelliert 10001585/p29/abs3: Die Hereinbringung richtet sich nach § 55 HGG 2001, das nicht modelliert ist.
 @nicht-modelliert 10001585/p34/abs1: Übergangsrecht für vor dem 1. Jänner 2012 Entsandte; die früheren Fassungen rechnet diese Funktion nicht nach
 dem Tag der Entsendung.
 @nicht-modelliert 10001585/p34/abs2: Wirkt nur auf die Anwendbarkeit des Abs 1 bei verlängerten Entsendungen. -/
@@ -228,6 +230,36 @@ def rueckerstattung (v : Verlauf) : Rueckerstattung :=
       else if !v.einsatzGeleistet then .betrag v.seitBeginn
       else if v.einsatzMonate < 6 then .betrag v.seitLetztemEinsatz
       else .nichts
+
+/-- Wie die Rückzahlung erleichtert werden kann (§ 55 Abs 2 und 3 HGG 2001). -/
+inductive Erleichterung where
+  | raten
+  | stundung
+  | absehen
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 3: Bei der Hereinbringung der Bereitstellungsprämien ist § 55 HGG 2001 anzuwenden. Raten und Stundung sind Ermessen (`offen`;
+ohne berücksichtigungswürdige Gründe `gruende` keine Stundung). Das Absehen „wegen besonderer Härte“ nennt in § 55 Abs 3 Satz 2 nur
+Übergenüsse: ohne jeden Grund `nein`, sonst auch bei Härte `offen`.
+@key 10001585/p29/abs3 -/
+def praemienErleichterung : Erleichterung → (gruende : Wertung) → Wertung
+  | .raten, _ => HGG.Verjaehrung.ratenMoeglich
+  | .stundung, g => HGG.Verjaehrung.stundungMoeglich g
+  | .absehen, g => match g with
+    | .nein => .nein
+    | _ => .offen
+
+/-- Bei den Prämien ist ein Absehen nie sicher. -/
+theorem praemien_absehen_nie_sicher (g : Wertung) : praemienErleichterung .absehen g ≠ .ja := by
+  cases g <;> decide
+
+/-- Für Raten kommt es nicht auf die Gründe an. -/
+theorem raten_gruende_unerheblich (g h : Wertung) : praemienErleichterung .raten g = praemienErleichterung .raten h := rfl
+
+example : praemienErleichterung .raten .nein = .offen ∧ praemienErleichterung .stundung .nein = .nein ∧
+    praemienErleichterung .stundung .ja = .offen ∧ praemienErleichterung .absehen .nein = .nein ∧
+    praemienErleichterung .absehen .ja = .offen := by decide
+example : praemienErleichterung .absehen .ja ≠ .ja := praemien_absehen_nie_sicher _
 
 /-- § 29 Abs 2: Wie viel von einem Übergenuss (Cent) ist zu ersetzen? Nichts bei gutem Glauben, sonst der ganze Betrag; `none`: Der gute Glaube
 ist offen.

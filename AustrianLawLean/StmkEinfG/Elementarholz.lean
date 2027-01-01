@@ -37,10 +37,11 @@ Behörde bildet.« Der Rechtssatz X03 (dieselbe Entscheidung) betrifft die Aufte
 ## Annahmen
 
 * **Frist des § 45 Abs 1** (vier Wochen): Fällt das Ende auf einen freien Tag, ist offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt
-  (`GrundverkehrFrist.antragsfrist`, samt dem Frühjahr 2020). Die Meldung geht an die Agrarbehörde und an den Verpflichteten; das Modell führt
-  einen Meldetag, an dem beide die Meldung haben.
+  (`GrundverkehrFrist.antragsfrist`, samt dem Frühjahr 2020).
+* **Empfänger:** Die Meldung geht an die Agrarbehörde und an den Verpflichteten. Das Modell führt für jeden den Tag, an dem er sie samt der
+  beanspruchten Holzmenge hat. Maßgeblich ist der spätere Tag. Hat nur eine der beiden Stellen die Meldung, sagt der Text nicht, was das
+  bewirkt: `offen` (außer eine ohnehin verspätete Meldung lässt den Anspruch erlöschen).
 * **Erhoben (§ 46 Abs 1 lit b)** ist der Anspruch mit der Meldung des § 45 Abs 1, die auch die beanspruchte Holzmenge nennt (Lesart).
-* **Meldung** (`meldung`) ist der Tag, an dem Behörde und Verpflichteter die Meldung samt der beanspruchten Holzmenge (§ 45 Abs 1 Satz 2) haben.
 * **Ordnungsgemäße Anzeige (§ 46 Abs 1 lit a):** Ob eine verspätete Meldung noch eine ordnungsgemäße Anzeige ist, sagt der Text nicht.
   Wurde nach dem Melden wiederhergestellt, das Melden aber verspätet, ist die Folge `offen` (`erloschen46`).
 * **Versäumte vier Wochen:** § 46 Abs 1 nennt das Versäumen der vier Wochen nicht als Erlöschensgrund. `erloschen46` gibt dann ohne
@@ -95,19 +96,24 @@ def fristBeginn (ort : Bauort) (ereignis kenntnis : Datum) : Datum :=
   | .heimgut => ereignis
   | .andere => kenntnis
 
-/-- § 45 Abs 1 Satz 1: Ist die Meldung am Tag `meldung` innerhalb von vier Wochen (28 Tagen) erstattet? `none`: Ereignis vor der Fassung.
+/-- § 45 Abs 1: Meldung an die Agrarbehörde (`anBehoerde`) und an den Verpflichteten (`anVerpflichteten`), samt geschätzter Holzmenge, binnen
+vier Wochen ab dem Ereignis (Baulichkeiten des Heimgutes) oder ab Kenntnis (andere Bauten). Haben beide die Meldung, zählt der spätere Tag;
+hat nur einer von beiden oder keiner sie, `offen` (die Wirkung regelt das Gesetz nicht). Vor dem 22. Jänner 1983: `none`.
     @key p45@LST40013631/abs1/satz1
+    @key p45@LST40013631/abs1/satz2
     @nicht-modelliert p45@LST40013631/abs2: Erhebung an Ort und Stelle
     @nicht-modelliert p45@LST40013631/abs3: Erhebung für die übrigen Bauten
     @nicht-modelliert p45@LST40013631/abs4: Entscheidung ohne Übereinkommen
     @nicht-modelliert p45@LST40013631/abs7: Anweisung des Holzes
     @nicht-modelliert p45@LST40013631/abs10: Anhang zur Regulierungsurkunde
-    @nicht-modelliert p45@LST40013631/abs11: Anrechnung des Brennholzes (Ermessen, „kann“)
-    @key p45@LST40013631/abs1/satz2 -/
-def meldungRechtzeitig (ort : Bauort) (ereignis kenntnis meldung : Datum) : Option Wertung :=
+    @nicht-modelliert p45@LST40013631/abs11: Anrechnung des Brennholzes (Ermessen, „kann“) -/
+def meldungRechtzeitig (ort : Bauort) (ereignis kenntnis : Datum) (anBehoerde anVerpflichteten : Option Datum) : Option Wertung :=
   if Datum.le modellBeginnElementarholz ereignis then
-    let beginn := fristBeginn ort ereignis kenntnis
-    some (antragsfrist beginn (Datum.plusTage beginn 28) meldung)
+    match anBehoerde, anVerpflichteten with
+    | some b, some v =>
+      let beginn := fristBeginn ort ereignis kenntnis
+      some (antragsfrist beginn (Datum.plusTage beginn 28) (if Datum.lt b v then v else b))
+    | _, _ => some .offen
   else none
 
 /-- Verlustfrist ohne angeordnete Verschiebung: bis zum rechnerischen Ende wie `antragsfrist`; danach ist ein nur durch Verschiebung
@@ -122,14 +128,17 @@ def erhebungRechtzeitig (ereignis meldung : Datum) : Wertung :=
   stmkeinfgVerlustfrist ereignis ⟨ereignis.jahr + 1, 12, 31⟩ meldung
 
 /-- § 46 Abs 1: Ist der Anspruch für diesen Fall erloschen? `ja`: erloschen; `nein`: nach § 46 Abs 1 nicht; `offen`.
-    `meldung` ist der Tag der Meldung (`none`: nicht gemeldet, dann bis zum `stichtag` betrachtet), `wiederhergestellt` der Tag der
-    Wiederherstellung (`none`: nicht wiederhergestellt).
+    `anBehoerde` und `anVerpflichteten` sind die Tage, an denen Agrarbehörde und Verpflichteter die Meldung haben (`none`: keine Meldung an
+    diese Stelle), `wiederhergestellt` der Tag der Wiederherstellung (`none`: nicht wiederhergestellt), `stichtag` der Tag der Beurteilung.
+    Nur an eine Stelle gemeldet: ob das eine ordnungsgemäße Anzeige und eine Erhebung ist, sagt der Text nicht (`offen`); sicher erloschen
+    ist der Anspruch dann nur, wenn schon diese Meldung zu spät kam oder davor wiederhergestellt wurde.
     @key p46@LST40013632/abs1
     @nicht-modelliert p46@LST40013632/abs2: Übergangsregel für Ereignisse vor 1983 -/
-def erloschen46 (ort : Bauort) (ereignis kenntnis : Datum) (meldung wiederhergestellt : Option Datum) (stichtag : Datum) : Option Wertung :=
+def erloschen46 (ort : Bauort) (ereignis kenntnis : Datum) (anBehoerde anVerpflichteten wiederhergestellt : Option Datum)
+    (stichtag : Datum) : Option Wertung :=
   if Datum.le modellBeginnElementarholz ereignis then
-    match meldung with
-    | none =>
+    match anBehoerde, anVerpflichteten with
+    | none, none =>
       match wiederhergestellt with
       | some _ => some .ja
       | none =>
@@ -137,7 +146,8 @@ def erloschen46 (ort : Bauort) (ereignis kenntnis : Datum) (meldung wiederherges
         | .nein => some .ja
         | .ja => some .nein
         | .offen => some .offen
-    | some m =>
+    | some b, some v =>
+      let m := if Datum.lt b v then v else b
       match erhebungRechtzeitig ereignis m with
       | .nein => some .ja
       | e =>
@@ -145,57 +155,102 @@ def erloschen46 (ort : Bauort) (ereignis kenntnis : Datum) (meldung wiederherges
           match wiederhergestellt with
           | none => .nein
           | some w => if Datum.lt w m then .ja else if w == m then .offen else
-              (match meldungRechtzeitig ort ereignis kenntnis m with
+              (match meldungRechtzeitig ort ereignis kenntnis anBehoerde anVerpflichteten with
                | some .ja => .nein
                | _ => .offen)
         match vorher, e with
         | .ja, _ => some .ja
         | .nein, .ja => some .nein
         | _, _ => some .offen
+    | some m, none | none, some m =>
+      if erhebungRechtzeitig ereignis m = .nein then some .ja
+      else match wiederhergestellt with
+      | some w => if Datum.lt w m then some .ja else some .offen
+      | none =>
+        match erhebungRechtzeitig ereignis stichtag with
+        | .ja => some .nein
+        | _ => some .offen
   else none
 
 /-- Muster: Brand im Heimgut am 3. Juni 2026 (ein Mittwoch). -/
 def musterEreignis : Datum := ⟨2026, 6, 3⟩
 
-/-- Ist vor der Meldung wiederhergestellt, ist der Anspruch erloschen. -/
+/-- Ist vor der an beide Stellen erfolgten Meldung wiederhergestellt, ist der Anspruch erloschen. -/
 theorem vor_meldung_gebaut (ort : Bauort) (ereignis kenntnis m w : Datum) (s : Datum)
     (hs : Datum.le modellBeginnElementarholz ereignis = true) (h : Datum.lt w m = true) :
-    erloschen46 ort ereignis kenntnis (some m) (some w) s = some .ja := by
+    erloschen46 ort ereignis kenntnis (some m) (some m) (some w) s = some .ja := by
   unfold erloschen46
   rw [ite_eq_left hs]
   cases he : erhebungRechtzeitig ereignis m <;> simp [h, he]
 
-example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 10⟩) ⟨2026, 7, 1⟩ = some .ja :=
+example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 10⟩) ⟨2026, 7, 1⟩ = some .ja :=
   vor_meldung_gebaut _ _ _ _ _ _ (by decide) (by decide)
 
 /-- Eine Erhebung nach dem Ende des Folgejahres (§ 46 Abs 1 lit b) lässt den Anspruch erlöschen. -/
 theorem spaete_erhebung_erloschen (ort : Bauort) (ereignis kenntnis m : Datum) (w : Option Datum) (s : Datum)
     (hs : Datum.le modellBeginnElementarholz ereignis = true) (h : erhebungRechtzeitig ereignis m = .nein) :
-    erloschen46 ort ereignis kenntnis (some m) w s = some .ja := by
+    erloschen46 ort ereignis kenntnis (some m) (some m) w s = some .ja := by
   unfold erloschen46
   rw [ite_eq_left hs]
   simp [h]
 
-example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2028, 1, 4⟩) none ⟨2028, 1, 4⟩ = some .ja :=
+example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2028, 1, 4⟩) (some ⟨2028, 1, 4⟩) none ⟨2028, 1, 4⟩ = some .ja :=
   spaete_erhebung_erloschen _ _ _ _ _ _ (by decide) (by decide +kernel)
 
-/-- Versäumte vier Wochen allein: Heimgutbrand am 3. Juni 2026, Meldung am 2. Juli (einen Tag zu spät). Die Frist ist versäumt, aber
-§ 46 Abs 1 ordnet das Erlöschen nicht an; ohne Wiederherstellung gibt das Modell „nach § 46 nicht erloschen“, die Folge des Versäumens ist
-nicht geregelt. -/
+/-- Versäumte vier Wochen allein: Heimgutbrand am 3. Juni 2026, Meldung an beide Stellen am 2. Juli (einen Tag zu spät). Die Frist ist
+versäumt, aber § 46 Abs 1 ordnet das Erlöschen nicht an; ohne Wiederherstellung gibt das Modell „nach § 46 nicht erloschen“, die Folge des
+Versäumens ist nicht geregelt. -/
 theorem versaeumte_vier_wochen_kein_erloeschen :
-    meldungRechtzeitig .heimgut musterEreignis musterEreignis ⟨2026, 7, 1⟩ = some .ja ∧
-    meldungRechtzeitig .heimgut musterEreignis musterEreignis ⟨2026, 7, 2⟩ = some .nein ∧
-    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) none ⟨2026, 7, 2⟩ = some .nein ∧
-    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) (some ⟨2026, 8, 1⟩) ⟨2026, 8, 1⟩ = some .offen := by
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 1⟩) (some ⟨2026, 7, 1⟩) = some .ja ∧
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) (some ⟨2026, 7, 2⟩) = some .nein ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) (some ⟨2026, 7, 2⟩) none ⟨2026, 7, 2⟩ = some .nein ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) (some ⟨2026, 7, 2⟩) (some ⟨2026, 8, 1⟩) ⟨2026, 8, 1⟩ = some .offen := by
+  decide +kernel
+
+-- Ohne jede Meldung: gebaut = erloschen; sonst entscheidet das Ende des Folgejahres (31. Dezember 2022 ist ein Samstag).
+example : erloschen46 .heimgut musterEreignis musterEreignis none none (some ⟨2026, 8, 1⟩) ⟨2026, 8, 1⟩ = some .ja ∧
+    erloschen46 .heimgut musterEreignis musterEreignis none none none ⟨2026, 7, 2⟩ = some .nein ∧
+    erloschen46 .heimgut musterEreignis musterEreignis none none none ⟨2028, 1, 10⟩ = some .ja ∧
+    erloschen46 .heimgut ⟨2021, 6, 3⟩ ⟨2021, 6, 3⟩ none none none ⟨2023, 1, 2⟩ = some .offen := by decide +kernel
+
+-- Beiden gemeldet, erst danach gebaut: rechtzeitig gemeldet bleibt der Anspruch; am Tag der Meldung selbst gebaut ist offen.
+example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 20⟩) (some ⟨2026, 8, 1⟩) ⟨2026, 8, 1⟩
+      = some .nein ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 20⟩) ⟨2026, 8, 1⟩
+      = some .offen := by decide +kernel
+
+-- Nur einer Stelle gemeldet und am selben Tag gebaut: offen; vorher gebaut: erloschen.
+example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 20⟩) none (some ⟨2026, 6, 20⟩) ⟨2026, 8, 1⟩ = some .offen ∧
+    erloschen46 .heimgut musterEreignis musterEreignis none (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 19⟩) ⟨2026, 8, 1⟩ = some .ja := by
+  decide +kernel
+
+/-- **Nur eine Stelle:** Wer nur der Agrarbehörde oder nur dem Verpflichteten meldet, erfährt aus dem Gesetz nicht, was das bewirkt. -/
+theorem nur_eine_stelle_offen :
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 4⟩) none = some .offen ∧
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis none (some ⟨2026, 6, 4⟩) = some .offen ∧
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis none none = some .offen ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 4⟩) none (some ⟨2026, 8, 1⟩) ⟨2026, 8, 1⟩ = some .offen ∧
+    erloschen46 .heimgut musterEreignis musterEreignis none (some ⟨2026, 6, 4⟩) none ⟨2028, 6, 1⟩ = some .offen ∧
+    erloschen46 .heimgut musterEreignis musterEreignis none (some ⟨2026, 6, 4⟩) none ⟨2026, 8, 1⟩ = some .nein ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 8, 1⟩) none (some ⟨2026, 7, 1⟩) ⟨2026, 8, 1⟩ = some .ja ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2028, 1, 4⟩) none none ⟨2028, 1, 4⟩ = some .ja := by
+  decide +kernel
+
+/-- Der spätere der beiden Meldetage zählt: Behörde am 1. Juli, Verpflichteter am 2. Juli ist zu spät, und umgekehrt. Ist zwischen den beiden
+Meldungen wiederhergestellt, ist vor der ordnungsgemäßen Anzeige gebaut worden. -/
+theorem spaeterer_empfaenger_zaehlt :
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 1⟩) (some ⟨2026, 7, 2⟩) = some .nein ∧
+    meldungRechtzeitig .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) (some ⟨2026, 7, 1⟩) = some .nein ∧
+    erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 6, 10⟩) (some ⟨2026, 6, 20⟩) (some ⟨2026, 6, 15⟩) ⟨2026, 7, 1⟩ = some .ja := by
   decide +kernel
 
 /-- Bei abgelegenen Bauten läuft die Frist erst ab Kenntnis. -/
-example : meldungRechtzeitig .andere musterEreignis ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = some .ja
-    ∧ meldungRechtzeitig .heimgut musterEreignis ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = some .nein := by decide +kernel
+example : meldungRechtzeitig .andere musterEreignis ⟨2026, 9, 1⟩ (some ⟨2026, 9, 29⟩) (some ⟨2026, 9, 29⟩) = some .ja
+    ∧ meldungRechtzeitig .heimgut musterEreignis ⟨2026, 9, 1⟩ (some ⟨2026, 9, 29⟩) (some ⟨2026, 9, 29⟩) = some .nein := by decide +kernel
 
 /-- Ende der Vierwochenfrist an einem Samstag (Ereignis 6. Juni 2026, Ende 4. Juli): beide Verschiebungsregeln geben den Montag. -/
-example : meldungRechtzeitig .heimgut ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ ⟨2026, 7, 6⟩ = some .ja
-    ∧ meldungRechtzeitig .heimgut ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ ⟨2026, 7, 7⟩ = some .nein := by decide +kernel
+example : meldungRechtzeitig .heimgut ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ (some ⟨2026, 7, 6⟩) (some ⟨2026, 7, 6⟩) = some .ja
+    ∧ meldungRechtzeitig .heimgut ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ (some ⟨2026, 7, 7⟩) (some ⟨2026, 7, 7⟩) = some .nein := by decide +kernel
 
 /-- Folgejahr: Ereignis 2026, bis 31. Dezember 2027 (Freitag) erhoben ist rechtzeitig, am 3. Jänner 2028 nicht mehr. -/
 example : erhebungRechtzeitig musterEreignis ⟨2027, 12, 31⟩ = .ja ∧ erhebungRechtzeitig musterEreignis ⟨2028, 1, 3⟩ = .nein := by
@@ -206,8 +261,8 @@ example : erhebungRechtzeitig ⟨2021, 6, 3⟩ ⟨2022, 12, 31⟩ = .ja ∧ erhe
   decide +kernel
 
 /-- Vor dem 22. Jänner 1983 keine Antwort. -/
-example : erloschen46 .heimgut ⟨1983, 1, 21⟩ ⟨1983, 1, 21⟩ none none ⟨1983, 1, 21⟩ = none
-    ∧ meldungRechtzeitig .heimgut ⟨1983, 1, 22⟩ ⟨1983, 1, 22⟩ ⟨1983, 1, 25⟩ = some .ja := by decide +kernel
+example : erloschen46 .heimgut ⟨1983, 1, 21⟩ ⟨1983, 1, 21⟩ none none none ⟨1983, 1, 21⟩ = none
+    ∧ meldungRechtzeitig .heimgut ⟨1983, 1, 22⟩ ⟨1983, 1, 22⟩ (some ⟨1983, 1, 25⟩) (some ⟨1983, 1, 25⟩) = some .ja := by decide +kernel
 
 /-! ## Holzmengen (§ 45 Abs 5, 6, 8, 9) -/
 
@@ -284,7 +339,8 @@ theorem schadholz_ohne_antrag_nein (s : Datum) (e d : Wertung) (hs : Datum.le mo
   rw [ite_eq_left hs, ite_eq_left (Or.inl rfl)]
 
 example : schadholzVorausbezug ⟨2026, 1, 1⟩ false .ja .ja = some .nein := schadholz_ohne_antrag_nein _ _ _ (by decide)
-example : schadholzVorausbezug ⟨2026, 1, 1⟩ true .ja .ja = some .offen := by decide
+example : schadholzVorausbezug ⟨2026, 1, 1⟩ true .ja .ja = some .offen ∧ schadholzVorausbezug ⟨2026, 1, 1⟩ true .nein .ja = some .nein
+    ∧ schadholzVorausbezug ⟨2026, 1, 1⟩ true .ja .nein = some .nein ∧ schadholzVorausbezug ⟨2008, 8, 27⟩ true .ja .ja = none := by decide
 example : brennholzVorausbezug ⟨2026, 1, 1⟩ .ja 37 = some .nein ∧ brennholzVorausbezug ⟨2026, 1, 1⟩ .ja 36 = some .offen
     ∧ brennholzVorausbezug ⟨2026, 1, 1⟩ .offen 37 = some .nein ∧ brennholzVorausbezug ⟨2026, 1, 1⟩ .nein 12 = some .nein
     ∧ brennholzVorausbezug ⟨2008, 8, 27⟩ .ja 36 = none := by decide

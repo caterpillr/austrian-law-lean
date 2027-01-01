@@ -17,8 +17,10 @@ open AustrianLawLean.AZHG.Funktionserhoehung
 
 /-- **Frage:** Sie haben sich beim österreichischen Bundesheer zur Auslandseinsatzbereitschaft gemeldet und lehnen einen Einsatz ab, ohne je in
     einem Einsatz gewesen zu sein. Müssen Sie die Bereitstellungsprämien zurückzahlen?
-    **Antwort:** Ja. Zurückzuzahlen sind alle Prämien, die Sie seit Beginn Ihres Verpflichtungszeitraumes bekommen haben (§ 29 Abs 1 AZHG). Ob wegen besonderer Härte davon abgesehen werden kann, ist offen:
-    Die dafür geltende Regel des Heeresgebührengesetzes nennt nur Übergenüsse (§ 29 Abs 3 AZHG, § 55 Abs 3 HGG 2001). -/
+    **Antwort:** Ja. Zurückzuzahlen sind alle Prämien, die Sie seit Beginn Ihres Verpflichtungszeitraumes bekommen haben (§ 29 Abs 1 AZHG). Raten
+    sind möglich, eine Stundung nur bei berücksichtigungswürdigen Gründen; beides liegt im Ermessen der Behörde, ein Absehen wegen
+    besonderer Härte ist offen (§ 29 Abs 3 AZHG, § 55 Abs 2 und 3 HGG 2001). Beantragen Sie Raten oder Stundung und belegen Sie
+    Ihre Gründe. -/
 theorem frage_ablehnung_ohne_einsatz : rueckerstattung musterVerlauf = .betrag 600000 := by decide +kernel
 
 /-- **Frage:** Beim österreichischen Bundesheer wurde 2024 wegen eines Dienstunfalls festgestellt, dass Sie für Auslandseinsätze nicht mehr
@@ -48,8 +50,17 @@ theorem frage_vorschuss :
 
 /-- **Frage:** Sie vertreten in einem österreichischen Auslandseinsatz dauerhaft die Kompaniekommandantin. Bekommen Sie denselben
     Funktionszuschlag wie sie?
-    **Antwort:** Nein. Für die Stellvertretung sind es vier statt sechs Werteinheiten (§ 9 Abs 1 und 7 AZHG). -/
+    **Antwort:** Nein. Für die Stellvertretung sind es vier statt sechs Werteinheiten (§ 9 Abs 1 und 7 AZHG). Bei Entsendungen zu
+    Übungen und zur Ausbildung oder sonstiger Vor- und Nachbereitung wird der Zuschlag nur halb gewährt (§ 9 Abs 8). -/
 theorem frage_stellvertretung :
     abs1WE .kompanie true = 4 ∧ abs1WE .kompanie false = 6 := by decide
+
+/-- **Frage:** Sie wollen aus der österreichischen Auslandseinsatzbereitschaft aussteigen, ohne je in einem Einsatz gewesen zu sein. Müssen
+    Sie die Bereitstellungsprämien zurückzahlen?
+    **Antwort:** Ja. Wer nicht mehr freiwillig bereit ist, verliert laut Verwaltungsgerichtshof die Eignung, die Bereitschaft endet (§ 25
+    Abs 4 Z 2 AZHG). Dann sind alle seit Beginn Ihres Verpflichtungszeitraumes bezogenen Prämien zurückzuzahlen, außer eine
+    gesetzliche Ausnahme greift, etwa ein Dienstunfall (§ 29 Abs 1 und 4). Klären Sie die Rückzahlung vor dem Ausstieg. -/
+theorem frage_aussteigen :
+    rueckerstattung { musterVerlauf with grund := .ungeeignet false false } = .betrag 600000 := by decide +kernel
 
 end AustrianLawLean.Fragen.AuslandseinsatzBereitschaft

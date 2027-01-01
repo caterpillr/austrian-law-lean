@@ -74,6 +74,20 @@
         "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40009846",
+      "hash": "sha256:2e32d4e4c3f6700c88b0619626e147f4cc7cc59c636abdf5641bb8ef46645b57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
     }
   ]
 }
