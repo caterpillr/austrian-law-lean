@@ -8,11 +8,11 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer `20007942`), geltende Fassung am 31. Dezember 2026: § 45
-(`NOR40141862`), § 46 (`NOR40141863`), § 47 (`NOR40141864`), § 49 (`NOR40141866`), § 50 (`NOR40233150`, seit 1. Juni 2021), § 51
+(`NOR40141862`), § 46 (`NOR40141863`), § 47 (`NOR40141864`), § 49 (`NOR40141866`), § 50 (`NOR40233150`), § 51
 (`NOR40141868`), § 52 (`NOR40141869`), § 53 (`NOR40141870`), § 54 (`NOR40141871`), § 55 (`NOR40141872`), § 56 (`NOR40141873`),
-§ 58 (`NOR40141875`), § 59 (`NOR40141876`). Gelesen: §§ 41 bis 60 in der Gesamtfassung; frühere Fassung des § 50
-(`NOR40141867`, 15. August 2012 bis 31. Mai 2021). Die Satzung der Wohlfahrtseinrichtungen und die Beitragsordnung der Kammer
-sind nicht gelesen.
+§ 58 (`NOR40141875`), § 59 (`NOR40141876`); § 50 in Kraft seit 1. Juni 2021. Gelesen: §§ 41 bis 60 in der Gesamtfassung; im
+Vergleich die frühere Fassung `NOR40141867` des § 50 (15. August 2012 bis 31. Mai 2021). Die Satzung der
+Wohlfahrtseinrichtungen und die Beitragsordnung der Kammer sind nicht gelesen.
 
 Zitate (wörtlich, Auszug):
 * § 45 Abs 7: „innerhalb von sechs Monaten ab Vorliegen der anspruchsbegründenden Umstände gestellt“

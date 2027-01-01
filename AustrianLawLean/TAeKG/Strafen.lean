@@ -8,9 +8,9 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer `20007942`), geltende Fassung am 31. Dezember 2026: § 63
-(`NOR40150276`, seit 1. Jänner 2014), § 64 (`NOR40141881`), § 80 (`NOR40259237`, seit 1. Jänner 2024), § 82 (`NOR40271102`,
-seit 1. September 2025). Gelesen: §§ 61 bis 87 im Wortlaut (Gesamtfassung); frühere Fassungen des § 80 (`NOR40141897`) und des
-§ 82 (`NOR40141899`) im Vergleich.
+(`NOR40150276`), § 64 (`NOR40141881`), § 80 (`NOR40259237`), § 82 (`NOR40271102`); § 63 in Kraft seit 1. Jänner 2014, § 80 seit
+1. Jänner 2024, § 82 seit 1. September 2025. Gelesen: §§ 61 bis 87 im Wortlaut (Gesamtfassung); im Vergleich die früheren
+Fassungen `NOR40141897` des § 80 und `NOR40141899` des § 82.
 
 Zitate (wörtlich, Auszug):
 * § 63 Abs 6: „widrigenfalls der angefochtene Beschluss außer Kraft tritt“
