@@ -17,7 +17,8 @@ open AustrianLawLean
 
 /-- **Frage.** Sie haben im Burgenland am 1. März 2027 beim einheitlichen Ansprechpartner einen vollständigen Antrag auf eine
 Genehmigung eingebracht. Die Vorschriften sehen eine Genehmigung durch Fristablauf vor, nennen keine andere Frist, und die Frist wurde
-nicht verlängert. Ist ein Bescheid vom 4. Juni 2027 noch rechtzeitig?
+nicht verlängert. Ist ein Bescheid noch rechtzeitig, der Ihnen am 4. Juni 2027
+zugestellt wird?
 
 **Antwort.** Ja. Die drei Monate beginnen erst mit dem dritten Werktag, dem 4. März, und enden am 4. Juni. (§§ 2 und 8 Burgenländisches
 Landesdienstleistungsgesetz) -/
@@ -38,8 +39,8 @@ theorem frage_bgld_fiktion :
 /-- **Frage.** Sie bieten in Salzburg eine Dienstleistung an, für die es keinen reglementierten Beruf gibt, und stellen Ihren Antrag beim
 einheitlichen Ansprechpartner. Beginnt die Entscheidungsfrist der Behörde erst mit dem dritten Werktag?
 
-**Antwort.** Das ist offen. Das Gesetz nennt den Abschnitt mit dieser Regel für reglementierte Berufe, sagt aber nicht, dass sie sonst
-nicht gilt. (§§ 1 und 3 Salzburger Allgemeines Landesdienstleistungsgesetz) -/
+**Antwort.** Das ist offen. Das Gesetz gilt zwar für alle Dienstleistungen, nennt den Abschnitt mit dieser Regel aber eigens für
+reglementierte Berufe, ohne zu sagen, ob er sonst gilt. (§§ 1 und 3 Salzburger Allgemeines Landesdienstleistungsgesetz) -/
 theorem frage_slbg_beginn : SbgLDLG.dritterWerktag true false = .offen := by
   decide
 
@@ -68,7 +69,8 @@ theorem frage_stmk_massnahme : StmkDLG.wartefristGewahrt .ja .nein ⟨2027, 3, 1
   decide +kernel
 
 /-- **Frage.** Sie haben in Tirol am 1. März 2027 einen vollständigen Antrag eingebracht. Die Vorschriften sehen eine Genehmigung durch
-Fristablauf vor, nennen keine andere Frist, und die Frist wurde nicht verlängert. Ist ein Bescheid vom 2. Juni 2027 noch rechtzeitig?
+Fristablauf vor, nennen keine andere Frist, und die Frist wurde nicht verlängert. Ist ein Bescheid noch rechtzeitig, der Ihnen am 2. Juni 2027
+zugestellt wird?
 
 **Antwort.** Nein. Die drei Monate endeten am 1. Juni. (§ 10 Tiroler Dienstleistungsgesetz) -/
 theorem frage_tirol_entscheidungsfrist :
