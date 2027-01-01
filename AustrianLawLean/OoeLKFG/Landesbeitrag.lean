@@ -35,6 +35,8 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * **Lesart** zur Anpassung (§ 2 Abs 1 Satz 2): Der Faktor ist Index neu durch Index vor einem Jahr; „der Index des zweiten
   Jahres vor dem Finanzierungsjahr“ ist der neue Index, der Vorjahreswert der des Jahres davor. Beide sind Eingaben, das Modell
   rechnet den Index nicht selbst.
+* **Annahme** zu § 1 Abs 1 und 3 sowie § 2: Die Funktion `landesbeitragCent?` setzt voraus, dass der Klub rechtzeitig
+  einen Antrag gestellt hat (§ 1 Abs 3). Ob das zutrifft, prüft das Modell nicht; `antragsfrist` gibt nur den Tag.
 * Die Zahlungstermine „zum Jahresbeginn“ und „zum 1. Juli“ sind der 1. Jänner und der 1. Juli (§ 4 Abs 1).
 * Der Antrag (§ 1 Abs 3) und die Veröffentlichung (§ 5 Abs 1) werden nicht verschoben: das Gesetz nennt keinen Rahmen
   für einen Tag auf Samstag, Sonntag oder Feiertag. Die Funktionen geben den Tag des Gesetzes aus; ob ein verschobener
@@ -46,6 +48,11 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * **§ 1 Abs 3** nur in der Frist; der Anspruchsverlust bei verspätetem Antrag ist im Satz genannt und als Folge
   `antragsfrist` gerechnet, der Antrag selbst und seine Prüfung sind Eingaben.
 * **§ 2 Abs 1 Satz 2, Abs 3 Satz 1 (Unterschied zwischen den Fassungen 2020 und 2026)**: Vorfassungen nicht gerechnet.
+* **§ 3 Abs 2 Satz 2 („oder einzustellen“)**: ob eine Veränderung den Beitrag ganz entfallen lässt, ist eine Tatfrage der
+  Landtagsdirektion; nicht gerechnet.
+* **§ 4 Abs 3** (Rücklage für unvorhergesehene Ausgaben ist zulässig): kein Rechenschritt, nur eine Befugnis.
+* **§ 5 Abs 1** (Aufzeichnungen, Prüfung durch Wirtschaftsprüfer, Veröffentlichung in der Amtlichen Linzer Zeitung):
+  Pflichten ohne Betrag; nur die Veröffentlichungsfrist ist gerechnet.
 * **§ 3 Abs 1** (Mitteilung der Höhe, Überprüfung binnen zwei Wochen, Entscheidung der Landtagspräsidentin oder des
   Landtagspräsidenten): die Frist von zwei Wochen ist computable, doch der Rahmen ihrer Verschiebung ist im Gesetz nicht
   genannt (AVG oder Landesrecht offen); deshalb nicht gerechnet.
@@ -70,9 +77,6 @@ def antragsfrist (jahr : Nat) : Datum := ⟨jahr - 1, 12, 31⟩
 /-- Beispiel: Für 2027 ist der Antrag bis 31. Dezember 2026 zu stellen. -/
 example : antragsfrist 2027 = ⟨2026, 12, 31⟩ := by decide
 
-/-- Der Grundbetrag 2018 in Cent: 1.210.900 Euro (§ 2 Abs 1 Satz 1). -/
-def basisbetragCent : Nat := 121090000
-
 /-- Der Gesamtbetrag eines Jahres in Cent (§ 2 Abs 1 Satz 2, Abs 4). Im Jahr 2026 bleibt der Vorjahresbetrag, sonst wird er
 mit dem Verhältnis `indexNeu / indexVorjahr` verändert. Die Indizes sind Eingaben (Tariflohnindex, Basis 2006 = 100): `indexNeu`
 der Index des zweiten Jahres vor dem Finanzierungsjahr, `indexVorjahr` der Index ein Jahr davor (Lesart). `none`, wenn der Bruch
@@ -86,7 +90,7 @@ def gesamtbetragCent? (jahr vorjahrCent indexNeu indexVorjahr : Nat) : Option Na
 /-- Der Gesamtbetrag am Stichtag: die Fassung des § 2 gilt seit 1. Jänner 2026 (RIS); für Finanzierungsjahre davor ist die
 Vorfassung nicht gerechnet: `none`. -/
 def gesamtbetragAm (stichtag : Datum) (jahr vorjahrCent indexNeu indexVorjahr : Nat) : Option Nat :=
-  if stichtag.jahr < 2026 then none else gesamtbetragCent? jahr vorjahrCent indexNeu indexVorjahr
+  if stichtag.jahr < 2026 ∨ jahr < 2026 then none else gesamtbetragCent? jahr vorjahrCent indexNeu indexVorjahr
 
 /-- Beispiel: Am 31. Dezember 2025 gilt die neue Fassung des § 2 noch nicht. -/
 example : gesamtbetragAm ⟨2025, 12, 31⟩ 2026 121090000 110 100 = none := by decide
@@ -124,14 +128,17 @@ example : zuschlagCent? 10000 = some 10300 := by decide
 /-- Der Landesbeitrag eines Klubs in Cent (§ 2 Abs 2 und 3): der Klubanteil, und wenn mehr als 40 % der Klubmitglieder
 Frauen sind, mit dem Zuschlag. `none`, wenn eine Rundung nötig wäre. -/
 def landesbeitragCent? (gesamt mitglieder summe frauen : Nat) : Option Nat :=
-  match anteilCent? gesamt mitglieder summe with
-  | none => none
-  | some a => if frauenanteilUeber40 frauen mitglieder then zuschlagCent? a else some a
+  if frauen ≤ mitglieder then
+    match anteilCent? gesamt mitglieder summe with
+    | none => none
+    | some a => if frauenanteilUeber40 frauen mitglieder then zuschlagCent? a else some a
+  else none
 
-/-- Ohne den Frauenanteil über 40 % ist der Landesbeitrag der Klubanteil, sonst nichts dazu. -/
-theorem ohne_zuschlag (g m s f : Nat) (h : frauenanteilUeber40 f m = false) :
+/-- Ohne den Frauenanteil über 40 % ist der Landesbeitrag der Klubanteil, sonst nichts dazu (bei möglichen Eingaben). -/
+theorem ohne_zuschlag (g m s f : Nat) (h : frauenanteilUeber40 f m = false) (hf : f ≤ m) :
     landesbeitragCent? g m s f = anteilCent? g m s := by
   unfold landesbeitragCent?
+  simp only [hf, ↓reduceIte]
   cases anteilCent? g m s with
   | none => rfl
   | some a => simp [h]
@@ -142,7 +149,8 @@ example : landesbeitragCent? 12000000 5 20 1 = some 3000000 := by decide
 /-- Beispiel: Ein Klub mit 5 von 20 Mitgliedern, davon 3 Frauen (60 %), bekommt den Klubanteil mit 3 % Zuschlag. -/
 example : landesbeitragCent? 12000000 5 20 3 = some 3090000 := by decide
 
-/-- Die Halbjahresrate in Cent (§ 4 Abs 1): zwei gleiche Raten; geht der Betrag nicht in zwei gleiche Cent-Teile auf, `none`. -/
+/-- Die Halbjahresrate in Cent (§ 4 Abs 1): zwei gleiche Raten; geht der Betrag nicht in zwei gleiche Cent-Teile auf, `none`.
+Gilt für Jahre ohne Ende einer Gesetzgebungsperiode; die Aufteilung nach § 4 Abs 2 ist nicht gerechnet. -/
 def halbjahresrateCent? (jahresbetragCent : Nat) : Option Nat :=
   if jahresbetragCent % 2 = 0 then some (jahresbetragCent / 2) else none
 
@@ -160,5 +168,23 @@ example : veroeffentlichungsfrist 2026 = ⟨2027, 3, 31⟩ := by decide
 
 /-- Die Neuberechnung nach einer Landtagswahl gilt vom Monatsersten nach der Veränderung (§ 3 Abs 2). -/
 example : monatserstesNach ⟨2027, 12, 1⟩ = ⟨2028, 1, 1⟩ := by decide
+
+/-- Grenzfall: Der Vorjahresindex 1 ist ein gültiger Nenner. -/
+example : gesamtbetragCent? 2027 121090000 110 1 = some 13319900000 := by decide
+
+/-- Grenzfall: Am 1. Jänner 2026 gilt die Fassung, aber für das Jahr 2025 ist sie nicht gerechnet. -/
+example : gesamtbetragAm ⟨2026, 1, 1⟩ 2025 121090000 110 100 = none := by decide
+
+/-- Grenzfall: Ein Zuschlag von 3 % auf einen Betrag, der durch 50 geht, geht nicht in ganze Cent auf. -/
+example : zuschlagCent? 50 = none := by decide
+
+/-- Grenzfall: Auch 25 Cent ergeben keine ganzen Cent mit 3 %. -/
+example : zuschlagCent? 25 = none := by decide
+
+/-- Grenzfall: 9 Cent lassen sich nicht in zwei gleiche Raten teilen. -/
+example : halbjahresrateCent? 9 = none := by decide
+
+/-- Grenzfall: 10 Cent ergeben zwei Raten zu 5 Cent. -/
+example : halbjahresrateCent? 10 = some 5 := by decide
 
 end AustrianLawLean.OoeLKFG

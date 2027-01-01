@@ -6,8 +6,8 @@ import AustrianLawLean.OoeLKFG.Landesbeitrag
 # Fragen: Klubfinanzierung in Burgenland, Niederösterreich und Oberösterreich
 
 Beispielfragen an die Module `BgldLKFG.Klubfinanzierung`, `NOeLKFG.Klubbeitrag` und `OoeLKFG.Landesbeitrag`. Die Antworten
-gelten im Modell, mit der Fassung am 1. Jänner 2027; Beträge ohne die Erhöhungen, die die Gesetze an Gehälter oder Indizes
-binden. Keine Rechtsauskunft. Siehe README.
+gelten im Modell, mit der Fassung am 1. Jänner 2027. Beträge ohne die Erhöhungen, die die Gesetze an Gehälter oder Indizes
+binden, sind als Untergrenze oder offen gekennzeichnet. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.LandtagsklubsFinanzierung
@@ -16,30 +16,30 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Landtagsklubs
 
 /-! ## Burgenland -/
 
-/-- **Frage:** Unser Klub im Burgenland hat vier Mitglieder, eines davon gehört der Landesregierung an.
-Zählt dieses Regierungsmitglied bei der Aufteilung der Unterstützung mit?
-    **Antwort:** Nein. Das Regierungsmitglied gehört zwar zu unserem Klub, wird bei der Berechnung des Anteils aber nicht
-    berücksichtigt; unser Klub zählt damit drei Mitglieder (§ 2 Abs 2 und 3 Bgld LKFG). -/
+/-- **Frage:** Gehört zu Ihrem Klub im Burgenland ein Mitglied der Landesregierung, das bei der Verteilung mitzählt?
+    **Antwort:** Nein. Ein Regierungsmitglied gehört zum Klub, wird bei der Berechnung des Anteils aber nicht mitgezählt
+    (§ 2 Abs 2 und 3 Bgld LKFG). Hat Ihr Klub vier Mitglieder, davon eines in der Landesregierung, zählt er drei. -/
 theorem frage_bgld_regierung_zaehlt_nicht :
     BgldLKFG.zaehlendeMitglieder 4 1 = some 3 := by
   decide
 
-/-- **Frage:** Bekommt unser Klub im Burgenland die Unterstützung zu festen Terminen?
+/-- **Frage:** Bekommt Ihr Klub im Burgenland die Unterstützung zu festen Terminen im Jahr?
     **Antwort:** Ja: in vier gleich großen Teilbeträgen, am 1. Februar, 1. Mai, 1. August und 1. November des Jahres
     (§ 3 Abs 1 Bgld LKFG). Geht der Jahresbetrag nicht in vier gleiche Cent-Teile auf, ist die Höhe der Teile offen. -/
 theorem frage_bgld_termine :
     BgldLKFG.zahlungstermine 2027 = [⟨2027, 2, 1⟩, ⟨2027, 5, 1⟩, ⟨2027, 8, 1⟩, ⟨2027, 11, 1⟩] := by
   decide
 
-/-- **Frage:** Im Burgenland wechselt am 15. März ein Abgeordneter in unseren Klub. Ab wann ändert sich die Höhe unserer Unterstützung?
-    **Antwort:** Ab dem 1. April, also dem Monatsersten, der der Veränderung folgt (§ 3 Abs 2 Bgld LKFG). -/
+/-- **Frage:** Wenn im Burgenland am 15. März ein Abgeordneter in Ihren Klub wechselt, ab wann ändert sich die Höhe
+der Unterstützung?
+    **Antwort:** Ab dem 1. April: ab dem Monatsersten, der der Veränderung folgt (§ 3 Abs 2 Bgld LKFG). -/
 theorem frage_bgld_neuberechnung :
     monatserstesNach ⟨2027, 3, 15⟩ = ⟨2027, 4, 1⟩ := by
   decide
 
 /-! ## Niederösterreich -/
 
-/-- **Frage:** Wir sind drei Abgeordnete derselben Partei im Niederösterreichischen Landtag. Können wir einen
+/-- **Frage:** Sind Sie mit drei Abgeordneten derselben Partei im Niederösterreichischen Landtag: Können Sie einen
 Landtagsklub bilden?
     **Antwort:** Nein. Ein Klub entsteht erst, wenn mehr als drei Abgeordnete derselben Partei angehören; mit vier
     Abgeordneten ist es so weit (§ 1 Abs 1 NÖ LKFG). -/
@@ -55,32 +55,32 @@ theorem frage_noe_beginn :
     NOeLKFG.foerderBeginn ⟨2027, 1, 15⟩ = ⟨2027, 4, 1⟩ := by
   decide
 
-/-- **Frage:** Wie hoch ist der Anteil unseres Klubs in Niederösterreich, wenn es eine Million Wahlberechtigte gab, 700.000
-gültige Stimmen insgesamt und unser Klub 70.000?
-    **Antwort:** Das ist offen, soweit die Erhöhung nach § 4 gemeint ist. Mit dem Betrag von 2,82 Euro je Wahlberechtigtem
-    aus dem Jahr 2003 ergibt sich ein Anteil von 282.000 Euro (§ 2 Abs 2 NÖ LKFG); die Erhöhung an die Gehälter ist nicht
-    gerechnet. -/
+/-- **Frage:** Wie hoch ist der Anteil eines Klubs in Niederösterreich, wenn es 1.000.000 Wahlberechtigte gab, 700.000
+gültige Stimmen insgesamt und Ihr Klub 70.000?
+    **Antwort:** Das ist offen. Mit dem Betrag von 2,82 Euro je Wahlberechtigtem aus dem Jahr 2003 ergäbe sich mindestens
+    282.000 Euro (§ 2 Abs 2 NÖ LKFG). Die Erhöhung nach § 4 an die Gehälter ist nicht gerechnet, der geltende Betrag ist
+    deshalb höher und offen. -/
 theorem frage_noe_anteil :
     NOeLKFG.klubAnteilCent? 1000000 700000 70000 = some 28200000 := by
   decide
 
 /-! ## Oberösterreich -/
 
-/-- **Frage:** Wann muss unser Klub in Oberösterreich den Antrag für den Landesbeitrag des Jahres 2027 stellen?
+/-- **Frage:** Bis wann muss Ihr Klub in Oberösterreich den Antrag für den Landesbeitrag des Jahres 2027 stellen?
     **Antwort:** Bis 31. Dezember 2026. Wer später beantragt, verliert den Anspruch (§ 1 Abs 3 Oö LKFG). Ob ein
     Wochenende den Termin verschiebt, sagt das Gesetz nicht; das ist offen. -/
 theorem frage_ooe_antrag :
     OoeLKFG.antragsfrist 2027 = ⟨2026, 12, 31⟩ := by
   decide
 
-/-- **Frage:** Bekommt unser Klub in Oberösterreich einen Aufschlag von 3 %, wenn 3 von 7 Klubmitgliedern Frauen sind?
-    **Antwort:** Ja. Mehr als 40 % der Klubmitglieder sind Frauen; 3 von 7 sind 42,9 % (§ 2 Abs 3 Oö LKFG). Bei genau 2 von 5
-    (40 %) gibt es keinen Aufschlag. -/
+/-- **Frage:** Bekommt Ihr Klub in Oberösterreich einen Aufschlag von 3 %, wenn 3 von 7 Klubmitgliedern Frauen sind?
+    **Antwort:** Ja. Mehr als 40 % der Klubmitglieder sind Frauen; 3 von 7 sind 42,9 % (§ 2 Abs 3 Oö LKFG). Bei genau
+    2 von 5 (40 %) gibt es keinen Aufschlag. -/
 theorem frage_ooe_zuschlag :
     OoeLKFG.frauenanteilUeber40 3 7 = true ∧ OoeLKFG.frauenanteilUeber40 2 5 = false := by
   decide
 
-/-- **Frage:** Wird der Gesamtbetrag für das Jahr 2026 in Oberösterreich angepasst?
+/-- **Frage:** Wird der Gesamtbetrag in Oberösterreich für das Jahr 2026 angepasst?
     **Antwort:** Nein. Für das Jahr 2026 entfällt die Anpassung; es bleibt der Betrag des Vorjahres (§ 2 Abs 4 Oö LKFG). -/
 theorem frage_ooe_2026 (v a b : Nat) :
     OoeLKFG.gesamtbetragCent? 2026 v a b = some v :=
