@@ -1,4 +1,4 @@
-{"kurz": "PG 1965", "gesetzesnummer": "10008210", "titel": "Pensionsgesetz 1965", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 157,"eintraege":[
+{"kurz": "PG 1965", "gesetzesnummer": "10008210", "titel": "Pensionsgesetz 1965", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 157,"eintraege":[
 ["§ 0","NOR11008360","Norm","",[]],
 ["§ 1","NOR40229519","Paragraph","Anwendungsbereich",[["g1","ABSCHNITT I"],["g2","ALLGEMEINE BESTIMMUNGEN"]]],
 ["§ 1a","NOR40215184","Paragraph","Übermittlung personenbezogener Daten über Einkünfte",[]],
@@ -14,7 +14,7 @@
 ["§ 9","NOR40160069","Paragraph","Zurechnung",[]],
 ["§ 10","NOR40134138","Paragraph","Universitätsprofessoren",[]],
 ["§ 11","NOR40134139","Paragraph","Verlust des Anspruches auf Ruhegenuß",[]],
-["§ 13a","NOR40163046","Paragraph","",[["g1","ABSCHNITT IIA"],["g2","BEITRAG"]]],
+["§ 13a","NOR40279740","Paragraph","",[["g1","ABSCHNITT IIA"],["g2","BEITRAG"]]],
 ["§ 14","NOR40134141","Paragraph","Anspruch auf Witwen- und Witwerversorgungsgenuß",[["g1","ABSCHNITT III"],["g2","VERSORGUNGSBEZÜGE DER HINTERBLIEBENEN"],["g1min","UNTERABSCHNITT A"],["g2","VERSORGUNGSBEZUG DES ÜBERLEBENDEN EHEGATTEN"]]],
 ["§ 15","NOR40229522","Paragraph","Ausmaß des Witwen- und Witwerversorgungsgenusses",[]],
 ["§ 15a","NOR40058569","Paragraph","",[]],
@@ -48,7 +48,7 @@
 ["§ 39a","NOR40089179","Paragraph","Anrechnung von Pensionsleistungen auf Aktivbezüge",[]],
 ["§ 40","NOR12095142","Paragraph","Verjährung",[]],
 ["§ 41","NOR40279741","Paragraph","Auswirkungen künftiger Änderungen dieses Bundesgesetzes und Anpassung der wiederkehrenden Leistungen",[]],
-["§ 41a","NOR40227594","Paragraph","Übergangsbestimmungen zu § 41 Abs. 1",[]],
+["§ 41a","NOR40279742","Paragraph","Übergangsbestimmungen zu § 41 Abs. 1",[]],
 ["§ 41b","NOR40089180","Paragraph","Einmalzahlung für das Jahr 2007",[]],
 ["§ 42","NOR40168597","Paragraph","",[["g1","Abschnitt V"],["g2","Besonderer Sterbekostenbeitrag"]]],
 ["§ 46","NOR12117556","Paragraph","Versorgungsgeld für die Angehörigen eines Beamten des Dienststandes",[["g1","ABSCHNITT VI"],["g2","VERSORGUNG BEI ABGÄNGIGKEIT"]]],

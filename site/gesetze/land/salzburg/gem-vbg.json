@@ -1,4 +1,4 @@
-{"land": "Salzburg", "kurz": "Gem-VBG", "gesetzesnummer": "20000153", "titel": "Gemeinde-Vertragsbedienstetengesetz 2001", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 162,"eintraege":[
+{"land": "Salzburg", "kurz": "Gem-VBG", "gesetzesnummer": "20000153", "titel": "Gemeinde-Vertragsbedienstetengesetz 2001", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 162,"eintraege":[
 ["§ 0","LSB40031432","Norm","",[]],
 ["§ 1","LSB40031433","Paragraph","Anwendungsbereich",[["g1min","1. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LSB40003570","Paragraph","Einschränkung und Erweiterung des Anwendungsbereichs durch Verordnung",[]],
@@ -128,7 +128,7 @@
 ["§ 101","LSB40017975","Paragraph","Aufwandsentschädigungen",[]],
 ["§ 102","LSB40003670","Paragraph","Fehlgeldentschädigung",[]],
 ["§ 103","LSB40031473","Paragraph","Jobticket und Fahrtkostenzuschuss",[]],
-["§ 104","LSB40026967","Paragraph","Jubiläumszuwendung",[]],
+["§ 104","LSB40031474","Paragraph","Jubiläumszuwendung",[]],
 ["§ 105","LSB40031477","Paragraph","Reisegebühren",[]],
 ["§ 105a","LSB40009533","Paragraph","Nebentätigkeitsvergütung",[]],
 ["§ 106","LSB40003674","Paragraph","Weitere Nebengebühren",[]],

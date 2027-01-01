@@ -847,7 +847,8 @@
       "dateien": [
         "AustrianLawLean/EStG/Gesetzeskopf.lean"
       ],
-      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40265446 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40265446 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden; seit 1. 1. 2027 führt das RIS den Kopf als NOR40280831, dieses Dokument hat dort keinen Abschnitt „Text“ und ist nicht nachgezogen",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "EStG 1988",

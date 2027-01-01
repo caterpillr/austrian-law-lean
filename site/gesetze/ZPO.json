@@ -1,4 +1,4 @@
-{"kurz": "ZPO", "gesetzesnummer": "10001699", "titel": "Zivilprozessordnung", "stand": "2026-12-29", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 643,"eintraege":[
+{"kurz": "ZPO", "gesetzesnummer": "10001699", "titel": "Zivilprozessordnung", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 643,"eintraege":[
 ["§ 0","NOR30004070","Norm","",[]],
 ["§ 1","NOR40192647","Paragraph","§. 1.",[["g1","Erster Theil."],["g2","Allgemeine Bestimmungen."],["g1min","Erster Abschnitt."],["g2","Parteien."],["g1min","Erster Titel."],["g2","Processfähigkeit."]]],
 ["§ 2","NOR12020131","Paragraph","",[]],
@@ -476,7 +476,7 @@
 ["§ 499","NOR40243676","Paragraph","§. 499.",[]],
 ["§ 500","NOR40146967","Paragraph","",[]],
 ["§ 500a","NOR12020643","Paragraph","",[]],
-["§ 501","NOR40106070","Paragraph","",[]],
+["§ 501","NOR40279836","Paragraph","",[]],
 ["§ 502","NOR40243637","Paragraph","",[["g1","Zweiter Abschnitt."],["g2","Revision."],["g1min","Zulässigkeit."]]],
 ["§ 503","NOR12020646","Paragraph","§. 503.",[]],
 ["§ 504","NOR12020647","Paragraph","§. 504.",[]],
@@ -494,8 +494,8 @@
 ["§ 513","NOR12020657","Paragraph","§. 513.",[]],
 ["§ 514","NOR12020658","Paragraph","§. 514.",[["g1","Dritter Abschnitt."],["g2","Recurs."],["g1min","Zulässigkeit."]]],
 ["§ 515","NOR12020659","Paragraph","§. 515.",[]],
-["§ 517","NOR40124573","Paragraph","§. 517.",[]],
-["§ 518","NOR40106075","Paragraph","§. 518.",[]],
+["§ 517","NOR40279837","Paragraph","§. 517.",[]],
+["§ 518","NOR40279838","Paragraph","§. 518.",[]],
 ["§ 519","NOR12020663","Paragraph","",[]],
 ["§ 520","NOR40124574","Paragraph","§. 520.",[["g1","Erhebung des Recurses."]]],
 ["§ 521","NOR40105052","Paragraph","",[]],
