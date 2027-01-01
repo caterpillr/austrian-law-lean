@@ -233,7 +233,8 @@ def waisenpension (geburt : Datum) (lage : ApgLage) (pension besonderer : Rat) (
   GSVG.PvHinterbliebenenAusmass.waisenpension geburt lage pension besonderer v
 
 /-- § 139a Abs 1: Abfindung, wenn die Hinterbliebenenpension nur an der Wartezeit scheitert (mindestens ein Beitragsmonat)
-    oder keine Anspruchsberechtigten da sind.
+    oder keine Anspruchsberechtigten da sind. `unterjaehrigUebernommen`: ein Vertragsstaat übernimmt die österreichischen Zeiten
+    (Rechtsprechung zum ASVG, siehe `ASVG.HinterbliebeneAbfindung266`; `none`).
     @key p139a/abs1/satz1
     @key p139a/abs1/z1
     @key p139a/abs1/z2/satz1 -/

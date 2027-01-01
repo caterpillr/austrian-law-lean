@@ -24,7 +24,7 @@ open AustrianLawLean.BSVG
 theorem bsvg_frage_hofarbeit_mit_55 :
     PvErwerbsunfaehigkeit.erwerbsunfaehig ⟨2026, 3, 1⟩ PvErwerbsunfaehigkeit.musterKeinWeg = nein := by decide +kernel
 
-/-- **Frage:** Sie sind in Österreich als Bäuerin oder Bauer versichert, 56, haben 30 Versicherungsjahre, davon 20 mit Pflichtbeiträgen aus Arbeit, und schaffen nur noch leichte Arbeit im Sitzen. Ein solcher Arbeitsplatz ist nicht zu erwarten. Gelten Sie als erwerbsunfähig, auch ohne vorher arbeitslos gemeldet gewesen zu sein?
+/-- **Frage:** Sie sind in Österreich als Bäuerin oder Bauer versichert, 55, haben 30 Versicherungsjahre, davon 20 mit Pflichtbeiträgen aus Arbeit, und schaffen nur noch leichte Arbeit, die überwiegend im Sitzen und ohne besonderen Zeitdruck zu machen ist. In erreichbarer Nähe ist ein solcher Arbeitsplatz binnen eines Jahres nicht zu erwarten. Gelten Sie als erwerbsunfähig, auch ohne vorher arbeitslos gemeldet gewesen zu sein?
     **Antwort:** Ja. Das Bauerngesetz verlangt dafür keine Zeit der Arbeitslosigkeit (§ 124 Abs 1a BSVG). Bei Angestellten und Arbeitern wäre ein Jahr Arbeitslosigkeit nötig. Für die Pension brauchen Sie außerdem die Wartezeit, und eine zumutbare Rehabilitation geht vor. -/
 theorem bsvg_frage_haertefall :
     PvErwerbsunfaehigkeit.haertefall ⟨2026, 5, 1⟩ PvErwerbsunfaehigkeit.musterHaertefall = ja := by decide +kernel
@@ -50,7 +50,7 @@ theorem bsvg_frage_hof_fortfuehren :
     PvAlterspension.monateHinzurechnung 12 100 60 true true = 100 := by decide
 
 /-- **Frage:** Sie beziehen in Österreich eine unbefristete Witwenpension nach dem Bauerngesetz und heiraten wieder. Was passiert mit der Pension?
-    **Antwort:** Sie bekommen eine Abfertigung in Höhe des 35-fachen der Monatspension (§ 137 BSVG). Wird die neue Ehe später aufgelöst und trifft Sie nicht das überwiegende Verschulden, kann die alte Pension auf Antrag wieder aufleben, frühestens zweieinhalb Jahre nach dem Erlöschen. Bei der befristeten Witwenpension gibt es keine Abfertigung. -/
+    **Antwort:** Sie bekommen eine Abfertigung in Höhe des 35-fachen der Monatspension (§ 137 BSVG). Wird die neue Ehe später aufgelöst und trifft Sie nicht das alleinige oder überwiegende Verschulden, kann die alte Pension auf Antrag wieder aufleben, frühestens zweieinhalb Jahre nach dem Erlöschen. Bei der befristeten Witwenpension gibt es keine Abfertigung. -/
 theorem bsvg_frage_wiederheirat :
     PvHinterbliebene.abfertigung true false 100000 = some 3500000 ∧
     PvHinterbliebene.abfertigung true true 100000 = none ∧
