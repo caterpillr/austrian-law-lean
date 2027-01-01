@@ -1,0 +1,191 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001468",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40026713",
+      "hash": "sha256:1e2feb18f3e2ce5942131b54d33f54552d768c541ef48cf8fff61d46a2669fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40026714",
+      "hash": "sha256:a5a22c25ddc6b91b55ec66e7441cb1b87970b5eff951d47cee1358a95220dd2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40026715",
+      "hash": "sha256:8ccbb77a33f4ba81d7dbf5bf3350b06b9c64924511513703f688a65f110f56eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40026717",
+      "hash": "sha256:107aee72a054c59ed62c33cd1c2641ad43195df22c8d560e9576c8130a5f648a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40026718",
+      "hash": "sha256:4a302e24127b264f4a55282b7b76fd983a60d8d68379b069b3a89e18c1295ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40026719",
+      "hash": "sha256:f7959b0cc41648ddf5ba697546b42b51f2719e387f9a0d33cd44d1f5fef09266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40026720",
+      "hash": "sha256:ceb470a5e26229a2a97641439d0c84668da1274a5c4fe27c450c2a3e3388a4ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40026721",
+      "hash": "sha256:f04a8ca9ff93021ff9ca2149ce1a76a627eeebb8dd1222b2e84c00ba3aff7d04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40026723",
+      "hash": "sha256:6730792f7416af35d86717f463cafde76e6f39386e087806264a8504f94b0d0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40026724",
+      "hash": "sha256:99f9bd80da29d16abfebb0c1e6930069b8cbc4ffaf01ebdbc55bbe316a417cf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40026725",
+      "hash": "sha256:4f987a1ad89d34cd7d0467423b5db720a89b85f60e14d352a8e1c61cc3c24dd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40026726",
+      "hash": "sha256:b82faa7f2901bb95a6499cdf0068e93593a2d67c2ec114d57d9a8712ef871c2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. WeinbauSchutzG 2024",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001468",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40026728",
+      "hash": "sha256:f56be43b90d061b2b1a088e08a017b8a42f7a4b29d622c8c3af2c5c1d08e7b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldWeinbauSchutzG/Weinbaukulturen.lean"
+      ]
+    }
+  ]
+}

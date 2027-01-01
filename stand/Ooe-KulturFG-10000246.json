@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000246",
+  "indizes": [
+    "33 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. KulturFG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000246",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LOO40000590",
+      "hash": "sha256:4d2a0e4a1204021c9fd9d18e31b8754244f3432deef57366ed943db3fc9f3f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KulturFG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000246",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40011325",
+      "hash": "sha256:511d6be8e45fab7d0b31a7eef2c432171ed94d9b6f40bc7d74f7cb916f3ca5d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KulturFG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000246",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40011329",
+      "hash": "sha256:5f47dc35c0e2b4688062e5b29957443fd024bf1b7a3191e92e23bf8ca8426b5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeKulturFG/Foerderung.lean"
+      ]
+    }
+  ]
+}
