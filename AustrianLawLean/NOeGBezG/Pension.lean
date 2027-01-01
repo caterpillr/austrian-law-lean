@@ -84,7 +84,8 @@ nennt (30. Juni 1974, 30. Juni 1998, Anfallsmonate bis Juni 2007), sind Eingaben
 * § 13 Abs 3 Satz 2 (Kürzung um 1/320 je Monat bei Ausscheiden wegen Unfähigkeit, höchstens 72/320).
 * § 14, § 14a (Höhe der Hinterbliebenen- und Witwenpension, Verweise auf die GBDO); § 15 (Ruhen und Erlöschen).
 * § 16 Abs 2 für die Sonderzahlungen.
-* § 16 Abs 1, § 17 Abs 1 Satz 2 (Beitrag aus der Entschädigung der Vertretungsperson), § 17a, § 18, § 20 Abs 1 bis 4, § 26, § 26a,
+* § 16 Abs 1, § 17 Abs 1 Satz 2 (Beitrag aus der Entschädigung der Vertretungsperson), § 17a, § 18, § 20 Abs 1 bis 4 (nach Abs 2 bleiben vor der Novelle LGBl. 1005-6 angefallene Zuwendungen unberührt: solche Altpensionen sind
+  nicht erfasst), § 26, § 26a,
   § 27 Abs 2, § 28 (Städte mit eigenem Statut), § 29.
 -/
 
@@ -176,7 +177,8 @@ example : beginnNachAlter ⟨1974, 7, 1⟩ 900 = .monatNachAusscheiden ∧
   decide
 
 /-- Prozentsatz der Bürgermeisterpension (§ 13 Abs 3 Satz 1): 50 v.H. nach zehn Jahren, je weiterem Jahr 3 v.H., höchstens
-    80 v.H. `none` unter zehn Jahren. Die Zählung der weiteren Jahre ist eine Lesart (Kopf). Nicht für Optierende: für sie
+    80 v.H. `none` unter zehn Jahren. Die Zählung der weiteren Jahre ist eine Lesart (Kopf). Gilt nicht für Pensionen, die vor der
+    Novelle LGBl. 1005-6 angefallen sind (§ 20 Abs 2: sie bleiben unberührt). Nicht für Optierende: für sie
     gilt § 24 Abs 3 (`Option.optionsTausendstelProzent`). -/
 def pensionsProzent (monate : Nat) : Option Nat :=
   if amtsjahre monate < 10 then none else some (min 80 (50 + 3 * (amtsjahre monate - 10)))

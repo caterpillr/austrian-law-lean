@@ -14,9 +14,10 @@ open AustrianLawLean.NOeGBezG.Amtsbezug AustrianLawLean.NOeGBezG.Pension Austria
   AustrianLawLean.Grundlagen Grundlagen.Wertung
 
 /-- **Frage:** Ihre Gemeinde in Niederösterreich hat 1.200 Einwohner. Darf der Gemeinderat den Amtsbezug des Bürgermeisters mit
-    40 Prozent des dafür maßgeblichen Beamtengehalts festsetzen, oder mit 55 Prozent?
-    **Antwort:** Ja für 40 Prozent, nein für 55 Prozent, wenn das NÖ Gemeinde-Bezügegesetz gilt. Bei 1.001 bis 2.500 Einwohnern
-    reicht die Spanne von 35 bis 50 Prozent (§ 4 Abs 2 NÖ Gemeinde-Bezügegesetz). -/
+    40 Prozent des dafür maßgeblichen Beamtengehalts festsetzen, oder mit 55 Prozent, wenn es um einen Altfall nach dem alten Gesetz geht?
+    **Antwort:** Ja für 40 Prozent, nein für 55 Prozent: Bei 1.001 bis 2.500 Einwohnern reicht die Spanne von 35 bis 50 Prozent (§ 4 Abs 2
+    NÖ Gemeinde-Bezügegesetz). Für Bürgermeister, die erstmals nach dem 30. Juni 1998 betraut wurden, gilt dagegen das NÖ Landes- und
+    Gemeindebezügegesetz 1997 (§ 25 Abs 1). -/
 theorem frage_noe_gbezg_festsetzung :
     festsetzbar 1200 40 = .ja ∧ festsetzbar 1200 55 = .nein := by
   decide
@@ -39,7 +40,7 @@ theorem frage_noe_gbezg_option :
       beginn .optiert 60 113 ⟨2008, 1, 31⟩ 738 = some .keiner ∧ optionsTausendstelProzent 60 = 24960 := by
   decide
 
-/-- **Frage:** Sie waren am 30. Juni 1998 Bürgermeister in Niederösterreich, noch keine zehn Jahre, und haben nichts erklärt.
+/-- **Frage:** Sie waren am 30. Juni 1998 Bürgermeister in Niederösterreich, noch keine neuneinhalb Jahre, und haben nichts erklärt.
     Gilt für die Zeit danach noch das alte NÖ Gemeinde-Bezügegesetz?
     **Antwort:** Nein. An seine Stelle tritt das NÖ Landes- und Gemeindebezügegesetz 1997, ebenso für alle, die erst nach dem
     30. Juni 1998 erstmals Bürgermeister wurden (§§ 21, 25 Abs 1 NÖ Gemeinde-Bezügegesetz). -/
@@ -50,7 +51,8 @@ theorem frage_noe_gbezg_neues_recht :
 /-- **Frage:** Sie sind nach fünf Amtsjahren als Bürgermeister in Niederösterreich vor dem 1. Juli 1998 und nach dem 30. Juni
     1974 ausgeschieden und hatten keinen Pensionsanspruch. Steht Ihnen eine Abfindung zu?
     **Antwort:** Ja, das Vierfache des monatlichen Amtsbezugs, dazu ein Anteil der Sonderzahlungen; ein Rest ab sechs Monaten
-    zählt als ganzes Jahr. Das folgt dem heutigen Wortlaut (§§ 11 Abs 1, 19 NÖ Gemeinde-Bezügegesetz). -/
+    zählt als ganzes Jahr. Der Anspruch entfällt, wenn die Wählbarkeit wegen einer gerichtlichen Verurteilung verloren geht oder ginge
+    (§ 15 Abs 2). Das folgt dem heutigen Wortlaut (§§ 11 Abs 1, 19 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_abfindung :
     abfindung ⟨1997, 3, 31⟩ 60 = some 4 ∧ abfindung ⟨1997, 3, 31⟩ 54 = some 4 ∧ abfindung ⟨1997, 3, 31⟩ 53 = none := by
   decide
