@@ -36,3 +36,25 @@
 ## Prüfblatt und Rechtsprechung
 
 Nachgelesen: Tirol § 5 (jährlicher Bericht ohne Termin, stimmt), Tirol § 7 (Fund 14), Bgld § 6 (Bedingungen ohne Zahl oder Frist, vertretbar). Eine RIS-Abfrage durfte ich nicht wiederholen (Auftrag: keine RIS-Abfragen); ersatzweise die Protokolle gelesen (Fund 9).
+
+## Erledigung
+
+| Nr | Erledigung |
+|---|---|
+| 1 | Pflichtfelder `wahlrechtsbestaetigungen` und `adressiert` in `AntragInhalt`, Beispiel ohne Nachweis; § 2 Abs 3 und § 3 Abs 2 getaggt. |
+| 2 | Beispiel und Frage auf den Berichtszeitraum 2026 und 2027, Frist 31. Oktober 2028, Einreichung 27. Oktober 2028. |
+| 3 | Zweijahrestakt als Lesart im Kopf, in der Annahme und bei `berichtFristEnde`; Beispiele mit Frist 2028. |
+| 4 | `amtNachAltersgrenze` prüft die früheste Vollendung gegen 25. März 2023 (Beispiel 28. März 1958). |
+| 5 | `pruefungPflicht` liefert `nein` ohne Betroffenheit und öffentliches Interesse; Ermessen ist nicht gerechnet. Frage angepasst. |
+| 6 | Vorfassungen mit Zeiträumen im Kopf (bis 23. Juni 2025, 24. Juni bis 21. November 2025) und Prüfblatt. |
+| 7 | Befund auf Formfehler nach § 5 Abs 4 eingeschränkt; Voraussetzung im Docstring von `nachreichungsfrist`. |
+| 8 | Umbenannt in `paragraph3AnhaengigAnwendbar`; Befund sagt, dass Parteistellung nicht geprüft wird. |
+| 9 | Prüfblatt: Justiz-Abfragen durchsuchen nur die Rechtssätze; Ergebnisse nach Protokoll. |
+| 10 | `pruefungPflicht` mit Zuständigkeit (§ 3 Abs 5); öffentliches Interesse als `Wertung`. |
+| 11 | Stichtag 24. Juni 2025 für die Prüfpflicht; vor dem Stichtag gilt die Pflicht für jede zuständige Beschwerde. |
+| 12 | Höchstfrist ausdrücklich; „möglichst rasch“ nicht gerechnet. Frage auf „spätestens“ umgestellt. |
+| 13 | `amtszeitWertung` mit `offen` am Jahrestag; Tirol § 1 Abs 1 (Amtsdauer) nicht gerechnet, weil der Beginn fehlt. |
+| 14 | § 7 Abs 3 als Nicht-modelliert mit Grund im Kopf und im Prüfblatt. |
+| 15 | Spring-2020-Prüfung auf den Zeitraum vom 31. Dezember des Berichtsjahrs bis zum Fälligkeitstag begrenzt. |
+| 16 | Docstrings von `entspricht_verlangt_schwelle` und `ohne_listen_kein_antrag` neu gefasst. |
+| 17 | Frage und Antwort zur Empfehlung und zur Doppeleintragung umformuliert. |
