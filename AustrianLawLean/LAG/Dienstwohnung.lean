@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Landarbeitsgesetz 2021: Dienstwohnung, Räumung und Vereinbarungsschutz (§§ 20, 21, 55 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 20 (`NOR40232639`), § 21 (`NOR40232640`), § 55 (`NOR40232674`). Alle drei lauten in der
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 20 (`NOR40232639`), § 21 (`NOR40232640`), § 55 (`NOR40232674`). Alle drei lauten in der
 Fassung vom 1. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`); es gibt keine
 Landes-Ausführungsgesetze zu modellieren. Die Verfahren vor der Bezirksverwaltungsbehörde (§ 20 Abs 4) und dem Exekutionsgericht liegen in der Vollziehung der Länder und der Gerichte und sind nicht modelliert.
 
@@ -51,6 +51,15 @@ Abgefragt: `ris.py judikatur "LAG 2021 §20"` (Justiz): 0 Treffer; ebenso zu § 
   Bezirksverwaltungsbehörde), weiterer Aufschub für Hinterbliebene tödlich Verunglückter (§ 21 Abs 4, dort „kann“), Wirtschaftsgebäude (§ 21 Abs 6), Mietrecht und die Anwendung des Mietrechtsgesetzes, die Verrechnung der Wohnung
   als Naturalentlohnung und die Rechtsfolge einer Vereinbarung außerhalb von § 55 im Einzelnen.
 
+* `@nicht-modelliert 20011524/p20/abs1/satz1: Wohnung muss den baulichen und gesundheitlichen Anforderungen genügen, Wertung ohne Rechengröße`
+* `@nicht-modelliert 20011524/p20/abs1/satz3: Vorsorge für sanitäre Anlagen, ohne Rechtsfolge hier`
+* `@nicht-modelliert 20011524/p20/abs1/satz4: getrennte Unterbringung nach Geschlechtern, Verhaltenspflicht ohne Rechengröße`
+* `@nicht-modelliert 20011524/p20/abs2: Einrichtung, Beleuchtung und Beheizung; Pflichten ohne Rechengröße`
+* `@nicht-modelliert 20011524/p20/abs3: getrennte Schlafräume für Verheiratete und Kinder, Pflicht ohne Rechengröße`
+* `@nicht-modelliert 20011524/p20/abs4: Eingreifen der Land- und Forstwirtschaftsinspektion, Behördenhandeln`
+* `@nicht-modelliert 20011524/p21/abs4: Nachsicht für Hinterbliebene tödlich Verunglückter, Ermessen`
+* `@nicht-modelliert 20011524/p21/abs6: Benützung nach Beendigung, Entgelt und Rechtsverhältnis; ohne Rechengröße im Modell`
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -75,7 +84,8 @@ inductive Eignung where
   | nichtAusgeschlossen
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 1 Satz 2 LAG: In Kellerräumen oder Ställen dürfen keine Wohnungen errichtet werden. -/
+/-- § 20 Abs 1 Satz 2 LAG: In Kellerräumen oder Ställen dürfen keine Wohnungen errichtet werden.
+    @key 20011524/p20/abs1/satz2 -/
 def eignung (o : Ort) : Eignung := match o with
   | .keller | .stall => .ausgeschlossen
   | .wohngebaeude => .nichtAusgeschlossen
@@ -94,7 +104,10 @@ inductive Raeumung where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1 und 2 LAG: Räumungsfrist in Monaten. Bei Tod nur für Familienangehörige im gemeinsamen Haushalt (drei Monate), sonst nichts geregelt. -/
+/-- § 21 Abs 1 und 2 LAG: Räumungsfrist in Monaten. Bei Tod nur für Familienangehörige im gemeinsamen Haushalt (drei Monate), sonst nichts geregelt.
+    @key 20011524/p21/abs1
+    @key 20011524/p21/abs2/satz1
+    @key 20011524/p21/abs2/satz2 -/
 def raeumungsfrist (tod : Bool) (eigenerHaushalt hinterbliebeneImGemeinsamenHaushalt : Bool) : Raeumung :=
   if tod then (if hinterbliebeneImGemeinsamenHaushalt then .binnenMonaten 3 else .nichtGeregelt)
   else if eigenerHaushalt then .binnenMonaten 3 else .binnenMonaten 1
@@ -131,7 +144,8 @@ theorem eigener_haushalt_nie_kuerzer :
   omega
 
 /-- § 21 Abs 3 LAG: Kann das Exekutionsgericht einen Aufschub der zwangsweisen Räumung von `monate` Monaten bewilligen? Nur bei Gefahr der Obdachlosigkeit, höchstens drei Monate. Bei Gefahr der
-    Obdachlosigkeit „hat“ das Gericht nach dem Wortlaut „zu bewilligen“ (zwingend, die Dauer bis zur Obergrenze ist nicht modelliert); das Ergebnis sagt nur, ob die Grenze eingehalten ist. -/
+    Obdachlosigkeit „hat“ das Gericht nach dem Wortlaut „zu bewilligen“ (zwingend, die Dauer bis zur Obergrenze ist nicht modelliert); das Ergebnis sagt nur, ob die Grenze eingehalten ist.
+    @key 20011524/p21/abs3 -/
 def aufschubInnerhalbDerGrenze (gefahrObdachlosigkeit : Bool) (monate : Nat) : Bool := gefahrObdachlosigkeit && decide (monate ≤ 3)
 
 /-- Befund (§ 21 Abs 3, beidseitig): drei Monate bei Gefahr innerhalb der Grenze, vier nicht, ohne Gefahr kein Aufschub nach dieser Bestimmung. -/
@@ -139,7 +153,8 @@ theorem aufschub_grenzen :
     aufschubInnerhalbDerGrenze true 3 = true ∧ aufschubInnerhalbDerGrenze true 4 = false ∧ aufschubInnerhalbDerGrenze false 1 = false := by decide
 
 /-- § 21 Abs 5 LAG: Darf zwangsweise geräumt werden? Kranke und Arbeitnehmerinnen in der Schutzfrist erst, wenn laut ärztlichem Zeugnis das Verlassen ohne Gefährdung möglich ist. Für alle anderen sagt
-    Abs 5 nichts; das Ergebnis `true` heißt nur: nicht durch Abs 5 gesperrt. -/
+    Abs 5 nichts; das Ergebnis `true` heißt nur: nicht durch Abs 5 gesperrt.
+    @key 20011524/p21/abs5 -/
 def nichtDurchAbs5Gesperrt (krankOderSchutzfrist zeugnisOhneGefaehrdung : Bool) : Bool := !krankOderSchutzfrist || zeugnisOhneGefaehrdung
 
 /-- Befund (§ 21 Abs 5, alle Fälle): Kranke ohne Zeugnis gesperrt, mit Zeugnis nicht gesperrt; Gesunde nicht gesperrt. -/
@@ -158,7 +173,8 @@ inductive Vereinbarung where
   | nachParagraph55NichtMoeglich
   deriving DecidableEq, Repr
 
-/-- § 55 LAG: Vereinbarungen über Dienstwohnung oder Unterkunft während des Kündigungs- und Entlassungsschutzes (`imSchutzzeitraum`, Annahme 3) nur vor Gericht nach Rechtsbelehrung. -/
+/-- § 55 LAG: Vereinbarungen über Dienstwohnung oder Unterkunft während des Kündigungs- und Entlassungsschutzes (`imSchutzzeitraum`, Annahme 3) nur vor Gericht nach Rechtsbelehrung.
+    @key 20011524/p55/t1 -/
 def vereinbarung (imSchutzzeitraum vorGericht rechtsbelehrung : Bool) : Vereinbarung :=
   if !imSchutzzeitraum then .nichtVonParagraph55Erfasst
   else if vorGericht && rechtsbelehrung then .nachParagraph55Moeglich else .nachParagraph55NichtMoeglich

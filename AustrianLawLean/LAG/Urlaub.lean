@@ -1,10 +1,12 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UrlG.Anspruch
+import AustrianLawLean.UrlG.Antritt2
+import AustrianLawLean.LAG.Entgeltfortzahlung
 
 /-!
 # Landarbeitsgesetz 2021: Urlaub, Ausmaß, Verbrauch, Verjährung und Kostvergütung (§§ 98 bis 103 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 98 (`NOR40232717`), § 99 (`NOR40232718`),
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 98 (`NOR40232717`), § 99 (`NOR40232718`),
 § 100 (`NOR40232719`), § 101 (`NOR40232720`), § 102 (`NOR40232721`), § 103 (`NOR40232722`). Alle sechs lauten in der Fassung vom
 1. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz, es gibt keine
 Landes-Ausführungsgesetze zu modellieren (Begründung im Dateikopf von `LAG.Arbeitszeit`). Die Ersatzleistung bei Beendigung (§ 105) steht in
@@ -114,9 +116,20 @@ Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Sat
 
 ## Nicht modelliert
 
-* Umstellung auf das Kalenderjahr durch Kollektivvertrag oder Betriebsvereinbarung (§ 98 Abs 4), zusätzlicher Urlaub für begünstigte Behinderte (§ 98 Abs 5 Satz 1) und die Aufrechterhaltung von Ansprüchen, die „nach den Ausführungsgesetzen zum Landarbeitsgesetz 1984 […] bis zum Ablauf des 31. Dezember 2019 gegolten haben“ (Satz 2: `ausmass` ist nur das gesetzliche Ausmaß, ein höherer Anspruch nach altem Landesrecht kann daneben bestehen), der
-  Antritt nach Vereinbarung und Rücksichtnahme (§ 100 Abs 1), der Selbstantritt mit Betriebsrat (§ 100 Abs 6, im Modul `UrlG.Anspruch` für § 4 Abs 4 UrlG), das
-  Verbot der Urlaubsvereinbarung bei bekannter Verhinderung (§ 100 Abs 4), Teilzeit, der Mindesturlaub nach der Richtlinie 2003/88/EG, Aufzeichnungen (§ 104).
+* `@nicht-modelliert 20011524/p98/abs4/satz1: Kollektivvertrag oder Betriebsvereinbarung kann ein anderes Urlaubsjahr vereinbaren (Inhalt der Vereinbarung); Rechenregeln Z 1 und 3 stehen oben`
+* `@nicht-modelliert 20011524/p98/abs4/satz2: Ermächtigung, was die Vereinbarung vorsehen kann (Z 1 bis 3); ohne eigene Rechengröße`
+* `@nicht-modelliert 20011524/p98/abs4/z3/satz1: Ansprüche der seit mindestens einem Jahr Beschäftigten für den Umstellungszeitraum gesondert berechnet (Inhalt der Vereinbarung); Rechnung in Satz 2 bis 4 oben`
+* `@nicht-modelliert 20011524/p98/abs4/z2: höheres Ausmaß erst im überwiegenden Kalenderjahr, wenn vereinbart, ohne Rechengröße`
+* `@nicht-modelliert 20011524/p98/abs5: zusätzlicher Urlaub für begünstigte Behinderte durch Kollektivvertrag und Fortgelten alter Ansprüche aus den Ausführungsgesetzen (Inhalte, nicht modelliert; ein höherer Anspruch kann daneben bestehen)`
+* `@nicht-modelliert 20011524/p99/abs4: zusammenfallende Zeiten zählen einmal; die Eingaben führen keine Überlappung`
+* `@nicht-modelliert 20011524/p100/abs1: Antritt nach Vereinbarung unter Rücksichtnahme, Wertung ohne Rechengröße`
+* `@nicht-modelliert 20011524/p101/abs3/satz1: Mitteilung der Erkrankung; Folge der Versäumnis in Satz 6 (Eingabe `meldeUndNachweisErfuellt`)`
+* `@nicht-modelliert 20011524/p101/abs3/satz2: Rechtzeitigkeit der nachgeholten Mitteilung, Eingabe`
+* `@nicht-modelliert 20011524/p101/abs3/satz3: Vorlage des Zeugnisses, Eingabe`
+* `@nicht-modelliert 20011524/p101/abs3/satz4: behördliche Bestätigung bei Erkrankung im Ausland, Eingabe`
+* `@nicht-modelliert 20011524/p101/abs3/satz5: Ausnahme bei Behandlung in einer Krankenanstalt, Eingabe`
+* `@nicht-modelliert 20011524/p102/abs6: Kollektivvertrag kann Begriff und Berechnung abweichend regeln (Inhalt)`
+* Teilzeit und der Mindesturlaub nach der Richtlinie 2003/88/EG. Aufzeichnungen (§ 104) in `LAG.Schutz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -128,7 +141,9 @@ namespace AustrianLawLean.LAG.Urlaub
 open AustrianLawLean.Grundlagen
 
 /-- § 98 Abs 1 LAG: Urlaubsausmaß in Werktagen bei `monate` Dienstmonaten: 30 Werktage bei weniger als 25 Jahren (300 Monaten), nach
-    Vollendung des 25. Jahres 36. -/
+    Vollendung des 25. Jahres 36.
+    @key 20011524/p98/abs1/satz1
+    @key 20011524/p98/abs1/satz2 -/
 def ausmass (monate : Nat) : Nat := if 300 ≤ monate then 36 else 30
 
 /-- Befund (§ 98 Abs 1, beidseitig): 299 Monate (24 Jahre und 11 Monate) 30 Werktage, 300 Monate 36 Werktage. -/
@@ -150,7 +165,9 @@ theorem ausmass_wie_urlg (m : Nat) : ausmass m = UrlG.Anspruch.ausmass m := by
 
 /-- § 99 Abs 1 LAG: Dienstzeiten bei derselben Arbeitgeberin bzw. demselben Arbeitgeber werden für das Urlaubsausmaß zusammengerechnet, wenn
     die Unterbrechung höchstens drei Monate dauerte und nicht von der Arbeitnehmerin bzw. dem Arbeitnehmer verursacht wurde (Kündigung,
-    Austritt ohne wichtigen Grund, verschuldete Entlassung). -/
+    Austritt ohne wichtigen Grund, verschuldete Entlassung).
+    @key 20011524/p99/abs1/satz1
+    @key 20011524/p99/abs1/satz2 -/
 def zusammenrechnung (unterbrechungMonate : Nat) (vomArbeitnehmerVerursacht : Bool) : Bool :=
   decide (unterbrechungMonate ≤ 3) && !vomArbeitnehmerVerursacht
 
@@ -160,7 +177,16 @@ theorem zusammenrechnung_grenze :
     zusammenrechnung 3 false = true ∧ zusammenrechnung 4 false = false ∧ zusammenrechnung 3 true = false := by decide
 
 /-- Dienstzeit für das Ausmaß in Monaten: Dienstzeit bei der Arbeitgeberin bzw. dem Arbeitgeber (schon zusammengerechnet) plus angerechnete
-    Zeiten nach § 99 Abs 2 und 3 (Lesart von `UrlG.Anspruch.Anrechnung.monate`, wortgleiche Regel). -/
+    Zeiten nach § 99 Abs 2 und 3 (Lesart von `UrlG.Anspruch.Anrechnung.monate`, wortgleiche Regel).
+    @key 20011524/p99/abs2/satz1
+    @key 20011524/p99/abs2/z1
+    @key 20011524/p99/abs2/z2
+    @key 20011524/p99/abs2/z3
+    @key 20011524/p99/abs2/z4
+    @key 20011524/p99/abs2/z5
+    @key 20011524/p99/abs2/z6
+    @key 20011524/p99/abs3/satz1
+    @key 20011524/p99/abs3/satz2 -/
 def dienstzeitMonate (beimArbeitgeber : Nat) (a : UrlG.Anspruch.Anrechnung) : Nat := beimArbeitgeber + a.monate
 
 /-- Befund (§ 99 Abs 3, Lesart): Ohne Hochschulstudium und Haftzeit werden höchstens 84 Monate (sieben Jahre) angerechnet; Anwendung des Satzes
@@ -177,7 +203,10 @@ theorem vordienstzeiten_vorziehen_die_schwelle :
   decide
 
 /-- § 98 Abs 2 LAG: Anspruch im ersten Arbeitsjahr als Bruch (Zähler, Nenner) in Werktagen: in den ersten sechs Monaten im Verhältnis der
-    zurückgelegten Dienstzeit (`tage` von `jahrestage`), nach sechs Monaten in voller Höhe (`sechsMonateErreicht`). -/
+    zurückgelegten Dienstzeit (`tage` von `jahrestage`), nach sechs Monaten in voller Höhe (`sechsMonateErreicht`).
+    @key 20011524/p98/abs2/satz1
+    @key 20011524/p98/abs2/satz2
+    @key 20011524/p98/abs2/satz3 -/
 def anspruchErstesJahr (ausmassWerktage tage jahrestage : Nat) (sechsMonateErreicht : Bool) : Nat × Nat :=
   if sechsMonateErreicht then (ausmassWerktage * jahrestage, jahrestage) else (ausmassWerktage * tage, jahrestage)
 
@@ -185,7 +214,8 @@ def anspruchErstesJahr (ausmassWerktage tage jahrestage : Nat) (sechsMonateErrei
     (30 · 365/365). -/
 example : anspruchErstesJahr 30 91 365 false = (30 * 91, 365) ∧ anspruchErstesJahr 30 200 365 true = (30 * 365, 365) := by decide
 
-/-- § 100 Abs 5 LAG: Der Urlaub kann in zwei Teilen verbraucht werden, ein Teil mindestens sechs Werktage; `teile` sind die Teile in Werktagen. -/
+/-- § 100 Abs 5 LAG: Der Urlaub kann in zwei Teilen verbraucht werden, ein Teil mindestens sechs Werktage; `teile` sind die Teile in Werktagen.
+    @key 20011524/p100/abs5 -/
 def teilungZulaessig (teile : List Nat) : Bool :=
   decide (teile.length ≤ 2) && (decide (teile.length < 2) || teile.any (fun t => decide (6 ≤ t)))
 
@@ -199,7 +229,9 @@ theorem teilung_wie_urlg (teile : List Nat) : teilungZulaessig teile = UrlG.Ansp
 
 /-- § 100 Abs 2 LAG: Kann die Arbeitnehmerin bzw. der Arbeitnehmer einen Urlaubstag einseitig bestimmen? Nur einmal pro Urlaubsjahr
     (`schonGenutzt`), schriftlich, und die Bekanntgabe am `bekanntgabe` muss mindestens drei Monate vor dem Urlaubstag `tag` liegen (Lesart,
-    Annahme 2: `plusMonate bekanntgabe 3 ≤ tag`). -/
+    Annahme 2: `plusMonate bekanntgabe 3 ≤ tag`).
+    @key 20011524/p100/abs2/satz1
+    @key 20011524/p100/abs2/satz2 -/
 def einseitigerTagMoeglich (schonGenutzt schriftlich : Bool) (bekanntgabe tag : Datum) : Bool :=
   !schonGenutzt && schriftlich && Datum.le (bekanntgabe.plusMonate 3) tag
 
@@ -213,7 +245,10 @@ theorem einseitiger_tag_grenzen :
 
 /-- § 100 Abs 3 LAG: Entgelt in Cent für einen bekannt gegebenen Urlaubstag, den die Arbeitnehmerin bzw. der Arbeitnehmer auf Ersuchen der
     Arbeitgeberin bzw. des Arbeitgebers nicht antritt: Urlaubsentgelt plus das für die geleistete Arbeit gebührende Entgelt („insgesamt daher das
-    doppelte Entgelt“). Der Anspruch auf den Urlaubstag selbst bleibt. -/
+    doppelte Entgelt“). Der Anspruch auf den Urlaubstag selbst bleibt.
+    @key 20011524/p100/abs3/satz1
+    @key 20011524/p100/abs3/satz2
+    @key 20011524/p100/abs3/satz3 -/
 def entgeltBeiVerzichtCent (urlaubsentgeltCent arbeitsentgeltCent : Nat) : Nat := urlaubsentgeltCent + arbeitsentgeltCent
 
 /-- Befund (§ 100 Abs 3): Bei gleichem Tagesentgelt (9 600 Cent) ergibt der Verzicht das Doppelte. -/
@@ -223,7 +258,9 @@ theorem verzicht_doppelt : entgeltBeiVerzichtCent 9600 9600 = 19200 ∧ entgeltB
     UrlG, darum rechnet `UrlG.Verjaehrung`: zwei Jahre, verlängert um eine Karenz nach den §§ 35 bis 39 (in Tagen und Monaten), ein freier letzter Tag rückt.
     Eine Klage vor dem 1. 7. 2021 ist `offen` (das LAG 2021 galt noch nicht). Endete das Urlaubsjahr vor diesem Tag, zählt eine Karenz nur, soweit es
     ohne sie und mit der ganzen Karenz gleich ausgeht (Annahme 4). `arbeitgeberHinweisErfolgt`: Der Betrieb hat zum Verbrauch aufgefordert und auf die Verjährung
-    hingewiesen; ohne Hinweis ist es nach dem Ende der Frist `offen`, weil dazu beim LAG nichts entschieden ist (Kopf). -/
+    hingewiesen; ohne Hinweis ist es nach dem Ende der Frist `offen`, weil dazu beim LAG nichts entschieden ist (Kopf).
+    @key 20011524/p100/abs7/satz1
+    @key 20011524/p100/abs7/satz2 -/
 def verjaehrt (k : Fristende.Fristkalender) (ende klage : Datum) (karenz : Option UrlG.Verjaehrung.Karenz)
     (hemmungBehauptet arbeitgeberHinweisErfolgt : Bool) : Wertung.Wertung :=
   if Datum.lt klage ⟨2021, 7, 1⟩ then .offen
@@ -376,7 +413,10 @@ theorem ablauf_tag_731 :
 
 /-- § 101 Abs 1 LAG: Von `urlaubWerktage` Urlaub gelten nach einer Erkrankung während des Urlaubs so viele als verbraucht; die Krankheitswerktage
     werden nicht angerechnet, wenn die Erkrankung länger als drei Kalendertage dauerte und die Voraussetzungen der Absätze 1 bis 3 vorliegen. Der Wortlaut
-    ist gleich § 5 UrlG; verwendet wird `UrlG.Anspruch.urlaubstageAngerechnet`. -/
+    ist gleich § 5 UrlG; verwendet wird `UrlG.Anspruch.urlaubstageAngerechnet`.
+    @key 20011524/p101/abs1
+    @key 20011524/p101/abs2
+    @key 20011524/p101/abs3/satz6 -/
 def urlaubstageAngerechnet (urlaubWerktage krankheitWerktage krankheitsKalendertage : Nat)
     (vorsatzOderGrobeFahrlaessigkeit erwerbstaetigkeit meldeUndNachweisErfuellt : Bool) : Nat :=
   UrlG.Anspruch.urlaubstageAngerechnet urlaubWerktage krankheitWerktage krankheitsKalendertage
@@ -389,7 +429,8 @@ theorem krankheit_grenze :
     urlaubstageAngerechnet 12 4 4 false false false = 12 := by decide
 
 /-- § 102 Abs 5 LAG: Vergütung in Cent für nicht in Anspruch genommene Kost: für jeden Urlaubstag einschließlich der Sonn- und Feiertage im Urlaub
-    (`kalendertage`) das Eineinhalbfache des Bewertungssatzes der Sozialversicherung je Tag (`bewertungssatzCent`, Parameter), abgerundet. -/
+    (`kalendertage`) das Eineinhalbfache des Bewertungssatzes der Sozialversicherung je Tag (`bewertungssatzCent`, Parameter), abgerundet.
+    @key 20011524/p102/abs5 -/
 def kostVerguetungCent (bewertungssatzCent kalendertage : Nat) : Nat := bewertungssatzCent * kalendertage * 3 / 2
 
 /-- Befund (§ 102 Abs 5, Rechenbeispiel mit exaktem Ergebnis): Bei einem angenommenen Bewertungssatz von 400 Cent und 14 Kalendertagen im Urlaub
@@ -409,12 +450,74 @@ inductive Wirkung where
   | nichtVonParagraph103Erfasst
   deriving DecidableEq, Repr
 
-/-- § 103 LAG: Ablöseverbot. -/
+/-- § 103 LAG: Ablöseverbot.
+    @key 20011524/p103/t1 -/
 def abloeseWirkung (sieht_leistung_fuer_nichtverbrauch_vor : Bool) : Wirkung :=
   if sieht_leistung_fuer_nichtverbrauch_vor then .rechtsunwirksam else .nichtVonParagraph103Erfasst
 
 /-- Befund (§ 103, beide Ausgänge): Eine Ablöse ist unwirksam, eine Vereinbarung ohne Ablöse nicht von § 103 erfasst (und nicht „wirksam“). -/
 theorem abloese_unwirksam :
     abloeseWirkung true = Wirkung.rechtsunwirksam ∧ abloeseWirkung false = Wirkung.nichtVonParagraph103Erfasst := by decide
+
+/-! ## Ergänzungen: Urlaubsjahr, Antritt, Entgelt (§§ 98 Abs 3 und 4, 100 Abs 4 und 6, 102) -/
+
+/-- § 98 Abs 3: Zeiten in unmittelbar vorangegangenen Arbeits- oder Lehrverhältnissen zur selben Arbeitgeberin bzw. zum selben Arbeitgeber zählen für Wartezeit, Ausmaß und Urlaubsjahr.
+    @key 20011524/p98/abs3 -/
+def dienstzeitGleicherArbeitgeber (aktuellMonate vorherMonate : Nat) (unmittelbarVorangegangen : Bool) : Nat :=
+  if unmittelbarVorangegangen then aktuellMonate + vorherMonate else aktuellMonate
+
+/-- § 98 Abs 4 Z 1: Anteil (Zähler, Nenner 12) bei Umstellung auf ein anderes Urlaubsjahr für im laufenden Jahr Eingetretene, **wenn die Vereinbarung das vorsieht**: ein Zwölftel je begonnenem Monat, nach erfüllter Wartezeit der volle Urlaub.
+    @key 20011524/p98/abs4/z1 -/
+def umstellungEintritt (ausmassWerktage begonneneMonate : Nat) (wartezeitErfuellt : Bool) : Nat × Nat :=
+  if wartezeitErfuellt then (ausmassWerktage * 12, 12) else (ausmassWerktage * begonneneMonate, 12)
+
+/-- § 98 Abs 4 Z 3: Mindestanspruch im Umstellungszeitraum (Zähler, Nenner 12): voller Urlaub plus Anteil für die Monate vom Beginn des Arbeitsjahres bis zum neuen Urlaubsjahr, minus schon verbrauchter Urlaub des Arbeitsjahres vor der Umstellung.
+    @key 20011524/p98/abs4/z3/satz2
+    @key 20011524/p98/abs4/z3/satz3
+    @key 20011524/p98/abs4/z3/satz4 -/
+def umstellungMindest (ausmassWerktage monateBisNeu verbraucht : Nat) : Nat × Nat :=
+  (ausmassWerktage * 12 + ausmassWerktage * monateBisNeu - verbraucht * 12, 12)
+
+/-- § 100 Abs 4: Darf der Urlaubsantritt in die Verhinderung gelegt werden, und zählt der Zeitraum dann? War die Verhinderung (Krankheit, Unfall oder sonst mit Entgeltfortzahlung) bei der Vereinbarung bekannt, zählt er nicht als Urlaub; sonst sagt der Absatz nichts (§ 101).
+    @key 20011524/p100/abs4/satz1
+    @key 20011524/p100/abs4/satz2 -/
+def zaehltAlsUrlaub (verhindertMitEntgeltanspruch beiVereinbarungBekannt : Bool) : Wertung.Wertung :=
+  if verhindertMitEntgeltanspruch && beiVereinbarungBekannt then .nein else .offen
+
+/-- § 100 Abs 6: Antritt ohne Einigung mit Betriebsrat (mindestens zwölf Werktage, drei Monate vorher, keine Klage der Arbeitgeberseite sechs bis acht Wochen vor Antritt): wortgleich mit § 4 Abs 4 UrlG.
+    @key 20011524/p100/abs6/satz1
+    @key 20011524/p100/abs6/satz2 -/
+def antrittOhneEinigung (betriebsrat : Bool) (teilWerktage : Nat) (bekannt antritt : Datum) (keineEinigung : Bool)
+    (klage : Option Datum) : Option Wertung.Wertung :=
+  UrlG.Antritt2.antrittOhneEinigung betriebsrat teilWerktage bekannt antritt keineEinigung klage
+
+/-- § 102 Abs 2 und 3: Urlaubsentgelt: nach Wochen, Monaten oder längeren Zeiträumen bemessenes Entgelt wird nicht gemindert (`zeitraumCent` ist das ungeminderte), sonst das Entgelt ohne Urlaubsantritt (`regelmaessigCent`).
+    @key 20011524/p102/abs1
+    @key 20011524/p102/abs2
+    @key 20011524/p102/abs3/satz1
+    @key 20011524/p102/abs3/satz2 -/
+def urlaubsentgeltCent (nachZeitraumBemessen : Bool) (zeitraumCent regelmaessigCent : Nat) : Nat :=
+  if nachZeitraumBemessen then zeitraumCent else regelmaessigCent
+
+/-- § 102 Abs 4: Bei Akkord- und Leistungslöhnen der Durchschnitt der letzten 13 voll gearbeiteten Wochen (wie § 24 Abs 5; bei anderer Wochenzahl `none`).
+    @key 20011524/p102/abs4 -/
+def urlaubsLeistungsentgelt (wochenentgelte : List Nat) : Option Nat := LAG.Entgeltfortzahlung.leistungsentgeltDurchschnitt wochenentgelte
+
+/-- § 102 Abs 7: Das Urlaubsentgelt ist bei Antritt für die ganze Dauer im Voraus zu zahlen: rechtzeitig, wenn spätestens am Antrittstag.
+    @key 20011524/p102/abs7 -/
+def urlaubsentgeltRechtzeitig (antritt gezahlt : Datum) : Bool := Datum.le gezahlt antritt
+
+/-- Befund (§§ 98 Abs 3 und 4, 100 Abs 4 und 6, 102): Grenzen der neuen Funktionen. -/
+theorem lag_urlaub_ergaenzungen :
+    dienstzeitGleicherArbeitgeber 12 6 true = 18 ∧ dienstzeitGleicherArbeitgeber 12 6 false = 12 ∧
+    umstellungEintritt 30 3 false = (90, 12) ∧ umstellungEintritt 30 3 true = (360, 12) ∧
+    umstellungMindest 30 6 0 = (540, 12) ∧ umstellungMindest 30 6 10 = (420, 12) ∧
+    zaehltAlsUrlaub true true = .nein ∧ zaehltAlsUrlaub true false = .offen ∧ zaehltAlsUrlaub false true = .offen ∧
+    antrittOhneEinigung true 12 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ true none = some .ja ∧
+    antrittOhneEinigung true 11 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ true none = some .nein ∧
+    antrittOhneEinigung false 12 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ true none = some .nein ∧
+    urlaubsentgeltCent true 200 100 = 200 ∧ urlaubsentgeltCent false 200 100 = 100 ∧
+    urlaubsLeistungsentgelt (List.replicate 13 50000) = some 50000 ∧ urlaubsLeistungsentgelt (List.replicate 12 50000) = none ∧
+    urlaubsentgeltRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ = true ∧ urlaubsentgeltRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 2⟩ = false := by decide +kernel
 
 end AustrianLawLean.LAG.Urlaub

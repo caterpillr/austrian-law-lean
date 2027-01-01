@@ -5,13 +5,13 @@ import AustrianLawLean.Grundlagen.Lesarten
 /-!
 # Landarbeitsgesetz 2021: Abfertigung alt (§ 111) und Verfügung über die Abfertigung neu (§ 95 in zwei Fassungen)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0.
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0.
 * § 111 (`NOR40232730`): in der Fassung vom 1. Jänner 2027 gleich.
 * § 96 (`NOR40232715`, Übertritt): in der Fassung vom 1. Jänner 2027 gleich.
 * **§ 95 (zwei Fassungen):** bis 31. Dezember 2027 `NOR40232714`, ab 1. Jänner 2028 `NOR40280860` (BGBl. I Nr. 88/2026, Inkrafttreten nach § 430 Abs 23 LAG, ohne eigene Übergangsbestimmung). Die Fassung ab 2028 ergänzt Abs 1 Z 4 lit a um die
   Einmalprämie in eine Lebensversicherung, **verlangt für die Pensionszusatzversicherung zusätzlich, dass sie „im Verfügungszeitpunkt bereits“ abgeschlossen ist** (Voraussetzung, nicht modelliert), und fügt Abs 5 an
   (kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse). Das Modell führt beide Fassungen (`Fassung`); welcher Zeitpunkt (Beendigung oder Verfügung) für die Fassung maßgeblich ist, sagt § 430 Abs 23 nicht, `fassungAm` nimmt den `stichtag` als gegeben. **Issue #179, teilweise:** Auch die gleichzeitige Novelle des BMSVG (§ 73 Abs 43 BMSVG, BGBl. I Nr. 88/2026) enthält für § 17 BMSVG keine Übergangsbestimmung, und die Materialien (ErläutRV 592 BlgNR XXVIII. GP) sagen zur Frage nichts; entschieden ist sie nicht (siehe „Befunde“, Fassungen von § 95). Das Parallelmodell `PKG.Standardprodukt` führt dieselbe Frage zu § 17 Abs 4 BMSVG als Wertung (`PKG.Standardprodukt.anspruchUebertragungW`, offen, wo die Anknüpfungen verschieden ausgehen).
-* § 111a (Abfertigung bei Teilpension, seit 1. Jänner 2026) ist nicht modelliert (siehe „Nicht modelliert“).
+* § 111a (Abfertigung bei Teilpension, seit 1. Jänner 2026) ist in `LAG.Schutz` modelliert.
 
 Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`). § 111 Abs 1 verweist allerdings für den Anwendungsbereich auf die „Ausführungsbestimmung zu § 31 des Landarbeitsgesetzes 1984“, also auf das
 frühere Landesrecht (Annahme 1). **Issue #174 gelöst:** „anwendbar war“ heißt nicht „Beginn bis 31. 12. 2019“, sondern Beginn vor dem Stichtag des jeweiligen Landesausführungsgesetzes (für NÖ: vor dem 1. 1. 2003); wer danach, aber vor 2020 begann, hatte schon die Mitarbeitervorsorge, und § 111 greift nicht. Das Landesrecht selbst ist nicht modelliert; der Stichtag ist Parameter `landesStichtag` von `system`.
@@ -68,7 +68,7 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
 * **Wer selbst kündigt, verliert den Anspruch, außer ein Fall des Abs 7 liegt vor (`anspruch_ausgaenge`):** Abs 5 schließt drei Beendigungen aus; Abs 7 lässt den Anspruch in fünf Fällen
   „erhalten“ bleiben, aber nur dort, wo die Arbeitnehmerin bzw. der Arbeitnehmer das Arbeitsverhältnis auflösen (Schlusssatz des Abs 7: Selbstkündigung, vorzeitiger Austritt). Bei verschuldeter Entlassung hilft Abs 7 nicht (Lesart).
   Eine weitere Ausnahme steht in § 111a Abs 2 (Auflösung durch die Arbeitnehmerseite, ausgenommen vorzeitiger Austritt ohne wichtigen Grund, um bei einer anderen Arbeitgeberin bzw. einem anderen Arbeitgeber eine
-  Teilpension nach § 4a APG zu beziehen); sie ist nicht modelliert und müsste in `abs7Fall` eingehen.
+  Teilpension nach § 4a APG zu beziehen); sie steht in `LAG.Schutz.anspruchTeilpensionsWechsel`; `anspruch` rechnet sie nicht mit (sie müsste in `abs7Fall` eingehen).
   Z 5 entfällt nach Abs 8, wenn der gemeinsame Haushalt mit dem Kind aufgehoben wurde.
 * **Tod (`anspruch_ausgaenge`):** Nach Abs 10 gebührt die Abfertigung nur den gesetzlichen Erben, zu deren Erhaltung die Arbeitnehmerin bzw. der Arbeitnehmer verpflichtet war, und zwar „nach Maßgabe der
   Abs. 3 und 4“ (ohne Halbierung, anders als bei § 23 Abs 6 AngG).
@@ -107,9 +107,14 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
 ## Nicht modelliert
 
 * § 903 Satz 3 ABGB (fällt das Fristende auf einen Sonntag oder anerkannten Feiertag, gilt der nächste Werktag; Issue #177): `verfuegungsfristEnde` rechnet ohne diese Verschiebung und nennt dann ein um Tage zu frühes Ende; Kalender und Feiertage sind nicht modelliert.
-* § 111a (Abfertigung bei Teilpension), Teilzeit und geringfügige Beschäftigung (Abs 9), das Jahresentgelt im Einzelnen (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
+* Teilzeit und geringfügige Beschäftigung (Abs 9), die Bewertung der Naturalbezüge (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
   Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
   Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
+
+* `@nicht-modelliert 20011524/p111/abs9: Bemessung bei Teilzeit und geringfügiger Beschäftigung (Durchschnitt, Zeiten nach § 44 ff, Arbeitszeit vor der Herabsetzung); das Jahresentgelt ist Eingabe`
+
+* `@nicht-modelliert 20011524/p95/abs4: Fälligkeit nach Verständigung der BV-Kasse, ohne Rechengröße im Modell`
+* `@nicht-modelliert 20011524/p96: Übertritts-Vereinbarung und Übertragung der Altanwartschaft; `system` nimmt den Übertritt nur als Eingabe`
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,7 +136,12 @@ inductive System where
   | mitarbeitervorsorge
   deriving DecidableEq, Repr
 
-/-- § 111 Abs 1, 2 und § 96 mit § 285 Abs 17 Z 2 und 3 LAG 1984: Abfertigung alt gilt für Arbeitsverhältnisse mit (vertraglich vereinbartem) Beginn vor dem `landesStichtag` (erster Tag, ab dem im jeweiligen Land die Abfertigung neu gilt; NÖ: 1. 1. 2003) ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). Der Stichtag ist Parameter; ist er nach 2019, gilt trotzdem nur das, was bis 31. 12. 2019 anwendbar war. -/
+/-- § 111 Abs 1, 2 und § 96 mit § 285 Abs 17 Z 2 und 3 LAG 1984: Abfertigung alt gilt für Arbeitsverhältnisse mit (vertraglich vereinbartem) Beginn vor dem `landesStichtag` (erster Tag, ab dem im jeweiligen Land die Abfertigung neu gilt; NÖ: 1. 1. 2003) ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). Der Stichtag ist Parameter; ist er nach 2019, gilt trotzdem nur das, was bis 31. 12. 2019 anwendbar war.
+    @key 20011524/p111/abs1
+    @key 20011524/p111/abs2/satz1
+    @key 20011524/p111/abs2/z1
+    @key 20011524/p111/abs2/z2
+    @key 20011524/p111/abs2/z3 -/
 def system (beginn : Datum) (landesStichtag : Datum) (uebertritt abs2Fall : Bool) : System :=
   if (Datum.le beginn ⟨2019, 12, 31⟩ && Datum.lt beginn landesStichtag && !uebertritt) || abs2Fall then .abfertigungAlt else .mitarbeitervorsorge
 
@@ -160,7 +170,10 @@ theorem prozent_monoton (a b : Nat) (h : a ≤ b) : prozent a ≤ prozent b := b
   by_cases h1 : a < 3 <;> by_cases h2 : a ≤ 25 <;> by_cases h3 : a ≤ 40 <;> by_cases g1 : b < 3 <;> by_cases g2 : b ≤ 25 <;> by_cases g3 : b ≤ 40 <;>
     simp [h1, h2, h3, g1, g2, g3] <;> omega
 
-/-- § 111 Abs 3 LAG: Mindestabfertigung in Cent: Prozentsatz des Jahresentgelts, aufgerundet (Annahme 3). -/
+/-- § 111 Abs 3 LAG: Mindestabfertigung in Cent: Prozentsatz des Jahresentgelts, aufgerundet (Annahme 3).
+    @key 20011524/p111/abs3/satz1
+    @key 20011524/p111/abs3/satz2
+    @key 20011524/p111/abs3/satz3 -/
 def abfertigungCent (jahresentgeltCent j : Nat) : Nat := (jahresentgeltCent * prozent j + 99) / 100
 
 /-- Befund (§ 111 Abs 3, Rechenbeispiel): Jahresentgelt 30 000 Euro (3 000 000 Cent), 10 volle Arbeitsjahre: 12 + 28 = 40 %, also 12 000 Euro (1 200 000 Cent); 25 Jahre: das volle Jahresentgelt. -/
@@ -198,7 +211,17 @@ inductive Anspruch where
 /-- § 111 Abs 5, 7, 8 und 10 LAG: Gebührt die Abfertigung? Abs 7 sagt, der Anspruch „bleibt erhalten, wenn“ die Arbeitnehmerin bzw. der Arbeitnehmer „das Arbeitsverhältnis auflösen“ (Abs 7, Schlusssatz); damit kann er nur
     bei **Selbstkündigung** und **vorzeitigem Austritt ohne wichtigen Grund** erhalten bleiben (Lesart: eine Entlassung ist keine Auflösung durch die Arbeitnehmerseite). Bei verschuldeter Entlassung
     gebührt nichts, auch wenn die Voraussetzungen eines Abs-7-Falls (z. B. Pension) vorliegen. Eingabe: `abs7Fall` (Voraussetzungen Eingabe), `abs7Z5` und `haushaltAufgehoben` (Abs 8: gemeinsamer Haushalt mit dem Kind
-    aufgehoben, schließt Z 5 aus). Dass die Mindestdauer von drei vollen Arbeitsjahren vorliegt, ist hier vorausgesetzt (`prozent`). -/
+    aufgehoben, schließt Z 5 aus). Dass die Mindestdauer von drei vollen Arbeitsjahren vorliegt, ist hier vorausgesetzt (`prozent`).
+    @key 20011524/p111/abs5
+    @key 20011524/p111/abs7/satz1
+    @key 20011524/p111/abs7/z1
+    @key 20011524/p111/abs7/z2
+    @key 20011524/p111/abs7/z3
+    @key 20011524/p111/abs7/z4
+    @key 20011524/p111/abs7/z5
+    @key 20011524/p111/abs7/s1
+    @key 20011524/p111/abs8
+    @key 20011524/p111/abs10 -/
 def anspruch (b : Beendigung) (abs7Fall abs7Z5 haushaltAufgehoben : Bool) : Anspruch :=
   match b with
   | .tod => .nurUnterhaltsberechtigteErben
@@ -220,7 +243,8 @@ theorem anspruch_ohne_abs7 (b : Beendigung) (h : b ≠ .tod) :
     anspruch b false false false = .gebuehrtNicht ↔ (b = .selbstkuendigung ∨ b = .unberechtigterAustritt ∨ b = .verschuldeteEntlassung) := by
   cases b <;> simp_all [anspruch]
 
-/-- § 111 Abs 6 LAG: Der sofort fällige Teil in Cent: soweit die Abfertigung 30 % des Jahresentgelts nicht übersteigt, mit der Auflösung (hier: höchstens diese 30 %, abgerundet). -/
+/-- § 111 Abs 6 LAG: Der sofort fällige Teil in Cent: soweit die Abfertigung 30 % des Jahresentgelts nicht übersteigt, mit der Auflösung (hier: höchstens diese 30 %, abgerundet).
+    @key 20011524/p111/abs6/satz1 -/
 def sofortFaellig (gesamtCent jahresentgeltCent : Nat) : Nat := min gesamtCent (jahresentgeltCent * 30 / 100)
 
 /-- Der Rest, der in fünf gleichen Teilbeträgen gezahlt werden kann. -/
@@ -243,7 +267,8 @@ theorem faellig_grenzen :
     sofortFaellig 900001 3000000 = 900000 ∧ raten (restCent 900001 3000000) = [0, 0, 0, 0, 1] ∧
     raten (restCent 1200000 3000000) = [60000, 60000, 60000, 60000, 60000] := by decide
 
-/-- § 111 Abs 6 LAG: Erste mögliche Rate: der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Annahme 4). -/
+/-- § 111 Abs 6 LAG: Erste mögliche Rate: der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Annahme 4).
+    @key 20011524/p111/abs6/satz2 -/
 def ersteRate (aufloesung : Datum) : Datum := (⟨aufloesung.jahr, aufloesung.monat, 1⟩ : Datum).plusMonate 3
 
 /-- Befund (§ 111 Abs 6): Auflösung am 15. 11. 2026: erste Rate am 1. 2. 2027; Auflösung am 31. 12. 2026: 1. 3. 2027. -/
@@ -280,7 +305,17 @@ inductive Verfuegung where
   | standardprodukt
   deriving DecidableEq, Repr
 
-/-- § 95 LAG: Ist die Verfügung in der Fassung zulässig? `ausnahme93Abs2` sind die Fälle des § 93 Abs 2, in denen es keine Verfügung nach Abs 1 und 5 gibt (Voraussetzungen Eingabe). -/
+/-- § 95 LAG: Ist die Verfügung in der Fassung zulässig? `ausnahme93Abs2` sind die Fälle des § 93 Abs 2, in denen es keine Verfügung nach Abs 1 und 5 gibt (Voraussetzungen Eingabe).
+    @key 20011524/p95/abs1/satz1
+    @key 20011524/p95/abs1/z1
+    @key 20011524/p95/abs1/z2
+    @key 20011524/p95/abs1/z3
+    @key 20011524/p95/abs1/z4/satz1
+    @key 20011524/p95/abs1/z4/lita
+    @key 20011524/p95/abs1/z4/litb
+    @key 20011524/p95/abs1/z4/s1
+    @key 20011524/p95/abs3/satz1
+    @key 20011524/p95/abs3/satz2 -/
 def verfuegungMoeglich (f : Fassung) (ausnahme93Abs2 : Bool) (v : Verfuegung) : Bool :=
   !ausnahme93Abs2 &&
     match v with
@@ -302,13 +337,15 @@ theorem fassung_2028_mehr (a : Bool) (v : Verfuegung) :
   cases a <;> cases v <;> simp [verfuegungMoeglich]
 
 /-- Spätestes Ende der Verfügungsfrist nach § 95 Abs 2: sechs Monate nach Beendigung; mit arbeitsgerichtlichem Verfahren (`rechtskraft`) auch sechs Monate nach Rechtskraft, wenn das später ist
-    (Annahme 5). -/
+    (Annahme 5).
+    @key 20011524/p95/abs2/satz2 -/
 def verfuegungsfristEnde (beendigung : Datum) (rechtskraft : Option Datum) : Datum :=
   match rechtskraft with
   | none => beendigung.plusMonate 6
   | some rk => if Datum.le (beendigung.plusMonate 6) (rk.plusMonate 6) then rk.plusMonate 6 else beendigung.plusMonate 6
 
-/-- Ist die Verfügungsfrist am `stichtag` abgelaufen, sodass weiter zu veranlagen ist (wenn keine Erklärung abgegeben wurde)? -/
+/-- Ist die Verfügungsfrist am `stichtag` abgelaufen, sodass weiter zu veranlagen ist (wenn keine Erklärung abgegeben wurde)?
+    @key 20011524/p95/abs2/satz1 -/
 def weiterZuVeranlagen (beendigung : Datum) (rechtskraft : Option Datum) (stichtag : Datum) : Bool :=
   Datum.lt (verfuegungsfristEnde beendigung rechtskraft) stichtag
 
@@ -373,5 +410,13 @@ theorem verfuegungMoeglichW_beispiele :
     verfuegungMoeglichLesarten ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false .lebensversicherung = .abhaengig false true ∧
     verfuegungMoeglichW ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false .auszahlung = .ja := by
   decide +kernel
+
+/-- § 111 Abs 4: Das Jahresentgelt umfasst Barlohn und Naturalbezüge (§ 14 Abs 2); abgelöste Naturalbezüge zu den Bewertungssätzen der Sozialversicherung (`naturalCent`, Eingabe).
+    @key 20011524/p111/abs4/satz1
+    @key 20011524/p111/abs4/satz2 -/
+def jahresentgeltCent (barCent naturalCent : Nat) : Nat := barCent + naturalCent
+
+/-- Befund (§ 111 Abs 4): Naturalbezüge zählen zur Bemessungsgrundlage mit. -/
+theorem lag_jahresentgelt : jahresentgeltCent 2400000 600000 = 3000000 ∧ abfertigungCent (jahresentgeltCent 2400000 600000) 10 = 1200000 := by decide
 
 end AustrianLawLean.LAG.Abfertigung

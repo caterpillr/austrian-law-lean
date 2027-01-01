@@ -526,6 +526,7 @@ import AustrianLawLean.Alltagsfristen.KtnJG
 import AustrianLawLean.Alltagsfristen.KtnKHG
 import AustrianLawLean.Alltagsfristen.KtnOG
 import AustrianLawLean.Alltagsfristen.KtnStrG
+import AustrianLawLean.Alltagsfristen.LAG
 import AustrianLawLean.Alltagsfristen.LandesDLG
 import AustrianLawLean.Alltagsfristen.MarkSchG
 import AustrianLawLean.Alltagsfristen.MBFG
@@ -3320,6 +3321,7 @@ import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.KunstRG
 import AustrianLawLean.Fragen.Kurabgabe
 import AustrianLawLean.Fragen.LandarbeitsG
+import AustrianLawLean.Fragen.LandarbeitVertragUndLohn
 import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben
 import AustrianLawLean.Fragen.Landesabgaben1
@@ -5360,11 +5362,16 @@ import AustrianLawLean.KVSG.Hausrat
 import AustrianLawLean.KWKG.Effizienz
 import AustrianLawLean.KWKG.Foerderung
 import AustrianLawLean.LAG.Abfertigung
+import AustrianLawLean.LAG.Arbeitsvertrag
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
+import AustrianLawLean.LAG.Entgelt
 import AustrianLawLean.LAG.Entgeltfortzahlung
+import AustrianLawLean.LAG.Geltung
 import AustrianLawLean.LAG.Kuendigung
 import AustrianLawLean.LAG.Ruhezeit
+import AustrianLawLean.LAG.Schutz
+import AustrianLawLean.LAG.Teilzeit
 import AustrianLawLean.LAG.Ueberstundenentgelt
 import AustrianLawLean.LAG.Urlaub
 import AustrianLawLean.LAG.UrlaubKarenz
