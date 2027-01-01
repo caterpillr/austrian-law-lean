@@ -56,7 +56,8 @@ Für eine Dauer unter drei Jahren nennt der Tarif des § 201 Abs 2 und des § 20
 * § 176 (nur Vertragsbedienstete; bei Beamtinnen und Beamten ist die Geltendmachung im Verwaltungsverfahren einer Klage gleich, Abs 4
   Z 1): Wurde rechtzeitig schriftlich geltend gemacht, gilt die Unterbrechung nur, wenn die Klage binnen drei Monaten kommt (ab der
   endgültigen Ablehnung, sonst zwölf Monate plus drei Monate ab der Geltendmachung). Eine rechtzeitige Klage wird als gehörig
-  fortgesetzt gelesen (§ 1497 ABGB). Läuft die Klagefrist noch, ist nicht verjährt. Hemmung nach §§ 1494, 1496 ABGB ist Eingabe.
+  fortgesetzt gelesen (§ 1497 ABGB). Läuft die Klagefrist noch, ist nicht verjährt.
+  Eine Klage innerhalb der drei Jahre unterbricht für sich, auch nach Ablauf der drei Monate. Hemmung nach §§ 1494, 1496 ABGB ist Eingabe.
 
 * § 202 Abs 3 Z 3 und 4: Das Alter des Kindes (unter zwei Jahren) wird bei der Annahme oder Übernahme geprüft, nicht erst bei der
   Kündigung; der Satzbau lässt beides zu.
@@ -736,36 +737,49 @@ def sbgMbg_verjaehrt (anker : Datum) (geltendAm ablehnungAm klageAm : Option Dat
       | .ja => .nein
       | .nein => if gehemmt = .nein then .ja else .offen
       | .offen => .offen
-    match geltendAm with
-    | none => ohneUnterbrechung
-    | some g =>
-      if Datum.lt g anker || Datum.lt stichtag g then .offen
-      else match (Ende.aus (Datum.toTag ende) spaet).rechtzeitig (Datum.toTag g) with
-        | .nein => ohneUnterbrechung
-        | .offen => .offen
-        | .ja =>
-          -- Klagefrist: drei Monate nach der Ablehnung, wenn sie binnen zwölf Monaten kommt, sonst fünfzehn Monate nach der Geltendmachung.
-          let rechnerisch := match ablehnungAm with
-            | some a => if Datum.le a (g.plusMonate 12) then a.plusMonate 3 else g.plusMonate 15
-            | none => g.plusMonate 15
-          let klageEnde := Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag rechnerisch)
-          match klageAm with
-          | some k => match klageEnde.rechtzeitig (Datum.toTag k) with
-            | .ja => .nein
-            | .nein => ohneUnterbrechung
-            | .offen => .offen
-          | none => match klageEnde.rechtzeitig (Datum.toTag stichtag) with
-            | .ja => .nein
-            | .nein => ohneUnterbrechung
-            | .offen => .offen
+    let mitGeltendmachung : Wertung := match geltendAm with
+      | none => ohneUnterbrechung
+      | some g =>
+        if Datum.lt g anker || Datum.lt stichtag g then .offen
+        else match (Ende.aus (Datum.toTag ende) spaet).rechtzeitig (Datum.toTag g) with
+          | .nein => ohneUnterbrechung
+          | .offen => .offen
+          | .ja =>
+            -- Klagefrist: drei Monate nach der Ablehnung, wenn sie binnen zwölf Monaten kommt, sonst fünfzehn Monate nach der Geltendmachung.
+            let rechnerisch := match ablehnungAm with
+              | some a => if Datum.le a (g.plusMonate 12) then a.plusMonate 3 else g.plusMonate 15
+              | none => g.plusMonate 15
+            let klageEnde := Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag rechnerisch)
+            match klageAm with
+            | some k => match klageEnde.rechtzeitig (Datum.toTag k) with
+              | .ja => .nein
+              | .nein => ohneUnterbrechung
+              | .offen => .offen
+            | none => match klageEnde.rechtzeitig (Datum.toTag stichtag) with
+              | .ja => .nein
+              | .nein => ohneUnterbrechung
+              | .offen => .offen
+    -- Eine Klage in den drei Jahren unterbricht für sich (Abs 4 mit § 1497 ABGB), auch ohne oder nach einer Geltendmachung.
+    match klageAm with
+    | none => mitGeltendmachung
+    | some k =>
+      if Datum.lt k anker || Datum.lt stichtag k then .offen
+      else match (Ende.aus (Datum.toTag ende) spaet).rechtzeitig (Datum.toTag k) with
+        | .ja => .nein
+        | .nein => mitGeltendmachung
+        | .offen => if mitGeltendmachung = .nein then .nein else .offen
 
-/-- Leistung am 1. März 2027: ohne Geltendmachung nach dem 1. März 2030 verjährt. Rechtzeitig geltend gemacht und Ablehnung am
-    1. Juni 2028: Klage bis 1. September 2028 wahrt den Anspruch; ohne Klage ist er nach dem 1. März 2030 verjährt. -/
+/-- Leistung am 1. März 2027: ohne Geltendmachung nach dem 1. März 2030 verjährt. Geltend gemacht am 1. Juni
+    2029 und Ablehnung am 11. Dezember 2029: Klage bis 11. März 2030 wahrt den Anspruch, am 12. März ist er verjährt. Eine Klage in den drei Jahren
+    wahrt ihn immer, auch wenn die drei Monate nach der Ablehnung vorbei sind. -/
 theorem sbgMbg_verjaehrung_klagefrist :
     sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .nein ⟨2030, 3, 1⟩ = .nein ∧
     sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .nein ⟨2030, 3, 5⟩ = .ja ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2028, 6, 1⟩) (some ⟨2028, 9, 1⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2028, 6, 1⟩) (some ⟨2028, 9, 5⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2029, 6, 1⟩) (some ⟨2029, 12, 11⟩) (some ⟨2030, 3, 11⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2029, 6, 1⟩) (some ⟨2029, 12, 11⟩) (some ⟨2030, 3, 12⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2028, 6, 1⟩) (some ⟨2028, 9, 5⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none (some ⟨2030, 3, 1⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none (some ⟨2030, 3, 5⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
     sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none none .nein ⟨2031, 1, 1⟩ = .ja ∧
     sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none none .nein ⟨2029, 4, 10⟩ = .nein ∧
     sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2030, 4, 10⟩) none none .nein ⟨2031, 1, 1⟩ = .ja := by decide +kernel
@@ -794,13 +808,21 @@ example : sbgMbg_verjaehrt ⟨2000, 1, 3⟩ none none none .nein ⟨2000, 6, 1�
     sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) none none .nein ⟨2027, 3, 1⟩ = .nein ∧
     sbgMbg_verjaehrt ⟨2027, 3, 2⟩ (some ⟨2030, 3, 4⟩) none none .nein ⟨2031, 1, 1⟩ = .offen := by decide +kernel
 
-example : sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 1, 11⟩) (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 1, 5⟩) (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 2, 1⟩) (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 2, 1⟩) (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 12, 30⟩) none (some ⟨2029, 4, 3⟩) .nein ⟨2031, 1, 1⟩ = .offen ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 12, 30⟩) none none .nein ⟨2029, 4, 3⟩ = .offen := by decide +kernel
+example : sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 1, 11⟩) (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 1, 5⟩) (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 2, 1⟩) (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 2, 1⟩) (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2028, 1, 10⟩) none (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2028, 1, 10⟩) none (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2027, 12, 30⟩) none (some ⟨2029, 4, 3⟩) .nein ⟨2031, 1, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2026, 3, 2⟩ (some ⟨2027, 12, 30⟩) none none .nein ⟨2029, 4, 3⟩ = .offen := by decide +kernel
+
+-- Ränder der Klage: vor der Leistung, nach dem Stichtag, am freien Ende der drei Jahre
+example : sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none (some ⟨2027, 2, 1⟩) .nein ⟨2031, 1, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none (some ⟨2027, 3, 1⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none (some ⟨2029, 3, 1⟩) .nein ⟨2029, 2, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none (some ⟨2029, 3, 1⟩) .nein ⟨2029, 3, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 2⟩ none none (some ⟨2030, 3, 4⟩) .nein ⟨2031, 1, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 2⟩ (some ⟨2029, 6, 1⟩) none (some ⟨2030, 3, 4⟩) .nein ⟨2031, 1, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.SbgMBG.Abfertigung

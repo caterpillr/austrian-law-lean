@@ -26,7 +26,7 @@ dieses Kind noch niemand in Anspruch genommen hat und der andere Elternteil nich
     öffentlich-rechtliches Dienstverhältnis, müssen Sie zurückzahlen. Machen Sie den Anspruch binnen drei Jahren schriftlich geltend und klagen Sie
     nach einer Ablehnung binnen drei Monaten. (§§ 176 und 202 MBG) -/
 theorem frage_sbg_abfertigung_kind : anspruch { musterFall with anlass := some (.geburt ⟨2026, 9, 1⟩) } = .abfertigung ∧
-    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2028, 6, 1⟩) (some ⟨2028, 9, 5⟩) .nein ⟨2031, 1, 1⟩ = .ja := by
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2029, 6, 1⟩) (some ⟨2029, 12, 11⟩) (some ⟨2030, 3, 12⟩) .nein ⟨2031, 1, 1⟩ = .ja := by
   decide +kernel
 
 /-- **Frage:** Sie waren 25 Jahre Vertragsbedienstete(r) der Stadt Salzburg mit Beginn vor 2003, verdienten zuletzt 2 500 € im Monat und
