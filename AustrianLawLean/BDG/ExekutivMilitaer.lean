@@ -115,9 +115,10 @@ def entsprichtE : WGruppe → EGruppe
   | .w1 => .e1 | .w2Dienststufe => .e2a | .w2Grundstufe | .w3NachGrundausbildung => .e2b | .w3VorGrundausbildung => .e2c
 
 /-- § 144 Abs 3: Wer während des Lehrgangs die persönliche Eignung verliert und deshalb ausscheidet, kann bei wiedererlangter Eignung auf Antrag ein
-    zweites Mal zugewiesen werden (Ermessen: `.offen`); ohne Antrag oder Eignung .nein. @key p144/abs3 -/
+    zweites Mal zugewiesen werden (Ermessen: `.offen`); ohne Antrag oder Eignung .nein. Zu anderen Gründen des Ausscheidens sagt der Absatz
+    nichts (`.offen`). @key p144/abs3 -/
 def zweiterLehrgang (ausgeschiedenWegenEignungsverlust eignungWieder antrag : Bool) : Wertung :=
-  if ausgeschiedenWegenEignungsverlust && eignungWieder && antrag then .offen else .nein
+  if ausgeschiedenWegenEignungsverlust && !(eignungWieder && antrag) then .nein else .offen
 
 /-- § 144 Abs 5: Grundausbildungen für Wachebeamte sind denen der vergleichbaren Verwendungsgruppe gleichzuhalten. @key p144/abs5 -/
 def grundausbildungWacheGleich (w : WGruppe) (e : EGruppe) : Bool := entsprichtE w == e
@@ -125,7 +126,7 @@ def grundausbildungWacheGleich (w : WGruppe) (e : EGruppe) : Bool := entsprichtE
 example : entsprichtE .w1 = .e1 ∧ entsprichtE .w2Dienststufe = .e2a ∧ entsprichtE .w2Grundstufe = .e2b ∧
     entsprichtE .w3NachGrundausbildung = .e2b ∧ entsprichtE .w3VorGrundausbildung = .e2c ∧
     zweiterLehrgang true true true = .offen ∧ zweiterLehrgang true true false = .nein ∧ zweiterLehrgang true false true = .nein ∧
-    zweiterLehrgang false true true = .nein ∧ grundausbildungWacheGleich .w1 .e1 = true ∧ grundausbildungWacheGleich .w1 .e2a = false := by decide
+    zweiterLehrgang false true true = .offen ∧ zweiterLehrgang false false false = .offen ∧ grundausbildungWacheGleich .w1 .e1 = true ∧ grundausbildungWacheGleich .w1 .e2a = false := by decide
 
 /-! ## Dienstzeit bei Ladungen (§ 145) -/
 
@@ -259,9 +260,10 @@ def dauer145dMonate (funktionsgruppeE1 : Nat) : Option Nat := if funktionsgruppe
 example : ende145dEinstufung none false = 7 ∧ ende145dEinstufung (some 3) false = 7 ∧ ende145dEinstufung (some 3) true = 3 ∧
     ende145dEinstufung (some 10) false = 10 ∧ dauer145dMonate 12 = some 60 ∧ dauer145dMonate 11 = none := by decide
 
-/-- § 145b Abs 5, 7, 8 und 9 (wie § 141a Abs 6, 8, 9, 10) und § 152c Abs 6, 10, 11 und 12: dieselbe Rechnung wie im Allgemeinen Verwaltungsdienst.
+/-- § 145b Abs 5 und 7 (wie § 141a Abs 6 und 8) und § 152c Abs 6 und 10: dieselbe Rechnung wie im Allgemeinen Verwaltungsdienst.
     verfahren38oder40 = true ersetzt nicht die Zustimmung, wenn die geschützte Stufe unterschritten wird.
-    @key p145b/abs5 @key p145b/abs7 @key p145b/abs8 @key p145b/abs9 @key p152c/abs6 @key p152c/abs10 @key p152c/abs11 @key p152c/abs12 -/
+    Die Absätze zum Kabinett (§ 145b Abs 8 und 9, § 152c Abs 11 und 12) rechnen `BDG.Verwaltungsdienst.einstufungBleibtImKabinett` und
+    `dauerndeBetrauungImKabinett`. @key p145b/abs5 @key p145b/abs7 @key p152c/abs6 @key p152c/abs10 -/
 def rueckstufungWieVerwaltung (verfahren38oder40 besondereFunktion paragraf41 abs11oder14 geschuetzt nichtZuVertreten : Bool) : Wertung :=
   rueckstufungOhneZustimmung verfahren38oder40 besondereFunktion paragraf41 abs11oder14 geschuetzt nichtZuVertreten
 
@@ -276,16 +278,16 @@ example : rueckstufungWieVerwaltung false false false false false false = .nein 
 
 /-- § 152b Abs 1 und 2: Befristet auf fünf Jahre besetzt werden die Funktionsgruppen 7 bis 9 von M BO 1 und die Funktionsgruppe 7 von M ZO 1.
     Im Kabinett oder Büro: Betrauung auf die Dauer der Verwendung (nur M BO 1); sonst bei anderem Personalstand: Betrauung auf fünf Jahre.
-    @key p152b/abs1 @key p152b/abs2 @key p152b/abs3/satz1 -/
-def besetzung152b (g : MGruppe) (fg : Nat) (kabinett andererPersonalstand : Bool) : Option Besetzung :=
+    Abs 9 (im RIS als Abs 8 Satz 2 und 3 gegliedert): Wer die Ernennungserfordernisse nicht erfüllt, wird nur betraut, auf dieselbe Dauer.
+    @key p152b/abs1 @key p152b/abs2 @key p152b/abs3/satz1 @key p152b/abs8/satz2 @key p152b/abs8/satz3 -/
+def besetzung152b (g : MGruppe) (fg : Nat) (kabinett andererPersonalstand erfordernisseErfuellt : Bool) : Option Besetzung :=
   if g == .mbo1 && 7 ≤ fg then
-    some (if kabinett then .betrauungDauerDerVerwendung else if andererPersonalstand then .betrauungFuenfJahre else .ernennungFuenfJahre)
-  else if g == .mzo1 && fg == 7 then some .ernennungFuenfJahre
+    some (if kabinett then .betrauungDauerDerVerwendung else if andererPersonalstand || !erfordernisseErfuellt then .betrauungFuenfJahre else .ernennungFuenfJahre)
+  else if g == .mzo1 && fg == 7 then some (if erfordernisseErfuellt then .ernennungFuenfJahre else .betrauungFuenfJahre)
   else none
 
-/-- § 152b Abs 6 bis 9: nach der befristeten Funktion wie § 141 Abs 6 bis 8, mit der Funktionsgruppe 4 als Schwelle; bei der Abberufung aus dem Kabinett
-    entscheidet die Dreijahresgrenze. Abs 9: Wer die Ernennungserfordernisse nicht erfüllt, kann nur betraut werden.
-    @key p152b/abs6 @key p152b/abs7 @key p152b/abs8 -/
+/-- § 152b Abs 6 bis 8: nach der befristeten Funktion wie § 141 Abs 6 bis 8, mit der Funktionsgruppe 4 als Schwelle; bei der Abberufung aus dem Kabinett
+    entscheidet die Dreijahresgrenze. @key p152b/abs6 @key p152b/abs7 @key p152b/abs8/satz1 -/
 def ende152bEinstufung (zeitInFg7bis9Monate vorher : Nat) (kabinett : Bool) (neu : Option Nat) (zustimmung : Bool) : Nat :=
   nachBefristeterFunktion zeitInFg7bis9Monate vorher kabinett neu zustimmung
 
@@ -294,10 +296,13 @@ def ende152bEinstufung (zeitInFg7bis9Monate vorher : Nat) (kabinett : Bool) (neu
 def nachFunktion152c (zeitInFg7bis9Monate vorher : Nat) (kabinett : Bool) (neu : Option Nat) (zustimmung : Bool) : Nat :=
   ende152bEinstufung zeitInFg7bis9Monate vorher kabinett neu zustimmung
 
-example : besetzung152b .mbo1 7 false false = some .ernennungFuenfJahre ∧ besetzung152b .mbo1 9 true false = some .betrauungDauerDerVerwendung ∧
-    besetzung152b .mbo1 9 false true = some .betrauungFuenfJahre ∧ besetzung152b .mbo1 6 false false = none ∧
-    besetzung152b .mzo1 7 false false = some .ernennungFuenfJahre ∧ besetzung152b .mzo1 8 false false = none ∧
-    besetzung152b .mbo2 7 false false = none ∧ ende152bEinstufung 0 3 false none false = 4 ∧ nachFunktion152c 0 3 true none false = 3 := by decide
+example : besetzung152b .mbo1 7 false false true = some .ernennungFuenfJahre ∧
+    besetzung152b .mbo1 9 true false true = some .betrauungDauerDerVerwendung ∧
+    besetzung152b .mbo1 9 true false false = some .betrauungDauerDerVerwendung ∧
+    besetzung152b .mbo1 9 false true true = some .betrauungFuenfJahre ∧ besetzung152b .mbo1 7 false false false = some .betrauungFuenfJahre ∧
+    besetzung152b .mbo1 6 false false true = none ∧ besetzung152b .mzo1 7 false false true = some .ernennungFuenfJahre ∧
+    besetzung152b .mzo1 7 false false false = some .betrauungFuenfJahre ∧ besetzung152b .mzo1 8 false false true = none ∧
+    besetzung152b .mbo2 7 false false true = none ∧ ende152bEinstufung 0 3 false none false = 4 ∧ nachFunktion152c 0 3 true none false = 3 := by decide
 
 /-! ## Ausbildungsphase, gleichwertige Zeiten (§§ 148, 149) und Berufsmilitärpersonen (§ 150) -/
 

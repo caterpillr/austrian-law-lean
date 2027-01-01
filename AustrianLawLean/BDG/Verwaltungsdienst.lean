@@ -234,13 +234,14 @@ inductive Zeit
   | betrautMitAufgaben (g : AGruppe)
   deriving DecidableEq, Repr
 
-/-- § 139 Abs 1 bis 3: Gilt die in Anlage 1 verlangte Zeit in der Verwendungsgruppe `verlangt` als erbracht? Die eigene Gruppe zählt ohnehin.
+/-- § 139 Abs 1 bis 3: Gilt die in Anlage 1 verlangte Zeit in der Verwendungsgruppe `verlangt` als erbracht? Die eigene Gruppe zählt ohnehin;
+    eine alte Gruppe zählt auch, wenn sie einer höheren als der verlangten Gruppe entspricht.
     @key p139/abs1 -/
 def zeitAlsErbracht (verlangt : AGruppe) : Zeit → Wertung
   | .verwendungsgruppe g => if g.rang ≤ verlangt.rang then .ja else .offen
   | .andereBesoldungsgruppe w => w
   | .vertragsbediensteter w => w
-  | .alteGruppe g => if verlangt ∈ entsprichtA g then .ja else .offen
+  | .alteGruppe g => if (entsprichtA g).any (fun h => h.rang ≤ verlangt.rang) then .ja else .offen
   | .betrautMitAufgaben g => if g.rang ≤ verlangt.rang then .ja else .offen
 
 /-- § 139 Abs 4: Die Grundausbildung für A, B, C, D oder P 3 ist einer für die vergleichbare Verwendungsgruppe gleichzuhalten.
@@ -250,7 +251,8 @@ def grundausbildungGleich (alt : AlteGruppe) (g : AGruppe) : Bool :=
 
 example : zeitAlsErbracht .a2 (.verwendungsgruppe .a1) = .ja ∧ zeitAlsErbracht .a2 (.verwendungsgruppe .a3) = .offen ∧
     zeitAlsErbracht .a2 (.andereBesoldungsgruppe .nein) = .nein ∧ zeitAlsErbracht .a2 (.vertragsbediensteter .ja) = .ja ∧
-    zeitAlsErbracht .a4 (.alteGruppe .d) = .ja ∧ zeitAlsErbracht .a5 (.alteGruppe .d) = .ja ∧ zeitAlsErbracht .a6 (.alteGruppe .d) = .offen ∧
+    zeitAlsErbracht .a4 (.alteGruppe .d) = .ja ∧ zeitAlsErbracht .a5 (.alteGruppe .d) = .ja ∧ zeitAlsErbracht .a6 (.alteGruppe .d) = .ja ∧
+    zeitAlsErbracht .a3 (.alteGruppe .d) = .offen ∧ zeitAlsErbracht .a2 (.alteGruppe .a) = .ja ∧
     zeitAlsErbracht .a6 (.alteGruppe .p4) = .ja ∧ zeitAlsErbracht .a3 (.betrautMitAufgaben .a2) = .ja ∧
     entsprichtA .e = [.a7] ∧ entsprichtA .p5 = [.a7] ∧ entsprichtA .p2 = [.a4] ∧ entsprichtA .p1 = [.a3] ∧
     grundausbildungGleich .d .a5 = true ∧ grundausbildungGleich .p3 .a4 = true ∧ grundausbildungGleich .e .a7 = false ∧
@@ -494,11 +496,13 @@ example : rueckstufungOhneZustimmung false false false false false false = .nein
 /-- § 141a Abs 9, 10 und 12: Wer in ein Kabinett oder gleichgestelltes Büro betraut wird und mit keinem anderen Arbeitsplatz dauernd betraut ist,
     bleibt in der bisherigen Einstufung. In den ersten drei Jahren gilt die Betrauung nicht als dauernd; danach ist eine dauernde Betrauung
     zulässig, wenn die Person nicht anderswo dauernd betraut ist.
-    @key p141a/abs9 @key p141a/abs10 -/
+    `monateVerwendung`: volle Monate seit Beginn. Ebenso § 145b Abs 9 (Exekutivdienst) und § 152c Abs 12 (Militärischer Dienst).
+    @key p141a/abs10 @key p145b/abs9 @key p152c/abs12 -/
 def dauerndeBetrauungImKabinett (monateVerwendung : Nat) (andererDauernderArbeitsplatz : Bool) : Bool :=
-  decide (36 < monateVerwendung) && !andererDauernderArbeitsplatz
+  decide (36 ≤ monateVerwendung) && !andererDauernderArbeitsplatz
 
-/-- § 141a Abs 9: Bleibt die bisherige Einstufung? Nur mit Betrauung in Kabinett oder Büro und ohne anderen dauernden Arbeitsplatz. -/
+/-- § 141a Abs 9: Bleibt die bisherige Einstufung? Nur mit Betrauung in Kabinett oder Büro und ohne anderen dauernden Arbeitsplatz.
+    Ebenso § 145b Abs 8 und § 152c Abs 11. @key p141a/abs9 @key p145b/abs8 @key p152c/abs11 -/
 def einstufungBleibtImKabinett (betrautImKabinett andererDauernderArbeitsplatz : Bool) : Wertung :=
   if betrautImKabinett && !andererDauernderArbeitsplatz then .ja else .offen
 
@@ -510,8 +514,8 @@ def abberufungAusKabinettEinstufung (vorher : Nat) (neu : Option Nat) (zustimmun
   | none => vorher
   | some f => if zustimmung then f else max vorher f
 
-example : dauerndeBetrauungImKabinett 36 false = false ∧ dauerndeBetrauungImKabinett 37 false = true ∧
-    dauerndeBetrauungImKabinett 37 true = false ∧ einstufungBleibtImKabinett true false = .ja ∧
+example : dauerndeBetrauungImKabinett 35 false = false ∧ dauerndeBetrauungImKabinett 36 false = true ∧
+    dauerndeBetrauungImKabinett 36 true = false ∧ einstufungBleibtImKabinett true false = .ja ∧
     einstufungBleibtImKabinett true true = .offen ∧ einstufungBleibtImKabinett false false = .offen ∧
     abberufungAusKabinettEinstufung 5 (some 3) false = 5 ∧ abberufungAusKabinettEinstufung 5 (some 3) true = 3 ∧
     abberufungAusKabinettEinstufung 5 none false = 5 ∧ abberufungAusKabinettEinstufung 2 (some 4) false = 4 := by decide

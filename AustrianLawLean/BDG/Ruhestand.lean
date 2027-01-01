@@ -7,6 +7,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrec
 § 13 (`NOR40185489`), § 14 (`NOR40220666`), § 15b (`NOR40229996`), § 15c (`NOR40269716`, in Kraft seit 1. Jänner 2026), § 243a (`NOR40269718`, Übergang zu § 15c Abs 1).
 Alle fünf lauten in der Fassung vom 2. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das Gehalt
 und die Höhe der Pension (Pensionsgesetz 1965, Abschläge, Ruhegenuss) sind nicht Gegenstand dieses Moduls (AP 133).
+An Universitäten endet der Dienststand erst mit dem Studienjahr (§§ 163, 171a, 178a, 191; siehe `BDG.UniversitaetsLehrer`), nicht hier gerechnet.
 
 Zitate:
 * **§ 13 Abs 1 BDG:** „Der Beamte tritt mit Ablauf des Monats, in dem er sein 65. Lebensjahr vollendet, in den Ruhestand

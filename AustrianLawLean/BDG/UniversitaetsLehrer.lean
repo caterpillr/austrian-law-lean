@@ -46,6 +46,8 @@ Studienjahr geltend zu machen“. **Rechtsprechung:** nicht abgefragt zur Frist.
 
 * **Ruhestand (`bdg_uebertritt_am_30_september`):** Wer an einer Universität beamtet lehrt, tritt nicht mit dem Monatsende, sondern erst mit dem 30. September in den
   Ruhestand, in dem Studienjahr, in dem das 65. Lebensjahr vollendet wird; ein Tag Unterschied bei der Geburt kann ein ganzes Studienjahr ausmachen.
+* **Kein Aufschub für Professoren (`bdg_professor_kein_aufschub`):** Der Aufschub des Ruhestands (§ 13 Abs 2) gilt für Dozentinnen, Assistenten und Lehrer an
+  Universitäten, nicht aber für Professorinnen und Professoren; für sie gibt es nur die Emeritierung (§ 163 Abs 2 bis 5).
 
 ## Annahmen
 
@@ -71,9 +73,11 @@ Studienjahr geltend zu machen“. **Rechtsprechung:** nicht abgefragt zur Frist.
 * @nicht-modelliert 10008470/p157: Vorgesetztenpflichten und Einhaltung der Ordnungsvorschriften; ohne Zahl oder Frist, Meldung eines Kündigungsgrundes
   an die Dienstbehörde (§ 175 Abs 8) ohne Frist außer „unverzüglich“.
 * @nicht-modelliert 10008470/p158/abs1: Maßstab für die Nebenbeschäftigung (Verbindung mit Fachbereichen berücksichtigen); Abwägung.
+* @nicht-modelliert 10008470/p160/abs3: Leistungen Dritter und Mehraufwendungen sind bei der Entscheidung über die Bezüge zu berücksichtigen; Abwägung.
 * @nicht-modelliert 10008470/p160a/abs5: Während des Forschungssemesters freigestellt mit Ausnahme der Forschungspflicht, Bezug und Aufwandsentschädigung bleiben; Folge: kein Entfall, nichts zu rechnen.
 * @nicht-modelliert 10008470/p161/abs2/satz1: Disziplinaranwälte: rechtskundige Universitätslehrer; Bestellung.
 * @nicht-modelliert 10008470/p161/abs2/satz2: Unterstellung; Organisation.
+* @nicht-modelliert 10008470/p162/abs1: Inhalt des Ernennungsbescheids; das Dienstverhältnis ist von Anfang an definitiv.
 * @nicht-modelliert 10008470/p165/abs1: Dienstpflichten ohne Zahl; Lehrverpflichtung nach Abs 4 in `lehrbetrauung`.
 * @nicht-modelliert 10008470/p165/abs2: Örtliche und zeitliche Bindung, Erreichbarkeit; Maßstab ohne Zahl.
 * @nicht-modelliert 10008470/p166/abs2: Recht zur Führung des alten Titels „ordentlicher Universitätsprofessor“ bleibt.
@@ -82,6 +86,7 @@ Studienjahr geltend zu machen“. **Rechtsprechung:** nicht abgefragt zur Frist.
 * @nicht-modelliert 10008470/p169/abs5: Lehrverpflichtung außerordentlicher Professoren wird durch Teilzeit nicht geändert; ausgesprochen, ohne Rechnung.
 * @nicht-modelliert 10008470/p170/abs3/satz1: Überstellung auch für Bundeslehrer und wissenschaftliche Beamte unter weiteren Bedingungen; Anwendung von `ueberstellungDozentBeginn`.
 * @nicht-modelliert 10008470/p170/abs4: Überholtes Übergangsrecht an Universitäten der Künste.
+* @nicht-modelliert 10008470/p171: Inhalt des Ernennungsbescheids; das Dienstverhältnis ist von Anfang an definitiv.
 * @nicht-modelliert 10008470/p172/abs1: Dienstpflichten ohne Zahl; Lehrumfang nach § 172a in `lehrbetrauung`.
 * @nicht-modelliert 10008470/p172/abs2: Persönliche Erfüllung, Anwesenheit einteilen, gleitende Dienstzeit wenn es der Betrieb zulässt; Ermessen.
 * @nicht-modelliert 10008470/p172/abs3: Einhaltung der Dienstzeit, örtliche Bindung, Erreichbarkeit; Maßstab ohne Zahl.
@@ -91,7 +96,7 @@ Studienjahr geltend zu machen“. **Rechtsprechung:** nicht abgefragt zur Frist.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 154 bis 173 BDG (Universitätsprofessorinnen und -dozentinnen: Freistellung, Forschungssemester, Ruhestand, Lehrverpflichtung, Urlaub), VwGH 2010/12/0168 | `bdg_uebertritt_am_30_september`, `bdg_forschungssemester_hoechstens_drei`
+-- Modultabelle: §§ 154 bis 173 BDG (Universitätsprofessorinnen und -dozentinnen: Freistellung, Forschungssemester, Ruhestand, Lehrverpflichtung, Urlaub), VwGH 2010/12/0168 | `bdg_uebertritt_am_30_september`, `bdg_professor_kein_aufschub`, `bdg_forschungssemester_hoechstens_drei`
 
 namespace AustrianLawLean.BDG.UniversitaetsLehrer
 
@@ -169,9 +174,8 @@ def freistellung160 (zweckInAufgabenBegruendet : Wertung) : Wertung := if zweckI
     @key p160/abs2/satz2 @key p160/abs2/satz3 -/
 def beruecksichtigteFreistellungMonate (entfallMonate ug97Monate : Nat) : Nat := min entfallMonate (min (60 + ug97Monate) 180)
 
-/-- § 160 Abs 3: Bezüge und Mehraufwendungen, die mit der Freistellung zusammenhängen, sind zu berücksichtigen (Abwägung).
-    § 160 Abs 4: Richterinnen und Richter am VwGH oder OGH und Mitglieder des VfGH können in beantragtem Prozentausmaß unter anteiliger Kürzung
-    freigestellt werden; ohne Kürzung keine Freistellung. @key p160/abs3 @key p160/abs4/satz1 @key p160/abs4/satz2 -/
+/-- § 160 Abs 4: Richterinnen und Richter am VwGH oder OGH und Mitglieder des VfGH können in beantragtem Prozentausmaß unter anteiliger Kürzung
+    freigestellt werden (Ermessen). Ergebnis: Bezug in Prozent, wenn die Freistellung gewährt wird; none: keine Freistellung nach Abs 4. @key p160/abs4/satz1 @key p160/abs4/satz2 -/
 def freistellungHoechstrichter (hoechstgericht antrag : Bool) (prozent : Nat) : Option Nat :=
   if hoechstgericht && antrag && prozent ≤ 100 then some (100 - prozent) else none
 
@@ -225,7 +229,7 @@ example : rektorBeurlaubung true true = .ja ∧ rektorBeurlaubung false true = .
 
 /-- § 162: Ernennungen zum Professor im öffentlich-rechtlichen Dienstverhältnis nach dem 30. September 2001 nur, wenn die Planstelle dafür
     ausgeschrieben wurde; seit 1. September 2001 werden Planstellen nur für privatrechtliche Dienstverhältnisse ausgeschrieben.
-    § 162 Abs 1: Im Bescheid Fach und Universität, Dienstverhältnis definitiv; ebenso § 171 für Dozenten. @key p162/abs1 @key p162/abs2 @key p162/abs3 @key p171/t1/satz1 @key p171/t1/satz2 -/
+    @key p162/abs2 @key p162/abs3 -/
 def ernennungOeffentlichZulaessig (wirksamkeit : Datum) (oeffentlichAusgeschrieben : Bool) : Bool :=
   Datum.le wirksamkeit ⟨2001, 9, 30⟩ || oeffentlichAusgeschrieben
 
@@ -238,14 +242,22 @@ example : ernennungOeffentlichZulaessig ⟨2001, 9, 30⟩ false = true ∧ ernen
 def studienjahrEnde (geburt : Datum) (n : Nat) : Datum := ⟨UG.Studierende.studienjahr (vollendungstag geburt n) + 1, 9, 30⟩
 
 /-- § 163 Abs 1, § 171a Satz 1 (und § 178a, § 191): letzter Tag im Dienststand: 30. September des Studienjahres, in dem das 65. Lebensjahr vollendet wird.
-    Der Aufschub nach § 13 Abs 2 verlängert je um höchstens ein Studienjahr, insgesamt höchstens fünf (`BDG.Ruhestand.aufschubZulaessig`).
-    @key p163/abs1 @key p171a/t1/satz1 @key p171a/t1/satz2 -/
+    Zum Aufschub siehe `aufschubRuhestand`. @key p163/abs1 @key p171a/t1/satz1 -/
 def uebertrittstag (geburt : Datum) : Datum := studienjahrEnde geburt 65
 
 /-- Befund: Wer am 1. Oktober 1962 geboren ist, tritt mit 30. September 2027 in den Ruhestand, wer am 2. Oktober 1962 geboren ist, erst 2028. -/
 theorem bdg_uebertritt_am_30_september :
     uebertrittstag ⟨1962, 10, 1⟩ = ⟨2027, 9, 30⟩ ∧ uebertrittstag ⟨1962, 10, 2⟩ = ⟨2028, 9, 30⟩ ∧
     uebertrittstag ⟨1962, 5, 15⟩ = ⟨2027, 9, 30⟩ := by decide +kernel
+
+/-- Kann der Übertritt aufgeschoben werden? § 171a Satz 2, § 178a Satz 2 und § 191 Satz 2 wenden § 13 Abs 2 mit dem Studienjahr statt des Jahres an
+    (je Entscheidung höchstens ein Studienjahr, insgesamt höchstens fünf, Ermessen: `.offen`; `BDG.Ruhestand.aufschubZulaessig`). Für Professoren
+    gilt § 13 nicht (§ 169 Abs 1 Z 2), und § 163 verweist nicht darauf; für sie gibt es nur die Emeritierung. @key p171a/t1/satz2 -/
+def aufschubRuhestand : Gruppe → Wertung
+  | .professor => .nein
+  | _ => .offen
+
+example : aufschubRuhestand .professor = .nein ∧ aufschubRuhestand .dozent = .offen ∧ aufschubRuhestand .bundeslehrer = .offen := by decide
 
 /-- Die Gruppen, die sich ab 65 durch Erklärung in den Ruhestand versetzen lassen (§ 164, § 171b, § 178b, § 191a). -/
 inductive Erklaerende | professor | dozent | assistent | lehrer
@@ -287,7 +299,8 @@ def emeritierungstag (geburt : Datum) (alter : Nat) : Option Datum :=
   if alter = 66 ∨ alter = 67 ∨ alter = 68 then some (studienjahrEnde geburt alter) else none
 
 /-- § 163 Abs 6: Der emeritierte Professor ist kein Beamter des Dienststandes; anzuwenden bleiben § 20 Abs 2, § 46, § 53 Abs 2 Z 1 bis 4, § 80 Abs 9
-    und die §§ 133 bis 135. true: die genannte Bestimmung (Paragraf `n`) gilt weiter. @key p163/abs6 -/
+    und die §§ 133 bis 135. true: Paragraf `n` gilt weiter,
+    bei den §§ 20, 53 und 80 nur in den genannten Absätzen und Ziffern. @key p163/abs6 -/
 def giltFuerEmeritus (n : Nat) : Bool :=
   n == 20 || n == 46 || n == 53 || n == 80 || (133 ≤ n && n ≤ 135)
 
@@ -333,8 +346,7 @@ example : lehrbetrauung true .wissenschaftlich 5 false false = .nein ∧ lehrbet
     lehrbetrauung false .wissenschaftlich 9 true true = .nein ∧ lehrbetrauung false .kuenstlerisch 11 true true = .nein ∧
     lehrbetrauung false .kuenstlerisch 22 false false = .ja ∧ lehrbetrauung false .kuenstlerisch 23 false false = .nein := by decide
 
-/-- § 165 Abs 3: Durch die persönliche Erfüllung der Dienstpflichten gilt die regelmäßige Wochendienstzeit der Professoren als erbracht.
-    § 160 Abs 1 und § 165 zusammen: keine feste Stundenzahl. true: erbracht. @key p165/abs3 -/
+/-- § 165 Abs 3: Durch die persönliche Erfüllung der Dienstpflichten gilt die regelmäßige Wochendienstzeit der Professoren als erbracht. @key p165/abs3 -/
 def wochendienstzeitErbracht (professor persoenlichErfuellt : Bool) : Wertung :=
   if professor && persoenlichErfuellt then .ja else .offen
 
@@ -373,6 +385,10 @@ def nichtAnwendbarProfessor (n : Nat) (dienstzeitZusatz grundausbildungAngestreb
   else if (10 ≤ n ∧ n ≤ 13) ∨ n = 22 ∨ (25 ≤ n ∧ n ≤ 31 ∧ grundausbildungAngestrebt = false) ∨ n = 40 ∨ n = 41 ∨ n = 57 ∨ n = 58 ∨ n = 67 ∨
       (81 ≤ n ∧ n ≤ 90) then .ganz
   else .keine
+
+/-- Befund: Für Professoren ist § 13 ausgenommen und damit auch der Aufschub des Ruhestands; für Dozenten gilt § 13. -/
+theorem bdg_professor_kein_aufschub :
+    nichtAnwendbarProfessor 13 false false = .ganz ∧ aufschubRuhestand .professor = .nein ∧ aufschubRuhestand .dozent = .offen := by decide
 
 /-- § 173 Abs 1 und 2: dasselbe für den Dozenten: teilweise § 12 (Abs 2), § 48, § 65 und § 66; ganz ohne § 4 und die §§ 10 bis 13.
     @key p173/abs1 @key p173/abs2 -/

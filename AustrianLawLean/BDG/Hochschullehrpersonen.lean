@@ -90,7 +90,7 @@ Lehrverpflichtung ergibt damit je nach Gruppe 19,992 bis 20,007 statt 20 Wertein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 190 bis 200l BDG (Lehrer an Universitäten und Hochschullehrpersonen: Lehrverpflichtung, Urlaub, Pflegefreistellung, Lehrauftrag, Freistellung) | `bdg_volle_lehrverpflichtung_nicht_genau_zwanzig`, `bdg_ph_beauftragung_ueber_480`
+-- Modultabelle: §§ 190 bis 200l BDG (Lehrer an Universitäten und Hochschullehrpersonen: Lehrverpflichtung, Urlaub, Pflegefreistellung, Lehrauftrag, Freistellung) | `bdg_volle_lehrverpflichtung_nicht_genau_zwanzig`, `bdg_ph_beauftragung_hoechstens_800`
 
 namespace AustrianLawLean.BDG.Hochschullehrpersonen
 
@@ -112,7 +112,7 @@ example : ruhestandstagLehrer ⟨1962, 10, 1⟩ = ⟨2027, 9, 30⟩ ∧ ruhestan
     erklaerungLehrer ⟨1962, 5, 15⟩ (BDG.Ruhestand.monatsindex ⟨2027, 2, 1⟩) none =
       .wirksam (BDG.Ruhestand.monatsindex ⟨2027, 5, 1⟩) := by decide +kernel
 
-/-- Die Fächergruppen des § 194 Abs 1. Universitäten nach § 6 Z 1 bis 15 UG: wissenschaftlich 13, künstlerisch oder Sprachfach 17, praktisch 19
+/-- Die Fächergruppen des § 194 Abs 1. Universitäten nach § 6 Z 1 bis 15 UG: wissenschaftlich 13, künstlerisch oder Sprachfach (das nicht Diplomprüfungsfach ist) 17, praktisch 19
     Semesterstunden. Universitäten nach Z 16 bis 21 UG: zusätzlich Korrepetition 21, Werkstättenleitung 26, künstlerische Assistenz 19. -/
 inductive Fachgruppe
   | wissenschaftlich | kuenstlerischOderSprache | praktisch | korrepetition | werkstaette | kuenstlerischeAssistenz
@@ -246,7 +246,6 @@ inductive Unterschreitung
     @key p200e/abs2/z1 @key p200e/abs2/z2 @key p200e/abs2/s1/satz3 @key p200l/abs4 @key p200l/abs5 @key p200l/abs5a/satz1 -/
 def untergrenze (g : PH) (u : Unterschreitung) : Nat :=
   match g, u with
-  | .ph1, .fortbildungSpezialisierung => 160
   | .ph1, _ => 160
   | .ph2, .forschungMehrAlsHalb => 160
   | _, .fortbildungSpezialisierung => 160
@@ -261,15 +260,15 @@ def zustimmungsfrei (g : PH) : Nat := if g = .ph1 then 480 + 64 else 480 + 160
     Die Zahlen werden abgerundet (das Gesetz nennt keine Rundung; ganzzahlig, wenn das Ausmaß sie teilt). @key p200e/abs5 -/
 def anteilig (stunden beschaeftigungPromille : Nat) : Nat := stunden * beschaeftigungPromille / 1000
 
-/-- § 200e Abs 2: Ist die Beauftragung mit `stunden` Lehrveranstaltungsstunden zulässig (Vollzeit: promille = 1000)? Mehr als 800 nie; über der
-    zustimmungsfreien Grenze nur mit Zustimmung; unter der Untergrenze nicht. @key p200e/abs2/s1/satz2 -/
-def beauftragungZulaessig (g : PH) (u : Unterschreitung) (stunden promille : Nat) (zustimmung : Bool) : Bool :=
+/-- § 200e Abs 2: Ist die Beauftragung mit `stunden` Lehrveranstaltungsstunden zulässig (Vollzeit: promille = 1000)? Mehr als 800 nie; über 480
+    nur im Bedarfsfall (`bedarf`); über der zustimmungsfreien Grenze nur mit Zustimmung; unter der Untergrenze nicht. @key p200e/abs2/s1/satz2 -/
+def beauftragungZulaessig (g : PH) (u : Unterschreitung) (stunden promille : Nat) (bedarf zustimmung : Bool) : Bool :=
   decide (anteilig (untergrenze g u) promille ≤ stunden) && decide (stunden ≤ anteilig 800 promille) &&
-  (zustimmung || decide (stunden ≤ anteilig (zustimmungsfrei g) promille))
+  (bedarf || decide (stunden ≤ anteilig 480 promille)) && (zustimmung || decide (stunden ≤ anteilig (zustimmungsfrei g) promille))
 
 /-- Befund: Über 800 Stunden (480 und 320 weitere) bei Vollzeit ist nichts zulässig, auch nicht mit Zustimmung. -/
-theorem bdg_ph_beauftragung_ueber_480 (g : PH) (u : Unterschreitung) (z : Bool) (n : Nat) (h : 800 < n) :
-    beauftragungZulaessig g u n 1000 z = false := by
+theorem bdg_ph_beauftragung_hoechstens_800 (g : PH) (u : Unterschreitung) (b z : Bool) (n : Nat) (h : 800 < n) :
+    beauftragungZulaessig g u n 1000 b z = false := by
   have h' : ¬ n ≤ anteilig 800 1000 := by unfold anteilig; omega
   simp [beauftragungZulaessig, h']
 
@@ -278,13 +277,14 @@ example : untergrenze .ph1 .keine = 160 ∧ untergrenze .ph1 .fortbildungSpezial
     untergrenze .ph3 .forschungMehrAlsHalb = 320 ∧ untergrenze .ph3 .fortbildungSpezialisierung = 160 ∧ untergrenze .ph3 .schulentwicklung = 160 ∧
     untergrenze .ph2 .qualitaetssicherung = 240 ∧ zustimmungsfrei .ph1 = 544 ∧ zustimmungsfrei .ph2 = 640 ∧ zustimmungsfrei .ph3 = 640 ∧
     anteilig 320 500 = 160 ∧ anteilig 480 750 = 360 ∧
-    beauftragungZulaessig .ph1 .keine 159 1000 true = false ∧ beauftragungZulaessig .ph1 .keine 160 1000 false = true ∧
-    beauftragungZulaessig .ph1 .keine 544 1000 false = true ∧ beauftragungZulaessig .ph1 .keine 545 1000 false = false ∧
-    beauftragungZulaessig .ph1 .keine 545 1000 true = true ∧ beauftragungZulaessig .ph2 .keine 640 1000 false = true ∧
-    beauftragungZulaessig .ph2 .keine 641 1000 false = false ∧ beauftragungZulaessig .ph2 .keine 800 1000 true = true ∧
-    beauftragungZulaessig .ph2 .keine 801 1000 true = false ∧ beauftragungZulaessig .ph2 .keine 319 1000 true = false ∧
-    beauftragungZulaessig .ph2 .keine 160 500 false = true ∧ beauftragungZulaessig .ph2 .keine 159 500 false = false ∧
-    beauftragungZulaessig .ph2 .keine 321 500 false = false := by decide
+    beauftragungZulaessig .ph1 .keine 159 1000 false true = false ∧ beauftragungZulaessig .ph1 .keine 160 1000 false false = true ∧
+    beauftragungZulaessig .ph1 .keine 544 1000 true false = true ∧ beauftragungZulaessig .ph1 .keine 545 1000 true false = false ∧
+    beauftragungZulaessig .ph1 .keine 545 1000 true true = true ∧ beauftragungZulaessig .ph2 .keine 640 1000 true false = true ∧
+    beauftragungZulaessig .ph2 .keine 641 1000 true false = false ∧ beauftragungZulaessig .ph2 .keine 800 1000 true true = true ∧
+    beauftragungZulaessig .ph2 .keine 801 1000 true true = false ∧ beauftragungZulaessig .ph2 .keine 319 1000 false true = false ∧
+    beauftragungZulaessig .ph2 .keine 160 500 false false = true ∧ beauftragungZulaessig .ph2 .keine 159 500 false false = false ∧
+    beauftragungZulaessig .ph2 .keine 321 500 true false = false ∧
+    beauftragungZulaessig .ph2 .keine 480 1000 false false = true ∧ beauftragungZulaessig .ph2 .keine 481 1000 false true = false := by decide
 
 /-- § 200f: Wer ein Institut leitet, bekommt keine Festlegung nach § 200e Abs 1 bis 5; mit Zustimmung dürfen Forschung und bis zu 192
     Lehrveranstaltungsstunden übertragen werden. @key p200f/abs1 @key p200f/abs2 -/

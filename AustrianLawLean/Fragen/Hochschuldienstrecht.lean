@@ -16,8 +16,10 @@ namespace AustrianLawLean.Fragen.Hochschuldienstrecht
 open BDG.UniversitaetsLehrer in
 /-- **Frage:** Ich bin in Österreich beamtete Universitätsprofessorin und wurde am 15. Mai 1962 geboren. Gehe ich Ende Mai 2027 in den Ruhestand? **Antwort:** Nein.
     Beamtete Professorinnen und Professoren treten erst mit Ende des Studienjahres in den Ruhestand, in dem sie 65 werden, bei Ihnen mit 30. September 2027.
-    Einen Aufschub gibt es nur unter besonderen Voraussetzungen. -/
-theorem frage_bdg_uni_ruhestand : uebertrittstag ⟨1962, 5, 15⟩ = ⟨2027, 9, 30⟩ := by decide +kernel
+    Einen Aufschub des Ruhestands wie bei anderen Bundesbeamten gibt es für Professorinnen und Professoren nicht, nur die rechtzeitig verfügte
+    Emeritierung mit 66, 67 oder 68. -/
+theorem frage_bdg_uni_ruhestand : uebertrittstag ⟨1962, 5, 15⟩ = ⟨2027, 9, 30⟩ ∧ aufschubRuhestand .professor = .nein := by
+  decide +kernel
 
 open BDG.UniversitaetsLehrer in
 /-- **Frage:** Ich war in Österreich als beamteter Universitätslehrer eine volle Funktionsperiode lang Studiendekan. Steht mir ein Forschungssemester zu? **Antwort:** Ja,
@@ -36,7 +38,7 @@ theorem frage_bdg_ph_urlaub : urlaubStundenPh ⟨2012, 10, 1⟩ true ⟨2000, 1,
 
 open BDG.Hochschullehrpersonen in
 /-- **Frage:** Ich bin in Österreich beamtete Hochschullehrperson der Gruppe PH 2 in Vollzeit. Muss ich immer mindestens 320 Lehrveranstaltungsstunden im Jahr halten?
-    **Antwort:** Nein, nicht immer. Regel sind 320 Stunden vom 1. September bis 31. August. Besteht mehr als die Hälfte Ihrer Aufgaben aus Forschung und Ähnlichem,
+    **Antwort:** Nein, nicht immer. Regel sind 320 Stunden vom 1. September bis 31. August. Besteht mehr als die Hälfte Ihrer Aufgaben aus Forschung,
     darf die Zahl um bis zu 160 Stunden sinken, auch Fortbildung und Schulentwicklung können sie senken. -/
 theorem frage_bdg_ph_untergrenze : untergrenze .ph2 .keine = 320 ∧ untergrenze .ph2 .forschungMehrAlsHalb = 160 := by decide
 

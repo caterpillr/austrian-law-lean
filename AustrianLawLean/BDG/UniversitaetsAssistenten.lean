@@ -44,6 +44,8 @@ Keine belegte Spannung gefunden; Rechtsprechung nur wie oben abgefragt.
 ## Annahmen
 
 * Dauern in ganzen Monaten; „bis zu sieben Jahre“ (§ 175 Abs 2 Z 1) sind 84 Monate, „bis zu sechs Jahre“ (Z 2) 72 Monate.
+* § 180b Abs 7: „über das im Abs. 5 festgesetzte Ausmaß hinaus“ ist auf den Höchstwert von vier Semesterstunden bezogen, nicht auf die zwei weiteren
+  Stunden des Abs 5 Satz 2; bei dieser anderen Lesart wären es bis zu zehn statt acht.
 * § 189 Abs 3 lit. b und c stehen als Höchstdauer für die Fälle des § 175 Abs 2 Z 1 und Z 2 neben lit. a.
 
 ## Nicht modelliert
@@ -52,6 +54,7 @@ Keine belegte Spannung gefunden; Rechtsprechung nur wie oben abgefragt.
 * @nicht-modelliert 10008470/p174/abs2: Zweck des Dienstverhältnisses; ohne Rechtsfolge.
 * @nicht-modelliert 10008470/p175/abs4: Einrechnung früherer Assistentenzeiten bei gleichem Studium; Folge: die vier Jahre beginnen früher; Eingabe.
 * @nicht-modelliert 10008470/p175/abs9: Das Dienstverhältnis endet mit Ablauf des Monats, in dem der Verlängerungszeitraum, vom Ende nach Abs 1 an gerechnet, endet; Folge: Enddatum um die Verlängerung später.
+* @nicht-modelliert 10008470/p175/abs10: Keine Verlängerung nach Abs 2 Z 2 lit. b, Abs 3 und 5 für Zeiträume nach dem 30. September 2001; Altfall, die Eingaben sind danach 0.
 * @nicht-modelliert 10008470/p175/abs11: Antragsrecht auf Überleitung trotz § 176 Abs 6 bei Verlängerungen über den 1. September 2001; Altfall.
 * @nicht-modelliert 10008470/p175/abs12: Verlängerung bis 31. März 2002; Altfall, verbraucht.
 * @nicht-modelliert 10008470/p175a: Übernahme in ein befristetes vertragliches Dienstverhältnis für Dienstverhältnisse, die bis 31. August 2005 endeten; Altfall.
@@ -63,6 +66,7 @@ Keine belegte Spannung gefunden; Rechtsprechung nur wie oben abgefragt.
 * @nicht-modelliert 10008470/p176a: Gleichstellung ab 30. September 2001 bei früher erfülltem Erfordernis; Altfall.
 * @nicht-modelliert 10008470/p177/abs1: Dienstverhältnis auf unbestimmte Zeit zunächst provisorisch; Folge in `endeProvisorisch`.
 * @nicht-modelliert 10008470/p177/abs2: § 10 ohne Probezeit und ohne die Kündigungsgründe Z 1 und 5; Verweis auf `BDG.Ernennung`.
+* @nicht-modelliert 10008470/p177/abs6: Ende mit Ablauf des Monats, in dem der Verlängerungszeitraum endet; Folge: Enddatum, hier nur die Dauer.
 * @nicht-modelliert 10008470/p177/abs7: Abs 4 Z 1 gilt nicht für Zeiträume nach dem 30. September 2001; Altfall.
 * @nicht-modelliert 10008470/p178/abs2/satz1: Antrag auf den Feststellungsbescheid; Folge: Eingabe `feststellungsbescheid`.
 * @nicht-modelliert 10008470/p178/abs2/satz3: Gutachten fachzuständiger Professoren; Verfahren.
@@ -126,11 +130,11 @@ def vertragsdauerMonate (mschg dienst karenzurlaub freistellung17bis19 : Nat) : 
   (if 0 < mschg then min 84 (48 + mschg + min 24 (dienst + karenzurlaub)) else min 72 (48 + dienst + karenzurlaub)) + freistellung17bis19
 
 /-- § 175 Abs 3: Ministerielle Verlängerung aus besonders berücksichtigungswürdigen Gründen auf Antrag, der spätestens vier Monate vor Ende zu stellen ist;
-    Abs 10 Satz 2: nicht für Zeiträume nach dem 30. September 2001. Ergebnis: Antrag rechtzeitig (`monateVorEnde` ≥ 4). @key p175/abs3 @key p175/abs10 -/
+    Ergebnis: Antrag rechtzeitig (`monateVorEnde` ≥ 4). @key p175/abs3 -/
 def antragVerlaengerungRechtzeitig (monateVorEnde : Nat) : Bool := decide (4 ≤ monateVorEnde)
 
 /-- § 175 Abs 7 und 8: In den ersten sechs Monaten Kündigung ohne Grund mit einem Monat Frist; danach nur aus den genannten Gründen, drei Monate,
-    mit Monatsende. none: keine zulässige Kündigung. Bei genau sechs Monaten sagen beide Absätze nichts (`offen`).
+    mit Monatsende. none: keine zulässige Kündigung. Bei genau sechs Monaten passt keiner der beiden Absätze (ebenfalls none).
     @key p175/abs7 @key p175/abs8 -/
 def kuendigungsfristAssistent (dauerMonate : Nat) (grundNachAbs8 : Bool) : Option Nat :=
   if dauerMonate < 6 then some 1 else if 6 < dauerMonate && grundNachAbs8 then some 3 else none
@@ -153,7 +157,7 @@ example : antragVerlaengerungRechtzeitig 4 = true ∧
 /-- § 177 Abs 3 bis 6: Das provisorische Dienstverhältnis endet sechs Jahre nach der Umwandlung; verlängert um Zeiten nach §§ 17 bis 19 und um Zeiten
     nach MSchG, VKG oder Karenz bis drei Jahre (Abs 4). Alle Verlängerungen aus MSchG und Karenz zusammen (auch des befristeten Dienstverhältnisses,
     mschgFrueher) dürfen fünf Jahre nicht übersteigen (Abs 5). Ergebnis: Dauer in Monaten.
-    @key p177/abs3 @key p177/abs4 @key p177/abs5 @key p177/abs6 -/
+    @key p177/abs3 @key p177/abs4 @key p177/abs5 -/
 def endeProvisorisch (freistellung17bis19 mschg mschgFrueher : Nat) : Nat :=
   72 + freistellung17bis19 + min (min 36 mschg) (60 - mschgFrueher)
 
@@ -312,14 +316,14 @@ def hoechstdauerFacharzt (verlaengerungZ1 verlaengerungZ2 sonderfachWechsel : Bo
   else (if verlaengerungZ1 then 120 else if verlaengerungZ2 then 108 else 84)
 
 /-- § 189 Abs 1 Z 1: Das befristete Dienstverhältnis verlängert sich bis ein Jahr nach Abschluss der Facharztausbildung, begrenzt durch die Höchstdauer
-    (`hoechstdauerFacharzt`). abschlussMonat gerechnet ab Beginn. -/
+    (`hoechstdauerFacharzt`); die vier Jahre des § 175 Abs 1 unterschreitet es nie, weil Z 1 nur verlängert. abschlussMonat gerechnet ab Beginn. -/
 def dauerMitFacharzt (abschlussMonat : Nat) (z1 z2 wechsel : Bool) : Nat :=
-  min (abschlussMonat + 12) (hoechstdauerFacharzt z1 z2 wechsel)
+  max 48 (min (abschlussMonat + 12) (hoechstdauerFacharzt z1 z2 wechsel))
 
 /-- § 189 Abs 2: Beginnt die Facharztausbildung später, aber spätestens mit dem dritten Dienstjahr, zählen die Zeiten ohne Facharztausbildung als
     Verlängerungsgrund bis höchstens zwei Jahre. @key p189/abs2 -/
 def verlaengerungSpaeterFacharzt (beginnFacharztMonat : Nat) : Option Nat :=
-  if beginnFacharztMonat ≤ 24 then some (min beginnFacharztMonat 24) else none
+  if beginnFacharztMonat ≤ 24 then some beginnFacharztMonat else none
 
 /-- § 189 Abs 5: Eine Entsendung im Rahmen der Facharztausbildung darf zwölf Monate nicht übersteigen. @key p189/abs5 -/
 def entsendungFacharztZulaessig (monate : Nat) : Bool := decide (monate ≤ 12)
@@ -330,7 +334,7 @@ example : hoechstdauerFacharzt false false false = 84 ∧
     hoechstdauerFacharzt true false true = 156 ∧
     hoechstdauerFacharzt false true true = 144 ∧
     hoechstdauerFacharzt false false true = 120 ∧
-    dauerMitFacharzt 60 false false false = 72 ∧
+    dauerMitFacharzt 60 false false false = 72 ∧ dauerMitFacharzt 30 false false false = 48 ∧
     dauerMitFacharzt 90 false false false = 84 ∧
     verlaengerungSpaeterFacharzt 24 = some 24 ∧
     verlaengerungSpaeterFacharzt 25 = none ∧
