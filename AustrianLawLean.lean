@@ -458,6 +458,7 @@ import AustrianLawLean.Alltagsfristen.BDG2
 import AustrianLawLean.Alltagsfristen.BDG3
 import AustrianLawLean.Alltagsfristen.BDG4
 import AustrianLawLean.Alltagsfristen.BDG6
+import AustrianLawLean.Alltagsfristen.BDG7
 import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
@@ -655,6 +656,7 @@ import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BDG1
 import AustrianLawLean.Altersgrenzen.BDG3
 import AustrianLawLean.Altersgrenzen.BDG5
+import AustrianLawLean.Altersgrenzen.BDG7
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.BKUVG2
@@ -1409,6 +1411,7 @@ import AustrianLawLean.BDG.Freistellung
 import AustrianLawLean.BDG.Grundausbildung
 import AustrianLawLean.BDG.Hochschullehrpersonen
 import AustrianLawLean.BDG.Karenzurlaub
+import AustrianLawLean.BDG.Langzeitruhestand
 import AustrianLawLean.BDG.Laufbahn
 import AustrianLawLean.BDG.LehrerBewerbung
 import AustrianLawLean.BDG.LehrerDienst
@@ -1418,9 +1421,12 @@ import AustrianLawLean.BDG.Mandat
 import AustrianLawLean.BDG.Mandatsfreistellung
 import AustrianLawLean.BDG.Meldungen
 import AustrianLawLean.BDG.Nebenpflichten
+import AustrianLawLean.BDG.Optionen
+import AustrianLawLean.BDG.Personaldaten
 import AustrianLawLean.BDG.PostKrankenpflege
 import AustrianLawLean.BDG.Ruhestand
 import AustrianLawLean.BDG.Ruhezeit
+import AustrianLawLean.BDG.Schlussteil
 import AustrianLawLean.BDG.Schulaufsicht
 import AustrianLawLean.BDG.Teilzeit
 import AustrianLawLean.BDG.UniversitaetsAssistenten
@@ -1430,6 +1436,7 @@ import AustrianLawLean.BDG.UrlaubVerbrauch
 import AustrianLawLean.BDG.Verwaltungsdienst
 import AustrianLawLean.BDG.Verwendung
 import AustrianLawLean.BDG.Weiterbildung
+import AustrianLawLean.BDG.ZustellungDienst
 import AustrianLawLean.BDG.Zuteilung
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
@@ -2939,6 +2946,7 @@ import AustrianLawLean.Fragen.Beamtendienstzeit
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
 import AustrianLawLean.Fragen.BeamtenLaufbahn
+import AustrianLawLean.Fragen.BeamtenOptionen
 import AustrianLawLean.Fragen.BeamtenUebergang
 import AustrianLawLean.Fragen.Beamtenurlaub
 import AustrianLawLean.Fragen.Beamtenversicherung

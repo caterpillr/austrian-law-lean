@@ -197,7 +197,7 @@ EOF2
   K="$TMP/kopie0"
 
   # 2c. Verweis ins Leere: Bau der Webseite wie in verify/check_links.sh, mit einem Namen in Code-Schrift, den es nicht gibt.
-  timeout 300 tools/begrenzt.sh lake env lean --run verify/ApiIndex.lean > "$TMP/api-index.tsv" 2> "$TMP/aus.txt"
+  timeout 900 tools/begrenzt.sh lake env lean --run verify/ApiIndex.lean > "$TMP/api-index.tsv" 2> "$TMP/aus.txt"
   if [ "$?" != 0 ]; then
     anzahl=$((anzahl + 1)); echo "FEHLER: API-Index lässt sich nicht erzeugen (lake build AustrianLawLean fehlt?)"; sed -n '1,4p' "$TMP/aus.txt" | sed 's/^/      /'; fehler=1
   else
