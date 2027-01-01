@@ -3472,6 +3472,7 @@ import AustrianLawLean.Fragen.LandesParteienfoerderungAusbau
 import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.LandesProstitution
 import AustrianLawLean.Fragen.LandesRechnungshoefe
+import AustrianLawLean.Fragen.Landessanitaetsrat
 import AustrianLawLean.Fragen.LandessanitaetsratSteiermark
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
@@ -6068,6 +6069,7 @@ import AustrianLawLean.NOeKHG.Notfallplaene
 import AustrianLawLean.NOeKHG.Strafen
 import AustrianLawLean.NOeLAKWO.Wahl
 import AustrianLawLean.NOeLKFG.Klubbeitrag
+import AustrianLawLean.NOeLSRG.Gesetz
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
 import AustrianLawLean.NOeLVBG.Aufnahme
@@ -6728,6 +6730,7 @@ import AustrianLawLean.SbgLEG.Strafen
 import AustrianLawLean.SbgLehrerPVWO.Wahl
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
+import AustrianLawLean.SbgLSRG.Gesetz
 import AustrianLawLean.SbgLTWO.Stimmzettel
 import AustrianLawLean.SbgLTWO.Waehlerverzeichnis
 import AustrianLawLean.SbgLTWO.Wahlkarte
