@@ -225,7 +225,7 @@ def anfall (versFall : Datum) : Datum := Datum.plusJahre versFall.folgetag 1
 
 /-! ## § 148h: Neufeststellung -/
 
-/-- § 148h Abs 1: Wesentliche Änderung (mehr als 10 Prozentpunkte, Anspruch oder Schwerversehrtheit, länger als drei Monate);
+/-- § 148h Abs 1: Wesentliche Änderung (mindestens 10 Prozentpunkte, Anspruch oder Schwerversehrtheit, länger als drei Monate);
 dann ist neu festzustellen.
     @key p148h/abs1/satz1
     @key p148h/abs1/satz2 -/
@@ -265,19 +265,21 @@ def frueheste : List (Option Datum) → Option Datum
     | none => some d
     | some e => some (if Datum.lt e d then e else d)
 
-/-- § 148i Abs 1 bis 3 und 5: Wann fällt die Betriebsrente weg? `aufgabe`: Tag der Betriebsaufgabe; `pension`: Anfall einer
-Alterspension, eines Ruhegenusses aus dem Alter oder einer BSVG-Erwerbsunfähigkeitspension; `nachRPA`: Bei Bezug einer anderen
-Minderungspension der Monatserste nach dem Regelpensionsalter (Abs 5). `weiter`: Ergebnis von Abs 4 (weiter gewähren), nur
-gefragt, wenn die Rente sonst wegfiele.
+/-- § 148i Abs 1 bis 3 und 5: Wann fällt die Betriebsrente weg? `aufgabe`: Tag der Betriebsaufgabe; `ewuPension`: Anfall einer
+BSVG-Erwerbsunfähigkeitspension; `alterspension`: Anfall einer Alterspension oder eines Ruhegenusses; `nachRPA`: bei Bezug einer
+Minderungspension der Monatserste nach dem Regelpensionsalter (Abs 5). `weiter`: Ergebnis von Abs 4 (weiter gewähren). Abs 4
+weicht nur für Betriebsaufgabe und Erwerbsunfähigkeitspension ab; nehmen Alterspension oder Regelpensionsalter die Rente schon
+an diesem Tag, hilft er nicht.
     @key p148i/abs1/satz1
     @key p148i/abs2
     @key p148i/abs3
     @key p148i/abs5/satz1
     @key p148i/abs5/satz2 -/
-def folge (s : Rentenstand) (aufgabe pension nachRPA : Option Datum) (weiter : Wertung) : Folge :=
-  match frueheste [aufgabe, pension, nachRPA] with
+def folge (s : Rentenstand) (aufgabe ewuPension alterspension nachRPA : Option Datum) (weiter : Wertung) : Folge :=
+  let alter := frueheste [alterspension, nachRPA]
+  match frueheste [aufgabe, ewuPension, alter] with
   | none => .laeuft
-  | some t => match weiter with
+  | some t => match if alter = some t then nein else weiter with
     | .ja => .weitergewaehrt
     | .offen => .offen
     | .nein => match s with
@@ -529,15 +531,21 @@ theorem bsvg_uv_neu :
 
 /-- § 148i Abs 1: Pension oder Aufgabe nehmen die Rente, außer Abs 4. -/
 theorem bsvg_uv_wegfall :
-    folge .dauerrente none (some ⟨2027, 7, 1⟩) none nein = .faelltWeg ⟨2027, 7, 1⟩ ∧
-    folge .dauerrente (some ⟨2027, 3, 31⟩) (some ⟨2027, 7, 1⟩) none nein = .faelltWeg ⟨2027, 3, 31⟩ ∧
-    folge .dauerrente (some ⟨2028, 1, 1⟩) none (some ⟨2027, 7, 1⟩) nein = .faelltWeg ⟨2027, 7, 1⟩ ∧
-    folge .dauerrente none (some ⟨2027, 7, 1⟩) none ja = .weitergewaehrt ∧
-    folge .dauerrente none (some ⟨2027, 7, 1⟩) none offen = .offen ∧
-    folge .dauerrente none none none nein = .laeuft ∧
-    folge (.vorlaeufig ja) (some ⟨2027, 3, 31⟩) none none nein = .faelltWeg ⟨2027, 3, 31⟩ ∧
-    folge (.vorlaeufig nein) (some ⟨2027, 3, 31⟩) none none nein = .einmalzahlung ⟨2027, 3, 31⟩ ∧
-    folge (.vorlaeufig offen) (some ⟨2027, 3, 31⟩) none none nein = .offen := by decide
+    folge .dauerrente none none (some ⟨2027, 7, 1⟩) none nein = .faelltWeg ⟨2027, 7, 1⟩ ∧
+    folge .dauerrente (some ⟨2027, 3, 31⟩) none (some ⟨2027, 7, 1⟩) none nein = .faelltWeg ⟨2027, 3, 31⟩ ∧
+    folge .dauerrente (some ⟨2028, 1, 1⟩) none none (some ⟨2027, 7, 1⟩) nein = .faelltWeg ⟨2027, 7, 1⟩ ∧
+    folge .dauerrente none (some ⟨2027, 7, 1⟩) none none ja = .weitergewaehrt ∧
+    folge .dauerrente (some ⟨2027, 6, 30⟩) none (some ⟨2027, 7, 1⟩) none ja = .weitergewaehrt ∧
+    folge .dauerrente none (some ⟨2027, 7, 1⟩) none none offen = .offen ∧
+    folge .dauerrente none none none none nein = .laeuft ∧
+    folge (.vorlaeufig ja) (some ⟨2027, 3, 31⟩) none none none nein = .faelltWeg ⟨2027, 3, 31⟩ ∧
+    folge (.vorlaeufig nein) (some ⟨2027, 3, 31⟩) none none none nein = .einmalzahlung ⟨2027, 3, 31⟩ ∧
+    folge (.vorlaeufig offen) (some ⟨2027, 3, 31⟩) none none none nein = .offen := by decide
+
+/-- § 148i Abs 4 hilft nicht gegen den Wegfall durch Alterspension oder Regelpensionsalter. -/
+theorem bsvg_uv_wegfall_alter :
+    folge .dauerrente none none (some ⟨2027, 7, 1⟩) none ja = .faelltWeg ⟨2027, 7, 1⟩ ∧
+    folge .dauerrente none (some ⟨2028, 1, 1⟩) none (some ⟨2027, 7, 1⟩) ja = .faelltWeg ⟨2027, 7, 1⟩ := by decide
 
 theorem bsvg_uv_wiederaufleben :
     wiederaufleben ⟨2027, 6, 30⟩ = ⟨2027, 7, 1⟩ ∧ auszahlungAb ⟨2027, 7, 1⟩ ⟨2027, 10, 1⟩ = ⟨2027, 10, 1⟩ ∧

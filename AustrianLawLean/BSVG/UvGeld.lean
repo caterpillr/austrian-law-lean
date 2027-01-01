@@ -122,7 +122,7 @@ ab dem die Minderung vorliegt. Der Tagsatz gebührt nur, soweit und solange nöt
     @key p149g/abs3/satz1
     @key p149g/abs3/satz2
     @key p149g/abs5/satz1 -/
-def versehrtengeld (jahr : Nat) (versFall tag rentenAnfall minderungAb : Datum) (grad30 schwer noetig : Wertung) (wer : Wer)
+def versehrtengeld (versFall tag rentenAnfall minderungAb : Datum) (grad30 schwer noetig : Wertung) (wer : Wer)
     (bgl : Nat) : Geld :=
   if Datum.lt versFall ⟨1999, 1, 1⟩ then .offen
   else if Datum.lt tag minderungAb || Datum.lt tag versFall || !Datum.lt tag rentenAnfall then .keines
@@ -130,7 +130,7 @@ def versehrtengeld (jahr : Nat) (versFall tag rentenAnfall minderungAb : Datum) 
     | .ja => .einmalig (bgl * 60 / 100)
     | .offen => .offen
     | .nein => match und grad30 (und noetig (fallgruppe wer)) with
-      | .ja => match tagsatz jahr with
+      | .ja => match tagsatz tag.jahr with
         | some c => .taeglich c
         | none => .offen
       | .nein => .keines
@@ -198,35 +198,35 @@ def betragZulaessig (spaeter : Bool) (betrag hbgMonat bgJahrZuerkennung bgJahrUn
 /-! ## Sätze -/
 
 theorem bsvg_uv_vg_tagsatz :
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
-    versehrtengeld 2026 ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 1, 2⟩ ⟨2026, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1583 ∧
-    versehrtengeld 2028 ⟨2028, 1, 1⟩ ⟨2028, 3, 1⟩ ⟨2029, 1, 2⟩ ⟨2028, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .offen ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ nein nein ja (.betriebsfuehrer ja) 0 = .keines ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer nein) 0 = .keines ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.andere false false true) 0 = .taeglich 1637 := by
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
+    versehrtengeld ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 1, 2⟩ ⟨2026, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1583 ∧
+    versehrtengeld ⟨2028, 1, 1⟩ ⟨2028, 3, 1⟩ ⟨2029, 1, 2⟩ ⟨2028, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .offen ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ nein nein ja (.betriebsfuehrer ja) 0 = .keines ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer nein) 0 = .keines ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.andere false false true) 0 = .taeglich 1637 := by
   decide
 
 theorem bsvg_uv_vg_zeit :
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .keines ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 3, 2⟩ ja nein ja (.betriebsfuehrer ja) 0 = .keines ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 2⟩ ⟨2028, 1, 2⟩ ⟨2027, 3, 2⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
-    versehrtengeld 2027 ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ ⟨2028, 2, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .keines ∧
-    versehrtengeld 2027 ⟨1998, 12, 31⟩ ⟨1999, 3, 1⟩ ⟨2000, 1, 2⟩ ⟨1999, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .offen ∧
-    versehrtengeld 2027 ⟨1999, 1, 1⟩ ⟨1999, 3, 1⟩ ⟨2000, 1, 2⟩ ⟨1999, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 := by
+    versehrtengeld ⟨2026, 1, 1⟩ ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ ⟨2026, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .keines ∧
+    versehrtengeld ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ ⟨2026, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 3, 2⟩ ja nein ja (.betriebsfuehrer ja) 0 = .keines ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 2⟩ ⟨2028, 1, 2⟩ ⟨2027, 3, 2⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
+    versehrtengeld ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ ⟨2028, 2, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .keines ∧
+    versehrtengeld ⟨1998, 12, 31⟩ ⟨1999, 3, 1⟩ ⟨2000, 1, 2⟩ ⟨1999, 1, 1⟩ ja ja ja (.betriebsfuehrer ja) 1000 = .offen ∧
+    versehrtengeld ⟨1999, 1, 1⟩ ⟨1999, 3, 1⟩ ⟨2000, 1, 2⟩ ⟨1999, 1, 1⟩ ja ja ja (.betriebsfuehrer ja) 1000 = .einmalig 600 := by
   decide
 
 theorem bsvg_uv_vg_einmal :
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ nein ja ja (.betriebsfuehrer nein) 2776304
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ nein ja ja (.betriebsfuehrer nein) 2776304
       = .einmalig 1665782 ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja offen ja (.betriebsfuehrer ja) 100 = .offen ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ offen nein ja (.betriebsfuehrer ja) 100 = .offen := by
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja offen ja (.betriebsfuehrer ja) 100 = .offen ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ offen nein ja (.betriebsfuehrer ja) 100 = .offen := by
   decide
 
 theorem bsvg_uv_vg_noetig :
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein nein (.betriebsfuehrer ja) 0 = .keines ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein offen (.betriebsfuehrer ja) 0 = .offen := by
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein nein (.betriebsfuehrer ja) 0 = .keines ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein offen (.betriebsfuehrer ja) 0 = .offen := by
   decide
 
 theorem bsvg_uv_vg_fallgruppe :

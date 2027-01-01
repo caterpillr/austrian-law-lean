@@ -36,8 +36,8 @@ open BSVG.UvGeld in
     (§ 149g BSVG). Es wird nur gezahlt, soweit und solange es nötig ist, und höchstens bis zum Beginn der Betriebsrente. Sind
     Sie voraussichtlich schwerversehrt, gibt es stattdessen eine Einmalzahlung. -/
 theorem frage_versehrtengeld :
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
-    versehrtengeld 2027 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer nein) 0 = .keines := by
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer ja) 0 = .taeglich 1637 ∧
+    versehrtengeld ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ ⟨2027, 1, 1⟩ ja nein ja (.betriebsfuehrer nein) 0 = .keines := by
   decide +kernel
 
 open BSVG.UvRente in
