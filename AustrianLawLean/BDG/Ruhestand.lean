@@ -130,7 +130,7 @@ lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet 
 * Ob das wichtige dienstliche Interesse (§ 13 Abs 2) vorliegt, die Gutachten (§ 14 Abs 3), der Dienstgeberbeitrag
   (§ 14 Abs 6) und das Heeresdisziplinargesetz.
 * Ob Beamte der Länder und Gemeinden, Richter (RStDG), Lehrer (Sonderregeln) oder Berufssoldaten dieselben Grenzen haben.
-* Die Wege in den Ruhestand nach §§ 236b ff (lange Dienstzeit, Übergang nach Geburtsdatum) stehen in Paket 7; der
+* Die Wege in den Ruhestand nach §§ 236b ff (lange Dienstzeit, Übergang nach Geburtsdatum) stehen in `BDG.Langzeitruhestand`; der
   Übertritt nach Universitätsregeln (§§ 171a, 178a, 191) steht in Paket 5.
 
 @nicht-modelliert p14/abs3: Befund und Gutachten holt die Behörde bei der BVAEB oder Pensionsversicherungsanstalt ein; das Modell nimmt die Beurteilung als Eingabe
