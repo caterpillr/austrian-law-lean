@@ -64,3 +64,13 @@ geben, etwa an der Freibetragsgrenze 1 095 Euro oder im offenen Zweig von `beitr
 ## Nicht geprüft
 
 Rechtsprechung zu den neuen Fassungen wurde nicht neu abgefragt. Gesamtfassungen wurden nicht neu geholt.
+
+## Endkontrolle
+
+Der ganze Diff ist gelesen. Am geltenden Wortlaut verglichen: § 41 FLAG, § 9 Abs 11 und 12 FSchStG, §§ 5 und 8 Abs 10 ErdgasAbgG, §§ 2
+und 4 EnAbgVergG, §§ 77 und 84 MinBestG, § 12 Abs 2 Z 36 bis 38 VersStG und §§ 20 bis 22, 25, 26 und 47 Sbg. LStG. Kein falsches
+Ergebnis gefunden. `site/umfang.json` ist an die neuen Gesetzeslisten angepasst.
+
+Nicht am Wortlaut nachgelesen: die übrigen BAO-Paragrafen, IESG, KommStG, AlkStG, TabStG, FHG, ORFBeitrG und WKG (nur der Diff gelesen).
+
+Keine Rechtsauskunft.
